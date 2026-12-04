@@ -1,0 +1,55 @@
+import { spawn } from 'node:child_process';
+import { setTimeout as delay } from 'node:timers/promises';
+import { readFile, rm, mkdir, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { createInterface } from 'node:readline';
+
+const output=resolve(process.env.AGENT_HUB_VERIFY_DIR||'D:/SolarAtlasLogs/univee-agent-hub/verification'); await mkdir(output,{recursive:true});
+const port=43900+Math.floor(Math.random()*700); const dataDir=resolve(output,`runtime-${Date.now()}`); const tokenPath=resolve(dataDir,'token.txt');
+const child=spawn(process.execPath,[resolve(import.meta.dirname,'server.mjs')],{env:{...process.env,AGENT_HUB_PORT:String(port),AGENT_HUB_DATA_DIR:dataDir,AGENT_HUB_LEASE_MS:'3000'},stdio:['ignore','pipe','pipe']});
+let stdout='',stderr=''; child.stdout.on('data',c=>stdout+=c);child.stderr.on('data',c=>stderr+=c);
+const checks=[]; const check=(name,ok,detail={})=>checks.push({name,status:ok?'PASS':'FAIL',...detail});
+let streamBuf=''; let restarted;
+async function req(path,body,authToken){const res=await fetch(`http://127.0.0.1:${port}${path}`,{method:body?'POST':'GET',headers:{...(authToken?{authorization:`Bearer ${authToken}`}:{}) ,...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});return {status:res.status,data:res.headers.get('content-type')?.includes('text/event-stream')?res.body:await res.json()};}
+try{
+ let health; for(let i=0;i<40;i++){try{health=await req('/health');if(health.status===200)break;}catch{}await delay(100);} check('loopback server starts',health?.data?.status==='PASS',{health:health?.data});
+ const token=(await readFile(tokenPath,'utf8')).trim(); check('unauthorized writes rejected',(await req('/api/tasks',{title:'x',objective:'x'})).status===401);
+ let stream=await req('/events',null,token);const reader=stream.data.getReader();
+ let targetEventSeen=false; const pump=(async()=>{while(!targetEventSeen){const {value,done}=await reader.read();if(done)break;streamBuf+=new TextDecoder().decode(value);if(streamBuf.includes('task.created'))targetEventSeen=true;}})();
+ const created=await req('/api/tasks',{title:'Verification task',objective:'Verify queue, locks, events and lease recovery',allowedFiles:['docs/DEVELOPMENT_METHODOLOGY.md'],acceptance:['claim task','lock file','report progress','lease requeue']},token);
+ check('task creation persists',created.status===201&&created.data.status==='queued',{taskId:created.data?.id});
+ const task=created.data;let claimed=await req('/api/tasks/claim',{agentId:'verifier-a'},token);check('task claimed atomically',claimed.data.task?.id===task.id&&claimed.data.task.status==='claimed');
+ const locked=await req('/api/locks',{path:'docs/DEVELOPMENT_METHODOLOGY.md',taskId:task.id,agentId:'verifier-a'},token);check('file lock granted',locked.status===201);
+ const conflict=await req('/api/locks',{path:'docs/DEVELOPMENT_METHODOLOGY.md',taskId:task.id,agentId:'verifier-b'},token);check('conflicting file lock rejected',conflict.status===409);
+ const forbidden=await req('/api/locks',{path:'src/main.js',taskId:task.id,agentId:'verifier-a'},token);check('undeclared file write lock rejected',forbidden.status===403);
+ const dependent=await req('/api/tasks',{title:'Dependent task',objective:'Wait for prerequisite',dependencies:[task.id]},token);check('dependency task created',dependent.status===201);
+ const noReadyTask=await req('/api/tasks/claim',{agentId:'verifier-c'},token);check('unmet dependency prevents claim',noReadyTask.data.task===null);
+ await req(`/api/tasks/${task.id}/start`,{agentId:'verifier-a'},token);
+ const progress=await req(`/api/tasks/${task.id}/progress`,{agentId:'verifier-a',message:'Verification in progress',percent:50},token);check('progress accepted',progress.status===200);
+ const directMessage=await req('/api/messages',{from:'verifier-a',to:'verifier-b',taskId:task.id,message:'Please review the handoff'},token);
+ const inbox=await req('/api/messages?after=0&to=verifier-b',null,token);check('direct agent messages persist and route',directMessage.status===201&&inbox.data.messages.some(m=>m.from==='verifier-a'&&m.message==='Please review the handoff'));
+ const eventPage=await req('/api/events?after=0&limit=50',null,token);check('event history is queryable',eventPage.data.events.some(e=>e.kind==='agent.message'));
+ let requeued; for(let i=0;i<12;i++){await delay(1000);requeued=await req(`/api/tasks/${task.id}`,null,token);if(requeued.data.status==='queued')break;} check('expired lease requeues task',requeued.data.status==='queued'&&requeued.data.assigned_to===null,{taskStatus:requeued.data.status,leaseUntil:requeued.data.lease_until,now:Date.now()});
+ const claimed2=await req('/api/tasks/claim',{agentId:'verifier-b'},token);check('requeued task can be reclaimed',claimed2.data.task?.id===task.id&&claimed2.data.task.assigned_to==='verifier-b');
+ await req(`/api/tasks/${task.id}/start`,{agentId:'verifier-b'},token);const done=await req(`/api/tasks/${task.id}/complete`,{agentId:'verifier-b',summary:'Verification completed',checks:checks.map(c=>c.name)},token);check('completion enters coordinator review',done.data.status==='review');
+ await Promise.race([pump,delay(1000)]);await reader.cancel();check('SSE receives live events',streamBuf.includes('task.created')&&streamBuf.includes(task.id),{receivedBytes:streamBuf.length});
+ const events=await req('/events',null,token);check('event replay available',events.status===200); await events.data.cancel();
+ const approved=await req(`/api/tasks/${task.id}/review`,{reviewer:'coordinator',decision:'approve',comment:'verification review'},token);check('coordinator review approves task',approved.data.status==='done');
+ const dependentClaim=await req('/api/tasks/claim',{agentId:'verifier-c'},token);check('completed dependency releases queued task',dependentClaim.data.task?.id===dependent.data.id);
+ await req(`/api/tasks/${dependent.data.id}/start`,{agentId:'verifier-c'},token);const dependentComplete=await req(`/api/tasks/${dependent.data.id}/complete`,{agentId:'verifier-c',summary:'Dependency released'},token);await req(`/api/tasks/${dependent.data.id}/review`,{reviewer:'coordinator',decision:'approve'},token);check('dependent task completes review lifecycle',dependentComplete.data.status==='review');
+ const mcp=spawn(process.execPath,[resolve(import.meta.dirname,'mcp-server.mjs')],{env:{...process.env,AGENT_HUB_PORT:String(port),AGENT_HUB_URL:`http://127.0.0.1:${port}`,AGENT_HUB_DATA_DIR:dataDir,AGENT_ID:'mcp-verifier'},stdio:['pipe','pipe','pipe']});
+ const mcpLines=createInterface({input:mcp.stdout});const pending=new Map();mcpLines.on('line',line=>{try{const message=JSON.parse(line);const resolvePending=pending.get(message.id);if(resolvePending){pending.delete(message.id);resolvePending(message);}}catch{}});
+ const mcpCall=(id,method,params={})=>new Promise((resolvePromise,reject)=>{const timer=setTimeout(()=>{pending.delete(id);reject(new Error(`MCP response timeout: ${method}`));},3000);pending.set(id,message=>{clearTimeout(timer);resolvePromise(message);});mcp.stdin.write(`${JSON.stringify({jsonrpc:'2.0',id,method,params})}\n`);});
+ const initialized=await mcpCall(1,'initialize',{protocolVersion:'2024-11-05',capabilities:{},clientInfo:{name:'verification',version:'1'}});check('stdio MCP initialize handshake',initialized.result?.serverInfo?.name==='univee-agent-hub');
+ mcp.stdin.write(`${JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized',params:{}})}\n`);
+ const toolList=await mcpCall(2,'tools/list');check('MCP tool discovery',toolList.result?.tools?.some(t=>t.name==='send_agent_message')&&toolList.result?.tools?.some(t=>t.name==='claim_task'),{toolCount:toolList.result?.tools?.length});
+ const mcpMessage=await mcpCall(3,'tools/call',{name:'send_agent_message',arguments:{to:'verifier-a',message:'MCP transport is online'}});const mcpMessageResult=JSON.parse(mcpMessage.result?.content?.[0]?.text||'{}');check('MCP tool call reaches shared hub',!mcpMessage.result?.isError&&mcpMessageResult.agentId==='mcp-verifier'&&mcpMessageResult.body?.message==='MCP transport is online');
+ const mcpInbox=await req('/api/messages?after=0&to=verifier-a',null,token);check('MCP peer message visible to HTTP client',mcpInbox.data.messages.some(m=>m.from==='mcp-verifier'&&m.message==='MCP transport is online'));
+ const mcpAgents=await req('/api/agents',null,token);check('MCP agent registers presence',mcpAgents.data.agents.some(a=>a.id==='mcp-verifier'&&a.status==='online'));
+ mcp.stdin.end(); await new Promise(resolvePromise=>mcp.once('exit',resolvePromise));
+ const before=await req(`/api/tasks/${task.id}`,null,token);child.kill('SIGTERM');await delay(200);restarted=spawn(process.execPath,[resolve(import.meta.dirname,'server.mjs')],{env:{...process.env,AGENT_HUB_PORT:String(port),AGENT_HUB_DATA_DIR:dataDir,AGENT_HUB_LEASE_MS:'3000'},stdio:['ignore','pipe','pipe']});let restartOut='';restarted.stdout.on('data',c=>restartOut+=c);await delay(350);const after=await req(`/api/tasks/${task.id}`,null,token);check('SQLite state survives server restart',before.data.status==='done'&&after.data.status==='done',{before:before.data.status,after:after.data.status});restarted.kill('SIGTERM');await delay(200);
+}catch(error){check('verification runner did not throw',false,{error:error.stack});}
+const result={status:checks.every(c=>c.status==='PASS')?'PASS':'FAIL',pid:child.pid,port,projectRoot:resolve(import.meta.dirname,'../..'),checks,stderr:stderr.trim(),eventStreamPreview:streamBuf?.slice(0,300)};
+await writeFile(resolve(output,'agent-hub-verification.json'),JSON.stringify(result,null,2));await writeFile(resolve(output,'agent-hub-server.log'),stdout+stderr);
+for(const processRef of [child,restarted]) if(processRef&&!processRef.killed) processRef.kill('SIGTERM');
+console.log(JSON.stringify(result,null,2));process.exitCode=result.status==='PASS'?0:1;

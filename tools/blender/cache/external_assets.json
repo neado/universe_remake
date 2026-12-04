@@ -1,0 +1,14 @@
+{
+  "polyhaven": {
+    "source": "PolyHaven",
+    "asset": "corrugated_iron_02",
+    "maps": {
+      "Diffuse": "d:\\Projects\\univee-remake2\\tools\\blender\\cache\\pbr\\corrugated_iron_02\\corrugated_iron_02_Diffuse.jpg",
+      "nor_gl": "d:\\Projects\\univee-remake2\\tools\\blender\\cache\\pbr\\corrugated_iron_02\\corrugated_iron_02_nor_gl.jpg",
+      "Rough": "d:\\Projects\\univee-remake2\\tools\\blender\\cache\\pbr\\corrugated_iron_02\\corrugated_iron_02_Rough.jpg",
+      "Metal": "d:\\Projects\\univee-remake2\\tools\\blender\\cache\\pbr\\corrugated_iron_02\\corrugated_iron_02_Metal.jpg"
+    }
+  },
+  "ambientcg": null,
+  "nasa": null
+}

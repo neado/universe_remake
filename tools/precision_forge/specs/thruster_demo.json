@@ -1,0 +1,43 @@
+{
+  "name": "PrecisionThrusterAssembly",
+  "version": "1.0.0",
+  "output_glb": "D:/SolarAtlasLogs/precision_forge_demo/thruster_assembly.glb",
+  "report_json": "D:/SolarAtlasLogs/precision_forge_demo/inspection_report.json",
+  "tolerances": {
+    "chordal_error": 0.0005,
+    "angular_tolerance_deg": 4.0,
+    "min_clearance": 0.002,
+    "max_non_manifold": 0,
+    "max_degenerate_faces": 0,
+    "allow_interpenetration": false
+  },
+  "parts": {
+    "flange_ring": {
+      "engine": "cad_brep",
+      "outer_radius": 0.42,
+      "inner_radius": 0.26,
+      "thickness": 0.06,
+      "bolt_count": 12,
+      "bolt_radius": 0.018,
+      "bolt_circle_radius": 0.34,
+      "z_offset": 0.0
+    },
+    "nozzle_bell": {
+      "engine": "cad_brep",
+      "throat_radius": 0.24,
+      "exit_radius": 0.38,
+      "length": 0.68,
+      "wall_thickness": 0.022,
+      "z_offset": 0.062
+    },
+    "cooling_fins": {
+      "engine": "blender_gn",
+      "count": 24,
+      "inner_radius": 0.385,
+      "fin_length": 0.045,
+      "fin_height": 0.36,
+      "fin_thickness": 0.008,
+      "z_offset": 0.14
+    }
+  }
+}

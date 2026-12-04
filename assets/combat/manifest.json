@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "note": "Set enabled: true once you place your .glb files in assets/combat/, or drag-and-drop .glb files directly into the Hangar Inspector.",
+  "slots": {
+    "eva": {
+      "label": "EVA 战斗探测服 (第三人称)",
+      "file": "eva-explorer.glb",
+      "enabled": true,
+      "yawDeg": 180,
+      "scale": 1.0,
+      "offsetY": 0
+    },
+    "ex27": {
+      "label": "EX-27 ORION 深空探索飞船",
+      "file": "ex27-orion.glb",
+      "enabled": true,
+      "yawDeg": 0,
+      "scale": 1.0,
+      "offsetY": 0
+    },
+    "fps": {
+      "label": "第一人称战术手臂与武器",
+      "file": "fps-viewmodel.glb",
+      "enabled": true,
+      "yawDeg": 0,
+      "scale": 1.0,
+      "offsetY": 0
+    }
+  }
+}

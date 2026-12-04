@@ -1,0 +1,129 @@
+{
+  "file": "D:\\Projects\\univee-remake2\\assets\\solar\\earth-epic.glb",
+  "bytes": 365936,
+  "meshCount": 2,
+  "armatureCount": 0,
+  "boneCount": 0,
+  "bones": [],
+  "actions": [],
+  "totalVertices": 6366,
+  "totalFaces": 12032,
+  "totalTris": 12032,
+  "boundsMin": [
+    -1.018,
+    -1.018,
+    -1.018
+  ],
+  "boundsMax": [
+    1.018,
+    1.018,
+    1.018
+  ],
+  "size": [
+    2.036,
+    2.036,
+    2.036
+  ],
+  "center": [
+    0.0,
+    -0.0,
+    0.0
+  ],
+  "meshes": [
+    {
+      "name": "Earth_Clouds",
+      "vertices": 3183,
+      "faces": 6016,
+      "tris": 6016,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materials": [
+        "Earth_Clouds_Mat"
+      ],
+      "modifiers": []
+    },
+    {
+      "name": "Earth_Surface",
+      "vertices": 3183,
+      "faces": 6016,
+      "tris": 6016,
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materials": [
+        "Earth_Surface_Mat"
+      ],
+      "modifiers": []
+    }
+  ],
+  "materials": [
+    {
+      "name": "Earth_Clouds_Mat",
+      "useNodes": true
+    },
+    {
+      "name": "Earth_Surface_Mat",
+      "useNodes": true
+    }
+  ],
+  "images": [
+    {
+      "name": "Earth_Albedo",
+      "size": [
+        1536,
+        768
+      ],
+      "channels": 4,
+      "packed": true
+    },
+    {
+      "name": "Earth_Clouds",
+      "size": [
+        1536,
+        768
+      ],
+      "channels": 4,
+      "packed": true
+    },
+    {
+      "name": "Earth_NightLights",
+      "size": [
+        1536,
+        768
+      ],
+      "channels": 4,
+      "packed": true
+    },
+    {
+      "name": "Earth_Normal",
+      "size": [
+        1536,
+        768
+      ],
+      "channels": 4,
+      "packed": true
+    },
+    {
+      "name": "Earth_Roughness",
+      "size": [
+        1536,
+        768
+      ],
+      "channels": 4,
+      "packed": true
+    }
+  ],
+  "objects": [
+    {
+      "name": "Earth_Clouds",
+      "type": "MESH",
+      "parent": null
+    },
+    {
+      "name": "Earth_Surface",
+      "type": "MESH",
+      "parent": null
+    }
+  ]
+}

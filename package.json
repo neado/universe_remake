@@ -1,0 +1,26 @@
+{
+  "name": "univee-remake",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:html": "node build-html.mjs",
+    "build:combat": "node build-combat.mjs",
+    "build:assets": "node tools/blender/build_all.mjs",
+    "check:targeted": "node tools/run-checks.mjs --profile targeted",
+    "check:quick": "node tools/run-checks.mjs --profile quick",
+    "verify:solar:fast": "node tools/verify-solar-08.mjs --mode fast",
+    "verify:solar:full": "node tools/verify-solar-08.mjs --mode full",
+    "share:mobile": "node tools/mobile-share-server.mjs",
+    "agent-hub": "node tools/agent-hub/server.mjs",
+    "agent-hub:github": "node tools/agent-hub/github-bridge.mjs",
+    "agent": "node tools/agent-hub/agent.mjs"
+  },
+  "dependencies": {
+    "three": "^0.160.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  }
+}

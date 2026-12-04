@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>ATLAS DRIFT // 星舰探索与曲速跃迁</title>
+  <link rel="stylesheet" href="./src/explore/explore.css" />
+</head>
+<body>
+  <canvas id="explore-canvas"></canvas>
+  <div id="space-markers" class="space-markers"></div>
+  <div id="bridge-reticle" class="bridge-reticle" hidden>
+    <div class="reticle-ring"></div>
+    <div class="reticle-readout">
+      <span id="reticle-weapon">高能轨道光束</span>
+      <strong id="reticle-target">自由空域</strong>
+    </div>
+  </div>
+
+  <header class="bridge-topbar">
+    <div class="bridge-brand">
+      <span class="badge">USS-ATLAS</span>
+      <strong id="sys-name">太阳前哨 · Sol Outpost</strong>
+      <small id="sys-spec">G2V 黄矮星</small>
+    </div>
+    <div class="bridge-actions">
+      <div class="scale-switch" role="group" aria-label="宇宙尺度视角">
+        <button data-scale="cruise" class="is-active" title="星舰近景巡航视角 [1]">星舰</button>
+        <button data-scale="bridge" title="3D 真实舰桥内部第一人称视角 [B]">舰桥</button>
+        <button data-scale="system" title="整个星系全景俯瞰 [2]">星系</button>
+        <button data-scale="galaxy" title="整个河系宏观视角 [3]">河系</button>
+      </div>
+      <span class="pill" id="discover-count">已扫描奇观: 0</span>
+      <button id="btn-colony" class="btn-ghost" title="帝国核心复合太空殖民地分区导览 [G]">殖民地 [G]</button>
+      <button id="btn-deepspace" class="btn-ghost" title="开启/关闭可观测河外深空宇宙 [O]">深空观测 [O]</button>
+      <button id="btn-cam" class="btn-ghost" title="切换电影机位">机位·巡航 [C]</button>
+      <button id="btn-quality" class="btn-ghost" title="切换画质档位">画质·电影</button>
+      <button id="btn-audio" class="btn-ghost" title="舰桥音效">声音·关</button>
+      <button id="btn-starmap" class="btn-primary">星图 / 跃迁 [M]</button>
+    </div>
+  </header>
+
+  <aside id="starmap-drawer" class="starmap-drawer" hidden>
+    <div class="drawer-head">
+      <strong>星海星图 · 选择跃迁目标</strong>
+      <button id="btn-close-map" class="btn-ghost">关闭</button>
+    </div>
+    <div id="starmap-list" class="starmap-list"></div>
+  </aside>
+
+  <section id="scan-toast" class="scan-toast" hidden>
+    <div class="scan-head">
+      <span id="scan-kind" class="scan-kind">天体解析</span>
+      <strong id="scan-title">新地球 3 号</strong>
+      <small id="scan-dist">68m</small>
+    </div>
+    <p id="scan-desc"></p>
+    <div id="encounter-choices" class="encounter-choices" hidden></div>
+  </section>
+
+  <div id="warp-banner" class="warp-banner" hidden>
+    <strong id="warp-title">曲速引擎充能中...</strong>
+    <small id="warp-sub">正在锁定亚空间航道</small>
+  </div>
+
+  <button id="btn-exit-scenic" class="btn-scenic-exit" hidden title="退出观星并显示控件 [C]">显示控件 [C]</button>
+
+  <footer class="bridge-controls">
+    <div class="helm-group">
+      <button class="helm-btn" data-turn="left" title="W 前进 · S 先取消巡航刹停，再按倒车 · K 刹停 · 左键拖动操舵 · 右键环顾 · 方向键转向 · Shift 微调" aria-label="左移">◀ 左移 [A]</button>
+      <div class="impulse-bar" aria-label="冲量档位">
+        <button data-imp="0" title="取消巡航并刹停 [K]">刹停 [K]</button>
+        <button data-imp="1" class="is-active">1/4</button>
+        <button data-imp="2">1/2</button>
+        <button data-imp="3">全速</button>
+      </div>
+      <button class="helm-btn" data-turn="right" aria-label="右移">右移 [D] ▶</button>
+      <button class="helm-btn" data-turn="up" aria-label="爬升" title="垂直爬升 [Space]">▲ 升 [Space]</button>
+      <button class="helm-btn" data-turn="down" aria-label="下降" title="垂直下降 [Z]">▼ 降 [Z]</button>
+      <div class="time-bar" role="group" aria-label="公转时间流速" title="公转时间流速 [T]">
+        <button data-timescale="0" title="暂停公转">⏸</button>
+        <button data-timescale="1" class="is-active" title="1× 优雅公转">1×</button>
+        <button data-timescale="10" title="10× 开普勒加速">10×</button>
+        <button data-timescale="50" title="50× 极速公转">50×</button>
+      </div>
+    </div>
+    <div class="ops-group">
+      <button id="btn-landing-shuttle" class="btn-ghost" hidden>放飞登陆艇 [L]</button>
+      <button id="btn-shield" class="btn-ghost">护盾 [Q]</button>
+      <div class="weapon-switch" role="group" aria-label="轨道武器模式" title="切换轨道武器模式 [X]">
+        <button data-weapon="beam" class="is-active" title="高能轨道光束">光束</button>
+        <button data-weapon="kinetic" title="动能投射弹头">动能</button>
+      </div>
+      <button id="btn-phaser" class="btn-phaser">轨道开火 [F]</button>
+      <button id="btn-repair" class="btn-ghost btn-repair" hidden title="修复星球表面弹坑">修复弹坑 (0)</button>
+      <button id="btn-scan" class="btn-scan">扫描 [E]</button>
+      <button id="btn-warp-next" class="btn-warp">跃迁 [V]</button>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/explore/explore-app.js"></script>
+</body>
+</html>
