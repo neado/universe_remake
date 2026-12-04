@@ -1055,6 +1055,38 @@ button:active:not(:disabled) { filter: brightness(1.16); }
   gap: 6px;
   flex: 0 0 auto;
 }
+.entry-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 6px 11px;
+  border: 1px solid rgba(120, 228, 216, 0.38);
+  border-radius: 8px;
+  background: rgba(6, 22, 28, 0.82);
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+.entry-link:hover {
+  border-color: rgba(120, 228, 216, 0.8);
+  color: var(--ink);
+  background: rgba(120, 228, 216, 0.16);
+}
+.entry-link--combat {
+  border-color: rgba(242, 179, 103, 0.42);
+  color: var(--amber);
+  background: rgba(24, 15, 8, 0.78);
+}
+.entry-link--combat:hover {
+  border-color: rgba(242, 179, 103, 0.85);
+  color: #fff3df;
+  background: rgba(242, 179, 103, 0.18);
+}
 .icon-btn {
   min-width: 34px;
   min-height: 34px;
