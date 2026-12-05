@@ -49,6 +49,7 @@ export const STAR_SYSTEMS = [
       { id: 'imp-star', name: '帝国主序恒星', kind: 'G2V 暖白主序星', pos: [-980, 140, -1080], radius: 192, color: 0xfff2dc, isStarAnchor: true, desc: '为帝国核心星系提供稳定光热的 G2V 主序恒星。' },
       { id: 'imp-ecum', name: '新科洛桑都市星', kind: '轨道都市行星', planetType: 'ecumenopolis', pos: [365.3, -142.0, -461.6], radius: 420, systemScale: 0.038, planetStarPos: [-980, 140, -1080], color: 0x1e3a5f, hasOrbitalRing: false, desc: '严格按真实太阳光切割的温柔晨昏线，暗面铺满紧随晨昏线展开的 Voronoi 蛛网城市主干道与星点枢纽。', encounter: { title: '帝国轨道空管频道', prompt: '轨道殖民城市主控塔向探索旗舰发送深空出港许可，是否同步全港航道交通遥测？', choices: ['接入殖民港交通遥测 (+150 数据)', '维持静默出港观察'] } },
       { id: 'imp-station', name: '阿特拉斯神堡星港', kind: '五悬臂神堡轨道都市与自转离心环', pos: [-12, 5, -152], radius: 62, color: 0xeef3f9, isStation: true, warmStation: true, showHoloGates: false, desc: '中央碧蓝水景环托起高耸白金双峰议会主塔，向外舒展五条摩天楼灯海城市悬臂并环绕 360° 封闭自转离心重力居住环。' },
+      { id: 'imp-elysanthem', name: 'Elysanthem · 准晶环城圣殿', kind: '三叶测地线数学环城与黄金分割星核', pos: [-245, 28, -95], radius: 64, color: 0xfde68a, isElysanthem: true, showHoloGates: false, desc: '由三条零穿模交替互锁的三叶测地线环带与中央 L1–L4 黄金分割 φ≈1.618 多层开放式准晶发光星核构筑的数学环城奇观。', encounter: { title: 'Elysanthem 准晶共振信标', prompt: '测地线环带探测到中心四层星形多面体核心正以 φ 黄金比率谐波脉动，是否同步采集准晶光谱与拓扑曲率数据？', choices: ['采集准晶光谱谐波 (+220 数据)', '校准环带测地线航向'] } },
       { id: 'imp-inner-lava', name: '赫菲斯托斯内星', kind: '近轨熔岩岩石行星', planetType: 'lava', planetVariant: 0, pos: [-1490, 118, -740], radius: 11.5, color: 0xea580c, desc: '紧邻主星内轨的高温熔岩世界，表面裂谷喷涌橘红岩浆。' },
       { id: 'imp-desert', name: '赤沙边防行星', kind: '荒漠大峡谷行星', planetType: 'desert', pos: [-1840, 82, -1620], radius: 14.0, color: 0xc96b38, desc: '帝国中轨干燥沙海行星，遍布风蚀峡谷与采矿基地。' },
       { id: 'imp-moon', name: '苍白要塞卫星', kind: '环形山灰岩伴生卫星', planetType: 'moon', parentId: 'imp-desert', pos: [-1792, 92, -1586], radius: 3.1, color: 0x9aa3b2, desc: '布满古老撞击环形山与放射状溅射纹的帝国高轨天然卫星。' },
@@ -230,7 +231,7 @@ export const STAR_SYSTEMS = [
 ];
 
 export class ExploreScene {
-  constructor(canvas, { starshipUrl = null, shuttleUrl = null, stationUrl = null, stargateUrl = null, frigateUrl = null, colonyFleetUrl = null, outpostUrl = null, colonyComplexUrl = null, portDockArmUrl = null, portBearingHubUrl = null, biosphereTerrain = null, onStateChange = null } = {}) {
+  constructor(canvas, { starshipUrl = null, shuttleUrl = null, stationUrl = null, stargateUrl = null, frigateUrl = null, colonyFleetUrl = null, outpostUrl = null, colonyComplexUrl = null, portDockArmUrl = null, portBearingHubUrl = null, elysanthemUrl = null, biosphereTerrain = null, onStateChange = null } = {}) {
     this.canvas = canvas;
     this.starshipUrl = starshipUrl;
     this.shuttleUrl = shuttleUrl;
@@ -242,6 +243,7 @@ export class ExploreScene {
     this.colonyComplexUrl = colonyComplexUrl;
     this.portDockArmUrl = portDockArmUrl;
     this.portBearingHubUrl = portBearingHubUrl;
+    this.elysanthemUrl = elysanthemUrl;
     this.biosphereTerrain = biosphereTerrain;
     this.onStateChange = onStateChange;
 
@@ -269,9 +271,9 @@ export class ExploreScene {
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     this.bloomPass = new UnrealBloomPass(
       new THREE.Vector2(window.innerWidth, window.innerHeight),
-      0.12, // 极克制泛光，仅服务恒星高动态核与微点
-      0.24, // 紧致半径，绝不漫射泛白白瓷装甲
-      1.85, // 严格 HDR 阈值，杜绝普通金属反光溢光
+      0.24, // 电影级柔和辉光，点亮准晶星核、金丝电路与珍珠金边
+      0.42, // 柔顺光晕半径，避免发白过曝
+      1.15, // 精准 HDR 阈值，仅高光/星芒与万家灯火触发泛光
     );
     this.composer.addPass(this.bloomPass);
     this.outputPass = new OutputPass();
@@ -333,6 +335,20 @@ export class ExploreScene {
     this.flybyTime = 0;
     this.flybyManual = false;
     this._camLookTarget = new THREE.Vector3(0, 0.6, 14);
+
+    // 靠近 6,000 km 母港巨环时的电影级「入环震撼视角」可开关选项
+    this.ringEntryAssist = true;
+    this.ringEntryBlend = 0;
+    this.ringEntryManualHold = 0;
+    this.ringEntryInAir = false;
+    this.ringEntryCrossFlash = 0;
+    this.ringEntryNotice = null;
+    this._prevShipRingY = null;
+    this.ringShieldUniforms = null;
+    this.ringAirUniforms = null;
+    this.starshipRingPivot = null;
+    this.starshipRibbons = [];
+    this.ringDive = { active: false, u: 0, dur: 28.0, paused: false };
 
     this.warpState = 'idle';
     this.warpTimer = 0;
@@ -1266,20 +1282,103 @@ export class ExploreScene {
     if (this.starshipUrl) {
       loader.load(this.starshipUrl, (gltf) => {
         const model = gltf.scene;
-        model.scale.setScalar(1.15);
+        model.scale.setScalar(1.22);
+        this.quasicrystalCoreParts = {};
+        this.starshipCoreGlowMats = [];
+        this.starshipRibbonMats = [];
+        this.starshipRibbons = [];
+        const ribbonPivot = new THREE.Group();
+        ribbonPivot.name = 'Starship_RibbonPivot';
+        model.add(ribbonPivot);
+        this.starshipRingPivot = ribbonPivot;
         model.traverse((o) => {
-          if (o.isMesh && o.material?.emissive) {
-            if (o.material.name?.includes('WarpGlow')) {
-              o.material.emissiveIntensity = 0.72;
-              this.warpGlowMats.push(o.material);
-            } else if (o.material.name?.includes('WindowGlow')) {
-              o.material.emissive.setHex(0xffebd2);
+          if (o.name && o.name.startsWith('Starship_Ribbon_')) {
+            this.starshipRibbons.push(o);
+          } else if (o.name === 'Core_Shell_Outer') this.quasicrystalCoreParts.outer = o;
+          else if (o.name === 'Core_Star_Mid') this.quasicrystalCoreParts.mid = o;
+          else if (o.name === 'Core_Star_Inner') this.quasicrystalCoreParts.inner = o;
+          else if (o.name === 'Core_Singularity') this.quasicrystalCoreParts.singularity = o;
+          else if (o.name === 'Core_Rays') this.quasicrystalCoreParts.rays = o;
+          else if (o.name === 'Core_IonGimbal_A') this.quasicrystalCoreParts.gimbalA = o;
+          else if (o.name === 'Core_IonGimbal_B') this.quasicrystalCoreParts.gimbalB = o;
+
+          if (o.isMesh && o.material) {
+            const mName = o.material.name || '';
+            if (mName.includes('Starship_PearlSilk')) {
               o.material.emissiveIntensity = 1.25;
-            } else if (o.material.name?.includes('DeflectorGlow') || o.material.name?.includes('BussardGlow')) {
-              o.material.emissiveIntensity = 0.82;
+              o.material.envMapIntensity = 1.55;
+              this.starshipRibbonMats.push(o.material);
+              this.warpGlowMats.push(o.material);
+            } else if (mName.includes('CoreGlow') || mName.includes('RayGlow') || mName.includes('IonGlow')) {
+              o.material.emissiveIntensity = 3.1;
+              this.starshipCoreGlowMats.push(o.material);
+              this.warpGlowMats.push(o.material);
+            } else if (mName.includes('GoldFrame')) {
+              o.material.emissiveIntensity = 0.95;
+              this.starshipCoreGlowMats.push(o.material);
             }
           }
         });
+        for (const rib of this.starshipRibbons) {
+          ribbonPivot.add(rib);
+        }
+
+        // Radiant 8-point golden starflare at the center of the quasicrystal starship (matches reference 7)
+        const sfCanv = document.createElement('canvas');
+        sfCanv.width = 256;
+        sfCanv.height = 256;
+        const sctx = sfCanv.getContext('2d');
+        const sg = sctx.createRadialGradient(128, 128, 2, 128, 128, 92);
+        sg.addColorStop(0.0, 'rgba(255,255,248,1.0)');
+        sg.addColorStop(0.16, 'rgba(255,232,168,0.86)');
+        sg.addColorStop(0.44, 'rgba(255,190,92,0.22)');
+        sg.addColorStop(0.76, 'rgba(255,160,50,0.03)');
+        sg.addColorStop(1.0, 'rgba(255,160,50,0.0)');
+        sctx.fillStyle = sg;
+        sctx.fillRect(0, 0, 256, 256);
+        sctx.save();
+        sctx.translate(128, 128);
+        for (let k = 0; k < 4; k += 1) {
+          sctx.rotate(Math.PI / 4);
+          const lg = sctx.createLinearGradient(-104, 0, 104, 0);
+          lg.addColorStop(0.0, 'rgba(255,220,140,0)');
+          lg.addColorStop(0.46, 'rgba(255,242,195,0.68)');
+          lg.addColorStop(0.5, 'rgba(255,255,250,0.98)');
+          lg.addColorStop(0.54, 'rgba(255,242,195,0.68)');
+          lg.addColorStop(1.0, 'rgba(255,220,140,0)');
+          sctx.fillStyle = lg;
+          sctx.fillRect(-104, k % 2 === 0 ? -2.2 : -1.1, 208, k % 2 === 0 ? 4.4 : 2.2);
+        }
+        sctx.restore();
+        const sfTex = new THREE.CanvasTexture(sfCanv);
+        sfTex.colorSpace = THREE.SRGBColorSpace;
+        const coreFlare = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: sfTex,
+          color: 0xffe8b2,
+          transparent: true,
+          opacity: 0.88,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        }));
+        coreFlare.scale.set(1.9, 1.9, 1);
+        model.add(coreFlare);
+        this.starshipCoreFlare = coreFlare;
+
+        // Subtle golden-white wake cone tapering toward stern (+Z) for clear heading readability
+        const wakeGeo = new THREE.ConeGeometry(0.14, 2.8, 16, 1, true);
+        wakeGeo.rotateX(Math.PI / 2);
+        wakeGeo.translate(0, 0, 2.1);
+        const wakeMat = new THREE.MeshBasicMaterial({
+          color: 0xffdf9a,
+          transparent: true,
+          opacity: 0.16,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+        });
+        this.starshipWakeCone = new THREE.Mesh(wakeGeo, wakeMat);
+        model.add(this.starshipWakeCone);
+
         this.carrierModel = model;
         this.shipGroup.add(model);
       });
@@ -1822,7 +1921,7 @@ export class ExploreScene {
     return this._megaAtlas;
   }
 
-  // 第 3 期（零穿模 · 电影级细节 · 可进入航道）：奥尼尔-斯坦福超巨型生态殖民综合体 + 24 根悬索太空电梯超级锚塔
+  // 28,000 x 700 km (Width:Diameter = 1:40, D:L = 40:1) 珍珠象牙白旋转母港（世界尺度 1 单位 = 10 km -> D=2800, R=1400, L=70）
   #attachColonyComplex(stationGroup) {
     this.colonyDistricts = [];
     this.elevatorCars = [];
@@ -1831,7 +1930,6 @@ export class ExploreScene {
     stationGroup.add(complex);
     this.portComplex = complex;
 
-    const megaAtlas = this.#getMegastructureAtlas();
     if (!this._orbitalSpaceEnv && this.renderer) {
       this._orbitalSpaceEnv = createOrbitalSpaceEnv(THREE, this.renderer);
     }
@@ -1842,575 +1940,365 @@ export class ExploreScene {
       this._sciFiFacadeAtlas = createSciFiFacadeAtlas(THREE);
     }
 
-    // 1. 与 build_colony_complex.py 100% 严格对齐的无穿模三维坐标
-    const oc = new THREE.Vector3(-265, 42, -35);
+    // 母港中心与轴向（与都市星 (260,-23,-163), R=195 保持 >820 单位净空）
+    const oc = new THREE.Vector3(-2150, 140, -320);
     const axThree = new THREE.Vector3(0.38, 0.16, -0.91).normalize();
-    const uThree = new THREE.Vector3(axThree.x, axThree.z, -axThree.y)
-      .cross(new THREE.Vector3(0, 0, 1))
-      .normalize();
-    // Three.js 与 axThree 正交的双横轴基
-    const tSideA = new THREE.Vector3(0, 1, 0).cross(axThree).normalize();
-    const tSideB = new THREE.Vector3().crossVectors(axThree, tSideA).normalize();
+    const ringQuat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), axThree);
+    const ringRoot = new THREE.Group();
+    ringRoot.position.copy(oc);
+    ringRoot.quaternion.copy(ringQuat);
+    complex.add(ringRoot);
+    this.homeportRingRoot = ringRoot;
+    this.homeportCenterLocal = oc.clone();
+    this.homeportAxisLocal = axThree.clone();
 
     const planetLocalC = new THREE.Vector3(260, -23, -163);
-    const radOut = new THREE.Vector3(-0.52, 0.55, 0.65).normalize();
-    const elevAnchor = planetLocalC.clone().addScaledVector(radOut, 195.0 + 72.0);
-    const elevDir = radOut.clone().negate(); // 严格垂直指向都市星地表
-
-    // 三点冷暖轨道照明：暖白主太阳光 + 行星侧天蓝反光补光 + 暖金轮廓光
-    const megaKeyLight = new THREE.DirectionalLight(0xfff0d4, 2.35);
-    megaKeyLight.position.set(-420, 260, 220);
+    const megaKeyLight = new THREE.DirectionalLight(0xfff1d6, 1.55);
+    megaKeyLight.position.set(-2200, 900, 1200);
     complex.add(megaKeyLight);
 
-    const megaPlanetBounce = new THREE.DirectionalLight(0x5fa8e8, 1.25);
+    const megaPlanetBounce = new THREE.DirectionalLight(0x4b94e0, 0.52);
     megaPlanetBounce.position.copy(planetLocalC);
     complex.add(megaPlanetBounce);
 
-    const megaWarmRim = new THREE.DirectionalLight(0xffd9a0, 0.95);
-    megaWarmRim.position.set(180, 220, 320);
+    const megaWarmRim = new THREE.DirectionalLight(0xffcb78, 0.92);
+    megaWarmRim.position.set(800, 600, 900);
     complex.add(megaWarmRim);
 
-    // 2. 加载 Blender 4.2 导出的零穿模超巨构 GLB（colony-complex.glb）
     if (this.colonyComplexUrl) {
       getSharedGLTFLoader().load(this.colonyComplexUrl, (gltf) => {
         const model = gltf.scene;
         model.traverse((o) => {
           if (!o.isMesh || !o.material) return;
           const mName = o.material.name || o.name || '';
-          if (mName.includes('Titan_CityLit')) {
-            o.material.map = megaAtlas.map;
-            o.material.bumpMap = megaAtlas.bumpMap;
-            o.material.bumpScale = 0.024;
-            o.material.emissiveMap = megaAtlas.emissiveMap;
-            o.material.emissive = new THREE.Color(0xffdfa0);
-            o.material.emissiveIntensity = 0.62;
-            o.material.color.setHex(0xc4cfdc);
-            o.material.metalness = 0.48;
-            o.material.roughness = 0.44;
-            o.material.flatShading = false;
-            o.material.envMapIntensity = 0.95;
-            o.material.needsUpdate = true;
-          } else if (mName.includes('Port_Glazing')) {
-            // Custom Fresnel glazing: crystal-clear front view, sky-blue rim at grazing angles.
-            if (!this._fresnelGlazingMat) {
-              this._fresnelGlazingMat = createFresnelGlazingMaterial(THREE);
-            }
-            o.material = this._fresnelGlazingMat;
-          } else if (mName.includes('Port_Ceramic')) {
-            o.material.color.setHex(0x697685);
-            o.material.metalness = 0.46;
-            o.material.roughness = 0.42;
-            o.material.needsUpdate = true;
-          } else if (mName.includes('Port_Bridge')) {
-            o.material.color.setHex(0x555f6b);
-            o.material.metalness = 0.42;
-            o.material.roughness = 0.48;
-            o.material.needsUpdate = true;
-          } else if (mName.includes('Port_HabitatWindows')) {
-            o.material.emissiveIntensity = Math.max(o.material.emissiveIntensity || 0, 0.72);
-            o.material.needsUpdate = true;
-          } else if (mName.includes('Port_HangarWarm')) {
-            o.material.emissiveIntensity = 0.88;
-            o.material.needsUpdate = true;
-          } else if (mName.includes('Port_Waterfall')) {
-            o.material.emissiveIntensity = 0.38;
-            o.material.needsUpdate = true;
-          } else if (mName.includes('Port_CraneYellow')) {
-            o.material.metalness = 0.48;
-            o.material.roughness = 0.36;
-            o.material.needsUpdate = true;
-          } else if (mName.includes('SciFi_TrimSheet')) {
-            for (const tex of [o.material.map, o.material.normalMap, o.material.roughnessMap, o.material.metalnessMap, o.material.aoMap, o.material.emissiveMap]) {
+          if (mName.includes('Ring_PearlShell')) {
+            o.material.metalness = 0.14;
+            o.material.roughness = 0.22;
+            o.material.emissiveIntensity = 1.32;
+            o.material.envMapIntensity = 1.55;
+            for (const tex of [o.material.map, o.material.emissiveMap]) {
               if (tex) {
                 tex.wrapS = THREE.RepeatWrapping;
-                tex.wrapT = THREE.ClampToEdgeWrapping;
+                tex.anisotropy = 16;
+                tex.repeat.set(3, 1);
                 tex.needsUpdate = true;
               }
             }
-            if (o.material.normalScale) o.material.normalScale.set(1.35, 1.35);
+            // 注入视角菲涅尔暖金边缘辉光 + 珍珠丝绸光泽，还原参考图 1 温润发光边缘
+            o.material.onBeforeCompile = (shader) => {
+              shader.fragmentShader = shader.fragmentShader.replace(
+                '#include <dithering_fragment>',
+                `
+                  vec3 pearlN = normalize(vNormal);
+                  vec3 pearlV = normalize(vViewPosition);
+                  float pearlFresnel = pow(1.0 - clamp(abs(dot(pearlN, pearlV)), 0.0, 1.0), 2.35);
+                  vec3 warmRimCol = vec3(1.0, 0.86, 0.56);
+                  gl_FragColor.rgb += warmRimCol * pearlFresnel * 0.62;
+                  #include <dithering_fragment>
+                `,
+              );
+            };
+            o.material.customProgramCacheKey = () => 'Ring_PearlShell_FresnelRim_v1';
+            o.material.needsUpdate = true;
+          } else if (mName.includes('Ring_InnerMasterplan')) {
+            o.material.metalness = 0.36;
+            o.material.roughness = 0.42;
+            o.material.emissiveIntensity = 1.65;
             o.material.envMapIntensity = 1.25;
-            o.material.emissiveIntensity = 1.35;
-            o.material.needsUpdate = true;
-          } else if (mName.includes('Port_Water')) {
-            o.material.metalness = 0.28;
-            o.material.roughness = 0.15;
-            o.material.clearcoat = 0.72;
-            o.material.needsUpdate = true;
-          } else if (mName.includes('Titan_Dark') || mName.includes('Truss_Steel')) {
-            if (!o.material.map) {
-              o.material.map = megaAtlas.map;
-              o.material.color.setHex(mName.includes('Truss') ? 0x6b7a8c : 0x7a8899);
+            for (const tex of [o.material.map, o.material.emissiveMap]) {
+              if (tex) {
+                tex.wrapS = THREE.RepeatWrapping;
+                tex.wrapT = THREE.ClampToEdgeWrapping;
+                tex.anisotropy = 16;
+                tex.repeat.set(64, 1);
+                tex.needsUpdate = true;
+              }
             }
-            o.material.bumpMap = megaAtlas.bumpMap;
-            o.material.bumpScale = 0.06;
-            o.material.metalness = 0.44;
-            o.material.roughness = 0.52;
-            o.material.flatShading = false;
-            o.material.envMapIntensity = 1.05;
             o.material.needsUpdate = true;
-          } else if (mName.includes('Medical_Silver')) {
-            o.material.map = megaAtlas.map;
-            o.material.bumpMap = megaAtlas.bumpMap;
-            o.material.bumpScale = 0.05;
-            o.material.emissiveMap = megaAtlas.emissiveMap;
-            o.material.emissive = new THREE.Color(0x99f6e4);
-            o.material.emissiveIntensity = 0.28;
-            o.material.color.setHex(0xdbe4ee);
-            o.material.metalness = 0.56;
-            o.material.roughness = 0.28;
+          } else if (mName.includes('Port_Glazing')) {
+            if (o.name === 'Ring_Fresnel_Shield') {
+              // 移除冗余的内壁整圈毛玻璃遮罩，确保环内空气腔体视野完全清澈
+              o.visible = false;
+            } else {
+              if (!this._fresnelGlazingMat) {
+                this._fresnelGlazingMat = createFresnelGlazingMaterial(THREE);
+              }
+              o.material = this._fresnelGlazingMat;
+            }
+          } else if (mName.includes('Port_BearingField')) {
+            o.material.color.setHex(0x88dcff);
+            o.material.emissive.setHex(0x4bc0ff);
+            o.material.transparent = true;
+            o.material.opacity = 0.24;
+            o.material.blending = THREE.AdditiveBlending;
+            o.material.side = THREE.DoubleSide;
+            o.material.depthWrite = false;
+            o.material.emissiveIntensity = 0.92;
             o.material.needsUpdate = true;
-          } else if (mName.includes('Smelter') || mName.includes('Farm') || mName.includes('Aqua') || mName.includes('Nav_')) {
-            o.material.emissiveIntensity = mName.includes('Nav_') ? 2.0 : 0.65;
+            // Golden-ratio harmonic counter-rotation for coaxial bearing rings
+            if (o.name.includes('Ring_Bearing_Coax')) {
+              const tier = o.name.endsWith('_0') ? 0 : (o.name.endsWith('_1') ? 1 : 2);
+              const omega = [0.06, -0.06 / 1.618, 0.06 / (1.618 * 1.618)][tier];
+              this.animatedObjects.push({ update(dt) { o.rotation.y += omega * dt; } });
+            }
+          } else if (mName.includes('Port_HangarWarm')) {
+            o.material.emissiveIntensity = 1.95;
+            o.material.needsUpdate = true;
           }
         });
-        // The previous continuous procedural shell hid the new separated glass bays.
-        if (this.proceduralBioGlass) this.proceduralBioGlass.visible = false;
+
         this.cityStats = populateOrbitalPortCity({
           THREE,
-          complex,
+          ringRoot,
           model,
-          oc,
-          axThree,
-          tSideA,
-          tSideB,
           facadeAtlas: this._sciFiFacadeAtlas,
           animatedObjects: this.animatedObjects,
         });
-        complex.add(model);
+        ringRoot.add(model);
       });
     }
 
-    // 2b. 挂载 Hunyuan3D 生成的高精 PBR 停泊对接臂（外置 R=41.5，不占中央航道）与重型轴承枢纽模块
-    if (this.portDockArmUrl) {
-      getSharedGLTFLoader().load(this.portDockArmUrl, (gltf) => {
-        const src = gltf.scene;
-        src.traverse((o) => {
-          if (o.isMesh && o.material) {
-            for (const tex of [o.material.map, o.material.normalMap, o.material.roughnessMap, o.material.metalnessMap, o.material.aoMap, o.material.emissiveMap]) {
-              if (tex) {
-                tex.wrapS = THREE.RepeatWrapping;
-                tex.wrapT = THREE.ClampToEdgeWrapping;
-                tex.needsUpdate = true;
-              }
-            }
-            if (o.material.normalScale) o.material.normalScale.set(1.35, 1.35);
-            o.material.envMapIntensity = 1.25;
-            o.material.emissiveIntensity = 1.35;
-            o.material.needsUpdate = true;
-          }
-        });
-        for (let di = 0; di < 4; di += 1) {
-          const ang = (di / 4) * Math.PI * 2 + 0.35;
-          const rDir = tSideA.clone().multiplyScalar(Math.cos(ang)).addScaledVector(tSideB, Math.sin(ang));
-          const armClone = src.clone();
-          const axOff = di % 2 === 0 ? 18.0 : 118.0;
-          armClone.position.copy(oc).addScaledVector(axThree, axOff).addScaledVector(rDir, 41.5);
-          armClone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, -1), rDir);
-          armClone.scale.setScalar(18.0);
-          complex.add(armClone);
-        }
-      });
-    }
-    if (this.portBearingHubUrl) {
-      getSharedGLTFLoader().load(this.portBearingHubUrl, (gltf) => {
-        const src = gltf.scene;
-        src.traverse((o) => {
-          if (o.isMesh && o.material) {
-            for (const tex of [o.material.map, o.material.normalMap, o.material.roughnessMap, o.material.metalnessMap, o.material.aoMap, o.material.emissiveMap]) {
-              if (tex) {
-                tex.wrapS = THREE.RepeatWrapping;
-                tex.wrapT = THREE.ClampToEdgeWrapping;
-                tex.needsUpdate = true;
-              }
-            }
-            if (o.material.normalScale) o.material.normalScale.set(1.35, 1.35);
-            o.material.envMapIntensity = 1.25;
-            o.material.emissiveIntensity = 1.35;
-            o.material.needsUpdate = true;
-          }
-        });
-        for (const [axOff, ang, rad] of [[126.0, 0.52, 41.0], [-22.0, 2.62, 91.5]]) {
-          const rDir = tSideA.clone().multiplyScalar(Math.cos(ang)).addScaledVector(tSideB, Math.sin(ang));
-          const hubClone = src.clone();
-          hubClone.position.copy(oc).addScaledVector(axThree, axOff).addScaledVector(rDir, rad);
-          hubClone.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), rDir);
-          hubClone.scale.setScalar(16.0);
-          complex.add(hubClone);
-        }
-      });
-    }
-
-    // 3. 奥尼尔全景弧窗生态圆筒（长度 116，R=34.5；前后端全敞开 R=24 通航空腔！）
-    const cylStart = 12.0;
-    const cylLen = 116.0;
-    const bioCylCenter = oc.clone().addScaledVector(axThree, cylStart + cylLen * 0.5);
-    const bioCylQuat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), axThree);
-    const bioUniforms = { uTime: { value: 0 } };
-
-    // A. 内壁高精写实卫星地貌 Shader（自然深林/灰褐山脉/河网/夜间金灯聚落，彻底去除假荧光绿）
-    const bioInterior = new THREE.Mesh(
-      new THREE.CylinderGeometry(34.6, 34.6, cylLen - 8.0, 64, 1, true),
-      new THREE.ShaderMaterial({
-        uniforms: bioUniforms,
-        side: THREE.BackSide,
-        vertexShader: `
-          varying vec2 vUv;
-          varying vec3 vN;
-          void main(){
-            vUv = uv;
-            vN = normalize(normalMatrix * normal);
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-          }
-        `,
-        fragmentShader: `
-          uniform float uTime;
-          varying vec2 vUv;
-          varying vec3 vN;
-          float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-          float noise(vec2 p){
-            vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
-            return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y);
-          }
-          float fbm(vec2 p){ float v=0.0, a=0.5; for(int i=0;i<5;i++){ v+=a*noise(p); p*=2.06; a*=0.5; } return v; }
-          void main(){
-            vec2 uv = vec2(vUv.x * 16.0, vUv.y * 10.0);
-            float warp = fbm(uv * 1.15);
-            float elev = fbm(uv * 2.1 + vec2(warp * 1.5, -warp * 1.2));
-            float river = 1.0 - smoothstep(0.015, 0.065, abs(fbm(uv * 1.45 + vec2(0.0, warp * 1.3)) - 0.50));
-
-            vec3 forestDeep = vec3(0.045, 0.145, 0.068);
-            vec3 valleyGreen = vec3(0.115, 0.275, 0.115);
-            vec3 rockRidge = vec3(0.26, 0.25, 0.22);
-            vec3 col = mix(forestDeep, valleyGreen, smoothstep(0.28, 0.62, elev));
-            col = mix(col, rockRidge, smoothstep(0.66, 0.86, elev));
-            col = mix(col, vec3(0.045, 0.22, 0.38), river * 0.90);
-
-            float cityMask = smoothstep(0.58, 0.78, fbm(uv * 1.1 + vec2(3.8, 1.4))) * (1.0 - river);
-            float roadGrid = step(0.74, fract(uv.x * 18.0)) + step(0.74, fract(uv.y * 18.0));
-            float lamp = step(0.45, hash(floor(uv * 22.0)));
-            vec3 cityCol = mix(vec3(0.22, 0.26, 0.32), vec3(1.18, 0.82, 0.38), clamp(roadGrid * lamp, 0.0, 1.0));
-            col = mix(col, cityCol, cityMask * 0.84);
-
-            float cloud = smoothstep(0.56, 0.84, fbm(uv * 2.6 + vec2(uTime * 0.012, 0.0)));
-            col = mix(col, vec3(0.76, 0.84, 0.92), cloud * 0.07);
-            float endShade = smoothstep(0.0, 0.10, vUv.y) * smoothstep(1.0, 0.90, vUv.y);
-            col *= (0.55 + 0.55 * endShade);
-            gl_FragColor = vec4(col, 1.0);
-            #include <tonemapping_fragment>
-            #include <colorspace_fragment>
-          }
-        `,
-      }),
-    );
-    bioInterior.position.copy(bioCylCenter);
-    bioInterior.quaternion.copy(bioCylQuat);
-    complex.add(bioInterior);
-    this.animatedObjects.push({ uniformTime: bioUniforms.uTime });
-
-    // 若存在高精度烘焙地貌 PBR 贴图，异步升级内壁为带法线波纹与道路网格的真实材质
-    if (this.biosphereTerrain?.color) {
-      const texLoader = new THREE.TextureLoader();
-      const loadBioTex = (url, isColor = false) => new Promise((res) => {
-        if (!url) { res(null); return; }
-        texLoader.load(url, (t) => {
-          if (isColor) t.colorSpace = THREE.SRGBColorSpace;
-          t.wrapS = THREE.RepeatWrapping;
-          t.wrapT = THREE.RepeatWrapping;
-          t.center.set(0.5, 0.5);
-          t.rotation = Math.PI / 2;
-          t.needsUpdate = true;
-          res(t);
-        }, undefined, () => res(null));
-      });
-      Promise.all([
-        loadBioTex(this.biosphereTerrain.color, true),
-        loadBioTex(this.biosphereTerrain.normal, false),
-        loadBioTex(this.biosphereTerrain.rough, false),
-      ]).then(([cMap, nMap, rMap]) => {
-        if (!cMap) return;
-        bioInterior.material = new THREE.MeshStandardMaterial({
-          side: THREE.BackSide,
-          map: cMap,
-          normalMap: nMap || null,
-          normalScale: new THREE.Vector2(1.4, 1.4),
-          roughnessMap: rMap || null,
-          roughness: 0.92,
-          metalness: 0.08,
-          envMapIntensity: 0.9,
-        });
-        bioInterior.material.needsUpdate = true;
-      });
-    }
-
-    // B. 生态筒内景建筑群、植被与磁浮交通由 orbital-port-city.js 在 GLB 加载后按 6 套原型实例化生成（r >= 25.8）
-
-    // C. 贯穿整座奥尼尔巨构（前端引导臂 -> 三联大环 -> 生态筒中央空腔）的 8 道青金航道引导光环（供飞船直线飞入！）
-    const guideMatCyan = new THREE.MeshBasicMaterial({ color: 0x82bac6, transparent: true, opacity: 0.22 });
-    const guideMatGold = new THREE.MeshBasicMaterial({ color: 0xd7b578, transparent: true, opacity: 0.22 });
-    const guideAxOffsets = [-115, -90, -60, -25, 10, 42, 74, 106];
-    for (let gi = 0; gi < guideAxOffsets.length; gi += 1) {
-      const gRing = new THREE.Mesh(
-        new THREE.TorusGeometry(16.5, 0.14, 6, 40),
-        gi % 2 === 0 ? guideMatCyan : guideMatGold,
-      );
-      gRing.position.copy(oc).addScaledVector(axThree, guideAxOffsets[gi]);
-      gRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), axThree);
-      gRing.userData.shuttleGuide = true;
-      gRing.visible = false;
-      complex.add(gRing);
-    }
-
-    // D. 外层高光反光弧形玻璃幕墙（掠射银蓝镜面高光 + 极高透明度展示内部 3D 城景与绿洲）
-    const bioGlass = new THREE.Mesh(
-      new THREE.CylinderGeometry(35.6, 35.6, cylLen - 6.0, 64, 1, true),
-      new THREE.MeshPhysicalMaterial({
-        color: 0xc2e6ff,
-        transparent: true,
-        opacity: 0.16,
-        roughness: 0.05,
-        metalness: 0.22,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.04,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-      }),
-    );
-    bioGlass.position.copy(bioCylCenter);
-    bioGlass.quaternion.copy(bioCylQuat);
-    complex.add(bioGlass);
-    this.proceduralBioGlass = bioGlass;
-
-    // 4. 太空电梯 48 根并行高张力金属悬索幕帘 + 星球大气电离接入光晕环 + 48 枚高速攀升轿厢流
-    const perpA = new THREE.Vector3(0, 1, 0).cross(elevDir).normalize();
-    const perpB = new THREE.Vector3().crossVectors(elevDir, perpA).normalize();
-    const tetherLen = 46.0; // 从下方分流横梁 (+33) 下延至底部云海锚座环 (+68) 并柔和延伸入云海 (+79)
-    const tetherMat = new THREE.MeshBasicMaterial({
-      color: 0xdceeff,
-      transparent: true,
-      opacity: 0.78,
-    });
-    const tetherEndpoints = [];
-    for (let ai = 0; ai < 4; ai += 1) {
-      const ang = (ai / 4) * Math.PI * 2 + 0.28;
-      const armDir = perpA.clone().multiplyScalar(Math.cos(ang)).addScaledVector(perpB, Math.sin(ang));
-      const sideDir = perpA.clone().multiplyScalar(-Math.sin(ang)).addScaledVector(perpB, Math.cos(ang));
-      for (let ti = 0; ti < 12; ti += 1) {
-        const distOut = 14.0 + ti * 2.35;
-        const sideJitter = (ti % 2 === 0 ? 1 : -1) * 1.4;
-        const topP = elevAnchor.clone()
-          .addScaledVector(armDir, distOut)
-          .addScaledVector(sideDir, sideJitter)
-          .addScaledVector(elevDir, 33.0);
-        const botP = topP.clone().addScaledVector(elevDir, tetherLen);
-        const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, tetherLen, 5), tetherMat);
-        cable.position.copy(topP).add(botP).multiplyScalar(0.5);
-        cable.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), elevDir);
-        complex.add(cable);
-        tetherEndpoints.push({ start: topP, end: botP });
-      }
-    }
-
-    // 悬索扎入新科洛桑大气云海处：柔和径向柔散大气接驳光晕（无任何生硬圆片边缘）
-    const atmoEntryPos = elevAnchor.clone().addScaledVector(elevDir, 71.0);
-    const atmoHalo = new THREE.Mesh(
-      new THREE.PlaneGeometry(78.0, 78.0),
-      new THREE.ShaderMaterial({
-        transparent: true,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-        side: THREE.DoubleSide,
-        vertexShader: `varying vec2 vUv; void main(){ vUv = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-        fragmentShader: `
-          varying vec2 vUv;
-          void main(){
-            float r = length(vUv);
-            if (r > 1.0) discard;
-            float g = exp(-r * r * 5.2) * smoothstep(1.0, 0.15, r) * 0.36;
-            gl_FragColor = vec4(vec3(0.32, 0.78, 1.15) * g, g);
-            #include <tonemapping_fragment>
-            #include <colorspace_fragment>
-          }
-        `,
-      }),
-    );
-    atmoHalo.position.copy(atmoEntryPos);
-    atmoHalo.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), elevDir);
-    complex.add(atmoHalo);
-
-    // 48 枚微米级双色高速攀升轿厢光流
-    const climberGeo = new THREE.BoxGeometry(0.38, 1.8, 0.38);
-    for (let ci = 0; ci < 48; ci += 1) {
-      const ascending = ci % 2 === 0;
-      const mat = new THREE.MeshBasicMaterial({
-        color: ascending ? new THREE.Color(1.9, 1.35, 0.55) : new THREE.Color(0.55, 1.55, 2.1),
-      });
-      const car = new THREE.Mesh(climberGeo, mat);
-      car.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), elevDir);
-      complex.add(car);
-      const tSpec = tetherEndpoints[ci % tetherEndpoints.length];
-      this.elevatorCars.push({
-        mesh: car,
-        start: tSpec.start,
-        end: tSpec.end,
-        phase: (ci * 0.23) % 1.0,
-        speed: (ascending ? -1 : 1) * (0.055 + (ci % 5) * 0.014),
-      });
-    }
-
-    // 5. 注册无穿模 6 大殖民地电影级参观与可飞入航道机位（全部对准净空开阔视野）
-    const ringSide = tSideA.clone();
-    const bioFrontTarget = oc.clone().addScaledVector(axThree, -16);
-    const tunnelEntryTarget = oc.clone().addScaledVector(axThree, -108);
-    const elevViewTarget = elevAnchor.clone().addScaledVector(elevDir, 12);
-    // Matches arm 0 and the modeled landing lane in build_colony_complex.py.
-    const armPlane = this.worldUp.clone().cross(elevDir).normalize();
-    const arm = armPlane.clone().multiplyScalar(Math.cos(0.28))
-      .addScaledVector(elevDir.clone().cross(armPlane), Math.sin(0.28));
-    const dockSide = elevDir.clone().cross(arm);
-    const drydockDeck = elevAnchor.clone().addScaledVector(elevDir, -10.4).addScaledVector(arm, 53.5);
-    this.drydockBerth = drydockDeck.clone().addScaledVector(arm, 6).addScaledVector(radOut, 1.0);
-    const podCenter = oc.clone().addScaledVector(axThree, cylStart + cylLen * 0.5);
-
-    const podDir = (idx) => {
-      const a = (idx / 3) * Math.PI * 2 + 0.52;
-      return uThree.clone().multiplyScalar(Math.cos(a)).addScaledVector(axThree.clone().cross(uThree).normalize(), Math.sin(a)).normalize();
+    // 1. 双圆形切面透明防护罩（y = +35 与 y = -35 两个直径 28,000 km 端面切口，留出中心同轴轴承通道）
+    this.ringShieldUniforms = {
+      uTime: { value: 0 },
+      uShipLocalPos: { value: new THREE.Vector3(0, 9999, 0) },
+      uCrossFlash: { value: 0 },
     };
-    // 严格复用 BlToThree 对应三条悬脊法向以定位 3 个外挂模块
-    const blSpines = [0, 1, 2].map((bi) => {
-      const a = (bi / 3) * Math.PI * 2 + 0.52;
-      const blAxVec = new THREE.Vector3(axThree.x, -axThree.z, axThree.y);
-      const blUVec = blAxVec.clone().cross(new THREE.Vector3(0, 0, 1)).normalize();
-      const blVVec = blAxVec.clone().cross(blUVec).normalize();
-      const rBl = blUVec.clone().multiplyScalar(Math.cos(a)).addScaledVector(blVVec, Math.sin(a)).normalize();
-      return new THREE.Vector3(rBl.x, rBl.z, -rBl.y).normalize();
-    });
-    const smelterTarget = podCenter.clone().addScaledVector(blSpines[0], 48.5);
-    const farmTarget = podCenter.clone().addScaledVector(blSpines[1], 48.5);
-    const medTarget = podCenter.clone().addScaledVector(blSpines[2], 48.5);
+    const endShieldMat = new THREE.ShaderMaterial({
+      uniforms: this.ringShieldUniforms,
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+      vertexShader: `
+        varying vec3 vLocalPos;
+        varying vec3 vWorldNormal;
+        varying vec3 vWorldPos;
+        void main() {
+          vLocalPos = position;
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          vWorldNormal = normalize(mat3(modelMatrix) * normal);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uShipLocalPos;
+        uniform float uCrossFlash;
+        varying vec3 vLocalPos;
+        varying vec3 vWorldNormal;
+        varying vec3 vWorldPos;
+        void main() {
+          // 双圆形切面防护罩：100% 透明不反光，仅极细外缘边界和飞船贴近穿盾瞬间产生微弱能量涟漪
+          float r = length(vLocalPos.xy);
+          float rNorm = clamp(r / 1390.0, 0.0, 1.0);
+          float outerSeal = exp(-pow((1.0 - rNorm) / 0.0018, 2.0));
+          float innerSeal = exp(-pow(rNorm / 0.0035, 2.0));
 
-    const planetNewLocal = new THREE.Vector3(377.3, -147.0, -309.6);
-    const toPlanet = planetNewLocal.clone().sub(oc);
-    const pProj = toPlanet.clone().addScaledVector(axThree, -toPlanet.dot(axThree)).normalize();
-    const viewDir0 = new THREE.Vector3().crossVectors(axThree, pProj).normalize();
-    const bioAlpha = (24 * Math.PI) / 180;
-    const bioViewDir = viewDir0.clone()
-      .multiplyScalar(Math.cos(bioAlpha))
-      .addScaledVector(pProj, Math.sin(bioAlpha))
-      .normalize();
-    const bioCamUp = new THREE.Vector3().crossVectors(axThree, bioViewDir).normalize();
-    const elevViewDir = armPlane.clone()
-      .multiplyScalar(-0.95)
-      .addScaledVector(elevDir.clone().cross(armPlane), -0.31)
-      .normalize();
+          vec2 shipXZ = vec2(uShipLocalPos.x, -uShipLocalPos.z);
+          float planeDist = abs(abs(uShipLocalPos.y) - 35.0);
+          float prox = exp(-planeDist / 4.2);
+          float dShip = length(vLocalPos.xy - shipXZ);
+          float ripple = sin(dShip * 0.25 - uTime * 6.5) * 0.5 + 0.5;
+          float shipGlow = (prox * 0.35 + uCrossFlash) * exp(-dShip / 36.0) * (0.4 + 0.6 * ripple);
+
+          vec3 iceBlue = vec3(0.55, 0.85, 1.0);
+          vec3 warmGold = vec3(1.0, 0.88, 0.62);
+          vec3 col = mix(iceBlue, warmGold, outerSeal * 0.65 + shipGlow * 0.35);
+
+          float alpha = clamp(outerSeal * 0.10 + innerSeal * 0.08 + shipGlow * 0.38, 0.0, 0.38);
+          if (alpha < 0.004) discard;
+          gl_FragColor = vec4(col, alpha);
+        }
+      `,
+    });
+    const shieldGeo = new THREE.RingGeometry(5.8, 1390.2, 144, 6);
+    for (const [sName, yPos] of [['Ring_EndShield_Pos', 35.0], ['Ring_EndShield_Neg', -35.0]]) {
+      const shieldMesh = new THREE.Mesh(shieldGeo, endShieldMat);
+      shieldMesh.name = sName;
+      shieldMesh.rotation.x = -Math.PI / 2;
+      shieldMesh.position.y = yPos;
+      shieldMesh.renderOrder = 6;
+      ringRoot.add(shieldMesh);
+    }
+
+    // 2. 全空间悬浮空气星尘（零雾墙、零反光、深空透亮，仅用柔光微尘颗粒表现环内满腔体空气）
+    this.ringAirUniforms = {
+      uTime: { value: 0 },
+      uInAirBoost: { value: 0 },
+    };
+    const airMoteCount = 3500;
+    const airMotePos = new Float32Array(airMoteCount * 3);
+    const airMoteCol = new Float32Array(airMoteCount * 3);
+    let mSeed = 42071;
+    const mRand = () => {
+      mSeed = (mSeed * 16807) % 2147483647;
+      return (mSeed - 1) / 2147483646;
+    };
+    for (let i = 0; i < airMoteCount; i += 1) {
+      const a = mRand() * Math.PI * 2;
+      const r = Math.sqrt(mRand()) * 1370.0 + 10.0;
+      const y = (mRand() - 0.5) * 67.0;
+      airMotePos[i * 3] = Math.cos(a) * r;
+      airMotePos[i * 3 + 1] = y;
+      airMotePos[i * 3 + 2] = Math.sin(a) * r;
+      const nearWall = r > 1080;
+      airMoteCol[i * 3] = nearWall ? 0.98 : 0.62;
+      airMoteCol[i * 3 + 1] = nearWall ? 0.88 : 0.86;
+      airMoteCol[i * 3 + 2] = nearWall ? 0.68 : 1.0;
+    }
+    const airMoteGeo = new THREE.BufferGeometry();
+    airMoteGeo.setAttribute('position', new THREE.BufferAttribute(airMotePos, 3));
+    airMoteGeo.setAttribute('color', new THREE.BufferAttribute(airMoteCol, 3));
+    // 柔和圆形径向辉光贴图，彻底杜绝默认 WebGL 方形点像素块
+    const moteCanv = document.createElement('canvas');
+    moteCanv.width = 64;
+    moteCanv.height = 64;
+    const mctx = moteCanv.getContext('2d');
+    const mg = mctx.createRadialGradient(32, 32, 1, 32, 32, 30);
+    mg.addColorStop(0.0, 'rgba(255,255,255,0.95)');
+    mg.addColorStop(0.32, 'rgba(220,242,255,0.45)');
+    mg.addColorStop(0.72, 'rgba(160,215,255,0.08)');
+    mg.addColorStop(1.0, 'rgba(160,215,255,0.0)');
+    mctx.fillStyle = mg;
+    mctx.fillRect(0, 0, 64, 64);
+    const moteTex = new THREE.CanvasTexture(moteCanv);
+    moteTex.colorSpace = THREE.SRGBColorSpace;
+    const airMotePts = new THREE.Points(airMoteGeo, new THREE.PointsMaterial({
+      size: 2.6,
+      map: moteTex,
+      sizeAttenuation: true,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.24,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }));
+    airMotePts.name = 'Ring_VolumeAir_Motes';
+    ringRoot.add(airMotePts);
+    this.animatedObjects.push({
+      update(dt) {
+        airMotePts.rotation.y += dt * 0.0025;
+      },
+    });
+
+    // 3. 环内专属亚空间跃迁信标（位于环内低空观景航道侧方，r ≈ 1340，紧邻 700 km 辽阔都市天际线）
+    const warpBeaconLocal = new THREE.Vector3(1342.0, -14.0, -92.0);
+    const beaconGrp = new THREE.Group();
+    beaconGrp.name = 'Ring_InnerWarpBeacon';
+    beaconGrp.position.copy(warpBeaconLocal);
+    const beaconRingMat1 = new THREE.MeshBasicMaterial({
+      color: 0x7dd3fc,
+      transparent: true,
+      opacity: 0.82,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const beaconRingMat2 = new THREE.MeshBasicMaterial({
+      color: 0xffd782,
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const bRing1 = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.09, 12, 64), beaconRingMat1);
+    const bRing2 = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.07, 10, 56), beaconRingMat2);
+    const bRing3 = new THREE.Mesh(new THREE.TorusGeometry(1.8, 0.06, 10, 48), beaconRingMat1);
+    const bCore = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.65, 0),
+      new THREE.MeshBasicMaterial({ color: 0xfff6dc, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending }),
+    );
+    beaconGrp.add(bRing1, bRing2, bRing3, bCore);
+    ringRoot.add(beaconGrp);
+    this.ringInnerWarpBeacon = beaconGrp;
+    this.animatedObjects.push({
+      update(dt) {
+        bRing1.rotation.y += dt * 0.45;
+        bRing2.rotation.x += dt * 0.68;
+        bRing2.rotation.z -= dt * 0.35;
+        bRing3.rotation.y -= dt * 0.92;
+        bCore.rotation.y += dt * 1.25;
+      },
+    });
+
+    const toLocalWorld = (localVec) => localVec.clone().applyQuaternion(ringQuat).add(oc);
+    const localDirToWorld = (dirVec) => dirVec.clone().applyQuaternion(ringQuat).normalize();
+
+    const landmarkPos = toLocalWorld(new THREE.Vector3(1388.0, -12.41, 0.0));
+    const landmarkInward = localDirToWorld(new THREE.Vector3(-1, 0, 0));
+    const landmarkTangent = localDirToWorld(new THREE.Vector3(0, 0, 1));
+    const berthPos = toLocalWorld(new THREE.Vector3(1386.5, -21.05, 0.0));
+    this.drydockBerth = berthPos.clone();
+
+    const overviewCamDir = localDirToWorld(new THREE.Vector3(0.45, 0.28, 0.85)).normalize();
+    const overviewUp = axThree.clone();
+
+    const entryStartLocal = new THREE.Vector3(1245.0, -165.0, -130.0);
+    const entryStartWorld = toLocalWorld(entryStartLocal);
 
     this.colonyDistricts = [
       {
+        id: 'col-high-to-low-dive',
+        name: '✦ 天穹俯冲 · 环内从高到低震撼航线',
+        kind: '4 阶段黄金螺线俯冲（环心俯瞰 → 加速扑向 700 km 大地 → 低空拉平掠过主地标）',
+        localPos: toLocalWorld(new THREE.Vector3(240.0, -4.0, -100.0)),
+        isHighToLowDive: true,
+        desc: '19 秒电影级环内天穹俯冲：从 28,000 km 环心高空启幕，沿黄金螺线加速俯冲扑向 700 km 阔幅都市大地，低空压坡拉平后贴塔掠过 225.9 km 中央准晶主地标与碧蓝生态湖泊圆环（按任意键或拖拽可随时接管）。',
+      },
+      {
+        id: 'col-inner-warp',
+        name: '✦ 跃迁直达 · 母港环内跃迁信标',
+        kind: '环内空域超空间锚点（出曲速直抵 28,000 km 环形天穹）',
+        localPos: toLocalWorld(new THREE.Vector3(1080.0, -8.0, -150.0)),
+        isInnerWarp: true,
+        desc: '启动超空间跃迁并直接空降在母港 28,000 × 700 km 环内空气空域的跃迁信标旁，迎面仰望拔地而起的黄金都市巨环天桥。',
+      },
+      {
+        id: 'col-cinematic-entry',
+        name: '入环震撼体验 · 初入 28,000 km 人造巨环',
+        kind: '电影级广角入环 · 穿盾入气 · 700 km 倒悬黄金都市',
+        localPos: entryStartWorld.clone(),
+        isCinematicEntry: true,
+        desc: '从母港圆形切面防护罩外侧切入最佳电影广角机位，驾驶星舰穿过透明能量端面、滑入漫天稀薄空气的 28,000 × 700 km 宏伟人造世界。',
+      },
+      {
         id: 'col-biosphere',
-        name: '奥尼尔超巨型生态殖民综合体',
-        kind: '176 单位三联暗钛离心环 + 3D 弧窗生态巨筒',
-        localPos: oc.clone().addScaledVector(axThree, 14),
-        standOff: 346,
-        // 对标概念图 1：三联居住环在左、生态巨筒向右水平延伸，都市星蓝色弧形地平线贴合画面下方，避开神堡与电梯
-        viewOffset: bioViewDir.clone().multiplyScalar(-346),
+        name: '28,000 × 700 km 旋转居住环母港',
+        kind: '宽径比 1:40 珍珠象牙白数学谐波巨环 · 透明同轴轴承',
+        localPos: oc.clone(),
+        standOff: 4850,
+        viewOffset: overviewCamDir.clone().multiplyScalar(4850),
         overview: {
-          cameraOffset: bioViewDir.clone().multiplyScalar(-346).toArray(),
-          aimOffset: bioCamUp.clone().multiplyScalar(-44).toArray(),
-          shipOffset: bioViewDir.clone().multiplyScalar(-374).addScaledVector(axThree, -140).toArray(),
-          up: bioCamUp,
+          cameraOffset: overviewCamDir.clone().multiplyScalar(4850).toArray(),
+          aimOffset: [0, 0, 0],
+          shipOffset: overviewCamDir.clone().multiplyScalar(4940).addScaledVector(landmarkTangent, -50).toArray(),
+          up: overviewUp,
         },
-        desc: '对标 50 公里级星际文明工程：三道 72 段高精度无缝暗钛离心环满布 2048px 微米暖金灯海，后段 116 单位奥尼尔透明弧窗内含 720 座星际建筑群、1,350 株三色生态林冠、白色锥顶中庭圆亭与磁浮弧桥。',
+        desc: '严格按 D=28,000 km、L=700 km（宽径比 1:40）尺度构筑的旋转居住环母港：光滑连续珍珠象牙白数学谐波外壁、两端透明同轴场轴承、中央完全净空无辐条，内壁按黄金分割间距排布 7 大模块与 700 km 连续城市天际线。',
       },
       {
         id: 'col-city-closeup',
-        name: '生态筒内部 · 星际生态城近景',
-        kind: '退台公馆、锥顶圆亭、磁浮弧桥与中央净空航道',
-        localPos: oc.clone().addScaledVector(axThree, 66).addScaledVector(
-          tSideA.clone().multiplyScalar(Math.cos(0.52 + 2 * ((Math.PI * 2) / 3) + 0.94))
-            .addScaledVector(tSideB, Math.sin(0.52 + 2 * ((Math.PI * 2) / 3) + 0.94)),
-          28.5,
-        ),
-        standOff: 44,
-        viewOffset: axThree.clone().multiplyScalar(-38).addScaledVector(
-          tSideA.clone().multiplyScalar(Math.cos(0.52 + 2 * ((Math.PI * 2) / 3) + 0.94))
-            .addScaledVector(tSideB, Math.sin(0.52 + 2 * ((Math.PI * 2) / 3) + 0.94)),
-          -20,
-        ),
+        name: '内壁 225.9 km 中央主地标与港站',
+        kind: '三拱准晶主地标 + 139.5 km 内壁飞船港站',
+        localPos: landmarkPos.clone(),
+        standOff: 15,
+        viewOffset: landmarkInward.clone().multiplyScalar(6.5).addScaledVector(axThree, -11.5).addScaledVector(landmarkTangent, 8.5),
         overview: {
-          cameraOffset: axThree.clone().multiplyScalar(-38).addScaledVector(
-            tSideA.clone().multiplyScalar(Math.cos(0.52 + 2 * ((Math.PI * 2) / 3) + 0.94))
-              .addScaledVector(tSideB, Math.sin(0.52 + 2 * ((Math.PI * 2) / 3) + 0.94)),
-            -20,
-          ).toArray(),
-          aimOffset: [0, 0, 0],
-          shipOffset: axThree.clone().multiplyScalar(-80).toArray(),
-          up: tSideA.clone().multiplyScalar(Math.cos(0.52 + 2 * ((Math.PI * 2) / 3) + 0.94))
-            .addScaledVector(tSideB, Math.sin(0.52 + 2 * ((Math.PI * 2) / 3) + 0.94))
-            .negate(),
+          cameraOffset: landmarkInward.clone().multiplyScalar(6.5).addScaledVector(axThree, -11.5).addScaledVector(landmarkTangent, 8.5).toArray(),
+          aimOffset: landmarkInward.clone().multiplyScalar(1.6).toArray(),
+          shipOffset: landmarkInward.clone().multiplyScalar(14.0).addScaledVector(axThree, -16.0).toArray(),
+          up: landmarkInward,
         },
-        desc: '沿 R=24 中央贯通航道近距离审视生态筒内部星际建筑群：弧形退台生态公馆、双子连廊塔、白色张拉膜锥顶圆亭、跨湖磁浮弧桥与三色植被集群，全部严格约束在 r >= 25.8 之外。',
+        desc: '近距离审视 225.9 km 处的中央公共/能量主地标（三条互锁珍珠白环拱 + 开放式黄金准晶核心）及相邻 139.5 km 内壁飞船港站，两侧保留低矮着陆缓冲带与有边界生态公园。',
       },
       {
         id: 'col-tunnel',
-        name: '飞船入口 · 巨环与生态筒内部航道',
-        kind: 'R=22~24 敞开式中央贯通航道（可驾船直入！）',
-        localPos: oc.clone().addScaledVector(axThree, 40),
-        // 将飞船直接送入前端敞开引导门正前方 (off_ax = -138)，一键加冲量即可穿环直入生态筒内部！
-        viewOffset: oc.clone().addScaledVector(axThree, -142).sub(oc.clone().addScaledVector(axThree, 40)),
-        desc: '已全面打通三道自转巨环中心轴与奥尼尔生态筒前后敞开巨门！按 [1/4] 冲量直飞、配合 [Space]/[Z] 升降与 [A]/[D] 转向即可亲手驾驶探索旗舰穿梭环心与生态筒内腔。',
-      },
-      {
-        id: 'col-elevator',
-        name: '宏伟轨道太空电梯超级锚塔',
-        kind: '都市星同步轨道垂直巨塔 + 48 根悬索幕帘',
-        localPos: elevAnchor.clone().addScaledVector(elevDir, 4),
-        standOff: 215,
-        // 对标概念图 2：端正正立视轴，完整收揽垂直主塔、三层船坞、双层圆环、48 根悬索幕与下方行星云海锚座
-        viewOffset: elevViewDir.clone().multiplyScalar(-215).addScaledVector(radOut, 18),
-        overview: {
-          cameraOffset: elevViewDir.clone().multiplyScalar(-215).addScaledVector(radOut, 18).toArray(),
-          aimOffset: elevDir.clone().multiplyScalar(-2).toArray(),
-          shipOffset: elevViewDir.clone().multiplyScalar(-260).addScaledVector(dockSide, -90).toArray(),
-          up: radOut,
-        },
-        desc: '矗立于新科洛桑都市星上空同步轨道的独立暗钛垂直超级锚塔，四向三层加密船坞桁架停泊多艘护卫舰，48 根高张力悬索携 48 组高速轿厢笔直坠入行星云海。',
-      },
-      {
-        id: 'col-drydock',
-        name: '电梯锚站 · 外侧干船坞',
-        kind: 'EX‑27 外侧进场、低速停靠',
-        localPos: this.drydockBerth.clone(),
-        viewOffset: arm.clone().multiplyScalar(12),
-        overview: {
-          cameraOffset: arm.clone().multiplyScalar(51).addScaledVector(dockSide, -29).addScaledVector(radOut, 14).toArray(),
-          aimOffset: arm.clone().multiplyScalar(-8).addScaledVector(radOut, 1).toArray(),
-          shipOffset: arm.clone().multiplyScalar(12).toArray(),
-          up: radOut,
-        },
-        desc: '在外侧停船后按 [L] 放飞 EX‑27。沿甲板中线靠近黄标，以 Shift 细速接近，停稳按 [H] 锁定。',
-      },
-      {
-        id: 'col-smelter',
-        name: '巨构重工冶炼熔炉船坞',
-        kind: '独立桁架外挂磁约束感应冶炼坞',
-        localPos: smelterTarget,
-        viewOffset: blSpines[0].clone().multiplyScalar(42).addScaledVector(axThree, -28).add(new THREE.Vector3(0, 12, 0)),
-        desc: '通过工业桁架支腿悬吊在生态筒主环箍之外 5 单位安全净空的冶炼坞，呈现炽热熔炉裂口、十片散热鳍翼、矿石货柜与加压球罐群。',
-      },
-      {
-        id: 'col-farm',
-        name: '水耕农业与深海养殖舱段',
-        kind: '独立外挂农业长廊 + 太阳能翼 + 深海养殖舱',
-        localPos: farmTarget,
-        viewOffset: blSpines[1].clone().multiplyScalar(42).addScaledVector(axThree, -26).add(new THREE.Vector3(0, 10, 0)),
-        desc: '配备双展精密太阳能百叶帆板与净水罐群的水耕农业长廊及深海养殖蓝晶压力舱段。',
-      },
-      {
-        id: 'col-medical',
-        name: '零重力生物医疗洁净环段',
-        kind: '银白无菌制药舱 + 射电碟阵 + 停泊救护舰',
-        localPos: medTarget,
-        viewOffset: blSpines[2].clone().multiplyScalar(40).addScaledVector(axThree, -24).add(new THREE.Vector3(0, 10, 0)),
-        desc: '嵌有克制精密发光医疗标识与抛物面射电天线的银白洁净医疗环段，侧旁停泊救护护卫舰直观展现宏伟尺寸。',
+        name: '飞船入港 · 中央净空腔与内壁泊位',
+        kind: '无辐条中央净空腔（可直飞靠泊 139.5 km 港站）',
+        localPos: berthPos.clone(),
+        viewOffset: landmarkInward.clone().multiplyScalar(2.5),
+        desc: '中央空腔完全净空，飞船可自由穿行环内并低速靠近 139.5 km 内壁飞船港站（按 [H] 锁定对接）。',
       },
       {
         id: 'col-city',
@@ -2418,17 +2306,30 @@ export class ExploreScene {
         kind: '五悬臂摩天灯海城市与自转离心环',
         localPos: new THREE.Vector3(0, 12, 0),
         viewOffset: new THREE.Vector3(-42, 20, 56),
-        desc: '阿特拉斯神堡核心中枢：高耸白金双峰议会主塔环抱碧蓝水景环，与左侧奥尼尔综合体、右侧太空电梯共同构成互不穿模的三位一体帝国核心群。',
+        desc: '阿特拉斯神堡核心中枢：高耸白金双峰议会主塔环抱碧蓝水景环，遥望远方 28,000 km 珍珠白旋转母港。',
       },
     ];
   }
 
   // 平滑俯冲飞近帝国核心复合太空殖民地的指定功能分区进行近景参观
-  focusColonyDistrict(districtId) {
+  focusColonyDistrict(districtId, { instant = false } = {}) {
     if (this.currentSystemId !== 'imperial-core' || !this.colonyStationGroup) return null;
     if (this.carrierAtBerth) return null;
     const d = this.colonyDistricts.find((x) => x.id === districtId);
     if (!d) return null;
+
+    if (d.isHighToLowDive) {
+      this.startRingHighToLowDive();
+      return d;
+    }
+    if (d.isInnerWarp) {
+      this.warpToHomeportInterior();
+      return d;
+    }
+    if (d.isCinematicEntry) {
+      this.enterRingCinematicEntry();
+      return d;
+    }
 
     this.colonyStationGroup.updateMatrixWorld(true);
     const targetWorld = d.localPos.clone().applyMatrix4(this.colonyStationGroup.matrixWorld);
@@ -2464,23 +2365,38 @@ export class ExploreScene {
     this.shipGroup.visible = true;
     if (this.orbitGuideGroup) this.orbitGuideGroup.visible = false;
 
-    this.diveState = {
-      active: true,
-      t: 0,
-      dur: 1.25,
-      startShipPos: this.shipPos.clone(),
-      endShipPos,
-      startShipYaw: this.shipYaw,
-      endShipYaw,
-      startCamPos: this.camera.position.clone(),
-      endCamPos,
-      startLook: this._camLookTarget.clone(),
-      endLook,
-      endShipPitch,
-      colonyView: d.overview ? { position: endCamPos, target: endLook, up: d.overview.up } : null,
-      rig,
-      sideSign: 1,
-    };
+    if (instant) {
+      this.diveState = null;
+      this.shipPos.copy(endShipPos);
+      this.shipYaw = endShipYaw;
+      this.shipPitch = endShipPitch;
+      this.shipRoll = 0;
+      this.flightVelocity.set(0, 0, 0);
+      this.flightSpeed = 0;
+      this.camera.position.copy(endCamPos);
+      this._camLookTarget.copy(endLook);
+      this.colonyView = d.overview ? { position: endCamPos, target: endLook, up: d.overview.up } : null;
+      this.camera.up.copy(d.overview?.up || this.worldUp);
+      this.camera.lookAt(this._camLookTarget);
+    } else {
+      this.diveState = {
+        active: true,
+        t: 0,
+        dur: 1.25,
+        startShipPos: this.shipPos.clone(),
+        endShipPos,
+        startShipYaw: this.shipYaw,
+        endShipYaw,
+        startCamPos: this.camera.position.clone(),
+        endCamPos,
+        startLook: this._camLookTarget.clone(),
+        endLook,
+        endShipPitch,
+        colonyView: d.overview ? { position: endCamPos, target: endLook, up: d.overview.up } : null,
+        rig,
+        sideSign: 1,
+      };
+    }
     this.#syncSystemScaleVisuals();
     return d;
   }
@@ -3215,6 +3131,120 @@ export class ExploreScene {
         mesh = group;
         this.animatedObjects.push({ uniformTime: portalU.uTime });
         this.systemGroup.add(mesh);
+      } else if (w.isElysanthem) {
+        const group = new THREE.Group();
+        const nucGlowU = { uTime: { value: 0 } };
+        // 中心柔光星核散射板（防硬白圆边，烘托 L1-L4 金丝准晶核心）
+        const haloMat = new THREE.ShaderMaterial({
+          uniforms: nucGlowU,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          side: THREE.DoubleSide,
+          vertexShader: `varying vec2 vUv; void main(){ vUv = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+          fragmentShader: `
+            uniform float uTime; varying vec2 vUv;
+            void main(){
+              float r = length(vUv);
+              if (r > 1.0) discard;
+              float ang = atan(vUv.y, vUv.x);
+              float core = exp(-r * r * 14.0) * 0.95;
+              float mid = exp(-r * 4.5) * 0.34 * (1.0 - smoothstep(0.65, 1.0, r));
+              float rays = pow(abs(cos(ang * 3.0 + uTime * 0.08)), 16.0) * exp(-r * 3.2) * 0.38;
+              float alpha = clamp(core + mid + rays, 0.0, 0.96);
+              vec3 col = mix(vec3(1.0, 0.68, 0.24), vec3(1.0, 0.96, 0.84), clamp(core * 1.1, 0.0, 1.0));
+              gl_FragColor = vec4(col, alpha);
+              #include <tonemapping_fragment>
+              #include <colorspace_fragment>
+            }
+          `,
+        });
+        const haloBillboard = new THREE.Mesh(new THREE.PlaneGeometry(54, 54), haloMat);
+        group.add(haloBillboard);
+        this.animatedObjects.push({ obj: haloBillboard, billboard: true, uniformTime: nucGlowU.uTime });
+
+        const coreLight = new THREE.PointLight(0xffb85c, 2.2, 180, 1.4);
+        group.add(coreLight);
+
+        if (this.elysanthemUrl) {
+          getSharedGLTFLoader().load(this.elysanthemUrl, (gltf) => {
+            const habitat = gltf.scene;
+            habitat.scale.setScalar(8.4);
+            // 将 Blender Z-up 轻微倾角旋转至深空最佳俯仰视角展示三叶互锁层次
+            habitat.rotation.set(-Math.PI * 0.36, 0.28, 0.14);
+            habitat.traverse((o) => {
+              if (!o.isMesh) return;
+              const name = o.name || '';
+              if (name.startsWith('Elysanthem_GeodesicLoop')) {
+                if (!this._elysanthemLatticeMap) {
+                  const lc = document.createElement('canvas');
+                  lc.width = 256;
+                  lc.height = 256;
+                  const ctx = lc.getContext('2d');
+                  if (ctx) {
+                    ctx.fillStyle = '#000000';
+                    ctx.fillRect(0, 0, 256, 256);
+                    ctx.strokeStyle = '#ffbe55';
+                    ctx.lineWidth = 4;
+                    for (let offset = -256; offset <= 512; offset += 32) {
+                      ctx.beginPath();
+                      ctx.moveTo(offset, 0);
+                      ctx.lineTo(offset + 256, 256);
+                      ctx.stroke();
+                      ctx.beginPath();
+                      ctx.moveTo(offset, 256);
+                      ctx.lineTo(offset + 256, 0);
+                      ctx.stroke();
+                    }
+                  }
+                  const tex = new THREE.CanvasTexture(lc);
+                  tex.wrapS = THREE.RepeatWrapping;
+                  tex.wrapT = THREE.RepeatWrapping;
+                  tex.repeat.set(14, 1);
+                  tex.colorSpace = THREE.SRGBColorSpace;
+                  this._elysanthemLatticeMap = tex;
+                }
+                o.material = new THREE.MeshStandardMaterial({
+                  color: 0xe6dfd4,
+                  metalness: 0.56,
+                  roughness: 0.25,
+                  emissive: 0xffb347,
+                  emissiveMap: this._elysanthemLatticeMap,
+                  emissiveIntensity: 0.95,
+                });
+              } else if (name.startsWith('Elysanthem_Core_L1') || name === 'Elysanthem_Nucleus_Orb' || name.startsWith('Elysanthem_Starburst_Rays')) {
+                o.material = new THREE.MeshStandardMaterial({
+                  color: 0xfff3d4,
+                  metalness: 0.25,
+                  roughness: 0.16,
+                  emissive: 0xffd27a,
+                  emissiveIntensity: 2.2,
+                });
+              } else if (name.startsWith('Elysanthem_Core_')) {
+                o.material = new THREE.MeshStandardMaterial({
+                  color: 0xf7cf86,
+                  metalness: 0.72,
+                  roughness: 0.18,
+                  emissive: 0xf59e0b,
+                  emissiveIntensity: 1.25,
+                });
+              }
+              if (name.startsWith('Elysanthem_Core_L4')) {
+                this.animatedObjects.push({ obj: o, rotZ: 0.045 });
+              } else if (name.startsWith('Elysanthem_Core_L3')) {
+                this.animatedObjects.push({ obj: o, rotZ: -0.068 });
+              } else if (name.startsWith('Elysanthem_Core_L2')) {
+                this.animatedObjects.push({ obj: o, rotZ: 0.095 });
+              } else if (name.startsWith('Elysanthem_Core_L1')) {
+                this.animatedObjects.push({ obj: o, rotZ: -0.14 });
+              }
+            });
+            group.add(habitat);
+          });
+        }
+        group.position.set(...w.pos);
+        mesh = group;
+        this.systemGroup.add(mesh);
       } else if (w.isStation) {
         mesh = this.#buildMegaStation(w);
         this.systemGroup.add(mesh);
@@ -3272,7 +3302,7 @@ export class ExploreScene {
       const rel = wp.clone().sub(center);
       const r0 = rel.length();
       if (r0 < 16) continue;
-      const e = item.spec.isComet ? 0.36 : (parentItem ? 0.035 : (item.spec.isStation || item.spec.isGate ? 0.015 : 0.048));
+      const e = item.spec.isComet ? 0.36 : (parentItem ? 0.035 : (item.spec.isStation || item.spec.isGate || item.spec.isElysanthem ? 0.015 : 0.048));
       const a = r0 / (1 - e * 0.25);
       const horiz = Math.max(1, Math.hypot(rel.x, rel.z));
       const inc = THREE.MathUtils.clamp(Math.atan2(rel.y, horiz), -0.26, 0.26);
@@ -3296,7 +3326,7 @@ export class ExploreScene {
         }
       }
       const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
-      const isKey = item.spec.isStation || item.spec.isGate;
+      const isKey = item.spec.isStation || item.spec.isGate || item.spec.isElysanthem;
       const lineMat = new THREE.LineBasicMaterial({
         color: isKey ? 0xfbbf24 : (item.spec.isComet ? 0x7dd3fc : (parentItem ? 0x94a3b8 : 0x38bdf8)),
         transparent: true,
@@ -4226,6 +4256,63 @@ export class ExploreScene {
     this.warpTargetId = targetSystemId;
     this.warpState = 'charging';
     this.warpTimer = 0;
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
+  // 一键超空间跃迁直达 28,000 x 700 km 母港环内空气跃迁信标
+  warpToHomeportInterior() {
+    if (this.carrierAtBerth || this.warpState !== 'idle') return false;
+    if (this.cameraMode === 'galaxy' || this.cameraMode === 'system') {
+      this.cameraMode = 'cruise';
+      this.galaxyGroup.visible = false;
+      if (this.orbitGuideGroup) this.orbitGuideGroup.visible = false;
+      this.systemGroup.visible = true;
+    }
+    this.warpTargetId = 'homeport-interior';
+    this.warpState = 'charging';
+    this.warpTimer = 0;
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
+  #placeShipAtRingInteriorWarp({ instantCam = false } = {}) {
+    if (this.currentSystemId !== 'imperial-core' || !this.homeportRingRoot) return false;
+    this.colonyStationGroup?.updateMatrixWorld(true);
+    this.homeportRingRoot.updateMatrixWorld(true);
+    // 空降在距地面仅 38 单位（~380 km）的低空观景航道，700 km 宽阔都市铺满左右视野，正前方主地标巍峨耸立！
+    const spawnLocal = new THREE.Vector3(1352.0, -10.0, -68.0);
+    const lookLocal = new THREE.Vector3(1366.0, -12.0, 75.0);
+    const spawnWorld = spawnLocal.applyMatrix4(this.homeportRingRoot.matrixWorld);
+    const lookWorld = lookLocal.applyMatrix4(this.homeportRingRoot.matrixWorld);
+
+    this.ringEntryAssist = true;
+    this.ringEntryManualHold = 0;
+    this.colonyView = null;
+    this.dockedAtPort = false;
+    this.diveState = null;
+    this.undockState.active = false;
+    this.telescopeTarget = null;
+    this.sysIntro.active = false;
+    this.lockedWonderId = 'imp-station';
+
+    this.shipPos.copy(spawnWorld);
+    this.shipGroup.position.copy(spawnWorld);
+    const dir = lookWorld.clone().sub(spawnWorld).normalize();
+    this.shipYaw = Math.atan2(-dir.x, -dir.z);
+    this.shipPitch = Math.asin(THREE.MathUtils.clamp(dir.y, -0.85, 0.85));
+    this.shipRoll = 0;
+    this.shipGroup.rotation.set(this.shipPitch, this.shipYaw, 0, 'YXZ');
+    this.setCameraMode('cruise');
+    this.camYawOffset = 0;
+    this.camPitch = 0.08;
+    this.camDist = 14.5;
+    this.setImpulse(1);
+    this.ringEntryBlend = 1.0;
+    this.ringEntryInAir = true;
+    if (instantCam) {
+      this._camLookTarget.copy(lookWorld);
+    }
     this.onStateChange?.(this.getStatus());
     return true;
   }
@@ -5459,6 +5546,209 @@ export class ExploreScene {
     this.handoffManualOrbit?.();
     this.camYawOffset -= dx * 0.005;
     this.camPitch = Math.max(-0.35, Math.min(0.85, this.camPitch + dy * 0.004));
+    this.ringEntryManualHold = 5.5;
+    if (this.ringDive?.active) this.stopRingHighToLowDive();
+  }
+
+  toggleRingEntryView(force) {
+    this.ringEntryAssist = typeof force === 'boolean' ? force : !this.ringEntryAssist;
+    if (!this.ringEntryAssist) {
+      this.ringEntryBlend = 0;
+    } else {
+      this.ringEntryManualHold = 0;
+    }
+    this.onStateChange?.(this.getStatus());
+    return this.ringEntryAssist;
+  }
+
+  // 一键切入「外界飞船初入 28,000 × 700 km 宏伟人造巨环」的最佳电影震撼航道
+  enterRingCinematicEntry() {
+    if (this.currentSystemId !== 'imperial-core' || !this.homeportRingRoot) return false;
+    this.colonyStationGroup?.updateMatrixWorld(true);
+    this.homeportRingRoot.updateMatrixWorld(true);
+    const startLocal = new THREE.Vector3(1265.0, -128.0, -115.0);
+    const aimLocal = new THREE.Vector3(1388.0, -12.41, 20.0);
+    const startWorld = startLocal.applyMatrix4(this.homeportRingRoot.matrixWorld);
+    const aimWorld = aimLocal.applyMatrix4(this.homeportRingRoot.matrixWorld);
+
+    this.ringEntryAssist = true;
+    this.ringEntryManualHold = 0;
+    this.colonyView = null;
+    this.dockedAtPort = false;
+    this.diveState = null;
+    this.undockState.active = false;
+    this.telescopeTarget = null;
+    this.sysIntro.active = false;
+    this.lockedWonderId = 'imp-station';
+
+    this.shipPos.copy(startWorld);
+    this.shipGroup.position.copy(startWorld);
+    const dir = aimWorld.clone().sub(startWorld).normalize();
+    this.shipYaw = Math.atan2(-dir.x, -dir.z);
+    this.shipPitch = Math.asin(THREE.MathUtils.clamp(dir.y, -0.85, 0.85));
+    this.shipRoll = 0;
+    this.shipGroup.rotation.set(this.shipPitch, this.shipYaw, 0, 'YXZ');
+    this.setCameraMode('cruise');
+    this.camYawOffset = 0;
+    this.camPitch = 0.14;
+    this.camDist = 14.5;
+    this.setImpulse(2); // 优雅中速巡航穿越圆形切面防护罩并进入满腔空气
+    this.ringEntryBlend = 0.88;
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
+  #getRingDiveCurve() {
+    if (this._ringDiveCurve) return this._ringDiveCurve;
+    const polar = (r, y, th) => new THREE.Vector3(Math.cos(th) * r, y, Math.sin(th) * r);
+    // Extended 28s C2-continuous Catmull-Rom spline: high center -> golden-spiral dive -> long low-altitude ring skimming
+    const pts = [
+      polar(240, -4.0, -0.44),   // u ~ 0.00: Stage I center overview
+      polar(390, -6.2, -0.39),   // u ~ 0.10
+      polar(560, -8.2, -0.32),   // u ~ 0.18: Stage II dive entry
+      polar(880, -9.8, -0.21),   // u ~ 0.30: Golden spiral dive
+      polar(1180, -11.2, -0.11), // u ~ 0.42: High-speed ground rush
+      polar(1330, -12.1, -0.045),// u ~ 0.54: Stage III flare onset
+      polar(1372, -12.4, 0.005), // u ~ 0.66: Fly past Central Landmark (225.9 km)
+      polar(1372, -12.4, 0.075), // u ~ 0.78: Stage IV sustained low-altitude ring skimming
+      polar(1372, -12.2, 0.145), // u ~ 0.90: Grazing eco-basins & rising ring horizon
+      polar(1372, -12.0, 0.215), // u ~ 1.00: Seamless handoff at full cruise speed
+    ];
+    this._ringDiveCurve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5);
+    return this._ringDiveCurve;
+  }
+
+  #evalRingHighToLowDive(uRaw) {
+    const u = THREE.MathUtils.clamp(uRaw, 0, 1);
+    const curve = this.#getRingDiveCurve();
+    const shipLocal = curve.getPointAt(u);
+    const fwdLocal = curve.getTangentAt(u).normalize();
+
+    // Smooth global C2 parameter curves (peak FOV 74 during dive, settled 62 during low-altitude skimming)
+    const diveBell = Math.exp(-Math.pow((u - 0.38) / 0.20, 2.0));
+    const fov = 56.0 + 18.0 * diveBell + 6.0 * THREE.MathUtils.smoothstep(u, 0.45, 0.85);
+    const bank = 0.31 * Math.exp(-Math.pow((u - 0.56) / 0.16, 2.0));
+    const thrustBoost = 0.42 + 0.58 * Math.exp(-Math.pow((u - 0.44) / 0.28, 2.0));
+
+    this.colonyStationGroup?.updateMatrixWorld(true);
+    this.homeportRingRoot.updateMatrixWorld(true);
+    const mW = this.homeportRingRoot.matrixWorld;
+
+    const shipWorld = shipLocal.clone().applyMatrix4(mW);
+    const fwdWorld = fwdLocal.clone().transformDirection(mW).normalize();
+
+    const theta = Math.atan2(shipLocal.z, shipLocal.x);
+    const r = Math.hypot(shipLocal.x, shipLocal.z);
+    const inwardLocal = new THREE.Vector3(-Math.cos(theta), 0, -Math.sin(theta)).normalize();
+    const axialLocal = new THREE.Vector3(0, 1, 0);
+    const lowBlend = THREE.MathUtils.smoothstep(u, 0.36, 0.72);
+    const camUpLocal = axialLocal.clone().lerp(inwardLocal, lowBlend).normalize();
+    const camUpWorld = camUpLocal.transformDirection(mW).normalize();
+
+    const sideLocal = new THREE.Vector3().crossVectors(fwdLocal, camUpLocal).normalize();
+    const camDist = THREE.MathUtils.lerp(13.0, 10.6, lowBlend);
+    const camElev = THREE.MathUtils.lerp(3.2, -0.5, lowBlend);
+    const camSide = THREE.MathUtils.lerp(1.6, 2.4, lowBlend);
+    const camLocal = shipLocal.clone()
+      .addScaledVector(fwdLocal, -camDist)
+      .addScaledVector(camUpLocal, camElev)
+      .addScaledVector(sideLocal, camSide);
+    const camWorld = camLocal.applyMatrix4(mW);
+
+    const landmarkLocal = new THREE.Vector3(1386.0, -12.41, 0.0);
+    const lookFwdLocal = shipLocal.clone().addScaledVector(fwdLocal, 155.0);
+    const landmarkFocus = THREE.MathUtils.smoothstep(u, 0.52, 0.66) * (1.0 - THREE.MathUtils.smoothstep(u, 0.68, 0.80));
+    const lookLocal = lookFwdLocal.lerp(landmarkLocal, landmarkFocus * 0.58);
+    const lookWorld = lookLocal.applyMatrix4(mW);
+
+    return {
+      u,
+      fov,
+      bank,
+      thrustBoost,
+      shipWorld,
+      fwdWorld,
+      camWorld,
+      lookWorld,
+      camUpWorld,
+      r,
+      y: shipLocal.y,
+      theta,
+    };
+  }
+
+  #applyRingHighToLowDivePose(pose) {
+    this.shipPos.copy(pose.shipWorld);
+    this.shipGroup.position.copy(pose.shipWorld);
+    this.shipYaw = Math.atan2(-pose.fwdWorld.x, -pose.fwdWorld.z);
+    this.shipPitch = Math.asin(THREE.MathUtils.clamp(pose.fwdWorld.y, -0.85, 0.85));
+    this.shipRoll = pose.bank;
+    this.shipGroup.rotation.set(this.shipPitch, this.shipYaw, this.shipRoll, 'YXZ');
+    this.camera.fov = pose.fov;
+    this.camera.updateProjectionMatrix();
+  }
+
+  startRingHighToLowDive() {
+    if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
+    if (!this.homeportRingRoot) return false;
+    this.colonyView = null;
+    this.dockedAtPort = false;
+    this.diveState = null;
+    this.undockState.active = false;
+    this.telescopeTarget = null;
+    this.sysIntro.active = false;
+    this.lockedWonderId = 'imp-station';
+    this.setCameraMode('cruise');
+    this.setImpulse(0);
+    this.ringDive = { active: true, u: 0, dur: 28.0, paused: false };
+    const pose = this.#evalRingHighToLowDive(0);
+    this.#applyRingHighToLowDivePose(pose);
+    this.camera.position.copy(pose.camWorld);
+    this._camLookTarget.copy(pose.lookWorld);
+    this.camera.up.copy(pose.camUpWorld);
+    this.camera.lookAt(this._camLookTarget);
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
+  stopRingHighToLowDive() {
+    if (!this.ringDive?.active) return false;
+    this.ringDive.active = false;
+    this.ringDive.paused = false;
+    this.shipRoll = 0;
+    this.camera.up.copy(this.worldUp);
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
+  seekRingHighToLowDive(u) {
+    if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
+    if (!this.homeportRingRoot) return null;
+    this.colonyView = null;
+    this.dockedAtPort = false;
+    this.diveState = null;
+    this.undockState.active = false;
+    this.telescopeTarget = null;
+    this.sysIntro.active = false;
+    this.setCameraMode('cruise');
+    this.setImpulse(0);
+    const clamped = THREE.MathUtils.clamp(Number(u) || 0, 0, 1);
+    this.ringDive = { active: true, u: clamped, dur: 28.0, paused: true };
+    const pose = this.#evalRingHighToLowDive(clamped);
+    this.#applyRingHighToLowDivePose(pose);
+    this.camera.position.copy(pose.camWorld);
+    this._camLookTarget.copy(pose.lookWorld);
+    this.camera.up.copy(pose.camUpWorld);
+    this.camera.lookAt(this._camLookTarget);
+    this.onStateChange?.(this.getStatus());
+    return {
+      u: pose.u,
+      r: Number(pose.r.toFixed(1)),
+      y: Number(pose.y.toFixed(2)),
+      theta: Number(pose.theta.toFixed(3)),
+      fov: Number(pose.fov.toFixed(1)),
+      bankDeg: Number(THREE.MathUtils.radToDeg(pose.bank).toFixed(1)),
+    };
   }
 
   // 跨尺度滚轮无缝升降维（星舰巡航 <-> 整个星系全景 <-> 3D 四旋臂银河河系）
@@ -5515,13 +5805,15 @@ export class ExploreScene {
     const isMoon = Boolean(item.spec.parentId);
     const standOff = item.spec.isStation
       ? (item.spec.isOutpost ? 34 : 62)
-      : (item.spec.isGate
-        ? 82
-        : (item.spec.isStarAnchor || item.spec.isDysonAnchor || item.spec.isPulsar
-          ? r * 2.15 + 95
-          : (isGiant
-            ? r * 2.35 + 14
-            : (isMoon ? Math.max(16, r * 3.1 + 7) : Math.max(26, r * 2.15 + 6)))));
+      : (item.spec.isElysanthem
+        ? 142
+        : (item.spec.isGate
+          ? 82
+          : (item.spec.isStarAnchor || item.spec.isDysonAnchor || item.spec.isPulsar
+            ? r * 2.15 + 95
+            : (isGiant
+              ? r * 2.35 + 14
+              : (isMoon ? Math.max(16, r * 3.1 + 7) : Math.max(26, r * 2.15 + 6))))));
     // 按天体方位与当前机位轮换选择不遮挡天体的最佳侧翼停泊点
     const rig = this.#getNextCruiseRig(true);
     const sideSign = rig.side >= 0 ? 1 : -1;
@@ -5627,10 +5919,10 @@ export class ExploreScene {
         const sx = (tmp.x * 0.5 + 0.5) * w;
         const sy = (-tmp.y * 0.5 + 0.5) * h;
         if (sx < -40 || sx > w + 40 || sy < 56 || sy > h - 56) continue;
-        const isPrimary = Boolean(item.spec.isStarAnchor || item.spec.isDysonAnchor || item.spec.isPulsar || item.spec.isStation || item.spec.isGate);
+        const isPrimary = Boolean(item.spec.isStarAnchor || item.spec.isDysonAnchor || item.spec.isPulsar || item.spec.isStation || item.spec.isGate || item.spec.isElysanthem);
         const isGiant = item.spec.planetType === 'gas' || item.spec.planetType === 'iceGiant' || item.spec.planetType === 'ecumenopolis';
-        const isBeacon = Boolean(item.spec.isStation || item.spec.isGate);
-        const beaconKind = item.spec.isGate ? 'gate' : (item.spec.isStation ? 'station' : '');
+        const isBeacon = Boolean(item.spec.isStation || item.spec.isGate || item.spec.isElysanthem);
+        const beaconKind = (item.spec.isGate || item.spec.isElysanthem) ? 'gate' : (item.spec.isStation ? 'station' : '');
         out.push({
           type: 'system',
           id: item.spec.id,
@@ -5794,9 +6086,13 @@ export class ExploreScene {
   }
 
   getServiceBerth(shuttle = false) {
+    if (this.homeportRingRoot) {
+      this.homeportRingRoot.updateWorldMatrix(true, false);
+      const localBerth = new THREE.Vector3(shuttle ? 1386.8 : 1383.5, -21.05, 0.0);
+      return localBerth.applyMatrix4(this.homeportRingRoot.matrixWorld);
+    }
     const axis = new THREE.Vector3(0.38, 0.16, -0.91).normalize();
-    const berth = new THREE.Vector3(-265, 42, -35).addScaledVector(axis, shuttle ? -137 : -142);
-    if (shuttle) berth.addScaledVector(axis.cross(this.worldUp).normalize(), 8);
+    const berth = new THREE.Vector3(-2150, 140, -320).addScaledVector(axis, -21.05);
     this.colonyStationGroup.updateWorldMatrix(true, false);
     return berth.applyMatrix4(this.colonyStationGroup.matrixWorld);
   }
@@ -5920,6 +6216,7 @@ export class ExploreScene {
 
   beginManualFlight() {
     this.dockedAtPort = false;
+    if (this.ringDive?.active) this.ringDive.active = false;
     this.handoffManualOrbit();
     this.diveState = null;
     this.lockedWonderId = null;
@@ -5989,6 +6286,11 @@ export class ExploreScene {
       shieldActive: this.shieldActive,
       cameraMode: this.cameraMode,
       qualityMode: this.qualityMode,
+      ringEntryAssist: this.ringEntryAssist,
+      ringEntryBlend: Number(this.ringEntryBlend.toFixed(2)),
+      ringEntryInAir: this.ringEntryInAir,
+      ringDiveActive: Boolean(this.ringDive?.active),
+      ringDivePhase: Number((this.ringDive?.u || 0).toFixed(3)),
       timeScale: this.timeScale,
       showDeepSpace: this.showDeepSpace,
       telescopeTargetId: this.telescopeTarget?.id ?? null,
@@ -6154,7 +6456,9 @@ export class ExploreScene {
       && this.cameraMode !== 'galaxy'
       && (this.cameraMode !== 'system' || Boolean(this.diveState?.active))
     ) || this.warpState !== 'idle';
-    const cruiseFov = this.currentSystemId === 'carina-pillars' ? 38 : this.baseFov;
+    const cruiseFov = this.currentSystemId === 'carina-pillars'
+      ? 38
+      : THREE.MathUtils.lerp(this.baseFov, 68, this.ringEntryBlend || 0);
     const modeFov = this.cameraMode === 'bridge'
       ? 64
       : (this.cameraMode === 'flyby'
@@ -6254,10 +6558,15 @@ export class ExploreScene {
         this.warpBowShock.visible = false;
         this.warpRimLight.intensity = 0;
         this.systemGroup.visible = true;
-        this.loadSystem(this.warpTargetId);
+        if (this.warpTargetId === 'homeport-interior') {
+          if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
+          this.#placeShipAtRingInteriorWarp({ instantCam: true });
+        } else {
+          this.loadSystem(this.warpTargetId);
+        }
         this.warpState = 'exit';
         this.warpTimer = 0;
-        this.camera.fov = this.warpTargetId === 'carina-pillars' ? 44 : 50;
+        this.camera.fov = this.warpTargetId === 'carina-pillars' ? 44 : (this.warpTargetId === 'homeport-interior' ? 62 : 50);
         this.onStateChange?.(this.getStatus());
       }
     } else if (this.warpState === 'exit') {
@@ -6285,11 +6594,17 @@ export class ExploreScene {
       if (ep >= 1) {
         this.warpExitRing.visible = false;
         this.warpRimLight.intensity = 0;
+        const wasHomeportInterior = this.warpTargetId === 'homeport-interior';
         this.warpState = 'idle';
         for (const m of this.warpGlowMats) m.emissiveIntensity = 0.72;
         this.shipGroup.position.copy(this.shipPos);
-        // 跃迁抵达新星系后自动平滑拉开到该星系专属全景构图 + 开场缓推镜头（告别千篇一律的固定机位）
-        this.setCameraMode('system', { smoothFromCurrent: true, withIntro: true });
+        if (wasHomeportInterior) {
+          this.setCameraMode('cruise');
+          this.ringEntryBlend = 1.0;
+        } else {
+          // 跃迁抵达新星系后自动平滑拉开到该星系专属全景构图 + 开场缓推镜头
+          this.setCameraMode('system', { smoothFromCurrent: true, withIntro: true });
+        }
       }
     } else {
       this.systemGroup.visible = this.cameraMode !== 'galaxy';
@@ -6352,11 +6667,126 @@ export class ExploreScene {
       }
     }
 
+    // 驱动三叶准晶星舰：外围三条互锁珍珠白环带优雅动态旋转，中间黄金准晶星核保持静止不动！
+    if (this.carrierModel?.visible) {
+      const diveThrust = this.ringDive?.active ? (this._ringDiveThrustBoost ?? 0.65) : 0;
+      const thrustNorm = Math.min(1.0, Math.max(diveThrust, (Math.abs(this.flightSpeed) / 14.0) + (this.impulseLevel || 0) * 0.15));
+      const tNow = this.clock.elapsedTime || 0;
+      if (this.starshipRingPivot) {
+        const ringSpin = 0.68 + thrustNorm * 1.85;
+        this.starshipRingPivot.rotation.y += dt * ringSpin;
+        // Dynamic 3D gyroscopic precession wave (zero clipping, center quasicrystal core stays poised)
+        this.starshipRingPivot.rotation.x = Math.sin(tNow * 1.15) * 0.14;
+        this.starshipRingPivot.rotation.z = Math.cos(tNow * 1.15) * 0.14;
+      }
+      if (this.quasicrystalCoreParts?.gimbalA) {
+        this.quasicrystalCoreParts.gimbalA.rotation.x += dt * (1.05 + thrustNorm * 2.1);
+        this.quasicrystalCoreParts.gimbalA.rotation.z -= dt * (0.72 + thrustNorm * 1.4);
+      }
+      if (this.quasicrystalCoreParts?.gimbalB) {
+        this.quasicrystalCoreParts.gimbalB.rotation.y -= dt * (0.95 + thrustNorm * 1.85);
+        this.quasicrystalCoreParts.gimbalB.rotation.x += dt * (0.62 + thrustNorm * 1.25);
+      }
+      if (this.quasicrystalCoreParts?.singularity) {
+        const sPulse = 1.0 + 0.16 * Math.sin(tNow * (3.5 + thrustNorm * 4.5));
+        this.quasicrystalCoreParts.singularity.scale.setScalar(sPulse);
+      }
+      if (this.starshipRibbonMats) {
+        for (const m of this.starshipRibbonMats) {
+          m.emissiveIntensity = 1.12 + thrustNorm * 0.65 + 0.10 * Math.sin(tNow * 2.4);
+        }
+      }
+      if (this.starshipCoreGlowMats) {
+        for (const m of this.starshipCoreGlowMats) {
+          m.emissiveIntensity = 2.05 + thrustNorm * 1.15;
+        }
+      }
+      if (this.starshipWakeCone) {
+        this.starshipWakeCone.scale.set(1.0 + thrustNorm * 0.35, 1.0 + thrustNorm * 0.35, 0.55 + thrustNorm * 1.85);
+        this.starshipWakeCone.material.opacity = 0.12 + thrustNorm * 0.42;
+      }
+    }
+
+    // 更新母港双圆形切面防护罩与全腔体空气散射状态 + 计算「靠近母港入环震撼视角」权重
+    let ringEntryAimWorld = null;
+    let ringEntryUpWorld = null;
+    if (this.currentSystemId === 'imperial-core' && this.homeportRingRoot && this.systemGroup.visible) {
+      this.homeportRingRoot.updateMatrixWorld(true);
+      const invMat = this._tmpRingInvMat || (this._tmpRingInvMat = new THREE.Matrix4());
+      invMat.copy(this.homeportRingRoot.matrixWorld).invert();
+      const shipInRing = (this._tmpShipInRing || (this._tmpShipInRing = new THREE.Vector3())).copy(this.shipPos).applyMatrix4(invMat);
+      const rShip = Math.hypot(shipInRing.x, shipInRing.z);
+      const absY = Math.abs(shipInRing.y);
+
+      // 检测飞船穿越 y = +/-35 圆形切面防护罩，触发能量涟漪闪光
+      if (this._prevShipRingY !== null && rShip < 1390) {
+        const crossedPos = (this._prevShipRingY - 35) * (shipInRing.y - 35) <= 0 && Math.abs(this._prevShipRingY - shipInRing.y) < 140;
+        const crossedNeg = (this._prevShipRingY + 35) * (shipInRing.y + 35) <= 0 && Math.abs(this._prevShipRingY - shipInRing.y) < 140;
+        if (crossedPos || crossedNeg) {
+          this.ringEntryCrossFlash = 1.0;
+        }
+      }
+      this._prevShipRingY = shipInRing.y;
+      this.ringEntryCrossFlash = Math.max(0, this.ringEntryCrossFlash - dt * 1.1);
+
+      const inAirNow = rShip < 1390 && absY <= 35.0;
+      if (inAirNow !== this.ringEntryInAir) {
+        this.ringEntryInAir = inAirNow;
+        this.onStateChange?.(this.getStatus());
+      }
+
+      if (this.ringShieldUniforms) {
+        this.ringShieldUniforms.uTime.value += dt;
+        this.ringShieldUniforms.uShipLocalPos.value.copy(shipInRing);
+        this.ringShieldUniforms.uCrossFlash.value = this.ringEntryCrossFlash;
+      }
+      if (this.ringAirUniforms) {
+        this.ringAirUniforms.uTime.value += dt;
+        const targetAirBoost = inAirNow ? 1.0 : 0.0;
+        this.ringAirUniforms.uInAirBoost.value = THREE.MathUtils.lerp(this.ringAirUniforms.uInAirBoost.value, targetAirBoost, 1 - Math.exp(-dt * 3.0));
+      }
+
+      if (this.ringEntryManualHold > 0) this.ringEntryManualHold = Math.max(0, this.ringEntryManualHold - dt);
+      const allowEntryCam = this.ringEntryAssist
+        && this.ringEntryManualHold <= 0
+        && this.cameraMode === 'cruise'
+        && !this.colonyView
+        && !this.diveState?.active
+        && !this.dockedAtPort
+        && !this.undockState?.active
+        && this.warpState === 'idle';
+      let targetEntryBlend = 0;
+      if (allowEntryCam && rShip < 2050 && absY < 760) {
+        const axialFactor = THREE.MathUtils.smoothstep(760, 155, absY);
+        const radialFactor = THREE.MathUtils.smoothstep(2050, 1480, rShip);
+        targetEntryBlend = Math.min(1, axialFactor * radialFactor);
+        // 环外逼近时聚焦 225.9 km 主地标；进入环内后沿圆周切线抬高视点，仰望拔地而起的 28,000 km 巨环天桥与对岸弧墙！
+        const landmarkLocal = new THREE.Vector3(1388.0, -12.41, 0.0);
+        let inwardLookLocal = landmarkLocal;
+        if (inAirNow) {
+          const theta = Math.atan2(shipInRing.z, shipInRing.x);
+          const lookTheta = theta + 0.16;
+          inwardLookLocal = new THREE.Vector3(
+            Math.cos(lookTheta) * 1368.0,
+            -8.0,
+            Math.sin(lookTheta) * 1368.0,
+          );
+        }
+        ringEntryAimWorld = inwardLookLocal.applyMatrix4(this.homeportRingRoot.matrixWorld);
+        ringEntryUpWorld = new THREE.Vector3(0, 1, 0).transformDirection(this.homeportRingRoot.matrixWorld).normalize();
+      }
+      this.ringEntryBlend = THREE.MathUtils.lerp(this.ringEntryBlend, targetEntryBlend, 1 - Math.exp(-dt * 2.4));
+    } else {
+      this.ringEntryBlend = THREE.MathUtils.lerp(this.ringEntryBlend, 0, 1 - Math.exp(-dt * 3.5));
+      this._prevShipRingY = null;
+    }
+
     for (const item of this.animatedObjects) {
       if (item.rotY) item.obj.rotation.y += item.rotY * dt;
       if (item.rotZ) item.obj.rotation.z += item.rotZ * dt;
       if (item.billboard) item.obj.quaternion.copy(this.camera.quaternion);
       if (item.uniformTime) item.uniformTime.value += dt;
+      if (item.update) item.update(dt);
     }
 
     // 帝国核心太空电梯 6 台高速穿梭轿厢往返升降
@@ -6468,10 +6898,36 @@ export class ExploreScene {
     let desiredCamPos;
     let desiredLook;
     let snapDive = false;
+    let ringDiveUp = null;
     if (this.telescopeTarget && this.warpState === 'idle') {
       // 深空望远镜凝视观测：保持当前相机位置，平滑转向选中的河外深空天体并拉近焦距
       desiredCamPos = this.camera.position.clone();
       desiredLook = this.camera.position.clone().addScaledVector(this.telescopeTarget.dir, 1200);
+    } else if (this.ringDive?.active && this.homeportRingRoot && this.warpState === 'idle') {
+      if (!this.ringDive.paused) {
+        this.ringDive.u = Math.min(1.0, this.ringDive.u + Math.min(0.12, rawDt) / this.ringDive.dur);
+      }
+      const pose = this.#evalRingHighToLowDive(this.ringDive.u);
+      this._ringDiveThrustBoost = pose.thrustBoost;
+      this.#applyRingHighToLowDivePose(pose);
+      desiredCamPos = pose.camWorld;
+      desiredLook = pose.lookWorld;
+      ringDiveUp = pose.camUpWorld;
+      snapDive = Boolean(this.ringDive.paused);
+      if (!this.ringDive.paused && this.ringDive.u >= 1.0) {
+        // Seamless speed & heading handoff: keep cruising low along the inner ring wall instead of stopping!
+        this.ringDive.active = false;
+        this.shipRoll = 0;
+        const cruiseSpd = this.impulseSpeeds?.[2] ?? 18;
+        this.impulseLevel = 2;
+        this.flightSpeed = cruiseSpd;
+        this.flightVelocity.copy(pose.fwdWorld).multiplyScalar(cruiseSpd);
+        this.camYawOffset = 0;
+        this.camPitch = 0.14;
+        this.camDist = 11.5;
+        this.ringEntryBlend = this.ringEntryAssist ? 0.72 : 0;
+        this.onStateChange?.(this.getStatus());
+      }
     } else if (this.diveState?.active && this.warpState === 'idle') {
       // 点击星系标牌后的「星舰+镜头同步俯冲飞近」平滑过场，结束后无缝落入轮换后的星舰近景机位
       const dv = this.diveState;
@@ -6599,13 +7055,30 @@ export class ExploreScene {
         this.shipPos.z + fwdZ * lookAhead + rightZ * (sideBias * 0.9 - bankLag * 0.6),
       ).add(this.flightRenderOffset);
       desiredCamPos.add(this.flightRenderOffset);
+
+      // 「入环震撼视角」电影级巨物仰拍构图：压低机位将星舰作为精致小比例前景，镜头越过星舰仰望 6,000 km 宏伟巨环与漫天倒悬都市！
+      if (this.ringEntryBlend > 0.01 && ringEntryAimWorld) {
+        const toRing = ringEntryAimWorld.clone().sub(this.shipPos).normalize();
+        const refUp = ringEntryUpWorld || this.worldUp;
+        const sideDir = new THREE.Vector3().crossVectors(toRing, refUp).normalize();
+        const localUp = new THREE.Vector3().crossVectors(sideDir, toRing).normalize();
+        const aweCamPos = this.shipPos.clone()
+          .addScaledVector(toRing, -10.5)
+          .addScaledVector(sideDir, 2.2)
+          .addScaledVector(localUp, -1.2);
+        const aweLook = this.shipPos.clone()
+          .addScaledVector(toRing, 160.0)
+          .addScaledVector(localUp, 14.0);
+        desiredCamPos.lerp(aweCamPos, this.ringEntryBlend);
+        desiredLook.lerp(aweLook, this.ringEntryBlend);
+      }
     }
 
-    const camRate = this.cameraMode === 'system' ? 4.4 : (input.fine || this.carrierAtBerth ? 12 : 8.5);
+    const camRate = ringDiveUp ? 11.5 : (this.cameraMode === 'system' ? 4.4 : (input.fine || this.carrierAtBerth ? 12 : 8.5));
     const camLerp = snapDive ? 1 : (1 - Math.exp(-Math.min(0.2, rawDt) * camRate));
     this.camera.position.lerp(desiredCamPos, camLerp);
     this._camLookTarget.lerp(desiredLook, camLerp);
-    const overviewUp = this.cameraMode === 'cruise' && this.warpState === 'idle' ? this.colonyView?.up : null;
+    const overviewUp = ringDiveUp ?? (this.cameraMode === 'cruise' && this.warpState === 'idle' ? this.colonyView?.up : null);
     this.camera.up.lerp(overviewUp ?? this.worldUp, 1 - Math.exp(-dt * 6.8)).normalize();
     this.camera.lookAt(this._camLookTarget);
     if (this.skyDome) this.skyDome.position.copy(this.camera.position);

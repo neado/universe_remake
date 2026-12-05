@@ -1,6 +1,9 @@
 /**
- * Sci-fi arcology city instantiation, 1024px facade PBR atlas, PMREM orbital env,
- * and Fresnel segmented glazing for the biosphere habitat module.
+ * 28,000 x 700 km (Width:Diameter = 1:40, D:L = 40:1) Rotating Habitat Ring inner-wall city & module instantiator.
+ * World scale: 1 unit = 10 km (R_IN = 1390, L = 70 -> -35..+35 along ringRoot local Y).
+ * Strictly follows golden-ratio (phi ~ 1.618) axial skyline spacing across 700 km width:
+ *   86.3 km (-26.37), 139.5 km (-21.05), 225.9 km (-12.41),
+ *   366.8 km (+1.68), 511.9 km (+16.19), 596.9 km (+24.69), 653.3 km (+30.33).
  */
 
 function createSeededRng(seedStart = 7919) {
@@ -26,75 +29,46 @@ export function createSciFiFacadeAtlas(THREE) {
   const eCtx = cEmi.getContext('2d');
   const rnd = createSeededRng(13371);
 
-  // Left half (u: 0..512): Pearlescent composite ceramic + champagne titanium trim.
-  mCtx.fillStyle = '#dfe4eb';
+  mCtx.fillStyle = '#ece6db';
   mCtx.fillRect(0, 0, 512, size);
-  rCtx.fillStyle = '#575757'; // ~0.34 roughness
+  rCtx.fillStyle = '#4c4c4c';
   rCtx.fillRect(0, 0, 512, size);
   bCtx.fillStyle = '#909090';
   bCtx.fillRect(0, 0, 512, size);
   eCtx.fillStyle = '#000000';
   eCtx.fillRect(0, 0, size, size);
 
-  // Right half (u: 512..1024): Reflective blue-cyan glass curtain wall + titanium mullions.
   mCtx.fillStyle = '#183752';
   mCtx.fillRect(512, 0, 512, size);
-  rCtx.fillStyle = '#1f1f1f'; // ~0.12 glossy glass
+  rCtx.fillStyle = '#1f1f1f';
   rCtx.fillRect(512, 0, 512, size);
   bCtx.fillStyle = '#686868';
   bCtx.fillRect(512, 0, 512, size);
 
-  // Ceramic terrace floors, champagne titanium waistbands & warm under-eave strips.
   for (let y = 0; y < size; y += 64) {
-    // Champagne titanium waistband
-    mCtx.fillStyle = '#b4a895';
-    mCtx.fillRect(0, y, 512, 10);
-    rCtx.fillStyle = '#404040';
-    rCtx.fillRect(0, y, 512, 10);
+    mCtx.fillStyle = '#cbb999';
+    mCtx.fillRect(0, y, 512, 8);
+    rCtx.fillStyle = '#383838';
+    rCtx.fillRect(0, y, 512, 8);
     bCtx.fillStyle = '#c8c8c8';
-    bCtx.fillRect(0, y, 512, 10);
+    bCtx.fillRect(0, y, 512, 8);
 
-    // Subtle recessed window band under terrace eaves
     mCtx.fillStyle = '#203245';
-    mCtx.fillRect(0, y + 12, 512, 16);
-    rCtx.fillStyle = '#242424';
-    rCtx.fillRect(0, y + 12, 512, 16);
+    mCtx.fillRect(0, y + 10, 512, 14);
     for (let x = 8; x < 504; x += 24) {
-      if (rnd() < 0.30) continue; // ~30% unlit rhythm
+      if (rnd() < 0.30) continue;
       eCtx.fillStyle = rnd() < 0.85 ? '#ffd488' : '#bceeff';
-      eCtx.fillRect(x, y + 16, 16, 8);
-    }
-    // Panel vertical seams
-    mCtx.fillStyle = '#aeb6c2';
-    for (let x = 0; x < 512; x += 64) {
-      mCtx.fillRect(x, y, 2, 64);
-      bCtx.fillRect(x, y, 2, 64);
+      eCtx.fillRect(x, y + 14, 14, 6);
     }
   }
 
-  // Curtain-wall mullions & 3000K / 6500K window grid on right half.
   for (let y = 0; y < size; y += 32) {
-    mCtx.fillStyle = '#8b96a6';
-    mCtx.fillRect(512, y, 512, 4);
-    rCtx.fillStyle = '#525252';
-    rCtx.fillRect(512, y, 512, 4);
-    bCtx.fillStyle = '#c4c4c4';
-    bCtx.fillRect(512, y, 512, 4);
-
-    const isTechFloor = y % 256 === 0;
+    mCtx.fillStyle = '#9ba5b4';
+    mCtx.fillRect(512, y, 512, 3);
     for (let x = 520; x < 1016; x += 16) {
-      if ((x - 512) % 64 === 0) {
-        mCtx.fillStyle = '#9aa3b0';
-        mCtx.fillRect(x - 2, y, 3, 32);
-      }
-      if (rnd() < 0.30) continue; // ~30% dark windows
-      if (isTechFloor && rnd() < 0.55) {
-        eCtx.fillStyle = '#9be8ff'; // 6500K cool accent
-        eCtx.fillRect(x + 2, y + 10, 10, 4);
-      } else {
-        eCtx.fillStyle = rnd() < 0.88 ? '#ffd384' : '#ffe8b8'; // 3000K warm gold
-        eCtx.fillRect(x + 2, y + 8, 9, 14);
-      }
+      if (rnd() < 0.32) continue;
+      eCtx.fillStyle = rnd() < 0.82 ? '#ffd384' : '#9be8ff';
+      eCtx.fillRect(x + 2, y + 8, 9, 12);
     }
   }
 
@@ -122,7 +96,6 @@ export function createOrbitalSpaceEnv(THREE, renderer) {
   canvas.height = h;
   const ctx = canvas.getContext('2d');
 
-  // Deep space zenith -> subtle horizon glow -> azure planetary bounce below
   const grad = ctx.createLinearGradient(0, 0, 0, h);
   grad.addColorStop(0.0, '#040814');
   grad.addColorStop(0.45, '#0b182e');
@@ -132,7 +105,6 @@ export function createOrbitalSpaceEnv(THREE, renderer) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
 
-  // Warm solar highlight lobe
   const sunGrad = ctx.createRadialGradient(w * 0.25, h * 0.28, 2, w * 0.25, h * 0.28, 68);
   sunGrad.addColorStop(0.0, 'rgba(255, 246, 224, 1.0)');
   sunGrad.addColorStop(0.22, 'rgba(255, 224, 175, 0.72)');
@@ -180,9 +152,9 @@ export function createFresnelGlazingMaterial(THREE) {
         float ndv = abs(dot(N, V));
         float fresnel = pow(1.0 - ndv, 3.0);
         vec3 H = normalize(V + uSunDir);
-        float spec = pow(max(dot(N, H), 0.0), 72.0) * 0.45;
-        vec3 col = mix(vec3(0.45, 0.72, 0.90), vec3(0.78, 0.92, 1.0), fresnel) + vec3(1.0, 0.95, 0.86) * spec;
-        float alpha = clamp(0.06 + fresnel * 0.42 + spec * 0.55, 0.05, 0.62);
+        float spec = pow(max(dot(N, H), 0.0), 72.0) * 0.42;
+        vec3 col = mix(vec3(0.45, 0.72, 0.90), vec3(0.84, 0.94, 1.0), fresnel) + vec3(1.0, 0.95, 0.86) * spec;
+        float alpha = clamp(0.03 + fresnel * 0.28 + spec * 0.45, 0.02, 0.42);
         gl_FragColor = vec4(col, alpha);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -192,14 +164,14 @@ export function createFresnelGlazingMaterial(THREE) {
 }
 
 function createTreeCanopyGeometry(THREE) {
-  const base = new THREE.IcosahedronGeometry(0.42, 1);
+  const base = new THREE.IcosahedronGeometry(0.18, 1);
   const pos = base.attributes.position;
   for (let i = 0; i < pos.count; i += 1) {
     const x = pos.getX(i);
     const y = pos.getY(i);
     const z = pos.getZ(i);
-    const wobble = 1.0 + 0.18 * Math.sin(x * 7.0 + z * 5.0);
-    pos.setXYZ(i, x * wobble, y * 0.85 + 0.36, z * wobble);
+    const wobble = 1.0 + 0.16 * Math.sin(x * 9.0 + z * 7.0);
+    pos.setXYZ(i, x * wobble, y * 0.8 + 0.15, z * wobble);
   }
   base.computeVertexNormals();
   return base;
@@ -207,285 +179,595 @@ function createTreeCanopyGeometry(THREE) {
 
 export function populateOrbitalPortCity({
   THREE,
-  complex,
+  ringRoot,
   model,
-  oc,
-  axThree,
-  tSideA,
-  tSideB,
   facadeAtlas,
   animatedObjects,
 }) {
+  const R_IN = 1390.0;
+  const kmToAx = (km) => (km - 350.0) / 10.0; // 0..700 km -> -35..+35
+
   const protoGroup = model.getObjectByName('Port_CityPrototypes');
   const prototypes = {};
   if (protoGroup) {
-    protoGroup.traverse((child) => {
-      if (child.isMesh && child.geometry) {
-        const g = child.geometry.clone();
-        g.computeBoundingBox();
-        prototypes[child.name] = g;
-      }
-    });
+    for (const child of [...protoGroup.children]) {
+      const baseName = child.name;
+      const parts = [];
+      child.traverse((sub) => {
+        if (sub.isMesh && sub.geometry) {
+          const g = sub.geometry.clone();
+          g.computeBoundingBox();
+          const mName = sub.material?.name || '';
+          let kind = 'pearl';
+          if (mName.includes('HangarWarm') || mName.includes('Gold')) kind = 'gold';
+          else if (mName.includes('EcoWater')) kind = 'water';
+          else if (mName.includes('EcoFoliage')) kind = 'foliage';
+          parts.push({ geometry: g, kind });
+        }
+      });
+      if (parts.length > 0) prototypes[baseName] = parts;
+    }
     protoGroup.visible = false;
     if (protoGroup.parent) protoGroup.parent.remove(protoGroup);
   }
 
-  const cityMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    map: facadeAtlas.map,
-    roughnessMap: facadeAtlas.roughnessMap,
-    bumpMap: facadeAtlas.bumpMap,
-    bumpScale: 0.03,
-    emissive: new THREE.Color(0xffffff),
-    emissiveMap: facadeAtlas.emissiveMap,
-    emissiveIntensity: 0.78,
-    metalness: 0.42,
-    roughness: 0.45,
-    envMapIntensity: 1.15,
+  // Luxury four-tone architectural PBR facade atlas (ivory ribs + deep azure glass + fine amber window bands)
+  const mkLuxuryFacadeAtlas = () => {
+    const sz = 512;
+    const cCol = document.createElement('canvas');
+    const cEmi = document.createElement('canvas');
+    const cRgh = document.createElement('canvas');
+    cCol.width = cEmi.width = cRgh.width = sz;
+    cCol.height = cEmi.height = cRgh.height = sz;
+    const gc = cCol.getContext('2d');
+    const ge = cEmi.getContext('2d');
+    const gr = cRgh.getContext('2d');
+
+    // Base ivory-pearl structural frame
+    gc.fillStyle = '#f3ece0';
+    gc.fillRect(0, 0, sz, sz);
+    gr.fillStyle = '#484848'; // ~0.28 satin pearl
+    gr.fillRect(0, 0, sz, sz);
+    ge.fillStyle = '#060504';
+    ge.fillRect(0, 0, sz, sz);
+
+    // Deep azure reflective curtain-wall bays separated by ivory ribs
+    for (let x = 0; x < sz; x += 64) {
+      // Deep sea-blue glass bay
+      const glassGrad = gc.createLinearGradient(x + 12, 0, x + 52, 0);
+      glassGrad.addColorStop(0.0, '#133352');
+      glassGrad.addColorStop(0.5, '#1d4d78');
+      glassGrad.addColorStop(1.0, '#112c47');
+      gc.fillStyle = glassGrad;
+      gc.fillRect(x + 12, 0, 40, sz);
+
+      gr.fillStyle = '#181818'; // glossy glass (~0.09 roughness)
+      gr.fillRect(x + 12, 0, 40, sz);
+
+      // Champagne-gold vertical trim fillets flanking ivory ribs
+      gc.fillStyle = '#d4b886';
+      gc.fillRect(x + 10, 0, 2, sz);
+      gc.fillRect(x + 52, 0, 2, sz);
+    }
+
+    // Horizontal floor spandrels & fine warm amber window strips
+    for (let y = 0; y < sz; y += 32) {
+      gc.fillStyle = '#ebe2d3';
+      gc.fillRect(0, y, sz, 6);
+      gr.fillStyle = '#505050';
+      gr.fillRect(0, y, sz, 6);
+
+      // Subtle warm amber lit floor band
+      for (let x = 14; x < sz; x += 64) {
+        if (((x + y * 3) % 7) !== 0) {
+          ge.fillStyle = ((x * 5 + y) % 11 === 0) ? '#a6e3ff' : '#ffd280';
+          ge.fillRect(x, y + 12, 36, 4);
+        }
+      }
+    }
+
+    const wrap = (cv, srgb) => {
+      const t = new THREE.CanvasTexture(cv);
+      t.wrapS = THREE.RepeatWrapping;
+      t.wrapT = THREE.RepeatWrapping;
+      t.anisotropy = 16;
+      if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    };
+    return { map: wrap(cCol, true), emissiveMap: wrap(cEmi, true), roughnessMap: wrap(cRgh, false) };
+  };
+  const luxuryAtlas = mkLuxuryFacadeAtlas();
+
+  const pearlMat = new THREE.MeshStandardMaterial({
+    color: 0xf7f2e8,
+    emissive: new THREE.Color(0xffe0a3),
+    emissiveIntensity: 0.16,
+    metalness: 0.20,
+    roughness: 0.24,
+    envMapIntensity: 1.42,
   });
 
-  const pavilionMat = new THREE.MeshStandardMaterial({
-    color: 0xf4f7fb,
-    map: facadeAtlas.map,
-    emissive: new THREE.Color(0xffdfa6),
-    emissiveIntensity: 0.32,
-    metalness: 0.25,
-    roughness: 0.28,
-    envMapIntensity: 1.2,
+  // Grounded AO + subtle champagne-gold ridge sheen for harmonious ELYSANTHEM silk canopies
+  pearlMat.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying float vPortLocalY;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPortLocalY = position.y;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vPortLocalY;')
+      .replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
+        float hAO = mix(0.76, 1.0, smoothstep(0.0, 0.18, vPortLocalY));
+        diffuseColor.rgb *= hAO;
+        float crownMix = smoothstep(0.25, 0.65, vPortLocalY) * 0.20;
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0, 0.93, 0.78), crownMix);`,
+      );
+  };
+
+  const waterMat = new THREE.MeshPhysicalMaterial({
+    color: 0x0b5d8c,
+    emissive: new THREE.Color(0x062840),
+    emissiveIntensity: 0.35,
+    metalness: 0.22,
+    roughness: 0.08,
+    clearcoat: 0.90,
+    clearcoatRoughness: 0.06,
+    envMapIntensity: 1.65,
   });
 
-  const fallbackGeo = new THREE.CylinderGeometry(0.32, 0.48, 1.4, 8);
-  fallbackGeo.translate(0, 0.7, 0);
-  fallbackGeo.computeBoundingBox();
+  const foliageMat = new THREE.MeshStandardMaterial({
+    color: 0x1e7a48,
+    emissive: new THREE.Color(0x0c331e),
+    emissiveIntensity: 0.22,
+    roughness: 0.78,
+    metalness: 0.02,
+  });
 
-  const protoNames = [
-    'Proto_ArchA_TerraceVilla',
-    'Proto_ArchB_WingTower',
-    'Proto_ArchC_GridDome',
-    'Proto_ArchD_TwinBridge',
-    'Proto_ArchE_WaterfrontPier',
-    'Proto_ArchF_RelaySpire',
+  // Bespoke silk pearl-ivory + multi-scale golden geodesic filigree material (peaks at crest, fades smoothly to pure pearl at feet)
+  const mkLandmarkSilkMat = () => {
+    const cBase = document.createElement('canvas');
+    cBase.width = 1024;
+    cBase.height = 256;
+    const gb = cBase.getContext('2d');
+    const cEmi = document.createElement('canvas');
+    cEmi.width = 1024;
+    cEmi.height = 256;
+    const ge = cEmi.getContext('2d');
+
+    // Warm ivory pearl silk base gradient
+    const bgGrad = gb.createLinearGradient(0, 0, 0, 256);
+    bgGrad.addColorStop(0.0, '#f6efe2');
+    bgGrad.addColorStop(0.5, '#ebe2d2');
+    bgGrad.addColorStop(1.0, '#f6efe2');
+    gb.fillStyle = bgGrad;
+    gb.fillRect(0, 0, 1024, 256);
+
+    ge.fillStyle = '#0e0b08';
+    ge.fillRect(0, 0, 1024, 256);
+
+    // Multi-frequency delicate geodesic filigree modulated by arch crest envelope sin(pi * u)
+    for (let pass = 0; pass < 2; pass += 1) {
+      const step = pass === 0 ? 28 : 14;
+      const alpha = pass === 0 ? 0.72 : 0.34;
+      const lw = pass === 0 ? 1.35 : 0.75;
+      ge.lineWidth = lw;
+      gb.lineWidth = lw;
+      for (let i = -12; i < 90; i += 1) {
+        const x = i * step;
+        const uNorm = Math.max(0, Math.min(1, (x + 64) / 1024));
+        const crestEnv = Math.pow(Math.abs(Math.cos(uNorm * Math.PI)), 1.8);
+        if (crestEnv < 0.08) continue;
+        ge.strokeStyle = `rgba(255, 214, 128, ${(alpha * crestEnv).toFixed(3)})`;
+        gb.strokeStyle = `rgba(225, 182, 98, ${(alpha * 0.55 * crestEnv).toFixed(3)})`;
+        ge.beginPath(); ge.moveTo(x, 12); ge.lineTo(x + 148, 244); ge.stroke();
+        ge.beginPath(); ge.moveTo(x + 148, 12); ge.lineTo(x, 244); ge.stroke();
+        gb.beginPath(); gb.moveTo(x, 12); gb.lineTo(x + 148, 244); gb.stroke();
+        gb.beginPath(); gb.moveTo(x + 148, 12); gb.lineTo(x, 244); gb.stroke();
+      }
+    }
+    // Delicate golden node sparks along the outer-arc spine of the silk ribbon (peaks at u=0 & u=1)
+    for (let x = 0; x <= 1024; x += 28) {
+      const env = Math.pow(Math.abs(Math.cos((x / 1024) * Math.PI)), 2.2);
+      const rGrad = ge.createRadialGradient(x, 128, 0.5, x, 128, 8 * env + 1);
+      rGrad.addColorStop(0, `rgba(255, 246, 210, ${(0.95 * env).toFixed(3)})`);
+      rGrad.addColorStop(1, 'rgba(255, 200, 95, 0)');
+      ge.fillStyle = rGrad;
+      ge.beginPath(); ge.arc(x, 128, 9, 0, Math.PI * 2); ge.fill();
+    }
+    // Razor-thin refined champagne-gold edge trim
+    ge.fillStyle = 'rgba(255, 226, 152, 0.65)';
+    ge.fillRect(0, 0, 1024, 5);
+    ge.fillRect(0, 251, 1024, 5);
+
+    const tBase = new THREE.CanvasTexture(cBase);
+    tBase.colorSpace = THREE.SRGBColorSpace;
+    tBase.wrapS = THREE.RepeatWrapping;
+    tBase.wrapT = THREE.RepeatWrapping;
+    tBase.anisotropy = 16;
+    const tEmi = new THREE.CanvasTexture(cEmi);
+    tEmi.colorSpace = THREE.SRGBColorSpace;
+    tEmi.wrapS = THREE.RepeatWrapping;
+    tEmi.wrapT = THREE.RepeatWrapping;
+    tEmi.anisotropy = 16;
+    return new THREE.MeshStandardMaterial({
+      color: 0xf8f2e7,
+      map: tBase,
+      emissive: new THREE.Color(0xffd67d),
+      emissiveMap: tEmi,
+      emissiveIntensity: 1.25,
+      metalness: 0.28,
+      roughness: 0.20,
+      envMapIntensity: 1.45,
+    });
+  };
+  const landmarkSilkMat = mkLandmarkSilkMat();
+
+  const goldMat = new THREE.MeshStandardMaterial({
+    color: 0xffe29c,
+    emissive: new THREE.Color(0xffc95e),
+    emissiveIntensity: 2.45,
+    metalness: 0.82,
+    roughness: 0.16,
+  });
+
+  // Golden-Ratio (phi = 1.618) Concentric Geodesic Plaza Mandala beneath the Central Landmark
+  const mkGoldenPlazaMandala = () => {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 512;
+    const ctx = c.getContext('2d');
+    const cx = 256;
+    const cy = 256;
+    const phi = 1.61803398875;
+
+    // Soft central golden radiance that fades completely before canvas edge
+    const rg = ctx.createRadialGradient(cx, cy, 4, cx, cy, 232);
+    rg.addColorStop(0.0, 'rgba(255, 228, 155, 0.34)');
+    rg.addColorStop(0.32, 'rgba(255, 196, 98, 0.14)');
+    rg.addColorStop(0.75, 'rgba(130, 185, 240, 0.04)');
+    rg.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, 512, 512);
+
+    // Concentric phi-ratio rings: R, R/phi, R/phi^2, R/phi^3
+    const radii = [220, 220 / phi, 220 / (phi * phi), 220 / (phi * phi * phi)];
+    radii.forEach((r, idx) => {
+      ctx.strokeStyle = idx === 0 ? 'rgba(255, 212, 128, 0.42)' : 'rgba(255, 224, 150, 0.72)';
+      ctx.lineWidth = idx === 1 ? 2.2 : 1.3;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+
+    // 12-fold geodesic radial transit rays + 36 fine angular tick marks
+    for (let k = 0; k < 12; k += 1) {
+      const a = (k / 12) * Math.PI * 2;
+      ctx.strokeStyle = k % 3 === 0 ? 'rgba(255, 226, 152, 0.65)' : 'rgba(255, 206, 118, 0.28)';
+      ctx.lineWidth = k % 3 === 0 ? 1.6 : 0.9;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * radii[3], cy + Math.sin(a) * radii[3]);
+      ctx.lineTo(cx + Math.cos(a) * radii[0], cy + Math.sin(a) * radii[0]);
+      ctx.stroke();
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const geo = new THREE.PlaneGeometry(24.0, 24.0);
+    // Align plane normal along inward (-X) at theta=0 on inner wall
+    geo.rotateY(-Math.PI / 2);
+    const mat = new THREE.MeshBasicMaterial({
+      map: tex,
+      transparent: true,
+      opacity: 0.88,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(R_IN - 0.08, kmToAx(225.9), 0.0);
+    return mesh;
+  };
+  ringRoot.add(mkGoldenPlazaMandala());
+
+  // Radiant 8-point golden starflare sprite + warm PointLight at the Central Landmark quasicrystal core
+  const mkStarflareTex = () => {
+    const c = document.createElement('canvas');
+    c.width = 256;
+    c.height = 256;
+    const ctx = c.getContext('2d');
+    const grad = ctx.createRadialGradient(128, 128, 2, 128, 128, 86);
+    grad.addColorStop(0.0, 'rgba(255, 255, 245, 1.0)');
+    grad.addColorStop(0.16, 'rgba(255, 232, 165, 0.86)');
+    grad.addColorStop(0.45, 'rgba(255, 190, 90, 0.22)');
+    grad.addColorStop(0.78, 'rgba(255, 160, 50, 0.03)');
+    grad.addColorStop(1.0, 'rgba(255, 160, 50, 0.0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 256, 256);
+    ctx.save();
+    ctx.translate(128, 128);
+    for (let k = 0; k < 4; k += 1) {
+      ctx.rotate(Math.PI / 4);
+      const rg = ctx.createLinearGradient(-102, 0, 102, 0);
+      rg.addColorStop(0.0, 'rgba(255,220,140,0)');
+      rg.addColorStop(0.46, 'rgba(255,240,190,0.62)');
+      rg.addColorStop(0.5, 'rgba(255,255,250,0.96)');
+      rg.addColorStop(0.54, 'rgba(255,240,190,0.62)');
+      rg.addColorStop(1.0, 'rgba(255,220,140,0)');
+      ctx.fillStyle = rg;
+      ctx.fillRect(-102, k % 2 === 0 ? -2.0 : -1.0, 204, k % 2 === 0 ? 4.0 : 2.0);
+    }
+    ctx.restore();
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  };
+  const landmarkFlare = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: mkStarflareTex(),
+    color: 0xffe4a8,
+    transparent: true,
+    opacity: 0.90,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  }));
+  landmarkFlare.position.set(R_IN - 2.35, kmToAx(225.9), 0.0);
+  landmarkFlare.scale.set(8.6, 8.6, 1);
+  ringRoot.add(landmarkFlare);
+  const landmarkLight = new THREE.PointLight(0xffd078, 38, 34, 1.45);
+  landmarkLight.position.set(R_IN - 2.5, kmToAx(225.9), 0.0);
+  ringRoot.add(landmarkLight);
+
+  const fallbackGeo = new THREE.BoxGeometry(0.4, 0.6, 0.4);
+  fallbackGeo.translate(0, 0.3, 0);
+
+  const moduleNames = [
+    'Mod_1_CentralLandmark',
+    'Mod_2_TransitHub',
+    'Mod_3_ShipTerminal',
+    'Mod_4_ServiceNode',
+    'Mod_A_FusionPlant',
+    'Mod_B_ThermalStation',
+    'Mod_C_LogisticsNode',
+    'Proto_UrbanTower',
+    'Proto_UrbanBlock',
+    'Proto_SpireCenter',
+    'Proto_EcoRingPark',
   ];
 
-  // Collect per-prototype instance matrices across 3 terrace strips x 6 bays.
-  // Hard clearance rule: all buildings & spire tips strictly stay at r >= 25.8
-  // (keeping >= 1.8 units clear of the R = 24.0 central navigable corridor).
-  const HARD_MIN_RADIUS = 25.8;
-  const buckets = Object.fromEntries(protoNames.map((n) => [n, []]));
-  const rnd = createSeededRng(20261204);
+  const buckets = Object.fromEntries(moduleNames.map((n) => [n, []]));
+  const rnd = createSeededRng(20261205);
   const upVec = new THREE.Vector3(0, 1, 0);
   const dummy = new THREE.Object3D();
 
-  const pushInstance = (name, axPos, angle, baseR, sx, sy, sz, yawSpin = 0) => {
-    const geom = prototypes[name] || fallbackGeo;
-    const bb = geom.boundingBox;
-    const protoH = Math.max(0.25, bb.max.y - bb.min.y);
-    const maxAllowedH = Math.max(0.35, baseR - HARD_MIN_RADIUS);
-    const clampedSy = Math.min(sy, maxAllowedH / protoH);
-
-    const radDir = tSideA.clone().multiplyScalar(Math.cos(angle)).addScaledVector(tSideB, Math.sin(angle));
-    const tanDir = tSideA.clone().multiplyScalar(-Math.sin(angle)).addScaledVector(tSideB, Math.cos(angle));
+  // Place module at ringRoot local coords: (R_IN * cos(ang), axY, R_IN * sin(ang)), +Y pointing inward
+  const pushModule = (name, axKm, angle, sx = 1, sy = 1, sz = 1, yawSpin = 0) => {
+    const axY = kmToAx(axKm);
+    const radDir = new THREE.Vector3(Math.cos(angle), 0, Math.sin(angle));
     const inward = radDir.clone().negate();
-
-    const pos = oc.clone().addScaledVector(axThree, axPos).addScaledVector(radDir, baseR - bb.min.y * clampedSy);
-    dummy.position.copy(pos);
+    dummy.position.copy(radDir).multiplyScalar(R_IN).setY(axY);
     dummy.quaternion.setFromUnitVectors(upVec, inward);
     dummy.rotateOnAxis(upVec, yawSpin);
-    dummy.scale.set(sx, clampedSy, sz);
+    dummy.scale.set(sx, sy, sz);
     dummy.updateMatrix();
     buckets[name].push(dummy.matrix.clone());
   };
 
-  for (let strip = 0; strip < 3; strip += 1) {
-    const stripAngle = 0.52 + strip * ((Math.PI * 2) / 3) + 0.44;
-    for (let bay = 0; bay < 6; bay += 1) {
-      const near = 23.0 + bay * 16.4;
-      const far = near + 13.3;
+  // 1. Single Global Central Civic-Energy Landmark at 225.9 km, theta = 0.0
+  pushModule('Mod_1_CentralLandmark', 225.9, 0.0, 1.35, 1.35, 1.35, 0.0);
 
-      // Zone 1: Waterfront Piers (Arch-E, 6 per bay x 18 = 108)
-      for (let i = 0; i < 6; i += 1) {
-        const axPos = near + 1.2 + (i + 0.35 * rnd()) * ((far - near - 2.4) / 6);
-        const ang = stripAngle + 0.64 + rnd() * 0.05;
-        pushInstance('Proto_ArchE_WaterfrontPier', axPos, ang, 33.42, 1.15 + rnd() * 0.4, 0.9 + rnd() * 0.35, 1.1 + rnd() * 0.4, 0);
-      }
+  // 2. Golden-ratio axial hubs & sector modules distributed around 48 sectors (360 deg)
+  const sectors = 48;
+  for (let s = 0; s < sectors; s += 1) {
+    const ang = (s / sectors) * Math.PI * 2;
+    const isMainSector = s === 0;
 
-      // Zone 2: Mid-Terrace Villas & Grid Domes (Arch-A: 12/bay = 216, Arch-C: 6/bay = 108)
-      for (let i = 0; i < 12; i += 1) {
-        const axPos = near + 0.9 + rnd() * (far - near - 1.8);
-        const ang = stripAngle + 0.16 + rnd() * 0.44;
-        const baseR = ang < stripAngle + 0.46 ? 33.05 : 33.42;
-        const sc = 1.05 + rnd() * 0.65;
-        pushInstance('Proto_ArchA_TerraceVilla', axPos, ang, baseR, sc, 0.95 + rnd() * 0.65, sc, rnd() * Math.PI * 2);
-      }
-      for (let i = 0; i < 6; i += 1) {
-        const axPos = near + 1.4 + rnd() * (far - near - 2.8);
-        const ang = stripAngle + 0.22 + rnd() * 0.38;
-        const baseR = ang < stripAngle + 0.46 ? 33.05 : 33.42;
-        const sc = 1.0 + rnd() * 0.55;
-        pushInstance('Proto_ArchC_GridDome', axPos, ang, baseR, sc, 0.9 + rnd() * 0.55, sc, rnd() * Math.PI * 2);
-      }
+    // 86.3 km: Secondary Center alpha
+    pushModule('Mod_2_TransitHub', 86.3, ang, 1.25, 1.45, 1.25, 0);
+    // 139.5 km: Transport Hub A + Inner-Wall Ship Terminal (player berth at s=0)
+    pushModule('Mod_3_ShipTerminal', 139.5, ang, 1.15, 1.15, 1.15, Math.PI * 0.5);
+    // 225.9 km: Fusion Power Plants & Ship Terminals flanking main belt
+    if (!isMainSector) {
+      pushModule(s % 2 === 0 ? 'Mod_A_FusionPlant' : 'Mod_3_ShipTerminal', 225.9, ang, 1.15, 1.15, 1.15, ang);
+    }
+    // 366.8 km: Transport Hub B
+    pushModule('Mod_2_TransitHub', 366.8, ang, 1.15, 1.25, 1.15, 0);
+    // 511.9 km: Secondary Center beta
+    pushModule('Mod_A_FusionPlant', 511.9, ang, 1.35, 1.45, 1.35, 0);
+    // 596.9 km: Transport Hub C + Logistics Isolation Node
+    pushModule('Mod_C_LogisticsNode', 596.9, ang, 1.2, 1.1, 1.2, 0);
+    // 653.3 km: Secondary Center gamma + Service Node
+    pushModule('Mod_4_ServiceNode', 653.3, ang, 1.2, 1.2, 1.2, 0);
 
-      // Zone 3: Highland / Bay-Edge Towers, Twin Bridges & Relay Spires
-      // (Arch-B: 7/bay = 126, Arch-D: 5/bay = 90, Arch-F: 4/bay = 72 -> Total 720 buildings)
-      for (let i = 0; i < 7; i += 1) {
-        const axPos = near + 1.0 + rnd() * (far - near - 2.0);
-        const ang = stripAngle + 0.04 + rnd() * 0.22;
-        const sc = 1.15 + rnd() * 0.55;
-        pushInstance('Proto_ArchB_WingTower', axPos, ang, 33.20, sc, 1.35 + rnd() * 0.85, sc, rnd() * Math.PI * 2);
-      }
-      for (let i = 0; i < 5; i += 1) {
-        const axPos = near + 1.2 + rnd() * (far - near - 2.4);
-        const ang = stripAngle + 0.08 + rnd() * 0.24;
-        const sc = 1.15 + rnd() * 0.5;
-        pushInstance('Proto_ArchD_TwinBridge', axPos, ang, 33.20, sc, 1.25 + rnd() * 0.8, sc, rnd() * Math.PI);
-      }
-      for (let i = 0; i < 4; i += 1) {
-        const axPos = i < 2 ? near + 0.7 + rnd() * 1.4 : far - 2.1 + rnd() * 1.4;
-        const ang = stripAngle + 0.06 + rnd() * 0.34;
-        const sc = 1.0 + rnd() * 0.45;
-        pushInstance('Proto_ArchF_RelaySpire', axPos, ang, 33.25, sc, 1.35 + rnd() * 0.75, sc, rnd() * Math.PI * 2);
-      }
+    // Axial-end thermal management stations (21 km and 679 km)
+    if (s % 2 === 0) {
+      pushModule('Mod_B_ThermalStation', 21.0, ang, 1.1, 1.1, 1.1, 0);
+      pushModule('Mod_B_ThermalStation', 679.0, ang, 1.1, 1.1, 1.1, Math.PI);
     }
   }
 
-  let totalBuildings = 0;
-  for (const name of protoNames) {
+  // 3. Dense 700 km Golden-Ratio Urban Skyline (9,600 sculptural pearl buildings + 180 eco-park rings across full 360 deg!)
+  const skylineCenters = [
+    { km: 86.3, w: 34.0, hScale: 2.1 },
+    { km: 225.9, w: 52.0, hScale: 3.1 },
+    { km: 511.9, w: 46.0, hScale: 2.4 },
+    { km: 644.0, w: 32.0, hScale: 1.8 },
+  ];
+
+  // Secondary golden-ratio spire centers around full 360 deg ring
+  for (let s = 0; s < 36; s += 1) {
+    const ang = (s / 36) * Math.PI * 2;
+    pushModule('Proto_SpireCenter', 86.3, ang, 1.25, 1.55, 1.25, ang);
+    pushModule('Proto_SpireCenter', 511.9, ang, 1.35, 1.85, 1.35, ang + 0.5);
+    pushModule('Proto_SpireCenter', 644.0, ang, 1.10, 1.30, 1.10, ang + 1.0);
+  }
+
+  // Bounded circular eco-park rings across the 700 km width around all 360 degrees
+  for (let e = 0; e < 180; e += 1) {
+    const axKm = 75.0 + rnd() * 550.0;
+    const ang = (e / 180) * Math.PI * 2 + (rnd() - 0.5) * 0.04;
+    if (Math.abs(axKm - 225.9) < 42.0 && (ang < 0.015 || ang > Math.PI * 2 - 0.015)) continue;
+    const sc = 0.85 + rnd() * 1.15;
+    pushModule('Proto_EcoRingPark', axKm, ang, sc, 1.0, sc, rnd() * Math.PI * 2);
+  }
+
+  // Fibonacci golden-angle phyllotaxis clusters (well-spaced to preserve plaza & eco-lake breathing room)
+  const goldenAngle = Math.PI * (3.0 - Math.sqrt(5.0));
+  for (let i = 0; i < 4200; i += 1) {
+    let axKm;
+    let ang;
+    if (i < 650) {
+      const rKm = 74.0 + Math.sqrt((i + 1) / 650) * 320.0;
+      const phiA = i * goldenAngle;
+      axKm = 225.9 + Math.cos(phiA) * rKm * 0.92;
+      ang = (Math.sin(phiA) * rKm) / (R_IN * 10.0);
+      if (axKm < 48.0 || axKm > 652.0) continue;
+    } else if (i < 1600) {
+      axKm = 48.0 + rnd() * 604.0;
+      ang = (rnd() - 0.5) * 1.05;
+    } else {
+      axKm = 48.0 + rnd() * 604.0;
+      ang = rnd() * Math.PI * 2;
+    }
+    const wrappedAng = (ang + Math.PI * 2) % (Math.PI * 2);
+    // Keep clear of Central Landmark (225.9 km, theta=0) and Ship Terminal (139.5 km, theta=0)
+    if (Math.abs(axKm - 225.9) < 76.0 && (wrappedAng < 0.011 || wrappedAng > Math.PI * 2 - 0.011)) continue;
+    if (Math.abs(axKm - 139.5) < 34.0 && (wrappedAng < 0.0048 || wrappedAng > Math.PI * 2 - 0.0048)) continue;
+
+    let envH = 0.65 + rnd() * 0.65;
+    for (const c of skylineCenters) {
+      const d = (axKm - c.km) / c.w;
+      envH += c.hScale * 0.62 * Math.exp(-d * d);
+    }
+    const protoPick = rnd() < 0.45 ? 'Proto_UrbanTower' : 'Proto_UrbanBlock';
+    const scXZ = 1.0 + rnd() * 1.05;
+    pushModule(protoPick, axKm, wrappedAng, scXZ, Math.min(1.65, envH * 0.82), scXZ, rnd() * Math.PI * 2);
+  }
+
+  // Zonal 4-tone architectural palette: warm ivory champagne, pearl white, cool titanium, translucent azure
+  const archZonePalette = {
+    warm: new THREE.Color(0xfbf1dd),
+    pearl: new THREE.Color(0xf3f5f8),
+    cool: new THREE.Color(0xc4daf2),
+    azure: new THREE.Color(0xa8cde8),
+  };
+
+  let totalModules = 0;
+  for (const name of moduleNames) {
     const matrices = buckets[name];
-    totalBuildings += matrices.length;
-    const geom = prototypes[name] || fallbackGeo;
-    const inst = new THREE.InstancedMesh(geom, cityMat, matrices.length);
-    for (let i = 0; i < matrices.length; i += 1) inst.setMatrixAt(i, matrices[i]);
-    inst.instanceMatrix.needsUpdate = true;
-    complex.add(inst);
-  }
+    if (!matrices.length) continue;
+    totalModules += matrices.length;
+    const parts = prototypes[name] || [{ geometry: fallbackGeo, kind: 'pearl' }];
+    const isUrban = name === 'Proto_UrbanTower' || name === 'Proto_UrbanBlock';
+    for (const part of parts) {
+      let mat = pearlMat;
+      if (part.kind === 'gold') mat = goldMat;
+      else if (part.kind === 'water') mat = waterMat;
+      else if (part.kind === 'foliage') mat = foliageMat;
+      else if (name === 'Mod_1_CentralLandmark' || name === 'Proto_SpireCenter') mat = landmarkSilkMat;
 
-  // Hero Landmarks: 3 White Conical Atrium Pavilions + 12 Parabolic Maglev Skybridges
-  const pavGeo = prototypes.Hero_AtriumPavilion || fallbackGeo;
-  const pavInst = new THREE.InstancedMesh(pavGeo, pavilionMat, 3);
-  const bridgeGeo = prototypes.Hero_MaglevSkybridge || fallbackGeo;
-  const bridgeInst = new THREE.InstancedMesh(bridgeGeo, cityMat, 12);
-  let bridgeIdx = 0;
-
-  for (let strip = 0; strip < 3; strip += 1) {
-    const stripAngle = 0.52 + strip * ((Math.PI * 2) / 3) + 0.44;
-    // Central Atrium Pavilion in bay 2
-    const pavAx = 23.0 + 2 * 16.4 + 6.65;
-    const pavAng = stripAngle + 0.50;
-    const pavRad = tSideA.clone().multiplyScalar(Math.cos(pavAng)).addScaledVector(tSideB, Math.sin(pavAng));
-    const pavR = 32.9;
-    const pavH = Math.max(0.5, pavGeo.boundingBox.max.y - pavGeo.boundingBox.min.y);
-    const pavScale = Math.min(2.15, (pavR - HARD_MIN_RADIUS) / pavH);
-    dummy.position.copy(oc).addScaledVector(axThree, pavAx).addScaledVector(pavRad, pavR);
-    dummy.quaternion.setFromUnitVectors(upVec, pavRad.clone().negate());
-    dummy.scale.set(2.15, pavScale, 2.15);
-    dummy.updateMatrix();
-    pavInst.setMatrixAt(strip, dummy.matrix);
-
-    // Maglev Skybridges spanning canal in bays 1..4
-    for (const bay of [1, 2, 3, 4]) {
-      const bAx = 23.0 + bay * 16.4 + 6.55;
-      const bAng = stripAngle + 0.78;
-      const bRad = tSideA.clone().multiplyScalar(Math.cos(bAng)).addScaledVector(tSideB, Math.sin(bAng));
-      const bTan = tSideA.clone().multiplyScalar(-Math.sin(bAng)).addScaledVector(tSideB, Math.cos(bAng));
-      dummy.position.copy(oc).addScaledVector(axThree, bAx).addScaledVector(bRad, 33.15);
-      const basisMat = new THREE.Matrix4().makeBasis(bTan, bRad.clone().negate(), axThree);
-      dummy.quaternion.setFromRotationMatrix(basisMat);
-      dummy.scale.set(2.2, 1.4, 1.5);
-      dummy.updateMatrix();
-      bridgeInst.setMatrixAt(bridgeIdx++, dummy.matrix);
+      const inst = new THREE.InstancedMesh(part.geometry, mat, matrices.length);
+      for (let i = 0; i < matrices.length; i += 1) {
+        inst.setMatrixAt(i, matrices[i]);
+        if (isUrban && part.kind === 'pearl') {
+          const axY = matrices[i].elements[13]; // local Y along 700 km width (-35..+35)
+          const axDist = Math.abs(axY);
+          const pick = (i * 7 + Math.floor((axY + 35) * 3)) % 6;
+          let col = archZonePalette.pearl;
+          if (axDist < 12.0) {
+            col = pick < 3 ? archZonePalette.warm : archZonePalette.pearl;
+          } else if (axDist > 23.0) {
+            col = pick < 3 ? archZonePalette.cool : archZonePalette.azure;
+          } else {
+            col = pick === 0 ? archZonePalette.warm : (pick < 3 ? archZonePalette.azure : (pick < 5 ? archZonePalette.cool : archZonePalette.pearl));
+          }
+          inst.setColorAt(i, col);
+        }
+      }
+      inst.instanceMatrix.needsUpdate = true;
+      if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
+      ringRoot.add(inst);
     }
   }
-  pavInst.instanceMatrix.needsUpdate = true;
-  bridgeInst.instanceMatrix.needsUpdate = true;
-  complex.add(pavInst);
-  complex.add(bridgeInst);
 
-  // 1,350 Tri-Color Tree Canopies (Deep Pine, Lush Broadleaf, Cherry Blossom Pink)
-  const treeCount = 1350;
+  // Restrained warm/cool zonal fill lights near Central Landmark & main sector (keeps outer space pure black)
+  const warmSectorFill = new THREE.PointLight(0xffd79a, 2.2, 190, 1.4);
+  warmSectorFill.position.set(R_IN - 22.0, kmToAx(225.9), 0.0);
+  ringRoot.add(warmSectorFill);
+
+  const coolSectorFill = new THREE.PointLight(0x7cc4fa, 1.5, 220, 1.4);
+  coolSectorFill.position.set(R_IN - 35.0, kmToAx(420.0), 32.0);
+  ringRoot.add(coolSectorFill);
+
+  // 4. Bounded eco-park vegetation pockets (~1,600 canopies)
   const treeGeo = createTreeCanopyGeometry(THREE);
   const treeMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
-    roughness: 0.86,
-    metalness: 0.04,
+    roughness: 0.85,
+    metalness: 0.02,
   });
+  const treeCount = 1600;
   const treeInst = new THREE.InstancedMesh(treeGeo, treeMat, treeCount);
-  const palette = [
-    new THREE.Color(0x1e5631),
-    new THREE.Color(0x3f8f29),
-    new THREE.Color(0x63b346),
-    new THREE.Color(0xf2a7c3),
-  ];
-  for (let ti = 0; ti < treeCount; ti += 1) {
-    const strip = ti % 3;
-    const bay = Math.floor(ti / 3) % 6;
-    const stripAngle = 0.52 + strip * ((Math.PI * 2) / 3) + 0.44;
-    const near = 23.0 + bay * 16.4;
-    const axPos = near + 0.5 + rnd() * 12.3;
-    const ang = stripAngle + 0.08 + rnd() * 0.58;
-    const baseR = ang < stripAngle + 0.48 ? 32.88 : 33.32;
-    const radDir = tSideA.clone().multiplyScalar(Math.cos(ang)).addScaledVector(tSideB, Math.sin(ang));
-    dummy.position.copy(oc).addScaledVector(axThree, axPos).addScaledVector(radDir, baseR);
+  const treeColors = [new THREE.Color(0x1f5c34), new THREE.Color(0x2f7d44), new THREE.Color(0x4a9b5c)];
+  for (let i = 0; i < treeCount; i += 1) {
+    const axKm = 84.0 + rnd() * 532.0;
+    const ang = rnd() * Math.PI * 2;
+    const radDir = new THREE.Vector3(Math.cos(ang), 0, Math.sin(ang));
+    dummy.position.copy(radDir).multiplyScalar(R_IN - 0.02).setY(kmToAx(axKm));
     dummy.quaternion.setFromUnitVectors(upVec, radDir.clone().negate());
-    const s = 0.65 + rnd() * 0.85;
-    dummy.scale.set(s, s * (0.85 + rnd() * 0.45), s);
+    const sc = 0.8 + rnd() * 0.9;
+    dummy.scale.set(sc, sc * 0.85, sc);
     dummy.updateMatrix();
-    treeInst.setMatrixAt(ti, dummy.matrix);
-    const colPick = rnd() < 0.18 ? palette[3] : palette[Math.floor(rnd() * 3)];
-    treeInst.setColorAt(ti, colPick);
+    treeInst.setMatrixAt(i, dummy.matrix);
+    treeInst.setColorAt(i, treeColors[i % treeColors.length]);
   }
   treeInst.instanceMatrix.needsUpdate = true;
   if (treeInst.instanceColor) treeInst.instanceColor.needsUpdate = true;
-  complex.add(treeInst);
+  ringRoot.add(treeInst);
 
-  // 100 Micro Maglev Shuttle Light Streaks gliding along waterfront & skybridge lanes (r >= 31.8)
-  const shuttleCount = 100;
-  const shuttleGeo = new THREE.BoxGeometry(0.14, 0.10, 0.52);
-  const shuttleMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const shuttleInst = new THREE.InstancedMesh(shuttleGeo, shuttleMat, shuttleCount);
-  const shuttleTracks = [];
-  for (let si = 0; si < shuttleCount; si += 1) {
-    const strip = si % 3;
-    const stripAngle = 0.52 + strip * ((Math.PI * 2) / 3) + 0.44;
-    const isWarm = si % 2 === 0;
-    shuttleInst.setColorAt(si, new THREE.Color(isWarm ? 0xffd47a : 0x7de2ff));
-    shuttleTracks.push({
-      stripAngle,
-      laneAng: stripAngle + (isWarm ? 0.65 : 0.71) + (rnd() - 0.5) * 0.03,
-      laneR: 32.2 + rnd() * 0.55,
-      phase: rnd(),
-      speed: (isWarm ? 1 : -1) * (0.045 + rnd() * 0.04),
+  // 5. Maglev transit light motes along axial spine and circumferential arcs
+  const moteGeo = new THREE.BoxGeometry(0.18, 0.08, 0.42);
+  const moteMat = new THREE.MeshBasicMaterial({ color: 0xffdf9a });
+  const moteCount = 140;
+  const moteInst = new THREE.InstancedMesh(moteGeo, moteMat, moteCount);
+  const moteStates = [];
+  for (let i = 0; i < moteCount; i += 1) {
+    const isAxial = i % 2 === 0;
+    moteStates.push({
+      isAxial,
+      axKm: 70.0 + rnd() * 560.0,
+      ang: rnd() * Math.PI * 2,
+      speed: (rnd() > 0.5 ? 1 : -1) * (0.015 + rnd() * 0.025),
     });
   }
-  if (shuttleInst.instanceColor) shuttleInst.instanceColor.needsUpdate = true;
-  complex.add(shuttleInst);
+  ringRoot.add(moteInst);
 
-  const shuttleTime = { value: 0 };
-  animatedObjects.push({
-    set value(t) {
-      shuttleTime.value = t;
-      for (let si = 0; si < shuttleCount; si += 1) {
-        const tr = shuttleTracks[si];
-        const frac = (((tr.phase + t * tr.speed) % 1) + 1) % 1;
-        const axPos = 23.0 + frac * 96.0;
-        const radDir = tSideA.clone().multiplyScalar(Math.cos(tr.laneAng)).addScaledVector(tSideB, Math.sin(tr.laneAng));
-        dummy.position.copy(oc).addScaledVector(axThree, axPos).addScaledVector(radDir, tr.laneR);
-        const fwd = axThree.clone().multiplyScalar(tr.speed >= 0 ? 1 : -1);
-        const basisMat = new THREE.Matrix4().makeBasis(
-          tSideA.clone().multiplyScalar(-Math.sin(tr.laneAng)).addScaledVector(tSideB, Math.cos(tr.laneAng)),
-          radDir.clone().negate(),
-          fwd,
-        );
-        dummy.quaternion.setFromRotationMatrix(basisMat);
-        dummy.scale.set(1, 1, 1);
-        dummy.updateMatrix();
-        shuttleInst.setMatrixAt(si, dummy.matrix);
-      }
-      shuttleInst.instanceMatrix.needsUpdate = true;
-    },
-    get value() {
-      return shuttleTime.value;
-    },
-  });
+  if (Array.isArray(animatedObjects)) {
+    animatedObjects.push({
+      update(dt) {
+        for (let i = 0; i < moteCount; i += 1) {
+          const st = moteStates[i];
+          if (st.isAxial) {
+            st.axKm += st.speed * 780.0 * dt;
+            if (st.axKm > 662.0) st.axKm = 38.0;
+            if (st.axKm < 38.0) st.axKm = 662.0;
+          } else {
+            st.ang += st.speed * dt;
+          }
+          const radDir = new THREE.Vector3(Math.cos(st.ang), 0, Math.sin(st.ang));
+          dummy.position.copy(radDir).multiplyScalar(R_IN - 0.35).setY(kmToAx(st.axKm));
+          dummy.quaternion.setFromUnitVectors(upVec, radDir.clone().negate());
+          dummy.scale.set(1, 1, 1);
+          dummy.updateMatrix();
+          moteInst.setMatrixAt(i, dummy.matrix);
+        }
+        moteInst.instanceMatrix.needsUpdate = true;
+      },
+    });
+  }
 
-  return { totalBuildings, treeCount, shuttleCount };
+  return {
+    buildings: totalModules,
+    trees: treeCount,
+    maglevMotes: moteCount,
+    ringRadius: R_IN,
+    axialLength: 70.0,
+  };
 }

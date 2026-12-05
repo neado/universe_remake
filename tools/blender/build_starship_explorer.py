@@ -1,153 +1,472 @@
-"""Build the ATLAS DRIFT long-range utility corvette. Blender +Y is forward."""
+"""Build the High-Detail Sci-Fi Trefoil-Astrolabe Quasicrystal Starship (Blender +Y is forward).
+
+Refined Architecture:
+  1. Three 3D-canted, interlocking pearl-ivory sculpted airfoil ribbons (Bishop Parallel Transport Frame,
+     thick sculptural bevel profile, zero clipping) + physical champagne-gold spine rails & glowing energy nodes.
+  2. Layered Golden Quasicrystal Core: radiant singularity + faceted crystal inner core + crisp Stella Octangula
+     star frame + 12-vertex icosahedral outer cage + 12 symmetry-aligned tapered starlight needles (zero clutter).
+  3. Dual orthogonal cyan-gold magnetic gimbal rings (Core_IonGimbal_A / Core_IonGimbal_B) with 6 field-focusing
+     anchor pods for multi-axis sci-fi gyroscopic motion in Three.js.
+"""
+import math
 import os
 import sys
 import bmesh
 import bpy
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(__file__))
 import kitbash_scifi as kb
-from pbr_textures import create_brushed_armor_image, create_roughness_noise_image, make_pbr_material
 
 
-def add_lofted_oct(bm, sections):
-    """根据 (y, zc, hw, hh, bevel_x, bevel_z) 截面序列放样流线斜切机身"""
+def _curve_point(t, rot_angle=0.0):
+    """Parametric 3D-canted interlocking ribbon curve (volumetric astrolabe + zero clipping)."""
+    x0 = 1.58 * math.sin(t)
+    y0 = 0.42 + 1.26 * math.cos(t)
+    z0 = 0.64 * math.sin(t) + 0.38 * math.cos(t) - 0.07 * math.sin(3.0 * t)
+    ca, sa = math.cos(rot_angle), math.sin(rot_angle)
+    return Vector((x0 * ca - y0 * sa, x0 * sa + y0 * ca, z0))
+
+
+def _compute_parallel_frames(centers, rot_angle):
+    """Compute closed Bishop Parallel Transport Frames (zero twist singularity)."""
+    segs = len(centers)
+    tangents = [(centers[(i + 1) % segs] - centers[(i - 1) % segs]).normalized() for i in range(segs)]
+    t0 = tangents[0]
+    init_ref = Vector((math.cos(rot_angle + math.pi * 0.5), math.sin(rot_angle + math.pi * 0.5), 0.35)).normalized()
+    n0 = (init_ref - t0 * init_ref.dot(t0)).normalized()
+    frames = [(n0, t0.cross(n0).normalized())]
+    for i in range(1, segs):
+        q = tangents[i - 1].rotation_difference(tangents[i])
+        ni = q @ frames[-1][0]
+        ni = (ni - tangents[i] * ni.dot(tangents[i])).normalized()
+        frames.append((ni, tangents[i].cross(ni).normalized()))
+
+    q_close = tangents[-1].rotation_difference(tangents[0])
+    n_end = q_close @ frames[-1][0]
+    n_end = (n_end - tangents[0] * n_end.dot(tangents[0])).normalized()
+    err_angle = math.atan2(n_end.dot(frames[0][1]), max(-1.0, min(1.0, n_end.dot(frames[0][0]))))
+
+    out = []
+    for i in range(segs):
+        ni, bi = frames[i]
+        corr = -err_angle * (i / segs)
+        cc, sc = math.cos(corr), math.sin(corr)
+        w_dir = (ni * cc + bi * sc).normalized()
+        th_dir = tangents[i].cross(w_dir).normalized()
+        out.append((tangents[i], w_dir, th_dir))
+    return out
+
+
+def _create_geodesic_ribbon_images(img_w=1024, img_h=256):
+    """Generate high-contrast pearl-ivory armor base + crisp gold geodesic lattice + panel seams."""
+    base_name = "Starship_PearlSilk_Base"
+    emi_name = "Starship_Geodesic_Emissive"
+    for name in (base_name, emi_name):
+        if name in bpy.data.images:
+            bpy.data.images.remove(bpy.data.images[name])
+
+    base_img = bpy.data.images.new(base_name, width=img_w, height=img_h, alpha=False)
+    emi_img = bpy.data.images.new(emi_name, width=img_w, height=img_h, alpha=False)
+    base_px = [0.0] * (img_w * img_h * 4)
+    emi_px = [0.0] * (img_w * img_h * 4)
+
+    for py in range(img_h):
+        v = py / (img_h - 1)
+        v_abs = abs(v - 0.5) * 2.0  # 0 at center spine, 1 at edges
+        edge_fade = math.sin(math.pi * v) ** 1.15
+        rim_edge = math.exp(-((v_abs - 0.88) / 0.045) ** 2)
+        spine_groove = math.exp(-((v_abs) / 0.05) ** 2)
+
+        for px in range(img_w):
+            u = px / img_w
+            du = min(u, 1.0 - u)
+            arc_mask = math.exp(-((du / 0.24) ** 2.0))
+
+            # Fine precision panel segmentation lines
+            panel_seam = 1.0 if ((px % 32) == 0) else 0.0
+
+            # Crisp geodesic diamond lattice
+            w1 = abs(math.sin((u * 56.0 + v * 6.0) * math.pi))
+            w2 = abs(math.sin((u * 56.0 - v * 6.0) * math.pi))
+            line = max(
+                math.exp(-((w1 / 0.075) ** 2)),
+                math.exp(-((w2 / 0.075) ** 2)),
+            )
+            node = math.exp(-((w1 / 0.11) ** 2 + (w2 / 0.11) ** 2))
+            apex_burst = math.exp(-((du / 0.055) ** 2 + ((v - 0.5) / 0.24) ** 2)) * 0.78
+            etch = min(1.0, (line * 0.88 + node * 1.35 + apex_burst) * arc_mask * edge_fade)
+
+            # Sculptural pearl-ivory armor with subtle darker titanium bevel shoulders & panel seams
+            r = 0.94 - 0.12 * v_abs - 0.08 * panel_seam + 0.05 * rim_edge
+            g = 0.90 - 0.11 * v_abs - 0.08 * panel_seam + 0.03 * rim_edge
+            b = 0.85 - 0.08 * v_abs - 0.06 * panel_seam - 0.04 * rim_edge
+
+            # Recessed champagne-gold central spine channel
+            r = r * (1.0 - spine_groove * 0.22) + 0.86 * (spine_groove * 0.22)
+            g = g * (1.0 - spine_groove * 0.22) + 0.72 * (spine_groove * 0.22)
+            b = b * (1.0 - spine_groove * 0.22) + 0.44 * (spine_groove * 0.22)
+
+            # Blend gold etching
+            r = r * (1.0 - etch * 0.42) + 1.0 * (etch * 0.42)
+            g = g * (1.0 - etch * 0.42) + 0.84 * (etch * 0.42)
+            b = b * (1.0 - etch * 0.42) + 0.42 * (etch * 0.42)
+
+            idx = (py * img_w + px) * 4
+            base_px[idx] = max(0.0, min(1.0, r))
+            base_px[idx + 1] = max(0.0, min(1.0, g))
+            base_px[idx + 2] = max(0.0, min(1.0, b))
+            base_px[idx + 3] = 1.0
+
+            em_val = etch * 1.2 + rim_edge * (0.30 + 0.50 * arc_mask) + spine_groove * 0.22
+            emi_px[idx] = min(1.0, 0.05 + em_val * 1.0)
+            emi_px[idx + 1] = min(1.0, 0.048 + em_val * 0.78)
+            emi_px[idx + 2] = min(1.0, 0.045 + em_val * 0.36)
+            emi_px[idx + 3] = 1.0
+
+    base_img.pixels.foreach_set(base_px)
+    emi_img.pixels.foreach_set(emi_px)
+    base_img.pack()
+    emi_img.pack()
+    return base_img, emi_img
+
+
+def _make_pearl_geodesic_material(base_img, emi_img, clay=False):
+    mat = bpy.data.materials.new("Starship_PearlSilk")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Roughness"].default_value = 0.24
+    bsdf.inputs["Metallic"].default_value = 0.14
+    if "Coat Weight" in bsdf.inputs:
+        bsdf.inputs["Coat Weight"].default_value = 0.55
+        bsdf.inputs["Coat Roughness"].default_value = 0.12
+    if clay:
+        bsdf.inputs["Base Color"].default_value = (0.88, 0.86, 0.82, 1.0)
+    else:
+        tex_base = nt.nodes.new("ShaderNodeTexImage")
+        tex_base.image = base_img
+        tex_emi = nt.nodes.new("ShaderNodeTexImage")
+        tex_emi.image = emi_img
+        nt.links.new(tex_base.outputs["Color"], bsdf.inputs["Base Color"])
+        if "Emission Color" in bsdf.inputs:
+            nt.links.new(tex_emi.outputs["Color"], bsdf.inputs["Emission Color"])
+            bsdf.inputs["Emission Strength"].default_value = 2.6
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    return mat
+
+
+def _make_pbr_mat(name, color, metallic=0.88, roughness=0.22, emission=None, strength=0.0):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Base Color"].default_value = (*color, 1.0)
+    bsdf.inputs["Metallic"].default_value = metallic
+    bsdf.inputs["Roughness"].default_value = roughness
+    if emission is not None and "Emission Color" in bsdf.inputs:
+        bsdf.inputs["Emission Color"].default_value = (*emission, 1.0)
+        bsdf.inputs["Emission Strength"].default_value = strength
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    return mat
+
+
+def _add_strut(bm, p0, p1, radius=0.012, radius_end=None, segs=6):
+    d = p1 - p0
+    length = d.length
+    if length < 1e-5:
+        return
+    z_axis = d.normalized()
+    ref = Vector((0, 0, 1)) if abs(z_axis.z) < 0.9 else Vector((1, 0, 0))
+    x_axis = ref.cross(z_axis).normalized()
+    y_axis = z_axis.cross(x_axis).normalized()
+    rot = Matrix((x_axis, y_axis, z_axis)).transposed().to_4x4()
+    mat = Matrix.Translation((p0 + p1) * 0.5) @ rot
+    r2 = radius if radius_end is None else radius_end
+    bmesh.ops.create_cone(
+        bm, cap_ends=True, cap_tris=False, segments=segs,
+        radius1=radius, radius2=r2, depth=length, matrix=mat,
+    )
+
+
+def _build_ribbon_assembly(idx, rot_angle, mat_pearl, mat_gold, mat_ion, segs=160):
+    """Build one sculpted double-layered sci-fi wing ribbon + physical gold edge rails + cyan energy pods."""
+    centers = [_curve_point(i * math.tau / segs, rot_angle) for i in range(segs)]
+    frames = _compute_parallel_frames(centers, rot_angle)
+
+    bm_all = bmesh.new()
+    uv_layer = bm_all.loops.layers.uv.new("UVMap")
+
+    # Sculpted 12-point beveled airfoil cross-section (thick, muscular sci-fi silhouette)
+    prof_pts = [
+        (1.00, 0.00), (0.82, 0.48), (0.35, 0.92), (0.00, 1.00),
+        (-0.35, 0.92), (-0.82, 0.48), (-1.00, 0.00), (-0.82, -0.48),
+        (-0.35, -0.92), (0.00, -1.00), (0.35, -0.92), (0.82, -0.48),
+    ]
+    n_p = len(prof_pts)
     rings = []
-    for y, zc, hw, hh, bx, bz in sections:
-        pts = [
-            (-hw + bx, y, zc + hh),
-            (hw - bx, y, zc + hh),
-            (hw, y, zc + hh - bz),
-            (hw, y, zc - hh + bz * 0.8),
-            (hw - bx * 1.15, y, zc - hh),
-            (-hw + bx * 1.15, y, zc - hh),
-            (-hw, y, zc - hh + bz * 0.8),
-            (-hw, y, zc + hh - bz),
-        ]
-        rings.append([bm.verts.new(p) for p in pts])
-    n = len(rings[0])
-    for r_idx in range(len(rings) - 1):
-        r0, r1 = rings[r_idx], rings[r_idx + 1]
-        for i in range(n):
-            ni = (i + 1) % n
-            bm.faces.new((r0[i], r0[ni], r1[ni], r1[i]))
-    bm.faces.new(rings[0][::-1])
-    bm.faces.new(rings[-1])
+    for i in range(segs):
+        t = i * math.tau / segs
+        p = centers[i]
+        _, w_dir, th_dir = frames[i]
+        hw = 0.195 + 0.048 * math.cos(t)
+        hth = 0.062 + 0.016 * math.cos(t)
+        rings.append([bm_all.verts.new(p + w_dir * (pw * hw) + th_dir * (pt * hth)) for (pw, pt) in prof_pts])
+
+    for i in range(segs):
+        ni = (i + 1) % segs
+        u0, u1 = i / segs, (i + 1) / segs
+        r0, r1 = rings[i], rings[ni]
+        for j in range(n_p):
+            nj = (j + 1) % n_p
+            v0, v1 = j / n_p, (j + 1) / n_p
+            f = bm_all.faces.new((r0[j], r1[j], r1[nj], r0[nj]))
+            f.smooth = True
+            f.material_index = 0
+            f.loops[0][uv_layer].uv = (u0, v0)
+            f.loops[1][uv_layer].uv = (u1, v0)
+            f.loops[2][uv_layer].uv = (u1, v1)
+            f.loops[3][uv_layer].uv = (u0, v1)
+
+    # Physical champagne-gold edge rails along outer & inner edges of the ribbon (material_index = 1)
+    bm_gold = bmesh.new()
+    for edge_sign in (-1.0, 1.0):
+        rail_pts = []
+        for i in range(0, segs, 2):
+            t = i * math.tau / segs
+            hw = 0.195 + 0.048 * math.cos(t)
+            _, w_dir, _ = frames[i]
+            rail_pts.append(centers[i] + w_dir * (edge_sign * (hw + 0.006)))
+        n_r = len(rail_pts)
+        for i in range(n_r):
+            _add_strut(bm_gold, rail_pts[i], rail_pts[(i + 1) % n_r], radius=0.012, segs=6)
+
+    prev_faces = set(bm_all.faces)
+    me_g = bpy.data.meshes.new("_tmp_rg")
+    bm_gold.to_mesh(me_g)
+    bm_all.from_mesh(me_g)
+    bpy.data.meshes.remove(me_g)
+    bm_gold.free()
+    for f in bm_all.faces:
+        if f not in prev_faces:
+            f.material_index = 1
+            f.smooth = True
+
+    # Symmetrical cyan-blue energy capacitor nodes embedded along outer arc (material_index = 2)
+    bm_ion = bmesh.new()
+    for node_i in range(0, segs, segs // 8):
+        t = node_i * math.tau / segs
+        p = centers[node_i]
+        tang, w_dir, th_dir = frames[node_i]
+        hth = 0.062 + 0.016 * math.cos(t)
+        for s_th in (-1.0, 1.0):
+            np = p + th_dir * (s_th * (hth + 0.004))
+            _add_strut(bm_ion, np - tang * 0.045, np + tang * 0.045, radius=0.014, segs=6)
+
+    prev_faces2 = set(bm_all.faces)
+    me_i = bpy.data.meshes.new("_tmp_ri")
+    bm_ion.to_mesh(me_i)
+    bm_all.from_mesh(me_i)
+    bpy.data.meshes.remove(me_i)
+    bm_ion.free()
+    for f in bm_all.faces:
+        if f not in prev_faces2:
+            f.material_index = 2
+            f.smooth = True
+
+    bmesh.ops.recalc_face_normals(bm_all, faces=bm_all.faces)
+    name = f"Starship_Ribbon_{idx}"
+    mesh = bpy.data.meshes.new(name)
+    bm_all.to_mesh(mesh)
+    bm_all.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.data.materials.append(mat_pearl)
+    obj.data.materials.append(mat_gold)
+    obj.data.materials.append(mat_ion)
+    bpy.context.collection.objects.link(obj)
+    return obj
 
 
-def project_concept_views(obj, image, roughness):
-    """Apply the ship sheet's top/side views to corresponding hull faces."""
-    mesh = obj.data
-    uv = mesh.uv_layers.active
-    top = make_pbr_material("Corvette_Concept_Top", metallic=0.46, base_image=image,
-                            roughness_image=roughness, use_uv=True)
-    side = make_pbr_material("Corvette_Concept_Side", metallic=0.40, base_image=image,
-                             roughness_image=roughness, use_uv=True)
-    top_slot = len(mesh.materials)
-    mesh.materials.append(top)
-    mesh.materials.append(side)
-    # Sheet coordinates normalized from the 1774 x 887 master.
-    for polygon in mesh.polygons:
-        facing_up = polygon.normal.z > 0.72
-        facing_side = abs(polygon.normal.x) > 0.78
-        if not facing_up and not facing_side:
-            continue
-        polygon.material_index = top_slot if facing_up else top_slot + 1
-        for index in polygon.loop_indices:
-            x, y, z = mesh.vertices[mesh.loops[index].vertex_index].co
-            t = max(0.0, min(1.0, (3.90 - y) / 7.30))
-            if facing_up:
-                # Keep the samples within the drawn plating of the tapered top view.
-                half_width = min(145.0, 26.0 + t * 210.0)
-                u = (250.0 + max(-1.0, min(1.0, x / 2.08)) * half_width) / 1774.0
-                v = 1.0 - (81.0 + t * 365.0) / 887.0
-            else:
-                u = (118.0 + t * 628.0) / 1774.0
-                v = 1.0 - (736.0 - max(0.0, min(1.0, (z + 0.28) / 0.79)) * 50.0) / 887.0
-            uv.data[index].uv = (u, v)
+def _build_wireframe_polyhedron(name, bm_source_fn, scale, strut_radius, mat, node_radius=0.0):
+    src = bmesh.new()
+    bm_source_fn(src)
+    bm = bmesh.new()
+    for e in src.edges:
+        _add_strut(bm, e.verts[0].co * scale, e.verts[1].co * scale, radius=strut_radius, segs=6)
+    if node_radius > 0.0:
+        for v in src.verts:
+            bmesh.ops.create_icosphere(bm, subdivisions=1, radius=node_radius, matrix=Matrix.Translation(v.co * scale))
+    src.free()
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.data.materials.append(mat)
+    bpy.context.collection.objects.link(obj)
+    return obj
+
+
+def _build_stella_octangula(name, scale, strut_radius, mat, node_radius=0.028):
+    t1_verts = [Vector((1, 1, 1)), Vector((1, -1, -1)), Vector((-1, 1, -1)), Vector((-1, -1, 1))]
+    t2_verts = [-v for v in t1_verts]
+    bm = bmesh.new()
+    for verts in (t1_verts, t2_verts):
+        pts = [v.normalized() * scale for v in verts]
+        for i in range(4):
+            for j in range(i + 1, 4):
+                _add_strut(bm, pts[i], pts[j], radius=strut_radius, segs=6)
+        for p in pts:
+            bmesh.ops.create_icosphere(bm, subdivisions=2, radius=node_radius, matrix=Matrix.Translation(p))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.data.materials.append(mat)
+    bpy.context.collection.objects.link(obj)
+    return obj
+
+
+def _build_symmetric_rays(name, mat, inner_r=0.14, outer_r=0.86):
+    """Build 12 clean symmetry-aligned tapered starlight needles along icosahedron vertices."""
+    src = bmesh.new()
+    bmesh.ops.create_icosphere(src, subdivisions=1, radius=1.0)
+    dirs = [v.co.normalized() for v in src.verts]
+    src.free()
+    bm = bmesh.new()
+    for d in dirs:
+        _add_strut(bm, d * inner_r, d * outer_r, radius=0.0085, radius_end=0.0012, segs=6)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.data.materials.append(mat)
+    bpy.context.collection.objects.link(obj)
+    return obj
+
+
+def _build_gimbal_ring(name, radius, tilt_euler, mat_gold, mat_ion, segs=72):
+    """Build a precision dual-material magnetic gimbal ring with 6 symmetrical gold field-focusing anchor pods."""
+    bm_all = bmesh.new()
+    rot_m = Matrix.Rotation(tilt_euler[0], 4, 'X') @ Matrix.Rotation(tilt_euler[1], 4, 'Y') @ Matrix.Rotation(tilt_euler[2], 4, 'Z')
+
+    # Outer gold structural collar (slot 0)
+    pts_g = [rot_m @ Vector((radius * math.cos(i * math.tau / segs), radius * math.sin(i * math.tau / segs), 0.0)) for i in range(segs)]
+    for i in range(segs):
+        _add_strut(bm_all, pts_g[i], pts_g[(i + 1) % segs], radius=0.014, segs=6)
+    # 6 field-focusing anchor pods around the ring
+    for k in range(6):
+        ang = k * math.tau / 6.0
+        p_in = rot_m @ Vector(((radius - 0.055) * math.cos(ang), (radius - 0.055) * math.sin(ang), 0.0))
+        p_out = rot_m @ Vector(((radius + 0.045) * math.cos(ang), (radius + 0.045) * math.sin(ang), 0.0))
+        _add_strut(bm_all, p_in, p_out, radius=0.024, segs=6)
+    for f in bm_all.faces:
+        f.material_index = 0
+        f.smooth = True
+
+    # Inner glowing cyan ion ring (slot 1)
+    bm_i = bmesh.new()
+    r_in = radius - 0.022
+    pts_i = [rot_m @ Vector((r_in * math.cos(i * math.tau / segs), r_in * math.sin(i * math.tau / segs), 0.0)) for i in range(segs)]
+    for i in range(segs):
+        _add_strut(bm_i, pts_i[i], pts_i[(i + 1) % segs], radius=0.009, segs=6)
+    prev_f = set(bm_all.faces)
+    me_i = bpy.data.meshes.new("_tmp_gi")
+    bm_i.to_mesh(me_i)
+    bm_all.from_mesh(me_i)
+    bpy.data.meshes.remove(me_i)
+    bm_i.free()
+    for f in bm_all.faces:
+        if f not in prev_f:
+            f.material_index = 1
+            f.smooth = True
+
+    bmesh.ops.recalc_face_normals(bm_all, faces=bm_all.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm_all.to_mesh(mesh)
+    bm_all.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.data.materials.append(mat_gold)
+    obj.data.materials.append(mat_ion)
+    bpy.context.collection.objects.link(obj)
+    return obj
+
+
+def _verify_ribbon_clearance():
+    samples = 96
+    curves = [[_curve_point(i * math.tau / samples, k * math.tau / 3.0) for i in range(samples)] for k in range(3)]
+    min_dist = 999.0
+    for a in range(3):
+        for b in range(a + 1, 3):
+            for pa in curves[a]:
+                for pb in curves[b]:
+                    d = (pa - pb).length
+                    if d < min_dist:
+                        min_dist = d
+    return min_dist
 
 
 def build_starship(out_glb, clay=False, draco=True):
     kb.clear_scene()
-    materials = [
-        ("Graphite", (0.14, 0.16, 0.18), 0.52, 0.42, None),
-        ("Ceramic", (0.51, 0.49, 0.43), 0.18, 0.45, None),
-        ("Titanium", (0.29, 0.30, 0.32), 0.72, 0.31, None),
-        ("Recess", (0.025, 0.029, 0.038), 0.35, 0.40, None),
-        ("Glazing", (0.035, 0.068, 0.086), 0.65, 0.19, None),
-        ("WarpGlow", (1.0, 0.38, 0.09), 0.0, 0.32, (1.0, 0.38, 0.09)),
-        ("WindowGlow", (1.0, 0.69, 0.32), 0.0, 0.35, (1.0, 0.69, 0.32)),
-    ]
-    graphite, ceramic, titanium, recess, glazing, exhaust, running = meshes = [
-        bmesh.new() for _ in materials
-    ]
-    add_lofted_oct(graphite, [
-        (3.90, 0.02, 0.24, 0.075, 0.08, 0.04),
-        (2.65, 0.06, 0.88, 0.19, 0.18, 0.09),
-        (0.88, 0.13, 1.58, 0.31, 0.33, 0.14),
-        (-1.30, 0.13, 1.82, 0.42, 0.28, 0.18),
-        (-3.40, 0.09, 1.30, 0.29, 0.19, 0.12),
-    ])
-    add_lofted_oct(glazing, [
-        (2.20, 0.26, 0.19, 0.07, 0.06, 0.03),
-        (1.36, 0.39, 0.37, 0.16, 0.14, 0.09),
-        (0.42, 0.45, 0.38, 0.14, 0.12, 0.07),
-        (-0.88, 0.47, 0.32, 0.07, 0.08, 0.04),
-    ])
-    kb.add_box_bm(titanium, (0, -0.72, -0.31), (0.99, 1.11, 0.13))
-    for side in (-1, 1):
-        # Nacelle sections share the hull taper at the leading shoulder.
-        sections = [
-            (1.70, 0.09, 0.20, 0.10, 0.08, 0.05, 1.23),
-            (0.32, 0.10, 0.49, 0.31, 0.14, 0.11, 1.40),
-            (-1.52, 0.10, 0.57, 0.37, 0.16, 0.14, 1.52),
-            (-3.23, 0.10, 0.53, 0.34, 0.14, 0.12, 1.52),
-        ]
-        first_vert = set(graphite.verts)
-        add_lofted_oct(graphite, [row[:6] for row in sections])
-        for vert in (v for v in graphite.verts if v not in first_vert):
-            vert.co.x += side * next(row[6] for row in sections if abs(row[0] - vert.co.y) < 0.001)
-        kb.add_box_bm(ceramic, (side * 1.52, -0.90, 0.459), (0.50, 1.48, 0.045))
-        kb.add_box_bm(ceramic, (side * 0.54, 2.33, 0.231), (0.25, 0.85, 0.036), (0.08, 0, side * -0.29))
-        kb.add_box_bm(recess, (side * 1.52, -3.27, 0.10), (0.81, 0.10, 0.47))
-        for z in (-0.17, 0.37):
-            kb.add_box_bm(titanium, (side * 1.52, -3.44, z), (0.82, 0.40, 0.093))
-        for x in (1.09, 1.95):
-            kb.add_box_bm(titanium, (side * x, -3.44, 0.10), (0.093, 0.40, 0.52))
-        for fin in range(9):
-            x = side * 1.52 + (fin - 4) * 0.071
-            kb.add_box_bm(exhaust, (x, -3.345, 0.070), (0.034, 0.022, 0.29))
-        for idx in range(5):
-            kb.add_box_bm(recess, (side * 0.67, -1.00 - idx * 0.19, 0.532), (0.32, 0.071, 0.016))
-        # Add secondary scales to the detachable upper service covers.
-        for row in range(5):
-            y = -1.43 + row * 0.23
-            kb.add_box_bm(recess, (side * 1.52, y, 0.487), (0.39, 0.046, 0.021))
-            kb.add_box_bm(titanium, (side * 1.52, y + 0.065, 0.500), (0.35, 0.050, 0.031))
-        for x in (1.31, 1.73):
-            for y in (-1.56, -0.26):
-                kb.add_box_bm(titanium, (side * x, y, 0.49), (0.046, 0.076, 0.038))
-        for beam in (-1, 1):
-            x = side * 1.52 + beam * 0.31
-            kb.add_box_bm(titanium, (x, -3.55, 0.10), (0.04, 0.16, 0.40))
-        for y in (0.72, -2.24):
-            kb.add_box_bm(running, (side * 1.82, y, 0.25), (0.047, 0.17, 0.044))
-    surface_roughness = create_roughness_noise_image("Corvette_SurfaceRoughness", size=256, min_r=0.30, max_r=0.67)
-    concept_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../docs/art-direction/orbital-port/corvette.png"))
-    concept = bpy.data.images.load(concept_path, check_existing=True) if not clay and os.path.isfile(concept_path) else None
-    for bm, (name, color, metal, roughness, emission) in zip(meshes, materials):
-        mat = kb.make_mat(name, color, metallic=metal, roughness=roughness,
-                          emission=emission, strength=2.0 if emission else 0.0, clay=clay)
-        if name in {"Graphite", "Ceramic", "Titanium"} and not clay:
-            plates = create_brushed_armor_image(f"Corvette_{name}_Plates", size=256,
-                                                base_rgb=color, seam_dark=0.72, seed=11)
-            mat = make_pbr_material(name, (*color, 1.0), metallic=metal, base_image=plates,
-                                    roughness_image=surface_roughness, use_uv=True)
-        obj = kb.finish_bm(bm, f"Corvette_{name}", mat, bevel_width=0.007 if not emission else 0,
-                           uv_scale=0.52)
-        if name == "Graphite" and concept is not None:
-            project_concept_views(obj, concept, surface_roughness)
+    min_clearance = _verify_ribbon_clearance()
+    print(f"RIBBON_MIN_CENTER_CLEARANCE: {min_clearance:.4f} (ribbon thickness ~0.124)")
+
+    base_img, emi_img = _create_geodesic_ribbon_images()
+    ribbon_mat = _make_pearl_geodesic_material(base_img, emi_img, clay=clay)
+    gold_frame_mat = _make_pbr_mat(
+        "Starship_GoldFrame", color=(0.95, 0.78, 0.42), metallic=0.92, roughness=0.18,
+        emission=(1.0, 0.80, 0.42), strength=0.65
+    )
+    core_glow_mat = _make_pbr_mat(
+        "Starship_CoreGlow", color=(1.0, 0.94, 0.78), metallic=0.1, roughness=0.12,
+        emission=(1.0, 0.88, 0.56), strength=4.2
+    )
+    ray_glow_mat = _make_pbr_mat(
+        "Starship_RayGlow", color=(1.0, 0.88, 0.56), metallic=0.2, roughness=0.2,
+        emission=(1.0, 0.84, 0.46), strength=2.6
+    )
+    ion_mat = _make_pbr_mat(
+        "Starship_IonGlow", color=(0.35, 0.88, 1.0), metallic=0.15, roughness=0.14,
+        emission=(0.28, 0.86, 1.0), strength=3.6
+    )
+
+    # 1. Three double-layered sculpted sci-fi wing ribbons + gold rails + cyan capacitor nodes
+    for k in range(3):
+        _build_ribbon_assembly(k, rot_angle=k * math.tau / 3.0, mat_pearl=ribbon_mat, mat_gold=gold_frame_mat, mat_ion=ion_mat, segs=160)
+
+    # 2. Clean hierarchical Golden Quasicrystal Core (zero clutter!)
+    _build_wireframe_polyhedron(
+        "Core_Shell_Outer",
+        lambda bm: bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0),
+        scale=0.64, strut_radius=0.0085, mat=gold_frame_mat, node_radius=0.018,
+    )
+    _build_stella_octangula(
+        "Core_Star_Mid", scale=0.50, strut_radius=0.013, mat=gold_frame_mat, node_radius=0.026,
+    )
+
+    # Faceted glowing golden singularity crystal core
+    bm_core = bmesh.new()
+    bmesh.ops.create_icosphere(bm_core, subdivisions=1, radius=0.18)
+    mesh_core = bpy.data.meshes.new("Core_Singularity")
+    bm_core.to_mesh(mesh_core)
+    bm_core.free()
+    obj_core = bpy.data.objects.new("Core_Singularity", mesh_core)
+    obj_core.data.materials.append(core_glow_mat)
+    bpy.context.collection.objects.link(obj_core)
+
+    _build_symmetric_rays("Core_Rays", ray_glow_mat, inner_r=0.18, outer_r=0.82)
+
+    # 3. Dual orthogonal precision cyan-gold magnetic gimbal rings
+    _build_gimbal_ring("Core_IonGimbal_A", radius=0.76, tilt_euler=(0.45, 0.25, 0.0), mat_gold=gold_frame_mat, mat_ion=ion_mat)
+    _build_gimbal_ring("Core_IonGimbal_B", radius=0.84, tilt_euler=(-0.55, 0.85, 0.35), mat_gold=gold_frame_mat, mat_ion=ion_mat)
+
     size = kb.export_glb(out_glb, draco=draco)
-    print(f"CORVETTE_BUILT: {out_glb} ({size} bytes)")
+    print(f"TREFOIL_STARSHIP_REFINED_BUILT: {out_glb} ({size} bytes)")
 
 
 def main():

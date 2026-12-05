@@ -12,6 +12,7 @@ const outpostUrl = window.__ATLAS_OUTPOST_URL__ || './assets/combat/research-out
 const colonyComplexUrl = window.__ATLAS_COLONY_COMPLEX_URL__ || './assets/combat/colony-complex.glb';
 const portDockArmUrl = window.__ATLAS_PORT_DOCK_ARM_URL__ || './assets/combat/port-dock-arm.glb';
 const portBearingHubUrl = window.__ATLAS_PORT_BEARING_HUB_URL__ || './assets/combat/port-bearing-hub.glb';
+const elysanthemUrl = window.__ATLAS_ELYSANTHEM_URL__ || './assets/combat/elysanthem-habitat.glb';
 const biosphereTerrain = window.__ATLAS_BIOSPHERE_TERRAIN__ || {
   color: './assets/combat/biosphere-terrain-color.webp',
   normal: './assets/combat/biosphere-terrain-normal.webp',
@@ -95,6 +96,9 @@ const reticleTargetEl = document.getElementById('reticle-target');
 const repairBtn = document.getElementById('btn-repair');
 const fireBtn = document.getElementById('btn-phaser');
 const colonyBtn = document.getElementById('btn-colony');
+const ringEntryBtn = document.getElementById('btn-ring-entry');
+const ringDiveBtn = document.getElementById('btn-ring-dive');
+let prevRingEntryInAir = false;
 let colonyPanelOpen = false;
 let colonyPanelEl = null;
 
@@ -162,6 +166,29 @@ function renderStatus(st) {
     shieldBtn.textContent = st.shieldActive ? '护盾·开 [Q]' : '护盾 [Q]';
   }
   if (camBtn) camBtn.textContent = CAM_LABELS[st.cameraMode] ?? '机位·巡航 [C]';
+  if (ringEntryBtn) {
+    const inImp = st.systemId === 'imperial-core' && st.cameraMode !== 'galaxy' && st.cameraMode !== 'scenic';
+    ringEntryBtn.hidden = !inImp;
+    ringEntryBtn.classList.toggle('btn-colony-on', Boolean(st.ringEntryAssist));
+    ringEntryBtn.textContent = st.ringEntryAssist ? '入环视角·开 [J]' : '入环视角·关 [J]';
+  }
+  if (ringDiveBtn) {
+    const inImp = st.systemId === 'imperial-core' && st.cameraMode !== 'galaxy' && st.cameraMode !== 'scenic';
+    ringDiveBtn.hidden = !inImp;
+    ringDiveBtn.classList.toggle('btn-colony-on', Boolean(st.ringDiveActive));
+    ringDiveBtn.textContent = st.ringDiveActive ? '中止俯冲 [P]' : '天穹俯冲 [P]';
+  }
+  if (st.ringEntryInAir && !prevRingEntryInAir && scanToastEl) {
+    document.getElementById('scan-kind').textContent = '端面防护罩 · 空气腔体';
+    document.getElementById('scan-title').textContent = '已进入 28,000 km 环内全空间大气';
+    document.getElementById('scan-dist').textContent = '700 km 宽 · 1:40 巨环';
+    document.getElementById('scan-desc').textContent = '星舰已穿越圆形切面透明防护罩，当前身处充满澄澈空气的 28,000 × 700 km 人造环内世界。';
+    if (choicesEl) choicesEl.hidden = true;
+    scanToastEl.hidden = false;
+    clearTimeout(scanHideTimer);
+    scanHideTimer = setTimeout(() => { scanToastEl.hidden = true; }, 5200);
+  }
+  prevRingEntryInAir = Boolean(st.ringEntryInAir);
   if (qualityBtn) qualityBtn.textContent = st.qualityMode === 'perf' ? '画质·流畅' : '画质·电影';
   if (deepSpaceBtn) {
     deepSpaceBtn.classList.toggle('btn-deepspace-on', Boolean(st.showDeepSpace));
@@ -221,11 +248,25 @@ function renderStatus(st) {
   renderStarMap(st.systemId);
 }
 
-const scene = new ExploreScene(canvas, { starshipUrl, shuttleUrl, stationUrl, stargateUrl, frigateUrl, colonyFleetUrl, outpostUrl, colonyComplexUrl, portDockArmUrl, portBearingHubUrl, biosphereTerrain, onStateChange: renderStatus });
+const scene = new ExploreScene(canvas, { starshipUrl, shuttleUrl, stationUrl, stargateUrl, frigateUrl, colonyFleetUrl, outpostUrl, colonyComplexUrl, portDockArmUrl, portBearingHubUrl, elysanthemUrl, biosphereTerrain, onStateChange: renderStatus });
 
 function renderStarMap(currentId) {
   if (!listEl) return;
   listEl.innerHTML = '';
+
+  const innerWarpBtn = document.createElement('button');
+  innerWarpBtn.className = 'sys-card';
+  innerWarpBtn.innerHTML = `
+    <div class="sys-row"><span>✦ 跃迁直达 · 28,000 km 母港环内空域</span><span>0.0 LY</span></div>
+    <small>环内跃迁信标 · 直接空降在 700 km 宽满空间空气腔体，仰望 1:40 巨环天桥与主地标</small>
+  `;
+  innerWarpBtn.addEventListener('click', () => {
+    drawerEl.hidden = true;
+    bridgeAudio.warp();
+    scene.warpToHomeportInterior();
+  });
+  listEl.appendChild(innerWarpBtn);
+
   for (const sys of STAR_SYSTEMS) {
     const btn = document.createElement('button');
     btn.className = `sys-card${sys.id === currentId ? ' is-current' : ''}`;
@@ -351,6 +392,29 @@ colonyBtn?.addEventListener('click', () => {
   colonyPanelOpen = !colonyPanelOpen;
   syncColonyPanel(scene.getStatus());
 });
+ringEntryBtn?.addEventListener('click', () => {
+  const on = scene.toggleRingEntryView();
+  if (scanToastEl) {
+    document.getElementById('scan-kind').textContent = '镜头特效选项';
+    document.getElementById('scan-title').textContent = on ? '入环震撼视角 · 已开启' : '入环震撼视角 · 已关闭';
+    document.getElementById('scan-dist').textContent = '快捷键 [J]';
+    document.getElementById('scan-desc').textContent = on
+      ? '靠近 28,000 × 700 km 旋转母港时将自动切入超广角仰拍电影机位（右键拖拽可随时临时接管）。'
+      : '已切回标准自由巡航机位，靠近母港时不再自动切换震撼广角。';
+    if (choicesEl) choicesEl.hidden = true;
+    scanToastEl.hidden = false;
+    clearTimeout(scanHideTimer);
+    scanHideTimer = setTimeout(() => { scanToastEl.hidden = true; }, 4200);
+  }
+});
+ringDiveBtn?.addEventListener('click', () => {
+  const st = scene.getStatus();
+  if (st.ringDiveActive) {
+    scene.stopRingHighToLowDive();
+  } else {
+    scene.startRingHighToLowDive();
+  }
+});
 
 deepSpaceBtn?.addEventListener('click', () => {
   if (scene.telescopeTarget) {
@@ -416,6 +480,14 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyG') {
     colonyPanelOpen = !colonyPanelOpen;
     syncColonyPanel(scene.getStatus());
+  }
+  if (e.code === 'KeyJ') {
+    scene.toggleRingEntryView();
+  }
+  if (e.code === 'KeyP') {
+    const st = scene.getStatus();
+    if (st.ringDiveActive) scene.stopRingHighToLowDive();
+    else scene.startRingHighToLowDive();
   }
   if (e.code === 'Digit1') scene.setCameraMode('cruise');
   if (e.code === 'Digit2') scene.setCameraMode('system');
@@ -676,7 +748,7 @@ window.__ATLAS_EXPLORE__ = {
   fireWeapon: () => fireActiveWeapon(),
   repairPlanets: () => scene.repairPlanets(),
   getAimTarget: () => scene.getAimTarget(),
-  focusColonyDistrict: (id) => scene.focusColonyDistrict(id),
+  focusColonyDistrict: (id, opts) => scene.focusColonyDistrict(id, opts),
   getColonyDistricts: () => scene.colonyDistricts.map((d) => ({ id: d.id, name: d.name, kind: d.kind })),
   setImpulse: (lv) => scene.setImpulse(lv),
   setTimeScale: (sc) => scene.setTimeScale(sc),
@@ -697,6 +769,7 @@ window.__ATLAS_EXPLORE__ = {
     return { ship, station, planetLimb };
   },
   getTrafficProbe: () => scene.getTrafficProbe?.() ?? null,
+  focusWonder: (id) => scene.focusWonder?.(id) ?? false,
   setColonyShot: (shot, opts) => scene.setColonyShot?.(shot, opts) ?? false,
   setCameraOrbit: (yawOffset = 0, pitch = 0.16, dist = 16.5, focus = false) => {
     scene.camYawOffset = yawOffset;
@@ -707,9 +780,12 @@ window.__ATLAS_EXPLORE__ = {
   flyCloseTo: (wonderIndex = 0) => {
     const w = scene.wonderMeshes[wonderIndex];
     if (!w) return false;
+    scene.undockState.active = false;
+    scene.sysIntro.active = false;
+    if (scene.cameraMode !== 'cruise') scene.setCameraMode('cruise');
     const p = w.mesh.position;
     const r = w.spec.radius || 12;
-    const standOff = w.spec.isStation ? 48 : r + 48;
+    const standOff = w.spec.isStation ? 48 : (w.spec.isElysanthem ? 142 : r + 48);
     const dirToShip = new THREE.Vector3(0 - p.x, 0 - p.y, 22 - p.z).normalize();
     scene.shipPos.set(p.x + dirToShip.x * standOff, p.y + (w.spec.isStation ? 10 : r * 0.42), p.z + dirToShip.z * standOff);
     scene.shipYaw = Math.atan2(scene.shipPos.x - p.x, scene.shipPos.z - p.z);
@@ -718,6 +794,40 @@ window.__ATLAS_EXPLORE__ = {
     scene.camDist = 16.5;
     scene.setFocusMode(true);
     scene.setImpulse(0);
+    return true;
+  },
+  toggleRingEntryView: (f) => scene.toggleRingEntryView(f),
+  startRingHighToLowDive: () => scene.startRingHighToLowDive(),
+  stopRingHighToLowDive: () => scene.stopRingHighToLowDive(),
+  seekRingHighToLowDive: (u) => scene.seekRingHighToLowDive(u),
+  enterRingCinematicEntry: () => scene.enterRingCinematicEntry(),
+  warpToHomeportInterior: () => scene.warpToHomeportInterior(),
+  getRingEntryProbe: () => {
+    const p = scene.quasicrystalCoreParts || {};
+    return {
+      ringCount: scene.starshipRibbons ? scene.starshipRibbons.length : 0,
+      ringRotY: scene.starshipRingPivot ? Number(scene.starshipRingPivot.rotation.y.toFixed(4)) : null,
+      coreOuterY: p.outer ? Number(p.outer.rotation.y.toFixed(4)) : null,
+      coreMidY: p.mid ? Number(p.mid.rotation.y.toFixed(4)) : null,
+      coreInnerX: p.inner ? Number(p.inner.rotation.x.toFixed(4)) : null,
+      coreRaysZ: p.rays ? Number(p.rays.rotation.z.toFixed(4)) : null,
+      fov: Number(scene.camera.fov.toFixed(1)),
+      ringEntryAssist: scene.ringEntryAssist,
+      ringEntryBlend: Number((scene.ringEntryBlend || 0).toFixed(2)),
+      ringEntryInAir: Boolean(scene.ringEntryInAir),
+    };
+  },
+  placeShipInRingAir: () => {
+    if (!scene.homeportRingRoot) return false;
+    scene.homeportRingRoot.updateMatrixWorld(true);
+    const wPos = new THREE.Vector3(1352, -10, -68).applyMatrix4(scene.homeportRingRoot.matrixWorld);
+    scene.shipPos.copy(wPos);
+    scene.shipGroup.position.copy(wPos);
+    scene.ringEntryAssist = true;
+    scene.ringEntryManualHold = 0;
+    scene.ringEntryBlend = 1.0;
+    scene.ringEntryCrossFlash = 0.72;
+    scene.setImpulse(1);
     return true;
   },
 };

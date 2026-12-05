@@ -1,614 +1,811 @@
 """
-Blender 4.2 电影级超巨物感（Megalophobia）硬表面建模脚本 — 零穿模 · 高细节密度升级版
-严格对标概念参考图 1 & 2 并满足三项核心约束：
-  1) 空间绝对隔离、内部 0 穿模：
-     - 神堡星港保持原点 (0,0,0) (R≈62)
-     - 奥尼尔-斯坦福生态殖民综合体位于开阔左高轨 (-265, 42, -35)（距神堡外环 >120 单位净空）
-     - 宏伟太空电梯超级锚塔位于都市星上方同步轨道 (120.9, 124.1, 11.1)（距神堡外环 >60 单位净空，垂直都市星表面）
-  2) 飞船保持可进入：
-     - 三联离心巨环中心保留 R>=22 畅通空心中央航道
-     - 奥尼尔生态筒两端取消实心封盖，改建为 R=24 敞开式环形进港巨门 + 贯穿内部航道空间
-  3) 电影级四级细节密度：
-     - 72 段高精度同心层叠装甲巨环（内凹城市灯窗沟槽 + 外装甲肩 + 密集分隔肋）
-     - 密集双层船坞桁架臂 + 停泊微缩护卫舰/货轮群 + 通讯天线针林 + 雷达碟阵 + 冷却塔簇
-     - 1:40 世界尺度三平面 UV (uv_scale=0.025)，彻底杜绝 2048px 灯海贴图过度平铺成噪点
-导出：assets/combat/colony-complex.glb（Draco 压缩）
+Blender 5.2 / 4.2 Parametric Builder for the 28,000 x 700 km (Width:Diameter = 1:40, D:L = 40:1) Rotating Habitat Ring.
+
+World scale: 1 engine unit = 10 km
+  - Outer Diameter D = 2,800 units (R_OUT = 1,400) -> 28,000 km
+  - Inner Habitat Radius R_IN = 1,390 units -> radial wall depth 10 units (100 km)
+  - Axial Width L = 70 units -> 700 km (strictly Width:Diameter = 1:40)
+  - Central cavity r < 1,378 in z in [-35, +35] is 100% clear (zero spokes, zero beams).
+  - Outer shell: smooth pearl-ivory dual-frequency diagonal mathematical harmonic waves + warm gold edge glow.
+  - Coaxial spindle/field-bearing modules beyond axial end faces (|z| > 35).
+  - Open wireframe quasicrystal Central Landmark (NO solid enclosure sphere!) + sharp tech inner masterplan.
+
+Exports: assets/combat/colony-complex.glb (Draco compressed)
 """
-import bpy
-import bmesh
 import math
 import os
 import sys
 import json
 import hashlib
-from mathutils import Vector, Euler, Matrix
+import bmesh
+import bpy
+from mathutils import Matrix, Vector
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
-from kitbash_scifi import (
-    clear_scene,
-    make_mat,
-    add_box_bm,
-    add_cyl_bm,
-    add_strut_bm,
-    add_dish_array_unit,
-    add_solar_louver_wing,
-    add_container_module,
-    add_pressurized_tank_cluster,
-    finish_bm,
-    export_glb,
-)
+import kitbash_scifi as kb
+
+R_OUT = 1400.0
+R_IN = 1390.0
+L_RING = 70.0
+HALF_L = L_RING * 0.5
 
 
-def to_bl(tx, ty, tz):
-    """Three.js Y-up (X, Y, Z) -> Blender Z-up (X, -Z, Y)"""
-    return Vector((tx, -tz, ty))
+def _make_pearl_harmonic_images(w=1024, h=256):
+    """Generate smooth flowing pearl-ivory silk harmonic outer shell texture (matches reference 1)."""
+    base_name = "Ring_PearlHarmonic_Base"
+    emi_name = "Ring_PearlHarmonic_Emi"
+    for n in (base_name, emi_name):
+        if n in bpy.data.images:
+            bpy.data.images.remove(bpy.data.images[n])
+    base_img = bpy.data.images.new(base_name, width=w, height=h, alpha=False)
+    emi_img = bpy.data.images.new(emi_name, width=w, height=h, alpha=False)
+    base_px = [0.0] * (w * h * 4)
+    emi_px = [0.0] * (w * h * 4)
+
+    for py in range(h):
+        v = py / (h - 1)
+        edge_dist = min(v, 1.0 - v)
+        edge_rim = math.exp(-((edge_dist / 0.055) ** 2))
+        for px in range(w):
+            u = px / w
+            # Sweeping silk mathematical waves (low frequency organic ribbons, not stiff small squares)
+            w1 = math.sin((u * 2.0 + v * 0.65) * math.tau)
+            w2 = math.sin((u * 3.0 - v * 0.45 + 0.18 * math.sin(u * math.tau)) * math.tau)
+            fine_silk = 0.5 + 0.5 * math.sin((u * 24.0 + v * 8.0 + w1 * 0.35) * math.tau)
+
+            silk_band = 0.5 + 0.5 * (w1 * 0.62 + w2 * 0.38)
+            crest = math.exp(-((abs(w1) / 0.14) ** 2)) * 0.55 + math.exp(-((abs(w2) / 0.16) ** 2)) * 0.35
+
+            r = 0.90 + 0.08 * silk_band + 0.05 * crest + 0.05 * edge_rim
+            g = 0.85 + 0.07 * silk_band + 0.03 * crest + 0.02 * edge_rim
+            b = 0.77 + 0.04 * silk_band - 0.04 * crest - 0.09 * edge_rim
+            # Subtle silk micro-sheen
+            r += fine_silk * 0.025
+            g += fine_silk * 0.020
+            b += fine_silk * 0.015
+
+            idx = (py * w + px) * 4
+            base_px[idx] = min(1.0, r)
+            base_px[idx + 1] = min(1.0, g)
+            base_px[idx + 2] = min(1.0, b)
+            base_px[idx + 3] = 1.0
+
+            em = min(1.0, 0.08 + crest * 0.36 + edge_rim * 0.88)
+            emi_px[idx] = min(1.0, em * 1.0)
+            emi_px[idx + 1] = min(1.0, em * 0.84)
+            emi_px[idx + 2] = min(1.0, em * 0.52)
+            emi_px[idx + 3] = 1.0
+
+    base_img.pixels.foreach_set(base_px)
+    emi_img.pixels.foreach_set(emi_px)
+    base_img.pack()
+    emi_img.pack()
+    return base_img, emi_img
 
 
-def bl_basis(r_dir, t_dir, ax_dir):
-    """由正交单位基构建 Blender XYZ 欧拉角（绕开旋转奇异）"""
-    m = Matrix((
-        (r_dir.x, t_dir.x, ax_dir.x),
-        (r_dir.y, t_dir.y, ax_dir.y),
-        (r_dir.z, t_dir.z, ax_dir.z),
-    ))
-    return m.to_euler('XYZ')
+def _make_inner_masterplan_images(w=2048, h=1024):
+    """Generate 2048x1024 ultra-fine gold geodesic grid, azure-emerald eco-basins & zonal city lights."""
+    base_name = "Ring_InnerMasterplan_Base"
+    emi_name = "Ring_InnerMasterplan_Emi"
+    for n in (base_name, emi_name):
+        if n in bpy.data.images:
+            bpy.data.images.remove(bpy.data.images[n])
+    base_img = bpy.data.images.new(base_name, width=w, height=h, alpha=False)
+    emi_img = bpy.data.images.new(emi_name, width=w, height=h, alpha=False)
+    base_px = [0.0] * (w * h * 4)
+    emi_px = [0.0] * (w * h * 4)
+
+    eco_parks = [
+        (0.14, 0.28, 0.095), (0.31, 0.71, 0.105), (0.48, 0.22, 0.088),
+        (0.64, 0.74, 0.098), (0.81, 0.31, 0.110), (0.92, 0.66, 0.082),
+        (0.22, 0.52, 0.062), (0.72, 0.48, 0.068),
+    ]
+
+    for py in range(h):
+        v = py / (h - 1)
+        in_buffer = v < 0.045 or v > 0.955
+        # ~2.5x finer golden spines & transit arcs (hairline geodesic network)
+        main_spine = math.exp(-((abs(v - 0.5) / 0.0019) ** 2))
+        sec_spine_a = math.exp(-((abs(v - 0.28) / 0.0011) ** 2))
+        sec_spine_b = math.exp(-((abs(v - 0.72) / 0.0011) ** 2))
+        zone_warm = math.exp(-((abs(v - 0.5) / 0.18) ** 2))
+
+        for px in range(w):
+            u = px / w
+
+            wave1 = 0.5 + 0.34 * math.sin((u * 2.0 + 0.15) * math.tau)
+            wave2 = 0.5 - 0.34 * math.sin((u * 2.0 + 0.65) * math.tau)
+            wave3 = 0.5 + 0.22 * math.cos((u * 4.0) * math.tau)
+            arc1 = math.exp(-((abs(v - wave1) / 0.0018) ** 2))
+            arc2 = math.exp(-((abs(v - wave2) / 0.0018) ** 2))
+            arc3 = math.exp(-((abs(v - wave3) / 0.0013) ** 2)) * 0.72
+
+            in_eco = 0.0
+            eco_rad_norm = 1.0
+            eco_rim = 0.0
+            for (eu, ev, er) in eco_parks:
+                du = min(abs(u - eu), 1.0 - abs(u - eu))
+                dv = (v - ev) * 0.52
+                dist = math.hypot(du, dv)
+                if dist < er:
+                    in_eco = max(in_eco, 1.0 - (dist / er) * 0.35)
+                    eco_rad_norm = min(eco_rad_norm, dist / er)
+                eco_rim = max(eco_rim, math.exp(-((abs(dist - er) / 0.0014) ** 2)))
+
+            gu = (u * 160.0 + 0.55 * math.sin(v * 20.0)) % 1.0
+            gv = (v * 80.0 + 0.55 * math.cos(u * 28.0)) % 1.0
+            is_road = (gu < 0.14) or (gv < 0.14)
+
+            h_hash = (int(u * 160.0) * 73856093 ^ int(v * 80.0) * 19349663) & 255
+            if in_buffer:
+                r, g, b = 0.08, 0.12, 0.19
+            elif in_eco > 0.1:
+                canopy_noise = 0.5 + 0.5 * math.sin(u * 180.0 + v * 90.0) * math.cos(u * 130.0 - v * 110.0)
+                if eco_rad_norm < 0.58:
+                    shore = eco_rad_norm / 0.58
+                    r = 0.03 + 0.04 * shore
+                    g = 0.22 + 0.16 * shore
+                    b = 0.42 + 0.18 * shore
+                else:
+                    is_canal = canopy_noise < 0.22
+                    if is_canal:
+                        r, g, b = 0.05, 0.26, 0.40
+                    else:
+                        r = 0.05 + 0.04 * canopy_noise
+                        g = 0.28 + 0.14 * canopy_noise
+                        b = 0.14 + 0.05 * canopy_noise
+            elif is_road:
+                r, g, b = 0.035, 0.055, 0.095
+            else:
+                lum = 0.08 + (h_hash % 18) * 0.006
+                r = lum * (0.92 + 0.18 * zone_warm)
+                g = lum * (1.06 + 0.04 * zone_warm)
+                b = lum * (1.42 - 0.18 * zone_warm)
+
+            micro_gold = 0.0
+            micro_ivory = 0.0
+            micro_ice = 0.0
+            if (not in_buffer) and (not is_road) and (in_eco < 0.15):
+                sub_h = (px * 2654435761 ^ py * 2246822519) & 255
+                if (px % 2 == 0) and (py % 2 == 0) and (sub_h % 4 < 3):
+                    pick = sub_h % 10
+                    if pick < 2:
+                        micro_ice = 0.82 * (1.15 - 0.35 * zone_warm)
+                    elif pick < 5:
+                        micro_ivory = 0.76
+                    else:
+                        micro_gold = (0.64 if (sub_h % 3) else 0.96) * (0.78 + 0.32 * zone_warm)
+
+            gold_line = min(1.0, main_spine * 1.15 + sec_spine_a * 0.72 + sec_spine_b * 0.72 + arc1 * 0.90 + arc2 * 0.90 + arc3 + eco_rim * 0.88)
+            r = r * (1.0 - gold_line * 0.86) + 1.00 * (gold_line * 0.86)
+            g = g * (1.0 - gold_line * 0.86) + 0.84 * (gold_line * 0.86)
+            b = b * (1.0 - gold_line * 0.86) + 0.46 * (gold_line * 0.86)
+
+            idx = (py * w + px) * 4
+            base_px[idx] = min(1.0, r)
+            base_px[idx + 1] = min(1.0, g)
+            base_px[idx + 2] = min(1.0, b)
+            base_px[idx + 3] = 1.0
+
+            em_r = min(1.0, gold_line * 0.92 + micro_gold * 0.90 + micro_ivory * 0.85 + micro_ice * 0.55)
+            em_g = min(1.0, gold_line * 0.76 + micro_gold * 0.72 + micro_ivory * 0.82 + micro_ice * 0.82)
+            em_b = min(1.0, gold_line * 0.38 + micro_gold * 0.32 + micro_ivory * 0.72 + micro_ice * 1.00)
+            emi_px[idx] = em_r
+            emi_px[idx + 1] = em_g
+            emi_px[idx + 2] = em_b
+            emi_px[idx + 3] = 1.0
+
+    base_img.pixels.foreach_set(base_px)
+    emi_img.pixels.foreach_set(emi_px)
+    base_img.pack()
+    emi_img.pack()
+    return base_img, emi_img
 
 
-def add_dense_truss(bm, p0, p1, width=2.2, depth=2.2, bays=8, thick=0.14):
-    """电影级密集双层工业钢桁架（细纵弦 + 加密横框 + 交叉斜腹杆，高细节且保持流畅拓扑）"""
-    a = Vector(p0)
-    b = Vector(p1)
-    d = b - a
-    ln = d.length
-    if ln < 0.4:
-        return
-    dn = d.normalized()
-    ref = Vector((0, 0, 1)) if abs(dn.z) < 0.9 else Vector((1, 0, 0))
-    u = dn.cross(ref).normalized() * (width * 0.5)
-    v = u.cross(dn).normalized() * (depth * 0.5)
-    for su in (-1, 1):
-        for sv in (-1, 1):
-            off = u * su + v * sv
-            add_strut_bm(bm, a + off, b + off, thickness=thick)
-
-    step_n = max(4, min(bays, 8))
-    for i in range(step_n):
-        t0 = i / step_n
-        t1 = (i + 1) / step_n
-        q0 = a.lerp(b, t0)
-        q1 = a.lerp(b, t1)
-        add_strut_bm(bm, q0 + u + v, q0 - u + v, thickness=thick * 0.72)
-        add_strut_bm(bm, q0 - u - v, q0 + u - v, thickness=thick * 0.72)
-        add_strut_bm(bm, q0 + u + v, q1 - u + v, thickness=thick * 0.60)
-        add_strut_bm(bm, q0 - u - v, q1 + u - v, thickness=thick * 0.60)
-        add_strut_bm(bm, q0 + u - v, q1 + u + v, thickness=thick * 0.60)
-        add_strut_bm(bm, q0 - u + v, q1 - u - v, thickness=thick * 0.60)
+def _make_textured_mat(name, base_img, emi_img, metallic=0.14, roughness=0.26, emi_strength=1.2, coat=0.5):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Metallic"].default_value = metallic
+    bsdf.inputs["Roughness"].default_value = roughness
+    if coat > 0 and "Coat Weight" in bsdf.inputs:
+        bsdf.inputs["Coat Weight"].default_value = coat
+    tb = nt.nodes.new("ShaderNodeTexImage")
+    tb.image = base_img
+    te = nt.nodes.new("ShaderNodeTexImage")
+    te.image = emi_img
+    nt.links.new(tb.outputs["Color"], bsdf.inputs["Base Color"])
+    if "Emission Color" in bsdf.inputs:
+        nt.links.new(te.outputs["Color"], bsdf.inputs["Emission Color"])
+        bsdf.inputs["Emission Strength"].default_value = emi_strength
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    return mat
 
 
-def add_swept_profile_ring(bm, center, ax_dir, u_dir, v_dir, radius, prof_pts, segs=72):
-    """
-    沿圆周 360° 无缝扫掠任意二维截面轮廓 [(dr, dz), ...]，生成真正丝滑连续的电影级巨环壳体（0 块状接缝）。
-    prof_pts 为顺时针/逆时针闭合截面点列表。
-    """
-    c = Vector(center)
+def _build_swept_ring_wall(name, prof_pts, mat, segs=192):
+    """Sweep an open 2D (radius, z_axial) profile 360 deg around Z axis (outer shell + end caps only)."""
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
     n_p = len(prof_pts)
     rings = []
     for si in range(segs):
-        ang = (si / segs) * math.tau
-        rad_v = (u_dir * math.cos(ang) + v_dir * math.sin(ang)).normalized()
-        ring_vs = []
-        for dr, dz in prof_pts:
-            wp = c + rad_v * (radius + dr) + ax_dir * dz
-            ring_vs.append(bm.verts.new(wp))
-        rings.append(ring_vs)
+        ang = si * math.tau / segs
+        ca, sa = math.cos(ang), math.sin(ang)
+        rings.append([bm.verts.new((r * ca, r * sa, z)) for (r, z) in prof_pts])
+
     for si in range(segs):
-        sn = (si + 1) % segs
-        for pi in range(n_p):
-            pn = (pi + 1) % n_p
-            bm.faces.new((rings[si][pi], rings[sn][pi], rings[sn][pn], rings[si][pn]))
+        nsi = (si + 1) % segs
+        u0, u1 = si / segs, (si + 1) / segs
+        r0, r1 = rings[si], rings[nsi]
+        for pi in range(n_p - 1):
+            npi = pi + 1
+            v0, v1 = pi / (n_p - 1), npi / (n_p - 1)
+            f = bm.faces.new((r0[pi], r1[pi], r1[npi], r0[npi]))
+            f.smooth = True
+            f.loops[0][uv_layer].uv = (u0, v0)
+            f.loops[1][uv_layer].uv = (u1, v0)
+            f.loops[2][uv_layer].uv = (u1, v1)
+            f.loops[3][uv_layer].uv = (u0, v1)
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.data.materials.append(mat)
+    bpy.context.collection.objects.link(obj)
+    return obj
 
 
-def add_precision_torus_ring(bm_armor, bm_lit, bm_truss, bm_gold, center, ax_dir, u_dir, v_dir, radius, radial_w, axial_h, segs=72):
-    """
-    电影级无接缝多层次斯坦福/奥尼尔巨环（参考《极乐空间》与概念图 1）：
-    - 内凹灯海核心环带：连续 72 段无缝圆环带，避免方块鼓包
-    - 上下厚重钛金属护肩 + 外背阶梯散热环（连续无缝扫掠）
-    - 外周精巧分隔加强肋凸台与航标微点
-    """
-    c = Vector(center)
-    hw = radial_w * 0.5
-    hh = axial_h * 0.5
+def _build_cylindrical_band(name, radius, z_min, z_max, mat, segs=192, inward=False):
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+    ring_bot = []
+    ring_top = []
+    for si in range(segs):
+        ang = si * math.tau / segs
+        x, y = radius * math.cos(ang), radius * math.sin(ang)
+        ring_bot.append(bm.verts.new((x, y, z_min)))
+        ring_top.append(bm.verts.new((x, y, z_max)))
+    for si in range(segs):
+        nsi = (si + 1) % segs
+        u0, u1 = si / segs, (si + 1) / segs
+        verts = (
+            (ring_bot[si], ring_top[si], ring_top[nsi], ring_bot[nsi])
+            if inward
+            else (ring_bot[si], ring_bot[nsi], ring_top[nsi], ring_top[si])
+        )
+        uvs = ((u0, 0.0), (u0, 1.0), (u1, 1.0), (u1, 0.0)) if inward else ((u0, 0.0), (u1, 0.0), (u1, 1.0), (u0, 1.0))
+        f = bm.faces.new(verts)
+        f.smooth = True
+        for loop, uv in zip(f.loops, uvs):
+            loop[uv_layer].uv = uv
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.data.materials.append(mat)
+    bpy.context.collection.objects.link(obj)
+    return obj
 
-    # 1. 连续无缝灯海核心主环（略内缩于上下护肩之间，形成深邃峡谷感）
-    lit_prof = [
-        (-hw * 0.88, -hh * 0.72),
-        (hw * 0.88, -hh * 0.72),
-        (hw * 0.88, hh * 0.72),
-        (-hw * 0.88, hh * 0.72),
-    ]
-    add_swept_profile_ring(bm_lit, c, ax_dir, u_dir, v_dir, radius, lit_prof, segs=segs)
 
-    # 2. 上下厚重钛金属斜切护肩 + 外背加强脊（完全连续丝滑无折角方块！）
-    for sgn in (-1, 1):
-        lip_prof = [
-            (-hw * 1.06, sgn * hh * 0.68),
-            (hw * 1.12, sgn * hh * 0.68),
-            (hw * 1.04, sgn * hh * 1.04),
-            (-hw * 0.96, sgn * hh * 1.04),
+def _add_arch_tube(bm, pts, rx, rz, prof_segs=12, taper_ends=False):
+    """Sweep an elliptical ribbon/tube along pts using singularity-free Bishop parallel transport."""
+    n = len(pts)
+    if n < 2:
+        return
+    is_closed = (pts[0] - pts[-1]).length < 1e-4 and n > 3
+    tangents = []
+    for i in range(n):
+        if is_closed and (i == 0 or i == n - 1):
+            t = (pts[1] - pts[-2]).normalized()
+        else:
+            t = (pts[min(n - 1, i + 1)] - pts[max(0, i - 1)]).normalized()
+        tangents.append(t)
+
+    # Pick initial side vector strictly perpendicular to the arch plane / tangent (never flips at vertical feet)
+    t0 = tangents[0]
+    chord = (pts[-1] - pts[0]) if not is_closed else (pts[n // 4] - pts[0])
+    if chord.length > 1e-4:
+        arch_plane_n = chord.cross(Vector((0, 0, 1)))
+        if arch_plane_n.length < 1e-4:
+            arch_plane_n = Vector((1, 0, 0)) if abs(t0.x) < 0.8 else Vector((0, 1, 0))
+        side = arch_plane_n.normalized()
+        side = (side - t0 * side.dot(t0)).normalized()
+    else:
+        ref = Vector((0, 0, 1)) if abs(t0.z) < 0.85 else Vector((1, 0, 0))
+        side = t0.cross(ref).normalized()
+
+    frames = []
+    cur_side = side
+    for i in range(n):
+        ti = tangents[i]
+        if i > 0:
+            q = tangents[i - 1].rotation_difference(ti)
+            cur_side = (q @ cur_side)
+            cur_side = (cur_side - ti * cur_side.dot(ti)).normalized()
+        normal = cur_side.cross(ti).normalized()
+        frames.append((cur_side, normal))
+
+    rings = []
+    for i, p in enumerate(pts):
+        cur_side, normal = frames[i]
+        s_fac = 1.0
+        if taper_ends and n > 2:
+            u = i / (n - 1)
+            # Smoothly taper width/thickness slightly at landing feet so arches seat cleanly into the ring plaza
+            s_fac = 0.68 + 0.32 * math.sin(u * math.pi)
+        ring = []
+        for j in range(prof_segs):
+            a = j * math.tau / prof_segs
+            ring.append(bm.verts.new(p + cur_side * (math.cos(a) * rx * s_fac) + normal * (math.sin(a) * rz * s_fac)))
+        rings.append(ring)
+
+    uv_layer = bm.loops.layers.uv.verify()
+    for i in range(n - 1):
+        r0, r1 = rings[i], rings[i + 1]
+        u0 = i / max(1, n - 1)
+        u1 = (i + 1) / max(1, n - 1)
+        for j in range(prof_segs):
+            nj = (j + 1) % prof_segs
+            v0 = j / prof_segs
+            v1 = (j + 1) / prof_segs
+            f = bm.faces.new((r0[j], r1[j], r1[nj], r0[nj]))
+            f.smooth = True
+            f.loops[0][uv_layer].uv = (u0, v0)
+            f.loops[1][uv_layer].uv = (u1, v0)
+            f.loops[2][uv_layer].uv = (u1, v1)
+            f.loops[3][uv_layer].uv = (u0, v1)
+    if not is_closed:
+        bm.faces.new(rings[0][::-1])
+        bm.faces.new(rings[-1])
+
+
+def _add_strut(bm, p0, p1, radius=0.04, segs=6):
+    d = p1 - p0
+    length = d.length
+    if length < 1e-5:
+        return
+    z_axis = d.normalized()
+    ref = Vector((0, 0, 1)) if abs(z_axis.z) < 0.9 else Vector((1, 0, 0))
+    x_axis = ref.cross(z_axis).normalized()
+    y_axis = z_axis.cross(x_axis).normalized()
+    rot = Matrix((x_axis, y_axis, z_axis)).transposed().to_4x4()
+    mat = Matrix.Translation((p0 + p1) * 0.5) @ rot
+    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=segs, radius1=radius, radius2=radius, depth=length, matrix=mat)
+
+
+def _add_wireframe_star(bm, center, scale, strut_r=0.032):
+    """Build an open transparent wireframe quasicrystal star (NO solid enclosure shell)."""
+    src = bmesh.new()
+    bmesh.ops.create_icosphere(src, subdivisions=1, radius=1.0)
+    for e in src.edges:
+        _add_strut(bm, center + e.verts[0].co * scale, center + e.verts[1].co * scale, radius=strut_r, segs=6)
+    src.free()
+
+    # Nested dual-tetrahedra star (Stella Octangula)
+    t1 = [Vector((1, 1, 1)), Vector((1, -1, -1)), Vector((-1, 1, -1)), Vector((-1, -1, 1))]
+    for verts in (t1, [-v for v in t1]):
+        pts = [center + v.normalized() * (scale * 0.78) for v in verts]
+        for i in range(4):
+            for j in range(i + 1, 4):
+                _add_strut(bm, pts[i], pts[j], radius=strut_r * 1.1, segs=6)
+
+    # Radial golden filaments + tiny central singularity sphere
+    golden_angle = math.pi * (3.0 - math.sqrt(5.0))
+    for i in range(24):
+        y = 1.0 - (i / 23.0) * 2.0
+        r = math.sqrt(max(0.0, 1.0 - y * y))
+        th = golden_angle * i
+        d = Vector((math.cos(th) * r, y, math.sin(th) * r)).normalized()
+        _add_strut(bm, center + d * 0.25, center + d * (scale * 1.15), radius=strut_r * 0.45, segs=5)
+    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.34, matrix=Matrix.Translation(center))
+
+
+def _add_elysanthem_wave_ribbon(bm_pearl, pts, max_w, max_th, prof_segs=14):
+    """Sweep a flowing silk ribbon that tapers to razor-sharp wingtips at both ends (matches Reference Right)."""
+    n = len(pts)
+    if n < 3:
+        return
+    tangents = [(pts[min(n - 1, i + 1)] - pts[max(0, i - 1)]).normalized() for i in range(n)]
+    t0 = tangents[0]
+    ref = Vector((0, 0, 1)) if abs(t0.z) < 0.85 else Vector((1, 0, 0))
+    cur_side = t0.cross(ref).normalized()
+    frames = []
+    for i in range(n):
+        ti = tangents[i]
+        if i > 0:
+            q = tangents[i - 1].rotation_difference(ti)
+            cur_side = (q @ cur_side)
+            cur_side = (cur_side - ti * cur_side.dot(ti)).normalized()
+        frames.append((cur_side, cur_side.cross(ti).normalized()))
+
+    uv_layer = bm_pearl.loops.layers.uv.verify()
+    rings = []
+    for i, p in enumerate(pts):
+        u = i / (n - 1)
+        # Sharp acute wingtips at ends (u=0, u=1), broad sculptural silk belly in middle
+        taper = math.sin(u * math.pi) ** 0.72
+        hw = max(0.012, max_w * taper)
+        hth = max(0.005, max_th * (0.25 + 0.75 * taper))
+        s_dir, n_dir = frames[i]
+        ring = []
+        for j in range(prof_segs):
+            phi = j * math.tau / prof_segs
+            ring.append(bm_pearl.verts.new(p + s_dir * (math.cos(phi) * hw) + n_dir * (math.sin(phi) * hth * (0.72 + 0.28 * abs(math.sin(phi))))))
+        rings.append(ring)
+
+    for i in range(n - 1):
+        r0, r1 = rings[i], rings[i + 1]
+        u0, u1 = i / (n - 1), (i + 1) / (n - 1)
+        for j in range(prof_segs):
+            nj = (j + 1) % prof_segs
+            v0, v1 = j / prof_segs, (j + 1) / prof_segs
+            f = bm_pearl.faces.new((r0[j], r1[j], r1[nj], r0[nj]))
+            f.smooth = True
+            f.loops[0][uv_layer].uv = (u0, v0)
+            f.loops[1][uv_layer].uv = (u1, v0)
+            f.loops[2][uv_layer].uv = (u1, v1)
+            f.loops[3][uv_layer].uv = (u0, v1)
+
+
+def _add_elysanthem_trefoil(bm_pearl, bm_gold, scale_xy=1.0, z_height=1.8, rib_w=0.48, rib_th=0.10, core_scale=1.35, segs=84):
+    """Build ELYSANTHEM-style 3 interlocked sweeping wave-ribbon loops + open golden quasicrystal core."""
+    rx = 1.62 * scale_xy
+    ry = 1.28 * scale_xy
+    cy = 0.42 * scale_xy
+    uv_layer = bm_pearl.loops.layers.uv.verify()
+
+    for k in range(3):
+        rot_angle = k * math.tau / 3.0
+        ca, sa = math.cos(rot_angle), math.sin(rot_angle)
+        centers = []
+        for i in range(segs):
+            t = i * math.tau / segs
+            x0 = rx * math.sin(t)
+            y0 = cy + ry * math.cos(t)
+            # Sweeping sinusoidal wave: graceful high crest on outer arc, low dip at inner pass (matches Close Perspective)
+            arch_wave = 0.48 + 0.44 * math.cos(t) + 0.34 * math.sin(t)
+            z0 = max(0.05, z_height * (0.28 + 0.68 * arch_wave))
+            centers.append(Vector((x0 * ca - y0 * sa, x0 * sa + y0 * ca, z0)))
+
+        tangents = [(centers[(i + 1) % segs] - centers[(i - 1) % segs]).normalized() for i in range(segs)]
+        t0 = tangents[0]
+        init_ref = Vector((math.cos(rot_angle + math.pi * 0.5), math.sin(rot_angle + math.pi * 0.5), 0.36)).normalized()
+        n0 = (init_ref - t0 * init_ref.dot(t0)).normalized()
+        frames = [(n0, t0.cross(n0).normalized())]
+        for i in range(1, segs):
+            q = tangents[i - 1].rotation_difference(tangents[i])
+            ni = q @ frames[-1][0]
+            ni = (ni - tangents[i] * ni.dot(tangents[i])).normalized()
+            frames.append((ni, tangents[i].cross(ni).normalized()))
+
+        q_close = tangents[-1].rotation_difference(tangents[0])
+        n_end = q_close @ frames[-1][0]
+        n_end = (n_end - tangents[0] * n_end.dot(tangents[0])).normalized()
+        err_angle = math.atan2(n_end.dot(frames[0][1]), max(-1.0, min(1.0, n_end.dot(frames[0][0]))))
+
+        prof_segs = 14
+        rings = []
+        for i in range(segs):
+            t = i * math.tau / segs
+            p = centers[i]
+            ni, bi = frames[i]
+            corr = -err_angle * (i / segs)
+            cc, sc = math.cos(corr), math.sin(corr)
+            w_dir = (ni * cc + bi * sc).normalized()
+            th_dir = tangents[i].cross(w_dir).normalized()
+            # Sculptural taper at outer wingtips & inner crossovers
+            hw = rib_w * (0.68 + 0.38 * abs(math.cos(t * 0.5)))
+            hth = rib_th * (0.75 + 0.25 * math.cos(t))
+            ring = []
+            for j in range(prof_segs):
+                phi = j * math.tau / prof_segs
+                ring.append(bm_pearl.verts.new(p + w_dir * (math.cos(phi) * hw) + th_dir * (math.sin(phi) * hth * (0.72 + 0.28 * abs(math.sin(phi))))))
+            rings.append(ring)
+
+        for i in range(segs):
+            ni = (i + 1) % segs
+            u0, u1 = i / segs, (i + 1) / segs
+            r0, r1 = rings[i], rings[ni]
+            for j in range(prof_segs):
+                nj = (j + 1) % prof_segs
+                v0, v1 = j / prof_segs, (j + 1) / prof_segs
+                f = bm_pearl.faces.new((r0[j], r1[j], r1[nj], r0[nj]))
+                f.smooth = True
+                f.loops[0][uv_layer].uv = (u0, v0)
+                f.loops[1][uv_layer].uv = (u1, v0)
+                f.loops[2][uv_layer].uv = (u1, v1)
+                f.loops[3][uv_layer].uv = (u0, v1)
+
+    _add_wireframe_star(bm_gold, Vector((0, 0, z_height * 0.68)), scale=core_scale, strut_r=max(0.015, 0.026 * scale_xy * 0.38))
+
+
+def _assign_cylindrical_box_uvs(bm, scale_u=0.65, scale_v=0.72):
+    """Assign clean cylindrical/height-aligned UVs for runtime PBR facade atlases."""
+    uv_layer = bm.loops.layers.uv.verify()
+    for f in bm.faces:
+        for loop in f.loops:
+            co = loop.vert.co
+            ang = math.atan2(co.y, co.x)
+            u = ((ang / math.tau) + 0.5) * 4.0 * scale_u
+            v = co.z * scale_v
+            loop[uv_layer].uv = (u, v)
+
+
+def _create_module_object(parent, name, bm_pearl, bm_gold, mat_pearl, mat_gold, extra_bms=None, gen_uv=False):
+    bm_all = bmesh.new()
+    if gen_uv:
+        _assign_cylindrical_box_uvs(bm_pearl)
+    me_tmp = bpy.data.meshes.new("_tmp_p")
+    bm_pearl.to_mesh(me_tmp)
+    bm_all.from_mesh(me_tmp)
+    bpy.data.meshes.remove(me_tmp)
+    for f in bm_all.faces:
+        f.material_index = 0
+        f.smooth = True
+
+    mats = [mat_pearl, mat_gold]
+    if len(bm_gold.verts) > 0:
+        if gen_uv:
+            _assign_cylindrical_box_uvs(bm_gold)
+        prev_faces = set(bm_all.faces)
+        me_tmp2 = bpy.data.meshes.new("_tmp_g")
+        bm_gold.to_mesh(me_tmp2)
+        bm_all.from_mesh(me_tmp2)
+        bpy.data.meshes.remove(me_tmp2)
+        for f in bm_all.faces:
+            if f not in prev_faces:
+                f.material_index = 1
+                f.smooth = True
+
+    if extra_bms:
+        for bm_ex, mat_ex in extra_bms:
+            if len(bm_ex.verts) == 0:
+                bm_ex.free()
+                continue
+            slot_idx = len(mats)
+            mats.append(mat_ex)
+            prev_faces = set(bm_all.faces)
+            me_ex = bpy.data.meshes.new("_tmp_ex")
+            bm_ex.to_mesh(me_ex)
+            bm_all.from_mesh(me_ex)
+            bpy.data.meshes.remove(me_ex)
+            for f in bm_all.faces:
+                if f not in prev_faces:
+                    f.material_index = slot_idx
+                    f.smooth = True
+            bm_ex.free()
+
+    bmesh.ops.recalc_face_normals(bm_all, faces=bm_all.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm_all.to_mesh(mesh)
+    bm_all.free()
+    bm_pearl.free()
+    bm_gold.free()
+
+    obj = bpy.data.objects.new(name, mesh)
+    for m in mats:
+        obj.data.materials.append(m)
+    obj.parent = parent
+    bpy.context.collection.objects.link(obj)
+    return obj
+
+
+def _build_7_prototypes(mat_pearl, mat_gold, mat_water, mat_foliage):
+    """Build 7 architectural/technical prototypes + 3 high-detail urban skyline prototypes."""
+    proto_root = bpy.data.objects.new("Port_CityPrototypes", None)
+    bpy.context.collection.objects.link(proto_root)
+
+    # 1. Central Civic-Energy Landmark: True ELYSANTHEM 3 interlocked flat silk loops + open quasicrystal core
+    bp, bg = bmesh.new(), bmesh.new()
+    _add_elysanthem_trefoil(bp, bg, scale_xy=2.65, z_height=2.2, rib_w=0.62, rib_th=0.13, core_scale=1.95, segs=96)
+    _create_module_object(proto_root, "Mod_1_CentralLandmark", bp, bg, mat_pearl, mat_gold)
+
+    # 2. Transit Interchange (3.2 x 2.0 x 0.8)
+    bp, bg = bmesh.new(), bmesh.new()
+    ring_p2 = [Vector((1.55 * math.cos(i * math.tau / 28), 0.95 * math.sin(i * math.tau / 28), 0.10)) for i in range(29)]
+    _add_arch_tube(bp, ring_p2, rx=0.16, rz=0.08, prof_segs=8)
+    for sign in (-1, 1):
+        pts = [
+            Vector((math.cos(t) * 1.48, sign * 0.36 + math.sin(t) * 0.56, 0.22 + 0.52 * math.sin(t * 0.5) ** 2))
+            for t in [i * math.pi / 16.0 for i in range(17)]
         ]
-        add_swept_profile_ring(bm_armor, c, ax_dir, u_dir, v_dir, radius, lip_prof, segs=segs)
+        _add_arch_tube(bp, pts, rx=0.16, rz=0.07, prof_segs=8)
+    _add_wireframe_star(bg, Vector((0, 0, 0.46)), scale=0.42, strut_r=0.020)
+    _create_module_object(proto_root, "Mod_2_TransitHub", bp, bg, mat_pearl, mat_gold)
 
-    # 外背连续中脊装甲凸环
-    spine_prof = [
-        (hw * 0.86, -hh * 0.34),
-        (hw * 1.16, -hh * 0.24),
-        (hw * 1.16, hh * 0.24),
-        (hw * 0.86, hh * 0.34),
+    # 3. Inner-Wall Ship / Shuttle Terminal (4.8 x 2.4 x 1.2) - 4 open arched hangar bays
+    bp, bg = bmesh.new(), bmesh.new()
+    kb.add_box_bm(bp, (0, 0, 0.08), (2.35, 1.15, 0.08))
+    for bay in range(4):
+        bx = -1.65 + bay * 1.10
+        pts = [
+            Vector((bx - 0.48, 0.0, 0.14)),
+            Vector((bx - 0.36, 0.0, 0.94)),
+            Vector((bx, 0.0, 1.18)),
+            Vector((bx + 0.36, 0.0, 0.94)),
+            Vector((bx + 0.48, 0.0, 0.14)),
+        ]
+        _add_arch_tube(bp, pts, rx=0.15, rz=0.92, prof_segs=10)
+        kb.add_box_bm(bg, (bx, 0.96, 0.24), (0.36, 0.18, 0.06))
+        kb.add_box_bm(bg, (bx, 0.96, 0.88), (0.28, 0.04, 0.04))
+    _create_module_object(proto_root, "Mod_3_ShipTerminal", bp, bg, mat_pearl, mat_gold)
+
+    # 4. Sector Service Node (2.0 x 1.6 x 0.8)
+    bp, bg = bmesh.new(), bmesh.new()
+    kb.add_box_bm(bp, (0, 0, 0.08), (0.96, 0.76, 0.08))
+    for sy in (-0.38, 0.38):
+        pts = [Vector((-0.92, sy, 0.14)), Vector((-0.5, sy, 0.72)), Vector((0.0, sy, 0.80)), Vector((0.5, sy, 0.72)), Vector((0.92, sy, 0.14))]
+        _add_arch_tube(bp, pts, rx=0.12, rz=0.08, prof_segs=8)
+    _add_wireframe_star(bg, Vector((0, 0, 0.44)), scale=0.32, strut_r=0.018)
+    _create_module_object(proto_root, "Mod_4_ServiceNode", bp, bg, mat_pearl, mat_gold)
+
+    # A. Fusion Power & Field Distribution Plant (4.0 x 3.2 x 1.6)
+    bp, bg = bmesh.new(), bmesh.new()
+    ring_pa = [Vector((1.85 * math.cos(i * math.tau / 24), 1.55 * math.sin(i * math.tau / 24), 0.10)) for i in range(25)]
+    _add_arch_tube(bp, ring_pa, rx=0.18, rz=0.09, prof_segs=8)
+    for k in range(3):
+        ang = k * math.tau / 3.0
+        ca, sa = math.cos(ang), math.sin(ang)
+        pts = [Vector((r * ca, r * sa, 0.16 + 1.38 * math.sin(math.pi * (r + 1.8) / 3.6))) for r in (-1.8, -0.9, 0.0, 0.9, 1.8)]
+        _add_arch_tube(bp, pts, rx=0.20, rz=0.10, prof_segs=8)
+    _add_wireframe_star(bg, Vector((0, 0, 0.82)), scale=0.72, strut_r=0.025)
+    _create_module_object(proto_root, "Mod_A_FusionPlant", bp, bg, mat_pearl, mat_gold)
+
+    # B. Thermal Management / Heat Rejection (3.2 x 2.0 x 0.8)
+    bp, bg = bmesh.new(), bmesh.new()
+    kb.add_box_bm(bp, (0, 0, 0.08), (1.55, 0.95, 0.08))
+    for fin in range(6):
+        fx = -1.15 + fin * 0.46
+        kb.add_box_bm(bg, (fx, 0.0, 0.46), (0.04, 0.78, 0.34), (0.22, 0.0, 0.0))
+    _add_arch_tube(bp, [Vector((-1.5, 0, 0.16)), Vector((0, 0, 0.78)), Vector((1.5, 0, 0.16))], rx=0.14, rz=0.09, prof_segs=8)
+    _create_module_object(proto_root, "Mod_B_ThermalStation", bp, bg, mat_pearl, mat_gold)
+
+    # C. Inner-Wall Logistics / Emergency Isolation Node (1.6 x 1.2 x 0.8)
+    bp, bg = bmesh.new(), bmesh.new()
+    kb.add_box_bm(bp, (0, 0, 0.08), (0.76, 0.56, 0.08))
+    _add_arch_tube(bp, [Vector((-0.72, 0, 0.14)), Vector((0, 0, 0.76)), Vector((0.72, 0, 0.14))], rx=0.16, rz=0.10, prof_segs=8)
+    kb.add_box_bm(bg, (0, 0, 0.35), (0.36, 0.38, 0.14))
+    _create_module_object(proto_root, "Mod_C_LogisticsNode", bp, bg, mat_pearl, mat_gold)
+
+    # Urban Prototype 1: ELYSANTHEM Side-Elevation Interlocking S-Wave Silk Canopy (matches Reference Right!)
+    bp, bg = bmesh.new(), bmesh.new()
+    for sgn in (-1.0, 1.0):
+        pts = []
+        for s in range(25):
+            u = s / 24.0
+            x = -1.35 + u * 2.70
+            y = sgn * 0.24 * math.sin(u * math.tau)
+            z = 0.02 + 0.44 * math.sin(u * math.pi) ** 1.25 * (0.65 + 0.35 * sgn * math.cos(u * math.tau))
+            pts.append(Vector((x, y, max(0.02, z))))
+        _add_elysanthem_wave_ribbon(bp, pts, max_w=0.16, max_th=0.032, prof_segs=10)
+    bmesh.ops.create_icosphere(bg, subdivisions=1, radius=0.12, matrix=Matrix.Translation((0, 0, 0.26)))
+    _create_module_object(proto_root, "Proto_UrbanTower", bp, bg, mat_pearl, mat_gold)
+
+    # Urban Prototype 2: Sweeping Acute-Wing Pearl Silk Crescent Canopy (zero boxy blocks!)
+    bp, bg = bmesh.new(), bmesh.new()
+    pts_c = [
+        Vector((-1.05 + (s / 20.0) * 2.10, 0.18 * math.sin((s / 20.0) * math.pi), 0.02 + 0.28 * math.sin((s / 20.0) * math.pi) ** 1.3))
+        for s in range(21)
     ]
-    add_swept_profile_ring(bm_armor, c, ax_dir, u_dir, v_dir, radius, spine_prof, segs=segs)
+    _add_elysanthem_wave_ribbon(bp, pts_c, max_w=0.22, max_th=0.036, prof_segs=10)
+    _add_arch_tube(bg, [Vector((-0.55, 0.0, 0.05)), Vector((0.0, 0.08, 0.18)), Vector((0.55, 0.0, 0.05))], rx=0.024, rz=0.016, prof_segs=5, taper_ends=True)
+    _create_module_object(proto_root, "Proto_UrbanBlock", bp, bg, mat_pearl, mat_gold)
 
-    # 3. 每隔 3 段点缀克制精巧的机械竖向卡箍肋 + 暖金微光点
-    rib_n = max(16, segs // 3)
-    for i in range(rib_n):
-        am = (i / rib_n) * math.tau
-        rad_v = (u_dir * math.cos(am) + v_dir * math.sin(am)).normalized()
-        tan_v = (-u_dir * math.sin(am) + v_dir * math.cos(am)).normalized()
-        eul = bl_basis(rad_v, tan_v, ax_dir)
-        wp = c + rad_v * radius
-        add_box_bm(bm_truss, wp + rad_v * (hw * 1.02), (hw * 0.28, 1.35, axial_h * 1.08), rot_euler=eul)
-        if i % 2 == 0:
-            add_box_bm(bm_gold, wp - rad_v * (hw * 0.92), (0.28, 0.55, 0.32), rot_euler=eul)
-        if radius >= 42:
-            # Outer-rim service rails and inset observation-window strips.
-            for side in (-1, 1):
-                rail_base = wp + rad_v * (hw * 0.95) + ax_dir * (side * axial_h * 0.36)
-                add_box_bm(bm_armor, rail_base, (0.28, 2.8, 0.38), rot_euler=eul)
-                for window in range(4):
-                    inset = wp + rad_v * (hw * 1.09) + ax_dir * (side * axial_h * 0.24)
-                    add_box_bm(bm_gold, inset + tan_v * ((window - 1.5) * 0.51),
-                               (0.085, 0.27, 0.12), rot_euler=eul)
+    # Urban Prototype 3: Secondary ELYSANTHEM Trefoil Hub (miniature 3 interlocked loops + golden quasicrystal core)
+    bp, bg = bmesh.new(), bmesh.new()
+    _add_elysanthem_trefoil(bp, bg, scale_xy=0.72, z_height=0.68, rib_w=0.18, rib_th=0.036, core_scale=0.52, segs=48)
+    _create_module_object(proto_root, "Proto_SpireCenter", bp, bg, mat_pearl, mat_gold)
 
+    # Urban Prototype 4: Bounded Circular Eco-Park Oasis Ring (pearl rim + golden bridge + azure water disc + emerald foliage ring)
+    bp, bg = bmesh.new(), bmesh.new()
+    bw, bf = bmesh.new(), bmesh.new()
+    eco_ring = [Vector((1.45 * math.cos(i * math.tau / 24), 1.45 * math.sin(i * math.tau / 24), 0.06)) for i in range(25)]
+    _add_arch_tube(bp, eco_ring, rx=0.11, rz=0.05, prof_segs=6)
+    _add_arch_tube(bg, [Vector((-1.35, 0, 0.10)), Vector((0, 0, 0.24)), Vector((1.35, 0, 0.10))], rx=0.036, rz=0.022, prof_segs=5)
+    kb.add_cyl_bm(bw, (0, 0, 0.035), 1.02, 1.02, 0.03, segs=24)
+    foliage_ring = [Vector((1.16 * math.cos(i * math.tau / 24), 1.16 * math.sin(i * math.tau / 24), 0.075)) for i in range(25)]
+    _add_arch_tube(bf, foliage_ring, rx=0.18, rz=0.055, prof_segs=6)
+    _create_module_object(
+        proto_root, "Proto_EcoRingPark", bp, bg, mat_pearl, mat_gold,
+        extra_bms=[(bw, mat_water), (bf, mat_foliage)]
+    )
 
-def add_hollow_ring_tube(bm, center, r_outer, r_inner, depth, segs=36, rot_euler=(0, 0, 0)):
-    """生成真正中空、供飞船自由穿过的空心厚壁圆环端门"""
-    c = Vector(center)
-    rot_m = Euler(rot_euler, 'XYZ').to_matrix()
-    rm = 0.5 * (r_outer + r_inner)
-    rw = r_outer - r_inner
-    ax = (rot_m @ Vector((0, 0, 1))).normalized()
-    u = (rot_m @ Vector((1, 0, 0))).normalized()
-    v = (rot_m @ Vector((0, 1, 0))).normalized()
-    for i in range(segs):
-        am = ((i + 0.5) / segs) * math.tau
-        seg_len = 2.0 * rm * math.sin(math.pi / segs) * 1.04
-        rad_v = (u * math.cos(am) + v * math.sin(am)).normalized()
-        tan_v = (-u * math.sin(am) + v * math.cos(am)).normalized()
-        eul = bl_basis(rad_v, tan_v, ax)
-        add_box_bm(bm, c + rad_v * rm, (rw, seg_len, depth), rot_euler=eul)
+    return proto_root
 
 
-def add_docked_frigate_silhouette(bm_hull, bm_cyan, pos, fwd, up):
-    """停泊在船坞桁架臂旁的微缩护卫舰/货轮剪影（参考概念图 2，锚定十公里超巨物比例尺！）"""
-    p = Vector(pos)
-    f = Vector(fwd).normalized()
-    u = Vector(up).normalized()
-    s = f.cross(u).normalized()
-    eul = bl_basis(f, s, u)
-    # 主舰体 + 两侧引擎短舱 + 尾焰小微光
-    add_box_bm(bm_hull, p, (7.6, 1.8, 1.3), rot_euler=eul)
-    add_box_bm(bm_hull, p + f * 1.4 + u * 0.8, (3.2, 1.1, 0.7), rot_euler=eul)
-    for sgn in (-1, 1):
-        add_box_bm(bm_hull, p - f * 2.2 + s * (sgn * 1.4), (3.4, 0.7, 0.7), rot_euler=eul)
-        add_box_bm(bm_cyan, p - f * 3.9 + s * (sgn * 1.4), (0.3, 0.45, 0.45), rot_euler=eul)
+def build_colony_complex(out_glb, draco=True):
+    kb.clear_scene()
 
+    pearl_base, pearl_emi = _make_pearl_harmonic_images()
+    inner_base, inner_emi = _make_inner_masterplan_images()
 
-from pbr_textures import create_brushed_armor_image, create_roughness_noise_image, make_pbr_material
+    mat_pearl_outer = _make_textured_mat(
+        "Ring_PearlShell", pearl_base, pearl_emi, metallic=0.14, roughness=0.22, emi_strength=1.1, coat=0.65
+    )
+    mat_inner_ground = _make_textured_mat(
+        "Ring_InnerMasterplan", inner_base, inner_emi, metallic=0.26, roughness=0.52, emi_strength=0.95, coat=0.10
+    )
+    mat_glazing = kb.make_mat("Port_Glazing", (0.58, 0.84, 1.0), metallic=0.15, roughness=0.06, clay=False)
+    mat_bearing = kb.make_mat(
+        "Port_BearingField", (0.72, 0.90, 1.0), metallic=0.10, roughness=0.10,
+        emission=(0.62, 0.86, 1.0), strength=2.4
+    )
+    mat_proto_pearl = kb.make_mat("Port_Ceramic", (0.93, 0.90, 0.85), metallic=0.18, roughness=0.24)
+    mat_proto_gold = kb.make_mat(
+        "Port_HangarWarm", (1.0, 0.82, 0.45), metallic=0.65, roughness=0.20,
+        emission=(1.0, 0.80, 0.40), strength=2.6
+    )
+    mat_eco_water = kb.make_mat("Port_EcoWater", (0.04, 0.34, 0.58), metallic=0.24, roughness=0.08)
+    mat_eco_foliage = kb.make_mat("Port_EcoFoliage", (0.10, 0.46, 0.24), metallic=0.02, roughness=0.78)
 
-
-def add_service_drydock(deck, arm, across, down, basis, dark, deck_plate, armor, truss, warm, red):
-    """Build an open landing lane and an inboard lifting crane."""
-    def position(along, lateral, depth):
-        return deck + arm * along + across * lateral + down * depth
-
-    def box(mesh, along, lateral, depth, size):
-        add_box_bm(mesh, position(along, lateral, depth), size, rot_euler=basis)
-
-    def brace(mesh, a, b, size):
-        add_strut_bm(mesh, position(*a), position(*b), thickness=size)
-
-    box(dark, 0, 0, 0.16, (24.0, 11.4, 0.63))
-    for row in range(12):
-        along = row * 1.91 - 10.5
-        for lane in (-3.35, 0, 3.35):
-            box(deck_plate, along, lane, -0.22, (1.82, 3.24, 0.17))
-        for side in (-1, 1):
-            box(warm, along, side * 2.45, -0.323, (0.52, 0.12, 0.04))
-    for side in (-1, 1):
-        # Exposed secondary truss below the deck and an outer service catwalk.
-        lateral = side * 5.15
-        add_dense_truss(truss, position(-11.2, lateral, 2.35), position(11.1, lateral, 2.35),
-                        width=1.2, depth=3.8, bays=10, thick=0.14)
-        box(armor, 0, side * 6.05, -0.10, (23.2, 0.9, 0.24))
-        for bay in range(7):
-            along = bay * 3.25 - 9.8
-            brace(deck_plate, (along, side * 6.38, -0.18), (along, side * 6.38, -1.0), 0.09)
-            if bay < 6:
-                brace(deck_plate, (along, side * 6.38, -1.0), (along + 3.25, side * 6.38, -1.0), 0.08)
-            box(dark, along, side * 4.5, -0.41, (0.93, 0.63, 0.23))
-        for x in (4.5, 7.5):
-            box(armor, x, side * 1.75, -0.36, (0.49, 0.65, 0.11))
-        box(red, 11.78, side * 5.0, -0.38, (0.30, 0.22, 0.18))
-    # Crane stands inboard and on one side of the berth, outside the descent path.
-    for foot in (-10.5, -7.15):
-        box(dark, foot, 4.65, -0.39, (1.23, 1.56, 0.25))
-        brace(truss, (foot, 4.65, -0.42), (foot, 4.65, -5.9), 0.28)
-    brace(truss, (-10.5, 4.65, -0.55), (-7.15, 4.65, -5.9), 0.16)
-    add_dense_truss(truss, position(-9.2, 4.65, -5.9), position(-9.2, -4.6, -5.9),
-                    width=0.75, depth=0.96, bays=6, thick=0.10)
-    box(armor, -9.2, -2.55, -5.7, (0.85, 1.15, 0.42))
-    brace(truss, (-9.2, -2.55, -5.65), (-9.2, -2.55, -3.05), 0.07)
-    box(warm, -9.2, -2.55, -3.0, (0.28, 0.28, 0.24))
-
-
-def build_megacolony_and_elevator():
-    clear_scene()
-
-    # 电影级冷峻钛银/暗钛写实材质（在 Three.js 端叠加 2048px 1:40 世界尺度灯海+法线）
-    mat_titan_lit = make_mat("Mega_Titan_CityLit", (0.42, 0.47, 0.54), metallic=0.72, roughness=0.36)
-    roughness = create_roughness_noise_image("Port_Metal_Roughness", size=256, min_r=0.34, max_r=0.73, seed=53)
-    truss_texture = create_brushed_armor_image("Port_Truss_Plates", size=256, base_rgb=(0.38, 0.41, 0.45), seam_dark=0.76, seed=19)
-    mat_truss = make_pbr_material("Mega_Truss_Steel", (0.38, 0.41, 0.45, 1.0), metallic=0.44,
-                                 base_image=truss_texture, roughness_image=roughness, use_uv=True)
-    armor_texture = create_brushed_armor_image("Port_Dark_Plates", size=256, base_rgb=(0.31, 0.34, 0.38), seam_dark=0.61, seed=27)
-    mat_titan_dark = make_pbr_material("Mega_Titan_Dark", (0.31, 0.34, 0.38, 1.0), metallic=0.52,
-                                      base_image=armor_texture, roughness_image=roughness, use_uv=True)
-    mat_med_silver = make_mat("Mega_Medical_Silver", (0.68, 0.74, 0.82), metallic=0.58, roughness=0.28)
-    mat_solar = make_mat("Mega_Solar_Wing", (0.06, 0.16, 0.34), metallic=0.78, roughness=0.22)
-    mat_smelter_glow = make_mat("Mega_Smelter_Ember", (1.0, 0.42, 0.10), metallic=0.1, roughness=0.3, emission=(1.0, 0.38, 0.08), strength=2.4)
-    mat_farm_glow = make_mat("Mega_Farm_Emerald", (0.16, 0.86, 0.52), metallic=0.1, roughness=0.3, emission=(0.14, 0.85, 0.48), strength=1.8)
-    mat_aqua_glow = make_mat("Mega_Aqua_DeepBlue", (0.10, 0.62, 0.96), metallic=0.2, roughness=0.18, emission=(0.10, 0.64, 0.96), strength=1.6)
-    mat_red = make_mat("Mega_Nav_Red", (1.0, 0.18, 0.12), metallic=0.1, roughness=0.2, emission=(1.0, 0.16, 0.10), strength=3.0)
-    mat_gold = make_mat("Mega_Nav_WarmGold", (1.0, 0.84, 0.48), metallic=0.1, roughness=0.2, emission=(1.0, 0.80, 0.40), strength=2.6)
-    mat_cyan = make_mat("Mega_Nav_Cyan", (0.35, 0.88, 1.0), metallic=0.1, roughness=0.2, emission=(0.30, 0.86, 1.0), strength=2.6)
-
-    bm_lit = bmesh.new()
-    bm_dark = bmesh.new()
-    bm_truss = bmesh.new()
-    bm_med = bmesh.new()
-    bm_solar = bmesh.new()
-    bm_smelt = bmesh.new()
-    bm_farm = bmesh.new()
-    bm_aqua = bmesh.new()
-    bm_red = bmesh.new()
-    bm_gold = bmesh.new()
-    bm_cyan = bmesh.new()
-
-    # =========================================================================
-    # 主体 A：奥尼尔-斯坦福超巨型生态殖民综合体（绝对隔离高轨：[-265, 42, -35]）
-    # 全长区间 off_ax ∈ [-112, +132]，到神堡 (0,0,0) R=62 与太空电梯均保留 >120 单位净空！
-    # 主环与生态筒全部空心开放（中心通航净空半径 R >= 22），供飞船直接飞入穿行！
-    # =========================================================================
-    oc = to_bl(-265, 42, -35)
-    # 主轴指向 (+0.38, +0.16, -0.91)（Three.js 中斜向右上方深空，完美错开神堡与背景都市星弧！）
-    ax_three = Vector((0.38, 0.16, -0.91)).normalized()
-    ax = Vector((ax_three.x, -ax_three.z, ax_three.y)).normalized()  # Blender Z-up
-    u_dir = ax.cross(Vector((0, 0, 1))).normalized()
-    v_dir = ax.cross(u_dir).normalized()
-    axis_eul = bl_basis(u_dir, v_dir, ax)
-
-    # Landing pocket beside the axial approach. Match getServiceBerth(true)
-    # in explore-scene.js; the deck is below the docking reference point.
-    deck_basis = bl_basis(u_dir, v_dir, ax)
-    landing_point = oc - ax * 137.0 + u_dir * 8.0
-    pad = landing_point + v_dir * 0.85
-    add_box_bm(bm_dark, pad, (5.8, 0.60, 11.0), rot_euler=deck_basis)
-    for panel in range(5):
-        center = pad + ax * (panel * 2.05 - 4.10) - v_dir * 0.34
-        add_box_bm(bm_truss, center, (4.45, 0.14, 1.87), rot_euler=deck_basis)
-    for side in (-1, 1):
-        rail = pad + u_dir * (side * 2.65)
-        add_dense_truss(bm_truss, rail - ax * 5.2 + v_dir * 0.77,
-                        rail + ax * 5.2 + v_dir * 0.77, width=0.64, depth=0.75, bays=7, thick=0.085)
-        for index in range(7):
-            lamp = rail + ax * (index * 1.55 - 4.65) - v_dir * 0.38
-            add_box_bm(bm_gold, lamp, (0.13, 0.06, 0.34), rot_euler=deck_basis)
-        for distance in (-3.65, 3.65):
-            foot = rail + ax * distance - v_dir * 0.37
-            add_box_bm(bm_med, foot, (0.50, 0.21, 0.73), rot_euler=deck_basis)
-            add_box_bm(bm_dark, foot - v_dir * 0.17, (0.3, 0.18, 0.5), rot_euler=deck_basis)
-    for rail_x in (-0.64, 0.64):
-        add_box_bm(bm_gold, pad + u_dir * rail_x - v_dir * 0.43,
-                   (0.18, 0.045, 2.55), rot_euler=deck_basis)
-    add_strut_bm(bm_truss, pad + v_dir * 1.0, oc - ax * 115.0 + u_dir * 16.0 + v_dir * 2.6,
-                 thickness=0.58)
-
-    # 1. 前端敞开式多瓣停泊港门与四向发光引导桁架长臂（中心 R=22 全空，飞船从前端即可穿环飞入！）
-    add_hollow_ring_tube(bm_dark, oc - ax * 108.0, 26.0, 20.5, 9.0, segs=32, rot_euler=axis_eul)
-    add_hollow_ring_tube(bm_cyan, oc - ax * 112.5, 22.8, 21.8, 0.8, segs=32, rot_euler=axis_eul)
-    for si in range(4):
-        ang = (si / 4) * math.tau + 0.38
-        r_dir = u_dir * math.cos(ang) + v_dir * math.sin(ang)
-        p_root = oc - ax * 105.0 + r_dir * 24.0
-        p_tip = oc - ax * 132.0 + r_dir * 42.0
-        add_dense_truss(bm_truss, p_root, p_tip, width=2.6, depth=2.6, bays=10, thick=0.16)
-        add_box_bm(bm_gold, p_tip, (1.1, 1.1, 1.1))
-        add_box_bm(bm_cyan, p_root.lerp(p_tip, 0.5) + r_dir * 1.4, (0.6, 0.6, 0.6))
-    # 左侧前端精密通讯天线针林与阶梯对接环（严格在 R=26..30 外侧，保持 R=22 航道畅通）
-    add_hollow_ring_tube(bm_lit, oc - ax * 120.0, 25.2, 22.4, 5.5, segs=32, rot_euler=axis_eul)
-    for ai_f in range(8):
-        ang_f = (ai_f / 8.0) * math.tau + 0.19
-        rf = u_dir * math.cos(ang_f) + v_dir * math.sin(ang_f)
-        p_ant = oc - ax * 116.0 + rf * (26.5 + (ai_f % 2) * 2.5)
-        add_strut_bm(bm_truss, p_ant, p_ant - ax * (18.0 + (ai_f % 3) * 5.0), thickness=0.14)
-        if ai_f % 2 == 0:
-            add_box_bm(bm_gold, p_ant - ax * (18.0 + (ai_f % 3) * 5.0), (0.45, 0.45, 0.45))
-
-    # 2. 三道同轴超巨型 72 段高精度空心自转离心环（R=88 / R=64 / R=44，全部中空留出 R=22 畅通轴道）
-    ring_specs = [
-        (-22.0, 88.0, 11.0, 12.5, 72, 6),  # 直径 176 主居住巨环（6 道加密交叉桁架辐条）
-        (-58.0, 62.0, 8.2, 9.6, 60, 4),    # 科研与居住中环
-        (-86.0, 42.0, 6.2, 7.6, 48, 4),    # 前进港对接前环
+    # 1. Smooth Pearl-Ivory outer shell (D=2800, L=70, Width:Diameter=1:40)
+    outer_profile = [
+        (R_IN, -HALF_L),
+        (R_OUT - 1.8, -HALF_L),
+        (R_OUT, -HALF_L + 3.5),
+        (R_OUT + 1.6, 0.0),
+        (R_OUT, HALF_L - 3.5),
+        (R_OUT - 1.8, HALF_L),
+        (R_IN, HALF_L),
     ]
-    inner_hub_r = 22.0
-    for off_ax, rad, rw, ah, segs, spokes in ring_specs:
-        rc = oc + ax * off_ax
-        add_precision_torus_ring(bm_dark, bm_lit, bm_truss, bm_gold, rc, ax, u_dir, v_dir, rad, rw, ah, segs=segs)
-        # 空心中轴接驳环（外径 25，内径 22 —— 中心空洞供飞船直线穿越！）
-        add_hollow_ring_tube(bm_lit, rc, inner_hub_r + 3.2, inner_hub_r, ah * 1.05, segs=28, rot_euler=axis_eul)
-        for si in range(spokes):
-            ang = (si / spokes) * math.tau + (0.38 if rad < 70 else 0.0)
-            r_dir = u_dir * math.cos(ang) + v_dir * math.sin(ang)
-            add_dense_truss(bm_truss, rc + r_dir * (inner_hub_r + 2.5), rc + r_dir * (rad - rw * 0.56), width=3.2, depth=3.2, bays=12, thick=0.16)
-            # 辐条节点上装配中尺度传感器舱 & 红色航标灯
-            mid_p = rc + r_dir * ((inner_hub_r + rad) * 0.5)
-            add_box_bm(bm_dark, mid_p, (4.8, 3.6, 4.2), rot_euler=bl_basis(r_dir, (-u_dir * math.sin(ang) + v_dir * math.cos(ang)), ax))
-            add_box_bm(bm_red, rc + r_dir * (rad + rw * 0.64), (0.8, 0.8, 0.8))
+    _build_swept_ring_wall("Ring_Pearl_OuterShell", outer_profile, mat_pearl_outer, segs=192)
 
-    # 贯通三道离心环中心外围（R=22.5~25.5）的四条纵向装甲连接导轨桥 + R=34 外侧环间纵向加强桁架（中心保持彻底空洞可穿飞！）
-    for bi in range(4):
-        ang = (bi / 4) * math.tau + math.pi * 0.25
-        r_dir = u_dir * math.cos(ang) + v_dir * math.sin(ang)
-        t_dir = -u_dir * math.sin(ang) + v_dir * math.cos(ang)
-        add_dense_truss(bm_truss, oc - ax * 108.0 + r_dir * 24.0, oc + ax * 12.0 + r_dir * 26.0, width=2.4, depth=2.4, bays=18, thick=0.15)
-        add_dense_truss(bm_truss, oc - ax * 94.0 + r_dir * 34.0, oc - ax * 14.0 + r_dir * 34.0, width=2.2, depth=2.2, bays=14, thick=0.14)
-        # 在导轨外侧点缀进出港通道青蓝导引光圈锚点
-        for g_ax in (-96.0, -72.0, -40.0, -4.0):
-            add_box_bm(bm_cyan, oc + ax * g_ax + r_dir * 21.6, (0.5, 0.5, 1.4), rot_euler=bl_basis(r_dir, t_dir, ax))
+    # 2. Inner inhabited cylindrical wall (r = R_IN = 1390)
+    _build_cylindrical_band("Ring_Inner_Ground", R_IN, -HALF_L, HALF_L, mat_inner_ground, segs=192, inward=True)
 
-    # 3. 巨型奥尼尔弧窗生态圆筒（off_ax ∈ [+12, +128]，全长 116 单位，R=36；前后两端均敞开 R=24 通航巨门！）
-    cyl_start = 12.0
-    cyl_len = 116.0
-    cyl_r = 36.0
-    # 前后敞开式多阶梯空心端门环（R_inner = 24，绝不堵死生态筒！）
-    add_hollow_ring_tube(bm_dark, oc + ax * (cyl_start + 3.0), cyl_r + 3.5, 24.0, 8.0, segs=36, rot_euler=axis_eul)
-    add_hollow_ring_tube(bm_cyan, oc + ax * (cyl_start - 1.2), 25.0, 24.0, 0.7, segs=36, rot_euler=axis_eul)
-    add_hollow_ring_tube(bm_dark, oc + ax * (cyl_start + cyl_len - 3.0), cyl_r + 3.5, 24.0, 8.0, segs=36, rot_euler=axis_eul)
-    add_hollow_ring_tube(bm_gold, oc + ax * (cyl_start + cyl_len + 1.2), 25.0, 24.0, 0.7, segs=36, rot_euler=axis_eul)
+    # 3. Transparent Fresnel protective shield layer (r = 1383)
+    _build_cylindrical_band("Ring_Fresnel_Shield", R_IN - 7.0, -HALF_L + 0.6, HALF_L - 0.6, mat_glazing, segs=128, inward=True)
 
-    # 7 道高精度生态筒装甲环箍（48 段平滑圆环，外径严控 <= 39.2，零自穿模！）
-    rib_z_list = [cyl_start + 8.0 + ri * ((cyl_len - 16.0) / 6.0) for ri in range(7)]
-    for z_pos in rib_z_list:
-        add_precision_torus_ring(bm_dark, bm_lit, bm_truss, bm_gold, oc + ax * z_pos, ax, u_dir, v_dir, cyl_r + 1.2, 2.8, 3.4, segs=48)
+    # 4. Visible slender transparent coaxial field-bearing / spindle modules BEYOND axial end faces
+    # (Central cavity z in [-35, +35] stays 100% clear with ZERO spokes!)
+    for sign in (-1.0, 1.0):
+        # Outer rim transparent field collar
+        z_rim = sign * (HALF_L + 4.0)
+        _build_cylindrical_band(f"Ring_Bearing_Outer_{int(sign)}", R_OUT - 3.5, z_rim, z_rim + sign * 6.0, mat_bearing, segs=128, inward=False)
+        # Coaxial suspended field-bearing rings & ultra-slender crystalline optical spindle outside end faces
+        for idx, (rad, z_off, height) in enumerate(((182.0, 65.0, 2.8), (120.0, 102.0, 2.5), (66.0, 142.0, 2.2))):
+            zb = sign * z_off
+            _build_cylindrical_band(f"Ring_Bearing_Coax_{int(sign)}_{idx}", rad, zb, zb + sign * height, mat_bearing, segs=64, inward=False)
+        _build_cylindrical_band(f"Ring_Bearing_Spindle_{int(sign)}", 4.8, sign * 56.0, sign * 212.0, mat_bearing, segs=24, inward=False)
 
-    # Slender glass mullions between structural hoops, kept outside the glazing.
-    for index in range(18):
-        angle = (index + 0.5) * math.tau / 18
-        radial = u_dir * math.cos(angle) + v_dir * math.sin(angle)
-        for near, far in zip(rib_z_list[:-1], rib_z_list[1:]):
-            rail = oc + radial * (cyl_r + 0.09)
-            add_strut_bm(bm_truss, rail + ax * (near + 1.9), rail + ax * (far - 1.9),
-                         thickness=0.18)
+    # 5. 7 Inner-wall modules + 4 urban skyline & eco-oasis prototypes
+    _build_7_prototypes(mat_proto_pearl, mat_proto_gold, mat_eco_water, mat_eco_foliage)
 
-    # 3 条精致曲面适应装甲纵脊（窄而精密，宽 16.0，与环箍同径精准贴合不突兀）
-    # 并在三脊外侧各挂一座「专位外挂巨构船坞平台」（位于环箍之间或外径 >= 44.5 处，彻底杜绝穿模！）
-    for bi in range(3):
-        ang = (bi / 3) * math.tau + 0.52
-        r_dir = u_dir * math.cos(ang) + v_dir * math.sin(ang)
-        t_dir = -u_dir * math.sin(ang) + v_dir * math.cos(ang)
-        beul = bl_basis(r_dir, t_dir, ax)
-        strip_c = oc + ax * (cyl_start + cyl_len * 0.5) + r_dir * (cyl_r + 0.6)
-        # 紧贴筒壁的纤细装甲脊带（宽仅 3.2，彻底敞开三扇全景生态弧窗，不再遮挡内部景观！）
-        add_box_bm(bm_lit, strip_c, (1.8, 3.2, cyl_len - 12.0), rot_euler=beul)
-        add_box_bm(bm_dark, strip_c + r_dir * 1.1, (1.1, 2.0, cyl_len - 18.0), rot_euler=beul)
-        # 纵脊外侧两道纤细密集桁架走廊
-        for sgn in (-1, 1):
-            add_dense_truss(
-                bm_truss,
-                oc + ax * (cyl_start + 10.0) + r_dir * (cyl_r + 1.8) + t_dir * (sgn * 2.2),
-                oc + ax * (cyl_start + cyl_len - 10.0) + r_dir * (cyl_r + 1.8) + t_dir * (sgn * 2.2),
-                width=0.9, depth=0.9, bays=18, thick=0.10,
-            )
+    size = kb.export_glb(out_glb, draco=draco)
+    print(f"HOMEPORT_40_TO_1_BUILT: {out_glb} ({size} bytes)")
 
-        # 用重型工业支腿将外挂专业模块托举到 R = 48.0（严格离开 R=39.2 环箍外缘 5+ 单位，100% 无穿模！）
-        pod_c = oc + ax * (cyl_start + cyl_len * 0.5) + r_dir * 48.5
-        for ax_leg in (-18.0, 18.0):
-            p_in = strip_c + ax * ax_leg + r_dir * 1.8
-            p_out = pod_c + ax * ax_leg - r_dir * 3.5
-            add_dense_truss(bm_truss, p_in, p_out, width=2.4, depth=2.4, bays=4, thick=0.16)
+    meta = {
+        "scale_km_per_unit": 10.0,
+        "diameter_km": 28000,
+        "width_km": 700,
+        "diameter_units": R_OUT * 2.0,
+        "length_units": L_RING,
+        "ratio_d_l": (R_OUT * 2.0) / L_RING,
+        "inner_radius_units": R_IN,
+        "glb_bytes": size,
+        "sha256": hashlib.sha256(open(out_glb, "rb").read()).hexdigest().upper(),
+    }
+    with open(out_glb + ".json", "w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=2)
 
-        if bi == 0:
-            # 1) 巨构重工冶炼熔炉船坞（收敛体量与发光板，保持暗钛工业质感）
-            add_box_bm(bm_dark, pod_c, (4.8, 12.0, 42.0), rot_euler=beul)
-            add_box_bm(bm_lit, pod_c - r_dir * 1.2, (2.4, 14.0, 36.0), rot_euler=beul)
-            for si_z in (-12.0, 0.0, 12.0):
-                fc = pod_c + ax * si_z + r_dir * 2.6
-                add_box_bm(bm_truss, fc, (2.4, 7.2, 7.8), rot_euler=beul)
-                add_box_bm(bm_smelt, fc + r_dir * 0.8, (0.6, 3.6, 3.2), rot_euler=beul)
-            for sgn in (-1, 1):
-                for fi_z in (-14.0, -7.0, 0.0, 7.0, 14.0):
-                    add_box_bm(bm_truss, pod_c + t_dir * (sgn * 9.5) + ax * fi_z, (0.4, 5.2, 2.8), rot_euler=beul)
-                add_container_module(bm_lit, bm_truss, bm_gold, tuple(pod_c + t_dir * (sgn * 8.2) + ax * 16.0), size=(2.2, 1.6, 1.2))
-            add_pressurized_tank_cluster(bm_lit, bm_dark, bm_gold, bm_truss, tuple(pod_c + r_dir * 3.0 + ax * 18.0), [(-1.8, 0, 0), (0, 0, 0), (1.8, 0, 0)])
-        elif bi == 1:
-            # 2) 水耕农业长廊 + 深海养殖舱段（暗钛框架 + 克制细灯带，去除大面积白块）
-            add_box_bm(bm_dark, pod_c, (4.4, 11.5, 40.0), rot_euler=beul)
-            add_box_bm(bm_truss, pod_c + r_dir * 1.8, (1.4, 8.6, 34.0), rot_euler=beul)
-            add_box_bm(bm_farm, pod_c + r_dir * 2.5 - ax * 10.0, (0.5, 2.6, 14.0), rot_euler=beul)
-            add_box_bm(bm_aqua, pod_c + r_dir * 2.5 + ax * 10.0, (0.5, 2.6, 14.0), rot_euler=beul)
-            add_solar_louver_wing(bm_solar, bm_truss, bm_dark, tuple(pod_c + t_dir * 6.5), tuple(t_dir), length=12.0, width=4.2, span_dist=9.5)
-            add_solar_louver_wing(bm_solar, bm_truss, bm_dark, tuple(pod_c - t_dir * 6.5), tuple(-t_dir), length=12.0, width=4.2, span_dist=9.5)
-        else:
-            # 3) 零重力生物医疗洁净环段（精密暗钛/银灰双联舱 + 克制细指示条 + 停泊救护舰）
-            add_box_bm(bm_dark, pod_c, (4.4, 11.5, 38.0), rot_euler=beul)
-            add_box_bm(bm_med, pod_c + r_dir * 2.0, (1.2, 8.2, 30.0), rot_euler=beul)
-            add_box_bm(bm_farm, pod_c + r_dir * 2.7, (0.28, 2.4, 0.55), rot_euler=beul)
-            add_box_bm(bm_farm, pod_c + r_dir * 2.7, (0.28, 0.55, 2.4), rot_euler=beul)
-            add_dish_array_unit(bm_med, bm_truss, bm_cyan, tuple(pod_c + r_dir * 2.6 - ax * 14.0), tuple(pod_c + r_dir * 5.6 - ax * 14.0), radius=2.0, depth=0.55)
-            add_docked_frigate_silhouette(bm_med, bm_cyan, pod_c + t_dir * 11.5 + ax * 5.0, ax, r_dir)
 
-    # =========================================================================
-    # 主体 B：宏伟轨道太空电梯超级锚塔（绝对隔离于都市星同步轨道：[120.9, 124.1, 11.1]）
-    # 距离神堡 (0,0,0) R=62 达 173.6 单位（外臂末端依然留出 ~60 单位净空，绝不穿模！）
-    # 中心垂直轴严格对准下方新科洛桑都市星中心 (260, -23, -163)！
-    # =========================================================================
-    planet_c_t = Vector((260.0, -23.0, -163.0))
-    rad_out_t = Vector((-0.52, 0.55, 0.65)).normalized()
-    elev_anchor_t = planet_c_t + rad_out_t * (195.0 + 72.0)  # 恰好在都市星大气外缘上空 72 单位处
-    elev_down_t = -rad_out_t  # 严格垂直下指都市星地表！
-
-    eb = to_bl(elev_anchor_t.x, elev_anchor_t.y, elev_anchor_t.z)
-    ed = to_bl(elev_down_t.x, elev_down_t.y, elev_down_t.z).normalized()
-    pa = Vector((0, 0, 1)).cross(ed).normalized()
-    pb = ed.cross(pa).normalized()
-    e_eul = bl_basis(pa, pb, ed)
-
-    # 1. 贯穿天际的暗钛多棱阶梯垂直超级主塔（上方配重塔延伸 -58，下方延伸至 +68 接入底部云海锚座环）
-    add_cyl_bm(bm_lit, eb - ed * 22.0, 8.8, 12.2, 72.0, segs=12, rot_euler=e_eul)
-    add_cyl_bm(bm_dark, eb + ed * 35.0, 6.8, 9.6, 66.0, segs=12, rot_euler=e_eul)
-    # 主塔顶部配重尖塔与密集射电天线阵
-    add_cyl_bm(bm_dark, eb - ed * 62.0, 3.2, 7.6, 18.0, segs=8, rot_euler=e_eul)
-    add_strut_bm(bm_truss, eb - ed * 70.0, eb - ed * 92.0, thickness=0.35)
-    add_box_bm(bm_red, eb - ed * 92.0, (0.9, 0.9, 0.9))
-
-    # 沿主塔四向突出垂直电梯井装甲竖脊 + 塔腰精密阶梯凸块
-    for si in range(4):
-        ang = (si / 4) * math.tau
-        r_dir = pa * math.cos(ang) + pb * math.sin(ang)
-        t_dir = -pa * math.sin(ang) + pb * math.cos(ang)
-        reul = bl_basis(r_dir, t_dir, ed)
-        add_box_bm(bm_dark, eb - ed * 4.0 + r_dir * 9.8, (3.2, 3.6, 86.0), rot_euler=reul)
-        add_box_bm(bm_lit, eb + ed * 12.0 + r_dir * 10.6, (2.2, 2.4, 42.0), rot_euler=reul)
-
-    # 2. 中段双层 60 段丝滑环形暗钛船坞平台环廊（复刻概念图 2 核心环形锚站轮廓）
-    add_precision_torus_ring(bm_dark, bm_lit, bm_truss, bm_gold, eb - ed * 5.0, ed, pa, pb, 25.0, 5.4, 4.4, segs=60)
-    add_precision_torus_ring(bm_dark, bm_lit, bm_truss, bm_gold, eb + ed * 9.0, ed, pa, pb, 19.5, 4.4, 3.4, segs=48)
-
-    # 3. 四向多层加密双层桁架船坞停泊臂 + 停泊微缩护卫舰 + 密集天线针林 + 红航标灯
-    for ai in range(4):
-        ang = (ai / 4) * math.tau + 0.28
-        arm_dir = pa * math.cos(ang) + pb * math.sin(ang)
-        side_dir = -pa * math.sin(ang) + pb * math.cos(ang)
-        aeul = bl_basis(arm_dir, side_dir, ed)
-        arm_len = 67.0 if ai % 2 == 0 else 56.0
-        deck = eb - ed * 10.4 + arm_dir * (arm_len - 13.5)
-        if ai == 0:
-            add_service_drydock(deck, arm_dir, side_dir, ed, aeul,
-                                bm_dark, bm_med, bm_lit, bm_truss, bm_gold, bm_red)
-        else:
-            add_box_bm(bm_med, deck, (24.0, 12.0, 0.72), rot_euler=aeul)
-        for side in (-1, 1):
-            edge = side_dir * (side * 5.8)
-            add_dense_truss(
-                bm_truss, deck - arm_dir * 12.0 + edge + ed * 2.8,
-                deck + arm_dir * 12.0 + edge + ed * 2.8,
-                width=1.0, depth=4.6, bays=6, thick=0.19,
-            )
-            for bay in range(5):
-                joint = deck + edge + arm_dir * (bay * 4.4 - 8.8)
-                add_strut_bm(bm_med, joint - ed * 0.38, joint - ed * 1.46, thickness=0.14)
-                add_strut_bm(bm_med, joint - ed * 1.46,
-                            joint + arm_dir * 3.8 - ed * 1.46, thickness=0.095)
-                add_box_bm(bm_dark, joint - ed * 0.32 - side_dir * (side * 0.92),
-                           (1.8, 0.76, 0.34), rot_euler=aeul)
-            for stripe in range(6):
-                add_box_bm(
-                    bm_gold, deck + edge - ed * 0.4 + arm_dir * (stripe * 4.0 - 10.0),
-                    (1.2, 0.19, 0.10), rot_euler=aeul,
-                )
-
-        # 上下双层加密工业桁架（bays=16, 细致网格感拉满）
-        add_dense_truss(bm_truss, eb - ed * 8.0 + arm_dir * 11.0, eb - ed * 8.0 + arm_dir * arm_len, width=4.8, depth=3.6, bays=16, thick=0.16)
-        add_dense_truss(bm_truss, eb + ed * 4.0 + arm_dir * 11.0, eb + ed * 4.0 + arm_dir * (arm_len * 0.86), width=4.0, depth=3.0, bays=14, thick=0.14)
-        # 臂体中层嵌套装甲甲板（分段错落，不再一根死板方块）
-        for seg_f in (0.34, 0.56, 0.78):
-            add_box_bm(bm_lit, eb - ed * 3.5 + arm_dir * (arm_len * seg_f), (arm_len * 0.18, 6.2, 3.6), rot_euler=aeul)
-            add_box_bm(bm_dark, eb - ed * 3.5 + arm_dir * (arm_len * seg_f) + side_dir * 3.4, (arm_len * 0.14, 1.2, 4.4), rot_euler=aeul)
-
-        # 船坞臂侧旁真实停泊的微缩护卫舰/补给舰群（彻底复刻概念图 2 电影级细节！）
-        add_docked_frigate_silhouette(bm_med, bm_cyan, eb - ed * 11.5 + arm_dir * 30.0 + side_dir * 5.2, arm_dir, -ed)
-        if ai % 2 == 0:
-            add_docked_frigate_silhouette(bm_lit, bm_gold, eb + ed * 1.0 + arm_dir * 24.0 - side_dir * 5.0, -arm_dir, -ed)
-
-        # 臂端垂直悬针通讯天线阵 + 深空射电碟阵 + 红色闪烁航标点
-        for ti in range(5):
-            t_off = side_dir * (-2.8 + ti * 1.4)
-            p_base = eb - ed * 8.0 + arm_dir * arm_len + t_off
-            add_strut_bm(bm_truss, p_base, p_base + arm_dir * (9.0 + (ti % 2) * 5.0), thickness=0.10)
-            add_strut_bm(bm_truss, p_base, p_base - ed * (10.0 + (ti % 3) * 3.5), thickness=0.11)
-            add_strut_bm(bm_truss, p_base, p_base + ed * (8.0 + (ti % 2) * 4.0), thickness=0.10)
-            if ti in (0, 4):
-                add_box_bm(bm_red, p_base - ed * 13.0, (0.65, 0.65, 0.65))
-        add_dish_array_unit(bm_med, bm_truss, bm_cyan, tuple(eb - ed * 10.5 + arm_dir * 20.0), tuple(eb - ed * 16.5 + arm_dir * 22.0), radius=3.2, depth=0.8)
-
-    # =========================================================================
-    # 导出并自动生成 1:40 世界尺度三平面 UV（uv_scale = 0.025 -> 配合 repeat(1,1)）
-    # =========================================================================
-    root = bpy.data.objects.new("AtlasMegaColonyRoot", None)
-    bpy.context.collection.objects.link(root)
-
-    out_objs = [
-        finish_bm(bm_lit, "Mega_Titan_CityLit", mat_titan_lit, parent=root, bevel_width=0.0, uv_scale=0.025),
-        finish_bm(bm_dark, "Mega_Titan_Dark", mat_titan_dark, parent=root, bevel_width=0.0, uv_scale=0.032),
-        finish_bm(bm_truss, "Mega_Truss_Steel", mat_truss, parent=root, bevel_width=0.0, uv_scale=0.06),
-        finish_bm(bm_med, "Mega_Medical_Silver", mat_med_silver, parent=root, bevel_width=0.0, uv_scale=0.035),
-        finish_bm(bm_solar, "Mega_Solar_Wing", mat_solar, parent=root, bevel_width=0.0, uv_scale=0.08),
-        finish_bm(bm_smelt, "Mega_Smelter_Ember", mat_smelter_glow, parent=root, bevel_width=0.0, uv_scale=0.05),
-        finish_bm(bm_farm, "Mega_Farm_Emerald", mat_farm_glow, parent=root, bevel_width=0.0, uv_scale=0.05),
-        finish_bm(bm_aqua, "Mega_Aqua_DeepBlue", mat_aqua_glow, parent=root, bevel_width=0.0, uv_scale=0.05),
-        finish_bm(bm_red, "Mega_Nav_Red", mat_red, parent=root, bevel_width=0.0, uv_scale=0.10),
-        finish_bm(bm_gold, "Mega_Nav_WarmGold", mat_gold, parent=root, bevel_width=0.0, uv_scale=0.10),
-        finish_bm(bm_cyan, "Mega_Nav_Cyan", mat_cyan, parent=root, bevel_width=0.0, uv_scale=0.10),
-    ]
-    from orbital_port_detail import build_port_detail
-    out_objs.extend(build_port_detail(root, oc, ax, u_dir, v_dir, eb, ed, pa, pb,
-                                      bl_basis, ring_specs))
-    # Named transforms share the exact authored coordinate frame with the runtime.
-    for name, point in [('Port_ColonyOrigin', oc),
-                        ('Port_AxialEntry', oc-ax*115),
-                        ('Port_EcologyCenter', oc+ax*70),
-                        ('Port_ElevatorOrigin', eb),
-                        ('Port_DrydockDeck', eb-ed*10.4+(pa*math.cos(.28)+pb*math.sin(.28))*53.5)]:
-        anchor = bpy.data.objects.new(name, None)
-        anchor.location = point
-        bpy.context.collection.objects.link(anchor)
-        anchor.parent = root
-    # 对硬表面装甲应用 32° EdgeSplit：保留曲面丝滑度同时彻底消除直角方块“枕头鼓包假高光”！
-    for ob in out_objs:
-        if ob is None or ob.type != 'MESH':
-            continue
-        es = ob.modifiers.new(name="EdgeSplitHard", type='EDGE_SPLIT')
-        es.split_angle = math.radians(32)
-        es.use_edge_angle = True
-        bpy.context.view_layer.objects.active = ob
-        bpy.ops.object.modifier_apply(modifier=es.name)
-
-    out_dir = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "..", "assets", "combat"))
-    os.makedirs(out_dir, exist_ok=True)
-    out_glb = os.environ.get('ATLAS_COLONY_OUTPUT', os.path.join(out_dir, "colony-complex.glb"))
-    export_glb(out_glb, draco=True, weld_dist=0.004, image_format="WEBP")
-    report = {'output': out_glb, 'size': os.path.getsize(out_glb),
-              'sha256': hashlib.sha256(open(out_glb, 'rb').read()).hexdigest(),
-              'meshes': [{'name': ob.name, 'vertices': len(ob.data.vertices),
-                          'polygons': len(ob.data.polygons)} for ob in out_objs if ob and ob.type == 'MESH'],
-              'newGeometryMinimumAxisRadius': 29.0,
-              'drydockGeometryChanged': False}
-    with open(out_glb+'.json', 'w', encoding='utf-8') as stream:
-        json.dump(report, stream, indent=2)
-    print(f"[OK] Exported {out_glb} ({os.path.getsize(out_glb)} bytes)")
+def main():
+    argv = sys.argv
+    args = argv[argv.index("--") + 1:] if "--" in argv else []
+    draco = "--no-draco" not in args
+    pos_args = [a for a in args if not a.startswith("--")]
+    root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
+    out = pos_args[0] if pos_args else os.path.join(root, "assets/combat/colony-complex.glb")
+    build_colony_complex(out, draco=draco)
 
 
 if __name__ == "__main__":
-    build_megacolony_and_elevator()
+    main()

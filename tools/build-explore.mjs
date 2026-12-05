@@ -18,6 +18,7 @@ const outpostData = glbDataUrl('assets/combat/research-outpost.glb');
 const colonyComplexData = glbDataUrl('assets/combat/colony-complex.glb');
 const portDockArmData = glbDataUrl('assets/combat/port-dock-arm.glb');
 const portBearingHubData = glbDataUrl('assets/combat/port-bearing-hub.glb');
+const elysanthemData = glbDataUrl('assets/combat/elysanthem-habitat.glb');
 const biosphereTerrainPayload = {
   color: dataUrl(resolve(root, 'assets/combat/biosphere-terrain-color.webp'), 'image/webp'),
   normal: dataUrl(resolve(root, 'assets/combat/biosphere-terrain-normal.webp'), 'image/webp'),
@@ -45,7 +46,7 @@ html = html
   .replace('<link rel="stylesheet" href="./src/explore/explore.css" />', () => `<style>${css}</style>`)
   .replace(
     '<script type="module" src="./src/explore/explore-app.js"></script>',
-    () => `<script>window.__ATLAS_STARSHIP_URL__="${starshipData}";window.__ATLAS_LANDING_SHUTTLE_URL__="${shuttleData}";window.__ATLAS_STATION_URL__="${stationData}";window.__ATLAS_STARGATE_URL__="${stargateData}";window.__ATLAS_FRIGATE_URL__="${frigateData}";window.__ATLAS_COLONY_FLEET_URL__="${colonyFleetData}";window.__ATLAS_OUTPOST_URL__="${outpostData}";window.__ATLAS_COLONY_COMPLEX_URL__="${colonyComplexData}";window.__ATLAS_PORT_DOCK_ARM_URL__="${portDockArmData}";window.__ATLAS_PORT_BEARING_HUB_URL__="${portBearingHubData}";window.__ATLAS_BIOSPHERE_TERRAIN__=${JSON.stringify(biosphereTerrainPayload)};window.__ATLAS_DRACO_DECODER__=${JSON.stringify(dracoDecoderPayload)};</script>\n<script>${bundledJs}</script>`,
+    () => `<script>window.__ATLAS_STARSHIP_URL__="${starshipData}";window.__ATLAS_LANDING_SHUTTLE_URL__="${shuttleData}";window.__ATLAS_STATION_URL__="${stationData}";window.__ATLAS_STARGATE_URL__="${stargateData}";window.__ATLAS_FRIGATE_URL__="${frigateData}";window.__ATLAS_COLONY_FLEET_URL__="${colonyFleetData}";window.__ATLAS_OUTPOST_URL__="${outpostData}";window.__ATLAS_COLONY_COMPLEX_URL__="${colonyComplexData}";window.__ATLAS_PORT_DOCK_ARM_URL__="${portDockArmData}";window.__ATLAS_PORT_BEARING_HUB_URL__="${portBearingHubData}";window.__ATLAS_ELYSANTHEM_URL__="${elysanthemData}";window.__ATLAS_BIOSPHERE_TERRAIN__=${JSON.stringify(biosphereTerrainPayload)};window.__ATLAS_DRACO_DECODER__=${JSON.stringify(dracoDecoderPayload)};</script>\n<script>${bundledJs}</script>`,
   );
 
 const outFile = resolve(outDir, 'atlas-explore.html');

@@ -17,6 +17,37 @@
 - `hero-inner-city-only-exterior-locked.png`：以现有环外观图为底图的城市替换版。外壁、轮廓、相机、背景与端轴均保持原设计，只重绘开口内可见的内壁城市；用于本轮指定的“环不变，只改城市”。
 - `hero-inner-world-mathematical-city-v2.png`：同一环外观下的内壁城市强化版。提高远景可读的谐波区域弧线、城市群秩序和自然色彩层次；400 km 内壁宽度表现为连续的大陆级生活世界，不应缩成单排城市灯带。
 - `hero-inner-city-harmonic-architecture-v3.png`：当前城市美学方向图。保留外壁波纹数学表皮与配色，内壁改为统一的谐波城市骨架、分枝生态/交通网络、非重复区域城市群和多样化建筑轮廓；此图只推进内壁城市设计，不改变环体外形设定。
+- `inner-city-aurelis-orthographic-three-view.png`：旧版地表型城市草案，用户已明确不喜欢；仅保留作历史版本，不作为设计依据。
+- `inner-city-elysanthem-mathematical-floating-three-view.png`：当前有效的悬浮数学城市三视图，完全替代旧 AURELIS 方案。包含平面、侧立面、曲率端视、透视图和数学造型母题；城市以少量场锚附着内壁，大部分结构悬空。
+- `inner-city-elysanthem-tech-buildings-park-zones.png`：按“建筑区为科技造物、绿植集中在公园/生态穹廊”修订的城市三视图与透视板。
+- `inner-city-elysanthem-simplified-form.png`：当前形体建模主参考。在保持 ELYSANTHEM 总体轮廓、中央主塔、三组互锁桥环和悬浮平台不变的前提下，减少格构、装饰线和小构件密度，优先用于锁定大形。
+- `inner-city-elysanthem-math-minimal-color-locked.png`：最新简化美学参考。保留用户选定的蓝灰、珍珠白、香槟金与深绿配色，进一步取消细节，以三组大尺度互锁曲线、主塔比例、负空间和准晶对称表达数学美感。
+- `inner-city-elysanthem-solid-ribbons-geometric-core.png`：最新结构细化图。外围桥环改为与环外壁同源的连续珍珠白数学表皮并减少镂空；中央主建筑保持干净多面体轮廓、移除边缘尖刺，内部细节通过大开窗显露。
+- `inner-city-elysanthem-no-vegetation-polyhedral-crown.png`：最新要求修订图。移除全部植物，中央主体改为无尖刺的截顶多面体，内部以分层 atrium 和暖金光井体现细节；外围互锁环形状保留。
+- `inner-city-elysanthem-quasicrystal-core-interlocked-ribbons.png`：最新整合造型图。中央采用封闭多面体边界内的准晶/星状晶格核心；三道外围互锁曲面环沿用居住环外壁的连续谐波纹理；移除植物和尖刺。
+- `inner-city-elysanthem-open-core-selective-veins.png`：最新修订图。中心准晶星状核心外壳已去除，核心保持开放；叶脉式分枝只用于部分外围连接区，其余曲面保持连续。图内局部高度标注不准确，尺度以城市简报为准。
+- `inner-city-elysanthem-branching-vein-architecture.png`：最新叶脉结构定义图。叶脉是从中等粗细主环向外生长的实体分枝建筑骨架（主脉—次脉—叶片状悬空建筑面），不是主环上的表面纹理；中心开放晶格无外壳。图中约 40 km 的高度字样不作为尺度依据。
+- `inner-city-elysanthem-quasiperiodic-veins-v3.png`：叶脉系统优化版。分枝从少量选定节点出发，使用平滑测地线主脉、黄金角/斐波那契分级次脉与有限叶片状悬空建筑面；强调准周期秩序、留白与分支层级，降低随机树枝感。
+- `inner-city-elysanthem-angular-canopies-math-lines.png`：最新校正方向。去除仿生叶脉及连接分枝，保留红圈所指的锐角大曲面/尖拱外形；主骨架维持建筑尺度的中等粗细，以少数几何线条和互锁关系表达数学美感。图内“leaf-vein”旧标签已过时，不作为造型依据。
+- `inner-city-elysanthem-main-loops-outer-pointed-canopies.png`：按最新双图分工合并的参考。三道互锁主环与开放晶格核心取自主环参考；曲线之外增加少数锐角外挑曲面取自尖拱参考。外挑是中等厚度连续建筑构件，不带仿生分叉。
+- `inner-city-elysanthem-multilayer-quasicrystal-system.png`：当前整体数学构成优化图。中心采用多层旋转对称、向心准晶晶格与密度渐变；外围仍是三道互锁主环及 4–6 个锐角几何外挑，层级和留白更明确。
+- `inner-city-elysanthem-harmonized-lines-lighting.png`：当前线条与光影优化图。统一主环、外挑曲面的曲率节奏和材质响应，增加交叠阴影与体积层次，控制中心暖光和高光不过曝。
+- `inner-city-elysanthem-flush-crystal-patterns.png`：最新修正图。锐角晶体团作为主环表面齐平的局部几何纹样，由几何主线、晶格与流线曲线构成；没有凸起、尖塔或轮廓变化。图中残留的“canopies”旧图例不适用。
+- `inner-city-elysanthem-light-loops-flow-aligned-crystal-inlays.png`：主环减薄、晶体纹样沿环面曲率与切向延展后的最新版。主环更轻盈，表面纹样齐平、渐隐，避免独立徽章感；图例里的 canopies 为过时标签。
+- `inner-city-elysanthem-mathematical-composition-dramatic-light.png`：当前整体构图/光影参考。加强主环、中心晶格与纹样簇之间的黄金比例、旋转对称和负空间关系；采用更戏剧化中心辐射光、环缘高光与交叠阴影，同时保持齐平表面纹样。
+- `inner-city-elysanthem-outer-shell-color-match.png`：当前配色材质参考。城市采用与居住环外壁一致的暖珍珠白/象牙白、细腻珠光、克制香槟边光和深空蓝灰环境；几何形状保持不变，中心发光从强橙金调整为暖白焦点。
+- `central-civic-energy-architecture-style-sheet.png`：从用户提供的环内场景风格出发，独立设计的中心公共/能量建筑模型板，含透视、顶视、正立面和侧立面；建议模块尺寸 24 × 18 km，高 12 km。图中三视图尺寸文字若不一致，以此文字和模型简报为准。
+- `inner-wall-100km-civic-district.png`：100 km 轴向宽度的环内壁城市区概念图，约占 400 km 总轴长的四分之一，展示主公共建筑与居住、科研、文化、交通及公园分区。图中曲率箭头/弓高公式误把轴向宽度套用为环向弧长，不能作为工程尺寸依据。
+- `complete-ring-6000km-150km-urban-interior.png`：按本轮要求生成的完整环变体；保留数学纹理外壁，将原山水内壁替换为中心公共建筑与城市网格。此变体直径 6,000 km、轴向宽度 150 km；不要与其他 400 km 轴向宽度概念图混用。
+- `complete-ring-refined-sparse-skyline-master.png`：当前最终视觉主参考。回归珍珠白外壳、完整巨环与克制内壁文明带；保留中央地标、少量次中心和低中层城市带。都市圈图只提供功能与高低分层，不再作为密集度/材质参考。
+- `hero-exterior-multicenter-skyline-6000x150km.png`：多中心城市群外观探索图，历史探索版本；其建筑密度较高，不作为最终美术主参考。
+- `inner-metropolis-masterplan-skyline-150km.png`：都市功能分区和高低层级参考；只取核心/次中心/枢纽/低层区的功能逻辑，密度与地球式建筑语言以当前主参考图为准。
+- `orthographic-system-three-view-6000x150km.png`：当前完整环端视、侧视、斜俯视和环壁剖面设计板，统一 D=6,000 km、L=150 km。
+- `internal-architecture-components-three-views.png`：中心地标、交通枢纽、内壁穿梭艇港站、区段服务节点四类内部建筑的三视图。
+- `internal-technical-systems-three-views.png`：聚变与配电站、热管理/散热站、物流与应急隔离节点三类内部系统的三视图。
+- `system-layout-analysis-6000x150km.md`：当前尺寸下的面积/自转核算、内壁分区、部件包络、能源热量和风险分析。
+- `complete-habitat-ring-elysanthem-city.png`：完整居住环与 ELYSANTHEM 城市群的最终总览概念图。用于表达整体内外关系和氛围；精确比例仍以正交图和尺寸表为准。
+- `complete-ring-single-city-focus.png`：按用户反馈修订的完整环总览。内壁以一个醒目的 ELYSANTHEM 主城为焦点，只保留少量远景异质聚落与大片自然区域，避免复制多个同款城市模块；外壁继续采用珍珠白连续壳体与数学光学波纹。
 - `factory-propulsion-system-6000km.png`：工厂、端部推进节点与热管理的系统参考。
 - `bearing-industry-overview-6000km.png`：端部轴承剖面及产业带细节。图中局部剖面会展示内部构造，不代表外表面不光滑。
 - `spacecraft-orthographic-designs.png`：球形探测船、环形运输船、非对称深空船及小型登陆艇三视图。
@@ -29,6 +60,7 @@
 4. 中央空腔保持通透。不得设置贯穿空腔的辐条、主梁或可见连接轴。少数大型透明支承/轴承悬置在两个轴向端部之外，并通过隐藏式端部耦合支承转动。
 5. 工业设施位于内壁指定工业带及端部设施区；推进/姿态控制节点在两个轴向端成对平衡布置，避免不平衡推力改变自转。
 6. 视觉风格采用克制的科幻白、珍珠陶瓷、石墨灰与香槟金细节，搭配自然地貌颜色；避免霓虹蓝、过度发光和高光塑料质感。
+7. 当前环内城市以 ELYSANTHEM 为准，具体悬浮结构、数学形态与色彩规则见 `inner-city-elysanthem-design-brief.md`。
 
 ## 视角与外观优化
 
