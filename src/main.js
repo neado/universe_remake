@@ -26,7 +26,7 @@ const state = {
   inventory: Object.fromEntries(RESOURCE_KEYS.map(key => [key, 0])), discoveredIds: new Set(),
   aiming: false, paused: false, sound: false, flightThrottle: 0, kills: 0,
   volume: 0.85, sensitivity: 1.0, quality: window.innerWidth <= 700 ? 'balanced' : 'high', userReducedMotion: false,
-  missionCollapsed: window.innerWidth <= 700, scalesOpen: false, helpOpen: false,
+  missionCollapsed: window.innerWidth <= 700 || window.innerHeight <= 520, scalesOpen: false, helpOpen: false, hudHidden: false,
   shieldRecovering: 0, damagePops: [],
   message: '在银河中选择太阳系，开始你的远征。', messageKind: 'info',
   player: { x: 0, y: 0, z: 0, orbitY: 0, yaw: 0, pitch: 0, altitude: 0, flightSpeed: 0, throttle: 0, camera: 'third', flying: false },
@@ -728,8 +728,13 @@ function updateInterface() {
   app.classList.toggle('flight-mode', state.view === 'orbit');
   app.classList.toggle('solar-mode', state.view === 'solar');
   app.classList.toggle('clean-view', state.view === 'solar' && Boolean(state.cleanView));
+  app.classList.toggle('hud-hidden', Boolean(state.hudHidden));
   app.classList.toggle('scales-open', Boolean(state.scalesOpen));
   app.classList.toggle('reduced-motion', Boolean(state.userReducedMotion));
+  const hudHideBtn = byId('hud-hide-btn');
+  if (hudHideBtn) hudHideBtn.setAttribute('aria-pressed', String(Boolean(state.hudHidden)));
+  const hudRestoreBtn = byId('hud-restore-btn');
+  if (hudRestoreBtn) hudRestoreBtn.hidden = !state.hudHidden;
   const scaleDrawerBtn = byId('scale-drawer-btn');
   if (scaleDrawerBtn) scaleDrawerBtn.setAttribute('aria-expanded', String(Boolean(state.scalesOpen)));
   const missionPanel = byId('mission-panel');
@@ -775,7 +780,7 @@ function updateInterface() {
     button.setAttribute('aria-pressed', String(button.dataset.view === state.view));
   }
   for (const button of document.querySelectorAll('[data-scale]')) button.setAttribute('aria-pressed', String(Number(button.dataset.scale) === state.scaleId));
-  if (window.innerWidth <= 700) {
+  if (window.innerWidth <= 700 || window.innerHeight <= 520) {
     const scaleLadder = $('.scale-ladder');
     const activeScale = scaleLadder?.querySelector('[data-scale][aria-pressed="true"]');
     if (scaleLadder && activeScale) {
@@ -1397,6 +1402,7 @@ function performAction(action) {
     case 'close-catalog': state.catalogOpen = false; updateInterface(); break;
     case 'open-catalog': state.catalogOpen = true; updateInterface(); break;
     case 'toggle-clean-view': state.cleanView = !state.cleanView; updateInterface(); break;
+    case 'toggle-hud': state.hudHidden = !state.hudHidden; updateInterface(); break;
     case 'sound': {
       const enabled = !state.sound;
       state.sound = audio.setEnabled(enabled);
@@ -1790,6 +1796,7 @@ document.addEventListener('keydown', event => {
     case 'KeyB': deployTurret(); break;
     case 'KeyG': orbitalStrike(); break;
     case 'KeyN': spawnNextWave(); break;
+    case 'KeyU': state.hudHidden = !state.hudHidden; updateInterface(); break;
     case 'KeyH': state.helpOpen = true; setPaused(true); break;
     case 'Space': if (state.view === 'orbit') shoot({ quick: true }); break;
     case 'Escape': state.helpOpen = false; setPaused(true); break;

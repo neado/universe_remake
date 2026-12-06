@@ -1767,3 +1767,383 @@ button:active:not(:disabled) { filter: brightness(1.16); }
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   11. Responsive Scrollbars, Global HUD Hide & Landscape Ergonomics
+   ========================================================================== */
+.topbar {
+  gap: 12px;
+}
+.topbar-scroll {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  padding-bottom: 6px;
+}
+.topbar-scroll > * {
+  flex: 0 0 auto;
+}
+.topbar-scroll > :first-child {
+  margin-left: auto;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .topbar-scroll,
+  .scale-ladder,
+  .catalog-panel,
+  .mission-panel,
+  .archive-panel,
+  .gravity-panel,
+  .action-group,
+  .planet-list {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 228, 216, 0.7) rgba(6, 18, 25, 0.55);
+  }
+}
+.topbar-scroll::-webkit-scrollbar,
+.scale-ladder::-webkit-scrollbar,
+.catalog-panel::-webkit-scrollbar,
+.mission-panel::-webkit-scrollbar,
+.archive-panel::-webkit-scrollbar,
+.gravity-panel::-webkit-scrollbar,
+.action-group::-webkit-scrollbar,
+.planet-list::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.topbar-scroll::-webkit-scrollbar-track,
+.scale-ladder::-webkit-scrollbar-track,
+.catalog-panel::-webkit-scrollbar-track,
+.mission-panel::-webkit-scrollbar-track,
+.archive-panel::-webkit-scrollbar-track,
+.gravity-panel::-webkit-scrollbar-track,
+.action-group::-webkit-scrollbar-track,
+.planet-list::-webkit-scrollbar-track {
+  background: rgba(6, 18, 25, 0.72);
+  border-radius: 99px;
+}
+.topbar-scroll::-webkit-scrollbar-thumb,
+.scale-ladder::-webkit-scrollbar-thumb,
+.catalog-panel::-webkit-scrollbar-thumb,
+.mission-panel::-webkit-scrollbar-thumb,
+.archive-panel::-webkit-scrollbar-thumb,
+.gravity-panel::-webkit-scrollbar-thumb,
+.action-group::-webkit-scrollbar-thumb,
+.planet-list::-webkit-scrollbar-thumb {
+  background: rgba(120, 228, 216, 0.68);
+  border: 1px solid rgba(6, 18, 25, 0.6);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.topbar-scroll::-webkit-scrollbar-thumb:hover,
+.scale-ladder::-webkit-scrollbar-thumb:hover,
+.catalog-panel::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 228, 216, 0.96);
+}
+
+.hud-hide-btn {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cyan);
+  border-color: rgba(120, 228, 216, 0.42);
+  white-space: nowrap;
+}
+.hud-restore-btn {
+  position: fixed;
+  z-index: 25;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid rgba(120, 228, 216, 0.55);
+  border-radius: 9px;
+  background: rgba(6, 18, 25, 0.72);
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+  opacity: 0.78;
+  transition: opacity 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+.hud-restore-btn:hover {
+  opacity: 1;
+  border-color: var(--cyan);
+  background: rgba(8, 24, 32, 0.92);
+}
+
+/* Global HUD hidden mode across all views */
+#app.hud-hidden .topbar,
+#app.hud-hidden .scale-ladder,
+#app.hud-hidden .catalog-panel,
+#app.hud-hidden .catalog-toggle,
+#app.hud-hidden .clean-view-toggle,
+#app.hud-hidden .mission-panel,
+#app.hud-hidden .gravity-panel,
+#app.hud-hidden .archive-panel,
+#app.hud-hidden .galaxy-settings,
+#app.hud-hidden .hud-bottom,
+#app.hud-hidden .touch-controls,
+#app.hud-hidden .compass-strip,
+#app.hud-hidden .scale-bar,
+#app.hud-hidden .controls-hint,
+#app.hud-hidden .celestial-tag {
+  display: none !important;
+}
+
+/* Medium desktop / tablet: hide verbose readout early so all controls stay comfortable */
+@media (max-width: 1180px) {
+  .topbar .readout { display: none; }
+}
+
+/* Ensure side panels always scroll cleanly within viewport height */
+.mission-panel {
+  max-height: calc(100dvh - 180px);
+  overflow-y: auto;
+}
+
+/* Portrait mobile (<= 700px and tall): 2-row topbar with full-width scrollable action rail */
+@media (max-width: 700px) and (min-height: 521px) {
+  .topbar {
+    min-height: 92px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: 36px 46px !important;
+    gap: 4px 8px !important;
+    padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 4px max(10px, env(safe-area-inset-left)) !important;
+  }
+  .topbar .brand { grid-column: 1; grid-row: 1; }
+  .topbar .hud-hide-btn { grid-column: 2; grid-row: 1; justify-self: end; align-self: center; min-height: 34px; }
+  .topbar .topbar-scroll {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    justify-content: flex-start;
+    width: 100%;
+    padding-bottom: 4px;
+  }
+  .topbar .topbar-scroll > :first-child { margin-left: 0; }
+  .topbar .view-switcher {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: auto;
+    min-height: 38px;
+    overflow-x: visible;
+  }
+  .topbar .topbar-tools {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+  .scale-ladder {
+    top: max(100px, calc(env(safe-area-inset-top) + 94px)) !important;
+    height: 52px !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    padding-bottom: 6px !important;
+  }
+}
+
+/* Landscape & low-height screens (phones in landscape, small windows): ultra-compact, unobstructed HUD */
+@media (max-height: 520px) {
+  .topbar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    min-height: 46px !important;
+    height: auto !important;
+    gap: 6px !important;
+    padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 3px max(8px, env(safe-area-inset-left)) !important;
+  }
+  .topbar .brand { flex: 0 0 auto; }
+  .topbar .brand span { font-size: 11px; letter-spacing: 0.1em; }
+  .topbar .brand small,
+  .topbar .readout { display: none !important; }
+  .topbar .topbar-scroll {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    padding-bottom: 3px !important;
+  }
+  .topbar .view-switcher {
+    width: auto !important;
+    min-height: 34px !important;
+    padding: 2px !important;
+  }
+  .topbar .view-switcher button[data-view] {
+    min-height: 30px !important;
+    min-width: 42px !important;
+    padding: 0 8px !important;
+    font-size: 11px !important;
+  }
+  .topbar .entry-link,
+  .topbar .sound-toggle,
+  .topbar .icon-btn {
+    min-height: 32px !important;
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+  }
+  .topbar .scale-drawer-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  .topbar .hud-hide-btn {
+    min-height: 32px !important;
+    padding: 4px 10px !important;
+  }
+
+  /* Collapse scale-ladder behind the 尺度 button by default in landscape so it doesn't cover the top */
+  .scale-ladder {
+    display: none !important;
+    top: max(50px, calc(env(safe-area-inset-top) + 48px)) !important;
+    left: max(8px, env(safe-area-inset-left)) !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
+    width: auto !important;
+    height: 46px !important;
+    max-height: none !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 3px 6px 5px !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    z-index: 16 !important;
+  }
+  #app.scales-open .scale-ladder {
+    display: flex !important;
+  }
+  .scale-ladder button,
+  .scale-ladder button.ladder-tool {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-height: 32px !important;
+    min-width: 48px !important;
+    padding: 3px 8px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+
+  .compass-strip {
+    top: max(50px, calc(env(safe-area-inset-top) + 48px)) !important;
+    height: 26px !important;
+    width: min(260px, 56vw) !important;
+  }
+
+  .catalog-toggle {
+    top: max(52px, calc(env(safe-area-inset-top) + 50px)) !important;
+    left: max(8px, env(safe-area-inset-left)) !important;
+    bottom: auto !important;
+    width: auto !important;
+    min-height: 32px !important;
+    padding: 5px 10px !important;
+  }
+  .clean-view-toggle {
+    top: max(52px, calc(env(safe-area-inset-top) + 50px)) !important;
+    left: max(96px, calc(env(safe-area-inset-left) + 88px)) !important;
+    right: auto !important;
+    min-height: 32px !important;
+    padding: 5px 10px !important;
+  }
+
+  .catalog-panel,
+  .mission-panel,
+  .gravity-panel,
+  .archive-panel {
+    top: max(52px, calc(env(safe-area-inset-top) + 50px)) !important;
+    bottom: auto !important;
+    max-height: calc(100dvh - 108px) !important;
+    overflow-y: auto !important;
+    padding: 8px 10px !important;
+  }
+  #app.solar-mode .catalog-panel {
+    top: max(52px, calc(env(safe-area-inset-top) + 50px)) !important;
+    bottom: auto !important;
+    left: max(8px, env(safe-area-inset-left)) !important;
+    width: min(230px, 38vw) !important;
+    height: auto !important;
+    max-height: calc(100dvh - 64px) !important;
+    display: block !important;
+    overflow-y: auto !important;
+  }
+  #app.solar-mode .catalog-panel .planet-list {
+    max-height: 34dvh;
+    overflow-y: auto;
+  }
+  #app.solar-mode .mission-panel,
+  #app.surface-mode .mission-panel,
+  #app.flight-mode .mission-panel,
+  #app:not(.surface-mode):not(.flight-mode):not(.solar-mode) .mission-panel {
+    top: max(52px, calc(env(safe-area-inset-top) + 50px)) !important;
+    bottom: auto !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
+    width: min(230px, 34vw) !important;
+    max-width: min(230px, 34vw) !important;
+  }
+  .mission-panel.collapsed {
+    width: auto !important;
+    padding: 5px 8px !important;
+  }
+
+  .scale-bar {
+    top: auto !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    left: max(8px, env(safe-area-inset-left)) !important;
+    padding: 3px 8px !important;
+  }
+  .galaxy-settings {
+    right: max(8px, env(safe-area-inset-right)) !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+  }
+  .galaxy-settings summary { min-height: 34px !important; padding: 6px 10px !important; font-size: 11px; }
+  .galaxy-settings form { max-height: calc(100dvh - 110px) !important; }
+
+  .hud-bottom {
+    left: max(8px, env(safe-area-inset-left)) !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
+    bottom: max(6px, env(safe-area-inset-bottom)) !important;
+    flex-direction: row !important;
+    align-items: flex-end !important;
+    gap: 8px !important;
+  }
+  .status-group {
+    flex: 0 1 46% !important;
+    max-width: 46% !important;
+  }
+  .status-group > * { padding: 4px 6px !important; }
+  .action-group {
+    flex: 1 1 52% !important;
+    max-width: 52% !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+  }
+  .action-group button { min-height: 34px !important; padding: 5px 8px !important; }
+  .controls-hint { display: none !important; }
+
+  .surface-mode .touch-controls,
+  .flight-mode .touch-controls {
+    bottom: max(50px, calc(env(safe-area-inset-bottom) + 46px)) !important;
+    left: max(8px, env(safe-area-inset-left)) !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
+  }
+  .touch-move {
+    grid-template-columns: repeat(3, 38px) !important;
+    grid-template-rows: repeat(2, 38px) !important;
+    gap: 4px !important;
+  }
+  .touch-move button { min-width: 38px !important; min-height: 38px !important; }
+  .touch-actions .touch-sub { min-height: 34px !important; min-width: 42px !important; font-size: 10px !important; }
+  .touch-actions .touch-fire-main { width: 52px !important; height: 52px !important; min-width: 52px !important; min-height: 52px !important; }
+}

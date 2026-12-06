@@ -22,7 +22,17 @@ let cameraMode = 'third';
 let paused = false;
 let helpOpen = false;
 let soundEnabled = false;
+let hudHidden = false;
 let sensitivity = 1.0;
+
+function setHudHidden(next) {
+  hudHidden = Boolean(next);
+  appEl?.classList.toggle('hud-hidden', hudHidden);
+  const hideBtn = document.getElementById('combat-hud-hide');
+  const restoreBtn = document.getElementById('combat-hud-restore');
+  if (hideBtn) hideBtn.setAttribute('aria-pressed', String(hudHidden));
+  if (restoreBtn) restoreBtn.hidden = !hudHidden;
+}
 let pointer = null;
 let pointerLocked = false;
 let firingHeld = false;
@@ -394,6 +404,9 @@ document.addEventListener('click', (event) => {
     case 'next-wave':
       handleAbility('next-wave');
       break;
+    case 'toggle-hud':
+      setHudHidden(!hudHidden);
+      break;
   }
 });
 
@@ -420,6 +433,9 @@ document.addEventListener('keydown', (event) => {
     case 'Tab': toggleTheater(); break;
     case 'KeyV':
       cameraMode = scene.setCameraMode(cameraMode === 'first' ? 'third' : 'first');
+      break;
+    case 'KeyU':
+      setHudHidden(!hudHidden);
       break;
     case 'KeyZ': handleSwitchWeapon(); break;
     case 'KeyR':

@@ -20,7 +20,7 @@ html, body {
 #explore-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 
 .bridge-topbar {
-  position: fixed; top: 10px; left: 12px; right: 12px; z-index: 10;
+  position: fixed; top: 10px; left: 12px; right: 12px; z-index: 20;
   display: flex; justify-content: space-between; align-items: center; gap: 10px;
   padding: 8px 14px; border-radius: 14px;
   background: var(--panel); border: 1px solid var(--border);
@@ -73,7 +73,10 @@ button {
   background: rgba(12, 18, 30, 0.72); color: var(--text);
   font: 600 13px/1.2 inherit; padding: 8px 12px;
   transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
-  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  touch-action: pan-x pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.helm-btn[data-turn] {
+  touch-action: none;
 }
 button:hover {
   border-color: var(--border-strong);
@@ -147,7 +150,7 @@ button:hover {
 .warp-banner small { color: #b8e1f8; font-size: 12px; }
 
 .bridge-controls {
-  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 10;
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20;
   display: flex; justify-content: space-between; align-items: center; gap: 10px;
   pointer-events: none;
 }
@@ -532,13 +535,9 @@ body.is-cinematic-dive .overview-mode-chip {
   .bridge-actions {
     width: 100%; min-width: 0;
     overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    gap: 5px; padding-bottom: 1px;
+    -webkit-overflow-scrolling: touch;
+    gap: 5px; padding-bottom: 6px;
   }
-  .bridge-actions::-webkit-scrollbar,
-  .helm-group::-webkit-scrollbar,
-  .ops-group::-webkit-scrollbar,
-  .orbital-action-toast::-webkit-scrollbar { display: none; }
   .bridge-actions > *,
   .bridge-actions button { flex-shrink: 0; white-space: nowrap; }
   .bridge-actions button { padding: 5px 8px; font-size: 11px; }
@@ -551,9 +550,9 @@ body.is-cinematic-dive .overview-mode-chip {
   .helm-group, .ops-group {
     width: 100%; min-width: 0;
     overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    -webkit-overflow-scrolling: touch;
     justify-content: flex-start; gap: 5px;
-    padding: 5px 6px; border-radius: 12px;
+    padding: 5px 6px 8px; border-radius: 12px;
   }
   .helm-group > *, .ops-group > * { flex-shrink: 0; }
   .helm-group button, .ops-group button,
@@ -563,7 +562,7 @@ body.is-cinematic-dive .overview-mode-chip {
   }
 
   .orbital-hud-panel {
-    top: 86px; left: 8px; right: 8px; bottom: auto;
+    top: 104px; left: 8px; right: 8px; bottom: auto;
     min-width: 0; max-width: none;
     padding: 6px 9px; gap: 5px; border-radius: 12px;
   }
@@ -572,22 +571,22 @@ body.is-cinematic-dive .overview-mode-chip {
   .overview-mode-chip { display: none !important; }
 
   .orbital-action-toast {
-    left: 8px; right: 8px; bottom: 108px; transform: none;
+    left: 8px; right: 8px; bottom: 124px; transform: none;
     width: auto; max-width: none;
     flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    padding: 5px 10px; border-radius: 12px; font-size: 11px; gap: 6px;
+    -webkit-overflow-scrolling: touch;
+    padding: 5px 10px 8px; border-radius: 12px; font-size: 11px; gap: 6px;
   }
   .orbital-action-toast > * { flex-shrink: 0; white-space: nowrap; }
   .orbital-action-toast button { padding: 4px 9px; font-size: 11px; }
 
   .scan-toast {
-    left: 8px; right: 8px; bottom: 150px; transform: none;
+    left: 8px; right: 8px; bottom: 164px; transform: none;
     width: auto; max-width: none; max-height: 26vh; overflow-y: auto;
     padding: 8px 10px; font-size: 12px;
   }
   .starmap-drawer, .colony-panel, .deep-panel {
-    top: 86px; left: 8px; right: 8px; width: auto;
+    top: 104px; left: 8px; right: 8px; width: auto;
     max-height: 44vh; overflow-y: auto;
   }
   .cinematic-dive-hud {
@@ -596,52 +595,287 @@ body.is-cinematic-dive .overview-mode-chip {
   }
 }
 
-@media (max-height: 480px) and (orientation: landscape) {
+/* ==========================================================================
+   Visible Grabbable Scrollbars, Global HUD Hide & Landscape Ergonomics
+   ========================================================================== */
+.bridge-brand {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.bridge-actions {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  padding-bottom: 6px;
+}
+.bridge-actions > *,
+.bridge-actions button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.bridge-actions > :first-child {
+  margin-left: auto;
+}
+
+.helm-group,
+.ops-group {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  padding: 6px 8px 8px;
+}
+.helm-group > *,
+.ops-group > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.orbital-action-toast {
+  touch-action: pan-x;
+}
+.starmap-drawer,
+.colony-panel,
+.deep-panel,
+.scan-toast,
+.starmap-list {
+  touch-action: pan-y;
+}
+.colony-panel,
+.deep-panel {
+  top: 76px;
+  max-height: calc(100dvh - 160px);
+  overflow-y: auto;
+}
+.starmap-drawer {
+  top: 76px;
+}
+.is-scroll-dragging,
+.is-scroll-dragging * {
+  cursor: grabbing !important;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .bridge-actions,
+  .helm-group,
+  .ops-group,
+  .orbital-action-toast,
+  .starmap-drawer,
+  .colony-panel,
+  .deep-panel,
+  .scan-toast,
+  .starmap-list {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(245, 212, 145, 0.72) rgba(10, 15, 26, 0.65);
+  }
+}
+
+.bridge-actions::-webkit-scrollbar,
+.helm-group::-webkit-scrollbar,
+.ops-group::-webkit-scrollbar,
+.orbital-action-toast::-webkit-scrollbar,
+.starmap-list::-webkit-scrollbar,
+.colony-panel::-webkit-scrollbar,
+.deep-panel::-webkit-scrollbar,
+.scan-toast::-webkit-scrollbar {
+  display: block !important;
+  width: 8px;
+  height: 8px;
+}
+.bridge-actions::-webkit-scrollbar-track,
+.helm-group::-webkit-scrollbar-track,
+.ops-group::-webkit-scrollbar-track,
+.orbital-action-toast::-webkit-scrollbar-track,
+.starmap-list::-webkit-scrollbar-track,
+.colony-panel::-webkit-scrollbar-track,
+.deep-panel::-webkit-scrollbar-track,
+.scan-toast::-webkit-scrollbar-track {
+  background: rgba(10, 15, 26, 0.72);
+  border-radius: 99px;
+}
+.bridge-actions::-webkit-scrollbar-thumb,
+.helm-group::-webkit-scrollbar-thumb,
+.ops-group::-webkit-scrollbar-thumb,
+.orbital-action-toast::-webkit-scrollbar-thumb,
+.starmap-list::-webkit-scrollbar-thumb,
+.colony-panel::-webkit-scrollbar-thumb,
+.deep-panel::-webkit-scrollbar-thumb,
+.scan-toast::-webkit-scrollbar-thumb {
+  background: rgba(245, 212, 145, 0.7);
+  border: 1px solid rgba(10, 15, 26, 0.6);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.bridge-actions::-webkit-scrollbar-thumb:hover,
+.helm-group::-webkit-scrollbar-thumb:hover,
+.ops-group::-webkit-scrollbar-thumb:hover,
+.starmap-list::-webkit-scrollbar-thumb:hover,
+.colony-panel::-webkit-scrollbar-thumb:hover,
+.deep-panel::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 212, 145, 0.96);
+}
+
+.btn-hud-toggle {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 6px 11px;
+  font-size: 12px;
+  color: #fde8b8;
+  border-color: rgba(245, 212, 145, 0.48);
+  background: rgba(18, 24, 38, 0.82);
+}
+.btn-hud-restore {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 30;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  background: rgba(7, 11, 20, 0.74);
+  border: 1px solid rgba(245, 212, 145, 0.62);
+  color: #fde8b8;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-glass);
+  opacity: 0.78;
+  transition: opacity 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.btn-hud-restore:hover {
+  opacity: 1;
+  background: rgba(14, 20, 34, 0.94);
+  border-color: #f5d491;
+}
+
+body.hud-hidden .bridge-topbar,
+body.hud-hidden .bridge-controls,
+body.hud-hidden .starmap-drawer,
+body.hud-hidden .colony-panel,
+body.hud-hidden .deep-panel,
+body.hud-hidden .orbital-hud-panel,
+body.hud-hidden .orbital-action-toast,
+body.hud-hidden .overview-mode-chip,
+body.hud-hidden .scan-toast,
+body.hud-hidden .space-markers,
+body.hud-hidden .bridge-reticle,
+body.hud-hidden .cinematic-dive-hud {
+  display: none !important;
+}
+
+@media (max-width: 1280px) {
+  .bridge-brand small,
+  .bridge-topbar .pill { display: none; }
+}
+
+@media (max-width: 768px) {
   .bridge-topbar {
-    top: 6px; left: 8px; right: 8px;
-    flex-direction: row; align-items: center; gap: 8px;
-    padding: 4px 8px; border-radius: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 5px 8px;
   }
-  .bridge-brand { flex: 0 0 auto; max-width: 170px; flex-wrap: nowrap; gap: 6px; }
-  .badge { white-space: nowrap; flex-shrink: 0; }
-  .bridge-brand strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
-  .bridge-brand small, .pill, #btn-quality { display: none; }
+  .bridge-brand { grid-column: 1; grid-row: 1; }
+  .btn-hud-toggle { grid-column: 2; grid-row: 1; padding: 4px 10px; font-size: 11px; }
   .bridge-actions {
-    flex: 1 1 auto; min-width: 0;
-    overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch; gap: 4px;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-bottom: 6px;
   }
-  .bridge-actions::-webkit-scrollbar,
-  .helm-group::-webkit-scrollbar,
-  .ops-group::-webkit-scrollbar,
-  .orbital-action-toast::-webkit-scrollbar { display: none; }
-  .bridge-actions > *, .bridge-actions button { flex-shrink: 0; white-space: nowrap; }
-  .bridge-actions button { padding: 4px 7px; font-size: 11px; }
+  .bridge-actions > :first-child { margin-left: 0; }
+}
+
+@media (max-height: 520px) {
+  .bridge-topbar {
+    top: max(6px, env(safe-area-inset-top));
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 4px 8px !important;
+    border-radius: 10px;
+  }
+  .bridge-brand {
+    flex: 0 0 auto;
+    max-width: 145px;
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+  .bridge-brand strong {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12px;
+  }
+  .bridge-brand small,
+  .pill,
+  #btn-quality { display: none !important; }
+  .bridge-actions {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    padding-bottom: 6px !important;
+    gap: 4px !important;
+  }
+  .bridge-actions > :first-child { margin-left: 0; }
+  .bridge-actions button { padding: 4px 7px !important; font-size: 11px !important; }
+  .btn-hud-toggle { padding: 4px 9px !important; font-size: 11px !important; }
 
   .bridge-controls {
-    left: 8px; right: 8px; bottom: 6px;
-    flex-direction: row; align-items: center; gap: 6px;
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(5px, env(safe-area-inset-bottom));
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 6px !important;
   }
-  .helm-group, .ops-group {
-    flex: 1 1 0; min-width: 0;
-    overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    padding: 4px 6px; border-radius: 10px;
+  .helm-group,
+  .ops-group {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    padding: 4px 6px 7px !important;
+    border-radius: 10px;
   }
-  .helm-group > *, .ops-group > * { flex-shrink: 0; white-space: nowrap; }
-  .helm-group button, .ops-group button { padding: 4px 8px; font-size: 11px; }
+  .helm-group button,
+  .ops-group button { padding: 4px 7px !important; font-size: 11px !important; }
 
   .orbital-hud-panel {
-    top: 56px; left: 8px; right: auto; bottom: auto;
-    width: 264px; min-width: 0; padding: 5px 8px; gap: 4px;
+    top: 62px !important;
+    left: max(8px, env(safe-area-inset-left)) !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: min(240px, 44vw) !important;
+    padding: 4px 8px !important;
+    gap: 4px !important;
   }
-  .overview-mode-chip { display: none !important; }
+  .starmap-drawer,
+  .colony-panel,
+  .deep-panel {
+    top: 62px !important;
+    max-height: calc(100dvh - 122px) !important;
+    overflow-y: auto !important;
+  }
+  .starmap-list { max-height: calc(100dvh - 174px) !important; }
   .orbital-action-toast {
-    bottom: 50px; left: 50%; right: auto; transform: translateX(-50%);
-    max-width: calc(100vw - 16px); flex-wrap: nowrap; overflow-x: auto;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch;
-    padding: 4px 10px; font-size: 11px; border-radius: 12px;
+    bottom: 60px !important;
+    padding-bottom: 7px !important;
   }
-  .orbital-action-toast > * { flex-shrink: 0; white-space: nowrap; }
-  .scan-toast { bottom: 92px; max-width: min(360px, calc(100vw - 24px)); }
+  .scan-toast {
+    bottom: 96px !important;
+    max-height: 28dvh !important;
+    overflow-y: auto !important;
+  }
 }

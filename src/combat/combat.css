@@ -748,3 +748,165 @@ html, body {
   .combat-touch-controls { display: flex; }
   .help-grid { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   Visible Scrollbars, Global HUD Hide & Landscape Ergonomics
+   ========================================================================== */
+.combat-topbar-scroll {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  padding-bottom: 6px;
+}
+.combat-topbar-scroll > * {
+  flex: 0 0 auto;
+}
+.combat-topbar-scroll > :first-child {
+  margin-left: auto;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .combat-topbar-scroll,
+  .hangar-drawer,
+  .combat-modal,
+  .dock-abilities {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(84, 236, 255, 0.7) rgba(11, 17, 24, 0.65);
+  }
+}
+.combat-topbar-scroll::-webkit-scrollbar,
+.hangar-drawer::-webkit-scrollbar,
+.combat-modal::-webkit-scrollbar,
+.dock-abilities::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.combat-topbar-scroll::-webkit-scrollbar-track,
+.hangar-drawer::-webkit-scrollbar-track,
+.combat-modal::-webkit-scrollbar-track,
+.dock-abilities::-webkit-scrollbar-track {
+  background: rgba(11, 17, 24, 0.72);
+  border-radius: 99px;
+}
+.combat-topbar-scroll::-webkit-scrollbar-thumb,
+.hangar-drawer::-webkit-scrollbar-thumb,
+.combat-modal::-webkit-scrollbar-thumb,
+.dock-abilities::-webkit-scrollbar-thumb {
+  background: rgba(84, 236, 255, 0.68);
+  border: 1px solid rgba(11, 17, 24, 0.6);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.combat-topbar-scroll::-webkit-scrollbar-thumb:hover,
+.hangar-drawer::-webkit-scrollbar-thumb:hover {
+  background: rgba(84, 236, 255, 0.96);
+}
+
+.combat-hud-hide {
+  flex: 0 0 auto;
+  border-color: rgba(84, 236, 255, 0.45);
+  color: var(--cyan);
+}
+.combat-hud-restore {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 25;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid rgba(84, 236, 255, 0.58);
+  border-radius: 9px;
+  background: rgba(11, 17, 24, 0.76);
+  color: var(--cyan);
+  font: 600 12px/1 var(--sans);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  opacity: 0.78;
+  transition: opacity 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+.combat-hud-restore:hover {
+  opacity: 1;
+  border-color: var(--cyan);
+  background: rgba(11, 22, 32, 0.94);
+}
+
+#combat-app.hud-hidden .combat-topbar,
+#combat-app.hud-hidden .combat-dock,
+#combat-app.hud-hidden .combat-touch-controls,
+#combat-app.hud-hidden .combat-status-banner,
+#combat-app.hud-hidden .hangar-drawer,
+#combat-app.hud-hidden .inspector-bar,
+#combat-app.hud-hidden .combat-overlay-layer {
+  display: none !important;
+}
+
+@media (max-width: 720px) and (min-height: 521px) {
+  .combat-topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 5px 8px;
+  }
+  .combat-brand { grid-column: 1; grid-row: 1; }
+  .combat-hud-hide { grid-column: 2; grid-row: 1; justify-self: end; }
+  .combat-topbar-scroll {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+  .combat-topbar-scroll > :first-child { margin-left: 0; }
+}
+
+@media (max-height: 520px) {
+  .combat-topbar {
+    top: max(5px, env(safe-area-inset-top));
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    padding: 4px 8px !important;
+  }
+  .combat-brand small { display: none !important; }
+  .combat-brand span { font-size: 11px; }
+  .combat-topbar-scroll { justify-content: flex-start; gap: 6px; }
+  .theater-switcher button,
+  .tool-btn,
+  .icon-btn,
+  .back-link { padding: 5px 8px; font-size: 11px; }
+  .combat-status-banner { top: 52px; padding: 5px 10px; font-size: 11px; }
+  .hangar-drawer { top: 52px; bottom: 8px; }
+  .combat-dock {
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(5px, env(safe-area-inset-bottom));
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .dock-survival, .dock-weapon { padding: 5px 8px; gap: 4px; }
+  .dock-abilities { display: none !important; }
+  .combat-touch-controls {
+    bottom: max(86px, calc(env(safe-area-inset-bottom) + 82px));
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+  }
+  .touch-dpad {
+    grid-template-columns: repeat(3, 38px);
+    grid-template-rows: repeat(2, 38px);
+    gap: 4px;
+  }
+  .touch-dpad button, .touch-pad-actions button {
+    min-width: 38px;
+    min-height: 36px;
+    font-size: 10px;
+    padding: 4px 6px;
+  }
+}

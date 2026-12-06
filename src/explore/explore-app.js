@@ -35,9 +35,18 @@ const deepSpaceBtn = document.getElementById('btn-deepspace');
 const camBtn = document.getElementById('btn-cam');
 const qualityBtn = document.getElementById('btn-quality');
 const exitScenicBtn = document.getElementById('btn-exit-scenic');
+const toggleHudBtn = document.getElementById('btn-toggle-hud');
+const showHudBtn = document.getElementById('btn-show-hud');
 const topBarEl = document.querySelector('.bridge-topbar');
 const controlsEl = document.querySelector('.bridge-controls');
 const markersEl = document.getElementById('space-markers');
+let hudHidden = false;
+function setHudHidden(next) {
+  hudHidden = Boolean(next);
+  document.body.classList.toggle('hud-hidden', hudHidden);
+  if (toggleHudBtn) toggleHudBtn.setAttribute('aria-pressed', String(hudHidden));
+  if (showHudBtn) showHudBtn.hidden = !hudHidden;
+}
 
 const CAM_LABELS = {
   cruise: '机位·巡航 [C]',
@@ -553,6 +562,65 @@ function warpToNextSystem() {
 document.getElementById('btn-audio')?.addEventListener('click', () => bridgeAudio.toggle());
 document.getElementById('btn-cam')?.addEventListener('click', () => scene.cycleCameraMode());
 exitScenicBtn?.addEventListener('click', () => scene.cycleCameraMode());
+toggleHudBtn?.addEventListener('click', () => setHudHidden(!hudHidden));
+showHudBtn?.addEventListener('click', () => setHudHidden(false));
+
+function enableHorizontalBarScroll(el) {
+  if (!el) return;
+  el.addEventListener('wheel', (e) => {
+    if (el.scrollWidth <= el.clientWidth) return;
+    if (Math.abs(e.deltaY) >= Math.abs(e.deltaX)) {
+      e.preventDefault();
+      el.scrollLeft += e.deltaY;
+    }
+  }, { passive: false });
+
+  let drag = null;
+  let suppressClick = false;
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (el.scrollWidth <= el.clientWidth) return;
+    if (e.target.closest?.('[data-turn]')) return;
+    const rect = el.getBoundingClientRect();
+    // Let native scrollbar clicks at the bottom edge of the container pass through untouched.
+    if (e.clientY >= rect.bottom - 14) return;
+    drag = { id: e.pointerId, startX: e.clientX, startLeft: el.scrollLeft, moved: false };
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.startX;
+    if (!drag.moved && Math.abs(dx) > 6) {
+      drag.moved = true;
+      suppressClick = true;
+      el.classList.add('is-scroll-dragging');
+    }
+    if (drag.moved) {
+      el.scrollLeft = drag.startLeft - dx;
+    }
+  });
+  const endDrag = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const wasMoved = drag.moved;
+    drag = null;
+    el.classList.remove('is-scroll-dragging');
+    if (wasMoved) {
+      setTimeout(() => { suppressClick = false; }, 40);
+    }
+  };
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  el.addEventListener('click', (e) => {
+    if (!suppressClick) return;
+    e.preventDefault();
+    e.stopPropagation();
+    suppressClick = false;
+  }, true);
+}
+
+enableHorizontalBarScroll(document.querySelector('.bridge-actions'));
+enableHorizontalBarScroll(document.querySelector('.helm-group'));
+enableHorizontalBarScroll(document.querySelector('.ops-group'));
+
 document.getElementById('btn-quality')?.addEventListener('click', () => scene.toggleQualityMode());
 document.getElementById('btn-starmap')?.addEventListener('click', () => { drawerEl.hidden = !drawerEl.hidden; });
 document.getElementById('btn-close-map')?.addEventListener('click', () => { drawerEl.hidden = true; });
@@ -732,6 +800,7 @@ window.addEventListener('keydown', (e) => {
   }
   if (e.code === 'KeyB') { scene.setCameraMode(scene.cameraMode === 'bridge' ? 'cruise' : 'bridge'); }
   if (e.code === 'KeyC') scene.cycleCameraMode();
+  if (e.code === 'KeyU') setHudHidden(!hudHidden);
   if (e.code === 'KeyT') scene.cycleTimeScale();
   if (e.code === 'KeyO') {
     if (e.shiftKey) scene.toggleDeepSpace();

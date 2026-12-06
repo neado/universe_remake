@@ -13,6 +13,7 @@
     <canvas id="combat-scene" aria-label="ATLAS DRIFT 战术战斗三维场景"></canvas>
     <div class="combat-overlay-layer" id="combat-overlay-layer" aria-hidden="true"></div>
 
+    <button class="combat-hud-restore" id="combat-hud-restore" type="button" data-combat-action="toggle-hud" hidden aria-label="显示界面 (U)" title="显示界面 (U)">显示界面</button>
     <header class="combat-topbar">
       <div class="combat-brand">
         <i></i>
@@ -20,29 +21,33 @@
         <small>COMBAT MODULE // EX-27 &amp; EVA</small>
       </div>
 
-      <div class="theater-switcher" role="group" aria-label="战场切换">
-        <button type="button" data-theater="surface" aria-pressed="true">地表 · EVA 陆战</button>
-        <button type="button" data-theater="orbit" aria-pressed="false">轨道 · EX-27 空战</button>
+      <div class="combat-topbar-scroll" aria-label="战斗导航与工具栏">
+        <div class="theater-switcher" role="group" aria-label="战场切换">
+          <button type="button" data-theater="surface" aria-pressed="true">地表 · EVA 陆战</button>
+          <button type="button" data-theater="orbit" aria-pressed="false">轨道 · EX-27 空战</button>
+        </div>
+
+        <div class="combat-telemetry" aria-live="polite">
+          <span id="combat-wave">第 1 波</span>
+          <span class="sep">·</span>
+          <span id="combat-kills">击破 0</span>
+          <span class="sep">·</span>
+          <span id="combat-dodges">闪避 0</span>
+          <span class="sep">·</span>
+          <span id="combat-score">0 PTS</span>
+        </div>
+
+        <div class="combat-tools">
+          <button type="button" class="tool-btn accent-outline" data-combat-action="hangar" title="GLB 模型资产与三视图检视台 (M)">模型资产 [M]</button>
+          <button type="button" class="tool-btn" data-combat-action="camera" title="切换视角 (V)">视角 · 三人称</button>
+          <button type="button" class="tool-btn" data-combat-action="sound" aria-pressed="false">声音 · 关</button>
+          <button type="button" class="icon-btn" data-combat-action="help" title="战术说明 (H)" aria-label="战术说明">?</button>
+          <button type="button" class="icon-btn" data-combat-action="settings" title="暂停设置 (Esc)" aria-label="暂停设置">⚙</button>
+          <a class="back-link" href="../index.html">主星图</a>
+        </div>
       </div>
 
-      <div class="combat-telemetry" aria-live="polite">
-        <span id="combat-wave">第 1 波</span>
-        <span class="sep">·</span>
-        <span id="combat-kills">击破 0</span>
-        <span class="sep">·</span>
-        <span id="combat-dodges">闪避 0</span>
-        <span class="sep">·</span>
-        <span id="combat-score">0 PTS</span>
-      </div>
-
-      <div class="combat-tools">
-        <button type="button" class="tool-btn accent-outline" data-combat-action="hangar" title="GLB 模型资产与三视图检视台 (M)">模型资产 [M]</button>
-        <button type="button" class="tool-btn" data-combat-action="camera" title="切换视角 (V)">视角 · 三人称</button>
-        <button type="button" class="tool-btn" data-combat-action="sound" aria-pressed="false">声音 · 关</button>
-        <button type="button" class="icon-btn" data-combat-action="help" title="战术说明 (H)" aria-label="战术说明">?</button>
-        <button type="button" class="icon-btn" data-combat-action="settings" title="暂停设置 (Esc)" aria-label="暂停设置">⚙</button>
-        <a class="back-link" href="../index.html">主星图</a>
-      </div>
+      <button type="button" class="tool-btn combat-hud-hide" id="combat-hud-hide" data-combat-action="toggle-hud" aria-pressed="false" title="隐藏全部界面 (U)">隐藏</button>
     </header>
 
     <aside class="hangar-drawer" id="hangar-drawer" hidden aria-label="GLB 模型资产与三视图检视台">

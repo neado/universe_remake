@@ -18,23 +18,27 @@
     <canvas id="scene" aria-label="可交互的三维宇宙场景"></canvas>
     <canvas id="gravity-scene" class="wave-scene" aria-hidden="true"></canvas>
     <div class="hud-overlay-layer" id="hud-overlay-layer" aria-hidden="true"></div>
+    <button class="hud-restore-btn" id="hud-restore-btn" type="button" data-action="toggle-hud" hidden aria-label="显示界面 (U)" title="显示界面 (U)">显示界面</button>
     <header class="topbar">
       <a class="brand" href="#galaxy" aria-label="回到银河总览"><i></i><span>ATLAS DRIFT</span><small>深空远征</small></a>
       <div class="readout"><span id="location">银河总览</span><span class="separator">·</span><span id="seed-label">ATLAS-7</span></div>
-      <div class="view-switcher" role="group" aria-label="场景导航">
-        <button type="button" data-view="galaxy" aria-pressed="true">银河</button>
-        <button type="button" data-view="solar" aria-pressed="false">太阳系</button>
-        <button type="button" data-view="surface" aria-pressed="false">火星地表</button>
-        <button type="button" data-view="orbit" aria-pressed="false">轨道</button>
+      <div class="topbar-scroll" aria-label="导航与功能栏">
+        <div class="view-switcher" role="group" aria-label="场景导航">
+          <button type="button" data-view="galaxy" aria-pressed="true">银河</button>
+          <button type="button" data-view="solar" aria-pressed="false">太阳系</button>
+          <button type="button" data-view="surface" aria-pressed="false">火星地表</button>
+          <button type="button" data-view="orbit" aria-pressed="false">轨道</button>
+        </div>
+        <div class="topbar-tools">
+          <a class="entry-link" href="./explore/atlas-explore.html" title="打开深空探索独立模块">深空探索</a>
+          <a class="entry-link entry-link--combat" href="./combat/atlas-combat.html" title="打开星际战斗独立模块">星际战斗</a>
+          <button class="icon-btn scale-drawer-btn" id="scale-drawer-btn" type="button" data-action="toggle-scales" aria-expanded="false" aria-label="展开宇宙尺度栏">尺度</button>
+          <button class="sound-toggle" type="button" data-action="sound" aria-pressed="false">声音 · 关</button>
+          <button class="icon-btn" type="button" data-action="help" aria-label="快捷键说明 (H)" title="快捷键 (H)">?</button>
+          <button class="icon-btn" type="button" data-action="settings" aria-label="系统设置与暂停 (Esc)" title="设置 / 暂停 (Esc)">⚙</button>
+        </div>
       </div>
-      <div class="topbar-tools">
-        <a class="entry-link" href="./explore/atlas-explore.html" title="打开深空探索独立模块">深空探索</a>
-        <a class="entry-link entry-link--combat" href="./combat/atlas-combat.html" title="打开星际战斗独立模块">星际战斗</a>
-        <button class="icon-btn scale-drawer-btn" id="scale-drawer-btn" type="button" data-action="toggle-scales" aria-expanded="false" aria-label="展开宇宙尺度栏">尺度</button>
-        <button class="sound-toggle" type="button" data-action="sound" aria-pressed="false">声音 · 关</button>
-        <button class="icon-btn" type="button" data-action="help" aria-label="快捷键说明 (H)" title="快捷键 (H)">?</button>
-        <button class="icon-btn" type="button" data-action="settings" aria-label="系统设置与暂停 (Esc)" title="设置 / 暂停 (Esc)">⚙</button>
-      </div>
+      <button class="icon-btn hud-hide-btn" id="hud-hide-btn" type="button" data-action="toggle-hud" aria-pressed="false" aria-label="隐藏界面 (U)" title="隐藏界面 (U)">隐藏</button>
     </header>
 
     <nav class="scale-ladder" aria-label="宇宙尺度导航">
@@ -204,6 +208,7 @@
             <ul>
               <li><kbd>1–4</kbd> 切换银河 / 太阳系 / 地表 / 轨道</li>
               <li><kbd>拖动 / 滚轮</kbd> 旋转视角与无级缩放</li>
+              <li><kbd>U</kbd> 一键隐藏/显示全部界面</li>
               <li><kbd>H</kbd> 打开/关闭本快捷键面板</li>
               <li><kbd>Esc</kbd> 暂停与系统设置</li>
             </ul>

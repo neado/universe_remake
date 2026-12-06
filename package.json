@@ -4,7 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
+    "dev": "npm run build && node preview-server.mjs",
+    "start": "node preview-server.mjs",
+    "build": "node build.mjs && node build-combat.mjs && node tools/build-explore.mjs",
+    "build:main": "node build.mjs",
     "build:html": "node build-html.mjs",
     "build:combat": "node build-combat.mjs",
     "build:explore": "node tools/build-explore.mjs",
