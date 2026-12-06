@@ -179,15 +179,6 @@ button:hover {
   box-shadow: 0 0 18px rgba(245, 212, 145, 0.32);
 }
 
-@media (max-width: 720px) {
-  .bridge-brand small, .pill, #btn-quality { display: none; }
-  .bridge-actions button { padding: 6px 8px; font-size: 12px; }
-  .bridge-controls { flex-direction: column; align-items: stretch; gap: 6px; bottom: 8px; }
-  .helm-group { justify-content: space-between; }
-  .ops-group { justify-content: stretch; }
-  .ops-group button { flex: 1; padding: 10px; }
-  .scan-toast { bottom: 130px; }
-}
 .bridge-topbar, .bridge-controls {
   transition: opacity 0.28s ease, transform 0.28s ease;
 }
@@ -522,4 +513,135 @@ body.is-cinematic-dive .overview-mode-chip {
   opacity: 0 !important;
   pointer-events: none !important;
   visibility: hidden !important;
+}
+
+@media (max-width: 768px) {
+  .bridge-topbar {
+    top: 8px; left: 8px; right: 8px;
+    flex-direction: column; align-items: stretch; gap: 5px;
+    padding: 6px 8px; border-radius: 12px;
+  }
+  .bridge-brand {
+    flex-wrap: nowrap; gap: 6px; font-size: 13px;
+  }
+  .badge { white-space: nowrap; flex-shrink: 0; }
+  .bridge-brand strong {
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .bridge-brand small, .pill, #btn-quality { display: none; }
+  .bridge-actions {
+    width: 100%; min-width: 0;
+    overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    gap: 5px; padding-bottom: 1px;
+  }
+  .bridge-actions::-webkit-scrollbar,
+  .helm-group::-webkit-scrollbar,
+  .ops-group::-webkit-scrollbar,
+  .orbital-action-toast::-webkit-scrollbar { display: none; }
+  .bridge-actions > *,
+  .bridge-actions button { flex-shrink: 0; white-space: nowrap; }
+  .bridge-actions button { padding: 5px 8px; font-size: 11px; }
+  .scale-switch button { padding: 4px 8px; font-size: 11px; }
+
+  .bridge-controls {
+    left: 8px; right: 8px; bottom: 8px;
+    flex-direction: column; align-items: stretch; gap: 5px;
+  }
+  .helm-group, .ops-group {
+    width: 100%; min-width: 0;
+    overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    justify-content: flex-start; gap: 5px;
+    padding: 5px 6px; border-radius: 12px;
+  }
+  .helm-group > *, .ops-group > * { flex-shrink: 0; }
+  .helm-group button, .ops-group button,
+  .impulse-bar button, .time-bar button {
+    flex: 0 0 auto; white-space: nowrap;
+    padding: 5px 9px; font-size: 11px;
+  }
+
+  .orbital-hud-panel {
+    top: 86px; left: 8px; right: 8px; bottom: auto;
+    min-width: 0; max-width: none;
+    padding: 6px 9px; gap: 5px; border-radius: 12px;
+  }
+  .orbital-telemetry-row { gap: 4px; font-size: 10px; }
+  .orbital-telemetry-row > span { padding: 3px 5px; }
+  .overview-mode-chip { display: none !important; }
+
+  .orbital-action-toast {
+    left: 8px; right: 8px; bottom: 108px; transform: none;
+    width: auto; max-width: none;
+    flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    padding: 5px 10px; border-radius: 12px; font-size: 11px; gap: 6px;
+  }
+  .orbital-action-toast > * { flex-shrink: 0; white-space: nowrap; }
+  .orbital-action-toast button { padding: 4px 9px; font-size: 11px; }
+
+  .scan-toast {
+    left: 8px; right: 8px; bottom: 150px; transform: none;
+    width: auto; max-width: none; max-height: 26vh; overflow-y: auto;
+    padding: 8px 10px; font-size: 12px;
+  }
+  .starmap-drawer, .colony-panel, .deep-panel {
+    top: 86px; left: 8px; right: 8px; width: auto;
+    max-height: 44vh; overflow-y: auto;
+  }
+  .cinematic-dive-hud {
+    bottom: 16px; max-width: calc(100vw - 16px);
+    font-size: 11px; padding: 6px 12px; text-align: center;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .bridge-topbar {
+    top: 6px; left: 8px; right: 8px;
+    flex-direction: row; align-items: center; gap: 8px;
+    padding: 4px 8px; border-radius: 12px;
+  }
+  .bridge-brand { flex: 0 0 auto; max-width: 170px; flex-wrap: nowrap; gap: 6px; }
+  .badge { white-space: nowrap; flex-shrink: 0; }
+  .bridge-brand strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+  .bridge-brand small, .pill, #btn-quality { display: none; }
+  .bridge-actions {
+    flex: 1 1 auto; min-width: 0;
+    overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; gap: 4px;
+  }
+  .bridge-actions::-webkit-scrollbar,
+  .helm-group::-webkit-scrollbar,
+  .ops-group::-webkit-scrollbar,
+  .orbital-action-toast::-webkit-scrollbar { display: none; }
+  .bridge-actions > *, .bridge-actions button { flex-shrink: 0; white-space: nowrap; }
+  .bridge-actions button { padding: 4px 7px; font-size: 11px; }
+
+  .bridge-controls {
+    left: 8px; right: 8px; bottom: 6px;
+    flex-direction: row; align-items: center; gap: 6px;
+  }
+  .helm-group, .ops-group {
+    flex: 1 1 0; min-width: 0;
+    overflow-x: auto; overflow-y: hidden; flex-wrap: nowrap;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    padding: 4px 6px; border-radius: 10px;
+  }
+  .helm-group > *, .ops-group > * { flex-shrink: 0; white-space: nowrap; }
+  .helm-group button, .ops-group button { padding: 4px 8px; font-size: 11px; }
+
+  .orbital-hud-panel {
+    top: 56px; left: 8px; right: auto; bottom: auto;
+    width: 264px; min-width: 0; padding: 5px 8px; gap: 4px;
+  }
+  .overview-mode-chip { display: none !important; }
+  .orbital-action-toast {
+    bottom: 50px; left: 50%; right: auto; transform: translateX(-50%);
+    max-width: calc(100vw - 16px); flex-wrap: nowrap; overflow-x: auto;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    padding: 4px 10px; font-size: 11px; border-radius: 12px;
+  }
+  .orbital-action-toast > * { flex-shrink: 0; white-space: nowrap; }
+  .scan-toast { bottom: 92px; max-width: min(360px, calc(100vw - 24px)); }
 }
