@@ -11,6 +11,19 @@ import {
   createFresnelGlazingMaterial,
   populateOrbitalPortCity,
 } from './orbital-port-city.js';
+import { StarshipInteriorBridge } from './starship-interior-bridge.js';
+import { FlightController } from './flight-controller.js';
+import { DIVE_MODES, getSystemDefaultDive, listSystemDiveModes, sampleWonderDive } from './cinematic-dives.js';
+import { RESONANCE_BEACON_SPECS, buildHomeportResonanceBeacons, ExploreArchiveStore } from './resonance-beacons.js';
+import { ORBITAL_STATES, STATE_LABELS, OrbitalMechanicsController } from './orbital-mechanics.js';
+import { SpacetimeGridVisual } from './spacetime-grid.js';
+import {
+  createDynamicCloudShell,
+  createAtmosphereLimbShell,
+  createPolarAuroraShell,
+  PLANET_DYNAMIC_CLOUD_SHADOW_GLSL,
+  getAnimatedPlanetUniformsPatch,
+} from './planetary-atmosphere.js';
 
 let _sharedGltfLoader = null;
 function getSharedGLTFLoader() {
@@ -258,6 +271,10 @@ export class ExploreScene {
 
     // Camera modes: 'cruise' (40 deg telephoto), 'flyby' (low lateral close-up), 'scenic' (hide fleet)
     this.cameraMode = 'cruise';
+    this.scenicDist = 4.6;
+    this.scenicYaw = 0.52;
+    this.scenicPitch = 0.22;
+    this.scenicAutoPhase = 0;
     this.qualityMode = (window.innerWidth <= 720) ? 'perf' : 'high';
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.qualityMode === 'perf' ? 1.35 : 2));
 
@@ -326,8 +343,28 @@ export class ExploreScene {
     this.flightSpeed = 0;
     this.dockedAtPort = false;
     this.shipRoll = 0;
+    this.shipManualRoll = 0;
     this.impulseLevel = 0;
     this.impulseSpeeds = [0, 8, 18, 34];
+    this.flightController = new FlightController({ baseImpulseSpeeds: this.impulseSpeeds });
+    this.lastFlightResult = null;
+    this.interiorBridge = null;
+    this.orbitalController = new OrbitalMechanicsController();
+    this.spacetimeGrid = new SpacetimeGridVisual(THREE);
+    this.scene.add(this.spacetimeGrid.group);
+    this.lastOrbitalTelemetry = null;
+    this.onOrbitalEvent = null;
+    this._orbitalThrustBoost = 0;
+    this.planetAtmoUpdaters = [];
+    this.planetAtmoDisposables = [];
+    this.celestialAssetReport = {
+      atlasStation: { loaded: false, meshes: 0, hasCentrifugeRing: false },
+      ancientStargate: { loaded: false, meshes: 0, hasInnerGoldRing: false, hasOuterGoldRing: false },
+      researchOutpost: { loaded: false, meshes: 0 },
+      colonyFleet: { loaded: false, meshes: 0, parts: [] },
+      escortFrigate: { loaded: false, meshes: 0 },
+      elysanthemShuttle: { loaded: false, meshes: 0, hasOuterRing: false },
+    };
 
     this.camYawOffset = 0;
     this.camPitch = 0.16;
@@ -349,13 +386,19 @@ export class ExploreScene {
     this.starshipRingPivot = null;
     this.starshipRibbons = [];
     this.ringDive = { active: false, u: 0, dur: 28.0, paused: false };
+    this.wonderDive = { active: false, systemId: null, mode: null, name: '', u: 0, dur: 17.0, paused: false, fov: 56 };
 
     this.warpState = 'idle';
     this.warpTimer = 0;
     this.warpTargetId = null;
 
     this.scanTimer = 0;
-    this.discoveredIds = new Set();
+    this.archiveStore = new ExploreArchiveStore();
+    this.discoveredIds = new Set(this.archiveStore.getDiscoveredWonders());
+    this.resonanceController = null;
+    this.onResonanceTrigger = null;
+    this.lastResonanceEvent = null;
+    this.stargateAlignment = { gateRotXDeg: 90, portalRotXDeg: 0, ringSpinAxis: 'Y', portalRadius: 35.4, alignedCoplanar: true };
     this.shieldActive = false;
     this.shieldPulseTimer = 0;
     this.shieldMesh = null;
@@ -665,6 +708,94 @@ export class ExploreScene {
       bioMap: makeTex(cBio, true, 3.0),
       bioBump: makeTex(cBioB, false, 3.0),
     };
+  }
+
+  /**
+   * 统一为 ELYSANTHEM 体系的新人造天体/舰队 GLB 注入白玉金丝运行时 Shader 与 PBR 材质方言。
+   * 不再覆盖旧暗灰铁壳图集，严格按 PearlSilk / GoldFrame / CoreGlow / AzureGlass / EcoWater / EcoFoliage 增强。
+   * @param {THREE.Object3D} root
+   * @param {object} [opts]
+   */
+  #applyElysanthemDialect(root, { pearlEmissive = 1.15, pearlEnv = 1.50 } = {}) {
+    let meshCount = 0;
+    const matchedMaterials = new Set();
+    root.traverse((o) => {
+      if (!o.isMesh || !o.material) return;
+      meshCount += 1;
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of mats) {
+        const mName = m.name || '';
+        if (mName.includes('PearlSilk')) {
+          matchedMaterials.add('PearlSilk');
+          if (m.color) m.color.lerp(new THREE.Color(0xfcf7eb), 0.25);
+          if ('roughness' in m) m.roughness = 0.22;
+          if ('metalness' in m) m.metalness = 0.14;
+          if ('envMapIntensity' in m) m.envMapIntensity = pearlEnv;
+          if (m.emissive) {
+            if (m.emissive.getHex() === 0x000000) m.emissive.setHex(0xffe1a8);
+            m.emissiveIntensity = pearlEmissive;
+          }
+          if (!m.userData?._elysanthemPearlInjected) {
+            m.userData = { ...(m.userData || {}), _elysanthemPearlInjected: true };
+            m.onBeforeCompile = (shader) => {
+              shader.fragmentShader = shader.fragmentShader.replace(
+                '#include <dithering_fragment>',
+                `
+                  vec3 elN = normalize(vNormal);
+                  vec3 elV = normalize(vViewPosition);
+                  float elRim = pow(1.0 - clamp(abs(dot(elN, elV)), 0.0, 1.0), 2.1);
+                  float elTri = 0.5 + 0.5 * (abs(elN.x) * 0.34 + abs(elN.y) * 0.42 + abs(elN.z) * 0.24);
+                  gl_FragColor.rgb += vec3(1.0, 0.91, 0.70) * elRim * elTri * 0.44;
+                  #include <dithering_fragment>
+                `,
+              );
+            };
+            m.customProgramCacheKey = () => 'Elysanthem_PearlSilk_Rim_v1';
+            m.needsUpdate = true;
+          }
+        } else if (mName.includes('GoldFrame')) {
+          matchedMaterials.add('GoldFrame');
+          if (m.color) m.color.lerp(new THREE.Color(0xf5cf7a), 0.35);
+          if ('metalness' in m) m.metalness = 0.88;
+          if ('roughness' in m) m.roughness = 0.18;
+          if ('envMapIntensity' in m) m.envMapIntensity = 1.38;
+          if (m.emissive) {
+            if (m.emissive.getHex() === 0x000000) m.emissive.setHex(0xf5c869);
+            m.emissiveIntensity = 0.92;
+          }
+        } else if (mName.includes('CoreGlow')) {
+          matchedMaterials.add('CoreGlow');
+          if (m.emissive) {
+            if (m.emissive.getHex() === 0x000000) m.emissive.setHex(0xffe29a);
+            m.emissiveIntensity = 2.18;
+          }
+        } else if (mName.includes('AzureGlass')) {
+          matchedMaterials.add('AzureGlass');
+          if ('metalness' in m) m.metalness = 0.24;
+          if ('roughness' in m) m.roughness = 0.08;
+          if ('envMapIntensity' in m) m.envMapIntensity = 1.65;
+          if (m.emissive) {
+            if (m.emissive.getHex() === 0x000000) m.emissive.setHex(0x0ea5e9);
+            m.emissiveIntensity = 0.24;
+          }
+        } else if (mName.includes('EcoWater')) {
+          matchedMaterials.add('EcoWater');
+          if ('metalness' in m) m.metalness = 0.18;
+          if ('roughness' in m) m.roughness = 0.06;
+          if ('envMapIntensity' in m) m.envMapIntensity = 1.75;
+          if (m.emissive) {
+            if (m.emissive.getHex() === 0x000000) m.emissive.setHex(0x0284c7);
+            m.emissiveIntensity = 0.28;
+          }
+        } else if (mName.includes('EcoFoliage')) {
+          matchedMaterials.add('EcoFoliage');
+          if ('metalness' in m) m.metalness = 0.0;
+          if ('roughness' in m) m.roughness = 0.82;
+          if ('envMapIntensity' in m) m.envMapIntensity = 0.22;
+        }
+      }
+    });
+    return { meshCount, materials: [...matchedMaterials] };
   }
 
   #applyHullAtlas(root, { envIntensity = 0.54, bumpScale = 0.022, ceramicFleet = false, largeStation = false } = {}) {
@@ -1305,12 +1436,26 @@ export class ExploreScene {
           if (o.isMesh && o.material) {
             const mName = o.material.name || '';
             if (mName.includes('Starship_PearlSilk')) {
-              o.material.emissiveIntensity = 1.25;
+              o.material.emissiveIntensity = 1.24;
               o.material.envMapIntensity = 1.55;
+              o.material.roughness = 0.22;
+              o.material.onBeforeCompile = (shader) => {
+                shader.fragmentShader = shader.fragmentShader.replace(
+                  '#include <dithering_fragment>',
+                  `
+                    vec3 jadeN = normalize(vNormal);
+                    vec3 jadeV = normalize(vViewPosition);
+                    float jadeRim = pow(1.0 - clamp(abs(dot(jadeN, jadeV)), 0.0, 1.0), 2.1);
+                    gl_FragColor.rgb += vec3(1.0, 0.92, 0.72) * jadeRim * 0.42;
+                    #include <dithering_fragment>
+                  `,
+                );
+              };
+              o.material.customProgramCacheKey = () => 'Starship_PearlJade_Rim_v1';
               this.starshipRibbonMats.push(o.material);
               this.warpGlowMats.push(o.material);
             } else if (mName.includes('CoreGlow') || mName.includes('RayGlow') || mName.includes('IonGlow')) {
-              o.material.emissiveIntensity = 3.1;
+              o.material.emissiveIntensity = 2.35;
               this.starshipCoreGlowMats.push(o.material);
               this.warpGlowMats.push(o.material);
             } else if (mName.includes('GoldFrame')) {
@@ -1360,24 +1505,61 @@ export class ExploreScene {
           blending: THREE.AdditiveBlending,
           depthWrite: false,
         }));
-        coreFlare.scale.set(1.9, 1.9, 1);
+        coreFlare.scale.set(1.75, 1.75, 1);
         model.add(coreFlare);
         this.starshipCoreFlare = coreFlare;
 
-        // Subtle golden-white wake cone tapering toward stern (+Z) for clear heading readability
-        const wakeGeo = new THREE.ConeGeometry(0.14, 2.8, 16, 1, true);
-        wakeGeo.rotateX(Math.PI / 2);
-        wakeGeo.translate(0, 0, 2.1);
-        const wakeMat = new THREE.MeshBasicMaterial({
-          color: 0xffdf9a,
+        // 12颗极细准晶星核尖角顶点璀璨微星芒（静止核心上做柔和星辰微闪呼吸）
+        this.starshipVertexFlares = [];
+        const phiG = (1 + Math.sqrt(5)) / 2;
+        const rawIcoVerts = [
+          [-1, phiG, 0], [1, phiG, 0], [-1, -phiG, 0], [1, -phiG, 0],
+          [0, -1, phiG], [0, 1, phiG], [0, -1, -phiG], [0, 1, -phiG],
+          [phiG, 0, -1], [phiG, 0, 1], [-phiG, 0, -1], [-phiG, 0, 1],
+        ];
+        const normFactor = Math.hypot(1, phiG);
+        for (let vi = 0; vi < rawIcoVerts.length; vi += 1) {
+          const [vx, vy, vz] = rawIcoVerts[vi];
+          const vFlare = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: sfTex,
+            color: 0xffe9b5,
+            transparent: true,
+            opacity: 0.72,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          }));
+          vFlare.position.set((vx / normFactor) * 0.68, (vy / normFactor) * 0.68, (vz / normFactor) * 0.68);
+          vFlare.scale.set(0.28, 0.28, 1);
+          model.add(vFlare);
+          this.starshipVertexFlares.push({ sprite: vFlare, phase: vi * 0.55 });
+        }
+
+        // 细腻金色星尘流光尾迹（替代生硬锥刺，静止/低速自动隐去，保持三叶对称完美轮廓）
+        const wakeCount = 36;
+        const wakePos = new Float32Array(wakeCount * 3);
+        const wakeData = [];
+        for (let wi = 0; wi < wakeCount; wi += 1) {
+          const ph = wi / wakeCount;
+          wakeData.push({ phase: ph, rad: 0.25 + (wi % 3) * 0.35, ang: (wi * 2.39996) });
+          wakePos[wi * 3] = Math.cos(wi * 2.4) * 0.25;
+          wakePos[wi * 3 + 1] = Math.sin(wi * 2.4) * 0.25;
+          wakePos[wi * 3 + 2] = 1.0 + ph * 3.4;
+        }
+        const wakeGeo = new THREE.BufferGeometry();
+        wakeGeo.setAttribute('position', new THREE.BufferAttribute(wakePos, 3));
+        const wakeMat = new THREE.PointsMaterial({
+          size: 0.16,
+          map: sfTex,
+          color: 0xffe09a,
           transparent: true,
-          opacity: 0.16,
+          opacity: 0.0,
           blending: THREE.AdditiveBlending,
           depthWrite: false,
-          side: THREE.DoubleSide,
         });
-        this.starshipWakeCone = new THREE.Mesh(wakeGeo, wakeMat);
-        model.add(this.starshipWakeCone);
+        this.starshipDustWake = new THREE.Points(wakeGeo, wakeMat);
+        this.starshipDustWakeData = wakeData;
+        model.add(this.starshipDustWake);
+        this.starshipWakeCone = null;
 
         this.carrierModel = model;
         this.shipGroup.add(model);
@@ -1386,18 +1568,17 @@ export class ExploreScene {
     if (this.colonyFleetUrl) {
       loader.load(this.colonyFleetUrl, (gltf) => {
         const sceneRoot = gltf.scene;
-        this.#applyHullAtlas(sceneRoot, { envIntensity: 0.56, bumpScale: 0.018, ceramicFleet: true });
-        sceneRoot.traverse((o) => {
-          if (o.isMesh && o.material?.emissive) {
-            if (o.material.name?.includes('WindowGlow')) o.material.emissiveIntensity = 1.45;
-            else if (o.material.name?.includes('WorkLight')) o.material.emissiveIntensity = 0.62;
-            else if (o.material.name?.includes('ThrusterGlow')) o.material.emissiveIntensity = 0.95;
-          }
-        });
+        const info = this.#applyElysanthemDialect(sceneRoot, { pearlEmissive: 1.12, pearlEnv: 1.48 });
         this.colonyFleetTemplates = {
           shuttle: sceneRoot.getObjectByName('Fleet_Shuttle'),
           cargo: sceneRoot.getObjectByName('Fleet_Cargo'),
           tug: sceneRoot.getObjectByName('Fleet_Tug'),
+        };
+        this.celestialAssetReport.colonyFleet = {
+          loaded: true,
+          meshes: info.meshCount,
+          materials: info.materials,
+          parts: Object.entries(this.colonyFleetTemplates).filter(([, v]) => Boolean(v)).map(([k]) => k),
         };
         this.#populateColonyTraffic();
       });
@@ -1405,12 +1586,12 @@ export class ExploreScene {
     if (this.frigateUrl) {
       loader.load(this.frigateUrl, (gltf) => {
         const patrol = gltf.scene;
-        this.#applyHullAtlas(patrol, { envIntensity: 0.54, bumpScale: 0.016, ceramicFleet: true });
-        patrol.traverse((o) => {
-          if (o.isMesh && o.material?.emissive) {
-            o.material.emissiveIntensity = o.material.name?.includes('Nav') ? 1.35 : 0.90;
-          }
-        });
+        const info = this.#applyElysanthemDialect(patrol, { pearlEmissive: 1.14, pearlEnv: 1.50 });
+        this.celestialAssetReport.escortFrigate = {
+          loaded: true,
+          meshes: info.meshCount,
+          materials: info.materials,
+        };
         this.patrolTemplate = patrol;
         this.#populateColonyTraffic();
       });
@@ -1649,37 +1830,29 @@ export class ExploreScene {
     if (assetUrl) {
       getSharedGLTFLoader().load(assetUrl, (gltf) => {
         gltf.scene.scale.setScalar(cityScale);
-        this.#applyHullAtlas(gltf.scene, {
-          envIntensity: isColonyCity ? 0.62 : 0.65,
-          bumpScale: 0.022,
-          ceramicFleet: !isColonyCity,
-          largeStation: true,
-        });
-        gltf.scene.traverse((o) => {
-          if (o.isMesh && o.material?.emissive) {
-            const mName = o.material.name || '';
-            if (isColonyCity && /Hull|Armor|Titanium|Truss/i.test(mName)) {
-              o.material.color.lerp(new THREE.Color(0x62636a), 0.54);
-              o.material.roughness = Math.max(0.46, o.material.roughness);
-            }
-            if (mName.includes('BioPark') || mName.includes('BioDome')) {
-              o.material.emissiveIntensity = 0.14;
-            } else if (mName.includes('Warm') || mName.includes('Window')) {
-              o.material.emissive.setHex(0xffd278);
-              o.material.emissiveIntensity = isColonyCity ? 0.80 : 1.55;
-            } else if (mName.includes('Cyan')) {
-              o.material.emissive.setHex(0x38bdf8);
-              o.material.emissiveIntensity = isColonyCity ? 0.36 : 1.35;
-            } else if (mName.includes('Red')) {
-              o.material.emissiveIntensity = 1.55;
-            }
-          }
+        const info = this.#applyElysanthemDialect(gltf.scene, {
+          pearlEmissive: isColonyCity ? 1.08 : 1.16,
+          pearlEnv: 1.52,
         });
         spinGroup.add(gltf.scene);
         // 若存在封闭式离心重力居住外环，接入缓慢稳定自转动画（中心五悬臂与船坞泊位保持静止不动）
         const centrifugeRing = gltf.scene.getObjectByName('Centrifuge_Habitat_Ring');
         if (centrifugeRing) {
           this.animatedObjects.push({ obj: centrifugeRing, rotY: 0.045 });
+        }
+        if (isOutpost) {
+          this.celestialAssetReport.researchOutpost = {
+            loaded: true,
+            meshes: info.meshCount,
+            materials: info.materials,
+          };
+        } else {
+          this.celestialAssetReport.atlasStation = {
+            loaded: true,
+            meshes: info.meshCount,
+            materials: info.materials,
+            hasCentrifugeRing: Boolean(centrifugeRing),
+          };
         }
       });
     }
@@ -1951,6 +2124,14 @@ export class ExploreScene {
     this.homeportRingRoot = ringRoot;
     this.homeportCenterLocal = oc.clone();
     this.homeportAxisLocal = axThree.clone();
+    this.resonanceController = buildHomeportResonanceBeacons(THREE, ringRoot, {
+      archive: this.archiveStore,
+      onResonate: (beacon, newlyDiscovered) => {
+        this.lastResonanceEvent = { id: beacon.id, name: beacon.name, desc: beacon.desc, newlyDiscovered, ts: Date.now() };
+        this.onResonanceTrigger?.(beacon, newlyDiscovered);
+        this.onStateChange?.(this.getStatus());
+      },
+    });
 
     const planetLocalC = new THREE.Vector3(260, -23, -163);
     const megaKeyLight = new THREE.DirectionalLight(0xfff1d6, 1.55);
@@ -2240,11 +2421,35 @@ export class ExploreScene {
     this.colonyDistricts = [
       {
         id: 'col-high-to-low-dive',
-        name: '✦ 天穹俯冲 · 环内从高到低震撼航线',
-        kind: '4 阶段黄金螺线俯冲（环心俯瞰 → 加速扑向 700 km 大地 → 低空拉平掠过主地标）',
+        name: '✦ 天穹俯冲 2.0 · 环内黄金螺线航线',
+        kind: '导演航线 [1/4]（环心俯瞰 → 黄金螺线俯冲 → 掠过主地标与碧蓝生态环）',
         localPos: toLocalWorld(new THREE.Vector3(240.0, -4.0, -100.0)),
-        isHighToLowDive: true,
-        desc: '19 秒电影级环内天穹俯冲：从 28,000 km 环心高空启幕，沿黄金螺线加速俯冲扑向 700 km 阔幅都市大地，低空压坡拉平后贴塔掠过 225.9 km 中央准晶主地标与碧蓝生态湖泊圆环（按任意键或拖拽可随时接管）。',
+        diveMode: 'high-to-low',
+        desc: '19 秒电影级环内天穹俯冲：从 28,000 km 环心高空启幕，沿黄金螺线加速俯冲扑向 700 km 阔幅都市大地，低空压坡拉平后掠过 225.9 km 中央准晶主地标与 6 座碧蓝生态湖泊圆环。',
+      },
+      {
+        id: 'col-portal-entry-dive',
+        name: '✦ 穿盾破界 · 外空滑行穿越端面护盾',
+        kind: '导演航线 [2/4]（珍珠外壁 → 穿盾实时涟漪 → 700 km 倒悬天桥）',
+        localPos: entryStartWorld.clone(),
+        diveMode: 'portal-entry',
+        desc: '16 秒震撼穿盾入环：贴近珍珠象牙白谐波外壁滑行，切入透明圆形端面护盾瞬间激起冰蓝暖金光波涟漪，广角抬升迎面展现 700 km 倒悬黄金都市天桥与圣殿。',
+      },
+      {
+        id: 'col-canyon-skim-dive',
+        name: '✦ 峡谷掠影 · 超低空蛇形压坡穿塔',
+        kind: '导演航线 [3/4]（130 km 超低空 · ±22° S形压坡 · 三翼摩天塔林）',
+        localPos: toLocalWorld(new THREE.Vector3(1375.0, -12.4, -80.0)),
+        diveMode: 'canyon-skim',
+        desc: '16 秒超低空贴地疾驰：以 ±22° S 形蛇形压坡高速穿行在 4.5:1 修长三翼流体摩天塔林、三层流光交通与碧蓝生态湖环之间，最后绕圣殿优雅拉起。',
+      },
+      {
+        id: 'col-spire-ascent-dive',
+        name: '✦ 圣殿升空 · 反向螺旋回望 28,000 km 巨环',
+        kind: '导演航线 [4/4]（低空圣殿 → 螺旋爬升穿盾 → 回望新科洛桑与巨环）',
+        localPos: landmarkPos.clone(),
+        diveMode: 'spire-ascent',
+        desc: '16 秒反向尺度震撼：从 225.9 km 圣殿低空螺旋爬升穿出母港端面，镜头缓缓抬头回望整座 28,000 km 珍珠巨环与蔚蓝新科洛桑都市星。',
       },
       {
         id: 'col-inner-warp',
@@ -2318,8 +2523,8 @@ export class ExploreScene {
     const d = this.colonyDistricts.find((x) => x.id === districtId);
     if (!d) return null;
 
-    if (d.isHighToLowDive) {
-      this.startRingHighToLowDive();
+    if (d.diveMode) {
+      this.startRingDive(d.diveMode);
       return d;
     }
     if (d.isInnerWarp) {
@@ -2733,6 +2938,8 @@ export class ExploreScene {
     while (this.systemGroup.children.length > 0) {
       this.systemGroup.remove(this.systemGroup.children[0]);
     }
+    this.#disposePlanetAtmospheres();
+    this.orbitalController?.disengage();
     this.#clearWeaponEffects();
     this.wonderMeshes = [];
     this.animatedObjects = [];
@@ -2940,34 +3147,84 @@ export class ExploreScene {
       const starR = spec.starRadius ?? (spec.hasDyson ? 56 : 54);
       this.#buildStarMesh(starR, spec.starColor, spec.coronaColor, starPos, Boolean(spec.opticalStar));
 
-      // 卡尔达肖夫 II 型戴森巨构：4 道精密合金分节大环 + 金钛聚光护盾弧片（按统治级恒星尺度等比放大）
+      // 卡尔达肖夫 II 型戴森巨构：4 道 ELYSANTHEM 珍珠白玉丝绸外壁 + 碎钻级黄金采能网格纹 + 炽金内侧熔金光带
       if (spec.hasDyson) {
         const dysonGroup = new THREE.Group();
         dysonGroup.position.copy(starPos);
 
         const ringConfigs = [
-          { r: 230, tilt: [0.42, 0.25, 0.14], spin: 0.045, col: 0x38bdf8, arcSpan: Math.PI * 1.45 },
-          { r: 262, tilt: [-0.68, 0.52, 0.55], spin: -0.032, col: 0xf59e0b, arcSpan: Math.PI * 1.65 },
-          { r: 294, tilt: [1.08, -0.35, -0.45], spin: 0.024, col: 0x7dd3fc, arcSpan: Math.PI * 1.35 },
-          { r: 326, tilt: [0.18, -0.82, 0.88], spin: -0.018, col: 0xfbbf24, arcSpan: Math.PI * 1.25 },
+          { r: 230, tilt: [0.42, 0.25, 0.14], spin: 0.045, col: 0xffd573, arcSpan: Math.PI * 1.48 },
+          { r: 262, tilt: [-0.68, 0.52, 0.55], spin: -0.032, col: 0xffe49c, arcSpan: Math.PI * 1.66 },
+          { r: 294, tilt: [1.08, -0.35, -0.45], spin: 0.024, col: 0xfbbf24, arcSpan: Math.PI * 1.38 },
+          { r: 326, tilt: [0.18, -0.82, 0.88], spin: -0.018, col: 0xffebb8, arcSpan: Math.PI * 1.28 },
         ];
+
+        // 珍珠白玉丝绸主环材质 + 碎钻级黄金采能网格纹 + 炽金菲涅尔受光边缘
+        const dysonPearlMat = new THREE.MeshStandardMaterial({
+          color: 0xfbf6ea,
+          emissive: 0xffd584,
+          emissiveIntensity: 0.52,
+          roughness: 0.22,
+          metalness: 0.16,
+          envMapIntensity: 1.50,
+        });
+        dysonPearlMat.onBeforeCompile = (shader) => {
+          shader.vertexShader = shader.vertexShader
+            .replace('#include <common>', '#include <common>\nvarying vec2 vDysonUv;')
+            .replace('#include <uv_vertex>', '#include <uv_vertex>\nvDysonUv = uv;');
+          shader.fragmentShader = shader.fragmentShader
+            .replace('#include <common>', '#include <common>\nvarying vec2 vDysonUv;')
+            .replace(
+              '#include <dithering_fragment>',
+              `
+                vec3 dN = normalize(vNormal);
+                vec3 dV = normalize(vViewPosition);
+                float dRim = pow(1.0 - clamp(abs(dot(dN, dV)), 0.0, 1.0), 1.9);
+                // 碎钻级斜交黄金采能网格纹
+                float g1 = abs(sin((vDysonUv.x * 160.0 + vDysonUv.y * 16.0) * 3.14159));
+                float g2 = abs(sin((vDysonUv.x * 160.0 - vDysonUv.y * 16.0) * 3.14159));
+                float goldMesh = smoothstep(0.92, 0.995, max(g1, g2));
+                float diamondSpark = pow(max(0.0, sin(vDysonUv.x * 420.0) * cos(vDysonUv.y * 42.0)), 6.0);
+                // 内侧面向恒星的一面（vDysonUv.y 近 0.5）泛出高反差熔金采能光带
+                float innerBand = exp(-pow((vDysonUv.y - 0.5) * 7.5, 2.0));
+                gl_FragColor.rgb += vec3(1.0, 0.84, 0.42) * (dRim * 0.68 + goldMesh * 0.42 + diamondSpark * 0.55);
+                gl_FragColor.rgb += vec3(1.0, 0.76, 0.28) * innerBand * 0.72;
+                #include <dithering_fragment>
+              `,
+            );
+        };
+        dysonPearlMat.customProgramCacheKey = () => 'Dyson_PearlJade_GoldMesh_v1';
+
         const segNodeGeo = new THREE.BoxGeometry(11.8, 5.2, 3.2);
-        const segNodeMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.88, roughness: 0.26 });
+        const segNodeMat = new THREE.MeshStandardMaterial({
+          color: 0xfcf6e8,
+          emissive: 0xffd78a,
+          emissiveIntensity: 0.46,
+          metalness: 0.20,
+          roughness: 0.22,
+        });
         const shieldFinGeo = new THREE.BoxGeometry(8.6, 13.0, 0.72);
-        const shieldFinMat = new THREE.MeshStandardMaterial({ color: 0xc28538, metalness: 0.86, roughness: 0.24 });
+        const shieldFinMat = new THREE.MeshStandardMaterial({
+          color: 0xf4c96b,
+          emissive: 0xffbf47,
+          emissiveIntensity: 0.95,
+          metalness: 0.88,
+          roughness: 0.18,
+        });
 
         for (const rc of ringConfigs) {
           const rObj = new THREE.Group();
           const frame = new THREE.Mesh(
-            new THREE.TorusGeometry(rc.r, 2.65, 8, 128, rc.arcSpan),
-            new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.88, roughness: 0.24 }),
+            new THREE.TorusGeometry(rc.r, 2.85, 12, 128, rc.arcSpan),
+            dysonPearlMat,
           );
+          // 内侧面向恒星的高反差熔金采能光带
           const energyLine = new THREE.Mesh(
-            new THREE.TorusGeometry(rc.r - 2.8, 0.56, 6, 128, rc.arcSpan),
-            new THREE.MeshBasicMaterial({ color: new THREE.Color(rc.col).multiplyScalar(1.15) }),
+            new THREE.TorusGeometry(rc.r - 3.05, 0.72, 8, 128, rc.arcSpan),
+            new THREE.MeshBasicMaterial({ color: new THREE.Color(rc.col).multiplyScalar(1.32) }),
           );
           rObj.add(frame, energyLine);
-          // 沿弧线安装精密工业采集段站与反光翼节点
+          // 沿弧线安装白玉金丝采能分节节点与黄金聚光翼片
           const nodeN = 16;
           for (let ni = 0; ni < nodeN; ni += 1) {
             const ang = (ni / nodeN) * rc.arcSpan;
@@ -3026,8 +3283,9 @@ export class ExploreScene {
       } else if (w.isGate) {
         const group = new THREE.Group();
         const portalU = { uTime: { value: 0 } };
+        const portalRadius = 35.4;
         const portal = new THREE.Mesh(
-          new THREE.CircleGeometry(w.radius - 3.6, 80),
+          new THREE.CircleGeometry(portalRadius, 80),
           new THREE.ShaderMaterial({
             uniforms: portalU, transparent: true, blending: THREE.NormalBlending, depthWrite: false, side: THREE.DoubleSide,
             vertexShader: `
@@ -3116,12 +3374,27 @@ export class ExploreScene {
         if (this.stargateUrl) {
           getSharedGLTFLoader().load(this.stargateUrl, (gltf) => {
             gltf.scene.scale.setScalar(2.64);
-            this.#applyHullAtlas(gltf.scene, { envIntensity: 0.65, bumpScale: 0.025, ceramicFleet: true, largeStation: true });
-            gltf.scene.traverse((o) => {
-              if (o.isMesh && o.material?.emissive && o.material.name?.includes('Energy')) {
-                o.material.emissiveIntensity = 1.15;
-              }
-            });
+            // ancient-stargate.glb 门环建模在 XZ 平面（法线 +Y），绕 X 轴旋转 90° 使其严格落入 XY 平面与虫洞圆盘完全共面同轴！
+            gltf.scene.rotation.x = Math.PI * 0.5;
+            const info = this.#applyElysanthemDialect(gltf.scene, { pearlEmissive: 1.18, pearlEnv: 1.54 });
+            // 为双同心金环注入黄金比例 φ 差速反旋动画（节点自身局部法线为 Y 轴）
+            const innerRing = gltf.scene.getObjectByName('Gate_InnerGoldRing');
+            const outerRing = gltf.scene.getObjectByName('Gate_OuterGoldRing');
+            const phiRate = 1.61803398875;
+            if (innerRing) {
+              this.animatedObjects.push({ obj: innerRing, rotY: 0.24 * phiRate });
+            }
+            if (outerRing) {
+              this.animatedObjects.push({ obj: outerRing, rotY: -0.24 });
+            }
+            this.celestialAssetReport.ancientStargate = {
+              loaded: true,
+              meshes: info.meshCount,
+              materials: info.materials,
+              hasInnerGoldRing: Boolean(innerRing),
+              hasOuterGoldRing: Boolean(outerRing),
+              alignedCoplanar: true,
+            };
             group.add(gltf.scene);
           });
         }
@@ -3397,6 +3670,7 @@ export class ExploreScene {
 
     this.sysOrbitCenter.copy(sysCenter);
     this.systemGroup.add(this.orbitGuideGroup);
+    this.#syncOrbitalBodies(spec, starPos);
     this.#updateGalaxyCurrentHighlight();
     this.#syncSystemScaleVisuals();
 
@@ -3466,6 +3740,7 @@ export class ExploreScene {
     // 按星体半径自动分档球体细分，兼顾大行星轮廓平滑与远景小卫星高性能渲染
     const segW = w.radius < 20 ? 32 : (w.radius < 60 ? 48 : 64);
     const segH = w.radius < 20 ? 24 : (w.radius < 60 ? 36 : 48);
+    const atmoPatch = getAnimatedPlanetUniformsPatch(THREE, sunDir);
     const body = new THREE.Mesh(
       new THREE.SphereGeometry(w.radius, segW, segH),
       new THREE.ShaderMaterial({
@@ -3480,6 +3755,7 @@ export class ExploreScene {
           uInnerR: { value: 1.32 },
           uOuterR: { value: 2.38 },
           uRingShadowStrength: { value: w.ringShadowStrength ?? 0.85 },
+          ...atmoPatch.uniforms,
         },
         vertexShader: `
           varying vec3 vWorldN; varying vec3 vViewN; varying vec3 vPos; varying vec3 vWorldRel; varying vec3 vViewDir;
@@ -3496,7 +3772,9 @@ export class ExploreScene {
         fragmentShader: `
           uniform vec3 uBase; uniform int uType; uniform int uVariant; uniform vec3 uSunDir; uniform float uCamDist;
           uniform float uHasRing; uniform vec3 uRingNormal; uniform float uInnerR; uniform float uOuterR; uniform float uRingShadowStrength;
+          uniform float uAtmoTime; uniform vec3 uAtmoSunDir; uniform float uCloudShadowStrength;
           varying vec3 vWorldN; varying vec3 vViewN; varying vec3 vPos; varying vec3 vWorldRel; varying vec3 vViewDir;
+          ${PLANET_DYNAMIC_CLOUD_SHADOW_GLSL}
 
           // 物理级高粗糙天体 Oren-Nayar 干爽哑光漫反射（消除固体冰岩星球的塑料光泽感）
           float orenNayar(vec3 n, vec3 l, vec3 v, float rough) {
@@ -3823,8 +4101,7 @@ export class ExploreScene {
               land = mix(land, vec3(0.16, 0.14, 0.12), smoothstep(0.70, 0.85, elev));
               if (uType == 5) land = mix(land, vec3(0.024, 0.032, 0.052), 0.78);
               surf = mix(ocean, land, isLand);
-              float cs = smoothstep(0.46, 0.76, fbm5((vPos + uSunDir * 0.015) * 9.5 + vec3(2.1, 0.0, 1.4)));
-              cloudShadow = 1.0 - cs * 0.42;
+              cloudShadow = paSampleCloudShadow(vPos, uAtmoSunDir, uAtmoTime, uCloudShadowStrength * 1.35);
               spec = pow(max(0.0, dot(surfN, realHalfV)), 92.0) * (1.0 - isLand) * diff * cloudShadow * 0.28;
               vec2 v1 = voronoi3(vPos * 38.0 + vec3(noise(vPos * 14.0) * 0.28));
               vec2 v2 = voronoi3(vPos * 82.0 + vec3(noise(vPos * 28.0) * 0.20));
@@ -3835,6 +4112,11 @@ export class ExploreScene {
               emissive = vec3(1.25, 0.78, 0.26) * metroRegion * (spiderRoads * 0.65 + cityHubs * 0.85) * nightMask * (uType == 5 ? 0.92 : 0.45);
             }
 
+            if (uType == 4 || uType == 7) {
+              vec3 shearedP = paApplyZonalShear(vPos, uAtmoTime, 1.15);
+              float eddy = paSurfNoise(shearedP * 7.5 + vec3(uAtmoTime * 0.08, 0.0, 0.0)) - 0.5;
+              surf *= (1.0 + eddy * 0.16);
+            }
             float litFactor = (0.0008 + 0.92 * diff * ringShadow * cloudShadow);
             float hasDenseAtmo = (uType == 8)
               ? 0.03
@@ -3863,68 +4145,47 @@ export class ExploreScene {
     group.userData.planetBody = body;
     this.animatedObjects.push({ obj: body, rotY: 0.008 });
 
-    // Layer 2: Domain-Warped Fluid Cyclone Cloud Sphere (strictly aligned with uSunDir)
-    const isAtmoIce = pType === 1 && (w.planetVariant ?? 0) > 0;
-    if (pType === 0 || pType === 5 || isAtmoIce) {
-      const clouds = new THREE.Mesh(
-        new THREE.SphereGeometry(w.radius * (isAtmoIce ? 1.008 : 1.010), 64, 48),
-        new THREE.ShaderMaterial({
-          uniforms: { uSunDir: { value: sunDir }, uThin: { value: isAtmoIce ? 1.0 : 0.0 } },
-          transparent: true, depthWrite: false,
-          vertexShader: `varying vec3 vWN; varying vec3 vP; void main(){ vWN=normalize(mat3(modelMatrix)*normal); vP=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-          fragmentShader: `
-            uniform vec3 uSunDir; uniform float uThin; varying vec3 vWN; varying vec3 vP;
-            float hash(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
-            float noise(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }
-            float fbm(vec3 p){ float v=0.0,a=0.5; for(int i=0;i<5;i++){v+=a*noise(p);p*=2.12;a*=0.5;} return v; }
-            void main(){
-              vec3 q = vec3(fbm(vP * 6.8), fbm(vP * 6.8 + 3.7), fbm(vP * 6.8 + 7.1));
-              float wispy = fbm(vP * 10.5 + q * 2.8 + vec3(vP.y * 4.2, 0.0, 0.0));
-              float fine = fbm(vP * 20.0 + q * 1.4);
-              float thresh = mix(0.46, 0.56, uThin);
-              float c = smoothstep(thresh, 0.80, wispy * 0.72 + fine * 0.34);
-              float d = smoothstep(-0.10, 0.52, dot(vWN, uSunDir));
-              float alpha = c * mix(0.58, 0.24, uThin) * d;
-              gl_FragColor = vec4(mix(vec3(0.68, 0.76, 0.86), vec3(0.76, 0.88, 0.98), uThin) * d, alpha);
-              #include <tonemapping_fragment>
-              #include <colorspace_fragment>
-            }
-          `,
-        }),
-      );
-      group.add(clouds);
-      this.animatedObjects.push({ obj: clouds, rotY: 0.012 });
-    }
+    // Layer 2 & 3: Phase D 活体动态大气（差速纬向急流动态云层 + 瑞利/米氏地平线薄纱散射晕 + 磁极流动极光）
+    const pTypeName = w.planetType || (w.ring ? 'gas' : 'terrestrial');
+    const hasLivingClouds = ['terrestrial', 'ecumenopolis', 'gas', 'iceGiant', 'toxic', 'ice'].includes(pTypeName) && !(pType === 1 && (w.planetVariant ?? 0) === 0);
+    const hasLivingLimb = ['terrestrial', 'ecumenopolis', 'gas', 'iceGiant', 'toxic', 'ice'].includes(pTypeName);
+    const hasPolarAurora = ['terrestrial', 'ecumenopolis', 'gas', 'iceGiant'].includes(pTypeName);
 
-    // 第三层：细腻自然渐隐的大气弧晕（按天体类型匹配厚度与色调：毒气星最浓厚，灰岩卫星近似真空）
-    const isSmallMoon = pType === 8 || (pType === 1 && (w.planetVariant ?? 0) === 0);
-    const atmoBaseHex = pType === 2
-      ? 0x7c220a
-      : (pType === 3 ? 0xc26328 : (pType === 6 ? 0x9ab82c : (pType === 7 ? 0x228be6 : (pType === 4 ? 0x4c6896 : (pType === 1 ? 0x5ea6ec : 0x4b8fe2)))));
-    const atmoMix = (pType === 2 || pType === 3 || pType === 6) ? 0.85 : 0.72;
-    const atmoScale = pType === 8 ? 1.005 : (isSmallMoon ? 1.008 : (pType === 6 ? 1.044 : (pType === 4 ? 1.022 : 1.036)));
-    const atmoStrength = pType === 8 ? 0.05 : (isSmallMoon ? 0.18 : (pType === 6 ? 0.72 : (pType === 2 ? 0.34 : 0.58)));
-    const atmoShell = new THREE.Mesh(
-      new THREE.SphereGeometry(w.radius * atmoScale, 64, 48),
-      new THREE.ShaderMaterial({
-        uniforms: { uColor: { value: new THREE.Color(w.color).lerp(new THREE.Color(atmoBaseHex), atmoMix) }, uSunDir: { value: sunDir }, uStrength: { value: atmoStrength } },
-        transparent: true, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false,
-        vertexShader: `varying vec3 vN; varying vec3 vWN; void main(){ vN=normalize(normalMatrix*normal); vWN=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-        fragmentShader: `
-          uniform vec3 uColor; uniform vec3 uSunDir; uniform float uStrength; varying vec3 vN; varying vec3 vWN;
-          void main(){
-            float vd = max(0.0, dot(-vN, vec3(0.0, 0.0, 1.0)));
-            float outerSoft = smoothstep(0.02, 0.44, vd);
-            float glow = pow(1.0 - vd, 4.2) * outerSoft;
-            float sunGate = smoothstep(-0.10, 0.48, dot(vWN, uSunDir));
-            gl_FragColor = vec4(pow(max(uColor, vec3(0.0)), vec3(1.35)), clamp(glow * sunGate * uStrength, 0.0, 0.62));
-            #include <tonemapping_fragment>
-            #include <colorspace_fragment>
-          }
-        `,
-      }),
-    );
-    group.add(atmoShell);
+    const updaters = [(elapsed, nextSun) => atmoPatch.update(elapsed, nextSun)];
+    if (hasLivingClouds) {
+      const cloudShell = createDynamicCloudShell(THREE, {
+        radius: w.radius,
+        sunDir,
+        planetType: pTypeName,
+        variant: w.planetVariant ?? 0,
+        baseColor: w.color,
+      });
+      group.add(cloudShell.mesh);
+      this.planetAtmoDisposables.push(cloudShell.mesh.geometry, cloudShell.material);
+      updaters.push((elapsed, nextSun) => cloudShell.update(elapsed, nextSun));
+    }
+    if (hasLivingLimb) {
+      const limbShell = createAtmosphereLimbShell(THREE, {
+        radius: w.radius,
+        sunDir,
+        planetType: pTypeName,
+        baseColor: w.color,
+      });
+      group.add(limbShell.mesh);
+      this.planetAtmoDisposables.push(limbShell.mesh.geometry, limbShell.material);
+      updaters.push((elapsed, nextSun) => limbShell.update(elapsed, nextSun));
+    }
+    if (hasPolarAurora) {
+      const auroraShell = createPolarAuroraShell(THREE, {
+        radius: w.radius,
+        sunDir,
+        planetType: pTypeName,
+      });
+      group.add(auroraShell.mesh);
+      this.planetAtmoDisposables.push(auroraShell.mesh.geometry, auroraShell.material);
+      updaters.push((elapsed, nextSun) => auroraShell.update(elapsed, nextSun));
+    }
+    this.planetAtmoUpdaters.push({ group, starPos: starPos.clone(), updaters });
 
     // 第四层：多尺度宽窄丝绸颗粒星环（fwidth 频域抗闪烁过滤 + 精确球体阴影本影 + 清晰前后遮挡）
     if (w.ring) {
@@ -4323,6 +4584,28 @@ export class ExploreScene {
     this.scanRing.position.copy(this.shipPos);
     this.scanRing.scale.setScalar(1);
 
+    // 若位于母港环内，优先检测扫描命中的准晶共鸣信标
+    if (this.currentSystemId === 'imperial-core' && this.homeportRingRoot && this.resonanceController) {
+      this.homeportRingRoot.updateMatrixWorld(true);
+      const inv = new THREE.Matrix4().copy(this.homeportRingRoot.matrixWorld).invert();
+      const localShip = this.shipPos.clone().applyMatrix4(inv);
+      let nearBeacon = null;
+      let nearBeaconDist = Infinity;
+      for (const b of this.resonanceController.beacons) {
+        const d = localShip.distanceTo(b.localPos);
+        if (d < nearBeaconDist) { nearBeaconDist = d; nearBeacon = b; }
+      }
+      if (nearBeacon && nearBeaconDist <= Math.max(48, nearBeacon.triggerRadius * 2.0)) {
+        const res = this.resonanceController.triggerResonance(nearBeacon.id);
+        return {
+          hit: true,
+          distance: Math.round(nearBeaconDist),
+          wonder: { id: nearBeacon.id, name: nearBeacon.name, kind: '准晶共鸣信标', desc: nearBeacon.desc },
+          resonance: res,
+        };
+      }
+    }
+
     let closest = null;
     let minD = Infinity;
     for (const item of this.wonderMeshes) {
@@ -4331,6 +4614,8 @@ export class ExploreScene {
     }
     if (closest && minD < 260) {
       this.discoveredIds.add(closest.id);
+      this.archiveStore?.markWonderDiscovered(closest.id);
+      this.onStateChange?.(this.getStatus());
       return { hit: true, distance: Math.round(minD), wonder: closest };
     }
     return { hit: false, distance: null, wonder: null };
@@ -4343,197 +4628,15 @@ export class ExploreScene {
     return this.shieldActive;
   }
 
-  // 第 2 期：3D 真实舰桥内部第一人称座舱（全景弧形舷窗 + 发光全息控制台 + 悬浮星体投影，仅 bridge 模式显示）
+  // ELYSANTHEM 准晶星核内部 360° 全景控制舱（珍珠白玉流线弧形操控台 + 发丝级暖金测地线全息星盘仪）
   #setupBridgeInterior() {
-    const bg = new THREE.Group();
-    // 坐落于探索旗舰舰桥高台局部坐标（面向 -Z 船艏方向，透过窗下可见船艏剪影）
-    bg.position.set(0, 1.52, -0.85);
-    bg.visible = false;
-
-    const frameMat = new THREE.MeshStandardMaterial({
-      color: 0x182234,
-      metalness: 0.86,
-      roughness: 0.34,
+    this.interiorBridge = new StarshipInteriorBridge({
+      starFlareTexture: this.starshipCoreFlare?.material?.map ?? null,
     });
-    const trimMat = new THREE.MeshStandardMaterial({
-      color: 0x334155,
-      metalness: 0.78,
-      roughness: 0.28,
-    });
-    const darkDeckMat = new THREE.MeshStandardMaterial({
-      color: 0x0b1120,
-      metalness: 0.55,
-      roughness: 0.62,
-    });
-
-    // 1. 全景弧形观察舷窗上下弧梁与顶部遮光檐（大开角 150°，绝不遮挡中心视线）
-    const topArch = new THREE.Mesh(
-      new THREE.TorusGeometry(2.15, 0.065, 10, 48, Math.PI * 0.92),
-      frameMat,
-    );
-    topArch.rotation.set(Math.PI * 0.5, 0, Math.PI * 0.04);
-    topArch.position.set(0, 0.98, 0.22);
-    bg.add(topArch);
-
-    const visor = new THREE.Mesh(
-      new THREE.CylinderGeometry(2.22, 2.05, 0.26, 36, 1, true, Math.PI * 0.58, Math.PI * 0.84),
-      frameMat,
-    );
-    visor.position.set(0, 1.12, 0.22);
-    visor.material = frameMat.clone();
-    visor.material.side = THREE.DoubleSide;
-    bg.add(visor);
-
-    const bottomSill = new THREE.Mesh(
-      new THREE.TorusGeometry(2.08, 0.075, 10, 48, Math.PI * 0.94),
-      frameMat,
-    );
-    bottomSill.rotation.set(Math.PI * 0.5, 0, Math.PI * 0.03);
-    bottomSill.position.set(0, -0.58, 0.22);
-    bg.add(bottomSill);
-
-    // 左右斜倾结构立柱（位于 ±38° 与 ±66°，留出宽阔中央主视野）
-    const strutAngles = [-0.66, 0.66, -1.16, 1.16];
-    for (let i = 0; i < strutAngles.length; i += 1) {
-      const a = strutAngles[i];
-      const isOuter = Math.abs(a) > 0.9;
-      const strut = new THREE.Mesh(
-        new THREE.BoxGeometry(isOuter ? 0.14 : 0.078, 1.72, isOuter ? 0.16 : 0.10),
-        frameMat,
-      );
-      const r = 2.08;
-      strut.position.set(Math.sin(a) * r, 0.20, 0.22 - Math.cos(a) * r);
-      strut.rotation.y = -a;
-      strut.rotation.x = 0.08;
-      bg.add(strut);
-
-      // 立柱内侧细微航电蓝光导条
-      if (!isOuter) {
-        const strip = new THREE.Mesh(
-          new THREE.BoxGeometry(0.014, 1.48, 0.016),
-          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.52 }),
-        );
-        strip.position.set(
-          Math.sin(a) * (r - 0.06),
-          0.20,
-          0.22 - Math.cos(a) * (r - 0.06),
-        );
-        strip.rotation.y = -a;
-        strip.rotation.x = 0.08;
-        bg.add(strip);
-      }
-    }
-
-    // 2. 弧形下沉领航控制台基座
-    const consoleBase = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.88, 2.15, 0.56, 36, 1, false, Math.PI * 0.62, Math.PI * 0.76),
-      darkDeckMat,
-    );
-    consoleBase.position.set(0, -0.92, 0.22);
-    bg.add(consoleBase);
-
-    const consoleRim = new THREE.Mesh(
-      new THREE.TorusGeometry(1.76, 0.036, 8, 40, Math.PI * 0.76),
-      trimMat,
-    );
-    consoleRim.rotation.set(Math.PI * 0.5, 0, Math.PI * 0.12);
-    consoleRim.position.set(0, -0.63, 0.22);
-    bg.add(consoleRim);
-
-    // 3. 三块倾斜发光全息战术屏（实时雷达波形 / 航态能量 / 目标星球扫描）
-    this.bridgeConsoleUniforms = {
-      uTime: { value: 0 },
-      uWeaponMode: { value: 0 },
-    };
-    const makeHoloScreen = (w, h, modeIdx) => new THREE.Mesh(
-      new THREE.PlaneGeometry(w, h),
-      new THREE.ShaderMaterial({
-        uniforms: {
-          uTime: this.bridgeConsoleUniforms.uTime,
-          uMode: { value: modeIdx },
-          uWeaponMode: this.bridgeConsoleUniforms.uWeaponMode,
-        },
-        transparent: true,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-        side: THREE.DoubleSide,
-        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-        fragmentShader: `
-          uniform float uTime; uniform float uMode; uniform float uWeaponMode; varying vec2 vUv;
-          void main(){
-            vec2 p = vUv * 2.0 - 1.0;
-            float border = smoothstep(0.92, 0.99, max(abs(p.x), abs(p.y)));
-            float scan = 0.85 + 0.15 * sin(vUv.y * 52.0 - uTime * 4.5);
-            vec3 baseCol = mix(vec3(0.08, 0.56, 0.88), vec3(0.95, 0.58, 0.16), uWeaponMode * 0.65);
-            float sig = 0.0;
-            if (uMode < 0.5) {
-              // 左屏：极坐标轨道雷达扫描
-              float r = length(p * vec2(1.25, 1.0));
-              float rings = exp(-abs(fract(r * 3.0) - 0.5) * 24.0) * step(r, 0.88);
-              float ang = atan(p.y, p.x);
-              float sweep = smoothstep(0.55, 1.0, cos(ang - uTime * 2.2)) * step(r, 0.88) * 0.55;
-              sig = rings * 0.65 + sweep;
-            } else if (uMode < 1.5) {
-              // 中屏：武器轨道充能波形与矢量指示条
-              float wave = exp(-abs(p.y - sin(p.x * 7.0 + uTime * 4.0) * 0.28 * cos(p.x * 2.4)) * 22.0);
-              float bars = step(0.15, fract(vUv.x * 12.0)) * step(vUv.y, 0.26) * step(0.06, vUv.y) * 0.55;
-              sig = wave * 0.9 + bars;
-            } else {
-              // 右屏：行星光谱与热力矩阵
-              float grid = (exp(-abs(fract(vUv.x * 6.0) - 0.5) * 26.0) + exp(-abs(fract(vUv.y * 4.0) - 0.5) * 26.0)) * 0.35;
-              float bar = exp(-abs(p.x + 0.15 - sin(uTime * 1.6 + vUv.y * 4.0) * 0.35) * 18.0) * 0.7;
-              sig = grid + bar;
-            }
-            vec3 col = baseCol * (0.22 + sig * 1.15 + border * 0.9) * scan;
-            float alpha = clamp(0.16 + sig * 0.55 + border * 0.55, 0.0, 0.82);
-            gl_FragColor = vec4(col, alpha);
-          }
-        `,
-      }),
-    );
-
-    const screenSpecs = [
-      { pos: [-0.88, -0.50, -1.32], rot: [-0.42, 0.44, 0.16], w: 0.74, h: 0.34, mode: 0 },
-      { pos: [0.0, -0.54, -1.52], rot: [-0.48, 0.0, 0.0], w: 0.82, h: 0.30, mode: 1 },
-      { pos: [0.88, -0.50, -1.32], rot: [-0.42, -0.44, -0.16], w: 0.74, h: 0.34, mode: 2 },
-    ];
-    for (const sc of screenSpecs) {
-      const scr = makeHoloScreen(sc.w, sc.h, sc.mode);
-      scr.position.set(...sc.pos);
-      scr.rotation.set(...sc.rot);
-      bg.add(scr);
-    }
-
-    // 4. 中央悬浮全息星体投影仪（缓慢自转的透明青蓝星球线框与双轨道环）
-    const holoPivot = new THREE.Group();
-    holoPivot.position.set(0, -0.34, -1.32);
-    const holoSphere = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.13, 1),
-      new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.55 }),
-    );
-    const holoRingA = new THREE.Mesh(
-      new THREE.TorusGeometry(0.21, 0.005, 6, 36),
-      new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.55 }),
-    );
-    holoRingA.rotation.x = Math.PI * 0.38;
-    const holoRingB = new THREE.Mesh(
-      new THREE.TorusGeometry(0.26, 0.004, 6, 36),
-      new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.42 }),
-    );
-    holoRingB.rotation.set(Math.PI * 0.48, 0.32, 0.25);
-    holoPivot.add(holoSphere, holoRingA, holoRingB);
-    bg.add(holoPivot);
-    this.bridgeHoloSpin = holoPivot;
-
-    // 5. 舱内柔和局部氛围光（严格限制衰减半径 4.2 以内，绝不外泄污染深空）
-    const cabinKey = new THREE.PointLight(0x38bdf8, 1.35, 4.2, 2.0);
-    cabinKey.position.set(0, -0.15, -0.95);
-    const cabinWarm = new THREE.PointLight(0xf59e0b, 0.65, 3.8, 2.0);
-    cabinWarm.position.set(0, 0.68, 0.15);
-    bg.add(cabinKey, cabinWarm);
-
-    this.bridgeGroup = bg;
-    this.shipGroup.add(bg);
+    this.bridgeGroup = this.interiorBridge.group;
+    this.bridgeConsoleUniforms = this.interiorBridge.uniforms;
+    this.bridgeHoloSpin = this.interiorBridge.astrolabeGimbal;
+    this.shipGroup.add(this.bridgeGroup);
   }
 
   #clearWeaponEffects() {
@@ -5000,6 +5103,7 @@ export class ExploreScene {
 
   setImpulse(level) {
     this.impulseLevel = THREE.MathUtils.clamp(level, 0, 3);
+    this.flightController?.setImpulseLevel(this.impulseLevel);
     if (this.impulseLevel > 0 && this.warpState === 'idle') this.beginManualFlight();
     this.onStateChange?.(this.getStatus());
   }
@@ -5426,11 +5530,14 @@ export class ExploreScene {
     this.sysIntro.active = false;
     this.telescopeTarget = null;
     if (this.bridgeGroup) {
-      this.bridgeGroup.visible = mode === 'bridge';
+      this.bridgeGroup.visible = mode === 'bridge' && !this.carrierAtBerth;
+    }
+    if (this.carrierModel) {
+      this.carrierModel.visible = mode !== 'bridge' && !this.carrierAtBerth;
     }
     if (mode === 'bridge') {
       this.bridgeYawOffset = 0;
-      this.bridgePitchOffset = 0.02;
+      this.bridgePitchOffset = this.orbitalController?.state === ORBITAL_STATES.PARKING_ORBIT ? -0.22 : 0.02;
     }
     if (mode !== 'cruise' && mode !== 'bridge' && this.undockState?.active) {
       this.undockState.active = false;
@@ -5511,6 +5618,28 @@ export class ExploreScene {
         this.camDist = rig.dist;
         this.cruiseSideBias = rig.side;
       }
+    } else if (mode === 'scenic') {
+      // 清除 colonyView / ringDive 避免远景视角抢占，立即贴近至白玉金丝星舰纯享摄影机位 (默认 dist=4.6, FOV=38°)
+      this.colonyView = null;
+      this.ringDive = null;
+      this.scenicDist = THREE.MathUtils.clamp(this.scenicDist || 4.6, 2.8, 18.0);
+      const orbitA = this.shipYaw + this.scenicYaw + this.scenicAutoPhase;
+      const dist = this.scenicDist;
+      const cp = Math.cos(this.scenicPitch);
+      this.camera.position.set(
+        this.shipPos.x + Math.sin(orbitA) * cp * dist,
+        this.shipPos.y + Math.sin(this.scenicPitch) * dist,
+        this.shipPos.z + Math.cos(orbitA) * cp * dist,
+      );
+      this._camLookTarget.set(
+        this.shipPos.x - Math.sin(orbitA) * 0.22,
+        this.shipPos.y + 0.12,
+        this.shipPos.z - Math.cos(orbitA) * 0.22,
+      );
+      this.camera.up.copy(this.worldUp);
+      this.camera.lookAt(this._camLookTarget);
+      this.camera.fov = 38;
+      this.camera.updateProjectionMatrix();
     }
     this.#syncSystemScaleVisuals();
     this.onStateChange?.(this.getStatus());
@@ -5528,8 +5657,8 @@ export class ExploreScene {
     if (this.telescopeTarget) this.exitTelescope();
     if (this.diveState?.active) this.diveState = null;
     if (this.cameraMode === 'bridge') {
-      this.bridgeYawOffset = THREE.MathUtils.clamp(this.bridgeYawOffset - dx * 0.0045, -1.18, 1.18);
-      this.bridgePitchOffset = THREE.MathUtils.clamp(this.bridgePitchOffset - dy * 0.0038, -0.30, 0.58);
+      this.bridgeYawOffset = THREE.MathUtils.clamp(this.bridgeYawOffset - dx * 0.0045, -2.2, 2.2);
+      this.bridgePitchOffset = THREE.MathUtils.clamp(this.bridgePitchOffset - dy * 0.0038, -0.52, 0.92);
       return;
     }
     if (this.cameraMode === 'system') {
@@ -5543,11 +5672,17 @@ export class ExploreScene {
       this.galOrbitPitch = THREE.MathUtils.clamp(this.galOrbitPitch + dy * 0.0045, 0.15, 1.42);
       return;
     }
+    if (this.cameraMode === 'scenic') {
+      this.scenicYaw -= dx * 0.006;
+      this.scenicPitch = THREE.MathUtils.clamp(this.scenicPitch + dy * 0.005, -0.55, 1.15);
+      return;
+    }
     this.handoffManualOrbit?.();
     this.camYawOffset -= dx * 0.005;
     this.camPitch = Math.max(-0.35, Math.min(0.85, this.camPitch + dy * 0.004));
     this.ringEntryManualHold = 5.5;
-    if (this.ringDive?.active) this.stopRingHighToLowDive();
+    if (this.ringDive?.active) this.stopRingDive();
+    if (this.wonderDive?.active) this.stopWonderDive();
   }
 
   toggleRingEntryView(force) {
@@ -5598,37 +5733,160 @@ export class ExploreScene {
     return true;
   }
 
-  #getRingDiveCurve() {
-    if (this._ringDiveCurve) return this._ringDiveCurve;
+  #getRingDiveSpec(mode = 'high-to-low') {
+    const valid = ['high-to-low', 'portal-entry', 'canyon-skim', 'spire-ascent'];
+    const id = valid.includes(mode) ? mode : 'high-to-low';
+    this._ringDiveCurves = this._ringDiveCurves || {};
     const polar = (r, y, th) => new THREE.Vector3(Math.cos(th) * r, y, Math.sin(th) * r);
-    // Extended 28s C2-continuous Catmull-Rom spline: high center -> golden-spiral dive -> long low-altitude ring skimming
-    const pts = [
-      polar(240, -4.0, -0.44),   // u ~ 0.00: Stage I center overview
-      polar(390, -6.2, -0.39),   // u ~ 0.10
-      polar(560, -8.2, -0.32),   // u ~ 0.18: Stage II dive entry
-      polar(880, -9.8, -0.21),   // u ~ 0.30: Golden spiral dive
-      polar(1180, -11.2, -0.11), // u ~ 0.42: High-speed ground rush
-      polar(1330, -12.1, -0.045),// u ~ 0.54: Stage III flare onset
-      polar(1372, -12.4, 0.005), // u ~ 0.66: Fly past Central Landmark (225.9 km)
-      polar(1372, -12.4, 0.075), // u ~ 0.78: Stage IV sustained low-altitude ring skimming
-      polar(1372, -12.2, 0.145), // u ~ 0.90: Grazing eco-basins & rising ring horizon
-      polar(1372, -12.0, 0.215), // u ~ 1.00: Seamless handoff at full cruise speed
-    ];
-    this._ringDiveCurve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5);
-    return this._ringDiveCurve;
+
+    const specs = {
+      'high-to-low': {
+        id: 'high-to-low',
+        name: '天穹俯冲 2.0',
+        dur: 19.0,
+        pts: [
+          polar(240, -4.0, -0.44),
+          polar(390, -6.2, -0.39),
+          polar(560, -8.2, -0.32),
+          polar(880, -9.8, -0.21),
+          polar(1180, -11.2, -0.11),
+          polar(1330, -12.1, -0.045),
+          polar(1372, -12.4, 0.005),
+          polar(1372, -12.4, 0.075),
+          polar(1372, -12.2, 0.145),
+          polar(1372, -12.0, 0.215),
+        ],
+        evalCam: (u, shipLocal, fwdLocal, r, theta) => {
+          const diveBell = Math.exp(-Math.pow((u - 0.38) / 0.20, 2.0));
+          const fov = 56.0 + 18.0 * diveBell + 6.0 * THREE.MathUtils.smoothstep(u, 0.45, 0.85);
+          const bank = 0.31 * Math.exp(-Math.pow((u - 0.56) / 0.16, 2.0));
+          const thrustBoost = 0.42 + 0.58 * Math.exp(-Math.pow((u - 0.44) / 0.28, 2.0));
+          const inwardLocal = new THREE.Vector3(-Math.cos(theta), 0, -Math.sin(theta)).normalize();
+          const axialLocal = new THREE.Vector3(0, 1, 0);
+          const lowBlend = THREE.MathUtils.smoothstep(u, 0.36, 0.72);
+          const camUpLocal = axialLocal.clone().lerp(inwardLocal, lowBlend).normalize();
+          const sideLocal = new THREE.Vector3().crossVectors(fwdLocal, camUpLocal).normalize();
+          const camLocal = shipLocal.clone()
+            .addScaledVector(fwdLocal, -THREE.MathUtils.lerp(13.0, 10.6, lowBlend))
+            .addScaledVector(camUpLocal, THREE.MathUtils.lerp(3.2, -0.5, lowBlend))
+            .addScaledVector(sideLocal, THREE.MathUtils.lerp(1.6, 2.4, lowBlend));
+          const landmarkLocal = new THREE.Vector3(1386.0, -12.41, 0.0);
+          const lookFwdLocal = shipLocal.clone().addScaledVector(fwdLocal, 155.0);
+          const landmarkFocus = THREE.MathUtils.smoothstep(u, 0.52, 0.66) * (1.0 - THREE.MathUtils.smoothstep(u, 0.68, 0.80));
+          const lookLocal = lookFwdLocal.lerp(landmarkLocal, landmarkFocus * 0.58);
+          return { fov, bank, thrustBoost, camUpLocal, camLocal, lookLocal };
+        },
+      },
+      'portal-entry': {
+        id: 'portal-entry',
+        name: '穿盾破界',
+        dur: 16.0,
+        pts: [
+          polar(1560, -168.0, -0.16),
+          polar(1465, -96.0, -0.115),
+          polar(1388, -42.0, -0.072),
+          polar(1352, -26.0, -0.042),
+          polar(1344, -14.5, -0.014),
+          polar(1366, -12.4, 0.025),
+          polar(1372, -12.4, 0.080),
+        ],
+        evalCam: (u, shipLocal, fwdLocal, r, theta) => {
+          const fov = THREE.MathUtils.lerp(52.0, 68.0, THREE.MathUtils.smoothstep(u, 0.28, 0.75));
+          const bank = -0.22 * Math.sin(u * Math.PI * 1.4);
+          const thrustBoost = 0.55 + 0.45 * Math.sin(u * Math.PI);
+          const inwardLocal = new THREE.Vector3(-Math.cos(theta), 0, -Math.sin(theta)).normalize();
+          const axialLocal = new THREE.Vector3(0, 1, 0);
+          const inBlend = THREE.MathUtils.smoothstep(u, 0.35, 0.75);
+          const camUpLocal = axialLocal.clone().lerp(inwardLocal, inBlend).normalize();
+          const sideLocal = new THREE.Vector3().crossVectors(fwdLocal, camUpLocal).normalize();
+          const camLocal = shipLocal.clone()
+            .addScaledVector(fwdLocal, -11.5)
+            .addScaledVector(camUpLocal, THREE.MathUtils.lerp(2.2, 0.6, inBlend))
+            .addScaledVector(sideLocal, 1.8);
+          const landmarkLocal = new THREE.Vector3(1386.0, -12.41, 0.0);
+          const lookFwd = shipLocal.clone().addScaledVector(fwdLocal, 165.0);
+          const lookLocal = lookFwd.lerp(landmarkLocal, THREE.MathUtils.smoothstep(u, 0.48, 0.82) * 0.52);
+          return { fov, bank, thrustBoost, camUpLocal, camLocal, lookLocal };
+        },
+      },
+      'canyon-skim': {
+        id: 'canyon-skim',
+        name: '峡谷蛇形掠影',
+        dur: 16.0,
+        pts: [
+          polar(1376, -18.5, -0.095),
+          polar(1375, -6.2, -0.055),
+          polar(1377, -17.2, -0.020),
+          polar(1374, -12.4, 0.012),
+          polar(1376, -7.8, 0.048),
+          polar(1374, -16.2, 0.088),
+          polar(1356, -12.0, 0.132),
+        ],
+        evalCam: (u, shipLocal, fwdLocal, r, theta) => {
+          const fov = 66.0 + 4.0 * Math.sin(u * Math.PI);
+          const bank = 0.385 * Math.sin(u * Math.PI * 3.0); // ±22 deg serpentine bank
+          const thrustBoost = 0.78 + 0.22 * Math.sin(u * Math.PI * 2.0);
+          const inwardLocal = new THREE.Vector3(-Math.cos(theta), 0, -Math.sin(theta)).normalize();
+          const sideLocal = new THREE.Vector3().crossVectors(fwdLocal, inwardLocal).normalize();
+          const camLocal = shipLocal.clone()
+            .addScaledVector(fwdLocal, -9.8)
+            .addScaledVector(inwardLocal, 1.45)
+            .addScaledVector(sideLocal, -Math.sin(u * Math.PI * 3.0) * 1.4);
+          const lookLocal = shipLocal.clone().addScaledVector(fwdLocal, 130.0).addScaledVector(inwardLocal, 2.0);
+          return { fov, bank, thrustBoost, camUpLocal: inwardLocal, camLocal, lookLocal };
+        },
+      },
+      'spire-ascent': {
+        id: 'spire-ascent',
+        name: '圣殿螺旋升空',
+        dur: 16.0,
+        pts: [
+          polar(1376, -12.4, -0.022),
+          polar(1240, -6.0, 0.065),
+          polar(980, 14.0, 0.22),
+          polar(740, 48.0, 0.45),
+          polar(560, 96.0, 0.70),
+          polar(520, 145.0, 0.92),
+        ],
+        evalCam: (u, shipLocal, fwdLocal, r, theta) => {
+          const fov = THREE.MathUtils.lerp(58.0, 46.0, THREE.MathUtils.smoothstep(u, 0.25, 0.90));
+          const bank = -0.26 * Math.sin(u * Math.PI);
+          const thrustBoost = 0.65;
+          const inwardLocal = new THREE.Vector3(-Math.cos(theta), 0, -Math.sin(theta)).normalize();
+          const axialLocal = new THREE.Vector3(0, 1, 0);
+          const outBlend = THREE.MathUtils.smoothstep(u, 0.25, 0.72);
+          const camUpLocal = inwardLocal.clone().lerp(axialLocal, outBlend).normalize();
+          const sideLocal = new THREE.Vector3().crossVectors(fwdLocal, camUpLocal).normalize();
+          const camLocal = shipLocal.clone()
+            .addScaledVector(fwdLocal, -11.8)
+            .addScaledVector(camUpLocal, 2.6)
+            .addScaledVector(sideLocal, 2.0);
+          const landmarkLocal = new THREE.Vector3(1386.0, -12.41, 0.0);
+          const ringCenterLocal = new THREE.Vector3(0, 0, 0);
+          const lookBack = landmarkLocal.clone().lerp(ringCenterLocal, THREE.MathUtils.smoothstep(u, 0.45, 0.95));
+          const lookFwd = shipLocal.clone().addScaledVector(fwdLocal, 140.0);
+          const lookLocal = lookFwd.lerp(lookBack, THREE.MathUtils.smoothstep(u, 0.18, 0.78) * 0.82);
+          return { fov, bank, thrustBoost, camUpLocal, camLocal, lookLocal };
+        },
+      },
+    };
+
+    const spec = specs[id];
+    if (!this._ringDiveCurves[id]) {
+      this._ringDiveCurves[id] = new THREE.CatmullRomCurve3(spec.pts, false, 'centripetal', 0.5);
+    }
+    return { ...spec, curve: this._ringDiveCurves[id] };
   }
 
-  #evalRingHighToLowDive(uRaw) {
+  #evalRingDive(mode, uRaw) {
     const u = THREE.MathUtils.clamp(uRaw, 0, 1);
-    const curve = this.#getRingDiveCurve();
-    const shipLocal = curve.getPointAt(u);
-    const fwdLocal = curve.getTangentAt(u).normalize();
+    const spec = this.#getRingDiveSpec(mode);
+    const shipLocal = spec.curve.getPointAt(u);
+    const fwdLocal = spec.curve.getTangentAt(u).normalize();
+    const theta = Math.atan2(shipLocal.z, shipLocal.x);
+    const r = Math.hypot(shipLocal.x, shipLocal.z);
 
-    // Smooth global C2 parameter curves (peak FOV 74 during dive, settled 62 during low-altitude skimming)
-    const diveBell = Math.exp(-Math.pow((u - 0.38) / 0.20, 2.0));
-    const fov = 56.0 + 18.0 * diveBell + 6.0 * THREE.MathUtils.smoothstep(u, 0.45, 0.85);
-    const bank = 0.31 * Math.exp(-Math.pow((u - 0.56) / 0.16, 2.0));
-    const thrustBoost = 0.42 + 0.58 * Math.exp(-Math.pow((u - 0.44) / 0.28, 2.0));
+    const camEval = spec.evalCam(u, shipLocal, fwdLocal, r, theta);
 
     this.colonyStationGroup?.updateMatrixWorld(true);
     this.homeportRingRoot.updateMatrixWorld(true);
@@ -5636,36 +5894,17 @@ export class ExploreScene {
 
     const shipWorld = shipLocal.clone().applyMatrix4(mW);
     const fwdWorld = fwdLocal.clone().transformDirection(mW).normalize();
-
-    const theta = Math.atan2(shipLocal.z, shipLocal.x);
-    const r = Math.hypot(shipLocal.x, shipLocal.z);
-    const inwardLocal = new THREE.Vector3(-Math.cos(theta), 0, -Math.sin(theta)).normalize();
-    const axialLocal = new THREE.Vector3(0, 1, 0);
-    const lowBlend = THREE.MathUtils.smoothstep(u, 0.36, 0.72);
-    const camUpLocal = axialLocal.clone().lerp(inwardLocal, lowBlend).normalize();
-    const camUpWorld = camUpLocal.transformDirection(mW).normalize();
-
-    const sideLocal = new THREE.Vector3().crossVectors(fwdLocal, camUpLocal).normalize();
-    const camDist = THREE.MathUtils.lerp(13.0, 10.6, lowBlend);
-    const camElev = THREE.MathUtils.lerp(3.2, -0.5, lowBlend);
-    const camSide = THREE.MathUtils.lerp(1.6, 2.4, lowBlend);
-    const camLocal = shipLocal.clone()
-      .addScaledVector(fwdLocal, -camDist)
-      .addScaledVector(camUpLocal, camElev)
-      .addScaledVector(sideLocal, camSide);
-    const camWorld = camLocal.applyMatrix4(mW);
-
-    const landmarkLocal = new THREE.Vector3(1386.0, -12.41, 0.0);
-    const lookFwdLocal = shipLocal.clone().addScaledVector(fwdLocal, 155.0);
-    const landmarkFocus = THREE.MathUtils.smoothstep(u, 0.52, 0.66) * (1.0 - THREE.MathUtils.smoothstep(u, 0.68, 0.80));
-    const lookLocal = lookFwdLocal.lerp(landmarkLocal, landmarkFocus * 0.58);
-    const lookWorld = lookLocal.applyMatrix4(mW);
+    const camUpWorld = camEval.camUpLocal.clone().transformDirection(mW).normalize();
+    const camWorld = camEval.camLocal.clone().applyMatrix4(mW);
+    const lookWorld = camEval.lookLocal.clone().applyMatrix4(mW);
 
     return {
+      mode: spec.id,
+      name: spec.name,
       u,
-      fov,
-      bank,
-      thrustBoost,
+      fov: camEval.fov,
+      bank: camEval.bank,
+      thrustBoost: camEval.thrustBoost,
       shipWorld,
       fwdWorld,
       camWorld,
@@ -5677,7 +5916,7 @@ export class ExploreScene {
     };
   }
 
-  #applyRingHighToLowDivePose(pose) {
+  #applyRingDivePose(pose) {
     this.shipPos.copy(pose.shipWorld);
     this.shipGroup.position.copy(pose.shipWorld);
     this.shipYaw = Math.atan2(-pose.fwdWorld.x, -pose.fwdWorld.z);
@@ -5686,23 +5925,36 @@ export class ExploreScene {
     this.shipGroup.rotation.set(this.shipPitch, this.shipYaw, this.shipRoll, 'YXZ');
     this.camera.fov = pose.fov;
     this.camera.updateProjectionMatrix();
+    if (pose.mode === 'portal-entry' && pose.u >= 0.30 && pose.u <= 0.62) {
+      const flashEnv = Math.sin(((pose.u - 0.30) / 0.32) * Math.PI);
+      if (flashEnv > 0.35 && !this._portalAudioPlayed) {
+        this._portalAudioPlayed = true;
+        this.onPortalCross?.();
+      }
+      this.ringEntryCrossFlash = Math.max(this.ringEntryCrossFlash || 0, flashEnv);
+    } else if (pose.u < 0.25) {
+      this._portalAudioPlayed = false;
+    }
   }
 
-  startRingHighToLowDive() {
+  startRingDive(mode = 'high-to-low') {
     if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
     if (!this.homeportRingRoot) return false;
+    const spec = this.#getRingDiveSpec(mode);
     this.colonyView = null;
     this.dockedAtPort = false;
     this.diveState = null;
     this.undockState.active = false;
     this.telescopeTarget = null;
     this.sysIntro.active = false;
+    this._portalAudioPlayed = false;
     this.lockedWonderId = 'imp-station';
     this.setCameraMode('cruise');
     this.setImpulse(0);
-    this.ringDive = { active: true, u: 0, dur: 28.0, paused: false };
-    const pose = this.#evalRingHighToLowDive(0);
-    this.#applyRingHighToLowDivePose(pose);
+    this.ringDive = { active: true, mode: spec.id, name: spec.name, u: 0, dur: spec.dur, paused: false, r: 240 };
+    const pose = this.#evalRingDive(spec.id, 0);
+    this.ringDive.r = pose.r;
+    this.#applyRingDivePose(pose);
     this.camera.position.copy(pose.camWorld);
     this._camLookTarget.copy(pose.lookWorld);
     this.camera.up.copy(pose.camUpWorld);
@@ -5711,7 +5963,14 @@ export class ExploreScene {
     return true;
   }
 
-  stopRingHighToLowDive() {
+  cycleRingDiveMode() {
+    const order = ['high-to-low', 'portal-entry', 'canyon-skim', 'spire-ascent'];
+    const cur = this.ringDive?.active ? this.ringDive.mode : null;
+    const next = cur ? order[(order.indexOf(cur) + 1) % order.length] : order[0];
+    return this.startRingDive(next);
+  }
+
+  stopRingDive() {
     if (!this.ringDive?.active) return false;
     this.ringDive.active = false;
     this.ringDive.paused = false;
@@ -5721,9 +5980,10 @@ export class ExploreScene {
     return true;
   }
 
-  seekRingHighToLowDive(u) {
+  seekRingDive(mode, u) {
     if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
     if (!this.homeportRingRoot) return null;
+    const spec = this.#getRingDiveSpec(mode);
     this.colonyView = null;
     this.dockedAtPort = false;
     this.diveState = null;
@@ -5733,17 +5993,20 @@ export class ExploreScene {
     this.setCameraMode('cruise');
     this.setImpulse(0);
     const clamped = THREE.MathUtils.clamp(Number(u) || 0, 0, 1);
-    this.ringDive = { active: true, u: clamped, dur: 28.0, paused: true };
-    const pose = this.#evalRingHighToLowDive(clamped);
-    this.#applyRingHighToLowDivePose(pose);
+    const pose = this.#evalRingDive(spec.id, clamped);
+    this.ringDive = { active: true, mode: spec.id, name: spec.name, u: clamped, dur: spec.dur, paused: true, r: pose.r };
+    this.#applyRingDivePose(pose);
     this.camera.position.copy(pose.camWorld);
     this._camLookTarget.copy(pose.lookWorld);
     this.camera.up.copy(pose.camUpWorld);
     this.camera.lookAt(this._camLookTarget);
     this.onStateChange?.(this.getStatus());
     return {
+      mode: pose.mode,
+      name: pose.name,
       u: pose.u,
       r: Number(pose.r.toFixed(1)),
+      altKm: Math.max(0, Math.round((1390 - pose.r) * 10)),
       y: Number(pose.y.toFixed(2)),
       theta: Number(pose.theta.toFixed(3)),
       fov: Number(pose.fov.toFixed(1)),
@@ -5751,9 +6014,153 @@ export class ExploreScene {
     };
   }
 
+  startRingHighToLowDive() { return this.startRingDive('high-to-low'); }
+  stopRingHighToLowDive() { return this.stopRingDive(); }
+  seekRingHighToLowDive(u) { return this.seekRingDive('high-to-low', u); }
+
+  #getWonderDiveContext() {
+    return {
+      THREE,
+      wonders: this.wonderMeshes.map((w) => ({ id: w.spec.id, pos: w.spec.pos, mesh: w.mesh })),
+    };
+  }
+
+  #applyWonderDivePose(pose) {
+    if (!pose) return;
+    this.shipPos.copy(pose.shipWorld);
+    this.shipGroup.position.copy(this.shipPos);
+    const fwd = pose.fwdWorld;
+    this.shipYaw = Math.atan2(-fwd.x, -fwd.z);
+    this.shipPitch = THREE.MathUtils.clamp(Math.asin(THREE.MathUtils.clamp(fwd.y, -0.95, 0.95)), -1.25, 1.25);
+    this.shipRoll = pose.bank || 0;
+    this.shipManualRoll = 0;
+    this.shipGroup.rotation.set(this.shipPitch, this.shipYaw, this.shipRoll, 'YXZ');
+    this.shipForward.copy(fwd);
+    this.camera.fov = pose.fov || 58;
+    this.camera.updateProjectionMatrix();
+  }
+
+  startWonderDive(mode = null) {
+    if (this.currentSystemId === 'imperial-core') {
+      return this.startRingDive(mode || 'high-to-low');
+    }
+    const resolved = mode && DIVE_MODES[mode]?.systemId === this.currentSystemId
+      ? mode
+      : getSystemDefaultDive(this.currentSystemId);
+    if (!resolved) return false;
+    const meta = DIVE_MODES[resolved];
+    const pose = sampleWonderDive(this.currentSystemId, resolved, 0, this.#getWonderDiveContext());
+    if (!pose) return false;
+
+    this.colonyView = null;
+    this.dockedAtPort = false;
+    this.diveState = null;
+    this.undockState.active = false;
+    this.telescopeTarget = null;
+    this.sysIntro.active = false;
+    this.ringDive.active = false;
+    this.flightController?.disengageApproach();
+    this.setCameraMode('cruise');
+    this.setImpulse(0);
+
+    this.wonderDive = {
+      active: true,
+      systemId: this.currentSystemId,
+      mode: meta.id,
+      name: meta.name,
+      u: 0,
+      dur: meta.dur || 17.0,
+      paused: false,
+      fov: pose.fov || 56,
+    };
+    this.#applyWonderDivePose(pose);
+    this.camera.position.copy(pose.camWorld);
+    this._camLookTarget.copy(pose.lookWorld);
+    this.camera.up.copy(pose.camUpWorld || this.worldUp);
+    this.camera.lookAt(this._camLookTarget);
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
+  stopWonderDive() {
+    const stoppedRing = this.stopRingDive();
+    if (!this.wonderDive?.active) return stoppedRing;
+    this.wonderDive.active = false;
+    this.wonderDive.paused = false;
+    this.shipRoll = 0;
+    this.camera.up.copy(this.worldUp);
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
+  seekWonderDive(systemId, mode, u) {
+    const targetSys = systemId || this.currentSystemId;
+    if (targetSys === 'imperial-core') {
+      return this.seekRingDive(mode || 'high-to-low', u);
+    }
+    if (this.currentSystemId !== targetSys) {
+      this.loadSystem(targetSys);
+    }
+    const resolved = mode && DIVE_MODES[mode]?.systemId === targetSys
+      ? mode
+      : getSystemDefaultDive(targetSys);
+    if (!resolved) return null;
+    const meta = DIVE_MODES[resolved];
+    const clamped = THREE.MathUtils.clamp(Number(u) || 0, 0, 1);
+    const pose = sampleWonderDive(targetSys, resolved, clamped, this.#getWonderDiveContext());
+    if (!pose) return null;
+
+    this.colonyView = null;
+    this.dockedAtPort = false;
+    this.diveState = null;
+    this.undockState.active = false;
+    this.telescopeTarget = null;
+    this.sysIntro.active = false;
+    this.ringDive.active = false;
+    this.flightController?.disengageApproach();
+    this.setCameraMode('cruise');
+    this.setImpulse(0);
+
+    this.wonderDive = {
+      active: true,
+      systemId: targetSys,
+      mode: meta.id,
+      name: meta.name,
+      u: clamped,
+      dur: meta.dur || 17.0,
+      paused: true,
+      fov: pose.fov || 58,
+    };
+    this.#applyWonderDivePose(pose);
+    this.camera.position.copy(pose.camWorld);
+    this._camLookTarget.copy(pose.lookWorld);
+    this.camera.up.copy(pose.camUpWorld || this.worldUp);
+    this.camera.lookAt(this._camLookTarget);
+    this.onStateChange?.(this.getStatus());
+    return {
+      systemId: targetSys,
+      mode: meta.id,
+      name: meta.name,
+      u: clamped,
+      fov: Number((pose.fov || 58).toFixed(1)),
+      bankDeg: Number(THREE.MathUtils.radToDeg(pose.bank || 0).toFixed(1)),
+    };
+  }
+
+  triggerResonanceBeacon(id = null) {
+    if (!this.resonanceController) return null;
+    const targetId = id || RESONANCE_BEACON_SPECS[0]?.id;
+    return this.resonanceController.triggerResonance(targetId);
+  }
+
   // 跨尺度滚轮无缝升降维（星舰巡航 <-> 整个星系全景 <-> 3D 四旋臂银河河系）
   handleWheel(deltaY) {
-    if (this.warpState !== 'idle' || this.cameraMode === 'scenic') return;
+    if (this.warpState !== 'idle') return;
+    if (this.cameraMode === 'scenic') {
+      const factor = deltaY > 0 ? 1.10 : 0.90;
+      this.scenicDist = THREE.MathUtils.clamp((this.scenicDist || 4.6) * factor, 2.8, 18.0);
+      return;
+    }
     if (this.diveState?.active) this.diveState = null;
     if (this.cameraMode === 'bridge') {
       if (deltaY > 0) {
@@ -6178,16 +6585,38 @@ export class ExploreScene {
     this.landingShuttle = shuttle;
     this.shipGroup.add(shuttle);
     if (this.shuttleUrl) getSharedGLTFLoader().load(this.shuttleUrl, ({ scene: detail }) => {
+      const info = this.#applyElysanthemDialect(detail, { pearlEmissive: 1.18, pearlEnv: 1.55 });
       const bounds = new THREE.Box3().setFromObject(detail);
       const center = bounds.getCenter(new THREE.Vector3());
-      const length = bounds.getSize(new THREE.Vector3()).z;
-      if (!Number.isFinite(length) || length <= 0) return;
-      const scale = 2.19 / length;
+      const size = bounds.getSize(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z);
+      if (!Number.isFinite(maxDim) || maxDim <= 0) return;
+      const scale = 2.45 / maxDim;
       detail.scale.multiplyScalar(scale);
       detail.position.addScaledVector(center, -scale);
       shuttle.clear();
       shuttle.add(detail);
       shuttle.userData.detailed = true;
+
+      // 为白玉水滴登陆梭独立旋转外环添加优雅自转动画
+      const outerRing = detail.getObjectByName('Shuttle_OuterRing');
+      if (outerRing) {
+        let phase = 0;
+        this.animatedObjects.push({
+          update(dt) {
+            phase += dt;
+            outerRing.rotation.y += dt * 0.95;
+            outerRing.rotation.x = Math.sin(phase * 1.1) * 0.09;
+          },
+        });
+      }
+      this.celestialAssetReport.elysanthemShuttle = {
+        loaded: true,
+        meshes: info.meshCount,
+        materials: info.materials,
+        hasOuterRing: Boolean(outerRing),
+      };
+
       hull.geometry.dispose();
       canopy.geometry.dispose();
       armor.dispose();
@@ -6203,20 +6632,352 @@ export class ExploreScene {
     this.keyboardYawRate = 0;
     this.keyboardPitchRate = 0;
     this.keyboardRollRate = 0;
+    this.flightController?.clearSteeringRates();
   }
 
   steerShip(dx, dy) {
     if (this.warpState !== 'idle' || !['cruise', 'bridge', 'flyby'].includes(this.cameraMode)) return false;
     this.beginManualFlight();
     this.clearSteeringRates();
-    this.shipYaw -= dx * 0.004;
-    this.shipPitch = THREE.MathUtils.clamp(this.shipPitch - dy * 0.004, -1.55, 1.55);
+    const att = { yaw: this.shipYaw, pitch: this.shipPitch };
+    if (this.flightController) {
+      this.flightController.applyPointerSteer(dx, dy, att, 0.004);
+      this.shipYaw = att.yaw;
+      this.shipPitch = att.pitch;
+    } else {
+      this.shipYaw -= dx * 0.004;
+      this.shipPitch = THREE.MathUtils.clamp(this.shipPitch - dy * 0.004, -1.55, 1.55);
+    }
     return true;
+  }
+
+  /**
+   * 启动全星系目标自动对齐与平滑巡航飞近（Autopilot / Approach Assist）。
+   * 支持在外部巡航视角（cruise）与内部全景控制视角（bridge）下无缝运行。
+   * @param {string} [wonderId] 若省略，自动选取当前锁定目标或最近的下一个奇观
+   */
+  approachWonder(wonderId = null) {
+    if (this.warpState !== 'idle' || !this.wonderMeshes.length) return null;
+    let item = wonderId ? this.wonderMeshes.find((w) => w.spec.id === wonderId) : null;
+    if (!item && this.lockedWonderId) {
+      item = this.wonderMeshes.find((w) => w.spec.id === this.lockedWonderId);
+    }
+    if (!item) {
+      // 选取视野前方或距离适中的下一个星系奇观
+      let best = null;
+      let bestScore = Infinity;
+      const wp = new THREE.Vector3();
+      for (const w of this.wonderMeshes) {
+        w.mesh.getWorldPosition(wp);
+        const d = wp.distanceTo(this.shipPos);
+        if (d < 28) continue;
+        if (d < bestScore) {
+          bestScore = d;
+          best = w;
+        }
+      }
+      item = best ?? this.wonderMeshes[0];
+    }
+    if (!item) return null;
+    const wp = new THREE.Vector3();
+    item.mesh.getWorldPosition(wp);
+    const r = item.spec.radius || 18;
+    const standOff = item.spec.isStation
+      ? (item.spec.isOutpost ? 34 : 62)
+      : (item.spec.isElysanthem ? 142 : Math.max(28, r * 2.35 + 16));
+
+    this.dockedAtPort = false;
+    this.colonyView = null;
+    this.diveState = null;
+    this.undockState.active = false;
+    if (this.ringDive?.active) this.ringDive.active = false;
+    if (this.telescopeTarget) this.exitTelescope();
+    if (!['cruise', 'bridge', 'flyby'].includes(this.cameraMode)) this.setCameraMode('cruise');
+
+    this.lockedWonderId = item.spec.id;
+    this.flightController.engageApproach({
+      id: item.spec.id,
+      name: item.spec.name,
+      position: { x: wp.x, y: wp.y, z: wp.z },
+      radius: r,
+      standOff,
+    });
+    this.onStateChange?.(this.getStatus());
+    return { id: item.spec.id, name: item.spec.name, standOff };
+  }
+
+  stopApproach() {
+    const stopped = Boolean(this.flightController?.disengageApproach());
+    if (stopped) this.onStateChange?.(this.getStatus());
+    return stopped;
+  }
+
+  getFlightTelemetry() {
+    return this.flightController?.getTelemetry() ?? null;
+  }
+
+  #disposePlanetAtmospheres() {
+    for (const d of this.planetAtmoDisposables || []) {
+      d?.dispose?.();
+    }
+    this.planetAtmoDisposables = [];
+    this.planetAtmoUpdaters = [];
+  }
+
+  #syncOrbitalBodies(spec, starPos) {
+    const bodies = [];
+    const seen = new Set();
+    const wp = new THREE.Vector3();
+
+    for (const item of this.wonderMeshes) {
+      const s = item.spec;
+      if (!s || s.isAsteroidBelt || s.isComet || seen.has(s.id)) continue;
+      seen.add(s.id);
+      item.mesh.getWorldPosition(wp);
+      const effScale = item.mesh.scale?.x ?? 1;
+      const effRadius = Math.max(4, (s.radius || 14) * effScale);
+      bodies.push({
+        id: s.id,
+        name: s.name || s.id,
+        pos: { x: wp.x, y: wp.y, z: wp.z },
+        radius: effRadius,
+        planetType: s.planetType || null,
+        isBlackHole: Boolean(s.isBlackHole || spec.isBlackHole && s.id === 'bh-core'),
+        isStarAnchor: Boolean(s.isStarAnchor || s.isDysonAnchor),
+        isPulsar: Boolean(s.isPulsar),
+        isStation: Boolean(s.isStation),
+        isElysanthem: Boolean(s.isElysanthem),
+        mesh: item.mesh,
+      });
+    }
+
+    // 确保中心主恒星/黑洞在重力井列表中
+    if (!bodies.some((b) => b.isStarAnchor || b.isBlackHole)) {
+      bodies.unshift({
+        id: `${spec.id}-star`,
+        name: spec.name,
+        pos: { x: starPos.x, y: starPos.y, z: starPos.z },
+        radius: spec.starRadius || 54,
+        isStarAnchor: !spec.isBlackHole,
+        isBlackHole: Boolean(spec.isBlackHole),
+      });
+    }
+
+    this.orbitalController.setBodies(bodies);
+    this.spacetimeGrid.configureSystem(bodies, starPos);
+    this.lastOrbitalTelemetry = this.orbitalController.getTelemetry({
+      position: this.shipPos,
+      velocity: this.flightVelocity,
+    });
+  }
+
+  #findNearestOrbitBody(preferNonHost = false) {
+    const bodies = this.orbitalController?.bodies || [];
+    if (!bodies.length) return null;
+    const hostId = this.orbitalController.hostBody?.id;
+    let best = null;
+    let bestScore = Infinity;
+    for (const b of bodies) {
+      if (preferNonHost && b.id === hostId) continue;
+      if (!b.planetType && !b.isBlackHole && !b.isStarAnchor && !b.isElysanthem && !b.isStation) continue;
+      const d = Math.hypot(this.shipPos.x - b.pos.x, this.shipPos.y - b.pos.y, this.shipPos.z - b.pos.z) - b.radius;
+      const bias = b.planetType ? 0.65 : 1.0;
+      const score = Math.max(1, d) * bias;
+      if (score < bestScore) {
+        bestScore = score;
+        best = b;
+      }
+    }
+    return best || bodies[0];
+  }
+
+  enterOrbit(bodyId = null, options = {}) {
+    if (this.warpState !== 'idle') return null;
+    const target = bodyId
+      ? (this.orbitalController.bodies.find((b) => b.id === bodyId) || this.#findNearestOrbitBody(false))
+      : this.#findNearestOrbitBody(false);
+    if (!target) return null;
+
+    this.colonyView = null;
+    this.dockedAtPort = false;
+    this.diveState = null;
+    this.undockState.active = false;
+    this.ringDive.active = false;
+    this.wonderDive.active = false;
+    this.flightController?.disengageApproach();
+    if (this.telescopeTarget) this.exitTelescope();
+    if (!['cruise', 'bridge'].includes(this.cameraMode)) this.setCameraMode('cruise');
+
+    const targetPos = new THREE.Vector3(target.pos.x, target.pos.y, target.pos.z);
+    // 将默认入轨点智能放置于向阳晨昏线侧且远离母港/神堡巨构的开阔深空象限
+    if (!options.preservePosition) {
+      const sunDir = this.sunKeyLight.position.clone().sub(targetPos).normalize();
+      let preferredDir;
+      if (target.id === 'imp-ecum') {
+        // 避开 -X 侧的神堡星港 (-12,5,-152) 与母港巨环 (-2150,140,-320)，取 +X/+Y/-Z 开阔向阳晨昏象限
+        preferredDir = new THREE.Vector3(0.56, 0.42, -0.71).normalize();
+      } else {
+        const upRef = new THREE.Vector3(0, 1, 0);
+        const sideDir = new THREE.Vector3().crossVectors(sunDir, upRef);
+        if (sideDir.lengthSq() < 1e-4) sideDir.set(1, 0, 0);
+        sideDir.normalize();
+        // 位于恒星光照 65° 晨昏线上斜象限，兼顾蓝天白云日面与晚霞夜面
+        preferredDir = sunDir.clone().multiplyScalar(0.42).addScaledVector(sideDir, 0.80).addScaledVector(upRef, 0.42).normalize();
+      }
+      const rInit = target.radius * (options.altitudeRatio ?? 1.26);
+      this.shipPos.copy(targetPos).addScaledVector(preferredDir, rInit);
+    }
+
+    const shipState = {
+      position: this.shipPos,
+      velocity: this.flightVelocity,
+      yaw: this.shipYaw,
+      pitch: this.shipPitch,
+      roll: this.shipRoll,
+    };
+    const ok = this.orbitalController.enterParkingOrbit(target.id, shipState, {
+      altitudeRatio: options.altitudeRatio ?? 1.26,
+      ...options,
+    });
+    if (!ok) return null;
+    this.shipYaw = shipState.yaw;
+    this.shipPitch = shipState.pitch;
+    this.shipRoll = shipState.roll;
+    this.shipGroup.position.copy(this.shipPos);
+    this.shipGroup.rotation.set(this.shipPitch, this.shipYaw, this.shipRoll, 'YXZ');
+    this.lockedWonderId = target.id;
+    this.lastOrbitalTelemetry = this.orbitalController.getTelemetry(shipState);
+    this.onOrbitalEvent?.({ type: 'enter-orbit', body: target, telemetry: this.lastOrbitalTelemetry });
+    this.onStateChange?.(this.getStatus());
+    return this.lastOrbitalTelemetry;
+  }
+
+  launchFromPlanet(bodyId = null) {
+    if (this.warpState !== 'idle') return null;
+    const target = bodyId
+      ? (this.orbitalController.bodies.find((b) => b.id === bodyId) || this.#findNearestOrbitBody(false))
+      : this.#findNearestOrbitBody(false);
+    if (!target) return null;
+
+    this.colonyView = null;
+    this.dockedAtPort = false;
+    this.diveState = null;
+    this.undockState.active = false;
+    this.ringDive.active = false;
+    this.wonderDive.active = false;
+    this.flightController?.disengageApproach();
+    if (!['cruise', 'bridge'].includes(this.cameraMode)) this.setCameraMode('cruise');
+
+    const shipState = {
+      position: this.shipPos,
+      velocity: this.flightVelocity,
+      yaw: this.shipYaw,
+      pitch: this.shipPitch,
+      roll: this.shipRoll,
+    };
+    const ok = this.orbitalController.launchFromPlanet(target.id, shipState);
+    if (!ok) return null;
+    this.shipYaw = shipState.yaw;
+    this.shipPitch = shipState.pitch;
+    this.shipRoll = shipState.roll;
+    this.lockedWonderId = target.id;
+    this.lastOrbitalTelemetry = this.orbitalController.getTelemetry(shipState);
+    this.onOrbitalEvent?.({ type: 'launch', body: target, telemetry: this.lastOrbitalTelemetry });
+    this.onStateChange?.(this.getStatus());
+    return this.lastOrbitalTelemetry;
+  }
+
+  startEscapeBurn(targetId = null) {
+    if (this.warpState !== 'idle') return null;
+    const shipState = {
+      position: this.shipPos,
+      velocity: this.flightVelocity,
+      yaw: this.shipYaw,
+      pitch: this.shipPitch,
+      roll: this.shipRoll,
+    };
+    if (this.orbitalController.state === ORBITAL_STATES.FREE) {
+      this.enterOrbit(null);
+    }
+    const target = targetId
+      ? this.orbitalController.bodies.find((b) => b.id === targetId)
+      : this.#findNearestOrbitBody(true);
+    if (!target) return null;
+
+    const ok = this.orbitalController.startEscapeBurn(target.id, shipState);
+    if (!ok) return null;
+    this.lastOrbitalTelemetry = this.orbitalController.getTelemetry(shipState);
+    this.onOrbitalEvent?.({ type: 'escape-burn', body: target, telemetry: this.lastOrbitalTelemetry });
+    this.onStateChange?.(this.getStatus());
+    return this.lastOrbitalTelemetry;
+  }
+
+  triggerGravitySlingshot() {
+    if (this.warpState !== 'idle') return null;
+    const ok = this.orbitalController.triggerGravitySlingshot();
+    if (!ok) return null;
+    this.lastOrbitalTelemetry = this.orbitalController.getTelemetry({
+      position: this.shipPos,
+      velocity: this.flightVelocity,
+    });
+    this.onOrbitalEvent?.({ type: 'slingshot', telemetry: this.lastOrbitalTelemetry });
+    this.onStateChange?.(this.getStatus());
+    return this.lastOrbitalTelemetry;
+  }
+
+  triggerMetricSurf() {
+    if (this.warpState !== 'idle') return null;
+    const ok = this.orbitalController.triggerMetricSurf();
+    if (!ok) return null;
+    this.lastOrbitalTelemetry = this.orbitalController.getTelemetry({
+      position: this.shipPos,
+      velocity: this.flightVelocity,
+    });
+    this.onOrbitalEvent?.({ type: 'metric-surf', telemetry: this.lastOrbitalTelemetry });
+    this.onStateChange?.(this.getStatus());
+    return this.lastOrbitalTelemetry;
+  }
+
+  disengageOrbit() {
+    if (this.orbitalController.state === ORBITAL_STATES.FREE) return false;
+    this.orbitalController.disengage();
+    this.lastOrbitalTelemetry = this.orbitalController.getTelemetry({
+      position: this.shipPos,
+      velocity: this.flightVelocity,
+    });
+    this.onOrbitalEvent?.({ type: 'disengage', telemetry: this.lastOrbitalTelemetry });
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
+  setSpacetimeGridMode(mode) {
+    this.spacetimeGrid.setVisibilityMode(mode);
+    this.onStateChange?.(this.getStatus());
+    return this.spacetimeGrid.visibilityMode;
+  }
+
+  cycleSpacetimeGridMode() {
+    const order = ['auto', 'on', 'off'];
+    const idx = order.indexOf(this.spacetimeGrid.visibilityMode);
+    return this.setSpacetimeGridMode(order[(idx + 1) % order.length]);
+  }
+
+  getOrbitalTelemetry() {
+    return this.lastOrbitalTelemetry || this.orbitalController.getTelemetry({
+      position: this.shipPos,
+      velocity: this.flightVelocity,
+    });
+  }
+
+  getBridgeMetrics() {
+    return this.interiorBridge?.getMetrics() ?? null;
   }
 
   beginManualFlight() {
     this.dockedAtPort = false;
     if (this.ringDive?.active) this.ringDive.active = false;
+    if (this.wonderDive?.active) this.wonderDive.active = false;
+    this.flightController?.disengageApproach();
     this.handoffManualOrbit();
     this.diveState = null;
     this.lockedWonderId = null;
@@ -6290,15 +7051,30 @@ export class ExploreScene {
       ringEntryBlend: Number(this.ringEntryBlend.toFixed(2)),
       ringEntryInAir: this.ringEntryInAir,
       ringDiveActive: Boolean(this.ringDive?.active),
+      ringDiveMode: this.ringDive?.mode || 'high-to-low',
+      ringDiveName: this.ringDive?.name || '天穹俯冲 2.0',
       ringDivePhase: Number((this.ringDive?.u || 0).toFixed(3)),
+      ringDiveAltitudeKm: Math.max(0, Math.round((1390 - (this.ringDive?.r ?? 1390)) * 10)),
+      wonderDiveActive: Boolean(this.wonderDive?.active),
+      wonderDiveMode: this.wonderDive?.mode || null,
+      wonderDiveName: this.wonderDive?.name || '',
+      hasSystemDive: Boolean(getSystemDefaultDive(this.currentSystemId)),
+      activeDiveActive: Boolean(this.ringDive?.active || this.wonderDive?.active),
+      activeDiveName: this.wonderDive?.active ? this.wonderDive.name : (this.ringDive?.name || '天穹俯冲 2.0'),
       timeScale: this.timeScale,
       showDeepSpace: this.showDeepSpace,
       telescopeTargetId: this.telescopeTarget?.id ?? null,
       orbitCount: this.orbitBodies.length,
       discoveredCount: this.discoveredIds.size,
+      archiveSummary: this.archiveStore?.getSummary() ?? { discoveredWonders: this.discoveredIds.size, resonatedBeacons: 0, totalBeacons: 5 },
       weaponMode: this.weaponMode,
       craterCount: this.craterCount,
       lastStrikeTarget: this.lastStrikeInfo?.targetName ?? null,
+      flightTelemetry: this.flightController?.getTelemetry() ?? null,
+      bridgeMetrics: this.interiorBridge?.getMetrics() ?? null,
+      orbitalState: this.orbitalController?.state ?? ORBITAL_STATES.FREE,
+      orbitalTelemetry: this.getOrbitalTelemetry(),
+      spacetimeGridMode: this.spacetimeGrid?.visibilityMode ?? 'auto',
       pos: { x: Number(this.shipPos.x.toFixed(1)), y: Number(this.shipPos.y.toFixed(1)), z: Number(this.shipPos.z.toFixed(1)) },
     };
   }
@@ -6313,40 +7089,95 @@ export class ExploreScene {
     this.bloomPass.setSize(w, h);
   }
 
-  advanceFlight(elapsed, input, { yaw, pitch, roll, forward, right, up, braking }) {
-    const dt = 1 / 120;
-    if (this.flightRemainder === 0) this.previousFlightPos.copy(this.shipPos);
-    this.flightRemainder += Math.min(0.2, elapsed);
-    while (this.flightRemainder + 1e-10 >= dt) {
-      this.previousFlightPos.copy(this.shipPos);
-      const angularScale = input.fine ? 0.36 : 1;
-      const diagonalScale = yaw && pitch ? Math.SQRT1_2 : 1;
-      const response = 1 - Math.exp(-dt * 11);
-      // Ramp into a hold, then stop turning as soon as the key is released.
-      this.keyboardYawRate = yaw ? THREE.MathUtils.lerp(this.keyboardYawRate, yaw * 1.9 * angularScale * diagonalScale, response) : 0;
-      this.keyboardPitchRate = pitch ? THREE.MathUtils.lerp(this.keyboardPitchRate, pitch * 1.55 * angularScale * diagonalScale, response) : 0;
-      this.keyboardRollRate = roll ? THREE.MathUtils.lerp(this.keyboardRollRate, roll * 1.52 * angularScale, response) : 0;
-      this.shipYaw += this.keyboardYawRate * dt;
-      this.shipPitch = THREE.MathUtils.clamp(this.shipPitch + this.keyboardPitchRate * dt, -1.55, 1.55);
-      this.shipRoll += this.keyboardRollRate * dt;
-      this.flightEuler.set(this.shipPitch, this.shipYaw, this.shipRoll);
-      this.flightAttitude.setFromEuler(this.flightEuler);
-      this.shipForward.set(0, 0, -1).applyQuaternion(this.flightAttitude);
-      const cruise = this.impulseSpeeds[this.impulseLevel];
-      const speedLimit = this.carrierAtBerth ? (input.fine ? 2 : 18) : (input.fine ? 4 : Math.max(12, cruise));
-      const lateralSpeed = Math.min(speedLimit, 9);
-      const requestedSpeed = forward < 0 ? -lateralSpeed : Math.min(speedLimit, input.forward ? speedLimit : cruise);
-      const longitudinal = input.forward && input.back ? 0 : requestedSpeed;
-      this.flightCommand.set(right * lateralSpeed, up * lateralSpeed, -longitudinal);
-      if (braking) this.flightCommand.set(0, 0, 0);
-      this.flightCommand.clampLength(0, speedLimit).applyQuaternion(this.flightAttitude);
-      this.flightVelocity.lerp(this.flightCommand, 1 - Math.exp(-dt * (braking ? 16 : 8)));
-      if (this.flightCommand.lengthSq() === 0 && this.flightVelocity.lengthSq() < 0.0025) this.flightVelocity.set(0, 0, 0);
-      this.shipPos.addScaledVector(this.flightVelocity, dt);
-      this.flightRemainder = Math.max(0, this.flightRemainder - dt);
+  #sampleFlightEnvironment() {
+    const bodies = [];
+    const wp = new THREE.Vector3();
+    for (let i = 0; i < this.wonderMeshes.length; i += 1) {
+      const item = this.wonderMeshes[i];
+      if (!item?.mesh) continue;
+      item.mesh.getWorldPosition(wp);
+      const effScale = item.mesh.scale?.x ?? 1;
+      bodies.push({
+        name: item.spec?.name || item.spec?.id || null,
+        x: wp.x,
+        y: wp.y,
+        z: wp.z,
+        radius: (item.spec?.radius || 14) * effScale,
+      });
     }
-    this.flightRenderOffset.copy(this.previousFlightPos).sub(this.shipPos)
-      .multiplyScalar(1 - this.flightRemainder / dt);
+
+    let homeportWallDist = null;
+    let homeportLabel = null;
+    if (this.currentSystemId === 'imperial-core' && this.homeportRingRoot && this.systemGroup.visible) {
+      this.homeportRingRoot.updateMatrixWorld(true);
+      const invMat = this._tmpInvRingMat || (this._tmpInvRingMat = new THREE.Matrix4());
+      invMat.copy(this.homeportRingRoot.matrixWorld).invert();
+      const localShip = this._tmpLocalShip || (this._tmpLocalShip = new THREE.Vector3());
+      localShip.copy(this.shipPos).applyMatrix4(invMat);
+      const rShip = Math.hypot(localShip.x, localShip.z);
+      const absY = Math.abs(localShip.y);
+      if (rShip < 1450 && absY < 95) {
+        homeportWallDist = Math.max(0, 1390 - rShip);
+        homeportLabel = '28,000 km 巨环内壁';
+      } else if (rShip < 1850 && absY < 320) {
+        const dr = Math.max(0, rShip - 1400);
+        const dy = Math.max(0, absY - 35);
+        homeportWallDist = Math.hypot(dr, dy);
+        homeportLabel = '28,000 km 巨环端面';
+      }
+    }
+    return { bodies, homeportWallDist, homeportLabel };
+  }
+
+  advanceFlight(elapsed, input, { yaw, pitch, roll, forward, right, up, braking }) {
+    // 若正在自动对齐飞近，动态同步目标天体最新公转坐标
+    if (this.flightController.autopilot.active && this.flightController.autopilot.targetId) {
+      const apItem = this.wonderMeshes.find((w) => w.spec.id === this.flightController.autopilot.targetId);
+      if (apItem?.mesh) {
+        const wp = new THREE.Vector3();
+        apItem.mesh.getWorldPosition(wp);
+        this.flightController.updateApproachTargetPosition({ x: wp.x, y: wp.y, z: wp.z });
+      }
+    }
+
+    const env = this.#sampleFlightEnvironment();
+    const state = {
+      position: this.shipPos,
+      velocity: this.flightVelocity,
+      yaw: this.shipYaw,
+      pitch: this.shipPitch,
+      roll: this.shipManualRoll,
+    };
+    const res = this.flightController.step(elapsed, state, {
+      yaw,
+      pitch,
+      roll,
+      forward,
+      right,
+      up,
+      braking,
+      fine: Boolean(input.fine),
+      shuttleMode: Boolean(this.carrierAtBerth),
+    }, env);
+
+    this.shipYaw = state.yaw;
+    this.shipPitch = state.pitch;
+    this.shipManualRoll = state.roll;
+    this.shipRoll = res.visualRoll;
+    this.impulseLevel = this.flightController.impulseLevel;
+    this.keyboardYawRate = this.flightController.yawRate;
+    this.keyboardPitchRate = this.flightController.pitchRate;
+    this.keyboardRollRate = this.flightController.rollRate;
+    this.flightEuler.set(this.shipPitch, this.shipYaw, this.shipRoll);
+    this.flightAttitude.setFromEuler(this.flightEuler);
+    this.shipForward.set(res.forward.x, res.forward.y, res.forward.z);
+    this.previousFlightPos.set(res.prevPosition.x, res.prevPosition.y, res.prevPosition.z);
+    this.flightRenderOffset.copy(this.previousFlightPos).sub(this.shipPos).multiplyScalar(res.alpha);
+    this.lastFlightResult = res;
+
+    if (res.autopilotArrived) {
+      this.onStateChange?.(this.getStatus());
+    }
   }
 
   update(input = {}) {
@@ -6378,6 +7209,17 @@ export class ExploreScene {
       if (input.brake && this.impulseLevel > 0) this.setImpulse(0);
       this.backWasHeld = backDown;
       const braking = input.brake || this.brakeUntilBackRelease;
+      const inOrbitalMode = this.orbitalController.state !== ORBITAL_STATES.FREE
+        && !this.ringDive?.active
+        && !this.wonderDive?.active
+        && !this.diveState?.active
+        && !this.undockState?.active
+        && !this.dockedAtPort;
+
+      if (braking && inOrbitalMode) {
+        this.disengageOrbit();
+      }
+
       if (this.currentSystemId === 'imperial-core' && this.undockState?.active && this.cameraMode === 'cruise') {
         this.flightVelocity.set(0, 0, 0);
         this.shipPitch = 0;
@@ -6385,9 +7227,50 @@ export class ExploreScene {
       } else if (this.diveState?.active || this.dockedAtPort) {
         this.flightVelocity.set(0, 0, 0);
         this.flightSpeed = 0;
+      } else if (this.orbitalController.state !== ORBITAL_STATES.FREE && !this.ringDive?.active && !this.wonderDive?.active) {
+        // 同步动态公转星体坐标至轨道力学引擎
+        for (const b of this.orbitalController.bodies) {
+          if (b.mesh) {
+            b.pos.x = b.mesh.position.x;
+            b.pos.y = b.mesh.position.y;
+            b.pos.z = b.mesh.position.z;
+          }
+        }
+        const shipState = {
+          position: this.shipPos,
+          velocity: this.flightVelocity,
+          yaw: this.shipYaw,
+          pitch: this.shipPitch,
+          roll: this.shipRoll,
+        };
+        const orbTel = this.orbitalController.step(dt, shipState, { forward, right, up, yaw, pitch, roll });
+        this.shipYaw = shipState.yaw;
+        this.shipPitch = shipState.pitch;
+        this.shipRoll = shipState.roll;
+        this.shipManualRoll = shipState.roll;
+        this.flightSpeed = this.flightVelocity.length();
+        this.flightEuler.set(this.shipPitch, this.shipYaw, this.shipRoll);
+        this.flightAttitude.setFromEuler(this.flightEuler);
+        this.shipForward.set(0, 0, -1).applyQuaternion(this.flightAttitude);
+        this.lastOrbitalTelemetry = orbTel;
+        this._orbitalThrustBoost = (orbTel.state === ORBITAL_STATES.ESCAPE_BURN || orbTel.state === ORBITAL_STATES.LAUNCH_ASCENT)
+          ? 0.92
+          : ((orbTel.state === ORBITAL_STATES.GRAVITY_SLINGSHOT || orbTel.state === ORBITAL_STATES.METRIC_SURF) ? 1.0 : 0.25);
+        if (orbTel.arrivedEvent) {
+          this.onOrbitalEvent?.({ type: 'arrived', event: orbTel.arrivedEvent, telemetry: orbTel });
+          this.onStateChange?.(this.getStatus());
+        }
       } else {
+        this._orbitalThrustBoost = 0;
         this.advanceFlight(rawDt, input, { yaw, pitch, roll, forward, right, up, braking });
         this.flightSpeed = this.flightVelocity.length();
+        this.lastOrbitalTelemetry = this.orbitalController.step(dt, {
+          position: this.shipPos,
+          velocity: this.flightVelocity,
+          yaw: this.shipYaw,
+          pitch: this.shipPitch,
+          roll: this.shipRoll,
+        }, {});
       }
     }
 
@@ -6452,18 +7335,19 @@ export class ExploreScene {
     }
 
     this.shipGroup.visible = (
-      this.cameraMode !== 'scenic'
-      && this.cameraMode !== 'galaxy'
+      this.cameraMode !== 'galaxy'
       && (this.cameraMode !== 'system' || Boolean(this.diveState?.active))
     ) || this.warpState !== 'idle';
-    const cruiseFov = this.currentSystemId === 'carina-pillars'
+    const overviewBlend = this.lastOrbitalTelemetry?.overviewFactor ?? 0;
+    const cruiseBaseFov = this.currentSystemId === 'carina-pillars'
       ? 38
-      : THREE.MathUtils.lerp(this.baseFov, 68, this.ringEntryBlend || 0);
+      : THREE.MathUtils.lerp(this.baseFov, 60.5, overviewBlend);
+    const cruiseFov = THREE.MathUtils.lerp(cruiseBaseFov, 68, this.ringEntryBlend || 0);
     const modeFov = this.cameraMode === 'bridge'
-      ? 64
+      ? 68
       : (this.cameraMode === 'flyby'
         ? 36
-        : (this.cameraMode === 'scenic' ? 36 : (this.cameraMode === 'system' ? 46 : (this.cameraMode === 'galaxy' ? 45 : cruiseFov))));
+        : (this.cameraMode === 'scenic' ? 38 : (this.cameraMode === 'system' ? 46 : (this.cameraMode === 'galaxy' ? 45 : cruiseFov))));
     const targetFov = this.telescopeTarget ? 15 : (this.focusMode ? 34 : modeFov);
 
     if (this.warpState === 'charging') {
@@ -6636,11 +7520,39 @@ export class ExploreScene {
     }
 
     this.#updateWeaponEffects(dt);
-    if (this.bridgeGroup) {
-      this.bridgeGroup.visible = this.cameraMode === 'bridge' && !this.carrierAtBerth;
-      if (this.bridgeGroup.visible) {
-        if (this.bridgeConsoleUniforms) this.bridgeConsoleUniforms.uTime.value += dt;
-        if (this.bridgeHoloSpin) this.bridgeHoloSpin.rotation.y += dt * 0.55;
+    if (this.carrierModel) {
+      this.carrierModel.visible = this.cameraMode !== 'bridge' && !this.carrierAtBerth;
+    }
+    if (this.interiorBridge) {
+      const bridgeActive = this.cameraMode === 'bridge' && !this.carrierAtBerth;
+      this.interiorBridge.setVisible(bridgeActive);
+      if (bridgeActive) {
+        const tel = this.flightController?.getTelemetry();
+        const altKm = this.ringDive?.active
+          ? Math.max(0, Math.round((1390 - (this.ringDive.r ?? 1390)) * 10))
+          : (tel?.nearestClearance != null ? Math.round(tel.nearestClearance * 10) : null);
+        this.interiorBridge.update(dt, {
+          time: this.clock.elapsedTime || 0,
+          speed: this.flightSpeed,
+          maxSpeed: this.lastFlightResult?.maxSpeed ?? 34,
+          adaptiveScale: tel?.adaptiveScale ?? 1.0,
+          impulseLevel: this.impulseLevel,
+          yawRate: this.keyboardYawRate || 0,
+          pitchRate: this.keyboardPitchRate || 0,
+          roll: this.shipRoll || 0,
+          pitch: this.shipPitch || 0,
+          lookYaw: this.bridgeYawOffset || 0,
+          lookPitch: this.bridgePitchOffset || 0,
+          weaponMode: this.weaponMode,
+          altitudeKm: altKm,
+          targetLocked: Boolean(this.lockedWonderId || this.flightController?.autopilot?.active),
+          ringDiveActive: Boolean(this.ringDive?.active),
+          ringDiveBoost: this._ringDiveThrustBoost ?? 0,
+          orbitalState: this.orbitalController?.state ?? ORBITAL_STATES.FREE,
+          timeDilation: this.lastOrbitalTelemetry?.timeDilation ?? 1.0,
+          burnProgress: this.lastOrbitalTelemetry?.burnProgress ?? 0,
+          overviewFactor: this.lastOrbitalTelemetry?.overviewFactor ?? 0,
+        });
       }
     }
 
@@ -6670,7 +7582,7 @@ export class ExploreScene {
     // 驱动三叶准晶星舰：外围三条互锁珍珠白环带优雅动态旋转，中间黄金准晶星核保持静止不动！
     if (this.carrierModel?.visible) {
       const diveThrust = this.ringDive?.active ? (this._ringDiveThrustBoost ?? 0.65) : 0;
-      const thrustNorm = Math.min(1.0, Math.max(diveThrust, (Math.abs(this.flightSpeed) / 14.0) + (this.impulseLevel || 0) * 0.15));
+      const thrustNorm = Math.min(1.0, Math.max(diveThrust, this._orbitalThrustBoost || 0, (Math.abs(this.flightSpeed) / 14.0) + (this.impulseLevel || 0) * 0.15));
       const tNow = this.clock.elapsedTime || 0;
       if (this.starshipRingPivot) {
         const ringSpin = 0.68 + thrustNorm * 1.85;
@@ -6698,12 +7610,30 @@ export class ExploreScene {
       }
       if (this.starshipCoreGlowMats) {
         for (const m of this.starshipCoreGlowMats) {
-          m.emissiveIntensity = 2.05 + thrustNorm * 1.15;
+          m.emissiveIntensity = 1.85 + thrustNorm * 0.95;
         }
       }
-      if (this.starshipWakeCone) {
-        this.starshipWakeCone.scale.set(1.0 + thrustNorm * 0.35, 1.0 + thrustNorm * 0.35, 0.55 + thrustNorm * 1.85);
-        this.starshipWakeCone.material.opacity = 0.12 + thrustNorm * 0.42;
+      if (this.starshipVertexFlares) {
+        for (const vf of this.starshipVertexFlares) {
+          const twinkle = 0.55 + 0.45 * Math.sin(tNow * 2.6 + vf.phase);
+          vf.sprite.material.opacity = 0.42 + twinkle * 0.46;
+          const sc = 0.24 + twinkle * 0.10;
+          vf.sprite.scale.set(sc, sc, 1);
+        }
+      }
+      if (this.starshipDustWake && this.starshipDustWakeData) {
+        const posAttr = this.starshipDustWake.geometry.attributes.position;
+        const speedMul = 0.55 + thrustNorm * 2.2;
+        for (let wi = 0; wi < this.starshipDustWakeData.length; wi += 1) {
+          const wd = this.starshipDustWakeData[wi];
+          wd.phase = (wd.phase + dt * speedMul * 0.65) % 1.0;
+          const fadeR = wd.rad * (1.0 - wd.phase * 0.55);
+          const a = wd.ang + wd.phase * 1.8;
+          posAttr.setXYZ(wi, Math.cos(a) * fadeR, Math.sin(a) * fadeR, 0.9 + wd.phase * (1.6 + thrustNorm * 2.8));
+        }
+        posAttr.needsUpdate = true;
+        // 静止与极低速时完全隐去尾迹，还原纯净对称三叶神圣几何轮廓
+        this.starshipDustWake.material.opacity = thrustNorm < 0.08 ? 0 : Math.min(0.68, (thrustNorm - 0.08) * 0.85);
       }
     }
 
@@ -6717,6 +7647,12 @@ export class ExploreScene {
       const shipInRing = (this._tmpShipInRing || (this._tmpShipInRing = new THREE.Vector3())).copy(this.shipPos).applyMatrix4(invMat);
       const rShip = Math.hypot(shipInRing.x, shipInRing.z);
       const absY = Math.abs(shipInRing.y);
+      if (this.resonanceController) {
+        this.resonanceController.update(dt);
+        if (this.warpState === 'idle') {
+          this.resonanceController.checkProximity(shipInRing);
+        }
+      }
 
       // 检测飞船穿越 y = +/-35 圆形切面防护罩，触发能量涟漪闪光
       if (this._prevShipRingY !== null && rShip < 1390) {
@@ -6724,6 +7660,7 @@ export class ExploreScene {
         const crossedNeg = (this._prevShipRingY + 35) * (shipInRing.y + 35) <= 0 && Math.abs(this._prevShipRingY - shipInRing.y) < 140;
         if (crossedPos || crossedNeg) {
           this.ringEntryCrossFlash = 1.0;
+          this.onPortalCross?.();
         }
       }
       this._prevShipRingY = shipInRing.y;
@@ -6891,6 +7828,25 @@ export class ExploreScene {
       dItem.uniform.value = Math.max(1, this.camera.position.distanceTo(dItem.pos) - (dItem.radius || 0));
     }
 
+    // Phase D：每帧驱动活体动态大气（云层、地平线散射晕、磁极极光、地表云影）与时空凹陷网格
+    const elapsedNow = this.clock.elapsedTime || 0;
+    if (this.systemGroup.visible && this.planetAtmoUpdaters?.length > 0) {
+      const tmpSunDir = this._tmpAtmoSun || (this._tmpAtmoSun = new THREE.Vector3());
+      for (let i = 0; i < this.planetAtmoUpdaters.length; i += 1) {
+        const pa = this.planetAtmoUpdaters[i];
+        tmpSunDir.copy(pa.starPos).sub(pa.group.position).normalize();
+        for (let u = 0; u < pa.updaters.length; u += 1) {
+          pa.updaters[u](elapsedNow, tmpSunDir);
+        }
+      }
+    }
+    if (this.spacetimeGrid) {
+      this.spacetimeGrid.group.visible = this.systemGroup.visible && this.cameraMode !== 'galaxy';
+      if (this.spacetimeGrid.group.visible) {
+        this.spacetimeGrid.update(elapsedNow, this.shipPos, this.lastOrbitalTelemetry);
+      }
+    }
+
     if (this.galaxyGroup.visible && this.galaxySpinGroup) {
       this.galaxySpinGroup.rotation.y += dt * 0.016;
     }
@@ -6907,19 +7863,39 @@ export class ExploreScene {
       if (!this.ringDive.paused) {
         this.ringDive.u = Math.min(1.0, this.ringDive.u + Math.min(0.12, rawDt) / this.ringDive.dur);
       }
-      const pose = this.#evalRingHighToLowDive(this.ringDive.u);
+      const pose = this.#evalRingDive(this.ringDive.mode || 'high-to-low', this.ringDive.u);
+      this.ringDive.r = pose.r;
       this._ringDiveThrustBoost = pose.thrustBoost;
-      this.#applyRingHighToLowDivePose(pose);
-      desiredCamPos = pose.camWorld;
-      desiredLook = pose.lookWorld;
-      ringDiveUp = pose.camUpWorld;
-      snapDive = Boolean(this.ringDive.paused);
+      this.#applyRingDivePose(pose);
+      if (this.cameraMode === 'bridge') {
+        // 支持在内部准晶星核全景控制视角下直接亲历电影俯冲！
+        this.shipGroup.updateMatrixWorld(true);
+        const eyeLocal = (this.interiorBridge?.eyeLocal ?? new THREE.Vector3(0, 0.06, 0)).clone();
+        const lookYaw = this.bridgeYawOffset;
+        const lookPitch = this.bridgePitchOffset;
+        const lookLocal = new THREE.Vector3(
+          eyeLocal.x - Math.sin(lookYaw) * Math.cos(lookPitch) * 60,
+          eyeLocal.y + Math.sin(lookPitch) * 60,
+          eyeLocal.z - Math.cos(lookYaw) * Math.cos(lookPitch) * 60,
+        );
+        desiredCamPos = eyeLocal.applyMatrix4(this.shipGroup.matrixWorld);
+        desiredLook = lookLocal.applyMatrix4(this.shipGroup.matrixWorld);
+        ringDiveUp = new THREE.Vector3(0, 1, 0).applyQuaternion(this.shipGroup.quaternion).normalize();
+        snapDive = true;
+      } else {
+        desiredCamPos = pose.camWorld;
+        desiredLook = pose.lookWorld;
+        ringDiveUp = pose.camUpWorld;
+        snapDive = Boolean(this.ringDive.paused);
+      }
       if (!this.ringDive.paused && this.ringDive.u >= 1.0) {
-        // Seamless speed & heading handoff: keep cruising low along the inner ring wall instead of stopping!
+        // Seamless speed & heading handoff: keep cruising along exit trajectory instead of stopping!
         this.ringDive.active = false;
         this.shipRoll = 0;
+        this.shipManualRoll = 0;
         const cruiseSpd = this.impulseSpeeds?.[2] ?? 18;
         this.impulseLevel = 2;
+        this.flightController?.setImpulseLevel(2);
         this.flightSpeed = cruiseSpd;
         this.flightVelocity.copy(pose.fwdWorld).multiplyScalar(cruiseSpd);
         this.camYawOffset = 0;
@@ -6927,6 +7903,48 @@ export class ExploreScene {
         this.camDist = 11.5;
         this.ringEntryBlend = this.ringEntryAssist ? 0.72 : 0;
         this.onStateChange?.(this.getStatus());
+      }
+    } else if (this.wonderDive?.active && this.warpState === 'idle') {
+      if (!this.wonderDive.paused) {
+        this.wonderDive.u = Math.min(1.0, this.wonderDive.u + Math.min(0.12, rawDt) / (this.wonderDive.dur || 17.0));
+      }
+      const pose = sampleWonderDive(this.currentSystemId, this.wonderDive.mode, this.wonderDive.u, this.#getWonderDiveContext());
+      if (pose) {
+        this._ringDiveThrustBoost = pose.thrustBoost ?? 0.65;
+        this.#applyWonderDivePose(pose);
+        if (this.cameraMode === 'bridge') {
+          this.shipGroup.updateMatrixWorld(true);
+          const eyeLocal = (this.interiorBridge?.eyeLocal ?? new THREE.Vector3(0, 0.06, 0)).clone();
+          const lookYaw = this.bridgeYawOffset;
+          const lookPitch = this.bridgePitchOffset;
+          const lookLocal = new THREE.Vector3(
+            eyeLocal.x - Math.sin(lookYaw) * Math.cos(lookPitch) * 60,
+            eyeLocal.y + Math.sin(lookPitch) * 60,
+            eyeLocal.z - Math.cos(lookYaw) * Math.cos(lookPitch) * 60,
+          );
+          desiredCamPos = eyeLocal.applyMatrix4(this.shipGroup.matrixWorld);
+          desiredLook = lookLocal.applyMatrix4(this.shipGroup.matrixWorld);
+          ringDiveUp = new THREE.Vector3(0, 1, 0).applyQuaternion(this.shipGroup.quaternion).normalize();
+          snapDive = true;
+        } else {
+          desiredCamPos = pose.camWorld;
+          desiredLook = pose.lookWorld;
+          ringDiveUp = pose.camUpWorld;
+          snapDive = Boolean(this.wonderDive.paused);
+        }
+        if (!this.wonderDive.paused && this.wonderDive.u >= 1.0) {
+          this.wonderDive.active = false;
+          this.shipRoll = 0;
+          this.shipManualRoll = 0;
+          const cruiseSpd = this.impulseSpeeds?.[2] ?? 18;
+          this.impulseLevel = 2;
+          this.flightController?.setImpulseLevel(2);
+          this.flightSpeed = cruiseSpd;
+          this.flightVelocity.copy(pose.fwdWorld).multiplyScalar(cruiseSpd);
+          this.onStateChange?.(this.getStatus());
+        }
+      } else {
+        this.wonderDive.active = false;
       }
     } else if (this.diveState?.active && this.warpState === 'idle') {
       // 点击星系标牌后的「星舰+镜头同步俯冲飞近」平滑过场，结束后无缝落入轮换后的星舰近景机位
@@ -6950,19 +7968,36 @@ export class ExploreScene {
         this.setCameraMode('cruise', { rig: finishedRig });
         this.colonyView = dv.colonyView ?? null;
       }
+    } else if (this.cameraMode === 'scenic' && this.warpState === 'idle') {
+      // 可交互纯享摄影赏析模式：支持滚轮调距 (2.8..18.0) 与拖拽微调，松手后在玩家角度基础上极轻柔慢速自转
+      this.scenicAutoPhase += dt * 0.08;
+      const orbitA = this.shipYaw + this.scenicYaw + this.scenicAutoPhase;
+      const dist = THREE.MathUtils.clamp(this.scenicDist || 4.6, 2.8, 18.0);
+      const cp = Math.cos(this.scenicPitch);
+      desiredCamPos = new THREE.Vector3(
+        this.shipPos.x + Math.sin(orbitA) * cp * dist,
+        this.shipPos.y + Math.sin(this.scenicPitch) * dist,
+        this.shipPos.z + Math.cos(orbitA) * cp * dist,
+      );
+      desiredLook = new THREE.Vector3(
+        this.shipPos.x - Math.sin(orbitA) * 0.22,
+        this.shipPos.y + 0.12,
+        this.shipPos.z - Math.cos(orbitA) * 0.22,
+      );
     } else if (this.cameraMode === 'bridge') {
-      // 3D 真实舰桥内部第一人称眼位（严格锚定在舰桥舱室内，支持鼠标自由环顾窗外 + 透过舷窗见船艏剪影）
+      // ELYSANTHEM 准晶星核 360° 全景控制舱第一人称眼位（严格锚定球心，窗外三叶白玉环带与星芒实时旋转）
       this.shipGroup.updateMatrixWorld(true);
-      const eyeLocal = new THREE.Vector3(0, 1.56, -0.68);
+      const eyeLocal = (this.interiorBridge?.eyeLocal ?? new THREE.Vector3(0, 0.06, 0)).clone();
       const lookYaw = this.bridgeYawOffset;
       const lookPitch = this.bridgePitchOffset;
       const lookLocal = new THREE.Vector3(
-        -Math.sin(lookYaw) * Math.cos(lookPitch) * 60,
-        1.56 + Math.sin(lookPitch) * 60,
-        -0.68 - Math.cos(lookYaw) * Math.cos(lookPitch) * 60,
+        eyeLocal.x - Math.sin(lookYaw) * Math.cos(lookPitch) * 60,
+        eyeLocal.y + Math.sin(lookPitch) * 60,
+        eyeLocal.z - Math.cos(lookYaw) * Math.cos(lookPitch) * 60,
       );
       desiredCamPos = eyeLocal.applyMatrix4(this.shipGroup.matrixWorld);
       desiredLook = lookLocal.applyMatrix4(this.shipGroup.matrixWorld);
+      ringDiveUp = new THREE.Vector3(0, 1, 0).applyQuaternion(this.shipGroup.quaternion).normalize();
       snapDive = true;
     } else if (this.cameraMode === 'galaxy' && this.warpState === 'idle') {
       // 河系宏观 3D 俯瞰（360° 自由环绕四旋臂银河系 + 滚轮缩放）
@@ -7071,6 +8106,29 @@ export class ExploreScene {
           .addScaledVector(localUp, 14.0);
         desiredCamPos.lerp(aweCamPos, this.ringEntryBlend);
         desiredLook.lerp(aweLook, this.ringEntryBlend);
+      }
+
+      // Phase D：宇宙级「总观渺小感（Overview Effect）」低轨广角构图（从深空外侧斜俯向阳行星弧面与晨昏线）
+      const orbTel = this.lastOrbitalTelemetry;
+      const ov = orbTel?.overviewFactor ?? 0;
+      if (ov > 0.05 && orbTel?.hostBody && this.ringEntryBlend < 0.15) {
+        const hostCenter = new THREE.Vector3(orbTel.hostBody.pos.x, orbTel.hostBody.pos.y, orbTel.hostBody.pos.z);
+        const radialUp = this.shipPos.clone().sub(hostCenter).normalize();
+        const tangentFwd = this.shipForward.clone().normalize();
+        const orbitSide = new THREE.Vector3().crossVectors(tangentFwd, radialUp).normalize();
+        const yawRot = new THREE.Quaternion().setFromAxisAngle(radialUp, this.camYawOffset * 0.85);
+        const ovBack = tangentFwd.clone().negate().applyQuaternion(yawRot);
+        const ovSide = orbitSide.clone().applyQuaternion(yawRot);
+        const ovCamPos = this.shipPos.clone()
+          .addScaledVector(ovBack, 13.5)
+          .addScaledVector(radialUp, 6.4 + this.camPitch * 4.5)
+          .addScaledVector(ovSide, 5.2);
+        // 镜头越过左下角精致发亮的白玉飞船，斜俯下方 65%–75% 视野的蔚蓝巨行星弧面、蓬松积云与晨昏大气边缘
+        const planetHorizon = hostCenter.clone()
+          .lerp(this.shipPos, 0.54)
+          .addScaledVector(tangentFwd, 42.0);
+        desiredCamPos.lerp(ovCamPos, ov);
+        desiredLook.lerp(planetHorizon, ov);
       }
     }
 

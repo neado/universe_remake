@@ -81,36 +81,35 @@ def _create_geodesic_ribbon_images(img_w=1024, img_h=256):
         for px in range(img_w):
             u = px / img_w
             du = min(u, 1.0 - u)
-            arc_mask = math.exp(-((du / 0.24) ** 2.0))
+            arc_mask = math.exp(-((du / 0.145) ** 2.0))
 
-            # Fine precision panel segmentation lines
-            panel_seam = 1.0 if ((px % 32) == 0) else 0.0
-
-            # Crisp geodesic diamond lattice
-            w1 = abs(math.sin((u * 56.0 + v * 6.0) * math.pi))
-            w2 = abs(math.sin((u * 56.0 - v * 6.0) * math.pi))
+            # Focused micro-pave diamond filigree on the mid-arc crest fading seamlessly into pure pearl jade
+            w1 = abs(math.sin((u * 72.0 + v * 7.0) * math.pi))
+            w2 = abs(math.sin((u * 72.0 - v * 7.0) * math.pi))
+            w3 = abs(math.sin((u * 144.0) * math.pi))
             line = max(
-                math.exp(-((w1 / 0.075) ** 2)),
-                math.exp(-((w2 / 0.075) ** 2)),
+                math.exp(-((w1 / 0.065) ** 2)),
+                math.exp(-((w2 / 0.065) ** 2)),
+                0.42 * math.exp(-((w3 / 0.05) ** 2)),
             )
-            node = math.exp(-((w1 / 0.11) ** 2 + (w2 / 0.11) ** 2))
-            apex_burst = math.exp(-((du / 0.055) ** 2 + ((v - 0.5) / 0.24) ** 2)) * 0.78
-            etch = min(1.0, (line * 0.88 + node * 1.35 + apex_burst) * arc_mask * edge_fade)
+            node = math.exp(-((w1 / 0.095) ** 2 + (w2 / 0.095) ** 2))
+            apex_burst = math.exp(-((du / 0.038) ** 2 + ((v - 0.5) / 0.22) ** 2)) * 0.95
+            etch = min(1.0, (line * 0.72 + node * 1.45 + apex_burst) * arc_mask * edge_fade)
 
-            # Sculptural pearl-ivory armor with subtle darker titanium bevel shoulders & panel seams
-            r = 0.94 - 0.12 * v_abs - 0.08 * panel_seam + 0.05 * rim_edge
-            g = 0.90 - 0.11 * v_abs - 0.08 * panel_seam + 0.03 * rim_edge
-            b = 0.85 - 0.08 * v_abs - 0.06 * panel_seam - 0.04 * rim_edge
+            # Warm lustrous pearl-jade silk base (zero harsh dark grey bevels)
+            r = 0.98 - 0.025 * v_abs + 0.02 * rim_edge
+            g = 0.95 - 0.030 * v_abs + 0.015 * rim_edge
+            b = 0.91 - 0.045 * v_abs - 0.02 * rim_edge
 
-            # Recessed champagne-gold central spine channel
-            r = r * (1.0 - spine_groove * 0.22) + 0.86 * (spine_groove * 0.22)
-            g = g * (1.0 - spine_groove * 0.22) + 0.72 * (spine_groove * 0.22)
-            b = b * (1.0 - spine_groove * 0.22) + 0.44 * (spine_groove * 0.22)
+            # Subtle champagne-gold edge highlight
+            r = r * (1.0 - spine_groove * 0.08) + 0.96 * (spine_groove * 0.08)
+            g = g * (1.0 - spine_groove * 0.08) + 0.86 * (spine_groove * 0.08)
+            b = b * (1.0 - spine_groove * 0.08) + 0.64 * (spine_groove * 0.08)
 
             # Blend gold etching
-            r = r * (1.0 - etch * 0.42) + 1.0 * (etch * 0.42)
-            g = g * (1.0 - etch * 0.42) + 0.84 * (etch * 0.42)
-            b = b * (1.0 - etch * 0.42) + 0.42 * (etch * 0.42)
+            r = r * (1.0 - etch * 0.36) + 1.0 * (etch * 0.36)
+            g = g * (1.0 - etch * 0.36) + 0.86 * (etch * 0.36)
+            b = b * (1.0 - etch * 0.36) + 0.50 * (etch * 0.36)
 
             idx = (py * img_w + px) * 4
             base_px[idx] = max(0.0, min(1.0, r))
@@ -118,10 +117,10 @@ def _create_geodesic_ribbon_images(img_w=1024, img_h=256):
             base_px[idx + 2] = max(0.0, min(1.0, b))
             base_px[idx + 3] = 1.0
 
-            em_val = etch * 1.2 + rim_edge * (0.30 + 0.50 * arc_mask) + spine_groove * 0.22
-            emi_px[idx] = min(1.0, 0.05 + em_val * 1.0)
-            emi_px[idx + 1] = min(1.0, 0.048 + em_val * 0.78)
-            emi_px[idx + 2] = min(1.0, 0.045 + em_val * 0.36)
+            em_val = etch * 1.18 + rim_edge * (0.20 + 0.36 * arc_mask)
+            emi_px[idx] = min(1.0, 0.26 + em_val * 1.0)
+            emi_px[idx + 1] = min(1.0, 0.24 + em_val * 0.84)
+            emi_px[idx + 2] = min(1.0, 0.22 + em_val * 0.46)
             emi_px[idx + 3] = 1.0
 
     base_img.pixels.foreach_set(base_px)
@@ -340,7 +339,7 @@ def _build_symmetric_rays(name, mat, inner_r=0.14, outer_r=0.86):
     src.free()
     bm = bmesh.new()
     for d in dirs:
-        _add_strut(bm, d * inner_r, d * outer_r, radius=0.0085, radius_end=0.0012, segs=6)
+        _add_strut(bm, d * inner_r, d * outer_r, radius=0.0026, radius_end=0.0004, segs=5)
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
     bm.free()
@@ -419,39 +418,58 @@ def build_starship(out_glb, clay=False, draco=True):
     base_img, emi_img = _create_geodesic_ribbon_images()
     ribbon_mat = _make_pearl_geodesic_material(base_img, emi_img, clay=clay)
     gold_frame_mat = _make_pbr_mat(
-        "Starship_GoldFrame", color=(0.95, 0.78, 0.42), metallic=0.92, roughness=0.18,
-        emission=(1.0, 0.80, 0.42), strength=0.65
+        "Starship_GoldFrame", color=(0.98, 0.82, 0.46), metallic=0.92, roughness=0.18,
+        emission=(1.0, 0.80, 0.42), strength=0.72
     )
     core_glow_mat = _make_pbr_mat(
-        "Starship_CoreGlow", color=(1.0, 0.94, 0.78), metallic=0.1, roughness=0.12,
-        emission=(1.0, 0.88, 0.56), strength=4.2
+        "Starship_CoreGlow", color=(1.0, 0.94, 0.78), metallic=0.05, roughness=0.12,
+        emission=(1.0, 0.88, 0.56), strength=3.1
     )
     ray_glow_mat = _make_pbr_mat(
-        "Starship_RayGlow", color=(1.0, 0.88, 0.56), metallic=0.2, roughness=0.2,
-        emission=(1.0, 0.84, 0.46), strength=2.6
+        "Starship_RayGlow", color=(1.0, 0.88, 0.56), metallic=0.2, roughness=0.18,
+        emission=(1.0, 0.82, 0.44), strength=1.85
     )
     ion_mat = _make_pbr_mat(
-        "Starship_IonGlow", color=(0.35, 0.88, 1.0), metallic=0.15, roughness=0.14,
-        emission=(0.28, 0.86, 1.0), strength=3.6
+        "Starship_IonGlow", color=(1.0, 0.88, 0.62), metallic=0.35, roughness=0.16,
+        emission=(1.0, 0.84, 0.50), strength=1.65
     )
 
-    # 1. Three double-layered sculpted sci-fi wing ribbons + gold rails + cyan capacitor nodes
+    # 1. Three smooth sculpted pearl-jade silk wing ribbons + subtle warm gold edge trim
     for k in range(3):
-        _build_ribbon_assembly(k, rot_angle=k * math.tau / 3.0, mat_pearl=ribbon_mat, mat_gold=gold_frame_mat, mat_ion=ion_mat, segs=160)
+        _build_ribbon_assembly(k, rot_angle=k * math.tau / 3.0, mat_pearl=ribbon_mat, mat_gold=gold_frame_mat, mat_ion=ion_mat, segs=180)
 
-    # 2. Clean hierarchical Golden Quasicrystal Core (zero clutter!)
+    # 2. Hairline jewelry-grade Golden Quasicrystal Core (pure pearl + champagne gold, zero cyan clutter)
     _build_wireframe_polyhedron(
         "Core_Shell_Outer",
         lambda bm: bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0),
-        scale=0.64, strut_radius=0.0085, mat=gold_frame_mat, node_radius=0.018,
+        scale=0.68, strut_radius=0.0030, mat=gold_frame_mat, node_radius=0.0080,
     )
     _build_stella_octangula(
-        "Core_Star_Mid", scale=0.50, strut_radius=0.013, mat=gold_frame_mat, node_radius=0.026,
+        "Core_Star_Mid", scale=0.54, strut_radius=0.0038, mat=gold_frame_mat, node_radius=0.010,
+    )
+    _build_wireframe_polyhedron(
+        "Core_Star_Inner",
+        lambda bm: bmesh.ops.create_icosphere(bm, subdivisions=0, radius=1.0),
+        scale=0.34, strut_radius=0.0026, mat=gold_frame_mat, node_radius=0.0070,
     )
 
-    # Faceted glowing golden singularity crystal core
+    # Sacred geometry fine halo ring enclosing the core star
+    bm_halo = bmesh.new()
+    halo_segs = 96
+    halo_r = 0.74
+    halo_pts = [Vector((halo_r * math.cos(i * math.tau / halo_segs), 0.0, halo_r * math.sin(i * math.tau / halo_segs))) for i in range(halo_segs)]
+    for i in range(halo_segs):
+        _add_strut(bm_halo, halo_pts[i], halo_pts[(i + 1) % halo_segs], radius=0.0024, segs=5)
+    mesh_halo = bpy.data.meshes.new("Core_HaloRing")
+    bm_halo.to_mesh(mesh_halo)
+    bm_halo.free()
+    obj_halo = bpy.data.objects.new("Core_HaloRing", mesh_halo)
+    obj_halo.data.materials.append(gold_frame_mat)
+    bpy.context.collection.objects.link(obj_halo)
+
+    # Delicate warm-gold singularity jewel core
     bm_core = bmesh.new()
-    bmesh.ops.create_icosphere(bm_core, subdivisions=1, radius=0.18)
+    bmesh.ops.create_icosphere(bm_core, subdivisions=2, radius=0.056)
     mesh_core = bpy.data.meshes.new("Core_Singularity")
     bm_core.to_mesh(mesh_core)
     bm_core.free()
@@ -459,11 +477,7 @@ def build_starship(out_glb, clay=False, draco=True):
     obj_core.data.materials.append(core_glow_mat)
     bpy.context.collection.objects.link(obj_core)
 
-    _build_symmetric_rays("Core_Rays", ray_glow_mat, inner_r=0.18, outer_r=0.82)
-
-    # 3. Dual orthogonal precision cyan-gold magnetic gimbal rings
-    _build_gimbal_ring("Core_IonGimbal_A", radius=0.76, tilt_euler=(0.45, 0.25, 0.0), mat_gold=gold_frame_mat, mat_ion=ion_mat)
-    _build_gimbal_ring("Core_IonGimbal_B", radius=0.84, tilt_euler=(-0.55, 0.85, 0.35), mat_gold=gold_frame_mat, mat_ion=ion_mat)
+    _build_symmetric_rays("Core_Rays", ray_glow_mat, inner_r=0.056, outer_r=0.78)
 
     size = kb.export_glb(out_glb, draco=draco)
     print(f"TREFOIL_STARSHIP_REFINED_BUILT: {out_glb} ({size} bytes)")

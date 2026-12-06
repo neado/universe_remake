@@ -9,7 +9,7 @@ mkdirSync(outDir, { recursive: true });
 const dataUrl = (absPath, mime) => `data:${mime};base64,${readFileSync(absPath).toString('base64')}`;
 const glbDataUrl = (rel) => dataUrl(resolve(root, rel), 'model/gltf-binary');
 const starshipData = glbDataUrl('assets/combat/starship-explorer.glb');
-const shuttleData = glbDataUrl('assets/combat/ex27-orion.glb');
+const shuttleData = glbDataUrl('assets/combat/elysanthem-shuttle.glb');
 const stationData = glbDataUrl('assets/combat/atlas-station.glb');
 const stargateData = glbDataUrl('assets/combat/ancient-stargate.glb');
 const frigateData = glbDataUrl('assets/combat/escort-frigate.glb');

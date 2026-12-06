@@ -7,6 +7,7 @@
     "build": "node build.mjs",
     "build:html": "node build-html.mjs",
     "build:combat": "node build-combat.mjs",
+    "build:explore": "node tools/build-explore.mjs",
     "build:assets": "node tools/blender/build_all.mjs",
     "check:targeted": "node tools/run-checks.mjs --profile targeted",
     "check:quick": "node tools/run-checks.mjs --profile quick",

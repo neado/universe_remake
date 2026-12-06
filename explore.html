@@ -14,6 +14,7 @@
     <div class="reticle-readout">
       <span id="reticle-weapon">高能轨道光束</span>
       <strong id="reticle-target">自由空域</strong>
+      <small id="reticle-flight">0.0 u/s · 1.0× 自适应</small>
     </div>
   </div>
 
@@ -26,7 +27,7 @@
     <div class="bridge-actions">
       <div class="scale-switch" role="group" aria-label="宇宙尺度视角">
         <button data-scale="cruise" class="is-active" title="星舰近景巡航视角 [1]">星舰</button>
-        <button data-scale="bridge" title="3D 真实舰桥内部第一人称视角 [B]">舰桥</button>
+        <button data-scale="bridge" title="ELYSANTHEM 准晶星核 360° 全景控制舱 [B]">星核舱</button>
         <button data-scale="system" title="整个星系全景俯瞰 [2]">星系</button>
         <button data-scale="galaxy" title="整个河系宏观视角 [3]">河系</button>
       </div>
@@ -66,6 +67,7 @@
   </div>
 
   <button id="btn-exit-scenic" class="btn-scenic-exit" hidden title="退出观星并显示控件 [C]">显示控件 [C]</button>
+  <div id="cinematic-dive-hud" class="cinematic-dive-hud" hidden>天穹俯冲 2.0 · 离地 0 km · [Shift+P] 切换航线 · [Esc] 接管驾驶</div>
 
   <footer class="bridge-controls">
     <div class="helm-group">
@@ -95,6 +97,7 @@
       </div>
       <button id="btn-phaser" class="btn-phaser">轨道开火 [F]</button>
       <button id="btn-repair" class="btn-ghost btn-repair" hidden title="修复星球表面弹坑">修复弹坑 (0)</button>
+      <button id="btn-approach" class="btn-ghost" title="锁定当前/最近奇观并自动对齐平滑巡航飞近 [N]">自动飞近 [N]</button>
       <button id="btn-scan" class="btn-scan">扫描 [E]</button>
       <button id="btn-warp-next" class="btn-warp">跃迁 [V]</button>
     </div>

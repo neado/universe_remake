@@ -202,6 +202,7 @@ export function populateOrbitalPortCity({
           if (mName.includes('HangarWarm') || mName.includes('Gold')) kind = 'gold';
           else if (mName.includes('EcoWater')) kind = 'water';
           else if (mName.includes('EcoFoliage')) kind = 'foliage';
+          else if (mName.includes('AzureGlass')) kind = 'glass';
           parts.push({ geometry: g, kind });
         }
       });
@@ -279,15 +280,15 @@ export function populateOrbitalPortCity({
   const luxuryAtlas = mkLuxuryFacadeAtlas();
 
   const pearlMat = new THREE.MeshStandardMaterial({
-    color: 0xf7f2e8,
-    emissive: new THREE.Color(0xffe0a3),
-    emissiveIntensity: 0.16,
-    metalness: 0.20,
-    roughness: 0.24,
-    envMapIntensity: 1.42,
+    color: 0xf9f4eb,
+    emissive: new THREE.Color(0xffe2a8),
+    emissiveIntensity: 0.20,
+    metalness: 0.16,
+    roughness: 0.22,
+    envMapIntensity: 1.52,
   });
 
-  // Grounded AO + subtle champagne-gold ridge sheen for harmonious ELYSANTHEM silk canopies
+  // Grounded AO + ELYSANTHEM mutton-fat pearl-jade tri-directional warm gold Fresnel rim (aligned with Starship)
   pearlMat.onBeforeCompile = (shader) => {
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nvarying float vPortLocalY;')
@@ -297,12 +298,21 @@ export function populateOrbitalPortCity({
       .replace(
         '#include <color_fragment>',
         `#include <color_fragment>
-        float hAO = mix(0.76, 1.0, smoothstep(0.0, 0.18, vPortLocalY));
+        float hAO = mix(0.82, 1.0, smoothstep(0.0, 0.18, vPortLocalY));
         diffuseColor.rgb *= hAO;
-        float crownMix = smoothstep(0.25, 0.65, vPortLocalY) * 0.20;
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0, 0.93, 0.78), crownMix);`,
+        float crownMix = smoothstep(0.25, 0.68, vPortLocalY) * 0.22;
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0, 0.94, 0.80), crownMix);`,
+      )
+      .replace(
+        '#include <dithering_fragment>',
+        `vec3 jadeN = normalize(vNormal);
+        vec3 jadeV = normalize(vViewPosition);
+        float jadeRim = pow(1.0 - clamp(abs(dot(jadeN, jadeV)), 0.0, 1.0), 2.15);
+        gl_FragColor.rgb += vec3(1.0, 0.92, 0.72) * jadeRim * 0.38;
+        #include <dithering_fragment>`,
       );
   };
+  pearlMat.customProgramCacheKey = () => 'Port_PearlJade_Rim_v2';
 
   const waterMat = new THREE.MeshPhysicalMaterial({
     color: 0x0b5d8c,
@@ -323,7 +333,18 @@ export function populateOrbitalPortCity({
     metalness: 0.02,
   });
 
-  // Bespoke silk pearl-ivory + multi-scale golden geodesic filigree material (peaks at crest, fades smoothly to pure pearl at feet)
+  const azureGlassMat = new THREE.MeshPhysicalMaterial({
+    color: 0x10365c,
+    emissive: new THREE.Color(0x0b2542),
+    emissiveIntensity: 0.48,
+    metalness: 0.74,
+    roughness: 0.09,
+    clearcoat: 0.92,
+    clearcoatRoughness: 0.06,
+    envMapIntensity: 1.75,
+  });
+
+  // Bespoke silk mutton-fat pearl-jade + micro-pave diamond golden geodesic filigree (aligned with Starship)
   const mkLandmarkSilkMat = () => {
     const cBase = document.createElement('canvas');
     cBase.width = 1024;
@@ -334,50 +355,54 @@ export function populateOrbitalPortCity({
     cEmi.height = 256;
     const ge = cEmi.getContext('2d');
 
-    // Warm ivory pearl silk base gradient
+    // Warm lustrous mutton-fat pearl-jade silk base gradient (zero dull grey)
     const bgGrad = gb.createLinearGradient(0, 0, 0, 256);
-    bgGrad.addColorStop(0.0, '#f6efe2');
-    bgGrad.addColorStop(0.5, '#ebe2d2');
-    bgGrad.addColorStop(1.0, '#f6efe2');
+    bgGrad.addColorStop(0.0, '#fbf6ec');
+    bgGrad.addColorStop(0.5, '#f2e9da');
+    bgGrad.addColorStop(1.0, '#fbf6ec');
     gb.fillStyle = bgGrad;
     gb.fillRect(0, 0, 1024, 256);
 
-    ge.fillStyle = '#0e0b08';
+    ge.fillStyle = '#241f18';
     ge.fillRect(0, 0, 1024, 256);
 
-    // Multi-frequency delicate geodesic filigree modulated by arch crest envelope sin(pi * u)
+    // Focused micro-pave diamond geodesic filigree on the mid-arc crest fading seamlessly into pure pearl jade
     for (let pass = 0; pass < 2; pass += 1) {
-      const step = pass === 0 ? 28 : 14;
-      const alpha = pass === 0 ? 0.72 : 0.34;
-      const lw = pass === 0 ? 1.35 : 0.75;
+      const step = pass === 0 ? 22 : 11;
+      const alpha = pass === 0 ? 0.76 : 0.36;
+      const lw = pass === 0 ? 1.15 : 0.62;
       ge.lineWidth = lw;
       gb.lineWidth = lw;
-      for (let i = -12; i < 90; i += 1) {
+      for (let i = -14; i < 110; i += 1) {
         const x = i * step;
-        const uNorm = Math.max(0, Math.min(1, (x + 64) / 1024));
-        const crestEnv = Math.pow(Math.abs(Math.cos(uNorm * Math.PI)), 1.8);
-        if (crestEnv < 0.08) continue;
-        ge.strokeStyle = `rgba(255, 214, 128, ${(alpha * crestEnv).toFixed(3)})`;
-        gb.strokeStyle = `rgba(225, 182, 98, ${(alpha * 0.55 * crestEnv).toFixed(3)})`;
-        ge.beginPath(); ge.moveTo(x, 12); ge.lineTo(x + 148, 244); ge.stroke();
-        ge.beginPath(); ge.moveTo(x + 148, 12); ge.lineTo(x, 244); ge.stroke();
-        gb.beginPath(); gb.moveTo(x, 12); gb.lineTo(x + 148, 244); gb.stroke();
-        gb.beginPath(); gb.moveTo(x + 148, 12); gb.lineTo(x, 244); gb.stroke();
+        const uNorm = Math.max(0, Math.min(1, (x + 56) / 1024));
+        const du = Math.min(uNorm, 1.0 - uNorm);
+        const crestEnv = Math.exp(-((du / 0.165) ** 2));
+        if (crestEnv < 0.04) continue;
+        ge.strokeStyle = `rgba(255, 218, 134, ${(alpha * crestEnv).toFixed(3)})`;
+        gb.strokeStyle = `rgba(232, 190, 108, ${(alpha * 0.48 * crestEnv).toFixed(3)})`;
+        ge.beginPath(); ge.moveTo(x, 16); ge.lineTo(x + 128, 240); ge.stroke();
+        ge.beginPath(); ge.moveTo(x + 128, 16); ge.lineTo(x, 240); ge.stroke();
+        gb.beginPath(); gb.moveTo(x, 16); gb.lineTo(x + 128, 240); gb.stroke();
+        gb.beginPath(); gb.moveTo(x + 128, 16); gb.lineTo(x, 240); gb.stroke();
       }
     }
-    // Delicate golden node sparks along the outer-arc spine of the silk ribbon (peaks at u=0 & u=1)
-    for (let x = 0; x <= 1024; x += 28) {
-      const env = Math.pow(Math.abs(Math.cos((x / 1024) * Math.PI)), 2.2);
-      const rGrad = ge.createRadialGradient(x, 128, 0.5, x, 128, 8 * env + 1);
-      rGrad.addColorStop(0, `rgba(255, 246, 210, ${(0.95 * env).toFixed(3)})`);
-      rGrad.addColorStop(1, 'rgba(255, 200, 95, 0)');
+    // Micro-pave diamond star sparks nestled at crest intersections
+    for (let x = 0; x <= 1024; x += 22) {
+      const uNorm = x / 1024;
+      const du = Math.min(uNorm, 1.0 - uNorm);
+      const env = Math.exp(-((du / 0.145) ** 2));
+      if (env < 0.05) continue;
+      const rGrad = ge.createRadialGradient(x, 128, 0.4, x, 128, 6.5 * env + 1);
+      rGrad.addColorStop(0, `rgba(255, 248, 218, ${(0.96 * env).toFixed(3)})`);
+      rGrad.addColorStop(1, 'rgba(255, 204, 102, 0)');
       ge.fillStyle = rGrad;
-      ge.beginPath(); ge.arc(x, 128, 9, 0, Math.PI * 2); ge.fill();
+      ge.beginPath(); ge.arc(x, 128, 7.5, 0, Math.PI * 2); ge.fill();
     }
     // Razor-thin refined champagne-gold edge trim
-    ge.fillStyle = 'rgba(255, 226, 152, 0.65)';
-    ge.fillRect(0, 0, 1024, 5);
-    ge.fillRect(0, 251, 1024, 5);
+    ge.fillStyle = 'rgba(255, 228, 158, 0.62)';
+    ge.fillRect(0, 0, 1024, 4);
+    ge.fillRect(0, 252, 1024, 4);
 
     const tBase = new THREE.CanvasTexture(cBase);
     tBase.colorSpace = THREE.SRGBColorSpace;
@@ -389,16 +414,29 @@ export function populateOrbitalPortCity({
     tEmi.wrapS = THREE.RepeatWrapping;
     tEmi.wrapT = THREE.RepeatWrapping;
     tEmi.anisotropy = 16;
-    return new THREE.MeshStandardMaterial({
-      color: 0xf8f2e7,
+    const mat = new THREE.MeshStandardMaterial({
+      color: 0xfaf5ec,
       map: tBase,
-      emissive: new THREE.Color(0xffd67d),
+      emissive: new THREE.Color(0xffd885),
       emissiveMap: tEmi,
-      emissiveIntensity: 1.25,
-      metalness: 0.28,
-      roughness: 0.20,
-      envMapIntensity: 1.45,
+      emissiveIntensity: 1.24,
+      metalness: 0.18,
+      roughness: 0.21,
+      envMapIntensity: 1.55,
     });
+    // Inject Starship-identical tri-directional warm gold Fresnel rim
+    mat.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <dithering_fragment>',
+        `vec3 jadeN = normalize(vNormal);
+        vec3 jadeV = normalize(vViewPosition);
+        float jadeRim = pow(1.0 - clamp(abs(dot(jadeN, jadeV)), 0.0, 1.0), 2.1);
+        gl_FragColor.rgb += vec3(1.0, 0.92, 0.72) * jadeRim * 0.42;
+        #include <dithering_fragment>`,
+      );
+    };
+    mat.customProgramCacheKey = () => 'Landmark_PearlJade_Rim_v2';
+    return mat;
   };
   const landmarkSilkMat = mkLandmarkSilkMat();
 
@@ -511,6 +549,33 @@ export function populateOrbitalPortCity({
   landmarkFlare.position.set(R_IN - 2.35, kmToAx(225.9), 0.0);
   landmarkFlare.scale.set(8.6, 8.6, 1);
   ringRoot.add(landmarkFlare);
+
+  // Nested vertex starflare sprites on Mod_1_CentralLandmark quasicrystal core (child-parent resonance with player starship)
+  const landmarkStarTex = mkStarflareTex();
+  const landmarkCoreCenter = new THREE.Vector3(R_IN - 2.35, kmToAx(225.9), 0.0);
+  const landmarkVertexFlares = [];
+  const goldenRatio = (1.0 + Math.sqrt(5.0)) * 0.5;
+  for (let v = 0; v < 10; v += 1) {
+    const phi = Math.acos(1.0 - (2.0 * (v + 0.5)) / 10.0);
+    const theta = Math.PI * 2 * v / goldenRatio;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: landmarkStarTex,
+      color: v % 2 === 0 ? 0xffe4a8 : 0xfff3d4,
+      transparent: true,
+      opacity: 0.72,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }));
+    const rad = 1.65;
+    sp.position.set(
+      landmarkCoreCenter.x + Math.sin(phi) * Math.cos(theta) * rad * 0.55,
+      landmarkCoreCenter.y + Math.cos(phi) * rad,
+      landmarkCoreCenter.z + Math.sin(phi) * Math.sin(theta) * rad,
+    );
+    sp.scale.set(1.35, 1.35, 1);
+    ringRoot.add(sp);
+    landmarkVertexFlares.push({ sprite: sp, phase: v * 0.63, baseScale: 1.25 + (v % 3) * 0.28 });
+  }
   const landmarkLight = new THREE.PointLight(0xffd078, 38, 34, 1.45);
   landmarkLight.position.set(R_IN - 2.5, kmToAx(225.9), 0.0);
   ringRoot.add(landmarkLight);
@@ -599,46 +664,66 @@ export function populateOrbitalPortCity({
     pushModule('Proto_SpireCenter', 644.0, ang, 1.10, 1.30, 1.10, ang + 1.0);
   }
 
-  // Bounded circular eco-park rings across the 700 km width around all 360 degrees
-  for (let e = 0; e < 180; e += 1) {
-    const axKm = 75.0 + rnd() * 550.0;
-    const ang = (e / 180) * Math.PI * 2 + (rnd() - 0.5) * 0.04;
-    if (Math.abs(axKm - 225.9) < 42.0 && (ang < 0.015 || ang > Math.PI * 2 - 0.015)) continue;
-    const sc = 0.85 + rnd() * 1.15;
+  // 6 golden-symmetric hero eco-park oasis rings flanking Central Landmark (225.9 km, theta=0)
+  const heroEcoOffsets = [
+    { dAx: -82, dAng: -0.0052, sc: 3.15 },
+    { dAx: 82,  dAng: -0.0052, sc: 3.15 },
+    { dAx: -82, dAng: 0.0052,  sc: 2.95 },
+    { dAx: 82,  dAng: 0.0052,  sc: 2.95 },
+    { dAx: 0,   dAng: -0.0092, sc: 3.35 },
+    { dAx: 0,   dAng: 0.0092,  sc: 3.35 },
+  ];
+  for (const h of heroEcoOffsets) {
+    const wrapped = (h.dAng + Math.PI * 2) % (Math.PI * 2);
+    pushModule('Proto_EcoRingPark', 225.9 + h.dAx, wrapped, h.sc, 1.0, h.sc, rnd() * Math.PI * 2);
+  }
+
+  // Remaining 214 aperiodic golden-angle eco-park oasis rings across 700 km width & 360 deg (scales 1.2..3.4, non-repeating)
+  const goldenAngle = Math.PI * (3.0 - Math.sqrt(5.0));
+  for (let e = 0; e < 214; e += 1) {
+    const u = (e + 0.5) / 214;
+    const axKm = 62.0 + ((e * 0.61803398875 + rnd() * 0.14) % 1.0) * 576.0;
+    const ang = (u * Math.PI * 2 + e * goldenAngle * 0.13 + (rnd() - 0.5) * 0.08 + Math.PI * 2) % (Math.PI * 2);
+    // Preserve breathing room around central landmark (225.9 km, theta=0), terminal (139.5 km, theta=0), and central golden spine
+    if (Math.abs(axKm - 225.9) < 12.0) continue;
+    if (Math.abs(axKm - 225.9) < 62.0 && (ang < 0.012 || ang > Math.PI * 2 - 0.012)) continue;
+    if (Math.abs(axKm - 139.5) < 34.0 && (ang < 0.006 || ang > Math.PI * 2 - 0.006)) continue;
+    const sc = 1.2 + Math.pow(rnd(), 1.35) * 2.2;
     pushModule('Proto_EcoRingPark', axKm, ang, sc, 1.0, sc, rnd() * Math.PI * 2);
   }
 
-  // Fibonacci golden-angle phyllotaxis clusters (well-spaced to preserve plaza & eco-lake breathing room)
-  const goldenAngle = Math.PI * (3.0 - Math.sqrt(5.0));
-  for (let i = 0; i < 4200; i += 1) {
+  // ~4,500 sculptural towers & elliptic podium pavilions (~5,200 total port instances)
+  // High-density around primary sector & dive corridor, evenly distributed across full 360 deg
+  for (let i = 0; i < 4500; i += 1) {
     let axKm;
     let ang;
-    if (i < 650) {
-      const rKm = 74.0 + Math.sqrt((i + 1) / 650) * 320.0;
+    if (i < 950) {
+      const rKm = 52.0 + Math.sqrt((i + 1) / 950) * 310.0;
       const phiA = i * goldenAngle;
       axKm = 225.9 + Math.cos(phiA) * rKm * 0.92;
       ang = (Math.sin(phiA) * rKm) / (R_IN * 10.0);
       if (axKm < 48.0 || axKm > 652.0) continue;
-    } else if (i < 1600) {
-      axKm = 48.0 + rnd() * 604.0;
-      ang = (rnd() - 0.5) * 1.05;
+    } else if (i < 2200) {
+      axKm = 52.0 + rnd() * 596.0;
+      ang = -0.35 + rnd() * 0.78;
     } else {
       axKm = 48.0 + rnd() * 604.0;
       ang = rnd() * Math.PI * 2;
     }
     const wrappedAng = (ang + Math.PI * 2) % (Math.PI * 2);
-    // Keep clear of Central Landmark (225.9 km, theta=0) and Ship Terminal (139.5 km, theta=0)
-    if (Math.abs(axKm - 225.9) < 76.0 && (wrappedAng < 0.011 || wrappedAng > Math.PI * 2 - 0.011)) continue;
-    if (Math.abs(axKm - 139.5) < 34.0 && (wrappedAng < 0.0048 || wrappedAng > Math.PI * 2 - 0.0048)) continue;
+    // Grand golden plaza & boulevard breathing room around Central Landmark, Ship Terminal & central axis
+    if (Math.abs(axKm - 225.9) < 88.0 && (wrappedAng < 0.013 || wrappedAng > Math.PI * 2 - 0.013)) continue;
+    if (Math.abs(axKm - 225.9) < 7.5 && (wrappedAng < 0.045 || wrappedAng > Math.PI * 2 - 0.045)) continue;
+    if (Math.abs(axKm - 139.5) < 38.0 && (wrappedAng < 0.0055 || wrappedAng > Math.PI * 2 - 0.0055)) continue;
 
-    let envH = 0.65 + rnd() * 0.65;
+    let envH = 0.72 + rnd() * 0.68;
     for (const c of skylineCenters) {
       const d = (axKm - c.km) / c.w;
-      envH += c.hScale * 0.62 * Math.exp(-d * d);
+      envH += c.hScale * 0.60 * Math.exp(-d * d);
     }
-    const protoPick = rnd() < 0.45 ? 'Proto_UrbanTower' : 'Proto_UrbanBlock';
-    const scXZ = 1.0 + rnd() * 1.05;
-    pushModule(protoPick, axKm, wrappedAng, scXZ, Math.min(1.65, envH * 0.82), scXZ, rnd() * Math.PI * 2);
+    const protoPick = rnd() < 0.48 ? 'Proto_UrbanTower' : 'Proto_UrbanBlock';
+    const scXZ = 0.95 + rnd() * 0.95;
+    pushModule(protoPick, axKm, wrappedAng, scXZ, Math.min(1.62, envH * 0.80), scXZ, rnd() * Math.PI * 2);
   }
 
   // Zonal 4-tone architectural palette: warm ivory champagne, pearl white, cool titanium, translucent azure
@@ -661,6 +746,7 @@ export function populateOrbitalPortCity({
       if (part.kind === 'gold') mat = goldMat;
       else if (part.kind === 'water') mat = waterMat;
       else if (part.kind === 'foliage') mat = foliageMat;
+      else if (part.kind === 'glass') mat = azureGlassMat;
       else if (name === 'Mod_1_CentralLandmark' || name === 'Proto_SpireCenter') mat = landmarkSilkMat;
 
       const inst = new THREE.InstancedMesh(part.geometry, mat, matrices.length);
@@ -722,29 +808,52 @@ export function populateOrbitalPortCity({
   if (treeInst.instanceColor) treeInst.instanceColor.needsUpdate = true;
   ringRoot.add(treeInst);
 
-  // 5. Maglev transit light motes along axial spine and circumferential arcs
-  const moteGeo = new THREE.BoxGeometry(0.18, 0.08, 0.42);
-  const moteMat = new THREE.MeshBasicMaterial({ color: 0xffdf9a });
-  const moteCount = 140;
+  // 5. Three-tier elongated light-streak traffic arteries (ground spine, elevated arc, landmark skyrail)
+  const moteGeo = new THREE.BoxGeometry(0.10, 0.05, 1.35);
+  const moteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const moteCount = 210;
   const moteInst = new THREE.InstancedMesh(moteGeo, moteMat, moteCount);
   const moteStates = [];
+  const moteWarm = new THREE.Color(0xffdf9a);
+  const moteIce = new THREE.Color(0x88dcff);
+  let moteTime = 0;
   for (let i = 0; i < moteCount; i += 1) {
-    const isAxial = i % 2 === 0;
+    const layer = i % 3; // 0: ground main spine (0.35), 1: elevated arc (1.25), 2: landmark skyrail (3.25)
+    const isAxial = layer === 0 ? (i % 6 === 0) : (layer === 1 && i % 2 === 0);
+    const dir = rnd() > 0.5 ? 1 : -1;
     moteStates.push({
+      layer,
       isAxial,
-      axKm: 70.0 + rnd() * 560.0,
-      ang: rnd() * Math.PI * 2,
-      speed: (rnd() > 0.5 ? 1 : -1) * (0.015 + rnd() * 0.025),
+      elev: layer === 0 ? 0.35 : (layer === 1 ? 1.25 : 3.25),
+      axKm: layer === 2 ? (185.0 + rnd() * 82.0) : (64.0 + rnd() * 572.0),
+      ang: layer === 2 ? ((rnd() - 0.5) * 0.055) : rnd() * Math.PI * 2,
+      speed: dir * (layer === 2 ? (0.008 + rnd() * 0.012) : (0.014 + rnd() * 0.024)),
+      orbitPhase: rnd() * Math.PI * 2,
     });
+    moteInst.setColorAt(i, (i % 5 < 3) ? moteWarm : moteIce);
   }
+  if (moteInst.instanceColor) moteInst.instanceColor.needsUpdate = true;
   ringRoot.add(moteInst);
 
   if (Array.isArray(animatedObjects)) {
     animatedObjects.push({
       update(dt) {
+        moteTime += dt;
+        // Sub-beacon vertex starflare breathing on Central Landmark quasicrystal core
+        for (let v = 0; v < landmarkVertexFlares.length; v += 1) {
+          const vf = landmarkVertexFlares[v];
+          const pulse = 0.72 + 0.36 * Math.sin(moteTime * 2.1 + vf.phase);
+          vf.sprite.material.opacity = 0.48 + 0.40 * Math.sin(moteTime * 2.1 + vf.phase);
+          const sc = vf.baseScale * pulse;
+          vf.sprite.scale.set(sc, sc, 1);
+        }
         for (let i = 0; i < moteCount; i += 1) {
           const st = moteStates[i];
-          if (st.isAxial) {
+          if (st.layer === 2) {
+            st.orbitPhase += st.speed * 18.0 * dt;
+            st.axKm = 225.9 + Math.cos(st.orbitPhase) * 34.0;
+            st.ang = Math.sin(st.orbitPhase) * 0.014;
+          } else if (st.isAxial) {
             st.axKm += st.speed * 780.0 * dt;
             if (st.axKm > 662.0) st.axKm = 38.0;
             if (st.axKm < 38.0) st.axKm = 662.0;
@@ -752,8 +861,9 @@ export function populateOrbitalPortCity({
             st.ang += st.speed * dt;
           }
           const radDir = new THREE.Vector3(Math.cos(st.ang), 0, Math.sin(st.ang));
-          dummy.position.copy(radDir).multiplyScalar(R_IN - 0.35).setY(kmToAx(st.axKm));
+          dummy.position.copy(radDir).multiplyScalar(R_IN - st.elev).setY(kmToAx(st.axKm));
           dummy.quaternion.setFromUnitVectors(upVec, radDir.clone().negate());
+          if (st.isAxial) dummy.rotateOnAxis(upVec, Math.PI * 0.5);
           dummy.scale.set(1, 1, 1);
           dummy.updateMatrix();
           moteInst.setMatrixAt(i, dummy.matrix);
