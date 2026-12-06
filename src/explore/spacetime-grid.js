@@ -12,7 +12,7 @@ export class SpacetimeGridVisual {
     this.group = new THREE.Group();
     this.group.name = 'Spacetime_FlammGridRoot';
 
-    this.visibilityMode = 'auto'; // 'off' | 'auto' | 'on'
+    this.visibilityMode = 'off'; // 'off' | 'auto' | 'on'
     this.currentOpacity = 0.0;
     this.wellCount = 0;
     this.wells = [];
@@ -31,6 +31,7 @@ export class SpacetimeGridVisual {
     };
 
     this.gridMesh = this.#buildGridMesh();
+    this.gridMesh.visible = false;
     this.group.add(this.gridMesh);
 
     // Pre-allocated reusable trajectory line buffers (zero per-frame allocations)
@@ -302,19 +303,7 @@ export class SpacetimeGridVisual {
       targetOpacity = 0.88;
     } else if (this.visibilityMode === 'auto') {
       const activeOrbital = telemetry && ['ESCAPE_BURN', 'TRANSFER_CRUISE', 'GRAVITY_SLINGSHOT', 'METRIC_SURF'].includes(telemetry.state);
-      let nearWell = false;
-      if (shipPos && this.wellCount > 0) {
-        for (let i = 0; i < this.wellCount; i += 1) {
-          const wp = this.uniforms.uWellPos.value[i];
-          const rWell = this.uniforms.uWellParams.value[i].z;
-          const d = Math.hypot((shipPos.x || 0) - wp.x, (shipPos.z || 0) - wp.z);
-          if (d < Math.max(360, rWell * 5.0)) {
-            nearWell = true;
-            break;
-          }
-        }
-      }
-      targetOpacity = activeOrbital ? 0.78 : (nearWell ? 0.42 : 0.04);
+      targetOpacity = activeOrbital ? 0.72 : 0.0;
     }
 
     this.currentOpacity += (targetOpacity - this.currentOpacity) * 0.12;

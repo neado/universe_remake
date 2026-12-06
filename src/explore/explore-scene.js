@@ -13,7 +13,21 @@ import {
 } from './orbital-port-city.js';
 import { StarshipInteriorBridge } from './starship-interior-bridge.js';
 import { FlightController } from './flight-controller.js';
-import { DIVE_MODES, getSystemDefaultDive, listSystemDiveModes, sampleWonderDive } from './cinematic-dives.js';
+import {
+  DIVE_MODES,
+  getSystemDefaultDive,
+  listSystemDiveModes,
+  sampleWonderDive,
+  getBodyShowcaseMeta,
+  sampleBodyShowcase,
+} from './cinematic-dives.js';
+import { WarpCosmosField } from './warp-cosmos.js';
+import {
+  attachExploreCelestialPhenomena,
+  applyMathematicalMoonRelief,
+  enhanceOutpostElysanthemCrown,
+  getCelestialPhenomenonTag,
+} from './celestial-phenomena.js';
 import { RESONANCE_BEACON_SPECS, buildHomeportResonanceBeacons, ExploreArchiveStore } from './resonance-beacons.js';
 import { ORBITAL_STATES, STATE_LABELS, OrbitalMechanicsController } from './orbital-mechanics.js';
 import { SpacetimeGridVisual } from './spacetime-grid.js';
@@ -1196,6 +1210,10 @@ export class ExploreScene {
     );
     this.warpExitRing.visible = false;
     this.scene.add(this.warpExitRing);
+
+    // 宏观外界宇宙超高速视差窗景场（高铁窗外大尺度河外星系 / 星云 / 恒星系平稳掠过）
+    this.warpCosmos = new WarpCosmosField(THREE);
+    this.scene.add(this.warpCosmos.group);
   }
 
   #setupShipTools() {
@@ -1986,6 +2004,11 @@ export class ExploreScene {
           laneOffset: (inbound ? 1.05 : -1.05) + ((i % 3) - 1) * 0.35,
         });
       }
+    }
+
+    if (isOutpost) {
+      const outpostCrown = enhanceOutpostElysanthemCrown(THREE, spinGroup, spec.radius || 14);
+      this.animatedObjects.push(outpostCrown);
     }
 
     group.position.set(...spec.pos);
@@ -3741,8 +3764,15 @@ export class ExploreScene {
     const segW = w.radius < 20 ? 32 : (w.radius < 60 ? 48 : 64);
     const segH = w.radius < 20 ? 24 : (w.radius < 60 ? 36 : 48);
     const atmoPatch = getAnimatedPlanetUniformsPatch(THREE, sunDir);
+    const bodyGeo = new THREE.SphereGeometry(w.radius, segW, segH);
+    if (w.planetType === 'moon') {
+      let seedHash = 0;
+      const idStr = String(w.id || w.name || 'moon');
+      for (let ci = 0; ci < idStr.length; ci += 1) seedHash = ((seedHash * 31) + idStr.charCodeAt(ci)) % 997;
+      applyMathematicalMoonRelief(THREE, bodyGeo, w.radius, (seedHash % 19) * 0.37 + 0.5);
+    }
     const body = new THREE.Mesh(
-      new THREE.SphereGeometry(w.radius, segW, segH),
+      bodyGeo,
       new THREE.ShaderMaterial({
         uniforms: {
           uBase: { value: new THREE.Color(w.color) },
@@ -4185,6 +4215,10 @@ export class ExploreScene {
       this.planetAtmoDisposables.push(auroraShell.mesh.geometry, auroraShell.material);
       updaters.push((elapsed, nextSun) => auroraShell.update(elapsed, nextSun));
     }
+    // Solar-Atlas 数学天文现象层（活火山硫磺喷羽 / 冰火山南极喷流 / 气态巨星等离子环与 E 环 / 偏心磁极极光 / 瑞利黄昏红移 / 泰坦光化学霾）
+    const phenom = attachExploreCelestialPhenomena(THREE, group, body, w, sunDir);
+    if (phenom.disposables?.length) this.planetAtmoDisposables.push(...phenom.disposables);
+    if (phenom.updaters?.length) updaters.push(...phenom.updaters);
     this.planetAtmoUpdaters.push({ group, starPos: starPos.clone(), updaters });
 
     // 第四层：多尺度宽窄丝绸颗粒星环（fwidth 频域抗闪烁过滤 + 精确球体阴影本影 + 清晰前后遮挡）
@@ -4249,7 +4283,9 @@ export class ExploreScene {
               vec3 dustShadowTone = vec3(0.09, 0.095, 0.13);
               vec3 icyAmberTone = mix(vec3(0.40, 0.34, 0.32), vec3(0.64, 0.56, 0.50), macroZones);
               icyAmberTone = mix(icyAmberTone, vec3(0.48, 0.52, 0.58), smoothstep(0.60, 0.90, r) * 0.42);
-              vec3 col = mix(dustShadowTone, icyAmberTone, bands) * shadow;
+              // Solar-Atlas 冰环微粒结晶闪耀（近距离掠过冰环时呈现细腻碎冰高光）
+              float iceSparkle = pow(noise2(vec2(r * 420.0, ang * 92.0)), 6.0) * aaFine * 0.55;
+              vec3 col = (mix(dustShadowTone, icyAmberTone, bands) + vec3(0.88, 0.94, 1.0) * iceSparkle) * shadow;
               float gaps = innerCRing * innerDivision * secondaryGap * cassiniMain * outerDivision * enckeGap;
               float alpha = bands * gaps * edge * mix(0.92, 0.80, 1.0 - shadow);
               gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.88));
@@ -4515,6 +4551,7 @@ export class ExploreScene {
       this.systemGroup.visible = true;
     }
     this.warpTargetId = targetSystemId;
+    this.warpCosmos?.setDestinationTint(target.starColor || 0xf5e2bc);
     this.warpState = 'charging';
     this.warpTimer = 0;
     this.onStateChange?.(this.getStatus());
@@ -4531,6 +4568,7 @@ export class ExploreScene {
       this.systemGroup.visible = true;
     }
     this.warpTargetId = 'homeport-interior';
+    this.warpCosmos?.setDestinationTint(0xfff2dc);
     this.warpState = 'charging';
     this.warpTimer = 0;
     this.onStateChange?.(this.getStatus());
@@ -6019,10 +6057,39 @@ export class ExploreScene {
   seekRingHighToLowDive(u) { return this.seekRingDive('high-to-low', u); }
 
   #getWonderDiveContext() {
+    const sys = STAR_SYSTEMS.find((s) => s.id === this.currentSystemId) ?? STAR_SYSTEMS[0];
     return {
       THREE,
-      wonders: this.wonderMeshes.map((w) => ({ id: w.spec.id, pos: w.spec.pos, mesh: w.mesh })),
+      systemId: this.currentSystemId,
+      starPos: sys?.starPos || [0, 16, -260],
+      wonders: this.wonderMeshes.map((w) => ({
+        ...w.spec,
+        mesh: w.mesh,
+      })),
     };
+  }
+
+  /**
+   * 返回当前星系全部可探索天体的环式视角导览目录（覆盖 8 大星系每一颗天体）。
+   */
+  getExplorationCatalog() {
+    const sys = STAR_SYSTEMS.find((s) => s.id === this.currentSystemId) ?? STAR_SYSTEMS[0];
+    return (sys?.wonders || []).map((w) => {
+      const isHomeportRing = this.currentSystemId === 'imperial-core' && w.id === 'imp-station';
+      const meta = isHomeportRing
+        ? { name: '阿特拉斯巨环 · 天穹俯冲 2.0', subtitle: '28,000 km 环城天际线 · 立体未来交通网' }
+        : getBodyShowcaseMeta(w);
+      return {
+        id: w.id,
+        name: w.name,
+        kind: w.kind || '',
+        phenomenonTag: isHomeportRing ? '人造巨环城 · 立体交通' : getCelestialPhenomenonTag(w),
+        showcaseName: meta?.name || `${w.name} · 环式探索视角`,
+        subtitle: meta?.subtitle || w.kind || '',
+        desc: w.desc || '',
+        isHomeportRing,
+      };
+    });
   }
 
   #applyWonderDivePose(pose) {
@@ -6038,6 +6105,69 @@ export class ExploreScene {
     this.shipForward.copy(fwd);
     this.camera.fov = pose.fov || 58;
     this.camera.updateProjectionMatrix();
+  }
+
+  /**
+   * 为任意天体启动「环式电影探索视角」：贴近其代表性天文奇观进行 16 秒平滑轨道巡礼。
+   */
+  startBodyShowcase(wonderId) {
+    if (!wonderId) return null;
+    if (this.currentSystemId === 'imperial-core' && wonderId === 'imp-station') {
+      this.startRingDive('high-to-low');
+      return {
+        id: 'imp-station',
+        name: '阿特拉斯巨环 · 天穹俯冲 2.0',
+        subtitle: '28,000 km 环城天际线 · 立体未来交通网',
+        desc: '正在穿越 28,000 × 700 km 超级生态环天穹、磁浮环脊与空中立体交通航道。',
+      };
+    }
+    const sys = STAR_SYSTEMS.find((s) => s.id === this.currentSystemId) ?? STAR_SYSTEMS[0];
+    const spec = sys?.wonders?.find((w) => w.id === wonderId);
+    if (!spec) return null;
+
+    const ctx = this.#getWonderDiveContext();
+    const meta = getBodyShowcaseMeta(spec);
+    const pose = sampleBodyShowcase(spec, 0, ctx);
+    if (!meta || !pose) return null;
+
+    this.colonyView = null;
+    this.dockedAtPort = false;
+    this.diveState = null;
+    this.undockState.active = false;
+    this.telescopeTarget = null;
+    this.sysIntro.active = false;
+    this.ringDive.active = false;
+    this.lockedWonderId = spec.id;
+    this.discoveredIds.add(spec.id);
+    this.flightController?.disengageApproach();
+    this.setCameraMode('cruise');
+    this.setImpulse(0);
+
+    this.wonderDive = {
+      active: true,
+      systemId: this.currentSystemId,
+      mode: meta.id,
+      bodyId: spec.id,
+      name: meta.name,
+      subtitle: meta.subtitle,
+      u: 0,
+      dur: meta.dur || 16.5,
+      paused: false,
+      fov: pose.fov || 54,
+    };
+    this.#applyWonderDivePose(pose);
+    this.camera.position.copy(pose.camWorld);
+    this._camLookTarget.copy(pose.lookWorld);
+    this.camera.up.copy(pose.camUpWorld || this.worldUp);
+    this.camera.lookAt(this._camLookTarget);
+    this.onStateChange?.(this.getStatus());
+    return {
+      id: spec.id,
+      name: meta.name,
+      subtitle: meta.subtitle,
+      phenomenonTag: getCelestialPhenomenonTag(spec),
+      desc: spec.desc || '',
+    };
   }
 
   startWonderDive(mode = null) {
@@ -6067,7 +6197,9 @@ export class ExploreScene {
       active: true,
       systemId: this.currentSystemId,
       mode: meta.id,
+      bodyId: null,
       name: meta.name,
+      subtitle: '',
       u: 0,
       dur: meta.dur || 17.0,
       paused: false,
@@ -6087,6 +6219,7 @@ export class ExploreScene {
     if (!this.wonderDive?.active) return stoppedRing;
     this.wonderDive.active = false;
     this.wonderDive.paused = false;
+    this.wonderDive.bodyId = null;
     this.shipRoll = 0;
     this.camera.up.copy(this.worldUp);
     this.onStateChange?.(this.getStatus());
@@ -6957,7 +7090,7 @@ export class ExploreScene {
   }
 
   cycleSpacetimeGridMode() {
-    const order = ['auto', 'on', 'off'];
+    const order = ['off', 'on', 'auto'];
     const idx = order.indexOf(this.spacetimeGrid.visibilityMode);
     return this.setSpacetimeGridMode(order[(idx + 1) % order.length]);
   }
@@ -7057,7 +7190,10 @@ export class ExploreScene {
       ringDiveAltitudeKm: Math.max(0, Math.round((1390 - (this.ringDive?.r ?? 1390)) * 10)),
       wonderDiveActive: Boolean(this.wonderDive?.active),
       wonderDiveMode: this.wonderDive?.mode || null,
+      wonderDiveBodyId: this.wonderDive?.bodyId || null,
       wonderDiveName: this.wonderDive?.name || '',
+      wonderDiveSubtitle: this.wonderDive?.subtitle || '',
+      lockedWonderId: this.lockedWonderId || null,
       hasSystemDive: Boolean(getSystemDefaultDive(this.currentSystemId)),
       activeDiveActive: Boolean(this.ringDive?.active || this.wonderDive?.active),
       activeDiveName: this.wonderDive?.active ? this.wonderDive.name : (this.ringDive?.name || '天穹俯冲 2.0'),
@@ -7074,7 +7210,7 @@ export class ExploreScene {
       bridgeMetrics: this.interiorBridge?.getMetrics() ?? null,
       orbitalState: this.orbitalController?.state ?? ORBITAL_STATES.FREE,
       orbitalTelemetry: this.getOrbitalTelemetry(),
-      spacetimeGridMode: this.spacetimeGrid?.visibilityMode ?? 'auto',
+      spacetimeGridMode: this.spacetimeGrid?.visibilityMode ?? 'off',
       pos: { x: Number(this.shipPos.x.toFixed(1)), y: Number(this.shipPos.y.toFixed(1)), z: Number(this.shipPos.z.toFixed(1)) },
     };
   }
@@ -7369,9 +7505,12 @@ export class ExploreScene {
       this.warpRimLight.intensity = chargeP * 2.1;
 
       this.warpBolts.visible = chargeP > 0.55;
-      this.warpBoltUniforms.uOpacity.value = Math.max(0, (chargeP - 0.55) * 0.85);
+      this.warpBoltUniforms.uOpacity.value = Math.max(0, (chargeP - 0.55) * 0.65);
       this.warpBolts.position.copy(this.shipPos);
       this.warpBolts.rotation.y = this.shipYaw;
+
+      // 充能阶段开始浮现外界宏观宇宙景深层，随着提速平稳向前流动
+      this.warpCosmos?.update(warpDt, this.shipPos, this.shipYaw, 0.14 + chargeP * 0.86, chargeP * 0.90, this.camera);
 
       if (this.warpTimer >= 0.65) {
         this.warpRift.visible = false;
@@ -7381,25 +7520,27 @@ export class ExploreScene {
       }
     } else if (this.warpState === 'streaking') {
       this.warpTimer += warpDt;
-      const sp = Math.min(1, this.warpTimer / 1.05);
+      const streakDur = 2.35;
+      const sp = Math.min(1, this.warpTimer / streakDur);
       const envOp = Math.sin(sp * Math.PI);
-      const peakBoost = Math.pow(envOp, 0.7);
+      const peakBoost = Math.pow(envOp, 0.65);
       this.warpRift.visible = false;
       this.systemGroup.visible = false;
-      for (const m of this.warpGlowMats) m.emissiveIntensity = 2.6 + peakBoost * 2.2;
+      for (const m of this.warpGlowMats) m.emissiveIntensity = 2.4 + peakBoost * 2.0;
       this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, 54, 1 - Math.exp(-dt * 8));
-      const shakeX = (Math.random() - 0.5) * 0.05 * peakBoost;
-      const shakeY = (Math.random() - 0.5) * 0.04 * peakBoost;
+      const shakeX = (Math.random() - 0.5) * 0.032 * peakBoost;
+      const shakeY = (Math.random() - 0.5) * 0.024 * peakBoost;
       this.shipGroup.position.set(this.shipPos.x + shakeX, this.shipPos.y + shakeY, this.shipPos.z);
 
       this.warpBowShock.visible = true;
       this.warpBowUniforms.uTime.value += dt;
-      this.warpBowUniforms.uOpacity.value = 0.62 * peakBoost;
-      this.warpRimLight.intensity = 3.2 * peakBoost;
+      this.warpBowUniforms.uOpacity.value = 0.44 * peakBoost;
+      this.warpRimLight.intensity = 2.6 * peakBoost;
 
+      // 保留克制透明的边缘相对论折射膜（不再用灰白隧道遮死外界宇宙！）
       this.hyperspaceTunnel.visible = true;
-      this.hyperspaceUniforms.uTime.value += dt * 1.25;
-      this.hyperspaceUniforms.uOpacity.value = 0.20 + 0.60 * peakBoost;
+      this.hyperspaceUniforms.uTime.value += dt * 1.15;
+      this.hyperspaceUniforms.uOpacity.value = 0.04 + 0.15 * peakBoost;
       this.hyperspaceTunnel.position.set(
         this.shipPos.x - Math.sin(this.shipYaw) * 85,
         this.shipPos.y,
@@ -7415,10 +7556,20 @@ export class ExploreScene {
       );
       this.warpHorizonCore.lookAt(this.camera.position);
       this.warpHorizonUniforms.uTime.value += dt;
-      this.warpHorizonUniforms.uOpacity.value = 0.28 + 0.52 * peakBoost;
+      this.warpHorizonUniforms.uOpacity.value = 0.14 + 0.28 * peakBoost;
+
+      // 主角视觉：大尺度外界宇宙（河外旋涡星系、丝状星云、恒星系、深空多普勒星幕）如高铁窗外高速平稳掠过！
+      this.warpCosmos?.update(
+        warpDt,
+        this.shipPos,
+        this.shipYaw,
+        0.92 + 0.18 * peakBoost,
+        0.42 + 0.58 * Math.pow(envOp, 0.32),
+        this.camera,
+      );
 
       this.warpBolts.visible = true;
-      this.warpBoltUniforms.uOpacity.value = 0.35 + 0.45 * peakBoost;
+      this.warpBoltUniforms.uOpacity.value = 0.22 + 0.30 * peakBoost;
       this.warpBolts.position.copy(this.shipPos);
       this.warpBolts.rotation.y = this.shipYaw;
       if (!this._boltDummy) this._boltDummy = new THREE.Object3D();
@@ -7433,7 +7584,7 @@ export class ExploreScene {
       }
       this.warpBolts.instanceMatrix.needsUpdate = true;
 
-      if (this.warpTimer >= 1.05) {
+      if (this.warpTimer >= streakDur) {
         this.warpBolts.visible = false;
         this.warpBoltUniforms.uOpacity.value = 0;
         this.hyperspaceTunnel.visible = false;
@@ -7466,6 +7617,16 @@ export class ExploreScene {
       this.warpRimLight.intensity = (1 - ep) * 1.4;
       this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, targetFov, 1 - Math.exp(-dt * 8));
 
+      // 减速退出阶段：窗外大尺度深空星幕平滑降速淡出，自然过渡到目标星系实景
+      this.warpCosmos?.update(
+        warpDt,
+        this.shipPos,
+        this.shipYaw,
+        Math.max(0.06, (1 - ep) * 0.88),
+        (1 - ep) * 0.65,
+        this.camera,
+      );
+
       // 银灰折射退出波纹：放在相机前方景深中段，中心先清出并率先揭示巨星受光边缘与前环
       this.warpExitRing.visible = true;
       const camFwd = new THREE.Vector3();
@@ -7477,6 +7638,7 @@ export class ExploreScene {
 
       if (ep >= 1) {
         this.warpExitRing.visible = false;
+        this.warpCosmos?.hide();
         this.warpRimLight.intensity = 0;
         const wasHomeportInterior = this.warpTargetId === 'homeport-interior';
         this.warpState = 'idle';
@@ -7498,6 +7660,7 @@ export class ExploreScene {
       this.hyperspaceTunnel.visible = false;
       this.warpHorizonCore.visible = false;
       this.warpBowShock.visible = false;
+      this.warpCosmos?.hide();
       this.warpRimLight.intensity = 0;
       for (const m of this.warpGlowMats) m.emissiveIntensity = 0.72;
       this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, targetFov, 1 - Math.exp(-dt * 6));
@@ -7908,7 +8071,14 @@ export class ExploreScene {
       if (!this.wonderDive.paused) {
         this.wonderDive.u = Math.min(1.0, this.wonderDive.u + Math.min(0.12, rawDt) / (this.wonderDive.dur || 17.0));
       }
-      const pose = sampleWonderDive(this.currentSystemId, this.wonderDive.mode, this.wonderDive.u, this.#getWonderDiveContext());
+      const diveCtx = this.#getWonderDiveContext();
+      let pose = null;
+      if (this.wonderDive.bodyId) {
+        const bodySpec = diveCtx.wonders.find((w) => w.id === this.wonderDive.bodyId);
+        if (bodySpec) pose = sampleBodyShowcase(bodySpec, this.wonderDive.u, diveCtx);
+      } else {
+        pose = sampleWonderDive(this.currentSystemId, this.wonderDive.mode, this.wonderDive.u, diveCtx);
+      }
       if (pose) {
         this._ringDiveThrustBoost = pose.thrustBoost ?? 0.65;
         this.#applyWonderDivePose(pose);
@@ -7934,6 +8104,7 @@ export class ExploreScene {
         }
         if (!this.wonderDive.paused && this.wonderDive.u >= 1.0) {
           this.wonderDive.active = false;
+          this.wonderDive.bodyId = null;
           this.shipRoll = 0;
           this.shipManualRoll = 0;
           const cruiseSpd = this.impulseSpeeds?.[2] ?? 18;
@@ -7945,6 +8116,7 @@ export class ExploreScene {
         }
       } else {
         this.wonderDive.active = false;
+        this.wonderDive.bodyId = null;
       }
     } else if (this.diveState?.active && this.warpState === 'idle') {
       // 点击星系标牌后的「星舰+镜头同步俯冲飞近」平滑过场，结束后无缝落入轮换后的星舰近景机位

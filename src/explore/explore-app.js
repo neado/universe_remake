@@ -165,39 +165,58 @@ const cinematicDiveHudEl = document.getElementById('cinematic-dive-hud');
 let prevRingEntryInAir = false;
 let colonyPanelOpen = false;
 let colonyPanelEl = null;
+let colonyPanelRenderedKey = '';
 
 function syncColonyPanel(st) {
-  const inImperial = st.systemId === 'imperial-core' && st.cameraMode !== 'galaxy' && st.cameraMode !== 'scenic';
+  const canShowGuide = st.cameraMode !== 'galaxy' && st.cameraMode !== 'scenic';
   if (colonyBtn) {
-    colonyBtn.hidden = !inImperial;
-    colonyBtn.classList.toggle('btn-colony-on', inImperial && colonyPanelOpen);
+    colonyBtn.hidden = !canShowGuide;
+    colonyBtn.classList.toggle('btn-colony-on', canShowGuide && colonyPanelOpen);
   }
-  if (!inImperial || !colonyPanelOpen || typeof scene === 'undefined' || !scene?.colonyDistricts?.length) {
+  if (!canShowGuide || !colonyPanelOpen || typeof scene === 'undefined') {
     if (colonyPanelEl) colonyPanelEl.hidden = true;
     return;
   }
   if (!colonyPanelEl) {
     colonyPanelEl = document.createElement('aside');
     colonyPanelEl.className = 'colony-panel';
-    colonyPanelEl.innerHTML = `<div class="colony-panel-head"><span>阿特拉斯太空殖民地 · 分区导览</span></div><div class="colony-panel-list"></div>`;
+    colonyPanelEl.innerHTML = `<div class="colony-panel-head"><span id="colony-panel-title">全星系天体 · 探索导览</span></div><div class="colony-panel-list"></div>`;
     document.body.appendChild(colonyPanelEl);
   }
+  const titleEl = colonyPanelEl.querySelector('#colony-panel-title');
   const listEl = colonyPanelEl.querySelector('.colony-panel-list');
-  if (listEl && listEl.childElementCount !== scene.colonyDistricts.length) {
+  const inImperial = st.systemId === 'imperial-core';
+  const catalog = scene.getExplorationCatalog?.() || [];
+  const renderKey = `${st.systemId}:${catalog.length}:${inImperial ? (scene.colonyDistricts?.length || 0) : 0}`;
+
+  if (titleEl) {
+    const shortSys = (st.systemName || '').split('·')[0].trim() || '当前星系';
+    titleEl.textContent = `${shortSys} · 天体环式探索视角`;
+  }
+
+  if (listEl && colonyPanelRenderedKey !== renderKey) {
+    colonyPanelRenderedKey = renderKey;
     listEl.innerHTML = '';
-    for (const d of scene.colonyDistricts) {
+
+    // 第一组：当前星系所有天体的「环式电影探索视角」
+    const bodyHead = document.createElement('div');
+    bodyHead.className = 'colony-panel-section';
+    bodyHead.textContent = `星系天体奇观 (${catalog.length}) · 点击启动环式俯冲`;
+    listEl.appendChild(bodyHead);
+
+    for (const item of catalog) {
       const btn = document.createElement('button');
       btn.className = 'colony-item';
-      btn.dataset.distId = d.id;
-      btn.innerHTML = `<strong>${d.name}</strong><small>${d.kind}</small>`;
+      btn.dataset.bodyId = item.id;
+      btn.innerHTML = `<strong>${item.name}</strong><small>${item.kind}</small><span class="colony-tag">✦ ${item.phenomenonTag}</span>`;
       btn.addEventListener('click', () => {
-        const res = scene.focusColonyDistrict(d.id);
+        const res = scene.startBodyShowcase(item.id);
         if (res && scanToastEl) {
           bridgeAudio.scan();
-          document.getElementById('scan-kind').textContent = `殖民地分区 · ${res.kind}`;
+          document.getElementById('scan-kind').textContent = `环式探索视角 · ${res.phenomenonTag || item.kind}`;
           document.getElementById('scan-title').textContent = res.name;
-          document.getElementById('scan-dist').textContent = '近景参观中';
-          document.getElementById('scan-desc').textContent = res.desc;
+          document.getElementById('scan-dist').textContent = '电影巡礼中';
+          document.getElementById('scan-desc').textContent = `${res.subtitle ? `${res.subtitle} — ` : ''}${res.desc || ''}`;
           if (choicesEl) choicesEl.hidden = true;
           scanToastEl.hidden = false;
           clearTimeout(scanHideTimer);
@@ -206,6 +225,44 @@ function syncColonyPanel(st) {
       });
       listEl.appendChild(btn);
     }
+
+    // 第二组：帝国核心母港 28,000 km 巨环专属分区近景导览
+    if (inImperial && scene.colonyDistricts?.length) {
+      const distHead = document.createElement('div');
+      distHead.className = 'colony-panel-section';
+      distHead.textContent = '阿特拉斯巨环 · 殖民地分区近景';
+      listEl.appendChild(distHead);
+
+      for (const d of scene.colonyDistricts) {
+        const btn = document.createElement('button');
+        btn.className = 'colony-item';
+        btn.dataset.distId = d.id;
+        btn.innerHTML = `<strong>${d.name}</strong><small>${d.kind}</small>`;
+        btn.addEventListener('click', () => {
+          const res = scene.focusColonyDistrict(d.id);
+          if (res && scanToastEl) {
+            bridgeAudio.scan();
+            document.getElementById('scan-kind').textContent = `殖民地分区 · ${res.kind}`;
+            document.getElementById('scan-title').textContent = res.name;
+            document.getElementById('scan-dist').textContent = '近景参观中';
+            document.getElementById('scan-desc').textContent = res.desc;
+            if (choicesEl) choicesEl.hidden = true;
+            scanToastEl.hidden = false;
+            clearTimeout(scanHideTimer);
+            scanHideTimer = setTimeout(() => { scanToastEl.hidden = true; }, 7000);
+          }
+        });
+        listEl.appendChild(btn);
+      }
+    }
+  }
+
+  // 高亮当前正在巡礼的天体按钮
+  if (listEl) {
+    const activeBody = st.wonderDiveActive ? st.wonderDiveBodyId : (st.ringDiveActive ? 'imp-station' : null);
+    listEl.querySelectorAll('[data-body-id]').forEach((el) => {
+      el.classList.toggle('is-active', Boolean(activeBody && el.dataset.bodyId === activeBody));
+    });
   }
   colonyPanelEl.hidden = false;
 }
@@ -307,7 +364,8 @@ function renderStatus(st) {
     cinematicDiveHudEl.hidden = !isCinematicDive;
     if (isCinematicDive) {
       if (st.wonderDiveActive) {
-        cinematicDiveHudEl.textContent = `✦ ${st.wonderDiveName || '奇观俯冲'} · 电影广角掠影 · [Esc] 随时接管驾驶`;
+        const sub = st.wonderDiveSubtitle ? ` · ${st.wonderDiveSubtitle}` : ' · 电影广角掠影';
+        cinematicDiveHudEl.textContent = `✦ ${st.wonderDiveName || '奇观俯冲'}${sub} · [Esc] 随时接管驾驶`;
       } else {
         cinematicDiveHudEl.textContent = `${st.ringDiveName || '天穹俯冲 2.0'} · 离地 ${st.ringDiveAltitudeKm ?? 0} km · [Shift+P] 切换航线 · [Esc] 接管驾驶`;
       }
@@ -326,8 +384,8 @@ function renderStatus(st) {
       warpSubEl.textContent = '偏导护盾已升起 · 正在对齐超空间航道';
     } else if (st.warpState === 'streaking') {
       warpBannerEl.hidden = false;
-      warpTitleEl.textContent = '超空间跃迁中 · WARP 8';
-      warpSubEl.textContent = '正在穿越流光虫洞隧道';
+      warpTitleEl.textContent = '超空间曲速巡航 · WARP 8';
+      warpSubEl.textContent = '外界河外星系、深空星云与恒星系正以宏观大尺度高速掠过';
     } else {
       warpBannerEl.hidden = true;
     }
@@ -366,7 +424,7 @@ orbitalHudEl.innerHTML = `
   <div class="orbital-hud-head">
     <span id="orb-state-pill" class="orbital-state-pill state-orbit">自由巡航</span>
     <strong id="orb-body-label">开放星域</strong>
-    <small id="orb-grid-label">网格·自动 [M]</small>
+    <small id="orb-grid-label">网格·关 [M]</small>
   </div>
   <div class="orbital-telemetry-row">
     <span><small>轨高</small><b id="orb-alt">0 km</b></span>
@@ -406,7 +464,7 @@ function syncOrbitalHud() {
   const tel = scene.getOrbitalTelemetry();
   if (!tel) return;
   const st = tel.state || 'FREE';
-  const gridMode = scene.spacetimeGrid?.visibilityMode || 'auto';
+  const gridMode = scene.spacetimeGrid?.visibilityMode || 'off';
   const gridTxt = gridMode === 'on' ? '网格·常开 [M]' : (gridMode === 'off' ? '网格·关 [M]' : '网格·自动 [M]');
   const showHud = st !== 'FREE' || gridMode === 'on';
   orbitalHudEl.hidden = !showHud;
@@ -707,16 +765,20 @@ ringEntryBtn?.addEventListener('click', () => {
 });
 ringDiveBtn?.addEventListener('click', (e) => {
   const st = scene.getStatus();
+  if (st.activeDiveActive) {
+    scene.stopWonderDive();
+    return;
+  }
   if (st.systemId === 'imperial-core') {
     if (e.shiftKey) {
       scene.cycleRingDiveMode();
-    } else if (st.ringDiveActive) {
-      scene.stopRingDive();
+    } else if (st.lockedWonderId && st.lockedWonderId !== 'imp-station') {
+      scene.startBodyShowcase(st.lockedWonderId);
     } else {
       scene.startRingDive('high-to-low');
     }
-  } else if (st.wonderDiveActive) {
-    scene.stopWonderDive();
+  } else if (st.lockedWonderId) {
+    scene.startBodyShowcase(st.lockedWonderId);
   } else {
     scene.startWonderDive();
   }
@@ -807,11 +869,11 @@ window.addEventListener('keydown', (e) => {
     else scene.enterOrbit();
   }
   if (e.code === 'KeyG') {
-    if (e.shiftKey) {
+    if (!e.shiftKey && scene.orbitalController?.state !== 'FREE') {
+      scene.startEscapeBurn();
+    } else {
       colonyPanelOpen = !colonyPanelOpen;
       syncColonyPanel(scene.getStatus());
-    } else {
-      scene.startEscapeBurn();
     }
   }
   if (e.code === 'KeyJ') {
@@ -819,16 +881,18 @@ window.addEventListener('keydown', (e) => {
   }
   if (e.code === 'KeyP') {
     const st = scene.getStatus();
-    if (st.systemId === 'imperial-core') {
+    if (st.activeDiveActive) {
+      scene.stopWonderDive();
+    } else if (st.systemId === 'imperial-core') {
       if (e.shiftKey) {
         scene.cycleRingDiveMode();
-      } else if (st.ringDiveActive) {
-        scene.stopRingDive();
+      } else if (st.lockedWonderId && st.lockedWonderId !== 'imp-station') {
+        scene.startBodyShowcase(st.lockedWonderId);
       } else {
         scene.startRingDive('high-to-low');
       }
-    } else if (st.wonderDiveActive) {
-      scene.stopWonderDive();
+    } else if (st.lockedWonderId) {
+      scene.startBodyShowcase(st.lockedWonderId);
     } else {
       scene.startWonderDive();
     }
@@ -1164,6 +1228,8 @@ window.__ATLAS_EXPLORE__ = {
   seekRingDive: (m, u) => scene.seekRingDive(m, u),
   cycleRingDiveMode: () => scene.cycleRingDiveMode(),
   startWonderDive: (m) => scene.startWonderDive(m),
+  startBodyShowcase: (id) => scene.startBodyShowcase(id),
+  getExplorationCatalog: () => scene.getExplorationCatalog(),
   stopWonderDive: () => scene.stopWonderDive(),
   seekWonderDive: (sysId, mode, u) => scene.seekWonderDive(sysId, mode, u),
   triggerResonanceBeacon: (id) => scene.triggerResonanceBeacon(id),
