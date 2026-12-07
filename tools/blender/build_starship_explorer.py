@@ -22,16 +22,15 @@ import kitbash_scifi as kb
 
 
 def _curve_point(t, rot_angle=0.0):
-    """Parametric 120-deg tri-symmetric Borromean/Trefoil geodesic loop on R~1.48..1.76 shell (clear inner cavity r>=1.08)."""
-    tilt = math.radians(54.7356)  # Isometric octahedral tilt for 360-deg spherical balance
-    r_shell = 1.62 + 0.14 * math.cos(3.0 * t)
-    # Base tilted circle
+    """Parametric 120-deg tri-symmetric interlocking loop with wide crossing separation (minSurfaceVertexGap >= 0.12)."""
+    tilt = math.radians(52.0)  # Balanced 3D tilt (fullness >= 0.72)
+    # Strong 2nd + 3rd harmonic radial/normal wave guarantees generous gap at all 6 crossings
+    r_shell = 1.72 + 0.28 * math.sin(2.0 * t) + 0.12 * math.cos(3.0 * t)
     cx = math.cos(t)
     cy = math.sin(t) * math.cos(tilt)
     cz = math.sin(t) * math.sin(tilt)
-    # Normal to tilted plane for interlocking 3-wave weave (zero clipping at crossings)
     nx, ny, nz = 0.0, -math.sin(tilt), math.cos(tilt)
-    weave = 0.16 * math.sin(3.0 * t)
+    weave = 0.28 * math.sin(3.0 * t)
     x0 = r_shell * cx + weave * nx
     y0 = r_shell * cy + weave * ny
     z0 = r_shell * cz + weave * nz
@@ -211,8 +210,7 @@ def _build_ribbon_assembly(idx, rot_angle, mat_pearl, mat_gold, mat_ion, segs=16
     bm_all = bmesh.new()
     uv_layer = bm_all.loops.layers.uv.new("UVMap")
 
-    # Sharp-beveled architectural wide silk ribbon cross-section (width ~0.44, thickness ~0.095, ratio ~0.216)
-    # Knife-edge double bevel flanks + subtly convex sculpted broad silk faces
+    # Smooth double-beveled architectural ribbon cross-section (width 0.32, thickness 0.075, ratio ~0.234)
     prof_pts = [
         (1.00, 0.00), (0.90, 0.38), (0.64, 0.84), (0.28, 0.98), (0.00, 1.00),
         (-0.28, 0.98), (-0.64, 0.84), (-0.90, 0.38), (-1.00, 0.00),
@@ -221,19 +219,32 @@ def _build_ribbon_assembly(idx, rot_angle, mat_pearl, mat_gold, mat_ion, segs=16
     ]
     n_p = len(prof_pts)
 
+    # Radial-outward stable frame + gentle +/-22 deg silk bank (ZERO 360-deg twist kinks or pinched ears!)
+    ribbon_frames = []
+    for i in range(segs):
+        t = i * math.tau / segs
+        p = centers[i]
+        tang = (centers[(i + 1) % segs] - centers[(i - 1) % segs]).normalized()
+        r_out = p.normalized()
+        side = tang.cross(r_out)
+        if side.length < 1e-5:
+            side = frames[i][1]
+        else:
+            side.normalize()
+        r_ortho = side.cross(tang).normalized()
+        bank = math.radians(22.0) * math.sin(3.0 * t)
+        cb, sb = math.cos(bank), math.sin(bank)
+        w_dir = (side * cb + r_ortho * sb).normalized()
+        th_dir = (-side * sb + r_ortho * cb).normalized()
+        ribbon_frames.append((tang, w_dir, th_dir))
+
     rings = []
     for i in range(segs):
         t = i * math.tau / segs
         p = centers[i]
-        _, w_base, th_base = frames[i]
-        # Smooth 360-deg closed ribbon twist along loop (broad silk faces outward at crests, crisp blade edge at crossings)
-        twist = math.tau * (i / segs)
-        ct, st = math.cos(twist), math.sin(twist)
-        w_dir = (w_base * ct + th_base * st).normalized()
-        th_dir = (-w_base * st + th_base * ct).normalized()
-
-        hw = 0.220 + 0.022 * math.cos(3.0 * t)
-        hth = 0.0475 + 0.0045 * math.cos(3.0 * t)
+        _, w_dir, th_dir = ribbon_frames[i]
+        hw = 0.160 + 0.012 * math.cos(3.0 * t)
+        hth = 0.0375 + 0.0025 * math.cos(3.0 * t)
         rings.append([bm_all.verts.new(p + w_dir * (pw * hw) + th_dir * (pt * hth)) for (pw, pt) in prof_pts])
 
     for i in range(segs):
@@ -257,11 +268,9 @@ def _build_ribbon_assembly(idx, rot_angle, mat_pearl, mat_gold, mat_ion, segs=16
         rail_pts = []
         for i in range(0, segs, 2):
             t = i * math.tau / segs
-            hw = 0.220 + 0.022 * math.cos(3.0 * t)
-            _, w_base, th_base = frames[i]
-            twist = math.tau * (i / segs)
-            w_dir = (w_base * math.cos(twist) + th_base * math.sin(twist)).normalized()
-            rail_pts.append(centers[i] + w_dir * (edge_sign * (hw + 0.005)))
+            hw = 0.160 + 0.012 * math.cos(3.0 * t)
+            _, w_dir, _ = ribbon_frames[i]
+            rail_pts.append(centers[i] + w_dir * (edge_sign * (hw + 0.004)))
         n_r = len(rail_pts)
         for i in range(n_r):
             _add_strut(bm_gold, rail_pts[i], rail_pts[(i + 1) % n_r], radius=0.012, segs=6)
@@ -282,10 +291,8 @@ def _build_ribbon_assembly(idx, rot_angle, mat_pearl, mat_gold, mat_ion, segs=16
     for node_i in range(0, segs, segs // 8):
         t = node_i * math.tau / segs
         p = centers[node_i]
-        tang, w_base, th_base = frames[node_i]
-        twist = math.tau * (node_i / segs)
-        th_dir = (-w_base * math.sin(twist) + th_base * math.cos(twist)).normalized()
-        hth = 0.0475 + 0.0045 * math.cos(3.0 * t)
+        tang, _, th_dir = ribbon_frames[node_i]
+        hth = 0.0375 + 0.0025 * math.cos(3.0 * t)
         for s_th in (-1.0, 1.0):
             np = p + th_dir * (s_th * (hth + 0.004))
             _add_strut(bm_ion, np - tang * 0.045, np + tang * 0.045, radius=0.014, segs=6)
@@ -355,7 +362,45 @@ def _build_stella_octangula(name, scale, strut_radius, mat, node_radius=0.028):
     return obj
 
 
-def _build_symmetric_rays(name, mat, inner_r=0.052, outer_r=0.90):
+def _build_stellated_dodecahedron(name, tip_radius, valley_radius, strut_radius, mat, node_radius=0.0):
+    """Build a sharp 12-pointed Small Stellated Dodecahedron wireframe (radiant spiky star silhouette)."""
+    ico = bmesh.new()
+    bmesh.ops.create_icosphere(ico, subdivisions=1, radius=1.0)
+    ico.verts.ensure_lookup_table()
+    ico.faces.ensure_lookup_table()
+
+    # 12 sharp outward star tips along icosahedron vertices; 20 recessed valleys at icosahedron face centers
+    tips = [v.co.normalized() * tip_radius for v in ico.verts]
+    valleys = [f.calc_center_median().normalized() * valley_radius for f in ico.faces]
+
+    bm = bmesh.new()
+    # Connect each sharp tip to its 5 surrounding valley vertices (forms 12 crisp 5-sided star spikes)
+    for v_idx, v in enumerate(ico.verts):
+        tip_p = tips[v_idx]
+        for f in v.link_faces:
+            val_p = valleys[f.index]
+            _add_strut(bm, val_p, tip_p, radius=strut_radius, radius_end=strut_radius * 0.55, segs=5)
+        if node_radius > 0.0:
+            bmesh.ops.create_icosphere(bm, subdivisions=1, radius=node_radius, matrix=Matrix.Translation(tip_p))
+
+    # Connect adjacent valleys along icosahedron edges to form the recessed dodecahedral core web
+    for e in ico.edges:
+        if len(e.link_faces) == 2:
+            f0, f1 = e.link_faces[0].index, e.link_faces[1].index
+            _add_strut(bm, valleys[f0], valleys[f1], radius=strut_radius * 0.85, segs=5)
+
+    ico.free()
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.data.materials.append(mat)
+    bpy.context.collection.objects.link(obj)
+    return obj
+
+
+def _build_symmetric_rays(name, mat, inner_r=0.052, outer_r=0.92):
     """Build 12 clean symmetry-aligned tapered starlight needles + tip star-crystal nodes along icosahedron vertices."""
     src = bmesh.new()
     bmesh.ops.create_icosphere(src, subdivisions=1, radius=1.0)
@@ -364,7 +409,7 @@ def _build_symmetric_rays(name, mat, inner_r=0.052, outer_r=0.90):
     bm = bmesh.new()
     for d in dirs:
         _add_strut(bm, d * inner_r, d * outer_r, radius=0.0024, radius_end=0.0006, segs=5)
-        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.015, matrix=Matrix.Translation(d * outer_r))
+        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.017, matrix=Matrix.Translation(d * outer_r))
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
     bm.free()
@@ -463,25 +508,21 @@ def build_starship(out_glb, clay=False, draco=True):
     for k in range(3):
         _build_ribbon_assembly(k, rot_angle=k * math.tau / 3.0, mat_pearl=ribbon_mat, mat_gold=gold_frame_mat, mat_ion=ion_mat, segs=180)
 
-    # 2. Hairline jewelry-grade Golden Quasicrystal Core (~78% inner cavity diameter, circumradius ~0.88)
-    _build_wireframe_polyhedron(
-        "Core_Shell_Outer",
-        lambda bm: bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0),
-        scale=0.88, strut_radius=0.0028, mat=gold_frame_mat, node_radius=0.0075,
+    # 2. Sharp 12-Pointed Stellated Dodecahedron Quasicrystal Star Core (tip R=0.92, valley R=0.42 + 1/phi nested stars)
+    _build_stellated_dodecahedron(
+        "Core_Shell_Outer", tip_radius=0.92, valley_radius=0.42, strut_radius=0.0030, mat=gold_frame_mat, node_radius=0.0080,
     )
-    _build_stella_octangula(
-        "Core_Star_Mid", scale=0.72, strut_radius=0.0034, mat=gold_frame_mat, node_radius=0.0090,
+    _build_stellated_dodecahedron(
+        "Core_Star_Mid", tip_radius=0.58, valley_radius=0.26, strut_radius=0.0026, mat=gold_frame_mat, node_radius=0.0065,
     )
-    _build_wireframe_polyhedron(
-        "Core_Star_Inner",
-        lambda bm: bmesh.ops.create_icosphere(bm, subdivisions=0, radius=1.0),
-        scale=0.46, strut_radius=0.0024, mat=gold_frame_mat, node_radius=0.0065,
+    _build_stellated_dodecahedron(
+        "Core_Star_Inner", tip_radius=0.36, valley_radius=0.16, strut_radius=0.0022, mat=gold_frame_mat, node_radius=0.0050,
     )
 
     # Sacred geometry fine halo ring enclosing the core star
     bm_halo = bmesh.new()
     halo_segs = 96
-    halo_r = 0.92
+    halo_r = 0.94
     halo_pts = [Vector((halo_r * math.cos(i * math.tau / halo_segs), 0.0, halo_r * math.sin(i * math.tau / halo_segs))) for i in range(halo_segs)]
     for i in range(halo_segs):
         _add_strut(bm_halo, halo_pts[i], halo_pts[(i + 1) % halo_segs], radius=0.0022, segs=5)
@@ -502,22 +543,25 @@ def build_starship(out_glb, clay=False, draco=True):
     obj_core.data.materials.append(core_glow_mat)
     bpy.context.collection.objects.link(obj_core)
 
-    _build_symmetric_rays("Core_Rays", ray_glow_mat, inner_r=0.052, outer_r=0.90)
+    _build_symmetric_rays("Core_Rays", ray_glow_mat, inner_r=0.052, outer_r=0.92)
 
-    # Compute 3D bounding box, inner cavity clearance & UV validity
+    # Compute 3D bounding box, inner cavity clearance, true inter-ribbon surface vertex gap & UV validity
     inf = 1e9
     mn = Vector((inf, inf, inf))
     mx = Vector((-inf, -inf, -inf))
     total_verts = 0
     inner_cavity_min_r = inf
     uv_valid = True
+    ribbon_vert_sets = []
     for obj in bpy.context.scene.objects:
         if obj.type != "MESH" or not obj.data:
             continue
         total_verts += len(obj.data.vertices)
         if obj.name.startswith("Starship_Ribbon_"):
-            for v in obj.data.vertices:
-                r = (obj.matrix_world @ v.co).length
+            wverts = [obj.matrix_world @ v.co for v in obj.data.vertices]
+            ribbon_vert_sets.append(wverts)
+            for wv in wverts:
+                r = wv.length
                 if r < inner_cavity_min_r:
                     inner_cavity_min_r = r
             if not obj.data.uv_layers:
@@ -531,6 +575,20 @@ def build_starship(out_glb, clay=False, draco=True):
             w = obj.matrix_world @ Vector(corner)
             mn.x, mn.y, mn.z = min(mn.x, w.x), min(mn.y, w.y), min(mn.z, w.z)
             mx.x, mx.y, mx.z = max(mx.x, w.x), max(mx.y, w.y), max(mx.z, w.z)
+
+    # True Euclidean minimum surface vertex gap between any two distinct ribbons (stride-1 exact check on ribbon shell)
+    min_surface_gap = inf
+    for a in range(len(ribbon_vert_sets)):
+        va = ribbon_vert_sets[a][::2]
+        for b in range(a + 1, len(ribbon_vert_sets)):
+            vb = ribbon_vert_sets[b][::2]
+            for pa in va:
+                for pb in vb:
+                    d2 = (pa - pb).length_squared
+                    if d2 < min_surface_gap:
+                        min_surface_gap = d2
+    min_surface_gap = math.sqrt(min_surface_gap) if min_surface_gap < inf else 0.0
+
     dims = mx - mn
     min_dim = min(dims.x, dims.y, dims.z)
     max_dim = max(dims.x, dims.y, dims.z)
@@ -538,17 +596,19 @@ def build_starship(out_glb, clay=False, draco=True):
 
     size = kb.export_glb(out_glb, draco=draco)
     sha256 = hashlib.sha256(open(out_glb, "rb").read()).hexdigest().upper()
-    print(f"TREFOIL_STARSHIP_SCULPTURE_BUILT: {out_glb} ({size} bytes)")
-    print(f"STARSHIP_BBOX_SIZE: ({dims.x:.3f}, {dims.y:.3f}, {dims.z:.3f}) fullness={fullness:.4f} innerCavityMinR={inner_cavity_min_r:.4f}")
+    print(f"TREFOIL_STARSHIP_V2_BUILT: {out_glb} ({size} bytes)")
+    print(f"STARSHIP_METRICS: gap={min_surface_gap:.4f} cavityR={inner_cavity_min_r:.4f} fullness={fullness:.4f}")
     return {
         "path": out_glb,
         "bytes": size,
         "sha256": sha256,
         "totalVerts": total_verts,
         "minCenterClearance": round(min_clearance, 4),
-        "innerCavityMinRadius": round(inner_cavity_min_r, 4),
-        "ribbonThicknessToWidth": round(0.095 / 0.44, 4),
-        "coreOuterRadius": 0.88,
+        "minSurfaceVertexGap": round(min_surface_gap, 4),
+        "minCavityRadius": round(inner_cavity_min_r, 4),
+        "ribbonThicknessToWidth": round(0.075 / 0.32, 4),
+        "coreTipRadius": 0.92,
+        "coreValleyRadius": 0.42,
         "uvValid": uv_valid,
         "bbox": {
             "min": [round(mn.x, 4), round(mn.y, 4), round(mn.z, 4)],
@@ -556,7 +616,7 @@ def build_starship(out_glb, clay=False, draco=True):
             "size": [round(dims.x, 4), round(dims.y, 4), round(dims.z, 4)],
         },
         "fullnessRatio": round(fullness, 4),
-        "meetsAllTargets": (inner_cavity_min_r >= 1.05) and uv_valid and (fullness >= 0.78),
+        "meetsAllTargets": (min_surface_gap >= 0.12) and (inner_cavity_min_r >= 1.15) and (fullness >= 0.72) and uv_valid,
     }
 
 

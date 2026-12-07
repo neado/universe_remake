@@ -1331,9 +1331,11 @@ export class ExploreScene {
       const pOuter = new THREE.Mesh(outerGeo, outerPlumeMat);
       pOuter.position.set(nx, ny, nz);
       pOuter.scale.set(nScale, nScale, nScale);
+      pOuter.visible = false;
       const pCore = new THREE.Mesh(coreGeo, corePlumeMat);
       pCore.position.set(nx, ny, nz);
       pCore.scale.set(nScale, nScale, nScale);
+      pCore.visible = false;
       this.shipGroup.add(pOuter, pCore);
       this.plumeMeshes.push(pOuter, pCore);
     }
@@ -1510,39 +1512,44 @@ export class ExploreScene {
                     float brushFactor = mix(0.955, 1.045, brushCoarse * 0.65 + brushFine * 0.35);
                     gl_FragColor.rgb *= brushFactor;
 
-                    // 2) 局部 3 处对称渐隐发光测地线花簇（Controlled Density Gradient，75-80% 保持纯净拉丝铂金留白）
+                    // 2) 局部 3 处「尖梭形（Acute Geometric Canopies）」放射金丝测地线晶格
+                    // 沿环向拉长收束成尖梭/杏仁轮廓，78% 环带保持纯粹干净的拉丝香槟铂金留白
                     float u3 = fract(vRibbonUv.x * 3.0 + 0.5) - 0.5;
                     float distU = abs(u3);
-                    float edgeV = 1.0 - abs(vRibbonUv.y - 0.5) * 2.0;
-                    float clusterMask = exp(-pow(distU / 0.065, 2.0)) * smoothstep(0.08, 0.45, edgeV);
+                    float distV = abs(vRibbonUv.y - 0.5);
+                    float canopyHalfV = 0.44 * clamp(1.0 - pow(distU / 0.105, 1.35), 0.0, 1.0);
+                    float canopyEnv = smoothstep(canopyHalfV + 0.025, max(0.0, canopyHalfV - 0.15), distV);
+                    float clusterMask = canopyEnv * exp(-pow(distU / 0.072, 2.0));
 
-                    vec2 gUv = vec2(vRibbonUv.x * 78.0, vRibbonUv.y * 12.0);
+                    vec2 gUv = vec2(vRibbonUv.x * 84.0, vRibbonUv.y * 13.0);
                     float d1 = abs(fract(gUv.x + gUv.y) - 0.5);
                     float d2 = abs(fract(gUv.x - gUv.y) - 0.5);
-                    float lineMain = smoothstep(0.052, 0.010, min(d1, d2));
+                    float lineMain = smoothstep(0.048, 0.009, min(d1, d2));
                     float d1s = abs(fract((gUv.x + gUv.y) * 2.0) - 0.5);
                     float d2s = abs(fract((gUv.x - gUv.y) * 2.0) - 0.5);
-                    float lineSub = smoothstep(0.042, 0.008, min(d1s, d2s)) * 0.52;
-                    float nodeSpark = exp(-pow(length(vec2(d1, d2)) / 0.085, 2.0)) * 0.82;
-                    float centerGlow = exp(-pow(distU / 0.022, 2.0)) * exp(-pow((vRibbonUv.y - 0.5) / 0.16, 2.0)) * 0.68;
-                    vec3 latticeCol = vec3(1.0, 0.88, 0.62) * (lineMain * 1.38 + lineSub + nodeSpark)
-                                    + vec3(1.0, 0.96, 0.84) * centerGlow;
-                    gl_FragColor.rgb += latticeCol * clusterMask * 1.15;
+                    float lineSub = smoothstep(0.038, 0.007, min(d1s, d2s)) * 0.50;
+                    // 沿尖梭中心向外放射的纤细流光金丝
+                    float radialFilaments = smoothstep(0.06, 0.01, abs(fract(atan(distV + 0.001, distU + 0.001) * 3.8) - 0.5)) * exp(-distU * 22.0) * 0.55;
+                    float nodeSpark = exp(-pow(length(vec2(d1, d2)) / 0.08, 2.0)) * 0.85;
+                    float centerStar = exp(-pow(distU / 0.018, 2.0)) * exp(-pow(distV / 0.09, 2.0)) * 0.88;
+                    vec3 latticeCol = vec3(1.0, 0.88, 0.60) * (lineMain * 1.42 + lineSub + radialFilaments + nodeSpark)
+                                    + vec3(1.0, 0.96, 0.85) * centerStar;
+                    gl_FragColor.rgb += latticeCol * clusterMask * 1.18;
 
                     // 3) 暗部深空冷蓝金属反射 + 锐利温暖香槟金逆光边缘高光
                     vec3 ribN = normalize(vNormal);
                     vec3 ribV = normalize(vViewPosition);
                     float ndv = clamp(abs(dot(ribN, ribV)), 0.0, 1.0);
                     float warmRim = pow(1.0 - ndv, 3.6);
-                    float razorRim = pow(1.0 - ndv, 7.2);
-                    vec3 coolMetalRefl = vec3(0.11, 0.21, 0.35) * pow(1.0 - ndv, 1.8) * 0.24;
-                    vec3 warmGoldRim = vec3(1.0, 0.86, 0.58) * (warmRim * 0.66 + razorRim * 0.92);
+                    float razorRim = pow(1.0 - ndv, 7.6);
+                    vec3 coolMetalRefl = vec3(0.10, 0.20, 0.34) * pow(1.0 - ndv, 1.8) * 0.24;
+                    vec3 warmGoldRim = vec3(1.0, 0.87, 0.58) * (warmRim * 0.72 + razorRim * 1.05);
                     gl_FragColor.rgb += coolMetalRefl + warmGoldRim;
                     #include <dithering_fragment>
                     `,
                   );
               };
-              mat.customProgramCacheKey = () => 'Starship_BrushedPlatinum_Cluster_v2';
+              mat.customProgramCacheKey = () => 'Starship_BrushedPlatinum_AcuteCanopy_v3';
               o.material = mat;
               this.starshipRibbonMats.push(mat);
               this.warpGlowMats.push(mat);
@@ -7683,7 +7690,7 @@ export class ExploreScene {
       this.plumeUniforms.uPower.value = THREE.MathUtils.lerp(this.plumeUniforms.uPower.value, targetP, 1 - Math.exp(-dt * 6));
       const stretch = this.warpState === 'streaking' ? 2.25 : (this.undockState?.active && this.undockState.t > 3.6 ? 1.38 : (0.68 + this.impulseLevel * 0.38));
       for (const pm of this.plumeMeshes) {
-        pm.scale.z = THREE.MathUtils.lerp(pm.scale.z, stretch, 1 - Math.exp(-dt * 7));
+        pm.visible = false;
       }
     }
 
@@ -8013,28 +8020,15 @@ export class ExploreScene {
       const thrustNorm = Math.min(1.0, Math.max(diveThrust, this._orbitalThrustBoost || 0, (Math.abs(this.flightSpeed) / 14.0) + (this.impulseLevel || 0) * 0.15));
       const tNow = this.clock.elapsedTime || 0;
       if (this.starshipRingPivot) {
-        const ringSpin = 0.68 + thrustNorm * 1.85;
+        // 外环三带作为精密刚体整体同步优雅旋转 + 温和微陀螺进动（100% 锁定三环相对净空，绝不动态穿模）
+        const ringSpin = 0.42 + thrustNorm * 0.95;
         this.starshipRingPivot.rotation.y += dt * ringSpin;
-        // Dynamic 3D gyroscopic precession wave (zero clipping, center quasicrystal core stays poised)
-        this.starshipRingPivot.rotation.x = Math.sin(tNow * 1.15) * 0.14;
-        this.starshipRingPivot.rotation.z = Math.cos(tNow * 1.15) * 0.14;
-      }
-      if (this.quasicrystalCoreParts?.gimbalA) {
-        this.quasicrystalCoreParts.gimbalA.rotation.x += dt * (1.05 + thrustNorm * 2.1);
-        this.quasicrystalCoreParts.gimbalA.rotation.z -= dt * (0.72 + thrustNorm * 1.4);
-      }
-      if (this.quasicrystalCoreParts?.gimbalB) {
-        this.quasicrystalCoreParts.gimbalB.rotation.y -= dt * (0.95 + thrustNorm * 1.85);
-        this.quasicrystalCoreParts.gimbalB.rotation.x += dt * (0.62 + thrustNorm * 1.25);
+        this.starshipRingPivot.rotation.x = Math.sin(tNow * 0.85) * 0.09;
+        this.starshipRingPivot.rotation.z = Math.cos(tNow * 0.85) * 0.09;
       }
       if (this.quasicrystalCoreParts?.singularity) {
-        const sPulse = 1.0 + 0.16 * Math.sin(tNow * (3.5 + thrustNorm * 4.5));
+        const sPulse = 1.0 + 0.12 * Math.sin(tNow * (3.2 + thrustNorm * 3.8));
         this.quasicrystalCoreParts.singularity.scale.setScalar(sPulse);
-      }
-      if (this.starshipRibbonMats) {
-        for (const m of this.starshipRibbonMats) {
-          m.emissiveIntensity = 1.12 + thrustNorm * 0.65 + 0.10 * Math.sin(tNow * 2.4);
-        }
       }
       if (this.starshipCoreGlowMats) {
         for (const m of this.starshipCoreGlowMats) {
