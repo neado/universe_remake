@@ -6,6 +6,7 @@ import { ExpeditionLedger } from './expedition-ledger.js';
 import { ExpeditionAudio } from './audio-feedback.js';
 import { AtlasScene, observationZoomLimits } from './scene.js';
 import { NEARBY_STARS_26LY } from './data/observational-catalog.js';
+import { getStarSystemPreset } from './data/star-systems-catalog.js';
 import { TacticalCompass } from './ui/compass.js';
 import { HudOverlayRenderer } from './ui/hud-overlays.js';
 
@@ -328,7 +329,9 @@ function renderPlanetList() {
   $('.catalog-panel h1').textContent = title;
   $('.catalog-panel .panel-heading small').textContent = state.systemSpec ? `${state.systemSpec.star.spectralClass} · ${state.systemSpec.region}` : 'LOCAL SYSTEM';
   $('.catalog-panel .panel-note').textContent = state.systemSpec
-    ? `程序生成系统 · ${state.systemSpec.star.starType} · ${state.systemSpec.planetCount} 颗行星 · 参数仅作教学示意`
+    ? (state.systemSpec.isCatalogPreset
+        ? `${state.systemSpec.star.starType} · ${state.systemSpec.summary}`
+        : `程序生成系统 · ${state.systemSpec.star.starType} · ${state.systemSpec.planetCount} 颗行星 · 参数仅作教学示意`)
     : state.orbitMode === 'au'
       ? '观测：行星半长轴参考值 · AU 比例显示；相位/轨道要素为教学近似，天体尺寸与速度非比例。'
       : '观测：行星半长轴参考值 · 太阳位于焦点；可读模式压缩间距、夸大倾角/离心率，尺寸与速度示意。';
@@ -384,20 +387,25 @@ function showSolarSystem() {
 
 async function openStarSystem(id) {
   if (id === 'sol') { showSolarSystem(); return; }
+  const preset = getStarSystemPreset(id);
   const requestToken = ++systemRequestToken;
   const sourceView = state.view;
-  const star = galaxy.find(entry => entry.id === id)
-    ?? { id, name: LOCAL_STAR_NAMES.get(id) ?? String(id).replaceAll('-', ' '), starType: 'nearby star', spectralClass: '未知', color: 0xffd889, region: 'solar neighborhood · procedural system', hazard: 8 };
-  try {
-    const { generateStarSystem } = await import('./procedural-catalog.js');
-    if (requestToken !== systemRequestToken || state.view !== sourceView) return;
-    const systemSpec = generateStarSystem(state.seed, star);
-    if (requestToken !== systemRequestToken || state.view !== sourceView) return;
-    state.systemSpec = systemSpec;
-  } catch (error) {
-    console.error('[Atlas Drift] system generator failed to load:', error);
-    if (requestToken === systemRequestToken) toast('恒星系生成模块载入失败，请重试进入', 'warning');
-    return;
+  if (preset && !preset.isSol) {
+    state.systemSpec = preset;
+  } else {
+    const star = galaxy.find(entry => entry.id === id)
+      ?? { id, name: LOCAL_STAR_NAMES.get(id) ?? String(id).replaceAll('-', ' '), starType: 'nearby star', spectralClass: '未知', color: 0xffd889, region: 'solar neighborhood · procedural system', hazard: 8 };
+    try {
+      const { generateStarSystem } = await import('./procedural-catalog.js');
+      if (requestToken !== systemRequestToken || state.view !== sourceView) return;
+      const systemSpec = generateStarSystem(state.seed, star);
+      if (requestToken !== systemRequestToken || state.view !== sourceView) return;
+      state.systemSpec = systemSpec;
+    } catch (error) {
+      console.error('[Atlas Drift] system generator failed to load:', error);
+      if (requestToken === systemRequestToken) toast('恒星系生成模块载入失败，请重试进入', 'warning');
+      return;
+    }
   }
   state.selectedSystemId = id;
   ledger.visit(id);
@@ -695,7 +703,13 @@ function setScale(id) {
   state.paused = false;
   state.aiming = false;
   if (scale === 8) { showSolarSystem(); return; }
-  if (scale === 7) { openStarSystem(state.selectedSystemId ?? mapSelections.get(5) ?? galaxy[0].id); return; }
+  if (scale === 7) {
+    const currentId = state.selectedSystemId && state.selectedSystemId !== 'sol'
+      ? state.selectedSystemId
+      : (mapSelections.get(5) && mapSelections.get(5) !== 'sol' ? mapSelections.get(5) : 'alpha-centauri');
+    openStarSystem(currentId);
+    return;
+  }
   if (scale === 9) { enterSurface(); return; }
   surfaceRequestToken += 1;
   state.surfaceTarget = null;
@@ -780,6 +794,16 @@ function updateInterface() {
     button.setAttribute('aria-pressed', String(button.dataset.view === state.view));
   }
   for (const button of document.querySelectorAll('[data-scale]')) button.setAttribute('aria-pressed', String(Number(button.dataset.scale) === state.scaleId));
+  const branchesEl = byId('star-system-branches');
+  if (branchesEl) {
+    const showBranches = state.view === 'solar' && (state.scaleId === 7 || state.scaleId === 8);
+    branchesEl.hidden = !showBranches;
+    branchesEl.style.display = showBranches ? 'flex' : 'none';
+    const activeBranch = state.scaleId === 8 && !state.systemSpec ? 'sol' : (state.systemSpec?.id ?? '');
+    for (const btn of branchesEl.querySelectorAll('[data-system-branch]')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.systemBranch === activeBranch));
+    }
+  }
   if (window.innerWidth <= 700 || window.innerHeight <= 520) {
     const scaleLadder = $('.scale-ladder');
     const activeScale = scaleLadder?.querySelector('[data-scale][aria-pressed="true"]');
@@ -1737,6 +1761,8 @@ document.addEventListener('click', event => {
   if (view) { setView(view.dataset.view); return; }
   const scale = event.target.closest('[data-scale]');
   if (scale) { scale.blur(); setScale(scale.dataset.scale); return; }
+  const branch = event.target.closest('[data-system-branch]');
+  if (branch) { branch.blur(); openStarSystem(branch.dataset.systemBranch); return; }
   const planet = event.target.closest('[data-planet]');
   if (planet) { selectPlanet(planet.dataset.planet); return; }
   const systemPlanet = event.target.closest('[data-system-planet]');

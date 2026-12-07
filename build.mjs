@@ -35,7 +35,7 @@ try {
 try {
   const solarOutDir = resolve(out, 'assets/solar');
   await mkdir(solarOutDir, { recursive: true });
-  for (const name of ['earth-epic.glb', 'asteroid-pack.glb', 'nebula-skybox.glb']) {
+  for (const name of ['earth-epic.glb', 'asteroid-pack.glb', 'nebula-skybox.glb', 'deep-space-observatory.glb']) {
     await copyFile(resolve(root, 'assets/solar', name), resolve(solarOutDir, name));
   }
 } catch { /* Optional solar GLB assets */ }

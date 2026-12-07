@@ -376,10 +376,11 @@ export function createSolarCoronaShell(radius = 5.4, colorHex = '#ffd488') {
         float rim = pow(1.0 - ndv, 3.8);
         float a = atan(vPos.y, vPos.x);
         float b = atan(vPos.z, length(vPos.xy));
-        float flare = 0.62 + 0.38 * sin(a * 9.0 + uTime * 0.9) * cos(b * 6.0 - uTime * 0.65);
-        float arc = pow(max(0.0, sin(a * 4.0 - uTime * 0.45 + b * 5.0)), 6.0) * 0.34;
-        vec3 col = mix(uColor, vec3(1.0, 0.86, 0.58), rim * 0.50 + arc);
-        float alpha = clamp((rim * flare * 0.34 + arc * rim * 0.42), 0.0, 0.46);
+        float flare = 0.56 + 0.28 * sin(a * 7.0 + uTime * 0.72) * cos(b * 5.0 - uTime * 0.55)
+                    + 0.16 * sin(a * 13.0 - uTime * 1.15 + b * 4.0);
+        float arc = pow(max(0.0, sin(a * 3.0 - uTime * 0.42 + b * 4.0) * cos(b * 3.0 + uTime * 0.3)), 5.0) * 0.42;
+        vec3 col = mix(uColor, vec3(1.0, 0.88, 0.62), rim * 0.55 + arc);
+        float alpha = clamp((rim * flare * 0.38 + arc * rim * 0.46), 0.0, 0.52);
         gl_FragColor = vec4(col, alpha);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -1002,12 +1003,12 @@ export function upgradeAsteroidBeltWithBlenderGLB(beltGroup, seedStr = 'sol') {
       inst.name = `asteroid-inst-${pIdx}`;
 
       for (let i = 0; i < perProto; i += 1) {
-        const radius = 38.5 + (rand() + rand()) * 5.2;
+        const radius = 66 + (rand() + rand()) * 19;
         const angle = rand() * Math.PI * 2;
-        const y = (rand() - rand()) * 2.4;
+        const y = (rand() - rand()) * 3.8;
         dummy.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
         dummy.rotation.set(rand() * Math.PI * 2, rand() * Math.PI * 2, rand() * Math.PI * 2);
-        const sc = 0.26 + rand() ** 1.7 * 0.48;
+        const sc = 0.42 + rand() ** 1.6 * 0.78;
         dummy.scale.set(sc * (0.8 + rand() * 0.45), sc * (0.75 + rand() * 0.4), sc * (0.8 + rand() * 0.45));
         dummy.updateMatrix();
         inst.setMatrixAt(i, dummy.matrix);
@@ -1199,6 +1200,7 @@ export function createSolarWindVeil(minRadius = 8.4, seed = 'sol-wind') {
 export function createPlanetCloudEnvelope(radius, kind = 'earth') {
   const isEarth = kind === 'earth';
   const isJupiter = kind === 'jupiter';
+  const isSaturn = kind === 'saturn';
   const mat = new THREE.ShaderMaterial({
     uniforms: {
       uTime: { value: 0 },
@@ -1267,7 +1269,15 @@ export function createPlanetCloudEnvelope(radius, kind = 'earth') {
                float cloud = smoothstep(0.42, 0.78, deck * 0.70 + eddy * 0.30);
                float alpha = (cloud * 0.045 + rim * 0.07) * litGate;
                vec3 col = mix(vec3(0.88, 0.74, 0.52), vec3(0.90, 0.52, 0.22), termBand * 0.62);`
-            : `float lat = asin(clamp(q.y, -1.0, 1.0));
+            : isSaturn
+              ? `float lat = asin(clamp(q.y, -1.0, 1.0));
+                 float shear = uTime * (0.012 + 0.005 * cos(lat * 3.0));
+                 float deck = 0.5 + 0.5 * sin(lat * 22.0 + fbm3(q * 4.2) * 3.1 + shear);
+                 float haze = fbm3(q * 11.0 + vec3(shear * 1.3, 0.0, -shear * 0.7));
+                 float cloud = smoothstep(0.40, 0.80, deck * 0.74 + haze * 0.26);
+                 float alpha = (cloud * 0.08 + rim * 0.11) * litGate;
+                 vec3 col = mix(vec3(0.94, 0.86, 0.68), vec3(0.92, 0.64, 0.36), termBand * 0.58);`
+              : `float lat = asin(clamp(q.y, -1.0, 1.0));
                float drift = uTime * 0.018;
                float deck = 0.5 + 0.5 * sin(lat * 28.0 + fbm3(q * 5.4) * 5.0 + drift * 2.0);
                float veil = fbm3(vec3(q.x * 8.0 + drift, q.y * 18.0, q.z * 8.0 - drift));
@@ -1287,4 +1297,65 @@ export function createPlanetCloudEnvelope(radius, kind = 'earth') {
     side: THREE.FrontSide,
   });
   return new THREE.Mesh(new THREE.SphereGeometry(radius, 48, 34), mat);
+}
+
+let observatoryGlbPromise = null;
+function loadObservatoryGlb() {
+  if (!observatoryGlbPromise) {
+    const loader = new GLTFLoader();
+    observatoryGlbPromise = loader.loadAsync('./assets/solar/deep-space-observatory.glb').catch(() => null);
+  }
+  return observatoryGlbPromise;
+}
+
+/**
+ * 深空巡天观测站（L2 黄金六边形主镜观测站）：
+ * 离线单文件版使用轻量程序化几何兜底；分块 Web 版异步升级为 Blender MCP 高精 GLB。
+ */
+export function createDeepSpaceObservatory(earthRadius = 1.96) {
+  const group = new THREE.Group();
+  group.name = 'deep-space-observatory';
+  const baseScale = Math.max(0.14, earthRadius * 0.145);
+
+  const fallback = new THREE.Group();
+  fallback.name = 'observatory-fallback';
+  const goldMat = new THREE.MeshStandardMaterial({ color: '#f2c15a', metalness: 0.92, roughness: 0.20, emissive: '#3b2606', emissiveIntensity: 0.25 });
+  const shieldMat = new THREE.MeshStandardMaterial({ color: '#b4c0d0', metalness: 0.82, roughness: 0.30, side: THREE.DoubleSide });
+  const mirrorDisk = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.92, 0.08, 6), goldMat);
+  mirrorDisk.rotation.x = Math.PI * 0.5;
+  const shield = new THREE.Mesh(new THREE.ConeGeometry(1.45, 0.14, 4), shieldMat);
+  shield.position.set(0, -0.48, 0);
+  shield.rotation.y = Math.PI * 0.25;
+  const bus = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.55, 0.42), goldMat);
+  bus.position.set(0, -0.25, -0.18);
+  fallback.add(mirrorDisk, shield, bus);
+  fallback.scale.setScalar(baseScale);
+  group.add(fallback);
+
+  if (isChunkedWebOrigin()) {
+    loadObservatoryGlb().then((gltf) => {
+      if (!gltf || !group.parent || group.getObjectByName('observatory-glb')) return;
+      const root = gltf.scene.clone(true);
+      root.name = 'observatory-glb';
+      root.scale.setScalar(baseScale);
+      root.traverse((obj) => {
+        if (obj.isMesh && obj.material) {
+          const mat = obj.material;
+          if (mat.isMeshStandardMaterial) {
+            mat.metalness = Math.min(mat.metalness, 0.52);
+            mat.roughness = Math.max(mat.roughness, 0.28);
+            if (mat.color && (!mat.emissive || mat.emissive.getHex() === 0)) {
+              mat.emissive = mat.color.clone().multiplyScalar(0.28);
+              mat.emissiveIntensity = 0.65;
+            }
+          }
+          mat.needsUpdate = true;
+        }
+      });
+      fallback.visible = false;
+      group.add(root);
+    });
+  }
+
+  return group;
 }

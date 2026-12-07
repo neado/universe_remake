@@ -2147,3 +2147,209 @@ button:active:not(:disabled) { filter: brightness(1.16); }
   .touch-actions .touch-sub { min-height: 34px !important; min-width: 42px !important; font-size: 10px !important; }
   .touch-actions .touch-fire-main { width: 52px !important; height: 52px !important; min-width: 52px !important; min-height: 52px !important; }
 }
+
+/* ============================================================================
+ * Apple HIG Liquid Glass × ELYSANTHEM 羊脂白玉香槟金全站统一 UI 规范
+ * ============================================================================ */
+:root {
+  --glass-bg: rgba(10, 14, 22, 0.58);
+  --glass-elevated: rgba(14, 19, 30, 0.76);
+  --glass-border: rgba(255, 250, 240, 0.14);
+  --glass-border-strong: rgba(232, 201, 135, 0.44);
+  --glass-highlight: inset 0 1px 0 rgba(255, 252, 244, 0.14);
+  --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 252, 244, 0.14);
+  --ink: #FAF7F2;
+  --muted: #A8A298;
+  --quiet: #7F7A72;
+  --space: #050810;
+  --glass: var(--glass-bg);
+  --glass-strong: var(--glass-elevated);
+  --line: var(--glass-border);
+  --cyan: #E8C987;
+  --amber: #E8C987;
+  --telemetry: #7CC8F2;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.readout,
+.scale-bar,
+.compass-strip,
+.planet-row small,
+.scale-ladder button b,
+.status-group {
+  font-variant-numeric: tabular-nums;
+}
+
+.readout strong,
+.readout b {
+  color: var(--telemetry);
+}
+
+/* 液态磨砂玻璃表面 + 极细珍珠高光内描边 + 柔和物理阴影 */
+.topbar {
+  background: linear-gradient(180deg, rgba(10, 14, 22, 0.74), rgba(10, 14, 22, 0.24) 76%, transparent);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+.view-switcher,
+.sound-toggle,
+.catalog-toggle,
+.clean-view-toggle,
+.status-group,
+.action-group {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: var(--glass-shadow);
+  border-radius: 12px;
+}
+
+.scale-ladder,
+.catalog-panel,
+.mission-panel,
+.gravity-panel,
+.archive-panel,
+.galaxy-settings {
+  background: var(--glass-elevated);
+  border: 1px solid var(--glass-border);
+  border-top: 1px solid var(--glass-border);
+  border-left: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: var(--glass-shadow);
+  border-radius: 18px;
+}
+
+button {
+  transition: all 0.22s var(--ease-apple);
+}
+button:active {
+  transform: scale(0.97);
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--glass-border-strong);
+  outline-offset: 2px;
+}
+
+.view-switcher button[data-view],
+.sound-toggle,
+.catalog-toggle,
+.clean-view-toggle,
+.orbit-mode button,
+.primary-action,
+.gravity-panel button,
+.action-group button {
+  border-radius: 999px;
+}
+
+.view-switcher button[data-view]:hover,
+.scale-ladder button:hover,
+.planet-row:hover {
+  color: #FAF7F2;
+  background: rgba(255, 250, 240, 0.08);
+}
+
+/* 唯一激活强调色：温润羊脂白玉-香槟金柔和渐变 + 深曜石反白字 */
+.view-switcher button[data-view][aria-pressed="true"],
+.view-switcher button[data-view].active,
+.primary-action,
+.orbit-mode button[aria-pressed="true"] {
+  background: linear-gradient(135deg, #F5E6C4 0%, #E8C987 100%);
+  color: #141008;
+  border-color: rgba(255, 248, 228, 0.65);
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(232, 201, 135, 0.22);
+}
+
+.scale-ladder button[aria-pressed="true"],
+.planet-row[aria-pressed="true"] {
+  color: #FAF7F2;
+  background: linear-gradient(90deg, rgba(232, 201, 135, 0.22), rgba(232, 201, 135, 0.06));
+  box-shadow: inset 2px 0 0 #E8C987;
+  border-radius: 10px;
+}
+
+.scale-ladder button[aria-pressed="true"] b {
+  color: #E8C987;
+}
+
+.brand small,
+.brand span {
+  color: #E8C987;
+}
+
+/* 07 恒星系多星系分支切换栏（产线 A 预置 Apple 液态玻璃样式） */
+.star-system-branches {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: var(--glass-shadow);
+  max-width: min(92vw, 760px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.star-system-branches::-webkit-scrollbar { display: none; }
+
+.branch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.22s var(--ease-apple);
+}
+.branch-pill:hover {
+  color: var(--ink);
+  background: rgba(255, 250, 240, 0.08);
+  border-color: var(--glass-border);
+}
+.branch-pill.active,
+.branch-pill[aria-pressed="true"] {
+  background: linear-gradient(135deg, #F5E6C4 0%, #E8C987 100%);
+  color: #141008;
+  border-color: rgba(255, 248, 228, 0.72);
+  box-shadow: 0 4px 16px rgba(232, 201, 135, 0.26);
+}
+
+.scale-sub-item {
+  padding-left: 18px !important;
+  font-size: 10px !important;
+  color: var(--muted);
+  position: relative;
+}
+.scale-sub-item::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 5px;
+  height: 1px;
+  background: rgba(232, 201, 135, 0.42);
+}
+.scale-sub-item.active,
+.scale-sub-item[aria-pressed="true"] {
+  color: #FAF7F2 !important;
+}

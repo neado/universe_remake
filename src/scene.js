@@ -14,7 +14,8 @@ import {
   buildDeepFieldComposition, buildDeepNeighborhood,
   getAttractorNodes, getBasinNodes, getSuperclusterNodes,
 } from './scene/deep-field-scenes.js';
-import { createRayleighAtmosphere, createSaturnRingMesh, createUranusRingMesh, createHalleyComet, updateMoonOrbitVisibility, createSciFiSolarGrid, createOrbitalPhaseTrail, createPlanetTelemetryPin, createSolarCoronaShell, createStarGlintSprite, createExoDebrisDisk, createEpicSolarProminence, createSolarCoronaStreamers, createSolarWindVeil, createPlanetCloudEnvelope, upgradeEarthWithBlenderGLB, upgradeAsteroidBeltWithBlenderGLB, upgradeSolarNebulaSkybox } from './scene/solar-upgrades.js';
+import { createRayleighAtmosphere, createSaturnRingMesh, createUranusRingMesh, createHalleyComet, updateMoonOrbitVisibility, createSciFiSolarGrid, createOrbitalPhaseTrail, createPlanetTelemetryPin, createSolarCoronaShell, createStarGlintSprite, createExoDebrisDisk, createEpicSolarProminence, createSolarCoronaStreamers, createSolarWindVeil, createPlanetCloudEnvelope, upgradeEarthWithBlenderGLB, upgradeAsteroidBeltWithBlenderGLB, createDeepSpaceObservatory } from './scene/solar-upgrades.js';
+import { createSolarDeepBackdrop } from './scene/solar-deep-backdrop.js';
 import { applyIrregularMoonGeometry, createIoPlasmaTorus, createSaturnERingMesh, attachSatellitePhenomena } from './scene/satellite-phenomena.js';
 import { getRenderQualityConfig, resolveDefaultQualityTier } from './scene/render-quality.js';
 import { createRelativisticBlackHole } from './scene/black-hole.js';
@@ -37,7 +38,7 @@ const finite = (value, fallback = 0) => Number.isFinite(value) ? value : fallbac
 const GALAXY_SCALE = { x: 113, y: 72, z: 113 };
 const GALAXY_PICK_RADIUS = 12;
 export function observationZoomLimits({ view, scaleId, observationFocused }) {
-  if (view === 'solar') return observationFocused ? [0.4, 12] : [0.35, 4];
+  if (view === 'solar') return observationFocused ? [0.4, 12] : [0.25, 14];
   if (scaleId === 5) return observationFocused ? [0.32, 36] : [0.32, 16];
   return [0.32, 12];
 }
@@ -1613,7 +1614,7 @@ export class AtlasScene {
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.ratio = Math.min(window.devicePixelRatio || 1, this.qualityConfig.maxPixelRatio);
     this.renderer.setPixelRatio(this.ratio);
-    this.camera = new THREE.PerspectiveCamera(52, 1, 0.10, 5000);
+    this.camera = new THREE.PerspectiveCamera(52, 1, 0.10, 9000);
     this.scene = null;
     this.state = { view: 'galaxy', seed: 'ATLAS-7' };
     this.view = null;
@@ -1887,7 +1888,7 @@ export class AtlasScene {
     const isBlackHole = procedural && (systemSpec?.hazard ?? 0) >= 60;
     const isProtostar = !isBlackHole && procedural && systemSpec?.star?.starType === 'protostar';
     const starColor = procedural ? systemSpec?.star?.color ?? '#ffd8a4' : '#ffd78b';
-    let sunCore, starClock, solarCorona = null, solarProminence = null, solarStreamers = null, solarWindVeil = null;
+    let sunCore, starClock, solarCorona = null, solarProminence = null, solarStreamers = null, solarWindVeil = null, sunGlint = null;
     if (isBlackHole) {
       const bh = createRelativisticBlackHole(5.6, 22.0);
       sunCore = bh.group;
@@ -1899,10 +1900,14 @@ export class AtlasScene {
       solarProminence = createEpicSolarProminence(7.6, starColor);
       solarStreamers = createSolarCoronaStreamers(7.6, this.seed ?? 'sol');
       solarWindVeil = createSolarWindVeil(8.6, (this.seed ?? 'sol') + ':wind');
-      const sunPoint = new THREE.PointLight(starColor, 3.2, 0, 0.22);
-      sunCore.add(solarCorona, solarProminence, solarStreamers, solarWindVeil, sunPoint, createStarGlintSprite(starColor, procedural ? 40 : 46));
+      const sunPoint = new THREE.PointLight(starColor, 3.8, 0, 0.08);
+      const spaceFill = new THREE.AmbientLight('#5c739c', 0.48);
+      sunGlint = createStarGlintSprite(starColor, procedural ? 44 : 46);
+      sunGlint.userData.baseScale = sunGlint.scale.x;
+      sunCore.add(solarCorona, solarProminence, solarStreamers, solarWindVeil, sunPoint, spaceFill, sunGlint);
     }
     const tint = billboardGlow(procedural ? starColor : '#ffa844', procedural ? 26 : 30, procedural ? 26 : 30, .20);
+    tint.userData.baseScale = tint.scale.x;
     const orbitTint = new THREE.Color('#93abc7').lerp(new THREE.Color(starColor), .30);
     const disk = new THREE.Group();
     const ringMesh = new THREE.Group();
@@ -1913,13 +1918,11 @@ export class AtlasScene {
     const bodies = procedural ? systemSpec?.planets ?? this.proceduralBodies() : SOLAR_BODIES;
     const phaseRandom = procedural ? randomFor(this.seed + ':phase:' + (systemSpec?.id ?? 'local')) : null;
     let maxOrbit = 0;
-      const solarBudget = this.qualityConfig?.starfieldBudgetScale ?? 1.0;
-      const solarBackdrop = new THREE.Group();
+    const solarBudget = this.qualityConfig?.starfieldBudgetScale ?? 1.0;
+    const solarBackdrop = createSolarDeepBackdrop({ radius: 4200 });
     solarBackdrop.add(
-      createCosmicGrandeurVeil(randomFor(this.seed + ':sol-veil'), this.ratio, 0.010 * (this.qualityConfig?.backdropIntensityScale ?? 1.0)),
-      distantStars(this.seed + ':sol', this.ratio, Math.round(1500 * solarBudget), .72, false, true),
+      distantStars(this.seed + ':sol', this.ratio, Math.round(900 * solarBudget), .68, false, true),
     );
-    upgradeSolarNebulaSkybox(solarBackdrop, 1400);
     if (procedural) sunCore.scale.setScalar(.85);
     for (let index = 0; index < bodies.length; index += 1) {
       const body = bodies[index];
@@ -1928,6 +1931,11 @@ export class AtlasScene {
       const model = planetMesh(body, body.radius * 1.10);
       if (!procedural && body.id === 'earth') {
         upgradeEarthWithBlenderGLB(model, body.radius * 1.10);
+        const observatory = createDeepSpaceObservatory(body.radius * 1.10);
+        observatory.position.set(body.radius * 2.35, body.radius * 0.95, 0);
+        observatory.rotation.set(0.24, -0.55, 0.12);
+        object.add(observatory);
+        object.userData.observatory = observatory;
       }
       model.userData.hit = { type: procedural ? 'system-planet' : 'planet', id: body.id };
       const moons = [];
@@ -1978,7 +1986,7 @@ export class AtlasScene {
       if (atmoMap[body.id] && (this.qualityConfig?.atmosphereShellsEnabled ?? true)) {
         const [aCol, aInt, aPow, aScale] = atmoMap[body.id];
         model.add(createRayleighAtmosphere(body.radius * 1.10 * aScale, aCol, aInt, aPow));
-        if (body.id === 'venus' || body.id === 'jupiter') {
+        if (body.id === 'venus' || body.id === 'jupiter' || body.id === 'saturn') {
           const cloudEnv = createPlanetCloudEnvelope(body.radius * 1.10 * 1.012, body.id);
           model.add(cloudEnv);
           model.userData.cloudEnvelope = cloudEnv;
@@ -1992,13 +2000,13 @@ export class AtlasScene {
       spinPivot.rotation.z = obliquityRad;
       spinPivot.add(model);
       object.add(spinPivot, marker);
-      if (body.id === 'saturn') {
+      if (body.id === 'saturn' || (procedural && body.hasRing && body.kind === 'gas-giant')) {
         framingRadius = body.radius * 2.55;
         const saturnRings = createSaturnRingMesh(body.radius * 1.40, body.radius * 2.55, body.radius * 1.10);
         saturnRings.rotation.z = 0;
         spinPivot.add(saturnRings);
         model.userData.saturnRings = saturnRings;
-      } else if (body.id === 'uranus') {
+      } else if (body.id === 'uranus' || (procedural && body.hasRing)) {
         const minimum = body.radius * 1.32;
         const maximum = body.radius * 1.78;
         framingRadius = maximum;
@@ -2006,7 +2014,7 @@ export class AtlasScene {
         // 天王星自转轴倾角 ~97.77° 已由 spinPivot 提供
         spinPivot.add(uranusRings);
       }
-      const baseOrbitOpacity = index < 4 ? 0.068 : 0.048;
+      const baseOrbitOpacity = index < 4 ? 0.095 : 0.072;
       const ring = orbitTrack(body.orbit, procedural ? orbitTint : index < 4 ? '#8fa8b2' : '#69839e', baseOrbitOpacity);
       ring.material.userData.baseOpacity = baseOrbitOpacity;
       const trailHex = procedural ? starColor : (index < 4 ? '#a8d8e6' : '#d6ba8e');
@@ -2023,27 +2031,33 @@ export class AtlasScene {
     }
 
     const belt = new THREE.Group();
-    if (!procedural) {
-      const rng = randomFor(this.seed + ':belt');
-      const beltStars = Array.from({ length: 870 }, () => {
-        const radius = 39 + (rng() + rng()) * 5.1;
+    if (!procedural || systemSpec?.isCatalogPreset) {
+      const rng = randomFor(this.seed + ':belt:' + (systemSpec?.id ?? 'sol'));
+      const [bMin, bMax] = systemSpec?.beltRange ?? [66, 104];
+      const beltCount = systemSpec?.debrisDense ? 2400 : 1400;
+      const beltColorA = systemSpec?.debrisDense ? '#cfe4ff' : '#bfa382';
+      const beltColorB = systemSpec?.debrisDense ? '#8db4db' : '#7f8e9e';
+      const beltStars = Array.from({ length: beltCount }, () => {
+        const radius = bMin + (rng() + rng()) * ((bMax - bMin) * 0.5);
         const angle = rng() * TAU;
         return {
-          x: radius * Math.cos(angle), z: radius * Math.sin(angle), y: (rng() - rng()) * 3.4,
-          size: .36 + rng() ** 3.2 * .95, color: rng() < .28 ? '#b39a7d' : '#768492',
+          x: radius * Math.cos(angle), z: radius * Math.sin(angle), y: (rng() - rng()) * (systemSpec?.debrisDense ? 6.5 : 4.8),
+          size: .40 + rng() ** 3.0 * 1.05, color: rng() < .32 ? beltColorA : beltColorB,
         };
       });
-      belt.add(starPoints(beltStars, 1.35, .15, this.ratio));
-      const kuiperStars = Array.from({ length: 1600 }, () => {
-        const radius = 114 + rng() * 34;
+      belt.add(starPoints(beltStars, 1.35, systemSpec?.debrisDense ? 0.28 : 0.20, this.ratio));
+      const [kMin, kMax] = systemSpec?.kuiperRange ?? [750, 920];
+      const kuiperCount = systemSpec?.debrisDense ? 3200 : 2400;
+      const kuiperStars = Array.from({ length: kuiperCount }, () => {
+        const radius = kMin + rng() * (kMax - kMin);
         const angle = rng() * TAU;
         return {
-          x: radius * Math.cos(angle), z: radius * Math.sin(angle), y: (rng() - rng()) * 7.5,
-          size: .34 + rng() ** 3.4 * .85, color: '#6b7e94',
+          x: radius * Math.cos(angle), z: radius * Math.sin(angle), y: (rng() - rng()) * (systemSpec?.debrisDense ? 22 : 16),
+          size: .42 + rng() ** 3.2 * 1.0, color: rng() < .25 ? '#9ec0e6' : '#6b7e94',
         };
       });
-      belt.add(starPoints(kuiperStars, 1.35, .14, this.ratio));
-      upgradeAsteroidBeltWithBlenderGLB(belt, this.seed);
+      belt.add(starPoints(kuiperStars, 1.45, systemSpec?.debrisDense ? 0.24 : 0.18, this.ratio));
+      if (!procedural) upgradeAsteroidBeltWithBlenderGLB(belt, this.seed);
     } else {
       belt.add(createExoDebrisDisk(maxOrbit, starColor, phaseRandom, this.ratio));
     }
@@ -2067,7 +2081,7 @@ export class AtlasScene {
     const sciFiGrid = createSciFiSolarGrid(maxOrbit, procedural ? starColor : '#94b8e0');
     ringMesh.add(sciFiGrid);
     this.scene.add(solarBackdrop, zodiacalDisk, ringMesh, moonOrbitLayer, belt, sunCore, tint, disk, moonLayer);
-    this.data = { planets, sunCore, starClock, solarCorona, solarProminence, solarStreamers, solarWindVeil, sunTint: tint, solarBackdrop, zodiacalDisk, ringMesh, sciFiGrid, belt, moonLayer, moonOrbitLayer, moonsAll, procedural, maxOrbit, updateHalley };
+    this.data = { planets, sunCore, starClock, solarCorona, solarProminence, solarStreamers, solarWindVeil, sunGlint, sunTint: tint, solarBackdrop, zodiacalDisk, ringMesh, sciFiGrid, belt, moonLayer, moonOrbitLayer, moonsAll, procedural, maxOrbit, updateHalley };
   }
 
   buildSurface(markerSource) {
@@ -2423,7 +2437,7 @@ export class AtlasScene {
     const nextFov = (!this.frameReady || fovChanged || snapCamera) ? targetFov : mix(this.camera.fov, targetFov, 1 - Math.exp(-dt * 8.0));
     this.setFov(Math.abs(nextFov - targetFov) < 0.04 ? targetFov : nextFov);
     const showOrbits = this.state.orbitLines !== false && this.state.cleanView !== true;
-    ringMesh.visible = showOrbits && !this.state.selectedPlanet && !this.state.selectedSystemPlanet;
+    ringMesh.visible = showOrbits;
     this.data.moonOrbitLayer.visible = showOrbits;
     updateMoonOrbitVisibility(planets, this.camera.position, showOrbits);
     const timestep = clamp(finite(this.state.timeScale, 1), 0, 40);
@@ -2437,23 +2451,38 @@ export class AtlasScene {
     }
     sciFiGrid?.userData.update?.(this.solarTime);
     this.data.updateHalley?.(dt * timestep);
-    sunCore.visible = !focused;
-    this.data.sunTint.visible = !focused;
-    belt.visible = !focused;
+    // 彻底修复跟踪行星隐藏太阳 Bug：始终保持主星、光芒耀斑、小行星带与全部行星真实可见
+    sunCore.visible = true;
+    this.data.sunTint.visible = true;
+    belt.visible = true;
+    const camToSun = this.camera.position.length();
+    if (this.data.sunGlint?.userData.baseScale) {
+      const glareScale = this.data.sunGlint.userData.baseScale * clamp(1 + Math.max(0, camToSun - 60) / 110, 1, 8.5);
+      this.data.sunGlint.scale.setScalar(glareScale);
+    }
+    if (this.data.sunTint?.userData.baseScale) {
+      const tintScale = this.data.sunTint.userData.baseScale * clamp(1 + Math.max(0, camToSun - 60) / 180, 1, 4.5);
+      this.data.sunTint.scale.setScalar(tintScale);
+    }
     const auOrbit = !procedural && this.state.orbitMode === 'au';
     // Keep the schematic belt between the Mars and Jupiter tracks in AU mode.
-    belt.scale.setScalar(auOrbit ? 2.45 : 1);
-    solarBackdrop.scale.setScalar(auOrbit ? 3.5 : 1);
-    solarBackdrop.visible = !focused;
+    belt.scale.setScalar(auOrbit ? 1.28 : 1);
+    solarBackdrop.visible = true;
+    solarBackdrop.userData.update?.(
+      this.solarTime,
+      this.camera.position,
+      this.qualityTier ?? 'high',
+      (this.qualityConfig?.backdropIntensityScale ?? 1.0) * (focused ? 0.90 : 1.0),
+    );
     if (zodiacalDisk) {
-      zodiacalDisk.scale.setScalar(auOrbit ? 9.5 : 1);
+      zodiacalDisk.scale.setScalar(auOrbit ? 1.55 : 1);
       zodiacalDisk.visible = !focused;
     }
-    if (sciFiGrid) sciFiGrid.scale.setScalar(auOrbit ? 9.5 : 1);
+    if (sciFiGrid) sciFiGrid.scale.setScalar(auOrbit ? 1.55 : 1);
     let active = null;
     for (const item of planets) {
       const { body, object, model, marker, phase, moons = [] } = item;
-      object.visible = !focused || body.id === focusBodyId;
+      object.visible = true;
       const orbitRadius = !auOrbit || !body.semiMajorAxisKm
         ? body.orbit
         : (body.semiMajorAxisKm / AU_KM) * 39;
@@ -2513,11 +2542,20 @@ export class AtlasScene {
       if (model.userData.saturnRings?.material?.uniforms?.uTime) {
         model.userData.saturnRings.material.uniforms.uTime.value = this.solarTime;
       }
+      if (item.object.userData.observatory) {
+        item.object.userData.observatory.rotation.y = -0.65 + Math.sin(this.solarTime * 0.25) * 0.12;
+      }
       model.material.uniforms.uLight.value.copy(object.position).negate();
       marker.visible = this.state.cleanView !== true && body.id === selected && !focused;
       if (item.orbitLine?.material) {
         const baseOp = item.orbitLine.material.userData.baseOpacity ?? 0.2;
-        item.orbitLine.material.opacity = body.id === selected ? 0.78 : baseOp;
+        const camDist = this.camera.position.length();
+        const distFade = (!procedural && body.orbit > 120 && camDist < 190)
+          ? clamp((camDist - 70) / 120, 0.32, 1.0)
+          : (!procedural && body.orbit < 60 && camDist > 900)
+            ? clamp(1.0 - (camDist - 900) / 1400, 0.45, 1.0)
+            : 1.0;
+        item.orbitLine.material.opacity = body.id === selected ? 0.82 : baseOp * distFade;
       }
       if (body.id === selected) {
         if (marker.visible) marker.quaternion.copy(this.camera.quaternion);
@@ -2560,11 +2598,11 @@ export class AtlasScene {
       const baseDistance = (body.id === 'jupiter' ? body.radius * 3.5 + 2 : body.radius * 3.1 + 7.2) * portrait ** .6;
       const distance = this.closeViewDistance(baseDistance, framingRadius, zoom, screenFrac);
       this.target.copy(active.object.position);
-      const defaultYaw = (body.id !== 'jupiter' && active.object.position.lengthSq() > 1e-4)
-        ? Math.atan2(active.object.position.x, active.object.position.z) + 0.98
-        : 0.62;
+      const defaultYaw = active.object.position.lengthSq() > 1e-4
+        ? Math.atan2(active.object.position.x, active.object.position.z) + 0.36
+        : 0.36;
       const angle = finite(camera.yaw, defaultYaw);
-      let defaultPitch = active.body.id === 'jupiter' ? -0.12 : 0.47;
+      let defaultPitch = active.body.id === 'jupiter' ? 0.16 : 0.24;
       if (body.id === 'saturn' && active.spinPivot) {
         // 避免土星环随公转恰好与默认相机视线平切，保证卡西尼环缝与球体本影始终斜切可见
         const obliq = active.spinPivot.rotation.z;
@@ -2582,7 +2620,7 @@ export class AtlasScene {
       }
     } else {
       const shownMaxOrbit = Math.max(maxOrbit, ...planets.map((item) => item.displayOrbit ?? item.body.orbit));
-      const distance = (procedural ? Math.max(216, 2.32 * maxOrbit) : Math.max(228, shownMaxOrbit * 1.66)) * portrait / zoom;
+      const distance = (procedural ? Math.max(216, 2.32 * maxOrbit) : Math.max(228, shownMaxOrbit * 1.38)) * portrait / zoom;
       const angle = finite(camera.yaw, 0.56);
       const pitch = clamp(finite(camera.pitch, procedural ? 0.90 : 0.49), 0.12, 1.49);
       this.goal.set(

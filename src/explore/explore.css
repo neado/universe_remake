@@ -892,3 +892,92 @@ body.hud-hidden .cinematic-dive-hud {
     overflow-y: auto !important;
   }
 }
+
+/* ============================================================================
+ * Apple HIG Liquid Glass × ELYSANTHEM 羊脂白玉香槟金全站统一 UI 规范
+ * ============================================================================ */
+:root {
+  --glass-bg: rgba(10, 14, 22, 0.58);
+  --glass-elevated: rgba(14, 19, 30, 0.76);
+  --glass-border: rgba(255, 250, 240, 0.14);
+  --glass-border-strong: rgba(232, 201, 135, 0.44);
+  --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 252, 244, 0.14);
+  --panel: var(--glass-bg);
+  --panel-elevated: var(--glass-elevated);
+  --border: var(--glass-border);
+  --border-strong: var(--glass-border-strong);
+  --accent: #E8C987;
+  --accent-azure: #7CC8F2;
+  --text: #FAF7F2;
+  --muted: #A8A298;
+  --shadow-glass: var(--glass-shadow);
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.bridge-topbar,
+.helm-group,
+.ops-group,
+.orbital-hud-panel,
+.orbital-action-toast,
+.overview-mode-chip,
+.warp-banner,
+.cinematic-dive-hud {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: var(--glass-shadow);
+}
+
+.starmap-drawer,
+.colony-panel,
+.deep-panel,
+.scan-toast {
+  background: var(--glass-elevated);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: var(--glass-shadow);
+}
+
+.scale-switch,
+.weapon-switch,
+.time-bar {
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+}
+
+button {
+  border-radius: 999px;
+  transition: all 0.22s var(--ease-apple);
+}
+button:active {
+  transform: scale(0.97);
+}
+
+.btn-primary,
+.btn-warp,
+.btn-colony-on,
+.impulse-bar button.is-active,
+.scale-switch button.is-active,
+.time-bar button.is-active,
+.weapon-switch button.is-active {
+  background: linear-gradient(135deg, #F5E6C4 0%, #E8C987 100%) !important;
+  color: #141008 !important;
+  border-color: rgba(255, 248, 228, 0.72) !important;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(232, 201, 135, 0.24);
+}
+
+.pill,
+.orbital-telemetry-row,
+.bridge-reticle .reticle-readout {
+  font-variant-numeric: tabular-nums;
+}

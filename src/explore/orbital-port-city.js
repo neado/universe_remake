@@ -1,10 +1,8 @@
 /**
- * 28,000 x 700 km (Width:Diameter = 1:40, D:L = 40:1) Rotating Habitat Ring inner-wall city,
- * sculptural ELYSANTHEM architecture, megastructure transit spines, and multi-modal traffic orchestrator.
- * World scale: 1 unit = 10 km (R_IN = 1390, L = 70 -> -35..+35 along ringRoot local Y).
- * Strictly follows golden-ratio (phi ~ 1.618) axial skyline spacing across 700 km width:
- *   86.3 km (-26.37), 139.5 km (-21.05), 225.9 km (-12.41),
- *   366.8 km (+1.68), 511.9 km (+16.19), 596.9 km (+24.69), 653.3 km (+30.33).
+ * 28,000 x 2,800 km (Width:Diameter = 1:10, D:L = 10:1) O'Neill Living World Ring inner-wall city,
+ * alpine snow mountains, multi-tone forests, terracotta pastoral villages, terraced farms,
+ * coastal balcony residences, cross-bay suspension bridges, and multi-modal traffic orchestrator.
+ * World scale: 1 unit = 10 km (R_IN = 1390, L = 280 -> -140..+140 along ringRoot local Y).
  */
 
 import {
@@ -13,6 +11,14 @@ import {
   createRingArchitectureMaterials,
 } from './ring-architecture.js';
 import { createRingTrafficSystem } from './ring-traffic.js';
+import {
+  RING_BIOSPHERE_SPEC,
+  evalSineRibbonY,
+  generateBiosphereBasins,
+  generateBridgeSites,
+  generateCrossingNodes,
+  sampleTerrainAt,
+} from './ring-biosphere-layout.js';
 
 function createSeededRng(seedStart = 7919) {
   let seed = seedStart;
@@ -391,16 +397,13 @@ export function populateOrbitalPortCity({
   // Build the 8 redesigned sculptural hyper-future architectural archetypes
   const archetypes = buildRingArchitectureArchetypes(THREE);
 
-  // Golden-ratio circumferential transit spine bands & axial cross-ring viaduct sectors
+  // Circumferential transit spine bands (central civic bands + ±134 ice-blue rim rails across 2,800 km)
   const spineBandsKm = [
-    { km: 24.0, isRim: true },
+    { km: -990.0, isRim: true },  // y = -134.0 (south rim)
     { km: 86.3, isRim: false },
-    { km: 139.5, isRim: false },
     { km: 225.9, isRim: false },
-    { km: 366.8, isRim: false },
     { km: 511.9, isRim: false },
-    { km: 596.9, isRim: false },
-    { km: 676.0, isRim: true },
+    { km: 1690.0, isRim: true },  // y = +134.0 (north rim)
   ];
 
   // 24 Axial cross-ring translucent vacuum viaducts (extra framing near theta = 0)
@@ -415,9 +418,15 @@ export function populateOrbitalPortCity({
   }
 
   // 1. Build Ring-Scale Megastructure Transit Infrastructure (spines, pylons, axial viaducts, Central Dais)
+  const mesoGroup = new THREE.Group();
+  mesoGroup.name = 'Ring_City_MesoLOD';
+  const microGroup = new THREE.Group();
+  microGroup.name = 'Ring_City_MicroLOD';
+  ringRoot.add(mesoGroup, microGroup);
+
   const infraStats = buildRingTransitInfrastructure({
     THREE,
-    ringRoot,
+    ringRoot: mesoGroup,
     materials: archMaterials,
     R_IN,
     kmToAx,
@@ -470,8 +479,13 @@ export function populateOrbitalPortCity({
   landmarkLight.position.set(R_IN - 2.6, kmToAx(225.9), 0.0);
   ringRoot.add(landmarkLight);
 
-  // 3. Deterministic Surface-Frame Matrix Placement Helper
-  // Local +X = axial (along 700 km width), +Y = inward radial, +Z = circumferential tangent
+  // 3. 2,800 km (y ∈ [-140, +140]) 统一地球生物圈地形数学场精准分区 + Meso/Micro 双层光学 LOD
+  const HALF_W = RING_BIOSPHERE_SPEC.HALF_W; // 140.0 (2,800 km)
+  const basins = generateBiosphereBasins();
+  const crossings = generateCrossingNodes();
+  const bridgeSites = generateBridgeSites();
+
+  // Local +X = axial (along 2,800 km width), +Y = inward radial, +Z = circumferential tangent
   const buckets = {
     Hero_CentralLandmark: [],
     Arch_TrefoilSanctum: [],
@@ -482,9 +496,21 @@ export function populateOrbitalPortCity({
     Arch_StarportTerminal: [],
     Arch_HarmonicVault: [],
     Arch_ReflectingSanctuary: [],
+    Arch_CondensationTower: [],
+    Arch_ThermalFinArray: [],
+    Arch_BotanicalTerrace: [],
+    Arch_HydroCanalGate: [],
+    Geo_AlpineRidge: [],
+    Geo_ForestCluster: [],
+    Arch_PastoralVillage: [],
+    Arch_TerracedFarm: [],
+    Arch_BalconyResidence: [],
+    Arch_SuspensionBridge: [],
+    Arch_FloatingSanctuary: [],
+    Arch_MonolithSpire: [],
   };
 
-  const rnd = createSeededRng(20261206);
+  const rnd = createSeededRng(20261207);
   const basisX = new THREE.Vector3();
   const basisY = new THREE.Vector3();
   const basisZ = new THREE.Vector3();
@@ -493,11 +519,40 @@ export function populateOrbitalPortCity({
   const posVec = new THREE.Vector3();
   const quat = new THREE.Quaternion();
   const scaleVec = new THREE.Vector3();
+  let waterOverlapCount = 0;
 
-  const pushArch = (name, axKm, angle, sx = 1, sy = 1, sz = 1, yawSpin = 0, radialLift = 0.0) => {
-    const axY = kmToAx(axKm);
-    const ca = Math.cos(angle);
-    const sa = Math.sin(angle);
+  const isClearOfHeroPlazasY = (axY, wrappedAng) => {
+    if (Math.abs(axY - kmToAx(225.9)) < 7.5 && (wrappedAng < 0.010 || wrappedAng > Math.PI * 2 - 0.010)) return false;
+    if (Math.abs(axY - kmToAx(139.5)) < 4.0 && (wrappedAng < 0.006 || wrappedAng > Math.PI * 2 - 0.006)) return false;
+    return true;
+  };
+
+  const pushArchAtY = (
+    name,
+    axY,
+    angle,
+    sx = 1,
+    sy = 1,
+    sz = 1,
+    yawSpin = 0,
+    radialLift = 0.0,
+    { allowRim = false, allowWater = false, skipWaterCheck = false, allowedZones = null } = {},
+  ) => {
+    if (!Number.isFinite(axY) || Math.abs(axY) > HALF_W - 1.5) return false;
+    const wrapped = ((angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    if (!skipWaterCheck) {
+      const t = sampleTerrainAt(wrapped, axY);
+      if (!allowWater && (t.isWater || t.zone === 'ocean' || t.zone === 'river')) return false;
+      if (!allowRim && t.zone === 'rim') return false;
+      if (allowedZones && !allowedZones.has(t.zone)) return false;
+    } else if (!allowWater) {
+      const t = sampleTerrainAt(wrapped, axY);
+      if (t.isWater || t.zone === 'ocean' || t.zone === 'river') {
+        waterOverlapCount += 1;
+      }
+    }
+    const ca = Math.cos(wrapped);
+    const sa = Math.sin(wrapped);
     posVec.set(ca * (R_IN - radialLift), axY, sa * (R_IN - radialLift));
 
     basisX.set(0, 1, 0);          // local +X -> axial
@@ -514,178 +569,200 @@ export function populateOrbitalPortCity({
     scaleVec.set(sx, sy, sz);
     const m = new THREE.Matrix4().compose(posVec, quat, scaleVec);
     buckets[name].push(m);
-  };
-
-  // A. Global Central Civic-Energy Landmark at 225.9 km, theta = 0.0 (elevated cleanly on Ceremonial Dais)
-  if (glbCentralLandmarkParts) {
-    pushArch('Hero_CentralLandmark', 225.9, 0.0, 1.38, 1.38, 1.38, 0.0, 0.24);
-  } else {
-    pushArch('Arch_TrefoilSanctum', 225.9, 0.0, 2.35, 2.35, 2.35, 0.0, 0.24);
-  }
-
-  // Track active Starport Terminals so Orbital Dropships land directly on real landing aprons!
-  const starports = [];
-  const registerStarport = (axKm, angle, sc = 1.25, yaw = 0) => {
-    pushArch('Arch_StarportTerminal', axKm, angle, sc, sc, sc, yaw);
-    starports.push({ axKm, ang: angle });
-  };
-
-  // Primary Hero Starport at 139.5 km, theta = 0 (player docking berth!)
-  registerStarport(139.5, 0.0, 1.38, 0.0);
-
-  // B. Golden-Ratio Civic Centers, Starports, Harmonic Energy Vaults & Sky-Arch Concourses around 48 sectors
-  const sectors = 48;
-  for (let s = 0; s < sectors; s += 1) {
-    const ang = (s / sectors) * Math.PI * 2;
-    const isMainSector = s === 0;
-
-    // 86.3 km: Secondary Civic Center Alpha (Trefoil Quasicrystal Sanctum)
-    pushArch('Arch_TrefoilSanctum', 86.3, ang, 1.35, 1.45, 1.35, ang);
-
-    // 139.5 km: Orbital Starport Terminals around the ring
-    if (!isMainSector) {
-      registerStarport(139.5, ang, 1.22, Math.PI * 0.5);
-    }
-
-    // 225.9 km: Alternating Harmonic Fusion Vaults & Starport Aprons along Main Belt
-    if (!isMainSector) {
-      if (s % 2 === 0) {
-        pushArch('Arch_HarmonicVault', 225.9, ang, 1.30, 1.32, 1.30, ang);
-      } else {
-        registerStarport(225.9, ang, 1.18, 0.0);
-      }
-    }
-
-    // 366.8 km: Mid-Ring Transit Concourse & Interlocking Sky-Arches spanning across main spine
-    pushArch('Arch_SkyArchConcourse', 366.8, ang, 1.55, 1.45, 1.40, 0.0);
-    pushArch('Arch_TerracedPavilion', 366.8 + 18.0, ang, 1.30, 1.15, 1.30, ang * 2);
-
-    // 511.9 km: Secondary Civic Center Beta (Monumental Trefoil Sanctum + Flanking Harmonic Vault)
-    pushArch('Arch_TrefoilSanctum', 511.9, ang, 1.48, 1.62, 1.48, ang + 0.5);
-    if (s % 3 === 0) {
-      registerStarport(511.9, ang + 0.012, 1.15, Math.PI * 0.5);
-    }
-
-    // 596.9 km: Logistics & Energy Distribution Vaults + Sky-Arch Concourses
-    pushArch('Arch_HarmonicVault', 596.9, ang, 1.18, 1.15, 1.18, 0);
-    if (s % 2 === 0) {
-      pushArch('Arch_SkyArchConcourse', 596.9, ang + 0.008, 1.35, 1.30, 1.25, Math.PI * 0.5);
-    }
-
-    // 648.0 km: Secondary Civic Center Gamma
-    pushArch('Arch_TrefoilSanctum', 648.0, ang, 1.15, 1.22, 1.15, ang + 1.0);
-  }
-
-  // Hero Ceremonial Sky-Arch Boulevard Gateways flanking the dive corridor near theta = 0
-  for (const gateKm of [108.0, 174.0, 286.0, 366.8, 448.0, 558.0]) {
-    for (const dAng of [-0.018, -0.009, 0.009, 0.018]) {
-      const wrapped = (dAng + Math.PI * 2) % (Math.PI * 2);
-      pushArch('Arch_SkyArchConcourse', gateKm, wrapped, 1.45, 1.38, 1.30, 0.0);
-    }
-  }
-
-  // C. 6 Golden-Symmetric Architectural Reflecting Sanctuaries flanking Central Sanctum (225.9 km, theta=0)
-  // Matches the exact beacon anchor (`azure-oasis` at 307.9 km, theta = -0.0052)!
-  const heroSanctuaryOffsets = [
-    { dAx: -82, dAng: -0.0052, sc: 2.85 },
-    { dAx: 82,  dAng: -0.0052, sc: 2.85 },
-    { dAx: -82, dAng: 0.0052,  sc: 2.75 },
-    { dAx: 82,  dAng: 0.0052,  sc: 2.75 },
-    { dAx: 0,   dAng: -0.0096, sc: 3.05 },
-    { dAx: 0,   dAng: 0.0096,  sc: 3.05 },
-  ];
-  for (const h of heroSanctuaryOffsets) {
-    const wrapped = (h.dAng + Math.PI * 2) % (Math.PI * 2);
-    pushArch('Arch_ReflectingSanctuary', 225.9 + h.dAx, wrapped, h.sc, 1.0, h.sc, rnd() * Math.PI * 2);
-  }
-
-  // Remaining 134 golden-angle Architectural Reflecting Sanctuaries distributed harmoniously across 360 deg
-  const goldenAngle = Math.PI * (3.0 - Math.sqrt(5.0));
-  for (let e = 0; e < 134; e += 1) {
-    const u = (e + 0.5) / 134;
-    const axKm = 68.0 + ((e * 0.61803398875 + rnd() * 0.12) % 1.0) * 564.0;
-    const ang = (u * Math.PI * 2 + e * goldenAngle * 0.13 + (rnd() - 0.5) * 0.06 + Math.PI * 2) % (Math.PI * 2);
-    // Preserve clean breathing room around Central Sanctum, Starport & transit spines
-    if (Math.abs(axKm - 225.9) < 16.0) continue;
-    if (Math.abs(axKm - 225.9) < 74.0 && (ang < 0.013 || ang > Math.PI * 2 - 0.013)) continue;
-    if (Math.abs(axKm - 139.5) < 38.0 && (ang < 0.007 || ang > Math.PI * 2 - 0.007)) continue;
-    const sc = 1.25 + Math.pow(rnd(), 1.3) * 1.85;
-    pushArch('Arch_ReflectingSanctuary', axKm, ang, sc, 1.0, sc, rnd() * Math.PI * 2);
-  }
-
-  // D. Cohesive Hyper-Future Skyline Fabric (~3,800 sculptural towers, twin-sail spires, terraced pavilions & sky-arches)
-  // Organized in golden-ratio skyline clusters with clean avenue corridors and mathematical negative space!
-  const skylineCenters = [
-    { km: 86.3, w: 32.0, hScale: 1.55 },
-    { km: 225.9, w: 48.0, hScale: 2.15 },
-    { km: 511.9, w: 42.0, hScale: 1.80 },
-    { km: 644.0, w: 28.0, hScale: 1.30 },
-  ];
-
-  // Helper to ensure buildings respect the elevated maglev spines & grand plazas
-  const isClearOfSpinesAndPlazas = (axKm, wrappedAng) => {
-    // Keep narrow clean corridors directly under the elevated circumferential maglev spines
-    for (const band of spineBandsKm) {
-      if (Math.abs(axKm - band.km) < 6.8) return false;
-    }
-    // Grand ceremonial plaza around Central Sanctum (225.9 km, theta = 0)
-    if (Math.abs(axKm - 225.9) < 88.0 && (wrappedAng < 0.0125 || wrappedAng > Math.PI * 2 - 0.0125)) return false;
-    // Main Starport arrival apron & approach corridor (139.5 km, theta = 0)
-    if (Math.abs(axKm - 139.5) < 42.0 && (wrappedAng < 0.0068 || wrappedAng > Math.PI * 2 - 0.0068)) return false;
     return true;
   };
 
-  for (let i = 0; i < 3800; i += 1) {
-    let axKm;
-    let ang;
-    if (i < 900) {
-      // Fibonacci quasiperiodic phyllotaxis halo radiating outward from Central Sanctum
-      const rKm = 64.0 + Math.sqrt((i + 1) / 900) * 320.0;
-      const phiA = i * goldenAngle;
-      axKm = 225.9 + Math.cos(phiA) * rKm * 0.90;
-      ang = (Math.sin(phiA) * rKm) / (R_IN * 10.0);
-      if (axKm < 48.0 || axKm > 652.0) continue;
-    } else if (i < 2000) {
-      // High-craft density throughout the hero dive & overview hemisphere (-0.36..+0.42 rad)
-      axKm = 48.0 + rnd() * 604.0;
-      ang = -0.36 + rnd() * 0.78;
-    } else {
-      // Full 360-degree continuous golden metropolis
-      axKm = 48.0 + rnd() * 604.0;
-      ang = rnd() * Math.PI * 2;
-    }
-    const wrappedAng = (ang + Math.PI * 2) % (Math.PI * 2);
-    if (!isClearOfSpinesAndPlazas(axKm, wrappedAng)) continue;
+  const pushArch = (name, axKm, angle, sx = 1, sy = 1, sz = 1, yawSpin = 0, radialLift = 0.0, opts = {}) => (
+    pushArchAtY(name, kmToAx(axKm), angle, sx, sy, sz, yawSpin, radialLift, opts)
+  );
+  const axToKm = (axY) => axY * 10.0 + 350.0;
 
-    let envH = 0.58 + rnd() * 0.42;
-    for (const c of skylineCenters) {
-      const d = (axKm - c.km) / c.w;
-      envH += c.hScale * 0.52 * Math.exp(-d * d);
-    }
+  // A. 中央准晶主地标 (225.9 km -> y = -12.41, theta = 0.0) & 主飞船港站 (139.5 km -> y = -21.05)
+  if (glbCentralLandmarkParts) {
+    pushArch('Hero_CentralLandmark', 225.9, 0.0, 1.42, 1.42, 1.42, 0.0, 0.24, { skipWaterCheck: true, allowWater: true });
+  } else {
+    pushArch('Arch_FloatingSanctuary', 225.9, 0.0, 2.6, 2.6, 2.6, 0.0, 0.35, { skipWaterCheck: true, allowWater: true });
+  }
 
-    const rPick = rnd();
-    // Clean orthogonal/45-deg mathematical orientation harmony (not chaotic random scatter!)
-    const snapYaw = Math.floor(rnd() * 8) * (Math.PI / 4);
-    if (envH > 1.25 && rPick < 0.42) {
-      // Sculptural Aerodynamic Swept-Blade Mega-Spire
-      const scXZ = 0.92 + rnd() * 0.65;
-      pushArch('Arch_CrescentSpire', axKm, wrappedAng, scXZ, Math.min(1.58, envH * 0.72), scXZ, snapYaw);
-    } else if (envH > 1.05 && rPick < 0.68) {
-      // Dual Golden-Ratio Sail Towers bridged by sky-decks
-      const scXZ = 0.88 + rnd() * 0.55;
-      pushArch('Arch_TwinBladeTower', axKm, wrappedAng, scXZ, Math.min(1.42, envH * 0.68), scXZ, snapYaw);
-    } else if (rPick < 0.92) {
-      // Stepped-Facet Luxury Pearl Civic Pavilion
-      const scXZ = 0.90 + rnd() * 0.80;
-      pushArch('Arch_TerracedPavilion', axKm, wrappedAng, scXZ, 0.85 + rnd() * 0.55, scXZ, snapYaw);
+  const starports = [];
+  const registerStarportAtY = (axY, angle, sc = 1.25, yaw = 0, force = false) => {
+    const opts = force ? { skipWaterCheck: true, allowWater: true } : {};
+    if (pushArchAtY('Arch_StarportTerminal', axY, angle, sc, sc, sc, yaw, 0.0, opts)) {
+      starports.push({ axKm: axToKm(axY), axY, ang: angle });
+    }
+  };
+  registerStarportAtY(kmToAx(139.5), 0.0, 1.38, 0.0, true);
+
+  // B. 18 座纤细跨洋/跨河白玉光桥（来自 generateBridgeSites()，严格对齐跨度与方向）
+  for (let i = 0; i < bridgeSites.length; i += 1) {
+    const site = bridgeSites[i];
+    const spanScale = Math.max(1.25, Math.min(4.2, (site.spanWorld || 12.0) / 5.2));
+    const hScale = 1.05 + Math.min(0.65, spanScale * 0.16);
+    pushArchAtY(
+      'Arch_SuspensionBridge',
+      site.y,
+      site.theta,
+      spanScale,
+      hScale,
+      1.15 + spanScale * 0.12,
+      site.angleRad || 0,
+      0.08,
+      { skipWaterCheck: true, allowWater: true },
+    );
+  }
+
+  // C. 5% 极简神迹科技：只在双正弦交汇枢纽与海湾核心节点孤高部署
+  //   - 18 座 Arch_FloatingSanctuary（悬浮白玉水镜圣殿，可凌空悬浮于海湾水面或枢纽高空）
+  //   - 18 座 Arch_MonolithSpire（单体通天白玉丝绸光塔，严格落位于枢纽陆地，绝不泡水）
+  for (let i = 0; i < crossings.length; i += 1) {
+    const node = crossings[i];
+    if (i % 2 === 0) {
+      // 悬浮白玉水镜圣殿：凌空悬浮于双正弦交汇点/海湾水面之上
+      const sc = 1.75 + (i % 3) * 0.32;
+      pushArchAtY(
+        'Arch_FloatingSanctuary',
+        node.y,
+        node.theta,
+        sc,
+        sc * 1.05,
+        sc,
+        node.theta * 1.5,
+        0.55,
+        { skipWaterCheck: true, allowWater: true },
+      );
+      if (i % 6 === 0) {
+        // 附设极少量偏远星港锚点供穿梭飞船起降
+        const ts = sampleTerrainAt(node.theta, node.y + 8.0);
+        if (!ts.isWater && ts.zone !== 'ocean' && ts.zone !== 'river' && ts.zone !== 'rim') {
+          registerStarportAtY(node.y + 8.0, node.theta, 1.15, 0.0);
+        }
+      }
     } else {
-      // Interlocking Pearl Sky-Arch Concourse linking neighboring blocks
-      const scXZ = 0.85 + rnd() * 0.55;
-      pushArch('Arch_SkyArchConcourse', axKm, wrappedAng, scXZ, 0.90 + rnd() * 0.40, scXZ, (i % 2) * (Math.PI / 2));
+      // 单体通天白玉丝绸光塔：仅在陆地（若交汇点落海则沿近岸搜索陆地台地）孤高矗立
+      const tCenter = sampleTerrainAt(node.theta, node.y);
+      let placedY = node.y;
+      let placedTheta = node.theta;
+      let foundLand = !(tCenter.isWater || tCenter.zone === 'ocean' || tCenter.zone === 'river');
+      if (!foundLand) {
+        const offsets = [
+          [0, 8.0], [0, -8.0], [0.008, 0], [-0.008, 0],
+          [0.014, 12.0], [-0.014, -12.0], [0, 18.0], [0, -18.0],
+        ];
+        for (const [dT, dY] of offsets) {
+          const ty = node.y + dY;
+          const tt = ((node.theta + dT) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          const ts = sampleTerrainAt(tt, ty);
+          if (!ts.isWater && ts.zone !== 'ocean' && ts.zone !== 'river' && ts.zone !== 'rim') {
+            placedY = ty;
+            placedTheta = tt;
+            foundLand = true;
+            break;
+          }
+        }
+      }
+      if (foundLand) {
+        const scXZ = 1.48 + (i % 3) * 0.24;
+        const scY = 1.95 + (i % 3) * 0.35;
+        pushArchAtY('Arch_MonolithSpire', placedY, placedTheta, scXZ, scY, scXZ, placedTheta, 0.0);
+      }
     }
   }
 
-  // 4. Instantiate All Architectural Archetypes with Subtle Pearl-Platinum Zonal Tinting
+  // 在主视廊海湾/枢纽再补充 2 座近景标志性悬浮水镜圣殿与 2 座孤高通天光塔，确保近景贴飞必见自然×神迹碰撞
+  const heroMiracles = [
+    { name: 'Arch_FloatingSanctuary', y: 18.0, theta: 0.018, sx: 2.1, sy: 2.15, sz: 2.1, lift: 0.72, allowWater: true },
+    { name: 'Arch_FloatingSanctuary', y: -42.0, theta: 0.042, sx: 1.95, sy: 2.0, sz: 1.95, lift: 0.65, allowWater: true },
+    { name: 'Arch_MonolithSpire', y: 48.0, theta: 0.025, sx: 1.75, sy: 2.45, sz: 1.75, lift: 0.0, allowWater: false },
+    { name: 'Arch_MonolithSpire', y: -56.0, theta: -0.028, sx: 1.68, sy: 2.35, sz: 1.68, lift: 0.0, allowWater: false },
+  ];
+  for (const hm of heroMiracles) {
+    if (hm.allowWater) {
+      pushArchAtY(hm.name, hm.y, hm.theta, hm.sx, hm.sy, hm.sz, hm.theta, hm.lift, { skipWaterCheck: true, allowWater: true });
+    } else {
+      // 确保通天光塔严格站在陆地
+      const wrapped = ((hm.theta % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const t = sampleTerrainAt(wrapped, hm.y);
+      if (!t.isWater && t.zone !== 'ocean' && t.zone !== 'river' && t.zone !== 'rim') {
+        pushArchAtY(hm.name, hm.y, wrapped, hm.sx, hm.sy, hm.sz, wrapped, hm.lift);
+      }
+    }
+  }
+
+  // D. 南北冰蓝双缘（y = ±133.5，|y| > 131 为 'rim'）：整齐排布边缘热辐射散热鳍阵 (Arch_ThermalFinArray)
+  const rimFinCount = 128;
+  for (let rIdx = 0; rIdx < rimFinCount; rIdx += 1) {
+    const theta = (rIdx / rimFinCount) * Math.PI * 2;
+    pushArchAtY('Arch_ThermalFinArray', 133.5, theta, 1.32, 1.25, 1.32, 0.0, 0.0, { allowRim: true, skipWaterCheck: true, allowWater: true });
+    pushArchAtY('Arch_ThermalFinArray', -133.5, theta, 1.32, 1.25, 1.32, Math.PI, 0.0, { allowRim: true, skipWaterCheck: true, allowWater: true });
+  }
+
+  // E. 95% 纯净自然山海：彻底交还给连绵 3D 雪顶嵌窗山脉 (Geo_AlpineRidge) 与大片原始林海 (Geo_ForestCluster)
+  // 零普通散落小楼、零方块农田，100% 由 sampleTerrainAt 驱动且严格避水（waterOverlapCount === 0）
+  const mountainCap = 820;
+  const forestCap = 1380;
+
+  const totalSamples = 14000;
+  for (let i = 0; i < totalSamples; i += 1) {
+    const isHeroCorridor = i < 5200;
+    const ang = isHeroCorridor
+      ? (-0.36 + rnd() * 0.72)
+      : (rnd() * Math.PI * 2);
+    const wrappedAng = ((ang % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const axY = -130.5 + rnd() * 261.0;
+    if (!isClearOfHeroPlazasY(axY, wrappedAng)) continue;
+
+    const t = sampleTerrainAt(wrappedAng, axY);
+    if (t.isWater || t.zone === 'ocean' || t.zone === 'river' || t.zone === 'rim') continue;
+
+    const yaw = rnd() * Math.PI * 2;
+
+    if (t.zone === 'mountain') {
+      if (buckets.Geo_AlpineRidge.length < mountainCap) {
+        const mf = Math.max(0.28, t.mountainFactor || 0.55);
+        const scXZ = (1.75 + rnd() * 2.15) * (0.88 + mf * 0.52);
+        const scY = (1.65 + rnd() * 2.05) * (0.88 + mf * 0.72);
+        pushArchAtY('Geo_AlpineRidge', axY, wrappedAng, scXZ, scY, scXZ, yaw, 0.0, { skipWaterCheck: true });
+      }
+    } else if (t.zone === 'forest') {
+      if (buckets.Geo_ForestCluster.length < forestCap) {
+        const scXZ = 1.15 + rnd() * 1.35;
+        const scY = 1.05 + rnd() * 1.05;
+        pushArchAtY('Geo_ForestCluster', axY, wrappedAng, scXZ, scY, scXZ, yaw, 0.0, { skipWaterCheck: true });
+      }
+    } else if (t.zone === 'farmland' || t.zone === 'village') {
+      // 有机草原与河谷林缘：仅点缀自然林海与少量低矮起伏丘陵山脊，绝不铺设方块农场与散落民居
+      const rPick = rnd();
+      if (rPick < 0.78 && buckets.Geo_ForestCluster.length < forestCap) {
+        const scXZ = 0.95 + rnd() * 1.15;
+        const scY = 0.88 + rnd() * 0.85;
+        pushArchAtY('Geo_ForestCluster', axY, wrappedAng, scXZ, scY, scXZ, yaw, 0.0, { skipWaterCheck: true });
+      } else if (rPick > 0.92 && Math.abs(axY) > 65.0 && buckets.Geo_AlpineRidge.length < mountainCap) {
+        const scXZ = 1.45 + rnd() * 1.25;
+        const scY = 1.25 + rnd() * 1.10;
+        pushArchAtY('Geo_AlpineRidge', axY, wrappedAng, scXZ, scY, scXZ, yaw, 0.0, { skipWaterCheck: true });
+      }
+    } else if (t.zone === 'city' || t.zone === 'hub') {
+      // 枢纽外围同样保持林海环抱，衬托孤高白玉神迹的纯净呼吸感
+      if (rnd() < 0.55 && buckets.Geo_ForestCluster.length < forestCap) {
+        const scXZ = 0.92 + rnd() * 0.85;
+        pushArchAtY('Geo_ForestCluster', axY, wrappedAng, scXZ, scXZ * 0.9, scXZ, yaw, 0.0, { skipWaterCheck: true });
+      }
+    }
+  }
+
+  // 南北雪山带（|y| ∈ [94, 128]）连绵补密，形成壮观的 28,000 km 环周雪峰天际线
+  for (let m = 0; m < 220 && buckets.Geo_AlpineRidge.length < mountainCap + 140; m += 1) {
+    const side = m % 2 === 0 ? 1 : -1;
+    const axY = side * (94.0 + rnd() * 33.0);
+    const wrappedAng = rnd() * Math.PI * 2;
+    const t = sampleTerrainAt(wrappedAng, axY);
+    if (t.isWater || t.zone === 'ocean' || t.zone === 'river' || t.zone === 'rim') continue;
+    const scXZ = 2.15 + rnd() * 2.25;
+    const scY = 1.95 + rnd() * 2.15;
+    pushArchAtY('Geo_AlpineRidge', axY, wrappedAng, scXZ, scY, scXZ, rnd() * Math.PI * 2, 0.0, { skipWaterCheck: true });
+  }
+
+  // 4. Instantiate All Natural & Minimalist-Monument Archetypes
   const pearlZoneTints = {
     warmIvory: new THREE.Color(0xfdf5e6),
     pearlSilk: new THREE.Color(0xf6f3ec),
@@ -698,6 +775,16 @@ export function populateOrbitalPortCity({
     ...Object.entries(archetypes),
   ];
 
+  // Meso 级骨架：中景（320 < d <= 1400）即可见连绵 3D 雪山、悬浮白玉水镜圣殿、单体通天光塔与纤细跨洋光桥
+  const MESO_ARCHETYPES = new Set([
+    'Hero_CentralLandmark',
+    'Arch_FloatingSanctuary',
+    'Arch_MonolithSpire',
+    'Arch_StarportTerminal',
+    'Geo_AlpineRidge',
+    'Arch_SuspensionBridge',
+  ]);
+
   for (const [name, parts] of archetypeEntries) {
     const matrices = buckets[name];
     if (!matrices || !matrices.length) continue;
@@ -707,8 +794,10 @@ export function populateOrbitalPortCity({
       name === 'Arch_CrescentSpire'
       || name === 'Arch_TwinBladeTower'
       || name === 'Arch_TerracedPavilion'
+      || name === 'Arch_BalconyResidence'
     );
     const useSilkForPearl = name === 'Arch_TrefoilSanctum';
+    const targetParent = MESO_ARCHETYPES.has(name) ? mesoGroup : microGroup;
 
     for (const part of parts) {
       const mat = (useSilkForPearl && part.kind === 'pearl')
@@ -721,11 +810,11 @@ export function populateOrbitalPortCity({
         if (isUrbanFabric && part.kind === 'pearl') {
           const axY = matrices[i].elements[13];
           const axDist = Math.abs(axY);
-          const pick = (i * 7 + Math.floor((axY + 35) * 3)) % 5;
+          const pick = (i * 7 + Math.floor((axY + HALF_W) * 3)) % 5;
           let col = pearlZoneTints.pearlSilk;
-          if (axDist < 14.0) {
+          if (axDist < 42.0) {
             col = pick < 3 ? pearlZoneTints.warmIvory : pearlZoneTints.pearlSilk;
-          } else if (axDist > 23.0) {
+          } else if (axDist > 88.0) {
             col = pick < 2 ? pearlZoneTints.platinumMist : pearlZoneTints.pearlSilk;
           } else {
             col = pick === 0 ? pearlZoneTints.warmIvory : (pick === 4 ? pearlZoneTints.platinumMist : pearlZoneTints.pearlSilk);
@@ -735,7 +824,7 @@ export function populateOrbitalPortCity({
       }
       inst.instanceMatrix.needsUpdate = true;
       if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
-      ringRoot.add(inst);
+      targetParent.add(inst);
     }
   }
 
@@ -779,14 +868,61 @@ export function populateOrbitalPortCity({
     });
   }
 
+  let currentLodTier = 'micro';
+  function updateLod(camDistToRingSurface) {
+    const d = Number.isFinite(camDistToRingSurface) ? camDistToRingSurface : 200;
+    let tier = 'micro';
+    if (d > 1400) {
+      tier = 'macro';
+      mesoGroup.visible = false;
+      microGroup.visible = false;
+      trafficSystem.setLodVisibility(false, false);
+    } else if (d > 320) {
+      tier = 'meso';
+      mesoGroup.visible = true;
+      microGroup.visible = false;
+      trafficSystem.setLodVisibility(true, false);
+    } else {
+      tier = 'micro';
+      mesoGroup.visible = true;
+      microGroup.visible = true;
+      trafficSystem.setLodVisibility(true, true);
+    }
+    currentLodTier = tier;
+    return {
+      tier,
+      mesoVisible: mesoGroup.visible,
+      microVisible: microGroup.visible,
+      camDist: Number(d.toFixed(1)),
+    };
+  }
+
   return {
     buildings: totalBuildings,
-    trees: 0,
+    trees: buckets.Geo_ForestCluster.length,
+    alpineRidges: buckets.Geo_AlpineRidge.length,
+    forestClusters: buckets.Geo_ForestCluster.length,
+    floatingSanctuaries: buckets.Arch_FloatingSanctuary.length,
+    monolithSpires: buckets.Arch_MonolithSpire.length,
+    suspensionBridges: buckets.Arch_SuspensionBridge.length,
+    pastoralVillages: buckets.Arch_PastoralVillage.length,
+    terracedFarms: buckets.Arch_TerracedFarm.length,
+    balconyResidences: buckets.Arch_BalconyResidence.length,
     sanctuaries: buckets.Arch_ReflectingSanctuary.length,
+    condensationTowers: buckets.Arch_CondensationTower.length,
+    thermalFinArrays: buckets.Arch_ThermalFinArray.length,
+    botanicalTerraces: buckets.Arch_BotanicalTerrace.length,
+    hydroCanalGates: buckets.Arch_HydroCanalGate.length,
+    oceanCruisers: trafficSystem.stats.oceanCruisers ?? 0,
+    waterOverlapCount,
     maglevMotes: trafficSystem.stats.totalVehicles,
     traffic: trafficSystem.stats,
     infrastructure: infraStats,
     ringRadius: R_IN,
-    axialLength: 70.0,
+    axialLength: HALF_W * 2.0,
+    mesoGroup,
+    microGroup,
+    updateLod,
+    getLodTier: () => currentLodTier,
   };
 }

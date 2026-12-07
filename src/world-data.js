@@ -6,12 +6,12 @@
 
 const SUN_AU_KM = 149_597_870;
 export const SOLAR_BODIES = Object.freeze([
-  Object.freeze({ id: 'mercury', name: 'Mercury', color: 0xaaa49c, radius: 1.15, realRadiusKm: 2440, orbit: 13, semiMajorAxisKm: 57_909_050, period: 0.241, kind: 'terrestrial', material: 'rocky', moons: [] }),
-  Object.freeze({ id: 'venus', name: 'Venus', color: 0xe5ba79, radius: 1.65, realRadiusKm: 6052, orbit: 19, semiMajorAxisKm: 108_208_000, period: 0.615, kind: 'terrestrial', material: 'cloud', moons: [] }),
-  Object.freeze({ id: 'earth', name: 'Earth', color: 0x4789d8, radius: 1.78, realRadiusKm: 6371, orbit: 26, semiMajorAxisKm: 149_597_870, period: 1, kind: 'terrestrial', material: 'ocean', moons: [{ id: 'moon', name: 'Moon', color: 0xc7c9ce, radius: .32, phase: .8 }] }),
-  Object.freeze({ id: 'mars', name: 'Mars', color: 0xc86643, radius: 1.38, realRadiusKm: 3390, orbit: 34, semiMajorAxisKm: 227_939_200, period: 1.881, kind: 'terrestrial', material: 'rocky', moons: [{ id: 'phobos', name: 'Phobos', color: 0x8f7668, radius: .18, phase: 1.6 }, { id: 'deimos', name: 'Deimos', color: 0xb8a797, radius: .13, phase: 3.5 }] }),
-  Object.freeze({ id: 'jupiter', name: 'Jupiter', color: 0xd7ae80, radius: 4.8, realRadiusKm: 69911, orbit: 53, semiMajorAxisKm: 778_479_000, period: 11.86, kind: 'gas-giant', material: 'jovian', moons: [{ id: 'io', name: 'Io', color: 0xeacb62, radius: .35, phase: .45 }, { id: 'europa', name: 'Europa', color: 0xb8d6dd, radius: .30, phase: 1.95 }, { id: 'ganymede', name: 'Ganymede', color: 0xaaa397, radius: .48, phase: 3.45 }, { id: 'callisto', name: 'Callisto', color: 0x6d6870, radius: .43, phase: 5.0 }] }),
-  Object.freeze({ id: 'saturn', name: 'Saturn', color: 0xe5cf9c, radius: 4.1, realRadiusKm: 58232, orbit: 72, semiMajorAxisKm: 1_433_530_000, period: 29.46, kind: 'gas-giant', material: 'saturn', moons: [
+  Object.freeze({ id: 'mercury', name: 'Mercury', color: 0xaaa49c, radius: 1.15, realRadiusKm: 2440, orbit: 18, semiMajorAxisKm: 57_909_050, period: 0.241, kind: 'terrestrial', material: 'rocky', moons: [] }),
+  Object.freeze({ id: 'venus', name: 'Venus', color: 0xe5ba79, radius: 1.65, realRadiusKm: 6052, orbit: 27, semiMajorAxisKm: 108_208_000, period: 0.615, kind: 'terrestrial', material: 'cloud', moons: [] }),
+  Object.freeze({ id: 'earth', name: 'Earth', color: 0x4789d8, radius: 1.78, realRadiusKm: 6371, orbit: 36, semiMajorAxisKm: 149_597_870, period: 1, kind: 'terrestrial', material: 'ocean', moons: [{ id: 'moon', name: 'Moon', color: 0xc7c9ce, radius: .32, phase: .8 }] }),
+  Object.freeze({ id: 'mars', name: 'Mars', color: 0xc86643, radius: 1.38, realRadiusKm: 3390, orbit: 50, semiMajorAxisKm: 227_939_200, period: 1.881, kind: 'terrestrial', material: 'rocky', moons: [{ id: 'phobos', name: 'Phobos', color: 0x8f7668, radius: .18, phase: 1.6 }, { id: 'deimos', name: 'Deimos', color: 0xb8a797, radius: .13, phase: 3.5 }] }),
+  Object.freeze({ id: 'jupiter', name: 'Jupiter', color: 0xd7ae80, radius: 4.8, realRadiusKm: 69911, orbit: 148, semiMajorAxisKm: 778_479_000, period: 11.86, kind: 'gas-giant', material: 'jovian', moons: [{ id: 'io', name: 'Io', color: 0xeacb62, radius: .35, phase: .45 }, { id: 'europa', name: 'Europa', color: 0xb8d6dd, radius: .30, phase: 1.95 }, { id: 'ganymede', name: 'Ganymede', color: 0xaaa397, radius: .48, phase: 3.45 }, { id: 'callisto', name: 'Callisto', color: 0x6d6870, radius: .43, phase: 5.0 }] }),
+  Object.freeze({ id: 'saturn', name: 'Saturn', color: 0xe5cf9c, radius: 4.1, realRadiusKm: 58232, orbit: 258, semiMajorAxisKm: 1_433_530_000, period: 29.46, kind: 'gas-giant', material: 'saturn', moons: [
     { id: 'mimas', name: 'Mimas', color: 0xb8b9b4, radius: .16, phase: .9 },
     { id: 'enceladus', name: 'Enceladus', color: 0xe8f6f6, radius: .21, phase: 2.3 },
     { id: 'tethys', name: 'Tethys', color: 0xd1d1ca, radius: .24, phase: 3.7 },
@@ -20,14 +20,14 @@ export const SOLAR_BODIES = Object.freeze([
     { id: 'titan', name: 'Titan', color: 0xc88c53, radius: .48, phase: .5 },
     { id: 'iapetus', name: 'Iapetus', color: 0x8f887d, radius: .28, phase: 1.8 },
   ] }),
-  Object.freeze({ id: 'uranus', name: 'Uranus', color: 0x85d4d6, radius: 3.05, realRadiusKm: 25362, orbit: 91, semiMajorAxisKm: 2_872_460_000, period: 84.01, kind: 'ice-giant', material: 'ice', moons: [
+  Object.freeze({ id: 'uranus', name: 'Uranus', color: 0x85d4d6, radius: 3.05, realRadiusKm: 25362, orbit: 476, semiMajorAxisKm: 2_872_460_000, period: 84.01, kind: 'ice-giant', material: 'ice', moons: [
     { id: 'miranda', name: 'Miranda', color: 0xd6d9d4, radius: .17, phase: 1.1 },
     { id: 'ariel', name: 'Ariel', color: 0xc7d2cf, radius: .23, phase: 2.6 },
     { id: 'umbriel', name: 'Umbriel', color: 0x65605c, radius: .22, phase: 4.1 },
     { id: 'titania', name: 'Titania', color: 0x9ea3a0, radius: .27, phase: 5.3 },
     { id: 'oberon', name: 'Oberon', color: 0x858782, radius: .26, phase: .4 },
   ] }),
-  Object.freeze({ id: 'neptune', name: 'Neptune', color: 0x426fe0, radius: 3.0, realRadiusKm: 24622, orbit: 109, semiMajorAxisKm: 4_495_060_000, period: 164.8, kind: 'ice-giant', material: 'ice', moons: [
+  Object.freeze({ id: 'neptune', name: 'Neptune', color: 0x426fe0, radius: 3.0, realRadiusKm: 24622, orbit: 710, semiMajorAxisKm: 4_495_060_000, period: 164.8, kind: 'ice-giant', material: 'ice', moons: [
     { id: 'proteus', name: 'Proteus', color: 0x5c5b58, radius: .16, phase: 2.1 },
     { id: 'triton', name: 'Triton', color: 0xc8c8bd, radius: .36, phase: .8, retrograde: true },
     { id: 'nereid', name: 'Nereid', color: 0x8b8178, radius: .15, phase: 4.4 },

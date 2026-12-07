@@ -17,6 +17,7 @@
  */
 
 import { mergeBufferGeos } from './ring-architecture.js';
+import { evalSineRibbonY, RING_BIOSPHERE_SPEC, sampleTerrainAt } from './ring-biosphere-layout.js';
 
 function createSeededRng(seedStart = 54321) {
   let seed = seedStart;
@@ -137,6 +138,21 @@ function createDropshipGeometries(THREE) {
   return { hull, glow };
 }
 
+/** Ocean-Going Pearl-Jade Eco-Cruiser (streamlined yacht hull + warm-gold deck glow + translucent wake) */
+function createOceanCruiserGeometries(THREE) {
+  const hull = mergeBufferGeos(THREE, [
+    xform(new THREE.CapsuleGeometry(0.14, 1.15, 5, 10), { rx: Math.PI / 2, sx: 1.25, sy: 0.55, ty: 0.06 }),
+    xform(new THREE.BoxGeometry(0.24, 0.11, 0.72), { ty: 0.14, tz: -0.04 }),
+    xform(new THREE.BoxGeometry(0.16, 0.08, 0.34), { ty: 0.22, tz: 0.06 }),
+  ]);
+  const glow = mergeBufferGeos(THREE, [
+    // 暖金甲板舷窗带 + 船尾浅白V形水波尾迹
+    xform(new THREE.BoxGeometry(0.255, 0.025, 0.68), { ty: 0.14, tz: -0.04 }),
+    xform(new THREE.ConeGeometry(0.22, 1.65, 6), { rx: -Math.PI / 2, sy: 0.08, ty: 0.02, tz: -1.32 }),
+  ]);
+  return { hull, glow };
+}
+
 /** Ground Autonomous Boulevard Cruiser / Hover-Pod */
 function createGroundCruiserGeometries(THREE) {
   const hull = mergeBufferGeos(THREE, [
@@ -245,6 +261,13 @@ export function createRingTrafficSystem({
   const rnd = createSeededRng(20261206);
   const trafficGroup = new THREE.Group();
   trafficGroup.name = 'Ring_HyperFuture_Traffic';
+  const mesoTrafficGroup = new THREE.Group();
+  mesoTrafficGroup.name = 'Ring_Traffic_Meso';
+  const microTrafficGroup = new THREE.Group();
+  microTrafficGroup.name = 'Ring_Traffic_Micro';
+  trafficGroup.add(mesoTrafficGroup, microTrafficGroup);
+  let lodShowMeso = true;
+  let lodShowMicro = true;
 
   // Shared traffic glow material (per-instance tinted champagne-gold / warm-white / ice-sapphire)
   const glowMat = new THREE.MeshBasicMaterial({
@@ -278,31 +301,33 @@ export function createRingTrafficSystem({
 
   const maglevTrains = [];
   for (let t = 0; t < trainCount; t += 1) {
-    const band = spineBandsKm[t % spineBandsKm.length];
+    // 均匀绑定至中轴脊线 (y = 0) 及双相位正弦主廊 (phase = 0, phase = PI)
+    const trackMode = t % 3; // 0: y=0 spine, 1: sine(0), 2: sine(PI)
     const dir = t % 2 === 0 ? 1 : -1;
     // Concentrate extra trains near hero sector (-0.35..+0.35) while spanning full 360 deg
-    const baseAng = t < 20
-      ? ((t / 20 - 0.5) * 0.68 + (rnd() - 0.5) * 0.02)
+    const baseAng = t < 24
+      ? ((t / 24 - 0.5) * 0.68 + (rnd() - 0.5) * 0.02)
       : (rnd() * Math.PI * 2);
-    const laneOffset = dir > 0 ? 0.22 : -0.22; // twin track offset along axial Y
+    const laneOffset = dir > 0 ? 0.24 : -0.24; // twin track offset along axial Y
     const speed = dir * (0.011 + rnd() * 0.012); // ~15-32 units/sec along R_IN
     const isExpress = t % 3 === 0;
     maglevTrains.push({
-      axY: kmToAx(band.km) + laneOffset,
-      elev: 0.96,
+      trackMode,
+      laneOffset,
+      elev: 1.05,
       ang: (baseAng + Math.PI * 2) % (Math.PI * 2),
       speed,
       dir,
       carSpacingAng: 0.00072, // ~1.0 unit center-to-center spacing along R=1390
-      scale: isExpress ? 1.15 : 0.96,
+      scale: isExpress ? 1.18 : 0.98,
     });
     for (let c = 0; c < carsPerTrain; c += 1) {
       const idx = t * carsPerTrain + c;
-      maglevGlowInst.setColorAt(idx, c === 0 ? colWarmIvory : (isExpress ? colChampagne : colIceSapphire));
+      maglevGlowInst.setColorAt(idx, c === 0 ? colWarmIvory : (trackMode > 0 ? colChampagne : colIceSapphire));
     }
   }
   if (maglevGlowInst.instanceColor) maglevGlowInst.instanceColor.needsUpdate = true;
-  trafficGroup.add(maglevHullInst, maglevGlowInst);
+  mesoTrafficGroup.add(maglevHullInst, maglevGlowInst);
 
   // ---------------------------------------------------------------------------
   // 2. RING-HUGGING: Axial Cross-Ring Vacuum-Tube Capsules (72 capsules)
@@ -313,6 +338,8 @@ export function createRingTrafficSystem({
   const axialGlowInst = new THREE.InstancedMesh(axialGeos.glow, glowMat, axialCount);
   axialHullInst.frustumCulled = false;
   axialGlowInst.frustumCulled = false;
+
+  const AX_SPAN = Math.max(32.0, (RING_BIOSPHERE_SPEC.HALF_W || 140.0) - 8.0); // 132.0 across 2,800 km
 
   const axialCapsules = [];
   for (let i = 0; i < axialCount; i += 1) {
@@ -325,13 +352,13 @@ export function createRingTrafficSystem({
       elev: 1.65,
       axY: -32.5 + rnd() * 65.0,
       dir,
-      speed: dir * (7.5 + rnd() * 8.5), // crosses 700 km width briskly!
+      speed: dir * (7.5 + rnd() * 8.5), // crosses central vacuum viaducts briskly
       scale: 0.95 + rnd() * 0.25,
     });
     axialGlowInst.setColorAt(i, i % 3 === 0 ? colChampagne : colIceSapphire);
   }
   if (axialGlowInst.instanceColor) axialGlowInst.instanceColor.needsUpdate = true;
-  trafficGroup.add(axialHullInst, axialGlowInst);
+  microTrafficGroup.add(axialHullInst, axialGlowInst);
 
   // ---------------------------------------------------------------------------
   // 3. AERIAL: Swept-Wing Aero-Shuttles across 3 Curved Sky-Corridor Strata (260 craft)
@@ -358,9 +385,9 @@ export function createRingTrafficSystem({
     const ang = isHeroCorridor
       ? ((rnd() - 0.5) * 0.64 + Math.PI * 2) % (Math.PI * 2)
       : rnd() * Math.PI * 2;
-    const axKm = isHeroCorridor
-      ? (82.0 + rnd() * 516.0)
-      : (58.0 + rnd() * 584.0);
+    const baseAxY = isHeroCorridor
+      ? (-110.0 + rnd() * 220.0)
+      : (-AX_SPAN + rnd() * (AX_SPAN * 2.0));
     aeroShuttles.push({
       isSanctumOrbit,
       orbitRadiusKm: 42.0 + rnd() * 52.0,
@@ -368,7 +395,7 @@ export function createRingTrafficSystem({
       orbitPhase: rnd() * Math.PI * 2,
       orbitSpeed: dir * (0.28 + rnd() * 0.24),
       ang,
-      baseAxY: kmToAx(axKm),
+      baseAxY,
       elev: stDef.elev + (rnd() - 0.5) * 1.4,
       speed: dir * (stDef.speedMin + rnd() * stDef.speedSpan),
       weaveAmp: 0.8 + rnd() * 2.2,
@@ -379,7 +406,7 @@ export function createRingTrafficSystem({
     aeroGlowInst.setColorAt(i, i % 5 < 3 ? colChampagne : colIceSapphire);
   }
   if (aeroGlowInst.instanceColor) aeroGlowInst.instanceColor.needsUpdate = true;
-  trafficGroup.add(aeroHullInst, aeroGlowInst);
+  microTrafficGroup.add(aeroHullInst, aeroGlowInst);
 
   // ---------------------------------------------------------------------------
   // 4. AERIAL: Twin-Nacelle Orbital Dropships / Freighters (48 heavy vessels)
@@ -410,7 +437,7 @@ export function createRingTrafficSystem({
     dropshipGlowInst.setColorAt(i, i % 3 === 0 ? colIceSapphire : colChampagne);
   }
   if (dropshipGlowInst.instanceColor) dropshipGlowInst.instanceColor.needsUpdate = true;
-  trafficGroup.add(dropshipHullInst, dropshipGlowInst);
+  microTrafficGroup.add(dropshipHullInst, dropshipGlowInst);
 
   // ---------------------------------------------------------------------------
   // 5. GROUND / SURFACE: Autonomous Boulevard Cruisers & Plaza Glide-Pods (320 vehicles)
@@ -478,36 +505,111 @@ export function createRingTrafficSystem({
     groundGlowInst.setColorAt(i, i % 4 === 0 ? colWarmIvory : (i % 4 === 1 ? colChampagne : (i % 4 === 2 ? colAmberTail : colIceSapphire)));
   }
   if (groundGlowInst.instanceColor) groundGlowInst.instanceColor.needsUpdate = true;
-  trafficGroup.add(groundHullInst, groundGlowInst);
+  microTrafficGroup.add(groundHullInst, groundGlowInst);
 
   // ---------------------------------------------------------------------------
   // 6. HIGH-ALTITUDE EXPRESS SKY-CORRIDOR LIGHT STREAMS (160 subtle tapered wakes)
-  // Gives sweeping kinetic futuristic readability from orbital & dive vistas!
+  // 绑定至中轴脊线 (y = 0) 及双相位正弦主廊，俯瞰如流动的黄金血脉！
   // ---------------------------------------------------------------------------
   const streamCount = 160;
-  const streamGeo = xform(new THREE.BoxGeometry(0.08, 0.035, 2.35), { tz: 0 });
+  const streamGeo = xform(new THREE.BoxGeometry(0.09, 0.038, 2.55), { tz: 0 });
   const streamInst = new THREE.InstancedMesh(streamGeo, streamMat, streamCount);
   streamInst.frustumCulled = false;
 
   const skyStreams = [];
   for (let i = 0; i < streamCount; i += 1) {
     const dir = i % 2 === 0 ? 1 : -1;
-    const isAxial = i % 5 === 0;
+    const isAxial = i % 8 === 0;
+    const sineTrack = i % 3; // 0: y=0 spine, 1: sine(0), 2: sine(PI)
     skyStreams.push({
       isAxial,
-      elev: 4.5 + (i % 4) * 3.4,
-      axY: kmToAx(62.0 + rnd() * 576.0),
-      ang: i < 90 ? ((rnd() - 0.5) * 0.55 + Math.PI * 2) % (Math.PI * 2) : rnd() * Math.PI * 2,
-      speed: dir * (isAxial ? (9.5 + rnd() * 8.0) : (0.022 + rnd() * 0.024)),
+      sineTrack,
+      laneOffset: (rnd() - 0.5) * 1.1,
+      elev: 2.2 + (i % 4) * 2.2,
+      axY: -AX_SPAN + rnd() * (AX_SPAN * 2.0),
+      ang: i < 96 ? ((rnd() - 0.5) * 0.65 + Math.PI * 2) % (Math.PI * 2) : rnd() * Math.PI * 2,
+      speed: dir * (isAxial ? (16.0 + rnd() * 14.0) : (0.018 + rnd() * 0.022)),
       dir,
-      lenScale: 0.8 + rnd() * 1.4,
+      lenScale: 0.9 + rnd() * 1.5,
     });
-    streamInst.setColorAt(i, i % 3 === 0 ? colIceSapphire : colChampagne);
+    streamInst.setColorAt(i, sineTrack === 0 ? colIceSapphire : colChampagne);
   }
   if (streamInst.instanceColor) streamInst.instanceColor.needsUpdate = true;
-  trafficGroup.add(streamInst);
+  mesoTrafficGroup.add(streamInst);
+
+  // ---------------------------------------------------------------------------
+  // 7. OCEAN SURFACE: 36 Pearl-Jade Eco-Cruisers sailing across open ocean bays
+  // 严格通过 sampleTerrainAt 选定纯海域航线并巡航，绝不冲上陆地，远景随 micro 隐藏
+  // ---------------------------------------------------------------------------
+  const cruiserTarget = 36;
+  const cruiserSeeds = [];
+  for (let attempt = 0; attempt < 900 && cruiserSeeds.length < cruiserTarget; attempt += 1) {
+    const isHero = cruiserSeeds.length < 18;
+    const ang = isHero
+      ? ((-0.26 + rnd() * 0.52) + Math.PI * 2) % (Math.PI * 2)
+      : (rnd() * Math.PI * 2);
+    const axY = -92.0 + rnd() * 184.0;
+    const t0 = sampleTerrainAt(ang, axY);
+    if (t0.zone !== 'ocean' || (t0.oceanDepth || 0) < 0.16) continue;
+    // 确保短航线范围内均为海域，避免船体穿入海岸线
+    const radLoop = 2.6 + rnd() * 3.8;
+    let allOcean = true;
+    for (let k = 0; k < 6; k += 1) {
+      const a = (k / 6) * Math.PI * 2;
+      const testY = axY + Math.sin(a) * radLoop;
+      const testAng = ((ang + (Math.cos(a) * radLoop) / R_IN) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const tk = sampleTerrainAt(testAng, testY);
+      if (tk.zone !== 'ocean') {
+        allOcean = false;
+        break;
+      }
+    }
+    if (!allOcean) continue;
+    const dir = cruiserSeeds.length % 2 === 0 ? 1 : -1;
+    cruiserSeeds.push({
+      centerAng: ang,
+      centerAxY: axY,
+      radLoop,
+      phase: rnd() * Math.PI * 2,
+      speed: dir * (0.14 + rnd() * 0.12),
+      scale: 0.95 + rnd() * 0.55,
+    });
+  }
+  const oceanCruiserCount = cruiserSeeds.length;
+  const cruiserGeos = createOceanCruiserGeometries(THREE);
+  const cruiserWakeMat = new THREE.MeshBasicMaterial({
+    color: 0xe6f7ff,
+    transparent: true,
+    opacity: 0.52,
+    depthWrite: false,
+  });
+  const cruiserHullInst = oceanCruiserCount > 0
+    ? new THREE.InstancedMesh(cruiserGeos.hull, materials.pearl, oceanCruiserCount)
+    : null;
+  const cruiserWakeInst = oceanCruiserCount > 0
+    ? new THREE.InstancedMesh(cruiserGeos.glow, cruiserWakeMat, oceanCruiserCount)
+    : null;
+  if (cruiserHullInst && cruiserWakeInst) {
+    cruiserHullInst.frustumCulled = false;
+    cruiserWakeInst.frustumCulled = false;
+    microTrafficGroup.add(cruiserHullInst, cruiserWakeInst);
+  }
 
   ringRoot.add(trafficGroup);
+
+  const evalTrackY = (trackMode, theta, laneOffset = 0) => {
+    if (trackMode === 1) return evalSineRibbonY(theta, 0, RING_BIOSPHERE_SPEC.PRIMARY_AMP_Y) + laneOffset;
+    if (trackMode === 2) return evalSineRibbonY(theta, Math.PI, RING_BIOSPHERE_SPEC.PRIMARY_AMP_Y) + laneOffset;
+    return laneOffset;
+  };
+
+  function setLodVisibility(showMeso, showMicro) {
+    lodShowMeso = Boolean(showMeso);
+    lodShowMicro = Boolean(showMicro);
+    mesoTrafficGroup.visible = lodShowMeso;
+    microTrafficGroup.visible = lodShowMicro;
+    trafficGroup.visible = lodShowMeso || lodShowMicro;
+  }
 
   // ---------------------------------------------------------------------------
   // Zero-GC Per-Frame Update Controller
@@ -515,30 +617,71 @@ export function createRingTrafficSystem({
   let elapsed = 0;
 
   function update(dt) {
+    if (!lodShowMeso && !lodShowMicro) return;
     const step = Math.min(Math.max(dt || 0.016, 0.0), 0.1);
     elapsed += step;
 
-    // 1. Update Articulated Maglev Hyper-Rail Trains
-    for (let t = 0; t < trainCount; t += 1) {
-      const tr = maglevTrains[t];
-      tr.ang += tr.speed * step;
-      const r = R_IN - tr.elev;
-      for (let c = 0; c < carsPerTrain; c += 1) {
-        const carAng = tr.ang - tr.dir * c * tr.carSpacingAng;
-        const ca = Math.cos(carAng);
-        const sa = Math.sin(carAng);
-        _pos.set(ca * r, tr.axY, sa * r);
-        _up.set(-ca, 0, -sa);
-        _fwd.set(-sa * tr.dir, 0, ca * tr.dir);
-        const sc = c === 0 ? tr.scale * 1.06 : tr.scale;
-        composeVehicleMatrix(_pos, _fwd, _up, 0, sc, sc, sc, _mat4);
-        const idx = t * carsPerTrain + c;
-        maglevHullInst.setMatrixAt(idx, _mat4);
-        maglevGlowInst.setMatrixAt(idx, _mat4);
+    // 1. Update Articulated Maglev Hyper-Rail Trains (bound to y=0 spine & dual-phase sine ribbons)
+    if (lodShowMeso) {
+      for (let t = 0; t < trainCount; t += 1) {
+        const tr = maglevTrains[t];
+        tr.ang += tr.speed * step;
+        const r = R_IN - tr.elev;
+        for (let c = 0; c < carsPerTrain; c += 1) {
+          const carAng = tr.ang - tr.dir * c * tr.carSpacingAng;
+          const nextAng = carAng + tr.dir * 0.0005;
+          const ca = Math.cos(carAng);
+          const sa = Math.sin(carAng);
+          const y0 = evalTrackY(tr.trackMode, carAng, tr.laneOffset);
+          const y1 = evalTrackY(tr.trackMode, nextAng, tr.laneOffset);
+          _pos.set(ca * r, y0, sa * r);
+          _p1.set(Math.cos(nextAng) * r, y1, Math.sin(nextAng) * r);
+          _fwd.subVectors(_p1, _pos).normalize();
+          _up.set(-ca, 0, -sa);
+          const sc = c === 0 ? tr.scale * 1.06 : tr.scale;
+          composeVehicleMatrix(_pos, _fwd, _up, 0, sc, sc, sc, _mat4);
+          const idx = t * carsPerTrain + c;
+          maglevHullInst.setMatrixAt(idx, _mat4);
+          maglevGlowInst.setMatrixAt(idx, _mat4);
+        }
       }
+      maglevHullInst.instanceMatrix.needsUpdate = true;
+      maglevGlowInst.instanceMatrix.needsUpdate = true;
     }
-    maglevHullInst.instanceMatrix.needsUpdate = true;
-    maglevGlowInst.instanceMatrix.needsUpdate = true;
+
+    if (!lodShowMicro) {
+      // 中景模式仅刷新高架正弦流光与磁浮列车，跳过不可见微交通节省 CPU
+      for (let i = 0; i < streamCount; i += 1) {
+        const sk = skyStreams[i];
+        if (sk.isAxial) {
+          sk.axY += sk.speed * step;
+          if (sk.axY > AX_SPAN) sk.axY = -AX_SPAN;
+          if (sk.axY < -AX_SPAN) sk.axY = AX_SPAN;
+          const r = R_IN - sk.elev;
+          const ca = Math.cos(sk.ang);
+          const sa = Math.sin(sk.ang);
+          _pos.set(ca * r, sk.axY, sa * r);
+          _up.set(-ca, 0, -sa);
+          _fwd.set(0, sk.dir, 0);
+        } else {
+          sk.ang += sk.speed * step;
+          const nextAng = sk.ang + sk.dir * 0.0008;
+          const r = R_IN - sk.elev;
+          const ca = Math.cos(sk.ang);
+          const sa = Math.sin(sk.ang);
+          const y0 = evalTrackY(sk.sineTrack, sk.ang, sk.laneOffset);
+          const y1 = evalTrackY(sk.sineTrack, nextAng, sk.laneOffset);
+          _pos.set(ca * r, y0, sa * r);
+          _p1.set(Math.cos(nextAng) * r, y1, Math.sin(nextAng) * r);
+          _fwd.subVectors(_p1, _pos).normalize();
+          _up.set(-ca, 0, -sa);
+        }
+        composeVehicleMatrix(_pos, _fwd, _up, 0, 1.0, 1.0, sk.lenScale, _mat4);
+        streamInst.setMatrixAt(i, _mat4);
+      }
+      streamInst.instanceMatrix.needsUpdate = true;
+      return;
+    }
 
     // 2. Update Axial Cross-Ring Vacuum Capsules
     for (let i = 0; i < axialCount; i += 1) {
@@ -664,30 +807,63 @@ export function createRingTrafficSystem({
     groundHullInst.instanceMatrix.needsUpdate = true;
     groundGlowInst.instanceMatrix.needsUpdate = true;
 
-    // 6. Update High-Altitude Express Sky-Corridor Light Streams
-    for (let i = 0; i < streamCount; i += 1) {
-      const sk = skyStreams[i];
-      if (sk.isAxial) {
-        sk.axY += sk.speed * step;
-        if (sk.axY > 33.5) sk.axY = -33.5;
-        if (sk.axY < -33.5) sk.axY = 33.5;
-      } else {
-        sk.ang += sk.speed * step;
+    // 6. Update High-Altitude Express Sky-Corridor Light Streams (aligned to dual-phase sine ribbons)
+    if (lodShowMeso) {
+      for (let i = 0; i < streamCount; i += 1) {
+        const sk = skyStreams[i];
+        if (sk.isAxial) {
+          sk.axY += sk.speed * step;
+          if (sk.axY > AX_SPAN) sk.axY = -AX_SPAN;
+          if (sk.axY < -AX_SPAN) sk.axY = AX_SPAN;
+          const r = R_IN - sk.elev;
+          const ca = Math.cos(sk.ang);
+          const sa = Math.sin(sk.ang);
+          _pos.set(ca * r, sk.axY, sa * r);
+          _up.set(-ca, 0, -sa);
+          _fwd.set(0, sk.dir, 0);
+        } else {
+          sk.ang += sk.speed * step;
+          const nextAng = sk.ang + sk.dir * 0.0008;
+          const r = R_IN - sk.elev;
+          const ca = Math.cos(sk.ang);
+          const sa = Math.sin(sk.ang);
+          const y0 = evalTrackY(sk.sineTrack, sk.ang, sk.laneOffset);
+          const y1 = evalTrackY(sk.sineTrack, nextAng, sk.laneOffset);
+          _pos.set(ca * r, y0, sa * r);
+          _p1.set(Math.cos(nextAng) * r, y1, Math.sin(nextAng) * r);
+          _fwd.subVectors(_p1, _pos).normalize();
+          _up.set(-ca, 0, -sa);
+        }
+        composeVehicleMatrix(_pos, _fwd, _up, 0, 1.0, 1.0, sk.lenScale, _mat4);
+        streamInst.setMatrixAt(i, _mat4);
       }
-      const r = R_IN - sk.elev;
-      const ca = Math.cos(sk.ang);
-      const sa = Math.sin(sk.ang);
-      _pos.set(ca * r, sk.axY, sa * r);
-      _up.set(-ca, 0, -sa);
-      if (sk.isAxial) {
-        _fwd.set(0, sk.dir, 0);
-      } else {
-        _fwd.set(-sa * sk.dir, 0, ca * sk.dir);
-      }
-      composeVehicleMatrix(_pos, _fwd, _up, 0, 1.0, 1.0, sk.lenScale, _mat4);
-      streamInst.setMatrixAt(i, _mat4);
+      streamInst.instanceMatrix.needsUpdate = true;
     }
-    streamInst.instanceMatrix.needsUpdate = true;
+
+    // 7. Update Ocean-Going Pearl-Jade Eco-Cruisers
+    if (cruiserHullInst && cruiserWakeInst && oceanCruiserCount > 0) {
+      const rSea = R_IN - 0.14;
+      for (let i = 0; i < oceanCruiserCount; i += 1) {
+        const cr = cruiserSeeds[i];
+        cr.phase += cr.speed * step;
+        const nextP = cr.phase + (cr.speed > 0 ? 0.03 : -0.03);
+        const ax0 = cr.centerAxY + Math.sin(cr.phase) * cr.radLoop;
+        const ang0 = cr.centerAng + (Math.cos(cr.phase) * cr.radLoop) / R_IN;
+        const ax1 = cr.centerAxY + Math.sin(nextP) * cr.radLoop;
+        const ang1 = cr.centerAng + (Math.cos(nextP) * cr.radLoop) / R_IN;
+        const ca = Math.cos(ang0);
+        const sa = Math.sin(ang0);
+        _pos.set(ca * rSea, ax0, sa * rSea);
+        _p1.set(Math.cos(ang1) * rSea, ax1, Math.sin(ang1) * rSea);
+        _fwd.subVectors(_p1, _pos).normalize();
+        _up.set(-ca, 0, -sa);
+        composeVehicleMatrix(_pos, _fwd, _up, 0, cr.scale, cr.scale, cr.scale, _mat4);
+        cruiserHullInst.setMatrixAt(i, _mat4);
+        cruiserWakeInst.setMatrixAt(i, _mat4);
+      }
+      cruiserHullInst.instanceMatrix.needsUpdate = true;
+      cruiserWakeInst.instanceMatrix.needsUpdate = true;
+    }
   }
 
   // Run one initial tick immediately so all vehicles sit cleanly in valid positions on frame 0
@@ -695,6 +871,9 @@ export function createRingTrafficSystem({
 
   return {
     group: trafficGroup,
+    mesoGroup: mesoTrafficGroup,
+    microGroup: microTrafficGroup,
+    setLodVisibility,
     update,
     stats: {
       maglevTrains: trainCount,
@@ -704,7 +883,8 @@ export function createRingTrafficSystem({
       orbitalDropships: dropshipCount,
       groundCruisers: groundCount,
       skyStreams: streamCount,
-      totalVehicles: totalMaglevCars + axialCount + aeroCount + dropshipCount + groundCount + streamCount,
+      oceanCruisers: oceanCruiserCount,
+      totalVehicles: totalMaglevCars + axialCount + aeroCount + dropshipCount + groundCount + streamCount + oceanCruiserCount,
     },
   };
 }

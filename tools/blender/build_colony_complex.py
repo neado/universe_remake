@@ -29,7 +29,7 @@ import kitbash_scifi as kb
 
 R_OUT = 1400.0
 R_IN = 1390.0
-L_RING = 70.0
+L_RING = 280.0
 HALF_L = L_RING * 0.5
 
 
@@ -841,49 +841,50 @@ def build_colony_complex(out_glb, draco=True):
     mat_eco_foliage = kb.make_mat("Port_EcoFoliage", (0.10, 0.46, 0.24), metallic=0.02, roughness=0.78)
     mat_facade_glass = kb.make_mat("Port_AzureGlass", (0.08, 0.23, 0.40), metallic=0.72, roughness=0.10)
 
-    # 1. Smooth Pearl-Ivory outer shell (D=2800, L=70, Width:Diameter=1:40)
+    # 1. Smooth Pearl-Ivory outer shell (D=2800, L=150 -> 28,000 x 1,500 km O'Neill Living World Ring)
     outer_profile = [
         (R_IN, -HALF_L),
         (R_OUT - 1.8, -HALF_L),
-        (R_OUT, -HALF_L + 3.5),
-        (R_OUT + 1.6, 0.0),
-        (R_OUT, HALF_L - 3.5),
+        (R_OUT, -HALF_L + 4.5),
+        (R_OUT + 1.8, 0.0),
+        (R_OUT, HALF_L - 4.5),
         (R_OUT - 1.8, HALF_L),
         (R_IN, HALF_L),
     ]
     _build_swept_ring_wall("Ring_Pearl_OuterShell", outer_profile, mat_pearl_outer, segs=192)
 
-    # 2. Inner inhabited cylindrical wall (r = R_IN = 1390)
+    # 2. Inner inhabited cylindrical wall (r = R_IN = 1390, z in [-75, +75])
     _build_cylindrical_band("Ring_Inner_Ground", R_IN, -HALF_L, HALF_L, mat_inner_ground, segs=192, inward=True)
 
     # 3. Transparent Fresnel protective shield layer (r = 1383)
-    _build_cylindrical_band("Ring_Fresnel_Shield", R_IN - 7.0, -HALF_L + 0.6, HALF_L - 0.6, mat_glazing, segs=128, inward=True)
+    _build_cylindrical_band("Ring_Fresnel_Shield", R_IN - 7.0, -HALF_L + 0.8, HALF_L - 0.8, mat_glazing, segs=128, inward=True)
 
     # 4. Visible slender transparent coaxial field-bearing / spindle modules BEYOND axial end faces
-    # (Central cavity z in [-35, +35] stays 100% clear with ZERO spokes!)
+    # (Central cavity z in [-75, +75] stays 100% clear with ZERO spokes!)
     for sign in (-1.0, 1.0):
         # Outer rim transparent field collar
         z_rim = sign * (HALF_L + 4.0)
         _build_cylindrical_band(f"Ring_Bearing_Outer_{int(sign)}", R_OUT - 3.5, z_rim, z_rim + sign * 6.0, mat_bearing, segs=128, inward=False)
         # Coaxial suspended field-bearing rings & ultra-slender crystalline optical spindle outside end faces
-        for idx, (rad, z_off, height) in enumerate(((182.0, 65.0, 2.8), (120.0, 102.0, 2.5), (66.0, 142.0, 2.2))):
+        for idx, (rad, z_off, height) in enumerate(((182.0, HALF_L + 30.0, 2.8), (120.0, HALF_L + 67.0, 2.5), (66.0, HALF_L + 107.0, 2.2))):
             zb = sign * z_off
             _build_cylindrical_band(f"Ring_Bearing_Coax_{int(sign)}_{idx}", rad, zb, zb + sign * height, mat_bearing, segs=64, inward=False)
-        _build_cylindrical_band(f"Ring_Bearing_Spindle_{int(sign)}", 4.8, sign * 56.0, sign * 212.0, mat_bearing, segs=24, inward=False)
+        _build_cylindrical_band(f"Ring_Bearing_Spindle_{int(sign)}", 4.8, sign * (HALF_L + 21.0), sign * (HALF_L + 177.0), mat_bearing, segs=24, inward=False)
 
     # 5. 7 Inner-wall modules + 4 urban skyline & eco-oasis prototypes
     _build_7_prototypes(mat_proto_pearl, mat_proto_gold, mat_eco_water, mat_eco_foliage, mat_facade_glass)
 
     size = kb.export_glb(out_glb, draco=draco)
-    print(f"HOMEPORT_40_TO_1_BUILT: {out_glb} ({size} bytes)")
+    print(f"HOMEPORT_ONEILL_1500KM_BUILT: {out_glb} ({size} bytes)")
 
     meta = {
         "scale_km_per_unit": 10.0,
         "diameter_km": 28000,
-        "width_km": 700,
+        "width_km": int(L_RING * 10.0),
         "diameter_units": R_OUT * 2.0,
         "length_units": L_RING,
-        "ratio_d_l": (R_OUT * 2.0) / L_RING,
+        "half_length_units": HALF_L,
+        "ratio_d_l": round((R_OUT * 2.0) / L_RING, 4),
         "inner_radius_units": R_IN,
         "glb_bytes": size,
         "sha256": hashlib.sha256(open(out_glb, "rb").read()).hexdigest().upper(),

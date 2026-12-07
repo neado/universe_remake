@@ -584,25 +584,26 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
     camElev = 1.65;
     camSide = 1.5;
     targetWeight = 0.78;
-  } else if (spec.isStarAnchor || spec.isDysonAnchor || spec.isPulsar || spec.id === 'bh-core' || spec.isBlackHole) {
-    // 恒星 / 戴森集群 / 脉冲星 / 黑洞：宏大广角弧线掠影
-    const sweepR = r * 1.78;
+  } else if (spec.isStarAnchor || spec.isDysonAnchor || spec.isPulsar || spec.id === 'bh-core' || spec.isBlackHole || r > 100) {
+    // 恒星 / 蓝超巨星 / 戴森集群 / 脉冲星 / 黑洞：严格安全视距宏大广角弧线掠影（杜绝扎入日冕体引起白屏与 Overdraw 卡死）
+    const isGiantStar = Boolean(spec.isStarAnchor || r > 100);
+    const sweepR = isGiantStar ? Math.max(r * 2.28, 120) : Math.max(r * 2.05, 42);
     pts = [
-      add(c, v3(-sweepR * 1.28, sweepR * 0.56, sweepR * 1.15)),
-      add(c, v3(-sweepR * 0.98, sweepR * 0.28, sweepR * 0.76)),
-      add(c, v3(-sweepR * 0.42, sweepR * 0.08, sweepR * 0.92)),
-      add(c, v3(sweepR * 0.45, -sweepR * 0.08, sweepR * 0.84)),
-      add(c, v3(sweepR * 1.02, sweepR * 0.14, sweepR * 0.26)),
-      add(c, v3(sweepR * 0.95, sweepR * 0.42, -sweepR * 0.68)),
-      add(c, v3(sweepR * 0.28, sweepR * 0.68, -sweepR * 1.22)),
+      add(c, v3(-sweepR * 1.32, sweepR * 0.52, sweepR * 1.18)),
+      add(c, v3(-sweepR * 1.06, sweepR * 0.28, sweepR * 0.88)),
+      add(c, v3(-sweepR * 0.56, sweepR * 0.14, sweepR * 1.04)),
+      add(c, v3(sweepR * 0.52, -sweepR * 0.10, sweepR * 1.02)),
+      add(c, v3(sweepR * 1.08, sweepR * 0.18, sweepR * 0.42)),
+      add(c, v3(sweepR * 1.04, sweepR * 0.44, -sweepR * 0.72)),
+      add(c, v3(sweepR * 0.36, sweepR * 0.68, -sweepR * 1.24)),
     ];
-    fov = 54 + 18 * Math.exp(-Math.pow((u - 0.50) / 0.25, 2));
-    bank = -0.34 * Math.sin(u * Math.PI * 1.25);
-    thrustBoost = 0.60 + 0.40 * Math.sin(u * Math.PI);
-    camDist = 11.4;
-    camElev = 2.2;
-    camSide = -2.0;
-    targetWeight = 0.66;
+    fov = 52 + 12 * Math.exp(-Math.pow((u - 0.50) / 0.25, 2));
+    bank = -0.28 * Math.sin(u * Math.PI * 1.25);
+    thrustBoost = 0.55 + 0.35 * Math.sin(u * Math.PI);
+    camDist = isGiantStar ? 14.0 : 11.4;
+    camElev = 2.4;
+    camSide = -2.2;
+    targetWeight = 0.70;
   } else if (spec.planetType === 'moon' && spec.parentId) {
     // 卫星阿波罗式低掠：先贴近三轴撞击盆地，随后让庞大的母行星在卫星地平线后轰然升起！
     const parentPos = resolveAnchor(ctx, spec.parentId, add(c, scale(sunRight, 70)));
@@ -711,7 +712,7 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
     targetWeight = 0.76;
   }
 
-  return finalizeDivePose(meta, u, pts, lookTarget, {
+  const pose = finalizeDivePose(meta, u, pts, lookTarget, {
     fov,
     bank,
     thrustBoost,
@@ -721,4 +722,25 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
     targetWeight,
     lookAheadDist: Math.max(70, r * 4.5),
   }, THREE);
+
+  // 恒星 / 蓝超巨星安全球面净空钳制（保证 shipWorld 与 camWorld 永不低于 radius * 1.85，杜绝扎入日冕白屏与黑块）
+  if (spec.isStarAnchor || spec.isDysonAnchor || spec.isPulsar || spec.isBlackHole || r > 100) {
+    const minSafeDist = r * 1.92;
+    const clampOutside = (pt) => {
+      if (!pt) return;
+      const dx = pt.x - c.x;
+      const dy = pt.y - c.y;
+      const dz = pt.z - c.z;
+      const d = Math.hypot(dx, dy, dz);
+      if (d < minSafeDist) {
+        const inv = d > 1e-4 ? (minSafeDist / d) : 1;
+        pt.x = c.x + (d > 1e-4 ? dx * inv : minSafeDist);
+        pt.y = c.y + (d > 1e-4 ? dy * inv : 0);
+        pt.z = c.z + (d > 1e-4 ? dz * inv : 0);
+      }
+    };
+    clampOutside(pose.shipWorld);
+    clampOutside(pose.camWorld);
+  }
+  return pose;
 }

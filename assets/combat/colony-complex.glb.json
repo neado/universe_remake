@@ -1,11 +1,12 @@
 {
   "scale_km_per_unit": 10.0,
   "diameter_km": 28000,
-  "width_km": 700,
+  "width_km": 2800,
   "diameter_units": 2800.0,
-  "length_units": 70.0,
-  "ratio_d_l": 40.0,
+  "length_units": 280.0,
+  "half_length_units": 140.0,
+  "ratio_d_l": 10.0,
   "inner_radius_units": 1390.0,
-  "glb_bytes": 1792396,
-  "sha256": "3CA23B19EBE93F2318D1E88C0C68534D7E8767E1806B2841ED755B0574787B3E"
+  "glb_bytes": 1792428,
+  "sha256": "94A2A15F9A776B32F9BCBAE8680260F694817380DF3D14BF66864D67C5B1D330"
 }

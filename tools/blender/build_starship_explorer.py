@@ -8,6 +8,8 @@ Refined Architecture:
   3. Dual orthogonal cyan-gold magnetic gimbal rings (Core_IonGimbal_A / Core_IonGimbal_B) with 6 field-focusing
      anchor pods for multi-axis sci-fi gyroscopic motion in Three.js.
 """
+import hashlib
+import json
 import math
 import os
 import sys
@@ -20,10 +22,19 @@ import kitbash_scifi as kb
 
 
 def _curve_point(t, rot_angle=0.0):
-    """Parametric 3D-canted interlocking ribbon curve (volumetric astrolabe + zero clipping)."""
-    x0 = 1.58 * math.sin(t)
-    y0 = 0.42 + 1.26 * math.cos(t)
-    z0 = 0.64 * math.sin(t) + 0.38 * math.cos(t) - 0.07 * math.sin(3.0 * t)
+    """Parametric 120-deg tri-symmetric Borromean/Trefoil geodesic loop on R~1.48..1.76 shell (clear inner cavity r>=1.08)."""
+    tilt = math.radians(54.7356)  # Isometric octahedral tilt for 360-deg spherical balance
+    r_shell = 1.62 + 0.14 * math.cos(3.0 * t)
+    # Base tilted circle
+    cx = math.cos(t)
+    cy = math.sin(t) * math.cos(tilt)
+    cz = math.sin(t) * math.sin(tilt)
+    # Normal to tilted plane for interlocking 3-wave weave (zero clipping at crossings)
+    nx, ny, nz = 0.0, -math.sin(tilt), math.cos(tilt)
+    weave = 0.16 * math.sin(3.0 * t)
+    x0 = r_shell * cx + weave * nx
+    y0 = r_shell * cy + weave * ny
+    z0 = r_shell * cz + weave * nz
     ca, sa = math.cos(rot_angle), math.sin(rot_angle)
     return Vector((x0 * ca - y0 * sa, x0 * sa + y0 * ca, z0))
 
@@ -200,20 +211,29 @@ def _build_ribbon_assembly(idx, rot_angle, mat_pearl, mat_gold, mat_ion, segs=16
     bm_all = bmesh.new()
     uv_layer = bm_all.loops.layers.uv.new("UVMap")
 
-    # Sculpted 12-point beveled airfoil cross-section (thick, muscular sci-fi silhouette)
+    # Sharp-beveled architectural wide silk ribbon cross-section (width ~0.44, thickness ~0.095, ratio ~0.216)
+    # Knife-edge double bevel flanks + subtly convex sculpted broad silk faces
     prof_pts = [
-        (1.00, 0.00), (0.82, 0.48), (0.35, 0.92), (0.00, 1.00),
-        (-0.35, 0.92), (-0.82, 0.48), (-1.00, 0.00), (-0.82, -0.48),
-        (-0.35, -0.92), (0.00, -1.00), (0.35, -0.92), (0.82, -0.48),
+        (1.00, 0.00), (0.90, 0.38), (0.64, 0.84), (0.28, 0.98), (0.00, 1.00),
+        (-0.28, 0.98), (-0.64, 0.84), (-0.90, 0.38), (-1.00, 0.00),
+        (-0.90, -0.38), (-0.64, -0.84), (-0.28, -0.98), (0.00, -1.00),
+        (0.28, -0.98), (0.64, -0.84), (0.90, -0.38),
     ]
     n_p = len(prof_pts)
+
     rings = []
     for i in range(segs):
         t = i * math.tau / segs
         p = centers[i]
-        _, w_dir, th_dir = frames[i]
-        hw = 0.195 + 0.048 * math.cos(t)
-        hth = 0.062 + 0.016 * math.cos(t)
+        _, w_base, th_base = frames[i]
+        # Smooth 360-deg closed ribbon twist along loop (broad silk faces outward at crests, crisp blade edge at crossings)
+        twist = math.tau * (i / segs)
+        ct, st = math.cos(twist), math.sin(twist)
+        w_dir = (w_base * ct + th_base * st).normalized()
+        th_dir = (-w_base * st + th_base * ct).normalized()
+
+        hw = 0.220 + 0.022 * math.cos(3.0 * t)
+        hth = 0.0475 + 0.0045 * math.cos(3.0 * t)
         rings.append([bm_all.verts.new(p + w_dir * (pw * hw) + th_dir * (pt * hth)) for (pw, pt) in prof_pts])
 
     for i in range(segs):
@@ -237,9 +257,11 @@ def _build_ribbon_assembly(idx, rot_angle, mat_pearl, mat_gold, mat_ion, segs=16
         rail_pts = []
         for i in range(0, segs, 2):
             t = i * math.tau / segs
-            hw = 0.195 + 0.048 * math.cos(t)
-            _, w_dir, _ = frames[i]
-            rail_pts.append(centers[i] + w_dir * (edge_sign * (hw + 0.006)))
+            hw = 0.220 + 0.022 * math.cos(3.0 * t)
+            _, w_base, th_base = frames[i]
+            twist = math.tau * (i / segs)
+            w_dir = (w_base * math.cos(twist) + th_base * math.sin(twist)).normalized()
+            rail_pts.append(centers[i] + w_dir * (edge_sign * (hw + 0.005)))
         n_r = len(rail_pts)
         for i in range(n_r):
             _add_strut(bm_gold, rail_pts[i], rail_pts[(i + 1) % n_r], radius=0.012, segs=6)
@@ -260,8 +282,10 @@ def _build_ribbon_assembly(idx, rot_angle, mat_pearl, mat_gold, mat_ion, segs=16
     for node_i in range(0, segs, segs // 8):
         t = node_i * math.tau / segs
         p = centers[node_i]
-        tang, w_dir, th_dir = frames[node_i]
-        hth = 0.062 + 0.016 * math.cos(t)
+        tang, w_base, th_base = frames[node_i]
+        twist = math.tau * (node_i / segs)
+        th_dir = (-w_base * math.sin(twist) + th_base * math.cos(twist)).normalized()
+        hth = 0.0475 + 0.0045 * math.cos(3.0 * t)
         for s_th in (-1.0, 1.0):
             np = p + th_dir * (s_th * (hth + 0.004))
             _add_strut(bm_ion, np - tang * 0.045, np + tang * 0.045, radius=0.014, segs=6)
@@ -331,15 +355,16 @@ def _build_stella_octangula(name, scale, strut_radius, mat, node_radius=0.028):
     return obj
 
 
-def _build_symmetric_rays(name, mat, inner_r=0.14, outer_r=0.86):
-    """Build 12 clean symmetry-aligned tapered starlight needles along icosahedron vertices."""
+def _build_symmetric_rays(name, mat, inner_r=0.052, outer_r=0.90):
+    """Build 12 clean symmetry-aligned tapered starlight needles + tip star-crystal nodes along icosahedron vertices."""
     src = bmesh.new()
     bmesh.ops.create_icosphere(src, subdivisions=1, radius=1.0)
     dirs = [v.co.normalized() for v in src.verts]
     src.free()
     bm = bmesh.new()
     for d in dirs:
-        _add_strut(bm, d * inner_r, d * outer_r, radius=0.0026, radius_end=0.0004, segs=5)
+        _add_strut(bm, d * inner_r, d * outer_r, radius=0.0024, radius_end=0.0006, segs=5)
+        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.015, matrix=Matrix.Translation(d * outer_r))
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
     bm.free()
@@ -438,28 +463,28 @@ def build_starship(out_glb, clay=False, draco=True):
     for k in range(3):
         _build_ribbon_assembly(k, rot_angle=k * math.tau / 3.0, mat_pearl=ribbon_mat, mat_gold=gold_frame_mat, mat_ion=ion_mat, segs=180)
 
-    # 2. Hairline jewelry-grade Golden Quasicrystal Core (pure pearl + champagne gold, zero cyan clutter)
+    # 2. Hairline jewelry-grade Golden Quasicrystal Core (~78% inner cavity diameter, circumradius ~0.88)
     _build_wireframe_polyhedron(
         "Core_Shell_Outer",
         lambda bm: bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0),
-        scale=0.68, strut_radius=0.0030, mat=gold_frame_mat, node_radius=0.0080,
+        scale=0.88, strut_radius=0.0028, mat=gold_frame_mat, node_radius=0.0075,
     )
     _build_stella_octangula(
-        "Core_Star_Mid", scale=0.54, strut_radius=0.0038, mat=gold_frame_mat, node_radius=0.010,
+        "Core_Star_Mid", scale=0.72, strut_radius=0.0034, mat=gold_frame_mat, node_radius=0.0090,
     )
     _build_wireframe_polyhedron(
         "Core_Star_Inner",
         lambda bm: bmesh.ops.create_icosphere(bm, subdivisions=0, radius=1.0),
-        scale=0.34, strut_radius=0.0026, mat=gold_frame_mat, node_radius=0.0070,
+        scale=0.46, strut_radius=0.0024, mat=gold_frame_mat, node_radius=0.0065,
     )
 
     # Sacred geometry fine halo ring enclosing the core star
     bm_halo = bmesh.new()
     halo_segs = 96
-    halo_r = 0.74
+    halo_r = 0.92
     halo_pts = [Vector((halo_r * math.cos(i * math.tau / halo_segs), 0.0, halo_r * math.sin(i * math.tau / halo_segs))) for i in range(halo_segs)]
     for i in range(halo_segs):
-        _add_strut(bm_halo, halo_pts[i], halo_pts[(i + 1) % halo_segs], radius=0.0024, segs=5)
+        _add_strut(bm_halo, halo_pts[i], halo_pts[(i + 1) % halo_segs], radius=0.0022, segs=5)
     mesh_halo = bpy.data.meshes.new("Core_HaloRing")
     bm_halo.to_mesh(mesh_halo)
     bm_halo.free()
@@ -469,7 +494,7 @@ def build_starship(out_glb, clay=False, draco=True):
 
     # Delicate warm-gold singularity jewel core
     bm_core = bmesh.new()
-    bmesh.ops.create_icosphere(bm_core, subdivisions=2, radius=0.056)
+    bmesh.ops.create_icosphere(bm_core, subdivisions=2, radius=0.052)
     mesh_core = bpy.data.meshes.new("Core_Singularity")
     bm_core.to_mesh(mesh_core)
     bm_core.free()
@@ -477,10 +502,62 @@ def build_starship(out_glb, clay=False, draco=True):
     obj_core.data.materials.append(core_glow_mat)
     bpy.context.collection.objects.link(obj_core)
 
-    _build_symmetric_rays("Core_Rays", ray_glow_mat, inner_r=0.056, outer_r=0.78)
+    _build_symmetric_rays("Core_Rays", ray_glow_mat, inner_r=0.052, outer_r=0.90)
+
+    # Compute 3D bounding box, inner cavity clearance & UV validity
+    inf = 1e9
+    mn = Vector((inf, inf, inf))
+    mx = Vector((-inf, -inf, -inf))
+    total_verts = 0
+    inner_cavity_min_r = inf
+    uv_valid = True
+    for obj in bpy.context.scene.objects:
+        if obj.type != "MESH" or not obj.data:
+            continue
+        total_verts += len(obj.data.vertices)
+        if obj.name.startswith("Starship_Ribbon_"):
+            for v in obj.data.vertices:
+                r = (obj.matrix_world @ v.co).length
+                if r < inner_cavity_min_r:
+                    inner_cavity_min_r = r
+            if not obj.data.uv_layers:
+                uv_valid = False
+            else:
+                for loop in obj.data.uv_layers.active.data:
+                    if not (math.isfinite(loop.uv.x) and math.isfinite(loop.uv.y)):
+                        uv_valid = False
+                        break
+        for corner in obj.bound_box:
+            w = obj.matrix_world @ Vector(corner)
+            mn.x, mn.y, mn.z = min(mn.x, w.x), min(mn.y, w.y), min(mn.z, w.z)
+            mx.x, mx.y, mx.z = max(mx.x, w.x), max(mx.y, w.y), max(mx.z, w.z)
+    dims = mx - mn
+    min_dim = min(dims.x, dims.y, dims.z)
+    max_dim = max(dims.x, dims.y, dims.z)
+    fullness = min_dim / max_dim if max_dim > 1e-6 else 0.0
 
     size = kb.export_glb(out_glb, draco=draco)
-    print(f"TREFOIL_STARSHIP_REFINED_BUILT: {out_glb} ({size} bytes)")
+    sha256 = hashlib.sha256(open(out_glb, "rb").read()).hexdigest().upper()
+    print(f"TREFOIL_STARSHIP_SCULPTURE_BUILT: {out_glb} ({size} bytes)")
+    print(f"STARSHIP_BBOX_SIZE: ({dims.x:.3f}, {dims.y:.3f}, {dims.z:.3f}) fullness={fullness:.4f} innerCavityMinR={inner_cavity_min_r:.4f}")
+    return {
+        "path": out_glb,
+        "bytes": size,
+        "sha256": sha256,
+        "totalVerts": total_verts,
+        "minCenterClearance": round(min_clearance, 4),
+        "innerCavityMinRadius": round(inner_cavity_min_r, 4),
+        "ribbonThicknessToWidth": round(0.095 / 0.44, 4),
+        "coreOuterRadius": 0.88,
+        "uvValid": uv_valid,
+        "bbox": {
+            "min": [round(mn.x, 4), round(mn.y, 4), round(mn.z, 4)],
+            "max": [round(mx.x, 4), round(mx.y, 4), round(mx.z, 4)],
+            "size": [round(dims.x, 4), round(dims.y, 4), round(dims.z, 4)],
+        },
+        "fullnessRatio": round(fullness, 4),
+        "meetsAllTargets": (inner_cavity_min_r >= 1.05) and uv_valid and (fullness >= 0.78),
+    }
 
 
 def main():
@@ -488,10 +565,26 @@ def main():
     args = argv[argv.index("--") + 1:] if "--" in argv else []
     clay = "--clay" in args
     draco = "--no-draco" not in args
-    pos_args = [a for a in args if not a.startswith("--")]
+    summary_path = None
+    pos_args = []
+    skip_next = False
+    for i, a in enumerate(args):
+        if skip_next:
+            skip_next = False
+            continue
+        if a == "--summary" and i + 1 < len(args):
+            summary_path = args[i + 1]
+            skip_next = True
+        elif not a.startswith("--"):
+            pos_args.append(a)
     root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
     out = pos_args[0] if pos_args else os.path.join(root, "assets/combat/starship-explorer.glb")
-    build_starship(out, clay=clay, draco=draco)
+    info = build_starship(out, clay=clay, draco=draco)
+    if summary_path:
+        os.makedirs(os.path.dirname(os.path.abspath(summary_path)), exist_ok=True)
+        with open(summary_path, "w", encoding="utf-8") as f:
+            json.dump(info, f, indent=2)
+    print("STARSHIP_RESULT_JSON=" + json.dumps(info))
 
 
 if __name__ == "__main__":
