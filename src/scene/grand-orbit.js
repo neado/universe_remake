@@ -349,7 +349,7 @@ export function createGrandOrbitStage({
   function animateSatellite(spec, globe, radius) {
     // The atlas mesh factory already installs vents and the extended layers.
     // A standalone stage may provide only a bare sphere.
-    const extended = globe.userData.naturalEnceladus ? undefined
+    const extended = globe.userData.naturalEnceladus || globe.userData.naturalTritonTerrain ? undefined
       : (globe.userData.updateExtendedPhenomena ?? upgradeSatellitePhenomena(spec, globe, radius));
     const vents = globe.userData.updatePhenomena;
     const ioPlume = globe.userData.updateIoPlume;
