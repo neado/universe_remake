@@ -76,6 +76,12 @@ test('physical obstruction, reverse route and state follow original journey',()=
   const third=hit(art,.42,2.12,gate-.75,0,0,1,1.5);
   assert(!third.length,'an unobstructed third-person center ray clears the open door');
   assert(hit(art,1.32,2.12,gate+.75,0,0,-1,1.5).length,'blocked third-person flank is exposed to camera owner');
+  const sign=find(art,'HallWayfinding'), counter=FIXTURES.counter;
+  const viewAt=new THREE.Vector3(counter.x,1.23,counter.z-1);
+  const faceRay=new THREE.Raycaster(viewAt,new THREE.Vector3(0,0,1),0,1.1);
+  const label=faceRay.intersectObject(sign)[0];
+  const blocker=faceRay.intersectObjects(art.cameraSolids,false)[0];
+  assert(label&&blocker&&label.distance<blocker.distance,'confirm plaque is visible in front of its console');
   art.dispose();
 });
 

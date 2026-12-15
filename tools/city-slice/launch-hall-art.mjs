@@ -17,7 +17,7 @@ const labelDefinitions = [
   { name:'entry', text:'发射接驳 · 前厅 ↑', code:'R / 01', x:0, y:2.64, z:gate-.162, w:2.28, h:.33, forward:false },
   { name:'return', text:'返回住区 ↑', code:'R / 01', x:0, y:2.64, z:gate+.162, w:2.28, h:.33, forward:true },
   { name:'reader', text:'通行核验', code:'E', x:1.60, y:1.51, z:gate-.097, w:.74, h:.153, forward:false },
-  { name:'lobby', text:'接驳确认', code:'R / 01', x:FIXTURES.counter.x, y:1.231, z:FIXTURES.counter.z-.176, w:.54, h:.141, forward:false },
+  { name:'lobby', text:'接驳确认', code:'R / 01', x:FIXTURES.counter.x, y:1.231, z:FIXTURES.counter.z-.190, w:.54, h:.141, forward:false },
 ];
 export const launchHallRoofBounds = Object.freeze({ minX:-3.16, maxX:3.25, minY:3.05, maxY:4.91, minZ:z0, maxZ:z1 });
 
