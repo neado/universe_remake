@@ -50,6 +50,15 @@ test('both real stopping points are numbered, legible toward exits and outside t
     });
     assert.ok(clearance>hull+.012,'passenger plaque remains outside the car clearance');
     assert.ok(Math.hypot(head.position.x-stop.x,head.position.z-stop.z)<2.8);
+    // No culm through the characters or the centre of the actual status slot.
+    const supports = root.children.filter(o=>o.name==='Platform culm');
+    const from = new THREE.Vector3(link.exits[i].x,head.position.y+.26,link.exits[i].z);
+    for (const y of [.09,-.064]) {
+      const point=head.localToWorld(new THREE.Vector3(-.009,y,.084));
+      const delta=point.clone().sub(from);
+      const ray=new THREE.Raycaster(from,delta.clone().normalize(),0,delta.length()-.00001);
+      assert.equal(ray.intersectObjects(supports).length,0,'clear label and signal from passenger side');
+    }
   }
 });
 

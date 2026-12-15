@@ -35,7 +35,7 @@ function platformMarker(root, f, amber, ground, stop, index) {
   const head = new THREE.Group();
   head.name = 'L1 platform 0' + (index + 1) + ' · ' + stop.name;
   head.rotation.y = -Math.PI/2; // face the existing access / exit, not the rail behind
-  head.position.set(stop.x+1.21+.41*Math.sin(t*2.8)+.129,base+1.44*t,stop.z+.67-.24*t);
+  head.position.set(stop.x+1.21+.41*Math.sin(t*2.8)+.129,base+1.56,stop.z+.67-.24*t);
   root.add(head);
 
   const profile = new THREE.Shape();
@@ -97,8 +97,9 @@ export function createLunarCar(link, ground) {
     // Two blades point to the open, lander-facing access side.
     for (const k of [-1,1]) {
       const x=s.x+1.21, z=s.z+.67*k, floor = ground(x,z);
-      const stanchion = blade(root,f,t=>[x+.41*Math.sin(t*2.8),floor+1.44*t,z-.24*k*t],.09,.093,
-        {name:'Platform culm',root:.85,steps:14,inlay:false});
+      const stanchion = blade(root,f,t=>[x+.41*Math.sin(t*2.8)+(k === 1 ? .21*t**6 : 0),
+        floor+1.44*t,z-.24*k*t],.09,.093,
+        {name:'Platform culm',root:.85,tip:k === 1 ? .34 : 0,steps:14,inlay:false});
       stanchion.material=f.pearl;
     }
     markersAtStops.push(platformMarker(root,f,amber,ground,s,index));
