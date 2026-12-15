@@ -9,6 +9,7 @@ import { makeNaturalArielGlobe, makeNaturalUmbrielGlobe } from './scene/ariel-um
 import { makeNaturalMirandaGlobe } from './scene/miranda-natural-stage.js';
 import { makeNaturalTritonGlobe } from './scene/triton-natural-stage.js';
 import { shapeProteus } from './scene/proteus-limb.js';
+import { milonRelief } from './scene/iapetus-milon.js';
 import { ioNaturalSurface, isSolarIo } from './scene/io-natural-surface.js';
 import { marsSurface, europaSurface, saturnWeather } from './scene/planet-surfaces.js';
 import { isMainSaturn, saturnMainRingsGLSL, SATURN_RING_INNER_RATIO, SATURN_RING_OUTER_RATIO } from './scene/saturn-main-rings.js';
@@ -104,6 +105,10 @@ const DIRECT_ICE_MOONS = new Map([
   ['rhea', { moon: TITAN_PARENT.moons.find(moon => moon.id === 'rhea'), parent: TITAN_PARENT, makeGlobe: r => makeNaturalRheaGlobe(r, reliefNormalGLSL) }],
   ['triton', { moon: SOLAR_TRITON, parent: TRITON_PARENT, makeGlobe: makeNaturalTritonGlobe }],
   ['proteus', { moon: SOLAR_PROTEUS, parent: TRITON_PARENT, makeGlobe: r => shapeProteus(satelliteMesh(SOLAR_PROTEUS, r)) }],
+  ['iapetus', {
+    moon: TITAN_PARENT.moons.find(moon => moon.id === 'iapetus'), parent: TITAN_PARENT,
+    makeGlobe(r) { return satelliteMesh(this.moon, r, false, false, false, true); },
+  }],
   ['tethys', { moon: SOLAR_TETHYS, parent: TITAN_PARENT, makeGlobe: makeNaturalTethysGlobe }],
   ['miranda', { moon: SOLAR_MIRANDA, parent: MIRANDA_PARENT, makeGlobe: r => makeNaturalMirandaGlobe(r, reliefNormalGLSL) }],
   ['ariel', { moon: MIRANDA_PARENT.moons.find(moon => moon.id === 'ariel'), parent: MIRANDA_PARENT, makeGlobe: r => makeNaturalArielGlobe(r, reliefNormalGLSL) }],
@@ -1278,7 +1283,7 @@ const deimosReliefGLSL = `
     return normalize(unitN - scale * sign(det) * slope / max(1.e-10, abs(det)));
   }`;
 
-function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false, trueEnceladus = false) {
+function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false, trueEnceladus = false, trueIapetus = false) {
   if (trueEnceladus) return makeNaturalEnceladus(displayRadius);
   if (trueTitan) return makeNaturalTitanGlobe(displayRadius);
   const outer = resolveOuterSurface(body);
@@ -1391,7 +1396,7 @@ function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false, t
       }
       float satHeight(vec3 p, float kind) {
         float base = noise3(p * 4.5 + kind) * 0.58 + noise3(p * 11.0 + kind * 1.7) * 0.42;
-        float height = base * .78;
+        float height = base * .78;${trueIapetus ? milonRelief : ''}
         if (uLunar) {
           height += impact(p, 9.) * 1.35 + impact(p + 2.1, 31.) * .54;
         }
