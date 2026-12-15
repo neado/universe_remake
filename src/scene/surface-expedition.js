@@ -190,12 +190,20 @@ const EXPEDITION_BIOMES = [
   },
 ];
 
+// Match the catalogue's ochre rock on descent. Keep the same near-vacuum
+// gameplay and props, without the procedural giant in the landing sky.
+const PROXIMA_D_REGOLITH = {
+  ...EXPEDITION_BIOMES.find(b => b.name === 'vacuum-crater'),
+  skyBody: 'none', groundLow: '#5a2b22', groundMid: '#c4613c', groundHigh: '#eeab78',
+};
+
 export function getExpeditionBiome(seed, isMars = null) {
   const text = String(seed ?? '').toLowerCase();
   const parts = text.split(':');
   // Only the final token identifies the destination; earlier tokens can be user input.
   const target = parts.at(-1);
   if (!isMars && parts.length > 1 && target === 'ori-ice') return ORION_PACK_ICE;
+  if (!isMars && parts.length > 1 && target === 'proxima-d') return PROXIMA_D_REGOLITH;
   if (!isMars && parts.length > 1 && (target === 'gargantua-miller' || target === 'bh-ice')) return MILLER_ICE_SHELF;
   for (let i = parts.length - 1; i >= 1; i -= 1) {
     // An explicit non-Mars target (including a generated namesake) overrides
