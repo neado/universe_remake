@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H02 听雨廊 · 结构试片</title>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/":"../../node_modules/three/"}}</script>
+<style>
+ :root { color-scheme:dark; font-family: system-ui, "Microsoft YaHei", sans-serif; }
+ * { box-sizing:border-box }
+ body { margin:0; overflow:hidden; background:#141e23; color:#e1ebe6; }
+ canvas { display:block; width:100vw; height:100dvh; }
+ #framing, #console { position:absolute; z-index:1; left:clamp(12px,3vw,42px); max-width:calc(100% - 24px); }
+ #framing { top:clamp(12px,4vh,42px); padding:14px 18px; background:rgba(12,25,31,.86); border-left:2px solid #e0ce9a; }
+ #framing small { color:#e0ce9a; letter-spacing:.19em; }
+ h1 { font-size:22px; letter-spacing:.07em; margin:4px 0 3px; font-weight:550; }
+ #framing span, #status { font-size:13px; }
+ #console { bottom:clamp(12px,4vh,32px); display:grid; gap:.45rem; padding:12px; background:#112027ee; width:min(550px,calc(100% - 24px)); }
+ #angles, #actions { display:flex; flex-wrap:wrap; gap:.4rem; }
+ button { color:inherit; background:#253740; border:1px solid #647578; border-radius:3px; padding:5px 12px; min-height:34px; font:inherit; font-size:13px; }
+ button[aria-pressed=true], button:not(:disabled).action { background:#ead8a8; color:#142329; border-color:#ead8a8 }
+ button:disabled { opacity:.55 }
+ .hid { display:none !important }
+ #status { min-height:1.45em; }
+ @media (max-height:580px) { #framing { padding:10px 12px; } #console { padding:6px; gap:.2rem } h1 { font-size:18px; } }
+</style>
+</head>
+<body>
+<section id="framing"><small>ATLAS DRIFT / H02</small><h1>听雨廊 · 结构试片</h1><span>独立预览 / 不是正式路线</span></section>
+<section id="console" aria-label="结构试片">
+ <div id="status" role="status">载入结构试片…</div>
+ <div id="angles" aria-label="机位"><button data-camera="entry">入口</button><button data-camera="window">临窗</button><button data-camera="parallax">横移</button><button data-camera="form">外侧剖看</button></div>
+ <div id="actions"><button id="delivery">模拟收货</button><button id="rain" class="action" disabled>引流</button><button id="return">离开后回访</button></div>
+</section>
+<noscript>需启用 JavaScript 才能观看三维结构试片。</noscript>
+<script type="module" src="./h02-visual.mjs"></script>
+</body>
+</html>
