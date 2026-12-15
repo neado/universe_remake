@@ -1257,6 +1257,19 @@ function planetMesh(body, displayRadius) {
   return mesh(new THREE.SphereGeometry(displayRadius, body.id === 'jupiter' ? 128 : 96, body.id === 'jupiter' ? 88 : 64), material);
 }
 
+// Deimos has broad, almost flat facets. Differentiating their normals can
+// invert a nearly singular basis. Use the world-space direction of the
+// height field instead, but keep the displaced surface normal for lighting.
+const deimosReliefGLSL = `
+  uniform mat4 modelMatrix;
+  vec3 reliefNormal(vec3 unitN, float h, float scale) {
+    vec3 radial = normalize(mat3(modelMatrix) * vPoint);
+    vec3 dx = dFdx(radial), dy = dFdy(radial);
+    float det = dot(unitN, cross(dx, dy));
+    vec3 slope = cross(dFdx(h) * dy - dFdy(h) * dx, unitN);
+    return normalize(unitN - scale * sign(det) * slope / max(1.e-10, abs(det)));
+  }`;
+
 function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false, trueEnceladus = false) {
   if (trueEnceladus) return makeNaturalEnceladus(displayRadius);
   if (trueTitan) return makeNaturalTitanGlobe(displayRadius);
@@ -1308,7 +1321,7 @@ function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false, t
         float d = mix(hash3(i + vec3(0.,1.,1.)), hash3(i + vec3(1.,1.,1.)), f.x);
         return mix(mix(a,b,f.y), mix(c,d,f.y), f.z);
       }
-      ${reliefNormalGLSL}
+      ${body.id === 'deimos' ? deimosReliefGLSL : reliefNormalGLSL}
       uniform bool uLunar;
       // Jittered crater centres in object space, with raised rims and a
       // depressed floor. The two scales fade below a pixel at long range.
