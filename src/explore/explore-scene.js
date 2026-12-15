@@ -5658,12 +5658,29 @@ export class ExploreScene {
               col = (vec3(1.08, 0.88, 0.62) * bulge + vec3(0.82, 0.88, 1.05) * ring) * (1.0 - dustLane * 0.82);
               alpha = clamp((bulge + ring) * smoothstep(1.0, 0.25, r), 0.0, 0.94);
             } else if (uKind == 2) {
-              // M13 武仙座球状星团：致密发光星核 + 细碎星点群
-              float core = exp(-r * 6.2) * 1.45;
-              float grain = pow(noise(p * 42.0), 3.6) * exp(-r * 3.0) * 1.8;
-              float grain2 = pow(noise(p * 86.0 + 3.1), 5.0) * exp(-r * 2.2) * 2.4;
-              col = vec3(1.05, 0.92, 0.72) * core + vec3(0.75, 0.88, 1.18) * (grain + grain2);
-              alpha = clamp((core * 0.78 + grain + grain2) * smoothstep(1.0, 0.18, r), 0.0, 0.95);
+              // M13: jitter stars independently instead of raising a regular noise lattice to a power.
+              float pixel = max(length(dFdx(p)), length(dFdy(p)));
+              float core = 1.32 * exp(-9.4 * r * r / (r + 0.10));
+              col = vec3(1.05, 0.92, 0.72) * core;
+              vec2 sky = p;
+              for (int i = 0; i < 3; i++) {
+                sky = mat2(0.8, 0.6, -0.6, 0.8) * sky;
+                float freq = 25.0 + 18.0 * float(i);
+                vec2 grid = sky * freq + 0.72 * sin(sky.yx * 7.5);
+                vec2 cell = floor(grid) + float(i) * 11.7;
+                vec2 center = 0.18 + 0.64 * vec2(hash(cell + 4.5), hash(cell - 6.2));
+                vec2 offset = fract(grid) - center;
+                float light = hash(cell + 3.1);
+                float width = 0.068 + 0.055 * light;
+                // Conserve spot energy as the lens pulls back, fading unresolved layers.
+                float footprint = pixel * freq;
+                float area = width * width + 0.16 * footprint * footprint;
+                float spot = exp(-dot(offset, offset) / area) * width * width / area;
+                float fade = 1.0 - smoothstep(0.36, 0.85, footprint);
+                vec3 tint = mix(vec3(0.67, 0.83, 1.24), vec3(1.18, 0.78, 0.39), pow(hash(cell - 2.6), 3.0));
+                col += tint * exp(-3.25 * r) * 3.6 * light * light * light * spot * fade;
+              }
+              alpha = 1.0 - smoothstep(0.42, 0.98, r);
             } else if (uKind == 3) {
               // 3C 273 类星体：炽亮星芒核心 + 单侧相对论蓝色高能喷流
               float core = exp(-r * 13.0) * 2.1;
@@ -5715,15 +5732,27 @@ export class ExploreScene {
               col = mix(vec3(0.32, 0.74, 1.18), vec3(1.02, 0.58, 0.34), smoothstep(0.42, 0.78, n2)) * (body * 0.85 + fil * 0.95);
               alpha = clamp((body * 0.7 + fil * 0.75) * smoothstep(1.0, 0.15, r), 0.0, 0.92);
             } else if (uKind == 8) {
-              // M57 环状行星状星云 + 中心高温白矮星
-              vec2 q = vec2(p.x * 1.05, p.y * 1.28);
+              // M57: knotted ionized shell over a dim blue cavity. The remnant is a point, not a bulge.
+              vec2 q = p * vec2(1.05, 1.28);
               float rq = length(q);
-              float ring = exp(-pow((rq - 0.44) / 0.11, 2.0)) * (0.78 + 0.22 * fbm(q * 9.0));
-              float inner = exp(-rq * 3.4) * 0.36;
-              float wd = exp(-rq * 28.0) * 1.9;
-              vec3 ringCol = mix(vec3(0.18, 0.82, 0.95), vec3(1.02, 0.44, 0.20), smoothstep(0.34, 0.56, rq));
-              col = ringCol * ring * 1.25 + vec3(0.28, 0.76, 0.88) * inner + vec3(0.92, 0.98, 1.15) * wd;
-              alpha = clamp((ring + inner + wd) * smoothstep(1.0, 0.2, r), 0.0, 0.95);
+              vec2 radial = q / max(rq, 0.01);
+              float pixel = max(length(dFdx(p)), length(dFdy(p)));
+              float detail = 1.0 - smoothstep(0.28, 0.95, pixel * 52.0);
+              float arc = noise(q * 6.3 + 5.2) - 0.5;
+              float folds = noise(radial * 8.0 + q * 4.0 + arc) - 0.5;
+              float threads = (noise(radial * 24.0 + q * 6.0 + folds) - 0.5) * detail;
+              float shell = rq + 0.060 * arc + 0.044 * folds + 0.026 * threads;
+              float d = (shell - 0.44) / 0.102;
+              float ring = exp(-d * d) * (0.84 + 0.48 * folds + 0.69 * threads);
+              float knots = smoothstep(0.58, 0.88, noise(q * 39.0 + 2.7) + threads * 0.32) * detail;
+              ring *= 1.0 - 0.73 * knots * (1.0 - smoothstep(0.4, 0.48, shell));
+              vec3 gas = mix(vec3(0.035, 0.55, 0.89), vec3(0.56, 0.85, 0.37), smoothstep(0.35, 0.46, shell));
+              gas = mix(gas, vec3(1.18, 0.17, 0.056), smoothstep(0.43, 0.53, shell));
+              float veil = (1.0 - smoothstep(0.26, 0.46, shell)) * (0.78 + 0.4 * arc);
+              float psf = 0.000036 + 0.25 * pixel * pixel;
+              float dwarf = 2.7 * exp(-r * r / psf) * 0.000036 / psf;
+              col = gas * ring + vec3(0.012, 0.046, 0.102) * veil + vec3(0.89, 0.96, 1.11) * dwarf;
+              alpha = 1.0 - smoothstep(0.56, 0.74, rq);
             } else {
               // 斯蒂芬五重星系：多核相互作用致密星系群
               float g1 = exp(-length(p - vec2(-0.28, 0.18)) * 7.5) * 1.3;
