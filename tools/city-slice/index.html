@@ -19,6 +19,7 @@ section{position:absolute;z-index:1;left:clamp(10px,3vw,36px);max-width:calc(100
 button{touch-action:none;color:#edf1ea;background:#34434b;border-radius:3px;border:1px solid #778386;min-height:43px;padding:.36em .72em;font:inherit}
 button:focus-visible{outline:2px solid #f6d7a1;outline-offset:2px}
 button:disabled{opacity:.56}#use:not(:disabled){background:#e0c89b;color:#17262b;border-color:#e0c89b}
+#glide{color:#d3f0e8;border-color:#70aaa1;background:#224548} #glide[aria-pressed=true]{background:#365c57;color:#eff9ef}
 #pad{display:contents} #readout{min-height:1.35em}
 #camera{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px;margin-bottom:6px;align-items:center}
 #view[aria-pressed=true]{background:#325d5b;color:#eef8f3;border-color:#6cc2b8}
@@ -36,7 +37,7 @@ button:disabled{opacity:.56}#use:not(:disabled){background:#e0c89b;color:#17262b
    <button data-dir="a" aria-label="向左">←</button><button data-dir="w" aria-label="向前">↑</button>
    <button data-dir="s" aria-label="向后">↓</button><button data-dir="d" aria-label="向右">→</button>
   </div>
-  <button id="use" disabled>靠近核验台</button><button id="reset">重新出发</button>
+  <button id="use" disabled>靠近核验台</button><button id="glide" hidden type="button" aria-keyshortcuts="F" aria-pressed="false">踏上悬行台 · F</button><button id="reset">重新出发</button>
  </div>
  <div id="camera"><button id="view" aria-label="切换第三人称" aria-pressed="false" title="V 切换视角">第一人称</button><button id="center">视角回正</button><small>拖动画面转身 · V 切换</small></div>
  <small>WASD / 方向键移动 · E 交互 · Q / R 转身 · PgUp / PgDn 抬低头</small>

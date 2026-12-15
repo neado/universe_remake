@@ -7,7 +7,7 @@ import { portColor } from '../../src/explore/elysanthem-design.js';
 export const LAUNCH_HALL_COLORS = Object.freeze({
   ceramic: '#e6e2d5', underside: '#cfdbd7', edge: '#b8b6a2',
   spine: '#506a70', skin: '#92a6a7', stone: '#a5b1a9',
-  mint: '#74b7af', amber: '#c39f70', board: '#182e3a', ink: '#e4eeeb',
+  mint: '#74b7af', amber: '#c39f70', board: '#133437', ink: '#e6f3e9',
 });
 const { gap, gate, panelTravel } = LAYOUT;
 const z0 = -.75, z1 = 10.20, roofEast = 3.25;
@@ -21,10 +21,10 @@ const mix = (a, b, t) => a + (b - a) * t;
 const smooth = t => t * t * (3 - 2 * t);
 const min = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
 const labelDefinitions = [
-  { name:'entry', text:'发射接驳 · 前厅 ↑', code:'R / 01', x:0, y:2.64, z:gate-.162, w:2.28, h:.33, forward:false },
-  { name:'return', text:'返回住区 ↑', code:'R / 01', x:0, y:2.64, z:gate+.162, w:2.28, h:.33, forward:true },
-  { name:'reader', text:'通行核验', code:'E', x:1.60, y:1.51, z:gate-.126, w:.74, h:.153, forward:false },
-  { name:'lobby', text:'接驳确认', code:'R / 01', x:FIXTURES.counter.x, y:1.231, z:FIXTURES.counter.z-.190, w:.54, h:.141, forward:false },
+  { name:'entry', text:'发射接驳 · 前厅 ↑', code:'R / 01', x:0, y:2.909, z:gate-.157, w:2.22, h:.191, forward:false },
+  { name:'return', text:'返回住区 ↑', code:'R / 01', x:0, y:2.909, z:gate+.157, w:2.22, h:.191, forward:true },
+  { name:'reader', text:'通行核验', code:'E', x:1.60, y:1.51, z:gate-.155, w:.74, h:.147, forward:false },
+  { name:'lobby', text:'接驳确认', code:'R / 01', x:FIXTURES.counter.x, y:1.231, z:FIXTURES.counter.z-.190, w:.54, h:.135, forward:false },
 ];
 export const launchHallRoofBounds = Object.freeze({ minX:-3.16, maxX:3.25, minY:3.05, maxY:4.91, minZ:z0, maxZ:z1 });
 
@@ -156,42 +156,91 @@ function lightLip() {
   return geo(p,ix);
 }
 
-// Fold the actual train's material order into the fixed human-size portal:
-// broad PearlSilk, a thin GoldFrame return and recessed AzureGlass fascia.
-// Each solid face is one vertex-colored mesh, no pane, energy glow or decal.
+// A shallow superelliptic sleeve, not a full-height rectangular frame.
+// The inner curve stays outside the original 2.14 m aperture up to torso
+// and camera height; the wider top is drawn only where the sleeve bears.
 const railPigments = {
-  pearl: portColor('PearlSilk').lerp(new THREE.Color(LAUNCH_HALL_COLORS.ceramic),.30),
+  pearl: portColor('PearlSilk').lerp(new THREE.Color(LAUNCH_HALL_COLORS.ceramic),.42),
   rebate: portColor('AzureGlass').lerp(new THREE.Color(LAUNCH_HALL_COLORS.spine),.24),
-  lip: portColor('GoldFrame').lerp(new THREE.Color(LAUNCH_HALL_COLORS.edge),.51),
+  lip: portColor('GoldFrame').lerp(new THREE.Color(LAUNCH_HALL_COLORS.edge),.63),
 };
-function railFamilyShoulders() {
-  const p=[],ix=[],colors=[];
-  const stations=[
-    [1.32,.65,2.12,1.49,.063],
-    [1.63,.47,2.36,1.52,.265],
-    [2.84,.45,2.32,1.65,.237],
-    [3.23,.66,2.07,1.71,.058],
-  ];
-  const shape=(s,r)=>{
-    const [x,lo,hi,y,bay]=s;
-    return [[x,lo,.101],[x,y-bay-.043,.137],[x,y-bay,.107],[x,y+bay,.108],[x,hi,.112]][r];
-  };
-  const pigment=['pearl','lip','rebate','pearl'];
-  for(const side of [-1,1])for(const face of [-1,1])for(let row=0;row<4;row++){
-    const a=p.length/3;
-    const base=railPigments[pigment[row]];
-    for(const s of stations)for(const rail of [row,row+1]){
-      const [x,y,d]=shape(s,rail), tint=rail===row && row===3 ? .86 : 1;
-      p.push(side*x,y,gate+face*d);colors.push(base.r*tint,base.g*tint,base.b*tint);
+function continuousPortal() {
+  const p=[],idx=[],colors=[],steps=16;
+  const coords=t=>[1.14*Math.sign(Math.cos(t))*Math.abs(Math.cos(t))**.43,
+    .05+2.61*Math.sin(t)**.43];
+  for(let i=0;i<=steps;i++){
+    const i2=i/steps,t=Math.PI*(1-Math.cos(Math.PI*i2))*.5;
+    const [x,y]=coords(t), [bx,by]=coords(Math.max(0,t-.003)),[ex,ey]=coords(Math.min(Math.PI,t+.003));
+    const nx=ey-by,ny=bx-ex, inv=1/Math.max(.0001,Math.hypot(nx,ny));
+    for(const [offset,d,col] of [[-.062,-.126,'rebate'],[.087,-.074,'pearl'],
+      [.087,.081,'pearl'],[-.062,.119,'lip']]){
+      const c=railPigments[col];
+      p.push(x+nx*inv*offset,y+ny*inv*offset,gate+d);colors.push(c.r,c.g,c.b);
     }
-    for(let n=0;n<stations.length-1;n++){
-      const b=a+2*n;
-      ix.push(...(side*face>0?[b,b+2,b+1,b+1,b+2,b+3]:[b,b+1,b+2,b+1,b+3,b+2]));
+    if(i===steps)continue;
+    for(let r=0;r<4;r++){
+      const a=i*4+r,b=i*4+(r+1)%4;
+      idx.push(a,b,b+4,a,b+4,a+4);
     }
   }
-  const g=geo(p,ix);
+  const g=geo(p,idx);
   g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
   return g;
+}
+
+// The two pearl shoulders are bowed solids with a slim compression seam.
+// They are local covers over the real door-pocket walls, not extra portals.
+function railFamilyShoulders() {
+  const positions=[],indices=[],colors=[],steps=4;
+  for(const side of [-1,1])for(const face of [-1,1])for(const band of [0,1]){
+    const a=positions.length/3;
+    const base=railPigments[band?'pearl':'rebate'];
+    for(let i=0;i<=steps;i++){
+      const t=i/steps, swell=Math.sin(Math.PI*t), x=mix(1.34,3.31,t);
+      const center=mix(1.31,1.61,t)+.05*swell;
+      const yPair=band?[center+.071,mix(2.37,1.97,t)+.11*swell]:[center-.077,center+.071];
+      for(const y of yPair){
+        const z=gate+face*(.094+.045*swell+(band?.006:0));
+        const tint=(band?.94:1)+.052*swell;
+        positions.push(side*x,y,z);colors.push(base.r*tint,base.g*tint,base.b*tint);
+      }
+      if(i===steps)continue;
+      const b=a+2*i;
+      indices.push(...(side*face>0?[b,b+2,b+1,b+1,b+2,b+3]:[b,b+1,b+2,b+1,b+3,b+2]));
+    }
+  }
+  const g=geo(positions,indices);
+  g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  return g;
+}
+
+function counterSpine(w,d){
+  const count=9,positions=[],idx=[];
+  for(const [y,sz,drift] of [[.006,.82,.005],[.51,.56,.025],[1.02,.93,-.006]]){
+    for(let i=0;i<count;i++){
+      const q=i/count*Math.PI*2,s=Math.sin(q),c=Math.cos(q), e=v=>Math.sign(v)*Math.abs(v)**.57;
+      positions.push(.5*w*sz*e(s),y,.5*d*sz*e(c)+drift);
+    }
+  }
+  for(let j=0;j<2;j++)for(let i=0;i<count;i++){
+    const a=j*count+i,b=j*count+(i+1)%count;
+    idx.push(a,a+count,b+count,a,b+count,b);
+  }
+  return geo(positions,idx);
+}
+
+function mergeOwned(geometries) {
+  const p=[],ix=[],color=[],useColor=geometries.every(g=>g.attributes.color);
+  for(const g of geometries){
+    const n=p.length/3;
+    p.push(...g.attributes.position.array);
+    if(useColor)color.push(...g.attributes.color.array);
+    for(const i of g.index.array)ix.push(n+i);
+    g.dispose();
+  }
+  const out=geo(p,ix);
+  if(useColor)out.setAttribute('color',new THREE.Float32BufferAttribute(color,3));
+  return out;
 }
 
 function insetLeafPanel(width) {
@@ -216,7 +265,9 @@ function labelAtlas(makeCanvas) {
   for(let i=0;i<labelDefinitions.length;i++){
     const label=labelDefinitions[i], y=i*64;
     ctx.fillStyle=i===0?LAUNCH_HALL_COLORS.mint:i===2?LAUNCH_HALL_COLORS.amber:LAUNCH_HALL_COLORS.edge;
-    ctx.fillRect(15,y+8,5,48);
+    ctx.fillRect(15,y+13,6,39);
+    ctx.fillRect(22,y+55,280,1);
+    ctx.fillRect(897,y+11,100,1);
     ctx.fillStyle=LAUNCH_HALL_COLORS.ink;
     ctx.font='600 46px system-ui, "Microsoft YaHei", sans-serif';
     // The plaque is much narrower in world ratio than 1024×64 atlas cells.
@@ -236,18 +287,22 @@ function labelAtlas(makeCanvas) {
 
 function createLabels(mat) {
   const p=[],uv=[],ix=[];
+  // No thick canvas sign shell: these clipped silhouettes are equal-plane
+  // surfaces kept just outside the real conductor and door latch.
+  const edge=[[.026,0],[.973,0],[1,.5],[.973,1],[.026,1],[0,.5]];
   for(let i=0;i<labelDefinitions.length;i++){
-    const {x,y,z,w,h,forward}=labelDefinitions[i], a=i*4, sx=forward?1:-1;
-    p.push(x-sx*w/2,y-h/2,z, x+sx*w/2,y-h/2,z, x+sx*w/2,y+h/2,z, x-sx*w/2,y+h/2,z);
+    const {x,y,z,w,h,forward}=labelDefinitions[i], a=p.length/3, sx=forward?1:-1;
     const hi=1-(i*64+2)/256, lo=1-(i*64+62)/256;
-    uv.push(0,lo,1,lo,1,hi,0,hi);
-    ix.push(a,a+1,a+2,a,a+2,a+3);
+    p.push(x,y,z);uv.push(.50,(hi+lo)*.5);
+    for(const [u,v] of edge){p.push(x+sx*(u-.50)*w,y+(v-.50)*h,z);uv.push(u,mix(lo,hi,v));}
+    for(let k=0;k<edge.length;k++)ix.push(a,a+1+k,a+1+(k+1)%edge.length);
   }
   const g=geo(p,ix);
   g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
   const m=new THREE.Mesh(g,mat);
   m.name='HallWayfinding';
   m.userData.labels=labelDefinitions.map(item=>({...item}));
+  m.userData.medium='conformal-energy-display';
   return m;
 }
 
@@ -304,15 +359,14 @@ export function buildLaunchHallArt({
   }
   // The closed/open art follows exactly the existing gap and leaf travel.
   // Structural cheeks stay inside the guard plane's visible half-thickness.
-  batch(spine,'HallGateFrame',0,2.646,gate,6.74,.346,.298,true);
+  mesh(mergeOwned([continuousPortal(),railFamilyShoulders()]),railFinish,'HallContinuousPortal',group,true);
   const wingEdge=3.395, leafWidth=gap/2;
   for(const side of [-1,1]){
     const wing=wingEdge-gap/2, x=side*(wingEdge+gap/2)/2;
     batch(skin,'HallGateCheeks',x,1.208,gate,wing,2.416,.18,true);
-    batch(spine,'HallGateFrame',side*(gap/2+.06),1.224,gate-.016,.120,2.448,.158,true);
+
     batch(stone,'HallFloorCurb',x,.073,gate-.102,wing,.146,.022);
   }
-  mesh(railFamilyShoulders(),railFinish,'HallCeramicShoulders');
   const leaves=[-1,1].map(side=>{
     const node=new THREE.Group();node.name=side<0?'HallLeafNegative':'HallLeafPositive';
     node.position.z=gate;
@@ -337,10 +391,12 @@ export function buildLaunchHallArt({
   batch(mint,'HallGuideInlay',-.36,.006,5.85,.048,.009,1.29);
   batch(stone,'HallWaitingInlay',-1.65,.004,6.84,1.11,.008,3.34);
   const {x,z,w,d}=FIXTURES.counter;
-  batch(skin,'HallCounterFoot',x,.498,z,w-.075,.996,d-.095,true);
-  batch(ceramic,'HallCounterTop',x,1.047,z,w,.090,d,true);
-  batch(spine,'HallCounterConsole',x,1.205,z-.093,w-.041,.211,d-.155,true);
-  const deskDot=box(amber,'HallDeskStatus',x,1.313,z-.073,.298,.011,.042);
+  const counter=mesh(mergeOwned([counterSpine(w,d),new THREE.BoxGeometry(w,.090,d).translate(0,1.047,0)]),
+    ceramic,'HallCounterTop',group,true);
+  counter.position.set(x,0,z);
+  // The readout is a projected surface above the counter, not a boxed
+  // terminal. Its physical floor-to-counter collision footprint is unchanged.
+  const deskDot=box(amber,'HallDeskStatus',x,1.097,z-.104,.298,.011,.042);
   for(const s of FIXTURES.seats){
     batch(spine,'HallSeatingFrame',s.x,.185,s.z,s.w-.19,.37,s.d-.23,true);
     batch(stone,'HallSeatSurface',s.x,.421,s.z,s.w,.102,s.d,true);

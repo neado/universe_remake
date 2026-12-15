@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync,readFileSync } from 'node:fs';
-import { Box3,Color,Vector3 } from 'three';
+import { Box3,Raycaster,Vector3 } from 'three';
 import { approachTravelerYaw, createCityTraveler,TRAVELER_HEIGHT,travelerStride } from './traveler.mjs';
 
 test('integrated civilian uniform has human proportions without a backpack or helmet',()=>{
@@ -20,7 +20,7 @@ test('integrated civilian uniform has human proportions without a backpack or he
  assert(ext.y/skullHeight>7.1&&ext.y/skullHeight<8.6);
  let meshes=0,tris=0;
  root.traverse(x=>{if(x.isMesh){meshes++;tris+=(x.geometry.index?.count??x.geometry.attributes.position.count)/3;}});
- assert(meshes<=39&&tris<=23000,`asset budget exceeded ${meshes} meshes / ${tris} tris`);
+ assert(meshes<=29&&tris<=23000,`asset budget exceeded ${meshes} meshes / ${tris} tris`);
 });
 test('staggered foot plant, knee motion, and bounded upright stance in both directions',()=>{
  const {root,pose}=createCityTraveler();
@@ -68,5 +68,38 @@ test('cruise movement plants a foot by the actual distance traveled between two 
   pose({phase:.27,effort:1,speed});const b=left.position.z;
   assert(left.position.y===0&&.27<step.plant);
   assert(Math.abs(a-b-.16*step.meters)<1e-9);
+ }
+});
+
+test('continuous sleeves and trousers share reusable moving skins and do not leave a circular knee socket',()=>{
+ const {root,pose}=createCityTraveler();
+ const meshes=[];
+ root.traverse(o=>{if(o.name==='ContinuousSetInSleeve'||o.name==='ContinuousTrouserTextile')meshes.push(o);});
+ assert.equal(meshes.length,4);
+ assert(!root.getObjectByName('SoftKnee')&&!root.getObjectByName('TrouserThigh'));
+ const originals=meshes.map(o=>({p:o.geometry.attributes.position.array,n:o.geometry.attributes.normal.array,
+    revision:o.geometry.attributes.position.version,snapshot:[...o.geometry.attributes.position.array]}));
+ pose();assert(meshes.every((o,i)=>o.geometry.attributes.position.version===originals[i].revision),'no idle buffer uploads');
+ pose({phase:.27,effort:1,speed:2.15,sideMove:.41,forwardMove:.9});
+ for(let i=0;i<meshes.length;i++){
+   const g=meshes[i].geometry,n=g.attributes.normal,p=g.attributes.position;
+   assert(p.array===originals[i].p&&n.array===originals[i].n);
+   assert(p.array.some((v,j)=>Math.abs(v-originals[i].snapshot[j])>.004));
+   for(let j=0;j<n.count;j++)assert(Math.abs(Math.hypot(n.getX(j),n.getY(j),n.getZ(j))-1)<.0003);
+ }
+});
+
+test('real opaque hair frames the eyes; vertex-tinted face extends into the upper garment',()=>{
+ const {root}=createCityTraveler();root.updateMatrixWorld(true);
+ const lob=root.getObjectByName('LayeredBlondeLob');
+ const face=root.getObjectByName('AnatomicalFaceAndNeck');
+ assert(lob.geometry.attributes.color.count>3000);
+ assert(lob.material.roughness>=.9&&face.material.roughness>=.9&&face.material.vertexColors);
+ const head=new Box3().setFromObject(face),collar=new Box3().setFromObject(root.getObjectByName('SoftLowCollar'));
+ assert(head.min.y<collar.max.y-.013&&head.max.y>collar.max.y+.19);
+ for(const x of [-.029,.029]){
+   const eye=new Vector3(x,1.627-.013,.077);
+   const ray=new Raycaster(new Vector3(x,eye.y,.35),new Vector3(0,0,-1),0,.35-eye.z);
+   assert.equal(ray.intersectObject(lob).length,0,'eye not obscured by a single continuous hair cap');
  }
 });
