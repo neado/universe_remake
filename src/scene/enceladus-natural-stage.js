@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { makeEnceladusPolarGeometry } from './enceladus-polar-relief.js';
 
 export const ENCELADUS_RADIUS_KM=252.1;
 // Original morphology analogue, not mapped longitudinal coordinates. The
@@ -22,21 +23,42 @@ const crossSection=(f)=>"relief+=faultSection(u,v,"+
 export function makeNaturalEnceladus(radius) {
   const sun={value:new THREE.Vector3(1,0,0)};
   const detailed=radius>=100;
-  const ice=new THREE.Mesh(new THREE.SphereGeometry(radius,detailed?92:52,detailed?64:34),new THREE.ShaderMaterial({
+  const shape=detailed ? makeEnceladusPolarGeometry(radius)
+    : new THREE.SphereGeometry(radius,52,34);
+  const ice=new THREE.Mesh(shape,new THREE.ShaderMaterial({
     uniforms:{uLight:sun},extensions:{derivatives:true},
-    defines:detailed?{ENCELADUS_DETAIL_ICE:1}:{},
+    defines:detailed?{ENCELADUS_DETAIL_ICE:1,ENCELADUS_POLAR_RELIEF:1}:{},
     vertexShader:/* glsl */ `
       varying vec3 vLocal,vRadial,vEye;
+      #ifdef ENCELADUS_POLAR_RELIEF
+      uniform vec3 uLight;
+      attribute vec4 aSouthHorizon;
+      attribute vec3 aSouthLandform;
+      varying vec3 vTerrainN,vLocalSun,vLandform;
+      varying vec4 vSouthHorizon;
+      #endif
       void main(){
         vec4 w=modelMatrix*vec4(position,1.);
         vLocal=normalize(position);
         vRadial=normalize(mat3(modelMatrix)*position);
         vEye=cameraPosition-w.xyz;
+        #ifdef ENCELADUS_POLAR_RELIEF
+        vTerrainN=normalize(mat3(modelMatrix)*normal);
+        vec3 L=normalize(uLight);
+        vLocalSun=vec3(dot(normalize(modelMatrix[0].xyz),L),
+                      dot(normalize(modelMatrix[1].xyz),L),
+                      dot(normalize(modelMatrix[2].xyz),L));
+        vLandform=aSouthLandform;vSouthHorizon=aSouthHorizon;
+        #endif
         gl_Position=projectionMatrix*viewMatrix*w;
       }`,
     fragmentShader:/* glsl */ `
       uniform vec3 uLight;
       varying vec3 vLocal,vRadial,vEye;
+      #ifdef ENCELADUS_POLAR_RELIEF
+      varying vec3 vTerrainN,vLocalSun,vLandform;
+      varying vec4 vSouthHorizon;
+      #endif
       vec3 hash(vec3 v){
         v=fract(v*vec3(.1031,.11369,.13787));
         v+=dot(v,v.yxz+19.19);
@@ -113,6 +135,9 @@ export function makeNaturalEnceladus(radius) {
         float u=p.x*${fmt(C)}+p.z*${fmt(S)};
         float v=-p.x*${fmt(S)}+p.z*${fmt(C)};
         float young=1.-smoothstep(-.89,-.70,p.y+.035*sin(v*14.+u*4.));
+        #ifdef ENCELADUS_POLAR_RELIEF
+        young=max(young,.87*vLandform.z);
+        #endif
         float d=dot(n,L);
         vec4 relief=vec4(0.);
         if(p.y<-.61){
@@ -148,6 +173,28 @@ export function makeNaturalEnceladus(radius) {
                       (.16+.18*arc)*smoothstep(.46,.68,middle)*(1.-young)-.23*frostFall,0.,.94);
         float frost=clamp(.78-.75*hardIce+.31*frostFall+.060*(middle-.5),0.,1.);
         float height=relief.x+old.x+(back-.5)*mix(.0055,.002,young);
+        vec3 baseSlope=n;
+        float scarpVis=0.,terrainShadow=1.;
+        #ifdef ENCELADUS_POLAR_RELIEF
+        float polarBlend=1.-smoothstep(-.841,-.621,p.y);
+        // The mesh supplies broad shape; keep only local relief in the
+        // normal field here instead of shading the same scarp twice.
+        baseSlope=normalize(mix(n,vTerrainN,polarBlend*.97));
+        height-=relief.x*polarBlend*.79;
+        scarpVis=clamp(vLandform.x+.22*vLandform.y,0.,1.);
+        frost*=1.-scarpVis*.22;
+        if(d>.0 && d<.36 && p.y<-.68){
+          vec3 sunT=vLocalSun-dot(vLocalSun,p)*p;
+          vec2 dirs=vec2(sunT.x*${fmt(C)}+sunT.z*${fmt(S)},-sunT.x*${fmt(S)}+sunT.z*${fmt(C)});
+          vec2 w=abs(dirs);
+          vec2 side=vec2(dirs.x>=0.?vSouthHorizon.x:vSouthHorizon.y,
+                         dirs.y>=0.?vSouthHorizon.z:vSouthHorizon.w);
+          float slope=dot(side,w)/max(.001,w.x+w.y);
+          float altitude=d/max(.16,length(sunT));
+          terrainShadow=mix(1.,.31+.69*smoothstep(slope-.014,slope+.023,altitude),
+            smoothstep(.003,.029,slope)*(1.-smoothstep(.22,.35,d)));
+        }
+        #endif
         height+=arc*(.00039+.00240*scar)*(1.-.54*frostFall)+(.00042+.00049*hardIce)*(fine-.5);
         vec2 block=vec2(0.);
         #ifdef ENCELADUS_DETAIL_ICE
@@ -171,16 +218,16 @@ export function makeNaturalEnceladus(radius) {
         vec3 sx=cross(dy,n),sy=cross(n,dx);
         float area=dot(dx,sx);
         vec3 grad=(dFdx(height)*sx+dFdy(height)*sy)*sign(area);
-        vec3 b=normalize(n-grad/max(abs(area),.000001)*.71);
+        vec3 b=normalize(baseSlope-grad/max(abs(area),.000001)*.71);
         float mu=clamp(dot(b,L),0.,1.);
         float facing=clamp(dot(n,eye),0.,1.);
         float broad=clamp(2.*mu/max(.42,mu+facing+.27),0.,1.);
         float diffuseFrost=mix(mu,broad,.32);
         float diffuseHard=pow(mu,.92);
         float daylight=smoothstep(-.075,.14,d);
-        float diff=mix(diffuseHard,diffuseFrost,frost)*daylight;
+        float diff=mix(diffuseHard,diffuseFrost,frost)*daylight*terrainShadow;
         float frostValue=.78+(back-.5)*.21+(middle-.5)*.090+(fine-.5)*.045+old.y+.08*frostFall;
-        float rockIce=.56+(back-.5)*.16+(fine-.5)*.088+.105*block.y+.030*arc;
+        float rockIce=.56+(back-.5)*.16+(fine-.5)*.088+.105*block.y+.030*arc-.038*scarpVis;
         vec3 snow=mix(vec3(.87,.913,.954)*rockIce,vec3(.961,.981,1.)*frostValue,frost);
         float forward=pow(max(0.,dot(-eye,L)),6.);
         float limb=pow(1.-facing,3.3);
@@ -189,7 +236,7 @@ export function makeNaturalEnceladus(radius) {
         float rough=mix(.40,.88,frost);
         // Wider, bounded sheen on partially exposed facets. A lightly
         // filtered normal keeps grain-sized dents from becoming wet sparks.
-        vec3 sheenN=normalize(mix(n,b,.61));
+        vec3 sheenN=normalize(mix(baseSlope,b,.61));
         float sunGate=smoothstep(.012,.24,d);
         float sheen=pow(max(0.,dot(sheenN,H)),mix(37.,10.,rough))
                     *(1.-rough)*(.21+.79*limb)*sunGate*(.047+.132*lip);
@@ -198,7 +245,7 @@ export function makeNaturalEnceladus(radius) {
         float edgeLight=lip*iceBell((d-.15)/.18)*smoothstep(-.03,.09,d);
         edgeLight*=.051*(.20+.80*pow(1.-facing,1.65));
         vec3 light=snow*(vec3(.008,.011,.017)+diff*(.90+.085*facing));
-        light+=vec3(.91,.946,1.)*sheen+vec3(.41,.59,.79)*edgeLight;
+        light+=vec3(.91,.946,1.)*sheen*terrainShadow+vec3(.41,.59,.79)*edgeLight*terrainShadow;
         light+=vec3(.11,.15,.20)*limb*forward*smoothstep(-.02,.36,d);
         gl_FragColor=vec4(light,1.);
         #include <tonemapping_fragment>

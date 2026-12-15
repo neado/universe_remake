@@ -31,3 +31,16 @@
 
 - [NASA · Cassini 的低相位全盘白冰照片](https://science.nasa.gov/photojournal/enceladus-at-low-phase/)
 - [Li 等，Icarus：卡西尼不同相位角的土卫二可见光图像与测光研究](https://ps.phys.uh.edu/Publications/Li_Icarus_2023.pdf)
+
+## 南极地貌与实际遮挡
+
+近轨本体把南极约 55°S 的不规则陡坎、少数向外收拢的 Y 形断裂、主槽两侧不同的肩坡、崩落楔和较平的年轻冰原放入一张自适应实体网格，不是额外覆盖层。近处有真实几何深度；跨过旧球面轮廓的视线仍可被较高的陡坎挡住。四向局部地平坡度和邻面法线在开发烘焙时离线算好，用当前的太阳方向软合成地形阴影；不是全局自阴影，也没有光追、阴影图或每帧重新生成地形；浏览器不再现场求几何法线或采样地平线。远距土星伴星继续用上一轮轻球网格，北半球原有撞击地貌不置换。着陆、碰撞、物理尺度和冰羽效果不改。
+
+本轮未导入 USGS 地形，几何是有观测依据的缩小范围演绎，不是真实坐标或某条沟的精确高度；暗部不代表液水，坡面光学仍只是游戏材质。局部坡肩量级按离屏可见性调节，不是实测公里数。可用 [USGS Cassini 全球 DEM 条目](https://astrogeology.usgs.gov/search/map/enceladus-cassini-global-dem-200m-schenk) 研究下一次实测裁切，并单独核对覆盖/尺寸、数据说明与资源预算。
+
+重建量化表：`node tools/bake-enceladus-polar.mjs`；独立验证可加 `--check`。内嵌量化表约 62.4 KB（base64 前），进入相应近轨才解码，其他天体无需加载大图。
+
+- [NASA · 南极边界上收拢的 Y 形裂区](https://science.nasa.gov/resource/enceladus-global-patterns-of-fracture-southern-polar-projection/)
+- [NASA · Great Southern Land 的蜿蜒陡坎与阶地](https://science.nasa.gov/resource/great-southern-land/)
+- [NASA · Cairo Sulcus 的 V 形主槽与高肩](https://science.nasa.gov/resource/perspective-view-of-cairo-sulcus-enceladus/)
+- [NASA · 主沟的双脊和约一公里起伏的南极边缘](https://science.nasa.gov/photojournal/tiger-stripes-on-enceladus-fracture-zones-and-plumes-sources/)
