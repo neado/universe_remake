@@ -56,7 +56,7 @@ const WORLD_BIOME_PRESETS = {
     rockColor: '#3d4148', basaltColor: '#4c515a', crystalColor: '#7be4ff',
   },
   mars: {
-    name: 'rust-canyon', airless: false, skyBody: 'phobos-deimos', floraStyle: 'martian-canyon', iceSeepage: true,
+    name: 'rust-canyon', airless: false, skyBody: 'phobos-deimos', martianAtmosphere: true, floraStyle: 'martian-canyon', iceSeepage: true,
     zenith: [0.16, 0.105, 0.094], midSky: [0.43, 0.245, 0.148], horizon: [0.87, 0.47, 0.255],
     fog: '#8e4b30', groundLow: '#2b242c', groundMid: '#9a4728', groundHigh: '#d87a42',
     rockColor: '#48342e', basaltColor: '#2d282c', crystalColor: '#58e8ff',
@@ -130,7 +130,12 @@ const WORLD_BIOME_PRESETS = {
 };
 
 const EXPEDITION_BIOMES = [
-  WORLD_BIOME_PRESETS.mars,
+  // Preserve procedural rust-canyon worlds, including their fictitious ring.
+  // Only the real Mars preset owns the dusty corridor and Phobos / Deimos.
+  {
+    ...WORLD_BIOME_PRESETS.mars, martianAtmosphere: false, skyBody: 'twin-moons-ring',
+    zenith: [0.04, 0.04, 0.13], midSky: [0.26, 0.13, 0.22], horizon: [0.92, 0.46, 0.21],
+  },
   {
     name: 'cryo-basalt', airless: false, skyBody: 'ringed-giant', floraStyle: 'crystal-blades',
     zenith: [0.03, 0.08, 0.16], midSky: [0.14, 0.26, 0.38], horizon: [0.58, 0.72, 0.80],
@@ -163,10 +168,13 @@ const EXPEDITION_BIOMES = [
   },
 ];
 
-export function getExpeditionBiome(seed, isMars = false) {
+export function getExpeditionBiome(seed, isMars = null) {
   const text = String(seed ?? '').toLowerCase();
   const parts = text.split(':');
   for (let i = parts.length - 1; i >= 1; i -= 1) {
+    // An explicit non-Mars target (including a generated namesake) overrides
+    // a 'mars' token in the user's seed. Legacy seed-only Mars lookups still work.
+    if (parts[i] === 'mars' && (isMars === false || i !== parts.length - 1)) return EXPEDITION_BIOMES[0];
     if (WORLD_BIOME_PRESETS[parts[i]]) return WORLD_BIOME_PRESETS[parts[i]];
   }
   if (isMars) return WORLD_BIOME_PRESETS.mars;
@@ -183,7 +191,7 @@ export function createExpeditionSky(biome) {
       uMid: { value: new THREE.Vector3(...biome.midSky) },
       uHorizon: { value: new THREE.Vector3(...biome.horizon) },
       uAirless: { value: biome.airless ? 1.0 : 0.0 },
-      uMartian: { value: biome.name === 'rust-canyon' ? 1.0 : 0.0 },
+      uMartian: { value: biome.martianAtmosphere ? 1.0 : 0.0 },
       uSunDirection: { value: new THREE.Vector3(-.48, .46, -.86).normalize() },
       uSunScale: { value: biome.skyBody === 'blazing-sun' ? 2.6 : 1.0 },
       uTwinTwilight: { value: biome.skyBody === 'twin-moons-ring' ? 1.0 : 0.0 },

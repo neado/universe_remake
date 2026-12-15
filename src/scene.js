@@ -2499,7 +2499,9 @@ export class AtlasScene {
   }
 
   buildSurface(markerSource) {
-    const isMars = !this.state.surfaceTarget?.procedural && (this.state.surfaceTarget?.id ?? this.state.selectedPlanet) === 'mars';
+    const target = this.state.surfaceTarget;
+    const isMars = !target?.procedural && !target?.isMoon && (target?.id ?? this.state.selectedPlanet) === 'mars'
+      && (target?.systemId ?? this.state.systemSpec?.id ?? 'sol') === 'sol';
     const envTarget = this.getCachedEnvMap(isMars ? 'mars' : 'orbit');
     if (envTarget) {
       this.scene.environment = envTarget.texture;

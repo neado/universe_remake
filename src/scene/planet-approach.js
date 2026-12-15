@@ -43,7 +43,7 @@ export function advanceApproach(flight, dt, speed = 1) {
 // affect the corridor only; they are not a pressure or drag simulation.
 export function approachMedium(biome) {
   if (biome?.airless) return 'vacuum';
-  return biome?.name === 'rust-canyon' ? 'dust' : 'air';
+  return biome?.martianAtmosphere ? 'dust' : 'air';
 }
 
 export function approachLabel(level, airless, direction = -1, medium = 'air') {

@@ -5,7 +5,19 @@ import { AtlasScene } from '../src/scene.js';
 import { createSurvey } from '../src/aurora-survey.js';
 import { terrainHeight, SOLAR_BODIES } from '../src/world-data.js';
 import { createMotion } from '../src/aurora-motion.js';
-import { approachPose, approachLabel, ORBIT_LEVEL } from '../src/scene/planet-approach.js';
+import { getExpeditionBiome, createExpeditionSky } from '../src/scene/surface-expedition.js';
+import { approachMedium, approachPose, approachLabel, ORBIT_LEVEL } from '../src/scene/planet-approach.js';
+
+assert.equal(approachMedium(getExpeditionBiome('ATLAS-7:mars',true)),'dust');
+assert.equal(approachMedium(getExpeditionBiome('ATLAS-7:mars',false)),'air');
+assert.equal(approachMedium(getExpeditionBiome('ATLAS-7:mars:generated-4',false)),'air');
+const generated = getExpeditionBiome('ATLAS-7:generated-world-3',false);
+assert.equal(generated.name,'rust-canyon');
+assert.equal(approachMedium(generated),'air');
+const inventedSky = createExpeditionSky(generated);
+assert.equal(inventedSky.userData.skyUniforms.uMartian.value,0);
+assert.equal(inventedSky.userData.skyUniforms.uTwinTwilight.value,1);
+assert(inventedSky.children.some(c=>c.geometry?.type==='RingGeometry'));
 
 const runs = [];
 for (const [id, medium] of [['moon','vacuum'],['europa','vacuum'],['mars','dust'],['earth','air']]) {
