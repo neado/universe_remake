@@ -1,0 +1,3186 @@
+{
+  "samples": [
+    {
+      "variant": "before",
+      "view": "wide",
+      "w": 896,
+      "h": 504,
+      "dpr": 1,
+      "quality": "high",
+      "backend": "ANGLE (NVIDIA Corporation, NVIDIA L40S-2Q/PCI/SSE2, OpenGL 4.5.0)",
+      "checkShaderErrors": true,
+      "gpuTimer": false,
+      "prep": 2957.4,
+      "prepGL": {
+        "compile": {
+          "calls": 325,
+          "ms": 28,
+          "slow": [
+            [
+              "shaderSource",
+              130,
+              27.9,
+              5.5
+            ]
+          ]
+        },
+        "query": {
+          "calls": 40,
+          "ms": 221.9,
+          "slow": [
+            [
+              "getShaderInfoLog",
+              4,
+              149.4,
+              88
+            ],
+            [
+              "getProgramInfoLog",
+              2,
+              71.8,
+              49.2
+            ]
+          ]
+        },
+        "buffers": {
+          "calls": 33,
+          "ms": 0.3,
+          "slow": []
+        },
+        "images": {
+          "calls": 6,
+          "ms": 18,
+          "slow": [
+            [
+              "texSubImage2D",
+              1,
+              17.9,
+              17.9
+            ]
+          ]
+        },
+        "framebuffer": {
+          "calls": 5,
+          "ms": 0,
+          "slow": []
+        },
+        "draw": {
+          "calls": 23,
+          "ms": 0.1,
+          "slow": []
+        },
+        "fence": {
+          "calls": 0,
+          "ms": 0,
+          "slow": []
+        },
+        "hot": [
+          [
+            "getProgramInfoLog",
+            49.2,
+            "Mesh · EquirectangularToCubeUV · BufferGeometry"
+          ],
+          [
+            "getShaderInfoLog",
+            60.8,
+            "Mesh · EquirectangularToCubeUV · BufferGeometry"
+          ],
+          [
+            "texSubImage2D",
+            17.9,
+            "Mesh · EquirectangularToCubeUV · BufferGeometry"
+          ],
+          [
+            "getProgramInfoLog",
+            22.6,
+            "Mesh · SphericalGaussianBlur · BufferGeometry"
+          ],
+          [
+            "getShaderInfoLog",
+            88,
+            "Mesh · SphericalGaussianBlur · BufferGeometry"
+          ]
+        ]
+      },
+      "opening": [
+        {
+          "submit": 9315.2,
+          "wall": 9315.4,
+          "methods": {
+            "compile": {
+              "calls": 180,
+              "ms": 4.9,
+              "slow": [
+                [
+                  "shaderSource",
+                  72,
+                  4.6,
+                  0.6
+                ]
+              ]
+            },
+            "query": {
+              "calls": 2790,
+              "ms": 8913.5,
+              "slow": [
+                [
+                  "getShaderInfoLog",
+                  104,
+                  6496.9,
+                  360.4
+                ],
+                [
+                  "getProgramInfoLog",
+                  52,
+                  2118.3,
+                  381.7
+                ],
+                [
+                  "getProgramParameter/LINK_STATUS",
+                  52,
+                  293.2,
+                  124.9
+                ],
+                [
+                  "getUniformLocation",
+                  1127,
+                  2.7,
+                  0.8
+                ],
+                [
+                  "getActiveUniform",
+                  1127,
+                  1.7,
+                  0.1
+                ]
+              ]
+            },
+            "buffers": {
+              "calls": 490,
+              "ms": 7.8,
+              "slow": [
+                [
+                  "bufferData",
+                  490,
+                  7.8,
+                  1.3
+                ]
+              ]
+            },
+            "images": {
+              "calls": 62,
+              "ms": 234,
+              "slow": [
+                [
+                  "texSubImage2D",
+                  11,
+                  233.6,
+                  161.5
+                ]
+              ]
+            },
+            "framebuffer": {
+              "calls": 36,
+              "ms": 0.1,
+              "slow": []
+            },
+            "draw": {
+              "calls": 256,
+              "ms": 0.3,
+              "slow": []
+            },
+            "fence": {
+              "calls": 1,
+              "ms": 0,
+              "slow": []
+            },
+            "hot": [
+              [
+                "getProgramInfoLog",
+                56.4,
+                "Mesh · ShaderMaterial · SphereGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                114,
+                "Mesh · ShaderMaterial · SphereGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                141.2,
+                "Mesh · ShaderMaterial · SphereGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                347.8,
+                "Mesh · ShaderMaterial · SphereGeometry"
+              ],
+              [
+                "getProgramParameter/LINK_STATUS",
+                124.9,
+                "Mesh · ShaderMaterial · SphereGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                17.5,
+                "Mesh · ShaderMaterial · SphereGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                148,
+                "Mesh · ShaderMaterial · SphereGeometry"
+              ],
+              [
+                "getProgramParameter/LINK_STATUS",
+                61.3,
+                "Mesh · ShaderMaterial · SphereGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                77.9,
+                "Mesh · MeshBasicMaterial · SphereGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                218.9,
+                "Mesh · MeshBasicMaterial · SphereGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                66.7,
+                "Mesh · ShaderMaterial · SphereGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                77.9,
+                "Mesh · ShaderMaterial · SphereGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                69.1,
+                "Mesh · MeshStandardMaterial · DodecahedronGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                174,
+                "Mesh · MeshStandardMaterial · DodecahedronGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                51.9,
+                "Elysanthem_GeodesicLoop_3 · PearlSilk · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                169.2,
+                "Elysanthem_GeodesicLoop_3 · PearlSilk · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                145.1,
+                "Elysanthem_AxialLens · AzureGlass · OctahedronGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                119.6,
+                "Elysanthem_AxialLens · GoldFrame · TorusGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                160.5,
+                "Core_HaloRing · Starship_GoldFrame · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                63.5,
+                "Tug_HaloRing_1_2 · Elysanthem_GoldFrame · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                133.1,
+                "Tug_HaloRing_1_2 · Elysanthem_GoldFrame · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                61.2,
+                "Tug_AzureGlass · Elysanthem_AzureGlass · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                168.4,
+                "Tug_AzureGlass · Elysanthem_AzureGlass · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                65.2,
+                "Tug_HaloRing_1_1 · Elysanthem_PearlSilk · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                172.5,
+                "Tug_HaloRing_1_1 · Elysanthem_PearlSilk · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                381.7,
+                "Starship_Ribbon_0_1 · Starship_PearlSilk · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                91,
+                "Starship_Ribbon_0_1 · Starship_PearlSilk · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                66.1,
+                "Starship_Ribbon_0_2 · Starship_GoldFrame · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                212.9,
+                "Starship_Ribbon_0_2 · Starship_GoldFrame · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                48.2,
+                "Starship_Ribbon_0_2 · Starship_GoldFrame · BufferGeometry"
+              ],
+              [
+                "getProgramParameter/LINK_STATUS",
+                44.5,
+                "Starship_Ribbon_0_2 · Starship_GoldFrame · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                56.1,
+                "Ring_Pearl_OuterShell · Ring_PearlShell · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                194.5,
+                "Ring_Pearl_OuterShell · Ring_PearlShell · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                49,
+                "Ring_Pearl_OuterShell · Ring_PearlShell · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                360.4,
+                "Lower_Arc_1 · PearlSilk · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                129.4,
+                "Ring_Inner_Ground · MeshStandardMaterial · BufferGeometry"
+              ],
+              [
+                "texSubImage2D",
+                30.3,
+                "Ring_Inner_Ground · MeshStandardMaterial · BufferGeometry"
+              ],
+              [
+                "texSubImage2D",
+                39.2,
+                "Ring_Inner_Ground · MeshStandardMaterial · BufferGeometry"
+              ],
+              [
+                "texSubImage2D",
+                161.5,
+                "Ring_Inner_Ground · MeshStandardMaterial · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                246.6,
+                "Points · ShaderMaterial · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                341.8,
+                "Points · ShaderMaterial · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                206.3,
+                "Mesh · ShaderMaterial · PlaneGeometry"
+              ]
+            ]
+          }
+        },
+        {
+          "submit": 11.1,
+          "wall": 11.2,
+          "methods": {
+            "compile": {
+              "calls": 0,
+              "ms": 0,
+              "slow": []
+            },
+            "query": {
+              "calls": 0,
+              "ms": 0,
+              "slow": []
+            },
+            "buffers": {
+              "calls": 15,
+              "ms": 0,
+              "slow": []
+            },
+            "images": {
+              "calls": 1,
+              "ms": 0,
+              "slow": []
+            },
+            "framebuffer": {
+              "calls": 3,
+              "ms": 0,
+              "slow": []
+            },
+            "draw": {
+              "calls": 259,
+              "ms": 0.6,
+              "slow": []
+            },
+            "fence": {
+              "calls": 1,
+              "ms": 0,
+              "slow": []
+            },
+            "hot": []
+          }
+        }
+      ],
+      "ahead": {
+        "mode": "none",
+        "started": false,
+        "done": false
+      },
+      "totalSinceOpen": 30501,
+      "apiCount": 42,
+      "hasParallel": false,
+      "stats": [
+        {
+          "at": 3.2,
+          "pose": [
+            -1790.194,
+            -2934.384,
+            2262.976,
+            -0.106,
+            -0.396,
+            0.865,
+            -0.288,
+            53
+          ],
+          "lod": "macro",
+          "setup": [
+            0.2,
+            0.3,
+            0.3,
+            0.2,
+            0.3,
+            0.2,
+            0.4,
+            0.4,
+            0.3,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 12.1,
+              "fence": 0.1,
+              "total": 12.2,
+              "gpu": null,
+              "calls": 165,
+              "triangles": 284140,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 26,
+                  "ms": 0.2,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 237,
+                  "ms": 0.3,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "hot": []
+              }
+            },
+            {
+              "i": 1,
+              "raf": 1033.1,
+              "submit": 12,
+              "fence": 0,
+              "total": 12,
+              "gpu": null,
+              "calls": 165,
+              "triangles": 284140,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 10,
+                  "ms": 0,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 237,
+                  "ms": 0.2,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                },
+                "hot": []
+              }
+            },
+            {
+              "i": 2,
+              "raf": 1049.7,
+              "submit": 14,
+              "fence": 0,
+              "total": 14,
+              "gpu": null,
+              "calls": 165,
+              "triangles": 284140,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 10,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 237,
+                  "ms": 0.2,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                },
+                "hot": []
+              }
+            }
+          ],
+          "journeyWall": 2864.1
+        },
+        {
+          "at": 14.5,
+          "pose": [
+            -1402.019,
+            -673.359,
+            -96.811,
+            -0.138,
+            -0.659,
+            0.538,
+            0.507,
+            49
+          ],
+          "lod": "meso",
+          "setup": [
+            0.2,
+            0.3,
+            0.4,
+            0.2,
+            0.2,
+            0.4,
+            0.3,
+            0.3,
+            0.2,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 4778.4,
+              "fence": 0,
+              "total": 4778.4,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082,
+              "methods": {
+                "compile": {
+                  "calls": 75,
+                  "ms": 10.6,
+                  "slow": [
+                    [
+                      "shaderSource",
+                      30,
+                      10.5,
+                      3.1
+                    ]
+                  ]
+                },
+                "query": {
+                  "calls": 2020,
+                  "ms": 4707.6,
+                  "slow": [
+                    [
+                      "getShaderInfoLog",
+                      38,
+                      2982,
+                      342.9
+                    ],
+                    [
+                      "getProgramInfoLog",
+                      19,
+                      1608.8,
+                      281
+                    ],
+                    [
+                      "getProgramParameter/LINK_STATUS",
+                      19,
+                      114.6,
+                      65.5
+                    ],
+                    [
+                      "getUniformLocation",
+                      905,
+                      1.2,
+                      0.3
+                    ]
+                  ]
+                },
+                "buffers": {
+                  "calls": 202,
+                  "ms": 4.3,
+                  "slow": [
+                    [
+                      "bufferData",
+                      192,
+                      4.3,
+                      0.3
+                    ]
+                  ]
+                },
+                "images": {
+                  "calls": 12,
+                  "ms": 14,
+                  "slow": [
+                    [
+                      "texSubImage2D",
+                      4,
+                      14,
+                      6.5
+                    ]
+                  ]
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 314,
+                  "ms": 0.2,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                },
+                "hot": [
+                  [
+                    "getProgramInfoLog",
+                    40.5,
+                    "Wonders_StaticJade · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    128.2,
+                    "Wonders_StaticJade · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    165.6,
+                    "ResonanceBeacon_berth-bay · PearlSilk_AzureGlass_GoldFrame · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    49.2,
+                    "ResonanceBeacon_berth-bay · PearlSilk_AzureGlass_GoldFrame · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    281,
+                    "Ring_City_MesoLOD · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    237.7,
+                    "Ring_City_MesoLOD · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    47.6,
+                    "Ring_Megastructure_Infrastructure · MeshStandardMaterial · TorusGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    342.9,
+                    "Ring_Megastructure_Infrastructure · MeshStandardMaterial · TorusGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    58.5,
+                    "Ring_City_MesoLOD · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    207.4,
+                    "Ring_City_MesoLOD · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    71.4,
+                    "Ring_City_MesoLOD · MeshPhysicalMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    226.5,
+                    "Ring_City_MesoLOD · MeshPhysicalMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    127.9,
+                    "Ring_City_MesoLOD · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    260.3,
+                    "Ring_City_MesoLOD · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    60.7,
+                    "Ring_City_MesoLOD · PearlSilk · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    212.2,
+                    "Ring_City_MesoLOD · PearlSilk · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    52.9,
+                    "Ring_City_MesoLOD · AzureGlass · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    126.1,
+                    "Ring_City_MesoLOD · AzureGlass · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    47.3,
+                    "Ring_City_MesoLOD · GoldFrame · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    110,
+                    "Ring_City_MesoLOD · GoldFrame · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    40.7,
+                    "Ring_Bearing_Outer_1 · Port_BearingField · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    117.4,
+                    "Ring_Bearing_Outer_1 · Port_BearingField · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    131.3,
+                    "Ring_Bearing_Outer_1 · Port_BearingField · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    161.1,
+                    "Ring_VolumeAir_Motes · PointsMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    43.4,
+                    "Ring_VolumeAir_Motes · PointsMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    54.6,
+                    "MassDriver_PulseRings · MeshBasicMaterial · TorusGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    129.1,
+                    "MassDriver_PulseRings · MeshBasicMaterial · TorusGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    44.7,
+                    "MassDriver_PulseRings · MeshBasicMaterial · TorusGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    131.8,
+                    "Ring_Megastructure_Infrastructure · MeshPhysicalMaterial · CylinderGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    53.6,
+                    "Ring_Megastructure_Infrastructure · MeshPhysicalMaterial · CylinderGeometry"
+                  ],
+                  [
+                    "getProgramParameter/LINK_STATUS",
+                    42.8,
+                    "Ring_Megastructure_Infrastructure · MeshPhysicalMaterial · CylinderGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    194.4,
+                    "Ring_Megastructure_Infrastructure · MeshPhysicalMaterial · CylinderGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    250,
+                    "Ring_Megastructure_Infrastructure · MeshPhysicalMaterial · CylinderGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    63.5,
+                    "Mesh · MeshBasicMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    218.7,
+                    "Mesh · MeshBasicMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    84.7,
+                    "Ring_LowClimate_SilkClouds · ShaderMaterial · CylinderGeometry"
+                  ],
+                  [
+                    "getProgramParameter/LINK_STATUS",
+                    65.5,
+                    "sky-pass-imp-ecum · ShaderMaterial · PlaneGeometry"
+                  ]
+                ]
+              }
+            },
+            {
+              "i": 1,
+              "raf": 4948.8,
+              "submit": 16.3,
+              "fence": 0,
+              "total": 16.3,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 11,
+                  "ms": 0,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 314,
+                  "ms": 0.4,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                },
+                "hot": []
+              }
+            },
+            {
+              "i": 2,
+              "raf": 916.5,
+              "submit": 9,
+              "fence": 0,
+              "total": 9,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 11,
+                  "ms": 0,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 314,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                },
+                "hot": []
+              }
+            }
+          ],
+          "journeyWall": 9838.7
+        },
+        {
+          "at": 23.5,
+          "pose": [
+            -1012.662,
+            -446.987,
+            -62.501,
+            0.156,
+            -0.761,
+            0.256,
+            0.576,
+            58.851
+          ],
+          "lod": "micro",
+          "setup": [
+            0.4,
+            0.5,
+            0.6,
+            0.5,
+            0.5,
+            0.6,
+            0.5,
+            0.6,
+            2.2,
+            1.2,
+            0.9,
+            0.8
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 1718.4,
+              "fence": 0.1,
+              "total": 1718.5,
+              "gpu": null,
+              "calls": 241,
+              "triangles": 3138496,
+              "methods": {
+                "compile": {
+                  "calls": 15,
+                  "ms": 1.8,
+                  "slow": [
+                    [
+                      "shaderSource",
+                      6,
+                      1.7,
+                      0.8
+                    ]
+                  ]
+                },
+                "query": {
+                  "calls": 326,
+                  "ms": 1663.3,
+                  "slow": [
+                    [
+                      "getShaderInfoLog",
+                      8,
+                      1102.8,
+                      406.1
+                    ],
+                    [
+                      "getProgramInfoLog",
+                      4,
+                      558,
+                      315.3
+                    ],
+                    [
+                      "getProgramParameter/LINK_STATUS",
+                      4,
+                      1.8,
+                      0.9
+                    ]
+                  ]
+                },
+                "buffers": {
+                  "calls": 122,
+                  "ms": 5.7,
+                  "slow": [
+                    [
+                      "bufferData",
+                      110,
+                      5.6,
+                      2
+                    ]
+                  ]
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 344,
+                  "ms": 1.2,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "hot": [
+                  [
+                    "getProgramInfoLog",
+                    29.4,
+                    "Ring_City_MicroLOD · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    406.1,
+                    "Ring_City_MicroLOD · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    315.3,
+                    "Ring_Traffic_Micro · MeshBasicMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    354.9,
+                    "Ring_Traffic_Micro · MeshBasicMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    71,
+                    "Ring_Traffic_Micro · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    58.2,
+                    "Ring_Traffic_Micro · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    142.3,
+                    "Ring_Traffic_Meso · MeshBasicMaterial · BoxGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    282.2,
+                    "Ring_Traffic_Meso · MeshBasicMaterial · BoxGeometry"
+                  ]
+                ]
+              }
+            },
+            {
+              "i": 1,
+              "raf": 2049.5,
+              "submit": 18.2,
+              "fence": 0,
+              "total": 18.2,
+              "gpu": null,
+              "calls": 241,
+              "triangles": 3138496,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 25,
+                  "ms": 0,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 344,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                },
+                "hot": []
+              }
+            },
+            {
+              "i": 2,
+              "raf": 1133.2,
+              "submit": 11.8,
+              "fence": 0,
+              "total": 11.8,
+              "gpu": null,
+              "calls": 241,
+              "triangles": 3138496,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 25,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 344,
+                  "ms": 0.3,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                },
+                "hot": []
+              }
+            }
+          ],
+          "journeyWall": 13705.1
+        },
+        {
+          "at": 31,
+          "pose": [
+            -965.121,
+            -395.611,
+            -39.975,
+            -0.341,
+            0.682,
+            -0.453,
+            -0.462,
+            53
+          ],
+          "lod": "micro",
+          "setup": [
+            1,
+            1.1,
+            0.9,
+            5.1,
+            1.1,
+            1,
+            0.7,
+            4.8,
+            0.9,
+            0.8,
+            0.7,
+            0.8
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 726.2,
+              "fence": 0,
+              "total": 726.2,
+              "gpu": null,
+              "calls": 157,
+              "triangles": 3047394,
+              "methods": {
+                "compile": {
+                  "calls": 5,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 16,
+                  "ms": 718.8,
+                  "slow": [
+                    [
+                      "getShaderInfoLog",
+                      2,
+                      712.1,
+                      710.4
+                    ],
+                    [
+                      "getProgramInfoLog",
+                      1,
+                      6.2,
+                      6.2
+                    ]
+                  ]
+                },
+                "buffers": {
+                  "calls": 32,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 244,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                },
+                "hot": [
+                  [
+                    "getShaderInfoLog",
+                    710.4,
+                    "Mesh · ShaderMaterial · PlaneGeometry"
+                  ]
+                ]
+              }
+            },
+            {
+              "i": 1,
+              "raf": 1049.8,
+              "submit": 7.2,
+              "fence": 0,
+              "total": 7.2,
+              "gpu": null,
+              "calls": 157,
+              "triangles": 3047394,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 24,
+                  "ms": 0,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 244,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                },
+                "hot": []
+              }
+            },
+            {
+              "i": 2,
+              "raf": 1083.1,
+              "submit": 8.8,
+              "fence": 0,
+              "total": 8.8,
+              "gpu": null,
+              "calls": 157,
+              "triangles": 3047394,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 24,
+                  "ms": 0.2,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 244,
+                  "ms": 0.2,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                },
+                "hot": []
+              }
+            }
+          ],
+          "journeyWall": 16925.5
+        }
+      ],
+      "long": [
+        [
+          158.3,
+          96
+        ],
+        [
+          401.1,
+          1394
+        ],
+        [
+          2135.2,
+          334
+        ],
+        [
+          2550.2,
+          165
+        ],
+        [
+          2726.6,
+          239
+        ],
+        [
+          3141.1,
+          615
+        ],
+        [
+          3756.2,
+          9348
+        ],
+        [
+          13122.1,
+          775
+        ],
+        [
+          13908.8,
+          310
+        ],
+        [
+          14921.4,
+          180
+        ],
+        [
+          15984.5,
+          174
+        ],
+        [
+          17101.7,
+          4867
+        ],
+        [
+          22046.4,
+          914
+        ],
+        [
+          22962,
+          680
+        ],
+        [
+          23643.2,
+          2039
+        ],
+        [
+          25695.5,
+          1131
+        ],
+        [
+          26827.8,
+          785
+        ],
+        [
+          27921.3,
+          942
+        ],
+        [
+          28975.4,
+          1040
+        ],
+        [
+          30051.1,
+          632
+        ]
+      ]
+    },
+    {
+      "variant": "after",
+      "view": "wide",
+      "w": 896,
+      "h": 504,
+      "dpr": 1,
+      "quality": "high",
+      "backend": "ANGLE (NVIDIA Corporation, NVIDIA L40S-2Q/PCI/SSE2, OpenGL 4.5.0)",
+      "checkShaderErrors": true,
+      "gpuTimer": false,
+      "prep": 2340,
+      "prepGL": {
+        "compile": {
+          "calls": 325,
+          "ms": 33.9,
+          "slow": [
+            [
+              "shaderSource",
+              130,
+              33.8,
+              8.5
+            ]
+          ]
+        },
+        "query": {
+          "calls": 40,
+          "ms": 169.4,
+          "slow": [
+            [
+              "getProgramInfoLog",
+              2,
+              88.1,
+              46.2
+            ],
+            [
+              "getShaderInfoLog",
+              4,
+              80.7,
+              80.2
+            ]
+          ]
+        },
+        "buffers": {
+          "calls": 33,
+          "ms": 0.2,
+          "slow": []
+        },
+        "images": {
+          "calls": 6,
+          "ms": 10.9,
+          "slow": [
+            [
+              "texSubImage2D",
+              1,
+              10.9,
+              10.9
+            ]
+          ]
+        },
+        "framebuffer": {
+          "calls": 5,
+          "ms": 0,
+          "slow": []
+        },
+        "draw": {
+          "calls": 23,
+          "ms": 0.2,
+          "slow": []
+        },
+        "fence": {
+          "calls": 0,
+          "ms": 0,
+          "slow": []
+        },
+        "hot": [
+          [
+            "getProgramInfoLog",
+            41.9,
+            "Mesh · EquirectangularToCubeUV · BufferGeometry"
+          ],
+          [
+            "getProgramInfoLog",
+            46.2,
+            "Mesh · SphericalGaussianBlur · BufferGeometry"
+          ],
+          [
+            "getShaderInfoLog",
+            80.2,
+            "Mesh · SphericalGaussianBlur · BufferGeometry"
+          ]
+        ]
+      },
+      "opening": [
+        {
+          "submit": 9095.5,
+          "wall": 9095.6,
+          "methods": {
+            "compile": {
+              "calls": 180,
+              "ms": 4.7,
+              "slow": [
+                [
+                  "shaderSource",
+                  72,
+                  4.2,
+                  0.8
+                ]
+              ]
+            },
+            "query": {
+              "calls": 2790,
+              "ms": 8718.3,
+              "slow": [
+                [
+                  "getShaderInfoLog",
+                  104,
+                  5119.7,
+                  249.2
+                ],
+                [
+                  "getProgramInfoLog",
+                  52,
+                  3405.9,
+                  405.7
+                ],
+                [
+                  "getProgramParameter/LINK_STATUS",
+                  52,
+                  188,
+                  53.9
+                ],
+                [
+                  "getActiveUniform",
+                  1127,
+                  2.1,
+                  0.1
+                ],
+                [
+                  "getUniformLocation",
+                  1127,
+                  1.8,
+                  0.1
+                ]
+              ]
+            },
+            "buffers": {
+              "calls": 490,
+              "ms": 3.8,
+              "slow": [
+                [
+                  "bufferData",
+                  490,
+                  3.8,
+                  0.3
+                ]
+              ]
+            },
+            "images": {
+              "calls": 62,
+              "ms": 200.5,
+              "slow": [
+                [
+                  "texSubImage2D",
+                  11,
+                  200,
+                  136.7
+                ]
+              ]
+            },
+            "framebuffer": {
+              "calls": 36,
+              "ms": 0.1,
+              "slow": []
+            },
+            "draw": {
+              "calls": 256,
+              "ms": 0.6,
+              "slow": []
+            },
+            "fence": {
+              "calls": 1,
+              "ms": 0,
+              "slow": []
+            },
+            "hot": [
+              [
+                "getProgramInfoLog",
+                26.2,
+                "Mesh · ShaderMaterial · SphereGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                49.3,
+                "Mesh · ShaderMaterial · SphereGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                71.4,
+                "Mesh · ShaderMaterial · SphereGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                128,
+                "Mesh · ShaderMaterial · SphereGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                74.3,
+                "Mesh · ShaderMaterial · SphereGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                105.8,
+                "Mesh · MeshBasicMaterial · SphereGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                249.2,
+                "Mesh · MeshBasicMaterial · SphereGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                68,
+                "Mesh · ShaderMaterial · SphereGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                76.6,
+                "Mesh · MeshStandardMaterial · DodecahedronGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                124.7,
+                "Mesh · MeshStandardMaterial · DodecahedronGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                150.1,
+                "Elysanthem_GeodesicLoop_3 · PearlSilk · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                136.1,
+                "Elysanthem_GeodesicLoop_3 · PearlSilk · BufferGeometry"
+              ],
+              [
+                "getProgramParameter/LINK_STATUS",
+                33.4,
+                "Elysanthem_GeodesicLoop_3 · PearlSilk · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                136.7,
+                "Elysanthem_AxialLens · AzureGlass · OctahedronGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                174.8,
+                "Elysanthem_AxialLens · AzureGlass · OctahedronGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                150.7,
+                "Elysanthem_AxialLens · GoldFrame · TorusGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                116.8,
+                "Elysanthem_AxialLens · GoldFrame · TorusGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                125.7,
+                "Core_HaloRing · Starship_GoldFrame · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                134.9,
+                "Core_HaloRing · Starship_GoldFrame · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                207.3,
+                "Tug_AzureGlass · Elysanthem_AzureGlass · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                162,
+                "Tug_AzureGlass · Elysanthem_AzureGlass · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                173,
+                "Starship_Ribbon_0_1 · Starship_PearlSilk · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                152.2,
+                "Starship_Ribbon_0_1 · Starship_PearlSilk · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                296.8,
+                "Starship_Ribbon_0_2 · Starship_GoldFrame · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                206.2,
+                "Starship_Ribbon_0_2 · Starship_GoldFrame · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                185.9,
+                "Tug_HaloRing_1_1 · Elysanthem_PearlSilk · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                209.6,
+                "Tug_HaloRing_1_1 · Elysanthem_PearlSilk · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                405.7,
+                "Tug_HaloRing_1_2 · Elysanthem_GoldFrame · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                146.8,
+                "Lower_Arc_1 · PearlSilk · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                229.7,
+                "Lower_Arc_1 · PearlSilk · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                115,
+                "Ring_Pearl_OuterShell · Ring_PearlShell · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                226.7,
+                "Ring_Pearl_OuterShell · Ring_PearlShell · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                294,
+                "Ring_Inner_Ground · MeshStandardMaterial · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                247.9,
+                "Ring_Inner_Ground · MeshStandardMaterial · BufferGeometry"
+              ],
+              [
+                "texSubImage2D",
+                27.9,
+                "Ring_Inner_Ground · MeshStandardMaterial · BufferGeometry"
+              ],
+              [
+                "texSubImage2D",
+                32.1,
+                "Ring_Inner_Ground · MeshStandardMaterial · BufferGeometry"
+              ],
+              [
+                "texSubImage2D",
+                136.7,
+                "Ring_Inner_Ground · MeshStandardMaterial · BufferGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                254.9,
+                "Points · ShaderMaterial · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                141,
+                "Points · ShaderMaterial · BufferGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                77.4,
+                "Mesh · ShaderMaterial · PlaneGeometry"
+              ],
+              [
+                "getProgramInfoLog",
+                30,
+                "Mesh · MeshBasicMaterial · CylinderGeometry"
+              ],
+              [
+                "getShaderInfoLog",
+                107.1,
+                "Mesh · MeshBasicMaterial · CylinderGeometry"
+              ]
+            ]
+          }
+        },
+        {
+          "submit": 7.8,
+          "wall": 8.1,
+          "methods": {
+            "compile": {
+              "calls": 0,
+              "ms": 0,
+              "slow": []
+            },
+            "query": {
+              "calls": 0,
+              "ms": 0,
+              "slow": []
+            },
+            "buffers": {
+              "calls": 15,
+              "ms": 0,
+              "slow": []
+            },
+            "images": {
+              "calls": 1,
+              "ms": 0,
+              "slow": []
+            },
+            "framebuffer": {
+              "calls": 3,
+              "ms": 0.1,
+              "slow": []
+            },
+            "draw": {
+              "calls": 259,
+              "ms": 0.3,
+              "slow": []
+            },
+            "fence": {
+              "calls": 1,
+              "ms": 0,
+              "slow": []
+            },
+            "hot": []
+          }
+        }
+      ],
+      "ahead": {
+        "mode": "meso-only",
+        "started": true,
+        "done": true,
+        "programsBefore": 97,
+        "synchronousMs": 41.6,
+        "synchronousGL": {
+          "compile": {
+            "calls": 50,
+            "ms": 12.2,
+            "slow": [
+              [
+                "shaderSource",
+                20,
+                12.2,
+                5.3
+              ]
+            ]
+          },
+          "query": {
+            "calls": 0,
+            "ms": 0,
+            "slow": []
+          },
+          "buffers": {
+            "calls": 0,
+            "ms": 0,
+            "slow": []
+          },
+          "images": {
+            "calls": 0,
+            "ms": 0,
+            "slow": []
+          },
+          "framebuffer": {
+            "calls": 0,
+            "ms": 0,
+            "slow": []
+          },
+          "draw": {
+            "calls": 0,
+            "ms": 0,
+            "slow": []
+          },
+          "fence": {
+            "calls": 0,
+            "ms": 0,
+            "slow": []
+          },
+          "hot": []
+        },
+        "programsAfter": 107,
+        "promiseMs": 83.3
+      },
+      "totalSinceOpen": 31924.9,
+      "apiCount": 42,
+      "hasParallel": false,
+      "stats": [
+        {
+          "at": 3.2,
+          "pose": [
+            -1790.194,
+            -2934.384,
+            2262.976,
+            -0.106,
+            -0.396,
+            0.865,
+            -0.288,
+            53
+          ],
+          "lod": "macro",
+          "setup": [
+            0.3,
+            0.3,
+            0.4,
+            0.3,
+            4.9,
+            0.7,
+            0.8,
+            3,
+            0.9,
+            1.6,
+            1.4,
+            2.2
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 9.2,
+              "fence": 0.1,
+              "total": 9.3,
+              "gpu": null,
+              "calls": 165,
+              "triangles": 284140,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 26,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 237,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "hot": []
+              }
+            },
+            {
+              "i": 1,
+              "raf": 366.6,
+              "submit": 12.5,
+              "fence": 0.2,
+              "total": 12.7,
+              "gpu": null,
+              "calls": 165,
+              "triangles": 284140,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 10,
+                  "ms": 0,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 237,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0.2,
+                  "slow": []
+                },
+                "hot": []
+              }
+            },
+            {
+              "i": 2,
+              "raf": 199.9,
+              "submit": 13.9,
+              "fence": 0.1,
+              "total": 14,
+              "gpu": null,
+              "calls": 165,
+              "triangles": 284140,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 10,
+                  "ms": 0,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 237,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "hot": []
+              }
+            }
+          ],
+          "journeyWall": 1358.6
+        },
+        {
+          "at": 14.5,
+          "pose": [
+            -1402.019,
+            -673.359,
+            -96.811,
+            -0.138,
+            -0.659,
+            0.538,
+            0.507,
+            49
+          ],
+          "lod": "meso",
+          "setup": [
+            0.2,
+            0.2,
+            0.3,
+            0.2,
+            0.3,
+            0.1,
+            0.4,
+            0.2,
+            1.7,
+            0.3,
+            0.2,
+            0.3
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 6327.6,
+              "fence": 0,
+              "total": 6327.6,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082,
+              "methods": {
+                "compile": {
+                  "calls": 25,
+                  "ms": 5.3,
+                  "slow": [
+                    [
+                      "shaderSource",
+                      10,
+                      5.1,
+                      4.1
+                    ]
+                  ]
+                },
+                "query": {
+                  "calls": 2020,
+                  "ms": 6281.5,
+                  "slow": [
+                    [
+                      "getProgramInfoLog",
+                      19,
+                      3142.3,
+                      341.6
+                    ],
+                    [
+                      "getShaderInfoLog",
+                      38,
+                      2998,
+                      254.2
+                    ],
+                    [
+                      "getProgramParameter/LINK_STATUS",
+                      19,
+                      138.7,
+                      80.8
+                    ],
+                    [
+                      "getUniformLocation",
+                      905,
+                      1.5,
+                      0.2
+                    ]
+                  ]
+                },
+                "buffers": {
+                  "calls": 202,
+                  "ms": 3.1,
+                  "slow": [
+                    [
+                      "bufferData",
+                      192,
+                      3.1,
+                      0.3
+                    ]
+                  ]
+                },
+                "images": {
+                  "calls": 12,
+                  "ms": 9.2,
+                  "slow": [
+                    [
+                      "texSubImage2D",
+                      4,
+                      9.2,
+                      6.8
+                    ]
+                  ]
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 314,
+                  "ms": 0.4,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                },
+                "hot": [
+                  [
+                    "getProgramInfoLog",
+                    33,
+                    "Wonders_StaticJade · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    116.7,
+                    "Wonders_StaticJade · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    156.9,
+                    "ResonanceBeacon_berth-bay · PearlSilk_AzureGlass_GoldFrame · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    155.4,
+                    "ResonanceBeacon_berth-bay · PearlSilk_AzureGlass_GoldFrame · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    288.2,
+                    "Ring_City_MesoLOD · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    341.6,
+                    "Ring_Megastructure_Infrastructure · MeshStandardMaterial · TorusGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    214.2,
+                    "Ring_Megastructure_Infrastructure · MeshStandardMaterial · TorusGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    255.2,
+                    "Ring_City_MesoLOD · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    162,
+                    "Ring_City_MesoLOD · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    180.2,
+                    "Ring_City_MesoLOD · MeshPhysicalMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    161.8,
+                    "Ring_City_MesoLOD · MeshPhysicalMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    336.9,
+                    "Ring_City_MesoLOD · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    184.7,
+                    "Ring_City_MesoLOD · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    102,
+                    "Ring_City_MesoLOD · PearlSilk · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    179.1,
+                    "Ring_City_MesoLOD · PearlSilk · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    105.7,
+                    "Ring_City_MesoLOD · AzureGlass · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    124.5,
+                    "Ring_City_MesoLOD · AzureGlass · BufferGeometry"
+                  ],
+                  [
+                    "getProgramParameter/LINK_STATUS",
+                    46.9,
+                    "Ring_City_MesoLOD · AzureGlass · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    131.2,
+                    "Ring_City_MesoLOD · GoldFrame · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    151.9,
+                    "Ring_City_MesoLOD · GoldFrame · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    129.9,
+                    "Ring_Bearing_Outer_1 · Port_BearingField · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    166,
+                    "Ring_Bearing_Outer_1 · Port_BearingField · BufferGeometry"
+                  ],
+                  [
+                    "getProgramParameter/LINK_STATUS",
+                    80.8,
+                    "Ring_Bearing_Outer_1 · Port_BearingField · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    232.3,
+                    "Ring_Bearing_Outer_1 · Port_BearingField · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    202.7,
+                    "Ring_Bearing_Outer_1 · Port_BearingField · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    228.4,
+                    "Ring_VolumeAir_Motes · PointsMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    175.7,
+                    "Ring_VolumeAir_Motes · PointsMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    144.6,
+                    "MassDriver_PulseRings · MeshBasicMaterial · TorusGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    52.8,
+                    "Ring_Megastructure_Infrastructure · MeshPhysicalMaterial · CylinderGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    101,
+                    "Ring_Megastructure_Infrastructure · MeshPhysicalMaterial · CylinderGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    238.1,
+                    "Ring_Megastructure_Infrastructure · MeshPhysicalMaterial · CylinderGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    232.9,
+                    "Ring_Megastructure_Infrastructure · MeshPhysicalMaterial · CylinderGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    234.2,
+                    "Mesh · MeshBasicMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    254.2,
+                    "Mesh · MeshBasicMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    182,
+                    "Ring_LowClimate_SilkClouds · ShaderMaterial · CylinderGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    74.6,
+                    "sky-pass-imp-ecum · ShaderMaterial · PlaneGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    66.9,
+                    "sky-pass-imp-ecum · ShaderMaterial · PlaneGeometry"
+                  ]
+                ]
+              }
+            },
+            {
+              "i": 1,
+              "raf": 6448.7,
+              "submit": 8.2,
+              "fence": 0.1,
+              "total": 8.3,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 11,
+                  "ms": 0,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 314,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "hot": []
+              }
+            },
+            {
+              "i": 2,
+              "raf": 1066.4,
+              "submit": 7.5,
+              "fence": 0,
+              "total": 7.5,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 11,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 314,
+                  "ms": 0.3,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                },
+                "hot": []
+              }
+            }
+          ],
+          "journeyWall": 9210.3
+        },
+        {
+          "at": 23.5,
+          "pose": [
+            -1012.662,
+            -446.987,
+            -62.501,
+            0.156,
+            -0.761,
+            0.256,
+            0.576,
+            58.851
+          ],
+          "lod": "micro",
+          "setup": [
+            0.6,
+            0.7,
+            0.6,
+            0.9,
+            0.6,
+            0.7,
+            0.6,
+            0.6,
+            0.6,
+            0.8,
+            0.5,
+            0.6
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 1312.6,
+              "fence": 0,
+              "total": 1312.6,
+              "gpu": null,
+              "calls": 241,
+              "triangles": 3138496,
+              "methods": {
+                "compile": {
+                  "calls": 15,
+                  "ms": 2,
+                  "slow": [
+                    [
+                      "shaderSource",
+                      6,
+                      2,
+                      0.8
+                    ]
+                  ]
+                },
+                "query": {
+                  "calls": 326,
+                  "ms": 1285.9,
+                  "slow": [
+                    [
+                      "getProgramInfoLog",
+                      4,
+                      692.8,
+                      314.1
+                    ],
+                    [
+                      "getShaderInfoLog",
+                      8,
+                      591.9,
+                      369.3
+                    ]
+                  ]
+                },
+                "buffers": {
+                  "calls": 122,
+                  "ms": 0.8,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 344,
+                  "ms": 1.3,
+                  "slow": [
+                    [
+                      "useProgram",
+                      103,
+                      1.2,
+                      1.1
+                    ]
+                  ]
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                },
+                "hot": [
+                  [
+                    "getProgramInfoLog",
+                    18.9,
+                    "Ring_City_MicroLOD · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    369.3,
+                    "Ring_City_MicroLOD · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    314.1,
+                    "Ring_Traffic_Micro · MeshBasicMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    268.3,
+                    "Ring_Traffic_Micro · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    60.7,
+                    "Ring_Traffic_Micro · MeshStandardMaterial · BufferGeometry"
+                  ],
+                  [
+                    "getProgramInfoLog",
+                    91.5,
+                    "Ring_Traffic_Meso · MeshBasicMaterial · BoxGeometry"
+                  ],
+                  [
+                    "getShaderInfoLog",
+                    160.4,
+                    "Ring_Traffic_Meso · MeshBasicMaterial · BoxGeometry"
+                  ]
+                ]
+              }
+            },
+            {
+              "i": 1,
+              "raf": 2082.9,
+              "submit": 13.5,
+              "fence": 0.1,
+              "total": 13.6,
+              "gpu": null,
+              "calls": 241,
+              "triangles": 3138496,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 25,
+                  "ms": 0,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 344,
+                  "ms": 0.2,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "hot": []
+              }
+            },
+            {
+              "i": 2,
+              "raf": 2049.6,
+              "submit": 15.4,
+              "fence": 0,
+              "total": 15.4,
+              "gpu": null,
+              "calls": 241,
+              "triangles": 3138496,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 25,
+                  "ms": 0.2,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 344,
+                  "ms": 0.7,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                },
+                "hot": []
+              }
+            }
+          ],
+          "journeyWall": 14400.1
+        },
+        {
+          "at": 31,
+          "pose": [
+            -965.121,
+            -395.611,
+            -39.975,
+            -0.341,
+            0.682,
+            -0.453,
+            -0.462,
+            53
+          ],
+          "lod": "micro",
+          "setup": [
+            1.1,
+            0.9,
+            5,
+            2,
+            0.7,
+            0.9,
+            0.5,
+            0.6,
+            0.9,
+            0.5,
+            0.4,
+            8.7
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 1067.3,
+              "fence": 0.1,
+              "total": 1067.4,
+              "gpu": null,
+              "calls": 157,
+              "triangles": 3047394,
+              "methods": {
+                "compile": {
+                  "calls": 5,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 16,
+                  "ms": 1054,
+                  "slow": [
+                    [
+                      "getProgramParameter/LINK_STATUS",
+                      1,
+                      1009.1,
+                      1009.1
+                    ],
+                    [
+                      "getProgramInfoLog",
+                      1,
+                      43,
+                      43
+                    ],
+                    [
+                      "getShaderInfoLog",
+                      2,
+                      1.7,
+                      1.2
+                    ]
+                  ]
+                },
+                "buffers": {
+                  "calls": 32,
+                  "ms": 0.2,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 244,
+                  "ms": 0.3,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "hot": [
+                  [
+                    "getProgramInfoLog",
+                    43,
+                    "Mesh · ShaderMaterial · PlaneGeometry"
+                  ],
+                  [
+                    "getProgramParameter/LINK_STATUS",
+                    1009.1,
+                    "Mesh · ShaderMaterial · PlaneGeometry"
+                  ]
+                ]
+              }
+            },
+            {
+              "i": 1,
+              "raf": 2099.5,
+              "submit": 9,
+              "fence": 0.1,
+              "total": 9.1,
+              "gpu": null,
+              "calls": 157,
+              "triangles": 3047394,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 24,
+                  "ms": 0,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 244,
+                  "ms": 0.3,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "hot": []
+              }
+            },
+            {
+              "i": 2,
+              "raf": 1049.8,
+              "submit": 5.1,
+              "fence": 0,
+              "total": 5.1,
+              "gpu": null,
+              "calls": 157,
+              "triangles": 3047394,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 24,
+                  "ms": 0,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 244,
+                  "ms": 0.2,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                },
+                "hot": []
+              }
+            }
+          ],
+          "journeyWall": 18571
+        }
+      ],
+      "long": [
+        [
+          183.6,
+          85
+        ],
+        [
+          337.6,
+          1094
+        ],
+        [
+          1891.1,
+          121
+        ],
+        [
+          2034.5,
+          327
+        ],
+        [
+          2544.7,
+          116
+        ],
+        [
+          3239.1,
+          394
+        ],
+        [
+          3634,
+          9192
+        ],
+        [
+          12961.6,
+          795
+        ],
+        [
+          13757.6,
+          361
+        ],
+        [
+          14121.2,
+          191
+        ],
+        [
+          14315.7,
+          267
+        ],
+        [
+          14590.9,
+          83
+        ],
+        [
+          14674.8,
+          6393
+        ],
+        [
+          21110.1,
+          697
+        ],
+        [
+          22173.6,
+          792
+        ],
+        [
+          23222.8,
+          1628
+        ],
+        [
+          25304.8,
+          1369
+        ],
+        [
+          27355.8,
+          838
+        ],
+        [
+          28389.1,
+          1401
+        ],
+        [
+          30489,
+          863
+        ],
+        [
+          31537,
+          591
+        ]
+      ]
+    }
+  ],
+  "errors": []
+}

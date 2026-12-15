@@ -1,0 +1,982 @@
+{
+  "samples": [
+    {
+      "variant": "before",
+      "view": "wide",
+      "w": 896,
+      "h": 504,
+      "dpr": 1,
+      "quality": "high",
+      "backend": "ANGLE (AMD, AMD Radeon Graphics (radeonsi gfx1035 LLVM 15.0.7), OpenGL 4.6 (Core Profile) Mesa 25.2.1)",
+      "gpuTimer": false,
+      "prep": 2223.3,
+      "prepGL": {
+        "compile": {
+          "calls": 325,
+          "ms": 22.5,
+          "slow": [
+            [
+              "shaderSource",
+              130,
+              22.5,
+              1.3
+            ]
+          ]
+        },
+        "query": {
+          "calls": 40,
+          "ms": 13.6,
+          "slow": [
+            [
+              "getProgramInfoLog",
+              2,
+              12.2,
+              11.2
+            ],
+            [
+              "getShaderInfoLog",
+              4,
+              1,
+              0.3
+            ]
+          ]
+        },
+        "buffers": {
+          "calls": 33,
+          "ms": 0.2,
+          "slow": []
+        },
+        "images": {
+          "calls": 6,
+          "ms": 26.7,
+          "slow": [
+            [
+              "texSubImage2D",
+              1,
+              26.7,
+              26.7
+            ]
+          ]
+        },
+        "framebuffer": {
+          "calls": 5,
+          "ms": 0,
+          "slow": []
+        },
+        "draw": {
+          "calls": 23,
+          "ms": 0.2,
+          "slow": []
+        },
+        "fence": {
+          "calls": 0,
+          "ms": 0,
+          "slow": []
+        }
+      },
+      "apiCount": 42,
+      "hasParallel": false,
+      "stats": [
+        {
+          "at": 3.2,
+          "pose": [
+            -1790.194,
+            -2934.384,
+            2262.976,
+            -0.106,
+            -0.396,
+            0.865,
+            -0.288,
+            53
+          ],
+          "lod": "macro",
+          "setup": [
+            0.2,
+            0.2,
+            0.2,
+            0.3,
+            0.2,
+            0.4,
+            0.4,
+            0.2,
+            0.3,
+            0.4,
+            0.1,
+            0.2
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 3291.6,
+              "fence": 0,
+              "total": 3291.6,
+              "gpu": null,
+              "calls": 166,
+              "triangles": 284140,
+              "methods": {
+                "compile": {
+                  "calls": 170,
+                  "ms": 5.3,
+                  "slow": [
+                    [
+                      "shaderSource",
+                      68,
+                      5,
+                      0.9
+                    ]
+                  ]
+                },
+                "query": {
+                  "calls": 2758,
+                  "ms": 3093.3,
+                  "slow": [
+                    [
+                      "getProgramInfoLog",
+                      50,
+                      3037.6,
+                      308
+                    ],
+                    [
+                      "getShaderInfoLog",
+                      100,
+                      30.6,
+                      0.7
+                    ],
+                    [
+                      "getProgramParameter/LINK_STATUS",
+                      50,
+                      21,
+                      5.3
+                    ],
+                    [
+                      "getUniformLocation",
+                      1119,
+                      2.2,
+                      0.1
+                    ],
+                    [
+                      "getActiveUniform",
+                      1119,
+                      1.6,
+                      0.2
+                    ]
+                  ]
+                },
+                "buffers": {
+                  "calls": 488,
+                  "ms": 3.8,
+                  "slow": [
+                    [
+                      "bufferData",
+                      488,
+                      3.8,
+                      0.2
+                    ]
+                  ]
+                },
+                "images": {
+                  "calls": 62,
+                  "ms": 127.3,
+                  "slow": [
+                    [
+                      "texSubImage2D",
+                      11,
+                      126.7,
+                      88.9
+                    ]
+                  ]
+                },
+                "framebuffer": {
+                  "calls": 36,
+                  "ms": 0.2,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 237,
+                  "ms": 0.4,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                }
+              }
+            },
+            {
+              "i": 1,
+              "raf": 5665,
+              "submit": 8.2,
+              "fence": 0,
+              "total": 8.2,
+              "gpu": null,
+              "calls": 166,
+              "triangles": 284140,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 11,
+                  "ms": 0.3,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 3,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 237,
+                  "ms": 0.2,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                }
+              }
+            },
+            {
+              "i": 2,
+              "raf": 483.2,
+              "submit": 6.9,
+              "fence": 0.1,
+              "total": 7,
+              "gpu": null,
+              "calls": 166,
+              "triangles": 284140,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 11,
+                  "ms": 0,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 237,
+                  "ms": 0.2,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0.1,
+                  "slow": []
+                }
+              }
+            }
+          ]
+        },
+        {
+          "at": 14.5,
+          "pose": [
+            -1402.019,
+            -673.359,
+            -96.811,
+            -0.138,
+            -0.659,
+            0.538,
+            0.507,
+            49
+          ],
+          "lod": "meso",
+          "setup": [
+            0,
+            0.2,
+            0.1,
+            0.2,
+            0.1,
+            0.2,
+            0.2,
+            0.2,
+            0.1,
+            0.2,
+            0.1,
+            0.3
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 2359,
+              "fence": 0,
+              "total": 2359,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082,
+              "methods": {
+                "compile": {
+                  "calls": 75,
+                  "ms": 5.8,
+                  "slow": [
+                    [
+                      "shaderSource",
+                      30,
+                      5.7,
+                      0.6
+                    ]
+                  ]
+                },
+                "query": {
+                  "calls": 2020,
+                  "ms": 2313.9,
+                  "slow": [
+                    [
+                      "getProgramInfoLog",
+                      19,
+                      2295.1,
+                      268.4
+                    ],
+                    [
+                      "getShaderInfoLog",
+                      38,
+                      10.6,
+                      0.9
+                    ],
+                    [
+                      "getProgramParameter/LINK_STATUS",
+                      19,
+                      5.8,
+                      0.6
+                    ],
+                    [
+                      "getUniformLocation",
+                      905,
+                      1.7,
+                      0.1
+                    ]
+                  ]
+                },
+                "buffers": {
+                  "calls": 202,
+                  "ms": 1.1,
+                  "slow": [
+                    [
+                      "bufferData",
+                      192,
+                      1.1,
+                      0.1
+                    ]
+                  ]
+                },
+                "images": {
+                  "calls": 12,
+                  "ms": 3.2,
+                  "slow": [
+                    [
+                      "texSubImage2D",
+                      4,
+                      3.2,
+                      1.2
+                    ]
+                  ]
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 311,
+                  "ms": 0.3,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                }
+              }
+            },
+            {
+              "i": 1,
+              "raf": 4549,
+              "submit": 7.2,
+              "fence": 0.1,
+              "total": 7.3,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 11,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 311,
+                  "ms": 0,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0.1,
+                  "slow": []
+                }
+              }
+            },
+            {
+              "i": 2,
+              "raf": 466.5,
+              "submit": 10.9,
+              "fence": 0.1,
+              "total": 11,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 11,
+                  "ms": 0,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 311,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0.1,
+                  "slow": []
+                }
+              }
+            }
+          ]
+        },
+        {
+          "at": 23.5,
+          "pose": [
+            -1012.662,
+            -446.987,
+            -62.501,
+            0.156,
+            -0.761,
+            0.256,
+            0.576,
+            58.851
+          ],
+          "lod": "micro",
+          "setup": [
+            0.5,
+            0.5,
+            0.6,
+            0.6,
+            0.6,
+            0.5,
+            0.4,
+            0.5,
+            0.5,
+            0.5,
+            0.4,
+            0.5
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 241.3,
+              "fence": 0,
+              "total": 241.3,
+              "gpu": null,
+              "calls": 240,
+              "triangles": 3138496,
+              "methods": {
+                "compile": {
+                  "calls": 15,
+                  "ms": 2.2,
+                  "slow": [
+                    [
+                      "shaderSource",
+                      6,
+                      2.2,
+                      1
+                    ]
+                  ]
+                },
+                "query": {
+                  "calls": 326,
+                  "ms": 216.5,
+                  "slow": [
+                    [
+                      "getProgramInfoLog",
+                      4,
+                      213.1,
+                      109.3
+                    ],
+                    [
+                      "getShaderInfoLog",
+                      8,
+                      2.2,
+                      0.5
+                    ]
+                  ]
+                },
+                "buffers": {
+                  "calls": 121,
+                  "ms": 0.8,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 339,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                }
+              }
+            },
+            {
+              "i": 1,
+              "raf": 1716.3,
+              "submit": 8.7,
+              "fence": 0,
+              "total": 8.7,
+              "gpu": null,
+              "calls": 240,
+              "triangles": 3138496,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 24,
+                  "ms": 0.3,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 339,
+                  "ms": 0,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                }
+              }
+            },
+            {
+              "i": 2,
+              "raf": 883.1,
+              "submit": 12.9,
+              "fence": 0.1,
+              "total": 13,
+              "gpu": null,
+              "calls": 240,
+              "triangles": 3138496,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 24,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 339,
+                  "ms": 0.3,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0.1,
+                  "slow": []
+                }
+              }
+            }
+          ]
+        },
+        {
+          "at": 31,
+          "pose": [
+            -965.121,
+            -395.611,
+            -39.975,
+            -0.341,
+            0.682,
+            -0.453,
+            -0.462,
+            53
+          ],
+          "lod": "micro",
+          "setup": [
+            0.8,
+            0.9,
+            0.7,
+            2.1,
+            0.6,
+            0.6,
+            0.5,
+            0.6,
+            0.5,
+            0.6,
+            0.4,
+            0.5
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 7.6,
+              "fence": 0,
+              "total": 7.6,
+              "gpu": null,
+              "calls": 157,
+              "triangles": 3047394,
+              "methods": {
+                "compile": {
+                  "calls": 5,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 16,
+                  "ms": 1.8,
+                  "slow": [
+                    [
+                      "getProgramInfoLog",
+                      1,
+                      1,
+                      1
+                    ]
+                  ]
+                },
+                "buffers": {
+                  "calls": 32,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 243,
+                  "ms": 0.1,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                }
+              }
+            },
+            {
+              "i": 1,
+              "raf": 1183.1,
+              "submit": 14,
+              "fence": 0,
+              "total": 14,
+              "gpu": null,
+              "calls": 157,
+              "triangles": 3047394,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 24,
+                  "ms": 4.7,
+                  "slow": [
+                    [
+                      "bufferSubData",
+                      24,
+                      4.7,
+                      4.5
+                    ]
+                  ]
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 243,
+                  "ms": 0.4,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                }
+              }
+            },
+            {
+              "i": 2,
+              "raf": 783.1,
+              "submit": 6.2,
+              "fence": 0,
+              "total": 6.2,
+              "gpu": null,
+              "calls": 157,
+              "triangles": 3047394,
+              "methods": {
+                "compile": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "query": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "buffers": {
+                  "calls": 24,
+                  "ms": 0,
+                  "slow": []
+                },
+                "images": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "framebuffer": {
+                  "calls": 0,
+                  "ms": 0,
+                  "slow": []
+                },
+                "draw": {
+                  "calls": 243,
+                  "ms": 0.5,
+                  "slow": []
+                },
+                "fence": {
+                  "calls": 1,
+                  "ms": 0,
+                  "slow": []
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "long": [
+        [
+          230.1,
+          123
+        ],
+        [
+          460.7,
+          557
+        ],
+        [
+          1328.6,
+          65
+        ],
+        [
+          1394.5,
+          55
+        ],
+        [
+          1451.6,
+          62
+        ],
+        [
+          1635.1,
+          270
+        ],
+        [
+          2020,
+          91
+        ],
+        [
+          2121,
+          238
+        ],
+        [
+          2559.9,
+          5672
+        ],
+        [
+          8241.9,
+          469
+        ],
+        [
+          8715.6,
+          318
+        ],
+        [
+          9035.7,
+          4535
+        ],
+        [
+          13572.3,
+          479
+        ],
+        [
+          14054.3,
+          449
+        ],
+        [
+          14504.9,
+          1722
+        ],
+        [
+          16229.5,
+          877
+        ],
+        [
+          17108.4,
+          869
+        ],
+        [
+          17978.6,
+          1178
+        ],
+        [
+          19158.4,
+          779
+        ],
+        [
+          19938.9,
+          656
+        ]
+      ]
+    }
+  ],
+  "errors": []
+}
