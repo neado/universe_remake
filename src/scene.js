@@ -2748,7 +2748,10 @@ export class AtlasScene {
     this.scene.fog = new THREE.FogExp2(biomeFogColor, 0.0044);
     const isLuna = target?.id === 'moon' && target.isMoon && !target.procedural
       && (target.systemId ?? this.state.systemSpec?.id ?? 'sol') === 'sol';
-    const sky = createExpeditionSky(biome, {
+    const cygnusSite = this.state.systemSpec === getStarSystemPreset('cygnus-binary')
+      && !target?.isMoon && (target?.id === 'cygnus-b' || target?.id === 'cygnus-c')
+      && this.seed === `${this.state.seed}:${target.id}`;
+    const sky = createExpeditionSky(biome, cygnusSite ? { observerId: target.id } : {
       observerId: isMars ? 'mars' : isLuna ? 'moon' : null,
       lunarObserverSite: isLuna ? target.lunarObserverSite : null,
       lunarEarthFactory: isLuna ? radius => planetMesh(SOLAR_BODIES.find(body => body.id === 'earth'), radius) : null,
