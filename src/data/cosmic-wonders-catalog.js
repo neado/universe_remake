@@ -523,28 +523,31 @@ export const COSMIC_WONDERS_CATALOG = Object.freeze([
     ]),
   }),
   Object.freeze({
+    // Vega c is the in-game waypoint, not an observed cause of the dip in disk brightness.
+    // https://science.nasa.gov/missions/webb/nasas-hubble-webb-probe-surprisingly-smooth-disk-around-vega/
+    // Su et al. (2024), JWST/MIRI: https://doi.org/10.3847/1538-4357/ad8cde
     id: 'vega-debris-disk',
     chapter: 'exoplanet',
     rarity: 'rare',
-    name: '织女星原行星撞击碎屑盘',
-    subtitle: '年轻蓝白主序星周围翻涌的浓密行星摇篮尘埃带',
+    name: '织女星碎屑盘',
+    subtitle: '哈勃看到细尘反射的星光，韦布探测到暖尘的红外辐射',
     systemId: 'vega',
     targetId: 'vega-c',
     isStar: false,
     isMoon: false,
     parentId: null,
     accentHex: '#8ce4f0',
-    sourceTag: '真实观测目标 · 特征示意',
+    sourceTag: '真实碎屑盘 · 行星为游戏设定',
     beaconOffset: Object.freeze([-0.26, 0.50, 0.82, 1.24]),
-    signalClue: '天琴座 25 光年外发现剧烈红外超量辐射，显示海量冰岩小体正持续碰撞。',
-    scienceNote: '织女星年龄仅 4.55 亿年且极速自转呈明显扁球体，外围冰巨星正在浓密原行星碎屑盘中清扫出壮观的尘埃沟壑。',
+    signalClue: '约 25 光年外，织女星周围的尘埃发出额外的红外辐射。',
+    scienceNote: '织女星的碎屑盘整体平滑，距恒星约 60 天文单位处略暗。哈勃和韦布未发现大行星清扫盘面的明确证据。冰巨星 Vega c 是游戏设定。',
     choices: Object.freeze([
       Object.freeze({
         id: 'safe',
-        label: '毫米波成像测绘碎屑盘清扫环隙',
+        label: '用毫米波成像测绘碎屑盘',
         tag: '稳健遥测',
         risky: false,
-        outcomeText: '清晰拍出冰巨星引力雕刻出的尘埃螺旋波，入库大量铁素体与冰晶。',
+        outcomeText: '已绘出盘中尘埃的分布图。',
         reward: Object.freeze({ ferrite: 24, oxygen: 16 }),
         credits: 230,
       }),

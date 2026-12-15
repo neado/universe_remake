@@ -265,7 +265,7 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
         ],
       }),
     ]),
-    summary: '4.55 亿年年轻蓝白星 · 双层浓密原行星碎屑盘与撞击带',
+    summary: '约 4.5 亿岁的蓝白星 · 碎屑盘有观测依据，行星与卫星为游戏设定',
   }),
 
   Object.freeze({
