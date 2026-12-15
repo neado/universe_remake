@@ -3,6 +3,13 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 const page=readFileSync(new URL('../../dist/saturn-occultation.html',import.meta.url),'utf8');
 assert(!page.includes('<!--INLINE_APP-->') && !/<script\s+src=/i.test(page));
+const installed=readFileSync(new URL('../LICENSE',import.meta.resolve('three')),'utf8');
+const notice=page.match(/<pre id="three-mit-license"[^>]*>([\s\S]*?)<\/pre>/)?.[1];
+assert(notice && installed.includes('Permission is hereby granted'));
+const entities={'&amp;':'&','&lt;':'<','&gt;':'>'};
+assert.equal(notice.replace(/&(?:amp|lt|gt);/g,token=>entities[token]),installed,
+  'offline viewer must retain the entire installed Three.js license');
+assert(!page.includes('<!--THREE_LICENSE-->'));
 const map=new Map(), drawOps=[];
 const noop=()=>{};
 const canvasCtx=new Proxy({}, {get(_t,k) {
@@ -40,4 +47,4 @@ get('phase').value='2000';get('phase').handlers.input();
 assert.equal(get('distance').value,'72,000 km');
 assert(drawOps.length>600);
 console.log(JSON.stringify({status:'PASS',actualBundledEntry:true,offline2dFallback:true,nativeButtons:true,keyboardRangePath:true,
-  webglPixels:false,drawOps:drawOps.length}));
+  fullThreeLicense:true,webglPixels:false,drawOps:drawOps.length}));
