@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import * as movement from '../src/aurora-motion.js';
 import * as survey from '../src/aurora-survey.js';
 import * as travel from '../src/lunar-link.js';
+import * as instrument from '../src/orbit-instrument.js';
 import { AtlasScene } from '../src/scene.js';
 import { advanceApproach, ORBIT_LEVEL } from '../src/scene/planet-approach.js';
 import { ExpeditionLedger } from '../src/expedition-ledger.js';
@@ -57,7 +58,7 @@ function journey(hz,reduced) {
     direction:new THREE.Vector3(),angles:new THREE.Euler(0,0,0,'YXZ'),
   });
   const bindings = {
-    ...movement,...survey,...travel,advanceApproach,ORBIT_LEVEL,terrainHeight,SOLAR_BODIES,
+    ...movement,...survey,...travel,...instrument,advanceApproach,ORBIT_LEVEL,terrainHeight,SOLAR_BODIES,
     performance:{now:()=>now},document:{pointerLockElement:null},canvas:{},state,scene,byId,
     held:new Set(),systemRequestToken:0,surfaceRequestToken:0,audio:{play:noop},
     ledger:new ExpeditionLedger({storage}),reduceFlightMotion:()=>reduced,

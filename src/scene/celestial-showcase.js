@@ -769,6 +769,7 @@ export function createJupiterAtmosphereMaterial(options = {}) {
       uTime: { value: 0 },
       uSunDir: { value: sunDirVec },
       uRedSpotLat: { value: redSpotLat },
+      uJovianBand: { value: 0 },
       uRedSpotLon: { value: redSpotLon },
       uQuality: { value: resolveQualityFactor(options.quality) },
     },
@@ -793,6 +794,7 @@ export function createJupiterAtmosphereMaterial(options = {}) {
       uniform float uTime;
       uniform vec3 uSunDir;
       uniform float uRedSpotLat;
+      uniform float uJovianBand;
       uniform float uRedSpotLon;
       uniform float uQuality;
       varying vec3 vLocalDir;
@@ -935,6 +937,24 @@ export function createJupiterAtmosphereMaterial(options = {}) {
         vec3 finalCol = cloudCol * (ambient + diffuse * 1.06);
         finalCol += vec3(0.42, 0.19, 0.08) * cloudCol * twilightBand;
         finalCol += rayleighCol * rim * (0.04 + 0.34 * sunFacing);
+
+        // J1 orbital viewer. A qualitative, uncalibrated height proxy built
+        // from this SAME evolving cloud field. Not a NASA image or a retrieval
+        // of actual heights, opacities or methane abundances. Stronger CH4
+        // absorption at 890 nm favours a higher, more diffuse cloud layer.
+        // https://www.jpl.nasa.gov/images/pia02865-jupiter-clouds-in-depth/
+        if (uJovianBand > 0.5) {
+          float strong = step(1.5, uJovianBand);
+          float highHaze = max(exp(-lat * lat * 135.0), max(polarMask, grsMask));
+          float holes = eqMask * festoon;
+          float lift = 0.15 + 0.28 * bandGate + 0.26 * mesoNoise + 0.1 * jetFilaments;
+          lift = clamp(lift + 0.42 * highHaze - 0.34 * holes, 0.03, 0.97);
+          float path = (1.0 - lift) * (0.70 + 0.30 / max(ndotv, 0.22));
+          float throughput = exp(-mix(1.15, 4.6, strong) * path);
+          float reflectance = mix(dot(cloudCol, vec3(0.34,0.44,0.22)), 0.85, strong);
+          float signal = reflectance * throughput * max(0.0, diffuse);
+          finalCol = vec3(signal * mix(1.85, 1.35, strong));
+        }
 
         gl_FragColor = vec4(finalCol, 1.0);
         #include <tonemapping_fragment>
