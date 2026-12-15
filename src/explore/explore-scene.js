@@ -5691,12 +5691,24 @@ export class ExploreScene {
               col = vec3(1.0, 0.96, 0.90) * (core + spike) + vec3(0.35, 0.78, 1.45) * jet * 1.35;
               alpha = clamp((core + spike + jet * 0.85) * smoothstep(1.0, 0.2, r), 0.0, 0.96);
             } else if (uKind == 4) {
-              // M16 创生之柱发射星云
+              // M16: staggered, eroded dust heads; a stylized gold/teal interpretation, not a survey image.
               float n = fbm(p * 4.2 + vec2(0.6, 1.2));
-              float pillars = smoothstep(0.28, 0.75, sin((p.x + n * 0.22) * 9.5) * 0.5 + 0.5) * smoothstep(-0.7, 0.45, -p.y + n * 0.35);
-              float glow = exp(-r * 2.4) * (0.45 + 0.55 * n);
-              col = mix(vec3(0.12, 0.62, 0.76), vec3(0.95, 0.56, 0.22), pillars) * glow * 1.28;
-              alpha = clamp(glow * (0.55 + pillars * 0.55) * smoothstep(1.0, 0.15, r), 0.0, 0.90);
+              float grain = fbm(vec2(p.x * 21.0 + n, p.y * 17.0 - n)) - 0.46;
+              float drift = 0.18 * (n - 0.46) - 0.034 * grain;
+              float roots = smoothstep(0.0, 0.56, -p.y);
+              float shelf = smoothstep(0.14, 0.29, p.y);
+              vec3 dx = p.x + drift - vec3(-0.267, 0.035, 0.313) + vec3(0.21, 0.30, 0.35) * p.y;
+              vec3 dy = max(p.y + drift * 0.48 + dx * vec3(0.69, -0.22, 0.32) - vec3(0.292, 0.184, 0.036), 0.0);
+              vec3 radius = vec3(0.086, 0.056, 0.051) + vec3(0.216, 0.079, 0.068) * roots + vec3(0.055, 0.0, 0.0) * shelf;
+              vec3 shape = sqrt(dx * dx + dy * dy) - radius - grain * 0.095;
+              float edge = min(shape.x, min(shape.y, shape.z));
+              float dust = 1.0 - smoothstep(-0.025, 0.026, edge);
+              float rim = exp(-abs(edge) * 45.0) * smoothstep(-0.39, 0.34, p.y);
+              float halo = exp(-r * r * 3.8) * (0.45 + n * 0.50 + grain * 0.19);
+              vec3 gas = vec3(0.12, 0.62, 0.76) * (0.135 + 0.20 * n + grain * 0.12);
+              vec3 cloud = vec3(0.95, 0.56, 0.22) * max(0.055, 0.04 + n * 0.27 + grain * 0.31);
+              col = mix(gas, cloud, dust) + vec3(1.06, 0.82, 0.48) * rim * (1.12 + grain);
+              alpha = halo * (0.60 + 0.22 * dust) * (1.0 - smoothstep(0.41, 0.88, r));
             } else if (uKind == 5) {
               // M51 涡状星系 + 伴星系 NGC 5195 潮汐桥
               vec2 q = p - vec2(-0.10, -0.04);
