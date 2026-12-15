@@ -3,11 +3,12 @@ import { isSolarSystemWorld, nextSite } from '../aurora-survey.js';
 import { createAuroraFauna } from './aurora-fauna.js';
 import { createMarsStationSurveyor } from './mars-post.js';
 import { createAuroraDock } from './aurora-dock.js';
+import { createMarsEcosphere } from './mars-ecosphere.js';
 
 const TAU = Math.PI * 2;
 
 // Ground assets are constructed in the same local frame as the approach path.
-export function createAuroraField(seed, height, sites, ship, groundContact, scene, { mars = false } = {}) {
+export function createAuroraField(seed, height, sites, ship, groundContact, scene, { mars = false, terrain = null, station = null } = {}) {
   const group = new THREE.Group();
   const [pad, ray, warden, relay] = sites;
   const solarOnly = isSolarSystemWorld(seed);
@@ -39,10 +40,13 @@ export function createAuroraField(seed, height, sites, ship, groundContact, scen
   const terminal = dock.terminal;
   terminal.position.set(relay.x, height(relay.x, relay.z, seed), relay.z);
   group.add(terminal);
+  const ecosphere = mars && terrain && station?.stationAnchor && station?.wingAnchor
+    ? createMarsEcosphere({height:(x,z)=>height(x,z,seed),sites,terrain,station}) : null;
+  if (ecosphere) group.add(ecosphere.root);
   const field = new THREE.Group();
   field.position.copy(terminal.position);
   group.add(field);
-  const veil = make(field, new THREE.SphereGeometry(54,64,32,0,TAU,0,Math.PI*.52),
+  const veil = ecosphere ? null : make(field, new THREE.SphereGeometry(54,64,32,0,TAU,0,Math.PI*.52),
     new THREE.ShaderMaterial({
       transparent:true, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending,
       uniforms:{ uTime:{value:0} },
@@ -73,7 +77,7 @@ export function createAuroraField(seed, height, sites, ship, groundContact, scen
   make(beams,new THREE.CylinderGeometry(.036,.025,43,6),ice,22);
   const temp = new THREE.Object3D();
   const fieldClock = { power: 0 };
-  return { group, update(f, player, time, dt, reduced) {
+  return { group, ecosphere, update(f, player, time, dt, reduced) {
     const low = player.altitude < 78;
     group.visible = low;
     ship.visible = !player.flying;
@@ -98,9 +102,13 @@ export function createAuroraField(seed, height, sites, ship, groundContact, scen
     const powered = f.step >= 4;
     if (!powered) fieldClock.power = 0;
     dock.update(powered ? 1 : 0, time, reduced);
-    field.visible = beams.visible = powered;
-    field.scale.setScalar(reduced ? 1 : Math.max(.01,fieldClock.power));
-    veil.material.uniforms.uTime.value = time;
+    beams.visible = powered;
+    if (ecosphere) ecosphere.update(powered ? (reduced ? 1 : fieldClock.power) : 0,time,reduced,player.altitude);
+    else {
+      field.visible=powered;
+      field.scale.setScalar(reduced ? 1 : Math.max(.01,fieldClock.power));
+      veil.material.uniforms.uTime.value = time;
+    }
     waypoint.visible = dots.visible = !f.training && (f.step > 0 || Boolean(f.navigate)) && !player.flying && !f.syncing;
     if (!waypoint.visible) return;
     waypoint.position.set(target.x,height(target.x,target.z,seed),target.z);

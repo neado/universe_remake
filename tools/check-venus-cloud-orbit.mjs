@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { AtlasScene } from '../src/scene.js';
 import { SOLAR_BODIES } from '../src/world-data.js';
 import { buildIntraSystemWarpTargets } from '../src/scene/atlas-warp-drive.js';
+import { bindVenusObservation } from '../src/ui/venus-observation.js';
 
 const venus = SOLAR_BODIES.find(p => p.id === 'venus');
 const warp = buildIntraSystemWarpTargets(null, SOLAR_BODIES).find(p => p.id === 'venus');
@@ -31,6 +32,15 @@ for (const [target, prefs] of positive) {
   const theta = primary.rotation.y;
   stage.update(32,.04,null,true);
   assert.notEqual(primary.rotation.y, theta);
+  const optics = primary.userData.venusObservation;
+  assert.equal(optics.channel,0);
+  for(const i of [1,2,0]) {
+    assert.equal(optics.setChannel(i),true);
+    assert.equal(primary.material.uniforms.uVenusChannel.value,i);
+    assert.equal(optics.channel,i);
+  }
+  for(const i of [-1,3,NaN,'2',null])assert.equal(optics.setChannel(i),false);
+  assert.equal(optics.channel,0);
   const flow = primary.material.uniforms.uFlow.value;
   assert.deepEqual(flow.toArray(),[0,0],'reduced effects freeze only the cloud flow');
   stage.update(70,.05,null,false);
@@ -61,6 +71,7 @@ const negative = [
 for (const [target,prefs] of negative) {
   const stage = build(target, prefs);
   assert(!has(stage));
+  assert(!stage.primary.userData.venusObservation && !stage.primary.material.uniforms?.uVenusChannel);
   assert(!stage.primary.userData.updateVenusClouds && !stage.primary.material.uniforms?.uFlow);
   stage.dispose();
 }
@@ -100,5 +111,43 @@ for (const [procedural,expected] of [[false,1],[false,1],[true,2],[false,3]]) {
   assert.equal(count,expected);
 }
 transitions.testStage.dispose();
+// The same real warp target used by the main catalog builds the normal
+// scene. Exercise the production controls against it through a DOM boundary.
+class Element {
+  constructor(tag){this.tag=tag;this.ownerDocument=doc;this.children=[];this.style={};this.dataset={};this.handlers={};}
+  append(...nodes){this.children.push(...nodes);}
+  setAttribute(name,value){(this.attributes??={})[name]=value;}
+  addEventListener(name,fn){this.handlers[name]=fn;}
+  select(value){this.value=value;this.handlers.change();}
+}
+const doc={createElement:tag=>new Element(tag)};
+const parent=new Element('root');
+let redraw=0;
+const panel=bindVenusObservation(parent,{floating:true,redraw:()=>redraw++});
+const actual=build(warp);
+const chart={view:'solar',data:{}};
+panel.sync(chart);
+assert.equal(parent.children.length,0,'no controls in chart mode');
+chart.view='orbit';chart.data.grandOrbit=actual;
+panel.sync(chart);
+const [block]=parent.children, [[select],status]=block.children.map(n=>n.children.length?n.children:n);
+assert.equal(select.value,'0');
+assert(status.hidden);
+select.select('1');
+assert.match(status.textContent,/模拟.*日侧紫外/);
+select.select('2');
+assert.match(status.textContent,/模拟.*夜侧近红外/);
+assert.equal(actual.primary.userData.venusObservation.channel,2);
+select.select('0');
+assert(status.hidden);
+select.select('2');
+const earth=build(SOLAR_BODIES.find(b=>b.id==='earth'));
+chart.data.grandOrbit=earth;
+panel.sync(chart);
+assert(block.hidden);
+assert.equal(actual.primary.userData.venusObservation.channel,0,'departure clears instrument');
+assert.equal(redraw,4);
+actual.dispose();earth.dispose();
+
 console.log(JSON.stringify({status:'PASS',solarPositives:positive.length,negativeScopes:negative.length,
-  mutableWarmCache:true,mutableTakeCache:true,mutableHotCache:true,opaquePasses:1,dualCloudrates:true,reduceEffectsFreeze:true,cappedPhase:true}));
+  mutableWarmCache:true,mutableTakeCache:true,mutableHotCache:true,opaquePasses:1,dualCloudrates:true,reduceEffectsFreeze:true,cappedPhase:true,scopeModeReset:true}));

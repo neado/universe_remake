@@ -15,7 +15,7 @@ const realMars={...target('mars')};
 const canonical=t=>!t.procedural&&!t.isMoon&&t.id==='mars'&&t.systemId==='sol';
 const sceneSrc=readFileSync(new URL('../scene.js',import.meta.url),'utf8');
 assert.match(sceneSrc,/const isMars = !target\?\.procedural && !target\?\.isMoon.*=== 'mars'[\s\S]{0,140}=== 'sol'/);
-assert.match(sceneSrc,/createAuroraField\(this.seed,[^\n]+\{ mars: isMars \}\)/);
+assert.match(sceneSrc,/createAuroraField\(this.seed,[^\n]+\{\s*mars:\s*isMars, terrain:genuineMars\?terrain:null, station:colonyBase.userData,\s*\}\)/);
 assert.match(sceneSrc,/createExpeditionStation\(this.seed,[^\n]+\{ mars: isMars \}\)/);
 const setup=(t, enabled)=>{
  const survey=createSurvey(t,new Set()), sc=new THREE.Scene(), ship=new THREE.Group();

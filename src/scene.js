@@ -2690,12 +2690,21 @@ export class AtlasScene {
     const cabin = cockpit();
     pilot.visible = false;
     const parked = craft();
-    const field = createAuroraField(this.seed, terrainHeight, markerSource, parked, groundContact, this.scene, { mars: isMars });
     const fadeDock = createDockFade(parked);
     const stars = distantStars(this.seed + ':surface', this.ratio, isMars ? 2300 : 1400);
     stars.visible = false;
     stars.renderOrder = -4;
     const colonyBase = createExpeditionStation(this.seed, terrainHeight, biome, { mars: isMars });
+    // Explore provides an explicit system id; the older main Star Chart
+    // retains its canonical Sol selection instead of putting it on targets.
+    const legacyMars = target?.systemId==null && !this.state.systemSpec && !this.state.currentPlanetSpec
+      && this.state.selectedPlanet==='mars' && target?.visualBody?.id==='mars'
+      && target.seed===`${this.state.seed}:mars`;
+    const genuineMars = isMars && target?.id==='mars' && (target.systemId==='sol'||legacyMars)
+      && target.procedural===false && target.isMoon===false;
+    const field = createAuroraField(this.seed, terrainHeight, markerSource, parked, groundContact, this.scene, {
+      mars:isMars, terrain:genuineMars?terrain:null, station:colonyBase.userData,
+    });
     const wildlife = createSurfaceWildlife(this.seed, biome, terrainHeight);
     const ecology = createExpeditionEcology(this.seed, biome, terrainHeight, markerSource);
     const weather = createExpeditionWeather(this.seed, biome);

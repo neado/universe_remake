@@ -35,11 +35,13 @@ export function usesVenusClouds(target, state = {}) {
 // All structure is illustrative; UV contrast is deliberately compressed.
 export function makeVenusCloudGlobe(radius) {
   const flow = new THREE.Vector2(0, 0);
+  const channel = { value: 0 };
   const globe = new THREE.Mesh(new THREE.SphereGeometry(radius, 128, 80), new THREE.ShaderMaterial({
     uniforms: {
       uLight: { value: new THREE.Vector3(1, 0, 0) },
       uDetailLevel: { value: 1 },
       uFlow: { value: flow },
+      uVenusChannel: channel,
     },
     vertexShader: /* glsl */ `
       varying vec3 vLocal, vWorldN, vEye;
@@ -54,6 +56,7 @@ export function makeVenusCloudGlobe(radius) {
       uniform vec3 uLight;
       uniform float uDetailLevel;
       uniform vec2 uFlow;
+      uniform int uVenusChannel;
       varying vec3 vLocal, vWorldN, vEye;
       ${sphereNoiseGLSL}
 
@@ -102,11 +105,54 @@ export function makeVenusCloudGlobe(radius) {
         return clamp(.62 + textureMix*(1.-.60*polar) - .30*fork + .14*polar + .05*waves, 0., 1.);
       }
 
+      // Observing channels are synthetic and uncalibrated, not a film
+      // overlay over the visible planet or a physical temperature map.
+      vec3 uvDayside(vec3 p, float mu, float facing) {
+        vec3 q=drift(p,uFlow.x,.25*(1.-smoothstep(.3,.92,abs(p.y))));
+        float broad=field3(q*vec3(4.,12.,4.)+2.68);
+        float lat=q.y+.035+.09*(broad-.5)+.045*sin(8.*q.x-3.*q.z);
+        float x=.91*q.x+.415*q.z;
+        float zone=smoothstep(-.26,.57,-.415*q.x+.91*q.z);
+        // The Y-like feature is a wave morphology on the cloud tops.
+        float trunk=exp(-167.*lat*lat)*(1.-smoothstep(-.10,.16,x));
+        float a=abs(lat)-.032-.57*max(0.,x);
+        float fork=exp(-172.*a*a)*smoothstep(-.11,.20,x);
+        float deck=clouds(p,length(fwidth(p)));
+        float dark=zone*max(trunk*.88,fork*.81);
+        float reflection=clamp(.37+.62*deck+.18*broad-dark*.66,.10,.94);
+        float light=pow(max(mu,0.),.58)*smoothstep(-.038,.14,mu);
+        vec3 falseColor=mix(vec3(.033,.018,.144),vec3(.61,.70,.99),reflection*reflection);
+        return falseColor*light*(.66+.34*sqrt(facing));
+      }
+      vec3 irNightside(vec3 p, float mu, float facing) {
+        vec3 q=drift(p,uFlow.y,.47*(1.-smoothstep(.22,.9,abs(p.y))));
+        float swell=field3(q*vec3(5.,7.,5.)+13.);
+        float curl=field3(q*vec3(11.,18.,11.)+swell*1.85);
+        float y=q.y+.092*(swell-.5)+.055*sin(q.x*6.4-q.z*3.1);
+        vec3 v=vec3(q.x,y,q.z);
+        float fine=field3(v*vec3(18.,61.,18.)+curl);
+        float polar=smoothstep(.58,.92,abs(y));
+        float thick=clamp(.14+.56*swell+.25*curl+.16*fine+.17*polar,0.,1.);
+        // Dark = thick intervening cloud, bright = more lower
+        // atmospheric emission gets through. Never draw a land map.
+        float transmission=exp(-(.29+4.55*pow(thick,1.35))/(.48+.52*sqrt(facing)));
+        float night=1.-smoothstep(-.095,.025,mu);
+        vec3 palette=mix(vec3(.51,.103,.009),vec3(1.,.82,.56),smoothstep(.065,.44,transmission));
+        return palette*pow(transmission,.8)*1.82*night;
+      }
+
       void main() {
         vec3 p = normalize(vLocal), n = normalize(vWorldN);
         vec3 eye = normalize(vEye), sun = normalize(uLight);
         float mu = dot(n,sun);
         float facing = clamp(dot(n,eye),0.,1.);
+        if(uVenusChannel!=0){
+          vec3 signal=uVenusChannel==1 ? uvDayside(p,mu,facing) : irNightside(p,mu,facing);
+          gl_FragColor=vec4(signal,1.);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+          return;
+        }
         float edge = 1.-facing;
         float footprint = length(fwidth(p));
         float deck = clouds(p,footprint);
@@ -129,6 +175,14 @@ export function makeVenusCloudGlobe(radius) {
       }`,
   }));
   globe.userData.venusCloudDeck = true;
+  globe.userData.venusObservation = {
+    get channel() { return channel.value; },
+    setChannel(value) {
+      if (value !== 0 && value !== 1 && value !== 2) return false;
+      channel.value = value;
+      return true;
+    },
+  };
   globe.userData.updateVenusClouds = (dt, reduceEffects) => {
     if (reduceEffects || !Number.isFinite(dt) || dt <= 0) return;
     flow.x = (flow.x + UPPER_RATE*dt) % TURN;
