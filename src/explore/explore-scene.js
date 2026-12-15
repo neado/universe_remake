@@ -88,6 +88,7 @@ function getSharedGLTFLoader() {
 
 import { STAR_SYSTEMS } from './explore-systems-catalog.js';
 import { LMC_TELESCOPE_PROFILE, createLmcTelescopeMaterial } from './lmc-telescope.js';
+import { createM33TelescopeMaterial } from './m33-telescope.js';
 export { STAR_SYSTEMS };
 
 export function createCygnusBridgeCurve(starPos) {
@@ -5560,8 +5561,8 @@ export class ExploreScene {
         distance: '273 万光年',
         dir: new THREE.Vector3(-0.34, -0.46, 0.82).normalize(),
         size: 255,
-        shaderKind: 0,
-        desc: '本星系群第三大星系，结构疏朗且恒星形成率极高，旋臂上点缀着众多粉红电离氢星云。',
+        shaderKind: 11,
+        desc: '本星系群第三大星系。与仙女座星系相比，中心没有明亮的核球，疏朗的蓝色旋臂间散布着粉红的电离氢区。颜色和星云位置为示意。',
       },
       {
         id: 'obs-lmc',
@@ -5610,7 +5611,9 @@ export class ExploreScene {
     for (const sp of specs) {
       sp.size = Math.round(sp.size * sizeScale);
       const vertexShader = `varying vec2 vUv; void main(){ vUv = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-      const mat = sp.shaderKind === LMC_TELESCOPE_PROFILE ? createLmcTelescopeMaterial(vertexShader) : new THREE.ShaderMaterial({
+      const mat = sp.shaderKind === LMC_TELESCOPE_PROFILE ? createLmcTelescopeMaterial(vertexShader)
+        : sp.shaderKind === 11 ? createM33TelescopeMaterial(vertexShader)
+        : new THREE.ShaderMaterial({
         uniforms: { uKind: { value: sp.shaderKind } },
         transparent: true,
         blending: THREE.AdditiveBlending,
