@@ -268,6 +268,10 @@ export function createGrandOrbitStage({
     }
   }
   lightGlobe(primary, id);
+  if (primary.userData.venusCloudDeck) {
+    updaters.push((_t, _pos, dt, reduceEffects) =>
+      primary.userData.updateVenusClouds(dt, reduceEffects));
+  }
 
   // 3) 瑞利大气层与高空动态云层
   if (scale.tier !== 'star' && !airless && !primary.userData.venusCloudDeck && !(isMoon && primary.userData.hasLimbHaze)) {
