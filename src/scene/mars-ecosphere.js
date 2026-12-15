@@ -1,5 +1,7 @@
 import * as T from 'three';
 import { surfaceCoverage, surfaceFeatureOpacity } from './planet-approach.js';
+import { MARS_POND, wetlandMasks, growMarsWetland } from './mars-eco-landscape.js';
+import { createMarsEcoFarm } from './mars-eco-farm.js';
 
 // Values are for the Mars game map, not a real life-support design.
 export const MARS_ECOSPHERE_RADIUS=54;
@@ -15,11 +17,12 @@ const streamHalf=z=>.63+.33*Math.sin(curve(z,-39,37)*Math.PI)+.33*smoothstep(Mat
 const blend=(d,r,f=.25)=>1-smoothstep(d,r-f,r+f);
 const disk=(x,z,c,r)=>blend(Math.hypot(x-c.x,z-c.z),r,.65);
 const local=(p,c)=>({x:p.x-c.x,z:p.z-c.z});
-export function marsEcoLayout({relay,pad,warden,ray,station,wing}) {
+export function marsEcoLayout({relay,pad,warden,ray,station,wing,height}) {
   const gate={x:station.x+Math.cos(-.39)*-1.82+Math.sin(-.39)*5.25,
     z:station.z-Math.sin(-.39)*-1.82+Math.cos(-.39)*5.25};
   return {relay,pad:local(pad,relay),warden:local(warden,relay),ray:local(ray,relay),
-    station:local(station,relay),wing:local(wing,relay),gate:local(gate,relay)};
+    station:local(station,relay),wing:local(wing,relay),gate:local(gate,relay),
+    sample:height?(x,z)=>height(relay.x+x,relay.z+z):null};
 }
 // Match atlas color, planted meshes and water in map space, and leave
 // original collision and physics to the terrain instead of rebuilding it.
@@ -41,8 +44,9 @@ export function marsEcoCover(x,z,map) {
   const rover=disk(x,z,map.warden,1.4), drone=disk(x,z,map.ray,1.45);
   const waterW=Math.abs(x-streamX(z));
   const waterAlong=smoothstep(z,-39,-38)*(1-smoothstep(z,35.9,37));
-  const water=blend(waterW,streamHalf(z),.17)*waterAlong;
-  const bank=blend(waterW,streamHalf(z)+.37,.23)*waterAlong;
+  const wetland=map.sample?wetlandMasks(x,z,map.sample,streamX(-8.35)):null;
+  const water=Math.max(blend(waterW,streamHalf(z),.17)*waterAlong,wetland?.water??0);
+  const bank=Math.max(blend(waterW,streamHalf(z)+.37,.23)*waterAlong,wetland?.bank??0);
   const foot=Math.max(walk,gateLink,gate,central,rover,drone);
   const service=Math.max(pad,station*.88,wing,wingLink,padLink,vehicle,bank*.94);
   const planting=inside*(1-Math.max(foot,service,water));
@@ -71,7 +75,7 @@ const materialPlan=(layout)=>{
 function applyTerrain(material,layout,tex,water) {
   const previous=material.onBeforeCompile, previousKey=material.customProgramCacheKey.bind(material);
   const key=previousKey();
-  material.customProgramCacheKey=()=>key+':mars-dome-coverage-v1';
+  material.customProgramCacheKey=()=>key+':mars-dome-coverage-v2';
   const center={value:new T.Vector2(layout.relay.x,layout.relay.z)};
   material.onBeforeCompile=function(shader,renderer) {
     previous.call(this,shader,renderer);
@@ -97,7 +101,10 @@ function applyTerrain(material,layout,tex,water) {
           float waterA=sin(ecoXZ.y*.81+sin(ecoXZ.x*1.5)*.61-uMarsWaterTime*.83);
           float waterB=sin(ecoXZ.y*2.46+ecoXZ.x*.78-uMarsWaterTime*1.43);
           float waterTone=.58+.23*waterA+.12*waterB;
+          float pond=1.0-smoothstep(.73,1.0,length((ecoXZ-vec2(${MARS_POND.x},${MARS_POND.z}))/vec2(${MARS_POND.rx},${MARS_POND.rz})));
+          float mildReflection=smoothstep(.58,.94,waterTone)*pond;
           vec3 waterWet=mix(vec3(.045,.175,.173),vec3(.148,.320,.291),waterTone);
+          waterWet=mix(waterWet,vec3(.220,.375,.331),mildReflection*.27);
           vec3 waterMat=mix(vec3(.085,.123,.095),waterWet,.72+.28*uMarsWaterPower);
           diffuseColor.rgb=mix(diffuseColor.rgb,waterMat,m.a*.98);
         }
@@ -188,19 +195,24 @@ function makeDome(layout,h) {
 }
 export function createMarsEcosphere({height,sites,terrain,station}) {
   const [pad,ray,warden,relay]=sites;
-  const layout=marsEcoLayout({relay,pad,warden,ray,station:station.stationAnchor,wing:station.wingAnchor});
+  const layout=marsEcoLayout({relay,pad,warden,ray,station:station.stationAnchor,wing:station.wingAnchor,height});
   const root=new T.Group();root.name='Mars / controlled open ecology district';
   const water={time:{value:0},power:{value:0}};
   const mask=materialPlan(layout);
   if(terrain)applyTerrain(terrain.material,layout,mask,water);
   else mask.dispose();
   const population=plantMeshes(root,layout,height);
+  const landscape=growMarsWetland(root,layout,height,(x,z)=>marsEcoCover(x,z,layout));
+  const farm=createMarsEcoFarm(station.wingAnchor);
+  station.retireMarsFarmEnvelope?.();
   const shell=makeDome(layout,height);
-  root.add(shell);let power=0;
+  root.add(shell,farm.root);let power=0;
   shell.visible=false;
   const {material:plantMaterial,...plantStats}=population;
-  const stats={...plantStats,waterDraws:0,shieldFaces:shell.geometry.index.count/3};
-  return {root,layout,stats,water,
+  for(const m of landscape.materials){m.transparent=true;m.forceSinglePass=true;}
+  const stats={...plantStats,groveBatches:landscape.batches,trees:landscape.trees,shrubs:landscape.shrubs,
+    waterDraws:0,shieldFaces:shell.geometry.index.count/3};
+  return {root,layout,stats,water,farm,landscape,
     sample(position){return sampleMarsEcoZone(position,relay,power);},
     update(nextPower,time,reduced,altitude=0){
       power=clamp(nextPower,0,1);
@@ -208,6 +220,8 @@ export function createMarsEcosphere({height,sites,terrain,station}) {
       root.visible=art>.003;
       shell.visible=power*art>.02;shell.material.uniforms.uPower.value=power*art;
       plantMaterial.opacity=art;
+      for(const m of landscape.materials)m.opacity=art;
+      farm.update(time,power,reduced,art);
       water.power.value=power;
       water.time.value=reduced?0:time*.82;
     },
