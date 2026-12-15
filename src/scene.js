@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { marsSurface, europaSurface, saturnWeather } from './scene/planet-surfaces.js';
+import { isMainSaturn, saturnMainRingsGLSL, SATURN_RING_INNER_RATIO, SATURN_RING_OUTER_RATIO } from './scene/saturn-main-rings.js';
 import { callistoSurface } from './scene/callisto-surface.js';
 import { createWorldMaterial, resolveWorldSurface } from './scene/exoplanet-surfaces.js';
 import { createOuterMaterial, resolveOuterSurface } from './scene/outer-worlds.js';
@@ -748,7 +749,9 @@ function planetMesh(body, displayRadius) {
       // Ten turns preserve the integer and tenths-frequency trigonometric phases.
       uSeed: { value: (hashSeed(body.id) * .000017) % (20 * Math.PI) },
       uLight: { value: new THREE.Vector3(0, 1, 0) },
-      uRingSpan: { value: new THREE.Vector2(1.38 / 1.10, 1.17 / 1.10) },
+      uRingSpan: { value: isMainSaturn(body)
+        ? new THREE.Vector2(SATURN_RING_INNER_RATIO, SATURN_RING_OUTER_RATIO - SATURN_RING_INNER_RATIO)
+        : new THREE.Vector2(1.38 / 1.10, 1.17 / 1.10) },
       uDetailLevel: { value: 1.0 },
       uWeatherTime: { value: 0 },
     },
@@ -789,7 +792,7 @@ function planetMesh(body, displayRadius) {
       const float uJovian = ${body.id === 'jupiter' ? '1.0' : '0.0'};
       uniform float uIce;
       uniform float uSeed;
-      const float uRingShadow = ${body.id === 'saturn' ? '1.0' : '0.0'};
+      ${isMainSaturn(body) ? '#define SATURN_MAIN_RING_SHADOW\n' + saturnMainRingsGLSL : ''}
       uniform vec2 uRingSpan;
       uniform float uDetailLevel;
       uniform float uWeatherTime;
@@ -972,28 +975,22 @@ function planetMesh(body, displayRadius) {
         float bumpNdl = dot(n, L);
         float sphereShadow = smoothstep(-0.08, 0.14, rawNdl);
         float light = max(0.0, bumpNdl) * sphereShadow;
-        // 土星光环投射到行星球体表面的带状阴影（含卡西尼环缝阳光透射走廊）
-        if (uRingShadow > 0.5) {
-          vec3 Nring = normalize(vRingNormal);
-          float denom = dot(L, Nring);
-          if (abs(denom) > 0.002) {
-            float tHit = -dot(vWorldOffset, Nring) / denom;
-            if (tHit > 0.0 && rawNdl > -0.06) {
-              vec3 hitPos = vWorldOffset + L * tHit;
-              float rNorm = length(hitPos) / max(length(vWorldOffset), .00001);
-              float ru = (rNorm - uRingSpan.x) / uRingSpan.y;
-              if (ru > 0.0 && ru < 1.0) {
-                float cBand = .24 * smoothstep(.04,.06,ru) * (1. - smoothstep(.20,.225,ru));
-                float bBand = (.67 + .04*sin(ru*116.)) * smoothstep(.215,.235,ru) * (1. - smoothstep(.562,.575,ru));
-                float aBand = .51 * smoothstep(.632,.648,ru) * (1. - smoothstep(.914,.926,ru));
-                float enckeMask = smoothstep(.003,.0095,abs(ru - .855));
-                float ringOcc = clamp(cBand + bBand + aBand * enckeMask, 0.0, 0.84);
-                float sunGate = smoothstep(-0.02, 0.09, rawNdl);
-                light *= (1.0 - ringOcc * sunGate);
-              }
-            }
+        #ifdef SATURN_MAIN_RING_SHADOW
+          // Use the disk's same Saturn-radius profile. Only the direct beam is
+          // shadowed; the existing atmospheric and ambient term still fills the bands.
+          vec3 ringPole = normalize(vRingNormal);
+          float sunElevation = dot(L, ringPole);
+          float safeMu = max(abs(sunElevation), .001);
+          float hitDistance = -dot(vWorldOffset, ringPole) / (sunElevation < 0.0 ? -safeMu : safeMu);
+          vec3 ringHit = vWorldOffset + L * hitDistance;
+          float rho = length(ringHit) / max(length(vWorldOffset), .00001);
+          // Derivatives stay outside the divergent receiver/shadow branch.
+          float ringFilterWidth = min(.021, fwidth(rho) * .55);
+          if (abs(sunElevation) > .001 && hitDistance > 0.0 && rawNdl > 0.0) {
+            float tau = saturnOpticalDepth(rho, ringFilterWidth);
+            light *= exp(-tau / max(.13, abs(sunElevation)));
           }
-        }
+        #endif
         float sunFacing = smoothstep(-0.16, 0.32, rawNdl);
         float edge = pow(1.0 - max(0.0, dot(baseN, V)), 3.0);
 
@@ -2407,9 +2404,10 @@ export class AtlasScene {
       spinPivot.add(model);
       object.add(spinPivot, marker);
       if (body.id === 'saturn' || (procedural && body.hasRing && body.kind === 'gas-giant')) {
-        model.material.uniforms?.uRingSpan?.value.set(1.38 / 1.10, 1.17 / 1.10);
+        if (!isMainSaturn(body)) model.material.uniforms?.uRingSpan?.value.set(1.38 / 1.10, 1.17 / 1.10);
         framingRadius = body.radius * 2.55;
         const saturnSys = createSaturnRingSystem({
+          saturnOptics: isMainSaturn(body),
           dustTint: procedural ? body.color : undefined,
           innerRadius: body.radius * 1.38,
           outerRadius: body.radius * 2.55,
@@ -3846,11 +3844,15 @@ export class AtlasScene {
         else this.offset.set(1, 0, 0);
         model.userData.iceGiantShowcase.update(fxDt, { sunDir: this.offset, quality: this.qualityTier ?? 'high' });
       }
-      if (model.userData.saturnRingShowcase) {
+      const ringShowcase = model.userData.saturnRingShowcase;
+      if (ringShowcase) {
+        // The ring controller reads its world center and scale before rendering.
+        // Refresh only Saturn's moved/scaled ancestor chain, not the whole solar scene.
+        if (!procedural && isMainSaturn(body)) ringShowcase.group.parent?.updateWorldMatrix(true, false);
         this.offset.copy(object.position).negate();
         if (this.offset.lengthSq() > 1e-6) this.offset.normalize();
         else this.offset.set(1, 0, 0);
-        model.userData.saturnRingShowcase.update(fxDt, {
+        ringShowcase.update(fxDt, {
           cameraPos: this.camera.position,
           sunDir: this.offset,
           quality: this.qualityTier ?? 'high',
