@@ -7,7 +7,7 @@ import { LAYOUT, createJourney, interaction, advance, use } from './journey.mjs'
 import { cameraClearance,createDirectionInput,dragView,LEVEL_VIEW,NUDGE_SECONDS,updateLook,viewFacing,worldMove } from './controls.mjs';
 
 import { buildLaunchHallArt, LAUNCH_HALL_COLORS } from './launch-hall-art.mjs';
-import { approachTravelerYaw,createCityTraveler } from './traveler.mjs';
+import { approachTravelerYaw,createCityTraveler,travelerStride } from './traveler.mjs';
 
 const { end } = LAYOUT;
 const scene=new T.Scene();
@@ -231,7 +231,7 @@ function present() {
   if(traveler.visible){
     traveler.position.set(state.x,0,state.z);traveler.rotation.y=travelerYaw;
     travelerRig.pose({phase:stridePhase,effort:T.MathUtils.clamp(speed/2.15,0,1),
-      sideMove:gaitSide,forwardMove:gaitForward});
+      sideMove:gaitSide,forwardMove:gaitForward,speed});
   }
   camera.lookAt(offset.copy(camera.position).addScaledVector(aim,6));
   train.position.z=(clock*6.25%72)-29.1;r.render(scene,camera);
@@ -250,7 +250,7 @@ function frame(time){
   const before=state;movement(side,forward,dt);
   const travelled=Math.hypot(state.x-before.x,state.z-before.z);
   speed=T.MathUtils.lerp(speed,dt?travelled/dt:0,.24);
-  stridePhase=(stridePhase+travelled/(.94+.42*speed))%1;
+  stridePhase=(stridePhase+travelled/travelerStride(speed).meters)%1;
   const moveLength=Math.max(.001,Math.hypot(side,forward)), blend=1-Math.exp(-dt*11);
   gaitSide=T.MathUtils.lerp(gaitSide,side/moveLength,blend);
   gaitForward=T.MathUtils.lerp(gaitForward,forward/moveLength,blend);

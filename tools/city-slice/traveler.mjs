@@ -7,6 +7,10 @@ const FORWARD=new T.Vector3(0,0,1), DOWN=new T.Vector3(0,-1,0);
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const sCurve=t=>t*t*(3-2*t);
+export function travelerStride(speed){
+  const pace=clamp((speed-.55)/2.85,0,1);
+  return {meters:lerp(.73,1.35,pace),plant:lerp(.64,.50,pace)};
+}
 export function approachTravelerYaw(current,target,seconds){
   const dt=clamp(seconds,0,.05), difference=Math.atan2(Math.sin(target-current),Math.cos(target-current));
   const step=clamp(difference*(1-Math.exp(-dt*15)),-dt*7,dt*7);
@@ -30,7 +34,12 @@ function decodeSection(name,pigment){
       const value=p.charCodeAt(i+k)+256*p.charCodeAt(i+k+1);
       point.push((value>=32768?value-65536:value)/8192);
     }
-    if(name==='head'&&point[1]<1.531)point[1]-=(1-clamp((point[1]-1.508)/.023,0,1))*.028;
+    if(name==='head'&&point[1]<1.531){
+      // Extend the posterior neck boundary beneath the fitted collar.
+      // Keep the authored anterior jaw and chin geometry completely intact.
+      const posterior=clamp((.061-point[2])/.029,0,1);
+      point[1]-=(1-clamp((point[1]-1.508)/.023,0,1))*.028*posterior;
+    }
     xyz.push(...point);
     if(pigment)colors.push(...pigment(point).toArray());
   }
@@ -134,6 +143,11 @@ export function createCityTraveler(){
     [1.440,sharp,sharp],[1.444,.068,.058,-.008],[1.470,.059,.052,-.007],
     [1.493,.054,.047,-.009],[1.495,.053,.045,-.009],
   ],16),'inner','LowFoldedStandCollar',upper);
+  // The shallow skin collar insert closes only the cropped throat surface;
+  // it sits behind the real chin and does not alter cheek/jaw geometry.
+  add(rings([[1.470,.041,.037,-.011],[1.490,.045,.046,-.004],
+    [1.507,.043,.052,.003],[1.528,.039,.052,.003],
+    [1.542,.035,.048,.003],[1.546,sharp,sharp,.003]],16),'skin','TailoredThroatInsert',head);
   // Reconstructed anatomical features from the CC0 base mesh. The face,
   // ears and neck are continuous geometry, with pigment at actual features.
   add(decodeSection('head',([x,y,z])=>{
@@ -222,23 +236,25 @@ export function createCityTraveler(){
   });
   const hip=new T.Vector3(),ankle=new T.Vector3(),delta=new T.Vector3(),bend=new T.Vector3(),knee=new T.Vector3(),v=new T.Vector3();
   const orient=(mesh,a,b)=>{mesh.position.copy(a);v.subVectors(b,a).normalize();mesh.quaternion.setFromUnitVectors(DOWN,v);};
-  function pose({phase=0,effort=0,sideMove=0,forwardMove=1}={}){
+  function pose({phase=0,effort=0,sideMove=0,forwardMove=1,speed=2.15}={}){
     const energy=clamp(effort,0,1), yawPhase=phase*Math.PI*2, bob=-.013+(Math.sin(yawPhase*2)*.015+.013)*energy;
     upper.position.y=bob;head.position.y=bob;upper.rotation.y=Math.sin(yawPhase)*.066*energy;
     upper.rotation.x=.025*energy*forwardMove;
-    const travel=(.46+.12*energy)*(forwardMove>=0?1:.83); // heel-to-plant range at full gait
+    const {meters,plant}=travelerStride(speed),travel=meters*plant;
+    // Through the planted phase the foot moves backward in model space by
+    // exactly the ground distance advanced. The easing applies in the air.
     for(let i=0;i<legs.length;i++){
       const {side,thigh,calf,kneeCover,foot}=legs[i],t=((phase+i*.5)%1+1)%1;
-      const walk=t<.61?t/.61:(t-.61)/.39;
-      const stride=t<.61?.5-walk:sCurve(walk)-.5;
-      const lift=t<.61?0:Math.sin(Math.PI*walk)**1.42*.104;
-      hip.set(side*.083,.917+bob-.012*energy,0);
+      const walk=t<plant?t/plant:(t-plant)/(1-plant);
+      const stride=t<plant?.5-walk:sCurve(walk)-.5;
+      const lift=t<plant?0:Math.sin(Math.PI*walk)**1.42*.104;
+      hip.set(side*.083,.917+bob-.030*energy,0);
       const floor=lift*energy;
-      const px=side*.094+sideMove*travel*stride*energy*.70;
+      const px=side*.094+sideMove*travel*stride*energy;
       const pz=side*.027+forwardMove*travel*stride*energy;
       foot.position.set(px,floor,pz);
       foot.rotation.y=side*.064+sideMove*.13*energy;
-      foot.rotation.x=t<.61?0:Math.sin(Math.PI*walk*2)*.10*energy;
+      foot.rotation.x=t<plant?0:Math.sin(Math.PI*walk*2)*.10*energy;
       ankle.set(px,.076+floor,pz-.012);
       delta.subVectors(ankle,hip);
       const d=clamp(delta.length(),Math.abs(L1-L2)+.005,L1+L2-.002);
