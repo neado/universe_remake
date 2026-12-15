@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync,readFileSync } from 'node:fs';
 import { Box3,Vector3 } from 'three';
 import { approachTravelerYaw, createCityTraveler,TRAVELER_HEIGHT } from './traveler.mjs';
 
@@ -38,4 +39,17 @@ test('turn intent takes the short arc and visibly settles without affecting the 
  assert(approachTravelerYaw(0,Math.PI,1/60)<.118,'no instantaneous body pop');
  for(let i=0;i<60;i++)a=approachTravelerYaw(a,target,1/60);
  assert(Math.abs(a-target)<.00001);
+});
+
+test('raw city HTML import map resolves every traveler module from the filesystem',()=>{
+ const html=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+ const source=readFileSync(new URL('./traveler.mjs',import.meta.url),'utf8');
+ const imports=JSON.parse(html.match(/<script type="importmap">([^<]+)<\/script>/u)[1]).imports;
+ const direct=[...source.matchAll(/^import .*? from '([^']+)';/gm)].map(item=>item[1]);
+ assert(direct.length>=2);
+ for(const module of direct){
+  const prefix=Object.keys(imports).find(key=>key.endsWith('/')&&module.startsWith(key));
+  const path=imports[module]??(prefix?imports[prefix]+module.slice(prefix.length):null);
+  assert(path&&existsSync(new URL(path,import.meta.url)),module);
+ }
 });

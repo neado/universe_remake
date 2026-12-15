@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 // Local, textureless civilian transit clothing; no combat/EVA rig dependency.
 export const TRAVELER_HEIGHT=1.75;
