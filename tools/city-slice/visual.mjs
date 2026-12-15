@@ -2,11 +2,13 @@ import * as T from 'three';
 import { portColor, portMaterial } from '../../src/explore/elysanthem-design.js';
 import { buildMaglevTrainGroup } from '../../src/explore/elysanthem-transit.js';
 import { sampleTerrainAt } from '../../src/explore/ring-biosphere-layout.js';
-import { LAYOUT, FIXTURES, createJourney, interaction, advance, use } from './journey.mjs';
+import { LAYOUT, createJourney, interaction, advance, use } from './journey.mjs';
 
 import { cameraClearance,createDirectionInput,dragView,LEVEL_VIEW,NUDGE_SECONDS,updateLook,viewFacing,worldMove } from './controls.mjs';
 
-const { gate, gap, panelTravel, start, end } = LAYOUT;
+import { buildLaunchHallArt, LAUNCH_HALL_COLORS } from './launch-hall-art.mjs';
+
+const { end } = LAYOUT;
 const scene=new T.Scene();
 scene.background=new T.Color('#93b5bf');
 scene.fog=new T.FogExp2('#91b0ba',.00163);
@@ -38,63 +40,25 @@ function localPort(key, roughness) {
   m.emissiveIntensity=.10;
   return m;
 }
-const pearl=localPort('PearlSilk',.51), edge=localPort('GoldFrame',.49);
+const pearl=localPort('PearlSilk',.51);
 const shade=make('#293e45'), trim=make('#53646a',{metalness:.29,roughness:.51});
 const paving=make('#788283'), slab=make('#9aa69e'), dark=make('#34484d'), seam=make('#475555');
-const turn=make('#d9bb7e',{emissive:'#edc474',emissiveIntensity:.3});
-const go=make('#68d1c2',{emissive:'#65c9c2',emissiveIntensity:.24});
 const coast=make('#435e65',{metalness:.15,roughness:.48});
-const letters=make('#2e4550',{roughness:.68});
 const mesh=(g,mat,root=scene)=>{const m=new T.Mesh(g,mat);root.add(m);return m;};
 const box=(mat,x,y,z,w,h,d,root)=>{const m=mesh(new T.BoxGeometry(w,h,d),mat,root);m.position.set(x,y,z);return m;};
 
-// A sloped plate over the rail vestibule carries its broad face from two
-// service roots. The lookout remains uncovered, not a copy of the H02 arc.
-const cameraSolids=[];
-const obstruction=(...a)=>{const m=box(...a);cameraSolids.push(m);return m;};
-function roof() {
-  const v=[],ix=[];
-  const seg=32, lanes=6;
-  for(const sign of [0,1]) {
-    const offset=v.length/3;
-    for(let i=0;i<=seg;i++) for(let j=0;j<=lanes;j++){
-      const t=i/seg,s=j/lanes,x=-3.36+6.72*t,z=2.19+s*8.31+.72*Math.sin(t*Math.PI)*(1-s);
-      const y=3.12+t*.72+.52*Math.sin(t*Math.PI) + .10*s + sign*(.14+.12*t);
-      v.push(x,y,z);
-      if(i<seg&&j<lanes){
-        const a=offset+i*(lanes+1)+j,b=a+lanes+1;
-        ix.push(a,a+1,b,a+1,b+1,b);
-      }
-    }
-  }
-  const n=(seg+1)*(lanes+1);
-  for(let i=0;i<seg;i++)for(const j of [0,lanes]){
-    const a=i*(lanes+1)+j,b=a+lanes+1;
-    ix.push(a,b,a+n,b,b+n,a+n);
-  }
-  for(const i of [0,seg])for(let j=0;j<lanes;j++){
-    const a=i*(lanes+1)+j;
-    ix.push(a,a+1,a+n,a+1,a+n+1,a+n);
-  }
-  const g=new T.BufferGeometry();
-  g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();
-  const m=pearl.clone();m.side=T.DoubleSide;
-  return mesh(g,m);
-}
-const roofMesh=roof();
-for(const p of FIXTURES.supports){
-  const leg=obstruction(pearl,p.x,p.y,p.z,p.w,p.height,p.d);
-  leg.rotation.z=p.lean;
-  const b=p.pedestal;
-  obstruction(shade,b.x,.27,b.z,b.w,.56,b.d);
-}
-box(turn,3.185,3.57,6.19,.041,.042,6.21);
+// Keep the shared deck/rail; the folded roof, wall, gate, seating and
+// wayfinding are now one module with matching visible camera blockers.
+const hall=buildLaunchHallArt();
+scene.add(hall.group);
+const cameraStops=[...hall.cameraSolids];
+const obstruction=(...a)=>{const m=box(...a);cameraStops.push(m);return m;};
 box(dark,0,-.36,.25,6.8,.59,20.50);
 obstruction(paving,0,-.082,.25,6.80,.163,20.50);
 box(slab,-1.85,-.001,-5.05,2.60,.003,9.5);
 for(let z=-9.04;z<10.2;z+=2.28) box(seam,0,.0015,z,6.77,.003,.021);
 box(seam,.02,.005,-4.43,.088,.008,8.73);
-box(turn,.02,.011,-1.26,.087,.004,1.93);
+box(make(LAUNCH_HALL_COLORS.amber),.02,.011,-1.26,.087,.004,1.93);
 box(dark,3.26,-.72,.25,.75,1.15,20.5);
 box(dark,-2.3,-1.08,5.5,.74,1.83,4.9);
 for(const x of [-3.32,3.32]){
@@ -104,57 +68,6 @@ for(const x of [-3.32,3.32]){
 }
 box(dark,0,.059,end+.07,6.64,.12,.11);
 obstruction(trim,0,.96,end+.07,6.64,.057,.081);
-
-// Seated scale in the public space and a second bench in the vestibule.
-for(const {x,z,w,d} of FIXTURES.seats){
-  box(dark,x-.035,.193,z,.16,.38,d-.14);
-  obstruction(pearl,x,.420,z,w,.110,d);
-}
-obstruction(pearl,0,2.62,gate,6.76,.33,.33); 
-for(const side of [-1,1]){
-  const x=side*(3.39+gap/2)*.5;
-  obstruction(pearl,x,1.193,gate,3.39-gap/2,2.386,.222);
-  box(trim,side*(gap/2+.016),1.223,gate-.133,.065,2.41,.045);
-  box(shade,x,.087,gate-.14,3.39-gap/2,.176,.086);
-}
-const doorWidth=gap/2;
-const gates=[-1,1].map(side=>{
-  const p = new T.Group();
-  p.position.z=gate;scene.add(p);
-  box(trim,0,1.20,0,doorWidth,2.35,.122,p);
-  box(shade,0,.57,-.072,doorWidth-.07,.88,.029,p);
-  box(turn,-side*(doorWidth/2-.083),1.36,-.079,.029,.52,.041,p);
-  return p;
-});
-const pin=box(turn,1.34,1.467,gate-.163,.16,.090,.023);
-const lobbyPin=box(turn,-.61,1.065,7.54,.20,.11,.045);
-const counter=FIXTURES.counter;
-obstruction(dark,counter.x,.51,counter.z,counter.w-.09,1.03,counter.d-.10);
-obstruction(pearl,counter.x,1.045,counter.z,counter.w,.085,counter.d);
-box(turn,-.61,.008,7.34,.80,.008,.12);
-box(shade,1.24,1.324,gate-.163,.14,.46,.022);
-
-// Pixel text is baked once into two little transparent textures. No font
-// downloads and no re-layout in the render loop; accessible status is in DOM.
-function placard(label, x,y,z,w,h) {
-  const c=document.createElement('canvas');c.width=448;c.height=96;
-  const cx=c.getContext('2d');
-  cx.fillStyle='#263842';cx.fillRect(0,0,c.width,c.height);
-  cx.fillStyle='#f0eee7';cx.font='600 41px system-ui, "Microsoft YaHei", sans-serif';
-  cx.textBaseline='middle';cx.fillText(label,23,48,405);
-  const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;
-  const m=mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tex}));
-  m.position.set(x,y,z);m.rotation.y=Math.PI;
-}
-placard('前往发射接驳  →',.02,2.61,gate-.173,2.25,.42);
-placard('出发事项 · 核验台',1.80,1.32,gate-.121,1.07,.255);
-placard('发射接驳前厅',-.48,2.54,9.465,2.66,.54);
-box(pearl,-.48,2.545,9.57,3,.64,.18);
-for(const x of [-1.57,.61]) {
-  const t=(x+3.36)/6.72;
-  const roofY=3.12+.72*t+.52*Math.sin(Math.PI*t)+.088;
-  box(trim,x,(roofY+2.83)*.5,9.57,.044,roofY-2.78,.048);
-}
 
 // Track is below the clear civic railing; the new pickup polygon never
 // enters the train path. This is the real local Pearl Hull mesh.
@@ -205,10 +118,6 @@ const input = createDirectionInput(), lookKeys=new Set();
 const viewButton=document.getElementById('view');
 const readout=document.getElementById('readout'),button=document.getElementById('use');
 const capture=new URLSearchParams(location.search);
-const cameraStops = [roofMesh];
-for(const solid of cameraSolids) cameraStops.push(solid);
-for(const p of gates) cameraStops.push(...p.children);
-
 // Compact non-interactive walker showing scale and body facing. Character
 // art and collision stay unchanged outside the isolated departure fixture.
 const traveler=new T.Group();
@@ -261,7 +170,7 @@ for(const evt of ['pointerup','pointercancel','lostpointercapture']){
 }
 const draw=()=>{
   const choice=interaction(state);
-  const text=state.complete?'已抵达发射接驳前厅。本段结束，未进入正式发射流程。'
+  const text=state.complete?(state.z<LAYOUT.gate-.316?'已确认抵达，现已原路返回住区。未进入正式发射流程。':'已抵达发射接驳前厅。本段结束，未进入正式发射流程。')
     :state.passed?'你已穿过闸门。沿导向线到接驳台确认抵达。'
     :state.door==='open'?'核验通过。门已打开，请亲自通过。'
     :state.door==='opening'?'正在打开实体闸门。'
@@ -310,10 +219,7 @@ const aim=new T.Vector3(),right=new T.Vector3(),rayStart=new T.Vector3();
 const raycaster=new T.Raycaster();
 let moveStride=0,speed=0;
 function present() {
-  const ease=state.panel*state.panel*(3-2*state.panel);
-  for(let i=0;i<gates.length;i++) gates[i].position.x=(i?-1:1)*(doorWidth/2+panelTravel*ease);
-  pin.material=state.door==='open'?go:turn;
-  lobbyPin.material=state.complete?go:turn;
+  hall.update(state);
   const look=viewFacing(view);
   aim.set(look.x,look.y,look.z);
   origin.set(state.x,1.37,state.z);
