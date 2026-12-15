@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>远汐调度台 · ATLAS DRIFT</title>
+<link rel="stylesheet" href="./relay-board.css">
+<script type="module" src="./relay-board.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#commands">跳到调度操作</a>
+<main class="shell">
+<header class="mast">
+  <div class="brand"><span class="stamp" aria-hidden="true">∴</span><span>ATLAS DRIFT <small>／ 远汐协议</small></span></div>
+  <span class="tag"><b></b> 独立演练 <span>· 非正式航线</span></span>
+</header>
+<section class="intro" aria-labelledby="title">
+  <p class="eyebrow">FAR TIDE / RELIEF DISPATCH</p>
+  <h1 id="title">远汐调度台</h1>
+  <p>把精密芯送到远汐堡垒。有人在等这一班轮换船，也有人只想先收到一句平安。</p>
+</section>
+<div class="grid">
+  <section class="map panel" aria-labelledby="map-title">
+    <header class="panel-header"><span class="index">01</span><div><h2 id="map-title">救援航路</h2><p>示意图，不按距离比例绘制</p></div><span class="lozenge" id="link">读取中</span></header>
+    <div class="corridor">
+      <div class="main-line"><span aria-hidden="true"></span><strong id="main-route"></strong></div>
+      <ol id="route">
+        <li data-point="origin"><i></i><strong>母银河港</strong><small>货运出发</small></li>
+        <li data-point="hub"><i></i><strong>邻河枢纽</strong><small>跨河系 · 干线</small></li>
+        <li data-point="anchor"><i></i><strong>外锚地</strong><small>恒星际 · 辅线</small></li>
+        <li data-point="fortress"><i></i><strong>远汐堡垒</strong><small>同系 · 短驳</small></li>
+      </ol>
+    </div>
+    <dl class="readings">
+      <div><dt>观测置信</dt><dd id="alert"></dd></div>
+      <div><dt>收货</dt><dd id="receipt"></dd></div>
+      <div><dt>断联权力</dt><dd id="authority"></dd></div>
+    </dl>
+  </section>
+  <section class="reserve panel" aria-labelledby="reserve-title">
+    <header class="panel-header"><span class="index">02</span><div><h2 id="reserve-title">本轮储备</h2><p>不挪用维生与救援</p></div></header>
+    <p class="meter"><strong id="available"></strong><span> 格可调度</span></p>
+    <div id="meter" class="ticks" aria-hidden="true"></div>
+    <dl class="budget">
+      <div><dt>维生底线</dt><dd id="keep-life"></dd></div>
+      <div><dt>救援底线</dt><dd id="keep-rescue"></dd></div>
+      <div><dt>已用</dt><dd id="spent"></dd></div>
+    </dl>
+    <p class="budget-time"><span id="shift"></span><span id="temporary"></span></p>
+  </section>
+  <section class="dispatch panel" aria-labelledby="dispatch-title">
+    <header class="panel-header"><span class="index">03</span><div><h2 id="dispatch-title">签发指令</h2><p>可查询受限操作的原因，不耗储备</p></div><button type="button" class="reset" id="reset">重开演练</button></header>
+    <div id="commands" tabindex="-1"></div>
+    <noscript>此独立演练需要 JavaScript，不会修改游戏存档。</noscript>
+  </section>
+  <section class="support panel" aria-labelledby="support-title">
+    <header class="panel-header"><span class="beacon" aria-hidden="true">◈</span><div><h2 id="support-title">静桩 <small>调度辅助</small></h2><p>只读规则辅助，不代你决策</p></div></header>
+    <div class="advisor" id="advisor" role="status" aria-atomic="true"><strong id="advice-title"></strong><p id="advice"></p></div>
+    <dl class="detail">
+      <div><dt>资材</dt><dd id="materials"></dd></div>
+      <div><dt>交还记录</dt><dd id="handover"></dd></div>
+    </dl>
+  </section>
+</div>
+<section class="ledger panel" aria-labelledby="ledger-title">
+  <header class="panel-header"><span class="index">04</span><div><h2 id="ledger-title">调度日志</h2><p>最新记录在前 · 本标签页可回访</p></div></header>
+  <ol id="events"></ol>
+</section>
+<footer><span>远汐舰线 · 物资互救协议</span><span>规则演练 / 不写游戏存档 / 不创建领地</span></footer>
+</main>
+</body>
+</html>
