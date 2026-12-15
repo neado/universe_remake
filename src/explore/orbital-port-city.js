@@ -731,6 +731,22 @@ export function* buildPortCityBatches({
     );
     const useSilkForPearl = name === 'Arch_TrefoilSanctum';
     const targetParent = MESO_ARCHETYPES.has(name) ? mesoGroup : microGroup;
+    let sectorIndices;
+
+    // High-density static structures were instanced all the way round the
+    // ring: their one shared bounding sphere prevents the renderer dropping
+    // whole districts off camera. Split just the biggest opaque micro batches.
+    function getSectorIndices() {
+      if (sectorIndices) return sectorIndices;
+      const sectorCount = 24; // 15°; 10° tiles saved more triangles but raised draw calls near the berth.
+      const sectors = Array.from({ length: sectorCount }, () => []);
+      for (let i = 0; i < matrices.length; i++) {
+        const position = matrices[i].elements;
+        const turn = Math.atan2(position[14], position[12]) / (2 * Math.PI) + .5;
+        sectors[Math.min(sectorCount - 1, Math.floor(turn * sectorCount))].push(i);
+      }
+      return sectorIndices = sectors.filter(sector => sector.length);
+    }
 
     for (const part of parts) {
       let mat = (useSilkForPearl && part.kind === 'pearl')
@@ -743,27 +759,39 @@ export function* buildPortCityBatches({
         if (part.kind === 'gold') mat = terminalGold;
       }
 
-      const inst = new THREE.InstancedMesh(part.geometry, mat, matrices.length);
-      for (let i = 0; i < matrices.length; i += 1) {
-        inst.setMatrixAt(i, matrices[i]);
-        if (isUrbanFabric && part.kind === 'pearl') {
-          const axY = matrices[i].elements[13];
-          const axDist = Math.abs(axY);
-          const pick = (i * 7 + Math.floor((axY + HALF_W) * 3)) % 5;
-          let col = pearlZoneTints.pearlSilk;
-          if (axDist < 42.0) {
-            col = pick < 3 ? pearlZoneTints.warmIvory : pearlZoneTints.pearlSilk;
-          } else if (axDist > 88.0) {
-            col = pick < 2 ? pearlZoneTints.platinumMist : pearlZoneTints.pearlSilk;
-          } else {
-            col = pick === 0 ? pearlZoneTints.warmIvory : (pick === 4 ? pearlZoneTints.platinumMist : pearlZoneTints.pearlSilk);
+      const vertexCount = part.geometry.index?.count ?? part.geometry.attributes.position.count;
+      const packBySector = targetParent === microGroup && matrices.length >= 128
+        && vertexCount * matrices.length >= 90000 // 30k triangle submissions
+        && !mat.transparent && !(mat.transmission > 0) && mat.depthWrite && mat.depthTest;
+      const tiles = packBySector ? getSectorIndices() : null;
+      for (const sector of tiles?.length > 1 ? tiles : [null]) {
+        const count = sector ? sector.length : matrices.length;
+        const inst = new THREE.InstancedMesh(part.geometry, mat, count);
+        for (let slot = 0; slot < count; slot++) {
+          // Colour takes the original index so a boundary doesn't change it.
+          const i = sector ? sector[slot] : slot;
+          inst.setMatrixAt(slot, matrices[i]);
+          if (isUrbanFabric && part.kind === 'pearl') {
+            const axY = matrices[i].elements[13];
+            const axDist = Math.abs(axY);
+            const pick = (i * 7 + Math.floor((axY + HALF_W) * 3)) % 5;
+            let col = pearlZoneTints.pearlSilk;
+            if (axDist < 42.0) {
+              col = pick < 3 ? pearlZoneTints.warmIvory : pearlZoneTints.pearlSilk;
+            } else if (axDist > 88.0) {
+              col = pick < 2 ? pearlZoneTints.platinumMist : pearlZoneTints.pearlSilk;
+            } else {
+              col = pick === 0 ? pearlZoneTints.warmIvory : (pick === 4 ? pearlZoneTints.platinumMist : pearlZoneTints.pearlSilk);
+            }
+            inst.setColorAt(slot, col);
           }
-          inst.setColorAt(i, col);
         }
+        inst.instanceMatrix.needsUpdate = true;
+        if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
+        // Precompute on the existing staged generator rather than at first sight.
+        if (sector) inst.computeBoundingSphere();
+        targetParent.add(inst);
       }
-      inst.instanceMatrix.needsUpdate = true;
-      if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
-      targetParent.add(inst);
     }
   }
 
