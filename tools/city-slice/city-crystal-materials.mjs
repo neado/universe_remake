@@ -55,27 +55,41 @@ export function crystalFaces(g,palette){
 }
 export function buildCityMetalDeck(){
   const p=[],ix=[],c=[];
-  const palette=[.145,.191,.215,.169,.204,.174].map(v=>from(trainPearl,trainAzure,v,.74));
-  const width=6.73,stepX=width/8, z0=-9.98,stepZ=20.36/15;
-  // Equally spaced, clipped-outline metal billets with capped diamond joints.
-  // Maximum lift 3 mm with no collision proxy, under the original chalk trim.
-  const offset=[[.17,0],[.83,0],[1,.17],[1,.83],[.83,1],[.17,1],[0,.83],[0,.17]];
-  for(let row=0;row<15;row++)for(let col=0;col<8;col++){
-    const x=-width/2+col*stepX,z=z0+row*stepZ,jitter=hash(col,row);
-    const tone=palette[Math.floor(jitter*palette.length)].clone().multiplyScalar(.91+.14*jitter);
-    const a=p.length/3;
-    p.push(x+.5*stepX,.003,z+.5*stepZ);c.push(tone.r,tone.g,tone.b);
-    for(const [j,k] of offset){
-      const u=.011+j*.978,v=.007+k*.986, bump=1.06+.08*(j-k);
-      p.push(x+u*stepX,.002,z+v*stepZ);c.push(tone.r*bump,tone.g*bump,tone.b*bump);
+  const widths=[.82,.88,1.04,1.21,1.04,.88,.82],xLeft=-widths.reduce((a,b)=>a+b,0)*.5;
+  const z0=-9.98,zStep=20.36/10,mirrored=[.220,.174,.141,.084,.141,.174,.220];
+  let x=xLeft;
+  // A continuous satin axial band defines the route. Longer flank billets
+  // get the same handed color/relief on either side. Two small diamonds per
+  // alternate bay mark load-transfer nodes, not every decorative junction.
+  for(let col=0;col<widths.length;col++){
+    const w=widths[col];
+    for(let row=0;row<10;row++){
+      const z=z0+row*zStep, stroke=.011+.015*(row%2);
+      const chroma=mirrored[col], center=col===3;
+      const color=from(trainPearl,trainAzure,chroma,+.74+(center?.057:stroke));
+      const a=p.length/3;
+      const bevel=center?.043:.124, seam=.009, end=.060;
+      const outline=[
+        [bevel,seam],[w-bevel,seam],[w-seam,end],[w-seam,zStep-end],
+        [w-bevel,zStep-seam],[bevel,zStep-seam],[seam,zStep-end],[seam,end],
+      ];
+      p.push(x+w/2,.003,z+zStep/2);c.push(color.r,color.g,color.b);
+      for(const [u,v] of outline){
+        const k=center?1.008:1.055+.034*(.5-Math.abs(u/w-.5));
+        p.push(x+u,.002,z+v);c.push(color.r*k,color.g*k,color.b*k);
+      }
+      for(let k=0;k<8;k++)ix.push(a,a+1+(k+1)%8,a+1+k);
     }
-    for(let k=0;k<8;k++)ix.push(a,a+1+(k+1)%8,a+1+k);
-    if(row&&col){
-      const t=p.length/3;
-      p.push(x-.130,.001,z,x,.001,z-.218,x+.130,.001,z,x,.001,z+.218);
-      const join=tone.clone().multiplyScalar(.81);
-      for(let i=0;i<4;i++)c.push(join.r,join.g,join.b);
-      ix.push(t,t+2,t+1,t,t+3,t+2);
+    x+=w;
+  }
+  const mid=widths[3]*.5, node=from(trainPearl,trainGold,.21,.66);
+  for(let row=2;row<=8;row+=2){
+    const z=z0+row*zStep;
+    for(const x of [-mid,mid]){
+      const a=p.length/3;
+      p.push(x-.091,.001,z,x,.001,z-.066,x+.091,.001,z,x,.001,z+.066);
+      for(let j=0;j<4;j++)c.push(node.r,node.g,node.b);
+      ix.push(a,a+2,a+1,a,a+3,a+2);
     }
   }
   const geo=new BufferGeometry();
@@ -83,6 +97,6 @@ export function buildCityMetalDeck(){
   geo.setAttribute('color',new Float32BufferAttribute(c,3));
   geo.setIndex(ix);geo.computeVertexNormals();
   const mat=new MeshStandardMaterial({vertexColors:true,roughness:.53,metalness:.40,side:DoubleSide});
-  const plates=new Mesh(geo,mat);plates.name='Level machined metal deck octagons with diamond joints';
+  const plates=new Mesh(geo,mat);plates.name='Level machined metal deck with axial band and symmetric cut-corner billets';
   return plates;
 }

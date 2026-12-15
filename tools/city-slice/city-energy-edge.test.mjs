@@ -34,17 +34,17 @@ test('all three exposed sides have a continuous transparent safety field without
   dispose();
 });
 
-test('four 3D elliptic ribs have bounded mesh density and leave the human aperture and roof intact',()=>{
+test('two 3D elliptic ribs have bounded mesh density and leave the human aperture and roof intact',()=>{
   const {root,dispose}=buildCityEnergyEdge();
-  assert.equal(CITY_EDGE.ribStations.length,4);
-  const ribs=root.getObjectByName('Four spatial elliptic structural shapes');
+  assert.equal(CITY_EDGE.ribStations.length,2);
+  const ribs=root.getObjectByName('Two spatial elliptic structural shapes');
   assert(ribs&&ribs.geometry.attributes.normal);
   const z=new Set(),a=ribs.geometry.attributes.position;
   for(let i=0;i<a.count;i++){
     if(Math.abs(a.getX(i))<1.09)assert(a.getY(i)>2.80);
     if(a.getY(i)<.10)z.add(CITY_EDGE.ribStations.findIndex(v=>Math.abs(v-a.getZ(i))<.12));
   }
-  assert.deepEqual([...z],[0,1,2,3]);
+  assert.deepEqual([...z],[0,1]);
   assert(new T.Box3().setFromObject(ribs).max.y<3.29);
   let triangles=0,n=0;
   root.traverse(o=>{if(o.isMesh){n++;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;}});
@@ -68,7 +68,11 @@ test('obsidian-form roof really transmits and the machined gold-gray deck stays 
   const deck=buildCityMetalDeck(), b=new T.Box3().setFromObject(deck);
   assert(deck.material.metalness>.35&&b.max.y<.004&&b.min.y>=0);
   assert.equal(b.max.x-b.min.x<LAYOUT.width,true);
-  assert(deck.geometry.index.count/3<1250);
+  assert(deck.geometry.index.count/3===576,'fewer long plates and only 8 floor junction stamps');
+  const points=deck.geometry.attributes.position, axial=30*9;
+  assert(Math.abs(points.getX(axial))<1e-7,'three mirrored flank plates on both sides of a centered axis');
+  assert(Math.abs(b.max.x+b.min.x)<1e-7&&b.max.y<.004);
+  assert(deck.geometry.attributes.color.getX(axial)>deck.geometry.attributes.color.getX(0));
 });
 
 test('station, passages, floor joints and hover equipment use matte variants of the real train palette',()=>{

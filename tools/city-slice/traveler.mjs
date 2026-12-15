@@ -8,6 +8,7 @@ export const TRAVELER_HEIGHT=1.765;
 export const CIVIC_NANO_TINT=0xd3ccc0;
 export const CIVIC_GRIP=Object.freeze({x:.176,y:.887,z:.235});
 const FORWARD=new T.Vector3(0,0,1);
+const HEAD_SCALE=1.032,HEAD_DATUM=1.575;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const sCurve=t=>t*t*(3-2*t);
@@ -108,7 +109,7 @@ function soleGeo(isSole=false){
 export function createCityTraveler(){
   const root=new T.Group(),body=new T.Group(),head=new T.Group(),upper=new T.Group();
   root.name='CityTraveler';body.name='QuartzNanocellTransitSuit';head.name='UncoveredHumanHead';root.userData.travelerConcept='adult-blonde-civic';
-  root.add(body);body.add(upper,head);
+  root.add(body);body.add(upper,head);head.scale.set(1.014,HEAD_SCALE,1);
   const maps=civicWeave();
   const mats=Object.fromEntries(Object.entries(swatch).map(([k,v])=>[k,new T.MeshStandardMaterial({
     color:v,roughness:({eye:.53,face:.91,skin:.92,hair:.95,textile:.96,suitEdge:.93,sole:1.0})[k]??.90,
@@ -118,8 +119,13 @@ export function createCityTraveler(){
   mats.textile=new T.MeshPhysicalMaterial({color:CIVIC_NANO_TINT,vertexColors:true,roughness:.96,
     sheen:.22,sheenColor:new T.Color(CIVIC_NANO_TINT),sheenRoughness:.89,specularIntensity:.22,
     ...maps,normalScale:new T.Vector2(.22,.22)});
+  // Clothing is quartz throughout. Different weave density alone shapes 
+  // small ordered polygons under moving daylight, not black/copper piping.
+  mats.panelFill=mats.textile.clone();mats.panelFill.roughness=.87;
+  mats.panelFill.sheen=.29;mats.panelFill.sheenRoughness=.94;
+  mats.panelFilled=mats.panelFill.clone();mats.panelFilled.vertexColors=false;
   function add(g,style,name,parent=body){
-    const m=new T.Mesh(g,mats[style]);m.name=name;parent.add(m);return m;
+    const m=new T.Mesh(g,Array.isArray(style)?style.map(s=>mats[s]):mats[style]);m.name=name;parent.add(m);return m;
   }
   const blob=(parent,name,style,x,y,z,sx,sy,sz,n=10)=> {
     const m=add(new T.SphereGeometry(1,n,7),style,name,parent);
@@ -138,6 +144,7 @@ export function createCityTraveler(){
   ];
   const tailored=jacketSurface(mantle);
   add(tailored.geometry,'textile','PearlTransitTextile',upper);
+  add(tailored.shoulderPanels,'panelFilled','FoldtideSoftPolygonYoke',upper);
   add(tailored.overlap,'suitEdge','OffsetFoldedLapel',upper);
   add(tailored.closure,'suitEdge','TaperedWovenClosure',upper);
   for(const dart of tailored.darts)add(dart,'suitEdge','CurvedTailoringDart',upper);
@@ -196,7 +203,7 @@ export function createCityTraveler(){
   }
   const hairPose=new T.Group();hairPose.name='SculptedBlondeLayers';head.add(hairPose);
   add(makeFiberLob(),'hair','LayeredBlondeLob',hairPose);
-  const L1=.419,L2=.404;
+  const L1=.416,L2=.399;
   const legs=[-1,1].map(side=>{
     const fabric=makeClothLimb('trouser',side);
     const calf=new T.Group();calf.name='TrouserCalf';body.add(calf);
@@ -210,7 +217,7 @@ export function createCityTraveler(){
     const pivot=new T.Group(),elbow=new T.Group();upper.add(pivot);pivot.add(elbow);
     pivot.position.set(side*.151,1.359,-.014);elbow.position.y=-.274;
     const fabric=makeClothLimb('sleeve',side);
-    add(fabric.geometry,'textile','ContinuousSetInSleeve',upper);
+    add(fabric.geometry,['textile','panelFill'],'ContinuousSetInSleeve',upper);
     const hand=add(handGeometry,'skin','AnatomicalRelaxedHand',elbow);
     hand.position.set(0,-.226,.005);hand.scale.set(side*.96,.88,.88);hand.rotation.z=side*.047;
     const palmDatum=new T.Object3D();palmDatum.name=side>0?'GuidePalmDatum':'FreePalmDatum';
@@ -230,7 +237,7 @@ export function createCityTraveler(){
     turnFollow=mounted?0:lerp(turnFollow,clamp(turn*9,-1,1),.32);
     const contra=Math.sin(yawPhase)*.058*energy;
     const lean=stand*.017-Math.sin(yawPhase)*.022*energy;
-    upper.position.set(support,bob,0);head.position.set(support*.64,bob,0);
+    upper.position.set(support,bob,0);head.position.set(support*.64,bob-(HEAD_SCALE-1)*HEAD_DATUM-.0065,0);
     upper.rotation.y=contra+turnFollow*.085;
     upper.rotation.z=lean;
     upper.rotation.x=.020*energy*forwardMove;
@@ -243,7 +250,7 @@ export function createCityTraveler(){
       const walk=t<plant?t/plant:(t-plant)/(1-plant);
       const stride=t<plant?.5-walk:sCurve(walk)-.5;
       const lift=t<plant?0:Math.sin(Math.PI*walk)**1.55*.089;
-      hip.set(support+side*.079,.893+bob-.028*energy+side*.006*stand,side*.007*stand);
+      hip.set(support+side*.079,.888+bob-.028*energy+side*.005*stand,side*.007*stand);
       const floor=lift*energy;
       const px=side*.094+(side<0?-.012:-.006)*stand+sideMove*travel*stride*energy;
       const pz=side*.027+(side<0?-.031:.022)*stand+forwardMove*travel*stride*energy;
