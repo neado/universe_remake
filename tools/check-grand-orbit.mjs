@@ -4,6 +4,8 @@
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { AtlasScene } from '../src/scene.js';
+import { prepareSolarMaterials } from '../src/scene/solar-materials.js';
+import { createCosmicCruiser } from '../src/scene/cosmic-cruiser.js';
 import { createWorldMaterial, resolveWorldSurface } from '../src/scene/exoplanet-surfaces.js';
 import { createOuterMaterial, resolveOuterSurface } from '../src/scene/outer-worlds.js';
 import { STAR_SYSTEMS_CATALOG } from '../src/data/star-systems-catalog.js';
@@ -226,6 +228,7 @@ run('Saturn keeps rings, shadow, wind and spin on the same axis through scale ch
 
 run('interstellar chart links in isolation, hands off once and releases on abort', () => {
   const atlas = Object.create(AtlasScene.prototype);
+  atlas.retiredMaterials = new Set();
   const spec = STAR_SYSTEMS_CATALOG.find(s => s.id === 'sirius');
   const previous = {}, active = new THREE.Scene(), picks = [];
   let target = previous, parallel = true, ready = false, disposed = 0, links = 0;
@@ -275,6 +278,12 @@ run('interstellar chart links in isolation, hands off once and releases on abort
   stage.materials.dispose();
   stage.data.sunCore.material.dispose();
   stage.data.sunCore.geometry.dispose();
+  atlas.prepareSystemPreview({ id: 'sol' });
+  const home = atlas.systemPreview;
+  assert.equal(home.procedural, false);
+  assert.equal(home.spec, null);
+  assert.equal(atlas.takeSystemPreview(null, 'test'), home);
+  assert.equal(atlas.takeSystemPreview(null, 'test'), null);
   parallel = false;
   atlas.prepareSystemPreview(spec);
   assert.ok(!atlas.systemPreview);
@@ -318,7 +327,7 @@ run('warp preview transfers once, cancels cleanly and never moves a surface laun
   assert.equal(compiled, 5);
 });
 
-run('a shader-only first view never waits on a hidden cruiser reflection', () => {
+run('first view and the frost ship skip PMREM while reflective hardware still gets it', () => {
   const atlas = Object.create(AtlasScene.prototype);
   atlas.envTargetCache = new Map();
   atlas.scene = new THREE.Scene();
@@ -329,9 +338,13 @@ run('a shader-only first view never waits on a hidden cruiser reflection', () =>
   let draws = 0;
   const env = { texture: new THREE.Texture() };
   atlas.getCachedEnvMap = () => { draws++; return env; };
-  atlas.attachOrbitEnvironment(body, 'first');
+  const { shipPivot } = createCosmicCruiser(atlas.scene);
+  body.add(shipPivot);
+  atlas.attachOrbitEnvironment(body, 'first', true);
   assert.equal(draws, 0);
-  atlas.attachOrbitEnvironment(body, 'third');
+  atlas.attachOrbitEnvironment(body, 'third', false);
+  assert.equal(draws, 0);
+  atlas.attachOrbitEnvironment(body, 'third', true);
   assert.equal(draws, 1);
   assert.equal(atlas.scene.environment, env.texture);
   facility.visible = true;
@@ -339,6 +352,53 @@ run('a shader-only first view never waits on a hidden cruiser reflection', () =>
   assert.equal(draws, 2);
   for (const m of [body, facility]) { m.geometry.dispose(); m.material.dispose(); }
   env.texture.dispose();
+});
+
+run('a cold departure preserves every ship ring and stops submitting background work', () => {
+  const scene = new THREE.Scene(), root = new THREE.Group();
+  const hull = new THREE.ShaderMaterial({ fragmentShader: ' '.repeat(600) });
+  const ring = new THREE.Mesh(new THREE.BufferGeometry(), hull);
+  root.add(ring);
+  root.visible = false;
+  const sunCore = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial());
+  scene.add(root, sunCore);
+  let submissions = 0;
+  const renderer = {
+    extensions: { has: () => true }, getRenderTarget: () => null, setRenderTarget() {},
+    compile() { submissions++; assert.equal(ring.material, hull); },
+    properties: { get: () => ({ currentProgram: { isReady: () => true } }) },
+  };
+  const materials = prepareSolarMaterials(scene, { sunCore, cosmicCruiser: { root } }, renderer);
+  materials.warm(null, null);
+  root.visible = true;
+  materials.warm(null, null, { departing: true });
+  assert.equal(submissions, 1);
+  assert.equal(materials.remaining, 1);
+  materials.warm(null, null);
+  assert.equal(materials.remaining, 0);
+  materials.dispose();
+});
+
+run('scene transition retains linking materials and releases them after completion or shutdown', () => {
+  const atlas = Object.create(AtlasScene.prototype);
+  let ready = false, disposed = 0;
+  const program = { program: {}, isReady: () => ready };
+  atlas.renderer = { properties: { get: () => ({ programs: new Map([['orbit', program]]) }) } };
+  atlas.retiredMaterials = new Set();
+  atlas.retireTimer = null;
+  const mat = { dispose() { disposed++; } };
+  atlas.retireMaterial(mat);
+  assert.equal(disposed, 0);
+  assert.equal(atlas.retiredMaterials.size, 1);
+  ready = true;
+  atlas.retireMaterial(mat);
+  assert.equal(atlas.retiredMaterials.size, 0);
+  assert.equal(disposed, 1);
+  ready = false;
+  atlas.retireMaterial(mat);
+  atlas.flushRetiredMaterials();
+  assert.equal(disposed, 2);
+  assert.equal(atlas.retireTimer, null);
 });
 
 run('environment precompile submits linear conversion and blur once without drawing', () => {
@@ -359,6 +419,8 @@ run('environment precompile submits linear conversion and blur once without draw
   atlas.prepareOrbitEnvPrograms();
   assert.equal(current, null);
   assert.deepEqual(compiled, ['EquirectangularToCubeUV', 'SphericalGaussianBlur']);
+  assert.equal(atlas.orbitEnvLayout.texture.mapping, THREE.CubeUVReflectionMapping);
+  atlas.orbitEnvLayout.dispose();
   atlas.orbitEnvPrograms.dispose();
 });
 

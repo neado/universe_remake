@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { marsSurface, europaSurface, saturnWeather } from './scene/planet-surfaces.js';
 import { createWorldMaterial, resolveWorldSurface } from './scene/exoplanet-surfaces.js';
 import { createOuterMaterial, resolveOuterSurface } from './scene/outer-worlds.js';
-import { createIntraWarp, createInterstellarWarp } from './scene/atlas-warp-fx.js';
+import { createIntraWarp, createInterstellarWarp, orbitArrivalScale } from './scene/atlas-warp-fx.js';
 import { createExpeditionStation } from './scene/expedition-station.js';
 import { createExpeditionEcology } from './scene/expedition-ecology.js';
 import { createExpeditionWeather } from './scene/expedition-weather.js';
@@ -1567,7 +1567,21 @@ function groundContact(scene, seed) {
   };
 }
 
-function disposeTree(scene) {
+const DEPARTING = Object.freeze({ departing: true });
+function usesReflections(root) {
+  let required = false;
+  root?.traverseVisible(node => {
+    const mat = node.material;
+    if (mat?.isMeshStandardMaterial || (Array.isArray(mat) && mat.some(m => m?.isMeshStandardMaterial))) required = true;
+  });
+  return required;
+}
+
+function linking(program) {
+  return Boolean(program?.program && !program.isReady());
+}
+
+function disposeTree(scene, owner) {
   const geometries = new Set();
   const materials = new Set();
   const textures = new Set();
@@ -1584,7 +1598,8 @@ function disposeTree(scene) {
     for (const { value } of Object.values(material.uniforms ?? {})) {
       if (value?.isTexture) textures.add(value);
     }
-    material.dispose();
+    if (owner) owner.retireMaterial(material);
+    else material.dispose();
   }
   geometries.forEach((geometry) => geometry.dispose());
   textures.forEach((texture) => texture.dispose());
@@ -1770,6 +1785,8 @@ export class AtlasScene {
     this.orbitSkyTicket = null;
     this.orbitPreview = null;
     this.orbitEnvTask = null;
+    this.retiredMaterials = new Set();
+    this.retireTimer = null;
     this.envTargetCache = new Map();
     this.solarTime = 0;
     this.frameReady = false;
@@ -2068,16 +2085,19 @@ export class AtlasScene {
       this.state = state;
       return;
     }
+    if (view === 'orbit' && this._intraActive && this.data?.cosmicCruiser?.root.visible) {
+      this.orbitPreview?.cruiser?.shipPivot.userData.inheritSpin(this.data.cosmicCruiser.shipPivot);
+    }
     if (this.frontier) { this.frontier.dispose(); this.frontier = null; }
     if (this.vfx) { this.vfx.dispose(); this.vfx = null; }
     if (this.data?.fpsViewModel) this.data.fpsViewModel.dispose();
     if (this.data?.extremeStarFx?.dispose) this.data.extremeStarFx.dispose();
-    if (this.data?.grandOrbit?.dispose) this.data.grandOrbit.dispose();
-    const staged = this.takeSystemPreview(systemSpec, seed);
+    if (this.data?.grandOrbit?.dispose) this.data.grandOrbit.dispose(this.retireMaterial.bind(this));
+    const staged = view === 'solar' ? this.takeSystemPreview(systemSpec, seed) : this.takeSystemPreview();
     if (view !== 'orbit') this.discardOrbitPreview();
     this.solarMaterials?.dispose();
     this.solarMaterials = null;
-    if (this.scene) disposeTree(this.scene);
+    if (this.scene) disposeTree(this.scene, this);
     if (this.view === 'surface' && this.data.renderScale && this.data.renderScale !== 1) {
       this.renderer.setPixelRatio(this.ratio);
     }
@@ -2470,6 +2490,8 @@ export class AtlasScene {
     ringMesh.add(sciFiGrid);
     const cosmicCruiser = createCosmicCruiser(scene, billboardGlow);
     cosmicCruiser.configure({ scale: 1.15, orbitRadius: 9.5, speed: 28 });
+    // Include the normally lazy shock and trail materials in solar compile.
+    cosmicCruiser.setWarpEnvelope(0, 0);
     scene.add(solarBackdrop, zodiacalDisk, ringMesh, moonOrbitLayer, belt, sunCore, tint, disk, moonLayer);
     return { planets, sunCore, starClock, solarCorona, solarProminence, solarStreamers, solarWindVeil, solarShowcase, blackHoleShowcase, extremeStarFx, sunGlint, sunTint: tint, solarBackdrop, zodiacalDisk, ringMesh, sciFiGrid, belt, moonLayer, moonOrbitLayer, moonsAll, procedural, maxOrbit, updateHalley, cosmicCruiser };
   }
@@ -2581,14 +2603,46 @@ export class AtlasScene {
     });
   }
 
+  // ANGLE can still be polling links when the chart is replaced. Retain only
+  // those materials, and return all geometry and texture storage immediately.
+  retireMaterial(material) {
+    const programs = this.renderer.properties.get(material).programs;
+    if (programs) {
+      for (const program of programs.values()) {
+        if (!linking(program)) continue;
+        this.retiredMaterials.add(material);
+        if (this.retireTimer === null) {
+          this.retireTimer = setTimeout(() => {
+            this.retireTimer = null;
+            if (this.renderer.getContext().isContextLost()) {
+              this.flushRetiredMaterials();
+              return;
+            }
+            for (const mat of this.retiredMaterials) this.retireMaterial(mat);
+          }, 60);
+        }
+        return;
+      }
+    }
+    this.retiredMaterials.delete(material);
+    material.dispose();
+  }
+
+  flushRetiredMaterials() {
+    clearTimeout(this.retireTimer);
+    this.retireTimer = null;
+    for (const material of this.retiredMaterials) material.dispose();
+    this.retiredMaterials.clear();
+  }
+
   discardOrbitPreview() {
     const preview = this.orbitPreview;
     if (!preview) return;
     this.orbitPreview = null;
-    preview.stage.dispose();
+    preview.stage.dispose(this.retireMaterial.bind(this));
     if (preview.cruiser) {
-      disposeTree(preview.cruiser.root);
-      disposeTree(preview.cruiser.trailLine);
+      disposeTree(preview.cruiser.root, this);
+      disposeTree(preview.cruiser.trailLine, this);
     }
   }
 
@@ -2615,19 +2669,33 @@ export class AtlasScene {
       const lighting = new THREE.Scene();
       const sun = stage.sunDir;
       lights(lighting, 2.85, [sun.x * 64, sun.y * 64, sun.z * 64]);
-      lighting.environment = this.envTargetCache.get('orbit')?.texture ?? null;
       renderer.setRenderTarget(null);
-      // A visible cruiser adds a point light. Submit that exact shader
-      // variant, including the shared 3D shock and both trails, before exit.
+      // Submit the actual ship, shock and both trails before exit.
       if (chase) {
         preview.cruiser = createCosmicCruiser(lighting, billboardGlow);
         preview.cruiser.root.visible = true;
         preview.cruiser.setWarpEnvelope(1, 0);
-        lighting.add(stage.group);
       }
+      preview.reflective = usesReflections(stage.group) || usesReflections(preview.cruiser?.shipPivot);
+      lighting.environment = this.envTargetCache.get('orbit')?.texture ?? null;
+      if (preview.reflective && !lighting.environment) {
+        // Use the same CubeUV layout for compile() before the PMREM draw.
+        this.prepareOrbitEnvPrograms();
+        lighting.environment = this.orbitEnvLayout?.texture ?? null;
+      }
+      // A cold launch can otherwise submit the hull, body, sky, companions
+      // and beacon to ANGLE in the same frame. Keep light-dependent stages
+      // together. For shader-only scenes prime one actual subtree per frame.
+      if (this._intraActive && !preview.reflective && stage.group?.children.length > 1) {
+        if (chase) renderer.compile(lighting, this.camera);
+        preview.lighting = lighting;
+        preview.nextChild = 0;
+        return;
+      }
+      if (chase) lighting.add(stage.group);
       const materials = chase ? renderer.compile(lighting, this.camera) : renderer.compile(stage.group, this.camera, lighting);
       if (chase) lighting.remove(stage.group);
-      if (!lighting.environment) {
+      if (preview.reflective && !this.envTargetCache.has('orbit')) {
         for (const material of materials) {
           const program = renderer.properties.get(material).currentProgram;
           if (program) preview.programs.push(program);
@@ -2638,6 +2706,23 @@ export class AtlasScene {
       console.warn('Orbit precompile unavailable', error);
     } finally {
       renderer.setRenderTarget(previous);
+    }
+  }
+
+  warmOrbitSubtree() {
+    const preview = this.orbitPreview;
+    if (!preview?.lighting) return;
+    const children = preview.stage.group.children;
+    const previous = this.renderer.getRenderTarget();
+    try {
+      this.renderer.setRenderTarget(null);
+      this.renderer.compile(children[preview.nextChild++], this.camera, preview.lighting);
+      if (preview.nextChild >= children.length) preview.lighting = null;
+    } catch (error) {
+      preview.lighting = null;
+      console.warn('Orbit subtree precompile unavailable', error);
+    } finally {
+      this.renderer.setRenderTarget(previous);
     }
   }
 
@@ -2661,7 +2746,6 @@ export class AtlasScene {
     const preview = this.orbitPreview;
     const grandOrbit = this.takeOrbitStage(rawBody, originX, originZ);
     const cruiser = preview?.stage === grandOrbit ? preview.cruiser : null;
-    this.attachOrbitEnvironment(grandOrbit.group, coordinates.camera);
     const isStar = grandOrbit.scale.tier === 'star';
     const initClip = computeGrandOrbitClip(grandOrbit.scale);
     this.camera.near = initClip.near;
@@ -2681,6 +2765,8 @@ export class AtlasScene {
     }
 
     const grandCruiser = cruiser ?? createCosmicCruiser(this.scene, billboardGlow);
+    const reflectiveShip = usesReflections(grandCruiser.shipPivot);
+    this.attachOrbitEnvironment(grandOrbit.group, coordinates.camera, reflectiveShip);
     if (cruiser) {
       this.scene.add(cruiser.root, cruiser.trailLine);
       cruiser.setWarpEnvelope(null);
@@ -2699,7 +2785,7 @@ export class AtlasScene {
       this.renderer.compile(dome, this.camera, this.scene);
     }
     if (this.orbitSkyTicket) {
-      disposeTree(this.orbitSkyTicket);
+      disposeTree(this.orbitSkyTicket, this);
       this.orbitSkyTicket = null;
     }
     this.vfx = new CombatVFX(this.scene);
@@ -2708,6 +2794,7 @@ export class AtlasScene {
       grandOrbit,
       orbitSky: grandOrbit.group.getObjectByName('grand-orbit-deep-backdrop'),
       grandCruiser,
+      reflectiveShip,
       ship,
       planet: grandOrbit.primary,
       stars,
@@ -2719,16 +2806,10 @@ export class AtlasScene {
     };
   }
 
-  attachOrbitEnvironment(group, camera) {
-    // Chart planets and moons shade themselves. A hidden cruiser does not
-    // justify a synchronous PMREM render in the middle of their first frame.
-    let required = camera !== 'first' && camera !== 'cockpit';
-    if (!required && !this.envTargetCache.has('orbit')) {
-      group.traverseVisible(node => {
-        const mat = node.material;
-        if (mat?.isMeshStandardMaterial || (Array.isArray(mat) && mat.some(m => m.isMeshStandardMaterial))) required = true;
-      });
-    }
+  attachOrbitEnvironment(group, camera, reflectiveShip) {
+    // Flight pearl uses its own analytic reflection. Only physical surfaces
+    // such as a visible observatory need a synchronous environment draw.
+    const required = (reflectiveShip && camera !== 'first' && camera !== 'cockpit') || usesReflections(group);
     const env = required ? this.getCachedEnvMap('orbit') : this.envTargetCache.get('orbit');
     if (env) this.scene.environment = env.texture;
   }
@@ -2766,6 +2847,8 @@ export class AtlasScene {
       }
       this.orbitEnvPrograms = pmrem;
       this.orbitEnvLinks = links;
+      this.orbitEnvLayout = scratch;
+      scratch = null;
     } catch {
       // Different Three versions can still build the environment on demand.
       pmrem?.dispose();
@@ -2785,6 +2868,8 @@ export class AtlasScene {
     if (key === 'orbit') {
       this.orbitEnvPrograms?.dispose();
       this.orbitEnvPrograms = null;
+      this.orbitEnvLayout?.dispose();
+      this.orbitEnvLayout = null;
       this.orbitEnvLinks = null;
     }
     return envTarget;
@@ -2794,11 +2879,11 @@ export class AtlasScene {
     if (this.envTargetCache.has('orbit') || this.orbitEnvTask || !this.renderer) return;
     // PMREM draws immediately. An idle CPU callback can still block on all
     // outstanding WebGL links, so wait for the parallel compile queue first.
-    if (this._intraActive || this.orbitPreview?.programs.length) return;
+    if (!this.orbitPreview?.reflective || this.orbitPreview.programs.length) return;
     const run = () => {
       this.orbitEnvTask = null;
-      if (!this.renderer || this._intraActive || this.envTargetCache.has('orbit') || this.orbitPreview?.programs.length) return;
-      if (this.orbitEnvLinks?.some(program => !program.isReady())) {
+      if (!this.renderer || this.envTargetCache.has('orbit') || !this.orbitPreview?.reflective || this.orbitPreview.programs.length) return;
+      if (this.orbitEnvLinks?.some(linking)) {
         this.scheduleOrbitEnvPrewarm();
         return;
       }
@@ -2846,16 +2931,17 @@ export class AtlasScene {
     if (spec === staged.spec && seed === staged.seed && this.qualityMode === staged.quality) return staged;
     staged.materials?.dispose();
     staged.data?.extremeStarFx?.dispose();
-    disposeTree(staged.scene);
+    disposeTree(staged.scene, this);
     return null;
   }
 
   prepareSystemPreview(dest) {
     this.takeSystemPreview();
-    const spec = getStarSystemPreset(dest?.id);
-    if (!spec || spec.isSol || !this.renderer?.extensions?.has?.('KHR_parallel_shader_compile')) return;
+    const isSol = dest?.id === 'sol';
+    const spec = isSol ? null : getStarSystemPreset(dest?.id);
+    if ((!isSol && !spec) || !this.renderer?.extensions?.has?.('KHR_parallel_shader_compile')) return;
     const scene = new THREE.Scene(), picks = [];
-    this.systemPreview = { spec, procedural: true, scene, picks, seed: this.seed, quality: this.qualityMode, fromTransfer: false };
+    this.systemPreview = { spec, procedural: !isSol, scene, picks, seed: this.seed, quality: this.qualityMode, fromTransfer: false };
   }
 
   prepareTransferPreview(id, state) {
@@ -2899,6 +2985,10 @@ export class AtlasScene {
   }
 
   prewarmSolarMaterials(dest, mode) {
+    if (this.renderer.extensions.has('KHR_parallel_shader_compile')) {
+      const departure = mode === 'intra' ? this.intraWarp : this.interstellarWarp;
+      departure?.prime(this.renderer);
+    }
     if (mode === 'intra') {
       // 从近轨切回星系实景发起连续跃迁时，先刷新一次轨道矩阵确保出发与目标天体都在实时世界坐标上
       if (this.view === 'solar' && this.scene) {
@@ -2925,7 +3015,7 @@ export class AtlasScene {
   update(frameSeconds, { animateGalaxy = false, galaxySeconds = frameSeconds } = {}) {
     if (!this.scene) this.setState(this.state);
     const pending = this.orbitPreview?.programs;
-    if (pending?.length && pending.every(program => program.isReady())) {
+    if (pending?.length && !pending.some(linking)) {
       pending.length = 0;
       this.scheduleOrbitEnvPrewarm();
     }
@@ -2942,9 +3032,6 @@ export class AtlasScene {
     if (this.intraWarp && this.state.atlasWarpFrame?.mode !== 'intra' && this._intraActive) {
       this._intraActive = false;
       this.intraWarp.clear();
-      // A first-person arrival with no reflective surfaces has no use for
-      // PMREM. updateOrbit attaches it on demand if the pilot switches to V.
-      if (this.view !== 'orbit') this.scheduleOrbitEnvPrewarm();
       this.data.cosmicCruiser?.root.scale.setScalar(1);
       (this.data.cosmicCruiser ?? this.data.grandCruiser)?.setWarpEnvelope(null);
       // The next manual pose must start a fresh trail at the final position.
@@ -3113,7 +3200,15 @@ export class AtlasScene {
     this.renderer.toneMappingExposure = first || this.state.userReducedMotion ? exposure
       : THREE.MathUtils.damp(this.renderer.toneMappingExposure, exposure, 4, dt);
     const useBloom = this.view === 'solar' && this.qualityMode !== 'low';
-    if (useBloom) {
+    const covered = inter && this.interstellarWarp.coversChart;
+    // At full cover no chart pixel survives. Keep the camera, simulation and
+    // destination material queue advancing without drawing a second sky.
+    if (covered && this.renderer.extensions.has('KHR_parallel_shader_compile')) {
+      if (this.solarMaterials && !this.systemPreview) {
+        if (useBloom) this.ensureBloomComposer();
+        this.solarMaterials.warm(this.camera, useBloom ? this.bloomComposer?.readBuffer : null);
+      }
+    } else if (useBloom) {
       this.ensureBloomComposer();
       if (this.bloomComposer && this.bloomRenderPass) {
         const strength = this.state.observationFocused ? .17 : .32 - .10 * proximity;
@@ -3130,9 +3225,13 @@ export class AtlasScene {
     } else {
       this.renderer.render(this.scene, this.camera);
     }
-    if (fly) this.intraWarp.draw(this.renderer, atlasWarp);
+    if (fly) {
+      this.intraWarp.draw(this.renderer, atlasWarp);
+      this.warmOrbitSubtree();
+    }
     else if (inter) this.interstellarWarp?.draw(this.renderer, atlasWarp);
-    if (this.systemPreview && atlasWarp?.mode === 'interstellar') this.warmSystemFrame();
+    if (this.systemPreview && atlasWarp?.mode === 'interstellar'
+        && (atlasWarp.phase !== 'charging' || atlasWarp.phaseProgress > .26)) this.warmSystemFrame();
     this.diagnostics.renderCount += 1;
     if (this.scale === 5) {
       this.diagnostics.galaxyRenderCount += 1;
@@ -3246,7 +3345,6 @@ export class AtlasScene {
         this.renderer.compile(sky, this.camera, this.scene);
         this.nextSolarSky = sky;
         this.prepareOrbitSky();
-        this.prepareOrbitEnvPrograms();
       } finally {
         this.renderer.setRenderTarget(previous);
         target?.dispose();
@@ -3256,16 +3354,16 @@ export class AtlasScene {
 
   renderSolarFrame(composer) {
     const pending = this.solarMaterials;
-    if (pending && !this.orbitEnvAttempted) this.prepareOrbitEnvPrograms();
     try {
-      pending?.begin(this.camera, composer?.readBuffer ?? null);
+      // Give the incoming orbit the link queue during the short sprint.
+      // Already visible materials keep rendering, including the destination.
+      pending?.begin(this.camera, composer?.readBuffer ?? null, this._intraActive ? DEPARTING : undefined);
       if (composer) composer.render();
       else this.renderer.render(this.scene, this.camera);
     } finally {
       pending?.end();
       if (pending?.remaining === 0) {
         this.prepareOrbitSky();
-        this.scheduleOrbitEnvPrewarm();
         pending.dispose();
         this.solarMaterials = null;
       }
@@ -4083,7 +4181,7 @@ export class AtlasScene {
     const pendingDome = this.data.pendingOrbitDome;
     if (pendingDome) {
       const program = this.renderer.properties.get(pendingDome.material).currentProgram;
-      pendingDome.visible = !program || program.isReady();
+      pendingDome.visible = !linking(program);
       if (pendingDome.visible) this.data.pendingOrbitDome = null;
     }
     const input = this.state.player ?? {};
@@ -4113,13 +4211,7 @@ export class AtlasScene {
       const depth = -grandOrbit.primary.position.z;
       const angular = this.intraWarp?.angularRadius ?? 0.026;
       const entryOffset = warp.exitEntryOffsetZ || warp.exitOffsetZ;
-      const initial = clamp(
-        angular * entryOffset / Math.max(1, grandOrbit.scale.radius - angular * depth),
-        0.02,
-        1,
-      );
-      const grow = 1 - (1 - p) * (1 - p);
-      magnification = THREE.MathUtils.lerp(initial, 1, grow);
+      magnification = orbitArrivalScale(angular, entryOffset, grandOrbit.scale.radius, depth, p);
     }
     ship.position.copy(this._orbitShipPos);
     ship.rotation.set(pitch, yaw, bank, 'YXZ');
@@ -4148,7 +4240,7 @@ export class AtlasScene {
 
     // 第三人称追尾模式显示 ELYSANTHEM 白玉三叶星舰与冰蓝尾迹；第一人称全景无遮挡
     if (grandCruiser) {
-      if (!this.scene.environment && (!first || this.envTargetCache.has('orbit'))) {
+      if (!first && this.data.reflectiveShip && !this.scene.environment) {
         const env = this.getCachedEnvMap('orbit');
         if (env) this.scene.environment = env.texture;
       }
@@ -4169,11 +4261,14 @@ export class AtlasScene {
       this.target.copy(this._orbitShipPos).addScaledVector(this.direction, 60);
       this.target.y += 1.05;
     } else {
-      const stretch = arrival ? 3.1 * warp.shockGlow : 0;
-      this.offset.set(0, 3.6, (this.camera.aspect < .8 ? 20.5 : 14.2) + stretch).applyEuler(this.angles);
+      // Match the departure rig's screen-space ship position at full thrust.
+      const boost = arrival ? warp.tunnelIntensity : 0;
+      const narrow = this.camera.aspect < .8;
+      const distance = THREE.MathUtils.lerp(narrow ? 20.5 : 14.2, narrow ? 27.4 : 21.4, boost);
+      this.offset.set(0, 3.6 - 2.05 * boost, distance).applyEuler(this.angles);
       this.goal.copy(this._orbitShipPos).add(this.offset);
       this.target.copy(this._orbitShipPos).addScaledVector(this.direction, 32);
-      this.target.y -= 1.6;
+      this.target.y += -1.6 + 3.15 * boost;
     }
     if (this.data.orbitEnemyMap?.size) {
       for (const entry of this.data.orbitEnemyMap.values()) {
@@ -4517,6 +4612,9 @@ export class AtlasScene {
     this.orbitEnvPrograms = null;
     this.orbitEnvLinks = null;
     this.discardOrbitPreview();
+    this.flushRetiredMaterials();
+    this.orbitEnvLayout?.dispose();
+    this.orbitEnvLayout = null;
     if (this.skyTask) window.cancelIdleCallback(this.skyTask);
     if (this.orbitEnvTask) {
       if (typeof window !== 'undefined' && typeof window.cancelIdleCallback === 'function') {

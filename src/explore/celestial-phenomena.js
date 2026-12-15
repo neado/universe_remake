@@ -108,7 +108,7 @@ function createPlumeParticles(THREE, radius, height, count, colorHex, opacity, s
   const mat = new THREE.PointsMaterial({
     color: colorHex,
     map: getPlumeParticleTex(THREE),
-    size: Math.max(0.18, radius * 0.42),
+    size: Math.max(.012, radius * .087),
     transparent: true,
     alphaTest: 0.015,
     opacity,
@@ -176,7 +176,8 @@ function mountSurfacePlume(THREE, hostMesh, radius, normalArr, opts, disposables
         float hFade = pow(max(0.0, 1.0 - vUv.y), 1.55) * smoothstep(0.0, 0.09, vUv.y);
         float pulse = 0.84 + 0.16 * sin(uTime * 2.4 - vUv.y * 8.0);
         float edgeFade = pow(abs(dot(normalize(vNormalView), normalize(vView))), 1.35);
-        float alpha = clamp(hFade * edgeFade * pulse * 0.48, 0.0, 0.56);
+        float ribs = sin(vUv.x*87.965 + 1.8*sin(vUv.y*7.0-uTime*.6));
+        float alpha = hFade * edgeFade * pulse * (.055 + .038*ribs);
         if (alpha < 0.004) discard;
         gl_FragColor = vec4(vColor * 1.15, alpha);
         #include <tonemapping_fragment>
@@ -276,7 +277,7 @@ export function attachExploreCelestialPhenomena(THREE, group, bodyMesh, spec, su
         plumeHeight: r * (spec.parentId ? (0.68 - idx * 0.08) : (0.38 - idx * 0.05)),
         baseColor: '#a8e6ff',
         tipColor: '#eefaff',
-        particleCount: 28,
+        particleCount: 96,
         particleOpacity: 0.58,
         seed: seed + idx * 53,
         spread: 1.75,

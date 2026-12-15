@@ -15,6 +15,19 @@
   </div>
   <style>@keyframes atlasSpin{to{transform:rotate(360deg)}}#atlas-boot-veil.is-done{opacity:0;visibility:hidden;pointer-events:none;}</style>
   <canvas id="explore-canvas"></canvas>
+  <aside id="sky-pass" hidden aria-label="天象穿行">
+    <div class="sky-line">
+      <select id="sky-pick" aria-label="穿行目标"></select>
+      <button type="button" id="sky-start">天象穿行</button>
+    </div>
+    <div id="sky-log" hidden>
+      <div id="sky-legs"></div>
+      <div class="sky-line"><span id="sky-info"></span><button type="button" id="sky-guide">领航</button>
+        <button type="button" id="sky-photo" title="拍摄明信片 · Shift K">拍照</button></div>
+      <small>拖动转向 · W 推进 · K 刹停 · 随时手动接管</small>
+    </div>
+  </aside>
+  <div id="sky-cue" hidden><i></i><span></span></div>
   <section id="atlas-session" hidden aria-label="同航次宇宙图谱">
     <div class="session-sky" tabindex="-1" aria-label="拖动旋转，滚轮或双指缩放"></div>
     <header>

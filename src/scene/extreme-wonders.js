@@ -18,11 +18,7 @@ import * as THREE from 'three';
 import { createRelativisticBlackHole } from './black-hole.js';
 import { createElysanthemDysonArray } from '../explore/dyson-array-elysanthem.js';
 import { createSharedStargateAsset } from './elysanthem-stargate.js';
-import {
-  createElysanthemCeramic,
-  createElysanthemAzureGlass,
-  createElysanthemGoldTrim,
-} from './elysanthem-palette.js';
+import { ELYSANTHEM_PALETTE } from './elysanthem-palette.js';
 import { createSkyField } from './light-chase-sky.js';
 import { remnantField } from './remnant-sky.js';
 
@@ -816,6 +812,45 @@ export function createExtremeStarPhenomenon(phenomenon, radius = 8) {
  * - 两片长短错层的收尖竖向珠白双弧 + 深海蓝遮光凹槽（#071526 强光下不发白失辨）+ 内唇香槟金细线，中央 100% 镂空留白；
  * - 双弧内侧嵌置一对带遮光背衬的收尖状态光标：未发现时暖香槟金轻缓斜摆、扫描中冰蓝收拢对齐、已归档静青竖稳贴合。
  */
+function beaconFinish(color, highlight, gloss, rim) {
+  // One program for the three finishes. The small navigation arcs need a
+  // stable highlight over both space and bright clouds, independent of IBL.
+  return new THREE.ShaderMaterial({
+    name: 'OrbitBeaconSilk',
+    uniforms: {
+      body: { value: new THREE.Color(color) },
+      glint: { value: new THREE.Color(highlight) },
+      gloss: { value: gloss },
+      rim: { value: rim },
+    },
+    vertexShader: /* glsl */ `
+      varying vec3 N, V;
+      void main() {
+        vec4 p = modelViewMatrix * vec4(position, 1.);
+        N = normalMatrix * normal;
+        V = -p.xyz;
+        gl_Position = projectionMatrix * p;
+      }`,
+    fragmentShader: /* glsl */ `
+      varying vec3 N, V;
+      uniform vec3 body, glint;
+      uniform float gloss, rim;
+      void main() {
+        vec3 n = normalize(N), v = normalize(V);
+        vec3 r = reflect(-v, n);
+        float edge = pow(1. - clamp(dot(n, v), 0., 1.), 3.);
+        float sky = smoothstep(-.9, .95, dot(n, normalize(vec3(-.56, .8, .42))));
+        float band = 1. - smoothstep(.0, .32, abs(dot(r, normalize(vec3(.28, .72, .62))) - .45));
+        float key = pow(max(0., dot(r, normalize(vec3(-.62, .41, .66)))), gloss);
+        vec3 silk = body * mix(vec3(.27, .36, .55), vec3(1.12, 1.06, .96), sky);
+        vec3 reflected = glint * (.32 * band + .85 * key + rim * edge);
+        gl_FragColor = vec4(silk + reflected, 1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  });
+}
+
 export function createOrbitWonderBeacon({ accentHex = '#e8c987', radius = 32 } = {}) {
   const group = new THREE.Group();
   group.name = 'grand-orbit-wonder-beacon';
@@ -845,7 +880,8 @@ export function createOrbitWonderBeacon({ accentHex = '#e8c987', radius = 32 } =
         const b = i * sides + ((j + 1) % sides);
         const c = b + sides;
         const d = a + sides;
-        idx.push(a, b, c, a, c, d);
+        // Sweep along the arc first so the normals face the outside of the lip.
+        idx.push(a, d, c, a, c, b);
       }
     }
     const geo = new THREE.BufferGeometry();
@@ -855,9 +891,10 @@ export function createOrbitWonderBeacon({ accentHex = '#e8c987', radius = 32 } =
     return geo;
   }
 
-  const pearlMat = createElysanthemCeramic({ emissiveIntensity: 0.34 });
-  const recessMat = createElysanthemAzureGlass({ color: 0x071526, emissive: 0x09223e, emissiveIntensity: 0.45 });
-  const goldMat = createElysanthemGoldTrim({ emissiveIntensity: 0.56 });
+  const palette = ELYSANTHEM_PALETTE;
+  const pearlMat = beaconFinish(palette.pearlColor, 0xfff1de, 30, .32);
+  const recessMat = beaconFinish(palette.azureGlassColor, 0x5487b8, 64, .4);
+  const goldMat = beaconFinish(palette.goldColor, palette.goldLiteColor, 45, .55);
 
   const frameGroup = new THREE.Group();
   frameGroup.name = 'Beacon_TwinArcFrame';

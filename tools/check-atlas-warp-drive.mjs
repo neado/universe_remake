@@ -3,7 +3,7 @@
  */
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import { createIntraWarp, createInterstellarWarp } from '../src/scene/atlas-warp-fx.js';
+import { createIntraWarp, createInterstellarWarp, orbitArrivalScale } from '../src/scene/atlas-warp-fx.js';
 import { createCosmicCruiser } from '../src/scene/cosmic-cruiser.js';
 import {
   buildInterstellarWarpTargets,
@@ -240,6 +240,50 @@ run('interstellar warp mirrors Explore WarpCosmosField with cruiser and zero whi
   inter.dispose();
 });
 
+run('the interstellar transfer stays covered and the chase ship recedes through braking', () => {
+  const rig = createInterstellarWarp(), camera = new THREE.PerspectiveCamera(58, 1.6, .1, 9000);
+  let switched = false, checked = false;
+  const drive = createAtlasWarpDrive({ onSwitchDestination: () => { switched = true; } });
+  drive.start({ id: 'sol' }, { mode: 'interstellar' });
+  let lastBoost = 0, lastRange = 0;
+  for (let i = 0; i < 200; i++) {
+    const frame = drive.step(1 / 60);
+    rig.step(camera, frame, 1 / 60, true);
+    if (!frame.active) break;
+    assert(Math.abs(frame.fovBoost - lastBoost) < 1, 'FOV must not jump between phases');
+    lastBoost = frame.fovBoost;
+    if (switched && !checked) {
+      assert(rig.coversChart);
+      assert.equal(frame.exitOffsetZ, 124);
+      checked = true;
+    }
+    if (frame.phase === 'exit') {
+      const range = -rig.cruiser.root.position.z;
+      assert(rig.cruiser.root.visible && !rig.coversChart && range >= lastRange);
+      lastRange = range;
+    }
+  }
+  assert(checked && lastRange > 600);
+  assert(!rig.coversChart);
+  rig.dispose();
+});
+
+run('only active, linked flight programs can resolve uniforms early', () => {
+  const rig = createIntraWarp();
+  let count = 0;
+  const program = { program: {}, isReady: () => false, getUniforms() { count++; } };
+  const renderer = { properties: { get: () => ({ currentProgram: program }) } };
+  rig.prime(renderer);
+  assert.equal(count, 0);
+  program.isReady = () => true;
+  rig.prime(renderer);
+  assert.equal(count, 1);
+  program.program = undefined;
+  rig.prime(renderer);
+  assert.equal(count, 1);
+  rig.dispose();
+});
+
 run('interstellar handoff matches the orbit silhouette and V hides only the ship', () => {
   const warp = createInterstellarWarp();
   const camera = new THREE.PerspectiveCamera(58, 1.6, 0.1, 9000);
@@ -328,8 +372,7 @@ run('intra warp uses pure high-thrust acceleration without screen refraction rif
         assert(Math.abs(exitStartSpeed - peakSpeedBeforeExit) < 0.06, '交接点速度包络不得跳变');
       }
       const p = f.phaseProgress;
-      const initial = Math.max(0.02, Math.min(1, angular * f.exitEntryOffsetZ / Math.max(1, R - angular * depth)));
-      const mag = initial + (1 - initial) * (1 - (1 - p) * (1 - p));
+      const mag = orbitArrivalScale(angular, f.exitEntryOffsetZ, R, depth, p);
       const apparentAngle = (mag * R) / (mag * depth + f.exitOffsetZ);
       assert(apparentAngle >= prevApparentAngle - 1e-6, '入轨制动期间行星视角半径必须严格单调迎面放大');
       prevApparentAngle = apparentAngle;
@@ -337,6 +380,18 @@ run('intra warp uses pure high-thrust acceleration without screen refraction rif
   }
   assert(peakSpeedBeforeExit > 0.95, '全推力冲刺速度包络应达到峰值');
   rig.dispose();
+});
+
+run('chart handoff preserves the angular size of distant moons and gas giants', () => {
+  for (const [radius, depth, angular] of [[580, 850, .003], [1680, 2100, .08]]) {
+    const sample = t => {
+      const scale = orbitArrivalScale(angular, 600, radius, depth, t);
+      return scale * radius / (scale * depth + 600 * (1 - t) ** 3);
+    };
+    assert(Math.abs(sample(0) - angular) < 1e-6);
+    assert(sample(1 / 60) < angular * 1.5);
+    assert(Math.abs(sample(1) - radius / depth) < 1e-6);
+  }
 });
 
 run('multi-hop intra warp from origin body turns toward destination and bends cleanly around blocking sun and planets', () => {

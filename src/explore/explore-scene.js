@@ -25,6 +25,7 @@ import { createDiamondStarCore } from './diamond-star-core.js';
 import { createFiligreeStarCore } from './filigree-star-core.js';
 import { StarshipInteriorBridge } from './starship-interior-bridge.js';
 import { FlightController } from './flight-controller.js';
+import { advancePass, endPass, passCamera, planPass, pointShip, updateSkyLayer } from './sky-navigation.js';
 import { getStoredGpuPowerPreference } from '../utils/gpu-preference.js';
 import {
   DIVE_MODES,
@@ -857,7 +858,10 @@ export class ExploreScene {
             float coreGlow = pow(max(0.0, cloudMacro * galacticBand), 3.8) * (1.0 - greatRift * 0.8) * 0.11;
             float wisps = noise(d * 78.0 + q * 15.0 + cloudFine * 12.0);
             nebCol *= 0.91 + 0.18 * wisps;
-            vec3 finalSky = deepNight + (nebCol * cloudMask + mix(vec3(0.14, 0.12, 0.09), uColorB, 0.35) * coreGlow) * min(1.0, uIntensity * 0.82);
+            float veil = smoothstep(.27,.79,cloudMacro+.17*wisps-.11*dustFilaments);
+            float strands = pow(1.-abs(2.*cloudFine-1.),4.)*(.23+.77*wisps);
+            vec3 airglow = mix(uColorA,uColorB,cloudFine)*veil*(.014+.032*strands);
+            vec3 finalSky = deepNight + (nebCol * cloudMask + airglow + mix(vec3(0.14, 0.12, 0.09), uColorB, 0.35) * coreGlow) * min(1.0, .23 + uIntensity * .92);
             gl_FragColor = vec4(finalSky, 1.0);
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
@@ -1929,7 +1933,11 @@ export class ExploreScene {
               vec3 cEdge = pow(max(uColorB, vec3(0.0)), vec3(1.25)) * vec3(1.18, 0.62, 0.24);
               vec3 col = mix(cEdge, cCore, limb) * gran;
               col += cEdge * pow(1.0 - vd, 3.2) * 0.55;
-              gl_FragColor = vec4(col * 0.94, 1.0);
+              float cells = fbm(vPos*91.+g1*5.+g2*3.+uTime*.12);
+              float network = smoothstep(.4,.71,cells+.11*g2);
+              col *= .51+.76*network;
+              col += cEdge * (.42*network + .14);
+              gl_FragColor = vec4(col, 1.0);
               #include <tonemapping_fragment>
               #include <colorspace_fragment>
             }
@@ -2079,6 +2087,14 @@ export class ExploreScene {
               col = baseSolar * (0.62 + 0.64 * plasma) * (1.0 - spots * mix(0.64, 0.42, isHotBlue));
               col += hotBlueMid * pow(1.0 - vd, 2.8) * 0.55 * isHotBlue;
             }
+            float swirl = noise(vPos*12.+uTime*.032);
+            float cells = fbm(vPos*70.+swirl*4.5+uTime*.12);
+            float micro = noise(vPos*212.+cells*6.-uTime*.23);
+            float facula = smoothstep(.34,.69,cells+.135*micro);
+            float exposure = 1.-smoothstep(.012,.045,length(fwidth(vPos)));
+            vec3 amber = mix(cB, cA, .27);
+            vec3 granulation = mix(amber*.36,col*1.37,facula)*(.81+micro*.32);
+            col = mix(col,granulation,exposure*(uMode>.5?.42:.71));
             gl_FragColor = vec4(col, 1.0);
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
@@ -3351,6 +3367,9 @@ export class ExploreScene {
         }
       });
     };
+    endPass(this);
+    this.skyLayer?.dispose();
+    this.skyLayer = null;
     // Detach before generic traversal: all eight arcs share their materials.
     if (this.dysonArray) {
       this.dysonArray.group.removeFromParent();
@@ -3665,6 +3684,7 @@ export class ExploreScene {
       let mesh;
       if (w.isDysonAnchor || w.isStarAnchor) {
         mesh = new THREE.Object3D();
+        if (spec.opticalStar && w.isStarAnchor) mesh.userData.skyRadius = Math.max(26, spec.starRadius*.56);
         mesh.position.set(...w.pos);
         this.systemGroup.add(mesh);
       } else if (w.isGate) {
@@ -4153,7 +4173,10 @@ export class ExploreScene {
             float iceSparkle = pow(noise2(vec2(r * 420.0, ang * 92.0)), 6.0) * aaFine * 0.55;
             vec3 col = (mix(dustShadowTone, ringLitTone, bands) + vec3(0.88, 0.94, 1.0) * iceSparkle) * shadow;
             float gaps = innerCRing * innerDivision * secondaryGap * cassiniMain * outerDivision * enckeGap;
-            float alpha = bands * gaps * edge * mix(0.92, 0.80, 1.0 - shadow);
+            float ticks = .53 + .19*sin(834.*r + 2.5*sin(70.*r)) + .13*sin(2114.*r) + .14*sin(384.*r);
+            float density = mix(1., .64 + .65*ticks, 1.-smoothstep(.001,.006,fwidth(r)));
+            col *= density * 1.22;
+            float alpha = bands * gaps * edge * density * mix(0.92, 0.80, 1.0 - shadow);
             gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.88));
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
@@ -4301,11 +4324,21 @@ export class ExploreScene {
     const tailLen = w.tailLen ?? 46;
     const cometTime = { value: 0 };
 
-    const coreFx = createStellarSphereMaterial('#f4fcff', '#8cd8ff', '#2c587c', 1.4);
-    const core = new THREE.Mesh(
-      new THREE.SphereGeometry(w.radius * 0.38, 24, 18),
-      coreFx.mat,
-    );
+    // The compact nucleus is reflected light. Keep the luminous gas in a
+    // separate coma so the uneven, rotating surface survives a close pass.
+    const coreGeo = new THREE.IcosahedronGeometry(1, 13);
+    const vertices = coreGeo.attributes.position;
+    const v = new THREE.Vector3();
+    for (let i=0;i<vertices.count;i++) {
+      v.fromBufferAttribute(vertices,i);
+      const radius = w.radius*(.32 + .045*Math.sin(7*v.x+2*v.z)*Math.cos(4*v.y)
+        + .016*Math.sin(17*v.z+6*v.x)*Math.cos(15*v.y));
+      vertices.setXYZ(i, v.x*radius*1.32, v.y*radius*.82, v.z*radius);
+    }
+    coreGeo.computeVertexNormals();
+    const coreMat = createOuterMaterial({type:'rock',seed:w.radius,color:0x899eae,variant:0});
+    coreMat.uniforms.uLight.value.copy(awayDir).negate();
+    const core = new THREE.Mesh(coreGeo,coreMat);
     const coma = new THREE.Mesh(
       new THREE.PlaneGeometry(w.radius * 4.2, w.radius * 4.2),
       new THREE.ShaderMaterial({
@@ -4319,7 +4352,7 @@ export class ExploreScene {
             float r = length(vUv);
             float pulse = 0.90 + 0.10 * sin(uTime * 3.2 - r * 5.0);
             float g = (exp(-r * r * 5.8) * 0.85 + exp(-r * 2.8) * 0.28) * pulse;
-            gl_FragColor = vec4(0.62, 0.88, 1.15, clamp(g * smoothstep(1.0, 0.15, r), 0.0, 0.92));
+            gl_FragColor = vec4(0.48, 0.81, 1.15, g * (1.0-smoothstep(0.15,1.0,r)) * .46);
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
           }
@@ -4328,7 +4361,7 @@ export class ExploreScene {
     );
     group.add(core, coma);
     this.animatedObjects.push({ obj: coma, billboard: true, uniformTime: cometTime });
-    this.animatedObjects.push({ uniformTime: coreFx.uniforms.uTime });
+    this.animatedObjects.push({ obj: core, rotY:.12, rotZ:.04 });
 
     const makeTail = (len, width, colRGB, alphaScale, flowSpeed) => {
       // 彗头细窄融入彗发、向深空尾端自然张开的空心散射锥，结合视图空间法线 Fresnel 羽化，彻底消除硬直筒轮廓边
@@ -4394,6 +4427,7 @@ export class ExploreScene {
       starPos: starPos.clone(),
       updaters: [(_elapsed, nextSun) => {
         if (!nextSun) return;
+        coreMat.uniforms.uLight.value.copy(nextSun);
         tmpAway.copy(nextSun).negate().normalize();
         ionTail.quaternion.setFromUnitVectors(unitZ, tmpAway);
         tmpDust.copy(tmpAway).add(new THREE.Vector3(0.16, -0.14, 0.05)).normalize();
@@ -6821,7 +6855,8 @@ export class ExploreScene {
     return out;
   }
 
-  warpToWonder(wonderId = null, { cycleNext = false } = {}) {
+  warpToWonder(wonderId = null, { cycleNext = false, passage = false } = {}) {
+    if (passage && (this.warpState !== 'idle' || this.intraWarp?.active)) return false;
     const targets = this.getIntraWarpTargets();
     if (!targets.length) return false;
 
@@ -6853,6 +6888,7 @@ export class ExploreScene {
 
     let chosenId = wonderId || this.lockedWonderId || this.getAimTarget()?.item?.spec?.id || targets[0].id;
     let resolved = resolveTarget(chosenId);
+    if (passage && !resolved) return false;
     if (!resolved) {
       chosenId = targets[0].id;
       resolved = resolveTarget(chosenId);
@@ -6872,17 +6908,21 @@ export class ExploreScene {
       }
     }
 
+    const anchor = this.wonderMeshes.find(w => w.spec.id === resolved.id);
+    const pass = passage && anchor ? planPass(anchor, STAR_SYSTEMS.find(s => s.id === this.currentSystemId).starPos) : null;
+    if (passage && !pass) return false;
+    endPass(this);
     const { targetPos, standOff } = resolved;
     const toTarget = targetPos.clone().sub(startPos);
     const totalDist = toTarget.length();
-    if (totalDist < standOff + 6) {
+    if (!pass && totalDist < standOff + 6) {
       this.lockedWonderId = resolved.id;
       this.onStateChange?.(this.getStatus());
       return true;
     }
 
     const dir = toTarget.clone().normalize();
-    const endPos = targetPos.clone().addScaledVector(dir, -standOff);
+    const endPos = pass ? pass.startedAt : targetPos.clone().addScaledVector(dir, -standOff);
     // 构造略带弧度的真实 3D 跃迁曲线（穿越星系并让沿途行星、恒星、巨环从舰体两侧震撼掠过，同时避开直穿中心恒星）
     const midPos = startPos.clone().lerp(endPos, 0.5);
     const side = new THREE.Vector3().crossVectors(dir, this.worldUp);
@@ -6891,7 +6931,9 @@ export class ExploreScene {
     const arcOffset = Math.min(260, Math.max(24, totalDist * 0.085));
     midPos.addScaledVector(side, arcOffset).addScaledVector(this.worldUp, Math.min(95, totalDist * 0.03));
 
-    const curve = new THREE.CatmullRomCurve3([startPos, midPos, endPos], false, 'centripetal');
+    const curve = new THREE.CatmullRomCurve3(pass
+      ? [startPos, midPos, endPos.clone().addScaledVector(pass.aim,-pass.radius*.8), endPos]
+      : [startPos, midPos, endPos], false, 'centripetal');
     const dur = THREE.MathUtils.clamp(1.85 + Math.log10(Math.max(10, totalDist)) * 0.42, 2.0, 3.2);
 
     if (this.ringRailTour?.active) this.stopRingRailTour();
@@ -6911,8 +6953,10 @@ export class ExploreScene {
       this.setCameraMode('chase', { dist: 16.5 });
     }
     this.lockedWonderId = resolved.id;
+    if (pass) this.disengageOrbit();
     this.discoveredIds.add(resolved.id);
     this.intraWarp = {
+      pass, anchor,
       active: true,
       targetId: resolved.id,
       targetName: resolved.name,
@@ -8233,7 +8277,8 @@ export class ExploreScene {
     this.flightController?.disengageApproach();
     this.handoffManualOrbit();
     this.diveState = null;
-    this.lockedWonderId = null;
+    if (this.skyPass) this.skyPass.assist = false;
+    this.lockedWonderId = this.skyPass?.id ?? null;
     if (this.telescopeTarget) this.exitTelescope();
     if (!['chase', 'cruise', 'bridge', 'flyby'].includes(this.cameraMode)) this.setCameraMode('chase');
   }
@@ -8343,6 +8388,8 @@ export class ExploreScene {
       systemId: sys.id,
       systemName: sys.name,
       spectral: sys.spectral,
+      skyPass: this.skyPass?.status(this.shipPos) ?? null,
+      skyEffect: this.skyLayer?.item.spec.id ?? null,
       impulseLevel: this.impulseLevel,
       speed: Math.round(this.flightSpeed * 10) / 10,
       dockedAtPort: this.dockedAtPort,
@@ -8540,6 +8587,8 @@ export class ExploreScene {
 
   update(input = {}) {
     if (this._webglContextLost) return;
+    if (this.skyPass && (!this.canSteerShip() || this.lockedWonderId !== this.skyPass.id ||
+      this.flightController.autopilot.active || !['chase','bridge'].includes(this.cameraMode))) endPass(this);
     const rawDt = this.clock.getDelta();
     this.flightRenderOffset.set(0, 0, 0);
     this.chaseStep.set(0, 0, 0);
@@ -8630,9 +8679,10 @@ export class ExploreScene {
       } else {
         this._orbitalThrustBoost = 0;
         this.chaseStep.copy(this.shipPos);
-        this.advanceFlight(rawDt, input, { yaw, pitch, roll, forward, right, up, braking });
+        if (!this.skyPass?.assist) this.advanceFlight(rawDt, input, { yaw, pitch, roll, forward, right, up, braking });
+        if (this.skyPass) advancePass(this,rawDt,this.chaseStep);
         this.chaseStep.subVectors(this.shipPos, this.chaseStep);
-        this.flightSpeed = this.flightVelocity.length();
+        this.flightSpeed = this.skyPass?.assist ? this.chaseStep.length()/Math.max(.001,Math.min(.16,rawDt)) : this.flightVelocity.length();
         this.lastOrbitalTelemetry = this.orbitalController.step(dt, {
           position: this.shipPos,
           velocity: this.flightVelocity,
@@ -9478,6 +9528,14 @@ export class ExploreScene {
 
       const curPos = iw.curve.getPointAt(ease);
       const tan = iw.curve.getTangentAt(Math.min(0.999, ease)).normalize();
+      // Moons and planets keep orbiting during the jump. Track their actual
+      // arrival position and ease out of the curve looking at the destination.
+      if (iw.anchor) {
+        const live = iw.anchor.mesh.position;
+        curPos.addScaledVector(live.clone().sub(iw.targetPos), ease);
+        const heading = iw.pass?.aim ?? live.clone().sub(curPos).normalize();
+        tan.lerp(heading,THREE.MathUtils.smoothstep(u,.72,.995)).normalize();
+      }
       this.shipPos.copy(curPos);
       this.shipGroup.position.copy(curPos);
       this.previousFlightPos.copy(curPos);
@@ -9525,6 +9583,11 @@ export class ExploreScene {
         if (this.warpBoltUniforms) this.warpBoltUniforms.uOpacity.value = 0;
         if (this.atmoDiveFx) this.atmoDiveFx.group.visible = false;
         for (const m of this.warpGlowMats) m.emissiveIntensity = 0.72;
+        if (iw.pass) {
+          this.skyPass = iw.pass;
+          this.lockedWonderId = iw.pass.id;
+          pointShip(this,iw.pass.aim);
+        }
         this.#syncFlightStateAfterScriptedPose();
         if (this.cameraMode !== 'bridge') this.setCameraMode('chase', { dist: 16.5 });
         this.#beginDiveExitTransition(0.95);
@@ -9899,6 +9962,8 @@ export class ExploreScene {
       }
     }
 
+    if (this.skyPass && this.cameraMode === 'chase') passCamera(this,desiredCamPos,desiredLook);
+    else if (this.skyPass) this.shipGroup.scale.setScalar(this.shipScale);
     const snapOrbitCam = this._snapOrbitCamFrames > 0;
     if (snapOrbitCam) this._snapOrbitCamFrames -= 1;
     const camRate = ringDiveUp ? 11.5 : (this.cameraMode === 'system' ? 4.4 : (input.fine || this.carrierAtBerth ? 12 : 8.5));
@@ -9989,6 +10054,9 @@ export class ExploreScene {
       this.deepUniverseGroup.visible = !this.galaxyGroup.visible && !hideDeepInSystem && this.warpState === 'idle';
       this.deepUniverseGroup.position.copy(this.camera.position);
     }
+
+    updateSkyLayer(this, STAR_SYSTEMS.find(s=>s.id===this.currentSystemId)?.starPos,
+      this.systemGroup.visible && !isMacroView && this.warpState==='idle' && !this.intraWarp?.active);
 
     if (this.qualityMode === 'perf') {
       this.renderer.render(this.scene, this.camera);

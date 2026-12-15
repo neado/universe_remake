@@ -491,7 +491,7 @@ export function createGrandOrbitStage({
     }
   }
 
-  function dispose() {
+  function dispose(retireMaterial) {
     for (let i = 0; i < disposers.length; i += 1) {
       try { disposers[i](); } catch { /* ignore */ }
     }
@@ -499,7 +499,10 @@ export function createGrandOrbitStage({
       if (obj.geometry?.dispose) obj.geometry.dispose();
       const mats = Array.isArray(obj.material) ? obj.material : (obj.material ? [obj.material] : []);
       for (const m of mats) {
-        if (m?.dispose) m.dispose();
+        if (m?.dispose) {
+          if (retireMaterial) retireMaterial(m);
+          else m.dispose();
+        }
       }
     });
   }

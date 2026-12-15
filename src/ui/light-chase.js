@@ -4,10 +4,10 @@ import { captureCanvasThumbnail } from '../wonder-postcards.js';
 import { createHud, icon } from './light-chase-hud.js';
 import { REMNANT, SAMPLES } from '../remnant-flight.js';
 import { installRemnant } from './remnant-flight.js';
-import { WORLDS } from '../wild-flight.js';
+import { FLIGHT_SITES } from '../atlas-flybys.js';
 import { installWildFlight } from './wild-flight.js';
 
-const stopsWithDive = [...SITES, REMNANT, ...WORLDS];
+const stopsWithDive = [...SITES, REMNANT, ...FLIGHT_SITES];
 const diveIndex = SITES.length;
 const firstFlight = diveIndex + 1;
 const number = i => String(i + 1).padStart(2, '0');
@@ -38,8 +38,8 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
     travel: i => go(firstFlight+i), leave: () => go(returnIndex),
   });
   const flightCards = () => album.list().flatMap(card => {
-    const world = WORLDS.findIndex(w => card.wonderId === idOf(w) || card.wonderId === idOf(w,false));
-    return world < 0 ? [] : [{ i: firstFlight+world, card, aligned: card.wonderId === idOf(WORLDS[world]) }];
+    const world = FLIGHT_SITES.findIndex(w => card.wonderId === idOf(w) || card.wonderId === idOf(w,false));
+    return world < 0 ? [] : [{ i: firstFlight+world, card, aligned: card.wonderId === idOf(FLIGHT_SITES[world]) }];
   });
 
   function clearInput() {
@@ -331,7 +331,7 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
     setSound(sound(false));
     btn('map').querySelector('span').textContent = resume ? '返回' : '星图';
     btn('map').title = resume ? '返回原场景 (Esc)' : '打开星图 (Esc)';
-    const current = stopsWithDive.findIndex(s => s.wonder === activeWonder);
+    const current = opts?.site ? stopsWithDive.indexOf(opts.site) : stopsWithDive.findIndex(s => s.wonder === activeWonder);
     select(current < 0 ? index : current);
     if (site === REMNANT && opts?.band !== undefined) dive.setBand(opts.band);
     wake();
@@ -363,7 +363,7 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
   hud.addEventListener('click', e => {
     e.stopPropagation();
     const button = e.target.closest('button');
-    if (!button) return;
+    if (!button || flight) return;
     if (nav.contains(button)) go(Number(button.dataset.stop));
     else if (site.free && !flight && wild.action(button.dataset.lc,button)) {
       if (button.dataset.lc === 'launch') clearInput();
@@ -375,7 +375,7 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
     if (e.detail && !dialog.open && !hud.hidden) hud.focus();
   });
   hud.onpointerdown = e => {
-    if (flight || dialog.open || e.target.closest('button,input,label') || e.button !== 0) return;
+    if (flight || dialog.open || e.target.closest('button,input,label,select') || e.button !== 0) return;
     hud.setPointerCapture(e.pointerId);
     touches.set(e.pointerId, e);
   };
@@ -396,7 +396,7 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
   };
   hud.onlostpointercapture = hud.onpointerup = hud.onpointercancel = e => touches.delete(e.pointerId);
   hud.addEventListener('wheel', e => {
-    if (dialog.open || e.ctrlKey) return;
+    if (dialog.open || e.ctrlKey || e.target.closest('select')) return;
     e.preventDefault();
     const change = clamp(-e.deltaY * (e.deltaMode ? .035 : .001), -.16, .16);
     if (site.free && !flight) wild.wheel(change);
@@ -406,9 +406,10 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
   window.addEventListener('keydown', e => {
     if (hud.hidden) return;
     e.stopPropagation();
-    if (dialog.open || e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
+    if (dialog.open || e.ctrlKey || e.altKey || e.metaKey || e.isComposing || e.target.closest('select')) return;
     const code = e.code;
     if (e.target === dive.slider && code.startsWith('Arrow')) return;
+    if (site.free && !flight && code==='KeyS' && !e.repeat) wild.action('brake');
     if (keys.includes(code) || (site.free && code.startsWith('Shift'))) { e.preventDefault(); held.add(code); return; }
     if (e.repeat || code === 'Tab') return;
     if (code === 'Space' && e.target.closest('button')) return;

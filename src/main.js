@@ -3,6 +3,7 @@ import { installVoyage } from './ui/voyage.js';
 import { installLightChase } from './ui/light-chase.js';
 import { REMNANT } from './remnant-flight.js';
 import { entryFor } from './wild-flight.js';
+import { flybyFor, routeEntry } from './atlas-flybys.js';
 import { advanceMotion, cancelMove, createMotion, cycleLength, queueMove, surfaceGravity } from './aurora-motion.js';
 import { aimAtPad, courseReadout, createCourse, finishCourse, recallCourse } from './aurora-trial.js';
 import { GLYPHS, nextSite, advanceSurvey, createSurvey, siteDistance, surveyAction, surveyText } from './aurora-survey.js';
@@ -390,20 +391,24 @@ function updateWarpBanner(wf) {
     if (!banner.hidden) banner.hidden = true;
     return;
   }
+  const accent = wf.accentHex || '#78d8ff';
+  if (banner.style.getPropertyValue('--warp-accent') !== accent) banner.style.setProperty('--warp-accent', accent);
   banner.hidden = false;
-  banner.style.setProperty('--warp-accent', wf.accentHex || '#78d8ff');
   const phaseLabel = wf.mode === 'intra'
-    ? (wf.phase === 'charging' ? '引擎加速' : wf.phase === 'streaking' ? '高速直冲' : '近轨制动')
-    : (wf.phase === 'charging' ? '曲速充能' : wf.phase === 'streaking' ? '超空间流光' : '破空骤停');
+    ? (wf.phase === 'charging' ? '引擎加速' : wf.phase === 'streaking' ? '高速接近' : '近轨制动')
+    : (wf.phase === 'charging' ? '曲速充能' : wf.phase === 'streaking' ? '星际巡航' : '抵达星系');
   const phaseEl = byId('atlas-warp-phase');
   const destEl = byId('atlas-warp-dest');
   const etaEl = byId('atlas-warp-eta');
   const fillEl = byId('atlas-warp-fill');
   if (phaseEl && phaseEl.textContent !== phaseLabel) phaseEl.textContent = phaseLabel;
-  if (destEl && destEl.textContent !== wf.label) destEl.textContent = wf.label;
+  if (destEl && destEl.title !== wf.label) {
+    destEl.title = wf.label;
+    destEl.textContent = wf.destination?.name || wf.label;
+  }
   const etaText = `${wf.etaSec.toFixed(1)}s`;
   if (etaEl && etaEl.textContent !== etaText) etaEl.textContent = etaText;
-  if (fillEl) fillEl.style.width = `${Math.round(clamp(wf.progress, 0, 1) * 100)}%`;
+  if (fillEl) fillEl.style.transform = `scaleX(${clamp(wf.progress, 0, 1)})`;
 }
 
 function renderWarpPopover() {
@@ -416,6 +421,8 @@ function renderWarpPopover() {
     triggerBtn.hidden = !allowWarp;
     triggerBtn.setAttribute('aria-expanded', String(Boolean(state.warpMenuOpen)));
   }
+  document.querySelector('.touch-orbit-actions [data-action="toggle-warp-menu"]')
+    ?.setAttribute('aria-expanded', String(Boolean(state.warpMenuOpen)));
   popover.hidden = !state.warpMenuOpen;
   if (!state.warpMenuOpen) return;
 
@@ -513,7 +520,7 @@ scene = new AtlasScene(canvas, {
   },
 });
 // Build the galaxy only when it will actually be visible.
-const flightEntry = entryFor(location.hash);
+const flightEntry = entryFor(location.hash) ?? routeEntry(location.hash);
 const startInLightChase = !location.hash || location.hash === '#chase' || location.hash === '#m1' || Boolean(flightEntry);
 if (!startInLightChase) scene.setState({ ...state, galaxy });
 scene.resize();
@@ -1652,7 +1659,10 @@ function updateInterface() {
   document.querySelectorAll('[data-touch="launch"]').forEach(button => { button.hidden = state.view !== 'surface' || !state.player.flying; });
   document.querySelectorAll('[data-touch="return-ground"]').forEach(button => { button.hidden = state.view !== 'surface' || !state.player.flying; });
   document.querySelectorAll('[data-touch="return-orbit"]').forEach(button => { button.hidden = state.view !== 'orbit'; });
-  document.querySelectorAll('[data-touch="camera"]').forEach(button => { button.hidden = !['surface', 'orbit'].includes(state.view); });
+  document.querySelectorAll('[data-touch="camera"]').forEach(button => {
+    button.hidden = state.view !== 'orbit';
+    button.setAttribute('aria-pressed', String(state.player.camera === 'third'));
+  });
   document.querySelectorAll('[data-touch="reload"]').forEach(button => { button.hidden = state.view !== 'surface' || state.player.flying; });
   $('.controls-hint').textContent = state.view === 'surface'
     ? 'WASD 移动 · Q 扫描 · E 交互 · X 返舰 · B 运动镜头 · I 角色环视 · H 键位'
@@ -1676,6 +1686,15 @@ function updateInterface() {
     enter.textContent = landTarget ? `登陆 ${worldDisplayName(landTarget)}` : '选择天体登陆';
   }
   const grandOrbitBtn = byId('enter-grand-orbit-btn');
+  const localFlight = state.view === 'solar' && flybyFor(state.systemSpec?.id ?? 'sol',
+    state.selectedMoon ?? state.selectedSystemPlanet ?? state.selectedPlanet);
+  const flybyBtn = byId('catalog-flyby');
+  flybyBtn.hidden = !localFlight;
+  if (localFlight) {
+    flybyBtn.textContent = '驾驶探索 · ' + localFlight.title;
+    flybyBtn.onclick = () => openAtlasFlight(localFlight);
+  }
+  byId('chase-open').textContent = localFlight ? '驾驶探索' : '追光';
   if (grandOrbitBtn) {
     const orbitTarget = resolveCurrentOrbitWarpTarget();
     grandOrbitBtn.disabled = !orbitTarget;
@@ -1984,7 +2003,19 @@ function renderWonderCodex() {
         go.className = 'wonder-item-go';
         go.dataset.wonderGo = w.id;
         go.textContent = w.discovered ? '重访近轨' : '⚡ 跃迁前往';
-        foot.append(meta, go);
+        const site = flybyFor(w.systemId,w.targetId);
+        foot.append(meta);
+        if (site) {
+          const fly = document.createElement('button');
+          fly.type = 'button';
+          fly.dataset.flyby = w.id;
+          fly.className = 'wonder-item-go';
+          fly.textContent = '驾驶探索';
+          fly.title = site.title + ' · 从这里直接起飞，返回时保留星图位置';
+          fly.onclick = () => openAtlasFlight(site);
+          foot.append(fly);
+        }
+        foot.append(go);
         card.append(top, sub, foot);
         listEl.appendChild(card);
       }
@@ -2427,10 +2458,10 @@ function updateOrbitWonderHUD(dt) {
   if (nameEl && nameEl.textContent !== wonder.name) nameEl.textContent = wonder.name;
   if (metaEl) {
     metaEl.textContent = discovered
-      ? `${wonder.sourceTag} · 按 Q 查看档案`
+      ? `${wonder.sourceTag} · ${navigator.maxTouchPoints ? '查看档案' : '按 Q 查看档案'}`
       : (wonderScan.active
         ? `解析进度 ${Math.round(wonderScan.progress * 100)}%`
-        : `距信标 ${Math.round(tel.distance)}u · 按 Q 或点击光谱扫描`);
+        : `距信标 ${Math.round(tel.distance)}u · ${navigator.maxTouchPoints ? '轻触光谱扫描' : '按 Q 或点击光谱扫描'}`);
   }
   if (fillEl) fillEl.style.width = `${Math.round((discovered ? 1 : wonderScan.progress) * 100)}%`;
   if (scanBtn) {
@@ -2617,7 +2648,8 @@ function toggleCamera() {
     const orbitBodyName = state.orbitBody?.isStar ? (state.orbitBody.name || '主恒星') : worldDisplayName(state.orbitBody);
     const camTag = state.player.camera === 'first' ? '宏大第一视角' : '霜珠星舰追尾';
     state.message = `${orbitBodyName ?? '行星'} 超级巨无霸近轨（${camTag}）· V 切换星舰追尾 · G 系内/系外跃迁 · ${state.orbitBody?.isStar ? 'X 返回星图' : 'L 降落地表 · X 返回观测'}`;
-    toast(state.player.camera === 'first'
+    if (navigator.maxTouchPoints) toast(state.player.camera === 'first' ? '第一视角' : '霜珠星舰追尾');
+    else toast(state.player.camera === 'first'
       ? '宏大第一视角 · 无遮挡近轨全景（按 V 切换霜珠星舰追尾）'
       : '霜珠星格 · 十二芒雕花星舰追尾（按 V 切回第一视角）');
   } else {
@@ -3497,7 +3529,7 @@ document.addEventListener('click', event => {
     resolveWonderChoiceSelection(Number(wonderChoiceBtn.dataset.wonderChoice) || 0);
     return;
   }
-  if (state.warpMenuOpen && !event.target.closest('#atlas-warp-popover, #atlas-warp-btn')) {
+  if (state.warpMenuOpen && !event.target.closest('#atlas-warp-popover, [data-action="toggle-warp-menu"]')) {
     state.warpMenuOpen = false;
     renderWarpPopover();
   }
@@ -4032,18 +4064,26 @@ const lightChase = installLightChase({
     updateInterface();
   },
 });
-byId('chase-open').onclick = () => {
+function openAtlasFlight(site) {
   if (atlasWarpDrive.isActive()) return;
   voyage.stop();
   stopWonderGrandTour(true);
   resetNavigationInput();
   scene.freeFlight?.clearInputs?.();
-  const activeWonder = state.orbitWonderStatus?.wonderId;
+  const activeWonder = site?.wonder ?? state.orbitWonderStatus?.wonderId;
   lightChase.open(
-    state.view === 'orbit' || state.view === 'surface',
+    Boolean(site) || state.view === 'orbit' || state.view === 'surface',
     activeWonder,
-    activeWonder === REMNANT.wonder ? { band: state.orbitNebulaBand } : undefined,
+    {site, band: activeWonder === REMNANT.wonder && state.view === 'orbit' ? state.orbitNebulaBand : undefined},
   );
+}
+byId('chase-open').onclick = () => {
+  const wonder = state.view === 'orbit' && getWonderById(state.orbitWonderStatus?.wonderId);
+  const site = wonder ? flybyFor(wonder.systemId,wonder.targetId)
+    : state.view === 'solar' ? flybyFor(state.systemSpec?.id ?? 'sol',
+      state.selectedMoon ?? state.selectedSystemPlanet ?? state.selectedPlanet)
+    : state.view === 'galaxy' && state.selectedSystemId ? flybyFor(state.selectedSystemId) : undefined;
+  openAtlasFlight(site);
 };
 const returnView = decodeAtlasReturn(new URLSearchParams(location.hash.slice(1)).get('atlas'));
 if (returnView) {
@@ -4054,5 +4094,5 @@ if (returnView) {
     console.warn('[Atlas Drift] 无法恢复出发视角', error);
     setScale(5);
   });
-} else if (startInLightChase) lightChase.open(false, location.hash === '#m1' ? REMNANT.wonder : flightEntry?.wonder);
+} else if (startInLightChase) lightChase.open(false, location.hash === '#m1' ? REMNANT.wonder : flightEntry?.wonder, {site:flightEntry});
 else updateInterface();

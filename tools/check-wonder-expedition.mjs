@@ -205,6 +205,16 @@ test('6 类极端天体 3D 奇观与近轨观测信标零 NaN 实例化与动画
   }
 
   const beacon = createOrbitWonderBeacon({ accentHex: '#e8c987', radius: 42 });
+  const frame = beacon.group.getObjectByName('Beacon_TwinArcFrame');
+  const finishes = frame.children.flatMap(wing => wing.children.map(mesh => mesh.material));
+  assert.equal(finishes.length, 6);
+  assert.ok(finishes.every(mat => mat.isShaderMaterial && mat.fragmentShader === finishes[0].fragmentShader));
+  assert.equal(new Set(finishes.map(mat => mat.uniforms.body.value.getHex())).size, 3);
+  for (const wing of frame.children) {
+    const { position, normal } = wing.children[0].geometry.attributes;
+    const outer = (position.count - 8) / 2;
+    assert.ok(normal.getX(outer) > .95, '信标外弧中点法线应朝外');
+  }
   assert.doesNotThrow(() => {
     beacon.setState({ discovered: false, scanning: false, scanProgress: 0 });
     beacon.update(0.8, 0.016);

@@ -8,7 +8,8 @@ const sphere = (x,y,z,radius) => ({ center: new Vector3(x,y,z), radius });
 // ahead is -Z. Body sizes, times and distances are scaled for close flybys.
 export const WORLDS = [
   {
-    id: 'aurora', title: '极光之海', tab: '极光', name: '永夜冰原', en: 'Aurora', tint: '#6efad0',
+    id: 'aurora', title: '极光之海', tab: '极光', name: 'TRAPPIST-1f', en: 'Aurora', tint: '#6efad0',
+    wonder: 'trappist-1f-eyeball',
     moment: '极光骤亮', detail: '沿着绿色帘幕飞行，抬头能看到更高处的紫红色微光。这里用不同颜色表现大气在不同高度的发光。',
     bodies: [sphere(0,-244,-67,220), sphere(52,19,-171,16)],
     zones: [
@@ -18,7 +19,8 @@ export const WORLDS = [
     ],
   },
   {
-    id: 'binary', title: '双星潮桥', tab: '双星', name: '相依双星', en: 'Binary', tint: '#ffbc73',
+    id: 'binary', title: '双星潮桥', tab: '双星', name: '天鹅座双星', en: 'Binary', tint: '#ffbc73',
+    wonder: 'cygnus-accretion-bridge',
     moment: '吸积盘增亮', detail: '橙红恒星的外层气体沿弯曲的路径流向蓝白伴星。靠近伴星时，气流逐渐汇入旋转的盘。',
     bodies: [sphere(-48,5,-106,32), sphere(44,0,-96,12)],
     zones: [
@@ -86,7 +88,7 @@ export function newFlight(world, found = () => false) {
     world, pos: new Vector3(), velocity: new Vector3(), yaw: 0, pitch: 0, bank: 0,
     clock: 0, throttle: 0, pilot: false, single: false, cockpit: false, paused: false,
     seen: world.zones.map((_,i) => Boolean(found(markId(world,i)))), target: 0,
-    event: 0, notice: '', timer: 0, contact: 0, last: -1,
+    event: 0, notice: '', timer: 0, contact: 0, last: -1, framing: false, pullback: 0,
   };
   d.target = Math.max(0,d.seen.indexOf(false));
   return d;
@@ -101,12 +103,13 @@ export function zonePosition(d,i,out) {
 }
 export const finished = d => d.seen.every(Boolean);
 export function steer(d, yaw, pitch) {
-  d.pilot = d.paused = false;
+  d.framing = d.pilot = d.paused = false;
   d.yaw = angle(d.yaw + yaw);
   d.pitch = clamp(d.pitch + pitch, -1.50, 1.50);
   d.bank = clamp(d.bank - yaw*1.8,-.54,.54);
 }
 export function pilot(d, single = false) {
+  d.framing = false;
   d.single = single;
   d.pilot = true;
   d.paused = false;
@@ -124,11 +127,30 @@ function message(d, value) {
   d.notice = value;
   d.timer = 2.9;
 }
-export function phenomenon(d) {
+export function phenomenon(d, frameSubject = true) {
   if (!finished(d)) return;
+  if (frameSubject) {
+    stop(d);
+    d.framing = true;
+  }
   d.event = 8;
   d.paused = false;
   message(d,d.world.moment + ' · 可按空格拍摄');
+}
+// Turn to face the phenomenon after assisted arrival. A manual flyby always
+// retains the pilot's heading unless they explicitly choose the replay.
+function framePhenomenon(d,dt,quiet) {
+  const {world}=d;
+  const center=world.gates?.[0].center ?? world.bodies[0].center;
+  drift(d,d.clock,aim).add(center);
+  if(world.id==='aurora')aim.set(0,2,-60);
+  if(world.id==='binary')aim.copy(world.bodies[1].center);
+  if(world.effect==='geyser'||world.effect==='eruption')aim.set(27,22,-84);
+  if(world.effect==='station')aim.copy(world.zones[2].at);
+  delta.subVectors(aim,d.pos);
+  const k=quiet?1:1-Math.exp(-dt*3.45);
+  d.yaw=angle(d.yaw+angle(Math.atan2(delta.x,-delta.z)-d.yaw)*k);
+  d.pitch=clamp(d.pitch+(Math.atan2(delta.y,Math.hypot(delta.x,delta.z))-d.pitch)*k,-1.50,1.50);
 }
 function protect(d, center, radius) {
   normal.subVectors(d.pos,center);
@@ -185,7 +207,7 @@ function navigate(d,dt) {
 
 // The same test is used for hand flight, single-target assistance and tours.
 // Substeps keep even boosted approaches from skipping thin encounter volumes.
-export function advanceFlight(d,seconds,keys,rocks,discover) {
+export function advanceFlight(d,seconds,keys,rocks,discover,quiet=false) {
   if (d.paused || !Number.isFinite(seconds)) return;
   let left = clamp(seconds,0,.24);
   const axis = (a,b) => Number(keys.has(a))-Number(keys.has(b));
@@ -198,12 +220,15 @@ export function advanceFlight(d,seconds,keys,rocks,discover) {
     d.clock += dt;
     for (const k of ['event','timer','contact']) d[k] = Math.max(0,d[k]-dt);
     if (turn || pitch) steer(d,turn*dt*1.31,pitch*dt*1.04);
+    if (brake || thrust || boost || d.throttle>0) d.framing=false;
     if (brake) stop(d);
     else if (thrust || boost) {
       d.pilot = false;
       d.throttle = boost ? MAX_SPEED : Math.min(CRUISE,d.throttle+dt*23);
     } else if (d.throttle>CRUISE && !d.pilot) d.throttle = CRUISE;
     if (d.pilot) navigate(d,dt);
+    if (d.framing) framePhenomenon(d,dt,quiet);
+    d.pullback = damp(d.pullback, d.framing && !quiet ? 1 : 0, 3, dt);
     d.bank = damp(d.bank,0,5.1,dt);
     desired.copy(direction(d.yaw,d.pitch,forward)).multiplyScalar(d.throttle);
     if (!d.pilot && d.throttle>0 && d.world.id==='binary') {
@@ -235,7 +260,7 @@ export function advanceFlight(d,seconds,keys,rocks,discover) {
         d.last = i;
         d.event = 3;
         message(d, zone.name+' · '+zone.note);
-        if (finished(d)) phenomenon(d);
+        if (finished(d)) phenomenon(d,d.pilot);
         discover(i);
       }
       if (i!==d.target) return;

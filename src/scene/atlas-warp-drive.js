@@ -291,7 +291,7 @@ export function createAtlasWarpDrive({
         state.prewarmed = true;
         onPrewarm?.(state.destination, state.mode);
       }
-      const curve = easeInQuad(p);
+      const curve = state.reducedMotion ? easeInQuad(p) : p * p * (3 - 2 * p);
       if (cinematic) {
         const accelEnv = Math.sin(intraBoostU * Math.PI * 0.5);
         frame.fovBoost = 25 * accelEnv * accelEnv;
@@ -299,7 +299,7 @@ export function createAtlasWarpDrive({
         frame.shockGlow = 0.82 * Math.pow(accelEnv, 1.1);
         frame.bankRad = Math.sin(intraBoostU * Math.PI) * 0.042;
       } else {
-        frame.fovBoost = (state.reducedMotion ? 2 : 9) * curve;
+        frame.fovBoost = (state.reducedMotion ? 2 : 12) * curve;
         frame.tunnelIntensity = 0.28 * curve;
         frame.shockGlow = 0.72 * curve;
         frame.bankRad = state.reducedMotion ? 0 : Math.sin(p * Math.PI) * 0.05;
@@ -319,8 +319,8 @@ export function createAtlasWarpDrive({
         state.switched = true;
         onSwitchDestination?.(state.destination, state.mode);
       }
-      const peakFov = state.reducedMotion ? 4 : (state.mode === 'interstellar' ? 22 : 17);
-      frame.fovBoost = peakFov * (0.65 + 0.35 * Math.sin(p * Math.PI));
+      const cruise = Math.sin(p * Math.PI) ** 2;
+      frame.fovBoost = state.reducedMotion ? 2 + 2 * cruise : 12 + 10 * cruise;
       frame.tunnelIntensity = state.reducedMotion ? 0.35 : 1.0;
       frame.shockGlow = 0.95;
       frame.bankRad = state.reducedMotion ? 0 : Math.sin(p * Math.PI * 2) * 0.07;
@@ -329,10 +329,12 @@ export function createAtlasWarpDrive({
         frame.fovBoost = 25 * accelEnv * accelEnv + 3.0 * Math.sin(p * Math.PI);
         frame.tunnelIntensity = Math.pow(accelEnv, 1.15);
         frame.shockGlow = 0.82 * Math.pow(accelEnv, 1.1) + 0.14 * Math.sin(p * Math.PI);
-        frame.bankRad = Math.sin(intraBoostU * Math.PI * 1.5) * 0.048;
+        frame.bankRad = Math.sin(intraBoostU * Math.PI) * 0.042;
       }
-      frame.exitOffsetZ = 0;
-      frame.exitEntryOffsetZ = 0;
+      // Set the new chart back while the deep field fully covers the switch.
+      // Previously the camera jumped backwards at the start of braking.
+      frame.exitEntryOffsetZ = !local && !state.reducedMotion ? 124 : 0;
+      frame.exitOffsetZ = state.switched ? frame.exitEntryOffsetZ : 0;
     } else if (t < total) {
       // 第 3 幕：三次方宏大近轨减速制动（系内零折射无痕衔接入轨，系外破空落入目标星系）
       const p = clamp01((t - charge - streak) / exit);
@@ -348,7 +350,7 @@ export function createAtlasWarpDrive({
       frame.shockGlow = decel * 0.6;
       frame.exitOffsetZ = (state.reducedMotion ? 16 : 124) * Math.pow(decel, 1.35);
       frame.exitEntryOffsetZ = state.reducedMotion ? 16 : 124;
-      frame.bankRad = state.reducedMotion ? 0 : decel * 0.06;
+      frame.bankRad = state.reducedMotion ? 0 : Math.sin(p * Math.PI) * decel * 0.06;
       if (cinematic) {
         const distance = state.destination.isMoon ? 450 : state.destination.isStar ? 700 : 600;
         frame.exitOffsetZ = distance * decel;

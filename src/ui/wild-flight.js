@@ -1,4 +1,5 @@
 import { Vector3, MathUtils } from 'three';
+import { FLIGHT_SITES } from '../atlas-flybys.js';
 import { WORLDS, newFlight, advanceFlight, steer, stop, pilot, cycle, finished,
   markId, zonePosition, CRUISE, MAX_SPEED, phenomenon } from '../wild-flight.js';
 import { createWildView } from '../scene/wild-flight.js';
@@ -25,6 +26,9 @@ export function installWildFlight({hud,renderer,audio,ledger,record,reduced,trav
     <button class="wf-target" data-lc="intercept" title="单点领航"><i></i><span></span></button>
     <div class="wf-message" role="status" hidden></div>
     <div class="wf-leg" role="group" aria-label="切换目标 (F)"></div>
+    <label class="wf-select">${icon('atlas')}<span>选择天体</span>⌄
+      <select aria-label="选择飞行天体">${FLIGHT_SITES.map((world,i)=>`<option value="${i}">${world.name} · ${world.title}</option>`).join('')}</select>
+    </label>
     <div class="wf-dock">
       <div class="wf-transit">
         <div class="wf-speed"><b>00</b> <small>u/s</small><i></i></div>
@@ -41,6 +45,13 @@ export function installWildFlight({hud,renderer,audio,ledger,record,reduced,trav
   const badge=el('.wf-target'), leg=el('.wf-leg'), notice=el('.wf-message');
   const speed=el('.wf-speed'), info=el('.lc-mission [role=status]');
   const tabs=[...hud.querySelectorAll('[data-sector]')];
+  const picker=el('.wf-select select');
+  picker.onchange=()=>{
+    const next=Number(picker.value);
+    picker.value=String(FLIGHT_SITES.indexOf(d.world));
+    hud.focus();
+    if (FLIGHT_SITES[next]!==d.world) travel(next);
+  };
   const thrust=btn('cruise'), guide=btn('guide'), reward=btn('visit'), snap=btn('snap');
   const found=id=>ledger.state.discoveries.some(r=>r.id===id);
   const point=new Vector3();
@@ -71,6 +82,8 @@ export function installWildFlight({hud,renderer,audio,ledger,record,reduced,trav
   function enter(world,field){
     view??=createWildView(renderer,field);
     d=newFlight(world,found);
+    picker.value=String(FLIGHT_SITES.indexOf(world));
+    text(el('.wf-select span'),world.atlas?world.name:'星图航区');
     rocks=view.select(world);
     hud.classList.add('wild');
     hud.style.setProperty('--beam',world.tint);
@@ -138,12 +151,14 @@ export function installWildFlight({hud,renderer,audio,ledger,record,reduced,trav
   function frame(dt,held,warp,inTransit){
     if(!inTransit){
       if(d.paused && !redraw)return;
+      const prevTarget=d.target;
       advanceFlight(d,dt,held,rocks,i=>{
         const zone=d.world.zones[i];
         record(markId(d.world,i),'自由飞行',zone.name,{sector:d.world.id});
         audio.play(finished(d)?'warp_bass':'collect');
         progress();
-      });
+      },reduced());
+      if (prevTarget!==d.target) progress();
       update();
     }
     draw(warp);
@@ -162,6 +177,7 @@ export function installWildFlight({hud,renderer,audio,ledger,record,reduced,trav
       d.timer=0;
     },
     intercept:()=>pilot(d,true),
+    brake:()=>{d.framing=false;stop(d);},
     guide:()=>{ if(d.pilot)manual();else if(!finished(d))pilot(d); },
     cruise:()=>{
       if(d.paused)d.paused=false;

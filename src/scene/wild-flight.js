@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createFlightFlagship, makeGlow } from './remnant-flight.js';
 import { WORLDS, drift, zonePosition, CRUISE } from '../wild-flight.js';
+import { buildFlyby } from './atlas-flybys.js';
 import { wildSky, bodyVertex, bodyFragment, coronaFragment, curtainVertex, curtainFragment } from './wild-sky.js';
 import { light, stream, disk, buildBinaryBridgeVolume, buildCometTailVolumes } from './wild-streams.js';
 import {
@@ -189,12 +190,15 @@ export function createWildView(renderer,field) {
   const point=vec(), diff=vec(), up=vec(), follow=vec(), ray=new THREE.Ray(), sphere=new THREE.Sphere(), intersection=vec();
   let place, activeLight = worldLights[0], lastTime = 0, lastGateSide = 0, gateCrossFlash = 0;
   function select(world) {
-    if (place) scene.remove(place.local);
-    const index=WORLDS.indexOf(world);
-    place=places[index]??=buildWorld(index,uniforms);
+    if (place) {
+      scene.remove(place.local);
+      place.dispose?.();
+    }
+    const index=world.atlas ? (world.surface==='star'?1:4) : WORLDS.indexOf(world);
+    place=world.atlas ? buildFlyby(world,uniforms,generator()) : (places[index]??=buildWorld(index,uniforms));
     scene.add(place.local);
-    uniforms.site.value=index;
-    uniforms.sun.value.copy(directions[index]).normalize();
+    uniforms.site.value=world.atlas ? (world.surface==='star'?1:5) : index;
+    uniforms.sun.value.copy(place.sun??directions[index]).normalize();
     activeLight = worldLights[index] || worldLights[0];
     keyLight.color.set(activeLight.key);
     keyLight.intensity = activeLight.keyInt;
@@ -224,6 +228,7 @@ export function createWildView(renderer,field) {
     uniforms.flash.value=Math.min(1,d.event/2)*(quiet?.58:1);
     uniforms.warp.value=warp;
     drift(d,d.clock,place.local.position);
+    place.tick?.(time,frameDt,quiet);
     if(d.world.id==='comet') place.bodies[0].rotation.set(.25+time*.017,time*.048,.35);
     if(place.stargate){
       const gateSpec = d.world.gates?.[0] || { center: vec(0, -1.8, -94), radius: 34 };
@@ -253,7 +258,7 @@ export function createWildView(renderer,field) {
     camera.aspect=aspect;
     camera.updateProjectionMatrix();
     camera.projectionMatrix.elements[9]=-2*frame.y;
-    follow.set(0,1.94+portrait*1.05,7.6).applyQuaternion(camera.quaternion);
+    follow.set(0,1.94+portrait*1.05,7.6).multiplyScalar(1+2.45*d.pullback).applyQuaternion(camera.quaternion);
     let offset=d.cockpit?0:follow.length();
     ray.set(d.pos,follow.normalize());
     const check=b=>{

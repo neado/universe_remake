@@ -2,6 +2,21 @@ import * as THREE from 'three';
 import { WarpCosmosField } from '../explore/warp-cosmos.js';
 import { createCosmicCruiser } from './cosmic-cruiser.js';
 
+// Match the last chart projection. Interpolate in log scale so small moons
+// don't double in size on the first orbit frame. The dolly still brakes in 3D.
+export function orbitArrivalScale(angular, offset, radius, depth, progress) {
+  const start = THREE.MathUtils.clamp(angular * offset / Math.max(1, radius - angular * depth), 0.0001, 1);
+  return start ** ((1 - progress) ** 3);
+}
+
+// Three's compile() submits links but leaves uniform and attribute discovery
+// until the first draw. Resolve ready interfaces before destination work can
+// get ahead of the flight effects on the driver's command queue.
+function primeMaterial(renderer, material) {
+  const program = renderer.properties.get(material).currentProgram;
+  if (program?.program && program.isReady()) program.getUniforms();
+}
+
 /**
  * 主图谱星内高推力直冲视觉层（对齐深空探索版 intraWarp 的真实物理飞驰感）：
  * - 零 2D 屏幕放射隧道、零全屏水波色散折射环（杜绝「撕破空间/虫洞膜」观感）；
@@ -10,7 +25,7 @@ import { createCosmicCruiser } from './cosmic-cruiser.js';
  */
 function createSpeedFieldPass() {
   const boltCount = 156;
-  const boltGeo = new THREE.BoxGeometry(0.062, 0.062, 4.8);
+  const boltGeo = new THREE.PlaneGeometry(2, 1);
   const boltMat = new THREE.ShaderMaterial({
     uniforms: {
       uOpacity: { value: 0 },
@@ -23,31 +38,36 @@ function createSpeedFieldPass() {
     blending: THREE.AdditiveBlending,
     vertexShader: /* glsl */ `
       uniform float uStretch;
-      varying float vAlong;
+      varying float vAlong, vAcross, vEdge;
       varying vec3 vCol;
       void main() {
-        // 直接按针体局部 Z 轴计算纵向渐变（0=尾端，1=前端），不受 Box 各面 UV 朝向差异影响
-        vAlong = clamp(position.z / 4.8 + 0.5, 0.0, 1.0);
+        vAlong = uv.y;
+        vAcross = position.x;
         #ifdef USE_INSTANCING_COLOR
           vCol = instanceColor;
         #else
           vCol = vec3(0.68, 0.78, 0.90);
         #endif
-        vec3 p = position;
-        p.z *= uStretch;
-        vec4 worldPos = instanceMatrix * vec4(p, 1.0);
-        gl_Position = projectionMatrix * modelViewMatrix * worldPos;
+        // Camera-facing ribbons have no overlapping box faces or end caps.
+        vec4 p = modelViewMatrix * instanceMatrix * vec4(0., 0., position.y * 4.8 * uStretch, 1.);
+        // UV.y projects radially outward. Its clockwise tangent keeps the
+        // quad front-facing without drawing both sides of the same streak.
+        vec2 side = normalize(vec2(p.y, -p.x));
+        p.xy += side * position.x * clamp(-p.z * .00185, .027, .14);
+        gl_Position = projectionMatrix * p;
+        float radius = length(gl_Position.xy) / max(.1, gl_Position.w);
+        vEdge = smoothstep(.11, .58, radius) * smoothstep(0., 6., -p.z);
       }
     `,
     fragmentShader: /* glsl */ `
       uniform float uOpacity;
-      varying float vAlong;
+      varying float vAlong, vAcross, vEdge;
       varying vec3 vCol;
       void main() {
-        float head = smoothstep(0.0, 0.22, vAlong) * smoothstep(1.0, 0.24, vAlong);
-        float core = pow(max(head, 0.0001), 1.45);
+        float head = smoothstep(0., .72, vAlong) * (1. - smoothstep(.72, 1., vAlong));
+        float core = head * (1. - smoothstep(.0, .4 + .6 * head, abs(vAcross)));
         vec3 col = mix(vCol * 0.68, vec3(0.90, 0.96, 1.0), pow(max(head, 0.0001), 2.2));
-        float alpha = clamp(core * uOpacity * 0.78, 0.0, 0.78);
+        float alpha = min(.48, core * vEdge * uOpacity);
         if (alpha < 0.004) discard;
         gl_FragColor = vec4(col, alpha);
       }
@@ -132,6 +152,9 @@ function createSpeedFieldPass() {
     stepBolts,
     warm(renderer) {
       renderer.compile(fxScene, fxCamera);
+    },
+    prime(renderer) {
+      primeMaterial(renderer, boltMat);
     },
     draw(renderer, frame) {
       const speedEnv = Math.max(0, Math.min(1, frame.tunnelIntensity || 0));
@@ -373,7 +396,7 @@ export function createIntraWarp() {
       camera.position.add(drift);
       // 朝目标天体稳健压机头直冲，保留自然偏心构图，避免追尾星舰正心挡住目标天体
       ahead.subVectors(dest, camera.position).normalize();
-      heading.lerp(ahead, 0.15 + 0.12 * THREE.MathUtils.smoothstep(t, 0.5, 1)).normalize();
+      heading.lerp(ahead, 0.15 + 0.69 * THREE.MathUtils.smoothstep(t, 0.48, 1)).normalize();
       camera.lookAt(ahead.copy(camera.position).add(heading));
       // 离轨连跳时拉长起手转头窗至 0.28，完整呈现「离开发射天体 → 甩头转向新目标」动作
       camera.quaternion.slerp(initial, 1 - THREE.MathUtils.smoothstep(t, 0, departedFromOrigin ? 0.28 : 0.16));
@@ -442,6 +465,7 @@ export function createIntraWarp() {
     begin,
     pose,
     warm: pass.warm,
+    prime: pass.prime,
     draw: pass.draw,
     dispose: pass.dispose,
     get angularRadius() { return handoff; },
@@ -490,7 +514,7 @@ export function createInterstellarWarp() {
         float r = length(vUv);
         // 与探索版一致的纯黑天鹅绒宇宙底色（零灰白雾化、零四周棕红泛亮），让星系群与暗尘星云极其锐利通透
         vec3 col = mix(vec3(0.004, 0.006, 0.014), uTint * 0.042, smoothstep(0.35, 1.45, r));
-        float a = clamp(uOpacity, 0.0, 0.96);
+        float a = clamp(uOpacity, 0.0, 1.0);
         if (a < 0.003) discard;
         gl_FragColor = vec4(col, a);
       }
@@ -514,13 +538,14 @@ export function createInterstellarWarp() {
   const ambLight = new THREE.HemisphereLight('#cfe6ff', '#1b263d', 1.35);
   const keyLight = new THREE.DirectionalLight('#fff4e4', 1.85);
   keyLight.position.set(14, 18, 12);
-  const rimLight = new THREE.DirectionalLight('#7cc8ff', 1.15);
-  rimLight.position.set(-16, -6, -10);
-  shipScene.add(ambLight, keyLight, rimLight);
+  // Match the orbit pass's light counts. The pearl shader already supplies
+  // its rim, and an extra directional light invalidates the shared programs.
+  shipScene.add(ambLight, keyLight);
 
   const cruiser = createCosmicCruiser(shipScene);
   cruiser.root.visible = false;
   cruiser.trailLine.visible = false;
+  cruiser.setWarpEnvelope(0, 0);
 
   // 预分配临时对象（0 每帧 GC）
   const originZero = new THREE.Vector3(0, 0, 0);
@@ -588,22 +613,21 @@ export function createInterstellarWarp() {
     let shipPush = 0;
 
     if (phase === 'charging') {
-      const e = p * p;
-      backdropAlpha = THREE.MathUtils.smoothstep(p, 0.14, 1.0) * 0.90;
-      cosmosAlpha = THREE.MathUtils.smoothstep(p, 0.08, 1.0) * 0.88;
-      speedFactor = 0.24 + 0.82 * e;
-      thrust = e;
-      bank = Math.sin(p * Math.PI) * 0.09;
-      shipDrop = (1 - e) * 1.4;
+      const e = THREE.MathUtils.smoothstep(p, 0, 1);
+      backdropAlpha = THREE.MathUtils.smoothstep(p, .09, .98);
+      cosmosAlpha = THREE.MathUtils.smoothstep(p, .15, 1) * .92;
+      speedFactor = .24 + .84 * e;
+      thrust = .78 * e;
+      bank = Math.sin(p * Math.PI) * .09;
+      shipDrop = departure ? (1 - e) * 1.4 : 12 * (1 - THREE.MathUtils.smoothstep(p, 0, .66));
       shipPush = e * 2.2;
-      shipVisible = Boolean(departure) || p > 0.06;
+      shipVisible = true;
     } else if (phase === 'streaking') {
-      const peak = Math.pow(Math.sin(p * Math.PI), 0.65);
-      // 前 68% 纯黑深空隔绝旧星系；最后 32%（新星系已静默切好）提前渐透迎出目标恒星系！
-      const revealNew = THREE.MathUtils.smoothstep(p, 0.66, 1.0);
-      backdropAlpha = THREE.MathUtils.lerp(0.95, 0.34, revealNew);
-      cosmosAlpha = 0.92 + 0.08 * peak - 0.26 * revealNew;
-      speedFactor = 1.08 + 0.24 * peak - 0.18 * revealNew;
+      const peak = Math.sin(p * Math.PI) ** 2;
+      const revealNew = THREE.MathUtils.smoothstep(p, .69, 1);
+      backdropAlpha = THREE.MathUtils.lerp(1, .34, revealNew);
+      cosmosAlpha = .92 + .08 * peak - .26 * revealNew;
+      speedFactor = 1.08 + .44 * peak - .16 * revealNew;
       thrust = 0.78 + 0.22 * peak;
       bank = Math.sin(p * Math.PI * 2.0) * 0.16 * (0.65 + 0.35 * peak);
       shipPush = 2.2 + 3.4 * peak;
@@ -614,11 +638,12 @@ export function createInterstellarWarp() {
       backdropAlpha = 0.34 * decel;
       cosmosAlpha = 0.66 * decel;
       speedFactor = Math.max(0.12, 0.92 * decel);
-      thrust = decel * 0.65;
-      bank = decel * 0.08;
-      shipPush = 2.2 + p * 7.5;
-      shipDrop = p * 1.1;
-      shipVisible = p < 0.88;
+      thrust = decel * .78;
+      bank = Math.sin(p * Math.PI) * decel * .08;
+      // Recede to a pinprick as the chart settles, without a hard visibility cut.
+      shipPush = 2.2 + 34 * p * p / (.035 + (1 - p) ** 2);
+      shipDrop = p * 2.5;
+      shipVisible = true;
     }
 
     // 同步视野 FOV 推背拉伸（含轻微滚转呼吸感）
@@ -639,6 +664,10 @@ export function createInterstellarWarp() {
 
     // 推进深空探索版原装 WarpCosmosField（5 星系 + 6 暗尘星云 + 48 近星 + 620 多普勒星针）
     warpCosmos.update(dt, originZero, 0, speedFactor, cosmosAlpha);
+    // A single lateral displacement gives the near dust more parallax than the spirals.
+    const arc = Math.sin(frame.progress * Math.PI) ** 2;
+    warpCosmos.group.position.x = 34 * narrow * arc;
+    warpCosmos.group.position.y = -11 * arc;
 
     // 同步外环极细星尘针（低亮度点缀外沿动态，绝不遮挡星系与星舰）
     speedPass.syncCamera(fxCamera);
@@ -660,7 +689,7 @@ export function createInterstellarWarp() {
       // 3/4 优雅微俯斜后追尾角（对齐探索版 rc-mid/rc-near 黄金构图），立体展现白玉三叶环与双翼星轨
       euler.set(-0.15 - thrust * 0.04, 0.24 * narrow, -bank * 1.45 - 0.14);
       shipQuat.setFromEuler(euler).multiply(forwardTurn);
-      let scale = aspect < 0.85 ? 0.72 : 0.80;
+      let scale = aspect < 0.85 ? .75 : .88;
       if (departure && phase === 'charging') {
         // Match projected size and centre in the overlay's own camera space.
         // Both cameras have the same aspect, but different focal lengths.
@@ -702,6 +731,14 @@ export function createInterstellarWarp() {
       warpCosmos.group.visible = prevCosmos;
       cruiser.root.visible = prevShip;
     }
+  }
+
+  function prime(renderer) {
+    speedPass.prime(renderer);
+    primeMaterial(renderer, backdropMat);
+    for (const galaxy of warpCosmos.galaxies) primeMaterial(renderer, galaxy.mesh.material);
+    for (const cloud of warpCosmos.nebulae) primeMaterial(renderer, cloud.mesh.material);
+    primeMaterial(renderer, warpCosmos.dopplerStarMat);
   }
 
   function draw(renderer, frame) {
@@ -754,10 +791,12 @@ export function createInterstellarWarp() {
     begin,
     step,
     warm,
+    prime,
     draw,
     clear,
     dispose,
     get isActive() { return active; },
+    get coversChart() { return active && backdropAlpha === 1; },
     get hasWhiteFogShell() { return false; },
     get cosmosField() { return warpCosmos; },
     get cruiser() { return cruiser; },

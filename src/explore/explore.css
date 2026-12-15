@@ -2651,3 +2651,56 @@ body.session-active > :not(#explore-canvas, #atlas-session, script, style) { dis
   #atlas-session aside:has(#session-survey:not([hidden])) #session-source { display: none; }
   #atlas-session aside { bottom: 72px; }
 }
+
+/* Local surveys stay in the main flight view and share the bridge chrome. */
+#sky-pass {
+  position: fixed; z-index: 23; left: 15px; top: 76px;
+  width: min(354px,calc(100vw - 30px)); padding: 7px;
+  background: linear-gradient(112deg,rgba(9,17,30,.95),rgba(7,13,22,.76));
+  border: 1px solid var(--border); border-radius: 13px;
+  box-shadow: 0 3px 20px #02071544; color: var(--text); font-size: 12px;
+}
+#sky-pass .sky-line { display: flex; gap: 6px; align-items: center; }
+#sky-pass button,#sky-pick {
+  min-height: 29px; color: var(--text); background: #fafcff0d; border-radius: 8px;
+  font: inherit; padding: 4px 9px; border: 1px solid var(--border); cursor: pointer;
+}
+#sky-pick { min-width: 0; flex: 1; text-overflow: ellipsis; }
+#sky-pick option { color: #eaf1fa; background: #111a2a; }
+#sky-pass button:hover,#sky-pick:hover { border-color: var(--accent); }
+#sky-pass #sky-start { color: #1c1308; font-weight: 700; background: var(--accent); }
+#sky-log { padding: 10px 4px 2px; }
+#sky-info { margin-right: auto; color: #b1dcff; font-variant-numeric: tabular-nums; }
+#sky-legs { display: flex; gap: 7px; margin-bottom: 9px; color: var(--muted); }
+#sky-legs span { flex: 1; padding-top: 5px; text-align: center; border-top: 2px solid #94a8c23d; }
+#sky-legs .next { color: var(--accent); border-color: currentColor; }
+#sky-legs .seen { color: #90eedc; border-color: currentColor; }
+#sky-legs .saved { border-color: #70b2c0; }
+#sky-log small { display: block; margin-top: 7px; font-size: 11px; color: var(--muted); }
+#sky-pass #sky-guide, .sky-link { color: var(--accent); }
+.sky-link { display: inline-block; margin-top: 5px; }
+#sky-cue {
+  position: fixed; transform: translate(-50%,-50%); z-index: 8;
+  pointer-events: none; text-align: center; color: #ffdf93; font-size: 12px;
+}
+#sky-cue i { display: block; height: 13px; width: 13px; transform: rotate(45deg);
+  border: 2px solid; box-shadow: 0 0 6px #090d16,inset 0 0 5px #090d16; }
+#sky-cue span { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+  background: #030916c9; white-space: nowrap; padding: 4px 8px; border-radius: 6px; }
+body:is(.hud-hidden,.is-cinematic-dive,.pure-cinema-mode) :is(#sky-pass,#sky-cue),
+body:has(#bridge-settings-popover:not([hidden])) #sky-pass { display: none; }
+@media (max-width: 840px) {
+  #sky-pass { top: 104px; left: 9px; width: min(310px,calc(100vw - 132px)); }
+  #sky-pass button { padding-inline: 6px; }
+  #sky-info { font-size: 11px; }
+}
+@media (max-width: 380px) {
+  #sky-log small { display: none; }
+  #sky-legs { font-size: 11px; }
+  #sky-pass .sky-line { flex-wrap: wrap; }
+  #sky-pick { flex-basis: 75px; }
+}
+@media (max-height: 520px) {
+  #sky-pass { top: 61px; width: 272px; }
+  #sky-log small { display:none; }
+}

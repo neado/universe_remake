@@ -228,6 +228,7 @@
       </details>
       <div id="planet-detail" class="planet-detail" aria-live="polite"></div>
       <div class="catalog-actions">
+        <button class="primary-action" id="catalog-flyby" type="button" hidden>驾驶探索</button>
         <button class="primary-action primary-action--orbit" id="enter-grand-orbit-btn" type="button" data-action="enter-grand-orbit">抵近第一视角 · 跃迁</button>
         <button class="primary-action" type="button" data-action="enter-surface">前往火星地表</button>
       </div>
@@ -263,9 +264,14 @@
       <p class="warp-popover-hint" id="atlas-warp-hint">选择本星系内任意恒星、行星或卫星，以三段式流光直抵超级巨无霸第一视角。</p>
       <div class="warp-target-list" id="atlas-warp-list" role="list"></div>
     </section>
-    <aside class="atlas-warp-banner" id="atlas-warp-banner" hidden aria-live="polite">
-      <span class="warp-phase-pill" id="atlas-warp-phase">曲速充能</span>
+    <aside class="atlas-warp-banner" id="atlas-warp-banner" hidden aria-label="跃迁航程">
+      <svg class="warp-bearing" viewBox="0 0 36 36" aria-hidden="true">
+        <path d="M16 3C1 8 1 26 13 31C5 24 5 11 16 3Z"/>
+        <path d="M20 33C35 28 35 10 23 5C31 12 31 25 20 33Z"/>
+        <path d="M18 7L22 23L18 20L14 23Z"/>
+      </svg>
       <strong class="warp-dest-name" id="atlas-warp-dest">跃迁中</strong>
+      <span id="atlas-warp-phase" role="status">曲速充能</span>
       <span class="warp-eta" id="atlas-warp-eta">2.4s</span>
       <div class="warp-progress-track" aria-hidden="true"><i id="atlas-warp-fill"></i></div>
       <button type="button" class="warp-cancel-btn" data-action="warp-cancel" title="中止跃迁 (Esc)">中止</button>
@@ -358,7 +364,18 @@
 
     <div class="touch-controls" aria-label="触屏控制">
       <div class="touch-move touch-surface-actions"><button type="button" data-touch="forward" aria-label="前进">↑</button><button type="button" data-touch="left" aria-label="向左">←</button><button type="button" data-touch="back" aria-label="后退">↓</button><button type="button" data-touch="right" aria-label="向右">→</button></div>
-      <div class="touch-orbit-actions"><button type="button" data-touch="throttle-up">加速</button><button type="button" data-touch="throttle-down">减速</button><button type="button" data-touch="turn-left">左转</button><button type="button" data-touch="turn-right">右转</button><button type="button" data-touch="pitch-up">抬升</button><button type="button" data-touch="pitch-down">俯冲</button><button type="button" class="touch-fire-orbit" data-touch="fire">开火</button><button type="button" data-touch="return-orbit">返回</button></div>
+      <div class="touch-orbit-actions">
+        <button type="button" data-touch="throttle-up">加速</button>
+        <button type="button" data-touch="pitch-up">抬升</button>
+        <button type="button" data-touch="turn-left">左转</button>
+        <button type="button" data-touch="turn-right">右转</button>
+        <button type="button" data-touch="camera" aria-label="切换星舰追尾视角" aria-pressed="false">追尾</button>
+        <button type="button" data-touch="throttle-down">减速</button>
+        <button type="button" data-touch="pitch-down">俯冲</button>
+        <button type="button" class="touch-fire-orbit" data-touch="fire">开火</button>
+        <button type="button" data-touch="return-orbit">返回</button>
+        <button type="button" data-action="toggle-warp-menu" aria-expanded="false" aria-controls="atlas-warp-popover">跃迁</button>
+      </div>
     </div>
 
     <div class="overlay" id="wonder-choice-overlay" hidden>

@@ -97,6 +97,11 @@ function isImmediateLightObject(object, data) {
 }
 
 export function prepareSolarMaterials(scene, data, renderer) {
+  // The pilot's ship can become visible on the very next frame. Include its
+  // entire silhouette in the first batch, never swap individual rings for
+  // the hidden material while leaving the core on screen.
+  const shipParts = new Set();
+  data.cosmicCruiser?.root?.traverse(part => shipParts.add(part));
   const bodies = new Map();
   for (const { model, body } of data.planets ?? []) {
     if (model) bodies.set(model, body);
@@ -173,7 +178,7 @@ export function prepareSolarMaterials(scene, data, renderer) {
     const obs = planet.object?.userData?.observatory;
     if (obs) obs.traverse((child) => enqueue(child, { deferPbr: true }));
   }
-  scene.traverse((obj) => enqueue(obj));
+  scene.traverse(obj => { if (!shipParts.has(obj)) enqueue(obj); });
   initialTotal = pending.size;
 
   function markReady(object) {
@@ -193,7 +198,7 @@ export function prepareSolarMaterials(scene, data, renderer) {
     coreObjects.clear();
   }
 
-  function begin(camera, target, { previewOnly = false } = {}) {
+  function begin(camera, target, { previewOnly = false, departing = false } = {}) {
     // Earth may replace its material asynchronously after the GLB resolves.
     for (const [object, entry] of pending) {
       if (entry.mat === object.material) continue;
@@ -213,7 +218,7 @@ export function prepareSolarMaterials(scene, data, renderer) {
           else inFlight += 1;
         }
         const maxInFlight = parallel ? 3 : 1;
-        let budget = parallel ? Math.max(0, Math.min(2, maxInFlight - inFlight)) : 1;
+        let budget = departing ? 0 : (parallel ? Math.max(0, Math.min(2, maxInFlight - inFlight)) : 1);
         for (const [object, entry] of pending) {
           if (budget <= 0) break;
           if (!entry.program) {

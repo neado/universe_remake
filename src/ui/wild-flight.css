@@ -1,9 +1,16 @@
+#app [data-flyby],#app #catalog-flyby {
+  background:#15323b;color:#a4f7ee;border:1px solid #56c3c35c;white-space:nowrap;
+}
+#app [data-flyby] { margin-left:auto }
+#app .wonder-item-foot { flex-wrap:wrap }
+#app .wonder-item-go { white-space:nowrap }
+#app [data-flyby]:hover,#app #catalog-flyby:hover { background:#245363 }
 #light-chase [data-lc=fly] {
   margin:0 auto 0 24px;color:#b2f6e9;background:#0c2230a8;border-color:#80f3d94f;
   font-size:14px;letter-spacing:.05em;backdrop-filter:blur(10px);
 }
 #light-chase [data-lc=fly]:hover { background:#22455b }
-#light-chase:not(.wild) :is(.wf-dock,.wf-leg,.wf-message,.wf-target),
+#light-chase:not(.wild) :is(.wf-dock,.wf-leg,.wf-message,.wf-target,.wf-select),
 #light-chase.wild footer,#light-chase.jumping :is(.wf-target,.wf-message) { display:none }
 #light-chase.wild::before {
   background:linear-gradient(#020817ab,transparent 24%,transparent 54%,#03091488 81%,#050b17ed),
@@ -16,6 +23,7 @@
 #light-chase.wild .lc-actions [data-lc=cruise]:hover { background:#ffedbd }
 #light-chase.wild .lc-actions [data-lc=guide] { background:#0b1426a1;border-color:#dbe9ff72;color:white }
 #light-chase.wild .lc-actions [data-lc=guide]:hover { background:#2a435898 }
+#light-chase.wild .lc-actions [data-lc=guide] svg { color:inherit }
 #light-chase.wild .lc-actions [data-lc=visit] { color:var(--beam);border-color:currentColor }
 #light-chase .wf-leg {
   position:absolute;top:calc(max(22px,3.6vh,env(safe-area-inset-top)) + 55px);left:50%;transform:translateX(-50%);
@@ -95,6 +103,8 @@
   #light-chase .wf-dock nav button.done i { position:absolute;right:2%;top:8px;width:4px;height:7px }
 }
 @media(max-width:365px){
+  #light-chase.wild .lc-index { font-size:10px;letter-spacing:.075em;gap:6px }
+  #light-chase.wild .lc-mission h1 { font-size:26px }
   #light-chase [data-lc=fly] { padding:0 5px;font-size:12px }
   #light-chase .wf-leg button { padding:0 6px }
   #light-chase.wild .lc-actions button { padding:0 8px;gap:4px }
@@ -104,5 +114,23 @@
 @media(max-height:520px) and (orientation:landscape){
   #light-chase .wf-leg { top:55px }
   #light-chase.wild .lc-mission h1 { font-size:24px }
+  .wf-message { top:95px }
+}
+.wf-select {
+  position:absolute;right:var(--pad);top:calc(max(22px,env(safe-area-inset-top),3.6vh) + 55px);
+  display:flex;align-items:center;gap:8px;border-radius:7px;border:1px solid var(--line);
+  background:#071529bc;color:var(--beam);font-size:13px;padding:8px 12px;
+}
+.wf-select select { position:absolute;inset:0;opacity:0;width:100%;cursor:pointer }
+.wf-select:focus-within,.wf-select:hover { border-color:var(--beam) }
+.wf-select select option { color:#e2edfc;background:#0c1a2b }
+@media(max-width:800px),(max-height:520px) {
+  .wf-select { top:102px;padding:6px;gap:4px;font-size:12px }
+  .wf-select svg { width:16px;height:16px }
+  .wf-message { top:143px }
+}
+@media(max-height:520px){
+  .wf-select { top:57px }
+  .wf-select span { display:none }
   .wf-message { top:95px }
 }
