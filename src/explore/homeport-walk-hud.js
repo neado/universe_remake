@@ -11,17 +11,31 @@ export function walkHud(state) {
       actions: arrived ? [['off', '下车']] : [],
     };
   }
+  if (transfer.station === 'b07' && transfer.district === 'h02') {
+    const {rain,nearSill,guide}=transfer;
+    const home=['door','原路返回 B07 站台'];
+    if(guide)return {stage:'H02 · 听雨廊',metric:'干燥客道 · 可拖动环顾',actions:[['pause','停止步行']]};
+    const actions=[home];
+    if (!nearSill) actions.unshift(['sill','走近临窗触槽']);
+    else if (rain.inHand) actions.unshift(['deliver','投递 B07 冰样']);
+    else if (rain.canDivert) actions.unshift(['divert','引流 · 听第一场雨']);
+    return {stage:nearSill?'H02 · 临窗水槽':'H02 · 听雨廊',
+      metric:rain.inHand?'携带试验冰样 · ' +(nearSill?'可投入槽内':'沿窗走到黄铜触槽'):rain.message,actions};
+  }
   if (transfer.station === 'b07') {
     const desk = ['lookout', '走向线路板'], door = ['door', '走回站台'];
     const { booked, seen, atDesk, atDoor, guide } = transfer;
+    const room=['corridor','走向 H02 听雨廊'];
+    const {rain}=transfer;
     const actions = guide ? [['pause', '停止步行']]
-      : atDoor && booked ? [['return', '上车 · 返回 A03'], desk]
-      : atDesk && !seen ? [['inspect', '核对冰料去向'], door]
-      : atDesk && !booked ? [['reserve', '预约回程'], door]
-      : atDesk ? [door] : atDoor ? [desk] : booked ? [door, desk] : [desk, door];
+      : atDoor ? [booked ? ['return','上车 · 返回 A03'] : ['reserve','登记回程'],desk,room]
+      : atDesk ? [...(!seen ? [['inspect','核对冰料去向']] : []),
+        ...(rain.phase==='waiting'&&!rain.inHand ? [['collect','领取 B07 试验冰样']] : []),
+        ...(seen&&!booked ? [['reserve','预约回程']] : []),room,door]
+      : [desk,room,door];
     const stage = atDesk ? 'B07 · 冰料线路板' : atDoor ? 'B07 · 湖岸站台' : 'B07 · 湖岸换乘厅';
     const metric = booked ? '已预约 A03 · 在站台登车'
-      : seen ? '已核对：冰料 → H02 环带温室 · 在板前预约回程'
+      : seen ? '已核对：冰料 → H02 环带温室 · 可沿湖岸步行'
       : atDesk ? '查看 07 线的冰料去向' : '线路板在右侧 · 距柜台 ' + state.toLookout.toFixed(1) + ' m';
     return { stage, metric, actions };
   }

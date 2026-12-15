@@ -291,7 +291,7 @@ for (const [aspect, reduced] of [[16/9,false],[390/844,true]]) {
   tick(13);
   assert.ok(route.worldEye.distanceTo(midway) > 30);
   const arrived = route.worldEye.clone();
-  act('off'); deny('off'); deny('ship'); deny('reserve'); deny('inspect'); deny('return');
+  act('off'); deny('off'); deny('ship'); deny('inspect'); deny('return');
   tick(.5);
   assert.equal(state().transfer.station,'b07');
   assert.ok(route.worldEye.distanceTo(arrived) < .002, 'door pose joins the platform without a skyline jump');
@@ -306,6 +306,21 @@ for (const [aspect, reduced] of [[16/9,false],[390/844,true]]) {
   const trace = room.getObjectByName('Ice_Observed_Trace');
   const booking = room.getObjectByName('A03_Reservation_Trace');
   const initial=trace.material, grey=booking.material;
+  assert.ok(Object.keys(state().transfer.rain).length>0);
+  assert.ok(visit.transferCommand('deliver')===false);
+  assert.ok(room.getObjectByName('H02 / one tapered rain rib'));
+  // First visit dry, with no point award or alternative rail charge.
+  act('corridor');tick(9);
+  assert.equal(state().transfer.district,'h02');
+  assert.equal(state().transfer.rain.phase,'waiting');
+  deny('deliver');deny('divert');deny('return');
+  act('sill');tick(7);
+  assert.ok(state().transfer.nearSill);
+  assert.equal(state().transfer.rain.phase,'waiting');
+  assert.equal(visit.transferCommand('collect'),false);
+  act('door');tick(16);
+  assert.ok(state().transfer.atDoor,'empty H02 does not gate the return');
+  // Reuse A03's original board, then separately take the transit sample.
   act('lookout'); tick(5);
   assert.ok(state().transfer.atDesk);
   const gaze = eye.getWorldDirection(new THREE.Vector3());
@@ -319,7 +334,32 @@ for (const [aspect, reduced] of [[16/9,false],[390/844,true]]) {
   act('reserve'); tick(.1);
   assert.notEqual(booking.material,grey);
   deny('reserve'); deny('return');
-  act('door'); tick(5); act('return'); deny('off');
+  assert.equal(state().transfer.rain.phase,'waiting','a route-board read cannot produce a local receipt');
+  act('collect');
+  assert.equal(state().transfer.rain.phase,'waiting');
+  assert.ok(state().transfer.rain.inHand);
+  deny('collect');deny('deliver');deny('divert');
+  // Reach is based on actual public-side feet, not camera.
+  act('corridor');tick(6);
+  deny('deliver');deny('divert');
+  act('sill');tick(7);
+  assert.ok(state().transfer.nearSill);
+  act('deliver');
+  assert.equal(state().transfer.rain.phase,'delivered');
+  assert.equal(state().transfer.rain.waterline,false);
+  deny('deliver');act('divert');deny('divert');
+  assert.equal(state().transfer.rain.phase,'recorded');
+  assert.equal(state().transfer.rain.waterline,true);
+  assert.ok(state().transfer.rain.rainElapsed<.1);
+  act('door');tick(16);
+  assert.ok(state().transfer.atDoor);
+  assert.equal(state().transfer.rain.rainElapsed,6);
+  act('corridor');tick(9);act('sill');tick(7);
+  assert.equal(state().transfer.rain.phase,'recorded');
+  assert.equal(state().transfer.rain.rainElapsed,6,'returning cannot restart the curtain');
+  deny('divert');
+  act('door');tick(16);
+  act('return');deny('off');
   tick(25); act('off'); tick(.5);
   assert.equal(state().transfer.station,'a03');
   assert.ok(state().atLookout && !state().rail.aboard && state().rail.completed===2);

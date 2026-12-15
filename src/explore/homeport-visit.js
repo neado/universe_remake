@@ -30,11 +30,12 @@ export function createHomeportVisit(reduced=false) {
         toLookout:Math.abs(s.d-B07_DESK),toGate:Math.hypot(s.x,s.d),transfer:s}:{...w,transfer:s};},
     pose(dt,aspect,world,frame){
       base.pose(dt,aspect,world,frame);
+      route.step(dt);
       const {rail}=base.read();const s=route.read();
       if(s.armed&&(!base.read().atLookout||['passing','departing'].includes(rail.phase)))route.cancel();
       const yawOffset=route.offset(rail.progress);
       if(route.hall()){
-        route.step(dt);room.pose(route.read(),aspect,frame.fov);const cam=room.camera;
+        room.pose(route.read(),aspect,frame.fov,dt);const cam=room.camera;
         direction.copy(cam.position);
         direction.z += CABIN_Z;
         frame.worldEye.copy(A03_ANCHOR).add(direction.applyMatrix4(STATION_ORIENT).multiplyScalar(STATION_METRE));
@@ -67,6 +68,11 @@ export function createHomeportVisit(reduced=false) {
       case 'door':return route.walk(-1);
       case 'inspect':return route.inspect();
       case 'reserve':return route.reserve();
+      case 'corridor':return route.walk(2);
+      case 'sill':return route.walk(3);
+      case 'collect':return route.collect();
+      case 'deliver':return route.deliver();
+      case 'divert':return route.divert();
       case 'return':
         return route.hall()&&s.booked&&s.atDoor&&!s.guide&&base.boardTrain()&&route.beginBack();
       default:return false;

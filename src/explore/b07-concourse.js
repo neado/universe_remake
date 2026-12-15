@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { B07_DESK as desk } from './b07-transfer-state.js';
+import { createH02Room } from './h02-room.js';
 
 export function createB07Hall(){
   const room=new THREE.Scene(), cam=new THREE.PerspectiveCamera(64,1,.035,130);
@@ -179,7 +180,17 @@ export function createB07Hall(){
   trim('Operations_Hatch',dark,2.514,1.33,-11.95,.11,1.98,.88,.044);
   box('Operations_Hatch_Grip',nickel,2.447,1.23,-11.65,.04,.24,.056);
   box('Operations_Hatch_Grip',warm,2.446,1.62,-12.21,.023,.057,.058);
-  trim('Service_Aisle_End',ceramic,1.72,1.73,-13.57,2.43,3.44,.34,.09);
+  // Preserve the slate service end. Only open the already visible panel
+  // next to the end window, and carry the floor through its dark jamb.
+  trim('Service_Aisle_End',ceramic,2.44,1.73,-13.57,.99,3.44,.34,.09);
+  trim('Service_Aisle_Header',ceramic,1.29,2.68,-13.57,1.43,1.52,.34,.09);
+  for(const x of [.65,1.99]) box('H02_Jamb',dark,x,1.12,-13.68,.13,2.24,.44);
+  box('H02_Threshold',basalt,1.35,-.075,-13.58,1.54,.15,.75);
+  box('H02_Table',slate,2.30,.59,-desk-1,.3,.44,.55);
+  const sample=anchor(new THREE.Mesh(new THREE.CylinderGeometry(.105,.12,.20,12),ice),'H02_B07_IceSample');
+  sample.position.set(2.28,.905,-desk-1);
+  box('H02_Socket',screen,2.29,.82,-desk-1,.295,.037,.38);
+
 
   // Ice route board. Honours the existing x/d interaction trigger, with
   // a recessed transit diagram instead of a whole emissive panel.
@@ -237,6 +248,9 @@ export function createB07Hall(){
   trim('Overlook_Sign_Enamel',slate,-.96,2.9,-13.478,2.67,1.18,.15,.063);
   stencil('B07_Wayfinding',paper,'B07',-1.97,3.32,-13.375,.087,0);
   stencil('B07_Wayfinding',paper,'LAKE TRANSFER',-1.956,2.463,-13.375,.030,0);
+  box('H02_Link_Sign',slate,1.29,2.387,-13.36,1.23,.34,.04);
+  stencil('H02_Link_Sign',paper,'H02',.987,2.49,-13.333,.053,0);
+
   stencil('A03_Return_Marker',paper,'A03',-2.18,2.226,-1.84,.041,0);
   stencil('Ice_Board_Title',paper,'ICE / ROUTE 07',-desk-.98,2.412,2.509,.025,1);
   stencil('Ice_Dispatch_Map',graph,'B07',-desk-.91,1.822,2.50,.025,1);
@@ -260,12 +274,20 @@ export function createB07Hall(){
   const daylight=new THREE.PointLight(0xcde5ed,18,11,2);daylight.position.set(-3.14,3.35,-7.72);
   const amberKey=new THREE.PointLight(0xffe2bc,21,10,2);amberKey.position.set(1.87,3.65,-7.45);
   room.add(daylight,amberKey,new THREE.HemisphereLight(0xe5f1f2,0x7d6761,2.03));
+  const h02=createH02Room(room);
   return{
     camera:cam,
-    pose(s,aspect,fov=64){if(cam.aspect!==aspect||cam.fov!==fov){cam.aspect=aspect;cam.fov=fov;cam.updateProjectionMatrix();}
+    pose(s,aspect,fov=64,dt=0){if(cam.aspect!==aspect||cam.fov!==fov){cam.aspect=aspect;cam.fov=fov;cam.updateProjectionMatrix();}
       cam.position.set(s.x,1.66,-s.d);cam.rotation.set(s.pitch,-s.yaw,0,'YXZ');
-      observed.material=s.seen?ice:signal;booked.material=s.booked?amber:signal;},
+      observed.material=s.seen?ice:signal;booked.material=s.booked?amber:signal;
+      sample.visible=!s.rain.inHand&&s.rain.phase==='waiting';
+      h02.pose(s,dt);
+    },
     draw(r){const clear=r.autoClear;try{r.autoClear=false;r.clearDepth();r.render(room,cam);}finally{r.autoClear=clear;}},
-    dispose(){room.traverse(o=>o.geometry?.dispose());bank.forEach(m=>m.dispose());room.clear();}
+    dispose(){
+      const geo=new Set(), mats=new Set(bank);
+      room.traverse(o=>{if(o.geometry)geo.add(o.geometry);if(o.material)for(const m of [o.material].flat())mats.add(m);});
+      geo.forEach(g=>g.dispose());mats.forEach(m=>m.dispose());room.clear();
+    }
   };
 }
