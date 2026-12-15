@@ -7,6 +7,7 @@ import { buildUnifiedSaveSummary } from '../save-bridge.js';
 import { bindTranslationControls } from './translation-stick.js';
 import { ExploreScene, STAR_SYSTEMS } from './explore-scene.js';
 import { bindSkyPanel } from './sky-panel.js';
+import { HOMEPORT_SYSTEM } from './homeport-approach.js';
 import { skyLabel } from './sky-pass.js';
 import { endPass } from './sky-navigation.js';
 import { attachGpuSwitchControl } from '../utils/gpu-preference.js';
@@ -45,6 +46,12 @@ const shieldBtn = document.getElementById('btn-shield');
 const audioBtn = document.getElementById('btn-audio');
 const deepSpaceBtn = document.getElementById('btn-deepspace');
 const camBtn = document.getElementById('btn-cam');
+const arrivalLink = document.getElementById('btn-homeport-preview');
+const arrivalHud = document.getElementById('homeport-arrival-hud');
+const arrivalStageEl = document.getElementById('homeport-stage');
+const arrivalDistance = document.getElementById('homeport-distance');
+const arrivalAction = document.getElementById('btn-homeport-arrival-action');
+const arrivalStop = document.getElementById('btn-homeport-arrival-stop');
 const qualityBtn = document.getElementById('btn-quality');
 const gpuBtn = document.getElementById('btn-gpu');
 const exitScenicBtn = document.getElementById('btn-exit-scenic');
@@ -449,7 +456,7 @@ let colonyPanelEl = null;
 let colonyPanelRenderedKey = '';
 
 function syncColonyPanel(st) {
-  const canShowGuide = st.cameraMode !== 'galaxy' && st.cameraMode !== 'scenic';
+  const canShowGuide = !st.homeportArrival && st.cameraMode !== 'galaxy' && st.cameraMode !== 'scenic';
   if (colonyBtn) {
     colonyBtn.hidden = !canShowGuide;
     colonyBtn.classList.toggle('btn-colony-on', canShowGuide && colonyPanelOpen);
@@ -670,6 +677,7 @@ function renderStatus(st) {
     shieldBtn.textContent = st.shieldActive ? '护盾·开' : '护盾';
   }
   if (camBtn) camBtn.textContent = CAM_LABELS[st.cameraMode] ?? '机位·追尾 [C]';
+  syncHomeportArrivalEntry(st);
   if (replayOpeningBtn) {
     replayOpeningBtn.hidden = st.systemId !== 'imperial-core';
   }
@@ -1241,6 +1249,59 @@ function showPortMessage(message) {
   scanHideTimer = setTimeout(() => { scanToastEl.hidden = true; }, 4500);
 }
 
+const ARRIVAL_STAGES = ['环外远景 · 接近巨环', '对准端面 · 准备穿盾', '进入生态环 · 掠过街区', '循灯减速 · 对准泊位'];
+function updateHomeportArrivalHud(state) {
+  if (!arrivalHud) return;
+  const active = Boolean(state);
+  document.body.classList.toggle('is-homeport-arrival', active);
+  if (arrivalHud.hidden === active) arrivalHud.hidden = !active;
+  if (!active) return;
+  const phase = state.phase;
+  const label = phase === 'loading' ? '准备星舰与母港'
+    : phase === 'blocked' ? '母港未能加载'
+    : phase === 'ready' ? '环外集合点 · 等待放行'
+    : phase === 'holding' ? '已停稳 · 等待确认对接'
+    : phase === 'docked' ? '已经对接 · 内壁泊位'
+    : ARRIVAL_STAGES[state.stage];
+  const metric = phase === 'approach'
+    ? '距泊位 ' + Math.round(state.distance * 10).toLocaleString('zh-CN') + ' km'
+    : phase === 'ready' ? '引导航程 31 秒 · 低帧率会延长'
+    : phase === 'holding' ? '速度 0 · 对接许可'
+    : '';
+  if (arrivalStageEl.textContent !== label) arrivalStageEl.textContent = label;
+  if (arrivalDistance.textContent !== metric) arrivalDistance.textContent = metric;
+  arrivalAction.hidden = phase === 'approach' || phase === 'blocked';
+  arrivalAction.disabled = phase === 'loading';
+  const actionLabel = phase === 'holding' ? '确认对接' : phase === 'docked' ? '离泊' : '开始进近';
+  if (arrivalAction.textContent !== actionLabel) arrivalAction.textContent = actionLabel;
+  const stopLabel = phase === 'docked' ? '结束引导' : '接管飞行';
+  if (arrivalStop.textContent !== stopLabel) arrivalStop.textContent = stopLabel;
+}
+function syncHomeportArrivalEntry(st) {
+  if (!arrivalLink) return;
+  arrivalLink.hidden = st.systemId !== HOMEPORT_SYSTEM;
+  arrivalLink.disabled = !st.homeportArrivalAvailable;
+  arrivalLink.title = arrivalLink.disabled
+    ? '仅在主舰自由飞行时可进入；请先退出环轨观光、俯冲或其他航行模式。'
+    : '从环外远景开始一条独立的引导进近航线';
+}
+
+function enterHomeportArrival() {
+  if (!scene.prepareHomeportArrival()) return false;
+  colonyPanelOpen = false;
+  syncColonyPanel(scene.getStatus());
+  autoTourScheduler.stop();
+  setSettingsPopoverOpen(false);
+  return true;
+}
+arrivalLink?.addEventListener('click', enterHomeportArrival);
+arrivalAction?.addEventListener('click', () => {
+  const phase = scene.getHomeportArrival()?.phase;
+  if (phase === 'holding' || phase === 'docked') toggleDock();
+  else scene.launchHomeportArrival();
+});
+arrivalStop?.addEventListener('click', () => scene.stopHomeportArrival());
+
 function toggleShuttle() {
   showPortMessage(scene.toggleLandingShuttle());
 }
@@ -1553,7 +1614,7 @@ function syncAutoTourHud(ts) {
 const autoTourScheduler = new AutoTourScheduler({
   getTargets: () => (scene.wonderMeshes || []).map((w) => w.spec),
   onVisitTarget: (target) => {
-    if (!target?.id) return;
+    if (!target?.id || scene.homeportArrival) return;
     if (scene.ringRailTour?.active) scene.stopRingRailTour();
     if (scene.shipCloseInspect) scene.setShipCloseInspect(false);
     scene.startBodyShowcase?.(target.id);
@@ -1576,12 +1637,16 @@ const autoTourScheduler = new AutoTourScheduler({
   durationSec: 12,
 });
 
+function startAutoTour() {
+  return scene.homeportArrival ? autoTourScheduler.getState() : autoTourScheduler.start();
+}
+
 autoTourBtn?.addEventListener('click', () => {
   if (autoTourScheduler.getState().active) {
     autoTourScheduler.stop();
     scene.stopWonderDive?.();
   } else {
-    autoTourScheduler.start();
+    startAutoTour();
   }
 });
 tourPrevBtn?.addEventListener('click', () => autoTourScheduler.prev());
@@ -1669,7 +1734,7 @@ let lastX = 0;
 let lastY = 0;
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 canvas.addEventListener('pointerdown', (e) => {
-  if (flightPointer || (e.button !== 0 && e.button !== 2)) return;
+  if (scene.homeportArrival || flightPointer || (e.button !== 0 && e.button !== 2)) return;
   flightPointer = {
     id: e.pointerId,
     button: e.button,
@@ -1725,10 +1790,26 @@ for (const eventName of ['pointerup', 'pointercancel', 'lostpointercapture']) {
 }
 canvas.addEventListener('wheel', (e) => {
   e.preventDefault();
-  scene.handleWheel(e.deltaY);
+  if (!scene.homeportArrival) scene.handleWheel(e.deltaY);
 }, { passive: false });
 
 window.addEventListener('keydown', (e) => {
+  if (scene.homeportArrival) {
+    if (e.code === 'Escape') {
+      e.preventDefault();
+      if (!e.repeat) scene.stopHomeportArrival();
+      return;
+    }
+    if (e.code === 'KeyH') {
+      const phase = scene.getHomeportArrival()?.phase;
+      if (!e.repeat && (phase === 'holding' || phase === 'docked')) toggleDock();
+      return;
+    }
+    // Held steering keys become real flight input from the current pose.
+    // Ignore unrelated camera, warp, and tour hotkeys until handoff.
+    if (!flightKeys[e.code] || e.code === 'ShiftLeft'
+        || (e.code === 'Space' && arrivalHud?.contains(e.target))) return;
+  }
   if (e.target.id === 'sky-pick' && ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','Enter'].includes(e.code)) return;
   // Resolve the chord before the single K brake binding consumes it.
   if ((e.code === 'KeyK' && e.shiftKey) || e.code === 'F9') {
@@ -2128,15 +2209,18 @@ function loop() {
   syncOrbitalHud();
   translation.show(!hudHidden && orbitalHudEl.hidden && scene.canSteerShip());
   const liveSt = scene.getStatus?.();
-  skyPanel.sync(liveSt, hudHidden || colonyPanelOpen || !drawerEl.hidden || !albumDrawerEl.hidden ||
+  updateHomeportArrivalHud(liveSt?.homeportArrival);
+  skyPanel.sync(liveSt, liveSt?.homeportArrival || hudHidden || colonyPanelOpen || !drawerEl.hidden || !albumDrawerEl.hidden ||
     autoTourScheduler.getState().active || scene.voyagerTour?.isActive() || scene.diveState?.active);
   const nowLoopMs = performance.now();
   const loopDt = Math.min(0.1, Math.max(0, (nowLoopMs - lastLoopPerfMs) / 1000));
   lastLoopPerfMs = nowLoopMs;
   if (autoTourScheduler.getState().active) {
-    autoTourScheduler.tick(loopDt);
+    if (liveSt?.homeportArrival) autoTourScheduler.stop();
+    else autoTourScheduler.tick(loopDt);
   }
   if (liveSt) {
+    syncHomeportArrivalEntry(liveSt);
     syncOpeningBanner(liveSt);
     syncScaleGateHint(liveSt.scaleGateHint ?? null);
     syncRingRailHud(liveSt);
@@ -2176,10 +2260,18 @@ function loop() {
 }
 // A deep link should render its own system on the first frame. No query keeps the opening.
 if (initialSystemId) {
-  if (initialSystemId === 'imperial-core') scene.skipOpening();
-  scene.setCameraMode('system', { smoothFromCurrent: false, withIntro: true });
-  const passId = new URLSearchParams(location.search).get('pass');
-  if (passId) skyPanel.launch(passId);
+  const params = new URLSearchParams(location.search);
+  const passId = params.get('pass');
+  if (initialSystemId === HOMEPORT_SYSTEM && !passId && params.get('arrival') === 'homeport') {
+    // The optional test flight prioritizes cadence, including on software
+    // WebGL. Keep the original defaults everywhere outside this deep link.
+    scene.setQualityMode(params.get('quality') === 'high' ? 'high' : 'perf');
+    enterHomeportArrival();
+  } else {
+    if (initialSystemId === HOMEPORT_SYSTEM) scene.skipOpening();
+    scene.setCameraMode('system', { smoothFromCurrent: false, withIntro: true });
+    if (passId) skyPanel.launch(passId);
+  }
 }
 loop();
 
@@ -2195,7 +2287,7 @@ window.__ATLAS_EXPLORE__ = {
   capturePostcard: () => captureSightseeingPostcard(),
   getSightseeingStats: () => ({ ...sightseeingArchive.getStats(), photoCount: sightseeingArchive.getPhotos().length }),
   openSightseeingAlbum: (open) => setSightseeingAlbumOpen(Boolean(open)),
-  startAutoTour: () => autoTourScheduler.start(),
+  startAutoTour,
   stopAutoTour: () => { autoTourScheduler.stop(); scene.stopWonderDive?.(); },
   getAutoTourState: () => autoTourScheduler.getState(),
   skipOpening: () => scene.skipOpening?.(),

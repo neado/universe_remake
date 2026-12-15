@@ -42,6 +42,7 @@ import { createElysanthemDysonArray } from './dyson-array-elysanthem.js';
 import { applyPearlShellDetail } from './pearl-shell.js';
 import { createInnerWarpBeacon } from './elysanthem-transit.js';
 import { createShuttleFallback, finishServiceModel, portMaterial } from './elysanthem-design.js';
+import { ARRIVAL_SECONDS, HOMEPORT_BERTH, HOMEPORT_SYSTEM, arrivalStage, createHomeportApproach } from './homeport-approach.js';
 import { WarpCosmosField } from './warp-cosmos.js';
 import {
   attachExploreCelestialPhenomena,
@@ -2498,6 +2499,7 @@ export class ExploreScene {
     ringRoot.quaternion.copy(ringQuat);
     complex.add(ringRoot);
     this.homeportRingRoot = ringRoot;
+    this.homeportCityFailed = !this.colonyComplexUrl;
     this.ringRailTour?.attachToRing(ringRoot);
     this.ringWondersPhenomena = buildRingWondersPhenomena(THREE, ringRoot);
     this.homeportCenterLocal = oc.clone();
@@ -2618,6 +2620,7 @@ export class ExploreScene {
         else assemble();
       }, undefined, (error) => {
         if (this.homeportRingRoot === ringRoot && this.stagedSystem) this.stagedSystem.cityPending = false;
+        if (this.homeportRingRoot === ringRoot) this.homeportCityFailed = true;
         console.warn('母港模型载入失败', error);
       });
     }
@@ -2955,6 +2958,7 @@ export class ExploreScene {
 
   // 平滑俯冲飞近帝国核心复合太空殖民地的指定功能分区进行近景参观
   focusColonyDistrict(districtId, { instant = false } = {}) {
+    if (this.homeportArrival) return null;
     if (this.currentSystemId !== 'imperial-core' || !this.colonyStationGroup) return null;
     if (this.carrierAtBerth) return null;
     const d = this.colonyDistricts.find((x) => x.id === districtId);
@@ -3367,6 +3371,7 @@ export class ExploreScene {
         }
       });
     };
+    this.homeportArrival = null;
     endPass(this);
     this.skyLayer?.dispose();
     this.skyLayer = null;
@@ -4550,6 +4555,7 @@ export class ExploreScene {
   }
 
   #startWarpFlight(targetId, color) {
+    if (this.homeportArrival) return false;
     if (this.voyagerTour?.isActive()) this.voyagerTour.stop();
     if (this.ringDive) this.ringDive.active = false;
     if (this.wonderDive) this.wonderDive.active = false;
@@ -4719,7 +4725,7 @@ export class ExploreScene {
   }
 
   startWarp(targetSystemId) {
-    if (this.carrierAtBerth) return false;
+    if (this.homeportArrival || this.carrierAtBerth) return false;
     if (this.warpState !== 'idle' || targetSystemId === this.currentSystemId) return false;
     const target = STAR_SYSTEMS.find((s) => s.id === targetSystemId);
     if (!target) return false;
@@ -4727,7 +4733,7 @@ export class ExploreScene {
   }
 
   startVoyagerGrandTour(opts = {}) {
-    if (!this.voyagerTour) return false;
+    if (this.homeportArrival || !this.voyagerTour) return false;
     if (this.cameraMode === 'galaxy' || this.cameraMode === 'system') {
       this.cameraMode = 'chase';
       if (this.galaxyGroup) this.galaxyGroup.visible = false;
@@ -4818,6 +4824,7 @@ export class ExploreScene {
 
   // 一键超空间跃迁直达 28,000 × 2,800 km 母港环内空气跃迁信标
   warpToHomeportInterior() {
+    if (this.homeportArrival) return false;
     if (this.carrierAtBerth || this.warpState !== 'idle') return false;
     return this.#startWarpFlight('homeport-interior', 0xfff2dc);
   }
@@ -5419,6 +5426,7 @@ export class ExploreScene {
   }
 
   focusDeepSpace(objId) {
+    if (this.homeportArrival) return null;
     const obj = this.deepSpaceObjects.find((d) => d.id === objId);
     if (!obj) return null;
     this.showDeepSpace = true;
@@ -6204,6 +6212,7 @@ export class ExploreScene {
 
   // 一键切入「外界飞船初入 28,000 × 2,800 km 宏伟人造巨环」的最佳电影震撼航道
   enterRingCinematicEntry() {
+    if (this.homeportArrival) return false;
     if (this.currentSystemId !== 'imperial-core' || !this.homeportRingRoot) return false;
     this.colonyStationGroup?.updateMatrixWorld(true);
     this.homeportRingRoot.updateMatrixWorld(true);
@@ -6498,6 +6507,7 @@ export class ExploreScene {
   }
 
   startRingDive(mode = 'high-to-low') {
+    if (this.homeportArrival) return false;
     if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
     if (!this.homeportRingRoot) return false;
     const spec = this.#getRingDiveSpec(mode);
@@ -6557,6 +6567,7 @@ export class ExploreScene {
   }
 
   seekRingDive(mode, u) {
+    if (this.homeportArrival) return null;
     if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
     if (!this.homeportRingRoot) return null;
     const spec = this.#getRingDiveSpec(mode);
@@ -6651,7 +6662,7 @@ export class ExploreScene {
    * 为任意天体启动「环式电影探索视角」：贴近其代表性天文奇观进行 16 秒平滑轨道巡礼。
    */
   startBodyShowcase(wonderId) {
-    if (!wonderId) return null;
+    if (this.homeportArrival || !wonderId) return null;
     if (this.currentSystemId === 'imperial-core' && wonderId === 'imp-station') {
       this.startRingDive('high-to-low');
       return {
@@ -6711,6 +6722,7 @@ export class ExploreScene {
   }
 
   startWonderDive(mode = null) {
+    if (this.homeportArrival) return false;
     if (this.currentSystemId === 'imperial-core') {
       return this.startRingDive(mode || 'high-to-low');
     }
@@ -6768,6 +6780,7 @@ export class ExploreScene {
   }
 
   seekWonderDive(systemId, mode, u) {
+    if (this.homeportArrival) return null;
     const targetSys = systemId || this.currentSystemId;
     if (targetSys === 'imperial-core') {
       return this.seekRingDive(mode || 'high-to-low', u);
@@ -6856,6 +6869,7 @@ export class ExploreScene {
   }
 
   warpToWonder(wonderId = null, { cycleNext = false, passage = false } = {}) {
+    if (this.homeportArrival) return false;
     if (passage && (this.warpState !== 'idle' || this.intraWarp?.active)) return false;
     const targets = this.getIntraWarpTargets();
     if (!targets.length) return false;
@@ -7101,6 +7115,7 @@ export class ExploreScene {
 
   // 在星系全景中点击任意天体：星舰与镜头同步平滑俯冲至该天体旁，并自动切入轮换后的星舰近景机位
   focusWonder(wonderId) {
+    if (this.homeportArrival) return false;
     const item = this.wonderMeshes.find((w) => w.spec.id === wonderId);
     if (!item) return false;
     const p = item.mesh.position.clone();
@@ -7381,6 +7396,7 @@ export class ExploreScene {
   }
 
   skipOpening() {
+    if (this.homeportArrival) return false;
     const u = this.undockState;
     if (!u || this.currentSystemId !== 'imperial-core') return false;
     u.active = false;
@@ -7414,6 +7430,7 @@ export class ExploreScene {
   }
 
   seekOpening(seconds = 0) {
+    if (this.homeportArrival) return false;
     if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
     this.ringRailTour?.stop();
     this.colonyShotOverride = null;
@@ -7429,6 +7446,7 @@ export class ExploreScene {
   }
 
   startRingRailTour(opts = {}) {
+    if (this.homeportArrival) return false;
     if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
     if (!this.homeportRingRoot || !this.ringRailTour) return false;
     this.undockState.active = false;
@@ -7599,7 +7617,7 @@ export class ExploreScene {
   }
 
   replayOpening() {
-    if (this.currentSystemId !== 'imperial-core') return false;
+    if (this.homeportArrival || this.currentSystemId !== 'imperial-core') return false;
     this.colonyShotOverride = null;
     this.colonyView = null;
     this.ringDive = null;
@@ -7745,11 +7763,102 @@ export class ExploreScene {
     return { camGoalPos, camGoalLook };
   }
 
+  // One owner for the ship/camera during a scripted port approach. Use
+  // this same gate in the bridge UI and at the action boundary.
+  #isHomeportFlightBusy() {
+    return Boolean(this.intraWarp || this.ringRailTour?.active || this.ringDive?.active
+      || this.wonderDive?.active || this.diveState?.active || this.voyagerTour?.isActive());
+  }
+
+  canPrepareHomeportArrival() {
+    return this.currentSystemId === HOMEPORT_SYSTEM && this.warpState === 'idle'
+      && Boolean(this.homeportRingRoot && this.colonyStationGroup)
+      && !this.carrierAtBerth && !this.dockedAtPort && !this.homeportArrival && !this.#isHomeportFlightBusy();
+  }
+
+  // The preview starts at a marked rehearsal position. Once started
+  // every frame, including the held docking pose, uses the same path.
+  prepareHomeportArrival() {
+    if (!this.canPrepareHomeportArrival()) return false;
+    this.undockState.active = false;
+    this.telescopeTarget = null;
+    this.undockState.stage = null;
+    this.colonyView = null;
+    this.dockedAtPort = false;
+    this.setCameraMode('chase');
+    this.shipCloseInspect = false;
+    this.lockedWonderId = null;
+    this.orbitalController.disengage();
+    this.#syncFlightStateAfterScriptedPose();
+    this.homeportArrival = { curve: createHomeportApproach(), t: 0, started: false,
+      worldEye: new THREE.Vector3(), worldAim: new THREE.Vector3(), worldUp: new THREE.Vector3(),
+      worldForward: new THREE.Vector3() };
+    this._prevShipRingY = null;
+    this.#sampleHomeportArrival(0);
+    this.camera.position.copy(this.homeportArrival.worldEye);
+    this.camera.up.copy(this.homeportArrival.worldUp);
+    this._camLookTarget.copy(this.homeportArrival.worldAim);
+    this.camera.lookAt(this._camLookTarget);
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
+  launchHomeportArrival() {
+    const state = this.homeportArrival;
+    if (!state || this.#isHomeportFlightBusy() || this.homeportCityFailed || this.carrierPending || !this.cityStats || state.started) return false;
+    state.started = true;
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
+  stopHomeportArrival() {
+    if (!this.homeportArrival) return false;
+    this.homeportArrival = null;
+    this.#syncFlightStateAfterScriptedPose();
+    this.#beginDiveExitTransition(1.1);
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
+  #sampleHomeportArrival(rawDt) {
+    const state = this.homeportArrival;
+    if (state.started) state.t = Math.min(ARRIVAL_SECONDS, state.t + Math.min(.18, rawDt));
+    const pose = state.curve.sample(state.t, this.camera.aspect);
+    this.homeportRingRoot.updateWorldMatrix(true, false);
+    const frame = this.homeportRingRoot.matrixWorld;
+    const m3 = this._arrivalBasis ??= new THREE.Matrix3();
+    m3.setFromMatrix4(frame);
+    this.shipPos.copy(pose.point).applyMatrix4(frame);
+    this.shipGroup.position.copy(this.shipPos);
+    this.previousFlightPos.copy(this.shipPos);
+    this.flightVelocity.copy(pose.velocity).applyMatrix3(m3);
+    this.flightSpeed = this.flightVelocity.length();
+    pointShip(this, state.worldForward.copy(pose.fwd).transformDirection(frame));
+    state.worldEye.copy(pose.eye).applyMatrix4(frame);
+    state.worldAim.copy(pose.aim).applyMatrix4(frame);
+    state.worldUp.copy(pose.up).transformDirection(frame);
+    state.fov = pose.fov;
+    state.distance = pose.distance;
+  }
+
+  getHomeportArrival() {
+    const route = this.homeportArrival;
+    if (!route) return null;
+    const phase = this.homeportCityFailed ? 'blocked'
+      : this.carrierPending || !this.cityStats ? 'loading'
+      : !route.started ? 'ready' : route.t < ARRIVAL_SECONDS ? 'approach'
+      : this.dockedAtPort ? 'docked' : 'holding';
+    return {
+      phase, t: route.t, duration: ARRIVAL_SECONDS, stage: arrivalStage(route.t),
+      distance: route.distance,
+    };
+  }
+
   #nearestPort() {
-    if (this.currentSystemId !== 'imperial-core' || this.warpState !== 'idle'
+    if (this.currentSystemId !== HOMEPORT_SYSTEM || this.warpState !== 'idle'
       || !this.homeportRingRoot || !this.colonyStationGroup || this.undockState.active
-      || this.ringDive?.active || this.wonderDive?.active || this.diveState?.active
-      || this.intraWarp || this.ringRailTour?.active) return null;
+      || this.#isHomeportFlightBusy()
+      || (this.homeportArrival && this.homeportArrival.t < ARRIVAL_SECONDS)) return null;
     const shuttle = Boolean(this.carrierAtBerth);
     let berth = this.getServiceBerth(shuttle);
     let port = 'homeport';
@@ -7770,6 +7879,7 @@ export class ExploreScene {
   togglePortDock() {
     if (this.dockedAtPort) {
       this.dockedAtPort = false;
+      this.stopHomeportArrival();
       return '已释放对接锁';
     }
     const approach = this.#nearestPort();
@@ -7796,7 +7906,8 @@ export class ExploreScene {
   getServiceBerth(shuttle = false) {
     if (this.homeportRingRoot) {
       this.homeportRingRoot.updateWorldMatrix(true, false);
-      const localBerth = new THREE.Vector3(shuttle ? 1386.8 : 1383.5, -21.05, 0.0);
+      const localBerth = new THREE.Vector3(...HOMEPORT_BERTH);
+      if (shuttle) localBerth.x = 1386.8;
       return localBerth.applyMatrix4(this.homeportRingRoot.matrixWorld);
     }
     const axis = new THREE.Vector3(0.38, 0.16, -0.91).normalize();
@@ -7922,7 +8033,7 @@ export class ExploreScene {
   }
 
   canSteerShip() {
-    return this.warpState === 'idle' && !this.intraWarp?.active
+    return this.warpState === 'idle' && !this.intraWarp?.active && !this.homeportArrival
       && !this.shipCloseInspect && !this.telescopeTarget && !this.undockState?.active
       && !this.ringDive?.active && !this.wonderDive?.active && !this.diveState?.active
       && !this.ringRailTour?.active && !this.voyagerTour?.isActive()
@@ -8271,6 +8382,7 @@ export class ExploreScene {
   }
 
   beginManualFlight() {
+    this.stopHomeportArrival();
     this.dockedAtPort = false;
     if (this.ringDive?.active) this.ringDive.active = false;
     if (this.wonderDive?.active) this.wonderDive.active = false;
@@ -8438,6 +8550,8 @@ export class ExploreScene {
         return `离地 ${Math.max(0, Math.round((1390 - r) * 10))} km`;
       })(),
       portApproach: this.getPortApproachTelemetry(),
+      homeportArrival: this.getHomeportArrival(),
+      homeportArrivalAvailable: this.canPrepareHomeportArrival(),
       wonderDiveActive: Boolean(this.wonderDive?.active),
       wonderDiveMode: this.wonderDive?.mode || null,
       wonderDiveBodyId: this.wonderDive?.bodyId || null,
@@ -8636,7 +8750,10 @@ export class ExploreScene {
       if (this.scaleGateHint && (performance.now() - this._scaleGateLastMs) > 1600) {
         this.#clearScaleGate(true);
       }
-      if (this.currentSystemId === 'imperial-core' && this.undockState?.active && (this.cameraMode === 'chase' || this.cameraMode === 'cruise')) {
+      if (this.homeportArrival) {
+        this.flightRemainder = 0;
+        this.#sampleHomeportArrival(rawDt);
+      } else if (this.currentSystemId === 'imperial-core' && this.undockState?.active && (this.cameraMode === 'chase' || this.cameraMode === 'cruise')) {
         this.flightVelocity.set(0, 0, 0);
         undockCam = this.#applyUndockPose(dt, false);
       } else if (this.diveState?.active || this.dockedAtPort || inScriptedTour) {
@@ -8789,9 +8906,9 @@ export class ExploreScene {
         : (this.cameraMode === 'flyby'
           ? 36
           : (this.cameraMode === 'scenic' ? 38 : (this.cameraMode === 'system' ? 46 : (this.cameraMode === 'galaxy' ? 45 : cruiseFov)))));
-    const targetFov = this.ringRailTour?.active
+    const targetFov = this.homeportArrival?.fov ?? (this.ringRailTour?.active
       ? (this._lastRailTourFov || 62)
-      : (this.shipCloseInspect ? 34 : (this.telescopeTarget ? 15 : (this.focusMode ? 34 : modeFov)));
+      : (this.shipCloseInspect ? 34 : (this.telescopeTarget ? 15 : (this.focusMode ? 34 : modeFov))));
 
     let warpBank = 0;
     if (this.warpState === 'aligning') {
@@ -9466,6 +9583,14 @@ export class ExploreScene {
       desiredCamPos = this.warpFrame.eye;
       desiredLook = this.warpFrame.look;
       snapDive = true;
+    } else if (this.homeportArrival) {
+      const state = this.homeportArrival;
+      desiredCamPos = state.worldEye;
+      desiredLook = state.worldAim;
+      ringDiveUp = state.worldUp;
+      this.camera.fov = state.fov;
+      this.camera.updateProjectionMatrix();
+      snapDive = true;
     } else if (this.telescopeTarget) {
       // 深空望远镜凝视观测：保持当前相机位置，平滑转向选中的河外深空天体并拉近焦距
       desiredCamPos = this.camera.position.clone();
@@ -10005,7 +10130,7 @@ export class ExploreScene {
       }
       this.camera.position.lerp(desiredCamPos, camLerp);
       this._camLookTarget.lerp(desiredLook, camLerp);
-      this.camera.up.lerp(targetUp, snapOrbitCam ? 1 : (1 - Math.exp(-dt * 6.8))).normalize();
+      this.camera.up.lerp(targetUp, snapOrbitCam || this.homeportArrival ? 1 : (1 - Math.exp(-dt * 6.8))).normalize();
     }
     const camToShipDist = this.camera.position.distanceTo(this.shipPos);
     const isNearShipMode = this.shipCloseInspect || this.cameraMode === 'chase' || this.cameraMode === 'cruise' || this.cameraMode === 'scenic';
