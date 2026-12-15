@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { usesVenusClouds, makeVenusCloudGlobe } from './scene/venus-cloud-deck.js';
 import { makeNaturalTitanGlobe } from './scene/titan-visible-atmosphere.js';
 import { ioNaturalSurface, isSolarIo } from './scene/io-natural-surface.js';
 import { marsSurface, europaSurface, saturnWeather } from './scene/planet-surfaces.js';
@@ -2174,7 +2175,7 @@ export class AtlasScene {
     const systemKey = systemSpec?.id ?? null;
     const systemStarColor = systemSpec?.star?.color;
     const orbitBodyKey = view === 'orbit'
-      ? `${state.orbitBody?.id ?? state.selectedMoon ?? state.selectedPlanet ?? 'mars'}:${state.orbitBody?.isMoon ? 'm' : 'p'}:${state.orbitBody?.isStar ? 's' : 'b'}${orbitNaturalIo(orbitStageTarget(state), state) ? ':natural-io' : ''}${orbitNaturalTitan(orbitStageTarget(state), state) ? ':natural-titan' : ''}`
+      ? `${state.orbitBody?.id ?? state.selectedMoon ?? state.selectedPlanet ?? 'mars'}:${state.orbitBody?.isMoon ? 'm' : 'p'}:${state.orbitBody?.isStar ? 's' : 'b'}${usesVenusClouds(orbitStageTarget(state), state) ? ':venus-clouds' : ''}${orbitNaturalIo(orbitStageTarget(state), state) ? ':natural-io' : ''}${orbitNaturalTitan(orbitStageTarget(state), state) ? ':natural-titan' : ''}`
       : null;
     if (view === this.view && scale === this.scale && seed === this.seed && signature === this.markerSignature
       && galaxy === this.galaxy && systemPlanets === this.systemPlanets
@@ -2740,7 +2741,8 @@ export class AtlasScene {
       originZ,
       airless,
       wonderSpec,
-      createPlanetMesh: planetMesh,
+      createPlanetMesh: usesVenusClouds(rawBody, this.state)
+        ? (_planet, radius) => makeVenusCloudGlobe(radius) : planetMesh,
       createSatelliteMesh: (moon, radius) => satelliteMesh(moon, radius, moon === naturalIo, moon === naturalTitan),
     });
   }
@@ -2793,10 +2795,12 @@ export class AtlasScene {
   prepareOrbitPreview(target) {
     const chase = this.view === 'orbit' ? this.state.player.camera === 'third' : this.state?.warpCamera === 'third';
     const prepared = this.orbitPreview;
+    const venusClouds = usesVenusClouds(target, this.state);
     const ioNatural = Boolean(orbitNaturalIo(target, this.state));
     const titanNatural = Boolean(orbitNaturalTitan(target, this.state));
     if (prepared && target && prepared.target.id === target.id && prepared.target.systemId === target.systemId
-        && prepared.target.body === target.body && prepared.chase === chase && !!prepared.ioNatural === ioNatural
+        && prepared.target.body === target.body && prepared.chase === chase
+        && !!prepared.venusClouds === venusClouds && !!prepared.ioNatural === ioNatural
         && !!prepared.titanNatural === titanNatural) {
       // The launch command resolves a new destination wrapper around the
       // same catalog body. Keep the program references and transfer once.
@@ -2809,7 +2813,7 @@ export class AtlasScene {
     const previous = renderer.getRenderTarget();
     try {
       const stage = this.createOrbitStage(target, 0, 0);
-      const preview = { target, stage, chase, ioNatural, titanNatural, programs: [] };
+      const preview = { target, stage, chase, venusClouds, ioNatural, titanNatural, programs: [] };
       this.orbitPreview = preview;
       const lighting = new THREE.Scene();
       const sun = stage.sunDir;
@@ -2875,6 +2879,7 @@ export class AtlasScene {
     // A surface launch must preserve its local X/Z, unlike a direct warp.
     const preview = this.orbitPreview;
     if (preview && preview.target === target && originX === 0 && originZ === 0
+        && !!preview.venusClouds === usesVenusClouds(target, this.state)
         && !!preview.ioNatural === Boolean(orbitNaturalIo(target, this.state))
         && !!preview.titanNatural === Boolean(orbitNaturalTitan(target, this.state))) {
       this.orbitPreview = null;

@@ -270,7 +270,7 @@ export function createGrandOrbitStage({
   lightGlobe(primary, id);
 
   // 3) 瑞利大气层与高空动态云层
-  if (scale.tier !== 'star' && !airless && !(isMoon && primary.userData.hasLimbHaze)) {
+  if (scale.tier !== 'star' && !airless && !primary.userData.venusCloudDeck && !(isMoon && primary.userData.hasLimbHaze)) {
     const atmoColor = id === 'mars' ? '#e88d5a'
       : id === 'venus' ? '#f2c87d'
       : id === 'titan' ? '#e0a24b'
