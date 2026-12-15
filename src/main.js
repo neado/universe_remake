@@ -3876,7 +3876,8 @@ canvas.addEventListener('pointerdown', event => {
     if (touchPointers.size > 2) return;
   }
   if (pointer) return;
-  if (!lockAttempt) canvas.setPointerCapture?.(event.pointerId);
+  // A locked canvas already owns mouse movement. Capturing again throws InvalidStateError.
+  if (!lockAttempt && !document.pointerLockElement) canvas.setPointerCapture?.(event.pointerId);
   pointer = {
     id: event.pointerId,
     x: event.clientX,
