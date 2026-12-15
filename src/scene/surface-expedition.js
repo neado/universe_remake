@@ -237,6 +237,16 @@ export function getExpeditionBiome(seed, isMars = null) {
     || target === 'trappist-1f' || target === 'tr1-f' || target === 'tr1-g') {
     return { ...local, hideSkyRing: true };
   }
+  // Carry Vela b's illustrated carbon crust and metallic haze into the lush
+  // landing variant. Preserve its seeded habitat, sky companion and survey.
+  if (target === 'vela-b' && local.name === 'emerald-xeno') {
+    return {
+      ...local, metalMist: true,
+      zenith: [0.025, 0.04, 0.10], midSky: [0.115, 0.24, 0.37], horizon: [0.56, 0.80, 0.92],
+      fog: '#527589', groundLow: '#15171f', groundMid: '#363d52', groundHigh: '#768697',
+      rockColor: '#272936', basaltColor: '#2e3543',
+    };
+  }
   return local;
 }
 
