@@ -117,7 +117,44 @@ export function jacketSurface(rows){
     hp.push(...sample(y-.008,a,-.009),...sample(y+.007,a,-.001));
     if(j<63){const p=2*j;hi.push(p,p+2,p+1,p+1,p+2,p+3);}
   }
-  return {geometry,sample,seam,closure,overlap,darts:[dart(-1),dart(1)],hem:patternGeometry(hp,hi)};
+  // A shared construction rule, not decoration: four planar pattern pieces
+  // meet along a lifted shoulder dart. Densely sampled back onto fabric so
+  // its 0.5 mm surface is not an armor plate. No contrasting pigment.
+  const pieces=[
+    [[1.377,-.38],[1.396,-.641],[1.353,-1.046],[1.299,-.735]],
+    [[1.299,-.733],[1.353,-1.049],[1.331,-1.205],[1.267,-.930]],
+    [[1.357,.51],[1.390,.681],[1.344,1.041],[1.313,.753]],
+  ];
+  const panelP=[],panelI=[],panelUV=[];
+  function surfacePanel(boundary){
+    const avg=boundary.reduce((sum,p)=>[sum[0]+p[0]/boundary.length,sum[1]+p[1]/boundary.length],[0,0]);
+    const base=panelP.length/3,n=6,count=boundary.length*n,radialSteps=6;
+    for(let s=0;s<=radialSteps;s++){
+      const r=Math.max(.011,s/radialSteps);
+      for(let k=0;k<count;k++){
+        const index=Math.floor(k/n),rr=k%n/n;
+        const a=boundary[index],b=boundary[(index+1)%boundary.length];
+        const y=mix(avg[0],mix(a[0],b[0],rr),r),phi=mix(avg[1],mix(a[1],b[1],rr),r);
+        panelP.push(...sample(y,phi,.00135+.00049*(1-r*r)));
+        panelUV.push(phi*1.36,y*10.7);
+        if(s<radialSteps){
+          const p=base+s*count+k,q=base+s*count+(k+1)%count;
+          panelI.push(p,q,p+count,q,q+count,p+count);
+        }
+      }
+    }
+  }
+  for(const p of pieces)surfacePanel(p);
+  // All patches face the fabric's local outside, regardless of the mirrored
+  // sewing order. Flat front projection is sufficient within |phi|<π/2.
+  for(let i=0;i<panelI.length;i+=3){
+    const j=3*panelI[i],k=3*panelI[i+1],l=3*panelI[i+2];
+    const z=(panelP[k]-panelP[j])*(panelP[l+1]-panelP[j+1])-(panelP[k+1]-panelP[j+1])*(panelP[l]-panelP[j]);
+    if(z<0){const f=panelI[i+1];panelI[i+1]=panelI[i+2];panelI[i+2]=f;}
+  }
+  return {geometry,sample,seam,closure,overlap,darts:[dart(-1),dart(1)],
+    hem:patternGeometry(hp,hi),shoulderPanels:patternGeometry(panelP,panelI,null,panelUV)};
+
 }
 
 const sleeve=[
@@ -135,7 +172,7 @@ const trousers=[
 export function makeClothLimb(kind,side){
   const arm=kind==='sleeve', profile=arm?sleeve:trousers;
   const n=22, rows=18,stride=n+1,count=stride*(rows+1);
-  const positions=new Float32Array(count*3),color=new Float32Array(count*3),normals=new Float32Array(count*3),faces=[],uv=[];
+  const positions=new Float32Array(count*3),color=new Float32Array(count*3),normals=new Float32Array(count*3),faces=[],insetFaces=[],uv=[];
   const previous=new Float64Array(9).fill(NaN);
   const across=new T.Vector3(),depth=new T.Vector3(),center=new T.Vector3(),d1=new T.Vector3(),d2=new T.Vector3(),d=new T.Vector3();
   const roll=arm?.535:.504;
@@ -168,14 +205,24 @@ export function makeClothLimb(kind,side){
       color.set([tint.r,tint.g,tint.b],(h*stride+k)*3);
       if(h<rows&&k<n){
         const p=h*stride+k,q=p+1;
-        faces.push(p,p+stride,q,q,p+stride,q+stride);
+        // One segmented forearm panel with a sloped waist line, stitched
+        // into the moving skin; belongs to a single extra draw group.
+        const tc=(h+.5)/rows,ac=wrapped(TAU*(k+.5)/n-.68*side);
+        const span=.59-.92*Math.abs(tc-.735);
+        const isPanel=arm&&tc>.61&&tc<.91&&ac+(tc-.73)*side*.98>-span&&ac+(tc-.73)*side*.98<span;
+        (isPanel?insetFaces:faces).push(p,p+stride,q,q,p+stride,q+stride);
       }
     }
   }
   const geometry=new T.BufferGeometry();
   geometry.setAttribute('position',new T.BufferAttribute(positions,3).setUsage(T.DynamicDrawUsage));
   geometry.setAttribute('normal',new T.BufferAttribute(normals,3).setUsage(T.DynamicDrawUsage));
-  geometry.setAttribute('color',new T.BufferAttribute(color,3));geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geometry.setIndex(faces);
+  geometry.setAttribute('color',new T.BufferAttribute(color,3));geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  if(arm){
+    geometry.addGroup(0,faces.length,0);geometry.addGroup(faces.length,insetFaces.length,1);
+    faces.push(...insetFaces);
+  }
+  geometry.setIndex(faces);
   // Limb vertices are body-local; keep a conservative fixed animated bound.
   geometry.boundingSphere=new T.Sphere(new T.Vector3(0,.87,0),1.16);
   function deform(start,hinge,end){

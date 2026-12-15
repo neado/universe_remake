@@ -139,11 +139,14 @@ test('mounted single-hand support reaches defined grip, without shifting the fee
 test('all wearable components have one muted non-emissive pigment and no contrasting panels',()=>{
  const {root}=createCityTraveler();
  for(const label of ['PearlTransitTextile','OffsetFoldedLapel','TaperedWovenClosure','CurvedTailoringDart',
-   'RecessedHangingHem','SoftLowCollar','HighWaistTrousers','ContinuousSetInSleeve',
+   'RecessedHangingHem','SoftLowCollar','FoldtideSoftPolygonYoke','HighWaistTrousers','ContinuousSetInSleeve',
    'ContinuousTrouserTextile','BootUpper','ThinRubberSole']){
    const o=root.getObjectByName(label);
-   assert(o&&o.material.color.getHex()===CIVIC_NANO_TINT, label);
-   assert(!o.material.emissiveIntensity||o.material.emissive.getHex()===0);
+   assert(o,label);
+   for(const material of (Array.isArray(o.material)?o.material:[o.material])){
+     assert(material.color.getHex()===CIVIC_NANO_TINT,label);
+     assert(!material.emissiveIntensity||material.emissive.getHex()===0);
+   }
    if(o.geometry.attributes.color){
      const c=o.geometry.attributes.color;
      for(let i=0;i<c.count;i++)assert(Math.abs(c.getX(i)-c.getY(i))<.000001&&Math.abs(c.getY(i)-c.getZ(i))<.000001,
@@ -164,4 +167,24 @@ test('natural off-board weight shift, mounted unmodified pads, and local head fo
  assert(max<.16&&Math.abs(head.rotation.y)<.006,'stabilizes at rest, not continuous orbit');
  pose({mounted:true});assert(Math.abs(head.position.x)<.000001&&head.rotation.y===0);
  assert(boots.every(p=>Math.abs(Math.abs(p.position.x)-.094)<.00001));
+});
+
+test('proportional face and real geometry polygons align without extra metallic color or switching the rig',()=>{
+ const {root,pose}=createCityTraveler(),head=root.getObjectByName('UncoveredHumanHead'),tip=new Vector3();
+ const face=root.getObjectByName('AnatomicalFaceAndNeck'),p=face.geometry.attributes.position;
+ let top=-1,chin=1.80;
+ for(let i=0;i<p.count;i++){
+  top=Math.max(top,p.getY(i));
+  if(p.getZ(i)>.060&&Math.abs(p.getX(i))<.039)chin=Math.min(chin,p.getY(i));
+ }
+ const height=new Box3().setFromObject(root).getSize(tip).y;
+ const headRatio=height/((top-chin)*head.scale.y);
+ assert(headRatio>=7.55&&headRatio<=7.91,headRatio);
+ const polygon=root.getObjectByName('FoldtideSoftPolygonYoke');
+ assert(polygon.geometry.index.count/3<1000&&polygon.material.metalness===0&&polygon.material.roughness>.85);
+ const sleeves=[];root.traverse(o=>{if(o.name==='ContinuousSetInSleeve')sleeves.push(o);});
+ assert(sleeves.every(s=>s.geometry.groups.length===2&&s.geometry.groups[1].count>12));
+ const before=Array.from(sleeves[1].geometry.attributes.position.array);
+ pose({mounted:true});
+ assert(sleeves[1].geometry.attributes.position.array.some((v,i)=>Math.abs(v-before[i])>.012));
 });
