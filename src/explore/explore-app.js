@@ -491,16 +491,8 @@ function syncColonyPanel(st) {
     colonyPanelRenderedKey = renderKey;
     listEl.innerHTML = '';
 
-    const classifyItem = (item) => {
-      const k = `${item.kind || ''} ${item.name || ''}`;
-      if (/恒星|主序|红超巨星|黑洞|奇点|脉冲星|戴森/.test(k)) return 'stars';
-      if (/空间站|中转|星门|前哨|环城|圣殿|神堡|哨站/.test(k)) return 'structures';
-      if (/彗星|小行星|碎岩|陨石/.test(k)) return 'phenomena';
-      return 'planets';
-    };
-
     const grouped = { stars: [], planets: [], structures: [], phenomena: [] };
-    for (const item of catalog) grouped[classifyItem(item)].push(item);
+    for (const item of catalog) grouped[item.category].push(item);
 
     const filterDefs = [
       { id: 'all', label: `全部 (${catalog.length})` },
