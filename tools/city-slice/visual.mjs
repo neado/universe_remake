@@ -62,7 +62,7 @@ const cameraStops=[...hall.cameraSolids,...edgeVisual.cameraStops];
 const obstruction=(...a)=>{const m=box(...a);cameraStops.push(m);return m;};
 box(dark,0,-.36,.25,6.8,.59,20.50);
 obstruction(paving,0,-.082,.25,6.80,.163,20.50);
-scene.add(buildCityMetalDeck(T));
+scene.add(buildCityMetalDeck());
 box(seam,.02,.005,-4.43,.088,.008,8.73);
 box(make(LAUNCH_HALL_COLORS.amber),.02,.011,-1.26,.087,.004,1.93);
 box(dark,3.26,-.72,.25,.75,1.15,20.5);

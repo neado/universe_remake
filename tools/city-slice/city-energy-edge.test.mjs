@@ -62,7 +62,7 @@ test('obsidian-form roof really transmits and the machined gold-gray deck stays 
   const [x,_,z]=launchHallRoofPoint(.54,.765);
   const ray=new T.Raycaster(new T.Vector3(x,1.80,z),new T.Vector3(0,1,0),0,6);
   assert(ray.intersectObjects(cameraSolids,false).length===0,'real daylight aperture stays open');
-  const deck=buildCityMetalDeck(T), b=new T.Box3().setFromObject(deck);
+  const deck=buildCityMetalDeck(), b=new T.Box3().setFromObject(deck);
   assert(deck.material.metalness>.35&&b.max.y<.004&&b.min.y>=0);
   assert.equal(b.max.x-b.min.x<LAYOUT.width,true);
   assert(deck.geometry.index.count/3<1250);

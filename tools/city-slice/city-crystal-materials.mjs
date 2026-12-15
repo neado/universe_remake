@@ -1,3 +1,5 @@
+import { Color,BufferGeometry,Float32BufferAttribute,MeshStandardMaterial,DoubleSide,Mesh } from 'three';
+
 // Render-only finish for Fold Tide. These meshes never define the deck
 // collision, doors, skylight apertures or other authority over the player.
 const pieces=[
@@ -19,8 +21,8 @@ function pigment(x,y,z,P){
   const r=P.clone().multiplyScalar(.66+.38*v).lerp(P.clone().multiplyScalar(1.55),highlight*.47);
   return r.multiplyScalar(1.+.025*hash(x+y,z));
 }
-export function crystalFaces(T,g,palette){
-  const color=new T.Color(palette),raw=g.toNonIndexed();
+export function crystalFaces(g,palette){
+  const color=new Color(palette),raw=g.toNonIndexed();
   g.dispose();raw.computeVertexNormals();
   const pos=raw.attributes.position, sorted=[];
   for(let i=0;i<pos.count;i+=3){
@@ -30,12 +32,12 @@ export function crystalFaces(T,g,palette){
     const tint=pigment(x,y,z,color);
     for(let v=0;v<3;v++)sorted.push(tint.r,tint.g,tint.b);
   }
-  raw.setAttribute('color',new T.Float32BufferAttribute(sorted,3));
+  raw.setAttribute('color',new Float32BufferAttribute(sorted,3));
   return raw;
 }
-export function buildCityMetalDeck(T){
+export function buildCityMetalDeck(){
   const p=[],ix=[],c=[];
-  const palette=['#a8babd','#a3b5b7','#9eafb3','#adbdbf','#a8b6bb','#a4b2bc'].map(x=>new T.Color(x));
+  const palette=['#a8babd','#a3b5b7','#9eafb3','#adbdbf','#a8b6bb','#a4b2bc'].map(x=>new Color(x));
   const width=6.73,stepX=width/8, z0=-9.98,stepZ=20.36/15;
   // Equally spaced, clipped-outline metal billets with capped diamond joints.
   // Maximum lift 3 mm with no collision proxy, under the original chalk trim.
@@ -58,11 +60,11 @@ export function buildCityMetalDeck(T){
       ix.push(t,t+2,t+1,t,t+3,t+2);
     }
   }
-  const geo=new T.BufferGeometry();
-  geo.setAttribute('position',new T.Float32BufferAttribute(p,3));
-  geo.setAttribute('color',new T.Float32BufferAttribute(c,3));
+  const geo=new BufferGeometry();
+  geo.setAttribute('position',new Float32BufferAttribute(p,3));
+  geo.setAttribute('color',new Float32BufferAttribute(c,3));
   geo.setIndex(ix);geo.computeVertexNormals();
-  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.53,metalness:.43,side:T.DoubleSide});
-  const plates=new T.Mesh(geo,mat);plates.name='Level machined metal deck octagons with diamond joints';
+  const mat=new MeshStandardMaterial({vertexColors:true,roughness:.53,metalness:.43,side:DoubleSide});
+  const plates=new Mesh(geo,mat);plates.name='Level machined metal deck octagons with diamond joints';
   return plates;
 }

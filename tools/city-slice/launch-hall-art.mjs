@@ -387,12 +387,12 @@ export function buildLaunchHallArt({
       transparent:true,opacity:.53,depthWrite:false,side:THREE.DoubleSide});
     for(const m of [glass,smoke,rims,facetOccupy,roofBody])materials.add(m);
   }
-  const finish=(g,tone)=>crystal?crystalFaces(THREE,g,tone):g;
+  const finish=(g,tone)=>crystal?crystalFaces(g,tone):g;
   const top=mesh(finish(roofSheet(true),'#607781'),glass??ceramic,'HallRoofCeramic',group,true);
   const lower=mesh(finish(roofSheet(false),'#9bb1b4'),smoke??underside,'HallRoofUnderside',group,true);
   if(crystal){
     top.renderOrder=1;lower.renderOrder=1;
-    const eave=mesh(crystalFaces(THREE,eaveCrystalSplices(),'#87a1ac'),glass,'Obsidian facets along interleaved roof splices',group,true);
+    const eave=mesh(crystalFaces(eaveCrystalSplices(),'#87a1ac'),glass,'Obsidian facets along interleaved roof splices',group,true);
     eave.renderOrder=2;
   }
   mesh(roofEdge(),rims??edge,'HallRoofEdges',group,true);
