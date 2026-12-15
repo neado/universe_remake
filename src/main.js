@@ -24,6 +24,7 @@ import {
 } from './save-bridge.js';
 import { ExpeditionAudio } from './audio-feedback.js';
 import { AtlasScene, observationZoomLimits, SOLAR_UNITS_PER_AU } from './scene.js';
+import { bindVenusObservation } from './ui/venus-observation.js';
 import { NEARBY_STARS_26LY, NEIGHBORHOOD_UNITS_PER_LY } from './data/observational-catalog.js';
 import { ORION_ARM_LANDMARKS } from './scene/orion-arm.js';
 import { MILKY_WAY_EXPLORE_MAP } from './scene/milky-way-extras.js';
@@ -48,6 +49,7 @@ import { advanceApproach, approachLabel, ORBIT_LEVEL } from './scene/planet-appr
 
 const $ = selector => document.querySelector(selector);
 const app = $('#app');
+const venusObservation = bindVenusObservation(app, { floating: true, redraw: requestAppFrame });
 const canvas = $('#scene');
 const galaxySettings = $('#galaxy-settings');
 const displayOptions = $('.catalog-display');
@@ -1719,6 +1721,7 @@ function updateInterface() {
   }
   frameFault = null;
   scene.setState({ ...state, galaxy });
+  venusObservation.sync(scene);
   updateApproachHUD();
   requestAppFrame();
   const enter = $('[data-action="enter-surface"]');

@@ -1,4 +1,5 @@
 import { AtlasScene, observationZoomLimits } from '../scene.js';
+import { bindVenusObservation } from '../ui/venus-observation.js';
 import { marsWeatherModes, canPreviewMarsWeather, chooseMarsWeather } from './mars-weather-preview.js';
 import { decodeAtlasReturn } from '../atlas-return.js';
 import { buildStarCatalog } from '../star-catalog.js';
@@ -42,6 +43,8 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
   const { atlas, settings } = host;
   const renderer = atlas.renderer;
   const root = document.getElementById('atlas-session');
+  const venusObservation=bindVenusObservation(document.getElementById('session-tools')?.parentElement ?? root,
+    { redraw:()=>{atlas.renderDirty=true;} });
   const open = document.getElementById('btn-atlas-session');
   const ui = Object.fromEntries(['scale','body','route','return','title','detail','source','action',
     'pad','rate','sound','volume','lines','tools','rename','naming','name','notice','survey','tune','wing','jump',
@@ -443,6 +446,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     remember();controls.reset();
     active=ship.sessionSuspended=false;
     s.weatherMode='auto';
+    venusObservation.sync(null);
     root.hidden=true;
     document.body.classList.remove('session-active');
     restore(renderer,savedRenderer);
@@ -596,6 +600,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     } else {turn(dt*x,0);zoom(Math.exp(-dt*z));}
     s.timeScale=ship.timeScale;
     atlas.setState(s);
+    venusObservation.sync(atlas);
     // A solar close-up needs a narrower lens. Keep orbital distances intact
     // and restore the normal lens before rendering another target.
     const focusSun = solarFocus && atlas.scale===8 && atlas.view==='solar';

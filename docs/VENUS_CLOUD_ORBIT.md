@@ -15,3 +15,10 @@
 
 - [JAXA / Akatsuki · 低至中层云的赤道急流](https://www.isas.jaxa.jp/en/topics/001076.html)
 - [Akatsuki 原始研究 · UVI 与 IR2 不同观测层的风场对照](https://doi.org/10.1038/ngeo3016)
+
+第三轮在金星真正的主图谱近轨与同航次近轨增加「金星观测」选择。默认肉眼保留第二轮；可切换日侧紫外或夜侧近红外，再回肉眼，不移动飞船、不改变航线，不写存档。日侧紫外显示云顶反射对比与 Y 形云系；2.26 μm 近红外显示夜侧较低层大气发出的辐射经云层透窗，亮处云相对薄，暗处相对厚。近红外屏蔽晃眼的日面，日侧紫外不会照亮背光夜面。朝光一侧近红外可能几乎全黑，请在近轨绕到背光侧。两种是假色观测演示，不是元素、温度或高度测量；不显示表面，不确定的闪电没有实现。未使用外部影像，资料只用于观测含义和结构参考。
+
+- [NASA Hubble · 日侧紫外 Y 形云系](https://science.nasa.gov/asset/hubble/venus-cloud-tops/)
+- [NASA PDS · Akatsuki IR2 仪器说明](https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Ajaxa%3Adarts%3Acontext%3Ainstrument%3Avco.ir2&version=1.3)
+- [JAXA IR2 观测档案 · 大气窗口和辐射来源](https://darts.isas.jaxa.jp/missions/akatsuki/ir2_en.html)
+- [JAXA IR2 夜侧示例 · 下层辐射与云影](https://akatsuki.isas.jaxa.jp/en/gallery/data/001183.html)
