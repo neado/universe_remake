@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { SOLAR_BODIES } from '../world-data.js';
+import { runMercuryAssetWorker } from './mercury-pds-worker.js';
 import { sphereNoiseGLSL } from './exoplanet-surfaces.js';
 
 const mercury = SOLAR_BODIES.find(body => body.id === 'mercury');
@@ -38,28 +39,168 @@ export function mercuryLandmark({latitude, east, diameterKm}) {
   return new THREE.Vector4(Math.cos(lon)*Math.cos(lat), Math.sin(lat), Math.sin(lon)*Math.cos(lat),
     2*Math.sin(diameterKm/(4*mercury.realRadiusKm)));
 }
-const feature = place => 'vec4(' + mercuryLandmark(place).toArray().map(n => n.toFixed(9)).join(',') + ')';
+// Keep the V1 sky orientation; east is 298 degrees at the local +X.
+export function mercuryMapUv({latitude, east}) {
+  return new THREE.Vector2(THREE.MathUtils.euclideanModulo((east+180)/360,1), latitude/180+.5);
+}
+
+
+const feature = place => 'vec4(' + mercuryLandmark(place).toArray().map(n=>n.toFixed(9)).join(',') + ')';
+const CALORIS_BOUNDS=Object.freeze([117,210,-6,69]);
+
+const WORLD_SIZE=Object.freeze([1024,512]), CALORIS_SIZE=Object.freeze([1024,768]);
+let observed, active, failure, deadline, consumers=0;
+
+async function mercuryAssetInputs() {
+  // Keep exact split-built paths under the bundler's control, including
+  // a release hosted inside a subdirectory or an inline single-HTML build.
+  const [w,c]=await Promise.all([import('./mercury-pds-data.js'),import('./mercury-pds-caloris.js')]);
+  if (w.MERCURY_REGION.length!==4 || w.MERCURY_REGION.some((v,i)=>v!==CALORIS_BOUNDS[i]) ||
+      w.MERCURY_TEXTURE_WIDTH!==WORLD_SIZE[0] || w.MERCURY_TEXTURE_HEIGHT!==WORLD_SIZE[1] ||
+      w.MERCURY_REGION_WIDTH!==CALORIS_SIZE[0] || w.MERCURY_REGION_HEIGHT!==CALORIS_SIZE[1]) {
+    throw new Error('Mercury atlas dimensions do not match the material');
+  }
+  const block=([width,height],encoded,delta)=>({width,height,encoded,delta});
+  return [
+    block(WORLD_SIZE,w.MERCURY_HEIGHT_RGBA,w.MERCURY_TEXTURE_DELTA),
+    block(CALORIS_SIZE,c.MERCURY_REGION_RGBA,true),
+  ];
+}
+
+function shareTextureSource(buffer,[width,height]) {
+  if (!(buffer instanceof ArrayBuffer) || buffer.byteLength!==width*height*4) {
+    throw new Error('Invalid Mercury worker result');
+  }
+  const source=new THREE.Source({data:new Uint8Array(buffer),width,height});
+  source.needsUpdate=true;
+  return source;
+}
+
+function ensureMercuryTerrain() {
+  if (observed) return Promise.resolve(observed);
+  if (failure) return Promise.reject(failure);
+  if (!active) {
+    const job=runMercuryAssetWorker(mercuryAssetInputs);
+    active=job;
+    job.terrain=job.promise.then(({world,caloris})=>{
+      if (active!==job) throw new DOMException('Obsolete Mercury job','AbortError');
+      observed=[shareTextureSource(world,WORLD_SIZE),shareTextureSource(caloris,CALORIS_SIZE)];
+      return observed;
+    }).catch(error=>{
+      // A hostile CSP, missing Worker, or failed asset has a safe
+      // page-lifetime fallback. It never tries a synchronous decode.
+      if (active===job && error.name!=='AbortError') failure=error;
+      throw error;
+    }).finally(()=>{ if (active===job) active=null; });
+  }
+  return active.terrain;
+}
+
+function retainMercuryTerrain() {
+  clearTimeout(deadline);
+  consumers++;
+  const promise=ensureMercuryTerrain();
+  let ended=false;
+  const release=()=>{
+    if (ended) return;
+    ended=true;
+    if (--consumers || !active) return;
+    const pending=active;
+    // A preview→flight or immediate re-entry can transfer ownership.
+    deadline=setTimeout(()=>{
+      if (consumers || active!==pending) return;
+      active=null;
+      pending.abort();
+    },160);
+  };
+  return {promise,release};
+}
+
+export function prepareMercuryTerrain() {
+  const {promise,release}=retainMercuryTerrain();
+  return promise.then(()=>undefined).finally(release);
+}
+
+function stageTexture(source,index) {
+  const raster=new THREE.DataTexture();
+  raster.wrapS=index===0?THREE.RepeatWrapping:THREE.ClampToEdgeWrapping;
+  raster.wrapT=THREE.ClampToEdgeWrapping;
+  raster.minFilter=THREE.LinearMipmapLinearFilter;
+  raster.magFilter=THREE.LinearFilter;
+  raster.generateMipmaps=true;
+  raster.colorSpace=THREE.NoColorSpace;
+  raster.name=index===0?'mercury-global-mdis-dem':'mercury-caloris-regional-mdis-dem';
+  // Trigger texture wrapper upload without modifying the shared, already
+  // decoded source version. A preview and a flight can share GPU storage.
+  raster.needsUpdate=true;
+  raster.source=source;
+  return raster;
+}
+
+function attachMercuryTerrain(globe) {
+  const ticket=retainMercuryTerrain();
+  const {uniforms}=globe.material;
+  let alive=true, pending=null;
+  const stop=()=>{
+    if (!alive) return;
+    alive=false;
+    ticket.release();
+    pending?.forEach(tex=>tex.dispose());
+    uniforms.uMercuryTerrain.value=null;
+    uniforms.uMercuryCaloris.value=null;
+    uniforms.uPdsReady.value=-1;
+  };
+  globe.geometry.addEventListener('dispose',stop);
+  globe.material.addEventListener('dispose',stop);
+  void ticket.promise.then(sources=>{
+    ticket.release();
+    if (!alive) return;
+    pending=sources.map(stageTexture);
+    let step=0, lastFrame=-1;
+    globe.onBeforeRender=renderer=>{
+      if (!alive) return;
+      const frame=renderer.info?.render?.frame;
+      if (frame!=null && frame===lastFrame) return;
+      lastFrame=frame;
+      if (step<pending.length) {
+        // At most one GPU upload/mip chain per frame on a cold renderer.
+        // The V1 branch continues to draw until both planes are ready.
+        try { renderer.initTexture(pending[step++]); }
+        catch { stop(); }
+        return;
+      }
+      uniforms.uMercuryTerrain.value=pending[0];
+      uniforms.uMercuryCaloris.value=pending[1];
+      uniforms.uPdsReady.value=1;
+      globe.onBeforeRender=()=>{};
+    };
+  }).catch(()=>ticket.release());
+}
 
 export function makeMercuryGlobe(radius, reliefNormalGLSL) {
-  const globe = new THREE.Mesh(new THREE.SphereGeometry(radius, 96, 64), new THREE.ShaderMaterial({
-    uniforms: {
-      uLight: { value:new THREE.Vector3(1,0,0) },
-      uDetailLevel: { value:1 },
+  const globe=new THREE.Mesh(new THREE.SphereGeometry(radius,96,64),new THREE.ShaderMaterial({
+    uniforms:{
+      uLight:{ value:new THREE.Vector3(1,0,0) },
+      uDetailLevel:{ value:1 },
+      uMercuryTerrain:{ value:null },
+      uMercuryCaloris:{ value:null },
+      uPdsReady:{ value:-1 },
     },
     vertexShader: /* glsl */ `
-      varying vec3 localDir, localSun, eye;
+      varying vec3 localDir,localSun,eye;
       uniform vec3 uLight;
       void main() {
-        localDir = normalize(position);
-        mat3 frame = mat3(modelMatrix);
-        localSun = normalize(uLight * frame);
-        vec4 world = modelMatrix * vec4(position, 1.);
-        eye = (cameraPosition - world.xyz) * frame;
-        gl_Position = projectionMatrix * viewMatrix * world;
+        localDir=normalize(position);
+        mat3 frame=mat3(modelMatrix);
+        localSun=normalize(uLight*frame);
+        vec4 world=modelMatrix*vec4(position,1.);
+        eye=(cameraPosition-world.xyz)*frame;
+        gl_Position=projectionMatrix*viewMatrix*world;
       }`,
     fragmentShader: /* glsl */ `
-      uniform float uDetailLevel;
-      varying vec3 localDir, localSun, eye;
+      uniform sampler2D uMercuryTerrain,uMercuryCaloris;
+      uniform float uDetailLevel,uPdsReady;
+      varying vec3 localDir,localSun,eye;
       ${sphereNoiseGLSL}
       ${reliefNormalGLSL}
       const vec4 basin = ${feature(CALORIS)};
@@ -95,7 +236,7 @@ export function makeMercuryGlobe(radius, reliefNormalGLSL) {
         return vec4(.095*profile*delta/max(.0001,length(delta)),dust)*fade;
       }
 
-      void main() {
+      vec3 legacySurface() {
         vec3 p = normalize(localDir);
         float px = length(fwidth(p));
         float rolling = field3(p*6.2 + 2.1) - .5;
@@ -157,11 +298,88 @@ export function makeMercuryGlobe(radius, reliefNormalGLSL) {
         float facing = max(.09,dot(relief,normalize(eye)));
         float light = (.71*mu + .68*mu/(mu+facing)) * smoothstep(-.008,.034,dot(p,L));
         vec3 rock = vec3(1.,.951,.903) * max(value,.022);
-        gl_FragColor = vec4(rock*(light+.001),1.);
+        return rock*(light+.001);
+      }
+      vec2 surfaceUv(vec3 p) {
+        return vec2(.5+298./360.-atan(p.z,p.x)/6.28318530718,
+          .5+asin(clamp(p.y,-1.,1.))/3.14159265359);
+      }
+      vec2 wrapDiff(vec2 d) {
+        return vec2(d.x-floor(d.x+.5),d.y);
+      }
+      const vec4 region=vec4(${CALORIS_BOUNDS.map(n=>n.toFixed(1)).join(',')});
+      vec2 localTile(vec2 uv) {
+        // Our regional footprint crosses the equirectangular date line.
+        float east=mod((uv.x-.5)*360.,360.);
+        return vec2((east-region.x)/(region.y-region.x),
+                    ((uv.y-.5)*180.-region.z)/(region.w-region.z));
+      }
+      float tileMix(vec2 uv) {
+        vec2 edge=min(uv,1.-uv);
+        return smoothstep(.012,.135,min(edge.x,edge.y));
+      }
+      vec4 terrainAt(vec2 uv,vec2 dx,vec2 dy,float useRegion) {
+        vec4 c=textureGrad(uMercuryTerrain,uv,dx,dy);
+        vec2 tile=localTile(uv);
+        float blend=tileMix(tile)*useRegion;
+        if (blend>.0005) {
+          vec2 gradient=vec2(360./(region.y-region.x),180./(region.w-region.z));
+          c=mix(c,textureGrad(uMercuryCaloris,tile,dx*gradient,dy*gradient),blend);
+        }
+        return c;
+      }
+      vec3 observedSurface() {
+        vec3 p=normalize(localDir), L=normalize(localSun), V=normalize(eye);
+        float sunUp=dot(p,L);
+        vec2 uv=surfaceUv(p);
+        // Unwrap the angular seam before taking the trilinear footprint.
+        vec2 dx=wrapDiff(dFdx(uv)),dy=wrapDiff(dFdy(uv));
+        float px=length(fwidth(p));
+        float nearDetail=1.-smoothstep(.003,.011,px);
+        float useRegion=(1.-smoothstep(.0017,.0046,px))*(.56+.44*smoothstep(.1,.8,uDetailLevel));
+        vec4 ground=terrainAt(uv,dx,dy,useRegion);
+        float geometryDetail=mix(.91,1.,smoothstep(.10,.68,uDetailLevel))*nearDetail;
+        float horizontal=length(p.xz);
+        vec3 East=vec3(p.z,0.,-p.x)/max(horizontal,.0001);
+        vec3 North=cross(p,East);
+        vec2 gradient=(ground.rg*255.-128.)*(.19/127.);
+        // The wall normals come from measured altitude, not image brightness.
+        // They respond to the light direction, not to the camera.
+        float gain=(.48+3.7*geometryDetail)*smoothstep(.025,.15,horizontal);
+        vec3 N=normalize(p-gain*(gradient.x*East+gradient.y*North));
+
+        float shadow=1.;
+        // One short height sample in the sunward direction, only for near
+        // grazing rays. Both fades precede the branch; no terrain ray march.
+        float contact=geometryDetail*smoothstep(.025,.065,sunUp)
+          *(1.-smoothstep(.145,.255,sunUp))*smoothstep(.3,.8,uDetailLevel);
+        if (contact>.008) {
+          vec3 towardsSun=(L-p*sunUp)/max(.01,length(L-p*sunUp));
+          float d=.00475;
+          vec3 probe=normalize(p+towardsSun*d);
+          float remote=terrainAt(surfaceUv(probe),dx,dy,useRegion).a;
+          float rise=(remote-ground.a)*10000.;
+          float beamHeight=2439400.*d*(sunUp/max(.15,sqrt(max(0.,1.-sunUp*sunUp)))+d*.5);
+          shadow=1.-.71*contact*smoothstep(beamHeight-95.,beamHeight+180.,rise);
+        }
+        float lightSide=smoothstep(-.017,.016,sunUp);
+        float mu=max(0.,dot(N,L));
+        float facing=max(.075,dot(N,V));
+        float diffuse=(.61*mu+.76*mu/(mu+facing))*lightSide;
+        float value=.042+.231*ground.b;
+        vec3 rock=vec3(1.,.958,.907)*value;
+        return rock*(shadow*diffuse+.00085);
+      }
+      void main() {
+        vec3 rgb;
+        if (uPdsReady<1.) rgb=legacySurface();
+        else rgb=observedSurface();
+        gl_FragColor=vec4(rgb,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
   }));
-  globe.userData.mercuryRelief = true;
+  globe.userData.mercuryRelief=true;
+  attachMercuryTerrain(globe);
   return globe;
 }
