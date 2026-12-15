@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { usesVenusClouds, makeVenusCloudGlobe } from './scene/venus-cloud-deck.js';
 import { makeNaturalTitanGlobe } from './scene/titan-visible-atmosphere.js';
+import { makeNaturalDioneGlobe } from './scene/dione-natural-stage.js';
 import { makeNaturalEnceladus } from './scene/enceladus-natural-stage.js';
 import { makeNaturalTethysGlobe } from './scene/tethys-natural-stage.js';
 import { makeNaturalMirandaGlobe } from './scene/miranda-natural-stage.js';
@@ -95,6 +96,7 @@ const SOLAR_TRITON = TRITON_PARENT.moons.find(moon => moon.id === 'triton');
 // Only the direct near-orbit view needs these surfaces. A single descriptor
 // also distinguishes a prepared real moon from an identically named copy.
 const DIRECT_ICE_MOONS = new Map([
+  ['dione', { moon: TITAN_PARENT.moons.find(moon => moon.id === 'dione'), parent: TITAN_PARENT, makeGlobe: makeNaturalDioneGlobe }],
   ['triton', { moon: SOLAR_TRITON, parent: TRITON_PARENT, makeGlobe: makeNaturalTritonGlobe }],
   ['tethys', { moon: SOLAR_TETHYS, parent: TITAN_PARENT, makeGlobe: makeNaturalTethysGlobe }],
   ['miranda', { moon: SOLAR_MIRANDA, parent: MIRANDA_PARENT, makeGlobe: r => makeNaturalMirandaGlobe(r, reliefNormalGLSL) }],
@@ -107,7 +109,7 @@ function orbitStageTarget(state) {
 
 function orbitTargetIsMoon(raw, body, state) {
   return Boolean(raw?.isMoon ?? (body?.id === 'io' || body?.id === 'titan' || body?.id === 'enceladus' || DIRECT_ICE_MOONS.has(body?.id) ? body.isMoon : undefined)
-    ?? state.selectedMoon ?? (body === SOLAR_IO || body === SOLAR_TITAN || body === SOLAR_ENCELADUS || body === SOLAR_TRITON || body === SOLAR_TETHYS || body === SOLAR_MIRANDA));
+    ?? state.selectedMoon ?? (body === SOLAR_IO || body === SOLAR_TITAN || body === SOLAR_ENCELADUS || (body != null && body === DIRECT_ICE_MOONS.get(body.id)?.moon)));
 }
 
 // Use the exact accepted moon object for both construction and all cache
