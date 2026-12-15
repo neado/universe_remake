@@ -5599,12 +5599,13 @@ export class ExploreScene {
       {
         id: 'obs-stephan',
         name: '斯蒂芬五重星系 · Stephan\'s Quintet',
-        kind: '致密相互作用星系群',
-        distance: '2.9 亿光年',
+        // NASA Webb: https://science.nasa.gov/asset/webb/stephans-quintet-nircam-and-miri-composite-image/
+        kind: '星系群与前景星系',
+        distance: '主群约 2.9 亿光年',
         dir: new THREE.Vector3(-0.16, -0.58, 0.80).normalize(),
         size: 255,
         shaderKind: 9,
-        desc: '由五座紧密聚集的星系组成的著名引力相互作用星系群，高速星系碰撞激发出绵延数十万光年的炽热激波带。',
+        desc: '五个星系中，只有四个彼此靠近、相互作用。NGC 7318B 高速穿过星系群，激起巨大的冲击波。NGC 7320 则是前景星系，距地球约 4000 万光年。',
       },
     ];
 
