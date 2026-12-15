@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { usesVenusClouds, makeVenusCloudGlobe } from './scene/venus-cloud-deck.js';
 import { makeNaturalTitanGlobe } from './scene/titan-visible-atmosphere.js';
 import { makeNaturalDioneGlobe } from './scene/dione-natural-stage.js';
+import { makeNaturalRheaGlobe } from './scene/rhea-natural-stage.js';
 import { makeNaturalEnceladus } from './scene/enceladus-natural-stage.js';
 import { makeNaturalTethysGlobe } from './scene/tethys-natural-stage.js';
 import { makeNaturalArielGlobe, makeNaturalUmbrielGlobe } from './scene/ariel-umbriel-natural-stage.js';
@@ -100,6 +101,7 @@ const SOLAR_PROTEUS = TRITON_PARENT.moons.find(moon => moon.id === 'proteus');
 // also distinguishes a prepared real moon from an identically named copy.
 const DIRECT_ICE_MOONS = new Map([
   ['dione', { moon: TITAN_PARENT.moons.find(moon => moon.id === 'dione'), parent: TITAN_PARENT, makeGlobe: makeNaturalDioneGlobe }],
+  ['rhea', { moon: TITAN_PARENT.moons.find(moon => moon.id === 'rhea'), parent: TITAN_PARENT, makeGlobe: r => makeNaturalRheaGlobe(r, reliefNormalGLSL) }],
   ['triton', { moon: SOLAR_TRITON, parent: TRITON_PARENT, makeGlobe: makeNaturalTritonGlobe }],
   ['proteus', { moon: SOLAR_PROTEUS, parent: TRITON_PARENT, makeGlobe: r => shapeProteus(satelliteMesh(SOLAR_PROTEUS, r)) }],
   ['tethys', { moon: SOLAR_TETHYS, parent: TITAN_PARENT, makeGlobe: makeNaturalTethysGlobe }],
