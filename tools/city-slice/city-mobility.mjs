@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {advance,FIXTURES,LAYOUT} from './journey.mjs';
+import {advance,FIXTURES} from './journey.mjs';
 
 // Optional local transport, not the arena collider or progress authority.
 // The swept disc contains the complete standing board at any facing.
@@ -51,49 +51,102 @@ export function moveWithCityGlide(g, state, input, seconds) {
   return next;
 }
 const make=(color,props={})=>new THREE.MeshStandardMaterial({color,roughness:.62,...props});
-function petal(w,l,back,h){
-  const g=new THREE.BufferGeometry(),p=[],ix=[],rings=24;
+function geometry(p,ix) {
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
+  g.setIndex(ix);g.computeVertexNormals();return g;
+}
+function petal(w,l,back,h,thickness=.051,rings=24){
+  const p=[],ix=[];
   for(let i=0;i<rings;i++){
     const t=i/rings*Math.PI*2,s=Math.sin(t),c=Math.cos(t);
     const x=s*w*(.88+.12*c),z=c*l+(1-c)*back*.5;
-    p.push(x,h,z,x,h-.051,z);
+    p.push(x,h,z,x,h-thickness,z);
   }
-  const center=p.length/3;p.push(0,h,0,0,h-.051,0);
+  const center=p.length/3;p.push(0,h,0,0,h-thickness,0);
   for(let i=0;i<rings;i++){
     const a=i*2,b=(a+2)%(rings*2);
     ix.push(center,a,b,center+1,b+1,a+1,a,a+1,b,a+1,b+1,b);
   }
-  g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();
-  return g;
+  return geometry(p,ix);
+}
+// The pressure-free conformal material is paired with the avatar's mounted
+// hand pose. This waypoint is board-local, not screen-space decoration.
+export const CITY_GLIDE_GRIP=Object.freeze({x:.176,y:1.073,z:.235,radius:.021});
+// The open side below the deck is structural. Two narrow curved ends tie a
+// pressed pearl deck to an induction keel; no dark opaque motor enclosure.
+function keelSection(){
+  const p=[],ix=[],rows=28;
+  for(let i=0;i<=rows;i++){
+    const t=i/rows,phase=Math.PI*t, end=Math.abs(1-2*t)**2.7;
+    const z=-.385+.776*t, w=.024+.190*Math.sin(phase)**.65;
+    const y=.068+.083*end;
+    p.push(-w,y,z,0,y-.020,z,w,y,z,-w*.88,y-.022,z,0,y-.032,z,w*.88,y-.022,z);
+    if(i===rows)continue;
+    const a=i*6,b=a+6;
+    for(const [j,k] of [[0,1],[1,2],[5,4],[4,3],[3,0],[2,5]])ix.push(a+j,b+j,a+k,a+k,b+j,b+k);
+  }
+  for(const a of [0,rows*6])ix.push(a,a+3,a+4,a,a+4,a+1,a+1,a+4,a+5,a+1,a+5,a+2);
+  return geometry(p,ix);
+}
+function projectedGrip(coords,outer){
+  const path=new THREE.CatmullRomCurve3(coords),p=[],ix=[],num=18;
+  for(let i=0;i<=num;i++){
+    const u=i/num,v=path.getPoint(u);
+    const tangent=path.getTangent(u);
+    // The stabilizer reads as a shaped plane, not a solid tube. Shape is
+    // wider by the foot and narrows to a softly folded edge at hand height.
+    const facing=new THREE.Vector3(.13,0,1);
+    const cross=new THREE.Vector3().crossVectors(tangent,facing).normalize();
+    const halfWidth=outer?(.013+.021*(1-u)**2)*Math.min(1,.24+9*u):.0043+.005*(1-u);
+    const a=v.clone().addScaledVector(cross,-halfWidth),b=v.clone().addScaledVector(cross,halfWidth);
+    p.push(...a.toArray(),...b.toArray());
+    if(i<num){const q=i*2;ix.push(q,q+2,q+1,q+1,q+2,q+3);}
+  }
+  return geometry(p,ix);
 }
 export function buildCityGlide(){
   const root=new THREE.Group();root.name='Tide / fold standing hover';
-  const pale=make('#d6dccc',{metalness:.22}), cut=make('#3f5f65',{metalness:.15}),
-      rest=make('#20383c'), trace=new THREE.MeshBasicMaterial({color:'#99dad0'});
-  const field=new THREE.MeshBasicMaterial({color:'#96d3ca',transparent:true,opacity:.23,depthWrite:false});
-  const msh=(name,geom,mat,x=0,y=0,z=0)=>{
-    const m=new THREE.Mesh(geom,mat);m.name=name;m.position.set(x,y,z);root.add(m);return m;
+  const pale=make('#e9e6d8',{metalness:.16,roughness:.31}),
+    paleEdge=make('#b7c2bc',{metalness:.20,roughness:.43}), cut=make('#4e6770',{metalness:.19,roughness:.49}),
+    rest=make('#273c42',{roughness:.94}), trace=new THREE.MeshBasicMaterial({color:'#aed6d2'}),
+    field=new THREE.MeshBasicMaterial({color:'#b1d8df',transparent:true,opacity:.32,depthWrite:false,side:THREE.DoubleSide});
+  const fieldEdge=new THREE.MeshBasicMaterial({color:'#c4edec',transparent:true,opacity:.55,depthWrite:false,side:THREE.DoubleSide});
+  const skimMat=new THREE.MeshBasicMaterial({color:'#92cbd3',transparent:true,opacity:.24,depthWrite:false,side:THREE.DoubleSide});
+  const msh=(name,geom,mat,x=0,y=0,z=0,parent=root)=>{
+    const m=new THREE.Mesh(geom,mat);m.name=name;m.position.set(x,y,z);parent.add(m);return m;
   };
-  msh('Pearlescent arched deck',petal(.252,.386,-.022,CITY_GLIDE.lift-.009),pale);
-  msh('Continuous dark induction edge',petal(.247,.366,-.028,.131),cut,0,-.010,0);
+  msh('One continuous pearl platform',petal(.263,.411,-.018,CITY_GLIDE.lift-.009,.030),pale);
+  msh('Narrow inset assembly seam',petal(.249,.375,-.018,.151,.024),cut);
+  msh('Open arched ceramic induction keel',keelSection(),paleEdge);
   for(const x of [-.102,.102]){
-    msh('Paired recessed standing pad',petal(.094,.185,0,CITY_GLIDE.lift+.004),rest,x,.0,.01);
+    msh('Paired recessed standing pad',petal(.094,.185,0,CITY_GLIDE.lift+.004),rest,x,0,.01);
   }
-  const spine=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.164,.325),new THREE.Vector3(0,.34,.31),
-    new THREE.Vector3(0,.60,.286),new THREE.Vector3(0,.85,.244),new THREE.Vector3(0,.923,.155)]);
-  msh('One-piece pulled control bow',new THREE.TubeGeometry(spine,14,.026,7,false),pale);
-  const button=msh('Floating guidance energy surface',petal(.156,.071,0,0),trace,0,.94,.142);
-  button.rotation.x=-.28;
+  const energy=new THREE.Group();energy.name='Mounted conformal grip with no solid stem';root.add(energy);
+  const grip=CITY_GLIDE_GRIP;
+  const curve=[new THREE.Vector3(.190,.176,.262),new THREE.Vector3(.296,.327,.246),new THREE.Vector3(.302,.588,.211),
+    new THREE.Vector3(.251,.84,.205),new THREE.Vector3(grip.x,grip.y,grip.z)];
+  const openSide=[new THREE.Vector3(-.205,.172,-.117),new THREE.Vector3(-.291,.331,-.122),
+    new THREE.Vector3(-.307,.446,-.111)];
+  msh('Conformal handhold shaped veil',projectedGrip(curve,true),field,0,0,0,energy);
+  const bright=msh('Grip contour inside the field',projectedGrip(curve,false),fieldEdge,0,0,.0015,energy);
+  bright.renderOrder=2;
+  const brace=msh('Short return field beside the free hand',projectedGrip(openSide,true),field,0,0,0,energy);
+  brace.renderOrder=1;
+  const button=msh('Floating guidance energy surface',petal(.109,.039,0,0,.005,12),trace,0,.251,.276,energy);
+  button.rotation.x=-.11;
   const arc=(sign)=>new THREE.CatmullRomCurve3(Array.from({length:9},(_,i)=>{
     const t=i/8;
-    return new THREE.Vector3(sign*(.103+.103*Math.sin(Math.PI*t)),.074+.021*Math.sin(Math.PI*t),.30-.62*t);
+    return new THREE.Vector3(sign*(.099+.103*Math.sin(Math.PI*t)),.041+.011*Math.sin(Math.PI*t),.286-.59*t);
   }));
-  for(const sign of [-1,1])msh('Short civilian conformal lift edge',new THREE.TubeGeometry(arc(sign),12,.007,5,false),field);
+  for(const sign of [-1,1])msh('Short civilian conformal lift edge',new THREE.TubeGeometry(arc(sign),10,.0055,4,false),skimMat);
   function update(g,yaw=g.yaw){
     root.position.x=g.x;root.position.z=g.z;
     root.rotation.y=g.riding?yaw:g.yaw;
+    energy.visible=g.riding;
     // Keep the surface a steady height so the user's feet have a real frame.
-    field.opacity=g.riding?.36:.18;
+    skimMat.opacity=g.riding?.29:.15;
   }
+  update(createCityGlide());
   return {root,update};
 }

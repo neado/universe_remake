@@ -250,7 +250,7 @@ function present() {
   if(traveler.visible){
     traveler.rotation.y=travelerYaw;
     travelerRig.pose({phase:stridePhase,effort:glide.riding?0:T.MathUtils.clamp(speed/2.15,0,1),
-      sideMove:gaitSide,forwardMove:gaitForward,speed});
+      sideMove:gaitSide,forwardMove:gaitForward,speed,mounted:glide.riding});
   }
   camera.lookAt(offset.copy(camera.position).addScaledVector(aim,6));
   train.position.z=(clock*6.25%72)-29.1;r.render(scene,camera);
