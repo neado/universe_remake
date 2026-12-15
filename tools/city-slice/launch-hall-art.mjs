@@ -394,8 +394,9 @@ export function buildLaunchHallArt({
   const counter=mesh(mergeOwned([counterSpine(w,d),new THREE.BoxGeometry(w,.090,d).translate(0,1.047,0)]),
     ceramic,'HallCounterTop',group,true);
   counter.position.set(x,0,z);
-  batch(spine,'HallCounterConsole',x,1.201,z-.110,w-.112,.158,.151,true);
-  const deskDot=box(amber,'HallDeskStatus',x,1.313,z-.073,.298,.011,.042);
+  // The readout is a projected surface above the counter, not a boxed
+  // terminal. Its physical floor-to-counter collision footprint is unchanged.
+  const deskDot=box(amber,'HallDeskStatus',x,1.097,z-.104,.298,.011,.042);
   for(const s of FIXTURES.seats){
     batch(spine,'HallSeatingFrame',s.x,.185,s.z,s.w-.19,.37,s.d-.23,true);
     batch(stone,'HallSeatSurface',s.x,.421,s.z,s.w,.102,s.d,true);

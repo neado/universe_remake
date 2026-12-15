@@ -81,7 +81,9 @@ test('physical obstruction, reverse route and state follow original journey',()=
   const faceRay=new THREE.Raycaster(viewAt,new THREE.Vector3(0,0,1),0,1.1);
   const label=faceRay.intersectObject(sign)[0];
   const blocker=faceRay.intersectObjects(art.cameraSolids,false)[0];
-  assert(label&&blocker&&label.distance<blocker.distance,'confirm plaque is visible in front of its console');
+  assert(label&&!blocker,'energy readout floats above the physical emitter, not against a terminal case');
+  const emitter=box(find(art,'HallDeskStatus'));
+  assert(emitter.max.y<1.111 && label.point.y-emitter.max.y>.09,'readout and emitter have a visible separation');
   art.dispose();
 });
 
