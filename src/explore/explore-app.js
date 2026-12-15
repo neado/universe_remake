@@ -7,6 +7,7 @@ import { buildUnifiedSaveSummary } from '../save-bridge.js';
 import { bindTranslationControls } from './translation-stick.js';
 import { ExploreScene, STAR_SYSTEMS } from './explore-scene.js';
 import { bindSkyPanel } from './sky-panel.js';
+import { bindWalkLook, walkCommand, walkHud } from './homeport-walk-hud.js';
 import { HOMEPORT_SYSTEM } from './homeport-approach.js';
 import { skyLabel } from './sky-pass.js';
 import { endPass } from './sky-navigation.js';
@@ -46,6 +47,8 @@ const shieldBtn = document.getElementById('btn-shield');
 const audioBtn = document.getElementById('btn-audio');
 const deepSpaceBtn = document.getElementById('btn-deepspace');
 const camBtn = document.getElementById('btn-cam');
+const walkEntry = document.getElementById('btn-homeport-disembark');
+const arrivalLocation = document.getElementById('homeport-location');
 const arrivalLink = document.getElementById('btn-homeport-preview');
 const arrivalHud = document.getElementById('homeport-arrival-hud');
 const arrivalStageEl = document.getElementById('homeport-stage');
@@ -1250,12 +1253,33 @@ function showPortMessage(message) {
 }
 
 const ARRIVAL_STAGES = ['环外远景 · 接近巨环', '对准端面 · 准备穿盾', '进入生态环 · 掠过街区', '循灯减速 · 对准泊位'];
-function updateHomeportArrivalHud(state) {
+function updateHomeportArrivalHud(state, canWalk = false) {
+  // A direct approach uses the same HUD without starting the scripted flight.
+  if (!state && canWalk) state = { phase: 'docked', direct: true };
   if (!arrivalHud) return;
   const active = Boolean(state);
   document.body.classList.toggle('is-homeport-arrival', active);
   if (arrivalHud.hidden === active) arrivalHud.hidden = !active;
   if (!active) return;
+  const walk = state.visit;
+  const title = walk ? '帝国核心 · 母港环岸' : '帝国核心 · 母港进近';
+  if (arrivalLocation.textContent !== title) arrivalLocation.textContent = title;
+  walkEntry.hidden = !canWalk || !!walk;
+  if (walk) {
+    const { stage, metric, actions } = walkHud(walk);
+    if (arrivalStageEl.textContent !== stage) arrivalStageEl.textContent = stage;
+    if (arrivalDistance.textContent !== metric) arrivalDistance.textContent = metric;
+    for (const [i, el] of [arrivalAction, arrivalStop].entries()) {
+      const action = actions[i];
+      el.hidden = !action;
+      el.disabled = !action;
+      if (action && el.textContent !== action[1]) el.textContent = action[1];
+      if (el.dataset.walk !== (action?.[0] || '')) el.dataset.walk = action?.[0] || '';
+    }
+    return;
+  }
+  arrivalStop.hidden = !!state.direct;
+  arrivalStop.disabled = false;
   const phase = state.phase;
   const label = phase === 'loading' ? '准备星舰与母港'
     : phase === 'blocked' ? '母港未能加载'
@@ -1295,12 +1319,29 @@ function enterHomeportArrival() {
   return true;
 }
 arrivalLink?.addEventListener('click', enterHomeportArrival);
+walkEntry?.addEventListener('click', () => {
+  if (!scene.disembarkHomeport(window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  autoTourScheduler.stop();
+  colonyPanelOpen = false;
+  setSettingsPopoverOpen(false);
+  resetFlightInput();
+  updateHomeportArrivalHud(scene.getHomeportArrival());
+});
+function actOnDeck(button) {
+  if (!scene.homeportArrival?.visit) return false;
+  if (walkCommand(scene, button.dataset.walk)) {
+    if (!scene.homeportArrival?.visit) resetFlightInput();
+    updateHomeportArrivalHud(scene.getHomeportArrival(), scene.canDisembark());
+  }
+  return true;
+}
 arrivalAction?.addEventListener('click', () => {
-  const phase = scene.getHomeportArrival()?.phase;
+  if (actOnDeck(arrivalAction)) return;
+  const phase = scene.getHomeportArrival()?.phase ?? (scene.canDisembark() ? 'docked' : null);
   if (phase === 'holding' || phase === 'docked') toggleDock();
   else scene.launchHomeportArrival();
 });
-arrivalStop?.addEventListener('click', () => scene.stopHomeportArrival());
+arrivalStop?.addEventListener('click', () => { if (!actOnDeck(arrivalStop)) scene.stopHomeportArrival(); });
 
 function toggleShuttle() {
   showPortMessage(scene.toggleLandingShuttle());
@@ -1729,6 +1770,7 @@ deepSpaceBtn?.addEventListener('click', () => {
   }
 });
 
+const resetWalkInput = bindWalkLook(canvas, scene);
 let flightPointer = null;
 let lastX = 0;
 let lastY = 0;
@@ -1794,6 +1836,15 @@ canvas.addEventListener('wheel', (e) => {
 }, { passive: false });
 
 window.addEventListener('keydown', (e) => {
+  if (scene.homeportArrival?.visit) {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Escape'].includes(e.code)) {
+      e.preventDefault();
+      if (e.code === 'Escape') resetWalkInput();
+      else if (!e.repeat) scene.homeportArrival.visit.walker.key(e.code, true);
+    }
+    return;
+  }
   if (scene.homeportArrival) {
     if (e.code === 'Escape') {
       e.preventDefault();
@@ -1943,9 +1994,11 @@ window.addEventListener('keydown', (e) => {
   }
 });
 window.addEventListener('keyup', (e) => {
+  scene.homeportArrival?.visit?.walker.key(e.code, false);
   if (flightKeys[e.code]) setFlightKey(flightKeys[e.code], false);
 });
 function resetFlightInput() {
+  resetWalkInput();
   flightPointer = null;
   scene.clearSteeringRates();
   for (const key of Object.keys(input)) input[key] = false;
@@ -2209,7 +2262,7 @@ function loop() {
   syncOrbitalHud();
   translation.show(!hudHidden && orbitalHudEl.hidden && scene.canSteerShip());
   const liveSt = scene.getStatus?.();
-  updateHomeportArrivalHud(liveSt?.homeportArrival);
+  updateHomeportArrivalHud(liveSt?.homeportArrival, liveSt?.canDisembark);
   skyPanel.sync(liveSt, liveSt?.homeportArrival || hudHidden || colonyPanelOpen || !drawerEl.hidden || !albumDrawerEl.hidden ||
     autoTourScheduler.getState().active || scene.voyagerTour?.isActive() || scene.diveState?.active);
   const nowLoopMs = performance.now();

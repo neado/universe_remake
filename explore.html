@@ -314,11 +314,12 @@
   <button type="button" disabled id="cinematic-dive-hud" class="cinematic-dive-hud" hidden>天穹俯冲 2.0 · 离地 0 km · [Shift+P] 切换航线 · [Esc] 接管驾驶</button>
   <section id="homeport-arrival-hud" class="homeport-arrival-hud" aria-label="母港进近" hidden>
     <div class="arrival-copy">
-      <small>帝国核心 · 母港进近</small>
+      <small id="homeport-location">帝国核心 · 母港进近</small>
       <strong id="homeport-stage" role="status">环外集合点</strong>
       <span id="homeport-distance" class="arrival-distance"></span>
     </div>
     <div class="arrival-actions">
+      <button type="button" id="btn-homeport-disembark" class="btn-primary" hidden>下船 · A03</button>
       <button type="button" id="btn-homeport-arrival-action" class="btn-primary" disabled>开始进近</button>
       <button type="button" id="btn-homeport-arrival-stop" class="btn-ghost">接管飞行</button>
     </div>

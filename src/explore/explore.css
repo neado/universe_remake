@@ -1028,8 +1028,11 @@ body.is-homeport-arrival :is(.bridge-topbar, .bridge-controls, .bridge-settings-
 .arrival-copy small, .arrival-distance { font-size: 12px; color: var(--muted); }
 .arrival-copy strong { font-size: 14px; font-weight: 650; }
 .arrival-distance:empty { display: none; }
-.arrival-actions { display: flex; gap: 6px; }
-.arrival-actions button { min-height: 40px; }
+.arrival-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.arrival-actions button { min-height: 44px; }
+.homeport-arrival-hud:has(#btn-homeport-disembark:not([hidden])) #btn-homeport-arrival-action {
+  background: transparent; color: var(--text); border-color: var(--border); box-shadow: none;
+}
 @media (max-width: 480px) {
   .homeport-arrival-hud { flex-direction: column; align-items: flex-start; margin-inline: 0; }
 }
