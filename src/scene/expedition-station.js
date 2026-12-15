@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { EDMUNDS_HIGH_DESERT } from './edmunds-desert.js';
 import { blade, portFinishes, solid, twinArc } from './port-forms.js';
 import { installMarsEcoHabitat, marsHabitatFootingFinishes, MARS_PRESSURE_LIGHT } from './mars-post.js';
 
@@ -14,7 +15,8 @@ export function resolveStationArchetype(biome) {
   if (biome.floraStyle === 'crystal-blades' || name.includes('cryo') || name.includes('europa') || name.includes('ganymede')) {
     return 'cryo';
   }
-  if (biome.airless) return 'vacuum';
+  // Preserve the interferometer and its saved station-wing ID on Edmunds.
+  if (biome.airless || biome === EDMUNDS_HIGH_DESERT) return 'vacuum';
   return 'biosphere';
 }
 
