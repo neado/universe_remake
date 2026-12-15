@@ -4723,7 +4723,7 @@ export class ExploreScene {
   }
 
   startWarp(targetSystemId) {
-    if (this.carrierAtBerth) return false;
+    if (this.homeportArrival || this.carrierAtBerth) return false;
     if (this.warpState !== 'idle' || targetSystemId === this.currentSystemId) return false;
     const target = STAR_SYSTEMS.find((s) => s.id === targetSystemId);
     if (!target) return false;
@@ -4731,7 +4731,7 @@ export class ExploreScene {
   }
 
   startVoyagerGrandTour(opts = {}) {
-    if (!this.voyagerTour) return false;
+    if (this.homeportArrival || !this.voyagerTour) return false;
     if (this.cameraMode === 'galaxy' || this.cameraMode === 'system') {
       this.cameraMode = 'chase';
       if (this.galaxyGroup) this.galaxyGroup.visible = false;
@@ -6502,6 +6502,7 @@ export class ExploreScene {
   }
 
   startRingDive(mode = 'high-to-low') {
+    if (this.homeportArrival) return false;
     if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
     if (!this.homeportRingRoot) return false;
     const spec = this.#getRingDiveSpec(mode);
@@ -6561,6 +6562,7 @@ export class ExploreScene {
   }
 
   seekRingDive(mode, u) {
+    if (this.homeportArrival) return null;
     if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
     if (!this.homeportRingRoot) return null;
     const spec = this.#getRingDiveSpec(mode);
@@ -6655,7 +6657,7 @@ export class ExploreScene {
    * 为任意天体启动「环式电影探索视角」：贴近其代表性天文奇观进行 16 秒平滑轨道巡礼。
    */
   startBodyShowcase(wonderId) {
-    if (!wonderId) return null;
+    if (this.homeportArrival || !wonderId) return null;
     if (this.currentSystemId === 'imperial-core' && wonderId === 'imp-station') {
       this.startRingDive('high-to-low');
       return {
@@ -6715,6 +6717,7 @@ export class ExploreScene {
   }
 
   startWonderDive(mode = null) {
+    if (this.homeportArrival) return false;
     if (this.currentSystemId === 'imperial-core') {
       return this.startRingDive(mode || 'high-to-low');
     }
@@ -6772,6 +6775,7 @@ export class ExploreScene {
   }
 
   seekWonderDive(systemId, mode, u) {
+    if (this.homeportArrival) return null;
     const targetSys = systemId || this.currentSystemId;
     if (targetSys === 'imperial-core') {
       return this.seekRingDive(mode || 'high-to-low', u);
@@ -6860,6 +6864,7 @@ export class ExploreScene {
   }
 
   warpToWonder(wonderId = null, { cycleNext = false, passage = false } = {}) {
+    if (this.homeportArrival) return false;
     if (passage && (this.warpState !== 'idle' || this.intraWarp?.active)) return false;
     const targets = this.getIntraWarpTargets();
     if (!targets.length) return false;
@@ -7418,6 +7423,7 @@ export class ExploreScene {
   }
 
   seekOpening(seconds = 0) {
+    if (this.homeportArrival) return false;
     if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
     this.ringRailTour?.stop();
     this.colonyShotOverride = null;
@@ -7433,6 +7439,7 @@ export class ExploreScene {
   }
 
   startRingRailTour(opts = {}) {
+    if (this.homeportArrival) return false;
     if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
     if (!this.homeportRingRoot || !this.ringRailTour) return false;
     this.undockState.active = false;
@@ -7603,7 +7610,7 @@ export class ExploreScene {
   }
 
   replayOpening() {
-    if (this.currentSystemId !== 'imperial-core') return false;
+    if (this.homeportArrival || this.currentSystemId !== 'imperial-core') return false;
     this.colonyShotOverride = null;
     this.colonyView = null;
     this.ringDive = null;
@@ -7749,11 +7756,23 @@ export class ExploreScene {
     return { camGoalPos, camGoalLook };
   }
 
+  // One owner for the ship/camera during a scripted port approach. Use
+  // this same gate in the bridge UI and at the action boundary.
+  #isHomeportFlightBusy() {
+    return Boolean(this.intraWarp || this.ringRailTour?.active || this.ringDive?.active
+      || this.wonderDive?.active || this.diveState?.active || this.voyagerTour?.isActive());
+  }
+
+  canPrepareHomeportArrival() {
+    return this.currentSystemId === HOMEPORT_SYSTEM && this.warpState === 'idle'
+      && Boolean(this.homeportRingRoot && this.colonyStationGroup)
+      && !this.carrierAtBerth && !this.dockedAtPort && !this.homeportArrival && !this.#isHomeportFlightBusy();
+  }
+
   // The preview starts at a marked rehearsal position. Once started
   // every frame, including the held docking pose, uses the same path.
   prepareHomeportArrival() {
-    if (this.currentSystemId !== HOMEPORT_SYSTEM || this.warpState !== 'idle'
-      || !this.homeportRingRoot || this.carrierAtBerth || this.dockedAtPort || this.intraWarp?.active) return false;
+    if (!this.canPrepareHomeportArrival()) return false;
     this.undockState.active = false;
     this.undockState.stage = null;
     this.colonyView = null;
@@ -7778,7 +7797,7 @@ export class ExploreScene {
 
   launchHomeportArrival() {
     const state = this.homeportArrival;
-    if (!state || this.homeportCityFailed || this.carrierPending || !this.cityStats || state.started) return false;
+    if (!state || this.#isHomeportFlightBusy() || this.homeportCityFailed || this.carrierPending || !this.cityStats || state.started) return false;
     state.started = true;
     this.onStateChange?.(this.getStatus());
     return true;
@@ -7828,10 +7847,9 @@ export class ExploreScene {
   }
 
   #nearestPort() {
-    if (this.currentSystemId !== 'imperial-core' || this.warpState !== 'idle'
+    if (this.currentSystemId !== HOMEPORT_SYSTEM || this.warpState !== 'idle'
       || !this.homeportRingRoot || !this.colonyStationGroup || this.undockState.active
-      || this.ringDive?.active || this.wonderDive?.active || this.diveState?.active
-      || this.intraWarp || this.ringRailTour?.active
+      || this.#isHomeportFlightBusy()
       || (this.homeportArrival && this.homeportArrival.t < ARRIVAL_SECONDS)) return null;
     const shuttle = Boolean(this.carrierAtBerth);
     let berth = this.getServiceBerth(shuttle);
@@ -8525,6 +8543,7 @@ export class ExploreScene {
       })(),
       portApproach: this.getPortApproachTelemetry(),
       homeportArrival: this.getHomeportArrival(),
+      homeportArrivalAvailable: this.canPrepareHomeportArrival(),
       wonderDiveActive: Boolean(this.wonderDive?.active),
       wonderDiveMode: this.wonderDive?.mode || null,
       wonderDiveBodyId: this.wonderDive?.bodyId || null,

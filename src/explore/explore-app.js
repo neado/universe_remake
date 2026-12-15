@@ -677,7 +677,7 @@ function renderStatus(st) {
     shieldBtn.textContent = st.shieldActive ? '护盾·开' : '护盾';
   }
   if (camBtn) camBtn.textContent = CAM_LABELS[st.cameraMode] ?? '机位·追尾 [C]';
-  if (arrivalLink) arrivalLink.hidden = st.systemId !== HOMEPORT_SYSTEM;
+  syncHomeportArrivalEntry(st);
   if (replayOpeningBtn) {
     replayOpeningBtn.hidden = st.systemId !== 'imperial-core';
   }
@@ -1277,9 +1277,22 @@ function updateHomeportArrivalHud(state) {
   const stopLabel = phase === 'docked' ? '结束引导' : '接管飞行';
   if (arrivalStop.textContent !== stopLabel) arrivalStop.textContent = stopLabel;
 }
-arrivalLink?.addEventListener('click', () => {
-  if (scene.prepareHomeportArrival()) setSettingsPopoverOpen(false);
-});
+function syncHomeportArrivalEntry(st) {
+  if (!arrivalLink) return;
+  arrivalLink.hidden = st.systemId !== HOMEPORT_SYSTEM;
+  arrivalLink.disabled = !st.homeportArrivalAvailable;
+  arrivalLink.title = arrivalLink.disabled
+    ? '仅在主舰自由飞行时可进入；请先退出环轨观光、俯冲或其他航行模式。'
+    : '从环外远景开始一条独立的引导进近航线';
+}
+
+function enterHomeportArrival() {
+  if (!scene.prepareHomeportArrival()) return false;
+  autoTourScheduler.stop();
+  setSettingsPopoverOpen(false);
+  return true;
+}
+arrivalLink?.addEventListener('click', enterHomeportArrival);
 arrivalAction?.addEventListener('click', () => {
   const phase = scene.getHomeportArrival()?.phase;
   if (phase === 'holding' || phase === 'docked') toggleDock();
@@ -1599,7 +1612,7 @@ function syncAutoTourHud(ts) {
 const autoTourScheduler = new AutoTourScheduler({
   getTargets: () => (scene.wonderMeshes || []).map((w) => w.spec),
   onVisitTarget: (target) => {
-    if (!target?.id) return;
+    if (!target?.id || scene.homeportArrival) return;
     if (scene.ringRailTour?.active) scene.stopRingRailTour();
     if (scene.shipCloseInspect) scene.setShipCloseInspect(false);
     scene.startBodyShowcase?.(target.id);
@@ -1622,12 +1635,16 @@ const autoTourScheduler = new AutoTourScheduler({
   durationSec: 12,
 });
 
+function startAutoTour() {
+  return scene.homeportArrival ? autoTourScheduler.getState() : autoTourScheduler.start();
+}
+
 autoTourBtn?.addEventListener('click', () => {
   if (autoTourScheduler.getState().active) {
     autoTourScheduler.stop();
     scene.stopWonderDive?.();
   } else {
-    autoTourScheduler.start();
+    startAutoTour();
   }
 });
 tourPrevBtn?.addEventListener('click', () => autoTourScheduler.prev());
@@ -2197,9 +2214,11 @@ function loop() {
   const loopDt = Math.min(0.1, Math.max(0, (nowLoopMs - lastLoopPerfMs) / 1000));
   lastLoopPerfMs = nowLoopMs;
   if (autoTourScheduler.getState().active) {
-    autoTourScheduler.tick(loopDt);
+    if (liveSt?.homeportArrival) autoTourScheduler.stop();
+    else autoTourScheduler.tick(loopDt);
   }
   if (liveSt) {
+    syncHomeportArrivalEntry(liveSt);
     syncOpeningBanner(liveSt);
     syncScaleGateHint(liveSt.scaleGateHint ?? null);
     syncRingRailHud(liveSt);
@@ -2245,7 +2264,7 @@ if (initialSystemId) {
     // The optional test flight prioritizes cadence, including on software
     // WebGL. Keep the original defaults everywhere outside this deep link.
     scene.setQualityMode(params.get('quality') === 'high' ? 'high' : 'perf');
-    scene.prepareHomeportArrival();
+    enterHomeportArrival();
   } else {
     if (initialSystemId === HOMEPORT_SYSTEM) scene.skipOpening();
     scene.setCameraMode('system', { smoothFromCurrent: false, withIntro: true });
@@ -2266,7 +2285,7 @@ window.__ATLAS_EXPLORE__ = {
   capturePostcard: () => captureSightseeingPostcard(),
   getSightseeingStats: () => ({ ...sightseeingArchive.getStats(), photoCount: sightseeingArchive.getPhotos().length }),
   openSightseeingAlbum: (open) => setSightseeingAlbumOpen(Boolean(open)),
-  startAutoTour: () => autoTourScheduler.start(),
+  startAutoTour,
   stopAutoTour: () => { autoTourScheduler.stop(); scene.stopWonderDive?.(); },
   getAutoTourState: () => autoTourScheduler.getState(),
   skipOpening: () => scene.skipOpening?.(),
