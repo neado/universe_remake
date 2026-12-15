@@ -166,10 +166,20 @@ assert.ok(center.x-pier.r>10.9,'the structure is outside the closed airlock rout
 const forward=new THREE.Vector3(0,0,1).applyQuaternion(nursery.getWorldQuaternion(new THREE.Quaternion()));
 const roverDirection=new THREE.Vector3(r.position.x-center.x,0,r.position.z-center.z).normalize();
 assert.ok(forward.dot(roverDirection)>.999);
-const pane=nursery.getObjectByName('Single low-reflection viewing pane');
-assert.ok(pane.material.transparent && pane.material.opacity<=.09 && pane.material.depthTest);
+const fieldCourt=nursery.getObjectByName('Civilian forming edge / closed crop court');
+assert.ok(fieldCourt.material.transparent&&fieldCourt.material.depthTest&&!fieldCourt.material.depthWrite&&fieldCourt.material.forceSinglePass);
+const falloff=fieldCourt.geometry.getAttribute('color');
+assert.equal(falloff.itemSize,4);
+assert.ok(Math.max(...Array.from({length:falloff.count},(_,i)=>falloff.getW(i)))*fieldCourt.material.opacity<.06);
+const shader={vertexShader:THREE.ShaderLib.basic.vertexShader,fragmentShader:THREE.ShaderLib.basic.fragmentShader};
+fieldCourt.material.onBeforeCompile(shader);
+assert.match(shader.vertexShader,/vFieldNormal=mat3\(modelMatrix\)\*normal/);
+assert.match(shader.fragmentShader,/diffuseColor\.a\*=mix\(\.38,1\.9,grazing\)/);
+assert.equal(nursery.userData.growingPositions,36);
+assert.ok(!nursery.getObjectByName('Single low-reflection viewing pane'));
+assert.ok(nursery.getObjectByName('Closed pressure-backup spine'));
 const plantSamples=[];
-let raisedTriangles=0,datumCount=0;
+let raisedTriangles=0,datumCount=0,minCourtX=1e6,cultivarDraws=0;
 const localM=new THREE.Matrix4(),vector=new THREE.Vector3();
 nursery.updateWorldMatrix(true,true);
 nursery.traverse(m=>{
@@ -179,13 +189,15 @@ nursery.traverse(m=>{
   datumCount++;
   for(let i=0;i<vertices.count;i++){
    m.localToWorld(vector.fromBufferAttribute(vertices,i));
-   assert.ok(Math.abs(vector.y-b.terrain(vector.x,vector.z)-.018)<2e-6,'terrain-conformed markings only');
+   assert.ok(Math.abs(vector.y-b.terrain(vector.x,vector.z)-m.userData.surfaceOffset)<2e-6,'terrain-conformed finish');
+   minCourtX=Math.min(minCourtX,vector.x);
   }
   const ray=new THREE.Raycaster(m.localToWorld(new THREE.Vector3(.04,4,1.14)),new THREE.Vector3(0,-1,0));
   if(m.name.includes('berth'))assert.ok(ray.intersectObject(m).length>0,'correctly oriented ground face');
   return;
  }
  raisedTriangles+=(m.geometry.index?.count??vertices.count)/3*(m.count||1);
+ if(m.isInstancedMesh)cultivarDraws++;
  for(let instance=0;instance<(m.isInstancedMesh?m.count:1);instance++){
   if(m.isInstancedMesh)m.getMatrixAt(instance,localM);
   for(let i=0;i<vertices.count;i++){
@@ -195,21 +207,27 @@ nursery.traverse(m=>{
    assert.ok(Math.hypot(vector.x-center.x,vector.z-center.z)<pier.r-.004,'all raised geometry is in existing pier footprint');
    assert.ok(vector.y<=pier.yMax+.001 && vector.y>=pier.yMin-.001);
    if(m.name.startsWith('Nursery /')){
-    pane.parent.worldToLocal(vector);
-    assert.ok(Math.abs(vector.x)<.571&&vector.z>.01-.35&&vector.z<.353&&vector.y>.66&&vector.y<1.52,
-       'live-model leaf passes geometry check inside sealed capsule');
+    nursery.worldToLocal(vector);
+    const h=(vector.y-.49)/1.84, belly=Math.sin(Math.PI*h);
+    const rx=.602+.083*belly,rz=.143+.060*belly;
+    const enclosure=(Math.abs(vector.x)/rx)**(2/.84)+(Math.abs(vector.z-.613)/rz)**(2/.84);
+    assert.ok(h>=0&&h<=1&&enclosure<.98,'all plant geometry stays in the forming field: '+enclosure);
+    assert.ok(vector.z>.438,'no leaf placed behind the original loadbearing pier');
    }
   }
   if(m.name.startsWith('Nursery /'))
    plantSamples.push(new THREE.Vector3().setFromMatrixPosition(localM).toArray());
  }
 });
-assert.equal(datumCount,3);
-assert.equal(plantSamples.length,49,'all intended plant instances are populated');
-assert.equal(new Set(plantSamples.map(p=>p.join(','))).size,49);
-assert.ok(raisedTriangles<3800,'closed nursery geometry budget');
-assert.ok(nursery.getObjectByName('Civilian forming edge / sealed crop cassette').material.forceSinglePass);
-assert.ok(nursery.getObjectByName('Recessed sample parcel slot'));
+assert.equal(datumCount,9);
+assert.ok(minCourtX>10.5, 'no visual court intrusion into the airlock approach side');
+assert.equal(cultivarDraws,3);
+assert.equal(plantSamples.length,192,'36 growing stations, every leaf populated');
+assert.equal(new Set(plantSamples.map(p=>p.join(','))).size,192);
+assert.ok(raisedTriangles<6200,'field and four-shelf geometry budget: '+raisedTriangles);
+for(const name of ['Reclaimed-water sealed side reserve','Water return / physical bypass manifold',
+ 'Material replenishment slot','Flush survey pickup / charging berth','Flush sheltered equipment run'])
+ assert.ok(nursery.getObjectByName(name),name);
 
 // The native task robot is still stationary, and its actual scan-state
 // reaches, folds and surveys against the same terrain, without time-motion
@@ -255,4 +273,4 @@ assert.ok(sampler.children.length>=5);
 for(const t of [target('earth'),target('moon','sol',false,true),target('mars','proc-orion',true),target('mars','sol',true)]){
  assert.ok(!setup(t,false).base.getObjectByName(nursery.name));
 }
-console.log('PASS · exact east-pier envelope, sealed 49-leaf cassette, grazing field/berth, true canon rover scan pose & 120 terrain envelopes; no behavior or route changes');
+console.log('PASS · exact east-pier envelope, four terraces/192 protected leaves, terrain-conforming service court and utility fixtures, true canon rover scan pose & 120 terrain envelopes; no behavior or route changes');
