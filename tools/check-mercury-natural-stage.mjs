@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { AtlasScene } from '../src/scene.js';
 import { SOLAR_BODIES } from '../src/world-data.js';
 import { buildIntraSystemWarpTargets } from '../src/scene/atlas-warp-drive.js';
-import { ATGET, CALORIS, CUNNINGHAM, mercuryLandmark } from '../src/scene/mercury-natural-surface.js';
+import { ATGET, CALORIS, CUNNINGHAM, mercuryLandmark, mercuryMapUv, prepareMercuryTerrain } from '../src/scene/mercury-natural-surface.js';
 
 const proto = AtlasScene.prototype;
 const mercury = SOLAR_BODIES.find(body => body.id === 'mercury');
@@ -57,6 +57,31 @@ for (const [body,prefs] of invalid) {
   assert(!has(stage));
   stage.dispose();
 }
+// A stage abandoned before the request resolves must not be touched afterwards.
+const abandoned=original(warp), arriving=original(warp);
+const stale=abandoned.primary.material.uniforms, current=arriving.primary.material.uniforms;
+assert.equal(stale.uMercuryTerrain.value,null);
+assert.equal(current.uPdsReady.value,-1);
+abandoned.dispose();
+await prepareMercuryTerrain();
+assert.equal(stale.uMercuryTerrain.value,null);
+assert.equal(stale.uPdsReady.value,-1);
+assert.equal(current.uPdsReady.value,0);
+assert(current.uMercuryTerrain.value.isDataTexture);
+assert.deepEqual([current.uMercuryTerrain.value.image.width,current.uMercuryTerrain.value.image.height],[1024,512]);
+assert.deepEqual([current.uMercuryCaloris.value.image.width,current.uMercuryCaloris.value.image.height],[1024,768]);
+assert.equal(current.uMercuryTerrain.value.wrapS,THREE.RepeatWrapping);
+assert.equal(current.uMercuryTerrain.value.generateMipmaps,true);
+assert.equal(current.uMercuryCaloris.value.wrapS,THREE.ClampToEdgeWrapping);
+const warmed=original(warp);
+assert.equal(warmed.primary.material.uniforms.uPdsReady.value,1);
+for (const name of ['uMercuryTerrain','uMercuryCaloris']) {
+  const a=warmed.primary.material.uniforms[name].value, b=current[name].value;
+  assert.notEqual(a,b);assert.equal(a.source,b.source);
+}
+arriving.dispose();warmed.dispose();
+assert(mercuryMapUv(CALORIS).distanceTo(new THREE.Vector2(.9519444444444445,.675))<1e-10);
+assert(mercuryMapUv({east:-180,latitude:0}).equals(mercuryMapUv({east:180,latitude:0})));
 const approach = proto.createApproachGlobe.call({state:launch},surfaceTarget);
 assert(!approach.userData.mercuryRelief);
 const offset = original(visualBody,launch,31,-2);
@@ -132,4 +157,4 @@ for (const [procedural, expected] of [[false,1],[false,1],[true,2],[false,3]]) {
 }
 transitions.testStage.dispose();
 console.log(JSON.stringify({status:'PASS',positive:valid.length,negative:invalid.length,
-  warpPadAndCamera:true,projected,mutableStageKeys:true,unchangedApproach:true}));
+  warpPadAndCamera:true,projected,mutableStageKeys:true,unchangedApproach:true,qualifiedPdsOnly:true,cancelledPdsScope:true,trilinearMercury:true}));
