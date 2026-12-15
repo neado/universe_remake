@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { portMaterial } from '../../src/explore/elysanthem-design.js';
 import { buildMaglevTrainGroup } from '../../src/explore/elysanthem-transit.js';
 import { sampleTerrainAt } from '../../src/explore/ring-biosphere-layout.js';
-import { initial, inspect, restore, opening, section, step } from './h02.mjs';
+import { initial, inspect, restore, step } from './h02.mjs';
+import { addRainShell } from '../../src/explore/h02-geometry.js';
 
 const options = new URLSearchParams(location.search);
 const clear = options.has('clean');
@@ -65,35 +66,8 @@ const mesh = (geom, material, target = scene) => {
 const box = (material, x,y,z, w,h,d,target) => {
   const g = mesh(new THREE.BoxGeometry(w,h,d),material,target);g.position.set(x,y,z); return g;
 };
-function sweep(fn, req, alt) {
-  const positions = [], indices = [];
-  for (let i=0; i<=48; i++) for (let k=0; k<=18; k++){
-    const p = fn(i / 48, k / 18);
-    positions.push(...p);
-    if (i < 48 && k < 18) {
-      const j = i * 19 + k;
-      indices.push(j,j+19,j+1,j+1,j+19,j+20);
-    }
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setIndex(indices);
-  g.computeVertexNormals();
-  return mesh(g,req,alt);
-}
-const shell = new THREE.Group();
-scene.add(shell);
 pearl.side = THREE.DoubleSide;
-const end = opening.halfLength;
-for (const y of ['under','over']) sweep((s,u)=>{
-  const p = section(s), z=(u * 2 - 1) * end;
-  return [p.x, y==='under' ? p.underside : p.top,z];
-},pearl,shell);
-for (const z of [-end,end]) sweep((s,u)=>{
-  const p=section(s);return [p.x,p.underside+(p.top-p.underside)*u,z];
-},pearl,shell);
-for (const s of [0,1]) sweep((v,u)=>{
-  const p=section(s); return [p.x,p.underside+(p.top-p.underside)*u,(v*2-1)*end];
-},pearl,shell);
+addRainShell(scene,pearl);
 box(gild,-.018,3.51,0,.041,.065,24);
 box(shadow,-3,-.24,0,6,.4,24);
 box(floor,-3,-.085,0,6,.17,24);

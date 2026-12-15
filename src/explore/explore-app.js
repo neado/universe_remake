@@ -55,6 +55,7 @@ const arrivalStageEl = document.getElementById('homeport-stage');
 const arrivalDistance = document.getElementById('homeport-distance');
 const arrivalAction = document.getElementById('btn-homeport-arrival-action');
 const arrivalStop = document.getElementById('btn-homeport-arrival-stop');
+const extraWalkActions = [...document.querySelectorAll('[data-homeport-extra]')];
 const qualityBtn = document.getElementById('btn-quality');
 const gpuBtn = document.getElementById('btn-gpu');
 const exitScenicBtn = document.getElementById('btn-exit-scenic');
@@ -1269,7 +1270,7 @@ function updateHomeportArrivalHud(state, canWalk = false) {
     const { stage, metric, actions } = walkHud(walk);
     if (arrivalStageEl.textContent !== stage) arrivalStageEl.textContent = stage;
     if (arrivalDistance.textContent !== metric) arrivalDistance.textContent = metric;
-    for (const [i, el] of [arrivalAction, arrivalStop].entries()) {
+    for (const [i, el] of [arrivalAction, arrivalStop, ...extraWalkActions].entries()) {
       const action = actions[i];
       el.hidden = !action;
       el.disabled = !action;
@@ -1278,6 +1279,7 @@ function updateHomeportArrivalHud(state, canWalk = false) {
     }
     return;
   }
+  for(const button of extraWalkActions) button.hidden = true;
   arrivalStop.hidden = !!state.direct;
   arrivalStop.disabled = false;
   const phase = state.phase;
@@ -1342,6 +1344,7 @@ arrivalAction?.addEventListener('click', () => {
   else scene.launchHomeportArrival();
 });
 arrivalStop?.addEventListener('click', () => { if (!actOnDeck(arrivalStop)) scene.stopHomeportArrival(); });
+for (const button of extraWalkActions) button.addEventListener('click', () => actOnDeck(button));
 
 function toggleShuttle() {
   showPortMessage(scene.toggleLandingShuttle());
