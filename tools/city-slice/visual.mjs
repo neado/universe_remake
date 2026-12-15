@@ -9,6 +9,8 @@ import { cameraClearance,createDirectionInput,dragView,LEVEL_VIEW,NUDGE_SECONDS,
 import { buildLaunchHallArt, LAUNCH_HALL_COLORS } from './launch-hall-art.mjs';
 import { approachTravelerYaw,createCityTraveler,travelerStride } from './traveler.mjs';
 import { CITY_GLIDE,buildCityGlide,createCityGlide,cityGlideOffer,toggleCityGlide,moveWithCityGlide } from './city-mobility.mjs';
+import { createCityEdge,buildCityEnergyEdge,edgeOffer,useCityEdge,respectCityEdge } from './city-energy-edge.mjs';
+import { buildCityMetalDeck } from './city-crystal-materials.mjs';
 
 const { end } = LAYOUT;
 const scene=new T.Scene();
@@ -46,32 +48,29 @@ function localPort(key, roughness) {
 }
 const pearl=localPort('PearlSilk',.51);
 const shade=make('#293e45'), trim=make('#607579',{metalness:.29,roughness:.51});
-const paving=make('#8b9892'), slab=make('#a8b4a8'), dark=make('#34484d'), seam=make('#526565');
+const paving=make('#73848a'), dark=make('#34484d'), seam=make('#526565');
 const coast=make('#435e65',{metalness:.15,roughness:.48});
 const mesh=(g,mat,root=scene)=>{const m=new T.Mesh(g,mat);root.add(m);return m;};
 const box=(mat,x,y,z,w,h,d,root)=>{const m=mesh(new T.BoxGeometry(w,h,d),mat,root);m.position.set(x,y,z);return m;};
 
 // Keep the shared deck/rail; the folded roof, wall, gate, seating and
 // wayfinding are now one module with matching visible camera blockers.
-const hall=buildLaunchHallArt();
+const hall=buildLaunchHallArt({ crystal:true });
 scene.add(hall.group);
-const cameraStops=[...hall.cameraSolids];
+const edgeVisual=buildCityEnergyEdge();scene.add(edgeVisual.root);
+const cameraStops=[...hall.cameraSolids,...edgeVisual.cameraStops];
 const obstruction=(...a)=>{const m=box(...a);cameraStops.push(m);return m;};
 box(dark,0,-.36,.25,6.8,.59,20.50);
 obstruction(paving,0,-.082,.25,6.80,.163,20.50);
-box(slab,-1.85,-.001,-5.05,2.60,.003,9.5);
-for(let z=-9.04;z<10.2;z+=2.28) box(seam,0,.0015,z,6.77,.003,.021);
+scene.add(buildCityMetalDeck(T));
 box(seam,.02,.005,-4.43,.088,.008,8.73);
 box(make(LAUNCH_HALL_COLORS.amber),.02,.011,-1.26,.087,.004,1.93);
 box(dark,3.26,-.72,.25,.75,1.15,20.5);
 box(dark,-2.3,-1.08,5.5,.74,1.83,4.9);
-for(const x of [-3.32,3.32]){
-  box(dark,x,.081,.27,.16,.162,20.37);
-  obstruction(trim,x,.925,.26,.077,.067,20.37);
-  for(const z of [-9.40,-6.05,-2.70,.65,4.0,7.35,10.25]) obstruction(trim,x,.491,z,.046,.888,.046);
-}
-box(dark,0,.059,end+.07,6.64,.12,.11);
-obstruction(trim,0,.96,end+.07,6.64,.057,.081);
+// All three exposed sides use conformal fields. The original level
+// dimensions remain the hard player capsule boundary, service gate included.
+for(const x of [-3.32,3.32])box(dark,x,-.036,.27,.16,.069,20.37);
+box(dark,0,-.036,end+.07,6.64,.069,.11);
 
 // Track is below the clear civic railing; the new pickup polygon never
 // enters the train path. This is the real local Pearl Hull mesh.
@@ -118,7 +117,7 @@ for(const [x,z,span,units] of [[-21,-21,8,2],[-44,21,7.5,4],[-43,-8,8.2,3],[-54,
 }
 
 let state=createJourney(),clock=0,last=performance.now(), view={...LEVEL_VIEW}, third=false;
-let glide=createCityGlide();
+let glide=createCityGlide(),boundary=createCityEdge();
 const glideModel=buildCityGlide();scene.add(glideModel.root);
 const glideButton=document.getElementById('glide');
 const input = createDirectionInput(), lookKeys=new Set();
@@ -128,7 +127,10 @@ const capture=new URLSearchParams(location.search);
 const travelerRig=createCityTraveler(),traveler=travelerRig.root;
 traveler.visible=false;scene.add(traveler);
 const LOOK_KEYS=new Set(['KeyQ','KeyR','PageUp','PageDown']);
-const movement=(side,forward,seconds)=>{state=moveWithCityGlide(glide,state,worldMove(view.yaw,side,forward),seconds);};
+const movement=(side,forward,seconds)=>{
+  const next=moveWithCityGlide(glide,state,worldMove(view.yaw,side,forward),seconds);
+  state=glide.riding?next:respectCityEdge(boundary,state,next);
+};
 const nudge=dir=>movement(dir==='a'?-1:dir==='d'?1:0,dir==='w'?1:dir==='s'?-1:0,NUDGE_SECONDS);
 const resetView=()=>{view={...LEVEL_VIEW};};
 const toggleView=()=>{
@@ -164,8 +166,10 @@ const draw=()=>{
     if(offer&&glideButton.textContent!==offer)glideButton.textContent=offer;
     glideButton.setAttribute('aria-pressed',String(glide.riding));
   }
-  const choice=interaction(state);
+  const localEdge=edgeOffer(boundary,state,glide.riding);
+  const choice=localEdge??interaction(state);
   const text=glide.riding?(glide.blocked?'已在前厅安全边界停住。按 F 下机，步行可过门。':'悬行中 · 移动键引导，按 F 可原地下机。'):
+    localEdge?(boundary.released?'检修凹位已释放。外侧防跌边界仍然生效。':'检修凹位已隔离。可在这里释放，不影响前厅主通道。'):
     state.complete?(state.z<LAYOUT.gate-.316?'已确认抵达，现已原路返回住区。未进入正式发射流程。':'已抵达发射接驳前厅。本段结束，未进入正式发射流程。')
     :state.passed?'你已穿过闸门。沿导向线到接驳台；也可在前厅选乘站立悬行台。'
     :state.door==='open'?'核验通过。门已打开，请亲自通过。'
@@ -175,12 +179,18 @@ const draw=()=>{
   if(button.textContent!==choice.label)button.textContent=choice.label;
   button.disabled=glide.riding||!choice.enabled;
 };
-const action=()=>{if(!glide.riding)state=use(state);draw();};
+const action=()=>{
+  if(!glide.riding){
+    if(edgeOffer(boundary,state,false))useCityEdge(boundary,state,false);
+    else state=use(state);
+  }
+  draw();
+};
 const switchGlide=()=>{const changed=toggleCityGlide(glide,state,view.yaw);if(changed)draw();return changed;};
 glideButton?.addEventListener('click',switchGlide);
 button.addEventListener('click',action);
 document.getElementById('reset').addEventListener('click',()=>{
-  state=createJourney();glide=createCityGlide();speed=0;stridePhase=0;gaitSide=0;gaitForward=1;travelerYaw=0;clearInput();resetView();draw();
+  state=createJourney();glide=createCityGlide();boundary=createCityEdge();speed=0;stridePhase=0;gaitSide=0;gaitForward=1;travelerYaw=0;clearInput();resetView();draw();
 });
 window.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
@@ -219,6 +229,7 @@ const raycaster=new T.Raycaster();
 let stridePhase=0,speed=0,gaitSide=0,gaitForward=1,travelerYaw=0;
 function present() {
   hall.update(state);
+  edgeVisual.update(boundary);
   glideModel.update(glide,travelerYaw);
   const rideLift=glide.riding?CITY_GLIDE.lift:0;
   const look=viewFacing(view);
@@ -259,6 +270,7 @@ function present() {
     data.x=state.x.toFixed(3);data.yaw=view.yaw.toFixed(3);data.pitch=view.pitch.toFixed(3);
     data.view=third?'third-person':'first-person';data.camera=distance.toFixed(3);
     data.glide=glide.riding?'mounted':'parked';
+    data.serviceEdge=boundary.released?'released':'sealed';
   }
 }
 function frame(time){
