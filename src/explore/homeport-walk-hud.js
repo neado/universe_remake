@@ -28,21 +28,22 @@ export function walkHud(state) {
   if (state.atLookout && !state.guide) {
     const waiting = rail.phase === 'arriving';
     const ready = rail.phase === 'ready';
-    const action = ready && transfer.armed ? ['board', '登车 · B07'] : ['select', '呼叫 B07 列车'];
+    const action = ready && transfer.armed
+      ? state.atTrain ? ['board', '登车 · B07'] : ['link', '沿廊桥走到车门']
+      : ready ? ['select', '选择 B07 班次'] : ['select', '呼叫 B07 列车'];
     return {
-      stage: 'A03 · 内壁观景台',
+      stage: state.atTrain ? 'A03 · 环轨车门' : 'A03 · 内壁观景台',
       metric: waiting ? '列车正在进站' : ready ? '列车已停稳 · 下一站 B07' : 'B07 湖岸换乘厅 · 07 线冰料去向',
       actions: [...(waiting || rail.phase === 'departing' ? [] : [action]), ['gate', '走回舰门']],
     };
   }
   const atDoor = state.atGate && !state.guide;
-  const toDoor = state.guide === -1 || state.atLookout;
+  const toDoor = state.guide === -1;
   const distance = toDoor ? state.toGate : state.toLookout;
-  const stage = state.atGate ? 'A03 · 星舰接驳口' : state.atLookout ? 'A03 · 内壁观景台' : 'A03 · 环岸廊桥';
-  const metric = state.atLookout ? '拖动画面环顾 · 原路返回舰门'
+  const stage = state.guide === 2 ? 'A03 · 登车廊桥' : state.atGate ? 'A03 · 星舰接驳口' : state.atLookout ? 'A03 · 内壁观景台' : 'A03 · 环岸廊桥';
+  const metric = state.guide === 2 ? '距车门 ' + state.toTrain.toFixed(1) + ' m · 拖动环顾'
     : (toDoor ? '距舰门 ' : '距观景台 ') + distance.toFixed(1) + ' m · WASD 步行 / 拖动环顾';
   const actions = state.guide ? [['pause', '停止步行']]
-    : state.atLookout ? [['gate', '走回舰门']]
     : [['platform', '走向观景台'], atDoor ? ['ship', '重新登舰'] : ['gate', '走回舰门']];
   return { stage, metric, actions };
 }
@@ -54,6 +55,7 @@ export function walkCommand(scene, command) {
   if (!walkHud(state).actions.some(([action]) => action === command)) return false;
   if (command === 'ship') return scene.reboardHomeport();
   if (command === 'pause') visit.walker.reset();
+  else if (command === 'link') visit.walker.guide(2);
   else if (command === 'platform' || command === 'gate') visit.walker.guide(command === 'platform' ? 1 : -1);
   else return visit.transferCommand(command);
   return true;

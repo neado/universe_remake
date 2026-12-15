@@ -275,6 +275,12 @@ for (const [aspect, reduced] of [[16/9,false],[390/844,true]]) {
   act('platform'); tick(8);
   act('select'); deny('board'); deny('select');
   tick(5); assert.equal(state().rail.phase,'ready');
+  deny('board');
+  assert.equal(visit.transferCommand('board'),false,'waiting at a distance is not boarding');
+  act('link'); tick(2);
+  assert.ok(state().d>15 && !state().atTrain);
+  deny('board'); act('pause'); tick(.1); act('link'); tick(5);
+  assert.ok(state().atTrain);
   act('board'); deny('off'); deny('ship'); deny('return');
   assert.equal(p.reboardHomeport(),false);
   tick(12);
@@ -317,7 +323,7 @@ for (const [aspect, reduced] of [[16/9,false],[390/844,true]]) {
   assert.equal(state().transfer.station,'a03');
   assert.ok(state().atLookout && !state().rail.aboard && state().rail.completed===2);
   assert.ok(before.equals(p.shipPos) && p.dockedAtPort);
-  deny('ship'); act('gate'); tick(8); act('ship');
+  deny('ship'); act('gate'); tick(12); act('ship');
   assert.equal(room.children.length,0);
   assert.match(p.togglePortDock(),/已释放/);
   assert.deepEqual(p.archiveStore.ports,['homeport'],'reading the board is not a delivery');

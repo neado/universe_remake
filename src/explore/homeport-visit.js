@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createA03Station, A03_ANCHOR, STATION_METRE, STATION_ORIENT } from './a03-station.js';
+import { createA03Station, A03_ANCHOR, CABIN_Z, STATION_METRE, STATION_ORIENT } from './a03-station.js';
 import { createB07Hall } from './b07-concourse.js';
 import { createTransfer, B07_DESK } from './b07-transfer-state.js';
 
@@ -35,7 +35,9 @@ export function createHomeportVisit(reduced=false) {
       const yawOffset=route.offset(rail.progress);
       if(route.hall()){
         route.step(dt);room.pose(route.read(),aspect,frame.fov);const cam=room.camera;
-        frame.worldEye.copy(A03_ANCHOR).add(direction.copy(cam.position).applyMatrix4(STATION_ORIENT).multiplyScalar(STATION_METRE));
+        direction.copy(cam.position);
+        direction.z += CABIN_Z;
+        frame.worldEye.copy(A03_ANCHOR).add(direction.applyMatrix4(STATION_ORIENT).multiplyScalar(STATION_METRE));
         frame.worldAim.copy(frame.worldEye).addScaledVector(cam.getWorldDirection(direction).transformDirection(STATION_ORIENT),80);
         for(const v of [frame.worldEye,frame.worldAim])v.applyMatrix4(world);
         frame.worldUp.set(-1,0,0).transformDirection(world);

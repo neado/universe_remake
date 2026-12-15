@@ -8,7 +8,9 @@ export const STATION_ORIENT=new THREE.Matrix4().makeBasis(
   new THREE.Vector3(0,-1,0),new THREE.Vector3(-1,0,0),new THREE.Vector3(0,0,-1));
 export const A03_ANCHOR=new THREE.Vector3(...HOMEPORT_BERTH).add(new THREE.Vector3(3.42,3.65,1.34));
 const { clamp,lerp,smoothstep }=THREE.MathUtils;
-const END=13,TRIP=24,APPROACH=4.2,trackZ=-17.85;
+const END=13,TRIP=24,APPROACH=4.2,trackZ=-25.6;
+const TRAIN_DOOR=-trackZ-3.05;
+export const CABIN_Z=trackZ+.45;
 const MOVEMENT=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown']);
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 
@@ -18,29 +20,31 @@ export function createA03Walker(reduced=false){
   const down=(...keys)=>Number(keys.some(code=>held.has(code)));
   return {
     read(){return {x,d,yaw,pitch,guide,visited,atGate:d<.86&&Math.abs(x)<1.12,
-      atLookout:d>=END-.68,progress:clamp(d/END,0,1),toGate:Math.hypot(x,d),toLookout:Math.max(0,END-d)};},
+      atLookout:d>=END-.68,atTrain:d>=TRAIN_DOOR-.36&&Math.abs(x)<.94,
+      toTrain:Math.max(0,TRAIN_DOOR-d),progress:clamp(d/END,0,1),toGate:Math.hypot(x,d),toLookout:Math.max(0,END-d)};},
     reset(){held.clear();guide=0;},
     key(k,on){if(!on){held.delete(k);return;}if(MOVEMENT.has(k))guide=0;held.add(k);},
-    guide(v){if(v!==1&&v!==-1)return;held.clear();guide=v===guide?0:v;},
+    guide(v){if(v!==1&&v!==-1&&v!==2)return;held.clear();guide=v===guide?0:v;},
     look(dx,dy){yaw=wrap(yaw+dx*.0045);pitch=clamp(pitch-dy*.0045,-1.1,1.35);},
-    step(dt){
+    step(dt,linkOpen=false){
+      if(!linkOpen&&guide===2)guide=0;
       const speed=dt*2.4;
       this.look((down('ArrowRight')-down('ArrowLeft'))*dt*270,0);
       if(guide){
         x+=clamp(-x,-speed*.66,speed*.66);
-        const aim=guide===1?END:0;
-        if(Math.abs(x)<1.62)d+=clamp(aim-d,-speed*.86,speed*.86);
-        const turn=guide===1?0:Math.PI;
+        const aim=guide===2?TRAIN_DOOR:guide===1?END:0;
+        if(Math.abs(x)<(guide===2?1.04:1.62))d+=clamp(aim-d,-speed*.86,speed*.86);
+        const turn=guide>0?0:Math.PI;
         yaw=wrap(yaw+wrap(turn-yaw)*(reduced?1:1-Math.exp(-6*dt)));
         pitch=lerp(pitch,-.055,reduced?1:1-Math.exp(-6*dt));
         if(Math.abs(x)<.04&&Math.abs(d-aim)<.025){guide=0;d=aim;x=0;}
       }else{
         const f=down('KeyW','ArrowUp')-down('KeyS','ArrowDown'),r=down('KeyD')-down('KeyA');
         const v=speed/Math.max(1,Math.hypot(f,r));
-        const next=clamp(d+v*(f*Math.cos(yaw)-r*Math.sin(yaw)),0,END+.52);
-        if(Math.abs(x)<1.66||next>9.38||next>=d)d=next;
-        const width=d>9.38?3.57:1.66;
-        x=clamp(x+v*(f*Math.sin(yaw)+r*Math.cos(yaw)),-width,width);
+        const next=clamp(d+v*(f*Math.cos(yaw)-r*Math.sin(yaw)),0,linkOpen?TRAIN_DOOR+.1:END+.52);
+        const width=depth=>depth>END+.52?1.04:depth>9.38?3.57:1.66;
+        if(Math.abs(x)<=width(next))d=next;
+        x=clamp(x+v*(f*Math.sin(yaw)+r*Math.cos(yaw)),-width(d),width(d));
       }
       if(d>=END-.68)visited=true;
     }
@@ -97,7 +101,34 @@ function furnish(){
     box(platform,pearl,s*1.90,1.35,1,1.1,2.7,.21);
     box(platform,light,s*1.31,1.45,.86,.055,2.18,.046);
   }
-  box(platform,pane,0,.677,-13.96,8.05,1.08,.045);
+  // A retractable pedestrian link keeps a waiting train legible in the
+  // landscape, without letting a passenger walk through the closed parapet.
+  const link=new THREE.Group();
+  link.name='A03_PressureBridge';
+  platform.add(link);
+  const seal=box(platform,pane,0,.677,-13.96,2.90,1.08,.045);
+  const linkLength=-trackZ-2.03-13.90, mid=-13.90-linkLength/2;
+  box(link,floor,0,-.10,mid,2.97,.197,linkLength);
+  const portalZ=trackZ+2.055;
+  box(link,dark,0,1.17,portalZ,2.38,2.34,.13);
+  box(link,pearl,0,2.32,portalZ+.18,2.49,.108,.34);
+  box(link,cool,0,2.21,portalZ+.14,1.11,.036,.074);
+  for(const s of [-1,1]){
+    box(platform,pane,s*2.735,.677,-13.96,2.57,1.08,.045);
+    box(platform,bronze,s*2.735,1.208,-13.96,2.57,.056,.046);
+    box(link,pane,s*1.45,.609,mid,.054,1.19,linkLength);
+    box(link,pearl,s*1.45,1.20,mid,.09,.076,linkLength);
+    box(link,bronze,s*1.16,.017,mid,.042,.017,linkLength);
+    box(link,bronze,s*1.14,1.12,portalZ+.15,.105,2.25,.27);
+    box(link,pearl,s*.56,1.09,portalZ+.085,1.035,2.12,.06);
+    box(link,dark,s*.56,1.58,portalZ+.13,.87,.62,.039);
+    box(link,cool,s*.31,1.13,portalZ+.136,.26,.026,.023);
+    for(let i=0;i<6;i++){
+      const z=-14.23-i*1.71;
+      box(link,dark,s*1.44,.6,z,.064,1.24,.092);
+      box(link,cool,s*1.30,.019,z,.126,.009,.20);
+    }
+  }
   box(platform,pearl,0,2.74,1,4.17,.26,.26);
   for(const z of [-.12,-3.1,-6.3]){
     const rib=new THREE.Mesh(new THREE.TorusGeometry(2.1,.092,7,32,Math.PI),pearl);
@@ -121,15 +152,15 @@ function furnish(){
   for(const s of [-1,1])box(cabin,pearl,s*5.98,1.45,0,.17,2.8,4.52);
   const key=new THREE.PointLight(0xffdab0,16,9,2);key.position.set(-1.6,3,-6);
   room.add(key,new THREE.HemisphereLight(0xe4f0f3,0x65564d,1.70));
-  return{room,platform,cabin,train};
+  return{room,platform,cabin,train,link,seal};
 }
 
 export function createA03Station(reduced=false){
   const walker=createA03Walker(reduced),rail=createA03Rail();
-  const {room,platform,cabin,train}=furnish();
+  const {room,platform,cabin,train,link,seal}=furnish();
   const camera=new THREE.PerspectiveCamera(64,1,.035,130);
-  const scratch=new THREE.Vector3(),forward=new THREE.Vector3(),axis=new THREE.Vector3(0,1,0);
-  const tripStart=A03_ANCHOR.clone().add(new THREE.Vector3(0,1.36,trackZ+.45).applyMatrix4(STATION_ORIENT).multiplyScalar(STATION_METRE));
+  const scratch=new THREE.Vector3(),forward=new THREE.Vector3();
+  const tripStart=A03_ANCHOR.clone().add(new THREE.Vector3(0,1.36,CABIN_Z).applyMatrix4(STATION_ORIENT).multiplyScalar(STATION_METRE));
   // The transfer owns azimuth. A second sightseeing loop here would reverse the ride.
   let yaw=0,pitch=0;
   const waiting=()=>{const w=walker.read();return w.atLookout&&!w.guide;};
@@ -137,7 +168,7 @@ export function createA03Station(reduced=false){
     walker,
     read(){return {...walker.read(),rail:rail.read()};},
     callTrain:()=>rail.call(waiting()),
-    boardTrain(){if(!rail.board(waiting()))return false;walker.reset();yaw=pitch=0;return true;},
+    boardTrain(){if(!rail.board(waiting()&&walker.read().atTrain))return false;walker.reset();yaw=pitch=0;return true;},
     getOffTrain:()=>rail.getOff(),
     look(dx,dy){
       if(!rail.read().aboard)walker.look(dx,dy);
@@ -145,15 +176,15 @@ export function createA03Station(reduced=false){
     },
     pose(raw,aspect,world,frame){
       const dt=clamp(Math.max(Number(raw)||0,0),0,.25);
-      if(!rail.read().aboard)walker.step(dt);
+      if(!rail.read().aboard)walker.step(dt,rail.read().phase==='ready');
       const p=walker.read();
-      rail.step(dt,waiting());
+      rail.step(dt,p.atLookout&&(!p.guide||p.guide===2||p.d>END+.30));
       const r=rail.read();
       platform.visible=!r.aboard;cabin.visible=r.aboard;
+      link.visible=r.phase==='ready';seal.visible=!link.visible;
       train.position.set(r.x,-.31,trackZ);
       const fov=64+11*(1-smoothstep(aspect,.48,1.2));
       if(camera.aspect!==aspect||camera.fov!==fov){camera.aspect=aspect;camera.fov=fov;camera.updateProjectionMatrix();}
-      const theta=0;
       if(r.aboard){
         const a=2*Math.PI*smoothstep(r.progress,0,1),rise=Math.sin(a/2)**2;
         frame.worldEye.copy(tripStart);
@@ -164,10 +195,10 @@ export function createA03Station(reduced=false){
         camera.position.set(p.x,1.66,-p.d);camera.rotation.set(p.pitch,-p.yaw,0,'YXZ');
         frame.worldEye.copy(A03_ANCHOR).add(scratch.copy(camera.position).applyMatrix4(STATION_ORIENT).multiplyScalar(STATION_METRE));
       }
-      camera.getWorldDirection(forward).transformDirection(STATION_ORIENT).applyAxisAngle(axis,-theta);
+      camera.getWorldDirection(forward).transformDirection(STATION_ORIENT);
       frame.worldAim.copy(frame.worldEye).addScaledVector(forward,80);
       frame.worldEye.applyMatrix4(world);frame.worldAim.applyMatrix4(world);
-      frame.worldUp.set(-1,0,0).applyAxisAngle(axis,-theta).transformDirection(world);
+      frame.worldUp.set(-1,0,0).transformDirection(world);
       frame.fov=fov;
     },
     draw(renderer){const old=renderer.autoClear;try{renderer.autoClear=false;renderer.clearDepth();renderer.render(room,camera);}finally{renderer.autoClear=old;}},
