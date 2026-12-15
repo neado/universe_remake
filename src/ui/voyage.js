@@ -1,5 +1,5 @@
 import './voyage.css';
-import { createDestinations, searchDestinations } from '../atlas-destinations.js';
+import { createDestinations, destinationSubtitle, searchDestinations } from '../atlas-destinations.js';
 import { approachLabel, ORBIT_LEVEL } from '../scene/planet-approach.js';
 import { formatCosmicScaleReadout } from '../scene/scale-warp-tunnel.js';
 
@@ -51,9 +51,10 @@ export function installVoyage({ state, scene, galaxy, ledger, navigate, resetInp
       const name = document.createElement('b'), sub = document.createElement('small');
       const id = entryId(entry), custom = names[id];
       name.textContent = custom ? custom + ' · ' + entry.name : entry.name;
+      const subtitle = destinationSubtitle(entry);
       sub.textContent = entry.key === 'scale:9' ? '开始地球降落 · 模拟航段'
         : entry.key === 'scale:7' ? '前往半人马座 α 星系'
-        : entry.subtitle || entry.detail || '返回观测位置';
+        : subtitle || entry.detail || '返回观测位置';
       text.append(name, sub);
       button.append(text);
       if (recent.has(id)) {
@@ -61,7 +62,7 @@ export function installVoyage({ state, scene, galaxy, ledger, navigate, resetInp
         badge.textContent = '已观测';
         button.append(badge);
       }
-      button.title = [entry.name, entry.subtitle, entry.detail].filter(Boolean).join(' · ');
+      button.title = [entry.name, subtitle, entry.detail].filter(Boolean).join(' · ');
       button.addEventListener('click', () => {
         dialog.close();
         navigate(entry);

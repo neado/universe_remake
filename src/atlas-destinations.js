@@ -1,3 +1,4 @@
+import { companionLabel } from './data/companion-label.js';
 import { NEARBY_STARS_26LY } from './data/observational-catalog.js';
 import { STAR_SYSTEMS_CATALOG } from './data/star-systems-catalog.js';
 import { ORION_ARM_LANDMARKS } from './scene/orion-arm.js';
@@ -41,6 +42,13 @@ function item(key, name, subtitle, scale, fields = {}, aliases = [], detail) {
   };
 }
 
+// Older discoveries store the old planet subtitle. Correct the view only.
+export function destinationSubtitle(entry) {
+  const label = entry.scale === 7 && !entry.moonId && companionLabel(entry.systemId, entry.bodyId);
+  return label && typeof entry.subtitle === 'string'
+    ? entry.subtitle.replace(/ · 行星$/, ' · ' + label.kind) : entry.subtitle;
+}
+
 function systemEntries(system) {
   const systemId = system.id;
   const scale = system.isSol ? 8 : 7;
@@ -50,10 +58,11 @@ function systemEntries(system) {
     { systemId }, baseAliases, system.summary,
   )];
   for (const body of system.planets ?? []) {
-    const bodyAliases = unique([BODY_ZH[body.id], body.name, body.id, body.kind, body.material]);
+    const label = companionLabel(systemId, body.id);
+    const bodyAliases = unique([BODY_ZH[body.id], body.name, body.id, label?.aliases ?? [body.kind, body.material]]);
     entries.push(item(
       `body:${systemId}:${body.id}`, BODY_ZH[body.id] ? BODY_ZH[body.id] + ' ' + body.name : body.name,
-      system.isSol ? '太阳系 · ' + ({ terrestrial: '类地行星', 'gas-giant': '气态巨行星', 'ice-giant': '冰巨行星' }[body.kind] ?? '行星') : `${system.shortName ?? system.name} · 行星`, scale,
+      system.isSol ? '太阳系 · ' + ({ terrestrial: '类地行星', 'gas-giant': '气态巨行星', 'ice-giant': '冰巨行星' }[body.kind] ?? '行星') : `${system.shortName ?? system.name} · ${label?.kind ?? '行星'}`, scale,
       { systemId, bodyId: body.id }, bodyAliases,
       [body.atmosphere, Number.isFinite(body.temperatureC) ? `${body.temperatureC} °C` : null].filter(Boolean).join(' · '),
     ));
