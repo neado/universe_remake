@@ -1,27 +1,33 @@
+import { saturnBandGLSL } from './saturn-main-rings.js';
+
 export const rings = /* glsl */ `
+  ${saturnBandGLSL}
   float sphere(vec3 ro, vec3 ray, float r) {
     float b = dot(ro, ray);
     float d = b*b - dot(ro, ro) + r*r;
     if (d < 0. || b > 0.) return 1e4;
     return -b-sqrt(d);
   }
-  float band(float r, float a, float b, float f) {
-    return smoothstep(a-f,a+f,r)*(1.-smoothstep(b-f,b+f,r));
+  // Fade each octave to its mean as the projected pixel spans its cells.
+  // A smooth roll-off keeps resolved texture without a hard LOD transition.
+  float ringNoise(float r, float frequency, float row, float blur) {
+    float cells = blur*frequency;
+    return .5 + (noise(vec2(r*frequency,row))-.5)/(1.+cells*cells);
   }
   // Ice density sampled by orbital radius. The same gaps also cut the ring shadow.
   float ice(float r, float blur) {
     float edge = max(.0015,blur);
-    float d = .12*band(r,1.122,1.244,edge)
-            + .35*band(r,1.246,1.526,edge)
-            + .98*band(r,1.53,1.949,edge)
-            + .17*band(r,1.95,2.022,edge)
-            + .76*band(r,2.024,2.275,edge)
-            + .62*band(r,2.33,2.339,edge)
-            + .08*band(r,2.38,2.412,edge);
-    d *= 1.-.96*band(r,2.207,2.22,edge)-.62*band(r,1.457,1.49,edge)-.7*band(r,1.975,1.994,edge);
-    d *= .69 + .36*noise(vec2(41.*r,2.)) + .19*noise(vec2(118.*r,7.));
-    float hair = .64*noise(vec2(520.*r,1.))+.36*noise(vec2(256.*r,2.));
-    return d*mix(.61+.77*hair,1.,smoothstep(.002,.013,blur));
+    float d = .12*saturnBand(r,1.122,1.244,edge)
+            + .35*saturnBand(r,1.246,1.526,edge)
+            + .98*saturnBand(r,1.53,1.949,edge)
+            + .17*saturnBand(r,1.95,2.022,edge)
+            + .76*saturnBand(r,2.024,2.275,edge)
+            + .62*saturnBand(r,2.33,2.339,edge)
+            + .08*saturnBand(r,2.38,2.412,edge);
+    d *= 1.-.96*saturnBand(r,2.207,2.22,edge)-.62*saturnBand(r,1.457,1.49,edge)-.7*saturnBand(r,1.975,1.994,edge);
+    d *= .69 + .36*ringNoise(r,41.,2.,blur) + .19*ringNoise(r,118.,7.,blur);
+    float hair = .64*ringNoise(r,520.,1.,blur)+.36*ringNoise(r,256.,2.,blur);
+    return d*(.61+.77*hair);
   }
   vec3 clouds(vec3 n) {
     vec2 uv = vec2(atan(n.z,n.x)*.8 + seconds*.005,asin(clamp(n.y,-1.,1.)));
@@ -90,9 +96,9 @@ export const rings = /* glsl */ `
       float density = ice(r,blur);
       float dist = length(cross(contact,sun));
       float shadow = dot(contact,sun)<0. ? 1.-smoothstep(.97,1.035,dist) : 0.;
-      float strand = noise(vec2(r*77.,33.));
-      vec3 iceColor = mix(vec3(.69,.54,.39),vec3(1.14,1.06,.91),.37*density+.48*strand+.22*noise(vec2(19.*r,0.)));
-      iceColor *= .87+.18*noise(vec2(171.*r,8.));
+      float strand = ringNoise(r,77.,33.,blur);
+      vec3 iceColor = mix(vec3(.69,.54,.39),vec3(1.14,1.06,.91),.37*density+.48*strand+.22*ringNoise(r,19.,0.,blur));
+      iceColor *= .87+.18*ringNoise(r,171.,8.,blur);
       iceColor = mix(iceColor,vec3(.49,.62,.78),.51*(1.-smoothstep(1.26,1.5,r)));
       iceColor *= mix(vec3(1.07,1.03,1.),vec3(.09,.13,.22),shadow);
       iceColor *= .68+.30*smoothstep(-.1,.15,latitude);

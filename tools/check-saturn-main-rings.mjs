@@ -5,7 +5,9 @@ import { AtlasScene, SOLAR_UNITS_PER_AU } from '../src/scene.js';
 import { AU_KM, SOLAR_BODIES } from '../src/world-data.js';
 import { createSaturnRingSystem, createJupiterAtmosphereMaterial } from '../src/scene/celestial-showcase.js';
 import { createNeptuneAtmosphereMaterial } from '../src/scene/ice-giants-and-moons.js';
+import { rings as spotlightRings } from '../src/scene/light-chase-rings.js';
 import { SATURN_EQUATORIAL_RADIUS_KM as R, SATURN_RING_INNER_RATIO, SATURN_RING_OUTER_RATIO,
+  SATURN_MAIN_BANDS_KM, SATURN_MAIN_GAPS_KM, saturnBandCoverage, saturnBandGLSL,
   isMainSaturn, saturnOpticalDepth, sampleMainSaturnRingRadius } from '../src/scene/saturn-main-rings.js';
 
 const depth = km => saturnOpticalDepth(km / R);
@@ -15,6 +17,31 @@ assert(d < cassini && cassini < c && c < a && a < b);
 assert(d > 0 && f > .20);
 assert(depth(133410) < a * .05 && depth(136487) < a * .08);
 assert(depth(130000) > .4 && depth(138500) === 0 && depth(60000) === 0);
+// A subpixel feature's peak should fade, not its integrated radial weight.
+// Exercise actual ring and gap widths both above and below the pixel size.
+const features = [
+  ...SATURN_MAIN_BANDS_KM.map(([name, lo, hi, , edge]) => [name, lo, hi, edge]),
+  ...SATURN_MAIN_GAPS_KM.map(([name, mid, width]) => [name, mid-width/2, mid+width/2, width*.15]),
+];
+const pixelSizes = [25, 75, 150, 300, 600, 1200, 2400, 4800];
+for (const [name, lo, hi, edge] of features) {
+  let prevPeak = 1;
+  for (const pixelKm of pixelSizes) {
+    const w = Math.max(edge, pixelKm * .55), mid = (lo + hi) * .5;
+    const peak = saturnBandCoverage(mid, lo, hi, w);
+    assert(peak > 0 && peak <= prevPeak + 1e-10, name + ' peak should not rise with blur');
+    if (hi - lo < w) assert(peak < .7, name + ' should not turn into a solid pixel');
+    prevPeak = peak;
+    const n = 4096, step = (hi - lo + 2*w) / n;
+    let area = 0;
+    for (let i=0; i<n; ++i) {
+      const p = saturnBandCoverage(lo - w + (i + .5)*step, lo, hi, w);
+      assert(p >= 0 && p <= 1);
+      area += p * step;
+    }
+    assert(Math.abs(area / (hi - lo) - 1) < 1e-6, name + ' filtered width at ' + pixelKm);
+  }
+}
 for (let i = 55000; i < 145500; i += 3) assert(Number.isFinite(depth(i)) && depth(i) >= 0 && depth(i) < 1.6);
 assert(isMainSaturn({ id:'saturn' }) && isMainSaturn({ id:'saturn',systemId:'sol' }));
 for (const body of [null, {id:'saturn',procedural:true}, {id:'saturn',systemId:'fictional'}, {id:'uranus'}]) assert(!isMainSaturn(body));
@@ -28,6 +55,9 @@ const real=createSaturnRingSystem({saturnOptics:true,planetRadius:85,particleCou
 const legacy=createSaturnRingSystem({innerRadius:56,outerRadius:99,planetRadius:40,particleCount:16});
 const material=x=>x.group.getObjectByName('SaturnRingDisk').material;
 assert.equal(material(real).defines.SATURN_MAIN_RINGS,1);
+assert(material(real).fragmentShader.includes(saturnBandGLSL));
+assert(spotlightRings.includes(saturnBandGLSL));
+assert(!material(legacy).fragmentShader.includes(saturnBandGLSL));
 assert.equal(material(real).uniforms.uInnerRadius.value,85*SATURN_RING_INNER_RATIO);
 assert.equal(material(real).uniforms.uOuterRadius.value,85*SATURN_RING_OUTER_RATIO);
 assert.equal(material(legacy).defines.SATURN_MAIN_RINGS,undefined);
@@ -38,7 +68,8 @@ const orbit=readFileSync(new URL('../src/scene/grand-orbit.js',import.meta.url),
 assert(backdrop.includes('saturnOptics: isMainSaturn(body)') && backdrop.includes('saturnOpticalDepth(rho, ringFilterWidth)'));
 assert(orbit.includes('saturnOptics: isMainSaturn(body)') && orbit.includes('saturnOptics: isMainSaturn(parentBody)'));
 real.dispose();legacy.dispose();
-console.log(JSON.stringify({status:'PASS',bands:{d,c,b,cassini,a,f},radialSamples:30167,particleSamples:720,exoplanetGuard:true}));
+console.log(JSON.stringify({status:'PASS',bands:{d,c,b,cassini,a,f},filteredProfiles:features.length*pixelSizes.length,
+  radialSamples:30167,particleSamples:720,exoplanetGuard:true}));
 
 // Exercise the real solar update and actual Saturn ring controller with a
 // deterministic focus/scale + orbit mode switch. No scene-wide matrix pass

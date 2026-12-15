@@ -29,12 +29,16 @@ const ease = (a, b, x) => {
   const k = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return k * k * (3 - 2 * k);
 };
-const band = (lo, hi, w, x) => ease(lo - w, lo + w, x) * (1 - ease(hi - w, hi + w, x));
-const gap = (mid, width, x) => band(mid - width / 2, mid + width / 2, width * .15, x);
+// Same edge kernel on both sides keeps the integrated radial weight equal to
+// the feature width even as the two ramps overlap. All arguments use one unit.
+export function saturnBandCoverage(r, lo, hi, w) {
+  return Math.max(0, ease(lo - w, lo + w, r) - ease(hi - w, hi + w, r));
+}
+const gap = (mid, width, x) => saturnBandCoverage(x, mid - width / 2, mid + width / 2, width * .15);
 
 export function saturnOpticalDepth(radiusInSaturnRadii) {
   const km = radiusInSaturnRadii * SATURN_EQUATORIAL_RADIUS_KM;
-  const values = SATURN_MAIN_BANDS_KM.map(([, lo, hi, depth, w]) => band(lo, hi, w, km) * depth);
+  const values = SATURN_MAIN_BANDS_KM.map(([, lo, hi, depth, w]) => saturnBandCoverage(km, lo, hi, w) * depth);
   for (const [, mid, width, strength] of SATURN_MAIN_GAPS_KM) values[4] *= 1 - gap(mid, width, km) * strength;
   return values.reduce((sum, value) => sum + value, 0);
 }
@@ -49,18 +53,21 @@ export function sampleMainSaturnRingRadius(rand, planetRadius) {
 }
 
 const dec = km => (km / SATURN_EQUATORIAL_RADIUS_KM).toFixed(8);
-const aperture = (lo, hi, w) => `saturnBand(r,${dec(lo)},${dec(hi)},${dec(w)},filterWidth)`;
+const aperture = (lo, hi, w) => `saturnBand(r,${dec(lo)},${dec(hi)},max(${dec(w)},filterWidth))`;
 const parts = SATURN_MAIN_BANDS_KM.map(([, lo, hi, tau, w]) => `${tau.toFixed(6)}*${aperture(lo, hi, w)}`);
 const gaps = SATURN_MAIN_GAPS_KM.map(([, mid, width, k]) =>
   `(1.0-${k.toFixed(6)}*${aperture(mid-width/2,mid+width/2,width*.15)})`).join('*');
 
-export const saturnMainRingsGLSL = /* glsl */ `
-  float saturnBand(float r, float leftEdge, float rightEdge, float edge, float filterWidth) {
-    float w = max(edge, filterWidth);
-    // Reduce the amplitude of sub-pixel rings/gaps instead of broadening them materially.
-    float subPixel = min(1.0, (rightEdge - leftEdge) / max(0.00001, 2.0 * w));
-    return subPixel * smoothstep(leftEdge-w,leftEdge+w,r) * (1.0-smoothstep(rightEdge-w,rightEdge+w,r));
+// The spotlight has its own art-directed radii, but needs the same filter as
+// the formal disk and shadow. Never attenuate a narrow feature a second time.
+export const saturnBandGLSL = /* glsl */ `
+  float saturnBand(float r, float lo, float hi, float w) {
+    return max(0.0, smoothstep(lo-w,lo+w,r) - smoothstep(hi-w,hi+w,r));
   }
+`;
+
+export const saturnMainRingsGLSL = /* glsl */ `
+  ${saturnBandGLSL}
   float saturnOpticalDepth(float r, float filterWidth) {
     return ${parts[0]}+${parts[1]}+${parts[2]}+${parts[3]}+${parts[4]}*${gaps}+${parts[5]};
   }
