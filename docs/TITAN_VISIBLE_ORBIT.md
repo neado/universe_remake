@@ -9,3 +9,5 @@
 - [NASA Cassini 可见光逆侧高层](https://science.nasa.gov/resource/highlighting-titans-hazes/)
 - [NASA Cassini 约 500 km 的分离层及其季节变化](https://science.nasa.gov/resource/titans-haze-is-falling/)
 - [NASA Titan Facts：半径与大气尺度](https://science.nasa.gov/saturn/moons/titan/facts/)
+
+第二轮将薄霾从几个等密度空心层，换成一个连续的高度分布。掠过光学盘时，金棕色浓霾沿着边缘淡出；稀薄高层蓝光主要在逆光角度出现；约 500 km 的离散层只留微弱对比，不画螺旋、高饱和蓝线或完整亮环。对同一条射线，外侧和进入霾层使用同一个积分与光照算法，仅切换覆盖用的壳面与深度，不修改 2575 km 参考半径、605 km 数值支撑上限、相机或航线。正常可见光中不透出地形或湖泊。这里比较了游戏渲染与 Cassini 影像的形态，不把游戏的配色和粒子系数称为实测。
