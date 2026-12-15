@@ -1312,9 +1312,16 @@ function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false, t
         vec3 centre = .5 + .25 * (fract(vec3(11., 23., 57.) * seed) - .5);
         float r = mix(.10, .32, seed * seed);
         float d = length(fract(cell) - centre) / r;
-        float rim = 1. - smoothstep(.0, .19, abs(d - .90));
+        ${body.id === 'ganymede' ? `// Filter in crater radii: the narrow rim aliases in the 2x2
+        // relief gradients well before the whole noise cell is subpixel.
+        float pixel = length(fwidth(cell)) / r;
+        // Conserve rim area as it widens; centres stay >= .375 from a cell edge.
+        float rimWidth = min(.375 / r - .90, length(vec2(.19, 2. * pixel)));
+        float rim = (1. - smoothstep(0., rimWidth, abs(d - .90))) * .19 / rimWidth;
         float bowl = 1. - smoothstep(.38, .88, d);
-        float fade = 1. - smoothstep(.12, .72, length(fwidth(cell)));
+        float fade = 1. - smoothstep(.11, .43, pixel);` : `float rim = 1. - smoothstep(.0, .19, abs(d - .90));
+        float bowl = 1. - smoothstep(.38, .88, d);
+        float fade = 1. - smoothstep(.12, .72, length(fwidth(cell)));`}
         return (rim * .32 - bowl) * fade * r;
       }
       ${europaSurface}
