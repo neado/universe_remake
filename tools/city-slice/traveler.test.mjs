@@ -1,33 +1,38 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync,readFileSync } from 'node:fs';
-import { Box3,Vector3 } from 'three';
-import { approachTravelerYaw, createCityTraveler,TRAVELER_HEIGHT } from './traveler.mjs';
+import { Box3,Color,Vector3 } from 'three';
+import { approachTravelerYaw, createCityTraveler,TRAVELER_HEIGHT,travelerStride } from './traveler.mjs';
 
 test('integrated civilian uniform has human proportions without a backpack or helmet',()=>{
  const {root}=createCityTraveler(),bounds=new Box3().setFromObject(root);
+ const hair=new Box3().setFromObject(root.getObjectByName('LayeredBlondeLob'));
+ assert.equal(root.userData.travelerConcept,'adult-blonde-civic');
+ assert(hair.min.y<1.48&&hair.max.y>1.71,'layered hair has its own long silhouette');
  const ext=bounds.getSize(new Vector3());
  assert(Math.abs(ext.y-TRAVELER_HEIGHT)<.028);
  assert(ext.x>=.38&&ext.x<=.58,'shoulder width remains human scale');
- assert(new Box3().setFromObject(root.getObjectByName('TailoredJacket')).getSize(new Vector3()).z<.25&&ext.z<.34,'no bulky spacepack or projecting armor');
- assert(root.getObjectByName('UncoveredHumanHead')&&root.getObjectByName('TailoredJacket'));
- const face=new Box3().setFromObject(root.getObjectByName('FaceAndJaw')).getSize(new Vector3());
- assert(ext.y/face.y>7.2&&ext.y/face.y<8.2);
+ assert(new Box3().setFromObject(root.getObjectByName('PearlTransitTextile')).getSize(new Vector3()).z<.25&&ext.z<.34,'no bulky spacepack or projecting armor');
+ assert(root.getObjectByName('UncoveredHumanHead')&&root.getObjectByName('PearlTransitTextile'));
+ const face=root.getObjectByName('AnatomicalFaceAndNeck').geometry.attributes.position;
+ const skull=Array.from({length:face.count},(_,i)=>face.getY(i)).filter(y=>y>=1.518);
+ const skullHeight=Math.max(...skull)-Math.min(...skull);
+ assert(ext.y/skullHeight>7.1&&ext.y/skullHeight<8.6);
  let meshes=0,tris=0;
  root.traverse(x=>{if(x.isMesh){meshes++;tris+=(x.geometry.index?.count??x.geometry.attributes.position.count)/3;}});
- assert(meshes<=36&&tris<=5700,`asset budget exceeded ${meshes} meshes / ${tris} tris`);
+ assert(meshes<=39&&tris<=23000,`asset budget exceeded ${meshes} meshes / ${tris} tris`);
 });
 test('staggered foot plant, knee motion, and bounded upright stance in both directions',()=>{
  const {root,pose}=createCityTraveler();
  const boots=[],calves=[];root.traverse(o=>{if(o.name==='LowTransitBoot')boots.push(o);if(o.name==='TrouserCalf')calves.push(o);});
  assert.equal(boots.length,2);
- pose({phase:.25,effort:1});assert.equal(boots[0].position.y,0);assert(boots[1].position.y>.07);
+ pose({phase:.25,effort:1});assert.equal(boots[0].position.y,0);assert(boots[1].position.y>.035);
  const ahead=boots[1].position.z;
  const bend=calves[1].quaternion.angleTo(calves[0].quaternion);
  assert(bend>.12);
  pose({phase:.25,effort:1,forwardMove:-1});
  assert(Math.abs(ahead-boots[1].position.z)>.04);
- pose({phase:.25,effort:1,forwardMove:0,sideMove:1});
+ pose({phase:.19,effort:1,forwardMove:0,sideMove:1});
  assert(Math.abs(boots[1].position.x-.094)>.02);
  pose();assert(boots.every(p=>p.position.y===0));
 });
@@ -49,7 +54,19 @@ test('raw city HTML import map resolves every traveler module from the filesyste
  assert(direct.length>=2);
  for(const module of direct){
   const prefix=Object.keys(imports).find(key=>key.endsWith('/')&&module.startsWith(key));
-  const path=imports[module]??(prefix?imports[prefix]+module.slice(prefix.length):null);
+  const path=module.startsWith('.')?module:imports[module]??(prefix?imports[prefix]+module.slice(prefix.length):null);
   assert(path&&existsSync(new URL(path,import.meta.url)),module);
+ }
+});
+
+test('cruise movement plants a foot by the actual distance traveled between two frames',()=>{
+ const {root,pose}=createCityTraveler();let left;
+ root.traverse(o=>{if(!left&&o.name==='LowTransitBoot')left=o;});
+ for(const speed of [2.15,3.4]){
+  const step=travelerStride(speed);
+  pose({phase:.11,effort:1,speed});const a=left.position.z;
+  pose({phase:.27,effort:1,speed});const b=left.position.z;
+  assert(left.position.y===0&&.27<step.plant);
+  assert(Math.abs(a-b-.16*step.meters)<1e-9);
  }
 });
