@@ -185,7 +185,7 @@ export const STAR_SYSTEMS = [
     isPulsarSystem: true,
     summary: '超致密中子脉冲星高速旋转并喷射双极相对论蓝白喷流，外围数千单位环绕超新星残骸碎岩带、焦壳熔岩星、翡翠浓雾星、深渊海王冰巨星与脉冲监测前哨。',
     wonders: [
-      { id: 'vela-ns', name: '船帆座脉冲中子星', kind: '相对论双极喷流脉冲星', isPulsar: true, pos: [0, 16, -260], radius: 155, color: 0x38bdf8, desc: '超致密磁星每秒高速自转，沿磁极喷射贯穿星云的炽烈电光蓝白相对论喷流。', encounter: { title: '脉冲星周期校时', prompt: '接收到极其稳定的 89 毫秒电磁脉冲信标，是否同步全舰星际导航原子钟？', choices: ['校准跃迁导航时钟 (+200 数据)', '保持静默观测'] } },
+      { id: 'vela-ns', name: '船帆座脉冲中子星', kind: '相对论双极喷流脉冲星', isPulsar: true, pos: [0, 16, -260], radius: 155, color: 0x38bdf8, desc: '这颗年轻的中子星每秒自转约 11 圈。高能粒子沿自转轴形成喷流，蓝白色为示意。', encounter: { title: '脉冲星周期校时', prompt: '接收到周期约 89 毫秒的脉冲信号，是否同步全舰星际导航原子钟？', choices: ['校准跃迁导航时钟 (+200 数据)', '保持静默观测'] } },
       { id: 'vela-belt', name: '超新星残骸内带', kind: '3D 碎岩小行星环带', isAsteroidBelt: true, pos: [0, 14, -260], innerR: 720, outerR: 980, count: 440, tilt: [-0.12, 0.08, 0.08], color: 0x64748b, desc: '古超新星爆发遗留的高速公转碎岩环带。' },
       { id: 'vela-lava', name: '脉冲炙烤熔岩星', kind: '裂壳熔岩行星', planetType: 'lava', planetVariant: 1, pos: [-1180, -14, 320], radius: 12.8, color: 0xf97316, desc: '在脉冲星高能辐射风暴下地壳持续熔融的焦黑行星。' },
       { id: 'vela-toxic', name: '泰坦翡翠浓雾星', kind: '浓雾毒气行星', planetType: 'toxic', pos: [1680, -14, 240], radius: 15.2, color: 0x65a338, desc: '被超厚翡翠硫磺与琥珀浓云严密包裹的高压毒气行星，厚重的大气散射出幽绿金辉。' },

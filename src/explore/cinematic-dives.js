@@ -508,7 +508,7 @@ export function getBodyShowcaseMeta(spec) {
     return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 双弧阵列全景`, subtitle: '四组错层采能弧 · 恒星极向羽流', dur: 18.0, fovRange: [56, 74], isBodyShowcase: true };
   }
   if (spec.isPulsar) {
-    return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 相对论喷流螺旋巡航`, subtitle: '磁极双束相对论喷流 · 89ms 脉冲信标', dur: 17.0, fovRange: [54, 72], isBodyShowcase: true };
+    return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 相对论喷流螺旋巡航`, subtitle: '辐射束扫过视线时形成脉冲', dur: 17.0, fovRange: [54, 72], isBodyShowcase: true };
   }
   if (spec.isStarAnchor) {
     return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 日珥日冕低轨掠影`, subtitle: '对流米粒光球 · 等离子日珥拱弧', dur: 17.0, fovRange: [52, 70], isBodyShowcase: true };
