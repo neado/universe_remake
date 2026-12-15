@@ -166,5 +166,34 @@ assert.equal(classes.has('mars-chamber'),false);
 assert.equal(JSON.stringify(state.player),oldPilot);
 assert.equal(JSON.stringify(state.survey),oldSurvey);
 assert.equal(JSON.stringify(ledger.visits),oldVisits);
-const vis=createMarsChamberVisual();vis.dispose();
+// Reproduce the independent audit: any existing outdoor guidance must be
+// preserved, not silently replaced by false on visiting the chamber.
+for (const guide of ['wing','ship',true]) {
+  state.survey.navigate=guide;
+  const guided=JSON.stringify(state.survey);
+  click('mars-gate');
+  assert.equal(state.survey.navigate,guide);
+  if(guide==='ship'){
+    // Normal return without interacting with the ecology board.
+    click('mars-use');frames(22);
+    assert.equal(session.status().marsChamber.inspected,false);
+    click('mars-use');
+    for(let i=0;i<30 && session.status().marsChamber;i++)frames(1);
+  } else if(guide==='wing'){
+    click('mars-use');frames(4);key('Escape');
+  } else {
+    click('mars-abort');
+  }
+  assert.equal(session.status().marsChamber,null);
+  assert.equal(JSON.stringify(state.survey),guided);
+  assert.equal(JSON.stringify(state.player),oldPilot);
+  assert.equal(JSON.stringify(ledger.visits),oldVisits);
+  assert.equal(state.weatherMode,oldWeather);
+}
+const vis=createMarsChamberVisual(), resources=new Set();
+vis.scene.traverse(n=>{if(n.isMesh){resources.add(n.geometry);resources.add(n.material);}});
+let disposed=0;
+for(const r of resources)r.addEventListener('dispose',()=>disposed++);
+vis.dispose();vis.dispose();
+assert.equal(disposed,resources.size);
 console.log('PASS · Explore normal Mars approach, collision-aware exterior guide, actual chamber camera walk/use, complete return and abort. Outside pose, mission, weather and ledger exact; no existing saves read.');

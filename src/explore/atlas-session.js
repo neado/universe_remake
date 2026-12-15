@@ -174,6 +174,9 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     }
     ui['mars-use'].disabled=!enabled;
   }
+  function dropChamberVisual(visual) {
+    try{visual?.dispose();}catch(error){console.error('Mars chamber cleanup',error);}
+  }
   function endChamber({message='',focus=true}={}) {
     if(!chamber)return;
     const previous=chamberVisual;
@@ -182,7 +185,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     ui['mars-chamber'].hidden=true;
     root.classList.remove('mars-chamber');
     atlas.renderDirty=true;
-    try{previous?.dispose();}catch(error){console.error('Mars chamber cleanup',error);}
+    dropChamberVisual(previous);
     if(s.view==='surface'){
       sync();
       ui.notice.textContent=message;
@@ -193,8 +196,9 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     if(chamber||!atMarsAirlock(s))return;
     try{
       chamberVisual=createMarsChamberVisual();
+      // Outdoor motion is suspended while this branch renders. Keep its
+      // existing navigate target exactly as it was, including ship/wing.
       chamber=createMarsChamber();
-      s.survey.navigate=false;
       controls.reset();
       ui.jump.hidden=true;
       ui['mars-chamber'].hidden=false;
@@ -203,7 +207,12 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
       ui['mars-use'].focus({preventScroll:true});
     }catch(error){
       if(chamber)endChamber({message:'未启动接驳，仍在原地表位置。'});
-      else ui.notice.textContent='未启动接驳，仍在原地表位置。';
+      else {
+        const failed=chamberVisual;
+        chamberVisual=null;
+        dropChamberVisual(failed);
+        ui.notice.textContent='未启动接驳，仍在原地表位置。';
+      }
       console.error('Mars chamber start',error);
     }
   }
@@ -516,7 +525,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
   window.addEventListener('resize',()=>{if(active)atlas.resize();});
   window.addEventListener('pagehide',e=>{
     if (e.persisted) return;
-    chamberVisual?.dispose();
+    dropChamberVisual(chamberVisual);
     for (const composer of [ship.composer,atlas.bloomComposer]) {
       composer?.passes.forEach(pass=>pass.dispose?.());
       composer?.dispose();
