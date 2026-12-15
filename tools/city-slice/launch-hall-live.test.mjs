@@ -12,7 +12,7 @@ test('assembled hall fixture keeps real gate, two camera modes, and return route
     const listeners=new Map();
     return {dataset:{},listeners,style:{},classList:{add(){},remove(){}},
       addEventListener(n,f){listeners.set(n,f);},setAttribute(){},setPointerCapture(){},
-      getContext(){return {fillRect(){},fillText(){}}}};
+      getContext(){return {fillRect(){},fillText(){},save(){},restore(){},translate(){},scale(){}}}};
   }
   const nodes=new Map(['view','readout','use','head','controls','reset','center'].map(key=>[key,element()]));
   const put={
@@ -34,7 +34,9 @@ test('assembled hall fixture keeps real gate, two camera modes, and return route
     `;
     const bundle=buildSync({stdin:{contents:source.replace(renderer,'globalThis.__cityTestRenderer')+check,
       loader:'js',resolveDir:import.meta.dirname},bundle:true,format:'esm',write:false}).outputFiles[0].text;
-    const ui=await import('data:text/javascript;base64,'+Buffer.from(bundle).toString('base64'));
+    let ui;
+    try { ui=await import('data:text/javascript;base64,'+Buffer.from(bundle).toString('base64')); }
+    catch (error) { throw new Error('Assembled fixture failed to start: '+error.message); }
     let start=ui.read();
     assert.equal(start.third,false);
     assert.equal(start.traveler,false);

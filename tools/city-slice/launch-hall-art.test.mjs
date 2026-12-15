@@ -76,13 +76,19 @@ test('physical obstruction, reverse route and state follow original journey',()=
   const third=hit(art,.42,2.12,gate-.75,0,0,1,1.5);
   assert(!third.length,'an unobstructed third-person center ray clears the open door');
   assert(hit(art,1.32,2.12,gate+.75,0,0,-1,1.5).length,'blocked third-person flank is exposed to camera owner');
+  const sign=find(art,'HallWayfinding'), counter=FIXTURES.counter;
+  const viewAt=new THREE.Vector3(counter.x,1.23,counter.z-1);
+  const faceRay=new THREE.Raycaster(viewAt,new THREE.Vector3(0,0,1),0,1.1);
+  const label=faceRay.intersectObject(sign)[0];
+  const blocker=faceRay.intersectObjects(art.cameraSolids,false)[0];
+  assert(label&&blocker&&label.distance<blocker.distance,'confirm plaque is visible in front of its console');
   art.dispose();
 });
 
 test('single atlas, local lifetime and bounded opaque batch complexity',()=>{
   const canvases=[], draws=[];
   const art=buildLaunchHallArt({makeCanvas:(w,h)=>{
-    const c={width:w,height:h,getContext:()=>({fillRect(){},fillText(text){draws.push(text);}})};
+    const c={width:w,height:h,getContext:()=>({fillRect(){},fillText(text){draws.push(text);},save(){},translate(){},scale(){},restore(){}})};
     canvases.push(c);return c;
   }});
   const mp=art.group;
@@ -100,7 +106,7 @@ test('single atlas, local lifetime and bounded opaque batch complexity',()=>{
     triangles += g.index.count/3;
     ms.add(m);gs.add(g);
   });
-  assert.deepEqual({batches,triangles},{batches:24,triangles:1196});
+  assert.deepEqual({batches,triangles},{batches:24,triangles:1232});
   for(const g of gs)g.addEventListener('dispose',()=>gd++);
   for(const m of ms)m.addEventListener('dispose',()=>md++);
   find(art,'HallWayfinding').material.map.addEventListener('dispose',()=>td++);
