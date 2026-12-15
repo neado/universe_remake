@@ -104,6 +104,58 @@ const rejected=AtlasScene.prototype.takeOrbitStage.call(cacheContext,retarget,0,
 assert(!natural(rejected.primary));
 rejected.dispose();
 
+
+// Exact same Jupiter wrapper and canonical parent body reused after a scope
+// flip. Exercise both warm compilation and handoff; neither may carry an
+// official Io companion across a generated route.
+const parentTarget={id:'jupiter',body:jupiter,isMoon:false,systemId:'sol',procedural:false};
+const scope=(systemId,procedural)=>Object.assign(parentTarget,{systemId,procedural});
+const fakePreview={...scene,view:'solar',envTargetCache:new Map([['orbit',{texture:null}]]),
+  renderer:{extensions:{has:()=>true},getRenderTarget:()=>null,setRenderTarget(){},compile(){return []}},
+  discardOrbitPreview(){this.orbitPreview?.stage.dispose();this.orbitPreview=null;},
+  createOrbitStage:AtlasScene.prototype.createOrbitStage};
+const warm=()=>AtlasScene.prototype.prepareOrbitPreview.call(fakePreview,parentTarget);
+const handoff=()=>AtlasScene.prototype.takeOrbitStage.call(fakePreview,parentTarget,0,0);
+const hasIoCompanion=stage=>natural(stage.group.getObjectByName('grand-orbit-companion-moon:io'));
+for(const change of [[['sol',false],['forged-near',true]], [['forged-near',true],['sol',false]]]){
+  scope(...change[0]);warm();
+  const old=fakePreview.orbitPreview.stage;
+  assert.equal(hasIoCompanion(old),change[0][0]==='sol');
+  scope(...change[1]);
+  const cold=actualOrbit(parentTarget);
+  assert.equal(hasIoCompanion(cold),change[1][0]==='sol');cold.dispose();
+  const transferred=handoff();
+  assert(transferred!==old,'same-wrapper stage with changed Io provenance must not transfer');
+  assert.equal(hasIoCompanion(transferred),change[1][0]==='sol');transferred.dispose();
+}
+scope('sol',false);warm();const originalWarm=fakePreview.orbitPreview.stage;
+scope('sol',true);warm();
+assert(fakePreview.orbitPreview.stage!==originalWarm,'warming the same target in procedural mode must replace the official companion');
+assert(!hasIoCompanion(fakePreview.orbitPreview.stage));
+scope('sol',false);warm();
+assert(hasIoCompanion(fakePreview.orbitPreview.stage));
+fakePreview.discardOrbitPreview();
+
+// Same fast path as the running AtlasScene. Only unrelated lifecycle
+// operations are stubbed; this rebuilds the actual stage when the key flips.
+let rebuilds=0;
+const realScene={camera:scene.camera,sceneRevision:0,renderer:{renderLists:{dispose(){}}},
+  deferSystemEntry:()=>false,takeSystemPreview:()=>null,applyQualityUniforms(){},
+  buildOrbit(){
+    rebuilds++;this.testStage?.dispose();
+    this.testStage=AtlasScene.prototype.createOrbitStage.call(this,this.state.orbitBody,0,0);
+  }};
+const reusedState={...scene.state,view:'orbit',scaleId:9,orbitBody:parentTarget};
+for(const [systemId,procedural,expected,count] of [
+  ['sol',false,true,1],['sol',false,true,1],['forged-near',true,false,2],['sol',false,true,3],
+]){
+  scope(systemId,procedural);
+  AtlasScene.prototype.setState.call(realScene,reusedState);
+  assert.equal(hasIoCompanion(realScene.testStage),expected);
+  assert.equal(rebuilds,count,'only an actual scope change should rebuild with the same wrapper');
+}
+realScene.testStage.dispose();
+
 // Exercise the real solar chart constructor and its frame loop without a
 // browser. The canvas stub is for stock point-sprite textures only.
 const oldDocument = globalThis.document;
@@ -151,5 +203,5 @@ try {
 for (const x of [actual,...controls]) x.dispose();
 console.log(JSON.stringify({status:'PASS',onlySolarIo:true,ordinaryNearOrbitStage:true,plumeTriangles:geo.index.count/3,
   maxPlumeHeightKm:Math.round(altitude),oneLayer:true,sharedSun:true,scopeNegatives:negative.length,
-  scopePositives:4,solarChartAndClock:true,approachRoute:true,previewCacheGuard:true,reducedEffectsOnlyPlume:true,
+  scopePositives:4,solarChartAndClock:true,approachRoute:true,previewCacheGuard:true,companionCacheBothDirections:true,reducedEffectsOnlyPlume:true,
   controls:['europa','procedural fixture']}));

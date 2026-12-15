@@ -77,17 +77,44 @@ import {
 const SOLAR_IO_PARENT = SOLAR_BODIES.find(body => body.id === 'jupiter');
 const SOLAR_IO = SOLAR_IO_PARENT.moons.find(moon => moon.id === 'io');
 
-function naturalIoOrbit(raw, state) {
+function orbitStageTarget(state) {
+  return state.orbitBody ?? state.currentPlanetSpec ?? SOLAR_BODIES.find(({ id }) => id === state.selectedPlanet)
+    ?? SOLAR_BODIES.find(({ id }) => id === 'mars');
+}
+
+function orbitTargetIsMoon(raw, body, state) {
+  return Boolean(raw?.isMoon ?? (body?.id === 'io' ? body.isMoon : undefined)
+    ?? state.selectedMoon ?? (body === SOLAR_IO));
+}
+
+// Use the exact accepted moon object for both construction and all cache
+// checks, including the Io companion shown when Jupiter itself is targeted.
+function orbitNaturalIo(raw, state) {
   const body = raw?.body ?? raw;
-  if (body?.id !== 'io' || raw?.isStar || body.isStar
-      || !Boolean(raw?.isMoon ?? body.isMoon ?? state.selectedMoon ?? (body === SOLAR_IO))) return false;
+  if ((body?.id !== 'io' && body?.id !== 'jupiter') || raw?.isStar || body.isStar) return null;
   const system = state.systemSpec;
-  const selectedParent = raw?.parentId ?? body.parentId ?? state.selectedPlanet ?? state.selectedSystemPlanet;
-  return isSolarIo(body, {
-    target:raw, system, parentId:selectedParent,
-    procedural:state.procedural || state.scaleId === 7,
-    canonical:!system?.planets && (body === SOLAR_IO || state.selectedMoon === 'io' && selectedParent === 'jupiter'),
-  });
+  const procedural = raw?.procedural || state.procedural || state.scaleId === 7;
+  if (orbitTargetIsMoon(raw, body, state)) {
+    if (body.id !== 'io') return null;
+    const parentId = raw?.parentId ?? body.parentId ?? state.selectedPlanet ?? state.selectedSystemPlanet;
+    return isSolarIo(body, {
+      target:raw, system, parentId, procedural,
+      canonical:!system?.planets && (body === SOLAR_IO || state.selectedMoon === 'io' && parentId === 'jupiter'),
+    }) ? body : null;
+  }
+  if (body.id !== 'jupiter' || !Array.isArray(body.moons)) return null;
+  const scope = {
+    system, parent:body, procedural,
+    target:raw?.systemId == null ? null : {systemId:raw.systemId},
+  };
+  // Matches the normal grand-orbit stage's visible companion budget.
+  for (let i=0; i<Math.min(3,body.moons.length); i++) {
+    const moon=body.moons[i];
+    if (moon?.id === 'io' && isSolarIo(moon, {
+      ...scope, canonical:!system?.planets && body === SOLAR_IO_PARENT && moon === SOLAR_IO,
+    })) return moon;
+  }
+  return null;
 }
 
 const TAU = Math.PI * 2;
@@ -2114,7 +2141,7 @@ export class AtlasScene {
     const systemKey = systemSpec?.id ?? null;
     const systemStarColor = systemSpec?.star?.color;
     const orbitBodyKey = view === 'orbit'
-      ? `${state.orbitBody?.id ?? state.selectedMoon ?? state.selectedPlanet ?? 'mars'}:${state.orbitBody?.isMoon ? 'm' : 'p'}:${state.orbitBody?.isStar ? 's' : 'b'}${naturalIoOrbit(state.orbitBody, state) ? ':natural-io' : ''}`
+      ? `${state.orbitBody?.id ?? state.selectedMoon ?? state.selectedPlanet ?? 'mars'}:${state.orbitBody?.isMoon ? 'm' : 'p'}:${state.orbitBody?.isStar ? 's' : 'b'}${orbitNaturalIo(orbitStageTarget(state), state) ? ':natural-io' : ''}`
       : null;
     if (view === this.view && scale === this.scale && seed === this.seed && signature === this.markerSignature
       && galaxy === this.galaxy && systemPlanets === this.systemPlanets
@@ -2655,8 +2682,8 @@ export class AtlasScene {
   createOrbitStage(rawBody, originX, originZ) {
     const body = rawBody?.body ?? rawBody;
     const isStar = Boolean(rawBody?.isStar || body?.isStar || String(body?.id || '').endsWith('-star'));
-    const isMoon = !isStar && Boolean(rawBody?.isMoon ?? (body?.id === 'io' ? body.isMoon : undefined)
-      ?? this.state.selectedMoon ?? (body === SOLAR_IO));
+    const isMoon = !isStar && orbitTargetIsMoon(rawBody, body, this.state);
+    const naturalIo = orbitNaturalIo(rawBody, this.state);
     const catalogPlanets = this.state.systemSpec?.planets ?? SOLAR_BODIES;
     let parentBody = null;
     if (isMoon) {
@@ -2687,12 +2714,7 @@ export class AtlasScene {
       airless,
       wonderSpec,
       createPlanetMesh: planetMesh,
-      createSatelliteMesh: (moon, radius) => satelliteMesh(moon, radius,
-        isMoon ? naturalIoOrbit(rawBody, this.state) : isSolarIo(moon, {
-          system:this.state.systemSpec, parent:body, procedural:rawBody?.procedural || this.state.procedural || this.state.scaleId === 7,
-          canonical:catalogPlanets === SOLAR_BODIES && body === SOLAR_IO_PARENT && moon === SOLAR_IO,
-          target:rawBody?.systemId == null ? null : {systemId:rawBody.systemId},
-        })),
+      createSatelliteMesh: (moon, radius) => satelliteMesh(moon, radius, moon === naturalIo),
     });
   }
 
@@ -2744,7 +2766,7 @@ export class AtlasScene {
   prepareOrbitPreview(target) {
     const chase = this.view === 'orbit' ? this.state.player.camera === 'third' : this.state?.warpCamera === 'third';
     const prepared = this.orbitPreview;
-    const ioNatural = naturalIoOrbit(target, this.state);
+    const ioNatural = Boolean(orbitNaturalIo(target, this.state));
     if (prepared && target && prepared.target.id === target.id && prepared.target.systemId === target.systemId
         && prepared.target.body === target.body && prepared.chase === chase && !!prepared.ioNatural === ioNatural) {
       // The launch command resolves a new destination wrapper around the
@@ -2824,7 +2846,7 @@ export class AtlasScene {
     // A surface launch must preserve its local X/Z, unlike a direct warp.
     const preview = this.orbitPreview;
     if (preview && preview.target === target && originX === 0 && originZ === 0
-        && !!preview.ioNatural === naturalIoOrbit(target, this.state)) {
+        && !!preview.ioNatural === Boolean(orbitNaturalIo(target, this.state))) {
       this.orbitPreview = null;
       return preview.stage;
     }
@@ -2834,7 +2856,7 @@ export class AtlasScene {
 
   buildOrbit() {
     const stars = distantStars(this.seed + ':orbit', this.ratio, 2200, 0.78, false, true);
-    const rawBody = this.state.orbitBody ?? this.state.currentPlanetSpec ?? SOLAR_BODIES.find(({ id }) => id === this.state.selectedPlanet) ?? SOLAR_BODIES.find(({ id }) => id === 'mars');
+    const rawBody = orbitStageTarget(this.state);
     const coordinates = this.state.player ?? {};
     const originX = finite(coordinates.x);
     const originZ = finite(coordinates.z);
