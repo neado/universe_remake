@@ -63,7 +63,7 @@ function register(id, route, category, style) {
   return item;
 }
 const built = new Set(['dyson-horizon-star', 'elysian-sanctum-star']);
-const bespokeMoons = new Set(['moon','io','europa','ganymede','callisto','enceladus','titan','iapetus','mimas','triton']);
+const bespokeMoons = new Set(['moon','io','europa','ganymede','callisto','enceladus','tethys','titan','iapetus','mimas','triton']);
 function atlasStyle(w) {
   if (w.isStar) return w.phenomenon ? 'phenomenon:' + w.phenomenon : 'shared:stellar';
   if (w.isMoon && bespokeMoons.has(w.id)) return 'local:' + w.id;
@@ -75,6 +75,7 @@ for (const w of warps) {
   const row = register(w.id, 'atlas-orbit', built.has(w.id) ? 'built' : 'natural', atlasStyle(w));
   row.atlasSystem = w.systemId;
   if (Object.hasOwn(SOLAR_J2000_EPOCH, w.id)) row.reference = 'JPL J2000 orbital elements only';
+  if (w.id === 'tethys') row.reference = 'Cassini/JPL PIA10582: Odysseus basin and inner crown diameters';
   if (w.id === 'callisto') row.reference = 'JPL radius + Galileo/Voyager Valhalla morphology';
 }
 for (const w of wonders) {
