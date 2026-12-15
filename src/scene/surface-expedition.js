@@ -1,5 +1,9 @@
 import * as THREE from 'three';
 import { createLandingGrid } from './landing-grid.js';
+import {
+  MARTIAN_MOONS, martianSurfaceSkyGLSL,
+  martianStarlight, setMartianMoonTopocentric,
+} from './martian-surface-sky.js';
 
 const TAU = Math.PI * 2;
 const clamp = THREE.MathUtils.clamp;
@@ -182,7 +186,8 @@ export function getExpeditionBiome(seed, isMars = null) {
 }
 
 /** 真实物理瑞利/米氏散射大气穹顶（无夸张糖果带，干净深邃地平线散射） */
-export function createExpeditionSky(biome) {
+export function createExpeditionSky(biome, { observerId = null } = {}) {
+  const martian = observerId === 'mars' && biome.martianAtmosphere === true;
   const skyMat = new THREE.ShaderMaterial({
     uniforms: {
       uAltitude: { value: 0 },
@@ -195,6 +200,12 @@ export function createExpeditionSky(biome) {
       uSunDirection: { value: new THREE.Vector3(-.48, .46, -.86).normalize() },
       uSunScale: { value: biome.skyBody === 'blazing-sun' ? 2.6 : 1.0 },
       uTwinTwilight: { value: biome.skyBody === 'twin-moons-ring' ? 1.0 : 0.0 },
+      ...(martian ? {
+        uPhobos: { value: new THREE.Vector4() },
+        uDeimos: { value: new THREE.Vector4() },
+        uMartianDust: { value: .72 },
+        uMartianStars: { value: 0 },
+      } : {}),
     },
     vertexShader: `
       varying vec3 vDir;
@@ -215,6 +226,7 @@ export function createExpeditionSky(biome) {
       uniform float uSunScale;
       uniform float uTwinTwilight;
       varying vec3 vDir;
+      ${martian ? '#define MARTIAN_OBSERVER\n' + martianSurfaceSkyGLSL : ''}
       float sHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       void main() {
         vec3 dir = normalize(vDir);
@@ -222,6 +234,10 @@ export function createExpeditionSky(biome) {
         float sunCos = max(dot(dir, sun), 0.0);
         float atmo = (1.0 - smoothstep(68.0, 136.0, uAltitude)) * (1.0 - uAirless);
         if (uMartian > 0.5) atmo = 1.0 - smoothstep(14.0, 82.0, uAltitude);
+        #ifdef MARTIAN_OBSERVER
+        // Both Mars render paths share this thin atmosphere ascent envelope.
+        gl_FragColor = vec4(renderMartianSky(dir,sun,atmo,uZenith,uMid,uHorizon),1.);
+        #else
         float h = clamp(dir.y, -0.15, 1.0);
 
         vec3 spaceZen = vec3(0.008, 0.012, 0.028);
@@ -269,6 +285,7 @@ export function createExpeditionSky(biome) {
         col += vec3(0.72, 0.82, 1.0) * mwCore * 0.22 * uTwinTwilight * smoothstep(0.10, 0.36, h);
 
         gl_FragColor = vec4(col, 1.0);
+        #endif
       }
     `,
     side: THREE.BackSide,
@@ -280,7 +297,7 @@ export function createExpeditionSky(biome) {
   group.add(dome);
 
   // 按星球真实天文关系与地表三视图奇观生成天际星体（双陨坑卫星 + 巨环弧带 / 地球 / 土星环）
-  const skyKind = biome.skyBody ?? 'ringed-giant';
+  const skyKind = martian ? 'none' : biome.skyBody ?? 'ringed-giant';
   if (skyKind === 'twin-moons-ring' || skyKind === 'phobos-deimos') {
     const makeMoon = (rad, px, py, pz) => {
       const m = new THREE.Mesh(
@@ -403,7 +420,20 @@ export function createExpeditionSky(biome) {
     }
     group.add(megaGroup);
   }
-  group.userData.skyUniforms = skyMat.uniforms;
+  const uniforms = skyMat.uniforms;
+  if (martian) {
+    setMartianMoonTopocentric(uniforms.uPhobos.value, MARTIAN_MOONS[0], 0);
+    setMartianMoonTopocentric(uniforms.uDeimos.value, MARTIAN_MOONS[1], 0);
+    group.userData.updateObserver = (time, altitude, clouds, dim) => {
+      const opacity = martianStarlight(uniforms.uSunDirection.value.y, altitude, clouds, dim);
+      uniforms.uMartianStars.value = opacity;
+      uniforms.uMartianDust.value = .64 + Math.min(.43, dim*.74 + clouds*.26);
+      setMartianMoonTopocentric(uniforms.uPhobos.value, MARTIAN_MOONS[0], time);
+      setMartianMoonTopocentric(uniforms.uDeimos.value, MARTIAN_MOONS[1], time);
+      return opacity;
+    };
+  }
+  group.userData.skyUniforms = uniforms;
   return group;
 }
 
