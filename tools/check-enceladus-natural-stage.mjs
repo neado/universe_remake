@@ -21,7 +21,12 @@ assert(plume.material.forceSinglePass);
 assert.equal(ENCELADUS_FAULTS.length,4);
 assert.equal(plume.geometry.index.count/3,224,'one small plume mesh, no giant halo volume/particle loop');
 assert(ice.children.every(o=>o===plume),'no duplicate cyan stripe shell, cone, Rayleigh haze or particles');
-assert(ice.material.fragmentShader.includes("faultSection"));
+assert(ice.material.defines.ENCELADUS_DETAIL_ICE);
+const shader=ice.material.fragmentShader;
+for(const term of ['faultSection','float frostFall=', 'float hardIce=', 'float strain=', 'iceBlocks(striation','float rough=mix']) assert(shader.includes(term),term);
+assert(shader.includes('return exp(-q*q);'));
+assert(!/pow\([^;\n]+,\s*2\.?0*\s*\)/.test(shader.replace(/\/\/[^\n]*/g,'')),'no signed-base pow for the ice profile or crater rims');
+assert(shader.includes('(.02,.27,d)'),'coarse glancing reflection needs sun above the limb');
 assert(plume.material.fragmentShader.includes("float sunlight=") && plume.material.fragmentShader.includes("float phase="));
 assert.equal(ice.material.uniforms.uLight,plume.material.uniforms.uLight);
 assert.equal(ice.material.uniforms.uLight.value.distanceTo(moon.sunDir),0);
@@ -98,6 +103,11 @@ const denied=[
 ];
 for(const a of allowed){const s=current(...a);assert(has(s));s.dispose();}
 for(const a of denied){const s=current(...a);assert(!has(s));s.dispose();}
+const scopedSaturn=current(parent);
+const remote=scopedSaturn.group.getObjectByName('grand-orbit-companion-moon:enceladus');
+assert(remote?.userData.naturalEnceladus && !remote.material.defines.ENCELADUS_DETAIL_ICE);
+assert(remote.children.length===1,'far companion keeps the two-pass budget without close ice blocks');
+scopedSaturn.dispose();
 const titanStage=current({...real,id:'titan',body:titan});
 assert(titanStage.primary.userData.naturalTitanHaze && !has(titanStage));titanStage.dispose();
 const jupiterStage=current({id:'jupiter',body:jupiter,isMoon:false,systemId:'sol'});
@@ -141,5 +151,5 @@ for(const requested of [real,parent]){
 }
 console.log(JSON.stringify({status:'PASS',normalScene:true,scopePositives:allowed.length,scopeNegatives:denied.length,
   oldDrawsRemoved:true,activeRibbonTriangles:224,cameraAltitudesKm:[near,turn,chase,invalid].map(n=>Math.round(n*10)/10),
-  plumeCount:i,bothCachePaths:true,linkedSun:true,preservedOrbitClock:true,saturnRings:true,titanAndIo:true,unchangedApproach:true}));
+  plumeCount:i,bothCachePaths:true,linkedSun:true,preservedOrbitClock:true,portableGaussians:true,iceFarAndNear:true,saturnRings:true,titanAndIo:true,unchangedApproach:true}));
 

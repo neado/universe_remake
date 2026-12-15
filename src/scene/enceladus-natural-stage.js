@@ -17,13 +17,14 @@ export function enceladusVentNormal(f,v){
   return new THREE.Vector3(x,-Math.sqrt(1-x*x-z*z),z);
 }
 const crossSection=(f)=>"relief+=faultSection(u,v,"+
-  [f.u,f.len,f.bend,f.phase].map(fmt).join(",")+");";
+  [f.u,f.len,f.bend,f.phase,f.vents[0][0],f.vents[1][0]].map(fmt).join(",")+");";
 
 export function makeNaturalEnceladus(radius) {
   const sun={value:new THREE.Vector3(1,0,0)};
   const detailed=radius>=100;
   const ice=new THREE.Mesh(new THREE.SphereGeometry(radius,detailed?92:52,detailed?64:34),new THREE.ShaderMaterial({
     uniforms:{uLight:sun},extensions:{derivatives:true},
+    defines:detailed?{ENCELADUS_DETAIL_ICE:1}:{},
     vertexShader:/* glsl */ `
       varying vec3 vLocal,vRadial,vEye;
       void main(){
@@ -51,30 +52,58 @@ export function makeNaturalEnceladus(radius) {
                         vec2(hash(d+vec3(1,0,0)).x,hash(d+vec3(1,1,0)).x),f.x);
         return mix(mix(low.x,low.y,f.y),mix(high.x,high.y,f.y),f.z);
       }
-      // Differentiated older impact terrain and the young polar fractures.
+      // Gaussian of a signed offset. GLSL pow(x,2.) is undefined when
+      // x is negative, even if the exponent happens to be an integer.
+      float iceBell(float q){return exp(-q*q);}
       vec2 pit(vec3 p,vec3 c,float r){
         float d=length(p-c)/r;
-        float rim=exp(-pow((d-1.)*7.,2.));
+        float rim=iceBell((d-1.)*7.);
         float bowl=1.-smoothstep(.58,1.,d);
         return vec2(rim*.004-bowl*.007,rim*.065-bowl*.16);
       }
-      vec3 faultSection(float u,float v,float lane,float len,float bend,float phase){
+      // Height, exposed trough, fractured wall and local ballistic fallout.
+      // Unequal scarp shoulders and crustal flexure are intentionally fixed
+      // geomorphology rather than an animation of a measured tidal phase.
+      vec4 faultSection(float u,float v,float lane,float len,float bend,float phase,float ventA,float ventB){
         float off=u-(lane+bend*sin(v*9.+phase)+.006*sin(v*23.-phase));
         float end=1.-smoothstep(len*.68,len,abs(v+.019*sin(phase)));
-        float canyon=exp(-pow(off/.012,2.));
-        float banks=exp(-pow((abs(off)-.024)/.010,2.));
-        float pack=exp(-pow((abs(off)-.051)/.041,2.));
-        float fractureSide=.6+.4*sin(v*76.+phase*6.+off*41.);
-        return vec3((-.011*canyon+.007*banks+.002*pack)*end,
-                    (canyon*.37+pack*.074)*end,banks*end*fractureSide);
+        float slope=off<0.?.014:.022;
+        float basin=.65+.35*iceBell(off/.014);
+        float trough=(1.-smoothstep(.008,.026,abs(off+slope*.13)))*basin;
+        float ledge=.009*sin(v*12.+phase)+.003*sin(v*43.5+phase);
+        float wall=iceBell((off-slope-ledge)/.008)*.83
+                 +iceBell((off+.019-ledge*.4)/.006)*.68;
+        float foot=.54*iceBell((abs(off)-.044)/.031);
+        float offsetStrata=off<0.?-.26:.41;
+        float steps=.5+.5*sin(v*66.+off*145.+phase+offsetStrata+1.7*sin(v*18.+phase));
+        float cliff=wall*(.65+.35*steps);
+        float mantle=iceBell((off-.039)/.083)
+                     *(iceBell((v-ventA)/.071)+.76*iceBell((v-ventB)/.082));
+        return vec4(-.013*trough+.0073*cliff+.0021*foot,
+                    trough*.80+foot*.39,cliff,clamp(mantle,0.,1.))*end;
       }
+      #ifdef ENCELADUS_DETAIL_ICE
+      // Variable angular clusters only where a fault or scarp exposes
+      // compact ice. This is not a periodic grid of rock-shaped speckles.
+      vec2 iceBlocks(vec2 q){
+        vec2 c=floor(q);
+        vec3 rnd=hash(vec3(c,1.513));
+        vec2 off=fract(q)-.5+(.50-rnd.xy)*.32;
+        vec2 turn=vec2(.86,.51)*(rnd.z<.5?1.:-1.);
+        float sd=max(abs(dot(off,turn)),abs(dot(off,vec2(-turn.y,turn.x)))*.84);
+        float top=.18+.18*rnd.x;
+        float mask=(1.-smoothstep(top-.05,top+.038,sd))*smoothstep(.16,.45,rnd.y);
+        float facet=clamp(.55+dot(off,vec2(.9,-.72))*(1.+rnd.z),0.,1.);
+        return vec2(mask*(.54+.46*facet),mask*(rnd.y-.54));
+      }
+      #endif
       void main(){
         vec3 p=normalize(vLocal), n=normalize(vRadial),eye=normalize(vEye),L=normalize(uLight);
         float u=p.x*${fmt(C)}+p.z*${fmt(S)};
         float v=-p.x*${fmt(S)}+p.z*${fmt(C)};
         float young=1.-smoothstep(-.89,-.70,p.y+.035*sin(v*14.+u*4.));
         float d=dot(n,L);
-        vec3 relief=vec3(0.);
+        vec4 relief=vec4(0.);
         if(p.y<-.61){
           ${ENCELADUS_FAULTS.map(crossSection).join('\n          ')}
           relief*=young;
@@ -91,31 +120,59 @@ export function makeNaturalEnceladus(radius) {
              +pit(p,normalize(vec3(-.91,.5,-.35)),.124)
              +pit(p,normalize(vec3(-.25,.88,.39)),.086)
              +pit(p,normalize(vec3(.19,.04,.95)),.077);
-          old*=1.-young;
+          old*=smoothstep(-.64,.22,p.y+.13*sin(u*11.+v*8.))*(1.-young);
         }
         float back=grain(p*13.+vec3(2.,-4.,8.));
         float middle=grain(p*35.+vec3(9.,-1.,3.));
-        float wrinkle=sin(38.*(u*.6-v*.8)+6.1*back+.88*middle);
-        float fold=sin((u*92.+v*45.)+4.2*back+1.8*middle);
         float fine=grain(p*103.+vec3(10.,3.,-3.));
-        float fractures=max(0.,abs(fold)-.8)*5.*(.28+young*.43)*(.36+.64*middle);
-        float height=relief.x+old.x+(back-.5)*.009 + wrinkle*(.0014+.0033*young)
-                     + (fine-.5)*.0009 + fractures*.0017;
-        // Vary tangent shading without spherical UV seams or an emissive shell.
+        // Crustal flexure and offset scarps, with the strongest lineation
+        // on the rift margins. Outside the rifts the younger plains stay soft.
+        float strain=u*.73-v*.47+.049*(back-.5)+.016*(middle-.5)+.021*sin(v*14.+back*2.6);
+        float pressure=sin(strain*59.+4.8*back+2.1*middle);
+        float interrupted=smoothstep(.41,.66,back*.59+middle*.41);
+        float arc=iceBell((abs(pressure)-.8)/.19)*interrupted;
+        float scar=clamp(relief.z+relief.y*.53,0.,1.);
+        float frostFall=clamp(relief.w*(1.-.76*scar),0.,1.);
+        float hardIce=clamp(1.07*relief.y+.86*relief.z+
+                      (.16+.18*arc)*smoothstep(.46,.68,middle)*(1.-young)-.23*frostFall,0.,.94);
+        float frost=clamp(.78-.75*hardIce+.31*frostFall+.060*(middle-.5),0.,1.);
+        float height=relief.x+old.x+(back-.5)*mix(.0055,.002,young);
+        height+=arc*(.00039+.00240*scar)*(1.-.54*frostFall)+(.00042+.00049*hardIce)*(fine-.5);
+        vec2 block=vec2(0.);
+        #ifdef ENCELADUS_DETAIL_ICE
+        float footprint=max(length(dFdx(p)),length(dFdy(p)));
+        float fineDetail=1.-smoothstep(.00027,.0015,footprint);
+        if(fineDetail>.01 && hardIce>.16){
+          vec2 striation=vec2(u+middle*.0042,v+back*.005);
+          vec2 fineFragments=iceBlocks(striation*vec2(1270.,850.))*fineDetail*.64;
+          float talus=smoothstep(.42,.85,hardIce)*smoothstep(.27,.64,.68*middle+.32*fine);
+          vec2 coarseClusters=iceBlocks(striation*vec2(375.,245.))*talus;
+          block=(fineFragments+coarseClusters)*hardIce;
+          // Staggered and partially buried slabs, not veins flowing into a river.
+          float cut=abs(sin(620.*strain+9.3*fine+3.8*sin(v*112.+back*3.)));
+          height+=(fineFragments.x*.00044+coarseClusters.x*.0029)*hardIce+iceBell((cut-.24)/.20)*fineDetail*scar*.00042;
+        }
+        #endif
         vec3 dx=dFdx(n),dy=dFdy(n);
         vec3 sx=cross(dy,n),sy=cross(n,dx);
         float area=dot(dx,sx);
         vec3 grad=(dFdx(height)*sx+dFdy(height)*sy)*sign(area);
-        vec3 b=normalize(n-grad/max(abs(area),.000001)*.64);
+        vec3 b=normalize(n-grad/max(abs(area),.000001)*.71);
         float diff=pow(max(0.,dot(b,L)),.83)*smoothstep(-.10,.13,d);
-        float snowValue=.74+(back-.5)*.34+(middle-.5)*.15+(fine-.5)*.072+old.y-relief.y-.080*fractures;
-        vec3 snow=vec3(.94,.978,1.0)*snowValue;
-        snow=mix(snow,vec3(.59,.73,.80)*max(0.,snowValue),clamp(relief.z*.43+young*.048,0.,.48));
-        float facing=max(0.,dot(n,eye));
+        // Fine frost is predominantly white diffuse. Pack ice is quieter
+        // blue-gray, with a tighter *sunlit* low-amplitude glancing reflection.
+        float frostValue=.78+(back-.5)*.21+(middle-.5)*.090+(fine-.5)*.045+old.y+.08*frostFall;
+        float rockIce=.55+(back-.5)*.17+(fine-.5)*.12+.26*block.y+.034*arc;
+        vec3 snow=mix(vec3(.76,.855,.935)*rockIce,vec3(.961,.981,1.)*frostValue,frost);
+        float facing=clamp(dot(n,eye),0.,1.);
         float forward=pow(max(0.,dot(-eye,L)),6.);
         float limb=pow(1.-facing,3.3);
+        vec3 H=(L+eye)/max(length(L+eye),.00001);
+        float rough=mix(.33,.84,frost);
+        float sheen=pow(max(0.,dot(b,H)),mix(76.,13.,rough))
+                    *(.22+.78*pow(1.-facing,2.65))*(1.-rough)*.18*smoothstep(.02,.27,d);
         vec3 light=snow*(vec3(.008,.011,.017)+diff*(.90+.085*facing));
-        light+=vec3(.11,.15,.20)*limb*forward*smoothstep(-.02,.36,d);
+        light+=vec3(.86,.93,1.)*sheen+vec3(.11,.15,.20)*limb*forward*smoothstep(-.02,.36,d);
         gl_FragColor=vec4(light,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
