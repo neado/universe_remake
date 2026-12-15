@@ -24,7 +24,11 @@ export function bindCityOrigin(root,{href,doc,events,canOpen,freeze,thaw,inertNo
   if(!open||!panel||!out||!slot||!note)throw Error('City origin shell incomplete');
   const source=nativeFrameURL(href);
   let frame=null,active=false,prior=[];
-  const sync=()=>{open.hidden=active||!canOpen();};
+  const sync=()=>{
+    const hidden=active||!canOpen();
+    if(open.hidden!==hidden)open.hidden=hidden;
+    if(hidden&&!note.hidden)note.hidden=true;
+  };
   function close(){
     if(!active)return false;
     frame?.remove();

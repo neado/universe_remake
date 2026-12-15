@@ -56,6 +56,19 @@ test('trusted click alone opens a credentialless frame; close restores state, fo
   assert.equal(frame.removed,1);assert.equal(resumes,1);assert.equal(el.open.focused,1);
   assert.deepEqual(coords,realDesk());
 });
+test('an unsupported browser keeps the city active and clears its warning when leaving the desk',()=>{
+  const el=Object.fromEntries(['open','panel','back','slot','note'].map(k=>[k,element()]));
+  let near=true;
+  const bind=bindCityOrigin({querySelector:s=>el[s.match(/^\[data-city-(.+)\]$/u)[1]]},{
+    href:'http://127.0.0.1:4188/',doc:{createElement:()=>({})},events:element(),
+    canOpen:()=>near,freeze:()=>assert.fail('must not freeze the city'),thaw:()=>assert.fail('must not thaw'),
+  });
+  el.open.callback.click({isTrusted:true});
+  assert(!bind.active&&el.panel.hidden&&!el.note.hidden&&!el.slot.node);
+  assert.match(el.note.textContent,/不支持无凭据/);
+  near=false;bind.sync();
+  assert(el.open.hidden&&el.note.hidden);
+});
 test('no external widget, malformed bundle or unframed script launch',()=>{
   const html='<html><head></head><body><button id="btn-ring-rail"></button>'+
     '<script id="atlas-inline-assets" type="application/json">'+
@@ -90,8 +103,10 @@ test('no external widget, malformed bundle or unframed script launch',()=>{
   const code=[...out.matchAll(/<script>([\s\S]+?)<\/script>/gu)][0][1];
   const rAF=[], listeners={}, box={hidden:false,textContent:''}, rail={hidden:true,disabled:false,getClientRects:()=>[1]};
   const abr={origin:'null'};
+  let booted=false;
+  const veil={classList:{contains:name=>name==='is-done'&&booted}};
   const facade={self:abr,top:{},window:abr,
-    document:{querySelector:()=>box,getElementById:()=>rail},
+    document:{querySelector:()=>box,getElementById:id=>id==='btn-ring-rail'?rail:veil},
     requestAnimationFrame:fn=>rAF.push(fn),addEventListener:(n,fn)=>listeners[n]=fn};
   new Script(code).runInContext(createContext(facade));
   listeners.error();assert(!box.hidden);
@@ -101,8 +116,10 @@ test('no external widget, malformed bundle or unframed script launch',()=>{
   rail.hidden=false;
   tick(48);tick(64);assert(!box.hidden);
   abr.__ATLAS_EXPLORE__.getStatus=()=>({systemId:'imperial-core',ringRailTour:{active:false}});
-  tick(80);assert(!box.hidden);
-  tick(96);assert(box.hidden);
+  tick(80);tick(96);assert(!box.hidden);
+  booted=true;
+  tick(112);assert(!box.hidden);
+  tick(128);assert(box.hidden);
 });
 
 test('compiler does not use dollar substitution, keeps original entry unmodified, and rejects moved hooks',()=>{

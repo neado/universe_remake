@@ -40,8 +40,10 @@ const statusShim=`
     const app=window.__ATLAS_EXPLORE__, rail=document.getElementById('btn-ring-rail');
     let status=null;
     try{if(typeof app?.getStatus==='function')status=app.getStatus();}catch{}
+    const veil=document.getElementById('atlas-boot-veil');
     if(status?.systemId==='imperial-core' && rail && !rail.hidden &&
-       !rail.disabled && rail.getClientRects().length && !status.ringRailTour?.active){
+       !rail.disabled && rail.getClientRects().length && status.ringRailTour?.active===false &&
+       (!veil||veil.classList.contains('is-done'))){
       if(++frames>=2){box.hidden=true;return;}
     }else frames=0;
     if(ms-started>18000)box.textContent='原生环轨尚未就绪；可返回前厅。没有自动上车或写入原存档。';
@@ -106,9 +108,15 @@ export function makeNativeDocument(html) {
     throw Error('Unexpected native links/navigation or missing native action');
   for(const m of plain.matchAll(/(?:\bhref|\bsrc|\baction)\s*=\s*(["'])(.*?)\1/giu))
     if(!m[2].startsWith('data:'))throw Error('Unexpected native network asset');
-  const hide='<style>#btn-back-atlas,#btn-atlas-home,#btn-gpu,#session-rename,#session-naming,[data-origin-status][hidden]{display:none!important} [data-origin-status]{position:fixed;z-index:99;inset:0;display:grid;place-items:center;background:#10212a;color:#edf3ef;padding:1.5rem;text-align:center;font:15px system-ui}</style>';
+  const hide=`<style>
+    #btn-back-atlas,#btn-atlas-home,#btn-gpu,#session-rename,#session-naming,[data-origin-status][hidden]{display:none!important}
+    [data-origin-status]{position:fixed;z-index:200;inset:0;display:grid;place-items:center;background:#10212a;color:#edf3ef;padding:1.5rem;text-align:center;font:15px system-ui}
+    /* The choice must be visible before a user knows to scroll the narrow toolbar. */
+    @media(max-width:1180px){#btn-ring-rail{order:-1}}
+    #btn-ring-rail:not(.btn-colony-on){background:#e0c89b;color:#17262b;border-color:#e0c89b}
+  </style>`;
   const csp='<meta http-equiv="Content-Security-Policy" content="'+CHILD_POLICY+'">';
-  contents=anchor(contents,'<head>','<head>'+csp+'<link rel="icon" href="data:,">'+hide);
+  contents=anchor(contents,'<head>','<head>'+csp+hide);
   const body=contents.match(/<body\b[^>]*>/i)?.[0];
   if(!body)throw Error('Native body missing');
   contents=anchor(contents,body,body+'<div data-origin-status role="status">原生探索未启动。</div><script>'+compileGuard(statusShim,'status.js')+'</script>');
@@ -117,7 +125,7 @@ export function makeNativeDocument(html) {
 
 const mount=`
 const originBoundary=bindCityOrigin(document.getElementById('cityOriginBoundary'),{
- href:location.href,doc:document,events:window,canOpen:()=>atConfirmedDesk(state,LAYOUT),
+ href:location.href,doc:document,events:window,canOpen:()=>!glide.riding&&atConfirmedDesk(state,LAYOUT),
  freeze:()=>clearInput(),thaw:()=>{clearInput();last=performance.now();},
  inertNodes:[document.getElementById('head'),document.getElementById('controls'),r.domElement],
 });`;
@@ -141,10 +149,12 @@ const htmlShell=`
 <style>
 #cityOriginBoundary{background:none;border:0;left:auto;right:0;top:0;padding:0;max-width:none;z-index:10}
 [data-city-open],[data-city-note]{position:fixed;right:16px;top:16vh;max-width:calc(100vw - 32px)}
+[data-city-open]{color:#14232b;background:#e0c89b;border-color:#f6dfb2;font-weight:600}
 [data-city-note]{top:24vh;padding:.6rem;background:#14232b;color:#eef2ec}
 [data-city-panel]{position:fixed;inset:0;background:#10212a;display:grid;grid-template-rows:auto minmax(0,1fr)}
 [data-city-panel] header{display:flex;align-items:center;gap:.6rem;padding:.4rem .7rem}
 [data-city-panel] header button{flex:0 0 auto}
+[data-city-slot]{min-height:0;min-width:0}
 [data-city-slot] iframe{display:block;width:100%;height:100%;border:0}
 </style>`;
 export function makeCityDocument(html,script,native) {

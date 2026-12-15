@@ -23,11 +23,13 @@ test('actual compiled city entry freezes at the confirmed desk and resumes at th
       getContext(){return {fillRect(){},fillText(){},save(){},restore(){},translate(){},scale(){}}}};
   }
   for(const k of ['view','readout','use','head','controls','reset','center','cityOriginBoundary'])nodes.set(k,element());
+  const forward=element();
+  forward.dataset.dir='w';
   for(const n of ['open','panel','slot','back','note'])shellParts.set('[data-city-'+n+']',element());
   nodes.get('cityOriginBoundary').querySelector=k=>shellParts.get(k);
   const put={
     document:{body:{...element(),prepend(){}},createElement(n){const el=element();if(n==='iframe')el.credentialless=false;return el;},
-      querySelectorAll(){return[];},getElementById:key=>nodes.get(key)},
+      querySelectorAll:sel=>sel==='[data-dir]'?[forward]:[],getElementById:key=>nodes.get(key)},
     window:{innerWidth:1280,innerHeight:720,devicePixelRatio:1,
       addEventListener(n,fn){if(!windowListeners.has(n))windowListeners.set(n,[]);windowListeners.get(n).push(fn);}},
     location:{href:'http://127.0.0.1:4188/index.html',search:'?proof=1'},
@@ -42,7 +44,8 @@ test('actual compiled city entry freezes at the confirmed desk and resumes at th
         walk(n){for(let i=0;i<Math.abs(n);i++)movement(0,Math.sign(n),1/60);draw();},
         action(){ action();draw(); },
         state(){return {...state};}, one(){frame(performance.now()+50);},
-        active(){return originBoundary.active;}
+        active(){return originBoundary.active;},
+        board(riding){glide.riding=riding;draw();}
       };
     `;
     const origin=readFileSync(entry,'utf8'), marker='new T.WebGLRenderer({antialias:true})';
@@ -52,8 +55,22 @@ test('actual compiled city entry freezes at the confirmed desk and resumes at th
     const {check}=await import('data:text/javascript;base64,'+Buffer.from(bundle).toString('base64'));
     const open=shellParts.get('[data-city-open]'), back=shellParts.get('[data-city-back]'), slot=shellParts.get('[data-city-slot]');
     assert(open.hidden);
+    const fire=(type,event)=>forward.listeners.find(([n])=>n===type)[1](event);
+    let suppressed=false;
+    fire('pointerdown',{pointerId:7,button:0});
+    fire('touchstart',{cancelable:true,preventDefault(){suppressed=true;}});
+    fire('pointerup',{pointerId:7});
+    assert(suppressed&&check.state().z>-9.6,'a touch nudge still moves but suppresses a delayed click on Reset');
+    const afterTap=check.state();
+    fire('click',{pointerType:'touch',detail:1});
+    assert.deepEqual(check.state(),afterTap);
+    fire('click',{detail:0});
+    assert(check.state().z>afterTap.z,'keyboard activation still nudges forward');
+    nodes.get('reset').click(true);
     check.walk(236);check.action();check.walk(282);check.action();
     assert(check.state().complete);assert(!open.hidden);
+    check.board(true);assert(open.hidden);open.click(true);assert(!check.active());
+    check.board(false);assert(!open.hidden);
     open.click(false);assert(!check.active());
     open.click(true);assert(check.active()&&slot.kids[0].credentialless&&nodes.get('controls').inert);
     assert.equal(slot.kids[0].src,'http://127.0.0.1:4188/native-explore.html');

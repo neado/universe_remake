@@ -205,6 +205,9 @@ window.addEventListener('keyup',e=>{input.keyboard(e.code,false);lookKeys.delete
 window.addEventListener('blur',clearInput);
 for(const b of document.querySelectorAll('[data-dir]')){
   const dir=b.dataset.dir;
+  // Pointer handlers already implement taps and holds. A delayed legacy
+  // touch click would be hit-tested again after the controls reflow.
+  b.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault();},{passive:false});
   b.addEventListener('pointerdown',e=>{
     if(e.button!==0)return;
     b.setPointerCapture(e.pointerId);input.touchStart(e.pointerId,dir);
