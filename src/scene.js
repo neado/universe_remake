@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { ioNaturalSurface, isSolarIo } from './scene/io-natural-surface.js';
 import { marsSurface, europaSurface, saturnWeather } from './scene/planet-surfaces.js';
 import { isMainSaturn, saturnMainRingsGLSL, SATURN_RING_INNER_RATIO, SATURN_RING_OUTER_RATIO } from './scene/saturn-main-rings.js';
 import { callistoSurface } from './scene/callisto-surface.js';
@@ -1120,6 +1121,7 @@ function satelliteMesh(body, displayRadius) {
     enceladus: 5, titan: 6, iapetus: 7, mimas: 8, triton: 9,
   };
   const kind = kindMap[body.id] ?? 4;
+  const trueIo = isSolarIo(body);
   const material = new THREE.ShaderMaterial({
     uniforms: { uTint: { value: new THREE.Color(body.color) }, uLunar: { value: body.id === 'moon' }, uKind: { value: kind }, uLight: { value: new THREE.Vector3(1, 0, 0) } },
     vertexShader: `
@@ -1177,6 +1179,7 @@ function satelliteMesh(body, displayRadius) {
       }
       ${europaSurface}
       ${body.id === 'callisto' ? '#define CALLISTO_SURFACE\n' + callistoSurface : ''}
+      ${trueIo ? '#define IO_NATURAL_SURFACE\n' + ioNaturalSurface : ''}
       // Shared slope and colour for three icy horizons. Direction-space
       // fields keep the grooves continuous as the moon turns.
       void icyHorizon(vec3 p, out vec3 albedo, out float height) {
@@ -1232,7 +1235,10 @@ function satelliteMesh(body, displayRadius) {
         vec3 iceColor = vec3(0.);
         float h0;
         bool icy = uKind==2. || uKind==5. || uKind==9.;
-        #ifdef CALLISTO_SURFACE
+        #ifdef IO_NATURAL_SURFACE
+        float ioHeat;
+        ioSurface(p,iceColor,h0,ioHeat);
+        #elif defined(CALLISTO_SURFACE)
         callistoSurface(p,iceColor,h0);
         #else
         if (icy) icyHorizon(p,iceColor,h0);
@@ -1249,7 +1255,10 @@ function satelliteMesh(body, displayRadius) {
         vec3 albedo = uTint * (0.82 + h0 * 0.34);
         vec3 emissive = vec3(0.0);
 
-        #ifdef CALLISTO_SURFACE
+        #ifdef IO_NATURAL_SURFACE
+        albedo = iceColor;
+        emissive = vec3(.26,.071,.013) * ioHeat * (1.-smoothstep(-.24,.06,rawNdl));
+        #elif defined(CALLISTO_SURFACE)
         albedo = iceColor;
         #else
         if (uLunar) {
@@ -1277,8 +1286,12 @@ function satelliteMesh(body, displayRadius) {
         }
 
         #endif
+        #ifdef IO_NATURAL_SURFACE
+        vec3 color = albedo * (vec3(.005,.005,.008) + light*.94) + emissive;
+        #else
         vec3 color = albedo * (vec3(.023, .029, .041) + light * .94) + emissive;
         color += albedo * limb * sunFacing * 0.10;
+        #endif
         gl_FragColor = vec4(color, 1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

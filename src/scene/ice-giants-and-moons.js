@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { isSolarIo } from './io-natural-surface.js';
 
 /**
  * 太阳系冰巨星（天王星 / 海王星）差异化大气着色器与卫星扩展地质现象模块
@@ -371,6 +372,9 @@ export function createNeptuneAtmosphereMaterial(options = {}) {
  */
 export function upgradeSatellitePhenomena(moon, moonMesh, radius) {
   if (!moon || !moonMesh || !(radius > 0)) return null;
+  // Formal Io keeps its compact heating in the surface shader, not a
+  // duplicate whole-globe glow layer. Other previews keep their own profiles.
+  if (isSolarIo(moon)) return null;
   const updaters = [];
 
   if (moon.id === 'io') {
