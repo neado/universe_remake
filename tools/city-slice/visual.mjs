@@ -7,6 +7,7 @@ import { LAYOUT, createJourney, interaction, advance, use } from './journey.mjs'
 import { cameraClearance,createDirectionInput,dragView,LEVEL_VIEW,NUDGE_SECONDS,updateLook,viewFacing,worldMove } from './controls.mjs';
 
 import { buildLaunchHallArt, LAUNCH_HALL_COLORS } from './launch-hall-art.mjs';
+import { approachTravelerYaw,createCityTraveler } from './traveler.mjs';
 
 const { end } = LAYOUT;
 const scene=new T.Scene();
@@ -118,26 +119,8 @@ const input = createDirectionInput(), lookKeys=new Set();
 const viewButton=document.getElementById('view');
 const readout=document.getElementById('readout'),button=document.getElementById('use');
 const capture=new URLSearchParams(location.search);
-// Compact non-interactive walker showing scale and body facing. Character
-// art and collision stay unchanged outside the isolated departure fixture.
-const traveler=new T.Group();
+const travelerRig=createCityTraveler(),traveler=travelerRig.root;
 traveler.visible=false;scene.add(traveler);
-const makeJoint=(x,y,z,mat,r,l)=>{
-  const pivot=new T.Group();pivot.position.set(x,y,z);traveler.add(pivot);
-  const part=mesh(new T.CapsuleGeometry(r,l,3,6),mat,pivot);part.position.y=-l*.46;
-  return pivot;
-};
-const textile=make('#516668'), boot=make('#344348'), visor=make('#1d3941',{roughness:.51});
-const suitMesh=mesh(new T.CapsuleGeometry(.216,.30,4,8),pearl,traveler);
-suitMesh.position.y=1.10;suitMesh.scale.set(1,1,.78);
-const helmet=mesh(new T.SphereGeometry(.133,10,8),textile,traveler);helmet.position.y=1.512;
-const face=mesh(new T.SphereGeometry(.120,10,8),visor,traveler);
-face.position.set(0,1.526,.059);face.scale.set(.92,.81,.65);
-box(trim,0,1.16,-.154,.237,.30,.094,traveler);
-const limbs=[makeJoint(-.245,1.27,0,textile,.059,.40),makeJoint(.245,1.27,0,textile,.059,.40),
-  makeJoint(-.102,.825,0,textile,.085,.58),makeJoint(.102,.825,0,textile,.085,.58)];
-for(const p of limbs.slice(2))box(boot,0,-.585,.043,.156,.13,.238,p);
-
 const LOOK_KEYS=new Set(['KeyQ','KeyR','PageUp','PageDown']);
 const movement=(side,forward,seconds)=>{state=advance(state,worldMove(view.yaw,side,forward),seconds);};
 const nudge=dir=>movement(dir==='a'?-1:dir==='d'?1:0,dir==='w'?1:dir==='s'?-1:0,NUDGE_SECONDS);
@@ -182,7 +165,7 @@ const draw=()=>{
 const action=()=>{state=use(state);draw();};
 button.addEventListener('click',action);
 document.getElementById('reset').addEventListener('click',()=>{
-  state=createJourney();clearInput();resetView();draw();
+  state=createJourney();speed=0;stridePhase=0;gaitSide=0;gaitForward=1;travelerYaw=0;clearInput();resetView();draw();
 });
 window.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
@@ -217,7 +200,7 @@ window.addEventListener('resize',resize);resize();draw();
 const origin=new T.Vector3(),offset=new T.Vector3(),rayDirection=new T.Vector3();
 const aim=new T.Vector3(),right=new T.Vector3(),rayStart=new T.Vector3();
 const raycaster=new T.Raycaster();
-let moveStride=0,speed=0;
+let stridePhase=0,speed=0,gaitSide=0,gaitForward=1,travelerYaw=0;
 function present() {
   hall.update(state);
   const look=viewFacing(view);
@@ -246,9 +229,9 @@ function present() {
   }
   traveler.visible=third&&distance!==0;
   if(traveler.visible){
-    traveler.position.set(state.x,0,state.z);traveler.rotation.y=view.yaw;
-    const beat=Math.sin(moveStride)*Math.min(.56,speed*.17);
-    for(let i=0;i<4;i++)limbs[i].rotation.x=beat*(i===0||i===3?1:-1);
+    traveler.position.set(state.x,0,state.z);traveler.rotation.y=travelerYaw;
+    travelerRig.pose({phase:stridePhase,effort:T.MathUtils.clamp(speed/2.15,0,1),
+      sideMove:gaitSide,forwardMove:gaitForward});
   }
   camera.lookAt(offset.copy(camera.position).addScaledVector(aim,6));
   train.position.z=(clock*6.25%72)-29.1;r.render(scene,camera);
@@ -262,11 +245,15 @@ function frame(time){
   const dt=T.MathUtils.clamp((time-last)/1000,0,.05);last=time;clock+=dt;
   if(lookKeys.size)view=updateLook(view,(Number(lookKeys.has('KeyQ'))-Number(lookKeys.has('KeyR')))*1.42*dt,
     (Number(lookKeys.has('PageUp'))-Number(lookKeys.has('PageDown')))*1.03*dt);
+  travelerYaw=approachTravelerYaw(travelerYaw,view.yaw,dt);
   const {side,forward}=input.read(dt);
   const before=state;movement(side,forward,dt);
   const travelled=Math.hypot(state.x-before.x,state.z-before.z);
   speed=T.MathUtils.lerp(speed,dt?travelled/dt:0,.24);
-  moveStride+=travelled*7;
+  stridePhase=(stridePhase+travelled/(.94+.13*speed))%1;
+  const moveLength=Math.max(.001,Math.hypot(side,forward)), blend=1-Math.exp(-dt*11);
+  gaitSide=T.MathUtils.lerp(gaitSide,side/moveLength,blend);
+  gaitForward=T.MathUtils.lerp(gaitForward,forward/moveLength,blend);
   draw();present();
   document.body.dataset.phase=state.complete?'lobby-complete':state.passed?'inside':state.door;
   document.body.dataset.z=state.z.toFixed(3);
