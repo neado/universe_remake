@@ -9,6 +9,7 @@ import { STAR_SYSTEMS_CATALOG as atlas } from '../src/data/star-systems-catalog.
 import { COSMIC_WONDERS_CATALOG as wonders } from '../src/data/cosmic-wonders-catalog.js';
 import { SOLAR_J2000_EPOCH, COSMIC_WEB_LANDMARKS, SUPERGALACTIC_CLUSTERS, LOCAL_GROUP_GALAXIES } from '../src/data/observational-catalog.js';
 import { STAR_SYSTEMS as sectors } from '../src/explore/explore-systems-catalog.js';
+import { LMC_TELESCOPE_PROFILE } from '../src/explore/lmc-telescope.js';
 import { buildIntraSystemWarpTargets, buildInterstellarWarpTargets } from '../src/scene/atlas-warp-drive.js';
 import { resolveOuterSurface } from '../src/scene/outer-worlds.js';
 import { resolveWorldSurface } from '../src/scene/exoplanet-surfaces.js';
@@ -24,8 +25,8 @@ const deep = sectors.flatMap(s => s.wonders.map(w => ({ ...w, sector: s.id })));
 const scene = readFileSync(new URL('../src/explore/explore-scene.js', import.meta.url), 'utf8');
 const source = scene.match(/#setupDeepUniverse\(\)\s*\{\s*const specs\s*=\s*\[([\s\S]*?)\];/)?.[1];
 assert.ok(source, 'Review telescope source after scene changes');
-const telescope = [...source.matchAll(/id:\s*['"](obs-[\w-]+)['"][\s\S]*?shaderKind:\s*(\d+)/g)]
-  .map(([, id, shader]) => ({ id, shader }));
+const telescope = [...source.matchAll(/id:\s*['"](obs-[\w-]+)['"][\s\S]*?shaderKind:\s*(\d+|LMC_TELESCOPE_PROFILE)/g)]
+  .map(([, id, shader]) => ({ id, shader:shader === 'LMC_TELESCOPE_PROFILE' ? LMC_TELESCOPE_PROFILE : Number(shader) }));
 assert.ok(telescope.length && telescope.length === source.match(/\bid\s*:/g)?.length, 'Missing telescope IDs');
 function tally(rows, key) {
   return rows.reduce((out, row) => { const k = key(row); out[k] = (out[k] ?? 0) + 1; return out; }, {});
@@ -95,7 +96,8 @@ for (const d of deep) {
 }
 const shaderUses = tally(telescope, t => t.shader);
 for (const t of telescope) {
-  register(t.id, 'telescope', 'natural', (shaderUses[t.shader] > 1 ? 'shared:' : 'single-use:') + 'scope-' + t.shader);
+  const row = register(t.id, 'telescope', 'natural', (shaderUses[t.shader] > 1 ? 'shared:' : 'single-use:') + 'scope-' + t.shader);
+  if (t.id === 'obs-lmc') row.reference = 'ESA Gaia stellar density + NASA Roman bar morphology';
 }
 
 const byId = new Map([...warps.map(w => [w.id,w]), ...deep.map(d => [d.id,d])]);
@@ -123,6 +125,11 @@ const componentHash = createHash('sha256')
   .update(code.slice(code.indexOf('const reliefNormalGLSL'), code.indexOf('function planetMesh(')))
   .update(satellite).update(shader).digest('hex');
 const captured = componentHash === '4f72524974be2c475e38d2d44f977e885552ab38d0fdab4e16a91269a5974ee0';
+const lmcModule = readFileSync(new URL('../src/explore/lmc-telescope.js', import.meta.url), 'utf8').replaceAll('\r\n','\n');
+const lmcFixture = scene.match(/#setupDeepUniverse\(\)\s*\{([\s\S]*?)^  \}\s*\n\s*\/\/ 竖屏退远/m)?.[1];
+assert.ok(lmcFixture?.includes('createLmcTelescopeMaterial(vertexShader)'));
+const lmcHash = createHash('sha256').update(lmcFixture.replaceAll('\r\n','\n')).update(lmcModule).digest('hex');
+const lmcCaptured = lmcHash === '6645b58e1b350ae584f96f20aa84ac495c3c0fa789512d07cd37b5012f9c68a3';
 const authored = [...rows.values()];
 for (const r of authored) {
   r.reviewMode = reviewMode(r);
@@ -137,7 +144,7 @@ for (const r of authored) {
     temperatureC: b?.temperatureC ?? null, gravityG: b?.gravityG ?? null,
     atmosphere: b?.atmosphere ?? null, landable: b?.landable ?? null,
   };
-  r.artEvidence = r.id === 'callisto' && captured ? 'matched-WebGL-component'
+  r.artEvidence = ((r.id === 'callisto' && captured) || (r.id === 'obs-lmc' && lmcCaptured)) ? 'matched-WebGL-component'
     : r.views.some(v => /^(local|phenomenon|solar):/.test(v.style)) ? 'specific-code-not-acceptance'
     : r.views.some(v => v.style.startsWith('shared:')) ? 'shared-path-not-acceptance' : 'unreviewed';
 }
@@ -171,6 +178,7 @@ const summary = {
 };
 assert.equal(authored.length + aliases.size, warps.length + deep.length + telescope.length);
 assert.ok(rows.get('crab-nebula-star')?.views.some(v => v.id === 'obs-m1'));
+assert.notEqual(telescope.find(t=>t.id==='obs-lmc')?.shader, telescope.find(t=>t.id==='obs-m1')?.shader);
 assert.ok(rows.get('callisto')?.views.some(v => v.style === 'local:callisto'));
 assert.ok(rows.get('sirius-b-dwarf')?.observations.length >= 2);
 for (const id of ['saturn','uranus','neptune','jupiter']) assert.equal(rows.get(id)?.reviewMode, 'orbital-or-aerial');

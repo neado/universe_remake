@@ -84,6 +84,7 @@ function getSharedGLTFLoader() {
 }
 
 import { STAR_SYSTEMS } from './explore-systems-catalog.js';
+import { LMC_TELESCOPE_PROFILE, createLmcTelescopeMaterial } from './lmc-telescope.js';
 export { STAR_SYSTEMS };
 
 export class ExploreScene {
@@ -5553,8 +5554,8 @@ export class ExploreScene {
         distance: '16.3 万光年',
         dir: new THREE.Vector3(0.18, -0.68, -0.71).normalize(),
         size: 320,
-        shaderKind: 7,
-        desc: '银河系最明亮的卫星伴星系，拥有本星系群最剧烈的恒星育婴室——蜘蛛星云（NGC 2070）。',
+        shaderKind: LMC_TELESCOPE_PROFILE,
+        desc: '银河系的矮伴星系。偏斜的恒星长棒之外，蜘蛛星云（30 Doradus）标示活跃的恒星形成区。画面参考 ESA Gaia 与 NASA Roman 观测，视角、位置和配色为示意。',
       },
       {
         id: 'obs-m57',
@@ -5592,13 +5593,14 @@ export class ExploreScene {
     const sizeScale = 1.55 * (distR / 2350);
     for (const sp of specs) {
       sp.size = Math.round(sp.size * sizeScale);
-      const mat = new THREE.ShaderMaterial({
+      const vertexShader = `varying vec2 vUv; void main(){ vUv = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+      const mat = sp.shaderKind === LMC_TELESCOPE_PROFILE ? createLmcTelescopeMaterial(vertexShader) : new THREE.ShaderMaterial({
         uniforms: { uKind: { value: sp.shaderKind } },
         transparent: true,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         side: THREE.DoubleSide,
-        vertexShader: `varying vec2 vUv; void main(){ vUv = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        vertexShader,
         fragmentShader: `
           uniform int uKind; varying vec2 vUv;
           float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
