@@ -274,7 +274,16 @@ function resolveSiteBiome(text, parts, isMars) {
     if (WORLD_BIOME_PRESETS[parts[i]]) return WORLD_BIOME_PRESETS[parts[i]];
   }
   if (isMars) return WORLD_BIOME_PRESETS.mars;
-  return EXPEDITION_BIOMES[hashStr(text) % EXPEDITION_BIOMES.length];
+  const local = EXPEDITION_BIOMES[hashStr(text) % EXPEDITION_BIOMES.length];
+  // The inner relay's seeded canyon inherits Martian brine. Show hot basalt
+  // instead, without switching to the volcanic station or changing the sky.
+  if (parts.length > 1 && target === 'dyson-relay-inner' && local.iceSeepage) {
+    return {
+      ...local, iceSeepage: false, surfaceRifts: 'lava',
+      groundLow: '#351d19', groundMid: '#71362a', groundHigh: '#c37542',
+    };
+  }
+  return local;
 }
 
 // Illustrative companion on the same dome, not a second light or shadow pass.
