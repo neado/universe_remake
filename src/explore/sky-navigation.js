@@ -1,5 +1,5 @@
 import { Vector3, MathUtils } from 'three';
-import { skyFamily, createPass } from './sky-pass.js';
+import { skyFamily, skyFrame, createPass } from './sky-pass.js';
 import { buildSkyEffects } from './sky-effects.js';
 
 const key = id => 'atlas.explore.passage.v1.'+id;
@@ -100,10 +100,27 @@ export function passCamera(scene,cam,look) {
   }
 }
 
+// The real guided homeport loop can briefly leave and reenter range of the
+// same aurora. Only hold that one existing (unringed) plane, for this
+// approach, without making it participate in drawing or target selection.
+function keepHomeportAurora(scene, layer) {
+  const arrival = scene.homeportArrival;
+  return scene.currentSystemId === 'imperial-core' && layer?.item?.spec?.id === 'imp-ecum'
+    && arrival?.curve && !arrival.direct && !arrival.visit && !scene.dockedAtPort
+    && !scene._webglContextLost && !scene.sessionSuspended && !scene.homeportCityFailed;
+}
+
+export function releaseDormantHomeportAurora(scene) {
+  if (!scene.skyLayer?.guidedDormant) return;
+  scene.skyLayer.dispose();
+  scene.skyLayer = null;
+}
+
 // Only one near volume is resident. Ordinary flight, orbit shots and the
 // showcase all resolve the same effect even if a survey was never started.
 export function updateSkyLayer(scene, star, enabled) {
   let item=null;
+  const active = scene.skyLayer?.guidedDormant ? null : scene.skyLayer?.item;
   if(enabled) {
     item=scene.skyPass?.item;
     if(!item) {
@@ -116,14 +133,25 @@ export function updateSkyLayer(scene, star, enabled) {
         const ratio=distance/spec.radius;
         if (distance>spec.radius*6.5+15) continue;
         const weight=spec.id===scene.lockedWonderId ? .07 : 1;
-        const score=ratio*weight*(candidate===scene.skyLayer?.item ? .92 : 1);
+        const score=ratio*weight*(candidate===active ? .92 : 1);
         if(score<best) {best=score;item=candidate;}
       }
     }
   }
+  if (!item && enabled && keepHomeportAurora(scene, scene.skyLayer)) {
+    scene.skyLayer.guidedDormant = true;
+    scene.skyLayer.root.visible = false;
+    return;
+  }
   if(scene.skyLayer?.item!==item) {
     scene.skyLayer?.dispose();
     scene.skyLayer=item?buildSkyEffects(item,star,scene.skyPass?.frame):null;
+  } else if (scene.skyLayer?.guidedDormant) {
+    // Recreate the original entry orientation when the effect becomes
+    // eligible again. Keep the same material, buffers and linked program.
+    scene.skyLayer.root.quaternion.copy(scene.skyPass?.frame ?? skyFrame(item,star));
+    scene.skyLayer.guidedDormant = false;
+    scene.skyLayer.root.visible = true;
   }
   if(scene.skyPass && scene.skyLayer) scene.skyLayer.root.quaternion.copy(scene.skyPass.frame);
   scene.skyLayer?.update(scene.clock.elapsedTime, (scene.skyPass?.burst??0)*.52);

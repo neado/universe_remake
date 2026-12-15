@@ -25,7 +25,7 @@ import { createDiamondStarCore } from './diamond-star-core.js';
 import { createFiligreeStarCore } from './filigree-star-core.js';
 import { StarshipInteriorBridge } from './starship-interior-bridge.js';
 import { FlightController } from './flight-controller.js';
-import { advancePass, endPass, passCamera, planPass, pointShip, updateSkyLayer } from './sky-navigation.js';
+import { advancePass, endPass, passCamera, planPass, pointShip, updateSkyLayer, releaseDormantHomeportAurora } from './sky-navigation.js';
 import { getStoredGpuPowerPreference } from '../utils/gpu-preference.js';
 import {
   DIVE_MODES,
@@ -111,6 +111,7 @@ export class ExploreScene {
     canvas.addEventListener('webglcontextlost', (e) => {
       e.preventDefault();
       this._webglContextLost = true;
+      releaseDormantHomeportAurora(this);
     }, false);
     canvas.addEventListener('webglcontextrestored', () => {
       this._webglContextLost = false;
@@ -7837,6 +7838,7 @@ export class ExploreScene {
 
   disembarkHomeport(reduced = false) {
     if (!this.canDisembark()) return false;
+    releaseDormantHomeportAurora(this);
     const activeLedger=this.archiveStore?.ledger;
     const visit = createHomeportVisit(reduced,activeLedger?.storage ? createBrowserRainArchive(activeLedger) : null);
     // Own the existing arrival lock, even for pilots who docked manually.
@@ -7882,6 +7884,7 @@ export class ExploreScene {
 
   stopHomeportArrival() {
     if (!this.homeportArrival || this.homeportArrival.visit) return false;
+    releaseDormantHomeportAurora(this);
     this.homeportArrival = null;
     this.#syncFlightStateAfterScriptedPose();
     this.#beginDiveExitTransition(1.1);
@@ -7972,6 +7975,7 @@ export class ExploreScene {
     this.flightSpeed = 0;
     this.dockedAtPort = true;
     this.dockedPortId = this.carrierAtBerth ? null : port;
+    releaseDormantHomeportAurora(this);
     const result = !this.carrierAtBerth && this.archiveStore.serviceDock(port);
     if (!result) return '对接锁定 · [H] 释放';
     const message = result.delivery === 'loaded'
@@ -8585,7 +8589,7 @@ export class ExploreScene {
       systemName: sys.name,
       spectral: sys.spectral,
       skyPass: this.skyPass?.status(this.shipPos) ?? null,
-      skyEffect: this.skyLayer?.item.spec.id ?? null,
+      skyEffect: this.skyLayer?.guidedDormant ? null : this.skyLayer?.item.spec.id ?? null,
       impulseLevel: this.impulseLevel,
       speed: Math.round(this.flightSpeed * 10) / 10,
       dockedAtPort: this.dockedAtPort,
