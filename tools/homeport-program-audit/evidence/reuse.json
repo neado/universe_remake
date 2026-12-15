@@ -1,0 +1,134 @@
+{
+  "samples": [
+    {
+      "total": 119,
+      "used": 77,
+      "stages": [
+        {
+          "stage": "prepare",
+          "firstUses": 2,
+          "alreadyLinked": 0
+        },
+        {
+          "stage": "opening",
+          "firstUses": 52,
+          "alreadyLinked": 16
+        },
+        {
+          "stage": "district",
+          "firstUses": 4,
+          "alreadyLinked": 1
+        },
+        {
+          "stage": "shield",
+          "firstUses": 18,
+          "alreadyLinked": 4
+        },
+        {
+          "stage": "berth",
+          "firstUses": 1,
+          "alreadyLinked": 0
+        }
+      ],
+      "duplicates": [],
+      "times": [
+        [
+          "outer",
+          9,
+          "macro"
+        ],
+        [
+          "shield",
+          1959,
+          "meso"
+        ],
+        [
+          "district",
+          290,
+          "micro"
+        ],
+        [
+          "berth",
+          9,
+          "micro"
+        ]
+      ],
+      "open": 2860.100000000093,
+      "features": [],
+      "variantCounts": {
+        "prepare:EquirectangularToCubeUV": 1,
+        "prepare:SphericalGaussianBlur": 1,
+        "opening:SpriteMaterial": 1,
+        "district:MeshBasicMaterial": 2,
+        "opening:ShaderMaterial": 31,
+        "opening:PearlSilk": 2,
+        "opening:AzureGlass": 1,
+        "opening:GoldFrame": 1,
+        "opening:Starship_GoldFrame": 2,
+        "opening:MeshPhysicalMaterial": 1,
+        "opening:Starship_PearlSilk": 1,
+        "shield:MeshStandardMaterial": 5,
+        "opening:MeshBasicMaterial": 2,
+        "opening:PointsMaterial": 2,
+        "opening:MeshStandardMaterial": 2,
+        "shield:ShaderMaterial": 1,
+        "shield:Port_BearingField": 2,
+        "opening:Ring_PearlShell": 1,
+        "opening:Elysanthem_AzureGlass": 1,
+        "opening:Elysanthem_PearlSilk": 1,
+        "opening:Elysanthem_GoldFrame": 1,
+        "opening:LineBasicMaterial": 1,
+        "opening:OutputShader": 1,
+        "shield:PearlSilk_AzureGlass_GoldFrame": 1,
+        "shield:MeshPhysicalMaterial": 3,
+        "shield:PearlSilk": 1,
+        "shield:AzureGlass": 1,
+        "shield:GoldFrame": 1,
+        "shield:PointsMaterial": 1,
+        "shield:MeshBasicMaterial": 2,
+        "district:MeshStandardMaterial": 2,
+        "berth:ShaderMaterial": 1
+      },
+      "afterOpening": "imp-ecum",
+      "stateLog": [
+        {
+          "name": "outer",
+          "item": "imp-ecum",
+          "preserved": true,
+          "drawable": false,
+          "statusEffect": null,
+          "matchesInPlanet": 1,
+          "paid": 0
+        },
+        {
+          "name": "shield",
+          "item": "imp-ecum",
+          "preserved": true,
+          "drawable": true,
+          "statusEffect": "imp-ecum",
+          "matchesInPlanet": 1,
+          "paid": 0
+        },
+        {
+          "name": "district",
+          "item": "imp-ecum",
+          "preserved": true,
+          "drawable": true,
+          "statusEffect": "imp-ecum",
+          "matchesInPlanet": 1,
+          "paid": 0
+        },
+        {
+          "name": "berth",
+          "item": "imp-ecum",
+          "preserved": true,
+          "drawable": true,
+          "statusEffect": "imp-ecum",
+          "matchesInPlanet": 1,
+          "paid": 0
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

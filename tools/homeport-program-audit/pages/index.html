@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>母港着色器程序查重</title>
+<style>body{font:15px system-ui;background:#0b1521;color:#cce9ee;margin:24px}pre{white-space:pre-wrap}iframe{width:min(100%,955px);height:430px;border:1px solid #304964}</style>
+<h1>母港 · WebGL 着色器程序查重</h1><button>运行程序键审计</button><output>待启动</output>
+<div id="stage"></div><pre></pre><script>
+const btn=document.querySelector('button'), out=document.querySelector('output');
+btn.onclick=()=>{
+ btn.disabled=true;
+ const frame=document.createElement('iframe');
+ const handler=async e=>{
+   if(e.source!==frame.contentWindow||e.origin!==location.origin)return;
+   if(e.data.status)out.textContent=e.data.status;
+   if(!e.data.result&&!e.data.error)return;
+   removeEventListener('message',handler);frame.remove();
+   const samples=e.data.result?[e.data.result]:[],errors=e.data.error?[e.data.error]:[];
+   const resp=await fetch('/result',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({samples,errors})}).catch(()=>null);
+   out.textContent=resp?.ok?(errors.length?'失败 · 已保存':'程序键审计完成 · 已保存'):'未保存';
+   document.querySelector('pre').textContent=JSON.stringify(samples.length?samples[0]:errors,null,2);
+   btn.disabled=false;
+ };
+ window.addEventListener('message',handler);
+ frame.src='/before.html?view=wide&run=profile';
+ document.querySelector('#stage').append(frame);
+};
+</script>

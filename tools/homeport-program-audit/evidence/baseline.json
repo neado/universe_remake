@@ -1,0 +1,188 @@
+{
+  "samples": [
+    {
+      "total": 120,
+      "used": 78,
+      "stages": [
+        {
+          "stage": "prepare",
+          "firstUses": 2,
+          "alreadyLinked": 0
+        },
+        {
+          "stage": "opening",
+          "firstUses": 52,
+          "alreadyLinked": 16
+        },
+        {
+          "stage": "district",
+          "firstUses": 4,
+          "alreadyLinked": 1
+        },
+        {
+          "stage": "shield",
+          "firstUses": 19,
+          "alreadyLinked": 4
+        },
+        {
+          "stage": "berth",
+          "firstUses": 1,
+          "alreadyLinked": 0
+        }
+      ],
+      "duplicates": [
+        [
+          {
+            "id": 91,
+            "first": "sky-pass-imp-ecum · ShaderMaterial · PlaneGeometry",
+            "firstStage": "opening",
+            "exact": "130/131",
+            "uses": 1
+          },
+          {
+            "id": 116,
+            "name": "",
+            "first": "sky-pass-imp-ecum · ShaderMaterial · PlaneGeometry",
+            "firstStage": "shield",
+            "exact": "130/131",
+            "key": "76,77,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,6,8,0,0,1,0,0,0,0,0,0,1,0,0,0,0,3,2048,srgb,onBeforeCompile(){}",
+            "uses": 3
+          }
+        ]
+      ],
+      "times": [
+        [
+          "outer",
+          8,
+          "macro"
+        ],
+        [
+          "shield",
+          1898,
+          "meso"
+        ],
+        [
+          "district",
+          258,
+          "micro"
+        ],
+        [
+          "berth",
+          8,
+          "micro"
+        ]
+      ],
+      "open": 3620.399999999907,
+      "features": [
+        {
+          "id": 91,
+          "first": "sky-pass-imp-ecum · ShaderMaterial · PlaneGeometry",
+          "firstStage": "opening",
+          "linkStage": "opening",
+          "uses": 1,
+          "exact": "130/131",
+          "norm": "123/124",
+          "sourceBytes": [
+            1913,
+            2338
+          ],
+          "defines": [
+            [
+              "#define attribute in",
+              "#define varying out",
+              "#define texture2D texture",
+              "#define HIGH_PRECISION",
+              "#define SHADER_TYPE ShaderMaterial",
+              "#define DOUBLE_SIDED"
+            ],
+            [
+              "#define varying in",
+              "#define gl_FragColor pc_fragColor",
+              "#define gl_FragDepthEXT gl_FragDepth",
+              "#define texture2D texture",
+              "#define textureCube texture",
+              "#define texture2DProj textureProj",
+              "#define texture2DLodEXT textureLod",
+              "#define texture2DProjLodEXT textureProjLod",
+              "#define textureCubeLodEXT textureLod",
+              "#define texture2DGradEXT textureGrad"
+            ]
+          ]
+        },
+        {
+          "id": 116,
+          "first": "sky-pass-imp-ecum · ShaderMaterial · PlaneGeometry",
+          "firstStage": "shield",
+          "linkStage": "shield",
+          "uses": 3,
+          "exact": "130/131",
+          "norm": "123/124",
+          "key": "76,77,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,,false,0,,6,8,0,0,1,0,0,0,0,0,0,1,0,0,0,0,3,2048,srgb,onBeforeCompile(){}",
+          "name": "",
+          "usedTimes": 1,
+          "sourceBytes": [
+            1913,
+            2338
+          ],
+          "defines": [
+            [
+              "#define attribute in",
+              "#define varying out",
+              "#define texture2D texture",
+              "#define HIGH_PRECISION",
+              "#define SHADER_TYPE ShaderMaterial",
+              "#define DOUBLE_SIDED"
+            ],
+            [
+              "#define varying in",
+              "#define gl_FragColor pc_fragColor",
+              "#define gl_FragDepthEXT gl_FragDepth",
+              "#define texture2D texture",
+              "#define textureCube texture",
+              "#define texture2DProj textureProj",
+              "#define texture2DLodEXT textureLod",
+              "#define texture2DProjLodEXT textureProjLod",
+              "#define textureCubeLodEXT textureLod",
+              "#define texture2DGradEXT textureGrad"
+            ]
+          ]
+        }
+      ],
+      "variantCounts": {
+        "prepare:EquirectangularToCubeUV": 1,
+        "prepare:SphericalGaussianBlur": 1,
+        "opening:SpriteMaterial": 1,
+        "district:MeshBasicMaterial": 2,
+        "opening:ShaderMaterial": 31,
+        "opening:PearlSilk": 2,
+        "opening:AzureGlass": 1,
+        "opening:GoldFrame": 1,
+        "opening:Starship_GoldFrame": 2,
+        "opening:MeshPhysicalMaterial": 1,
+        "opening:Starship_PearlSilk": 1,
+        "shield:MeshStandardMaterial": 5,
+        "opening:MeshBasicMaterial": 2,
+        "opening:PointsMaterial": 2,
+        "opening:MeshStandardMaterial": 2,
+        "shield:ShaderMaterial": 2,
+        "shield:Port_BearingField": 2,
+        "opening:Ring_PearlShell": 1,
+        "opening:Elysanthem_GoldFrame": 1,
+        "opening:Elysanthem_AzureGlass": 1,
+        "opening:Elysanthem_PearlSilk": 1,
+        "opening:LineBasicMaterial": 1,
+        "opening:OutputShader": 1,
+        "shield:PearlSilk_AzureGlass_GoldFrame": 1,
+        "shield:MeshPhysicalMaterial": 3,
+        "shield:PearlSilk": 1,
+        "shield:AzureGlass": 1,
+        "shield:GoldFrame": 1,
+        "shield:PointsMaterial": 1,
+        "shield:MeshBasicMaterial": 2,
+        "district:MeshStandardMaterial": 2,
+        "berth:ShaderMaterial": 1
+      }
+    }
+  ],
+  "errors": []
+}
