@@ -1,5 +1,40 @@
 // Keep DOM and route decisions separate. A tap queues an action, never a teleport.
 export function walkHud(state) {
+  const transfer = state.transfer;
+  const { rail } = state;
+  if (transfer.trip) {
+    const destination = transfer.trip === 'out' ? 'B07 湖岸' : 'A03 星舰泊位';
+    const arrived = rail.phase === 'returned';
+    return {
+      stage: (arrived ? '到站 · ' : '环轨 → ') + destination,
+      metric: arrived ? '列车已停稳' : '行程 ' + Math.floor(100 * rail.progress) + '% · 拖动环顾',
+      actions: arrived ? [['off', '下车']] : [],
+    };
+  }
+  if (transfer.station === 'b07') {
+    const desk = ['lookout', '走向线路板'], door = ['door', '走回站台'];
+    const { booked, seen, atDesk, atDoor, guide } = transfer;
+    const actions = guide ? [['pause', '停止步行']]
+      : atDoor && booked ? [['return', '上车 · 返回 A03'], desk]
+      : atDesk && !seen ? [['inspect', '核对冰料去向'], door]
+      : atDesk && !booked ? [['reserve', '预约回程'], door]
+      : atDesk ? [door] : atDoor ? [desk] : booked ? [door, desk] : [desk, door];
+    const stage = atDesk ? 'B07 · 冰料线路板' : atDoor ? 'B07 · 湖岸站台' : 'B07 · 湖岸换乘厅';
+    const metric = booked ? '已预约 A03 · 在站台登车'
+      : seen ? '已核对：冰料 → H02 环带温室 · 在板前预约回程'
+      : atDesk ? '查看 07 线的冰料去向' : '线路板在右侧 · 距柜台 ' + state.toLookout.toFixed(1) + ' m';
+    return { stage, metric, actions };
+  }
+  if (state.atLookout && !state.guide) {
+    const waiting = rail.phase === 'arriving';
+    const ready = rail.phase === 'ready';
+    const action = ready && transfer.armed ? ['board', '登车 · B07'] : ['select', '呼叫 B07 列车'];
+    return {
+      stage: 'A03 · 内壁观景台',
+      metric: waiting ? '列车正在进站' : ready ? '列车已停稳 · 下一站 B07' : 'B07 湖岸换乘厅 · 07 线冰料去向',
+      actions: [...(waiting || rail.phase === 'departing' ? [] : [action]), ['gate', '走回舰门']],
+    };
+  }
   const atDoor = state.atGate && !state.guide;
   const toDoor = state.guide === -1 || state.atLookout;
   const distance = toDoor ? state.toGate : state.toLookout;
@@ -19,7 +54,8 @@ export function walkCommand(scene, command) {
   if (!walkHud(state).actions.some(([action]) => action === command)) return false;
   if (command === 'ship') return scene.reboardHomeport();
   if (command === 'pause') visit.walker.reset();
-  else visit.walker.guide(command === 'platform' ? 1 : -1);
+  else if (command === 'platform' || command === 'gate') visit.walker.guide(command === 'platform' ? 1 : -1);
+  else return visit.transferCommand(command);
   return true;
 }
 

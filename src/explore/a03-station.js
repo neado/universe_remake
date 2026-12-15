@@ -53,7 +53,7 @@ export function createA03Rail(){
   return {
     call(waiting){if(!waiting||phase!=='passing')return false;from=x;set('arriving');return true;},
     board(waiting){if(!waiting||phase!=='ready')return false;set('riding');return true;},
-    getOff(){if(phase!=='riding'&&phase!=='returned')return false;x=0;set('ready');return true;},
+    getOff(){if(phase!=='returned')return false;x=0;set('ready');return true;},
     step(dt,waiting){
       if(phase==='passing'){clock+=dt;x=(clock*16+48)%288-144;}
       else if(phase==='arriving'){
@@ -130,7 +130,7 @@ export function createA03Station(reduced=false){
   const camera=new THREE.PerspectiveCamera(64,1,.035,130);
   const scratch=new THREE.Vector3(),forward=new THREE.Vector3(),axis=new THREE.Vector3(0,1,0);
   const tripStart=A03_ANCHOR.clone().add(new THREE.Vector3(0,1.36,trackZ+.45).applyMatrix4(STATION_ORIENT).multiplyScalar(STATION_METRE));
-  const radius=Math.hypot(tripStart.x,tripStart.z),theta0=Math.atan2(tripStart.z,tripStart.x);
+  // The transfer owns azimuth. A second sightseeing loop here would reverse the ride.
   let yaw=0,pitch=0;
   const waiting=()=>{const w=walker.read();return w.atLookout&&!w.guide;};
   return{
@@ -153,14 +153,13 @@ export function createA03Station(reduced=false){
       train.position.set(r.x,-.31,trackZ);
       const fov=64+11*(1-smoothstep(aspect,.48,1.2));
       if(camera.aspect!==aspect||camera.fov!==fov){camera.aspect=aspect;camera.fov=fov;camera.updateProjectionMatrix();}
-      let theta=0;
+      const theta=0;
       if(r.aboard){
         const a=2*Math.PI*smoothstep(r.progress,0,1),rise=Math.sin(a/2)**2;
-        theta=.095*Math.sin(a)+.035*rise;
-        const rr=radius-11*rise;
-        frame.worldEye.set(rr*Math.cos(theta0+theta),tripStart.y+32*rise,rr*Math.sin(theta0+theta));
+        frame.worldEye.copy(tripStart);
+        frame.worldEye.x -= .34 * rise;
         camera.position.set(0,1.36,.45);
-        camera.rotation.set(-.05-.36*rise+pitch,-(.47*rise+.22*Math.sin(a)+yaw),0,'YXZ');
+        camera.rotation.set(-.04-.10*rise+pitch,-(.13*rise+yaw),0,'YXZ');
       }else{
         camera.position.set(p.x,1.66,-p.d);camera.rotation.set(p.pitch,-p.yaw,0,'YXZ');
         frame.worldEye.copy(A03_ANCHOR).add(scratch.copy(camera.position).applyMatrix4(STATION_ORIENT).multiplyScalar(STATION_METRE));

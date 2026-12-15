@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { ARRIVAL_SECONDS, HOMEPORT_SYSTEM, HOMEPORT_BERTH, createHomeportApproach, arrivalStage } from './homeport-approach.js';
 import { pointShip } from './sky-navigation.js';
-import { createA03Station } from './a03-station.js';
+import { createHomeportVisit } from './homeport-visit.js';
 import { walkCommand } from './homeport-walk-hud.js';
 import { AutoTourScheduler } from './sightseeing-manager.js';
 
@@ -37,14 +37,14 @@ for (const method of methods.slice()) {
     methods.push(ref[1] + '() { throw new Error("Unexpected unrelated path ' + ref[1] + '"); }');
   }
 }
-const fixture = new Function('createA03Station', 'THREE', 'ARRIVAL_SECONDS', 'HOMEPORT_SYSTEM', 'HOMEPORT_BERTH',
+const fixture = new Function('createHomeportVisit', 'THREE', 'ARRIVAL_SECONDS', 'HOMEPORT_SYSTEM', 'HOMEPORT_BERTH',
   'createHomeportApproach', 'arrivalStage', 'pointShip', 'return class {\n' + methods.join('\n') + `
   setImpulse(n) { this.impulse = n; }
   getStatus() { return this.getHomeportArrival(); }
   setCameraMode(m) { this.cameraMode = m; }
   advance(dt) { this.#sampleHomeportArrival(dt); }
   rawWarp() { return this.#startWarpFlight('homeport-interior', 0xfff2dc); }
-}`)(createA03Station, THREE, ARRIVAL_SECONDS, HOMEPORT_SYSTEM, HOMEPORT_BERTH, createHomeportApproach, arrivalStage, pointShip);
+}`)(createHomeportVisit, THREE, ARRIVAL_SECONDS, HOMEPORT_SYSTEM, HOMEPORT_BERTH, createHomeportApproach, arrivalStage, pointShip);
 
 function makeScene() {
   const ring = new THREE.Group();
@@ -252,3 +252,74 @@ for (const shuttle of [false,true]) {
   assert.equal(port.disembarkHomeport(), false, 'no A03 entry for twin-arc or shuttle');
 }
 console.log('PASS · manual + guided service locks, metre walk and scripted return, no ship theft, camera restore, fresh repeat, twin-arc/shuttle denied');
+
+// The same HUD command whitelist used by pointer/touch. Neither setting a
+// destination nor booking a seat bypasses a door, walking distance or stop.
+for (const [aspect, reduced] of [[16/9,false],[390/844,true]]) {
+  const p = makeScene();
+  assert.ok(p.prepareHomeportArrival() && p.launchHomeportArrival());
+  const tick = n => { for (let i = 0; i < n * 60; ++i) p.advance(1/60); };
+  tick(32);
+  p.togglePortDock();
+  p.camera.aspect = aspect;
+  assert.ok(p.disembarkHomeport(reduced));
+  const route = p.homeportArrival;
+  const before = p.shipPos.clone();
+  const visit = route.visit;
+  const state = () => visit.read();
+  const act = op => assert.ok(walkCommand(p,op),op+' should be offered');
+  const deny = op => assert.equal(walkCommand(p,op),false,op+' should be denied');
+  deny('select'); deny('board'); deny('inspect');
+  act('platform'); tick(2); act('pause'); tick(1);
+  assert.ok(state().d > 3 && state().d < 5);
+  act('platform'); tick(8);
+  act('select'); deny('board'); deny('select');
+  tick(5); assert.equal(state().rail.phase,'ready');
+  act('board'); deny('off'); deny('ship'); deny('return');
+  assert.equal(p.reboardHomeport(),false);
+  tick(12);
+  assert.ok(state().rail.aboard && Math.abs(state().rail.progress-.5)<.001);
+  const midway = route.worldEye.clone();
+  visit.walker.key('KeyS',true);
+  tick(13);
+  assert.ok(route.worldEye.distanceTo(midway) > 30);
+  const arrived = route.worldEye.clone();
+  act('off'); deny('off'); deny('ship'); deny('reserve'); deny('inspect'); deny('return');
+  tick(.5);
+  assert.equal(state().transfer.station,'b07');
+  assert.ok(route.worldEye.distanceTo(arrived) < .002, 'door pose joins the platform without a skyline jump');
+  assert.equal(state().transfer.d,0);
+  assert.equal(p.reboardHomeport(),false);
+  let room, eye;
+  const r = {autoClear:true,clearDepth(){},render(s,c){room=s;eye=c;}};
+  visit.draw(r);
+  assert.equal(room.name,'B07_LakesideTransfer');
+  assert.ok(room.getObjectByName('Lake_Window').material.transparent);
+  assert.ok(r.autoClear && eye.aspect===aspect);
+  const trace = room.getObjectByName('Ice_Observed_Trace');
+  const booking = room.getObjectByName('A03_Reservation_Trace');
+  const initial=trace.material, grey=booking.material;
+  act('lookout'); tick(5);
+  assert.ok(state().transfer.atDesk);
+  const gaze = eye.getWorldDirection(new THREE.Vector3());
+  const line = new THREE.Vector3(2.5,1.9,-8.4).sub(eye.position).normalize();
+  assert.ok(gaze.dot(line)>.99,'the guided walk must finish facing the board, not the wall');
+  deny('reserve');
+  assert.equal(visit.transferCommand('reserve'),false);
+  act('inspect'); tick(.1);
+  assert.notEqual(trace.material,initial);
+  deny('inspect'); deny('return');
+  act('reserve'); tick(.1);
+  assert.notEqual(booking.material,grey);
+  deny('reserve'); deny('return');
+  act('door'); tick(5); act('return'); deny('off');
+  tick(25); act('off'); tick(.5);
+  assert.equal(state().transfer.station,'a03');
+  assert.ok(state().atLookout && !state().rail.aboard && state().rail.completed===2);
+  assert.ok(before.equals(p.shipPos) && p.dockedAtPort);
+  deny('ship'); act('gate'); tick(8); act('ship');
+  assert.equal(room.children.length,0);
+  assert.match(p.togglePortDock(),/已释放/);
+  assert.deepEqual(p.archiveStore.ports,['homeport'],'reading the board is not a delivery');
+}
+console.log('PASS · desktop + portrait A03 → board → B07 → inspect and reserve → A03 → ship → release; no automatic delivery');
