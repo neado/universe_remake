@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "candidateSHA256": "30dfc5c982235c4eadb9369ab872a443680cf2de2833814e300712db2796704c",
+  "images": [
+    {
+      "name": "ATLAS-DRIFT-B07-01-hall.jpg",
+      "bytes": 111148,
+      "sha256": "bd1e4b14f3c6298605d762eaeef90930c86e4af278213d1bb8d52e8bff6348d7",
+      "pixels": [
+        1536,
+        864
+      ]
+    },
+    {
+      "name": "ATLAS-DRIFT-B07-02-terminal.jpg",
+      "bytes": 83527,
+      "sha256": "48b17e22dc50e99afbfa4732ced4e5bce01a9edaa3bfc0ba4d796d728e8125f4",
+      "pixels": [
+        1536,
+        864
+      ]
+    }
+  ],
+  "visualOnly": true,
+  "browserHealthVerified": true,
+  "fullBrowserGameplay": false,
+  "previewStartupState": "WAITING_FOR_BROWSER_HEALTH",
+  "startupSeconds": 0.504,
+  "browserReportedSeconds": 0.188,
+  "localVerifySeconds": 0.001,
+  "entryFailureBeforeHoldingSession": "net::ERR_CONNECTION_REFUSED on browser after launcher exited",
+  "sameFrameContentAsPriorOutputs": "Fresh files streamed and checked; deterministic images match earlier same-camera bytes."
+}

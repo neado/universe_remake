@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新版 B07 场景预览</title>
+<style>body{background:#070e18;color:#dceef8;margin:0;padding:12px;font:16px system-ui}main{max-width:1400px;margin:auto}header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}b{font-size:20px}button,a{font:inherit;background:#182f42;color:#eaf9ff;border:1px solid #587886;padding:7px 12px;border-radius:6px;text-decoration:none;cursor:pointer}canvas{width:100%;height:auto;background:#132332;display:block;border:1px solid #304758}small{color:#a1b3bf}</style>
+<main><header><b>新版 B07 场景预览</b><button id="hall">大厅</button><button id="terminal">线路板</button><a id="shot" download>保存当前 JPEG</a><span id="state" role="status">正在加载实际场景…</span></header>
+<canvas id="capture" width="1536" height="864" aria-label="B07 真正三维模型画面"></canvas><small>本页用冻结试玩包内的建模函数和真实第一人称相机渲染。未加载窗外母港或模拟完整动线。</small></main>
+<script src="./frozen-room.js"></script><script type="module">
+import * as T from './three.module.js';
+const module=globalThis.ATLAS_B07_RECOVERED;
+const status=document.getElementById('state'), out=document.getElementById('capture'), a=document.getElementById('shot');
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(1);renderer.setSize(out.width,out.height);
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.20;
+renderer.setClearColor(0x122b40,1);
+const room=module.makeHall({Scene:T.Scene,Camera:T.PerspectiveCamera,Mesh:T.Mesh,Box:T.BoxGeometry,Torus:T.TorusGeometry,
+  Standard:T.MeshStandardMaterial,Basic:T.MeshBasicMaterial,Point:T.PointLight,Hemi:T.HemisphereLight});
+const c=out.getContext('2d');
+const views={
+  hall:{x:-.45,d:.75,yaw:.06,pitch:.015,seen:false,booked:false,title:'01  临窗换乘大厅'},
+  terminal:{x:.47,d:7.85,yaw:1.26,pitch:-.105,seen:true,booked:true,title:'02  冰料线路板 · 已核对、回程已预约'}
+};
+let url=null, seq=0;
+function render(id){
+ const view=views[id], stamp=++seq;
+ room.pose(view,out.width/out.height);
+ renderer.clear(true,true,true);room.draw(renderer);
+ c.clearRect(0,0,out.width,out.height);c.drawImage(renderer.domElement,0,0);
+ const g=c.createLinearGradient(0,0,0,170);g.addColorStop(0,'rgba(3,12,20,.8)');g.addColorStop(1,'rgba(3,12,20,0)');c.fillStyle=g;c.fillRect(0,0,out.width,170);
+ c.textBaseline='top';c.fillStyle='#a9e4ef';c.font='600 25px system-ui, sans-serif';c.fillText('ATLAS DRIFT  /  B07',34,26);
+ c.fillStyle='#f3fbff';c.font='700 43px system-ui, sans-serif';c.fillText(view.title,33,66);
+ c.fillStyle='rgba(4,14,23,.94)';c.fillRect(0,out.height-56,out.width,56);
+ c.fillStyle='#d4e6ed';c.font='500 23px system-ui, sans-serif';c.fillText('新版 B07 场景预览，非完整实机动线 · 冻结候选 __CANDIDATE__',34,out.height-42);
+ status.textContent='已渲染：'+view.title;
+ a.download='ATLAS-DRIFT-B07-'+id+'.jpg';
+ // Data URL, not a download service or a write to the game zip.
+ a.href='#export';
+ a.onclick=event=>{event.preventDefault(); exportFrame(id).then(()=>{status.textContent='已导出：'+view.title;}).catch(failed);};
+}
+const mark='__TOKEN__';
+function failed(error){status.textContent='导出失败：'+error.message;}
+async function exportFrame(id){
+  const img=await new Promise(resolve=>out.toBlob(resolve,'image/jpeg',.90));
+  if(!img)throw new Error('WebGL 未返回画面');
+  const reply=await fetch('./frame/'+id+'?token='+mark,{method:'POST',body:img});
+  if(!reply.ok)throw new Error('HTTP '+reply.status);
+}
+async function exportPair(){
+  const start=performance.now();
+  const check=await fetch('./healthz',{cache:'no-store'});
+  const ready=check.ok&&await check.json();
+  if(ready?.token!==mark||ready.format!=='atlas-private-capture')throw new Error('浏览器未连到本轮私有预览');
+  for(const id of ['hall','terminal']){render(id);await exportFrame(id);}
+  const r=await fetch('./finish?token='+mark,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({browserMs:Math.round(performance.now()-start)})});
+  if(!r.ok)throw new Error('未能确认两张 JPEG');
+  status.textContent='两张 JPEG 已导出并验签';
+}
+document.getElementById('hall').onclick=()=>render('hall');
+document.getElementById('terminal').onclick=()=>render('terminal');
+render('hall');
+if(new URL(location.href).searchParams.get('capture')==='all') exportPair().catch(failed);
+</script></html>

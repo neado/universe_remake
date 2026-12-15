@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "expectedContractSHA256": "e46046a14a1fb6acfb8422a2d575768ead5a57ce6862ca8c986611b7e396f1e7",
+  "expectedManifestSHA256": "ff79f85065c5a886c4df42603c9ef6f84c5ee65716b7fb7098d2459fcc454dcc",
+  "trustedQuickGate": {
+    "savedA03ActualTrainAndCamera": true,
+    "B07Geometry": true,
+    "actionGuards": true,
+    "noNewStorageOrNetwork": true,
+    "originalA03CameraEqual": true
+  },
+  "trustedOutsideArchiveQuickGateSeconds": 0.937,
+  "sealSeconds": 0.886,
+  "dataOnlyRestoration": {
+    "status": "PASS",
+    "restoredMembers": 6,
+    "verifiedCandidateMembers": 47,
+    "manifestSHA256": "ff79f85065c5a886c4df42603c9ef6f84c5ee65716b7fb7098d2459fcc454dcc",
+    "executedBundleCode": false,
+    "timingSeconds": 0.958
+  },
+  "verifiedOriginalBytes": {
+    "base": {
+      "name": "ATLAS-DRIFT-\u6574\u5408\u8bd5\u73a9-20261215.zip",
+      "bytes": 33359936,
+      "sha256": "d3b027b70b022b21aa8383813be8657569f2a7dbfc93b65363940d1557188360"
+    },
+    "candidate": {
+      "name": "ATLAS-DRIFT-recovered-B07-candidate.zip",
+      "bytes": 33365448,
+      "sha256": "30dfc5c982235c4eadb9369ab872a443680cf2de2833814e300712db2796704c"
+    },
+    "source": {
+      "name": "ATLAS-DRIFT-recovered-B07-source-checkpoint.tar.gz",
+      "bytes": 10086,
+      "sha256": "5649d8fa480ae4e9cc09af1b01f152ca52c25b7d85a9ff912c86026a49ef008e"
+    }
+  },
+  "changedMembers": [
+    "explore/atlas-explore.html"
+  ],
+  "neverExecutedArchiveCode": true,
+  "fullBrowserGameplay": false
+}

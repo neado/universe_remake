@@ -1,0 +1,1 @@
+{"status": "PASS", "cases": ["foreign lease not stopped", "observational ownership never stops", "different output roots contend on one fixed OS/runtime lock", "no use of shared preview port in this test"]}
