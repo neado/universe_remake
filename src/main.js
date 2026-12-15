@@ -1,4 +1,5 @@
 import './styles.css';
+import { linkPrompt, occupied, tickLunarLink, useLunarLink } from './lunar-link.js';
 import { installVoyage } from './ui/voyage.js';
 import { installLightChase } from './ui/light-chase.js';
 import { REMNANT } from './remnant-flight.js';
@@ -1206,7 +1207,7 @@ function updateApproachHUD() {
   };
   byId('expedition-weather').hidden = !surface || Boolean(route);
   byId('expedition-weather').disabled = airless;
-  byId('expedition-portrait').hidden = !surface || Boolean(route);
+  byId('expedition-portrait').hidden = !surface || Boolean(route) || ridingLunarLink();
   const follow = byId('follow-view');
   follow.hidden = !surface || !!state.portrait || !!route || state.player.flying || state.player.camera !== 'third';
   if (follow.value !== state.followMode) follow.value = state.followMode;
@@ -1254,6 +1255,7 @@ byId('pose-view').addEventListener('change', event => {
 });
 
 function togglePortrait() {
+  if (ridingLunarLink()) return;
   if (state.view !== 'surface' || state.player.flying || state.paused) return;
   state.player.camera = 'third';
   state.survey.navigate = false;
@@ -1763,7 +1765,31 @@ function findMarker(type) {
   return state.markers.find(marker => marker.type === type && marker.active);
 }
 
+function activeLunarLink() {
+  return state.view === 'surface' && state.surfaceTarget?.id === 'moon' && !state.approach
+    ? scene.getLunarLink() : null;
+}
+
+function ridingLunarLink() {
+  return occupied(activeLunarLink());
+}
+
+function lunarShuttle() {
+  const link = activeLunarLink();
+  if (!link || state.paused || state.course || state.portrait || state.player.flying || state.survey.syncing) return;
+  if (!useLunarLink(link,state.player,state.motion,reduceFlightMotion())) return;
+  cancelMove(state.motion);
+  held.clear();
+  state.survey.navigate = false;
+  state.motion.gesture = null;
+  state.motion.mode = '接驳';
+  audio.play('ui');
+  updateSurveyHUD();
+  requestAppFrame();
+}
+
 function fieldInput(action) {
+  if (ridingLunarLink()) return;
   const field = state.survey;
   if (state.view !== 'surface' || !field || state.approach || state.paused || state.portrait) return;
   if (state.course) {
@@ -1806,6 +1832,7 @@ function fieldInput(action) {
 }
 
 function fieldBoard() {
+  if (ridingLunarLink()) return;
   if (state.view !== 'surface' || !state.survey || state.approach || state.portrait) return;
   if (state.course) { toggleCourse(); return; }
   if (siteDistance(state.player, state.survey.sites[0]) <= 10) boardShip();
@@ -1828,6 +1855,24 @@ function updateSurveyHUD() {
   };
   updateMovementHUD();
   if (!charge.hidden) charge.querySelector('progress').value = state.oxygen;
+  const link = activeLunarLink();
+  const prompt = !state.course && !field.syncing && !state.motion.airborne && linkPrompt(link,state.player);
+  const shuttle = byId('lunar-link');
+  shuttle.hidden = !prompt;
+  if (prompt) {
+    shuttle.disabled = !!prompt.disabled || state.motion.slide > 0 || state.motion.dash > 0;
+    text(shuttle.querySelector('span'),prompt.text);
+  }
+  if (occupied(link)) {
+    tools.hidden = byId('survey-course').hidden = true;
+    byId('survey-next').hidden = byId('survey-align').hidden = byId('survey-companion').hidden = true;
+    text(byId('survey-sector'), '月球 · 弦桥接驳');
+    text(byId('survey-count'), 'L1');
+    text(byId('survey-title'), link.stops[link.dest].name);
+    text(byId('survey-distance'), link.phase === 'arrived' ? '已停稳' : '');
+    text(byId('survey-copy'), link.dest ? '下车探访双弧干涉阵，再乘原车返航' : '下车后按 X 或点登舰，再选择起飞');
+    return;
+  }
   if (state.course) {
     byId('survey-next').hidden = false;
     byId('survey-align').hidden = byId('survey-companion').hidden = true;
@@ -2480,6 +2525,7 @@ function revealSignal() {
 function interact() { fieldInput('use'); }
 
 function boardShip() {
+  if (ridingLunarLink()) return false;
   if (state.view !== 'surface' || state.player.flying || state.paused) return false;
   const ship = findMarker('ship');
   if (!ship || Math.hypot(state.player.x - ship.x, state.player.z - ship.z) > 12) {
@@ -2834,6 +2880,7 @@ function performAction(action) {
     case 'companion': fieldInput('companion'); break;
     case 'survey-next': fieldInput('use'); break;
     case 'walk-home': fieldBoard(); break;
+    case 'lunar-link': lunarShuttle(); break;
     case 'field-view': toggleCamera(); break;
     case 'tone-0': case 'tone-1': case 'tone-2': fieldInput(Number(action.at(-1))); break;
     case 'close-align': fieldInput('close'); break;
@@ -2925,6 +2972,7 @@ function resetGroundMotion() {
 }
 
 function toggleCourse() {
+  if (ridingLunarLink()) return;
   if (state.view !== 'surface' || state.paused || state.approach || state.portrait) return;
   const p = state.player;
   if (state.course) {
@@ -3003,6 +3051,7 @@ function updateMovementHUD() {
 }
 
 function movementAction(code) {
+  if (ridingLunarLink()) return;
   if (state.view !== 'surface' || state.approach || state.paused || !state.motion) return;
   if (state.portrait) togglePortrait();
   if (state.survey.syncing) state.survey.syncing = false;
@@ -3024,6 +3073,9 @@ function runGround() {
   if (state.portrait && manual) togglePortrait();
   if (state.portrait) return;
   const dt = state.surfaceDelta;
+  const link = activeLunarLink();
+  tickLunarLink(link,p,dt);
+  if (occupied(link)) return;
   const guided = state.survey.navigate && !manual;
   const x = p.x, z = p.z;
   advanceSurvey(state.survey, p, dt, manual, reduceFlightMotion());
@@ -3142,7 +3194,7 @@ function updateWaypoint() {
   const field = state.survey;
   const visible = state.view === 'surface' && field && (field.step || field.navigate)
     && !state.approach && !state.course && !state.portrait && !state.player.flying
-    && !state.paused && !field.syncing && !state.voyage;
+    && !state.paused && !field.syncing && !state.voyage && !ridingLunarLink();
   waypoint.hidden = !visible;
   if (!visible) return;
   const target = field.navigate === 'ship' ? field.sites[0] : nextSite(field);
@@ -3603,6 +3655,7 @@ document.addEventListener('keydown', event => {
       changeFollow(event.code === 'KeyN' ? 'rear' : null);
       return;
     }
+    if (event.code === 'KeyY') { lunarShuttle(); return; }
     if (event.code === 'KeyT') { toggleCourse(); return; }
     if (event.code === 'KeyF' && state.course) { resetCourse(true); return; }
     if (['Space','KeyR','KeyZ','ControlLeft','ControlRight'].includes(event.code)) movementAction(event.code);
