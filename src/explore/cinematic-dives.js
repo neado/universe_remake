@@ -235,6 +235,30 @@ function finalizeDivePose(meta, u, pts, lookTarget, opts, THREE) {
   };
 }
 
+// Keep the whole corona rail in the planet's launch frame, not just the
+// first two points. Resolve positions by value: a live orbit at 50x would
+// spin the camera through the system. Other tours still use live anchors.
+export function captureWonderDiveLaunch(mode, ctx = {}) {
+  if (mode !== 'supergiant-corona-skim') return null;
+  const star = resolveAnchor(ctx, 'bet-star', [0, 20, -320]);
+  const hot = resolveAnchor(ctx, 'bet-hotjup', [-960, -18, 220]);
+  const radial = sub(hot, star);
+  // The authored rail starts on the star-to-planet bearing (-960, +540) in XZ.
+  const yaw = Math.atan2(radial.z, radial.x) - Math.atan2(540, -960);
+  const cos = Math.cos(yaw), sin = Math.sin(yaw);
+  const offset = (x, y, z) => v3(x * cos - z * sin, y, x * sin + z * cos);
+  const pts = [
+    add(hot, offset(-120, 95, 165)),
+    lerpV(hot, star, 0.34),
+    add(star, offset(-480, 115, 420)),
+    add(star, offset(-120, 48, 595)),
+    add(star, offset(360, -24, 515)),
+    add(star, offset(620, 92, 165)),
+    add(star, offset(460, 225, -420)),
+  ];
+  return { THREE: ctx.THREE, coronaFrame: { star, hot, pts } };
+}
+
 /**
  * 采样全星系奇观专属电影俯冲航线。
  * @param {string} systemId 星系 ID
@@ -385,26 +409,17 @@ export function sampleWonderDive(systemId, mode, uRaw, ctx = {}) {
     camSide = 1.9;
     lookTarget = add(c, v3(0, 32 * Math.cos(u * Math.PI * 1.3), 0));
   } else if (resolvedMode === 'supergiant-corona-skim') {
-    // 参宿四红超巨星日冕掠影 (bet-star: [0, 20, -320], r=248; bet-hotjup: [-960, -18, 220])
-    // 严格保持 >= 560 单位安全日冕净空，从热木星侧切入宏大红超巨星沸腾对流弧面
-    const c = resolveAnchor(ctx, 'bet-star', [0, 20, -320]);
-    const hotJup = resolveAnchor(ctx, 'bet-hotjup', [-960, -18, 220]);
-    pts = [
-      add(hotJup, v3(-120, 95, 165)),
-      lerpV(hotJup, c, 0.34),
-      add(c, v3(-480, 115, 420)),
-      add(c, v3(-120, 48, 595)),
-      add(c, v3(360, -24, 515)),
-      add(c, v3(620, 92, 165)),
-      add(c, v3(460, 225, -420)),
-    ];
+    // 参宿四红超巨星日冕掠影，保持距星心至少 560 单位。
+    const frame = ctx.coronaFrame ?? captureWonderDiveLaunch(resolvedMode, ctx).coronaFrame;
+    pts = frame.pts;
     fov = 54 + 18 * Math.exp(-Math.pow((u - 0.50) / 0.24, 2));
     bank = -0.34 * Math.sin(u * Math.PI * 1.35);
     thrustBoost = 0.58 + 0.40 * Math.sin(u * Math.PI);
     camDist = 13.2;
     camElev = 2.5;
     camSide = -2.3;
-    lookTarget = lerpV(hotJup, c, smoothstep(u, 0.08, 0.32));
+    // Hand off to the star before the ship overtakes the aim point and the camera flips back.
+    lookTarget = lerpV(frame.hot, frame.star, smoothstep(u, 0.02, 0.14));
   } else if (resolvedMode === 'trappist-resonance-run') {
     // TRAPPIST-1 共振七星连珠巡游：从宜居海星 e 切入，穿掠内星 b、超冷红矮主星安全弧线与暮光荒漠 d
     const star = resolveAnchor(ctx, 'tr1-star', [0, 12, -240]);

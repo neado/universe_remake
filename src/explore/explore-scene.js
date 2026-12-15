@@ -32,6 +32,7 @@ import {
   DIVE_MODES,
   getSystemDefaultDive,
   listSystemDiveModes,
+  captureWonderDiveLaunch,
   sampleWonderDive,
   getBodyShowcaseMeta,
   sampleBodyShowcase,
@@ -6838,7 +6839,9 @@ export class ExploreScene {
       : getSystemDefaultDive(this.currentSystemId);
     if (!resolved) return false;
     const meta = DIVE_MODES[resolved];
-    const pose = sampleWonderDive(this.currentSystemId, resolved, 0, this.#getWonderDiveContext());
+    const ctx = this.#getWonderDiveContext();
+    const launch = captureWonderDiveLaunch(resolved, ctx);
+    const pose = sampleWonderDive(this.currentSystemId, resolved, 0, launch ?? ctx);
     if (!pose) return false;
 
     this.colonyView = null;
@@ -6864,6 +6867,7 @@ export class ExploreScene {
       paused: false,
       fov: pose.fov || 56,
     };
+    if (launch) this.wonderDive.launch = launch;
     this.#applyWonderDivePose(pose);
     this.camera.position.copy(pose.camWorld);
     this._camLookTarget.copy(pose.lookWorld);
@@ -6901,7 +6905,9 @@ export class ExploreScene {
     if (!resolved) return null;
     const meta = DIVE_MODES[resolved];
     const clamped = THREE.MathUtils.clamp(Number(u) || 0, 0, 1);
-    const pose = sampleWonderDive(targetSys, resolved, clamped, this.#getWonderDiveContext());
+    const ctx = this.#getWonderDiveContext();
+    const launch = captureWonderDiveLaunch(resolved, ctx);
+    const pose = sampleWonderDive(targetSys, resolved, clamped, launch ?? ctx);
     if (!pose) return null;
 
     this.colonyView = null;
@@ -6925,6 +6931,7 @@ export class ExploreScene {
       paused: true,
       fov: pose.fov || 58,
     };
+    if (launch) this.wonderDive.launch = launch;
     this.#applyWonderDivePose(pose);
     this.camera.position.copy(pose.camWorld);
     this._camLookTarget.copy(pose.lookWorld);
@@ -9999,7 +10006,7 @@ export class ExploreScene {
       if (!this.wonderDive.paused) {
         this.wonderDive.u = Math.min(1.0, this.wonderDive.u + Math.min(0.12, rawDt) / (this.wonderDive.dur || 17.0));
       }
-      const diveCtx = this.#getWonderDiveContext();
+      const diveCtx = this.wonderDive.launch ?? this.#getWonderDiveContext();
       let pose = null;
       if (this.wonderDive.bodyId) {
         const bodySpec = diveCtx.wonders.find((w) => w.id === this.wonderDive.bodyId);
