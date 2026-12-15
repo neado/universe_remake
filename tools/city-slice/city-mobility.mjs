@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {advance,FIXTURES} from './journey.mjs';
+import { CITY_TRANSIT_FINISH as rail } from './city-crystal-materials.mjs';
 
 // Optional local transport, not the arena collider or progress authority.
 // The swept disc contains the complete standing board at any facing.
@@ -107,12 +108,12 @@ function projectedGrip(coords,outer){
 }
 export function buildCityGlide(){
   const root=new THREE.Group();root.name='Tide / fold standing hover';
-  const pale=make('#e9e6d8',{metalness:.16,roughness:.31}),
-    paleEdge=make('#b7c2bc',{metalness:.20,roughness:.43}), cut=make('#4e6770',{metalness:.19,roughness:.49}),
-    rest=make('#273c42',{roughness:.94}), trace=new THREE.MeshBasicMaterial({color:'#aed6d2'}),
-    field=new THREE.MeshBasicMaterial({color:'#b1d8df',transparent:true,opacity:.32,depthWrite:false,side:THREE.DoubleSide});
-  const fieldEdge=new THREE.MeshBasicMaterial({color:'#c4edec',transparent:true,opacity:.55,depthWrite:false,side:THREE.DoubleSide});
-  const skimMat=new THREE.MeshBasicMaterial({color:'#92cbd3',transparent:true,opacity:.24,depthWrite:false,side:THREE.DoubleSide});
+  const pale=make(rail.pearl,{metalness:.16,roughness:.34}),
+    paleEdge=make(rail.silver,{metalness:.20,roughness:.43}), cut=make(rail.azure,{metalness:.19,roughness:.49}),
+    rest=make(rail.smoke,{roughness:.94}), trace=new THREE.MeshBasicMaterial({color:rail.signal}),
+    field=new THREE.MeshBasicMaterial({color:rail.signal,transparent:true,opacity:.29,depthWrite:false,side:THREE.DoubleSide});
+  const fieldEdge=new THREE.MeshBasicMaterial({color:rail.softSignal,transparent:true,opacity:.47,depthWrite:false,side:THREE.DoubleSide});
+  const skimMat=new THREE.MeshBasicMaterial({color:rail.signal,transparent:true,opacity:.21,depthWrite:false,side:THREE.DoubleSide});
   const msh=(name,geom,mat,x=0,y=0,z=0,parent=root)=>{
     const m=new THREE.Mesh(geom,mat);m.name=name;m.position.set(x,y,z);parent.add(m);return m;
   };
@@ -145,7 +146,7 @@ export function buildCityGlide(){
     root.rotation.y=g.riding?yaw:g.yaw;
     energy.visible=g.riding;
     // Keep the surface a steady height so the user's feet have a real frame.
-    skimMat.opacity=g.riding?.29:.15;
+    skimMat.opacity=g.riding?.23:.12;
   }
   update(createCityGlide());
   return {root,update};

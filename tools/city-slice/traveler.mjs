@@ -3,8 +3,9 @@ import { anatomicalSections } from './traveler-anatomy.mjs';
 import { jacketSurface, makeClothLimb, makeFiberLob } from './traveler-tailoring.mjs';
 import { civicWeave } from './traveler-weave.mjs';
 
-// Local, textureless civilian transit clothing; no combat/EVA rig dependency.
+// Original same-pigment civilian nanocell garment, not an EVA rig.
 export const TRAVELER_HEIGHT=1.765;
+export const CIVIC_NANO_TINT=0xd3ccc0;
 export const CIVIC_GRIP=Object.freeze({x:.176,y:.887,z:.235});
 const FORWARD=new T.Vector3(0,0,1);
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -16,17 +17,17 @@ export function travelerStride(speed){
 }
 export function approachTravelerYaw(current,target,seconds){
   const dt=clamp(seconds,0,.05), difference=Math.atan2(Math.sin(target-current),Math.cos(target-current));
-  const step=clamp(difference*(1-Math.exp(-dt*15)),-dt*7,dt*7);
+  const speed=5.1+1.65*clamp(Math.abs(difference)/Math.PI,0,1);
+  const step=clamp(difference*(1-Math.exp(-dt*13)),-dt*speed,dt*speed);
   return Math.atan2(Math.sin(current+step),Math.cos(current+step));
 }
 const swatch={
-  textile:'#ffffff', trouser:'#6b7f8d', lining:'#536d7b', inside:'#918d80',
-  piping:'#b49b70', facing:'#d8cbb3', selvedge:'#b5b2a6', shoe:'#86877b', sole:'#454e50',
+  textile:CIVIC_NANO_TINT, suitEdge:CIVIC_NANO_TINT, sole:CIVIC_NANO_TINT,
   skin:'#c39884', face:'#ffffff', eye:'#ffffff', iris:'#697b68',
   pupil:'#2d332d', brow:'#8d7663', hair:'#ffffff', lash:'#594a43',
 };
-const skinBase=new T.Color('#cea38c'),lipColor=new T.Color('#ae6869'),shadowColor=new T.Color('#916356');
-const eyeWhite=new T.Color('#d2cbbd'),irisWarm=new T.Color('#697a5f'),irisDark=new T.Color('#30392e');
+const skinBase=new T.Color('#cfa58f'),lipColor=new T.Color('#ae7372'),shadowColor=new T.Color('#956f61');
+const eyeWhite=new T.Color('#d8cec1'),irisWarm=new T.Color('#6d7c67'),irisDark=new T.Color('#33392f');
 function decodeSection(name,pigment){
   const data=anatomicalSections[name];
   const p=atob(data.positions),f=atob(data.indices),xyz=[],index=[],colors=[];
@@ -49,19 +50,24 @@ function decodeSection(name,pigment){
       point[1]-=.047*below*below;
       point[0]*=1-.30*below;
       point[2]=-.028+(point[2]+.028)*(1-.28*below);
-      // A slight relaxed lift at the mouth corners, with a closed lip line.
-      if(point[2]>.075){
-        const atCorner=Math.exp(-(((Math.abs(point[0])-.022)/.010)**2)-(((point[1]-1.564)/.011)**2));
-        point[1]+=.0026*atCorner;
-        const mid=Math.exp(-((point[0]/.026)**2)-(((point[1]-1.563)/.010)**2));
-        point[2]-=.0009*mid;
-        point[1]+=.00065*mid*Math.tanh(point[0]*43);
-      }
+      // Sculpt cheek plane, jaw angle and lip contours in actual geometry.
+      // Regions fade well before the eye alignment or skull/hair anchors.
+      const [x,y,z]=point,front=clamp((z-.047)/.047,0,1),g=(u,w)=>Math.exp(-((u/w)**2));
+      const cheek=g(Math.abs(x)-.053,.021)*g(y-1.602,.022);
+      const jaw=g(Math.abs(x)-.049,.029)*g(y-1.552,.025);
+      const mouth=g(x,.024)*g(y-1.563,.009);
+      const corner=g(Math.abs(x)-.020,.009)*g(y-1.564,.011);
+      const philtrum=g(x,.012)*g(y-1.577,.010);
+      point[0]*=1+front*(.022*cheek-.041*jaw);
+      point[2]+=front*(.0030*cheek-.0021*jaw+.0028*mouth-.0011*philtrum);
+      point[1]+=front*(.0014*corner+.0006*mouth*Math.tanh(x*40)-.0007*jaw);
     }
     if(name==='hand'){
-      const finger=clamp((-point[1]-.045)/.092,0,1);
-      point[2]+=.013*finger*finger;
-      point[0]*=1-.07*finger;
+      const finger=clamp((-point[1]-.045)/.092,0,1),fan=clamp((point[0]+.024)/.053,0,1);
+      // Individual curl increases toward the ulnar side, not a pinched mitt.
+      point[2]+=(.010+.008*fan)*finger*finger;
+      point[1]+=.0031*fan*finger*finger;
+      point[0]*=1-.072*finger;
     }
     xyz.push(...point);
     if(pigment)colors.push(...pigment(point,i/6).toArray());
@@ -93,25 +99,25 @@ function rings(rows,n=14){
 const sharp=.0003;
 function soleGeo(isSole=false){
   return rings(isSole?[
-    [0,sharp,sharp,.046],[.004,.057,.118,.046],[.016,.058,.118,.046],[.023,sharp,sharp,.045],
+    [0,sharp,sharp,.049],[.003,.054,.117,.046],[.012,.055,.117,.046],[.019,sharp,sharp,.047],
   ]:[
-    [.015,sharp,sharp,.046],[.020,.056,.115,.046],[.056,.055,.111,.045],
-    [.074,.049,.090,.032],[.108,.039,.050,-.003],[.122,.035,.038,-.008],[.123,sharp,sharp,-.007],
+    [.013,sharp,sharp,.046],[.017,.053,.114,.046],[.040,.053,.109,.045],
+    [.065,.047,.082,.026],[.089,.038,.052,.003],[.105,.036,.039,-.006],[.110,sharp,sharp,-.007],
   ],18);
 }
 export function createCityTraveler(){
   const root=new T.Group(),body=new T.Group(),head=new T.Group(),upper=new T.Group();
-  root.name='CityTraveler';body.name='FittedCivilianUniform';head.name='UncoveredHumanHead';root.userData.travelerConcept='adult-blonde-civic';
+  root.name='CityTraveler';body.name='QuartzNanocellTransitSuit';head.name='UncoveredHumanHead';root.userData.travelerConcept='adult-blonde-civic';
   root.add(body);body.add(upper,head);
   const maps=civicWeave();
   const mats=Object.fromEntries(Object.entries(swatch).map(([k,v])=>[k,new T.MeshStandardMaterial({
-    color:v,roughness:({eye:.58,face:.91,skin:.92,hair:.95,textile:.96,piping:.85,shoe:.83})[k]??.90,
+    color:v,roughness:({eye:.53,face:.91,skin:.92,hair:.95,textile:.96,suitEdge:.93,sole:1.0})[k]??.90,
     vertexColors:['face','eye','hair','textile'].includes(k),
     ...(['face','skin','hair','textile'].includes(k)?{metalness:0}:{}),
   })]));
-  mats.textile=new T.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:.95,
-    sheen:.25,sheenColor:new T.Color('#e5ded0'),sheenRoughness:.84,specularIntensity:.28,
-    ...maps,normalScale:new T.Vector2(.32,.32)});
+  mats.textile=new T.MeshPhysicalMaterial({color:CIVIC_NANO_TINT,vertexColors:true,roughness:.96,
+    sheen:.22,sheenColor:new T.Color(CIVIC_NANO_TINT),sheenRoughness:.89,specularIntensity:.22,
+    ...maps,normalScale:new T.Vector2(.22,.22)});
   function add(g,style,name,parent=body){
     const m=new T.Mesh(g,mats[style]);m.name=name;parent.add(m);return m;
   }
@@ -120,22 +126,22 @@ export function createCityTraveler(){
     m.position.set(x,y,z);m.scale.set(sx,sy,sz);return m;
   };
   add(rings([
-    [.810,sharp,sharp],[.830,.118,.077,-.003],[.878,.147,.093,-.004],[.940,.138,.091,-.003],
-    [.965,.123,.084,-.003],[.978,sharp,sharp,0],
-  ]),'trouser','HighWaistTrousers');
+    [.785,sharp,sharp],[.816,.125,.078,-.004],[.861,.145,.094,-.006],[.907,.143,.093,-.007],
+    [.951,.133,.085,-.007],[.974,sharp,sharp,-.006],
+  ]),'suitEdge','HighWaistTrousers');
   const mantle=[
-    [.890,.160,.113,-.008],[.914,.162,.115,-.006],[.952,.155,.111,-.003],
-    [.997,.137,.105,-.004],[1.063,.126,.099,-.007],[1.126,.133,.104,-.008],
-    [1.197,.145,.111,-.008],[1.257,.157,.109,-.009],[1.317,.167,.096,-.008],
-    [1.360,.174,.087,-.010],[1.394,.157,.076,-.011],[1.420,.107,.060,-.010],
+    [.892,.156,.111,-.008],[.919,.160,.114,-.006],[.959,.153,.110,-.006],
+    [1.002,.141,.104,-.004],[1.064,.134,.101,-.006],[1.126,.140,.105,-.008],
+    [1.197,.148,.110,-.010],[1.254,.156,.106,-.012],[1.316,.165,.094,-.012],
+    [1.354,.172,.088,-.013],[1.384,.156,.078,-.013],[1.418,.106,.060,-.010],
     [1.442,.059,.051,-.010],[1.450,.045,.047,-.010],[1.459,sharp,sharp,-.010],
   ];
   const tailored=jacketSurface(mantle);
   add(tailored.geometry,'textile','PearlTransitTextile',upper);
-  add(tailored.overlap,'facing','OffsetFoldedLapel',upper);
-  add(tailored.closure,'piping','TaperedWovenClosure',upper);
-  for(const dart of tailored.darts)add(dart,'selvedge','CurvedTailoringDart',upper);
-  add(tailored.hem,'inside','RecessedHangingHem',upper);
+  add(tailored.overlap,'suitEdge','OffsetFoldedLapel',upper);
+  add(tailored.closure,'suitEdge','TaperedWovenClosure',upper);
+  for(const dart of tailored.darts)add(dart,'suitEdge','CurvedTailoringDart',upper);
+  add(tailored.hem,'suitEdge','RecessedHangingHem',upper);
   // Soft stand collar fitted to the existing anatomical neckline.
   const collar=rings([
     [1.420,.071,.057,-.008],[1.429,.065,.053,-.008],[1.445,.057,.049,-.009],
@@ -147,14 +153,14 @@ export function createCityTraveler(){
     collarP.setY(i,collarP.getY(i)-.0105*Math.max(0,(z+.01)/.055)**1.2*Math.exp(-((x/.037)**2)));
   }
   collarP.needsUpdate=true;collar.computeVertexNormals();
-  add(collar,'lining','SoftLowCollar',upper);
+  add(collar,'suitEdge','SoftLowCollar',upper);
   // Reconstructed anatomical features from the CC0 base mesh. The face,
   // ears and neck are continuous geometry, with pigment at actual features.
   add(decodeSection('head',([x,y,z],i)=>{
     const t=(p,w)=>Math.exp(-((p/w)**2));const front=clamp((z-.048)*21,0,1);
-    const mouthCurve=1.563+.002*t(Math.abs(x)-.016,.011);
-    const lips=front*t(x,.024)*t(y-mouthCurve,.0055)*.66;
-    const cheeks=front*t(Math.abs(x)-.054,.020)*t(y-1.604,.020)*.19;
+    const mouthCurve=1.563+.0015*t(Math.abs(x)-.015,.012);
+    const lips=front*t(x,.024)*t(y-mouthCurve,.0057)*.58;
+    const cheeks=front*t(Math.abs(x)-.054,.020)*t(y-1.604,.025)*.17;
     const lid=front*t(Math.abs(x)-.031,.018)*t(y-1.635,.0065)*.064;
     const jaw=front*t(y-1.536,.018)*.13;
     const freckles=front*t(y-1.606,.016)*Math.max(0,Math.sin(i*87.196)-.81)*.25;
@@ -190,23 +196,23 @@ export function createCityTraveler(){
   }
   const hairPose=new T.Group();hairPose.name='SculptedBlondeLayers';head.add(hairPose);
   add(makeFiberLob(),'hair','LayeredBlondeLob',hairPose);
-  const L1=.430,L2=.421;
+  const L1=.419,L2=.404;
   const legs=[-1,1].map(side=>{
     const fabric=makeClothLimb('trouser',side);
     const calf=new T.Group();calf.name='TrouserCalf';body.add(calf);
     add(fabric.geometry,'textile','ContinuousTrouserTextile');
     const foot=new T.Group();foot.name='LowTransitBoot';body.add(foot);
-    add(soleGeo(false),'shoe','BootUpper',foot);add(soleGeo(true),'sole','ThinRubberSole',foot);
+    add(soleGeo(false),'suitEdge','BootUpper',foot);add(soleGeo(true),'sole','ThinRubberSole',foot);
     return {side,fabric,calf,foot};
   });
   const handGeometry=decodeSection('hand');
   const arms=[-1,1].map(side=>{
     const pivot=new T.Group(),elbow=new T.Group();upper.add(pivot);pivot.add(elbow);
-    pivot.position.set(side*.149,1.365,-.013);elbow.position.y=-.274;
+    pivot.position.set(side*.151,1.359,-.014);elbow.position.y=-.274;
     const fabric=makeClothLimb('sleeve',side);
     add(fabric.geometry,'textile','ContinuousSetInSleeve',upper);
     const hand=add(handGeometry,'skin','AnatomicalRelaxedHand',elbow);
-    hand.position.set(0,-.226,.005);hand.scale.set(side*.94,.82,.86);hand.rotation.z=side*.047;
+    hand.position.set(0,-.226,.005);hand.scale.set(side*.96,.88,.88);hand.rotation.z=side*.047;
     const palmDatum=new T.Object3D();palmDatum.name=side>0?'GuidePalmDatum':'FreePalmDatum';
     palmDatum.position.set(0,-.270,.003);elbow.add(palmDatum);
     return {side,pivot,elbow,fabric};
@@ -215,10 +221,20 @@ export function createCityTraveler(){
   const sleeveHead=new T.Vector3(),sleeveHinge=new T.Vector3(),sleeveWrist=new T.Vector3(),wrist=new T.Vector3(0,-.230,.003);
   const down=new T.Vector3(0,-1,0),direction=new T.Vector3();
   const reach=new T.Vector3(),reachAxis=new T.Vector3(),guideElbow=new T.Vector3(),elbowAway=new T.Vector3(1,0,-.49),guideQ=new T.Quaternion();
+  let precedingYaw=0,turnFollow=0;
   function pose({phase=0,effort=0,sideMove=0,forwardMove=1,speed=2.15,mounted=false}={}){
-    const energy=mounted?0:clamp(effort,0,1), yawPhase=phase*Math.PI*2, bob=-.013+(Math.sin(yawPhase*2)*.015+.013)*energy;
-    upper.position.y=bob;head.position.y=bob;upper.rotation.y=Math.sin(yawPhase)*.066*energy;
-    upper.rotation.x=.025*energy*forwardMove;
+    const energy=mounted?0:clamp(effort,0,1), yawPhase=phase*Math.PI*2;
+    const bob=-.013+(Math.sin(yawPhase*2)*.011+.013)*energy;
+    const stand=mounted?0:(1-energy),support=-.010*stand;
+    const yaw=root.rotation.y, turn=Math.atan2(Math.sin(yaw-precedingYaw),Math.cos(yaw-precedingYaw));precedingYaw=yaw;
+    turnFollow=mounted?0:lerp(turnFollow,clamp(turn*9,-1,1),.32);
+    const contra=Math.sin(yawPhase)*.058*energy;
+    const lean=stand*.017-Math.sin(yawPhase)*.022*energy;
+    upper.position.set(support,bob,0);head.position.set(support*.64,bob,0);
+    upper.rotation.y=contra+turnFollow*.085;
+    upper.rotation.z=lean;
+    upper.rotation.x=.020*energy*forwardMove;
+    head.rotation.x=-.012*stand;head.rotation.z=-.58*lean;
     const {meters,plant}=travelerStride(speed),travel=meters*plant;
     // Through the planted phase the foot moves backward in model space by
     // exactly the ground distance advanced. The easing applies in the air.
@@ -226,19 +242,19 @@ export function createCityTraveler(){
       const {side,fabric,calf,foot}=legs[i],t=((phase+i*.5)%1+1)%1;
       const walk=t<plant?t/plant:(t-plant)/(1-plant);
       const stride=t<plant?.5-walk:sCurve(walk)-.5;
-      const lift=t<plant?0:Math.sin(Math.PI*walk)**1.42*.104;
-      hip.set(side*.083,.917+bob-.030*energy,0);
+      const lift=t<plant?0:Math.sin(Math.PI*walk)**1.55*.089;
+      hip.set(support+side*.079,.893+bob-.028*energy+side*.006*stand,side*.007*stand);
       const floor=lift*energy;
-      const px=side*.094+sideMove*travel*stride*energy;
-      const pz=side*.027+forwardMove*travel*stride*energy;
+      const px=side*.094+(side<0?-.012:-.006)*stand+sideMove*travel*stride*energy;
+      const pz=side*.027+(side<0?-.031:.022)*stand+forwardMove*travel*stride*energy;
       foot.position.set(px,floor,pz);
-      foot.rotation.y=side*.064+sideMove*.13*energy;
-      foot.rotation.x=t<plant?0:Math.sin(Math.PI*walk*2)*.10*energy;
-      ankle.set(px,.076+floor,pz-.012);
+      foot.rotation.y=side*.064+side*.070*stand+sideMove*.125*energy+turnFollow*.063*stand;
+      foot.rotation.x=t<plant?0:Math.sin(Math.PI*walk*2)*.081*energy;
+      ankle.set(px,.071+floor,pz-.012);
       delta.subVectors(ankle,hip);
       const d=clamp(delta.length(),Math.abs(L1-L2)+.005,L1+L2-.002);
       delta.normalize();
-      bend.copy(FORWARD).addScaledVector(delta,-delta.z).normalize();
+      bend.copy(FORWARD);bend.x=side*.12;bend.addScaledVector(delta,-bend.dot(delta)).normalize();
       const along=(L1*L1+d*d-L2*L2)/(2*d);
       knee.copy(hip).addScaledVector(delta,along).addScaledVector(bend,Math.sqrt(Math.max(0,L1*L1-along*along)));
       fabric.deform(hip,knee,ankle);
@@ -247,8 +263,8 @@ export function createCityTraveler(){
     }
     for(const {side,pivot,elbow,fabric} of arms){
       const swing=Math.cos(yawPhase)*side;
-      pivot.rotation.set(swing*.353*energy*forwardMove+.02,0,side*(.063+.021*energy));
-      elbow.rotation.x=-.123-(.22+swing*.075)*energy;
+      pivot.rotation.set(swing*.308*energy*forwardMove+(side>0?.014:.041)*stand+.020,0,side*(.060+.019*energy));
+      elbow.rotation.x=-.100-(.217+swing*.067)*energy-(side<0?.041:.016)*stand;
       elbow.rotation.y=side*.049;
       if(mounted&&side>0){
         const upperLen=.274,lowerLen=.270;
@@ -271,7 +287,7 @@ export function createCityTraveler(){
         .applyQuaternion(pivot.quaternion).add(pivot.position);
       fabric.deform(sleeveHead,sleeveHinge,sleeveWrist);
     }
-    head.rotation.y=upper.rotation.y*-.24;hairPose.rotation.y=upper.rotation.y*.11;
+    head.rotation.y=-.24*contra+.145*turnFollow;hairPose.rotation.y=-.025*turnFollow+.090*contra;
   }
   pose();
   return {root,pose};

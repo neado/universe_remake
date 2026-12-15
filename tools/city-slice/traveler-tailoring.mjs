@@ -28,8 +28,7 @@ function patternGeometry(positions,faces,colors,uv){
 /** Cut as overlapping cloth: back yoke, lapped closure, hanging front and soft recessed hems. */
 export function jacketSurface(rows){
   const n=64,slices=33,stride=n+1,positions=[],colors=[],indices=[],uv=[];
-  const cream=new T.Color('#e2ddcf'), chalk=new T.Color('#f0e8d7'), clay=new T.Color('#afa899');
-  const gusset=new T.Color('#98a5a5'), inset=new T.Color('#6f7e83'), c=new T.Color();
+  const cream=new T.Color(1,1,1), slate=new T.Color(.93,.93,.93), c=new T.Color();
   function profile(y){
     const i=Math.max(1,rows.findIndex(r=>r[0]>=y));
     const a=rows[i-1],b=rows[i],t=clamp((y-a[0])/(b[0]-a[0]));
@@ -59,7 +58,12 @@ export function jacketSurface(rows){
       +.0035*bell(y-1.218+.085*Math.cos(a),.031)*Math.sin(88*y+3*a)*Math.sin(a)**2;
     const fold=.0041*bell(edge-.075,.075)*ramp(.90,1.00,y)-.0028*bell(edge+.045,.047)
       +.0036*bell(y-yoke(a),.016)*(.5+.5*back);
-    const dr=(hangs+pull+fold)*ramp(.905,.944,y)*(1-ramp(1.415,1.456,y));
+    // Inset same-tone surface pattern across only a shoulder-sized region;
+    // blank across the chest and mirrored side. Fine fibers still come from
+    // the small mipmapped map, not from colored stripes or emission.
+    const localZone=bell(y-1.334,.037)*bell(wrapped(a-.78),.225);
+    const shallow=.00078*localZone*Math.sin(a*51+y*131)*Math.cos(y*333-a*19);
+    const dr=(hangs+pull+fold+shallow)*ramp(.905,.944,y)*(1-ramp(1.415,1.456,y));
     const dy=-hemWeight*(.016*front+.014*Math.sin(a+.5)-.007*Math.sin(a)**2)+
       .007*bell(y-1.117,.19)*Math.sin(a)*Math.cos(a*.5);
     return [Math.sin(phi)*(w+dr+lift),y+dy,z+Math.cos(phi)*(d+dr+lift)];
@@ -68,14 +72,14 @@ export function jacketSurface(rows){
     const y=mix(rows[0][0],rows.at(-1)[0],h/slices);
     for(let k=0;k<=n;k++){
       const v=k/n,a=TAU*v,phi=wrapped(a);
-      positions.push(...sample(y,phi));uv.push(v*9.2,(y-.88)*10.7+.044*Math.cos(a*2));
-      const side=ramp(sidePanel(y),sidePanel(y)+.19,Math.abs(phi))*
-        (1-ramp(2.00,2.56,Math.abs(phi)))*(.27+.28*bell(y-1.06,.18));
-      const collarShade=bell(y-yoke(phi)+.010,.012)*(.25+.4*Math.max(0,-Math.cos(phi)));
-      c.copy(cream).lerp(chalk,.13+.19*Math.cos(phi)*Math.sin((y-.86)*4.9)).lerp(gusset,side)
-        .lerp(clay,.13*bell(y-.941,.085)+.13*bell(wrapped(phi-seam(y)),.118))
-        .lerp(inset,.11*collarShade)
-        .multiplyScalar(1+.009*grain(h,k===n?0:k)+.014*Math.sin(5*phi+y*31));
+      positions.push(...sample(y,phi));
+      const zone=bell(y-1.334,.037)*bell(wrapped(a-.78),.225);
+      uv.push(v*9.2+.072*zone*Math.sin(y*309),(y-.88)*10.7+.044*Math.cos(a*2)+.125*zone);
+      // Same unpigmented fiber at every panel. A few percent geometry AO
+      // sits in the lap folds only; the color itself is uniform.
+      const crease=clamp(.16*bell(y-yoke(phi)+.006,.011)+.26*bell(wrapped(phi-seam(y)),.053)
+        +.12*bell(y-.928,.047));
+      c.copy(cream).lerp(slate,crease).multiplyScalar(.985+.005*grain(h,k===n?0:k));
       colors.push(c.r,c.g,c.b);
       if(h<slices&&k<n){
         const p=h*stride+k,q=p+1;
@@ -102,8 +106,8 @@ export function jacketSurface(rows){
     }
     return patternGeometry(p,ix,null,u);
   }
-  const closure=binding(t=>{const y=mix(.927,1.440,t);return [y,seam(y)];},.035,.0015,38);
-  const overlap=binding(t=>{const y=mix(.938,1.438,t);return [y,seam(y)-.064];},.037,.0024,32);
+  const closure=binding(t=>{const y=mix(.922,1.438,t);return [y,seam(y)];},.025,.0011,38);
+  const overlap=binding(t=>{const y=mix(.938,1.438,t);return [y,seam(y)-.064];},.024,.0016,32);
   const dart=(sign)=>binding(t=>{const y=mix(.976,1.386,t);return [y,sign*(sidePanel(y)+.014*Math.sin(t*6))];},.012,.0017,23);
   // Separate hem path is sampled directly below the outer cut for a
   // lightweight underlap; no UV sticker with trim pretends to be an opening.
@@ -117,12 +121,12 @@ export function jacketSurface(rows){
 }
 
 const sleeve=[
-  [0,.021,.025],[.08,.048,.045],[.16,.057,.050],[.24,.056,.050],[.43,.045,.041],
-  [.54,.038,.034],[.65,.039,.036],[.81,.031,.029],[.94,.028,.027],[1,.025,.023],
+  [0,.023,.026],[.08,.046,.044],[.16,.051,.048],[.24,.051,.047],[.43,.044,.039],
+  [.54,.037,.034],[.66,.038,.035],[.81,.032,.030],[.94,.027,.026],[1,.025,.023],
 ];
 const trousers=[
-  [0,.077,.080],[.09,.078,.074],[.23,.077,.071],[.39,.066,.057],[.49,.052,.049],
-  [.60,.055,.051],[.72,.049,.045],[.87,.040,.034],[.95,.035,.031],[1,.033,.030],
+  [0,.074,.075],[.09,.082,.076],[.23,.076,.071],[.39,.064,.058],[.49,.054,.050],
+  [.60,.057,.054],[.72,.052,.048],[.85,.044,.037],[.95,.038,.033],[1,.035,.030],
 ];
 /**
  * One cloth skin from shoulder to wrist / from hip to ankle. Simpler bones
@@ -136,14 +140,15 @@ export function makeClothLimb(kind,side){
   const across=new T.Vector3(),depth=new T.Vector3(),center=new T.Vector3(),d1=new T.Vector3(),d2=new T.Vector3(),d=new T.Vector3();
   const roll=arm?.535:.504;
   const data=[];
-  const tint=new T.Color(),body=new T.Color(arm?'#e2ddcf':'#6f8293');
-  const shaded=new T.Color(arm?'#9caaa7':'#526573'),hem=new T.Color(arm?'#657983':'#657482');
+  const tint=new T.Color(),body=new T.Color(1,1,1);
+  const shaded=new T.Color(.91,.91,.91),hem=new T.Color(.955,.955,.955);
   for(let h=0;h<=rows;h++){
     const t=h/rows;
     const index=Math.max(1,profile.findIndex(r=>r[0]>=t));
     const a=profile[index-1],b=profile[index],s=clamp((t-a[0])/(b[0]-a[0]));
     for(let k=0;k<=n;k++){
-      const phi=TAU*k/n;uv.push(k/n*(arm?4.4:5.8),t*(arm?5.5:8.8));
+      const phi=TAU*k/n,cuff=arm?bell(t-.925,.043):0;
+      uv.push(k/n*(arm?4.4:5.8)+.040*cuff*Math.sin(3*phi),t*(arm?5.5:8.8)+.169*cuff);
       const w=mix(a[1],b[1],s),v=mix(a[2],b[2],s);
       // Cloth gathers along the inner elbow and above the ankle. Weighted
       // colors follow the cut, creating detail without a surface repaint.
@@ -157,9 +162,9 @@ export function makeClothLimb(kind,side){
         -.75*Math.min(0,front)*joint*Math.sin(t*154+away*2)]);
       const rib=bell(away-.936,.083)*(front<.49&&front>-.62?1:0)*.18;
       const shade=.025+.077*joint*(1.0-front)+rib+.17*bell(t-.976,.017);
-      const wristFold=arm?ramp(.889,.950,t)*.83:ramp(.975,1,t)*.39;
+      const wristFold=arm?ramp(.91,.975,t)*.22:ramp(.975,1,t)*.22;
       tint.copy(body).lerp(shaded,shade).lerp(hem,wristFold)
-        .multiplyScalar(1+.026*grain(h,k===n?0:k)+.032*joint*Math.sin(t*95+phi*3));
+        .multiplyScalar(1+.006*grain(h,k===n?0:k)+.012*joint*Math.sin(t*95+phi*3));
       color.set([tint.r,tint.g,tint.b],(h*stride+k)*3);
       if(h<rows&&k<n){
         const p=h*stride+k,q=p+1;
@@ -232,7 +237,7 @@ export function makeFiberLob(){
       const temple=bell(Math.atan2(Math.sin(phi-1.10),Math.cos(phi-1.10)),.36);
       const otherTemple=bell(Math.atan2(Math.sin(phi+.98),Math.cos(phi+.98)),.53);
       const seam=bell(Math.atan2(Math.sin(a-.34),Math.cos(a-.34)),.104);
-      const hem=1.482+.227*front**1.24+.060*temple+.045*otherTemple
+      const hem=1.483+.230*front**1.24+.065*temple+.039*otherTemple
         +.011*Math.sin(phi-.39)-overlay*(.009*temple+.049*otherTemple+.030*(1-front))
         +.012*Math.sin(5*a+1.55)*(1-front)+.0034*Math.cos(14*a)*(1-front)
         +.0014*Math.cos(38*a)*(1-front);

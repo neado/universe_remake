@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync,readFileSync } from 'node:fs';
 import { Box3,Raycaster,Vector3 } from 'three';
-import { approachTravelerYaw, createCityTraveler,TRAVELER_HEIGHT,travelerStride,CIVIC_GRIP } from './traveler.mjs';
+import { approachTravelerYaw, createCityTraveler,TRAVELER_HEIGHT,travelerStride,CIVIC_GRIP,CIVIC_NANO_TINT } from './traveler.mjs';
 
 test('integrated civilian uniform has human proportions without a backpack or helmet',()=>{
  const {root}=createCityTraveler(),bounds=new Box3().setFromObject(root);
@@ -12,7 +12,7 @@ test('integrated civilian uniform has human proportions without a backpack or he
  const ext=bounds.getSize(new Vector3());
  assert(Math.abs(ext.y-TRAVELER_HEIGHT)<.028);
  assert(ext.x>=.38&&ext.x<=.58,'shoulder width remains human scale');
- assert(new Box3().setFromObject(root.getObjectByName('PearlTransitTextile')).getSize(new Vector3()).z<.25&&ext.z<.34,'no bulky spacepack or projecting armor');
+ assert(new Box3().setFromObject(root.getObjectByName('PearlTransitTextile')).getSize(new Vector3()).z<.25&&ext.z<.385,'no bulky spacepack or projecting armor');
  assert(root.getObjectByName('UncoveredHumanHead')&&root.getObjectByName('PearlTransitTextile'));
  const face=root.getObjectByName('AnatomicalFaceAndNeck').geometry.attributes.position;
  const skull=Array.from({length:face.count},(_,i)=>face.getY(i)).filter(y=>y>=1.518);
@@ -126,11 +126,42 @@ test('mounted single-hand support reaches defined grip, without shifting the fee
  const probes=[];
  root.traverse(o=>{if(o.name==='LowTransitBoot')probes.push(o);});
  const palm=o=>o.getWorldPosition(new Vector3());
- pose();const idleFeet=probes.map(palm),free=palm(left);
  pose({phase:.61,effort:.98,mounted:true});
  const target=new Vector3(CIVIC_GRIP.x,CIVIC_GRIP.y,CIVIC_GRIP.z);
  assert(palm(right).distanceTo(target)<.011,'vehicle and wrist align within 11 millimeters');
- assert(palm(left).distanceTo(free)<.002,'free hand retains relaxed pose');
- assert(probes.every((p,i)=>palm(p).distanceTo(idleFeet[i])<.000001));
+ const free=palm(left);
+ assert(free.x<-.155&&free.z<.14&&free.y<.93,'free hand hangs at the non-holding side, not on rail');
+ assert(probes.every((p,i)=>palm(p).distanceTo(new Vector3(i===0?-.094:.094,0,i===0?-.027:.027))<.000001),
+  'same baked pad positions at both feet');
  pose({effort:1,phase:.27});assert(palm(right).distanceTo(target)>.065);
+});
+
+test('all wearable components have one muted non-emissive pigment and no contrasting panels',()=>{
+ const {root}=createCityTraveler();
+ for(const label of ['PearlTransitTextile','OffsetFoldedLapel','TaperedWovenClosure','CurvedTailoringDart',
+   'RecessedHangingHem','SoftLowCollar','HighWaistTrousers','ContinuousSetInSleeve',
+   'ContinuousTrouserTextile','BootUpper','ThinRubberSole']){
+   const o=root.getObjectByName(label);
+   assert(o&&o.material.color.getHex()===CIVIC_NANO_TINT, label);
+   assert(!o.material.emissiveIntensity||o.material.emissive.getHex()===0);
+   if(o.geometry.attributes.color){
+     const c=o.geometry.attributes.color;
+     for(let i=0;i<c.count;i++)assert(Math.abs(c.getX(i)-c.getY(i))<.000001&&Math.abs(c.getY(i)-c.getZ(i))<.000001,
+       'baked ambient values may vary but hue cannot');
+   }
+ }
+});
+
+test('natural off-board weight shift, mounted unmodified pads, and local head follow do not steer the player',()=>{
+ const {root,pose}=createCityTraveler(),head=root.getObjectByName('UncoveredHumanHead');
+ const boots=[];root.traverse(o=>{if(o.name==='LowTransitBoot')boots.push(o);});
+ pose();let dx=boots[1].position.x+boots[0].position.x;
+ assert(dx<-.010&&boots[1].position.z-boots[0].position.z>.070);
+ assert(Math.abs(head.position.x)>.004&&head.position.x<0);
+ root.rotation.y=.36;pose();assert(head.rotation.y>.025&&root.rotation.y===.36);
+ let max=head.rotation.y;
+ for(let i=0;i<20;i++)pose();
+ assert(max<.16&&Math.abs(head.rotation.y)<.006,'stabilizes at rest, not continuous orbit');
+ pose({mounted:true});assert(Math.abs(head.position.x)<.000001&&head.rotation.y===0);
+ assert(boots.every(p=>Math.abs(Math.abs(p.position.x)-.094)<.00001));
 });
