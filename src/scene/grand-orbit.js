@@ -212,7 +212,8 @@ export function createGrandOrbitStage({
       try {
         const prom = createSolarProminenceSystem({ radius: R });
         primary.add(prom.group);
-        updaters.push((t) => prom.update(t));
+        // The prominence controller accumulates deltas; the photosphere above uses absolute time.
+        updaters.push((_t, _ship, dt) => prom.update(dt));
         disposers.push(() => prom.dispose?.());
       } catch { /* fallback */ }
       try {

@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { AtlasScene } from '../src/scene.js';
+import { buildIntraSystemWarpTargets } from '../src/scene/atlas-warp-drive.js';
 import { prepareSolarMaterials } from '../src/scene/solar-materials.js';
 import { createCosmicCruiser } from '../src/scene/cosmic-cruiser.js';
 import { createWorldMaterial, resolveWorldSurface } from '../src/scene/exoplanet-surfaces.js';
@@ -72,6 +73,36 @@ run('grand orbit stages build cleanly for earth, saturn, jupiter, europa-with-pa
     const alt = stage.getSurfaceDistance(new THREE.Vector3(0, 0, 0));
     assert(Number.isFinite(alt) && alt > 10, `invalid orbit altitude: ${alt}`);
     stage.dispose();
+  }
+});
+
+run('ordinary stellar prominences advance by elapsed time, not frame count or chart age', () => {
+  for (const system of STAR_SYSTEMS_CATALOG) {
+    if (system.star.phenomenon) continue;
+    const systemSpec = system.isSol ? null : system;
+    const target = buildIntraSystemWarpTargets(systemSpec, SOLAR_BODIES).find(t => t.isStar);
+    const atlas = Object.assign(Object.create(AtlasScene.prototype), {
+      camera: { aspect: 1.6 }, state: { systemSpec, orbitBody: target },
+    });
+    const stage = atlas.createOrbitStage(target, 0, 0);
+    try {
+      if (system.isSol) assert.equal(stage.wonderSpec?.id, 'sol-prominence');
+      const clocks = ['ProminenceLoops', 'ChromosphereRim', 'SolarWindFilaments']
+        .map(name => stage.primary.getObjectByName(name).material.uniforms.uTime);
+      stage.update(0, 0);
+      let age = 10;
+      stage.update(age, 0);
+      for (const clock of clocks) assert.equal(clock.value, 0, target.id);
+      for (const hz of [24, 30, 60, 120]) {
+        for (let i = 1; i <= hz; i++) stage.update(age + i / hz, 1 / hz);
+        age++;
+        for (const clock of clocks) assert(Math.abs(clock.value - (age - 10)) < 1e-8, `${target.id} at ${hz} Hz`);
+        const beforePause = clocks.map(clock => clock.value);
+        stage.update(age, 0);
+        assert.deepEqual(clocks.map(clock => clock.value), beforePause);
+        assert.equal(stage.primary.material.uniforms.uTime.value, age);
+      }
+    } finally { stage.dispose(); }
   }
 });
 
