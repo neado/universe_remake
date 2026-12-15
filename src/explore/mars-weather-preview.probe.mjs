@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { createExpeditionWeather } from '../scene/expedition-weather.js';
 import { getExpeditionBiome } from '../scene/surface-expedition.js';
 import { chooseMarsWeather,canPreviewMarsWeather,marsWeatherModes } from './mars-weather-preview.js';
+import { withExploreSurfaceProbe } from './atlas-session.probe-host.mjs';
 
 const mars = { id:'mars', systemId:'sol', procedural:false, isMoon:false };
 const openSurface = (body=mars)=>({view:'surface',approach:null,surfaceTarget:{...body},weatherMode:'auto',player:{flying:false}});
@@ -81,15 +81,88 @@ test('Moon is near-vacuum, and a rust-canyon lookalike cannot opt into a Mars mo
   assert.deepEqual(calc('mars-storm'),calc('auto'));
 });
 
-test('actual Explore wiring is opt-in and resets the condition on fresh transition and return to the ship',()=>{
-  const source=readFileSync(new URL('./atlas-session.js',import.meta.url),'utf8');
-  const html=readFileSync(new URL('../../explore.html',import.meta.url),'utf8');
-  const css=readFileSync(new URL('./explore.css',import.meta.url),'utf8');
-  assert.match(source,/get\('weather-preview'\)==='mars'/);
-  assert.match(source,/chooseMarsWeather\(s,ui.weather.value,previewMarsWeather,active\)/);
-  assert.match(source,/s.surfaceTarget=s.survey=s.approach=s.orbitBody=null;\s*s.weatherMode='auto'/);
-  assert.match(source,/function beginApproach\(direction\)[\s\S]{0,190}s.weatherMode='auto'/);
-  assert.match(source,/active=ship.sessionSuspended=false;\s*s.weatherMode='auto'/);
-  assert.match(html,/<label id="session-weather-panel" hidden>/);
-  assert.match(css,/#session-weather \{ height: 44px/);
+const land=(ui,fromOrbit=false)=>{
+  if(fromOrbit)ui.click('action');
+  else{ui.select('scale',8);ui.select('body','mars');ui.select('scale',9);}
+  ui.click('skip');
+  ui.until(()=>ui.status().view==='surface'&&ui.status().approach===undefined,'Mars landing did not complete');
+  assert.equal(ui.weatherMode(),'auto');
+};
+const storm=ui=>{
+  assert.equal(ui.control('weather-panel').hidden,false);
+  ui.select('weather','mars-storm');
+  // Both underlying state and the actual select must have accepted the storm;
+  // using an invalid alias would otherwise make the reset tests pass with auto.
+  assert.equal(ui.weatherMode(),'mars-storm');
+  assert.equal(ui.control('weather').value,'mars-storm');
+};
+
+test('the Explore panel without ?weather-preview=mars cannot activate Mars Storm',()=>{
+  withExploreSurfaceProbe('',ui=>{
+    ui.open();
+    land(ui);
+    assert.equal(ui.control('weather-panel').hidden,true);
+    ui.select('weather','mars-storm');
+    assert.equal(ui.weatherMode(),'auto');
+    assert.equal(ui.control('weather').value,'auto');
+  });
+});
+
+test('actual Explore routes reset Storm on ascent, landing, scale change and return to the ship',()=>{
+  withExploreSurfaceProbe('?weather-preview=mars',ui=>{
+    ui.open();
+    land(ui);
+    assert.deepEqual(ui.control('weather').children.map(choice=>[choice.value,choice.textContent]),marsWeatherModes);
+    storm(ui);
+
+    ui.click('action'); // board or follow the real ground route toward the lander
+    ui.until(()=>ui.approach()?.direction===1,'boarded guide did not start ascent');
+    assert.equal(ui.weatherMode(),'auto','weather must reset before ascent finishes');
+    assert.equal(ui.control('weather-panel').hidden,true);
+    ui.click('skip');
+    ui.until(()=>ui.status().view==='orbit','ascent never reached orbit');
+    assert.equal(ui.weatherMode(),'auto');
+    land(ui,true);
+    assert.equal(ui.control('weather-panel').hidden,false);
+    assert.equal(ui.control('weather').value,'auto');
+
+    storm(ui);
+    ui.select('scale',8);
+    ui.frame();
+    assert.equal(ui.status().view,'solar');
+    assert.equal(ui.control('weather-panel').hidden,true);
+    assert.equal(ui.weatherMode(),'auto','leaving the surface for a chart resets Storm');
+    land(ui);
+
+    storm(ui);
+    ui.click('return'); // leave the chart for the player's ship
+    assert.equal(ui.status().active,false);
+    assert.equal(ui.weatherMode(),'auto','closing the chart resets Storm');
+    ui.open();
+    ui.frame();
+    assert.equal(ui.status().view,'surface','reopen returns to the same landed chart');
+    assert.equal(ui.control('weather-panel').hidden,false);
+    assert.equal(ui.control('weather').value,'auto');
+  });
+});
+
+test('a short Mars airlock round trip preserves the selected Storm on the surface',()=>{
+  withExploreSurfaceProbe('?weather-preview=mars',ui=>{
+    ui.open();
+    land(ui);
+    storm(ui);
+    ui.click('mars-gate');
+    ui.until(()=>ui.control('mars-gate').textContent==='进入密闭接驳舱','walking guide never reached the Mars airlock');
+    const outside=ui.status().player;
+    ui.click('mars-gate');
+    assert.equal(ui.status().marsChamber?.phase,'sealed');
+    ui.click('mars-use');
+    ui.until(()=>ui.status().marsChamber?.phase==='open','chamber inner gate did not open');
+    assert.equal(ui.weatherMode(),'mars-storm');
+    ui.click('mars-use'); // no sightseeing; returning from the arrival side is valid
+    ui.until(()=>ui.status().marsChamber===null,'chamber did not return to the surface');
+    assert.deepEqual(ui.status().player,outside);
+    assert.equal(ui.weatherMode(),'mars-storm');
+    assert.equal(ui.control('weather').value,'mars-storm');
+  });
 });
