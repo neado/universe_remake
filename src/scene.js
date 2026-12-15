@@ -5,6 +5,7 @@ import { makeNaturalEnceladus } from './scene/enceladus-natural-stage.js';
 import { ioNaturalSurface, isSolarIo } from './scene/io-natural-surface.js';
 import { marsSurface, europaSurface, saturnWeather } from './scene/planet-surfaces.js';
 import { isMainSaturn, saturnMainRingsGLSL, SATURN_RING_INNER_RATIO, SATURN_RING_OUTER_RATIO } from './scene/saturn-main-rings.js';
+import { usesMercuryRelief, makeMercuryGlobe } from './scene/mercury-natural-surface.js';
 import { callistoSurface } from './scene/callisto-surface.js';
 import { createWorldMaterial, resolveWorldSurface } from './scene/exoplanet-surfaces.js';
 import { createOuterMaterial, resolveOuterSurface } from './scene/outer-worlds.js';
@@ -2208,7 +2209,7 @@ export class AtlasScene {
     const systemKey = systemSpec?.id ?? null;
     const systemStarColor = systemSpec?.star?.color;
     const orbitBodyKey = view === 'orbit'
-      ? `${state.orbitBody?.id ?? state.selectedMoon ?? state.selectedPlanet ?? 'mars'}:${state.orbitBody?.isMoon ? 'm' : 'p'}:${state.orbitBody?.isStar ? 's' : 'b'}${usesVenusClouds(orbitStageTarget(state), state) ? ':venus-clouds' : ''}${orbitNaturalIo(orbitStageTarget(state), state) ? ':natural-io' : ''}${orbitNaturalTitan(orbitStageTarget(state), state) ? ':natural-titan' : ''}${orbitNaturalEnceladus(orbitStageTarget(state), state) ? ':natural-enceladus' : ''}`
+      ? `${state.orbitBody?.id ?? state.selectedMoon ?? state.selectedPlanet ?? 'mars'}:${state.orbitBody?.isMoon ? 'm' : 'p'}:${state.orbitBody?.isStar ? 's' : 'b'}${usesVenusClouds(orbitStageTarget(state), state) ? ':venus-clouds' : ''}${orbitNaturalIo(orbitStageTarget(state), state) ? ':natural-io' : ''}${orbitNaturalTitan(orbitStageTarget(state), state) ? ':natural-titan' : ''}${orbitNaturalEnceladus(orbitStageTarget(state), state) ? ':natural-enceladus' : ''}${usesMercuryRelief(orbitStageTarget(state), state) ? ':mercury-relief' : ''}`
       : null;
     if (view === this.view && scale === this.scale && seed === this.seed && signature === this.markerSignature
       && galaxy === this.galaxy && systemPlanets === this.systemPlanets
@@ -2775,7 +2776,9 @@ export class AtlasScene {
       originZ,
       airless,
       wonderSpec,
-      createPlanetMesh: usesVenusClouds(rawBody, this.state)
+      createPlanetMesh: usesMercuryRelief(rawBody, this.state)
+        ? (_planet, radius) => makeMercuryGlobe(radius, reliefNormalGLSL)
+        : usesVenusClouds(rawBody, this.state)
         ? (_planet, radius) => makeVenusCloudGlobe(radius) : planetMesh,
       createSatelliteMesh: (moon, radius) => satelliteMesh(moon, radius, moon === naturalIo, moon === naturalTitan, moon === naturalEnceladus),
     });
@@ -2832,10 +2835,12 @@ export class AtlasScene {
     const venusClouds = usesVenusClouds(target, this.state);
     const ioNatural = Boolean(orbitNaturalIo(target, this.state));
     const titanNatural = Boolean(orbitNaturalTitan(target, this.state));
+    const mercuryRelief = usesMercuryRelief(target, this.state);
     const enceladusNatural = Boolean(orbitNaturalEnceladus(target, this.state));
     if (prepared && target && prepared.target.id === target.id && prepared.target.systemId === target.systemId
         && prepared.target.body === target.body && prepared.chase === chase
         && !!prepared.venusClouds === venusClouds && !!prepared.ioNatural === ioNatural
+        && !!prepared.mercuryRelief === mercuryRelief
         && !!prepared.titanNatural === titanNatural && !!prepared.enceladusNatural === enceladusNatural) {
       // The launch command resolves a new destination wrapper around the
       // same catalog body. Keep the program references and transfer once.
@@ -2848,7 +2853,7 @@ export class AtlasScene {
     const previous = renderer.getRenderTarget();
     try {
       const stage = this.createOrbitStage(target, 0, 0);
-      const preview = { target, stage, chase, venusClouds, ioNatural, titanNatural, enceladusNatural, programs: [] };
+      const preview = { target, stage, chase, venusClouds, ioNatural, titanNatural, enceladusNatural, mercuryRelief, programs: [] };
       this.orbitPreview = preview;
       const lighting = new THREE.Scene();
       const sun = stage.sunDir;
@@ -2916,6 +2921,7 @@ export class AtlasScene {
     if (preview && preview.target === target && originX === 0 && originZ === 0
         && !!preview.venusClouds === usesVenusClouds(target, this.state)
         && !!preview.ioNatural === Boolean(orbitNaturalIo(target, this.state))
+        && !!preview.mercuryRelief === usesMercuryRelief(target, this.state)
         && !!preview.titanNatural === Boolean(orbitNaturalTitan(target, this.state))
         && !!preview.enceladusNatural === Boolean(orbitNaturalEnceladus(target, this.state))) {
       this.orbitPreview = null;
