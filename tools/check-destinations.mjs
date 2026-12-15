@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { buildStarCatalog } from '../src/star-catalog.js';
-import { createDestinations, searchDestinations } from '../src/atlas-destinations.js';
+import { companionLabel } from '../src/data/companion-label.js';
+import { flybyFor, routeEntry } from '../src/atlas-flybys.js';
+import { createDestinations, destinationSubtitle, searchDestinations } from '../src/atlas-destinations.js';
 
 const reportDir = process.env.ATLAS_CHECK_DIR || 'D:/SolarAtlasLogs/atlas-destinations';
 await mkdir(reportDir, { recursive: true });
@@ -35,6 +37,34 @@ try {
   check('TRAPPIST-1e resolves to its preset system and body', () => {
     const planet = requireResult('TRAPPIST-1e', entry => entry.systemId === 'trappist-1' && entry.bodyId === 'trappist-1e');
     assert.equal(planet.scale, 7);
+  });
+  check('Sirius B is a white dwarf in the search index and flyby, not an ice giant', () => {
+    const isB = entry => entry.key === 'body:sirius:sirius-b-dwarf';
+    for (const q of ['Sirius B', '天狼星 B', '天狼星B', '白矮星', 'White dwarf', 'sirius-b-dwarf']) {
+      assert.equal(requireResult(q, isB).subtitle, '天狼星 · 白矮星伴星');
+    }
+    for (const q of ['ice-giant', 'ice', '行星']) {
+      const matches = searchDestinations(entries, q, {}, entries.length);
+      assert.ok(!matches.some(isB));
+      assert.ok(matches.some(entry => entry.key === 'body:sirius:sirius-4'));
+    }
+    const site = flybyFor('sirius', 'sirius-b-dwarf');
+    assert.equal(site, routeEntry('#fly-sirius-b-dwarf'));
+    assert.equal(site.en, 'White dwarf');
+    assert.equal(flybyFor('sol', 'earth').en, 'Planet');
+    assert.equal(companionLabel('sirius', 'sirius-star'), null);
+    assert.equal(companionLabel('sirius', 'sirius-b-dwarf-1'), null);
+    assert.equal(companionLabel('other', 'sirius-b-dwarf'), null);
+  });
+  check('show legacy Sirius B observations without rewriting the record', () => {
+    const old = Object.freeze({ scale: 7, systemId: 'sirius', bodyId: 'sirius-b-dwarf',
+      moonId: null, name: 'Sirius B · 白矮星伴星', subtitle: '天狼星 · Sirius A/B 双星系 · 行星' });
+    assert.equal(destinationSubtitle(old), '天狼星 · Sirius A/B 双星系 · 白矮星伴星');
+    for (const patch of [{ systemId: 'other' }, { moonId: 'sat' }, { scale: 8 },
+      { bodyId: 'sirius-4' }, { subtitle: '自定义备注' }, { subtitle: '天狼星 · 白矮星伴星' }]) {
+      const record = { ...old, ...patch };
+      assert.equal(destinationSubtitle(record), record.subtitle);
+    }
   });
   check('cosmic hierarchy aliases match their scale entries', () => {
     const result = requireResult('拉尼亚凯亚', entry => entry.key === 'scale:2');

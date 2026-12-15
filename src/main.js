@@ -28,6 +28,7 @@ import { bindVenusObservation } from './ui/venus-observation.js';
 import { NEARBY_STARS_26LY, NEIGHBORHOOD_UNITS_PER_LY } from './data/observational-catalog.js';
 import { ORION_ARM_LANDMARKS } from './scene/orion-arm.js';
 import { MILKY_WAY_EXPLORE_MAP } from './scene/milky-way-extras.js';
+import { companionLabel } from './data/companion-label.js';
 import { STAR_SYSTEMS_CATALOG, getStarSystemPreset } from './data/star-systems-catalog.js';
 import {
   buildIntraSystemWarpTargets,
@@ -454,7 +455,7 @@ function renderWarpPopover() {
       warpTargetCache.set(`intra:${item.id}`, enriched);
       const isCurrent = activeOrbitId === item.id;
       const badge = item.isStar ? '恒星' : (item.isMoon ? '卫星' : '行星');
-      const kindText = PLANET_KINDS[item.kind] ?? item.kind ?? badge;
+      const kindText = companionLabel(item.systemId, item.id)?.kind ?? PLANET_KINDS[item.kind] ?? item.kind ?? badge;
       html.push(
         `<button type="button" class="warp-target-item${item.isMoon ? ' is-moon' : ''}${isCurrent ? ' is-current' : ''}" data-warp-mode="intra" data-warp-id="${item.id}" style="--warp-accent:${item.accentHex}">`
         + `<span class="warp-target-main"><i class="warp-dot"></i><span class="warp-target-text"><strong>${zhName}</strong><small>${kindText}</small></span></span>`
