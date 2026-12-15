@@ -1,19 +1,22 @@
 import * as THREE from 'three';
 import { isSolarSystemWorld, nextSite } from '../aurora-survey.js';
 import { createAuroraFauna } from './aurora-fauna.js';
+import { createMarsStationSurveyor } from './mars-post.js';
 import { createAuroraDock } from './aurora-dock.js';
 
 const TAU = Math.PI * 2;
 
 // Ground assets are constructed in the same local frame as the approach path.
-export function createAuroraField(seed, height, sites, ship, groundContact, scene) {
+export function createAuroraField(seed, height, sites, ship, groundContact, scene, { mars = false } = {}) {
   const group = new THREE.Group();
   const [pad, ray, warden, relay] = sites;
   const solarOnly = isSolarSystemWorld(seed);
   const animals = [ray, warden].map((site) => {
     const resolvedKind = site.visualKind
       || (solarOnly ? (site.type === 'ray' ? 'solar-drone' : 'solar-rover') : site.type);
-    const node = createAuroraFauna(resolvedKind);
+    const node = mars && site===warden && resolvedKind==='solar-rover'
+      ? createMarsStationSurveyor((x,z)=>height(x,z,seed))
+      : createAuroraFauna(resolvedKind);
     group.add(node);
     return { node, site, shade: groundContact(scene, seed) };
   });

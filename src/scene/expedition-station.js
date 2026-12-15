@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { blade, portFinishes, solid, twinArc } from './port-forms.js';
+import { installMarsEcoHabitat } from './mars-post.js';
 
 export function resolveStationArchetype(biome) {
   if (!biome || typeof biome !== 'object') return 'biosphere';
@@ -14,7 +15,7 @@ export function resolveStationArchetype(biome) {
   return 'biosphere';
 }
 
-export function createExpeditionStation(seed, terrainHeight, biome = null) {
+export function createExpeditionStation(seed, terrainHeight, biome = null, { mars = false } = {}) {
   const root=new THREE.Group();
   root.name='expedition-station';
   const archetype=resolveStationArchetype(biome);
@@ -62,11 +63,13 @@ export function createExpeditionStation(seed, terrainHeight, biome = null) {
   template.removeFromParent();
   const piers=supports(template.name,template.geometry,template.material);
   const transform=new THREE.Matrix4();
+  let rearFoot;
   for (const [i,a] of angles.entries()) {
     const x=Math.sin(a)*4.22,z=Math.cos(a)*4.22*.83;
     const world=hall.localToWorld(new THREE.Vector3(x,0,z));
     const bottom=height(world.x,world.z)-world.y;
     obstacle(world.x,world.z,.96,3.8,'station-pier');
+    if (i===1) rearFoot={x,z,bottom};
     // Feet sit at the local terrain height. Stretch only the vertical
     // axis of the blade to keep its upper tangent inside the hull.
     const yaw=Math.atan2(-z,x);
@@ -75,14 +78,18 @@ export function createExpeditionStation(seed, terrainHeight, biome = null) {
     piers.setMatrixAt(i,transform.makeRotationY(yaw)
       .scale(new THREE.Vector3(1,(rise-bottom)/rise,1)).setPosition(x,bottom+.08,z));
   }
-  lens(hall,f.pearl,0,3.38,0,5.92,.67,3.57);
-  lens(hall,f.glass,0,3.98,0,5.91,.96,3.50);
-  const roof=new THREE.Group();
-  roof.position.y=4.54;
-  hall.add(roof);
-  twinArc(roof,f,{span:8.8,bow:2.28,width:1.42,depth:.32,roll:-1.18,lift:.18,name:'Observatory span',gap:.1});
-  lens(hall,f.pearl,0,4.60,0,5.54,.52,2.79);
-  const slit=lens(hall,f.guide,0,3.78,0,4.62,.023,3.47);
+  let slit;
+  if(mars && biome?.martianAtmosphere===true) slit=installMarsEcoHabitat(hall,rearFoot);
+  else {
+    lens(hall,f.pearl,0,3.38,0,5.92,.67,3.57);
+    lens(hall,f.glass,0,3.98,0,5.91,.96,3.50);
+    const roof=new THREE.Group();
+    roof.position.y=4.54;
+    hall.add(roof);
+    twinArc(roof,f,{span:8.8,bow:2.28,width:1.42,depth:.32,roll:-1.18,lift:.18,name:'Observatory span',gap:.1});
+    lens(hall,f.pearl,0,4.60,0,5.54,.52,2.79);
+    slit=lens(hall,f.guide,0,3.78,0,4.62,.023,3.47);
+  }
 
   // A long baseline sensor and shorter reference blade share one footing.
   const mast=place('Split antenna',-18,-30,.39);

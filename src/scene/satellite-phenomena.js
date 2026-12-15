@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createIoPelePlume } from './io-pele-plume.js';
 
 /**
  * 卫星天文现象与地质活动模块（移植自 solar-atlas/satellite-activity-geometry.ts 与 mars-moon-geology.ts）。
@@ -302,10 +303,14 @@ export function createSaturnERingMesh(enceladusOrbitRadius) {
 /**
  * 为卫星挂载天文活动与氛围壳层（火山羽流、南极冰喷泉、磁层极光、厚氮雾霾壳）。
  */
-export function attachSatellitePhenomena(moon, moonMesh, radius) {
+export function attachSatellitePhenomena(moon, moonMesh, radius, naturalIo = false) {
   const updaters = [];
 
-  if (moon.id === 'io') {
+  if (naturalIo) {
+    const pele = createIoPelePlume(radius, moonMesh.material?.uniforms?.uLight);
+    moonMesh.add(pele.mesh);
+    moonMesh.userData.updateIoPlume = pele.update;
+  } else if (moon.id === 'io') {
     const anchors = [
       [0.18, 0.08, 0.98],
       [-0.52, 0.16, 0.83],

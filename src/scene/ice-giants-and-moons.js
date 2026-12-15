@@ -371,6 +371,9 @@ export function createNeptuneAtmosphereMaterial(options = {}) {
  */
 export function upgradeSatellitePhenomena(moon, moonMesh, radius) {
   if (!moon || !moonMesh || !(radius > 0)) return null;
+  // Formal Io keeps its compact heating in the surface shader, not a
+  // duplicate whole-globe glow layer. Other previews keep their own profiles.
+  if (moonMesh.userData.updateIoPlume) return null;
   const updaters = [];
 
   if (moon.id === 'io') {
