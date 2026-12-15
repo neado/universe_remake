@@ -34,12 +34,6 @@ function decodeSection(name,pigment){
       const value=p.charCodeAt(i+k)+256*p.charCodeAt(i+k+1);
       point.push((value>=32768?value-65536:value)/8192);
     }
-    if(name==='head'&&point[1]<1.531){
-      // Extend the posterior neck boundary beneath the fitted collar.
-      // Keep the authored anterior jaw and chin geometry completely intact.
-      const posterior=clamp((.061-point[2])/.029,0,1);
-      point[1]-=(1-clamp((point[1]-1.508)/.023,0,1))*.028*posterior;
-    }
     xyz.push(...point);
     if(pigment)colors.push(...pigment(point).toArray());
   }
@@ -96,7 +90,7 @@ export function createCityTraveler(){
     [1.004,.135,.089,0],[1.013,sharp,sharp,0],
   ]),'trouser','HighWaistTrousers');
   const mantle=[
-    [.913,sharp,sharp],[.916,.151,.094,-.004],[.945,.153,.098,-.005],
+    [.915,.162,.116,-.004],[.922,.161,.114,-.004],[.948,.159,.112,-.005],
     [.995,.145,.102,-.007],[1.062,.140,.103,-.006],[1.143,.152,.111,-.009],
     [1.222,.168,.116,-.006],[1.296,.182,.114,-.006],[1.356,.190,.103,-.007],
     [1.397,.179,.086,-.009],[1.430,.117,.066,-.014],[1.447,.067,.057,-.012],
@@ -143,11 +137,6 @@ export function createCityTraveler(){
     [1.440,sharp,sharp],[1.444,.068,.058,-.008],[1.470,.059,.052,-.007],
     [1.493,.054,.047,-.009],[1.495,.053,.045,-.009],
   ],16),'inner','LowFoldedStandCollar',upper);
-  // The shallow skin collar insert closes only the cropped throat surface;
-  // it sits behind the real chin and does not alter cheek/jaw geometry.
-  add(rings([[1.470,.041,.037,-.011],[1.490,.045,.046,-.004],
-    [1.507,.043,.052,.003],[1.528,.039,.052,.003],
-    [1.542,.035,.048,.003],[1.546,sharp,sharp,.003]],16),'skin','TailoredThroatInsert',head);
   // Reconstructed anatomical features from the CC0 base mesh. The face,
   // ears and neck are continuous geometry, with pigment at actual features.
   add(decodeSection('head',([x,y,z])=>{
