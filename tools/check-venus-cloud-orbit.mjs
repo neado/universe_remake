@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import { AtlasScene } from '../src/scene.js';
+import { SOLAR_BODIES } from '../src/world-data.js';
+import { buildIntraSystemWarpTargets } from '../src/scene/atlas-warp-drive.js';
+
+const venus = SOLAR_BODIES.find(p => p.id === 'venus');
+const warp = buildIntraSystemWarpTargets(null, SOLAR_BODIES).find(p => p.id === 'venus');
+const { id, material, color, kind } = venus;
+const visualBody = { id, material, color, kind };
+const surfaceTarget = { id, visualBody, isMoon: false, procedural: false };
+const launch = { selectedPlanet: id, surfaceTarget, selectedSystemId: 'sol' };
+const state = { seed: 'ATLAS-7' };
+const camera = { aspect: 16 / 9 };
+const proto = AtlasScene.prototype;
+const build = (target, prefs) => proto.createOrbitStage.call(
+  { state: { ...state, ...prefs }, camera }, target, 0, 0);
+const has = stage => !!stage.primary.userData.venusCloudDeck;
+
+const positive = [
+  [venus], [warp], [warp, { selectedMoon:'europa' }], [visualBody, launch],
+  [warp, { systemSpec:{ id:'sol', planets:SOLAR_BODIES } }],
+];
+for (const [target, prefs] of positive) {
+  const stage = build(target, prefs);
+  const { primary, scale, sunDir } = stage;
+  assert(has(stage));
+  assert.equal(primary.geometry.parameters.radius, scale.radius);
+  assert.equal(primary.children.length, 0, 'no generic halo or second cloud skin');
+  assert.equal(primary.material.transparent, false);
+  assert(primary.material.uniforms.uLight.value.equals(sunDir));
+  const theta = primary.rotation.y;
+  stage.update(32,.04,null,true);
+  assert.notEqual(primary.rotation.y, theta);
+  assert(!primary.material.uniforms.uTime && !primary.material.uniforms.uWeatherTime);
+  stage.dispose();
+}
+const negative = [
+  [{...warp, systemId:'other'}], [{...warp,id:'other'}], [{...warp,parentId:'mars'}],
+  [{...warp,procedural:true}], [{...warp,isStar:true}], [{...warp,isMoon:true}],
+  [{...warp,body:{...venus}}], [{...warp,body:{...venus,systemId:'other'}}],
+  [warp, {scaleId:7}], [warp,{selectedSystemId:'other'}],
+  [warp,{systemSpec:{id:'sol',planets:[{...venus}]}}], [warp,{systemSpec:{id:'other'}}],
+  [warp,{systemSpec:{id:'sol',procedural:true}}], [visualBody], [visualBody,{selectedPlanet:id}],
+  [visualBody,{...launch,surfaceTarget:{...surfaceTarget,procedural:true}}],
+  [visualBody,{...launch,surfaceTarget:{...surfaceTarget,id:'mars'}}],
+  [visualBody,{...launch,surfaceTarget:{...surfaceTarget,systemId:'other'}}],
+  [visualBody,{...launch,selectedPlanet:'earth'}],
+  [SOLAR_BODIES.find(p => p.id === 'mars')], [SOLAR_BODIES.find(p => p.id === 'earth')],
+];
+for (const [target,prefs] of negative) {
+  const stage = build(target, prefs);
+  assert(!has(stage));
+  stage.dispose();
+}
+
+const wrapper = { ...warp };
+const rt = { state, camera, view:'solar', envTargetCache:new Map([['orbit',{texture:null}]]),
+  renderer:{extensions:{has:()=>true},getRenderTarget:()=>null,setRenderTarget(){},compile(){return []}},
+  discardOrbitPreview(){this.orbitPreview?.stage.dispose();this.orbitPreview=null;},
+  createOrbitStage:proto.createOrbitStage };
+for (const systemId of ['sol','other']) {
+  wrapper.systemId = systemId;
+  proto.prepareOrbitPreview.call(rt,wrapper);
+  const first = rt.orbitPreview.stage;
+  assert.equal(has(first),systemId==='sol');
+  wrapper.systemId = systemId==='sol'?'other':'sol';
+  const taken = proto.takeOrbitStage.call(rt,wrapper,0,0);
+  assert.notEqual(first,taken);
+  assert.equal(has(taken),systemId!=='sol');
+  taken.dispose();
+}
+wrapper.systemId = 'sol';
+proto.prepareOrbitPreview.call(rt,wrapper);
+const prepared = rt.orbitPreview.stage;
+wrapper.procedural = true;
+proto.prepareOrbitPreview.call(rt,wrapper);
+assert.notEqual(rt.orbitPreview.stage,prepared);
+assert(!has(rt.orbitPreview.stage));
+rt.discardOrbitPreview();
+let count=0;
+const transitions={camera,sceneRevision:0,renderer:{renderLists:{dispose(){}}},
+  deferSystemEntry:()=>false,takeSystemPreview:()=>null,applyQualityUniforms(){},
+  buildOrbit(){count++;this.testStage?.dispose();this.testStage=proto.createOrbitStage.call(this,this.state.orbitBody,0,0);}};
+for (const [procedural,expected] of [[false,1],[false,1],[true,2],[false,3]]) {
+  wrapper.procedural=procedural;
+  proto.setState.call(transitions,{...state,view:'orbit',scaleId:9,orbitBody:wrapper});
+  assert.equal(has(transitions.testStage),!procedural);
+  assert.equal(count,expected);
+}
+transitions.testStage.dispose();
+console.log(JSON.stringify({status:'PASS',solarPositives:positive.length,negativeScopes:negative.length,
+  mutableWarmCache:true,mutableTakeCache:true,mutableHotCache:true,opaquePasses:1}));
