@@ -6904,6 +6904,18 @@ export class ExploreScene {
       const item = this.wonderMeshes.find((w) => w.spec.id === id && w.mesh);
       if (!item) return null;
       const p = new THREE.Vector3();
+      if (id === 'imp-belt') {
+        // The belt's origin is inside the star. Aim along the inclined annulus,
+        // one full layer thickness off the plane, on the approach side.
+        const { innerR, outerR } = item.spec;
+        const width = outerR - innerR;
+        const from = item.mesh.worldToLocal(this.shipPos.clone());
+        const angle = Math.atan2(from.z, from.x) + 0.35;
+        const radius = innerR + width * 0.4;
+        const height = (from.y < 0 ? -1 : 1) * width * 0.16;
+        item.mesh.localToWorld(p.set(Math.cos(angle) * radius, height, Math.sin(angle) * radius));
+        return { id, name: item.spec.name, targetPos: p, standOff: 0, fixedBeltPoint: true };
+      }
       item.mesh.getWorldPosition(p);
       const r = item.spec.radius || 18;
       const isGiant = item.spec.planetType === 'gas' || item.spec.planetType === 'iceGiant' || item.spec.planetType === 'ecumenopolis';
@@ -6937,7 +6949,8 @@ export class ExploreScene {
       }
     }
 
-    const anchor = this.wonderMeshes.find(w => w.spec.id === resolved.id);
+    // A stationary waypoint must not be corrected back to its group's center.
+    const anchor = resolved.fixedBeltPoint ? null : this.wonderMeshes.find(w => w.spec.id === resolved.id);
     const pass = passage && anchor ? planPass(anchor, STAR_SYSTEMS.find(s => s.id === this.currentSystemId).starPos) : null;
     if (passage && !pass) return false;
     endPass(this);
