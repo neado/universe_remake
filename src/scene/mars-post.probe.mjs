@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import * as THREE from 'three';
+import {createSurvey} from '../aurora-survey.js';
+import {createSurfaceObstacles} from '../aurora-motion.js';
+import {terrainHeight} from '../world-data.js';
+import {createExpeditionStation} from './expedition-station.js';
+import {createAuroraField} from './aurora-field.js';
+import {createSurfaceWildlife} from './surface-wildlife.js';
+import {getExpeditionBiome} from './surface-expedition.js';
+
+const target=(id,systemId='sol',procedural=false,isMoon=false)=>({id,systemId,procedural,isMoon,seed:'ATLAS-7:'+id});
+const realMars={...target('mars')};
+const canonical=t=>!t.procedural&&!t.isMoon&&t.id==='mars'&&t.systemId==='sol';
+const sceneSrc=readFileSync(new URL('../scene.js',import.meta.url),'utf8');
+assert.match(sceneSrc,/const isMars = !target\?\.procedural && !target\?\.isMoon.*=== 'mars'[\s\S]{0,140}=== 'sol'/);
+assert.match(sceneSrc,/createAuroraField\(this.seed,[^\n]+\{ mars: isMars \}\)/);
+assert.match(sceneSrc,/createExpeditionStation\(this.seed,[^\n]+\{ mars: isMars \}\)/);
+const setup=(t, enabled)=>{
+ const survey=createSurvey(t,new Set()), sc=new THREE.Scene(), ship=new THREE.Group();
+ const env=canonical(t), biome=getExpeditionBiome(t.seed,env);
+ const terrain=(x,z)=>terrainHeight(x,z,t.seed);
+ ship.userData.animate=()=>{};
+ const field=createAuroraField(t.seed,terrainHeight,survey.sites,ship,()=>()=>{},sc,{mars:enabled});
+ const base=createExpeditionStation(t.seed,terrainHeight,biome,{mars:enabled});
+ const wildlife=createSurfaceWildlife(t.seed,biome,terrainHeight);
+ const active={...survey,navigate:null,scan:.53,step:2};
+ function pose(t,reduce=false){
+   const player={x:4.3,z:-6.8,altitude:0,flying:false};
+   field.update(active,player,t,.016,reduce);base.userData.update(t,0);
+   field.group.updateMatrixWorld(true);
+ }
+ pose(0,true);
+ return {base,field, wildlife,survey,sc,pose,terrain};
+};
+const shape=(n)=>JSON.stringify(n?.toJSON().object.children.map(k=>[k.name,k.type,k.matrix])??[]);
+const obs=e=>createSurfaceObstacles(e.terrain,{stationObstacles:e.base.userData.obstacles,sites:e.survey.sites});
+const tally=(root)=>{let part=0,tri=0;root.traverse(n=>{if(!n.isMesh)return;part++;const g=n.geometry;
+ tri+=(g.index?.count??g.attributes.position.count)/3*(n.isInstancedMesh?n.count:1);});
+ return {part,tri};};
+const a=setup(realMars,false),b=setup(realMars,true);
+assert.deepEqual(a.survey.sites,b.survey.sites,'no renamed, shifted or additional missions');
+assert.deepEqual(a.base.userData.stationAnchor,b.base.userData.stationAnchor);
+assert.deepEqual(a.base.userData.wingAnchor,b.base.userData.wingAnchor);
+assert.deepEqual(a.base.userData.obstacles,b.base.userData.obstacles);
+assert.deepEqual(obs(a),obs(b),'the actual player collision circles and height ranges are untouched');
+assert.equal(shape(a.base.getObjectByName('Research wing')),shape(b.base.getObjectByName('Research wing')));
+assert.equal(shape(a.wildlife.group),shape(b.wildlife.group),'the peripheral patrol is not the task unit');
+const station=b.base.getObjectByName('Mars / sealed ecology operations');
+assert.ok(station.getObjectByName('A / recessed EVA pressure transition'));
+assert.ok(station.getObjectByName('G / sheltered crop loop'));
+const y=new THREE.Box3().setFromObject(station);
+assert.ok(y.min.y-b.base.userData.stationAnchor.ground>=2.68);
+assert.ok(y.max.y-b.base.userData.stationAnchor.ground<4.75);
+const throat=b.base.getObjectByName('Sealed subsurface connector');
+const post=throat.getWorldPosition(new THREE.Vector3());
+const existingPier=b.base.userData.obstacles.find(o=>o.kind==='station-pier'&&Math.hypot(o.x-post.x,o.z-post.z)<.001);
+assert.ok(existingPier,'connector must use the existing rear support collision circle');
+const attrNames=['position'];
+throat.traverse(n=>{
+ if(!n.isMesh)return;
+ for(const name of attrNames){
+   const a=n.geometry.attributes[name];
+   const p=new THREE.Vector3();
+   for(let i=0;i<a.count;i++){
+     n.localToWorld(p.fromBufferAttribute(a,i));
+     assert.ok(Math.hypot(p.x-post.x,p.z-post.z)<existingPier.r,
+       'cladding must not protrude into the original player lane');
+   }
+ }
+});
+const r=b.field.group.getObjectByName('aurora-solar-rover');
+assert.ok(r.userData.model.startsWith('MARS station'));
+const o=a.field.group.getObjectByName('aurora-solar-rover');
+assert.ok(o.position.distanceTo(r.position)<1e-10);
+assert.ok(r.getObjectByName('Recessed survey camera')&&r.getObjectByName('Rimmed removable sample drawer'));
+const absBounds=new THREE.Box3().setFromObject(r);
+assert.ok(absBounds.max.y-r.position.y<1.03);
+let rp;
+for(const reduce of [false,true]){
+ for(const t of [0,1,2,4,10]){
+   b.pose(t,reduce);
+   const feet=r.getObjectByName('Grounded four support legs').children.filter(q=>q.name==='Survey ground shoe');
+   assert.equal(feet.length,4);
+   const record=feet.map(f=>{
+     const p=f.getWorldPosition(new THREE.Vector3());
+     assert.ok(Math.abs(p.y-b.terrain(p.x,p.z))<.007);
+     return f.position.toArray();
+   });
+   assert.equal(r.userData.lastDelta,.016);
+   if(rp&&reduce)assert.deepEqual(record,rp);
+   if(reduce)rp=record;
+ }
+}
+for(const t of [target('earth'),target('moon','sol',false,true),target('mars','proc-orion',true),target('mars','sol',true)]){
+ assert.ok(!canonical(t));
+ const group=setup(t,false);
+ assert.ok(!group.base.getObjectByName('Mars / sealed ecology operations'));
+ assert.ok(!group.field.group.children.some(n=>String(n.userData.model).startsWith('MARS station')));
+ assert.ok(group.base.getObjectByName('Observatory span upper'));
+}
+console.log({oldStation:tally(a.base.getObjectByName('Twin arc observatory')),
+ newStation:tally(b.base.getObjectByName('Twin arc observatory')),oldRover:tally(o),newRover:tally(r)});
+console.log('PASS · native Mars scene routing; closed airlock/greenhouse only, exact collision and quest anchors, terrain-contact shoes, no surrounding or generated planet changes');

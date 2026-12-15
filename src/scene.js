@@ -2563,12 +2563,12 @@ export class AtlasScene {
     const cabin = cockpit();
     pilot.visible = false;
     const parked = craft();
-    const field = createAuroraField(this.seed, terrainHeight, markerSource, parked, groundContact, this.scene);
+    const field = createAuroraField(this.seed, terrainHeight, markerSource, parked, groundContact, this.scene, { mars: isMars });
     const fadeDock = createDockFade(parked);
     const stars = distantStars(this.seed + ':surface', this.ratio, isMars ? 2300 : 1400);
     stars.visible = false;
     stars.renderOrder = -4;
-    const colonyBase = createExpeditionStation(this.seed, terrainHeight, biome);
+    const colonyBase = createExpeditionStation(this.seed, terrainHeight, biome, { mars: isMars });
     const wildlife = createSurfaceWildlife(this.seed, biome, terrainHeight);
     const ecology = createExpeditionEcology(this.seed, biome, terrainHeight, markerSource);
     const weather = createExpeditionWeather(this.seed, biome);
