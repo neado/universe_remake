@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { PerspectiveCamera, Vector3 } from 'three';
 import { AtlasScene } from '../src/scene.js';
 import { SOLAR_BODIES } from '../src/world-data.js';
 import { buildIntraSystemWarpTargets } from '../src/scene/atlas-warp-drive.js';
@@ -53,6 +54,33 @@ for (const [target, prefs] of positive) {
   for(let i=0;i<2500;i++)stage.update(410+i,.1,null,false);
   assert(flow.x>0 && flow.x<2*Math.PI && flow.y>0 && flow.y<2*Math.PI);
   assert(!primary.material.uniforms.uTime && !primary.material.uniforms.uWeatherTime);
+  stage.dispose();
+}
+// The limb follows the rendered eye in planet coordinates, not the ship.
+// Check it under the rotating, magnified warp stage, including a fly-through.
+{
+  const stage = build(warp);
+  const {primary, group, scale:{radius}} = stage;
+  const eye = new PerspectiveCamera();
+  const focus = primary.material.uniforms.uLimbFocus?.value;
+  assert(focus, 'close flybys need a camera-relative cloud mesh');
+  const direction = new Vector3(.31,.57,-.42).normalize();
+  assert(primary.geometry.index.count / 3 <= 20224, 'keep the original triangle budget');
+  for (const magnification of [1,.08,2.4]) {
+    group.scale.setScalar(magnification);
+    primary.rotateY(.37);
+    for (const distance of [1.007,1.42,10,0,.5]) {
+      eye.position.copy(primary.localToWorld(direction.clone().multiplyScalar(radius*distance)));
+      eye.updateMatrixWorld();
+      primary.onBeforeRender(null,null,eye);
+      assert(focus.length() < .6, 'keep the remap finite even at the cloud tops');
+      if (distance === 1.007) assert(focus.dot(direction) > .5, 'concentrate vertices at grazing altitude');
+      if (distance === 1.42) assert(focus.dot(direction) > .3 && focus.length() < .45);
+      if (distance === 10) assert(focus.length() < .06, 'relax the mesh on approach');
+      if (distance === 0) assert(focus.length() < 1e-10, 'no singularity at globe center');
+      assert(focus.clone().cross(direction).length() < 1e-10, 'follow the eye in local space');
+    }
+  }
   stage.dispose();
 }
 const negative = [
@@ -150,4 +178,4 @@ assert.equal(redraw,4);
 actual.dispose();earth.dispose();
 
 console.log(JSON.stringify({status:'PASS',solarPositives:positive.length,negativeScopes:negative.length,
-  mutableWarmCache:true,mutableTakeCache:true,mutableHotCache:true,opaquePasses:1,dualCloudrates:true,reduceEffectsFreeze:true,cappedPhase:true,scopeModeReset:true}));
+  mutableWarmCache:true,mutableTakeCache:true,mutableHotCache:true,opaquePasses:1,limbFocus:true,dualCloudrates:true,reduceEffectsFreeze:true,cappedPhase:true,scopeModeReset:true}));

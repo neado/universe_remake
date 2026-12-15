@@ -35,20 +35,27 @@ export function usesVenusClouds(target, state = {}) {
 // All structure is illustrative; UV contrast is deliberately compressed.
 export function makeVenusCloudGlobe(radius) {
   const flow = new THREE.Vector2(0, 0);
+  const limbFocus = new THREE.Vector3();
   const channel = { value: 0 };
   const globe = new THREE.Mesh(new THREE.SphereGeometry(radius, 128, 80), new THREE.ShaderMaterial({
     uniforms: {
       uLight: { value: new THREE.Vector3(1, 0, 0) },
       uDetailLevel: { value: 1 },
       uFlow: { value: flow },
+      uLimbFocus: { value: limbFocus },
       uVenusChannel: channel,
     },
     vertexShader: /* glsl */ `
+      uniform vec3 uLimbFocus;
       varying vec3 vLocal, vWorldN, vEye;
       void main() {
-        vec4 world = modelMatrix * vec4(position, 1.);
-        vLocal = normalize(position);
-        vWorldN = normalize(mat3(modelMatrix) * normal);
+        // Stereographic dilation puts more of the same triangles on the
+        // small visible cap during a skim. Sample clouds at the new direction
+        // so moving the eye never carries the weather along with it.
+        vec3 a = uLimbFocus;
+        vLocal = normalize((1. - dot(a,a))*normal + 2.*(1. + dot(a,normal))*a);
+        vec4 world = modelMatrix * vec4(vLocal * length(position), 1.);
+        vWorldN = normalize(mat3(modelMatrix) * vLocal);
         vEye = cameraPosition - world.xyz;
         gl_Position = projectionMatrix * viewMatrix * world;
       }`,
@@ -174,6 +181,12 @@ export function makeVenusCloudGlobe(radius) {
         #include <colorspace_fragment>
       }`,
   }));
+  globe.onBeforeRender = (_renderer, _scene, camera) => {
+    // Include the warp stage's scale and the globe's spin. Bound |a| by
+    // .55 (about 3.4x linear density at the near pole), even on a dive.
+    globe.worldToLocal(limbFocus.setFromMatrixPosition(camera.matrixWorld));
+    limbFocus.multiplyScalar(.55 * radius / Math.max(radius * radius, limbFocus.lengthSq()));
+  };
   globe.userData.venusCloudDeck = true;
   globe.userData.venusObservation = {
     get channel() { return channel.value; },

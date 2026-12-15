@@ -22,3 +22,9 @@
 - [NASA PDS · Akatsuki IR2 仪器说明](https://pds.nasa.gov/ds-view/pds/viewContext.jsp?identifier=urn%3Ajaxa%3Adarts%3Acontext%3Ainstrument%3Avco.ir2&version=1.3)
 - [JAXA IR2 观测档案 · 大气窗口和辐射来源](https://darts.isas.jaxa.jp/missions/akatsuki/ir2_en.html)
 - [JAXA IR2 夜侧示例 · 下层辐射与云影](https://akatsuki.isas.jaxa.jp/en/gallery/data/001183.html)
+
+## 掠过云顶时的弧线
+
+贴近云顶并抬头时，原先均匀分布的球面网格只有很少一部分落在视野内，地平线会出现几段平直的折线。现在按实际相机在金星局部坐标系中的位置，把更多顶点分配给朝向相机的球冠。三个波段仍共用原来的 20,224 个三角形和一次不透明绘制。云纹按顶点重排后的球面方向采样，不随视线拖动；没有修改云层颜色、风速或近红外日面遮罩。
+
+复现：主图谱 → 太阳系 → 行星目录 → 金星 → 轨道。第一视角按 U 隐藏界面，按住 Shift + W 前进约 4.2 秒，松开并向上拖动视角，沿云顶掠过。对比时固定视口 1600 × 1040、默认灵敏度、每帧 50 毫秒，前进 84 帧后向上拖 385 像素，检查转向后第 6、12、15、20、32 帧的地平线。专项探针另查自转、跃迁缩放、极近和远距离下的网格重排及三角形预算。
