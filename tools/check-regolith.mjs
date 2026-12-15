@@ -3,7 +3,10 @@ import * as T from 'three';
 import { createMotion, queueMove, advanceMotion, surfaceGravity } from '../src/aurora-motion.js';
 import { createEjecta, coatTerrain } from '../src/scene/regolith.js';
 import { createExpeditionTerrain, getExpeditionBiome } from '../src/scene/surface-expedition.js';
-import { terrainHeight } from '../src/world-data.js';
+import { terrainHeight, SOLAR_BODIES } from '../src/world-data.js';
+import { AtlasScene } from '../src/scene.js';
+import { createSurvey } from '../src/aurora-survey.js';
+import { createCourse } from '../src/aurora-trial.js';
 
 const flat=()=>0;
 function jump(surface,hz){
@@ -66,5 +69,66 @@ for(const [id,kit] of [['moon','lunar'],['mars','martian'],['earth',null],['gene
   assert.equal(shader.fragmentShader.includes('float clast'),kit==='lunar');
   assert.equal(shader.fragmentShader.includes('float ridge='),kit==='martian');
   assert.equal(mat.customProgramCacheKey()!==key,!!kit);
+}
+// Check the final material from AtlasScene, after both terrain wrappers. The
+// generated seed deliberately shares Mars's biome name but must not reuse its
+// shader; exercise both first-use orders, like a renderer retained during travel.
+function nativeSurface(id,procedural=false){
+  const seed='ATLAS-7:'+id;
+  const visualBody=SOLAR_BODIES.find(b=>b.id==='mars');
+  const target={id,seed,procedural,name:id,visualBody:{...visualBody,id},isMoon:false};
+  const survey=createSurvey(target,new Set());
+  const ground=(x,z)=>terrainHeight(x,z,seed);
+  const state={
+    surfaceTarget:target,survey,surfaceDelta:1/30,motion:createMotion(),ground,
+    player:{x:4,z:-9,yaw:0,pitch:0,jetpackHeight:0,camera:'first'},sunPreset:'day',
+  };
+  const world=Object.assign(Object.create(AtlasScene.prototype),{
+    scene:new T.Scene(),state,seed,ratio:1,view:'surface',getCachedEnvMap(){return null;},
+    balanceSurfaceResolution(){},camera:new T.PerspectiveCamera(50,1,.05,2500),
+    goal:new T.Vector3(),offset:new T.Vector3(),target:new T.Vector3(),aim:new T.Vector3(),
+    direction:new T.Vector3(),angles:new T.Euler(0,0,0,'YXZ'),time:1,qualityMode:'low',
+  });
+  world.buildSurface(survey.sites);
+  return world;
+}
+const marsId='mars', rustId='generated-world-3';
+for(const order of [[marsId,rustId],[rustId,marsId]]){
+  const cache=new Map();
+  for(const id of order){
+    const mars=id===marsId;
+    const world=nativeSurface(id,!mars);
+    const { biome, grains, terrain }=world.data;
+    const mat=terrain.material;
+    assert.equal(biome.name,'rust-canyon');
+    assert.equal(Boolean(grains),mars);
+    const key=mat.customProgramCacheKey();
+    if(!cache.has(key)){
+      const shader={...T.ShaderLib.standard,uniforms:{}};
+      mat.onBeforeCompile(shader);
+      cache.set(key,shader);
+    }
+    const compiled=cache.get(key);
+    assert.equal(compiled.fragmentShader.includes('float ridge='),mars,
+      'cross-world shader reuse in order '+order.join('→'));
+    assert(compiled.fragmentShader.includes('diffuseColor.a *= uPatchOpacity'));
+    assert(compiled.uniforms.uPatchOpacity && compiled.uniforms.uRimWeight);
+    if(mars){
+      const { state } = world;
+      Object.assign(state.motion,{speed:2,vz:-2,stride:Math.PI});
+      world.updateSurface(1/30);
+      assert(grains.points.visible);
+      state.course=createCourse(state.ground,state.surfaceTarget.seed,{...state.player});
+      world.updateSurface(1/30);
+      assert(!grains.points.visible && grains.points.geometry.drawRange.count===0,
+        'training must suppress field dust, including previously active grains');
+    }
+  }
+  assert.equal(cache.size,2);
+  for(const [key,shader] of cache){
+    assert.match(key,/^expedition-terrain:/);
+    assert.match(key,/:landing-patch-rust-canyon$/);
+    assert.equal(key.includes(':surface-soil:martian'),shader.fragmentShader.includes('float ridge='));
+  }
 }
 console.log(JSON.stringify({status:'PASS',hz:[30,60,120],moon:jump(moon,60),mars:jump(mars,60),particles:112,scope:'CPU flight, motion and shader assembly'}));
