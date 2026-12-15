@@ -5,7 +5,7 @@ import {terrainHeight,SOLAR_BODIES} from '../src/world-data.js';
 import {createMotion} from '../src/aurora-motion.js';
 import {createSurvey} from '../src/aurora-survey.js';
 import {marsEcoCover,MARS_ECOSPHERE_RADIUS,MARS_ECOSPHERE_RISE} from '../src/scene/mars-ecosphere.js';
-import {MARS_POND,wetlandMasks} from '../src/scene/mars-eco-landscape.js';
+import {MARS_POND,marsPondLevel,wetlandMasks} from '../src/scene/mars-eco-landscape.js';
 import {MARS_FARM_NAME} from '../src/scene/mars-eco-farm.js';
 function native(id,systemId,procedural=false,isMoon=false,legacy=false) {
   const seed='ATLAS-7:'+id;
@@ -109,29 +109,51 @@ assert(sectorCount<=16);
 // The basin follows real ground height, and its inlet is continuously
 // connected to the original canal in the same terrain mask.
 const pond=MARS_POND, height=eco.layout.sample;
-const wetLevel=height(pond.x,pond.z)+.038;
-const wet=[];
-for(let x=pond.x-pond.rx;x<=pond.x+pond.rx;x+=.25)for(let z=pond.z-pond.rz;z<=pond.z+pond.rz;z+=.25){
+const wetLevel=marsPondLevel(height);
+const oldLevel=height(-14.4,-8.7)+.038;
+const wet=[], oldWet=[];
+const unit=.25;
+const key=(ix,iz)=>ix+','+iz;
+for(let ix=-34/unit;ix<=-5/unit;ix++)for(let iz=-23/unit;iz<=4/unit;iz++){
+  const x=ix*unit,z=iz*unit,s=T.MathUtils.smoothstep;
+  const before=(1-s(Math.hypot((x+14.4)/6.15,(z+8.7)/4.78),.79,1.07))*
+    (1-s(height(x,z),oldLevel-.019,oldLevel+.012));
   const q=wetlandMasks(x,z,height,-28.8);
+  if(before>.55)oldWet.push(key(ix,iz));
   if(q.pond>.55){
-    assert.ok(height(x,z)<wetLevel+.012);
-    assert.ok(Math.hypot((x-pond.x)/pond.rx,(z-pond.z)/pond.rz)<1.03);
-    wet.push([x,z]);
+    assert.ok(height(x,z)<wetLevel+.023);
+    assert.ok(Math.hypot((x-pond.x-pond.lean*(z-pond.z))/pond.rx,(z-pond.z)/pond.rz)<1.03);
+    assert.ok(x< -8.2,'east access strip stays dry');
+    wet.push(key(ix,iz));
   }
 }
-assert.ok(wet.length>=225 && wet.length<650,'a visible non-spilling pond, not a large flat water sheet');
-const visited=new Set(),queue=[];
+const wetCells=new Set(wet);
+assert.ok(wet.length/oldWet.length>=3.4 && wet.length/oldWet.length<5,
+  'genuinely enlarge the wet basin, but not into a closed field-sized sheet');
+assert.ok(oldWet.every(cell=>wetCells.has(cell)),'retain the old pond footprint');
+const visited=new Set(),wetConnected=new Set(),queue=[];
 function visit(ix,iz) {
-  const key=ix+','+iz,x=ix*.25,z=iz*.25;
-  if(x< -34||x> -9||z< -19||z> -3||visited.has(key))return;
-  visited.add(key);if(marsEcoCover(x,z,eco.layout)[3]>.47)queue.push([ix,iz]);
+  const cell=key(ix,iz),x=ix*unit,z=iz*unit;
+  if(x< -34||x> -6||z< -20||z> -1||visited.has(cell))return;
+  visited.add(cell);
+  const m=marsEcoCover(x,z,eco.layout);
+  if(m[3]>.47){
+    assert.equal(m[1],0,'pond and approach waters must not enter the foot route');
+    if(wetCells.has(cell))wetConnected.add(cell);
+    queue.push([ix,iz]);
+  }
 }
-for(let x=-30.5;x< -26;x+=.25)visit(Math.round(x/.25),Math.round(-8.5/.25));
+for(let x=-30.5;x< -26;x+=unit)visit(Math.round(x/unit),Math.round(-8.5/unit));
 for(let i=0;i<queue.length;i++){
   const [ix,iz]=queue[i];visit(ix+1,iz);visit(ix-1,iz);visit(ix,iz+1);visit(ix,iz-1);
 }
-assert.ok(queue.some(([x,z])=>wetlandMasks(x*.25,z*.25,height,-28.8).pond>.68),
-  'water from original canal reaches the genuine basin over connected wet cells');
+assert.equal(wetConnected.size,wetCells.size,'every expanded pond water cell joins the existing canal');
+for(const p of [eco.layout.gate,eco.layout.pad,eco.layout.ray,eco.layout.warden,eco.layout.wing]){
+  for(const [dx,dz] of [[0,0],[-1,0],[1,0],[0,1],[0,-1]]){
+    assert.equal(marsEcoCover(p.x+dx,p.z+dz,eco.layout)[3],0,
+      'known gate, vehicle, and survey anchors/floors remain dry');
+  }
+}
 assert.ok(eco.stats.trees>=29&&eco.stats.shrubs>=60&&eco.stats.groveBatches<=18);
 for(const p of eco.landscape.locations){
   assert.ok(marsEcoCover(p.x,p.z,eco.layout)[0]>.90&&Math.hypot(p.x,p.z)<49.8);
@@ -198,5 +220,5 @@ for(const args of [['mars','sol',true],['mars','exotic'],['mars',undefined],['mo
   other.data.terrain.material.onBeforeCompile(start);
   assert(!('uMarsEcoPlan' in start.uniforms));
 }
-console.log(JSON.stringify({status:'PASS',masks:maskCoverage,detail:eco.stats,pondSamples:wet.length,connectedWaterSamples:queue.length,farmSubmissions:submits,waterPass:'one original terrain shader, no surface overlay',
+console.log(JSON.stringify({status:'PASS',masks:maskCoverage,detail:eco.stats,pondSamples:wet.length,priorPondSamples:oldWet.length,connectedWaterSamples:queue.length,farmSubmissions:submits,waterPass:'one original terrain shader, no surface overlay',
   limitations:'CPU exact game scene, terrain and boundaries; no local saves or browser performance'}));

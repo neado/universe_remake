@@ -2,18 +2,22 @@ import * as T from 'three';
 
 // Field map units. Pick an actual local depression, then follow its terrain
 // contour. This is the same landscape material and not a second water mesh.
-export const MARS_POND=Object.freeze({x:-14.4,z:-8.7,rx:6.15,rz:4.78});
+export const MARS_POND=Object.freeze({x:-14.70,z:-10.10,rx:9.65,rz:7.60,lean:.15});
+const POND_LEVEL_FROM=Object.freeze({x:-14.4,z:-8.7});
+export const marsPondLevel=height=>height(POND_LEVEL_FROM.x,POND_LEVEL_FROM.z)+.19;
 export function wetlandMasks(x,z,height,sourceX) {
-  const {x:px,z:pz,rx,rz}=MARS_POND;
+  const {x:px,z:pz,rx,rz,lean}=MARS_POND;
   const s=T.MathUtils.smoothstep;
-  const u=(x-px)/rx,v=(z-pz)/rz,r=Math.hypot(u,v);
+  const u=(x-px-lean*(z-pz))/rx,v=(z-pz)/rz,r=Math.hypot(u,v);
   const bend=-8.36+.63*Math.sin((x+23.6)*.32);
   const link=s(x,sourceX-.58,sourceX+.50)*(1-s(x,-15.2,-12.9))*
     (1-s(Math.abs(z-bend),.51,.88));
   if(r>=1.13)return {water:link,bank:link*.68,pond:0};
-  const fill=height(px,pz)+.038;
-  const edge=1-s(r,.79,1.07);
-  const pond=edge*(1-s(height(x,z),fill-.019,fill+.012));
+  // Keep a planted strip along the settlement-facing / access-road side.
+  const verge=x+.38*Math.sin((z-pz)*.35);
+  const edge=(1-s(r,.79,1.07))*(1-s(verge,-9.50,-8.30));
+  const fill=marsPondLevel(height);
+  const pond=edge*(1-s(height(x,z),fill-.049,fill+.023));
   return {water:Math.max(link,pond),bank:Math.max(link*.68,edge*.78),pond};
 }
 const round=Math.PI*2;
@@ -22,8 +26,8 @@ function hash(n) {
   x=Math.imul(x^(x>>>15),0xc2b2ae35)>>>0;return ((x^(x>>>13))>>>0)/4294967296;
 }
 const sites=[
-  {x:-16.1,z:-16.1,r:5.8,tall:6,shrub:10},
-  {x:-23.2,z:-4.1,r:7.6,tall:6,shrub:13},
+  {x:-17.0,z:-17.8,r:6.7,tall:6,shrub:10},
+  {x:-25.8,z:-3.30,r:8.5,tall:6,shrub:13},
   {x:-17.0,z:20.2,r:7.1,tall:5,shrub:12},
   {x:25.4,z:-17.2,r:7.1,tall:6,shrub:13},
   {x:25.2,z:15.0,r:7.4,tall:5,shrub:13},
