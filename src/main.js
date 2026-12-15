@@ -1333,7 +1333,7 @@ function enterSurface(target = null) {
   state.surfaceReturnContext = captureSolarContext();
   state.weatherMode = 'auto';
   state.sunPreset = 'auto';
-  const gravityG = surfaceGravity(target, isMoon);
+  const gravityG = surfaceGravity({ ...target, procedural }, isMoon);
   state.surfaceTarget = {
     id: target.id,
     name: displayName,
@@ -3122,7 +3122,7 @@ function runGround() {
   const previousPad = c?.index;
   const surfaceObstacles = scene?.getSurfaceObstacles?.() ?? null;
   advanceMotion(p, m, held, dt, state.surfaceTarget.gravityG, state.survey.companion,
-    state.ground, c?.pads ?? [], guided, c?.step, surfaceObstacles);
+    state.ground, c?.pads ?? [], guided, c?.step, surfaceObstacles, state.surfaceTarget);
   if (c && c.index !== previousPad) onCheckpoint(c);
   if (guided) {
     const travel = Math.hypot(p.x - x, p.z - z);

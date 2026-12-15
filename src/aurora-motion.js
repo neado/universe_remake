@@ -20,11 +20,19 @@ const LOW_G_IDS = new Set([
   'miranda', 'ariel', 'umbriel', 'titania', 'oberon', 'proteus', 'triton', 'nereid',
 ]);
 
-// Gameplay presets, not a physical gravity simulation. Generated worlds
-// supply their own value. Keep the low-gravity moon handling unchanged.
+// Surface gravity ratios, not a full spacesuit or thrust model. Generated
+// worlds can supply their own value; other moons keep the legacy preset.
+// https://science.nasa.gov/moon/facts/
+// https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/mars/
+function localField(body,isMoon=body?.isMoon) {
+  if (!body || body.procedural || (body.systemId ?? 'sol') !== 'sol') return null;
+  if (body.id==='moon' && isMoon) return 'lunar';
+  return body.id==='mars' && !isMoon ? 'martian' : null;
+}
 export function surfaceGravity(target, isMoon = false) {
   if (Number.isFinite(target.gravityEarth)) return target.gravityEarth;
   if (Number.isFinite(target.gravityG)) return target.gravityG;
+  if (localField(target,isMoon) === 'lunar') return .165;
   if (target.id === 'mars') return .38;
   if (target.id === 'earth') return 1;
   return isMoon || LOW_G_IDS.has(target.id) ? .28 : .92;
@@ -171,7 +179,7 @@ export function resolveHorizontalObstacles(player, m, feetY, obstacles, radius =
   return hitAny;
 }
 
-export function advanceMotion(player, m, held, seconds, gravity, companion, ground, pads, guided = false, onStep = null, obstacles = null) {
+export function advanceMotion(player, m, held, seconds, gravity, companion, ground, pads, guided = false, onStep = null, obstacles = null, surface = null) {
   m.impactPeak = 0;
   m.blocked = false;
   if (seconds <= 0) return;
@@ -186,7 +194,14 @@ export function advanceMotion(player, m, held, seconds, gravity, companion, grou
   const frame = Math.min(seconds, .25);
   const count = Math.ceil(frame * 120);
   const dt = frame / count;
-  const g = 24 * clamp(.74 + gravity * .26, .76, 1.16);
+  // The timed obstacle course keeps its tuned jumps. Free EVA uses local
+  // gravitational acceleration, with intentionally playable boot impulses,
+  // suit assistance and speed. Identity, not gravity alone, selects this.
+  const local = localField(surface);
+  const roaming = local && !pads?.length && !guided;
+  const trialG = local === 'lunar' ? .28 : gravity;
+  const g = roaming ? 9.81 * gravity : 24 * clamp(.74 + trialG * .26, .76, 1.16);
+  const pace = !roaming ? 1 : local === 'lunar' ? .64 : .54;
   let terrain = ground(player.x, player.z);
   let y = terrain + player.jetpackHeight;
   if (guided) cancelMove(m);
@@ -203,7 +218,8 @@ export function advanceMotion(player, m, held, seconds, gravity, companion, grou
     if (m.jumpQueue > 0 && (m.grace > 0 || m.canKick)) {
       const double = m.grace <= 0;
       if (m.slideLeft > 0 || m.dashLeft > 0) m.momentum = .38;
-      player.jetpackVel = double ? 8.6 : m.slideLeft > 0 ? 9.3 : 8.9;
+      player.jetpackVel = roaming ? (double ? 1.92 : m.slideLeft > 0 ? 2.23 : 2.10)
+        : double ? 8.6 : m.slideLeft > 0 ? 9.3 : 8.9;
       if (double) m.canKick = false;
       m.airborne = true;
       m.grace = m.jumpQueue = m.liftHeld = m.slideLeft = m.slideQueue = 0;
@@ -229,7 +245,7 @@ export function advanceMotion(player, m, held, seconds, gravity, companion, grou
       m.vx *= traction;
       m.vz *= traction;
     } else if (!dashing && !guided) {
-      const speed = len ? (run ? 10.6 : 6.4) * (f < 0 ? .86 : 1) : 0;
+      const speed = len ? (run ? 10.6 : 6.4) * pace * (f < 0 ? .86 : 1) : 0;
       if (!m.airborne) {
         // No acceleration, braking, sprint warm-up or turn delay on foot.
         m.vx = dx * speed;
@@ -287,7 +303,7 @@ export function advanceMotion(player, m, held, seconds, gravity, companion, grou
     const jet = m.airborne && m.liftHeld > .22 && m.energy > .5;
     player.jetpacking = jet;
     if (jet) {
-      player.jetpackVel = Math.min(11, player.jetpackVel + 33 * dt);
+      player.jetpackVel = Math.min(roaming ? 4.4 : 11, player.jetpackVel + (roaming ? 8 : 33) * dt);
       m.energy = Math.max(0, m.energy - dt * (companion ? 6.5 : 13));
     } else if (m.airborne) {
       player.jetpackVel = Math.max(-33, player.jetpackVel - g * dt);
@@ -315,7 +331,7 @@ export function advanceMotion(player, m, held, seconds, gravity, companion, grou
     // A single slow frame can include touchdown and running off the far lip.
     onStep?.(dt, m.airborne ? null : pad, m.airborne || m.speed > .12);
     m.distance += m.speed * dt;
-    m.sprint = clamp((m.speed - 6.4) / 4.2, 0, 1);
+    m.sprint = clamp((m.speed / pace - 6.4) / 4.2, 0, 1);
     if (!m.airborne && !sliding && !dashing) {
       m.stride += 2 * Math.PI * m.speed * dt / cycleLength(m.sprint);
     }
@@ -335,5 +351,5 @@ export function advanceMotion(player, m, held, seconds, gravity, companion, grou
   player.jetpackHeight = Math.max(0, y - terrain);
   m.mode = guided ? '引导' : m.dashLeft > 0 || m.dash > .22 ? '闪移' : m.slideLeft > 0 ? '滑铲' :
     player.jetpacking ? '推进' : m.airborne ? (!m.canKick ? '二段跳' : player.jetpackVel > 0 ? '跃起' : '下落')
-    : m.landing > .35 ? '落地' : m.speed > 7.2 ? '疾跑' : m.speed > .2 ? '移动' : '就绪';
+    : m.landing > .35 ? '落地' : m.speed > 7.2 * pace ? '疾跑' : m.speed > .2 ? '移动' : '就绪';
 }
