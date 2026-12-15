@@ -4,6 +4,7 @@ import { createWorldMaterial, resolveWorldSurface } from '../scene/exoplanet-sur
 import { createMilkyWayDisk } from '../scene.js';
 import { buildStarCatalog } from '../star-catalog.js';
 import { createElysanthemGatePortalMaterial } from './stargate-portal-shader.js';
+import { CENA_TELESCOPE_FRAGMENT } from './cena-telescope.js';
 import { createStellarSphereMaterial } from '../scene/extreme-wonders.js';
 import { harbourHalfWidth, harbourPoint, harbourScale, pierAngles } from './harbour.js';
 import * as THREE from 'three';
@@ -5551,8 +5552,8 @@ export class ExploreScene {
         distance: '1,240 万光年',
         dir: new THREE.Vector3(0.86, -0.24, 0.45).normalize(),
         size: 270,
-        shaderKind: 1,
-        desc: '距离地球最近的活跃射电星系，由椭圆星系与旋涡星系并合形成，腰部横亘着厚重扭曲的暗尘埃吸收带。',
+        shaderKind: 12,
+        desc: '半人马座 A（NGC 5128）的厚重尘带斜穿近圆形星晕，遮住星系核心。扭曲的气体和尘埃盘可能源于星系并合。方向、配色和星团位置为示意。',
       },
       {
         id: 'obs-m33',
@@ -5620,7 +5621,7 @@ export class ExploreScene {
         depthWrite: false,
         side: THREE.DoubleSide,
         vertexShader,
-        fragmentShader: `
+        fragmentShader: sp.shaderKind === 12 ? CENA_TELESCOPE_FRAGMENT : `
           uniform int uKind; varying vec2 vUv;
           float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
           float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
