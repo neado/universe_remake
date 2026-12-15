@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "restoredOriginal": {
+    "name": "ATLAS-DRIFT-recovered-B07-candidate.zip",
+    "bytes": 33365448,
+    "sha256": "30dfc5c982235c4eadb9369ab872a443680cf2de2833814e300712db2796704c"
+  },
+  "restoredCheckpoint": {
+    "name": "ATLAS-DRIFT-recovered-B07-source-checkpoint.tar.gz",
+    "bytes": 10086,
+    "sha256": "5649d8fa480ae4e9cc09af1b01f152ca52c25b7d85a9ff912c86026a49ef008e"
+  },
+  "rebuildMembersIdentical": 47,
+  "browserGameplay": false,
+  "timingSeconds": {
+    "validated_download_and_members": 0.536,
+    "rebuild_and_member_comparison": 2.797,
+    "fresh_quick_gate": 0.575
+  },
+  "freshGate": {
+    "status": "PASS",
+    "savedA03ActualTrainAndCamera": true,
+    "B07Geometry": true,
+    "aspectCases": [
+      1.6,
+      0.46208530805687204,
+      2.164102564102564
+    ],
+    "actionGuards": true,
+    "noNewStorageOrNetwork": true,
+    "originalA03CameraEqual": true,
+    "visualPixels": false,
+    "browserPerformance": false
+  },
+  "testDependency": {
+    "name": "three.module.js",
+    "bytes": 1272972,
+    "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+  },
+  "testRelocation": "only the Three.js import path is rebased",
+  "restoreSource": "Two previously saved private files version 0; identical SHA-256 on a fresh download; no duplicate upload."
+}
