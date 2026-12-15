@@ -2481,7 +2481,42 @@ function setActiveOrbitNebulaBand(nextBand) {
   requestAppFrame();
 }
 
+let mercurySanderSurvey=null;
+let mercurySanderOpening=null;
+
+function mayOpenMercurySanderSurvey(){
+  return state.view === 'orbit' && !atlasWarpDrive.isActive()
+    && scene?.data?.grandOrbit?.primary?.userData?.mercuryRelief === true;
+}
+
+function openMercurySanderSurvey(){
+  if(!mayOpenMercurySanderSurvey() || mercurySanderSurvey || mercurySanderOpening) return;
+  const request={};
+  mercurySanderOpening=request;
+  void import('./ui/mercury-sander-survey.js').then(module=>{
+    if(mercurySanderOpening!==request || !mayOpenMercurySanderSurvey()) return;
+    resetNavigationInput();
+    mercurySanderSurvey=module.openMercurySanderSurvey({
+      mayStayOpen:mayOpenMercurySanderSurvey,
+      onClose(){mercurySanderSurvey=null;resetNavigationInput();requestAppFrame();},
+    });
+  }).catch(()=>{
+    if(mercurySanderOpening===request && mayOpenMercurySanderSurvey()){
+      toast('无法打开桑德坑测绘，近轨飞行不受影响', 'info');
+    }
+  }).finally(()=>{
+    if(mercurySanderOpening===request) mercurySanderOpening=null;
+  });
+}
+
 function updateOrbitWonderHUD(dt) {
+  const sanderSlot=byId('orbit-mercury-sander-slot');
+  const sanderAllowed=mayOpenMercurySanderSurvey();
+  if(sanderSlot && sanderSlot.hidden===sanderAllowed) sanderSlot.hidden=!sanderAllowed;
+  if(!sanderAllowed){
+    mercurySanderOpening=null;
+    mercurySanderSurvey?.close();
+  }
   const hud = byId('orbit-wonder-hud');
   if (!hud) return;
   if (state.view !== 'orbit' || atlasWarpDrive.isActive()) {
@@ -2867,6 +2902,10 @@ function performAction(action) {
     case 'wonder-go-tracked': {
       const tracked = wonderExpedition.getTrackedWonder();
       if (tracked) navigateToWonder(tracked.id);
+      break;
+    }
+    case 'orbit-mercury-sander': {
+      openMercurySanderSurvey();
       break;
     }
     case 'orbit-wonder-scan': {
