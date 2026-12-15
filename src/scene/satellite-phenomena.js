@@ -217,6 +217,23 @@ export function applyIrregularMoonGeometry(geometry, moonId, radius) {
   }
   pos.needsUpdate = true;
   geometry.computeVertexNormals();
+
+  // SphereGeometry duplicates its UV seam and poles. After displacement,
+  // smooth only those coincident normals, without welding UVs or the crater.
+  if (moonId !== 'phobos' || geometry.type !== 'SphereGeometry') return;
+  const { widthSegments, phiLength, thetaStart, thetaLength } = geometry.parameters;
+  if (phiLength !== 2 * Math.PI || thetaStart !== 0 || thetaLength !== Math.PI) return;
+  const stride = Math.max(3, Math.floor(widthSegments)) + 1;
+  const normal = geometry.attributes.normal;
+  const sum = new THREE.Vector3();
+  for (let row = 0; row < pos.count; row += stride) {
+    const pole = row === 0 || row === pos.count - stride;
+    const step = pole ? 1 : stride - 1;
+    sum.set(0, 0, 0);
+    for (let i = row; i < row + stride; i += step) sum.add(v.fromBufferAttribute(normal, i));
+    sum.normalize();
+    for (let i = row; i < row + stride; i += step) normal.setXYZ(i, sum.x, sum.y, sum.z);
+  }
 }
 
 /**
