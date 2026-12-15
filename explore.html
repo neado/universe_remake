@@ -131,6 +131,7 @@
         <button type="button" id="btn-ring-entry" class="btn-option" title="靠近母港巨环时自动切入电影级震撼入环视角 [J]">入环视角·开 [J]</button>
         <button type="button" id="btn-deepspace" class="btn-option" title="开启/关闭可观测河外深空宇宙 [O]">深空观测 [O]</button>
         <button type="button" id="btn-cam" class="btn-option" title="切换电影机位 [C]">机位·追尾 [C]</button>
+        <button type="button" id="btn-homeport-preview" class="btn-option" hidden title="从环外远景开始一条独立的引导进近航线">母港进近试飞</button>
         <button type="button" id="btn-replay-opening" class="btn-option" title="重播帝国核心的旗舰出航动画">重播旗舰出航</button>
       </div>
     </div>
@@ -311,6 +312,17 @@
   <button type="button" id="btn-exit-scenic" class="btn-scenic-exit" hidden title="退出观星并显示控件 [C]">显示控件 [C]</button>
   <button id="btn-show-hud" class="btn-hud-restore" type="button" hidden title="显示界面控件 [U]">显示界面</button>
   <button type="button" disabled id="cinematic-dive-hud" class="cinematic-dive-hud" hidden>天穹俯冲 2.0 · 离地 0 km · [Shift+P] 切换航线 · [Esc] 接管驾驶</button>
+  <section id="homeport-arrival-hud" class="homeport-arrival-hud" aria-label="母港进近" hidden>
+    <div class="arrival-copy">
+      <small>帝国核心 · 母港进近</small>
+      <strong id="homeport-stage" role="status">环外集合点</strong>
+      <span id="homeport-distance" class="arrival-distance"></span>
+    </div>
+    <div class="arrival-actions">
+      <button type="button" id="btn-homeport-arrival-action" class="btn-primary" disabled>开始进近</button>
+      <button type="button" id="btn-homeport-arrival-stop" class="btn-ghost">接管飞行</button>
+    </div>
+  </section>
   <div id="ring-rail-hud" class="ring-rail-hud" hidden role="region" aria-label="环上轨道交通观光控制">
     <div class="ring-rail-info">
       <span class="ring-rail-dot" aria-hidden="true"></span>

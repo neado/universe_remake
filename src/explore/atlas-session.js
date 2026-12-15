@@ -355,7 +355,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
   }
   function toggle() {
     if (active) return close();
-    if (ship.warpState!=='idle'||ship.intraWarp?.active||ship.undockState?.active) return;
+    if (ship.warpState!=='idle'||ship.intraWarp?.active||ship.undockState?.active||ship.homeportArrival) return;
     stopTour();
     controls.reset();
     active=ship.sessionSuspended=true;
