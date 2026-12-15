@@ -1,7 +1,7 @@
 """Private visual capture. Does not stage game files, publish, or stop another preview."""
 from pathlib import Path
-import argparse, fcntl, json, shutil, socket, subprocess, time, urllib.parse, urllib.request, urllib.error, zipfile
-from checkpoint import json_file, sha, snap, run, filesafe
+import argparse, contextlib, fcntl, json, os, shutil, socket, stat, subprocess, time, urllib.parse, urllib.request, urllib.error, zipfile
+from checkpoint import json_file, sha, snap, filesafe
 BASE='http://127.0.0.1:4173'
 CLOCK=time.monotonic
 HERE=Path(__file__).resolve().parent
@@ -12,7 +12,8 @@ def request(path='/',timeout=1):
     with OPENER.open(BASE+path,timeout=timeout) as r:return r.status,r.read(65536)
 
 def official_status():
-    return json.loads(run(['sites-preview','status','--json'],5))
+    result=subprocess.run(['sites-preview','status','--json'],timeout=5,check=True,text=True,capture_output=True)
+    return json.loads(result.stdout)
 
 def live_probe():
     try:
@@ -54,14 +55,31 @@ def guarded_preview(site,token,record,deadline=38):
     json_file(record,fail)
     raise RuntimeError(f'No verifiable preview; inspect {site.name}/preview-start.log. Do not stop a foreign lease.')
 
-def owned_stop(args):
+def lease_info(args):
     receipt=json.loads((args.root/'preview-receipt.json').read_bytes())
     saved=receipt.get('leaseAtStartup',{}).get('launch_id')
     now=official_status()
-    if not saved or saved!=now.get('launch_id') or not health(receipt.get('marker')):
-        raise RuntimeError('Current preview cannot be shown to be this lease: left untouched.')
-    run(['sites-preview','stop'],10)
-    return {'status':'STOPPED_OWNED','launch_id':saved,'listenerAfter':live_probe()}
+    owner=bool(saved and saved==now.get('launch_id') and health(receipt.get('marker')))
+    return {'status':'OWNERSHIP_OBSERVED' if owner else 'UNVERIFIED_OR_FOREIGN',
+      'didStop':False,'guidance':'Ask the preview owner to coordinate release manually. The official stop has no atomic launch-ID guard.'}
+
+def global_lock_path():
+    # One coordinator per OS user and reserved preview port, regardless of
+    # working directory or output root. The official service lock still
+    # handles cross-runtime or cross-container coordination.
+    return Path('/tmp') / ('atlas-private-preview-4173-uid'+str(os.getuid())+'.lock')
+
+@contextlib.contextmanager
+def global_preview_gate():
+    fd=os.open(global_lock_path(),os.O_RDWR|os.O_CREAT|os.O_NOFOLLOW,0o600)
+    try:
+        m=os.fstat(fd)
+        if not stat.S_ISREG(m.st_mode) or m.st_uid!=os.getuid() or m.st_mode&0o077:
+            raise RuntimeError('Unsafe shared preview lock file; no preview taken.')
+        try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError as exc:raise RuntimeError('Another release operation owns this preview port.') from exc
+        yield
+    finally:os.close(fd)
 
 def make_export(args):
     """One command stages a fresh, narrowly scoped capture viewer and leases preview."""
@@ -75,9 +93,7 @@ def make_export(args):
     old='const api={createTransfer,wrapPort,install'
     if source.count(old)!=1:raise ValueError('unrecognized render export anchor; do not guess')
     if args.root.exists():raise ValueError('fresh capture directory required')
-    lockpath=args.root.resolve().parent/'.atlas-preview-start.lock'
-    with lockpath.open('a+') as lock:
-        fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+    with global_preview_gate():
         # Check before staging, then check again immediately before startup.
         if not may_start(official_status(),live_probe()):raise RuntimeError('A preview owner is already listening; leaving it untouched.')
         token=token_hex(16)
@@ -146,7 +162,7 @@ def main():
         for opt in files:parser.add_argument('--'+opt,required=True,type=Path)
         for opt in text_args:parser.add_argument('--'+opt,required=True)
     add('capture',make_export,('candidate','runtime','three','root'),('sha',))
-    add('stop-owned',owned_stop,('root',))
+    add('lease-info',lease_info,('root',))
     add('verify-capture',capture_verify,('root','out'))
     add('self-test',lambda args:self_test())
     args=p.parse_args()
