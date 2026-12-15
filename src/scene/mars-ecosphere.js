@@ -174,7 +174,8 @@ function makeDome(layout,h) {
         gl_Position=projectionMatrix*viewMatrix*world;}`,
     fragmentShader:`uniform float uPower; varying vec3 vFieldPos,vFieldNormal; varying vec2 vFieldUV;
       void main(){
-        float grazing=pow(1.-abs(dot(normalize(vFieldNormal),normalize(cameraPosition-vFieldPos))),3.4);
+        float facing=abs(dot(normalize(vFieldNormal),normalize(cameraPosition-vFieldPos)));
+        float grazing=pow(clamp(1.-facing,0.,1.),3.4);
         float skirt=smoothstep(.983,.994,vFieldUV.x)*(1.-.40*smoothstep(.998,1.,vFieldUV.x));
         float datum=pow(0.5+0.5*cos(vFieldUV.y*50.265),26.);
         float a=(.009+.071*grazing+.081*skirt+.024*datum*skirt)*uPower;
