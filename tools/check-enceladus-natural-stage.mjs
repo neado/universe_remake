@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { AtlasScene } from '../src/scene.js';
+import { sampleEnceladusPolarRelief } from '../src/scene/enceladus-polar-relief.js';
 import { SOLAR_BODIES } from '../src/world-data.js';
 import { ENCELADUS_FAULTS, ENCELADUS_RADIUS_KM, enceladusVentNormal } from '../src/scene/enceladus-natural-stage.js';
 
@@ -14,7 +15,8 @@ const real={id:'enceladus',body:enceladus,isMoon:true,parentId:'saturn',systemId
 const current=(target,state={})=>AtlasScene.prototype.createOrbitStage.call(
   {...context,state:{...context.state,...state}},target,0,0);
 const has=stage=>!!stage.group.getObjectByName('enceladus-south-polar-ice-filaments');
-const moon=current(real),ice=moon.primary;
+const once=performance.now(),moon=current(real),ice=moon.primary;
+const buildMillis=performance.now()-once;
 const plume=ice.getObjectByName('enceladus-south-polar-ice-filaments');
 assert(plume?.isMesh && plume.material.transparent && !plume.material.depthWrite && plume.material.depthTest);
 assert(plume.material.forceSinglePass);
@@ -36,6 +38,47 @@ assert.equal(ice.material.uniforms.uLight,plume.material.uniforms.uLight);
 assert.equal(ice.material.uniforms.uLight.value.distanceTo(moon.sunDir),0);
 assert.equal(ice.geometry.parameters.radius,moon.scale.radius);
 assert(moon.group.getObjectByName('grand-orbit-parent:saturn').getObjectByName('SaturnRingDisk').material.defines.SATURN_MAIN_RINGS);
+const earthShape=ice.geometry, radius=moon.scale.radius;
+const vertices=earthShape.getAttribute('position');
+const horizon=earthShape.getAttribute('aSouthHorizon');
+const landform=earthShape.getAttribute('aSouthLandform');
+assert(ice.material.defines.ENCELADUS_POLAR_RELIEF);
+assert(vertices.count===horizon.count && horizon.count===landform.count);
+assert(earthShape.index.count/3<28000,'the complete polar globe remains one bounded opaque draw');
+const rStats={min:1,max:1,north:0};
+const pv=new THREE.Vector3(),highest=new THREE.Vector3();
+for(let j=0;j<vertices.count;j++){
+  const r=pv.fromBufferAttribute(vertices,j).length()/radius;
+  rStats.min=Math.min(rStats.min,r);
+  if(r>rStats.max){rStats.max=r;highest.copy(pv);}
+  if(pv.y>0)rStats.north=Math.max(rStats.north,Math.abs(1-r));
+}
+assert(rStats.min<.998 && rStats.max>1.003 && rStats.max<1.012);
+assert(rStats.north<1.2e-7,'preserve the northern sphere and old crater lighting');
+assert(horizon.array.every(x=>Number.isFinite(x)&&x>=0&&x<=.260001));
+assert(landform.array.every(x=>Number.isFinite(x)&&x>=0&&x<=1.000001));
+assert(horizon.array.some(x=>x>.045),'high ground occludes a low-angle sun');
+assert(sampleEnceladusPolarRelief(.35,.73,ENCELADUS_FAULTS).every(x=>x===0));
+assert(sampleEnceladusPolarRelief(.09,-.05,ENCELADUS_FAULTS)[3]>.90,'young interior stays distinct');
+moon.group.updateMatrixWorld(true);
+// A glance above the old perfect sphere really intersects the raised
+// ridge in the original native scene. It is not a painted dark stripe.
+const N=highest.clone().normalize();
+const T=new THREE.Vector3().crossVectors(N,new THREE.Vector3(0,1,0)).normalize();
+const localStart=N.clone().multiplyScalar(radius*1.0016).addScaledVector(T,.31*radius);
+const eyeW=ice.localToWorld(localStart);
+const tangentW=T.clone().transformDirection(ice.matrixWorld).negate();
+const ray=new THREE.Raycaster(eyeW,tangentW,0,radius*.64);
+const unitSphere=new THREE.Mesh(new THREE.SphereGeometry(radius,92,64),new THREE.MeshBasicMaterial());
+unitSphere.matrixWorld.copy(ice.matrixWorld);
+assert.equal(ray.intersectObject(unitSphere,false).length,0);
+const hit=ray.intersectObject(ice,false);
+assert(hit.length>0,'the south regional crest partly hides the old spherical horizon');
+unitSphere.geometry.dispose();unitSphere.material.dispose();
+const replay=current(real);
+assert.notEqual(replay.primary.geometry.getAttribute('position').array,vertices.array,'single normalized template, independent GL buffer disposal');
+assert.equal(replay.primary.geometry.index.count,earthShape.index.count);
+replay.dispose();
 const positions=plume.geometry.attributes.position;
 let i=0,maxHeightKm=0;
 for(const f of ENCELADUS_FAULTS){
@@ -110,6 +153,7 @@ for(const a of denied){const s=current(...a);assert(!has(s));s.dispose();}
 const scopedSaturn=current(parent);
 const remote=scopedSaturn.group.getObjectByName('grand-orbit-companion-moon:enceladus');
 assert(remote?.userData.naturalEnceladus && !remote.material.defines.ENCELADUS_DETAIL_ICE);
+assert(!remote.material.defines.ENCELADUS_POLAR_RELIEF && !remote.geometry.getAttribute('aSouthLandform'));
 assert(remote.children.length===1,'far companion keeps the two-pass budget without close ice blocks');
 scopedSaturn.dispose();
 const titanStage=current({...real,id:'titan',body:titan});
@@ -155,5 +199,7 @@ for(const requested of [real,parent]){
 }
 console.log(JSON.stringify({status:'PASS',normalScene:true,scopePositives:allowed.length,scopeNegatives:denied.length,
   oldDrawsRemoved:true,activeRibbonTriangles:224,cameraAltitudesKm:[near,turn,chase,invalid].map(n=>Math.round(n*10)/10),
+  polarMeshTriangles:earthShape.index.count/3,firstNativeBuildMs:Math.round(buildMillis*10)/10,horizonRayBlocked:true,
+  radiusKilometreOffsets:[rStats.min,rStats.max].map(x=>+(ENCELADUS_RADIUS_KM*(x-1)).toFixed(3)),
   plumeCount:i,bothCachePaths:true,linkedSun:true,preservedOrbitClock:true,portableGaussians:true,iceFarAndNear:true,footprintFilteredIce:true,noSurfaceClock:true,saturnRings:true,titanAndIo:true,unchangedApproach:true}));
 
