@@ -46,7 +46,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
   const ui = Object.fromEntries(['scale','body','route','return','title','detail','source','action',
     'pad','rate','sound','volume','lines','tools','rename','naming','name','notice','survey','tune','wing','jump',
     'skip','hold','throttle','camera','weather-panel','weather','mars-gate','mars-chamber',
-    'mars-chamber-title','mars-chamber-copy','mars-use','mars-abort'].map(id => [id,entry(id)]));
+    'mars-chamber-title','mars-chamber-copy','mars-use','mars-abort','mars-zone'].map(id => [id,entry(id)]));
   const previewMarsWeather = new URLSearchParams(location.search).get('weather-preview')==='mars';
   if (previewMarsWeather) choices(ui.weather,marsWeatherModes);
   const touchThrottle = matchMedia('(any-pointer: coarse)');
@@ -140,6 +140,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     setNaming(false);
     ui.notice.textContent = '';
     if (!ui.survey.hidden) renderSurvey();
+    else ui['mars-zone'].hidden=true;
     lastLabel='';
     syncAudio();
   }
@@ -237,6 +238,16 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
   ui['mars-abort'].onclick=()=>endChamber({message:'已结束体验，返回原地表位置。'});
   function renderSurvey() {
     const field=s.survey;
+    const district=s.marsAirlockSite&&atlas.data?.field?.ecosphere;
+    const zone=ui['mars-zone'];
+    zone.hidden=!district;
+    if(district) {
+      const {x,z,altitude,jetpackHeight}=s.player;
+      const location=district.sample({x,z,altitude:Math.max(0,altitude||0)+Math.max(0,jetpackHeight||0)});
+      const line=location==='protected'?'护罩内 · 受控可呼吸空气'
+        :location==='offline'?'生态区 · 保护场未稳定，保持 EVA':'护罩外 · 火星环境，保持 EVA';
+      if(zone.textContent!==line) zone.textContent=line;
+    }
     const info=surveyText(field,s.player);
     const toWing=field.navigate==='wing';
     const toMarsGate=field.navigate===MARS_AIRLOCK_ROUTE;

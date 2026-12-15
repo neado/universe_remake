@@ -1,0 +1,126 @@
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {AtlasScene} from '../src/scene.js';
+import {terrainHeight,SOLAR_BODIES} from '../src/world-data.js';
+import {createMotion} from '../src/aurora-motion.js';
+import {createSurvey} from '../src/aurora-survey.js';
+import {marsEcoCover,MARS_ECOSPHERE_RADIUS,MARS_ECOSPHERE_RISE,sampleMarsEcoZone} from '../src/scene/mars-ecosphere.js';
+function native(id,systemId,procedural=false,isMoon=false,legacy=false) {
+  const seed='ATLAS-7:'+id;
+  const body=SOLAR_BODIES.find(v=>v.id===(isMoon?'earth':id))||SOLAR_BODIES[3];
+  const surfaceTarget={id,seed,procedural,isMoon,systemId,name:id,
+    visualBody:isMoon?body.moons[0]:{...body,id}};
+  const survey=createSurvey(surfaceTarget,new Set()),ground=(x,z)=>terrainHeight(x,z,seed);
+  const state={surfaceTarget,survey,surfaceDelta:.035,motion:createMotion(),ground,
+    player:{x:0,z:0,yaw:0,pitch:0,jetpackHeight:0,altitude:0,camera:'first'},
+    sunPreset:'day',weatherMode:'auto',reduceEffects:false,seed:'ATLAS-7',selectedPlanet:legacy?id:null};
+  const world=Object.assign(Object.create(AtlasScene.prototype),{
+    scene:new T.Scene(),state,seed,ratio:1,view:'surface',getCachedEnvMap(){return null;},
+    balanceSurfaceResolution(){},camera:new T.PerspectiveCamera(50,1,.05,2500),
+    goal:new T.Vector3(),offset:new T.Vector3(),target:new T.Vector3(),aim:new T.Vector3(),
+    direction:new T.Vector3(),angles:new T.Euler(0,0,0,'YXZ'),time:1,qualityMode:'low',
+  });
+  world.buildSurface(survey.sites);return world;
+}
+const world=native('mars','sol'),{field,terrain}=world.data,{ecosphere:eco}=field;
+assert.ok(eco);
+const center=eco.layout.relay;
+assert.deepEqual([center.x,center.z], [3,-23]);
+assert.equal(MARS_ECOSPHERE_RADIUS,54);
+assert.equal(MARS_ECOSPHERE_RISE,29);
+assert.equal(world.state.survey.step,0);
+assert.equal(eco.sample({x:center.x,z:center.z}), 'offline');
+const dome=eco.root.getObjectByName('Ecosphere / terrain-following forming shield');
+const water=eco.water;
+assert.ok(!dome.visible);
+assert.ok(dome.material.transparent && dome.material.forceSinglePass && !dome.material.depthWrite);
+assert.equal(eco.stats.waterDraws,0);
+const level=(p,y=0)=>eco.sample({x:center.x+p[0],z:center.z+p[1],altitude:y});
+assert.equal(level([54,0]),'outside');
+assert.equal(level([53.5,0],14),'outside');
+assert.equal(level([0,0],30),'outside');
+assert.equal(level([0,0],-.2),'outside');
+assert.equal(level([53.4,0]),'offline');
+const comparison=JSON.stringify(world.state.survey.sites);
+const at=[-3,30];
+world.state.player.x=world.state.survey.sites[0].x;
+world.state.player.z=world.state.survey.sites[0].z;
+for(let i=0;i<5;i++)world.updateSurface(.035);
+assert.equal(eco.sample(world.state.player),'offline');
+const fdt=.035;
+world.state.survey.step=4;
+world.updateSurface(fdt);
+assert.ok(dome.visible&&dome.material.uniforms.uPower.value<.99);
+assert.equal(eco.sample(world.state.player),'offline');
+for(let i=0;i<30;i++){world.time+=fdt;world.updateSurface(fdt);}
+assert.equal(eco.sample(world.state.player),'protected');
+assert.equal(level([53.4,0]),'protected');
+assert.equal(level([54.01,0]),'outside');
+assert.equal(level([53.4,0],20),'outside');
+assert.equal(level([0,0],MARS_ECOSPHERE_RISE-.001),'protected');
+assert.equal(level([0,0],MARS_ECOSPHERE_RISE),'outside');
+assert.equal(JSON.stringify(world.state.survey.sites),comparison);
+assert.ok(water.time.value>0);
+world.state.reduceEffects=true;
+world.updateSurface(fdt);assert.equal(water.time.value,0);
+world.state.survey.step=3;
+world.updateSurface(fdt);assert.equal(level([0,0]),'offline');assert.ok(!dome.visible);
+const maskCoverage={covered:0,inside:0,planted:0,foot:0,service:0,water:0,edgeGreen:0,outside:0};
+for(let z=-60;z<=60;z++)for(let x=-60;x<=60;x++){
+  const masks=marsEcoCover(x,z,eco.layout),r=Math.hypot(x,z);
+  if(r>=54){assert.deepEqual(masks,[0,0,0,0]);maskCoverage.outside++;continue;}
+  maskCoverage.inside++;
+  if(Math.max(...masks)>.6)maskCoverage.covered++;
+  if(masks[0]>.71){maskCoverage.planted++;if(r>51)maskCoverage.edgeGreen++;}
+  if(masks[1]>.71)maskCoverage.foot++;
+  if(masks[2]>.71)maskCoverage.service++;
+  if(masks[3]>.71)maskCoverage.water++;
+}
+assert(maskCoverage.covered/maskCoverage.inside>.90);
+assert(maskCoverage.planted/maskCoverage.inside>.78 && maskCoverage.edgeGreen>100);
+assert(maskCoverage.foot>190&&maskCoverage.service>300&&maskCoverage.water>80);
+assert.ok(marsEcoCover(eco.layout.gate.x,eco.layout.gate.z,eco.layout)[0]<.05);
+assert.ok(marsEcoCover(eco.layout.pad.x,eco.layout.pad.z,eco.layout)[0]<.05);
+assert.ok(marsEcoCover(eco.layout.warden.x,eco.layout.warden.z,eco.layout)[0]<.05);
+assert.ok(marsEcoCover(eco.layout.wing.x,eco.layout.wing.z,eco.layout)[0]<.05);
+// Water is carried directly by the terrain shader, so no independent
+// mesh can float through the original terrain in a coarse LOD or add collision.
+assert.ok(terrain.geometry.index.count>0 && !eco.root.children.some(o=>/watercourse/i.test(o.name)));
+let sectorCount=0, n=0;
+const m=new T.Matrix4(), o=new T.Vector3();
+eco.root.traverse(mesh=>{
+  if(!mesh.isInstancedMesh)return;
+  assert.ok(mesh.boundingSphere!==null&&mesh.frustumCulled);
+  sectorCount++;
+  for(let i=0;i<mesh.count;i++){
+    mesh.getMatrixAt(i,m);o.setFromMatrixPosition(m);
+    const x=o.x-center.x,z=o.z-center.z;
+    assert.ok(Math.hypot(x,z)<53.1);
+    assert(marsEcoCover(x,z,eco.layout)[0]>.90);
+    assert(Math.abs(o.y-world.state.ground(o.x,o.z)-.018)<.00001);
+    for (const [dx,dz] of [[0,.42],[0,-.42],[.42,0],[-.42,0]])assert(marsEcoCover(x+dx,z+dz,eco.layout)[0]>.79);
+    n++;
+  }
+});
+assert(n>1600&&n<4100);
+assert(sectorCount<=16);
+const shader={...T.ShaderLib.standard,uniforms:{}};
+terrain.material.onBeforeCompile(shader);
+const texture=shader.uniforms.uMarsEcoPlan.value;
+assert.equal(texture.image.width,256);
+assert.equal(terrain.renderOrder,-2);
+assert.match(terrain.material.customProgramCacheKey(),/surface-soil:martian.*:mars-dome-coverage-v1:landing-patch/);
+assert(shader.fragmentShader.includes('float ridge=')&&shader.fragmentShader.includes('uMarsEcoPlan')&&shader.fragmentShader.includes('uPatchOpacity')&&shader.fragmentShader.includes('uMarsWaterTime'));
+let disposed=0;texture.addEventListener('dispose',()=>disposed++);
+terrain.material.dispose();terrain.material.dispose();assert.equal(disposed,1);
+assert.ok(native('mars',undefined,false,false,true).data.field.ecosphere,
+  'ordinary legacy Solar Atlas Mars descent retains the ecology');
+for(const args of [['mars','sol',true],['mars','exotic'],['mars',undefined],['moon','sol',false,true],['earth','sol']]){
+  const other=native(...args);
+  assert.equal(other.data.field.ecosphere,null);
+  const start={...T.ShaderLib.standard,uniforms:{}};
+  other.data.terrain.material.onBeforeCompile(start);
+  assert(!('uMarsEcoPlan' in start.uniforms));
+}
+console.log(JSON.stringify({status:'PASS',masks:maskCoverage,detail:eco.stats,waterPass:'one original terrain shader, no surface overlay',
+  limitations:'CPU exact game scene, terrain and boundaries; no local saves or browser performance'}));
