@@ -2,12 +2,13 @@ import * as T from 'three';
 import { portColor, portMaterial } from '../../src/explore/elysanthem-design.js';
 import { buildMaglevTrainGroup } from '../../src/explore/elysanthem-transit.js';
 import { sampleTerrainAt } from '../../src/explore/ring-biosphere-layout.js';
-import { LAYOUT, createJourney, interaction, advance, use } from './journey.mjs';
+import { LAYOUT, createJourney, interaction, use } from './journey.mjs';
 
 import { cameraClearance,createDirectionInput,dragView,LEVEL_VIEW,NUDGE_SECONDS,updateLook,viewFacing,worldMove } from './controls.mjs';
 
 import { buildLaunchHallArt, LAUNCH_HALL_COLORS } from './launch-hall-art.mjs';
 import { approachTravelerYaw,createCityTraveler,travelerStride } from './traveler.mjs';
+import { CITY_GLIDE,buildCityGlide,createCityGlide,cityGlideOffer,toggleCityGlide,moveWithCityGlide } from './city-mobility.mjs';
 
 const { end } = LAYOUT;
 const scene=new T.Scene();
@@ -29,8 +30,10 @@ r.domElement.setAttribute('aria-label','可行走的居住区外缘与发射换�
 document.body.prepend(r.domElement);
 
 const eye=1.61;
-const key=new T.DirectionalLight('#ffedc8',2.05);key.position.set(-36,21,-6);
-scene.add(key,new T.HemisphereLight('#ccdef0','#585154',1.78));
+// Bright mineral deck and warm-neutral ring daylight. Keep the sky,
+// sea, shadow direction and ACES exposure; all rooms share the same lights.
+const key=new T.DirectionalLight('#fff2db',2.05);key.position.set(-36,21,-6);
+scene.add(key,new T.HemisphereLight('#d2e5f1','#85877d',1.84));
 const make=(color,m={})=>new T.MeshStandardMaterial({color,roughness:.73,...m});
 function localPort(key, roughness) {
   const m=portMaterial(key);
@@ -42,8 +45,8 @@ function localPort(key, roughness) {
   return m;
 }
 const pearl=localPort('PearlSilk',.51);
-const shade=make('#293e45'), trim=make('#53646a',{metalness:.29,roughness:.51});
-const paving=make('#788283'), slab=make('#9aa69e'), dark=make('#34484d'), seam=make('#475555');
+const shade=make('#293e45'), trim=make('#607579',{metalness:.29,roughness:.51});
+const paving=make('#8b9892'), slab=make('#a8b4a8'), dark=make('#34484d'), seam=make('#526565');
 const coast=make('#435e65',{metalness:.15,roughness:.48});
 const mesh=(g,mat,root=scene)=>{const m=new T.Mesh(g,mat);root.add(m);return m;};
 const box=(mat,x,y,z,w,h,d,root)=>{const m=mesh(new T.BoxGeometry(w,h,d),mat,root);m.position.set(x,y,z);return m;};
@@ -115,6 +118,9 @@ for(const [x,z,span,units] of [[-21,-21,8,2],[-44,21,7.5,4],[-43,-8,8.2,3],[-54,
 }
 
 let state=createJourney(),clock=0,last=performance.now(), view={...LEVEL_VIEW}, third=false;
+let glide=createCityGlide();
+const glideModel=buildCityGlide();scene.add(glideModel.root);
+const glideButton=document.getElementById('glide');
 const input = createDirectionInput(), lookKeys=new Set();
 const viewButton=document.getElementById('view');
 const readout=document.getElementById('readout'),button=document.getElementById('use');
@@ -122,7 +128,7 @@ const capture=new URLSearchParams(location.search);
 const travelerRig=createCityTraveler(),traveler=travelerRig.root;
 traveler.visible=false;scene.add(traveler);
 const LOOK_KEYS=new Set(['KeyQ','KeyR','PageUp','PageDown']);
-const movement=(side,forward,seconds)=>{state=advance(state,worldMove(view.yaw,side,forward),seconds);};
+const movement=(side,forward,seconds)=>{state=moveWithCityGlide(glide,state,worldMove(view.yaw,side,forward),seconds);};
 const nudge=dir=>movement(dir==='a'?-1:dir==='d'?1:0,dir==='w'?1:dir==='s'?-1:0,NUDGE_SECONDS);
 const resetView=()=>{view={...LEVEL_VIEW};};
 const toggleView=()=>{
@@ -152,20 +158,29 @@ for(const evt of ['pointerup','pointercancel','lostpointercapture']){
   });
 }
 const draw=()=>{
+  const offer=cityGlideOffer(glide,state);
+  if(glideButton){
+    glideButton.hidden=!offer;
+    if(offer&&glideButton.textContent!==offer)glideButton.textContent=offer;
+    glideButton.setAttribute('aria-pressed',String(glide.riding));
+  }
   const choice=interaction(state);
-  const text=state.complete?(state.z<LAYOUT.gate-.316?'已确认抵达，现已原路返回住区。未进入正式发射流程。':'已抵达发射接驳前厅。本段结束，未进入正式发射流程。')
-    :state.passed?'你已穿过闸门。沿导向线到接驳台确认抵达。'
+  const text=glide.riding?(glide.blocked?'已在前厅安全边界停住。按 F 下机，步行可过门。':'悬行中 · 移动键引导，按 F 可原地下机。'):
+    state.complete?(state.z<LAYOUT.gate-.316?'已确认抵达，现已原路返回住区。未进入正式发射流程。':'已抵达发射接驳前厅。本段结束，未进入正式发射流程。')
+    :state.passed?'你已穿过闸门。沿导向线到接驳台；也可在前厅选乘站立悬行台。'
     :state.door==='open'?'核验通过。门已打开，请亲自通过。'
     :state.door==='opening'?'正在打开实体闸门。'
     :choice.enabled?'已到达核验位。':'沿中央引导线走到发射接驳闸口。';
   if(readout.textContent!==text)readout.textContent=text;
   if(button.textContent!==choice.label)button.textContent=choice.label;
-  button.disabled=!choice.enabled;
+  button.disabled=glide.riding||!choice.enabled;
 };
-const action=()=>{state=use(state);draw();};
+const action=()=>{if(!glide.riding)state=use(state);draw();};
+const switchGlide=()=>{const changed=toggleCityGlide(glide,state,view.yaw);if(changed)draw();return changed;};
+glideButton?.addEventListener('click',switchGlide);
 button.addEventListener('click',action);
 document.getElementById('reset').addEventListener('click',()=>{
-  state=createJourney();speed=0;stridePhase=0;gaitSide=0;gaitForward=1;travelerYaw=0;clearInput();resetView();draw();
+  state=createJourney();glide=createCityGlide();speed=0;stridePhase=0;gaitSide=0;gaitForward=1;travelerYaw=0;clearInput();resetView();draw();
 });
 window.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
@@ -174,6 +189,7 @@ window.addEventListener('keydown',e=>{
   if(e.repeat)return;
   if(e.code==='KeyE')action();
   if(e.code==='KeyV')toggleView();
+  if(e.code==='KeyF'&&switchGlide())e.preventDefault();
 });
 window.addEventListener('keyup',e=>{input.keyboard(e.code,false);lookKeys.delete(e.code);});
 window.addEventListener('blur',clearInput);
@@ -203,10 +219,12 @@ const raycaster=new T.Raycaster();
 let stridePhase=0,speed=0,gaitSide=0,gaitForward=1,travelerYaw=0;
 function present() {
   hall.update(state);
+  glideModel.update(glide,travelerYaw);
+  const rideLift=glide.riding?CITY_GLIDE.lift:0;
   const look=viewFacing(view);
   aim.set(look.x,look.y,look.z);
-  origin.set(state.x,1.37,state.z);
-  camera.position.set(state.x,eye,state.z);
+  origin.set(state.x,1.37+rideLift,state.z);
+  camera.position.set(state.x,eye+rideLift,state.z);
   let distance=0;
   if(third){
     offset.set(-Math.sin(view.yaw)*3.15,T.MathUtils.clamp(.64-aim.y*2.55,-.73,2.22),-Math.cos(view.yaw)*3.15);
@@ -228,9 +246,10 @@ function present() {
     if(distance)camera.position.copy(origin).addScaledVector(rayDirection,distance);
   }
   traveler.visible=third&&distance!==0;
+  traveler.position.set(state.x,rideLift,state.z);
   if(traveler.visible){
-    traveler.position.set(state.x,0,state.z);traveler.rotation.y=travelerYaw;
-    travelerRig.pose({phase:stridePhase,effort:T.MathUtils.clamp(speed/2.15,0,1),
+    traveler.rotation.y=travelerYaw;
+    travelerRig.pose({phase:stridePhase,effort:glide.riding?0:T.MathUtils.clamp(speed/2.15,0,1),
       sideMove:gaitSide,forwardMove:gaitForward,speed});
   }
   camera.lookAt(offset.copy(camera.position).addScaledVector(aim,6));
@@ -239,6 +258,7 @@ function present() {
     const data=document.body.dataset;
     data.x=state.x.toFixed(3);data.yaw=view.yaw.toFixed(3);data.pitch=view.pitch.toFixed(3);
     data.view=third?'third-person':'first-person';data.camera=distance.toFixed(3);
+    data.glide=glide.riding?'mounted':'parked';
   }
 }
 function frame(time){
@@ -250,7 +270,7 @@ function frame(time){
   const before=state;movement(side,forward,dt);
   const travelled=Math.hypot(state.x-before.x,state.z-before.z);
   speed=T.MathUtils.lerp(speed,dt?travelled/dt:0,.24);
-  stridePhase=(stridePhase+travelled/travelerStride(speed).meters)%1;
+  if(!glide.riding)stridePhase=(stridePhase+travelled/travelerStride(speed).meters)%1;
   const moveLength=Math.max(.001,Math.hypot(side,forward)), blend=1-Math.exp(-dt*11);
   gaitSide=T.MathUtils.lerp(gaitSide,side/moveLength,blend);
   gaitForward=T.MathUtils.lerp(gaitForward,forward/moveLength,blend);

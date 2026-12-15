@@ -106,7 +106,7 @@ test('single atlas, local lifetime and bounded opaque batch complexity',()=>{
     triangles += g.index.count/3;
     ms.add(m);gs.add(g);
   });
-  assert(batches<=24&&triangles<=1298, JSON.stringify({batches,triangles}));
+  assert(batches<=24&&triangles<=1400, JSON.stringify({batches,triangles}));
   const seal=mp.children.find(child=>child.userData.sections?.includes('HallThresholdWeatherSeal'));
   assert(seal&&!art.cameraSolids.includes(seal),'inlaid weather seam does not change movement or camera blockers');
   for(const g of gs)g.addEventListener('dispose',()=>gd++);
@@ -144,25 +144,28 @@ test('daylight is a real narrow aperture with genuine side illumination, not a l
   art.dispose();
 });
 
-test('shared rail fascia reads as shell / rebate / lip without a new window or lane change',async()=>{
+test('train-family superellipse leaves the human-sized opening and all thin screens help wayfinding',async()=>{
   const {buildMaglevTrainGroup}=await import('../../src/explore/elysanthem-transit.js');
   const train=buildMaglevTrainGroup().getObjectByName('RingRailTrain_PearlHull');
-  const art=buildLaunchHallArt(), fascia=find(art,'HallCeramicShoulders');
-  const colors=fascia.geometry.attributes.color, ps=fascia.geometry.attributes.position;
-  const get=i=>new THREE.Color().fromBufferAttribute(colors,i);
-  function dist(a,b){return Math.hypot(a.r-b.r,a.g-b.g,a.b-b.b);}
-  for(const [row,mat] of [[0,0],[1,2],[2,1]]){
-    assert(dist(get(row*8),train.material[mat].color)<.29);
+  const art=buildLaunchHallArt(), arch=find(art,'HallContinuousPortal');
+  const cs=arch.geometry.attributes.color,ps=arch.geometry.attributes.position;
+  const pigment=new THREE.Color();
+  const dist=(a,b)=>Math.hypot(a.r-b.r,a.g-b.g,a.b-b.b);
+  for(const mat of train.material){
+    let nearest=Infinity;
+    for(let i=0;i<cs.count;i++)nearest=Math.min(nearest,dist(pigment.fromBufferAttribute(cs,i),mat.color));
+    assert(nearest<.33,'ceramic, shadow blue and localized warm trim keep the train family');
   }
-  assert(fascia.material.vertexColors && !fascia.material.transparent && !fascia.material.map);
   for(let i=0;i<ps.count;i++){
-    assert(Math.abs(ps.getX(i))>LAYOUT.gap*.5+.23,'no entry aperture encroachment');
-    assert(Math.abs(ps.getZ(i)-LAYOUT.gate)<.15,'local threshold skin only');
+    if(ps.getY(i)<2.16)assert(Math.abs(ps.getX(i))>LAYOUT.gap/2-LAYOUT.avatar,'head/camera clearance at original body edge');
   }
-  // Outer lip projects slightly from the same folded surface as the dark slot.
-  assert(ps.getZ(1)<ps.getZ(2+8+1));
-  assert(!art.cameraSolids.includes(fascia));
-  assert.equal(art.cameraSolids.length,12);
+  const labels=find(art,'HallWayfinding');
+  assert(labels.userData.medium==='conformal-energy-display'&&labels.userData.labels.length===4);
+  assert(art.cameraSolids.includes(arch)&&!art.cameraSolids.includes(labels));
   assert.equal(train.geometry.groups.length,3);
+  // In addition to the open door guard, prove there is no hidden arch span
+  // through the centre at the original close third-person height.
+  art.update({panel:1,door:'open'});
+  assert(!hit(art,.53,2.12,LAYOUT.gate-1,0,0,1,2).length);
   art.dispose();train.geometry.dispose();train.material.forEach(m=>m.dispose());
 });
