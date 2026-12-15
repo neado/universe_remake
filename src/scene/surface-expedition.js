@@ -4,6 +4,7 @@ import {
   MARTIAN_MOONS, martianSurfaceSkyGLSL,
   martianStarlight, setMartianMoonTopocentric,
 } from './martian-surface-sky.js';
+import { attachLunarEarth, lunarEarthLitFraction, lunarStarlight, lunarVacuumSkyGLSL } from './lunar-observer.js';
 
 const TAU = Math.PI * 2;
 const clamp = THREE.MathUtils.clamp;
@@ -186,7 +187,8 @@ export function getExpeditionBiome(seed, isMars = null) {
 }
 
 /** 真实物理瑞利/米氏散射大气穹顶（无夸张糖果带，干净深邃地平线散射） */
-export function createExpeditionSky(biome, { observerId = null } = {}) {
+export function createExpeditionSky(biome, { observerId = null, lunarObserverSite = null, lunarEarthFactory = null } = {}) {
+  const lunar = observerId === 'moon' && biome.name === 'luna-maria' && biome.airless === true;
   const martian = observerId === 'mars' && biome.martianAtmosphere === true;
   const skyMat = new THREE.ShaderMaterial({
     uniforms: {
@@ -227,6 +229,7 @@ export function createExpeditionSky(biome, { observerId = null } = {}) {
       uniform float uTwinTwilight;
       varying vec3 vDir;
       ${martian ? '#define MARTIAN_OBSERVER\n' + martianSurfaceSkyGLSL : ''}
+      ${lunar ? '#define LUNAR_OBSERVER\n' + lunarVacuumSkyGLSL : ''}
       float sHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       void main() {
         vec3 dir = normalize(vDir);
@@ -237,6 +240,8 @@ export function createExpeditionSky(biome, { observerId = null } = {}) {
         #ifdef MARTIAN_OBSERVER
         // Both Mars render paths share this thin atmosphere ascent envelope.
         gl_FragColor = vec4(renderMartianSky(dir,sun,atmo,uZenith,uMid,uHorizon),1.);
+        #elif defined(LUNAR_OBSERVER)
+        gl_FragColor = vec4(renderLunarVacuum(dir,sun),1.);
         #else
         float h = clamp(dir.y, -0.15, 1.0);
 
@@ -297,7 +302,7 @@ export function createExpeditionSky(biome, { observerId = null } = {}) {
   group.add(dome);
 
   // 按星球真实天文关系与地表三视图奇观生成天际星体（双陨坑卫星 + 巨环弧带 / 地球 / 土星环）
-  const skyKind = martian ? 'none' : biome.skyBody ?? 'ringed-giant';
+  const skyKind = martian || lunar ? 'none' : biome.skyBody ?? 'ringed-giant';
   if (skyKind === 'twin-moons-ring' || skyKind === 'phobos-deimos') {
     const makeMoon = (rad, px, py, pz) => {
       const m = new THREE.Mesh(
@@ -421,6 +426,21 @@ export function createExpeditionSky(biome, { observerId = null } = {}) {
     group.add(megaGroup);
   }
   const uniforms = skyMat.uniforms;
+  if (lunar) {
+    const earth = attachLunarEarth(group, lunarObserverSite, lunarEarthFactory);
+    const observer = group.userData.lunarObserver;
+    group.userData.updateObserver = (time, altitude) => {
+      const sun = uniforms.uSunDirection.value;
+      if (earth) {
+        earth.material.uniforms.uLight.value.copy(sun);
+        earth.material.uniforms.uLunarHorizonY.value = group.position.y;
+        const weather = earth.material.uniforms.uWeatherTime;
+        if (weather) weather.value = time*.14;
+      }
+      observer.earthLitFraction = lunarEarthLitFraction(observer.direction,sun);
+      return lunarStarlight(sun.y,altitude);
+    };
+  }
   if (martian) {
     setMartianMoonTopocentric(uniforms.uPhobos.value, MARTIAN_MOONS[0], 0);
     setMartianMoonTopocentric(uniforms.uDeimos.value, MARTIAN_MOONS[1], 0);

@@ -2524,7 +2524,13 @@ export class AtlasScene {
     const { ambient: surfaceAmbient, light: surfaceLight } = lights(this.scene, 2.45, [-48, 46, -86], true);
     const biomeFogColor = new THREE.Color(biome.fog);
     this.scene.fog = new THREE.FogExp2(biomeFogColor, 0.0044);
-    const sky = createExpeditionSky(biome, { observerId: isMars ? 'mars' : null });
+    const isLuna = target?.id === 'moon' && target.isMoon && !target.procedural
+      && (target.systemId ?? this.state.systemSpec?.id ?? 'sol') === 'sol';
+    const sky = createExpeditionSky(biome, {
+      observerId: isMars ? 'mars' : isLuna ? 'moon' : null,
+      lunarObserverSite: isLuna ? target.lunarObserverSite : null,
+      lunarEarthFactory: isLuna ? radius => planetMesh(SOLAR_BODIES.find(body => body.id === 'earth'), radius) : null,
+    });
     sky.renderOrder = -5;
     const medium = approachMedium(biome);
     const clouds = medium === 'air' ? [
@@ -2537,8 +2543,6 @@ export class AtlasScene {
     const spores = medium === 'air' ? createExpeditionDust(this.seed, biome, terrainHeight, this.ratio) : null;
     if (spores) this.scene.add(spores.points);
     const scanPulse = createScanPulseEffect(this.scene);
-    const isLuna = target?.id === 'moon' && target.isMoon && !target.procedural
-      && (target.systemId ?? this.state.systemSpec?.id ?? 'sol') === 'sol';
     const kit = isLuna ? 'lunar' : isMars ? 'martian' : null;
     const player = createAuroraTraveller('#55eeff', 'pioneer', kit);
     const grains = kit && createEjecta(kit, (sx,sz)=>terrainHeight(sx,sz,this.seed));
