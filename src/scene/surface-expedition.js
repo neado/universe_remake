@@ -151,6 +151,16 @@ const ORION_PACK_ICE = {
   rockColor: '#334f69', basaltColor: '#527492', crystalColor: '#86efec',
 };
 
+// A fictional twilight palette for both landing sites. Keep their local
+// vegetation, but neither chart puts a ringed giant in this system.
+const TRAPPIST_E_TWILIGHT = {
+  name: 'trappist-e-twilight', airless: false, skyBody: 'none', floraStyle: 'xeno',
+  zenith: [0.025, 0.052, 0.14], midSky: [0.08, 0.20, 0.36], horizon: [0.94, 0.57, 0.37],
+  fog: '#798995', groundLow: '#163847', groundMid: '#43776e', groundHigh: '#b8c599',
+  rockColor: '#24404a', basaltColor: '#304451', crystalColor: '#79e8dc',
+};
+const TRAPPIST_E_GROVE = { ...TRAPPIST_E_TWILIGHT, floraStyle: 'lush' };
+
 const EXPEDITION_BIOMES = [
   // Preserve procedural rust-canyon worlds, including their fictitious ring.
   // Only the real Mars preset owns the dusty corridor and Phobos / Deimos.
@@ -202,6 +212,8 @@ export function getExpeditionBiome(seed, isMars = null) {
   const parts = text.split(':');
   // Only the final token identifies the destination; earlier tokens can be user input.
   const target = parts.at(-1);
+  if (!isMars && parts.length > 1 && target === 'trappist-1e') return TRAPPIST_E_TWILIGHT;
+  if (!isMars && parts.length > 1 && target === 'tr1-e') return TRAPPIST_E_GROVE;
   if (!isMars && parts.length > 1 && target === 'ori-ice') return ORION_PACK_ICE;
   if (!isMars && parts.length > 1 && target === 'proxima-d') return PROXIMA_D_REGOLITH;
   if (!isMars && parts.length > 1 && (target === 'gargantua-miller' || target === 'bh-ice')) return MILLER_ICE_SHELF;
