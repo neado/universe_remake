@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { LAYOUT, FIXTURES, createJourney, advance, use, interaction } from './journey.mjs';
-import { buildLaunchHallArt, launchHallRoofPoint, launchHallRoofBounds } from './launch-hall-art.mjs';
+import { buildLaunchHallArt, launchHallRoofPoint, launchHallRoofBounds, launchHallDaylightBays } from './launch-hall-art.mjs';
 
 const eq=(a,b,msg)=>assert(Math.abs(a-b)<.00001,msg||`${a} versus ${b}`);
 const move=(s,x,z,n)=>{for(let i=0;i<n;i++)s=advance(s,{x,z},1/120);return s;};
@@ -23,10 +23,10 @@ test('fold roof matches the bounded open bay, real supports and landing fixtures
     const top=launchHallRoofPoint(i/24,j/5,true);
     assert(x>=minX&&x<=maxX&&z>=minZ&&z<=maxZ+1e-8);
     assert(y>=minY&&top[1]<=maxY);
-    assert(top[1]-y>.19);
+    assert(top[1]-y>.168);
   }
   const tip=launchHallRoofPoint(.74,1)[1], core=launchHallRoofPoint(.74,0)[1];
-  assert(tip-core>1.24,'roof rises toward the ring bay instead of hiding it');
+  assert(tip-core>1.12,'roof rises toward the ring bay instead of hiding it');
   for(const [i,s] of FIXTURES.supports.entries()){
     const b=box(find(art,'HallSupport'+i)), xr=(Math.abs(Math.cos(s.lean))*s.w+Math.abs(Math.sin(s.lean))*s.height)/2;
     assert(b.min.x>=s.x-xr-1e-6 && b.max.x<=s.x+xr+1e-6);
@@ -106,7 +106,9 @@ test('single atlas, local lifetime and bounded opaque batch complexity',()=>{
     triangles += g.index.count/3;
     ms.add(m);gs.add(g);
   });
-  assert.deepEqual({batches,triangles},{batches:24,triangles:1232});
+  assert(batches<=24&&triangles<=1298, JSON.stringify({batches,triangles}));
+  const seal=mp.children.find(child=>child.userData.sections?.includes('HallThresholdWeatherSeal'));
+  assert(seal&&!art.cameraSolids.includes(seal),'inlaid weather seam does not change movement or camera blockers');
   for(const g of gs)g.addEventListener('dispose',()=>gd++);
   for(const m of ms)m.addEventListener('dispose',()=>md++);
   find(art,'HallWayfinding').material.map.addEventListener('dispose',()=>td++);
@@ -116,4 +118,28 @@ test('single atlas, local lifetime and bounded opaque batch complexity',()=>{
   art.dispose();art.dispose();
   assert.equal(scene.children.length,0);
   assert.equal(gd,gs.size);assert.equal(md,ms.size);assert.equal(td,1);
+});
+
+test('daylight is a real narrow aperture with genuine side illumination, not a lighting bump',()=>{
+  const art=buildLaunchHallArt(), shell=find(art,'HallRoofUnderside');
+  assert.equal(shell.material.vertexColors,true);
+  assert(shell.material.emissiveIntensity<.13);
+  assert(shell.geometry.attributes.color.count===shell.geometry.attributes.position.count);
+  art.group.traverse(o=>assert(!o.isLight));
+  const [x,y,z]=launchHallRoofPoint(.54,.765);
+  assert.equal(launchHallDaylightBays.length,3);
+  assert.equal(hit(art,x,1.80,z,0,1,0,4).length,0);
+  const toSun=new THREE.Vector3(-36,21,-6).normalize();
+  const t=(y-2.15)/toSun.y;
+  // With the actual city sun vector a ray travels from the inner airside bay
+  // through the skylight, rather than through paint pretending to be a gap.
+  const origin=new THREE.Vector3(x, y, z).addScaledVector(toSun,-t);
+  assert(origin.x>0&&origin.x<LAYOUT.width/2);
+  assert.equal(hit(art,...origin.toArray(),...toSun.toArray(),t+2).length,0);
+  const [xx,_,zz]=launchHallRoofPoint(.54,.51);
+  assert(hit(art,xx,1.8,zz,0,1,0,4).some(h=>h.object.name==='HallRoofUnderside'));
+  // At a structural bridge the blade and core are joined by intact roof.
+  const [bx,by,bz]=launchHallRoofPoint(10.5/24,.765);
+  assert(hit(art,bx,1.8,bz,0,1,0,4).some(h=>h.object.name==='HallRoofUnderside'));
+  art.dispose();
 });

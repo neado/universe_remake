@@ -4,34 +4,50 @@ import { FIXTURES, LAYOUT } from './journey.mjs';
 // The art builder owns only this group's resources. Journey remains the sole
 // authority on interlocks, hand range and whether this walk is complete.
 export const LAUNCH_HALL_COLORS = Object.freeze({
-  ceramic: '#bcc8c8', underside: '#839897', edge: '#8ea6a6',
-  spine: '#253b44', skin: '#657f82', stone: '#526b6b',
+  ceramic: '#e6e2d5', underside: '#cfdbd7', edge: '#b8b6a2',
+  spine: '#506a70', skin: '#92a6a7', stone: '#a5b1a9',
   mint: '#74b7af', amber: '#c39f70', board: '#182e3a', ink: '#e4eeeb',
 });
 const { gap, gate, panelTravel } = LAYOUT;
 const z0 = -.75, z1 = 10.20, roofEast = 3.25;
+const roofRows=24, span=[0,.25,.51,.69,.84,1];
+// Three openings in one continuous airside clerestory. The two short
+// connection webs carry the outer blade to the inner spine; not a hole in a
+// pressure boundary (the ring bay is already open air and railed).
+const windowColumn=3;
+export const launchHallDaylightBays=Object.freeze([[4,10],[11,16],[17,21]].map(Object.freeze));
 const mix = (a, b, t) => a + (b - a) * t;
 const smooth = t => t * t * (3 - 2 * t);
 const min = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
 const labelDefinitions = [
   { name:'entry', text:'发射接驳 · 前厅 ↑', code:'R / 01', x:0, y:2.64, z:gate-.162, w:2.28, h:.33, forward:false },
   { name:'return', text:'返回住区 ↑', code:'R / 01', x:0, y:2.64, z:gate+.162, w:2.28, h:.33, forward:true },
-  { name:'reader', text:'通行核验', code:'E', x:1.60, y:1.51, z:gate-.097, w:.74, h:.153, forward:false },
+  { name:'reader', text:'通行核验', code:'E', x:1.60, y:1.51, z:gate-.126, w:.74, h:.153, forward:false },
   { name:'lobby', text:'接驳确认', code:'R / 01', x:FIXTURES.counter.x, y:1.231, z:FIXTURES.counter.z-.190, w:.54, h:.141, forward:false },
 ];
 export const launchHallRoofBounds = Object.freeze({ minX:-3.16, maxX:3.25, minY:3.05, maxY:4.91, minZ:z0, maxZ:z1 });
 
 export function launchHallRoofPoint(u, v, top=false) {
   const h = Math.sin(Math.PI*u);
-  return [mix(roofEast, -2.72-.44*h*h, v),
-    mix(3.05+.26*h, 3.88+.72*Math.sin(Math.PI*u/2)+.22*h, v)
-    +.18*Math.sin(Math.PI*v)*h + (top ? .20+.12*(1-v)**2 : 0), mix(z0,z1,u)];
+  const outer=-2.48-.68*h**.85;
+  const bend=Math.sin(Math.PI*v);
+  const sectionY=mix(3.05+.27*h,3.83+.68*Math.sin(Math.PI*u/2)+.235*h,v)+.28*bend*h;
+  const longitudinalZ=mix(z0,z1,u)+.38*(1-2*u)*bend*bend;
+  const thickness=.171+.062*h+.08*(1-v)**2;
+  return [mix(roofEast,outer,v),sectionY+(top?thickness:0),longitudinalZ];
 }
 
 function roofHeightAt(x,z,top=false) {
-  const u=min((z-z0)/(z1-z0),0,1), h=Math.sin(Math.PI*u);
-  const v=min((roofEast-x)/(roofEast+2.72+.44*h*h),0,1);
-  return launchHallRoofPoint(u,v,top)[1];
+  const get=u=>{
+    const h=Math.sin(Math.PI*u);
+    return launchHallRoofPoint(u,min((roofEast-x)/(roofEast+2.48+.68*h**.85),0,1),top);
+  };
+  let low=0, high=1;
+  for(let i=0;i<15;i++){
+    const u=(low+high)/2;
+    if(get(u)[2]<z)low=u;else high=u;
+  }
+  return get((low+high)/2)[1];
 }
 
 function geo(positions,indices) {
@@ -43,26 +59,44 @@ function geo(positions,indices) {
 }
 
 function roofSheet(top) {
-  const rows=24, cols=5, p=[], indices=[];
-  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
-    p.push(...launchHallRoofPoint(i/rows,j/cols,top));
-    if(i===rows||j===cols)continue;
+  const cols=span.length-1, p=[], indices=[], bounce=[];
+  for(let i=0;i<=roofRows;i++)for(let j=0;j<=cols;j++){
+    const u=i/roofRows,v=span[j];
+    p.push(...launchHallRoofPoint(u,v,top));
+    if(!top){
+      // Static skylight mask with subdued waves near the minimum two joins.
+      // No sampled shadows, new renderer program hooks, extra lamps or exposure.
+      const distance=Math.min(Math.abs(v-span[3]),Math.abs(v-span[4]));
+      const opening=Math.sin(Math.PI*u);
+      const s=.27*opening*Math.exp(-5.2*distance);
+      bounce.push(.76+s,.81+.72*s,.84+.54*s);
+    }
+    if(i===roofRows||j===cols)continue;
+    if(j===windowColumn && launchHallDaylightBays.some(([a,b])=>i>=a&&i<b))continue;
     const a=i*(cols+1)+j, b=a+cols+1;
     indices.push(...(top ? [a,a+1,b,a+1,b+1,b] : [a,b,a+1,a+1,b,b+1]));
   }
-  return geo(p,indices);
+  const geometry=geo(p,indices);
+  if(!top)geometry.setAttribute('color',new THREE.Float32BufferAttribute(bounce,3));
+  return geometry;
 }
 
 function roofEdge() {
   const p=[], ix=[];
   const edges=[
-    [24, f=>[f,0], true], [24, f=>[f,1], false],
-    [5, f=>[0,f], false], [5, f=>[1,f], true],
+    [roofRows,f=>[f,0],true],[roofRows,f=>[f,1],false],
+    [span.length-1,(_f,i)=>[0,span[i]],false],[span.length-1,(_f,i)=>[1,span[i]],true],
   ];
+  const v0=span[windowColumn],v1=span[windowColumn+1];
+  for(const [a,b] of launchHallDaylightBays){
+    const u0=a/roofRows,u1=b/roofRows;
+    edges.push([b-a,f=>[mix(u0,u1,f),v0],false],[b-a,f=>[mix(u0,u1,f),v1],true],
+      [1,f=>[u0,mix(v0,v1,f)],true],[1,f=>[u1,mix(v0,v1,f)],false]);
+  }
   for(const [n, uv, flip] of edges) {
     const offset=p.length/3;
     for(let i=0;i<=n;i++){
-      const [u,v]=uv(i/n);
+      const [u,v]=uv(i/n,i);
       p.push(...launchHallRoofPoint(u,v),...launchHallRoofPoint(u,v,true));
       if(i===n)continue;
       const a=offset+2*i;
@@ -73,15 +107,22 @@ function roofEdge() {
 }
 
 function foldedSupport(p) {
-  const x0=p.x-.182, x1=p.x+.182, dz=p.d/2;
-  const vertices=[
-    [x0-p.w/2,.07,p.z-dz],[x0+p.w/2,.07,p.z-dz],
-    [x0+p.w/2,.07,p.z+dz],[x0-p.w/2,.07,p.z+dz],
-    [x1-p.w/2,0,p.z-dz],[x1+p.w/2,0,p.z-dz],
-    [x1+p.w/2,0,p.z+dz],[x1-p.w/2,0,p.z+dz],
-  ];
-  for(const v of vertices.slice(4))v[1]=roofHeightAt(v[0],v[2])+.017;
-  return geo(vertices.flat(),[0,1,2,0,2,3,4,7,6,4,6,5,0,4,5,0,5,1,1,5,6,1,6,2,2,6,7,2,7,3,3,7,4,3,4,0]);
+  const p3=[],ix=[0,1,2,0,2,3], cuts=4;
+  for(let i=0;i<=cuts;i++){
+    const t=i/cuts, mid=p.x+mix(-.182,.182,smooth(t));
+    const hw=p.w/2*(1-.23*Math.sin(Math.PI*t)), dz=p.d/2;
+    for(const [sx,sz] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+      const x=mid+sx*hw,z=p.z+sz*dz;
+      p3.push(x,mix(.07,roofHeightAt(x,z)+.019,t),z);
+    }
+    if(i===cuts)continue;
+    for(let j=0;j<4;j++){
+      const a=i*4+j,b=i*4+(j+1)%4;
+      ix.push(a,a+4,b+4,a,b+4,b);
+    }
+  }
+  const c=cuts*4;ix.push(c,c+3,c+2,c,c+2,c+1);
+  return geo(p3,ix);
 }
 
 function eastSpan() {
@@ -112,6 +153,25 @@ function lightLip() {
     if(i<16){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2);}
   }
   return geo(p,ix);
+}
+
+// The ceramic panels roll into the aperture like the port's inset shoulders,
+// but remain wholly on the gate cheeks, clear of the physical leaf tracks.
+function ceramicShoulders() {
+  const polygon=[[0,.13],[.09,.036],[.36,0],[.78,.064],[.95,.23],[1,.47],
+    [.963,.69],[.85,.84],[.61,.953],[.31,1],[.107,.94],[0,.85]];
+  const vertices=[], ix=[];
+  for(const side of [-1,1])for(const face of [-1,1]){
+    const front=(side*face>0);
+    const a=vertices.length/3;
+    vertices.push(side*2.264,1.385,gate+face*.101);
+    for(const [u,v] of polygon)vertices.push(side*(1.30+1.94*u),.38+2.01*v,gate+face*.102);
+    for(let j=0;j<polygon.length;j++){
+      const b=a+1+j,c=a+1+(j+1)%polygon.length;
+      ix.push(...(front?[a,b,c]:[a,c,b]));
+    }
+  }
+  return geo(vertices,ix);
 }
 
 function labelAtlas(makeCanvas) {
@@ -172,7 +232,8 @@ export function buildLaunchHallArt({
     const m=new THREE.MeshStandardMaterial({color:palette[name],roughness,...extra});
     materials.add(m);return m;
   }
-  const ceramic=material('ceramic',.62), underside=material('underside',.79),
+  const ceramic=material('ceramic',.59), underside=material('underside',.81,
+      {vertexColors:true,emissive:'#becdc5',emissiveIntensity:.115}),
     edge=material('edge',.51,{metalness:.17,side:THREE.DoubleSide}),
     spine=material('spine',.76), skin=material('skin',.68), stone=material('stone',.83),
     mint=material('mint',.66,{emissive:palette.mint,emissiveIntensity:.09}),
@@ -205,7 +266,7 @@ export function buildLaunchHallArt({
   mesh(lightLip(),edge,'HallWestSeam');
   mesh(eastSpan(),spine,'HallEastLoadSpine',group,true);
   for(const [i,p] of FIXTURES.supports.entries()){
-    mesh(foldedSupport(p),spine,'HallSupport'+i,group,true);
+    mesh(foldedSupport(p),skin,'HallSupport'+i,group,true);
     const b=p.pedestal;
     batch(stone,'HallPedestals',b.x,.27,b.z,b.w,.56,b.d,true);
   }
@@ -217,19 +278,15 @@ export function buildLaunchHallArt({
     const wing=wingEdge-gap/2, x=side*(wingEdge+gap/2)/2;
     batch(skin,'HallGateCheeks',x,1.208,gate,wing,2.416,.18,true);
     batch(spine,'HallGateFrame',side*(gap/2+.06),1.224,gate-.016,.120,2.448,.158,true);
-    batch(ceramic,'HallCeramicJamb',side*2.34,1.388,gate-.093,1.76,1.55,.006);
     batch(stone,'HallFloorCurb',x,.073,gate-.102,wing,.146,.022);
-    // Short recessed vents outside the swept take-up slots; not a passage.
-    batch(skin,'HallPortalInsets',side*2.73,1.73,gate-.097,.69,.41,.008,true);
-    batch(spine,'HallJoinery',side*2.73,1.73,gate-.104,.57,.025,.008);
-    batch(spine,'HallJoinery',side*2.73,1.65,gate-.104,.57,.025,.008);
   }
+  mesh(ceramicShoulders(),ceramic,'HallCeramicShoulders');
   const leaves=[-1,1].map(side=>{
     const node=new THREE.Group();node.name=side<0?'HallLeafNegative':'HallLeafPositive';
     node.position.z=gate;
     group.add(node);
     box(spine,'MovingGate',0,1.178,0,leafWidth,2.35,.122,node,true);
-    box(underside,'LeafPanel',0,.80,-.065,leafWidth-.18,.98,.008,node);
+    box(skin,'LeafPanel',0,.80,-.065,leafWidth-.18,.98,.008,node);
     box(edge,'LeafLeadingEdge',-side*(leafWidth/2-.022),1.175,0,.044,2.19,.144,node);
     return node;
   });
@@ -239,12 +296,16 @@ export function buildLaunchHallArt({
   const gateDot=box(amber,'GateAccessStatus',1.245,1.27,gate-.119,.095,.053,.008);
   batch(stone,'HallFloorCurb',reader.x,.006,reader.z,.39,.010,.18);
   // The broken stripe and quiet waiting area are inlaid flush, not obstacles.
+  // A flush conformal weather-strip at the pedestrian threshold on the
+  // inhabited ring. This grounded architectural cue is not a new solid,
+  // shield state or dome; it shares the existing wayfinding material/batch.
+  batch(mint,'HallThresholdWeatherSeal',0,.0055,gate,gap-.17,.006,.039);
   batch(mint,'HallGuideInlay',0,.006,2.24,.048,.009,3.10);
   batch(mint,'HallGuideInlay',-.17,.006,4.49,.048,.009,1.41);
   batch(mint,'HallGuideInlay',-.36,.006,5.85,.048,.009,1.29);
   batch(stone,'HallWaitingInlay',-1.65,.004,6.84,1.11,.008,3.34);
   const {x,z,w,d}=FIXTURES.counter;
-  batch(spine,'HallCounterFoot',x,.498,z,w-.075,.996,d-.095,true);
+  batch(skin,'HallCounterFoot',x,.498,z,w-.075,.996,d-.095,true);
   batch(ceramic,'HallCounterTop',x,1.047,z,w,.090,d,true);
   batch(spine,'HallCounterConsole',x,1.205,z-.093,w-.041,.211,d-.155,true);
   const deskDot=box(amber,'HallDeskStatus',x,1.313,z-.073,.298,.011,.042);
