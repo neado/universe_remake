@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
 import {LAYOUT,createJourney,advance,use,interaction} from './journey.mjs';
-import {CITY_GLIDE,buildCityGlide,createCityGlide,cityGlideOffer,glideClear,moveWithCityGlide,toggleCityGlide} from './city-mobility.mjs';
+import {CITY_GLIDE,CITY_GLIDE_GRIP,buildCityGlide,createCityGlide,cityGlideOffer,glideClear,moveWithCityGlide,toggleCityGlide} from './city-mobility.mjs';
 
 const foot=(s,x,z,n)=>{for(let i=0;i<n;i++)s=advance(s,{x,z},1/120);return s;};
 const goGlide=(g,s,x,z,n)=>{for(let i=0;i<n;i++)s=moveWithCityGlide(g,s,{x,z},1/120);return s;};
@@ -61,13 +61,28 @@ test('real device geometry fits its yaw-invariant collider and its deck step is 
     for(let i=0;i<p.count;i++){
       q.fromBufferAttribute(p,i);o.localToWorld(q);
       assert(Math.hypot(q.x-state.x,q.z-state.z)<CITY_GLIDE.radius);
-      assert(q.y>=.015&&q.y<=1.0,'low ride deck with a hand-height support');
+      assert(q.y>=.015&&q.y<=1.10,'low ride deck with a hand-height support');
+      if(!o.material.transparent) assert(q.y<=.36,'no solid stem up to the grip');
     }
   });
   assert(tris<1100);
   assert(holder.root.getObjectByName('Floating guidance energy surface'));
   assert(holder.root.getObjectByName('Paired recessed standing pad').position.x!==0);
   assert(CITY_GLIDE.lift>.12&&CITY_GLIDE.lift<.22);
+  const keel=holder.root.getObjectByName('Open arched ceramic induction keel');
+  const opaque=holder.root.children.filter(o=>o.isMesh&&!o.material.transparent);
+  const aperture=new THREE.Raycaster(new THREE.Vector3(state.x-.42,.116,state.z),new THREE.Vector3(1,0,0),0,.84);
+  assert(keel&&aperture.intersectObjects(opaque,false).length===0,'side aperture is an actual clear through opening');
+  const grasp=holder.root.getObjectByName('Mounted conformal grip with no solid stem');
+  const veil=grasp.getObjectByName('Conformal handhold shaped veil');
+  assert(!grasp.visible&&veil.material.transparent&&!veil.material.depthWrite);
+  const last=veil.geometry.attributes.position.count-2;
+  const end=new THREE.Vector3().fromBufferAttribute(veil.geometry.attributes.position,last).add(
+    new THREE.Vector3().fromBufferAttribute(veil.geometry.attributes.position,last+1)).multiplyScalar(.5);
+  assert(end.distanceTo(new THREE.Vector3(CITY_GLIDE_GRIP.x,CITY_GLIDE_GRIP.y,CITY_GLIDE_GRIP.z))<1e-6);
+  holder.update({...state,riding:true});assert(grasp.visible);
+  holder.update({...state,riding:false});assert(!grasp.visible);
+
 });
 
 import {readFileSync} from 'node:fs';
@@ -103,6 +118,7 @@ test('compiled city entry: actual A/D and F or touch, first- and third-person, e
       export function info(){draw();present();return {state:{...state},board:{...glide}, third, traveler:traveler.visible,
         actorY:traveler.position.y,camera:camera.position.toArray(),
         actorPosition:traveler.position.toArray(),machinePosition:glideModel.root.position.toArray(),
+        fieldOn:glideModel.root.getObjectByName('Mounted conformal grip with no solid stem').visible,
         shoeLines:traveler.visible?(()=>{const soles=[];traveler.updateWorldMatrix(true,true);
           traveler.traverse(m=>{if(/ThinRubberSole|BootSole/.test(m.name))soles.push(new T.Box3().setFromObject(m).min.y);});
           return soles;
@@ -115,15 +131,15 @@ test('compiled city entry: actual A/D and F or touch, first- and third-person, e
     const view=nodes.get('view').listeners.get('click');
     const tap=nodes.get('glide').listeners.get('click');
     const key=code=>ev.get('keydown')({code,preventDefault(){}});
-    assert(!ui.info().traveler&&nodes.get('glide').hidden);
+    assert(!ui.info().traveler&&!ui.info().fieldOn&&nodes.get('glide').hidden);
     ui.drive(415,0,1);ui.press();ui.drive(230,0,1);ui.drive(44,1,0);
     const foot=ui.info();assert(!nodes.get('glide').hidden&&!foot.board.riding&&foot.state.passed);
     key('KeyF');const on=ui.info();
-    assert(on.board.riding&&!on.traveler);
+    assert(on.board.riding&&on.fieldOn&&!on.traveler);
     assert(Math.abs(on.camera[1]-foot.camera[1]-CITY_GLIDE.lift)<.0000001);
     assert.deepEqual(on.state,foot.state);
     view();const seated=ui.info();
-    assert(seated.third&&seated.traveler&&seated.actorY===CITY_GLIDE.lift);
+    assert(seated.third&&seated.traveler&&seated.fieldOn&&seated.actorY===CITY_GLIDE.lift);
     ui.drive(30,0,1);
     const travelling=ui.info();
     assert(travelling.traveler&&travelling.board.riding&&travelling.state.z-seated.state.z>.75);
@@ -136,7 +152,7 @@ test('compiled city entry: actual A/D and F or touch, first- and third-person, e
     assert(stopped.board.blocked&&stopped.state.z>=CITY_GLIDE.minZ);
     tap();const off=ui.info();
     assert.deepEqual(off.state,stopped.state);
-    assert(!off.board.riding&&off.actorY===0);
+    assert(!off.board.riding&&!off.fieldOn&&off.actorY===0);
     tap();assert(ui.info().board.riding);key('KeyF');assert(!ui.info().board.riding);
     ui.drive(45,-1,0);ui.drive(239,0,1);ui.press();assert(ui.info().state.complete);
     ui.drive(313,0,-1);

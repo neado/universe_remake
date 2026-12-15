@@ -1,9 +1,11 @@
 import * as T from 'three';
 import { anatomicalSections } from './traveler-anatomy.mjs';
 import { jacketSurface, makeClothLimb, makeFiberLob } from './traveler-tailoring.mjs';
+import { civicWeave } from './traveler-weave.mjs';
 
 // Local, textureless civilian transit clothing; no combat/EVA rig dependency.
 export const TRAVELER_HEIGHT=1.765;
+export const CIVIC_GRIP=Object.freeze({x:.176,y:.887,z:.235});
 const FORWARD=new T.Vector3(0,0,1);
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -18,8 +20,8 @@ export function approachTravelerYaw(current,target,seconds){
   return Math.atan2(Math.sin(current+step),Math.cos(current+step));
 }
 const swatch={
-  textile:'#ffffff', trouser:'#8799a7', lining:'#788a91', inside:'#727f81',
-  piping:'#94856a', shoe:'#627984', sole:'#46575d',
+  textile:'#ffffff', trouser:'#6b7f8d', lining:'#536d7b', inside:'#918d80',
+  piping:'#b49b70', facing:'#d8cbb3', selvedge:'#b5b2a6', shoe:'#86877b', sole:'#454e50',
   skin:'#c39884', face:'#ffffff', eye:'#ffffff', iris:'#697b68',
   pupil:'#2d332d', brow:'#8d7663', hair:'#ffffff', lash:'#594a43',
 };
@@ -53,6 +55,7 @@ function decodeSection(name,pigment){
         point[1]+=.0026*atCorner;
         const mid=Math.exp(-((point[0]/.026)**2)-(((point[1]-1.563)/.010)**2));
         point[2]-=.0009*mid;
+        point[1]+=.00065*mid*Math.tanh(point[0]*43);
       }
     }
     if(name==='hand'){
@@ -100,11 +103,15 @@ export function createCityTraveler(){
   const root=new T.Group(),body=new T.Group(),head=new T.Group(),upper=new T.Group();
   root.name='CityTraveler';body.name='FittedCivilianUniform';head.name='UncoveredHumanHead';root.userData.travelerConcept='adult-blonde-civic';
   root.add(body);body.add(upper,head);
+  const maps=civicWeave();
   const mats=Object.fromEntries(Object.entries(swatch).map(([k,v])=>[k,new T.MeshStandardMaterial({
     color:v,roughness:({eye:.58,face:.91,skin:.92,hair:.95,textile:.96,piping:.85,shoe:.83})[k]??.90,
     vertexColors:['face','eye','hair','textile'].includes(k),
     ...(['face','skin','hair','textile'].includes(k)?{metalness:0}:{}),
   })]));
+  mats.textile=new T.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:.95,
+    sheen:.25,sheenColor:new T.Color('#e5ded0'),sheenRoughness:.84,specularIntensity:.28,
+    ...maps,normalScale:new T.Vector2(.32,.32)});
   function add(g,style,name,parent=body){
     const m=new T.Mesh(g,mats[style]);m.name=name;parent.add(m);return m;
   }
@@ -113,32 +120,31 @@ export function createCityTraveler(){
     m.position.set(x,y,z);m.scale.set(sx,sy,sz);return m;
   };
   add(rings([
-    [.810,sharp,sharp],[.830,.118,.077,-.003],[.878,.153,.101,-.004],[.948,.154,.103,-.003],
-    [1.004,.135,.089,0],[1.013,sharp,sharp,0],
+    [.810,sharp,sharp],[.830,.118,.077,-.003],[.878,.147,.093,-.004],[.940,.138,.091,-.003],
+    [.965,.123,.084,-.003],[.978,sharp,sharp,0],
   ]),'trouser','HighWaistTrousers');
   const mantle=[
-    [.901,.157,.112,-.008],[.918,.159,.114,-.006],[.957,.154,.110,-.003],
-    [.997,.130,.097,-.004],[1.057,.121,.095,-.007],[1.126,.131,.102,-.008],
-    [1.197,.145,.111,-.008],[1.257,.157,.109,-.009],[1.321,.171,.094,-.008],
-    [1.369,.177,.083,-.010],[1.398,.158,.074,-.011],[1.420,.105,.060,-.010],
+    [.890,.160,.113,-.008],[.914,.162,.115,-.006],[.952,.155,.111,-.003],
+    [.997,.137,.105,-.004],[1.063,.126,.099,-.007],[1.126,.133,.104,-.008],
+    [1.197,.145,.111,-.008],[1.257,.157,.109,-.009],[1.317,.167,.096,-.008],
+    [1.360,.174,.087,-.010],[1.394,.157,.076,-.011],[1.420,.107,.060,-.010],
     [1.442,.059,.051,-.010],[1.450,.045,.047,-.010],[1.459,sharp,sharp,-.010],
   ];
   const tailored=jacketSurface(mantle);
   add(tailored.geometry,'textile','PearlTransitTextile',upper);
-  // Slightly raised woven edge at the front wrap, no hard metallic armor.
-  const curves=Array.from({length:26},(_,i)=>{
-    const y=.948+i*.0187,p=tailored.sample(y,tailored.seam(y));
-    return new T.Vector3(p[0]*1.012,p[1],p[2]+.0018);
-  });
-  add(new T.TubeGeometry(new T.CatmullRomCurve3(curves),24,.00095,5,false),'piping','FoldedSelvedge',upper);
+  add(tailored.overlap,'facing','OffsetFoldedLapel',upper);
+  add(tailored.closure,'piping','TaperedWovenClosure',upper);
+  for(const dart of tailored.darts)add(dart,'selvedge','CurvedTailoringDart',upper);
+  add(tailored.hem,'inside','RecessedHangingHem',upper);
+  // Soft stand collar fitted to the existing anatomical neckline.
   const collar=rings([
-    [1.420,.070,.057,-.008],[1.429,.063,.053,-.008],[1.444,.056,.046,-.009],
-    [1.458,.050,.043,-.010],[1.463,.048,.041,-.010],
+    [1.420,.071,.057,-.008],[1.429,.065,.053,-.008],[1.445,.057,.049,-.009],
+    [1.464,.051,.045,-.010],[1.477,.048,.043,-.010],
   ],36);
   const collarP=collar.attributes.position;
   for(let i=0;i<collarP.count;i++){
     const x=collarP.getX(i),z=collarP.getZ(i);
-    collarP.setY(i,collarP.getY(i)-.013*Math.max(0,(z+.01)/.055)**1.2*Math.exp(-((x/.037)**2)));
+    collarP.setY(i,collarP.getY(i)-.0105*Math.max(0,(z+.01)/.055)**1.2*Math.exp(-((x/.037)**2)));
   }
   collarP.needsUpdate=true;collar.computeVertexNormals();
   add(collar,'lining','SoftLowCollar',upper);
@@ -147,8 +153,8 @@ export function createCityTraveler(){
   add(decodeSection('head',([x,y,z],i)=>{
     const t=(p,w)=>Math.exp(-((p/w)**2));const front=clamp((z-.048)*21,0,1);
     const mouthCurve=1.563+.002*t(Math.abs(x)-.016,.011);
-    const lips=front*t(x,.024)*t(y-mouthCurve,.0061)*.61;
-    const cheeks=front*t(Math.abs(x)-.054,.020)*t(y-1.604,.020)*.23;
+    const lips=front*t(x,.024)*t(y-mouthCurve,.0055)*.66;
+    const cheeks=front*t(Math.abs(x)-.054,.020)*t(y-1.604,.020)*.19;
     const lid=front*t(Math.abs(x)-.031,.018)*t(y-1.635,.0065)*.064;
     const jaw=front*t(y-1.536,.018)*.13;
     const freckles=front*t(y-1.606,.016)*Math.max(0,Math.sin(i*87.196)-.81)*.25;
@@ -201,13 +207,16 @@ export function createCityTraveler(){
     add(fabric.geometry,'textile','ContinuousSetInSleeve',upper);
     const hand=add(handGeometry,'skin','AnatomicalRelaxedHand',elbow);
     hand.position.set(0,-.226,.005);hand.scale.set(side*.94,.82,.86);hand.rotation.z=side*.047;
+    const palmDatum=new T.Object3D();palmDatum.name=side>0?'GuidePalmDatum':'FreePalmDatum';
+    palmDatum.position.set(0,-.270,.003);elbow.add(palmDatum);
     return {side,pivot,elbow,fabric};
   });
   const hip=new T.Vector3(),ankle=new T.Vector3(),delta=new T.Vector3(),bend=new T.Vector3(),knee=new T.Vector3();
   const sleeveHead=new T.Vector3(),sleeveHinge=new T.Vector3(),sleeveWrist=new T.Vector3(),wrist=new T.Vector3(0,-.230,.003);
   const down=new T.Vector3(0,-1,0),direction=new T.Vector3();
-  function pose({phase=0,effort=0,sideMove=0,forwardMove=1,speed=2.15}={}){
-    const energy=clamp(effort,0,1), yawPhase=phase*Math.PI*2, bob=-.013+(Math.sin(yawPhase*2)*.015+.013)*energy;
+  const reach=new T.Vector3(),reachAxis=new T.Vector3(),guideElbow=new T.Vector3(),elbowAway=new T.Vector3(1,0,-.49),guideQ=new T.Quaternion();
+  function pose({phase=0,effort=0,sideMove=0,forwardMove=1,speed=2.15,mounted=false}={}){
+    const energy=mounted?0:clamp(effort,0,1), yawPhase=phase*Math.PI*2, bob=-.013+(Math.sin(yawPhase*2)*.015+.013)*energy;
     upper.position.y=bob;head.position.y=bob;upper.rotation.y=Math.sin(yawPhase)*.066*energy;
     upper.rotation.x=.025*energy*forwardMove;
     const {meters,plant}=travelerStride(speed),travel=meters*plant;
@@ -241,6 +250,21 @@ export function createCityTraveler(){
       pivot.rotation.set(swing*.353*energy*forwardMove+.02,0,side*(.063+.021*energy));
       elbow.rotation.x=-.123-(.22+swing*.075)*energy;
       elbow.rotation.y=side*.049;
+      if(mounted&&side>0){
+        const upperLen=.274,lowerLen=.270;
+        reach.set(CIVIC_GRIP.x,CIVIC_GRIP.y-bob,CIVIC_GRIP.z);
+        reachAxis.subVectors(reach,pivot.position);
+        const length=clamp(reachAxis.length(),.06,upperLen+lowerLen-.0005);
+        reachAxis.normalize();
+        const along=(upperLen**2+length**2-lowerLen**2)/(2*length);
+        guideElbow.copy(elbowAway).addScaledVector(reachAxis,-elbowAway.dot(reachAxis)).normalize()
+          .multiplyScalar(Math.sqrt(Math.max(0,upperLen**2-along**2))).addScaledVector(reachAxis,along);
+        pivot.quaternion.setFromUnitVectors(down,direction.copy(guideElbow).normalize());
+        guideElbow.add(pivot.position);
+        direction.subVectors(reach,guideElbow).normalize();
+        guideQ.setFromUnitVectors(down,direction);
+        elbow.quaternion.copy(pivot.quaternion).invert().multiply(guideQ);
+      }
       sleeveHead.copy(pivot.position);sleeveHead.y+=.028;sleeveHead.x-=side*.040;
       sleeveHinge.copy(elbow.position).applyQuaternion(pivot.quaternion).add(pivot.position);
       sleeveWrist.copy(wrist).applyQuaternion(elbow.quaternion).add(elbow.position)

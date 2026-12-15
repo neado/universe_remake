@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync,readFileSync } from 'node:fs';
 import { Box3,Raycaster,Vector3 } from 'three';
-import { approachTravelerYaw, createCityTraveler,TRAVELER_HEIGHT,travelerStride } from './traveler.mjs';
+import { approachTravelerYaw, createCityTraveler,TRAVELER_HEIGHT,travelerStride,CIVIC_GRIP } from './traveler.mjs';
 
 test('integrated civilian uniform has human proportions without a backpack or helmet',()=>{
  const {root}=createCityTraveler(),bounds=new Box3().setFromObject(root);
@@ -20,7 +20,7 @@ test('integrated civilian uniform has human proportions without a backpack or he
  assert(ext.y/skullHeight>7.1&&ext.y/skullHeight<8.6);
  let meshes=0,tris=0;
  root.traverse(x=>{if(x.isMesh){meshes++;tris+=(x.geometry.index?.count??x.geometry.attributes.position.count)/3;}});
- assert(meshes<=29&&tris<=23000,`asset budget exceeded ${meshes} meshes / ${tris} tris`);
+ assert(meshes<=32&&tris<=27000,`asset budget exceeded ${meshes} meshes / ${tris} tris`);
 });
 test('staggered foot plant, knee motion, and bounded upright stance in both directions',()=>{
  const {root,pose}=createCityTraveler();
@@ -102,4 +102,35 @@ test('real opaque hair frames the eyes; vertex-tinted face extends into the uppe
    const ray=new Raycaster(new Vector3(x,eye.y,.35),new Vector3(0,0,-1),0,.35-eye.z);
    assert.equal(ray.intersectObject(lob).length,0,'eye not obscured by a single continuous hair cap');
  }
+});
+
+test('garment is cut in layers and shares an original mipmapped textile finish',()=>{
+ const a=createCityTraveler().root,b=createCityTraveler().root;
+ const coat=a.getObjectByName('PearlTransitTextile'),control=b.getObjectByName('PearlTransitTextile');
+ for(const n of ['OffsetFoldedLapel','TaperedWovenClosure','CurvedTailoringDart','RecessedHangingHem','SoftLowCollar'])
+   assert(a.getObjectByName(n),n);
+ assert(coat.geometry.attributes.uv.count===coat.geometry.attributes.position.count);
+ assert(coat.material.isMeshPhysicalMaterial&&coat.material.sheen>.2&&coat.material.specularIntensity<.35);
+ for(const name of ['normalMap','roughnessMap']){
+   const map=coat.material[name];
+   assert(map===control.material[name]&&map.isDataTexture);
+   assert(map.image.width===128&&map.image.data.length===128*128*4&&map.generateMipmaps);
+ }
+ const normals=coat.material.normalMap.image.data;
+ assert(new Set(normals).size>20,'original woven microrelief is not a flat normal');
+});
+
+test('mounted single-hand support reaches defined grip, without shifting the feet or locking free hand',()=>{
+ const {root,pose}=createCityTraveler();
+ const right=root.getObjectByName('GuidePalmDatum'),left=root.getObjectByName('FreePalmDatum');
+ const probes=[];
+ root.traverse(o=>{if(o.name==='LowTransitBoot')probes.push(o);});
+ const palm=o=>o.getWorldPosition(new Vector3());
+ pose();const idleFeet=probes.map(palm),free=palm(left);
+ pose({phase:.61,effort:.98,mounted:true});
+ const target=new Vector3(CIVIC_GRIP.x,CIVIC_GRIP.y,CIVIC_GRIP.z);
+ assert(palm(right).distanceTo(target)<.011,'vehicle and wrist align within 11 millimeters');
+ assert(palm(left).distanceTo(free)<.002,'free hand retains relaxed pose');
+ assert(probes.every((p,i)=>palm(p).distanceTo(idleFeet[i])<.000001));
+ pose({effort:1,phase:.27});assert(palm(right).distanceTo(target)>.065);
 });

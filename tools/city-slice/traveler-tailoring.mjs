@@ -6,62 +6,123 @@ const TAU=2*Math.PI;
 const grain=(i,k)=>.49*Math.sin(i*7.987+k*3.808)+.33*Math.sin(i*5.246-k*6.931)+.17*Math.cos(i*3.371+k*8.627);
 const mix=(a,b,t)=>a+(b-a)*t;
 
-/** Pattern and folds are baked into the vertex colors and cut, not shadow decals. */
+const TAU_HALF=Math.PI;
+const ramp=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t);};
+const wrapped=x=>Math.atan2(Math.sin(x),Math.cos(x));
+function mergeLoopNormals(g,stride,rows){
+  const n=g.attributes.normal.array;
+  for(let i=0;i<=rows;i++){
+    const a=i*stride*3,b=a+(stride-1)*3;
+    const x=n[a]+n[b],y=n[a+1]+n[b+1],z=n[a+2]+n[b+2],l=Math.hypot(x,y,z)||1;
+    n[a]=n[b]=x/l;n[a+1]=n[b+1]=y/l;n[a+2]=n[b+2]=z/l;
+  }
+}
+function patternGeometry(positions,faces,colors,uv){
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  if(colors)g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  if(uv)g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  g.setIndex(faces);g.computeVertexNormals();return g;
+}
+
+/** Cut as overlapping cloth: back yoke, lapped closure, hanging front and soft recessed hems. */
 export function jacketSurface(rows){
-  const n=52, positions=[], colors=[], indices=[];
-  const cream=new T.Color('#dedccc'), slate=new T.Color('#99a8a8'), inside=new T.Color('#63757b');
-  const c=new T.Color();
+  const n=64,slices=33,stride=n+1,positions=[],colors=[],indices=[],uv=[];
+  const cream=new T.Color('#e2ddcf'), chalk=new T.Color('#f0e8d7'), clay=new T.Color('#afa899');
+  const gusset=new T.Color('#98a5a5'), inset=new T.Color('#6f7e83'), c=new T.Color();
   function profile(y){
     const i=Math.max(1,rows.findIndex(r=>r[0]>=y));
     const a=rows[i-1],b=rows[i],t=clamp((y-a[0])/(b[0]-a[0]));
-    return [mix(a[1],b[1],t),mix(a[2],b[2],t),mix(a[3],b[3],t)];
+    const before=rows[Math.max(0,i-2)],after=rows[Math.min(rows.length-1,i+1)], span=b[0]-a[0];
+    return [1,2,3].map(k=>{
+      const tangent=(a1,b1)=>(b1[k]-a1[k])/(b1[0]-a1[0]||1);
+      const m0=tangent(before,b)*span*.72,m1=tangent(a,after)*span*.72,t2=t*t,t3=t2*t;
+      const r=a[k]*(2*t3-3*t2+1)+m0*(t3-2*t2+t)+b[k]*(-2*t3+3*t2)+m1*(t3-t2);
+      return k===3?r:Math.max(.001,r);
+    });
   }
-  const seam=y=>-.44+1.28*clamp((1.442-y)/.48);
-  function sample(y,phi){
-    const [w,d,z]=profile(y);
-    const angle=Math.atan2(Math.sin(phi),Math.cos(phi));
-    const wrapped=Math.atan2(Math.sin(phi-seam(y)),Math.cos(phi-seam(y)));
-    const hems=bell(y-.938,.040);
-    const front=Math.max(0,Math.cos(angle));
-    const signs=Math.sin(angle);
-    const sideCompression=bell(y-1.081+signs*.011,.032)*Math.sin(y*118+angle*5)*signs**2;
-    const wrinkles=(.0019*Math.sin(12*angle+72*y)+.0046*sideCompression)*(.33+.67*front);
-    const lapel=.0035*bell(wrapped,.075)*clamp((y-.927)/.16);
-    const taut=.0044*hems*(.3+.7*front);
-    const dh=-hems*(.017*Math.cos(angle+.4)+.008*Math.sin(2*angle));
-    return [Math.sin(phi)*(w+wrinkles+lapel+taut),y+dh,z+Math.cos(phi)*(d+wrinkles+lapel+taut)];
+  const seam=y=>{
+    const t=clamp((1.449-y)/.54);
+    return -.52+1.595*t**.87-.36*t**4+.080*Math.sin(TAU_HALF*t);
+  };
+  const yoke=phi=>1.305+.071*Math.cos(phi);
+  const sidePanel=y=>1.20+.23*ramp(1.002,1.30,y);
+  function sample(y,phi,lift=0){
+    const [w,d,z]=profile(y),a=wrapped(phi),front=Math.max(0,Math.cos(a)),back=Math.max(0,-Math.cos(a));
+    const hemWeight=bell(y-.931,.082);
+    const edge=wrapped(phi-seam(y));
+    // Vertical load hangs from real shoulders and hem. Folds concentrate
+    // where the closure biases the front and where back/arms pull the yoke.
+    const hangs=(.0068*bell(a-.30,.51)+.0039*back)*hemWeight*Math.sin(a*8.7+y*11)
+      +.0069*bell(y-.984+.035*Math.sin(a),.072)*Math.sin(a*5.6+y*31);
+    const pull=.0062*bell(y-1.096+.061*Math.sin(a),.041)*Math.sin(65*y+5*a)*Math.sin(a)**2
+      +.0035*bell(y-1.218+.085*Math.cos(a),.031)*Math.sin(88*y+3*a)*Math.sin(a)**2;
+    const fold=.0041*bell(edge-.075,.075)*ramp(.90,1.00,y)-.0028*bell(edge+.045,.047)
+      +.0036*bell(y-yoke(a),.016)*(.5+.5*back);
+    const dr=(hangs+pull+fold)*ramp(.905,.944,y)*(1-ramp(1.415,1.456,y));
+    const dy=-hemWeight*(.016*front+.014*Math.sin(a+.5)-.007*Math.sin(a)**2)+
+      .007*bell(y-1.117,.19)*Math.sin(a)*Math.cos(a*.5);
+    return [Math.sin(phi)*(w+dr+lift),y+dy,z+Math.cos(phi)*(d+dr+lift)];
   }
-  const slices=28;
   for(let h=0;h<=slices;h++){
     const y=mix(rows[0][0],rows.at(-1)[0],h/slices);
-    for(let k=0;k<n;k++){
-      const a=TAU*k/n,phi=Math.atan2(Math.sin(a),Math.cos(a));
-      positions.push(...sample(y,phi));
-      const coveredSide=clamp((Math.abs(Math.sin(a))-.76)/.18)*.45*(.53+.47*bell(y-1.080,.213));
-      c.copy(cream).lerp(slate,coveredSide);
-      const wrapped=Math.atan2(Math.sin(phi-seam(y)),Math.cos(phi-seam(y)));
-      const edge=bell(wrapped,.028)*(1-.55*bell(y-.945,.031))*.32;
-      c.lerp(inside,Math.min(.36,edge+bell(y-.938,.009)*.37)).multiplyScalar(1+.021*grain(h,k)+.025*Math.sin(5*phi+y*31));
+    for(let k=0;k<=n;k++){
+      const v=k/n,a=TAU*v,phi=wrapped(a);
+      positions.push(...sample(y,phi));uv.push(v*9.2,(y-.88)*10.7+.044*Math.cos(a*2));
+      const side=ramp(sidePanel(y),sidePanel(y)+.19,Math.abs(phi))*
+        (1-ramp(2.00,2.56,Math.abs(phi)))*(.27+.28*bell(y-1.06,.18));
+      const collarShade=bell(y-yoke(phi)+.010,.012)*(.25+.4*Math.max(0,-Math.cos(phi)));
+      c.copy(cream).lerp(chalk,.13+.19*Math.cos(phi)*Math.sin((y-.86)*4.9)).lerp(gusset,side)
+        .lerp(clay,.13*bell(y-.941,.085)+.13*bell(wrapped(phi-seam(y)),.118))
+        .lerp(inset,.11*collarShade)
+        .multiplyScalar(1+.009*grain(h,k===n?0:k)+.014*Math.sin(5*phi+y*31));
       colors.push(c.r,c.g,c.b);
-      if(h<slices){
-        const p=h*n+k,q=h*n+(k+1)%n;
-        indices.push(p,q,p+n,q,q+n,p+n);
+      if(h<slices&&k<n){
+        const p=h*stride+k,q=p+1;
+        indices.push(p,q,p+stride,q,q+stride,p+stride);
       }
     }
   }
-  const g=new T.BufferGeometry();
-  g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
-  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.setIndex(indices);g.computeVertexNormals();
-  return {geometry:g,sample,seam};
+  const geometry=patternGeometry(positions,indices,colors,uv);mergeLoopNormals(geometry,stride,slices);
+  // Name/shape anchored seam assets. The closure is flattened ribbon with
+  // pliable fabric thickness rather than a round shiny tube across the chest.
+  function binding(point,width=.031,depth=.0018, count=31){
+    const p=[],ix=[],u=[];
+    const steps=4;
+    for(let i=0;i<=count;i++){
+      const t=i/count, [y,a]=point(t),taper=.24+.76*Math.sin(TAU_HALF*t)**.34;
+      for(let j=0;j<=steps;j++){
+        const w=(2*j/steps-1),a1=a+w*width*taper;
+        p.push(...sample(y,a1,depth+.0017*(1-w*w)));u.push(t*2.75,j*.07);
+        if(i<count&&j<steps){
+          const k=i*(steps+1)+j,nx=k+steps+1;
+          ix.push(k,k+1,nx,k+1,nx+1,nx);
+        }
+      }
+    }
+    return patternGeometry(p,ix,null,u);
+  }
+  const closure=binding(t=>{const y=mix(.927,1.440,t);return [y,seam(y)];},.035,.0015,38);
+  const overlap=binding(t=>{const y=mix(.938,1.438,t);return [y,seam(y)-.064];},.037,.0024,32);
+  const dart=(sign)=>binding(t=>{const y=mix(.976,1.386,t);return [y,sign*(sidePanel(y)+.014*Math.sin(t*6))];},.012,.0017,23);
+  // Separate hem path is sampled directly below the outer cut for a
+  // lightweight underlap; no UV sticker with trim pretends to be an opening.
+  const hp=[],hi=[];
+  for(let j=0;j<=63;j++){
+    const a=TAU*j/63,y=.905+.005*Math.cos(a*3);
+    hp.push(...sample(y-.008,a,-.009),...sample(y+.007,a,-.001));
+    if(j<63){const p=2*j;hi.push(p,p+2,p+1,p+1,p+2,p+3);}
+  }
+  return {geometry,sample,seam,closure,overlap,darts:[dart(-1),dart(1)],hem:patternGeometry(hp,hi)};
 }
 
 const sleeve=[
-  [0,.021,.025],[.08,.048,.045],[.16,.057,.050],[.24,.056,.050],[.43,.043,.040],
-  [.54,.038,.034],[.65,.037,.034],[.81,.031,.029],[.94,.025,.024],[1,.024,.023],
+  [0,.021,.025],[.08,.048,.045],[.16,.057,.050],[.24,.056,.050],[.43,.045,.041],
+  [.54,.038,.034],[.65,.039,.036],[.81,.031,.029],[.94,.028,.027],[1,.025,.023],
 ];
 const trousers=[
   [0,.077,.080],[.09,.078,.074],[.23,.077,.071],[.39,.066,.057],[.49,.052,.049],
-  [.60,.054,.049],[.72,.047,.044],[.87,.039,.033],[.95,.035,.031],[1,.033,.030],
+  [.60,.055,.051],[.72,.049,.045],[.87,.040,.034],[.95,.035,.031],[1,.033,.030],
 ];
 /**
  * One cloth skin from shoulder to wrist / from hip to ankle. Simpler bones
@@ -69,45 +130,47 @@ const trousers=[
  */
 export function makeClothLimb(kind,side){
   const arm=kind==='sleeve', profile=arm?sleeve:trousers;
-  const n=22, rows=18,count=n*(rows+1);
-  const positions=new Float32Array(count*3),color=new Float32Array(count*3),normals=new Float32Array(count*3),faces=[];
+  const n=22, rows=18,stride=n+1,count=stride*(rows+1);
+  const positions=new Float32Array(count*3),color=new Float32Array(count*3),normals=new Float32Array(count*3),faces=[],uv=[];
   const previous=new Float64Array(9).fill(NaN);
   const across=new T.Vector3(),depth=new T.Vector3(),center=new T.Vector3(),d1=new T.Vector3(),d2=new T.Vector3(),d=new T.Vector3();
   const roll=arm?.535:.504;
   const data=[];
-  const tint=new T.Color(),body=new T.Color(arm?'#dedccc':'#8295a3');
-  const shaded=new T.Color(arm?'#8e9da0':'#526873'),hem=new T.Color(arm?'#a0a9a5':'#627882');
+  const tint=new T.Color(),body=new T.Color(arm?'#e2ddcf':'#6f8293');
+  const shaded=new T.Color(arm?'#9caaa7':'#526573'),hem=new T.Color(arm?'#657983':'#657482');
   for(let h=0;h<=rows;h++){
     const t=h/rows;
     const index=Math.max(1,profile.findIndex(r=>r[0]>=t));
     const a=profile[index-1],b=profile[index],s=clamp((t-a[0])/(b[0]-a[0]));
-    for(let k=0;k<n;k++){
-      const phi=TAU*k/n;
+    for(let k=0;k<=n;k++){
+      const phi=TAU*k/n;uv.push(k/n*(arm?4.4:5.8),t*(arm?5.5:8.8));
       const w=mix(a[1],b[1],s),v=mix(a[2],b[2],s);
       // Cloth gathers along the inner elbow and above the ankle. Weighted
       // colors follow the cut, creating detail without a surface repaint.
       const joint=bell(t-roll+.010*Math.sin(phi),.109);
       const distal=bell(t-.90,.101);
       const creases=(arm?.0043:.0070)*joint*Math.sin(t*90+Math.sin(2*phi)*2.9)
-                   +(.0031*distal+.0012)*Math.sin(phi*(arm?3:5)+t*68);
+                   +(.0042*distal+.0007)*Math.sin(phi*(arm?3:5)+t*68)
+                   +.0016*bell(Math.sin(phi)*side-.94,.12)*bell(t-.48,.44);
       const front=Math.cos(phi),away=Math.sin(phi)*side;
       data.push([t,Math.sin(phi)*(w+creases),front*(v+creases),
         -.75*Math.min(0,front)*joint*Math.sin(t*154+away*2)]);
       const rib=bell(away-.936,.083)*(front<.49&&front>-.62?1:0)*.18;
-      const shade=.025+.090*joint*(1.0-front)+rib+.17*bell(t-.976,.017);
-      tint.copy(body).lerp(shaded,shade).lerp(hem,clamp((t-.962)*17)*.62)
-        .multiplyScalar(1+.026*grain(h,k)+.041*joint*Math.sin(t*95+phi*3));
-      color.set([tint.r,tint.g,tint.b],(h*n+k)*3);
-      if(h<rows){
-        const p=h*n+k,q=h*n+(k+1)%n;
-        faces.push(p,p+n,q,q,p+n,q+n);
+      const shade=.025+.077*joint*(1.0-front)+rib+.17*bell(t-.976,.017);
+      const wristFold=arm?ramp(.889,.950,t)*.83:ramp(.975,1,t)*.39;
+      tint.copy(body).lerp(shaded,shade).lerp(hem,wristFold)
+        .multiplyScalar(1+.026*grain(h,k===n?0:k)+.032*joint*Math.sin(t*95+phi*3));
+      color.set([tint.r,tint.g,tint.b],(h*stride+k)*3);
+      if(h<rows&&k<n){
+        const p=h*stride+k,q=p+1;
+        faces.push(p,p+stride,q,q,p+stride,q+stride);
       }
     }
   }
   const geometry=new T.BufferGeometry();
   geometry.setAttribute('position',new T.BufferAttribute(positions,3).setUsage(T.DynamicDrawUsage));
   geometry.setAttribute('normal',new T.BufferAttribute(normals,3).setUsage(T.DynamicDrawUsage));
-  geometry.setAttribute('color',new T.BufferAttribute(color,3));geometry.setIndex(faces);
+  geometry.setAttribute('color',new T.BufferAttribute(color,3));geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geometry.setIndex(faces);
   // Limb vertices are body-local; keep a conservative fixed animated bound.
   geometry.boundingSphere=new T.Sphere(new T.Vector3(0,.87,0),1.16);
   function deform(start,hinge,end){
@@ -126,8 +189,8 @@ export function makeClothLimb(kind,side){
       d.copy(d1).lerp(d2,wt*wt*(3-2*wt)).normalize();
       across.set(-d.y,d.x,0).normalize();
       depth.crossVectors(across,d).normalize().negate();
-      for(let k=0;k<n;k++){
-        const v=h*n+k,i=v*3,[,x,z,wrinkle]=data[v];
+      for(let k=0;k<=n;k++){
+        const v=h*stride+k,i=v*3,[,x,z,wrinkle]=data[v];
         const l=z+.014*wrinkle*turn;
         positions[i]=center.x+across.x*x+depth.x*l;
         positions[i+1]=center.y+across.y*x+depth.y*l;
@@ -148,6 +211,7 @@ export function makeClothLimb(kind,side){
       const len=Math.hypot(normals[i],normals[i+1],normals[i+2])||1;
       normals[i]/=len;normals[i+1]/=len;normals[i+2]/=len;
     }
+    mergeLoopNormals(geometry,stride,rows);
     geometry.attributes.position.needsUpdate=true;geometry.attributes.normal.needsUpdate=true;
   }
   return {geometry,deform};
@@ -233,6 +297,27 @@ export function makeFiberLob(){
           indices.push(p,nx,q,q,nx,nx+1);
         }
       }
+    }
+  }
+  // Feather-fine flyaways break the compact cut at the part and nape.
+  // Same mesh/material; they are placed along the cut, never scatter-prisms.
+  for(let i=0;i<22;i++){
+    const front=i<8,shift=(i%11)*.19,
+      lane=front?-.65+shift:.71+(i-8)*.31,steps=9,baseI=positions.length/3;
+    const wave=.13*Math.sin(i*1.04),rise=.0057+.0082*Math.sin(.43+i*1.19)**2;
+    for(let j=0;j<=steps;j++){
+      const t=j/steps,u=(front?.18:.69)+t*(front?.69:.34);
+      const a=lane+wave*t+.099*Math.sin(TAU_HALF*t),[x,y,z]=capPoint(a,u,.27);
+      const radial=Math.atan2(x,z+.019),open=rise*Math.sin(TAU_HALF*t)**.72;
+      const w=(.00029+.00013*Math.sin(i*5.1)**2)*(.13+.87*Math.sin(TAU_HALF*t)**.32);
+      for(let k=-1;k<=1;k+=2){
+        const r=radial+k*.003;
+        positions.push(x+Math.sin(r)*(open+.0002)+Math.cos(radial)*w*k,
+          y+open*(front?.59:.18),z+Math.cos(r)*(open+.0002)-Math.sin(radial)*w*k);
+        lock.copy(gold).lerp(highlight,.36+.19*Math.sin(2*t+i)**2);
+        colors.push(lock.r,lock.g,lock.b);
+      }
+      if(j<steps){const p=baseI+j*2;indices.push(p,p+2,p+1,p+1,p+2,p+3);}
     }
   }
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
