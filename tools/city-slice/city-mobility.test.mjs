@@ -102,6 +102,11 @@ test('compiled city entry: actual A/D and F or touch, first- and third-person, e
       export function look(yaw,pitch){view={yaw,pitch};present();}
       export function info(){draw();present();return {state:{...state},board:{...glide}, third, traveler:traveler.visible,
         actorY:traveler.position.y,camera:camera.position.toArray(),
+        actorPosition:traveler.position.toArray(),machinePosition:glideModel.root.position.toArray(),
+        shoeLines:traveler.visible?(()=>{const soles=[];traveler.updateWorldMatrix(true,true);
+          traveler.traverse(m=>{if(/ThinRubberSole|BootSole/.test(m.name))soles.push(new T.Box3().setFromObject(m).min.y);});
+          return soles;
+        })():[],
         fov:camera.fov,track:[train.position.x,train.position.z]};}
     `;
     const bundle=buildSync({stdin:{contents:source.replace(renderer,'globalThis.__testRenderer')+hooks,
@@ -119,6 +124,13 @@ test('compiled city entry: actual A/D and F or touch, first- and third-person, e
     assert.deepEqual(on.state,foot.state);
     view();const seated=ui.info();
     assert(seated.third&&seated.traveler&&seated.actorY===CITY_GLIDE.lift);
+    ui.drive(30,0,1);
+    const travelling=ui.info();
+    assert(travelling.traveler&&travelling.board.riding&&travelling.state.z-seated.state.z>.75);
+    assert.equal(travelling.machinePosition[0],travelling.actorPosition[0]);
+    assert.equal(travelling.machinePosition[2],travelling.actorPosition[2]);
+    assert(travelling.shoeLines.length===2&&travelling.shoeLines.every(y=>Math.abs(y-(CITY_GLIDE.lift+.004))<.023),
+      'both rendered sole meshes stand on the elevated deck during actual motion');
     ui.press();assert(!ui.info().state.complete);
     ui.drive(280,0,-1);const stopped=ui.info();
     assert(stopped.board.blocked&&stopped.state.z>=CITY_GLIDE.minZ);
