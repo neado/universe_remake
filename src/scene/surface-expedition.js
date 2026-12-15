@@ -231,6 +231,12 @@ export function getExpeditionBiome(seed, isMars = null) {
   const target = parts.at(-1);
   if (target === 'trappist-1b' || target === 'tr1-b') return { ...local, ...TRAPPIST_B_CRUST };
   if (target === 'trappist-1h' || target === 'tr1-h') return { ...local, ...TRAPPIST_H_CRUST };
+  // No ring system in either TRAPPIST chart. Suppress just the generic
+  // sky ring on these landing routes; keep their seeded bodies and twilight.
+  if (target === 'trappist-1c' || target === 'trappist-1d' || target === 'tr1-d'
+    || target === 'trappist-1f' || target === 'tr1-f' || target === 'tr1-g') {
+    return { ...local, hideSkyRing: true };
+  }
   return local;
 }
 
@@ -408,6 +414,10 @@ export function createExpeditionSky(biome, { observerId = null, lunarObserverSit
       return group;
     }
     group.add(makeMoon(35, 118, 168, -540), makeMoon(17, 178, 134, -530));
+    if (biome.hideSkyRing) {
+      group.userData.skyUniforms = skyMat.uniforms;
+      return group;
+    }
 
     // 横贯天穹左侧向上的柔光行星环弧带
     const ringMat = new THREE.ShaderMaterial({
@@ -476,7 +486,7 @@ export function createExpeditionSky(biome, { observerId = null, lunarObserverSit
       })
     );
     megaGroup.add(hostBody);
-    if (skyKind === 'saturn-rings' || skyKind === 'ringed-giant') {
+    if (!biome.hideSkyRing && (skyKind === 'saturn-rings' || skyKind === 'ringed-giant')) {
       const inner = skyKind === 'saturn-rings' ? 136 : 128;
       const outer = skyKind === 'saturn-rings' ? 285 : 215;
       const megaRing = new THREE.Mesh(
