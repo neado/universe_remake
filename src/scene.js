@@ -2521,7 +2521,7 @@ export class AtlasScene {
     const { ambient: surfaceAmbient, light: surfaceLight } = lights(this.scene, 2.45, [-48, 46, -86], true);
     const biomeFogColor = new THREE.Color(biome.fog);
     this.scene.fog = new THREE.FogExp2(biomeFogColor, 0.0044);
-    const sky = createExpeditionSky(biome);
+    const sky = createExpeditionSky(biome, { observerId: isMars ? 'mars' : null });
     sky.renderOrder = -5;
     const clouds = [
       createExpeditionCloudLayer(36, 2.51, biome),
@@ -2539,7 +2539,7 @@ export class AtlasScene {
     const parked = craft();
     const field = createAuroraField(this.seed, terrainHeight, markerSource, parked, groundContact, this.scene);
     const fadeDock = createDockFade(parked);
-    const stars = distantStars(this.seed + ':surface', this.ratio, 1400);
+    const stars = distantStars(this.seed + ':surface', this.ratio, isMars ? 2300 : 1400);
     stars.visible = false;
     stars.renderOrder = -4;
     const colonyBase = createExpeditionStation(this.seed, terrainHeight, biome);
@@ -4107,8 +4107,10 @@ export class AtlasScene {
       }
     }
     const isAirless = Boolean(this.data.biome.airless);
-    stars.visible = isAirless || altitude > 85 || night > .04;
-    stars.material.uniforms.uOpacity.value = isAirless ? 0.78 : Math.max(night * .62, clamp((altitude - 85) / 47, 0, 0.85));
+    const observerOpacity = sky.userData.updateObserver?.(cycle, altitude, conditions.clouds, conditions.dim);
+    stars.visible = observerOpacity === undefined ? isAirless || altitude > 85 || night > .04 : observerOpacity > .012;
+    stars.material.uniforms.uOpacity.value = observerOpacity
+      ?? (isAirless ? 0.78 : Math.max(night * .62, clamp((altitude - 85) / 47, 0, 0.85)));
     stars.position.set(x, bodyY, z);
     const top = 1 - THREE.MathUtils.smoothstep(altitude, 74, 105);
     const haze = isAirless ? 0 : Math.exp(-((altitude - 48) ** 2) / 370);
