@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { usesVenusClouds, makeVenusCloudGlobe } from './scene/venus-cloud-deck.js';
 import { makeNaturalTitanGlobe } from './scene/titan-visible-atmosphere.js';
 import { makeNaturalEnceladus } from './scene/enceladus-natural-stage.js';
+import { makeNaturalTethysGlobe } from './scene/tethys-natural-stage.js';
 import { makeNaturalTritonGlobe } from './scene/triton-natural-stage.js';
 import { ioNaturalSurface, isSolarIo } from './scene/io-natural-surface.js';
 import { marsSurface, europaSurface, saturnWeather } from './scene/planet-surfaces.js';
@@ -84,8 +85,16 @@ const SOLAR_IO = SOLAR_IO_PARENT.moons.find(moon => moon.id === 'io');
 const TITAN_PARENT = SOLAR_BODIES.find(body => body.id === 'saturn');
 const SOLAR_TITAN = TITAN_PARENT.moons.find(moon => moon.id === 'titan');
 const SOLAR_ENCELADUS = TITAN_PARENT.moons.find(moon => moon.id === 'enceladus');
+const SOLAR_TETHYS = TITAN_PARENT.moons.find(moon => moon.id === 'tethys');
 const TRITON_PARENT = SOLAR_BODIES.find(body => body.id === 'neptune');
 const SOLAR_TRITON = TRITON_PARENT.moons.find(moon => moon.id === 'triton');
+
+// Only the direct near-orbit view needs these surfaces. A single descriptor
+// also distinguishes a prepared real moon from an identically named copy.
+const DIRECT_ICE_MOONS = new Map([
+  ['triton', { moon: SOLAR_TRITON, parent: TRITON_PARENT, makeGlobe: makeNaturalTritonGlobe }],
+  ['tethys', { moon: SOLAR_TETHYS, parent: TITAN_PARENT, makeGlobe: makeNaturalTethysGlobe }],
+]);
 
 function orbitStageTarget(state) {
   return state.orbitBody ?? state.currentPlanetSpec ?? SOLAR_BODIES.find(({ id }) => id === state.selectedPlanet)
@@ -93,8 +102,8 @@ function orbitStageTarget(state) {
 }
 
 function orbitTargetIsMoon(raw, body, state) {
-  return Boolean(raw?.isMoon ?? (body?.id === 'io' || body?.id === 'titan' || body?.id === 'enceladus' || body?.id === 'triton' ? body.isMoon : undefined)
-    ?? state.selectedMoon ?? (body === SOLAR_IO || body === SOLAR_TITAN || body === SOLAR_ENCELADUS || body === SOLAR_TRITON));
+  return Boolean(raw?.isMoon ?? (body?.id === 'io' || body?.id === 'titan' || body?.id === 'enceladus' || DIRECT_ICE_MOONS.has(body?.id) ? body.isMoon : undefined)
+    ?? state.selectedMoon ?? (body === SOLAR_IO || body === SOLAR_TITAN || body === SOLAR_ENCELADUS || body === SOLAR_TRITON || body === SOLAR_TETHYS));
 }
 
 // Use the exact accepted moon object for both construction and all cache
@@ -128,7 +137,7 @@ function orbitNaturalIo(raw, state) {
 }
 
 function orbitParentId(raw, body, state) {
-  return raw?.parentId ?? (body?.id === 'titan' || body?.id === 'enceladus' || body?.id === 'triton' ? body.parentId : undefined)
+  return raw?.parentId ?? (body?.id === 'titan' || body?.id === 'enceladus' || DIRECT_ICE_MOONS.has(body?.id) ? body.parentId : undefined)
     ?? state.selectedPlanet ?? state.selectedSystemPlanet;
 }
 
@@ -186,22 +195,22 @@ function orbitNaturalEnceladus(raw, state={}) {
   return body === SOLAR_ENCELADUS || selectedCopy ? body : null;
 }
 
-// The near Triton atlas deliberately excludes namesakes and the tiny
-// companion seen at Neptune. Cache variants use this same scope predicate.
-function orbitNaturalTriton(raw, state={}) {
+function orbitNaturalIceMoon(raw, state={}) {
   const body = raw?.body ?? raw;
-  if (body?.id !== 'triton' || (raw?.id != null && raw.id !== body.id)
+  const surface = DIRECT_ICE_MOONS.get(body?.id);
+  if (!surface || (raw?.id != null && raw.id !== body.id)
       || raw?.isStar || body.isStar || !orbitTargetIsMoon(raw,body,state) || body.isMoon === false
       || raw?.procedural || body.procedural || state.procedural || state.systemSpec?.procedural
       || state.scaleId === 7) return null;
   const ids = [raw?.systemId,body.systemId,state.systemSpec?.id];
   const parent = orbitParentId(raw,body,state);
+  const expected = surface.parent.id;
   if (ids.some(id => id != null && id !== 'sol')
-      || [raw?.parentId,body.parentId,parent].some(id => id != null && id !== 'neptune')
-      || orbitParentBody(raw,body,state) !== TRITON_PARENT) return null;
-  const selectedCopy=parent === 'neptune' && (ids.includes('sol') || state.selectedMoon === 'triton')
-    && ['name','radius','color','phase','retrograde'].every(k => body[k] === SOLAR_TRITON[k]);
-  return body === SOLAR_TRITON || selectedCopy ? body : null;
+      || [raw?.parentId,body.parentId,parent].some(id => id != null && id !== expected)
+      || orbitParentBody(raw,body,state) !== surface.parent) return null;
+  const selectedCopy = parent === expected && (ids.includes('sol') || state.selectedMoon === body.id)
+    && ['name','radius','color','phase','retrograde'].every(k => body[k] === surface.moon[k]);
+  return body === surface.moon || selectedCopy ? surface : null;
 }
 
 const TAU = Math.PI * 2;
@@ -1242,8 +1251,7 @@ function planetMesh(body, displayRadius) {
   return mesh(new THREE.SphereGeometry(displayRadius, body.id === 'jupiter' ? 128 : 96, body.id === 'jupiter' ? 88 : 64), material);
 }
 
-function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false, trueEnceladus = false, trueTriton = false) {
-  if (trueTriton) return makeNaturalTritonGlobe(displayRadius);
+function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false, trueEnceladus = false) {
   if (trueEnceladus) return makeNaturalEnceladus(displayRadius);
   if (trueTitan) return makeNaturalTitanGlobe(displayRadius);
   const outer = resolveOuterSurface(body);
@@ -2230,8 +2238,16 @@ export class AtlasScene {
     const systemPlanets = systemSpec?.planets ?? null;
     const systemKey = systemSpec?.id ?? null;
     const systemStarColor = systemSpec?.star?.color;
+    const orbitTarget = view === 'orbit' ? orbitStageTarget(state) : null;
+    const iceMoon = orbitTarget && orbitNaturalIceMoon(orbitTarget, state);
     const orbitBodyKey = view === 'orbit'
-      ? `${state.orbitBody?.id ?? state.selectedMoon ?? state.selectedPlanet ?? 'mars'}:${state.orbitBody?.isMoon ? 'm' : 'p'}:${state.orbitBody?.isStar ? 's' : 'b'}${usesVenusClouds(orbitStageTarget(state), state) ? ':venus-clouds' : ''}${orbitNaturalIo(orbitStageTarget(state), state) ? ':natural-io' : ''}${orbitNaturalTitan(orbitStageTarget(state), state) ? ':natural-titan' : ''}${orbitNaturalEnceladus(orbitStageTarget(state), state) ? ':natural-enceladus' : ''}${usesMercuryRelief(orbitStageTarget(state), state) ? ':mercury-relief' : ''}${orbitNaturalTriton(orbitStageTarget(state), state) ? ':natural-triton' : ''}`
+      ? `${state.orbitBody?.id ?? state.selectedMoon ?? state.selectedPlanet ?? 'mars'}:${state.orbitBody?.isMoon ? 'm' : 'p'}:${state.orbitBody?.isStar ? 's' : 'b'}`
+        + (usesVenusClouds(orbitTarget, state) ? ':venus-clouds' : '')
+        + (orbitNaturalIo(orbitTarget, state) ? ':natural-io' : '')
+        + (orbitNaturalTitan(orbitTarget, state) ? ':natural-titan' : '')
+        + (orbitNaturalEnceladus(orbitTarget, state) ? ':natural-enceladus' : '')
+        + (usesMercuryRelief(orbitTarget, state) ? ':mercury-relief' : '')
+        + (iceMoon ? ':natural-' + iceMoon.moon.id : '')
       : null;
     if (view === this.view && scale === this.scale && seed === this.seed && signature === this.markerSignature
       && galaxy === this.galaxy && systemPlanets === this.systemPlanets
@@ -2785,14 +2801,14 @@ export class AtlasScene {
     const naturalIo = orbitNaturalIo(rawBody, this.state);
     const naturalTitan = orbitNaturalTitan(rawBody, this.state);
     const naturalEnceladus = orbitNaturalEnceladus(rawBody, this.state);
-    const naturalTriton = orbitNaturalTriton(rawBody, this.state);
+    const iceMoon = orbitNaturalIceMoon(rawBody, this.state);
     const parentBody = isMoon ? orbitParentBody(rawBody, body, this.state) : null;
     const moons = !isMoon && !isStar && Array.isArray(body?.moons) ? body.moons : [];
     const bodyId = String(body?.id || 'mars').toLowerCase();
     const hasRichAtmo = new Set(['earth', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'titan', 'triton']).has(bodyId);
     // Triton retains its physical tenuous atmosphere; the bespoke terrain
     // avoids rendering the generic, many-pixel turquoise Rayleigh shell.
-    const airless = (isMoon && Boolean(naturalEnceladus || naturalTriton)) || !isStar && !hasRichAtmo && Boolean(getExpeditionBiome(`${this.state.seed}:${bodyId}`).airless);
+    const airless = (isMoon && Boolean(naturalEnceladus || iceMoon)) || !isStar && !hasRichAtmo && Boolean(getExpeditionBiome(`${this.state.seed}:${bodyId}`).airless);
     const wonderSysId = String(rawBody?.systemId || this.state.systemSpec?.id || 'sol').toLowerCase();
     const wonderSpec = COSMIC_WONDERS_CATALOG.find((w) => (
       w.systemId === wonderSysId && (isStar ? w.isStar : w.targetId.toLowerCase() === bodyId)
@@ -2814,7 +2830,9 @@ export class AtlasScene {
         ? (_planet, radius) => makeMercuryGlobe(radius, reliefNormalGLSL)
         : usesVenusClouds(rawBody, this.state)
         ? (_planet, radius) => makeVenusCloudGlobe(radius) : planetMesh,
-      createSatelliteMesh: (moon, radius) => satelliteMesh(moon, radius, moon === naturalIo, moon === naturalTitan, moon === naturalEnceladus, moon === naturalTriton),
+      createSatelliteMesh: (moon, radius) => iceMoon && moon === body
+        ? iceMoon.makeGlobe(radius)
+        : satelliteMesh(moon, radius, moon === naturalIo, moon === naturalTitan, moon === naturalEnceladus),
     });
   }
 
@@ -2871,12 +2889,12 @@ export class AtlasScene {
     const titanNatural = Boolean(orbitNaturalTitan(target, this.state));
     const mercuryRelief = usesMercuryRelief(target, this.state);
     const enceladusNatural = Boolean(orbitNaturalEnceladus(target, this.state));
-    const tritonNatural = Boolean(orbitNaturalTriton(target,this.state));
+    const iceMoon = orbitNaturalIceMoon(target, this.state);
     if (prepared && target && prepared.target.id === target.id && prepared.target.systemId === target.systemId
         && prepared.target.body === target.body && prepared.chase === chase
         && !!prepared.venusClouds === venusClouds && !!prepared.ioNatural === ioNatural
         && !!prepared.mercuryRelief === mercuryRelief
-        && !!prepared.titanNatural === titanNatural && !!prepared.enceladusNatural === enceladusNatural && !!prepared.tritonNatural === tritonNatural) {
+        && !!prepared.titanNatural === titanNatural && !!prepared.enceladusNatural === enceladusNatural && prepared.iceMoon === iceMoon) {
       // The launch command resolves a new destination wrapper around the
       // same catalog body. Keep the program references and transfer once.
       prepared.target = target;
@@ -2888,7 +2906,7 @@ export class AtlasScene {
     const previous = renderer.getRenderTarget();
     try {
       const stage = this.createOrbitStage(target, 0, 0);
-      const preview = { target, stage, chase, venusClouds, ioNatural, titanNatural, enceladusNatural, tritonNatural, mercuryRelief, programs: [] };
+      const preview = { target, stage, chase, venusClouds, ioNatural, titanNatural, enceladusNatural, iceMoon, mercuryRelief, programs: [] };
       this.orbitPreview = preview;
       const lighting = new THREE.Scene();
       const sun = stage.sunDir;
@@ -2959,7 +2977,7 @@ export class AtlasScene {
         && !!preview.mercuryRelief === usesMercuryRelief(target, this.state)
         && !!preview.titanNatural === Boolean(orbitNaturalTitan(target, this.state))
         && !!preview.enceladusNatural === Boolean(orbitNaturalEnceladus(target, this.state))
-        && !!preview.tritonNatural === Boolean(orbitNaturalTriton(target,this.state))) {
+        && preview.iceMoon === orbitNaturalIceMoon(target, this.state)) {
       this.orbitPreview = null;
       return preview.stage;
     }
