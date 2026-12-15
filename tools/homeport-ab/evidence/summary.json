@@ -1,0 +1,264 @@
+[
+  {
+    "view": "wide",
+    "backend": "ANGLE (AMD, AMD Radeon Graphics (radeonsi gfx1035 LLVM 15.0.7), OpenGL 4.6 (Core Profile) Mesa 25.2.1)",
+    "dpr": 1,
+    "prep": [
+      2438.2,
+      1524.3
+    ],
+    "rows": [
+      {
+        "at": 3.2,
+        "p95": "not assessed",
+        "cold": [
+          3760.5,
+          2954
+        ],
+        "warm": [
+          7.4,
+          7.6
+        ],
+        "warmPct": 2.7,
+        "fullSpreadOverMedian": 0.5,
+        "cpuNoRender": [
+          0.3,
+          0.2
+        ],
+        "draws": [
+          166,
+          166
+        ],
+        "tri": [
+          284140,
+          284140
+        ],
+        "warmRAF": [
+          1016.5,
+          416.6
+        ]
+      },
+      {
+        "at": 14.5,
+        "p95": "not assessed",
+        "cold": [
+          2331.3,
+          2356.4
+        ],
+        "warm": [
+          5.8,
+          7.6
+        ],
+        "warmPct": 31,
+        "fullSpreadOverMedian": 0.7,
+        "cpuNoRender": [
+          0.3,
+          0.4
+        ],
+        "draws": [
+          220,
+          220
+        ],
+        "tri": [
+          703082,
+          703082
+        ],
+        "warmRAF": [
+          1016.5,
+          1016.5
+        ]
+      },
+      {
+        "at": 23.5,
+        "p95": "not assessed",
+        "cold": [
+          281.2,
+          500.7
+        ],
+        "warm": [
+          8.6,
+          10.6
+        ],
+        "warmPct": 23.3,
+        "fullSpreadOverMedian": 0.8,
+        "cpuNoRender": [
+          0.9,
+          0.7
+        ],
+        "draws": [
+          240,
+          262
+        ],
+        "tri": [
+          3138496,
+          2398646
+        ],
+        "warmRAF": [
+          974.9,
+          1524.7
+        ]
+      },
+      {
+        "at": 31,
+        "p95": "not assessed",
+        "cold": [
+          8.5,
+          11.8
+        ],
+        "warm": [
+          5.2,
+          7.2
+        ],
+        "warmPct": 38.5,
+        "fullSpreadOverMedian": 1,
+        "cpuNoRender": [
+          0.7,
+          1.2
+        ],
+        "draws": [
+          157,
+          195
+        ],
+        "tri": [
+          3047394,
+          2336268
+        ],
+        "warmRAF": [
+          1016.5,
+          1016.5
+        ]
+      }
+    ]
+  },
+  {
+    "view": "narrow",
+    "backend": "ANGLE (AMD, AMD Radeon Graphics (radeonsi gfx1035 LLVM 15.0.7), OpenGL 4.6 (Core Profile) Mesa 25.2.1)",
+    "dpr": 1,
+    "prep": [
+      1587.3,
+      1738.3
+    ],
+    "rows": [
+      {
+        "at": 3.2,
+        "p95": "not assessed",
+        "cold": [
+          3334.7,
+          2072.5
+        ],
+        "warm": [
+          5.2,
+          5.9
+        ],
+        "warmPct": 13.5,
+        "fullSpreadOverMedian": 0.7,
+        "cpuNoRender": [
+          0.3,
+          0.2
+        ],
+        "draws": [
+          99,
+          99
+        ],
+        "tri": [
+          249822,
+          249822
+        ],
+        "warmRAF": [
+          158.4,
+          1016.5
+        ]
+      },
+      {
+        "at": 14.5,
+        "p95": "not assessed",
+        "cold": [
+          2898.8,
+          3815.9
+        ],
+        "warm": [
+          19.4,
+          6.5
+        ],
+        "warmPct": -66.5,
+        "fullSpreadOverMedian": 2.2,
+        "cpuNoRender": [
+          0.3,
+          0.3
+        ],
+        "draws": [
+          220,
+          220
+        ],
+        "tri": [
+          703082,
+          703082
+        ],
+        "warmRAF": [
+          1016.5,
+          883.2
+        ]
+      },
+      {
+        "at": 23.5,
+        "p95": "not assessed",
+        "cold": [
+          331,
+          341.4
+        ],
+        "warm": [
+          22.8,
+          11.6
+        ],
+        "warmPct": -49.1,
+        "fullSpreadOverMedian": 2.1,
+        "cpuNoRender": [
+          0.6,
+          0.7
+        ],
+        "draws": [
+          241,
+          267
+        ],
+        "tri": [
+          3138528,
+          2420918
+        ],
+        "warmRAF": [
+          1524.7,
+          1524.7
+        ]
+      },
+      {
+        "at": 31,
+        "p95": "not assessed",
+        "cold": [
+          7.6,
+          16.5
+        ],
+        "warm": [
+          5.9,
+          10.9
+        ],
+        "warmPct": 84.7,
+        "fullSpreadOverMedian": 1.5,
+        "cpuNoRender": [
+          0.7,
+          1
+        ],
+        "draws": [
+          154,
+          200
+        ],
+        "tri": [
+          3044714,
+          2362116
+        ],
+        "warmRAF": [
+          1016.5,
+          1016.5
+        ]
+      }
+    ]
+  }
+]

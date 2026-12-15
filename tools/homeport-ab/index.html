@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>母港实际 WebGL A/B</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font:15px system-ui;background:#0b1521;color:#cce9ee;margin:24px}button{padding:.45rem;font:inherit}button:disabled{opacity:.55}pre{white-space:pre-wrap}iframe{width:min(100%,960px);height:410px;border:1px solid #304964}</style>
+<h1>母港 · 原画质实际 WebGL 同机位对照</h1>
+<p>16:9 / 窄屏等像素 · 记录首绘及同机位热帧，不是整条航程 FPS。</p>
+<button>开始四组配对</button> <output>等候启动</output>
+<div id="stage"></div><pre id="report"></pre>
+<script>
+const control=document.querySelector('button'), info=document.querySelector('output'), report=document.querySelector('#report');
+const stage=document.querySelector('#stage');
+const variants=[['before','wide'],['after','wide'],['after','narrow'],['before','narrow']];
+const med=a=>[...a].sort((x,y)=>x-y).slice(1,3).reduce((x,y)=>x+y,0)/2;
+function perFrame(x){return x.stats.map(s=>({at:s.at,cold:s.samples[0].total,warm:med(s.samples.slice(1).map(f=>f.total)),calls:s.samples[1].calls,tri:s.samples[1].triangles}));}
+async function sample(variant,view,n){
+ return new Promise((done,fail)=>{
+   const child=document.createElement('iframe');
+   const finish=()=>{clearTimeout(timer);removeEventListener('message',read);child.remove();};
+   const read=e=>{
+     if(e.source!==child.contentWindow||e.origin!==location.origin || e.data.run!==String(n) || e.data.variant!==variant || e.data.view!==view)return;
+     if(e.data.status)info.textContent=variant+'/'+view+'：'+e.data.status;
+     if(e.data.result){finish();done(e.data.result);}
+     if(e.data.error){finish();fail(Error(e.data.error));}
+   };
+   const timer=setTimeout(()=>{finish();fail(Error('孤立样本超时'));},205000);
+   addEventListener('message',read);
+   child.src='/'+variant+'.html?view='+view+'&run='+n;
+   stage.append(child);
+ });
+}
+control.onclick=async()=>{
+ control.disabled=true;report.textContent='';
+ const samples=[],errors=[];
+ for(const [n,[variant,view]] of variants.entries()){
+   report.textContent='已采 '+samples.length+'/4，当前 '+variant+' / '+view;
+   try{const r=await sample(variant,view,n);samples.push(r);report.textContent+=JSON.stringify(perFrame(r));}
+   catch(e){errors.push({variant,view,error:e.message});}
+   await new Promise(r=>setTimeout(r,200));
+ }
+ const summary=samples.map(x=>({variant:x.variant,view:x.view,w:x.w,h:x.h,backend:x.backend,quality:x.quality,frames:perFrame(x)}));
+ for(const view of ['wide','narrow']){
+   const [a,b]=['before','after'].map(v=>samples.find(x=>x.view===view&&x.variant===v));
+   if(!a||!b||a.backend!==b.backend||a.dpr!==1||b.dpr!==1||a.quality!=='high'||b.quality!=='high'||a.w!==b.w||a.h!==b.h||
+     JSON.stringify(a.stats.map(s=>s.pose))!==JSON.stringify(b.stats.map(s=>s.pose)))errors.push({view,error:'不能进行同机位同质量比较'});
+ }
+ const res=await fetch('/result',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({samples,summary,errors})}).catch(()=>null);
+ const ok=res?.ok;
+ info.textContent=ok?(errors.length?'有阻断 · 部分完成':'实测完成 · 已保存'):'未保存';
+ report.textContent=JSON.stringify({summary,errors},null,2);
+ control.disabled=false;
+};
+</script></html>

@@ -1,0 +1,1911 @@
+{
+  "samples": [
+    {
+      "variant": "before",
+      "view": "wide",
+      "w": 896,
+      "h": 504,
+      "dpr": 1,
+      "quality": "high",
+      "backend": "ANGLE (AMD, AMD Radeon Graphics (radeonsi gfx1035 LLVM 15.0.7), OpenGL 4.6 (Core Profile) Mesa 25.2.1)",
+      "gpuTimer": true,
+      "prep": 2438.2,
+      "stats": [
+        {
+          "at": 3.2,
+          "pose": [
+            -1790.194,
+            -2934.384,
+            2262.976,
+            -0.106,
+            -0.396,
+            0.865,
+            -0.288,
+            53
+          ],
+          "lod": "macro",
+          "setup": [
+            0.1,
+            0.3,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.4,
+            0.2,
+            0.3,
+            0.3,
+            0.3,
+            0.3
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 3760.5,
+              "fence": 0,
+              "total": 3760.5,
+              "gpu": null,
+              "calls": 166,
+              "triangles": 284140
+            },
+            {
+              "i": 1,
+              "raf": 6081.46,
+              "submit": 8,
+              "fence": 0,
+              "total": 8,
+              "gpu": null,
+              "calls": 166,
+              "triangles": 284140
+            },
+            {
+              "i": 2,
+              "raf": 616.6,
+              "submit": 6.7,
+              "fence": 0.1,
+              "total": 6.8,
+              "gpu": null,
+              "calls": 166,
+              "triangles": 284140
+            },
+            {
+              "i": 3,
+              "raf": 1016.5,
+              "submit": 9.1,
+              "fence": 0.1,
+              "total": 9.2,
+              "gpu": null,
+              "calls": 166,
+              "triangles": 284140
+            },
+            {
+              "i": 4,
+              "raf": 1016.4,
+              "submit": 5.5,
+              "fence": 0,
+              "total": 5.5,
+              "gpu": null,
+              "calls": 166,
+              "triangles": 284140
+            }
+          ]
+        },
+        {
+          "at": 14.5,
+          "pose": [
+            -1402.019,
+            -673.359,
+            -96.811,
+            -0.138,
+            -0.659,
+            0.538,
+            0.507,
+            49
+          ],
+          "lod": "meso",
+          "setup": [
+            0.2,
+            0.4,
+            0.2,
+            0.2,
+            0.3,
+            4.3,
+            0.5,
+            0.3,
+            0.2,
+            0.3,
+            0.3,
+            0.2
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 2331.3,
+              "fence": 0,
+              "total": 2331.3,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            },
+            {
+              "i": 1,
+              "raf": 4065.8,
+              "submit": 6.1,
+              "fence": 0,
+              "total": 6.1,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            },
+            {
+              "i": 2,
+              "raf": 1016.5,
+              "submit": 5.3,
+              "fence": 0.1,
+              "total": 5.4,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            },
+            {
+              "i": 3,
+              "raf": 1016.4,
+              "submit": 5.1,
+              "fence": 0.1,
+              "total": 5.2,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            },
+            {
+              "i": 4,
+              "raf": 1016.5,
+              "submit": 6.5,
+              "fence": 0.1,
+              "total": 6.6,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            }
+          ]
+        },
+        {
+          "at": 23.5,
+          "pose": [
+            -1012.662,
+            -446.987,
+            -62.501,
+            0.156,
+            -0.761,
+            0.256,
+            0.576,
+            58.851
+          ],
+          "lod": "micro",
+          "setup": [
+            1,
+            0.7,
+            1.1,
+            0.9,
+            0.8,
+            0.9,
+            0.6,
+            1.1,
+            0.8,
+            0.9,
+            0.9,
+            0.9
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 281,
+              "fence": 0.2,
+              "total": 281.2,
+              "gpu": null,
+              "calls": 240,
+              "triangles": 3138496
+            },
+            {
+              "i": 1,
+              "raf": 2032.9,
+              "submit": 9.1,
+              "fence": 0,
+              "total": 9.1,
+              "gpu": null,
+              "calls": 240,
+              "triangles": 3138496
+            },
+            {
+              "i": 2,
+              "raf": 949.9,
+              "submit": 8.1,
+              "fence": 0,
+              "total": 8.1,
+              "gpu": null,
+              "calls": 240,
+              "triangles": 3138496
+            },
+            {
+              "i": 3,
+              "raf": 999.8,
+              "submit": 5.3,
+              "fence": 0,
+              "total": 5.3,
+              "gpu": null,
+              "calls": 240,
+              "triangles": 3138496
+            },
+            {
+              "i": 4,
+              "raf": 949.7,
+              "submit": 9.7,
+              "fence": 0,
+              "total": 9.7,
+              "gpu": null,
+              "calls": 240,
+              "triangles": 3138496
+            }
+          ]
+        },
+        {
+          "at": 31,
+          "pose": [
+            -965.121,
+            -395.611,
+            -39.975,
+            -0.341,
+            0.682,
+            -0.453,
+            -0.462,
+            53
+          ],
+          "lod": "micro",
+          "setup": [
+            0.7,
+            0.9,
+            0.9,
+            1.4,
+            0.6,
+            0.7,
+            0.6,
+            0.6,
+            0.7,
+            0.9,
+            0.6,
+            0.6
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 8.5,
+              "fence": 0,
+              "total": 8.5,
+              "gpu": null,
+              "calls": 157,
+              "triangles": 3047394
+            },
+            {
+              "i": 1,
+              "raf": 2049.6,
+              "submit": 8.3,
+              "fence": 0.1,
+              "total": 8.4,
+              "gpu": null,
+              "calls": 157,
+              "triangles": 3047394
+            },
+            {
+              "i": 2,
+              "raf": 1016.4,
+              "submit": 4.8,
+              "fence": 0,
+              "total": 4.8,
+              "gpu": null,
+              "calls": 157,
+              "triangles": 3047394
+            },
+            {
+              "i": 3,
+              "raf": 1016.5,
+              "submit": 5.3,
+              "fence": 0.1,
+              "total": 5.4,
+              "gpu": null,
+              "calls": 157,
+              "triangles": 3047394
+            },
+            {
+              "i": 4,
+              "raf": 1016.4,
+              "submit": 4.9,
+              "fence": 0,
+              "total": 4.9,
+              "gpu": null,
+              "calls": 157,
+              "triangles": 3047394
+            }
+          ]
+        }
+      ],
+      "long": [
+        [
+          112.3,
+          82
+        ],
+        [
+          315.4,
+          622
+        ],
+        [
+          1300.5,
+          68
+        ],
+        [
+          1368.9,
+          58
+        ],
+        [
+          1428.9,
+          65
+        ],
+        [
+          1625,
+          290
+        ],
+        [
+          1993.8,
+          148
+        ],
+        [
+          2154.4,
+          250
+        ],
+        [
+          2608.9,
+          6081
+        ],
+        [
+          8697.3,
+          614
+        ],
+        [
+          9316,
+          195
+        ],
+        [
+          10321.7,
+          221
+        ],
+        [
+          11338,
+          178
+        ],
+        [
+          12355.1,
+          3779
+        ],
+        [
+          16421,
+          747
+        ],
+        [
+          17436.6,
+          555
+        ],
+        [
+          18453.4,
+          519
+        ],
+        [
+          19469.8,
+          464
+        ],
+        [
+          20486.5,
+          2010
+        ],
+        [
+          22519.3,
+          958
+        ],
+        [
+          23481,
+          991
+        ],
+        [
+          24473.4,
+          954
+        ],
+        [
+          25428.8,
+          822
+        ],
+        [
+          26252.1,
+          1034
+        ],
+        [
+          28284.5,
+          801
+        ],
+        [
+          29301.4,
+          918
+        ],
+        [
+          30317.2,
+          944
+        ],
+        [
+          31334.3,
+          905
+        ]
+      ]
+    },
+    {
+      "variant": "after",
+      "view": "wide",
+      "w": 896,
+      "h": 504,
+      "dpr": 1,
+      "quality": "high",
+      "backend": "ANGLE (AMD, AMD Radeon Graphics (radeonsi gfx1035 LLVM 15.0.7), OpenGL 4.6 (Core Profile) Mesa 25.2.1)",
+      "gpuTimer": true,
+      "prep": 1524.3,
+      "stats": [
+        {
+          "at": 3.2,
+          "pose": [
+            -1790.194,
+            -2934.384,
+            2262.976,
+            -0.106,
+            -0.396,
+            0.865,
+            -0.288,
+            53
+          ],
+          "lod": "macro",
+          "setup": [
+            0.2,
+            0.2,
+            0.3,
+            0.1,
+            0.3,
+            0.1,
+            0.4,
+            0.3,
+            0.2,
+            0.1,
+            0.3,
+            0.2
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 2953.9,
+              "fence": 0.1,
+              "total": 2954,
+              "gpu": null,
+              "calls": 166,
+              "triangles": 284140
+            },
+            {
+              "i": 1,
+              "raf": 6098.474,
+              "submit": 6.9,
+              "fence": 0.1,
+              "total": 7,
+              "gpu": null,
+              "calls": 166,
+              "triangles": 284140
+            },
+            {
+              "i": 2,
+              "raf": 583.2,
+              "submit": 8.1,
+              "fence": 0.1,
+              "total": 8.2,
+              "gpu": null,
+              "calls": 166,
+              "triangles": 284140
+            },
+            {
+              "i": 3,
+              "raf": 216.6,
+              "submit": 8.2,
+              "fence": 0,
+              "total": 8.2,
+              "gpu": null,
+              "calls": 166,
+              "triangles": 284140
+            },
+            {
+              "i": 4,
+              "raf": 249.9,
+              "submit": 5.1,
+              "fence": 0,
+              "total": 5.1,
+              "gpu": null,
+              "calls": 166,
+              "triangles": 284140
+            }
+          ]
+        },
+        {
+          "at": 14.5,
+          "pose": [
+            -1402.019,
+            -673.359,
+            -96.811,
+            -0.138,
+            -0.659,
+            0.538,
+            0.507,
+            49
+          ],
+          "lod": "meso",
+          "setup": [
+            0.4,
+            0.4,
+            0.2,
+            0.4,
+            0.4,
+            0.3,
+            0.3,
+            1.4,
+            0.3,
+            0.3,
+            0.4,
+            0.3
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 2356.4,
+              "fence": 0,
+              "total": 2356.4,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            },
+            {
+              "i": 1,
+              "raf": 4748.9,
+              "submit": 8.2,
+              "fence": 0,
+              "total": 8.2,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            },
+            {
+              "i": 2,
+              "raf": 1016.5,
+              "submit": 5.7,
+              "fence": 0.1,
+              "total": 5.8,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            },
+            {
+              "i": 3,
+              "raf": 1016.5,
+              "submit": 9.4,
+              "fence": 0,
+              "total": 9.4,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            },
+            {
+              "i": 4,
+              "raf": 1016.4,
+              "submit": 7,
+              "fence": 0,
+              "total": 7,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            }
+          ]
+        },
+        {
+          "at": 23.5,
+          "pose": [
+            -1012.662,
+            -446.987,
+            -62.501,
+            0.156,
+            -0.761,
+            0.256,
+            0.576,
+            58.851
+          ],
+          "lod": "micro",
+          "setup": [
+            0.7,
+            0.8,
+            0.6,
+            0.7,
+            0.5,
+            0.8,
+            0.6,
+            1.2,
+            1,
+            0.8,
+            0.7,
+            0.7
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 500.7,
+              "fence": 0,
+              "total": 500.7,
+              "gpu": null,
+              "calls": 262,
+              "triangles": 2398646
+            },
+            {
+              "i": 1,
+              "raf": 3049.3,
+              "submit": 11.1,
+              "fence": 0,
+              "total": 11.1,
+              "gpu": null,
+              "calls": 262,
+              "triangles": 2398646
+            },
+            {
+              "i": 2,
+              "raf": 1016.5,
+              "submit": 6.8,
+              "fence": 0.1,
+              "total": 6.9,
+              "gpu": null,
+              "calls": 262,
+              "triangles": 2398646
+            },
+            {
+              "i": 3,
+              "raf": 1016.5,
+              "submit": 10.1,
+              "fence": 0,
+              "total": 10.1,
+              "gpu": null,
+              "calls": 262,
+              "triangles": 2398646
+            },
+            {
+              "i": 4,
+              "raf": 2032.9,
+              "submit": 13.2,
+              "fence": 0,
+              "total": 13.2,
+              "gpu": null,
+              "calls": 262,
+              "triangles": 2398646
+            }
+          ]
+        },
+        {
+          "at": 31,
+          "pose": [
+            -965.121,
+            -395.611,
+            -39.975,
+            -0.341,
+            0.682,
+            -0.453,
+            -0.462,
+            53
+          ],
+          "lod": "micro",
+          "setup": [
+            5.2,
+            3,
+            1.4,
+            0.7,
+            3.8,
+            1,
+            0.7,
+            0.9,
+            0.7,
+            0.7,
+            10.4,
+            10.5
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 11.7,
+              "fence": 0.1,
+              "total": 11.8,
+              "gpu": null,
+              "calls": 195,
+              "triangles": 2336268
+            },
+            {
+              "i": 1,
+              "raf": 2032.9,
+              "submit": 6,
+              "fence": 0,
+              "total": 6,
+              "gpu": null,
+              "calls": 195,
+              "triangles": 2336268
+            },
+            {
+              "i": 2,
+              "raf": 1016.4,
+              "submit": 8.4,
+              "fence": 0,
+              "total": 8.4,
+              "gpu": null,
+              "calls": 195,
+              "triangles": 2336268
+            },
+            {
+              "i": 3,
+              "raf": 1016.5,
+              "submit": 5.4,
+              "fence": 0.1,
+              "total": 5.5,
+              "gpu": null,
+              "calls": 195,
+              "triangles": 2336268
+            },
+            {
+              "i": 4,
+              "raf": 1016.4,
+              "submit": 10.2,
+              "fence": 0.1,
+              "total": 10.3,
+              "gpu": null,
+              "calls": 195,
+              "triangles": 2336268
+            }
+          ]
+        }
+      ],
+      "long": [
+        [
+          197.3,
+          394
+        ],
+        [
+          814.4,
+          111
+        ],
+        [
+          926.3,
+          180
+        ],
+        [
+          1122.6,
+          326
+        ],
+        [
+          1899.5,
+          5777
+        ],
+        [
+          7678.2,
+          275
+        ],
+        [
+          7997.4,
+          238
+        ],
+        [
+          8581.1,
+          223
+        ],
+        [
+          8804.9,
+          251
+        ],
+        [
+          9057.8,
+          226
+        ],
+        [
+          9286.5,
+          4744
+        ],
+        [
+          14033.3,
+          780
+        ],
+        [
+          15046.3,
+          444
+        ],
+        [
+          16063.9,
+          416
+        ],
+        [
+          17078.6,
+          393
+        ],
+        [
+          18095,
+          2127
+        ],
+        [
+          21146.2,
+          698
+        ],
+        [
+          22161.5,
+          819
+        ],
+        [
+          23178.1,
+          1369
+        ],
+        [
+          25212,
+          2409
+        ],
+        [
+          28263.4,
+          1359
+        ],
+        [
+          30292.6,
+          822
+        ],
+        [
+          31309,
+          663
+        ],
+        [
+          32325.8,
+          742
+        ],
+        [
+          33343.7,
+          588
+        ]
+      ]
+    },
+    {
+      "variant": "after",
+      "view": "narrow",
+      "w": 504,
+      "h": 896,
+      "dpr": 1,
+      "quality": "high",
+      "backend": "ANGLE (AMD, AMD Radeon Graphics (radeonsi gfx1035 LLVM 15.0.7), OpenGL 4.6 (Core Profile) Mesa 25.2.1)",
+      "gpuTimer": true,
+      "prep": 1738.3,
+      "stats": [
+        {
+          "at": 3.2,
+          "pose": [
+            -1788.743,
+            -2933.7,
+            2263.702,
+            -0.106,
+            -0.396,
+            0.865,
+            -0.289,
+            72.574
+          ],
+          "lod": "macro",
+          "setup": [
+            0.1,
+            0.4,
+            0.2,
+            0.3,
+            0.2,
+            0.1,
+            0.1,
+            0.4,
+            0,
+            0.3,
+            0.2,
+            0.2
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 2072.5,
+              "fence": 0,
+              "total": 2072.5,
+              "gpu": null,
+              "calls": 99,
+              "triangles": 249822
+            },
+            {
+              "i": 1,
+              "raf": 5081.866,
+              "submit": 5.3,
+              "fence": 0,
+              "total": 5.3,
+              "gpu": null,
+              "calls": 99,
+              "triangles": 249822
+            },
+            {
+              "i": 2,
+              "raf": 1016.5,
+              "submit": 6.8,
+              "fence": 0.1,
+              "total": 6.9,
+              "gpu": null,
+              "calls": 99,
+              "triangles": 249822
+            },
+            {
+              "i": 3,
+              "raf": 1016.5,
+              "submit": 5.9,
+              "fence": 0.1,
+              "total": 6,
+              "gpu": null,
+              "calls": 99,
+              "triangles": 249822
+            },
+            {
+              "i": 4,
+              "raf": 1016.3,
+              "submit": 4.9,
+              "fence": 0.8,
+              "total": 5.7,
+              "gpu": null,
+              "calls": 99,
+              "triangles": 249822
+            }
+          ]
+        },
+        {
+          "at": 14.5,
+          "pose": [
+            -1401.338,
+            -674.689,
+            -97.743,
+            -0.132,
+            -0.658,
+            0.545,
+            0.503,
+            62.702
+          ],
+          "lod": "meso",
+          "setup": [
+            0.4,
+            0.3,
+            0.2,
+            4.7,
+            0.5,
+            0.3,
+            0.4,
+            0.3,
+            0.2,
+            0.3,
+            0.2,
+            0.3
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 3815.9,
+              "fence": 0,
+              "total": 3815.9,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            },
+            {
+              "i": 1,
+              "raf": 8048.2,
+              "submit": 15.3,
+              "fence": 0,
+              "total": 15.3,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            },
+            {
+              "i": 2,
+              "raf": 949.8,
+              "submit": 6.6,
+              "fence": 0,
+              "total": 6.6,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            },
+            {
+              "i": 3,
+              "raf": 816.5,
+              "submit": 6.3,
+              "fence": 0,
+              "total": 6.3,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            },
+            {
+              "i": 4,
+              "raf": 783.2,
+              "submit": 4.4,
+              "fence": 0,
+              "total": 4.4,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            }
+          ]
+        },
+        {
+          "at": 23.5,
+          "pose": [
+            -1012.161,
+            -447.103,
+            -64.186,
+            0.142,
+            -0.771,
+            0.229,
+            0.577,
+            72.552
+          ],
+          "lod": "micro",
+          "setup": [
+            0.7,
+            0.6,
+            0.7,
+            0.6,
+            0.6,
+            0.5,
+            0.6,
+            1,
+            0.8,
+            0.7,
+            0.9,
+            0.8
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 341.4,
+              "fence": 0,
+              "total": 341.4,
+              "gpu": null,
+              "calls": 267,
+              "triangles": 2420918
+            },
+            {
+              "i": 1,
+              "raf": 3049.3,
+              "submit": 10.9,
+              "fence": 0,
+              "total": 10.9,
+              "gpu": null,
+              "calls": 267,
+              "triangles": 2420918
+            },
+            {
+              "i": 2,
+              "raf": 2032.9,
+              "submit": 17.8,
+              "fence": 0,
+              "total": 17.8,
+              "gpu": null,
+              "calls": 267,
+              "triangles": 2420918
+            },
+            {
+              "i": 3,
+              "raf": 1016.4,
+              "submit": 9.7,
+              "fence": 0,
+              "total": 9.7,
+              "gpu": null,
+              "calls": 267,
+              "triangles": 2420918
+            },
+            {
+              "i": 4,
+              "raf": 1016.5,
+              "submit": 12.2,
+              "fence": 0.1,
+              "total": 12.3,
+              "gpu": null,
+              "calls": 267,
+              "triangles": 2420918
+            }
+          ]
+        },
+        {
+          "at": 31,
+          "pose": [
+            -964.451,
+            -395.328,
+            -41.58,
+            -0.353,
+            0.695,
+            -0.443,
+            -0.442,
+            66.702
+          ],
+          "lod": "micro",
+          "setup": [
+            0.6,
+            0.7,
+            6,
+            0.7,
+            0.6,
+            1.7,
+            6.3,
+            0.9,
+            1.8,
+            1.3,
+            0.7,
+            1.1
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 16.4,
+              "fence": 0.1,
+              "total": 16.5,
+              "gpu": null,
+              "calls": 200,
+              "triangles": 2362116
+            },
+            {
+              "i": 1,
+              "raf": 2032.9,
+              "submit": 14,
+              "fence": 0,
+              "total": 14,
+              "gpu": null,
+              "calls": 200,
+              "triangles": 2362116
+            },
+            {
+              "i": 2,
+              "raf": 1016.5,
+              "submit": 5.1,
+              "fence": 0,
+              "total": 5.1,
+              "gpu": null,
+              "calls": 200,
+              "triangles": 2362116
+            },
+            {
+              "i": 3,
+              "raf": 1016.4,
+              "submit": 14.1,
+              "fence": 0,
+              "total": 14.1,
+              "gpu": null,
+              "calls": 200,
+              "triangles": 2362116
+            },
+            {
+              "i": 4,
+              "raf": 1016.5,
+              "submit": 7.7,
+              "fence": 0,
+              "total": 7.7,
+              "gpu": null,
+              "calls": 200,
+              "triangles": 2362116
+            }
+          ]
+        }
+      ],
+      "long": [
+        [
+          185.1,
+          334
+        ],
+        [
+          799.4,
+          55
+        ],
+        [
+          1099.9,
+          270
+        ],
+        [
+          1374.5,
+          78
+        ],
+        [
+          1460,
+          205
+        ],
+        [
+          1858.7,
+          4755
+        ],
+        [
+          6940.7,
+          185
+        ],
+        [
+          7957.5,
+          157
+        ],
+        [
+          8973.8,
+          163
+        ],
+        [
+          9989.7,
+          141
+        ],
+        [
+          11006.5,
+          7223
+        ],
+        [
+          19054.9,
+          964
+        ],
+        [
+          20020.6,
+          813
+        ],
+        [
+          20843.2,
+          774
+        ],
+        [
+          21621.2,
+          554
+        ],
+        [
+          22176.8,
+          2877
+        ],
+        [
+          25222.2,
+          1031
+        ],
+        [
+          27253.8,
+          824
+        ],
+        [
+          28269.9,
+          661
+        ],
+        [
+          29287,
+          1002
+        ],
+        [
+          30302.1,
+          1674
+        ],
+        [
+          32339.8,
+          772
+        ],
+        [
+          33351.3,
+          755
+        ],
+        [
+          34376.6,
+          922
+        ],
+        [
+          35384.3,
+          1063
+        ]
+      ]
+    },
+    {
+      "variant": "before",
+      "view": "narrow",
+      "w": 504,
+      "h": 896,
+      "dpr": 1,
+      "quality": "high",
+      "backend": "ANGLE (AMD, AMD Radeon Graphics (radeonsi gfx1035 LLVM 15.0.7), OpenGL 4.6 (Core Profile) Mesa 25.2.1)",
+      "gpuTimer": true,
+      "prep": 1587.3,
+      "stats": [
+        {
+          "at": 3.2,
+          "pose": [
+            -1788.743,
+            -2933.7,
+            2263.702,
+            -0.106,
+            -0.396,
+            0.865,
+            -0.289,
+            72.574
+          ],
+          "lod": "macro",
+          "setup": [
+            0.2,
+            0.3,
+            0.2,
+            0.6,
+            0.3,
+            0.1,
+            0.3,
+            0.8,
+            0.3,
+            0.8,
+            0.3,
+            0.1
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 3334.5,
+              "fence": 0.2,
+              "total": 3334.7,
+              "gpu": null,
+              "calls": 99,
+              "triangles": 249822
+            },
+            {
+              "i": 1,
+              "raf": 6764.974,
+              "submit": 5.8,
+              "fence": 0,
+              "total": 5.8,
+              "gpu": null,
+              "calls": 99,
+              "triangles": 249822
+            },
+            {
+              "i": 2,
+              "raf": 166.7,
+              "submit": 5,
+              "fence": 0,
+              "total": 5,
+              "gpu": null,
+              "calls": 99,
+              "triangles": 249822
+            },
+            {
+              "i": 3,
+              "raf": 149.9,
+              "submit": 3,
+              "fence": 0,
+              "total": 3,
+              "gpu": null,
+              "calls": 99,
+              "triangles": 249822
+            },
+            {
+              "i": 4,
+              "raf": 150,
+              "submit": 5.4,
+              "fence": 0,
+              "total": 5.4,
+              "gpu": null,
+              "calls": 99,
+              "triangles": 249822
+            }
+          ]
+        },
+        {
+          "at": 14.5,
+          "pose": [
+            -1401.338,
+            -674.689,
+            -97.743,
+            -0.132,
+            -0.658,
+            0.545,
+            0.503,
+            62.702
+          ],
+          "lod": "meso",
+          "setup": [
+            0.3,
+            0.3,
+            0.1,
+            0.3,
+            0.2,
+            0.3,
+            0.2,
+            0.1,
+            0.3,
+            0.2,
+            0.3,
+            0.2
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 2898.8,
+              "fence": 0,
+              "total": 2898.8,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            },
+            {
+              "i": 1,
+              "raf": 6098.6,
+              "submit": 8.8,
+              "fence": 0.1,
+              "total": 8.9,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            },
+            {
+              "i": 2,
+              "raf": 1016.5,
+              "submit": 28.3,
+              "fence": 0.1,
+              "total": 28.4,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            },
+            {
+              "i": 3,
+              "raf": 1016.4,
+              "submit": 12.6,
+              "fence": 0,
+              "total": 12.6,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            },
+            {
+              "i": 4,
+              "raf": 1016.5,
+              "submit": 26.1,
+              "fence": 0.1,
+              "total": 26.2,
+              "gpu": null,
+              "calls": 220,
+              "triangles": 703082
+            }
+          ]
+        },
+        {
+          "at": 23.5,
+          "pose": [
+            -1012.161,
+            -447.103,
+            -64.186,
+            0.142,
+            -0.771,
+            0.229,
+            0.577,
+            72.552
+          ],
+          "lod": "micro",
+          "setup": [
+            4.3,
+            0.8,
+            0.6,
+            0.6,
+            0.7,
+            0.5,
+            0.6,
+            0.7,
+            0.5,
+            0.6,
+            0.7,
+            0.6
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 331,
+              "fence": 0,
+              "total": 331,
+              "gpu": null,
+              "calls": 241,
+              "triangles": 3138528
+            },
+            {
+              "i": 1,
+              "raf": 3049.4,
+              "submit": 40.5,
+              "fence": 0.3,
+              "total": 40.8,
+              "gpu": null,
+              "calls": 241,
+              "triangles": 3138528
+            },
+            {
+              "i": 2,
+              "raf": 2032.9,
+              "submit": 28.6,
+              "fence": 0,
+              "total": 28.6,
+              "gpu": null,
+              "calls": 241,
+              "triangles": 3138528
+            },
+            {
+              "i": 3,
+              "raf": 1016.4,
+              "submit": 10.3,
+              "fence": 0.1,
+              "total": 10.4,
+              "gpu": null,
+              "calls": 241,
+              "triangles": 3138528
+            },
+            {
+              "i": 4,
+              "raf": 1016.4,
+              "submit": 17,
+              "fence": 0,
+              "total": 17,
+              "gpu": null,
+              "calls": 241,
+              "triangles": 3138528
+            }
+          ]
+        },
+        {
+          "at": 31,
+          "pose": [
+            -964.451,
+            -395.328,
+            -41.58,
+            -0.353,
+            0.695,
+            -0.443,
+            -0.442,
+            66.702
+          ],
+          "lod": "micro",
+          "setup": [
+            0.9,
+            0.8,
+            0.7,
+            0.7,
+            0.6,
+            0.7,
+            0.6,
+            0.8,
+            1.4,
+            0.7,
+            0.7,
+            0.3
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "raf": null,
+              "submit": 7.5,
+              "fence": 0.1,
+              "total": 7.6,
+              "gpu": null,
+              "calls": 154,
+              "triangles": 3044714
+            },
+            {
+              "i": 1,
+              "raf": 1016.5,
+              "submit": 6.2,
+              "fence": 0.1,
+              "total": 6.3,
+              "gpu": null,
+              "calls": 154,
+              "triangles": 3044714
+            },
+            {
+              "i": 2,
+              "raf": 1016.4,
+              "submit": 5.7,
+              "fence": 0,
+              "total": 5.7,
+              "gpu": null,
+              "calls": 154,
+              "triangles": 3044714
+            },
+            {
+              "i": 3,
+              "raf": 1016.4,
+              "submit": 6.1,
+              "fence": 0,
+              "total": 6.1,
+              "gpu": null,
+              "calls": 154,
+              "triangles": 3044714
+            },
+            {
+              "i": 4,
+              "raf": 1016.5,
+              "submit": 5.7,
+              "fence": 0,
+              "total": 5.7,
+              "gpu": null,
+              "calls": 154,
+              "triangles": 3044714
+            }
+          ]
+        }
+      ],
+      "long": [
+        [
+          198,
+          360
+        ],
+        [
+          735.1,
+          240
+        ],
+        [
+          1184.7,
+          143
+        ],
+        [
+          1338.2,
+          177
+        ],
+        [
+          1721,
+          6455
+        ],
+        [
+          8180.6,
+          269
+        ],
+        [
+          8498.8,
+          162
+        ],
+        [
+          8661.7,
+          152
+        ],
+        [
+          8815.2,
+          150
+        ],
+        [
+          8968.5,
+          163
+        ],
+        [
+          9136.2,
+          5332
+        ],
+        [
+          15221,
+          551
+        ],
+        [
+          16251.1,
+          529
+        ],
+        [
+          17251,
+          514
+        ],
+        [
+          18284.7,
+          437
+        ],
+        [
+          19283.5,
+          2728
+        ],
+        [
+          22349.2,
+          1150
+        ],
+        [
+          24408.6,
+          708
+        ],
+        [
+          25383.3,
+          635
+        ],
+        [
+          26422.8,
+          821
+        ],
+        [
+          27415.7,
+          1007
+        ],
+        [
+          28432,
+          780
+        ],
+        [
+          29448.5,
+          603
+        ],
+        [
+          30464.8,
+          701
+        ],
+        [
+          31480.8,
+          678
+        ]
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "variant": "before",
+      "view": "wide",
+      "w": 896,
+      "h": 504,
+      "backend": "ANGLE (AMD, AMD Radeon Graphics (radeonsi gfx1035 LLVM 15.0.7), OpenGL 4.6 (Core Profile) Mesa 25.2.1)",
+      "quality": "high",
+      "frames": [
+        {
+          "at": 3.2,
+          "cold": 3760.5,
+          "warm": 7.4,
+          "calls": 166,
+          "tri": 284140
+        },
+        {
+          "at": 14.5,
+          "cold": 2331.3,
+          "warm": 5.75,
+          "calls": 220,
+          "tri": 703082
+        },
+        {
+          "at": 23.5,
+          "cold": 281.2,
+          "warm": 8.6,
+          "calls": 240,
+          "tri": 3138496
+        },
+        {
+          "at": 31,
+          "cold": 8.5,
+          "warm": 5.15,
+          "calls": 157,
+          "tri": 3047394
+        }
+      ]
+    },
+    {
+      "variant": "after",
+      "view": "wide",
+      "w": 896,
+      "h": 504,
+      "backend": "ANGLE (AMD, AMD Radeon Graphics (radeonsi gfx1035 LLVM 15.0.7), OpenGL 4.6 (Core Profile) Mesa 25.2.1)",
+      "quality": "high",
+      "frames": [
+        {
+          "at": 3.2,
+          "cold": 2954,
+          "warm": 7.6,
+          "calls": 166,
+          "tri": 284140
+        },
+        {
+          "at": 14.5,
+          "cold": 2356.4,
+          "warm": 7.6,
+          "calls": 220,
+          "tri": 703082
+        },
+        {
+          "at": 23.5,
+          "cold": 500.7,
+          "warm": 10.6,
+          "calls": 262,
+          "tri": 2398646
+        },
+        {
+          "at": 31,
+          "cold": 11.8,
+          "warm": 7.2,
+          "calls": 195,
+          "tri": 2336268
+        }
+      ]
+    },
+    {
+      "variant": "after",
+      "view": "narrow",
+      "w": 504,
+      "h": 896,
+      "backend": "ANGLE (AMD, AMD Radeon Graphics (radeonsi gfx1035 LLVM 15.0.7), OpenGL 4.6 (Core Profile) Mesa 25.2.1)",
+      "quality": "high",
+      "frames": [
+        {
+          "at": 3.2,
+          "cold": 2072.5,
+          "warm": 5.85,
+          "calls": 99,
+          "tri": 249822
+        },
+        {
+          "at": 14.5,
+          "cold": 3815.9,
+          "warm": 6.449999999999999,
+          "calls": 220,
+          "tri": 703082
+        },
+        {
+          "at": 23.5,
+          "cold": 341.4,
+          "warm": 11.600000000000001,
+          "calls": 267,
+          "tri": 2420918
+        },
+        {
+          "at": 31,
+          "cold": 16.5,
+          "warm": 10.85,
+          "calls": 200,
+          "tri": 2362116
+        }
+      ]
+    },
+    {
+      "variant": "before",
+      "view": "narrow",
+      "w": 504,
+      "h": 896,
+      "backend": "ANGLE (AMD, AMD Radeon Graphics (radeonsi gfx1035 LLVM 15.0.7), OpenGL 4.6 (Core Profile) Mesa 25.2.1)",
+      "quality": "high",
+      "frames": [
+        {
+          "at": 3.2,
+          "cold": 3334.7,
+          "warm": 5.2,
+          "calls": 99,
+          "tri": 249822
+        },
+        {
+          "at": 14.5,
+          "cold": 2898.8,
+          "warm": 19.4,
+          "calls": 220,
+          "tri": 703082
+        },
+        {
+          "at": 23.5,
+          "cold": 331,
+          "warm": 22.8,
+          "calls": 241,
+          "tri": 3138528
+        },
+        {
+          "at": 31,
+          "cold": 7.6,
+          "warm": 5.9,
+          "calls": 154,
+          "tri": 3044714
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
