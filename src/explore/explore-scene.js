@@ -90,6 +90,7 @@ function getSharedGLTFLoader() {
 import { STAR_SYSTEMS } from './explore-systems-catalog.js';
 import { LMC_TELESCOPE_PROFILE, createLmcTelescopeMaterial } from './lmc-telescope.js';
 import { createM33TelescopeMaterial } from './m33-telescope.js';
+import { createM87TelescopeMaterial } from './m87-telescope.js';
 export { STAR_SYSTEMS };
 
 export function createCygnusBridgeCurve(starPos) {
@@ -5542,8 +5543,8 @@ export class ExploreScene {
         distance: '5,350 万光年',
         dir: new THREE.Vector3(-0.84, -0.22, -0.49).normalize(),
         size: 260,
-        shaderKind: 3,
-        desc: '人类首次直接成像的 65 亿倍太阳质量超大质量黑洞宿主星系，核心射出长达 5,000 光年的相对论蓝色同步辐射喷流。',
+        shaderKind: 13,
+        desc: 'M87* 是首个获得影像的黑洞，质量约为太阳的 65 亿倍。图为光学示意：暖黄星光中的蓝色喷流可见段长约 5,000 光年。',
       },
       {
         id: 'obs-cena',
@@ -5614,6 +5615,7 @@ export class ExploreScene {
       const vertexShader = `varying vec2 vUv; void main(){ vUv = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
       const mat = sp.shaderKind === LMC_TELESCOPE_PROFILE ? createLmcTelescopeMaterial(vertexShader)
         : sp.shaderKind === 11 ? createM33TelescopeMaterial(vertexShader)
+        : sp.shaderKind === 13 ? createM87TelescopeMaterial(vertexShader)
         : new THREE.ShaderMaterial({
         uniforms: { uKind: { value: sp.shaderKind } },
         transparent: true,
