@@ -90,6 +90,7 @@ const SOLAR_IO = SOLAR_IO_PARENT.moons.find(moon => moon.id === 'io');
 const TITAN_PARENT = SOLAR_BODIES.find(body => body.id === 'saturn');
 const SOLAR_TITAN = TITAN_PARENT.moons.find(moon => moon.id === 'titan');
 const SOLAR_ENCELADUS = TITAN_PARENT.moons.find(moon => moon.id === 'enceladus');
+const SOLAR_MIMAS = TITAN_PARENT.moons.find(moon => moon.id === 'mimas');
 const SOLAR_TETHYS = TITAN_PARENT.moons.find(moon => moon.id === 'tethys');
 const MIRANDA_PARENT = SOLAR_BODIES.find(body => body.id === 'uranus');
 const SOLAR_MIRANDA = MIRANDA_PARENT.moons.find(moon => moon.id === 'miranda');
@@ -104,6 +105,11 @@ const DIRECT_ICE_MOONS = new Map([
   ['rhea', { moon: TITAN_PARENT.moons.find(moon => moon.id === 'rhea'), parent: TITAN_PARENT, makeGlobe: r => makeNaturalRheaGlobe(r, reliefNormalGLSL) }],
   ['triton', { moon: SOLAR_TRITON, parent: TRITON_PARENT, makeGlobe: makeNaturalTritonGlobe }],
   ['proteus', { moon: SOLAR_PROTEUS, parent: TRITON_PARENT, makeGlobe: r => shapeProteus(satelliteMesh(SOLAR_PROTEUS, r)) }],
+  ['mimas', {
+    moon: SOLAR_MIMAS, parent: TITAN_PARENT, makeGlobe: r => satelliteMesh(SOLAR_MIMAS, r),
+    // A presentation pose for the existing Herschel basin, not a measured attitude.
+    entryPose: [-1.10, -.55, -.14],
+  }],
   ['tethys', { moon: SOLAR_TETHYS, parent: TITAN_PARENT, makeGlobe: makeNaturalTethysGlobe }],
   ['miranda', { moon: SOLAR_MIRANDA, parent: MIRANDA_PARENT, makeGlobe: r => makeNaturalMirandaGlobe(r, reliefNormalGLSL) }],
   ['ariel', { moon: MIRANDA_PARENT.moons.find(moon => moon.id === 'ariel'), parent: MIRANDA_PARENT, makeGlobe: r => makeNaturalArielGlobe(r, reliefNormalGLSL) }],
@@ -2849,7 +2855,7 @@ export class AtlasScene {
     )) ?? null;
 
     // 探索级「超级巨无霸」近轨舞台（分级大尺度 + 星环本影 + 瑞利大气 + 云层 + 卫星远景母星 + JWST 深空 + 3D 奇观观测信标）
-    return createGrandOrbitStage({
+    const stage = createGrandOrbitStage({
       body,
       isMoon,
       isStar,
@@ -2868,6 +2874,8 @@ export class AtlasScene {
         ? iceMoon.makeGlobe(radius)
         : satelliteMesh(moon, radius, moon === naturalIo, moon === naturalTitan, moon === naturalEnceladus),
     });
+    if (iceMoon?.entryPose) stage.primary.rotation.set(...iceMoon.entryPose);
+    return stage;
   }
 
   // ANGLE can still be polling links when the chart is replaced. Retain only
