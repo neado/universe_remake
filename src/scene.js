@@ -87,6 +87,7 @@ import {
   createScanPulseEffect,
 } from './scene/surface-expedition.js';
 
+const LUNA_PARENT = SOLAR_BODIES.find(body => body.id === 'earth');
 const SOLAR_IO_PARENT = SOLAR_BODIES.find(body => body.id === 'jupiter');
 const SOLAR_IO = SOLAR_IO_PARENT.moons.find(moon => moon.id === 'io');
 const TITAN_PARENT = SOLAR_BODIES.find(body => body.id === 'saturn');
@@ -103,6 +104,11 @@ const SOLAR_PROTEUS = TRITON_PARENT.moons.find(moon => moon.id === 'proteus');
 // Only the direct near-orbit view needs these surfaces. A single descriptor
 // also distinguishes a prepared real moon from an identically named copy.
 const DIRECT_ICE_MOONS = new Map([
+  // Rocky Luna shares the direct-only scope and cache, not an ice shader.
+  ['moon', {
+    moon: LUNA_PARENT.moons.find(moon => moon.id === 'moon'), parent: LUNA_PARENT,
+    makeGlobe(r) { return satelliteMesh(this.moon, r, false, false, false, true); },
+  }],
   ['dione', { moon: TITAN_PARENT.moons.find(moon => moon.id === 'dione'), parent: TITAN_PARENT, makeGlobe: makeNaturalDioneGlobe }],
   ['rhea', { moon: TITAN_PARENT.moons.find(moon => moon.id === 'rhea'), parent: TITAN_PARENT, makeGlobe: r => makeNaturalRheaGlobe(r, reliefNormalGLSL) }],
   ['triton', { moon: SOLAR_TRITON, parent: TRITON_PARENT, makeGlobe: makeNaturalTritonGlobe }],
@@ -1292,7 +1298,7 @@ const deimosReliefGLSL = `
     return normalize(unitN - scale * sign(det) * slope / max(1.e-10, abs(det)));
   }`;
 
-function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false, trueEnceladus = false, trueIapetus = false) {
+function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false, trueEnceladus = false, directRelief = false) {
   if (trueEnceladus) return makeNaturalEnceladus(displayRadius);
   if (trueTitan) return makeNaturalTitanGlobe(displayRadius);
   const outer = resolveOuterSurface(body);
@@ -1360,7 +1366,12 @@ function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false, t
         float rimWidth = min(.375 / r - .90, length(vec2(.19, 2. * pixel)));
         float rim = (1. - smoothstep(0., rimWidth, abs(d - .90))) * .19 / rimWidth;
         float bowl = 1. - smoothstep(.38, .88, d);
-        float fade = 1. - smoothstep(.11, .43, pixel);` : `float rim = 1. - smoothstep(.0, .19, abs(d - .90));
+        float fade = 1. - smoothstep(.11, .43, pixel);` : directRelief && body.id === 'moon' ? `// Lunar relief: measure the least-resolved axis in crater radii.
+        // Fade the narrow crest before the wider bowl; preserve resolved depths.
+        float span = max(length(dFdx(cell)), length(dFdy(cell))) / r;
+        float rim = (1. - smoothstep(0., .19, abs(d - .90))) * (1. - smoothstep(.055, .19, span));
+        float bowl = 1. - smoothstep(.38, .88, d);
+        float fade = 1. - smoothstep(.10, .36, span);` : `float rim = 1. - smoothstep(.0, .19, abs(d - .90));
         float bowl = 1. - smoothstep(.38, .88, d);
         float fade = 1. - smoothstep(.12, .72, length(fwidth(cell)));`}
         return (rim * .32 - bowl) * fade * r;
@@ -1405,7 +1416,7 @@ function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false, t
       }
       float satHeight(vec3 p, float kind) {
         float base = noise3(p * 4.5 + kind) * 0.58 + noise3(p * 11.0 + kind * 1.7) * 0.42;
-        float height = base * .78;${trueIapetus ? milonRelief : ''}
+        float height = base * .78;${directRelief && body.id === 'iapetus' ? milonRelief : ''}
         if (uLunar) {
           height += impact(p, 9.) * 1.35 + impact(p + 2.1, 31.) * .54;
         }
