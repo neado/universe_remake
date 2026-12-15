@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { ARRIVAL_SECONDS, HOMEPORT_SYSTEM, HOMEPORT_BERTH, createHomeportApproach, arrivalStage } from './homeport-approach.js';
 import { pointShip } from './sky-navigation.js';
+import { createA03Station } from './a03-station.js';
+import { walkCommand } from './homeport-walk-hud.js';
 import { AutoTourScheduler } from './sightseeing-manager.js';
 
 // Use the exact Scene methods, including private methods and real Three.js
@@ -17,6 +19,7 @@ function body(source, start, end) {
   return source.slice(at, stop + end.length);
 }
 const methods = [
+  'canDisembark', 'disembarkHomeport', 'reboardHomeport', 'beginManualFlight', 'approachWonder', 'enterOrbit', 'launchFromPlanet',
   '#isHomeportFlightBusy', 'canPrepareHomeportArrival', 'prepareHomeportArrival', 'launchHomeportArrival',
   'stopHomeportArrival', '#sampleHomeportArrival', 'getHomeportArrival', '#nearestPort', 'togglePortDock',
   'getServiceBerth', 'getPortApproachTelemetry', '#syncFlightStateAfterScriptedPose', '#beginDiveExitTransition',
@@ -34,14 +37,14 @@ for (const method of methods.slice()) {
     methods.push(ref[1] + '() { throw new Error("Unexpected unrelated path ' + ref[1] + '"); }');
   }
 }
-const fixture = new Function('THREE', 'ARRIVAL_SECONDS', 'HOMEPORT_SYSTEM', 'HOMEPORT_BERTH',
+const fixture = new Function('createA03Station', 'THREE', 'ARRIVAL_SECONDS', 'HOMEPORT_SYSTEM', 'HOMEPORT_BERTH',
   'createHomeportApproach', 'arrivalStage', 'pointShip', 'return class {\n' + methods.join('\n') + `
   setImpulse(n) { this.impulse = n; }
   getStatus() { return this.getHomeportArrival(); }
   setCameraMode(m) { this.cameraMode = m; }
   advance(dt) { this.#sampleHomeportArrival(dt); }
   rawWarp() { return this.#startWarpFlight('homeport-interior', 0xfff2dc); }
-}`)(THREE, ARRIVAL_SECONDS, HOMEPORT_SYSTEM, HOMEPORT_BERTH, createHomeportApproach, arrivalStage, pointShip);
+}`)(createA03Station, THREE, ARRIVAL_SECONDS, HOMEPORT_SYSTEM, HOMEPORT_BERTH, createHomeportApproach, arrivalStage, pointShip);
 
 function makeScene() {
   const ring = new THREE.Group();
@@ -161,3 +164,91 @@ assert.equal(tour.active, false, 'cannot restart patrol during approach');
 assert.equal(visits, 1, 'no camera target callback after approach starts');
 
 console.log('PASS · 8 entry conflicts, 19 reverse guards including stale colony actions, one confirmation and release, takeover pose/velocity, auto patrol stop & restart guard');
+
+// Exercise the native after-berth leg. The fake renderer records real Three.js
+// scene/camera submissions only, not browser pixels. There is no DOM teleport.
+for (const direct of [false, true]) {
+  const port = makeScene();
+  port.cameraMode = direct ? 'bridge' : 'chase';
+  assert.equal(port.disembarkHomeport(), false);
+  if (!direct) {
+    assert.ok(port.prepareHomeportArrival());
+    assert.ok(port.launchHomeportArrival());
+    for (let i = 0; i <= 60 * ARRIVAL_SECONDS; ++i) port.advance(1/60);
+    assert.equal(port.canDisembark(), false);
+  } else {
+    port.shipPos.copy(port.getServiceBerth());
+    port.flightSpeed = 0;
+  }
+  assert.match(port.togglePortDock(), /锁定/);
+  const original = port.homeportArrival, ship = port.shipPos.clone(), eye = port.camera.position.clone();
+  const up = port.camera.up.clone(), facing = port.camera.quaternion.clone(), aim = port._camLookTarget.clone();
+  const fov = port.camera.fov;
+  assert.ok(port.canDisembark());
+  assert.ok(port.disembarkHomeport());
+  assert.equal(port.disembarkHomeport(), false);
+  assert.match(port.togglePortDock(), /登舰/);
+  for (const [name, args] of [
+    ['stopHomeportArrival', []], ['prepareHomeportArrival', []], ['beginManualFlight', []],
+    ['startRingRailTour', []], ['warpToHomeportInterior', []], ['enterOrbit', ['earth']],
+    ['startWarp', ['sol']], ['approachWonder', []], ['launchFromPlanet', []]
+  ]) assert.ok(!port[name](...args), name + ' cannot steal pedestrian input');
+  const visit = port.homeportArrival.visit;
+  const frame = port.homeportArrival;
+  const tick = seconds => { for (let i=0; i<60*seconds; ++i) port.advance(1/60); };
+  const renderer = {
+    autoClear: true, clearDepth() { assert.equal(this.autoClear, false); },
+    render(localScene, camera) {
+      assert.ok(localScene.isScene && camera.isPerspectiveCamera);
+      assert.ok(camera.aspect === port.camera.aspect && camera.fov === frame.fov);
+      this.eye = camera.position.clone(); this.last = localScene;
+    },
+  };
+  visit.draw(renderer);
+  assert.equal(renderer.autoClear, true);
+  assert.equal(renderer.eye.y, 1.66);
+  const start = frame.worldEye.clone();
+  visit.walker.key('KeyW', true);
+  tick(1);
+  visit.walker.key('KeyW', false);
+  assert.ok(Math.abs(visit.read().d - 2.4) < 1e-6);
+  assert.ok(Math.abs(frame.worldEye.distanceTo(start) - 2.4 / 10000) < 1e-8);
+  assert.ok(Math.abs(frame.worldUp.length() - 1) < 1e-8);
+  assert.equal(port.reboardHomeport(), false);
+  assert.equal(walkCommand(port, 'ship'), false);
+  assert.ok(walkCommand(port, 'platform'));
+  tick(7);
+  assert.ok(visit.read().atLookout && !visit.read().guide);
+  assert.ok(port.shipPos.equals(ship) && port.dockedAtPort);
+  assert.ok(walkCommand(port, 'gate'));
+  tick(8);
+  port.camera.position.copy(frame.worldEye);
+  port.camera.up.copy(frame.worldUp);
+  port.camera.fov = 64;
+  port._camLookTarget.copy(frame.worldAim);
+  assert.ok(walkCommand(port, 'ship'));
+  assert.equal(port.homeportArrival, original ?? null);
+  assert.equal(renderer.last.children.length, 0);
+  assert.ok(port.shipPos.equals(ship) && port.camera.position.equals(eye));
+  assert.ok(port.camera.up.equals(up) && port._camLookTarget.equals(aim));
+  assert.ok(port.camera.quaternion.equals(facing) && port.camera.fov === fov);
+  assert.equal(port.cameraMode, direct ? 'bridge' : 'chase');
+  assert.ok(port.dockedAtPort);
+  assert.ok(port.disembarkHomeport());
+  assert.equal(port.homeportArrival.visit.read().d, 0);
+  assert.ok(port.reboardHomeport());
+  assert.match(port.togglePortDock(), /已释放/);
+  assert.equal(port.canDisembark(), false);
+  assert.deepEqual(port.archiveStore.ports, ['homeport']);
+}
+for (const shuttle of [false,true]) {
+  const port = makeScene();
+  port.cameraMode = 'chase';
+  if (shuttle) port.carrierAtBerth = {};
+  else port.arcBerth = new THREE.Vector3(10,0,20);
+  port.shipPos.copy(shuttle ? port.getServiceBerth(true) : port.arcBerth);
+  port.flightSpeed = 0;
+  assert.match(port.togglePortDock(), /锁定/);
+  assert.equal(port.disembarkHomeport(), false, 'no A03 entry for twin-arc or shuttle');
+}
+console.log('PASS · manual + guided service locks, metre walk and scripted return, no ship theft, camera restore, fresh repeat, twin-arc/shuttle denied');

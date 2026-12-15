@@ -42,6 +42,7 @@ import { createElysanthemDysonArray } from './dyson-array-elysanthem.js';
 import { applyPearlShellDetail } from './pearl-shell.js';
 import { createInnerWarpBeacon } from './elysanthem-transit.js';
 import { createShuttleFallback, finishServiceModel, portMaterial } from './elysanthem-design.js';
+import { createA03Station } from './a03-station.js';
 import { ARRIVAL_SECONDS, HOMEPORT_BERTH, HOMEPORT_SYSTEM, arrivalStage, createHomeportApproach } from './homeport-approach.js';
 import { WarpCosmosField } from './warp-cosmos.js';
 import {
@@ -3371,7 +3372,9 @@ export class ExploreScene {
         }
       });
     };
+    this.homeportArrival?.visit?.dispose();
     this.homeportArrival = null;
+    this.dockedPortId = null;
     endPass(this);
     this.skyLayer?.dispose();
     this.skyLayer = null;
@@ -5395,6 +5398,7 @@ export class ExploreScene {
   }
 
   setImpulse(level) {
+    if (this.homeportArrival?.visit) return false;
     this.impulseLevel = THREE.MathUtils.clamp(level, 0, 3);
     this.flightController?.setImpulseLevel(this.impulseLevel);
     if (this.impulseLevel > 0 && this.warpState === 'idle') this.beginManualFlight();
@@ -5997,6 +6001,7 @@ export class ExploreScene {
     this.ribbonCoreGlow = finish.glow;
   }
   setCameraMode(mode, opts = {}) {
+    if (this.homeportArrival?.visit) return this.cameraMode;
     if (!['chase', 'cruise', 'bridge', 'flyby', 'system', 'galaxy', 'scenic'].includes(mode)) return this.cameraMode;
     this.cameraMode = mode;
     if (!['chase', 'cruise', 'scenic'].includes(mode)) {
@@ -6152,6 +6157,7 @@ export class ExploreScene {
 
   // 三尺度统一鼠标拖拽环绕（舰桥内部自由环顾 / 追尾临时环顾自动回正 / 星舰自由环绕 / 星系全景俯瞰 / 河系 360° 旋转）
   handleOrbitDrag(dx, dy) {
+    if (this.homeportArrival?.visit) return false;
     if (this.ringRailTour?.active) {
       this.ringRailTour.handleLookDrag(dx, dy);
       return;
@@ -7021,6 +7027,7 @@ export class ExploreScene {
 
   // 跨尺度滚轮升降维（大幅放宽星舰自由缩放区间 + 边界连续蓄力防误跳级）
   handleWheel(deltaY) {
+    if (this.homeportArrival?.visit) return false;
     if (this.warpState !== 'idle') return;
     if (this.ringRailTour?.active) {
       this.ringRailTour.handleZoom(deltaY);
@@ -7613,6 +7620,7 @@ export class ExploreScene {
     } else {
       this.composer.render();
     }
+    this.homeportArrival?.visit?.draw(this.renderer);
     return true;
   }
 
@@ -7811,8 +7819,65 @@ export class ExploreScene {
     return true;
   }
 
+
+  // A berth lock comes from togglePortDock, never from camera proximity.
+  // The carrier, drydock shuttle and twin-arc freight port are distinct.
+  canDisembark() {
+    if (!this.dockedAtPort || this.dockedPortId !== 'homeport' || this.carrierAtBerth
+      || this.currentSystemId !== HOMEPORT_SYSTEM || this.homeportArrival?.visit
+      || this.warpState !== 'idle' || this.undockState?.active || this.#isHomeportFlightBusy()
+      || !this.homeportRingRoot || !this.colonyStationGroup || this.carrierPending
+      || this.homeportCityFailed || !this.cityStats || this.sessionSuspended
+      || !['chase', 'cruise', 'bridge', 'flyby'].includes(this.cameraMode)) return false;
+    return this.shipPos.distanceToSquared(this.getServiceBerth()) < .01 && this.flightSpeed < .001;
+  }
+
+  disembarkHomeport(reduced = false) {
+    if (!this.canDisembark()) return false;
+    const visit = createA03Station(reduced);
+    // Own the existing arrival lock, even for pilots who docked manually.
+    // Do not synthesise another approach, replay the lock or move the ship.
+    const route = this.homeportArrival ?? {
+      direct: true, started: true, t: ARRIVAL_SECONDS, distance: 0,
+      worldEye: new THREE.Vector3(), worldAim: new THREE.Vector3(), worldUp: new THREE.Vector3(),
+    };
+    route.savedView = {
+      position: this.camera.position.clone(), up: this.camera.up.clone(), aim: this._camLookTarget.clone(),
+      orientation: this.camera.quaternion.clone(), fov: this.camera.fov, near: this.camera.near,
+    };
+    route.visit = visit;
+    this.homeportArrival = route;
+    this.flightController?.disengageApproach?.();
+    this.orbitalController.disengage();
+    this.clearSteeringRates?.();
+    this.#sampleHomeportArrival(0);
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
+  reboardHomeport() {
+    const route = this.homeportArrival;
+    const deck = route?.visit?.read();
+    if (!deck?.atGate || deck.guide || deck.rail.aboard || !this.dockedAtPort) return false;
+    const view = route.savedView;
+    route.visit.dispose();
+    delete route.visit;
+    delete route.savedView;
+    if (route.direct) this.homeportArrival = null;
+    else this.#sampleHomeportArrival(0);
+    this.camera.position.copy(view.position);
+    this.camera.up.copy(view.up);
+    this.camera.quaternion.copy(view.orientation);
+    this._camLookTarget.copy(view.aim);
+    this.camera.fov = view.fov;
+    this.camera.near = view.near;
+    this.camera.updateProjectionMatrix();
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
   stopHomeportArrival() {
-    if (!this.homeportArrival) return false;
+    if (!this.homeportArrival || this.homeportArrival.visit) return false;
     this.homeportArrival = null;
     this.#syncFlightStateAfterScriptedPose();
     this.#beginDiveExitTransition(1.1);
@@ -7822,6 +7887,11 @@ export class ExploreScene {
 
   #sampleHomeportArrival(rawDt) {
     const state = this.homeportArrival;
+    if (state.visit) {
+      this.homeportRingRoot.updateWorldMatrix(true, false);
+      state.visit.pose(rawDt, this.camera.aspect, this.homeportRingRoot.matrixWorld, state);
+      return;
+    }
     if (state.started) state.t = Math.min(ARRIVAL_SECONDS, state.t + Math.min(.18, rawDt));
     const pose = state.curve.sample(state.t, this.camera.aspect);
     this.homeportRingRoot.updateWorldMatrix(true, false);
@@ -7850,7 +7920,7 @@ export class ExploreScene {
       : this.dockedAtPort ? 'docked' : 'holding';
     return {
       phase, t: route.t, duration: ARRIVAL_SECONDS, stage: arrivalStage(route.t),
-      distance: route.distance,
+      distance: route.distance, visit: route.visit?.read() ?? null,
     };
   }
 
@@ -7877,8 +7947,10 @@ export class ExploreScene {
   }
 
   togglePortDock() {
+    if (this.homeportArrival?.visit) return '请先返回 A03 舰门登舰';
     if (this.dockedAtPort) {
       this.dockedAtPort = false;
+      this.dockedPortId = null;
       this.stopHomeportArrival();
       return '已释放对接锁';
     }
@@ -7895,6 +7967,7 @@ export class ExploreScene {
     this.flightRenderOffset.set(0, 0, 0);
     this.flightSpeed = 0;
     this.dockedAtPort = true;
+    this.dockedPortId = this.carrierAtBerth ? null : port;
     const result = !this.carrierAtBerth && this.archiveStore.serviceDock(port);
     if (!result) return '对接锁定 · [H] 释放';
     const message = result.delivery === 'loaded'
@@ -8064,6 +8137,7 @@ export class ExploreScene {
    * @param {string} [wonderId] 若省略，自动选取当前锁定目标或最近的下一个奇观
    */
   approachWonder(wonderId = null) {
+    if (this.homeportArrival?.visit) return null;
     if (this.warpState !== 'idle' || !this.wonderMeshes.length) return null;
     let item = wonderId ? this.wonderMeshes.find((w) => w.spec.id === wonderId) : null;
     if (!item && this.lockedWonderId) {
@@ -8199,6 +8273,7 @@ export class ExploreScene {
   }
 
   enterOrbit(bodyId = null, options = {}) {
+    if (this.homeportArrival?.visit) return null;
     if (this.warpState !== 'idle') return null;
     const target = bodyId
       ? (this.orbitalController.bodies.find((b) => b.id === bodyId) || this.#findNearestOrbitBody(false))
@@ -8259,6 +8334,7 @@ export class ExploreScene {
   }
 
   launchFromPlanet(bodyId = null) {
+    if (this.homeportArrival?.visit) return null;
     if (this.warpState !== 'idle') return null;
     const target = bodyId
       ? (this.orbitalController.bodies.find((b) => b.id === bodyId) || this.#findNearestOrbitBody(false))
@@ -8296,6 +8372,7 @@ export class ExploreScene {
   }
 
   startEscapeBurn(targetId = null) {
+    if (this.homeportArrival?.visit) return null;
     if (this.warpState !== 'idle') return null;
     const shipState = {
       position: this.shipPos,
@@ -8321,6 +8398,7 @@ export class ExploreScene {
   }
 
   triggerGravitySlingshot() {
+    if (this.homeportArrival?.visit) return null;
     if (this.warpState !== 'idle') return null;
     const ok = this.orbitalController.triggerGravitySlingshot();
     if (!ok) return null;
@@ -8334,6 +8412,7 @@ export class ExploreScene {
   }
 
   triggerMetricSurf() {
+    if (this.homeportArrival?.visit) return null;
     if (this.warpState !== 'idle') return null;
     const ok = this.orbitalController.triggerMetricSurf();
     if (!ok) return null;
@@ -8382,6 +8461,7 @@ export class ExploreScene {
   }
 
   beginManualFlight() {
+    if (this.homeportArrival?.visit) return false;
     this.stopHomeportArrival();
     this.dockedAtPort = false;
     if (this.ringDive?.active) this.ringDive.active = false;
@@ -8552,6 +8632,7 @@ export class ExploreScene {
       portApproach: this.getPortApproachTelemetry(),
       homeportArrival: this.getHomeportArrival(),
       homeportArrivalAvailable: this.canPrepareHomeportArrival(),
+      canDisembark: this.canDisembark(),
       wonderDiveActive: Boolean(this.wonderDive?.active),
       wonderDiveMode: this.wonderDive?.mode || null,
       wonderDiveBodyId: this.wonderDive?.bodyId || null,
@@ -9176,12 +9257,13 @@ export class ExploreScene {
       this.atmoDiveFx.group.visible = false;
     }
     this.#updateWeaponEffects(dt);
-    const showShip = this.cameraMode !== 'bridge' && !this.carrierAtBerth;
+    const ashore = Boolean(this.homeportArrival?.visit);
+    const showShip = (ashore || this.cameraMode !== 'bridge') && !this.carrierAtBerth;
     if (this.carrierModel) {
       this.carrierModel.visible = showShip && !this.#stillCompiling(this.carrierPrograms);
     }
     if (this.interiorBridge) {
-      const bridgeActive = this.cameraMode === 'bridge' && !this.carrierAtBerth;
+      const bridgeActive = !ashore && this.cameraMode === 'bridge' && !this.carrierAtBerth;
       this.interiorBridge.setVisible(bridgeActive);
       if (bridgeActive) {
         const tel = this.flightController?.getTelemetry();
@@ -10188,5 +10270,7 @@ export class ExploreScene {
     } else {
       this.composer.render();
     }
+    // The metre-scale foreground shares the real city camera; only depth is cleared.
+    this.homeportArrival?.visit?.draw(this.renderer);
   }
 }
