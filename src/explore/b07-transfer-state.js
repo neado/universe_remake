@@ -5,13 +5,13 @@ import { DOOR_START, ROOM_ENTRY, DOOR_END, MAX_D, feetAtSill,
 export const B07_DESK=8.4;
 const angle=.068, desk=B07_DESK, limit=(v,a,b)=>Math.max(a,Math.min(b,v));
 const moves = new Set(['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
-export function createTransfer(reduced=false){
+export function createTransfer(reduced=false,archive=null){
   let station='a03',trip=null,armed=false,booked=false,seen=false,x=0,d=0,yaw=0,pitch=0,guide=0;
   const held=new Set(), hall=()=>station==='b07'&&!trip;
-  const ice=createIceSample(), feet=()=>feetAtSill(x,d);
+  const ice=createIceSample(archive), feet=()=>feetAtSill(x,d);
   const atDesk=()=>Math.abs(d-desk)<1.1 && Math.abs(x)<1.8;
   const atDoor=()=>d<1.05 && Math.abs(x)<1.15;
-  const atRack=()=>atDesk() && Math.hypot(x-iceRack.x,d-iceRack.d)<=iceRack.reach;
+  const atRack=()=>hall()&&d<DOOR_START&&Math.hypot(x-iceRack.x,d-iceRack.d)<=iceRack.reach;
   const close=()=>hall()&&withinSill(x,d)&&!guide;
   const reset=()=>{held.clear();guide=0;};
   function move(a,b) {
@@ -24,7 +24,7 @@ export function createTransfer(reduced=false){
         (!cross || (x>=thresholds.min && x<=thresholds.max))) d=nd;
   }
   return {
-    hall, reset,
+    hall, reset, dispose:()=>ice.dispose(),
     select(w){if(armed||trip||station!=='a03'||!w.atLookout||w.guide||w.rail.aboard||
       !['passing','arriving','ready'].includes(w.rail.phase))return false;armed=true;return true;},
     cancel(){armed=false;return true;},

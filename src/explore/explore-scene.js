@@ -43,6 +43,7 @@ import { applyPearlShellDetail } from './pearl-shell.js';
 import { createInnerWarpBeacon } from './elysanthem-transit.js';
 import { createShuttleFallback, finishServiceModel, portMaterial } from './elysanthem-design.js';
 import { createHomeportVisit } from './homeport-visit.js';
+import { createBrowserRainArchive } from './h02-archive.js';
 import { ARRIVAL_SECONDS, HOMEPORT_BERTH, HOMEPORT_SYSTEM, arrivalStage, createHomeportApproach } from './homeport-approach.js';
 import { WarpCosmosField } from './warp-cosmos.js';
 import {
@@ -7836,7 +7837,8 @@ export class ExploreScene {
 
   disembarkHomeport(reduced = false) {
     if (!this.canDisembark()) return false;
-    const visit = createHomeportVisit(reduced);
+    const activeLedger=this.archiveStore?.ledger;
+    const visit = createHomeportVisit(reduced,activeLedger?.storage ? createBrowserRainArchive(activeLedger) : null);
     // Own the existing arrival lock, even for pilots who docked manually.
     // Do not synthesise another approach, replay the lock or move the ship.
     const route = this.homeportArrival ?? {

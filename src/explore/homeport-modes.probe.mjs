@@ -341,6 +341,9 @@ for (const [aspect, reduced] of [[16/9,false],[390/844,true]]) {
   deny('collect');assert.equal(visit.transferCommand('collect'),false);
   act('lookout');tick(1.5);
   assert.ok(state().transfer.atRack);
+  visit.walker.key('KeyW',true);tick(.4);visit.walker.key('KeyW',false);
+  assert.ok(!state().transfer.atDesk && state().transfer.atRack,
+    'an unobstructed hand at the physical socket need not face the earlier board');
   act('collect');
   assert.equal(state().transfer.rain.phase,'waiting');
   assert.ok(state().transfer.rain.inHand);

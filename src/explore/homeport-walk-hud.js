@@ -17,10 +17,11 @@ export function walkHud(state) {
     if(guide)return {stage:'H02 · 听雨廊',metric:'干燥客道 · 可拖动环顾',actions:[['pause','停止步行']]};
     const actions=[home];
     if (!nearSill) actions.unshift(['sill','走近临窗触槽']);
-    else if (rain.inHand) actions.unshift(['deliver','投递 B07 冰样']);
-    else if (rain.canDivert) actions.unshift(['divert','引流 · 听第一场雨']);
+    else if (rain.inHand && !rain.pending) actions.unshift(['deliver','投递 B07 冰样']);
+    else if (rain.canDivert && !rain.pending) actions.unshift(['divert','引流 · 听第一场雨']);
     return {stage:nearSill?'H02 · 临窗水槽':'H02 · 听雨廊',
-      metric:rain.inHand?'携带试验冰样 · ' +(nearSill?'可投入槽内':'沿窗走到黄铜触槽'):rain.message,actions};
+      metric:(rain.inHand?'携带试验冰样 · '+(nearSill?'可投入槽内':'沿窗走到黄铜触槽'):rain.message)
+        +(rain.storageStatus?' · '+rain.storageStatus:''),actions};
   }
   if (transfer.station === 'b07') {
     const desk = ['lookout', '走向线路板'], door = ['door', '走回站台'];
@@ -32,8 +33,9 @@ export function walkHud(state) {
       : atDesk ? [...(!seen ? [['inspect','核对冰料去向']] : []),
         ...(rain.phase==='waiting'&&!rain.inHand ? [atRack ? ['collect','领取 B07 试验冰样'] : desk] : []),
         ...(seen&&!booked ? [['reserve','预约回程']] : []),room,door]
+      : atRack&&rain.phase==='waiting'&&!rain.inHand ? [['collect','领取 B07 试验冰样'],desk,room,door]
       : [desk,room,door];
-    const stage = atDesk ? 'B07 · 冰料线路板' : atDoor ? 'B07 · 湖岸站台' : 'B07 · 湖岸换乘厅';
+    const stage = atRack&&!atDesk ? 'B07 · 试验冰样出库槽' : atDesk ? 'B07 · 冰料线路板' : atDoor ? 'B07 · 湖岸站台' : 'B07 · 湖岸换乘厅';
     const metric = atDoor && rain.inHand ? '试验冰样未投递 · 返舰时退回 B07 出库槽'
       : booked ? '已预约 A03 · 在站台登车'
       : seen ? '已核对：冰料 → H02 环带温室 · 可沿湖岸步行'

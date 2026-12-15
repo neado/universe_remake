@@ -3,9 +3,9 @@ import { createA03Station, A03_ANCHOR, CABIN_Z, STATION_METRE, STATION_ORIENT } 
 import { createB07Hall } from './b07-concourse.js';
 import { createTransfer, B07_DESK } from './b07-transfer-state.js';
 
-export function createHomeportVisit(reduced=false) {
+export function createHomeportVisit(reduced=false,archive=null) {
   const base = createA03Station(reduced);
-  const route=createTransfer(reduced),axis=new THREE.Vector3(0,1,0);
+  const route=createTransfer(reduced,archive),axis=new THREE.Vector3(0,1,0);
   const inv=new THREE.Matrix4(),direction=new THREE.Vector3();
   let room=null,disposed=false;
   const walker={
@@ -50,7 +50,7 @@ export function createHomeportVisit(reduced=false) {
       }
     },
     draw(r){return route.hall()?room.draw(r):base.draw(r);},
-    dispose(){if(disposed)return;disposed=true;room?.dispose();base.dispose();},
+    dispose(){if(disposed)return;disposed=true;route.dispose();room?.dispose();base.dispose();},
     transferCommand(action){
       if(disposed)return false;
       const w=base.read(),s=route.read();
