@@ -1,6 +1,14 @@
 import * as THREE from 'three';
 
 const TAU = Math.PI * 2;
+// Simulated local near-ground conditions. Mars's thin atmosphere can carry
+// dust, but this is not live weather, atmospheric pressure or a force model.
+// https://science.nasa.gov/mars/facts/
+const marsPreview = Object.freeze({
+  'mars-clear': Object.freeze({ wind:.12, clouds:.04, fog:.025, dim:0 }),
+  'mars-haze': Object.freeze({ wind:.50, clouds:.39, fog:.36, dim:.12 }),
+  'mars-storm': Object.freeze({ wind:.94, clouds:.98, fog:.72, dim:.43 }),
+});
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 function hash(text) {
@@ -88,13 +96,15 @@ export function createExpeditionWeather(seed, biome = {}) {
   group.userData.update = (input = {}) => {
     const time = Number.isFinite(input.time) ? input.time : 0;
     const dt = Math.max(0, Number.isFinite(input.dt) ? input.dt : 0);
-    const mode = ['clear', 'storm', 'auto'].includes(input.mode) ? input.mode : 'auto';
+    const localPreview = biome.martianAtmosphere === true && Object.hasOwn(marsPreview,input.mode);
+    const mode = localPreview || ['clear', 'storm', 'auto'].includes(input.mode) ? input.mode : 'auto';
     const quality = clamp01(Number.isFinite(input.quality) ? input.quality : 1);
     const reduced = Boolean(input.reduced);
     const position = { x: Number(input.x) || 0, y: Number(input.y) || 0, z: Number(input.z) || 0 };
     const altitude = clamp01((Number(input.altitude) || 0) / 132);
     let desired;
-    if (mode === 'clear') desired = { wind: 0.12, clouds: 0.04, fog: 0.025, dim: 0 };
+    if (localPreview) desired = marsPreview[mode];
+    else if (mode === 'clear') desired = { wind: 0.12, clouds: 0.04, fog: 0.025, dim: 0 };
     else if (mode === 'storm') desired = { wind: 0.94, clouds: 0.98, fog: 0.72, dim: 0.43 };
     else desired = autoWeather(time);
 
@@ -121,13 +131,16 @@ export function createExpeditionWeather(seed, biome = {}) {
     const visibleCount = Math.round(maxByQuality * intensity);
     // Keep volumetric particles close to the moving explorer, with downward rain/snow
     // and low, wind-driven Martian dust. No screen-space overlay or random flicker.
-    simulationElapsed += dt;
+    // Reduced-motion opt-in shows a settled dust field rather than blasting
+    // it past the camera. The existing Auto simulation is unmodified.
+    const particleDt = localPreview && reduced ? 0 : dt;
+    simulationElapsed += particleDt;
     const elapsed = simulationElapsed;
     const fallRate = kind === 'dust' ? .24 : kind === 'snow' ? 1.1 : 9;
     flow.set(wind * (kind === 'dust' ? 5.2 : 2.1), 0, 0.65 * wind);
     // Advect with simulation dt, not absolute time, so pauses hold particle flow.
-    advectX += flow.x * dt;
-    advectZ += flow.z * dt;
+    advectX += flow.x * particleDt;
+    advectZ += flow.z * particleDt;
     const wrap = (v, span) => ((v + span / 2) % span + span) % span - span / 2;
     const cycleHeight = kind === 'dust' ? 7.5 : 18;
     for (let i = 0; i < visibleCount; i++) {

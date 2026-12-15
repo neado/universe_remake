@@ -1,4 +1,5 @@
 import { AtlasScene, observationZoomLimits } from '../scene.js';
+import { marsWeatherModes, canPreviewMarsWeather, chooseMarsWeather } from './mars-weather-preview.js';
 import { decodeAtlasReturn } from '../atlas-return.js';
 import { buildStarCatalog } from '../star-catalog.js';
 import { terrainHeight } from '../world-data.js';
@@ -41,7 +42,9 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
   const open = document.getElementById('btn-atlas-session');
   const ui = Object.fromEntries(['scale','body','route','return','title','detail','source','action',
     'pad','rate','sound','volume','lines','tools','rename','naming','name','notice','survey','tune','wing','jump',
-    'skip','hold','throttle','camera'].map(id => [id,entry(id)]));
+    'skip','hold','throttle','camera','weather-panel','weather'].map(id => [id,entry(id)]));
+  const previewMarsWeather = new URLSearchParams(location.search).get('weather-preview')==='mars';
+  if (previewMarsWeather) choices(ui.weather,marsWeatherModes);
   const touchThrottle = matchMedia('(any-pointer: coarse)');
   const initial = decodeAtlasReturn(new URLSearchParams(location.hash.slice(1)).get('atlas'));
   if (initial?.timeScale != null) ship.setTimeScale(initial.timeScale);
@@ -121,6 +124,8 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     }
     if (orbit && !canLand(target.body)) ui.detail.textContent = '仅限轨道飞行 · V 切换视角 · 选择其他尺度离开';
     ui.tools.hidden = !target || Boolean(s.approach);
+    ui['weather-panel'].hidden = !canPreviewMarsWeather(s,previewMarsWeather,active);
+    if (!ui['weather-panel'].hidden) ui.weather.value = s.weatherMode;
     updateOrbitCamera();
     ui.survey.hidden = !walking || Boolean(s.approach);
     ui.jump.hidden = ui.survey.hidden;
@@ -247,6 +252,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     s.view=id===7||id===8?'solar':'galaxy';
     s.player=pilot();
     s.surfaceTarget=s.survey=s.approach=s.orbitBody=null;
+    s.weatherMode='auto';
     if (id===5) galaxy ??= buildStarCatalog(s.seed,6200);
     s.galaxy=galaxy;
     system=id===7 ? sector : id===8 ? solarSystem : null;
@@ -273,6 +279,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
   function beginApproach(direction) {
     const body=target?.body;
     if (!canLand(body)) return;
+    s.weatherMode='auto';
     controls.reset();
     if (s.approach) {
       s.approach.direction=direction;
@@ -282,7 +289,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
       remember();
       const isMoon=Boolean(target.parent);
       const seed=s.seed+':'+body.id;
-      s.surfaceTarget={...body,seed,isMoon,procedural:s.scaleId===7,name:label(body),
+      s.surfaceTarget={...body,seed,isMoon,systemId:system?.id,procedural:s.scaleId===7,name:label(body),
         visualBody:body,gravityG:surfaceGravity(body,isMoon)};
       s.survey=createSurvey(s.surfaceTarget,new Set(ledger.state.discoveries.map(item=>item.id)));
       s.motion=createMotion();
@@ -347,6 +354,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     if (!active) return;
     remember();controls.reset();
     active=ship.sessionSuspended=false;
+    s.weatherMode='auto';
     root.hidden=true;
     document.body.classList.remove('session-active');
     restore(renderer,savedRenderer);
@@ -388,6 +396,11 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
       if (s.view==='orbit' && code==='KeyV') toggleOrbitCamera();
       else if (s.view==='surface'&&!s.approach) queueMove(s.motion,code);
     }});
+  ui.weather.onchange=()=>{
+    chooseMarsWeather(s,ui.weather.value,previewMarsWeather,active);
+    ui.weather.value=s.weatherMode;
+    ui.weather.blur();
+  };
   ui.camera.onclick=()=>{toggleOrbitCamera();ui.camera.blur();};
   open.onclick=toggle;
   ui.return.onclick=close;
