@@ -112,6 +112,7 @@ const pond=MARS_POND, height=eco.layout.sample;
 const wetLevel=marsPondLevel(height);
 const oldLevel=height(-14.4,-8.7)+.038;
 const wet=[], oldWet=[];
+let dryUpland=0, exposedShore=0;
 const unit=.25;
 const key=(ix,iz)=>ix+','+iz;
 for(let ix=-34/unit;ix<=-5/unit;ix++)for(let iz=-23/unit;iz<=4/unit;iz++){
@@ -119,6 +120,18 @@ for(let ix=-34/unit;ix<=-5/unit;ix++)for(let iz=-23/unit;iz<=4/unit;iz++){
   const before=(1-s(Math.hypot((x+14.4)/6.15,(z+8.7)/4.78),.79,1.07))*
     (1-s(height(x,z),oldLevel-.019,oldLevel+.012));
   const q=wetlandMasks(x,z,height,-28.8);
+  // The uphill half of the tilted oval is not a paved maintenance yard.
+  // Sample its interior, away from the artificial inlet and east access strip.
+  if(x<-10 && z<-10 && Math.hypot((x-pond.x-pond.lean*(z-pond.z))/pond.rx,(z-pond.z)/pond.rz)<.78) {
+    const above=height(x,z)-wetLevel;
+    if(above>.1){
+      assert.ok(q.water<.01 && q.bank<.05,'dry upper slope must not turn into a grey service slab');
+      dryUpland++;
+    } else if(above>.023 && above<.04){
+      assert.ok(q.pond===0 && q.bank>.3,'a thin exposed margin remains at the waterline');
+      exposedShore++;
+    }
+  }
   if(before>.55)oldWet.push(key(ix,iz));
   if(q.pond>.55){
     assert.ok(height(x,z)<wetLevel+.023);
@@ -128,6 +141,7 @@ for(let ix=-34/unit;ix<=-5/unit;ix++)for(let iz=-23/unit;iz<=4/unit;iz++){
   }
 }
 const wetCells=new Set(wet);
+assert.ok(dryUpland>100 && exposedShore>0,'sample both high ground and the exposed pond margin');
 assert.ok(wet.length/oldWet.length>=3.4 && wet.length/oldWet.length<5,
   'genuinely enlarge the wet basin, but not into a closed field-sized sheet');
 assert.ok(oldWet.every(cell=>wetCells.has(cell)),'retain the old pond footprint');
@@ -220,5 +234,5 @@ for(const args of [['mars','sol',true],['mars','exotic'],['mars',undefined],['mo
   other.data.terrain.material.onBeforeCompile(start);
   assert(!('uMarsEcoPlan' in start.uniforms));
 }
-console.log(JSON.stringify({status:'PASS',masks:maskCoverage,detail:eco.stats,pondSamples:wet.length,priorPondSamples:oldWet.length,connectedWaterSamples:queue.length,farmSubmissions:submits,waterPass:'one original terrain shader, no surface overlay',
+console.log(JSON.stringify({status:'PASS',masks:maskCoverage,detail:eco.stats,pondSamples:wet.length,priorPondSamples:oldWet.length,connectedWaterSamples:queue.length,dryUpland,exposedShore,farmSubmissions:submits,waterPass:'one original terrain shader, no surface overlay',
   limitations:'CPU exact game scene, terrain and boundaries; no local saves or browser performance'}));

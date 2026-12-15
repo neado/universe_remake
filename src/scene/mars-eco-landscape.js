@@ -16,9 +16,12 @@ export function wetlandMasks(x,z,height,sourceX) {
   // Keep a planted strip along the settlement-facing / access-road side.
   const verge=x+.38*Math.sin((z-pz)*.35);
   const edge=(1-s(r,.79,1.07))*(1-s(verge,-9.50,-8.30));
-  const fill=marsPondLevel(height);
-  const pond=edge*(1-s(height(x,z),fill-.049,fill+.023));
-  return {water:Math.max(link,pond),bank:Math.max(link*.68,edge*.78),pond};
+  const fill=marsPondLevel(height),ground=height(x,z);
+  const pond=edge*(1-s(ground,fill-.049,fill+.023));
+  // Follow the same contour for the exposed bank: the uphill part of the
+  // ellipse is dry grass, not a second, pond-sized patch of service paving.
+  const bank=edge*.78*(1-s(ground,fill+.023,fill+.087));
+  return {water:Math.max(link,pond),bank:Math.max(link*.68,bank),pond};
 }
 const round=Math.PI*2;
 function hash(n) {
