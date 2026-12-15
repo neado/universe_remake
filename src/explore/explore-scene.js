@@ -7320,6 +7320,35 @@ export class ExploreScene {
     // must take precedence over any retained docking / ring camera preset.
     if (item.spec.isElysanthem) endLook.copy(p);
 
+    // These three independent orbits share the moving endpoint with Cygnus.
+    // Other approaches can intersect a neighbor or the outer comet.
+    const trackTrappist = this.currentSystemId === 'trappist-seven'
+      && ['tr1-b', 'tr1-d', 'tr1-g'].includes(wonderId)
+      && this.cameraMode === 'system' && this.warpState === 'idle'
+      && !this.dockedAtPort && !this.carrierAtBerth && !this.skyPass
+      && !this.intraWarp?.active && !this.ringDive?.active && !this.wonderDive?.active
+      && !this.ringRailTour?.active && !this.voyagerTour?.isActive()
+      && !this.flightController?.autopilot?.active
+      && (!this.orbitalController || this.orbitalController.state === ORBITAL_STATES.FREE);
+    const orbit = trackTrappist && this.orbitBodies?.find(ob => ob.item === item && !ob.holdStart);
+    const primary = orbit && this.wonderMeshes.find(w => w.spec.isStarAnchor);
+    let followTrappist = null;
+    if (primary) {
+      // At a shallow angle the eye can cross the star. Bound the interval
+      // where even a moving endpoint could put the eye over its disc, then
+      // clear both edges. Cap the arc above the disc plus orbital tilt.
+      const start = this.camera.position.clone().sub(this.sysOrbitCenter);
+      const eye = endCamPos.clone().sub(p);
+      const safe = primary.spec.radius + 20;
+      const from = Math.hypot(start.x, start.z);
+      const near = orbit.a * (1 - orbit.e) * Math.cos(orbit.inc) - eye.length();
+      const far = orbit.a * (1 + orbit.e) + eye.length();
+      const floor = eye.y - orbit.a * Math.abs(Math.sin(orbit.inc));
+      const rise = t => t > 0 && t < 1 ? (safe - THREE.MathUtils.lerp(start.y, floor, t)) / (4 * t * (1 - t)) : 0;
+      const eyeLift = Math.max(0, rise((from - safe) / (from + far)), rise((from + safe) / (from + near)));
+      followTrappist = { mesh: item.mesh, drift: new THREE.Vector3(), eyeLift, firstTime: null };
+    }
+
     this.sysIntro.active = false;
     this.telescopeTarget = null;
     this.undockState.active = false;
@@ -7347,7 +7376,7 @@ export class ExploreScene {
       followFacility: movingFacility ? item.mesh : null,
       followBody: this.currentSystemId === 'cygnus-binary' && (item.spec.planetType || item.spec.isComet)
         ? { mesh: item.mesh, drift: new THREE.Vector3(), paired: wonderId === 'bin-lava' || wonderId === 'bin-moon' }
-        : null,
+        : followTrappist,
       colonyView: item.spec.isElysanthem
         ? { position: endCamPos, target: endLook, followId: wonderId }
         : null,
@@ -10060,7 +10089,11 @@ export class ExploreScene {
       if (dv.followBody) {
         // The endpoint already includes ease * drift. Ease in the remainder
         // before the close pass, without moving the initial overview or ship.
-        const carry = (1 - ease) * THREE.MathUtils.smoothstep(u, .08, .18);
+        // A long first frame can already pass the normal carry threshold.
+        // Preserve the original first step, then bring the ship along.
+        const carry = dv.followBody.firstTime !== undefined && dv.t > 0
+          ? THREE.MathUtils.smoothstep(dv.t - (dv.followBody.firstTime ??= dv.t), 0, .08) - ease
+          : (1 - ease) * THREE.MathUtils.smoothstep(u, .08, .18);
         this.shipPos.addScaledVector(dv.followBody.drift, carry);
         // Clear the companion's orbit at mid-approach; keep both endpoints.
         if (dv.followBody.paired) this.shipPos.y += 20 * 4 * ease * (1 - ease);
@@ -10071,6 +10104,7 @@ export class ExploreScene {
       this.shipRoll = dv.sideSign * Math.sin(u * Math.PI) * 0.28;
       this.shipGroup.rotation.set(this.shipPitch, this.shipYaw, this.shipRoll, 'YXZ');
       desiredCamPos = new THREE.Vector3().lerpVectors(dv.startCamPos, dv.endCamPos, ease);
+      if (dv.followBody?.eyeLift) desiredCamPos.y += Math.min(168, dv.followBody.eyeLift * 4 * ease * (1 - ease));
       desiredLook = new THREE.Vector3().lerpVectors(dv.startLook, dv.endLook, ease);
       snapDive = true;
       if (dv.t >= dv.dur) {
