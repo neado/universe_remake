@@ -5,7 +5,7 @@ import { CITY_TRANSIT_FINISH as rail } from './city-crystal-materials.mjs';
 export const CITY_EDGE=Object.freeze({
   approach:Object.freeze({x:3.32,from:-9.87,to:10.47,height:1.02}),
   outerEnd:Object.freeze({z:10.47,height:1.02}),
-  ribStations:Object.freeze([.91,2.38,4.08,5.88]),
+  ribStations:Object.freeze([1.82,4.40]),
   service:Object.freeze({x:-2.75,from:8.87,to:10.20,height:1.09,readerX:-2.40,readerZ:9.42,reach:.68}),
 });
 const side=CITY_EDGE.service;
@@ -123,8 +123,8 @@ export function buildCityEnergyEdge(){
   bases.push([0,.011,CITY_EDGE.outerEnd.z,x*2,.024,.076]);
   markers.push([0,.026,CITY_EDGE.outerEnd.z,x*2,.009,.025]);
   walls.push(end);
-  add('Four spatial elliptic structural shapes',contours(false),pearl);
-  add('Conformal continuity seam in four ribs',contours(true),luminous);
+  add('Two spatial elliptic structural shapes',contours(false),pearl);
+  add('Conformal continuity seam in two ribs',contours(true),luminous);
   const door=add('Independent release field protecting inspection recess',membrane(side.x,side.from,side.to,side.height,.90),gateShell);
   const position=(side.from+side.to)/2;
   bases.push([side.x,.012,position,.065,.024,side.to-side.from]);
