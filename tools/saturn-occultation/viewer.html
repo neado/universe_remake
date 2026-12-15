@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ATLAS DRIFT / 土星掩星仪器独立演示</title>
+  <style>
+  :root { color:#f1f1df; background:#08131c; font:500 15px/1.5 system-ui,sans-serif; }
+  * {box-sizing:border-box} [hidden]{display:none!important}
+  body{margin:0; max-width:1440px; margin-inline:auto; padding:clamp(.7rem,2vw,2.2rem)}
+  header{border-top:1px solid #978567;display:flex; flex-wrap:wrap; gap:4px 1rem; justify-content:space-between; align-items:end;padding-top:1rem;margin-bottom:14px}
+  h1{font-size:clamp(1.3rem,4.4vw,2.6rem);margin:0;font-weight:580;letter-spacing:.065em} .tag,.over{color:#d9be81; font-size:.8rem; letter-spacing:.14em}
+  .tag{border:1px solid #a58b52; border-radius:.2rem 1rem; padding:.4rem .85rem; justify-self:end}
+  .deck{display:grid;grid-template-columns:minmax(0, 1.7fr) minmax(290px,1fr);gap:14px}
+  .optics,.panel{border:1px solid #5e7c8f; border-radius:6px 24px 6px 24px; padding:1rem;background:linear-gradient(123deg,#0f202c,#111d26)}
+  .optics h2,.panel h2{font-size:1rem; color:#b8e9e9; margin:0 0 .35rem}
+  .stage{height:clamp(250px,48vh,570px);position:relative;overflow:hidden;border:1px solid #57636f; background:#060d19; border-radius:5px 17px 5px 17px}
+  canvas{display:block;width:100%;height:100%} #aperture{height:104px;width:100%;border-bottom:1px solid #3d5b6c}
+  .legend{color:#afd0d2;font-size:.84rem;margin-top:.6rem} .gold{color:#ffd392}.mint{color:#8affed}
+  button{color:#e8f1ee;background:#1a3040;border:1px solid #5f8991; border-radius:5px 10px; min-height:38px; padding:.35rem .7rem;font:620 .85rem system-ui;cursor:pointer}
+  button[aria-pressed="true"]{border-color:#9cfbeb;background:#2c4d50;} button:hover{background:#284957}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #f5d685;outline-offset:2px}
+  .actions,.stops,.refs{display:flex;flex-wrap:wrap;gap:.4rem .5rem}
+  output{display:block; min-height:1.25em} .value{font:600 1.45rem/1.2 ui-monospace,Consolas,monospace; color:#a7fcf0}
+  .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:.6rem 0;gap:.45rem}
+  .metric{border:1px solid #5e7c8f;background:#0b1822; border-radius:.25rem .8rem;padding:.45rem .53rem;min-width:0;font-size:.8rem;color:#c4d5de}
+  label{display:block;margin-top:.7rem} input[type=range]{width:100%;accent-color:#93eada;height:32px;margin:.2rem 0}
+  .minor{font-size:.82rem;color:#bbd4dc}.note{margin:.6rem 0 0;color:#c3d5df;font-size:.84rem}
+  .refs{border-top:1px solid #456578;margin-top:14px;padding-top:.65rem} a{color:#f1d494;font-size:.82rem}
+  figure{margin:0}
+  @media(max-width:940px){.deck{grid-template-columns:1fr}.stage{height:clamp(245px,43vh,452px)}.panel,.optics{padding:.8rem}}
+  @media(max-width:430px){.value{font-size:1.15rem}.stage{height:285px}button{min-height:42px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div><div class="over">ATLAS DRIFT · ELYSANTHEM / UVIS TRAINING</div><h1>土星：追踪被星环遮住的光</h1></div>
+    <div class="tag">独立演示 · 教学模拟</div>
+  </header>
+  <main class="deck">
+    <section class="optics" aria-labelledby="optics-title">
+      <h2 id="optics-title">环扇面 · 恒星掩星</h2>
+      <div class="stage" id="stage"><canvas id="fallback-map" aria-label="土星环扇面示意" hidden></canvas></div>
+      <div class="legend"><span class="gold">琥珀：入射星光</span> · <span class="mint">青色：透过星环的星光</span>。扇面为定位示意，不是实测颜色。</div>
+      <p class="note" id="capability">正在初始化三维观测。</p>
+    </section>
+    <section class="panel" aria-labelledby="data-title">
+      <h2 id="data-title">虚构光度计 · <output id="region" style="display:inline"></output></h2>
+      <div class="metrics">
+        <div class="metric">相对星光<output class="value" id="flux"></output></div>
+        <div class="metric">法向光学深度<output class="value" id="tau"></output></div>
+        <div class="metric">距土星中心<output id="distance"></output></div>
+        <div class="metric">视线与环面夹角<output id="elevation"></output></div>
+      </div>
+      <figure><canvas id="aperture" aria-label="模拟透射率曲线：琥珀参照，青色当前"></canvas></figure>
+      <label for="phase">沿环扫描 <small>由外向内，可拖动或用方向键</small></label>
+      <input id="phase" type="range" min="0" max="2000" value="0" step="1">
+      <div class="stops" id="stops" aria-label="模拟环带快捷位置"></div>
+      <h2 style="margin-top:.65rem">比较同一半径的星光</h2>
+      <div class="actions" aria-label="观测角度与扫掠">
+        <button type="button" id="high" aria-pressed="true">高角度 60°</button>
+        <button type="button" id="grazing" aria-pressed="false">低角度 22°</button>
+        <button type="button" id="play">播放扫掠</button>
+      </div>
+      <p class="note" id="disclosure"></p>
+      <nav class="refs" aria-label="真实任务资料">
+        <a id="uvis" rel="noopener noreferrer" target="_blank">NASA UVIS ↗</a>
+        <a id="rings" rel="noopener noreferrer" target="_blank">NASA PDS 环边界 ↗</a>
+        <a id="archive" rel="noopener noreferrer" target="_blank">实测档案 ↗</a>
+      </nav>
+    </section>
+  </main>
+  <noscript>请用允许 JavaScript 的浏览器打开。此文件是离线演示，无需登录或安装。</noscript>
+  <!--INLINE_APP-->
+</body>
+</html>
