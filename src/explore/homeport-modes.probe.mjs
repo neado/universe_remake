@@ -1,3 +1,4 @@
+import { FlightController } from './flight-controller.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
@@ -19,7 +20,7 @@ function body(source, start, end) {
   return source.slice(at, stop + end.length);
 }
 const methods = [
-  'canDisembark', 'disembarkHomeport', 'reboardHomeport', 'beginManualFlight', 'approachWonder', 'enterOrbit', 'launchFromPlanet',
+  'stopApproach', 'setTimeScale', 'canDisembark', 'disembarkHomeport', 'reboardHomeport', 'beginManualFlight', 'approachWonder', 'enterOrbit', 'launchFromPlanet',
   '#isHomeportFlightBusy', 'canPrepareHomeportArrival', 'prepareHomeportArrival', 'launchHomeportArrival',
   'stopHomeportArrival', '#sampleHomeportArrival', 'getHomeportArrival', '#nearestPort', 'togglePortDock',
   'getServiceBerth', 'getPortApproachTelemetry', '#syncFlightStateAfterScriptedPose', '#beginDiveExitTransition',
@@ -329,3 +330,56 @@ for (const [aspect, reduced] of [[16/9,false],[390/844,true]]) {
   assert.deepEqual(p.archiveStore.ports,['homeport'],'reading the board is not a delivery');
 }
 console.log('PASS · desktop + portrait A03 → board → B07 → inspect and reserve → A03 → ship → release; no automatic delivery');
+
+// A prior wonder lock may survive free flight. Accelerated orbital motion must
+// still move the planet but cannot tow a ship through a closed berth lock.
+const orbitTick = new Function('THREE', 'dt', 'isMacroView',
+  body(sceneSource, '    if (this.systemGroup.visible && this.orbitBodies.length > 0 && this.timeScale > 0) {', '\n    }'));
+for (const rate of [8, 10]) for (const mobile of [false, true]) {
+  const ship=makeScene(), mesh=new THREE.Group();
+  mesh.position.set(250,0,0);
+  Object.assign(ship, {systemGroup:{visible:true},flightController:new FlightController(), cameraMode:'chase',
+    flightSpeed:0,orbitBodies:[{
+        item:{spec:{id:'prior-celestial',name:'prior target',radius:20},mesh},holdStart:true,center:new THREE.Vector3(),
+        e:0,inc:0,node:0,M:0,a:250,omega:.07
+    }]});
+  const station=ship.colonyStationGroup;
+  station.add(ship.homeportRingRoot);
+  if (mobile) {
+    station.position.set(0,0,100);
+    ship.orbitBodies.unshift({
+      item:{spec:{id:'imp-station'},mesh:station},holdStart:true,center:new THREE.Vector3(),
+      e:0,inc:0,node:0,M:Math.PI/2,a:100,omega:.02
+    });
+  }
+  ship.shipPos.copy(ship.getServiceBerth());
+  // Aim at a planet while within service range. N starts approach;
+  // tapping N again before the next flight step leaves that target selected.
+  ship.wonderMeshes=ship.orbitBodies.map(body => body.item);
+  assert.equal(ship.approachWonder('prior-celestial')?.id, 'prior-celestial');
+  assert.ok(ship.stopApproach());
+  assert.equal(ship.lockedWonderId, 'prior-celestial');
+  assert.equal(ship.setTimeScale(rate),rate);
+  assert.match(ship.togglePortDock(),/锁定/);
+  const camOffset=ship.camera.position.clone().sub(ship.shipPos);
+  const planet=mesh.position.clone();
+  const initialPort=station.position.clone();
+  const aligned=()=>ship.shipPos.distanceTo(ship.getServiceBerth())<1e-8;
+  const restored=()=>ship.camera.position.clone().sub(ship.shipPos).distanceTo(camOffset)<1e-8;
+  const tick=()=>orbitTick.call(ship,THREE,1/60,false);
+  tick();
+  assert.ok(mesh.position.distanceTo(planet)>.1);
+  if(mobile) assert.ok(station.position.distanceTo(initialPort)>.1);
+  assert.ok(aligned(),'manual berth must not follow old orbital target');
+  assert.ok(restored());
+  assert.ok(ship.disembarkHomeport());
+  tick();
+  assert.ok(aligned(),'A03 walker is anchored to the same moving berth');
+  assert.ok(ship.reboardHomeport());
+  assert.ok(restored(),'restored camera respects the moving berth');
+  assert.match(ship.togglePortDock(),/释放/);
+  const from=ship.shipPos.clone(), tracked=mesh.position.clone();
+  tick();
+  assert.ok(ship.shipPos.clone().sub(from).distanceTo(mesh.position.clone().sub(tracked))<1e-8,'free flight can still follow moving targets');
+}
+console.log('PASS · accelerated planetary motion before and during visit, free-flight tracking resumes');

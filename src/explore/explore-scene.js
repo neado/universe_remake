@@ -9496,6 +9496,9 @@ export class ExploreScene {
     if (this.systemGroup.visible && this.orbitBodies.length > 0 && this.timeScale > 0) {
       const orbitDt = dt * this.timeScale;
       const lockedDelta = new THREE.Vector3();
+      // Stopping N keeps its selected planet. During an arrival or a manual
+      // mother-port lock only the moving station may carry the ship.
+      const followBerth = !!this.homeportArrival || (this.dockedAtPort && this.dockedPortId === 'homeport');
       const solveKepler = (ob) => {
         let E = ob.M + ob.e * Math.sin(ob.M);
         E -= (E - ob.e * Math.sin(E) - ob.M) / (1 - ob.e * Math.cos(E));
@@ -9538,17 +9541,29 @@ export class ExploreScene {
             dive.endShipPos.add(delta);
             dive.endCamPos.add(delta);
             dive.endLook.add(delta);
-          } else if (this.lockedWonderId === ob.item.spec.id && this.warpState === 'idle' && !dive?.active) {
+          } else if (this.warpState === 'idle' && !dive?.active &&
+            (followBerth ? ob.item.mesh === this.colonyStationGroup : this.lockedWonderId === ob.item.spec.id)) {
             lockedDelta.copy(nextPos).sub(prevPos);
           }
         }
       }
-      if (lockedDelta.lengthSq() > 0 && this.cameraMode !== 'system' && this.cameraMode !== 'galaxy') {
+      if (lockedDelta.lengthSq() > 0 && (followBerth || (this.cameraMode !== 'system' && this.cameraMode !== 'galaxy'))) {
+        if (followBerth) {
+          this.previousFlightPos.add(lockedDelta);
+          // The visit camera and the view restored on reboarding are world-space.
+          const route = this.homeportArrival;
+          route?.worldEye.add(lockedDelta);
+          route?.worldAim.add(lockedDelta);
+          route?.savedView?.position.add(lockedDelta);
+          route?.savedView?.aim.add(lockedDelta);
+        }
         this.shipPos.add(lockedDelta);
         this.shipGroup.position.copy(this.shipPos);
-        this.camera.position.add(lockedDelta);
-        this._camLookTarget.add(lockedDelta);
-        if (this.colonyView?.followId && this.colonyView.followId === this.lockedWonderId) {
+        if (!isMacroView) {
+          this.camera.position.add(lockedDelta);
+          this._camLookTarget.add(lockedDelta);
+        }
+        if (!followBerth && this.colonyView?.followId && this.colonyView.followId === this.lockedWonderId) {
           this.colonyView.position.add(lockedDelta);
           this.colonyView.target.add(lockedDelta);
         }
