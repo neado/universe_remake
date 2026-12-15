@@ -216,32 +216,41 @@ export function createMarsStationSurveyor(sampleTerrain=null) {
   const rover=new THREE.Group();
   rover.name='aurora-solar-rover';
   rover.userData.model='MARS station geologic sample and shelter inspection';
-  const blueGray=mat(0x8099a1,.78,.16), dark=mat(0x293134,.87,.14);
-  const graphite=mat(0x4b595a,.82,.18), amber=mat(0xb1814f,.86,.14);
-  const blueLens=mat(0x334047,.61,.24);
+  const blueGray=mat(0x9caeb1,.75,.13), dark=mat(0x293134,.87,.14);
+  const graphite=mat(0x4b595a,.82,.18), amber=mat(0xc39055,.86,.14);
+  const ceramic=mat(0xd1cfbb,.75,.12), seal=mat(0x688482,.79,.14);
+  const blueLens=mat(0x344854,.63,.22);
   const label=ink(0xc38a54), signal=ink(0x819496);
-  const caseG=new THREE.Group();
-  caseG.name='Low sealed sample locker';rover.add(caseG);
-  soft(caseG,'Low-mounted drive and dust shield',dark,0,.575,0,1.05,.27,1.49,.12);
-  soft(caseG,'Ceramic hull',blueGray,0,.747,-.01,1.11,.32,1.55,.14);
-  soft(caseG,'Rimmed removable sample drawer',amber,.466,.70,-.19,.16,.30,.72,.06);
-  tile(caseG,'Drawer pull',dark,.555,.72,-.18,.08,.084,.28);
-  soft(caseG,'Protected down-looking sensor brow',graphite,0,.667,.756,.72,.24,.18,.079);
-  for(const x of [-.198,.198]) soft(caseG,'Recessed survey camera',blueLens,x,.677,.859,.14,.09,.05,.025);
-  const status=tile(caseG,'Mode lamp',signal,.261,.791,.725,.118,.028,.031);
-  tile(caseG,'Caution marking',label,-.423,.63,.819,.050,.116,.028);
-  const handles=new THREE.Group();handles.name='Tray tie-down';caseG.add(handles);
-  for(const x of [-.31,.31]){
-    tile(handles,'Rounded strap rail',graphite,x,.93,-.11,.025,.056,.61);
-    for(const z of [-.41,.19]) tile(handles,'Embedded strap seat',graphite,x,.908,z,.050,.065,.026);
+  const body=new THREE.Group();body.name='Low sealed sample locker';rover.add(body);
+  // Cartlike wide stance and a central cargo spine, not a broad opaque tub.
+  soft(body,'Low-mounted drive and dust shield',dark,0,.486,-.075,1.153,.213,1.215,.10);
+  soft(body,'Ceramic hull',blueGray,0,.638,-.13,.81,.26,1.175,.123);
+  soft(body,'Raised sterile cargo spine',ceramic,-.032,.826,-.225,.47,.108,.715,.050);
+  soft(body,'Rimmed removable sample drawer',amber,.416,.638,-.209,.17,.233,.562,.071);
+  soft(body,'Drawer pull',dark,.498,.641,-.206,.038,.087,.26,.015);
+  for(const x of [-.46,.46]){
+    const pod=soft(body,'Folded hip-mounted dust shield',seal,x,.63,.252,.33,.22,.60,.10);
+    pod.rotation.y=Math.sign(x)*.28;
+    tile(body,'Hip pod root seal',graphite,x,.526,.229,.29,.105,.39);
   }
+  const head=new THREE.Group();
+  head.name='Low swept sensor yoke';head.position.set(-.162,.571,.568);body.add(head);
+  soft(head,'Protected down-looking sensor brow',graphite,0,.001,.062,.529,.202,.259,.074);
+  for(const x of [-.126,.111]){
+    soft(head,'Recessed survey camera',blueLens,x,-.012,.191,.132,.082,.045,.021);
+  }
+  const status=tile(body,'Mode lamp',signal,-.39,.793,.182,.112,.031,.039);
+  tile(body,'Caution marking',label,.390,.648,.459,.031,.076,.066);
+  for(const z of [-.44,-.266,-.091])tile(body,'Cargo spine service seam',graphite,-.032,.882,z,.269,.018,.033);
+
   const legGroup=new THREE.Group();legGroup.name='Grounded four support legs';rover.add(legGroup);
   const legs=[];
-  const upper=new THREE.CylinderGeometry(.064,.093,1,10);
-  const lower=new THREE.CylinderGeometry(.044,.060,1,10);
-  const joint=new THREE.SphereGeometry(.097,10,7);
-  const footG=new RoundedBoxGeometry(.251,.092,.322,2,.035);
-  const shoeG=new RoundedBoxGeometry(.275,.025,.356,1,.012);
+  const upper=new THREE.CylinderGeometry(.057,.091,1,8);
+  const lower=new THREE.CylinderGeometry(.044,.065,1,8);
+  const joint=new THREE.SphereGeometry(.099,8,6);
+  const shield=new THREE.CylinderGeometry(.084,.111,1,8,1);
+  const footG=new RoundedBoxGeometry(.283,.084,.331,1,.032);
+  const shoeG=new RoundedBoxGeometry(.292,.026,.363,1,.011);
   const up=new THREE.Vector3(0,1,0), delta=new THREE.Vector3();
   function bar(mesh,a,b){
     delta.subVectors(b,a);
@@ -251,23 +260,41 @@ export function createMarsStationSurveyor(sampleTerrain=null) {
   }
   for(const sx of [-1,1])for(const sz of [-1,1]){
     const rest=new THREE.Vector3(sx*.743,0,sz*.686);
-    const hip=new THREE.Vector3(sx*.492,.607,sz*.456);
+    const hip=new THREE.Vector3(sx*.476,.551,sz*.385);
     part(legGroup,'Sealed hip pivot',joint,graphite,...hip.toArray());
     const a=part(legGroup,'Dust-resistant actuator',upper,graphite,0,0,0);
+    const armor=part(legGroup,'Light actuator gaiter',shield,ceramic,0,0,0);
     const b=part(legGroup,'Protected lower strut',lower,dark,0,0,0);
-    const j=part(legGroup,'Low knee pivot',joint,dark,0,0,0);
+    const j=part(legGroup,'Low knee pivot',joint,seal,0,0,0);
     const f=new THREE.Group();
     f.name='Survey ground shoe';legGroup.add(f);
     part(f,'Ceramic shoe top',footG,graphite,0,.057,0);
     part(f,'Grippy segmented sole',shoeG,dark,0,.013,0);
-    legs.push({rest,hip,a,b,j,f,knee:new THREE.Vector3(),foot:new THREE.Vector3()});
+    legs.push({rest,hip,a,armor,b,j,f,knee:new THREE.Vector3(),foot:new THREE.Vector3(),
+      gaiterStart:new THREE.Vector3(),gaiterEnd:new THREE.Vector3()});
   }
-  function update({time=0,dt=0,scanning=0,near=false,reduced=false}={}){
+
+  // The broad split scoop and open knuckle are field-sampling tools. They
+  // only animate cosmetically: no new interaction, movement, rays or tasks.
+  const sampler=new THREE.Group();sampler.name='Articulated regolith sample linkage';rover.add(sampler);
+  const pivot=new THREE.Vector3(.307,.552,.494);
+  part(sampler,'Sampler shoulder pivot',joint,seal,...pivot.toArray());
+  const boomGeo=new THREE.BoxGeometry(.119,1,.097);
+  const shaftGeo=new THREE.BoxGeometry(.094,1,.075);
+  const upperBoom=part(sampler,'Boxed folded sampler boom',boomGeo,ceramic,0,0,0);
+  const lowerBoom=part(sampler,'Telescoping sample link',shaftGeo,graphite,0,0,0);
+  const elbow=part(sampler,'Sampler visible elbow',joint,amber,0,0,0);
+  const tip=new THREE.Group();tip.name='Flat ceramic sample scoop';sampler.add(tip);
+  soft(tip,'Flat stainless sieve shoe',seal,0,-.044,.046,.226,.06,.19,.021);
+  for(const x of [-.081,0,.081]){
+    const blade=tile(tip,'Squared sample rake tine',ceramic,x,-.070,.137,.039,.052,.15);
+    blade.rotation.x=-.20;
+  }
+  const mid=new THREE.Vector3(),tool=new THREE.Vector3();
+  function update({time=0,dt=0,bonded=false,scanning=0,near=false,reduced=false}={}){
     const angle=rover.rotation.y,c=Math.cos(angle),s=Math.sin(angle);
     for(const leg of legs){
-      const { rest,hip,foot,knee,a,b,j,f }=leg;
-      // Mission unit is stationed, not a walking animal. All four contact
-      // soles follow real ground without fake idle stepping or root changes.
+      const { rest,hip,foot,knee,a,armor,b,j,f,gaiterStart,gaiterEnd }=leg;
       let terrainY=0;
       if(sampleTerrain){
         const worldX=rover.position.x+rest.x*c+rest.z*s;
@@ -276,12 +303,30 @@ export function createMarsStationSurveyor(sampleTerrain=null) {
         if(Number.isFinite(y))terrainY=THREE.MathUtils.clamp(y-rover.position.y,-.31,.31);
       }
       f.position.set(rest.x,terrainY+.002,rest.z);
-      foot.copy(f.position);foot.y+=.127;
-      knee.set(rest.x*.94,.305+terrainY*.58,rest.z*.84);
+      foot.copy(f.position);foot.y+=.122;
+      knee.set(rest.x*.94,.289+terrainY*.58,rest.z*.84);
       j.position.copy(knee);
       bar(a,hip,knee);bar(b,knee,foot);
+      bar(armor,gaiterStart.copy(hip).lerp(knee,.17),gaiterEnd.copy(hip).lerp(knee,.69));
     }
     const boost=THREE.MathUtils.clamp(Number(scanning)||0,0,1);
+    const work=near?THREE.MathUtils.smoothstep(boost,.04,.89):0;
+    const neutralPose=reduced?0:Math.sin(time*.94);
+    const inspect=(bonded?.13:.08)*neutralPose;
+    head.rotation.y=work*.095+(1-work)*inspect;
+    head.rotation.x=.075+work*.26;
+    // One continuously folded-to-extended stroke. The scoop retains
+    // mechanical clearance even over slopes; the terrain sample is a visual
+    // pose guard, not a collision query or changed quest distance.
+    mid.set(.412+work*.074,.436-.137*work,.573+.401*work);
+    tool.set(.281+work*.224,.414-.229*work,.570+.743*work);
+    if(sampleTerrain){
+      const y=sampleTerrain(rover.position.x+tool.x*c+tool.z*s,rover.position.z-tool.x*s+tool.z*c);
+      if(Number.isFinite(y))tool.y=Math.max(tool.y,y-rover.position.y+.095);
+    }
+    if(!reduced)mid.x+=.021*work*Math.sin(time*1.2);
+    elbow.position.copy(mid);tip.position.copy(tool);tip.rotation.x=.28-.51*work;
+    bar(upperBoom,pivot,mid);bar(lowerBoom,mid,tool);
     status.material.color.setHex(boost>.15?0xd3a675:0x819496);
     status.visible=near||boost>.05||reduced||Math.cos(time*.75)>.38;
     rover.userData.lastDelta=dt;

@@ -154,3 +154,105 @@ for(const t of [target('earth'),target('moon','sol',false,true),target('mars','p
 console.log({oldStation:tally(a.base.getObjectByName('Twin arc observatory')),
  newStation:tally(b.base.getObjectByName('Twin arc observatory')),oldRover:tally(o),newRover:tally(r)});
 console.log('PASS · Mars daylight collectors and civilian field within sealed station; exact collision and quest anchors, unchanged robot stance and surrounding worlds');
+
+// The service capsule consumes only its original east pier collision
+// envelope. All vegetation stays inside the closed geometry.
+const nursery=b.base.getObjectByName('Mars / N1 sealed nursery & survey service');
+assert.ok(nursery,'native visible nursery at the main Mars station');
+const center=nursery.getWorldPosition(new THREE.Vector3());
+const pier=b.base.userData.obstacles.find(o=>o.kind==='station-pier'&&Math.hypot(o.x-center.x,o.z-center.z)<.001);
+assert.ok(pier && pier.r===.96);
+assert.ok(center.x-pier.r>10.9,'the structure is outside the closed airlock route on the opposite side');
+const forward=new THREE.Vector3(0,0,1).applyQuaternion(nursery.getWorldQuaternion(new THREE.Quaternion()));
+const roverDirection=new THREE.Vector3(r.position.x-center.x,0,r.position.z-center.z).normalize();
+assert.ok(forward.dot(roverDirection)>.999);
+const pane=nursery.getObjectByName('Single low-reflection viewing pane');
+assert.ok(pane.material.transparent && pane.material.opacity<=.09 && pane.material.depthTest);
+const plantSamples=[];
+let raisedTriangles=0,datumCount=0;
+const localM=new THREE.Matrix4(),vector=new THREE.Vector3();
+nursery.updateWorldMatrix(true,true);
+nursery.traverse(m=>{
+ if(!m.isMesh)return;
+ const vertices=m.geometry.getAttribute('position');
+ if(m.name.startsWith('Flush')){
+  datumCount++;
+  for(let i=0;i<vertices.count;i++){
+   m.localToWorld(vector.fromBufferAttribute(vertices,i));
+   assert.ok(Math.abs(vector.y-b.terrain(vector.x,vector.z)-.018)<2e-6,'terrain-conformed markings only');
+  }
+  const ray=new THREE.Raycaster(m.localToWorld(new THREE.Vector3(.04,4,1.14)),new THREE.Vector3(0,-1,0));
+  if(m.name.includes('berth'))assert.ok(ray.intersectObject(m).length>0,'correctly oriented ground face');
+  return;
+ }
+ raisedTriangles+=(m.geometry.index?.count??vertices.count)/3*(m.count||1);
+ for(let instance=0;instance<(m.isInstancedMesh?m.count:1);instance++){
+  if(m.isInstancedMesh)m.getMatrixAt(instance,localM);
+  for(let i=0;i<vertices.count;i++){
+   vector.fromBufferAttribute(vertices,i);
+   if(m.isInstancedMesh)vector.applyMatrix4(localM);
+   m.localToWorld(vector);
+   assert.ok(Math.hypot(vector.x-center.x,vector.z-center.z)<pier.r-.004,'all raised geometry is in existing pier footprint');
+   assert.ok(vector.y<=pier.yMax+.001 && vector.y>=pier.yMin-.001);
+   if(m.name.startsWith('Nursery /')){
+    pane.parent.worldToLocal(vector);
+    assert.ok(Math.abs(vector.x)<.571&&vector.z>.01-.35&&vector.z<.353&&vector.y>.66&&vector.y<1.52,
+       'live-model leaf passes geometry check inside sealed capsule');
+   }
+  }
+  if(m.name.startsWith('Nursery /'))
+   plantSamples.push(new THREE.Vector3().setFromMatrixPosition(localM).toArray());
+ }
+});
+assert.equal(datumCount,3);
+assert.equal(plantSamples.length,49,'all intended plant instances are populated');
+assert.equal(new Set(plantSamples.map(p=>p.join(','))).size,49);
+assert.ok(raisedTriangles<3800,'closed nursery geometry budget');
+assert.ok(nursery.getObjectByName('Civilian forming edge / sealed crop cassette').material.forceSinglePass);
+assert.ok(nursery.getObjectByName('Recessed sample parcel slot'));
+
+// The native task robot is still stationary, and its actual scan-state
+// reaches, folds and surveys against the same terrain, without time-motion
+// in reduced effects. It cannot translate the station or replace Beta units.
+const sampler=r.getObjectByName('Articulated regolith sample linkage');
+const scoop=r.getObjectByName('Flat ceramic sample scoop');
+const yoke=r.getObjectByName('Low swept sensor yoke');
+const capture=()=>[scoop.position.toArray(),yoke.rotation.toArray(),r.position.toArray()];
+const far={x:r.position.x+20,z:r.position.z,altitude:0,flying:false};
+const near={x:r.position.x+.5,z:r.position.z+2.7,altitude:0,flying:false};
+const animate=(scan,who,t,reduce=true)=>b.field.update({...b.survey,navigate:null,scan,step:2},who,t,.016,reduce);
+animate(0,near,0);
+const parked=capture();
+animate(.96,near,5);
+const collecting=capture();
+assert.ok(collecting[0][2]-parked[0][2]>.65);
+assert.ok(parked[0][1]-collecting[0][1]>.09);
+assert.ok(collecting[1][0]-parked[1][0]>.22);
+assert.deepEqual(collecting[2],parked[2]);
+animate(.96,near,61);
+assert.deepEqual(capture(),collecting,'same scan pose under reduced effects, independent of time');
+animate(.96,far,61);
+assert.deepEqual(scoop.position.toArray(),parked[0],'no extended tool when only a distant scan animates');
+const point=new THREE.Vector3();
+for(const heading of Array.from({length:24},(_,i)=>i/24*Math.PI*2)){
+ const player={...near,x:r.position.x+4*Math.sin(heading),z:r.position.z+4*Math.cos(heading)};
+ for(const scan of [0,.11,.37,.63,.96]){
+  animate(scan,player,24);
+  r.updateWorldMatrix(true,true);
+  for(const foot of r.getObjectByName('Grounded four support legs').children.filter(q=>q.name==='Survey ground shoe')){
+   foot.getWorldPosition(point);assert.ok(Math.abs(point.y-b.terrain(point.x,point.z))<.007);
+  }
+  for(const m of scoop.children){
+   const geo=m.geometry.attributes.position;
+   for(let j=0;j<geo.count;j++){
+    m.localToWorld(point.fromBufferAttribute(geo,j));
+    assert.ok(point.y>b.terrain(point.x,point.z)-.012,'sampling tool clears native terrain');
+   }
+  }
+ }
+}
+assert.ok(sampler.children.length>=5);
+for(const t of [target('earth'),target('moon','sol',false,true),target('mars','proc-orion',true),target('mars','sol',true)]){
+ assert.ok(!setup(t,false).base.getObjectByName(nursery.name));
+}
+console.log('PASS · exact east-pier envelope, sealed 49-leaf cassette, grazing field/berth, true canon rover scan pose & 120 terrain envelopes; no behavior or route changes');

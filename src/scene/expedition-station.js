@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import { blade, portFinishes, solid, twinArc } from './port-forms.js';
 import { installMarsEcoHabitat, marsHabitatFootingFinishes, MARS_PRESSURE_LIGHT } from './mars-post.js';
 
+import { installMarsEcoService } from './mars-eco-service.js';
+import { createSurvey } from '../aurora-survey.js';
+
 export function resolveStationArchetype(biome) {
   if (!biome || typeof biome !== 'object') return 'biosphere';
   const name = String(biome.name || '').toLowerCase();
@@ -65,12 +68,13 @@ export function createExpeditionStation(seed, terrainHeight, biome = null, { mar
   template.removeFromParent();
   const piers=supports(template.name,template.geometry,template.material);
   const transform=new THREE.Matrix4();
-  let rearFoot;
+  let rearFoot, serviceFoot;
   for (const [i,a] of angles.entries()) {
     const x=Math.sin(a)*4.22,z=Math.cos(a)*4.22*.83;
     const world=hall.localToWorld(new THREE.Vector3(x,0,z));
     const bottom=height(world.x,world.z)-world.y;
     obstacle(world.x,world.z,.96,3.8,'station-pier');
+    if (i===0) serviceFoot={x,z,bottom,world};
     if (i===1) rearFoot={x,z,bottom};
     // Feet sit at the local terrain height. Stretch only the vertical
     // axis of the blade to keep its upper tangent inside the hull.
@@ -81,8 +85,13 @@ export function createExpeditionStation(seed, terrainHeight, biome = null, { mar
       .scale(new THREE.Vector3(1,(rise-bottom)/rise,1)).setPosition(x,bottom+.08,z));
   }
   let slit;
-  if(marsHabitat) slit=installMarsEcoHabitat(hall,rearFoot);
-  else {
+  if(marsHabitat) {
+    slit=installMarsEcoHabitat(hall,rearFoot);
+    const surveyor=createSurvey({id:'mars',systemId:'sol',seed},new Set()).sites.find(site=>site.type==='warden');
+    const {x,z,bottom,world}=serviceFoot;
+    installMarsEcoService(hall,{x,z,bottom,
+      yaw:Math.atan2(surveyor.x-world.x,surveyor.z-world.z)-hall.rotation.y,sampleGround:height});
+  } else {
     lens(hall,f.pearl,0,3.38,0,5.92,.67,3.57);
     lens(hall,f.glass,0,3.98,0,5.91,.96,3.50);
     const roof=new THREE.Group();
