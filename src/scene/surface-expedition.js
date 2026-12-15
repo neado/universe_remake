@@ -143,6 +143,14 @@ const MILLER_ICE_SHELF = {
   rockColor: '#365871', basaltColor: '#4f7894', crystalColor: '#93edff',
 };
 
+// Europa II is a landable ice ocean in Orion, not Jupiter's airless moon.
+const ORION_PACK_ICE = {
+  name: 'orion-pack-ice', airless: false, skyBody: 'none', floraStyle: 'crystal-blades',
+  zenith: [0.012, 0.035, 0.092], midSky: [0.065, 0.21, 0.34], horizon: [0.46, 0.81, 0.84],
+  fog: '#6994ab', groundLow: '#16395b', groundMid: '#82b9d1', groundHigh: '#e9f8ff',
+  rockColor: '#334f69', basaltColor: '#527492', crystalColor: '#86efec',
+};
+
 const EXPEDITION_BIOMES = [
   // Preserve procedural rust-canyon worlds, including their fictitious ring.
   // Only the real Mars preset owns the dusty corridor and Phobos / Deimos.
@@ -187,6 +195,7 @@ export function getExpeditionBiome(seed, isMars = null) {
   const parts = text.split(':');
   // Only the final token identifies the destination; earlier tokens can be user input.
   const target = parts.at(-1);
+  if (!isMars && parts.length > 1 && target === 'ori-ice') return ORION_PACK_ICE;
   if (!isMars && parts.length > 1 && (target === 'gargantua-miller' || target === 'bh-ice')) return MILLER_ICE_SHELF;
   for (let i = parts.length - 1; i >= 1; i -= 1) {
     // An explicit non-Mars target (including a generated namesake) overrides
