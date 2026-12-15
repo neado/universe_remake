@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { EDMUNDS_HIGH_DESERT } from './edmunds-desert.js';
 
 const TAU = Math.PI * 2;
 // Simulated local near-ground conditions. Mars's thin atmosphere can carry
@@ -33,16 +34,16 @@ export function createExpeditionWeather(seed, biome = {}) {
   }
 
   const style = biome?.floraStyle ?? '';
-  const martian = style === 'martian-canyon' || String(biome?.name).includes('mars');
+  const dusty = biome === EDMUNDS_HIGH_DESERT || style === 'martian-canyon' || String(biome?.name).includes('mars');
   const icy = style === 'crystal-blades' || /cryo|ice|europa|neptune|uranus/i.test(String(biome?.name));
-  const kind = martian ? 'dust' : icy ? 'snow' : 'rain';
+  const kind = dusty ? 'dust' : icy ? 'snow' : 'rain';
   const rand = rngFor(seed);
   const cap = 900;
   const streakGeo = kind === 'rain'
     ? new THREE.BoxGeometry(0.018, 0.72, 0.018)
     : new THREE.IcosahedronGeometry(kind === 'snow' ? 0.075 : 0.055, 0);
   const particleMaterial = new THREE.MeshBasicMaterial({
-    color: martian ? '#c77c53' : icy ? '#c9f2ff' : '#a9d9ed',
+    color: dusty ? '#c77c53' : icy ? '#c9f2ff' : '#a9d9ed',
     transparent: true, opacity: 0, depthWrite: false,
     blending: THREE.NormalBlending,
   });
@@ -130,7 +131,7 @@ export function createExpeditionWeather(seed, biome = {}) {
     const maxByQuality = reduced ? 105 : Math.round(cap * (0.16 + 0.84 * quality));
     const visibleCount = Math.round(maxByQuality * intensity);
     // Keep volumetric particles close to the moving explorer, with downward rain/snow
-    // and low, wind-driven Martian dust. No screen-space overlay or random flicker.
+    // and low, wind-driven desert dust. No screen-space overlay or random flicker.
     // Reduced-motion opt-in shows a settled dust field rather than blasting
     // it past the camera. The existing Auto simulation is unmodified.
     const particleDt = localPreview && reduced ? 0 : dt;
@@ -162,8 +163,8 @@ export function createExpeditionWeather(seed, biome = {}) {
 
     let label = labels(clouds);
     if (mode === 'clear' && clouds < 0.12) label = '晴风';
-    if (mode === 'storm' && clouds > 0.82) label = martian ? '沙尘暴' : '强风暴';
-    if (martian && clouds > 0.38) label = clouds > 0.78 ? '沙尘暴' : '风沙';
+    if (mode === 'storm' && clouds > 0.82) label = dusty ? '沙尘暴' : '强风暴';
+    if (dusty && clouds > 0.38) label = clouds > 0.78 ? '沙尘暴' : '风沙';
     if (icy && clouds > 0.42) label = clouds > 0.78 ? '暴雪' : '风雪';
     return { label, wind, clouds, fog, dim };
   };

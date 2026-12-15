@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { EDMUNDS_HIGH_DESERT } from './edmunds-desert.js';
 import { createLandingGrid } from './landing-grid.js';
 import {
   MARTIAN_MOONS, martianSurfaceSkyGLSL,
@@ -241,6 +242,7 @@ function resolveSiteBiome(text, parts, isMars) {
   if (!isMars && parts.length > 1 && target === 'ori-ice') return ORION_PACK_ICE;
   if (!isMars && parts.length > 1 && target === 'proxima-d') return PROXIMA_D_REGOLITH;
   if (!isMars && parts.length > 1 && (target === 'gargantua-miller' || target === 'bh-ice')) return MILLER_ICE_SHELF;
+  if (!isMars && parts.length > 1 && target === 'gargantua-edmunds') return EDMUNDS_HIGH_DESERT;
   for (let i = parts.length - 1; i >= 1; i -= 1) {
     // An explicit non-Mars target (including a generated namesake) overrides
     // a 'mars' token in the user's seed. Legacy seed-only Mars lookups still work.

@@ -10,6 +10,7 @@
  * 零外部贴图、零每帧对象分配（0 GC），完整支持 reduced 减弱动态模式。
  */
 import * as THREE from 'three';
+import { EDMUNDS_HIGH_DESERT } from './edmunds-desert.js';
 import { isSolarSystemWorld } from '../aurora-survey.js';
 import { createAuroraFauna } from './aurora-fauna.js';
 
@@ -34,8 +35,8 @@ export function resolveWildlifeRoster(biome, seedOrTarget = '') {
       { kind: 'solar-drone', artificial: true, label: '高空气象遥测艇 Gamma', homeX: 3.2, homeZ: -31.2, orbitR: 5.0, speed: 0.21, accent },
     ];
   }
-  // 2) 系外无大气死星：保持科学理性，仅部署人造勘测浮游艇
-  if (biome?.airless && biome?.floraStyle !== 'crystal-blades') {
+  // 2) 系外无大气死星和埃德蒙兹荒漠前哨保留两艘自主勘测艇。
+  if (biome === EDMUNDS_HIGH_DESERT || (biome?.airless && biome?.floraStyle !== 'crystal-blades')) {
     return [
       { kind: 'solar-drone', artificial: true, label: '深空自主勘测艇 Alpha', homeX: 16, homeZ: -3.5, orbitR: 4.5, speed: 0.28, accent },
       { kind: 'solar-drone', artificial: true, label: '深空自主勘测艇 Beta', homeX: -15, homeZ: -17, orbitR: 5.2, speed: -0.24, accent },
