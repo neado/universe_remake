@@ -73,5 +73,5 @@ export function createIoPelePlume(radius, sunUniform) {
   });
   const mesh=new THREE.Mesh(geometry,material);
   mesh.name='io-pele-ballistic-canopy';
-  return {mesh,update(time){ t.value=Number.isFinite(time)?time:0; }};
+  return {mesh,update(time,reduced){ if (!reduced && Number.isFinite(time)) t.value=time; }};
 }

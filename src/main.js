@@ -1339,6 +1339,7 @@ function enterSurface(target = null) {
     name: displayName,
     rawName: target.name,
     visualBody: { id: target.id, color: target.color ?? 0x9fa3b3, material: isMoon ? 'rocky' : target.material, kind: target.kind },
+    ...(isMoon && target.id === 'io' ? { systemId:target.systemId ?? state.systemSpec?.id, parentId:target.parentId } : {}),
     seed: `${state.seed}:${target.id}`,
     procedural,
     isMoon,

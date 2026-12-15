@@ -74,6 +74,22 @@ import {
   createScanPulseEffect,
 } from './scene/surface-expedition.js';
 
+const SOLAR_IO_PARENT = SOLAR_BODIES.find(body => body.id === 'jupiter');
+const SOLAR_IO = SOLAR_IO_PARENT.moons.find(moon => moon.id === 'io');
+
+function naturalIoOrbit(raw, state) {
+  const body = raw?.body ?? raw;
+  if (body?.id !== 'io' || raw?.isStar || body.isStar
+      || !Boolean(raw?.isMoon ?? body.isMoon ?? state.selectedMoon ?? (body === SOLAR_IO))) return false;
+  const system = state.systemSpec;
+  const selectedParent = raw?.parentId ?? body.parentId ?? state.selectedPlanet ?? state.selectedSystemPlanet;
+  return isSolarIo(body, {
+    target:raw, system, parentId:selectedParent,
+    procedural:state.procedural || state.scaleId === 7,
+    canonical:!system?.planets && (body === SOLAR_IO || state.selectedMoon === 'io' && selectedParent === 'jupiter'),
+  });
+}
+
 const TAU = Math.PI * 2;
 const clamp = THREE.MathUtils.clamp;
 const mix = THREE.MathUtils.lerp;
@@ -1112,7 +1128,7 @@ function planetMesh(body, displayRadius) {
   return mesh(new THREE.SphereGeometry(displayRadius, body.id === 'jupiter' ? 128 : 96, body.id === 'jupiter' ? 88 : 64), material);
 }
 
-function satelliteMesh(body, displayRadius) {
+function satelliteMesh(body, displayRadius, trueIo = false) {
   const outer = resolveOuterSurface(body);
   if (outer) return mesh(new THREE.SphereGeometry(displayRadius, 64, 40), createOuterMaterial(outer));
   // 0=Io, 1=Europa, 2=Ganymede, 3=Callisto, 4=Luna/Generic, 5=Enceladus, 6=Titan, 7=Iapetus, 8=Mimas, 9=Triton
@@ -1121,7 +1137,6 @@ function satelliteMesh(body, displayRadius) {
     enceladus: 5, titan: 6, iapetus: 7, mimas: 8, triton: 9,
   };
   const kind = kindMap[body.id] ?? 4;
-  const trueIo = isSolarIo(body);
   const material = new THREE.ShaderMaterial({
     uniforms: { uTint: { value: new THREE.Color(body.color) }, uLunar: { value: body.id === 'moon' }, uKind: { value: kind }, uLight: { value: new THREE.Vector3(1, 0, 0) } },
     vertexShader: `
@@ -1301,7 +1316,7 @@ function satelliteMesh(body, displayRadius) {
   const geo = new THREE.SphereGeometry(displayRadius, detailed ? 88 : 36, detailed ? 60 : 26);
   applyIrregularMoonGeometry(geo, body.id, displayRadius);
   const m = mesh(geo, material);
-  attachSatellitePhenomena(body, m, displayRadius);
+  attachSatellitePhenomena(body, m, displayRadius, trueIo);
   upgradeSatellitePhenomena(body, m, displayRadius);
   return m;
 }
@@ -2099,7 +2114,7 @@ export class AtlasScene {
     const systemKey = systemSpec?.id ?? null;
     const systemStarColor = systemSpec?.star?.color;
     const orbitBodyKey = view === 'orbit'
-      ? `${state.orbitBody?.id ?? state.selectedMoon ?? state.selectedPlanet ?? 'mars'}:${state.orbitBody?.isMoon ? 'm' : 'p'}:${state.orbitBody?.isStar ? 's' : 'b'}`
+      ? `${state.orbitBody?.id ?? state.selectedMoon ?? state.selectedPlanet ?? 'mars'}:${state.orbitBody?.isMoon ? 'm' : 'p'}:${state.orbitBody?.isStar ? 's' : 'b'}${naturalIoOrbit(state.orbitBody, state) ? ':natural-io' : ''}`
       : null;
     if (view === this.view && scale === this.scale && seed === this.seed && signature === this.markerSignature
       && galaxy === this.galaxy && systemPlanets === this.systemPlanets
@@ -2364,7 +2379,11 @@ export class AtlasScene {
               : body.id === 'uranus'
                 ? body.radius * (2.15 + moonIndex * .48)
                 : body.radius * (2.3 + moonIndex * .58);
-          const moonMesh = satelliteMesh(moon, moon.radius);
+          const trueIo = isSolarIo(moon, {
+            system:systemSpec, parent:body, procedural,
+            canonical:!procedural && body === SOLAR_IO_PARENT && moon === SOLAR_IO,
+          });
+          const moonMesh = satelliteMesh(moon, moon.radius, trueIo);
           moonMesh.userData.hit = { type: 'moon', id: moon.id };
           moonLayer.add(moonMesh);
           picks.push(moonMesh);
@@ -2587,8 +2606,7 @@ export class AtlasScene {
     const weather = createExpeditionWeather(this.seed, biome);
     const groundDetail = createTerrainDetail(this.seed, biome, terrainHeight);
     this.scene.add(groundDetail.group);
-    const body = this.state.surfaceTarget?.visualBody ?? SOLAR_BODIES.find(item => item.id === 'mars');
-    const globe = this.state.surfaceTarget?.isMoon ? satelliteMesh(body, 1) : planetMesh(body, 1);
+    const globe = this.createApproachGlobe(target);
     const enableShadow = (obj) => obj.traverse((child) => {
       if (child.isMesh) { child.castShadow = true; child.receiveShadow = true; }
     });
@@ -2613,6 +2631,7 @@ export class AtlasScene {
     this.data = {
       lunarLink, lunarCar, grains,
       terrain, props, sky, clouds, field, course, player, pilot, cabin, stars, biome, biomeFogColor, fadeDock,
+      updateApproachIoPlume:globe.userData.updateIoPlume,
       surfaceAmbient, approach, ecology, weather, wildlife, cloudTint: new THREE.Vector3(...biome.horizon),
       padHeight: terrainHeight(0, 7, this.seed), contact: groundContact(this.scene, this.seed),
       spores, scanPulse, colonyBase, groundDetail, surfaceLight, stride: 0, previousX: null, previousZ: null,
@@ -2621,10 +2640,23 @@ export class AtlasScene {
     };
   }
 
+  createApproachGlobe(target) {
+    const body = target?.visualBody ?? SOLAR_BODIES.find(item => item.id === 'mars');
+    if (!target?.isMoon) return planetMesh(body, 1);
+    const system = this.state.systemSpec;
+    const parentId = target.parentId ?? body.parentId ?? this.state.selectedPlanet ?? this.state.selectedSystemPlanet;
+    const trueIo = isSolarIo(body, {
+      target, system, parentId, procedural:this.state.procedural || this.state.scaleId === 7,
+      canonical:!system?.planets && (body === SOLAR_IO || this.state.selectedMoon === 'io' && parentId === 'jupiter'),
+    });
+    return satelliteMesh(body, 1, trueIo);
+  }
+
   createOrbitStage(rawBody, originX, originZ) {
     const body = rawBody?.body ?? rawBody;
     const isStar = Boolean(rawBody?.isStar || body?.isStar || String(body?.id || '').endsWith('-star'));
-    const isMoon = !isStar && Boolean(rawBody?.isMoon ?? this.state.selectedMoon);
+    const isMoon = !isStar && Boolean(rawBody?.isMoon ?? (body?.id === 'io' ? body.isMoon : undefined)
+      ?? this.state.selectedMoon ?? (body === SOLAR_IO));
     const catalogPlanets = this.state.systemSpec?.planets ?? SOLAR_BODIES;
     let parentBody = null;
     if (isMoon) {
@@ -2655,7 +2687,12 @@ export class AtlasScene {
       airless,
       wonderSpec,
       createPlanetMesh: planetMesh,
-      createSatelliteMesh: satelliteMesh,
+      createSatelliteMesh: (moon, radius) => satelliteMesh(moon, radius,
+        isMoon ? naturalIoOrbit(rawBody, this.state) : isSolarIo(moon, {
+          system:this.state.systemSpec, parent:body, procedural:rawBody?.procedural || this.state.procedural || this.state.scaleId === 7,
+          canonical:catalogPlanets === SOLAR_BODIES && body === SOLAR_IO_PARENT && moon === SOLAR_IO,
+          target:rawBody?.systemId == null ? null : {systemId:rawBody.systemId},
+        })),
     });
   }
 
@@ -2707,8 +2744,9 @@ export class AtlasScene {
   prepareOrbitPreview(target) {
     const chase = this.view === 'orbit' ? this.state.player.camera === 'third' : this.state?.warpCamera === 'third';
     const prepared = this.orbitPreview;
+    const ioNatural = naturalIoOrbit(target, this.state);
     if (prepared && target && prepared.target.id === target.id && prepared.target.systemId === target.systemId
-        && prepared.target.body === target.body && prepared.chase === chase) {
+        && prepared.target.body === target.body && prepared.chase === chase && !!prepared.ioNatural === ioNatural) {
       // The launch command resolves a new destination wrapper around the
       // same catalog body. Keep the program references and transfer once.
       prepared.target = target;
@@ -2720,7 +2758,7 @@ export class AtlasScene {
     const previous = renderer.getRenderTarget();
     try {
       const stage = this.createOrbitStage(target, 0, 0);
-      const preview = { target, stage, chase, programs: [] };
+      const preview = { target, stage, chase, ioNatural, programs: [] };
       this.orbitPreview = preview;
       const lighting = new THREE.Scene();
       const sun = stage.sunDir;
@@ -2785,7 +2823,8 @@ export class AtlasScene {
   takeOrbitStage(target, originX, originZ) {
     // A surface launch must preserve its local X/Z, unlike a direct warp.
     const preview = this.orbitPreview;
-    if (preview && preview.target === target && originX === 0 && originZ === 0) {
+    if (preview && preview.target === target && originX === 0 && originZ === 0
+        && !!preview.ioNatural === naturalIoOrbit(target, this.state)) {
       this.orbitPreview = null;
       return preview.stage;
     }
@@ -3899,6 +3938,7 @@ export class AtlasScene {
         moon.model.position.set(object.position.x + Math.cos(moonAngle) * moon.orbitalRadius, object.position.y + Math.sin(moonAngle) * moon.orbitalRadius * .16, object.position.z + Math.sin(moonAngle) * moon.orbitalRadius * Math.sqrt(1 - .16 ** 2));
         moon.model.material.uniforms.uLight.value.copy(moon.model.position).negate().normalize();
         moon.model.userData.updatePhenomena?.(this.solarTime);
+        moon.model.userData.updateIoPlume?.(this.solarTime, this.state.reduceEffects || this.state.userReducedMotion);
         moon.model.userData.updateExtendedPhenomena?.(this.solarTime, moon.model.material.uniforms.uLight.value);
         moon.orbit.position.copy(object.position);
       }
@@ -4181,6 +4221,7 @@ export class AtlasScene {
     ).multiplyScalar((1 - conditions.dim * .6) * (1 - night * .88));
     if (dust) this.scene.fog.color.copy(bf).multiplyScalar((1 - conditions.dim * .6) * (1 - night * .88));
     approach.update(altitude, this.scene.fog.color, quality);
+    this.data.updateApproachIoPlume?.(this.time, this.state.reduceEffects || this.state.userReducedMotion);
     for (let i = 0; i < clouds.length; i++) {
       const cloud = clouds[i];
       cloud.material.uniforms.uTime.value = artTime;
@@ -4303,7 +4344,7 @@ export class AtlasScene {
       // Physical dolly plus optical scale matching. With R up to 1800, a
       // 600-unit dolly alone would start almost at the final angular size.
       grandOrbit.group.scale.setScalar(magnification);
-      grandOrbit.update(this.time, dt, this._orbitShipPos);
+      grandOrbit.update(this.time, dt, this._orbitShipPos, this.state.reduceEffects || this.state.userReducedMotion);
       const sky = this.data.orbitSky;
       if (sky) {
         sky.scale.setScalar(1 / magnification);

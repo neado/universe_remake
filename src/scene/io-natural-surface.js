@@ -2,9 +2,16 @@ export const IO_RADIUS_KM = 1821.5;
 export const IO_PELE = Object.freeze({ latitude: -18.71, longitudeWest: 255.28, plumeHeightKm: 300, falloutRadiusKm: 650 });
 export const IO_PILLAN = Object.freeze({ latitude: -12.30, longitudeWest: 243.29, darkDepositRadiusKm: 200 });
 
-export function isSolarIo(moon) {
-  return moon?.id === 'io' && !moon.procedural &&
-    (!moon.systemId || moon.systemId === 'sol') && (!moon.parentId || moon.parentId === 'jupiter');
+// Absence of metadata is not proof of Sol. Only the caller that owns the
+// atlas catalog or its selected route can establish that provenance.
+export function isSolarIo(moon, {target, system, parent, parentId, procedural=false, canonical=false} = {}) {
+  if (moon?.id !== 'io' || (target?.id != null && target.id !== moon.id)
+      || procedural || moon.procedural || target?.procedural || system?.procedural || parent?.procedural) return false;
+  const systems=[moon.systemId,target?.systemId,system?.id,parent?.systemId];
+  const parents=[moon.parentId,target?.parentId,parentId,parent?.id];
+  if (systems.some(id=>id != null && id !== 'sol')
+      || parents.some(id=>id != null && id !== 'jupiter')) return false;
+  return canonical || (systems.includes('sol') && parents.includes('jupiter'));
 }
 
 export function ioDirection({latitude,longitudeWest}) {

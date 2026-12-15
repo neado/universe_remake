@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { isSolarIo } from './io-natural-surface.js';
 import { createIoPelePlume } from './io-pele-plume.js';
 
 /**
@@ -304,13 +303,13 @@ export function createSaturnERingMesh(enceladusOrbitRadius) {
 /**
  * 为卫星挂载天文活动与氛围壳层（火山羽流、南极冰喷泉、磁层极光、厚氮雾霾壳）。
  */
-export function attachSatellitePhenomena(moon, moonMesh, radius) {
+export function attachSatellitePhenomena(moon, moonMesh, radius, naturalIo = false) {
   const updaters = [];
 
-  if (isSolarIo(moon)) {
+  if (naturalIo) {
     const pele = createIoPelePlume(radius, moonMesh.material?.uniforms?.uLight);
     moonMesh.add(pele.mesh);
-    updaters.push(pele.update);
+    moonMesh.userData.updateIoPlume = pele.update;
   } else if (moon.id === 'io') {
     const anchors = [
       [0.18, 0.08, 0.98],

@@ -347,9 +347,11 @@ export function createGrandOrbitStage({
     // A standalone stage may provide only a bare sphere.
     const extended = globe.userData.updateExtendedPhenomena ?? upgradeSatellitePhenomena(spec, globe, radius);
     const vents = globe.userData.updatePhenomena;
-    if (vents || extended) updaters.push(t => {
+    const ioPlume = globe.userData.updateIoPlume;
+    if (vents || extended || ioPlume) updaters.push((t, _ship, _dt, reduceEffects) => {
       vents?.(t);
       extended?.(t, sunDir);
+      ioPlume?.(t, reduceEffects);
     });
   }
   if (isMoon) animateSatellite(body, primary, R);
@@ -493,10 +495,10 @@ export function createGrandOrbitStage({
     }
   });
 
-  function update(time, dt, shipPos = null) {
+  function update(time, dt, shipPos = null, reduceEffects = false) {
     const safeDt = Math.min(Math.max(dt || 0, 0), 0.1);
     for (let i = 0; i < updaters.length; i += 1) {
-      updaters[i](time, shipPos, safeDt);
+      updaters[i](time, shipPos, safeDt, reduceEffects);
     }
   }
 
