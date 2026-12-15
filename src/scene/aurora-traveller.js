@@ -22,6 +22,8 @@ const materials = {
     emissive:'#132842', emissiveIntensity:.26 }),
   champagne: finish.gold,
   canopy: finish.glass,
+  shade: new THREE.MeshStandardMaterial({color:'#143448', metalness:.38, roughness:.24}),
+  weave: new THREE.MeshStandardMaterial({color:'#557083', roughness:.79, metalness:.04}),
   ion: finish.cyan,
   warm: finish.warm,
   bright: finish.hot,
@@ -156,9 +158,13 @@ function canopy(seal = false) {
   return geometry;
 }
 
-function makeHelmet(torso) {
+// The survey rig and the cabin wardrobe stay separate. These hard parts
+// are fictional art direction, not specifications for protective equipment.
+// All kit geometry is local to its moving joint and batched by finish.
+function makeHelmet(torso, kit) {
   const head = pivot(torso, 'Canopy', 0, 0.785, 0.014);
-  head.scale.set(.885,.925,.975);
+  if (kit) head.scale.set(1,.905,1);
+  else head.scale.set(.885,.925,.975);
   const visorRail = (v, radius, finish) => piece(seam(Array.from({ length: 23 }, (_, i) => {
     const point = canopyPoint(.023 + .954 * i / 22, v, true);
     point.z -= .004;
@@ -167,16 +173,36 @@ function makeHelmet(torso) {
   const parts = [
     piece(shell(helmetStations, 32), materials.ceramic),
     piece(canopy(true), materials.flex),
-    piece(canopy(), materials.canopy),
+    piece(canopy(), kit ? materials.shade : materials.canopy),
     visorRail(1, .0022, materials.champagne),
   ];
+  if (kit) {
+    // Continuous sun lip; lower transparent area stays clear of the latch.
+    parts.push(
+      piece(shell([
+        [.143,.165,.152,.006],[.148,.188,.202,-.016],[.160,.185,.196,-.013],
+        [.189,.157,.157,.010],[.218,.120,.118,.028],[.244,.020,.019,.034],
+      ],32,.88),materials.ceramic),
+      visorRail(.015, .0035, materials.flex),
+    );
+    for (const side of SIDES) {
+      for (const [x, radius, width, finish] of [
+        [.180,.053,.022,materials.flex], [.194,.038,.010,materials.champagne],
+        [.201,.030,.008,materials.ceramic],
+      ]) {
+        const bearing = piece(new THREE.CylinderGeometry(radius,radius,width,16),finish,side*x,.029,.026);
+        bearing.rotation.z = Math.PI/2;
+        parts.push(bearing);
+      }
+    }
+  }
   fitArmor(head, parts);
   return head;
 }
 
 // Lock the pelvic ring to the leg roots. A short intermediate joint shares
 // the motion between that ring and the sternum, leaving room for a deep tuck.
-function buildTorso(frame, torso) {
+function buildTorso(frame, torso, kit) {
   const girdle = pivot(frame, 'Pelvic ring');
   const lumbar = pivot(frame, 'Lumbar flexure');
   const pelvis = [
@@ -213,6 +239,31 @@ function buildTorso(frame, torso) {
     armor.push(piece(intake.geometry,materials.canopy),
       piece(intake.edge(.00165,.31,2,15),materials.champagne));
   }
+  if (kit) {
+    // One broad, elliptic lock around the neck. On Mars a textile bellows
+    // bridges the exposed shoulder seam instead of widening the hard ring.
+    armor.push(
+      piece(shell([
+        [.543,.151,.108,.016],[.574,.194,.137,.016],[.597,.198,.147,.012],
+        [.626,.179,.146,.009],[.643,.142,.128,.011],[.678,.092,.081,.013],
+      ],32,.90), kit==='lunar' ? materials.steel : materials.weave),
+      piece(shell([
+        [.607,.160,.130,.009],[.625,.184,.149,.009],[.645,.178,.151,.008],
+        [.655,.167,.146,.010],[.662,.145,.128,.010],
+        [.668,.126,.122,.011],[.682,.125,.121,.012],[.710,.120,.119,.011],
+        [.730,.110,.104,.010],
+      ],32,.92),materials.flex),
+      piece(shell([
+        [.645,.175,.147,.009],[.650,.178,.150,.009],
+        [.658,.175,.149,.009],[.661,.158,.137,.009],
+      ],32,.92),materials.champagne),
+    );
+    // A separate waist diaphragm bends with the lumbar joint, not the chest.
+    abs.push(piece(shell([
+      [.047,.144,.105,.011],[.063,.161,.120,.011],[.092,.164,.122,.010],
+      [.150,.157,.117,.008],[.184,.167,.121,.008],[.217,.150,.110,.007],
+    ],24,.89), materials.flex));
+  }
   fitArmor(girdle,belt);
   fitArmor(lumbar,abs);
   fitArmor(torso,armor);
@@ -225,7 +276,7 @@ function buildTorso(frame, torso) {
 
 // The backbone carries the two vectoring nozzles. Each shoulder blade is
 // driven by its own humerus, so the centre stays still during arm recovery.
-function makeFlightPack(torso) {
+function makeFlightPack(torso, kit) {
   const pack = pivot(torso, 'Twin flight cells', 0, .391, .143);
   const column = [
     [-.238,.014,.009,-.038],[-.219,.058,.031,-.025],[-.175,.081,.049,-.012],
@@ -293,11 +344,27 @@ function makeFlightPack(torso) {
     jet.visible = false;
     jets.push(jet);
   }
+  if (kit === 'martian') {
+    // Removable double dust cassette on the fixed spine. The central
+    // channel and the original thrust indicator are not occluded.
+    for (const side of SIDES) {
+      const x = .045 * side;
+      parts.push(piece(shell([
+        [-.167,.016,.010,.048],[-.139,.026,.028,.058],[-.072,.027,.033,.062],
+        [.046,.025,.032,.058],[.109,.021,.029,.049],[.137,.007,.012,.035],
+      ],16,.65),materials.steel,x));
+      for (const y of [-.094,-.069,-.044,-.019,.006,.031]) {
+        const louvre=piece(new THREE.BoxGeometry(.037,.011,.013),materials.canopy,x,y,.090-y*.025);
+        louvre.rotation.z=side*.17;
+        parts.push(louvre);
+      }
+    }
+  }
   fitArmor(pack,parts);
   return { blades, jets, indicator };
 }
 
-function buildLeg(frame, side) {
+function buildLeg(frame, side, kit) {
   const hip = pivot(frame, 'Hip', side * 0.139);
   const knee = pivot(hip, 'Knee', 0, -THIGH);
   const ankle = pivot(knee, 'Ankle', 0, -SHIN);
@@ -324,10 +391,25 @@ function buildLeg(frame, side) {
     [.002,.062,.046,-.044],[.034,.055,.038,-.039],[.057,.035,.026,-.030],
     [.065,.003,.005,-.022],
   ],28,.89),materials.ceramic));
-  fitArmor(knee, [
+  const legParts = [
     piece(new THREE.SphereGeometry(.058,24,16),materials.joint,0,0,.003),
     piece(shell(shin, 28), materials.ceramic), piece(shinPanel.geometry, materials.ceramic),
-  ]);
+  ];
+  if (kit === 'lunar') {
+    // Loose regolith abrades joints: a replaceable wrap overlaps the
+    // instep without touching the sole or changing the foot IK.
+    legParts.push(
+      piece(shell([
+        [-.432,.062,.072,-.007],[-.419,.078,.092,-.008],[-.388,.077,.086,.000],
+        [-.315,.073,.083,.009],[-.283,.069,.077,.012],[-.266,.058,.071,.015],
+      ],20,.72),materials.ceramic),
+      piece(shell([
+        [-.300,.070,.078,.012],[-.289,.073,.081,.012],
+        [-.268,.070,.078,.014],[-.252,.062,.074,.016],
+      ],20,.72),materials.joint),
+    );
+  }
+  fitArmor(knee,legParts);
   const instep = [
     [-0.053, 0.071, 0.141, -0.053], [-0.033, 0.080, 0.141, -0.051],
     [-0.007, 0.063, 0.116, -0.047], [0.032, 0.050, 0.081, -0.007],
@@ -343,7 +425,7 @@ function buildLeg(frame, side) {
   return { hip, knee, ankle, patella };
 }
 
-function buildArm(torso, side, identity) {
+function buildArm(torso, side, identity, kit) {
   const shoulder = pivot(torso, 'Shoulder', side * 0.232, 0.530, 0.011);
   const elbow = pivot(shoulder, 'Elbow', 0, -0.288);
   const wrist = pivot(elbow, 'Wrist', 0, -0.244, -0.015);
@@ -359,7 +441,7 @@ function buildArm(torso, side, identity) {
   const mantle = wrapFairing(upperArm,
     [[-.024,-.35],[.124,.30],[.085,1.51],[.031,2.89]],
     [[-.027,-.35],[-.102,.34],[-.139,2.01],[.028,2.89]], .79,.004,.015,side);
-  fitArmor(shoulder, [
+  const upperParts = [
     piece(shell(upperArm.map(([y, w, d, z, x = 0]) => [y, w, d, z, x * side]), 28), materials.ceramic),
     piece(mantle.geometry,materials.ceramic),
     piece(mantle.edge(.0018),materials.canopy),
@@ -367,7 +449,16 @@ function buildArm(torso, side, identity) {
       [-.322,.002,.004,.009],[-.309,.038,.040,.014],[-.282,.050,.055,.020],
       [-.251,.052,.042,.019],[-.223,.028,.029,.014],[-.216,.003,.004,.012],
     ],20,.95),materials.joint),
-  ]);
+  ];
+  if (kit === 'martian') {
+    upperParts.push(piece(shell([
+      [-.116,.075,.086,.012,.009*side],[-.104,.092,.102,.012,.011*side],
+      [-.043,.105,.115,.016,.012*side],[.023,.106,.123,.012,.007*side],
+      [.068,.088,.102,.016,-.012*side],[.090,.053,.066,.016,-.039*side],
+      [.097,.014,.018,.017,-.065*side],
+    ],20,.85),materials.weave));
+  }
+  fitArmor(shoulder,upperParts);
   const forearm = [
     [-0.251, 0.035, 0.040, -0.013], [-0.220, 0.048, 0.044, -0.012],
     [-0.140, 0.056, 0.059, 0.005], [-0.069, 0.064, 0.064, 0.009],
@@ -399,6 +490,12 @@ function buildArm(torso, side, identity) {
     knuckle.scale.set(0.79, 1.17, 0.61);
     gloveArmor.push(knuckle);
   }
+  if (kit) {
+    gloveArmor.push(piece(shell([
+      [-.013,.036,.031,.002],[-.004,.047,.049,.001],[.025,.049,.051,.003],
+      [.034,.043,.044,.003],
+    ],16,.85),materials.flex));
+  }
   fitArmor(wrist, gloveArmor);
 
   if (side === -1) {
@@ -420,17 +517,19 @@ function buildArm(torso, side, identity) {
 }
 
 /** Articulated surface survey suit. Local -Z is forward and y=0 is the ground. */
-export function createAuroraTraveller(accent = '#dcb989', role = 'surveyor') {
+export function createAuroraTraveller(accent = '#dcb989', role = 'surveyor', environment = null) {
+  const kit = role === 'pioneer' && ['lunar','martian'].includes(environment) ? environment : null;
   const root = new THREE.Group();
   root.name = `Aurora traveller (${role})`;
   const identity = new THREE.MeshBasicMaterial({ color: accent, toneMapped: false });
   const frame = pivot(root, 'Pelvis', 0, HIP_HEIGHT, 0);
   const torso = pivot(frame, 'Gimbaled torso');
-  const lumbar = buildTorso(frame,torso);
-  const helmet = makeHelmet(torso);
-  const { blades, jets, indicator } = makeFlightPack(torso);
-  const legs = SIDES.map(side => buildLeg(frame, side));
-  const arms = SIDES.map(side => buildArm(torso, side, identity));
+  if (kit) root.userData.evaKit = kit;
+  const lumbar = buildTorso(frame,torso,kit);
+  const helmet = makeHelmet(torso,kit);
+  const { blades, jets, indicator } = makeFlightPack(torso,kit);
+  const legs = SIDES.map(side => buildLeg(frame, side, kit));
+  const arms = SIDES.map(side => buildArm(torso, side, identity, kit));
   root.userData.animate = createPoseDriver(root, frame, torso, helmet, arms, legs, { lumbar, blades, jets, indicator },
     HIP_HEIGHT, THIGH, SHIN, materials.flex);
   root.userData.animate();

@@ -2536,7 +2536,10 @@ export class AtlasScene {
     const spores = medium === 'air' ? createExpeditionDust(this.seed, biome, terrainHeight, this.ratio) : null;
     if (spores) this.scene.add(spores.points);
     const scanPulse = createScanPulseEffect(this.scene);
-    const player = createAuroraTraveller('#55eeff', 'pioneer');
+    const isLuna = target?.id === 'moon' && target.isMoon && !target.procedural
+      && (target.systemId ?? this.state.systemSpec?.id ?? 'sol') === 'sol';
+    const kit = isLuna ? 'lunar' : isMars ? 'martian' : null;
+    const player = createAuroraTraveller('#55eeff', 'pioneer', kit);
     const pilot = craft('flight');
     const course = createParkourCourse();
     this.scene.add(course.group);
