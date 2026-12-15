@@ -90,6 +90,16 @@ import { STAR_SYSTEMS } from './explore-systems-catalog.js';
 import { LMC_TELESCOPE_PROFILE, createLmcTelescopeMaterial } from './lmc-telescope.js';
 export { STAR_SYSTEMS };
 
+export function createCygnusBridgeCurve(starPos) {
+  const bluePos = starPos.clone().add(new THREE.Vector3(142, -16, 48));
+  const redPos = starPos.clone().add(new THREE.Vector3(-186, 26, -62));
+  const impactPt = bluePos.clone().add(new THREE.Vector3(-126, 12, -26));
+  const source = redPos.clone().lerp(bluePos, 0.34);
+  // 以盘面热斑而非蓝星中心为终点拉出弧顶，避免流束穿入蓝星再折返。
+  const crest = source.clone().lerp(impactPt, 0.5).add(new THREE.Vector3(0, 46, 34));
+  return { bluePos, redPos, impactPt, curve: new THREE.QuadraticBezierCurve3(source, crest, impactPt) };
+}
+
 export class ExploreScene {
   constructor(canvas, { renderer, ledger, initialSystemId, starshipUrl = null, shuttleUrl = null, stationUrl = null, stargateUrl = null, frigateUrl = null, colonyFleetUrl = null, outpostUrl = null, colonyComplexUrl = null, elysanthemUrl = null, onStateChange = null } = {}) {
     this.canvas = canvas;
@@ -3560,20 +3570,12 @@ export class ExploreScene {
       this.systemGroup.add(bh3d);
       this.animatedObjects.push({ obj: bhDust, rotY: 0.18 });
     } else if (spec.isBinaryAccretion) {
-      const bluePos = starPos.clone().add(new THREE.Vector3(142, -16, 48));
-      const redPos = starPos.clone().add(new THREE.Vector3(-186, 26, -62));
+      const { bluePos, redPos, impactPt, curve } = createCygnusBridgeCurve(starPos);
       this.#buildStarMesh(96, 0xd8f3ff, 0x0ea5e9, bluePos, false, 'standard');
       this.#buildStarMesh(142, 0xff7a3c, 0xdc2626, redPos, false, 'redGiant');
 
       // 双层磁约束洛希瓣等离子体吸积流束（视图法线真 Fresnel 羽化 + 落盘撞击热点 + 螺旋蓝白吸积盘）
       const streamU = { uTime: { value: 0 } };
-      const impactPt = bluePos.clone().add(new THREE.Vector3(-126, 12, -26));
-      const curve = new THREE.CatmullRomCurve3([
-        redPos.clone().lerp(bluePos, 0.34),
-        redPos.clone().lerp(bluePos, 0.56).add(new THREE.Vector3(0, 26, 36)),
-        redPos.clone().lerp(bluePos, 0.78).add(new THREE.Vector3(0, 14, 18)),
-        impactPt,
-      ]);
       const makeStreamMat = (opacityMul, hotBoost) => new THREE.ShaderMaterial({
         uniforms: streamU,
         transparent: true,
