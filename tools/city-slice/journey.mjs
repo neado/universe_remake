@@ -7,10 +7,25 @@ export const LAYOUT = Object.freeze({
 });
 const {width,start,end,gate,gap,avatar,reader,lobby}=LAYOUT;
 const doorSeconds = .70;
-const solid = Object.freeze([
-  {x:-.61,z:7.56,w:.60,d:.34}, // real lobby counter
-  {x:-2.83,z:7.16,w:.63,d:2.82}, {x:-2.86,z:-6.38,w:.63,d:2.82}, // seating
-]);
+const item = (x,z,w,d) => Object.freeze({x,z,w,d});
+const supportX = 2.92, supportW = .43, supportD = .78, supportHeight = 4.09, lean = -.09;
+export const FIXTURES = Object.freeze({
+  counter: item(-.61,7.56,.60,.34),
+  seats: Object.freeze([item(-2.86+.035,-6.38,.63,2.82),item(-2.83+.035,7.16,.63,2.82)]),
+  supports: Object.freeze([2.89,9.38].map(z=>Object.freeze({
+    ...item(supportX,z,supportW,supportD),y:1.98,height:supportHeight,lean,
+    pedestal:item(3.08,z,.61,.91),
+  }))),
+});
+const cushion = .014;
+const solid = [
+  FIXTURES.counter,...FIXTURES.seats,...FIXTURES.supports.flatMap(p=>[
+    // Conservative ground projection of the same rotated visible box.
+    // A real viewer can brush past the central lane, not through the lean.
+    item(p.x,p.z,Math.abs(Math.cos(p.lean))*p.w+Math.abs(Math.sin(p.lean))*p.height+2*cushion,
+      p.d+2*cushion),item(p.pedestal.x,p.pedestal.z,p.pedestal.w+2*cushion,p.pedestal.d+2*cushion),
+  ]),
+];
 const occupied = (x,z) => solid.some(o=>Math.abs(x-o.x)<o.w/2+avatar && Math.abs(z-o.z)<o.d/2+avatar);
 const clamp = (x,a,b) => Math.min(b,Math.max(a,x));
 const within = (a,b,r) => Math.hypot(a.x-b.x,a.z-b.z) <= r;

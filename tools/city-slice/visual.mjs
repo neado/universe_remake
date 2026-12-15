@@ -2,14 +2,21 @@ import * as T from 'three';
 import { portColor, portMaterial } from '../../src/explore/elysanthem-design.js';
 import { buildMaglevTrainGroup } from '../../src/explore/elysanthem-transit.js';
 import { sampleTerrainAt } from '../../src/explore/ring-biosphere-layout.js';
-import { LAYOUT, createJourney, interaction, advance, use } from './journey.mjs';
+import { LAYOUT, FIXTURES, createJourney, interaction, advance, use } from './journey.mjs';
 
 const { gate, gap, panelTravel, start, end } = LAYOUT;
 const scene=new T.Scene();
 scene.background=new T.Color('#93b5bf');
 scene.fog=new T.FogExp2('#91b0ba',.00163);
 const camera=new T.PerspectiveCamera(61,1,.07,1840);
-const r = new T.WebGLRenderer({antialias:true});
+let r;
+try {
+  r=new T.WebGLRenderer({antialias:true});
+} catch (error) {
+  document.getElementById('readout').textContent='这个浏览器无法启用 WebGL，无法显示三维试玩。';
+  for (const b of document.querySelectorAll('#controls button')) b.disabled=true;
+  throw error;
+}
 r.toneMapping=T.ACESFilmicToneMapping;
 r.toneMappingExposure=1.05;
 r.setPixelRatio(Math.min(1.5,window.devicePixelRatio));
@@ -71,10 +78,11 @@ function roof() {
   return mesh(g,m);
 }
 roof();
-for(const z of [2.89,9.38]){
-  const leg=box(pearl,2.92,1.98,z,.43,4.09,.78);
-  leg.rotation.z=-.09;
-  box(shade,3.08,.27,z,.61,.56,.91);
+for(const p of FIXTURES.supports){
+  const leg=box(pearl,p.x,p.y,p.z,p.w,p.height,p.d);
+  leg.rotation.z=p.lean;
+  const b=p.pedestal;
+  box(shade,b.x,.27,b.z,b.w,.56,b.d);
 }
 box(turn,3.185,3.57,6.19,.041,.042,6.21);
 box(dark,0,-.36,.25,6.8,.59,20.50);
@@ -94,9 +102,9 @@ box(dark,0,.059,end+.07,6.64,.12,.11);
 box(trim,0,.96,end+.07,6.64,.057,.081);
 
 // Seated scale in the public space and a second bench in the vestibule.
-for(const [x,z] of [[-2.86,-6.38],[-2.83,7.16]]){
-  box(dark,x,.193,z,.16,.38,2.68);
-  box(pearl,x+.035,.420,z,.63,.110,2.82);
+for(const {x,z,w,d} of FIXTURES.seats){
+  box(dark,x-.035,.193,z,.16,.38,d-.14);
+  box(pearl,x,.420,z,w,.110,d);
 }
 box(pearl,0,2.62,gate,6.76,.33,.33); 
 for(const side of [-1,1]){
@@ -116,8 +124,9 @@ const gates=[-1,1].map(side=>{
 });
 const pin=box(turn,1.34,1.467,gate-.163,.16,.090,.023);
 const lobbyPin=box(turn,-.61,1.065,7.54,.20,.11,.045);
-box(dark,-.61,.51,7.56,.51,1.03,.24);
-box(pearl,-.61,1.045,7.56,.60,.085,.34);
+const counter=FIXTURES.counter;
+box(dark,counter.x,.51,counter.z,counter.w-.09,1.03,counter.d-.10);
+box(pearl,counter.x,1.045,counter.z,counter.w,.085,counter.d);
 box(turn,-.61,.008,7.34,.80,.008,.12);
 box(shade,1.24,1.324,gate-.163,.14,.46,.022);
 
@@ -216,6 +225,13 @@ for(const b of document.querySelectorAll('[data-dir]')){
   const dir=b.dataset.dir;
   b.addEventListener('pointerdown', e=>{b.setPointerCapture(e.pointerId);keyInputs.add(dir);});
   for(const ev of ['pointercancel','pointerup','lostpointercapture'])b.addEventListener(ev,()=>keyInputs.delete(dir));
+  b.addEventListener('click',e=>{
+    // Keyboard / assistive activation has no click count. Pointer input
+    // already drives the held direction above, so never move it twice.
+    if(e.detail!==0) return;
+    state=advance(state,{x:dir==='a'?-1:dir==='d'?1:0,z:dir==='w'?1:dir==='s'?-1:0},.05);
+    draw();
+  });
 }
 function resize(){
   camera.aspect=window.innerWidth/window.innerHeight;
