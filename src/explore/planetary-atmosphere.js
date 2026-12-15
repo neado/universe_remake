@@ -285,7 +285,8 @@ export function createAtmosphereLimbShell(THREE, {
 } = {}) {
   const kind = resolvePlanetKind(planetType);
   const scaleMap = [1.052, 1.064, 1.058, 1.042];
-  const shellR = radius * (scaleMap[kind] || 1.052);
+  const shellScale = scaleMap[kind] || 1.052;
+  const shellR = radius * shellScale;
   const geo = new THREE.SphereGeometry(shellR, 64, 48);
 
   const defaultTints = [0x4ba6ff, 0x7cb8ff, 0xe8a448, 0x8ad8ff];
@@ -319,6 +320,8 @@ export function createAtmosphereLimbShell(THREE, {
     uSunDir: { value: toVec3(THREE, sunDir) },
     uAtmoColor: { value: tintColor },
     uTwilightColor: { value: twilightColor },
+    // Opt in only the tidally locked ice-ocean climate. Share one shader program.
+    uIceSeaGround: { value: /^eyeball$/i.test(planetType) ? 1 / shellScale : 0 },
     uVariant: { value: Number(variant) || 0 },
   };
 
@@ -339,6 +342,7 @@ export function createAtmosphereLimbShell(THREE, {
     uniform vec3 uSunDir;
     uniform vec3 uAtmoColor;
     uniform vec3 uTwilightColor;
+    uniform float uIceSeaGround;
     varying vec3 vWorldNormal;
     varying vec3 vWorldPos;
 
@@ -347,12 +351,22 @@ export function createAtmosphereLimbShell(THREE, {
       vec3 viewD = normalize(cameraPosition - vWorldPos);
       vec3 sunD = normalize(uSunDir);
 
-      // BackSide grazing factor: peaks delicately at planetary horizon, fades smoothly into space
-      float vdn = clamp(abs(dot(wn, viewD)), 0.0, 1.0);
-      float outerSoft = smoothstep(0.0, 0.16, vdn);
-      float limb = pow(1.0 - vdn, 3.4) * smoothstep(0.0, 0.28, vdn);
-      float outerHalo = pow(1.0 - vdn, 6.0) * 0.28 * outerSoft;
-      float scatter = clamp(limb * 1.28 + outerHalo, 0.0, 1.0);
+      float scatter;
+      if (uIceSeaGround > 0.0) {
+        // A BackSide hit is on the far wall. Light the closest point along
+        // the ray instead; its radius is measured in units of shell radius.
+        vec3 tangent = wn - dot(wn, viewD) * viewD;
+        float impact = length(tangent);
+        wn = tangent / max(impact, 1e-5);
+        float height = clamp((impact - uIceSeaGround) / (1.0 - uIceSeaGround), 0.0, 1.0);
+        scatter = 0.48 * exp2(-5.1 * height) * (1.0 - smoothstep(0.64, 1.0, height));
+      } else {
+        float vdn = clamp(abs(dot(wn, viewD)), 0.0, 1.0);
+        float outerSoft = smoothstep(0.0, 0.16, vdn);
+        float limb = pow(1.0 - vdn, 3.4) * smoothstep(0.0, 0.28, vdn);
+        float outerHalo = pow(1.0 - vdn, 6.0) * 0.28 * outerSoft;
+        scatter = clamp(limb * 1.28 + outerHalo, 0.0, 1.0);
+      }
 
       float ndotl = dot(wn, sunD);
       float dayMask = smoothstep(-0.22, 0.36, ndotl);
@@ -363,8 +377,14 @@ export function createAtmosphereLimbShell(THREE, {
       col = mix(col, uTwilightColor, twilight * 0.65);
       col += vec3(1.0, 0.86, 0.62) * forwardMie * (0.35 + 0.65 * twilight);
 
-      // 收敛暗面底值至 0.012，彻底根治夜半球「硬边塑料亮蓝圈」
-      float alpha = scatter * (0.012 + 0.64 * dayMask + 0.32 * twilight);
+      float sunlight = 0.64 * dayMask + 0.32 * twilight;
+      if (uIceSeaGround > 0.0) {
+        // SRC_ALPHA, ONE applies the envelope once. No light on the deep night side.
+        gl_FragColor = vec4(col, scatter * sunlight);
+        return;
+      }
+      // Preserve the existing exposure of all other climates.
+      float alpha = scatter * (0.012 + sunlight);
       if (alpha < 0.003) discard;
       gl_FragColor = vec4(col * alpha, alpha);
     }
