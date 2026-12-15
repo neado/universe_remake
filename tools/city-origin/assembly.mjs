@@ -1,4 +1,14 @@
 import { Script } from 'node:vm';
+import { createHash } from 'node:crypto';
+
+// Preserve the native prototype's same-build check without loading an
+// unverified document into srcdoc or giving the child access to the parent.
+export const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+export function verifyNativePair(city, native) {
+  const stamps=[...city.matchAll(/<section id="cityOriginBoundary" data-native-sha="([a-f0-9]{64})"/g)];
+  if(stamps.length!==1||stamps[0][1]!==digest(native))
+    throw Error('Mismatched city and native preview. Rebuild tools/city-origin/build.mjs and restart the preview.');
+}
 
 const anchor = (text, key, replacement) => {
   const first=text.indexOf(key);
@@ -98,7 +108,7 @@ export function makeNativeDocument(html) {
     if(!m[2].startsWith('data:'))throw Error('Unexpected native network asset');
   const hide='<style>#btn-back-atlas,#btn-atlas-home,#btn-gpu,#session-rename,#session-naming,[data-origin-status][hidden]{display:none!important} [data-origin-status]{position:fixed;z-index:99;inset:0;display:grid;place-items:center;background:#10212a;color:#edf3ef;padding:1.5rem;text-align:center;font:15px system-ui}</style>';
   const csp='<meta http-equiv="Content-Security-Policy" content="'+CHILD_POLICY+'">';
-  contents=anchor(contents,'<head>','<head>'+csp+hide);
+  contents=anchor(contents,'<head>','<head>'+csp+'<link rel="icon" href="data:,">'+hide);
   const body=contents.match(/<body\b[^>]*>/i)?.[0];
   if(!body)throw Error('Native body missing');
   contents=anchor(contents,body,body+'<div data-origin-status role="status">原生探索未启动。</div><script>'+compileGuard(statusShim,'status.js')+'</script>');
@@ -137,10 +147,12 @@ const htmlShell=`
 [data-city-panel] header button{flex:0 0 auto}
 [data-city-slot] iframe{display:block;width:100%;height:100%;border:0}
 </style>`;
-export function makeCityDocument(html,script) {
+export function makeCityDocument(html,script,native) {
   const code=compileGuard(script,'origin-city.js');
   const imports=html.match(/<script type="importmap">[^<]+<\/script>/u)?.[0];
   if(!imports)throw Error('City import map missing');
-  return anchor(anchor(html,imports,''),
-    '<script type="module" src="./visual.mjs"></script>',htmlShell+'\n<script>'+code+'</script>');
+  const shell=anchor(htmlShell,'id="cityOriginBoundary"',
+    'id="cityOriginBoundary" data-native-sha="'+digest(native)+'"');
+  return anchor(anchor(html,imports,'<link rel="icon" href="data:,">'),
+    '<script type="module" src="./visual.mjs"></script>',shell+'\n<script>'+code+'</script>');
 }

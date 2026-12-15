@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {Script,createContext} from 'node:vm';
 import {readFileSync} from 'node:fs';
 import {atConfirmedDesk,bindCityOrigin,nativeFrameURL,FRAME_RESTRICTIONS} from './parent.mjs';
-import {makeNativeDocument,wireCityVisual,makeCityDocument,CHILD_POLICY} from './assembly.mjs';
+import {makeNativeDocument,wireCityVisual,makeCityDocument,verifyNativePair,CHILD_POLICY} from './assembly.mjs';
 import {LAYOUT,createJourney,advance,use} from '../city-slice/journey.mjs';
 
 const walk=(s,z,n)=>{for(let i=0;i<n;i++)s=advance(s,{z},1/60);return s;};
@@ -112,7 +112,17 @@ test('compiler does not use dollar substitution, keeps original entry unmodified
   assert(c.includes('originBoundary.active')&&c.includes('originBoundary.sync()')&&!origin.includes('originBoundary'));
   assert.throws(()=>wireCityVisual(origin.replace('function frame(time){','function tick(time){')));
   const literal=`const tokens = ["$&","$$","$'"];`;
-  const out=makeCityDocument(h,literal);
+  const out=makeCityDocument(h,literal,'preview');
   assert(out.includes(literal)&&!out.includes('src="./visual.mjs"'));
-  assert.throws(()=>makeCityDocument(h,'</script>'));
+  assert.throws(()=>makeCityDocument(h,'</script>','preview'));
+});
+
+test('the loopback preview serves only a matching, single-stamped pair of artifacts',()=>{
+  const h=readFileSync(new URL('../city-slice/index.html',import.meta.url),'utf8');
+  const native='<html>原生探索</html>';
+  const city=makeCityDocument(h,'void 0;',native);
+  assert.doesNotThrow(()=>verifyNativePair(city,Buffer.from(native)));
+  assert.throws(()=>verifyNativePair(city,native+'!'),/Mismatched/);
+  assert.throws(()=>verifyNativePair(h,native),/Mismatched/);
+  assert.throws(()=>verifyNativePair(city+city,native),/Mismatched/);
 });

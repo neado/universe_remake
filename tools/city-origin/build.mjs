@@ -1,8 +1,7 @@
 import { build } from 'esbuild';
-import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { makeCityDocument, makeNativeDocument, wireCityVisual } from './assembly.mjs';
+import { digest, makeCityDocument, makeNativeDocument, wireCityVisual } from './assembly.mjs';
 
 const root=path.resolve(import.meta.dirname,'../..');
 const visual=path.resolve(root,'tools/city-slice/visual.mjs');
@@ -19,12 +18,11 @@ const built=await build({
     });
   }}],
 });
-const city=makeCityDocument(readFileSync(entry,'utf8'),built.outputFiles[0].text);
+const city=makeCityDocument(readFileSync(entry,'utf8'),built.outputFiles[0].text,sandboxed);
 if(!city.includes('data-city-open'))throw Error('Private connection not generated');
 mkdirSync(out,{recursive:true});
 writeFileSync(path.join(out,'index.html'),city);
 writeFileSync(path.join(out,'native-explore.html'),sandboxed);
-const digest=s=>createHash('sha256').update(s).digest('hex');
 console.log(JSON.stringify({pairedFiles:true,
   city:{sha256:digest(city),bytes:Buffer.byteLength(city)},
   native:{sha256:digest(sandboxed),bytes:Buffer.byteLength(sandboxed)}}));
