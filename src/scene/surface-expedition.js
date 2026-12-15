@@ -267,10 +267,25 @@ function resolveSiteBiome(text, parts, isMars) {
   return EXPEDITION_BIOMES[hashStr(text) % EXPEDITION_BIOMES.length];
 }
 
+// Illustrative companion on the same dome, not a second light or shadow pass.
+// Use the existing solar direction so pause and photo presets stay in sync.
+const cygnusSkyGLSL = /* glsl */ `
+        vec3 east = normalize(vec3(-sun.z, 0.0, sun.x));
+        vec3 cygnusSecondary = normalize(sun + 0.22 * east - 0.05 * cross(east, sun));
+        vec3 offset = dir - cygnusSecondary;
+        float r2 = dot(offset, offset);
+        float aa = clamp(0.65 * fwidth(r2), 0.000025, 0.00020);
+        float companionDisc = 1.0 - smoothstep(0.00060 - aa, 0.00060 + aa, r2);
+        float corona = (1.0 - smoothstep(0.0005, 0.004, r2)) / (1.0 + 1150.0 * r2);
+        float visible = smoothstep(0.03, 0.10, cygnusSecondary.y) * smoothstep(0.0, 0.03, dir.y)
+          * (1.0 - smoothstep(0.0, 2.0, uAltitude));
+        col += visible * (vec3(1.0, 0.42, 0.19) * companionDisc + vec3(0.45, 0.10, 0.035) * corona);`;
+
 /** 真实物理瑞利/米氏散射大气穹顶（无夸张糖果带，干净深邃地平线散射） */
 export function createExpeditionSky(biome, { observerId = null, lunarObserverSite = null, lunarEarthFactory = null } = {}) {
   const lunar = observerId === 'moon' && biome.name === 'luna-maria' && biome.airless === true;
   const martian = observerId === 'mars' && biome.martianAtmosphere === true;
+  const binary = (observerId === 'cygnus-b' || observerId === 'cygnus-c') && EXPEDITION_BIOMES.includes(biome);
   const skyMat = new THREE.ShaderMaterial({
     uniforms: {
       uAltitude: { value: 0 },
@@ -347,7 +362,7 @@ export function createExpeditionSky(biome, { observerId = null, lunarObserverSit
         vec3 sunGlowTint = mix(vec3(1.0, 0.80, 0.54), vec3(0.46, 0.86, 1.0), uTwinTwilight * 0.88);
         vec3 sunCoreTint = mix(vec3(1.0, 0.96, 0.88), vec3(0.90, 0.98, 1.0), uTwinTwilight);
         col += sunGlowTint * pow(sunCos, mix(22.0 / uSunScale, 155.0, uTwinTwilight)) * (0.28 * atmo + 0.55 * uTwinTwilight);
-        col += sunCoreTint * smoothstep(discEdge - 0.00025, discEdge + 0.00010, sunCos);
+        col += sunCoreTint * smoothstep(discEdge - 0.00025, discEdge + 0.00010, sunCos);${binary ? cygnusSkyGLSL : ''}
 
         // 无大气星球或高纬薄暮穹顶高区可见锐利圆点深空繁星
         if (h > -0.02) {
