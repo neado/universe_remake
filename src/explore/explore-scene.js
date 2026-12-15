@@ -7336,6 +7336,9 @@ export class ExploreScene {
       startLook: this._camLookTarget.clone(),
       endLook,
       followFacility: movingFacility ? item.mesh : null,
+      followBody: this.currentSystemId === 'cygnus-binary' && (item.spec.planetType || item.spec.isComet)
+        ? { mesh: item.mesh, drift: new THREE.Vector3(), paired: wonderId === 'bin-lava' || wonderId === 'bin-moon' }
+        : null,
       colonyView: item.spec.isElysanthem
         ? { position: endCamPos, target: endLook, followId: wonderId }
         : null,
@@ -9665,8 +9668,9 @@ export class ExploreScene {
           // During the approach the normal tracking path is suspended. Carry
           // the moving berth, camera and aim together until cruise takes over.
           const dive = this.diveState;
-          if (dive?.active && dive.followFacility === ob.item.mesh) {
+          if (dive?.active && (dive.followFacility ?? dive.followBody?.mesh) === ob.item.mesh) {
             const delta = prevPos.subVectors(nextPos, prevPos);
+            dive.followBody?.drift.add(delta);
             dive.endShipPos.add(delta);
             dive.endCamPos.add(delta);
             dive.endLook.add(delta);
@@ -10044,6 +10048,14 @@ export class ExploreScene {
       const u = dv.t / dv.dur;
       const ease = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
       this.shipPos.lerpVectors(dv.startShipPos, dv.endShipPos, ease);
+      if (dv.followBody) {
+        // The endpoint already includes ease * drift. Ease in the remainder
+        // before the close pass, without moving the initial overview or ship.
+        const carry = (1 - ease) * THREE.MathUtils.smoothstep(u, .08, .18);
+        this.shipPos.addScaledVector(dv.followBody.drift, carry);
+        // Clear the companion's orbit at mid-approach; keep both endpoints.
+        if (dv.followBody.paired) this.shipPos.y += 20 * 4 * ease * (1 - ease);
+      }
       this.shipGroup.position.copy(this.shipPos);
       this.shipYaw = dv.endShipYaw;
       this.shipPitch = dv.endShipPitch ?? 0;
