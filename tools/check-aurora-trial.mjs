@@ -15,7 +15,7 @@ function run(world, gravity, hz) {
   const c = createCourse(ground,seed, { ...p });
   const step = seconds => {
     for (let remaining=seconds; remaining>1e-8; remaining-=1/hz) {
-      advanceMotion(p, m, held, Math.min(remaining,1/hz), gravity, false, ground, c.pads, false, c.step);
+      advanceMotion(p, m, held, Math.min(remaining,1/hz), gravity, false, ground, c.pads, false, c.step, null, { id:world, isMoon:world==='moon' });
     }
   };
   recallCourse(c,p,ground);
@@ -54,13 +54,15 @@ const results=[];
 for (const world of ['mars','earth','moon']) {
   const body = SOLAR_BODIES.find(b => b.id === world) ?? SOLAR_BODIES.flatMap(b => b.moons).find(b => b.id === world);
   const gravity = surfaceGravity(body, world === 'moon');
-  assert.equal(gravity, { mars:.38, earth:1, moon:.28 }[world]);
+  assert.equal(gravity, { mars:.38, earth:1, moon:.165 }[world]);
   for (const hz of [4,10,20,60,144]) results.push(run(world,gravity,hz));
 }
 assert.equal(data.size,3);
 assert.equal(surfaceGravity({ id:'mars', gravityEarth:1.2 }),1.2);
 assert.equal(surfaceGravity({ id:'generated', gravityG:.76 }),.76);
 assert.equal(surfaceGravity({ id:'satellite' },true),.28);
+assert.equal(surfaceGravity({ id:'moon',procedural:true },true),.28);
+assert.equal(surfaceGravity({ id:'moon',systemId:'elsewhere' },true),.28);
 assert.equal(surfaceGravity({ id:'other' }),.92);
 assert.equal(createCourse(flat,'unvisited',{}).best,null);
 

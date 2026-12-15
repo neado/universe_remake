@@ -144,6 +144,9 @@ export function createPlanetApproach({ planet, terrain, biome, airless, features
   // surface stays opaque, including the edge of the playable area.
   const opacity = { value: 1 }, rimWeight = { value: 0 };
   const original = terrain.material.onBeforeCompile;
+  // Compose with the geology and local soil variants; the biome name alone
+  // can be shared by a generated world and the real Mars.
+  const terrainKey = terrain.material.customProgramCacheKey();
   terrain.material.transparent = true;
   terrain.renderOrder = -2;
   terrain.material.onBeforeCompile = function(shader, renderer) {
@@ -156,7 +159,7 @@ export function createPlanetApproach({ planet, terrain, biome, airless, features
        #include <opaque_fragment>`
     );
   };
-  terrain.material.customProgramCacheKey = () => 'landing-patch-' + biome.name;
+  terrain.material.customProgramCacheKey = () => terrainKey + ':landing-patch-' + biome.name;
   // 收集随地表覆盖率同步淡入的近景地物（山体台地、岩柱、双弧基地），初始化阶段一次性切好透明管线避免半途重编译。
   const featureGroups = (Array.isArray(features) ? features : []).filter(Boolean);
   const featureMeshes = [];

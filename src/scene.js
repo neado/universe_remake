@@ -5,6 +5,7 @@ import { createWorldMaterial, resolveWorldSurface } from './scene/exoplanet-surf
 import { createOuterMaterial, resolveOuterSurface } from './scene/outer-worlds.js';
 import { createIntraWarp, createInterstellarWarp, orbitArrivalScale } from './scene/atlas-warp-fx.js';
 import { createLunarLink } from './lunar-link.js';
+import { coatTerrain, createEjecta } from './scene/regolith.js';
 import { createLunarCar, DECK } from './scene/lunar-link.js';
 import { createExpeditionStation } from './scene/expedition-station.js';
 import { createExpeditionEcology } from './scene/expedition-ecology.js';
@@ -2540,6 +2541,20 @@ export class AtlasScene {
       && (target.systemId ?? this.state.systemSpec?.id ?? 'sol') === 'sol';
     const kit = isLuna ? 'lunar' : isMars ? 'martian' : null;
     const player = createAuroraTraveller('#55eeff', 'pioneer', kit);
+    const grains = kit && createEjecta(kit, (sx,sz)=>terrainHeight(sx,sz,this.seed));
+    if (grains) {
+      coatTerrain(terrain.material, kit);
+      this.scene.add(grains.points);
+    }
+    // Resolve a crisper silhouette on the existing shadow map, without
+    // requesting an extra pass or overriding the player's shadow setting.
+    if (isLuna && surfaceLight?.shadow) {
+      const shadow = surfaceLight.shadow;
+      Object.assign(shadow.camera,{left:-19.5,right:19.5,top:19.5,bottom:-19.5});
+      shadow.camera.updateProjectionMatrix();
+      shadow.normalBias=.018;
+      shadow.bias=-.00018;
+    }
     const pilot = craft('flight');
     const course = createParkourCourse();
     this.scene.add(course.group);
@@ -2581,7 +2596,7 @@ export class AtlasScene {
     const lunarCar = lunarLink && createLunarCar(lunarLink, sample);
     if (lunarCar) colonyBase.add(lunarCar.root);
     this.data = {
-      lunarLink, lunarCar,
+      lunarLink, lunarCar, grains,
       terrain, props, sky, clouds, field, course, player, pilot, cabin, stars, biome, biomeFogColor, fadeDock,
       surfaceAmbient, approach, ecology, weather, wildlife, cloudTint: new THREE.Vector3(...biome.horizon),
       padHeight: terrainHeight(0, 7, this.seed), contact: groundContact(this.scene, this.seed),
@@ -4071,7 +4086,7 @@ export class AtlasScene {
     const night = 1 - THREE.MathUtils.smoothstep(elevation, -.18, .21);
     const sun = skyUniforms.uSunDirection.value.set(-.56 * Math.cos(phase), elevation, -.86).normalize();
     if (this.data.surfaceLight) {
-      const texel = 156 / 1024;
+      const texel = (this.data.grains?.vacuum ? 39 : 156) / 1024;
       const sx = Math.round(x / texel) * texel;
       const sz = Math.round(z / texel) * texel;
       this.data.surfaceLight.target.position.set(sx, ground, sz);
@@ -4098,6 +4113,17 @@ export class AtlasScene {
     ecology.visible = altitude < 75;
     if (ecology.visible && dt > 0) ecology.userData.update(artTime, this.state.reduceEffects ? 0 : conditions.wind, quality);
     const survey = this.state.survey;
+    const grains = this.data.grains;
+    if (grains) {
+      // A portrait, a hovering shuttle and a timed training pad are not soil contacts.
+      const seated = !!this.data.lunarLink && !['idle','call'].includes(this.data.lunarLink.phase);
+      grains.update({
+        dt:weatherDt, x:path ? 0 : x, z:path?.z ?? z, yaw, motion:m, wind:conditions.wind,
+        flight, jet:jetpacking, height:path?.y ?? jetHeight,
+        disabled:!!(seated || this.state.reduceEffects || this.state.portrait || this.state.course
+          || route?.hold || (flight && !path) || this.state.paused),
+      });
+    }
     this.data.colonyBase.userData.update(this.state.reduceEffects ? 0 : artTime, survey.step / 4);
     this.data.wildlife?.update(artTime, dt, input, {
       scanning: survey.scan ?? 0,
@@ -4105,8 +4131,8 @@ export class AtlasScene {
       reduced: this.state.reduceEffects,
     });
     field.update(survey, input, this.state.reduceEffects ? 0 : artTime, dt, this.state.reduceEffects);
-    this.data.surfaceLight.intensity = 2.45 * (1 - conditions.dim) * (1 - .78 * night - .24 * dusk);
-    this.data.surfaceAmbient.intensity = 1.38 * (1 - conditions.dim * .48) * (1 - .55 * night);
+    this.data.surfaceLight.intensity = (grains?.vacuum ? 3.02 : 2.45) * (1 - conditions.dim) * (1 - .78 * night - .24 * dusk);
+    this.data.surfaceAmbient.intensity = (grains?.vacuum ? .42 : 1.38) * (1 - conditions.dim * .48) * (1 - .55 * night);
     const column = dust ? 1 - THREE.MathUtils.smoothstep(altitude, 16, 81) : 1;
     const cloudsAbove = conditions.clouds * column * (1 - THREE.MathUtils.smoothstep(altitude, 35, 100));
     if (skyUniforms) {
