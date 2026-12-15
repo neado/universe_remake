@@ -223,12 +223,20 @@ const TRAPPIST_H_CRUST = {
   rockColor: '#5e7f98', basaltColor: '#536c85',
 };
 
+// Both charts depict lava fissures on Carina b. Unlike TRAPPIST, this
+// system does have ringed neighbours: leave the local sky and weather intact.
+const CARINA_B_CRUST = {
+  surfaceRifts: 'lava', groundLow: '#2d1821', groundMid: '#793627', groundHigh: '#c3774b',
+  rockColor: '#442731', basaltColor: '#32232a',
+};
+
 export function getExpeditionBiome(seed, isMars = null) {
   const text = String(seed ?? '').toLowerCase();
   const parts = text.split(':');
   const local = resolveSiteBiome(text, parts, isMars);
   if (isMars || parts.length < 2 || !EXPEDITION_BIOMES.includes(local)) return local;
   const target = parts.at(-1);
+  if (target === 'carina-b' || target === 'car-lava') return { ...local, ...CARINA_B_CRUST };
   if (target === 'trappist-1b' || target === 'tr1-b') return { ...local, ...TRAPPIST_B_CRUST };
   if (target === 'trappist-1h' || target === 'tr1-h') return { ...local, ...TRAPPIST_H_CRUST };
   // No ring system in either TRAPPIST chart. Suppress just the generic
