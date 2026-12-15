@@ -21,7 +21,7 @@ const swatch={
   textile:'#ffffff', trouser:'#8799a7', lining:'#788a91', inside:'#727f81',
   piping:'#94856a', shoe:'#627984', sole:'#46575d',
   skin:'#c39884', face:'#ffffff', eye:'#ffffff', iris:'#697b68',
-  pupil:'#2d332d', brow:'#826953', hair:'#ffffff', lash:'#594a43',
+  pupil:'#2d332d', brow:'#8d7663', hair:'#ffffff', lash:'#594a43',
 };
 const skinBase=new T.Color('#cea38c'),lipColor=new T.Color('#ae6869'),shadowColor=new T.Color('#916356');
 const eyeWhite=new T.Color('#d2cbbd'),irisWarm=new T.Color('#697a5f'),irisDark=new T.Color('#30392e');
@@ -149,11 +149,13 @@ export function createCityTraveler(){
     const mouthCurve=1.563+.002*t(Math.abs(x)-.016,.011);
     const lips=front*t(x,.024)*t(y-mouthCurve,.0061)*.61;
     const cheeks=front*t(Math.abs(x)-.054,.020)*t(y-1.604,.020)*.23;
-    const lid=front*t(Math.abs(x)-.031,.017)*t(y-1.635,.006)*.12;
+    const lid=front*t(Math.abs(x)-.031,.018)*t(y-1.635,.0065)*.064;
     const jaw=front*t(y-1.536,.018)*.13;
     const freckles=front*t(y-1.606,.016)*Math.max(0,Math.sin(i*87.196)-.81)*.25;
     const local=.011*Math.sin(x*278+y*193)+.008*Math.cos(y*518+z*284);
-    return skinBase.clone().lerp(lipColor,lips+cheeks).lerp(shadowColor,lid+jaw+freckles).multiplyScalar(1+local);
+    const lowerLid=front*t(Math.abs(x)-.032,.018)*t(y-1.619,.011);
+    return skinBase.clone().lerp(lipColor,lips+cheeks).lerp(shadowColor,lid+jaw+freckles)
+      .multiplyScalar(1+local+.067*lowerLid);
   }),'face','AnatomicalFaceAndNeck',head);
   add(decodeSection('eyes',([x,y,z])=>{
     const radial=Math.hypot(Math.abs(x)-.03125,y-1.627);
