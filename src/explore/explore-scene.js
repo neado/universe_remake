@@ -6994,7 +6994,7 @@ export class ExploreScene {
       const item = this.wonderMeshes.find((w) => w.spec.id === id && w.mesh);
       if (!item) return null;
       const p = new THREE.Vector3();
-      if (id === 'imp-belt') {
+      if (id === 'imp-belt' || id === 'car-belt') {
         // The belt's origin is inside the star. Aim along the inclined annulus,
         // one full layer thickness off the plane, on the approach side.
         const { innerR, outerR } = item.spec;
@@ -7004,7 +7004,9 @@ export class ExploreScene {
         const radius = innerR + width * 0.4;
         const height = (from.y < 0 ? -1 : 1) * width * 0.16;
         item.mesh.localToWorld(p.set(Math.cos(angle) * radius, height, Math.sin(angle) * radius));
-        return { id, name: item.spec.name, targetPos: p, standOff: 0, fixedBeltPoint: true };
+        // The usual upward arc can cut through the rocks when approaching Carina from below.
+        const approachSide = id === 'car-belt' ? Math.sign(height) : 1;
+        return { id, name: item.spec.name, targetPos: p, standOff: 0, fixedBeltPoint: true, approachSide };
       }
       item.mesh.getWorldPosition(p);
       const r = item.spec.radius || 18;
@@ -7061,7 +7063,8 @@ export class ExploreScene {
     if (side.lengthSq() < 1e-4) side.set(1, 0, 0);
     else side.normalize();
     const arcOffset = Math.min(260, Math.max(24, totalDist * 0.085));
-    midPos.addScaledVector(side, arcOffset).addScaledVector(this.worldUp, Math.min(95, totalDist * 0.03));
+    midPos.addScaledVector(side, arcOffset);
+    midPos.addScaledVector(this.worldUp, (resolved.approachSide ?? 1) * Math.min(95, totalDist * 0.03));
 
     const curve = new THREE.CatmullRomCurve3(pass
       ? [startPos, midPos, endPos.clone().addScaledVector(pass.aim,-pass.radius*.8), endPos]
