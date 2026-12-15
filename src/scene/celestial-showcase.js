@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { SATURN_RING_INNER_RATIO, SATURN_RING_OUTER_RATIO,
+  sampleMainSaturnRingRadius, saturnMainRingsGLSL } from './saturn-main-rings.js';
 
 /**
  * ATLAS DRIFT 高精度纯程序化天体视觉组件库
@@ -1063,9 +1065,12 @@ function createIceChunkGeometry() {
  * @param {'low'|'medium'|'high'} [options.quality='high'] - 渲染细节档位
  */
 export function createSaturnRingSystem(options = {}) {
-  const innerRadius = Math.max(0.2, Number(options.innerRadius) || 1.28);
-  const outerRadius = Math.max(innerRadius + 0.1, Number(options.outerRadius) || 2.38);
   const planetRadius = Math.max(0.1, Number(options.planetRadius) || 1.0);
+  const saturnOptics = options.saturnOptics === true;
+  const innerRadius = saturnOptics ? planetRadius * SATURN_RING_INNER_RATIO
+    : Math.max(0.2, Number(options.innerRadius) || 1.28);
+  const outerRadius = saturnOptics ? planetRadius * SATURN_RING_OUTER_RATIO
+    : Math.max(innerRadius + 0.1, Number(options.outerRadius) || 2.38);
   const particleCount = Math.max(16, Math.floor(Number(options.particleCount) || 600));
   const initialQuality = options.quality || 'high';
 
@@ -1078,6 +1083,7 @@ export function createSaturnRingSystem(options = {}) {
   diskGeo.rotateX(-Math.PI * 0.5);
 
   const diskMat = new THREE.ShaderMaterial({
+    defines: saturnOptics ? { SATURN_MAIN_RINGS: 1 } : {},
     uniforms: {
       uTime: { value: 0 },
       uInnerRadius: { value: innerRadius },
@@ -1091,9 +1097,15 @@ export function createSaturnRingSystem(options = {}) {
     vertexShader: /* glsl */ `
       varying vec3 vLocalPos;
       varying vec3 vWorldPos;
+      #ifdef SATURN_MAIN_RINGS
+        varying vec3 vRingPole;
+      #endif
 
       void main() {
         vLocalPos = position;
+        #ifdef SATURN_MAIN_RINGS
+          vRingPole = mat3(modelMatrix) * vec3(0.,1.,0.);
+        #endif
         vec4 worldPos = modelMatrix * vec4(position, 1.0);
         vWorldPos = worldPos.xyz;
         gl_Position = projectionMatrix * viewMatrix * worldPos;
@@ -1110,6 +1122,10 @@ export function createSaturnRingSystem(options = {}) {
       uniform float uQuality;
       varying vec3 vLocalPos;
       varying vec3 vWorldPos;
+      #ifdef SATURN_MAIN_RINGS
+        varying vec3 vRingPole;
+        ${saturnOptics ? saturnMainRingsGLSL : ''}
+      #endif
 
       ${GLSL_SAFE_NOISE}
 
@@ -1118,6 +1134,48 @@ export function createSaturnRingSystem(options = {}) {
         float span = max(uOuterRadius - uInnerRadius, 1e-4);
         float t = clamp((r - uInnerRadius) / span, 0.0, 1.0);
 
+        #ifdef SATURN_MAIN_RINGS
+          // The geometry's radii scale with the planet; disk and cloud shadow share rho.
+          float rho = mix(${SATURN_RING_INNER_RATIO.toFixed(8)}, ${SATURN_RING_OUTER_RATIO.toFixed(8)}, t);
+          float radialPixel = fwidth(rho);
+          float tau = saturnOpticalDepth(rho, radialPixel * .55);
+          float majorTexture = noise2(vec2(rho * 54.0, 1.7));
+          float fineVis = 1.0 - smoothstep(.0018,.0060,radialPixel);
+          float jet = sin(rho * 236. + 2.6 * majorTexture) * .095 * fineVis
+                    + sin(rho * 88. + .3) * .05;
+          tau *= .88 + .28 * majorTexture + jet;
+          // Ash C, satin-gold B, colder ice A/F. These RGBs are not calibrated spectral data.
+          vec3 ash = mix(vec3(.37,.34,.29),vec3(.63,.57,.44),majorTexture);
+          vec3 sand = mix(vec3(.62,.44,.26),vec3(.92,.79,.58),majorTexture);
+          vec3 ice = mix(vec3(.57,.57,.54),vec3(.87,.86,.79),majorTexture);
+          float bMix = smoothstep(1.515,1.54,rho);
+          float aMix = smoothstep(1.949,2.026,rho);
+          vec3 albedo = mix(mix(ash,sand,bMix),ice,aMix) * (.94 + jet * 1.13);
+          vec3 sunDir = normalize(uSunDir);
+          vec3 viewDir = normalize(cameraPosition - vWorldPos);
+          vec3 ringPole = normalize(vRingPole);
+          float sunMu = dot(sunDir,ringPole);
+          float viewMu = dot(viewDir,ringPole);
+          float brightnessGate = smoothstep(-.07,.07,sunMu * sign(viewMu));
+          float faceVisibility = max(.15,abs(viewMu));
+          float lightingMu = max(.12,abs(sunMu));
+          float alpha = (1.0 - exp(-tau / faceVisibility)) * .995;
+          float reflectance = (.44 + .40 * sqrt(lightingMu))
+                            * (.82 + .18 * max(0.0,dot(viewDir,sunDir)));
+          // Dense B reflects on the lit face but transmits less than thin C and A.
+          float forward = safePow(max(0.0, dot(-viewDir,sunDir)), 2.2);
+          float through = exp(-tau / max(.23,1.21 * sqrt(lightingMu * faceVisibility)));
+          float translucence = (.055 + through * (.77 + .96 * forward)) * (.64 + .36 * sqrt(lightingMu));
+          vec3 lit = albedo * reflectance;
+          vec3 unlit = mix(albedo,vec3(.66,.72,.82),.20) * translucence;
+          vec3 toCenter = uPlanetCenter - vWorldPos;
+          float proj = dot(toCenter,sunDir);
+          float shadow = proj > 0.0
+            ? smoothstep(uPlanetRadius * .988,uPlanetRadius * 1.025,length(toCenter - sunDir * proj))
+            : 1.0;
+          if (alpha < .003) discard;
+          gl_FragColor = vec4(mix(unlit,lit,brightnessGate) * mix(.030,1.0,shadow), alpha);
+        #else
         // 精细同心环密度波（多重非周期共振波 + 细丝结构）
         float waveFine = sin(t * 210.0) * 0.32 + sin(t * 470.0 + 1.2) * 0.22;
         float waveMed = sin(t * 58.0 - 0.7) * 0.45 + sin(t * 116.0) * 0.25;
@@ -1189,6 +1247,7 @@ export function createSaturnRingSystem(options = {}) {
           discard;
         }
         gl_FragColor = vec4(finalCol, alpha);
+        #endif
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }
@@ -1217,7 +1276,8 @@ export function createSaturnRingSystem(options = {}) {
   const tmpC = new THREE.Color();
 
   for (let i = 0; i < particleCount; i += 1) {
-    const r = sampleSaturnRingRadius(rand, innerRadius, outerRadius);
+    const r = saturnOptics ? sampleMainSaturnRingRadius(rand, planetRadius)
+      : sampleSaturnRingRadius(rand, innerRadius, outerRadius);
     const theta0 = rand() * Math.PI * 2.0;
     const keplerOmega = 0.22 * Math.pow(innerRadius / r, 1.5);
     const yOffset = (rand() - 0.5) * planetRadius * 0.018;

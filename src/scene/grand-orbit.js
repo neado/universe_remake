@@ -11,6 +11,7 @@
  * 纯程序化零外部贴图，0 每帧 GC，自带完整 dispose() 防止显存泄漏。
  */
 import * as THREE from 'three';
+import { isMainSaturn, SATURN_RING_INNER_RATIO, SATURN_RING_OUTER_RATIO } from './saturn-main-rings.js';
 import {
   createDeepSpaceObservatory,
   createPlanetCloudEnvelope,
@@ -301,6 +302,7 @@ export function createGrandOrbitStage({
     if (id === 'saturn' || scale.tier === 'gas-giant') {
       try {
         const saturnRings = createSaturnRingSystem({
+          saturnOptics: isMainSaturn(body),
           dustTint: id === 'saturn' ? undefined : body.color,
           innerRadius: R * 1.24,
           outerRadius: R * 2.32,
@@ -313,7 +315,9 @@ export function createGrandOrbitStage({
         // Tilt the whole planet. The rings, zonal winds and the analytical
         // ring shadow must share one equatorial plane, even during spin.
         primary.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(.42,.22,-.18)));
-        primary.material.uniforms?.uRingSpan?.value.set(1.24, 1.08);
+        const innerR = isMainSaturn(body) ? SATURN_RING_INNER_RATIO : 1.24;
+        const deltaR = isMainSaturn(body) ? SATURN_RING_OUTER_RATIO - SATURN_RING_INNER_RATIO : 1.08;
+        primary.material.uniforms?.uRingSpan?.value.set(innerR, deltaR);
         primary.add(saturnRings.group);
         const context = { sunDir, cameraPos: null };
         updaters.push((_t, pos, dt) => {
@@ -397,7 +401,8 @@ export function createGrandOrbitStage({
     } else if (parentTier.hasRing) {
       try {
         const pr = createSaturnRingSystem({
-          dustTint: parentBody.hasRing ? parentBody.color : undefined,
+          saturnOptics: isMainSaturn(parentBody),
+          dustTint: isMainSaturn(parentBody) ? undefined : parentBody.hasRing ? parentBody.color : undefined,
           innerRadius: parentR * 1.24,
           outerRadius: parentR * 2.28,
           planetRadius: parentR,
@@ -406,7 +411,9 @@ export function createGrandOrbitStage({
           chunkScale: .22,
         });
         parentMesh.rotation.set(.42, .18, -.39);
-        parentMesh.material.uniforms?.uRingSpan?.value.set(1.24, 1.04);
+        const innerR = isMainSaturn(parentBody) ? SATURN_RING_INNER_RATIO : 1.24;
+        const deltaR = isMainSaturn(parentBody) ? SATURN_RING_OUTER_RATIO - SATURN_RING_INNER_RATIO : 1.04;
+        parentMesh.material.uniforms?.uRingSpan?.value.set(innerR, deltaR);
         parentMesh.add(pr.group);
         const context = { sunDir, cameraPos: null };
         updaters.push((_t, pos, dt) => {
