@@ -3,6 +3,7 @@ import { usesVenusClouds, makeVenusCloudGlobe } from './scene/venus-cloud-deck.j
 import { makeNaturalTitanGlobe } from './scene/titan-visible-atmosphere.js';
 import { makeNaturalEnceladus } from './scene/enceladus-natural-stage.js';
 import { makeNaturalTethysGlobe } from './scene/tethys-natural-stage.js';
+import { makeNaturalMirandaGlobe } from './scene/miranda-natural-stage.js';
 import { makeNaturalTritonGlobe } from './scene/triton-natural-stage.js';
 import { ioNaturalSurface, isSolarIo } from './scene/io-natural-surface.js';
 import { marsSurface, europaSurface, saturnWeather } from './scene/planet-surfaces.js';
@@ -86,6 +87,8 @@ const TITAN_PARENT = SOLAR_BODIES.find(body => body.id === 'saturn');
 const SOLAR_TITAN = TITAN_PARENT.moons.find(moon => moon.id === 'titan');
 const SOLAR_ENCELADUS = TITAN_PARENT.moons.find(moon => moon.id === 'enceladus');
 const SOLAR_TETHYS = TITAN_PARENT.moons.find(moon => moon.id === 'tethys');
+const MIRANDA_PARENT = SOLAR_BODIES.find(body => body.id === 'uranus');
+const SOLAR_MIRANDA = MIRANDA_PARENT.moons.find(moon => moon.id === 'miranda');
 const TRITON_PARENT = SOLAR_BODIES.find(body => body.id === 'neptune');
 const SOLAR_TRITON = TRITON_PARENT.moons.find(moon => moon.id === 'triton');
 
@@ -94,6 +97,7 @@ const SOLAR_TRITON = TRITON_PARENT.moons.find(moon => moon.id === 'triton');
 const DIRECT_ICE_MOONS = new Map([
   ['triton', { moon: SOLAR_TRITON, parent: TRITON_PARENT, makeGlobe: makeNaturalTritonGlobe }],
   ['tethys', { moon: SOLAR_TETHYS, parent: TITAN_PARENT, makeGlobe: makeNaturalTethysGlobe }],
+  ['miranda', { moon: SOLAR_MIRANDA, parent: MIRANDA_PARENT, makeGlobe: r => makeNaturalMirandaGlobe(r, reliefNormalGLSL) }],
 ]);
 
 function orbitStageTarget(state) {
@@ -103,7 +107,7 @@ function orbitStageTarget(state) {
 
 function orbitTargetIsMoon(raw, body, state) {
   return Boolean(raw?.isMoon ?? (body?.id === 'io' || body?.id === 'titan' || body?.id === 'enceladus' || DIRECT_ICE_MOONS.has(body?.id) ? body.isMoon : undefined)
-    ?? state.selectedMoon ?? (body === SOLAR_IO || body === SOLAR_TITAN || body === SOLAR_ENCELADUS || body === SOLAR_TRITON || body === SOLAR_TETHYS));
+    ?? state.selectedMoon ?? (body === SOLAR_IO || body === SOLAR_TITAN || body === SOLAR_ENCELADUS || body === SOLAR_TRITON || body === SOLAR_TETHYS || body === SOLAR_MIRANDA));
 }
 
 // Use the exact accepted moon object for both construction and all cache

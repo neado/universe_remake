@@ -572,7 +572,7 @@ export function upgradeSatellitePhenomena(moon, moonMesh, radius) {
     updaters.push((_t, sunDir) => {
       if (sunDir) tritonUniforms.uSunDir.value.copy(sunDir);
     });
-  } else if (moon.id === 'miranda') {
+  } else if (moon.id === 'miranda' && !moonMesh.userData.naturalMirandaTerrain) {
     // 天卫五 Verona Rupes 冰崖断层反光脊带
     const cliffMat = new THREE.MeshBasicMaterial({
       color: '#cbe8f6',
