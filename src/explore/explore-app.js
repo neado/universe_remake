@@ -456,7 +456,7 @@ let colonyPanelEl = null;
 let colonyPanelRenderedKey = '';
 
 function syncColonyPanel(st) {
-  const canShowGuide = st.cameraMode !== 'galaxy' && st.cameraMode !== 'scenic';
+  const canShowGuide = !st.homeportArrival && st.cameraMode !== 'galaxy' && st.cameraMode !== 'scenic';
   if (colonyBtn) {
     colonyBtn.hidden = !canShowGuide;
     colonyBtn.classList.toggle('btn-colony-on', canShowGuide && colonyPanelOpen);
@@ -1288,6 +1288,8 @@ function syncHomeportArrivalEntry(st) {
 
 function enterHomeportArrival() {
   if (!scene.prepareHomeportArrival()) return false;
+  colonyPanelOpen = false;
+  syncColonyPanel(scene.getStatus());
   autoTourScheduler.stop();
   setSettingsPopoverOpen(false);
   return true;

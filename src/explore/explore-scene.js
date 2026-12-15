@@ -2958,6 +2958,7 @@ export class ExploreScene {
 
   // 平滑俯冲飞近帝国核心复合太空殖民地的指定功能分区进行近景参观
   focusColonyDistrict(districtId, { instant = false } = {}) {
+    if (this.homeportArrival) return null;
     if (this.currentSystemId !== 'imperial-core' || !this.colonyStationGroup) return null;
     if (this.carrierAtBerth) return null;
     const d = this.colonyDistricts.find((x) => x.id === districtId);
@@ -4554,6 +4555,7 @@ export class ExploreScene {
   }
 
   #startWarpFlight(targetId, color) {
+    if (this.homeportArrival) return false;
     if (this.voyagerTour?.isActive()) this.voyagerTour.stop();
     if (this.ringDive) this.ringDive.active = false;
     if (this.wonderDive) this.wonderDive.active = false;
@@ -4822,6 +4824,7 @@ export class ExploreScene {
 
   // 一键超空间跃迁直达 28,000 × 2,800 km 母港环内空气跃迁信标
   warpToHomeportInterior() {
+    if (this.homeportArrival) return false;
     if (this.carrierAtBerth || this.warpState !== 'idle') return false;
     return this.#startWarpFlight('homeport-interior', 0xfff2dc);
   }
@@ -5423,6 +5426,7 @@ export class ExploreScene {
   }
 
   focusDeepSpace(objId) {
+    if (this.homeportArrival) return null;
     const obj = this.deepSpaceObjects.find((d) => d.id === objId);
     if (!obj) return null;
     this.showDeepSpace = true;
@@ -6208,6 +6212,7 @@ export class ExploreScene {
 
   // 一键切入「外界飞船初入 28,000 × 2,800 km 宏伟人造巨环」的最佳电影震撼航道
   enterRingCinematicEntry() {
+    if (this.homeportArrival) return false;
     if (this.currentSystemId !== 'imperial-core' || !this.homeportRingRoot) return false;
     this.colonyStationGroup?.updateMatrixWorld(true);
     this.homeportRingRoot.updateMatrixWorld(true);
@@ -7110,6 +7115,7 @@ export class ExploreScene {
 
   // 在星系全景中点击任意天体：星舰与镜头同步平滑俯冲至该天体旁，并自动切入轮换后的星舰近景机位
   focusWonder(wonderId) {
+    if (this.homeportArrival) return false;
     const item = this.wonderMeshes.find((w) => w.spec.id === wonderId);
     if (!item) return false;
     const p = item.mesh.position.clone();
@@ -7390,6 +7396,7 @@ export class ExploreScene {
   }
 
   skipOpening() {
+    if (this.homeportArrival) return false;
     const u = this.undockState;
     if (!u || this.currentSystemId !== 'imperial-core') return false;
     u.active = false;
@@ -7774,6 +7781,7 @@ export class ExploreScene {
   prepareHomeportArrival() {
     if (!this.canPrepareHomeportArrival()) return false;
     this.undockState.active = false;
+    this.telescopeTarget = null;
     this.undockState.stage = null;
     this.colonyView = null;
     this.dockedAtPort = false;

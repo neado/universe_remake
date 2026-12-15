@@ -22,6 +22,7 @@ const methods = [
   'getServiceBerth', 'getPortApproachTelemetry', '#syncFlightStateAfterScriptedPose', '#beginDiveExitTransition',
   'startRingRailTour', 'startRingDive', 'seekRingDive', 'startBodyShowcase', 'startWonderDive', 'seekWonderDive',
   'startVoyagerGrandTour', 'replayOpening', 'seekOpening', 'startWarp', 'warpToWonder',
+  'focusColonyDistrict', 'warpToHomeportInterior', 'enterRingCinematicEntry', 'skipOpening', 'focusWonder', 'focusDeepSpace', '#startWarpFlight',
   // Other methods in the class reference these private symbols, even where
   // this fixture expects an early return. Fail if a rejected action reaches one.
 ].map(name => body(sceneSource, '  ' + name + '(', '\n  }'));
@@ -39,6 +40,7 @@ const fixture = new Function('THREE', 'ARRIVAL_SECONDS', 'HOMEPORT_SYSTEM', 'HOM
   getStatus() { return this.getHomeportArrival(); }
   setCameraMode(m) { this.cameraMode = m; }
   advance(dt) { this.#sampleHomeportArrival(dt); }
+  rawWarp() { return this.#startWarpFlight('homeport-interior', 0xfff2dc); }
 }`)(THREE, ARRIVAL_SECONDS, HOMEPORT_SYSTEM, HOMEPORT_BERTH, createHomeportApproach, arrivalStage, pointShip);
 
 function makeScene() {
@@ -79,12 +81,19 @@ assert.equal(scene.prepareHomeportArrival(), false, 'cannot restart/reset the ex
 assert.equal(scene.togglePortDock(), '', 'cannot dock early');
 assert.equal(scene.launchHomeportArrival(), true);
 assert.equal(scene.launchHomeportArrival(), false);
+scene.colonyDistricts = [{id:'inner',isInnerWarp:true},{id:'cinematic',isCinematicEntry:true}];
+const heldPosition = scene.shipPos.clone();
 for (const [name, args] of [
   ['startRingRailTour', []], ['startRingDive', []], ['seekRingDive', ['portal-entry', .96]],
   ['startBodyShowcase', ['imp-station']], ['startWonderDive', []], ['seekWonderDive', ['sol', null, .96]],
   ['startVoyagerGrandTour', []], ['replayOpening', []], ['seekOpening', [2]],
   ['startWarp', ['sol']], ['warpToWonder', ['imp-station']],
+  ['focusColonyDistrict', ['inner']], ['focusColonyDistrict', ['cinematic']],
+  ['warpToHomeportInterior', []], ['enterRingCinematicEntry', []], ['skipOpening', []],
+  ['focusWonder', ['imp-station']], ['focusDeepSpace', ['m31']], ['rawWarp', []],
 ]) assert.ok(!scene[name](...args), name + ' must not steal the active approach');
+assert.equal(scene.warpState, 'idle');
+assert.ok(scene.shipPos.equals(heldPosition), 'stale tour actions cannot change the pilot position');
 for (let i=0; i<60*ARRIVAL_SECONDS+1; i++) scene.advance(1/60);
 assert.equal(scene.getHomeportArrival().phase, 'holding');
 assert.equal(scene.flightSpeed, 0);
@@ -115,21 +124,25 @@ assert.equal(handoff.canPrepareHomeportArrival(), true);
 
 // Test the exact UI functions + real scheduler: a parked scheduler must not
 // still own target selection after the scene accepts entry.
-const api = new Function('scene', 'arrivalLink', 'autoTourScheduler', 'setSettingsPopoverOpen', 'HOMEPORT_SYSTEM',
-  ['syncHomeportArrivalEntry', 'enterHomeportArrival', 'startAutoTour']
+const api = new Function('scene', 'arrivalLink', 'autoTourScheduler', 'setSettingsPopoverOpen', 'HOMEPORT_SYSTEM', 'guide',
+  'let colonyPanelOpen = true; const colonyBtn = null; const colonyPanelEl = guide;\n' +
+  ['syncColonyPanel', 'syncHomeportArrivalEntry', 'enterHomeportArrival', 'startAutoTour']
     .map(name => body(appSource, 'function ' + name + '(', '\n}')).join('\n') +
-  '\nreturn { syncHomeportArrivalEntry, enterHomeportArrival, startAutoTour };');
+  '\nreturn { syncHomeportArrivalEntry, enterHomeportArrival, startAutoTour, guideOpen: () => colonyPanelOpen };');
 const s = makeScene();
 const button = {};
+const guide = { hidden:false };
+s.getStatus = () => ({cameraMode:'chase', homeportArrival:s.getHomeportArrival()});
 let visits = 0, closes = 0;
 const tour = new AutoTourScheduler({getTargets: () => [{id:'imp-station'}], onVisitTarget: () => visits++});
-const ui = api(s, button, tour, (open) => { assert.equal(open, false); closes++; }, HOMEPORT_SYSTEM);
+const ui = api(s, button, tour, (open) => { assert.equal(open, false); closes++; }, HOMEPORT_SYSTEM, guide);
 for (const key of ['ringRailTour', 'ringDive']) {
   s[key] = {active:true};
   ui.syncHomeportArrivalEntry({systemId:HOMEPORT_SYSTEM,homeportArrivalAvailable:s.canPrepareHomeportArrival()});
   assert.equal(button.disabled, true, key);
   assert.equal(ui.enterHomeportArrival(), false, key);
   assert.equal(closes, 0);
+  assert.equal(ui.guideOpen(), true, 'rejected approach leaves the guide alone');
   delete s[key];
 }
 ui.startAutoTour();
@@ -139,10 +152,12 @@ assert.equal(button.hidden, false);
 assert.equal(button.disabled, false);
 assert.equal(ui.enterHomeportArrival(), true);
 assert.equal(closes, 1);
+assert.equal(ui.guideOpen(), false);
+assert.equal(guide.hidden, true, 'successful arrival dismisses the actual discovery panel');
 assert.equal(tour.active, false);
 ui.startAutoTour();
 tour.tick(15);
 assert.equal(tour.active, false, 'cannot restart patrol during approach');
 assert.equal(visits, 1, 'no camera target callback after approach starts');
 
-console.log('PASS · 8 entry conflicts, 11 reverse guards, one confirmation and release, takeover pose/velocity, auto patrol stop & restart guard');
+console.log('PASS · 8 entry conflicts, 19 reverse guards including stale colony actions, one confirmation and release, takeover pose/velocity, auto patrol stop & restart guard');

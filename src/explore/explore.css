@@ -999,7 +999,7 @@ body.is-opening-cinema .opening-cinematic-banner {
 }
 
 body.is-homeport-arrival :is(.bridge-topbar, .bridge-controls, .bridge-settings-popover,
-  .orbital-hud-panel, .overview-mode-chip, .cinematic-dive-hud, #ribbon-settings, #sky-pass, #sky-cue) {
+  .orbital-hud-panel, .overview-mode-chip, .cinematic-dive-hud, .colony-panel, .deep-space-panel, #ribbon-settings, #sky-pass, #sky-cue) {
   display: none !important;
 }
 .homeport-arrival-hud {
