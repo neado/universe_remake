@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { blade, portFinishes, solid, twinArc } from './port-forms.js';
-import { installMarsEcoHabitat } from './mars-post.js';
+import { installMarsEcoHabitat, marsHabitatFootingFinishes, MARS_PRESSURE_LIGHT } from './mars-post.js';
 
 export function resolveStationArchetype(biome) {
   if (!biome || typeof biome !== 'object') return 'biosphere';
@@ -20,6 +20,8 @@ export function createExpeditionStation(seed, terrainHeight, biome = null, { mar
   root.name='expedition-station';
   const archetype=resolveStationArchetype(biome);
   const f=portFinishes(), obstacles=[];
+  const marsHabitat=mars && biome?.martianAtmosphere===true;
+  const hallFinishes=marsHabitat?marsHabitatFootingFinishes():f;
   const height=(x,z)=>terrainHeight(x,z,seed);
   const place=(name,x,z,yaw)=>{
     const part=new THREE.Group();
@@ -55,9 +57,9 @@ export function createExpeditionStation(seed, terrainHeight, biome = null, { mar
   };
   const shoes=supports('Recessed footing',new THREE.LatheGeometry([
     [0,-.52],[.79,-.52],[.79,.012],[.76,.084],[.65,.158],[.48,.194],[0,.194],
-  ].map(([r,y])=>new THREE.Vector2(r,y)),40),f.base);
+  ].map(([r,y])=>new THREE.Vector2(r,y)),40),hallFinishes.base);
   const rise=3.24;
-  const template=blade(hall,f,t=>[
+  const template=blade(hall,hallFinishes,t=>[
     .18*Math.sin(Math.PI*t)-1.69*t*t*t,rise*(1-(1-t)**1.42),0,
   ],.46,.425,{name:'Tapered pier',root:.75,tip:1,steps:32});
   template.removeFromParent();
@@ -79,7 +81,7 @@ export function createExpeditionStation(seed, terrainHeight, biome = null, { mar
       .scale(new THREE.Vector3(1,(rise-bottom)/rise,1)).setPosition(x,bottom+.08,z));
   }
   let slit;
-  if(mars && biome?.martianAtmosphere===true) slit=installMarsEcoHabitat(hall,rearFoot);
+  if(marsHabitat) slit=installMarsEcoHabitat(hall,rearFoot);
   else {
     lens(hall,f.pearl,0,3.38,0,5.92,.67,3.57);
     lens(hall,f.glass,0,3.98,0,5.91,.96,3.50);
@@ -141,7 +143,9 @@ export function createExpeditionStation(seed, terrainHeight, biome = null, { mar
   }
   Object.assign(root.userData,{stationAnchor,wingAnchor,archetype,obstacles,
     update(time,power=0){
-      slit.material.color.setHex(power>=1?0xffd39c:0x82daff);
+      slit.material.color.setHex(marsHabitat
+        ? (power>=1?MARS_PRESSURE_LIGHT.active:MARS_PRESSURE_LIGHT.standby)
+        : (power>=1?0xffd39c:0x82daff));
       if(archetype==='cryo') moving.position.y=1.9+Math.sin(time*.44)*1.2;
       if(archetype==='vacuum') moving.rotation.y=.4*Math.sin(time*.22);
     },
