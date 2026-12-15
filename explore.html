@@ -4,11 +4,66 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
   <title>ATLAS DRIFT // 星舰探索与曲速跃迁</title>
+  <link rel="icon" href="data:," />
   <link rel="stylesheet" href="./src/explore/explore.css" />
 </head>
 <body>
+  <div id="atlas-boot-veil" style="position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle at 50% 45%,#0b1526 0%,#03060d 72%);color:#f3e6cc;font-family:system-ui,-apple-system,sans-serif;transition:opacity .38s ease,visibility .38s ease;">
+    <div style="width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(232,200,146,.28);border-top-color:#e8c892;animation:atlasSpin 1s linear infinite;"></div>
+    <strong style="font-size:15px;letter-spacing:.18em;font-weight:600;">ATLAS DRIFT</strong>
+    <small id="atlas-boot-status" style="font-size:12.5px;color:rgba(216,226,240,.72);">正在初始化星域引擎…</small>
+  </div>
+  <style>@keyframes atlasSpin{to{transform:rotate(360deg)}}#atlas-boot-veil.is-done{opacity:0;visibility:hidden;pointer-events:none;}</style>
   <canvas id="explore-canvas"></canvas>
+  <section id="atlas-session" hidden aria-label="同航次宇宙图谱">
+    <div class="session-sky" tabindex="-1" aria-label="拖动旋转，滚轮或双指缩放"></div>
+    <header>
+      <button type="button" id="session-return" title="回到当前航次 [Esc]">‹ 星舰</button>
+      <select id="session-scale" aria-label="宇宙尺度"></select>
+      <select id="session-body" aria-label="天体"></select>
+      <select id="session-route" aria-label="跃迁航线"></select>
+    </header>
+    <aside>
+      <small id="session-source"></small>
+      <strong id="session-title"></strong>
+      <span id="session-detail"></span>
+      <div id="session-tools" hidden>
+        <button type="button" id="session-camera" hidden aria-keyshortcuts="V">星舰追尾</button>
+        <button type="button" id="session-survey" hidden>扫描</button>
+        <button type="button" id="session-wing" hidden>去前哨</button>
+        <button type="button" id="session-rename" aria-expanded="false" aria-controls="session-naming">命名</button>
+      </div>
+      <div id="session-tune" hidden aria-label="依次调谐回声"></div>
+      <form id="session-naming" hidden>
+        <input id="session-name" aria-label="本地天体名称" placeholder="本地天体名称" maxlength="32" required>
+        <button type="submit">保存</button>
+      </form>
+      <small id="session-notice" role="status"></small>
+    </aside>
+    <nav id="session-pad" hidden aria-label="飞行与步行">
+      <button type="button" data-move="KeyW" aria-label="前进">↑</button>
+      <button type="button" data-move="KeyA" aria-label="左移">←</button>
+      <button type="button" data-move="KeyS" aria-label="后退">↓</button>
+      <button type="button" data-move="KeyD" aria-label="右移">→</button>
+      <button type="button" id="session-jump" data-move="Space" aria-label="跳跃，长按推进" hidden>跃</button>
+    </nav>
+    <nav id="session-throttle" hidden aria-label="升降油门">
+      <button type="button" data-move="KeyW" aria-label="加大油门">＋</button>
+      <button type="button" data-move="KeyS" aria-label="减小油门">−</button>
+    </nav>
+    <footer>
+      <select id="session-rate" aria-label="公转时间倍率"></select>
+      <button type="button" id="session-sound" aria-label="声音"></button>
+      <input id="session-volume" type="range" min="0" max="100" value="85" aria-label="音量">
+      <button type="button" id="session-lines">轨道线</button>
+      <button type="button" id="session-hold" hidden>悬停</button>
+      <button type="button" id="session-skip" hidden>立即着陆</button>
+      <button type="button" id="session-action" class="session-primary">进入下一级</button>
+    </footer>
+  </section>
   <div id="space-markers" class="space-markers"></div>
+  <div class="opening-vignette-top" aria-hidden="true"></div>
+  <div class="opening-vignette-bottom" aria-hidden="true"></div>
   <div id="bridge-reticle" class="bridge-reticle" hidden>
     <div class="reticle-ring"></div>
     <div class="reticle-readout">
@@ -20,44 +75,77 @@
 
   <header class="bridge-topbar">
     <div class="bridge-brand">
-      <span class="badge">USS-ATLAS</span>
+      <button type="button" class="brand-wordmark atlas-home" id="btn-atlas-home" title="返回主图谱，恢复离开前的观测位置">← 主图谱</button>
+      <span class="brand-sep" aria-hidden="true"></span>
       <strong id="sys-name">太阳前哨 · Sol Outpost</strong>
       <small id="sys-spec">G2V 黄矮星</small>
     </div>
+
     <div class="bridge-actions">
       <div class="scale-switch" role="group" aria-label="宇宙尺度视角">
-        <button data-scale="cruise" class="is-active" title="星舰近景巡航视角 [1]">星舰</button>
-        <button data-scale="bridge" title="ELYSANTHEM 准晶星核 360° 全景控制舱 [B]">星核舱</button>
-        <button data-scale="system" title="整个星系全景俯瞰 [2]">星系</button>
-        <button data-scale="galaxy" title="整个河系宏观视角 [3]">河系</button>
+        <button type="button" data-scale="chase" class="is-active" title="星舰固定追尾视角 [1]">星舰</button>
+        <button type="button" data-scale="bridge" title="ELYSANTHEM 准晶星核 360° 全景控制舱 [B]">星核舱</button>
+        <button type="button" data-scale="system" title="整个星系全景俯瞰 [2]">星系</button>
+        <button type="button" data-scale="galaxy" title="银河系总览 · 科幻航线示意 [3]">银河系</button>
       </div>
-      <span class="pill" id="discover-count">已扫描奇观: 0</span>
-      <button id="btn-colony" class="btn-ghost" title="全星系天体环式探索视角与殖民地导览 [G]">天体导览 [G]</button>
-      <button id="btn-ring-entry" class="btn-ghost" title="靠近母港巨环时自动切入电影级震撼入环视角 [J]">入环视角·开 [J]</button>
-      <button id="btn-ring-dive" class="btn-ghost" title="启动当前星系/锁定天体的环式电影探索俯冲 [P]">天穹俯冲 [P]</button>
-      <button id="btn-deepspace" class="btn-ghost" title="开启/关闭可观测河外深空宇宙 [O]">深空观测 [O]</button>
-      <button id="btn-cam" class="btn-ghost" title="切换电影机位">机位·巡航 [C]</button>
-      <button id="btn-quality" class="btn-ghost" title="切换画质档位">画质·电影</button>
-      <button id="btn-audio" class="btn-ghost" title="舰桥音效">声音·关</button>
-      <button id="btn-starmap" class="btn-primary">星图 / 跃迁 [M]</button>
+      <span class="topbar-sep" aria-hidden="true"></span>
+      <button type="button" id="btn-atlas-session" class="btn-subtle" title="在本次航程中打开宇宙图谱 [Shift+J]">宇宙图谱</button>
+      <button type="button" id="btn-colony" class="btn-subtle" title="全星系天体环式探索视角与殖民地导览 [G]">天体导览</button>
+      <button type="button" id="btn-ring-dive" class="btn-subtle" title="启动当前星系/锁定天体的环式电影探索俯冲 [P]">天穹俯冲</button>
+      <button type="button" id="btn-ring-rail" class="btn-subtle" hidden title="搭乘帝国母港 28,000 km 环上轨道观光列车">环轨观光</button>
+      <button id="btn-settings-menu" class="btn-subtle" type="button" aria-expanded="false" aria-controls="bridge-settings-popover" title="舰桥视图、画质、显卡与音效设置">舰桥设置</button>
+      <button type="button" id="btn-starmap" class="btn-primary" title="打开星图选择跃迁目标 [M]">星图跃迁</button>
     </div>
+
     <button id="btn-toggle-hud" class="btn-hud-toggle" type="button" aria-pressed="false" title="隐藏全部界面控件 [U]">隐藏</button>
   </header>
+
+  <aside id="bridge-settings-popover" class="bridge-settings-popover" hidden aria-label="舰桥与渲染设置">
+    <div class="popover-head">
+      <strong>舰桥与显示</strong>
+      <span class="archive-stat" id="discover-count">奇观 0</span>
+    </div>
+    <div id="supply-status" class="archive-stat" aria-live="polite"></div>
+    <div class="popover-section">
+      <span class="popover-label">视域与导览</span>
+      <div class="popover-grid">
+        <button type="button" id="btn-close-inspect-menu" class="btn-option" title="一键贴近飞船 360° 无畸变微距端详 [I]">完全靠近 [I]</button>
+        <button type="button" id="btn-voyager-tour" class="btn-option" title="旅行者号式全星系大巡礼：恒星起航→行星飞掠→卫星绕行→引力弹弓变轨">旅行者号大巡礼</button>
+        <button type="button" id="btn-interactive-starmap" class="btn-option" title="打开交互式银河星图，点击坐标建立折跃通道并确认跃迁">星图坐标跃迁</button>
+        <button type="button" id="btn-auto-tour" class="btn-option" title="开启全星系自动巡礼：依次电影构图漫游本星系各大奇观">星系自动巡礼</button>
+        <button type="button" id="btn-sightseeing-album" class="btn-option" title="查看已收集的宇宙观光印章与拍摄的明信片相册">观光相册 · 0/17</button>
+        <button type="button" id="btn-ring-rail-menu" class="btn-option" hidden title="搭乘或退出帝国母港环上轨道交通观光列车">环轨观光列车</button>
+        <button type="button" id="btn-ring-entry" class="btn-option" title="靠近母港巨环时自动切入电影级震撼入环视角 [J]">入环视角·开 [J]</button>
+        <button type="button" id="btn-deepspace" class="btn-option" title="开启/关闭可观测河外深空宇宙 [O]">深空观测 [O]</button>
+        <button type="button" id="btn-cam" class="btn-option" title="切换电影机位 [C]">机位·追尾 [C]</button>
+        <button type="button" id="btn-replay-opening" class="btn-option" title="重播帝国核心的旗舰出航动画">重播旗舰出航</button>
+      </div>
+    </div>
+    <div class="popover-section">
+      <span class="popover-label">画面与硬件</span>
+      <div class="popover-grid">
+        <button type="button" id="btn-quality" class="btn-option" title="切换画质档位">画质·电影</button>
+        <button type="button" id="btn-gpu" class="btn-option" title="查看当前渲染显卡并切换 GPU 模式">显卡·检测中</button>
+        <button type="button" id="btn-audio" class="btn-option" title="舰桥音效开关">声音·关</button>
+        <button id="btn-back-atlas" class="btn-option" type="button" title="返回 ATLAS DRIFT 00–09 全宇宙主图谱">返回主图谱</button>
+      </div>
+    </div>
+  </aside>
 
   <aside id="starmap-drawer" class="starmap-drawer" hidden>
     <div class="drawer-head">
       <strong>星海星图 · 选择跃迁目标</strong>
-      <button id="btn-close-map" class="btn-ghost">关闭</button>
+      <button type="button" id="btn-close-map" class="btn-subtle">关闭</button>
     </div>
     <div id="starmap-list" class="starmap-list"></div>
   </aside>
 
   <section id="scan-toast" class="scan-toast" hidden>
-    <div class="scan-head">
+    <div class="scan-meta">
       <span id="scan-kind" class="scan-kind">天体解析</span>
-      <strong id="scan-title">新地球 3 号</strong>
       <small id="scan-dist">68m</small>
     </div>
+    <strong id="scan-title" class="scan-title">新地球 3 号</strong>
     <p id="scan-desc"></p>
     <div id="encounter-choices" class="encounter-choices" hidden></div>
   </section>
@@ -67,43 +155,289 @@
     <small id="warp-sub">正在锁定亚空间航道</small>
   </div>
 
-  <button id="btn-exit-scenic" class="btn-scenic-exit" hidden title="退出观星并显示控件 [C]">显示控件 [C]</button>
+  <div id="scale-gate-hint" class="scale-gate-hint" hidden role="status" aria-live="polite">
+    <span id="scale-gate-text" class="scale-gate-text">继续向外滚动进入星系全景 (0/3)</span>
+    <div class="scale-gate-track" aria-hidden="true">
+      <div id="scale-gate-fill" class="scale-gate-fill"></div>
+    </div>
+  </div>
+
+  <div id="opening-cinematic-banner" class="opening-cinematic-banner" hidden role="status" aria-live="polite">
+    <div id="opening-caption" class="opening-caption">
+      <span id="opening-stage-kicker" class="opening-stage-kicker">帝国核心 · Coruscant Sector</span>
+      <strong id="opening-stage-title" class="opening-stage-title">恒星系全景 · 跨越数亿公里的文明疆域</strong>
+    </div>
+    <button id="btn-skip-opening" class="btn-skip-opening" type="button" title="跳过开场出航动画 [Esc]">跳过出航 [Esc]</button>
+    <div id="opening-progress-track" class="opening-progress-track" aria-hidden="true">
+      <div id="opening-progress-fill" class="opening-progress-fill"></div>
+    </div>
+  </div>
+
+  <details id="ribbon-settings">
+    <summary>环带与特写</summary>
+    <div class="ribbon-settings-panel">
+      <div class="close-inspect-box">
+        <div class="close-inspect-head">
+          <span>完全靠近 · 微距鉴赏</span>
+          <button id="btn-close-inspect-toggle" class="btn-close-pill" type="button" aria-pressed="false" title="开启/关闭完全靠近飞船 [I]">开启 [I]</button>
+        </div>
+        <div class="close-inspect-presets" role="group" aria-label="微距靠近档位">
+          <button type="button" class="btn-close-preset" data-close-preset="hull" title="全景贴近（1.95u）">全景</button>
+          <button type="button" class="btn-close-preset is-active" data-close-preset="ribbon" title="缎带纹样微距（1.08u）">缎带</button>
+          <button type="button" class="btn-close-preset" data-close-preset="core" title="直视星核切面（0.56u）">星核</button>
+        </div>
+      </div>
+      <label for="ribbon-preset">整体方案</label>
+      <select id="ribbon-preset">
+        <option value="custom">自定义</option>
+        <option value="original">原版 · 珠白准晶</option>
+        <option value="reference">参考图 · 珠白金丝</option>
+        <option value="cyan">超未来 · 冷光航行</option>
+        <option value="ultraviolet">超未来 · 紫外棱镜</option>
+        <option value="solar">超未来 · 日冕脉冲</option>
+        <option value="ghost">超未来 · 银白隐航</option>
+        <option value="garden">象牙金庭 · 图一</option>
+        <option value="silk">月白金丝 · 图二</option>
+        <option value="pearl-star">霜珠星格</option>
+        <option value="sculpted-star">霜珠星格 · 优化模型</option>
+        <option value="diamond-star">霜珠星格 · 钻石星核</option>
+        <option value="filigree-star">霜珠星格 · 十二芒雕花</option>
+        <option value="hyper-scifi">超未来 · 棱镜圣环</option>
+        <option value="palace">曜金星宫</option>
+        <option value="glacier">冰银远航</option>
+        <option value="jade">翡翠星庭</option>
+        <option value="violet">靛蓝夜航</option>
+        <option value="armor">石墨重装</option>
+        <option value="ivory">象牙白昼</option>
+      </select>
+      <label for="ribbon-profile">环带轮廓</label>
+      <select id="ribbon-profile">
+        <option value="0">原版扭带</option>
+        <option value="1">宽幅柔转 · 图二</option>
+        <option value="2">曲面扭带 · 优化模型</option>
+      </select>
+      <label for="ribbon-thickness">截面厚度</label>
+      <select id="ribbon-thickness">
+        <option value="0">原版 · 0.048</option>
+        <option value="0.5">微厚 · 0.066</option>
+        <option value="1">加厚 · 0.084</option>
+        <option value="1.5">重型 · 0.102</option>
+        <option value="2">超厚 · 0.120</option>
+        <option value="2.5">装甲一 · 0.138</option>
+        <option value="3">装甲二 · 0.156</option>
+        <option value="3.5">装甲三 · 0.174</option>
+      </select>
+      <label for="ribbon-lighting">材质光影</label>
+      <select id="ribbon-lighting">
+        <option value="pearl">珠白金边</option>
+        <option value="gold">暖金抛光</option>
+        <option value="silver">冷银缎面</option>
+        <option value="graphite">石墨铜纹</option>
+        <option value="rose">玫瑰金与珠粉</option>
+        <option value="jade">青玉与香槟金</option>
+        <option value="indigo">靛蓝与月银</option>
+        <option value="ivory">暖象牙哑光</option>
+        <option value="reference">珠白与香槟金</option>
+        <option value="cyan">冷银与冰青边光</option>
+        <option value="ultraviolet">珠银与淡紫边光</option>
+        <option value="solar">暖珠白与琥珀边光</option>
+        <option value="ghost">陶瓷银与冷白光</option>
+        <option value="garden">暖象牙、香槟金与苔绿</option>
+        <option value="silk">冷珠白与暖金</option>
+        <option value="pearl-star">冷珠白与浅银金</option>
+        <option value="hyper-scifi">超未来 · 星云双色铂金</option>
+      </select>
+      <label for="ribbon-motion">飞行运动</label>
+      <select id="ribbon-motion">
+        <option value="readable">轮廓优先</option>
+        <option value="thrust">推力联动</option>
+        <option value="reverse">逆向巡航</option>
+        <option value="oscillate">往复扫掠</option>
+        <option value="cruise">匀速巡航</option>
+        <option value="gyro">陀螺摆动</option>
+        <option value="locked">随舰锁定</option>
+      </select>
+      <label for="ribbon-speed">环带速度</label>
+      <div class="ribbon-speed-control">
+        <input id="ribbon-speed" type="range" min="0.25" max="4" step="0.25" value="1.5">
+        <output id="ribbon-speed-value" for="ribbon-speed">1.50×</output>
+      </div>
+      <label for="ribbon-pattern">环面花纹</label>
+      <select id="ribbon-pattern">
+        <option value="0">原版 · 放射晶格</option>
+        <option value="1">双弧刻线</option>
+        <option value="2">连续菱格</option>
+        <option value="3">三簇星纹</option>
+        <option value="4">净面</option>
+        <option value="5">金庭分枝网</option>
+        <option value="6">月白流丝</option>
+        <option value="7">银金内缘镶纹</option>
+      </select>
+      <label for="ribbon-core">星核样式</label>
+      <select id="ribbon-core">
+        <option value="quasicrystal">金丝准晶</option>
+        <option value="glacier">冰晶星核</option>
+        <option value="amber">琥珀晶舱</option>
+        <option value="jade">翡翠切面</option>
+        <option value="violet">紫晶多棱体</option>
+        <option value="wire">开放星格</option>
+        <option value="astrolabe">金环星盘</option>
+        <option value="minimal">白光菱晶</option>
+        <option value="reference">透明切面金丝</option>
+        <option value="cathedral">多面晶塔</option>
+        <option value="tracery">曲肋镂空星</option>
+        <option value="hybrid">曲肋准晶核</option>
+        <option value="pearl-star">象牙双层星核</option>
+        <option value="sculpted-star">象牙立体双层星核</option>
+        <option value="diamond-star">钻石切工星核</option>
+        <option value="refractive-star">晶体折光星核</option>
+        <option value="filigree-star">十二芒立体雕花星核</option>
+      </select>
+    </div>
+  </details>
+  <button type="button" id="btn-exit-scenic" class="btn-scenic-exit" hidden title="退出观星并显示控件 [C]">显示控件 [C]</button>
   <button id="btn-show-hud" class="btn-hud-restore" type="button" hidden title="显示界面控件 [U]">显示界面</button>
-  <div id="cinematic-dive-hud" class="cinematic-dive-hud" hidden>天穹俯冲 2.0 · 离地 0 km · [Shift+P] 切换航线 · [Esc] 接管驾驶</div>
+  <button type="button" disabled id="cinematic-dive-hud" class="cinematic-dive-hud" hidden>天穹俯冲 2.0 · 离地 0 km · [Shift+P] 切换航线 · [Esc] 接管驾驶</button>
+  <div id="ring-rail-hud" class="ring-rail-hud" hidden role="region" aria-label="环上轨道交通观光控制">
+    <div class="ring-rail-info">
+      <span class="ring-rail-dot" aria-hidden="true"></span>
+      <div class="ring-rail-station">
+        <strong id="rail-landmark-title" class="rail-landmark-title">主星港枢纽</strong>
+        <small id="rail-landmark-meta" class="rail-landmark-meta">环上轨道观光 · 环周 0%</small>
+      </div>
+      <div class="ring-rail-progress" aria-hidden="true">
+        <div id="rail-progress-fill" class="ring-rail-progress-fill"></div>
+      </div>
+    </div>
+    <span class="dock-sep ring-rail-sep" aria-hidden="true"></span>
+    <div class="ring-rail-actions" role="group" aria-label="观光列车控制">
+      <button id="btn-rail-route" class="btn-rail-ctrl" type="button" title="切换环上观光线路（中轴直线 / 双正弦山海 / 北缘云廊）">中轴直线</button>
+      <button id="btn-rail-craft" class="btn-rail-ctrl" type="button" aria-pressed="false" title="切换观光载具（白玉列车 / 星舰直飞）">白玉列车</button>
+      <button id="btn-rail-view" class="btn-rail-ctrl" type="button" title="切换观光机位（车头全景 / 侧窗观景 / 列车跟随 / 穹顶仰望）">车头全景</button>
+      <button id="btn-rail-tod" class="btn-rail-ctrl" type="button" title="切换环内时段光影（正午晴空 / 晨曦金光 / 暮色流霞 / 极光星夜）">正午晴空</button>
+      <button id="btn-rail-focus" class="btn-rail-ctrl" type="button" title="锁定镜头追踪当前奇观 [F]">锁景</button>
+      <button id="btn-rail-speed" class="btn-rail-ctrl" type="button" title="切换列车巡游倍率（1× / 2.5× / 5×）">1×</button>
+      <button id="btn-rail-next" class="btn-rail-ctrl" type="button" title="跳转至下一环上风景站点">下一站</button>
+      <button id="btn-rail-pause" class="btn-rail-ctrl" type="button" title="暂停或继续观光列车">暂停</button>
+      <button id="btn-rail-photo" class="btn-rail-ctrl btn-rail-photo" type="button" title="拍摄宇宙观光纪念明信片并打卡集章 [Shift+K]">打卡拍照</button>
+      <button id="btn-rail-exit" class="btn-rail-exit" type="button" title="退出环上轨道观光并返回飞船视角 [Esc]">下车 [Esc]</button>
+    </div>
+  </div>
+
+  <aside id="rail-guide-card" class="rail-guide-card" hidden aria-label="环上奇观导览解说">
+    <div class="rail-guide-head">
+      <span id="rail-guide-badge" class="rail-guide-badge">环上奇观</span>
+      <button id="btn-rail-guide-photo" class="btn-guide-mini" type="button" title="为当前奇观拍照留念">拍照</button>
+    </div>
+    <strong id="rail-guide-title" class="rail-guide-title">主星港枢纽</strong>
+    <p id="rail-guide-desc" class="rail-guide-desc"></p>
+  </aside>
+
+  <div id="auto-tour-hud" class="auto-tour-hud" hidden role="region" aria-label="全星系自动观光巡礼">
+    <div class="auto-tour-info">
+      <span class="ring-rail-dot" aria-hidden="true"></span>
+      <div>
+        <strong id="auto-tour-title">星系自动巡礼</strong>
+        <small id="auto-tour-meta">第 1 / 1 站 · 剩余 12s</small>
+      </div>
+    </div>
+    <div class="auto-tour-actions">
+      <button id="btn-tour-prev" class="btn-rail-ctrl" type="button">上一站</button>
+      <button id="btn-tour-pause" class="btn-rail-ctrl" type="button">暂停</button>
+      <button id="btn-tour-next" class="btn-rail-ctrl" type="button">下一站</button>
+      <button id="btn-tour-photo" class="btn-rail-ctrl btn-rail-photo" type="button" title="拍摄明信片并打卡 [Shift+K]">打卡拍照</button>
+      <button id="btn-tour-album" class="btn-rail-ctrl" type="button">相册</button>
+      <button id="btn-tour-exit" class="btn-rail-exit" type="button">结束 [Esc]</button>
+    </div>
+  </div>
+
+  <aside id="sightseeing-album-drawer" class="sightseeing-album-drawer" hidden aria-label="宇宙观光相册与集章册">
+    <div class="drawer-head">
+      <div>
+        <strong>宇宙观光相册与集章册</strong>
+        <small id="album-stamp-summary" class="album-stamp-summary">已点亮 0 / 17 枚奇观印章</small>
+      </div>
+      <div class="album-head-actions">
+        <button id="btn-album-snap" class="btn-subtle" type="button" title="立即拍摄当前画面 [Shift+K]">立即拍照</button>
+        <button id="btn-close-album" class="btn-subtle" type="button">关闭</button>
+      </div>
+    </div>
+    <div class="album-tabs" role="tablist">
+      <button id="tab-album-photos" class="album-tab is-active" type="button" role="tab" aria-selected="true">明信片相册 (0)</button>
+      <button id="tab-album-stamps" class="album-tab" type="button" role="tab" aria-selected="false">奇观印章 (0/17)</button>
+    </div>
+    <div id="album-photos-pane" class="album-pane"></div>
+    <div id="album-stamps-pane" class="album-pane" hidden></div>
+  </aside>
+
+  <div id="camera-shutter-flash" class="camera-shutter-flash" aria-hidden="true"></div>
+  <div id="postcard-toast" class="postcard-toast" hidden role="status"></div>
 
   <footer class="bridge-controls">
-    <div class="helm-group">
-      <button class="helm-btn" data-turn="left" title="W 前进 · S 先取消巡航刹停，再按倒车 · K 刹停 · 左键拖动操舵 · 右键环顾 · 方向键转向 · Shift 微调" aria-label="左移">◀ 左移 [A]</button>
-      <div class="impulse-bar" aria-label="冲量档位">
-        <button data-imp="0" title="取消巡航并刹停 [K]">刹停 [K]</button>
-        <button data-imp="1" class="is-active">1/4</button>
-        <button data-imp="2">1/2</button>
-        <button data-imp="3">全速</button>
+    <div id="flight-maneuver" class="flight-maneuver" hidden>
+      <div id="translation-stick" class="translation-stick" role="group" aria-label="平移摇杆，按住任意方向滑动，越远越快"
+        title="按住摇杆平移，支持斜向 · A / D 横移 · 空格 / Z 升降 · Shift 微调">
+        <svg viewBox="0 0 108 108" aria-hidden="true">
+          <circle cx="54" cy="54" r="33" fill="none" stroke="currentColor" stroke-dasharray="1 5.48" opacity=".55"/>
+          <path d="M48 15l6-5 6 5M48 93l6 5 6-5M15 48l-5 6 5 6M93 48l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="stick-thumb" aria-hidden="true">平移</span>
       </div>
-      <button class="helm-btn" data-turn="right" aria-label="右移">右移 [D] ▶</button>
-      <button class="helm-btn" data-turn="up" aria-label="爬升" title="垂直爬升 [Space]">▲ 升 [Space]</button>
-      <button class="helm-btn" data-turn="down" aria-label="下降" title="垂直下降 [Z]">▼ 降 [Z]</button>
+      <div class="steer-hint" aria-hidden="true">拖动画面转向<small>右键环顾 · Shift 微调</small></div>
+    </div>
+    <div class="helm-group">
+      <div class="thruster-pad" role="group" aria-label="飞船姿态与平移微调">
+        <button type="button" class="helm-btn" data-turn="left" title="W 前进 · S 制动悬停/倒车 · K 刹停 · 左移 [A]" aria-label="左移">◀ A</button>
+        <button type="button" class="helm-btn" data-turn="right" title="右移 [D]" aria-label="右移">D ▶</button>
+        <button type="button" class="helm-btn" data-turn="up" title="垂直爬升 [Space]" aria-label="爬升">▲ 空格</button>
+        <button type="button" class="helm-btn" data-turn="down" title="垂直下降 [Z]" aria-label="下降">▼ Z</button>
+      </div>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <div class="impulse-bar" role="group" aria-label="冲量档位">
+        <button type="button" data-imp="0" title="取消巡航并刹停 [K]">刹停</button>
+        <button type="button" data-imp="1" class="is-active">1/4</button>
+        <button type="button" data-imp="2">1/2</button>
+        <button type="button" data-imp="3">全速</button>
+      </div>
+      <span class="dock-sep" aria-hidden="true"></span>
       <div class="time-bar" role="group" aria-label="公转时间流速" title="公转时间流速 [T]">
-        <button data-timescale="0" title="暂停公转">⏸</button>
-        <button data-timescale="1" class="is-active" title="1× 优雅公转">1×</button>
-        <button data-timescale="10" title="10× 开普勒加速">10×</button>
-        <button data-timescale="50" title="50× 极速公转">50×</button>
+        <button type="button" data-timescale="0" title="暂停公转">⏸</button>
+        <button type="button" data-timescale="1" class="is-active" title="1× 优雅公转">1×</button>
+        <button type="button" data-timescale="10" title="10× 开普勒加速">10×</button>
+        <button type="button" data-timescale="50" title="50× 极速公转">50×</button>
       </div>
     </div>
     <div class="ops-group">
-      <button id="btn-landing-shuttle" class="btn-ghost" hidden>放飞登陆艇 [L]</button>
-      <button id="btn-shield" class="btn-ghost">护盾 [Q]</button>
+      <button type="button" id="btn-landing-shuttle" class="btn-subtle" hidden>放飞登陆艇 [L]</button>
+      <button type="button" id="btn-shield" class="btn-subtle" title="能量护盾 [Q]">护盾</button>
       <div class="weapon-switch" role="group" aria-label="轨道武器模式" title="切换轨道武器模式 [X]">
-        <button data-weapon="beam" class="is-active" title="高能轨道光束">光束</button>
-        <button data-weapon="kinetic" title="动能投射弹头">动能</button>
+        <button type="button" data-weapon="beam" class="is-active" title="高能轨道光束">光束</button>
+        <button type="button" data-weapon="kinetic" title="动能投射弹头">动能</button>
       </div>
-      <button id="btn-phaser" class="btn-phaser">轨道开火 [F]</button>
-      <button id="btn-repair" class="btn-ghost btn-repair" hidden title="修复星球表面弹坑">修复弹坑 (0)</button>
-      <button id="btn-approach" class="btn-ghost" title="锁定当前/最近奇观并自动对齐平滑巡航飞近 [N]">自动飞近 [N]</button>
-      <button id="btn-scan" class="btn-scan">扫描 [E]</button>
-      <button id="btn-warp-next" class="btn-warp">跃迁 [V]</button>
+      <button type="button" id="btn-phaser" class="btn-phaser" title="轨道武器开火 [F]">开火</button>
+      <button type="button" id="btn-repair" class="btn-subtle btn-repair" hidden title="修复星球表面弹坑">修复 (0)</button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button type="button" id="btn-approach" class="btn-subtle" title="锁定当前/最近奇观并自动对齐平滑巡航飞近 [N]">飞近</button>
+      <button type="button" id="btn-scan" class="btn-subtle" title="扫描当前目标 [E]">扫描</button>
+      <div class="warp-split-group" role="group" aria-label="跃迁导航">
+        <button type="button" id="btn-intra-warp" class="btn-subtle" aria-expanded="false" aria-controls="warp-targets-popover" title="打开本星系全目标星内跃迁清单，或按 [Shift+N] 顺次星内跃迁">星内跃迁 ▾</button>
+        <button type="button" id="btn-warp-next" class="btn-warp" title="跃迁至下一星系（融合星内跃迁特效）[V]">跃迁</button>
+      </div>
     </div>
   </footer>
+
+  <!-- 融合跃迁目标浮层：列出当前星系全部天体（一键星内超光速跃迁）与跨星系跃迁入口 -->
+  <aside id="warp-targets-popover" class="warp-targets-popover" hidden aria-label="星内与星际跃迁目标">
+    <div class="warp-pop-head">
+      <strong id="warp-pop-title">本星系跃迁目标</strong>
+      <button id="btn-intra-cycle" class="btn-mini-gold" type="button" title="按顺序星内跃迁至下一天体 [Shift+N]">⚡ 顺次跃迁</button>
+    </div>
+    <div id="warp-targets-list" class="warp-targets-list"></div>
+    <div class="warp-pop-foot">
+      <button id="btn-warp-pop-next" class="btn-subtle" type="button">跃迁下一星系 [V]</button>
+      <button id="btn-warp-pop-map" class="btn-subtle" type="button">星图坐标跃迁</button>
+    </div>
+  </aside>
 
   <script type="module" src="./src/explore/explore-app.js"></script>
 </body>

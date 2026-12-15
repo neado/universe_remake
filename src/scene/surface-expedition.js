@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createTerrainStrataMaps } from './pbr-materials.js';
+import { createLandingGrid } from './landing-grid.js';
 
 const TAU = Math.PI * 2;
 const clamp = THREE.MathUtils.clamp;
@@ -24,10 +24,6 @@ function mk(geo, mat, x = 0, y = 0, z = 0) {
   return m;
 }
 
-function smoothstepJS(edge0, edge1, x) {
-  const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
-  return t * t * (3 - 2 * t);
-}
 
 /**
  * 写实硬核科幻行星生态色板（《星际穿越》《火星救援》《死亡搁浅》低饱和真实物理大气）：
@@ -187,6 +183,7 @@ export function createExpeditionSky(biome) {
       uMid: { value: new THREE.Vector3(...biome.midSky) },
       uHorizon: { value: new THREE.Vector3(...biome.horizon) },
       uAirless: { value: biome.airless ? 1.0 : 0.0 },
+      uSunDirection: { value: new THREE.Vector3(-.48, .46, -.86).normalize() },
       uSunScale: { value: biome.skyBody === 'blazing-sun' ? 2.6 : 1.0 },
       uTwinTwilight: { value: biome.skyBody === 'twin-moons-ring' ? 1.0 : 0.0 },
     },
@@ -204,13 +201,14 @@ export function createExpeditionSky(biome) {
       uniform vec3 uMid;
       uniform vec3 uHorizon;
       uniform float uAirless;
+      uniform vec3 uSunDirection;
       uniform float uSunScale;
       uniform float uTwinTwilight;
       varying vec3 vDir;
       float sHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       void main() {
         vec3 dir = normalize(vDir);
-        vec3 sun = normalize(vec3(-0.48, 0.24, -0.84));
+        vec3 sun = uSunDirection;
         float sunCos = max(dot(dir, sun), 0.0);
         float atmo = (1.0 - smoothstep(68.0, 136.0, uAltitude)) * mix(1.0, 0.16, uAirless);
         float h = clamp(dir.y, -0.15, 1.0);
@@ -438,53 +436,32 @@ export function createExpeditionCloudLayer(height, phase, biome) {
 
 /** 写实多岩层沉积岩/风蚀地貌地形 */
 export function createExpeditionTerrain(seed, biome, terrainHeight) {
-  const geometry = new THREE.PlaneGeometry(760, 760, 190, 190);
-  geometry.rotateX(-Math.PI / 2);
-  const position = geometry.getAttribute('position');
-  for (let i = 0; i < position.count; i += 1) {
-    const x = position.getX(i);
-    const z = position.getZ(i);
-    position.setY(i, terrainHeight(x, z, seed));
-  }
-  geometry.computeVertexNormals();
+  const { geometry, update } = createLandingGrid(seed, biome, terrainHeight);
+  const alpine = biome.name === 'earth-alpine';
+  const weathered = alpine || biome.iceSeepage;
 
-  const normals = geometry.getAttribute('normal');
-  const tints = new Float32Array(position.count * 3);
-  const cLow = new THREE.Color(biome.groundLow);
-  const cMid = new THREE.Color(biome.groundMid);
-  const cHigh = new THREE.Color(biome.groundHigh);
-  const cRock = new THREE.Color(biome.rockColor);
-  const mixed = new THREE.Color();
-
-  for (let i = 0; i < position.count; i += 1) {
-    const x = position.getX(i);
-    const y = position.getY(i);
-    const z = position.getZ(i);
-    const slope = clamp((1 - clamp(normals.getY(i), 0, 1)) * 2.8, 0, 1);
-    const strata = Math.sin(y * 1.45 + x * 0.05 - z * 0.04) * 0.08;
-    const hNorm = clamp((y + 15) / 34 + strata, 0, 1);
-    mixed.copy(cLow).lerp(cMid, clamp(hNorm * 1.3, 0, 1)).lerp(cHigh, Math.pow(hNorm, 2.0) * 0.72);
-    mixed.lerp(cRock, smoothstepJS(0.24, 0.68, slope));
-    mixed.toArray(tints, i * 3);
-  }
-  geometry.setAttribute('color', new THREE.BufferAttribute(tints, 3));
-
-  const strataMaps = biome.iceSeepage ? createTerrainStrataMaps() : null;
   const material = new THREE.MeshStandardMaterial({
     vertexColors: true,
-    map: strataMaps?.map ?? null,
-    bumpMap: strataMaps?.bumpMap ?? null,
-    bumpScale: strataMaps ? 0.14 : 0,
     roughness: 0.86,
     metalness: 0.08,
   });
+  material.customProgramCacheKey = () => `expedition-terrain:${alpine}:${Boolean(biome.iceSeepage)}:${Boolean(biome.lavaVeins)}`;
   material.onBeforeCompile = (shader) => {
-    shader.vertexShader = 'varying vec3 vExpPos;\n' + shader.vertexShader.replace(
+    const detailVaryings = weathered ? 'varying vec3 vExpEast;\nvarying vec3 vExpNorth;\n' : '';
+    shader.vertexShader = 'varying vec3 vExpPos;\n' + detailVaryings + shader.vertexShader.replace(
       '#include <begin_vertex>',
-      '#include <begin_vertex>\n vExpPos = position;'
+      `#include <begin_vertex>
+      vExpPos = position;
+      ${weathered ? 'vExpEast = normalMatrix[0]; vExpNorth = normalMatrix[2];' : ''}`,
     );
+    if (alpine) {
+      shader.uniforms.uExpSoil = { value: new THREE.Color('#79624c') };
+      shader.uniforms.uExpMoss = { value: new THREE.Color('#64774d') };
+    }
     shader.fragmentShader = `
       varying vec3 vExpPos;
+      ${detailVaryings}
+      ${alpine ? 'uniform vec3 uExpSoil; uniform vec3 uExpMoss;' : ''}
       float tHash(vec2 p) {
         p = fract(p * vec2(127.1, 311.7));
         p += dot(p, p + 34.5);
@@ -499,31 +476,71 @@ export function createExpeditionTerrain(seed, biome, terrainHeight) {
           u.y
         );
       }
-      float tFbm(vec2 p) {
+      float tFilter(float cellWidth) {
+        return 1.0 - smoothstep(0.14, 0.55, cellWidth);
+      }
+      float tFbm(vec2 p, float footprint) {
         float v = 0.0, a = 0.5;
         mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
-        for (int i = 0; i < 4; i++) {
-          v += a * tNoise(p);
+        for (int i = 0; i < 3; i++) {
+          v += a * mix(0.5, tNoise(p), tFilter(footprint));
           p = rot * p * 2.07;
+          footprint *= 2.07;
           a *= 0.5;
         }
         return v;
       }
+      ${weathered ? `
+      // Interpolate the height and its analytic gradient from the same four samples.
+      vec3 tGrain(vec2 p, float footprint) {
+        vec2 i = floor(p), f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        vec2 du = 6.0 * f * (1.0 - f);
+        float a = tHash(i);
+        float b = tHash(i + vec2(1.0, 0.0));
+        float c = tHash(i + vec2(0.0, 1.0));
+        float d = tHash(i + vec2(1.0, 1.0));
+        float low = mix(a, b, u.x);
+        float high = mix(c, d, u.x);
+        vec2 gradient = du * vec2(mix(b - a, d - c, u.y), high - low);
+        return vec3(0.5, 0.0, 0.0) + tFilter(footprint) * vec3(mix(low, high, u.y) - 0.5, gradient);
+      }
+      ` : ''}
     \n` + shader.fragmentShader
       .replace(
         '#include <color_fragment>',
         `#include <color_fragment>
-        vec2 uvPos = vExpPos.xz * 0.14;
-        float macro = tFbm(uvPos);
-        float detail = tFbm(uvPos * 4.2 + vec2(11.3, 7.1));
+        vec2 groundPos = vExpPos.xz;
+        vec2 uvPos = groundPos * 0.14;
+        float groundFootprint = max(length(dFdx(groundPos)), length(dFdy(groundPos)));
+        float macro = tFbm(uvPos, groundFootprint * 0.14);
+        float detail = tFbm(uvPos * 4.2 + vec2(11.3, 7.1), groundFootprint * 0.588);
+        ${weathered ? `
+        mat2 grainRotation = mat2(0.86, 0.51, -0.51, 0.86);
+        vec2 grainPos = grainRotation * groundPos;
+        vec3 sediment = tGrain(grainPos * 1.34 + vec2(8.4, 19.6), groundFootprint * 1.34);
+        vec3 grit = tGrain(grainPos * 5.7 + vec2(32.5, -8.6), groundFootprint * 5.7);
+        float chips = smoothstep(0.58, 0.83, grit.x + (sediment.x - 0.5) * 0.30);
+        float terrainPatch = macro + (detail - 0.4375) * 0.46 + (sediment.x - 0.5) * 0.17;
+        ${alpine ? `
+        float moss = smoothstep(0.36, 0.52, terrainPatch);
+        vec3 groundCover = mix(uExpSoil, uExpMoss, moss);
+        diffuseColor.rgb = mix(diffuseColor.rgb, groundCover, 0.67);
+        diffuseColor.rgb *= 0.88 + sediment.x * 0.19 + (grit.x - 0.5) * 0.22 + chips * 0.23;
+        ` : `
+        float dust = smoothstep(0.32, 0.57, terrainPatch);
+        vec3 exposedRock = diffuseColor.rgb * vec3(0.66, 0.61, 0.58);
+        vec3 oxideDust = diffuseColor.rgb * vec3(1.27, 1.18, 1.09);
+        diffuseColor.rgb = mix(exposedRock, oxideDust, dust);
+        diffuseColor.rgb *= 0.85 + sediment.x * 0.24 + (grit.x - 0.5) * 0.32 + chips * 0.29;
+        `}
+        ` : `
         float strata = tNoise(vec2(vExpPos.y * 0.85, macro * 2.5));
-        // 自然分形地貌色泽变化 + 火山熔岩裂隙 / 火星峡谷沉积岩层与浅表冰脉渗流
         diffuseColor.rgb *= 0.84 + macro * 0.24 + detail * 0.14 + (strata - 0.5) * 0.08;
+        `}
         ${biome.iceSeepage ? `
-        float rockBand = sin(vExpPos.y * 2.35 + macro * 4.2) * 0.5 + 0.5;
-        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.16, 0.82, 0.66), rockBand * 0.24);
         float canyonDepth = 1.0 - smoothstep(-9.8, -6.2, vExpPos.y);
-        float brineMask = smoothstep(0.46, 0.76, tFbm(uvPos * 0.45 + vec2(3.1, -2.4)));
+        float brineMask = smoothstep(0.46, 0.76, tFbm(uvPos * 0.45 + vec2(3.1, -2.4), groundFootprint * 0.063));
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.24, 0.74, 0.92), canyonDepth * brineMask * 0.62);
         ` : ''}
         ${biome.lavaVeins ? `
@@ -536,16 +553,22 @@ export function createExpeditionTerrain(seed, biome, terrainHeight) {
       .replace(
         '#include <normal_fragment_maps>',
         `#include <normal_fragment_maps>
-        // 基于 FBM 连续噪声梯度的自然沙丘与岩石微法线
+        ${weathered ? `
+        vec2 groundGradient = (sediment.yz * 0.075 + grit.yz * 0.065) * grainRotation;
+        normal = normalize(normal - vExpEast * groundGradient.x - vExpNorth * groundGradient.y);
+        ` : `
         vec2 np = vExpPos.xz * 0.55;
-        float nC = tFbm(np);
-        float nX = tFbm(np + vec2(0.08, 0.0));
-        float nZ = tFbm(np + vec2(0.0, 0.08));
-        normal = normalize(normal + vec3((nC - nX) * 1.45, 0.0, (nC - nZ) * 1.45));
+        float nC = tNoise(np);
+        float nX = tNoise(np + vec2(0.08, 0.0));
+        float nZ = tNoise(np + vec2(0.0, 0.08));
+        normal = normalize(normal + vec3((nC - nX) * 1.1, 0.0, (nC - nZ) * 1.1));
+        `}
         `
       );
   };
-  return new THREE.Mesh(geometry, material);
+  const terrain = new THREE.Mesh(geometry, material);
+  terrain.userData.trackPlayer = update;
+  return terrain;
 }
 
 function buildErodedMesaGeometry() {
@@ -607,13 +630,14 @@ export function createExpeditionGeology(seed, biome, terrainHeight) {
   const floraStyle = biome.floraStyle ?? 'xeno';
   const clusterCount = floraStyle === 'martian-canyon' ? 40 : 24;
   const colsPerCluster = floraStyle === 'martian-canyon' ? 6 : 5;
-  const colMat = new THREE.MeshStandardMaterial({ color: biome.basaltColor, roughness: 0.86, metalness: 0.14, flatShading: true });
+  // Per-instance colors already include the basalt albedo. Reserve 43 m for the station and approach.
+  const colMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.86, metalness: 0.14, flatShading: true });
   const columns = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.45, 0.54, 1, 6), colMat, clusterCount * colsPerCluster);
   const baseBasalt = new THREE.Color(biome.basaltColor);
 
   let idx = 0;
   for (let c = 0; c < clusterCount; c++) {
-    const dist = 16 + Math.sqrt(rng()) * 175;
+    const dist = 46 + Math.sqrt(rng()) * 145;
     const ang = rng() * TAU;
     const cx = Math.sin(ang) * dist;
     const cz = Math.cos(ang) * dist;
@@ -676,7 +700,7 @@ export function createExpeditionGeology(seed, biome, terrainHeight) {
     const spires = new THREE.InstancedMesh(spireGeo, spireMat, spireClusters * spiresPerCluster);
     let sIdx = 0;
     for (let sc = 0; sc < spireClusters; sc++) {
-      const dist = 20 + Math.sqrt(rng()) * 72;
+      const dist = 46 + Math.sqrt(rng()) * 46;
       const ang = rng() * TAU;
       const sx = Math.sin(ang) * dist;
       const sz = Math.cos(ang) * dist;
@@ -696,53 +720,6 @@ export function createExpeditionGeology(seed, biome, terrainHeight) {
     }
     spires.instanceMatrix.needsUpdate = true;
     group.add(spires);
-  } else if (floraStyle === 'lush' || floraStyle === 'xeno') {
-    const treeCount = floraStyle === 'lush' ? 82 : 44;
-    const trunkMat = new THREE.MeshStandardMaterial({ color: floraStyle === 'lush' ? '#3d342c' : '#463f4f', roughness: 0.72, metalness: 0.12 });
-    const leafMat = new THREE.MeshStandardMaterial({
-      color: '#ffffff', roughness: 0.48, metalness: 0.08,
-      emissive: biome.crystalColor, emissiveIntensity: floraStyle === 'lush' ? 0.08 : 0.18,
-    });
-    const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.10, 0.24, 2.8, 8), trunkMat, treeCount);
-    const canopies = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.15, 1), leafMat, treeCount * 3);
-    const leafPalette = floraStyle === 'lush'
-      ? [new THREE.Color('#3ea85c'), new THREE.Color('#2c8c68'), new THREE.Color('#6cc468'), new THREE.Color('#d89c4a')]
-      : [new THREE.Color('#6ae0e6'), new THREE.Color('#e89a78'), new THREE.Color('#c88ce6'), new THREE.Color('#86e0b8')];
-    let capIdx = 0;
-    for (let t = 0; t < treeCount; t++) {
-      const dist = 16 + Math.sqrt(rng()) * 145;
-      const ang = rng() * TAU;
-      const tx = Math.sin(ang) * dist;
-      const tz = Math.cos(ang) * dist;
-      const ty = terrainHeight(tx, tz, seed);
-      const scale = 0.70 + rng() * 1.15;
-      const leanX = (rng() - 0.5) * 0.22;
-      const leanZ = (rng() - 0.5) * 0.22;
-      dummy.position.set(tx, ty + 1.25 * scale, tz);
-      dummy.rotation.set(leanX, rng() * TAU, leanZ);
-      dummy.scale.set(scale, scale, scale);
-      dummy.updateMatrix();
-      trunks.setMatrixAt(t, dummy.matrix);
-      const treeColor = leafPalette[t % leafPalette.length];
-      const topX = tx + Math.sin(leanZ) * 1.1 * scale;
-      const topZ = tz + Math.sin(leanX) * 1.1 * scale;
-      for (let layer = 0; layer < 3; layer++) {
-        const ox = topX + (layer === 0 ? 0 : (rng() - 0.5) * 1.3 * scale);
-        const oz = topZ + (layer === 0 ? 0 : (rng() - 0.5) * 1.3 * scale);
-        const oy = ty + (2.45 + layer * 0.52) * scale;
-        const cs = scale * (layer === 0 ? 1.15 : 0.72 + rng() * 0.3);
-        dummy.position.set(ox, oy, oz);
-        dummy.rotation.set((rng() - 0.5) * 0.2, rng() * TAU, (rng() - 0.5) * 0.2);
-        dummy.scale.set(cs * 1.35, cs * 0.42, cs * 1.25);
-        dummy.updateMatrix();
-        canopies.setMatrixAt(capIdx, dummy.matrix);
-        canopies.setColorAt(capIdx, treeColor);
-        capIdx++;
-      }
-    }
-    trunks.instanceMatrix.needsUpdate = true;
-    canopies.instanceMatrix.needsUpdate = true;
-    group.add(trunks, canopies);
   } else if (floraStyle === 'crystal-blades' || floraStyle === 'obsidian-spires') {
     const isIce = floraStyle === 'crystal-blades';
     const bladeCount = 64;
@@ -758,7 +735,7 @@ export function createExpeditionGeology(seed, biome, terrainHeight) {
     bladeGeo.translate(0, 2.6, 0);
     const blades = new THREE.InstancedMesh(bladeGeo, bladeMat, bladeCount);
     for (let i = 0; i < bladeCount; i++) {
-      const dist = 18 + Math.sqrt(rng()) * 160;
+      const dist = 46 + Math.sqrt(rng()) * 132;
       const ang = rng() * TAU;
       const bx = Math.sin(ang) * dist;
       const bz = Math.cos(ang) * dist;
@@ -774,17 +751,22 @@ export function createExpeditionGeology(seed, biome, terrainHeight) {
     group.add(blades);
   }
 
-  const rockCount = floraStyle === 'barren' ? 165 : 96;
+  const rockCount = floraStyle === 'barren' ? 225 : 156;
   const rockMat = new THREE.MeshStandardMaterial({ roughness: 0.82, metalness: floraStyle === 'barren' ? 0.24 : 0.10, flatShading: floraStyle === 'barren' });
   const rocks = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), rockMat, rockCount);
   const baseRock = new THREE.Color(biome.basaltColor);
 
   for (let i = 0; i < rockCount; i++) {
-    const dist = 16 + (rng() ** 1.3) * 260;
+    // Small scree stays beyond the spawn, outpost approach, and vent interaction area.
+    const dist = i < 72
+      ? 43 + Math.sqrt(rng()) * 34
+      : 72 + (rng() ** 1.3) * 204;
     const ang = rng() * TAU;
     const x = Math.sin(ang) * dist;
     const z = Math.cos(ang) * dist;
-    const s = 0.20 + (rng() ** 3.5) * 2.2;
+    const s = i < 72
+      ? 0.12 + (rng() ** 2.4) * 0.82
+      : 0.20 + (rng() ** 3.5) * 2.2;
     dummy.position.set(x, terrainHeight(x, z, seed) + s * 0.18, z);
     dummy.scale.set(s * (1.2 + rng() * 0.6), s * (0.4 + rng() * 0.6), s * (0.75 + rng() * 0.6));
     dummy.rotation.set(rng() * 0.5, rng() * TAU, rng() * 0.5);
@@ -795,95 +777,6 @@ export function createExpeditionGeology(seed, biome, terrainHeight) {
   }
   rocks.instanceMatrix.needsUpdate = true;
   group.add(rocks);
-
-  // 3. 按星球类型生成专属大型地标（异星巨环遗迹 vs 无大气月面深空激光中继塔）
-  const ringMat = new THREE.MeshStandardMaterial({
-    color: '#46566a', roughness: 0.36, metalness: 0.38, flatShading: true,
-    emissive: '#0e1824', emissiveIntensity: 0.24,
-  });
-  const ringGlowMat = new THREE.MeshBasicMaterial({ color: biome.crystalColor });
-  if (floraStyle === 'barren') {
-    // 月球/水星/火卫：硬核科幻深空激光测距信标塔（不再重复异星圆环拱门）
-    for (let b = 0; b < 3; b++) {
-      const bAng = rng() * TAU;
-      const bDist = 48 + b * 24 + rng() * 18;
-      const bx = Math.sin(bAng) * bDist;
-      const bz = Math.cos(bAng) * bDist;
-      const tower = new THREE.Group();
-      tower.position.set(bx, terrainHeight(bx, bz, seed) - 0.3, bz);
-      tower.add(
-        mk(new THREE.CylinderGeometry(0.65, 1.85, 14, 6), ringMat, 0, 7, 0),
-        mk(new THREE.TorusGeometry(2.1, 0.14, 6, 24), ringGlowMat, 0, 12.5, 0),
-        mk(new THREE.CylinderGeometry(0.12, 0.12, 26, 6), ringGlowMat, 0, 22, 0),
-      );
-      tower.children[1].rotation.x = Math.PI / 2;
-      group.add(tower);
-    }
-  } else {
-    for (let a = 0; a < 3; a++) {
-      const aAng = a * 2.1 + rng() * 0.9;
-      const aDist = 56 + rng() * 42;
-      const rx = Math.sin(aAng) * aDist;
-      const rz = Math.cos(aAng) * aDist;
-      const radius = 14 + rng() * 9;
-      const arch = new THREE.Group();
-      arch.position.set(rx, terrainHeight(rx, rz, seed) - 2.0, rz);
-      arch.rotation.set((rng() - 0.5) * 0.5, rng() * TAU, (rng() - 0.5) * 0.5);
-      arch.add(
-        mk(new THREE.TorusGeometry(radius, 1.15, 8, 40), ringMat),
-        mk(new THREE.TorusGeometry(radius - 1.05, 0.18, 6, 40), ringGlowMat),
-      );
-      group.add(arch);
-    }
-  }
-
-  // 3. 异星生物荧光硅基晶柱与古代悬浮遗迹方尖碑（注入异星科幻奇观）
-  const spireCount = 32;
-  const spireMat = new THREE.MeshStandardMaterial({
-    color: biome.crystalColor, emissive: biome.crystalColor, emissiveIntensity: 0.38,
-    roughness: 0.24, metalness: 0.3, flatShading: true,
-  });
-  const spireGeo = new THREE.ConeGeometry(0.42, 3.2, 5);
-  spireGeo.translate(0, 1.6, 0);
-  const spires = new THREE.InstancedMesh(spireGeo, spireMat, spireCount);
-  for (let i = 0; i < spireCount; i++) {
-    const dist = 18 + Math.sqrt(rng()) * 165;
-    const ang = rng() * TAU;
-    const x = Math.sin(ang) * dist;
-    const z = Math.cos(ang) * dist;
-    const s = 0.65 + rng() * 1.4;
-    dummy.position.set(x, terrainHeight(x, z, seed) - 0.15, z);
-    dummy.rotation.set((rng() - 0.5) * 0.35, rng() * TAU, (rng() - 0.5) * 0.35);
-    dummy.scale.set(s, s, s);
-    dummy.updateMatrix();
-    spires.setMatrixAt(i, dummy.matrix);
-  }
-  spires.instanceMatrix.needsUpdate = true;
-  group.add(spires);
-
-  // 古代异星反重力悬浮尖碑（4 座）
-  const monoliths = [];
-  const monoMat = new THREE.MeshStandardMaterial({ color: '#1b222c', roughness: 0.32, metalness: 0.68, flatShading: true });
-  const monoGlow = new THREE.MeshBasicMaterial({ color: biome.crystalColor });
-  for (let m = 0; m < 4; m++) {
-    const dist = 36 + m * 22;
-    const ang = m * 1.65 + 0.6;
-    const mx = Math.sin(ang) * dist;
-    const mz = Math.cos(ang) * dist;
-    const my = terrainHeight(mx, mz, seed);
-    const mono = new THREE.Group();
-    mono.position.set(mx, my, mz);
-    mono.add(
-      mk(new THREE.OctahedronGeometry(1.1, 0), monoMat, 0, 4.2, 0),
-      mk(new THREE.TorusGeometry(1.65, 0.055, 8, 28), monoGlow, 0, 4.2, 0),
-    );
-    mono.children[0].scale.set(0.65, 2.4, 0.65);
-    mono.children[1].rotation.x = Math.PI / 2;
-    group.add(mono);
-    monoliths.push(mono);
-  }
-  group.userData.monoliths = monoliths;
-
   return group;
 }
 

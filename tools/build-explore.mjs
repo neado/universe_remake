@@ -1,6 +1,8 @@
 import { buildSync } from 'esbuild';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { deflateSync } from 'node:zlib';
+import { bakeRingTerrain } from '../src/explore/ring-biosphere-layout.js';
 
 const root = resolve(import.meta.dirname || new URL('.', import.meta.url).pathname, '..');
 const outDir = resolve(root, 'dist/explore');
@@ -8,27 +10,21 @@ mkdirSync(outDir, { recursive: true });
 
 const dataUrl = (absPath, mime) => `data:${mime};base64,${readFileSync(absPath).toString('base64')}`;
 const glbDataUrl = (rel) => dataUrl(resolve(root, rel), 'model/gltf-binary');
-const starshipData = glbDataUrl('assets/combat/starship-explorer.glb');
-const shuttleData = glbDataUrl('assets/combat/elysanthem-shuttle.glb');
-const stationData = glbDataUrl('assets/combat/atlas-station.glb');
-const stargateData = glbDataUrl('assets/combat/ancient-stargate.glb');
-const frigateData = glbDataUrl('assets/combat/escort-frigate.glb');
-const colonyFleetData = glbDataUrl('assets/combat/colony-fleet.glb');
-const outpostData = glbDataUrl('assets/combat/research-outpost.glb');
-const colonyComplexData = glbDataUrl('assets/combat/colony-complex.glb');
-const portDockArmData = glbDataUrl('assets/combat/port-dock-arm.glb');
-const portBearingHubData = glbDataUrl('assets/combat/port-bearing-hub.glb');
-const elysanthemData = glbDataUrl('assets/combat/elysanthem-habitat.glb');
-const biosphereTerrainPayload = {
-  color: dataUrl(resolve(root, 'assets/combat/biosphere-terrain-color.webp'), 'image/webp'),
-  normal: dataUrl(resolve(root, 'assets/combat/biosphere-terrain-normal.webp'), 'image/webp'),
-  rough: dataUrl(resolve(root, 'assets/combat/biosphere-terrain-rough.webp'), 'image/webp'),
-};
-
-const dracoDir = resolve(root, 'node_modules/three/examples/jsm/libs/draco/gltf');
-const dracoDecoderPayload = {
-  wrapperUrl: dataUrl(resolve(dracoDir, 'draco_wasm_wrapper.js'), 'application/javascript'),
-  wasmUrl: dataUrl(resolve(dracoDir, 'draco_decoder.wasm'), 'application/wasm'),
+const inlineAssets = {
+  ringTerrain: bakeRingTerrain().map(pixels => deflateSync(pixels).toString('base64')),
+  starshipUrl: glbDataUrl('assets/combat/starship-explorer.glb'),
+  shuttleUrl: glbDataUrl('assets/combat/elysanthem-shuttle.glb'),
+  stationUrl: glbDataUrl('assets/combat/atlas-station.glb'),
+  stargateUrl: glbDataUrl('assets/combat/ancient-stargate.glb'),
+  frigateUrl: glbDataUrl('assets/combat/escort-frigate.glb'),
+  colonyFleetUrl: glbDataUrl('assets/combat/colony-fleet.glb'),
+  outpostUrl: glbDataUrl('assets/combat/research-outpost.glb'),
+  colonyComplexUrl: glbDataUrl('assets/combat/colony-complex.glb'),
+  elysanthemUrl: glbDataUrl('assets/combat/elysanthem-habitat.glb'),
+  dracoDecoder: {
+    wrapperUrl: dataUrl(resolve(root, 'node_modules/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js'), 'application/javascript'),
+    wasmUrl: dataUrl(resolve(root, 'node_modules/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm'), 'application/wasm'),
+  },
 };
 
 const bundledJs = buildSync({
@@ -42,11 +38,34 @@ const bundledJs = buildSync({
 const css = readFileSync(resolve(root, 'src/explore/explore.css'), 'utf8');
 let html = readFileSync(resolve(root, 'explore.html'), 'utf8');
 
+// 将 9MB+ Base64 内联资产放入 application/json 数据标签而非可执行 JS，避免浏览器 JS 词法解析器长时间阻塞主线程
+const bootstrapInlineAssets = `
+(function(){
+  var el = document.getElementById('atlas-inline-assets');
+  if (!el) return;
+  try {
+    var d = JSON.parse(el.textContent || '{}');
+    window.__ATLAS_STARSHIP_URL__ = d.starshipUrl;
+    window.__ATLAS_LANDING_SHUTTLE_URL__ = d.shuttleUrl;
+    window.__ATLAS_STATION_URL__ = d.stationUrl;
+    window.__ATLAS_STARGATE_URL__ = d.stargateUrl;
+    window.__ATLAS_FRIGATE_URL__ = d.frigateUrl;
+    window.__ATLAS_COLONY_FLEET_URL__ = d.colonyFleetUrl;
+    window.__ATLAS_OUTPOST_URL__ = d.outpostUrl;
+    window.__ATLAS_COLONY_COMPLEX_URL__ = d.colonyComplexUrl;
+    window.__ATLAS_RING_TERRAIN__ = d.ringTerrain;
+    window.__ATLAS_ELYSANTHEM_URL__ = d.elysanthemUrl;
+    window.__ATLAS_DRACO_DECODER__ = d.dracoDecoder;
+    el.textContent = '';
+  } catch (e) {}
+})();
+`;
+
 html = html
   .replace('<link rel="stylesheet" href="./src/explore/explore.css" />', () => `<style>${css}</style>`)
   .replace(
     '<script type="module" src="./src/explore/explore-app.js"></script>',
-    () => `<script>window.__ATLAS_STARSHIP_URL__="${starshipData}";window.__ATLAS_LANDING_SHUTTLE_URL__="${shuttleData}";window.__ATLAS_STATION_URL__="${stationData}";window.__ATLAS_STARGATE_URL__="${stargateData}";window.__ATLAS_FRIGATE_URL__="${frigateData}";window.__ATLAS_COLONY_FLEET_URL__="${colonyFleetData}";window.__ATLAS_OUTPOST_URL__="${outpostData}";window.__ATLAS_COLONY_COMPLEX_URL__="${colonyComplexData}";window.__ATLAS_PORT_DOCK_ARM_URL__="${portDockArmData}";window.__ATLAS_PORT_BEARING_HUB_URL__="${portBearingHubData}";window.__ATLAS_ELYSANTHEM_URL__="${elysanthemData}";window.__ATLAS_BIOSPHERE_TERRAIN__=${JSON.stringify(biosphereTerrainPayload)};window.__ATLAS_DRACO_DECODER__=${JSON.stringify(dracoDecoderPayload)};</script>\n<script>${bundledJs}</script>`,
+    () => `<script id="atlas-inline-assets" type="application/json">${JSON.stringify(inlineAssets)}</script>\n<script>${bootstrapInlineAssets}</script>\n<script defer>${bundledJs}</script>`,
   );
 
 const outFile = resolve(outDir, 'atlas-explore.html');

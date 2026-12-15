@@ -9,7 +9,7 @@
 ## 1. 现状基线与宏大愿景
 
 ### 现有代码基线
-- [explore-scene.js](file:///d:/Projects/univee-remake2/src/explore/explore-scene.js) 已在 `imperial-core` 星系中拥有：**新科洛桑都市星（`imp-ecum`）**、**阿特拉斯神堡五悬臂主星港（`imp-station` / `atlas-station.glb`）**、六边形引导光门阵列、五悬臂双向流光艇及 `colonyFleetTemplates` 穿梭机/货船/拖船自动交通。
+- [explore-scene.js](../src/explore/explore-scene.js) 已在 `imperial-core` 星系中拥有：**新科洛桑都市星（`imp-ecum`）**、**阿特拉斯神堡五悬臂主星港（`imp-station` / `atlas-station.glb`）**、六边形引导光门阵列、五悬臂双向流光艇及 `colonyFleetTemplates` 穿梭机/货船/拖船自动交通。
 - 当前局限：仅能在太空中远观/掠过，缺少围绕行星的连续巨构尺度、缺少进入殖民地内部的连续演出、也缺少着陆后的步行/载具开放世界可玩内容。
 
 ### 第 3 期核心体验目标

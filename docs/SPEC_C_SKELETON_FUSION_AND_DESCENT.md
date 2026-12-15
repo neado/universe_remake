@@ -9,8 +9,8 @@
 ## 1. 现状基线与第 4 期融合目标
 
 ### 现有代码基线
-- **主游戏骨架**：[index.html](file:///d:/Projects/univee-remake2/index.html) · [main.js](file:///d:/Projects/univee-remake2/src/main.js) · [scene.js](file:///d:/Projects/univee-remake2/src/scene.js)（00–06 大尺度与银河、07/08 星系、09 火星与太阳系/程序行星地表 `surface-expedition.js`）。
-- **独立探索模块**：[explore-scene.js](file:///d:/Projects/univee-remake2/src/explore/explore-scene.js)（已具备开普勒公转、时间流速、星舰巡航、舰桥/轨道武器[Spec-A]、超巨型赤道环[Spec-B]、5 大深空望远镜 DSO）。
+- **主游戏骨架**：[index.html](../index.html) · [main.js](../src/main.js) · [scene.js](../src/scene.js)（00–06 大尺度与银河、07/08 星系、09 火星与太阳系/程序行星地表 `surface-expedition.js`）。
+- **独立探索模块**：[explore-scene.js](../src/explore/explore-scene.js)（已具备开普勒公转、时间流速、星舰巡航、舰桥/轨道武器[Spec-A]、超巨型赤道环[Spec-B]、5 大深空望远镜 DSO）。
 
 ### 第 4 期融合总目标
 将分散的探索模块正式并入主游戏 `00–09` 骨架，**让用户在一个应用内完成从 930 亿光年宇宙网到行星地表脚印的无断层远征**：

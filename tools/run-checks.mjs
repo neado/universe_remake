@@ -184,12 +184,43 @@ const cachePath = resolveCachePath();
 const cache = noCache ? { schemaVersion: CACHE_SCHEMA_VERSION, entries: {} } : loadCache(cachePath);
 
 const allProbes = [
+  ['probe-flight', 'src/explore/flight-controller.probe.mjs'],
+  ['probe-warp', 'src/explore/warp-framing.probe.mjs'],
+  ['probe-harbour', 'src/explore/harbour.probe.mjs'],
+  ['probe-delivery', 'src/explore/delivery.probe.mjs'],
+  ['probe-explore-save', 'src/explore/explore-save.probe.mjs'],
+  ['probe-surface-walk', 'src/explore/surface-walk.probe.mjs'],
+  ['probe-elysanthem-design', 'src/explore/elysanthem-design.probe.mjs'],
+  ['probe-dyson-weave', 'src/explore/dyson-weave.probe.mjs'],
   ['probe-encounter', 'src/encounter-model.probe.mjs'],
   ['probe-ledger', 'src/expedition-ledger.probe.mjs'],
   ['probe-galaxy', 'src/galaxy-layout.probe.mjs'],
   ['probe-procedural', 'src/procedural-catalog.probe.mjs'],
   ['probe-asset-pipeline', 'src/combat/asset-pipeline.probe.mjs'],
   ['probe-combat-sim', 'src/combat/combat-sim.probe.mjs'],
+  ['check-combat-integration', 'tools/check-combat-integration.mjs'],
+  ['check-aurora', 'tools/check-aurora.mjs'],
+  ['check-aurora-motion', 'tools/check-aurora-motion.mjs'],
+  ['check-aurora-trial', 'tools/check-aurora-trial.mjs'],
+  ['check-aurora-body', 'tools/check-aurora-body.mjs'],
+  ['check-atlas-visual', 'tools/check-atlas-visual.mjs'],
+  ['check-destinations', 'tools/check-destinations.mjs'],
+  ['check-landing-grid', 'tools/check-landing-grid.mjs'],
+  ['check-terrain-detail', 'tools/check-terrain-detail.mjs'],
+  ['test-atlas-return', 'tools/test-atlas-return.mjs'],
+  ['check-celestial-showcase', 'tools/check-celestial-showcase.mjs'],
+  ['check-atlas-free-flight', 'tools/check-atlas-free-flight.mjs'],
+  ['check-scale-warp-tunnel', 'tools/check-scale-warp-tunnel.mjs'],
+  ['check-stargate-portal', 'tools/check-stargate-portal.mjs'],
+  ['check-ice-giants-and-moons', 'tools/check-ice-giants-and-moons.mjs'],
+  ['check-elysanthem-style', 'tools/check-elysanthem-style.mjs'],
+  ['check-dyson-array-elysanthem', 'tools/check-dyson-array-elysanthem.mjs'],
+  ['check-save-fusion', 'tools/check-save-fusion.mjs'],
+  ['check-surface-upgrades', 'tools/check-surface-upgrades.mjs'],
+  ['check-grand-orbit', 'tools/check-grand-orbit.mjs'],
+  ['check-atlas-warp-drive', 'tools/check-atlas-warp-drive.mjs'],
+  ['check-wonder-expedition', 'tools/check-wonder-expedition.mjs'],
+  ['check-explore-celestials', 'tools/check-explore-celestials.mjs'],
 ];
 
 const steps = [];
@@ -220,6 +251,10 @@ const selectedProbes = (profile === 'targeted' && files.length > 0)
   ? allProbes.filter(([, p]) => {
       const touchesCombat = files.some((f) => f.includes('combat') || f.includes('manifest'));
       const touchesMain = files.some((f) => !f.includes('combat'));
+      if (p.includes('/explore/')) {
+        return files.some(f => f.startsWith('src/explore/') || f === 'assets/combat/atlas-station.glb'
+          || ['explore.html', 'tools/build-explore.mjs', 'tools/blender/build_megastructures.py'].includes(f));
+      }
       return (p.includes('combat') && touchesCombat) || (!p.includes('combat') && touchesMain);
     })
   : allProbes;
@@ -236,6 +271,7 @@ for (const [id, probePath] of selectedProbes) {
 
 if (profile === 'quick') {
   const mainGraph = [...collectModuleGraph('src/main.js')];
+  const exploreGraph = [...collectModuleGraph('src/explore/explore-app.js')];
   const combatFiles = listDirFiles('src/combat');
   const combatAssets = listDirFiles('assets/combat');
   const solarAssets = listDirFiles('assets/solar');
@@ -253,6 +289,15 @@ if (profile === 'quick') {
     args: ['build-html.mjs'],
     inputs: ['build-html.mjs', 'index.html', 'package.json', ...mainGraph],
     outputPaths: ['dist/atlas-drift.html'],
+  });
+  steps.push({
+    id: 'build-explore',
+    cmd: process.execPath,
+    args: ['tools/build-explore.mjs'],
+    inputs: ['tools/build-explore.mjs', 'explore.html', 'src/explore/explore.css',
+      'package.json', ...exploreGraph, ...combatAssets.filter(f => f.endsWith('.glb')),
+      ...listDirFiles('node_modules/three/examples/jsm/libs/draco/gltf')],
+    outputPaths: ['dist/explore/atlas-explore.html'],
   });
   steps.push({
     id: 'build-combat',

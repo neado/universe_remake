@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0e14">
+  <meta name="theme-color" content="#050810">
   <title>ATLAS DRIFT · 战术战斗模块</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./combat-app.css">
@@ -14,11 +14,12 @@
     <div class="combat-overlay-layer" id="combat-overlay-layer" aria-hidden="true"></div>
 
     <button class="combat-hud-restore" id="combat-hud-restore" type="button" data-combat-action="toggle-hud" hidden aria-label="显示界面 (U)" title="显示界面 (U)">显示界面</button>
+
     <header class="combat-topbar">
       <div class="combat-brand">
-        <i></i>
-        <span>ATLAS DRIFT</span>
-        <small>COMBAT MODULE // EX-27 &amp; EVA</small>
+        <span class="brand-wordmark">ATLAS DRIFT</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <strong class="brand-title">战术战斗</strong>
       </div>
 
       <div class="combat-topbar-scroll" aria-label="战斗导航与工具栏">
@@ -27,23 +28,28 @@
           <button type="button" data-theater="orbit" aria-pressed="false">轨道 · EX-27 空战</button>
         </div>
 
+        <span class="topbar-sep" aria-hidden="true"></span>
+
         <div class="combat-telemetry" aria-live="polite">
           <span id="combat-wave">第 1 波</span>
-          <span class="sep">·</span>
+          <span class="sep" aria-hidden="true">·</span>
           <span id="combat-kills">击破 0</span>
-          <span class="sep">·</span>
+          <span class="sep" aria-hidden="true">·</span>
           <span id="combat-dodges">闪避 0</span>
-          <span class="sep">·</span>
+          <span class="sep" aria-hidden="true">·</span>
           <span id="combat-score">0 PTS</span>
         </div>
 
+        <span class="topbar-sep" aria-hidden="true"></span>
+
         <div class="combat-tools">
-          <button type="button" class="tool-btn accent-outline" data-combat-action="hangar" title="GLB 模型资产与三视图检视台 (M)">模型资产 [M]</button>
+          <button type="button" class="tool-btn accent-outline" data-combat-action="hangar" title="GLB 模型资产与三视图检视台 (M)">模型资产</button>
           <button type="button" class="tool-btn" data-combat-action="camera" title="切换视角 (V)">视角 · 三人称</button>
           <button type="button" class="tool-btn" data-combat-action="sound" aria-pressed="false">声音 · 关</button>
           <button type="button" class="icon-btn" data-combat-action="help" title="战术说明 (H)" aria-label="战术说明">?</button>
           <button type="button" class="icon-btn" data-combat-action="settings" title="暂停设置 (Esc)" aria-label="暂停设置">⚙</button>
-          <a class="back-link" href="../index.html">主星图</a>
+          <a class="back-link" id="combat-goto-explore" href="../explore/atlas-explore.html" title="前往深空探索模块">深空探索</a>
+          <a class="back-link" id="combat-back-main" href="../index.html" title="返回主星图">主星图</a>
         </div>
       </div>
 
@@ -52,13 +58,10 @@
 
     <aside class="hangar-drawer" id="hangar-drawer" hidden aria-label="GLB 模型资产与三视图检视台">
       <div class="hangar-head">
-        <div>
-          <small>GLB PBR &amp; RIG PIPELINE</small>
-          <h2>模型资产 / 检视台</h2>
-        </div>
+        <h2>模型资产与检视台</h2>
         <button type="button" class="icon-btn" data-combat-action="close-hangar" aria-label="关闭检视台">×</button>
       </div>
-      <p class="hangar-note">支持直接导入或拖拽 <code>.glb / .gltf</code>（自动归一化尺度、匹配骨骼与动画、Draco/Meshopt 解码）。</p>
+      <p class="hangar-note">支持直接导入或拖拽 <code>.glb / .gltf</code>（自动归一化尺度、匹配骨骼与动画、支持 Draco/Meshopt 解码）。</p>
       <div class="hangar-slots" id="hangar-slots">
         <div class="slot-card" data-slot-card="eva">
           <div class="slot-head"><strong>EVA 战斗探测服</strong><span class="slot-pill" data-slot-status="eva">全息占位</span></div>
@@ -68,7 +71,15 @@
             <button type="button" class="tool-btn" data-inspect-slot="eva">360° 检视</button>
           </div>
           <div class="slot-tuning">
-            <div class="yaw-row"><span>朝向</span><button type="button" data-yaw-slot="eva" data-yaw="0">0°</button><button type="button" data-yaw-slot="eva" data-yaw="90">90°</button><button type="button" data-yaw-slot="eva" data-yaw="180">180°</button><button type="button" data-yaw-slot="eva" data-yaw="270">270°</button></div>
+            <div class="yaw-row">
+              <span>朝向</span>
+              <div class="yaw-group" role="group" aria-label="EVA 模型朝向">
+                <button type="button" data-yaw-slot="eva" data-yaw="0">0°</button>
+                <button type="button" data-yaw-slot="eva" data-yaw="90">90°</button>
+                <button type="button" data-yaw-slot="eva" data-yaw="180">180°</button>
+                <button type="button" data-yaw-slot="eva" data-yaw="270">270°</button>
+              </div>
+            </div>
             <label><span>缩放</span><input type="range" min="0.5" max="2.0" step="0.05" value="1" data-scale-slot="eva"></label>
             <select data-clip-slot="eva" hidden></select>
           </div>
@@ -82,7 +93,15 @@
             <button type="button" class="tool-btn" data-inspect-slot="ex27">360° 检视</button>
           </div>
           <div class="slot-tuning">
-            <div class="yaw-row"><span>朝向</span><button type="button" data-yaw-slot="ex27" data-yaw="0">0°</button><button type="button" data-yaw-slot="ex27" data-yaw="90">90°</button><button type="button" data-yaw-slot="ex27" data-yaw="180">180°</button><button type="button" data-yaw-slot="ex27" data-yaw="270">270°</button></div>
+            <div class="yaw-row">
+              <span>朝向</span>
+              <div class="yaw-group" role="group" aria-label="EX-27 模型朝向">
+                <button type="button" data-yaw-slot="ex27" data-yaw="0">0°</button>
+                <button type="button" data-yaw-slot="ex27" data-yaw="90">90°</button>
+                <button type="button" data-yaw-slot="ex27" data-yaw="180">180°</button>
+                <button type="button" data-yaw-slot="ex27" data-yaw="270">270°</button>
+              </div>
+            </div>
             <label><span>缩放</span><input type="range" min="0.5" max="2.0" step="0.05" value="1" data-scale-slot="ex27"></label>
           </div>
         </div>
@@ -95,7 +114,15 @@
             <button type="button" class="tool-btn" data-inspect-slot="fps">360° 检视</button>
           </div>
           <div class="slot-tuning">
-            <div class="yaw-row"><span>朝向</span><button type="button" data-yaw-slot="fps" data-yaw="0">0°</button><button type="button" data-yaw-slot="fps" data-yaw="90">90°</button><button type="button" data-yaw-slot="fps" data-yaw="180">180°</button><button type="button" data-yaw-slot="fps" data-yaw="270">270°</button></div>
+            <div class="yaw-row">
+              <span>朝向</span>
+              <div class="yaw-group" role="group" aria-label="第一人称武器朝向">
+                <button type="button" data-yaw-slot="fps" data-yaw="0">0°</button>
+                <button type="button" data-yaw-slot="fps" data-yaw="90">90°</button>
+                <button type="button" data-yaw-slot="fps" data-yaw="180">180°</button>
+                <button type="button" data-yaw-slot="fps" data-yaw="270">270°</button>
+              </div>
+            </div>
             <label><span>缩放</span><input type="range" min="0.5" max="2.0" step="0.05" value="1" data-scale-slot="fps"></label>
             <select data-clip-slot="fps" hidden></select>
           </div>
@@ -104,19 +131,24 @@
     </aside>
 
     <div class="inspector-bar" id="inspector-bar" hidden>
-      <button type="button" class="tool-btn" data-preset="front">正面 Front</button>
-      <button type="button" class="tool-btn" data-preset="side">侧面 Side</button>
-      <button type="button" class="tool-btn" data-preset="back">背面 Back</button>
-      <button type="button" class="tool-btn" data-preset="three-quarter">3/4 视角</button>
+      <div class="inspector-presets" role="group" aria-label="检视视角预设">
+        <button type="button" class="tool-btn" data-preset="front">正面</button>
+        <button type="button" class="tool-btn" data-preset="side">侧面</button>
+        <button type="button" class="tool-btn" data-preset="back">背面</button>
+        <button type="button" class="tool-btn" data-preset="three-quarter">3/4 视角</button>
+      </div>
       <button type="button" class="accent-btn" data-combat-action="close-hangar">返回实战</button>
     </div>
 
     <div class="drop-overlay" id="glb-drop-overlay" hidden>
-      <div class="drop-box">松开鼠标导入 <code>.GLB / .GLTF</code> 到当前检视槽位</div>
+      <div class="drop-box">松开鼠标导入 <code>.glb / .gltf</code> 到当前检视槽位</div>
     </div>
 
     <section class="combat-status-banner" id="wave-banner" hidden>
-      <span id="wave-banner-text">当前波次已肃清！</span>
+      <div class="wave-banner-copy">
+        <span id="wave-banner-text">当前波次已肃清</span>
+        <small class="wave-reward-tag" id="wave-banner-reward" hidden></small>
+      </div>
       <button type="button" class="accent-btn" data-combat-action="next-wave">呼叫下一波 (N)</button>
     </section>
 
@@ -133,12 +165,12 @@
     <section class="combat-dock" aria-label="战术战斗仪表">
       <div class="dock-survival">
         <div class="bar-row" data-bar="shield">
-          <span class="bar-label">SHIELD 护盾</span>
+          <span class="bar-label">护盾</span>
           <div class="bar-track"><i id="shield-bar"></i></div>
           <b id="shield-value">100</b>
         </div>
         <div class="bar-row" data-bar="hull">
-          <span class="bar-label">HULL 装甲</span>
+          <span class="bar-label">装甲</span>
           <div class="bar-track"><i id="hull-bar"></i></div>
           <b id="hull-value">100</b>
         </div>
@@ -149,7 +181,7 @@
         </div>
 
         <div class="cartridge-rack" id="cartridge-rack">
-          <span class="rack-title">背囊气罐 [T]</span>
+          <span class="rack-title">维生气罐 (T)</span>
           <div class="cartridge-slots" id="cartridge-slots">
             <button type="button" class="cartridge-pip active" data-combat-action="cartridge" aria-label="使用维生气罐"></button>
             <button type="button" class="cartridge-pip active" data-combat-action="cartridge" aria-label="使用维生气罐"></button>
@@ -159,7 +191,7 @@
 
         <div class="radiator-rack" id="radiator-rack" hidden>
           <div class="bar-row" data-bar="heat">
-            <span class="bar-label">机翼散热 [R]</span>
+            <span class="bar-label">散热 (R)</span>
             <div class="bar-track"><i id="heat-bar"></i></div>
             <b id="heat-value">0%</b>
           </div>
@@ -179,7 +211,7 @@
         <button type="button" class="ability-btn" data-theater-only="orbit" data-ability="lock" hidden><kbd>右键/Q</kbd><span>雷达锁弹</span><small class="cd"></small></button>
         <button type="button" class="ability-btn" data-theater-only="orbit" data-ability="purge" hidden><kbd>R</kbd><span>散热排热</span><small class="cd"></small></button>
         <button type="button" class="ability-btn" data-theater-only="orbit" data-ability="roll" hidden><kbd>Ctrl</kbd><span>离子翻滚</span><small class="cd"></small></button>
-        <button type="button" class="ability-btn" data-theater-only="orbit" data-ability="next-wave" hidden><kbd>N</kbd><span>下一波</span><small class="cd"></small></button>
+        <button type="button" class="ability-btn accent" data-theater-only="orbit" data-ability="next-wave" hidden><kbd>N</kbd><span>下一波</span><small class="cd"></small></button>
       </div>
 
       <button type="button" class="dock-weapon" id="dock-weapon" data-combat-action="switch-weapon" title="点击或按 Z 切换武器">
@@ -215,51 +247,63 @@
 
     <div class="combat-overlay" id="combat-help-overlay" hidden>
       <section class="combat-modal" role="dialog" aria-modal="true" aria-labelledby="combat-help-title">
-        <small>TACTICAL MANUAL // EX-27 &amp; EVA</small>
-        <h2 id="combat-help-title">蓝图硬件战术操作一览</h2>
+        <h2 id="combat-help-title">战术操作指南</h2>
         <div class="help-grid">
           <div>
             <h3>地表 · 宇航服陆战</h3>
             <ul>
-              <li><kbd>WASD / Space / Shift</kbd> 移动 / 喷气背包 / 疾跑</li>
+              <li><kbd>WASD / Space / Shift</kbd> 移动、喷气背包与疾跑</li>
               <li><kbd>左键 / F</kbd> 实体弹道射击（支持连发）</li>
               <li><kbd>右键</kbd> 光学精确瞄准 · <kbd>R</kbd> 更换电容</li>
-              <li><kbd>Z / 滚轮</kbd> 切换 M4-EX 脉冲步枪 ↔ ARC-7 电弧手枪（1.75× 破盾）</li>
+              <li><kbd>Z / 滚轮</kbd> 切换 M4-EX 脉冲步枪与 ARC-7 电弧手枪（1.75× 破盾）</li>
               <li><kbd>Q</kbd> 胸甲地形仪：标出敌人弱点核心（弱点暴击 +25%）</li>
-              <li><kbd>T</kbd> 背囊 3 支维生气罐：瞬间回盾 48 + 回氧 + 短时狂暴</li>
-              <li><kbd>Ctrl</kbd> 移动按=磁力鞋底闪避冲刺（无敌帧）；静止/瞄准按住=磁力锚定减后坐</li>
-              <li><kbd>C / B / G</kbd> EMP 拦弹震波 / 磁轨炮塔 / EX-27 低空通场扫射</li>
+              <li><kbd>T</kbd> 背囊 3 支维生气罐：瞬间回盾 48、回氧并进入短时增压</li>
+              <li><kbd>Ctrl</kbd> 移动按为磁力闪避冲刺（无敌帧）；静止或瞄准按住为磁力锚定减后坐</li>
+              <li><kbd>C / B / G</kbd> EMP 拦弹震波、磁轨炮塔与 EX-27 低空通场扫射</li>
             </ul>
           </div>
           <div>
             <h3>轨道 · EX-27 ORION 空战</h3>
             <ul>
-              <li><kbd>W/S / A/D / ↑↓</kbd> 离子油门 / 转向 / 俯仰 · <kbd>Shift</kbd> 加力</li>
+              <li><kbd>W/S / A/D / ↑↓</kbd> 离子油门、转向与俯仰 · <kbd>Shift</kbd> 加力</li>
               <li><kbd>左键 / F / Space</kbd> 发射当前武器</li>
-              <li><kbd>Z / 滚轮</kbd> 切换双联离子脉冲炮 ↔ 聚焦离子光矛</li>
+              <li><kbd>Z / 滚轮</kbd> 切换双联离子脉冲炮与聚焦离子光矛</li>
               <li><kbd>按住右键 / Q</kbd> 背鳍雷达碟多目标锁定（最多 3 个），松开齐射追踪微导弹</li>
-              <li><kbd>R</kbd> 机翼辐射散热板主动排热（防过热停机）</li>
-              <li><kbd>Ctrl / C</kbd> 离子矢量翻滚（无敌帧 + 甩脱敌方追踪鱼雷）</li>
-              <li><kbd>V / Tab / N</kbd> 一人称座舱 / 切换战场 / 下一波（含无畏护卫舰 Boss）</li>
+              <li><kbd>R</kbd> 机翼辐射散热板主动排热（防止过热停机）</li>
+              <li><kbd>Ctrl / C</kbd> 离子矢量翻滚（无敌帧并甩脱敌方追踪鱼雷）</li>
+              <li><kbd>V / Tab / N</kbd> 一人称座舱、切换战场与呼叫下一波（含无畏护卫舰 Boss）</li>
             </ul>
           </div>
         </div>
-        <button type="button" class="accent-btn" data-combat-action="close-help">投入战斗</button>
+        <div class="modal-btns">
+          <button type="button" class="accent-btn" data-combat-action="close-help">投入战斗</button>
+        </div>
       </section>
     </div>
 
     <div class="combat-overlay" id="combat-settings-overlay" hidden>
       <section class="combat-modal" role="dialog" aria-modal="true" aria-labelledby="combat-settings-title">
-        <small>COMBAT SYSTEM PAUSE</small>
-        <h2 id="combat-settings-title">战斗暂停 · 系统设置</h2>
+        <h2 id="combat-settings-title">战斗暂停与系统设置</h2>
         <div class="settings-stack">
           <label><span>主音量 <b id="combat-vol-val">85%</b></span><input type="range" id="combat-vol" min="0" max="100" step="5" value="85"></label>
           <label><span>视角灵敏度 <b id="combat-sens-val">100%</b></span><input type="range" id="combat-sens" min="40" max="200" step="10" value="100"></label>
         </div>
+        <section class="ledger-sync-card" aria-label="远征总账战绩同步">
+          <div class="ledger-sync-head">
+            <strong>远征总账同步 (v2)</strong>
+            <span class="ledger-sync-pill" id="ledger-sync-status">本地账本就绪</span>
+          </div>
+          <p class="ledger-sync-meta" id="ledger-encounters-text">累计遭遇 0 · 胜场 0 · 撤离 0</p>
+          <p class="ledger-sync-reward" id="ledger-session-reward">本场尚无已入账战利品 · 清波后自动写入统一货舱</p>
+        </section>
         <div class="modal-btns">
           <button type="button" class="accent-btn" data-combat-action="close-settings">继续战斗</button>
-          <button type="button" data-combat-action="restart-wave">重置本波</button>
-          <button type="button" data-combat-action="help">战术手册 (H)</button>
+          <button type="button" class="tool-btn" id="combat-settle-retreat-btn" data-combat-action="settle-retreat" aria-label="结算撤离战利品">结算撤离</button>
+          <button type="button" class="tool-btn accent-outline" id="combat-retry-save-btn" data-combat-action="retry-save" aria-label="重试本地保存" hidden>重试保存</button>
+          <button type="button" class="tool-btn" data-combat-action="restart-wave">重置本波</button>
+          <button type="button" class="tool-btn" data-combat-action="help">战术手册 (H)</button>
+          <a class="tool-btn back-link-modal" id="combat-modal-goto-explore" href="../explore/atlas-explore.html">深空探索</a>
+          <a class="tool-btn back-link-modal" id="combat-modal-back-main" href="../index.html">返回主星图</a>
         </div>
       </section>
     </div>

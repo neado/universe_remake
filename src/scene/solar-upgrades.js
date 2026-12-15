@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { createTwinArcObservatory } from './elysanthem-palette.js';
 
 function isChunkedWebOrigin() {
   return typeof window !== 'undefined' && /^https?:$/i.test(window.location?.protocol ?? '');
@@ -163,7 +164,7 @@ export function createSaturnRingMesh(innerR, outerR, planetRadius = innerR / 1.2
 }
 
 /** 天王星高精度连续冰蓝微光环带（替代锯齿硬切环形片，含行星球体本影） */
-export function createUranusRingMesh(innerR, outerR, planetRadius) {
+export function createUranusRingMesh(innerR, outerR, planetRadius, light = null) {
   const geo = new THREE.RingGeometry(innerR, outerR, 144);
   const pos = geo.attributes.position;
   const uv = geo.attributes.uv;
@@ -174,13 +175,16 @@ export function createUranusRingMesh(innerR, outerR, planetRadius) {
   const mat = new THREE.ShaderMaterial({
     uniforms: {
       uColor: { value: new THREE.Color('#80c4cc') },
+      uSunDir: { value: light ?? new THREE.Vector3() },
       uPlanetRadius: { value: planetRadius },
     },
     vertexShader: `
       varying vec2 vUv;
       varying vec3 vWorldPos;
       varying vec3 vPlanetCenter;
+      varying float vScale;
       void main() {
+        vScale = length(modelMatrix[0].xyz);
         vUv = uv;
         vec4 wp = modelMatrix * vec4(position, 1.0);
         vWorldPos = wp.xyz;
@@ -191,6 +195,8 @@ export function createUranusRingMesh(innerR, outerR, planetRadius) {
     fragmentShader: `
       uniform vec3 uColor;
       uniform float uPlanetRadius;
+      uniform vec3 uSunDir;
+      varying float vScale;
       varying vec2 vUv;
       varying vec3 vWorldPos;
       varying vec3 vPlanetCenter;
@@ -200,15 +206,15 @@ export function createUranusRingMesh(innerR, outerR, planetRadius) {
         float fine = 0.42
           + 0.36 * pow(0.5 + 0.5 * sin(t * 42.0), 2.0)
           + 0.22 * pow(0.5 + 0.5 * sin(t * 115.0 + 1.1), 3.0);
-        float epsilonRing = exp(-pow((t - 0.84) / 0.032, 2.0)) * 0.42;
+        float epsilonRing = exp(-pow(abs(t - 0.84) / 0.032, 2.0)) * 0.42;
         float alpha = clamp((bands * fine * 0.26 + epsilonRing * 0.34), 0.0, 0.44);
         if (alpha < 0.01) discard;
-        vec3 sunDir = normalize(-vWorldPos);
+        vec3 sunDir = normalize(dot(uSunDir,uSunDir)>0. ? uSunDir : -vWorldPos);
         vec3 toCenter = vPlanetCenter - vWorldPos;
         float proj = dot(toCenter, sunDir);
         float perpDist = length(toCenter - sunDir * max(0.0, proj));
         float ringShadow = proj > 0.0
-          ? smoothstep(uPlanetRadius * 0.985, uPlanetRadius * 1.035, perpDist)
+          ? smoothstep(uPlanetRadius * 0.985, uPlanetRadius * 1.035, perpDist / vScale)
           : 1.0;
         gl_FragColor = vec4(uColor * (0.02 + 0.92 * ringShadow), alpha);
         #include <tonemapping_fragment>
@@ -1315,47 +1321,10 @@ function loadObservatoryGlb() {
 export function createDeepSpaceObservatory(earthRadius = 1.96) {
   const group = new THREE.Group();
   group.name = 'deep-space-observatory';
-  const baseScale = Math.max(0.14, earthRadius * 0.145);
-
-  const fallback = new THREE.Group();
-  fallback.name = 'observatory-fallback';
-  const goldMat = new THREE.MeshStandardMaterial({ color: '#f2c15a', metalness: 0.92, roughness: 0.20, emissive: '#3b2606', emissiveIntensity: 0.25 });
-  const shieldMat = new THREE.MeshStandardMaterial({ color: '#b4c0d0', metalness: 0.82, roughness: 0.30, side: THREE.DoubleSide });
-  const mirrorDisk = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.92, 0.08, 6), goldMat);
-  mirrorDisk.rotation.x = Math.PI * 0.5;
-  const shield = new THREE.Mesh(new THREE.ConeGeometry(1.45, 0.14, 4), shieldMat);
-  shield.position.set(0, -0.48, 0);
-  shield.rotation.y = Math.PI * 0.25;
-  const bus = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.55, 0.42), goldMat);
-  bus.position.set(0, -0.25, -0.18);
-  fallback.add(mirrorDisk, shield, bus);
-  fallback.scale.setScalar(baseScale);
-  group.add(fallback);
-
-  if (isChunkedWebOrigin()) {
-    loadObservatoryGlb().then((gltf) => {
-      if (!gltf || !group.parent || group.getObjectByName('observatory-glb')) return;
-      const root = gltf.scene.clone(true);
-      root.name = 'observatory-glb';
-      root.scale.setScalar(baseScale);
-      root.traverse((obj) => {
-        if (obj.isMesh && obj.material) {
-          const mat = obj.material;
-          if (mat.isMeshStandardMaterial) {
-            mat.metalness = Math.min(mat.metalness, 0.52);
-            mat.roughness = Math.max(mat.roughness, 0.28);
-            if (mat.color && (!mat.emissive || mat.emissive.getHex() === 0)) {
-              mat.emissive = mat.color.clone().multiplyScalar(0.28);
-              mat.emissiveIntensity = 0.65;
-            }
-          }
-          mat.needsUpdate = true;
-        }
-      });
-      fallback.visible = false;
-      group.add(root);
-    });
-  }
-
+  const baseScale = Math.max(0.16, earthRadius * 0.165);
+  // 统一沿用双弧星港 ELYSANTHEM 巨构设计规范（珠白陶瓷收尖双弧 + 内凹深蓝玻璃 + 香槟细金镶边 + 暖色观测舷窗）
+  // 离线单文件版与分块网页版外观 100% 统一，零外部资源加载延迟
+  const twinArcObs = createTwinArcObservatory(baseScale);
+  group.add(twinArcObs);
   return group;
 }

@@ -59,7 +59,7 @@ node tools/agent-hub/verify.mjs
 
 ## GitHub MCP 跨端协作桥接
 
-当需要让**网页端 AI（通过 GitHub MCP）**参与同一个项目协作时，可通过 [github-bridge.mjs](file:///d:/Projects/univee-remake2/tools/agent-hub/github-bridge.mjs) 连接 GitHub Issues（宏观协调层）与本地 `univee-agent-hub`（高频执行层）：
+当需要让**网页端 AI（通过 GitHub MCP）**参与同一个项目协作时，可通过 [github-bridge.mjs](../tools/agent-hub/github-bridge.mjs) 连接 GitHub Issues（宏观协调层）与本地 `univee-agent-hub`（高频执行层）：
 
 1. **前置条件**：项目需先关联 GitHub 远端仓库（`git init` / `git remote add origin ...` 并推送），并设置 `GITHUB_REPO=owner/repo` 与 `GITHUB_TOKEN`（需 `repo`/`issues` 权限）。
 2. **运行同步**：

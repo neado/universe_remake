@@ -369,4 +369,77 @@ export class CombatHUD {
       }
     }
   }
+
+  /**
+   * 刷新同源往返导航链接、波次战利品标签与暂停面板中的远征总账 v2 同步摘要。
+   */
+  renderLedgerSummary(summary, navLinks = null) {
+    if (navLinks) {
+      const mainHref = navLinks.atlasRelative || navLinks.atlasHref || '../index.html';
+      const exploreHref = navLinks.exploreRelative || navLinks.exploreHref || '../explore/atlas-explore.html';
+      for (const id of ['combat-back-main', 'combat-modal-back-main']) {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('href', mainHref);
+      }
+      for (const id of ['combat-goto-explore', 'combat-modal-goto-explore']) {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('href', exploreHref);
+      }
+    }
+    if (!summary) return;
+
+    const statusEl = document.getElementById('ledger-sync-status');
+    if (statusEl) {
+      statusEl.classList.toggle('is-warning', Boolean(summary.needsRetrySave || !summary.storageReady));
+      if (summary.needsRetrySave) {
+        statusEl.textContent = '写盘受限 · 仅内存保留';
+      } else if (!summary.storageReady) {
+        statusEl.textContent = '内存会话模式';
+      } else if (summary.sessionEncounters > 0) {
+        statusEl.textContent = `已同步 v2 (${summary.sessionEncounters} 次结算)`;
+      } else {
+        statusEl.textContent = '本地 v2 账本就绪';
+      }
+    }
+
+    const encEl = document.getElementById('ledger-encounters-text');
+    if (encEl) {
+      encEl.textContent = `累计遭遇 ${summary.totalEncounters} · 胜场 ${summary.victories} · 撤离 ${summary.retreats} · 战损 ${summary.failed}`;
+    }
+
+    const rewardEl = document.getElementById('ledger-session-reward');
+    if (rewardEl) {
+      if (summary.sessionRewardText) {
+        rewardEl.classList.add('has-reward');
+        rewardEl.textContent = `本场已入账货舱：${summary.sessionRewardText}`;
+      } else {
+        rewardEl.classList.remove('has-reward');
+        rewardEl.textContent = summary.pendingKills > 0
+          ? `当前待结算击破 ${summary.pendingKills} · 清波或点击“结算撤离”入账货舱`
+          : '本场尚无已入账战利品 · 清波后自动写入统一货舱';
+      }
+    }
+
+    const waveRewardEl = document.getElementById('wave-banner-reward');
+    if (waveRewardEl) {
+      const last = summary.lastSettlement;
+      if (last && last.outcome === 'victory' && last.rewardText) {
+        waveRewardEl.hidden = false;
+        waveRewardEl.textContent = `已入账远征货舱：${last.rewardText}`;
+      } else {
+        waveRewardEl.hidden = true;
+      }
+    }
+
+    const retryBtn = document.getElementById('combat-retry-save-btn');
+    if (retryBtn) retryBtn.hidden = !summary.needsRetrySave;
+
+    const retreatBtn = document.getElementById('combat-settle-retreat-btn');
+    if (retreatBtn) {
+      retreatBtn.disabled = summary.pendingKills <= 0;
+      retreatBtn.textContent = summary.pendingKills > 0
+        ? `结算撤离 (${summary.pendingKills} 击破)`
+        : '结算撤离';
+    }
+  }
 }

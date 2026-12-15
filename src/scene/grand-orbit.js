@@ -1,0 +1,538 @@
+/**
+ * 主图谱探索级「超级巨无霸」近轨舞台构建器（Grand Orbit Stage）
+ *
+ * 按分级巨物比例法则塑造行星/卫星/恒星相对星舰的压倒性体量感：
+ * - 气态巨星：R = 1680（含星环外径 ~3850），d/R ≈ 1.38
+ * - 冰巨星  ：R = 1260，d/R ≈ 1.32
+ * - 岩质行星：R = 960， d/R ≈ 1.24（低轨视角张角 ~108°，弯曲地平线与瑞利大气弧光横贯全屏）
+ * - 天然卫星：R = 580，d/R = 1.44，前景弧面与远处母星同框
+ * - 主恒星  ：R = 1800，d/R ≈ 1.65（挂载 3D 磁拱日珥与日冕）
+ *
+ * 纯程序化零外部贴图，0 每帧 GC，自带完整 dispose() 防止显存泄漏。
+ */
+import * as THREE from 'three';
+import {
+  createDeepSpaceObservatory,
+  createPlanetCloudEnvelope,
+  createRayleighAtmosphere,
+  createSolarCoronaShell,
+  createSolarCoronaStreamers,
+  createUranusRingMesh,
+} from './solar-upgrades.js';
+import {
+  createJupiterAtmosphereMaterial,
+  createSaturnRingSystem,
+  createSolarProminenceSystem,
+} from './celestial-showcase.js';
+import {
+  createNeptuneAtmosphereMaterial,
+  createUranusAtmosphereMaterial,
+  upgradeSatellitePhenomena,
+} from './ice-giants-and-moons.js';
+import { createSolarDeepBackdrop } from './solar-deep-backdrop.js';
+import { createExtremeStarPhenomenon, createOrbitWonderBeacon, createStellarSphereMaterial } from './extreme-wonders.js';
+
+const GAS_GIANT_IDS = new Set(['jupiter', 'saturn']);
+const ICE_GIANT_IDS = new Set(['uranus', 'neptune']);
+
+function normalizeColor(val, fallback = '#5cb4ff') {
+  if (typeof val === 'string' && val.trim()) return val.trim();
+  if (typeof val === 'number' && Number.isFinite(val)) {
+    return `#${(val >>> 0).toString(16).padStart(6, '0').slice(-6)}`;
+  }
+  return fallback;
+}
+
+/**
+ * 根据天体类型与体量计算超级巨无霸近轨比例、低轨距离比与动态裁剪面。
+ */
+export function resolveGrandOrbitScale(body, { isMoon = false, isStar = false } = {}) {
+  const id = String(body?.id || '').toLowerCase();
+  const kind = String(body?.kind || body?.type || '').toLowerCase();
+  const rEarth = Number(body?.radiusEarth) || 0;
+
+  if (isStar || body?.isStar || id === 'sol-star' || kind.includes('恒星') || kind.includes('star')) {
+    const phenomenon = body?.phenomenon || null;
+    if (phenomenon === 'black-hole') {
+      return { tier: 'star', radius: 1450, orbitRatio: 2.18, verticalDrop: 0.04, nearClip: 0.35, farClip: 52000, hasRing: false, phenomenon };
+    }
+    if (phenomenon === 'dyson-array') {
+      return { tier: 'star', radius: 1500, orbitRatio: 2.15, verticalDrop: 0.26, nearClip: 0.35, farClip: 52000, hasRing: false, phenomenon };
+    }
+    if (phenomenon === 'pulsar') {
+      return { tier: 'star', radius: 1300, orbitRatio: 2.20, verticalDrop: 0.20, nearClip: 0.35, farClip: 52000, hasRing: false, phenomenon };
+    }
+    if (phenomenon === 'binary-accretion') {
+      return { tier: 'star', radius: 1320, orbitRatio: 2.55, verticalDrop: 0.16, nearClip: 0.35, farClip: 52000, hasRing: false, phenomenon };
+    }
+    if (phenomenon === 'supernova-nebula') {
+      return { tier: 'star', radius: 1480, orbitRatio: 2.38, verticalDrop: 0.14, nearClip: 0.35, farClip: 54000, hasRing: false, phenomenon };
+    }
+    if (phenomenon === 'ancient-stargate') {
+      return { tier: 'star', radius: 1420, orbitRatio: 2.28, verticalDrop: 0.12, nearClip: 0.35, farClip: 54000, hasRing: false, phenomenon };
+    }
+    return {
+      tier: 'star',
+      radius: 1800,
+      orbitRatio: 1.68,
+      verticalDrop: 0.56,
+      nearClip: 0.35,
+      farClip: 48000,
+      hasRing: false,
+    };
+  }
+  if (!isMoon && (GAS_GIANT_IDS.has(id) || kind.includes('气态') || kind.includes('gas') || rEarth >= 6.0)) {
+    const ringed = id === 'saturn' || Boolean(body?.hasRing || body?.ring || body?.rings);
+    return {
+      tier: 'gas-giant',
+      radius: 1680,
+      orbitRatio: ringed ? 2.38 : 1.76,
+      verticalDrop: ringed ? 0.34 : 0.44,
+      nearClip: 0.30,
+      farClip: 46000,
+      hasRing: ringed,
+    };
+  }
+  if (!isMoon && (ICE_GIANT_IDS.has(id) || kind.includes('冰巨') || kind.includes('ice-giant') || rEarth >= 3.2)) {
+    const ringed = id === 'uranus' || Boolean(body?.hasRing || body?.ring || body?.rings);
+    return {
+      tier: 'ice-giant',
+      radius: 1260,
+      orbitRatio: ringed ? 2.02 : 1.66,
+      verticalDrop: 0.42,
+      nearClip: 0.28,
+      farClip: 38000,
+      hasRing: ringed,
+    };
+  }
+  if (isMoon) {
+    return {
+      tier: 'moon',
+      radius: 580,
+      orbitRatio: 1.44,
+      // Moving the centre down the same orbital arc leaves the upper limb
+      // about six degrees below level. Both ship cameras see the sky.
+      verticalDrop: 1.11,
+      nearClip: 0.22,
+      farClip: 28000,
+      hasRing: false,
+    };
+  }
+  return {
+    tier: 'terrestrial',
+    radius: 960,
+    orbitRatio: 1.42,
+    verticalDrop: 0.54,
+    nearClip: 0.25,
+    farClip: 34000,
+    hasRing: Boolean(body?.hasRing || body?.ring || body?.rings),
+  };
+}
+
+/**
+ * 计算低轨到高空连续缩放时的分段 near/far，防深度闪烁与飞船近裁切。
+ */
+export function computeGrandOrbitClip(scale, distToSurface = 240) {
+  const baseNear = scale?.nearClip ?? 0.25;
+  const baseFar = scale?.farClip ?? 34000;
+  const near = THREE.MathUtils.clamp(distToSurface < 45 ? 0.12 : baseNear, 0.1, 0.6);
+  const far = Math.max(baseFar, distToSurface * 14);
+  return { near, far };
+}
+
+/**
+ * 构建主图谱宏大近轨舞台：
+ * - 将巨无霸主天体摆放在玩家斜下方晨昏线黄金构图位；
+ * - 按天体挂载星环、高精大气、云层、日珥、卫星现象、地球双弧观测站、远景母星/卫星与 JWST 深空背景。
+ */
+export function createGrandOrbitStage({
+  body,
+  isMoon = false,
+  isStar = false,
+  parentBody = null,
+  moons = [],
+  originX = 0,
+  originZ = 0,
+  airless = false,
+  createPlanetMesh = null,
+  createSatelliteMesh = null,
+  sunDirection = null,
+  wonderSpec = null,
+  aspect = 1.6,
+} = {}) {
+  const group = new THREE.Group();
+  group.name = 'grand-orbit-stage';
+  const id = String(body?.id || 'mars').toLowerCase();
+  const scale = resolveGrandOrbitScale(body, { isMoon, isStar });
+  const R = scale.radius;
+  const d = R * scale.orbitRatio;
+  const dropY = R * scale.verticalDrop;
+  const forwardZ = Math.sqrt(Math.max(100, d * d - dropY * dropY));
+
+  const sunDir = (sunDirection ? sunDirection.clone() : new THREE.Vector3(-0.68, 0.48, 0.55)).normalize();
+  const sunWorldPos = new THREE.Vector3(originX, 0, originZ).addScaledVector(sunDir, scale.farClip * 0.34);
+
+  const updaters = [];
+  const disposers = [];
+
+  // 1) JWST 丝状深空星云背景穹顶
+  let orbitBackdrop;
+  try {
+    const backdrop = createSolarDeepBackdrop({ radius: Math.min(18000, scale.farClip * 0.42) });
+    backdrop.name = 'grand-orbit-deep-backdrop';
+    backdrop.position.set(originX, 0, originZ);
+    orbitBackdrop = backdrop;
+    updaters.push((t, shipPos) => {
+      if (shipPos) backdrop.position.copy(shipPos);
+      if (backdrop.userData?.update) backdrop.userData.update(t);
+    });
+  } catch { /* 非关键背景兜底 */ }
+
+  // 2) 主天体超级巨无霸球体（或极端奇观：黑洞 / 脉冲星 / 密近双星 / 戴森双弧阵）
+  let primary;
+  let isExtremePhenomenon = false;
+  let extremeController = null;
+  if (scale.tier === 'star') {
+    const extremeFx = body?.phenomenon ? createExtremeStarPhenomenon(body.phenomenon, R) : null;
+    if (extremeFx) {
+      extremeController = extremeFx;
+      primary = extremeFx.group;
+      isExtremePhenomenon = true;
+      updaters.push((t, _pos, dt) => extremeFx.update(t, dt));
+      disposers.push(() => extremeFx.dispose?.());
+    } else {
+      const starColor = normalizeColor(body?.color, '#ffe4a8');
+      const starMid = new THREE.Color(starColor);
+      const starCore = starMid.clone().lerp(new THREE.Color('#fffaf0'), 0.65);
+      const starLimb = starMid.clone().multiplyScalar(0.55);
+      const starFx = createStellarSphereMaterial(starCore, starMid, starLimb, 1.0);
+      primary = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 48), starFx.mat);
+      updaters.push((t) => { starFx.uniforms.uTime.value = t; });
+      try {
+        const prom = createSolarProminenceSystem({ radius: R });
+        primary.add(prom.group);
+        updaters.push((t) => prom.update(t));
+        disposers.push(() => prom.dispose?.());
+      } catch { /* fallback */ }
+      try {
+        const corona = createSolarCoronaShell(R * 1.16, starColor);
+        primary.add(corona);
+        const streamers = createSolarCoronaStreamers(R * 1.06, id || 'sol');
+        primary.add(streamers);
+      } catch { /* fallback */ }
+    }
+  } else if (isMoon && typeof createSatelliteMesh === 'function') {
+    primary = createSatelliteMesh(body, R);
+  } else if (typeof createPlanetMesh === 'function') {
+    primary = createPlanetMesh(body, R);
+  } else {
+    primary = new THREE.Mesh(
+      new THREE.SphereGeometry(R, 64, 48),
+      new THREE.MeshStandardMaterial({ color: body?.color || '#7c9ec4', roughness: 0.78, metalness: 0.05 }),
+    );
+  }
+  primary.name = `grand-orbit-primary:${id}`;
+  primary.position.set(originX, -dropY, originZ - forwardZ);
+  if (scale.phenomenon === 'black-hole') primary.rotation.set(0.08, 0.22, -0.14);
+  else if (scale.phenomenon === 'binary-accretion') primary.rotation.set(0.08, 0.0, -0.06);
+  else if (scale.phenomenon === 'ancient-stargate') primary.rotation.set(0.14, -0.26, 0.05);
+  else if (scale.phenomenon === 'supernova-nebula') primary.rotation.set(0.10, 0.18, -0.08);
+  else primary.rotation.set(0.18, 0.45, -0.14);
+  group.add(primary);
+  // WebGLRenderer.compile follows traversal order. The main body must be
+  // ready for the hand-off, while the sky can finish behind it.
+  if (orbitBackdrop) group.add(orbitBackdrop);
+
+  // The factories return controllers. Only their material can be drawn by
+  // Three. The orbit already owns a sphere, so discard the preview geometry.
+  function lightGlobe(globe, bodyId) {
+    if (!globe?.material) return;
+    const factory = bodyId === 'jupiter' ? createJupiterAtmosphereMaterial
+      : bodyId === 'uranus' ? createUranusAtmosphereMaterial
+      : bodyId === 'neptune' ? createNeptuneAtmosphereMaterial : null;
+    if (factory) {
+      const fx = factory({ sunDir });
+      fx.group?.children[0]?.geometry?.dispose();
+      globe.material.dispose();
+      globe.material = fx.material;
+      const { uTime, uSunDir } = fx.material.uniforms;
+      updaters.push(t => {
+        uTime.value = t;
+        uSunDir.value.copy(sunDir);
+      });
+    } else {
+      const uniforms = globe.material.uniforms;
+      uniforms?.uLight?.value.copy(sunDir);
+      if (uniforms?.uWeatherTime) updaters.push(t => { uniforms.uWeatherTime.value = t; });
+    }
+  }
+  lightGlobe(primary, id);
+
+  // 3) 瑞利大气层与高空动态云层
+  if (scale.tier !== 'star' && !airless && !(isMoon && primary.userData.hasLimbHaze)) {
+    const atmoColor = id === 'mars' ? '#e88d5a'
+      : id === 'venus' ? '#f2c87d'
+      : id === 'titan' ? '#e0a24b'
+      : id === 'jupiter' ? '#d9b084'
+      : id === 'saturn' ? '#ebd29a'
+      : id === 'uranus' ? '#9deaf2'
+      : id === 'neptune' ? '#4a88ff'
+      : normalizeColor(body?.color, '#5cb4ff');
+    const atmo = createRayleighAtmosphere(R * 1.028, atmoColor, 0.72, 3.2);
+    atmo.name = 'grand-orbit-atmosphere';
+    if (atmo.material?.uniforms?.uSunWorldPos) atmo.material.uniforms.uSunWorldPos.value.copy(sunWorldPos);
+    primary.add(atmo);
+
+    if (id === 'earth' || id === 'venus') {
+      try {
+        const clouds = createPlanetCloudEnvelope(R * 1.011, id);
+        clouds.material.uniforms.uSunWorldPos.value.copy(sunWorldPos);
+        clouds.name = 'grand-orbit-clouds';
+        primary.add(clouds);
+        updaters.push((_t, _pos, dt) => { clouds.rotation.y += (dt || 0) * 0.0045; });
+      } catch { /* fallback */ }
+    }
+  }
+
+  // 4) 巨型星环（土星多层解析本影 + 粒子环；天王星或系外带环巨星冰环）
+  if (scale.hasRing) {
+    if (id === 'saturn' || scale.tier === 'gas-giant') {
+      try {
+        const saturnRings = createSaturnRingSystem({
+          dustTint: id === 'saturn' ? undefined : body.color,
+          innerRadius: R * 1.24,
+          outerRadius: R * 2.32,
+          planetRadius: R,
+          sunDir,
+          particleCount: 520,
+          chunkScale: .22,
+        });
+        saturnRings.group.name = 'grand-orbit-saturn-rings';
+        // Tilt the whole planet. The rings, zonal winds and the analytical
+        // ring shadow must share one equatorial plane, even during spin.
+        primary.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(.42,.22,-.18)));
+        primary.material.uniforms?.uRingSpan?.value.set(1.24, 1.08);
+        primary.add(saturnRings.group);
+        const context = { sunDir, cameraPos: null };
+        updaters.push((_t, pos, dt) => {
+          context.cameraPos = pos;
+          primary.updateWorldMatrix(true, false);
+          saturnRings.update(dt, context);
+        });
+        disposers.push(() => saturnRings.dispose?.());
+      } catch { /* fallback */ }
+    } else {
+      try {
+        const uRing = createUranusRingMesh(R * 1.38, R * 1.92, R, sunDir);
+        uRing.name = 'grand-orbit-uranus-rings';
+        if (id === 'uranus') uRing.rotation.set(1.38, 0.12, 0.15);
+        else {
+          primary.rotation.set(.48, .45, -.25);
+          primary.material.uniforms?.uRingSpan?.value.set(1.38, .54);
+        }
+        primary.add(uRing);
+      } catch { /* fallback */ }
+    }
+  }
+
+  // 5) 特色卫星地质现象（Io / Enceladus / Titan / Triton / Miranda）
+  function animateSatellite(spec, globe, radius) {
+    // The atlas mesh factory already installs vents and the extended layers.
+    // A standalone stage may provide only a bare sphere.
+    const extended = globe.userData.updateExtendedPhenomena ?? upgradeSatellitePhenomena(spec, globe, radius);
+    const vents = globe.userData.updatePhenomena;
+    if (vents || extended) updaters.push(t => {
+      vents?.(t);
+      extended?.(t, sunDir);
+    });
+  }
+  if (isMoon) animateSatellite(body, primary, R);
+
+  // 6) 地球近轨专属 ELYSANTHEM 双弧深空观测阵（增强巨构与行星的宏大尺度对照）
+  if (!isMoon && id === 'earth') {
+    try {
+      const obs = createDeepSpaceObservatory(6.4);
+      obs.name = 'grand-orbit-earth-observatory';
+      obs.scale.setScalar(2.4);
+      obs.position.set(originX + 22, 5.5, originZ - 46);
+      obs.rotation.set(0.14, -0.52, 0.08);
+      group.add(obs);
+      updaters.push((_t, _pos, dt) => { obs.rotation.y += (dt || 0) * 0.06; });
+    } catch { /* fallback */ }
+  }
+
+  // 7) 远景天幕伴星系统：
+  //    - 处于卫星近轨时，在斜上方远景渲染「巨无霸母行星」（月球抬头见地球、木卫二抬头见木星、土卫六抬头见带环土星）
+  //    - 处于行星近轨时，在远方弧线上点缀最多 3 颗真实伴生卫星
+  let frameParent = null;
+  if (isMoon && parentBody) {
+    const parentTier = resolveGrandOrbitScale(parentBody, { isMoon: false });
+    const parentR = Math.min(2600, parentTier.radius * 1.15);
+    const parentMesh = typeof createPlanetMesh === 'function'
+      ? createPlanetMesh(parentBody, parentR)
+      : new THREE.Mesh(
+          new THREE.SphereGeometry(parentR, 48, 36),
+          new THREE.MeshStandardMaterial({ color: parentBody.color || '#6aa4e8', roughness: 0.72 }),
+        );
+    parentMesh.name = `grand-orbit-parent:${parentBody.id}`;
+    // Anchor both bodies to the arrival point. Resize only changes the
+    // composition angle, never the range, the ship pose or its free look.
+    const range = parentR * (parentTier.hasRing ? 3.68 : parentTier.tier === 'gas-giant' ? 3.23 : 3.51);
+    frameParent = ratio => {
+      const wide = THREE.MathUtils.smoothstep(ratio, .45, 1.58);
+      const bearing = .105 + wide * .241;
+      const elevation = -.023 + wide * .048;
+      const depth = Math.cos(elevation) * range;
+      parentMesh.position.set(originX - Math.sin(bearing) * depth,
+        Math.sin(elevation) * range, originZ - Math.cos(bearing) * depth);
+    };
+    frameParent(aspect);
+    lightGlobe(parentMesh, parentBody.id);
+    if (parentTier.hasRing && parentTier.tier !== 'gas-giant') {
+      parentMesh.rotation.set(.48, .45, -.25);
+      parentMesh.material.uniforms?.uRingSpan?.value.set(1.38,.54);
+      parentMesh.add(createUranusRingMesh(parentR * 1.38, parentR * 1.92, parentR, sunDir));
+    } else if (parentTier.hasRing) {
+      try {
+        const pr = createSaturnRingSystem({
+          dustTint: parentBody.hasRing ? parentBody.color : undefined,
+          innerRadius: parentR * 1.24,
+          outerRadius: parentR * 2.28,
+          planetRadius: parentR,
+          sunDir,
+          particleCount: 160,
+          chunkScale: .22,
+        });
+        parentMesh.rotation.set(.42, .18, -.39);
+        parentMesh.material.uniforms?.uRingSpan?.value.set(1.24, 1.04);
+        parentMesh.add(pr.group);
+        const context = { sunDir, cameraPos: null };
+        updaters.push((_t, pos, dt) => {
+          context.cameraPos = pos;
+          parentMesh.updateWorldMatrix(true, false);
+          pr.update(dt, context);
+        });
+        disposers.push(() => pr.dispose?.());
+      } catch { /* fallback */ }
+    }
+    updaters.push((_t, _pos, dt) => parentMesh.rotateY(dt * .004));
+    group.add(parentMesh);
+  } else if (!isMoon && Array.isArray(moons) && moons.length > 0) {
+    const visibleMoons = moons.slice(0, 3);
+    visibleMoons.forEach((mSpec, idx) => {
+      const mR = Math.max(24, R * (0.045 + idx * 0.012));
+      const mMesh = typeof createSatelliteMesh === 'function'
+        ? createSatelliteMesh(mSpec, mR)
+        : new THREE.Mesh(
+            new THREE.SphereGeometry(mR, 28, 20),
+            new THREE.MeshStandardMaterial({ color: mSpec.color || '#b8c0cc', roughness: 0.85 }),
+          );
+      mMesh.name = `grand-orbit-companion-moon:${mSpec.id}`;
+      const angle = -0.65 + idx * 0.62;
+      const dist = R * (2.55 + idx * 0.85);
+      mMesh.position.set(
+        primary.position.x + Math.sin(angle) * dist,
+        primary.position.y + R * (0.95 + idx * 0.18),
+        primary.position.z - Math.cos(angle) * dist * 0.45,
+      );
+      if (mMesh.material?.uniforms?.uLight) mMesh.material.uniforms.uLight.value.copy(sunDir);
+      animateSatellite(mSpec, mMesh, mR);
+      group.add(mMesh);
+    });
+  }
+
+  // 8) 近轨 3D 奇观全息观测信标（悬浮在飞船与巨无霸天体之间的黄金前庭观赏点，刚入轨即可一眼识别并按 Q 光谱扫描）
+  let wonderBeacon = null;
+  if (wonderSpec) {
+    try {
+      wonderBeacon = createOrbitWonderBeacon({
+        accentHex: wonderSpec.accentHex || '#e8c987',
+        radius: 11.5,
+      });
+      const offset = Array.isArray(wonderSpec.beaconOffset) ? wonderSpec.beaconOffset : [0.22, 0.48];
+      const ox = THREE.MathUtils.clamp(Number(offset[0]) || 0.22, -0.55, 0.55);
+      const oy = THREE.MathUtils.clamp(Number(offset[1]) || 0.48, -0.5, 0.75);
+      wonderBeacon.group.position.set(
+        originX + ox * 72,
+        THREE.MathUtils.clamp((oy - 0.36) * 38, -18, 22),
+        originZ - 148,
+      );
+      if (scale.phenomenon === 'black-hole') {
+        // Keep the scan radius. Leave the central shadow and the disk crossing
+        // clear in both lenses, and avoid the portrait scan controls below.
+        const pos = wonderBeacon.group.position;
+        const range = Math.hypot(pos.x - originX, pos.y, pos.z - originZ);
+        const wide = THREE.MathUtils.smoothstep(aspect, .67, 1.52);
+        pos.set(-.14 - .55 * wide, .36 - .78 * wide, -1).setLength(range);
+        pos.x += originX;
+        pos.z += originZ;
+      }
+      group.add(wonderBeacon.group);
+      updaters.push((t, _pos, dt) => wonderBeacon.update(t, dt));
+      disposers.push(() => wonderBeacon.dispose?.());
+    } catch { /* fallback */ }
+  }
+
+  // 主天体缓慢宏伟自转
+  updaters.push((t, _pos, dt) => {
+    if (isExtremePhenomenon) {
+      primary.rotation.y += dt * 0.0018;
+    } else if (scale.hasRing) {
+      primary.rotateY(dt * .0038);
+    } else {
+      primary.rotation.y += dt * (scale.tier === 'star' ? .0025 : .0038);
+    }
+  });
+
+  function update(time, dt, shipPos = null) {
+    const safeDt = Math.min(Math.max(dt || 0, 0), 0.1);
+    for (let i = 0; i < updaters.length; i += 1) {
+      updaters[i](time, shipPos, safeDt);
+    }
+  }
+
+  function dispose() {
+    for (let i = 0; i < disposers.length; i += 1) {
+      try { disposers[i](); } catch { /* ignore */ }
+    }
+    group.traverse((obj) => {
+      if (obj.geometry?.dispose) obj.geometry.dispose();
+      const mats = Array.isArray(obj.material) ? obj.material : (obj.material ? [obj.material] : []);
+      for (const m of mats) {
+        if (m?.dispose) m.dispose();
+      }
+    });
+  }
+
+  return {
+    group,
+    primary,
+    scale,
+    frameParent,
+    sunDir,
+    sunWorldPos,
+    wonderSpec,
+    wonderBeacon,
+    phenomenon: scale.phenomenon ?? null,
+    setNebulaBand(band) {
+      return extremeController?.setBand ? extremeController.setBand(band) : 0;
+    },
+    getNebulaBand() {
+      return extremeController?.getBand ? extremeController.getBand() : 0;
+    },
+    getWonderBeaconWorldPos(out = new THREE.Vector3()) {
+      if (!wonderBeacon) return null;
+      wonderBeacon.group.updateWorldMatrix(true, false);
+      return wonderBeacon.group.getWorldPosition(out);
+    },
+    setWonderBeaconState(opts) {
+      wonderBeacon?.setState?.(opts);
+    },
+    getSurfaceDistance(shipPos) {
+      if (!shipPos) return d - R;
+      return Math.max(1, primary.position.distanceTo(shipPos) - R);
+    },
+    update,
+    dispose,
+  };
+}

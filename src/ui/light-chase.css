@@ -1,0 +1,176 @@
+#app.chasing > :not(#scene):not(#boot-splash) { display:none!important }
+#app #chase-open { color:var(--amber);border:1px solid #f2c68b45;white-space:nowrap;padding:0 10px;background:#f7c47812;border-radius:10px;min-height:34px;font-size:13px }
+#light-chase {
+  --pad:clamp(24px,4.2vw,80px);
+  --gold:#ffdb9b;
+  --line:#d5e3f537;
+  --bar:clamp(70px,10vh,96px);
+  --text:#fafaff;
+  position:fixed;inset:0;z-index:32;outline:none;overflow:hidden;
+  user-select:none;touch-action:none;cursor:grab;
+  font:14px/1.5 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
+  color:var(--text);text-shadow:0 1px 5px #0009;
+}
+#light-chase:active { cursor:grabbing }
+#light-chase::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(#03081491,transparent 19%,transparent 56%,#02091326 70%,#030a17dc 100%),
+    radial-gradient(ellipse 54% 56% at 7% 85%,#040916dc 1%,#04091687 40%,transparent 93%);
+}
+#light-chase button,#light-chase a {
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;
+  border:1px solid transparent;padding:0 14px;min-height:40px;border-radius:6px;
+  color:inherit;background:none;text-decoration:none;transition:color .16s,background .16s,border-color .16s;
+}
+#light-chase button:hover,#light-chase a:hover { color:#fff;background:#e2eeff20 }
+#light-chase :focus-visible { outline:2px solid var(--gold);outline-offset:4px }
+#light-chase svg { display:block;flex:none }
+#light-chase :is(header,footer) {
+  position:absolute;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between;
+}
+#light-chase header { top:max(22px,env(safe-area-inset-top),3.6vh) }
+.lc-brand { display:flex;align-items:center;gap:14px;font:600 16px/1 "Segoe UI",sans-serif;letter-spacing:.245em }
+.lc-brand svg { width:35px;height:35px;color:var(--gold) }
+.lc-tools,.lc-actions,.lc-dialog-actions,.lc-zoom,.lc-hint,.lc-mission p,.lc-index { display:flex;align-items:center;gap:10px }
+#light-chase .lc-tools button { padding:0 10px;font-size:14px;letter-spacing:.05em;background:#030b1733;backdrop-filter:blur(10px) }
+#light-chase .lc-tools button:hover { background:#edf6ff28 }
+#light-chase .lc-tools [data-lc=map] { padding:0 17px;border-color:#cbdfff52;margin-left:6px }
+.lc-tools b { color:var(--gold);font:13px/1 var(--mono);letter-spacing:0 }
+.lc-mission { position:absolute;left:var(--pad);bottom:calc(var(--bar) + 7.5vh);pointer-events:none }
+.lc-index { color:var(--gold);font-size:13px;font-weight:500;letter-spacing:.16em;gap:15px;text-transform:uppercase }
+.lc-index b { font:14px/1 var(--mono);letter-spacing:.09em }
+.lc-index i { width:38px;height:1px;background:currentColor;opacity:.75 }
+.lc-mission h1 { font-size:clamp(39px,min(4.6vw,7vh),78px);font-weight:600;line-height:1.3;margin:11px 0 14px;letter-spacing:.12em }
+.lc-mission p { margin:0;font-size:clamp(14px,1.12vw,17px);letter-spacing:.07em;color:#edf2fc }
+.lc-mission p svg { color:var(--gold);width:18px;height:18px }
+.lc-actions { margin-top:clamp(18px,3.6vh,42px);gap:14px;pointer-events:auto }
+#light-chase :is(.lc-actions,.lc-dialog-actions) :is(button,a) {
+  padding:0 22px;min-height:46px;font-size:15px;letter-spacing:.07em;font-weight:550;
+  background:#09112170;backdrop-filter:blur(14px);border-color:#e4efff52;
+}
+#light-chase :is(.lc-actions,.lc-dialog-actions) :is(button,a):hover { background:#46516590;border-color:#fff9 }
+#light-chase :is(.lc-actions,.lc-dialog-actions) :is([data-lc=guide],[data-lc=next]) {
+  color:#241e18;background:var(--gold);border-color:var(--gold);font-weight:650;
+}
+#light-chase :is(.lc-actions,.lc-dialog-actions) :is([data-lc=guide],[data-lc=next]):hover { background:#ffebbe }
+.lc-actions [data-lc=visit] svg { width:15px;height:15px }
+.lc-camera { position:absolute;bottom:calc(var(--bar) + 7.5vh);right:var(--pad);text-align:center;letter-spacing:.11em;font-size:13px }
+#light-chase [data-lc=snap] {
+  position:relative;width:82px;height:82px;border-radius:50%;padding:0;margin-bottom:13px;
+  background:#0c172994;backdrop-filter:blur(14px);outline:1px solid #d2e5fa8c;outline-offset:-2px;
+}
+#light-chase [data-lc=snap] svg:first-child { position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);transform:rotate(-90deg);fill:none;stroke-width:3;stroke:var(--gold);stroke-dasharray:var(--progress,0) 100 }
+#light-chase [data-lc=snap] svg+svg { width:38px;height:38px;stroke-width:1.15 }
+#light-chase [data-lc=snap]:hover { background:#2341609e }
+#light-chase.in-focus [data-lc=snap] { color:var(--gold);box-shadow:0 0 26px #fcce7755 }
+#light-chase.in-focus .lc-mission p { color:var(--gold) }
+.lc-camera kbd { padding:2px 5px;border:1px solid #ebf3ff57;border-radius:4px;font:11px var(--mono);letter-spacing:.05em;color:#d7deec }
+#light-chase footer { height:var(--bar);bottom:env(safe-area-inset-bottom);border-top:1px solid var(--line);justify-content:center }
+.lc-zoom,.lc-hint { position:absolute;color:#c5cfdf;font-size:13px;letter-spacing:.05em }
+.lc-hint { left:0;pointer-events:none }
+.lc-hint svg { width:16px }
+.lc-hint i { width:3px;height:3px;border-radius:50%;background:#8595ad }
+.lc-zoom { right:0;gap:0 }
+#light-chase .lc-zoom button { padding:0 9px;font:14px var(--mono) }
+#light-chase .lc-zoom svg { width:17px }
+#light-chase nav { display:flex;height:100%;align-items:stretch }
+#light-chase nav button {
+  position:relative;gap:12px;min-width:clamp(95px,10vw,178px);border-radius:0;
+  color:#c5d1e1;font-size:15px;letter-spacing:.065em;
+}
+#light-chase nav button svg { width:25px;height:25px;stroke-width:1.25 }
+#light-chase nav button[aria-current=true] { color:var(--gold);background:linear-gradient(#e6b46719,transparent) }
+#light-chase nav button[aria-current=true]::before {
+  content:"";position:absolute;top:-2px;left:0;right:0;height:2px;background:var(--gold);box-shadow:0 0 15px #fac3699c;
+}
+#light-chase nav button i { display:none }
+#light-chase nav button.done i { display:block;width:6px;height:10px;transform:rotate(45deg);border:solid var(--gold);border-width:0 1.5px 1.5px 0;margin-top:-3px }
+#light-chase.clean > :not([data-lc=restore],dialog),#light-chase.clean::before { display:none }
+#light-chase [data-lc=restore] { position:absolute;right:15px;top:15px;opacity:.48;font-size:12px;background:#08142655 }
+#light-chase [data-lc=restore]:hover { opacity:1 }
+#light-chase.jumping :is(.lc-mission,.lc-camera) { visibility:hidden }
+#light-chase dialog {
+  width:min(740px,92vw);max-width:none;max-height:94dvh;padding:20px 26px;cursor:auto;margin:auto;
+  color:var(--text);background:#091222f5;border:1px solid var(--line);border-radius:15px;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;
+}
+#light-chase dialog::backdrop { background:#02061296;backdrop-filter:blur(14px) }
+.lc-dialog-head,.lc-dialog-actions { display:flex;align-items:center;justify-content:space-between;gap:10px }
+.lc-dialog-head h2 { margin:0;letter-spacing:.1em;font-size:20px;font-weight:550 }
+#light-chase dialog [data-lc=close] { padding:0 9px }
+#light-chase dialog small { color:#93a3b9;font-size:12px;display:block;margin-top:14px }
+.lc-review img { display:block;width:100%;max-height:49dvh;object-fit:contain;object-position:center;background:#030710;border-radius:7px;margin:14px 0 }
+.lc-review h3 { color:var(--gold);margin:0 0 6px;font-size:17px }
+.lc-review p { color:#cedbef;margin:0;line-height:1.7 }
+.lc-dialog-actions { flex-wrap:wrap;margin:18px 0 0 }
+#light-chase [data-lc=next] { margin-left:auto }
+#light-chase dialog [data-lc=codex] { margin-top:15px;color:var(--gold);border-color:#ffc96e55 }
+.lc-grid { display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px }
+#light-chase .lc-grid button { display:grid;grid-template-columns:1fr auto;overflow:hidden;justify-items:start;padding:0 0 8px;border-color:var(--line);color:#dce8f4;background:#17253a55 }
+#light-chase .lc-grid button:hover { border-color:var(--gold) }
+.lc-grid button :is(img,svg) { grid-column:span 2;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover }
+.lc-grid button svg { padding:17%;color:#627589;background:#050c18 }
+.lc-grid span { padding-left:10px }
+.lc-grid b { color:var(--gold);font-weight:400;padding-right:10px;font-size:12px }
+@media(max-width:920px) {
+  .lc-hint { display:none }
+  #light-chase footer { justify-content:flex-start }
+  #light-chase nav button { min-width:110px }
+}
+@media(max-width:700px),(max-height:520px) {
+  #light-chase { --pad:20px;--bar:68px }
+  #light-chase header { top:max(14px,env(safe-area-inset-top)) }
+  .lc-brand { font-size:12px;gap:8px;letter-spacing:.16em }
+  .lc-brand svg { width:26px;height:26px }
+  #light-chase .lc-tools { gap:2px }
+  #light-chase .lc-tools button { padding:0 6px;min-height:36px;gap:5px;font-size:13px }
+  #light-chase .lc-tools button svg { width:18px;height:18px }
+  #light-chase .lc-tools [data-lc=map] { margin-left:2px;padding:0 8px }
+  .lc-tools [data-lc=album] span,.lc-camera kbd { display:none }
+  .lc-tools b { font-size:12px }
+  .lc-mission { bottom:calc(var(--bar) + 4vh + env(safe-area-inset-bottom)) }
+  .lc-index { font-size:11px;gap:9px }
+  .lc-index b { font-size:12px }
+  .lc-index i { width:22px }
+  .lc-mission h1 { font-size:34px;margin:8px 0 }
+  .lc-mission p { gap:6px;font-size:13px;letter-spacing:0 }
+  .lc-actions { gap:8px;margin-top:18px }
+  #light-chase :is(.lc-actions,.lc-dialog-actions) :is(button,a) { padding:0 12px;gap:6px;min-height:40px;font-size:13px }
+  .lc-actions button svg { width:16px }
+  .lc-camera { bottom:calc(var(--bar) + 4vh + env(safe-area-inset-bottom));font-size:12px }
+  #light-chase [data-lc=snap] { width:62px;height:62px;margin-bottom:7px }
+  #light-chase [data-lc=snap] svg+svg { width:28px;height:28px }
+  #light-chase nav { width:100% }
+  #light-chase nav button { min-width:auto;flex:auto;padding:0;font-size:12px;flex-direction:column;gap:3px }
+  #light-chase nav button svg { width:23px;height:23px }
+  #light-chase nav button.done i { position:absolute;top:14px;right:17% }
+  .lc-zoom { bottom:calc(var(--bar) + 5vh + 105px);flex-direction:column;gap:0;background:#02061552;border-radius:8px;backdrop-filter:blur(8px) }
+  #light-chase .lc-zoom button { min-height:34px;font-size:12px;padding:0 4px;min-width:39px }
+  #light-chase dialog { padding:12px 16px }
+  .lc-grid,.lc-dialog-actions { gap:8px }
+  .lc-grid span { padding-left:6px;font-size:12px }
+  .lc-grid b { padding-right:6px;font-size:11px }
+  .lc-dialog-head h2 { font-size:16px }
+}
+@media(max-width:480px) {
+  #light-chase { --pad:16px }
+  #light-chase::before { background:linear-gradient(#02071578,transparent 20%,transparent 48%,#030913e3 91%) }
+  .lc-zoom { bottom:44vh }
+  #light-chase .lc-tools [data-lc=map] svg { display:none }
+  #app #chase-open { padding:0 6px;font-size:12px }
+  .lc-grid { grid-template-columns:1fr }
+}
+@media(max-width:365px) {
+  #light-chase { --pad:10px }
+  .lc-brand { font-size:10px;letter-spacing:.1em }
+  .lc-brand svg { width:21px }
+  #light-chase .lc-actions button { padding:0 8px }
+}
+@media(max-height:520px) and (orientation:landscape) {
+  #light-chase { --bar:49px }
+  #light-chase nav button { flex-direction:row;gap:9px }
+  #light-chase nav button.done i { top:23px;right:8% }
+  .lc-mission h1 { font-size:26px;margin:4px 0 }
+  .lc-mission p { font-size:12px }
+  .lc-actions { margin-top:10px }
+  .lc-zoom { bottom:calc(var(--bar) + 5vh + 90px);flex-direction:row }
+}

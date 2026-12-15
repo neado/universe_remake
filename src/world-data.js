@@ -269,11 +269,22 @@ export function terrainHeight(x, z, seed = 'ATLAS-7') {
     height = (raw * 0.72 + stepped * 0.28) * apron + (-2.2) * (1 - apron);
   }
 
-  if (profile !== 'canyon') {
+  if (profile === 'terran') {
+    // A high alpine province can sit 16 m above the landing pad. Spread that
+    // rise beyond the survey route so the spawn does not sit inside a pit.
     const r = Math.hypot(x, z);
-    if (r < 20) {
-      const apron = smoothstep(6, 20, r);
-      height = -1.5 * (1 - apron) + height * apron;
+    const grade = smoothstep(7, 112, r);
+    const nearRelief = (rubble * 1.35 + fine * 0.24) * smoothstep(5, 22, r);
+    height = (-1.5 + nearRelief) * (1 - grade) + height * grade;
+  } else {
+    // Blend a graded landing corridor into the unmodified province. The
+    // plateau covers the whole relay and animal route, including crater rims.
+    const corridor = Math.hypot(x, z + 11);
+    if (corridor < 67) {
+      const pad = profile === 'canyon' ? -2.2 : -1.5;
+      const fade = smoothstep(17, 67, corridor);
+      const relief = (rubble * 1.35 + fine * .20) * smoothstep(7, 23, Math.hypot(x, z));
+      height = (pad + relief) * (1 - fade) + height * fade;
     }
   }
   return Number.isFinite(height) ? height : 0;

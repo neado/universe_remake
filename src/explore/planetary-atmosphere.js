@@ -195,7 +195,8 @@ export function createDynamicCloudShell(THREE, {
         float bands = 0.5 + 0.5 * sin(dir.y * 8.5 + warp.y * 2.6 + uVariant * 1.8);
         density = smoothstep(0.34, 0.82, rawCloud * 0.78 + bands * 0.18) * 0.62;
       } else if (isToxic > 0.5) {
-        density = smoothstep(0.32, 0.74, rawCloud) * 0.82;
+        // 降低毒雾云壳遮挡浓度，让底层翡翠/硫磺气旋地貌通透呈现
+        density = smoothstep(0.36, 0.78, rawCloud) * 0.50;
       } else if (isIce > 0.5) {
         density = smoothstep(0.56, 0.86, rawCloud) * 0.40;
       }
@@ -209,7 +210,8 @@ export function createDynamicCloudShell(THREE, {
 
       vec3 colDay = uBaseColor;
       if (isToxic > 0.5) {
-        colDay = mix(vec3(0.88, 0.68, 0.34), vec3(0.98, 0.84, 0.52), rawCloud);
+        // 毒雾高云与星球实际色相融合，消除泛白土黄死板遮罩
+        colDay = mix(uBaseColor * 0.92, mix(uBaseColor, vec3(0.96, 0.88, 0.58), 0.48), rawCloud);
       } else if (isIce > 0.5) {
         colDay = mix(vec3(0.80, 0.91, 1.0), vec3(0.96, 0.99, 1.0), rawCloud);
       } else if (isGas > 0.5) {
@@ -279,20 +281,44 @@ export function createAtmosphereLimbShell(THREE, {
   planetType = 'terrestrial',
   variant = 0,
   atmoTint,
+  baseColor,
 } = {}) {
   const kind = resolvePlanetKind(planetType);
-  const scaleMap = [1.058, 1.072, 1.064, 1.048];
-  const shellR = radius * (scaleMap[kind] || 1.058);
+  const scaleMap = [1.052, 1.064, 1.058, 1.042];
+  const shellR = radius * (scaleMap[kind] || 1.052);
   const geo = new THREE.SphereGeometry(shellR, 64, 48);
 
   const defaultTints = [0x4ba6ff, 0x7cb8ff, 0xe8a448, 0x8ad8ff];
-  const tintColor = new THREE.Color(atmoTint !== undefined ? atmoTint : defaultTints[kind]);
+  let tintColor;
+  if (atmoTint !== undefined) {
+    tintColor = new THREE.Color(atmoTint);
+  } else if (baseColor !== undefined && (kind === 1 || kind === 2)) {
+    // 气态/冰巨星与浓雾星按星球实际色相柔和调配散射晕，消除热木星/琥珀巨星套冷蓝边的违和感
+    tintColor = new THREE.Color(defaultTints[kind]).lerp(new THREE.Color(baseColor), 0.64);
+  } else {
+    tintColor = new THREE.Color(defaultTints[kind]);
+  }
+
+  const isIceGiant = /icegiant|neptune|uranus/i.test(String(planetType || ''));
+  const isWaterWorld = /ocean|eyeball/i.test(String(planetType || ''));
+  let twilightColor;
+  if (isIceGiant) {
+    // 冰巨星甲烷大气瑞利散射偏清冷青蓝，消除极边违和的橙红火烧云细边
+    twilightColor = new THREE.Color(0x66c2ff).lerp(tintColor, 0.45);
+  } else if (isWaterWorld) {
+    // 海洋与眼球水世界保持清澈冷青暮光过渡，避免南北极轮廓出现暗红硬丝
+    twilightColor = new THREE.Color(0x88b8f0).lerp(new THREE.Color(0xe29874), 0.32);
+  } else if (kind === 1 && baseColor !== undefined) {
+    twilightColor = new THREE.Color(0xff6b35).lerp(tintColor, 0.55);
+  } else {
+    twilightColor = new THREE.Color(kind === 2 ? 0xff9238 : 0xff6b35);
+  }
 
   const uniforms = {
     uTime: { value: 0 },
     uSunDir: { value: toVec3(THREE, sunDir) },
     uAtmoColor: { value: tintColor },
-    uTwilightColor: { value: new THREE.Color(kind === 2 ? 0xff9238 : 0xff6b35) },
+    uTwilightColor: { value: twilightColor },
     uVariant: { value: Number(variant) || 0 },
   };
 
@@ -323,20 +349,23 @@ export function createAtmosphereLimbShell(THREE, {
 
       // BackSide grazing factor: peaks delicately at planetary horizon, fades smoothly into space
       float vdn = clamp(abs(dot(wn, viewD)), 0.0, 1.0);
-      float limb = pow(1.0 - vdn, 3.2) * smoothstep(0.0, 0.24, vdn);
-      float outerHalo = pow(1.0 - vdn, 5.5) * 0.45;
-      float scatter = clamp(limb * 1.45 + outerHalo, 0.0, 1.0);
+      float outerSoft = smoothstep(0.0, 0.16, vdn);
+      float limb = pow(1.0 - vdn, 3.4) * smoothstep(0.0, 0.28, vdn);
+      float outerHalo = pow(1.0 - vdn, 6.0) * 0.28 * outerSoft;
+      float scatter = clamp(limb * 1.28 + outerHalo, 0.0, 1.0);
 
       float ndotl = dot(wn, sunD);
-      float dayMask = smoothstep(-0.26, 0.35, ndotl);
-      float twilight = smoothstep(-0.22, 0.03, ndotl) * (1.0 - smoothstep(0.03, 0.28, ndotl));
-      float forwardMie = pow(max(0.0, dot(-viewD, sunD)), 5.0) * 0.32;
+      float dayMask = smoothstep(-0.22, 0.36, ndotl);
+      float twilight = smoothstep(-0.20, 0.04, ndotl) * (1.0 - smoothstep(0.04, 0.28, ndotl));
+      float forwardMie = pow(max(0.0, dot(-viewD, sunD)), 5.0) * 0.28;
 
-      vec3 col = mix(uAtmoColor * 0.55, uAtmoColor, dayMask);
-      col = mix(col, uTwilightColor, twilight * 0.68);
-      col += vec3(1.0, 0.86, 0.62) * forwardMie * (0.4 + 0.6 * twilight);
+      vec3 col = mix(uAtmoColor * 0.35, uAtmoColor, dayMask);
+      col = mix(col, uTwilightColor, twilight * 0.65);
+      col += vec3(1.0, 0.86, 0.62) * forwardMie * (0.35 + 0.65 * twilight);
 
-      float alpha = scatter * (0.10 + 0.72 * dayMask + 0.36 * twilight);
+      // 收敛暗面底值至 0.012，彻底根治夜半球「硬边塑料亮蓝圈」
+      float alpha = scatter * (0.012 + 0.64 * dayMask + 0.32 * twilight);
+      if (alpha < 0.003) discard;
       gl_FragColor = vec4(col * alpha, alpha);
     }
   `;
@@ -379,11 +408,13 @@ export function createPolarAuroraShell(THREE, {
   const kind = resolvePlanetKind(planetType);
   const geo = new THREE.SphereGeometry(radius * 1.028, 64, 40);
 
+  const isIceGiant = String(planetType || '').toLowerCase() === 'icegiant';
   const uniforms = {
     uTime: { value: 0 },
     uSunDir: { value: toVec3(THREE, sunDir) },
-    uPrimaryColor: { value: new THREE.Color(kind === 1 ? 0x56d8ff : 0x3ef2a8) },
-    uSecondaryColor: { value: new THREE.Color(kind === 1 ? 0x9b7cff : 0x48c9ff) },
+    uPrimaryColor: { value: new THREE.Color(isIceGiant ? 0x3ef2d0 : (kind === 1 ? 0x56d8ff : 0x3ef2a8)) },
+    uSecondaryColor: { value: new THREE.Color(isIceGiant ? 0x5ec8ff : (kind === 1 ? 0x9b7cff : 0x48c9ff)) },
+    uMagAxis: { value: isIceGiant ? new THREE.Vector3(0.36, 0.91, 0.20).normalize() : new THREE.Vector3(0, 1, 0) },
   };
 
   const vertexShader = /* glsl */ `
@@ -405,6 +436,7 @@ export function createPolarAuroraShell(THREE, {
     uniform vec3 uSunDir;
     uniform vec3 uPrimaryColor;
     uniform vec3 uSecondaryColor;
+    uniform vec3 uMagAxis;
     varying vec3 vP;
     varying vec3 vWorldNormal;
     varying vec3 vWorldPos;
@@ -412,9 +444,9 @@ export function createPolarAuroraShell(THREE, {
     ${SHARED_NOISE_GLSL}
 
     void main() {
-      float absY = abs(vP.y);
-      // Polar auroral oval band strictly in [0.86, 0.985]
-      float polarBand = smoothstep(0.86, 0.915, absY) * (1.0 - smoothstep(0.955, 0.985, absY));
+      float absY = abs(dot(normalize(vP), normalize(uMagAxis)));
+      // Polar auroral oval band strictly in [0.85, 0.985] along magnetic axis (supports tilted ice-giant magnetosphere)
+      float polarBand = smoothstep(0.85, 0.91, absY) * (1.0 - smoothstep(0.955, 0.985, absY));
       if (polarBand < 0.005) discard;
 
       float lon = atan(vP.z, vP.x);
@@ -426,10 +458,10 @@ export function createPolarAuroraShell(THREE, {
       vec3 wn = normalize(vWorldNormal);
       float ndotl = dot(wn, normalize(uSunDir));
       // Vivid on night side, delicate veil on day side
-      float nightBoost = mix(1.0, 0.28, smoothstep(-0.22, 0.28, ndotl));
+      float nightBoost = mix(0.92, 0.16, smoothstep(-0.20, 0.28, ndotl));
 
-      vec3 col = mix(uPrimaryColor, uSecondaryColor, smoothstep(0.90, 0.97, absY) * 0.7 + shimmer * 0.3);
-      float intensity = polarBand * curtain * (0.45 + 0.55 * shimmer) * nightBoost * 0.82;
+      vec3 col = mix(uPrimaryColor, uSecondaryColor, smoothstep(0.89, 0.97, absY) * 0.7 + shimmer * 0.3);
+      float intensity = polarBand * curtain * (0.45 + 0.55 * shimmer) * nightBoost * 0.72;
       if (intensity < 0.008) discard;
 
       gl_FragColor = vec4(col * intensity, intensity);

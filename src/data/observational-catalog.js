@@ -161,45 +161,45 @@ export function localGroupScenePositions() {
 export const NEIGHBORHOOD_UNITS_PER_LY = 4.6;
 
 const RAW_NEARBY_STARS = [
-  { id: 'sol', nameZh: '太阳 Sol', nameEn: 'Sol', spectral: 'G2V', raDeg: 0, decDeg: 0, distLy: 0, color: '#ffd898', visualRadius: 3.35, lum: 1.0, companions: [] },
+  { id: 'sol', nameZh: '太阳 Sol', nameEn: 'Sol', spectral: 'G2V', raDeg: 0, decDeg: 0, distLy: 0, color: '#ffd996', visualRadius: 2.30, lum: 0.86, oblateness: 1.0, companions: [] },
   {
     id: 'alpha-centauri', nameZh: '半人马座 α', nameEn: 'Alpha Centauri', spectral: 'G2V+K1V+M5.5V',
-    raDeg: 219.902, decDeg: -60.834, distLy: 4.37, color: '#ffebc0', visualRadius: 2.45, lum: 0.90,
+    raDeg: 219.902, decDeg: -60.834, distLy: 4.37, color: '#ffebc2', visualRadius: 2.58, lum: 0.90, oblateness: 1.0,
     companions: [
-      { dx: 3.6, dy: 1.0, dz: 2.2, size: 2.2, opacity: 0.9, color: '#ffbf82' },
-      { dx: -5.4, dy: -2.8, dz: 4.1, size: 1.5, opacity: 0.78, color: '#ff7854' },
+      { id: 'acen-b', orbitR: 5.4, radius: 1.82, speed: 0.24, phase: 0.8, tilt: 0.28, color: '#ffb872' },
+      { id: 'proxima', orbitR: 11.2, radius: 0.72, speed: 0.08, phase: 3.4, tilt: -0.42, color: '#ff6e48' },
     ],
   },
-  { id: 'barnard', nameZh: '巴纳德星', nameEn: 'Barnard’s Star', spectral: 'M4V', raDeg: 269.452, decDeg: 4.693, distLy: 5.96, color: '#ff8d5c', visualRadius: 1.48, lum: 0.56, companions: [] },
-  { id: 'wolf-359', nameZh: '沃尔夫 359', nameEn: 'Wolf 359', spectral: 'M6V', raDeg: 164.120, decDeg: 7.015, distLy: 7.86, color: '#fa7e5e', visualRadius: 1.42, lum: 0.52, companions: [] },
-  { id: 'lalande-21185', nameZh: '拉兰德 21185', nameEn: 'Lalande 21185', spectral: 'M2V', raDeg: 165.834, decDeg: 35.970, distLy: 8.31, color: '#ffa378', visualRadius: 1.56, lum: 0.60, companions: [] },
+  { id: 'barnard', nameZh: '巴纳德星', nameEn: 'Barnard’s Star', spectral: 'M4V', raDeg: 269.452, decDeg: 4.693, distLy: 5.96, color: '#ff7a4a', visualRadius: 0.94, lum: 0.48, oblateness: 1.0, companions: [] },
+  { id: 'wolf-359', nameZh: '沃尔夫 359', nameEn: 'Wolf 359', spectral: 'M6V', raDeg: 164.120, decDeg: 7.015, distLy: 7.86, color: '#f56444', visualRadius: 0.78, lum: 0.42, oblateness: 1.0, companions: [] },
+  { id: 'lalande-21185', nameZh: '拉兰德 21185', nameEn: 'Lalande 21185', spectral: 'M2V', raDeg: 165.834, decDeg: 35.970, distLy: 8.31, color: '#ff9668', visualRadius: 1.26, lum: 0.56, oblateness: 1.0, companions: [] },
   {
     id: 'sirius', nameZh: '天狼星', nameEn: 'Sirius', spectral: 'A1V+DA2',
-    raDeg: 101.287, decDeg: -16.716, distLy: 8.60, color: '#c8e8ff', visualRadius: 4.05, lum: 1.0,
-    companions: [{ dx: -4.8, dy: 2.3, dz: -3.1, size: 1.6, opacity: 0.88, color: '#a8d8ff' }],
+    raDeg: 101.287, decDeg: -16.716, distLy: 8.60, color: '#c4e6ff', visualRadius: 3.30, lum: 1.0, oblateness: 0.96,
+    companions: [{ id: 'sirius-b', orbitR: 7.8, radius: 0.56, speed: 0.32, phase: 2.1, tilt: 0.48, color: '#e8f6ff', isWhiteDwarf: true }],
   },
   {
     id: 'luyten-726-8', nameZh: '鲁坦 726-8', nameEn: 'Luyten 726-8 (UV Ceti)', spectral: 'M5.5V+M6V',
-    raDeg: 24.756, decDeg: -17.951, distLy: 8.73, color: '#ff8260', visualRadius: 1.38, lum: 0.52,
-    companions: [{ dx: 2.9, dy: -1.1, dz: 1.8, size: 1.45, opacity: 0.80, color: '#ff7050' }],
+    raDeg: 24.756, decDeg: -17.951, distLy: 8.73, color: '#ff704e', visualRadius: 0.84, lum: 0.45, oblateness: 1.0,
+    companions: [{ id: 'uv-ceti', orbitR: 3.6, radius: 0.74, speed: 0.42, phase: 1.2, tilt: -0.22, color: '#ff6446' }],
   },
-  { id: 'ross-154', nameZh: '罗斯 154', nameEn: 'Ross 154', spectral: 'M3.5V', raDeg: 282.456, decDeg: -23.836, distLy: 9.71, color: '#ff9066', visualRadius: 1.46, lum: 0.55, companions: [] },
-  { id: 'epsilon-eridani', nameZh: '波江座 ε', nameEn: 'Epsilon Eridani', spectral: 'K2V', raDeg: 53.233, decDeg: -9.458, distLy: 10.48, color: '#ecbd8c', visualRadius: 1.78, lum: 0.66, companions: [] },
-  { id: 'lacaille-9352', nameZh: '拉卡伊 9352', nameEn: 'Lacaille 9352', spectral: 'M1V', raDeg: 346.467, decDeg: -35.853, distLy: 10.72, color: '#ff9b70', visualRadius: 1.54, lum: 0.58, companions: [] },
-  { id: 'ross-128', nameZh: '罗斯 128', nameEn: 'Ross 128', spectral: 'M4V', raDeg: 176.935, decDeg: 0.805, distLy: 11.01, color: '#ff8e64', visualRadius: 1.45, lum: 0.54, companions: [] },
+  { id: 'ross-154', nameZh: '罗斯 154', nameEn: 'Ross 154', spectral: 'M3.5V', raDeg: 282.456, decDeg: -23.836, distLy: 9.71, color: '#ff8054', visualRadius: 0.96, lum: 0.48, oblateness: 1.0, companions: [] },
+  { id: 'epsilon-eridani', nameZh: '波江座 ε', nameEn: 'Epsilon Eridani', spectral: 'K2V', raDeg: 53.233, decDeg: -9.458, distLy: 10.48, color: '#f0bc84', visualRadius: 1.82, lum: 0.68, oblateness: 1.0, hasDebrisDisk: true, companions: [] },
+  { id: 'lacaille-9352', nameZh: '拉卡伊 9352', nameEn: 'Lacaille 9352', spectral: 'M1V', raDeg: 346.467, decDeg: -35.853, distLy: 10.72, color: '#ff9666', visualRadius: 1.28, lum: 0.56, oblateness: 1.0, companions: [] },
+  { id: 'ross-128', nameZh: '罗斯 128', nameEn: 'Ross 128', spectral: 'M4V', raDeg: 176.935, decDeg: 0.805, distLy: 11.01, color: '#ff7c52', visualRadius: 0.90, lum: 0.46, oblateness: 1.0, companions: [] },
   {
     id: '61-cygni', nameZh: '天鹅座 61', nameEn: '61 Cygni', spectral: 'K5V+K7V',
-    raDeg: 316.725, decDeg: 38.749, distLy: 11.40, color: '#ff9c78', visualRadius: 1.76, lum: 0.64,
-    companions: [{ dx: 3.5, dy: -1.4, dz: 2.2, size: 1.8, opacity: 0.82, color: '#ff8a62' }],
+    raDeg: 316.725, decDeg: 38.749, distLy: 11.40, color: '#ff9c68', visualRadius: 1.58, lum: 0.62, oblateness: 1.0,
+    companions: [{ id: '61-cyg-b', orbitR: 5.2, radius: 1.36, speed: 0.16, phase: 4.1, tilt: 0.34, color: '#ff8450' }],
   },
   {
     id: 'procyon', nameZh: '南河三', nameEn: 'Procyon', spectral: 'F5IV+DQZ',
-    raDeg: 114.825, decDeg: 5.225, distLy: 11.46, color: '#f4ebd8', visualRadius: 2.88, lum: 0.88,
-    companions: [{ dx: -3.6, dy: 1.8, dz: 2.4, size: 1.35, opacity: 0.80, color: '#b8dcff' }],
+    raDeg: 114.825, decDeg: 5.225, distLy: 11.46, color: '#f8efd8', visualRadius: 3.02, lum: 0.90, oblateness: 0.98,
+    companions: [{ id: 'procyon-b', orbitR: 6.4, radius: 0.52, speed: 0.28, phase: 0.9, tilt: -0.31, color: '#d4ecff', isWhiteDwarf: true }],
   },
-  { id: 'tau-ceti', nameZh: '鲸鱼座 τ', nameEn: 'Tau Ceti', spectral: 'G8V', raDeg: 26.017, decDeg: -15.937, distLy: 11.91, color: '#f6cf94', visualRadius: 1.98, lum: 0.70, companions: [] },
-  { id: 'altair', nameZh: '河鼓二 (牛郎星)', nameEn: 'Altair', spectral: 'A7V', raDeg: 297.696, decDeg: 8.868, distLy: 16.73, color: '#dbe9ff', visualRadius: 2.82, lum: 0.86, companions: [] },
-  { id: 'vega', nameZh: '织女星', nameEn: 'Vega', spectral: 'A0V', raDeg: 279.235, decDeg: 38.784, distLy: 25.04, color: '#bdd6ff', visualRadius: 3.25, lum: 0.94, companions: [] },
+  { id: 'tau-ceti', nameZh: '鲸鱼座 τ', nameEn: 'Tau Ceti', spectral: 'G8V', raDeg: 26.017, decDeg: -15.937, distLy: 11.91, color: '#f8cf92', visualRadius: 1.92, lum: 0.72, oblateness: 1.0, hasDebrisDisk: true, companions: [] },
+  { id: 'altair', nameZh: '河鼓二 (牛郎星)', nameEn: 'Altair', spectral: 'A7V', raDeg: 297.696, decDeg: 8.868, distLy: 16.73, color: '#dceaff', visualRadius: 2.94, lum: 0.88, oblateness: 0.83, companions: [] },
+  { id: 'vega', nameZh: '织女星', nameEn: 'Vega', spectral: 'A0V', raDeg: 279.235, decDeg: 38.784, distLy: 25.04, color: '#b8dcff', visualRadius: 3.48, lum: 0.98, oblateness: 0.85, hasDebrisDisk: true, companions: [] },
 ];
 
 export const NEARBY_STARS_26LY = Object.freeze(

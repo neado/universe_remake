@@ -9,7 +9,7 @@
 ## 1. 现状基线与第 2 期核心目标
 
 ### 现有代码基线
-- 独立入口：[explore.html](file:///d:/Projects/univee-remake2/explore.html) · [explore-app.js](file:///d:/Projects/univee-remake2/src/explore/explore-app.js) · [explore-scene.js](file:///d:/Projects/univee-remake2/src/explore/explore-scene.js) · [build-explore.mjs](file:///d:/Projects/univee-remake2/tools/build-explore.mjs)
+- 独立入口：[explore.html](../explore.html) · [explore-app.js](../src/explore/explore-app.js) · [explore-scene.js](../src/explore/explore-scene.js) · [build-explore.mjs](../tools/build-explore.mjs)
 - 已有能力：玩家探索旗舰 `starship-explorer.glb`（55 KB，黑金舰桥+双分叉破空船首）、5 种外视角机位（`cruise / flyby / system / galaxy / scenic`）、4 档冲量推进、偏导护盾球（`[Q]`）与固定向前发射 0.38s 的静态 `phaserBeam`（`[F]`）。
 - 当前缺口：
   1. 仅有外部跟拍，缺少**舰桥第一人称内视角**；

@@ -3,17 +3,18 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { terrainHeight } from '../world-data.js';
 import { createProceduralEnvMap } from '../scene/pbr-materials.js';
 import { CombatVFX } from '../scene/combat-vfx.js';
+import { getStoredGpuPowerPreference } from '../utils/gpu-preference.js';
 import {
   getExpeditionBiome,
   createExpeditionSky,
   createExpeditionTerrain,
   createExpeditionGeology,
-  createResearchOutpost,
   createExpeditionDust,
   createScanPulseEffect,
   createAutoTurretModel,
   createEnemyUnitModel,
 } from '../scene/surface-expedition.js';
+import { createExpeditionStation } from '../scene/expedition-station.js';
 import {
   createShieldDroneModel,
   createOrbitEnemyModel,
@@ -175,7 +176,7 @@ export class CombatScene {
     this.time = 0;
     this.frameReady = false;
 
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: getStoredGpuPowerPreference() });
     this.ratio = Math.min(window.devicePixelRatio || 1, 2);
     this.renderer.setPixelRatio(this.ratio);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -449,7 +450,8 @@ export class CombatScene {
     const terrain = createExpeditionTerrain(this.seed, biome, terrainHeight);
     terrain.receiveShadow = true;
     const props = createExpeditionGeology(this.seed, biome, terrainHeight);
-    const outpost = createResearchOutpost(this.seed, terrainHeight, biome);
+    // 与主图谱 09 地表统一：采用 ELYSANTHEM 双弧观测厅、分裂天线与生态研究翼
+    const outpost = createExpeditionStation(this.seed, terrainHeight, biome);
     const spores = createExpeditionDust(this.seed, biome, terrainHeight, this.ratio);
     const scanPulse = createScanPulseEffect(scene);
 
@@ -481,7 +483,7 @@ export class CombatScene {
     this.vfx = new CombatVFX(scene);
     this.vfxLayer = new CombatVFXLayer(scene, terrainHeight, this.seed);
     this.data = {
-      sky, terrain, spores, scanPulse, sun,
+      sky, terrain, outpost, spores, scanPulse, sun,
       enemyMeshes: new Map(), turretMeshes: new Map(),
       prevX: null, prevZ: null, stride: 0,
     };
@@ -624,7 +626,7 @@ export class CombatScene {
 
   #syncSurface(snapshot, dt) {
     const p = snapshot.player;
-    const { sky, spores, scanPulse, sun, enemyMeshes, turretMeshes } = this.data;
+    const { sky, outpost, spores, scanPulse, sun, enemyMeshes, turretMeshes } = this.data;
     const ground = terrainHeight(p.x, p.z, this.seed);
     const bodyY = ground + finite(p.jetpackHeight);
     const first = this.cameraMode === 'first';
@@ -640,6 +642,7 @@ export class CombatScene {
     sky.position.set(p.x, bodyY, p.z);
     if (sky.userData.skyUniforms) sky.userData.skyUniforms.uTime.value = this.time;
     if (spores) spores.timeUniform.value = this.time;
+    outpost?.userData?.update?.(this.time, snapshot.waveCleared ? 1 : 0);
     scanPulse?.update(dt);
 
     if (sun) {

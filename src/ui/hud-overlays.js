@@ -8,17 +8,14 @@ const MAX_LABELS = 14;
 const MAX_BRACKETS = 8;
 const MAX_DMG_POPS = 10;
 
-const SCALE_RULERS = Object.freeze([
-  { label: '10 Gly', sub: '可观测宇宙网' },
-  { label: '100 Mly', sub: '巨引源流场示意' },
-  { label: '500 Mly', sub: '拉尼亚凯亚范围示意' },
-  { label: '100 Mly', sub: '本超星系团示意' },
-  { label: '10 Mly', sub: '本星系群示意' },
-  { label: '15 kly', sub: '银河系银盘示意' },
-  { label: '5 ly', sub: '太阳邻域' },
-  { label: '1 AU', sub: '示意轨道 · 非实测比例' },
-  { label: '1 AU', sub: '太阳系示意 · 非实测比例' },
-]);
+// Snap to a legible 1, 2 or 5 step, with a line at most 96 CSS pixels long.
+export function scaleTick(unitsPerPixel) {
+  if (!Number.isFinite(unitsPerPixel) || unitsPerPixel <= 0) return null;
+  const limit = unitsPerPixel * 96;
+  const power = 10 ** Math.floor(Math.log10(limit));
+  const value = (limit >= 5 * power ? 5 : limit >= 2 * power ? 2 : 1) * power;
+  return { value: Number(value.toPrecision(2)), pixels: Math.round(value / unitsPerPixel) };
+}
 
 export class HudOverlayRenderer {
   constructor(layerEl, scaleBarEl) {
@@ -70,17 +67,28 @@ export class HudOverlayRenderer {
     }
   }
 
-  updateScaleRuler({ view, scaleId }) {
+  updateScaleRuler(unitsPerPixel, unit, caption) {
     if (!this.scaleBar) return;
-    const show = view === 'galaxy' || view === 'solar';
-    this.scaleBar.hidden = !show;
-    if (!show) return;
-    const idx = view === 'solar' ? (scaleId === 7 ? 7 : 8) : scaleId;
-    const entry = SCALE_RULERS[idx] ?? SCALE_RULERS[5];
-    const valEl = this.scaleBar.querySelector('strong');
-    const subEl = this.scaleBar.querySelector('small');
-    if (valEl) valEl.textContent = entry.label;
-    if (subEl) subEl.textContent = entry.sub;
+    const tick = scaleTick(unitsPerPixel);
+    this.scaleBar.hidden = !tick;
+    if (!tick) return;
+    const key = [tick.pixels, tick.value, unit, caption].join('|');
+    if (this.rulerKey === key) return;
+    this.rulerKey = key;
+    this.scaleBar.querySelector('.scale-bar-line').style.width = tick.pixels + 'px';
+    this.scaleBar.querySelector('strong').textContent = tick.value + ' ' + unit;
+    this.scaleBar.querySelector('small').textContent = caption;
+  }
+
+  // Read actual bounds only on pointerdown, before the next frame moves the label.
+  labelAt(x, y) {
+    for (let i = this.labelPool.length - 1; i >= 0; i--) {
+      const { el, id } = this.labelPool[i];
+      if (!id || el.hidden) continue;
+      const rect = el.getBoundingClientRect();
+      if (x >= rect.left && x < rect.right && y >= rect.top && y < rect.bottom) return id;
+    }
+    return null;
   }
 
   updateLabels(items = []) {
@@ -88,11 +96,12 @@ export class HudOverlayRenderer {
     for (const item of items) {
       if (used >= this.labelPool.length) break;
       const slot = this.labelPool[used++];
+      slot.id = item.id;
       slot.el.hidden = false;
       slot.el.className = `celestial-tag${item.selected ? ' selected' : ''}${item.kind ? ` tag-${item.kind}` : ''}`;
-      slot.el.style.transform = `translate3d(${item.x.toFixed(1)}px, ${item.y.toFixed(1)}px, 0)`;
-      slot.text.textContent = item.label;
-      slot.sub.textContent = item.sub ?? '';
+      slot.el.style.transform = `translate3d(min(${item.x.toFixed(1)}px, calc(100vw - 100% - 8px)), ${item.y.toFixed(1)}px, 0)`;
+      if (slot.text.textContent !== item.label) slot.text.textContent = item.label;
+      if (slot.sub.textContent !== (item.sub ?? '')) slot.sub.textContent = item.sub ?? '';
       slot.sub.hidden = !item.sub;
     }
     for (let i = used; i < this.labelPool.length; i += 1) {

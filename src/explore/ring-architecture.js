@@ -194,48 +194,48 @@ function createPearlHarmonicTextures(THREE) {
   const gr = cRough.getContext('2d');
   const ge = cEmi.getContext('2d');
 
-  // Warm mutton-fat pearl-ivory silk base gradient
+  // Warm mutton-fat pearl-ivory ceramic base gradient (unified with Starship & Ring Shell)
   const grad = gm.createLinearGradient(0, 0, 0, sz);
-  grad.addColorStop(0.0, '#fbf6ec');
-  grad.addColorStop(0.45, '#f2eadb');
-  grad.addColorStop(1.0, '#eae0ce');
+  grad.addColorStop(0.0, '#f2ece1');
+  grad.addColorStop(0.48, '#ebe4d8');
+  grad.addColorStop(1.0, '#e3dacb');
   gm.fillStyle = grad;
   gm.fillRect(0, 0, sz, sz);
 
-  gr.fillStyle = '#3b3b3b'; // ~0.23 lustrous satin ceramic
+  gr.fillStyle = '#565656'; // ~0.34 satin pearl ceramic
   gr.fillRect(0, 0, sz, sz);
 
-  ge.fillStyle = '#120f0a';
+  ge.fillStyle = '#0e0b06';
   ge.fillRect(0, 0, sz, sz);
 
-  // Subtle brushed titanium panel seams (phi-spaced horizontal ribs)
+  // Subtle ceramic panel seams (phi-spaced horizontal ribs)
   const phiSteps = [32, 84, 168, 256, 344, 428, 480];
   for (const y of phiSteps) {
-    gm.fillStyle = '#d8ccb8';
+    gm.fillStyle = '#d6ccbc';
     gm.fillRect(0, y, sz, 3);
-    gr.fillStyle = '#626262';
+    gr.fillStyle = '#686868';
     gr.fillRect(0, y, sz, 3);
 
-    // Razor-thin champagne-gold harmonic inlay beneath major seams
-    gm.fillStyle = '#e8cf96';
+    // Razor-thin brushed champagne-gold harmonic inlay beneath major seams
+    gm.fillStyle = '#e2c07a';
     gm.fillRect(0, y + 3, sz, 2);
-    ge.fillStyle = 'rgba(255, 224, 150, 0.72)';
+    ge.fillStyle = 'rgba(201, 154, 72, 0.52)';
     ge.fillRect(0, y + 3, sz, 2);
   }
 
   // Subtle vertical geodesic hairline ribs
   for (let x = 0; x < sz; x += 64) {
-    gm.fillStyle = 'rgba(196, 184, 166, 0.55)';
+    gm.fillStyle = 'rgba(206, 196, 180, 0.50)';
     gm.fillRect(x, 0, 2, sz);
-    gr.fillStyle = '#505050';
+    gr.fillStyle = '#606060';
     gr.fillRect(x, 0, 2, sz);
   }
 
   // Gentle mathematical harmonic wave inlays (echoing outer shell harmonic curves)
-  gm.strokeStyle = 'rgba(226, 194, 126, 0.55)';
-  gm.lineWidth = 1.6;
-  ge.strokeStyle = 'rgba(255, 222, 142, 0.65)';
-  ge.lineWidth = 1.4;
+  gm.strokeStyle = 'rgba(226, 192, 122, 0.52)';
+  gm.lineWidth = 1.5;
+  ge.strokeStyle = 'rgba(201, 154, 72, 0.45)';
+  ge.lineWidth = 1.2;
   for (let band = 0; band < 3; band += 1) {
     const baseY = 120 + band * 136;
     gm.beginPath();
@@ -286,52 +286,52 @@ function createHyperFacadeTextures(THREE) {
   const ge = cEmi.getContext('2d');
   const rnd = createSeededRng(42407);
 
-  // Pearl-ivory exoskeleton ribs
-  gm.fillStyle = '#f4ede0';
+  // Pearl-ivory ceramic exoskeleton ribs (zero dark industrial walls)
+  gm.fillStyle = '#ebe4d8';
   gm.fillRect(0, 0, sz, sz);
-  gr.fillStyle = '#404040';
+  gr.fillStyle = '#565656';
   gr.fillRect(0, 0, sz, sz);
-  ge.fillStyle = '#050403';
+  ge.fillStyle = '#080a0c';
   ge.fillRect(0, 0, sz, sz);
 
-  // Deep sapphire-obsidian vertical glazing bays
+  // Translucent celadon-azure glazed bays (unified with crystal sky-blue glass palette)
   for (let x = 0; x < sz; x += 64) {
     const gBay = gm.createLinearGradient(x + 14, 0, x + 50, 0);
-    gBay.addColorStop(0.0, '#0c1f35');
-    gBay.addColorStop(0.5, '#16385c');
-    gBay.addColorStop(1.0, '#0a1b2e');
+    gBay.addColorStop(0.0, '#7eb8d6');
+    gBay.addColorStop(0.5, '#a8dcf2');
+    gBay.addColorStop(1.0, '#82bcd8');
     gm.fillStyle = gBay;
     gm.fillRect(x + 14, 0, 36, sz);
 
-    gr.fillStyle = '#141414'; // specular glass
+    gr.fillStyle = '#242424'; // crisp glazed finish
     gr.fillRect(x + 14, 0, 36, sz);
 
-    // Champagne-gold hairline framing
-    gm.fillStyle = '#dbc08c';
+    // Brushed champagne-gold hairline framing
+    gm.fillStyle = '#e2c07a';
     gm.fillRect(x + 12, 0, 2, sz);
     gm.fillRect(x + 50, 0, 2, sz);
   }
 
-  // Horizontal pearl-platinum floor plates + restrained warm backlit atrium bands
+  // Horizontal pearl ceramic floor bands + restrained warm gold / soft sky-blue backlit spandrels
   for (let y = 0; y < sz; y += 32) {
     const isMajor = (y % 128) === 0;
-    gm.fillStyle = isMajor ? '#f7f1e5' : '#dfd7c8';
+    gm.fillStyle = isMajor ? '#f0e9dc' : '#e2d9ca';
     gm.fillRect(0, y, sz, isMajor ? 8 : 5);
-    gr.fillStyle = isMajor ? '#383838' : '#4a4a4a';
+    gr.fillStyle = isMajor ? '#4e4e4e' : '#5a5a5a';
     gr.fillRect(0, y, sz, isMajor ? 8 : 5);
 
     if (isMajor) {
-      ge.fillStyle = 'rgba(255, 224, 154, 0.55)';
+      ge.fillStyle = 'rgba(201, 154, 72, 0.48)';
       ge.fillRect(0, y + 7, sz, 2);
     }
 
     for (let x = 16; x < sz; x += 64) {
-      if (rnd() < 0.28) continue;
-      const isCoolAtrium = rnd() < 0.14;
-      ge.fillStyle = isCoolAtrium ? 'rgba(165, 224, 255, 0.78)' : 'rgba(255, 218, 138, 0.88)';
+      if (rnd() < 0.30) continue;
+      const isCoolAtrium = rnd() < 0.38;
+      ge.fillStyle = isCoolAtrium ? 'rgba(130, 198, 232, 0.52)' : 'rgba(226, 192, 122, 0.56)';
       ge.fillRect(x + 2, y + 12, 28, 4);
-      if (rnd() > 0.45) {
-        ge.fillStyle = 'rgba(255, 232, 178, 0.42)';
+      if (rnd() > 0.50) {
+        ge.fillStyle = 'rgba(210, 234, 248, 0.32)';
         ge.fillRect(x + 5, y + 19, 22, 3);
       }
     }
@@ -390,89 +390,95 @@ export function createRingArchitectureMaterials(THREE) {
   const pearlTex = createPearlHarmonicTextures(THREE);
   const facadeTex = createHyperFacadeTextures(THREE);
 
+  // 羊脂珠白陶瓷主体（严格对齐三叶准晶飞船与白玉巨环）
   const pearlSilkMat = new THREE.MeshStandardMaterial({
-    color: 0xfbf6ec,
+    color: 0xebe4d8,
     map: pearlTex.map,
     roughnessMap: pearlTex.roughnessMap,
-    emissive: new THREE.Color(0xffda8c),
+    emissive: new THREE.Color(0xc99a48),
     emissiveMap: pearlTex.emissiveMap,
-    emissiveIntensity: 0.72,
-    metalness: 0.16,
-    roughness: 0.24,
-    envMapIntensity: 1.55,
+    emissiveIntensity: 0.28,
+    metalness: 0.36,
+    roughness: 0.34,
+    envMapIntensity: 1.38,
   });
-  injectPearlRimShader(pearlSilkMat, 'Arch_PearlHarmonic_Rim_v3', { rimStrength: 0.40, aoHeight: 0.22 });
+  injectPearlRimShader(pearlSilkMat, 'Arch_PearlHarmonic_Rim_v4', { rimStrength: 0.28, aoHeight: 0.22 });
 
+  // 白玉陶瓷 × 天青琉璃高层幕墙（彻底消除暗黑立面与过曝窗口）
   const facadeBladeMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
+    color: 0xebe4d8,
     map: facadeTex.map,
     roughnessMap: facadeTex.roughnessMap,
-    emissive: new THREE.Color(0xffe0a0),
+    emissive: new THREE.Color(0xc99a48),
     emissiveMap: facadeTex.emissiveMap,
-    emissiveIntensity: 1.12,
-    metalness: 0.34,
-    roughness: 0.32,
-    envMapIntensity: 1.62,
+    emissiveIntensity: 0.32,
+    metalness: 0.36,
+    roughness: 0.34,
+    envMapIntensity: 1.40,
   });
-  injectPearlRimShader(facadeBladeMat, 'Arch_FacadeBlade_Rim_v3', { rimStrength: 0.30, aoHeight: 0.26 });
+  injectPearlRimShader(facadeBladeMat, 'Arch_FacadeBlade_Rim_v4', { rimStrength: 0.24, aoHeight: 0.24 });
 
+  // 暖珠白拉丝铂金结构肋（告别冷硬工业灰铁）
   const platinumMat = new THREE.MeshStandardMaterial({
-    color: 0xd6dee8,
-    emissive: new THREE.Color(0x28364a),
-    emissiveIntensity: 0.16,
-    metalness: 0.86,
-    roughness: 0.20,
-    envMapIntensity: 1.68,
+    color: 0xe9e0d3,
+    emissive: new THREE.Color(0x9a8970),
+    emissiveIntensity: 0.10,
+    metalness: 0.46,
+    roughness: 0.30,
+    envMapIntensity: 1.42,
   });
 
+  // 晶莹淡天青琉璃幕墙（清澈通透不发黑）
   const sapphireGlassMat = new THREE.MeshPhysicalMaterial({
-    color: 0x0e2c4e,
-    emissive: new THREE.Color(0x0c2440),
-    emissiveIntensity: 0.45,
-    metalness: 0.72,
+    color: 0x9cd4ee,
+    emissive: new THREE.Color(0x3b82b6),
+    emissiveIntensity: 0.24,
+    metalness: 0.24,
+    roughness: 0.14,
+    clearcoat: 0.88,
+    clearcoatRoughness: 0.08,
+    envMapIntensity: 1.38,
+  });
+
+  // 拉丝香槟金丝镶边与环拱（温和克制，绝不刺眼过曝）
+  const champagneGoldMat = new THREE.MeshStandardMaterial({
+    color: 0xe2c07a,
+    emissive: new THREE.Color(0xc99a48),
+    emissiveIntensity: 0.34,
+    metalness: 0.78,
+    roughness: 0.24,
+    envMapIntensity: 1.40,
+  });
+
+  // 清澈天青水镜（与淡天青琉璃呼应，避免死黑）
+  const waterMirrorMat = new THREE.MeshPhysicalMaterial({
+    color: 0x52b0d4,
+    emissive: new THREE.Color(0x216288),
+    emissiveIntensity: 0.24,
+    metalness: 0.22,
     roughness: 0.07,
     clearcoat: 0.96,
-    clearcoatRoughness: 0.05,
-    envMapIntensity: 1.85,
-  });
-
-  const champagneGoldMat = new THREE.MeshStandardMaterial({
-    color: 0xffe29c,
-    emissive: new THREE.Color(0xffc95e),
-    emissiveIntensity: 2.15,
-    metalness: 0.84,
-    roughness: 0.16,
-    envMapIntensity: 1.45,
-  });
-
-  const waterMirrorMat = new THREE.MeshPhysicalMaterial({
-    color: 0x0a6292,
-    emissive: new THREE.Color(0x073452),
-    emissiveIntensity: 0.42,
-    metalness: 0.28,
-    roughness: 0.04,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.025,
-    envMapIntensity: 1.92,
+    clearcoatRoughness: 0.04,
+    envMapIntensity: 1.65,
   });
 
   const emeraldTerraceMat = new THREE.MeshStandardMaterial({
-    color: 0x166842,
-    emissive: new THREE.Color(0x072617),
-    emissiveIntensity: 0.20,
-    roughness: 0.74,
+    color: 0x26744e,
+    emissive: new THREE.Color(0x0b2a1c),
+    emissiveIntensity: 0.16,
+    roughness: 0.72,
     metalness: 0.04,
   });
 
   const viaductGlassMat = new THREE.MeshPhysicalMaterial({
-    color: 0x9bd4ff,
-    emissive: new THREE.Color(0x3a82c4),
-    emissiveIntensity: 0.28,
+    color: 0x9cd4ee,
+    emissive: new THREE.Color(0x3b82b6),
+    emissiveIntensity: 0.24,
     transparent: true,
-    opacity: 0.24,
-    roughness: 0.08,
-    metalness: 0.14,
-    clearcoat: 1.0,
+    opacity: 0.26,
+    roughness: 0.14,
+    metalness: 0.24,
+    clearcoat: 0.92,
     depthWrite: false,
     side: THREE.DoubleSide,
   });
@@ -491,37 +497,40 @@ export function createRingArchitectureMaterials(THREE) {
       .replace(
         '#include <color_fragment>',
         `#include <color_fragment>
-        vec3 foothill = vec3(0.14, 0.34, 0.19);
-        vec3 rockCol = vec3(0.42, 0.39, 0.36);
-        vec3 snowCol = vec3(0.95, 0.96, 0.98);
+        vec3 foothill = vec3(0.16, 0.36, 0.22);
+        vec3 rockCol = vec3(0.52, 0.50, 0.47);
+        vec3 snowCol = vec3(0.95, 0.95, 0.96);
         vec3 alp = mix(foothill, rockCol, smoothstep(0.18, 0.72, vAlpineY));
         alp = mix(alp, snowCol, smoothstep(1.05, 1.55, vAlpineY));
         diffuseColor.rgb = alp;`,
       );
   };
-  snowRockMat.customProgramCacheKey = () => 'Alpine_SnowRock_Grad_v1';
+  snowRockMat.customProgramCacheKey = () => 'Alpine_SnowRock_Grad_v2';
 
+  // 兼容旧键名：彻底移除土黄砖红，回退为暖羊脂珠白陶瓷
   const terracottaMat = new THREE.MeshStandardMaterial({
-    color: 0xb8583c,
-    emissive: new THREE.Color(0x2e120a),
-    emissiveIntensity: 0.14,
-    roughness: 0.68,
-    metalness: 0.05,
+    color: 0xe9e0d3,
+    emissive: new THREE.Color(0xc99a48),
+    emissiveIntensity: 0.12,
+    roughness: 0.34,
+    metalness: 0.36,
   });
 
+  // 仅用于自然林地树干的克制浅桦木色（建筑原型不再使用）
   const warmWoodMat = new THREE.MeshStandardMaterial({
-    color: 0xd9c2a3,
-    emissive: new THREE.Color(0x3a2c1c),
-    emissiveIntensity: 0.16,
-    roughness: 0.72,
+    color: 0xc8bba8,
+    emissive: new THREE.Color(0x2d2419),
+    emissiveIntensity: 0.10,
+    roughness: 0.76,
     metalness: 0.04,
   });
 
+  // 雅致克制的浅香槟秋叶色（告别高饱和土橘）
   const foliageAutumnMat = new THREE.MeshStandardMaterial({
-    color: 0xc98a2e,
-    emissive: new THREE.Color(0x3a2208),
-    emissiveIntensity: 0.18,
-    roughness: 0.74,
+    color: 0xc4a25a,
+    emissive: new THREE.Color(0x382a10),
+    emissiveIntensity: 0.14,
+    roughness: 0.72,
     metalness: 0.04,
   });
 
@@ -742,10 +751,22 @@ export function buildRingArchitectureArchetypes(THREE) {
     buildSail(-0.46, 2.75, -1);
     buildSail(0.46, 1.82, 1); // Golden-ratio height partner (1.82 / 2.75 ≈ 0.66)
 
-    // Twin swept platinum sky-bridges linking the two towers
+    // Twin graceful parabolic sky-bridges linking the two towers
     for (const by of [0.88, 1.48]) {
-      platinum.push(xform(new THREE.BoxGeometry(0.96, 0.09, 0.24), { ty: by }));
-      gold.push(xform(new THREE.BoxGeometry(0.94, 0.022, 0.27), { ty: by - 0.045 }));
+      const bPts = [
+        new THREE.Vector3(-0.46, by - 0.04, 0),
+        new THREE.Vector3(0.0, by + 0.06, 0),
+        new THREE.Vector3(0.46, by - 0.04, 0),
+      ];
+      platinum.push(createAeroRibbonGeometry(THREE, bPts, {
+        tubularSegments: 10,
+        width: 0.24,
+        thickness: 0.065,
+        taperEnds: 0.88,
+        radialSegments: 6,
+      }));
+      const gPts = bPts.map((p) => new THREE.Vector3(p.x, p.y - 0.036, p.z));
+      gold.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(gPts), 10, 0.014, 4, false));
     }
 
     archetypes.Arch_TwinBladeTower = [
@@ -868,90 +889,87 @@ export function buildRingArchitectureArchetypes(THREE) {
   }
 
   // ---------------------------------------------------------------------------
-  // 6. Arch_StarportTerminal: Cantilevered Crescent Orbital Starport & Landing Apron
-  // Swept starship-style gull-wing hangars + illuminated circular landing pad + mooring arms
-  // ---------------------------------------------------------------------------
-  {
-    const pearl = [];
-    const platinum = [];
-    const glass = [];
-    const gold = [];
-
-    // Monumental circular landing apron & chamfered base
-    pearl.push(xform(new THREE.CylinderGeometry(2.15, 2.38, 0.16, 28), { ty: 0.02 }));
-    platinum.push(xform(new THREE.CylinderGeometry(1.72, 1.80, 0.06, 28), { ty: 0.11 }));
-    // Concentric golden-ratio docking guide rings
-    gold.push(xform(new THREE.TorusGeometry(1.62, 0.022, 5, 36), { rx: Math.PI / 2, ty: 0.15 }));
-    gold.push(xform(new THREE.TorusGeometry(1.00, 0.018, 5, 28), { rx: Math.PI / 2, ty: 0.15 }));
-    gold.push(xform(new THREE.TorusGeometry(0.42, 0.016, 5, 20), { rx: Math.PI / 2, ty: 0.15 }));
-
-    // Twin swept gull-wing pearl-silk terminal canopies flanking the landing apron
-    for (const side of [-1, 1]) {
-      const wingPts = [];
-      for (let s = 0; s <= 12; s += 1) {
-        const u = s / 12;
-        const a = side * (Math.PI * 0.16 + u * Math.PI * 0.68);
-        const r = 1.96 - 0.18 * Math.sin(u * Math.PI);
-        const y = 0.24 + 0.68 * Math.sin(u * Math.PI);
-        wingPts.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r));
+  // The civic interchange and smaller terminals share one section. X points
+  // along the ring axis, Z along the approach lane. Keep the centre open.
+  function smoothGallery(profile) {
+    // Shared vertices keep the grazing highlight continuous around the lip.
+    // Each pointed end is capped, outside the main reflection.
+    const sides = profile[0].length;
+    const geo = new THREE.BufferGeometry().setFromPoints(profile.flat());
+    const indices = [];
+    for (let i = 0; i < profile.length - 1; i++) {
+      for (let k = 0; k < sides; k++) {
+        const a = i * sides + k, b = i * sides + (k + 1) % sides;
+        indices.push(a, a + sides, b, b, a + sides, b + sides);
       }
-      pearl.push(createAeroRibbonGeometry(THREE, wingPts, {
-        tubularSegments: 18,
-        width: 0.56,
-        thickness: 0.085,
-        taperEnds: 0.52,
-        radialSegments: 8,
-      }));
-      // Recessed sapphire passenger lounge under canopy
-      const loungePts = wingPts.map((p) => new THREE.Vector3(p.x * 0.96, Math.max(0.18, p.y - 0.18), p.z * 0.96));
-      glass.push(createAeroRibbonGeometry(THREE, loungePts, {
-        tubularSegments: 14,
-        width: 0.34,
-        thickness: 0.18,
-        taperEnds: 0.45,
-        radialSegments: 6,
-      }));
-      // Brushed platinum cantilevered mooring arm extending inward over pad
-      const armPts = [
-        new THREE.Vector3(0, 0.42, side * 1.90),
-        new THREE.Vector3(0, 0.58, side * 1.42),
-        new THREE.Vector3(0, 0.48, side * 0.96),
-      ];
-      platinum.push(createAeroRibbonGeometry(THREE, armPts, {
-        tubularSegments: 8,
-        width: 0.16,
-        thickness: 0.06,
-        taperEnds: 0.65,
-        radialSegments: 6,
-      }));
-      gold.push(xform(new THREE.BoxGeometry(0.12, 0.03, 0.55), { ty: 0.155, tz: side * 1.32 }));
     }
+    const end = (profile.length - 1) * sides;
+    for (let k = 1; k < sides - 1; k++) {
+      indices.push(0, k, k + 1, end, end + k + 1, end + k);
+    }
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    return geo;
+  }
 
-    // Sleek cantilevered crescent flight-control tower at north edge
-    const ctlPts = [
-      new THREE.Vector3(1.88, 0.08, 0),
-      new THREE.Vector3(2.02, 0.72, 0),
-      new THREE.Vector3(1.76, 1.32, 0),
-    ];
-    pearl.push(createAeroRibbonGeometry(THREE, ctlPts, {
-      tubularSegments: 10,
-      width: 0.36,
-      thickness: 0.14,
-      taperEnds: 0.7,
-      radialSegments: 6,
-    }));
-    glass.push(xform(new THREE.CylinderGeometry(0.24, 0.18, 0.18, 12), { tx: 1.72, ty: 1.32 }));
-    gold.push(xform(new THREE.TorusGeometry(0.26, 0.015, 5, 20), { rx: Math.PI / 2, tx: 1.72, ty: 1.42 }));
-
-    archetypes.Arch_StarportTerminal = [
+  function twinArcHall(hub) {
+    const pearl = [], platinum = [], glass = [], gold = [];
+    const length = hub ? 7.6 : 4.65;
+    for (const side of [-1, 1]) {
+      const roof = [], glazing = [], sill = [], deck = [], lip = [];
+      for (let i = 0; i <= 48; i++) {
+        const t = i / 48;
+        const bow = Math.sin(Math.PI * t);
+        const sweep = Math.pow(bow, 0.72);
+        const z = length * (2 * t - 1 + side * 0.105);
+        const x = side * (1.48 + (hub ? 1.22 : 0.72) * sweep);
+        const half = 0.055 + (hub ? 0.76 : 0.60) * sweep;
+        // The two roofs crest at different stations. On the tall hall the
+        // gallery lifts clear of the waterfront, then lands at either end.
+        const arch = bow * bow * (1 + side * 0.43 * Math.cos(t * Math.PI));
+        const rise = hub ? (side > 0 ? 4.9 : 3.15) : (side > 0 ? 1.15 : 0.81);
+        const y = 0.29 + 0.08 + rise * arch;
+        const lower = 0.28 + (hub ? rise * 0.84 * arch : 0);
+        const tilt = side * (hub ? 0.32 : 0.14) * bow;
+        const section = (mid, w, h, bank) => {
+          const ring = [];
+          for (let j = 0; j < 16; ++j) {
+            const a = j * Math.PI / 8;
+            const dx = w * Math.cos(a);
+            ring.push(new THREE.Vector3(x + dx, mid - h * Math.sin(a) + bank * dx, z));
+          }
+          return ring;
+        };
+        roof.push(section(y, half, 0.046 + 0.14 * sweep, tilt));
+        glazing.push(section((y + lower) / 2, half * 0.82, (y - lower) / 2 + 0.018, tilt));
+        sill.push(section(lower, half * 0.93, 0.042 + 0.066 * sweep, tilt));
+        deck.push(section(0.1, half * 1.03, 0.18, 0));
+        if (i >= 4 && i <= 44) {
+          const dx = -side * half * 0.91;
+          lip.push(new THREE.Vector3(x + dx, y + tilt * dx + (0.046 + 0.14 * sweep) * 0.42, z));
+        }
+      }
+      for (const [profile, batch] of [[roof, pearl], [sill, pearl], [glazing, glass], [deck, platinum]]) {
+        batch.push(smoothGallery(profile));
+      }
+      gold.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(lip), 48, hub ? 0.021 : 0.015, 6, false));
+    }
+    if (!hub) {
+      platinum.push(xform(new THREE.CylinderGeometry(1.96, 2.04, 0.20, 64), { sz: 2.65, ty: 0.12 }));
+      for (const side of [-1, 1]) {
+        gold.push(xform(new THREE.SphereGeometry(1, 16, 8), { tx: side * 1.34, ty: 0.22, sx: 0.023, sy: 0.018, sz: 3.43 }));
+      }
+    }
+    return [
       { geometry: mergeBufferGeos(THREE, pearl), kind: 'pearl' },
       { geometry: mergeBufferGeos(THREE, platinum), kind: 'platinum' },
       { geometry: mergeBufferGeos(THREE, glass), kind: 'glass' },
       { geometry: mergeBufferGeos(THREE, gold), kind: 'gold' },
     ];
   }
+  archetypes.Hero_CentralLandmark = twinArcHall(true);
+  archetypes.Arch_StarportTerminal = twinArcHall(false);
 
-  // ---------------------------------------------------------------------------
   // 7. Arch_HarmonicVault: Quasicrystal Field & Fusion Energy Pavilion
   // ---------------------------------------------------------------------------
   {
@@ -1113,8 +1131,8 @@ export function buildRingArchitectureArchetypes(THREE) {
   }
 
   // ---------------------------------------------------------------------------
-  // 10. Arch_ThermalFinArray: Rim-Edge Heat Rejection Fin Array & Atmospheric Pressurizer
-  // Placed along north/south life-support rim bands
+  // 10. Arch_ThermalFinArray: Sculpted Hyperbolic-Blade Thermal Array & Pressurizer
+  // Mathematical swept pearl airfoil fins + crystal azure cooling conduits + champagne-gold harmonic rings
   // ---------------------------------------------------------------------------
   {
     const pearl = [];
@@ -1122,32 +1140,41 @@ export function buildRingArchitectureArchetypes(THREE) {
     const glass = [];
     const gold = [];
 
-    // Grounded chamfered engineering plinth
-    pearl.push(xform(new THREE.BoxGeometry(2.60, 0.18, 1.35), { ty: 0.09 }));
-    platinum.push(xform(new THREE.BoxGeometry(2.36, 0.10, 1.12), { ty: 0.22 }));
+    // Chamfered elliptical pearl-ceramic plinth
+    pearl.push(xform(new THREE.CylinderGeometry(1.38, 1.52, 0.18, 16), { sx: 1.0, sz: 0.54, ty: 0.09 }));
+    platinum.push(xform(new THREE.CylinderGeometry(1.22, 1.30, 0.10, 16), { sx: 1.0, sz: 0.50, ty: 0.22 }));
+    gold.push(xform(new THREE.TorusGeometry(1.34, 0.016, 5, 24), { rx: Math.PI / 2, sz: 0.52, ty: 0.20 }));
 
-    // 6 aligned slanted fluid-dynamic heat-rejection fins (alternating pearl & satin platinum)
+    // 6 sweeping hyperbolic pearl & warm-platinum aerodynamic radiator blades
     for (let i = 0; i < 6; i += 1) {
-      const fx = -1.0 + i * 0.40;
-      const finGeo = xform(new THREE.BoxGeometry(0.08, 0.92, 0.96), {
-        tx: fx,
-        ty: 0.66,
-        rz: -0.24,
+      const fx = -0.95 + i * 0.38;
+      const finPts = [
+        new THREE.Vector3(fx + 0.08, 0.24, -0.44),
+        new THREE.Vector3(fx - 0.04, 0.72, 0.0),
+        new THREE.Vector3(fx - 0.12, 1.12, 0.0),
+      ];
+      const blade = createAeroRibbonGeometry(THREE, finPts, {
+        tubularSegments: 10,
+        width: 0.78,
+        thickness: 0.055,
+        taperEnds: 0.52,
+        radialSegments: 6,
       });
-      if (i % 2 === 0) pearl.push(finGeo);
-      else platinum.push(finGeo);
-      // Champagne-gold structural anchor clip at fin crest
-      gold.push(xform(new THREE.BoxGeometry(0.11, 0.05, 0.88), { tx: fx - 0.11, ty: 1.11 }));
+      if (i % 2 === 0) pearl.push(blade);
+      else platinum.push(blade);
+      // Champagne-gold harmonic crest wire along each fin
+      gold.push(xform(new THREE.CylinderGeometry(0.014, 0.014, 0.68, 6), { rx: Math.PI / 2, tx: fx - 0.12, ty: 1.14 }));
     }
 
-    // Twin ice-blue cooling conduit manifolds running through the fin array
-    for (const tz of [-0.36, 0.36]) {
-      glass.push(xform(new THREE.CylinderGeometry(0.11, 0.11, 2.48, 12), { rz: Math.PI / 2, ty: 0.56, tz }));
+    // Twin crystal azure cooling conduit manifolds running through the fin array
+    for (const tz of [-0.34, 0.34]) {
+      glass.push(xform(new THREE.CylinderGeometry(0.11, 0.11, 2.42, 14), { rz: Math.PI / 2, ty: 0.56, tz }));
     }
-    // End-cap atmospheric pressurizer drums
-    for (const sx of [-1.22, 1.22]) {
-      platinum.push(xform(new THREE.CylinderGeometry(0.24, 0.28, 0.56, 12), { tx: sx, ty: 0.46 }));
-      gold.push(xform(new THREE.TorusGeometry(0.26, 0.018, 5, 16), { rx: Math.PI / 2, tx: sx, ty: 0.68 }));
+    // Rotationally symmetric end-cap atmospheric pressurizer domes
+    for (const sx of [-1.20, 1.20]) {
+      pearl.push(xform(new THREE.CylinderGeometry(0.22, 0.30, 0.54, 14), { tx: sx, ty: 0.45 }));
+      glass.push(xform(new THREE.SphereGeometry(0.20, 12, 8), { tx: sx, ty: 0.74 }));
+      gold.push(xform(new THREE.TorusGeometry(0.28, 0.018, 5, 18), { rx: Math.PI / 2, tx: sx, ty: 0.68 }));
     }
 
     archetypes.Arch_ThermalFinArray = [
@@ -1226,31 +1253,33 @@ export function buildRingArchitectureArchetypes(THREE) {
     const water = [];
     const gold = [];
 
-    // Flowing turquoise canal bed + twin pearl embankments + platinum lock piers
+    // Flowing azure canal bed + sculpted chamfered pearl embankments + cylindrical lock pylons
     water.push(xform(new THREE.BoxGeometry(2.60, 0.06, 0.88), { ty: 0.06 }));
-    for (const sz of [-0.56, 0.56]) {
-      pearl.push(xform(new THREE.BoxGeometry(2.64, 0.24, 0.24), { ty: 0.12, tz: sz }));
-      platinum.push(xform(new THREE.BoxGeometry(0.32, 0.44, 0.34), { tx: -1.12, ty: 0.22, tz: sz }));
-      platinum.push(xform(new THREE.BoxGeometry(0.32, 0.44, 0.34), { tx: 1.12, ty: 0.22, tz: sz }));
+    for (const sz of [-0.58, 0.58]) {
+      pearl.push(xform(new THREE.CylinderGeometry(0.14, 0.18, 2.64, 8), { rz: Math.PI / 2, ty: 0.12, tz: sz }));
+      for (const sx of [-1.14, 1.14]) {
+        platinum.push(xform(new THREE.CylinderGeometry(0.16, 0.22, 0.48, 12), { tx: sx, ty: 0.24, tz: sz }));
+        gold.push(xform(new THREE.TorusGeometry(0.19, 0.015, 5, 16), { rx: Math.PI / 2, tx: sx, ty: 0.44, tz: sz }));
+      }
     }
 
-    // Ice-blue arched glass vault canopy spanning the canal
-    glass.push(xform(new THREE.CylinderGeometry(0.62, 0.62, 2.36, 16, 1, true, 0, Math.PI), {
+    // Crystal celadon-azure arched glass vault canopy spanning the canal
+    glass.push(xform(new THREE.CylinderGeometry(0.62, 0.62, 2.36, 18, 1, true, 0, Math.PI), {
       rz: Math.PI / 2,
       rx: -Math.PI / 2,
       ty: 0.20,
     }));
 
-    // 5 champagne-gold structural rib arches + spine ridge beam
+    // 5 champagne-gold structural rib arches + slender cylindrical spine ridge
     for (let i = 0; i < 5; i += 1) {
       const gx = -1.04 + i * 0.52;
-      gold.push(xform(new THREE.TorusGeometry(0.64, 0.022, 6, 16, Math.PI), {
+      gold.push(xform(new THREE.TorusGeometry(0.64, 0.020, 6, 18, Math.PI), {
         tx: gx,
         ty: 0.20,
         ry: Math.PI / 2,
       }));
     }
-    gold.push(xform(new THREE.BoxGeometry(2.38, 0.035, 0.045), { ty: 0.84 }));
+    gold.push(xform(new THREE.CylinderGeometry(0.020, 0.020, 2.38, 6), { rz: Math.PI / 2, ty: 0.84 }));
 
     archetypes.Arch_HydroCanalGate = [
       { geometry: mergeBufferGeos(THREE, pearl), kind: 'pearl' },
@@ -1262,58 +1291,42 @@ export function buildRingArchitectureArchetypes(THREE) {
   }
 
   // ---------------------------------------------------------------------------
-  // 13. Geo_AlpineRidge: Sculpted Multi-Peak Snow-Capped Alpine Mountain Ridge
-  // Embedded cliffside pearl-jade observation domes & warm golden windows ("civilization hidden in nature")
+  // 13. Geo_AlpineRidge: Broad Asymmetric Organic Mountain Massif (no repetitive sharp cones or glowing boxes)
   // ---------------------------------------------------------------------------
   {
     const snowRock = [];
     const foliage = [];
-    const pearl = [];
-    const glass = [];
-    const gold = [];
+    // Broad overlapping organic ridge lobes with asymmetric heights and softer slopes
     const peaks = [
-      { tx: 0.0, tz: 0.0, r: 1.55, h: 2.15, segs: 7, ry: 0.2 },
-      { tx: -1.15, tz: 0.35, r: 1.15, h: 1.58, segs: 6, ry: 0.8 },
-      { tx: 1.18, tz: -0.28, r: 1.22, h: 1.72, segs: 6, ry: 1.4 },
-      { tx: -0.35, tz: -0.92, r: 0.95, h: 1.24, segs: 6, ry: 2.1 },
-      { tx: 0.52, tz: 0.88, r: 0.92, h: 1.18, segs: 6, ry: 2.8 },
+      { tx: 0.0, tz: 0.0, rTop: 0.28, rBot: 2.35, h: 1.65, segs: 9, ry: 0.2, sx: 1.35, sz: 0.88 },
+      { tx: -1.45, tz: 0.42, rTop: 0.22, rBot: 1.72, h: 1.18, segs: 8, ry: 0.9, sx: 1.15, sz: 0.92 },
+      { tx: 1.52, tz: -0.35, rTop: 0.25, rBot: 1.85, h: 1.32, segs: 8, ry: 1.7, sx: 1.25, sz: 0.85 },
+      { tx: -0.42, tz: -1.05, rTop: 0.18, rBot: 1.42, h: 0.86, segs: 7, ry: 2.4, sx: 1.10, sz: 0.95 },
+      { tx: 0.68, tz: 1.02, rTop: 0.16, rBot: 1.36, h: 0.78, segs: 7, ry: 3.1, sx: 1.18, sz: 0.88 },
     ];
     for (const pk of peaks) {
-      snowRock.push(xform(new THREE.ConeGeometry(pk.r, pk.h, pk.segs), {
+      snowRock.push(xform(new THREE.CylinderGeometry(pk.rTop, pk.rBot, pk.h, pk.segs), {
         tx: pk.tx,
-        ty: pk.h * 0.5,
+        ty: pk.h * 0.46,
         tz: pk.tz,
         ry: pk.ry,
+        sx: pk.sx,
+        sz: pk.sz,
       }));
     }
-    // Embedded cliffside pearl-glass observation windows & warm golden indoor glow on mid-slope rock faces
-    const cliffWindows = [
-      { tx: 0.48, ty: 0.78, tz: 0.62, ry: 0.65, w: 0.42 },
-      { tx: -0.52, ty: 0.86, tz: 0.50, ry: -0.78, w: 0.36 },
-      { tx: 1.12, ty: 0.58, tz: 0.36, ry: 1.05, w: 0.32 },
-      { tx: -1.06, ty: 0.56, tz: -0.22, ry: -1.85, w: 0.30 },
-    ];
-    for (const cw of cliffWindows) {
-      pearl.push(xform(new THREE.CylinderGeometry(cw.w * 0.58, cw.w * 0.68, 0.14, 10), { tx: cw.tx, ty: cw.ty, tz: cw.tz, ry: cw.ry }));
-      glass.push(xform(new THREE.BoxGeometry(cw.w, 0.09, 0.22), { tx: cw.tx, ty: cw.ty + 0.02, tz: cw.tz, ry: cw.ry }));
-      gold.push(xform(new THREE.BoxGeometry(cw.w * 0.78, 0.032, 0.24), { tx: cw.tx, ty: cw.ty + 0.02, tz: cw.tz, ry: cw.ry }));
-    }
-    // Foothill conifer belt skirting the mountain base
+    // Natural foothill conifer belt blending mountain base into surrounding terrain
     for (let i = 0; i < 8; i += 1) {
-      const a = (i / 8) * Math.PI * 2 + 0.2;
-      const rad = 1.48 + (i % 2) * 0.32;
-      foliage.push(xform(new THREE.ConeGeometry(0.24, 0.42, 6), {
+      const a = (i / 8) * Math.PI * 2 + 0.35;
+      const rad = 2.05 + (i % 3) * 0.36;
+      foliage.push(xform(new THREE.ConeGeometry(0.32, 0.42, 6), {
         tx: Math.cos(a) * rad,
-        ty: 0.21,
+        ty: 0.18,
         tz: Math.sin(a) * rad,
       }));
     }
     archetypes.Geo_AlpineRidge = [
       { geometry: mergeBufferGeos(THREE, snowRock), kind: 'snowRock' },
       { geometry: mergeBufferGeos(THREE, foliage), kind: 'foliage' },
-      { geometry: mergeBufferGeos(THREE, pearl), kind: 'pearl' },
-      { geometry: mergeBufferGeos(THREE, glass), kind: 'glass' },
-      { geometry: mergeBufferGeos(THREE, gold), kind: 'gold' },
     ];
   }
 
@@ -1354,50 +1367,56 @@ export function buildRingArchitectureArchetypes(THREE) {
   }
 
   // ---------------------------------------------------------------------------
-  // 15. Arch_PastoralVillage: Warm Pastoral Countryside Hamlet
-  // 4 pitched-roof terracotta cottages + silo/barn + glass greenhouse
+  // 15. Arch_PastoralVillage: Geodesic Pearl-Ceramic Eco-Hamlet (Golden-Ratio Domes)
+  // Replaces terracotta cottages with mathematically proportioned geodesic pearl shells,
+  // azure glazed clerestories, and delicate champagne-gold equatorial rings
   // ---------------------------------------------------------------------------
   {
-    const warmWood = [];
-    const terracotta = [];
+    const pearl = [];
     const glass = [];
     const foliage = [];
     const gold = [];
 
-    const cottages = [
-      { tx: -0.58, tz: -0.35, w: 0.56, h: 0.34, d: 0.42, ry: 0.18 },
-      { tx: 0.52, tz: -0.28, w: 0.62, h: 0.38, d: 0.44, ry: -0.32 },
-      { tx: -0.36, tz: 0.54, w: 0.50, h: 0.32, d: 0.38, ry: 0.55 },
-      { tx: 0.46, tz: 0.52, w: 0.46, h: 0.30, d: 0.36, ry: -0.15 },
+    // Unified curved garden terrace plinth
+    pearl.push(xform(new THREE.CylinderGeometry(1.18, 1.30, 0.10, 24), { ty: 0.04 }));
+    gold.push(xform(new THREE.TorusGeometry(1.20, 0.014, 5, 28), { rx: Math.PI / 2, ty: 0.09 }));
+
+    // 4 golden-ratio scaled geodesic pearl-ceramic eco-domes arranged in harmonic balance
+    const domes = [
+      { tx: -0.54, tz: -0.32, r: 0.36, h: 0.24 },
+      { tx: 0.50, tz: -0.26, r: 0.42, h: 0.28 },
+      { tx: -0.34, tz: 0.50, r: 0.30, h: 0.20 },
+      { tx: 0.44, tz: 0.48, r: 0.26, h: 0.18 },
     ];
-    for (const c of cottages) {
-      warmWood.push(xform(new THREE.BoxGeometry(c.w, c.h, c.d), { tx: c.tx, ty: c.h * 0.5, tz: c.tz, ry: c.ry }));
-      // Pitched terracotta gable roof (4-sided pyramid stretched to house footprint)
-      terracotta.push(xform(new THREE.ConeGeometry(Math.max(c.w, c.d) * 0.74, 0.26, 4), {
-        tx: c.tx,
-        ty: c.h + 0.13,
-        tz: c.tz,
-        ry: c.ry + Math.PI / 4,
+    for (const d of domes) {
+      // Chamfered circular ceramic base + azure panoramic clerestory band
+      pearl.push(xform(new THREE.CylinderGeometry(d.r * 0.96, d.r * 1.06, d.h * 0.55, 16), { tx: d.tx, ty: 0.08 + d.h * 0.27, tz: d.tz }));
+      glass.push(xform(new THREE.CylinderGeometry(d.r * 0.88, d.r * 0.88, d.h * 0.48, 16), { tx: d.tx, ty: 0.08 + d.h * 0.72, tz: d.tz }));
+      // Sculpted geodesic pearl dome cap (flattened hemisphere)
+      pearl.push(xform(new THREE.SphereGeometry(d.r * 0.96, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.52), {
+        tx: d.tx,
+        ty: 0.08 + d.h * 0.92,
+        tz: d.tz,
+        sy: 0.62,
       }));
-      // Warm lit window strip
-      gold.push(xform(new THREE.BoxGeometry(c.w * 0.62, 0.08, c.d * 1.02), { tx: c.tx, ty: c.h * 0.52, tz: c.tz, ry: c.ry }));
+      // Delicate champagne-gold equatorial ring & summit oculus halo
+      gold.push(xform(new THREE.TorusGeometry(d.r * 0.97, 0.013, 5, 20), { rx: Math.PI / 2, tx: d.tx, ty: 0.08 + d.h * 0.94, tz: d.tz }));
+      gold.push(xform(new THREE.TorusGeometry(d.r * 0.32, 0.011, 5, 14), { rx: Math.PI / 2, tx: d.tx, ty: 0.08 + d.h * 0.92 + d.r * 0.56, tz: d.tz }));
     }
-    // Village silo & mini greenhouse
-    warmWood.push(xform(new THREE.CylinderGeometry(0.18, 0.20, 0.58, 10), { tx: 0.02, ty: 0.29, tz: -0.68 }));
-    terracotta.push(xform(new THREE.ConeGeometry(0.22, 0.20, 10), { tx: 0.02, ty: 0.68, tz: -0.68 }));
-    glass.push(xform(new THREE.CylinderGeometry(0.22, 0.22, 0.58, 10, 1, false, 0, Math.PI), {
-      rz: Math.PI / 2,
-      rx: -Math.PI / 2,
-      tx: 0.0,
-      ty: 0.04,
-      tz: 0.05,
-    }));
+
+    // Central geodesic crystal-azure ecological greenhouse dome + vertical gold ribs
+    glass.push(xform(new THREE.SphereGeometry(0.32, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55), { tx: 0.02, ty: 0.08, tz: 0.04, sy: 0.85 }));
+    for (let k = 0; k < 3; k += 1) {
+      gold.push(xform(new THREE.TorusGeometry(0.33, 0.011, 4, 16, Math.PI), { tx: 0.02, ty: 0.08, tz: 0.04, ry: (k / 3) * Math.PI }));
+    }
+
+    // Curated emerald canopy accents flanking the hamlet
     foliage.push(xform(new THREE.DodecahedronGeometry(0.22, 1), { tx: -0.96, ty: 0.22, tz: 0.18, sy: 0.78 }));
     foliage.push(xform(new THREE.DodecahedronGeometry(0.18, 1), { tx: 0.94, ty: 0.18, tz: 0.12, sy: 0.78 }));
+    foliage.push(xform(new THREE.DodecahedronGeometry(0.16, 1), { tx: 0.02, ty: 0.18, tz: -0.78, sy: 0.75 }));
 
     archetypes.Arch_PastoralVillage = [
-      { geometry: mergeBufferGeos(THREE, warmWood), kind: 'warmWood' },
-      { geometry: mergeBufferGeos(THREE, terracotta), kind: 'terracotta' },
+      { geometry: mergeBufferGeos(THREE, pearl), kind: 'pearl' },
       { geometry: mergeBufferGeos(THREE, glass), kind: 'glass' },
       { geometry: mergeBufferGeos(THREE, foliage), kind: 'foliage' },
       { geometry: mergeBufferGeos(THREE, gold), kind: 'gold' },
@@ -1405,37 +1424,42 @@ export function buildRingArchitectureArchetypes(THREE) {
   }
 
   // ---------------------------------------------------------------------------
-  // 16. Arch_TerracedFarm: Stepped Agricultural Terraces & Arched Bio-Greenhouse
+  // 16. Arch_TerracedFarm: Golden-Ratio Contour Pearl Terraces & Vaulted Bio-Conservatory
+  // Replaces boxy wooden steps with curved mathematical contour rings & azure geodesic glass vault
   // ---------------------------------------------------------------------------
   {
-    const warmWood = [];
+    const pearl = [];
     const foliage = [];
     const foliageAutumn = [];
     const glass = [];
     const gold = [];
 
-    // 3 stepped hillside farm terraces
+    // 3 concentric elliptical contour terraces scaled by golden progression
     for (let i = 0; i < 3; i += 1) {
       const y = 0.06 + i * 0.14;
-      const w = 2.15 - i * 0.42;
-      const d = 1.45 - i * 0.26;
-      warmWood.push(xform(new THREE.BoxGeometry(w, 0.10, d), { ty: y, tz: -i * 0.18 }));
+      const rx = 1.18 - i * 0.24;
+      const rz = 0.82 - i * 0.15;
+      const tz = -i * 0.14;
+      pearl.push(xform(new THREE.CylinderGeometry(rx, rx * 1.06, 0.10, 22), { ty: y, tz, sz: rz / rx }));
+      gold.push(xform(new THREE.TorusGeometry(rx * 1.01, 0.013, 5, 24), { rx: Math.PI / 2, ty: y + 0.045, tz, sz: rz / rx }));
       const crop = i === 1 ? foliageAutumn : foliage;
-      crop.push(xform(new THREE.BoxGeometry(w * 0.90, 0.06, d * 0.84), { ty: y + 0.07, tz: -i * 0.18 }));
+      crop.push(xform(new THREE.CylinderGeometry(rx * 0.90, rx * 0.92, 0.055, 20), { ty: y + 0.068, tz, sz: rz / rx }));
     }
-    // Arched ecological glass greenhouse on the upper terrace
-    glass.push(xform(new THREE.CylinderGeometry(0.32, 0.32, 1.02, 12, 1, false, 0, Math.PI), {
+    // Arched crystal-azure ecological glass conservatory on the upper terrace
+    glass.push(xform(new THREE.CylinderGeometry(0.32, 0.32, 0.98, 14, 1, false, 0, Math.PI), {
       rz: Math.PI / 2,
       rx: -Math.PI / 2,
       ty: 0.42,
-      tz: -0.36,
+      tz: -0.28,
     }));
     for (const gx of [-0.42, 0.0, 0.42]) {
-      gold.push(xform(new THREE.TorusGeometry(0.33, 0.014, 5, 12, Math.PI), { tx: gx, ty: 0.42, tz: -0.36, ry: Math.PI / 2 }));
+      gold.push(xform(new THREE.TorusGeometry(0.335, 0.014, 5, 16, Math.PI), { tx: gx, ty: 0.42, tz: -0.28, ry: Math.PI / 2 }));
     }
+    pearl.push(xform(new THREE.CylinderGeometry(0.08, 0.12, 0.14, 10), { tx: -0.50, ty: 0.48, tz: -0.28 }));
+    pearl.push(xform(new THREE.CylinderGeometry(0.08, 0.12, 0.14, 10), { tx: 0.50, ty: 0.48, tz: -0.28 }));
 
     archetypes.Arch_TerracedFarm = [
-      { geometry: mergeBufferGeos(THREE, warmWood), kind: 'warmWood' },
+      { geometry: mergeBufferGeos(THREE, pearl), kind: 'pearl' },
       { geometry: mergeBufferGeos(THREE, foliage), kind: 'foliage' },
       { geometry: mergeBufferGeos(THREE, foliageAutumn), kind: 'foliageAutumn' },
       { geometry: mergeBufferGeos(THREE, glass), kind: 'glass' },
@@ -1444,8 +1468,7 @@ export function buildRingArchitectureArchetypes(THREE) {
   }
 
   // ---------------------------------------------------------------------------
-  // 17. Arch_BalconyResidence: Tiered Waterfront Curved Pearl Apartment with Green Balconies
-  // Eliminates monotonous white blocks: recessed azure glazing + balcony foliage + warm window glow
+  // 17. Arch_BalconyResidence: Low-Rise Pearl-Jade Coastal Pavilion Terrace (harmonious with natural ring)
   // ---------------------------------------------------------------------------
   {
     const pearl = [];
@@ -1453,28 +1476,28 @@ export function buildRingArchitectureArchetypes(THREE) {
     const foliage = [];
     const gold = [];
 
-    const floors = 5;
+    const floors = 3;
     for (let f = 0; f < floors; f += 1) {
-      const y = 0.08 + f * 0.34;
-      const rx = 1.05 - f * 0.09;
-      const rz = 0.68 - f * 0.05;
-      // Curved pearl balcony slab
-      pearl.push(xform(new THREE.CylinderGeometry(rx, rx * 1.03, 0.08, 18), { ty: y, sz: rz / rx }));
-      // Recessed deep-azure window band
-      glass.push(xform(new THREE.CylinderGeometry(rx * 0.84, rx * 0.84, 0.24, 16), { ty: y + 0.16, sz: rz / rx }));
-      // Warm interior amber window glow accent strip
-      gold.push(xform(new THREE.TorusGeometry(rx * 0.86, 0.015, 4, 18), { rx: Math.PI / 2, ty: y + 0.14, sz: rz / rx }));
-      // Balcony planter greenery rim
-      foliage.push(xform(new THREE.TorusGeometry(rx * 0.96, 0.036, 5, 16, Math.PI * 1.35), {
+      const y = 0.08 + f * 0.36;
+      const rx = 1.12 - f * 0.14;
+      const rz = 0.78 - f * 0.08;
+      // Wide flowing pearl-jade cantilevered eave slab (dominant luminous white silhouette)
+      pearl.push(xform(new THREE.CylinderGeometry(rx, rx * 1.05, 0.12, 18), { ty: y, sz: rz / rx }));
+      // Luminous celadon-azure panoramic glass band
+      glass.push(xform(new THREE.CylinderGeometry(rx * 0.80, rx * 0.80, 0.22, 16), { ty: y + 0.17, sz: rz / rx }));
+      // Delicate champagne-gold eave filigree trim
+      gold.push(xform(new THREE.TorusGeometry(rx * 0.96, 0.016, 4, 18), { rx: Math.PI / 2, ty: y + 0.06, sz: rz / rx }));
+      // Lush terrace greenery rim
+      foliage.push(xform(new THREE.TorusGeometry(rx * 0.89, 0.042, 5, 16, Math.PI * 1.45), {
         rx: Math.PI / 2,
-        ty: y + 0.07,
-        ry: f * 0.55,
+        ty: y + 0.09,
+        ry: f * 0.7,
         sz: rz / rx,
       }));
     }
-    // Sculpted pearl roof crown + penthouse halo
-    pearl.push(xform(new THREE.CylinderGeometry(0.56, 0.64, 0.10, 16), { ty: 0.08 + floors * 0.34, sz: 0.68 }));
-    gold.push(xform(new THREE.TorusGeometry(0.58, 0.016, 5, 18), { rx: Math.PI / 2, ty: 0.14 + floors * 0.34, sz: 0.68 }));
+    // Sculpted domed pearl skylight pavilion roof + golden crown ring
+    pearl.push(xform(new THREE.CylinderGeometry(0.42, 0.72, 0.18, 18), { ty: 0.12 + floors * 0.36, sz: 0.72 }));
+    gold.push(xform(new THREE.TorusGeometry(0.68, 0.018, 5, 18), { rx: Math.PI / 2, ty: 0.08 + floors * 0.36, sz: 0.72 }));
 
     archetypes.Arch_BalconyResidence = [
       { geometry: mergeBufferGeos(THREE, pearl), kind: 'pearl' },
@@ -1485,34 +1508,68 @@ export function buildRingArchitectureArchetypes(THREE) {
   }
 
   // ---------------------------------------------------------------------------
-  // 18. Arch_SuspensionBridge: Slender Oceanic Pearl-and-Gold Cable-Stayed Sky Bridge
+  // 18. Arch_SuspensionBridge: Catenary-Arched Pearl-and-Gold Cable-Stayed Sky Bridge
+  // Graceful arched ribbon deck + twin parabolic pearl pylon arches + symmetric golden stay fans
   // ---------------------------------------------------------------------------
   {
     const pearl = [];
     const platinum = [];
     const gold = [];
 
-    // Ultra-slender elevated pearl-platinum light deck spanning X in [-2.8, +2.8]
-    platinum.push(xform(new THREE.BoxGeometry(5.60, 0.055, 0.38), { ty: 0.44 }));
-    pearl.push(xform(new THREE.BoxGeometry(5.64, 0.042, 0.48), { ty: 0.39 }));
+    // Gently arched aerodynamic deck spanning X in [-2.8, +2.8]
+    const deckPts = [];
+    for (let s = 0; s <= 12; s += 1) {
+      const u = s / 12;
+      const x = -2.8 + u * 5.6;
+      const y = 0.36 + 0.16 * Math.sin(u * Math.PI);
+      deckPts.push(new THREE.Vector3(x, y, 0));
+    }
+    pearl.push(createAeroRibbonGeometry(THREE, deckPts, {
+      tubularSegments: 18,
+      width: 0.48,
+      thickness: 0.055,
+      taperEnds: 0.88,
+      radialSegments: 6,
+    }));
+    platinum.push(createAeroRibbonGeometry(THREE, deckPts.map((p) => new THREE.Vector3(p.x, p.y + 0.032, p.z)), {
+      tubularSegments: 16,
+      width: 0.34,
+      thickness: 0.028,
+      taperEnds: 0.90,
+      radialSegments: 6,
+    }));
     for (const sz of [-0.21, 0.21]) {
-      gold.push(xform(new THREE.BoxGeometry(5.60, 0.024, 0.018), { ty: 0.48, tz: sz }));
+      const railPts = deckPts.map((p) => new THREE.Vector3(p.x, p.y + 0.055, sz));
+      gold.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(railPts), 16, 0.011, 4, false));
     }
 
-    // Twin slender curved pearl pylons at X = -1.35 and +1.35
+    // Twin graceful parabolic pearl pylon arches at X = -1.35 and +1.35
     for (const px of [-1.35, 1.35]) {
-      for (const pz of [-0.24, 0.24]) {
-        pearl.push(xform(new THREE.CylinderGeometry(0.036, 0.072, 2.25, 8), { tx: px, ty: 1.12, tz: pz }));
+      const archPts = [];
+      for (let s = 0; s <= 12; s += 1) {
+        const u = s / 12;
+        const t = (u - 0.5) * 2.0; // -1..+1
+        const z = t * 0.34;
+        const y = 0.02 + 2.24 * (1.0 - t * t);
+        archPts.push(new THREE.Vector3(px, y, z));
       }
-      pearl.push(xform(new THREE.BoxGeometry(0.10, 0.07, 0.52), { tx: px, ty: 1.72 }));
-      gold.push(xform(new THREE.TorusGeometry(0.26, 0.018, 5, 16, Math.PI), { tx: px, ty: 2.22, ry: Math.PI / 2 }));
+      pearl.push(createAeroRibbonGeometry(THREE, archPts, {
+        tubularSegments: 16,
+        width: 0.11,
+        thickness: 0.068,
+        taperEnds: 0.80,
+        radialSegments: 6,
+      }));
+      gold.push(xform(new THREE.TorusGeometry(0.22, 0.016, 5, 18), { ry: Math.PI / 2, tx: px, ty: 2.26 }));
 
       for (const dir of [-1, 1]) {
         for (let k = 1; k <= 3; k += 1) {
           const deckX = px + dir * (k * 0.42);
-          for (const pz of [-0.20, 0.20]) {
-            const p0 = new THREE.Vector3(px, 2.12 - k * 0.09, pz);
-            const p1 = new THREE.Vector3(deckX, 0.47, pz);
+          const uDeck = (deckX + 2.8) / 5.6;
+          const deckY = 0.40 + 0.16 * Math.sin(Math.max(0, Math.min(1, uDeck)) * Math.PI);
+          for (const pz of [-0.18, 0.18]) {
+            const p0 = new THREE.Vector3(px, 2.12 - k * 0.10, pz * 0.45);
+            const p1 = new THREE.Vector3(deckX, deckY, pz);
             const diff = p1.clone().sub(p0);
             const len = diff.length();
             const mid = p0.clone().add(p1).multiplyScalar(0.5);
@@ -1539,65 +1596,73 @@ export function buildRingArchitectureArchetypes(THREE) {
   // ---------------------------------------------------------------------------
   {
     const pearl = [];
+    const glass = [];
     const water = [];
     const gold = [];
 
     // Levitating circular pearl basin & azure mirror pool at ty = 1.45
     pearl.push(xform(new THREE.CylinderGeometry(1.18, 0.72, 0.16, 24), { ty: 1.42 }));
     water.push(xform(new THREE.CylinderGeometry(1.02, 1.02, 0.06, 24), { ty: 1.50 }));
-    gold.push(xform(new THREE.TorusGeometry(1.12, 0.025, 6, 28), { rx: Math.PI / 2, ty: 1.52 }));
+    gold.push(xform(new THREE.TorusGeometry(1.12, 0.022, 6, 28), { rx: Math.PI / 2, ty: 1.52 }));
 
     // Dual tilted interlocking pearl-silk halo rings embracing the sanctuary
-    pearl.push(xform(new THREE.TorusGeometry(1.42, 0.065, 8, 32), { rx: 0.48, rz: 0.32, ty: 1.85 }));
-    pearl.push(xform(new THREE.TorusGeometry(1.16, 0.052, 8, 28), { rx: -0.52, rz: -0.36, ty: 1.92 }));
+    pearl.push(xform(new THREE.TorusGeometry(1.42, 0.062, 8, 32), { rx: 0.48, rz: 0.32, ty: 1.85 }));
+    pearl.push(xform(new THREE.TorusGeometry(1.16, 0.050, 8, 28), { rx: -0.52, rz: -0.36, ty: 1.92 }));
 
-    // Central suspended golden quasicrystal core (octahedral wireframe + glowing singularity)
-    gold.push(xform(new THREE.OctahedronGeometry(0.24, 0), { ty: 2.05 }));
-    gold.push(xform(new THREE.TorusGeometry(0.46, 0.016, 5, 20), { rx: Math.PI / 2, ty: 2.05 }));
-    gold.push(xform(new THREE.TorusGeometry(0.46, 0.016, 5, 20), { ry: Math.PI / 3, ty: 2.05 }));
+    // Central suspended crystal-azure quasicrystal icosahedron core + orthogonal golden gimbal rings
+    glass.push(xform(new THREE.IcosahedronGeometry(0.28, 0), { ty: 2.05 }));
+    gold.push(xform(new THREE.TorusGeometry(0.46, 0.016, 5, 24), { rx: Math.PI / 2, ty: 2.05 }));
+    gold.push(xform(new THREE.TorusGeometry(0.46, 0.016, 5, 24), { ry: Math.PI / 3, ty: 2.05 }));
 
     archetypes.Arch_FloatingSanctuary = [
       { geometry: mergeBufferGeos(THREE, pearl), kind: 'pearl' },
+      { geometry: mergeBufferGeos(THREE, glass), kind: 'glass' },
       { geometry: mergeBufferGeos(THREE, water), kind: 'water' },
       { geometry: mergeBufferGeos(THREE, gold), kind: 'gold' },
     ];
   }
 
   // ---------------------------------------------------------------------------
-  // 20. Arch_MonolithSpire: Ultra-Slender Sculptural Pearl-Silk Monolith Sky Spire
-  // Solitary monumental spire at select harmonic crossings (zero urban clutter)
+  // 20. Arch_MonolithSpire: ELYSANTHEM Celestial Tri-Ribbon Pearl-Gold Pavilion Tower
+  // Replaces harsh dark needle with graceful pearl-jade sweeping arches & suspended golden quasicrystal crown
   // ---------------------------------------------------------------------------
   {
     const pearl = [];
     const glass = [];
     const gold = [];
 
-    // Slender deep-sapphire glass inner needle
-    glass.push(xform(new THREE.CylinderGeometry(0.055, 0.24, 4.90, 9), { ty: 2.45 }));
+    // Stepped circular pearl-jade lotus podium + luminous celadon glass atrium core
+    pearl.push(xform(new THREE.CylinderGeometry(0.88, 1.08, 0.22, 24), { ty: 0.11 }));
+    pearl.push(xform(new THREE.CylinderGeometry(0.66, 0.82, 0.18, 22), { ty: 0.31 }));
+    gold.push(xform(new THREE.TorusGeometry(0.92, 0.022, 5, 24), { rx: Math.PI / 2, ty: 0.22 }));
+    glass.push(xform(new THREE.CylinderGeometry(0.28, 0.44, 2.35, 14), { ty: 1.52 }));
 
-    // Three graceful swept pearl-silk wings converging to a razor sky needle
+    // Three graceful wide pearl-jade sweeping ribbon arches cradling an open crown
     for (let k = 0; k < 3; k += 1) {
       const baseA = (k / 3) * Math.PI * 2;
       const pts = [];
-      for (let s = 0; s <= 6; s += 1) {
-        const u = s / 6;
-        const a = baseA + u * 0.45;
-        const r = 0.42 * (1 - 0.84 * Math.pow(u, 1.15));
-        pts.push(new THREE.Vector3(Math.cos(a) * r, u * 5.25, Math.sin(a) * r));
+      for (let s = 0; s <= 10; s += 1) {
+        const u = s / 10;
+        const a = baseA + u * 0.68;
+        const bulge = Math.sin(u * Math.PI) * 0.26;
+        const r = 0.78 * (1 - 0.68 * Math.pow(u, 0.92)) + bulge;
+        pts.push(new THREE.Vector3(Math.cos(a) * r, 0.28 + u * 3.15, Math.sin(a) * r));
       }
       pearl.push(createAeroRibbonGeometry(THREE, pts, {
-        tubularSegments: 16,
-        width: 0.14,
-        thickness: 0.042,
-        taperEnds: 0.18,
+        tubularSegments: 18,
+        width: 0.26,
+        thickness: 0.068,
+        taperEnds: 0.32,
         radialSegments: 6,
       }));
     }
 
-    // Twin delicate floating golden halo rings + champagne apex spire
-    gold.push(xform(new THREE.TorusGeometry(0.32, 0.016, 5, 20), { rx: Math.PI / 2, ty: 2.10 }));
-    gold.push(xform(new THREE.TorusGeometry(0.22, 0.014, 5, 18), { rx: Math.PI / 2, ty: 3.65 }));
-    gold.push(xform(new THREE.CylinderGeometry(0.008, 0.032, 1.45, 6), { ty: 5.38 }));
+    // Elevated pearl-jade sky ring terrace at mid-height + suspended dual-ring golden quasicrystal crown
+    pearl.push(xform(new THREE.TorusGeometry(0.58, 0.055, 8, 24), { rx: Math.PI / 2, ty: 1.95 }));
+    gold.push(xform(new THREE.TorusGeometry(0.64, 0.018, 5, 24), { rx: Math.PI / 2, ty: 1.95 }));
+    gold.push(xform(new THREE.TorusGeometry(0.52, 0.020, 6, 24), { rx: 0.52, rz: 0.36, ty: 3.62 }));
+    gold.push(xform(new THREE.TorusGeometry(0.42, 0.018, 6, 22), { rx: -0.58, rz: -0.32, ty: 3.62 }));
+    gold.push(xform(new THREE.OctahedronGeometry(0.18, 0), { ty: 3.62 }));
 
     archetypes.Arch_MonolithSpire = [
       { geometry: mergeBufferGeos(THREE, pearl), kind: 'pearl' },
@@ -1749,59 +1814,6 @@ export function buildRingTransitInfrastructure({
   collarInst.instanceMatrix.needsUpdate = true;
   portalInst.instanceMatrix.needsUpdate = true;
   infraGroup.add(tubeInst, spineInst, collarInst, portalInst);
-
-  // 4. Grand Central Sanctum Ceremonial Dais & 6 Radial Sky-Arches (225.9 km, theta = 0)
-  const sanctumGroup = new THREE.Group();
-  sanctumGroup.position.set(R_IN, kmToAx(225.9), 0);
-  sanctumGroup.quaternion.setFromUnitVectors(upVec, new THREE.Vector3(-1, 0, 0));
-
-  const daisOuter = new THREE.Mesh(
-    xform(new THREE.CylinderGeometry(6.8, 7.6, 0.22, 48), { ty: 0.04 }),
-    materials.pearl,
-  );
-  const daisInner = new THREE.Mesh(
-    xform(new THREE.CylinderGeometry(4.4, 4.9, 0.20, 36), { ty: 0.16 }),
-    materials.platinum,
-  );
-  const daisGoldA = new THREE.Mesh(
-    xform(new THREE.TorusGeometry(6.85, 0.045, 6, 48), { rx: Math.PI / 2, ty: 0.16 }),
-    materials.gold,
-  );
-  const daisGoldB = new THREE.Mesh(
-    xform(new THREE.TorusGeometry(4.45, 0.036, 6, 40), { rx: Math.PI / 2, ty: 0.27 }),
-    materials.gold,
-  );
-  sanctumGroup.add(daisOuter, daisInner, daisGoldA, daisGoldB);
-
-  // 6 ceremonial sweeping pearl-silk radial sky-arches radiating from the Central Sanctum dais
-  const radialPearl = [];
-  const radialGold = [];
-  for (let k = 0; k < 6; k += 1) {
-    const a = (k / 6) * Math.PI * 2 + Math.PI / 6;
-    const ca = Math.cos(a);
-    const sa = Math.sin(a);
-    const pts = [];
-    for (let s = 0; s <= 12; s += 1) {
-      const u = s / 12;
-      const r = 4.6 + u * 5.6;
-      const y = 0.20 + 1.55 * Math.sin(u * Math.PI);
-      pts.push(new THREE.Vector3(ca * r, y, sa * r));
-    }
-    radialPearl.push(createAeroRibbonGeometry(THREE, pts, {
-      tubularSegments: 16,
-      width: 0.36,
-      thickness: 0.075,
-      taperEnds: 0.58,
-      radialSegments: 6,
-    }));
-    const gPts = pts.map((p) => new THREE.Vector3(p.x, p.y + 0.048, p.z));
-    radialGold.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(gPts), 14, 0.016, 4, false));
-  }
-  sanctumGroup.add(
-    new THREE.Mesh(mergeBufferGeos(THREE, radialPearl), materials.pearl),
-    new THREE.Mesh(mergeBufferGeos(THREE, radialGold), materials.gold),
-  );
-  infraGroup.add(sanctumGroup);
 
   ringRoot.add(infraGroup);
   return {

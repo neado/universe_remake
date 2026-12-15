@@ -18,7 +18,7 @@
 
 export const DIVE_MODES = {
   // 母港专属 4 航线元信息（供统一调度与查询）
-  'high-to-low': { id: 'high-to-low', systemId: 'imperial-core', name: '天穹俯冲 2.0', dur: 19.0, isHomeport: true },
+  'high-to-low': { id: 'high-to-low', systemId: 'imperial-core', name: '天穹俯冲 2.0', dur: 24.0, isHomeport: true },
   'portal-entry': { id: 'portal-entry', systemId: 'imperial-core', name: '穿盾破界', dur: 16.0, isHomeport: true },
   'canyon-skim': { id: 'canyon-skim', systemId: 'imperial-core', name: '峡谷蛇形掠影', dur: 16.0, isHomeport: true },
   'spire-ascent': { id: 'spire-ascent', systemId: 'imperial-core', name: '圣殿螺旋升空', dur: 16.0, isHomeport: true },
@@ -80,6 +80,30 @@ export const DIVE_MODES = {
     fovRange: [54, 72],
     isHomeport: false,
   },
+  'supergiant-corona-skim': {
+    id: 'supergiant-corona-skim',
+    systemId: 'betelgeuse-supergiant',
+    name: '参宿四红超巨星日冕掠影',
+    dur: 17.5,
+    fovRange: [54, 72],
+    isHomeport: false,
+  },
+  'trappist-resonance-run': {
+    id: 'trappist-resonance-run',
+    systemId: 'trappist-seven',
+    name: 'TRAPPIST-1 共振七星连珠巡游',
+    dur: 18.0,
+    fovRange: [50, 68],
+    isHomeport: false,
+  },
+  'oceanica-abyss-glide': {
+    id: 'oceanica-abyss-glide',
+    systemId: 'kepler-oceanica',
+    name: '开普勒海洋世界极光掠海',
+    dur: 17.0,
+    fovRange: [52, 70],
+    isHomeport: false,
+  },
 };
 
 const SYSTEM_DEFAULT_DIVE = {
@@ -91,6 +115,9 @@ const SYSTEM_DEFAULT_DIVE = {
   'cygnus-binary': 'binary-bridge-skim',
   'arrakis-dune': 'dune-canyon-skim',
   'vela-pulsar': 'pulsar-jet-spiral',
+  'betelgeuse-supergiant': 'supergiant-corona-skim',
+  'trappist-seven': 'trappist-resonance-run',
+  'kepler-oceanica': 'oceanica-abyss-glide',
 };
 
 export function getSystemDefaultDive(systemId) {
@@ -181,8 +208,14 @@ function finalizeDivePose(meta, u, pts, lookTarget, opts, THREE) {
     add(add(shipPos, scale(fwd, -(opts.camDist ?? 10.5))), scale(localUp, opts.camElev ?? 2.0)),
     scale(side, opts.camSide ?? 1.8),
   );
-  const lookAhead = add(shipPos, scale(fwd, opts.lookAheadDist ?? 120));
-  const lookPos = lerpV(lookAhead, lookTarget, opts.targetWeight ?? 0.62);
+  const lookDistance = opts.lookAheadDist ?? 120;
+  const lookAhead = add(shipPos, scale(fwd, lookDistance));
+  // A star hundreds of units away otherwise pulls the view off the ship as
+  // the ship turns away. Blend directions at the same distance for this pass.
+  const aim = opts.directionalAim
+    ? add(shipPos, scale(norm(sub(lookTarget, shipPos)), lookDistance))
+    : lookTarget;
+  const lookPos = lerpV(lookAhead, aim, opts.targetWeight ?? 0.62);
 
   return {
     mode: meta.id,
@@ -225,6 +258,8 @@ export function sampleWonderDive(systemId, mode, uRaw, ctx = {}) {
   let camDist;
   let camElev;
   let camSide;
+  const weave = resolvedMode === 'dyson-weave';
+  const framing = clamp(ctx.aspect ?? 1, .25, 1);
 
   if (resolvedMode === 'blackhole-skim') {
     const c = resolveAnchor(ctx, 'bh-core', [0, 12, -260]);
@@ -246,21 +281,26 @@ export function sampleWonderDive(systemId, mode, uRaw, ctx = {}) {
     lookTarget = c;
   } else if (resolvedMode === 'dyson-weave') {
     const c = resolveAnchor(ctx, 'dys-ring', [0, 16, -260]);
+    // The layers turn in their own planes. Follow only the common precession
+    // so the ship and the chase camera stay in the same gap at any start time.
+    const yaw = ctx.dysonYaw ?? 0;
+    const cos = Math.cos(yaw), sin = Math.sin(yaw);
+    const local = (x, y, z) => add(c, v3(x * cos + z * sin, y, z * cos - x * sin));
     pts = [
-      add(c, v3(460, 135, 420)),
-      add(c, v3(280, 62, 315)),
-      add(c, v3(110, -28, 255)),
-      add(c, v3(-85, 36, 235)),
-      add(c, v3(-265, -24, 150)),
-      add(c, v3(-335, 34, -140)),
-      add(c, v3(-180, 110, -410)),
+      local(460, 135, 420),
+      local(280, 62, 315),
+      local(110, -28, 255),
+      local(-85, 36, 235),
+      local(-265, -8, 150),
+      local(-335, 34, -140),
+      local(-180, 110, -410),
     ];
     fov = 56 + 18 * Math.exp(-Math.pow((u - 0.50) / 0.22, 2));
     bank = 0.42 * Math.sin(u * Math.PI * 2.5);
     thrustBoost = 0.60 + 0.40 * Math.sin(u * Math.PI);
     camDist = 11.2;
     camElev = 2.0;
-    camSide = 1.8 * Math.cos(u * Math.PI * 2.0);
+    camSide = 1.8 * framing * Math.cos(u * Math.PI * 2.0);
     lookTarget = c;
   } else if (resolvedMode === 'ringed-giant-skim') {
     const c = resolveAnchor(ctx, 'car-gas', [1760, 22, -1580]);
@@ -344,6 +384,75 @@ export function sampleWonderDive(systemId, mode, uRaw, ctx = {}) {
     camElev = 2.1;
     camSide = 1.9;
     lookTarget = add(c, v3(0, 32 * Math.cos(u * Math.PI * 1.3), 0));
+  } else if (resolvedMode === 'supergiant-corona-skim') {
+    // 参宿四红超巨星日冕掠影 (bet-star: [0, 20, -320], r=248; bet-hotjup: [-960, -18, 220])
+    // 严格保持 >= 560 单位安全日冕净空，从热木星侧切入宏大红超巨星沸腾对流弧面
+    const c = resolveAnchor(ctx, 'bet-star', [0, 20, -320]);
+    const hotJup = resolveAnchor(ctx, 'bet-hotjup', [-960, -18, 220]);
+    pts = [
+      add(hotJup, v3(-120, 95, 165)),
+      lerpV(hotJup, c, 0.34),
+      add(c, v3(-480, 115, 420)),
+      add(c, v3(-120, 48, 595)),
+      add(c, v3(360, -24, 515)),
+      add(c, v3(620, 92, 165)),
+      add(c, v3(460, 225, -420)),
+    ];
+    fov = 54 + 18 * Math.exp(-Math.pow((u - 0.50) / 0.24, 2));
+    bank = -0.34 * Math.sin(u * Math.PI * 1.35);
+    thrustBoost = 0.58 + 0.40 * Math.sin(u * Math.PI);
+    camDist = 13.2;
+    camElev = 2.5;
+    camSide = -2.3;
+    lookTarget = lerpV(hotJup, c, smoothstep(u, 0.08, 0.32));
+  } else if (resolvedMode === 'trappist-resonance-run') {
+    // TRAPPIST-1 共振七星连珠巡游：从宜居海星 e 切入，穿掠内星 b、超冷红矮主星安全弧线与暮光荒漠 d
+    const star = resolveAnchor(ctx, 'tr1-star', [0, 12, -240]);
+    const pB = resolveAnchor(ctx, 'tr1-b', [-540, 8, -110]);
+    const pD = resolveAnchor(ctx, 'tr1-d', [760, -6, 120]);
+    const pE = resolveAnchor(ctx, 'tr1-e', [-1060, 16, 480]);
+    pts = [
+      add(pE, v3(-115, 68, 120)),
+      add(pE, v3(52, 22, -46)),
+      add(pB, v3(-64, 34, 88)),
+      add(star, v3(-185, 58, 295)),
+      add(star, v3(265, 22, 265)),
+      add(pD, v3(-76, 24, 62)),
+      add(pD, v3(135, 78, -95)),
+    ];
+    fov = 50 + 18 * Math.exp(-Math.pow((u - 0.52) / 0.25, 2));
+    bank = 0.34 * Math.sin(u * Math.PI * 2.1);
+    thrustBoost = 0.62 + 0.36 * Math.sin(u * Math.PI);
+    camDist = 10.2;
+    camElev = 1.95;
+    camSide = 1.75;
+    const midTarget = lerpV(pE, star, smoothstep(u, 0.14, 0.50));
+    lookTarget = lerpV(midTarget, pD, smoothstep(u, 0.58, 0.90));
+  } else if (resolvedMode === 'oceanica-abyss-glide') {
+    // 开普勒海洋世界极光掠海 (kep-22b: [980, 18, 420], r=22; kep-star: [0, 16, -280])
+    const c = resolveAnchor(ctx, 'kep-22b', [980, 18, 420]);
+    const star = resolveAnchor(ctx, 'kep-star', [0, 16, -280]);
+    const sunDir = norm(sub(star, c), v3(-0.81, 0.0, -0.58));
+    const right = norm(cross(sunDir, v3(0, 1, 0)), v3(0.58, 0, -0.81));
+    const up = v3(0, 1, 0);
+    const d = 48;
+    pts = [
+      add(c, add(scale(sunDir, d * 2.15), add(scale(right, -d * 1.15), scale(up, d * 0.72)))),
+      add(c, add(scale(sunDir, d * 1.35), add(scale(right, -d * 0.42), scale(up, d * 0.28)))),
+      add(c, add(scale(sunDir, d * 0.58), add(scale(right, d * 0.66), scale(up, d * 0.14)))),
+      add(c, add(scale(sunDir, -d * 0.18), add(scale(right, d * 0.98), scale(up, d * 0.44)))),
+      add(c, add(scale(sunDir, -d * 0.84), add(scale(right, d * 0.52), scale(up, d * 0.96)))),
+      add(c, add(scale(sunDir, -d * 0.96), add(scale(right, -d * 0.36), scale(up, d * 1.24)))),
+      add(c, add(scale(sunDir, -d * 0.24), add(scale(right, -d * 1.28), scale(up, d * 1.48)))),
+    ];
+    fov = 52 + 18 * Math.exp(-Math.pow((u - 0.46) / 0.23, 2));
+    bank = -0.32 * Math.sin(u * Math.PI * 1.55);
+    thrustBoost = 0.56 + 0.38 * Math.sin(u * Math.PI);
+    camDist = 9.6;
+    camElev = 1.85;
+    camSide = -1.65;
+    const auroraPole = add(c, scale(up, 18));
+    lookTarget = lerpV(c, auroraPole, smoothstep(u, 0.45, 0.85) * 0.48);
   } else {
     // stargate-transit: 猎户座双生白玉圣门虫洞穿越俯冲
     const g = resolveAnchor(ctx, 'ori-gate', [-780, 18, 360]);
@@ -375,7 +484,8 @@ export function sampleWonderDive(systemId, mode, uRaw, ctx = {}) {
     camDist,
     camElev,
     camSide,
-    targetWeight: 0.55,
+    directionalAim: weave,
+    targetWeight: weave ? .28 * framing : .55,
     lookAheadDist: 130,
   }, THREE);
 }
@@ -395,7 +505,7 @@ export function getBodyShowcaseMeta(spec) {
     return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 视界吸积盘掠影`, subtitle: '引力透镜光环 · 相对论多普勒吸积盘', dur: 17.5, fovRange: [54, 72], isBodyShowcase: true };
   }
   if (spec.isDysonAnchor) {
-    return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 四重白玉环穿越`, subtitle: 'II 型文明能量采集环 · 日冕采能束', dur: 18.0, fovRange: [56, 74], isBodyShowcase: true };
+    return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 双弧阵列全景`, subtitle: '四组错层采能弧 · 恒星极向羽流', dur: 18.0, fovRange: [56, 74], isBodyShowcase: true };
   }
   if (spec.isPulsar) {
     return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 相对论喷流螺旋巡航`, subtitle: '磁极双束相对论喷流 · 89ms 脉冲信标', dur: 17.0, fovRange: [54, 72], isBodyShowcase: true };
@@ -407,10 +517,10 @@ export function getBodyShowcaseMeta(spec) {
     return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 虫洞轴线穿门俯冲`, subtitle: '24 分节白玉圣环 · 亚空间事件门面', dur: 15.5, fovRange: [50, 70], isBodyShowcase: true };
   }
   if (spec.isElysanthem) {
-    return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 莫比乌斯星环穿织`, subtitle: '三叶缠绕几何漂浮环 · 中央星核冠冕', dur: 16.5, fovRange: [50, 68], isBodyShowcase: true };
+    return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 三叶环城巡礼`, subtitle: '三叶互锁环廊 · 深蓝双锥晶体', dur: 16.5, fovRange: [50, 68], isBodyShowcase: true };
   }
   if (spec.isOutpost || spec.isStation) {
-    return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 白玉空间站环绕巡礼`, subtitle: '测地线白金环冠 · 无人穿梭航道', dur: 16.0, fovRange: [48, 64], isBodyShowcase: true };
+    return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 环绕巡礼`, subtitle: spec.isOutpost ? '双弧观测塔 · 金色校准弧' : '双弧港 · 开放航道', dur: 16.0, fovRange: [48, 64], isBodyShowcase: true };
   }
   if (spec.isComet) {
     return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 离子彗尾逆流冲核`, subtitle: '青蓝离子尾 · 尘埃尾 · 升华彗发', dur: 16.0, fovRange: [50, 68], isBodyShowcase: true };
@@ -566,7 +676,7 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
     camSide = 1.6;
     targetWeight = 0.76;
   } else if (spec.isOutpost || spec.isStation) {
-    // 白玉空间站/科研前哨：从外侧测地线环冠切入，低掠无人穿梭航道与泊位结构
+    // 从朝向恒星的一侧切入，环绕双弧设施。
     const orbitR = Math.max(24, r * 2.6);
     pts = [
       rel(orbitR * 1.85, -orbitR * 1.15, orbitR * 0.82),

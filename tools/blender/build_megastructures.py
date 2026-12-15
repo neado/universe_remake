@@ -2,9 +2,9 @@
 Blender 5.2 / 4.x Parametric Builder for ELYSANTHEM Pearl-Jade & Filigree Gold Megastructures.
 
 Track A Deliverables (Zero-conflict with Track B; escort-frigate.glb is NOT touched here):
-  1) assets/combat/atlas-station.glb      - Five-Petal Pearl-Jade Lotus Crown Citadel Port
+  1) assets/combat/atlas-station.glb      - Atlas Orbital Port
   2) assets/combat/ancient-stargate.glb   - Twin Interlocked Pearl-Jade Hyperspace Stargate
-  3) assets/combat/research-outpost.glb   - Floating Quasicrystal Astronomical Observatory Tower
+  3) assets/combat/research-outpost.glb   - Twin-Arc Research Observatory
 
 Material naming convention (for runtime tri-directional Fresnel gold rim injection in Track C):
   - Mega_PearlSilk   : Warm mutton-fat pearl-jade silk + micro-pave diamond gold geodesic filigree
@@ -125,8 +125,8 @@ def _make_materials(clay=False):
         emission=(1.0, 0.82, 0.44), strength=2.6, clay=clay,
     )
     m_glass = kb.make_mat(
-        "Mega_AzureGlass", (0.08, 0.26, 0.46), metallic=0.68, roughness=0.08,
-        emission=(0.06, 0.22, 0.42), strength=0.55, clay=clay,
+        "Mega_AzureGlass", (0.03, 0.06, 0.13), metallic=0.82, roughness=0.06,
+        emission=(0.03, 0.09, 0.20), strength=0.32, clay=clay,
     )
     m_water = kb.make_mat(
         "Mega_EcoWater", (0.05, 0.44, 0.66), metallic=0.22, roughness=0.07,
@@ -369,167 +369,85 @@ def _compute_scene_bbox():
 
 
 # =============================================================================
-# 1. Atlas Station: Five-Petal Pearl-Jade Lotus Crown Citadel Port
+# 1. Atlas Station: Atlas Orbital Port
 # =============================================================================
 
 def build_station(out_glb, clay=False, draco=True):
+    """Twin open harbour crescents. Blender +Z becomes Three.js +Y."""
     kb.clear_scene()
-    mats = _make_materials(clay=clay)
-    bm_p, bm_g, bm_c, bm_gl, bm_w, bm_f = (bmesh.new() for _ in range(6))
-
-    base_z = -2.2
-
-    # 1) Central Lagoon & Emerald Oasis Ring + Smooth Pearl Lotus Basin
-    basin_pts = [Vector((5.65 * math.cos(i * math.tau / 48), 5.65 * math.sin(i * math.tau / 48), base_z + 0.10)) for i in range(48)]
-    _sweep_bishop_ribbon(bm_p, basin_pts, width=0.55, thickness=0.22, prof_segs=10, closed=True, u_scale=3.0)
-    inner_gold_rim = [Vector((5.08 * math.cos(i * math.tau / 48), 5.08 * math.sin(i * math.tau / 48), base_z + 0.26)) for i in range(48)]
-    _sweep_bishop_ribbon(bm_g, inner_gold_rim, width=0.06, thickness=0.05, prof_segs=5, closed=True)
-
-    # Smooth sculpted underside lotus cone (no harsh dark cylinders)
-    under_rings = []
-    for rad, z in ((5.4, base_z - 0.08), (4.2, base_z - 0.85), (2.2, base_z - 1.65), (0.45, base_z - 2.15)):
-        under_rings.append([Vector((rad * math.cos(i * math.tau / 28), rad * math.sin(i * math.tau / 28), z)) for i in range(28)])
-    _add_sculpted_loft(bm_p, under_rings, cap_top=True, cap_bot=True)
-
-    # Mirror-like azure ecological water disc + emerald foliage ring
-    kb.add_cyl_bm(bm_w, (0, 0, base_z + 0.04), 5.05, 5.05, 0.10, segs=40)
-    fol_pts = [Vector((2.45 * math.cos(i * math.tau / 32), 2.45 * math.sin(i * math.tau / 32), base_z + 0.24)) for i in range(32)]
-    _sweep_bishop_ribbon(bm_f, fol_pts, width=0.42, thickness=0.14, prof_segs=6, closed=True)
-    island_rim = [Vector((2.88 * math.cos(i * math.tau / 32), 2.88 * math.sin(i * math.tau / 32), base_z + 0.16)) for i in range(32)]
-    _sweep_bishop_ribbon(bm_p, island_rim, width=0.26, thickness=0.12, prof_segs=8, closed=True, u_scale=2.0)
-
-    # 2) Sovereign Twin-Peak Council Spire cradled by 3 Spiraling Pearl-Jade Silk Wings + Hairline Quasicrystal Crown
-    for k in range(3):
-        ba = k * math.tau / 3.0
-        wing_pts = []
-        for s in range(22):
-            u = s / 21.0
-            a = ba + u * 1.45
-            rad = 2.65 * (1.0 - 0.82 * (u ** 0.92)) + 0.42 * math.sin(u * math.pi)
-            z = base_z + 0.25 + u * 18.8
-            wing_pts.append(Vector((rad * math.cos(a), rad * math.sin(a), z)))
-        _sweep_bishop_ribbon(bm_p, wing_pts, width=0.68, thickness=0.16, prof_segs=10, taper_ends=True, twist_total=0.45, u_scale=2.0)
-
-    # Primary & Secondary slender deep-azure glass spire cores
-    for ox, oy, h_sp, r_sp in ((-0.22, 0.14, 17.6, 0.92), (0.58, -0.26, 13.4, 0.62)):
-        sp_rings = []
-        for lv in range(7):
-            u = lv / 6.0
-            r_c = r_sp * (1.0 - 0.82 * (u ** 1.12))
-            sp_rings.append([
-                Vector((ox + r_c * math.cos(i * math.tau / 10 + u * 0.5), oy + r_c * math.sin(i * math.tau / 10 + u * 0.5), base_z + 0.30 + u * h_sp))
-                for i in range(10)
-            ])
-        _add_sculpted_loft(bm_gl, sp_rings, cap_top=True, cap_bot=True)
-
-    # Hairline champagne-gold halo rings & crowning quasicrystal star core
-    for rz, rr in ((base_z + 4.5, 1.55), (base_z + 9.2, 1.12), (base_z + 13.8, 0.78)):
-        hr = [Vector((rr * math.cos(i * math.tau / 28), rr * math.sin(i * math.tau / 28), rz)) for i in range(28)]
-        _sweep_bishop_ribbon(bm_g, hr, width=0.055, thickness=0.04, prof_segs=5, closed=True)
-    _add_quasicrystal_core(bm_g, bm_c, (0.0, 0.0, base_z + 19.8), scale=1.45, strut_r=0.032, add_rings=True)
-
-    # 3) Five Curved Pearl-Jade Lotus Petal Ward Arms (18, 90, 162, 234, 306 deg)
-    ward_angles_deg = [18.0, 90.0, 162.0, 234.0, 306.0]
-    arm_pitch = math.radians(26.0)
-    for idx, deg in enumerate(ward_angles_deg):
-        az = math.radians(deg)
-        rad_h = Vector((math.cos(az), math.sin(az), 0.0))
-        tan_d = Vector((-math.sin(az), math.cos(az), 0.0))
-        arm_ax = (rad_h * math.cos(arm_pitch) + Vector((0, 0, 1)) * math.sin(arm_pitch)).normalized()
-        up_in = (-rad_h * math.sin(arm_pitch) + Vector((0, 0, 1)) * math.cos(arm_pitch)).normalized()
-        basis = Matrix((arm_ax, tan_d, up_in)).transposed()
-
-        arm_start = rad_h * 4.85 + Vector((0, 0, base_z + 0.12))
-        arm_len = 12.6
-
-        # Flowing central pearl-silk petal deck + twin sculpted outer wing ribbons
-        petal_pts = []
-        for s in range(16):
-            u = s / 15.0
-            p = arm_start + arm_ax * (u * arm_len) + up_in * (0.45 * math.sin(u * math.pi))
-            petal_pts.append(p)
-        _sweep_bishop_ribbon(bm_p, petal_pts, width=2.35, thickness=0.28, prof_segs=10, taper_ends=False, u_scale=2.0)
-
-        for side_s in (-1.0, 1.0):
-            wing_edge = []
-            for s in range(16):
-                u = s / 15.0
-                spread = (2.45 - 0.55 * u) * math.sin(0.18 + u * 2.65)
-                p = arm_start + arm_ax * (u * arm_len) + tan_d * (side_s * spread) + up_in * (0.55 + 0.85 * math.sin(u * math.pi))
-                wing_edge.append(p)
-            _sweep_bishop_ribbon(bm_p, wing_edge, width=0.46, thickness=0.14, prof_segs=8, taper_ends=True, u_scale=1.5)
-            # Hairline gold guide rail along inner canyon edge
-            rail_pts = [
-                arm_start + arm_ax * ((s / 12.0) * arm_len) + tan_d * (side_s * 0.42) + up_in * (0.32 + 0.45 * math.sin((s / 12.0) * math.pi))
-                for s in range(13)
-            ]
-            _sweep_bishop_ribbon(bm_g, rail_pts, width=0.045, thickness=0.035, prof_segs=4)
-
-        # 4.5:1 Mini Tri-Ribbon Pearl Towers & Azure Glass Atriums arrayed along each petal (zero blocky cubes)
-        tower_basis = Matrix((tan_d, arm_ax, up_in)).transposed()
-        for s in range(5):
-            u = 0.16 + s * 0.17
-            base_c = arm_start + arm_ax * (u * arm_len) + up_in * (0.28 + 0.45 * math.sin(u * math.pi))
-            for side_s in (-1.0, 1.0):
-                t_pos = base_c + tan_d * (side_s * (1.15 - 0.18 * u))
-                t_h = 1.65 + ((idx * 3 + s * 2 + (1 if side_s > 0 else 0)) % 3) * 0.52
-                _add_mini_tri_ribbon_tower(bm_p, bm_g, bm_gl, t_pos, tower_basis, height=t_h, radius=0.52)
-
-        # Petal tip radiant golden beacon crystal
-        tip_p = arm_start + arm_ax * (arm_len + 0.35) + up_in * 0.45
-        _add_quasicrystal_core(bm_g, bm_c, tip_p, scale=0.48, strut_r=0.018, add_rings=False)
-
-    # 4) Smooth Rotating Pearl-Jade Harmonic Outer Habitat Ring (preserves Centrifuge_Habitat_Ring node!)
-    centrifuge_root = bpy.data.objects.new("Centrifuge_Habitat_Ring", None)
-    bpy.context.scene.collection.objects.link(centrifuge_root)
-    bm_rp, bm_rg, bm_rgl = bmesh.new(), bmesh.new(), bmesh.new()
-
-    halo_r = 17.6
-    halo_z = base_z + 4.85
-    r_segs = 72
-    ring_pts = [
-        Vector((halo_r * math.cos(i * math.tau / r_segs), halo_r * math.sin(i * math.tau / r_segs), halo_z + 0.32 * math.sin(i * math.tau * 3.0 / r_segs)))
-        for i in range(r_segs)
+    pearl = kb.make_mat("PearlSilk", (0.86, 0.90, 0.96), 0.14, 0.24,
+                        (0.095, 0.119, 0.16), 1.0, clay)
+    gold = kb.make_mat("GoldFrame", (0.93, 0.59, 0.23), 0.82, 0.24,
+                       (0.24, 0.12, 0.034), 1.0, clay)
+    glass = kb.make_mat("AzureGlass", (0.012, 0.046, 0.095), 0.23, 0.12,
+                        (0.025, 0.115, 0.23), 1.0, clay)
+    lights = kb.make_mat("CoreGlow", (0.95, 0.69, 0.36), 0.16, 0.22,
+                         (1.0, 0.68, 0.34), 1.0, clay)
+    with open(os.path.join(SCRIPT_DIR, "../../src/explore/harbour.json"), encoding="utf8") as f:
+        layout = json.load(f)
+    radius = layout["radius"]
+    span = math.radians(layout["span"])
+    # Cross-section as fractional half-width, deck height, outgoing material.
+    # Two porcelain lips shade a recessed continuous strip of blue glazing.
+    section = [
+        (-.98, -.25, 0), (-1, -.32, 0), (-.96, -.41, 0), (-.76, -.55, 0),
+        (-.30, -.67, 0), (.30, -.64, 0), (.75, -.51, 0), (.96, -.34, 0),
+        (.99, -.25, 1), (.94, -.20, 2), (.92, -.15, 2), (.92, .14, 2),
+        (.95, .20, 1), (1, .23, 0), (.99, .31, 0), (.89, .43, 0),
+        (.60, .57, 0), (.08, .70, 0), (-.42, .68, 0), (-.72, .59, 1),
+        (-.77, .57, 0), (-.94, .46, 0), (-1, .34, 0), (-.99, .26, 1),
+        (-.93, .21, 2), (-.91, .16, 2), (-.91, -.16, 2), (-.94, -.21, 1),
     ]
-    _sweep_bishop_ribbon(bm_rp, ring_pts, width=1.18, thickness=0.38, prof_segs=12, closed=True, u_scale=6.0)
-    # Inner azure glass observation band + dual hairline champagne-gold rails
-    for dz, rad_off, target_bm, w_r in (
-        (0.0, -0.52, bm_rgl, 0.36),
-        (0.46, 0.0, bm_rg, 0.065),
-        (-0.46, 0.0, bm_rg, 0.065),
-    ):
-        sub_pts = [
-            Vector(((halo_r + rad_off) * math.cos(i * math.tau / r_segs), (halo_r + rad_off) * math.sin(i * math.tau / r_segs), halo_z + dz + 0.32 * math.sin(i * math.tau * 3.0 / r_segs)))
-            for i in range(r_segs)
-        ]
-        _sweep_bishop_ribbon(target_bm, sub_pts, width=w_r, thickness=0.08, prof_segs=6, closed=True)
 
-    _finish_mesh(bm_rp, "Centrifuge_PearlSilk", mats["pearl"], parent=centrifuge_root)
-    _finish_mesh(bm_rg, "Centrifuge_GoldFrame", mats["gold"], parent=centrifuge_root)
-    _finish_mesh(bm_rgl, "Centrifuge_AzureGlass", mats["glass"], parent=centrifuge_root)
+    for side, name in ((-1, "Upper_Arc"), (1, "Lower_Arc")):
+        bm = bmesh.new()
 
-    # 5) Flowing Pearl-Silk Transit & Flagship Relay Arches (aligned with existing berth coordinates)
-    berth_c = Vector((0.0, -10.8, -6.4))
-    for sx in (-1.0, 1.0):
-        arch_pts = [
-            Vector((sx * 2.4, -2.5, base_z - 1.2)),
-            Vector((sx * 4.2, -6.4, -4.6)),
-            Vector((sx * 4.6, berth_c.y - 2.0, berth_c.z)),
-            Vector((sx * 4.2, berth_c.y - 6.0, berth_c.z)),
-        ]
-        _sweep_bishop_ribbon(bm_p, arch_pts, width=0.58, thickness=0.18, prof_segs=8, taper_ends=True)
-        _sweep_bishop_ribbon(bm_g, [p + Vector((-sx * 0.42, 0, 0.12)) for p in arch_pts], width=0.055, thickness=0.045, prof_segs=4)
+        def point(t, x, z):
+            angle = (t - .5) * span
+            taper = math.sin(math.pi * t) ** 2
+            # Rounded end caps. The planform narrows independently of depth.
+            cap = math.sqrt(max(.001, 1 - max(0, 1 - min(t, 1-t) * 110) ** 2))
+            w = (.30 + 1.27 * taper) * cap
+            h = (.32 + .68 * math.sqrt(taper)) * cap
+            r = radius + w * x
+            return (side * r * math.cos(angle), side * r * math.sin(angle),
+                    -side * layout["elevation"] + z * h)
 
-    _finish_mesh(bm_p, "Station_PearlSilk", mats["pearl"])
-    _finish_mesh(bm_g, "Station_GoldFrame", mats["gold"])
-    _finish_mesh(bm_c, "Station_CoreGlow", mats["core"])
-    _finish_mesh(bm_gl, "Station_AzureGlass", mats["glass"])
-    _finish_mesh(bm_w, "Station_EcoWater", mats["water"])
-    _finish_mesh(bm_f, "Station_EcoFoliage", mats["foliage"])
+        def sweep(samples, profile):
+            last = None
+            for t in samples:
+                row = [bm.verts.new(point(t, x, z)) for x, z, _ in profile]
+                if last is None:
+                    bm.faces.new(row).material_index = profile[0][2]
+                else:
+                    for j in range(len(row)):
+                        face = bm.faces.new((last[j-1], row[j-1], row[j], last[j]))
+                        face.material_index = profile[j-1][2]
+                        face.smooth = True
+                last = row
+            bm.faces.new(last[::-1]).material_index = profile[0][2]
 
+        samples = sorted({i / 192 for i in range(193)} | {.00045, .0018, .008, .992, .9982, .99955})
+        sweep(samples, section)
+        # Warm fenestration set into the gallery. Keep the upper shell uninterrupted.
+        for i in range(120):
+            if i % 10 in (0, 1) or i % 7 == 0:
+                continue
+            t = .09 + i * .0068
+            for x in (-.928, .938):
+                sweep((t, t + .0033), [(x, -.04, 3), (x+.006, -.04, 3),
+                                         (x+.006, .035, 3), (x, .035, 3)])
+        for angle in layout["piers"]:
+            t = .5 + math.radians(angle) / span
+            # Short terraces point into the bay with clear space for docking.
+            sweep([t + i * .004 for i in range(-4, 5)], [
+                (-.9, -.15, 2), (-1.42, -.15, 1), (-1.50, -.08, 2), (-1.50, .07, 1),
+                (-1.42, .14, 0), (-.9, .14, 0)])
+        obj = _finish_mesh(bm, name, pearl)
+        for material in (gold, glass, lights):
+            obj.data.materials.append(material)
     bbox = _compute_scene_bbox()
     sz = kb.export_glb(out_glb, draco=draco)
-    print(f"CITADEL_LOTUS_BUILT: {out_glb} ({sz} bytes, draco={draco})")
     return {"bytes": sz, "bbox": bbox}
 
 
@@ -613,92 +531,15 @@ def build_stargate(out_glb, clay=False, draco=True):
 
 
 # =============================================================================
-# 3. Research Outpost: Floating Quasicrystal Astronomical Observatory Tower
+# 3. Research Outpost: Twin-Arc Research Observatory
 # =============================================================================
 
 def build_research_outpost(out_glb, clay=False, draco=True):
-    kb.clear_scene()
-    mats = _make_materials(clay=clay)
-    bm_p, bm_g, bm_c, bm_gl = (bmesh.new() for _ in range(4))
-
-    # 1) Three Symmetric Vertical Pearl-Jade Silk Arches forming a Graceful Diamond Observatory Spire
-    for k in range(3):
-        ba = k * math.tau / 3.0
-        arch_pts = []
-        for s in range(21):
-            u = s / 20.0
-            z = -4.2 + u * 9.8
-            r_belly = 2.35 * (math.sin(u * math.pi) ** 0.85) + 0.12
-            a = ba + (u - 0.5) * 0.42
-            arch_pts.append(Vector((r_belly * math.cos(a), r_belly * math.sin(a), z)))
-        _sweep_bishop_ribbon(bm_p, arch_pts, width=0.58, thickness=0.14, prof_segs=10, taper_ends=True, u_scale=2.0)
-
-    # 2) Mid-Waist Cantilevered Pearl-Jade & Deep-Azure Panoramic Observation Gallery
-    g_segs = 36
-    gal_pts = [Vector((2.75 * math.cos(i * math.tau / g_segs), 2.75 * math.sin(i * math.tau / g_segs), 0.65)) for i in range(g_segs)]
-    _sweep_bishop_ribbon(bm_p, gal_pts, width=0.52, thickness=0.16, prof_segs=10, closed=True, u_scale=3.0)
-    for dz in (-0.20, 0.20):
-        trim_pts = [Vector((2.82 * math.cos(i * math.tau / g_segs), 2.82 * math.sin(i * math.tau / g_segs), 0.65 + dz)) for i in range(g_segs)]
-        _sweep_bishop_ribbon(bm_g, trim_pts, width=0.032, thickness=0.028, prof_segs=4, closed=True)
-
-    # Panoramic deep-azure glass observatory dome nestled in the waist
-    obs_rings = []
-    for rad, z in ((1.65, -0.15), (2.28, 0.45), (2.28, 0.95), (1.45, 1.55), (0.35, 1.95)):
-        obs_rings.append([Vector((rad * math.cos(i * math.tau / 20), rad * math.sin(i * math.tau / 20), z)) for i in range(20)])
-    _add_sculpted_loft(bm_gl, obs_rings, cap_top=True, cap_bot=True)
-
-    # 3) Three Floating Golden Geodesic Parabolic Light-Mesh Dishes (pearl rim + hairline golden geodesic web)
-    dish_specs = [
-        (Vector((-3.6, 1.2, 1.8)), Euler((math.radians(38), math.radians(-28), 0), 'XYZ'), 1.75),
-        (Vector((3.4, 1.5, 1.6)), Euler((math.radians(35), math.radians(30), 0), 'XYZ'), 1.58),
-        (Vector((0.0, -3.5, -1.6)), Euler((math.radians(-42), 0, 0), 'XYZ'), 1.48),
-    ]
-    for d_pos, d_rot, d_r in dish_specs:
-        rm = d_rot.to_matrix().to_4x4()
-        # Pearl-jade sculpted outer rim
-        d_segs = 28
-        rim_pts = [
-            d_pos + (rm @ Vector((d_r * math.cos(i * math.tau / d_segs), d_r * math.sin(i * math.tau / d_segs), d_r * 0.24)))
-            for i in range(d_segs)
-        ]
-        _sweep_bishop_ribbon(bm_p, rim_pts, width=0.14, thickness=0.055, prof_segs=6, closed=True)
-        # Hairline golden geodesic parabolic mesh (3 concentric rings + 12 radial ribs + central receiver)
-        for ring_f in (0.35, 0.68, 0.94):
-            rr = d_r * ring_f
-            rz = (rr * rr) / (d_r * 4.2)
-            r_pts = [
-                d_pos + (rm @ Vector((rr * math.cos(i * math.tau / 20), rr * math.sin(i * math.tau / 20), rz)))
-                for i in range(20)
-            ]
-            _sweep_bishop_ribbon(bm_g, r_pts, width=0.018, thickness=0.014, prof_segs=4, closed=True)
-        for rib in range(12):
-            ra = rib * math.tau / 12.0
-            p0 = d_pos + (rm @ Vector((0, 0, 0)))
-            p1 = d_pos + (rm @ Vector((d_r * 0.55 * math.cos(ra), d_r * 0.55 * math.sin(ra), d_r * 0.072)))
-            p2 = d_pos + (rm @ Vector((d_r * math.cos(ra), d_r * math.sin(ra), d_r * 0.24)))
-            _add_strut(bm_g, p0, p1, radius=0.014, segs=4)
-            _add_strut(bm_g, p1, p2, radius=0.014, segs=4)
-        # Focal receiver crystal
-        focal = d_pos + (rm @ Vector((0, 0, d_r * 0.68)))
-        bmesh.ops.create_icosphere(bm_c, subdivisions=1, radius=0.10, matrix=Matrix.Translation(focal))
-        for k in range(3):
-            ka = k * math.tau / 3.0
-            p_base = d_pos + (rm @ Vector((d_r * 0.82 * math.cos(ka), d_r * 0.82 * math.sin(ka), d_r * 0.18)))
-            _add_strut(bm_g, p_base, focal, radius=0.012, segs=4)
-
-    # 4) Top & Bottom Hairline Golden Quasicrystal Beacon Cores
-    _add_quasicrystal_core(bm_g, bm_c, (0.0, 0.0, 6.2), scale=0.88, strut_r=0.020, add_rings=True)
-    _add_quasicrystal_core(bm_g, bm_c, (0.0, 0.0, -4.6), scale=0.68, strut_r=0.018, add_rings=True)
-
-    _finish_mesh(bm_p, "Outpost_PearlSilk", mats["pearl"])
-    _finish_mesh(bm_g, "Outpost_GoldFrame", mats["gold"])
-    _finish_mesh(bm_c, "Outpost_CoreGlow", mats["core"])
-    _finish_mesh(bm_gl, "Outpost_AzureGlass", mats["glass"])
-
-    bbox = _compute_scene_bbox()
-    sz = kb.export_glb(out_glb, draco=draco)
-    print(f"RESEARCH_OUTPOST_PEARL_BUILT: {out_glb} ({sz} bytes, draco={draco})")
-    return {"bytes": sz, "bbox": bbox}
+    # Share the standalone generator so --only research-outpost and bulk
+    # rebuilds cannot bring back the legacy wire dishes.
+    from build_elysanthem_outpost_v2 import build_research_outpost_v2
+    build_research_outpost_v2(out_glb, clay=clay, draco=draco)
+    return {"bytes": os.path.getsize(out_glb), "bbox": _compute_scene_bbox()}
 
 
 def _sha256_file(path):
@@ -715,9 +556,12 @@ def main():
     clay = "--clay" in args
     draco = "--no-draco" not in args
     summary_path = None
+    only_key = None
     for i, a in enumerate(args):
         if a == "--summary" and i + 1 < len(args):
             summary_path = args[i + 1]
+        elif a == "--only" and i + 1 < len(args):
+            only_key = args[i + 1]
 
     root = os.path.abspath(os.path.join(SCRIPT_DIR, "../.."))
     # Track A ONLY exports these 3 megastructure GLBs (escort-frigate.glb belongs to Track B!)
@@ -726,6 +570,8 @@ def main():
         ("ancient-stargate", os.path.join(root, "assets/combat/ancient-stargate.glb"), build_stargate),
         ("research-outpost", os.path.join(root, "assets/combat/research-outpost.glb"), build_research_outpost),
     ]
+    if only_key:
+        targets = [t for t in targets if t[0] == only_key]
     report = {"track": "A", "draco": draco, "clay": clay, "assets": {}}
     for key, out_path, fn in targets:
         info = fn(out_path, clay=clay, draco=draco)

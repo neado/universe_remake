@@ -25,8 +25,23 @@ await build({
 let html = await readFile(resolve(root, 'index.html'), 'utf8');
 const js = await readFile(jsPath, 'utf8');
 const css = await readFile(cssPath, 'utf8');
+
+// 内联深空探索同源白玉星门 GLB（80.9 KB）与 Draco 解码器至 JSON 数据块，离线单文件保持 0 外部资产依赖
+const toDataUrl = async (absPath, mime) => `data:${mime};base64,${(await readFile(absPath)).toString('base64')}`;
+const inlineAssets = {
+  stargateUrl: await toDataUrl(resolve(root, 'assets/combat/ancient-stargate.glb'), 'model/gltf-binary'),
+  dracoDecoder: {
+    wrapperUrl: await toDataUrl(resolve(root, 'node_modules/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js'), 'application/javascript'),
+    wasmUrl: await toDataUrl(resolve(root, 'node_modules/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm'), 'application/wasm'),
+  },
+};
+const bootstrapInlineAssets = `(function(){var e=document.getElementById('atlas-inline-assets');if(!e)return;try{var d=JSON.parse(e.textContent||'{}');if(d.stargateUrl)window.__ATLAS_STARGATE_URL__=d.stargateUrl;if(d.dracoDecoder)window.__ATLAS_DRACO_DECODER__=d.dracoDecoder;e.textContent='';}catch(_){}})();`;
+
 html = html.replace(/\s*<link rel="stylesheet" href="\.\/app\.css">/, () => `\n  <style>\n${css}\n  </style>`);
-html = html.replace(/\s*<script type="module" src="\.\/app\.js"><\/script>/, () => `\n  <script type="module">\n${js}\n  </script>`);
+html = html.replace(
+  /\s*<script type="module" src="\.\/app\.js"><\/script>/,
+  () => `\n  <script id="atlas-inline-assets" type="application/json">${JSON.stringify(inlineAssets)}</script>\n  <script>${bootstrapInlineAssets}</script>\n  <script type="module">\n${js}\n  </script>`,
+);
 const tmpHtmlPath = resolve(out, 'atlas-drift.html.tmp');
 await writeFile(tmpHtmlPath, html, 'utf8');
 await rename(tmpHtmlPath, htmlPath);

@@ -209,6 +209,7 @@ function mountSurfacePlume(THREE, hostMesh, radius, normalArr, opts, disposables
  */
 export function applyMathematicalMoonRelief(THREE, geometry, radius, seed = 1) {
   if (!geometry?.attributes?.position) return;
+  if (geometry.userData?.moonReliefApplied) return;
   const pos = geometry.attributes.position;
   const v = new THREE.Vector3();
   const dir = new THREE.Vector3();
@@ -250,6 +251,7 @@ export function applyMathematicalMoonRelief(THREE, geometry, radius, seed = 1) {
   }
   pos.needsUpdate = true;
   geometry.computeVertexNormals();
+  geometry.userData = { ...(geometry.userData || {}), moonReliefApplied: true };
 }
 
 /**
@@ -270,14 +272,14 @@ export function attachExploreCelestialPhenomena(THREE, group, bodyMesh, spec, su
       : [[0.14, -0.96, 0.24], [-0.36, -0.88, -0.30], [0.42, 0.84, -0.32]];
     vents.forEach((norm, idx) => {
       updaters.push(mountSurfacePlume(THREE, bodyMesh, r, norm, {
-        plumeRadius: r * 0.14,
-        plumeHeight: r * (spec.parentId ? (0.85 - idx * 0.10) : (0.46 - idx * 0.06)),
+        plumeRadius: r * 0.12,
+        plumeHeight: r * (spec.parentId ? (0.68 - idx * 0.08) : (0.38 - idx * 0.05)),
         baseColor: '#a8e6ff',
         tipColor: '#eefaff',
-        particleCount: 34,
-        particleOpacity: 0.72,
+        particleCount: 28,
+        particleOpacity: 0.58,
         seed: seed + idx * 53,
-        spread: 2.5,
+        spread: 1.75,
       }, disposables));
     });
   }
@@ -291,26 +293,33 @@ export function attachExploreCelestialPhenomena(THREE, group, bodyMesh, spec, su
     ];
     vents.forEach((norm, idx) => {
       updaters.push(mountSurfacePlume(THREE, bodyMesh, r, norm, {
-        plumeRadius: r * 0.15,
-        plumeHeight: r * (0.48 + idx * 0.06),
+        plumeRadius: r * 0.12,
+        plumeHeight: r * (0.36 + idx * 0.05),
         baseColor: '#ff5d22',
         tipColor: '#ffd46e',
-        particleCount: 32,
-        particleOpacity: 0.68,
+        particleCount: 24,
+        particleOpacity: 0.52,
         seed: seed + 131 + idx * 41,
-        spread: 2.2,
+        spread: 1.55,
       }, disposables));
     });
   }
 
   // 3. Gas Giants -> Io Ionized Plasma Torus + Enceladus Outer E-Ring Ice Mist
   if (pType === 'gas') {
+    const gasColor = new THREE.Color(spec.color || 0x7ca4ff);
+    const isWarmGas = gasColor.r > gasColor.b * 1.18 || /hotjup|warm|amber/i.test(String(spec.id || ''));
+    const torusColor = isWarmGas
+      ? new THREE.Color('#ff964f').lerp(gasColor, 0.35)
+      : new THREE.Color('#7ca4ff').lerp(gasColor, 0.38);
     const torusR = r * (spec.ring ? 2.82 : 2.18);
-    const torusGeo = new THREE.TorusGeometry(torusR, torusR * 0.044, 18, 112);
+    const torusGeo = new THREE.TorusGeometry(torusR, torusR * (isWarmGas ? 0.028 : 0.036), 18, 112);
     const torusMat = new THREE.ShaderMaterial({
       uniforms: {
-        uColor: { value: new THREE.Color('#7ca4ff') },
+        uColor: { value: torusColor },
         uTime: { value: 0 },
+        uPlanetR: { value: r },
+        uSunDir: { value: sunDir.clone() },
       },
       transparent: true,
       blending: THREE.AdditiveBlending,
@@ -320,45 +329,58 @@ export function attachExploreCelestialPhenomena(THREE, group, bodyMesh, spec, su
         varying vec3 vNormalView;
         varying vec3 vView;
         varying vec2 vUv;
+        varying vec3 vWorldRel;
         void main() {
           vUv = uv;
           vNormalView = normalize(normalMatrix * normal);
           vec4 mv = modelViewMatrix * vec4(position, 1.0);
           vView = normalize(-mv.xyz);
+          vWorldRel = (modelMatrix * vec4(position, 1.0)).xyz - (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
           gl_Position = projectionMatrix * mv;
         }
       `,
       fragmentShader: `
         uniform vec3 uColor;
         uniform float uTime;
+        uniform float uPlanetR;
+        uniform vec3 uSunDir;
         varying vec3 vNormalView;
         varying vec3 vView;
         varying vec2 vUv;
+        varying vec3 vWorldRel;
         void main() {
           float facing = abs(dot(normalize(vNormalView), normalize(vView)));
           float wave = 0.78 + 0.22 * sin(vUv.x * 18.8495 + uTime * 0.55);
-          float soft = pow(facing, 1.75) * 0.085 * wave;
+          float b = dot(vWorldRel, normalize(uSunDir));
+          float c = dot(vWorldRel, vWorldRel) - uPlanetR * uPlanetR;
+          float disc = b * b - c;
+          float shadow = (b < 0.0 && disc > 0.0) ? mix(0.05, 1.0, 1.0 - smoothstep(0.0, uPlanetR * uPlanetR * 0.16, disc)) : 1.0;
+          float soft = pow(facing, 2.2) * ${isWarmGas ? '0.062' : '0.072'} * wave * shadow;
           if (soft < 0.003) discard;
-          gl_FragColor = vec4(uColor, soft);
+          gl_FragColor = vec4(uColor * shadow, soft);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }
       `,
     });
     const torus = new THREE.Mesh(torusGeo, torusMat);
-    if (Array.isArray(spec.ringTilt)) {
-      torus.rotation.set(spec.ringTilt[0] + 0.06, spec.ringTilt[1], spec.ringTilt[2], spec.ringTilt[3] || 'ZXY');
+    // group 在带环行星下已是局部赤道坐标系（XZ 为赤道面），直接绕 X 轴旋转 PI/2 与主星环严丝合缝同轴共面，避免双重叠加 ringTilt 歪斜
+    if (spec.ring) {
+      torus.rotation.set(Math.PI * 0.5, 0, 0);
     } else {
-      torus.rotation.x = Math.PI * 0.5 - 0.18;
+      torus.rotation.x = Math.PI * 0.5 - 0.16;
     }
     group.add(torus);
     disposables.push(torusGeo, torusMat);
-    updaters.push((elapsed) => { torusMat.uniforms.uTime.value = elapsed; });
+    updaters.push((elapsed, nextSun) => {
+      torusMat.uniforms.uTime.value = elapsed;
+      if (nextSun) torusMat.uniforms.uSunDir.value.copy(nextSun);
+    });
 
-    // Outer diffuse E-Ring Ice Halo beyond the main planetary ring
+    // Outer diffuse E-Ring Ice Halo beyond the main planetary ring (coplanar with main ring + real planet shadow)
     if (spec.ring) {
-      const eInner = r * 2.45;
-      const eOuter = r * 3.35;
+      const eInner = r * 2.46;
+      const eOuter = r * 3.25;
       const eGeo = new THREE.RingGeometry(eInner, eOuter, 128);
       const pos = eGeo.attributes.position;
       const uv = eGeo.attributes.uv;
@@ -366,70 +388,68 @@ export function attachExploreCelestialPhenomena(THREE, group, bodyMesh, spec, su
         const rr = Math.hypot(pos.getX(i), pos.getY(i));
         uv.setXY(i, (rr - eInner) / (eOuter - eInner), 0.5);
       }
+      const eTint = new THREE.Color('#a4dcfa').lerp(new THREE.Color(spec.color || 0x88b4d8), 0.35);
       const eMat = new THREE.ShaderMaterial({
-        uniforms: { uColor: { value: new THREE.Color('#a4dcfa') } },
+        uniforms: {
+          uColor: { value: eTint },
+          uPlanetR: { value: r },
+          uSunDir: { value: sunDir.clone() },
+        },
         transparent: true,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
         side: THREE.DoubleSide,
-        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        vertexShader: `
+          varying vec2 vUv;
+          varying vec3 vWorldRel;
+          void main(){
+            vUv = uv;
+            vWorldRel = (modelMatrix * vec4(position, 1.0)).xyz - (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
         fragmentShader: `
           uniform vec3 uColor;
+          uniform float uPlanetR;
+          uniform vec3 uSunDir;
           varying vec2 vUv;
+          varying vec3 vWorldRel;
           void main(){
             float bell = exp(-pow((vUv.x - 0.36) / 0.28, 2.0));
-            gl_FragColor = vec4(uColor, bell * 0.13);
+            float b = dot(vWorldRel, normalize(uSunDir));
+            float c = dot(vWorldRel, vWorldRel) - uPlanetR * uPlanetR;
+            float disc = b * b - c;
+            float shadow = (b < 0.0 && disc > 0.0) ? mix(0.06, 1.0, 1.0 - smoothstep(0.0, uPlanetR * uPlanetR * 0.14, disc)) : 1.0;
+            gl_FragColor = vec4(uColor * shadow, bell * 0.11 * shadow);
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
           }
         `,
       });
       const eMesh = new THREE.Mesh(eGeo, eMat);
-      if (Array.isArray(spec.ringTilt)) {
-        eMesh.rotation.set(spec.ringTilt[0], spec.ringTilt[1], spec.ringTilt[2], spec.ringTilt[3] || 'ZXY');
-      } else {
-        eMesh.rotation.x = -Math.PI * 0.42;
-      }
+      eMesh.rotation.set(Math.PI * 0.5, 0, 0);
       group.add(eMesh);
       disposables.push(eGeo, eMat);
-    }
-  }
-
-  // 4. Ice Giants -> Offset Tilted Polar Aurora Crown + Outer Epsilon Mist Halo
-  if (pType === 'iceGiant') {
-    for (const sign of [-1, 1]) {
-      const aurGeo = new THREE.RingGeometry(r * 0.24, r * 0.40, 48);
-      const aurMat = new THREE.MeshBasicMaterial({
-        color: sign > 0 ? 0x38f2c8 : 0x60c8ff,
-        transparent: true,
-        opacity: 0.30,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-        side: THREE.DoubleSide,
-      });
-      const aur = new THREE.Mesh(aurGeo, aurMat);
-      aur.position.set(sign * r * 0.14, sign * r * 0.96, 0);
-      aur.rotation.set(Math.PI * 0.5, 0, sign * 0.16);
-      bodyMesh.add(aur);
-      disposables.push(aurGeo, aurMat);
-      updaters.push((elapsed) => {
-        aurMat.opacity = 0.20 + 0.14 * Math.sin(elapsed * 2.2 + sign * 1.4);
+      updaters.push((_elapsed, nextSun) => {
+        if (nextSun) eMat.uniforms.uSunDir.value.copy(nextSun);
       });
     }
   }
 
-  // 5. Desert Canyon Worlds -> Solar-Atlas Rayleigh Twilight Redshift Atmosphere Shell
+  // 4. Ice Giants -> 磁极极光已由 planetary-atmosphere.js 的真球面贴合偏心极光壳统一承担，不再重复挂载悬空平圆片 RingGeometry
+
+  // 5. Desert Canyon Worlds -> Solar-Atlas Rayleigh Twilight Redshift Atmosphere Shell (BackSide 柔边，零硬边塑料壳)
   if (pType === 'desert') {
-    const atmoGeo = new THREE.SphereGeometry(r * 1.045, 42, 28);
+    const atmoGeo = new THREE.SphereGeometry(r * 1.062, 48, 32);
     const atmoMat = new THREE.ShaderMaterial({
       uniforms: {
         uSunDir: { value: sunDir.clone() },
-        uColor: { value: new THREE.Color('#e08a52') },
+        uColor: { value: new THREE.Color('#e28d56') },
       },
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
-      side: THREE.FrontSide,
+      side: THREE.BackSide,
       vertexShader: `
         varying vec3 vWorldN;
         varying vec3 vWorldPos;
@@ -448,20 +468,23 @@ export function attachExploreCelestialPhenomena(THREE, group, bodyMesh, spec, su
         void main() {
           vec3 N = normalize(vWorldN);
           vec3 V = normalize(cameraPosition - vWorldPos);
+          float vdn = clamp(abs(dot(N, V)), 0.0, 1.0);
+          float outerSoft = smoothstep(0.0, 0.24, vdn);
+          float rim = pow(1.0 - vdn, 3.2) * outerSoft;
           float ndl = dot(N, normalize(uSunDir));
-          float dayMask = smoothstep(-0.14, 0.38, ndl);
-          float twilight = exp(-pow((ndl + 0.02) / 0.16, 2.0)) * 0.42;
-          float rim = pow(1.0 - max(0.0, dot(N, V)), 3.2);
-          vec3 col = mix(uColor, vec3(1.0, 0.44, 0.18), twilight * 0.72);
-          float alpha = clamp(rim * dayMask * 0.54, 0.0, 0.62);
+          float dayMask = smoothstep(-0.18, 0.36, ndl);
+          float twilight = exp(-pow((ndl + 0.02) / 0.18, 2.0)) * 0.45;
+          vec3 col = mix(uColor, vec3(1.0, 0.48, 0.22), twilight * 0.65);
+          float alpha = clamp(rim * (0.015 + 0.56 * dayMask + 0.24 * twilight), 0.0, 0.52);
           if (alpha < 0.003) discard;
-          gl_FragColor = vec4(col, alpha);
+          gl_FragColor = vec4(col * alpha, alpha);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }
       `,
     });
     const atmoMesh = new THREE.Mesh(atmoGeo, atmoMat);
+    atmoMesh.renderOrder = 3;
     group.add(atmoMesh);
     disposables.push(atmoGeo, atmoMat);
     updaters.push((_elapsed, nextSun) => {
@@ -469,17 +492,18 @@ export function attachExploreCelestialPhenomena(THREE, group, bodyMesh, spec, su
     });
   }
 
-  // 6. Toxic Super-Greenhouse Worlds -> Titan-Style Photochemical Amber-Emerald Haze Shell
+  // 6. Toxic Super-Greenhouse Worlds -> Titan-Style Photochemical Amber-Emerald Haze Shell (BackSide 物理散射外晕，彻底消除硬绿胶皮套)
   if (pType === 'toxic') {
-    const hazeGeo = new THREE.SphereGeometry(r * 1.068, 42, 28);
+    const hazeGeo = new THREE.SphereGeometry(r * 1.078, 48, 32);
     const hazeMat = new THREE.ShaderMaterial({
       uniforms: {
         uSunDir: { value: sunDir.clone() },
         uTint: { value: new THREE.Color(spec.color || 0xc2a838) },
       },
       transparent: true,
+      blending: THREE.AdditiveBlending,
       depthWrite: false,
-      side: THREE.FrontSide,
+      side: THREE.BackSide,
       vertexShader: `
         varying vec3 vWorldN;
         varying vec3 vWorldPos;
@@ -498,19 +522,25 @@ export function attachExploreCelestialPhenomena(THREE, group, bodyMesh, spec, su
         void main() {
           vec3 N = normalize(vWorldN);
           vec3 V = normalize(cameraPosition - vWorldPos);
+          float vdn = clamp(abs(dot(N, V)), 0.0, 1.0);
+          // 外缘 vdn -> 0 平滑归零，靠近星球本体内侧柔亮起雾，绝无硬卡纸外框
+          float outerSoft = smoothstep(0.0, 0.28, vdn);
+          float limb = pow(1.0 - vdn, 2.8) * outerSoft;
+          float innerMist = pow(vdn, 2.2) * 0.16;
           float ndl = dot(N, normalize(uSunDir));
-          float day = smoothstep(-0.18, 0.44, ndl);
-          float rim = pow(1.0 - max(0.0, dot(N, V)), 2.25);
-          vec3 col = mix(uTint * 1.15, vec3(0.96, 0.72, 0.28), rim * 0.55);
-          float alpha = clamp((0.14 + rim * 0.58) * day, 0.0, 0.68);
-          if (alpha < 0.004) discard;
-          gl_FragColor = vec4(col, alpha);
+          float day = smoothstep(-0.20, 0.38, ndl);
+          float twilight = smoothstep(-0.18, 0.05, ndl) * (1.0 - smoothstep(0.05, 0.28, ndl));
+          vec3 col = mix(uTint * 1.05, vec3(0.96, 0.78, 0.34), twilight * 0.55 + (1.0 - vdn) * 0.22);
+          float alpha = clamp((limb * 1.05 + innerMist) * (0.015 + 0.52 * day + 0.22 * twilight), 0.0, 0.58);
+          if (alpha < 0.003) discard;
+          gl_FragColor = vec4(col * alpha, alpha);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }
       `,
     });
     const hazeMesh = new THREE.Mesh(hazeGeo, hazeMat);
+    hazeMesh.renderOrder = 3;
     group.add(hazeMesh);
     disposables.push(hazeGeo, hazeMat);
     updaters.push((_elapsed, nextSun) => {
@@ -527,96 +557,17 @@ export function attachExploreCelestialPhenomena(THREE, group, bodyMesh, spec, su
 }
 
 /**
- * Upgrade deep-space research outposts with our acclaimed ELYSANTHEM Pearl-Platinum-Champagne-Gold
- * sculptural geodesic relay rings & orbiting autonomous telemetry micro-shuttles!
- */
-export function enhanceOutpostElysanthemCrown(THREE, outpostGroup, radius = 14) {
-  const crownGroup = new THREE.Group();
-  crownGroup.name = 'Outpost_ElysanthemRelayCrown';
-
-  const pearlMat = new THREE.MeshStandardMaterial({
-    color: 0xf9f4ea,
-    emissive: new THREE.Color(0xffd888),
-    emissiveIntensity: 0.42,
-    metalness: 0.18,
-    roughness: 0.22,
-    envMapIntensity: 1.55,
-  });
-  const goldMat = new THREE.MeshStandardMaterial({
-    color: 0xffe29c,
-    emissive: new THREE.Color(0xffc95e),
-    emissiveIntensity: 1.95,
-    metalness: 0.85,
-    roughness: 0.16,
-  });
-  const platMat = new THREE.MeshStandardMaterial({
-    color: 0xd4dde8,
-    metalness: 0.86,
-    roughness: 0.20,
-  });
-
-  const outerRing = new THREE.Mesh(new THREE.TorusGeometry(radius * 1.12, radius * 0.032, 10, 64), pearlMat);
-  outerRing.rotation.set(Math.PI * 0.42, 0.22, 0.12);
-  const goldFillet = new THREE.Mesh(new THREE.TorusGeometry(radius * 1.15, radius * 0.010, 6, 64), goldMat);
-  goldFillet.rotation.copy(outerRing.rotation);
-
-  const innerRing = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.82, radius * 0.022, 8, 48), platMat);
-  innerRing.rotation.set(-Math.PI * 0.34, -0.42, 0.28);
-
-  // 3 sleek autonomous pearl-gold telemetry micro-shuttles orbiting the outpost
-  const shuttles = [];
-  const shuttleGeo = new THREE.ConeGeometry(radius * 0.038, radius * 0.14, 6);
-  shuttleGeo.rotateX(Math.PI * 0.5);
-  for (let i = 0; i < 3; i += 1) {
-    const sh = new THREE.Mesh(shuttleGeo, pearlMat);
-    const beacon = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.022, 6, 6), goldMat);
-    beacon.position.z = -radius * 0.06;
-    sh.add(beacon);
-    crownGroup.add(sh);
-    shuttles.push({
-      mesh: sh,
-      orbitR: radius * (1.28 + i * 0.14),
-      speed: (i % 2 === 0 ? 1 : -1) * (0.48 + i * 0.16),
-      phase: i * 2.1,
-      tilt: (i - 1) * 0.28,
-    });
-  }
-
-  crownGroup.add(outerRing, goldFillet, innerRing);
-  outpostGroup.add(crownGroup);
-
-  let t = 0;
-  return {
-    update(dt) {
-      t += dt;
-      outerRing.rotation.z += dt * 0.14;
-      goldFillet.rotation.z += dt * 0.14;
-      innerRing.rotation.z -= dt * 0.22;
-      for (const s of shuttles) {
-        const a = t * s.speed + s.phase;
-        const x = Math.cos(a) * s.orbitR;
-        const z = Math.sin(a) * s.orbitR;
-        const y = Math.sin(a * 1.5) * s.orbitR * s.tilt;
-        s.mesh.position.set(x, y, z);
-        const na = a + Math.sign(s.speed) * 0.05;
-        s.mesh.lookAt(Math.cos(na) * s.orbitR, Math.sin(na * 1.5) * s.orbitR * s.tilt, Math.sin(na) * s.orbitR);
-      }
-    },
-  };
-}
-
-/**
  * Concise astronomical phenomenon badge for any celestial body in the showcase directory.
  */
 export function getCelestialPhenomenonTag(spec) {
   if (!spec) return '深空探索目标';
   if (spec.isBlackHole || spec.id === 'bh-core') return '克尔视界 · 引力透镜光子环与吸积盘';
   if (spec.isPulsar) return '相对论双极喷流 · 89ms 磁星脉冲';
-  if (spec.isDysonAnchor) return '四重白玉戴森采能环 · 恒星能量提取';
+  if (spec.id === 'dys-ring') return '四组双弧戴森阵列 · 恒星能量采集';
   if (spec.isGate) return '24节远古星门 · 稳定虫洞奇点';
-  if (spec.isElysanthem) return '三叶测地线白玉环城 · φ 准晶星核';
-  if (spec.isStation && spec.isOutpost) return '珍珠白玉中继光环 · 自主巡检无人机';
-  if (spec.isStation) return '五悬臂议会主塔 · 28,000 km 旋转居住环';
+  if (spec.isElysanthem) return '三叶互锁环廊 · 深蓝双锥晶体';
+  if (spec.isOutpost) return '双弧观测塔 · 错层观星廊';
+  if (spec.isStation) return '双弧港 · 开放航道';
   if (spec.isStarAnchor) return '太阳光球米粒对流 · 等离子日珥磁拱';
   if (spec.isComet) return '冰蓝离子尾 + 暖白尘埃双尾 · 彗发升华';
   if (spec.isAsteroidBelt) return '3D 硅酸盐碎岩小行星带 · 共振轨道';

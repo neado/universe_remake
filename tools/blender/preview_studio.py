@@ -151,7 +151,10 @@ def setup_studio(opts):
         # 用线框叠加视图（Workbench 直接在渲染设置里开启快速阴影与边线轮廓）
         scene.display.shading.show_cavity = True
     else:
-        scene.render.engine = "BLENDER_EEVEE_NEXT"
+        try:
+            scene.render.engine = "BLENDER_EEVEE_NEXT"
+        except TypeError:
+            scene.render.engine = "BLENDER_EEVEE"
         scene.eevee.taa_render_samples = 16
         scene.view_settings.view_transform = "AgX"
 

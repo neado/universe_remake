@@ -25,13 +25,24 @@ const result = await build({
   metafile: true
 });
 await copyFile(resolve(root, 'index.html'), resolve(out, 'index.html'));
-// Copy lightweight Blender GLBs for chunked Web enhancement (standalone HTML keeps procedural fallback)
+// Copy lightweight Blender GLBs & Draco decoder for chunked Web enhancement (standalone HTML inlines ancient-stargate.glb directly)
 try {
-  const fpsSrc = resolve(root, 'assets/combat/fps-viewmodel.glb');
-  const fpsOutDir = resolve(out, 'assets/combat');
-  await mkdir(fpsOutDir, { recursive: true });
-  await copyFile(fpsSrc, resolve(fpsOutDir, 'fps-viewmodel.glb'));
-} catch { /* Optional GLB asset */ }
+  const combatOutDir = resolve(out, 'assets/combat');
+  await mkdir(combatOutDir, { recursive: true });
+  for (const name of ['fps-viewmodel.glb', 'ancient-stargate.glb']) {
+    try {
+      await copyFile(resolve(root, 'assets/combat', name), resolve(combatOutDir, name));
+    } catch { /* Optional GLB asset */ }
+  }
+} catch { /* Optional GLB directory */ }
+try {
+  const dracoSrcDir = resolve(root, 'node_modules/three/examples/jsm/libs/draco/gltf');
+  const dracoOutDir = resolve(out, 'assets/draco');
+  await mkdir(dracoOutDir, { recursive: true });
+  for (const name of ['draco_wasm_wrapper.js', 'draco_decoder.wasm']) {
+    await copyFile(resolve(dracoSrcDir, name), resolve(dracoOutDir, name));
+  }
+} catch { /* Optional Draco decoder */ }
 try {
   const solarOutDir = resolve(out, 'assets/solar');
   await mkdir(solarOutDir, { recursive: true });

@@ -181,7 +181,7 @@ export class FlightController {
   engageApproach(target) {
     if (!target || !target.position) return false;
     const radius = Math.max(2, target.radius ?? 16);
-    const standOff = Math.max(radius + 10, target.standOff ?? (radius * 2.4 + 18));
+    const standOff = Math.max(radius + 5, target.standOff ?? (radius * 1.55 + 10));
     this.autopilot = {
       active: true,
       targetId: target.id ?? 'target',
@@ -427,25 +427,37 @@ export class FlightController {
         this.coordBank = lerp(this.coordBank, desiredCoordBank, 1 - Math.exp(-dt * 6.8));
 
         // 6-DoF 线速度命令（按尺度自适应缩放）
-        const lateralLimit = Math.min(maxSpeed, Math.max(9.0, 9.5 * Math.sqrt(this.adaptiveScale)));
+        // 悬停微调、倒车和登陆艇沿用原来的速度曲线。深空侧推跟随前进上限。
+        const maneuverLimit = Math.min(maxSpeed, Math.max(9, 9.5 * Math.sqrt(this.adaptiveScale)));
+        const lateralLimit = fine || shuttleMode ? maneuverLimit : Math.max(maneuverLimit, maxSpeed * 0.83);
         const cruiseSpeed = baseCruise * this.adaptiveScale;
+        // 协调滚转只用于视觉；平移始终按飞船实际手动姿态计算，避免压坡改变横移方向。
+        const curBasis = basisFromYXZ(state.pitch, state.yaw, state.roll);
+        const curFwdSpeed = state.velocity.x * curBasis.forward.x
+          + state.velocity.y * curBasis.forward.y
+          + state.velocity.z * curBasis.forward.z;
+        let softBrake = false;
         let longitudinal = 0;
         if (fwdIn > 0) {
           longitudinal = Math.max(cruiseSpeed, maxSpeed);
         } else if (fwdIn < 0) {
-          longitudinal = -lateralLimit;
+          // 向前飞行中按 [S] 先平顺减速至悬停，不直接猛然倒飞；停稳后再按才柔和低速微调倒车
+          if (curFwdSpeed > 0.6) {
+            longitudinal = 0;
+            softBrake = true;
+          } else {
+            longitudinal = -maneuverLimit * 0.45;
+          }
         } else {
           longitudinal = cruiseSpeed;
         }
 
-        cmdLocalX = rightIn * lateralLimit;
-        cmdLocalY = upIn * lateralLimit;
-        cmdLocalZ = -longitudinal;
-        if (braking) {
-          cmdLocalX = 0;
-          cmdLocalY = 0;
-          cmdLocalZ = 0;
-        }
+        // 左右与升降共用一个圆形限幅，斜向输入不会在两个轴上各自取满速度。
+        const lateralSpeed = lateralLimit / Math.max(1, Math.hypot(rightIn, upIn));
+        const thrust = braking ? 0 : softBrake ? 0.5 : 1;
+        cmdLocalX = rightIn * lateralSpeed * thrust;
+        cmdLocalY = upIn * lateralSpeed * thrust;
+        cmdLocalZ = braking || softBrake ? 0 : -longitudinal;
 
         // 矢量限幅，防止斜向叠加超速
         const cmdLen = Math.hypot(cmdLocalX, cmdLocalY, cmdLocalZ);
@@ -458,14 +470,13 @@ export class FlightController {
       }
 
       // 将局部命令速度变换至世界坐标系并执行指数惯性阻尼
-      const totalRoll = state.roll + this.coordBank;
-      const basis = basisFromYXZ(state.pitch, state.yaw, totalRoll);
+      const basis = basisFromYXZ(state.pitch, state.yaw, state.roll);
       const worldCmdX = basis.right.x * cmdLocalX + basis.up.x * cmdLocalY - basis.forward.x * cmdLocalZ;
       const worldCmdY = basis.right.y * cmdLocalX + basis.up.y * cmdLocalY - basis.forward.y * cmdLocalZ;
       const worldCmdZ = basis.right.z * cmdLocalX + basis.up.z * cmdLocalY - basis.forward.z * cmdLocalZ;
 
       const isZeroCmd = Math.hypot(worldCmdX, worldCmdY, worldCmdZ) < 1e-4;
-      const velDamp = braking ? 16.0 : (isZeroCmd ? 6.5 : 7.8);
+      const velDamp = braking ? 16.0 : ((fwdIn < 0 && isZeroCmd) ? 13.5 : (isZeroCmd ? 6.5 : 7.8));
       const velBlend = 1 - Math.exp(-dt * velDamp);
 
       state.velocity.x = lerp(state.velocity.x, worldCmdX, velBlend);

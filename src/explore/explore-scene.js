@@ -1,4 +1,13 @@
+import { frostBraidGLSL } from '../scene/frost-inlay.js';
+import { createOuterMaterial, resolveOuterSurface } from '../scene/outer-worlds.js';
+import { createWorldMaterial, resolveWorldSurface } from '../scene/exoplanet-surfaces.js';
+import { createMilkyWayDisk } from '../scene.js';
+import { buildStarCatalog } from '../star-catalog.js';
+import { createElysanthemGatePortalMaterial } from './stargate-portal-shader.js';
+import { createStellarSphereMaterial } from '../scene/extreme-wonders.js';
+import { harbourHalfWidth, harbourPoint, harbourScale, pierAngles } from './harbour.js';
 import * as THREE from 'three';
+import { createShipWarpEffects } from '../scene/ship-warp-effects.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
@@ -6,13 +15,17 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import {
-  createSciFiFacadeAtlas,
   createOrbitalSpaceEnv,
   createFresnelGlazingMaterial,
-  populateOrbitalPortCity,
+  installPortLights,
+  buildPortCityBatches,
 } from './orbital-port-city.js';
+import { createRefractiveStarCore } from './refractive-star-core.js';
+import { createDiamondStarCore } from './diamond-star-core.js';
+import { createFiligreeStarCore } from './filigree-star-core.js';
 import { StarshipInteriorBridge } from './starship-interior-bridge.js';
 import { FlightController } from './flight-controller.js';
+import { getStoredGpuPowerPreference } from '../utils/gpu-preference.js';
 import {
   DIVE_MODES,
   getSystemDefaultDive,
@@ -21,11 +34,17 @@ import {
   getBodyShowcaseMeta,
   sampleBodyShowcase,
 } from './cinematic-dives.js';
+import {
+  approachDistance, arrivalDistance, BRAKE_EXPONENT, OPEN_APPROACH, RING_APPROACH, STREAK_SECONDS, WarpFraming,
+} from './warp-framing.js';
+import { createElysanthemDysonArray } from './dyson-array-elysanthem.js';
+import { applyPearlShellDetail } from './pearl-shell.js';
+import { createInnerWarpBeacon } from './elysanthem-transit.js';
+import { createShuttleFallback, finishServiceModel, portMaterial } from './elysanthem-design.js';
 import { WarpCosmosField } from './warp-cosmos.js';
 import {
   attachExploreCelestialPhenomena,
   applyMathematicalMoonRelief,
-  enhanceOutpostElysanthemCrown,
   getCelestialPhenomenonTag,
 } from './celestial-phenomena.js';
 import { RESONANCE_BEACON_SPECS, buildHomeportResonanceBeacons, ExploreArchiveStore } from './resonance-beacons.js';
@@ -35,10 +54,13 @@ import {
   createDynamicCloudShell,
   createAtmosphereLimbShell,
   createPolarAuroraShell,
-  PLANET_DYNAMIC_CLOUD_SHADOW_GLSL,
   getAnimatedPlanetUniformsPatch,
 } from './planetary-atmosphere.js';
-import { createHarmonicInnerWallMaterial } from './ring-biosphere-layout.js';
+import { createHarmonicInnerWallMaterial, prepareRingTerrain } from './ring-biosphere-layout.js';
+import { buildSpaceportTraffic } from './spaceport-traffic.js';
+import { VoyagerGrandTour, WarpCoordinateModal } from './voyager-grand-tour.js';
+import { RingRailTourController } from './ring-rail-tour.js';
+import { buildRingWondersPhenomena } from './ring-wonders-phenomena.js';
 
 let _sharedGltfLoader = null;
 function getSharedGLTFLoader() {
@@ -60,208 +82,14 @@ function getSharedGLTFLoader() {
   return _sharedGltfLoader;
 }
 
-export const STAR_SYSTEMS = [
-  {
-    id: 'imperial-core',
-    name: '帝国核心 · Coruscant Sector',
-    spectral: 'G2V 暖白恒星 · 轨道殖民城市与多行星核心星系',
-    distanceLy: '0.0 LY',
-    starPos: [-980, 140, -1080],
-    starRadius: 192,
-    keyLightPos: [-960, 180, -820],
-    starColor: 0xfff2dc,
-    coronaColor: 0xd9822b,
-    opticalStar: true,
-    summary: '暖白主星统领广域核心星系：近轨灼热熔岩星、宜居带新科洛桑都市星与五悬臂神堡、宽阔主小行星带、远轨带环气态巨星与蔚蓝冰巨星按拟真比例错落公转。',
-    wonders: [
-      { id: 'imp-star', name: '帝国主序恒星', kind: 'G2V 暖白主序星', pos: [-980, 140, -1080], radius: 192, color: 0xfff2dc, isStarAnchor: true, desc: '为帝国核心星系提供稳定光热的 G2V 主序恒星。' },
-      { id: 'imp-ecum', name: '新科洛桑都市星', kind: '轨道都市行星', planetType: 'ecumenopolis', pos: [365.3, -142.0, -461.6], radius: 420, systemScale: 0.038, planetStarPos: [-980, 140, -1080], color: 0x1e3a5f, hasOrbitalRing: false, desc: '严格按真实太阳光切割的温柔晨昏线，暗面铺满紧随晨昏线展开的 Voronoi 蛛网城市主干道与星点枢纽。', encounter: { title: '帝国轨道空管频道', prompt: '轨道殖民城市主控塔向探索旗舰发送深空出港许可，是否同步全港航道交通遥测？', choices: ['接入殖民港交通遥测 (+150 数据)', '维持静默出港观察'] } },
-      { id: 'imp-station', name: '阿特拉斯神堡星港', kind: '五悬臂神堡轨道都市与自转离心环', pos: [-12, 5, -152], radius: 62, color: 0xeef3f9, isStation: true, warmStation: true, showHoloGates: false, desc: '中央碧蓝水景环托起高耸白金双峰议会主塔，向外舒展五条摩天楼灯海城市悬臂并环绕 360° 封闭自转离心重力居住环。' },
-      { id: 'imp-elysanthem', name: 'Elysanthem · 准晶环城圣殿', kind: '三叶测地线数学环城与黄金分割星核', pos: [-245, 28, -95], radius: 64, color: 0xfde68a, isElysanthem: true, showHoloGates: false, desc: '由三条零穿模交替互锁的三叶测地线环带与中央 L1–L4 黄金分割 φ≈1.618 多层开放式准晶发光星核构筑的数学环城奇观。', encounter: { title: 'Elysanthem 准晶共振信标', prompt: '测地线环带探测到中心四层星形多面体核心正以 φ 黄金比率谐波脉动，是否同步采集准晶光谱与拓扑曲率数据？', choices: ['采集准晶光谱谐波 (+220 数据)', '校准环带测地线航向'] } },
-      { id: 'imp-inner-lava', name: '赫菲斯托斯内星', kind: '近轨熔岩岩石行星', planetType: 'lava', planetVariant: 0, pos: [-1490, 118, -740], radius: 11.5, color: 0xea580c, desc: '紧邻主星内轨的高温熔岩世界，表面裂谷喷涌橘红岩浆。' },
-      { id: 'imp-desert', name: '赤沙边防行星', kind: '荒漠大峡谷行星', planetType: 'desert', pos: [-1840, 82, -1620], radius: 14.0, color: 0xc96b38, desc: '帝国中轨干燥沙海行星，遍布风蚀峡谷与采矿基地。' },
-      { id: 'imp-moon', name: '苍白要塞卫星', kind: '环形山灰岩伴生卫星', planetType: 'moon', parentId: 'imp-desert', pos: [-1792, 92, -1586], radius: 3.1, color: 0x9aa3b2, desc: '布满古老撞击环形山与放射状溅射纹的帝国高轨天然卫星。' },
-      { id: 'imp-belt', name: '核心外缘小行星带', kind: '3D 硅酸盐小行星环带', isAsteroidBelt: true, pos: [-980, 132, -1080], innerR: 1520, outerR: 1880, count: 440, tilt: [0.06, 0.04, -0.05], color: 0x7a7670, desc: '环绕核心星系中远轨的宽阔小行星采矿带。' },
-      { id: 'imp-gas', name: '奥林匹斯带环巨星', kind: '多涡旋带环气态巨星', planetType: 'gas', ring: true, pos: [-2940, 96, -120], radius: 32.0, color: 0x4b638f, ringTilt: [-Math.PI * 0.41, 0.14, 0.28, 'ZXY'], ringShadowStrength: 0.25, desc: '镇守核心星系西侧外轨的庞大带环气态巨行星。' },
-      { id: 'imp-gas-moon', name: '奥林匹斯冰霜卫星', kind: '裂纹冰壳伴生卫星', planetType: 'ice', parentId: 'imp-gas', pos: [-2842, 108, -44], radius: 4.2, color: 0x93c5fd, desc: '在奥林匹斯带环巨星光环外侧稳定公转的冰壳卫星。' },
-      { id: 'imp-icegiant', name: '外缘蔚蓝冰巨星', kind: '带环海王星式冰巨星', planetType: 'iceGiant', ring: true, pos: [1120, 185, -3420], radius: 28.5, color: 0x38bdf8, ringTilt: [-Math.PI * 0.36, 0.25, 0.18, 'ZXY'], ringShadowStrength: 0.26, desc: '位于帝国核心外圈轨道的深蓝冰巨星，表面高速甲烷急流清晰可辨。' },
-      { id: 'imp-comet', name: '帝国巡礼长尾彗星', kind: '双尾活跃周期彗星', isComet: true, pos: [-2420, 320, -1480], radius: 5.5, tailLen: 185, color: 0x7dd3fc, desc: '周期掠过核心星系上空的明亮冰蓝双尾彗星。' },
-    ],
-  },
-  {
-    id: 'carina-pillars',
-    name: '船底座星域 · Carina Giant',
-    spectral: 'B2IV 蓝白亚巨星 · 多环气态巨星与丰富行星系',
-    distanceLy: '118.4 LY',
-    starPos: [0, 16, -260],
-    starRadius: 196,
-    keyLightPos: [0, 48, -180],
-    starColor: 0xfff0d6,
-    coronaColor: 0xd9822b,
-    hasDustLane: true,
-    summary: '炽亮 B2IV 主星统领广域行星系与宽阔主小行星带：气态巨星携环外双卫星巡行外轨，近轨熔岩、荒漠行星、毒气外星与掠空双尾彗星层层展开。',
-    wonders: [
-      { id: 'car-star', name: '船底座主星', kind: 'B2IV 炽白亚巨星', pos: [0, 16, -260], radius: 196, color: 0xfff0d6, isStarAnchor: true, desc: '光度惊人的船底座星域中心恒星，驱动庞大行星系统。' },
-      { id: 'car-lava', name: '炽核焦岩内星', kind: '近轨构造熔岩行星', planetType: 'lava', planetVariant: 1, pos: [-540, 8, 120], radius: 12.0, color: 0xea580c, desc: '距主星最近的高温裂壳行星，昼面遍布炽热岩浆河。' },
-      { id: 'car-desert-far', name: '赤铁荒漠行星', kind: '荒漠大峡谷行星', planetType: 'desert', pos: [880, -14, 240], radius: 14.5, color: 0xc2592c, desc: '赭红沙海与深切构造峡谷交错的干燥荒漠世界。' },
-      { id: 'car-belt', name: '船底座主小行星带', kind: '3D 碎岩小行星环带', isAsteroidBelt: true, pos: [0, 14, -260], innerR: 1380, outerR: 1740, count: 460, tilt: [0.05, -0.04, 0.04], color: 0x7a756c, desc: '横亘内外行星带之间的宽阔 3D 碎岩小行星带。' },
-      { id: 'car-gas', name: '船底座带环气态巨星', kind: '多涡旋带环气态巨星', planetType: 'gas', pos: [1760, 22, -1580], radius: 34.0, color: 0x3b4d7a, ring: true, ringTilt: [-Math.PI * 0.435, 0.04, 0.42, 'ZXY'], ringShadowStrength: 0.22, desc: '广域纬向云带与大型反气旋风暴交织，外环呈现宽窄不一的丝绸纹理并被球体本影利落切断。', encounter: { title: '卡西尼环缝本影扫描', prompt: '在光环暗影区内侧检测到高纯度冰晶折射波，是否深入扫描环缝密度？', choices: ['发射 1px 高频扫描波束', '维持长焦观测姿态'] } },
-      { id: 'car-ice-moon', name: '冰裂纹伴生卫星', kind: '潮汐冻结水冰卫星', planetType: 'ice', parentId: 'car-gas', pos: [1666, 8, -1502], radius: 4.8, color: 0x9bbbd4, desc: '环绕带环气态巨星光环外侧公转的冰裂卫星，表面布满蓝色张裂冰沟。', encounter: { title: '冰壳应力脉冲测绘', prompt: '冰卫星背光侧存在微弱羽流喷发，是否同步测绘次表层雷达剖面？', choices: ['扫描断裂冰原', '继续巡航观测'] } },
-      { id: 'car-rock-moon', name: '卡西尼灰岩外卫星', kind: '环形山灰岩卫星', planetType: 'moon', parentId: 'car-gas', pos: [1882, 34, -1668], radius: 3.8, color: 0x9aa4b2, desc: '在气态巨星光环外缘稳定公转的粗糙陨坑外卫星。' },
-      { id: 'car-outpost', name: '环带科研前哨站', kind: '深空射电科研前哨站', pos: [-1120, 48, -1180], radius: 14, color: 0x94a3b8, isStation: true, isOutpost: true, showHoloGates: false, desc: '部署在星域北侧外轨的高增益射电监测站。' },
-      { id: 'car-icegiant', name: '湛蓝远轨冰巨星', kind: '带环海王星式冰巨星', planetType: 'iceGiant', ring: true, pos: [-2680, -28, 620], radius: 29.0, color: 0x2563eb, ringTilt: [-Math.PI * 0.38, 0.22, -0.26, 'ZXY'], ringShadowStrength: 0.28, desc: '位于外圈深寒轨道的宝石蓝带环冰巨星。' },
-      { id: 'car-toxic', name: '琥珀毒雾外行星', kind: '浓雾毒气行星', planetType: 'toxic', pos: [1180, 32, 2940], radius: 15.5, color: 0xa3a832, desc: '远轨道翻涌着厚重金黄硫磺风暴的温室行星。' },
-      { id: 'car-comet', name: '船底座长尾冰彗星', kind: '双尾活跃周期彗星', isComet: true, pos: [-1480, 260, 820], radius: 5.6, tailLen: 190, color: 0x7dd3fc, desc: '受蓝巨星太阳风吹拂出笔直冰蓝离子尾与柔和暖白尘埃尾的深空彗星。' },
-    ],
-  },
-  {
-    id: 'gargantua-bh',
-    name: '克尔黑洞奇点 · Gargantua',
-    spectral: '旋转黑洞 · 多普勒增亮吸积盘与深渊行星系',
-    distanceLy: '842.0 LY',
-    starPos: [0, 12, -260],
-    keyLightPos: [-40, 48, -190],
-    starColor: 0xffedd5,
-    coronaColor: 0xf97316,
-    isBlackHole: true,
-    summary: '旋转黑洞视界与炽烈吸积盘主宰辽阔引力深渊，洛希碎岩带、裂壳熔岩星、冰洋时间膨胀星、硫雾外星与外轨观测哨站共同构成极端相对论星系。',
-    wonders: [
-      { id: 'bh-core', name: '卡冈图雅奇点', kind: '克尔旋转黑洞', pos: [0, 12, -260], radius: 255, color: 0xf97316, isDysonAnchor: true, desc: '事件视界吞噬一切光线，弯曲光子环在吸积盘衬托下极其锐利。', encounter: { title: '事件视界时间膨胀', prompt: '吸积盘内缘传出规律量子回波，是否记录引力透镜光谱？', choices: ['记录引力透镜光谱', '保持安全轨道距离'] } },
-      { id: 'bh-belt', name: '洛希碎岩陨石带', kind: '3D 引力潮汐碎岩环带', isAsteroidBelt: true, pos: [0, 10, -260], innerR: 680, outerR: 920, count: 420, tilt: [0.14, 0.08, -0.09], color: 0x6b645c, desc: '在洛希极限边缘公转的数百块不规则暗岩碎块。' },
-      { id: 'bh-lava', name: '穆斯塔法裂壳星', kind: '构造破碎玄武岩熔岩星', planetType: 'lava', planetVariant: 0, pos: [1180, -18, 220], radius: 14.5, color: 0xea580c, desc: '黑洞引力潮汐撕裂冷硬黑曜玄武岩地壳，构造板块接缝透出深渊级橘红岩浆火脉。' },
-      { id: 'bh-moon', name: '潮汐灰岩卫星', kind: '环形山陨坑卫星', planetType: 'moon', parentId: 'bh-lava', pos: [1126, -24, 256], radius: 3.1, color: 0x8e95a3, desc: '受黑洞与熔岩星双重潮汐拉扯的灰岩陨坑卫星。' },
-      { id: 'bh-ice', name: '米勒潮汐冰洋星', kind: '裂纹冰洋行星', planetType: 'ice', planetVariant: 2, pos: [-1460, 28, -1160], radius: 14.0, color: 0x7cb6e8, desc: '处在强时间膨胀轨道上的冰洋世界，表面潮汐冰裂缝纵横交错。' },
-      { id: 'bh-toxic-far', name: '硫雾深渊伴星', kind: '浓雾毒气伴生行星', planetType: 'toxic', pos: [-2140, -26, 580], radius: 16.0, color: 0xb4a428, desc: '笼罩在浓厚琥珀硫磺毒雾云带中的极端温室气态外层行星。' },
-      { id: 'bh-gas', name: '深渊带环气态巨星', kind: '暗金带环气态巨星', planetType: 'gas', ring: true, pos: [2120, 38, -2140], radius: 32.5, color: 0x5c4d6e, ringTilt: [-Math.PI * 0.42, -0.18, 0.30, 'ZXY'], ringShadowStrength: 0.24, desc: '在黑洞外围稳定公转的大型带环气态巨星。' },
-      { id: 'bh-outpost', name: '视界引力波哨站', kind: '相对论科研前哨站', pos: [520, 62, 1340], radius: 14, color: 0x94a3b8, isStation: true, isOutpost: true, showHoloGates: false, desc: '悬浮在安全引力井外缘的引力波干涉监测哨站。' },
-      { id: 'bh-outer-belt', name: '暗物质外缘碎石带', kind: '外圈残骸陨石带', isAsteroidBelt: true, pos: [0, 12, -260], innerR: 2560, outerR: 2920, count: 380, tilt: [-0.07, 0.11, 0.05], color: 0x57534e, desc: '黑洞引力捕获的外层远古星体碎屑环带。' },
-    ],
-  },
-  {
-    id: 'dyson-horizon',
-    name: '卡尔达肖夫 II · 戴森阵列',
-    spectral: 'F2V 炽焰恒星 · 巨型戴森采集架构与完整行星系',
-    distanceLy: '64.2 LY',
-    starPos: [0, 16, -260],
-    starRadius: 178,
-    keyLightPos: [0, 48, -180],
-    starColor: 0xffe4b5,
-    coronaColor: 0xd9621a,
-    hasDyson: true,
-    summary: '巨型四环戴森采集集群包络中心炽焰恒星，向外数千单位依次展开焦土峡谷星、熔岩内星、宽阔采矿小行星带、寒冰结晶星、带环赫利俄斯巨星与能源中继前哨。',
-    wonders: [
-      { id: 'dys-ring', name: '戴森采集集群', kind: 'II 型文明恒星巨构', pos: [0, 16, -260], radius: 295, color: 0x38bdf8, isDysonAnchor: true, desc: '四道百公里级非重子合金巨环包络中心恒星，源源不断抽取恒星能源。' },
-      { id: 'dys-desert', name: '焦土峡谷内行星', kind: '荒漠大峡谷行星', planetType: 'desert', pos: [660, 8, 180], radius: 13.0, color: 0xc86432, desc: '紧邻戴森内轨的高温赭红沙丘行星，纵贯赤道的巨型构造大峡谷深不见底。' },
-      { id: 'dys-lava', name: '炽壳熔岩伴星', kind: '构造破碎熔岩行星', planetType: 'lava', planetVariant: 0, pos: [-960, -16, -780], radius: 11.8, color: 0xea580c, desc: '受内轨高热辐射炙烤的火山裂谷岩石行星。' },
-      { id: 'dys-belt', name: '戴森采矿碎岩主带', kind: '3D 金属小行星环带', isAsteroidBelt: true, pos: [0, 14, -260], innerR: 1380, outerR: 1740, count: 480, tilt: [0.08, -0.05, 0.04], color: 0x857d72, desc: '为戴森工程提供海量重金属原料的宽阔 3D 金属小行星带。' },
-      { id: 'dys-ice', name: '寒冰前哨结晶星', kind: '欧罗巴裂纹冰晶行星', planetType: 'ice', planetVariant: 1, pos: [1760, -14, -1420], radius: 14.5, color: 0x7cb6e8, desc: '多层纵横交错的木卫二式张裂冰沟与晶莹冻结高原，薄大气顺着恒星侧光照沿自然溶入真空。' },
-      { id: 'dys-moon', name: '霜岩采矿卫星', kind: '环形山灰岩卫星', planetType: 'moon', parentId: 'dys-ice', pos: [1710, 6, -1374], radius: 3.1, color: 0x9ca7b8, desc: '环绕寒冰前哨结晶星公转的高轨重金属采矿卫星。' },
-      { id: 'dys-gas', name: '赫利俄斯带环巨星', kind: '琥珀带环气态巨星', planetType: 'gas', ring: true, pos: [-2340, 28, 720], radius: 33.0, color: 0x8c5a3c, ringTilt: [-Math.PI * 0.40, 0.18, -0.22, 'ZXY'], ringShadowStrength: 0.25, desc: '盘踞戴森星系外轨的巨型气态行星，作为星际燃料补给枢纽。' },
-      { id: 'dys-gas-moon', name: '赫利俄斯冰霜卫星', kind: '裂纹冰壳伴生卫星', planetType: 'ice', parentId: 'dys-gas', pos: [-2232, 38, 796], radius: 4.4, color: 0x93c5fd, desc: '环绕赫利俄斯带环巨星光环外侧公转的冰壳燃料采集卫星。' },
-      { id: 'dys-icegiant', name: '蔚蓝外缘冰巨星', kind: '海王星式带环冰巨星', planetType: 'iceGiant', ring: true, pos: [1080, -24, 2940], radius: 28.5, color: 0x0284c7, ringTilt: [-Math.PI * 0.36, -0.22, 0.24, 'ZXY'], ringShadowStrength: 0.28, desc: '位于星系最外层的深蓝高速甲烷风暴冰巨星。' },
-      { id: 'dys-outpost', name: '能源中继前哨站', kind: '戴森能量传输中继站', pos: [-620, 48, 860], radius: 14, color: 0x94a3b8, isStation: true, isOutpost: true, showHoloGates: false, desc: '负责接收戴森阵列定向微波束并向星际航道中继能源的轨道站。' },
-      { id: 'dys-comet', name: '炽阳掠空冰彗星', kind: '双尾活跃冰彗星', isComet: true, pos: [1680, 260, 1120], radius: 5.5, tailLen: 185, color: 0xbae6fd, desc: '冲向内星系时拖出绚丽双尾的深空周期彗星。' },
-    ],
-  },
-  {
-    id: 'cygnus-binary',
-    name: '密近双星吸积 · Cygnus X-1',
-    spectral: 'M1III 红巨星 + O9V 蓝巨星 · 双星吸积行星系',
-    distanceLy: '42.6 LY',
-    starPos: [0, 18, -260],
-    keyLightPos: [0, 56, -160],
-    starColor: 0x93c5fd,
-    coronaColor: 0x0284c7,
-    isBinaryAccretion: true,
-    summary: '红蓝密近双星撕扯出磁约束吸积流，广域外围公转着灼热潮汐火山星、双星观测前哨、硫云温室巨星、荒漠伴星、深蓝冰巨星与掠日双尾彗星。',
-    wonders: [
-      { id: 'bin-stars', name: '天鹅座密近双星', kind: '红巨星 + 蓝巨星吸积双星', pos: [0, 18, -260], radius: 228, color: 0x93c5fd, isStarAnchor: true, desc: '红巨星外层等离子体源源不断向蓝巨星倾泻形成炽烈吸积桥。' },
-      { id: 'bin-station', name: '双星观测前哨', kind: '硬表面射电科研前哨站', pos: [-680, 42, 340], radius: 16, color: 0x94a3b8, isStation: true, isOutpost: true, showHoloGates: false, desc: '耐热隔热罩、三具高增益抛物面射电天线与超几何尖碑组成的深空科研观测哨站。' },
-      { id: 'bin-lava', name: '灼热潮汐火山星', kind: '火山灰覆壳熔岩行星', planetType: 'lava', planetVariant: 1, pos: [920, -14, 380], radius: 14.0, color: 0xf97316, desc: '浓厚火山灰带覆盖玄武岩丘陵，在红蓝双星照耀下显露集中熔岩湖与炽烈边界。' },
-      { id: 'bin-moon', name: '焦岩潮汐卫星', kind: '环形山灰岩卫星', planetType: 'moon', parentId: 'bin-lava', pos: [972, 2, 418], radius: 3.0, color: 0x94a3b8, desc: '在双星复杂引力场中公转的焦黑环形山卫星。' },
-      { id: 'bin-belt', name: '双星潮汐碎岩带', kind: '3D 碎岩小行星环带', isAsteroidBelt: true, pos: [0, 16, -260], innerR: 1460, outerR: 1820, count: 440, tilt: [-0.09, 0.07, 0.05], color: 0x71717a, desc: '在双星共振轨道外缘形成的宽阔碎岩小行星带。' },
-      { id: 'bin-toxic', name: '硫云温室巨星', kind: '浓雾毒气行星', planetType: 'toxic', pos: [-1840, 22, -1420], radius: 16.0, color: 0xa3b838, desc: '高空翻涌着厚重金黄与硫磺绿毒气风暴带的极端行星。' },
-      { id: 'bin-desert', name: '双影红沙行星', kind: '荒漠大峡谷行星', planetType: 'desert', pos: [2180, -20, -1380], radius: 14.2, color: 0xc96432, desc: '地表投射出红蓝双色阴影的壮观荒漠世界。' },
-      { id: 'bin-icegiant', name: '天鹅座带环冰巨星', kind: '海王星式带环冰巨星', planetType: 'iceGiant', ring: true, pos: [-1380, -28, 2580], radius: 31.0, color: 0x2563eb, ringTilt: [-Math.PI * 0.41, 0.20, 0.24, 'ZXY'], ringShadowStrength: 0.26, desc: '吸收蓝巨星高能冷光而泛着电光蔚蓝的带环冰巨星。' },
-      { id: 'bin-comet', name: '双星掠日长尾彗星', kind: '双尾冰尘彗星', isComet: true, pos: [1120, 280, -1980], radius: 5.5, tailLen: 185, color: 0x93c5fd, desc: '在蓝巨星强辐射压下绽放出长长青蓝离子尾的周期彗星。' },
-    ],
-  },
-  {
-    id: 'ancient-gate',
-    name: '猎户座远古星门 · Orion Gate',
-    spectral: 'B1Ia 蓝超巨星 · 远古超空间星门与多行星枢纽',
-    distanceLy: '256.0 LY',
-    starPos: [0, 16, -260],
-    starRadius: 204,
-    keyLightPos: [0, 56, -160],
-    starColor: 0xe0f2fe,
-    coronaColor: 0x38bdf8,
-    hasSupernova: true,
-    summary: '璀璨蓝超巨星照耀猎户座辽阔枢纽：24 分节远古超空间星门扼守内轨咽喉，外围分布古沙遗迹星、宽阔碎冰带、欧罗巴 II 冰洋星与深蓝带环巨星。',
-    wonders: [
-      { id: 'ori-star', name: '猎户座蓝超巨星', kind: 'B1Ia 蓝白超巨星', pos: [0, 16, -260], radius: 204, color: 0xe0f2fe, isStarAnchor: true, desc: '释放刺目蓝白星光的古老超巨星。' },
-      { id: 'ori-gate', name: '远古超空间星门', kind: '百公里级超级巨构', pos: [-780, 18, 360], radius: 34, color: 0x38bdf8, isGate: true, desc: '24 段非重子合金旋转巨环维持着稳定虫洞奇点。', encounter: { title: '远古星门频率共鸣', prompt: '星门节点依次亮起，是否向虫洞门面发送低功率亚空间握手信号？', choices: ['发送亚空间握手信号', '记录星门拓扑坐标'] } },
-      { id: 'ori-desert', name: '古沙遗迹内星', kind: '荒漠大峡谷伴生行星', planetType: 'desert', pos: [880, -18, -680], radius: 13.5, color: 0xb85d34, desc: '布满红色沙海与古老风蚀岩层的干涸荒漠行星。' },
-      { id: 'ori-belt', name: '猎户座冰岩主带', kind: '3D 冰岩小行星环带', isAsteroidBelt: true, pos: [0, 14, -260], innerR: 1360, outerR: 1720, count: 460, tilt: [0.06, 0.05, -0.05], color: 0x7c8ca3, desc: '散布着远古舰船残骸与晶化碎冰的宽阔小行星带。' },
-      { id: 'ori-ice', name: '欧罗巴 II · 冰洋巨星', kind: '覆冰深海极光行星', planetType: 'ice', planetVariant: 2, pos: [1920, -10, 620], radius: 15.2, color: 0x94d2f6, desc: '开阔深幽冻海与破裂冰盖交织，极地带微泛冷青极光。' },
-      { id: 'ori-moon', name: '霜晶伴行卫星', kind: '环形山灰岩卫星', planetType: 'moon', parentId: 'ori-ice', pos: [1864, 12, 668], radius: 3.2, color: 0x9fb2c7, desc: '环绕欧罗巴 II 公转的古老陨坑卫星。' },
-      { id: 'ori-gas', name: '星门守望气态巨星', kind: '带环蓝紫气态巨星', planetType: 'gas', ring: true, pos: [-2260, 28, -1580], radius: 34.0, color: 0x3b4d7a, ringTilt: [-Math.PI * 0.42, 0.14, -0.26, 'ZXY'], ringShadowStrength: 0.24, desc: '庞大冰环在蓝超巨星照射下闪烁银辉的气态巨行星。' },
-      { id: 'ori-icegiant', name: '深蓝带环冰巨星', kind: '海王星式带环冰巨星', planetType: 'iceGiant', ring: true, pos: [820, 26, 2980], radius: 30.0, color: 0x2563eb, ringTilt: [-Math.PI * 0.38, -0.22, 0.28, 'ZXY'], ringShadowStrength: 0.28, desc: '泛着宝石蓝高速纬向云带与纤细冰晶外环的远轨冰巨星。' },
-      { id: 'ori-comet', name: '星门掠空冰彗星', kind: '双尾活跃彗星', isComet: true, pos: [-1680, 280, 1480], radius: 5.6, tailLen: 190, color: 0x7dd3fc, desc: '划过远古星门外侧的明亮双尾周期彗星。' },
-    ],
-  },
-  {
-    id: 'arrakis-dune',
-    name: '沙丘荒漠星域 · Arrakis Rift',
-    spectral: 'K1V 暖橙恒星 · 带环沙丘星与多行星荒漠星系',
-    distanceLy: '174.5 LY',
-    starPos: [0, 16, -260],
-    starRadius: 180,
-    keyLightPos: [0, 48, -180],
-    starColor: 0xffd7a8,
-    coronaColor: 0xea580c,
-    summary: '炽热暖橙恒星照耀广域荒漠星系：近轨焦熔行星、带环阿拉基斯大峡谷星携赤岩卫星、赭石主小行星带、翡翠毒雾外星、沙暴巨星与掠空彗星交相辉映。',
-    wonders: [
-      { id: 'arr-star', name: '卡诺珀斯暖橙恒星', kind: 'K1V 暖橙主序星', pos: [0, 16, -260], radius: 180, color: 0xffd7a8, isStarAnchor: true, desc: '将整片荒漠星域染上琥珀金光的暖橙恒星。' },
-      { id: 'arr-lava', name: '炽沙熔岩内星', kind: '近轨熔岩行星', planetType: 'lava', planetVariant: 0, pos: [-620, 8, 160], radius: 11.5, color: 0xea580c, desc: '紧邻暖橙恒星的炽热硅酸盐熔岩行星。' },
-      { id: 'arr-desert', name: '阿拉基斯大峡谷星', kind: '带环荒漠大峡谷行星', planetType: 'desert', ring: true, pos: [1080, -12, 340], radius: 15.0, color: 0xd96b38, ringTilt: [-Math.PI * 0.40, 0.16, -0.26, 'ZXY'], ringShadowStrength: 0.26, desc: '无垠赭红沙海、深邃赤铁大裂谷、极地干冰白冠与细碎岩尘环带构成的沙丘奇观。', encounter: { title: '大峡谷低空测绘', prompt: '在赤道万公里大峡谷底部监测到周期性沙暴电磁脉冲，是否启动高频穿透雷达？', choices: ['测绘大峡谷地貌 (+180 数据)', '维持高轨巡航'] } },
-      { id: 'arr-moon', name: '赤岩陨坑卫星', kind: '环形山灰岩卫星', planetType: 'moon', parentId: 'arr-desert', pos: [1018, 6, 392], radius: 3.1, color: 0x9c8c7e, desc: '环绕阿拉基斯大峡谷星光环外侧公转的干爽粗糙撞击环形山卫星。' },
-      { id: 'arr-belt', name: '赭石小行星采矿带', kind: '3D 碎岩小行星环带', isAsteroidBelt: true, pos: [0, 14, -260], innerR: 1520, outerR: 1880, count: 460, tilt: [0.07, -0.05, 0.05], color: 0x8a735e, desc: '环绕荒漠星系中轨的数百块旋转硅酸盐碎岩。' },
-      { id: 'arr-toxic', name: '翡翠毒雾外巨星', kind: '浓雾毒气行星', planetType: 'toxic', pos: [-2160, 22, -1380], radius: 16.0, color: 0x8ea832, desc: '厚重琥珀金与硫磺绿浓雾层层翻卷的高压温室世界。' },
-      { id: 'arr-gas', name: '沙暴带环气态巨星', kind: '金褐带环气态巨星', planetType: 'gas', ring: true, pos: [2280, 26, -1680], radius: 33.0, color: 0x9a6438, ringTilt: [-Math.PI * 0.43, -0.15, 0.24, 'ZXY'], ringShadowStrength: 0.24, desc: '拥有宽大尘埃环带与巨型反气旋风暴的气态行星。' },
-      { id: 'arr-ice', name: '远轨冰原结晶星', kind: '欧罗巴裂纹冰晶行星', planetType: 'ice', planetVariant: 1, pos: [-1120, -20, 2860], radius: 14.0, color: 0x7cb6e8, desc: '位于暖橙星系雪线之外的静谧冰裂行星。' },
-      { id: 'arr-comet', name: '沙海掠空冰彗星', kind: '双尾活跃彗星', isComet: true, pos: [1220, 260, 1780], radius: 5.5, tailLen: 190, color: 0xbae6fd, desc: '划过荒漠星域上空的明亮双尾冰彗星。' },
-    ],
-  },
-  {
-    id: 'vela-pulsar',
-    name: '船帆座脉冲星遗迹 · Vela Pulsar',
-    spectral: '高速中子脉冲星 · 相对论喷流与残骸行星系',
-    distanceLy: '936.0 LY',
-    starPos: [0, 16, -260],
-    keyLightPos: [0, 56, -160],
-    starColor: 0xcffafe,
-    coronaColor: 0x06b6d4,
-    isPulsarSystem: true,
-    summary: '超致密中子脉冲星高速旋转并喷射双极相对论蓝白喷流，外围数千单位环绕超新星残骸碎岩带、焦壳熔岩星、翡翠浓雾星、深渊海王冰巨星与脉冲监测前哨。',
-    wonders: [
-      { id: 'vela-ns', name: '船帆座脉冲中子星', kind: '相对论双极喷流脉冲星', isPulsar: true, pos: [0, 16, -260], radius: 155, color: 0x38bdf8, desc: '超致密磁星每秒高速自转，沿磁极喷射贯穿星云的炽烈电光蓝白相对论喷流。', encounter: { title: '脉冲星周期校时', prompt: '接收到极其稳定的 89 毫秒电磁脉冲信标，是否同步全舰星际导航原子钟？', choices: ['校准跃迁导航时钟 (+200 数据)', '保持静默观测'] } },
-      { id: 'vela-belt', name: '超新星残骸内带', kind: '3D 碎岩小行星环带', isAsteroidBelt: true, pos: [0, 14, -260], innerR: 720, outerR: 980, count: 440, tilt: [-0.12, 0.08, 0.08], color: 0x64748b, desc: '古超新星爆发遗留的高速公转碎岩环带。' },
-      { id: 'vela-lava', name: '脉冲炙烤熔岩星', kind: '裂壳熔岩行星', planetType: 'lava', planetVariant: 1, pos: [-1180, -14, 320], radius: 12.8, color: 0xf97316, desc: '在脉冲星高能辐射风暴下地壳持续熔融的焦黑行星。' },
-      { id: 'vela-toxic', name: '泰坦翡翠浓雾星', kind: '浓雾毒气行星', planetType: 'toxic', pos: [1680, -14, 240], radius: 15.2, color: 0x65a338, desc: '被超厚翡翠硫磺与琥珀浓云严密包裹的高压毒气行星，厚重的大气散射出幽绿金辉。' },
-      { id: 'vela-moon', name: '辐射霜裂卫星', kind: '环形山灰岩卫星', planetType: 'moon', parentId: 'vela-toxic', pos: [1626, 8, 286], radius: 3.1, color: 0x8ca0b3, desc: '在脉冲星高能辐射下伤痕累累的灰岩陨坑小卫星。' },
-      { id: 'vela-icegiant', name: '深渊海王冰巨星', kind: '带环海王星式冰巨星', planetType: 'iceGiant', ring: true, pos: [1120, 26, -2680], radius: 31.0, color: 0x0284c7, ringTilt: [-Math.PI * 0.42, 0.24, -0.20, 'ZXY'], ringShadowStrength: 0.28, desc: '远景呈现深邃孔雀蓝纬向急流与大暗斑风暴的带环冰巨星。' },
-      { id: 'vela-ice', name: '遗迹冻海冰晶星', kind: '欧罗巴裂纹冰晶行星', planetType: 'ice', planetVariant: 0, pos: [-2280, 18, -1520], radius: 14.0, color: 0x7dd3fc, desc: '在超新星残骸冷光下晶莹透蓝的冰封外行星。' },
-      { id: 'vela-outpost', name: '脉冲校时科研前哨', kind: '深空原子钟校时哨站', pos: [-540, 48, 1280], radius: 14, color: 0x94a3b8, isStation: true, isOutpost: true, showHoloGates: false, desc: '依托脉冲星毫秒信号为全星域提供基准校时的深空哨站。' },
-      { id: 'vela-comet', name: '残骸带掠空彗星', kind: '双尾活跃冰彗星', isComet: true, pos: [1640, 260, 1520], radius: 5.6, tailLen: 190, color: 0x67e8f9, desc: '被脉冲星强风吹出笔直青蓝离子尾的深空彗星。' },
-    ],
-  },
-];
+import { STAR_SYSTEMS } from './explore-systems-catalog.js';
+export { STAR_SYSTEMS };
 
 export class ExploreScene {
-  constructor(canvas, { starshipUrl = null, shuttleUrl = null, stationUrl = null, stargateUrl = null, frigateUrl = null, colonyFleetUrl = null, outpostUrl = null, colonyComplexUrl = null, portDockArmUrl = null, portBearingHubUrl = null, elysanthemUrl = null, biosphereTerrain = null, onStateChange = null } = {}) {
+  constructor(canvas, { renderer, ledger, initialSystemId, starshipUrl = null, shuttleUrl = null, stationUrl = null, stargateUrl = null, frigateUrl = null, colonyFleetUrl = null, outpostUrl = null, colonyComplexUrl = null, elysanthemUrl = null, onStateChange = null } = {}) {
     this.canvas = canvas;
     this.starshipUrl = starshipUrl;
+    this.carrierPending = Boolean(starshipUrl);
     this.shuttleUrl = shuttleUrl;
     this.stationUrl = stationUrl;
     this.stargateUrl = stargateUrl;
@@ -269,13 +97,10 @@ export class ExploreScene {
     this.colonyFleetUrl = colonyFleetUrl;
     this.outpostUrl = outpostUrl;
     this.colonyComplexUrl = colonyComplexUrl;
-    this.portDockArmUrl = portDockArmUrl;
-    this.portBearingHubUrl = portBearingHubUrl;
     this.elysanthemUrl = elysanthemUrl;
-    this.biosphereTerrain = biosphereTerrain;
     this.onStateChange = onStateChange;
 
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    this.renderer = renderer ?? new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: getStoredGpuPowerPreference() });
     this._webglContextLost = false;
     this._diveExitTransition = null;
     canvas.addEventListener('webglcontextlost', (e) => {
@@ -293,12 +118,31 @@ export class ExploreScene {
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x000103);
 
-    // Camera modes: 'cruise' (40 deg telephoto), 'flyby' (low lateral close-up), 'scenic' (hide fleet)
-    this.cameraMode = 'cruise';
-    this.scenicDist = 4.6;
-    this.scenicYaw = 0.52;
-    this.scenicPitch = 0.22;
+    // Camera modes: 'chase' (fixed third-person behind ship), 'cruise' (offset cinematic), 'bridge', 'flyby', 'system', 'galaxy', 'scenic'
+    this.cameraMode = 'chase';
+    this.chaseDist = 19.5;
+    this.chaseLookYaw = 0;
+    this.chaseLookPitch = 0;
+    this._chaseLookIdle = 0;
+    this._scaleGateTicks = 0;
+    this._scaleGateDir = null;
+    this._scaleGateTarget = null;
+    this._scaleGateLastMs = 0;
+    this.scaleGateHint = null;
+    this.scenicDist = 6.8;
+    this.scenicYaw = -0.48;
+    this.scenicPitch = 1.49;
     this.scenicAutoPhase = 0;
+    this.intraWarp = null;
+    this.shipCloseInspect = false;
+    this.closeInspectPreset = 'ribbon';
+    this.closeInspectDist = 1.55;
+    this.closeInspectYaw = 0.52;
+    this.closeInspectPitch = 0.24;
+    this._ringMegaKeyLight = null;
+    this._ringMegaBounceLight = null;
+    this._ringMegaWarmRim = null;
+    this._ringTodColorTmp = new THREE.Color();
     this.qualityMode = (window.innerWidth <= 720) ? 'perf' : 'high';
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.qualityMode === 'perf' ? 1.0 : 1.5));
 
@@ -339,17 +183,38 @@ export class ExploreScene {
     this.trafficGroup = null;
     this.trafficAgents = [];
     this.trafficTime = 0;
+    this.spaceportTraffic = null;
+    this.ringRailTour = new RingRailTourController(THREE);
+    this.voyagerTour = new VoyagerGrandTour(THREE).attach(this.scene);
+    this.warpCinema = new WarpCoordinateModal();
+    this.ringWondersPhenomena = null;
+    this.ringAirMotes = null;
+    this.systemDetailNodes = [];
+    this.starfieldOpacityUniform = { value: 1.0 };
+    this._spaceportAnchor = new THREE.Vector3(-12, 5, -152);
     this.colonyShotOverride = null;
+    const gateOrigin = new THREE.Vector3(120, 42, 165);
+    const transitHub = new THREE.Vector3(-12, 5, -152);
+    const gateFwd = transitHub.clone().sub(gateOrigin).normalize();
+    const gateRight = new THREE.Vector3().crossVectors(gateFwd, new THREE.Vector3(0, 1, 0)).normalize();
+    const gateUp = new THREE.Vector3().crossVectors(gateRight, gateFwd).normalize();
     this.undockState = {
       active: false,
       t: 0,
-      dur: 10.5,
-      berthOrigin: new THREE.Vector3(-24, -11, -118),
-      berthFwd: new THREE.Vector3(-0.33, 0.22, 0.92).normalize(),
-      berthRight: new THREE.Vector3(0.94, 0.05, 0.33).normalize(),
-      berthUp: new THREE.Vector3(-0.02, 0.97, -0.22).normalize(),
-      endPos: new THREE.Vector3(-8.0, -2.5, 16.0),
-      endYaw: -0.20,
+      dur: 11.5,
+      stage: null,
+      berthOrigin: gateOrigin.clone(),
+      berthFwd: gateFwd.clone(),
+      berthRight: gateRight.clone(),
+      berthUp: gateUp.clone(),
+      gateOrigin,
+      transitHub,
+      gateFwd,
+      gateRight,
+      gateUp,
+      endPos: gateOrigin.clone().addScaledVector(gateFwd, 124.0),
+      endYaw: Math.atan2(-gateFwd.x, -gateFwd.z),
+      endPitch: Math.asin(THREE.MathUtils.clamp(gateFwd.y, -0.5, 0.5)),
     };
     this.exhaustMotes = null;
     this.exhaustMoteData = [];
@@ -361,7 +226,7 @@ export class ExploreScene {
     this.flightEuler = new THREE.Euler(0, 0, 0, 'YXZ');
     this.flightAttitude = new THREE.Quaternion();
     this.flightVelocity = new THREE.Vector3();
-    this.flightCommand = new THREE.Vector3();
+    this.chaseStep = new THREE.Vector3();
     this.flightRemainder = 0;
     this.previousFlightPos = new THREE.Vector3();
     this.flightRenderOffset = new THREE.Vector3();
@@ -388,7 +253,7 @@ export class ExploreScene {
     this.ringBearingMeshes = [];
     this.ringLodState = { tier: 'micro', camDist: 0, mesoVisible: true, microVisible: true, bearingVisible: true, bearingOpacity: 0.24 };
     this.celestialAssetReport = {
-      atlasStation: { loaded: false, meshes: 0, hasCentrifugeRing: false },
+      atlasStation: { loaded: false, meshes: 0, hasTwinArcs: false },
       ancientStargate: { loaded: false, meshes: 0, hasInnerGoldRing: false, hasOuterGoldRing: false },
       researchOutpost: { loaded: false, meshes: 0 },
       colonyFleet: { loaded: false, meshes: 0, parts: [] },
@@ -421,9 +286,12 @@ export class ExploreScene {
     this.warpState = 'idle';
     this.warpTimer = 0;
     this.warpTargetId = null;
+    this.warpFrame = new WarpFraming();
+    this.warpAnchor = null;
+    this.warpOffset = new THREE.Vector3();
 
     this.scanTimer = 0;
-    this.archiveStore = new ExploreArchiveStore();
+    this.archiveStore = new ExploreArchiveStore(undefined, null, ledger);
     this.discoveredIds = new Set(this.archiveStore.getDiscoveredWonders());
     this.resonanceController = null;
     this.onResonanceTrigger = null;
@@ -439,7 +307,7 @@ export class ExploreScene {
     this.scene.add(this.systemGroup);
     this.scene.add(this.shipGroup);
 
-    // 三尺度宏观漫游状态（星系全景 system + 3D 四旋臂银河河系 galaxy）
+    // 三尺度宏观漫游状态（星系全景 system + 银河系 galaxy）
     this.orbitGuideGroup = null;
     this.sysOrbitCenter = new THREE.Vector3(0, 0, -240);
     this.sysOrbitYaw = 0.36;
@@ -450,6 +318,7 @@ export class ExploreScene {
     this.cruiseRigIndex = 0;
     this.cruiseSideBias = 2.6;
     this.galaxyGroup = new THREE.Group();
+    this.galaxyRoutes = new THREE.Group();
     this.galaxyGroup.visible = false;
     this.galaxyNodes = [];
     this.galaxySpinGroup = null;
@@ -469,11 +338,10 @@ export class ExploreScene {
     this.telescopeTarget = null;
     this.scene.add(this.deepUniverseGroup);
 
-    this.currentSystemId = STAR_SYSTEMS[0].id;
+    this.currentSystemId = initialSystemId ?? STAR_SYSTEMS[0].id;
     this.wonderMeshes = [];
     this.animatedObjects = [];
     this.shuttleTracks = [];
-    this.distanceUniforms = [];
     this.warpGlowMats = [];
     this.plumeUniforms = null;
     this.plumeMeshes = [];
@@ -502,15 +370,36 @@ export class ExploreScene {
     this.colonyStationGroup = null;
 
     this.#setupLights();
-    this.#setupSpaceIBL();
+    // The port supplies its own environment before the first draw. Avoid
+    // generating and immediately discarding another full prefiltered map.
+    if (this.currentSystemId !== 'imperial-core') this.#setupSpaceIBL();
     this.#setupHullAtlas();
     this.#setupDeepSpace();
     this.#setupDeepUniverse();
-    this.#setupGalaxyMap();
+    this._galaxyMapReady = false;
+    this.#setupAtmoDiveFx();
+    const prepareDisk = () => {
+      if (!this._galaxyMapReady) {
+        this.#setupGalaxyMap();
+        this._galaxyMapReady = true;
+        this.#updateGalaxyCurrentHighlight();
+      }
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(prepareDisk, { timeout: 2400 });
+    else setTimeout(prepareDisk, 900);
     this.#setupShipTools();
     this.#setupBridgeInterior();
     this.#loadFleetAssets();
     this.loadSystem(this.currentSystemId);
+    // A direct link can receive V before the carrier GLB has decoded.
+    const launchFx = [
+      this.warpCosmos.group, this.warpRift, this.warpBolts,
+      this.warpBowShock, this.atmoDiveFx.group, this.parallaxDust, this.exhaustMotes,
+    ];
+    this.#primeShaders([...launchFx, this.hyperspaceTunnel, this.starfield, this.warpExitRing], false);
+    // Even unlit shaders get distinct program keys for the port light count.
+    if (this.currentSystemId === 'imperial-core') this.#primeShaders(launchFx, true);
+    else this.#primeShaders(this.wonderMeshes.map(({ mesh }) => mesh.userData.rockInst).filter(Boolean), true);
 
     window.addEventListener('resize', () => this.resize());
   }
@@ -587,6 +476,9 @@ export class ExploreScene {
 
     const rt = pmrem.fromScene(envScene, 0.032);
     this.scene.environment = rt.texture;
+    // Reuse the compiled blur passes and the scratch cube at the same
+    // resolution. Recreating them in the middle of a return blocks the GPU.
+    this._orbitalSpaceEnv = createOrbitalSpaceEnv(THREE, this.renderer, pmrem);
     pmrem.dispose();
   }
 
@@ -943,20 +835,29 @@ export class ExploreScene {
             vec3 q = vec3(qx, qy, 0.5 * (qx + qy));
             float cloudMacro = fbm(d * 3.2 + q * 1.65);
             float cloudFine = fbm(d * 7.2 + q * 2.1);
-            float planeDist = abs(dot(d, uAxis) + (q.x - 0.5) * 0.55);
-            float ribbon = smoothstep(0.92, 0.06, planeDist);
-            float cloudMask = smoothstep(0.30, 0.78, cloudMacro * 0.76 + ribbon * 0.42);
-            float darkDust = smoothstep(0.52, 0.86, fbm(d * 8.6 - q * 1.4));
+            // Procedural sky: separate the broad stellar halo from the narrow dust lane.
+            float latitude = dot(d, uAxis) + (q.x - 0.5) * 0.24;
+            float planeDist = abs(latitude);
+            float galacticBand = exp(-pow(planeDist / 0.22, 2.0));
+            float greatRift = exp(-pow(abs(latitude - 0.025 + (q.y - 0.5) * 0.08) / 0.059, 2.0)) * smoothstep(0.32, 0.76, fbm(d * 9.5 + q * 1.8));
+            float dustFilaments = smoothstep(0.46, 0.82, fbm(d * 10.2 - q * 1.6));
+            float cloudMask = galacticBand * smoothstep(0.26, 0.78, cloudMacro * 0.82 + cloudFine * 0.35);
 
-            vec3 deepNight = mix(vec3(0.0012, 0.0028, 0.0095), uColorA * 0.045, 0.55);
-            vec3 nebCol = mix(uColorA * 0.24, uColorB * 0.34, smoothstep(0.28, 0.74, cloudFine + (q.y - 0.5) * 0.4));
-            float goldRim = smoothstep(0.54, 0.82, cloudFine) * smoothstep(0.35, 0.72, cloudMacro) * (1.0 - darkDust * 0.6);
-            nebCol += uAccent * goldRim * 0.26;
-            nebCol *= (1.0 - darkDust * 0.68);
+            vec3 deepNight = vec3(0.0005, 0.0008, 0.0018);
+            vec3 milkWarm = mix(vec3(0.055, 0.068, 0.098), vec3(0.115, 0.096, 0.078), smoothstep(0.32, 0.78, cloudFine));
+            vec3 dustColor = mix(uColorA, uColorB, smoothstep(0.28, 0.68, cloudFine));
+            vec3 nebCol = mix(milkWarm, dustColor * 0.21, 0.42);
+            nebCol += uAccent * smoothstep(0.58, 0.88, cloudFine) * galacticBand * 0.085;
+            float ridge = smoothstep(.49, .72, cloudFine) * (1.0 - smoothstep(.02, .16, planeDist));
+            nebCol += vec3(.024, .036, .060) * ridge;
+            vec3 opticalDepth = vec3(.86, 1.08, 1.36) * (1.95 * greatRift + .85 * dustFilaments);
+            nebCol *= exp(-opticalDepth);
 
-            // 电离发光星团亮核
-            float coreGlow = pow(max(0.0, cloudMacro * ribbon), 3.2) * (1.0 - darkDust * 0.5) * 0.22;
-            vec3 finalSky = deepNight + (nebCol * cloudMask + (uColorB + uAccent * 0.4) * coreGlow) * uIntensity;
+            // 极克制的银心暖微光与微弱星团雾
+            float coreGlow = pow(max(0.0, cloudMacro * galacticBand), 3.8) * (1.0 - greatRift * 0.8) * 0.11;
+            float wisps = noise(d * 78.0 + q * 15.0 + cloudFine * 12.0);
+            nebCol *= 0.91 + 0.18 * wisps;
+            vec3 finalSky = deepNight + (nebCol * cloudMask + mix(vec3(0.14, 0.12, 0.09), uColorB, 0.35) * coreGlow) * min(1.0, uIntensity * 0.82);
             gl_FragColor = vec4(finalSky, 1.0);
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
@@ -967,38 +868,80 @@ export class ExploreScene {
     this.skyDome = skyDome;
     this.scene.add(skyDome);
 
-    // 2. Pinpoint High-Contrast Magnitude Starfield (1200 crisp stars, 92% tiny 1.0-1.8px pinpoints)
-    const count = 1200;
+    // 2. NASA 真实天文摄影级黑体光谱星场（8600 颗幂律星等针尖星 + 银道面微聚密 + 极少数亮星细锐光学衍射芒）
+    const count = 8600;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     const sizes = new Float32Array(count);
-    const palette = [[0.72, 0.86, 1.0], [0.96, 0.98, 1.0], [1.0, 0.92, 0.78], [1.0, 0.78, 0.62]];
+    const mags = new Float32Array(count);
+    // 真实 O/B/A/F/G/K/M 黑体辐射恒星色温谱
+    const palette = [
+      [0.64, 0.79, 1.00], // B 蓝白
+      [0.82, 0.90, 1.00], // A 冰白
+      [0.98, 0.98, 1.00], // F 纯白
+      [1.00, 0.95, 0.86], // G 暖白
+      [1.00, 0.85, 0.66], // K 琥珀
+      [1.00, 0.70, 0.52], // M 橙红
+    ];
     for (let i = 0; i < count; i += 1) {
-      const r = 14000 + Math.random() * 7500;
+      const r = 15000 + Math.random() * 8500;
       const th = Math.random() * Math.PI * 2;
-      const ph = Math.acos(2 * Math.random() - 1);
-      positions[i * 3] = r * Math.sin(ph) * Math.cos(th);
-      positions[i * 3 + 1] = r * Math.cos(ph);
-      positions[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+      // 约 38% 恒星轻微聚集于倾斜银道面，模拟真实深空背景星密度分布
+      let cosPh = 2 * Math.random() - 1;
+      if (i % 5 < 2) {
+        const gSpread = (Math.random() + Math.random() + Math.random() - 1.5) * 0.28;
+        cosPh = THREE.MathUtils.clamp(gSpread, -0.98, 0.98);
+      }
+      const sinPh = Math.sqrt(Math.max(0, 1 - cosPh * cosPh));
+      let sx = r * sinPh * Math.cos(th);
+      let sy = r * cosPh;
+      let sz = r * sinPh * Math.sin(th);
+      if (i % 5 < 2) {
+        // 银道面倾角旋转约 58°
+        const tilt = 1.02;
+        const ny = sy * Math.cos(tilt) - sz * Math.sin(tilt);
+        const nz = sy * Math.sin(tilt) + sz * Math.cos(tilt);
+        sy = ny; sz = nz;
+      }
+      positions[i * 3] = sx;
+      positions[i * 3 + 1] = sy;
+      positions[i * 3 + 2] = sz;
       const c = palette[Math.floor(Math.random() * palette.length)];
-      const isBright = i % 13 === 0;
-      const br = isBright ? (0.85 + Math.random() * 0.15) : (0.28 + Math.random() * 0.42);
+      // 幂律星等：绝大多数是极暗极细的针尖星，仅 ~1.8% 为高亮主星
+      const uMag = Math.pow(Math.random(), 3.6);
+      const isHeroStar = uMag > 0.94;
+      const br = isHeroStar ? (0.92 + uMag * 0.25) : (0.14 + uMag * 0.68);
       colors[i * 3] = c[0] * br; colors[i * 3 + 1] = c[1] * br; colors[i * 3 + 2] = c[2] * br;
-      sizes[i] = isBright ? (2.2 + Math.random() * 1.4) : (1.0 + Math.random() * 0.8);
+      sizes[i] = isHeroStar ? (4.8 + (uMag - 0.94) * 48.0) : (1.2 + uMag * 2.35);
+      mags[i] = uMag;
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+    geo.setAttribute('aMag', new THREE.BufferAttribute(mags, 1));
     this.starfield = new THREE.Points(geo, new THREE.ShaderMaterial({
+      uniforms: { uOpacity: this.starfieldOpacityUniform },
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true,
-      vertexShader: `attribute float aSize; varying vec3 vColor; void main(){ vColor = color; gl_PointSize = aSize; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+      vertexShader: `attribute float aSize; attribute float aMag; varying vec3 vColor; varying float vMag; void main(){ vColor = color; vMag = aMag; gl_PointSize = aSize; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
       fragmentShader: `
+        uniform float uOpacity;
         varying vec3 vColor;
+        varying float vMag;
         void main(){
-          float d = length(gl_PointCoord - 0.5) * 2.0;
-          if(d > 1.0) discard;
-          gl_FragColor = vec4(vColor, exp(-d * d * 5.2));
+          vec2 p = gl_PointCoord - 0.5;
+          float d = length(p) * 2.0;
+          if (d > 1.0) discard;
+          float core = exp(-d * d * (vMag > 0.94 ? 18.0 : 6.8));
+          float spikes = 0.0;
+          if (vMag > 0.94) {
+            float sx = exp(-abs(p.y) * 34.0) * exp(-abs(p.x) * 4.2);
+            float sy = exp(-abs(p.x) * 34.0) * exp(-abs(p.y) * 4.2);
+            spikes = (sx + sy) * 0.42 * smoothstep(0.86, 0.99, vMag);
+          }
+          float alpha = clamp(core + spikes, 0.0, 1.0) * uOpacity;
+          if (alpha < 0.004) discard;
+          gl_FragColor = vec4(vColor, alpha);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }
@@ -1107,34 +1050,6 @@ export class ExploreScene {
     this.hyperspaceTunnel.visible = false;
     this.scene.add(this.hyperspaceTunnel);
 
-    // 远端温和银灰折射孔径（无死白爆闪）
-    this.warpHorizonUniforms = { uTime: { value: 0 }, uOpacity: { value: 0 } };
-    this.warpHorizonCore = new THREE.Mesh(
-      new THREE.PlaneGeometry(46, 46),
-      new THREE.ShaderMaterial({
-        uniforms: this.warpHorizonUniforms,
-        transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
-        vertexShader: `varying vec2 vUv; void main(){ vUv = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-        fragmentShader: `
-          uniform float uTime; uniform float uOpacity; varying vec2 vUv;
-          void main(){
-            float r = length(vUv);
-            float ang = atan(vUv.y, vUv.x) - uTime * 1.4;
-            float ripples = 0.78 + 0.22 * sin(r * 22.0 - uTime * 6.0 + sin(ang * 4.0));
-            float ring = exp(-abs(r - 0.22) * 16.0) * 0.72;
-            float core = exp(-r * 6.5) * 0.48;
-            float edge = smoothstep(1.0, 0.35, r);
-            vec3 col = mix(vec3(0.28, 0.34, 0.44), vec3(0.84, 0.88, 0.94), clamp(core + ring, 0.0, 1.0));
-            gl_FragColor = vec4(col, clamp((core + ring * ripples) * edge * uOpacity * 0.72, 0.0, 0.68));
-            #include <tonemapping_fragment>
-            #include <colorspace_fragment>
-          }
-        `,
-      }),
-    );
-    this.warpHorizonCore.visible = false;
-    this.scene.add(this.warpHorizonCore);
-
     // 舰首银灰微折射激波壳
     this.warpBowUniforms = { uTime: { value: 0 }, uOpacity: { value: 0 } };
     this.warpBowShock = new THREE.Mesh(
@@ -1165,8 +1080,9 @@ export class ExploreScene {
     this.shipGroup.add(this.warpBowShock);
 
     this.warpRimLight = new THREE.PointLight(0x94a3b8, 0, 48);
-    this.warpRimLight.position.set(0, 3.5, -5.5);
-    this.shipGroup.add(this.warpRimLight);
+    // Keep the same light slots in the overview and at launch. Changing the
+    // count forces a new program for every lit material in the departure shot.
+    this.scene.add(this.warpRimLight);
 
     this.warpRiftUniforms = { uTime: { value: 0 }, uCharge: { value: 0 } };
     this.warpRift = new THREE.Mesh(
@@ -1461,31 +1377,67 @@ export class ExploreScene {
         model.add(ribbonPivot);
         this.starshipRingPivot = ribbonPivot;
         model.traverse((o) => {
+          if (o.name === 'Core_CrystalFacets' && o.isMesh) {
+            o.material = new THREE.MeshPhysicalMaterial({
+              color: 0x98bccd,
+              transparent: true,
+              opacity: 0.16,
+              depthWrite: false,
+              roughness: 0.21,
+              flatShading: true,
+              clearcoat: 0.7,
+            });
+            o.renderOrder = 1;
+            this.quasicrystalCoreParts.crystal = o;
+          }
           if (o.name && o.name.startsWith('Starship_Ribbon_')) {
             this.starshipRibbons.push(o);
           } else if (o.name === 'Core_Shell_Outer') this.quasicrystalCoreParts.outer = o;
           else if (o.name === 'Core_Star_Mid') this.quasicrystalCoreParts.mid = o;
           else if (o.name === 'Core_Star_Inner') this.quasicrystalCoreParts.inner = o;
           else if (o.name === 'Core_Singularity') this.quasicrystalCoreParts.singularity = o;
+          else if (o.name === 'Core_HaloRing') this.quasicrystalCoreParts.halo = o;
           else if (o.name === 'Core_Rays') this.quasicrystalCoreParts.rays = o;
           else if (o.name === 'Core_IonGimbal_A') this.quasicrystalCoreParts.gimbalA = o;
           else if (o.name === 'Core_IonGimbal_B') this.quasicrystalCoreParts.gimbalB = o;
 
           if (o.isMesh && o.material) {
             const mName = o.material.name || '';
-            const isRibbonMesh = Boolean(o.name && o.name.startsWith('Starship_Ribbon_'));
+            const oName = o.name || '';
+            const isRibbonMesh = oName.startsWith('Starship_Ribbon_');
+            const isCoreMesh = oName.startsWith('Core_');
+
+            // 隐藏多余的零散装饰/窗口短条子网格，确保缎带 100% 纯净无白色 dash 杂点
+            if (!isRibbonMesh && !isCoreMesh && !mName.includes('Starship_PearlSilk') && !mName.includes('CoreGlow') && !mName.includes('RayGlow') && !mName.includes('GoldFrame')) {
+              o.visible = false;
+              return;
+            }
+            // 星核对称化：隐藏过密交错的内层杂线与陀螺环，仅保留干净对称的外层星芒 + 1 层内嵌星 + 12 尖端星点 + 纯净核点
+            if (oName === 'Core_Star_Inner' || oName === 'Core_IonGimbal_A' || oName === 'Core_IonGimbal_B') {
+              o.visible = false;
+              return;
+            }
+
             if (isRibbonMesh || mName.includes('Starship_PearlSilk')) {
-              // 终极雕塑版：拉丝香槟铂金白玉 + 局部 3 处渐隐发光测地线花簇 + 锐利香槟金逆光切边
+              // V3 终极雕塑版：纯净拉丝香槟铂金（零白色短条 dash）+ 3 处清晰尖梭金丝花簇（~75% 留白）+ 单条极细暖金逆光边
               const mat = o.material.clone();
-              mat.color = new THREE.Color(0xebe3d7);
+              mat.color = new THREE.Color(0xe9e0d3);
               mat.metalness = 0.46;
-              mat.roughness = 0.24;
-              mat.envMapIntensity = 1.75;
-              // 清除满圈均匀自发光贴图，全权交由局部 3 处花簇 Shader 控制 75-80% 干净留白
+              mat.roughness = 0.36;
+              mat.envMapIntensity = 1.17;
+              // 彻底清空 GLB 自带的所有贴图通道，根除缎带表面/边缘的白色短条 dash 噪点
+              mat.map = null;
+              mat.bumpMap = null;
+              mat.normalMap = null;
+              mat.roughnessMap = null;
+              mat.metalnessMap = null;
               mat.emissiveMap = null;
               mat.emissive = new THREE.Color(0x000000);
               mat.emissiveIntensity = 0.0;
               mat.onBeforeCompile = (shader) => {
+                shader.uniforms.uRibbonPattern = this.ribbonPatternUniform ??= { value: 0 };
+                shader.uniforms.uRibbonAccent = this.ribbonAccentUniform;
+                shader.uniforms.uHyperScifi = this.ribbonHyperScifiUniform ??= { value: 0 };
                 shader.vertexShader = shader.vertexShader
                   .replace(
                     '#include <common>',
@@ -1501,73 +1453,269 @@ export class ExploreScene {
                   .replace(
                     '#include <common>',
                     `#include <common>
+                    ${frostBraidGLSL}
+                    uniform float uRibbonPattern;
+                    uniform vec3 uRibbonAccent;
+                    uniform float uHyperScifi;
                     varying vec2 vRibbonUv;`,
                   )
                   .replace(
                     '#include <dithering_fragment>',
                     `
-                    // 1) 沿环向极细腻金属拉丝微纹（告别塑料陶瓷感）
-                    float brushCoarse = sin(vRibbonUv.y * 260.0 + sin(vRibbonUv.x * 42.0) * 1.4) * 0.5 + 0.5;
-                    float brushFine = sin(vRibbonUv.y * 620.0) * 0.5 + 0.5;
-                    float brushFactor = mix(0.955, 1.045, brushCoarse * 0.65 + brushFine * 0.35);
-                    gl_FragColor.rgb *= brushFactor;
+                    // 1) 极柔和环向拉丝铂金微纹（零短条、零斑点）
+                    float brush = sin(vRibbonUv.y * 210.0) * 0.5 + 0.5;
+                    gl_FragColor.rgb *= mix(0.97, 1.03, brush);
 
-                    // 2) 局部 3 处「尖梭形（Acute Geometric Canopies）」放射金丝测地线晶格
-                    // 沿环向拉长收束成尖梭/杏仁轮廓，78% 环带保持纯粹干净的拉丝香槟铂金留白
-                    float u3 = fract(vRibbonUv.x * 3.0 + 0.5) - 0.5;
-                    float distU = abs(u3);
-                    float distV = abs(vRibbonUv.y - 0.5);
-                    float canopyHalfV = 0.44 * clamp(1.0 - pow(distU / 0.105, 1.35), 0.0, 1.0);
-                    float canopyEnv = smoothstep(canopyHalfV + 0.025, max(0.0, canopyHalfV - 0.15), distV);
-                    float clusterMask = canopyEnv * exp(-pow(distU / 0.072, 2.0));
+                    // Two continuous, interlaced arcs open into a pointed medallion.
+                    float angle = 6.2831853 * vRibbonUv.x;
+                    float across = vRibbonUv.y - 0.5;
+                    float opening = 0.12 + 0.19 * pow(0.5 + 0.5 * cos(angle), 7.0);
+                    float arc = abs(abs(across - 0.065 * sin(angle)) - abs(opening * cos(angle * 2.0)));
+                    float aa = max(fwidth(across), 0.004);
+                    float engraving = 1.0 - smoothstep(0.009, 0.009 + aa, arc);
+                    float border = 1.0 - smoothstep(0.003, 0.003 + aa, abs(abs(across) - 0.405));
+                    gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.58, 0.45, 0.32),
+                                           0.74 * max(engraving, 0.48 * border) * (1.0 - step(3.5, uRibbonPattern)));
 
-                    vec2 gUv = vec2(vRibbonUv.x * 84.0, vRibbonUv.y * 13.0);
-                    float d1 = abs(fract(gUv.x + gUv.y) - 0.5);
-                    float d2 = abs(fract(gUv.x - gUv.y) - 0.5);
-                    float lineMain = smoothstep(0.048, 0.009, min(d1, d2));
-                    float d1s = abs(fract((gUv.x + gUv.y) * 2.0) - 0.5);
-                    float d2s = abs(fract((gUv.x - gUv.y) * 2.0) - 0.5);
-                    float lineSub = smoothstep(0.038, 0.007, min(d1s, d2s)) * 0.50;
-                    // 沿尖梭中心向外放射的纤细流光金丝
-                    float radialFilaments = smoothstep(0.06, 0.01, abs(fract(atan(distV + 0.001, distU + 0.001) * 3.8) - 0.5)) * exp(-distU * 22.0) * 0.55;
-                    float nodeSpark = exp(-pow(length(vec2(d1, d2)) / 0.08, 2.0)) * 0.85;
-                    float centerStar = exp(-pow(distU / 0.018, 2.0)) * exp(-pow(distV / 0.09, 2.0)) * 0.88;
-                    vec3 latticeCol = vec3(1.0, 0.88, 0.60) * (lineMain * 1.42 + lineSub + radialFilaments + nodeSpark)
-                                    + vec3(1.0, 0.96, 0.85) * centerStar;
-                    gl_FragColor.rgb += latticeCol * clusterMask * 1.18;
-
-                    // 3) 暗部深空冷蓝金属反射 + 锐利温暖香槟金逆光边缘高光
+                    // Crossing filaments taper into the pearl surface at each end.
+                    float along = fract(vRibbonUv.x + 0.5) - 0.5;
+                    float envelope = max(0.0, 1.0 - abs(along) / 0.145);
+                    float inset = envelope * (1.0 - smoothstep(0.0, 0.07, abs(across) - 0.36 * envelope));
+                    vec2 weave = vec2(
+                      along * (22.0 + 17.0 * envelope),
+                      across * (1.35 + 2.8 * envelope) + 0.24 * sin(angle * 4.0)
+                    );
+                    vec2 phases = vec2(weave.x + weave.y, weave.x - weave.y);
+                    vec2 lineDist = abs(fract(phases + 0.5) - 0.5);
+                    vec2 feather = max(fwidth(phases), vec2(0.008));
+                    vec2 lines = 1.0 - smoothstep(vec2(0.012), vec2(0.012) + feather, lineDist);
+                    vec2 medallion = vec2(along / 0.053, across / 0.36);
+                    float radius = length(medallion);
+                    float bearing = atan(medallion.y, medallion.x + 0.00001);
+                    float outline = abs(radius - (0.68 + 0.25 * cos(bearing * 8.0)));
+                    float rosette = 1.0 - smoothstep(0.013, 0.013 + max(fwidth(outline), 0.01), outline);
+                    float spokes = 1.0 - smoothstep(0.02, 0.11, abs(sin(bearing * 4.0)));
+                    spokes *= 1.0 - smoothstep(0.48, 0.92, radius);
+                    float filigree = max(max(lines.x, lines.y) * inset * 0.63, max(rosette * 0.9, 0.74 * spokes));
+                    float branchWidth = 0.05 + 0.27 * pow(envelope, 1.35);
+                    float branchDistance = abs(abs(across - 0.025 * sin(along * 28.0)) - branchWidth);
+                    float branchAA = max(fwidth(branchDistance), 0.007);
+                    float branch = (1.0 - smoothstep(0.006, 0.006 + branchAA, branchDistance))
+                                 * (1.0 - smoothstep(0.065, 0.18, abs(along)));
+                    filigree = max(filigree, branch * 0.78);
+                    float patternLight = 1.0;
+                    if (uRibbonPattern > 6.5) {
+                      gl_FragColor.rgb = frostBraid(gl_FragColor.rgb, vRibbonUv);
+                      filigree *= 0.78 * (1.0 - smoothstep(0.04, 0.19, aa));
+                    } else if (uRibbonPattern > 5.5) {
+                      float silkFlow = across * 11.0 + 1.65 * sin(angle * 2.0 + across * 2.6);
+                      float silkDistance = abs(fract(silkFlow + 0.5) - 0.5);
+                      filigree = (1.0 - smoothstep(0.021, 0.021 + max(fwidth(silkFlow), 0.012), silkDistance)) * 0.46;
+                      patternLight = 0.0;
+                    } else if (uRibbonPattern > 4.5) {
+                      float cell = fract(vRibbonUv.x * 9.0 + 0.5) - 0.5;
+                      float fan = abs(across) * 1.35;
+                      float branches = abs(abs(cell) - fan * fan);
+                      float branchInk = 1.0 - smoothstep(0.014, 0.014 + max(fwidth(branches), 0.012), branches);
+                      float edgeFade = 1.0 - smoothstep(0.32, 0.48, abs(across));
+                      filigree = max(filigree * 0.56, branchInk * edgeFade * 0.75);
+                      gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.36, 0.42, 0.27),
+                                             0.23 * edgeFade * smoothstep(0.03, 0.36, abs(cell)));
+                    } else if (uRibbonPattern > 3.5 || (uRibbonPattern > 0.5 && uRibbonPattern < 1.5)) {
+                      filigree = 0.0;
+                      patternLight = 0.0;
+                    } else if (uRibbonPattern < 2.5 && uRibbonPattern > 1.5) {
+                      vec2 grid = vec2(vRibbonUv.x * 30.0) + vec2(across, -across) * 3.0;
+                      vec2 distanceToLine = abs(fract(grid + 0.5) - 0.5);
+                      vec2 gridAA = max(fwidth(grid), vec2(0.01));
+                      vec2 gridLine = 1.0 - smoothstep(vec2(0.018), vec2(0.018) + gridAA, distanceToLine);
+                      filigree = max(gridLine.x, gridLine.y) * (1.0 - smoothstep(0.32, 0.46, abs(across))) * 0.48;
+                      patternLight = 0.0;
+                    } else if (uRibbonPattern > 2.5) {
+                      float cell = fract(vRibbonUv.x * 3.0 + 0.5) - 0.5;
+                      vec2 star = vec2(cell / 0.16, across / 0.36);
+                      float polar = atan(star.y, star.x + 0.00001);
+                      float starLine = abs(length(star) - (0.56 + 0.27 * cos(polar * 6.0)));
+                      filigree = 1.0 - smoothstep(0.018, 0.018 + max(fwidth(starLine), 0.01), starLine);
+                      patternLight = 0.0;
+                    }
+                    gl_FragColor.rgb *= 1.0 - 0.14 * inset * patternLight;
+                    float surfaceLight = dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+                    float engravingContrast = smoothstep(0.46, 0.76, surfaceLight);
+                    vec3 brightInlay = uRibbonAccent * 0.96;
+                    vec3 shadedInlay = uRibbonAccent * 0.50;
+                    vec3 inlayColor = mix(brightInlay, shadedInlay, engravingContrast);
+                    // Stop the reference filigree from washing out on the broad face.
+                    float referencePattern = 1.0 - step(0.5, uRibbonPattern);
+                    float highlightInk = referencePattern * smoothstep(0.63, 0.94, surfaceLight);
+                    vec3 copperRecess = uRibbonAccent * vec3(0.48, 0.40, 0.33);
+                    inlayColor = mix(inlayColor, copperRecess, highlightInk * 0.55);
+                    float inkCoverage = mix(filigree, sqrt(filigree), highlightInk * 0.54);
+                    gl_FragColor.rgb = mix(gl_FragColor.rgb, inlayColor, inkCoverage * 0.86);
+                    float jewel = exp(-abs(along) * 250.0 - abs(across) * 22.0);
+                    float satellites = exp(-abs(abs(along) - 0.040) * 420.0 - abs(across) * 30.0);
+                    gl_FragColor.rgb += uRibbonAccent * 0.36 * (jewel + 0.28 * satellites) * patternLight;
+                    // 3) 暗部深空冷蓝反射 + 单条极细锐利暖金逆光边缘线（超未来模式增强双色星云流光边）
                     vec3 ribN = normalize(vNormal);
                     vec3 ribV = normalize(vViewPosition);
                     float ndv = clamp(abs(dot(ribN, ribV)), 0.0, 1.0);
-                    float warmRim = pow(1.0 - ndv, 3.6);
-                    float razorRim = pow(1.0 - ndv, 7.6);
-                    vec3 coolMetalRefl = vec3(0.10, 0.20, 0.34) * pow(1.0 - ndv, 1.8) * 0.24;
-                    vec3 warmGoldRim = vec3(1.0, 0.87, 0.58) * (warmRim * 0.72 + razorRim * 1.05);
-                    gl_FragColor.rgb += coolMetalRefl + warmGoldRim;
+                    float fineGoldRim = pow(1.0 - ndv, 5.2);
+                    vec3 coolMetalRefl = vec3(0.10, 0.20, 0.34) * pow(1.0 - ndv, 2.0) * 0.22;
+                    vec3 warmGoldRim = uRibbonAccent * fineGoldRim * 0.28;
+                    if (uHyperScifi > 0.5) {
+                      float hyperF = pow(1.0 - ndv, 2.6);
+                      vec3 hyperCyan = vec3(0.32, 0.78, 1.0) * hyperF * 0.42;
+                      vec3 hyperViolet = vec3(0.76, 0.52, 1.0) * pow(1.0 - ndv, 3.8) * 0.30 * smoothstep(-0.2, 0.7, ribN.y);
+                      vec3 hyperGold = vec3(1.0, 0.84, 0.50) * pow(1.0 - ndv, 4.4) * 0.55;
+                      gl_FragColor.rgb += hyperCyan + hyperViolet + hyperGold;
+                    } else {
+                      gl_FragColor.rgb += coolMetalRefl + warmGoldRim;
+                    }
                     #include <dithering_fragment>
                     `,
                   );
               };
-              mat.customProgramCacheKey = () => 'Starship_BrushedPlatinum_AcuteCanopy_v3';
+              mat.customProgramCacheKey = () => 'Starship_PearlInlay_V15';
               o.material = mat;
               this.starshipRibbonMats.push(mat);
               this.warpGlowMats.push(mat);
             } else if (mName.includes('CoreGlow') || mName.includes('RayGlow') || mName.includes('IonGlow')) {
-              const isSingularity = o.name === 'Core_Singularity';
-              o.material.emissiveIntensity = isSingularity ? 1.95 : 2.25;
+              const isSingularity = oName === 'Core_Singularity';
+              o.material.emissiveIntensity = isSingularity ? 1.25 : 1.45;
               this.starshipCoreGlowMats.push(o.material);
               this.warpGlowMats.push(o.material);
-            } else if (mName.includes('GoldFrame') || o.name === 'Core_Shell_Outer' || o.name === 'Core_Star_Mid' || o.name === 'Core_Star_Inner') {
-              o.material.color = new THREE.Color(0xffe5ae);
-              o.material.emissive = new THREE.Color(0xffcf72);
-              o.material.emissiveIntensity = 1.55;
-              o.material.metalness = 0.72;
+            } else if (mName.includes('GoldFrame') || oName === 'Core_Shell_Outer' || oName === 'Core_Star_Mid') {
+              o.material.color = new THREE.Color(0xffe6b0);
+              o.material.emissive = new THREE.Color(0xffd070);
+              o.material.emissiveIntensity = oName === 'Core_Shell_Outer' ? 1.75 : oName === 'Core_Star_Mid' ? 0.72 : 1.35;
+              o.material.metalness = 0.74;
               o.material.roughness = 0.18;
               this.starshipCoreGlowMats.push(o.material);
             }
           }
         });
+        const astrolabeHoop = new THREE.TorusGeometry(0.78, 0.012, 8, 72);
+        const astrolabeGold = new THREE.MeshStandardMaterial({
+          color: 0xf5bd68, metalness: 0.64, roughness: 0.24,
+          emissive: 0xbd7435, emissiveIntensity: 0.85,
+        });
+        const hoopA = new THREE.Mesh(astrolabeHoop, astrolabeGold);
+        const hoopB = new THREE.Mesh(astrolabeHoop, astrolabeGold);
+        hoopA.rotation.set(0.95, 0.45, 0);
+        hoopB.rotation.set(0.95, -0.90, 0);
+        model.add(hoopA, hoopB);
+        this.quasicrystalCoreParts.gimbalA = hoopA;
+        this.quasicrystalCoreParts.gimbalB = hoopB;
+        // Curved gold ribs trace the open eight-point core in the second concept.
+        const tracery = new THREE.Group();
+        const ribMaterial = new THREE.MeshStandardMaterial({
+          color: 0xf4c383, metalness: 0.58, roughness: 0.31,
+          emissive: 0xb77a3d, emissiveIntensity: 0.58,
+        });
+        for (let i = 0; i < 8; i += 1) {
+          const angle = i * Math.PI / 4;
+          for (const hand of [-1, 1]) {
+            const samples = [[0.19, 0, -0.20], [0.39, hand * 0.28, 0.15], [0.59, hand * 0.18, 0.23], [0.86, 0, 0]];
+            const points = samples.map(([radius, offset, height]) => new THREE.Vector3(
+              radius * Math.cos(angle + offset), height, radius * Math.sin(angle + offset),
+            ));
+            const curve = new THREE.CatmullRomCurve3(points);
+            tracery.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 18, 0.009, 5), ribMaterial));
+          }
+        }
+        model.add(tracery);
+        this.quasicrystalCoreParts.tracery = tracery;
+        const pearlStar = new THREE.Group();
+        const ivory = new THREE.MeshStandardMaterial({
+          color: 0xf0e5d6, roughness: 0.32, metalness: 0.24,
+          emissive: 0xdacabd, emissiveIntensity: 0.66,
+        });
+        const innerIvory = ivory.clone();
+        innerIvory.emissiveIntensity = 0.36;
+        const outerLattice = this.quasicrystalCoreParts.outer?.clone();
+        if (outerLattice) {
+          outerLattice.traverse((part) => { if (part.isMesh) part.material = ivory; });
+          outerLattice.scale.multiplyScalar(0.88);
+          pearlStar.add(outerLattice);
+        }
+        const rosette = tracery.clone();
+        rosette.traverse((part) => { if (part.isMesh) part.material = innerIvory; });
+        rosette.scale.set(0.60, 0.44, 0.60);
+        rosette.rotation.y = Math.PI / 8;
+        pearlStar.add(rosette);
+        model.add(pearlStar);
+        this.quasicrystalCoreParts.pearlStar = pearlStar;
+        const sculptedStar = new THREE.Group();
+        const tips = [];
+        const valleys = [];
+        const crown = [];
+        const facetPositions = [];
+        const crystalStrut = (curve, radius, material, segments = 1) => {
+          sculptedStar.add(new THREE.Mesh(
+            new THREE.TubeGeometry(curve, segments, radius, 6), material,
+          ));
+        };
+        for (let i = 0; i < 8; i += 1) {
+          const angle = i * Math.PI / 4;
+          tips.push(new THREE.Vector3(0.86 * Math.cos(angle), 0, 0.86 * Math.sin(angle)));
+          valleys.push(new THREE.Vector3(0.53 * Math.cos(angle + Math.PI / 8), 0, 0.53 * Math.sin(angle + Math.PI / 8)));
+          crown.push(new THREE.Vector3(0.44 * Math.cos(angle), 0.19, 0.44 * Math.sin(angle)));
+        }
+        for (let i = 0; i < tips.length; i += 1) {
+          const next = (i + 1) % tips.length;
+          crystalStrut(new THREE.LineCurve3(tips[i], valleys[i]), 0.014, ivory);
+          crystalStrut(new THREE.LineCurve3(valleys[i], tips[next]), 0.014, ivory);
+          for (const side of [1, -1]) {
+            const crest = crown[i].clone();
+            const nextCrest = crown[next].clone();
+            crest.y *= side;
+            nextCrest.y *= side;
+            for (const [p0, p1, p2] of [
+              [tips[i], valleys[i], crest],
+              [valleys[i], nextCrest, crest],
+              [valleys[i], tips[next], nextCrest],
+            ]) {
+              facetPositions.push(...p0.toArray(), ...p1.toArray(), ...p2.toArray());
+            }
+            crystalStrut(new THREE.LineCurve3(tips[i], crest), 0.009, ivory);
+            crystalStrut(new THREE.LineCurve3(crest, valleys[i]), 0.007, innerIvory);
+            const inner = crest.clone().lerp(nextCrest, 0.5).multiplyScalar(0.60);
+            inner.y = side * 0.13;
+            const petal = new THREE.CatmullRomCurve3([crest, inner, nextCrest]);
+            crystalStrut(petal, 0.011, ivory, 16);
+          }
+        }
+        const facetGeometry = new THREE.BufferGeometry();
+        facetGeometry.setAttribute('position', new THREE.Float32BufferAttribute(facetPositions, 3));
+        facetGeometry.computeVertexNormals();
+        const starFacets = new THREE.Mesh(facetGeometry, new THREE.MeshPhysicalMaterial({
+          color: 0xadc4de, transparent: true, opacity: 0.25, depthWrite: false,
+          roughness: 0.28, metalness: 0.04, clearcoat: 0.65, side: THREE.DoubleSide,
+          forceSinglePass: true,
+        }));
+        starFacets.renderOrder = 1;
+        sculptedStar.add(starFacets);
+        model.add(sculptedStar);
+        this.quasicrystalCoreParts.sculptedStar = sculptedStar;
+        const diamondStar = createDiamondStarCore();
+        model.add(diamondStar);
+        this.quasicrystalCoreParts.diamondStar = diamondStar;
+        const refractiveStar = createRefractiveStarCore();
+        model.add(refractiveStar);
+        this.quasicrystalCoreParts.refractiveStar = refractiveStar;
+        const filigreeStar = createFiligreeStarCore();
+        model.add(filigreeStar);
+        this.quasicrystalCoreParts.filigreeStar = filigreeStar;
+        this.setRibbonCore(this.ribbonCore ?? "quasicrystal");
+        this.setRibbonLighting(this.ribbonLighting ?? "pearl");
+        this.ribbonThicknessMeshes = [];
+        this.starshipRibbons.forEach((ribbon) => ribbon.traverse((object) => {
+          if (object.morphTargetDictionary?.ThickerSection !== undefined) {
+            object.morphTargetInfluences[object.morphTargetDictionary.ThickerSection] = this.ribbonThicknessWeight ?? 0;
+            this.ribbonThicknessMeshes.push(object);
+          }
+        }));
+        this.setRibbonProfile(this.ribbonProfileWeight ?? 0);
         for (const rib of this.starshipRibbons) {
           ribbonPivot.add(rib);
         }
@@ -1605,38 +1753,17 @@ export class ExploreScene {
           map: sfTex,
           color: 0xffe8b2,
           transparent: true,
-          opacity: 0.76,
+          opacity: 0.64,
           blending: THREE.AdditiveBlending,
           depthWrite: false,
         }));
-        coreFlare.scale.set(1.18, 1.18, 1);
+        coreFlare.scale.set(0.72, 0.72, 1);
         model.add(coreFlare);
         this.starshipCoreFlare = coreFlare;
+        coreFlare.visible = this.ribbonCore !== "refractive-star";
 
-        // 12颗极细准晶星核尖角顶点璀璨微星芒（静止核心上做柔和星辰微闪呼吸）
+        // 移除与星核尖端错位的漂浮橙色光斑精灵，仅由 GLB 精准贴合的 12 芒尖端星点表现干净对称的星芒
         this.starshipVertexFlares = [];
-        const phiG = (1 + Math.sqrt(5)) / 2;
-        const rawIcoVerts = [
-          [-1, phiG, 0], [1, phiG, 0], [-1, -phiG, 0], [1, -phiG, 0],
-          [0, -1, phiG], [0, 1, phiG], [0, -1, -phiG], [0, 1, -phiG],
-          [phiG, 0, -1], [phiG, 0, 1], [-phiG, 0, -1], [-phiG, 0, 1],
-        ];
-        const normFactor = Math.hypot(1, phiG);
-        for (let vi = 0; vi < rawIcoVerts.length; vi += 1) {
-          const [vx, vy, vz] = rawIcoVerts[vi];
-          const vFlare = new THREE.Sprite(new THREE.SpriteMaterial({
-            map: sfTex,
-            color: 0xffe9b5,
-            transparent: true,
-            opacity: 0.72,
-            blending: THREE.AdditiveBlending,
-            depthWrite: false,
-          }));
-          vFlare.position.set((vx / normFactor) * 0.68, (vy / normFactor) * 0.68, (vz / normFactor) * 0.68);
-          vFlare.scale.set(0.28, 0.28, 1);
-          model.add(vFlare);
-          this.starshipVertexFlares.push({ sprite: vFlare, phase: vi * 0.55 });
-        }
 
         // 细腻金色星尘流光尾迹（替代生硬锥刺，静止/低速自动隐去，保持三叶对称完美轮廓）
         const wakeCount = 36;
@@ -1667,12 +1794,17 @@ export class ExploreScene {
 
         this.carrierModel = model;
         this.shipGroup.add(model);
+        this.#prepareFirstWarp();
+        this.carrierPending = false;
+      }, undefined, (error) => {
+        this.carrierPending = false;
+        console.warn('旗舰模型载入失败', error);
       });
     }
     if (this.colonyFleetUrl) {
       loader.load(this.colonyFleetUrl, (gltf) => {
         const sceneRoot = gltf.scene;
-        const info = this.#applyElysanthemDialect(sceneRoot, { pearlEmissive: 1.12, pearlEnv: 1.48 });
+        const info = finishServiceModel(sceneRoot);
         this.colonyFleetTemplates = {
           shuttle: sceneRoot.getObjectByName('Fleet_Shuttle'),
           cargo: sceneRoot.getObjectByName('Fleet_Cargo'),
@@ -1690,7 +1822,7 @@ export class ExploreScene {
     if (this.frigateUrl) {
       loader.load(this.frigateUrl, (gltf) => {
         const patrol = gltf.scene;
-        const info = this.#applyElysanthemDialect(patrol, { pearlEmissive: 1.14, pearlEnv: 1.50 });
+        const info = finishServiceModel(patrol);
         this.celestialAssetReport.escortFrigate = {
           loaded: true,
           meshes: info.meshCount,
@@ -1767,9 +1899,71 @@ export class ExploreScene {
     this.systemGroup.add(mesh);
   }
 
-  #buildStarMesh(radius, starColorHex, coronaColorHex, pos, opticalOnly = false) {
+  #buildStarMesh(radius, starColorHex, coronaColorHex, pos, opticalOnly = false, starMode = 'standard') {
     if (opticalOnly) {
-      // 克制局部恒星光学眩光（极小炽白核 + 紧致暖琥珀晕，绝不漫射遮盖环影与船体对比）
+      // 克制光学眩光 + 真实 3D 对流米粒光球本体与柔和日冕壳（远看不冲淡都市星/星港，近飞清晰可见太阳对流米粒、黑子与暖金临边昏暗）
+      const opticalBodyR = Math.max(26, radius * 0.56);
+      const optU = {
+        uTime: { value: 0 },
+        uColorA: { value: new THREE.Color(starColorHex) },
+        uColorB: { value: new THREE.Color(coronaColorHex) },
+      };
+      const opticalSphere = new THREE.Mesh(
+        new THREE.SphereGeometry(opticalBodyR, 64, 48),
+        new THREE.ShaderMaterial({
+          uniforms: optU,
+          vertexShader: `varying vec3 vN; varying vec3 vPos; void main(){ vN=normalize(normalMatrix*normal); vPos=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+          fragmentShader: `
+            uniform float uTime; uniform vec3 uColorA; uniform vec3 uColorB; varying vec3 vN; varying vec3 vPos;
+            float hash(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
+            float noise(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }
+            float fbm(vec3 p){ float v=0.0,a=0.5; for(int i=0;i<3;i++){v+=a*noise(p);p*=2.25;a*=0.5;} return v; }
+            void main(){
+              float vd = max(0.0, dot(vN, vec3(0.0, 0.0, 1.0)));
+              float g1 = fbm(vPos * 10.5 + vec3(uTime * 0.032, -uTime * 0.022, uTime * 0.018));
+              float g2 = fbm(vPos * 28.0 - vec3(uTime * 0.055, uTime * 0.038, -uTime * 0.03));
+              float spots = smoothstep(0.66, 0.80, fbm(vPos * 5.2 + vec3(0.0, uTime * 0.008, 0.0)));
+              float gran = clamp(0.62 + 0.34 * g1 + 0.16 * g2 - 0.36 * spots, 0.36, 1.12);
+              float limb = pow(vd, 0.56);
+              vec3 cCore = pow(max(uColorA, vec3(0.0)), vec3(1.15)) * vec3(1.06, 0.98, 0.88);
+              vec3 cEdge = pow(max(uColorB, vec3(0.0)), vec3(1.25)) * vec3(1.18, 0.62, 0.24);
+              vec3 col = mix(cEdge, cCore, limb) * gran;
+              col += cEdge * pow(1.0 - vd, 3.2) * 0.55;
+              gl_FragColor = vec4(col * 0.94, 1.0);
+              #include <tonemapping_fragment>
+              #include <colorspace_fragment>
+            }
+          `,
+        }),
+      );
+      opticalSphere.position.copy(pos);
+      this.systemGroup.add(opticalSphere);
+      this.animatedObjects.push({ uniformTime: optU.uTime });
+
+      // 柔和立体日冕大气外晕壳（内紧贴光球面明亮、向外缘按 pow(vdn, 3.4) 指数淡出至 0，彻底避免玻璃泡硬外轮廓）
+      const coronaShell = new THREE.Mesh(
+        new THREE.SphereGeometry(opticalBodyR * 1.42, 48, 32),
+        new THREE.ShaderMaterial({
+          uniforms: { uEdge: { value: new THREE.Color(coronaColorHex) } },
+          transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.BackSide,
+          vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(position,1.0); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`,
+          fragmentShader: `
+            uniform vec3 uEdge; varying vec3 vN; varying vec3 vV;
+            void main(){
+              float vdn = clamp(abs(dot(normalize(vN), normalize(vV))), 0.0, 1.0);
+              float glow = pow(vdn, 3.4) * 0.62;
+              if (glow < 0.003) discard;
+              vec3 col = mix(vec3(1.0, 0.78, 0.42), uEdge, 0.45);
+              gl_FragColor = vec4(col, clamp(glow, 0.0, 0.56));
+              #include <tonemapping_fragment>
+              #include <colorspace_fragment>
+            }
+          `,
+        }),
+      );
+      coronaShell.position.copy(pos);
+      this.systemGroup.add(coronaShell);
+
       const glare = new THREE.Mesh(
         new THREE.PlaneGeometry(110, 110),
         new THREE.ShaderMaterial({
@@ -1780,15 +1974,15 @@ export class ExploreScene {
             uniform vec3 uWarm; uniform vec3 uCore; varying vec2 vUv;
             void main(){
               float d = length(vUv);
-              float core = exp(-d * 18.0) * 2.15;
-              float halo = exp(-d * 6.5) * 0.52;
-              float diag = exp(-abs(vUv.y + vUv.x * 0.42) * 20.0) * exp(-d * 4.2) * 0.16;
+              float core = exp(-d * 18.0) * 0.72;
+              float halo = exp(-d * 5.8) * 0.34;
+              float diag = exp(-abs(vUv.y + vUv.x * 0.42) * 20.0) * exp(-d * 4.2) * 0.14;
               float veil = exp(-d * 3.8) * 0.008;
               float fade = smoothstep(1.0, 0.22, d);
               vec3 warmGold = pow(uWarm, vec3(1.35)) * vec3(1.18, 0.88, 0.52);
-              vec3 coreCol = pow(uCore, vec3(1.15)) * 1.65;
+              vec3 coreCol = pow(uCore, vec3(1.15)) * 1.15;
               vec3 col = warmGold * (halo + diag + veil) + coreCol * core;
-              gl_FragColor = vec4(col * fade, clamp((core + halo + diag + veil) * fade, 0.0, 0.96));
+              gl_FragColor = vec4(col * fade, clamp((core + halo + diag + veil) * fade, 0.0, 0.72));
               #include <tonemapping_fragment>
               #include <colorspace_fragment>
             }
@@ -1803,32 +1997,88 @@ export class ExploreScene {
       return;
     }
 
-    // 对流米粒与黑子细节 + 物理级临边昏暗（补齐统一 ToneMapping 与 sRGB，彻底告别死白塑料大球）
-    const starU = { uTime: { value: 0 }, uColorA: { value: new THREE.Color(starColorHex) }, uColorB: { value: new THREE.Color(coronaColorHex) } };
+    // 对流米粒与黑子细节 + 物理级临边昏暗（补齐统一 ToneMapping 与 sRGB，支持红超巨星/红巨星巨型沸腾对流斑、蓝超巨星电光色球与红矮星耀斑）
+    const isRedSupergiant = starMode === 'redSupergiant';
+    const isRedGiant = starMode === 'redGiant';
+    const isRedDwarf = starMode === 'redDwarf';
+    const starModeVal = (isRedSupergiant || isRedGiant) ? 1.0 : (isRedDwarf ? 2.0 : 0.0);
+    const starU = {
+      uTime: { value: 0 },
+      uColorA: { value: new THREE.Color(starColorHex) },
+      uColorB: { value: new THREE.Color(coronaColorHex) },
+      uMode: { value: starModeVal },
+    };
     const starMesh = new THREE.Mesh(
       new THREE.SphereGeometry(radius, 64, 48),
       new THREE.ShaderMaterial({
         uniforms: starU,
         vertexShader: `varying vec3 vN; varying vec3 vPos; void main(){ vN=normalize(normalMatrix*normal); vPos=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
         fragmentShader: `
-          uniform float uTime; uniform vec3 uColorA; uniform vec3 uColorB; varying vec3 vN; varying vec3 vPos;
+          uniform float uTime; uniform vec3 uColorA; uniform vec3 uColorB; uniform float uMode; varying vec3 vN; varying vec3 vPos;
           float hash(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
           float noise(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }
           float fbm(vec3 p){ float v=0.0,a=0.5; for(int i=0;i<3;i++){v+=a*noise(p);p*=2.22;a*=0.5;} return v; }
           void main(){
-            vec3 qPos = vPos * 7.2 + vec3(fbm(vPos * 10.5 + uTime * 0.03) * 1.25);
-            float plasma = fbm(qPos) * 0.68 + noise(vPos * 34.0 - uTime * 0.06) * 0.32;
-            float spots = smoothstep(0.60, 0.80, fbm(vPos * 4.8 - uTime * 0.015));
             float vd = max(0.0, dot(vN, vec3(0, 0, 1)));
             vec3 cA = pow(max(uColorA, vec3(0.0)), vec3(1.5));
             vec3 cB = pow(max(uColorB, vec3(0.0)), vec3(1.65));
-            vec3 hdrCore = mix(cA, vec3(1.0, 0.94, 0.80), 0.38) * 1.38;
-            vec3 midFlame = mix(cB * 1.15, cA * 0.92, 0.52);
-            vec3 limb = cB * 0.42;
-            float centerWeight = pow(vd, 1.35);
-            vec3 baseSolar = mix(limb, midFlame, smoothstep(0.0, 0.45, vd));
-            baseSolar = mix(baseSolar, hdrCore, centerWeight);
-            vec3 col = baseSolar * (0.58 + 0.72 * plasma) * (1.0 - spots * 0.68);
+            vec3 col;
+            if (uMode > 0.5 && uMode < 1.5) {
+              // 参宿四红超巨星：行星尺度的巨型沸腾对流细胞 + 深暗冷却壳斑 + 炽金热羽流裂隙
+              float boilWarp = fbm(vPos * 2.2 + vec3(uTime * 0.018, -uTime * 0.012, uTime * 0.015));
+              float giantCell = fbm(vPos * 2.85 + vec3(boilWarp * 1.65) - vec3(0.0, uTime * 0.022, 0.0));
+              float finePlume = noise(vPos * 14.0 + vec3(boilWarp * 2.8) + uTime * 0.04);
+              float coolPatch = smoothstep(0.42, 0.72, fbm(vPos * 2.1 - vec3(uTime * 0.01)));
+              float hotVent = smoothstep(0.62, 0.86, giantCell * 0.75 + finePlume * 0.25);
+              vec3 darkCrimson = vec3(0.22, 0.028, 0.008);
+              vec3 deepEmber = vec3(0.76, 0.14, 0.022);
+              vec3 brightOrange = vec3(1.22, 0.44, 0.075);
+              vec3 hotGold = vec3(1.58, 0.96, 0.42);
+              col = mix(darkCrimson, deepEmber, smoothstep(0.18, 0.55, giantCell));
+              col = mix(col, brightOrange, smoothstep(0.46, 0.78, giantCell));
+              col = mix(col, hotGold, hotVent * (0.45 + 0.55 * vd));
+              // Smaller convection ridges are tied to the rotating surface, never to screen UV.
+              vec3 cellPos = normalize(vPos) * 52.0 + vec3(giantCell, finePlume, boilWarp) * 3.6;
+              float ember = noise(cellPos + vec3(0.0, uTime * 0.09, 0.0));
+              float granules = noise(cellPos * 3.3 - uTime * 0.12);
+              float fracture = smoothstep(0.5, 0.83, 0.65 * ember + 0.35 * granules);
+              col *= mix(0.58, 1.32, ember) * (0.78 + 0.44 * granules);
+              col += hotGold * fracture * (0.05 + 0.4 * giantCell);
+              col *= mix(1.0, 0.42, coolPatch * 0.65);
+              float limbDark = mix(0.32, 1.12, pow(vd, 0.68));
+              col *= limbDark;
+              // 外缘暗红炽热尘埃色球辉边
+              col += vec3(0.55, 0.08, 0.015) * pow(1.0 - vd, 3.0) * (0.65 + 0.35 * finePlume);
+            } else if (uMode >= 1.5) {
+              // M8V 超冷红矮星：深红暗星斑 + 局部磁暴耀斑亮斑
+              vec3 qPos = vPos * 6.0 + vec3(fbm(vPos * 8.5 + uTime * 0.035) * 1.35);
+              float plasma = fbm(qPos) * 0.65 + noise(vPos * 26.0 - uTime * 0.06) * 0.35;
+              float darkSpot = smoothstep(0.54, 0.76, fbm(vPos * 4.2 - uTime * 0.018));
+              float flareKnot = smoothstep(0.76, 0.92, fbm(vPos * 7.5 + vec3(uTime * 0.05)));
+              vec3 cDeep = vec3(0.38, 0.045, 0.018);
+              vec3 cWarm = mix(cB * 1.15, cA * 1.05, 0.55);
+              vec3 cHot = vec3(1.42, 0.72, 0.38);
+              col = mix(cDeep, cWarm, smoothstep(0.0, 0.55, vd)) * (0.58 + 0.72 * plasma);
+              col *= (1.0 - darkSpot * 0.58);
+              col += cHot * flareKnot * (0.45 + 0.55 * vd) * 0.85;
+            } else {
+              vec3 qPos = vPos * 7.2 + vec3(fbm(vPos * 10.5 + uTime * 0.03) * 1.25);
+              float plasma = fbm(qPos) * 0.68 + noise(vPos * 34.0 - uTime * 0.06) * 0.32;
+              float spots = smoothstep(0.60, 0.80, fbm(vPos * 4.8 - uTime * 0.015));
+              // 高温 O/B 型蓝超巨星独立电光青蓝临边色球，避免中心灰白平淡
+              float isHotBlue = step(uColorA.r * 0.96, uColorA.b);
+              vec3 hotBlueCore = vec3(0.92, 0.97, 1.15) * 1.12;
+              vec3 hotBlueMid = vec3(0.38, 0.78, 1.25);
+              vec3 hotBlueLimb = vec3(0.06, 0.32, 0.78);
+              vec3 hdrCore = mix(mix(cA, vec3(1.0, 0.94, 0.80), 0.32) * 1.24, hotBlueCore, isHotBlue);
+              vec3 midFlame = mix(mix(cB * 1.15, cA * 0.92, 0.52), hotBlueMid, isHotBlue);
+              vec3 limb = mix(cB * 0.42, hotBlueLimb, isHotBlue);
+              float centerWeight = pow(vd, mix(1.35, 1.08, isHotBlue));
+              vec3 baseSolar = mix(limb, midFlame, smoothstep(0.0, 0.48, vd));
+              baseSolar = mix(baseSolar, hdrCore, centerWeight);
+              col = baseSolar * (0.62 + 0.64 * plasma) * (1.0 - spots * mix(0.64, 0.42, isHotBlue));
+              col += hotBlueMid * pow(1.0 - vd, 2.8) * 0.55 * isHotBlue;
+            }
             gl_FragColor = vec4(col, 1.0);
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
@@ -1840,23 +2090,66 @@ export class ExploreScene {
     this.systemGroup.add(starMesh);
     this.animatedObjects.push({ uniformTime: starU.uTime });
 
-    // 动态太阳耀斑磁拱（3 道贴近恒星临边缓慢脉动的等离子日珥拱环）
-    const flareU = { uTime: { value: 0 }, uColor: { value: new THREE.Color(coronaColorHex) } };
+    // 参宿四专属：非对称红巨星抛射尘埃星风壳层（内浓外按 pow(facing, 2.8) 指数平滑归零，彻底消灭玻璃泡硬外轮廓）
+    if (isRedSupergiant) {
+      const shellU = { uTime: { value: 0 } };
+      const dustShell = new THREE.Mesh(
+        new THREE.SphereGeometry(radius * 1.82, 48, 36),
+        new THREE.ShaderMaterial({
+          uniforms: shellU,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          side: THREE.BackSide,
+          vertexShader: `varying vec3 vN; varying vec3 vV; varying vec3 vPos; void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = normalize(-mv.xyz); vPos = normalize(position); gl_Position = projectionMatrix * mv; }`,
+          fragmentShader: `
+            uniform float uTime; varying vec3 vN; varying vec3 vV; varying vec3 vPos;
+            float hash(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
+            float noise(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }
+            void main(){
+              float vdn = clamp(abs(dot(normalize(vN), normalize(vV))), 0.0, 1.0);
+              // 外缘 vdn -> 0 指数衰减为绝对零，光球近旁尘云丰盈绵密
+              float radialFade = pow(vdn, 2.85);
+              float plume = noise(vPos * 3.8 + vec3(uTime * 0.022, -uTime * 0.014, 0.0)) * 0.62
+                + noise(vPos * 8.6 - vec3(0.0, uTime * 0.036, uTime * 0.02)) * 0.38;
+              float asym = 0.45 + 0.55 * smoothstep(-0.35, 0.72, dot(vPos, normalize(vec3(0.62, 0.38, -0.68))));
+              vec3 col = mix(vec3(0.58, 0.10, 0.022), vec3(1.12, 0.42, 0.09), plume);
+              float filaments = noise(vPos * 28.0 + plume * 5.2 - uTime * 0.05);
+              float alpha = radialFade * smoothstep(0.24, 0.88, plume + filaments * 0.22) * asym * 0.52;
+              if (alpha < 0.003) discard;
+              gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.48));
+              #include <tonemapping_fragment>
+              #include <colorspace_fragment>
+            }
+          `,
+        }),
+      );
+      dustShell.position.copy(pos);
+      dustShell.scale.set(1.14, 0.96, 1.08);
+      this.systemGroup.add(dustShell);
+      this.animatedObjects.push({ obj: dustShell, rotY: 0.012, uniformTime: shellU.uTime });
+    }
+
+    // 动态太阳耀斑磁拱（视角法线 Fresnel 柔边等离子拱弧，按恒星色温染色，消除白铁丝硬环感）
+    const flareU = { uTime: { value: 0 }, uColor: { value: new THREE.Color(coronaColorHex) }, uCore: { value: new THREE.Color(starColorHex) } };
     const flareMat = new THREE.ShaderMaterial({
       uniforms: flareU,
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       side: THREE.DoubleSide,
-      vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv = uv; vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
       fragmentShader: `
-        uniform float uTime; uniform vec3 uColor; varying vec2 vUv;
+        uniform float uTime; uniform vec3 uColor; uniform vec3 uCore; varying vec2 vUv; varying vec3 vN; varying vec3 vV;
         void main(){
-          float archFade = sin(vUv.x * 3.1415926);
-          float pulse = 0.58 + 0.42 * sin(uTime * 1.45 + vUv.x * 9.0);
-          float core = smoothstep(0.0, 0.5, 1.0 - abs(vUv.y - 0.5) * 2.0);
-          vec3 col = mix(uColor, vec3(1.0, 0.92, 0.72), core * 0.65) * 1.35;
-          gl_FragColor = vec4(col, clamp(archFade * core * pulse * 0.58, 0.0, 0.75));
+          float archFade = pow(sin(clamp(vUv.x, 0.0, 1.0) * 3.1415926), 1.35);
+          float viewSoft = pow(abs(dot(normalize(vN), normalize(vV))), 1.55);
+          float pulse = 0.62 + 0.38 * sin(uTime * 1.45 + vUv.x * 9.0);
+          float filament = 0.52 + 0.48 * sin(vUv.x * 46.0 - uTime * 1.8 + vUv.y * 19.0);
+          vec3 col = mix(uColor * 1.25, uCore * 1.05, viewSoft * 0.48);
+          float a = clamp(archFade * viewSoft * (0.65 + 0.35 * filament) * pulse * 0.56, 0.0, 0.68);
+          if (a < 0.003) discard;
+          gl_FragColor = vec4(col, a);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }
@@ -1871,7 +2164,7 @@ export class ExploreScene {
     ];
     for (const fa of flareAngles) {
       const loopMesh = new THREE.Mesh(
-        new THREE.TorusGeometry(radius * fa.scale, radius * 0.026, 8, 36, Math.PI),
+        new THREE.TorusGeometry(radius * fa.scale, radius * 0.032, 14, 48, Math.PI),
         flareMat,
       );
       const holder = new THREE.Group();
@@ -1884,26 +2177,28 @@ export class ExploreScene {
     this.systemGroup.add(flarePivot);
     this.animatedObjects.push({ obj: flarePivot, rotY: 0.045, uniformTime: flareU.uTime });
 
-    // 柔顺日冕耀晕与细锐光学衍射条纹（统一 ToneMapping，防强光剪裁硬圆边）
-    const coronaSize = radius * 6.0;
+    // 柔顺日冕耀晕与克制光学衍射条纹（收紧背景衰减，保留星体近旁璀璨日冕同时还深空纯净星海）
+    const coronaSize = radius * 5.2;
     const corona = new THREE.Mesh(
       new THREE.PlaneGeometry(coronaSize, coronaSize),
       new THREE.ShaderMaterial({
         uniforms: { uColor: { value: new THREE.Color(coronaColorHex) }, uCore: { value: new THREE.Color(starColorHex) } },
-        transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+        transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
         vertexShader: `varying vec2 vUv; void main(){ vUv=uv*2.0-1.0; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
         fragmentShader: `
           uniform vec3 uColor; uniform vec3 uCore; varying vec2 vUv;
           void main(){
             float d = length(vUv);
-            float radial = exp(-d * 4.2) * 0.58 + 0.28 / (1.0 + d * d * 36.0);
-            float spikeH = exp(-abs(vUv.y) * 95.0) * exp(-abs(vUv.x) * 4.2) * 0.85;
-            float spikeV = exp(-abs(vUv.x) * 110.0) * exp(-abs(vUv.y) * 5.8) * 0.45;
-            float fade = smoothstep(1.0, 0.28, d);
+            float radial = exp(-d * 6.8) * 0.54 + exp(-d * 3.8) * 0.14;
+            float spikeH = exp(-abs(vUv.y) * 115.0) * exp(-abs(vUv.x) * 5.8) * 0.42;
+            float spikeV = exp(-abs(vUv.x) * 125.0) * exp(-abs(vUv.y) * 7.2) * 0.24;
+            float fade = smoothstep(0.95, 0.22, d);
             vec3 cWarm = pow(max(uColor, vec3(0.0)), vec3(1.4));
             vec3 cCore = pow(max(uCore, vec3(0.0)), vec3(1.2));
-            vec3 col = mix(cWarm, cCore, exp(-d * 5.2));
-            gl_FragColor = vec4(col * 0.92, clamp((radial * 0.72 + spikeH + spikeV) * fade, 0.0, 0.88));
+            vec3 col = mix(cWarm, cCore, exp(-d * 6.0));
+            float a = clamp((radial * 0.68 + spikeH + spikeV) * fade, 0.0, 0.72);
+            if (a < 0.003) discard;
+            gl_FragColor = vec4(col * 0.88, a);
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
           }
@@ -1922,8 +2217,8 @@ export class ExploreScene {
     const isColonyCity = spec.id === 'imp-station';
     const isOutpost = Boolean(spec.isOutpost);
     if (isColonyCity) {
-      // 俯仰立体倾角：一眼完整俯瞰中央碧蓝水景环、高耸白金双峰主塔、五条摩天楼灯海悬臂与外圈悬浮分节护盾环
-      spinGroup.rotation.set(0.32, -0.22, 0.03);
+      // 沿进港方向布置开放航道，保持追尾视角可见两侧甲板
+      spinGroup.rotation.set(0.46, Math.atan2(this.undockState.gateFwd.x, this.undockState.gateFwd.z) + Math.PI, 0, 'YXZ');
       this.colonyStationSpinGroup = spinGroup;
     } else if (isOutpost) {
       spinGroup.rotation.set(0.18, 0.42, -0.14);
@@ -1932,22 +2227,19 @@ export class ExploreScene {
     }
     group.add(spinGroup);
 
-    const cityScale = isColonyCity ? 3.2 : (isOutpost ? 2.55 : 2.8);
+    const cityScale = isColonyCity ? harbourScale : (isOutpost ? 2.55 : 2.8);
     const assetUrl = isOutpost && this.outpostUrl ? this.outpostUrl : this.stationUrl;
 
     if (assetUrl) {
       getSharedGLTFLoader().load(assetUrl, (gltf) => {
+        if (group.parent !== this.systemGroup) return;
         gltf.scene.scale.setScalar(cityScale);
-        const info = this.#applyElysanthemDialect(gltf.scene, {
-          pearlEmissive: isColonyCity ? 1.08 : 1.16,
+        const info = isOutpost ? finishServiceModel(gltf.scene) : this.#applyElysanthemDialect(gltf.scene, {
+          pearlEmissive: isColonyCity ? 0.92 : 1.16,
           pearlEnv: 1.52,
         });
         spinGroup.add(gltf.scene);
-        // 若存在封闭式离心重力居住外环，接入缓慢稳定自转动画（中心五悬臂与船坞泊位保持静止不动）
-        const centrifugeRing = gltf.scene.getObjectByName('Centrifuge_Habitat_Ring');
-        if (centrifugeRing) {
-          this.animatedObjects.push({ obj: centrifugeRing, rotY: 0.045 });
-        }
+        this.#primeShaders([gltf.scene], !isOutpost);
         if (isOutpost) {
           this.celestialAssetReport.researchOutpost = {
             loaded: true,
@@ -1959,7 +2251,7 @@ export class ExploreScene {
             loaded: true,
             meshes: info.meshCount,
             materials: info.materials,
-            hasCentrifugeRing: Boolean(centrifugeRing),
+            hasTwinArcs: Boolean(gltf.scene.getObjectByName('Upper_Arc') && gltf.scene.getObjectByName('Lower_Arc')),
           };
         }
       });
@@ -1979,71 +2271,34 @@ export class ExploreScene {
       plazaRimLight.position.set(0.0, 22.0, 18.0);
       spinGroup.add(plazaRimLight);
 
-      // Mass Relay 风格发光六边形几何引导门框阵列（部署于深空主出港航道与左翼客运进港走廊）
-      const hexPts = [];
-      for (let hi = 0; hi < 6; hi += 1) {
-        const ha = (hi / 6) * Math.PI * 2;
-        hexPts.push(new THREE.Vector3(Math.cos(ha) * 12.5, Math.sin(ha) * 5.8, 0));
-      }
-      const relayHexGeo = new THREE.BufferGeometry().setFromPoints(hexPts);
-      for (let g = 0; g < 4; g += 1) {
-        const gMat = new THREE.LineBasicMaterial({
-          color: g % 2 === 0 ? 0x38bdf8 : 0x7dd3fc,
-          transparent: true,
-          opacity: 0.72 - g * 0.11,
-        });
-        const gateLoop = new THREE.LineLoop(relayHexGeo, gMat);
-        gateLoop.position.set(0, -6.4 * cityScale, (17.8 + g * 5.2) * cityScale);
-        spinGroup.add(gateLoop);
-      }
-      const paxHexPts = hexPts.map((p) => new THREE.Vector3(p.x * 0.36, p.y * 0.42, 0));
-      const paxHexGeo = new THREE.BufferGeometry().setFromPoints(paxHexPts);
-      for (let pg = 0; pg < 3; pg += 1) {
-        const pLoop = new THREE.LineLoop(paxHexGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.65 - pg * 0.14 }));
-        pLoop.position.set((-12.5 - pg * 2.4) * cityScale, 2.0 * cityScale, (5.8 + pg * 3.2) * cityScale);
-        pLoop.lookAt((-22.0) * cityScale, 2.0 * cityScale, 16.0 * cityScale);
-        spinGroup.add(pLoop);
-      }
-
-      // 五悬臂峡谷高密度双向穿梭光流（60 艘冷青×暖金高速流光艇沿 5 条放射状城市天际线往返）
-      const skyCarGeo = new THREE.BoxGeometry(0.18, 0.12, 0.95);
-      const carMatCyan = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.35, 1.55, 2.25) });
-      const carMatGold = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.20, 1.55, 0.55) });
-      const wardDegs = [18, 90, 162, 234, 306];
-      const pitchRad = (27 * Math.PI) / 180;
-      for (let i = 0; i < 60; i += 1) {
-        const inbound = i % 2 === 0;
-        const car = new THREE.Mesh(skyCarGeo, inbound ? carMatCyan : carMatGold);
-        const wIdx = i % 5;
-        const az = (wardDegs[wIdx] * Math.PI) / 180;
-        // Blender (x, y, z) -> Three.js (x, z, -y)
-        const dirX = Math.cos(az) * Math.cos(pitchRad);
-        const dirY = Math.sin(pitchRad);
-        const dirZ = -Math.sin(az) * Math.cos(pitchRad);
-        const tanX = -Math.sin(az);
-        const tanZ = -Math.cos(az);
-        spinGroup.add(car);
-        this.shuttleTracks.push({
-          mesh: car,
-          citadelWard: true,
-          phase: (i / 60 + wIdx * 0.17) % 1.0,
-          speed: (inbound ? -1 : 1) * (0.16 + (i % 4) * 0.035),
-          laneOffset: (inbound ? 0.85 : -0.85) * cityScale,
-          originX: Math.cos(az) * 4.5 * cityScale,
-          originY: -1.6 * cityScale,
-          originZ: -Math.sin(az) * 4.5 * cityScale,
-          dirX: dirX * 13.2 * cityScale,
-          dirY: dirY * 13.2 * cityScale,
-          dirZ: dirZ * 13.2 * cityScale,
-          tanX,
-          tanZ,
-        });
-      }
-
       // 交通群组直接挂载到 spinGroup 下（缩放为 cityScale，保证航线坐标与各接口开口 100% 精准咬合）
       this.trafficGroup = new THREE.Group();
       this.trafficGroup.scale.setScalar(cityScale);
       spinGroup.add(this.trafficGroup);
+      // A travelling pair of low guide lights on each gallery. These are
+      // self-lit markers, so no additional light slots or shader variants.
+      const guides = new THREE.InstancedMesh(
+        new THREE.SphereGeometry(.052, 8, 6),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 1.8, .62) }), 4,
+      );
+      guides.frustumCulled = false;
+      const matrix = new THREE.Matrix4();
+      const guidePoint = new THREE.Vector3();
+      let elapsed = 0;
+      this.animatedObjects.push({ update(dt) {
+        elapsed += dt;
+        for (let i = 0; i < 4; i++) {
+          const side = i < 2 ? -1 : 1;
+          const phase = (elapsed / 22 + (i % 2) * .5) % 1;
+          const angle = (phase - .5) * 128;
+          const scale = Math.min(1, phase * 16, (1 - phase) * 16);
+          harbourPoint(side, angle, -.98 * harbourHalfWidth(angle), .24, guidePoint);
+          guides.setMatrixAt(i, matrix.makeScale(scale, scale, scale).setPosition(guidePoint));
+        }
+        guides.instanceMatrix.needsUpdate = true;
+      } });
+      guides.scale.setScalar(cityScale);
+      spinGroup.add(guides);
 
       // 根据城市实际世界变换矩阵计算旗舰深空泊位坐标与出港净空矢量
       group.position.set(...spec.pos);
@@ -2094,11 +2349,6 @@ export class ExploreScene {
           laneOffset: (inbound ? 1.05 : -1.05) + ((i % 3) - 1) * 0.35,
         });
       }
-    }
-
-    if (isOutpost) {
-      const outpostCrown = enhanceOutpostElysanthemCrown(THREE, spinGroup, spec.radius || 14);
-      this.animatedObjects.push(outpostCrown);
     }
 
     group.position.set(...spec.pos);
@@ -2207,7 +2457,7 @@ export class ExploreScene {
     return this._megaAtlas;
   }
 
-  // 28,000 x 700 km (Width:Diameter = 1:40, D:L = 40:1) 珍珠象牙白旋转母港（世界尺度 1 单位 = 10 km -> D=2800, R=1400, L=70）
+  // 28,000 × 2,800 km 旋转母港（1 单位 = 10 km，半径 1400，半宽 140）
   #attachColonyComplex(stationGroup) {
     this.colonyDistricts = [];
     this.elevatorCars = [];
@@ -2222,9 +2472,6 @@ export class ExploreScene {
     if (this._orbitalSpaceEnv) {
       this.scene.environment = this._orbitalSpaceEnv;
     }
-    if (!this._sciFiFacadeAtlas) {
-      this._sciFiFacadeAtlas = createSciFiFacadeAtlas(THREE);
-    }
 
     // 母港中心与轴向（与都市星 (260,-23,-163), R=195 保持 >820 单位净空）
     const oc = new THREE.Vector3(-2150, 140, -320);
@@ -2235,6 +2482,8 @@ export class ExploreScene {
     ringRoot.quaternion.copy(ringQuat);
     complex.add(ringRoot);
     this.homeportRingRoot = ringRoot;
+    this.ringRailTour?.attachToRing(ringRoot);
+    this.ringWondersPhenomena = buildRingWondersPhenomena(THREE, ringRoot);
     this.homeportCenterLocal = oc.clone();
     this.homeportAxisLocal = axThree.clone();
     this.resonanceController = buildHomeportResonanceBeacons(THREE, ringRoot, {
@@ -2250,17 +2499,24 @@ export class ExploreScene {
     const megaKeyLight = new THREE.DirectionalLight(0xfff1d6, 1.55);
     megaKeyLight.position.set(-2200, 900, 1200);
     complex.add(megaKeyLight);
+    this._ringMegaKeyLight = megaKeyLight;
 
     const megaPlanetBounce = new THREE.DirectionalLight(0x4b94e0, 0.52);
     megaPlanetBounce.position.copy(planetLocalC);
     complex.add(megaPlanetBounce);
+    this._ringMegaBounceLight = megaPlanetBounce;
 
     const megaWarmRim = new THREE.DirectionalLight(0xffcb78, 0.92);
     megaWarmRim.position.set(800, 600, 900);
     complex.add(megaWarmRim);
+    this._ringMegaWarmRim = megaWarmRim;
 
     if (this.colonyComplexUrl) {
-      getSharedGLTFLoader().load(this.colonyComplexUrl, (gltf) => {
+      installPortLights(THREE, ringRoot);
+      const terrain = prepareRingTerrain();
+      getSharedGLTFLoader().load(this.colonyComplexUrl, async (gltf) => {
+        const layers = await terrain;
+        if (this.homeportRingRoot !== ringRoot || !stationGroup.parent) return;
         const model = gltf.scene;
         model.traverse((o) => {
           if (!o.isMesh || !o.material) return;
@@ -2278,25 +2534,10 @@ export class ExploreScene {
                 tex.needsUpdate = true;
               }
             }
-            // 注入视角菲涅尔暖金边缘辉光 + 珍珠丝绸光泽，还原参考图 1 温润发光边缘
-            o.material.onBeforeCompile = (shader) => {
-              shader.fragmentShader = shader.fragmentShader.replace(
-                '#include <dithering_fragment>',
-                `
-                  vec3 pearlN = normalize(vNormal);
-                  vec3 pearlV = normalize(vViewPosition);
-                  float pearlFresnel = pow(1.0 - clamp(abs(dot(pearlN, pearlV)), 0.0, 1.0), 2.35);
-                  vec3 warmRimCol = vec3(1.0, 0.86, 0.56);
-                  gl_FragColor.rgb += warmRimCol * pearlFresnel * 0.62;
-                  #include <dithering_fragment>
-                `,
-              );
-            };
-            o.material.customProgramCacheKey = () => 'Ring_PearlShell_FresnelRim_v1';
-            o.material.needsUpdate = true;
+            applyPearlShellDetail(o.material);
           } else if (mName.includes('Ring_InnerMasterplan')) {
             if (!this.harmonicInnerWall) {
-              this.harmonicInnerWall = createHarmonicInnerWallMaterial(THREE);
+              this.harmonicInnerWall = createHarmonicInnerWallMaterial(THREE, layers);
             }
             o.material = this.harmonicInnerWall.material;
             o.material.needsUpdate = true;
@@ -2333,14 +2574,35 @@ export class ExploreScene {
           }
         });
 
-        this.cityStats = populateOrbitalPortCity({
+        // Queue shell programs together, before building the city, instead of
+        // waiting on a separate first draw for each material.
+        this.#primeShaders([model], true);
+        const city = buildPortCityBatches({
           THREE,
           ringRoot,
           model,
-          facadeAtlas: this._sciFiFacadeAtlas,
           animatedObjects: this.animatedObjects,
         });
         ringRoot.add(model);
+        const stage = this.stagedSystem;
+        const assemble = () => {
+          if (this.homeportRingRoot !== ringRoot || !stationGroup.parent) return;
+          const deadline = performance.now() + 5;
+          do {
+            const step = city.next();
+            if (step.done) {
+              this.cityStats = step.value;
+              if (stage) stage.cityPending = false;
+              return;
+            }
+          } while (!stage || performance.now() < deadline);
+          requestAnimationFrame(assemble);
+        };
+        if (stage) requestAnimationFrame(assemble);
+        else assemble();
+      }, undefined, (error) => {
+        if (this.homeportRingRoot === ringRoot && this.stagedSystem) this.stagedSystem.cityPending = false;
+        console.warn('母港模型载入失败', error);
       });
     }
 
@@ -2531,50 +2793,20 @@ export class ExploreScene {
     }));
     airMotePts.name = 'Ring_VolumeAir_Motes';
     ringRoot.add(airMotePts);
+    this.ringAirMotes = airMotePts;
     this.animatedObjects.push({
       update(dt) {
         airMotePts.rotation.y += dt * 0.0025;
       },
     });
 
-    // 3. 环内专属亚空间跃迁信标（位于环内低空观景航道侧方，r ≈ 1340，紧邻 700 km 辽阔都市天际线）
+    // 3. 环内专属亚空间跃迁信标（位于环内低空观景航道侧方，r ≈ 1340，紧邻 2,800 km 辽阔都市天际线）
     const warpBeaconLocal = new THREE.Vector3(1342.0, -14.0, -92.0);
-    const beaconGrp = new THREE.Group();
-    beaconGrp.name = 'Ring_InnerWarpBeacon';
-    beaconGrp.position.copy(warpBeaconLocal);
-    const beaconRingMat1 = new THREE.MeshBasicMaterial({
-      color: 0x7dd3fc,
-      transparent: true,
-      opacity: 0.82,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    const beaconRingMat2 = new THREE.MeshBasicMaterial({
-      color: 0xffd782,
-      transparent: true,
-      opacity: 0.85,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    const bRing1 = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.09, 12, 64), beaconRingMat1);
-    const bRing2 = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.07, 10, 56), beaconRingMat2);
-    const bRing3 = new THREE.Mesh(new THREE.TorusGeometry(1.8, 0.06, 10, 48), beaconRingMat1);
-    const bCore = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.65, 0),
-      new THREE.MeshBasicMaterial({ color: 0xfff6dc, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending }),
-    );
-    beaconGrp.add(bRing1, bRing2, bRing3, bCore);
-    ringRoot.add(beaconGrp);
-    this.ringInnerWarpBeacon = beaconGrp;
-    this.animatedObjects.push({
-      update(dt) {
-        bRing1.rotation.y += dt * 0.45;
-        bRing2.rotation.x += dt * 0.68;
-        bRing2.rotation.z -= dt * 0.35;
-        bRing3.rotation.y -= dt * 0.92;
-        bCore.rotation.y += dt * 1.25;
-      },
-    });
+    const beacon = createInnerWarpBeacon();
+    beacon.group.position.copy(warpBeaconLocal);
+    ringRoot.add(beacon.group);
+    this.ringInnerWarpBeacon = beacon.group;
+    this.animatedObjects.push({ update: beacon.update });
 
     const toLocalWorld = (localVec) => localVec.clone().applyQuaternion(ringQuat).add(oc);
     const localDirToWorld = (dirVec) => dirVec.clone().applyQuaternion(ringQuat).normalize();
@@ -2591,6 +2823,9 @@ export class ExploreScene {
     const entryStartLocal = new THREE.Vector3(1245.0, -165.0, -130.0);
     const entryStartWorld = toLocalWorld(entryStartLocal);
 
+    // Below the lower arc, clear of both tiers of scheduled traffic.
+    this.arcBerth = harbourPoint(1, 0, -.85, -3.2)
+      .multiplyScalar(harbourScale).applyQuaternion(this.colonyStationSpinGroup.quaternion);
     this.colonyDistricts = [
       {
         id: 'col-high-to-low-dive',
@@ -2598,15 +2833,15 @@ export class ExploreScene {
         kind: '导演航线 [1/4]（环心俯瞰 → 黄金螺线俯冲 → 掠过主地标与碧蓝生态环）',
         localPos: toLocalWorld(new THREE.Vector3(240.0, -4.0, -100.0)),
         diveMode: 'high-to-low',
-        desc: '19 秒电影级环内天穹俯冲：从 28,000 km 环心高空启幕，沿黄金螺线加速俯冲扑向 700 km 阔幅都市大地，低空压坡拉平后掠过 225.9 km 中央准晶主地标与 6 座碧蓝生态湖泊圆环。',
+        desc: '24 秒电影级环内天穹俯冲：从 28,000 km 环心高空启幕，沿黄金螺线加速俯冲扑向 2,800 km 阔幅生态环大地，低空压坡拉平后掠过双弧交通中心、港区进近光廊与碧蓝生态海湾。',
       },
       {
         id: 'col-portal-entry-dive',
         name: '✦ 穿盾破界 · 外空滑行穿越端面护盾',
-        kind: '导演航线 [2/4]（珍珠外壁 → 穿盾实时涟漪 → 700 km 倒悬天桥）',
+        kind: '导演航线 [2/4]（珍珠外壁 → 穿盾实时涟漪 → 2,800 km 倒悬生态环）',
         localPos: entryStartWorld.clone(),
         diveMode: 'portal-entry',
-        desc: '16 秒震撼穿盾入环：贴近珍珠象牙白谐波外壁滑行，切入透明圆形端面护盾瞬间激起冰蓝暖金光波涟漪，广角抬升迎面展现 700 km 倒悬黄金都市天桥与圣殿。',
+        desc: '16 秒震撼穿盾入环：掠过珍珠象牙白谐波外壁与冰蓝护盾边缘，切入透明圆形端面护盾瞬间激起光波涟漪，广角迎面展现 2,800 km 倒悬生态内壁、双弧交通中心与港区进近光廊。',
       },
       {
         id: 'col-canyon-skim-dive',
@@ -2622,7 +2857,7 @@ export class ExploreScene {
         kind: '导演航线 [4/4]（低空圣殿 → 螺旋爬升穿盾 → 回望新科洛桑与巨环）',
         localPos: landmarkPos.clone(),
         diveMode: 'spire-ascent',
-        desc: '16 秒反向尺度震撼：从 225.9 km 圣殿低空螺旋爬升穿出母港端面，镜头缓缓抬头回望整座 28,000 km 珍珠巨环与蔚蓝新科洛桑都市星。',
+        desc: '16 秒反向尺度震撼：从 225.9 km 交通中心低空螺旋爬升穿出母港端面，镜头缓缓抬头回望整座 28,000 km 珍珠巨环与蔚蓝新科洛桑都市星。',
       },
       {
         id: 'col-inner-warp',
@@ -2630,15 +2865,15 @@ export class ExploreScene {
         kind: '环内空域超空间锚点（出曲速直抵 28,000 km 环形天穹）',
         localPos: toLocalWorld(new THREE.Vector3(1080.0, -8.0, -150.0)),
         isInnerWarp: true,
-        desc: '启动超空间跃迁并直接空降在母港 28,000 × 700 km 环内空气空域的跃迁信标旁，迎面仰望拔地而起的黄金都市巨环天桥。',
+        desc: '启动超空间跃迁并直接空降在母港 28,000 × 2,800 km 环内空气空域的跃迁信标旁，迎面仰望拔地而起的黄金都市巨环天桥。',
       },
       {
         id: 'col-cinematic-entry',
         name: '入环震撼体验 · 初入 28,000 km 人造巨环',
-        kind: '电影级广角入环 · 穿盾入气 · 700 km 倒悬黄金都市',
+        kind: '电影级广角入环 · 穿盾入气 · 2,800 km 倒悬黄金都市',
         localPos: entryStartWorld.clone(),
         isCinematicEntry: true,
-        desc: '从母港圆形切面防护罩外侧切入最佳电影广角机位，驾驶星舰穿过透明能量端面、滑入漫天稀薄空气的 28,000 × 700 km 宏伟人造世界。',
+        desc: '从母港圆形切面防护罩外侧切入最佳电影广角机位，驾驶星舰穿过透明能量端面、滑入漫天稀薄空气的 28,000 × 2,800 km 宏伟人造世界。',
       },
       {
         id: 'col-biosphere',
@@ -2658,7 +2893,7 @@ export class ExploreScene {
       {
         id: 'col-city-closeup',
         name: '内壁 225.9 km 中央主地标与港站',
-        kind: '三拱准晶主地标 + 139.5 km 内壁飞船港站',
+        kind: '双弧交通中心 + 139.5 km 内壁飞船港站',
         localPos: landmarkPos.clone(),
         standOff: 15,
         viewOffset: landmarkInward.clone().multiplyScalar(6.5).addScaledVector(axThree, -11.5).addScaledVector(landmarkTangent, 8.5),
@@ -2668,7 +2903,7 @@ export class ExploreScene {
           shipOffset: landmarkInward.clone().multiplyScalar(14.0).addScaledVector(axThree, -16.0).toArray(),
           up: landmarkInward,
         },
-        desc: '近距离审视 225.9 km 处的中央公共/能量主地标（三条互锁珍珠白环拱 + 开放式黄金准晶核心）及相邻 139.5 km 内壁飞船港站，两侧保留低矮着陆缓冲带与有边界生态公园。',
+        desc: '近距离审视 225.9 km 处的双弧交通中心（错层珠白廊桥与内凹深蓝舷窗）及相邻 139.5 km 内壁飞船港站，两侧保留低矮着陆缓冲带与有边界生态公园。',
       },
       {
         id: 'col-tunnel',
@@ -2679,12 +2914,25 @@ export class ExploreScene {
         desc: '中央空腔完全净空，飞船可自由穿行环内并低速靠近 139.5 km 内壁飞船港站（按 [H] 锁定对接）。',
       },
       {
+        id: 'col-supply',
+        name: '双弧港 · 补给泊位',
+        kind: '下层货运码头 · 运往母港',
+        localPos: this.arcBerth.clone(),
+        viewOffset: new THREE.Vector3(-4, -2, 4).applyQuaternion(this.colonyStationSpinGroup.quaternion),
+        desc: '停稳后点按对接，领取补给箱。离泊后选择「飞船入港」送达母港内壁泊位。',
+      },
+      {
         id: 'col-city',
-        name: '阿特拉斯神堡议会主塔',
-        kind: '五悬臂摩天灯海城市与自转离心环',
-        localPos: new THREE.Vector3(0, 12, 0),
-        viewOffset: new THREE.Vector3(-42, 20, 56),
-        desc: '阿特拉斯神堡核心中枢：高耸白金双峰议会主塔环抱碧蓝水景环，遥望远方 28,000 km 珍珠白旋转母港。',
+        name: '阿特拉斯中转基地',
+        kind: '双弧港 · 开放航道',
+        localPos: new THREE.Vector3(0, 5, 0),
+        viewOffset: new THREE.Vector3(-68, 32, 145),
+        overview: {
+          shipOffset: [-82, 40, 172],
+          cameraOffset: [-68, 32, 145],
+          aimOffset: [0, 0, 0],
+        },
+        desc: '上层停靠客运穿梭艇，下层接驳货船。两道长弧之间留出贯通的进港航道。',
       },
     ];
   }
@@ -2806,111 +3054,25 @@ export class ExploreScene {
       };
     };
 
-    // 1. 客运航线（左侧客运枢纽指廊 <-> 行星外侧客运通道，近处核心靠泊看点）
-    const shuttleRoute1 = makeDockRoute({
-      approachPts: [
-        new THREE.Vector3(-28.0, -4.5, 19.5),
-        new THREE.Vector3(-21.0, -0.5, 13.0),
-        new THREE.Vector3(-15.4, 1.5, 8.8),
-      ],
-      dockPos: new THREE.Vector3(-13.2, 2.0, 5.2),
-      dockLookTarget: new THREE.Vector3(-13.2, 2.0, 2.0),
-      backoutPos: new THREE.Vector3(-14.6, 2.1, 7.8),
-      departPts: [
-        new THREE.Vector3(-19.5, 4.4, 12.6),
-        new THREE.Vector3(-26.5, 6.8, 17.5),
-        new THREE.Vector3(-31.0, 0.5, 21.0),
-        new THREE.Vector3(-28.0, -4.5, 19.5),
-      ],
-      waitFrac: 0.20,
-    });
-    const shuttleRoute2 = makeDockRoute({
-      approachPts: [
-        new THREE.Vector3(-24.5, 7.2, 16.5),
-        new THREE.Vector3(-18.2, 3.8, 10.5),
-        new THREE.Vector3(-13.2, 2.2, 7.6),
-      ],
-      dockPos: new THREE.Vector3(-11.9, 2.0, 5.0),
-      dockLookTarget: new THREE.Vector3(-11.9, 2.0, 2.0),
-      backoutPos: new THREE.Vector3(-12.6, 2.0, 7.4),
-      departPts: [
-        new THREE.Vector3(-16.5, -1.8, 11.8),
-        new THREE.Vector3(-23.0, -5.2, 16.5),
-        new THREE.Vector3(-27.0, 1.2, 19.2),
-        new THREE.Vector3(-24.5, 7.2, 16.5),
-      ],
-      waitFrac: 0.20,
-    });
-
-    // 2. 工业货运航线（右后方外缘航道 <-> 工业物流外缘货港龙门，与客运方向/速度不同）
-    const cargoRoute1 = makeDockRoute({
-      approachPts: [
-        new THREE.Vector3(29.0, 10.5, -13.5),
-        new THREE.Vector3(24.2, 6.2, -7.8),
-        new THREE.Vector3(20.2, 4.2, -3.5),
-      ],
-      dockPos: new THREE.Vector3(16.2, 4.0, -2.8),
-      dockLookTarget: new THREE.Vector3(12.0, 4.0, -2.8),
-      backoutPos: new THREE.Vector3(19.6, 4.0, -2.8),
-      departPts: [
-        new THREE.Vector3(24.5, 1.2, 4.2),
-        new THREE.Vector3(29.5, -3.8, 12.8),
-        new THREE.Vector3(31.5, 5.5, -5.5),
-        new THREE.Vector3(29.0, 10.5, -13.5),
-      ],
-      waitFrac: 0.22,
-    });
-    const cargoRoute2 = makeDockRoute({
-      approachPts: [
-        new THREE.Vector3(31.0, -2.5, 11.5),
-        new THREE.Vector3(25.0, 1.5, 4.5),
-        new THREE.Vector3(20.5, 3.8, -1.0),
-      ],
-      dockPos: new THREE.Vector3(16.8, 3.6, -2.0),
-      dockLookTarget: new THREE.Vector3(12.0, 3.6, -2.0),
-      backoutPos: new THREE.Vector3(20.2, 3.6, -2.0),
-      departPts: [
-        new THREE.Vector3(25.2, 7.4, -7.5),
-        new THREE.Vector3(29.5, 11.2, -13.5),
-        new THREE.Vector3(32.5, 3.2, 1.5),
-        new THREE.Vector3(31.0, -2.5, 11.5),
-      ],
-      waitFrac: 0.22,
-    });
-
-    // 3. 工程拖船港内作业路线（工业外缘货港 <-> 旗舰深空泊位导臂外维修区，穿梭开放负空间并停留作业）
-    const tugRoute1 = makeDockRoute({
-      approachPts: [
-        new THREE.Vector3(11.4, 2.2, 1.8),
-        new THREE.Vector3(12.2, -2.5, 7.6),
-        new THREE.Vector3(8.5, -5.8, 10.4),
-      ],
-      dockPos: new THREE.Vector3(5.6, -6.4, 11.2),
-      dockLookTarget: new THREE.Vector3(4.5, -6.4, 11.2),
-      backoutPos: new THREE.Vector3(7.6, -6.2, 11.8),
-      departPts: [
-        new THREE.Vector3(12.8, -2.2, 8.8),
-        new THREE.Vector3(13.5, 2.4, 2.8),
-        new THREE.Vector3(11.4, 2.2, 1.8),
-      ],
-      waitFrac: 0.26,
-    });
-    const tugRoute2 = makeDockRoute({
-      approachPts: [
-        new THREE.Vector3(-4.8, -6.6, 13.8),
-        new THREE.Vector3(-9.5, -2.5, 11.4),
-        new THREE.Vector3(-11.2, 0.8, 7.6),
-      ],
-      dockPos: new THREE.Vector3(-11.8, 2.0, 5.2),
-      dockLookTarget: new THREE.Vector3(-12.2, 2.0, 2.8),
-      backoutPos: new THREE.Vector3(-11.0, 1.2, 7.4),
-      departPts: [
-        new THREE.Vector3(-8.2, -3.5, 11.8),
-        new THREE.Vector3(-4.2, -6.8, 14.5),
-        new THREE.Vector3(-4.8, -6.6, 13.8),
-      ],
-      waitFrac: 0.24,
-    });
+    // Each return leg closes at the inbound waypoint, away from the central lane.
+    const serviceRoute = (side, pier, waitFrac) => {
+      const angle = pierAngles[pier];
+      const at = (distance, height = 0, offset = 0) =>
+        harbourPoint(side, angle + offset, -distance, -side * height);
+      const start = at(8, 20);
+      return makeDockRoute({
+        approachPts: [start, at(9, 12, -9), at(8, 4, -5), at(6)],
+        dockPos: at(3.35), dockLookTarget: at(0), backoutPos: at(6),
+        departPts: [at(8, 3, 6), at(9, 13, 13), at(8, 20, 8), start],
+        waitFrac,
+      });
+    };
+    const shuttleRoute1 = serviceRoute(-1, 0, .22);
+    const shuttleRoute2 = serviceRoute(-1, 1, .22);
+    const cargoRoute1 = serviceRoute(1, 1, .30);
+    const cargoRoute2 = serviceRoute(1, 2, .30);
+    const tugRoute1 = serviceRoute(1, 0, .24);
+    const tugRoute2 = serviceRoute(-1, 2, .24);
 
     // 4. 外圈巡逻舰闭环椭圆航线
     const makeOrbitCurve = (rx, ry, rz, tiltX, tiltZ) => {
@@ -2922,8 +3084,8 @@ export class ExploreScene {
       }
       return new THREE.CatmullRomCurve3(pts, true, 'catmullrom', 0.5);
     };
-    const patrolCurve1 = makeOrbitCurve(22.5, 16.5, 6.0, 0.42, 0.25);
-    const patrolCurve2 = makeOrbitCurve(25.0, 17.5, 5.0, -0.35, -0.30);
+    const patrolCurve1 = makeOrbitCurve(24, 24, 6, 0.42, 0.25);
+    const patrolCurve2 = makeOrbitCurve(27, 27, 5, -0.35, -0.30);
 
     const specs = [
       { id: 'shuttle-1', role: '客运穿梭艇', berth: '客运枢纽 1 号廊桥', kind: 'shuttle', tpl: this.colonyFleetTemplates.shuttle, scale: 0.62, route: shuttleRoute1, cycleSec: 26, phase: 0.36, primary: true },
@@ -2939,7 +3101,7 @@ export class ExploreScene {
     for (const s of specs) {
       if (!s.tpl) continue;
       const mesh = s.tpl.clone(true);
-      mesh.scale.setScalar(s.scale);
+      mesh.scale.setScalar(s.scale * 0.78);
       // 统一校准各模型内局部朝向：Blender +Y 船头导出 glTF 后指向局部 -Z，所以 Three lookAt 需先绕 Y 转 PI 或用 -Z 对齐目标
       this.trafficGroup.add(mesh);
       this.trafficAgents.push({
@@ -3090,9 +3252,9 @@ export class ExploreScene {
     }
     if (shot === 'undock-start' || shot === 'undock-mid' || shot === 'undock-exit') {
       this.colonyShotOverride = null;
-      this.cameraMode = 'cruise';
+      this.cameraMode = 'chase';
       this.undockState.active = true;
-      this.undockState.t = shot === 'undock-start' ? 1.2 : (shot === 'undock-mid' ? 5.2 : 9.0);
+      this.undockState.t = shot === 'undock-start' ? 0.8 : (shot === 'undock-mid' ? 5.2 : 9.0);
       if (typeof time === 'number') this.undockState.t = time;
       this.#applyUndockPose(0, true);
       this.onStateChange?.(this.getStatus());
@@ -3101,61 +3263,9 @@ export class ExploreScene {
     return false;
   }
 
-  loadSystem(systemId) {
-    const spec = STAR_SYSTEMS.find((s) => s.id === systemId) ?? STAR_SYSTEMS[0];
-    this.currentSystemId = spec.id;
-
-    for (const esc of this.escortShips) {
-      esc.visible = spec.id !== 'carina-pillars';
-    }
-
-    const disposeSubtree = (root) => {
-      const disposedGeos = new Set();
-      const disposedMats = new Set();
-      const disposedTex = new Set();
-      const texKeys = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'bumpMap', 'alphaMap', 'aoMap'];
-      root.traverse((obj) => {
-        if (obj.geometry && !disposedGeos.has(obj.geometry)) {
-          disposedGeos.add(obj.geometry);
-          obj.geometry.dispose?.();
-        }
-        const mats = Array.isArray(obj.material) ? obj.material : (obj.material ? [obj.material] : []);
-        for (const m of mats) {
-          if (!m || disposedMats.has(m)) continue;
-          disposedMats.add(m);
-          for (const k of texKeys) {
-            const tex = m[k];
-            if (tex && !disposedTex.has(tex) && tex !== this.envTex) {
-              disposedTex.add(tex);
-              tex.dispose?.();
-            }
-          }
-          m.dispose?.();
-        }
-      });
-    };
-    while (this.systemGroup.children.length > 0) {
-      const child = this.systemGroup.children[0];
-      this.systemGroup.remove(child);
-      disposeSubtree(child);
-    }
-    this.#disposePlanetAtmospheres();
-    if (this.harmonicInnerWall) {
-      this.harmonicInnerWall.dispose?.();
-      this.harmonicInnerWall = null;
-    }
-    this.ringBearingMeshes = [];
-    this.orbitalController?.disengage();
-    this.#clearWeaponEffects();
-    this.wonderMeshes = [];
-    this.animatedObjects = [];
-    this.shuttleTracks = [];
-    this.distanceUniforms = [];
-    this.primaryStarCoronas = [];
-
-    const starPos = new THREE.Vector3(...(spec.starPos ?? [-225, 82, -320]));
-    this.primaryStarPos = starPos.clone();
-
+  #applySystemLighting(spec, starPos) {
+    this.primaryStarPos = starPos;
+    for (const esc of this.escortShips) esc.visible = spec.id !== 'carina-pillars';
     // 电影级双调色均衡光源（压低尖峰防止白瓷材质泛白塑料化，赋予不同星系契合的环境回光）
     this.sunKeyLight.position.set(...(spec.keyLightPos ?? starPos));
     this.sunKeyLight.color.setHex(spec.starColor);
@@ -3188,6 +3298,9 @@ export class ExploreScene {
         'ancient-gate': { a: [0.44, 0.10, 0.76], b: [0.06, 0.72, 0.82], acc: [0.88, 0.56, 0.96], ax: [-0.46, 0.62, -0.64], int: 1.06 },
         'arrakis-dune': { a: [0.74, 0.32, 0.06], b: [0.08, 0.34, 0.72], acc: [0.96, 0.68, 0.24], ax: [0.44, 0.58, -0.68], int: 1.04 },
         'vela-pulsar': { a: [0.06, 0.62, 0.58], b: [0.34, 0.08, 0.78], acc: [0.42, 0.92, 0.98], ax: [-0.38, 0.66, -0.64], int: 1.08 },
+        'betelgeuse-supergiant': { a: [0.68, 0.14, 0.04], b: [0.22, 0.06, 0.18], acc: [0.98, 0.48, 0.12], ax: [0.52, 0.42, -0.74], int: 0.94 },
+        'trappist-seven': { a: [0.46, 0.08, 0.14], b: [0.05, 0.22, 0.52], acc: [0.92, 0.44, 0.32], ax: [-0.40, 0.54, -0.74], int: 0.78 },
+        'kepler-oceanica': { a: [0.04, 0.38, 0.76], b: [0.06, 0.62, 0.66], acc: [0.92, 0.76, 0.42], ax: [0.36, 0.68, -0.64], int: 0.72 },
       };
       const nb = nebMap[spec.id] ?? nebMap['imperial-core'];
       this.skyUniforms.uColorA.value.setRGB(...nb.a);
@@ -3196,6 +3309,86 @@ export class ExploreScene {
       this.skyUniforms.uAxis.value.set(...nb.ax).normalize();
       this.skyUniforms.uIntensity.value = nb.int;
     }
+  }
+
+  loadSystem(systemId, { stage = false } = {}) {
+    const spec = STAR_SYSTEMS.find((s) => s.id === systemId) ?? STAR_SYSTEMS[0];
+    const starPos = new THREE.Vector3(...(spec.starPos ?? [-225, 82, -320]));
+    this.stagedSystem = stage ? {
+      spec, starPos,
+      cityPending: spec.id === 'imperial-core' && Boolean(this.colonyComplexUrl),
+      programs: new Set(),
+      deadline: performance.now() + 5000,
+    } : null;
+    if (!stage) {
+      this.currentSystemId = spec.id;
+      this.archiveStore.ledger?.visit('explore-system:' + spec.id);
+    }
+
+    const disposeSubtree = (root) => {
+      const disposedGeos = new Set();
+      const disposedMats = new Set();
+      const disposedTex = new Set();
+      const texKeys = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'bumpMap', 'alphaMap', 'aoMap'];
+      root.traverse((obj) => {
+        if (obj.isInstancedMesh) obj.dispose();
+        if (obj.geometry && !disposedGeos.has(obj.geometry)) {
+          disposedGeos.add(obj.geometry);
+          obj.geometry.dispose?.();
+        }
+        const mats = Array.isArray(obj.material) ? obj.material : (obj.material ? [obj.material] : []);
+        for (const m of mats) {
+          if (!m || disposedMats.has(m)) continue;
+          disposedMats.add(m);
+          for (const k of texKeys) {
+            const tex = m[k];
+            if (tex && !disposedTex.has(tex) && tex !== this.envTex) {
+              disposedTex.add(tex);
+              tex.dispose?.();
+            }
+          }
+          m.dispose?.();
+        }
+      });
+    };
+    // Detach before generic traversal: all eight arcs share their materials.
+    if (this.dysonArray) {
+      this.dysonArray.group.removeFromParent();
+      this.dysonArray.dispose();
+      this.dysonArray = null;
+    }
+    while (this.systemGroup.children.length > 0) {
+      const child = this.systemGroup.children[0];
+      this.systemGroup.remove(child);
+      disposeSubtree(child);
+    }
+    this.#disposePlanetAtmospheres();
+    if (this.harmonicInnerWall) {
+      this.harmonicInnerWall.dispose?.();
+      this.harmonicInnerWall = null;
+    }
+    this.ringBearingMeshes = [];
+    this.cityStats = null;
+    this.celestialAssetReport.researchOutpost = { loaded: false, meshes: 0 };
+    this.celestialAssetReport.ancientStargate = { loaded: false, meshes: 0, hasInnerGoldRing: false, hasOuterGoldRing: false };
+    this.homeportRingRoot = null;
+    this.arcBerth = null;
+    this.colonyStationSpinGroup = null;
+    this.trafficGroup = null;
+    this.trafficAgents = [];
+    this._elysanthemHaloRef = null;
+    this.orbitalController?.disengage();
+    this.#clearWeaponEffects();
+    this.wonderMeshes = [];
+    this.animatedObjects = [];
+    this.shuttleTracks = [];
+    this.systemDetailNodes = [];
+    this.ringAirMotes = null;
+    this.primaryStarCoronas = [];
+
+    // Leave the sky, key lights and escort formation in the departure system
+    // until the approach camera actually reveals the staged destination.
+    if (!stage) this.#applySystemLighting(spec, starPos);
 
     if (spec.hasNebula) {
       this.#createRestrainedNebula([-70, 28, -360], 0x7c1c46, 0x1e5c8a, [360, 220]);
@@ -3284,49 +3477,144 @@ export class ExploreScene {
       gargantua.renderOrder = 2;
       this.systemGroup.add(gargantua);
       this.animatedObjects.push({ obj: gargantua, billboard: true, uniformTime: bhU.uTime });
-    } else if (spec.isBinaryAccretion) {
-      const bluePos = starPos.clone().add(new THREE.Vector3(118, -18, 56));
-      const redPos = starPos.clone().add(new THREE.Vector3(-174, 30, -74));
-      this.#buildStarMesh(95, 0xdbeafe, 0x0284c7, bluePos);
-      this.#buildStarMesh(145, 0xfdba74, 0xdc2626, redPos);
 
-      // 连续动态磁约束等离子体吸积流束 + 围绕蓝巨星的薄气态吸积盘（相对 starPos 居中）
+      // 叠加 3D 空间倾斜吸积流尘环与微弱双极喷流，让绕飞黑洞上下/侧面时具备真实三维立体视差
+      const bh3d = new THREE.Group();
+      bh3d.position.copy(starPos);
+      const bhDustCount = 320;
+      const bhPos = new Float32Array(bhDustCount * 3);
+      const bhCol = new Float32Array(bhDustCount * 3);
+      const cWarm = new THREE.Color('#ffb86b');
+      const cBlue = new THREE.Color('#9cd8ff');
+      for (let i = 0; i < bhDustCount; i += 1) {
+        const a = i * 2.3999632;
+        const r = 160 + ((i * 29) % 100) / 100 * 290;
+        bhPos[i * 3] = Math.cos(a) * r;
+        bhPos[i * 3 + 1] = (((i * 13) % 100) / 100 - 0.5) * 14;
+        bhPos[i * 3 + 2] = Math.sin(a) * r;
+        const mixT = Math.max(0, Math.min(1, (260 - r) / 160));
+        const cc = cWarm.clone().lerp(cBlue, mixT * 0.45);
+        bhCol[i * 3] = cc.r;
+        bhCol[i * 3 + 1] = cc.g;
+        bhCol[i * 3 + 2] = cc.b;
+      }
+      const bhDustGeo = new THREE.BufferGeometry();
+      bhDustGeo.setAttribute('position', new THREE.BufferAttribute(bhPos, 3));
+      bhDustGeo.setAttribute('color', new THREE.BufferAttribute(bhCol, 3));
+      const bhDustMat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        vertexColors: true,
+        vertexShader: `
+          varying vec3 vCol;
+          void main() {
+            vCol = color;
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            gl_Position = projectionMatrix * mv;
+            gl_PointSize = clamp(2400.0 / max(40.0, -mv.z), 1.8, 6.0);
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vCol;
+          void main() {
+            float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
+            if (d > 1.0) discard;
+            gl_FragColor = vec4(vCol * 1.1, exp(-d * d * 4.5) * 0.62);
+          }
+        `,
+      });
+      const bhDust = new THREE.Points(bhDustGeo, bhDustMat);
+      bhDust.rotation.set(0.18, 0.12, -0.11);
+      bh3d.add(bhDust);
+      this.systemGroup.add(bh3d);
+      this.animatedObjects.push({ obj: bhDust, rotY: 0.18 });
+    } else if (spec.isBinaryAccretion) {
+      const bluePos = starPos.clone().add(new THREE.Vector3(142, -16, 48));
+      const redPos = starPos.clone().add(new THREE.Vector3(-186, 26, -62));
+      this.#buildStarMesh(96, 0xd8f3ff, 0x0ea5e9, bluePos, false, 'standard');
+      this.#buildStarMesh(142, 0xff7a3c, 0xdc2626, redPos, false, 'redGiant');
+
+      // 双层磁约束洛希瓣等离子体吸积流束（视图法线真 Fresnel 羽化 + 落盘撞击热点 + 螺旋蓝白吸积盘）
       const streamU = { uTime: { value: 0 } };
+      const impactPt = bluePos.clone().add(new THREE.Vector3(-126, 12, -26));
       const curve = new THREE.CatmullRomCurve3([
-        redPos.clone().lerp(bluePos, 0.22),
-        redPos.clone().lerp(bluePos, 0.48).add(new THREE.Vector3(0, 18, 24)),
-        redPos.clone().lerp(bluePos, 0.74).add(new THREE.Vector3(0, 6, 12)),
-        bluePos.clone(),
+        redPos.clone().lerp(bluePos, 0.34),
+        redPos.clone().lerp(bluePos, 0.56).add(new THREE.Vector3(0, 26, 36)),
+        redPos.clone().lerp(bluePos, 0.78).add(new THREE.Vector3(0, 14, 18)),
+        impactPt,
       ]);
-      const bridge = new THREE.Mesh(
-        new THREE.TubeGeometry(curve, 64, 17.0, 18, false),
+      const makeStreamMat = (opacityMul, hotBoost) => new THREE.ShaderMaterial({
+        uniforms: streamU,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        vertexShader: `
+          varying vec2 vUv; varying vec3 vNormalView; varying vec3 vView;
+          void main(){
+            vUv = uv;
+            vNormalView = normalize(normalMatrix * normal);
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            vView = normalize(-mv.xyz);
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime; varying vec2 vUv; varying vec3 vNormalView; varying vec3 vView;
+          float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+          float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
+          void main(){
+            float swirl = noise(vec2(vUv.x * 11.0 - uTime * 2.1, vUv.y * 10.0 + vUv.x * 8.0));
+            float fil = (0.48 + 0.52 * smoothstep(0.18, 0.84, swirl)) * (0.68 + 0.32 * sin(vUv.y * 18.85 + vUv.x * 26.0 - uTime * 3.8));
+            float endFade = smoothstep(0.0, 0.14, vUv.x) * smoothstep(1.0, 0.84, vUv.x);
+            float viewSoft = pow(abs(dot(normalize(vNormalView), normalize(vView))), 1.35);
+            vec3 hotRed = vec3(1.35, 0.38, 0.08);
+            vec3 hotGold = vec3(1.45, 0.86, 0.32);
+            vec3 hotBlue = vec3(0.45, 0.96, 1.55);
+            vec3 col = mix(hotRed, hotGold, smoothstep(0.08, 0.56, vUv.x));
+            col = mix(col, hotBlue, smoothstep(0.48, 0.96, vUv.x));
+            float alpha = clamp(fil * endFade * viewSoft * ${opacityMul}, 0.0, 0.92);
+            if (alpha < 0.003) discard;
+            gl_FragColor = vec4(col * (${hotBoost} + fil * 0.55), alpha);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }
+        `,
+      });
+      const bridgeCore = new THREE.Mesh(new THREE.TubeGeometry(curve, 72, 13.5, 20, false), makeStreamMat('0.88', '1.05'));
+      const bridgeHalo = new THREE.Mesh(new THREE.TubeGeometry(curve, 72, 28.0, 20, false), makeStreamMat('0.36', '0.78'));
+      this.systemGroup.add(bridgeCore, bridgeHalo);
+
+      // 吸积流撞击蓝巨星吸积盘外缘的高能撞击热点（Hot Spot）
+      const hotSpot = new THREE.Mesh(
+        new THREE.PlaneGeometry(92, 92),
         new THREE.ShaderMaterial({
           uniforms: streamU, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
-          vertexShader: `varying vec2 vUv; varying vec3 vN; void main(){ vUv=uv; vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+          vertexShader: `varying vec2 vUv; void main(){ vUv=uv*2.0-1.0; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
           fragmentShader: `
-            uniform float uTime; varying vec2 vUv; varying vec3 vN;
-            float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-            float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
+            uniform float uTime; varying vec2 vUv;
             void main(){
-              float swirl = noise(vec2(vUv.x * 10.0 - uTime * 1.8, vUv.y * 12.0 + vUv.x * 6.0));
-              float fil = smoothstep(0.28, 0.86, swirl) * (0.62 + 0.38 * sin(vUv.y * 18.85 + vUv.x * 22.0 - uTime * 3.5));
-              float endFade = smoothstep(0.0, 0.16, vUv.x) * smoothstep(1.0, 0.80, vUv.x);
-              float coreFocus = pow(abs(vN.z), 0.75);
-              vec3 hotOrange = vec3(1.15, 0.38, 0.08);
-              vec3 hotBlue = vec3(0.45, 0.92, 1.38);
-              vec3 col = mix(hotOrange, hotBlue, smoothstep(0.18, 0.92, vUv.x));
-              float alpha = clamp(fil * endFade * coreFocus * 0.78, 0.0, 0.86);
-              gl_FragColor = vec4(col * (0.75 + fil * 0.65), alpha);
+              float d = length(vUv);
+              float pulse = 0.88 + 0.12 * sin(uTime * 4.5);
+              float core = exp(-d * d * 10.5) * 1.15 * pulse;
+              float ring = exp(-d * 3.8) * 0.42;
+              vec3 col = mix(vec3(0.42, 0.88, 1.48), vec3(1.0, 0.97, 0.88), clamp(core, 0.0, 1.0));
+              float a = clamp((core + ring) * smoothstep(1.0, 0.18, d), 0.0, 0.92);
+              if (a < 0.003) discard;
+              gl_FragColor = vec4(col, a);
               #include <tonemapping_fragment>
               #include <colorspace_fragment>
             }
           `,
         }),
       );
-      this.systemGroup.add(bridge);
+      hotSpot.position.copy(impactPt);
+      this.systemGroup.add(hotSpot);
+      this.animatedObjects.push({ obj: hotSpot, billboard: true });
 
       const diskMesh = new THREE.Mesh(
-        new THREE.RingGeometry(114, 245, 96),
+        new THREE.RingGeometry(114, 268, 112),
         new THREE.ShaderMaterial({
           uniforms: streamU, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
           vertexShader: `varying vec2 vP; void main(){ vP=position.xy; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
@@ -3335,12 +3623,20 @@ export class ExploreScene {
             float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
             float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
             void main(){
-              float r = (length(vP) - 114.0) / 131.0;
+              float r = (length(vP) - 114.0) / 154.0;
               float ang = atan(vP.y, vP.x);
-              float sp = noise(vec2(r * 14.0, ang * 3.0 + r * 8.0 - uTime * 1.4));
-              float edge = smoothstep(0.0, 0.22, r) * smoothstep(1.0, 0.18, r);
-              vec3 col = mix(vec3(0.85, 1.25, 1.65), vec3(0.28, 0.56, 1.15), r);
-              gl_FragColor = vec4(col * (0.55 + sp * 0.7), clamp(edge * (0.28 + sp * 0.55), 0.0, 0.75));
+              float sp1 = noise(vec2(r * 16.0, ang * 3.0 + r * 10.0 - uTime * 1.6));
+              float sp2 = 0.5 + 0.5 * sin(ang * 2.0 + r * 22.0 - uTime * 2.4);
+              float spiral = sp1 * 0.65 + sp2 * 0.35;
+              float edge = smoothstep(0.0, 0.16, r) * smoothstep(1.0, 0.16, r);
+              vec3 innerHot = vec3(1.18, 1.38, 1.68);
+              vec3 midBlue = vec3(0.32, 0.74, 1.32);
+              vec3 outerWarm = vec3(0.86, 0.44, 0.28);
+              vec3 col = mix(innerHot, midBlue, smoothstep(0.0, 0.55, r));
+              col = mix(col, outerWarm, smoothstep(0.58, 0.96, r) * 0.55);
+              float a = clamp(edge * (0.34 + spiral * 0.58), 0.0, 0.84);
+              if (a < 0.003) discard;
+              gl_FragColor = vec4(col * (0.68 + spiral * 0.65), a);
               #include <tonemapping_fragment>
               #include <colorspace_fragment>
             }
@@ -3348,136 +3644,19 @@ export class ExploreScene {
         }),
       );
       diskMesh.position.copy(bluePos);
-      diskMesh.rotation.set(Math.PI * 0.42, -0.24, 0.15);
+      diskMesh.rotation.set(Math.PI * 0.36, -0.22, 0.14);
       this.systemGroup.add(diskMesh);
       this.animatedObjects.push({ uniformTime: streamU.uTime });
     } else if (!spec.isPulsarSystem) {
       const starR = spec.starRadius ?? (spec.hasDyson ? 56 : 54);
-      this.#buildStarMesh(starR, spec.starColor, spec.coronaColor, starPos, Boolean(spec.opticalStar));
+      this.#buildStarMesh(starR, spec.starColor, spec.coronaColor, starPos, Boolean(spec.opticalStar), spec.starMode || 'standard');
 
-      // 卡尔达肖夫 II 型戴森巨构：4 道 ELYSANTHEM 珍珠白玉丝绸外壁 + 碎钻级黄金采能网格纹 + 炽金内侧熔金光带
       if (spec.hasDyson) {
-        const dysonGroup = new THREE.Group();
-        dysonGroup.position.copy(starPos);
-
-        const ringConfigs = [
-          { r: 230, tilt: [0.42, 0.25, 0.14], spin: 0.045, col: 0xffd573, arcSpan: Math.PI * 1.48 },
-          { r: 262, tilt: [-0.68, 0.52, 0.55], spin: -0.032, col: 0xffe49c, arcSpan: Math.PI * 1.66 },
-          { r: 294, tilt: [1.08, -0.35, -0.45], spin: 0.024, col: 0xfbbf24, arcSpan: Math.PI * 1.38 },
-          { r: 326, tilt: [0.18, -0.82, 0.88], spin: -0.018, col: 0xffebb8, arcSpan: Math.PI * 1.28 },
-        ];
-
-        // 珍珠白玉丝绸主环材质 + 碎钻级黄金采能网格纹 + 炽金菲涅尔受光边缘
-        const dysonPearlMat = new THREE.MeshStandardMaterial({
-          color: 0xfbf6ea,
-          emissive: 0xffd584,
-          emissiveIntensity: 0.52,
-          roughness: 0.22,
-          metalness: 0.16,
-          envMapIntensity: 1.50,
-        });
-        dysonPearlMat.onBeforeCompile = (shader) => {
-          shader.vertexShader = shader.vertexShader
-            .replace('#include <common>', '#include <common>\nvarying vec2 vDysonUv;')
-            .replace('#include <uv_vertex>', '#include <uv_vertex>\nvDysonUv = uv;');
-          shader.fragmentShader = shader.fragmentShader
-            .replace('#include <common>', '#include <common>\nvarying vec2 vDysonUv;')
-            .replace(
-              '#include <dithering_fragment>',
-              `
-                vec3 dN = normalize(vNormal);
-                vec3 dV = normalize(vViewPosition);
-                float dRim = pow(1.0 - clamp(abs(dot(dN, dV)), 0.0, 1.0), 1.9);
-                // 碎钻级斜交黄金采能网格纹
-                float g1 = abs(sin((vDysonUv.x * 160.0 + vDysonUv.y * 16.0) * 3.14159));
-                float g2 = abs(sin((vDysonUv.x * 160.0 - vDysonUv.y * 16.0) * 3.14159));
-                float goldMesh = smoothstep(0.92, 0.995, max(g1, g2));
-                float diamondSpark = pow(max(0.0, sin(vDysonUv.x * 420.0) * cos(vDysonUv.y * 42.0)), 6.0);
-                // 内侧面向恒星的一面（vDysonUv.y 近 0.5）泛出高反差熔金采能光带
-                float innerBand = exp(-pow((vDysonUv.y - 0.5) * 7.5, 2.0));
-                gl_FragColor.rgb += vec3(1.0, 0.84, 0.42) * (dRim * 0.68 + goldMesh * 0.42 + diamondSpark * 0.55);
-                gl_FragColor.rgb += vec3(1.0, 0.76, 0.28) * innerBand * 0.72;
-                #include <dithering_fragment>
-              `,
-            );
-        };
-        dysonPearlMat.customProgramCacheKey = () => 'Dyson_PearlJade_GoldMesh_v1';
-
-        const segNodeGeo = new THREE.BoxGeometry(11.8, 5.2, 3.2);
-        const segNodeMat = new THREE.MeshStandardMaterial({
-          color: 0xfcf6e8,
-          emissive: 0xffd78a,
-          emissiveIntensity: 0.46,
-          metalness: 0.20,
-          roughness: 0.22,
-        });
-        const shieldFinGeo = new THREE.BoxGeometry(8.6, 13.0, 0.72);
-        const shieldFinMat = new THREE.MeshStandardMaterial({
-          color: 0xf4c96b,
-          emissive: 0xffbf47,
-          emissiveIntensity: 0.95,
-          metalness: 0.88,
-          roughness: 0.18,
-        });
-
-        for (const rc of ringConfigs) {
-          const rObj = new THREE.Group();
-          const frame = new THREE.Mesh(
-            new THREE.TorusGeometry(rc.r, 2.85, 12, 128, rc.arcSpan),
-            dysonPearlMat,
-          );
-          // 内侧面向恒星的高反差熔金采能光带
-          const energyLine = new THREE.Mesh(
-            new THREE.TorusGeometry(rc.r - 3.05, 0.72, 8, 128, rc.arcSpan),
-            new THREE.MeshBasicMaterial({ color: new THREE.Color(rc.col).multiplyScalar(1.32) }),
-          );
-          rObj.add(frame, energyLine);
-          // 沿弧线安装白玉金丝采能分节节点与黄金聚光翼片
-          const nodeN = 16;
-          for (let ni = 0; ni < nodeN; ni += 1) {
-            const ang = (ni / nodeN) * rc.arcSpan;
-            const node = new THREE.Mesh(segNodeGeo, segNodeMat);
-            node.position.set(Math.cos(ang) * rc.r, Math.sin(ang) * rc.r, 0);
-            node.rotation.z = ang + Math.PI * 0.5;
-            rObj.add(node);
-            if (ni % 2 === 0) {
-              const fin = new THREE.Mesh(shieldFinGeo, shieldFinMat);
-              fin.position.set(Math.cos(ang) * (rc.r + 5.2), Math.sin(ang) * (rc.r + 5.2), 0);
-              fin.rotation.z = ang + Math.PI * 0.5;
-              rObj.add(fin);
-            }
-          }
-          rObj.rotation.set(...rc.tilt);
-          dysonGroup.add(rObj);
-          this.animatedObjects.push({ obj: rObj, rotZ: rc.spin });
-        }
-
-        // 柔和发散极向太阳风能量羽流（在上下两端彻底柔散消融，不再形成死硬长柱）
-        const beamU = { uTime: { value: 0 } };
-        const beamGeo = new THREE.CylinderGeometry(18.0, 4.4, 680, 28, 1, true);
-        const beamMesh = new THREE.Mesh(
-          beamGeo,
-          new THREE.ShaderMaterial({
-            uniforms: beamU, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
-            vertexShader: `varying vec2 vUv; varying vec3 vN; void main(){ vUv=uv; vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-            fragmentShader: `
-              uniform float uTime; varying vec2 vUv; varying vec3 vN;
-              void main(){
-                float helix = 0.5 + 0.5 * sin(vUv.x * 12.56 + vUv.y * 22.0 - uTime * 3.8);
-                float endFade = smoothstep(0.0, 0.34, vUv.y) * smoothstep(1.0, 0.58, vUv.y);
-                float coreMask = abs(vUv.y - 0.5) * 2.0;
-                float edgeSoft = pow(abs(vN.z), 1.6);
-                vec3 col = mix(vec3(0.22, 0.65, 1.18), vec3(0.95, 0.72, 0.38), smoothstep(0.0, 0.85, coreMask));
-                gl_FragColor = vec4(col, clamp((0.18 + helix * 0.55) * endFade * edgeSoft * 0.52, 0.0, 0.68));
-                #include <tonemapping_fragment>
-                #include <colorspace_fragment>
-              }
-            `,
-          }),
-        );
-        dysonGroup.add(beamMesh);
-        this.systemGroup.add(dysonGroup);
-        this.animatedObjects.push({ obj: dysonGroup, rotY: 0.025, uniformTime: beamU.uTime });
+        const array = createElysanthemDysonArray(THREE, { baseRadius: 230, beamHeight: 680 });
+        array.group.position.copy(starPos);
+        this.systemGroup.add(array.group);
+        this.dysonArray = array;
+        this.animatedObjects.push(array);
       }
     }
 
@@ -3490,97 +3669,14 @@ export class ExploreScene {
         this.systemGroup.add(mesh);
       } else if (w.isGate) {
         const group = new THREE.Group();
-        const portalU = { uTime: { value: 0 } };
-        const portalRadius = 35.4;
-        const portal = new THREE.Mesh(
-          new THREE.CircleGeometry(portalRadius, 80),
-          new THREE.ShaderMaterial({
-            uniforms: portalU, transparent: true, blending: THREE.NormalBlending, depthWrite: false, side: THREE.DoubleSide,
-            vertexShader: `
-              varying vec2 vUv;
-              varying vec3 vViewLocal;
-              void main(){
-                vUv = uv * 2.0 - 1.0;
-                vec3 wPos = (modelMatrix * vec4(position, 1.0)).xyz;
-                vec3 wDir = normalize(wPos - cameraPosition);
-                vViewLocal = normalize(vec3(
-                  dot(wDir, modelMatrix[0].xyz),
-                  dot(wDir, modelMatrix[1].xyz),
-                  dot(wDir, modelMatrix[2].xyz)
-                ));
-                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-              }
-            `,
-            fragmentShader: `
-              uniform float uTime; varying vec2 vUv; varying vec3 vViewLocal;
-              float hash3(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
-              float noise(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),f.x),mix(hash3(i+vec3(0,1,1)),hash3(i+vec3(1,1,1)),f.x),f.y),f.z); }
-              float fbm(vec3 p){ float v=0.0, a=0.5; for(int i=0;i<3;i++){v+=a*noise(p);p*=2.12;a*=0.5;} return v; }
-              void main(){
-                float r = length(vUv);
-                if (r > 1.0) discard;
-
-                // 1) 液态量子视界同心水波涟漪解析梯度（形成真实液态水银/时空膜表面反射质感！）
-                float ang = atan(vUv.y, vUv.x);
-                float wSurf = sin(r * 26.0 - uTime * 3.2 + sin(ang * 3.0 + uTime * 0.8) * 1.4) * 0.5
-                            + sin(r * 44.0 - uTime * 5.0 + cos(ang * 5.0) * 0.9) * 0.28
-                            + fbm(vec3(vUv * 4.5, uTime * 0.45)) * 0.85;
-                vec2 ripOffset = vec2(cos(ang), sin(ang)) * (wSurf * 0.045 * (1.0 - r * 0.35));
-
-                // 2) 跨维度引力透镜视窗：透过门面折射观测宇宙彼端另一片“暖金×紫红异域星系”
-                // 越靠外圈引力弯曲越强烈，视角斜偏时随 vViewLocal 产生深度视差推移！
-                float lensBend = 1.0 + pow(r, 2.2) * 1.65;
-                vec2 farCoord = vUv * lensBend + vViewLocal.xy * 0.48 + ripOffset * 2.4;
-
-                vec3 nebPos = vec3(farCoord * 2.1, 0.35 + uTime * 0.04);
-                float nWarp = fbm(nebPos + vec3(fbm(nebPos * 1.7) * 1.4));
-                float nClouds = fbm(nebPos * 1.85 + vec3(nWarp * 2.1, -nWarp * 1.4, 1.2));
-                float nLane = smoothstep(0.45, 0.82, fbm(nebPos * 3.2 + vec3(nClouds * 1.6)));
-
-                vec3 farSpace = vec3(0.004, 0.006, 0.018);
-                vec3 farViolet = vec3(0.14, 0.04, 0.24);
-                vec3 farAmber = vec3(0.58, 0.26, 0.06);
-                vec3 farGoldCore = vec3(1.18, 0.78, 0.32);
-
-                vec3 farSky = mix(farSpace, farViolet, smoothstep(0.28, 0.72, nClouds));
-                farSky = mix(farSky, farAmber, smoothstep(0.44, 0.82, nWarp) * 0.88);
-                farSky = mix(farSky, farGoldCore, pow(nLane, 2.2) * 0.65);
-
-                // 彼端宇宙中的遥远尖锐繁星与一颗悬停在彼岸深空的暗影伴星
-                float starField = pow(max(0.0, noise(vec3(farCoord * 28.0, 2.1))), 14.0) * 2.8
-                                + pow(max(0.0, noise(vec3(farCoord * 56.0, 7.3))), 18.0) * 4.5;
-                farSky += vec3(1.0, 0.90, 0.72) * starField;
-
-                // 彼端暗影巨星剪切轮廓 + 彼岸太阳微弧边光
-                vec2 pCenter = vec2(-0.18, 0.06);
-                float dp = length(farCoord - pCenter);
-                float pRadius = 0.24;
-                float planetOcclude = 1.0 - smoothstep(pRadius - 0.012, pRadius + 0.012, dp);
-                float crescent = exp(-abs(dp - pRadius) * 58.0) * smoothstep(-0.1, 0.35, dot(normalize(farCoord - pCenter), normalize(vec2(0.75, 0.65))));
-                farSky = mix(farSky, vec3(0.008, 0.005, 0.012), planetOcclude * 0.94);
-                farSky += vec3(1.25, 0.82, 0.38) * crescent * 1.35;
-
-                // 3) 门内水银涟漪表面菲涅耳高光 + 贴近合金内壁的量子电磁柔晕（无僵硬白框）
-                float rippleCrest = smoothstep(0.35, 0.92, wSurf);
-                float fresnel = pow(r, 2.8) * 0.72;
-                vec3 liquidSpec = vec3(0.38, 0.82, 1.25) * rippleCrest * (0.14 + fresnel * 0.38);
-                float gatePlasmaRim = exp(-pow((r - 0.94) / 0.045, 2.0)) * (0.55 + 0.45 * sin(ang * 12.0 + uTime * 2.5));
-                vec3 rimGlow = vec3(0.18, 0.68, 1.15) * gatePlasmaRim * 0.95;
-
-                // 外圈暗缩引力暗影过渡入金属框，避免刺眼白边
-                float edgeMask = 1.0 - smoothstep(0.95, 1.0, r);
-                vec3 col = farSky * (0.78 + 0.22 * (1.0 - r)) + liquidSpec + rimGlow;
-                gl_FragColor = vec4(col, clamp(0.96 * edgeMask, 0.0, 0.98));
-                #include <tonemapping_fragment>
-                #include <colorspace_fragment>
-              }
-            `,
-          }),
-        );
+        const portalFx = createElysanthemGatePortalMaterial(THREE);
+        const portalU = portalFx.uniforms;
+        const portal = new THREE.Mesh(new THREE.CircleGeometry(35.4, 80), portalFx.material);
         group.add(portal);
 
         if (this.stargateUrl) {
           getSharedGLTFLoader().load(this.stargateUrl, (gltf) => {
+            if (group.parent !== this.systemGroup) return;
             gltf.scene.scale.setScalar(2.64);
             // ancient-stargate.glb 门环建模在 XZ 平面（法线 +Y），绕 X 轴旋转 90° 使其严格落入 XY 平面与虫洞圆盘完全共面同轴！
             gltf.scene.rotation.x = Math.PI * 0.5;
@@ -3603,11 +3699,11 @@ export class ExploreScene {
               hasOuterGoldRing: Boolean(outerRing),
               alignedCoplanar: true,
             };
+            this.#primeShaders([gltf.scene], !this.stagedSystem || this.stagedSystem.spec.id === 'imperial-core');
             group.add(gltf.scene);
           });
         }
         group.position.set(...w.pos);
-        // 雄伟三维倾角展示星门机械结构厚度与跨星系透视窗口（绝非扁平正面贴纸！）
         group.rotation.set(0.16, 0.34, 0.08);
         mesh = group;
         this.animatedObjects.push({ uniformTime: portalU.uTime });
@@ -3615,7 +3711,7 @@ export class ExploreScene {
       } else if (w.isElysanthem) {
         const group = new THREE.Group();
         const nucGlowU = { uTime: { value: 0 } };
-        // 中心柔光星核散射板（防硬白圆边，烘托 L1-L4 金丝准晶核心）
+        // 轴心晶体的柔光晕
         const haloMat = new THREE.ShaderMaterial({
           uniforms: nucGlowU,
           transparent: true,
@@ -3640,86 +3736,43 @@ export class ExploreScene {
             }
           `,
         });
-        const haloBillboard = new THREE.Mesh(new THREE.PlaneGeometry(54, 54), haloMat);
+        const haloBillboard = new THREE.Mesh(new THREE.PlaneGeometry(31, 31), haloMat);
         group.add(haloBillboard);
+        this.systemDetailNodes.push(haloBillboard);
         this.animatedObjects.push({ obj: haloBillboard, billboard: true, uniformTime: nucGlowU.uTime });
 
         const coreLight = new THREE.PointLight(0xffb85c, 2.2, 180, 1.4);
         group.add(coreLight);
+        // Keep the light registered in the overview. Set its intensity to zero there.
+        this._elysanthemHaloRef = { halo: haloBillboard, light: coreLight, anchor: new THREE.Vector3(...w.pos) };
 
         if (this.elysanthemUrl) {
           getSharedGLTFLoader().load(this.elysanthemUrl, (gltf) => {
+            if (group.parent !== this.systemGroup) return;
             const habitat = gltf.scene;
             habitat.scale.setScalar(8.4);
             // 将 Blender Z-up 轻微倾角旋转至深空最佳俯仰视角展示三叶互锁层次
             habitat.rotation.set(-Math.PI * 0.36, 0.28, 0.14);
-            habitat.traverse((o) => {
-              if (!o.isMesh) return;
-              const name = o.name || '';
-              if (name.startsWith('Elysanthem_GeodesicLoop')) {
-                if (!this._elysanthemLatticeMap) {
-                  const lc = document.createElement('canvas');
-                  lc.width = 256;
-                  lc.height = 256;
-                  const ctx = lc.getContext('2d');
-                  if (ctx) {
-                    ctx.fillStyle = '#000000';
-                    ctx.fillRect(0, 0, 256, 256);
-                    ctx.strokeStyle = '#ffbe55';
-                    ctx.lineWidth = 4;
-                    for (let offset = -256; offset <= 512; offset += 32) {
-                      ctx.beginPath();
-                      ctx.moveTo(offset, 0);
-                      ctx.lineTo(offset + 256, 256);
-                      ctx.stroke();
-                      ctx.beginPath();
-                      ctx.moveTo(offset, 256);
-                      ctx.lineTo(offset + 256, 0);
-                      ctx.stroke();
-                    }
-                  }
-                  const tex = new THREE.CanvasTexture(lc);
-                  tex.wrapS = THREE.RepeatWrapping;
-                  tex.wrapT = THREE.RepeatWrapping;
-                  tex.repeat.set(14, 1);
-                  tex.colorSpace = THREE.SRGBColorSpace;
-                  this._elysanthemLatticeMap = tex;
-                }
-                o.material = new THREE.MeshStandardMaterial({
-                  color: 0xe6dfd4,
-                  metalness: 0.56,
-                  roughness: 0.25,
-                  emissive: 0xffb347,
-                  emissiveMap: this._elysanthemLatticeMap,
-                  emissiveIntensity: 0.95,
-                });
-              } else if (name.startsWith('Elysanthem_Core_L1') || name === 'Elysanthem_Nucleus_Orb' || name.startsWith('Elysanthem_Starburst_Rays')) {
-                o.material = new THREE.MeshStandardMaterial({
-                  color: 0xfff3d4,
-                  metalness: 0.25,
-                  roughness: 0.16,
-                  emissive: 0xffd27a,
-                  emissiveIntensity: 2.2,
-                });
-              } else if (name.startsWith('Elysanthem_Core_')) {
-                o.material = new THREE.MeshStandardMaterial({
-                  color: 0xf7cf86,
-                  metalness: 0.72,
-                  roughness: 0.18,
-                  emissive: 0xf59e0b,
-                  emissiveIntensity: 1.25,
-                });
+            // The temple is separate from the inhabited homeport ring.
+            // Keep the three interlocking galleries and one faceted lens.
+            const shell = portMaterial('PearlSilk');
+            for (const part of [...habitat.children]) {
+              if (part.name.startsWith('Elysanthem_GeodesicLoop')) {
+                part.material = shell;
+              } else {
+                habitat.remove(part);
               }
-              if (name.startsWith('Elysanthem_Core_L4')) {
-                this.animatedObjects.push({ obj: o, rotZ: 0.045 });
-              } else if (name.startsWith('Elysanthem_Core_L3')) {
-                this.animatedObjects.push({ obj: o, rotZ: -0.068 });
-              } else if (name.startsWith('Elysanthem_Core_L2')) {
-                this.animatedObjects.push({ obj: o, rotZ: 0.095 });
-              } else if (name.startsWith('Elysanthem_Core_L1')) {
-                this.animatedObjects.push({ obj: o, rotZ: -0.14 });
-              }
-            });
+            }
+            const lens = new THREE.Group();
+            lens.name = 'Elysanthem_AxialLens';
+            const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(1.26), portMaterial('AzureGlass'));
+            crystal.scale.y = 1.618;
+            const rim = new THREE.Mesh(new THREE.TorusGeometry(1.31, .033, 8, 80), portMaterial('GoldFrame'));
+            rim.rotation.x = Math.PI / 2;
+            lens.add(crystal, rim);
+            habitat.add(lens);
+            this.animatedObjects.push({ obj: lens, rotY: .095 });
+            this.#primeShaders([habitat], true);
             group.add(habitat);
           });
         }
@@ -3776,7 +3829,7 @@ export class ExploreScene {
     };
 
     for (const item of this.wonderMeshes) {
-      if (item.spec.isAsteroidBelt || item.spec.isDysonAnchor || item.spec.isStarAnchor || item.spec.isPulsar) continue;
+      if (item.spec.staticAnchor || item.spec.isAsteroidBelt || item.spec.isDysonAnchor || item.spec.isStarAnchor || item.spec.isPulsar) continue;
       const wp = item.mesh.position;
       const parentItem = item.spec.parentId ? byId.get(item.spec.parentId) : null;
       const center = parentItem ? parentItem.mesh.position : sysCenter;
@@ -3882,13 +3935,37 @@ export class ExploreScene {
     this.#updateGalaxyCurrentHighlight();
     this.#syncSystemScaleVisuals();
 
+    this.ringRailTour?.stop();
+    this.spaceportTraffic = null;
     if (spec.id === 'imperial-core') {
+      this.spaceportTraffic = buildSpaceportTraffic(THREE, {
+        orientation: this.colonyStationSpinGroup.quaternion,
+        stationPos: [-12, 5, -152],
+        stargatePos: [120, 42, 165],
+        ringCenter: [-2150, 140, -320],
+        ecumPos: [365.3, -142.0, -461.6],
+      });
+      this.systemGroup.add(this.spaceportTraffic.group);
+      // Keep the outbound flight pose and public system ID until the approach.
+      if (stage) {
+        this.#preparePortArrival(this.stagedSystem);
+        return;
+      }
+      this.cameraMode = 'chase';
+      this.chaseDist = 19.5;
+      this.chaseLookYaw = 0;
+      this.chaseLookPitch = 0;
+      this._chaseLookIdle = 0;
       this.undockState.active = true;
       this.undockState.t = 0;
-      this.camDist = 24.0;
+      this.undockState.stage = 'galaxy_overview';
+      this.camDist = 22.0;
       this.camPitch = 0.14;
-      this.camYawOffset = 0.36;
+      this.camYawOffset = 0.0;
       this.#applyUndockPose(0, true);
+    } else if (stage) {
+      this.#primeShaders([this.systemGroup], false);
+      return;
     } else if (spec.id === 'carina-pillars') {
       this.undockState.active = false;
       this.shipPos.set(-6.2, -3.4, 24.0);
@@ -3924,447 +4001,45 @@ export class ExploreScene {
     const planetPos = new THREE.Vector3(...w.pos);
     // True Physical Sun Direction from planet center to actual star position!
     const sunDir = starPos.clone().sub(planetPos).normalize();
-    const typeMap = {
-      terrestrial: 0,
-      ice: 1,
-      lava: 2,
-      desert: 3,
-      gas: 4,
-      ecumenopolis: 5,
-      toxic: 6,
-      iceGiant: 7,
-      moon: 8,
-    };
-    const pType = typeMap[w.planetType ?? (w.ring ? 'gas' : 'terrestrial')] ?? 0;
-
-    const uCamDist = { value: 260.0 };
-    this.distanceUniforms.push({ uniform: uCamDist, pos: planetPos, radius: w.radius });
-
     const ringTilt = Array.isArray(w.ringTilt)
       ? new THREE.Euler(w.ringTilt[0], w.ringTilt[1], w.ringTilt[2], w.ringTilt[3] || 'XYZ')
       : new THREE.Euler(Math.PI * 0.42, 0.18, 0.0);
-    const ringNormal = new THREE.Vector3(0, 0, 1).applyEuler(ringTilt).normalize();
-
-    // 按星体半径自动分档球体细分，兼顾大行星轮廓平滑与远景小卫星高性能渲染
-    const segW = w.radius < 20 ? 32 : (w.radius < 60 ? 48 : 64);
-    const segH = w.radius < 20 ? 24 : (w.radius < 60 ? 36 : 48);
     const atmoPatch = getAnimatedPlanetUniformsPatch(THREE, sunDir);
-    const bodyGeo = new THREE.SphereGeometry(w.radius, segW, segH);
+    const surface = resolveWorldSurface(w);
+    const outer = surface ? null : resolveOuterSurface(w);
+    const material = surface ? createWorldMaterial(surface)
+      : createOuterMaterial(outer ?? { type: 'rock', seed: 0, color: w.color ?? 0x969eab, variant: 0 });
+    material.uniforms.uLight = atmoPatch.uniforms.uAtmoSunDir;
+    material.uniforms.uWeatherTime = atmoPatch.uniforms.uAtmoTime;
+    const small = w.radius < 6;
+    const bodyGeo = new THREE.SphereGeometry(w.radius, small ? 56 : 80, small ? 36 : 52);
     if (w.planetType === 'moon') {
       let seedHash = 0;
       const idStr = String(w.id || w.name || 'moon');
       for (let ci = 0; ci < idStr.length; ci += 1) seedHash = ((seedHash * 31) + idStr.charCodeAt(ci)) % 997;
       applyMathematicalMoonRelief(THREE, bodyGeo, w.radius, (seedHash % 19) * 0.37 + 0.5);
     }
-    const body = new THREE.Mesh(
-      bodyGeo,
-      new THREE.ShaderMaterial({
-        uniforms: {
-          uBase: { value: new THREE.Color(w.color) },
-          uType: { value: pType },
-          uVariant: { value: w.planetVariant ?? 0 },
-          uSunDir: { value: sunDir },
-          uCamDist,
-          uHasRing: { value: w.ring ? 1.0 : 0.0 },
-          uRingNormal: { value: ringNormal },
-          uInnerR: { value: 1.32 },
-          uOuterR: { value: 2.38 },
-          uRingShadowStrength: { value: w.ringShadowStrength ?? 0.85 },
-          ...atmoPatch.uniforms,
-        },
-        vertexShader: `
-          varying vec3 vWorldN; varying vec3 vViewN; varying vec3 vPos; varying vec3 vWorldRel; varying vec3 vViewDir;
-          void main(){
-            vec4 wp = modelMatrix * vec4(position, 1.0);
-            vWorldN = normalize(mat3(modelMatrix) * normal);
-            vViewN = normalize(normalMatrix * normal);
-            vPos = normalize(position);
-            vWorldRel = normalize(wp.xyz - (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz);
-            vViewDir = normalize(cameraPosition - wp.xyz);
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-          }
-        `,
-        fragmentShader: `
-          uniform vec3 uBase; uniform int uType; uniform int uVariant; uniform vec3 uSunDir; uniform float uCamDist;
-          uniform float uHasRing; uniform vec3 uRingNormal; uniform float uInnerR; uniform float uOuterR; uniform float uRingShadowStrength;
-          uniform float uAtmoTime; uniform vec3 uAtmoSunDir; uniform float uCloudShadowStrength;
-          varying vec3 vWorldN; varying vec3 vViewN; varying vec3 vPos; varying vec3 vWorldRel; varying vec3 vViewDir;
-          ${PLANET_DYNAMIC_CLOUD_SHADOW_GLSL}
-
-          // 物理级高粗糙天体 Oren-Nayar 干爽哑光漫反射（消除固体冰岩星球的塑料光泽感）
-          float orenNayar(vec3 n, vec3 l, vec3 v, float rough) {
-            float nl = max(0.0, dot(n, l));
-            float nv = max(0.0, dot(n, v));
-            float s2 = rough * rough;
-            float A = 1.0 - 0.5 * (s2 / (s2 + 0.33));
-            float B = 0.45 * (s2 / (s2 + 0.09));
-            vec3 lp = l - n * dot(n, l);
-            vec3 vp = v - n * dot(n, v);
-            float lpLen = length(lp);
-            float vpLen = length(vp);
-            float cosPhi = (lpLen > 0.001 && vpLen > 0.001) ? max(0.0, dot(lp / lpLen, vp / vpLen)) : 0.0;
-            float minN = min(nl, nv);
-            float maxN = max(nl, nv);
-            float sinA = sqrt(max(0.0, 1.0 - minN * minN));
-            float tanB = sqrt(max(0.0, 1.0 - maxN * maxN)) / max(0.08, maxN);
-            return nl * (A + B * cosPhi * sinA * tanB);
-          }
-
-          float hash(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
-          float noise(vec3 p){
-            vec3 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
-            return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
-                       mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);
-          }
-          // 5-octave Ridged Multifractal for sharp tectonic ridges & crater rims
-          float ridgedFbm(vec3 p){
-            float sum = 0.0, amp = 0.5, prev = 1.0;
-            for(int i=0; i<5; i++){
-              float n = 1.0 - abs(noise(p) * 2.0 - 1.0);
-              n = n * n;
-              sum += n * amp * prev;
-              prev = n;
-              p *= 2.06;
-              amp *= 0.5;
-            }
-            return sum;
-          }
-          float fbm5(vec3 p){ float v=0.0, a=0.5; for(int i=0;i<4;i++){v+=a*noise(p);p*=2.12;a*=0.5;} return v; }
-          vec3 hash33(vec3 p){
-            p = vec3(dot(p,vec3(127.1,311.7,74.7)), dot(p,vec3(269.5,183.3,246.1)), dot(p,vec3(113.5,271.9,124.6)));
-            return fract(sin(p)*43758.5453);
-          }
-          // 3D Cellular Voronoi (returns x = F1 distance to hub center, y = F2-F1 edge groove)
-          vec2 voronoi3(vec3 x){
-            vec3 n = floor(x), f = fract(x);
-            float d1 = 8.0, d2 = 8.0;
-            for(int k=0;k<=1;k++) for(int j=0;j<=1;j++) for(int i=0;i<=1;i++){
-              vec3 g = vec3(float(i),float(j),float(k)) - 0.5;
-              vec3 o = hash33(n + g);
-              vec3 r = g - f + (0.5 + 0.45 * o);
-              float d = dot(r, r);
-              if(d < d1){ d2 = d1; d1 = d; } else if(d < d2){ d2 = d; }
-            }
-            return vec2(sqrt(d1), sqrt(d2) - sqrt(d1));
-          }
-
-          void main(){
-            float closeBoost = smoothstep(140.0, 32.0, uCamDist);
-            float ndl = dot(vWorldN, uSunDir);
-            float vd = max(0.0, dot(vViewN, vec3(0.0, 0.0, 1.0)));
-
-            // 真实三维切线投影凹凸：气态巨星/浓雾毒气星/冰巨星无固态硬凹凸，跳过 3D 有限差分显著提速
-            float freq = (uType == 1) ? 3.9 : ((uType == 2) ? 3.8 : ((uType == 3) ? 4.6 : 3.2));
-            bool isSolidBody = (uType != 4 && uType != 6 && uType != 7);
-            float e0 = isSolidBody ? ridgedFbm(vPos * freq) : 0.5;
-            float micro = isSolidBody ? noise(vPos * 18.0) * 0.08 * closeBoost : 0.0;
-            vec3 surfN = vWorldN;
-            if (isSolidBody) {
-              float eps = 0.008;
-              float microW = 0.055 * closeBoost;
-              float h0 = e0 + noise(vPos * 18.0) * microW;
-              float hx = ridgedFbm((vPos + vec3(eps, 0.0, 0.0)) * freq) + noise((vPos + vec3(eps, 0.0, 0.0)) * 18.0) * microW;
-              float hy = ridgedFbm((vPos + vec3(0.0, eps, 0.0)) * freq) + noise((vPos + vec3(0.0, eps, 0.0)) * 18.0) * microW;
-              float hz = ridgedFbm((vPos + vec3(0.0, 0.0, eps)) * freq) + noise((vPos + vec3(0.0, 0.0, eps)) * 18.0) * microW;
-              vec3 rawGrad = vec3(h0 - hx, h0 - hy, h0 - hz) / eps;
-              vec3 tangentGrad = rawGrad - vWorldN * dot(rawGrad, vWorldN);
-              float baseBump = (uType == 1)
-                ? ((uVariant == 0) ? 0.032 : 0.016)
-                : ((uType == 2) ? 0.026 : ((uType == 3) ? 0.024 : 0.014));
-              // 大气越厚（临边 vd 越低、太阳掠射 ndl 越低），地形凹凸被大气散射柔和削弱，避免晨昏线锯齿黑坑
-              float atmoSmooth = (uType == 1 && uVariant == 0)
-                ? smoothstep(-0.08, 0.25, ndl)
-                : smoothstep(0.08, 0.52, vd) * smoothstep(-0.04, 0.34, ndl);
-              surfN = normalize(vWorldN + tangentGrad * baseBump * atmoSmooth);
-            }
-
-            float bumpNdl = dot(surfN, uSunDir);
-            float macroDiff = smoothstep(-0.13, 0.38, ndl);
-            float reliefShade = mix(0.62, 1.0, smoothstep(-0.18, 0.42, bumpNdl));
-            float diff = macroDiff * reliefShade;
-
-            float ringShadow = 1.0;
-            if (uHasRing > 0.5) {
-              float denom = dot(uSunDir, uRingNormal);
-              if (abs(denom) > 0.001) {
-                float t = -dot(vWorldRel, uRingNormal) / denom;
-                if (t > 0.0) {
-                  vec3 hit = vWorldRel + uSunDir * t;
-                  float rDist = length(hit);
-                  if (rDist > uInnerR && rDist < uOuterR) {
-                    float rr = (rDist - uInnerR) / (uOuterR - uInnerR);
-                    float bands = 0.45 + 0.35 * sin(rr * 36.0);
-                    float cassini = smoothstep(0.025, 0.065, abs(rr - 0.59));
-                    ringShadow = 1.0 - bands * cassini * uRingShadowStrength;
-                  }
-                }
-              }
-            }
-
-            vec3 surf = pow(max(uBase, vec3(0.0)), vec3(2.2));
-            float spec = 0.0;
-            vec3 emissive = vec3(0.0);
-            vec3 atmoTint = vec3(0.06, 0.22, 0.68);
-            float cloudShadow = 1.0;
-
-            if (uType == 4) {
-              // 带环气态巨星：两级低频域扭曲厚重云带 + 大风暴涡旋
-              float warpLow = fbm5(vec3(vPos.x * 1.35, vPos.y * 2.4, vPos.z * 1.35));
-              vec3 pSwirl = vPos * 3.4 + vec3(warpLow * 2.1, -warpLow * 0.92, warpLow * 1.65);
-              float swirlChain = fbm5(pSwirl + vec3(fbm5(pSwirl * 2.35) * 1.75));
-              float fineStrata = fbm5(vPos * (12.5 + closeBoost * 4.5) + vec3(swirlChain * 2.6, -warpLow * 0.85, swirlChain * 1.9));
-
-              float lat = vPos.y * 4.8 + warpLow * 1.28 + swirlChain * 0.42;
-              float zoneWarm = smoothstep(-0.24, 0.26, sin(lat * 2.15 + 0.5));
-              float rustBelt = exp(-pow(abs(sin(lat * 2.95 - 0.7)), 2.2) * 4.6);
-              float deepBlueBand = smoothstep(0.32, 0.82, cos(lat * 1.55 - 0.35));
-
-              vec3 stormPos1 = (vPos - normalize(vec3(-0.32, 0.06, 0.93))) * vec3(1.12, 2.20, 1.0);
-              float dStorm1 = length(stormPos1);
-              float stormMask1 = exp(-dStorm1 * dStorm1 * 24.0);
-              float stormSwirl1 = 0.5 + 0.5 * sin(dStorm1 * 34.0 - atan(stormPos1.y, stormPos1.x) * 2.0 + fineStrata * 3.8);
-              vec3 stormPos2 = (vPos - normalize(vec3(-0.16, -0.24, 0.95))) * vec3(1.22, 2.4, 1.0);
-              float dStorm2 = length(stormPos2);
-              float stormMask2 = exp(-dStorm2 * dStorm2 * 44.0);
-              float stormSwirl2 = 0.5 + 0.5 * sin(dStorm2 * 28.0 + atan(stormPos2.y, stormPos2.x) * 2.0 + fineStrata * 2.8);
-
-              vec3 sapphireBlue = vec3(0.032, 0.072, 0.158);
-              vec3 darkViolet = vec3(0.068, 0.044, 0.122);
-              vec3 caramelGold = vec3(0.34, 0.205, 0.098);
-              vec3 ironRust = vec3(0.26, 0.095, 0.058);
-              vec3 paleShear = vec3(0.44, 0.40, 0.37);
-
-              surf = mix(darkViolet, sapphireBlue, deepBlueBand);
-              surf = mix(surf, caramelGold, zoneWarm * (0.58 + 0.42 * swirlChain));
-              surf = mix(surf, ironRust, clamp(rustBelt * 0.76 + fineStrata * 0.26, 0.0, 0.88));
-              surf = mix(surf, paleShear, smoothstep(0.58, 0.88, fineStrata) * (0.34 + 0.28 * zoneWarm));
-              vec3 stormCol1 = mix(ironRust * 1.15, paleShear * 0.92, stormSwirl1 * 0.72);
-              vec3 stormCol2 = mix(sapphireBlue * 1.35, caramelGold, stormSwirl2 * 0.65);
-              surf = mix(surf, stormCol1, clamp(stormMask1 * 0.90, 0.0, 0.92));
-              surf = mix(surf, stormCol2, clamp(stormMask2 * 0.72, 0.0, 0.82));
-              atmoTint = mix(vec3(0.14, 0.24, 0.48), vec3(0.42, 0.32, 0.28), 0.35);
-            } else if (uType == 1) {
-              // 冰壳世界：用板块雪原遮罩打断均质蛇皮裂纹，区分极地冰盖、深蓝裂隙与薄大气冰雾
-              vec3 pWarp = vPos + vec3(fbm5(vPos * 2.6) - 0.5) * 0.44;
-              vec2 tv1 = voronoi3(pWarp * 5.2);
-              vec2 tv2 = voronoi3(pWarp * 12.8 + vec3(1.7));
-              float frost = fbm5(vPos * 5.5);
-              float snowSheet = smoothstep(0.42, 0.72, fbm5(vPos * 2.4 + vec3(4.1)));
-              float deepFault = (1.0 - smoothstep(0.012, 0.085, tv1.y)) * (1.0 - snowSheet * 0.65);
-              float fineStrike = (1.0 - smoothstep(0.008, 0.052, tv2.y)) * (1.0 - snowSheet * 0.50);
-
-              float dryGrain = 0.90 + 0.16 * noise(vPos * 46.0);
-              vec3 viewW = normalize(vViewDir);
-              vec3 realHalfV = normalize(uSunDir + viewW);
-
-              if (uVariant == 1) {
-                // dys-ice：干爽哑光晶体古冰原（Oren-Nayar 粗糙冰霜漫反射，零塑料圆斑高光）
-                vec3 slateIce = vec3(0.10, 0.17, 0.27);
-                vec3 glacierTop = vec3(0.34, 0.46, 0.60);
-                vec3 snowCap = vec3(0.48, 0.58, 0.69);
-                vec3 crevice = vec3(0.022, 0.058, 0.125);
-                float basin = smoothstep(0.32, 0.74, frost * 0.62 + e0 * 0.38);
-                surf = mix(slateIce, glacierTop, basin);
-                surf = mix(surf, snowCap, snowSheet * 0.58);
-                surf = mix(surf, crevice, clamp(deepFault * 0.62 + fineStrike * 0.28, 0.0, 0.78));
-                float ridgeRim = smoothstep(0.04, 0.09, tv1.y) * (1.0 - smoothstep(0.09, 0.17, tv1.y)) * (1.0 - snowSheet * 0.6);
-                surf = (surf + vec3(0.06, 0.10, 0.14) * ridgeRim) * dryGrain;
-                diff = mix(diff, orenNayar(surfN, uSunDir, viewW, 0.92), 0.75) * smoothstep(-0.14, 0.24, ndl);
-                spec = 0.0;
-                atmoTint = vec3(0.22, 0.48, 0.84);
-              } else if (uVariant == 2) {
-                // ori-ice：欧罗巴 II 覆冰深海极光行星（冰原干爽哑光，仅液态冻海保留真实视线克制太阳波光）
-                float seaMask = smoothstep(0.46, 0.56, frost * 0.68 + e0 * 0.32);
-                vec3 darkOcean = mix(vec3(0.008, 0.028, 0.078), vec3(0.024, 0.068, 0.155), e0);
-                vec3 iceShelf = mix(vec3(0.24, 0.34, 0.46), vec3(0.50, 0.60, 0.70), smoothstep(0.48, 0.84, frost)) * dryGrain;
-                surf = mix(darkOcean, iceShelf, seaMask);
-                surf = mix(surf, vec3(0.11, 0.21, 0.34), fineStrike * seaMask * 0.32);
-                diff = mix(diff, orenNayar(surfN, uSunDir, viewW, 0.88), seaMask * 0.70) * smoothstep(-0.14, 0.24, ndl);
-                spec = pow(max(0.0, dot(surfN, realHalfV)), 96.0) * diff * (1.0 - seaMask) * 0.26;
-                float auroraBand = exp(-pow(abs(vPos.y) - 0.74, 2.0) * 32.0);
-                float auroraCurtain = 0.5 + 0.5 * sin(atan(vPos.z, vPos.x) * 8.0 + frost * 6.0);
-                emissive = vec3(0.08, 0.52, 0.42) * auroraBand * auroraCurtain * smoothstep(0.15, -0.35, ndl) * 0.75;
-                atmoTint = vec3(0.20, 0.54, 0.86);
-              } else {
-                // 0 (car-ice-moon)：干爽哑光张裂冰痕卫星（零塑料高光）
-                vec3 moonBase = mix(vec3(0.13, 0.18, 0.26), vec3(0.40, 0.48, 0.56), frost * 0.62 + e0 * 0.38);
-                surf = mix(moonBase, vec3(0.028, 0.062, 0.115), clamp(deepFault * 0.70 + fineStrike * 0.32, 0.0, 0.84)) * dryGrain;
-                diff = mix(diff, orenNayar(surfN, uSunDir, viewW, 0.94), 0.80) * smoothstep(-0.10, 0.22, ndl);
-                spec = 0.0;
-                atmoTint = vec3(0.16, 0.42, 0.78);
-              }
-            } else if (uType == 2) {
-              // 熔岩行星：干爽粗糙暗黑玄武岩（零塑料镜面反光）+ 板块撕裂橘红岩浆火脉
-              vec3 pFault = vPos + vec3(fbm5(vPos * 3.8) - 0.5) * 0.42;
-              vec2 plate1 = voronoi3(pFault * 5.2);
-              vec2 plate2 = voronoi3(pFault * 13.5 + vec3(2.4));
-              float riftMask = 1.0 - smoothstep(0.008, 0.052, plate1.y);
-              float riftHalo = 1.0 - smoothstep(0.02, 0.16, plate1.y);
-              float subRift = 1.0 - smoothstep(0.005, 0.026, plate2.y);
-              float ashZone = smoothstep(0.44, 0.78, fbm5(vPos * 6.2 + vec3(3.1)));
-              float magmaHeat = clamp(riftMask * (0.45 + 0.55 * ashZone) + subRift * 0.36, 0.0, 1.0);
-              float rockGrain = 0.88 + 0.20 * noise(vPos * 48.0);
-              vec3 viewW = normalize(vViewDir);
-
-              if (uVariant == 1) {
-                vec3 basalt = mix(vec3(0.016, 0.012, 0.012), vec3(0.072, 0.046, 0.036), smoothstep(0.25, 0.85, e0 + micro));
-                surf = mix(basalt, vec3(0.032, 0.024, 0.022), ashZone * 0.55) * rockGrain;
-                float calderaPool = smoothstep(0.58, 0.92, magmaHeat) * (1.0 - ashZone * 0.35);
-                vec3 magmaCol = mix(vec3(0.55, 0.06, 0.008), vec3(1.15, 0.38, 0.03), smoothstep(0.58, 0.82, calderaPool));
-                magmaCol = mix(magmaCol, vec3(1.45, 0.92, 0.32), smoothstep(0.84, 0.98, calderaPool));
-                emissive = magmaCol * smoothstep(0.26, 0.78, calderaPool) * 0.85 + vec3(0.18, 0.025, 0.004) * riftHalo * (1.0 - ashZone * 0.6);
-                atmoTint = vec3(0.14, 0.035, 0.015);
-              } else {
-                vec3 obsidian = mix(vec3(0.008, 0.007, 0.009), vec3(0.048, 0.028, 0.022), smoothstep(0.22, 0.82, e0 + micro));
-                surf = obsidian * rockGrain;
-                float crustBreak = smoothstep(0.32, 0.92, magmaHeat);
-                vec3 lavaGlow = mix(vec3(0.42, 0.035, 0.004), vec3(1.05, 0.26, 0.015), smoothstep(0.32, 0.70, crustBreak));
-                lavaGlow = mix(lavaGlow, vec3(1.48, 0.88, 0.28), smoothstep(0.76, 0.98, crustBreak));
-                emissive = lavaGlow * crustBreak * 0.95 + vec3(0.28, 0.045, 0.008) * riftHalo * (0.45 + 0.55 * ashZone);
-                atmoTint = vec3(0.13, 0.028, 0.010);
-              }
-              diff = mix(diff, orenNayar(surfN, uSunDir, viewW, 0.95), 0.80) * smoothstep(-0.12, 0.26, ndl);
-              spec = 0.0;
-            } else if (uType == 3) {
-              // 荒漠大峡谷行星（火星/阿拉基斯沙丘风）：赭红沙海 + 风蚀沙丘波纹 + Voronoi 赤铁深大裂谷 + 极地干冰冠
-              vec3 viewW = normalize(vViewDir);
-              vec3 dWarp = vPos + vec3(fbm5(vPos * 2.8) - 0.5) * 0.48;
-              vec2 rift1 = voronoi3(dWarp * 4.4);
-              float canyonMask = (1.0 - smoothstep(0.012, 0.088, rift1.y)) * smoothstep(0.55, 0.08, abs(vPos.y));
-              float dunes = 0.5 + 0.5 * sin((vPos.x * 26.0 + vPos.z * 18.0) + fbm5(vPos * 9.0) * 5.2);
-              float dustGrain = 0.88 + 0.20 * noise(vPos * 46.0);
-              float polar = smoothstep(0.84, 0.94, abs(vPos.y) + (e0 - 0.5) * 0.10);
-              vec3 deepCanyon = vec3(0.065, 0.020, 0.008);
-              vec3 rustSand = vec3(0.32, 0.115, 0.042);
-              vec3 ochreDune = vec3(0.56, 0.27, 0.11);
-              vec3 paleMesa = vec3(0.66, 0.42, 0.24);
-              surf = mix(rustSand, ochreDune, smoothstep(0.24, 0.78, e0 * 0.72 + dunes * 0.28));
-              surf = mix(surf, paleMesa, smoothstep(0.62, 0.88, fbm5(vPos * 5.4 + vec3(2.3))) * 0.55);
-              surf = mix(surf, deepCanyon, clamp(canyonMask * 0.86, 0.0, 0.88));
-              surf = mix(surf * dustGrain, vec3(0.76, 0.74, 0.70), polar);
-              diff = mix(diff, orenNayar(surfN, uSunDir, viewW, 0.93), 0.82) * smoothstep(-0.14, 0.28, ndl);
-              spec = 0.0;
-              atmoTint = vec3(0.58, 0.24, 0.08);
-            } else if (uType == 6) {
-              // 浓雾毒气行星（金星/泰坦风）：琥珀金 × 硫磺绿 × 橄榄黄多层域扭曲厚重旋转气旋云海 + 强瑞利散射厚大气
-              vec3 viewW = normalize(vViewDir);
-              float tWarp = fbm5(vec3(vPos.x * 1.6, vPos.y * 2.8, vPos.z * 1.6));
-              vec3 pSwirl = vPos * 3.8 + vec3(tWarp * 2.4, -tWarp * 0.8, tWarp * 1.9);
-              float swirl = fbm5(pSwirl + vec3(fbm5(pSwirl * 2.2) * 1.6));
-              float hazeBand = 0.5 + 0.5 * sin(vPos.y * 7.5 + tWarp * 2.6 + swirl * 1.4);
-              vec3 deepOlive = vec3(0.08, 0.13, 0.04);
-              vec3 sulfurGreen = vec3(0.26, 0.36, 0.09);
-              vec3 amberCloud = vec3(0.58, 0.44, 0.12);
-              vec3 toxicCream = vec3(0.74, 0.68, 0.34);
-              surf = mix(deepOlive, sulfurGreen, smoothstep(0.22, 0.76, swirl));
-              surf = mix(surf, amberCloud, hazeBand * (0.55 + 0.45 * swirl));
-              surf = mix(surf, toxicCream, smoothstep(0.62, 0.90, fbm5(pSwirl * 2.8)) * 0.48);
-              diff = mix(diff, orenNayar(surfN, uSunDir, viewW, 0.86), 0.75) * smoothstep(-0.18, 0.32, ndl);
-              spec = 0.0;
-              // 厚云深处偶发微弱闪电化学暗辉
-              float stormSpark = smoothstep(0.84, 0.96, noise(vPos * 18.0 + vec3(tWarp * 4.0))) * smoothstep(0.10, -0.35, ndl);
-              emissive = vec3(0.45, 0.78, 0.24) * stormSpark * 0.32;
-              atmoTint = vec3(0.44, 0.56, 0.16);
-            } else if (uType == 7) {
-              // 海王星/天王星式冷青蓝冰巨星：丝绸孔雀蓝纬向急流带 + 深蓝大暗斑风暴 + 白色甲烷高空卷云条
-              vec3 viewW = normalize(vViewDir);
-              float jWarp = fbm5(vec3(vPos.x * 1.5, vPos.y * 3.0, vPos.z * 1.5));
-              float lat = vPos.y * 6.2 + jWarp * 0.85;
-              float bandA = 0.5 + 0.5 * sin(lat * 2.4);
-              float bandB = smoothstep(0.35, 0.85, cos(lat * 1.6 - 0.5));
-              float cirrus = smoothstep(0.68, 0.90, fbm5(vec3(vPos.x * 9.0, vPos.y * 22.0, vPos.z * 9.0) + vec3(jWarp * 2.2)));
-              vec3 darkSpotPos = (vPos - normalize(vec3(-0.24, -0.18, 0.95))) * vec3(1.15, 2.35, 1.0);
-              float darkSpot = exp(-dot(darkSpotPos, darkSpotPos) * 32.0);
-              vec3 abyssBlue = vec3(0.025, 0.08, 0.26);
-              vec3 neptuneBlue = vec3(0.06, 0.22, 0.56);
-              vec3 tealJet = vec3(0.10, 0.44, 0.68);
-              surf = mix(abyssBlue, neptuneBlue, bandB);
-              surf = mix(surf, tealJet, bandA * 0.62);
-              surf = mix(surf, vec3(0.015, 0.045, 0.16), darkSpot * 0.78);
-              surf = mix(surf, vec3(0.62, 0.82, 0.94), cirrus * 0.42);
-              diff = mix(diff, orenNayar(surfN, uSunDir, viewW, 0.80), 0.65) * smoothstep(-0.16, 0.34, ndl);
-              spec = 0.0;
-              atmoTint = vec3(0.18, 0.56, 0.92);
-            } else if (uType == 8) {
-              // 真实环形山灰岩卫星（月球/火卫风）：多尺度 Voronoi 撞击坑（坑底阴影 + 坑缘亮脊）+ 高粗糙干爽月壤
-              vec3 viewW = normalize(vViewDir);
-              vec2 cr1 = voronoi3(vPos * 6.5);
-              vec2 cr2 = voronoi3(vPos * 15.0 + vec3(3.2));
-              float bowl1 = smoothstep(0.32, 0.08, cr1.x);
-              float rim1 = exp(-pow((cr1.x - 0.30) / 0.055, 2.0));
-              float bowl2 = smoothstep(0.28, 0.06, cr2.x);
-              float rim2 = exp(-pow((cr2.x - 0.26) / 0.05, 2.0));
-              float maria = smoothstep(0.35, 0.68, fbm5(vPos * 3.2));
-              float regolith = 0.88 + 0.22 * noise(vPos * 56.0);
-              vec3 darkMaria = vec3(0.085, 0.090, 0.102);
-              vec3 highland = vec3(0.28, 0.285, 0.295);
-              surf = mix(darkMaria, highland, maria);
-              surf *= (1.0 - bowl1 * 0.34 - bowl2 * 0.22);
-              surf += vec3(0.14, 0.14, 0.145) * (rim1 * 0.55 + rim2 * 0.32);
-              surf *= regolith;
-              diff = mix(diff, orenNayar(surfN, uSunDir, viewW, 0.96), 0.88) * smoothstep(-0.08, 0.24, ndl);
-              spec = 0.0;
-              atmoTint = vec3(0.14, 0.16, 0.20);
-            } else {
-              // Terrestrial (0) & Ecumenopolis (5)：陆地干爽哑光，仅液态海洋保留真实视线克制太阳耀斑
-              vec3 viewW = normalize(vViewDir);
-              vec3 realHalfV = normalize(uSunDir + viewW);
-              float elev = fbm5(vPos * 3.4) + micro * 0.35;
-              float isLand = smoothstep(0.47, 0.505, elev);
-              vec3 ocean = mix(vec3(0.003, 0.014, 0.042), vec3(0.008, 0.032, 0.085), noise(vPos * 22.0));
-              vec3 land = mix(vec3(0.018, 0.032, 0.020), vec3(0.068, 0.048, 0.034), smoothstep(0.50, 0.72, elev));
-              land = mix(land, vec3(0.16, 0.14, 0.12), smoothstep(0.70, 0.85, elev));
-              if (uType == 5) land = mix(land, vec3(0.024, 0.032, 0.052), 0.78);
-              surf = mix(ocean, land, isLand);
-              cloudShadow = paSampleCloudShadow(vPos, uAtmoSunDir, uAtmoTime, uCloudShadowStrength * 1.35);
-              spec = pow(max(0.0, dot(surfN, realHalfV)), 92.0) * (1.0 - isLand) * diff * cloudShadow * 0.28;
-              vec2 v1 = voronoi3(vPos * 38.0 + vec3(noise(vPos * 14.0) * 0.28));
-              vec2 v2 = voronoi3(vPos * 82.0 + vec3(noise(vPos * 28.0) * 0.20));
-              float spiderRoads = smoothstep(0.044, 0.005, v1.y) * 0.55 + smoothstep(0.042, 0.006, v2.y) * 0.35;
-              float cityHubs = exp(-v1.x * 24.0) * 0.95 + exp(-v2.x * 32.0) * 0.72;
-              float metroRegion = smoothstep(0.42, 0.72, noise(vPos * 14.5));
-              float nightMask = smoothstep(-0.04, 0.16, -ndl);
-              emissive = vec3(1.25, 0.78, 0.26) * metroRegion * (spiderRoads * 0.65 + cityHubs * 0.85) * nightMask * (uType == 5 ? 0.92 : 0.45);
-            }
-
-            if (uType == 4 || uType == 7) {
-              vec3 shearedP = paApplyZonalShear(vPos, uAtmoTime, 1.15);
-              float eddy = paSurfNoise(shearedP * 7.5 + vec3(uAtmoTime * 0.08, 0.0, 0.0)) - 0.5;
-              surf *= (1.0 + eddy * 0.16);
-            }
-            float litFactor = (0.0008 + 0.92 * diff * ringShadow * cloudShadow);
-            float hasDenseAtmo = (uType == 8)
-              ? 0.03
-              : ((uType == 1 && uVariant == 0) ? 0.14 : ((uType == 6) ? 0.96 : ((uType == 2) ? 0.42 : ((uType == 4 || uType == 7) ? 0.55 : 0.78))));
-            float sunGate = smoothstep(-0.14, 0.46, ndl);
-            float twilightBand = exp(-pow((ndl - 0.02) / 0.16, 2.0)) * (0.35 + 0.65 * (1.0 - vd));
-            vec3 twilightCol = (uType == 2 || uType == 3)
-              ? vec3(0.50, 0.18, 0.06)
-              : ((uType == 6) ? vec3(0.56, 0.62, 0.18) : atmoTint * 0.72);
-            float rim = pow(1.0 - vd, 3.6) * sunGate;
-            float aerial = pow(1.0 - vd, 2.2) * (0.16 + 0.44 * hasDenseAtmo) * sunGate;
-            float darkSide = smoothstep(0.06, -0.36, ndl);
-            vec3 nightCue = (uType == 4)
-              ? (surf * 0.032 + vec3(0.010, 0.014, 0.028) * pow(1.0 - vd, 3.2)) * darkSide
-              : vec3(0.0);
-            vec3 hazeLight = atmoTint * (0.28 + 0.52 * sunGate);
-            vec3 finalCol = mix(surf * litFactor, hazeLight, aerial) + vec3(spec) + atmoTint * rim * (0.38 + 0.34 * hasDenseAtmo) + twilightCol * twilightBand * hasDenseAtmo * 0.36 + nightCue + emissive;
-            gl_FragColor = vec4(finalCol, 1.0);
-            #include <tonemapping_fragment>
-            #include <colorspace_fragment>
-          }
-        `,
-      }),
-    );
-    group.add(body);
+    const body = new THREE.Mesh(bodyGeo, material);
+    // Wind, cloud shell and aurora rotate inside a fixed equatorial frame.
+    const equator = w.ring ? new THREE.Group() : group;
+    if (w.ring) {
+      equator.rotation.copy(ringTilt);
+      equator.rotateX(Math.PI / 2);
+      group.add(equator);
+      material.uniforms.uRingSpan.value.set(1.32, 1.10);
+      material.uniforms.uRingDepth.value = w.ringShadowStrength ?? .48;
+    }
+    equator.add(body);
     group.userData.planetBody = body;
     this.animatedObjects.push({ obj: body, rotY: 0.008 });
 
     // Layer 2 & 3: Phase D 活体动态大气（差速纬向急流动态云层 + 瑞利/米氏地平线薄纱散射晕 + 磁极流动极光）
     const pTypeName = w.planetType || (w.ring ? 'gas' : 'terrestrial');
-    const hasLivingClouds = ['terrestrial', 'ecumenopolis', 'gas', 'iceGiant', 'toxic', 'ice'].includes(pTypeName) && !(pType === 1 && (w.planetVariant ?? 0) === 0);
-    const hasLivingLimb = ['terrestrial', 'ecumenopolis', 'gas', 'iceGiant', 'toxic', 'ice'].includes(pTypeName);
-    const hasPolarAurora = ['terrestrial', 'ecumenopolis', 'gas', 'iceGiant'].includes(pTypeName);
+    const isIcyMoon = pTypeName === 'ice' && Boolean(w.parentId);
+    const hasLivingClouds = ['terrestrial', 'ecumenopolis', 'ocean', 'eyeball', 'gas', 'iceGiant', 'toxic', 'ice'].includes(pTypeName) && !(pTypeName === 'ice' && ((w.planetVariant ?? 0) === 0 || isIcyMoon));
+    // 真空碳晶岩星 (obsidian)、伴生小冰卫星与已有专属光化学霾外层的毒雾星 (toxic) 不重复叠加通用大气壳
+    const hasLivingLimb = ['terrestrial', 'ecumenopolis', 'ocean', 'eyeball', 'gas', 'iceGiant', 'ice'].includes(pTypeName) && !isIcyMoon;
+    const hasPolarAurora = ['terrestrial', 'ecumenopolis', 'ocean', 'eyeball', 'gas', 'iceGiant'].includes(pTypeName);
 
     const updaters = [(elapsed, nextSun) => atmoPatch.update(elapsed, nextSun)];
     if (hasLivingClouds) {
@@ -4375,7 +4050,7 @@ export class ExploreScene {
         variant: w.planetVariant ?? 0,
         baseColor: w.color,
       });
-      group.add(cloudShell.mesh);
+      equator.add(cloudShell.mesh);
       this.planetAtmoDisposables.push(cloudShell.mesh.geometry, cloudShell.material);
       updaters.push((elapsed, nextSun) => cloudShell.update(elapsed, nextSun));
     }
@@ -4384,9 +4059,10 @@ export class ExploreScene {
         radius: w.radius,
         sunDir,
         planetType: pTypeName,
+        variant: w.planetVariant ?? 0,
         baseColor: w.color,
       });
-      group.add(limbShell.mesh);
+      equator.add(limbShell.mesh);
       this.planetAtmoDisposables.push(limbShell.mesh.geometry, limbShell.material);
       updaters.push((elapsed, nextSun) => limbShell.update(elapsed, nextSun));
     }
@@ -4396,92 +4072,104 @@ export class ExploreScene {
         sunDir,
         planetType: pTypeName,
       });
-      group.add(auroraShell.mesh);
+      equator.add(auroraShell.mesh);
       this.planetAtmoDisposables.push(auroraShell.mesh.geometry, auroraShell.material);
       updaters.push((elapsed, nextSun) => auroraShell.update(elapsed, nextSun));
     }
     // Solar-Atlas 数学天文现象层（活火山硫磺喷羽 / 冰火山南极喷流 / 气态巨星等离子环与 E 环 / 偏心磁极极光 / 瑞利黄昏红移 / 泰坦光化学霾）
-    const phenom = attachExploreCelestialPhenomena(THREE, group, body, w, sunDir);
+    const phenom = attachExploreCelestialPhenomena(THREE, equator, body, w, sunDir);
     if (phenom.disposables?.length) this.planetAtmoDisposables.push(...phenom.disposables);
     if (phenom.updaters?.length) updaters.push(...phenom.updaters);
     this.planetAtmoUpdaters.push({ group, starPos: starPos.clone(), updaters });
 
-    // 第四层：多尺度宽窄丝绸颗粒星环（fwidth 频域抗闪烁过滤 + 精确球体阴影本影 + 清晰前后遮挡）
+    // 第四层：多尺度宽窄丝绸颗粒星环（按行星类型与色相差异化配色 + fwidth 抗闪烁 + 动态公转本影同步）
     if (w.ring) {
+      const ringBaseTint = pTypeName === 'iceGiant'
+        ? new THREE.Color('#7cc8f0').lerp(new THREE.Color(w.color || 0x4ca8e8), 0.38)
+        : pTypeName === 'desert'
+          ? new THREE.Color('#c88254')
+          : new THREE.Color('#bfa892').lerp(new THREE.Color(w.color || 0xc8b498), 0.34);
+      const ringMat = new THREE.ShaderMaterial({
+        uniforms: {
+          uInner: { value: w.radius * 1.32 },
+          uOuter: { value: w.radius * 2.42 },
+          uPlanetR: { value: w.radius },
+          uSunDir: { value: sunDir.clone() },
+          uRingTint: { value: ringBaseTint },
+        },
+        transparent: true, side: THREE.DoubleSide, depthWrite: false,
+        vertexShader: `
+          varying vec3 vLocal; varying vec3 vWorldRel;
+          void main(){
+            vLocal = position;
+            vWorldRel = (modelMatrix * vec4(position, 1.0)).xyz - (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uInner; uniform float uOuter; uniform float uPlanetR; uniform vec3 uSunDir; uniform vec3 uRingTint;
+          varying vec3 vLocal; varying vec3 vWorldRel;
+          float hash1(float p){ return fract(sin(p * 127.1) * 43758.5453); }
+          float noise1(float p){ float i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(hash1(i), hash1(i+1.0), f); }
+          float hash2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+          float noise2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hash2(i),hash2(i+vec2(1,0)),f.x), mix(hash2(i+vec2(0,1)),hash2(i+vec2(1,1)),f.x), f.y); }
+          void main(){
+            float r = (length(vLocal.xy) - uInner) / (uOuter - uInner);
+            float ang = atan(vLocal.y, vLocal.x);
+            float dr = max(fwidth(r), 0.0004);
+            // 屏幕空间导数自适应抗闪烁过滤：保留细腻径向环纹与切向碎冰微粒肌理
+            float aaMid = 1.0 - smoothstep(0.003, 0.065, dr * 16.0);
+            float aaFine = 1.0 - smoothstep(0.002, 0.032, dr * 40.0);
+            float macroZones = 0.34 + 0.66 * noise1(r * 22.0 + 0.7);
+            float subZones = 0.5 + 0.5 * noise1(r * 52.0 + 3.1);
+            float midRinglets = (0.5 + 0.5 * sin(r * 135.0 + noise1(r * 15.0) * 2.8)) * aaMid + 0.5 * (1.0 - aaMid);
+            float microGrain = (noise2(vec2(r * 240.0, cos(ang) * 14.0 + sin(ang) * 14.0)) * 0.6 + noise1(r * 320.0) * 0.4) * aaFine + 0.5 * (1.0 - aaFine);
+            float bands = clamp(0.18 + 0.82 * (macroZones * 0.38 + subZones * 0.24 + midRinglets * 0.24 + microGrain * 0.14), 0.0, 1.0);
+
+            // 多层级宽窄间隙（暗淡 C 内纱、B 主环精细暗纹、卡西尼主缝、恩克窄缝）
+            float innerCRing = mix(0.24, 1.0, smoothstep(0.04, 0.22, r));
+            float innerDivision = smoothstep(0.005, 0.014, abs(r - 0.19));
+            float secondaryGap = smoothstep(0.007, 0.017, abs(r - 0.36));
+            float cassiniMain = smoothstep(0.018, 0.042, abs(r - 0.58));
+            float outerDivision = smoothstep(0.004, 0.012, abs(r - 0.73));
+            float enckeGap = smoothstep(0.006, 0.016, abs(r - 0.86));
+            float edge = smoothstep(0.0, 0.06, r) * (1.0 - smoothstep(0.88, 1.0, r));
+
+            // 解析射线-球体本影相交（实时随开普勒公转方向刷新）
+            vec3 sunN = normalize(uSunDir);
+            float b = dot(vWorldRel, sunN);
+            float c = dot(vWorldRel, vWorldRel) - uPlanetR * uPlanetR;
+            float disc = b * b - c;
+            float shadow = 1.0;
+            if (b < 0.0 && disc > 0.0) {
+              float penumbra = 1.0 - smoothstep(0.0, uPlanetR * uPlanetR * 0.09, disc);
+              shadow = mix(0.018, 1.0, penumbra);
+            }
+
+            vec3 dustShadowTone = uRingTint * 0.16;
+            vec3 ringLitTone = mix(uRingTint * 0.58, uRingTint * 0.96, macroZones);
+            ringLitTone = mix(ringLitTone, vec3(0.56, 0.64, 0.72), smoothstep(0.60, 0.90, r) * 0.28);
+            // Solar-Atlas 冰环微粒结晶闪耀（近距离掠过冰环时呈现细腻碎冰高光）
+            float iceSparkle = pow(noise2(vec2(r * 420.0, ang * 92.0)), 6.0) * aaFine * 0.55;
+            vec3 col = (mix(dustShadowTone, ringLitTone, bands) + vec3(0.88, 0.94, 1.0) * iceSparkle) * shadow;
+            float gaps = innerCRing * innerDivision * secondaryGap * cassiniMain * outerDivision * enckeGap;
+            float alpha = bands * gaps * edge * mix(0.92, 0.80, 1.0 - shadow);
+            gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.88));
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }
+        `,
+      });
       const pRing = new THREE.Mesh(
         new THREE.RingGeometry(w.radius * 1.32, w.radius * 2.42, 160),
-        new THREE.ShaderMaterial({
-          uniforms: {
-            uInner: { value: w.radius * 1.32 },
-            uOuter: { value: w.radius * 2.42 },
-            uPlanetR: { value: w.radius },
-            uSunDir: { value: sunDir },
-          },
-          transparent: true, side: THREE.DoubleSide, depthWrite: false,
-          vertexShader: `
-            varying vec3 vLocal; varying vec3 vWorldRel;
-            void main(){
-              vLocal = position;
-              vWorldRel = (modelMatrix * vec4(position, 1.0)).xyz - (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
-              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-            }
-          `,
-          fragmentShader: `
-            uniform float uInner; uniform float uOuter; uniform float uPlanetR; uniform vec3 uSunDir;
-            varying vec3 vLocal; varying vec3 vWorldRel;
-            float hash1(float p){ return fract(sin(p * 127.1) * 43758.5453); }
-            float noise1(float p){ float i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(hash1(i), hash1(i+1.0), f); }
-            float hash2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-            float noise2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hash2(i),hash2(i+vec2(1,0)),f.x), mix(hash2(i+vec2(0,1)),hash2(i+vec2(1,1)),f.x), f.y); }
-            void main(){
-              float r = (length(vLocal.xy) - uInner) / (uOuter - uInner);
-              float ang = atan(vLocal.y, vLocal.x);
-              float dr = max(fwidth(r), 0.0004);
-              // 屏幕空间导数自适应抗闪烁过滤：保留细腻径向环纹与切向碎冰微粒肌理
-              float aaMid = smoothstep(0.065, 0.003, dr * 16.0);
-              float aaFine = smoothstep(0.032, 0.002, dr * 40.0);
-              float macroZones = 0.34 + 0.66 * noise1(r * 22.0 + 0.7);
-              float subZones = 0.5 + 0.5 * noise1(r * 52.0 + 3.1);
-              float midRinglets = (0.5 + 0.5 * sin(r * 135.0 + noise1(r * 15.0) * 2.8)) * aaMid + 0.5 * (1.0 - aaMid);
-              float microGrain = (noise2(vec2(r * 240.0, cos(ang) * 14.0 + sin(ang) * 14.0)) * 0.6 + noise1(r * 320.0) * 0.4) * aaFine + 0.5 * (1.0 - aaFine);
-              float bands = clamp(0.18 + 0.82 * (macroZones * 0.38 + subZones * 0.24 + midRinglets * 0.24 + microGrain * 0.14), 0.0, 1.0);
-
-              // 多层级宽窄间隙（暗淡 C 内纱、B 主环精细暗纹、卡西尼主缝、恩克窄缝）
-              float innerCRing = mix(0.24, 1.0, smoothstep(0.04, 0.22, r));
-              float innerDivision = smoothstep(0.005, 0.014, abs(r - 0.19));
-              float secondaryGap = smoothstep(0.007, 0.017, abs(r - 0.36));
-              float cassiniMain = smoothstep(0.018, 0.042, abs(r - 0.58));
-              float outerDivision = smoothstep(0.004, 0.012, abs(r - 0.73));
-              float enckeGap = smoothstep(0.006, 0.016, abs(r - 0.86));
-              float edge = smoothstep(0.0, 0.06, r) * smoothstep(1.0, 0.88, r);
-
-              // 解析射线-球体本影相交
-              float b = dot(vWorldRel, uSunDir);
-              float c = dot(vWorldRel, vWorldRel) - uPlanetR * uPlanetR;
-              float disc = b * b - c;
-              float shadow = 1.0;
-              if (b < 0.0 && disc > 0.0) {
-                float penumbra = 1.0 - smoothstep(0.0, uPlanetR * uPlanetR * 0.09, disc);
-                shadow = mix(0.018, 1.0, penumbra);
-              }
-
-              vec3 dustShadowTone = vec3(0.09, 0.095, 0.13);
-              vec3 icyAmberTone = mix(vec3(0.40, 0.34, 0.32), vec3(0.64, 0.56, 0.50), macroZones);
-              icyAmberTone = mix(icyAmberTone, vec3(0.48, 0.52, 0.58), smoothstep(0.60, 0.90, r) * 0.42);
-              // Solar-Atlas 冰环微粒结晶闪耀（近距离掠过冰环时呈现细腻碎冰高光）
-              float iceSparkle = pow(noise2(vec2(r * 420.0, ang * 92.0)), 6.0) * aaFine * 0.55;
-              vec3 col = (mix(dustShadowTone, icyAmberTone, bands) + vec3(0.88, 0.94, 1.0) * iceSparkle) * shadow;
-              float gaps = innerCRing * innerDivision * secondaryGap * cassiniMain * outerDivision * enckeGap;
-              float alpha = bands * gaps * edge * mix(0.92, 0.80, 1.0 - shadow);
-              gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.88));
-              #include <tonemapping_fragment>
-              #include <colorspace_fragment>
-            }
-          `,
-        }),
+        ringMat,
       );
       pRing.rotation.copy(ringTilt);
       group.add(pRing);
+      this.planetAtmoDisposables.push(pRing.geometry, ringMat);
+      updaters.push((_elapsed, nextSun) => {
+        if (nextSun) ringMat.uniforms.uSunDir.value.copy(nextSun);
+      });
     }
 
     // Self-Illuminated Orbital Ring with Pinpoint Beacons (refined slim tether, zero edge clipping)
@@ -4506,6 +4194,7 @@ export class ExploreScene {
         navInst.setMatrixAt(i, dummy.matrix);
       }
       rHolder.add(oRing, oGlowGold, navInst);
+      this.systemDetailNodes.push(oGlowGold, navInst);
       rHolder.rotation.set(Math.PI * 0.41, 0.22, -0.18);
       group.add(rHolder);
       this.animatedObjects.push({ obj: rHolder, rotZ: 0.02 });
@@ -4563,6 +4252,39 @@ export class ExploreScene {
     }
     inst.instanceMatrix.needsUpdate = true;
     group.add(inst);
+    const dustRingGeo = new THREE.RingGeometry(innerR, outerR, 128, 1);
+    dustRingGeo.rotateX(-Math.PI / 2);
+    const dustRingMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uInnerR: { value: innerR },
+        uOuterR: { value: outerR },
+        uColor: { value: new THREE.Color(w.color ?? 0x8ea0b8) },
+      },
+      transparent: true,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      vertexShader: 'varying vec3 vLocal; void main(){ vLocal = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `
+        uniform float uInnerR; uniform float uOuterR; uniform vec3 uColor;
+        varying vec3 vLocal;
+        void main() {
+          float t = clamp((length(vLocal.xz) - uInnerR) / max(1.0, uOuterR - uInnerR), 0.0, 1.0);
+          vec2 dir = normalize(vLocal.xz);
+          float sweep = 0.5 + 0.5 * dot(dir, vec2(-0.8, 0.6));
+          float bands = 0.58 + 0.26 * sin(t * 39.0 + dir.y * 1.8) + 0.16 * sin(t * 82.0 + dir.x);
+          vec2 cell = floor(vLocal.xz * 0.24);
+          float grit = fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5453);
+          float dust = pow(max(0.0, sin(t * 3.14159265)), 1.35);
+          float alpha = dust * (0.045 + 0.15 * bands + 0.26 * pow(grit, 9.0)) * (0.55 + sweep);
+          gl_FragColor = vec4(mix(uColor, vec3(0.53, 0.42, 0.32), sweep * 0.32), alpha);
+        }
+      `,
+    });
+    const beltDustRing = new THREE.Mesh(dustRingGeo, dustRingMat);
+    beltDustRing.visible = false;
+    group.add(beltDustRing);
+    group.userData.rockInst = inst;
+    group.userData.beltDustRing = beltDustRing;
     group.position.set(...w.pos);
     if (Array.isArray(w.tilt)) {
       group.rotation.set(w.tilt[0], w.tilt[1], w.tilt[2]);
@@ -4571,27 +4293,32 @@ export class ExploreScene {
     return group;
   }
 
-  // 双尾活跃冰彗星（明亮冰晶彗核 + 笔直冰蓝离子尾 + 微弯暖白尘埃尾）
+  // 双尾活跃冰彗星（程序化冰晶彗核 + 全向朝向彗发 + 动态离子/尘埃双尾实时背离恒星）
   #buildComet(w, starPos) {
     const group = new THREE.Group();
     const pos = new THREE.Vector3(...w.pos);
     const awayDir = pos.clone().sub(starPos).normalize();
     const tailLen = w.tailLen ?? 46;
+    const cometTime = { value: 0 };
 
+    const coreFx = createStellarSphereMaterial('#f4fcff', '#8cd8ff', '#2c587c', 1.4);
     const core = new THREE.Mesh(
-      new THREE.SphereGeometry(w.radius * 0.36, 16, 12),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(1.45, 1.72, 1.95) }),
+      new THREE.SphereGeometry(w.radius * 0.38, 24, 18),
+      coreFx.mat,
     );
     const coma = new THREE.Mesh(
-      new THREE.PlaneGeometry(w.radius * 3.8, w.radius * 3.8),
+      new THREE.PlaneGeometry(w.radius * 4.2, w.radius * 4.2),
       new THREE.ShaderMaterial({
+        uniforms: { uTime: cometTime },
         transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
         vertexShader: `varying vec2 vUv; void main(){ vUv = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
         fragmentShader: `
+          uniform float uTime;
           varying vec2 vUv;
           void main(){
             float r = length(vUv);
-            float g = exp(-r * r * 5.8) * 0.85 + exp(-r * 2.8) * 0.25;
+            float pulse = 0.90 + 0.10 * sin(uTime * 3.2 - r * 5.0);
+            float g = (exp(-r * r * 5.8) * 0.85 + exp(-r * 2.8) * 0.28) * pulse;
             gl_FragColor = vec4(0.62, 0.88, 1.15, clamp(g * smoothstep(1.0, 0.15, r), 0.0, 0.92));
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
@@ -4600,21 +4327,46 @@ export class ExploreScene {
       }),
     );
     group.add(core, coma);
+    this.animatedObjects.push({ obj: coma, billboard: true, uniformTime: cometTime });
+    this.animatedObjects.push({ uniformTime: coreFx.uniforms.uTime });
 
-    const makeTail = (len, width, colRGB, alphaScale) => {
-      const geo = new THREE.ConeGeometry(width, len, 18, 1, true);
+    const makeTail = (len, width, colRGB, alphaScale, flowSpeed) => {
+      // 彗头细窄融入彗发、向深空尾端自然张开的空心散射锥，结合视图空间法线 Fresnel 羽化，彻底消除硬直筒轮廓边
+      const geo = new THREE.CylinderGeometry(width * 1.85, width * 0.22, len, 32, 16, true);
       geo.rotateX(Math.PI / 2);
       geo.translate(0, 0, len * 0.5);
       const mat = new THREE.ShaderMaterial({
+        uniforms: { uTime: cometTime },
         transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
-        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-        fragmentShader: `
+        vertexShader: `
           varying vec2 vUv;
+          varying vec3 vNormalView;
+          varying vec3 vViewDir;
           void main(){
+            vUv = uv;
+            vNormalView = normalize(normalMatrix * normal);
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            vViewDir = normalize(-mv.xyz);
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          varying vec2 vUv;
+          varying vec3 vNormalView;
+          varying vec3 vViewDir;
+          void main(){
+            // vUv.y = 0 在彗头，vUv.y = 1 在尾端
             float along = vUv.y;
-            float radial = pow(sin(clamp(vUv.x, 0.0, 1.0) * 3.14159), 1.6);
-            float fade = pow(max(0.0, 1.0 - along), 1.85) * smoothstep(0.0, 0.06, along);
-            gl_FragColor = vec4(${colRGB}, clamp(fade * radial * ${alphaScale}, 0.0, 0.72));
+            // 视角无关的径向柔和羽化：管壁轮廓边缘平滑衰减到 0，消除生硬直边
+            float edgeSoft = pow(abs(dot(normalize(vNormalView), normalize(vViewDir))), 1.75);
+            float filament = 0.68 + 0.22 * sin(vUv.x * 37.699 + along * 8.0 - uTime * ${flowSpeed})
+              + 0.14 * sin(vUv.x * 62.832 - along * 14.0 + uTime * (${flowSpeed} * 0.7));
+            float headIn = smoothstep(0.0, 0.12, along);
+            float tailOut = pow(max(0.0, 1.0 - along), 1.85);
+            float a = clamp(headIn * tailOut * edgeSoft * filament * ${alphaScale}, 0.0, 0.72);
+            if (a < 0.003) discard;
+            gl_FragColor = vec4(${colRGB}, a);
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
           }
@@ -4623,29 +4375,45 @@ export class ExploreScene {
       return new THREE.Mesh(geo, mat);
     };
 
-    // 1) 笔直纤长的电光冰蓝离子尾（严格背离恒星方向）
-    const ionTail = makeTail(tailLen, w.radius * 0.85, 'vec3(0.32, 0.78, 1.25)', '0.58');
-    ionTail.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), awayDir);
+    // 1) 笔直纤长的电光冰蓝离子尾（随公转实时严格背离恒星方向）
+    const ionTail = makeTail(tailLen, w.radius * 0.85, 'vec3(0.32, 0.78, 1.25)', '0.58', '5.5');
+    const unitZ = new THREE.Vector3(0, 0, 1);
+    const tmpAway = new THREE.Vector3();
+    const tmpDust = new THREE.Vector3();
+    ionTail.quaternion.setFromUnitVectors(unitZ, awayDir);
     // 2) 微偏角度的暖白尘埃尾
     const dustDir = awayDir.clone().add(new THREE.Vector3(0.16, -0.14, 0.05)).normalize();
-    const dustTail = makeTail(tailLen * 0.78, w.radius * 1.45, 'vec3(0.95, 0.84, 0.65)', '0.36');
-    dustTail.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dustDir);
+    const dustTail = makeTail(tailLen * 0.78, w.radius * 1.45, 'vec3(0.95, 0.84, 0.65)', '0.36', '2.8');
+    dustTail.quaternion.setFromUnitVectors(unitZ, dustDir);
 
     group.add(ionTail, dustTail);
     group.position.copy(pos);
+    // 开普勒公转时实时重指彗尾背向恒星（避免沿轨道运行半圈后彗尾倒指恒星）
+    this.planetAtmoUpdaters.push({
+      group,
+      starPos: starPos.clone(),
+      updaters: [(_elapsed, nextSun) => {
+        if (!nextSun) return;
+        tmpAway.copy(nextSun).negate().normalize();
+        ionTail.quaternion.setFromUnitVectors(unitZ, tmpAway);
+        tmpDust.copy(tmpAway).add(new THREE.Vector3(0.16, -0.14, 0.05)).normalize();
+        dustTail.quaternion.setFromUnitVectors(unitZ, tmpDust);
+      }],
+    });
     return group;
   }
 
-  // 高速旋转脉冲中子星（致密蓝白磁星核 + 双极相对论等离子喷流 + 偶极磁力线光环）
+  // 高速旋转脉冲中子星（电光沸腾中子星核 + 全向电离晕 + 双极相对论等离子喷流 + 柔和赤道电离盘）
   #buildPulsar(w) {
     const group = new THREE.Group();
     const spinPivot = new THREE.Group();
     const uTime = { value: 0 };
 
-    // 致密高能蓝白中子星核与柔和电离晕
+    // 致密高能蓝白电光沸腾中子星核与全向朝向电离晕（修补 billboard 消除侧看纸片缝）
+    const coreFx = createStellarSphereMaterial('#ffffff', '#7ce8ff', '#1b64c8', 2.6);
     const core = new THREE.Mesh(
-      new THREE.SphereGeometry(w.radius * 0.24, 32, 24),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(1.45, 1.95, 2.35) }),
+      new THREE.SphereGeometry(w.radius * 0.24, 36, 28),
+      coreFx.mat,
     );
     const halo = new THREE.Mesh(
       new THREE.PlaneGeometry(w.radius * 2.6, w.radius * 2.6),
@@ -4666,7 +4434,31 @@ export class ExploreScene {
         `,
       }),
     );
-    group.add(core, halo);
+    // 柔和赤道电离粒子盘（径向无硬边）
+    const eqDisk = new THREE.Mesh(
+      new THREE.PlaneGeometry(w.radius * 3.0, w.radius * 3.0),
+      new THREE.ShaderMaterial({
+        uniforms: { uTime },
+        transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+        vertexShader: `varying vec2 vUv; void main(){ vUv = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        fragmentShader: `
+          uniform float uTime; varying vec2 vUv;
+          void main(){
+            float r = length(vUv);
+            float a = atan(vUv.y, vUv.x);
+            float ring = smoothstep(0.24, 0.44, r) * (1.0 - smoothstep(0.58, 0.98, r));
+            float wave = 0.68 + 0.32 * sin(a * 4.0 + r * 12.0 - uTime * 3.0);
+            vec3 col = mix(vec3(0.56, 0.90, 1.0), vec3(0.22, 0.56, 0.94), smoothstep(0.30, 0.92, r));
+            gl_FragColor = vec4(col, ring * wave * 0.30);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }
+        `,
+      }),
+    );
+    eqDisk.rotation.x = Math.PI * 0.46;
+    group.add(core, halo, eqDisk);
+    this.animatedObjects.push({ obj: halo, billboard: true, uniformTime: coreFx.uniforms.uTime });
 
     // 双极相对论等离子喷流锥（基于视角法线柔化边缘，消除硬圆锥轮廓线）
     const jetLen = w.radius * 4.6;
@@ -4723,48 +4515,284 @@ export class ExploreScene {
     return group;
   }
 
+  #startWarpFlight(targetId, color) {
+    if (this.voyagerTour?.isActive()) this.voyagerTour.stop();
+    if (this.ringDive) this.ringDive.active = false;
+    if (this.wonderDive) this.wonderDive.active = false;
+    if (this.ringRailTour?.active) this.stopRingRailTour?.();
+    this.intraWarp = null;
+    this.warpFrame.begin(this.camera, this.shipPos);
+    this._diveExitTransition = null;
+    this.undockState.active = false;
+    this.shipCloseInspect = false;
+    this.dockedAtPort = false;
+    this.warpTargetId = targetId;
+    this.warpCosmos?.setDestinationProfile(targetId, color, this.camera.aspect);
+    this.warpPath = targetId === 'homeport-interior' ? RING_APPROACH : OPEN_APPROACH;
+    this.warpApproaching = false;
+    const aligning = this.carrierPending || this.#stillCompiling(this.carrierPrograms);
+    this.warpState = aligning ? 'aligning' : 'charging';
+    this.alignDeadline = performance.now() + 4000;
+    this.warpTimer = 0;
+    this.warpLaunchRoll = this.shipRoll;
+    this.warpLaunchPitch = this.shipPitch;
+    this.setCameraMode('cruise');
+    this.systemGroup.visible = true;
+    return true;
+  }
+
+  #prepareFirstWarp() {
+    const closeUp = [this.carrierModel];
+    for (const { mesh } of this.wonderMeshes) {
+      if (mesh.userData.rockInst) closeUp.push(mesh.userData.rockInst);
+    }
+    if (this.currentSystemId === 'imperial-core') {
+      if (this.ringLowCloudMesh) closeUp.push(this.ringLowCloudMesh);
+      if (this.spaceportTraffic) closeUp.push(this.spaceportTraffic.group);
+    }
+    // compile() submits links without polling for completion, including on
+    // drivers that don't expose KHR_parallel_shader_compile.
+    this.carrierPrograms = new Set();
+    this.#primeShaders(closeUp, true, this.carrierPrograms);
+    if (this.currentSystemId === 'imperial-core' || this.stagedSystem?.spec.id === 'imperial-core') {
+      this.#primeShaders([this.carrierModel], false);
+    }
+  }
+
+  #preparePortArrival(stage) {
+    // Keep the live sky and ship on their transit programs. Three's compile()
+    // changes currentProgram even on shared materials already being drawn.
+    const transit = [
+      this.skyDome, this.starfield, this.carrierModel, this.warpCosmos.group,
+      this.parallaxDust, this.atmoDiveFx.group, this.warpBolts, this.warpBowShock,
+      this.warpExitRing, this.hyperspaceTunnel, this.exhaustMotes,
+    ].filter(Boolean);
+    const roots = [...transit, ...this.systemGroup.children];
+    const lights = new Map();
+    this.scene.traverseVisible(node => { if (node.isLight) lights.set(node, null); });
+    for (const root of this.systemGroup.children) {
+      root.traverseVisible(node => { if (node.isLight) lights.set(node, root); });
+    }
+    const lighting = new THREE.Scene();
+    lighting.environment = this.scene.environment;
+    stage.linking = true;
+    let index = 0;
+    const submit = () => {
+      if (this.stagedSystem !== stage) return;
+      const deadline = performance.now() + 5;
+      do {
+        const root = roots[index++];
+        // compile(root, camera, lighting) gathers lights from both arguments.
+        lighting.children = [...lights.keys()].filter(light => lights.get(light) !== root);
+        this.#primeShaders([root], true, stage.programs, lighting);
+        if (index <= transit.length) this.#primeShaders([root], false, null);
+      } while (index < roots.length && performance.now() < deadline);
+      stage.linking = index < roots.length;
+      if (stage.linking) requestAnimationFrame(submit);
+    };
+    requestAnimationFrame(submit);
+  }
+
+  #stillCompiling(programs) {
+    if (!programs?.size) return false;
+    for (const program of programs) {
+      if (program.program && !program.isReady()) return true;
+      programs.delete(program);
+    }
+    return false;
+  }
+
+  #primeShaders(roots, showSystem, programs = this.stagedSystem?.programs, lighting = this.scene) {
+    // Match the render pass's output and lights without displaying a frame.
+    const target = this.renderer.getRenderTarget();
+    const visible = this.systemGroup.visible;
+    try {
+      this.systemGroup.visible = showSystem;
+      if (this.qualityMode !== 'perf') this.renderer.setRenderTarget(this.composer.readBuffer);
+      for (const root of roots) {
+        const materials = this.renderer.compile(root, this.camera, lighting);
+        if (!programs || !this.renderer.extensions.has('KHR_parallel_shader_compile')) continue;
+        // Capture the actual linked variant now. The same material can be
+        // drawn under a different light count before we show the port.
+        for (const material of materials) {
+          const program = this.renderer.properties.get(material).currentProgram;
+          if (program?.isReady) programs.add(program);
+        }
+      }
+    } finally {
+      this.renderer.setRenderTarget(target);
+      this.systemGroup.visible = visible;
+    }
+  }
+
+  #placeWarpArrival() {
+    this.warpAnchor = null;
+    if (this.stagedSystem) {
+      const { spec, starPos } = this.stagedSystem;
+      this.currentSystemId = spec.id;
+      this.archiveStore.ledger?.visit('explore-system:' + spec.id);
+      this.#applySystemLighting(spec, starPos);
+      this.stagedSystem = null;
+      this.#updateGalaxyCurrentHighlight();
+      this.#syncSystemScaleVisuals();
+    }
+    if (this.warpTargetId === 'homeport-interior') {
+      if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
+      this.#placeShipAtRingInteriorWarp({ instantCam: true });
+      return;
+    }
+    if (this.currentSystemId !== this.warpTargetId) this.loadSystem(this.warpTargetId);
+    if (this.currentSystemId === 'imperial-core') {
+      // Use the outbound traffic axis, without restarting the 11.5 s first launch.
+      this.skipOpening();
+    } else {
+      const spec = STAR_SYSTEMS.find(s => s.id === this.currentSystemId);
+      const portraitRange = THREE.MathUtils.clamp(1 / this.camera.aspect, 1, 1.85);
+      const landmark = {
+        'carina-pillars': 'car-gas', 'ancient-gate': 'ori-gate',
+        'arrakis-dune': 'arr-desert', 'kepler-oceanica': 'kep-22b',
+      }[spec.id];
+      const body = landmark && this.wonderMeshes.find(w => w.spec.id === landmark);
+      this.shipPitch = 0;
+      if (body) {
+        // Approach the sunlit limb. Follow the moving anchor even at 50x time.
+        this.warpAnchor = body.mesh;
+        const sun = this.primaryStarPos;
+        const pos = body.mesh.position;
+        this.shipYaw = body.spec.isGate ? 0 : Math.atan2(sun.x - pos.x, sun.z - pos.z) + 1.02;
+        const range = body.spec.radius * (body.spec.ring ? 3.65 : 2.6) * portraitRange;
+        this.warpOffset.set(Math.sin(this.shipYaw) * range, -body.spec.radius * 0.26, Math.cos(this.shipYaw) * range);
+        this.shipPos.copy(pos).add(this.warpOffset);
+      } else {
+        const range = arrivalDistance(spec) * portraitRange;
+        this.shipYaw = this.#getSystemViewPreset(spec.id).yaw * 0.18;
+        this.shipPos.copy(this.primaryStarPos);
+        this.shipPos.x += Math.sin(this.shipYaw) * range;
+        this.shipPos.y -= range * 0.045;
+        this.shipPos.z += Math.cos(this.shipYaw) * range;
+      }
+    }
+    this.#syncFlightStateAfterScriptedPose();
+  }
+
+  #revealSystem() {
+    const anchor = this.warpAnchor?.position ?? (this.currentSystemId === 'imperial-core'
+      ? this.undockState.transitHub : this.sysOrbitCenter);
+    this.setCameraMode('system', { smoothFromCurrent: true, withIntro: true, reveal: true });
+    this.sysIntro.anchor = anchor;
+    this.sysIntro.dur = 2.65;
+    this.warpFrame.beginReveal(this.camera, this._camLookTarget, anchor, this.sysOrbitCenter, this.sysIntro);
+  }
+
   startWarp(targetSystemId) {
     if (this.carrierAtBerth) return false;
     if (this.warpState !== 'idle' || targetSystemId === this.currentSystemId) return false;
     const target = STAR_SYSTEMS.find((s) => s.id === targetSystemId);
     if (!target) return false;
-    // 若在星系全景或河系宏观中点击跃迁，自动切回星舰巡航视角体验超空间穿越
+    return this.#startWarpFlight(targetSystemId, target.starColor || 0xf5e2bc);
+  }
+
+  startVoyagerGrandTour(opts = {}) {
+    if (!this.voyagerTour) return false;
     if (this.cameraMode === 'galaxy' || this.cameraMode === 'system') {
-      this.cameraMode = 'cruise';
-      this.galaxyGroup.visible = false;
+      this.cameraMode = 'chase';
+      if (this.galaxyGroup) this.galaxyGroup.visible = false;
       if (this.orbitGuideGroup) this.orbitGuideGroup.visible = false;
       this.systemGroup.visible = true;
     }
-    this.warpTargetId = targetSystemId;
-    this.warpCosmos?.setDestinationTint(target.starColor || 0xf5e2bc);
-    this.warpState = 'charging';
-    this.warpTimer = 0;
+    if (this.ringDive) this.ringDive.active = false;
+    if (this.wonderDive) this.wonderDive.active = false;
+    if (this.ringRailTour?.active) this.stopRingRailTour?.();
+    if (this.intraWarp) this.intraWarp = null;
+    if (this.shipCloseInspect) this.setShipCloseInspect?.(false);
+    this.dockedAtPort = false;
+    this.shipGroup.visible = true;
+    const sys = STAR_SYSTEMS.find((s) => s.id === this.currentSystemId) || STAR_SYSTEMS[0];
+    const ok = this.voyagerTour.start(sys, this.wonderMeshes, {
+      ...opts,
+      onPhaseChange: (st) => {
+        opts.onPhaseChange?.(st);
+        this.onStateChange?.(this.getStatus());
+      },
+      onComplete: (st) => {
+        this.#syncFlightStateAfterScriptedPose?.();
+        opts.onComplete?.(st);
+        this.onStateChange?.(this.getStatus());
+      },
+    });
+    this.onStateChange?.(this.getStatus());
+    return ok;
+  }
+
+  stopVoyagerGrandTour() {
+    if (!this.voyagerTour?.isActive()) return false;
+    this.voyagerTour.stop();
+    this.#syncFlightStateAfterScriptedPose?.();
     this.onStateChange?.(this.getStatus());
     return true;
   }
 
-  // 一键超空间跃迁直达 28,000 x 700 km 母港环内空气跃迁信标
+  skipVoyagerLeg() {
+    if (!this.voyagerTour?.isActive()) return false;
+    const ok = this.voyagerTour.skipLeg();
+    this.onStateChange?.(this.getStatus());
+    return ok;
+  }
+
+  getVoyagerTourState() {
+    return this.voyagerTour?.getState() ?? null;
+  }
+
+  startCinematicWarp(targetSystemId) {
+    return this.startWarp(targetSystemId);
+  }
+
+  openWarpConfirm(targetSystemId, { autoConfirm = false } = {}) {
+    if (!this.warpCinema) return false;
+    const fromSys = STAR_SYSTEMS.find((s) => s.id === this.currentSystemId) || STAR_SYSTEMS[0];
+    const toSys = STAR_SYSTEMS.find((s) => s.id === targetSystemId)
+      || STAR_SYSTEMS[(STAR_SYSTEMS.indexOf(fromSys) + 1) % STAR_SYSTEMS.length];
+    return this.warpCinema.openConfirm({
+      from: fromSys,
+      to: toSys,
+      systems: STAR_SYSTEMS,
+      autoConfirm,
+      onConfirm: (chosen) => {
+        this.startWarp(chosen?.id || toSys.id);
+      },
+    });
+  }
+
+  openInteractiveStarMap() {
+    if (!this.warpCinema) return false;
+    return this.warpCinema.openStarMap({
+      systems: STAR_SYSTEMS,
+      currentId: this.currentSystemId,
+      onConfirm: (targetSys) => {
+        if (targetSys?.id) this.startWarp(targetSys.id);
+      },
+    });
+  }
+
+  getWarpCinemaState() {
+    return {
+      active: this.warpState !== 'idle',
+      phase: this.warpState,
+      modalOpen: Boolean(this.warpCinema?.isOpen?.()),
+    };
+  }
+
+  // 一键超空间跃迁直达 28,000 × 2,800 km 母港环内空气跃迁信标
   warpToHomeportInterior() {
     if (this.carrierAtBerth || this.warpState !== 'idle') return false;
-    if (this.cameraMode === 'galaxy' || this.cameraMode === 'system') {
-      this.cameraMode = 'cruise';
-      this.galaxyGroup.visible = false;
-      if (this.orbitGuideGroup) this.orbitGuideGroup.visible = false;
-      this.systemGroup.visible = true;
-    }
-    this.warpTargetId = 'homeport-interior';
-    this.warpCosmos?.setDestinationTint(0xfff2dc);
-    this.warpState = 'charging';
-    this.warpTimer = 0;
-    this.onStateChange?.(this.getStatus());
-    return true;
+    return this.#startWarpFlight('homeport-interior', 0xfff2dc);
   }
 
   #placeShipAtRingInteriorWarp({ instantCam = false } = {}) {
     if (this.currentSystemId !== 'imperial-core' || !this.homeportRingRoot) return false;
     this.colonyStationGroup?.updateMatrixWorld(true);
     this.homeportRingRoot.updateMatrixWorld(true);
-    // 空降在距地面仅 38 单位（~380 km）的低空观景航道，700 km 宽阔都市铺满左右视野，正前方主地标巍峨耸立！
+    // 空降在距地面仅 38 单位（~380 km）的低空观景航道，2,800 km 宽阔都市铺满左右视野，正前方主地标巍峨耸立！
     const spawnLocal = new THREE.Vector3(1352.0, -10.0, -68.0);
     const lookLocal = new THREE.Vector3(1366.0, -12.0, 75.0);
     const spawnWorld = spawnLocal.applyMatrix4(this.homeportRingRoot.matrixWorld);
@@ -4783,6 +4811,7 @@ export class ExploreScene {
     this.shipPos.copy(spawnWorld);
     this.shipGroup.position.copy(spawnWorld);
     const dir = lookWorld.clone().sub(spawnWorld).normalize();
+    this.shipForward.copy(dir);
     this.shipYaw = Math.atan2(-dir.x, -dir.z);
     this.shipPitch = Math.asin(THREE.MathUtils.clamp(dir.y, -0.85, 0.85));
     this.shipRoll = 0;
@@ -4837,7 +4866,7 @@ export class ExploreScene {
     }
     if (closest && minD < 260) {
       this.discoveredIds.add(closest.id);
-      this.archiveStore?.markWonderDiscovered(closest.id);
+      this.archiveStore?.markWonderDiscovered(closest.id, closest.name);
       this.onStateChange?.(this.getStatus());
       return { hit: true, distance: Math.round(minD), wonder: closest };
     }
@@ -5332,8 +5361,10 @@ export class ExploreScene {
   }
 
   setTimeScale(scale) {
-    const allowed = [0, 1, 10, 50];
-    this.timeScale = allowed.includes(scale) ? scale : 1;
+    const allowed = [0, .25, .5, 1, 2, 5, 10, 20, 50];
+    // The atlas also supports quarter steps from the keyboard and wheel.
+    const atlasRate = scale >= 0 && scale <= 8 && Number.isInteger(scale * 4);
+    this.timeScale = allowed.includes(scale) || (typeof scale === 'number' && atlasRate) ? scale : 1;
     this.onStateChange?.(this.getStatus());
     return this.timeScale;
   }
@@ -5431,6 +5462,96 @@ export class ExploreScene {
         shaderKind: 4,
         desc: '由星际冷氢分子与宇宙尘埃雕琢出的数光年高巍峨星云柱，柱顶在新生蓝巨星强紫外风吹拂下闪烁金青电离辉光。',
       },
+      {
+        id: 'obs-m51',
+        name: '涡状星系 · M51',
+        kind: 'SA(s)bc 宏伟设计双旋涡星系',
+        distance: '2,350 万光年',
+        dir: new THREE.Vector3(-0.22, 0.54, 0.81).normalize(),
+        size: 285,
+        shaderKind: 5,
+        desc: '猎犬座中正对地球的经典双旋臂旋涡星系，其主旋臂通过明亮的引力潮汐星桥与伴星系 NGC 5195 相连。',
+      },
+      {
+        id: 'obs-cartwheel',
+        name: '车轮星系 · Cartwheel Galaxy',
+        kind: '罕见碰撞环状星暴星系',
+        distance: '5 亿光年',
+        dir: new THREE.Vector3(0.46, -0.34, -0.82).normalize(),
+        size: 265,
+        shaderKind: 6,
+        desc: '约 4 亿年前被伴星系高速正穿核心后激起的壮观星暴外环，炽蓝新生星环与辐射状尘埃辐条清晰可见。',
+      },
+      {
+        id: 'obs-m87',
+        name: '室女座巨椭圆星系 · M87',
+        kind: 'E0 巨椭圆星系与黑洞喷流',
+        distance: '5,350 万光年',
+        dir: new THREE.Vector3(-0.84, -0.22, -0.49).normalize(),
+        size: 260,
+        shaderKind: 3,
+        desc: '人类首次直接成像的 65 亿倍太阳质量超大质量黑洞宿主星系，核心射出长达 5,000 光年的相对论蓝色同步辐射喷流。',
+      },
+      {
+        id: 'obs-cena',
+        name: '半人马座 A · Centaurus A',
+        kind: 'S0pec 活跃射电尘带星系',
+        distance: '1,240 万光年',
+        dir: new THREE.Vector3(0.86, -0.24, 0.45).normalize(),
+        size: 270,
+        shaderKind: 1,
+        desc: '距离地球最近的活跃射电星系，由椭圆星系与旋涡星系并合形成，腰部横亘着厚重扭曲的暗尘埃吸收带。',
+      },
+      {
+        id: 'obs-m33',
+        name: '三角座星系 · M33',
+        kind: 'SA(s)cd 蓝旋臂星系',
+        distance: '273 万光年',
+        dir: new THREE.Vector3(-0.34, -0.46, 0.82).normalize(),
+        size: 255,
+        shaderKind: 0,
+        desc: '本星系群第三大星系，结构疏朗且恒星形成率极高，旋臂上点缀着众多粉红电离氢星云。',
+      },
+      {
+        id: 'obs-lmc',
+        name: '大麦哲伦星云 · LMC',
+        kind: 'SB(s)m 银河系不规则伴星系',
+        distance: '16.3 万光年',
+        dir: new THREE.Vector3(0.18, -0.68, -0.71).normalize(),
+        size: 320,
+        shaderKind: 7,
+        desc: '银河系最明亮的卫星伴星系，拥有本星系群最剧烈的恒星育婴室——蜘蛛星云（NGC 2070）。',
+      },
+      {
+        id: 'obs-m57',
+        name: '环状星云 · M57',
+        kind: '天琴座行星状星云与白矮星',
+        distance: '2,570 光年',
+        dir: new THREE.Vector3(-0.62, 0.66, -0.42).normalize(),
+        size: 215,
+        shaderKind: 8,
+        desc: '类太阳恒星晚年抛射出的发光电离气体壳层，呈现青蓝内环、金绿中环与橘红外缘，中心静卧高温白矮星。',
+      },
+      {
+        id: 'obs-m1',
+        name: '蟹状星云 · M1',
+        kind: 'SN 1054 超新星遗迹与脉冲星风',
+        distance: '6,500 光年',
+        dir: new THREE.Vector3(0.64, 0.56, -0.52).normalize(),
+        size: 230,
+        shaderKind: 7,
+        desc: '公元 1054 年超新星爆发留下的膨胀星云，中心高速脉冲星驱动着复杂的青白同步辐射丝状网络。',
+      },
+      {
+        id: 'obs-stephan',
+        name: '斯蒂芬五重星系 · Stephan\'s Quintet',
+        kind: '致密相互作用星系群',
+        distance: '2.9 亿光年',
+        dir: new THREE.Vector3(-0.16, -0.58, 0.80).normalize(),
+        size: 255,
+        shaderKind: 9,
+        desc: '由五座紧密聚集的星系组成的著名引力相互作用星系群，高速星系碰撞激发出绵延数十万光年的炽热激波带。',
+      },
     ];
 
     const distR = 22000;
@@ -5493,13 +5614,67 @@ export class ExploreScene {
               float jet = smoothstep(0.02, 0.14, jetAxis) * smoothstep(0.88, 0.18, jetAxis) * exp(-jetPerp * (26.0 - jetAxis * 12.0));
               col = vec3(1.0, 0.96, 0.90) * (core + spike) + vec3(0.35, 0.78, 1.45) * jet * 1.35;
               alpha = clamp((core + spike + jet * 0.85) * smoothstep(1.0, 0.2, r), 0.0, 0.96);
-            } else {
+            } else if (uKind == 4) {
               // M16 创生之柱发射星云
               float n = fbm(p * 4.2 + vec2(0.6, 1.2));
               float pillars = smoothstep(0.28, 0.75, sin((p.x + n * 0.22) * 9.5) * 0.5 + 0.5) * smoothstep(-0.7, 0.45, -p.y + n * 0.35);
               float glow = exp(-r * 2.4) * (0.45 + 0.55 * n);
               col = mix(vec3(0.12, 0.62, 0.76), vec3(0.95, 0.56, 0.22), pillars) * glow * 1.28;
               alpha = clamp(glow * (0.55 + pillars * 0.55) * smoothstep(1.0, 0.15, r), 0.0, 0.90);
+            } else if (uKind == 5) {
+              // M51 涡状星系 + 伴星系 NGC 5195 潮汐桥
+              vec2 q = p - vec2(-0.10, -0.04);
+              float rq = length(q);
+              float ang = atan(q.y, q.x);
+              float arm = 0.5 + 0.5 * sin(ang * 2.0 - rq * 13.5 + fbm(q * 6.5) * 1.8);
+              float disk = exp(-rq * 3.0) * (0.28 + 0.72 * pow(arm, 2.0));
+              float core = exp(-rq * 10.0) * 1.65;
+              vec2 comp = p - vec2(0.46, 0.30);
+              float rc = length(comp);
+              float compGlow = exp(-rc * 6.8) * 1.25;
+              vec3 cMain = mix(vec3(1.08, 0.88, 0.62), vec3(0.42, 0.76, 1.25), smoothstep(0.08, 0.58, rq)) * disk + vec3(1.15, 0.95, 0.72) * core;
+              vec3 cComp = vec3(1.05, 0.82, 0.52) * compGlow;
+              col = cMain + cComp;
+              alpha = clamp((disk * 0.88 + core + compGlow * 0.85) * smoothstep(1.0, 0.18, r), 0.0, 0.95);
+            } else if (uKind == 6) {
+              // 车轮星系：碰撞炽蓝外星暴环 + 辐射状尘埃辐条 + 金白核环
+              vec2 q = vec2(p.x, p.y * 1.32);
+              float rq = length(q);
+              float ang = atan(q.y, q.x);
+              float outerRing = exp(-pow((rq - 0.62) / 0.075, 2.0)) * (0.72 + 0.28 * fbm(q * 11.0));
+              float innerRing = exp(-pow((rq - 0.18) / 0.045, 2.0)) * 0.92;
+              float spokes = pow(0.5 + 0.5 * sin(ang * 7.0 + rq * 4.0), 4.0) * smoothstep(0.18, 0.30, rq) * smoothstep(0.64, 0.48, rq) * 0.42;
+              float core = exp(-rq * 12.0) * 1.5;
+              col = vec3(0.42, 0.80, 1.35) * outerRing * 1.25 + vec3(1.08, 0.88, 0.58) * (core + innerRing * 0.8 + spokes);
+              alpha = clamp((outerRing + innerRing * 0.75 + spokes + core) * smoothstep(1.0, 0.2, r), 0.0, 0.95);
+            } else if (uKind == 7) {
+              // 不规则星系/超新星丝状遗迹（LMC / M1 蟹状星云）
+              float n1 = fbm(p * 4.6 + vec2(1.1, -0.7));
+              float n2 = fbm(p * 9.5 + vec2(n1 * 2.2, -n1 * 1.6));
+              float fil = smoothstep(0.35, 0.82, n2) * exp(-r * 2.3);
+              float body = exp(-r * 2.6) * (0.35 + 0.65 * n1);
+              col = mix(vec3(0.32, 0.74, 1.18), vec3(1.02, 0.58, 0.34), smoothstep(0.42, 0.78, n2)) * (body * 0.85 + fil * 0.95);
+              alpha = clamp((body * 0.7 + fil * 0.75) * smoothstep(1.0, 0.15, r), 0.0, 0.92);
+            } else if (uKind == 8) {
+              // M57 环状行星状星云 + 中心高温白矮星
+              vec2 q = vec2(p.x * 1.05, p.y * 1.28);
+              float rq = length(q);
+              float ring = exp(-pow((rq - 0.44) / 0.11, 2.0)) * (0.78 + 0.22 * fbm(q * 9.0));
+              float inner = exp(-rq * 3.4) * 0.36;
+              float wd = exp(-rq * 28.0) * 1.9;
+              vec3 ringCol = mix(vec3(0.18, 0.82, 0.95), vec3(1.02, 0.44, 0.20), smoothstep(0.34, 0.56, rq));
+              col = ringCol * ring * 1.25 + vec3(0.28, 0.76, 0.88) * inner + vec3(0.92, 0.98, 1.15) * wd;
+              alpha = clamp((ring + inner + wd) * smoothstep(1.0, 0.2, r), 0.0, 0.95);
+            } else {
+              // 斯蒂芬五重星系：多核相互作用致密星系群
+              float g1 = exp(-length(p - vec2(-0.28, 0.18)) * 7.5) * 1.3;
+              float g2 = exp(-length(p - vec2(0.06, 0.12)) * 8.2) * 1.4;
+              float g3 = exp(-length(p - vec2(0.16, -0.06)) * 8.5) * 1.25;
+              float g4 = exp(-length(p - vec2(-0.08, -0.26)) * 7.8) * 1.15;
+              float g5 = exp(-length(p - vec2(0.34, 0.26)) * 9.0) * 1.05;
+              float halo = exp(-r * 2.8) * (0.28 + 0.35 * fbm(p * 5.5));
+              col = vec3(1.06, 0.86, 0.56) * (g1 + g2 + g4) + vec3(0.52, 0.80, 1.22) * (g3 + g5) + vec3(0.88, 0.64, 0.36) * halo;
+              alpha = clamp((g1 + g2 + g3 + g4 + g5 + halo) * smoothstep(1.0, 0.18, r), 0.0, 0.94);
             }
             gl_FragColor = vec4(col, alpha);
             #include <tonemapping_fragment>
@@ -5515,132 +5690,31 @@ export class ExploreScene {
     }
   }
 
-  // 瑰丽 3D 四旋臂银河系（温暖明亮银核 + 蓝青/品红电离星云旋臂 + 24,000 恒星点云 + 8 大星系发光航标与超空间航道网）
+  // 竖屏退远，给银盘边缘和十一处航标留出空间。
+  #galaxyFraming() {
+    return Math.max(1, 1.16 / Math.max(.28, this.camera.aspect));
+  }
+
+  setGalaxyOverlayVisible(visible) {
+    this.galaxyRoutes.visible = visible;
+  }
+
   #setupGalaxyMap() {
     const spinGroup = new THREE.Group();
     this.galaxySpinGroup = spinGroup;
     this.galaxyGroup.add(spinGroup);
 
-    // 1. 温暖璀璨银核核球（双层体积 Shader 辉光）
-    const bulgeGeo = new THREE.PlaneGeometry(118, 118);
-    const bulgeMat = new THREE.ShaderMaterial({
-      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
-      vertexShader: `varying vec2 vUv; void main(){ vUv = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-      fragmentShader: `
-        varying vec2 vUv;
-        void main(){
-          float r = length(vUv);
-          float core = exp(-r * r * 14.0) * 1.15;
-          float halo = exp(-r * 3.4) * 0.52;
-          vec3 col = mix(vec3(0.95, 0.58, 0.24), vec3(1.0, 0.94, 0.80), smoothstep(0.55, 0.0, r));
-          gl_FragColor = vec4(col, clamp((core + halo) * smoothstep(1.0, 0.15, r), 0.0, 0.95));
-          #include <tonemapping_fragment>
-          #include <colorspace_fragment>
-        }
-      `,
-    });
-    const bulgeH = new THREE.Mesh(bulgeGeo, bulgeMat);
-    bulgeH.rotation.x = -Math.PI / 2;
-    const bulgeV = new THREE.Mesh(new THREE.PlaneGeometry(92, 54), bulgeMat);
-    spinGroup.add(bulgeH, bulgeV);
+    // Same disk, stellar populations and volumetric dust as atlas scale 05.
+    // The eleven destinations below are a fictional navigation overlay.
+    const seed = 'ATLAS-7';
+    const disk = createMilkyWayDisk(buildStarCatalog(seed, 6200), seed, this.renderer.getPixelRatio());
+    disk.galaxyStructure.name = 'atlas-milky-way';
+    disk.dustVolume.userData.update(1, this.qualityMode === 'perf' ? 'low' : 'high');
+    disk.diffuseBed.material.uniforms.uOpacity.value = .91;
+    disk.nebulaLayer.material.uniforms.uOpacity.value = .64;
+    spinGroup.add(disk.galaxyStructure, this.galaxyRoutes);
+    spinGroup.rotation.x = -.16;
 
-    // 2. 24,000 颗四旋臂恒星 + 蓝青/洋红电离星云粒子云
-    const starCount = 24000;
-    const positions = new Float32Array(starCount * 3);
-    const colors = new Float32Array(starCount * 3);
-    const sizes = new Float32Array(starCount);
-    const armCount = 4;
-    const maxR = 148;
-    const cCore = new THREE.Color(1.0, 0.86, 0.62);
-    const cArmCyan = new THREE.Color(0.28, 0.78, 1.0);
-    const cArmRose = new THREE.Color(0.92, 0.34, 0.68);
-    const cOuter = new THREE.Color(0.32, 0.48, 0.95);
-    const tmpC = new THREE.Color();
-
-    for (let i = 0; i < starCount; i += 1) {
-      // 确定性伪随机保证每次启动一致
-      const s1 = Math.abs(Math.sin(i * 12.9898 + 1.23) * 43758.5453) % 1;
-      const s2 = Math.abs(Math.sin(i * 78.233 + 4.56) * 24634.6345) % 1;
-      const s3 = Math.abs(Math.sin(i * 39.425 + 7.89) * 19532.3123) % 1;
-      const s4 = Math.abs(Math.sin(i * 93.117 + 2.34) * 31415.9265) % 1;
-
-      const isBulge = i < 4200;
-      const isNebulaKnot = i >= 21000;
-      let x = 0;
-      let y = 0;
-      let z = 0;
-      if (isBulge) {
-        const r = Math.pow(s1, 1.65) * 34;
-        const th = s2 * Math.PI * 2;
-        const ph = (s3 - 0.5) * Math.PI;
-        x = Math.cos(th) * Math.cos(ph) * r;
-        y = Math.sin(ph) * r * 0.42;
-        z = Math.sin(th) * Math.cos(ph) * r;
-        tmpC.copy(cCore).lerp(new THREE.Color(1.0, 0.96, 0.88), 1 - r / 34);
-        sizes[i] = 1.4 + s4 * 2.2;
-      } else {
-        const arm = i % armCount;
-        const t = Math.pow(s1, 0.86);
-        const r = 14 + t * (maxR - 14);
-        const spiralAng = (arm / armCount) * Math.PI * 2 + Math.log(r * 0.14 + 1.0) * 2.85;
-        const scatter = (s2 - 0.5) * (isNebulaKnot ? 0.36 : 0.62) * (0.45 + t * 0.9);
-        const ang = spiralAng + scatter;
-        const thickness = (1.0 - t * 0.68) * (isNebulaKnot ? 4.5 : 8.5);
-        x = Math.cos(ang) * r;
-        y = (s3 - 0.5) * thickness;
-        z = Math.sin(ang) * r;
-        if (isNebulaKnot) {
-          tmpC.copy(s4 > 0.45 ? cArmCyan : cArmRose);
-          sizes[i] = 5.5 + s4 * 7.5;
-        } else {
-          tmpC.copy(cCore).lerp(s4 > 0.35 ? cArmCyan : cArmRose, Math.min(1, t * 1.15));
-          if (t > 0.65) tmpC.lerp(cOuter, (t - 0.65) * 1.4);
-          sizes[i] = 1.0 + Math.pow(s4, 3.0) * 2.8;
-        }
-      }
-      positions[i * 3] = x;
-      positions[i * 3 + 1] = y;
-      positions[i * 3 + 2] = z;
-      colors[i * 3] = tmpC.r;
-      colors[i * 3 + 1] = tmpC.g;
-      colors[i * 3 + 2] = tmpC.b;
-    }
-
-    const galGeo = new THREE.BufferGeometry();
-    galGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    galGeo.setAttribute('aColor', new THREE.BufferAttribute(colors, 3));
-    galGeo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
-    const galPoints = new THREE.Points(
-      galGeo,
-      new THREE.ShaderMaterial({
-        transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
-        vertexShader: `
-          attribute vec3 aColor; attribute float aSize;
-          varying vec3 vColor; varying float vSize;
-          void main(){
-            vColor = aColor; vSize = aSize;
-            vec4 mv = modelViewMatrix * vec4(position, 1.0);
-            gl_PointSize = clamp(aSize * (240.0 / max(40.0, -mv.z)), 1.0, 26.0);
-            gl_Position = projectionMatrix * mv;
-          }
-        `,
-        fragmentShader: `
-          varying vec3 vColor; varying float vSize;
-          void main(){
-            float d = length(gl_PointCoord - 0.5) * 2.0;
-            if (d > 1.0) discard;
-            float isCloud = smoothstep(3.8, 5.5, vSize);
-            float alpha = mix(exp(-d * d * 5.2) * 0.85, exp(-d * d * 2.4) * 0.16, isCloud);
-            gl_FragColor = vec4(vColor, alpha);
-            #include <tonemapping_fragment>
-            #include <colorspace_fragment>
-          }
-        `,
-      }),
-    );
-    spinGroup.add(galPoints);
-
-    // 3. 8 大星系 3D 发光航标节点与超空间跃迁航道网络（嵌于 4 条旋臂真实坐标上）
     const layoutCoords = {
       'imperial-core': [24, 2.5, 16],
       'cygnus-binary': [56, 4.0, -24],
@@ -5650,6 +5724,9 @@ export class ExploreScene {
       'ancient-gate': [-18, 6.0, -96],
       'gargantua-bh': [98, -5.0, -68],
       'vela-pulsar': [-104, -4.0, 62],
+      'betelgeuse-supergiant': [124, 5.5, 18],
+      'trappist-seven': [-28, -3.5, -52],
+      'kepler-oceanica': [68, 7.0, -86],
     };
     const nodePosMap = new Map();
     for (const sys of STAR_SYSTEMS) {
@@ -5658,14 +5735,14 @@ export class ExploreScene {
       const beacon = new THREE.Group();
       beacon.position.copy(p);
       const coreOrb = new THREE.Mesh(
-        new THREE.SphereGeometry(2.2, 16, 12),
+        new THREE.SphereGeometry(1.35, 16, 12),
         new THREE.MeshBasicMaterial({ color: sys.starColor ?? 0x7dd3fc }),
       );
       const ringMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.72, side: THREE.DoubleSide });
-      const beaconRing = new THREE.Mesh(new THREE.RingGeometry(3.4, 4.3, 28), ringMat);
+      const beaconRing = new THREE.Mesh(new THREE.RingGeometry(2.7, 3.06, 48), ringMat);
       beaconRing.rotation.x = -Math.PI / 2;
       beacon.add(coreOrb, beaconRing);
-      spinGroup.add(beacon);
+      this.galaxyRoutes.add(beacon);
       this.galaxyNodes.push({ id: sys.id, spec: sys, group: beacon, ringMat, coreOrb });
     }
 
@@ -5681,6 +5758,11 @@ export class ExploreScene {
       ['arrakis-dune', 'ancient-gate'],
       ['carina-pillars', 'vela-pulsar'],
       ['ancient-gate', 'gargantua-bh'],
+      ['carina-pillars', 'betelgeuse-supergiant'],
+      ['imperial-core', 'trappist-seven'],
+      ['trappist-seven', 'ancient-gate'],
+      ['cygnus-binary', 'kepler-oceanica'],
+      ['kepler-oceanica', 'gargantua-bh'],
     ];
     for (const [a, b] of lanes) {
       const pa = nodePosMap.get(a);
@@ -5690,8 +5772,8 @@ export class ExploreScene {
       mid.y += 4.5;
       const curve = new THREE.QuadraticBezierCurve3(pa, mid, pb);
       const lGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(24));
-      const lMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.36 });
-      spinGroup.add(new THREE.Line(lGeo, lMat));
+      const lMat = new THREE.LineBasicMaterial({ color: 0x91c8eb, transparent: true, opacity: 0.23, depthWrite: false });
+      this.galaxyRoutes.add(new THREE.Line(lGeo, lMat));
     }
   }
 
@@ -5714,21 +5796,53 @@ export class ExploreScene {
       'ancient-gate': { yaw: -1.02, pitch: 0.48, dist: 4250, introYaw: 0.24, introDist: 640 },
       'arrakis-dune': { yaw: 0.64, pitch: 0.52, dist: 4300, introYaw: -0.24, introDist: 650 },
       'vela-pulsar': { yaw: -0.82, pitch: 0.46, dist: 4250, introYaw: 0.26, introDist: 640 },
+      'betelgeuse-supergiant': { yaw: 0.58, pitch: 0.48, dist: 4450, introYaw: -0.22, introDist: 660 },
+      'trappist-seven': { yaw: -0.44, pitch: 0.52, dist: 4100, introYaw: 0.20, introDist: 620 },
+      'kepler-oceanica': { yaw: 0.72, pitch: 0.50, dist: 4550, introYaw: -0.24, introDist: 680 },
     };
     return presets[systemId] ?? presets['dyson-horizon'];
   }
 
-  // 全景模式下人造物（空间站/前哨/星门）按真实渺小尺度微缩，近景/俯冲时恢复 1:1 宏伟实体
+  // 全景模式下人造物按尺度微缩、剔除近景高亮细节与噪点碎岩，近景/俯冲时恢复 1:1 宏伟实体
   #syncSystemScaleVisuals() {
     const inSystem = this.cameraMode === 'system' && !this.diveState?.active;
+    const isMacroView = inSystem || this.cameraMode === 'galaxy';
     for (const item of this.wonderMeshes) {
       if (item.spec.isStation) {
         item.mesh.scale.setScalar(inSystem ? 0.08 : 1.0);
       } else if (item.spec.isGate) {
-        item.mesh.scale.setScalar(inSystem ? 0.36 : 1.0);
+        item.mesh.scale.setScalar(inSystem ? 0.24 : 1.0);
+      } else if (item.spec.isElysanthem) {
+        item.mesh.scale.setScalar(inSystem ? 0.20 : 1.0);
       } else if (typeof item.spec.systemScale === 'number') {
         item.mesh.scale.setScalar(inSystem ? item.spec.systemScale : 1.0);
       }
+      if (item.spec.isAsteroidBelt && item.mesh.userData) {
+        if (item.mesh.userData.rockInst) item.mesh.userData.rockInst.visible = !inSystem;
+        if (item.mesh.userData.beltDustRing) item.mesh.userData.beltDustRing.visible = inSystem;
+      }
+    }
+    for (const node of this.systemDetailNodes ?? []) {
+      node.visible = !isMacroView;
+    }
+    if (this.parallaxDust) this.parallaxDust.visible = !isMacroView;
+    if (this.ringWondersPhenomena?.group) this.ringWondersPhenomena.group.visible = !isMacroView;
+    if (this.ringAirMotes) this.ringAirMotes.visible = !isMacroView;
+    if (this.ringInnerWarpBeacon) this.ringInnerWarpBeacon.visible = !isMacroView;
+    if (this.resonanceController?.group) this.resonanceController.group.visible = !isMacroView;
+    if (this.spaceportTraffic?.group) this.spaceportTraffic.group.visible = !isMacroView;
+    for (const esc of this.escortShips ?? []) {
+      esc.visible = !isMacroView && this.currentSystemId !== 'carina-pillars';
+    }
+    if (isMacroView) {
+      for (const mt of this.meteorTracks ?? []) mt.mesh.visible = false;
+      for (const sh of this.shuttleTracks ?? []) if (sh.mesh) sh.mesh.visible = false;
+      for (const a of this.trafficAgents ?? []) if (a.mesh) a.mesh.visible = false;
+    } else {
+      for (const sh of this.shuttleTracks ?? []) if (sh.mesh) sh.mesh.visible = true;
+    }
+    if (this.starfieldOpacityUniform) {
+      this.starfieldOpacityUniform.value = this.cameraMode === 'galaxy' ? .26 : inSystem ? .78 : 1;
     }
   }
 
@@ -5743,9 +5857,110 @@ export class ExploreScene {
     return rigs[this.cruiseRigIndex % rigs.length];
   }
 
+  setRibbonThickness(weight) {
+    this.ribbonThicknessWeight = THREE.MathUtils.clamp(weight, 0, 3.5);
+    for (const mesh of this.ribbonThicknessMeshes ?? []) {
+      mesh.morphTargetInfluences[mesh.morphTargetDictionary.ThickerSection] = this.ribbonThicknessWeight;
+    }
+  }
+
+  setRibbonProfile(weight) {
+    this.ribbonProfileWeight = weight;
+    for (const mesh of this.ribbonThicknessMeshes ?? []) {
+      const { WideRibbon, SculptedRibbon } = mesh.morphTargetDictionary;
+      if (WideRibbon !== undefined) mesh.morphTargetInfluences[WideRibbon] = Number(weight === 1);
+      if (SculptedRibbon !== undefined) mesh.morphTargetInfluences[SculptedRibbon] = Number(weight === 2);
+    }
+  }
+  setRibbonPattern(pattern) {
+    this.ribbonPatternUniform ??= { value: 0 };
+    this.ribbonPatternUniform.value = pattern;
+  }
+  setRibbonLighting(style) {
+    const styles = {
+      pearl: { color: 0xe9e0d3, roughness: 0.36, metalness: 0.46, reflection: 1.17 },
+      gold: { color: 0xdca75e, roughness: 0.25, metalness: 0.62, reflection: 1.38 },
+      silver: { color: 0xb7d1e4, roughness: 0.44, metalness: 0.48, reflection: 1.03 },
+      graphite: { color: 0x554e49, roughness: 0.52, metalness: 0.32, reflection: 0.82 },
+      rose: { color: 0xdfa9a4, roughness: 0.36, metalness: 0.50, reflection: 1.16 },
+      jade: { color: 0x7fb7a4, roughness: 0.40, metalness: 0.42, reflection: 1.08 },
+      indigo: { color: 0x596cb1, roughness: 0.31, metalness: 0.58, reflection: 1.27 },
+      ivory: { color: 0xf5e8ce, roughness: 0.62, metalness: 0.18, reflection: 0.75 },
+      reference: { color: 0xeee7db, roughness: 0.49, metalness: 0.34, reflection: 0.92, accent: [1, 0.85, 0.65] },
+      cyan: { color: 0xb8cbd0, roughness: 0.49, metalness: 0.34, reflection: 0.96, accent: [0.69, 0.92, 0.95] },
+      ultraviolet: { color: 0xc3bbce, roughness: 0.51, metalness: 0.32, reflection: 0.92, accent: [0.86, 0.76, 0.96] },
+      solar: { color: 0xe1cdb2, roughness: 0.50, metalness: 0.35, reflection: 0.94, accent: [1, 0.82, 0.61] },
+      ghost: { color: 0xcadbe8, roughness: 0.54, metalness: 0.28, reflection: 0.90, accent: [0.71, 0.89, 1] },
+      garden: { color: 0xe5dcc4, roughness: 0.51, metalness: 0.35, reflection: 0.94, accent: [1, 0.81, 0.53] },
+      silk: { color: 0xd5dce5, roughness: 0.46, metalness: 0.37, reflection: 1.0, accent: [1, 0.84, 0.63] },
+      'pearl-star': { color: 0xd5dde8, roughness: 0.51, metalness: 0.29, reflection: 0.87, accent: [1, 0.88, 0.72] },
+      'hyper-scifi': { color: 0xeae7e2, roughness: 0.24, metalness: 0.56, reflection: 1.48, accent: [0.68, 0.88, 1.0], hyperScifi: 1 },
+    };
+    this.ribbonLighting = style;
+    const finish = styles[style] ?? styles.pearl;
+    this.ribbonAccentUniform ??= { value: new THREE.Vector3() };
+    this.ribbonAccentUniform.value.set(...(finish.accent ?? [1, 0.80, 0.55]));
+    this.ribbonHyperScifiUniform ??= { value: 0 };
+    this.ribbonHyperScifiUniform.value = finish.hyperScifi ?? 0;
+    for (const material of this.starshipRibbonMats ?? []) {
+      material.color.setHex(finish.color);
+      material.roughness = finish.roughness;
+      material.metalness = finish.metalness;
+      material.envMapIntensity = finish.reflection;
+    }
+  }
+  setRibbonCore(style) {
+    const styles = {
+      reference: { color: 0xb7c2c8, opacity: 0.24, scale: [1.13, 0.89, 1.13], outer: true, mid: false, rays: true, glow: 0.70 },
+      quasicrystal: { color: 0x98bccd, opacity: 0.16, scale: [1, 1, 1], outer: true, mid: true, rays: true, glow: 1 },
+      glacier: { color: 0xa4e5ff, opacity: 0.34, scale: [0.96, 1.18, 0.96], outer: true, mid: false, rays: true, glow: 0.62 },
+      amber: { color: 0xffa342, opacity: 0.40, scale: [1.12, 0.69, 1.12], outer: true, mid: false, rays: false, glow: 0.70 },
+      jade: { color: 0x60d8a1, opacity: 0.39, scale: [0.88, 1.22, 0.88], outer: false, mid: true, rays: false, glow: 0.60 },
+      violet: { color: 0xa88af6, opacity: 0.43, scale: [1.03, 1.14, 0.83], outer: true, mid: false, rays: false, glow: 0.65 },
+      wire: { color: 0x98bccd, opacity: 0, scale: [1, 1, 1], outer: true, mid: true, rays: false, glow: 0.77 },
+      astrolabe: { color: 0xfcc983, opacity: 0.21, scale: [0.65, 0.65, 0.65], outer: false, mid: true, rays: false, gimbals: true, glow: 0.70 },
+      minimal: { color: 0xf1f5ff, opacity: 0.48, scale: [0.69, 1.25, 0.69], outer: false, mid: false, rays: false, glow: 0.48 },
+      cathedral: { color: 0xc9c3a4, opacity: 0.28, scale: [0.79, 1.42, 0.79], outer: true, mid: true, rays: false, glow: 0.72 },
+      hybrid: { color: 0xd4cdc3, opacity: 0.12, scale: [0.70, 0.70, 0.70], outer: false, mid: true, inner: true, rays: false, glow: 0.61, tracery: true },
+      tracery: { color: 0xc4d0d8, opacity: 0.09, scale: [0.91, 1.02, 0.91], outer: false, mid: false, rays: false, glow: 0.77, tracery: true },
+      'pearl-star': { color: 0xa8c0db, opacity: 0.21, scale: [1.16, 0.83, 1.16], outer: false, mid: false, rays: false, glow: 0.56, pearlStar: true },
+      'sculpted-star': { color: 0xaebfd6, opacity: 0.16, scale: [1.21, 0.86, 1.21], outer: false, mid: false, rays: false, glow: 0.54, sculptedStar: true },
+      'diamond-star': { color: 0xd4deee, opacity: 0, scale: [1, 1, 1], outer: false, mid: false, rays: false, glow: 0.58, diamondStar: true },
+      'refractive-star': { color: 0xaebfd6, opacity: 0, scale: [1, 1, 1], outer: false, mid: false, rays: false, glow: 0, refractiveStar: true },
+      'filigree-star': { color: 0xe6ecf4, opacity: 0, scale: [1, 1, 1], outer: false, mid: false, rays: false, glow: 0.52, filigreeStar: true },
+    };
+    this.ribbonCore = style;
+    const parts = this.quasicrystalCoreParts;
+    if (!parts?.crystal) return;
+    const finish = styles[style] ?? styles.quasicrystal;
+    parts.crystal.visible = finish.opacity > 0 && !finish.sculptedStar;
+    parts.crystal.material.opacity = finish.opacity;
+    parts.crystal.material.color.setHex(finish.color);
+    parts.crystal.scale.set(...finish.scale);
+    if (parts.outer) parts.outer.visible = finish.outer;
+    if (parts.mid) parts.mid.visible = finish.mid;
+    if (parts.inner) parts.inner.visible = Boolean(finish.inner);
+    if (parts.rays) parts.rays.visible = finish.rays;
+    if (parts.halo) parts.halo.visible = !finish.sculptedStar && !finish.diamondStar && !finish.refractiveStar && !finish.filigreeStar;
+    if (parts.gimbalA) parts.gimbalA.visible = Boolean(finish.gimbals);
+    if (parts.gimbalB) parts.gimbalB.visible = Boolean(finish.gimbals);
+    if (parts.tracery) parts.tracery.visible = Boolean(finish.tracery);
+    if (parts.pearlStar) parts.pearlStar.visible = Boolean(finish.pearlStar);
+    if (parts.sculptedStar) parts.sculptedStar.visible = Boolean(finish.sculptedStar);
+    if (parts.diamondStar) parts.diamondStar.visible = Boolean(finish.diamondStar);
+    if (parts.refractiveStar) parts.refractiveStar.visible = Boolean(finish.refractiveStar);
+    if (parts.filigreeStar) parts.filigreeStar.visible = Boolean(finish.filigreeStar);
+    if (this.starshipCoreFlare) this.starshipCoreFlare.visible = !finish.refractiveStar;
+    if (parts.singularity) parts.singularity.visible = !finish.refractiveStar && !finish.filigreeStar;
+    this.ribbonCoreGlow = finish.glow;
+  }
   setCameraMode(mode, opts = {}) {
-    if (!['cruise', 'bridge', 'flyby', 'system', 'galaxy', 'scenic'].includes(mode)) return this.cameraMode;
+    if (!['chase', 'cruise', 'bridge', 'flyby', 'system', 'galaxy', 'scenic'].includes(mode)) return this.cameraMode;
     this.cameraMode = mode;
+    if (!['chase', 'cruise', 'scenic'].includes(mode)) {
+      this.shipCloseInspect = false;
+    }
+    this.#clearScaleGate(false);
     this.colonyShotOverride = null;
     this.flybyTime = 0;
     this.flybyManual = false;
@@ -5758,12 +5973,20 @@ export class ExploreScene {
     if (this.carrierModel) {
       this.carrierModel.visible = mode !== 'bridge' && !this.carrierAtBerth;
     }
+    if (mode === 'chase') {
+      const baseChaseDist = (opts.dist == null && (this.chaseDist || 19.5) > 42) ? 19.5 : (opts.dist ?? this.chaseDist ?? 19.5);
+      this.chaseDist = THREE.MathUtils.clamp(baseChaseDist, 0.72, 140.0);
+      this.chaseLookYaw = 0;
+      this.chaseLookPitch = 0;
+      this._chaseLookIdle = 0;
+    }
     if (mode === 'bridge') {
       this.bridgeYawOffset = 0;
       this.bridgePitchOffset = this.orbitalController?.state === ORBITAL_STATES.PARKING_ORBIT ? -0.22 : 0.02;
     }
-    if (mode !== 'cruise' && mode !== 'bridge' && this.undockState?.active) {
+    if (mode !== 'chase' && mode !== 'cruise' && mode !== 'bridge' && this.undockState?.active) {
       this.undockState.active = false;
+      this.undockState.stage = null;
     }
     if (this.orbitGuideGroup) {
       this.orbitGuideGroup.visible = mode === 'system';
@@ -5810,15 +6033,19 @@ export class ExploreScene {
         this.camera.lookAt(this._camLookTarget);
       }
     } else if (mode === 'galaxy') {
-      this.galOrbitYaw = 0.38;
-      this.galOrbitPitch = 0.64;
-      this.galOrbitDist = 330;
+      if (!this._galaxyMapReady) {
+        this.#setupGalaxyMap();
+        this._galaxyMapReady = true;
+      }
+      this.galOrbitYaw = 0.68;
+      this.galOrbitPitch = 1.02;
+      this.galOrbitDist = 295;
       this.#updateGalaxyCurrentHighlight();
       const cp = Math.cos(this.galOrbitPitch);
       this.camera.position.set(
-        Math.sin(this.galOrbitYaw) * cp * this.galOrbitDist,
-        Math.sin(this.galOrbitPitch) * this.galOrbitDist,
-        Math.cos(this.galOrbitYaw) * cp * this.galOrbitDist,
+        Math.sin(this.galOrbitYaw) * cp * this.galOrbitDist * this.#galaxyFraming(),
+        Math.sin(this.galOrbitPitch) * this.galOrbitDist * this.#galaxyFraming(),
+        Math.cos(this.galOrbitYaw) * cp * this.galOrbitDist * this.#galaxyFraming(),
       );
       this._camLookTarget.set(0, 0, 0);
       this.camera.lookAt(this._camLookTarget);
@@ -5845,7 +6072,7 @@ export class ExploreScene {
       // 清除 colonyView / ringDive 避免远景视角抢占，立即贴近至白玉金丝星舰纯享摄影机位 (默认 dist=4.6, FOV=38°)
       this.colonyView = null;
       this.ringDive = null;
-      this.scenicDist = THREE.MathUtils.clamp(this.scenicDist || 4.6, 2.8, 18.0);
+      this.scenicDist = THREE.MathUtils.clamp(this.scenicDist || 6.8, 0.38, 28.0);
       const orbitA = this.shipYaw + this.scenicYaw + this.scenicAutoPhase;
       const dist = this.scenicDist;
       const cp = Math.cos(this.scenicPitch);
@@ -5864,21 +6091,43 @@ export class ExploreScene {
       this.camera.fov = 38;
       this.camera.updateProjectionMatrix();
     }
-    this.#syncSystemScaleVisuals();
+    if (opts.reveal) {
+      this.orbitGuideGroup.visible = false;
+      this.revealPending = true;
+    } else {
+      this.revealPending = false;
+      this.#syncSystemScaleVisuals();
+    }
     this.onStateChange?.(this.getStatus());
     return this.cameraMode;
   }
 
   cycleCameraMode() {
-    const order = ['cruise', 'bridge', 'flyby', 'system', 'galaxy', 'scenic'];
+    const order = ['chase', 'cruise', 'bridge', 'flyby', 'system', 'galaxy', 'scenic'];
     const next = order[(order.indexOf(this.cameraMode) + 1) % order.length];
     return this.setCameraMode(next);
   }
 
-  // 三尺度统一鼠标拖拽环绕（舰桥内部自由环顾 / 星舰自由环绕 / 星系全景俯瞰 / 河系 360° 旋转）
+  // 三尺度统一鼠标拖拽环绕（舰桥内部自由环顾 / 追尾临时环顾自动回正 / 星舰自由环绕 / 星系全景俯瞰 / 河系 360° 旋转）
   handleOrbitDrag(dx, dy) {
+    if (this.ringRailTour?.active) {
+      this.ringRailTour.handleLookDrag(dx, dy);
+      return;
+    }
     if (this.telescopeTarget) this.exitTelescope();
     if (this.diveState?.active) this.diveState = null;
+    if (this.shipCloseInspect) {
+      this.closeInspectYaw -= dx * 0.0062;
+      this.closeInspectPitch = THREE.MathUtils.clamp(this.closeInspectPitch + dy * 0.0052, -1.46, 1.46);
+      return;
+    }
+    if (this.cameraMode === 'chase') {
+      if (this.undockState?.active) this.skipOpening();
+      this.chaseLookYaw = THREE.MathUtils.clamp((this.chaseLookYaw || 0) - dx * 0.0045, -1.65, 1.65);
+      this.chaseLookPitch = THREE.MathUtils.clamp((this.chaseLookPitch || 0) + dy * 0.0036, -0.35, 0.72);
+      this._chaseLookIdle = 0;
+      return;
+    }
     if (this.cameraMode === 'bridge') {
       this.bridgeYawOffset = THREE.MathUtils.clamp(this.bridgeYawOffset - dx * 0.0045, -2.2, 2.2);
       this.bridgePitchOffset = THREE.MathUtils.clamp(this.bridgePitchOffset - dy * 0.0038, -0.52, 0.92);
@@ -5897,7 +6146,7 @@ export class ExploreScene {
     }
     if (this.cameraMode === 'scenic') {
       this.scenicYaw -= dx * 0.006;
-      this.scenicPitch = THREE.MathUtils.clamp(this.scenicPitch + dy * 0.005, -0.55, 1.15);
+      this.scenicPitch = THREE.MathUtils.clamp(this.scenicPitch + dy * 0.005, -0.55, 1.53);
       return;
     }
     this.handoffManualOrbit?.();
@@ -5919,7 +6168,7 @@ export class ExploreScene {
     return this.ringEntryAssist;
   }
 
-  // 一键切入「外界飞船初入 28,000 × 700 km 宏伟人造巨环」的最佳电影震撼航道
+  // 一键切入「外界飞船初入 28,000 × 2,800 km 宏伟人造巨环」的最佳电影震撼航道
   enterRingCinematicEntry() {
     if (this.currentSystemId !== 'imperial-core' || !this.homeportRingRoot) return false;
     this.colonyStationGroup?.updateMatrixWorld(true);
@@ -5994,11 +6243,15 @@ export class ExploreScene {
             .addScaledVector(fwdLocal, -THREE.MathUtils.lerp(13.2, 11.2, lowBlend))
             .addScaledVector(camUpLocal, THREE.MathUtils.lerp(3.0, 1.35, lowBlend))
             .addScaledVector(sideLocal, THREE.MathUtils.lerp(1.5, 2.1, lowBlend));
-          // 全程极柔和前瞻曲线：稳稳望向飞船前上方天穹与 2,800 km 环带自然山海，绝不生硬甩头盯死固定点
-          const skyLift = THREE.MathUtils.lerp(2.0, 12.5, lowBlend);
+          const leveling = THREE.MathUtils.smoothstep(u, 0.55, 0.83);
           const lookLocal = shipLocal.clone()
-            .addScaledVector(fwdLocal, 165.0)
-            .addScaledVector(camUpLocal, skyLift);
+            .addScaledVector(fwdLocal, THREE.MathUtils.lerp(165.0, 108.0, leveling))
+            .addScaledVector(camUpLocal, THREE.MathUtils.lerp(3.0, -3.5, leveling));
+          // Reveal the landmark on approach, then release it before it moves behind the ship.
+          const reveal = THREE.MathUtils.smoothstep(u, 0.50, 0.68)
+            * (1.0 - THREE.MathUtils.smoothstep(theta, -0.040, 0.012));
+          const landmark = new THREE.Vector3(1386.0, -12.41, 0.0);
+          lookLocal.lerp(landmark, reveal * 0.28);
           return { fov, bank, thrustBoost, camUpLocal, camLocal, lookLocal };
         },
       },
@@ -6007,13 +6260,13 @@ export class ExploreScene {
         name: '穿盾破界',
         dur: 16.0,
         pts: [
-          polar(1560, -168.0, -0.16),
-          polar(1465, -96.0, -0.115),
-          polar(1388, -42.0, -0.072),
-          polar(1352, -26.0, -0.042),
-          polar(1344, -14.5, -0.014),
-          polar(1366, -12.4, 0.025),
-          polar(1372, -12.4, 0.080),
+          polar(1598, -210.0, -0.175),
+          polar(1475, -165.0, -0.125),
+          polar(1372, -118.0, -0.075),
+          polar(1348, -56.0, -0.042),
+          polar(1352, -26.0, -0.018),
+          polar(1366, -21.05, 0.014),
+          polar(1372, -16.0, 0.068),
         ],
         evalCam: (u, shipLocal, fwdLocal, r, theta) => {
           const fov = THREE.MathUtils.lerp(52.0, 68.0, THREE.MathUtils.smoothstep(u, 0.28, 0.75));
@@ -6141,13 +6394,61 @@ export class ExploreScene {
     };
   }
 
+  #setupAtmoDiveFx() {
+    this.atmoDiveFx = createShipWarpEffects();
+    this.shipGroup.add(this.atmoDiveFx.group);
+  }
+
+  #syncFlightStateAfterScriptedPose() {
+    this.flightRemainder = 0;
+    this.flightRenderOffset.set(0, 0, 0);
+    this.previousFlightPos.copy(this.shipPos);
+    this.flightVelocity.set(0, 0, 0);
+    this.flightSpeed = 0;
+    this.shipRoll = 0;
+    this.shipManualRoll = 0;
+    this.flightEuler.set(this.shipPitch, this.shipYaw, 0, 'YXZ');
+    this.flightAttitude.setFromEuler(this.flightEuler);
+    this.shipForward.set(0, 0, -1).applyQuaternion(this.flightAttitude).normalize();
+    this.flightController?.disengageApproach?.();
+    this.clearSteeringRates?.();
+    this.setImpulse(0);
+    if (this.atmoDiveFx) {
+      this.atmoDiveFx.group.visible = false;
+      this.atmoDiveFx.shockU.uIntensity.value = 0;
+      this.atmoDiveFx.trailU.uIntensity.value = 0;
+    }
+  }
+
   #applyRingDivePose(pose) {
     this.shipPos.copy(pose.shipWorld);
     this.shipGroup.position.copy(pose.shipWorld);
+    this.previousFlightPos.copy(pose.shipWorld);
+    this.flightRenderOffset.set(0, 0, 0);
     this.shipYaw = Math.atan2(-pose.fwdWorld.x, -pose.fwdWorld.z);
     this.shipPitch = Math.asin(THREE.MathUtils.clamp(pose.fwdWorld.y, -0.85, 0.85));
-    this.shipRoll = pose.bank;
+    // 高空大气层俯冲切入段叠加丝滑 360° 电影级桶滚机动 + 动感压坡
+    const u = pose.u ?? 0;
+    const rollEnv = THREE.MathUtils.smoothstep(u, 0.07, 0.34);
+    const barrelRoll = (rollEnv > 0 && rollEnv < 1)
+      ? (Math.PI * 2 * (rollEnv * rollEnv * (3.0 - 2.0 * rollEnv)))
+      : 0;
+    this.shipRoll = (pose.bank || 0) + barrelRoll;
     this.shipGroup.rotation.set(this.shipPitch, this.shipYaw, this.shipRoll, 'YXZ');
+    this.flightEuler.set(this.shipPitch, this.shipYaw, this.shipRoll, 'YXZ');
+    this.flightAttitude.setFromEuler(this.flightEuler);
+    this.shipForward.copy(pose.fwdWorld).normalize();
+    // 驱动大气俯冲激波锥与双翼拉烟特效：高空加速点燃 -> 穿云最强 -> 贴地平飞后柔和消散
+    if (this.atmoDiveFx) {
+      const shockIntensity = Math.sin(THREE.MathUtils.clamp((u - 0.06) / 0.56, 0, 1) * Math.PI);
+      const trailIntensity = THREE.MathUtils.smoothstep(u, 0.04, 0.16) * (1.0 - THREE.MathUtils.smoothstep(u, 0.82, 0.99));
+      const tNow = this.clock.elapsedTime || 0;
+      this.atmoDiveFx.shockU.uTime.value = tNow;
+      this.atmoDiveFx.trailU.uTime.value = tNow;
+      this.atmoDiveFx.shockU.uIntensity.value = shockIntensity;
+      this.atmoDiveFx.trailU.uIntensity.value = Math.max(shockIntensity * 0.9, trailIntensity * 0.82);
+      this.atmoDiveFx.group.visible = (shockIntensity > 0.02 || trailIntensity > 0.02) && this.cameraMode !== 'bridge';
+    }
     this.camera.fov = pose.fov;
     this.camera.updateProjectionMatrix();
     if (pose.mode === 'portal-entry' && pose.u >= 0.30 && pose.u <= 0.62) {
@@ -6176,9 +6477,10 @@ export class ExploreScene {
     this.lockedWonderId = 'imp-station';
     this.setCameraMode('cruise');
     this.setImpulse(0);
-    this.ringDive = { active: true, mode: spec.id, name: spec.name, u: 0, dur: spec.dur, paused: false, r: 240 };
+    this.ringDive = { active: true, mode: spec.id, name: spec.name, u: 0, dur: spec.dur, paused: false, r: 240, y: 0 };
     const pose = this.#evalRingDive(spec.id, 0);
     this.ringDive.r = pose.r;
+    this.ringDive.y = pose.y ?? 0;
     this.#applyRingDivePose(pose);
     this.camera.position.copy(pose.camWorld);
     this._camLookTarget.copy(pose.lookWorld);
@@ -6209,10 +6511,13 @@ export class ExploreScene {
 
   stopRingDive() {
     if (!this.ringDive?.active) return false;
-    this.ringDive.active = false;
-    this.ringDive.paused = false;
-    this.shipRoll = 0;
-    this.#beginDiveExitTransition(2.2);
+    if (this.ringDive) {
+      this.ringDive.active = false;
+      this.ringDive.paused = false;
+    }
+    this.#syncFlightStateAfterScriptedPose();
+    if (this.cameraMode !== 'bridge') this.setCameraMode('chase', { dist: 16.5 });
+    this.#beginDiveExitTransition(1.25);
     this.onStateChange?.(this.getStatus());
     return true;
   }
@@ -6231,7 +6536,7 @@ export class ExploreScene {
     this.setImpulse(0);
     const clamped = THREE.MathUtils.clamp(Number(u) || 0, 0, 1);
     const pose = this.#evalRingDive(spec.id, clamped);
-    this.ringDive = { active: true, mode: spec.id, name: spec.name, u: clamped, dur: spec.dur, paused: true, r: pose.r };
+    this.ringDive = { active: true, mode: spec.id, name: spec.name, u: clamped, dur: spec.dur, paused: true, r: pose.r, y: pose.y ?? 0 };
     this.#applyRingDivePose(pose);
     this.camera.position.copy(pose.camWorld);
     this._camLookTarget.copy(pose.lookWorld);
@@ -6260,6 +6565,8 @@ export class ExploreScene {
     return {
       THREE,
       systemId: this.currentSystemId,
+      dysonYaw: this.dysonArray?.group.rotation.y ?? 0,
+      aspect: this.camera.aspect,
       starPos: sys?.starPos || [0, 16, -260],
       wonders: this.wonderMeshes.map((w) => ({
         ...w.spec,
@@ -6317,7 +6624,7 @@ export class ExploreScene {
         id: 'imp-station',
         name: '阿特拉斯巨环 · 天穹俯冲 2.0',
         subtitle: '28,000 km 环城天际线 · 立体未来交通网',
-        desc: '正在穿越 28,000 × 700 km 超级生态环天穹、磁浮环脊与空中立体交通航道。',
+        desc: '正在穿越 28,000 × 2,800 km 超级生态环天穹、磁浮环脊与空中立体交通航道。',
       };
     }
     const sys = STAR_SYSTEMS.find((s) => s.id === this.currentSystemId) ?? STAR_SYSTEMS[0];
@@ -6335,7 +6642,7 @@ export class ExploreScene {
     this.undockState.active = false;
     this.telescopeTarget = null;
     this.sysIntro.active = false;
-    this.ringDive.active = false;
+    if (this.ringDive) this.ringDive.active = false;
     this.lockedWonderId = spec.id;
     this.discoveredIds.add(spec.id);
     this.flightController?.disengageApproach();
@@ -6387,7 +6694,7 @@ export class ExploreScene {
     this.undockState.active = false;
     this.telescopeTarget = null;
     this.sysIntro.active = false;
-    this.ringDive.active = false;
+    if (this.ringDive) this.ringDive.active = false;
     this.flightController?.disengageApproach();
     this.setCameraMode('cruise');
     this.setImpulse(0);
@@ -6419,8 +6726,9 @@ export class ExploreScene {
     this.wonderDive.active = false;
     this.wonderDive.paused = false;
     this.wonderDive.bodyId = null;
-    this.shipRoll = 0;
-    this.#beginDiveExitTransition(2.2);
+    this.#syncFlightStateAfterScriptedPose();
+    if (this.cameraMode !== 'bridge') this.setCameraMode('chase', { dist: 16.5 });
+    this.#beginDiveExitTransition(1.25);
     this.onStateChange?.(this.getStatus());
     return true;
   }
@@ -6448,7 +6756,7 @@ export class ExploreScene {
     this.undockState.active = false;
     this.telescopeTarget = null;
     this.sysIntro.active = false;
-    this.ringDive.active = false;
+    if (this.ringDive) this.ringDive.active = false;
     this.flightController?.disengageApproach();
     this.setCameraMode('cruise');
     this.setImpulse(0);
@@ -6479,58 +6787,271 @@ export class ExploreScene {
     };
   }
 
+  /**
+   * 获取当前星系全部支持星内超光速跃迁的目标（含所有行星、卫星、恒星、奇观与帝国核心 28,000 km 生态母港巨环）
+   */
+  getIntraWarpTargets() {
+    const out = [];
+    const tmpPos = new THREE.Vector3();
+    for (const w of this.wonderMeshes) {
+      if (!w?.mesh || w.spec?.isAsteroidBelt) continue;
+      w.mesh.getWorldPosition(tmpPos);
+      const dist = this.shipPos.distanceTo(tmpPos);
+      out.push({
+        id: w.spec.id,
+        name: w.spec.name,
+        kind: w.spec.kind || '星际天体',
+        isStar: Boolean(w.spec.isStarAnchor || w.spec.isDysonAnchor || w.spec.isBlackHole || w.spec.isPulsar),
+        distKm: Math.round(dist * 10),
+        locked: this.lockedWonderId === w.spec.id,
+      });
+    }
+    if (this.currentSystemId === 'imperial-core' && this.homeportRingRoot) {
+      this.homeportRingRoot.getWorldPosition(tmpPos);
+      const dist = this.shipPos.distanceTo(tmpPos);
+      out.splice(Math.min(1, out.length), 0, {
+        id: 'homeport-ring',
+        name: '28,000 km 生态母港巨环',
+        kind: '超级旋转居住环',
+        isStar: false,
+        distKm: Math.round(dist * 10),
+        locked: this.lockedWonderId === 'homeport-ring',
+      });
+    }
+    return out;
+  }
+
+  warpToWonder(wonderId = null, { cycleNext = false } = {}) {
+    const targets = this.getIntraWarpTargets();
+    if (!targets.length) return false;
+
+    const resolveTarget = (id) => {
+      if (id === 'homeport-ring' && this.homeportRingRoot) {
+        const p = new THREE.Vector3();
+        this.homeportRingRoot.getWorldPosition(p);
+        return {
+          id: 'homeport-ring',
+          name: '28,000 km 生态母港巨环',
+          targetPos: p,
+          standOff: 1680,
+          isHomeportRing: true,
+        };
+      }
+      const item = this.wonderMeshes.find((w) => w.spec.id === id && w.mesh);
+      if (!item) return null;
+      const p = new THREE.Vector3();
+      item.mesh.getWorldPosition(p);
+      const r = item.spec.radius || 18;
+      const isGiant = item.spec.planetType === 'gas' || item.spec.planetType === 'iceGiant' || item.spec.planetType === 'ecumenopolis';
+      const standOff = item.spec.isStation
+        ? 38
+        : (item.spec.isElysanthem
+          ? 92
+          : (item.spec.isGate ? 52 : (item.spec.isStarAnchor || item.spec.isDysonAnchor || item.spec.isBlackHole || item.spec.isPulsar ? r * 2.1 + 120 : (isGiant ? r * 1.48 + 42 : Math.max(16, r * 1.65 + 14)))));
+      return { id: item.spec.id, name: item.spec.name, targetPos: p, standOff, isHomeportRing: false };
+    };
+
+    let chosenId = wonderId || this.lockedWonderId || this.getAimTarget()?.item?.spec?.id || targets[0].id;
+    let resolved = resolveTarget(chosenId);
+    if (!resolved) {
+      chosenId = targets[0].id;
+      resolved = resolveTarget(chosenId);
+    }
+    if (!resolved) return false;
+
+    // 若未指定具体目标，且已在当前锁定目标附近（或显式 cycleNext），自动顺次切往星系内下一个天体，彻底解决只能跳一个目标的问题
+    const startPos = this.shipPos.clone();
+    if (!wonderId && (cycleNext || startPos.distanceTo(resolved.targetPos) < resolved.standOff + 26)) {
+      const curIdx = targets.findIndex((t) => t.id === resolved.id);
+      for (let step = 1; step <= targets.length; step += 1) {
+        const cand = resolveTarget(targets[(curIdx + step) % targets.length].id);
+        if (cand && startPos.distanceTo(cand.targetPos) >= cand.standOff + 18) {
+          resolved = cand;
+          break;
+        }
+      }
+    }
+
+    const { targetPos, standOff } = resolved;
+    const toTarget = targetPos.clone().sub(startPos);
+    const totalDist = toTarget.length();
+    if (totalDist < standOff + 6) {
+      this.lockedWonderId = resolved.id;
+      this.onStateChange?.(this.getStatus());
+      return true;
+    }
+
+    const dir = toTarget.clone().normalize();
+    const endPos = targetPos.clone().addScaledVector(dir, -standOff);
+    // 构造略带弧度的真实 3D 跃迁曲线（穿越星系并让沿途行星、恒星、巨环从舰体两侧震撼掠过，同时避开直穿中心恒星）
+    const midPos = startPos.clone().lerp(endPos, 0.5);
+    const side = new THREE.Vector3().crossVectors(dir, this.worldUp);
+    if (side.lengthSq() < 1e-4) side.set(1, 0, 0);
+    else side.normalize();
+    const arcOffset = Math.min(260, Math.max(24, totalDist * 0.085));
+    midPos.addScaledVector(side, arcOffset).addScaledVector(this.worldUp, Math.min(95, totalDist * 0.03));
+
+    const curve = new THREE.CatmullRomCurve3([startPos, midPos, endPos], false, 'centripetal');
+    const dur = THREE.MathUtils.clamp(1.85 + Math.log10(Math.max(10, totalDist)) * 0.42, 2.0, 3.2);
+
+    if (this.ringRailTour?.active) this.stopRingRailTour();
+    if (this.ringDive?.active) this.stopRingDive();
+    if (this.wonderDive?.active) this.stopWonderDive();
+    if (this.voyagerTour?.isActive()) this.voyagerTour.stop();
+    if (this.shipCloseInspect) this.setShipCloseInspect(false);
+    this.undockState.active = false;
+    this.diveState = null;
+    this.colonyView = null;
+    this.telescopeTarget = null;
+    this.sysIntro.active = false;
+    this.dockedAtPort = false;
+    this.flightController?.disengageApproach?.();
+    this.setImpulse(0);
+    if (this.cameraMode !== 'chase' && this.cameraMode !== 'bridge') {
+      this.setCameraMode('chase', { dist: 16.5 });
+    }
+    this.lockedWonderId = resolved.id;
+    this.discoveredIds.add(resolved.id);
+    this.intraWarp = {
+      active: true,
+      targetId: resolved.id,
+      targetName: resolved.name,
+      curve,
+      t: 0,
+      dur,
+      totalDist,
+      targetPos,
+    };
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
   triggerResonanceBeacon(id = null) {
     if (!this.resonanceController) return null;
     const targetId = id || RESONANCE_BEACON_SPECS[0]?.id;
     return this.resonanceController.triggerResonance(targetId);
   }
 
-  // 跨尺度滚轮无缝升降维（星舰巡航 <-> 整个星系全景 <-> 3D 四旋臂银河河系）
+  #clearScaleGate(notify = true) {
+    const hadHint = Boolean(this.scaleGateHint);
+    this._scaleGateTicks = 0;
+    this._scaleGateDir = null;
+    this._scaleGateTarget = null;
+    this._scaleGateLastMs = 0;
+    this.scaleGateHint = null;
+    if (notify && hadHint) this.onStateChange?.(this.getStatus());
+  }
+
+  #advanceScaleGate(dir, target, needed) {
+    const now = performance.now();
+    if (this._scaleGateDir !== dir || this._scaleGateTarget !== target || (now - this._scaleGateLastMs) > 1600) {
+      this._scaleGateTicks = 1;
+      this._scaleGateDir = dir;
+      this._scaleGateTarget = target;
+    } else {
+      this._scaleGateTicks += 1;
+    }
+    this._scaleGateLastMs = now;
+    if (this._scaleGateTicks >= needed) {
+      this.#clearScaleGate(false);
+      return true;
+    }
+    this.scaleGateHint = { dir, target, progress: this._scaleGateTicks, needed };
+    this.onStateChange?.(this.getStatus());
+    return false;
+  }
+
+  // 跨尺度滚轮升降维（大幅放宽星舰自由缩放区间 + 边界连续蓄力防误跳级）
   handleWheel(deltaY) {
     if (this.warpState !== 'idle') return;
+    if (this.ringRailTour?.active) {
+      this.ringRailTour.handleZoom(deltaY);
+      return;
+    }
+    if (this.shipCloseInspect) {
+      const factor = deltaY > 0 ? 1.09 : 0.91;
+      this.closeInspectDist = THREE.MathUtils.clamp((this.closeInspectDist || 1.08) * factor, 0.32, 12.0);
+      this.closeInspectPreset = this.closeInspectDist <= 1.0 ? 'core' : (this.closeInspectDist <= 2.1 ? 'ribbon' : 'hull');
+      return;
+    }
     if (this.cameraMode === 'scenic') {
       const factor = deltaY > 0 ? 1.10 : 0.90;
-      this.scenicDist = THREE.MathUtils.clamp((this.scenicDist || 4.6) * factor, 2.8, 18.0);
+      this.scenicDist = THREE.MathUtils.clamp((this.scenicDist || 6.8) * factor, 0.38, 28.0);
       return;
     }
     if (this.diveState?.active) this.diveState = null;
     if (this.cameraMode === 'bridge') {
       if (deltaY > 0) {
-        this.setCameraMode('cruise');
-        this.camDist = 18.5;
+        if (this.#advanceScaleGate('out', 'chase', 3)) {
+          this.setCameraMode('chase', { dist: 19.5 });
+        }
+      } else {
+        this.#clearScaleGate();
       }
       return;
     }
-    const zoomFactor = deltaY > 0 ? 1.12 : 0.89;
+    const zoomOut = deltaY > 0;
+    const zoomFactor = zoomOut ? 1.10 : 0.91;
     if (this.cameraMode === 'galaxy') {
-      this.galOrbitDist *= zoomFactor;
-      if (this.galOrbitDist < 138) {
-        this.setCameraMode('system', { withIntro: false });
-        this.sysOrbitDist = 4450;
+      const nextDist = this.galOrbitDist * zoomFactor;
+      if (!zoomOut && nextDist < 132) {
+        this.galOrbitDist = 132;
+        if (this.#advanceScaleGate('in', 'system', 4)) {
+          this.setCameraMode('system', { withIntro: false });
+          this.sysOrbitDist = 4450;
+        }
       } else {
-        this.galOrbitDist = Math.min(540, this.galOrbitDist);
+        this.#clearScaleGate();
+        this.galOrbitDist = THREE.MathUtils.clamp(nextDist, 132, 560);
       }
       return;
     }
     if (this.cameraMode === 'system') {
       this.sysIntro.active = false;
-      this.sysOrbitDist *= zoomFactor;
-      if (this.sysOrbitDist > 6400) {
-        this.setCameraMode('galaxy');
-        this.galOrbitDist = 215;
-      } else if (this.sysOrbitDist < 520) {
-        this.setCameraMode('cruise');
-        this.camDist = 34;
+      const nextDist = this.sysOrbitDist * zoomFactor;
+      if (zoomOut && nextDist > 6800) {
+        this.sysOrbitDist = 6800;
+        if (this.#advanceScaleGate('out', 'galaxy', 4)) {
+          this.setCameraMode('galaxy');
+          this.galOrbitDist = 215;
+        }
+      } else if (!zoomOut && nextDist < 460) {
+        this.sysOrbitDist = 460;
+        if (this.#advanceScaleGate('in', 'chase', 4)) {
+          this.setCameraMode('chase', { dist: 38.0 });
+        }
+      } else {
+        this.#clearScaleGate();
+        this.sysOrbitDist = THREE.MathUtils.clamp(nextDist, 460, 6800);
+      }
+      return;
+    }
+    if (this.cameraMode === 'chase') {
+      if (this.undockState?.active) this.skipOpening();
+      const nextDist = (this.chaseDist || 19.5) * zoomFactor;
+      if (zoomOut && nextDist > 140) {
+        this.chaseDist = 140;
+        if (this.#advanceScaleGate('out', 'system', 5)) {
+          this.setCameraMode('system', { withIntro: false, smoothFromCurrent: true });
+          this.sysOrbitDist = 1150;
+        }
+      } else {
+        this.#clearScaleGate();
+        this.chaseDist = THREE.MathUtils.clamp(nextDist, 0.72, 140.0);
       }
       return;
     }
     this.handoffManualOrbit?.();
-    this.camDist *= zoomFactor;
-    if (this.camDist > 48) {
-      this.setCameraMode('system', { withIntro: false, smoothFromCurrent: true });
-      this.sysOrbitDist = 1150;
+    const nextCamDist = this.camDist * zoomFactor;
+    if (zoomOut && nextCamDist > 165) {
+      this.camDist = 165;
+      if (this.#advanceScaleGate('out', 'system', 5)) {
+        this.setCameraMode('system', { withIntro: false, smoothFromCurrent: true });
+        this.sysOrbitDist = 1150;
+      }
     } else {
-      this.camDist = Math.max(9.5, this.camDist);
+      this.#clearScaleGate();
+      this.camDist = THREE.MathUtils.clamp(nextCamDist, 0.72, 165.0);
     }
   }
 
@@ -6542,24 +7063,40 @@ export class ExploreScene {
     const r = item.spec.radius || 18;
     const isGiant = item.spec.planetType === 'gas' || item.spec.planetType === 'iceGiant';
     const isMoon = Boolean(item.spec.parentId);
-    const standOff = item.spec.isStation
-      ? (item.spec.isOutpost ? 34 : 62)
+    let standOff = item.spec.isStation
+      ? (item.spec.isOutpost ? 38 : 44)
       : (item.spec.isElysanthem
-        ? 142
+        ? 92
         : (item.spec.isGate
-          ? 82
+          ? 56
           : (item.spec.isStarAnchor || item.spec.isDysonAnchor || item.spec.isPulsar
-            ? r * 2.15 + 95
+            ? r * 1.85 + 72
             : (isGiant
-              ? r * 2.35 + 14
-              : (isMoon ? Math.max(16, r * 3.1 + 7) : Math.max(26, r * 2.15 + 6))))));
+              ? r * 1.68 + 10
+              : (isMoon ? Math.max(10, r * 2.2 + 4) : Math.max(16, r * 1.48 + 6))))));
     // 按天体方位与当前机位轮换选择不遮挡天体的最佳侧翼停泊点
-    const rig = this.#getNextCruiseRig(true);
+    // Off-axis flybys can put the full collector or narrow tower outside
+    // the frustum. Aim back along the approach and retain the side berth.
+    const isCollector = item.spec.id === 'dys-ring';
+    const movingFacility = item.spec.isOutpost || item.spec.isElysanthem;
+    if (isCollector || movingFacility) {
+      const radius = isCollector ? 348 : item.spec.isOutpost ? 14 : r;
+      const halfFov = THREE.MathUtils.degToRad(this.baseFov / 2);
+      const narrowFov = Math.atan(Math.tan(halfFov) * Math.min(this.camera.aspect, 1));
+      standOff = Math.max(standOff, radius / Math.sin(narrowFov * .79) - 13.5);
+    }
+    const rig = isCollector || movingFacility
+      ? { yaw: .14, pitch: .19, dist: 13.5, side: 3.2 }
+      : this.#getNextCruiseRig(true);
     const sideSign = rig.side >= 0 ? 1 : -1;
-    const approachAng = Math.atan2(this.camera.position.x - p.x, this.camera.position.z - p.z) + sideSign * 0.28;
+    const bearing = Math.atan2(this.camera.position.x - p.x, this.camera.position.z - p.z);
+    // Keep the separated vertical arms legible even from an edge-on approach.
+    const approachAng = item.spec.isOutpost
+      ? .42 + Math.round((bearing - .42) / Math.PI) * Math.PI + (this.lockedWonderId === wonderId ? -.67 : .42)
+      : item.spec.isElysanthem ? -.32 : bearing + sideSign * .28;
     const endShipPos = new THREE.Vector3(
       p.x + Math.sin(approachAng) * standOff,
-      p.y + (rig.pitch - 0.14) * standOff * 0.32,
+      p.y + (item.spec.isOutpost ? -3.8 : (rig.pitch - .14) * standOff * .32),
       p.z + Math.cos(approachAng) * standOff,
     );
     const endShipYaw = Math.atan2(endShipPos.x - p.x, endShipPos.z - p.z) - sideSign * 0.14;
@@ -6579,6 +7116,9 @@ export class ExploreScene {
       endShipPos.z + fwdZ * 46.0 + rightZ * (rig.side * 0.9),
     );
     const startShipPos = endShipPos.clone().add(new THREE.Vector3(-fwdX * 145, 34, -fwdZ * 145));
+    // The temple shares the port's overview controls. Its moving centre
+    // must take precedence over any retained docking / ring camera preset.
+    if (item.spec.isElysanthem) endLook.copy(p);
 
     this.sysIntro.active = false;
     this.telescopeTarget = null;
@@ -6604,6 +7144,10 @@ export class ExploreScene {
       endCamPos,
       startLook: this._camLookTarget.clone(),
       endLook,
+      followFacility: movingFacility ? item.mesh : null,
+      colonyView: item.spec.isElysanthem
+        ? { position: endCamPos, target: endLook, followId: wonderId }
+        : null,
       rig,
       sideSign,
     };
@@ -6611,9 +7155,68 @@ export class ExploreScene {
     return true;
   }
 
+  // 在星系/河系层级直接点击 3D 天体或星系节点进行精准拾取（支持点天体球体本身，不局限于文字标牌）
+  pickAtScreen(clientX, clientY) {
+    if (this.warpState !== 'idle' || this.diveState?.active) return null;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const tmp = new THREE.Vector3();
+    const edge = new THREE.Vector3();
+    let best = null;
+    let bestDist = Infinity;
+
+    if (this.cameraMode === 'galaxy') {
+      if (!this.galaxyRoutes.visible) return null;
+      this.galaxyGroup.updateMatrixWorld(true);
+      for (const n of this.galaxyNodes) {
+        n.group.getWorldPosition(tmp);
+        tmp.project(this.camera);
+        if (tmp.z > 1 || tmp.z < -1) continue;
+        const sx = (tmp.x * 0.5 + 0.5) * w;
+        const sy = (-tmp.y * 0.5 + 0.5) * h;
+        const d = Math.hypot(clientX - sx, clientY - sy);
+        if (d <= 36 && d < bestDist) {
+          bestDist = d;
+          best = { type: 'galaxy', id: n.id, name: n.spec.name };
+        }
+      }
+      return best;
+    }
+
+    if (this.cameraMode === 'system') {
+      this.systemGroup.updateMatrixWorld(true);
+      const camRight = new THREE.Vector3(1, 0, 0).applyQuaternion(this.camera.quaternion);
+      for (const item of this.wonderMeshes) {
+        if (item.spec.isAsteroidBelt) continue;
+        item.mesh.getWorldPosition(tmp);
+        const effR = item.spec.isStation
+          ? 24
+          : (typeof item.spec.systemScale === 'number' ? (item.spec.radius || 16) * item.spec.systemScale : (item.spec.radius || 16));
+        edge.copy(tmp).addScaledVector(camRight, Math.max(12, effR));
+        tmp.project(this.camera);
+        edge.project(this.camera);
+        if (tmp.z > 1 || tmp.z < -1) continue;
+        const sx = (tmp.x * 0.5 + 0.5) * w;
+        const sy = (-tmp.y * 0.5 + 0.5) * h;
+        const ex = (edge.x * 0.5 + 0.5) * w;
+        const ey = (-edge.y * 0.5 + 0.5) * h;
+        const screenR = Math.hypot(ex - sx, ey - sy);
+        const hitR = Math.max(28, Math.min(120, screenR + 14));
+        const d = Math.hypot(clientX - sx, clientY - sy);
+        if (d <= hitR && d < bestDist) {
+          bestDist = d;
+          best = { type: 'system', id: item.spec.id, name: item.spec.name };
+        }
+      }
+      return best;
+    }
+    return null;
+  }
+
   // 返回当前视角下需在屏幕上叠加渲染的 3D 天体/星系交互标牌坐标（含真实锚点与避让优先级）
   getOverlayMarkers() {
     if (this.warpState !== 'idle' || this.diveState?.active) return [];
+    if (this.sysIntro.active && this.sysIntro.anchor && this.sysIntro.t < 1.74) return [];
     const w = window.innerWidth;
     const h = window.innerHeight;
     const out = [];
@@ -6652,7 +7255,10 @@ export class ExploreScene {
         const effR = item.spec.isStation
           ? 2
           : (typeof item.spec.systemScale === 'number' ? (item.spec.radius || 16) * item.spec.systemScale : (item.spec.radius || 16));
-        tmp.y += effR * 0.45;
+        const central = item.spec.isStarAnchor || item.spec.isDysonAnchor || item.spec.isPulsar;
+        const clearance = central ? Math.min(h * 0.17, effR * h * this.camera.projectionMatrix.elements[5]
+          / (2 * Math.max(1, this.camera.position.distanceTo(tmp)))) + 8 : 0;
+        if (!central) tmp.y += effR * 0.45;
         tmp.project(this.camera);
         if (tmp.z > 1 || tmp.z < -1) continue;
         const sx = (tmp.x * 0.5 + 0.5) * w;
@@ -6670,7 +7276,8 @@ export class ExploreScene {
           current: isPrimary,
           isBeacon,
           beaconKind,
-          priority: isPrimary ? 3 : (isGiant ? 2 : 1),
+          priority: central ? 4 : (isPrimary ? 3 : (isGiant ? 2 : 1)),
+          keepClearRadius: clearance,
           ax: sx,
           ay: sy,
           x: sx,
@@ -6702,7 +7309,7 @@ export class ExploreScene {
     }
 
     // 开启「可观测深空宇宙」后，在任何视角下均叠加河外星系/星团/类星体观测标牌
-    if (this.showDeepSpace && this.cameraMode !== 'scenic') {
+    if (this.showDeepSpace && this.cameraMode !== 'scenic' && this.cameraMode !== 'galaxy') {
       this.deepUniverseGroup.updateMatrixWorld(true);
       for (const ds of this.deepSpaceObjects) {
         ds.mesh.getWorldPosition(tmp);
@@ -6729,8 +7336,249 @@ export class ExploreScene {
     return out;
   }
 
+  skipOpening() {
+    const u = this.undockState;
+    if (!u || this.currentSystemId !== 'imperial-core') return false;
+    u.active = false;
+    u.t = u.dur;
+    u.stage = null;
+    if (this.orbitGuideGroup) this.orbitGuideGroup.visible = this.cameraMode === 'system';
+    this.shipPos.copy(u.endPos);
+    this.shipYaw = u.endYaw;
+    this.shipPitch = u.endPitch ?? 0;
+    this.shipRoll = 0;
+    this.flightEuler.set(this.shipPitch, this.shipYaw, 0, 'YXZ');
+    this.flightAttitude.setFromEuler(this.flightEuler);
+    this.shipForward.set(0, 0, -1).applyQuaternion(this.flightAttitude);
+    this.shipGroup.position.copy(this.shipPos);
+    this.shipGroup.rotation.set(this.shipPitch, this.shipYaw, 0, 'YXZ');
+    this.chaseDist = 19.5;
+    this.chaseLookYaw = 0;
+    this.chaseLookPitch = 0;
+    this.cameraMode = 'chase';
+    const camGoalPos = this.shipPos.clone()
+      .addScaledVector(u.gateFwd, -this.chaseDist)
+      .addScaledVector(this.worldUp, 4.1);
+    const camGoalLook = this.shipPos.clone()
+      .addScaledVector(u.gateFwd, 58.0)
+      .addScaledVector(this.worldUp, 1.4);
+    this.camera.position.copy(camGoalPos);
+    this._camLookTarget.copy(camGoalLook);
+    this.camera.lookAt(this._camLookTarget);
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
+  seekOpening(seconds = 0) {
+    if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
+    this.ringRailTour?.stop();
+    this.colonyShotOverride = null;
+    this.colonyView = null;
+    this.ringDive = null;
+    this.wonderDive = null;
+    this.cameraMode = 'chase';
+    this.undockState.active = true;
+    this.undockState.t = THREE.MathUtils.clamp(Number(seconds) || 0, 0, this.undockState.dur - 0.01);
+    this.#applyUndockPose(0, true);
+    this.onStateChange?.(this.getStatus());
+    return this.getStatus();
+  }
+
+  startRingRailTour(opts = {}) {
+    if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
+    if (!this.homeportRingRoot || !this.ringRailTour) return false;
+    this.undockState.active = false;
+    this.undockState.stage = null;
+    this.colonyShotOverride = null;
+    this.colonyView = null;
+    this.ringDive = null;
+    this.wonderDive = null;
+    this.diveState = null;
+    this.telescopeTarget = null;
+    this.setImpulse(0);
+    this.flightVelocity.set(0, 0, 0);
+    if (this.cameraMode === 'galaxy' || this.cameraMode === 'system' || this.cameraMode === 'scenic') {
+      this.setCameraMode('chase');
+    }
+    this.ringRailTour.start(opts);
+    // 确保环内微观建筑与车流立即全开可见
+    if (this.ringCityGroup) this.ringCityGroup.visible = true;
+    if (this.ringTrafficGroup) this.ringTrafficGroup.visible = true;
+    this.ringLodState = 'micro';
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
+  stopRingRailTour() {
+    if (!this.ringRailTour?.active) return false;
+    const wasShip = this.ringRailTour.craftMode === 'ship';
+    this.ringRailTour.stop();
+    if (wasShip) {
+      // 若正在飞船直飞模式，下车即地把当前飞船位置与航向无缝交还给玩家自由驾驶
+      const e = new THREE.Euler().setFromQuaternion(this.shipGroup.quaternion, 'YXZ');
+      this.shipYaw = e.y;
+      this.shipPitch = THREE.MathUtils.clamp(e.x, -0.7, 0.7);
+      this.shipRoll = 0;
+      this.flightEuler.set(this.shipPitch, this.shipYaw, 0, 'YXZ');
+      this.flightAttitude.setFromEuler(this.flightEuler);
+      this.shipForward.set(0, 0, -1).applyQuaternion(this.flightAttitude);
+    }
+    this.shipGroup.visible = true;
+    this.setCameraMode('chase', { dist: 19.5 });
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
+  cycleRingRailRoute() {
+    if (!this.ringRailTour?.active) return null;
+    const r = this.ringRailTour.cycleRoute();
+    this.onStateChange?.(this.getStatus());
+    return r;
+  }
+
+  setRingRailRoute(routeId) {
+    if (!this.ringRailTour?.active) return null;
+    const r = this.ringRailTour.setRoute(routeId);
+    this.onStateChange?.(this.getStatus());
+    return r;
+  }
+
+  toggleRingRailCraft() {
+    if (!this.ringRailTour?.active) return null;
+    const m = this.ringRailTour.toggleCraftMode();
+    this.onStateChange?.(this.getStatus());
+    return m;
+  }
+
+  setRingRailCraft(mode) {
+    if (!this.ringRailTour?.active) return null;
+    const m = this.ringRailTour.setCraftMode(mode);
+    this.onStateChange?.(this.getStatus());
+    return m;
+  }
+
+  cycleRingRailView() {
+    if (!this.ringRailTour?.active) return null;
+    const mode = this.ringRailTour.cycleViewMode();
+    this.onStateChange?.(this.getStatus());
+    return mode;
+  }
+
+  setRingRailSpeed(mul) {
+    if (!this.ringRailTour?.active) return 1;
+    const v = this.ringRailTour.setSpeedMul(mul);
+    this.onStateChange?.(this.getStatus());
+    return v;
+  }
+
+  toggleRingRailPause() {
+    if (!this.ringRailTour?.active) return false;
+    const p = this.ringRailTour.togglePause();
+    this.onStateChange?.(this.getStatus());
+    return p;
+  }
+
+  jumpNextRingRailLandmark() {
+    if (!this.ringRailTour?.active) return null;
+    const lm = this.ringRailTour.jumpNextLandmark();
+    this.onStateChange?.(this.getStatus());
+    return lm;
+  }
+
+  cycleRingRailTimeOfDay() {
+    if (!this.ringRailTour?.active) return null;
+    const tod = this.ringRailTour.cycleTimeOfDay?.() ?? null;
+    this.onStateChange?.(this.getStatus());
+    return tod;
+  }
+
+  setRingRailTimeOfDay(id) {
+    if (!this.ringRailTour?.active) return null;
+    const tod = this.ringRailTour.setTimeOfDay?.(id) ?? null;
+    this.onStateChange?.(this.getStatus());
+    return tod;
+  }
+
+  focusRingRailLandmark() {
+    if (!this.ringRailTour?.active) return null;
+    const lm = this.ringRailTour.focusCurrentLandmark?.() ?? null;
+    this.onStateChange?.(this.getStatus());
+    return lm;
+  }
+
+  setShipCloseInspect(enabled, opts = {}) {
+    const next = Boolean(enabled);
+    if (next) {
+      if (this.ringRailTour?.active) this.stopRingRailTour();
+      if (this.undockState?.active) this.skipOpening();
+      if (this.ringDive?.active) this.stopRingDive();
+      if (this.wonderDive?.active) this.stopWonderDive();
+      if (this.telescopeTarget) this.exitTelescope();
+      if (this.cameraMode === 'system' || this.cameraMode === 'galaxy' || this.cameraMode === 'bridge') {
+        this.setCameraMode('chase', { dist: 6.0 });
+      }
+      this.setImpulse(0);
+      this.flightVelocity.set(0, 0, 0);
+      const presetDists = { hull: 2.85, ribbon: 1.55, core: 0.78 };
+      const preset = opts.preset && presetDists[opts.preset] ? opts.preset : (this.closeInspectPreset || 'ribbon');
+      this.closeInspectPreset = preset;
+      this.closeInspectDist = THREE.MathUtils.clamp(
+        typeof opts.dist === 'number' ? opts.dist : presetDists[preset],
+        0.32,
+        12.0,
+      );
+      if (typeof opts.yaw === 'number') this.closeInspectYaw = opts.yaw;
+      if (typeof opts.pitch === 'number') this.closeInspectPitch = THREE.MathUtils.clamp(opts.pitch, -1.46, 1.46);
+      this.shipCloseInspect = true;
+    } else {
+      this.shipCloseInspect = false;
+    }
+    this.onStateChange?.(this.getStatus());
+    return this.shipCloseInspect;
+  }
+
+  toggleShipCloseInspect(preset = 'ribbon') {
+    if (this.shipCloseInspect && (!preset || preset === this.closeInspectPreset)) {
+      return this.setShipCloseInspect(false);
+    }
+    return this.setShipCloseInspect(true, { preset });
+  }
+
+  renderSnapshotFrame() {
+    if (this._webglContextLost) return false;
+    if (this.qualityMode === 'perf') {
+      this.renderer.render(this.scene, this.camera);
+    } else {
+      this.composer.render();
+    }
+    return true;
+  }
+
+  replayOpening() {
+    if (this.currentSystemId !== 'imperial-core') return false;
+    this.colonyShotOverride = null;
+    this.colonyView = null;
+    this.ringDive = null;
+    this.wonderDive = null;
+    this.diveState = null;
+    this.dockedAtPort = false;
+    this.setImpulse(0);
+    this.flightVelocity.set(0, 0, 0);
+    this.cameraMode = 'chase';
+    this.chaseDist = 19.5;
+    this.chaseLookYaw = 0;
+    this.chaseLookPitch = 0;
+    this.undockState.active = true;
+    this.undockState.t = 0;
+    this.undockState.stage = 'galaxy_overview';
+    this.#applyUndockPose(0, true);
+    this.onStateChange?.(this.getStatus());
+    return true;
+  }
+
   #applyUndockPose(dt, snapCam = false) {
     const u = this.undockState;
+    const prevStage = u.stage;
     u.t = Math.min(u.dur, u.t + dt);
     const t = u.t;
     const smooth = (a, b, x) => {
@@ -6738,80 +7586,151 @@ export class ExploreScene {
       return k * k * (3 - 2 * k);
     };
 
-    const pStart = u.berthOrigin.clone().addScaledVector(u.berthFwd, -3.5);
-    const pClear = u.berthOrigin.clone().addScaledVector(u.berthFwd, 24.0);
-    const pMid = u.berthOrigin.clone()
-      .addScaledVector(u.berthFwd, 52.0)
-      .addScaledVector(u.berthRight, -11.0)
-      .addScaledVector(u.berthUp, 2.5);
-    const pEnd = u.endPos;
-    const dockYaw = Math.atan2(-u.berthFwd.x, -u.berthFwd.z);
+    const gOrigin = u.gateOrigin;
+    const gFwd = u.gateFwd;
+    const gRight = u.gateRight;
+    const gUp = u.gateUp;
 
-    let camGoalPos;
-    let camGoalLook;
-    if (t < 3.6) {
-      // 阶段 1：缓慢离泊，同框交待神堡磁轨深空泊位导臂、出港诺曼底旗舰与外侧六边形引导门框
-      const k = smooth(0, 3.6, t);
-      this.shipPos.lerpVectors(pStart, pClear, k);
-      this.shipYaw = dockYaw;
-      this.shipRoll = 0.02;
-      camGoalPos = u.berthOrigin.clone()
-        .addScaledVector(u.berthFwd, 42.0 + k * 6.0)
-        .addScaledVector(u.berthRight, 24.0)
-        .addScaledVector(u.berthUp, 10.5);
-      camGoalLook = this.shipPos.clone().add(new THREE.Vector3(6.0, 5.5, -22.0));
-    } else if (t < 7.6) {
-      // 阶段 2：清空泊位后偏转加速，相机置于外侧开阔净空（彻底避开船坞右导臂不穿模）回望旗舰与五悬臂神堡全景
-      const k = smooth(3.6, 7.6, t);
-      const laneCurve = new THREE.CatmullRomCurve3([pClear, pMid, pEnd]);
-      laneCurve.getPointAt(k * 0.72, this.shipPos);
-      const tan = laneCurve.getTangentAt(Math.min(0.99, k * 0.72)).normalize();
-      this.shipYaw = Math.atan2(-tan.x, -tan.z);
-      this.shipRoll = -0.14 * Math.sin(k * Math.PI);
-      camGoalPos = this.shipPos.clone().add(new THREE.Vector3(-15.5 - k * 2.0, 4.2 + k * 1.2, 22.5 + k * 3.5));
-      camGoalLook = this.shipPos.clone().add(new THREE.Vector3(8.5, 9.5, -48.0));
-    } else {
-      // 阶段 3：拉远稳入外侧巡航航道并平滑交还玩家操控（整舰稳居左下暗空不贴边，完整仰观五悬臂神堡与白金主塔）
-      const k = smooth(7.6, 10.5, t);
-      const laneCurve = new THREE.CatmullRomCurve3([pClear, pMid, pEnd]);
-      laneCurve.getPointAt(0.72 + k * 0.28, this.shipPos);
-      const tan = laneCurve.getTangentAt(Math.min(0.999, 0.72 + k * 0.28)).normalize();
-      const targetYaw = Math.atan2(-tan.x, -tan.z);
-      this.shipYaw = THREE.MathUtils.lerp(targetYaw, u.endYaw, k);
-      this.shipRoll = THREE.MathUtils.lerp(-0.04, 0.04, k);
-      camGoalPos = this.shipPos.clone().add(new THREE.Vector3(6.8, 3.8, 24.5));
-      camGoalLook = this.shipPos.clone().add(new THREE.Vector3(8.5, 10.5, -68.0));
+    const pEnd = u.endPos;
+    const baseYaw = u.endYaw;
+    const basePitch = u.endPitch ?? 0;
+
+    // 预缓存四幕三级尺度一镜到底曲线（星系全景 -> 28,000 km 超级巨物掠影 -> 进入航道 -> 追尾自身，每帧 0 GC）
+    if (!u._cinemaCamCurve) {
+      const chaseGoalPos = pEnd.clone()
+        .addScaledVector(gFwd, -19.5)
+        .addScaledVector(this.worldUp, 4.1);
+      const chaseGoalLook = pEnd.clone()
+        .addScaledVector(gFwd, 58.0)
+        .addScaledVector(this.worldUp, 1.4);
+
+      u._cinemaCamCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(1220, 1180, 2060),  // 0.0: 帝国核心星系高空全景
+        new THREE.Vector3(580, 660, 1260),    // 0.2: 俯冲切入恒星系内圈
+        new THREE.Vector3(-280, 265, 580),    // 0.45: 28,000 km 活体生态巨环 + 都市星 + 太空城宏伟压迫感
+        new THREE.Vector3(165, 86, 285),      // 0.65: 掠过巨构转向双弧港航道
+        new THREE.Vector3(96, 41, 112),       // 0.84: 侧后广角跟拍破门而出的三叶准晶星舰
+        chaseGoalPos,                         // 1.0: 无缝落位正后上方 chase 追尾机位
+      ], false, 'centripetal', 0.5);
+
+      u._cinemaLookCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-720, 60, -560),    // 0.0: 俯瞰整片帝国核心星系
+        new THREE.Vector3(-820, 95, -360),    // 0.2: 聚焦 28,000 km 巨环与主恒星
+        new THREE.Vector3(-480, 65, -210),    // 0.45: 巨环生态内壁 + 阿特拉斯太空城同框
+        new THREE.Vector3(24, 24, -55),       // 0.65: 锁定航道出口和阿特拉斯中转基地
+        new THREE.Vector3(44, 24, -18),       // 0.84: 随旗舰航向望向太空城与深空
+        chaseGoalLook,                        // 1.0: 与 chase 追尾注视点严格重合
+      ], false, 'centripetal', 0.5);
+
+      const pStart = gOrigin.clone().addScaledVector(gFwd, 6.0);
+      const pMid = gOrigin.clone()
+        .addScaledVector(gFwd, 68.0)
+        .addScaledVector(gRight, -5.0)
+        .addScaledVector(gUp, 1.8);
+      u._shipEmergeCurve = new THREE.CatmullRomCurve3([pStart, pMid, pEnd], false, 'centripetal', 0.5);
+      u._tmpCamPos = new THREE.Vector3();
+      u._tmpCamLook = new THREE.Vector3();
+      u._tmpTan = new THREE.Vector3();
     }
+
+    // 全局非线性电影节奏曲线（开场稳重展示星系 -> 中段巨物俯冲极具速度感 -> 末段丝滑收敛至自身）
+    const pNorm = THREE.MathUtils.clamp(t / u.dur, 0, 1);
+    const camU = pNorm * pNorm * (3 - 2 * pNorm) * 0.35 + pNorm * 0.65;
+    const camGoalPos = u._cinemaCamCurve.getPoint(camU, u._tmpCamPos);
+    const camGoalLook = u._cinemaLookCurve.getPoint(camU, u._tmpCamLook);
+
+    let nextStage = 'galaxy_overview';
+    if (t < 3.4) {
+      nextStage = 'galaxy_overview';
+    } else if (t < 7.2) {
+      nextStage = 'megastructure';
+    } else if (t < 9.6) {
+      nextStage = 'emerge';
+    } else {
+      nextStage = 'handoff';
+    }
+
+    // 第 1 幕星系全景柔和展示开普勒轨道参考线，俯冲至巨构时收起保持画面纯净
+    if (this.orbitGuideGroup) {
+      this.orbitGuideGroup.visible = t < 3.6;
+    }
+
+    // 玩家三叶准晶星舰在镜头俯冲至进港航道时（t >= 6.4s）优雅破界而出并滑行至追尾落位点
+    if (t < 6.4) {
+      u._shipEmergeCurve.getPoint(0, this.shipPos);
+      this.shipYaw = baseYaw;
+      this.shipPitch = basePitch;
+      this.shipRoll = 0;
+    } else {
+      const shipK = smooth(6.4, u.dur, t);
+      u._shipEmergeCurve.getPoint(shipK, this.shipPos);
+      u._shipEmergeCurve.getTangent(Math.min(0.998, shipK), u._tmpTan).normalize();
+      const tanYaw = Math.atan2(-u._tmpTan.x, -u._tmpTan.z);
+      const tanPitch = Math.asin(THREE.MathUtils.clamp(u._tmpTan.y, -0.5, 0.5));
+      const settleK = smooth(9.6, u.dur, t);
+      this.shipYaw = THREE.MathUtils.lerp(tanYaw, baseYaw, settleK);
+      this.shipPitch = THREE.MathUtils.lerp(tanPitch, basePitch, settleK);
+      this.shipRoll = -0.12 * Math.sin(shipK * Math.PI) * (1 - settleK);
+    }
+
+    u.stage = nextStage;
+    this.flightEuler.set(this.shipPitch, this.shipYaw, this.shipRoll, 'YXZ');
+    this.flightAttitude.setFromEuler(this.flightEuler);
+    this.shipForward.set(0, 0, -1).applyQuaternion(this.flightAttitude);
 
     if (snapCam) {
       this.camera.position.copy(camGoalPos);
       this._camLookTarget.copy(camGoalLook);
+      this.camera.lookAt(this._camLookTarget);
       this.shipGroup.position.copy(this.shipPos);
       this.shipGroup.rotation.set(this.shipPitch, this.shipYaw, this.shipRoll, 'YXZ');
     }
     if (t >= u.dur) {
       u.active = false;
-      this.camYawOffset = 0.36;
-      this.shipYaw = u.endYaw;
+      u.stage = null;
+      if (this.orbitGuideGroup) this.orbitGuideGroup.visible = this.cameraMode === 'system';
+      this.shipYaw = baseYaw;
+      this.shipPitch = basePitch;
+      this.shipRoll = 0;
+      this.chaseLookYaw = 0;
+      this.chaseLookPitch = 0;
+      this.onStateChange?.(this.getStatus());
+    } else if (prevStage !== nextStage && !snapCam) {
+      this.onStateChange?.(this.getStatus());
     }
     return { camGoalPos, camGoalLook };
   }
 
+  #nearestPort() {
+    if (this.currentSystemId !== 'imperial-core' || this.warpState !== 'idle'
+      || !this.homeportRingRoot || !this.colonyStationGroup || this.undockState.active
+      || this.ringDive?.active || this.wonderDive?.active || this.diveState?.active
+      || this.intraWarp || this.ringRailTour?.active) return null;
+    const shuttle = Boolean(this.carrierAtBerth);
+    let berth = this.getServiceBerth(shuttle);
+    let port = 'homeport';
+    const local = shuttle ? this.drydockBerth : this.arcBerth;
+    if (local) {
+      const point = local.clone().applyMatrix4(this.colonyStationGroup.matrixWorld);
+      if (this.shipPos.distanceToSquared(point) < this.shipPos.distanceToSquared(berth)) {
+        berth = point;
+        if (!shuttle) port = 'twin-arc';
+      }
+    }
+    const distance = this.shipPos.distanceTo(berth);
+    const radius = shuttle ? 4.5 : port === 'twin-arc' ? 8 : 18;
+    const maxSpeed = shuttle ? 2.5 : 6;
+    return { berth, port, distance, radius, maxSpeed };
+  }
+
   togglePortDock() {
-    if (this.currentSystemId !== 'imperial-core' || this.warpState !== 'idle' || !this.colonyStationGroup) return '';
     if (this.dockedAtPort) {
       this.dockedAtPort = false;
       return '已释放对接锁';
     }
-    const shuttle = Boolean(this.carrierAtBerth);
-    const radius = shuttle ? 1.6 : 5;
-    const maxSpeed = shuttle ? 1.1 : 2;
-    let berth = this.getServiceBerth(shuttle);
-    if (shuttle && this.drydockBerth) {
-      const drydock = this.drydockBerth.clone().applyMatrix4(this.colonyStationGroup.matrixWorld);
-      if (this.shipPos.distanceToSquared(drydock) < this.shipPos.distanceToSquared(berth)) berth = drydock;
-    }
-    const distance = this.shipPos.distanceTo(berth);
+    const approach = this.#nearestPort();
+    if (!approach) return '';
+    const { berth, port, radius, maxSpeed, distance } = approach;
     if (distance > radius || this.flightSpeed > maxSpeed) {
       return `对接需距泊位 ${radius} 单位以内、速度低于 ${maxSpeed}。当前距离 ${distance.toFixed(1)}`;
     }
@@ -6820,8 +7739,14 @@ export class ExploreScene {
     this.shipPos.copy(berth);
     this.flightRemainder = 0;
     this.flightRenderOffset.set(0, 0, 0);
+    this.flightSpeed = 0;
     this.dockedAtPort = true;
-    return '对接锁定 · [H] 释放';
+    const result = !this.carrierAtBerth && this.archiveStore.serviceDock(port);
+    if (!result) return '对接锁定 · [H] 释放';
+    const message = result.delivery === 'loaded'
+      ? `第 ${result.completedCount + 1} 单补给箱已装船，离泊后选择「飞船入港」送达母港`
+      : `母港已签收第 ${result.completedCount} 单 · +${result.reward} 信用点 · 可回双弧港再接单`;
+    return message + (result.saved ? '' : ' · 仅本次会话有效');
   }
 
   getServiceBerth(shuttle = false) {
@@ -6836,7 +7761,20 @@ export class ExploreScene {
     return berth.applyMatrix4(this.colonyStationGroup.matrixWorld);
   }
 
+  getPortApproachTelemetry() {
+    const approach = this.#nearestPort();
+    if (!approach) return null;
+    const { distance, port, radius, maxSpeed } = approach;
+    if (!this.dockedAtPort && distance > (port === 'twin-arc' ? 38 : 260)) return null;
+    return {
+      port, dist: Number(distance.toFixed(1)), speed: Number(this.flightSpeed.toFixed(1)),
+      radius, maxSpeed, inRange: distance <= radius, speedOk: this.flightSpeed <= maxSpeed,
+      docked: this.dockedAtPort,
+    };
+  }
+
   toggleLandingShuttle() {
+    if (this.dockedAtPort) return '请先释放对接锁';
     if (this.currentSystemId !== 'imperial-core' || this.warpState !== 'idle' || !this.carrierModel) {
       return '登陆艇可在帝国核心的主舰上放飞';
     }
@@ -6887,37 +7825,12 @@ export class ExploreScene {
 
   createLandingShuttle() {
     const shuttle = new THREE.Group();
-    const armor = new THREE.MeshStandardMaterial({ color: 0xacafb0, roughness: 0.48, metalness: 0.38 });
-    const cabin = new THREE.MeshStandardMaterial({ color: 0x112333, roughness: 0.24, metalness: 0.44 });
-    const engines = new THREE.MeshBasicMaterial({ color: 0xffb160 });
-    const outline = new THREE.Shape();
-    outline.moveTo(-0.45, -0.95);
-    outline.lineTo(0.45, -0.95);
-    outline.lineTo(0.83, -0.28);
-    outline.lineTo(0.66, 0.68);
-    outline.lineTo(0.35, 1.0);
-    outline.lineTo(-0.35, 1.0);
-    outline.lineTo(-0.66, 0.68);
-    outline.lineTo(-0.83, -0.28);
-    outline.closePath();
-    const hull = new THREE.Mesh(new THREE.ExtrudeGeometry(outline, { depth: 0.32, bevelThickness: 0.095, bevelSize: 0.11, bevelSegments: 2 }), armor);
-    hull.rotation.x = -Math.PI / 2;
-    shuttle.add(hull);
-    const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.42, 14, 10), cabin);
-    canopy.scale.set(0.94, 0.45, 1.2);
-    canopy.position.set(0, 0.33, -0.43);
-    shuttle.add(canopy);
-    const bells = [];
-    for (const x of [-0.46, 0.46]) {
-      const bell = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.18, 0.06), engines);
-      bell.position.set(x, 0.14, 1.04);
-      shuttle.add(bell);
-      bells.push(bell);
-    }
+    const fallback = createShuttleFallback();
+    shuttle.add(fallback);
     this.landingShuttle = shuttle;
     this.shipGroup.add(shuttle);
     if (this.shuttleUrl) getSharedGLTFLoader().load(this.shuttleUrl, ({ scene: detail }) => {
-      const info = this.#applyElysanthemDialect(detail, { pearlEmissive: 1.18, pearlEnv: 1.55 });
+      const info = finishServiceModel(detail);
       const bounds = new THREE.Box3().setFromObject(detail);
       const center = bounds.getCenter(new THREE.Vector3());
       const size = bounds.getSize(new THREE.Vector3());
@@ -6949,12 +7862,9 @@ export class ExploreScene {
         hasOuterRing: Boolean(outerRing),
       };
 
-      hull.geometry.dispose();
-      canopy.geometry.dispose();
-      armor.dispose();
-      cabin.dispose();
-      engines.dispose();
-      for (const bell of bells) bell.geometry.dispose();
+      // The two wings share a geometry, the body has its own finish.
+      for (const geometry of new Set(fallback.children.map(m => m.geometry))) geometry.dispose();
+      for (const material of new Set(fallback.children.map(m => m.material))) material.dispose();
     }, undefined, () => {
       // Keep the procedural shuttle available when a GLB cannot be loaded.
     });
@@ -6967,19 +7877,29 @@ export class ExploreScene {
     this.flightController?.clearSteeringRates();
   }
 
-  steerShip(dx, dy) {
-    if (this.warpState !== 'idle' || !['cruise', 'bridge', 'flyby'].includes(this.cameraMode)) return false;
+  canSteerShip() {
+    return this.warpState === 'idle' && !this.intraWarp?.active
+      && !this.shipCloseInspect && !this.telescopeTarget && !this.undockState?.active
+      && !this.ringDive?.active && !this.wonderDive?.active && !this.diveState?.active
+      && !this.ringRailTour?.active && !this.voyagerTour?.isActive()
+      && this.orbitalController.state === ORBITAL_STATES.FREE
+      && ['chase', 'cruise', 'bridge', 'flyby'].includes(this.cameraMode);
+  }
+
+  steerShip(dx, dy, fine = false) {
+    if (!this.canSteerShip()) return false;
     this.beginManualFlight();
-    this.clearSteeringRates();
+    // Keep pointer displacement independent of the number of pointermove events.
+    // Clearing all rates here also erased the bank from the previous event.
+    this.flightController.yawRate = 0;
+    this.flightController.pitchRate = 0;
     const att = { yaw: this.shipYaw, pitch: this.shipPitch };
-    if (this.flightController) {
-      this.flightController.applyPointerSteer(dx, dy, att, 0.004);
-      this.shipYaw = att.yaw;
-      this.shipPitch = att.pitch;
-    } else {
-      this.shipYaw -= dx * 0.004;
-      this.shipPitch = THREE.MathUtils.clamp(this.shipPitch - dy * 0.004, -1.55, 1.55);
-    }
+    const gain = THREE.MathUtils.clamp(3.6 / this.canvas.clientHeight, 0.0035, 0.007);
+    this.flightController.applyPointerSteer(dx, dy, att, gain * (fine ? 0.36 : 1));
+    this.shipYaw = att.yaw;
+    this.shipPitch = att.pitch;
+    this._chaseLookIdle = 2;
+    this.ringEntryManualHold = 5.5;
     return true;
   }
 
@@ -7015,8 +7935,8 @@ export class ExploreScene {
     item.mesh.getWorldPosition(wp);
     const r = item.spec.radius || 18;
     const standOff = item.spec.isStation
-      ? (item.spec.isOutpost ? 34 : 62)
-      : (item.spec.isElysanthem ? 142 : Math.max(28, r * 2.35 + 16));
+      ? (item.spec.isOutpost ? 24 : 44)
+      : (item.spec.isElysanthem ? 92 : Math.max(16, r * 1.48 + 8));
 
     this.dockedAtPort = false;
     this.colonyView = null;
@@ -7024,7 +7944,7 @@ export class ExploreScene {
     this.undockState.active = false;
     if (this.ringDive?.active) this.ringDive.active = false;
     if (this.telescopeTarget) this.exitTelescope();
-    if (!['cruise', 'bridge', 'flyby'].includes(this.cameraMode)) this.setCameraMode('cruise');
+    if (!['chase', 'cruise', 'bridge', 'flyby'].includes(this.cameraMode)) this.setCameraMode('chase');
 
     this.lockedWonderId = item.spec.id;
     this.flightController.engageApproach({
@@ -7134,7 +8054,7 @@ export class ExploreScene {
     this.dockedAtPort = false;
     this.diveState = null;
     this.undockState.active = false;
-    this.ringDive.active = false;
+    if (this.ringDive) this.ringDive.active = false;
     this.wonderDive.active = false;
     this.ringEntryAssist = false;
     this.ringEntryBlend = 0;
@@ -7194,7 +8114,7 @@ export class ExploreScene {
     this.dockedAtPort = false;
     this.diveState = null;
     this.undockState.active = false;
-    this.ringDive.active = false;
+    if (this.ringDive) this.ringDive.active = false;
     this.wonderDive.active = false;
     this.ringEntryAssist = false;
     this.ringEntryBlend = 0;
@@ -7315,7 +8235,7 @@ export class ExploreScene {
     this.diveState = null;
     this.lockedWonderId = null;
     if (this.telescopeTarget) this.exitTelescope();
-    if (!['cruise', 'bridge', 'flyby'].includes(this.cameraMode)) this.setCameraMode('cruise');
+    if (!['chase', 'cruise', 'bridge', 'flyby'].includes(this.cameraMode)) this.setCameraMode('chase');
   }
 
   handoffManualOrbit() {
@@ -7330,6 +8250,7 @@ export class ExploreScene {
     this.colonyView = null;
     if (this.undockState?.active) {
       this.undockState.active = false;
+      this.undockState.stage = null;
       const dx = this.camera.position.x - this.shipPos.x;
       const dy = this.camera.position.y - (this.shipPos.y + 1.6);
       const dz = this.camera.position.z - this.shipPos.z;
@@ -7405,10 +8326,10 @@ export class ExploreScene {
       }
     }
     this.ringLodState = {
-      tier: lodRes?.tier ?? (camDistToRingSurface > 1400 ? 'macro' : (camDistToRingSurface > 320 ? 'meso' : 'micro')),
+      tier: lodRes?.tier ?? (camDistToRingSurface > 780 ? 'macro' : (camDistToRingSurface > 210 ? 'meso' : 'micro')),
       camDist: Number(camDistToRingSurface.toFixed(1)),
-      mesoVisible: lodRes?.mesoVisible ?? (camDistToRingSurface <= 1400),
-      microVisible: lodRes?.microVisible ?? (camDistToRingSurface <= 320),
+      mesoVisible: lodRes?.mesoVisible ?? (camDistToRingSurface <= 780),
+      microVisible: lodRes?.microVisible ?? (camDistToRingSurface <= 210),
       bearingVisible,
       bearingOpacity: Number((0.24 * bearingAlphaFactor).toFixed(3)),
       cloudsVisible,
@@ -7430,8 +8351,27 @@ export class ExploreScene {
       carrierDistance: this.carrierAtBerth ? Number(this.shipPos.distanceTo(this.carrierAtBerth.position).toFixed(1)) : null,
       attitude: { yaw: this.shipYaw, pitch: this.shipPitch, roll: this.shipRoll },
       warpState: this.warpState,
+      intraWarp: this.intraWarp?.active ? {
+        active: true,
+        targetId: this.intraWarp.targetId,
+        targetName: this.intraWarp.targetName,
+        progress: Number((this.intraWarp.t / Math.max(0.1, this.intraWarp.dur)).toFixed(3)),
+        remainingKm: Math.max(0, Math.round(this.shipPos.distanceTo(this.intraWarp.targetPos) * 10)),
+      } : null,
       shieldActive: this.shieldActive,
       cameraMode: this.cameraMode,
+      shipCloseInspect: Boolean(this.shipCloseInspect),
+      closeInspectPreset: this.closeInspectPreset || 'ribbon',
+      closeInspectDist: Number((this.closeInspectDist || 1.08).toFixed(2)),
+      cameraNear: Number((this.camera?.near || 0.35).toFixed(3)),
+      openingActive: Boolean(this.undockState?.active),
+      openingStage: this.undockState?.active ? (this.undockState.stage || 'portal') : null,
+      openingProgress: this.undockState?.dur ? Number(THREE.MathUtils.clamp(this.undockState.t / this.undockState.dur, 0, 1).toFixed(3)) : 0,
+      scaleGateHint: this.scaleGateHint,
+      ringRailTour: this.ringRailTour?.getState() ?? null,
+      voyagerTour: this.voyagerTour?.getState() ?? null,
+      warpCinema: this.getWarpCinemaState(),
+      spaceportTrafficStats: this.spaceportTraffic?.stats ?? null,
       qualityMode: this.qualityMode,
       ringEntryAssist: this.ringEntryAssist,
       ringEntryBlend: Number(this.ringEntryBlend.toFixed(2)),
@@ -7441,6 +8381,16 @@ export class ExploreScene {
       ringDiveName: this.ringDive?.name || '天穹俯冲 2.0',
       ringDivePhase: Number((this.ringDive?.u || 0).toFixed(3)),
       ringDiveAltitudeKm: Math.max(0, Math.round((1390 - (this.ringDive?.r ?? 1390)) * 10)),
+      ringDiveMetricLabel: (() => {
+        const r = this.ringDive?.r ?? 1390;
+        const y = this.ringDive?.y ?? 0;
+        if (r >= 1390 || Math.abs(y) > 140) {
+          const shieldDistKm = Math.round(Math.hypot(Math.max(0, r - 1390), Math.max(0, Math.abs(y) - 140)) * 10);
+          return shieldDistKm < 30 ? '穿越端面护盾' : `距端面护盾 ${shieldDistKm} km`;
+        }
+        return `离地 ${Math.max(0, Math.round((1390 - r) * 10))} km`;
+      })(),
+      portApproach: this.getPortApproachTelemetry(),
       wonderDiveActive: Boolean(this.wonderDive?.active),
       wonderDiveMode: this.wonderDive?.mode || null,
       wonderDiveBodyId: this.wonderDive?.bodyId || null,
@@ -7487,6 +8437,7 @@ export class ExploreScene {
   }
 
   resize() {
+    if (this.sessionSuspended) return;
     const w = window.innerWidth;
     const h = window.innerHeight;
     this.camera.aspect = w / h;
@@ -7591,15 +8542,19 @@ export class ExploreScene {
     if (this._webglContextLost) return;
     const rawDt = this.clock.getDelta();
     this.flightRenderOffset.set(0, 0, 0);
-    if (this.warpState !== 'idle' || this.diveState?.active || this.undockState?.active || this.dockedAtPort) {
+    this.chaseStep.set(0, 0, 0);
+    const inScriptedTour = Boolean(this.ringDive?.active || this.wonderDive?.active || this.ringRailTour?.active || this.intraWarp?.active || this.voyagerTour?.isActive());
+    if (this.warpState !== 'idle' || this.diveState?.active || this.undockState?.active || this.dockedAtPort || inScriptedTour) {
       this.flightRemainder = 0;
     }
     const dt = Math.min(0.05, rawDt);
-    const warpDt = Math.min(0.25, rawDt);
+    // A shader compile on the destination's first frame should not consume the braking shot.
+    const warpDt = Math.min(this.warpState === 'exit' ? 0.065 : 0.1, rawDt);
 
     let undockCam = null;
     if (this.warpState === 'idle') {
-      const axis = (positive, negative) => Number(Boolean(input[positive])) - Number(Boolean(input[negative]));
+      // Keyboard/buttons are digital. The translation stick retains its fractional travel.
+      const axis = (positive, negative) => (input[positive] || 0) - (input[negative] || 0);
       const yaw = axis('yawLeft', 'yawRight');
       const pitch = axis('pitchUp', 'pitchDown');
       const roll = axis('rollRight', 'rollLeft');
@@ -7607,6 +8562,7 @@ export class ExploreScene {
       const right = axis('right', 'left');
       const up = axis('up', 'down');
       if (yaw || pitch || roll || forward || right || up || input.brake) this.beginManualFlight();
+      if (this.cameraMode === 'cruise' && (yaw || pitch || right || up)) this.ringEntryManualHold = 5.5;
       if (this.diveState?.active || this.undockState?.active || this.dockedAtPort) this.clearSteeringRates();
       const backDown = Boolean(input.back);
       if (!backDown) this.brakeUntilBackRelease = false;
@@ -7628,13 +8584,16 @@ export class ExploreScene {
         this.disengageOrbit();
       }
 
-      if (this.currentSystemId === 'imperial-core' && this.undockState?.active && this.cameraMode === 'cruise') {
+      if (this.scaleGateHint && (performance.now() - this._scaleGateLastMs) > 1600) {
+        this.#clearScaleGate(true);
+      }
+      if (this.currentSystemId === 'imperial-core' && this.undockState?.active && (this.cameraMode === 'chase' || this.cameraMode === 'cruise')) {
         this.flightVelocity.set(0, 0, 0);
-        this.shipPitch = 0;
         undockCam = this.#applyUndockPose(dt, false);
-      } else if (this.diveState?.active || this.dockedAtPort) {
+      } else if (this.diveState?.active || this.dockedAtPort || inScriptedTour) {
         this.flightVelocity.set(0, 0, 0);
         this.flightSpeed = 0;
+        this.flightRenderOffset.set(0, 0, 0);
       } else if (this.orbitalController.state !== ORBITAL_STATES.FREE && !this.ringDive?.active && !this.wonderDive?.active) {
         // 同步动态公转星体坐标至轨道力学引擎
         for (const b of this.orbitalController.bodies) {
@@ -7670,7 +8629,9 @@ export class ExploreScene {
         }
       } else {
         this._orbitalThrustBoost = 0;
+        this.chaseStep.copy(this.shipPos);
         this.advanceFlight(rawDt, input, { yaw, pitch, roll, forward, right, up, braking });
+        this.chaseStep.subVectors(this.shipPos, this.chaseStep);
         this.flightSpeed = this.flightVelocity.length();
         this.lastOrbitalTelemetry = this.orbitalController.step(dt, {
           position: this.shipPos,
@@ -7714,7 +8675,14 @@ export class ExploreScene {
       lifeAttr.needsUpdate = true;
     }
 
-    if (this.parallaxDust && this.parallaxDustBase) {
+    if (this.revealPending && (!this.sysIntro.active || this.sysIntro.t >= 1.45)) {
+      this.revealPending = false;
+      this.orbitGuideGroup.visible = this.cameraMode === 'system';
+      this.#syncSystemScaleVisuals();
+    }
+    const isMacroView = (this.cameraMode === 'system' && !this.diveState?.active && !this.revealPending) || this.cameraMode === 'galaxy';
+    if (this.parallaxDust) this.parallaxDust.visible = !isMacroView;
+    if (this.parallaxDust && this.parallaxDust.visible && this.parallaxDustBase) {
       const posAttr = this.parallaxDust.geometry.getAttribute('position');
       const cx = this.camera.position.x;
       const cy = this.camera.position.y;
@@ -7744,47 +8712,96 @@ export class ExploreScene {
 
     this.shipGroup.visible = (
       this.cameraMode !== 'galaxy'
-      && (this.cameraMode !== 'system' || Boolean(this.diveState?.active))
+      && (this.cameraMode !== 'system' || Boolean(this.diveState?.active)
+        || (this.sysIntro.active && this.sysIntro.anchor && this.sysIntro.t < 1.6))
     ) || this.warpState !== 'idle';
     const overviewBlend = this.lastOrbitalTelemetry?.overviewFactor ?? 0;
     const cruiseBaseFov = this.currentSystemId === 'carina-pillars'
       ? 38
       : THREE.MathUtils.lerp(this.baseFov, 60.5, overviewBlend);
     const cruiseFov = THREE.MathUtils.lerp(cruiseBaseFov, 68, this.ringEntryBlend || 0);
+    const chaseSpeedRatio = THREE.MathUtils.clamp(this.flightSpeed / 28, 0, 1);
+    const openingFov = (() => {
+      if (!this.undockState?.active) return 46.5;
+      const ot = this.undockState.t;
+      if (ot < 3.4) return THREE.MathUtils.lerp(46.0, 52.0, ot / 3.4);
+      if (ot < 7.2) return THREE.MathUtils.lerp(52.0, 58.5, Math.sin(((ot - 3.4) / 3.8) * Math.PI * 0.5));
+      if (ot < 9.6) return THREE.MathUtils.lerp(58.5, 50.0, (ot - 7.2) / 2.4);
+      return THREE.MathUtils.lerp(50.0, 46.5, Math.min(1, (ot - 9.6) / 1.9));
+    })();
+    const chaseFov = this.undockState?.active
+      ? openingFov
+      : THREE.MathUtils.lerp(46.5, 55.0, chaseSpeedRatio);
     const modeFov = this.cameraMode === 'bridge'
       ? 68
-      : (this.cameraMode === 'flyby'
-        ? 36
-        : (this.cameraMode === 'scenic' ? 38 : (this.cameraMode === 'system' ? 46 : (this.cameraMode === 'galaxy' ? 45 : cruiseFov))));
-    const targetFov = this.telescopeTarget ? 15 : (this.focusMode ? 34 : modeFov);
+      : (this.cameraMode === 'chase'
+        ? chaseFov
+        : (this.cameraMode === 'flyby'
+          ? 36
+          : (this.cameraMode === 'scenic' ? 38 : (this.cameraMode === 'system' ? 46 : (this.cameraMode === 'galaxy' ? 45 : cruiseFov)))));
+    const targetFov = this.ringRailTour?.active
+      ? (this._lastRailTourFov || 62)
+      : (this.shipCloseInspect ? 34 : (this.telescopeTarget ? 15 : (this.focusMode ? 34 : modeFov)));
 
+    let warpBank = 0;
+    if (this.warpState === 'aligning') {
+      this.camera.fov = this.warpFrame.departure(this.shipPos, this.shipYaw, this.camera.aspect, 0, 0);
+      if ((!this.carrierPending && !this.#stillCompiling(this.carrierPrograms)) || performance.now() >= this.alignDeadline) {
+        this.carrierPrograms?.clear();
+        this.warpState = 'charging';
+        this.onStateChange?.(this.getStatus());
+      }
+    }
     if (this.warpState === 'charging') {
       this.warpTimer += warpDt;
-      const chargeP = Math.min(1, this.warpTimer / 0.65);
-      for (const m of this.warpGlowMats) m.emissiveIntensity = 1.45 + chargeP * 2.2;
-      this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, 37, 1 - Math.exp(-dt * 6));
-      this.shipGroup.position.set(this.shipPos.x + (Math.random() - 0.5) * 0.03, this.shipPos.y + (Math.random() - 0.5) * 0.03, this.shipPos.z);
+      const chargeDur = 0.72;
+      const chargeP = Math.min(1, this.warpTimer / chargeDur);
+      const launchEase = chargeP * chargeP;
+      const level = 1 - THREE.MathUtils.smoothstep(chargeP, 0, 1);
+      this.shipRoll = this.warpLaunchRoll * level;
+      this.shipPitch = this.warpLaunchPitch * level;
+      for (const m of this.warpGlowMats) m.emissiveIntensity = 1.45 + chargeP * 2.4;
+      if (this.starshipRingPivot) this.starshipRingPivot.rotation.y += warpDt * (1.4 + chargeP * 4.4);
+
+      // 融合星内跃迁起跳动感：保持出发星系实景可见，沿航向加速前冲 + 舰首激波锥与尾流点亮 + FOV 蓄力拉伸
+      const fwdX = -Math.sin(this.shipYaw);
+      const fwdZ = -Math.cos(this.shipYaw);
+      const rushStep = launchEase * 32.0 * warpDt;
+      this.shipPos.x += fwdX * rushStep;
+      this.shipPos.z += fwdZ * rushStep;
+      this.camera.fov = this.warpFrame.departure(this.shipPos, this.shipYaw, this.camera.aspect, chargeP, 0);
+      const cShake = 0.035 * chargeP;
+      this.shipGroup.position.set(this.shipPos.x + (Math.random() - 0.5) * cShake, this.shipPos.y + (Math.random() - 0.5) * cShake, this.shipPos.z);
+      warpBank = Math.sin(chargeP * Math.PI) * 0.07;
+
+      if (this.atmoDiveFx) {
+        this.atmoDiveFx.group.visible = chargeP > 0.14 && this.cameraMode !== 'bridge';
+        this.atmoDiveFx.shockU.uTime.value = this.clock.elapsedTime || 0;
+        this.atmoDiveFx.trailU.uTime.value = this.clock.elapsedTime || 0;
+        this.atmoDiveFx.shockU.uIntensity.value = chargeP * 0.48;
+        this.atmoDiveFx.trailU.uIntensity.value = chargeP * 0.82;
+      }
 
       this.warpRift.visible = true;
-      this.warpRift.position.set(this.shipPos.x - Math.sin(this.shipYaw) * 18, this.shipPos.y + 0.4, this.shipPos.z - Math.cos(this.shipYaw) * 18);
+      this.warpRift.position.set(this.shipPos.x + fwdX * 18, this.shipPos.y + 0.4, this.shipPos.z + fwdZ * 18);
       this.warpRift.lookAt(this.camera.position);
       this.warpRiftUniforms.uTime.value += dt;
       this.warpRiftUniforms.uCharge.value = chargeP;
 
-      this.warpBowShock.visible = chargeP > 0.28;
+      this.warpBowShock.visible = chargeP > 0.22;
       this.warpBowUniforms.uTime.value += dt;
-      this.warpBowUniforms.uOpacity.value = Math.max(0, (chargeP - 0.28) * 0.72);
-      this.warpRimLight.intensity = chargeP * 2.1;
+      this.warpBowUniforms.uOpacity.value = Math.max(0, (chargeP - 0.22) * 0.72);
+      this.warpRimLight.intensity = chargeP * 2.2;
 
-      this.warpBolts.visible = chargeP > 0.55;
-      this.warpBoltUniforms.uOpacity.value = Math.max(0, (chargeP - 0.55) * 0.65);
+      this.warpBolts.visible = chargeP > 0.35;
+      this.warpBoltUniforms.uOpacity.value = Math.max(0, (chargeP - 0.35) * 0.68);
       this.warpBolts.position.copy(this.shipPos);
       this.warpBolts.rotation.y = this.shipYaw;
 
       // 充能阶段开始浮现外界宏观宇宙景深层，随着提速平稳向前流动
-      this.warpCosmos?.update(warpDt, this.shipPos, this.shipYaw, 0.14 + chargeP * 0.86, chargeP * 0.90, this.camera);
+      this.warpCosmos?.update(warpDt, this.shipPos, this.shipYaw, 0.16 + chargeP * 0.84, chargeP * 0.90);
 
-      if (this.warpTimer >= 0.65) {
+      if (this.warpTimer >= chargeDur) {
         this.warpRift.visible = false;
         this.warpState = 'streaking';
         this.warpTimer = 0;
@@ -7792,57 +8809,79 @@ export class ExploreScene {
       }
     } else if (this.warpState === 'streaking') {
       this.warpTimer += warpDt;
-      const streakDur = 2.35;
-      const sp = Math.min(1, this.warpTimer / streakDur);
+      // Keep the moving deep-space shot at cruise speed until the destination
+      // can actually be drawn. Never consume the approach or braking segment.
+      const stage = this.stagedSystem;
+      const cruise = STREAK_SECONDS * 0.5;
+      if (stage && this.warpTimer >= cruise && performance.now() < stage.deadline
+        && (stage.linking || stage.cityPending || this.#stillCompiling(stage.programs))) {
+        this.warpTimer = cruise;
+      }
+      const sp = Math.min(1, this.warpTimer / STREAK_SECONDS);
       const envOp = Math.sin(sp * Math.PI);
       const peakBoost = Math.pow(envOp, 0.65);
       this.warpRift.visible = false;
-      this.systemGroup.visible = false;
-      for (const m of this.warpGlowMats) m.emissiveIntensity = 2.4 + peakBoost * 2.0;
-      this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, 54, 1 - Math.exp(-dt * 8));
-      const shakeX = (Math.random() - 0.5) * 0.032 * peakBoost;
-      const shakeY = (Math.random() - 0.5) * 0.024 * peakBoost;
-      this.shipGroup.position.set(this.shipPos.x + shakeX, this.shipPos.y + shakeY, this.shipPos.z);
+      // Start the final approach in the actual destination scene. Continue along the
+      // same axis through braking, with the anchor following the planet's orbit.
+      if (!this.warpApproaching && sp >= this.warpPath.start) {
+        this.#placeWarpArrival();
+        this.warpApproaching = true;
+      }
+      this.systemGroup.visible = this.warpApproaching;
+      const nextSystem = this.warpTargetId === 'homeport-interior' ? 'imperial-core' : this.warpTargetId;
+      if (!this.warpApproaching && this.currentSystemId !== nextSystem && !this.stagedSystem) {
+        this.loadSystem(nextSystem, { stage: true });
+      }
+      for (const m of this.warpGlowMats) m.emissiveIntensity = 2.4 + peakBoost * 2.1;
+      if (this.starshipRingPivot) this.starshipRingPivot.rotation.y += warpDt * (2.8 + peakBoost * 5.2);
+      if (this.warpApproaching && this.warpAnchor) {
+        this.shipPos.copy(this.warpAnchor.position).add(this.warpOffset);
+      }
+      const flight = this.shipGroup.position.copy(this.shipPos);
+      if (this.warpApproaching) {
+        flight.addScaledVector(this.shipForward, -approachDistance(this.warpPath, sp));
+      }
+      this.camera.fov = this.warpFrame.departure(flight, this.shipYaw, this.camera.aspect, 1, sp);
+      flight.x += (Math.random() - 0.5) * 0.042 * peakBoost;
+      flight.y += (Math.random() - 0.5) * 0.032 * peakBoost;
+      warpBank = Math.sin(sp * Math.PI * 2.0) * 0.12 * peakBoost;
+
+      // 同步全开星内跃迁同款舰首高能激波锥 + 拖曳流光尾焰
+      if (this.atmoDiveFx) {
+        this.atmoDiveFx.group.visible = this.cameraMode !== 'bridge';
+        this.atmoDiveFx.shockU.uTime.value = this.clock.elapsedTime || 0;
+        this.atmoDiveFx.trailU.uTime.value = this.clock.elapsedTime || 0;
+        this.atmoDiveFx.shockU.uIntensity.value = 0.22 + peakBoost * 0.44;
+        this.atmoDiveFx.trailU.uIntensity.value = 0.45 + peakBoost * 0.55;
+      }
 
       this.warpBowShock.visible = true;
       this.warpBowUniforms.uTime.value += dt;
-      this.warpBowUniforms.uOpacity.value = 0.44 * peakBoost;
-      this.warpRimLight.intensity = 2.6 * peakBoost;
+      this.warpBowUniforms.uOpacity.value = 0.46 * peakBoost;
+      this.warpRimLight.intensity = 2.7 * peakBoost;
 
-      // 保留克制透明的边缘相对论折射膜（不再用灰白隧道遮死外界宇宙！）
+      // 彻底压净残留灰白雾膜，仅在极外环保留微弱深空冷色折射丝，保持深空星系群澄澈漆黑
       this.hyperspaceTunnel.visible = true;
       this.hyperspaceUniforms.uTime.value += dt * 1.15;
-      this.hyperspaceUniforms.uOpacity.value = 0.04 + 0.15 * peakBoost;
+      this.hyperspaceUniforms.uOpacity.value = 0.008 + 0.024 * peakBoost;
       this.hyperspaceTunnel.position.set(
-        this.shipPos.x - Math.sin(this.shipYaw) * 85,
-        this.shipPos.y,
-        this.shipPos.z - Math.cos(this.shipYaw) * 85,
+        flight.x - Math.sin(this.shipYaw) * 85,
+        flight.y,
+        flight.z - Math.cos(this.shipYaw) * 85,
       );
       this.hyperspaceTunnel.rotation.set(Math.PI / 2, 0, -this.shipYaw);
 
-      this.warpHorizonCore.visible = true;
-      this.warpHorizonCore.position.set(
-        this.shipPos.x - Math.sin(this.shipYaw) * 145,
-        this.shipPos.y + 0.6,
-        this.shipPos.z - Math.cos(this.shipYaw) * 145,
-      );
-      this.warpHorizonCore.lookAt(this.camera.position);
-      this.warpHorizonUniforms.uTime.value += dt;
-      this.warpHorizonUniforms.uOpacity.value = 0.14 + 0.28 * peakBoost;
-
-      // 主角视觉：大尺度外界宇宙（河外旋涡星系、丝状星云、恒星系、深空多普勒星幕）如高铁窗外高速平稳掠过！
       this.warpCosmos?.update(
         warpDt,
-        this.shipPos,
+        flight,
         this.shipYaw,
-        0.92 + 0.18 * peakBoost,
-        0.42 + 0.58 * Math.pow(envOp, 0.32),
-        this.camera,
+        1 + 0.1 * peakBoost - 0.08 * sp,
+        0.9 + 0.1 * peakBoost - 0.28 * THREE.MathUtils.smoothstep(sp, 0.62, 1),
       );
 
       this.warpBolts.visible = true;
-      this.warpBoltUniforms.uOpacity.value = 0.22 + 0.30 * peakBoost;
-      this.warpBolts.position.copy(this.shipPos);
+      this.warpBoltUniforms.uOpacity.value = 0.28 + 0.34 * peakBoost;
+      this.warpBolts.position.copy(flight);
       this.warpBolts.rotation.y = this.shipYaw;
       if (!this._boltDummy) this._boltDummy = new THREE.Object3D();
       for (let i = 0; i < this.warpBoltData.length; i += 1) {
@@ -7856,81 +8895,90 @@ export class ExploreScene {
       }
       this.warpBolts.instanceMatrix.needsUpdate = true;
 
-      if (this.warpTimer >= streakDur) {
-        this.warpBolts.visible = false;
-        this.warpBoltUniforms.uOpacity.value = 0;
+      if (sp >= 1) {
         this.hyperspaceTunnel.visible = false;
         this.hyperspaceUniforms.uOpacity.value = 0;
-        this.warpHorizonCore.visible = false;
         this.warpBowShock.visible = false;
         this.warpRimLight.intensity = 0;
-        this.systemGroup.visible = true;
-        if (this.warpTargetId === 'homeport-interior') {
-          if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
-          this.#placeShipAtRingInteriorWarp({ instantCam: true });
-        } else {
-          this.loadSystem(this.warpTargetId);
-        }
         this.warpState = 'exit';
         this.warpTimer = 0;
-        this.camera.fov = this.warpTargetId === 'carina-pillars' ? 44 : (this.warpTargetId === 'homeport-interior' ? 62 : 50);
         this.onStateChange?.(this.getStatus());
       }
     } else if (this.warpState === 'exit') {
       this.warpTimer += warpDt;
-      const ep = Math.min(1, this.warpTimer / 1.15);
-      const slide = Math.pow(1 - ep, 2.8) * 9.0;
-      this.shipGroup.position.set(
-        this.shipPos.x + Math.sin(this.shipYaw) * slide,
-        this.shipPos.y,
-        this.shipPos.z + Math.cos(this.shipYaw) * slide,
-      );
-      for (const m of this.warpGlowMats) m.emissiveIntensity = 1.45 + (1 - ep) * 1.6;
-      this.warpRimLight.intensity = (1 - ep) * 1.4;
-      this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, targetFov, 1 - Math.exp(-dt * 8));
+    }
+
+    // Evaluate t=0 on the final approach frame, without an extra frame of drift.
+    if (this.warpState === 'exit') {
+      const interior = this.warpTargetId === 'homeport-interior';
+      const ep = Math.min(1, this.warpTimer / this.warpPath.brakeSeconds);
+      const decelEnv = Math.pow(1 - ep, BRAKE_EXPONENT);
+      const slide = decelEnv * this.warpPath.slide;
+      if (this.warpAnchor) this.shipPos.copy(this.warpAnchor.position).add(this.warpOffset);
+      this.shipGroup.position.copy(this.shipPos).addScaledVector(this.shipForward, -slide);
+      warpBank = Math.sin(ep * Math.PI * 2) * 0.09 * (1 - ep);
+      if (this.starshipRingPivot) this.starshipRingPivot.rotation.y += warpDt * (0.6 + decelEnv * 3.8);
+      for (const m of this.warpGlowMats) m.emissiveIntensity = 1.45 + decelEnv * 1.8;
+      this.warpRimLight.intensity = decelEnv * 1.6;
+      this.camera.fov = this.warpFrame.arrival(this.shipGroup.position, this.shipYaw, this.shipPitch, this.camera.aspect, ep, interior);
+
+      // 骤停阶段残余激波与流线平滑收尾
+      if (this.atmoDiveFx) {
+        this.atmoDiveFx.group.visible = decelEnv > 0.06 && this.cameraMode !== 'bridge';
+        this.atmoDiveFx.shockU.uTime.value = this.clock.elapsedTime || 0;
+        this.atmoDiveFx.trailU.uTime.value = this.clock.elapsedTime || 0;
+        this.atmoDiveFx.shockU.uIntensity.value = decelEnv * 0.42;
+        this.atmoDiveFx.trailU.uIntensity.value = decelEnv * 0.72;
+      }
+      if (this.warpBolts && this.warpBoltUniforms) {
+        this.warpBolts.visible = decelEnv > 0.08;
+        this.warpBoltUniforms.uOpacity.value = decelEnv * 0.38;
+        this.warpBolts.position.copy(this.shipGroup.position);
+        this.warpBolts.rotation.y = this.shipYaw;
+      }
 
       // 减速退出阶段：窗外大尺度深空星幕平滑降速淡出，自然过渡到目标星系实景
       this.warpCosmos?.update(
         warpDt,
-        this.shipPos,
+        this.shipGroup.position,
         this.shipYaw,
-        Math.max(0.06, (1 - ep) * 0.88),
-        (1 - ep) * 0.65,
-        this.camera,
+        Math.max(0.06, decelEnv * 0.92),
+        decelEnv * 0.62,
       );
 
       // 银灰折射退出波纹：放在相机前方景深中段，中心先清出并率先揭示巨星受光边缘与前环
       this.warpExitRing.visible = true;
-      const camFwd = new THREE.Vector3();
-      this.camera.getWorldDirection(camFwd);
-      this.warpExitRing.position.copy(this.camera.position).addScaledVector(camFwd, 34);
-      this.warpExitRing.lookAt(this.camera.position);
+      this.warpExitRing.position.copy(this.warpFrame.eye).addScaledVector(this.warpFrame.back, -34);
+      this.warpExitRing.lookAt(this.warpFrame.eye);
       this.warpExitUniforms.uProgress.value = ep;
       this.warpExitUniforms.uTime.value += dt;
 
       if (ep >= 1) {
         this.warpExitRing.visible = false;
+        this.warpBolts.visible = false;
+        this.warpBoltUniforms.uOpacity.value = 0;
+        if (this.atmoDiveFx) this.atmoDiveFx.group.visible = false;
         this.warpCosmos?.hide();
         this.warpRimLight.intensity = 0;
-        const wasHomeportInterior = this.warpTargetId === 'homeport-interior';
         this.warpState = 'idle';
         for (const m of this.warpGlowMats) m.emissiveIntensity = 0.72;
         this.shipGroup.position.copy(this.shipPos);
-        if (wasHomeportInterior) {
-          this.setCameraMode('cruise');
+        this.shipGroup.rotation.z = 0;
+        if (interior) {
+          this.setCameraMode('cruise', { rig: { yaw: 0, pitch: 0.08, dist: 14.5, side: 1.5 } });
           this.ringEntryBlend = 1.0;
         } else {
-          // 跃迁抵达新星系后自动平滑拉开到该星系专属全景构图 + 开场缓推镜头
-          this.setCameraMode('system', { smoothFromCurrent: true, withIntro: true });
+          this.#syncFlightStateAfterScriptedPose();
+          this.#revealSystem();
+          this.warpAnchor = null;
         }
       }
-    } else {
+    } else if (this.warpState === 'idle') {
       this.systemGroup.visible = this.cameraMode !== 'galaxy';
       this.warpRift.visible = false;
       this.warpExitRing.visible = false;
       this.warpBolts.visible = false;
       this.hyperspaceTunnel.visible = false;
-      this.warpHorizonCore.visible = false;
       this.warpBowShock.visible = false;
       this.warpCosmos?.hide();
       this.warpRimLight.intensity = 0;
@@ -7940,7 +8988,10 @@ export class ExploreScene {
     }
 
     this.camera.updateProjectionMatrix();
-    this.shipGroup.rotation.set(this.shipPitch, this.shipYaw, this.shipRoll, 'YXZ');
+    this.shipGroup.rotation.set(this.shipPitch, this.shipYaw, this.shipRoll + warpBank, 'YXZ');
+    if (this.warpRimLight.intensity > 0) {
+      this.shipGroup.localToWorld(this.warpRimLight.position.set(0, 3.5, -5.5));
+    }
 
     if (this.shieldUniforms) {
       this.shieldUniforms.uTime.value += dt;
@@ -7954,9 +9005,13 @@ export class ExploreScene {
       this.shieldMesh.visible = this.shieldUniforms.uAmbientRim.value > 0.01 || this.shieldUniforms.uPulse.value > 0.01;
     }
 
+    if (this.atmoDiveFx && !this.ringDive?.active) {
+      this.atmoDiveFx.group.visible = false;
+    }
     this.#updateWeaponEffects(dt);
+    const showShip = this.cameraMode !== 'bridge' && !this.carrierAtBerth;
     if (this.carrierModel) {
-      this.carrierModel.visible = this.cameraMode !== 'bridge' && !this.carrierAtBerth;
+      this.carrierModel.visible = showShip && !this.#stillCompiling(this.carrierPrograms);
     }
     if (this.interiorBridge) {
       const bridgeActive = this.cameraMode === 'bridge' && !this.carrierAtBerth;
@@ -8020,11 +9075,41 @@ export class ExploreScene {
       const thrustNorm = Math.min(1.0, Math.max(diveThrust, this._orbitalThrustBoost || 0, (Math.abs(this.flightSpeed) / 14.0) + (this.impulseLevel || 0) * 0.15));
       const tNow = this.clock.elapsedTime || 0;
       if (this.starshipRingPivot) {
-        // 外环三带作为精密刚体整体同步优雅旋转 + 温和微陀螺进动（100% 锁定三环相对净空，绝不动态穿模）
-        const ringSpin = 0.42 + thrustNorm * 0.95;
-        this.starshipRingPivot.rotation.y += dt * ringSpin;
-        this.starshipRingPivot.rotation.x = Math.sin(tNow * 0.85) * 0.09;
-        this.starshipRingPivot.rotation.z = Math.cos(tNow * 0.85) * 0.09;
+        const rotation = this.starshipRingPivot.rotation;
+        const motion = this.ribbonMotion ?? 'readable';
+        const motionDt = dt * (this.ribbonSpeed ?? 1.5);
+        this.ribbonMotionPhase = ((this.ribbonMotionPhase ?? 0) + motionDt) % (Math.PI * 40);
+        const phase = this.ribbonMotionPhase;
+        let spin = 0;
+        let tilt = 0;
+        if (motion === 'thrust') {
+          spin = 0.42 + thrustNorm * 0.95;
+          tilt = 0.09;
+        } else if (motion === 'cruise') spin = 0.32;
+        else if (motion === 'reverse') spin = -0.30;
+        else if (motion === 'oscillate') spin = 0.63 * Math.cos(phase * 0.9);
+        else if (motion === 'gyro') tilt = 0.23;
+        let pitch = Math.sin(phase * 0.85) * tilt;
+        let roll = Math.cos(phase * 0.85) * tilt;
+        if (motion === 'readable') {
+          spin = 0.24 + 0.26 * thrustNorm;
+          const pivot = this.starshipRingPivot;
+          this.ribbonViewDirection ??= new THREE.Vector3();
+          const view = pivot.parent.worldToLocal(this.ribbonViewDirection.copy(this.camera.position))
+            .sub(pivot.position).normalize();
+          const edgeOn = 1 - THREE.MathUtils.smoothstep(Math.abs(view.y), 0.20, 0.62);
+          const faceSign = view.y < 0 ? -1 : 1;
+          pitch = view.z * faceSign * edgeOn * 0.32;
+          roll = -view.x * faceSign * edgeOn * 0.32;
+        }
+        const blend = 1 - Math.exp(-dt * 4);
+        rotation.y += motionDt * spin;
+        rotation.x = THREE.MathUtils.lerp(rotation.x, pitch, blend);
+        rotation.z = THREE.MathUtils.lerp(rotation.z, roll, blend);
+      }
+      if (this.quasicrystalCoreParts?.filigreeStar?.visible) {
+        this.quasicrystalCoreParts.filigreeStar.rotation.y -= dt * (0.09 + thrustNorm * 0.16);
+        this.quasicrystalCoreParts.filigreeStar.userData?.updateThrust?.(thrustNorm, tNow);
       }
       if (this.quasicrystalCoreParts?.singularity) {
         const sPulse = 1.0 + 0.12 * Math.sin(tNow * (3.2 + thrustNorm * 3.8));
@@ -8032,13 +9117,13 @@ export class ExploreScene {
       }
       if (this.starshipCoreGlowMats) {
         for (const m of this.starshipCoreGlowMats) {
-          m.emissiveIntensity = 1.85 + thrustNorm * 0.95;
+          m.emissiveIntensity = (1.85 + thrustNorm * 0.95) * (this.ribbonCoreGlow ?? 1);
         }
       }
       if (this.starshipVertexFlares) {
         for (const vf of this.starshipVertexFlares) {
           const twinkle = 0.55 + 0.45 * Math.sin(tNow * 2.6 + vf.phase);
-          vf.sprite.material.opacity = 0.42 + twinkle * 0.46;
+          vf.sprite.material.opacity = (0.42 + twinkle * 0.46) * (this.quasicrystalCoreParts?.outer?.visible === false ? 0 : 1);
           const sc = 0.24 + twinkle * 0.10;
           vf.sprite.scale.set(sc, sc, 1);
         }
@@ -8117,18 +9202,19 @@ export class ExploreScene {
         && this.warpState === 'idle';
       let targetEntryBlend = 0;
       if (allowEntryCam && rShip < 2050 && absY < 760) {
-        const axialFactor = THREE.MathUtils.smoothstep(760, 155, absY);
-        const radialFactor = THREE.MathUtils.smoothstep(2050, 1480, rShip);
+        // 修正 smoothstep(x, min, max) 参数顺序：由远及近平滑渐入，消除跨界瞬间跳变
+        const axialFactor = 1.0 - THREE.MathUtils.smoothstep(absY, 155, 760);
+        const radialFactor = 1.0 - THREE.MathUtils.smoothstep(rShip, 1480, 2050);
         targetEntryBlend = Math.min(1, axialFactor * radialFactor);
-        // 环外逼近时聚焦 225.9 km 主地标；进入环内后沿圆周切线抬高视点，仰望拔地而起的 28,000 km 巨环天桥与对岸弧墙！
-        const landmarkLocal = new THREE.Vector3(1388.0, -12.41, 0.0);
+        // 环外逼近时柔顺引导望向主地标与港区方向；进入环内后以玩家机头朝向为主导，不强抢方向感
+        const landmarkLocal = new THREE.Vector3(1388.0, -16.5, 0.0);
         let inwardLookLocal = landmarkLocal;
         if (inAirNow) {
           const theta = Math.atan2(shipInRing.z, shipInRing.x);
-          const lookTheta = theta + 0.16;
+          const lookTheta = theta + 0.08;
           inwardLookLocal = new THREE.Vector3(
             Math.cos(lookTheta) * 1368.0,
-            -8.0,
+            shipInRing.y * 0.75,
             Math.sin(lookTheta) * 1368.0,
           );
         }
@@ -8183,7 +9269,7 @@ export class ExploreScene {
         for (const ob of this.orbitBodies) {
           const isMoon = Boolean(ob.parentItem);
           if ((pass === 0 && isMoon) || (pass === 1 && !isMoon)) continue;
-          if (ob.holdStart && this.cameraMode !== 'system' && this.timeScale <= 1) continue;
+          if (ob.holdStart && !isMacroView && this.timeScale <= 1) continue;
           const prevPos = ob.item.mesh.position.clone();
           ob.M = (ob.M + ob.omega * orbitDt) % (Math.PI * 2);
           const nextPos = solveKepler(ob);
@@ -8195,7 +9281,15 @@ export class ExploreScene {
           if (ob.item.mesh.userData?.sunDir && !ob.item.mesh.userData.fixedSun) {
             ob.item.mesh.userData.sunDir.copy(ob.center).sub(nextPos).normalize();
           }
-          if (this.lockedWonderId === ob.item.spec.id && this.warpState === 'idle' && !this.diveState?.active) {
+          // During the approach the normal tracking path is suspended. Carry
+          // the moving berth, camera and aim together until cruise takes over.
+          const dive = this.diveState;
+          if (dive?.active && dive.followFacility === ob.item.mesh) {
+            const delta = prevPos.subVectors(nextPos, prevPos);
+            dive.endShipPos.add(delta);
+            dive.endCamPos.add(delta);
+            dive.endLook.add(delta);
+          } else if (this.lockedWonderId === ob.item.spec.id && this.warpState === 'idle' && !dive?.active) {
             lockedDelta.copy(nextPos).sub(prevPos);
           }
         }
@@ -8205,11 +9299,15 @@ export class ExploreScene {
         this.shipGroup.position.copy(this.shipPos);
         this.camera.position.add(lockedDelta);
         this._camLookTarget.add(lockedDelta);
+        if (this.colonyView?.followId && this.colonyView.followId === this.lockedWonderId) {
+          this.colonyView.position.add(lockedDelta);
+          this.colonyView.target.add(lockedDelta);
+        }
       }
     }
 
-    // 动态天文现象：深空流星雨 / 掠星火球尾迹
-    if (this.systemGroup.visible && this.meteorTracks.length > 0) {
+    // 动态天文现象：深空流星雨 / 掠星火球尾迹（仅近景显示，星系全景隐藏防杂乱白线）
+    if (this.systemGroup.visible && !isMacroView && this.meteorTracks.length > 0) {
       const mScale = Math.max(0.4, Math.min(4.0, this.timeScale || 1));
       for (const mt of this.meteorTracks) {
         mt.phase = (mt.phase + mt.speed * dt * mScale) % 1.0;
@@ -8222,33 +9320,25 @@ export class ExploreScene {
           mt.mesh.visible = false;
         }
       }
+    } else if (this.meteorTracks.length > 0) {
+      for (const mt of this.meteorTracks) mt.mesh.visible = false;
     }
 
-    for (const sh of this.shuttleTracks) {
-      sh.phase = (((sh.phase + sh.speed * dt) % 1.0) + 1.0) % 1.0;
-      const t = sh.phase;
-      if (sh.citadelWard) {
-        sh.mesh.position.set(
-          sh.originX + sh.dirX * t + sh.tanX * sh.laneOffset,
-          sh.originY + sh.dirY * t + 1.6,
-          sh.originZ + sh.dirZ * t + sh.tanZ * sh.laneOffset,
-        );
-        sh.mesh.lookAt(
-          sh.originX + sh.dirX * (t + (sh.speed > 0 ? 0.08 : -0.08)) + sh.tanX * sh.laneOffset,
-          sh.originY + sh.dirY * (t + (sh.speed > 0 ? 0.08 : -0.08)) + 1.6,
-          sh.originZ + sh.dirZ * (t + (sh.speed > 0 ? 0.08 : -0.08)) + sh.tanZ * sh.laneOffset,
-        );
-      } else {
+    if (!isMacroView && this.systemGroup.visible) {
+      for (const sh of this.shuttleTracks) {
+        if (sh.mesh) sh.mesh.visible = true;
+        sh.phase = (((sh.phase + sh.speed * dt) % 1.0) + 1.0) % 1.0;
+        const t = sh.phase;
         sh.mesh.position.set(14 + t * 44, -1.5 - t * 3.5 + sh.laneOffset * 0.25, 14 + t * 32 + sh.laneOffset);
       }
+    } else {
+      for (const sh of this.shuttleTracks) if (sh.mesh) sh.mesh.visible = false;
     }
 
-    if (this.currentSystemId === 'imperial-core' && this.systemGroup.visible) {
+    if (this.currentSystemId === 'imperial-core' && this.systemGroup.visible && !isMacroView) {
       this.#updateColonyTraffic(dt);
-    }
-
-    for (const dItem of this.distanceUniforms) {
-      dItem.uniform.value = Math.max(1, this.camera.position.distanceTo(dItem.pos) - (dItem.radius || 0));
+    } else if (this.trafficAgents?.length) {
+      for (const a of this.trafficAgents) if (a.mesh) a.mesh.visible = false;
     }
 
     // Phase D：每帧驱动活体动态大气（云层、地平线散射晕、磁极极光、地表云影）与时空凹陷网格
@@ -8270,6 +9360,49 @@ export class ExploreScene {
       }
     }
 
+    if (this.spaceportTraffic) {
+      const showPortTraffic = this.systemGroup.visible
+        && !isMacroView
+        && this.camera.position.distanceTo(this._spaceportAnchor) < 520;
+      this.spaceportTraffic.group.visible = showPortTraffic;
+      if (showPortTraffic) {
+        this.spaceportTraffic.update(dt, this.clock.elapsedTime);
+      }
+    }
+    if (this.ringWondersPhenomena) {
+      const ringSurfDist = Number.isFinite(this.ringLodState?.camDist) ? this.ringLodState.camDist : 9999;
+      const forceRingShow = Boolean(this.ringRailTour?.active);
+      const showRingWonders = this.systemGroup.visible && !isMacroView && (forceRingShow || ringSurfDist <= 680);
+      const showRingMicroFx = this.systemGroup.visible && !isMacroView && (forceRingShow || ringSurfDist <= 340);
+      this.ringWondersPhenomena.group.visible = showRingWonders;
+      if (this.ringAirMotes) this.ringAirMotes.visible = showRingMicroFx;
+      if (this.ringInnerWarpBeacon) this.ringInnerWarpBeacon.visible = showRingMicroFx;
+      if (this.resonanceController?.group) this.resonanceController.group.visible = showRingMicroFx;
+      if (showRingWonders) {
+        this.ringWondersPhenomena.update(dt, this.clock.elapsedTime);
+      }
+    }
+    // 远距高光衰减：Elysanthem 准晶核心光晕与点光源按相机距离自然减弱，远处温和克制、近处璀璨
+    if (this._elysanthemHaloRef && this.systemGroup.visible) {
+      const dEly = this.camera.position.distanceTo(this._elysanthemHaloRef.anchor);
+      const atten = THREE.MathUtils.clamp(1.0 - THREE.MathUtils.smoothstep(dEly, 240, 980), 0.0, 1.0);
+      this._elysanthemHaloRef.halo.visible = !isMacroView && atten > 0.03;
+      this._elysanthemHaloRef.halo.scale.setScalar(0.45 + 0.55 * atten);
+      this._elysanthemHaloRef.light.intensity = isMacroView ? 0 : 2.2 * atten;
+    }
+    if (this._ringMegaKeyLight && this._ringMegaBounceLight && this._ringMegaWarmRim) {
+      const tod = this.ringRailTour?.active ? this.ringRailTour.getTimeOfDaySpec?.() : null;
+      const todRate = 1 - Math.exp(-Math.min(0.1, rawDt) * 3.8);
+      this._ringTodColorTmp.setHex(tod ? tod.keyColor : 0xfff1d6);
+      this._ringMegaKeyLight.color.lerp(this._ringTodColorTmp, todRate);
+      this._ringMegaKeyLight.intensity = THREE.MathUtils.lerp(this._ringMegaKeyLight.intensity, tod ? tod.keyIntensity : 1.55, todRate);
+      this._ringTodColorTmp.setHex(tod ? tod.bounceColor : 0x4b94e0);
+      this._ringMegaBounceLight.color.lerp(this._ringTodColorTmp, todRate);
+      this._ringMegaBounceLight.intensity = THREE.MathUtils.lerp(this._ringMegaBounceLight.intensity, tod ? tod.bounceIntensity : 0.52, todRate);
+      this._ringTodColorTmp.setHex(tod ? tod.rimColor : 0xffcb78);
+      this._ringMegaWarmRim.color.lerp(this._ringTodColorTmp, todRate);
+      this._ringMegaWarmRim.intensity = THREE.MathUtils.lerp(this._ringMegaWarmRim.intensity, tod ? tod.rimIntensity : 0.92, todRate);
+    }
     if (this.galaxyGroup.visible && this.galaxySpinGroup) {
       this.galaxySpinGroup.rotation.y += dt * 0.016;
     }
@@ -8278,16 +9411,132 @@ export class ExploreScene {
     let desiredLook;
     let snapDive = false;
     let ringDiveUp = null;
-    if (this.telescopeTarget && this.warpState === 'idle') {
+    let railTourFov = null;
+    if (this.warpState !== 'idle') {
+      desiredCamPos = this.warpFrame.eye;
+      desiredLook = this.warpFrame.look;
+      snapDive = true;
+    } else if (this.telescopeTarget) {
       // 深空望远镜凝视观测：保持当前相机位置，平滑转向选中的河外深空天体并拉近焦距
       desiredCamPos = this.camera.position.clone();
       desiredLook = this.camera.position.clone().addScaledVector(this.telescopeTarget.dir, 1200);
+    } else if (this.ringRailTour?.active && this.homeportRingRoot && this.warpState === 'idle') {
+      const prevLm = this.ringRailTour.getState().landmarkTitle;
+      const railPose = this.ringRailTour.update(Math.min(0.1, rawDt), this.homeportRingRoot);
+      if (railPose) {
+        desiredCamPos = railPose.camPos;
+        desiredLook = railPose.camLook;
+        ringDiveUp = railPose.camUp;
+        railTourFov = railPose.fov;
+        this._lastRailTourFov = railPose.fov;
+        snapDive = true;
+        if (railPose.craftMode === 'ship' && railPose.shipWorldPos && railPose.shipWorldQuat) {
+          this.shipGroup.visible = true;
+          this.shipPos.copy(railPose.shipWorldPos);
+          this.shipGroup.position.copy(railPose.shipWorldPos);
+          this.shipGroup.quaternion.copy(railPose.shipWorldQuat);
+          this.flightAttitude.copy(railPose.shipWorldQuat);
+          this.shipForward.set(0, 0, -1).applyQuaternion(this.flightAttitude);
+        } else {
+          this.shipGroup.visible = false;
+        }
+        if (this.ringCityGroup) this.ringCityGroup.visible = true;
+        if (this.ringTrafficGroup) this.ringTrafficGroup.visible = true;
+      }
+      if (this.ringRailTour.getState().landmarkTitle !== prevLm) {
+        this.onStateChange?.(this.getStatus());
+      }
+    } else if (this.voyagerTour?.isActive() && this.warpState === 'idle') {
+      this.systemGroup.visible = true;
+      this.shipGroup.visible = true;
+      const vt = this.voyagerTour.update(rawDt);
+      if (vt && vt.active) {
+        this.shipPos.copy(vt.shipPos);
+        this.shipGroup.position.copy(vt.shipPos);
+        this.shipGroup.quaternion.copy(vt.shipQuaternion);
+        this.previousFlightPos.copy(vt.shipPos);
+        this.flightRenderOffset.set(0, 0, 0);
+        this.shipYaw = vt.shipYaw;
+        this.shipPitch = vt.shipPitch;
+        this.shipRoll = vt.shipRoll;
+        this.shipForward.copy(vt.shipForward);
+        desiredCamPos = vt.cameraPos;
+        desiredLook = vt.cameraLookAt;
+        this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, vt.cameraFov, 1 - Math.exp(-rawDt * 6));
+        this.camera.updateProjectionMatrix();
+        snapDive = true;
+      }
+    } else if (this.intraWarp?.active && this.warpState === 'idle') {
+      const iw = this.intraWarp;
+      iw.t = Math.min(iw.dur, iw.t + Math.min(0.08, rawDt));
+      const u = iw.t / iw.dur;
+      // S 型超光速加速度曲线：起步蓄力 -> 中段超高速掠过沿途行星/恒星 -> 末端震撼骤停制动
+      const ease = u < 0.5
+        ? 4 * u * u * u
+        : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      const speedEnv = Math.sin(u * Math.PI);
+
+      const curPos = iw.curve.getPointAt(ease);
+      const tan = iw.curve.getTangentAt(Math.min(0.999, ease)).normalize();
+      this.shipPos.copy(curPos);
+      this.shipGroup.position.copy(curPos);
+      this.previousFlightPos.copy(curPos);
+      this.flightRenderOffset.set(0, 0, 0);
+      this.shipYaw = Math.atan2(-tan.x, -tan.z);
+      this.shipPitch = Math.asin(THREE.MathUtils.clamp(tan.y, -0.82, 0.82));
+      this.shipRoll = Math.sin(u * Math.PI * 2.0) * 0.14 * speedEnv;
+      this.shipGroup.rotation.set(this.shipPitch, this.shipYaw, this.shipRoll, 'YXZ');
+      this.flightEuler.set(this.shipPitch, this.shipYaw, this.shipRoll, 'YXZ');
+      this.flightAttitude.setFromEuler(this.flightEuler);
+      this.shipForward.copy(tan);
+
+      // 保持 systemGroup 100% 可见，让星系内其他行星、卫星、巨环与恒星以真实 3D 透视从飞船两侧呼啸掠过！
+      this.systemGroup.visible = true;
+      for (const m of this.warpGlowMats) m.emissiveIntensity = 1.5 + speedEnv * 2.2;
+      if (this.starshipRingPivot) this.starshipRingPivot.rotation.y += rawDt * (2.2 + speedEnv * 5.2);
+      if (this.warpBolts && this.warpBoltUniforms) {
+        this.warpBolts.visible = speedEnv > 0.08;
+        this.warpBolts.position.copy(curPos);
+        this.warpBolts.quaternion.copy(this.flightAttitude);
+        this.warpBoltUniforms.uOpacity.value = speedEnv * 0.44;
+      }
+      if (this.atmoDiveFx) {
+        this.atmoDiveFx.group.visible = speedEnv > 0.12 && this.cameraMode !== 'bridge';
+        this.atmoDiveFx.shockU.uTime.value = this.clock.elapsedTime || 0;
+        this.atmoDiveFx.trailU.uTime.value = this.clock.elapsedTime || 0;
+        this.atmoDiveFx.shockU.uIntensity.value = speedEnv * 0.58;
+        this.atmoDiveFx.trailU.uIntensity.value = speedEnv * 0.92;
+      }
+
+      const warpCamDist = 14.5 + speedEnv * 8.5;
+      const shake = speedEnv * 0.045;
+      desiredCamPos = curPos.clone()
+        .addScaledVector(tan, -warpCamDist)
+        .addScaledVector(this.worldUp, 2.2 - speedEnv * 0.5)
+        .add(new THREE.Vector3((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake, 0));
+      desiredLook = curPos.clone().addScaledVector(tan, 85.0);
+      this.camera.fov = THREE.MathUtils.lerp(46.5, 78.0, Math.pow(speedEnv, 0.85));
+      this.camera.updateProjectionMatrix();
+      snapDive = true;
+
+      if (iw.t >= iw.dur) {
+        this.intraWarp = null;
+        if (this.warpBolts) this.warpBolts.visible = false;
+        if (this.warpBoltUniforms) this.warpBoltUniforms.uOpacity.value = 0;
+        if (this.atmoDiveFx) this.atmoDiveFx.group.visible = false;
+        for (const m of this.warpGlowMats) m.emissiveIntensity = 0.72;
+        this.#syncFlightStateAfterScriptedPose();
+        if (this.cameraMode !== 'bridge') this.setCameraMode('chase', { dist: 16.5 });
+        this.#beginDiveExitTransition(0.95);
+        this.onStateChange?.(this.getStatus());
+      }
     } else if (this.ringDive?.active && this.homeportRingRoot && this.warpState === 'idle') {
       if (!this.ringDive.paused) {
         this.ringDive.u = Math.min(1.0, this.ringDive.u + Math.min(0.12, rawDt) / this.ringDive.dur);
       }
       const pose = this.#evalRingDive(this.ringDive.mode || 'high-to-low', this.ringDive.u);
       this.ringDive.r = pose.r;
+      this.ringDive.y = pose.y ?? 0;
       this._ringDiveThrustBoost = pose.thrustBoost;
       this.#applyRingDivePose(pose);
       if (this.cameraMode === 'bridge') {
@@ -8312,16 +9561,18 @@ export class ExploreScene {
         snapDive = Boolean(this.ringDive.paused);
       }
       if (!this.ringDive.paused && this.ringDive.u >= 1.0) {
-        // 无感接管退出：保留飞船当前世界位置与切向巡航速度，绝不硬重置相机角度或 camera.up，启动 2.2s 平滑过渡！
-        this.ringDive.active = false;
-        this.shipRoll = 0;
-        this.shipManualRoll = 0;
-        const cruiseSpd = this.impulseSpeeds?.[2] ?? 18;
-        this.impulseLevel = 2;
-        this.flightController?.setImpulseLevel(2);
-        this.flightSpeed = cruiseSpd;
-        this.flightVelocity.copy(pose.fwdWorld).multiplyScalar(cruiseSpd);
-        this.#beginDiveExitTransition(2.2);
+        // 天穹俯冲贴地拉平后不再突然停下：无缝衔接环上星舰低空直飞，持续沿着 28,000 km 大地绕环巡航！
+        const endTheta = pose.theta ?? 0;
+        if (this.ringDive) this.ringDive.active = false;
+        this.#syncFlightStateAfterScriptedPose();
+        if (this.ringRailTour && this.homeportRingRoot) {
+          this.ringRailTour.start({ routeId: 'equator-express', craftMode: 'ship' });
+          this.ringRailTour.theta = endTheta;
+          this.ringRailTour.viewMode = 'aerial';
+        } else {
+          if (this.cameraMode !== 'bridge') this.setCameraMode('chase', { dist: 16.5 });
+          this.#beginDiveExitTransition(1.25);
+        }
         this.onStateChange?.(this.getStatus());
       }
     } else if (this.wonderDive?.active && this.warpState === 'idle') {
@@ -8357,19 +9608,15 @@ export class ExploreScene {
           desiredCamPos = pose.camWorld;
           desiredLook = pose.lookWorld;
           ringDiveUp = pose.camUpWorld;
-          snapDive = Boolean(this.wonderDive.paused);
+          snapDive = this.wonderDive.mode === 'dyson-weave' || Boolean(this.wonderDive.paused);
         }
         if (!this.wonderDive.paused && this.wonderDive.u >= 1.0) {
+          // 场景跟随结束后彻底同步物理状态并平稳悬停在安全轨道，切回干净追尾视角，彻底根除卡住与闪烁
           this.wonderDive.active = false;
           this.wonderDive.bodyId = null;
-          this.shipRoll = 0;
-          this.shipManualRoll = 0;
-          const cruiseSpd = this.impulseSpeeds?.[2] ?? 18;
-          this.impulseLevel = 2;
-          this.flightController?.setImpulseLevel(2);
-          this.flightSpeed = cruiseSpd;
-          this.flightVelocity.copy(pose.fwdWorld).multiplyScalar(cruiseSpd);
-          this.#beginDiveExitTransition(2.2);
+          this.#syncFlightStateAfterScriptedPose();
+          if (this.cameraMode !== 'bridge') this.setCameraMode('chase', { dist: 16.5 });
+          this.#beginDiveExitTransition(1.25);
           this.onStateChange?.(this.getStatus());
         }
       } else {
@@ -8402,7 +9649,7 @@ export class ExploreScene {
       // 可交互纯享摄影赏析模式：支持滚轮调距 (2.8..18.0) 与拖拽微调，松手后在玩家角度基础上极轻柔慢速自转
       this.scenicAutoPhase += dt * 0.08;
       const orbitA = this.shipYaw + this.scenicYaw + this.scenicAutoPhase;
-      const dist = THREE.MathUtils.clamp(this.scenicDist || 4.6, 2.8, 18.0);
+      const dist = THREE.MathUtils.clamp(this.scenicDist || 6.8, 1.5, 28.0);
       const cp = Math.cos(this.scenicPitch);
       desiredCamPos = new THREE.Vector3(
         this.shipPos.x + Math.sin(orbitA) * cp * dist,
@@ -8430,8 +9677,8 @@ export class ExploreScene {
       ringDiveUp = new THREE.Vector3(0, 1, 0).applyQuaternion(this.shipGroup.quaternion).normalize();
       snapDive = true;
     } else if (this.cameraMode === 'galaxy' && this.warpState === 'idle') {
-      // 河系宏观 3D 俯瞰（360° 自由环绕四旋臂银河系 + 滚轮缩放）
-      const r = this.galOrbitDist;
+      // 河系宏观 3D 俯瞰（360° 自由环绕棒旋银河系 + 滚轮缩放）
+      const r = this.galOrbitDist * this.#galaxyFraming();
       const cp = Math.cos(this.galOrbitPitch);
       desiredCamPos = new THREE.Vector3(
         Math.sin(this.galOrbitYaw) * cp * r,
@@ -8440,41 +9687,106 @@ export class ExploreScene {
       );
       desiredLook = new THREE.Vector3(0, 0, 0);
     } else if (this.cameraMode === 'system' && this.warpState === 'idle') {
-      // 整个星系全景 3D 高空俯瞰 + 开场电影感缓推运镜（用户拖拽/滚轮即刻交还控制）
-      if (this.sysIntro.active) {
-        const si = this.sysIntro;
-        si.t = Math.min(si.dur, si.t + dt);
-        const u = si.t / si.dur;
-        const ease = 1 - Math.pow(1 - u, 3);
-        this.sysOrbitYaw = THREE.MathUtils.lerp(si.fromYaw, si.toYaw, ease);
-        this.sysOrbitPitch = THREE.MathUtils.lerp(si.fromPitch, si.toPitch, ease);
-        this.sysOrbitDist = THREE.MathUtils.lerp(si.fromDist, si.toDist, ease);
-        if (si.t >= si.dur) si.active = false;
-      }
+      const si = this.sysIntro;
       const c = this.sysOrbitCenter;
-      const r = this.sysOrbitDist;
-      const cp = Math.cos(this.sysOrbitPitch);
-      desiredCamPos = new THREE.Vector3(
-        c.x + Math.sin(this.sysOrbitYaw) * cp * r,
-        c.y + Math.sin(this.sysOrbitPitch) * r,
-        c.z + Math.cos(this.sysOrbitYaw) * cp * r,
-      );
-      desiredLook = c.clone();
+      if (si.active) si.t = Math.min(si.dur, si.t + dt);
+      if (si.active && si.anchor) {
+        this.warpFrame.reveal(si.t / si.dur, si.anchor, c);
+        desiredCamPos = this.warpFrame.eye;
+        desiredLook = this.warpFrame.look;
+        const orbit = this.warpFrame.orbit;
+        this.sysOrbitYaw = orbit.theta;
+        this.sysOrbitPitch = Math.PI / 2 - orbit.phi;
+        this.sysOrbitDist = orbit.radius;
+        snapDive = true;
+      } else {
+        if (si.active) {
+          const ease = 1 - Math.pow(1 - si.t / si.dur, 3);
+          this.sysOrbitYaw = THREE.MathUtils.lerp(si.fromYaw, si.toYaw, ease);
+          this.sysOrbitPitch = THREE.MathUtils.lerp(si.fromPitch, si.toPitch, ease);
+          this.sysOrbitDist = THREE.MathUtils.lerp(si.fromDist, si.toDist, ease);
+        }
+        desiredCamPos = new THREE.Vector3().setFromSphericalCoords(
+          this.sysOrbitDist, Math.PI / 2 - this.sysOrbitPitch, this.sysOrbitYaw,
+        ).add(c);
+        desiredLook = c;
+      }
+      if (si.active && si.t >= si.dur) si.active = false;
     } else if (this.currentSystemId === 'imperial-core' && this.colonyView && this.cameraMode === 'cruise' && this.warpState === 'idle') {
       desiredCamPos = this.colonyView.position;
       desiredLook = this.colonyView.target;
     } else if (this.currentSystemId === 'imperial-core' && this.colonyShotOverride === 'wide' && this.warpState === 'idle') {
-      // 镜头 A：帝国核心五悬臂神堡广角全景（完整收纳入云白金主塔、悬浮护盾环、往返舰队与都市星）
+      // 镜头 A：帝国核心中转基地广角全景
       desiredCamPos = new THREE.Vector3(-52, 26, 54);
       desiredLook = new THREE.Vector3(12, 16, -152);
     } else if (this.currentSystemId === 'imperial-core' && undockCam && this.warpState === 'idle') {
-      // 镜头 C：旗舰出港三段联动镜头（泊位净空开口离泊 -> 侧后掠影加速 -> 拉远交还操控）
+      // 帝国核心出航镜头，追尾落位正对中转基地
       desiredCamPos = undockCam.camGoalPos;
       desiredLook = undockCam.camGoalLook;
+    } else if (this.shipCloseInspect && this.warpState === 'idle') {
+      // 「完全靠近 · 微距鉴赏」模式：严格对心、360° 无回正自由环绕，支持贴近至 0.32u 直视准晶星核；按下推进键自动退出
+      if (input.forward || input.back || input.left || input.right || this.impulseLevel > 0) {
+        this.shipCloseInspect = false;
+        this.onStateChange?.(this.getStatus());
+      }
+      const d = THREE.MathUtils.clamp(this.closeInspectDist || 1.08, 0.32, 12.0);
+      const orbitYaw = this.shipYaw + (this.closeInspectYaw || 0);
+      const orbitPitch = THREE.MathUtils.clamp(this.closeInspectPitch || 0.24, -1.46, 1.46);
+      const cp = Math.cos(orbitPitch);
+      desiredCamPos = new THREE.Vector3(
+        this.shipPos.x + Math.sin(orbitYaw) * cp * d,
+        this.shipPos.y + Math.sin(orbitPitch) * d,
+        this.shipPos.z + Math.cos(orbitYaw) * cp * d,
+      ).add(this.flightRenderOffset);
+      desiredLook = this.shipPos.clone().add(this.flightRenderOffset);
+    } else if (this.cameraMode === 'chase' && this.warpState === 'idle') {
+      // 固定第三人称追尾视角：支持超近距平滑对心贴近飞船，中远距稳固锚定在正后上方
+      const isSteering = Boolean(input.forward || input.back || input.left || input.right || input.up || input.down
+        || input.yawLeft || input.yawRight || input.pitchUp || input.pitchDown);
+      this._chaseLookIdle = (this._chaseLookIdle || 0) + dt;
+      if (this._chaseLookIdle > (isSteering ? 0.45 : 1.35)) {
+        const recenter = 1 - Math.exp(-dt * (isSteering ? 5.5 : 3.2));
+        this.chaseLookYaw = THREE.MathUtils.lerp(this.chaseLookYaw || 0, 0, recenter);
+        this.chaseLookPitch = THREE.MathUtils.lerp(this.chaseLookPitch || 0, 0, recenter);
+        if (Math.abs(this.chaseLookYaw) < 0.002) this.chaseLookYaw = 0;
+        if (Math.abs(this.chaseLookPitch) < 0.002) this.chaseLookPitch = 0;
+      }
+      const shipFwd = this.shipForward.clone().normalize();
+      const shipUpLocal = new THREE.Vector3(0, 1, 0).applyQuaternion(this.flightAttitude).lerp(this.worldUp, 0.62).normalize();
+      const shipRightLocal = new THREE.Vector3().crossVectors(shipFwd, shipUpLocal);
+      if (shipRightLocal.lengthSq() < 1e-4) shipRightLocal.set(1, 0, 0);
+      else shipRightLocal.normalize();
+      const orthoUp = new THREE.Vector3().crossVectors(shipRightLocal, shipFwd).normalize();
+
+      const lookDir = shipFwd.clone();
+      if (this.chaseLookYaw) {
+        lookDir.applyAxisAngle(orthoUp, this.chaseLookYaw);
+      }
+      if (this.chaseLookPitch) {
+        const pitchAxis = new THREE.Vector3().crossVectors(lookDir, orthoUp).normalize();
+        lookDir.applyAxisAngle(pitchAxis, -this.chaseLookPitch);
+      }
+      lookDir.normalize();
+
+      const speedPull = THREE.MathUtils.clamp(this.flightSpeed / 28, 0, 1) * 3.8;
+      const effDist = (this.chaseDist || 19.5) + speedPull;
+      const ultraClose = THREE.MathUtils.smoothstep(effDist, 0.72, 4.8);
+      const closeFactor = THREE.MathUtils.smoothstep(effDist, 2.8, 12.0);
+      const camHeight = THREE.MathUtils.lerp(0.05, THREE.MathUtils.lerp(0.45, Math.max(2.6, effDist * 0.21), closeFactor), ultraClose);
+      const lookAhead = THREE.MathUtils.lerp(0.0, THREE.MathUtils.lerp(4.0, 54.0, closeFactor), ultraClose);
+      const lookUp = THREE.MathUtils.lerp(0.0, THREE.MathUtils.lerp(0.18, 1.4, closeFactor), ultraClose);
+      desiredCamPos = this.shipPos.clone()
+        .addScaledVector(lookDir, -effDist)
+        .addScaledVector(orthoUp, camHeight)
+        .add(this.flightRenderOffset);
+      desiredLook = this.shipPos.clone()
+        .addScaledVector(shipFwd, lookAhead)
+        .addScaledVector(orthoUp, lookUp)
+        .add(this.flightRenderOffset);
     } else if (this.cameraMode === 'flyby' && !this.flybyManual && this.warpState === 'idle') {
       this.flybyTime += dt;
       if (this.currentSystemId === 'imperial-core') {
-        // 镜头 B：港内侧向横向掠过（近景客运蓝框港门 -> 中景五悬臂峡谷摩天灯海与高耸白金塔 -> 远景都市星）
+        // 镜头 B：港内侧向横向掠过（近景船队、中景居住环、远景都市星）
         const pT = Math.min(this.flybyTime, 8.0) / 8.0;
         desiredCamPos = new THREE.Vector3(-90 + pT * 46, 22 + pT * 5, -72 - pT * 10);
         desiredLook = new THREE.Vector3(-42 + pT * 34, 18 - pT * 1.0, -148);
@@ -8488,10 +9800,10 @@ export class ExploreScene {
         desiredLook = new THREE.Vector3(this.shipPos.x - Math.sin(this.shipYaw) * 10, this.shipPos.y + 0.6, this.shipPos.z - Math.cos(this.shipYaw) * 10);
       }
     } else if (this.currentSystemId === 'imperial-core' && Math.abs(this.camYawOffset - 0.36) < 0.01 && Math.abs(this.shipYaw + 0.20) < 0.02 && this.warpState === 'idle') {
-      // 帝国核心默认稳态黄金三角巡航（仰收整座双倍白金主塔与五悬臂神堡）
+      // 帝国核心默认稳态黄金三角巡航（收纳基地和都市星）
       desiredCamPos = new THREE.Vector3(this.shipPos.x + 6.8, this.shipPos.y + 3.8, this.shipPos.z + 24.5);
       desiredLook = new THREE.Vector3(this.shipPos.x + 8.5, this.shipPos.y + 10.5, this.shipPos.z - 68.0);
-    } else if (this.currentSystemId === 'carina-pillars' && Math.abs(this.camYawOffset) < 0.01 && Math.abs(this.shipYaw + 0.34) < 0.01 && (this.warpState === 'idle' || this.warpState === 'exit')) {
+    } else if (this.currentSystemId === 'carina-pillars' && Math.abs(this.camYawOffset) < 0.01 && Math.abs(this.shipYaw + 0.34) < 0.01 && this.warpState === 'idle') {
       // 带环巨星长焦抵达构图：侧后视角舰体左下暗空，巨星与斜环占中右侧半幅至三分之二，冰卫星前景右下
       desiredCamPos = new THREE.Vector3(this.shipPos.x + 2.8, this.shipPos.y + 2.2, this.shipPos.z + 23.0);
       desiredLook = new THREE.Vector3(this.shipPos.x + 26.5, this.shipPos.y + 4.2, this.shipPos.z - 105.0);
@@ -8507,35 +9819,44 @@ export class ExploreScene {
       const thrustVib = (!precision && this.warpState === 'idle' && this.impulseLevel >= 2)
         ? Math.sin(this.clock.elapsedTime * 34.0) * 0.018 * (this.impulseLevel - 1)
         : 0;
-      const sideBias = this.cruiseSideBias ?? 2.6;
+      const ultraClose = THREE.MathUtils.smoothstep(this.camDist, 0.72, 4.6);
+      const closeScale = THREE.MathUtils.smoothstep(this.camDist, 2.6, 11.0);
+      const sideBias = (this.cruiseSideBias ?? 2.6) * closeScale * ultraClose;
+      const baseH = (this.carrierAtBerth ? 0.73 : 1.65) * THREE.MathUtils.lerp(0.24, 1.0, closeScale) * ultraClose;
       desiredCamPos = new THREE.Vector3(
-        this.shipPos.x - fwdX * Math.cos(this.camPitch) * this.camDist + rightX * (sideBias + bankLag),
-        this.shipPos.y + Math.sin(this.camPitch) * this.camDist + (this.carrierAtBerth ? 0.73 : 1.65) + thrustVib,
-        this.shipPos.z - fwdZ * Math.cos(this.camPitch) * this.camDist + rightZ * (sideBias + bankLag),
+        this.shipPos.x - fwdX * Math.cos(this.camPitch) * this.camDist + rightX * (sideBias + bankLag * closeScale),
+        this.shipPos.y + Math.sin(this.camPitch) * this.camDist + baseH + thrustVib,
+        this.shipPos.z - fwdZ * Math.cos(this.camPitch) * this.camDist + rightZ * (sideBias + bankLag * closeScale),
       );
-      const lookAhead = precision ? 14 : 46;
+      const lookAhead = (precision ? 14 : THREE.MathUtils.lerp(3.5, 46, closeScale)) * ultraClose;
+      const lookYOff = (precision ? 0.38 : 3.8) * THREE.MathUtils.lerp(0.08, 1.0, closeScale) * ultraClose;
       desiredLook = new THREE.Vector3(
-        this.shipPos.x + fwdX * lookAhead + rightX * (sideBias * 0.9 - bankLag * 0.6),
-        this.shipPos.y + (precision ? 0.38 : 3.8) + this.shipForward.y * lookAhead,
-        this.shipPos.z + fwdZ * lookAhead + rightZ * (sideBias * 0.9 - bankLag * 0.6),
+        this.shipPos.x + fwdX * lookAhead + rightX * (sideBias * 0.9 - bankLag * 0.6 * closeScale),
+        this.shipPos.y + lookYOff + this.shipForward.y * lookAhead,
+        this.shipPos.z + fwdZ * lookAhead + rightZ * (sideBias * 0.9 - bankLag * 0.6 * closeScale),
       ).add(this.flightRenderOffset);
       desiredCamPos.add(this.flightRenderOffset);
 
-      // 「入环震撼视角」电影级巨物仰拍构图：压低机位将星舰作为精致小比例前景，镜头越过星舰仰望 6,000 km 宏伟巨环与漫天倒悬都市！
+      // 「入环震撼视角」：以玩家飞船前进方向为主导并让飞船稳居前景，柔和叠加广角巨物构图，绝不强抢驾驶方向感
       if (this.ringEntryBlend > 0.01 && ringEntryAimWorld) {
         const toRing = ringEntryAimWorld.clone().sub(this.shipPos).normalize();
         const refUp = ringEntryUpWorld || this.worldUp;
-        const sideDir = new THREE.Vector3().crossVectors(toRing, refUp).normalize();
-        const localUp = new THREE.Vector3().crossVectors(sideDir, toRing).normalize();
+        const guideWeight = this.ringEntryInAir ? 0.16 : 0.42;
+        const blendedDir = this.shipForward.clone().lerp(toRing, guideWeight).normalize();
+        const sideDir = new THREE.Vector3().crossVectors(blendedDir, refUp);
+        if (sideDir.lengthSq() < 1e-4) sideDir.copy(this.shipRight);
+        else sideDir.normalize();
+        const localUp = new THREE.Vector3().crossVectors(sideDir, blendedDir).normalize();
         const aweCamPos = this.shipPos.clone()
-          .addScaledVector(toRing, -10.5)
-          .addScaledVector(sideDir, 2.2)
-          .addScaledVector(localUp, -1.2);
+          .addScaledVector(blendedDir, -11.8)
+          .addScaledVector(sideDir, 1.4)
+          .addScaledVector(localUp, 1.6);
         const aweLook = this.shipPos.clone()
-          .addScaledVector(toRing, 160.0)
-          .addScaledVector(localUp, 14.0);
-        desiredCamPos.lerp(aweCamPos, this.ringEntryBlend);
-        desiredLook.lerp(aweLook, this.ringEntryBlend);
+          .addScaledVector(blendedDir, 145.0)
+          .addScaledVector(localUp, 9.0);
+        const camBlend = this.ringEntryBlend * (this.ringEntryInAir ? 0.55 : 0.72);
+        desiredCamPos.lerp(aweCamPos, camBlend);
+        desiredLook.lerp(aweLook, camBlend);
       }
 
       // 低轨「总观渺小感（Overview Effect）」× 行星晨昏线与远方太阳同框构图
@@ -8582,6 +9903,20 @@ export class ExploreScene {
     if (snapOrbitCam) this._snapOrbitCamFrames -= 1;
     const camRate = ringDiveUp ? 11.5 : (this.cameraMode === 'system' ? 4.4 : (input.fine || this.carrierAtBerth ? 12 : 8.5));
     const camLerp = (snapDive || snapOrbitCam) ? 1 : (1 - Math.exp(-Math.min(0.2, rawDt) * camRate));
+    if ((this.cameraMode === 'chase' || this.cameraMode === 'cruise') && this.chaseStep.lengthSq() > 0
+      && !this.shipCloseInspect && !this.colonyView && !this.telescopeTarget) {
+      // Preserve the existing fore/aft camera response. Carry only transverse
+      // motion beyond the damping budget, keeping the ship clear of the mobile HUD.
+      const shift = this.chaseStep;
+      shift.addScaledVector(this.shipForward, -shift.dot(this.shipForward));
+      const halfFrame = desiredCamPos.distanceTo(this.shipPos) * Math.tan(this.camera.fov * Math.PI / 360)
+        * Math.min(1, this.camera.aspect);
+      const allowedLag = halfFrame * 0.12;
+      const lagStep = allowedLag * Math.expm1(Math.min(0.2, rawDt) * camRate);
+      const follow = Math.max(0, 1 - lagStep / Math.max(1e-6, shift.length()));
+      this.camera.position.addScaledVector(shift, follow);
+      this._camLookTarget.addScaledVector(shift, follow);
+    }
     const overviewUp = ringDiveUp ?? (this.cameraMode === 'cruise' && this.warpState === 'idle' ? this.colonyView?.up : null);
     const targetUp = overviewUp ?? this.worldUp;
 
@@ -8607,22 +9942,53 @@ export class ExploreScene {
       this._camLookTarget.lerp(desiredLook, camLerp);
       this.camera.up.lerp(targetUp, snapOrbitCam ? 1 : (1 - Math.exp(-dt * 6.8))).normalize();
     }
+    const camToShipDist = this.camera.position.distanceTo(this.shipPos);
+    const isNearShipMode = this.shipCloseInspect || this.cameraMode === 'chase' || this.cameraMode === 'cruise' || this.cameraMode === 'scenic';
+    const wantNear = isNearShipMode
+      ? (camToShipDist < 2.2 ? 0.025 : (camToShipDist < 5.5 ? 0.06 : (camToShipDist < 10.0 ? 0.12 : 0.35)))
+      : 0.35;
+    if (Math.abs(this.camera.near - wantNear) > 0.005) {
+      this.camera.near = wantNear;
+      this.camera.updateProjectionMatrix();
+    }
     this.camera.lookAt(this._camLookTarget);
 
-    // 主星日冕耀斑面向相机并按远距保底缩放，确保外行星轨道同框望向太阳时主星光芒始终清晰可见
+    // 治理星系/河系宏观视角光污染：收敛 Bloom 泛光与主星远距日冕过曝白雾
+    if (this.bloomPass) {
+      const targetStrength = isMacroView ? 0.10 : 0.24;
+      const targetThreshold = isMacroView ? 1.45 : 1.15;
+      const bloomRate = 1 - Math.exp(-rawDt * 6.0);
+      this.bloomPass.strength = THREE.MathUtils.lerp(this.bloomPass.strength, targetStrength, bloomRate);
+      this.bloomPass.threshold = THREE.MathUtils.lerp(this.bloomPass.threshold, targetThreshold, bloomRate);
+    }
+
+    // 主星日冕耀斑面向相机并按视角收敛缩放，星系全景下抑制过曝，近景保持璀璨太阳感
     if (this.primaryStarCoronas?.length) {
       for (let i = 0; i < this.primaryStarCoronas.length; i += 1) {
         const sc = this.primaryStarCoronas[i];
         sc.mesh.lookAt(this.camera.position);
         const dStar = this.camera.position.distanceTo(sc.pos);
         const divisor = sc.isOptical ? 180.0 : 240.0;
-        const floorScale = Math.max(1.2, Math.min(6.0, dStar / divisor));
+        const maxScale = isMacroView ? 1.55 : 4.2;
+        const floorScale = Math.max(1.0, Math.min(maxScale, dStar / divisor));
         sc.mesh.scale.setScalar(floorScale);
+        if (sc.mesh.material && typeof sc.mesh.material.opacity === 'number') {
+          if (sc.baseOpacity === undefined) sc.baseOpacity = sc.mesh.material.opacity;
+          sc.mesh.material.opacity = isMacroView ? sc.baseOpacity * 0.42 : sc.baseOpacity;
+        }
       }
     }
-    if (this.skyDome) this.skyDome.position.copy(this.camera.position);
+    if (this.skyDome) {
+      // The galactic plane belongs to the sky seen from inside the disk.
+      this.skyDome.visible = !this.galaxyGroup.visible;
+      this.skyDome.position.copy(this.camera.position);
+    }
     if (this.starfield) this.starfield.position.copy(this.camera.position);
-    if (this.deepUniverseGroup) this.deepUniverseGroup.position.copy(this.camera.position);
+    if (this.deepUniverseGroup) {
+      const hideDeepInSystem = this.cameraMode === 'system' && !this.diveState?.active && !this.telescopeTarget;
+      this.deepUniverseGroup.visible = !this.galaxyGroup.visible && !hideDeepInSystem && this.warpState === 'idle';
+      this.deepUniverseGroup.position.copy(this.camera.position);
+    }
 
     if (this.qualityMode === 'perf') {
       this.renderer.render(this.scene, this.camera);

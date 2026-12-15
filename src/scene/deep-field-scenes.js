@@ -6,6 +6,7 @@ import {
   buildObservableUniverse, createFlowTracers, createResolvedGalaxies, createSpacetimeCurvatureWell,
 } from './deep-field-upgrades.js';
 import { buildLocalBubbleNeighborhood } from './local-neighborhood.js';
+import { buildOrionArmScene } from './orion-arm.js';
 
 const TAU = Math.PI * 2;
 
@@ -485,5 +486,14 @@ export function buildDeepFieldComposition(scene, scale, seed, pixelRatio, deps) 
  * 构建 06 太阳邻域场景
  */
 export function buildDeepNeighborhood(scene, seed, pixelRatio, picks, deps) {
-  buildLocalBubbleNeighborhood(scene, seed, pixelRatio, picks, deps);
+  const deepUpdater = buildLocalBubbleNeighborhood(scene, seed, pixelRatio, picks, deps);
+  return { deepUpdater: typeof deepUpdater === 'function' ? deepUpdater : null };
+}
+
+/**
+ * 构建 5B 猎户臂（scale = 10）场景
+ */
+export function buildDeepOrionArm(scene, seed, pixelRatio, picks, deps) {
+  const deepUpdater = buildOrionArmScene(scene, seed, pixelRatio, picks, deps);
+  return { deepUpdater: typeof deepUpdater === 'function' ? deepUpdater : null };
 }

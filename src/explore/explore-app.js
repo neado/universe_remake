@@ -1,7 +1,22 @@
 import * as THREE from 'three';
+import { FROST_PRESET } from '../scene/frost-inlay.js';
+import { layoutSystemMarkers } from './system-marker-layout.js';
+import { createAtlasHost, bindAtlasSession } from './atlas-session.js';
+import { createExploreLedger } from './explore-save.js';
+import { buildUnifiedSaveSummary } from '../save-bridge.js';
+import { bindTranslationControls } from './translation-stick.js';
 import { ExploreScene, STAR_SYSTEMS } from './explore-scene.js';
+import { attachGpuSwitchControl } from '../utils/gpu-preference.js';
+import { SightseeingArchive, AutoTourScheduler } from './sightseeing-manager.js';
 
 const canvas = document.getElementById('explore-canvas');
+// The bundled page lives one directory below the shared web assets. The
+// development entry is already at the root, and the offline page is inline.
+if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('/explore/atlas-explore.html')) {
+  THREE.DefaultLoadingManager.setURLModifier(url =>
+    url.startsWith('./assets/') ? new URL('../' + url.slice(2), location.href).href : url
+  );
+}
 const starshipUrl = window.__ATLAS_STARSHIP_URL__ || './assets/combat/starship-explorer.glb';
 const shuttleUrl = window.__ATLAS_LANDING_SHUTTLE_URL__ || './assets/combat/elysanthem-shuttle.glb';
 const stationUrl = window.__ATLAS_STATION_URL__ || './assets/combat/atlas-station.glb';
@@ -10,18 +25,12 @@ const frigateUrl = window.__ATLAS_FRIGATE_URL__ || './assets/combat/escort-friga
 const colonyFleetUrl = window.__ATLAS_COLONY_FLEET_URL__ || './assets/combat/colony-fleet.glb';
 const outpostUrl = window.__ATLAS_OUTPOST_URL__ || './assets/combat/research-outpost.glb';
 const colonyComplexUrl = window.__ATLAS_COLONY_COMPLEX_URL__ || './assets/combat/colony-complex.glb';
-const portDockArmUrl = window.__ATLAS_PORT_DOCK_ARM_URL__ || './assets/combat/port-dock-arm.glb';
-const portBearingHubUrl = window.__ATLAS_PORT_BEARING_HUB_URL__ || './assets/combat/port-bearing-hub.glb';
 const elysanthemUrl = window.__ATLAS_ELYSANTHEM_URL__ || './assets/combat/elysanthem-habitat.glb';
-const biosphereTerrain = window.__ATLAS_BIOSPHERE_TERRAIN__ || {
-  color: './assets/combat/biosphere-terrain-color.webp',
-  normal: './assets/combat/biosphere-terrain-normal.webp',
-  rough: './assets/combat/biosphere-terrain-rough.webp',
-};
 
 const sysNameEl = document.getElementById('sys-name');
 const sysSpecEl = document.getElementById('sys-spec');
 const discoverEl = document.getElementById('discover-count');
+const supplyEl = document.getElementById('supply-status');
 const drawerEl = document.getElementById('starmap-drawer');
 const listEl = document.getElementById('starmap-list');
 const scanToastEl = document.getElementById('scan-toast');
@@ -34,6 +43,7 @@ const audioBtn = document.getElementById('btn-audio');
 const deepSpaceBtn = document.getElementById('btn-deepspace');
 const camBtn = document.getElementById('btn-cam');
 const qualityBtn = document.getElementById('btn-quality');
+const gpuBtn = document.getElementById('btn-gpu');
 const exitScenicBtn = document.getElementById('btn-exit-scenic');
 const toggleHudBtn = document.getElementById('btn-toggle-hud');
 const showHudBtn = document.getElementById('btn-show-hud');
@@ -43,12 +53,14 @@ const markersEl = document.getElementById('space-markers');
 let hudHidden = false;
 function setHudHidden(next) {
   hudHidden = Boolean(next);
+  scene.setGalaxyOverlayVisible(!hudHidden);
   document.body.classList.toggle('hud-hidden', hudHidden);
   if (toggleHudBtn) toggleHudBtn.setAttribute('aria-pressed', String(hudHidden));
   if (showHudBtn) showHudBtn.hidden = !hudHidden;
 }
 
 const CAM_LABELS = {
+  chase: '机位·追尾 [C]',
   cruise: '机位·巡航 [C]',
   bridge: '机位·星核舱 [C]',
   flyby: '机位·掠影 [C]',
@@ -57,7 +69,36 @@ const CAM_LABELS = {
   scenic: '机位·观星 [C]',
 };
 
+const OPENING_STAGE_COPY = {
+  galaxy_overview: {
+    kicker: '帝国核心 · Coruscant Sector',
+    title: '恒星系全景 · 跨越数亿公里的文明疆域',
+  },
+  megastructure: {
+    kicker: '28,000 × 2,800 km 生态母港 · 阿特拉斯太空城',
+    title: '巨构巡礼 · 数百艘星舰正穿梭于空港航道',
+  },
+  emerge: {
+    kicker: '帝国核心 · 进港航道',
+    title: '旗舰出航 · 正在驶向阿特拉斯中转基地',
+  },
+  handoff: {
+    kicker: '追尾视角接管',
+    title: '自由探索浩瀚星海',
+  },
+  portal: {
+    kicker: '帝国核心 · 进港航道',
+    title: '跃迁抵达 · 进入双弧港航道',
+  },
+};
+
 const input = {};
+const translation = bindTranslationControls(input);
+const translationKeys = new Set(['left', 'right', 'up', 'down']);
+function setFlightKey(action, down) {
+  if (translationKeys.has(action)) translation.key(action, down);
+  else input[action] = down;
+}
 const flightKeys = {
   KeyW: 'forward', KeyS: 'back', KeyA: 'left', KeyD: 'right',
   Space: 'up', KeyZ: 'down', ArrowLeft: 'yawLeft', ArrowRight: 'yawRight',
@@ -69,13 +110,21 @@ let scanHideTimer = null;
 const bridgeAudio = {
   ctx: null,
   enabled: false,
+  volume: .85,
+  setVolume(value) {
+    this.volume = Math.max(0, Math.min(1, value));
+    if (this.output) this.output.gain.setTargetAtTime(this.enabled ? this.volume : 0, this.ctx.currentTime, .02);
+  },
   ambienceNodes: null,
   toggle() {
     this.enabled = !this.enabled;
     if (this.enabled && !this.ctx && (window.AudioContext || window.webkitAudioContext)) {
       const AC = window.AudioContext || window.webkitAudioContext;
       this.ctx = new AC();
+      this.output = this.ctx.createGain();
+      this.output.connect(this.ctx.destination);
     }
+    this.setVolume(this.volume);
     if (this.ctx?.state === 'suspended' && this.enabled) this.ctx.resume();
     if (this.enabled) this.startAmbience();
     else this.stopAmbience();
@@ -90,7 +139,7 @@ const bridgeAudio = {
     const filter = this.ctx.createBiquadFilter();
     filter.type = 'lowpass';
     filter.frequency.setValueAtTime(420, now);
-    filter.connect(master).connect(this.ctx.destination);
+    filter.connect(master).connect(this.output);
     // Golden-ratio overtone series: 110 Hz, 178 Hz (110 * phi), 288 Hz (178 * phi)
     const freqs = [110, 178, 288];
     const oscs = freqs.map((f, idx) => {
@@ -132,14 +181,25 @@ const bridgeAudio = {
     if (sweepTo) osc.frequency.exponentialRampToValueAtTime(sweepTo, now + dur);
     g.gain.setValueAtTime(gainVal, now);
     g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-    osc.connect(g).connect(this.ctx.destination);
+    osc.connect(g).connect(this.output);
     osc.start(now);
     osc.stop(now + dur);
   },
   scan() { this.tone(520, 0.45, 'sine', 0.07, 980); },
   phaser() { this.tone(860, 0.36, 'sawtooth', 0.06, 220); },
   kinetic() { this.tone(240, 0.28, 'triangle', 0.11, 72); },
-  warp() { this.tone(110, 1.4, 'triangle', 0.12, 440); },
+  warp() {
+    this.tone(58, 1.85, 'sine', 0.11, 185);
+    this.tone(116, 1.55, 'triangle', 0.085, 440);
+    this.tone(220, 1.35, 'sine', 0.04, 660);
+  },
+  intraWarp() {
+    this.tone(128, 1.15, 'triangle', 0.095, 520);
+    this.tone(256, 0.95, 'sine', 0.045, 760);
+    if (this.enabled && this.ctx) {
+      setTimeout(() => this.tone(320, 0.72, 'sine', 0.05, 92), 950);
+    }
+  },
   shield() { this.tone(240, 0.25, 'sine', 0.06, 360); },
   orbitalBurn() {
     this.tone(72, 1.15, 'sawtooth', 0.055, 138);
@@ -161,7 +221,225 @@ const fireBtn = document.getElementById('btn-phaser');
 const colonyBtn = document.getElementById('btn-colony');
 const ringEntryBtn = document.getElementById('btn-ring-entry');
 const ringDiveBtn = document.getElementById('btn-ring-dive');
+const ringRailBtn = document.getElementById('btn-ring-rail');
+const ringRailMenuBtn = document.getElementById('btn-ring-rail-menu');
+const ringRailHudEl = document.getElementById('ring-rail-hud');
+const railLandmarkTitleEl = document.getElementById('rail-landmark-title');
+const railLandmarkMetaEl = document.getElementById('rail-landmark-meta');
+const railProgressFillEl = document.getElementById('rail-progress-fill');
+const railRouteBtn = document.getElementById('btn-rail-route');
+const railCraftBtn = document.getElementById('btn-rail-craft');
+const railViewBtn = document.getElementById('btn-rail-view');
+const railTodBtn = document.getElementById('btn-rail-tod');
+const railFocusBtn = document.getElementById('btn-rail-focus');
+const railSpeedBtn = document.getElementById('btn-rail-speed');
+const railNextBtn = document.getElementById('btn-rail-next');
+const railPauseBtn = document.getElementById('btn-rail-pause');
+const railPhotoBtn = document.getElementById('btn-rail-photo');
+const railExitBtn = document.getElementById('btn-rail-exit');
+const railGuideCardEl = document.getElementById('rail-guide-card');
+const railGuideBadgeEl = document.getElementById('rail-guide-badge');
+const railGuideTitleEl = document.getElementById('rail-guide-title');
+const railGuideDescEl = document.getElementById('rail-guide-desc');
+const railGuidePhotoBtn = document.getElementById('btn-rail-guide-photo');
+const closeInspectToggleBtn = document.getElementById('btn-close-inspect-toggle');
+const closeInspectMenuBtn = document.getElementById('btn-close-inspect-menu');
+const closeInspectPresetBtns = [...document.querySelectorAll('[data-close-preset]')];
+const autoTourBtn = document.getElementById('btn-auto-tour');
+const sightseeingAlbumBtn = document.getElementById('btn-sightseeing-album');
+const autoTourHudEl = document.getElementById('auto-tour-hud');
+const autoTourTitleEl = document.getElementById('auto-tour-title');
+const autoTourMetaEl = document.getElementById('auto-tour-meta');
+const tourPrevBtn = document.getElementById('btn-tour-prev');
+const tourPauseBtn = document.getElementById('btn-tour-pause');
+const tourNextBtn = document.getElementById('btn-tour-next');
+const tourPhotoBtn = document.getElementById('btn-tour-photo');
+const tourAlbumBtn = document.getElementById('btn-tour-album');
+const tourExitBtn = document.getElementById('btn-tour-exit');
+const albumDrawerEl = document.getElementById('sightseeing-album-drawer');
+const albumStampSummaryEl = document.getElementById('album-stamp-summary');
+const albumSnapBtn = document.getElementById('btn-album-snap');
+const closeAlbumBtn = document.getElementById('btn-close-album');
+const tabAlbumPhotosBtn = document.getElementById('tab-album-photos');
+const tabAlbumStampsBtn = document.getElementById('tab-album-stamps');
+const albumPhotosPaneEl = document.getElementById('album-photos-pane');
+const albumStampsPaneEl = document.getElementById('album-stamps-pane');
+const shutterFlashEl = document.getElementById('camera-shutter-flash');
+const postcardToastEl = document.getElementById('postcard-toast');
+const RING_RAIL_ROUTE_LABELS = {
+  'equator-express': '中轴直线',
+  'harmonic-sine': '双正弦山海',
+  'rim-skyway': '北缘云廊',
+  'aurora-zenith': '极光云海',
+};
+const RING_RAIL_VIEW_LABELS = {
+  front: '车头全景',
+  window: '侧窗观景',
+  aerial: '列车跟随',
+  'sky-dome': '穹顶仰望',
+};
+const RING_RAIL_SPEEDS = [1, 2.5, 5];
+let lastRingRailUiKey = '';
+const replayOpeningBtn = document.getElementById('btn-replay-opening');
+const openingBannerEl = document.getElementById('opening-cinematic-banner');
+const openingCaptionEl = document.getElementById('opening-caption');
+const openingKickerEl = document.getElementById('opening-stage-kicker');
+const openingTitleEl = document.getElementById('opening-stage-title');
+const openingProgressFillEl = document.getElementById('opening-progress-fill');
+const skipOpeningBtn = document.getElementById('btn-skip-opening');
+const scaleGateHintEl = document.getElementById('scale-gate-hint');
+const scaleGateTextEl = document.getElementById('scale-gate-text');
+const scaleGateFillEl = document.getElementById('scale-gate-fill');
 const cinematicDiveHudEl = document.getElementById('cinematic-dive-hud');
+let lastOpeningUiKey = '';
+let lastOpeningProgressPct = -1;
+let lastScaleGateUiKey = '';
+
+function formatScaleGateText(hint) {
+  const progress = Math.max(0, Math.round(hint.progress ?? 0));
+  const needed = Math.max(1, Math.round(hint.needed ?? 1));
+  if (hint.target === 'system') return `继续向外滚动进入星系全景 (${progress}/${needed})`;
+  if (hint.target === 'galaxy') return `继续向外滚动进入银河总览 (${progress}/${needed})`;
+  if (hint.target === 'chase') return `继续向内滚动返回星舰追尾 (${progress}/${needed})`;
+  return hint.dir === 'in'
+    ? `继续向内滚动切换尺度 (${progress}/${needed})`
+    : `继续向外滚动切换尺度 (${progress}/${needed})`;
+}
+
+function syncOpeningBanner(st) {
+  if (!openingBannerEl) return;
+  const active = Boolean(st?.openingActive) && st?.cameraMode !== 'scenic';
+  const stage = st?.openingStage || 'portal';
+  const key = active ? `1:${stage}` : '0';
+  if (key !== lastOpeningUiKey) {
+    lastOpeningUiKey = key;
+    document.body.classList.toggle('is-opening-cinema', active);
+    document.body.classList.toggle('is-opening-cinematic', active);
+    openingBannerEl.hidden = !active;
+    if (active) {
+      const copy = OPENING_STAGE_COPY[stage] ?? OPENING_STAGE_COPY.portal;
+      if (openingKickerEl) openingKickerEl.textContent = copy.kicker;
+      if (openingTitleEl) openingTitleEl.textContent = copy.title;
+      if (openingCaptionEl) {
+        openingCaptionEl.classList.remove('is-entering');
+        void openingCaptionEl.offsetWidth;
+        openingCaptionEl.classList.add('is-entering');
+      }
+    } else if (openingProgressFillEl) {
+      lastOpeningProgressPct = 0;
+      openingProgressFillEl.style.width = '0%';
+    }
+  }
+  if (active && openingProgressFillEl) {
+    const rawProgress = Number(st?.openingProgress ?? 0);
+    const clampedPct = Number.isFinite(rawProgress)
+      ? Math.max(0, Math.min(100, rawProgress * 100))
+      : 0;
+    const roundedPct = Math.round(clampedPct * 20) / 20;
+    if (roundedPct !== lastOpeningProgressPct) {
+      lastOpeningProgressPct = roundedPct;
+      openingProgressFillEl.style.width = `${roundedPct.toFixed(2)}%`;
+    }
+  }
+}
+
+function syncScaleGateHint(hint) {
+  if (!scaleGateHintEl) return;
+  if (!hint) {
+    if (lastScaleGateUiKey !== '0') {
+      lastScaleGateUiKey = '0';
+      scaleGateHintEl.hidden = true;
+      if (scaleGateFillEl) scaleGateFillEl.style.width = '0%';
+    }
+    return;
+  }
+  const progress = Math.max(0, Number(hint.progress ?? 0));
+  const needed = Math.max(1, Number(hint.needed ?? 1));
+  const pct = Math.max(0, Math.min(100, Math.round((progress / needed) * 100)));
+  const key = `1:${hint.dir || ''}:${hint.target || ''}:${Math.round(progress)}/${Math.round(needed)}:${pct}`;
+  if (key === lastScaleGateUiKey) return;
+  lastScaleGateUiKey = key;
+  scaleGateHintEl.hidden = false;
+  if (scaleGateTextEl) scaleGateTextEl.textContent = formatScaleGateText(hint);
+  if (scaleGateFillEl) scaleGateFillEl.style.width = `${pct}%`;
+}
+function syncRingRailHud(st) {
+  const tour = st?.ringRailTour ?? null;
+  const active = Boolean(tour?.active) && st?.cameraMode !== 'scenic';
+  const canShowRail = st?.systemId === 'imperial-core' && st?.cameraMode !== 'galaxy' && st?.cameraMode !== 'scenic';
+  if (ringRailBtn) {
+    ringRailBtn.hidden = !canShowRail;
+    ringRailBtn.classList.toggle('btn-colony-on', canShowRail && active);
+    ringRailBtn.textContent = active ? '退出环轨' : '环轨观光';
+  }
+  if (ringRailMenuBtn) {
+    ringRailMenuBtn.hidden = !canShowRail;
+    ringRailMenuBtn.classList.toggle('btn-colony-on', canShowRail && active);
+    ringRailMenuBtn.textContent = active ? '退出环轨观光' : '环轨观光列车';
+  }
+  if (!ringRailHudEl) return;
+  const pct = active ? Math.max(0, Math.min(100, Math.round(Number(tour.progressPct ?? 0)))) : 0;
+  const routeId = tour?.routeId || 'equator-express';
+  const routeName = tour?.routeName || '';
+  const craftMode = tour?.craftMode === 'ship' ? 'ship' : 'train';
+  const viewMode = tour?.viewMode || 'front';
+  const speedMul = Number(tour?.speedMul) || 1;
+  const paused = Boolean(tour?.paused);
+  const title = tour?.landmarkTitle || '主星港枢纽';
+  const subtitle = tour?.landmarkSubtitle || '帝国母港环轨';
+  const todId = tour?.timeOfDay || 'noon';
+  const todName = tour?.timeOfDayName || '正午晴空';
+  const focusing = Boolean(tour?.focusingLandmark);
+  const desc = tour?.landmarkDesc || subtitle;
+  const key = active ? `1:${routeId}:${routeName}:${craftMode}:${viewMode}:${todId}:${focusing ? 1 : 0}:${speedMul}:${paused ? 1 : 0}:${pct}:${title}:${subtitle}` : '0';
+  if (key === lastRingRailUiKey) return;
+  lastRingRailUiKey = key;
+  document.body.classList.toggle('is-ring-rail-tour', active);
+  ringRailHudEl.hidden = !active;
+  if (railGuideCardEl) railGuideCardEl.hidden = !active;
+  if (!active) return;
+  if (railTodBtn) {
+    railTodBtn.textContent = todName;
+    railTodBtn.classList.toggle('is-active', todId !== 'noon');
+  }
+  if (railFocusBtn) {
+    railFocusBtn.classList.toggle('is-active', focusing);
+    railFocusBtn.textContent = focusing ? '追踪中' : '锁景';
+  }
+  if (railGuideBadgeEl) railGuideBadgeEl.textContent = `${todName} · ${RING_RAIL_ROUTE_LABELS[routeId] || '环轨观光'}`;
+  if (railGuideTitleEl) railGuideTitleEl.textContent = title;
+  if (railGuideDescEl) railGuideDescEl.textContent = desc;
+  ringRailHudEl.classList.toggle('is-paused', paused);
+  if (railLandmarkTitleEl) railLandmarkTitleEl.textContent = title;
+  if (railLandmarkMetaEl) {
+    const pauseTag = paused ? ' · 已暂停' : '';
+    railLandmarkMetaEl.textContent = `${subtitle} · 环周 ${pct}%${pauseTag}`;
+  }
+  if (railProgressFillEl) railProgressFillEl.style.width = `${pct}%`;
+  if (railRouteBtn) {
+    railRouteBtn.textContent = RING_RAIL_ROUTE_LABELS[routeId] ?? RING_RAIL_ROUTE_LABELS['equator-express'];
+    railRouteBtn.classList.toggle('is-active', routeId !== 'equator-express');
+    if (routeName) {
+      railRouteBtn.title = `当前线路：${routeName} · 点击切换（中轴直线 / 双正弦山海 / 北缘云廊）`;
+    }
+  }
+  if (railCraftBtn) {
+    const isShip = craftMode === 'ship';
+    railCraftBtn.textContent = isShip ? '星舰直飞' : '白玉列车';
+    railCraftBtn.classList.toggle('is-active', isShip);
+    railCraftBtn.setAttribute('aria-pressed', String(isShip));
+  }
+  if (railViewBtn) railViewBtn.textContent = RING_RAIL_VIEW_LABELS[viewMode] ?? RING_RAIL_VIEW_LABELS.front;
+  if (railSpeedBtn) {
+    railSpeedBtn.textContent = `${speedMul}×`;
+    railSpeedBtn.classList.toggle('is-active', speedMul > 1);
+  }
+  if (railPauseBtn) {
+    railPauseBtn.textContent = paused ? '继续' : '暂停';
+    railPauseBtn.classList.toggle('is-active', paused);
+  }
+}
+
 let prevRingEntryInAir = false;
 let colonyPanelOpen = false;
 let colonyPanelEl = null;
@@ -187,51 +465,121 @@ function syncColonyPanel(st) {
   const listEl = colonyPanelEl.querySelector('.colony-panel-list');
   const inImperial = st.systemId === 'imperial-core';
   const catalog = scene.getExplorationCatalog?.() || [];
-  const renderKey = `${st.systemId}:${catalog.length}:${inImperial ? (scene.colonyDistricts?.length || 0) : 0}`;
+  const activeCat = colonyPanelEl.dataset.filterCat || 'all';
+  const renderKey = `${st.systemId}:${catalog.length}:${inImperial ? (scene.colonyDistricts?.length || 0) : 0}:${activeCat}`;
 
   if (titleEl) {
     const shortSys = (st.systemName || '').split('·')[0].trim() || '当前星系';
-    titleEl.textContent = `${shortSys} · 天体环式探索视角`;
+    titleEl.textContent = `${shortSys} · 分类天体导览`;
   }
 
   if (listEl && colonyPanelRenderedKey !== renderKey) {
     colonyPanelRenderedKey = renderKey;
     listEl.innerHTML = '';
 
-    // 第一组：当前星系所有天体的「环式电影探索视角」
-    const bodyHead = document.createElement('div');
-    bodyHead.className = 'colony-panel-section';
-    bodyHead.textContent = `星系天体奇观 (${catalog.length}) · 点击启动环式俯冲`;
-    listEl.appendChild(bodyHead);
+    const classifyItem = (item) => {
+      const k = `${item.kind || ''} ${item.name || ''}`;
+      if (/恒星|主序|红超巨星|黑洞|奇点|脉冲星|戴森/.test(k)) return 'stars';
+      if (/空间站|中转|星门|前哨|环城|圣殿|神堡|哨站/.test(k)) return 'structures';
+      if (/彗星|小行星|碎岩|陨石/.test(k)) return 'phenomena';
+      return 'planets';
+    };
 
-    for (const item of catalog) {
-      const btn = document.createElement('button');
-      btn.className = 'colony-item';
-      btn.dataset.bodyId = item.id;
-      btn.innerHTML = `<strong>${item.name}</strong><small>${item.kind}</small><span class="colony-tag">✦ ${item.phenomenonTag}</span>`;
-      btn.addEventListener('click', () => {
-        const res = scene.startBodyShowcase(item.id);
-        if (res && scanToastEl) {
-          bridgeAudio.scan();
-          document.getElementById('scan-kind').textContent = `环式探索视角 · ${res.phenomenonTag || item.kind}`;
-          document.getElementById('scan-title').textContent = res.name;
-          document.getElementById('scan-dist').textContent = '电影巡礼中';
-          document.getElementById('scan-desc').textContent = `${res.subtitle ? `${res.subtitle} — ` : ''}${res.desc || ''}`;
-          if (choicesEl) choicesEl.hidden = true;
-          scanToastEl.hidden = false;
-          clearTimeout(scanHideTimer);
-          scanHideTimer = setTimeout(() => { scanToastEl.hidden = true; }, 7000);
-        }
+    const grouped = { stars: [], planets: [], structures: [], phenomena: [] };
+    for (const item of catalog) grouped[classifyItem(item)].push(item);
+
+    const filterDefs = [
+      { id: 'all', label: `全部 (${catalog.length})` },
+      { id: 'stars', label: `恒星/奇点 (${grouped.stars.length})` },
+      { id: 'planets', label: `行星/卫星 (${grouped.planets.length})` },
+      { id: 'structures', label: `巨构/星港 (${grouped.structures.length})` },
+      ...(grouped.phenomena.length ? [{ id: 'phenomena', label: `天文现象 (${grouped.phenomena.length})` }] : []),
+      ...(inImperial ? [{ id: 'ring', label: '巨环分区' }] : []),
+    ];
+
+    const filterBar = document.createElement('div');
+    filterBar.className = 'colony-filter-bar';
+    for (const f of filterDefs) {
+      const fb = document.createElement('button');
+      fb.type = 'button';
+      fb.className = `colony-filter-pill ${activeCat === f.id ? 'is-active' : ''}`;
+      fb.textContent = f.label;
+      fb.addEventListener('click', () => {
+        colonyPanelEl.dataset.filterCat = f.id;
+        colonyPanelRenderedKey = '';
+        syncColonyPanel(scene.getStatus?.() || st);
       });
-      listEl.appendChild(btn);
+      filterBar.appendChild(fb);
+    }
+    listEl.appendChild(filterBar);
+
+    const sections = [
+      { key: 'stars', title: '恒星与极端天体' },
+      { key: 'planets', title: '行星与伴生卫星' },
+      { key: 'structures', title: '文明巨构与星港' },
+      { key: 'phenomena', title: '彗星与小行星带' },
+    ];
+
+    for (const sec of sections) {
+      if (activeCat !== 'all' && activeCat !== sec.key) continue;
+      const items = grouped[sec.key];
+      if (!items.length) continue;
+      const secHead = document.createElement('div');
+      secHead.className = 'colony-panel-section';
+      secHead.textContent = `${sec.title} (${items.length})`;
+      listEl.appendChild(secHead);
+
+      for (const item of items) {
+        const btn = document.createElement('button');
+        btn.className = 'colony-item';
+        btn.dataset.bodyId = item.id;
+        btn.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;"><strong>${item.name}</strong><span class="btn-guide-mini" data-quick-warp="${item.id}" title="超光速星内跃迁直达该天体，沿途掠过其他星球">⚡ 跃迁</span></div><small>${item.kind}</small><span class="colony-tag">✦ ${item.phenomenonTag}</span>`;
+        btn.addEventListener('click', (ev) => {
+          if (ev.target?.closest?.('[data-quick-warp]')) {
+            ev.stopPropagation();
+            bridgeAudio.warp();
+            scene.warpToWonder?.(item.id);
+            return;
+          }
+          const res = scene.startBodyShowcase(item.id);
+          if (res && scanToastEl) {
+            bridgeAudio.scan();
+            document.getElementById('scan-kind').textContent = `环式探索视角 · ${res.phenomenonTag || item.kind}`;
+            document.getElementById('scan-title').textContent = res.name;
+            document.getElementById('scan-dist').textContent = '电影巡礼中';
+            document.getElementById('scan-desc').textContent = `${res.subtitle ? `${res.subtitle} — ` : ''}${res.desc || ''}`;
+            if (choicesEl) choicesEl.hidden = true;
+            scanToastEl.hidden = false;
+            clearTimeout(scanHideTimer);
+            scanHideTimer = setTimeout(() => { scanToastEl.hidden = true; }, 6000);
+          }
+        });
+        listEl.appendChild(btn);
+      }
     }
 
     // 第二组：帝国核心母港 28,000 km 巨环专属分区近景导览
-    if (inImperial && scene.colonyDistricts?.length) {
+    if (inImperial && (activeCat === 'all' || activeCat === 'ring') && scene.colonyDistricts?.length) {
       const distHead = document.createElement('div');
       distHead.className = 'colony-panel-section';
       distHead.textContent = '阿特拉斯巨环 · 殖民地分区近景';
       listEl.appendChild(distHead);
+
+      const railCard = document.createElement('button');
+      railCard.className = 'colony-item';
+      railCard.dataset.ringRailTour = '1';
+      railCard.innerHTML = '<strong>✦ 环上轨道交通观光列车</strong><small>沿 28,000 km 巨环高架磁浮环线巡游六大奇观地标</small>';
+      railCard.addEventListener('click', () => {
+        if (scene.getStatus?.()?.ringRailTour?.active) {
+          scene.stopRingRailTour?.();
+        } else {
+          colonyPanelOpen = false;
+          if (colonyPanelEl) colonyPanelEl.hidden = true;
+          scene.startRingRailTour?.();
+        }
+        syncRingRailHud(scene.getStatus?.());
+      });
+      listEl.appendChild(railCard);
 
       for (const d of scene.colonyDistricts) {
         const btn = document.createElement('button');
@@ -264,6 +612,11 @@ function syncColonyPanel(st) {
       el.classList.toggle('is-active', Boolean(activeBody && el.dataset.bodyId === activeBody));
     });
   }
+  if (listEl) {
+    listEl.querySelectorAll('[data-ring-rail-tour]').forEach((el) => {
+      el.classList.toggle('is-active', Boolean(st.ringRailTour?.active));
+    });
+  }
   colonyPanelEl.hidden = false;
 }
 
@@ -274,23 +627,39 @@ function fireActiveWeapon() {
 }
 
 function renderStatus(st) {
+  document.body.classList.toggle('is-warping', st.warpState !== 'idle');
+  if ((st.warpState && st.warpState !== 'idle') || st.intraWarp?.active) {
+    setWarpTargetsPopoverOpen(false);
+  }
   const shuttleBtn = document.getElementById('btn-landing-shuttle');
   if (shuttleBtn) {
     shuttleBtn.hidden = st.systemId !== 'imperial-core';
     shuttleBtn.textContent = st.shuttleActive ? '回收登陆艇 [L]' : '放飞登陆艇 [L]';
   }
   if (sysNameEl) sysNameEl.textContent = st.systemName;
-  if (sysSpecEl) sysSpecEl.textContent = st.spectral;
+  if (sysSpecEl) sysSpecEl.textContent = '科幻演绎 · ' + st.spectral;
   if (discoverEl) {
     const sum = st.archiveSummary;
     const resStr = sum ? ` · 共鸣 ${sum.resonatedBeacons}/${sum.totalBeacons}` : '';
     discoverEl.textContent = `奇观 ${st.discoveredCount}${resStr}`;
+    if (sum && supplyEl) {
+      const next = sum.delivery === 'loaded' ? `第 ${sum.completedCount + 1} 单在途 → 母港` : '双弧港可接单';
+      const line = `${next} · 已送达 ${sum.completedCount} 单 · ${sum.credits} 信用点`;
+      const status = line + (sum.persistent === false ? ' · 仅本次会话' : '');
+      if (supplyEl.textContent !== status) supplyEl.textContent = status;
+    }
   }
   if (shieldBtn) {
     shieldBtn.classList.toggle('btn-shield-on', Boolean(st.shieldActive));
-    shieldBtn.textContent = st.shieldActive ? '护盾·开 [Q]' : '护盾 [Q]';
+    shieldBtn.textContent = st.shieldActive ? '护盾·开' : '护盾';
   }
-  if (camBtn) camBtn.textContent = CAM_LABELS[st.cameraMode] ?? '机位·巡航 [C]';
+  if (camBtn) camBtn.textContent = CAM_LABELS[st.cameraMode] ?? '机位·追尾 [C]';
+  if (replayOpeningBtn) {
+    replayOpeningBtn.hidden = st.systemId !== 'imperial-core';
+  }
+  syncOpeningBanner(st);
+  syncScaleGateHint(st.scaleGateHint ?? null);
+  syncRingRailHud(st);
   if (ringEntryBtn) {
     const inImp = st.systemId === 'imperial-core' && st.cameraMode !== 'galaxy' && st.cameraMode !== 'scenic';
     ringEntryBtn.hidden = !inImp;
@@ -302,14 +671,14 @@ function renderStatus(st) {
     ringDiveBtn.hidden = !canDive;
     const diving = Boolean(st.activeDiveActive);
     ringDiveBtn.classList.toggle('btn-colony-on', diving);
-    const idleLabel = st.systemId === 'imperial-core' ? '天穹俯冲 [P]' : '奇观俯冲 [P]';
-    ringDiveBtn.textContent = diving ? '中止俯冲 [P]' : idleLabel;
+    const idleLabel = st.systemId === 'imperial-core' ? '天穹俯冲' : '奇观俯冲';
+    ringDiveBtn.textContent = diving ? '中止俯冲' : idleLabel;
   }
-  if (st.ringEntryInAir && !prevRingEntryInAir && scanToastEl) {
+  if (st.ringEntryInAir && !prevRingEntryInAir && !st.ringRailTour?.active && scanToastEl) {
     document.getElementById('scan-kind').textContent = '端面防护罩 · 空气腔体';
     document.getElementById('scan-title').textContent = '已进入 28,000 km 环内全空间大气';
-    document.getElementById('scan-dist').textContent = '700 km 宽 · 1:40 巨环';
-    document.getElementById('scan-desc').textContent = '星舰已穿越圆形切面透明防护罩，当前身处充满澄澈空气的 28,000 × 700 km 人造环内世界。';
+    document.getElementById('scan-dist').textContent = '2,800 km 宽 · 10:1 巨环';
+    document.getElementById('scan-desc').textContent = '星舰已穿越圆形切面透明防护罩，当前身处充满澄澈空气的 28,000 × 2,800 km 活体生态环内世界。沿主准晶地标旁进近光廊即可直抵主星港机库。';
     if (choicesEl) choicesEl.hidden = true;
     scanToastEl.hidden = false;
     clearTimeout(scanHideTimer);
@@ -328,7 +697,7 @@ function renderStatus(st) {
   });
   document.querySelectorAll('[data-scale]').forEach((b) => {
     const s = b.dataset.scale;
-    const active = (s === 'cruise' && (st.cameraMode === 'cruise' || st.cameraMode === 'flyby'))
+    const active = (s === 'chase' && (st.cameraMode === 'chase' || st.cameraMode === 'cruise' || st.cameraMode === 'flyby'))
       || (s === 'bridge' && st.cameraMode === 'bridge')
       || (s === 'system' && st.cameraMode === 'system')
       || (s === 'galaxy' && st.cameraMode === 'galaxy');
@@ -338,17 +707,17 @@ function renderStatus(st) {
     b.classList.toggle('is-active', b.dataset.weapon === st.weaponMode);
   });
   if (fireBtn) {
-    fireBtn.textContent = st.weaponMode === 'kinetic' ? '动能发射 [F]' : '光束打击 [F]';
+    fireBtn.textContent = st.weaponMode === 'kinetic' ? '动能开火' : '光束开火';
   }
   if (approachBtn) {
     const ap = st.flightTelemetry?.autopilotActive;
     approachBtn.classList.toggle('btn-colony-on', Boolean(ap));
-    approachBtn.textContent = ap ? '取消飞近 [N]' : '自动飞近 [N]';
+    approachBtn.textContent = ap ? '取消飞近' : '飞近';
   }
   if (repairBtn) {
     const cnt = st.craterCount ?? 0;
     repairBtn.hidden = cnt <= 0;
-    repairBtn.textContent = `修复弹坑 (${cnt})`;
+    repairBtn.textContent = `修复 (${cnt})`;
   }
   if (bridgeReticleEl) {
     bridgeReticleEl.hidden = st.cameraMode !== 'bridge' || st.warpState !== 'idle';
@@ -361,14 +730,19 @@ function renderStatus(st) {
   document.body.classList.toggle('is-scenic', isScenic);
   document.body.classList.toggle('is-cinematic-dive', isCinematicDive);
   if (cinematicDiveHudEl) {
-    cinematicDiveHudEl.hidden = !isCinematicDive;
     if (isCinematicDive) {
+      cinematicDiveHudEl.hidden = false;
       if (st.wonderDiveActive) {
         const sub = st.wonderDiveSubtitle ? ` · ${st.wonderDiveSubtitle}` : ' · 电影广角掠影';
         cinematicDiveHudEl.textContent = `✦ ${st.wonderDiveName || '奇观俯冲'}${sub} · [Esc] 随时接管驾驶`;
       } else {
-        cinematicDiveHudEl.textContent = `${st.ringDiveName || '天穹俯冲 2.0'} · 离地 ${st.ringDiveAltitudeKm ?? 0} km · [Shift+P] 切换航线 · [Esc] 接管驾驶`;
+        const metricText = st.ringDiveMetricLabel || `离地 ${st.ringDiveAltitudeKm ?? 0} km`;
+        cinematicDiveHudEl.textContent = `${st.ringDiveName || '天穹俯冲 2.0'} · ${metricText} · [Shift+P] 切换航线 · [Esc] 接管驾驶`;
       }
+    } else if (!isScenic && st.portApproach) {
+      showPortApproach(st.portApproach);
+    } else {
+      cinematicDiveHudEl.hidden = true;
     }
   }
   if (topBarEl) topBarEl.hidden = isScenic;
@@ -378,14 +752,19 @@ function renderStatus(st) {
     b.classList.toggle('is-active', Number(b.dataset.imp) === st.impulseLevel);
   });
   if (warpBannerEl) {
-    if (st.warpState === 'charging') {
+    if (st.warpState === 'aligning') {
       warpBannerEl.hidden = false;
-      warpTitleEl.textContent = '曲速引擎充能中...';
-      warpSubEl.textContent = '偏导护盾已升起 · 正在对齐超空间航道';
+      warpTitleEl.textContent = '航线已锁定';
+      warpSubEl.textContent = '正在同步旗舰';
+    } else if (st.warpState === 'charging') {
+      warpBannerEl.hidden = false;
+      warpTitleEl.textContent = '曲速引擎充能';
+      warpSubEl.textContent = '正在对齐航道';
     } else if (st.warpState === 'streaking') {
       warpBannerEl.hidden = false;
-      warpTitleEl.textContent = '超空间曲速巡航 · WARP 8';
-      warpSubEl.textContent = '外界河外星系、深空星云与恒星系正以宏观大尺度高速掠过';
+      warpTitleEl.textContent = 'WARP 8';
+      const destination = STAR_SYSTEMS.find(s => s.id === scene.warpTargetId);
+      warpSubEl.textContent = destination?.name ?? '母港生态巨环';
     } else {
       warpBannerEl.hidden = true;
     }
@@ -393,9 +772,21 @@ function renderStatus(st) {
   renderStarMap(st.systemId);
 }
 
-const scene = new ExploreScene(canvas, { starshipUrl, shuttleUrl, stationUrl, stargateUrl, frigateUrl, colonyFleetUrl, outpostUrl, colonyComplexUrl, portDockArmUrl, portBearingHubUrl, elysanthemUrl, biosphereTerrain, onStateChange: renderStatus });
+const requestedSystem = new URLSearchParams(location.search).get('system');
+const initialSystemId = STAR_SYSTEMS.find(s => s.id === requestedSystem)?.id;
+const host = createAtlasHost(canvas);
+const { ledger, migration } = createExploreLedger({ initialSystemId: initialSystemId ?? STAR_SYSTEMS[0].id });
+const scene = new ExploreScene(canvas, { renderer: host.atlas.renderer, ledger, initialSystemId, starshipUrl, shuttleUrl, stationUrl, stargateUrl, frigateUrl, colonyFleetUrl, outpostUrl, colonyComplexUrl, elysanthemUrl, onStateChange: renderStatus });
+attachGpuSwitchControl({
+  button: gpuBtn,
+  getRenderer: () => scene.renderer,
+  labelPrefix: '显卡',
+});
 scene.onPortalCross = () => bridgeAudio.portalCross();
 scene.onResonanceTrigger = (beacon, newlyDiscovered) => {
+  // Proximity scans can fire on the exact frame the ship snaps to the
+  // berth. Keep the delivery receipt visible while still logging the beacon.
+  if (scene.dockedAtPort) return;
   bridgeAudio.portalCross();
   if (scanToastEl) {
     document.getElementById('scan-kind').textContent = newlyDiscovered ? '✦ 准晶共鸣激活 · 已入档案' : '✦ 准晶共鸣回响';
@@ -493,7 +884,7 @@ function syncOrbitalHud() {
     }
   }
 
-  overviewChipEl.hidden = !((tel.overviewFactor || 0) > 0.25 && scene.cameraMode === 'cruise');
+  overviewChipEl.hidden = !((tel.overviewFactor || 0) > 0.25 && (scene.cameraMode === 'chase' || scene.cameraMode === 'cruise'));
 
   const toastKey = `${st}:${tel.slingshotReady}:${tel.metricSurfReady}`;
   if (toastKey !== lastOrbToastKey) {
@@ -539,37 +930,45 @@ orbitalToastEl.addEventListener('click', (e) => {
   else if (act === 'free') scene.disengageOrbit();
 });
 
+let lastStarMapCount = -1;
 function renderStarMap(currentId) {
   if (!listEl) return;
-  listEl.innerHTML = '';
+  if (lastStarMapCount !== STAR_SYSTEMS.length) {
+    lastStarMapCount = STAR_SYSTEMS.length;
+    listEl.innerHTML = '';
 
-  const innerWarpBtn = document.createElement('button');
-  innerWarpBtn.className = 'sys-card';
-  innerWarpBtn.innerHTML = `
-    <div class="sys-row"><span>✦ 跃迁直达 · 28,000 km 母港环内空域</span><span>0.0 LY</span></div>
-    <small>环内跃迁信标 · 直接空降在 700 km 宽满空间空气腔体，仰望 1:40 巨环天桥与主地标</small>
-  `;
-  innerWarpBtn.addEventListener('click', () => {
-    drawerEl.hidden = true;
-    bridgeAudio.warp();
-    scene.warpToHomeportInterior();
-  });
-  listEl.appendChild(innerWarpBtn);
-
-  for (const sys of STAR_SYSTEMS) {
-    const btn = document.createElement('button');
-    btn.className = `sys-card${sys.id === currentId ? ' is-current' : ''}`;
-    btn.innerHTML = `
-      <div class="sys-row"><span>${sys.name}</span><span>${sys.distanceLy}</span></div>
-      <small>${sys.spectral} · ${sys.summary}</small>
+    const innerWarpBtn = document.createElement('button');
+    innerWarpBtn.className = 'sys-card';
+    innerWarpBtn.innerHTML = `
+      <div class="sys-row"><span>✦ 跃迁直达 · 28,000 km 母港环内空域</span><span>0.0 LY</span></div>
+      <small>环内跃迁信标 · 直接空降在 2,800 km 宽满空间空气腔体，仰望 10:1 活体生态环与主地标</small>
     `;
-    btn.addEventListener('click', () => {
+    innerWarpBtn.addEventListener('click', () => {
       drawerEl.hidden = true;
       bridgeAudio.warp();
-      scene.startWarp(sys.id);
+      scene.warpToHomeportInterior();
     });
-    listEl.appendChild(btn);
+    listEl.appendChild(innerWarpBtn);
+
+    for (const sys of STAR_SYSTEMS) {
+      const btn = document.createElement('button');
+      btn.className = 'sys-card';
+      btn.dataset.sysId = sys.id;
+      btn.innerHTML = `
+        <div class="sys-row"><span>${sys.name}</span><span>${sys.distanceLy}</span></div>
+        <small>${sys.spectral} · ${sys.summary}</small>
+      `;
+      btn.addEventListener('click', () => {
+        drawerEl.hidden = true;
+        bridgeAudio.warp();
+        scene.startWarp(sys.id);
+      });
+      listEl.appendChild(btn);
+    }
   }
+  listEl.querySelectorAll('[data-sys-id]').forEach((btn) => {
+    btn.classList.toggle('is-current', btn.dataset.sysId === currentId);
+  });
 }
 
 function doScan() {
@@ -618,7 +1017,84 @@ function warpToNextSystem() {
 }
 
 document.getElementById('btn-audio')?.addEventListener('click', () => bridgeAudio.toggle());
+function returnToAtlas() {
+  const source = new URLSearchParams(location.hash.slice(1));
+  const standalone = location.protocol === 'file:' || source.get('standalone') === '1';
+  const destination = new URL(standalone ? '../atlas-drift.html' : '../index.html', location.href);
+  const atlas = source.get('atlas');
+  if (atlas && atlas.length <= 2048) destination.hash = new URLSearchParams({ atlas }).toString();
+  location.href = destination.href;
+}
+document.getElementById('btn-back-atlas')?.addEventListener('click', returnToAtlas);
+document.getElementById('btn-atlas-home')?.addEventListener('click', returnToAtlas);
 document.getElementById('btn-cam')?.addEventListener('click', () => scene.cycleCameraMode());
+replayOpeningBtn?.addEventListener('click', () => {
+  setSettingsPopoverOpen(false);
+  scene.replayOpening?.();
+});
+skipOpeningBtn?.addEventListener('click', () => scene.skipOpening?.());
+const ribbonPreset = document.getElementById('ribbon-preset');
+const ribbonSpeedValue = document.getElementById('ribbon-speed-value');
+const ribbonControls = {
+  profile: (value) => scene.setRibbonProfile(Number(value)),
+  thickness: (value) => scene.setRibbonThickness(Number(value)),
+  lighting: (value) => scene.setRibbonLighting(value),
+  motion: (value) => { scene.ribbonMotion = value; },
+  speed: (value) => {
+    scene.ribbonSpeed = Number(value);
+    ribbonSpeedValue.textContent = scene.ribbonSpeed.toFixed(2) + '×';
+  },
+  pattern: (value) => scene.setRibbonPattern(Number(value)),
+  core: (value) => scene.setRibbonCore(value),
+};
+const ribbonPresets = {
+  original: { thickness: 0, lighting: 'pearl', motion: 'readable', speed: 1, pattern: 0, core: 'quasicrystal' },
+  reference: { thickness: 1, lighting: 'reference', motion: 'readable', speed: 1, pattern: 0, core: 'reference' },
+  cyan: { thickness: 1, lighting: 'cyan', motion: 'cruise', speed: 1.75, pattern: 0, core: 'reference' },
+  ultraviolet: { thickness: 1, lighting: 'ultraviolet', motion: 'oscillate', speed: 1.5, pattern: 0, core: 'reference' },
+  solar: { thickness: 1.5, lighting: 'solar', motion: 'thrust', speed: 1.75, pattern: 0, core: 'reference' },
+  ghost: { thickness: 0.5, lighting: 'ghost', motion: 'readable', speed: 1.75, pattern: 1, core: 'minimal' },
+  garden: { profile: 1, thickness: 1.5, lighting: 'garden', motion: 'cruise', speed: 1, pattern: 5, core: 'cathedral' },
+  silk: { profile: 1, thickness: 1, lighting: 'silk', motion: 'readable', speed: 1.25, pattern: 6, core: 'tracery' },
+  'pearl-star': { profile: 1, thickness: 1, lighting: 'pearl-star', motion: 'readable', speed: 1, pattern: 7, core: 'pearl-star' },
+  'sculpted-star': { profile: 2, thickness: 1, lighting: 'pearl-star', motion: 'readable', speed: 1, pattern: 7, core: 'sculpted-star' },
+  'diamond-star': { profile: 2, thickness: 1, lighting: 'pearl-star', motion: 'readable', speed: 1, pattern: 7, core: 'diamond-star' },
+  [FROST_PRESET.core]: FROST_PRESET,
+  'hyper-scifi': { profile: 2, thickness: 1, lighting: 'hyper-scifi', motion: 'thrust', speed: 1.5, pattern: 7, core: 'filigree-star' },
+  palace: { thickness: 1.5, lighting: 'gold', motion: 'gyro', speed: 1.5, pattern: 3, core: 'astrolabe' },
+  glacier: { thickness: 1, lighting: 'silver', motion: 'cruise', speed: 2, pattern: 1, core: 'glacier' },
+  jade: { thickness: 1.5, lighting: 'jade', motion: 'oscillate', speed: 1.5, pattern: 0, core: 'jade' },
+  violet: { thickness: 2, lighting: 'indigo', motion: 'reverse', speed: 2, pattern: 3, core: 'violet' },
+  armor: { thickness: 3.5, lighting: 'graphite', motion: 'thrust', speed: 2.25, pattern: 2, core: 'amber' },
+  ivory: { thickness: 0.5, lighting: 'ivory', motion: 'readable', speed: 1.25, pattern: 4, core: 'minimal' },
+};
+for (const [name, apply] of Object.entries(ribbonControls)) {
+  document.getElementById('ribbon-' + name)?.addEventListener(name === 'speed' ? 'input' : 'change', (event) => {
+    apply(event.target.value);
+    ribbonPreset.value = 'custom';
+  });
+}
+function applyRibbonPreset() {
+  const preset = ribbonPresets[ribbonPreset.value];
+  if (!preset) return;
+  for (const [name, value] of Object.entries({ profile: 0, ...preset })) {
+    const el = document.getElementById('ribbon-' + name);
+    if (el) el.value = String(value);
+    ribbonControls[name]?.(value);
+  }
+}
+// Set the controls and the pending GLB morphs together, even on a cold load.
+if (ribbonPreset) {
+  ribbonPreset.value = FROST_PRESET.core;
+  applyRibbonPreset();
+  ribbonPreset.addEventListener('change', applyRibbonPreset);
+}
+document.getElementById('ribbon-settings')?.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  event.stopPropagation();
+  event.currentTarget.open = false;
+  event.currentTarget.querySelector('summary').focus();
+});
 exitScenicBtn?.addEventListener('click', () => scene.cycleCameraMode());
 toggleHudBtn?.addEventListener('click', () => setHudHidden(!hudHidden));
 showHudBtn?.addEventListener('click', () => setHudHidden(false));
@@ -679,8 +1155,31 @@ enableHorizontalBarScroll(document.querySelector('.bridge-actions'));
 enableHorizontalBarScroll(document.querySelector('.helm-group'));
 enableHorizontalBarScroll(document.querySelector('.ops-group'));
 
+const settingsMenuBtn = document.getElementById('btn-settings-menu');
+const settingsPopoverEl = document.getElementById('bridge-settings-popover');
+function setSettingsPopoverOpen(open) {
+  if (!settingsPopoverEl || !settingsMenuBtn) return;
+  const next = Boolean(open);
+  settingsPopoverEl.hidden = !next;
+  settingsMenuBtn.setAttribute('aria-expanded', String(next));
+  settingsMenuBtn.classList.toggle('is-open', next);
+  if (next && drawerEl) drawerEl.hidden = true;
+}
+settingsMenuBtn?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  setSettingsPopoverOpen(settingsPopoverEl?.hidden);
+});
+document.addEventListener('pointerdown', (e) => {
+  if (!settingsPopoverEl || settingsPopoverEl.hidden) return;
+  if (settingsPopoverEl.contains(e.target) || settingsMenuBtn?.contains(e.target)) return;
+  setSettingsPopoverOpen(false);
+});
+
 document.getElementById('btn-quality')?.addEventListener('click', () => scene.toggleQualityMode());
-document.getElementById('btn-starmap')?.addEventListener('click', () => { drawerEl.hidden = !drawerEl.hidden; });
+document.getElementById('btn-starmap')?.addEventListener('click', () => {
+  setSettingsPopoverOpen(false);
+  drawerEl.hidden = !drawerEl.hidden;
+});
 document.getElementById('btn-close-map')?.addEventListener('click', () => { drawerEl.hidden = true; });
 document.getElementById('btn-approach')?.addEventListener('click', () => {
   const tel = scene.getFlightTelemetry();
@@ -692,6 +1191,18 @@ document.getElementById('btn-approach')?.addEventListener('click', () => {
 });
 document.getElementById('btn-scan')?.addEventListener('click', doScan);
 document.getElementById('btn-warp-next')?.addEventListener('click', warpToNextSystem);
+document.getElementById('btn-voyager-tour')?.addEventListener('click', () => {
+  setSettingsPopoverOpen(false);
+  if (scene.getVoyagerTourState?.()?.active) {
+    scene.stopVoyagerGrandTour?.();
+  } else {
+    scene.startVoyagerGrandTour?.();
+  }
+});
+document.getElementById('btn-interactive-starmap')?.addEventListener('click', () => {
+  setSettingsPopoverOpen(false);
+  scene.openInteractiveStarMap?.();
+});
 document.getElementById('btn-shield')?.addEventListener('click', () => { bridgeAudio.shield(); scene.toggleShield(); });
 document.getElementById('btn-phaser')?.addEventListener('click', () => { fireActiveWeapon(); });
 document.getElementById('btn-repair')?.addEventListener('click', () => { scene.repairPlanets(); });
@@ -701,34 +1212,41 @@ document.querySelectorAll('[data-weapon]').forEach((btn) => {
   });
 });
 
-function toggleShuttle() {
-  const message = scene.toggleLandingShuttle();
-  if (scanToastEl) {
-    scanToastEl.textContent = message;
-    scanToastEl.hidden = false;
-    clearTimeout(scanHideTimer);
-    scanHideTimer = setTimeout(() => { scanToastEl.hidden = true; }, 4200);
-  }
+function showPortMessage(message) {
+  if (!message || !scanToastEl) return;
+  document.getElementById('scan-kind').textContent = '星港通讯';
+  document.getElementById('scan-dist').textContent = '';
+  document.getElementById('scan-title').textContent = message;
+  document.getElementById('scan-desc').textContent = '';
+  if (choicesEl) choicesEl.hidden = true;
+  scanToastEl.hidden = false;
+  clearTimeout(scanHideTimer);
+  scanHideTimer = setTimeout(() => { scanToastEl.hidden = true; }, 4500);
 }
+
+function toggleShuttle() {
+  showPortMessage(scene.toggleLandingShuttle());
+}
+
+function toggleDock() {
+  showPortMessage(scene.togglePortDock());
+  renderStatus(scene.getStatus());
+}
+
+function showPortApproach(pa) {
+  const port = pa.port === 'twin-arc' ? '双弧港' : '母港';
+  const canDock = pa.docked || (pa.inRange && pa.speedOk);
+  const text = pa.docked ? port + ' · 离泊 [H]' : canDock ? port + ' · 对接 [H]'
+    : port + ' · 距泊位 ' + pa.dist + ' u · 需 ≤ ' + pa.radius + ' u，航速 ≤ ' + pa.maxSpeed;
+  cinematicDiveHudEl.hidden = false;
+  if (cinematicDiveHudEl.textContent !== text) cinematicDiveHudEl.textContent = text;
+  cinematicDiveHudEl.disabled = !canDock;
+}
+cinematicDiveHudEl?.addEventListener('click', toggleDock);
 
 document.getElementById('btn-landing-shuttle')?.addEventListener('click', toggleShuttle);
 document.querySelectorAll('[data-imp]').forEach((btn) => {
   btn.addEventListener('click', () => scene.setImpulse(Number(btn.dataset.imp)));
-});
-
-document.querySelectorAll('[data-turn]').forEach((btn) => {
-  const dir = btn.dataset.turn;
-  const release = () => { input[dir] = false; btn.classList.remove('is-pressed'); };
-  btn.addEventListener('contextmenu', (e) => e.preventDefault());
-  btn.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    try { btn.setPointerCapture?.(e.pointerId); } catch {}
-    input[dir] = true;
-    btn.classList.add('is-pressed');
-  });
-  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-    btn.addEventListener(ev, release);
-  }
 });
 
 document.querySelectorAll('[data-scale]').forEach((btn) => {
@@ -755,7 +1273,7 @@ ringEntryBtn?.addEventListener('click', () => {
     document.getElementById('scan-title').textContent = on ? '入环震撼视角 · 已开启' : '入环震撼视角 · 已关闭';
     document.getElementById('scan-dist').textContent = '快捷键 [J]';
     document.getElementById('scan-desc').textContent = on
-      ? '靠近 28,000 × 700 km 旋转母港时将自动切入超广角仰拍电影机位（右键拖拽可随时临时接管）。'
+      ? '靠近 28,000 × 2,800 km 旋转母港时将柔和切入广角入环视角并保留机头方向感（右键拖拽可随时临时接管）。'
       : '已切回标准自由巡航机位，靠近母港时不再自动切换震撼广角。';
     if (choicesEl) choicesEl.hidden = true;
     scanToastEl.hidden = false;
@@ -784,6 +1302,342 @@ ringDiveBtn?.addEventListener('click', (e) => {
   }
 });
 
+function toggleRingRailTour() {
+  const st = scene.getStatus?.();
+  if (st?.ringRailTour?.active) {
+    scene.stopRingRailTour?.();
+  } else {
+    setSettingsPopoverOpen(false);
+    if (drawerEl) drawerEl.hidden = true;
+    colonyPanelOpen = false;
+    if (colonyPanelEl) colonyPanelEl.hidden = true;
+    scene.startRingRailTour?.();
+  }
+  syncRingRailHud(scene.getStatus?.());
+}
+
+ringRailBtn?.addEventListener('click', toggleRingRailTour);
+ringRailMenuBtn?.addEventListener('click', toggleRingRailTour);
+railRouteBtn?.addEventListener('click', () => {
+  scene.cycleRingRailRoute?.();
+  syncRingRailHud(scene.getStatus?.());
+});
+railCraftBtn?.addEventListener('click', () => {
+  scene.toggleRingRailCraft?.();
+  syncRingRailHud(scene.getStatus?.());
+});
+railViewBtn?.addEventListener('click', () => {
+  scene.cycleRingRailView?.();
+  syncRingRailHud(scene.getStatus?.());
+});
+railSpeedBtn?.addEventListener('click', () => {
+  const cur = Number(scene.getStatus?.()?.ringRailTour?.speedMul) || 1;
+  let curIdx = RING_RAIL_SPEEDS.findIndex((s) => Math.abs(s - cur) < 0.05);
+  if (curIdx < 0) curIdx = 0;
+  const nextSpeed = RING_RAIL_SPEEDS[(curIdx + 1) % RING_RAIL_SPEEDS.length];
+  scene.setRingRailSpeed?.(nextSpeed);
+  syncRingRailHud(scene.getStatus?.());
+});
+railNextBtn?.addEventListener('click', () => {
+  scene.jumpNextRingRailLandmark?.();
+  syncRingRailHud(scene.getStatus?.());
+});
+railPauseBtn?.addEventListener('click', () => {
+  scene.toggleRingRailPause?.();
+  syncRingRailHud(scene.getStatus?.());
+});
+railTodBtn?.addEventListener('click', () => {
+  scene.cycleRingRailTimeOfDay?.();
+  syncRingRailHud(scene.getStatus?.());
+});
+railFocusBtn?.addEventListener('click', () => {
+  scene.focusRingRailLandmark?.();
+  syncRingRailHud(scene.getStatus?.());
+});
+railExitBtn?.addEventListener('click', () => {
+  scene.stopRingRailTour?.();
+  syncRingRailHud(scene.getStatus?.());
+});
+
+const sightseeingArchive = new SightseeingArchive({ ledger });
+let postcardToastTimer = null;
+let lastCloseInspectUiKey = '';
+let lastLoopPerfMs = performance.now();
+
+function showPostcardToast(msg) {
+  if (!postcardToastEl) return;
+  postcardToastEl.textContent = msg;
+  postcardToastEl.hidden = false;
+  clearTimeout(postcardToastTimer);
+  postcardToastTimer = setTimeout(() => {
+    if (postcardToastEl) postcardToastEl.hidden = true;
+  }, 3200);
+}
+
+function syncCloseInspectUi(st) {
+  const on = Boolean(st?.shipCloseInspect);
+  const preset = st?.closeInspectPreset || 'ribbon';
+  const key = `${on ? 1 : 0}:${preset}`;
+  if (key === lastCloseInspectUiKey) return;
+  lastCloseInspectUiKey = key;
+  if (closeInspectToggleBtn) {
+    closeInspectToggleBtn.classList.toggle('is-active', on);
+    closeInspectToggleBtn.setAttribute('aria-pressed', String(on));
+    closeInspectToggleBtn.textContent = on ? '退出靠近 [I]' : '开启 [I]';
+  }
+  if (closeInspectMenuBtn) {
+    closeInspectMenuBtn.classList.toggle('btn-colony-on', on);
+    closeInspectMenuBtn.textContent = on ? '退出完全靠近 [I]' : '完全靠近 [I]';
+  }
+  for (const btn of closeInspectPresetBtns) {
+    btn.classList.toggle('is-active', btn.dataset.closePreset === preset);
+  }
+}
+
+closeInspectToggleBtn?.addEventListener('click', () => {
+  const activePreset = document.querySelector('[data-close-preset].is-active')?.dataset.closePreset || 'ribbon';
+  scene.toggleShipCloseInspect?.(activePreset);
+  syncCloseInspectUi(scene.getStatus?.());
+});
+closeInspectMenuBtn?.addEventListener('click', () => {
+  scene.toggleShipCloseInspect?.('ribbon');
+  syncCloseInspectUi(scene.getStatus?.());
+});
+for (const btn of closeInspectPresetBtns) {
+  btn.addEventListener('click', () => {
+    const preset = btn.dataset.closePreset || 'ribbon';
+    scene.setShipCloseInspect?.(true, { preset });
+    syncCloseInspectUi(scene.getStatus?.());
+  });
+}
+
+function renderSightseeingAlbum() {
+  const stats = sightseeingArchive.getStats();
+  const photos = sightseeingArchive.getPhotos();
+  const stamps = sightseeingArchive.getStamps();
+  if (sightseeingAlbumBtn) sightseeingAlbumBtn.textContent = `观光相册 · ${stats.unlockedCount}/${stats.totalCount}`;
+  if (albumStampSummaryEl) albumStampSummaryEl.textContent = `已点亮 ${stats.unlockedCount} / ${stats.totalCount} 枚奇观印章`
+    + (stats.unlockedCount && !sightseeingArchive.persistent ? ' · 印章仅本次会话' : '') + ' · 照片请下载留存';
+  if (tabAlbumPhotosBtn) tabAlbumPhotosBtn.textContent = `明信片相册 (${photos.length})`;
+  if (tabAlbumStampsBtn) tabAlbumStampsBtn.textContent = `奇观印章 (${stats.unlockedCount}/${stats.totalCount})`;
+
+  if (albumPhotosPaneEl) {
+    if (photos.length === 0) {
+      albumPhotosPaneEl.innerHTML = '<div class="album-empty">尚未拍摄宇宙明信片。<br/>在环轨观光、星系巡礼或自由飞行时点击「打卡拍照」或按 [Shift+K] 留念。</div>';
+    } else {
+      albumPhotosPaneEl.innerHTML = photos.map((ph) => `
+        <article class="photo-card">
+          <img src="${ph.dataUrl}" alt="${ph.title}" loading="lazy" />
+          <div class="photo-card-bar">
+            <div>
+              <strong>${ph.title}</strong>
+              <small>${ph.systemName} · ${new Date(ph.createdAt || Date.now()).toLocaleTimeString('zh-CN', { hour12: false })}</small>
+            </div>
+            <div class="photo-card-btns">
+              <button type="button" class="btn-guide-mini" data-photo-dl="${ph.id}">下载</button>
+              <button type="button" class="btn-guide-mini" data-photo-del="${ph.id}">删除</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      for (const dlBtn of albumPhotosPaneEl.querySelectorAll('[data-photo-dl]')) {
+        dlBtn.addEventListener('click', () => sightseeingArchive.downloadPhoto(dlBtn.dataset.photoDl));
+      }
+      for (const delBtn of albumPhotosPaneEl.querySelectorAll('[data-photo-del]')) {
+        delBtn.addEventListener('click', () => {
+          sightseeingArchive.deletePhoto(delBtn.dataset.photoDel);
+          renderSightseeingAlbum();
+        });
+      }
+    }
+  }
+
+  if (albumStampsPaneEl) {
+    albumStampsPaneEl.innerHTML = `<div class="stamp-grid">${stamps.map((s) => `
+      <div class="stamp-item ${s.unlocked ? 'is-unlocked' : ''}">
+        <strong>${s.unlocked ? '✦ ' : '○ '}${s.title}</strong>
+        <small>${s.category === 'ring' ? '帝国母港环轨' : '银河星系'} · ${s.unlocked ? '已点亮' : '未打卡'}</small>
+      </div>
+    `).join('')}</div>`;
+  }
+}
+
+function setSightseeingAlbumOpen(open) {
+  if (!albumDrawerEl) return;
+  albumDrawerEl.hidden = !open;
+  if (open) renderSightseeingAlbum();
+}
+
+function captureSightseeingPostcard() {
+  const st = scene.getStatus?.() || {};
+  const tour = st.ringRailTour;
+  const isRail = Boolean(tour?.active);
+  const title = isRail
+    ? (tour.landmarkTitle || '帝国母港环轨')
+    : (st.activeDiveActive ? st.activeDiveName : (st.shipCloseInspect ? 'ELYSANTHEM 旗舰微距' : (st.systemName || '深空奇观')));
+  const subtitle = isRail
+    ? `${tour.routeName || '环上观光'} · ${tour.timeOfDayName || '正午晴空'}`
+    : (st.spectral || 'ATLAS DRIFT 深空探索');
+  const stampId = isRail ? (tour.landmarkId || st.systemId) : st.systemId;
+  scene.renderSnapshotFrame?.();
+  if (shutterFlashEl) {
+    shutterFlashEl.classList.add('is-flashing');
+    setTimeout(() => shutterFlashEl.classList.remove('is-flashing'), 90);
+  }
+  const res = sightseeingArchive.capturePostcard(canvas, {
+    title,
+    subtitle,
+    systemName: st.systemName || 'ATLAS 星域',
+    coordText: `${st.cameraMode || 'chase'} · ${Math.round(st.speed || 0)} u/s`,
+    stampId,
+  });
+  renderSightseeingAlbum();
+  const stampMsg = res?.stampResult?.newlyUnlocked ? ` · 点亮印章「${res.stampResult.stamp.title}」` : '';
+  showPostcardToast(`✦ 已拍摄明信片「${title}」${stampMsg}（可在观光相册下载）`);
+  return res;
+}
+
+railPhotoBtn?.addEventListener('click', captureSightseeingPostcard);
+railGuidePhotoBtn?.addEventListener('click', captureSightseeingPostcard);
+tourPhotoBtn?.addEventListener('click', captureSightseeingPostcard);
+albumSnapBtn?.addEventListener('click', captureSightseeingPostcard);
+sightseeingAlbumBtn?.addEventListener('click', () => setSightseeingAlbumOpen(albumDrawerEl?.hidden));
+tourAlbumBtn?.addEventListener('click', () => setSightseeingAlbumOpen(albumDrawerEl?.hidden));
+closeAlbumBtn?.addEventListener('click', () => setSightseeingAlbumOpen(false));
+tabAlbumPhotosBtn?.addEventListener('click', () => {
+  tabAlbumPhotosBtn.classList.add('is-active');
+  tabAlbumStampsBtn?.classList.remove('is-active');
+  if (albumPhotosPaneEl) albumPhotosPaneEl.hidden = false;
+  if (albumStampsPaneEl) albumStampsPaneEl.hidden = true;
+});
+tabAlbumStampsBtn?.addEventListener('click', () => {
+  tabAlbumStampsBtn.classList.add('is-active');
+  tabAlbumPhotosBtn?.classList.remove('is-active');
+  if (albumStampsPaneEl) albumStampsPaneEl.hidden = false;
+  if (albumPhotosPaneEl) albumPhotosPaneEl.hidden = true;
+});
+
+function syncAutoTourHud(ts) {
+  const active = Boolean(ts?.active);
+  if (autoTourHudEl) autoTourHudEl.hidden = !active;
+  if (autoTourBtn) {
+    autoTourBtn.classList.toggle('btn-colony-on', active);
+    autoTourBtn.textContent = active ? '结束自动巡礼' : '星系自动巡礼';
+  }
+  if (!active) return;
+  if (autoTourTitleEl) autoTourTitleEl.textContent = ts.currentTarget?.name || '星系自动巡礼';
+  if (autoTourMetaEl) {
+    const pauseTag = ts.paused ? ' · 已暂停' : ` · ${Math.ceil(ts.remainingSec || 0)}s 后下一站`;
+    autoTourMetaEl.textContent = `第 ${ts.index + 1} / ${ts.total} 站${pauseTag}`;
+  }
+  if (tourPauseBtn) tourPauseBtn.textContent = ts.paused ? '继续' : '暂停';
+}
+
+const autoTourScheduler = new AutoTourScheduler({
+  getTargets: () => (scene.wonderMeshes || []).map((w) => w.spec),
+  onVisitTarget: (target) => {
+    if (!target?.id) return;
+    if (scene.ringRailTour?.active) scene.stopRingRailTour();
+    if (scene.shipCloseInspect) scene.setShipCloseInspect(false);
+    scene.startBodyShowcase?.(target.id);
+    const _scanToast = document.getElementById('scan-toast');
+    const _scanKind = document.getElementById('scan-kind');
+    const _scanDist = document.getElementById('scan-dist');
+    const _scanTitle = document.getElementById('scan-title');
+    const _scanDesc = document.getElementById('scan-desc');
+    const _encChoices = document.getElementById('encounter-choices');
+    if (_scanToast && _scanTitle && _scanDesc) {
+      if (_scanKind) _scanKind.textContent = `星系自动巡礼 · ${target.kind || '天体奇观'}`;
+      if (_scanDist) _scanDist.textContent = scene.getStatus?.()?.systemName || '';
+      _scanTitle.textContent = target.name || target.id;
+      _scanDesc.textContent = target.desc || '正在以电影环绕视角自动巡游当前天体。';
+      if (_encChoices) _encChoices.hidden = true;
+      _scanToast.hidden = false;
+    }
+  },
+  onStatusChange: syncAutoTourHud,
+  durationSec: 12,
+});
+
+autoTourBtn?.addEventListener('click', () => {
+  if (autoTourScheduler.getState().active) {
+    autoTourScheduler.stop();
+    scene.stopWonderDive?.();
+  } else {
+    autoTourScheduler.start();
+  }
+});
+tourPrevBtn?.addEventListener('click', () => autoTourScheduler.prev());
+tourNextBtn?.addEventListener('click', () => autoTourScheduler.next());
+tourPauseBtn?.addEventListener('click', () => autoTourScheduler.togglePause());
+tourExitBtn?.addEventListener('click', () => {
+  autoTourScheduler.stop();
+  scene.stopWonderDive?.();
+});
+const warpTargetsPopoverEl = document.getElementById('warp-targets-popover');
+const warpTargetsListEl = document.getElementById('warp-targets-list');
+const warpPopTitleEl = document.getElementById('warp-pop-title');
+const intraWarpBtnEl = document.getElementById('btn-intra-warp');
+
+function setWarpTargetsPopoverOpen(open) {
+  if (!warpTargetsPopoverEl) return;
+  const next = Boolean(open);
+  warpTargetsPopoverEl.hidden = !next;
+  if (intraWarpBtnEl) intraWarpBtnEl.setAttribute('aria-expanded', next ? 'true' : 'false');
+  if (next) renderWarpTargetsPopover();
+}
+
+function renderWarpTargetsPopover() {
+  if (!warpTargetsListEl) return;
+  const targets = scene.getIntraWarpTargets?.() || [];
+  const curSys = STAR_SYSTEMS.find((s) => s.id === scene.currentSystemId);
+  if (warpPopTitleEl) {
+    warpPopTitleEl.textContent = `${curSys?.name?.split('·')[0]?.trim() || '当前星系'} · ${targets.length} 个跃迁目标`;
+  }
+  warpTargetsListEl.innerHTML = '';
+  for (const t of targets) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `warp-target-item${t.locked ? ' is-locked' : ''}`;
+    const distLabel = t.distKm >= 10000
+      ? `${(t.distKm / 10000).toFixed(1)} 万 km`
+      : `${t.distKm.toLocaleString()} km`;
+    btn.innerHTML = `<span class="wt-main"><strong>${t.name}</strong><small>${t.kind}</small></span><span class="wt-dist">${distLabel}</span>`;
+    btn.addEventListener('click', () => {
+      setWarpTargetsPopoverOpen(false);
+      bridgeAudio.intraWarp();
+      scene.warpToWonder?.(t.id);
+    });
+    warpTargetsListEl.appendChild(btn);
+  }
+}
+
+intraWarpBtnEl?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const willOpen = Boolean(warpTargetsPopoverEl?.hidden);
+  setSettingsPopoverOpen(false);
+  setWarpTargetsPopoverOpen(willOpen);
+});
+document.getElementById('btn-intra-cycle')?.addEventListener('click', () => {
+  setWarpTargetsPopoverOpen(false);
+  bridgeAudio.intraWarp();
+  scene.warpToWonder?.(null, { cycleNext: true });
+});
+document.getElementById('btn-warp-pop-next')?.addEventListener('click', () => {
+  setWarpTargetsPopoverOpen(false);
+  warpToNextSystem();
+});
+document.getElementById('btn-warp-pop-map')?.addEventListener('click', () => {
+  setWarpTargetsPopoverOpen(false);
+  scene.openInteractiveStarMap?.();
+});
+document.addEventListener('pointerdown', (e) => {
+  if (!warpTargetsPopoverEl || warpTargetsPopoverEl.hidden) return;
+  if (warpTargetsPopoverEl.contains(e.target) || intraWarpBtnEl?.contains(e.target)) return;
+  setWarpTargetsPopoverOpen(false);
+});
+renderSightseeingAlbum();
+
 deepSpaceBtn?.addEventListener('click', () => {
   if (scene.telescopeTarget) {
     scene.exitTelescope();
@@ -799,22 +1653,55 @@ let lastY = 0;
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 canvas.addEventListener('pointerdown', (e) => {
   if (flightPointer || (e.button !== 0 && e.button !== 2)) return;
-  flightPointer = { id: e.pointerId, steer: e.pointerType === 'mouse' && e.button === 0 };
+  flightPointer = {
+    id: e.pointerId,
+    button: e.button,
+    // Bind the gesture at press time so a map drag never becomes a helm input.
+    steer: e.button === 0 && !e.altKey && scene.canSteerShip(),
+    downX: e.clientX,
+    downY: e.clientY,
+    maxMove: 0,
+  };
   lastX = e.clientX;
   lastY = e.clientY;
   canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener('pointermove', (e) => {
   if (e.pointerId !== flightPointer?.id) return;
+  const moveDist = Math.hypot(e.clientX - flightPointer.downX, e.clientY - flightPointer.downY);
+  flightPointer.maxMove = Math.max(moveDist, flightPointer.maxMove);
+  if (flightPointer.maxMove < 4) return;
   const dx = e.clientX - lastX;
   const dy = e.clientY - lastY;
   lastX = e.clientX;
   lastY = e.clientY;
   if (dx === 0 && dy === 0) return;
-  if (!flightPointer.steer || !scene.steerShip(dx, dy)) scene.handleOrbitDrag(dx, dy);
+  if (flightPointer.steer) {
+    if (scene.steerShip(dx, dy, input.fine || e.shiftKey)) translation.dismissHint();
+  } else if (scene.warpState === 'idle' && !scene.intraWarp?.active) {
+    scene.handleOrbitDrag(dx, dy);
+  }
 });
 function releaseFlightPointer(e) {
-  if (e.pointerId === flightPointer?.id) flightPointer = null;
+  if (e.pointerId !== flightPointer?.id) return;
+  const pointer = flightPointer;
+  flightPointer = null;
+  if (e.type !== 'pointerup' || pointer.button !== 0) return;
+  const releaseDist = Math.hypot(e.clientX - pointer.downX, e.clientY - pointer.downY);
+  if (releaseDist >= 6 || pointer.maxMove >= 6) return;
+  if (scene.cameraMode !== 'system' && scene.cameraMode !== 'galaxy') return;
+  const hit = scene.pickAtScreen?.(e.clientX, e.clientY);
+  if (!hit) return;
+  if (hit.type === 'system') {
+    scene.focusWonder(hit.id);
+  } else if (hit.type === 'galaxy') {
+    if (hit.id === scene.currentSystemId) {
+      scene.setCameraMode('system');
+    } else {
+      bridgeAudio.warp();
+      scene.startWarp(hit.id);
+    }
+  }
 }
 for (const eventName of ['pointerup', 'pointercancel', 'lostpointercapture']) {
   canvas.addEventListener(eventName, releaseFlightPointer);
@@ -825,18 +1712,26 @@ canvas.addEventListener('wheel', (e) => {
 }, { passive: false });
 
 window.addEventListener('keydown', (e) => {
+  // Resolve the chord before the single K brake binding consumes it.
+  if ((e.code === 'KeyK' && e.shiftKey) || e.code === 'F9') {
+    e.preventDefault();
+    if (!e.repeat) captureSightseeingPostcard();
+    return;
+  }
   if (flightKeys[e.code]) {
     e.preventDefault();
-    input[flightKeys[e.code]] = true;
+    if (!e.repeat) setFlightKey(flightKeys[e.code], true);
     return;
   }
   if (e.repeat) return;
   if (e.code === 'KeyL') toggleShuttle();
-  if (e.code === 'KeyH') {
-    const message = scene.togglePortDock();
-    if (message && scanToastEl) { scanToastEl.textContent = message; scanToastEl.hidden = false; }
-  }
+  if (e.code === 'KeyH') toggleDock();
   if (e.code === 'KeyE') doScan();
+  if (e.code === 'KeyN' && e.shiftKey) {
+    bridgeAudio.warp();
+    scene.warpToWonder?.();
+    return;
+  }
   if (e.code === 'KeyN') {
     const tel = scene.getFlightTelemetry();
     if (tel?.autopilotActive) scene.stopApproach();
@@ -851,8 +1746,16 @@ window.addEventListener('keydown', (e) => {
     else warpToNextSystem();
   }
   if (e.code === 'KeyQ') { bridgeAudio.shield(); scene.toggleShield(); }
+  if (e.code === 'KeyI') {
+    const activePreset = document.querySelector('[data-close-preset].is-active')?.dataset.closePreset || 'ribbon';
+    scene.toggleShipCloseInspect?.(activePreset);
+    syncCloseInspectUi(scene.getStatus?.());
+  }
   if (e.code === 'KeyF') {
-    if (scene.orbitalController?.state !== 'FREE') scene.disengageOrbit();
+    if (scene.getStatus?.()?.ringRailTour?.active) {
+      scene.focusRingRailLandmark?.();
+      syncRingRailHud(scene.getStatus?.());
+    } else if (scene.orbitalController?.state !== 'FREE') scene.disengageOrbit();
     else fireActiveWeapon();
   }
   if (e.code === 'KeyX') {
@@ -860,7 +1763,7 @@ window.addEventListener('keydown', (e) => {
     if (tel?.metricSurfReady || tel?.state === 'TRANSFER_CRUISE') scene.triggerMetricSurf();
     else scene.toggleWeaponMode();
   }
-  if (e.code === 'KeyB') { scene.setCameraMode(scene.cameraMode === 'bridge' ? 'cruise' : 'bridge'); }
+  if (e.code === 'KeyB') { scene.setCameraMode(scene.cameraMode === 'bridge' ? 'chase' : 'bridge'); }
   if (e.code === 'KeyC') scene.cycleCameraMode();
   if (e.code === 'KeyU') setHudHidden(!hudHidden);
   if (e.code === 'KeyT') scene.cycleTimeScale();
@@ -897,17 +1800,38 @@ window.addEventListener('keydown', (e) => {
       scene.startWonderDive();
     }
   }
-  if (e.code === 'Digit1') scene.setCameraMode('cruise');
+  if (e.code === 'Digit1') scene.setCameraMode('chase');
   if (e.code === 'Digit2') scene.setCameraMode('system');
   if (e.code === 'Digit3') scene.setCameraMode('galaxy');
   if (e.code === 'Escape') {
-    if (scene.ringDive?.active || scene.wonderDive?.active) {
+    if (albumDrawerEl && !albumDrawerEl.hidden) {
+      setSightseeingAlbumOpen(false);
+      return;
+    }
+    if (autoTourScheduler.getState().active) {
+      autoTourScheduler.stop();
+      scene.stopWonderDive?.();
+      return;
+    }
+    if (scene.getStatus?.()?.shipCloseInspect) {
+      scene.setShipCloseInspect?.(false);
+      syncCloseInspectUi(scene.getStatus?.());
+      return;
+    }
+    if (scene.getStatus?.()?.ringRailTour?.active) {
+      scene.stopRingRailTour?.();
+      syncRingRailHud(scene.getStatus?.());
+    } else if (scene.getStatus?.()?.openingActive) {
+      scene.skipOpening?.();
+    } else if (settingsPopoverEl && !settingsPopoverEl.hidden) {
+      setSettingsPopoverOpen(false);
+    } else if (scene.ringDive?.active || scene.wonderDive?.active) {
       scene.stopWonderDive();
     } else if (scene.telescopeTarget) {
       scene.exitTelescope();
       if (scanToastEl) scanToastEl.hidden = true;
     } else if (scene.cameraMode === 'scenic' || scene.cameraMode === 'galaxy' || scene.cameraMode === 'system') {
-      scene.setCameraMode('cruise');
+      scene.setCameraMode('chase');
     }
   }
   if (e.code === 'KeyM') {
@@ -916,13 +1840,17 @@ window.addEventListener('keydown', (e) => {
   }
 });
 window.addEventListener('keyup', (e) => {
-  if (flightKeys[e.code]) input[flightKeys[e.code]] = false;
+  if (flightKeys[e.code]) setFlightKey(flightKeys[e.code], false);
 });
-window.addEventListener('blur', () => {
+function resetFlightInput() {
   flightPointer = null;
   scene.clearSteeringRates();
   for (const key of Object.keys(input)) input[key] = false;
-  document.querySelectorAll('[data-turn].is-pressed').forEach((btn) => btn.classList.remove('is-pressed'));
+  translation.reset();
+}
+window.addEventListener('blur', resetFlightInput);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) resetFlightInput();
 });
 
 // 开启「深空观测 [O]」后浮现的迷你河外深空天体快捷凝视目录
@@ -959,8 +1887,8 @@ function syncDeepPanel(st) {
   }
   if (!deepPanelEl) {
     deepPanelEl = document.createElement('aside');
-    deepPanelEl.className = 'deep-panel';
-    deepPanelEl.innerHTML = `<div class="deep-panel-head"><span>可观测深空宇宙</span><small>点击望远镜凝视</small></div><div class="deep-panel-list"></div>`;
+    deepPanelEl.className = 'deep-panel deep-space-panel';
+    deepPanelEl.innerHTML = `<div class="deep-panel-head"><span>可观测深空宇宙 (${scene.deepSpaceObjects.length})</span><small>点击望远镜凝视</small></div><div class="deep-panel-list"></div>`;
     const listWrap = deepPanelEl.querySelector('.deep-panel-list');
     for (const ds of scene.deepSpaceObjects) {
       const b = document.createElement('button');
@@ -980,6 +1908,7 @@ function syncDeepPanel(st) {
 // 零抖动 3D 悬浮交互标牌渲染（带屏幕空间防重叠自动避让 + SVG 细引线指向天体锚点）
 const markerPool = new Map();
 let markerSvg = null;
+let lastMarkerLines = '';
 function ensureMarkerSvg() {
   if (!markersEl) return null;
   if (!markerSvg) {
@@ -1051,11 +1980,32 @@ function layoutNonOverlappingMarkers(list) {
   return items;
 }
 
+function activateOverlayMarker(el) {
+  const t = el.dataset.mType;
+  const id = el.dataset.mId;
+  if (t === 'galaxy') {
+    if (id === scene.currentSystemId) {
+      scene.setCameraMode('system');
+    } else {
+      bridgeAudio.warp();
+      scene.startWarp(id);
+    }
+  } else if (t === 'system') {
+    scene.focusWonder(id);
+  } else if (t === 'ship-beacon') {
+    scene.setCameraMode('chase');
+  } else if (t === 'deep') {
+    openDeepTelescope(id);
+  }
+}
+
 function syncOverlayMarkers() {
   if (!markersEl) return;
   const svg = ensureMarkerSvg();
   const rawList = scene.getOverlayMarkers();
-  const list = layoutNonOverlappingMarkers(rawList);
+  const list = scene.cameraMode === 'system'
+    ? layoutSystemMarkers(rawList, window.innerWidth, window.innerHeight)
+    : layoutNonOverlappingMarkers(rawList);
   const activeKeys = new Set();
   const svgParts = [];
   for (const m of list) {
@@ -1064,66 +2014,47 @@ function syncOverlayMarkers() {
     let el = markerPool.get(key);
     if (!el) {
       el = document.createElement('button');
+      el.type = 'button';
       el.className = 'space-marker';
       el.innerHTML = `<span class="dot"></span><span class="lbl"></span><small></small>`;
+      el._lblEl = el.querySelector('.lbl');
+      el._subEl = el.querySelector('small');
+      el._lastPointerActivateAt = 0;
+      el.addEventListener('pointerdown', (ev) => {
+        if (ev.button !== 0) return;
+        ev.stopPropagation();
+        ev.preventDefault();
+        el._lastPointerActivateAt = performance.now();
+        activateOverlayMarker(el);
+      });
       el.addEventListener('click', (ev) => {
         ev.stopPropagation();
-        const t = el.dataset.mType;
-        const id = el.dataset.mId;
-        if (t === 'galaxy') {
-          if (id === scene.currentSystemId) {
-            scene.setCameraMode('system');
-          } else {
-            bridgeAudio.warp();
-            scene.startWarp(id);
-          }
-        } else if (t === 'system') {
-          scene.focusWonder(id);
-        } else if (t === 'ship-beacon') {
-          scene.setCameraMode('cruise');
-          syncScaleTabs();
-        } else if (t === 'deep') {
-          const ds = scene.focusDeepSpace(id);
-          if (ds && scanToastEl) {
-            bridgeAudio.scan();
-            document.getElementById('scan-kind').textContent = `深空望远镜 · ${ds.kind}`;
-            document.getElementById('scan-title').textContent = ds.name;
-            document.getElementById('scan-dist').textContent = ds.distance;
-            document.getElementById('scan-desc').textContent = ds.desc;
-            if (choicesEl) {
-              choicesEl.hidden = false;
-              choicesEl.innerHTML = '';
-              const exitBtn = document.createElement('button');
-              exitBtn.className = 'btn-ghost';
-              exitBtn.textContent = '退出望远镜凝视 [Esc]';
-              exitBtn.addEventListener('click', () => {
-                scene.exitTelescope();
-                scanToastEl.hidden = true;
-              });
-              choicesEl.appendChild(exitBtn);
-            }
-            scanToastEl.hidden = false;
-            clearTimeout(scanHideTimer);
-          }
-        }
+        if (performance.now() - el._lastPointerActivateAt < 400) return;
+        activateOverlayMarker(el);
       });
       markersEl.appendChild(el);
       markerPool.set(key, el);
     }
-    el.dataset.mType = m.type;
-    el.dataset.mId = m.id;
+    if (el.dataset.mType !== m.type) el.dataset.mType = m.type;
+    if (el.dataset.mId !== m.id) el.dataset.mId = m.id;
     el.classList.toggle('is-current', Boolean(m.current));
     el.classList.toggle('is-deep', Boolean(m.isDeep));
     el.classList.toggle('is-beacon', Boolean(m.isBeacon));
     el.classList.toggle('beacon-ship', m.beaconKind === 'ship');
-    el.querySelector('.lbl').textContent = m.name;
-    el.querySelector('small').textContent = m.sub;
-    el.style.left = `${m.x.toFixed(1)}px`;
-    el.style.top = `${m.y.toFixed(1)}px`;
-    el.hidden = false;
+    const lblEl = el._lblEl;
+    const subEl = el._subEl;
+    const nextName = m.name ?? '';
+    const nextSub = m.sub ?? '';
+    if (lblEl && lblEl.textContent !== nextName) lblEl.textContent = nextName;
+    if (subEl && subEl.textContent !== nextSub) subEl.textContent = nextSub;
+    const leftStr = `${m.x.toFixed(1)}px`;
+    const topStr = `${m.y.toFixed(1)}px`;
+    if (el.style.left !== leftStr) el.style.left = leftStr;
+    if (el.style.top !== topStr) el.style.top = topStr;
+    if (el.hidden) el.hidden = false;
 
     const dist = Math.hypot(m.x - m.ax, m.y - m.ay);
-    if (dist > 14) {
+    if (dist > 14 && !m.keepClearRadius) {
       const stroke = m.current ? 'rgba(251,191,36,0.52)' : 'rgba(56,189,248,0.42)';
       const dotFill = m.current ? '#fbbf24' : '#38bdf8';
       const ly = m.y + (m.ay > m.y ? 12 : -12);
@@ -1133,16 +2064,52 @@ function syncOverlayMarkers() {
       );
     }
   }
-  if (svg) svg.innerHTML = svgParts.join('');
+  const lines = svgParts.join('');
+  if (svg && lines !== lastMarkerLines) {
+    svg.innerHTML = lines;
+    lastMarkerLines = lines;
+  }
   for (const [key, el] of markerPool.entries()) {
     if (!activeKeys.has(key)) el.hidden = true;
   }
 }
 
+let _bootVeilHidden = false;
+const session = bindAtlasSession({
+  host, ledger, ship: scene, audio: bridgeAudio, resetFlight: resetFlightInput,
+  stopTour: () => { autoTourScheduler.stop(); setSettingsPopoverOpen(false); },
+});
 function loop() {
-  scene.update(input);
+  if (session.frame(input)) {
+    lastLoopPerfMs = performance.now();
+    requestAnimationFrame(loop);
+    return;
+  }
+  if (!_bootVeilHidden) {
+    _bootVeilHidden = true;
+    const bv = document.getElementById('atlas-boot-veil');
+    if (bv) bv.classList.add('is-done');
+  }
   syncOverlayMarkers();
   syncOrbitalHud();
+  translation.show(!hudHidden && orbitalHudEl.hidden && scene.canSteerShip());
+  const liveSt = scene.getStatus?.();
+  const nowLoopMs = performance.now();
+  const loopDt = Math.min(0.1, Math.max(0, (nowLoopMs - lastLoopPerfMs) / 1000));
+  lastLoopPerfMs = nowLoopMs;
+  if (autoTourScheduler.getState().active) {
+    autoTourScheduler.tick(loopDt);
+  }
+  if (liveSt) {
+    syncOpeningBanner(liveSt);
+    syncScaleGateHint(liveSt.scaleGateHint ?? null);
+    syncRingRailHud(liveSt);
+    syncCloseInspectUi(liveSt);
+    if (liveSt.intraWarp?.active && cinematicDiveHudEl) {
+      cinematicDiveHudEl.hidden = false;
+      cinematicDiveHudEl.textContent = `⚡ 星内超光速跃迁 · 目标：${liveSt.intraWarp.targetName} · 剩余 ${liveSt.intraWarp.remainingKm.toLocaleString()} km`;
+    }
+  }
   if (bridgeReticleEl && !bridgeReticleEl.hidden && reticleTargetEl) {
     const aim = scene.getAimTarget();
     const tel = scene.getFlightTelemetry();
@@ -1160,14 +2127,54 @@ function loop() {
       reticleFlightEl.textContent = `${scene.flightSpeed.toFixed(1)} u/s · ${tel.adaptiveScale.toFixed(1)}× ${regimeLabel} · 净空 ${altKm} km`;
     }
   }
+  if (cinematicDiveHudEl) {
+    const cinematic = scene.ringDive?.active || scene.wonderDive?.active || liveSt?.intraWarp?.active;
+    const approach = !cinematic && scene.cameraMode !== 'scenic' && liveSt?.portApproach;
+    if (approach) showPortApproach(approach);
+    else {
+      cinematicDiveHudEl.disabled = true;
+      if (!cinematic) cinematicDiveHudEl.hidden = true;
+    }
+  }
   requestAnimationFrame(loop);
+}
+// A deep link should render its own system on the first frame. No query keeps the opening.
+if (initialSystemId) {
+  if (initialSystemId === 'imperial-core') scene.skipOpening();
+  scene.setCameraMode('system', { smoothFromCurrent: false, withIntro: true });
 }
 loop();
 
 window.__ATLAS_EXPLORE__ = {
+  getSessionStatus: session.status,
+  getSaveSummary: () => ({ ...buildUnifiedSaveSummary(ledger), migration: { ...migration } }),
   getStatus: () => scene.getStatus(),
+  setShipCloseInspect: (enabled, opts) => scene.setShipCloseInspect?.(enabled, opts) ?? false,
+  toggleShipCloseInspect: (preset) => scene.toggleShipCloseInspect?.(preset) ?? false,
+  cycleRingRailTimeOfDay: () => scene.cycleRingRailTimeOfDay?.() ?? null,
+  setRingRailTimeOfDay: (id) => scene.setRingRailTimeOfDay?.(id) ?? null,
+  focusRingRailLandmark: () => scene.focusRingRailLandmark?.() ?? null,
+  capturePostcard: () => captureSightseeingPostcard(),
+  getSightseeingStats: () => ({ ...sightseeingArchive.getStats(), photoCount: sightseeingArchive.getPhotos().length }),
+  openSightseeingAlbum: (open) => setSightseeingAlbumOpen(Boolean(open)),
+  startAutoTour: () => autoTourScheduler.start(),
+  stopAutoTour: () => { autoTourScheduler.stop(); scene.stopWonderDive?.(); },
+  getAutoTourState: () => autoTourScheduler.getState(),
+  skipOpening: () => scene.skipOpening?.(),
+  replayOpening: () => scene.replayOpening?.(),
+  seekOpening: (seconds) => scene.seekOpening?.(seconds),
   scan: () => doScan(),
   warpTo: (id) => scene.startWarp(id),
+  warpToWonder: (id, opts) => scene.warpToWonder?.(id, opts) ?? false,
+  getIntraWarpTargets: () => scene.getIntraWarpTargets?.() ?? [],
+  startVoyagerTour: (opts) => scene.startVoyagerGrandTour?.(opts) ?? false,
+  stopVoyagerTour: () => scene.stopVoyagerGrandTour?.() ?? false,
+  skipVoyagerLeg: () => scene.skipVoyagerLeg?.() ?? false,
+  getVoyagerTourState: () => scene.getVoyagerTourState?.() ?? null,
+  openInteractiveStarMap: () => scene.openInteractiveStarMap?.() ?? false,
+  openWarpConfirm: (id, opts) => scene.openWarpConfirm?.(id, opts) ?? false,
+  startCinematicWarp: (id) => scene.startCinematicWarp?.(id) ?? false,
+  getWarpCinemaState: () => scene.getWarpCinemaState?.() ?? null,
   cycleCamera: () => scene.cycleCameraMode(),
   setCameraMode: (mode) => scene.setCameraMode(mode),
   setWeaponMode: (mode) => scene.setWeaponMode(mode),
@@ -1187,14 +2194,16 @@ window.__ATLAS_EXPLORE__ = {
       const p = v.clone().project(scene.camera);
       return { x: Number(((p.x * 0.5 + 0.5) * window.innerWidth).toFixed(1)), y: Number(((-p.y * 0.5 + 0.5) * window.innerHeight).toFixed(1)) };
     };
-    const ship = proj(scene.shipPos);
+    const ship = proj(scene.shipGroup.position);
+    const depth = -scene.shipGroup.position.clone().applyMatrix4(scene.camera.matrixWorldInverse).z;
     const stItem = scene.wonderMeshes.find((w) => w.spec.isStation);
     const plItem = scene.wonderMeshes.find((w) => w.spec.planetType === 'ecumenopolis');
     const station = stItem ? proj(stItem.mesh.position) : null;
     const planetLimb = plItem ? proj(plItem.mesh.position.clone().add(new THREE.Vector3(-(plItem.spec.radius || 0), 0, 0))) : null;
-    return { ship, station, planetLimb };
+    return { ship, station, planetLimb, depth, fov: scene.camera.fov, shipVisible: scene.shipGroup.visible };
   },
   getTrafficProbe: () => scene.getTrafficProbe?.() ?? null,
+  pickAtScreen: (x, y) => scene.pickAtScreen?.(x, y) ?? null,
   focusWonder: (id) => scene.focusWonder?.(id) ?? false,
   setColonyShot: (shot, opts) => scene.setColonyShot?.(shot, opts) ?? false,
   setCameraOrbit: (yawOffset = 0, pitch = 0.16, dist = 16.5, focus = false) => {
@@ -1227,6 +2236,16 @@ window.__ATLAS_EXPLORE__ = {
   stopRingDive: () => scene.stopRingDive(),
   seekRingDive: (m, u) => scene.seekRingDive(m, u),
   cycleRingDiveMode: () => scene.cycleRingDiveMode(),
+  startRingRailTour: (opts) => scene.startRingRailTour?.(opts),
+  stopRingRailTour: () => scene.stopRingRailTour?.(),
+  cycleRingRailRoute: () => scene.cycleRingRailRoute?.(),
+  setRingRailRoute: (routeId) => scene.setRingRailRoute?.(routeId),
+  toggleRingRailCraft: () => scene.toggleRingRailCraft?.(),
+  setRingRailCraft: (mode) => scene.setRingRailCraft?.(mode),
+  cycleRingRailView: () => scene.cycleRingRailView?.(),
+  setRingRailSpeed: (mul) => scene.setRingRailSpeed?.(mul),
+  toggleRingRailPause: () => scene.toggleRingRailPause?.(),
+  jumpNextRingRailLandmark: () => scene.jumpNextRingRailLandmark?.(),
   startWonderDive: (m) => scene.startWonderDive(m),
   startBodyShowcase: (id) => scene.startBodyShowcase(id),
   getExplorationCatalog: () => scene.getExplorationCatalog(),
@@ -1254,6 +2273,28 @@ window.__ATLAS_EXPLORE__ = {
     const p = scene.quasicrystalCoreParts || {};
     return {
       ringCount: scene.starshipRibbons ? scene.starshipRibbons.length : 0,
+      ribbonProfiles: scene.ribbonThicknessMeshes?.map((mesh) =>
+        mesh.morphTargetInfluences[mesh.morphTargetDictionary.WideRibbon]).filter(Number.isFinite) ?? [],
+      ribbonWeights: scene.ribbonThicknessMeshes?.map((mesh) =>
+        mesh.morphTargetInfluences[mesh.morphTargetDictionary.ThickerSection]) ?? [],
+      ribbonColor: scene.starshipRibbonMats?.[0]?.color.getHexString(),
+      ribbonSpeed: scene.ribbonSpeed ?? 1.5,
+      ribbonPattern: scene.ribbonPatternUniform?.value ?? 0,
+      ringRotX: scene.starshipRingPivot?.rotation.x ?? null,
+      ringRotZ: scene.starshipRingPivot?.rotation.z ?? null,
+      crystalOpacity: p.crystal?.material.opacity,
+      crystalColor: p.crystal?.material.color.getHexString(),
+      coreOuterVisible: p.outer?.visible,
+      coreGimbalVisible: p.gimbalA?.visible,
+      coreTraceryVisible: p.tracery?.visible,
+      corePearlVisible: p.pearlStar?.visible,
+      coreSculptedVisible: p.sculptedStar?.visible,
+      coreFiligreeVisible: p.filigreeStar?.visible,
+      coreDiamondVisible: p.diamondStar?.visible,
+      coreRefractiveVisible: p.refractiveStar?.visible,
+      ribbonSculpted: scene.ribbonThicknessMeshes?.map((mesh) =>
+        mesh.morphTargetInfluences[mesh.morphTargetDictionary.SculptedRibbon]).filter(Number.isFinite) ?? [],
+      coreLatticeLayers: [p.mid?.visible, p.inner?.visible],
       ringRotY: scene.starshipRingPivot ? Number(scene.starshipRingPivot.rotation.y.toFixed(4)) : null,
       coreOuterY: p.outer ? Number(p.outer.rotation.y.toFixed(4)) : null,
       coreMidY: p.mid ? Number(p.mid.rotation.y.toFixed(4)) : null,
@@ -1268,6 +2309,7 @@ window.__ATLAS_EXPLORE__ = {
   approachWonder: (id) => scene.approachWonder(id),
   stopApproach: () => scene.stopApproach(),
   getFlightTelemetry: () => scene.getFlightTelemetry(),
+  getFlightVector: () => ({ position: scene.shipPos.toArray(), velocity: scene.flightVelocity.toArray() }),
   getBridgeMetrics: () => scene.getBridgeMetrics(),
   getCelestialAssetReport: () => scene.celestialAssetReport,
   toggleLandingShuttle: () => scene.toggleLandingShuttle(),

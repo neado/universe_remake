@@ -4,6 +4,8 @@
  * 坐标系：R_IN = 1390, HALF_W = 140 (y ∈ [-140, +140], 宽度 2,800 km, 1 unit = 10 km)
  */
 
+import { unzlibSync } from 'three/examples/jsm/libs/fflate.module.js';
+
 export const RING_BIOSPHERE_SPEC = {
   R_IN: 1390,
   HALF_W: 140,
@@ -328,38 +330,18 @@ export function queryBiosphereZone(theta, y, basins = null) {
   };
 }
 
-/**
- * 生成 2048×1024 (repeat.set(6, 1)) 高清地球级 PBR + 夜景发光内壁材质，
- * 包含：岸边金白沙滩/翡翠浅滩/深海湛蓝、蜿蜒大河、森林/裸岩/雪线、金色拼布农田+村落灯火、
- * 滨海大都会万家灯火、以及凌空双正弦金丝、中轴黄金主脊与南北冰蓝护盾双缘 + 远景 Macro LOD。
- */
-export function createHarmonicInnerWallMaterial(THREE) {
-  const w = 2048;
-  const h = 1024;
-  const makeCanvas = () => {
-    const c = document.createElement('canvas');
-    c.width = w;
-    c.height = h;
-    return c;
-  };
-  const cBase = makeCanvas();
-  const cEmi = makeCanvas();
-  const cRgh = makeCanvas();
-  const gb = cBase.getContext('2d');
-  const ge = cEmi.getContext('2d');
-  const gr = cRgh.getContext('2d');
+const WALL_WIDTH = 2048;
+const WALL_HEIGHT = 1024;
 
-  const imgBase = gb.createImageData(w, h);
-  const imgEmi = ge.createImageData(w, h);
-  const imgRgh = gr.createImageData(w, h);
-  const dB = imgBase.data;
-  const dE = imgEmi.data;
-  const dR = imgRgh.data;
-
-  const { HALF_W, PRIMARY_AMP_Y, SECONDARY_AMP_Y, RIM_EDGE_Y } = RING_BIOSPHERE_SPEC;
+// The offline build evaluates this deterministic field once. The unbundled
+// preview uses the same sampler, including the individual windows and snow line.
+export function bakeRingTerrain() {
+  const w = WALL_WIDTH;
+  const h = WALL_HEIGHT;
+  const [dB, dE, dR] = Array.from({ length: 3 }, () => new Uint8ClampedArray(w * h * 4));
+  const { HALF_W } = RING_BIOSPHERE_SPEC;
   const tileThetaSpan = TAU / REPEAT_U;
 
-  // 预采样粗网格以加速 2048×1024 地球级地形渲染，同时保留逐像素肌理
   for (let py = 0; py < h; py += 1) {
     const v = py / (h - 1);
     const yWorld = (v - 0.5) * (HALF_W * 2);
@@ -466,44 +448,122 @@ export function createHarmonicInnerWallMaterial(THREE) {
     }
   }
 
-  gb.putImageData(imgBase, 0, 0);
-  ge.putImageData(imgEmi, 0, 0);
-  gr.putImageData(imgRgh, 0, 0);
+  return [dB, dE, dR];
+}
 
-  // 叠绘凌空双正弦金丝高架走廊、中轴暖金主脊与南北锐利冰蓝护盾双缘
+// Inflate only on entry to the home system. Do not retain raw terrain pixels
+// when the player leaves the ring.
+function decodeLayer(encoded) {
+  if (Uint8Array.fromBase64) return Uint8Array.fromBase64(encoded);
+  const bytes = atob(encoded);
+  const data = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) data[i] = bytes.charCodeAt(i);
+  return data;
+}
+
+export async function prepareRingTerrain() {
+  const packed = globalThis.__ATLAS_RING_TERRAIN__;
+  if (!packed || typeof DecompressionStream === 'undefined') return null;
+  try {
+    return await Promise.all(packed.map(async encoded => {
+      const layer = new Blob([decodeLayer(encoded)]).stream().pipeThrough(new DecompressionStream('deflate'));
+      const pixels = await new Response(layer).arrayBuffer();
+      if (pixels.byteLength !== WALL_WIDTH * WALL_HEIGHT * 4) throw new Error('Invalid ring terrain layer');
+      return new Uint8ClampedArray(pixels);
+    }));
+  } catch {
+    // Older browsers may expose the stream API without supporting deflate.
+    return null;
+  }
+}
+
+function readRingTerrain() {
+  const packed = globalThis.__ATLAS_RING_TERRAIN__;
+  if (!packed) return bakeRingTerrain();
+  return packed.map(encoded => {
+    const pixels = new Uint8Array(WALL_WIDTH * WALL_HEIGHT * 4);
+    unzlibSync(decodeLayer(encoded), pixels);
+    return new Uint8ClampedArray(pixels.buffer);
+  });
+}
+
+export function createHarmonicInnerWallMaterial(THREE, terrain = null) {
+  const w = WALL_WIDTH;
+  const h = WALL_HEIGHT;
+  const { HALF_W, PRIMARY_AMP_Y, SECONDARY_AMP_Y, RIM_EDGE_Y } = RING_BIOSPHERE_SPEC;
+  const tileThetaSpan = TAU / REPEAT_U;
+  const [gb, ge, gr] = (terrain ?? readRingTerrain()).map(pixels => {
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.putImageData(new ImageData(pixels, w, h), 0, 0);
+    return ctx;
+  });
+
+  // 叠绘地形感知的纤细香槟金丝走廊、中轴微光脊与南北冰蓝护盾双缘
+  // 水面段自动隐退（避免刺眼荧光黄带横切海洋与湖泊），陆地/枢纽段以低饱和细金丝优雅融于生态
   const yToPy = (yW) => ((yW + HALF_W) / (HALF_W * 2)) * h;
-  const drawSineOverlay = (phase, amp, colB, colE, lw) => {
-    const steps = 420;
-    for (const [ctx, col] of [[gb, colB], [ge, colE]]) {
-      ctx.strokeStyle = col;
-      ctx.lineWidth = lw;
-      ctx.beginPath();
-      for (let s = 0; s <= steps; s += 1) {
-        const u = s / steps;
-        const yW = amp * Math.sin(u * CYCLES_PER_TILE * TAU + phase);
-        const px = u * w;
-        const py = yToPy(yW);
-        if (s === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+  const drawTerrainAwareSine = (phase, amp, landAlphaB, landAlphaE, lw) => {
+    const steps = 480;
+    let prevPx = 0;
+    let prevPy = yToPy(amp * Math.sin(phase));
+    for (let s = 1; s <= steps; s += 1) {
+      const u = s / steps;
+      const theta = u * tileThetaSpan;
+      const yW = amp * Math.sin(u * CYCLES_PER_TILE * TAU + phase);
+      const px = u * w;
+      const py = yToPy(yW);
+      const t = sampleTerrainAt(theta, yW);
+      const waterFade = (t.isWater || t.zone === 'ocean' || t.zone === 'river') ? 0.08 : (t.zone === 'hub' || t.zone === 'city' ? 1.0 : 0.42);
+      const aB = (landAlphaB * waterFade).toFixed(3);
+      const aE = (landAlphaE * waterFade).toFixed(3);
+      if (waterFade > 0.05) {
+        gb.strokeStyle = `rgba(232, 212, 168, ${aB})`;
+        gb.lineWidth = lw;
+        gb.beginPath();
+        gb.moveTo(prevPx, prevPy);
+        gb.lineTo(px, py);
+        gb.stroke();
+
+        ge.strokeStyle = `rgba(246, 206, 128, ${aE})`;
+        ge.lineWidth = Math.max(0.9, lw * 0.85);
+        ge.beginPath();
+        ge.moveTo(prevPx, prevPy);
+        ge.lineTo(px, py);
+        ge.stroke();
       }
-      ctx.stroke();
+      prevPx = px;
+      prevPy = py;
     }
   };
 
-  drawSineOverlay(0, PRIMARY_AMP_Y, 'rgba(247, 219, 158, 0.92)', 'rgba(255, 214, 125, 0.85)', 3.6);
-  drawSineOverlay(Math.PI, PRIMARY_AMP_Y, 'rgba(247, 219, 158, 0.92)', 'rgba(255, 214, 125, 0.85)', 3.6);
-  drawSineOverlay(Math.PI * 0.5, SECONDARY_AMP_Y, 'rgba(243, 210, 143, 0.55)', 'rgba(243, 210, 143, 0.45)', 1.8);
+  drawTerrainAwareSine(0, PRIMARY_AMP_Y, 0.56, 0.30, 1.7);
+  drawTerrainAwareSine(Math.PI, PRIMARY_AMP_Y, 0.56, 0.30, 1.7);
+  drawTerrainAwareSine(Math.PI * 0.5, SECONDARY_AMP_Y, 0.34, 0.16, 1.1);
 
   const midPy = yToPy(0);
-  for (const [ctx, col] of [[gb, '#fae2ad'], [ge, '#ffdc88']]) {
-    ctx.strokeStyle = col;
-    ctx.lineWidth = 2.8;
-    ctx.beginPath();
-    ctx.moveTo(0, midPy - 2.4);
-    ctx.lineTo(w, midPy - 2.4);
-    ctx.moveTo(0, midPy + 2.4);
-    ctx.lineTo(w, midPy + 2.4);
-    ctx.stroke();
+  const midSteps = 320;
+  for (let s = 1; s <= midSteps; s += 1) {
+    const u0 = (s - 1) / midSteps;
+    const u1 = s / midSteps;
+    const t = sampleTerrainAt(((u0 + u1) * 0.5) * tileThetaSpan, 0);
+    const waterFade = (t.isWater || t.zone === 'ocean' || t.zone === 'river') ? 0.12 : (t.zone === 'hub' || t.zone === 'city' ? 0.85 : 0.36);
+    const x0 = u0 * w;
+    const x1 = u1 * w;
+    for (const [ctx, col, lw] of [
+      [gb, `rgba(238, 218, 174, ${(0.52 * waterFade).toFixed(3)})`, 1.4],
+      [ge, `rgba(248, 210, 134, ${(0.28 * waterFade).toFixed(3)})`, 1.2],
+    ]) {
+      ctx.strokeStyle = col;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.moveTo(x0, midPy - 1.5);
+      ctx.lineTo(x1, midPy - 1.5);
+      ctx.moveTo(x0, midPy + 1.5);
+      ctx.lineTo(x1, midPy + 1.5);
+      ctx.stroke();
+    }
   }
 
   for (const rimY of [-RIM_EDGE_Y, RIM_EDGE_Y]) {
@@ -528,9 +588,9 @@ export function createHarmonicInnerWallMaterial(THREE) {
     return tex;
   };
 
-  const mapTex = mkTex(cBase, true);
-  const emiTex = mkTex(cEmi, true);
-  const rghTex = mkTex(cRgh, false);
+  const mapTex = mkTex(gb.canvas, true);
+  const emiTex = mkTex(ge.canvas, true);
+  const rghTex = mkTex(gr.canvas, false);
 
   const uniforms = {
     uTime: { value: 0 },

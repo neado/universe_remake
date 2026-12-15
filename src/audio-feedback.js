@@ -14,6 +14,13 @@ const CUES = Object.freeze({
   laser: Object.freeze({ start: 960, end: 240, duration: 0.11, level: 0.022, type: 'sawtooth', harm: 0.5 }),
   orbital_strike: Object.freeze({ start: 420, end: 52, duration: 0.42, level: 0.042, type: 'sawtooth', noise: 0.036, cutoff: 320 }),
   jetpack: Object.freeze({ start: 140, end: 110, duration: 0.09, level: 0.010, type: 'triangle', noise: 0.014, cutoff: 580 }),
+  warp_charging: Object.freeze({ start: 128, end: 520, duration: 1.15, level: 0.047, attack: 0.38, type: 'triangle' }),
+  warp_streaking: Object.freeze({ start: 256, end: 760, duration: 0.95, level: 0.033, attack: 0.27, type: 'sine' }),
+  warp_bass: Object.freeze({ start: 84, end: 46, duration: 0.94, level: 0.042, attack: 0.36, type: 'triangle' }),
+  warp_exit: Object.freeze({ start: 320, end: 92, duration: 0.72, level: 0.045, type: 'sine' }),
+  // 系内高推力冲刺专用引擎推进/滑翔制动音效（柔和推力上升与沉稳回落，无虫洞撕裂低音）
+  warp_intra_thrust: Object.freeze({ start: 96, end: 268, duration: 1.32, level: 0.028, attack: 0.24, type: 'triangle', harm: 1.5, noise: 0.012, cutoff: 460 }),
+  warp_intra_brake: Object.freeze({ start: 224, end: 88, duration: 0.92, level: 0.024, attack: 0.08, type: 'sine', noise: 0.008, cutoff: 340 }),
   warp: Object.freeze({ start: 220, end: 780, duration: 0.30, level: 0.024, type: 'sine', harm: 1.5 }),
 });
 const MAX_ACTIVE_CUES = 10;
@@ -24,6 +31,12 @@ export class ExpeditionAudio {
   #disposed = false;
   #enableGeneration = 0;
   #nodes = new Set();
+
+  stopWarp() {
+    for (const { oscillator, kind } of this.#nodes) {
+      if (kind?.startsWith('warp_')) oscillator.stop();
+    }
+  }
   #ambient = null;
   #noiseBuffer = null;
   #volume = 0.85;
@@ -175,12 +188,12 @@ export class ExpeditionAudio {
       oscillator.frequency.linearRampToValueAtTime(cue.end, now + cue.duration);
       const peak = Math.max(0.0002, cue.level * this.#volume);
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(peak, now + 0.009);
+      gain.gain.exponentialRampToValueAtTime(peak, now + (cue.attack ?? 0.009));
       gain.gain.exponentialRampToValueAtTime(0.0001, now + cue.duration);
       oscillator.connect(gain);
       gain.connect(context.destination);
 
-      nodes = { oscillator, gain };
+      nodes = { oscillator, gain, kind };
       this.#nodes.add(nodes);
       oscillator.onended = () => {
         this.#nodes.delete(nodes);

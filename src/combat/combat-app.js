@@ -4,6 +4,10 @@ import { ExpeditionAudio } from '../audio-feedback.js';
 import { CombatSimulation } from './combat-sim.js';
 import { CombatScene } from './combat-scene.js';
 import { CombatHUD } from './combat-hud.js';
+import {
+  createCombatLedgerBridge,
+  resolveCombatNavigationLinks,
+} from './combat-ledger-bridge.js';
 
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
@@ -15,6 +19,28 @@ const sim = new CombatSimulation({ seed: 'ATLAS-7:mars', terrainHeight, initialT
 const scene = new CombatScene(canvas, 'ATLAS-7:mars');
 const hud = new CombatHUD(appEl);
 const audio = new ExpeditionAudio();
+const ledgerBridge = createCombatLedgerBridge();
+let navLinks = resolveCombatNavigationLinks({
+  href: window.location.href,
+  protocol: window.location.protocol,
+  hash: window.location.hash,
+  referrer: document.referrer,
+});
+
+function refreshLedgerUi() {
+  hud.renderLedgerSummary(ledgerBridge.getSummary(), navLinks);
+}
+
+refreshLedgerUi();
+window.addEventListener('hashchange', () => {
+  navLinks = resolveCombatNavigationLinks({
+    href: window.location.href,
+    protocol: window.location.protocol,
+    hash: window.location.hash,
+    referrer: document.referrer,
+  });
+  refreshLedgerUi();
+});
 
 const held = new Set();
 const damagePops = [];
@@ -194,30 +220,41 @@ function handleAbility(name) {
   }
 }
 
+function releaseAllInputs() {
+  held.clear();
+  firingHeld = false;
+  rightMouseHeld = false;
+  pointer = null;
+  sim.setAnchored(false);
+  document.querySelectorAll('.touch-dpad button.is-pressed').forEach((btn) => {
+    btn.classList.remove('is-pressed');
+  });
+}
+
 function toggleTheater(next) {
   const target = next ?? (sim.theater === 'surface' ? 'orbit' : 'surface');
+  releaseAllInputs();
   sim.setTheater(target);
   scene.ensureTheater(target);
   damagePops.length = 0;
-  firingHeld = false;
-  rightMouseHeld = false;
   canvas.focus({ preventScroll: true });
+  refreshLedgerUi();
   hud.toast(target === 'orbit' ? 'EX-27 ORION 轨道空战已就绪' : 'EVA 战斗探测服地表战场已就绪', 'info');
 }
 
 function setPaused(nextPaused) {
   paused = Boolean(nextPaused);
   if (!paused) helpOpen = false;
-  held.clear();
-  firingHeld = false;
-  rightMouseHeld = false;
-  pointer = null;
-  sim.setAnchored(false);
+  releaseAllInputs();
   prevTime = 0;
+  refreshLedgerUi();
 }
 
-function processEvents(events) {
+function processEvents(events, snapshot = null) {
   scene.notifyEvents(events);
+  const currentSnap = snapshot ?? sim.snapshot();
+  const settlements = ledgerBridge.handleSimEvents(events, currentSnap);
+  let shouldRefreshLedger = settlements.length > 0;
   for (const ev of events) {
     if (ev.type === 'enemy-hit') {
       hud.pulseCrosshair(ev.crit ? 'kill' : 'hit');
@@ -229,6 +266,7 @@ function processEvents(events) {
       hud.pulseCrosshair('kill');
       audio.play('destroy');
       addPop(ev.x, ev.y + 1.4, ev.z, `${ev.label} 击毁 +${ev.score}`, { crit: true });
+      shouldRefreshLedger = true;
     } else if (ev.type === 'player-hit') {
       hud.flashDamage();
       audio.play('hit');
@@ -239,13 +277,17 @@ function processEvents(events) {
     } else if (ev.type === 'projectile-intercepted') {
       addPop(ev.x, ev.y + 0.6, ev.z, '拦截!', { dodge: true });
     } else if (ev.type === 'wave-cleared') {
-      hud.toast(`第 ${ev.wave} 波肃清！按 N 呼叫下一波`, 'info');
+      const win = settlements.find((s) => s.outcome === 'victory');
+      if (win?.saveFailed) {
+        hud.toast(`第 ${ev.wave} 波肃清 · 本地写盘受限，请按 Esc 重试保存`, 'warning');
+      }
     } else if (ev.type === 'radiator-overheat') {
       hud.toast('机翼散热过载 · 按 R 紧急排热！', 'warning');
     } else if (ev.type === 'reload-complete') {
       hud.toast(`装填完成 · ${ev.loaded} 发`, 'info');
     }
   }
+  if (shouldRefreshLedger) refreshLedgerUi();
 }
 
 function frame(now) {
@@ -269,7 +311,7 @@ function frame(now) {
       sim.updateSensorLock(dt, rightMouseHeld || qHeld, ray?.origin, ray?.direction);
     }
 
-    const { events } = sim.step(dt, {
+    const { events, snapshot: stepSnap } = sim.step(dt, {
       moveX,
       moveZ,
       sprint: held.has('ShiftLeft') || held.has('ShiftRight'),
@@ -285,7 +327,7 @@ function frame(now) {
       handleFire();
     }
 
-    processEvents(events);
+    processEvents(events, stepSnap);
   }
 
   for (let i = damagePops.length - 1; i >= 0; i -= 1) {
@@ -311,9 +353,7 @@ function openHangar(slot = 'eva') {
   if (pointerLocked) document.exitPointerLock?.();
   paused = false;
   helpOpen = false;
-  firingHeld = false;
-  rightMouseHeld = false;
-  held.clear();
+  releaseAllInputs();
   scene.enterInspector(slot);
   refreshHangar();
 }
@@ -407,6 +447,33 @@ document.addEventListener('click', (event) => {
     case 'toggle-hud':
       setHudHidden(!hudHidden);
       break;
+    case 'settle-retreat': {
+      const res = ledgerBridge.settleRetreat(sim.snapshot());
+      refreshLedgerUi();
+      if (res.settled) {
+        audio.play('collect');
+        hud.toast(
+          res.saveFailed
+            ? `撤离战利品已记入内存 · 本地写盘受限，请重试保存`
+            : `已归档撤离战利品：${res.rewardText}`,
+          res.saveFailed ? 'warning' : 'info',
+        );
+      } else {
+        hud.toast('当前波次暂无可回收的未结算击破', 'info');
+      }
+      break;
+    }
+    case 'retry-save': {
+      const { ok } = ledgerBridge.retrySave();
+      refreshLedgerUi();
+      if (ok) {
+        audio.play('collect');
+        hud.toast('远征总账本地保存已恢复', 'info');
+      } else {
+        hud.toast('本地存储仍不可用，数据暂存于当前页面内存', 'warning');
+      }
+      break;
+    }
   }
 });
 
@@ -476,15 +543,17 @@ document.addEventListener('keyup', (event) => {
 });
 
 window.addEventListener('blur', () => {
-  held.clear();
-  firingHeld = false;
-  rightMouseHeld = false;
-  pointer = null;
-  sim.setAnchored(false);
+  releaseAllInputs();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) releaseAllInputs();
 });
 
 document.addEventListener('pointerlockchange', () => {
-  pointerLocked = document.pointerLockElement === canvas;
+  const nextLocked = document.pointerLockElement === canvas;
+  if (pointerLocked && !nextLocked) releaseAllInputs();
+  pointerLocked = nextLocked;
 });
 
 window.addEventListener('resize', () => scene.resize());
@@ -670,10 +739,32 @@ window.__ATLAS_COMBAT__ = {
   get inspectorSlot() { return scene.inspectorSlot; },
   getAssetReport: () => scene.getAssetReport(),
   getEvaRigState: () => scene.evaRig?.getDiagnosticState?.() ?? null,
+  getLedgerSummary: () => ledgerBridge.getSummary(),
+  getNavLinks: () => ({ ...navLinks }),
+  getInputState: () => ({
+    held: [...held],
+    firingHeld,
+    rightMouseHeld,
+    pointerLocked,
+    anchored: Boolean(sim.player.anchored),
+    paused,
+  }),
+  releaseAllInputs: () => { releaseAllInputs(); return true; },
+  settleRetreat: () => {
+    const res = ledgerBridge.settleRetreat(sim.snapshot());
+    refreshLedgerUi();
+    return res;
+  },
+  retrySave: () => {
+    const res = ledgerBridge.retrySave();
+    refreshLedgerUi();
+    return res;
+  },
   openHangar: (slot = 'eva') => openHangar(slot),
   closeHangar: () => closeHangar(),
   setTheater: (t) => toggleTheater(t),
   setCameraMode: (m) => { cameraMode = scene.setCameraMode(m); return cameraMode; },
+  fireDirect: (aimRay = null) => sim.fire(aimRay),
   aimAtEnemy: (index = 0) => {
     const snap = sim.snapshot();
     const target = snap.enemies[index];
@@ -688,7 +779,7 @@ window.__ATLAS_COMBAT__ = {
   },
   stepDirect: (dt, input) => {
     const res = sim.step(dt, input);
-    processEvents(res.events);
+    processEvents(res.events, res.snapshot);
     return res.snapshot;
   },
   dispose: () => { scene.dispose(); audio.dispose(); },

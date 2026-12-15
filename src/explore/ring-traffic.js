@@ -16,6 +16,7 @@
  *        and circular civic plaza roundabouts flush with the ring surface
  */
 
+import { portColor } from './elysanthem-design.js';
 import { mergeBufferGeos } from './ring-architecture.js';
 import { evalSineRibbonY, RING_BIOSPHERE_SPEC, sampleTerrainAt } from './ring-biosphere-layout.js';
 
@@ -71,71 +72,42 @@ function createAxialCapsuleGeometries(THREE) {
   return { hull, glow };
 }
 
-/** Starship-echoing Swept-Wing Aero-Shuttle (crescent delta wings + dark cockpit + ion thruster tail) */
-function createAeroShuttleGeometries(THREE) {
-  // Custom swept delta wing profile extruded thinly
-  const wingShape = new THREE.Shape();
-  wingShape.moveTo(0, 0.48);
-  wingShape.lineTo(0.46, -0.24);
-  wingShape.lineTo(0.38, -0.34);
-  wingShape.lineTo(0.08, -0.20);
-  wingShape.lineTo(-0.08, -0.20);
-  wingShape.lineTo(-0.38, -0.34);
-  wingShape.lineTo(-0.46, -0.24);
-  wingShape.closePath();
-
-  const wingGeo = new THREE.ExtrudeGeometry(wingShape, {
-    depth: 0.04,
-    bevelEnabled: true,
-    bevelThickness: 0.015,
-    bevelSize: 0.015,
-    bevelSegments: 2,
+// One instanced hull batch per class. Colour the recessed canopy in the
+// geometry so its dark glass stays distinct from the animated running lights.
+function createPortCraft(THREE, freight) {
+  const half = freight ? 0.19 : 0.094;
+  const length = freight ? 0.62 : 0.41;
+  const depth = freight ? 0.13 : 0.067;
+  const pearl = [xform(new THREE.SphereGeometry(1, 16, 8), { sx: half, sy: depth, sz: length })];
+  const lights = [];
+  for (const side of [-1, 1]) {
+    const fin = new THREE.SphereGeometry(1, 16, 8);
+    const v = fin.attributes.position;
+    for (let i = 0; i < v.count; i++) {
+      const z = v.getZ(i);
+      const bow = 1 - z * z;
+      const reach = half * .62 + (freight ? .21 : .29) * bow;
+      v.setXYZ(i, side * reach + v.getX(i) * (freight ? .092 : .053),
+        depth * (.45 * v.getY(i) + .16 * bow), length * (.90 * z - .13));
+    }
+    fin.computeVertexNormals();
+    pearl.push(fin);
+    lights.push(xform(new THREE.SphereGeometry(1, 8, 4), {
+      tx: side * half * .69, tz: -length, sx: .025, sy: .018, sz: .062,
+    }));
+  }
+  const canopy = xform(new THREE.SphereGeometry(1, 12, 6), {
+    sx: half * .74, sy: depth * .5, sz: length * .48, ty: depth * .66, tz: length * .28,
   });
-  wingGeo.rotateX(Math.PI / 2);
-  wingGeo.translate(0, 0.02, 0);
-
-  const hull = mergeBufferGeos(THREE, [
-    wingGeo,
-    // Sculpted central fuselage spine
-    xform(new THREE.CapsuleGeometry(0.085, 0.56, 4, 8), { rx: Math.PI / 2, sy: 0.72, ty: 0.03, tz: 0.04 }),
-    // Twin subtle canted vertical winglets
-    xform(new THREE.BoxGeometry(0.025, 0.11, 0.22), { tx: 0.36, ty: 0.06, tz: -0.22, rz: -0.32 }),
-    xform(new THREE.BoxGeometry(0.025, 0.11, 0.22), { tx: -0.36, ty: 0.06, tz: -0.22, rz: 0.32 }),
-  ]);
-
-  const glow = mergeBufferGeos(THREE, [
-    // Luminous aft ion thruster bar + subtle leading-edge wingtip nav beacons
-    xform(new THREE.BoxGeometry(0.24, 0.042, 0.08), { ty: 0.01, tz: -0.26 }),
-    xform(new THREE.SphereGeometry(0.035, 6, 6), { tx: 0.43, ty: 0.02, tz: -0.26 }),
-    xform(new THREE.SphereGeometry(0.035, 6, 6), { tx: -0.43, ty: 0.02, tz: -0.26 }),
-    // Tapered translucent ion wake needle behind craft
-    xform(new THREE.ConeGeometry(0.045, 0.65, 6), { rx: -Math.PI / 2, ty: 0.01, tz: -0.62 }),
-  ]);
-  return { hull, glow };
-}
-
-/** Heavy Twin-Nacelle Orbital Dropship / Starport Freighter */
-function createDropshipGeometries(THREE) {
-  const hull = mergeBufferGeos(THREE, [
-    // Main catamaran pearl-ceramic freight hull
-    xform(new THREE.CapsuleGeometry(0.18, 0.96, 5, 10), { rx: Math.PI / 2, sx: 1.35, sy: 0.68 }),
-    // Twin outboard brushed-platinum engine nacelles
-    xform(new THREE.CapsuleGeometry(0.095, 0.68, 4, 8), { rx: Math.PI / 2, tx: 0.42, ty: -0.02, tz: -0.08 }),
-    xform(new THREE.CapsuleGeometry(0.095, 0.68, 4, 8), { rx: Math.PI / 2, tx: -0.42, ty: -0.02, tz: -0.08 }),
-    // Swept cross-wing bridge connecting hull and nacelles
-    xform(new THREE.BoxGeometry(0.92, 0.055, 0.34), { ty: 0.01, tz: -0.06 }),
-    // Dorsal bridge fairing
-    xform(new THREE.BoxGeometry(0.24, 0.11, 0.36), { ty: 0.12, tz: 0.16 }),
-  ]);
-
-  const glow = mergeBufferGeos(THREE, [
-    // Twin glowing thruster rings + ventral hover-pad landing glow + bow beacon
-    xform(new THREE.CylinderGeometry(0.08, 0.05, 0.22, 8), { rx: Math.PI / 2, tx: 0.42, ty: -0.02, tz: -0.48 }),
-    xform(new THREE.CylinderGeometry(0.08, 0.05, 0.22, 8), { rx: Math.PI / 2, tx: -0.42, ty: -0.02, tz: -0.48 }),
-    xform(new THREE.BoxGeometry(0.32, 0.025, 0.56), { ty: -0.12, tz: 0.02 }),
-    xform(new THREE.BoxGeometry(0.18, 0.035, 0.06), { ty: 0.13, tz: 0.35 }),
-  ]);
-  return { hull, glow };
+  const hull = mergeBufferGeos(THREE, [...pearl, canopy]);
+  const count = hull.attributes.position.count;
+  const colors = new Float32Array(count * 3);
+  const white = portColor('PearlSilk'), blue = portColor('AzureGlass');
+  for (let i = 0; i < count; i++) {
+    (i < count - canopy.index.count ? white : blue).toArray(colors, i * 3);
+  }
+  hull.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  return { hull, glow: mergeBufferGeos(THREE, lights) };
 }
 
 /** Ocean-Going Pearl-Jade Eco-Cruiser (streamlined yacht hull + warm-gold deck glow + translucent wake) */
@@ -364,8 +336,11 @@ export function createRingTrafficSystem({
   // 3. AERIAL: Swept-Wing Aero-Shuttles across 3 Curved Sky-Corridor Strata (260 craft)
   // ---------------------------------------------------------------------------
   const aeroCount = 260;
-  const aeroGeos = createAeroShuttleGeometries(THREE);
-  const aeroHullInst = new THREE.InstancedMesh(aeroGeos.hull, materials.pearl, aeroCount);
+  const craftFinish = new THREE.MeshStandardMaterial({
+    vertexColors: true, metalness: .18, roughness: .28, emissive: 0x142031,
+  });
+  const aeroGeos = createPortCraft(THREE, false);
+  const aeroHullInst = new THREE.InstancedMesh(aeroGeos.hull, craftFinish, aeroCount);
   const aeroGlowInst = new THREE.InstancedMesh(aeroGeos.glow, glowMat, aeroCount);
   aeroHullInst.frustumCulled = false;
   aeroGlowInst.frustumCulled = false;
@@ -381,7 +356,7 @@ export function createRingTrafficSystem({
     const stDef = aeroStrata[stratumIdx];
     const dir = i % 2 === 0 ? 1 : -1;
     const isHeroCorridor = i < 150;
-    const isSanctumOrbit = i >= 224; // 36 craft gracefully orbiting Central Sanctum sky-ring!
+    const isSanctumOrbit = i >= 248; // Keep twelve local flights, route the rest along the ring.
     const ang = isHeroCorridor
       ? ((rnd() - 0.5) * 0.64 + Math.PI * 2) % (Math.PI * 2)
       : rnd() * Math.PI * 2;
@@ -390,8 +365,8 @@ export function createRingTrafficSystem({
       : (-AX_SPAN + rnd() * (AX_SPAN * 2.0));
     aeroShuttles.push({
       isSanctumOrbit,
-      orbitRadiusKm: 42.0 + rnd() * 52.0,
-      orbitElev: 3.4 + rnd() * 4.8,
+      orbitRadiusKm: 88.0 + rnd() * 34.0,
+      orbitElev: 6.2 + rnd() * 2.0,
       orbitPhase: rnd() * Math.PI * 2,
       orbitSpeed: dir * (0.28 + rnd() * 0.24),
       ang,
@@ -401,7 +376,7 @@ export function createRingTrafficSystem({
       weaveAmp: 0.8 + rnd() * 2.2,
       weaveFreq: 0.35 + rnd() * 0.45,
       weavePhase: rnd() * Math.PI * 2,
-      scale: stDef.scMin + rnd() * stDef.scSpan,
+      scale: (stDef.scMin + rnd() * stDef.scSpan) * (isSanctumOrbit ? 0.48 : 1),
     });
     aeroGlowInst.setColorAt(i, i % 5 < 3 ? colChampagne : colIceSapphire);
   }
@@ -409,20 +384,21 @@ export function createRingTrafficSystem({
   microTrafficGroup.add(aeroHullInst, aeroGlowInst);
 
   // ---------------------------------------------------------------------------
-  // 4. AERIAL: Twin-Nacelle Orbital Dropships / Freighters (48 heavy vessels)
+  // 4. AERIAL: staggered freighter approaches. No more than four per berth.
   // Running graceful 3D parabolic approach & departure trajectories to Starport Terminals!
   // ---------------------------------------------------------------------------
-  const dropshipCount = 48;
-  const dropshipGeos = createDropshipGeometries(THREE);
-  const dropshipHullInst = new THREE.InstancedMesh(dropshipGeos.hull, materials.platinum, dropshipCount);
+  const dropshipCount = Math.min(48, starports.length * 4);
+  const dropshipGeos = createPortCraft(THREE, true);
+  const dropshipHullInst = new THREE.InstancedMesh(dropshipGeos.hull, craftFinish, dropshipCount);
   const dropshipGlowInst = new THREE.InstancedMesh(dropshipGeos.glow, glowMat, dropshipCount);
   dropshipHullInst.frustumCulled = false;
   dropshipGlowInst.frustumCulled = false;
 
   const dropships = [];
   for (let i = 0; i < dropshipCount; i += 1) {
-    const port = starports[i % starports.length];
-    const dir = i % 2 === 0 ? 1 : -1;
+    const portIndex = i % starports.length;
+    const port = starports[portIndex];
+    const dir = portIndex % 2 === 0 ? 1 : -1;
     dropships.push({
       portAxKm: port.axKm,
       portAng: port.ang,
@@ -430,8 +406,8 @@ export function createRingTrafficSystem({
       arcAngSpan: dir * (0.018 + rnd() * 0.020),
       lateralCurve: (rnd() - 0.5) * 0.008,
       axDriftKm: (rnd() - 0.5) * 44.0,
-      phase: rnd(),
-      cycleSpeed: 0.032 + rnd() * 0.024, // smooth 18-30s approach/berth/departure cycle
+      phase: (portIndex * .618 + Math.floor(i / starports.length) * .25) % 1,
+      cycleSpeed: .036 + .004 * (portIndex % 4),
       scale: 0.95 + rnd() * 0.50,
     });
     dropshipGlowInst.setColorAt(i, i % 3 === 0 ? colIceSapphire : colChampagne);

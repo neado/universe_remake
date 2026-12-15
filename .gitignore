@@ -14,10 +14,11 @@ Thumbs.db
 .env.*
 *.local
 
-# Python / Blender 编译缓存
+# Python / Blender 编译缓存与虚拟环境
 tools/blender/__pycache__/
 __pycache__/
 *.pyc
+.venv/
 
 # Agent Hub 运行时状态（默认存放在 D:/SolarAtlasLogs/，此处兜底防止误入工作区）
 agent-hub.sqlite*

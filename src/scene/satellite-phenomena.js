@@ -364,56 +364,74 @@ export function attachSatellitePhenomena(moon, moonMesh, radius) {
       spread: 1.9,
     }));
   } else if (moon.id === 'ganymede') {
-    // 磁层驱动南北极光椭圆辉光
-    for (const sign of [-1, 1]) {
-      const aurMat = new THREE.MeshBasicMaterial({
-        color: '#34e8b4',
-        transparent: true,
-        opacity: 0.34,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-        side: THREE.DoubleSide,
-      });
-      const aur = new THREE.Mesh(new THREE.RingGeometry(radius * 0.26, radius * 0.38, 48), aurMat);
-      aur.position.y = sign * radius * 0.94;
-      aur.rotation.x = Math.PI / 2;
-      moonMesh.add(aur);
-      updaters.push((t) => {
-        aurMat.opacity = 0.26 + 0.12 * Math.sin(t * 2.1 + sign);
-      });
-    }
+    // One curved shell for both poles. Break the oval into soft curtains
+    // and attenuate it on the sunlit side.
+    const aurMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uLight: moonMesh.material?.uniforms?.uLight ?? { value: new THREE.Vector3(1, 0, 0) },
+        uTime: { value: 0 },
+      },
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: `
+        varying vec3 vPole, vWorldN;
+        void main() {
+          vPole = normal;
+          vWorldN = mat3(modelMatrix)*normal;
+          gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.);
+        }`,
+      fragmentShader: `
+        varying vec3 vPole, vWorldN;
+        uniform vec3 uLight;
+        uniform float uTime;
+        void main() {
+          vec3 p = normalize(vPole);
+          if(abs(p.y)<.79) discard;
+          vec2 cap = (p.xz + vec2(.052,-.042)*p.y)*vec2(.93,1.11);
+          float a = atan(cap.y,cap.x+.00001), t = uTime*.21;
+          float d = length(cap)-.345+.034*sin(3.*a+t)+.012*sin(8.*a-t);
+          float arc = exp(-d*d*517.)*(.52+.48*cos(4.*a+.76*sin(11.*a+t)-t));
+          float fringe = .64+.36*sin(a*29.+2.*sin(a*7.)+d*34.+t);
+          float night = 1.-smoothstep(-.23,.56,dot(normalize(vWorldN),normalize(uLight)));
+          float opacity = arc*(.13+.44*night)*fringe;
+          if(opacity<.003) discard;
+          gl_FragColor = vec4(mix(vec3(.04,.39,.58),vec3(.09,.88,.56),fringe),opacity);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`,
+    });
+    const aur = new THREE.Mesh(new THREE.SphereGeometry(radius*1.009, 72, 48), aurMat);
+    aur.name = 'ganymede-polar-aurora';
+    moonMesh.add(aur);
+    updaters.push(t => { aurMat.uniforms.uTime.value = t; });
   } else if (moon.id === 'titan') {
     // 厚重橙金色氮甲烷光化学雾霾外大气壳
     const hazeMat = new THREE.ShaderMaterial({
-      uniforms: { uSunPos: { value: new THREE.Vector3(0, 0, 0) } },
+      uniforms: { uLight: moonMesh.material?.uniforms?.uLight ?? { value: new THREE.Vector3(1, 0, 0) } },
       vertexShader: `
         varying vec3 vNormalView;
         varying vec3 vView;
         varying vec3 vWorldN;
-        varying vec3 vWorldPos;
         void main() {
           vNormalView = normalize(normalMatrix * normal);
           vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          vView = normalize(-mv.xyz);
-          vec4 wp = modelMatrix * vec4(position, 1.0);
-          vWorldPos = wp.xyz;
+          vView = -mv.xyz;
           vWorldN = normalize(mat3(modelMatrix) * normal);
           gl_Position = projectionMatrix * mv;
         }
       `,
       fragmentShader: `
-        uniform vec3 uSunPos;
+        uniform vec3 uLight;
         varying vec3 vNormalView;
         varying vec3 vView;
         varying vec3 vWorldN;
-        varying vec3 vWorldPos;
         void main() {
-          float ndl = dot(normalize(vWorldN), normalize(uSunPos - vWorldPos));
+          float ndl = dot(normalize(vWorldN), normalize(uLight));
           float day = smoothstep(-0.18, 0.42, ndl);
-          float rim = pow(1.0 - max(0.0, dot(normalize(vNormalView), normalize(vView))), 2.2);
-          float alpha = clamp((0.20 + rim * 0.65) * day, 0.0, 0.78);
+          float facing = clamp(dot(normalize(vNormalView),normalize(vView)),0.,1.);
+          float rim = pow(1.-facing,2.2);
+          float alpha = (.15+.61*rim)*day*smoothstep(0.,.22,facing);
           if (alpha < 0.005) discard;
-          gl_FragColor = vec4(vec3(0.95, 0.62, 0.24), alpha);
+          gl_FragColor = vec4(mix(vec3(.84,.41,.12),vec3(.54,.69,.92),rim), alpha);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }
@@ -422,7 +440,9 @@ export function attachSatellitePhenomena(moon, moonMesh, radius) {
       depthWrite: false,
       side: THREE.FrontSide,
     });
-    const haze = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.075, 36, 26), hazeMat);
+    const haze = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.034, 80, 56), hazeMat);
+    haze.name = 'titan-methane-haze';
+    moonMesh.userData.hasLimbHaze = true;
     moonMesh.add(haze);
   }
 

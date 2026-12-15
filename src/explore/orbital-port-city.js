@@ -11,6 +11,7 @@ import {
   createRingArchitectureMaterials,
 } from './ring-architecture.js';
 import { createRingTrafficSystem } from './ring-traffic.js';
+import { portColor, portMaterial } from './elysanthem-design.js';
 import {
   RING_BIOSPHERE_SPEC,
   evalSineRibbonY,
@@ -102,9 +103,11 @@ export function createSciFiFacadeAtlas(THREE) {
   };
 }
 
-export function createOrbitalSpaceEnv(THREE, renderer) {
-  const w = 512;
-  const h = 256;
+export function createOrbitalSpaceEnv(THREE, renderer, sharedPmrem = null) {
+  // PMREM takes width / 4 for equirectangular input. Match fromScene's
+  // 256px cube faces so returning to port reuses the in-flight programs.
+  const w = 1024;
+  const h = 512;
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
@@ -119,7 +122,7 @@ export function createOrbitalSpaceEnv(THREE, renderer) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
 
-  const sunGrad = ctx.createRadialGradient(w * 0.25, h * 0.28, 2, w * 0.25, h * 0.28, 68);
+  const sunGrad = ctx.createRadialGradient(w * 0.25, h * 0.28, 4, w * 0.25, h * 0.28, 136);
   sunGrad.addColorStop(0.0, 'rgba(255, 246, 224, 1.0)');
   sunGrad.addColorStop(0.22, 'rgba(255, 224, 175, 0.72)');
   sunGrad.addColorStop(1.0, 'rgba(255, 210, 150, 0.0)');
@@ -130,11 +133,11 @@ export function createOrbitalSpaceEnv(THREE, renderer) {
   envTex.mapping = THREE.EquirectangularReflectionMapping;
   envTex.colorSpace = THREE.SRGBColorSpace;
 
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  pmrem.compileEquirectangularShader();
+  const pmrem = sharedPmrem ?? new THREE.PMREMGenerator(renderer);
+  if (!sharedPmrem) pmrem.compileEquirectangularShader();
   const target = pmrem.fromEquirectangular(envTex);
   envTex.dispose();
-  pmrem.dispose();
+  if (!sharedPmrem) pmrem.dispose();
   return target.texture;
 }
 
@@ -244,14 +247,14 @@ function createLandmarkSilkMaterial(THREE) {
   tEmi.anisotropy = 16;
 
   const mat = new THREE.MeshStandardMaterial({
-    color: 0xfaf5ec,
+    color: portColor('PearlSilk'),
     map: tBase,
     emissive: new THREE.Color(0xffd885),
     emissiveMap: tEmi,
-    emissiveIntensity: 1.24,
-    metalness: 0.18,
-    roughness: 0.21,
-    envMapIntensity: 1.55,
+    emissiveIntensity: 0.46,
+    metalness: 0.24,
+    roughness: 0.28,
+    envMapIntensity: 1.12,
   });
   mat.onBeforeCompile = (shader) => {
     shader.fragmentShader = shader.fragmentShader.replace(
@@ -259,102 +262,36 @@ function createLandmarkSilkMaterial(THREE) {
       `vec3 jadeN = normalize(vNormal);
       vec3 jadeV = normalize(vViewPosition);
       float jadeRim = pow(1.0 - clamp(abs(dot(jadeN, jadeV)), 0.0, 1.0), 2.1);
-      gl_FragColor.rgb += vec3(1.0, 0.92, 0.72) * jadeRim * 0.42;
+      vec3 headroom = max(vec3(0.0), 1.0 - gl_FragColor.rgb);
+      gl_FragColor.rgb += vec3(1.0, 0.92, 0.72) * jadeRim * 0.42 * headroom;
       #include <dithering_fragment>`,
     );
   };
-  mat.customProgramCacheKey = () => 'Landmark_PearlJade_Rim_v3';
+  mat.customProgramCacheKey = () => 'Landmark_PearlJade_Rim_v4';
   return mat;
 }
 
-function createStarflareTexture(THREE) {
-  const c = document.createElement('canvas');
-  c.width = 256;
-  c.height = 256;
-  const ctx = c.getContext('2d');
-  const grad = ctx.createRadialGradient(128, 128, 2, 128, 128, 86);
-  grad.addColorStop(0.0, 'rgba(255, 255, 245, 1.0)');
-  grad.addColorStop(0.16, 'rgba(255, 232, 165, 0.86)');
-  grad.addColorStop(0.45, 'rgba(255, 190, 90, 0.22)');
-  grad.addColorStop(0.78, 'rgba(255, 160, 50, 0.03)');
-  grad.addColorStop(1.0, 'rgba(255, 160, 50, 0.0)');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 256, 256);
-  ctx.save();
-  ctx.translate(128, 128);
-  for (let k = 0; k < 4; k += 1) {
-    ctx.rotate(Math.PI / 4);
-    const rg = ctx.createLinearGradient(-102, 0, 102, 0);
-    rg.addColorStop(0.0, 'rgba(255,220,140,0)');
-    rg.addColorStop(0.46, 'rgba(255,240,190,0.62)');
-    rg.addColorStop(0.5, 'rgba(255,255,250,0.96)');
-    rg.addColorStop(0.54, 'rgba(255,240,190,0.62)');
-    rg.addColorStop(1.0, 'rgba(255,220,140,0)');
-    ctx.fillStyle = rg;
-    ctx.fillRect(-102, k % 2 === 0 ? -2.0 : -1.0, 204, k % 2 === 0 ? 4.0 : 2.0);
-  }
-  ctx.restore();
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
+// Install the city's light slots before streaming its geometry. Late lights
+// would invalidate every already-visible material in the system.
+export function installPortLights(THREE, ringRoot) {
+  const R_IN = 1390;
+  const kmToAx = km => (km - 350) / 10;
+  const landmarkLight = new THREE.PointLight(0xffe2b8, 3, 38, 1.45);
+  landmarkLight.position.set(R_IN - 2.6, kmToAx(225.9), 0.0);
+  ringRoot.add(landmarkLight);
+
+  const warmSectorFill = new THREE.PointLight(0xffd79a, 2.4, 210, 1.4);
+  warmSectorFill.position.set(R_IN - 22.0, kmToAx(225.9), 0.0);
+  ringRoot.add(warmSectorFill);
+
+  const coolSectorFill = new THREE.PointLight(0x7cc4fa, 1.5, 220, 1.4);
+  coolSectorFill.position.set(R_IN - 35.0, kmToAx(420.0), 32.0);
+  ringRoot.add(coolSectorFill);
 }
 
-function createGoldenPlazaMandala(THREE, R_IN, kmToAx) {
-  const c = document.createElement('canvas');
-  c.width = 512;
-  c.height = 512;
-  const ctx = c.getContext('2d');
-  const cx = 256;
-  const cy = 256;
-  const phi = 1.61803398875;
-
-  const rg = ctx.createRadialGradient(cx, cy, 4, cx, cy, 232);
-  rg.addColorStop(0.0, 'rgba(255, 228, 155, 0.34)');
-  rg.addColorStop(0.32, 'rgba(255, 196, 98, 0.14)');
-  rg.addColorStop(0.75, 'rgba(130, 185, 240, 0.04)');
-  rg.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
-  ctx.fillStyle = rg;
-  ctx.fillRect(0, 0, 512, 512);
-
-  const radii = [224, 224 / phi, 224 / (phi * phi), 224 / (phi * phi * phi)];
-  radii.forEach((r, idx) => {
-    ctx.strokeStyle = idx === 0 ? 'rgba(255, 212, 128, 0.48)' : 'rgba(255, 224, 150, 0.78)';
-    ctx.lineWidth = idx === 1 ? 2.4 : 1.4;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.stroke();
-  });
-
-  for (let k = 0; k < 12; k += 1) {
-    const a = (k / 12) * Math.PI * 2;
-    ctx.strokeStyle = k % 3 === 0 ? 'rgba(255, 226, 152, 0.68)' : 'rgba(255, 206, 118, 0.30)';
-    ctx.lineWidth = k % 3 === 0 ? 1.6 : 0.9;
-    ctx.beginPath();
-    ctx.moveTo(cx + Math.cos(a) * radii[3], cy + Math.sin(a) * radii[3]);
-    ctx.lineTo(cx + Math.cos(a) * radii[0], cy + Math.sin(a) * radii[0]);
-    ctx.stroke();
-  }
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  const geo = new THREE.PlaneGeometry(26.5, 26.5);
-  geo.rotateY(-Math.PI / 2);
-  const mat = new THREE.MeshBasicMaterial({
-    map: tex,
-    transparent: true,
-    opacity: 0.88,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-    polygonOffset: true,
-    polygonOffsetFactor: -1,
-    polygonOffsetUnits: -1,
-  });
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.position.set(R_IN - 0.14, kmToAx(225.9), 0.0);
-  return mesh;
-}
-
-export function populateOrbitalPortCity({
+// The port can be assembled between frames during a return flight. Yield
+// only between independent batches so RNG order and instance counts match.
+export function* buildPortCityBatches({
   THREE,
   ringRoot,
   model,
@@ -363,32 +300,27 @@ export function populateOrbitalPortCity({
   const R_IN = 1390.0;
   const kmToAx = (km) => (km - 350.0) / 10.0; // 0..700 km -> -35..+35
 
-  // Extract acclaimed Hero Central Landmark (Mod_1_CentralLandmark) from GLB if present,
-  // and cleanly retire the legacy Port_CityPrototypes container.
-  const protoGroup = model?.getObjectByName('Port_CityPrototypes');
-  let glbCentralLandmarkParts = null;
-  if (protoGroup) {
-    const centralObj = protoGroup.getObjectByName('Mod_1_CentralLandmark');
-    if (centralObj) {
-      const parts = [];
-      centralObj.traverse((sub) => {
-        if (sub.isMesh && sub.geometry) {
-          const g = sub.geometry.clone();
-          g.computeBoundingBox();
-          const mName = sub.material?.name || '';
-          const kind = (mName.includes('HangarWarm') || mName.includes('Gold')) ? 'gold' : 'landmarkSilk';
-          parts.push({ geometry: g, kind });
-        }
-      });
-      if (parts.length > 0) glbCentralLandmarkParts = parts;
-    }
-    protoGroup.visible = false;
-    if (protoGroup.parent) protoGroup.parent.remove(protoGroup);
-  }
+  // Suppress the old interlocked prototype even on the offline GLB path.
+  model?.getObjectByName('Port_CityPrototypes')?.removeFromParent();
 
   // Unified ELYSANTHEM PBR Materials (strictly aligned with Ring_PearlShell & Starship_PearlSilk)
   const archMaterials = createRingArchitectureMaterials(THREE);
+  // Shared finishes for the two halls, independent of the city facade shader.
+  // Leave the surrounding skyline, tracks and traffic on their own palette.
+  const terminalPearl = portMaterial('PearlSilk');
+  terminalPearl.roughness = 0.32;
+  terminalPearl.emissiveIntensity = 0.52;
+  const terminalGlass = portMaterial('AzureGlass');
+  terminalGlass.emissiveIntensity = 0.32;
+  terminalGlass.roughness = 0.24;
+  const terminalDeck = new THREE.MeshStandardMaterial({
+    color: portColor('AzureGlass'), metalness: 0.32, roughness: 0.44,
+    emissive: 0x071526, envMapIntensity: 0.62,
+  });
+  const terminalGold = portMaterial('GoldFrame');
+  terminalGold.emissiveIntensity = 0.34;
   const landmarkSilkMat = createLandmarkSilkMaterial(THREE);
+  yield;
   const materialLookup = {
     ...archMaterials,
     landmarkSilk: landmarkSilkMat,
@@ -396,6 +328,7 @@ export function populateOrbitalPortCity({
 
   // Build the 8 redesigned sculptural hyper-future architectural archetypes
   const archetypes = buildRingArchitectureArchetypes(THREE);
+  yield;
 
   // Circumferential transit spine bands (central civic bands + ±134 ice-blue rim rails across 2,800 km)
   const spineBandsKm = [
@@ -427,57 +360,12 @@ export function populateOrbitalPortCity({
   const infraStats = buildRingTransitInfrastructure({
     THREE,
     ringRoot: mesoGroup,
-    materials: archMaterials,
+    materials: { ...archMaterials, terminalDeck, terminalGold },
     R_IN,
     kmToAx,
     spineBandsKm,
     axialViaductAngles,
   });
-
-  // 2. Central Sanctum Plaza Mandala + Radiant Quasicrystal Starflare Resonance
-  ringRoot.add(createGoldenPlazaMandala(THREE, R_IN, kmToAx));
-
-  const starflareTex = createStarflareTexture(THREE);
-  const landmarkCoreCenter = new THREE.Vector3(R_IN - 2.45, kmToAx(225.9), 0.0);
-  const landmarkFlare = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: starflareTex,
-    color: 0xffe4a8,
-    transparent: true,
-    opacity: 0.90,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  }));
-  landmarkFlare.position.copy(landmarkCoreCenter);
-  landmarkFlare.scale.set(8.6, 8.6, 1);
-  ringRoot.add(landmarkFlare);
-
-  const landmarkVertexFlares = [];
-  const goldenRatio = (1.0 + Math.sqrt(5.0)) * 0.5;
-  for (let v = 0; v < 10; v += 1) {
-    const phi = Math.acos(1.0 - (2.0 * (v + 0.5)) / 10.0);
-    const theta = (Math.PI * 2 * v) / goldenRatio;
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: starflareTex,
-      color: v % 2 === 0 ? 0xffe4a8 : 0xfff3d4,
-      transparent: true,
-      opacity: 0.72,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    }));
-    const rad = 1.65;
-    sp.position.set(
-      landmarkCoreCenter.x + Math.sin(phi) * Math.cos(theta) * rad * 0.55,
-      landmarkCoreCenter.y + Math.cos(phi) * rad,
-      landmarkCoreCenter.z + Math.sin(phi) * Math.sin(theta) * rad,
-    );
-    sp.scale.set(1.35, 1.35, 1);
-    ringRoot.add(sp);
-    landmarkVertexFlares.push({ sprite: sp, phase: v * 0.63, baseScale: 1.25 + (v % 3) * 0.28 });
-  }
-
-  const landmarkLight = new THREE.PointLight(0xffd078, 40, 38, 1.45);
-  landmarkLight.position.set(R_IN - 2.6, kmToAx(225.9), 0.0);
-  ringRoot.add(landmarkLight);
 
   // 3. 2,800 km (y ∈ [-140, +140]) 统一地球生物圈地形数学场精准分区 + Meso/Micro 双层光学 LOD
   const HALF_W = RING_BIOSPHERE_SPEC.HALF_W; // 140.0 (2,800 km)
@@ -577,12 +465,8 @@ export function populateOrbitalPortCity({
   );
   const axToKm = (axY) => axY * 10.0 + 350.0;
 
-  // A. 中央准晶主地标 (225.9 km -> y = -12.41, theta = 0.0) & 主飞船港站 (139.5 km -> y = -21.05)
-  if (glbCentralLandmarkParts) {
-    pushArch('Hero_CentralLandmark', 225.9, 0.0, 1.42, 1.42, 1.42, 0.0, 0.24, { skipWaterCheck: true, allowWater: true });
-  } else {
-    pushArch('Arch_FloatingSanctuary', 225.9, 0.0, 2.6, 2.6, 2.6, 0.0, 0.35, { skipWaterCheck: true, allowWater: true });
-  }
+  // 8.64 u between axes. Half widths 3.54 + 2.86 × 1.7 leave the berths separate.
+  pushArch('Hero_CentralLandmark', 225.9, 0, 1, 1, 1, 0, 0, { skipWaterCheck: true, allowWater: true });
 
   const starports = [];
   const registerStarportAtY = (axY, angle, sc = 1.25, yaw = 0, force = false) => {
@@ -591,7 +475,27 @@ export function populateOrbitalPortCity({
       starports.push({ axKm: axToKm(axY), axY, ang: angle });
     }
   };
-  registerStarportAtY(kmToAx(139.5), 0.0, 1.38, 0.0, true);
+  registerStarportAtY(kmToAx(139.5), 0.0, 1.7, 0.0, true);
+
+  // Five paired guide arcs. The negative space between the lights is the lane.
+  const guides = new THREE.Group();
+  guides.name = 'Starport_Approach_GlideGates';
+  const guideLight = new THREE.MeshBasicMaterial({ color: 0xa3dcff, transparent: true, opacity: 0.64, depthWrite: false });
+  for (let i = 0; i < 5; i++) {
+    const theta = -(14 + i * 11.5) / R_IN;
+    const radius = R_IN - (2.6 + i * 1.85);
+    const guide = new THREE.Group();
+    guide.position.set(radius * Math.cos(theta), kmToAx(139.5), radius * Math.sin(theta));
+    guide.rotation.y = -theta;
+    const arc = new THREE.TorusGeometry(4.6 + i * 0.7, 0.072, 6, 28, 1.42);
+    for (const side of [-1, 1]) {
+      const wing = new THREE.Mesh(arc, guideLight);
+      wing.rotation.z = side * Math.PI / 2 - 0.71;
+      guide.add(wing);
+    }
+    guides.add(guide);
+  }
+  mesoGroup.add(guides);
 
   // B. 18 座纤细跨洋/跨河白玉光桥（来自 generateBridgeSites()，严格对齐跨度与方向）
   for (let i = 0; i < bridgeSites.length; i += 1) {
@@ -672,8 +576,8 @@ export function populateOrbitalPortCity({
   const heroMiracles = [
     { name: 'Arch_FloatingSanctuary', y: 18.0, theta: 0.018, sx: 2.1, sy: 2.15, sz: 2.1, lift: 0.72, allowWater: true },
     { name: 'Arch_FloatingSanctuary', y: -42.0, theta: 0.042, sx: 1.95, sy: 2.0, sz: 1.95, lift: 0.65, allowWater: true },
-    { name: 'Arch_MonolithSpire', y: 48.0, theta: 0.025, sx: 1.75, sy: 2.45, sz: 1.75, lift: 0.0, allowWater: false },
-    { name: 'Arch_MonolithSpire', y: -56.0, theta: -0.028, sx: 1.68, sy: 2.35, sz: 1.68, lift: 0.0, allowWater: false },
+    { name: 'Arch_MonolithSpire', y: 48.0, theta: 0.025, sx: 1.85, sy: 1.85, sz: 1.85, lift: 0.0, allowWater: false },
+    { name: 'Arch_MonolithSpire', y: -56.0, theta: -0.028, sx: 1.78, sy: 1.78, sz: 1.78, lift: 0.0, allowWater: false },
   ];
   for (const hm of heroMiracles) {
     if (hm.allowWater) {
@@ -696,13 +600,33 @@ export function populateOrbitalPortCity({
     pushArchAtY('Arch_ThermalFinArray', -133.5, theta, 1.32, 1.25, 1.32, Math.PI, 0.0, { allowRim: true, skipWaterCheck: true, allowWater: true });
   }
 
-  // E. 95% 纯净自然山海：彻底交还给连绵 3D 雪顶嵌窗山脉 (Geo_AlpineRidge) 与大片原始林海 (Geo_ForestCluster)
-  // 零普通散落小楼、零方块农田，100% 由 sampleTerrainAt 驱动且严格避水（waterOverlapCount === 0）
-  const mountainCap = 820;
-  const forestCap = 1380;
+  // 在主准晶地标周边构建清晰的「主城高天际线」轮廓（与低宽港区形成鲜明高低层次）
+  const mainCityAnchors = [
+    { name: 'Arch_MonolithSpire', y: -6.5, theta: 0.011, sx: 1.72, sy: 1.95, sz: 1.72 },
+    { name: 'Arch_MonolithSpire', y: -18.2, theta: 0.014, sx: 1.65, sy: 1.80, sz: 1.65 },
+    { name: 'Arch_MonolithSpire', y: -8.5, theta: -0.014, sx: 1.68, sy: 1.86, sz: 1.68 },
+    { name: 'Arch_CrescentSpire', y: -3.2, theta: 0.008, sx: 1.55, sy: 2.10, sz: 1.55 },
+    { name: 'Arch_CrescentSpire', y: -15.4, theta: 0.022, sx: 1.45, sy: 1.85, sz: 1.45 },
+    { name: 'Arch_CrescentSpire', y: -11.0, theta: -0.022, sx: 1.42, sy: 1.90, sz: 1.42 },
+    { name: 'Arch_CrescentSpire', y: 4.5, theta: 0.016, sx: 1.38, sy: 1.75, sz: 1.38 },
+    { name: 'Arch_CrescentSpire', y: -28.5, theta: 0.018, sx: 1.30, sy: 1.45, sz: 1.30 },
+  ];
+  for (const mc of mainCityAnchors) {
+    const wrapped = ((mc.theta % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const t = sampleTerrainAt(wrapped, mc.y);
+    if (!t.isWater && t.zone !== 'ocean' && t.zone !== 'river' && t.zone !== 'rim') {
+      pushArchAtY(mc.name, mc.y, wrapped, mc.sx, mc.sy, mc.sz, wrapped * 2.0, 0.0);
+    }
+  }
+
+  // E. 自然山海 + 柔和低层城区过渡：打破山体重复感，拉大宽展山脊变化，并在岸边/枢纽外缘点缀低层滨海聚落
+  const mountainCap = 520;
+  const forestCap = 1280;
+  const lowUrbanCap = 180;
 
   const totalSamples = 14000;
   for (let i = 0; i < totalSamples; i += 1) {
+    if (i % 512 === 0) yield;
     const isHeroCorridor = i < 5200;
     const ang = isHeroCorridor
       ? (-0.36 + rnd() * 0.72)
@@ -719,9 +643,11 @@ export function populateOrbitalPortCity({
     if (t.zone === 'mountain') {
       if (buckets.Geo_AlpineRidge.length < mountainCap) {
         const mf = Math.max(0.28, t.mountainFactor || 0.55);
-        const scXZ = (1.75 + rnd() * 2.15) * (0.88 + mf * 0.52);
-        const scY = (1.65 + rnd() * 2.05) * (0.88 + mf * 0.72);
-        pushArchAtY('Geo_AlpineRidge', axY, wrappedAng, scXZ, scY, scXZ, yaw, 0.0, { skipWaterCheck: true });
+        // 非均匀宽展山脊缩放：拉宽基座并产生高低起伏变化，消除复制粘贴尖锥感
+        const scX = (1.95 + rnd() * 2.45) * (0.85 + mf * 0.45);
+        const scZ = (1.35 + rnd() * 1.85) * (0.85 + mf * 0.42);
+        const scY = (0.95 + rnd() * 1.45) * (0.78 + mf * 0.65);
+        pushArchAtY('Geo_AlpineRidge', axY, wrappedAng, scX, scY, scZ, yaw, 0.0, { skipWaterCheck: true });
       }
     } else if (t.zone === 'forest') {
       if (buckets.Geo_ForestCluster.length < forestCap) {
@@ -730,36 +656,45 @@ export function populateOrbitalPortCity({
         pushArchAtY('Geo_ForestCluster', axY, wrappedAng, scXZ, scY, scXZ, yaw, 0.0, { skipWaterCheck: true });
       }
     } else if (t.zone === 'farmland' || t.zone === 'village') {
-      // 有机草原与河谷林缘：仅点缀自然林海与少量低矮起伏丘陵山脊，绝不铺设方块农场与散落民居
       const rPick = rnd();
-      if (rPick < 0.78 && buckets.Geo_ForestCluster.length < forestCap) {
+      if (rPick < 0.74 && buckets.Geo_ForestCluster.length < forestCap) {
         const scXZ = 0.95 + rnd() * 1.15;
         const scY = 0.88 + rnd() * 0.85;
         pushArchAtY('Geo_ForestCluster', axY, wrappedAng, scXZ, scY, scXZ, yaw, 0.0, { skipWaterCheck: true });
-      } else if (rPick > 0.92 && Math.abs(axY) > 65.0 && buckets.Geo_AlpineRidge.length < mountainCap) {
-        const scXZ = 1.45 + rnd() * 1.25;
-        const scY = 1.25 + rnd() * 1.10;
-        pushArchAtY('Geo_AlpineRidge', axY, wrappedAng, scXZ, scY, scXZ, yaw, 0.0, { skipWaterCheck: true });
+      } else if (rPick >= 0.74 && rPick < 0.86 && Math.abs(axY) < 75.0 && buckets.Arch_BalconyResidence.length < lowUrbanCap) {
+        // 低层滨海/田园聚落：低矮柔和、与林海交织，形成主城→港区→低层城区→自然山海的层次过渡
+        const scXZ = 0.72 + rnd() * 0.45;
+        const scY = 0.52 + rnd() * 0.34;
+        pushArchAtY('Arch_BalconyResidence', axY, wrappedAng, scXZ, scY, scXZ, yaw, 0.0, { skipWaterCheck: true });
+      } else if (rPick > 0.94 && Math.abs(axY) > 72.0 && buckets.Geo_AlpineRidge.length < mountainCap) {
+        const scX = 1.65 + rnd() * 1.45;
+        const scZ = 1.25 + rnd() * 1.10;
+        const scY = 0.85 + rnd() * 0.85;
+        pushArchAtY('Geo_AlpineRidge', axY, wrappedAng, scX, scY, scZ, yaw, 0.0, { skipWaterCheck: true });
       }
     } else if (t.zone === 'city' || t.zone === 'hub') {
-      // 枢纽外围同样保持林海环抱，衬托孤高白玉神迹的纯净呼吸感
-      if (rnd() < 0.55 && buckets.Geo_ForestCluster.length < forestCap) {
+      if (rnd() < 0.42 && buckets.Arch_BalconyResidence.length < lowUrbanCap) {
+        const scXZ = 0.82 + rnd() * 0.48;
+        const scY = 0.65 + rnd() * 0.42;
+        pushArchAtY('Arch_BalconyResidence', axY, wrappedAng, scXZ, scY, scXZ, yaw, 0.0, { skipWaterCheck: true });
+      } else if (rnd() < 0.65 && buckets.Geo_ForestCluster.length < forestCap) {
         const scXZ = 0.92 + rnd() * 0.85;
         pushArchAtY('Geo_ForestCluster', axY, wrappedAng, scXZ, scXZ * 0.9, scXZ, yaw, 0.0, { skipWaterCheck: true });
       }
     }
   }
 
-  // 南北雪山带（|y| ∈ [94, 128]）连绵补密，形成壮观的 28,000 km 环周雪峰天际线
-  for (let m = 0; m < 220 && buckets.Geo_AlpineRidge.length < mountainCap + 140; m += 1) {
+  // 南北雪山带（|y| ∈ [96, 126]）适度错落补景，保留呼吸感与起伏轮廓
+  for (let m = 0; m < 90 && buckets.Geo_AlpineRidge.length < mountainCap + 75; m += 1) {
     const side = m % 2 === 0 ? 1 : -1;
-    const axY = side * (94.0 + rnd() * 33.0);
+    const axY = side * (96.0 + rnd() * 30.0);
     const wrappedAng = rnd() * Math.PI * 2;
     const t = sampleTerrainAt(wrappedAng, axY);
     if (t.isWater || t.zone === 'ocean' || t.zone === 'river' || t.zone === 'rim') continue;
-    const scXZ = 2.15 + rnd() * 2.25;
-    const scY = 1.95 + rnd() * 2.15;
-    pushArchAtY('Geo_AlpineRidge', axY, wrappedAng, scXZ, scY, scXZ, rnd() * Math.PI * 2, 0.0, { skipWaterCheck: true });
+    const scX = 2.35 + rnd() * 2.45;
+    const scZ = 1.55 + rnd() * 1.75;
+    const scY = 1.15 + rnd() * 1.45;
+    pushArchAtY('Geo_AlpineRidge', axY, wrappedAng, scX, scY, scZ, rnd() * Math.PI * 2, 0.0, { skipWaterCheck: true });
   }
 
   // 4. Instantiate All Natural & Minimalist-Monument Archetypes
@@ -770,10 +705,7 @@ export function populateOrbitalPortCity({
   };
 
   let totalBuildings = 0;
-  const archetypeEntries = [
-    ...(glbCentralLandmarkParts ? [['Hero_CentralLandmark', glbCentralLandmarkParts]] : []),
-    ...Object.entries(archetypes),
-  ];
+  const archetypeEntries = Object.entries(archetypes);
 
   // Meso 级骨架：中景（320 < d <= 1400）即可见连绵 3D 雪山、悬浮白玉水镜圣殿、单体通天光塔与纤细跨洋光桥
   const MESO_ARCHETYPES = new Set([
@@ -786,6 +718,7 @@ export function populateOrbitalPortCity({
   ]);
 
   for (const [name, parts] of archetypeEntries) {
+    yield;
     const matrices = buckets[name];
     if (!matrices || !matrices.length) continue;
     totalBuildings += matrices.length;
@@ -800,9 +733,15 @@ export function populateOrbitalPortCity({
     const targetParent = MESO_ARCHETYPES.has(name) ? mesoGroup : microGroup;
 
     for (const part of parts) {
-      const mat = (useSilkForPearl && part.kind === 'pearl')
+      let mat = (useSilkForPearl && part.kind === 'pearl')
         ? landmarkSilkMat
         : (materialLookup[part.kind] || archMaterials.pearl);
+      if (name === 'Arch_StarportTerminal' || name === 'Hero_CentralLandmark') {
+        if (part.kind === 'pearl') mat = terminalPearl;
+        if (part.kind === 'glass') mat = terminalGlass;
+        if (part.kind === 'platinum') mat = terminalDeck;
+        if (part.kind === 'gold') mat = terminalGold;
+      }
 
       const inst = new THREE.InstancedMesh(part.geometry, mat, matrices.length);
       for (let i = 0; i < matrices.length; i += 1) {
@@ -829,15 +768,8 @@ export function populateOrbitalPortCity({
   }
 
   // Restrained warm/cool architectural fill lights near Central Sanctum & hero corridor
-  const warmSectorFill = new THREE.PointLight(0xffd79a, 2.4, 210, 1.4);
-  warmSectorFill.position.set(R_IN - 22.0, kmToAx(225.9), 0.0);
-  ringRoot.add(warmSectorFill);
-
-  const coolSectorFill = new THREE.PointLight(0x7cc4fa, 1.5, 220, 1.4);
-  coolSectorFill.position.set(R_IN - 35.0, kmToAx(420.0), 32.0);
-  ringRoot.add(coolSectorFill);
-
   // 5. Multi-Modal Hyper-Futuristic Traffic System (Ring-Hugging + Aerial + Ground)
+  yield;
   const trafficSystem = createRingTrafficSystem({
     THREE,
     ringRoot,
@@ -849,39 +781,22 @@ export function populateOrbitalPortCity({
     starports,
   });
 
-  let animElapsed = 0;
-  if (Array.isArray(animatedObjects)) {
-    animatedObjects.push({
-      update(dt) {
-        animElapsed += dt;
-        // Quasicrystal starflare breathing on Central Sanctum
-        for (let v = 0; v < landmarkVertexFlares.length; v += 1) {
-          const vf = landmarkVertexFlares[v];
-          const pulse = 0.72 + 0.36 * Math.sin(animElapsed * 2.1 + vf.phase);
-          vf.sprite.material.opacity = 0.48 + 0.40 * Math.sin(animElapsed * 2.1 + vf.phase);
-          const sc = vf.baseScale * pulse;
-          vf.sprite.scale.set(sc, sc, 1);
-        }
-        // Tick all ring-hugging trains, axial capsules, aerial shuttles, orbital dropships & ground traffic
-        trafficSystem.update(dt);
-      },
-    });
-  }
+  if (Array.isArray(animatedObjects)) animatedObjects.push({ update: dt => trafficSystem.update(dt) });
 
   let currentLodTier = 'micro';
   function updateLod(camDistToRingSurface) {
     const d = Number.isFinite(camDistToRingSurface) ? camDistToRingSurface : 200;
     let tier = 'micro';
-    if (d > 1400) {
+    if (d > 780) {
       tier = 'macro';
       mesoGroup.visible = false;
       microGroup.visible = false;
       trafficSystem.setLodVisibility(false, false);
-    } else if (d > 320) {
+    } else if (d > 210) {
       tier = 'meso';
       mesoGroup.visible = true;
       microGroup.visible = false;
-      trafficSystem.setLodVisibility(true, false);
+      trafficSystem.setLodVisibility(false, false);
     } else {
       tier = 'micro';
       mesoGroup.visible = true;

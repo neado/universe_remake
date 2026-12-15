@@ -16,6 +16,7 @@
       <span>正在初始化深空星图与行星地表引擎…</span>
     </div>
     <canvas id="scene" aria-label="可交互的三维宇宙场景"></canvas>
+    <div id="system-transit" aria-hidden="true" hidden></div>
     <canvas id="gravity-scene" class="wave-scene" aria-hidden="true"></canvas>
     <div class="hud-overlay-layer" id="hud-overlay-layer" aria-hidden="true"></div>
     <button class="hud-restore-btn" id="hud-restore-btn" type="button" data-action="toggle-hud" hidden aria-label="显示界面 (U)" title="显示界面 (U)">显示界面</button>
@@ -30,19 +31,27 @@
           <button type="button" data-view="orbit" aria-pressed="false">轨道</button>
         </div>
         <div class="topbar-tools">
-          <a class="entry-link" href="./explore/atlas-explore.html" title="打开深空探索独立模块">深空探索</a>
+          <button class="sound-toggle" id="cruiser-tour-btn" type="button" data-action="cruiser-tour" aria-pressed="false" title="召唤 ELYSANTHEM 星舰在当前宇宙尺度环游伴飞">星舰环游</button>
+        <button class="sound-toggle" id="free-flight-btn" type="button" data-action="free-flight" aria-pressed="false" title="亲自驾驶 ELYSANTHEM 星舰自由飞行，飞近行星可连续扎入大气层着陆">自由驾驶</button>
+          <button class="sound-toggle warp-trigger-btn" id="atlas-warp-btn" type="button" data-action="toggle-warp-menu" aria-expanded="false" aria-controls="atlas-warp-popover" title="系内跃迁至天体近轨 / 系外超空间跃迁 (G)">⚡ 跃迁 ▾</button>
+          <button class="sound-toggle wonder-trigger-btn" id="wonder-codex-btn" type="button" data-action="toggle-wonders" aria-expanded="false" aria-controls="wonder-codex-panel" title="宇宙奇观探索图鉴、明信片册与星舰改装 (J)">✦ 奇观 0/30</button>
+          <a id="entry-explore-link" class="entry-link" href="./explore/atlas-explore.html" title="打开深空探索独立模块">深空探索</a>
           <a class="entry-link entry-link--combat" href="./combat/atlas-combat.html" title="打开星际战斗独立模块">星际战斗</a>
           <button class="icon-btn scale-drawer-btn" id="scale-drawer-btn" type="button" data-action="toggle-scales" aria-expanded="false" aria-label="展开宇宙尺度栏">尺度</button>
           <button class="sound-toggle" type="button" data-action="sound" aria-pressed="false">声音 · 关</button>
+          <button class="sound-toggle" id="gpu-switch-btn" type="button" title="查看当前渲染显卡并切换 GPU 模式">显卡</button>
           <button class="icon-btn" type="button" data-action="help" aria-label="快捷键说明 (H)" title="快捷键 (H)">?</button>
           <button class="icon-btn" type="button" data-action="settings" aria-label="系统设置与暂停 (Esc)" title="设置 / 暂停 (Esc)">⚙</button>
         </div>
       </div>
-      <button class="icon-btn hud-hide-btn" id="hud-hide-btn" type="button" data-action="toggle-hud" aria-pressed="false" aria-label="隐藏界面 (U)" title="隐藏界面 (U)">隐藏</button>
+      <div class="voyage-tools">
+        <button type="button" id="chase-open" title="进入追光航线，拍摄天体奇景">追光</button>
+        <button type="button" id="voyage-open" title="搜索天体、自动巡游、摄影 ( / )" aria-haspopup="dialog">导航</button>
+        <button class="icon-btn hud-hide-btn" id="hud-hide-btn" type="button" data-action="toggle-hud" aria-pressed="false" aria-label="隐藏界面 (U)" title="隐藏界面 (U)">隐藏</button>
+      </div>
     </header>
 
     <nav class="scale-ladder" aria-label="宇宙尺度导航">
-      <small>EXPEDITION SCALES</small>
       <button class="ladder-tool" type="button" data-action="gravity" aria-pressed="false">引力波科学视图</button>
       <button class="ladder-tool" type="button" data-action="archive" aria-pressed="false">远征发现档案</button>
       <button type="button" data-scale="0" aria-pressed="false"><b>00</b><span>宇宙网</span></button>
@@ -51,15 +60,22 @@
       <button type="button" data-scale="3" aria-pressed="false"><b>03</b><span>本超星系团</span></button>
       <button type="button" data-scale="4" aria-pressed="false"><b>04</b><span>本星系群</span></button>
       <button type="button" data-scale="5" aria-pressed="true"><b>05</b><span>银河系</span></button>
+      <button type="button" data-scale="10" aria-pressed="false"><b>5B</b><span>猎户臂</span></button>
       <button type="button" data-scale="6" aria-pressed="false"><b>06</b><span>太阳邻域</span></button>
       <button type="button" data-scale="7" aria-pressed="false"><b>07</b><span>恒星系</span></button>
-      <div class="scale-branches" id="star-system-branches" role="group" aria-label="恒星系分支" style="display:flex;flex-direction:column;gap:3px;margin:2px 0 4px 10px;padding-left:10px;border-left:1px solid rgba(255,250,240,0.16)" hidden>
-        <button type="button" data-system-branch="sol" aria-pressed="false" style="font-size:11px;padding:4px 8px"><b>Sol</b><span>太阳系</span></button>
-        <button type="button" data-system-branch="alpha-centauri" aria-pressed="false" style="font-size:11px;padding:4px 8px"><b>α Cen</b><span>半人马座</span></button>
-        <button type="button" data-system-branch="trappist-1" aria-pressed="false" style="font-size:11px;padding:4px 8px"><b>T-1</b><span>TRAPPIST-1</span></button>
-        <button type="button" data-system-branch="sirius" aria-pressed="false" style="font-size:11px;padding:4px 8px"><b>Sirius</b><span>天狼星</span></button>
-        <button type="button" data-system-branch="vega" aria-pressed="false" style="font-size:11px;padding:4px 8px"><b>Vega</b><span>织女星</span></button>
-        <button type="button" data-system-branch="carina" aria-pressed="false" style="font-size:11px;padding:4px 8px"><b>Carina</b><span>船底座</span></button>
+      <div class="scale-branches" id="star-system-branches" role="group" aria-label="恒星系分支" hidden>
+        <button type="button" data-system-branch="sol" aria-pressed="false"><b>Sol</b><span>太阳系</span></button>
+        <button type="button" data-system-branch="alpha-centauri" aria-pressed="false"><b>α Cen</b><span>半人马座</span></button>
+        <button type="button" data-system-branch="trappist-1" aria-pressed="false"><b>T-1</b><span>TRAPPIST-1</span></button>
+        <button type="button" data-system-branch="sirius" aria-pressed="false"><b>Sirius</b><span>天狼星</span></button>
+        <button type="button" data-system-branch="vega" aria-pressed="false"><b>Vega</b><span>织女星</span></button>
+        <button type="button" data-system-branch="carina" aria-pressed="false"><b>Carina</b><span>船底座</span></button>
+        <button type="button" data-system-branch="gargantua" aria-pressed="false"><b>Kerr</b><span>克尔黑洞</span></button>
+        <button type="button" data-system-branch="vela-pulsar" aria-pressed="false"><b>PSR</b><span>船帆脉冲星</span></button>
+        <button type="button" data-system-branch="cygnus-binary" aria-pressed="false"><b>X-1</b><span>天鹅双星</span></button>
+        <button type="button" data-system-branch="dyson-horizon" aria-pressed="false"><b>K-II</b><span>戴森阵列</span></button>
+        <button type="button" data-system-branch="crab-nebula" aria-pressed="false"><b>M1</b><span>蟹状星云</span></button>
+        <button type="button" data-system-branch="elysian-sanctum" aria-pressed="false"><b>GATE</b><span>白玉星门</span></button>
       </div>
       <button type="button" data-scale="8" aria-pressed="false"><b>08</b><span>太阳系</span></button>
       <button type="button" data-scale="9" aria-pressed="false"><b>09</b><span>行星地表</span></button>
@@ -84,14 +100,30 @@
     </details>
 
     <section class="gravity-panel" id="gravity-panel" hidden aria-label="引力波模拟">
-      <small>GENERATED SCIENCE DEMO</small><h2>引力波观测站</h2>
+      <h2>引力波观测站</h2>
       <strong id="gravity-source">双黑洞并合</strong>
       <p>质量加速运动使时空产生微小扰动。波形和波纹为生成的定性演示，并非探测器实测信号。</p>
       <button type="button" data-action="gravity-next">切换波源 · 3 个示意源</button>
     </section>
     <section class="gravity-panel archive-panel" id="archive-panel" hidden aria-label="远征发现档案">
-      <small>LOCAL EXPEDITION ARCHIVE</small><h2>发现与货舱</h2>
-      <p id="archive-summary">访问 0 个恒星系 · 发现 0 项</p>
+      <div class="panel-heading"><h2>发现与货舱</h2><button type="button" data-action="archive" aria-label="关闭发现档案">×</button></div>
+      <p id="archive-summary">到访 0 处 · 发现 0 项</p>
+      <div class="archive-health" id="archive-health" hidden role="status" aria-live="polite">
+        <p id="archive-health-copy"></p>
+        <button type="button" id="archive-retry-save" data-action="archive-retry-save" hidden>重试本地保存</button>
+      </div>
+      <div class="archive-supply" id="archive-supply" aria-label="跨端港口补给调度">
+        <div class="archive-supply-head">
+          <strong>双弧港补给调度</strong>
+          <span id="archive-supply-stats">完单 0 · 0 信用点</span>
+        </div>
+        <p id="archive-supply-detail">当前无在途补给单，可在探索版双弧港或此处接单。</p>
+        <div class="archive-supply-actions">
+          <button type="button" id="archive-supply-deliver" data-action="supply-deliver" hidden>签收送达 (+250)</button>
+          <button type="button" id="archive-supply-accept" data-action="supply-accept">接取双弧港补给单</button>
+          <button type="button" id="archive-supply-cancel" data-action="supply-cancel" hidden>取消在途单</button>
+        </div>
+      </div>
       <label for="rename-input">为当前恒星系/行星命名</label>
       <div class="rename-row"><input id="rename-input" maxlength="32" autocomplete="off"><button type="button" data-action="rename-target">保存名称</button></div>
       <div class="cargo-list" id="cargo-list"></div>
@@ -99,15 +131,106 @@
       <button type="button" data-action="archive-upload">标记全部已本地归档</button>
     </section>
 
+    <section class="wonder-codex-panel" id="wonder-codex-panel" hidden aria-label="宇宙奇观图鉴与星舰改装">
+      <div class="wonder-codex-head">
+        <div class="wonder-codex-title-group">
+          <span class="wonder-kicker">COSMIC WONDERS EXPEDITION</span>
+          <h2>宇宙奇观图鉴</h2>
+        </div>
+        <button type="button" class="warp-close-btn" data-action="close-wonders" aria-label="关闭奇观图鉴">×</button>
+      </div>
+      <div class="wonder-rank-card">
+        <div class="wonder-rank-row">
+          <strong id="wonder-rank-title">见习星图测绘员</strong>
+          <span id="wonder-rank-stats">已归档 0 / 30 · 0 CR</span>
+        </div>
+        <div class="wonder-progress-bar" aria-hidden="true"><i id="wonder-progress-fill"></i></div>
+      </div>
+      <div class="wonder-signal-card" id="wonder-signal-card">
+        <div class="wonder-signal-head">
+          <span>✦ 深空神秘信号追踪</span>
+          <small id="wonder-signal-chapter">太阳系奇迹</small>
+        </div>
+        <strong id="wonder-signal-name">正在校准深空信号…</strong>
+        <p id="wonder-signal-clue"></p>
+        <div class="wonder-signal-actions">
+          <button type="button" class="primary-action wonder-go-btn" id="wonder-track-go" data-action="wonder-go-tracked">⚡ 跃迁前往此奇观</button>
+          <button type="button" class="wonder-tour-trigger" id="wonder-tour-btn" data-action="wonder-grand-tour" title="开启六大代表性宇宙奇观连续自动巡礼">✦ 星海巡礼</button>
+        </div>
+      </div>
+      <div class="wonder-tabs" role="tablist" aria-label="奇观、改装与明信片切换">
+        <button type="button" role="tab" data-wonder-tab="codex" aria-selected="true">奇观图鉴</button>
+        <button type="button" role="tab" data-wonder-tab="upgrades" aria-selected="false">星舰改装</button>
+        <button type="button" role="tab" data-wonder-tab="postcards" aria-selected="false" id="wonder-tab-postcards-btn">明信片册</button>
+      </div>
+      <div class="wonder-tab-pane" id="wonder-tab-codex">
+        <div class="wonder-chapter-filters" role="group" aria-label="按篇章筛选">
+          <button type="button" data-wonder-chapter="all" aria-pressed="true">全部</button>
+          <button type="button" data-wonder-chapter="solar" aria-pressed="false">太阳系</button>
+          <button type="button" data-wonder-chapter="exoplanet" aria-pressed="false">系外</button>
+          <button type="button" data-wonder-chapter="extreme" aria-pressed="false">极端天体</button>
+          <button type="button" data-wonder-chapter="megastructure" aria-pressed="false">巨构</button>
+          <button type="button" data-wonder-chapter="relic" aria-pressed="false">星云遗迹</button>
+        </div>
+        <div class="wonder-list" id="wonder-list" role="list"></div>
+      </div>
+      <div class="wonder-tab-pane" id="wonder-tab-upgrades" hidden>
+        <div class="wonder-cargo-bar" id="wonder-cargo-bar"></div>
+        <div class="wonder-upgrade-list" id="wonder-upgrade-list"></div>
+      </div>
+      <div class="wonder-tab-pane" id="wonder-tab-postcards" hidden>
+        <div class="wonder-postcard-toolbar">
+          <span id="wonder-postcard-count">已收藏 0 张宇宙奇观明信片</span>
+          <button type="button" class="wonder-snap-mini" data-action="wonder-capture-postcard">📷 拍摄当前画面</button>
+        </div>
+        <div class="wonder-postcard-grid" id="wonder-postcard-grid"></div>
+      </div>
+    </section>
+
+    <aside class="orbit-nebula-controls" id="orbit-nebula-controls" hidden aria-label="蟹状星云分层观察与深潜">
+      <div class="orbit-nebula-bands" role="group" aria-label="分层观察示意，按 F 切换">
+        <button type="button" data-orbit-nebula-band="0" aria-pressed="true" style="--signal:#e8c987" title="合成画面 (F)">合成</button>
+        <button type="button" data-orbit-nebula-band="1" aria-pressed="false" style="--signal:#ff9a68" title="红色细丝勾勒出爆发抛出的气体 (F)">氢发射丝</button>
+        <button type="button" data-orbit-nebula-band="2" aria-pressed="false" style="--signal:#6ff4e0" title="青绿色标出了电离氧的发光区域 (F)">氧发射丝</button>
+        <button type="button" data-orbit-nebula-band="3" aria-pressed="false" style="--signal:#bdcaff" title="同步辐射点亮了星云的内层 (F)">脉冲星风</button>
+      </div>
+      <button type="button" class="orbit-nebula-dive-btn" id="orbit-nebula-dive-btn" data-action="orbit-nebula-dive" title="进入星云深潜：驾驶飞船穿行三处发光区并回看超新星爆发演化">✦ 星云深潜</button>
+    </aside>
+
+    <aside class="orbit-wonder-hud" id="orbit-wonder-hud" hidden aria-live="polite" aria-label="近轨奇观光谱扫描">
+      <div class="orbit-wonder-info">
+        <span class="orbit-wonder-badge" id="orbit-wonder-badge">✦ 奇观信号</span>
+        <strong id="orbit-wonder-name">天体奇观</strong>
+        <small id="orbit-wonder-meta">距 148u · 按 Q 或点击启动光谱扫描</small>
+      </div>
+      <div class="orbit-wonder-progress" aria-hidden="true"><i id="orbit-wonder-fill"></i></div>
+      <button type="button" class="orbit-wonder-scan-btn" id="orbit-wonder-scan-btn" data-action="orbit-wonder-scan"><kbd>Q</kbd> <span>光谱扫描</span></button>
+      <button type="button" class="orbit-wonder-snap-btn" id="orbit-wonder-snap-btn" data-action="wonder-capture-postcard" aria-label="拍摄当前奇观明信片" title="拍摄纯净奇观明信片并收入相册">📷</button>
+    </aside>
+
+    <aside class="wonder-tour-bar" id="wonder-tour-bar" hidden aria-live="polite" aria-label="宇宙奇观星海巡礼">
+      <span class="warp-phase-pill" id="wonder-tour-step">巡礼 1/6</span>
+      <strong class="wonder-tour-title" id="wonder-tour-title">宇宙奇观星海巡礼</strong>
+      <div class="warp-progress-track" aria-hidden="true"><i id="wonder-tour-fill"></i></div>
+      <button type="button" class="warp-cancel-btn" data-action="wonder-tour-next">下一站</button>
+      <button type="button" class="warp-cancel-btn" data-action="wonder-tour-stop">接管</button>
+    </aside>
+
     <section class="catalog-panel" aria-label="太阳系行星" hidden>
-      <div class="panel-heading"><div><small>LOCAL SYSTEM</small><h1>太阳系</h1></div><button type="button" data-action="close-catalog" aria-label="关闭目录">×</button></div>
+      <div class="panel-heading"><h1>太阳系</h1><button type="button" data-action="close-catalog" aria-label="关闭目录">×</button></div>
       <p class="panel-note">选择一颗行星，查看它的轨道并开始地表远征。</p>
       <div id="planet-list" class="planet-list"></div>
-      <div class="orbit-mode" role="group" aria-label="轨道显示方式"><span>轨道间距</span><button type="button" data-orbit-mode="readable" aria-pressed="true">可读</button><button type="button" data-orbit-mode="au" aria-pressed="false">AU</button></div>
-      <div class="orbit-mode" role="group" aria-label="天体大小比例"><span>天体比例</span><button type="button" data-body-scale="balanced" aria-pressed="true">协调</button><button type="button" data-body-scale="realistic" aria-pressed="false">写实</button></div>
-      <div class="orbit-mode" role="group" aria-label="时间流速"><span>时间流速</span><button type="button" data-time-scale="0" aria-pressed="false">暂停</button><button type="button" data-time-scale="0.25" aria-pressed="false">0.25×</button><button type="button" data-time-scale="1" aria-pressed="true">1×</button><button type="button" data-time-scale="3" aria-pressed="false">3×</button></div>
+      <details class="catalog-display" open>
+        <summary>显示设置</summary>
+        <div class="orbit-mode" role="group" aria-label="轨道显示方式"><span>轨道间距</span><button type="button" data-orbit-mode="readable" aria-pressed="true">可读</button><button type="button" data-orbit-mode="au" aria-pressed="false">AU</button></div>
+        <div class="orbit-mode" role="group" aria-label="天体大小比例"><span>天体比例</span><button type="button" data-body-scale="balanced" aria-pressed="true">协调</button><button type="button" data-body-scale="realistic" aria-pressed="false">写实</button></div>
+        <div class="orbit-mode" role="group" aria-label="时间流速"><span>时间流速</span><button type="button" data-time-scale="0" aria-pressed="false">暂停</button><button type="button" data-time-scale="0.25" aria-pressed="false">0.25×</button><button type="button" data-time-scale="1" aria-pressed="true">1×</button><button type="button" data-time-scale="3" aria-pressed="false">3×</button></div>
+      </details>
       <div id="planet-detail" class="planet-detail" aria-live="polite"></div>
-      <button class="primary-action" type="button" data-action="enter-surface">前往火星地表</button>
+      <div class="catalog-actions">
+        <button class="primary-action primary-action--orbit" id="enter-grand-orbit-btn" type="button" data-action="enter-grand-orbit">抵近第一视角 · 跃迁</button>
+        <button class="primary-action" type="button" data-action="enter-surface">前往火星地表</button>
+      </div>
     </section>
     <button class="catalog-toggle" type="button" data-action="open-catalog" aria-controls="planet-list" aria-expanded="false" hidden>行星目录</button>
     <button class="clean-view-toggle" type="button" data-action="toggle-clean-view" aria-pressed="false" hidden>纯享空镜</button>
@@ -123,14 +246,99 @@
     </section>
     <div class="scale-bar" id="scale-bar" hidden aria-hidden="true">
       <div class="scale-bar-line"></div>
-      <strong>15 kly</strong>
-      <small>银河系银盘</small>
+      <strong></strong>
+      <small></small>
     </div>
     <div class="compass-strip" id="compass-strip" hidden aria-hidden="true"><span class="compass-deg" id="compass-deg">000° N</span><div class="compass-track" id="compass-track"></div></div>
     <div class="crosshair" id="crosshair" aria-hidden="true"><i></i><span class="crosshair-feed" id="crosshair-feed" hidden></span></div>
     <div class="shield-alert" id="shield-alert" hidden role="alert">护盾过载 · 紧急生命维持重启中…</div>
+    <section class="atlas-warp-popover" id="atlas-warp-popover" hidden aria-label="系内与系外跃迁导航">
+      <div class="warp-popover-head">
+        <div class="warp-tabs" role="tablist" aria-label="跃迁模式">
+          <button type="button" role="tab" data-warp-tab="intra" aria-selected="true">系内跃迁</button>
+          <button type="button" role="tab" data-warp-tab="interstellar" aria-selected="false">系外跃迁</button>
+        </div>
+        <button type="button" class="warp-close-btn" data-action="close-warp-menu" aria-label="关闭跃迁菜单">×</button>
+      </div>
+      <p class="warp-popover-hint" id="atlas-warp-hint">选择本星系内任意恒星、行星或卫星，以三段式流光直抵超级巨无霸第一视角。</p>
+      <div class="warp-target-list" id="atlas-warp-list" role="list"></div>
+    </section>
+    <aside class="atlas-warp-banner" id="atlas-warp-banner" hidden aria-live="polite">
+      <span class="warp-phase-pill" id="atlas-warp-phase">曲速充能</span>
+      <strong class="warp-dest-name" id="atlas-warp-dest">跃迁中</strong>
+      <span class="warp-eta" id="atlas-warp-eta">2.4s</span>
+      <div class="warp-progress-track" aria-hidden="true"><i id="atlas-warp-fill"></i></div>
+      <button type="button" class="warp-cancel-btn" data-action="warp-cancel" title="中止跃迁 (Esc)">中止</button>
+    </aside>
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+    <span id="survey-beacon" hidden></span>
+    <section id="survey-panel" hidden aria-label="光穹计划">
+      <div class="survey-head"><span id="survey-sector"></span><span id="survey-count"></span></div>
+      <div id="course-track" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="survey-goal"><strong id="survey-title"></strong><span id="survey-distance"></span></div>
+      <p id="survey-copy"></p>
+      <div id="survey-align" hidden>
+        <div id="echo-order" aria-live="polite"></div>
+        <div class="echo-keys">
+          <button type="button" data-action="tone-0">潮</button><button type="button" data-action="tone-1">星</button><button type="button" data-action="tone-2">岚</button>
+          <button type="button" data-action="close-align" aria-label="退出调谐">×</button>
+        </div>
+      </div>
+      <div class="survey-options">
+        <button type="button" data-action="survey-next" id="survey-next"><kbd>E</kbd> <span></span></button>
+        <button type="button" id="course-retry" data-action="retry-course" hidden><kbd>F</kbd> 重跑</button>
+        <button type="button" id="survey-companion" data-action="companion" hidden>召唤伴飞单位</button>
+      </div>
+    </section>
+    <nav id="survey-tools" aria-label="地表工具" hidden>
+      <button type="button" data-action="signal" id="survey-signal"><kbd>Q</kbd> <span>扫描</span></button>
+      <button type="button" data-action="walk-home" id="survey-ship"><kbd>X</kbd> <span>返舰</span></button>
+      <button type="button" data-action="field-view"><kbd>V</kbd> 视角</button>
+      <button type="button" id="survey-run" data-action="run" aria-pressed="false" title="点击切换持续疾跑，键盘按住 Shift"><kbd>Shift</kbd> 疾跑</button>
+      <button type="button" id="survey-slide" title="滑铲，途中可接起跳"><kbd>Z</kbd> 滑铲</button>
+      <button type="button" id="survey-dash" title="按移动方向连续闪移，地面与空中均可使用"><kbd>R</kbd> 闪移</button>
+      <button type="button" id="survey-lift" title="轻点起跳，再按二段跳，长按推进"><kbd>空格</kbd> 跳跃</button>
+      <output id="survey-pace" hidden>就绪</output>
+    </nav>
+    <div id="survey-charge" hidden><span>推进能量</span><progress max="100" value="100" aria-label="推进能量"></progress></div>
+    <section id="expedition-strip" aria-label="远征控制" hidden>
+      <button type="button" id="expedition-weather" data-action="weather" title="切换自动天气、晴朗或风暴">自动天气</button>
+      <button type="button" id="expedition-portrait" data-action="portrait" title="拖动环视角色 · I">角色环视</button>
+      <select id="follow-view" aria-label="运动镜头" title="B 切换运动镜头 · N 恢复后随" hidden>
+        <option value="rear">B · 后随</option>
+        <option value="quarter">B · 侧后</option>
+        <option value="side">B · 并行</option>
+        <option value="front">B · 正面</option>
+        <option value="orbit">B · 环绕</option>
+      </select>
+      <select id="pose-view" aria-label="环视动作预览" title="拖动环视，选择要预览的动作" hidden>
+        <option value="idle">动作 · 自然站立</option>
+        <option value="jog">常跑与收步</option>
+        <option value="run">疾跑与收步</option>
+        <option value="side">左右横移</option>
+        <option value="turn">转身换脚</option>
+        <option value="brake">急停与反向</option>
+        <option value="jump">跃起与落地</option>
+        <option value="slide">滑铲与起身</option>
+        <option value="chain">滑跳接疾跑</option>
+        <option value="scan">查看腕仪</option>
+        <option value="sample">伸手采集</option>
+        <option value="tune">中枢调谐</option>
+        <option value="call">招手呼唤</option>
+      </select>
+      <button type="button" id="survey-course" data-action="course" hidden>浮台跑酷 · T</button>
+      <button type="button" id="expedition-land" data-action="orbit-land" hidden>进入大气层 · 登陆</button>
+      <div id="expedition-approach" hidden>
+        <div class="route-header"><b id="route-stage"></b><span>相对高度 <strong id="route-altitude"></strong></span></div>
+        <progress id="route-gauge" max="100" aria-label="相对高度"></progress>
+        <div class="route-actions">
+          <button type="button" id="route-hold" data-action="hold-approach" title="暂停或继续航线 · P">悬停</button>
+          <button type="button" id="route-reverse" data-action="reverse-approach">返航升空</button>
+          <button type="button" id="route-skip" data-action="finish-approach">立即着陆</button>
+        </div>
+      </div>
+    </section>
     <section class="hud-bottom" aria-label="远征状态">
       <div class="status-group" hidden>
         <div class="meter" data-meter="health"><span>生命</span><div><i id="health-bar"></i></div><b id="health-value">100</b></div>
@@ -145,37 +353,76 @@
         <button type="button" data-action="return" hidden><kbd>X</kbd><span>返回观测</span></button>
         <button type="button" data-action="camera" hidden><kbd>V</kbd><span>切换视角</span></button>
       </div>
-      <div class="controls-hint" id="controls-hint">WASD 移动 · Q 扫描 · F/左键 射击 · 按 H 查看完整键位</div>
+      <div class="controls-hint" id="controls-hint">WASD 移动 · Q 扫描 · E 交互 · H 完整键位</div>
     </section>
 
     <div class="touch-controls" aria-label="触屏控制">
-      <div class="touch-move touch-surface-actions"><button data-touch="forward" aria-label="前进">↑</button><button data-touch="left" aria-label="向左">←</button><button data-touch="back" aria-label="后退">↓</button><button data-touch="right" aria-label="向右">→</button></div>
-      <div class="touch-actions touch-surface-actions">
-        <button class="touch-sub" data-touch="scan">扫描</button>
-        <button class="touch-sub" data-touch="emp">震波</button>
-        <button class="touch-sub" data-touch="turret">炮塔</button>
-        <button class="touch-sub" data-touch="strike">打击</button>
-        <button class="touch-sub" data-touch="camera">视角</button>
-        <button class="touch-sub" data-touch="reload" aria-label="更换多用途工具电容">装填</button>
-        <button class="touch-sub touch-ctx" data-touch="interact" hidden>交互</button>
-        <button class="touch-sub touch-ctx" data-touch="board" hidden>登舰</button>
-        <button class="touch-sub touch-ctx" data-touch="launch" hidden>升空</button>
-        <button class="touch-sub touch-ctx" data-touch="return-ground" hidden>停飞</button>
-        <button class="touch-fire-main" data-touch="fire" aria-label="射击">射击</button>
-      </div>
-      <div class="touch-orbit-actions"><button data-touch="throttle-up">加速</button><button data-touch="throttle-down">减速</button><button data-touch="turn-left">左转</button><button data-touch="turn-right">右转</button><button data-touch="pitch-up">抬升</button><button data-touch="pitch-down">俯冲</button><button class="touch-fire-orbit" data-touch="fire">开火</button><button data-touch="return-orbit">返回</button></div>
+      <div class="touch-move touch-surface-actions"><button type="button" data-touch="forward" aria-label="前进">↑</button><button type="button" data-touch="left" aria-label="向左">←</button><button type="button" data-touch="back" aria-label="后退">↓</button><button type="button" data-touch="right" aria-label="向右">→</button></div>
+      <div class="touch-orbit-actions"><button type="button" data-touch="throttle-up">加速</button><button type="button" data-touch="throttle-down">减速</button><button type="button" data-touch="turn-left">左转</button><button type="button" data-touch="turn-right">右转</button><button type="button" data-touch="pitch-up">抬升</button><button type="button" data-touch="pitch-down">俯冲</button><button type="button" class="touch-fire-orbit" data-touch="fire">开火</button><button type="button" data-touch="return-orbit">返回</button></div>
+    </div>
+
+    <div class="overlay" id="wonder-choice-overlay" hidden>
+      <section class="modal wonder-choice-modal" role="dialog" aria-modal="true" aria-labelledby="wonder-choice-title">
+        <div class="wonder-choice-head">
+          <small id="wonder-choice-kicker" class="modal-subtitle">✦ 奇观光谱已锁定</small>
+          <button type="button" class="warp-close-btn" data-action="close-wonder-choice" aria-label="关闭奇观抉择">×</button>
+        </div>
+        <h2 id="wonder-choice-title">天体奇观</h2>
+        <p class="wonder-choice-subtitle" id="wonder-choice-subtitle"></p>
+        <p class="wonder-choice-note" id="wonder-choice-note"></p>
+        <div class="wonder-choice-options" id="wonder-choice-options">
+          <button type="button" class="wonder-choice-card" id="wonder-choice-0" data-wonder-choice="0">
+            <div class="wonder-choice-card-top">
+              <strong id="wonder-choice-0-label">稳健遥测方案</strong>
+              <span class="wonder-choice-tag" id="wonder-choice-0-tag">稳健遥测</span>
+            </div>
+            <small id="wonder-choice-0-reward"></small>
+          </button>
+          <button type="button" class="wonder-choice-card wonder-choice-card--bold" id="wonder-choice-1" data-wonder-choice="1">
+            <div class="wonder-choice-card-top">
+              <strong id="wonder-choice-1-label">低轨高回报采样</strong>
+              <span class="wonder-choice-tag" id="wonder-choice-1-tag">高回报</span>
+            </div>
+            <small id="wonder-choice-1-reward"></small>
+          </button>
+        </div>
+        <div class="wonder-result-box" id="wonder-result-box" hidden>
+          <div class="wonder-result-rank" id="wonder-result-rank" hidden></div>
+          <p id="wonder-result-outcome"></p>
+          <div class="wonder-result-reward" id="wonder-result-reward"></div>
+          <div class="wonder-result-actions">
+            <button type="button" class="primary-action" id="wonder-result-next" data-action="wonder-next-signal">⚡ 追踪并跃迁下一奇观</button>
+            <button type="button" id="wonder-result-close" data-action="close-wonder-choice">继续近轨环游</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="overlay" id="wonder-postcard-overlay" hidden>
+      <section class="modal wonder-postcard-modal" role="dialog" aria-modal="true" aria-labelledby="wonder-postcard-preview-title">
+        <div class="wonder-choice-head">
+          <small id="wonder-postcard-preview-meta" class="modal-subtitle">✦ 奇观明信片藏品</small>
+          <button type="button" class="warp-close-btn" data-action="close-postcard-preview" aria-label="关闭明信片预览">×</button>
+        </div>
+        <img id="wonder-postcard-preview-img" class="wonder-postcard-preview-img" alt="宇宙奇观明信片预览">
+        <h2 id="wonder-postcard-preview-title">宇宙奇观</h2>
+        <p id="wonder-postcard-preview-sub" class="wonder-choice-subtitle"></p>
+        <div class="wonder-result-actions">
+          <a id="wonder-postcard-download" class="primary-action wonder-download-link" download="atlas-wonder.jpg">下载明信片</a>
+          <button type="button" data-action="close-postcard-preview">返回相册</button>
+        </div>
+      </section>
     </div>
 
     <div class="overlay" id="overlay" hidden>
       <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <small id="modal-kicker">EXPEDITION LOG</small><h2 id="modal-title">远征记录</h2><p id="modal-copy"></p>
+        <small id="modal-kicker" class="modal-subtitle">远征日志</small><h2 id="modal-title">远征记录</h2><p id="modal-copy"></p>
         <button type="button" class="primary-action" data-action="close-modal">继续远征</button>
       </section>
     </div>
 
     <div class="overlay" id="settings-overlay" hidden>
       <section class="modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-        <small>SYSTEM &amp; PAUSE</small>
         <h2 id="settings-title">已暂停 · 系统设置</h2>
         <div class="settings-grid">
           <label class="setting-row">
@@ -198,6 +445,10 @@
             <span>减弱动态特效（无障碍）</span>
             <input type="checkbox" id="setting-reduced-motion">
           </label>
+          <div class="setting-row setting-inline">
+            <span>渲染显卡 (GPU)</span>
+            <button type="button" id="setting-gpu-btn">切换显卡</button>
+          </div>
         </div>
         <div class="modal-actions">
           <button type="button" class="primary-action" data-action="close-settings">继续远征</button>
@@ -208,13 +459,16 @@
 
     <div class="overlay" id="help-overlay" hidden>
       <section class="modal help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
-        <small>KEYBINDINGS</small>
         <h2 id="help-title">操作快捷键一览</h2>
         <div class="help-columns">
           <div>
             <h3>全局与宇宙观星</h3>
             <ul>
               <li><kbd>1–4</kbd> 切换银河 / 太阳系 / 地表 / 轨道</li>
+              <li><kbd>双击天体</kbd> 系内跃迁直抵超级巨无霸第一视角</li>
+              <li><kbd>G</kbd> 打开系内 / 系外超空间跃迁导航</li>
+              <li><kbd>J</kbd> 打开宇宙奇观图鉴与星舰改装</li>
+              <li><kbd>Q</kbd> 近轨启动奇观光谱扫描（解锁抉择）</li>
               <li><kbd>拖动 / 滚轮</kbd> 旋转视角与无级缩放</li>
               <li><kbd>U</kbd> 一键隐藏/显示全部界面</li>
               <li><kbd>H</kbd> 打开/关闭本快捷键面板</li>
@@ -222,14 +476,20 @@
             </ul>
           </div>
           <div>
-            <h3>地表远征与轨道空战</h3>
+            <h3>光穹计划与飞船进近</h3>
             <ul>
-              <li><kbd>WASD</kbd> 移动 / 飞船油门与转向</li>
-              <li><kbd>Space</kbd> 喷气背包 / 轨道开火</li>
-              <li><kbd>F / 右键+左键</kbd> 瞄准与脉冲射击</li>
-              <li><kbd>Q / E / R</kbd> 激光扫描 / 采矿交互 / 装填</li>
-              <li><kbd>B / G / N</kbd> 部署炮塔 / 轨道打击 / 下一波</li>
-              <li><kbd>Shift / V / X</kbd> 疾跑加力 / 切换视角 / 登舰返回</li>
+              <li><kbd>WASD / Shift</kbd> 移动与疾跑，移动可取消引导</li>
+              <li><kbd>Q / E</kbd> 扫描 / 自动前往与近距离交互</li>
+              <li><kbd>1 / 2 / 3</kbd> 调谐时对应潮、星、岚</li>
+              <li><kbd>B / N</kbd> 切换运动镜头 / 恢复后随。按住 W 可边跑边看</li>
+              <li><kbd>V / I</kbd> 切换视角 / 角色环视。选择动作预览，拖动旋转</li>
+              <li><kbd>空格</kbd> 起跳，再按二段跳，长按启动推进背包</li>
+              <li><kbd>Z / R</kbd> 滑铲 / 定向闪移，可以在空中使用闪移</li>
+              <li><kbd>T / E</kbd> 进入或退出浮台计时 / 对准下一座平台</li>
+              <li><kbd>Q / F</kbd> 跑酷中回到上一座（计时继续） / 从头重跑</li>
+              <li><kbd>X</kbd> 返回登陆舰，靠近后再次按下登舰</li>
+              <li><kbd>C</kbd> 光穹重启后召唤勘测艇（系外为星纱鳐），悬跃耗能减半</li>
+              <li><kbd>P / Space / L</kbd> 悬停 / 升空 / 从轨道降落</li>
             </ul>
           </div>
         </div>
@@ -237,6 +497,28 @@
       </section>
     </div>
   </main>
+  <dialog id="atlas-voyage" aria-labelledby="voyage-heading">
+    <header><h2 id="voyage-heading">星图导航</h2><button type="button" id="voyage-close" aria-label="关闭导航">×</button></header>
+    <div id="voyage-browser">
+      <input type="search" id="voyage-query" autocomplete="off" spellcheck="false" placeholder="搜索地球、TRAPPIST-1e、星系或自定义名" aria-label="搜索天体和尺度">
+      <div class="voyage-actions">
+        <button type="button" id="voyage-start"><span aria-hidden="true">▶</span> 宇宙网 → 地球 · 巡游</button>
+        <button type="button" id="voyage-photo">拍摄净图</button>
+      </div>
+      <nav aria-label="目的地分类"><button type="button" data-shelf="home" aria-pressed="true">推荐</button><button type="button" data-shelf="scales">各级尺度</button><button type="button" data-shelf="recent">我的发现</button></nav>
+      <div id="voyage-results" aria-label="搜索结果"></div>
+    </div>
+    <figure id="voyage-print" hidden><img alt="无界面摄影预览"><figcaption></figcaption><div id="voyage-light" role="group" aria-label="地表模拟光照，选择后保留到离开地表" hidden>
+      <button type="button" data-sun="auto">自动</button><button type="button" data-sun="day">白昼</button><button type="button" data-sun="dusk">日落</button><button type="button" data-sun="night">夜空</button>
+    </div><div class="voyage-actions"><button type="button" id="voyage-back">返回导航</button><a id="voyage-save">保存 PNG</a></div></figure>
+  </dialog>
+  <section id="voyage-deck" aria-label="自动巡游" hidden>
+    <div><small></small><strong aria-live="polite"></strong></div>
+    <button type="button" id="voyage-shutter" aria-label="拍摄净图">拍摄</button>
+    <button type="button" id="voyage-next">下一站</button>
+    <button type="button" id="voyage-exit">接管</button>
+    <i></i>
+  </section>
   <script type="module" src="./app.js"></script>
 </body>
 </html>

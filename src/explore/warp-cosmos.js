@@ -1,20 +1,6 @@
-/**
- * Macro-Scale External-Universe Parallax Warp Field ("Interstellar Bullet-Train Window").
- *
- * Instead of trapping the starship inside an opaque CGI tunnel, this renders a multi-depth
- * external cosmos streaming rapidly and straight past the ship along its travel vector:
- *   - Far Macro Cosmos (depth 300..1400, lateral 260..720): Resolved spiral galaxies &
- *     grand filamentary nebula clouds gliding past steadily with low angular drift
- *     (like distant mountains seen from a high-speed train).
- *   - Mid Passing Cosmos (depth 90..760, lateral 70..235): Luminous star clusters,
- *     optical passing stars with diffraction cross-flares, and Doppler-shifted deep starfield.
- *   - Near Relativistic Slipstream (depth 20..260, lateral 16..68): Fine pearl-gold &
- *     ice-sapphire speed filaments framing peripheral vision without blocking the forward view.
- *
- * Zero per-frame heap allocations; all transforms update pre-allocated buffers.
- */
-
-function createSeededRng(seedStart = 314159) {
+// Ship-relative deep field. Resolved galaxies keep their own spin axes.
+// The destination itself belongs to the system scene, including the approach.
+function createSeededRng(seedStart) {
   let seed = seedStart;
   return () => {
     seed = (seed * 16807) % 2147483647;
@@ -22,185 +8,221 @@ function createSeededRng(seedStart = 314159) {
   };
 }
 
-/**
- * Procedural resolved spiral galaxy ShaderMaterial (warm ivory-gold bulge + logarithmic arms + sapphire dust).
- */
-function createSpiralGalaxyMaterial(THREE, { tintA, tintB, armTightness, tilt, seed }) {
-  return new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    uniforms: {
-      uOpacity: { value: 0 },
-      uTintA: { value: new THREE.Color(tintA) },
-      uTintB: { value: new THREE.Color(tintB) },
-      uArmTight: { value: armTightness },
-      uTilt: { value: tilt },
-      uSeed: { value: seed },
-    },
-    vertexShader: `
-      varying vec2 vUv;
-      void main() {
-        vUv = uv * 2.0 - 1.0;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `,
-    fragmentShader: `
-      uniform float uOpacity;
-      uniform vec3 uTintA;
-      uniform vec3 uTintB;
-      uniform float uArmTight;
-      uniform float uTilt;
-      uniform float uSeed;
-      varying vec2 vUv;
-
-      float hash2(vec2 p) {
-        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
-      }
-      float noise2(vec2 p) {
-        vec2 i = floor(p), f = fract(p);
-        f = f * f * (3.0 - 2.0 * f);
-        return mix(
-          mix(hash2(i), hash2(i + vec2(1.0, 0.0)), f.x),
-          mix(hash2(i + vec2(0.0, 1.0)), hash2(i + vec2(1.0, 1.0)), f.x),
-          f.y
-        );
-      }
-
-      void main() {
-        if (uOpacity <= 0.002) discard;
-        // Project disk with inclination uTilt
-        vec2 p = vec2(vUv.x, vUv.y / max(0.28, uTilt));
-        float r = length(p);
-        if (r > 1.0) discard;
-
-        float ang = atan(p.y, p.x);
-        float logR = log(max(r, 0.035));
-        float spiralPhase = ang * 2.0 - logR * uArmTight + uSeed;
-        float arm = pow(0.5 + 0.5 * cos(spiralPhase), 2.4);
-        float subArm = pow(0.5 + 0.5 * cos(spiralPhase * 2.0 + 1.2), 3.0) * 0.45;
-        float clump = 0.65 + 0.35 * noise2(p * 11.0 + uSeed);
-
-        float core = exp(-r * r * 18.0) * 1.15;
-        float bulge = exp(-r * 5.2) * 0.58;
-        float disk = exp(-r * 2.45) * (0.20 + (arm + subArm) * 0.85) * clump;
-        float edgeFade = smoothstep(1.0, 0.42, r);
-
-        vec3 col = mix(uTintB, uTintA, clamp(core + bulge * 0.9, 0.0, 1.0));
-        col += vec3(1.0, 0.96, 0.86) * core * 0.55;
-
-        float alpha = clamp((core + bulge + disk) * edgeFade * uOpacity * 0.88, 0.0, 0.92);
-        if (alpha < 0.004) discard;
-        gl_FragColor = vec4(col, alpha);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }
-    `,
-  });
-}
-
-/**
- * Procedural filamentary cosmic nebula ribbon ShaderMaterial (macro-scale deep sky clouds).
- */
-function createCosmicNebulaMaterial(THREE, { colorCore, colorEdge, seed }) {
-  return new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    uniforms: {
-      uOpacity: { value: 0 },
-      uColorCore: { value: new THREE.Color(colorCore) },
-      uColorEdge: { value: new THREE.Color(colorEdge) },
-      uSeed: { value: seed },
-    },
-    vertexShader: `
-      varying vec2 vUv;
-      void main() {
-        vUv = uv * 2.0 - 1.0;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `,
-    fragmentShader: `
-      uniform float uOpacity;
-      uniform vec3 uColorCore;
-      uniform vec3 uColorEdge;
-      uniform float uSeed;
-      varying vec2 vUv;
-
-      float hash2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-      float noise2(vec2 p) {
-        vec2 i = floor(p), f = fract(p);
-        f = f * f * (3.0 - 2.0 * f);
-        return mix(
-          mix(hash2(i), hash2(i + vec2(1.0, 0.0)), f.x),
-          mix(hash2(i + vec2(0.0, 1.0)), hash2(i + vec2(1.0, 1.0)), f.x),
-          f.y
-        );
-      }
-      float fbm(vec2 p) {
-        float v = 0.0, a = 0.5;
-        for (int i = 0; i < 4; i++) {
-          v += a * noise2(p);
-          p = p * 2.08 + vec2(1.7, -1.3);
-          a *= 0.5;
-        }
-        return v;
-      }
-
-      void main() {
-        if (uOpacity <= 0.002) discard;
-        float r = length(vUv * vec2(0.82, 1.25));
-        if (r > 1.0) discard;
-        float w = fbm(vUv * 2.6 + vec2(uSeed, -uSeed * 0.7));
-        float fil = fbm(vUv * 4.4 + vec2(w * 1.8, -w * 1.4));
-        float ridge = smoothstep(0.32, 0.84, fil);
-        float mask = pow(1.0 - smoothstep(0.15, 1.0, r), 1.7);
-        vec3 col = mix(uColorEdge, uColorCore, ridge);
-        float alpha = clamp((0.12 + ridge * 0.55) * mask * uOpacity * 0.52, 0.0, 0.58);
-        if (alpha < 0.004) discard;
-        gl_FragColor = vec4(col, alpha);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }
-    `,
-  });
-}
-
-/**
- * Optical star diffraction flare texture for passing mid-field star systems.
- */
-function createStarFlareTex(THREE) {
-  const c = document.createElement('canvas');
-  c.width = 128;
-  c.height = 128;
-  const ctx = c.getContext('2d');
-  const g = ctx.createRadialGradient(64, 64, 1, 64, 64, 54);
-  g.addColorStop(0.0, 'rgba(255,255,252,1.0)');
-  g.addColorStop(0.14, 'rgba(255,244,218,0.85)');
-  g.addColorStop(0.42, 'rgba(180,218,255,0.22)');
-  g.addColorStop(1.0, 'rgba(120,180,255,0.0)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 128, 128);
-  ctx.save();
-  ctx.translate(64, 64);
-  for (let k = 0; k < 2; k += 1) {
-    ctx.rotate(Math.PI / 2);
-    const lg = ctx.createLinearGradient(-56, 0, 56, 0);
-    lg.addColorStop(0.0, 'rgba(255,255,255,0)');
-    lg.addColorStop(0.46, 'rgba(255,246,220,0.52)');
-    lg.addColorStop(0.5, 'rgba(255,255,255,0.95)');
-    lg.addColorStop(0.54, 'rgba(255,246,220,0.52)');
-    lg.addColorStop(1.0, 'rgba(255,255,255,0)');
-    ctx.fillStyle = lg;
-    ctx.fillRect(-56, -1.2, 112, 2.4);
+const dustNoise = `
+  float hash(vec2 p) {
+    vec3 p3 = fract(p.xyx * vec3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
   }
-  ctx.restore();
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
+
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 u = fract(p);
+    u = u * u * (3.0 - 2.0 * u);
+    return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x),
+               mix(hash(i + vec2(0, 1)), hash(i + 1.0), u.x), u.y);
+  }
+
+  float fbm(vec2 p) {
+    const mat2 octave = mat2(1.63, 1.23, -1.23, 1.63);
+    float f = 0.0;
+    float weight = 0.5;
+    for (int i = 0; i < 5; i++) {
+      f += weight * noise(p);
+      p = octave * p + 4.73;
+      weight *= 0.5;
+    }
+    return f;
+  }
+
+  // Resolve individual associations only while they cover a pixel.
+  float knots(vec2 p) {
+    float pixel = max(0.08, length(fwidth(p)) * 0.46);
+    vec2 g = floor(p);
+    vec2 d = fract(p) - 0.24 - 0.52 * vec2(hash(g), hash(g + 7.8));
+    return smoothstep(0.72, 1.0, hash(g + 27.1)) *
+      exp(-dot(d, d) / (pixel * pixel)) * min(1.0, 0.012 / (pixel * pixel));
+  }
+`;
+
+function createGalaxyMaterial(THREE, kind) {
+  return new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, premultipliedAlpha: true,
+    uniforms: {
+      uOpacity: { value: 0 }, uSeed: { value: 0 }, uKind: { value: kind },
+    },
+    vertexShader: `
+      varying vec2 vPlane;
+      varying vec2 vAxis;
+      varying float vInclination;
+      void main() {
+        // Project the disk and round central bulge into the same viewing plane.
+        vec3 centre = modelViewMatrix[3].xyz;
+        vec3 sight = normalize(-centre);
+        vec3 normal = normalize(modelViewMatrix[2].xyz);
+        vec3 major = cross(sight, normal);
+        if (length(major) < 0.0001) major = modelViewMatrix[0].xyz;
+        major = normalize(major);
+        vec3 minor = cross(sight, major);
+        float diameter = length(modelViewMatrix[0].xyz);
+        vAxis = vec2(dot(major, modelViewMatrix[0].xyz), dot(major, modelViewMatrix[1].xyz)) / diameter;
+        vInclination = dot(normal, sight);
+        vPlane = 2.0 * position.xy;
+        vec3 p = centre + diameter * (major * position.x + minor * position.y);
+        gl_Position = projectionMatrix * vec4(p, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uKind, uOpacity, uSeed;
+      varying vec2 vPlane;
+      varying vec2 vAxis;
+      varying float vInclination;
+      ${dustNoise}
+
+      void main() {
+        float h = sqrt(vInclination * vInclination + 0.0049);
+        vec2 uv = vec2(vPlane.x, vPlane.y / h);
+        vec2 p = mat2(vAxis, vec2(-vAxis.y, vAxis.x)) * uv;
+        float elliptical = step(2.5, uKind);
+        float edgeOn = 1.0 - smoothstep(0.10, 0.34, h);
+        float barred = float(uKind == 1.0);
+        float b = length(vPlane * vec2(1.0, mix(1.32, 1.08, h)));
+        float r = length(p);
+        float rad = mix(r, b, elliptical);
+        float cutoff = 1.0 - smoothstep(0.62, 0.99, length(vPlane));
+        if (cutoff < 0.001) discard;
+
+        float warp = fbm(p * 6.0 + uSeed) - 0.5;
+        float grain = fbm(p * 42.0 + 3.1 * uSeed);
+        float winding = log(1.0 + 8.0 * max(0.0, r - 0.19 * barred));
+        float phase = atan(p.y, p.x) - winding * (2.2 + 0.9 * fract(uSeed))
+                    + 0.54 * warp + (1.0 - barred) * uSeed;
+        float count = uKind == 2.0 ? 3.0 : 2.0;
+        float wave = cos(count * phase + 0.46 * sin(phase + r * 9.0));
+        float arm = smoothstep(0.24, 1.05, wave + warp * 1.4 + 0.50 * (grain - 0.5));
+        float filaments = pow(max(0.0, cos(count * phase - 0.46 + warp * 0.7)), 5.0);
+        float knotsMask = smoothstep(0.09, 0.23, r) * (1.0 - smoothstep(0.42, 0.94, r));
+        float bar = barred * exp(-length(p * vec2(6.9, 36.0)));
+        float bulge = exp(-b * mix(16.2, 8.4, max(edgeOn, elliptical)));
+        bulge *= 1.0 + 0.17 * (fbm(vPlane * 38.0 + uSeed) - 0.5);
+        float nucleus = 3.4 * exp(-b * 70.0);
+        float diffuse = exp(-rad * 4.15) * (0.62 + grain * 0.8);
+        float clusters = knots(p * 46.0 + uSeed) + 0.65 * knots(p * 95.0 - uSeed);
+        float young = (0.10 + 0.90 * arm) * knotsMask * (0.5 + warp);
+        vec3 old = vec3(1.0, 0.77, 0.52);
+        vec3 light = old * (1.38 * bulge + bar + 0.32 * diffuse) + vec3(1.0, 0.93, 0.80) * nucleus;
+        light += vec3(0.40, 0.61, 1.0) * (0.19 * diffuse + young * (0.12 + 0.72 * grain));
+        light += (vec3(0.58, 0.77, 1.0) + vec3(1.5, 0.21, 0.25) * smoothstep(0.57, 0.81, grain))
+                 * (0.13 * diffuse + young) * clusters * 4.6;
+        // The near-side dust lane also absorbs the central spheroid when seen edge-on.
+        float lane = exp(-abs(vPlane.y + 0.019 + 0.023 * warp) * 68.0) * (1.0 - smoothstep(0.46, 0.91, abs(vPlane.x)));
+        float dust = (0.14 + 1.8 * filaments) * knotsMask * (1.12 - grain + warp);
+        dust = mix(dust, lane * 3.8 + 0.35 * dust, edgeOn);
+        light *= exp(-max(0.0, dust) * vec3(0.94, 1.22, 1.50));
+        light += vec3(0.58, 0.68, 0.88) * exp(-b * 8.2) * 0.035;
+        if (elliptical > 0.5) light = old * (1.25 * bulge + 0.10 * diffuse) + nucleus;
+        float veil = clamp(bulge + 0.34 * diffuse + 0.26 * young + 0.28 * dust, 0.0, 1.0);
+        gl_FragColor = vec4(max(light, vec3(0.0)), veil);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        gl_FragColor *= cutoff * uOpacity;
+      }
+    `,
+  });
+}
+
+function createNebulaMaterial(THREE) {
+  return new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, premultipliedAlpha: true,
+    uniforms: {
+      uOpacity: { value: 0 }, uSeed: { value: 0 },
+      uGas: { value: new THREE.Color() }, uDust: { value: new THREE.Color() },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = 2.0 * uv - 1.0;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uSeed, uOpacity;
+      uniform vec3 uGas, uDust;
+      varying vec2 vUv;
+      ${dustNoise}
+      void main() {
+        vec2 p = vUv * vec2(1.6, 1.0);
+        float falloff = 1.0 - smoothstep(0.44, 0.99, length(vUv));
+        if (falloff <= 0.001) discard;
+        vec2 q = p + uSeed;
+        vec2 flow = vec2(fbm(q * 2.3), fbm(q * 2.1 + 11.2)) - 0.5;
+        float density = fbm(q * 4.6 + 2.3 * flow);
+        float fine = fbm(q * 21.0 + 3.7 * flow);
+        float height = p.y + flow.x * 1.65 + 0.42 * (density - 0.5) + 0.09 * (fine - 0.5);
+        float rim = exp(-abs(height) * 25.0);
+        float shell = exp(-abs(height) * 5.8);
+        float gas = shell * pow(max(0.0, density + 0.38 * fine - 0.28), 2.0);
+        float extinction = smoothstep(0.02, 0.23, -height) * smoothstep(0.28, 0.69, density);
+        float stars = knots(q * 61.0) + 0.55 * knots(q * 134.0);
+        vec3 cloud = mix(uGas, uDust, smoothstep(-0.25, 0.22, height + flow.y));
+        vec3 light = cloud * (0.36 * gas + 0.037 * rim) + uGas * (0.008 * density);
+        light += vec3(0.67, 0.80, 1.0) * (gas + 0.04) * stars;
+        light *= (1.0 - 0.95 * extinction);
+        gl_FragColor = vec4(light, 0.62 * extinction + 0.18 * shell);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        gl_FragColor *= falloff * uOpacity;
+      }
+    `,
+  });
+}
+
+// Small optical point-spread function, shared by all passing stars (pure DataTexture, zero DOM).
+function createStarTexture(THREE) {
+  const size = 64;
+  const data = new Uint8Array(size * size * 4);
+  const stops = [[0, 1], [0.033, 1], [0.067, 0.46], [0.15, 0.094], [0.36, 0.023], [1, 0]];
+  const sampleAlpha = (r) => {
+    if (r >= 1) return 0;
+    for (let i = 0; i < stops.length - 1; i += 1) {
+      const [r0, a0] = stops[i];
+      const [r1, a1] = stops[i + 1];
+      if (r <= r1) {
+        const t = (r - r0) / Math.max(1e-6, r1 - r0);
+        return a0 + (a1 - a0) * t;
+      }
+    }
+    return 0;
+  };
+  for (let y = 0; y < size; y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      const dx = (x + 0.5) / size - 0.5;
+      const dy = (y + 0.5) / size - 0.5;
+      const r = Math.hypot(dx, dy) * 2.0;
+      const a = Math.round(sampleAlpha(r) * 255);
+      const off = (y * size + x) * 4;
+      data[off] = 255;
+      data[off + 1] = 255;
+      data[off + 2] = 255;
+      data[off + 3] = a;
+    }
+  }
+  const tex = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+  tex.needsUpdate = true;
+  tex.magFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearFilter;
   return tex;
 }
+
+// Lateral separation, elevation, distance, diameter, roll, inclination and shape.
+// The sightline stays open for the real, orbiting destination during approach.
+const GALAXIES = [
+  [-535, 247, 980, 715, 0.43, 1.07, 0],
+  [647, -203, 865, 385, -0.32, 1.43, 2],
+  [367, 307, 1190, 255, -0.66, 0.58, 1],
+  [-387, -207, 760, 110, 0.68, 0.39, 3],
+  [833, 222, 960, 140, -0.65, 0.89, 0],
+];
 
 export class WarpCosmosField {
   constructor(THREE) {
@@ -208,135 +230,44 @@ export class WarpCosmosField {
     this.group = new THREE.Group();
     this.group.name = 'Warp_ExternalCosmosParallax';
     this.group.visible = false;
-
-    const rnd = createSeededRng(20261207);
     this._dummy = new THREE.Object3D();
-    this._scaleVec = new THREE.Vector3();
-    this._targetTint = new THREE.Color(0xfff2dc);
-
-    // -------------------------------------------------------------------------
-    // Layer 1: Far Macro Spiral Galaxies (slow stately lateral parallax, 0 drift)
-    // -------------------------------------------------------------------------
-    this.galaxies = [];
-    const galPalettes = [
-      { tintA: 0xffe8b8, tintB: 0x5ba8e8 }, // Andromeda ivory-sapphire
-      { tintA: 0xffd59a, tintB: 0x7c8cf0 }, // Golden-violet barred spiral
-      { tintA: 0xfff0d4, tintB: 0x4fc3d9 }, // Pearl-teal whirlpool
-      { tintA: 0xfde2a8, tintB: 0x94a3b8 }, // Silver-champagne lenticular
-    ];
-    const galGeo = new THREE.PlaneGeometry(1, 1);
-    for (let i = 0; i < 12; i += 1) {
-      const pal = galPalettes[i % galPalettes.length];
-      const mat = createSpiralGalaxyMaterial(THREE, {
-        tintA: pal.tintA,
-        tintB: pal.tintB,
-        armTightness: 3.2 + rnd() * 2.8,
-        tilt: 0.34 + rnd() * 0.56,
-        seed: rnd() * 12.0,
-      });
-      const mesh = new THREE.Mesh(galGeo, mat);
-      // Place strictly outside the ship's center corridor so galaxies glide cleanly past on flanks/sky
-      const ang = (i / 12) * Math.PI * 2 + (rnd() - 0.5) * 0.35;
-      const lateralR = 290 + rnd() * 440;
-      const z = -1350 + (i / 12) * 1650 + (rnd() - 0.5) * 90;
-      const sz = 115 + rnd() * 145;
-      mesh.scale.set(sz, sz, 1);
-      mesh.position.set(Math.cos(ang) * lateralR, Math.sin(ang) * lateralR * 0.72, z);
-      mesh.rotation.z = rnd() * Math.PI * 2;
-      mesh.frustumCulled = false;
+    const rnd = createSeededRng(20261207);
+    const plane = new THREE.PlaneGeometry(1, 1);
+    this.galaxies = GALAXIES.map(([x, y, distance, size, roll, tilt, kind]) => {
+      const mesh = new THREE.Mesh(plane, createGalaxyMaterial(THREE, kind));
       this.group.add(mesh);
-      this.galaxies.push({
-        mesh,
-        mat,
-        x: mesh.position.x,
-        y: mesh.position.y,
-        z,
-        speed: 42 + rnd() * 26, // Macro-scale speed: visibly sweeping past, never frantic
-        rollZ: mesh.rotation.z,
-      });
-    }
+      return { mesh, x, y, distance, size, roll, tilt, speed: 54 + 32 * rnd() };
+    });
 
-    // -------------------------------------------------------------------------
-    // Layer 2: Far-to-Mid Filamentary Cosmic Nebulae Clouds
-    // -------------------------------------------------------------------------
     this.nebulae = [];
-    const nebPalettes = [
-      { core: 0x7bc8f6, edge: 0x162b4d },
-      { core: 0xf6cf88, edge: 0x3b2616 },
-      { core: 0x93a8f8, edge: 0x1b1c44 },
-      { core: 0x6dd5ce, edge: 0x0e2a36 },
-      { core: 0xf4b692, edge: 0x361822 },
-    ];
-    for (let i = 0; i < 18; i += 1) {
-      const pal = nebPalettes[i % nebPalettes.length];
-      const mat = createCosmicNebulaMaterial(THREE, {
-        colorCore: pal.core,
-        colorEdge: pal.edge,
-        seed: rnd() * 18.0,
-      });
-      const mesh = new THREE.Mesh(galGeo, mat);
-      const ang = (i / 18) * Math.PI * 2 + (rnd() - 0.5) * 0.4;
-      const lateralR = 165 + rnd() * 340;
-      const z = -1150 + (i / 18) * 1450;
-      const sx = 190 + rnd() * 240;
-      const sy = 110 + rnd() * 150;
-      mesh.scale.set(sx, sy, 1);
-      mesh.position.set(Math.cos(ang) * lateralR, Math.sin(ang) * lateralR * 0.78, z);
-      mesh.rotation.z = (rnd() - 0.5) * Math.PI;
-      mesh.frustumCulled = false;
+    for (let i = 0; i < 6; i++) {
+      const mesh = new THREE.Mesh(plane, createNebulaMaterial(THREE));
+      mesh.scale.set(920 - 72 * i, 470 - 32 * i, 1);
       this.group.add(mesh);
-      this.nebulae.push({
-        mesh,
-        mat,
-        x: mesh.position.x,
-        y: mesh.position.y,
-        z,
-        speed: 92 + rnd() * 54,
-        rollZ: mesh.rotation.z,
-      });
+      this.nebulae.push({ mesh, speed: 104 + 11 * i });
     }
 
-    // -------------------------------------------------------------------------
-    // Layer 3: Mid-Distance Passing Star Systems (Optical Diffraction Stars)
-    // -------------------------------------------------------------------------
+    const flare = createStarTexture(THREE);
+    this._sharedPlaneGeo = plane;
+    this._sharedFlareTex = flare;
     this.passingStars = [];
-    const flareTex = createStarFlareTex(THREE);
-    const starColors = [0xfff4dc, 0xbfe2ff, 0xffe0a3, 0xd8f0ff, 0xffcaa0];
-    for (let i = 0; i < 34; i += 1) {
-      const mat = new THREE.SpriteMaterial({
-        map: flareTex,
-        color: starColors[i % starColors.length],
-        transparent: true,
-        opacity: 0,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      });
-      const sp = new THREE.Sprite(mat);
-      const ang = rnd() * Math.PI * 2;
-      const lateralR = 62 + Math.pow(rnd(), 0.72) * 185;
-      const z = -780 + rnd() * 980;
-      const baseScale = 14 + rnd() * 26;
-      sp.position.set(Math.cos(ang) * lateralR, Math.sin(ang) * lateralR * 0.78, z);
-      sp.scale.set(baseScale, baseScale, 1);
-      sp.frustumCulled = false;
-      this.group.add(sp);
-      this.passingStars.push({
-        sprite: sp,
-        mat,
-        x: sp.position.x,
-        y: sp.position.y,
-        z,
-        baseScale,
-        speed: 195 + rnd() * 145, // Crisp passing speed like mid-distance landmarks from a bullet train
-      });
+    const colors = [0xfff3df, 0xb9d8ff, 0xffd2a2, 0xe5f1ff, 0xffbb85];
+    for (let i = 0; i < 48; i++) {
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: flare, color: colors[i % colors.length], transparent: true, opacity: 0,
+        blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
+      }));
+      const angle = rnd() * Math.PI * 2;
+      const radius = 78 + rnd() * 247;
+      sprite.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius * 0.84, -780 + rnd() * 980);
+      const size = 5 + 26 * rnd() ** 2;
+      sprite.scale.set(size, size, 1);
+      this.group.add(sprite);
+      this.passingStars.push({ sprite, speed: 185 + 135 * rnd() });
     }
 
-    // -------------------------------------------------------------------------
-    // Layer 4: Relativistic Deep Starfield with Authentic Doppler Shift
-    // (Blueshift ahead -> Warm Ivory abeam -> Soft Amber trailing)
-    // -------------------------------------------------------------------------
     const starCount = 620;
-    const starGeo = new THREE.BoxGeometry(0.18, 0.18, 1.0);
+    const starGeo = new THREE.BoxGeometry(0.088, 0.088, 1.0);
     this.dopplerStarMat = new THREE.MeshBasicMaterial({
       color: 0xffffff,
       transparent: true,
@@ -364,7 +295,7 @@ export class WarpCosmosField {
       const speed = tier === 0
         ? (340 + rnd() * 180)
         : (tier === 1 ? (165 + rnd() * 105) : (58 + rnd() * 42));
-      const baseLen = tier === 0 ? (6.5 + rnd() * 9.0) : (tier === 1 ? (2.6 + rnd() * 3.8) : (1.1 + rnd() * 1.4));
+      const baseLen = tier === 0 ? (4.8 + rnd() * 7.0) : (tier === 1 ? (2.6 + rnd() * 3.8) : (1.1 + rnd() * 1.4));
       const thickness = tier === 2 ? 1.55 : (tier === 1 ? 1.15 : 0.78);
       this.dopplerStarData.push({
         x: Math.cos(ang) * rad,
@@ -375,7 +306,7 @@ export class WarpCosmosField {
         thickness,
         tier,
       });
-      // Initial relativistic spectral distribution
+      // Cooler foreground streaks, warmer distant stars.
       if (tier === 0) tmpCol.copy(colBlueShift).lerp(colPearl, rnd() * 0.55);
       else if (tier === 1) tmpCol.copy(colPearl).lerp(colBlueShift, rnd() * 0.4);
       else tmpCol.copy(colPearl).lerp(colAmberTrail, rnd() * 0.45);
@@ -385,76 +316,84 @@ export class WarpCosmosField {
     this.group.add(this.dopplerStars);
   }
 
-  /**
-   * Set subtle destination spectral color tint so the approaching horizon hints at the target star system.
-   */
-  setDestinationTint(colorHex = 0xfff2dc) {
-    this._targetTint.setHex(colorHex);
+  setDestinationProfile(systemId, colorHex, aspect) {
+    // Seed the view per route. Keep the old stars warm and young stars blue
+    // regardless of the target. Only the foreground gas picks up its tint.
+    let seed = 237;
+    for (const c of systemId) seed = (seed * 31 + c.charCodeAt(0)) % 2147483647;
+    const rnd = createSeededRng(seed);
+    const handedness = rnd() > 0.5 ? -1 : 1;
+    const elevationSign = rnd() < 0.52 ? -1 : 1;
+    const narrow = Math.min(1, aspect / 1.2);
+    // One dominant silhouette per passage. Keep the apparent disk round on
+    // tall displays by changing the centre and diameter, never the axis ratio.
+    const profile = seed % 4;
+    const weights = [
+      [1.13, 0.55, 0.52, 0.48, 0.50],
+      [0.37, 1.57, 0.69, 0.74, 0.33],
+      [0.53, 0.69, 2.30, 0.28, 0.42],
+      [0.88, 0.42, 0.53, 1.35, 0.57],
+    ][profile];
+    const orient = (mesh, roll, tilt) => {
+      // Use local coordinates even when the parent still has the last flight's pose.
+      this._dummy.position.copy(mesh.position);
+      this._dummy.lookAt(0, 0, 0);
+      this._dummy.rotateZ(roll);
+      this._dummy.rotateX(tilt);
+      mesh.quaternion.copy(this._dummy.quaternion);
+    };
+    for (const [i, g] of this.galaxies.entries()) {
+      const { mesh, x, y, distance, size, roll, tilt } = g;
+      const height = (0.80 + 0.55 * rnd()) * (1.36 - 0.36 * narrow);
+      mesh.position.set(handedness * narrow * x, elevationSign * y * height, -distance);
+      mesh.scale.setScalar(size * weights[i] * Math.sqrt(narrow));
+      const pitch = profile === 3 && i === 0 ? 0.41 : tilt;
+      orient(mesh, handedness * roll + 0.95 * (rnd() - 0.5), pitch + (rnd() - 0.5) * (i === 1 ? 0.12 : 0.48));
+      mesh.material.uniforms.uSeed.value = 2 + 26 * rnd();
+    }
+
+    const tint = new this.THREE.Color(colorHex);
+    for (const [i, n] of this.nebulae.entries()) {
+      const mesh = n.mesh;
+      const side = (i % 2 ? 1 : -1) * handedness;
+      const elevation = (i === 1 || i === 2 || i === 5 ? 1 : -1) * (190 + rnd() * 160);
+      mesh.position.set(side * (255 + 215 * rnd()) * narrow, elevation * elevationSign, -990 + i * 117);
+      orient(mesh, side * (rnd() - 0.5) * 1.8, 0.42 * (rnd() - 0.5));
+      const u = mesh.material.uniforms;
+      u.uSeed.value = rnd() * 28;
+      u.uGas.value.setHex(i % 3 ? 0x759fd9 : 0xed887c).lerp(tint, 0.15);
+      u.uDust.value.setHex(i % 3 ? 0xd49b6f : 0x6ba4cc);
+    }
   }
 
-  /**
-   * Update all 4 external-universe parallax layers smoothly along ship heading.
-   * @param {number} dt Frame delta seconds
-   * @param {THREE.Vector3} shipPos World ship position
-   * @param {number} shipYaw World ship yaw (radians; ship forward is (-sin(yaw), 0, -cos(yaw)))
-   * @param {number} speedFactor Normalized hyper-velocity in [0..1] (ramps up in charging, 1 in streaking, ramps down in exit)
-   * @param {number} opacity Master visibility envelope in [0..1]
-   * @param {THREE.Camera} camera Active camera for orienting macro galaxy/nebula billboards cleanly
-   */
-  update(dt, shipPos, shipYaw, speedFactor, opacity, camera) {
-    if (opacity <= 0.003) {
-      this.group.visible = false;
-      return;
-    }
-    this.group.visible = true;
+  update(dt, shipPos, shipYaw, speedFactor, opacity) {
+    this.group.visible = opacity > 0.003;
+    if (!this.group.visible) return;
     this.group.position.copy(shipPos);
     this.group.rotation.set(0, shipYaw, 0);
-
-    const step = Math.min(Math.max(dt || 0.016, 0), 0.1);
+    const step = Math.min(Math.max(dt, 0), 0.1);
     const vMul = Math.max(0.05, speedFactor);
-    const camPos = camera?.position;
 
-    // 1. Far Macro Spiral Galaxies (sweep along +Z in ship local frame because ship flies toward -Z)
-    for (let i = 0; i < this.galaxies.length; i += 1) {
-      const g = this.galaxies[i];
-      g.z += g.speed * vMul * step;
-      if (g.z > 320) g.z -= 1680;
-      g.mesh.position.set(g.x, g.y, g.z);
-      if (camPos) {
-        g.mesh.lookAt(camPos);
-        g.mesh.rotateZ(g.rollZ);
-      }
-      // Smooth distance depth fade at far entry & near pass behind camera
-      const zFade = Math.min(1, Math.max(0, (g.z + 1360) / 360)) * Math.min(1, Math.max(0, (310 - g.z) / 220));
-      g.mat.uniforms.uOpacity.value = opacity * zFade * 0.92;
+    for (const g of this.galaxies) {
+      g.mesh.position.z += g.speed * vMul * step;
+      g.mesh.material.uniforms.uOpacity.value = opacity * 0.94;
+    }
+    for (const n of this.nebulae) {
+      n.mesh.position.z += n.speed * vMul * step;
+      n.mesh.material.uniforms.uOpacity.value = opacity * 0.86 *
+        this.THREE.MathUtils.smoothstep(-n.mesh.position.z, 95, 295);
+    }
+    for (const ps of this.passingStars) {
+      const position = ps.sprite.position;
+      position.z += ps.speed * vMul * step;
+      if (position.z > 190) position.z -= 980;
+      const zFade = this.THREE.MathUtils.smoothstep(position.z, -790, -580);
+      ps.sprite.material.opacity = opacity * zFade;
     }
 
-    // 2. Macro Filamentary Cosmic Nebulae Clouds
-    for (let i = 0; i < this.nebulae.length; i += 1) {
-      const n = this.nebulae[i];
-      n.z += n.speed * vMul * step;
-      if (n.z > 280) n.z -= 1460;
-      n.mesh.position.set(n.x, n.y, n.z);
-      if (camPos) {
-        n.mesh.lookAt(camPos);
-        n.mesh.rotateZ(n.rollZ);
-      }
-      const zFade = Math.min(1, Math.max(0, (n.z + 1180) / 320)) * Math.min(1, Math.max(0, (260 - n.z) / 210));
-      n.mat.uniforms.uOpacity.value = opacity * zFade * 0.85;
-    }
 
-    // 3. Mid-Distance Passing Star Systems (Optical Stars)
-    for (let i = 0; i < this.passingStars.length; i += 1) {
-      const ps = this.passingStars[i];
-      ps.z += ps.speed * vMul * step;
-      if (ps.z > 190) ps.z -= 980;
-      ps.sprite.position.set(ps.x, ps.y, ps.z);
-      const zFade = Math.min(1, Math.max(0, (ps.z + 790) / 200)) * Math.min(1, Math.max(0, (180 - ps.z) / 140));
-      ps.mat.opacity = opacity * zFade * 0.88;
-    }
-
-    // 4. Relativistic Deep Starfield (speed-elongated streaks — crisp near, star-like far!)
-    this.dopplerStarMat.opacity = Math.min(0.92, opacity * 0.88);
+    // Stretch the nearest stars along the current heading.
+    this.dopplerStarMat.opacity = Math.min(0.92, opacity * 0.65);
     const stretchEnv = 0.25 + 0.75 * vMul;
     for (let i = 0; i < this.dopplerStarData.length; i += 1) {
       const s = this.dopplerStarData[i];
@@ -471,5 +410,16 @@ export class WarpCosmosField {
 
   hide() {
     this.group.visible = false;
+  }
+
+  dispose() {
+    this.group.visible = false;
+    this._sharedPlaneGeo?.dispose?.();
+    this._sharedFlareTex?.dispose?.();
+    for (const g of this.galaxies) g.mesh.material?.dispose?.();
+    for (const n of this.nebulae) n.mesh.material?.dispose?.();
+    for (const ps of this.passingStars) ps.sprite.material?.dispose?.();
+    this.dopplerStars?.geometry?.dispose?.();
+    this.dopplerStarMat?.dispose?.();
   }
 }

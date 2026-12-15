@@ -9,10 +9,10 @@
 ## 1. 现状基线与核心收敛矛盾
 
 ### 现有代码基线
-- **主游戏已有战斗与音频**：[main.js](file:///d:/Projects/univee-remake2/src/main.js)、[encounter-model.js](file:///d:/Projects/univee-remake2/src/encounter-model.js)（轻量射线碰撞/冷却）、[audio-feedback.js](file:///d:/Projects/univee-remake2/src/audio-feedback.js)（`ExpeditionAudio`，已具备 10 种音效与环境低频垫音）。
-- **独立 3D 战斗模块**：[combat-sim.js](file:///d:/Projects/univee-remake2/src/combat/combat-sim.js)（无头确定性战术仿真核 `CombatSimulation`，支持 `theater: 'surface' | 'orbit'`、多武器、过热、闪避/翻滚、弱点扫描与追踪微导弹）、[combat-scene.js](file:///d:/Projects/univee-remake2/src/combat/combat-scene.js)、[asset-pipeline.js](file:///d:/Projects/univee-remake2/src/combat/asset-pipeline.js)。
-- **探索模块独立部分**：[explore-app.js](file:///d:/Projects/univee-remake2/src/explore/explore-app.js) 自建简易 `bridgeAudio` 与独立键鼠状态。
-- **本地档案**：[expedition-ledger.js](file:///d:/Projects/univee-remake2/src/expedition-ledger.js)（`LEDGER_VERSION = 1`，键名 `atlas-drift-ledger-v1`，目前遇到未知版本/未知字段直接判 `null` 清空重置）。
+- **主游戏已有战斗与音频**：[main.js](../src/main.js)、[encounter-model.js](../src/encounter-model.js)（轻量射线碰撞/冷却）、[audio-feedback.js](../src/audio-feedback.js)（`ExpeditionAudio`，已具备 10 种音效与环境低频垫音）。
+- **独立 3D 战斗模块**：[combat-sim.js](../src/combat/combat-sim.js)（无头确定性战术仿真核 `CombatSimulation`，支持 `theater: 'surface' | 'orbit'`、多武器、过热、闪避/翻滚、弱点扫描与追踪微导弹）、[combat-scene.js](../src/combat/combat-scene.js)、[asset-pipeline.js](../src/combat/asset-pipeline.js)。
+- **探索模块独立部分**：[explore-app.js](../src/explore/explore-app.js) 自建简易 `bridgeAudio` 与独立键鼠状态。
+- **本地档案**：[expedition-ledger.js](../src/expedition-ledger.js)（`LEDGER_VERSION = 1`，键名 `atlas-drift-ledger-v1`，目前遇到未知版本/未知字段直接判 `null` 清空重置）。
 
 ### 本设计必须解决的四大矛盾
 1. **双战斗核冲突**：不能长期维护 `EncounterModel` 与 `CombatSimulation` 两套割裂的战斗规则与伤害算法；

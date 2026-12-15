@@ -1,3 +1,7 @@
+import { guideStrokes } from './elysanthem-transit.js';
+import { collectorArc, collectorMaterial, portColor } from './elysanthem-design.js';
+import { EXPLORE_ARCHIVE_KEY, HOMEPORT_COLONY_ID, sanitizeExploreArchive } from '../save-bridge.js';
+import { projectExploreArchive, serviceSupplyDock } from './explore-save.js';
 /**
  * 母港环内 5 处准晶共鸣信标 + localStorage 持久化探索档案
  * 坐标系严格对齐 homeportRingRoot 局部空间：
@@ -10,12 +14,12 @@ const kmToAx = (km) => (km - 350.0) / 10.0;
 export const RESONANCE_BEACON_SPECS = [
   {
     id: 'central-sanctum',
-    name: '225.9 km 中央准晶圣殿',
+    name: '225.9 km 双弧交通中心',
     axKm: 225.9,
     theta: 0.0,
     radius: R_IN - 6.5,
     triggerRadius: 24.0,
-    desc: 'ELYSANTHEM 三叶丝绸主地标正上方共鸣锚点，与旗舰准晶星核产生同频谐振。',
+    desc: 'ELYSANTHEM 双弧廊桥正上方共鸣锚点，与旗舰准晶星核产生同频谐振。',
   },
   {
     id: 'berth-bay',
@@ -55,21 +59,21 @@ export const RESONANCE_BEACON_SPECS = [
   },
 ];
 
-const DEFAULT_STORAGE_KEY = 'atlas_drift_explore_archive_v1';
 
 /**
  * 安全封装 localStorage 读写，try/catch 兜底离线 file:// 与无 DOM 环境。
  */
 export class ExploreArchiveStore {
-  constructor(storageKey = DEFAULT_STORAGE_KEY, storageProvider = null) {
+  constructor(storageKey = EXPLORE_ARCHIVE_KEY, storageProvider = null, ledger = null) {
     this.storageKey = storageKey;
-    this._storage = storageProvider;
-    this._memoryFallback = { discoveredWonderIds: [], resonatedBeaconIds: [] };
+    this.ledger = ledger;
+    this._storage = ledger ? ledger.storage : storageProvider;
     this._cache = this.#load();
+    if (ledger) this.#project();
   }
 
   #getStorage() {
-    if (this._storage) return this._storage;
+    if (this.ledger || this._storage) return this._storage;
     try {
       if (typeof globalThis !== 'undefined' && globalThis.localStorage) {
         return globalThis.localStorage;
@@ -82,25 +86,18 @@ export class ExploreArchiveStore {
 
   #load() {
     const store = this.#getStorage();
-    if (!store) return { ...this._memoryFallback };
     try {
-      const raw = store.getItem(this.storageKey);
-      if (!raw) return { discoveredWonderIds: [], resonatedBeaconIds: [] };
-      const parsed = JSON.parse(raw);
-      return {
-        discoveredWonderIds: Array.isArray(parsed?.discoveredWonderIds) ? [...new Set(parsed.discoveredWonderIds)] : [],
-        resonatedBeaconIds: Array.isArray(parsed?.resonatedBeaconIds) ? [...new Set(parsed.resonatedBeaconIds)] : [],
-      };
+      return sanitizeExploreArchive(JSON.parse(store?.getItem(this.storageKey) ?? 'null')).archive;
     } catch {
-      return { ...this._memoryFallback };
+      return sanitizeExploreArchive(null).archive;
     }
   }
 
+  #project() {
+    this._cache = projectExploreArchive(this.ledger, this._cache, this.storageKey);
+  }
+
   #save() {
-    this._memoryFallback = {
-      discoveredWonderIds: [...this._cache.discoveredWonderIds],
-      resonatedBeaconIds: [...this._cache.resonatedBeaconIds],
-    };
     const store = this.#getStorage();
     if (!store) return false;
     try {
@@ -115,8 +112,15 @@ export class ExploreArchiveStore {
     return [...this._cache.discoveredWonderIds];
   }
 
-  markWonderDiscovered(id) {
+  markWonderDiscovered(id, name = id) {
     if (!id || this._cache.discoveredWonderIds.includes(id)) return false;
+    if (this.ledger) {
+      this.ledger.visit('explore:' + id);
+      const added = this.ledger.discover({ id: 'explore-wonder:' + id, name, kind: '奇观',
+        context: { source: 'explore-archive', wonderId: id } });
+      this.#project();
+      return added;
+    }
     this._cache.discoveredWonderIds.push(id);
     this.#save();
     return true;
@@ -128,6 +132,11 @@ export class ExploreArchiveStore {
 
   markBeaconResonated(id) {
     if (!id || this._cache.resonatedBeaconIds.includes(id)) return false;
+    if (this.ledger) {
+      this.ledger.recordColonyProgress(HOMEPORT_COLONY_ID, { resonanceBeacons: [id], reputationDelta: 15 });
+      this.#project();
+      return this.hasResonatedBeacon(id);
+    }
     this._cache.resonatedBeaconIds.push(id);
     this.#save();
     return true;
@@ -137,8 +146,26 @@ export class ExploreArchiveStore {
     return this._cache.resonatedBeaconIds.includes(id);
   }
 
+  serviceDock(port) {
+    if (this.ledger) {
+      const result = serviceSupplyDock(this.ledger, port);
+      if (result) this.#project();
+      return result;
+    }
+    const state = this._cache.delivery;
+    if (port === 'twin-arc' && state === 'available') this._cache.delivery = 'loaded';
+    if (port === 'homeport' && state === 'loaded') this._cache.delivery = 'delivered';
+    if (state === this._cache.delivery) return null;
+    return { delivery: this._cache.delivery, saved: this.#save() };
+  }
+
   getSummary() {
+    const supplies = this.ledger?.state.supplies;
     return {
+      completedCount: supplies?.completedCount ?? 0,
+      credits: supplies?.credits ?? 0,
+      persistent: this.ledger?.persistent,
+      delivery: this._cache.delivery,
       discoveredWonders: this._cache.discoveredWonderIds.length,
       resonatedBeacons: this._cache.resonatedBeaconIds.length,
       totalBeacons: RESONANCE_BEACON_SPECS.length,
@@ -146,8 +173,12 @@ export class ExploreArchiveStore {
   }
 
   clear() {
-    this._cache = { discoveredWonderIds: [], resonatedBeaconIds: [] };
-    this.#save();
+    // Clearing the compatibility key must never reset the shared ledger.
+    if (this.ledger) return false;
+    this._cache = { discoveredWonderIds: [], resonatedBeaconIds: [], delivery: 'available' };
+    const store = this.#getStorage();
+    if (!store?.removeItem) return this.#save();
+    try { store.removeItem(this.storageKey); return true; } catch { return false; }
   }
 }
 
@@ -160,7 +191,18 @@ export function buildHomeportResonanceBeacons(THREE, homeportRingRoot, opts = {}
   group.name = 'Homeport_ResonanceBeacons';
   if (homeportRingRoot) homeportRingRoot.add(group);
 
-  const ringGeo = new THREE.TorusGeometry(2.6, 0.085, 8, 36);
+  const shell = collectorMaterial();
+  const arc = collectorArc(2.6, Math.PI * .83, .28, .11, 36);
+  // 内侧光标与略宽深蓝凹边同轴随动，最大外缘 2.162 * 1.055 = 2.28 < 接收翼内缘 2.32，绝不穿模
+  const ringGeo = guideStrokes(2.06, 2.06, 1.68, .052);
+  const ringBackingGeo = guideStrokes(2.08, 2.08, 1.68, .082);
+  const ringBackingMat = new THREE.MeshBasicMaterial({
+    color: 0x071526,
+    transparent: true,
+    opacity: 0.92,
+    depthWrite: true,
+    side: THREE.DoubleSide,
+  });
   const pulseGeo = new THREE.RingGeometry(1.3, 2.3, 32);
   const upVec = new THREE.Vector3(0, 1, 0);
 
@@ -180,21 +222,33 @@ export function buildHomeportResonanceBeacons(THREE, homeportRingRoot, opts = {}
     anchor.position.copy(pos);
     anchor.quaternion.setFromUnitVectors(upVec, normalDir);
 
+    for (const side of [-1, 1]) {
+      const receiver = new THREE.Mesh(arc, shell);
+      receiver.rotation.set(Math.PI / 2, 0, side * Math.PI / 2 - Math.PI * .415);
+      receiver.position.y = side * .12;
+      anchor.add(receiver);
+    }
     const alreadyResonated = archive.hasResonatedBeacon(spec.id);
+    // 使用常规混合配深海蓝凹边衬托，避免 AdditiveBlending 在强白地面光斑前归零消失
     const ringMat = new THREE.MeshBasicMaterial({
-      color: alreadyResonated ? 0xffe49c : 0xf6c96e,
+      color: portColor(alreadyResonated ? 'CoreGlow' : 'GoldFrame'),
       transparent: true,
-      opacity: alreadyResonated ? 0.92 : 0.62,
-      blending: THREE.AdditiveBlending,
+      opacity: alreadyResonated ? 0.98 : 0.94,
       depthWrite: false,
       side: THREE.DoubleSide,
     });
     const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-    ringMesh.rotation.x = Math.PI * 0.5;
+    ringMesh.rotation.set(Math.PI / 2, 0, alreadyResonated ? Math.PI / 2 : 0);
+    ringMesh.renderOrder = 2;
+    // ringMesh 绕 X 旋转 +90° 后，局部 +Z 指向地面强光侧、-Z 指向来船侧，深蓝凹边衬底置于 +Z 背侧遮光不遮挡前景弧
+    const ringBacking = new THREE.Mesh(ringBackingGeo, ringBackingMat);
+    ringBacking.position.z = 0.032;
+    ringBacking.renderOrder = 1;
+    ringMesh.add(ringBacking);
     anchor.add(ringMesh);
 
     const pulseMat = new THREE.MeshBasicMaterial({
-      color: 0xffdf8e,
+      color: portColor('CoreGlow'),
       transparent: true,
       opacity: 0.0,
       blending: THREE.AdditiveBlending,
@@ -228,8 +282,8 @@ export function buildHomeportResonanceBeacons(THREE, homeportRingRoot, opts = {}
     if (!b) return null;
     const newlyDiscovered = !b.resonated;
     b.resonated = true;
-    b.ringMat.color.setHex(0xffe9a8);
-    b.ringMat.opacity = 0.95;
+    b.ringMat.color.copy(portColor('CoreGlow'));
+    b.ringMat.opacity = 0.98;
     b.pulseTimer = 0.0;
     b.pulseMesh.visible = true;
     archive.markBeaconResonated(b.id);
@@ -251,9 +305,9 @@ export function buildHomeportResonanceBeacons(THREE, homeportRingRoot, opts = {}
   function update(dt = 0.016) {
     elapsed += dt;
     for (const b of beacons) {
-      const hover = 1.0 + 0.08 * Math.sin(elapsed * 2.2 + b.phase);
-      b.ringMesh.scale.setScalar(b.resonated ? hover * 1.12 : hover);
-      b.ringMesh.rotation.z += dt * (b.resonated ? 0.65 : 0.28);
+      // Once acquired, settle beneath the receivers. Max radius stays below 2.32.
+      b.ringMesh.rotation.z = b.resonated ? Math.PI / 2 : .22 * Math.sin(elapsed + b.phase);
+      b.ringMesh.scale.setScalar(b.resonated ? 1.055 : 1);
 
       if (b.pulseTimer >= 0) {
         b.pulseTimer += dt;
