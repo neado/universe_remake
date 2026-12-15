@@ -67,14 +67,17 @@ export function makeNaturalEnceladus(radius) {
       vec4 faultSection(float u,float v,float lane,float len,float bend,float phase,float ventA,float ventB){
         float off=u-(lane+bend*sin(v*9.+phase)+.006*sin(v*23.-phase));
         float end=1.-smoothstep(len*.68,len,abs(v+.019*sin(phase)));
-        float slope=off<0.?.014:.022;
+        // Blend the two banks across the center; a hard sign switch
+        // injects a one-pixel dotted derivative seam on oblique passes.
+        float bankBlend=smoothstep(-.010,.010,off);
+        float slope=mix(.014,.022,bankBlend);
         float basin=.65+.35*iceBell(off/.014);
         float trough=(1.-smoothstep(.008,.026,abs(off+slope*.13)))*basin;
         float ledge=.009*sin(v*12.+phase)+.003*sin(v*43.5+phase);
         float wall=iceBell((off-slope-ledge)/.008)*.83
                  +iceBell((off+.019-ledge*.4)/.006)*.68;
         float foot=.54*iceBell((abs(off)-.044)/.031);
-        float offsetStrata=off<0.?-.26:.41;
+        float offsetStrata=mix(-.26,.41,bankBlend);
         float steps=.5+.5*sin(v*66.+off*145.+phase+offsetStrata+1.7*sin(v*18.+phase));
         float cliff=wall*(.65+.35*steps);
         float mantle=iceBell((off-.039)/.083)
@@ -83,18 +86,26 @@ export function makeNaturalEnceladus(radius) {
                     trough*.80+foot*.39,cliff,clamp(mantle,0.,1.))*end;
       }
       #ifdef ENCELADUS_DETAIL_ICE
-      // Variable angular clusters only where a fault or scarp exposes
-      // compact ice. This is not a periodic grid of rock-shaped speckles.
-      vec2 iceBlocks(vec2 q){
+      // Representative ice groups, averaged into the underlying rough
+      // material once their projected footprint no longer resolves them.
+      float cellFootprint(vec2 q){
+        vec2 span=abs(dFdx(q))+abs(dFdy(q));
+        return max(span.x,span.y);
+      }
+      vec2 iceBlocks(vec2 q,float px){
         vec2 c=floor(q);
         vec3 rnd=hash(vec3(c,1.513));
-        vec2 off=fract(q)-.5+(.50-rnd.xy)*.32;
-        vec2 turn=vec2(.86,.51)*(rnd.z<.5?1.:-1.);
-        float sd=max(abs(dot(off,turn)),abs(dot(off,vec2(-turn.y,turn.x)))*.84);
-        float top=.18+.18*rnd.x;
-        float mask=(1.-smoothstep(top-.05,top+.038,sd))*smoothstep(.16,.45,rnd.y);
-        float facet=clamp(.55+dot(off,vec2(.9,-.72))*(1.+rnd.z),0.,1.);
-        return vec2(mask*(.54+.46*facet),mask*(rnd.y-.54));
+        vec2 off=fract(q)-.5+(.50-rnd.xy)*.20;
+        vec2 turn=normalize(vec2(.77+.19*rnd.x,.28+.32*rnd.z));
+        vec2 face=vec2(dot(off,turn),dot(off,vec2(-turn.y,turn.x)));
+        float sd=max(abs(face.x),abs(face.y)*(.85+.19*rnd.y));
+        float top=.12+.145*rnd.x;
+        float softEdge=.037+min(.13,px*.60);
+        float mask=(1.-smoothstep(top-softEdge,top+softEdge,sd))*smoothstep(.19,.49,rnd.y);
+        float faceTone=clamp(.59+dot(face,vec2(.72,-.61)),.40,.84);
+        float band=1.-smoothstep(.13,.48,px);
+        // Reference mean keeps detail fade from darkening the entire slope.
+        return band*vec2(mask*(.66+.34*faceTone),mask*(faceTone-.11)-.080);
       }
       #endif
       void main(){
@@ -140,17 +151,20 @@ export function makeNaturalEnceladus(radius) {
         height+=arc*(.00039+.00240*scar)*(1.-.54*frostFall)+(.00042+.00049*hardIce)*(fine-.5);
         vec2 block=vec2(0.);
         #ifdef ENCELADUS_DETAIL_ICE
-        float footprint=max(length(dFdx(p)),length(dFdy(p)));
-        float fineDetail=1.-smoothstep(.00027,.0015,footprint);
-        if(fineDetail>.01 && hardIce>.16){
-          vec2 striation=vec2(u+middle*.0042,v+back*.005);
-          vec2 fineFragments=iceBlocks(striation*vec2(1270.,850.))*fineDetail*.64;
-          float talus=smoothstep(.42,.85,hardIce)*smoothstep(.27,.64,.68*middle+.32*fine);
-          vec2 coarseClusters=iceBlocks(striation*vec2(375.,245.))*talus;
-          block=(fineFragments+coarseClusters)*hardIce;
-          // Staggered and partially buried slabs, not veins flowing into a river.
-          float cut=abs(sin(620.*strain+9.3*fine+3.8*sin(v*112.+back*3.)));
-          height+=(fineFragments.x*.00044+coarseClusters.x*.0029)*hardIce+iceBell((cut-.24)/.20)*fineDetail*scar*.00042;
+        // The broad geology is unchanged. The high-frequency component is
+        // warped, area-filtered in each band, and never a cliff-width grain.
+        vec2 striation=vec2(u+(middle-.5)*.0068+(back-.5)*.0021,
+                            v+(back-.5)*.0063-(middle-.5)*.0027);
+        vec2 grains=striation*vec2(1075.,740.);
+        vec2 clasts=striation*vec2(341.,238.);
+        float finePx=cellFootprint(grains),coarsePx=cellFootprint(clasts);
+        if(coarsePx<.48 && hardIce>.12){
+          float exposure=smoothstep(.12,.36,hardIce);
+          float talus=smoothstep(.43,.86,hardIce)*smoothstep(.27,.66,.72*middle+.28*fine);
+          vec2 fineFragments=iceBlocks(grains,finePx)*exposure*.56;
+          vec2 coarseClusters=iceBlocks(clasts,coarsePx)*talus;
+          block=fineFragments+coarseClusters;
+          height+=fineFragments.x*.00024+coarseClusters.x*.00084;
         }
         #endif
         vec3 dx=dFdx(n),dy=dFdy(n);
@@ -158,21 +172,34 @@ export function makeNaturalEnceladus(radius) {
         float area=dot(dx,sx);
         vec3 grad=(dFdx(height)*sx+dFdy(height)*sy)*sign(area);
         vec3 b=normalize(n-grad/max(abs(area),.000001)*.71);
-        float diff=pow(max(0.,dot(b,L)),.83)*smoothstep(-.10,.13,d);
-        // Fine frost is predominantly white diffuse. Pack ice is quieter
-        // blue-gray, with a tighter *sunlit* low-amplitude glancing reflection.
-        float frostValue=.78+(back-.5)*.21+(middle-.5)*.090+(fine-.5)*.045+old.y+.08*frostFall;
-        float rockIce=.55+(back-.5)*.17+(fine-.5)*.12+.26*block.y+.034*arc;
-        vec3 snow=mix(vec3(.76,.855,.935)*rockIce,vec3(.961,.981,1.)*frostValue,frost);
+        float mu=clamp(dot(b,L),0.,1.);
         float facing=clamp(dot(n,eye),0.,1.);
+        float broad=clamp(2.*mu/max(.42,mu+facing+.27),0.,1.);
+        float diffuseFrost=mix(mu,broad,.32);
+        float diffuseHard=pow(mu,.92);
+        float daylight=smoothstep(-.075,.14,d);
+        float diff=mix(diffuseHard,diffuseFrost,frost)*daylight;
+        float frostValue=.78+(back-.5)*.21+(middle-.5)*.090+(fine-.5)*.045+old.y+.08*frostFall;
+        float rockIce=.56+(back-.5)*.16+(fine-.5)*.088+.105*block.y+.030*arc;
+        vec3 snow=mix(vec3(.87,.913,.954)*rockIce,vec3(.961,.981,1.)*frostValue,frost);
         float forward=pow(max(0.,dot(-eye,L)),6.);
         float limb=pow(1.-facing,3.3);
         vec3 H=(L+eye)/max(length(L+eye),.00001);
-        float rough=mix(.33,.84,frost);
-        float sheen=pow(max(0.,dot(b,H)),mix(76.,13.,rough))
-                    *(.22+.78*pow(1.-facing,2.65))*(1.-rough)*.18*smoothstep(.02,.27,d);
+        float lip=clamp(relief.z*(.52+.48*hardIce),0.,1.)*(1.-.55*frostFall);
+        float rough=mix(.40,.88,frost);
+        // Wider, bounded sheen on partially exposed facets. A lightly
+        // filtered normal keeps grain-sized dents from becoming wet sparks.
+        vec3 sheenN=normalize(mix(n,b,.61));
+        float sunGate=smoothstep(.012,.24,d);
+        float sheen=pow(max(0.,dot(sheenN,H)),mix(37.,10.,rough))
+                    *(1.-rough)*(.21+.79*limb)*sunGate*(.047+.132*lip);
+        // A local proxy for scattering through a thin broken ice edge, not
+        // translucency across the globe or a coloured false-colour map.
+        float edgeLight=lip*iceBell((d-.15)/.18)*smoothstep(-.03,.09,d);
+        edgeLight*=.051*(.20+.80*pow(1.-facing,1.65));
         vec3 light=snow*(vec3(.008,.011,.017)+diff*(.90+.085*facing));
-        light+=vec3(.86,.93,1.)*sheen+vec3(.11,.15,.20)*limb*forward*smoothstep(-.02,.36,d);
+        light+=vec3(.91,.946,1.)*sheen+vec3(.41,.59,.79)*edgeLight;
+        light+=vec3(.11,.15,.20)*limb*forward*smoothstep(-.02,.36,d);
         gl_FragColor=vec4(light,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

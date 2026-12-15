@@ -23,10 +23,14 @@ assert.equal(plume.geometry.index.count/3,224,'one small plume mesh, no giant ha
 assert(ice.children.every(o=>o===plume),'no duplicate cyan stripe shell, cone, Rayleigh haze or particles');
 assert(ice.material.defines.ENCELADUS_DETAIL_ICE);
 const shader=ice.material.fragmentShader;
-for(const term of ['faultSection','float frostFall=', 'float hardIce=', 'float strain=', 'iceBlocks(striation','float rough=mix']) assert(shader.includes(term),term);
+for(const term of ['faultSection','float frostFall=', 'float hardIce=', 'float strain=', 'cellFootprint(grains)','cellFootprint(clasts)','iceBlocks(grains,finePx)','iceBlocks(clasts,coarsePx)','diffuseFrost','float rough=mix','edgeLight=lip']) assert(shader.includes(term),term);
 assert(shader.includes('return exp(-q*q);'));
 assert(!/pow\([^;\n]+,\s*2\.?0*\s*\)/.test(shader.replace(/\/\/[^\n]*/g,'')),'no signed-base pow for the ice profile or crater rims');
-assert(shader.includes('(.02,.27,d)'),'coarse glancing reflection needs sun above the limb');
+assert(shader.includes('smoothstep(.012,.24,d)'),'glancing reflection needs sun above the limb');
+assert(shader.includes('1.-smoothstep(.13,.48,px)'),'subpixel grains blend into the bulk ice');
+assert(!shader.includes('float cut=abs(sin('),'rim detail must not include the unfiltered high-frequency strip');
+assert(shader.includes('bankBlend=smoothstep(-.010,.010,off)'),'no subpixel hard split in slope normals');
+assert(!ice.material.uniforms.uTime,'no frame-driven material crawl');
 assert(plume.material.fragmentShader.includes("float sunlight=") && plume.material.fragmentShader.includes("float phase="));
 assert.equal(ice.material.uniforms.uLight,plume.material.uniforms.uLight);
 assert.equal(ice.material.uniforms.uLight.value.distanceTo(moon.sunDir),0);
@@ -151,5 +155,5 @@ for(const requested of [real,parent]){
 }
 console.log(JSON.stringify({status:'PASS',normalScene:true,scopePositives:allowed.length,scopeNegatives:denied.length,
   oldDrawsRemoved:true,activeRibbonTriangles:224,cameraAltitudesKm:[near,turn,chase,invalid].map(n=>Math.round(n*10)/10),
-  plumeCount:i,bothCachePaths:true,linkedSun:true,preservedOrbitClock:true,portableGaussians:true,iceFarAndNear:true,saturnRings:true,titanAndIo:true,unchangedApproach:true}));
+  plumeCount:i,bothCachePaths:true,linkedSun:true,preservedOrbitClock:true,portableGaussians:true,iceFarAndNear:true,footprintFilteredIce:true,noSurfaceClock:true,saturnRings:true,titanAndIo:true,unchangedApproach:true}));
 
