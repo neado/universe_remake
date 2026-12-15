@@ -1,3 +1,4 @@
+import { bindNativeArrival } from '../city-native/bridge-ui.mjs';
 import * as T from 'three';
 import { portColor, portMaterial } from '../../src/explore/elysanthem-design.js';
 import { buildMaglevTrainGroup } from '../../src/explore/elysanthem-transit.js';
@@ -200,6 +201,12 @@ let state=createJourney(),clock=0,last=performance.now(), angle=.04;
 const keyInputs=new Set();
 const lookup={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d'};
 const readout=document.getElementById('readout'),button=document.getElementById('use');
+let pausedForNative=false;
+const native=bindNativeArrival(document.getElementById('city-native-bridge'),{
+  isArrived:()=>state.complete,
+  pause:()=>{pausedForNative=true;keyInputs.clear();},
+  resume:()=>{pausedForNative=false;keyInputs.clear();last=performance.now();},
+});
 const capture = new URLSearchParams(location.search);
 const draw=()=>{
   const choice=interaction(state);
@@ -211,11 +218,13 @@ const draw=()=>{
   if(readout.textContent!==text)readout.textContent=text;
   if(button.textContent!==choice.label)button.textContent=choice.label;
   button.disabled=!choice.enabled;
+  native?.sync();
 };
 const action=()=>{state=use(state);draw();};
 button.addEventListener('click',action);
 document.getElementById('reset').addEventListener('click',()=>{state=createJourney();keyInputs.clear();draw();});
 window.addEventListener('keydown',e=>{
+  if(pausedForNative)return;
   if(lookup[e.code]){e.preventDefault();keyInputs.add(lookup[e.code]);}
   if(e.code==='KeyE'&&!e.repeat)action();
 });
@@ -250,6 +259,7 @@ function present() {
   r.render(scene,camera);
 }
 function frame(time){
+  if(pausedForNative){last=time;requestAnimationFrame(frame);return;}
   const dt=Math.min(.05,(time-last)/1000);last=time;clock+=dt;
   state=advance(state,{x:Number(keyInputs.has('d'))-Number(keyInputs.has('a')),
     z:Number(keyInputs.has('w'))-Number(keyInputs.has('s'))},dt);
