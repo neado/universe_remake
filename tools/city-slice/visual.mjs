@@ -250,7 +250,7 @@ function frame(time){
   const before=state;movement(side,forward,dt);
   const travelled=Math.hypot(state.x-before.x,state.z-before.z);
   speed=T.MathUtils.lerp(speed,dt?travelled/dt:0,.24);
-  stridePhase=(stridePhase+travelled/(.94+.13*speed))%1;
+  stridePhase=(stridePhase+travelled/(.94+.42*speed))%1;
   const moveLength=Math.max(.001,Math.hypot(side,forward)), blend=1-Math.exp(-dt*11);
   gaitSide=T.MathUtils.lerp(gaitSide,side/moveLength,blend);
   gaitForward=T.MathUtils.lerp(gaitForward,forward/moveLength,blend);

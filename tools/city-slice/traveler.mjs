@@ -1,8 +1,8 @@
 import * as T from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { anatomicalSections } from './traveler-anatomy.mjs';
 
 // Local, textureless civilian transit clothing; no combat/EVA rig dependency.
-export const TRAVELER_HEIGHT=1.75;
+export const TRAVELER_HEIGHT=1.765;
 const FORWARD=new T.Vector3(0,0,1), DOWN=new T.Vector3(0,-1,0);
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -13,11 +13,34 @@ export function approachTravelerYaw(current,target,seconds){
   return Math.atan2(Math.sin(current+step),Math.cos(current+step));
 }
 const swatch={
-  coat:'#a19d90', side:'#47545a', under:'#34434b', trouser:'#434e51',
-  seam:'#727873', shoe:'#2d383c', sole:'#5b6060',
-  skin:'#ac765c', shadow:'#8a5542', hair:'#282222', hairSide:'#3c2b25',
-  trim:'#778f87',
+  coat:'#ded6c0', gusset:'#81969b', inner:'#425760', trouser:'#788e96',
+  piping:'#b09b6d', shoe:'#45565b', sole:'#60737b',
+  skin:'#bb886d', face:'#ffffff', eye:'#ffffff', iris:'#65534a',
+  pupil:'#24201f', brow:'#3c302d', hair:'#ffffff', hairSweep:'#3a2e2c',
 };
+const skinBase=new T.Color('#bb886d'),lipColor=new T.Color('#985759'),shadowColor=new T.Color('#976550');
+const eyeWhite=new T.Color('#c8c3b6'),irisWarm=new T.Color('#66514a'),irisDark=new T.Color('#292a27');
+const hairBase=new T.Color('#2a2426'),hairLight=new T.Color('#52413c');
+function decodeSection(name,pigment){
+  const data=anatomicalSections[name];
+  const p=atob(data.positions),f=atob(data.indices),xyz=[],index=[],colors=[];
+  for(let i=0;i<p.length;i+=6){
+    const point=[];
+    for(let k=0;k<6;k+=2){
+      const value=p.charCodeAt(i+k)+256*p.charCodeAt(i+k+1);
+      point.push((value>=32768?value-65536:value)/8192);
+    }
+    if(name==='head'&&point[1]<1.531)point[1]-=(1-clamp((point[1]-1.508)/.023,0,1))*.028;
+    xyz.push(...point);
+    if(pigment)colors.push(...pigment(point).toArray());
+  }
+  for(let i=0;i<f.length;i+=2)index.push(f.charCodeAt(i)+256*f.charCodeAt(i+1));
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+  if(pigment)g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  g.setIndex(index);g.computeVertexNormals();
+  return g;
+}
 function rings(rows,n=14){
   const vertices=[],index=[];
   for(const [y,width,depth,z=0,x=0] of rows)for(let i=0;i<n;i++){
@@ -49,7 +72,9 @@ export function createCityTraveler(){
   const root=new T.Group(),body=new T.Group(),head=new T.Group(),upper=new T.Group();
   root.name='CityTraveler';body.name='FittedCivilianUniform';head.name='UncoveredHumanHead';
   root.add(body);body.add(upper,head);
-  const mats=Object.fromEntries(Object.entries(swatch).map(([k,v])=>[k,new T.MeshStandardMaterial({color:v,roughness:.78})]));
+  const mats=Object.fromEntries(Object.entries(swatch).map(([k,v])=>[k,new T.MeshStandardMaterial({
+    color:v,roughness:k==='eye'?.48:k==='piping'?.67:.78,vertexColors:['face','eye','hair'].includes(k),
+  })]));
   function add(g,style,name,parent=body){
     const m=new T.Mesh(g,mats[style]);m.name=name;parent.add(m);return m;
   }
@@ -61,85 +86,138 @@ export function createCityTraveler(){
     [.810,sharp,sharp],[.830,.118,.077,-.003],[.878,.153,.101,-.004],[.948,.154,.103,-.003],
     [1.004,.135,.089,0],[1.013,sharp,sharp,0],
   ]),'trouser','HighWaistTrousers');
-  add(rings([
-    [.926,sharp,sharp],[.938,.151,.093,-.007],[.975,.153,.094,-.006],
-    [1.065,.139,.093,-.007],[1.174,.151,.095,-.006],[1.281,.181,.109,-.002],
-    [1.355,.188,.100,-.004],[1.402,.172,.074,-.004],[1.444,.100,.066,-.009],
-    [1.454,.061,.055,-.013],[1.465,sharp,sharp,-.012],
-  ],18),'coat','TailoredJacket',upper);
-  add(rings([
-    [1.428,sharp,sharp],[1.435,.067,.061,-.008],[1.461,.057,.054,-.010],
-    [1.479,.052,.049,-.010],[1.485,sharp,sharp,-.010],
-  ]),'under','SoftStandCollar',upper);
-  const narrow=(rows,style,name)=>add(rings(rows,10),style,name,upper);
-  narrow([[.938,.151,.095,-.006],[.953,.153,.096,-.006]],'side','JacketLowerBinding');
-  // Subtle closure follows the fitted front rather than a blocky breastplate.
-  add(new T.TubeGeometry(new T.CatmullRomCurve3([
-    new T.Vector3(-.015,.987,.092),new T.Vector3(-.012,1.181,.094),
-    new T.Vector3(-.015,1.315,.107),new T.Vector3(-.016,1.442,.058),
-  ]),10,.004,5,false),'seam','FlushFrontClosure',upper);
-  const badge=add(new T.BoxGeometry(.041,.016,.004),'trim','SingleTransitTag',upper);
-  badge.position.set(-.104,1.311,.085);badge.rotation.y=-.39;
-  blob(head,'BareNeck','skin',0,1.494,-.012,.050,.075,.048);
-  add(rings([
-    [1.497,sharp,sharp,.026],[1.514,.044,.056,.020],[1.539,.067,.070,.011],
-    [1.575,.075,.080,.003],[1.616,.079,.081,-.003],[1.651,.075,.080,-.006],
-    [1.696,.057,.061,-.011],[1.721,.031,.037,-.015],[1.727,sharp,sharp,-.014],
-  ],16),'skin','FaceAndJaw',head);
+  const mantle=[
+    [.913,sharp,sharp],[.916,.151,.094,-.004],[.945,.153,.098,-.005],
+    [.995,.145,.102,-.007],[1.062,.140,.103,-.006],[1.143,.152,.111,-.009],
+    [1.222,.168,.116,-.006],[1.296,.182,.114,-.006],[1.356,.190,.103,-.007],
+    [1.397,.179,.086,-.009],[1.430,.117,.066,-.014],[1.447,.067,.057,-.012],
+    [1.456,sharp,sharp,-.012],
+  ];
+  add(rings(mantle,22),'coat','PearlTransitTextile',upper);
+  const profile=y=>{
+    const index=Math.max(1,mantle.findIndex(r=>r[0]>=y));
+    const a=mantle[index-1],b=mantle[index],f=clamp((y-a[0])/(b[0]-a[0]),0,1);
+    return [lerp(a[1],b[1],f),lerp(a[2],b[2],f),lerp(a[3]||0,b[3]||0,f)];
+  };
+  const surface=(y,phi,lift=.0018)=>{
+    const [half,depth,z]=profile(y);
+    return new T.Vector3(Math.sin(phi)*(half+lift),y,z+Math.cos(phi)*(depth+lift));
+  };
+  function strip(rows,style,name,n=5){
+    const pos=[],ix=[];
+    for(let i=0;i<rows.length;i++){
+      const [y,a,b]=rows[i];
+      for(let j=0;j<=n;j++){
+        pos.push(...surface(y,lerp(a,b,j/n)));
+        if(i&&j){const p=i*(n+1)+j,t=p-(n+1);ix.push(t-1,t,p-1,t,p,p-1);}
+      }
+    }
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+    g.setIndex(ix);g.computeVertexNormals();
+    add(g,style,name,upper);
+  }
+  // Pearl-white continuous cloth panels meet blue-gray gussets only along
+  // the folded sides. Narrow warm piping follows a functional wrap closure.
   for(const side of [-1,1]){
-    blob(head,'Ear','skin',side*.077,1.589,-.006,.014,.027,.014,8);
-    // Dark, narrow eyes inset into the head; no toy-like white spheres.
-    blob(head,'Eye','hair',side*.030,1.615,.074,.014,.0048,.0028,8);
-    blob(head,'Brow','hairSide',side*.032,1.629,.073,.014,.0030,.003,8);
+    strip([[.927,1.11,2.17],[.979,1.14,2.20],[1.060,1.24,2.15],[1.145,1.33,2.04],
+      [1.232,1.39,1.94],[1.307,1.47,1.84],[1.357,1.57,1.73]]
+      .map(([y,a,b])=>side>0?[y,a,b]:[y,-b,-a]),'gusset','CurvedBreathableGusset');
   }
-  blob(head,'Nose','skin',0,1.595,.078,.014,.025,.018,8);
-  blob(head,'MouthShadow','shadow',0,1.553,.075,.016,.0029,.0038,8);
-  // Hair cap follows a slanted front hairline and drops at the temples/nape.
-  function hairCap(){
-    const vertices=[],index=[],n=18,m=8;
-    for(let j=0;j<=m;j++)for(let i=0;i<n;i++){
-      const a=2*Math.PI*i/n,u=j/m;
-      const end=lerp(2.00,1.18,Math.pow(Math.max(0,Math.cos(a)),2))+.13*Math.sin(a);
-      const t=Math.max(.002,u*end);
-      vertices.push(Math.sin(a)*Math.sin(t)*.084-.004*(1-u),
-        1.621+Math.cos(t)*.126,
-        -.012+Math.cos(a)*Math.sin(t)*.091+.010*(1-u));
+  const wrap=[
+    [1.439,-.41,-.33],[1.397,-.16,-.096],[1.356,.105,.162],[1.306,.316,.369],
+    [1.257,.420,.463],[1.200,.47,.501],[1.146,.482,.50],[1.105,.486,.493],
+  ].reverse();
+  strip(wrap,'piping','TaperedMetallicThreadClosure',1);
+  strip([[1.247,-.80,-.55],[1.260,-.81,-.52],[1.277,-.79,-.51],
+    [1.293,-.76,-.55]],'inner','SlimIdentityWeave',3);
+  add(rings([
+    [1.440,sharp,sharp],[1.444,.068,.058,-.008],[1.470,.059,.052,-.007],
+    [1.493,.054,.047,-.009],[1.495,.053,.045,-.009],
+  ],16),'inner','LowFoldedStandCollar',upper);
+  // Reconstructed anatomical features from the CC0 base mesh. The face,
+  // ears and neck are continuous geometry, with pigment at actual features.
+  add(decodeSection('head',([x,y,z])=>{
+    const t=(p,w)=>Math.exp(-((p/w)**2));const front=clamp((z-.048)*21,0,1);
+    const lips=front*t(x,.028)*t(y-1.563,.0066)*.51;
+    const cheeks=front*t(Math.abs(x)-.063,.019)*t(y-1.599,.022)*.20;
+    const lid=front*t(Math.abs(x)-.033,.018)*t(y-1.630,.007)*.14;
+    const chin=front*t(y-1.545,.015)*.11;
+    return skinBase.clone().lerp(lipColor,lips+cheeks).lerp(shadowColor,lid+chin);
+  }),'face','AnatomicalFaceAndNeck',head);
+  add(decodeSection('eyes',([x,y,z])=>{
+    const radial=Math.hypot(Math.abs(x)-.0323,y-1.621);
+    const iris=z>.072&&radial<.0065;
+    return iris?(radial<.0031?irisDark:irisWarm):eyeWhite;
+  }),'eye','AnatomicalEyeGlobes',head);
+  // Explicit small irises sit inside the shaped eyelid opening; the lenses
+  // are low contrast and small enough not to read as glass toy eyes.
+  for(const side of [-1,1]){
+    blob(head,'NaturalIris','iris',side*.0323,1.621,.0762,.0048,.0048,.0016,12);
+    blob(head,'Pupil','pupil',side*.0323,1.621,.0776,.0023,.0023,.00072,10);
+    const curve=new T.CatmullRomCurve3([
+      new T.Vector3(side*.018,1.641,.085),
+      new T.Vector3(side*.030,1.6428,.0831),
+      new T.Vector3(side*.042,1.640,.0778),
+      new T.Vector3(side*.054,1.635,.069),
+    ]);
+    add(new T.TubeGeometry(curve,10,.00142,5,false),'brow','NaturalBrow',head);
+  }
+  const scalp=add(decodeSection('hair',([x,y,z])=>{
+    const braid=.5+.5*Math.sin(x*142+z*42+y*48);
+    const crown=clamp((y-1.68)*8,0,1);
+    return hairBase.clone().lerp(hairLight,crown*.67+braid*.24);
+  }),'hair','FittedBrushedHair',head);
+  // Eight shallow brushed sections follow the cropped scalp surface; caps
+  // grow out from the rooted hairline without a separated helmet-shaped rim.
+  function sculptSweep(){
+    const pos=[],indices=[],origin=new T.Vector3(0,1.645,-.014),dir=new T.Vector3(),from=new T.Vector3();
+    const probe=new T.Raycaster(); scalp.updateMatrixWorld(true);
+    for(let lane=0;lane<8;lane++){
+      let previous=null;
+      for(let k=0;k<=18;k++){
+        const t=k/18,phi=.45+lane*.087-(1.65+lane*.037)*t;
+        const theta=1.09+lane*.05-.54*Math.sin(t*Math.PI*.97);
+        const row=[];
+        for(let j=0;j<3;j++){
+          const h=theta+(j-1)*(.027+.012*Math.sin(Math.PI*t));
+          dir.set(Math.sin(phi)*Math.sin(h),Math.cos(h),Math.cos(phi)*Math.sin(h));
+          from.copy(origin).addScaledVector(dir,.24);
+          probe.set(from,dir.clone().negate());
+          const hit=probe.intersectObject(scalp,false)[0];
+          if(!hit)break;
+          const volume=(j===1?.0026:.00035)*Math.sin(Math.PI*t)**.75;
+          pos.push(...hit.point.addScaledVector(dir,volume+.0003));row.push(pos.length/3-1);
+        }
+        if(previous&&row.length===3){
+          for(let j=0;j<2;j++)indices.push(previous[j],row[j],row[j+1],previous[j],row[j+1],previous[j+1]);
+        }
+        previous=row.length===3?row:null;
+      }
     }
-    for(let j=0;j<m;j++)for(let i=0;i<n;i++){
-      const a=j*n+i,b=j*n+(i+1)%n,c=a+n,d=b+n;index.push(a,c,b,b,c,d);
-    }
-    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
-    g.setIndex(index);g.computeVertexNormals();return g;
+    const geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+    geom.setIndex(indices);geom.computeVertexNormals();
+    return geom;
   }
-  add(hairCap(),'hair','SidePartSilhouette',head);
-  function batchHead(style,name,names){
-    const parts=head.children.filter(m=>names.includes(m.name));
-    const baked=parts.map(m=>{m.updateMatrix();const g=m.geometry.clone().applyMatrix4(m.matrix);g.deleteAttribute('uv');return g;});
-    const merged=mergeGeometries(baked);
-    if(merged){for(const m of parts){m.removeFromParent();m.geometry.dispose();}add(merged,style,name,head);}
-    for(const g of baked)g.dispose();
-  }
-  batchHead('skin','ProfileDetail',['BareNeck','Ear','Nose']);
-  batchHead('hairSide','BrowDetail',['Brow']);
-  batchHead('hair','HairAndEyeDetail',['SidePartSilhouette','Eye']);
+  mats.hairSweep.side=T.DoubleSide;
+  add(sculptSweep(),'hairSweep','BrushedScalpCrests',head);
   const L1=.430,L2=.421;
   const legs=[-1,1].map(side=>{
-    const thigh=add(limb(L1,[[0,.055,.046],[.10,.076,.062],[.37,.071,.062],[.77,.050,.046],[1,.041,.039]]),'trouser','TrouserThigh');
-    const calf=add(limb(L2,[[0,.042,.039],[.28,.054,.047,-.005],[.53,.046,.041,-.004],[.89,.028,.027],[1,.027,.026]]),'trouser','TrouserCalf');
-    const kneeCover=blob(body,'SoftKnee','trouser',0,0,0,.043,.044,.041,8);
+    const thigh=add(limb(L1,[[0,.055,.046],[.10,.076,.062],[.37,.075,.064],[.77,.056,.049],[1,.046,.042]]),'trouser','TrouserThigh');
+    const calf=add(limb(L2,[[0,.046,.042],[.28,.058,.049,-.005],[.53,.048,.042,-.004],[.89,.033,.030],[1,.032,.029]]),'trouser','TrouserCalf');
+    const kneeCover=blob(body,'SoftKnee','trouser',0,0,0,.048,.043,.043,12);
     const foot=new T.Group();foot.name='LowTransitBoot';body.add(foot);
     add(soleGeo(false),'shoe','BootUpper',foot);add(soleGeo(true),'sole','ThinRubberSole',foot);
     return {side,thigh,calf,kneeCover,foot};
   });
+  const handGeometry=decodeSection('hand');
   const arms=[-1,1].map(side=>{
     const pivot=new T.Group(),elbow=new T.Group();upper.add(pivot);pivot.add(elbow);
     pivot.position.set(side*.174,1.367,-.002);elbow.position.y=-.278;
     add(limb(.291,[[0,sharp,sharp],[.06,.054,.049],[.20,.057,.052],[.49,.043,.041],[.94,.035,.034],[1,.034,.033]]),'coat','SetInSleeve',pivot);
     add(limb(.253,[[0,.034,.033],[.20,.039,.034],[.47,.036,.031],[.83,.027,.025],[.98,.025,.023],[1,sharp,sharp]]),'coat','TaperedForearm',elbow);
-    add(limb(.250,[[.80,.028,.027],[.92,.027,.025],[.98,.025,.023]]),'side','NarrowSleeveCuff',elbow);
-    const hand=blob(elbow,'Hands','skin',0,-.273,.006,.023,.048,.019,9);
-    hand.rotation.z=side*.16;
-    blob(elbow,'Thumb','skin',-side*.015,-.267,.021,.010,.022,.012,8);
+    add(limb(.249,[[.82,.029,.027],[.93,.028,.025],[.99,.025,.023]]),'inner','RecessedSleeveCuff',elbow);
+    const hand=add(handGeometry,'skin','AnatomicalRelaxedHand',elbow);
+    hand.position.set(0,-.237,.005);hand.scale.set(side,.86,.86);hand.rotation.z=side*.047;
     return {side,pivot,elbow};
   });
   const hip=new T.Vector3(),ankle=new T.Vector3(),delta=new T.Vector3(),bend=new T.Vector3(),knee=new T.Vector3(),v=new T.Vector3();
@@ -148,13 +226,13 @@ export function createCityTraveler(){
     const energy=clamp(effort,0,1), yawPhase=phase*Math.PI*2, bob=-.013+(Math.sin(yawPhase*2)*.015+.013)*energy;
     upper.position.y=bob;head.position.y=bob;upper.rotation.y=Math.sin(yawPhase)*.066*energy;
     upper.rotation.x=.025*energy*forwardMove;
-    const travel=.46; // heel-to-plant range at full gait
+    const travel=(.46+.12*energy)*(forwardMove>=0?1:.83); // heel-to-plant range at full gait
     for(let i=0;i<legs.length;i++){
       const {side,thigh,calf,kneeCover,foot}=legs[i],t=((phase+i*.5)%1+1)%1;
       const walk=t<.61?t/.61:(t-.61)/.39;
       const stride=t<.61?.5-walk:sCurve(walk)-.5;
-      const lift=t<.61?0:Math.sin(Math.PI*walk)**1.38*.119;
-      hip.set(side*.082,.897+bob,0);
+      const lift=t<.61?0:Math.sin(Math.PI*walk)**1.42*.104;
+      hip.set(side*.083,.917+bob-.012*energy,0);
       const floor=lift*energy;
       const px=side*.094+sideMove*travel*stride*energy*.70;
       const pz=side*.027+forwardMove*travel*stride*energy;
@@ -172,8 +250,8 @@ export function createCityTraveler(){
     }
     for(const {side,pivot,elbow} of arms){
       const swing=Math.cos(yawPhase)*side;
-      pivot.rotation.set(swing*.46*energy*forwardMove+.04,0,side*(.095+.035*energy));
-      elbow.rotation.x=-.105-(.24+swing*.09)*energy;
+      pivot.rotation.set(swing*.395*energy*forwardMove+.02,0,side*(.067+.029*energy));
+      elbow.rotation.x=-.123-(.22+swing*.075)*energy;
       elbow.rotation.y=side*.065;
     }
     head.rotation.y=upper.rotation.y*-.24;

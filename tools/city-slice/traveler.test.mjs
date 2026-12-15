@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync,readFileSync } from 'node:fs';
-import { Box3,Vector3 } from 'three';
+import { Box3,Color,Vector3 } from 'three';
 import { approachTravelerYaw, createCityTraveler,TRAVELER_HEIGHT } from './traveler.mjs';
 
 test('integrated civilian uniform has human proportions without a backpack or helmet',()=>{
@@ -9,13 +9,15 @@ test('integrated civilian uniform has human proportions without a backpack or he
  const ext=bounds.getSize(new Vector3());
  assert(Math.abs(ext.y-TRAVELER_HEIGHT)<.028);
  assert(ext.x>=.38&&ext.x<=.58,'shoulder width remains human scale');
- assert(new Box3().setFromObject(root.getObjectByName('TailoredJacket')).getSize(new Vector3()).z<.25&&ext.z<.34,'no bulky spacepack or projecting armor');
- assert(root.getObjectByName('UncoveredHumanHead')&&root.getObjectByName('TailoredJacket'));
- const face=new Box3().setFromObject(root.getObjectByName('FaceAndJaw')).getSize(new Vector3());
- assert(ext.y/face.y>7.2&&ext.y/face.y<8.2);
+ assert(new Box3().setFromObject(root.getObjectByName('PearlTransitTextile')).getSize(new Vector3()).z<.25&&ext.z<.34,'no bulky spacepack or projecting armor');
+ assert(root.getObjectByName('UncoveredHumanHead')&&root.getObjectByName('PearlTransitTextile'));
+ const face=root.getObjectByName('AnatomicalFaceAndNeck').geometry.attributes.position;
+ const skull=Array.from({length:face.count},(_,i)=>face.getY(i)).filter(y=>y>=1.518);
+ const skullHeight=Math.max(...skull)-Math.min(...skull);
+ assert(ext.y/skullHeight>7.1&&ext.y/skullHeight<8.6);
  let meshes=0,tris=0;
  root.traverse(x=>{if(x.isMesh){meshes++;tris+=(x.geometry.index?.count??x.geometry.attributes.position.count)/3;}});
- assert(meshes<=36&&tris<=5700,`asset budget exceeded ${meshes} meshes / ${tris} tris`);
+ assert(meshes<=35&&tris<=13000,`asset budget exceeded ${meshes} meshes / ${tris} tris`);
 });
 test('staggered foot plant, knee motion, and bounded upright stance in both directions',()=>{
  const {root,pose}=createCityTraveler();
@@ -49,7 +51,7 @@ test('raw city HTML import map resolves every traveler module from the filesyste
  assert(direct.length>=2);
  for(const module of direct){
   const prefix=Object.keys(imports).find(key=>key.endsWith('/')&&module.startsWith(key));
-  const path=imports[module]??(prefix?imports[prefix]+module.slice(prefix.length):null);
+  const path=module.startsWith('.')?module:imports[module]??(prefix?imports[prefix]+module.slice(prefix.length):null);
   assert(path&&existsSync(new URL(path,import.meta.url)),module);
  }
 });
