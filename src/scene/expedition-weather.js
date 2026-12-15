@@ -47,8 +47,18 @@ export function createExpeditionWeather(seed, biome = {}) {
     transparent: true, opacity: 0, depthWrite: false,
     blending: THREE.NormalBlending,
   });
+  // The metal mist follows the existing cloud cycle and instance budget.
+  // Shorten the rain geometry into suspended grains and use dust advection.
+  const metalMist = kind === 'rain' && biome?.metalMist === true;
+  const windborne = kind === 'dust' || metalMist;
+  if (metalMist) {
+    streakGeo.scale(3, .06, 3);
+    particleMaterial.color.set('#bfeaff');
+  }
   const particles = new THREE.InstancedMesh(streakGeo, particleMaterial, cap);
-  particles.name = `${kind}-volume-particles`;
+  particles.name = `${metalMist ? 'metal-mist' : kind}-volume-particles`;
+  // The mist follows the descent. Its cached airborne bounds miss the landing pad.
+  if (metalMist) particles.frustumCulled = false;
   particles.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   particles.count = 0;
   group.add(particles);
@@ -92,7 +102,8 @@ export function createExpeditionWeather(seed, biome = {}) {
     out.wind = clamp01(out.wind + 0.13 * (0.5 + 0.5 * Math.sin(time * 0.83 + hash(seed) * 1e-6)));
     return out;
   }
-  const labels = (v) => v < 0.2 ? '晴风' : v < 0.48 ? '多云' : v < 0.78 ? '风雨' : '强风暴';
+  const showerLabel = metalMist ? '金属雾' : '风雨';
+  const labels = (v) => v < 0.2 ? '晴风' : v < 0.48 ? '多云' : v < 0.78 ? showerLabel : '强风暴';
 
   group.userData.update = (input = {}) => {
     const time = Number.isFinite(input.time) ? input.time : 0;
@@ -137,13 +148,13 @@ export function createExpeditionWeather(seed, biome = {}) {
     const particleDt = localPreview && reduced ? 0 : dt;
     simulationElapsed += particleDt;
     const elapsed = simulationElapsed;
-    const fallRate = kind === 'dust' ? .24 : kind === 'snow' ? 1.1 : 9;
-    flow.set(wind * (kind === 'dust' ? 5.2 : 2.1), 0, 0.65 * wind);
+    const fallRate = windborne ? .24 : kind === 'snow' ? 1.1 : 9;
+    flow.set(wind * (windborne ? 5.2 : 2.1), 0, 0.65 * wind);
     // Advect with simulation dt, not absolute time, so pauses hold particle flow.
     advectX += flow.x * particleDt;
     advectZ += flow.z * particleDt;
     const wrap = (v, span) => ((v + span / 2) % span + span) % span - span / 2;
-    const cycleHeight = kind === 'dust' ? 7.5 : 18;
+    const cycleHeight = windborne ? 7.5 : 18;
     for (let i = 0; i < visibleCount; i++) {
       const p = records[i];
       const driftX = wrap(p.x + advectX + Math.sin(elapsed * 0.45 + p.sway) * wind * 0.8, 44);
