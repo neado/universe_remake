@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
+import { createHash } from 'node:crypto';
+import { setTimeout as delay } from 'node:timers/promises';
+import { MercuryThreadWorker } from './mercury-thread-worker.mjs';
+import { runMercuryAssetWorker } from '../src/scene/mercury-pds-worker.js';
 import { AtlasScene } from '../src/scene.js';
 import { SOLAR_BODIES } from '../src/world-data.js';
 import { buildIntraSystemWarpTargets } from '../src/scene/atlas-warp-drive.js';
@@ -18,6 +22,32 @@ const camera = new THREE.PerspectiveCamera(74,1170/660,.25,34000);
 const original = (target, prefs, x=0, z=0) =>
   proto.createOrbitStage.call({state:{...state,...prefs},camera},target,x,z);
 const has = stage => !!stage.primary.userData.mercuryRelief;
+let importedOnCspFailure=false;
+globalThis.Worker=class { constructor(){throw new DOMException('blocked by worker-src','SecurityError');} };
+await assert.rejects(runMercuryAssetWorker(async ()=>{
+  importedOnCspFailure=true;return [];
+}).promise,{name:'SecurityError'});
+assert(!importedOnCspFailure,'Worker denial must not start the data requests or synchronous fallback');
+globalThis.Worker=MercuryThreadWorker;
+MercuryThreadWorker.block=true;
+const aborted=original(warp);
+const blocked=aborted.primary.material.uniforms;
+aborted.dispose();
+await delay(210);
+assert.equal(MercuryThreadWorker.terminated,1,'an unowned job was aborted and released');
+assert.equal(blocked.uMercuryTerrain.value,null);
+MercuryThreadWorker.block=false;
+
+const start=performance.now(), gaps=[];
+let previous=start;
+const timer=setInterval(()=>{const now=performance.now();gaps.push(now-previous);previous=now;},4);
+await prepareMercuryTerrain();
+clearInterval(timer);
+const wallMs=performance.now()-start;
+gaps.push(performance.now()-previous);
+const heartbeatMs=Math.round(Math.max(...gaps));
+assert(heartbeatMs<600,'Mercury asset processing paused the main event loop: '+heartbeatMs+'ms');
+assert.equal(MercuryThreadWorker.created,2,'only one real decoder after immediate re-entry');
 const valid = [
   [mercury], [warp], [warp,{selectedMoon:'titan'}], [visualBody,launch],
   [warp,{systemSpec:{id:'sol',isSol:true,planets:SOLAR_BODIES}}],
@@ -57,29 +87,53 @@ for (const [body,prefs] of invalid) {
   assert(!has(stage));
   stage.dispose();
 }
-// A stage abandoned before the request resolves must not be touched afterwards.
-const abandoned=original(warp), arriving=original(warp);
-const stale=abandoned.primary.material.uniforms, current=arriving.primary.material.uniforms;
-assert.equal(stale.uMercuryTerrain.value,null);
+// Cached CPU arrays do not cause a second worker or duplicate GPU mip
+// uploads in one rendering opportunity, even if this mesh is rendered twice.
+const stale=original(warp), arriving=original(warp);
+const staleUniforms=stale.primary.material.uniforms;
+stale.dispose();
+await Promise.resolve();
+assert.equal(staleUniforms.uMercuryTerrain.value,null);
+assert.equal(staleUniforms.uPdsReady.value,-1);
+const current=arriving.primary.material.uniforms;
+const uploads=[];
+const renderer={info:{render:{frame:1}},initTexture(tex){uploads.push(tex);}};
+arriving.primary.onBeforeRender(renderer);
+arriving.primary.onBeforeRender(renderer);
+assert.equal(uploads.length,1);
 assert.equal(current.uPdsReady.value,-1);
-abandoned.dispose();
-await prepareMercuryTerrain();
-assert.equal(stale.uMercuryTerrain.value,null);
-assert.equal(stale.uPdsReady.value,-1);
-assert.equal(current.uPdsReady.value,0);
+renderer.info.render.frame++;
+arriving.primary.onBeforeRender(renderer);
+assert.equal(uploads.length,2);
+assert.equal(current.uPdsReady.value,-1);
+renderer.info.render.frame++;
+arriving.primary.onBeforeRender(renderer);
+assert.equal(current.uPdsReady.value,1);
 assert(current.uMercuryTerrain.value.isDataTexture);
 assert.deepEqual([current.uMercuryTerrain.value.image.width,current.uMercuryTerrain.value.image.height],[1024,512]);
 assert.deepEqual([current.uMercuryCaloris.value.image.width,current.uMercuryCaloris.value.image.height],[1024,768]);
 assert.equal(current.uMercuryTerrain.value.wrapS,THREE.RepeatWrapping);
 assert.equal(current.uMercuryTerrain.value.generateMipmaps,true);
 assert.equal(current.uMercuryCaloris.value.wrapS,THREE.ClampToEdgeWrapping);
+const hashes=[current.uMercuryTerrain.value,current.uMercuryCaloris.value]
+  .map(x=>createHash('sha256').update(x.image.data).digest('hex'));
+assert.deepEqual(hashes,['d401b6a1da7e7bf83b22b49bb1d60912a0fdb3e6286958046055260d3cf9fa27',
+  '4626ef9bc7eb67ed93d5b9ac4420d9808e6443d54ef557a7d520ad57e50e3943']);
 const warmed=original(warp);
+await Promise.resolve();
+const retained=uploads.map(x=>x.source.version);
+for(let i=0;i<3;i++){renderer.info.render.frame++;warmed.primary.onBeforeRender(renderer);}
 assert.equal(warmed.primary.material.uniforms.uPdsReady.value,1);
+const disposed=[];
 for (const name of ['uMercuryTerrain','uMercuryCaloris']) {
   const a=warmed.primary.material.uniforms[name].value, b=current[name].value;
   assert.notEqual(a,b);assert.equal(a.source,b.source);
+  a.addEventListener('dispose',()=>disposed.push(a.name));
 }
+assert.deepEqual(uploads.slice(0,2).map(x=>x.source.version),retained,'stage wrappers do not cause source re-uploads');
 arriving.dispose();warmed.dispose();
+assert.equal(disposed.length,2);
+assert.equal(MercuryThreadWorker.created,2,'warm re-entry kept decoded data');
 assert(mercuryMapUv(CALORIS).distanceTo(new THREE.Vector2(.9519444444444445,.675))<1e-10);
 assert(mercuryMapUv({east:-180,latitude:0}).equals(mercuryMapUv({east:180,latitude:0})));
 const approach = proto.createApproachGlobe.call({state:launch},surfaceTarget);
@@ -157,4 +211,4 @@ for (const [procedural, expected] of [[false,1],[false,1],[true,2],[false,3]]) {
 }
 transitions.testStage.dispose();
 console.log(JSON.stringify({status:'PASS',positive:valid.length,negative:invalid.length,
-  warpPadAndCamera:true,projected,mutableStageKeys:true,unchangedApproach:true,qualifiedPdsOnly:true,cancelledPdsScope:true,trilinearMercury:true}));
+  warpPadAndCamera:true,projected,mutableStageKeys:true,unchangedApproach:true,qualifiedPdsOnly:true,cancelledPdsScope:true,trilinearMercury:true,workerTransfer:true,gpuUploadFrames:2,atomicShader:true,cspNoDownload:true,workerWallMs:Math.round(wallMs),heartbeatMaxMs:heartbeatMs}));
