@@ -2066,6 +2066,7 @@ function syncDeepPanel(st) {
 
 // 零抖动 3D 悬浮交互标牌渲染（带屏幕空间防重叠自动避让 + SVG 细引线指向天体锚点）
 const markerPool = new Map();
+const compactTelescopeTargets = new Set(['obs-m31', 'obs-m104', 'obs-3c273']);
 let markerSvg = null;
 let lastMarkerLines = '';
 function ensureMarkerSvg() {
@@ -2169,8 +2170,13 @@ function syncOverlayMarkers() {
   const svgParts = [];
   for (const m of list) {
     const key = `${m.type}:${m.id}`;
-    activeKeys.add(key);
     let el = markerPool.get(key);
+    // Keep the layout slot and keyboard focus, but don't cover the bright core
+    // with a duplicate label and leader while the detail card names the target.
+    if (m.type === 'deep' && m.current && compactTelescopeTargets.has(m.id)
+      && scanToastEl && !scanToastEl.hidden && document.getElementById('scan-title')?.textContent === m.name
+      && el !== document.activeElement) continue;
+    activeKeys.add(key);
     if (!el) {
       el = document.createElement('button');
       el.type = 'button';
