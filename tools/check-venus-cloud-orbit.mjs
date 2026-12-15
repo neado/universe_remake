@@ -31,6 +31,17 @@ for (const [target, prefs] of positive) {
   const theta = primary.rotation.y;
   stage.update(32,.04,null,true);
   assert.notEqual(primary.rotation.y, theta);
+  const flow = primary.material.uniforms.uFlow.value;
+  assert.deepEqual(flow.toArray(),[0,0],'reduced effects freeze only the cloud flow');
+  stage.update(70,.05,null,false);
+  assert(Math.abs(flow.x - .00305) < 1e-10 && Math.abs(flow.y - .00135)<1e-10);
+  const sample=flow.clone();
+  stage.update(240,.08,null,true);
+  assert(flow.equals(sample));
+  stage.update(410,0,null,false);
+  assert(flow.equals(sample),'wall clock jumps do not advance the shader');
+  for(let i=0;i<2500;i++)stage.update(410+i,.1,null,false);
+  assert(flow.x>0 && flow.x<2*Math.PI && flow.y>0 && flow.y<2*Math.PI);
   assert(!primary.material.uniforms.uTime && !primary.material.uniforms.uWeatherTime);
   stage.dispose();
 }
@@ -50,6 +61,7 @@ const negative = [
 for (const [target,prefs] of negative) {
   const stage = build(target, prefs);
   assert(!has(stage));
+  assert(!stage.primary.userData.updateVenusClouds && !stage.primary.material.uniforms?.uFlow);
   stage.dispose();
 }
 
@@ -89,4 +101,4 @@ for (const [procedural,expected] of [[false,1],[false,1],[true,2],[false,3]]) {
 }
 transitions.testStage.dispose();
 console.log(JSON.stringify({status:'PASS',solarPositives:positive.length,negativeScopes:negative.length,
-  mutableWarmCache:true,mutableTakeCache:true,mutableHotCache:true,opaquePasses:1}));
+  mutableWarmCache:true,mutableTakeCache:true,mutableHotCache:true,opaquePasses:1,dualCloudrates:true,reduceEffectsFreeze:true,cappedPhase:true}));
