@@ -55,7 +55,8 @@ function buildSite(targetId,signature) {
   if (effect==='station') points[2]=v(51,13,-85);
   const zones=names.split(' ').map((label,i)=>({name:label,at:points[i],radius:10,
     note:[w.subtitle,'已记录'+name+'的侧向视野。',moment+'观测点已定位。'][i]}));
-  const en = companionLabel(w.systemId, targetId)?.en
+  const feature = w.id === 'vega-debris-disk' ? 'Debris disk' : null;
+  const en = feature ?? companionLabel(w.systemId, targetId)?.en
     ?? (surface==='black-hole'?'Black hole':w.isStar?'Star':w.isMoon?'Moon':'Planet');
   return {id:'fly-'+targetId,free:true,atlas:true,wonder:w.id,targetId,systemId:w.systemId,
     name,title,en,tint:'#'+high,detail:w.scienceNote,
