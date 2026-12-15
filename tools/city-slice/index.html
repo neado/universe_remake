@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATLAS DRIFT / 城市出发</title>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/":"../../node_modules/three/"}}</script>
+<style>
+:root {font-family: system-ui,"Microsoft YaHei",sans-serif;color:#e9f2eb;background:#23303a;color-scheme:dark}
+* {box-sizing:border-box}
+body{margin:0;overflow:hidden}
+canvas{display:block;width:100vw;height:100dvh}
+section{position:absolute;z-index:1;left:clamp(10px,3vw,36px);max-width:calc(100vw - 20px);background:#14232be8;color:#eef2ec;padding:12px 16px;border-left:2px solid #dfc69b}
+#head{top:clamp(8px,3vh,32px)}
+#head small{color:#dfc69b;letter-spacing:.12em}h1{font-size:clamp(17px,3.5vw,26px);margin:3px 0}
+#head div{font-size:13px}
+#controls{bottom:clamp(8px,3vh,28px);font-size:14px;width:min(520px,calc(100vw - 20px))}
+#bar{display:flex;align-items:center;gap:9px;margin-top:7px;flex-wrap:wrap}
+button{touch-action:none;color:#edf1ea;background:#34434b;border-radius:3px;border:1px solid #778386;min-height:43px;padding:.36em .72em;font:inherit}
+button:focus-visible{outline:2px solid #f6d7a1;outline-offset:2px}
+button:disabled{opacity:.56}#use:not(:disabled){background:#e0c89b;color:#17262b;border-color:#e0c89b}
+#pad{display:contents} #readout{min-height:1.35em}
+[hidden]{display:none!important}
+@media(max-width:580px){#bar{gap:6px}#controls{padding:9px 10px}#pad{display:flex;gap:5px}#head{padding:8px 10px}}
+</style>
+</head>
+<body>
+<section id="head"><small>ATLAS DRIFT / RING CITY</small><h1>城市出发 · 过站试片</h1><div>住区外缘 → 发射接驳前厅 · 独立可玩，不是正式路线</div></section>
+<section id="controls" aria-label="街区出发行走与交互">
+ <div id="readout" role="status">载入出发节点…</div>
+ <div id="bar">
+  <div id="pad">
+   <button data-dir="a" aria-label="向左">←</button><button data-dir="w" aria-label="向前">↑</button>
+   <button data-dir="s" aria-label="向后">↓</button><button data-dir="d" aria-label="向右">→</button>
+  </div>
+  <button id="use" disabled>靠近核验台</button><button id="reset">重新出发</button>
+ </div>
+ <small>WASD 或方向键移动 · E 交互 · 可用触屏按键</small>
+</section>
+<noscript>需要启用 JavaScript 和 WebGL 才能使用独立试片。</noscript>
+<script type="module" src="./visual.mjs"></script>
+</body>
+</html>
