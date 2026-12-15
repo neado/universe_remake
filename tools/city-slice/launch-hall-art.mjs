@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { FIXTURES, LAYOUT } from './journey.mjs';
+import { portColor } from '../../src/explore/elysanthem-design.js';
 
 // The art builder owns only this group's resources. Journey remains the sole
 // authority on interlocks, hand range and whether this walk is complete.
@@ -155,23 +156,52 @@ function lightLip() {
   return geo(p,ix);
 }
 
-// The ceramic panels roll into the aperture like the port's inset shoulders,
-// but remain wholly on the gate cheeks, clear of the physical leaf tracks.
-function ceramicShoulders() {
-  const polygon=[[0,.13],[.09,.036],[.36,0],[.78,.064],[.95,.23],[1,.47],
-    [.963,.69],[.85,.84],[.61,.953],[.31,1],[.107,.94],[0,.85]];
-  const vertices=[], ix=[];
-  for(const side of [-1,1])for(const face of [-1,1]){
-    const front=(side*face>0);
-    const a=vertices.length/3;
-    vertices.push(side*2.264,1.385,gate+face*.101);
-    for(const [u,v] of polygon)vertices.push(side*(1.30+1.94*u),.38+2.01*v,gate+face*.102);
-    for(let j=0;j<polygon.length;j++){
-      const b=a+1+j,c=a+1+(j+1)%polygon.length;
-      ix.push(...(front?[a,b,c]:[a,c,b]));
+// Fold the actual train's material order into the fixed human-size portal:
+// broad PearlSilk, a thin GoldFrame return and recessed AzureGlass fascia.
+// Each solid face is one vertex-colored mesh, no pane, energy glow or decal.
+const railPigments = {
+  pearl: portColor('PearlSilk').lerp(new THREE.Color(LAUNCH_HALL_COLORS.ceramic),.30),
+  rebate: portColor('AzureGlass').lerp(new THREE.Color(LAUNCH_HALL_COLORS.spine),.24),
+  lip: portColor('GoldFrame').lerp(new THREE.Color(LAUNCH_HALL_COLORS.edge),.51),
+};
+function railFamilyShoulders() {
+  const p=[],ix=[],colors=[];
+  const stations=[
+    [1.32,.65,2.12,1.49,.063],
+    [1.63,.47,2.36,1.52,.265],
+    [2.84,.45,2.32,1.65,.237],
+    [3.23,.66,2.07,1.71,.058],
+  ];
+  const shape=(s,r)=>{
+    const [x,lo,hi,y,bay]=s;
+    return [[x,lo,.101],[x,y-bay-.043,.137],[x,y-bay,.107],[x,y+bay,.108],[x,hi,.112]][r];
+  };
+  const pigment=['pearl','lip','rebate','pearl'];
+  for(const side of [-1,1])for(const face of [-1,1])for(let row=0;row<4;row++){
+    const a=p.length/3;
+    const base=railPigments[pigment[row]];
+    for(const s of stations)for(const rail of [row,row+1]){
+      const [x,y,d]=shape(s,rail), tint=rail===row && row===3 ? .86 : 1;
+      p.push(side*x,y,gate+face*d);colors.push(base.r*tint,base.g*tint,base.b*tint);
+    }
+    for(let n=0;n<stations.length-1;n++){
+      const b=a+2*n;
+      ix.push(...(side*face>0?[b,b+2,b+1,b+1,b+2,b+3]:[b,b+1,b+2,b+1,b+3,b+2]));
     }
   }
-  return geo(vertices,ix);
+  const g=geo(p,ix);
+  g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  return g;
+}
+
+function insetLeafPanel(width) {
+  // The leaf stays on its original collision proxy. The window-like sight
+  // mark is an opaque inlay only on the originally-visible approach face.
+  const h=width/2-.105, z=-.066;
+  const g=geo([-h,.70,z,-h,.95,z,h,1.05,z,h,.80,z],[0,1,2,0,2,3]);
+  const c=railPigments.rebate;
+  g.setAttribute('color',new THREE.Float32BufferAttribute([...c.toArray(),...c.toArray(),...c.toArray(),...c.toArray()],3));
+  return g;
 }
 
 function labelAtlas(makeCanvas) {
@@ -232,6 +262,8 @@ export function buildLaunchHallArt({
     const m=new THREE.MeshStandardMaterial({color:palette[name],roughness,...extra});
     materials.add(m);return m;
   }
+  const railFinish=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.69,metalness:.17});
+  materials.add(railFinish);
   const ceramic=material('ceramic',.59), underside=material('underside',.81,
       {vertexColors:true,emissive:'#becdc5',emissiveIntensity:.115}),
     edge=material('edge',.51,{metalness:.17,side:THREE.DoubleSide}),
@@ -280,13 +312,13 @@ export function buildLaunchHallArt({
     batch(spine,'HallGateFrame',side*(gap/2+.06),1.224,gate-.016,.120,2.448,.158,true);
     batch(stone,'HallFloorCurb',x,.073,gate-.102,wing,.146,.022);
   }
-  mesh(ceramicShoulders(),ceramic,'HallCeramicShoulders');
+  mesh(railFamilyShoulders(),railFinish,'HallCeramicShoulders');
   const leaves=[-1,1].map(side=>{
     const node=new THREE.Group();node.name=side<0?'HallLeafNegative':'HallLeafPositive';
     node.position.z=gate;
     group.add(node);
     box(spine,'MovingGate',0,1.178,0,leafWidth,2.35,.122,node,true);
-    box(skin,'LeafPanel',0,.80,-.065,leafWidth-.18,.98,.008,node);
+    mesh(insetLeafPanel(leafWidth),railFinish,'LeafPanel',node);
     box(edge,'LeafLeadingEdge',-side*(leafWidth/2-.022),1.175,0,.044,2.19,.144,node);
     return node;
   });

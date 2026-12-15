@@ -143,3 +143,26 @@ test('daylight is a real narrow aperture with genuine side illumination, not a l
   assert(hit(art,bx,1.8,bz,0,1,0,4).some(h=>h.object.name==='HallRoofUnderside'));
   art.dispose();
 });
+
+test('shared rail fascia reads as shell / rebate / lip without a new window or lane change',async()=>{
+  const {buildMaglevTrainGroup}=await import('../../src/explore/elysanthem-transit.js');
+  const train=buildMaglevTrainGroup().getObjectByName('RingRailTrain_PearlHull');
+  const art=buildLaunchHallArt(), fascia=find(art,'HallCeramicShoulders');
+  const colors=fascia.geometry.attributes.color, ps=fascia.geometry.attributes.position;
+  const get=i=>new THREE.Color().fromBufferAttribute(colors,i);
+  function dist(a,b){return Math.hypot(a.r-b.r,a.g-b.g,a.b-b.b);}
+  for(const [row,mat] of [[0,0],[1,2],[2,1]]){
+    assert(dist(get(row*8),train.material[mat].color)<.29);
+  }
+  assert(fascia.material.vertexColors && !fascia.material.transparent && !fascia.material.map);
+  for(let i=0;i<ps.count;i++){
+    assert(Math.abs(ps.getX(i))>LAYOUT.gap*.5+.23,'no entry aperture encroachment');
+    assert(Math.abs(ps.getZ(i)-LAYOUT.gate)<.15,'local threshold skin only');
+  }
+  // Outer lip projects slightly from the same folded surface as the dark slot.
+  assert(ps.getZ(1)<ps.getZ(2+8+1));
+  assert(!art.cameraSolids.includes(fascia));
+  assert.equal(art.cameraSolids.length,12);
+  assert.equal(train.geometry.groups.length,3);
+  art.dispose();train.geometry.dispose();train.material.forEach(m=>m.dispose());
+});
