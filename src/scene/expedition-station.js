@@ -118,15 +118,16 @@ export function createExpeditionStation(seed, terrainHeight, biome = null, { mar
   const [r,h]={cryo:[2.2,6.4],thermal:[2.35,5.6],vacuum:[2,5.4],biosphere:[2.45,3.9]}[archetype];
   obstacle(wingAnchor.x,wingAnchor.z,r,h,'station-wing-'+archetype);
   foot(wing,r);
-  let moving=null;
+  let moving=null,retiredFarmEnvelope=null;
   if(archetype==='biosphere'){
     // Two long eaves shade the uninterrupted glazing.
-    lens(wing,f.glass,0,.52,0,2.42,1.67,1.95);
+    const capsule=lens(wing,f.glass,0,.52,0,2.42,1.67,1.95);
     const roof=blade(wing,f,t=>[5.64*(t-.5),.46+1.78*Math.sin(Math.PI*t),0],
       .18,1.09,{name:'Greenhouse canopy'});
     roof.rotation.y=.23;
-    blade(wing,f,t=>[4.84*(t-.5),.3+.47*Math.sin(Math.PI*t),1.7*Math.sin(Math.PI*t)],
+    const sill=blade(wing,f,t=>[4.84*(t-.5),.3+.47*Math.sin(Math.PI*t),1.7*Math.sin(Math.PI*t)],
       .13,.22,{name:'Greenhouse sill'});
+    if(marsHabitat)retiredFarmEnvelope=()=>{capsule.visible=roof.visible=sill.visible=false;};
   } else if(archetype==='thermal'){
     lens(wing,f.glass,0,.62,0,1.27,1.28,1.27);
     blade(wing,f,t=>[-1.41*Math.sin(t*2.7),4.2*t,-.65],.32,.46,{root:1,name:'Sunshade support'});
@@ -150,6 +151,7 @@ export function createExpeditionStation(seed, terrainHeight, biome = null, { mar
     }
     moving=lens(wing,f.glass,0,.35,0,1.28,.7,.93);
   }
+  if(retiredFarmEnvelope)root.userData.retireMarsFarmEnvelope=retiredFarmEnvelope;
   Object.assign(root.userData,{stationAnchor,wingAnchor,archetype,obstacles,
     update(time,power=0){
       slit.material.color.setHex(marsHabitat
