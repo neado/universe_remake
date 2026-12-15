@@ -31,6 +31,7 @@ export function createIceSample() {
       elapsed = 0;
       return true;
     },
+    returnSample() {inHand=false;},
     // The entire visit clocks the rain even after walking away or riding a
     // train. Ready to leave immediately; use physical elapsed time.
     tick(dt) {if (Number.isFinite(dt) && dt>0 && elapsed<6) elapsed=Math.min(6,elapsed+dt);}

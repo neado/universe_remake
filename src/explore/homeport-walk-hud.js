@@ -26,15 +26,16 @@ export function walkHud(state) {
     const desk = ['lookout', '走向线路板'], door = ['door', '走回站台'];
     const { booked, seen, atDesk, atDoor, guide } = transfer;
     const room=['corridor','走向 H02 听雨廊'];
-    const {rain}=transfer;
+    const {rain,atRack}=transfer;
     const actions = guide ? [['pause', '停止步行']]
       : atDoor ? [booked ? ['return','上车 · 返回 A03'] : ['reserve','登记回程'],desk,room]
       : atDesk ? [...(!seen ? [['inspect','核对冰料去向']] : []),
-        ...(rain.phase==='waiting'&&!rain.inHand ? [['collect','领取 B07 试验冰样']] : []),
+        ...(rain.phase==='waiting'&&!rain.inHand ? [atRack ? ['collect','领取 B07 试验冰样'] : desk] : []),
         ...(seen&&!booked ? [['reserve','预约回程']] : []),room,door]
       : [desk,room,door];
     const stage = atDesk ? 'B07 · 冰料线路板' : atDoor ? 'B07 · 湖岸站台' : 'B07 · 湖岸换乘厅';
-    const metric = booked ? '已预约 A03 · 在站台登车'
+    const metric = atDoor && rain.inHand ? '试验冰样未投递 · 返舰时退回 B07 出库槽'
+      : booked ? '已预约 A03 · 在站台登车'
       : seen ? '已核对：冰料 → H02 环带温室 · 可沿湖岸步行'
       : atDesk ? '查看 07 线的冰料去向' : '线路板在右侧 · 距柜台 ' + state.toLookout.toFixed(1) + ' m';
     return { stage, metric, actions };

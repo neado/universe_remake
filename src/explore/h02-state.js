@@ -63,7 +63,7 @@ export function inspect(state, feet) {
     message: [
       '空槽 · 等待冰料抵达。可先回站。',
       canDivert ? '冰料已到 · 沿凹口引流，让水经过雨窗。' : '冰料已到 · 靠近临窗触槽。',
-      '雨后 · 水已回流，课堂量尺留下了这场雨的刻度。',
+      '雨后 · 水已回流，水位尺留下了这场雨的刻度。',
     ][i],
     canDivert, canReturn: true, waterline: i === 2, gauge: i === 2 ? '满尺' : '空尺',
   };

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { B07_DESK as desk } from './b07-transfer-state.js';
 import { createH02Room } from './h02-room.js';
+import { iceRack } from './h02-walk.js';
 
 export function createB07Hall(){
   const room=new THREE.Scene(), cam=new THREE.PerspectiveCamera(64,1,.035,130);
@@ -186,10 +187,10 @@ export function createB07Hall(){
   trim('Service_Aisle_Header',ceramic,1.29,2.68,-13.57,1.43,1.52,.34,.09);
   for(const x of [.65,1.99]) box('H02_Jamb',dark,x,1.12,-13.68,.13,2.24,.44);
   box('H02_Threshold',basalt,1.35,-.075,-13.58,1.54,.15,.75);
-  box('H02_Table',slate,2.30,.59,-desk-1,.3,.44,.55);
+  box('H02_Table',slate,iceRack.x,.59,-iceRack.d,.30,.44,.55);
   const sample=anchor(new THREE.Mesh(new THREE.CylinderGeometry(.105,.12,.20,12),ice),'H02_B07_IceSample');
-  sample.position.set(2.28,.905,-desk-1);
-  box('H02_Socket',screen,2.29,.82,-desk-1,.295,.037,.38);
+  sample.position.set(iceRack.x,.905,-iceRack.d);
+  box('H02_Socket',screen,iceRack.x,.82,-iceRack.d,.295,.037,.38);
 
 
   // Ice route board. Honours the existing x/d interaction trigger, with

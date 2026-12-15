@@ -12,7 +12,7 @@ export function createH02Room(hall) {
   hall.add(group);
   const m=(color,roughness=.7,metalness=.1)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
   const pearl=m(0xc6cec6,.54,.21);pearl.side=THREE.DoubleSide;
-  const shaded=m(0x435150), floor=m(0x4b5654,.89), grout=m(0x303e3e);
+  const shaded=m(0x435150), floor=m(0x55615c,.89), grout=m(0x343e3e);
   const rail=m(0x8b958c,.51,.38), bronze=m(0xa58762,.46,.44), stone=m(0xaeb8a5);
   const ink=color=>new THREE.MeshBasicMaterial({color,toneMapped:false});
   const amber=ink(0xe1c68f), sea=ink(0x78b6b6), empty=ink(0x445251);
@@ -31,6 +31,17 @@ export function createH02Room(hall) {
   box(pearl,-5.90,1.16,0,.24,2.32,24);
   box(shaded,-5.43,-1.69,0,1.07,3.1,24);
   box(amber,-5.54,.882,0,.024,.016,23.1);
+  const warm=new THREE.PointLight(0xf5d5a6,8,7,2);
+  warm.position.set(-4.74,2.0,-7.6);group.add(warm);
+  const wash=new THREE.PointLight(0xbde9e2,8,7,2);
+  wash.position.set(-1.38,2.35,1);group.add(wash);
+  for (const z of [-8.1,-3.15,1.80,6.75]) {
+    box(shaded,-5.766,1.27,z,.093,1.11,4.63);
+    box(stone,-5.70,1.27,z,.058,1.04,4.49);
+    box(rail,-5.643,1.681,z,.034,.031,4.26);
+  }
+  box(pearl,-4.65,2.142,-11.023,2.39,.075,.91);
+  box(amber,-4.65,2.10,-10.71,2.13,.02,.034);
   box(shaded,-5.53,.77,0,.12,.18,24);
   for(const z of [-11.87,-7.93,7.93,11.87]) box(rail,-.057,2.19,z,.139,2.62,.11);
   const from=WINDOW_X-thresholds.max, to=WINDOW_X-thresholds.min;
@@ -61,6 +72,14 @@ export function createH02Room(hall) {
   box(empty,.44,.671,0,.66,.022,4.92);
   const waterline=box(sea,.44,.691,0,.62,.018,4.80);
   waterline.visible=false;measure.visible=false;
+  // An upright mechanical level gauge can be read with the window and train
+  // still in frame. Its silhouette and level change, not only its color.
+  box(bronze,-.24,1.225,.12,.16,.46,.28);
+  box(shaded,-.33,1.225,.12,.028,.39,.228);
+  for(let i=0;i<5;i++)box(amber,-.351,1.068+i*.073,.180,.012,.008,i%2?.032:.063);
+  box(empty,-.35,1.222,.08,.021,.34,.067);
+  const column=box(sea,-.367,1.08,.08,.019,.038,.055);
+  box(rail,-.277,1.451,.12,.187,.03,.279);
 
   // Tag emitted from geometry, so the dry return is identifiable regardless
   // of HUD visibility and the signage stays with the model on motion.
@@ -78,7 +97,7 @@ export function createH02Room(hall) {
   }
   const train=buildMaglevTrainGroup();
   train.scale.setScalar(2.64);group.add(train);
-  const drops=new THREE.InstancedMesh(new THREE.CylinderGeometry(.005,.003,.18,4),
+  const drops=new THREE.InstancedMesh(new THREE.CylinderGeometry(.0029,.0017,.145,4),
     new THREE.MeshBasicMaterial({color:0xc4e7e0,transparent:true,opacity:.63,depthWrite:false}),150);
   group.add(drops);drops.visible=false;drops.frustumCulled=false;
   const xf=new THREE.Object3D();
@@ -94,10 +113,13 @@ export function createH02Room(hall) {
       waterline.visible=rain.waterline;
       measure.visible=rain.phase!=='waiting';
       measure.scale.z=rain.waterline?2.36:1;
+      column.visible=rain.phase!=='waiting';
+      column.scale.y=rain.waterline?8.8:1;
+      column.position.y=rain.waterline?1.22:1.08;
       const t=rain.rainElapsed;
       drops.visible=s.d>=ROOM_ENTRY && Number.isFinite(t) && t<5.5;
       if(drops.visible){
-        drops.material.opacity=.68*Math.min(t*6,1,(5.5-t)*1.8);
+        drops.material.opacity=.48*Math.min(t*6,1,(5.5-t)*1.8);
         for(let i=0;i<drops.count;i++){
           const k=i*2.3999632297;
           xf.position.set(.44+Math.sin(k)*.25, .71+2.52*(1-((i*.618033+t*1.1)%1)),5.8*Math.cos(i*1.94132));

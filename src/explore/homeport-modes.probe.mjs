@@ -335,6 +335,12 @@ for (const [aspect, reduced] of [[16/9,false],[390/844,true]]) {
   assert.notEqual(booking.material,grey);
   deny('reserve'); deny('return');
   assert.equal(state().transfer.rain.phase,'waiting','a route-board read cannot produce a local receipt');
+  visit.walker.key('KeyS',true);tick(.5);visit.walker.key('KeyS',false);
+  assert.ok(state().transfer.atDesk && !state().transfer.atRack);
+  // The information zone is wider than the actual visible sample socket.
+  deny('collect');assert.equal(visit.transferCommand('collect'),false);
+  act('lookout');tick(1.5);
+  assert.ok(state().transfer.atRack);
   act('collect');
   assert.equal(state().transfer.rain.phase,'waiting');
   assert.ok(state().transfer.rain.inHand);
@@ -423,3 +429,48 @@ for (const rate of [8, 10]) for (const mobile of [false, true]) {
   assert.ok(ship.shipPos.clone().sub(from).distanceTo(mesh.position.clone().sub(tracked))<1e-8,'free flight can still follow moving targets');
 }
 console.log('PASS · accelerated planetary motion before and during visit, free-flight tracking resumes');
+
+for(const carried of [false,true]) {
+  const port=makeScene();
+  port.cameraMode='bridge';
+  port.shipPos.copy(port.getServiceBerth());
+  port.flightSpeed=0;
+  assert.match(port.togglePortDock(),/锁定/);
+  const depart=()=>{
+    assert.ok(port.disembarkHomeport());
+    const act=(command, seconds=0)=>{
+      assert.ok(walkCommand(port,command),command+' permitted');
+      for(let i=0;i<60*seconds;i++)port.advance(1/60);
+    };
+    const read=()=>port.homeportArrival.visit.read();
+    act('platform',8); act('select',5);act('link',6);act('board',25);act('off');
+    return {act,read};
+  };
+  let {act,read}=depart();
+  if(carried){
+    act('lookout',5);act('collect');act('corridor',9);act('sill',7);
+    assert.ok(read().transfer.rain.inHand,'wake may leave without unloading or waiting');
+    assert.equal(read().transfer.rain.phase,'waiting');
+    act('door',16);
+  }
+  assert.ok(!read().transfer.seen,'you do not need to read the route board to leave');
+  act('reserve');act('return',25);assert.equal(read().transfer.rain.inHand,false);act('off');act('gate',12);act('ship');
+  assert.match(port.togglePortDock(),/释放/);
+  assert.deepEqual(port.archiveStore.ports,['homeport']);
+  assert.match(port.togglePortDock(),/锁定/);
+  ({act,read}=depart());
+  assert.equal(read().transfer.rain.inHand,false,'new shore visit has no carried specimen');
+  assert.equal(read().transfer.rain.phase,'waiting');
+  act('lookout',5);act('collect',.1);act('corridor',6);act('sill',7);act('deliver');act('divert');
+  assert.equal(read().transfer.rain.phase,'recorded');
+  assert.equal(read().transfer.rain.waterline,true);
+  act('door',16);act('reserve');act('return',25);assert.equal(read().transfer.rain.inHand,false);act('off');act('gate',12);act('ship');
+  assert.equal(port.homeportArrival,null);
+  assert.match(port.togglePortDock(),/释放/);
+  assert.deepEqual(port.archiveStore.ports,['homeport','homeport'],'only actual docks invoke existing rewards');
+  assert.match(port.togglePortDock(),/锁定/);
+  ({read}=depart());
+  assert.equal(read().transfer.rain.phase,'waiting','visit-only preview intentionally resets after returning to ship');
+  assert.equal(read().transfer.rain.waterline,false);
+}
+console.log('PASS · abandon with/without sample, restore controls, no new credit path, honest visit-only reset');

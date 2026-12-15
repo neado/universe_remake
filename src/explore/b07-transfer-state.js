@@ -1,6 +1,6 @@
 import { createIceSample } from './h02-transfer.js';
 import { DOOR_START, ROOM_ENTRY, DOOR_END, MAX_D, feetAtSill,
-  withinSill, limits, routeTarget, thresholds } from './h02-walk.js';
+  withinSill, limits, routeTarget, thresholds, iceRack } from './h02-walk.js';
 
 export const B07_DESK=8.4;
 const angle=.068, desk=B07_DESK, limit=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -11,6 +11,7 @@ export function createTransfer(reduced=false){
   const ice=createIceSample(), feet=()=>feetAtSill(x,d);
   const atDesk=()=>Math.abs(d-desk)<1.1 && Math.abs(x)<1.8;
   const atDoor=()=>d<1.05 && Math.abs(x)<1.15;
+  const atRack=()=>atDesk() && Math.hypot(x-iceRack.x,d-iceRack.d)<=iceRack.reach;
   const close=()=>hall()&&withinSill(x,d)&&!guide;
   const reset=()=>{held.clear();guide=0;};
   function move(a,b) {
@@ -28,12 +29,12 @@ export function createTransfer(reduced=false){
       !['passing','arriving','ready'].includes(w.rail.phase))return false;armed=true;return true;},
     cancel(){armed=false;return true;},
     beginOut(){if(!armed||trip||station!=='a03')return false;armed=false;trip='out';return true;},
-    beginBack(){if(!hall()||!booked||!atDoor()||guide)return false;trip='back';reset();return true;},
+    beginBack(){if(!hall()||!booked||!atDoor()||guide)return false;trip='back';ice.returnSample();reset();return true;},
     alight(phase){if(!trip||phase!=='returned')return false;station=trip==='out'?'b07':'a03';
       trip=null;booked=false;x=d=yaw=pitch=0;reset();return true;},
     inspect(){if(!hall()||!atDesk()||guide||seen)return false;seen=true;return true;},
     reserve(){if(!hall()||(!atDoor()&&(!atDesk()||!seen))||guide||booked)return false;booked=true;return true;},
-    collect(){return ice.collect(hall()&&atDesk()&&!guide);},
+    collect(){return ice.collect(hall()&&atRack()&&!guide);},
     deliver(){return ice.deliver(feet(), close());},
     divert(){return close()&&ice.divert(feet());},
     walk(dir){if(!hall()||![1,-1,2,3].includes(dir))return false;reset();guide=dir;return true;},
@@ -63,6 +64,6 @@ export function createTransfer(reduced=false){
     offset(progress){const p=limit(progress||0,0,1),e=p*p*(3-2*p);
       return trip==='out'?angle*e:trip==='back'?angle*(1-e):hall()?angle:0;},
     read(){return {station,trip,armed,booked,seen,x,d,yaw,pitch,guide,atDesk:atDesk(),atDoor:atDoor(),
-      district:d>=ROOM_ENTRY?'h02':'b07',nearSill:close(),rain:ice.read(feet())};}
+      district:d>=ROOM_ENTRY?'h02':'b07',nearSill:close(),atRack:atRack(),rain:ice.read(feet())};}
   };
 }
