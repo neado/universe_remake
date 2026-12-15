@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { makeNaturalTitanGlobe } from './scene/titan-visible-atmosphere.js';
+import { makeNaturalEnceladus } from './scene/enceladus-natural-stage.js';
 import { ioNaturalSurface, isSolarIo } from './scene/io-natural-surface.js';
 import { marsSurface, europaSurface, saturnWeather } from './scene/planet-surfaces.js';
 import { isMainSaturn, saturnMainRingsGLSL, SATURN_RING_INNER_RATIO, SATURN_RING_OUTER_RATIO } from './scene/saturn-main-rings.js';
@@ -79,6 +80,7 @@ const SOLAR_IO_PARENT = SOLAR_BODIES.find(body => body.id === 'jupiter');
 const SOLAR_IO = SOLAR_IO_PARENT.moons.find(moon => moon.id === 'io');
 const TITAN_PARENT = SOLAR_BODIES.find(body => body.id === 'saturn');
 const SOLAR_TITAN = TITAN_PARENT.moons.find(moon => moon.id === 'titan');
+const SOLAR_ENCELADUS = TITAN_PARENT.moons.find(moon => moon.id === 'enceladus');
 
 function orbitStageTarget(state) {
   return state.orbitBody ?? state.currentPlanetSpec ?? SOLAR_BODIES.find(({ id }) => id === state.selectedPlanet)
@@ -86,8 +88,8 @@ function orbitStageTarget(state) {
 }
 
 function orbitTargetIsMoon(raw, body, state) {
-  return Boolean(raw?.isMoon ?? (body?.id === 'io' || body?.id === 'titan' ? body.isMoon : undefined)
-    ?? state.selectedMoon ?? (body === SOLAR_IO || body === SOLAR_TITAN));
+  return Boolean(raw?.isMoon ?? (body?.id === 'io' || body?.id === 'titan' || body?.id === 'enceladus' ? body.isMoon : undefined)
+    ?? state.selectedMoon ?? (body === SOLAR_IO || body === SOLAR_TITAN || body === SOLAR_ENCELADUS));
 }
 
 // Use the exact accepted moon object for both construction and all cache
@@ -121,7 +123,7 @@ function orbitNaturalIo(raw, state) {
 }
 
 function orbitParentId(raw, body, state) {
-  return raw?.parentId ?? (body?.id === 'titan' ? body.parentId : undefined)
+  return raw?.parentId ?? (body?.id === 'titan' || body?.id === 'enceladus' ? body.parentId : undefined)
     ?? state.selectedPlanet ?? state.selectedSystemPlanet;
 }
 
@@ -147,6 +149,36 @@ function orbitNaturalTitan(raw, state) {
   const proven = body === SOLAR_TITAN || parentId === 'saturn'
     && (systems.includes('sol') || state.selectedMoon === 'titan');
   return proven ? body : null;
+}
+
+// The same predicate controls both the actual render and cache identity,
+// including Enceladus in the real Saturn stage's first three companions.
+function orbitNaturalEnceladus(raw, state={}) {
+  const body = raw?.body ?? raw;
+  if (body?.id !== 'enceladus' && body?.id !== 'saturn') return null;
+  if (raw?.isStar || body.isStar || (raw?.id != null && raw.id !== body.id)
+      || raw?.procedural || body.procedural || state.procedural || state.systemSpec?.procedural
+      || state.scaleId === 7) return null;
+  const ids = [raw?.systemId, body.systemId, state.systemSpec?.id];
+  if (ids.some(id => id != null && id !== 'sol')) return null;
+  if (body.id === 'saturn') {
+    if (orbitTargetIsMoon(raw,body,state) || body !== TITAN_PARENT
+        || raw?.parentId != null || body.parentId != null
+        || state.systemSpec?.planets && !state.systemSpec.planets.includes(TITAN_PARENT)) return null;
+    const moon = body.moons.slice(0,3).find(m => m === SOLAR_ENCELADUS);
+    return moon && !moon.procedural && !moon.isStar && moon.isMoon !== false
+      && (moon.systemId == null || moon.systemId === 'sol')
+      && (moon.parentId == null || moon.parentId === 'saturn') ? moon : null;
+  }
+  if (body.id !== 'enceladus' || !orbitTargetIsMoon(raw,body,state) || body.isMoon === false
+      || orbitParentBody(raw,body,state) !== TITAN_PARENT) return null;
+  const parent = orbitParentId(raw,body,state);
+  if ([raw?.parentId,body.parentId,parent].some(id => id != null && id !== 'saturn')) return null;
+  // Direct chart/launch unwraps the catalog record; direct orbit selected
+  // from the chart may shallow-copy its four identifying fields.
+  const selectedCopy = parent === 'saturn' && (ids.includes('sol') || state.selectedMoon === 'enceladus')
+    && ['name','radius','color','phase'].every(k => body[k] === SOLAR_ENCELADUS[k]);
+  return body === SOLAR_ENCELADUS || selectedCopy ? body : null;
 }
 
 const TAU = Math.PI * 2;
@@ -1187,7 +1219,8 @@ function planetMesh(body, displayRadius) {
   return mesh(new THREE.SphereGeometry(displayRadius, body.id === 'jupiter' ? 128 : 96, body.id === 'jupiter' ? 88 : 64), material);
 }
 
-function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false) {
+function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false, trueEnceladus = false) {
+  if (trueEnceladus) return makeNaturalEnceladus(displayRadius);
   if (trueTitan) return makeNaturalTitanGlobe(displayRadius);
   const outer = resolveOuterSurface(body);
   if (outer) return mesh(new THREE.SphereGeometry(displayRadius, 64, 40), createOuterMaterial(outer));
@@ -2174,7 +2207,7 @@ export class AtlasScene {
     const systemKey = systemSpec?.id ?? null;
     const systemStarColor = systemSpec?.star?.color;
     const orbitBodyKey = view === 'orbit'
-      ? `${state.orbitBody?.id ?? state.selectedMoon ?? state.selectedPlanet ?? 'mars'}:${state.orbitBody?.isMoon ? 'm' : 'p'}:${state.orbitBody?.isStar ? 's' : 'b'}${orbitNaturalIo(orbitStageTarget(state), state) ? ':natural-io' : ''}${orbitNaturalTitan(orbitStageTarget(state), state) ? ':natural-titan' : ''}`
+      ? `${state.orbitBody?.id ?? state.selectedMoon ?? state.selectedPlanet ?? 'mars'}:${state.orbitBody?.isMoon ? 'm' : 'p'}:${state.orbitBody?.isStar ? 's' : 'b'}${orbitNaturalIo(orbitStageTarget(state), state) ? ':natural-io' : ''}${orbitNaturalTitan(orbitStageTarget(state), state) ? ':natural-titan' : ''}${orbitNaturalEnceladus(orbitStageTarget(state), state) ? ':natural-enceladus' : ''}`
       : null;
     if (view === this.view && scale === this.scale && seed === this.seed && signature === this.markerSignature
       && galaxy === this.galaxy && systemPlanets === this.systemPlanets
@@ -2718,11 +2751,12 @@ export class AtlasScene {
     const isMoon = !isStar && orbitTargetIsMoon(rawBody, body, this.state);
     const naturalIo = orbitNaturalIo(rawBody, this.state);
     const naturalTitan = orbitNaturalTitan(rawBody, this.state);
+    const naturalEnceladus = orbitNaturalEnceladus(rawBody, this.state);
     const parentBody = isMoon ? orbitParentBody(rawBody, body, this.state) : null;
     const moons = !isMoon && !isStar && Array.isArray(body?.moons) ? body.moons : [];
     const bodyId = String(body?.id || 'mars').toLowerCase();
     const hasRichAtmo = new Set(['earth', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'titan', 'triton']).has(bodyId);
-    const airless = !isStar && !hasRichAtmo && Boolean(getExpeditionBiome(`${this.state.seed}:${bodyId}`).airless);
+    const airless = (isMoon && Boolean(naturalEnceladus)) || !isStar && !hasRichAtmo && Boolean(getExpeditionBiome(`${this.state.seed}:${bodyId}`).airless);
     const wonderSysId = String(rawBody?.systemId || this.state.systemSpec?.id || 'sol').toLowerCase();
     const wonderSpec = COSMIC_WONDERS_CATALOG.find((w) => (
       w.systemId === wonderSysId && (isStar ? w.isStar : w.targetId.toLowerCase() === bodyId)
@@ -2741,7 +2775,7 @@ export class AtlasScene {
       airless,
       wonderSpec,
       createPlanetMesh: planetMesh,
-      createSatelliteMesh: (moon, radius) => satelliteMesh(moon, radius, moon === naturalIo, moon === naturalTitan),
+      createSatelliteMesh: (moon, radius) => satelliteMesh(moon, radius, moon === naturalIo, moon === naturalTitan, moon === naturalEnceladus),
     });
   }
 
@@ -2795,9 +2829,10 @@ export class AtlasScene {
     const prepared = this.orbitPreview;
     const ioNatural = Boolean(orbitNaturalIo(target, this.state));
     const titanNatural = Boolean(orbitNaturalTitan(target, this.state));
+    const enceladusNatural = Boolean(orbitNaturalEnceladus(target, this.state));
     if (prepared && target && prepared.target.id === target.id && prepared.target.systemId === target.systemId
         && prepared.target.body === target.body && prepared.chase === chase && !!prepared.ioNatural === ioNatural
-        && !!prepared.titanNatural === titanNatural) {
+        && !!prepared.titanNatural === titanNatural && !!prepared.enceladusNatural === enceladusNatural) {
       // The launch command resolves a new destination wrapper around the
       // same catalog body. Keep the program references and transfer once.
       prepared.target = target;
@@ -2809,7 +2844,7 @@ export class AtlasScene {
     const previous = renderer.getRenderTarget();
     try {
       const stage = this.createOrbitStage(target, 0, 0);
-      const preview = { target, stage, chase, ioNatural, titanNatural, programs: [] };
+      const preview = { target, stage, chase, ioNatural, titanNatural, enceladusNatural, programs: [] };
       this.orbitPreview = preview;
       const lighting = new THREE.Scene();
       const sun = stage.sunDir;
@@ -2876,7 +2911,8 @@ export class AtlasScene {
     const preview = this.orbitPreview;
     if (preview && preview.target === target && originX === 0 && originZ === 0
         && !!preview.ioNatural === Boolean(orbitNaturalIo(target, this.state))
-        && !!preview.titanNatural === Boolean(orbitNaturalTitan(target, this.state))) {
+        && !!preview.titanNatural === Boolean(orbitNaturalTitan(target, this.state))
+        && !!preview.enceladusNatural === Boolean(orbitNaturalEnceladus(target, this.state))) {
       this.orbitPreview = null;
       return preview.stage;
     }

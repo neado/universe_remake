@@ -345,13 +345,16 @@ export function createGrandOrbitStage({
   function animateSatellite(spec, globe, radius) {
     // The atlas mesh factory already installs vents and the extended layers.
     // A standalone stage may provide only a bare sphere.
-    const extended = globe.userData.updateExtendedPhenomena ?? upgradeSatellitePhenomena(spec, globe, radius);
+    const extended = globe.userData.naturalEnceladus ? undefined
+      : (globe.userData.updateExtendedPhenomena ?? upgradeSatellitePhenomena(spec, globe, radius));
     const vents = globe.userData.updatePhenomena;
     const ioPlume = globe.userData.updateIoPlume;
-    if (vents || extended || ioPlume) updaters.push((t, _ship, _dt, reduceEffects) => {
+    const enceladusJets = globe.userData.updateEnceladusJets;
+    if (vents || extended || ioPlume || enceladusJets) updaters.push((t, _ship, _dt, reduceEffects) => {
       vents?.(t);
       extended?.(t, sunDir);
       ioPlume?.(t, reduceEffects);
+      enceladusJets?.(t, reduceEffects, sunDir);
     });
   }
   if (isMoon) animateSatellite(body, primary, R);
