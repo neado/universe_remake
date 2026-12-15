@@ -278,6 +278,36 @@ export function createSkiffFinishes() {
   return { pearl, coldPearl, gold, goldShadow, dark, glass, cyan, warm, hot };
 }
 
+// Three unchanged contact centres; only the exposed load path is remodelled.
+// The blade takes its broad side/narrow lip from the carrier, but terminates
+// at a replaceable wide shoe, not at a floating ring.
+function addLandingSupports(gear, pearl, coldPearl, gold, dark) {
+  const outerFace = closedSweep(12, 12, (t, a) => {
+    const spread = Math.sin(Math.PI * t);
+    return V(.057 + .084 * spread + (.073 + .040 * spread) * Math.cos(a),
+      -.510 + .477 * t, .080 * (1 - t) - (.047 + .026 * spread) * Math.sin(a));
+  });
+  const shoe = closedSweep(24, 16, (t, a) => {
+    const taper = Math.sin(Math.PI * t) ** .62;
+    const edgeLift = .018 * (2 * t - 1) ** 4;
+    return V((.027 + .170 * taper) * Math.cos(a),
+      edgeLift + .043 * taper * Math.sin(a), -.314 + .628 * t);
+  }, (j) => j >= 8 ? 1 : 0);
+
+  for (const [x, z, yaw] of [[-.98, 1.35, Math.PI], [.98, 1.35, 0], [0, -2.38, Math.PI / 2]]) {
+    // Matte visible piston, behind a wide pearl flexure instead of a second glowing tube.
+    const leg = addMesh(gear, new THREE.CylinderGeometry(.066, .045, .415, 10), dark, 'LandingStrut');
+    leg.position.set(x, -.319, z);
+    const collar = addMesh(gear, new THREE.CylinderGeometry(.071, .060, .075, 12), gold, 'LandingStrutCollar');
+    collar.position.set(x, -.453, z);
+    const blade = addMesh(gear, outerFace, pearl, 'LandingSupportRibbon');
+    blade.position.set(x, 0, z);
+    blade.rotation.y = yaw;
+    const foot = addMesh(gear, shoe, [coldPearl, dark], 'LandingContactPad');
+    foot.position.set(x, -.537, z);
+  }
+}
+
 export function createElysanthemSkiff(detail = 'full', billboardGlow) {
   const root = new THREE.Group();
   root.name = 'ElysanthemDescentSkiff';
@@ -334,14 +364,7 @@ export function createElysanthemSkiff(detail = 'full', billboardGlow) {
   const gear = new THREE.Group();
   gear.name = 'LandingGear';
   root.add(gear);
-  for (const [x, z] of [[-.98, 1.35], [.98, 1.35], [0, -2.38]]) {
-    const leg = addMesh(gear, new THREE.CylinderGeometry(.063, .041, .415, 10), dark, 'LandingStrut');
-    leg.position.set(x, -.319, z);
-    const piston = addMesh(gear, new THREE.CylinderGeometry(.067, .055, .105, 10), gold, 'LandingStrutCollar');
-    piston.position.set(x, -.319, z);
-    const foot = addMesh(gear, new THREE.CylinderGeometry(.132, .185, .086, 14), pearl, 'LandingContactPad');
-    foot.position.set(x, -.537, z);
-  }
+  addLandingSupports(gear, pearl, coldPearl, gold, dark);
 
   const engines = [];
   let coreHalo;
