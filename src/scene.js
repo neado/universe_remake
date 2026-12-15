@@ -3844,11 +3844,15 @@ export class AtlasScene {
         else this.offset.set(1, 0, 0);
         model.userData.iceGiantShowcase.update(fxDt, { sunDir: this.offset, quality: this.qualityTier ?? 'high' });
       }
-      if (model.userData.saturnRingShowcase) {
+      const ringShowcase = model.userData.saturnRingShowcase;
+      if (ringShowcase) {
+        // The ring controller reads its world center and scale before rendering.
+        // Refresh only Saturn's moved/scaled ancestor chain, not the whole solar scene.
+        if (!procedural && isMainSaturn(body)) ringShowcase.group.parent?.updateWorldMatrix(true, false);
         this.offset.copy(object.position).negate();
         if (this.offset.lengthSq() > 1e-6) this.offset.normalize();
         else this.offset.set(1, 0, 0);
-        model.userData.saturnRingShowcase.update(fxDt, {
+        ringShowcase.update(fxDt, {
           cameraPos: this.camera.position,
           sunDir: this.offset,
           quality: this.qualityTier ?? 'high',
