@@ -25,7 +25,14 @@ button:disabled{opacity:.56}#use:not(:disabled){background:#e0c89b;color:#17262b
 #view[aria-pressed=true]{background:#325d5b;color:#eef8f3;border-color:#6cc2b8}
 #camera button{min-height:36px}
 [hidden]{display:none!important}
-@media(max-width:580px){#bar{gap:6px}#controls{padding:9px 10px}#pad{display:flex;gap:5px}#head{padding:8px 10px}}
+@media(max-width:580px){
+  #bar{gap:6px}#controls{padding:9px 10px}#head{padding:8px 10px}
+  /* The door label changes during a held touch. Keep the pad above a
+     dedicated action row so Reset cannot move under a releasing finger. */
+  #pad{display:flex;gap:5px;flex-basis:100%}
+  #pad button,#use{flex:1}
+  #glide{order:-1;flex-basis:100%}
+}
 </style>
 </head>
 <body>
