@@ -1,5 +1,6 @@
 import { advanceMotion } from '../aurora-motion.js';
 import { advanceSurvey, nextSite, siteDistance } from '../aurora-survey.js';
+import { MARS_AIRLOCK_ROUTE } from './mars-airlock.js';
 
 const forward = new Set(['KeyW']);
 const movement = ['KeyW','KeyS','KeyA','KeyD','Space','KeyR','KeyZ','ControlLeft','ControlRight'];
@@ -38,6 +39,7 @@ export function walkSurface(state, held, dt, reduced, obstacles, station) {
   survey.navigate = false;
   advanceSurvey(survey, player, dt, manual, reduced);
   const destination = route === 'wing' ? station?.wingAnchor
+    : route === MARS_AIRLOCK_ROUTE ? state.marsAirlockSite
     : route === 'ship' ? survey.sites[0] : route ? nextSite(survey) : null;
   const stop = route === 'wing' ? 5.6 : destination?.range * .65;
   const guiding = destination && siteDistance(player,destination) > stop;
