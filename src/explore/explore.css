@@ -2706,6 +2706,25 @@ body.session-active > :not(#explore-canvas, #atlas-session, script, style) { dis
   #atlas-session aside { bottom: 72px; }
 }
 
+#atlas-session.mars-chamber :is(header,footer,aside) { display: none !important; }
+#session-mars-chamber {
+  position: absolute; top: max(16px, env(safe-area-inset-top)); left: var(--rail);
+  width: min(370px, calc(100vw - var(--rail) * 2)); box-sizing: border-box;
+  padding: 12px 14px; border: 1px solid #89aaa377; border-radius: 12px;
+  background: #15282bef; color: #eeeade;
+}
+#session-mars-chamber :is(small,strong) { display: block; }
+#session-mars-chamber small { color: #a6c3b9; letter-spacing: .12em; }
+#session-mars-chamber strong { font-size: clamp(17px, 3vw, 23px); }
+#session-mars-chamber p { margin: 5px 0; }
+#session-mars-chamber .session-mars-controls { color: #adc6bd; font-size: 11px; }
+#session-mars-chamber .session-mars-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+#session-mars-chamber button { min-height: 42px; }
+#atlas-session.mars-chamber #session-pad { bottom: max(15px, env(safe-area-inset-bottom)); }
+@media(max-height: 480px){
+  #session-mars-chamber { width: min(325px, calc(100vw - 115px)); padding: 7px 9px; }
+  #session-mars-chamber .session-mars-controls { display: none; }
+}
 /* Local surveys stay in the main flight view and share the bridge chrome. */
 #sky-pass {
   position: fixed; z-index: 23; left: 15px; top: 76px;

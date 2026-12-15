@@ -6,6 +6,9 @@ import { terrainHeight } from '../world-data.js';
 import { createMotion, queueMove, surfaceGravity } from '../aurora-motion.js';
 import { createSurvey, GLYPHS, siteDistance, surveyAction, surveyText } from '../aurora-survey.js';
 import { walkSurface, wingNames } from './surface-walk.js';
+import { MARS_AIRLOCK_ROUTE, marsAirlockSite, atMarsAirlock, createMarsChamber,
+  chamberAction, chamberView, stepMarsChamber } from './mars-airlock.js';
+import { createMarsChamberVisual, marsAirlockGroundCue } from './mars-airlock-visual.js';
 import { advanceApproach, ORBIT_LEVEL, approachLabel } from '../scene/planet-approach.js';
 import { STAR_SYSTEMS } from './explore-systems-catalog.js';
 import { connectSessionInput } from './session-input.js';
@@ -42,7 +45,8 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
   const open = document.getElementById('btn-atlas-session');
   const ui = Object.fromEntries(['scale','body','route','return','title','detail','source','action',
     'pad','rate','sound','volume','lines','tools','rename','naming','name','notice','survey','tune','wing','jump',
-    'skip','hold','throttle','camera','weather-panel','weather'].map(id => [id,entry(id)]));
+    'skip','hold','throttle','camera','weather-panel','weather','mars-gate','mars-chamber',
+    'mars-chamber-title','mars-chamber-copy','mars-use','mars-abort'].map(id => [id,entry(id)]));
   const previewMarsWeather = new URLSearchParams(location.search).get('weather-preview')==='mars';
   if (previewMarsWeather) choices(ui.weather,marsWeatherModes);
   const touchThrottle = matchMedia('(any-pointer: coarse)');
@@ -59,6 +63,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
   const views = new Map();
   let sectorId, sector, system, target, galaxy, savedRenderer, active=false, opened=false;
   let last = performance.now(), lastLabel = '', solarFocus=false;
+  let chamber=null, chamberVisual=null;
   const heldInput = {};
   const current = () => STAR_SYSTEMS.find(item => item.id === ship.currentSystemId);
   const selectedId = () => solarFocus ? 'sol-star' : target?.body.id;
@@ -130,6 +135,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     ui.survey.hidden = !walking || Boolean(s.approach);
     ui.jump.hidden = ui.survey.hidden;
     ui.wing.hidden = ui.survey.hidden || !s.station?.wingAnchor;
+    ui['mars-gate'].hidden=ui.survey.hidden||!s.marsAirlockSite;
     ui.tune.hidden = true;
     setNaming(false);
     ui.notice.textContent = '';
@@ -160,15 +166,86 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     sync();
     ui.notice.textContent=ledger.persistent ? '名称已保存到本地' : '名称仅本次会话有效';
   };
+  function syncChamber() {
+    if (!chamber) return;
+    const [title,copy,action,enabled]=chamberView(chamber);
+    for(const [key,value] of [['mars-chamber-title',title],['mars-chamber-copy',copy],['mars-use',action]]){
+      if(ui[key].textContent!==value)ui[key].textContent=value;
+    }
+    ui['mars-use'].disabled=!enabled;
+  }
+  function dropChamberVisual(visual) {
+    try{visual?.dispose();}catch(error){console.error('Mars chamber cleanup',error);}
+  }
+  function endChamber({message='',focus=true}={}) {
+    if(!chamber)return;
+    const previous=chamberVisual;
+    chamber=chamberVisual=null;
+    controls.reset();
+    ui['mars-chamber'].hidden=true;
+    root.classList.remove('mars-chamber');
+    atlas.renderDirty=true;
+    dropChamberVisual(previous);
+    if(s.view==='surface'){
+      sync();
+      ui.notice.textContent=message;
+      if(focus&&!ui['mars-gate'].hidden)ui['mars-gate'].focus({preventScroll:true});
+    }
+  }
+  function visitMarsChamber() {
+    if(chamber||!atMarsAirlock(s))return;
+    try{
+      chamberVisual=createMarsChamberVisual();
+      // Outdoor motion is suspended while this branch renders. Keep its
+      // existing navigate target exactly as it was, including ship/wing.
+      chamber=createMarsChamber();
+      controls.reset();
+      ui.jump.hidden=true;
+      ui['mars-chamber'].hidden=false;
+      root.classList.add('mars-chamber');
+      syncChamber();
+      ui['mars-use'].focus({preventScroll:true});
+    }catch(error){
+      if(chamber)endChamber({message:'未启动接驳，仍在原地表位置。'});
+      else {
+        const failed=chamberVisual;
+        chamberVisual=null;
+        dropChamberVisual(failed);
+        ui.notice.textContent='未启动接驳，仍在原地表位置。';
+      }
+      console.error('Mars chamber start',error);
+    }
+  }
+  function chooseMarsGate() {
+    if(s.view!=='surface'||s.approach||!s.marsAirlockSite||!s.survey||s.survey.syncing||chamber)return;
+    const {survey}=s;
+    if(atMarsAirlock(s))return visitMarsChamber();
+    survey.navigate=survey.navigate===MARS_AIRLOCK_ROUTE?false:MARS_AIRLOCK_ROUTE;
+    ui.notice.textContent='';
+    renderSurvey();
+    ui['mars-gate'].blur();
+  }
+  function useMarsChamber() {
+    if(!chamber)return;
+    if(chamberAction(chamber)){
+      if(chamber.phase==='out-cycle'||chamber.phase==='in-cycle') controls.reset();
+      syncChamber();
+    }
+  }
+  ui['mars-gate'].onclick=chooseMarsGate;
+  ui['mars-use'].onclick=useMarsChamber;
+  ui['mars-abort'].onclick=()=>endChamber({message:'已结束体验，返回原地表位置。'});
   function renderSurvey() {
     const field=s.survey;
     const info=surveyText(field,s.player);
     const toWing=field.navigate==='wing';
+    const toMarsGate=field.navigate===MARS_AIRLOCK_ROUTE;
     const departing=field.navigate==='ship';
     const wing=s.station?.wingAnchor;
     const distance=wing ? siteDistance(s.player,wing) : Infinity;
     const line=departing ? '返回登陆舰 · '+Math.round(siteDistance(s.player,field.sites[0]))+' m'
       : toWing ? wingNames[s.station.archetype]+' · '+Math.round(distance)+' m'
+      : toMarsGate && s.marsAirlockSite ? '生态站接驳圈 · '+Math.round(siteDistance(s.player,s.marsAirlockSite))+' m'
       : field.syncing
       ? '依次调谐 ' + field.order.map(i=>GLYPHS[i]).join(' → ') + ' · ' + field.match + '/3'
       : info.title + ' · ' + (field.navigate ? info.site.name+' '+info.distance+' m' : info.hint);
@@ -181,6 +258,11 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     const wingButton=toWing?'停止引导':distance<7.5?'查看前哨':'去前哨';
     if (ui.wing.textContent!==wingButton) ui.wing.textContent=wingButton;
     ui.wing.hidden=!wing || field.syncing;
+    ui['mars-gate'].hidden=!s.marsAirlockSite||field.syncing||Boolean(s.approach);
+    if(!ui['mars-gate'].hidden){
+      const gate=atMarsAirlock(s)?'进入密闭接驳舱':toMarsGate?'停止气闸引导':'去生态站气闸';
+      if(ui['mars-gate'].textContent!==gate)ui['mars-gate'].textContent=gate;
+    }
   }
   ui.wing.onclick=()=>{
     const {survey,station,player}=s;
@@ -196,9 +278,9 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     ui.wing.blur();
   };
   function interact(action) {
-    if (s.view!=='surface' || s.approach) return;
+    if (s.view!=='surface' || s.approach || chamber) return;
     const field=s.survey, prev=field.step;
-    if (field.navigate==='wing' || field.navigate==='ship') field.navigate=false;
+    if (field.navigate==='wing' || field.navigate==='ship' || field.navigate===MARS_AIRLOCK_ROUTE) field.navigate=false;
     const result=surveyAction(field,s.player,action,(id,kind,name)=>ledger.discover({
       id,kind,name,context:{world:s.surfaceTarget.name,site:s.surfaceTarget.id},
     }));
@@ -238,6 +320,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     sync();
   }
   function setScale(id,bodyId,guided=false) {
+    if(chamber)return;
     controls.reset();
     atlas.transfer=null;
     s.voyage=null;
@@ -251,7 +334,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     s.scaleId=id;
     s.view=id===7||id===8?'solar':'galaxy';
     s.player=pilot();
-    s.surfaceTarget=s.survey=s.approach=s.orbitBody=null;
+    s.surfaceTarget=s.survey=s.approach=s.orbitBody=s.marsAirlockSite=null;
     s.weatherMode='auto';
     if (id===5) galaxy ??= buildStarCatalog(s.seed,6200);
     s.galaxy=galaxy;
@@ -265,6 +348,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     if (guided && !reduced) s.voyage={index:1};
   }
   function enterOrbit(fromPad=false) {
+    s.marsAirlockSite=null;
     remember();
     controls.reset();
     s.view='orbit';
@@ -280,6 +364,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     const body=target?.body;
     if (!canLand(body)) return;
     s.weatherMode='auto';
+    s.marsAirlockSite=null;
     controls.reset();
     if (s.approach) {
       s.approach.direction=direction;
@@ -304,6 +389,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     sync();
   }
   function act() {
+    if(chamber)return useMarsChamber();
     if (s.view==='surface') {
       if (s.approach) return beginApproach(-s.approach.direction);
       const field=s.survey;
@@ -334,6 +420,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
   }
   function turn(dx,dy) {
     if (!dx && !dy) return;
+    if(chamber){chamber.yaw-=dx;chamber.pitch=clamp(chamber.pitch-dy,-.86,.86);return;}
     if (!active) { ship.steerShip(dx*160,dy*160,false); return; }
     if (s.approach) {
       s.approach.align=false;
@@ -352,6 +439,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
   }
   function close() {
     if (!active) return;
+    if(chamber)return endChamber({message:'已结束体验，返回原地表位置。'});
     remember();controls.reset();
     active=ship.sessionSuspended=false;
     s.weatherMode='auto';
@@ -393,6 +481,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
 
   const controls=connectSessionInput({root,active:()=>active,toggle,turn,zoom,pick,act,resetFlight,
     move:code=>{
+      if(chamber)return;
       if (s.view==='orbit' && code==='KeyV') toggleOrbitCamera();
       else if (s.view==='surface'&&!s.approach) queueMove(s.motion,code);
     }});
@@ -436,6 +525,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
   window.addEventListener('resize',()=>{if(active)atlas.resize();});
   window.addEventListener('pagehide',e=>{
     if (e.persisted) return;
+    dropChamberVisual(chamberVisual);
     for (const composer of [ship.composer,atlas.bloomComposer]) {
       composer?.passes.forEach(pass=>pass.dispose?.());
       composer?.dispose();
@@ -469,6 +559,10 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
         ledger.visit(s.surfaceTarget.id);
         s.player={...pilot(),yaw:route.look,pitch:route.tilt};
         s.station=atlas.getSurfaceStationInfo();
+        s.marsAirlockSite=marsAirlockSite(s.surfaceTarget,s.station,s.ground);
+        if(s.marsAirlockSite&&!atlas.scene.getObjectByName('Mars EVA transfer stop / painted perimeter')){
+          atlas.scene.add(marsAirlockGroundCue(s.marsAirlockSite,s.ground));
+        }
         s.survey.wingAnchor=s.station?.wingAnchor;
         s.wingId=s.station ? 'station-wing:'+s.surfaceTarget.id+':'+s.station.archetype : null;
         s.wingKnown=ledger.state.discoveries.some(item=>item.id===s.wingId);
@@ -519,6 +613,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
       sameRenderer:ship.renderer===atlas.renderer, system:ship.currentSystemId, timeScale:ship.timeScale,
       approach:s.approach?.level, camera:s.view==='orbit'?s.player.camera:undefined,
       surveyStep:s.survey?.step, player:[s.player.x,s.player.z], frames:atlas.diagnostics.renderCount,
+      marsChamber:chamber ? {phase:chamber.phase,pos:[chamber.x,chamber.z],inspected:chamber.inspected} : null,
       surface:s.view==='surface' && !s.approach ? {
         station:s.station?.archetype, wildlife:s.station?.wildlifeKinds, wingKnown:s.wingKnown,
         route:s.survey.navigate, blocked:s.motion.blocked, speed:s.motion.speed, jumping:s.motion.airborne,
@@ -535,8 +630,18 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
       // advances it internally (capped at 40×), so only supply the remainder.
       const nextTime=atlas.solarTime+dt*ship.timeScale;
       if (active) {
-        try { update(dt,held,elapsed); atlas.solarTime=nextTime; return true; }
-        catch (error) { console.error('Atlas session',error); close(); }
+        try {
+          if(chamber){
+            if(stepMarsChamber(chamber,held,dt))endChamber({message:'回程循环完成 · 已返回原地表位置。'});
+            else{chamberVisual.draw(renderer,chamber);syncChamber();}
+          } else update(dt,held,elapsed);
+          atlas.solarTime=nextTime;
+          return true;
+        } catch (error) {
+          console.error('Atlas session',error);
+          if(chamber){endChamber({message:'接驳已中止，返回原地表。'});return true;}
+          close();
+        }
       }
       atlas.solarTime=nextTime;
       if (!held.size) ship.update(input);

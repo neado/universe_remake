@@ -44,6 +44,7 @@
         <button type="button" id="session-camera" hidden aria-keyshortcuts="V">星舰追尾</button>
         <button type="button" id="session-survey" hidden>扫描</button>
         <button type="button" id="session-wing" hidden>去前哨</button>
+        <button type="button" id="session-mars-gate" hidden>去生态站气闸</button>
         <button type="button" id="session-rename" aria-expanded="false" aria-controls="session-naming">命名</button>
       </div>
       <label id="session-weather-panel" hidden>
@@ -57,6 +58,16 @@
       </form>
       <small id="session-notice" role="status"></small>
     </aside>
+    <section id="session-mars-chamber" hidden aria-labelledby="session-mars-chamber-title">
+      <small>火星生态站 · 密闭接驳</small>
+      <strong id="session-mars-chamber-title"></strong>
+      <p id="session-mars-chamber-copy" role="status"></p>
+      <p class="session-mars-controls">WASD / 方向按钮步行 · 拖动环视 · L 使用</p>
+      <div class="session-mars-actions">
+        <button type="button" id="session-mars-use" class="session-primary"></button>
+        <button type="button" id="session-mars-abort">结束体验，回地表</button>
+      </div>
+    </section>
     <nav id="session-pad" hidden aria-label="飞行与步行">
       <button type="button" data-move="KeyW" aria-label="前进">↑</button>
       <button type="button" data-move="KeyA" aria-label="左移">←</button>
