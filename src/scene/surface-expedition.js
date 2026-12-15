@@ -207,9 +207,33 @@ const PROXIMA_D_REGOLITH = {
   skyBody: 'none', groundLow: '#5a2b22', groundMid: '#c4613c', groundHigh: '#eeab78',
 };
 
+// Carry the illustrated orbital crust onto the ground, not the procedural
+// giant. Keep each site's seeded pressure, weather, survey fauna and station.
+const TRAPPIST_B_CRUST = {
+  surfaceRifts: 'lava', skyBody: 'none',
+  zenith: [0.05, 0.03, 0.06], midSky: [0.29, 0.095, 0.07], horizon: [0.94, 0.41, 0.18],
+  fog: '#804637', groundLow: '#391b1a', groundMid: '#874535', groundHigh: '#b77758',
+  rockColor: '#473034', basaltColor: '#392c31',
+};
+const TRAPPIST_H_CRUST = {
+  surfaceRifts: 'frost', skyBody: 'none',
+  zenith: [0.02, 0.04, 0.09], midSky: [0.095, 0.20, 0.32], horizon: [0.61, 0.76, 0.88],
+  fog: '#7391aa', groundLow: '#396185', groundMid: '#97bcd3', groundHigh: '#edf6ff',
+  rockColor: '#5e7f98', basaltColor: '#536c85',
+};
+
 export function getExpeditionBiome(seed, isMars = null) {
   const text = String(seed ?? '').toLowerCase();
   const parts = text.split(':');
+  const local = resolveSiteBiome(text, parts, isMars);
+  if (isMars || parts.length < 2 || !EXPEDITION_BIOMES.includes(local)) return local;
+  const target = parts.at(-1);
+  if (target === 'trappist-1b' || target === 'tr1-b') return { ...local, ...TRAPPIST_B_CRUST };
+  if (target === 'trappist-1h' || target === 'tr1-h') return { ...local, ...TRAPPIST_H_CRUST };
+  return local;
+}
+
+function resolveSiteBiome(text, parts, isMars) {
   // Only the final token identifies the destination; earlier tokens can be user input.
   const target = parts.at(-1);
   if (!isMars && parts.length > 1 && target === 'trappist-1e') return TRAPPIST_E_TWILIGHT;
@@ -561,7 +585,8 @@ export function createExpeditionTerrain(seed, biome, terrainHeight) {
     roughness: 0.86,
     metalness: 0.08,
   });
-  material.customProgramCacheKey = () => `expedition-terrain:${alpine}:${Boolean(biome.iceSeepage)}:${Boolean(biome.lavaVeins)}`;
+  const rifts = biome.surfaceRifts;
+  material.customProgramCacheKey = () => `expedition-terrain:${alpine}:${Boolean(biome.iceSeepage)}:${rifts ?? Boolean(biome.lavaVeins)}`;
   material.onBeforeCompile = (shader) => {
     const detailVaryings = weathered ? 'varying vec3 vExpEast;\nvarying vec3 vExpNorth;\n' : '';
     shader.vertexShader = 'varying vec3 vExpPos;\n' + detailVaryings + shader.vertexShader.replace(
@@ -659,7 +684,17 @@ export function createExpeditionTerrain(seed, biome, terrainHeight) {
         float brineMask = smoothstep(0.46, 0.76, tFbm(uvPos * 0.45 + vec2(3.1, -2.4), groundFootprint * 0.063));
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.24, 0.74, 0.92), canyonDepth * brineMask * 0.62);
         ` : ''}
-        ${biome.lavaVeins ? `
+        ${rifts === 'lava' ? `
+        // Broken, incandescent seams in basalt; fade before the cracks alias.
+        float hotEdge = abs(macro - 0.47 + 0.09 * (detail - 0.44));
+        float melt = smoothstep(0.34, 0.58, detail) * tFilter(groundFootprint * 0.82);
+        totalEmissiveRadiance += melt * (vec3(1.70, 0.36, 0.044) * (1.0 - smoothstep(0.003, 0.017, hotEdge))
+          + vec3(0.46, 0.064, 0.01) * (1.0 - smoothstep(0.0, 0.043, hotEdge)));
+        ` : rifts === 'frost' ? `
+        float iceSeam = abs(macro - 0.425 + 0.045 * (detail - 0.44));
+        float fissure = (1.0 - smoothstep(0.002, 0.018, iceSeam)) * tFilter(groundFootprint * 0.82);
+        diffuseColor.rgb *= mix(vec3(1.0), vec3(0.20, 0.39, 0.55), fissure);
+        ` : biome.lavaVeins ? `
         float crack = 1.0 - smoothstep(0.0, 0.055, abs(detail - 0.52));
         float lowMask = 1.0 - smoothstep(-6.0, 1.5, vExpPos.y);
         diffuseColor.rgb += vec3(1.35, 0.38, 0.06) * crack * lowMask * 1.4;
