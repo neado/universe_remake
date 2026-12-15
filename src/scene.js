@@ -3,6 +3,8 @@ import { marsSurface, europaSurface, saturnWeather } from './scene/planet-surfac
 import { createWorldMaterial, resolveWorldSurface } from './scene/exoplanet-surfaces.js';
 import { createOuterMaterial, resolveOuterSurface } from './scene/outer-worlds.js';
 import { createIntraWarp, createInterstellarWarp, orbitArrivalScale } from './scene/atlas-warp-fx.js';
+import { createLunarLink } from './lunar-link.js';
+import { createLunarCar, DECK } from './scene/lunar-link.js';
 import { createExpeditionStation } from './scene/expedition-station.js';
 import { createExpeditionEcology } from './scene/expedition-ecology.js';
 import { createExpeditionWeather } from './scene/expedition-weather.js';
@@ -2555,7 +2557,12 @@ export class AtlasScene {
       shipDocked: true,
     });
     const surfaceObstaclesFlying = surfaceObstaclesDocked.filter((o) => o.kind !== 'skiff-hull');
+    const sample = (x,z) => terrainHeight(x,z,this.seed);
+    const lunarLink = createLunarLink(this.state.surfaceTarget, colonyBase.userData, markerSource, sample, surfaceObstaclesDocked);
+    const lunarCar = lunarLink && createLunarCar(lunarLink, sample);
+    if (lunarCar) colonyBase.add(lunarCar.root);
     this.data = {
+      lunarLink, lunarCar,
       terrain, props, sky, clouds, field, course, player, pilot, cabin, stars, biome, biomeFogColor, fadeDock,
       surfaceAmbient, approach, ecology, weather, wildlife, cloudTint: new THREE.Vector3(...biome.horizon),
       padHeight: terrainHeight(0, 7, this.seed), contact: groundContact(this.scene, this.seed),
@@ -4001,7 +4008,9 @@ export class AtlasScene {
     const flight = input.flying === true || altitude > 4;
     const first = input.camera === 'first' || input.camera === 'cockpit';
     const narrow = this.camera.aspect < 0.8;
-    const jetHeight = flight ? 0 : Math.max(0, finite(input.jetpackHeight));
+    this.data.lunarCar?.update();
+    const lift = DECK * (this.data.lunarLink?.lift ?? 0);
+    const jetHeight = flight ? 0 : Math.max(0, finite(input.jetpackHeight)) + lift;
     const jetpacking = !flight && input.jetpacking === true;
     const bodyY = ground + altitude + jetHeight;
     const pitchFeedback = flight ? clamp(pitch, -0.55, 0.55) : pitch;
@@ -4970,6 +4979,10 @@ export class AtlasScene {
   getSurfaceObstacles() {
     if (this.view !== 'surface') return null;
     return this.state.player?.flying ? (this.data.surfaceObstaclesFlying ?? null) : (this.data.surfaceObstaclesDocked ?? null);
+  }
+
+  getLunarLink() {
+    return this.view === 'surface' ? this.data.lunarLink : null;
   }
 
   getSurfaceStationInfo() {

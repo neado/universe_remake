@@ -2969,6 +2969,12 @@ a:focus-visible {
 }
 
 .survey-options { display:flex; gap:6px; }
+#survey-panel #lunar-link {
+  width:100%; min-height:40px; margin-top:5px; color:#ffdea7;
+  border-color:#f4c98680; background:linear-gradient(95deg,#55391985,#102836);
+  font-variant-numeric:tabular-nums;
+}
+#survey-panel #lunar-link:disabled { color:#abdfea; border-color:#82d7ef55; cursor:default; }
 .survey-options button { flex:1 1 0; white-space:nowrap; }
 #survey-panel #survey-companion { padding-inline:5px; color:#ffdc97; }
 
