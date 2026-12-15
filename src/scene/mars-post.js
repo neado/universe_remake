@@ -4,17 +4,17 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 const mat=(color,roughness=.78,metalness=.13, emissive=0, emissiveIntensity=0)=>
   new THREE.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity});
 const ink=color=>new THREE.MeshBasicMaterial({color});
-const ASH_CERAMIC=0xb3bdbe;
-const PETROL_EDGE=0x536a70;
-export const MARS_PRESSURE_LIGHT=Object.freeze({standby:0x687276,active:0xd7a472});
+const ASH_CERAMIC=0xdfd8c6;
+const PETROL_EDGE=0x648e8d;
+export const MARS_PRESSURE_LIGHT=Object.freeze({standby:0x829894,active:0xd7a472});
 
 // Main Mars hull only. The shared Elysanthem/wing finishes are left alone.
 export function marsHabitatFootingFinishes() {
   return {
-    base:mat(0x303637,.86,.12),
-    pearl:mat(0x41494c,.83,.14),
+    base:mat(0x626e6e,.86,.12),
+    pearl:mat(0xaca99a,.76,.14),
     trim:mat(PETROL_EDGE,.78,.16),
-    glass:mat(0x343e42,.87,.12),
+    glass:mat(0x788a87,.82,.12),
   };
 }
 function part(parent,name,geo,m,x,y,z){
@@ -29,28 +29,84 @@ function soft(parent,name,m,x,y,z,w,h,d,r=.085){
   return part(parent,name,new RoundedBoxGeometry(w,h,d,2,r),m,x,y,z);
 }
 
+// Extrude a closed Y/Z roof profile across the long x axis. The cap's
+// upper nose carries the dust eyebrow while the underside can return light.
+function brow(parent,name,material,length,outline) {
+  const path=new THREE.Shape();
+  outline.forEach(([y,z],i)=>i?path.lineTo(-z,y):path.moveTo(-z,y));
+  path.closePath();
+  const geometry=new THREE.ExtrudeGeometry(path,{depth:length,bevelEnabled:false,steps:1});
+  geometry.rotateY(Math.PI/2);
+  geometry.translate(-length/2,0,0);
+  return part(parent,name,geometry,material,0,0,0);
+}
+
+// Mature civilian forming: art shows only a narrow field boundary around
+// the daylight intake, never a second pane over the occupied bays. No glow
+// pass, particle system, dynamic lights, collision or weather hooks.
+function environmentalFieldEdge(shell) {
+  const geometry=new THREE.BufferGeometry(), positions=[], colors=[], index=[];
+  const points=38;
+  for(let i=0;i<=points;i++){
+    const t=i/points, x=(t-.5)*10.30, outer=Math.abs(t*2-1);
+    const fade=Math.sin(Math.PI*t)**.65;
+    const middle=4.396+.092*(1-Math.cos((t-.5)*Math.PI));
+    const z=3.273+.006*outer;
+    for(let k=0;k<3;k++){
+      positions.push(x,middle+(k-1)*.018,z);
+      colors.push(.79,.92,.86,(k===1?.53:.03)*fade*(.39+.61*outer**1.4));
+    }
+    if(i<points){
+      const q=i*3;
+      index.push(q,q+3,q+1,q+1,q+3,q+4,q+1,q+4,q+2,q+2,q+4,q+5);
+    }
+  }
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,4));
+  geometry.setIndex(index);geometry.computeVertexNormals();
+  const field=new THREE.MeshBasicMaterial({color:0xbdd2ca,opacity:.23,vertexColors:true,
+    transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false});
+  part(shell,'Civilian daylight field / glancing edge',geometry,field,0,0,0).renderOrder=3;
+}
 // Real Mars only. This replaces the above-deck skin, not its three footing
 // anchors, support sweep, research markers, environmental shaders or routes.
 export function installMarsEcoHabitat(hall,rearFoot) {
-  const ceramic=mat(ASH_CERAMIC,.77,.12), shade=mat(0x363e41,.86,.14);
-  const seal=mat(0x252d31,.86,.11), edge=mat(PETROL_EDGE,.78,.16);
-  const joint=mat(0x697474,.82,.18), warm=ink(0xd3a371);
-  const garden=mat(0x28291e,.79,.03,0x442813,.22);
-  const clear=new THREE.MeshBasicMaterial({color:0xa0aaa1,opacity:.17,
+  const ceramic=mat(ASH_CERAMIC,.68,.10), shade=mat(0x85877a,.84,.12);
+  const seal=mat(0x455658,.83,.11), edge=mat(PETROL_EDGE,.72,.15);
+  const joint=mat(0x83928b,.76,.16), warm=ink(0xdba770);
+  const glazed=new THREE.MeshBasicMaterial({color:0xb1beb8,opacity:.11,
     transparent:true,depthWrite:false});
-  const herb=mat(0x536d35,.73,.02,0x53622a,.55);
-  const lightHerb=mat(0x829953,.89,0,0x819340,.24);
-  const bed=mat(0x8b5c3b,.82,.12,0x673712,.18);
-  const glow=ink(0xedc387), guide=ink(0x849395);
+  const sightlight=new THREE.MeshBasicMaterial({color:0xd7ddd3,opacity:.15,
+    transparent:true,depthWrite:false});
+  const bounce=mat(0xf1eada,.74,.06,0xe6dec8,.24);
+  const ceiling=mat(0xdddfcc,.78,.07,0xbebda7,.12);
+  const backing=mat(0xabae98,.79,.08,0xa6a687,.105);
+  const herb=mat(0x607343,.77,.02,0x53622a,.29);
+  const lightHerb=mat(0x9aaa63,.87,0,0x819340,.23);
+  const bed=mat(0x7f9283,.79,.08,0x586c54,.045);
+  const guide=ink(0x889d99);
+  const task=ink(0xe2af76);
 
   const shell=new THREE.Group();
   shell.name='Mars / sealed ecology operations';
   hall.add(shell);
   soft(shell,'Shielded underdeck',shade,0,3.01,0,10.84,.60,5.78,.22);
-  soft(shell,'Single pressure shell',ceramic,0,3.67,0,10.54,1.24,5.65,.30);
-  soft(shell,'Dust-baffled dorsal shield',ceramic,0,4.41,-.18,11.27,.53,6.52,.25);
-  soft(shell,'Front eyebrow / deep overhang',shade,0,4.15,2.68,10.02,.23,1.16,.105);
+  soft(shell,'Single pressure shell',ceramic,0,3.65,-.61,10.54,1.20,4.42,.30);
+  soft(shell,'Dust-baffled dorsal shield',ceramic,0,4.51,-.72,11.11,.323,5.44,.161);
+  brow(shell,'Continuous dust eyebrow',ceramic,11,[
+    [4.308,2.31],[4.354,2.64],[4.371,2.94],[4.408,3.235],
+    [4.468,3.25],[4.574,3.02],[4.646,2.67],[4.674,2.17],
+    [4.649,1.74],[4.578,1.64],[4.395,1.69],
+  ]);
+  brow(shell,'Elliptic return to daylight',ceiling,10.43,[
+    [4.154,1.79],[4.172,2.26],[4.214,2.67],[4.282,3.075],
+    [4.326,3.18],[4.344,2.85],[4.283,2.33],[4.242,1.80],
+  ]);
+  environmentalFieldEdge(shell);
   tile(shell,'Pale edge datum',edge,0,3.22,2.86,9.80,.045,.082);
+  for (const x of [-5.05,4.69]) {
+    soft(shell,'Lateral mineral enclosure',ceramic,x,3.73,2.23,.35,1.27,1.41,.115);
+  }
 
   // Passenger side: the offset dark inner door sits inside a deep pale frame.
   // Geometry is non-interactive; approach and survey still belong to the
@@ -67,45 +123,77 @@ export function installMarsEcoHabitat(hall,rearFoot) {
   tile(entry,'Cabin datum strip',warm,0,.57,.641,.59,.030,.036);
   soft(entry,'Sheltered transfer sill',shade,0,-.60,.43,1.88,.13,.99,.046);
 
-  // Broaden the glazed face under the existing roof instead of exposing
-  // the whole pressure hull. Each opening uses one transparent pane only.
-  const view=new THREE.Group();
-  view.name='G / sheltered crop loop';
-  view.position.set(1.89,3.69,2.81);shell.add(view);
-  soft(view,'Recessed growth viewport bezel',shade,0,0,.04,4.38,1.01,.29,.11);
-  tile(view,'Warmlit rack alcove',garden,0,0,.195,4.13,.81,.037);
-  tile(view,'Growth-array task illumination',glow,0,.354,.272,4.06,.031,.098);
-  tile(view,'Shielded sill return channel',bed,0,-.365,.276,4.11,.075,.10);
-  const trayMats=[herb,lightHerb];
-  const leaves=trayMats.map((m,i)=>{
-    const b=new THREE.InstancedMesh(new THREE.SphereGeometry(1,6,4),m,12);
-    b.name=i?'Crop loop / new leaf tips':'Crop loop / clustered biomass';view.add(b);return b;
+  // The sunward pressure front has a steep upper collector and one
+  // vertical low-glare viewing pane per bay. Their height bands are disjoint,
+  // not transparencies laid on top of each other. Broad chamfered reflectors
+  // and daylight finish are baked into visible geometry, not fake light rays.
+  function bay(name,x,width,windowName,paneName) {
+    const room=new THREE.Group();
+    room.name=name;
+    room.position.set(x,3.63,2.41);shell.add(room);
+    tile(room,'Continuous sealed bay back',backing,0,.049,-.57,width-.11,1.17,.083);
+    tile(room,'Mineral daylight cavity floor',ceiling,0,-.465,.060,width-.052,.12,1.23);
+    for(const sign of [-1,1]){
+      const fin=soft(room,'Pale splayed pressure wall',ceramic,sign*(width/2-.055),.08,.046,.13,1.14,1.26,.057);
+      fin.rotation.y=sign*.065;
+    }
+    for(const x of [-.31,.31]){
+      const reflector=tile(room,'Pale inclined daylight reflector',bounce,width*x*.79,.405,-.16,width*.46,.060,.77);
+      reflector.rotation.x=.32;
+    }
+    const collector=tile(room,paneName,sightlight,0,.505,.638,width-.07,.244,.012);
+    collector.rotation.x=-.49;
+    collector.renderOrder=2;
+    tile(room,'Thermal break between collector and viewing pane',edge,0,.395,.684,width,.062,.13);
+    const slab=tile(room,windowName,glazed,0,-.071,.712,width-.06,.846,.012);
+    slab.renderOrder=2;
+    for(const x of [-.5,-.25,0,.25,.5]) {
+      tile(room,'Mineral pressure mullion',joint,x*width,-.07,.716,.057,.86,.072);
+      if(x===-.5||x===0||x===.5) {
+        const rib=soft(room,'Collector mineral ribs',ceramic,x*width,.517,.657,.060,.259,.080,.021);
+        rib.rotation.x=-.49;
+      }
+    }
+    return room;
+  }
+  const view=bay('G / daylight crop loop',1.89,4.22,'Shield glazing','Crop daylight collector');
+  // Deliberately stagger actual bedding at different depths instead of a
+  // strip of green decals. Reserve a seam down the middle for maintenance.
+  for(const [x,width,z,height] of [[-1.14,1.68,.40,-.342],[.89,1.75,.38,-.328],[-.03,3.61,-.31,-.158]]){
+    soft(view,'Recessed ceramic grow bed',bed,x,height,z,width,.111,.29,.047);
+    tile(view,'Closed return gutter',joint,x,height-.061,z+.12,width-.07,.028,.065);
+  }
+  const foliage=new THREE.SphereGeometry(1,6,4);
+  const leaves=[herb,lightHerb].map((m,i)=>{
+    const leaf=new THREE.InstancedMesh(foliage,m,24);
+    leaf.name=i?'Crop loop / new leaf tips':'Crop loop / clustered biomass';
+    view.add(leaf);return leaf;
   });
   const stem=new THREE.Object3D();
-  for(let n=0;n<24;n++){
-    const row=Math.floor(n/3), which=n%2;
-    const ix=n%3;
-    stem.position.set(-1.84+row*.519+Math.sin(n*2.2)*.05,-.145+ix*.093,.274+(ix%2)*.049);
-    stem.rotation.set(.17*Math.sin(n),0,.79*Math.cos(n*1.7));
-    stem.scale.set(.077+Math.cos(n*2.09)*.025,.109+ix*.009,.034);
-    stem.updateMatrix();leaves[which].setMatrixAt((n-which)/2,stem.matrix);
+  for(let n=0;n<48;n++){
+    const crop=Math.floor(n/6), t=n%6, front=crop<5;
+    const left=crop<2;
+    const cx=front?(left?-1.53+crop*.67:.29+(crop-2)*.56):-1.39+(crop-5)*1.12;
+    stem.position.set(cx+Math.cos(t*2.4)*.10,(front?-.276:-.094)+(t%3)*.071,(front?.43:-.29)+Math.sin(t*2.1)*.070);
+    stem.rotation.set(.33*Math.sin(n),.1*n,.91*Math.cos(n*1.7));
+    stem.scale.set(.073+Math.cos(n*2.09)*.029,.132+(t%3)*.020,.049);
+    stem.updateMatrix();leaves[n%2].setMatrixAt(Math.floor(n/2),stem.matrix);
   }
   leaves.forEach(b=>{b.instanceMatrix.needsUpdate=true;});
-  tile(view,'Shield glazing',clear,0,0,.395,4.18,.835,.012).renderOrder=2;
-  for(const x of [-2.087,-1.05,0,1.05,2.087]) tile(view,'Protective mullion',edge,x,0,.394,.060,.87,.071);
+  for(const x of [-1.52,.12,1.52]) tile(view,'Ecology instrumentation back rails',edge,x,.114,-.444,.060,.57,.105);
 
-  // The other side of the airlock is a smaller shielded work-bay window.
-  // The matching head and sill make it one rhythm without glazing the door.
-  const work=new THREE.Group();
-  work.name='W / sheltered habitat window';
-  work.position.set(-4.20,3.69,2.81);shell.add(work);
-  soft(work,'Recessed work-bay bezel',shade,0,0,.04,1.71,1.01,.29,.11);
-  tile(work,'Sheltered bay bulkhead',garden,0,0,.184,1.50,.81,.037);
-  tile(work,'Diffuse bench light',glow,0,.324,.268,1.32,.024,.087);
-  tile(work,'Work-bay shadow line',seal,0,-.19,.278,1.36,.120,.093);
-  for(const x of [-.43,.37]) tile(work,'Work-bay equipment shadow',seal,x,-.046,.270,.27,.31,.071);
-  tile(work,'Shielded work glazing',clear,0,0,.395,1.51,.835,.012).renderOrder=2;
-  for(const x of [-.75,0,.75]) tile(work,'Protected work-bay frame',edge,x,0,.394,.055,.87,.071);
+  const work=bay('W / daylit crew bay',-4.20,1.63,'Shielded work glazing','Crew daylight collector');
+  // Scene geometry only: a daylight shift bay, not a newly walkable interior.
+  soft(work,'Folded communal work ledge',bounce,0,-.136,-.091,1.19,.082,.535,.035);
+  for(const x of [-.43,.40]) {
+    soft(work,'Civilian seat shell',edge,x,-.287,.319,.278,.082,.315,.038);
+    const back=soft(work,'Seatback under daylight',bed,x,-.165,.431,.260,.269,.056,.025);
+    back.rotation.x=-.13;
+  }
+  const console=soft(work,'Inclined shift terminal',joint,.27,-.069,-.22,.268,.057,.260,.021);
+  console.rotation.x=.34;
+  tile(work,'Terminal sleep indicator',task,.27,-.034,-.208,.095,.011,.021);
+  tile(work,'Crew circulation shelf',ceiling,-.37,.111,-.442,.51,.071,.15);
 
   // Where the existing rear support already occupies ground, a slim sealed
   // throat continues below grade. Keep this cladding in its collision radius;
@@ -128,8 +216,8 @@ export function createMarsStationSurveyor(sampleTerrain=null) {
   const rover=new THREE.Group();
   rover.name='aurora-solar-rover';
   rover.userData.model='MARS station geologic sample and shelter inspection';
-  const blueGray=mat(0x708794,.83,.16), dark=mat(0x293134,.87,.14);
-  const graphite=mat(0x3d474c,.82,.18), amber=mat(0xb1814f,.86,.14);
+  const blueGray=mat(0x8099a1,.78,.16), dark=mat(0x293134,.87,.14);
+  const graphite=mat(0x4b595a,.82,.18), amber=mat(0xb1814f,.86,.14);
   const blueLens=mat(0x334047,.61,.24);
   const label=ink(0xc38a54), signal=ink(0x819496);
   const caseG=new THREE.Group();

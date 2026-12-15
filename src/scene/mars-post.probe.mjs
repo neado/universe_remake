@@ -49,16 +49,37 @@ assert.equal(shape(a.base.getObjectByName('Research wing')),shape(b.base.getObje
 assert.equal(shape(a.wildlife.group),shape(b.wildlife.group),'the peripheral patrol is not the task unit');
 const station=b.base.getObjectByName('Mars / sealed ecology operations');
 assert.ok(station.getObjectByName('A / recessed EVA pressure transition'));
-assert.ok(station.getObjectByName('G / sheltered crop loop'));
+assert.ok(station.getObjectByName('G / daylight crop loop'));
 const greenhouse=station.getObjectByName('Shield glazing');
 const workWindow=station.getObjectByName('Shielded work glazing');
 assert.ok(greenhouse && workWindow,'the two occupied bays have protected glazing');
 const translucent=[];
 station.traverse(n=>{if(n.isMesh && n.material.transparent)translucent.push(n);});
-assert.deepEqual(translucent.map(o=>o.name).sort(),['Shield glazing','Shielded work glazing']);
-assert.ok(translucent.every(n=>n.material.opacity<=.19&&!n.material.depthWrite));
-const windowArea=translucent.reduce((sum,n)=>sum+n.geometry.parameters.width*n.geometry.parameters.height,0);
-assert.ok(windowArea>4.65&&windowArea<4.85);
+assert.deepEqual(translucent.map(o=>o.name).sort(),[
+ 'Civilian daylight field / glancing edge','Crew daylight collector','Crop daylight collector',
+ 'Shield glazing','Shielded work glazing',
+]);
+assert.ok(translucent.every(n=>n.material.opacity<=.23&&!n.material.depthWrite));
+const windowArea=[greenhouse,workWindow].reduce((sum,n)=>sum+n.geometry.parameters.width*n.geometry.parameters.height,0);
+assert.ok(windowArea>4.60&&windowArea<5.20);
+const edge=station.getObjectByName('Civilian daylight field / glancing edge');
+assert.ok(edge.geometry.attributes.position.count<130&&edge.geometry.index.count<=456);
+assert.equal(edge.geometry.attributes.color.itemSize,4);
+for(const c of ['Crew day','Crop day']){
+ const upper=translucent.find(n=>n.name.startsWith(c));
+ const lower=c.startsWith('Crop')?greenhouse:workWindow;
+ assert.ok(upper.rotation.x<-.4);
+ const upperBox=new THREE.Box3().setFromObject(upper);
+ const lowerBox=new THREE.Box3().setFromObject(lower);
+ assert.ok(upperBox.min.y>lowerBox.max.y,'daylight intake must not stack on view glass');
+}
+assert.ok(station.getObjectByName('Folded communal work ledge'));
+assert.equal(station.getObjectByName('Crop loop / clustered biomass').count,24);
+assert.equal(station.getObjectByName('Crop loop / new leaf tips').count,24);
+assert.ok(station.getObjectByName('Pale inclined daylight reflector').material.roughness>.7);
+const shellBox=new THREE.Box3().setFromObject(station);
+const fieldBox=new THREE.Box3().setFromObject(edge);
+assert.ok(fieldBox.max.y<shellBox.max.y && fieldBox.min.y>shellBox.min.y);
 const door=station.getObjectByName('Dust pocket shell');
 const facX=(n)=>{const x=n.position.x+n.parent.position.x;const w=n.geometry.parameters.width;return [x-w*.5,x+w*.5];};
 assert.ok(facX(workWindow)[1]<facX(door)[0] && facX(door)[1]<facX(greenhouse)[0]);
@@ -102,7 +123,7 @@ assert.ok(r.getObjectByName('Recessed survey camera')&&r.getObjectByName('Rimmed
 const shellMat=r.getObjectByName('Ceramic hull').material;
 const drawerMat=r.getObjectByName('Rimmed removable sample drawer').material;
 const lensMat=r.getObjectByName('Recessed survey camera').material;
-assert.ok(shellMat.color.b>shellMat.color.g&&shellMat.color.g>shellMat.color.r&&shellMat.roughness>.8);
+assert.ok(shellMat.color.b>shellMat.color.g&&shellMat.color.g>shellMat.color.r&&shellMat.roughness>.72);
 assert.ok(drawerMat.color.r>drawerMat.color.g&&drawerMat.color.g>drawerMat.color.b&&drawerMat.roughness>.8);
 assert.ok(lensMat.roughness>.6&&lensMat.metalness<.25);
 const absBounds=new THREE.Box3().setFromObject(r);
@@ -132,4 +153,4 @@ for(const t of [target('earth'),target('moon','sol',false,true),target('mars','p
 }
 console.log({oldStation:tally(a.base.getObjectByName('Twin arc observatory')),
  newStation:tally(b.base.getObjectByName('Twin arc observatory')),oldRover:tally(o),newRover:tally(r)});
-console.log('PASS · native Mars scene routing; closed airlock/greenhouse only, exact collision and quest anchors, terrain-contact shoes, no surrounding or generated planet changes');
+console.log('PASS · Mars daylight collectors and civilian field within sealed station; exact collision and quest anchors, unchanged robot stance and surrounding worlds');
