@@ -3,10 +3,8 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { pathToFileURL } from 'node:url';
-import { resolve } from 'node:path';
-const THREE = await import(process.env.ATLAS_THREE_MODULE
-  ? pathToFileURL(resolve(process.env.ATLAS_THREE_MODULE)).href : 'three');
+import { pathToFileURL } from "node:url";
+const THREE = await import(process.env.ATLAS_THREE_MODULE ? pathToFileURL(process.env.ATLAS_THREE_MODULE).href : "three");
 const require=createRequire(import.meta.url);
 const {wrapPort,createTransfer}=require('./b07-runtime.js');
 
@@ -16,7 +14,8 @@ const dig = val=>createHash('sha256').update(val).digest('hex');
 const unpack=(zip)=>execFileSync('python3',['-c',"import sys,zipfile;sys.stdout.buffer.write(zipfile.ZipFile(sys.argv[1]).read('explore/atlas-explore.html'))",zip],{maxBuffer:20*1024*1024}).toString();
 const [baseline,candidate]=paths.map(unpack);
 assert.equal(dig(baseline),'a902c42cecb7a9f6ba49499893994fab05d53bf0af6ef0af3b5a250fa9b0e223');
-assert.equal(dig(candidate),'740b1c74ad4c66e50feb2f61571435eb802f1b690b6a09da1718ba8004aca6cf');
+assert.equal(dig(candidate),'a4b2954e17f45a92edcac712d6860d06e0260485f33c35e8d45e3d905788c38d');
+assert(candidate.includes('B07_LakesideTransfer'));
 const js=/<script defer>([\s\S]*)<\/script>/.exec(candidate)?.[1];
 assert(js?.includes('T_=recovered.makePort;l8=recovered.bind'));
 execFileSync(process.execPath,['--check'],{input:js,maxBuffer:1e6});
@@ -74,10 +73,24 @@ for(const aspect of [1280/800,390/844,844/390]){
  assert(p.recoveredCommand('reserve'));
  assert.equal(p.recoveredCommand('return'),false,'requires physical return to station entrance');
  const fakeRenderer={autoClear:true,clearDepth(){this.d=1;},render(scene,camera){
-   assert(scene.children.length>40,'uses real B07 3D geometry');
+   assert.equal(scene.name,'B07_LakesideTransfer');
+   for(const name of ['Hatch_Jamb','Elliptic_Bents','Lake_Window','Quiet_Seat','Cryo_Board_Ink',
+     'Ice_Dispatch_Map','Ice_Observed_Trace','A03_Reservation_Trace']){
+       assert(scene.getObjectByName(name)?.isMesh,name);
+   }
+   assert(scene.children.length<=90,'material batches avoid loose per-piece geometries');
+   assert.equal(scene.children.filter(child=>child.isLight).length,3);
+   const geometry=scene.getObjectByName('Quiet_Seat').geometry;
+   geometry.computeBoundingBox();
+   assert(geometry.boundingBox.max.x < -2.28,'seats leave the corridor collision envelope clear');
+   const boardBounds=scene.getObjectByName('Cryo_Desk_Walnut').geometry;
+   boardBounds.computeBoundingBox();
+   assert(boardBounds.boundingBox.min.x>2.28,'board leaves the route clear');
+   assert.equal(scene.getObjectByName('Ice_Observed_Trace').material.color.getHex(),0xa1d0ce);
+   assert.equal(scene.getObjectByName('A03_Reservation_Trace').material.color.getHex(),0xeecd99);
    assert.equal(camera.aspect,aspect);assert(this.d);this.calls=(this.calls??0)+1;
  }};
- p.draw(fakeRenderer);assert.equal(fakeRenderer.calls,1);assert(fakeRenderer.autoClear);
+ step(); p.draw(fakeRenderer);assert.equal(fakeRenderer.calls,1);assert(fakeRenderer.autoClear);
  assert(p.recoveredCommand('door'));
  until(w=>w.recovered.atDoor&&!w.recovered.guide);
  assert(p.recoveredCommand('return'));
