@@ -134,6 +134,15 @@ const WORLD_BIOME_PRESETS = {
   },
 };
 
+// The atlas and deep-space charts approach the same ice ocean from
+// different orbits. Neither landing belongs in the random biome pool.
+const MILLER_ICE_SHELF = {
+  name: 'miller-ice-shelf', airless: false, skyBody: 'none', floraStyle: 'crystal-blades',
+  zenith: [0.015, 0.045, 0.11], midSky: [0.09, 0.24, 0.38], horizon: [0.58, 0.80, 0.91],
+  fog: '#759eb8', groundLow: '#285570', groundMid: '#79abc4', groundHigh: '#def6fb',
+  rockColor: '#365871', basaltColor: '#4f7894', crystalColor: '#93edff',
+};
+
 const EXPEDITION_BIOMES = [
   // Preserve procedural rust-canyon worlds, including their fictitious ring.
   // Only the real Mars preset owns the dusty corridor and Phobos / Deimos.
@@ -176,6 +185,9 @@ const EXPEDITION_BIOMES = [
 export function getExpeditionBiome(seed, isMars = null) {
   const text = String(seed ?? '').toLowerCase();
   const parts = text.split(':');
+  // Only the final token identifies the destination; earlier tokens can be user input.
+  const target = parts.at(-1);
+  if (!isMars && parts.length > 1 && (target === 'gargantua-miller' || target === 'bh-ice')) return MILLER_ICE_SHELF;
   for (let i = parts.length - 1; i >= 1; i -= 1) {
     // An explicit non-Mars target (including a generated namesake) overrides
     // a 'mars' token in the user's seed. Legacy seed-only Mars lookups still work.
