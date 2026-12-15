@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { AtlasScene } from '../src/scene.js';
+import { KIVU_IR, kivuUnitNormal } from '../src/scene/titan-kivu-optics.js';
 import { SOLAR_BODIES } from '../src/world-data.js';
 import { TITAN_RADIUS_KM, TITAN_HAZE_TOP_KM, TITAN_REFERENCE_DETACHED_HAZE_KM } from '../src/scene/titan-visible-atmosphere.js';
 
@@ -19,6 +20,23 @@ const air=core.getObjectByName('titan-stratified-visible-haze');
 assert(air?.isMesh && air.material.transparent && !air.material.depthWrite);
 assert(core.material.fragmentShader.includes('opaque photosphere'));
 assert(core.material.uniforms.uLight===air.material.uniforms.uLight);
+const optics=core.userData.titanObservation;
+assert.equal(optics.channel,0);
+assert.equal(core.material.uniforms.uKivuInfrared,air.material.uniforms.uKivuInfrared);
+assert.equal(core.material.uniforms.uKivuInfrared.value,false);
+assert.equal(optics.setChannel(1),true);
+assert.equal(core.material.uniforms.uKivuInfrared.value,true);
+for(const n of ['1',2,-1,NaN])assert.equal(optics.setChannel(n),false);
+assert.equal(optics.channel,1);
+assert.equal(optics.setChannel(0),true);
+assert.equal(air.material.uniforms.uKivuInfrared.value,false);
+const k=kivuUnitNormal();
+assert(Math.abs(THREE.MathUtils.radToDeg(Math.asin(k.y))-KIVU_IR.latitude)<1e-8);
+assert(Math.abs(360+THREE.MathUtils.radToDeg(Math.atan2(k.z,k.x))-KIVU_IR.longitudeEast)<1e-8);
+assert.equal(KIVU_IR.widthKm,77.5);
+assert.equal(KIVU_IR.titanRadiusKm,TITAN_RADIUS_KM);
+assert.equal(KIVU_IR.bandMicrometers,5);
+
 assert.equal(core.material.uniforms.uLight.value.distanceTo(native.sunDir),0);
 assert.equal(core.geometry.parameters.radius,native.scale.radius);
 assert(Math.abs((air.geometry.parameters.radius/native.scale.radius-1)*TITAN_RADIUS_KM-TITAN_HAZE_TOP_KM)<1e-5);
@@ -108,7 +126,7 @@ const fails=[
   [{body:{...titan},isMoon:true},{selectedPlanet:'saturn'}],[real,{scaleId:7}],
   [{id:'europa',body:europa,isMoon:true,parentId:'jupiter',systemId:'sol'},{}],
 ];
-for(const [target,state] of fails){const v=build(target,state);assert(!has(v));v.dispose();}
+for(const [target,state] of fails){const v=build(target,state);assert(!has(v));assert(!v.primary.userData.titanObservation);v.dispose();}
 const legacy=AtlasScene.prototype.createApproachGlobe.call(
   {state:{selectedPlanet:'saturn',selectedMoon:'titan'}},
   {id:'titan',isMoon:true,visualBody:titan,systemId:'sol',parentId:'saturn'});
