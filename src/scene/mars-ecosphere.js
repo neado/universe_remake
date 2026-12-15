@@ -96,17 +96,23 @@ function applyTerrain(material,layout,tex,water) {
           float wheelStripe=1.0-smoothstep(.056,.17,abs(abs(ecoXZ.x-wheelAxis)-1.24));
           machineMat=mix(machineMat,vec3(.474,.458,.387),wheelStripe*.69);
           diffuseColor.rgb=mix(diffuseColor.rgb,machineMat,m.b*.95);
-          // Irrigation follows the existing ground mesh exactly through
-          // every LOD. Two subdued flowing folds, no overlay or reflection pass.
-          float waterA=sin(ecoXZ.y*.81+sin(ecoXZ.x*1.5)*.61-uMarsWaterTime*.83);
-          float waterB=sin(ecoXZ.y*2.46+ecoXZ.x*.78-uMarsWaterTime*1.43);
-          float waterTone=.58+.23*waterA+.12*waterB;
-          float pond=1.0-smoothstep(.73,1.0,length((ecoXZ-vec2(${MARS_POND.x},${MARS_POND.z}))/vec2(${MARS_POND.rx},${MARS_POND.rz})));
-          float mildReflection=smoothstep(.58,.94,waterTone)*pond;
-          vec3 waterWet=mix(vec3(.045,.175,.173),vec3(.148,.320,.291),waterTone);
-          waterWet=mix(waterWet,vec3(.220,.375,.331),mildReflection*.27);
-          vec3 waterMat=mix(vec3(.085,.123,.095),waterWet,.72+.28*uMarsWaterPower);
-          diffuseColor.rgb=mix(diffuseColor.rgb,waterMat,m.a*.98);
+          // All water uses the original terrain at every LOD. No separate
+          // surface geometry, reflection pass or extra draw submissions.
+          if(m.a>.004){
+            float waterA=sin(ecoXZ.y*.81+sin(ecoXZ.x*1.5)*.61-uMarsWaterTime*.83);
+            float waterB=sin(ecoXZ.y*2.46+ecoXZ.x*.78-uMarsWaterTime*1.43);
+            float waterTone=.58+.23*waterA+.12*waterB;
+            vec2 poolXZ=ecoXZ-vec2(${MARS_POND.x},${MARS_POND.z});
+            poolXZ.x-=${MARS_POND.lean}*poolXZ.y;
+            float pool=1.0-smoothstep(.74,1.05,length(poolXZ/vec2(${MARS_POND.rx},${MARS_POND.rz})));
+            float shallow=pool*(1.0-smoothstep(.24,.96,m.a));
+            float mildReflection=smoothstep(.58,.94,waterTone)*pool;
+            vec3 waterWet=mix(vec3(.045,.175,.173),vec3(.148,.320,.291),waterTone);
+            waterWet=mix(waterWet,vec3(.220,.375,.331),mildReflection*.27);
+            waterWet=mix(waterWet,vec3(.177,.308,.265),shallow*.19);
+            vec3 waterMat=mix(vec3(.085,.123,.095),waterWet,.72+.28*uMarsWaterPower);
+            diffuseColor.rgb=mix(diffuseColor.rgb,waterMat,m.a*.98);
+          }
         }
         #include <roughnessmap_fragment>`);
   };
