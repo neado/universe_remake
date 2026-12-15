@@ -6994,18 +6994,26 @@ export class ExploreScene {
       const item = this.wonderMeshes.find((w) => w.spec.id === id && w.mesh);
       if (!item) return null;
       const p = new THREE.Vector3();
-      if (id === 'imp-belt' || id === 'car-belt') {
+      const isBetBelt = id === 'bet-belt';
+      if (id === 'imp-belt' || id === 'car-belt' || isBetBelt) {
         // The belt's origin is inside the star. Aim along the inclined annulus,
         // one full layer thickness off the plane, on the approach side.
         const { innerR, outerR } = item.spec;
         const width = outerR - innerR;
         const from = item.mesh.worldToLocal(this.shipPos.clone());
-        const angle = Math.atan2(from.z, from.x) + 0.35;
-        const radius = innerR + width * 0.4;
-        const height = (from.y < 0 ? -1 : 1) * width * 0.16;
+        // Approach Betelgeuse's inner rim obliquely, looking through the rocks
+        // instead of out of the belt. Inside the planet orbits, stay on the
+        // departure side of their plane; near the belt, use its own tilted plane.
+        const fromBetInterior = isBetBelt && from.length() < innerR - width * 0.5;
+        const turn = isBetBelt ? (fromBetInterior ? 0.86 : 0.75) : 0.35;
+        const angle = Math.atan2(from.z, from.x) + turn;
+        const radius = innerR + width * (isBetBelt ? 0.05 : 0.4);
+        const departureY = fromBetInterior
+          ? this.shipPos.y - item.mesh.getWorldPosition(p).y : from.y;
+        const height = (departureY < 0 ? -1 : 1) * width * 0.16;
         item.mesh.localToWorld(p.set(Math.cos(angle) * radius, height, Math.sin(angle) * radius));
         // The usual upward arc can cut through the rocks when approaching Carina from below.
-        const approachSide = id === 'car-belt' ? Math.sign(height) : 1;
+        const approachSide = id === 'imp-belt' ? 1 : Math.sign(height);
         return { id, name: item.spec.name, targetPos: p, standOff: 0, fixedBeltPoint: true, approachSide };
       }
       item.mesh.getWorldPosition(p);
@@ -7064,7 +7072,9 @@ export class ExploreScene {
     else side.normalize();
     const arcOffset = Math.min(260, Math.max(24, totalDist * 0.085));
     midPos.addScaledVector(side, arcOffset);
-    midPos.addScaledVector(this.worldUp, (resolved.approachSide ?? 1) * Math.min(95, totalDist * 0.03));
+    // Clear Betelgeuse's inner orbits and descend toward the belt on arrival.
+    const rise = resolved.id === 'bet-belt' ? Math.min(200, totalDist * 0.16) : Math.min(95, totalDist * 0.03);
+    midPos.addScaledVector(this.worldUp, (resolved.approachSide ?? 1) * rise);
 
     const curve = new THREE.CatmullRomCurve3(pass
       ? [startPos, midPos, endPos.clone().addScaledVector(pass.aim,-pass.radius*.8), endPos]
