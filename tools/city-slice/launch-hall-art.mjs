@@ -4,8 +4,8 @@ import { FIXTURES, LAYOUT } from './journey.mjs';
 // The art builder owns only this group's resources. Journey remains the sole
 // authority on interlocks, hand range and whether this walk is complete.
 export const LAUNCH_HALL_COLORS = Object.freeze({
-  ceramic: '#bcc8c8', underside: '#526c72', edge: '#748d8d',
-  spine: '#253b44', skin: '#314a53', stone: '#465f60',
+  ceramic: '#bcc8c8', underside: '#839897', edge: '#8ea6a6',
+  spine: '#253b44', skin: '#657f82', stone: '#526b6b',
   mint: '#74b7af', amber: '#c39f70', board: '#182e3a', ink: '#e4eeeb',
 });
 const { gap, gate, panelTravel } = LAYOUT;
@@ -17,7 +17,7 @@ const labelDefinitions = [
   { name:'entry', text:'发射接驳 · 前厅 ↑', code:'R / 01', x:0, y:2.64, z:gate-.162, w:2.28, h:.33, forward:false },
   { name:'return', text:'返回住区 ↑', code:'R / 01', x:0, y:2.64, z:gate+.162, w:2.28, h:.33, forward:true },
   { name:'reader', text:'通行核验', code:'E', x:1.60, y:1.51, z:gate-.097, w:.74, h:.153, forward:false },
-  { name:'lobby', text:'接驳确认', code:'R / 01', x:FIXTURES.counter.x, y:1.007, z:FIXTURES.counter.z-.174, w:.45, h:.101, forward:false },
+  { name:'lobby', text:'接驳确认', code:'R / 01', x:FIXTURES.counter.x, y:1.231, z:FIXTURES.counter.z-.176, w:.54, h:.141, forward:false },
 ];
 export const launchHallRoofBounds = Object.freeze({ minX:-3.16, maxX:3.25, minY:3.05, maxY:4.91, minZ:z0, maxZ:z1 });
 
@@ -129,7 +129,13 @@ function labelAtlas(makeCanvas) {
     ctx.fillRect(15,y+8,5,48);
     ctx.fillStyle=LAUNCH_HALL_COLORS.ink;
     ctx.font='600 46px system-ui, "Microsoft YaHei", sans-serif';
-    ctx.fillText(label.text,48,y+32,710);
+    // The plaque is much narrower in world ratio than 1024×64 atlas cells.
+    // Expand lettering horizontally in the atlas so it reads naturally on the mesh.
+    ctx.save();
+    ctx.translate(48,y+32);
+    ctx.scale(i===0?1.65:i===1?1.9:2.28,1);
+    ctx.fillText(label.text,0,0,430);
+    ctx.restore();
     ctx.fillStyle='#9fbbbe';ctx.font='600 24px system-ui,sans-serif';
     ctx.fillText(label.code,824,y+33,172);
   }
@@ -211,11 +217,12 @@ export function buildLaunchHallArt({
     const wing=wingEdge-gap/2, x=side*(wingEdge+gap/2)/2;
     batch(skin,'HallGateCheeks',x,1.208,gate,wing,2.416,.18,true);
     batch(spine,'HallGateFrame',side*(gap/2+.06),1.224,gate-.016,.120,2.448,.158,true);
+    batch(ceramic,'HallCeramicJamb',side*2.34,1.388,gate-.093,1.76,1.55,.006);
     batch(stone,'HallFloorCurb',x,.073,gate-.102,wing,.146,.022);
     // Short recessed vents outside the swept take-up slots; not a passage.
-    batch(underside,'HallPortalInsets',side*2.73,1.73,gate-.093,.69,.41,.008);
-    batch(spine,'HallJoinery',side*2.73,1.73,gate-.100,.57,.025,.008);
-    batch(spine,'HallJoinery',side*2.73,1.65,gate-.100,.57,.025,.008);
+    batch(skin,'HallPortalInsets',side*2.73,1.73,gate-.097,.69,.41,.008,true);
+    batch(spine,'HallJoinery',side*2.73,1.73,gate-.104,.57,.025,.008);
+    batch(spine,'HallJoinery',side*2.73,1.65,gate-.104,.57,.025,.008);
   }
   const leaves=[-1,1].map(side=>{
     const node=new THREE.Group();node.name=side<0?'HallLeafNegative':'HallLeafPositive';
@@ -239,7 +246,8 @@ export function buildLaunchHallArt({
   const {x,z,w,d}=FIXTURES.counter;
   batch(spine,'HallCounterFoot',x,.498,z,w-.075,.996,d-.095,true);
   batch(ceramic,'HallCounterTop',x,1.047,z,w,.090,d,true);
-  const deskDot=box(amber,'HallDeskStatus',x,1.099,z+.045,.298,.011,.042);
+  batch(spine,'HallCounterConsole',x,1.205,z-.093,w-.041,.211,d-.155,true);
+  const deskDot=box(amber,'HallDeskStatus',x,1.313,z-.073,.298,.011,.042);
   for(const s of FIXTURES.seats){
     batch(spine,'HallSeatingFrame',s.x,.185,s.z,s.w-.19,.37,s.d-.23,true);
     batch(stone,'HallSeatSurface',s.x,.421,s.z,s.w,.102,s.d,true);
