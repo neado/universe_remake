@@ -1,4 +1,5 @@
 import './styles.css';
+import { orbitOnly, orbitControlHint, canSoundJupiter, instrumentBand, channelLabels, channelNotes } from './orbit-instrument.js';
 import { linkPrompt, occupied, tickLunarLink, useLunarLink } from './lunar-link.js';
 import { installVoyage } from './ui/voyage.js';
 import { installLightChase } from './ui/light-chase.js';
@@ -1097,6 +1098,7 @@ function updateDestination(target) {
   const name = worldDisplayName(target);
   state.message = state.cruiserTour
     ? `星舰正在伴飞${name}。选择其他天体可切换目标。`
+    : orbitOnly(target) ? `已选中${name} · 无可登陆地表，前往近轨观测。`
     : `已选中${name}。双击天体或点“抵近第一视角”可系内跃迁近轨，或直接登陆${name}。`;
 }
 
@@ -1213,10 +1215,12 @@ function updateApproachHUD() {
   if (follow.value !== state.followMode) follow.value = state.followMode;
   byId('pose-view').hidden = !surface || !state.portrait || Boolean(route);
   byId('expedition-approach').hidden = !route;
-  const canLandFromOrbit = orbit && !state.orbitBody?.isStar;
-  byId('expedition-land').hidden = !canLandFromOrbit;
+  const canLandFromOrbit = orbit && !orbitOnly(state.orbitBody);
+  const spectral = orbit && canSoundJupiter(state.orbitBody);
+  byId('expedition-land').hidden = !(canLandFromOrbit || spectral);
   if (orbit) {
-    if (canLandFromOrbit) setText('expedition-land', '引导登陆 · ' + worldDisplayName(state.orbitBody));
+    if (spectral) setText('expedition-land', channelLabels[instrumentBand(scene)?.value ?? 0]);
+    else if (canLandFromOrbit) setText('expedition-land', '引导登陆 · ' + worldDisplayName(state.orbitBody));
     return;
   }
   if (route) {
@@ -1269,7 +1273,32 @@ function togglePortrait() {
   updateInterface();
 }
 
+function soundJupiter() {
+  if (state.view !== 'orbit' || !canSoundJupiter(state.orbitBody) || state.paused || atlasWarpDrive.isActive()) return false;
+  const band = instrumentBand(scene);
+  if (!band) { toast('等待木星云层成像', 'info'); return false; }
+  band.value = (band.value + 1) % channelLabels.length;
+  let note = channelNotes[band.value];
+  if (!band.value) {
+    const id = 'instrument:sol:jupiter:methane';
+    const seen = state.discoveredIds.has(id);
+    if (recordDiscovery(id,'观测','木星 · 甲烷双波段云层对照（模拟）',{
+      site:'jupiter', world:'木星', destination:{scale:8,systemId:'sol',bodyId:'jupiter',name:'木星'},
+    }) && !seen) note += ledger.persistent === false ? ' · 本次会话已记录' : ' · 已收入图鉴';
+  }
+  toast(note, 'info');
+  scene.renderDirty = true;
+  updateApproachHUD();
+  requestAppFrame();
+  return true;
+}
+
 function enterSurface(target = null) {
+  if (state.view === 'orbit' && !target && orbitOnly(state.orbitBody)) {
+    if (canSoundJupiter(state.orbitBody)) return soundJupiter();
+    toast('无可登陆地表 · 请在近轨观测', 'info');
+    return false;
+  }
   if (state.view === 'surface' && (!target || target.id === state.surfaceTarget?.id)) {
     if (state.approach) changeFlight(-1);
     return true;
@@ -1278,6 +1307,13 @@ function enterSurface(target = null) {
   if (!target) {
     toast('请先选择一颗行星或卫星', 'warning');
     return false;
+  }
+  if (orbitOnly(target)) {
+    if (state.view !== 'solar' || atlasWarpDrive.isActive()) return false;
+    const selected = resolveCurrentOrbitWarpTarget();
+    if (!selected || selected.id !== target.id || selected.isMoon) return false;
+    // Use the existing warp, camera and return context, never create a surface.
+    return startIntraWarpToTarget(selected);
   }
   const procedural = Boolean(target.procedural || (state.systemSpec && (state.systemSpec.planets.includes(target) || target.isMoon)));
   const isMoon = Boolean(target.isMoon || selectedMoonEntry()?.id === target.id);
@@ -1395,7 +1431,7 @@ function enterOrbitMode({ direct = false, fromPad = false, preferCamera = 'first
   state.aiming = false;
   const orbitBodyName = state.orbitBody?.isStar ? (state.orbitBody.name || '主恒星') : worldDisplayName(state.orbitBody);
   const camTag = state.player.camera === 'first' ? '宏大第一视角' : '霜珠星舰追尾';
-  state.message = `${orbitBodyName ?? '行星'} 超级巨无霸近轨（${camTag}）· V 切换星舰追尾 · G 系内/系外跃迁 · ${state.orbitBody?.isStar ? 'X 返回星图' : 'L 降落地表 · X 返回观测'}`;
+  state.message = `${orbitBodyName ?? '行星'} 超级巨无霸近轨（${camTag}）· V 切换星舰追尾 · G 系内/系外跃迁 · ${orbitControlHint(state.orbitBody)}`;
   updateInterface();
   return true;
 }
@@ -1640,8 +1676,11 @@ function updateInterface() {
   byId('crosshair').classList.toggle('aiming', state.aiming);
   const surfaceNavBtn = $('.view-switcher button[data-view="surface"]');
   if (surfaceNavBtn) {
-    const navTarget = state.surfaceTarget ?? selectedMoonEntry() ?? state.currentPlanetSpec ?? selectedBody();
-    surfaceNavBtn.textContent = navTarget ? `${chartName(navTarget)}地表` : '行星地表';
+    const navTarget = state.view === 'orbit' ? state.orbitBody
+      : state.view === 'surface' ? state.surfaceTarget : selectedMoonEntry() ?? state.currentPlanetSpec ?? selectedBody();
+    surfaceNavBtn.textContent = orbitOnly(navTarget)
+      ? (state.view === 'orbit' && canSoundJupiter(navTarget) ? '木星甲烷观测' : '近轨观测')
+      : navTarget ? `${chartName(navTarget)}地表` : '行星地表';
   }
   updateStatusHUD();
   const show = action => {
@@ -1668,7 +1707,7 @@ function updateInterface() {
   document.querySelectorAll('[data-touch="reload"]').forEach(button => { button.hidden = state.view !== 'surface' || state.player.flying; });
   $('.controls-hint').textContent = state.view === 'surface'
     ? 'WASD 移动 · Q 扫描 · E 交互 · X 返舰 · B 运动镜头 · I 角色环视 · H 键位'
-      : state.view === 'orbit' ? 'Q 奇观扫描 · V 视角 · G 跃迁 · J 图鉴 · L 登陆 · X 返回'
+      : state.view === 'orbit' ? 'Q 奇观扫描 · V 视角 · G 跃迁 · J 图鉴 · ' + orbitControlHint(state.orbitBody)
         : state.view === 'galaxy' ? '拖动旋转 · 滚轮缩放 · 单击聚焦 · G 系外跃迁 · J 奇观图鉴 · H 键位'
           : '单击预览 · 双击天体跃迁近轨 · G 跃迁 · J 奇观图鉴 · H 键位';
   if (state.view === 'solar' && state.catalogOpen) {
@@ -1685,7 +1724,7 @@ function updateInterface() {
   const landTarget = resolveLandingTarget();
   if (enter) {
     enter.disabled = !landTarget;
-    enter.textContent = landTarget ? `登陆 ${worldDisplayName(landTarget)}` : '选择天体登陆';
+    enter.textContent = landTarget ? `${orbitOnly(landTarget) ? '近轨观测' : '登陆'} ${worldDisplayName(landTarget)}` : '选择天体登陆';
   }
   const grandOrbitBtn = byId('enter-grand-orbit-btn');
   const localFlight = state.view === 'solar' && flybyFor(state.systemSpec?.id ?? 'sol',
@@ -2693,7 +2732,7 @@ function toggleCamera() {
   if (state.view === 'orbit') {
     const orbitBodyName = state.orbitBody?.isStar ? (state.orbitBody.name || '主恒星') : worldDisplayName(state.orbitBody);
     const camTag = state.player.camera === 'first' ? '宏大第一视角' : '霜珠星舰追尾';
-    state.message = `${orbitBodyName ?? '行星'} 超级巨无霸近轨（${camTag}）· V 切换星舰追尾 · G 系内/系外跃迁 · ${state.orbitBody?.isStar ? 'X 返回星图' : 'L 降落地表 · X 返回观测'}`;
+    state.message = `${orbitBodyName ?? '行星'} 超级巨无霸近轨（${camTag}）· V 切换星舰追尾 · G 系内/系外跃迁 · ${orbitControlHint(state.orbitBody)}`;
     if (navigator.maxTouchPoints) toast(state.player.camera === 'first' ? '第一视角' : '霜珠星舰追尾');
     else toast(state.player.camera === 'first'
       ? '宏大第一视角 · 无遮挡近轨全景（按 V 切换霜珠星舰追尾）'
@@ -3703,7 +3742,7 @@ document.addEventListener('keydown', event => {
     case 'KeyJ':
       if (!event.repeat) performAction('toggle-wonders');
       break;
-    case 'KeyL': if (state.view === 'orbit' && !state.orbitBody?.isStar) enterSurface(); break;
+    case 'KeyL': if (!event.repeat && state.view === 'orbit' && !state.orbitBody?.isStar) enterSurface(); break;
     case 'KeyP': if (!event.repeat) toggleHover(); break;
     case 'KeyI': if (!event.repeat) togglePortrait(); break;
     case 'KeyF':
