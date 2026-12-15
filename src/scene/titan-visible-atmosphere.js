@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { KIVU_INSTRUMENT_GLSL } from './titan-kivu-optics.js';
 
 // Titan's real kilometres live only in the visible rendering model, not in
 // the existing game's navigation and collision radius.
@@ -9,9 +10,10 @@ const atAltitude = km => (km/TITAN_RADIUS_KM).toFixed(9);
 
 export function makeNaturalTitanGlobe(radius) {
   const sun = {value:new THREE.Vector3(1,0,0)};
+  const infrared = {value:false};
   const shellRadius = radius * (1+TITAN_HAZE_TOP_KM/TITAN_RADIUS_KM);
   const disk = new THREE.Mesh(new THREE.SphereGeometry(radius,80,50),new THREE.ShaderMaterial({
-    uniforms:{uLight:sun},
+    uniforms:{uLight:sun,uKivuInfrared:infrared},
     vertexShader:/* glsl */ `
       varying vec3 vN,vP,vEye;
       void main(){
@@ -23,10 +25,19 @@ export function makeNaturalTitanGlobe(radius) {
       }`,
     fragmentShader:/* glsl */ `
       uniform vec3 uLight;
+      uniform bool uKivuInfrared;
+      ${KIVU_INSTRUMENT_GLSL}
       varying vec3 vN,vP,vEye;
       void main(){
         vec3 N=normalize(vN),L=normalize(uLight);
         float mu=dot(N,L);
+        if (uKivuInfrared) {
+          gl_FragColor=vec4(kivuInstrument(vP,N,L,normalize(vEye)),1.);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+          return;
+        }
+
         float sky=smoothstep(-.16,.64,mu);
         float shading=.0035+.77*pow(max(0.,mu+.026),.62)+.14*sky;
         float limb=.53+.47*pow(max(dot(N,normalize(vEye)),0.),.58);
@@ -44,7 +55,7 @@ export function makeNaturalTitanGlobe(radius) {
       }`,
   }));
   const haze = new THREE.Mesh(new THREE.SphereGeometry(shellRadius,96,56),new THREE.ShaderMaterial({
-    uniforms:{uLight:sun,uOuterRatio:{value:shellRadius/radius},
+    uniforms:{uLight:sun,uKivuInfrared:infrared,uOuterRatio:{value:shellRadius/radius},
       uEyeOnTitan:{value:new THREE.Vector3()},uWorldTitanRadius:{value:radius},uExitProxy:{value:false}},
     vertexShader:/* glsl */ `
       varying vec3 vDir;
@@ -55,6 +66,7 @@ export function makeNaturalTitanGlobe(radius) {
       }`,
     fragmentShader:/* glsl */ `
       uniform vec3 uLight;
+      uniform bool uKivuInfrared;
       uniform float uOuterRatio;
       uniform mat4 projectionMatrix;
       uniform vec3 uEyeOnTitan;
@@ -157,6 +169,14 @@ export function makeNaturalTitanGlobe(radius) {
       }
       void main(){
         gl_FragColor=traceAtEye(normalize(vDir),normalize(uLight));
+        if(uKivuInfrared) {
+          // Same view coverage. In the schematic narrow band the haze
+          // still scatters, but with a different display palette/opacity.
+          float trace=dot(gl_FragColor.rgb,vec3(.2126,.7152,.0722));
+          gl_FragColor.rgb=trace*vec3(.143,.234,.369);
+          gl_FragColor.a*=.63;
+        }
+
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
@@ -166,6 +186,14 @@ export function makeNaturalTitanGlobe(radius) {
   disk.name='titan-opaque-visible-photosphere';
   disk.userData.hasLimbHaze=true;
   disk.userData.naturalTitanHaze=true;
+  disk.userData.titanObservation={
+    get channel(){ return infrared.value ? 1 : 0; },
+    setChannel(channel){
+      if(channel!==0 && channel!==1)return false;
+      infrared.value=channel===1;
+      return true;
+    },
+  };
   haze.name='titan-stratified-visible-haze';
   haze.onBeforeRender=(_renderer,_scene,camera)=>{
     const m=haze.matrixWorld.elements;
