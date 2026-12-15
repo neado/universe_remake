@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { ARRIVAL_SECONDS, HOMEPORT_SYSTEM, HOMEPORT_BERTH, createHomeportApproach, arrivalStage } from './homeport-approach.js';
-import { pointShip } from './sky-navigation.js';
+import { pointShip, releaseDormantHomeportAurora } from './sky-navigation.js';
 import { createHomeportVisit } from './homeport-visit.js';
 import { walkCommand } from './homeport-walk-hud.js';
 import { AutoTourScheduler } from './sightseeing-manager.js';
@@ -39,13 +39,13 @@ for (const method of methods.slice()) {
   }
 }
 const fixture = new Function('createHomeportVisit', 'THREE', 'ARRIVAL_SECONDS', 'HOMEPORT_SYSTEM', 'HOMEPORT_BERTH',
-  'createHomeportApproach', 'arrivalStage', 'pointShip', 'return class {\n' + methods.join('\n') + `
+  'createHomeportApproach', 'arrivalStage', 'pointShip', 'releaseDormantHomeportAurora', 'return class {\n' + methods.join('\n') + `
   setImpulse(n) { this.impulse = n; }
   getStatus() { return this.getHomeportArrival(); }
   setCameraMode(m) { this.cameraMode = m; }
   advance(dt) { this.#sampleHomeportArrival(dt); }
   rawWarp() { return this.#startWarpFlight('homeport-interior', 0xfff2dc); }
-}`)(createHomeportVisit, THREE, ARRIVAL_SECONDS, HOMEPORT_SYSTEM, HOMEPORT_BERTH, createHomeportApproach, arrivalStage, pointShip);
+}`)(createHomeportVisit, THREE, ARRIVAL_SECONDS, HOMEPORT_SYSTEM, HOMEPORT_BERTH, createHomeportApproach, arrivalStage, pointShip, releaseDormantHomeportAurora);
 
 function makeScene() {
   const ring = new THREE.Group();
@@ -102,7 +102,11 @@ for (let i=0; i<60*ARRIVAL_SECONDS+1; i++) scene.advance(1/60);
 assert.equal(scene.getHomeportArrival().phase, 'holding');
 assert.equal(scene.flightSpeed, 0);
 assert.equal(scene.getPortApproachTelemetry().port, 'homeport');
+let retiredOnLock = 0;
+scene.skyLayer = { guidedDormant:true, dispose() { retiredOnLock++; } };
 assert.match(scene.togglePortDock(), /对接锁定/);
+assert.equal(scene.skyLayer, null);
+assert.equal(retiredOnLock, 1);
 assert.equal(scene.getHomeportArrival().phase, 'docked');
 assert.deepEqual(scene.archiveStore.ports, ['homeport']);
 assert.equal(scene.canPrepareHomeportArrival(), false);
@@ -118,7 +122,11 @@ for (let i=0; i<930; i++) handoff.advance(1/60);
 const beforeShip = handoff.shipPos.clone();
 const beforeEye = handoff.camera.position.clone();
 // Exercise the exact callbacks used by the takeover button and Escape.
+let retiredOnStop = 0;
+handoff.skyLayer = { guidedDormant:true, dispose() { retiredOnStop++; } };
 assert.equal(handoff.stopHomeportArrival(), true);
+assert.equal(handoff.skyLayer, null);
+assert.equal(retiredOnStop, 1);
 assert.equal(handoff.stopHomeportArrival(), false);
 assert.equal(handoff.getHomeportArrival(), null);
 assert.ok(handoff.shipPos.equals(beforeShip));
