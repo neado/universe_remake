@@ -820,6 +820,21 @@ export function createJupiterAtmosphereMaterial(options = {}) {
         return eqJet + altJets;
       }
 
+      // A bright equatorial zone flanked by two belts, not the zero
+      // crossing of a sine. Stylised widths; the southern belt is broader.
+      // https://science.nasa.gov/photojournal/cylindrical-projection-of-jupiter/
+      float jupiterBandProfile(float latitude) {
+        float a = abs(latitude);
+        float south = 1.0 - smoothstep(-0.09, 0.09, latitude);
+        float outer = 0.27 + 0.046 * south;
+        float belt = smoothstep(0.09, 0.155, a) * (1.0 - smoothstep(outer - 0.036, outer + 0.036, a));
+        float tropical = 0.77 - 1.56 * belt;
+        // Subtler, narrower temperate jets; leave room for the polar cap.
+        float phase = (a - 0.373) * 28.0 + latitude * 0.54;
+        float temperate = 0.10 + 0.43 * cos(phase) + 0.14 * cos(phase * 2.25 + 0.65);
+        return mix(tropical, temperate, smoothstep(0.337, 0.447, a));
+      }
+
       void main() {
         vec3 p = normalize(vLocalDir);
         float lat = asin(clamp(p.y, -1.0, 1.0));
@@ -842,7 +857,7 @@ export function createJupiterAtmosphereMaterial(options = {}) {
         float warpedLat = lat + khWave + (mesoNoise - 0.5) * 0.048 + (microNoise - 0.5) * 0.018;
 
         // 多阶带状云纹剖面（赤道亮区 EZ、北/南赤道暗带 NEB/SEB、温带细带与极地涡旋）
-        float bandWavePrimary = sin(warpedLat * 19.5 + (mesoNoise - 0.5) * 0.55);
+        float bandWavePrimary = jupiterBandProfile(warpedLat);
         float bandWaveFine = sin(warpedLat * 46.0 + (microNoise - 0.5) * 1.15);
         float curl = noise3(pSlow*vec3(27.,61.,27.) + microNoise*3.9);
         float lace = noise3(pSlow*vec3(68.,174.,68.) + vec3(curl,mesoNoise,microNoise)*3.);
