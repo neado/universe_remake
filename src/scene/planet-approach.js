@@ -8,7 +8,7 @@ const PAD_Z = 7;
 
 // A compressed approach corridor. Flight level is a dimensionless display
 // coordinate, not the altitude of a physical planet in kilometres.
-export function approachPose(level) {
+export function approachPose(level, medium = 'air') {
   const h = clamp(level, 0, ORBIT_LEVEL);
   // Uniform progress in log(height + 7) slows the vehicle continuously
   // without a velocity discontinuity at any of the four camera cues.
@@ -16,11 +16,17 @@ export function approachPose(level) {
   const y = 7 * Math.expm1(LOG_RANGE * u);
   const glide = smoothstep(h, 0, 38);
   const top = smoothstep(h, 82, ORBIT_LEVEL);
+  // Game-space flight paths, not inertial trajectories. The airless route
+  // lifts vertically for longer, then pitches over without aerodynamic bank.
+  // Match endpoints so reversing the same route does not snap the camera.
+  const vacuum = medium === 'vacuum', dust = medium === 'dust';
+  const lift = vacuum ? smoothstep(h, 15, 53) : dust ? smoothstep(h, 6, 45) : glide;
+  const traverse = vacuum ? 1.12 : dust ? 1.29 : 1.45;
   return {
     y,
-    z: PAD_Z + glide * y * (1.45 + 1.4 * top),
-    pitch: -.14 - .28 * glide + .12 * top,
-    bank: .08 * glide * Math.sin(u * 2 * Math.PI),
+    z: PAD_Z + lift * y * (traverse + (2.85 - traverse) * top),
+    pitch: -.14 - .28 * lift + .12 * top,
+    bank: (vacuum ? 0 : dust ? .028 : .08) * lift * Math.sin(u * 2 * Math.PI),
     upper: smoothstep(h, 68, 103),
   };
 }
@@ -32,8 +38,20 @@ export function advanceApproach(flight, dt, speed = 1) {
   flight.level = h < 1e-8 ? 0 : h > ORBIT_LEVEL - 1e-8 ? ORBIT_LEVEL : h;
 }
 
-export function approachLabel(level, airless, direction = -1) {
+// The Moon's tenuous exosphere has no visible weather in this corridor.
+// Mars uses suspended dust, not an Earth cloud deck. These classifications
+// affect the corridor only; they are not a pressure or drag simulation.
+export function approachMedium(biome) {
+  if (biome?.airless) return 'vacuum';
+  return biome?.martianAtmosphere ? 'dust' : 'air';
+}
+
+export function approachLabel(level, airless, direction = -1, medium = 'air') {
   if (level > 100) return '低轨弧面';
+  if (!airless && medium === 'dust') {
+    if (level > 69) return direction > 0 ? '稀薄高空 · 入轨' : '稀薄高空 · 减速';
+    if (level > 29) return direction > 0 ? '越过尘霭' : '尘霭导航';
+  }
   if (direction > 0) {
     if (level > 69) return airless ? '加速入轨' : '飞离大气';
     if (level > 29) return airless ? '越过山脊' : '穿出云层';
@@ -99,6 +117,8 @@ export function surfaceFeatureOpacity(coverage) {
 
 export function createPlanetApproach({ planet, terrain, biome, airless, features = [] }) {
   const group = new THREE.Group();
+  const medium = airless ? 'vacuum' : approachMedium(biome);
+  const dust = medium === 'dust';
   const radius = airless ? 2600 : biome.lavaVeins ? 4200 : 3400;
   const { wake, power } = createBrakeGlow(airless);
   group.add(wake);
@@ -163,9 +183,9 @@ export function createPlanetApproach({ planet, terrain, biome, airless, features
       }
     });
   }
-  const rim = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.017, 96, 64),
+  const rim = new THREE.Mesh(new THREE.SphereGeometry(radius * (dust ? 1.006 : 1.017), 96, 64),
     new THREE.ShaderMaterial({
-      uniforms: { uOpacity: { value: 0 }, uColor: { value: new THREE.Color(biome.fog).lerp(new THREE.Color('#a4dfff'), .28) } },
+      uniforms: { uOpacity: { value: 0 }, uColor: { value: dust ? new THREE.Color('#ef9566') : new THREE.Color(biome.fog).lerp(new THREE.Color('#a4dfff'), .28) } },
       transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
       vertexShader: `
         varying float facing;
@@ -184,6 +204,7 @@ export function createPlanetApproach({ planet, terrain, biome, airless, features
           #include <colorspace_fragment>
         }`,
     }));
+  rim.name = 'Approach limb';
   rim.position.copy(planet.position);
   group.add(rim);
   group.visible = false;
@@ -198,7 +219,7 @@ export function createPlanetApproach({ planet, terrain, biome, airless, features
   group.addEventListener('removed', restoreClip);
   planet.geometry.addEventListener('dispose', restoreClip);
   return {
-    group,
+    group, medium,
     frame(camera, pilot, flight, first, reduced) {
       if (camera !== activeCamera) {
         restoreClip();
@@ -215,7 +236,7 @@ export function createPlanetApproach({ planet, terrain, biome, airless, features
         camera.far = f;
         camera.updateProjectionMatrix();
       }
-      wake.visible = !first && !reduced && flight.direction < 0 && power.value > 0;
+      wake.visible = !first && !reduced && flight.direction < 0 && !flight.hold && power.value > 0;
       if (wake.visible) {
         wake.position.copy(pilot.position);
         wake.quaternion.copy(pilot.quaternion);
@@ -224,11 +245,12 @@ export function createPlanetApproach({ planet, terrain, biome, airless, features
     update(h, fogColor, quality) {
       if (h <= 0) restoreClip();
       wake.visible = false;
-      power.value = (airless ? .85 : .74) * smoothstep(h, 44, 75) * (1 - smoothstep(h, 96, 114));
+      power.value = (airless ? .85 : dust ? .16 : .74) * smoothstep(h, 44, 75) * (1 - smoothstep(h, 96, 114));
       if (detail) detail.value = h > 114 && quality > .4 ? quality : 0;
       group.visible = h > 22;
       const upper = smoothstep(h, 68, 103);
-      blend.value = 1 - upper;
+      // In vacuum the horizon is rock against space, not a fog-coloured disc.
+      blend.value = airless ? 0 : dust ? .32 * (1 - upper) : 1 - upper;
       rimWeight.value = smoothstep(h, 28, 60);
       haze.copy(fogColor);
       const coverage = surfaceCoverage(h);
@@ -252,7 +274,7 @@ export function createPlanetApproach({ planet, terrain, biome, airless, features
       }
       // Retire the orbital limb before the local mountain silhouettes appear.
       rim.visible = !airless && h > 98;
-      rim.material.uniforms.uOpacity.value = smoothstep(h, 98, 114) * .96;
+      rim.material.uniforms.uOpacity.value = smoothstep(h, 98, 114) * (airless ? 0 : dust ? .23 : .96);
     },
   };
 }
@@ -261,7 +283,7 @@ export function createPlanetApproach({ planet, terrain, biome, airless, features
 // changes. Smoothing their world positions separately lets the hull escape.
 export function frameApproach(scene, flight, padHeight, first) {
   const h = flight.level;
-  const { y, z, pitch, bank, upper } = approachPose(h);
+  const { y, z, pitch, bank, upper } = approachPose(h, scene.data.approach.medium);
   const { pilot, sky, stars } = scene.data;
   const azimuth = flight.look;
   const elevation = clamp(pitch + flight.tilt, -1.25, .65);

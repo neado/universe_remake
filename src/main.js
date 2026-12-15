@@ -509,7 +509,7 @@ scene = new AtlasScene(canvas, {
         if (m) { target = { ...m, isMoon: true, parentId: b.id }; break; }
       }
     }
-    toast(`正在切入 ${payload.name} 大气层连续降落`, 'info');
+    toast(`正在切入 ${payload.name} 连续进近航线`, 'info');
     if (target) {
       if (target.isMoon) state.selectedMoon = target.id;
       else if (state.systemSpec) state.selectedSystemPlanet = target.id;
@@ -1220,7 +1220,7 @@ function updateApproachHUD() {
     return;
   }
   if (route) {
-    const stage = approachLabel(route.level, airless, route.direction);
+    const stage = approachLabel(route.level, airless, route.direction, scene.data?.approach?.medium);
     const altitude = Math.round(route.level * 100 / ORBIT_LEVEL);
     setText('route-stage', (route.hold ? '悬停' : route.direction < 0 ? '下降' : '爬升') + ' · ' + stage);
     const gauge = byId('route-gauge');
@@ -1231,7 +1231,7 @@ function updateApproachHUD() {
     setText('route-skip', route.direction < 0 ? '立即着陆' : '直达轨道');
   } else {
     const mode = { auto: '自动', storm: '风暴', clear: '晴朗' }[state.weatherMode];
-    setText('expedition-weather', airless ? '无大气' : mode + ' · ' + (weather?.label ?? '气象'));
+    setText('expedition-weather', airless ? '近真空' : mode + ' · ' + (weather?.label ?? '气象'));
     setText('expedition-portrait', state.portrait ? '返回跟随' : '角色环视');
   }
 }
