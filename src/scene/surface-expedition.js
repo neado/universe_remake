@@ -56,8 +56,8 @@ const WORLD_BIOME_PRESETS = {
     rockColor: '#3d4148', basaltColor: '#4c515a', crystalColor: '#7be4ff',
   },
   mars: {
-    name: 'rust-canyon', airless: false, skyBody: 'twin-moons-ring', floraStyle: 'martian-canyon', iceSeepage: true,
-    zenith: [0.04, 0.04, 0.13], midSky: [0.26, 0.13, 0.22], horizon: [0.92, 0.46, 0.21],
+    name: 'rust-canyon', airless: false, skyBody: 'phobos-deimos', floraStyle: 'martian-canyon', iceSeepage: true,
+    zenith: [0.16, 0.105, 0.094], midSky: [0.43, 0.245, 0.148], horizon: [0.87, 0.47, 0.255],
     fog: '#8e4b30', groundLow: '#2b242c', groundMid: '#9a4728', groundHigh: '#d87a42',
     rockColor: '#48342e', basaltColor: '#2d282c', crystalColor: '#58e8ff',
   },
@@ -183,6 +183,7 @@ export function createExpeditionSky(biome) {
       uMid: { value: new THREE.Vector3(...biome.midSky) },
       uHorizon: { value: new THREE.Vector3(...biome.horizon) },
       uAirless: { value: biome.airless ? 1.0 : 0.0 },
+      uMartian: { value: biome.name === 'rust-canyon' ? 1.0 : 0.0 },
       uSunDirection: { value: new THREE.Vector3(-.48, .46, -.86).normalize() },
       uSunScale: { value: biome.skyBody === 'blazing-sun' ? 2.6 : 1.0 },
       uTwinTwilight: { value: biome.skyBody === 'twin-moons-ring' ? 1.0 : 0.0 },
@@ -201,6 +202,7 @@ export function createExpeditionSky(biome) {
       uniform vec3 uMid;
       uniform vec3 uHorizon;
       uniform float uAirless;
+      uniform float uMartian;
       uniform vec3 uSunDirection;
       uniform float uSunScale;
       uniform float uTwinTwilight;
@@ -210,7 +212,8 @@ export function createExpeditionSky(biome) {
         vec3 dir = normalize(vDir);
         vec3 sun = uSunDirection;
         float sunCos = max(dot(dir, sun), 0.0);
-        float atmo = (1.0 - smoothstep(68.0, 136.0, uAltitude)) * mix(1.0, 0.16, uAirless);
+        float atmo = (1.0 - smoothstep(68.0, 136.0, uAltitude)) * (1.0 - uAirless);
+        if (uMartian > 0.5) atmo = 1.0 - smoothstep(14.0, 82.0, uAltitude);
         float h = clamp(dir.y, -0.15, 1.0);
 
         vec3 spaceZen = vec3(0.008, 0.012, 0.028);
@@ -220,12 +223,20 @@ export function createExpeditionSky(biome) {
 
         vec3 col = mix(hor, mid, smoothstep(-0.02, 0.22, h));
         col = mix(col, zen, smoothstep(0.18, 0.72, h));
+        if (uAirless > 0.5) col = vec3(0.002, 0.003, 0.005);
+        if (uMartian > 0.5) {
+          // A residual, grazing warm path outlasts the overhead column.
+          vec3 dustSky = mix(uHorizon, uMid, smoothstep(-0.04, 0.26, h));
+          dustSky = mix(dustSky, uZenith, smoothstep(0.10, 0.70, h));
+          float edge = exp(-abs(dir.y) * 12.0) * (1.0 - smoothstep(42.0, 95.0, uAltitude));
+          col = mix(vec3(0.003, 0.004, 0.008), dustSky, max(atmo, edge));
+        }
 
         // 太阳圆盘与日冕（水星巨大日轮 / 火星远景冷青白恒星配暖琥珀地平散射）
         float discEdge = mix(1.0 - 0.0008 * uSunScale * uSunScale, 0.99972, uTwinTwilight);
         vec3 sunGlowTint = mix(vec3(1.0, 0.80, 0.54), vec3(0.46, 0.86, 1.0), uTwinTwilight * 0.88);
         vec3 sunCoreTint = mix(vec3(1.0, 0.96, 0.88), vec3(0.90, 0.98, 1.0), uTwinTwilight);
-        col += sunGlowTint * pow(sunCos, mix(22.0 / uSunScale, 155.0, uTwinTwilight)) * (0.28 * atmo + 0.18 * uAirless * uSunScale + 0.55 * uTwinTwilight);
+        col += sunGlowTint * pow(sunCos, mix(22.0 / uSunScale, 155.0, uTwinTwilight)) * (0.28 * atmo + 0.55 * uTwinTwilight);
         col += sunCoreTint * smoothstep(discEdge - 0.00025, discEdge + 0.00010, sunCos);
 
         // 无大气星球或高纬薄暮穹顶高区可见锐利圆点深空繁星
@@ -241,12 +252,12 @@ export function createExpeditionSky(biome) {
 
         float auroraWave = sin(dir.x * 5.0 + dir.z * 3.5 + uTime * 0.25) * 0.5 + 0.5;
         float auroraMask = smoothstep(0.10, 0.45, h) * (1.0 - smoothstep(0.55, 0.90, h)) * auroraWave;
-        col += vec3(0.28, 0.84, 0.86) * auroraMask * 0.20 * atmo * (1.0 - uTwinTwilight * 0.65);
+        col += vec3(0.28, 0.84, 0.86) * auroraMask * 0.20 * atmo * (1.0 - uMartian) * (1.0 - uTwinTwilight * 0.65);
         float mwRift = sin(dir.x * 16.0 + dir.y * 12.0) * cos(dir.z * 11.0 - dir.y * 9.0);
         float mwBand = exp(-pow((dir.y * 0.68 - dir.x * 0.48 - 0.14) * 4.8, 2.0));
         float mwCore = exp(-pow((dir.y * 0.68 - dir.x * 0.48 - 0.14) * 14.0, 2.0)) * (0.72 + 0.28 * mwRift);
         vec3 mwColor = mix(vec3(0.32, 0.44, 0.68), vec3(0.46, 0.38, 0.74), uTwinTwilight);
-        col += mwColor * mwBand * (0.24 + 0.28 * uTwinTwilight) * (1.0 - atmo * (0.55 - 0.38 * uTwinTwilight));
+        col += mwColor * mwBand * (1.0 - 0.8 * max(uAirless, uMartian)) * (0.24 + 0.28 * uTwinTwilight) * (1.0 - atmo * (0.55 - 0.38 * uTwinTwilight));
         col += vec3(0.72, 0.82, 1.0) * mwCore * 0.22 * uTwinTwilight * smoothstep(0.10, 0.36, h);
 
         gl_FragColor = vec4(col, 1.0);
@@ -262,7 +273,7 @@ export function createExpeditionSky(biome) {
 
   // 按星球真实天文关系与地表三视图奇观生成天际星体（双陨坑卫星 + 巨环弧带 / 地球 / 土星环）
   const skyKind = biome.skyBody ?? 'ringed-giant';
-  if (skyKind === 'twin-moons-ring') {
+  if (skyKind === 'twin-moons-ring' || skyKind === 'phobos-deimos') {
     const makeMoon = (rad, px, py, pz) => {
       const m = new THREE.Mesh(
         new THREE.SphereGeometry(rad, 36, 24),
@@ -293,6 +304,12 @@ export function createExpeditionSky(biome) {
       m.position.set(px, py, pz);
       return m;
     };
+    if (skyKind === 'phobos-deimos') {
+      // Directional cues, not an ephemeris. Neither moon has a giant ring.
+      group.add(makeMoon(1.18, 118, 168, -540), makeMoon(.46, 178, 134, -530));
+      group.userData.skyUniforms = skyMat.uniforms;
+      return group;
+    }
     group.add(makeMoon(35, 118, 168, -540), makeMoon(17, 178, 134, -530));
 
     // 横贯天穹左侧向上的柔光行星环弧带

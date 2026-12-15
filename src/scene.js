@@ -8,7 +8,7 @@ import { createLunarCar, DECK } from './scene/lunar-link.js';
 import { createExpeditionStation } from './scene/expedition-station.js';
 import { createExpeditionEcology } from './scene/expedition-ecology.js';
 import { createExpeditionWeather } from './scene/expedition-weather.js';
-import { approachPose, createPlanetApproach, frameApproach } from './scene/planet-approach.js';
+import { approachPose, approachMedium, createPlanetApproach, frameApproach } from './scene/planet-approach.js';
 import { createGalacticDust } from './scene/galactic-dust.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
@@ -1987,7 +1987,7 @@ export class AtlasScene {
       tunnel.setIntensity(st.boost > 0.25 ? (st.boost - 0.25) * 0.48 : 0);
     }
     const hint = st.approachCandidate
-      ? `进入 ${st.approachCandidate.name} 高层大气 · 继续俯冲或按 [L] 连续降落`
+      ? `进入 ${st.approachCandidate.name} 进近区 · 继续俯冲或按 [L] 连续降落`
       : st.altitudeHint;
     if (hint !== this._flightLastHint) {
       this._flightLastHint = hint;
@@ -2513,12 +2513,16 @@ export class AtlasScene {
     this.scene.fog = new THREE.FogExp2(biomeFogColor, 0.0044);
     const sky = createExpeditionSky(biome);
     sky.renderOrder = -5;
-    const clouds = [
+    const medium = approachMedium(biome);
+    const clouds = medium === 'air' ? [
       createExpeditionCloudLayer(36, 2.51, biome),
       createExpeditionCloudLayer(56, 3.82, biome),
       createExpeditionCloudLayer(78, 6.91, biome),
-    ];
-    const spores = createExpeditionDust(this.seed, biome, terrainHeight, this.ratio);
+    ] : [];
+    // Martian grit comes from weather, not the glowing ambient motes.
+    // No suspended particles whatsoever on a vacuum trajectory.
+    const spores = medium === 'air' ? createExpeditionDust(this.seed, biome, terrainHeight, this.ratio) : null;
+    if (spores) this.scene.add(spores.points);
     const scanPulse = createScanPulseEffect(this.scene);
     const player = createAuroraTraveller('#55eeff', 'pioneer');
     const pilot = craft('flight');
@@ -2549,7 +2553,7 @@ export class AtlasScene {
     enableShadow(props);
     const approach = createPlanetApproach({ planet: globe, terrain, biome, airless: biome.airless, features: [props, colonyBase] });
     this.scene.add(approach.group, ecology, weather);
-    this.scene.add(sky, stars, terrain, props, colonyBase, wildlife.group, field.group, spores.points, ...clouds, player, pilot, cabin);
+    this.scene.add(sky, stars, terrain, props, colonyBase, wildlife.group, field.group, ...clouds, player, pilot, cabin);
     const surfaceObstaclesDocked = createSurfaceObstacles((sx, sz) => terrainHeight(sx, sz, this.seed), {
       stationAnchor: colonyBase.userData.stationAnchor,
       stationObstacles: colonyBase.userData.obstacles,
@@ -4066,7 +4070,8 @@ export class AtlasScene {
     const artTime = this.state.reduceEffects ? 0 : this.time;
     const quality = this.qualityMode === 'low' ? .24 : this.qualityMode === 'balanced' ? .60 : 1;
     const route = this.state.approach;
-    const path = route ? approachPose(route.level) : null;
+    const dust = approach.medium === 'dust';
+    const path = route ? approachPose(route.level, approach.medium) : null;
     const weatherDt = this.state.surfaceDelta ?? dt;
     this.data.weatherTime = (this.data.weatherTime ?? 0) + weatherDt;
     const conditions = weather.userData.update({
@@ -4074,7 +4079,7 @@ export class AtlasScene {
       altitude, mode: this.state.weatherMode, quality, reduced: this.state.reduceEffects,
     });
     this.data.conditions = conditions;
-    if (altitude > 58) weather.visible = false;
+    if (approach.medium === 'vacuum' || altitude > (dust ? 27 : 58)) weather.visible = false;
     ecology.visible = altitude < 75;
     if (ecology.visible && dt > 0) ecology.userData.update(artTime, this.state.reduceEffects ? 0 : conditions.wind, quality);
     const survey = this.state.survey;
@@ -4087,7 +4092,8 @@ export class AtlasScene {
     field.update(survey, input, this.state.reduceEffects ? 0 : artTime, dt, this.state.reduceEffects);
     this.data.surfaceLight.intensity = 2.45 * (1 - conditions.dim) * (1 - .78 * night - .24 * dusk);
     this.data.surfaceAmbient.intensity = 1.38 * (1 - conditions.dim * .48) * (1 - .55 * night);
-    const cloudsAbove = conditions.clouds * (1 - THREE.MathUtils.smoothstep(altitude, 35, 100));
+    const column = dust ? 1 - THREE.MathUtils.smoothstep(altitude, 16, 81) : 1;
+    const cloudsAbove = conditions.clouds * column * (1 - THREE.MathUtils.smoothstep(altitude, 35, 100));
     if (skyUniforms) {
       for (const [name, tint] of [['uZenith', 'zenith'], ['uMid', 'midSky'], ['uHorizon', 'horizon']]) {
         const color = skyUniforms[name].value;
@@ -4101,14 +4107,17 @@ export class AtlasScene {
     stars.material.uniforms.uOpacity.value = isAirless ? 0.78 : Math.max(night * .62, clamp((altitude - 85) / 47, 0, 0.85));
     stars.position.set(x, bodyY, z);
     const top = 1 - THREE.MathUtils.smoothstep(altitude, 74, 105);
-    const haze = isAirless ? 0 : Math.exp(-((altitude - 48) ** 2) / 370);
-    this.scene.fog.density = (isAirless ? .0011 : .0041 + conditions.fog * .009) * top + haze * .007;
+    const haze = isAirless || dust ? 0 : Math.exp(-((altitude - 48) ** 2) / 370);
+    this.scene.fog.density = isAirless ? 0 : dust
+      ? (.0022 + .006 * conditions.fog) * column
+      : (.0041 + conditions.fog * .009) * top + haze * .007;
     const bf = this.data.biomeFogColor;
     this.scene.fog.color.setRGB(
       mix(.06, bf.r, top) + .04 * haze,
       mix(.09, bf.g, top) + .05 * haze,
       mix(.16, bf.b, top) + .07 * haze,
     ).multiplyScalar((1 - conditions.dim * .6) * (1 - night * .88));
+    if (dust) this.scene.fog.color.copy(bf).multiplyScalar((1 - conditions.dim * .6) * (1 - night * .88));
     approach.update(altitude, this.scene.fog.color, quality);
     for (let i = 0; i < clouds.length; i++) {
       const cloud = clouds[i];

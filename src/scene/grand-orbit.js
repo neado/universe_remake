@@ -278,7 +278,9 @@ export function createGrandOrbitStage({
       : id === 'uranus' ? '#9deaf2'
       : id === 'neptune' ? '#4a88ff'
       : normalizeColor(body?.color, '#5cb4ff');
-    const atmo = createRayleighAtmosphere(R * 1.028, atmoColor, 0.72, 3.2);
+    const atmo = id === 'mars'
+      ? createRayleighAtmosphere(R * 1.009, atmoColor, .25, 4.2)
+      : createRayleighAtmosphere(R * 1.028, atmoColor, 0.72, 3.2);
     atmo.name = 'grand-orbit-atmosphere';
     if (atmo.material?.uniforms?.uSunWorldPos) atmo.material.uniforms.uSunWorldPos.value.copy(sunWorldPos);
     primary.add(atmo);
