@@ -22,3 +22,12 @@
 - [NASA · Fresh Features：增强色下暴露冰与霜差异，非肉眼蓝线](https://science.nasa.gov/photojournal/fresh-features-on-enceladus-false-color/)
 - [NASA · Enceladus In False Color：北部老撞击地貌与较年轻南部交界](https://science.nasa.gov/photojournal/enceladus-in-false-color/)
 - [NASA/JPL · 潮汐应力与南极裂缝变形](https://www.jpl.nasa.gov/news/cassini-sees-saturn-stressing-out-enceladus/)
+
+## 掠光与近距离稳定性
+
+细霜以较宽的漫反射呈现，压实冰比粉霜暗、斜光下有克制的柔光；只有有日照的窄断壁加入一点冷调短程散射，不把整颗星球当透明冰球。反射与边缘散射是受卡西尼观察启发的美术近似，不代表测得的粗糙度、光谱或冰的真实透射率。南极断层壁和北部撞击坑使用不同的形态及条件，北部坑沿并不套一圈蓝边。
+
+粗冰簇和细颗粒分别按落在一个屏幕像素里的纹理跨度衰减；轮廓低于分辨率时逐渐并入旧的霜/硬冰底色，不增加发光标记、表面动画、几何或大气壳，也不动原来的冰羽角度/阴影。此改动不等于已在所有移动设备验过帧率。
+
+- [NASA · Cassini 的低相位全盘白冰照片](https://science.nasa.gov/photojournal/enceladus-at-low-phase/)
+- [Li 等，Icarus：卡西尼不同相位角的土卫二可见光图像与测光研究](https://ps.phys.uh.edu/Publications/Li_Icarus_2023.pdf)
