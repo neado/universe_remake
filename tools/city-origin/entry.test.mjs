@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import {buildSync} from 'esbuild';
 import {wireCityVisual} from './assembly.mjs';
 
@@ -47,7 +48,7 @@ test('actual compiled city entry freezes at the confirmed desk and resumes at th
     const origin=readFileSync(entry,'utf8'), marker='new T.WebGLRenderer({antialias:true})';
     assert.equal(origin.split(marker).length,2);
     const bundle=buildSync({stdin:{contents:wireCityVisual(origin).replace(marker,'globalThis.__originRenderer')+inject,
-      loader:'js',resolveDir:folder.pathname},bundle:true,format:'esm',write:false}).outputFiles[0].text;
+      loader:'js',resolveDir:fileURLToPath(folder)},bundle:true,format:'esm',write:false}).outputFiles[0].text;
     const {check}=await import('data:text/javascript;base64,'+Buffer.from(bundle).toString('base64'));
     const open=shellParts.get('[data-city-open]'), back=shellParts.get('[data-city-back]'), slot=shellParts.get('[data-city-slot]');
     assert(open.hidden);
