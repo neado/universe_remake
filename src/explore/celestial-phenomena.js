@@ -563,7 +563,7 @@ export function attachExploreCelestialPhenomena(THREE, group, bodyMesh, spec, su
 export function getCelestialPhenomenonTag(spec) {
   if (!spec) return '深空探索目标';
   if (spec.isBlackHole || spec.id === 'bh-core') return '克尔视界 · 引力透镜光子环与吸积盘';
-  if (spec.isPulsar) return '相对论双极喷流 · 89ms 磁星脉冲';
+  if (spec.isPulsar) return '双极喷流 · 自转周期约 89 毫秒';
   if (spec.id === 'dys-ring') return '四组双弧戴森阵列 · 恒星能量采集';
   if (spec.isGate) return '24节远古星门 · 稳定虫洞奇点';
   if (spec.isElysanthem) return '三叶互锁环廊 · 深蓝双锥晶体';

@@ -131,7 +131,7 @@ export const STAMP_CATALOG = [
     id: 'vela-pulsar',
     category: 'system',
     title: '船帆座中子脉冲星',
-    subtitle: '高速磁极相对论双极喷流与 89ms 脉冲信标',
+    subtitle: '相对论双极喷流与周期约 89 毫秒的脉冲信号',
     region: '船帆座超新星遗迹 · 936 LY',
     icon: '💫',
     accentColor: '#38bdf8',

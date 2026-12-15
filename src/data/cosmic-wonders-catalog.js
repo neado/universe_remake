@@ -3,7 +3,7 @@
  * 覆盖 4 大篇章共 22 处可导航、可近轨 3D 扫描、可触发科学抉择的天体奇观：
  *  1. 太阳系奇迹（9 处）
  *  2. 邻近系外世界（5 处）
- *  3. 极端致密天体（4 处：克尔黑洞、时间膨胀冰星、毫秒脉冲星、红蓝吸积双星）
+ *  3. 极端致密天体（4 处：克尔黑洞、时间膨胀冰星、船帆座脉冲星、红蓝吸积双星）
  *  4. 文明巨构与活跃卫星奇观（4 处：戴森双弧阵列、寒冰前哨、土卫二喷泉、木卫一火山）
  */
 
@@ -673,11 +673,14 @@ export const COSMIC_WONDERS_CATALOG = Object.freeze([
     ]),
   }),
   Object.freeze({
+    // PSR B0833−45 是年轻脉冲星，89 毫秒是自转周期。NASA NICER 表 1：
+    // https://heasarc.gsfc.nasa.gov/docs/nicer/data_analysis/workshops/2022/presentations/contributed/NICERWorkshopRayPulsars.pdf#page=9
+    // 自转轴喷流与扫过视线的辐射束不同：https://www.nasa.gov/missions/chandra/new-chandra-movie-features-neutron-star-action/
     id: 'vela-pulsar-jets',
     chapter: 'extreme',
     rarity: 'mythic',
-    name: '船帆座毫秒脉冲星双极喷流',
-    subtitle: '每秒高速旋转 11 周的宇宙灯塔与相对论粒子光束',
+    name: '船帆座脉冲星双极喷流',
+    subtitle: '每秒自转约 11 圈的年轻脉冲星',
     systemId: 'vela-pulsar',
     targetId: 'vela-pulsar-star',
     isStar: true,
@@ -686,12 +689,12 @@ export const COSMIC_WONDERS_CATALOG = Object.freeze([
     accentHex: '#5ce8ff',
     sourceTag: '真实观测类型 · 极端天体',
     beaconOffset: Object.freeze([-0.32, 0.48, 0.82, 1.22]),
-    signalClue: '船帆座超新星遗迹深处传来极其规律的 89 毫秒周期电磁灯塔脉冲。',
-    scienceNote: '脉冲星是大质量恒星超新星爆发后坍缩形成的直径仅 20 公里的中子星，万亿高斯级磁场将粒子沿磁极加速为贯穿光年的蓝白喷流。',
+    signalClue: '船帆座超新星遗迹深处传来周期约 89 毫秒的脉冲信号。',
+    scienceNote: '这颗中子星约每 89 毫秒自转一周。辐射束扫过视线时，我们会收到脉冲。高能粒子则沿自转轴形成喷流。画面中的蓝白光束和扫掠速度为示意。',
     choices: Object.freeze([
       Object.freeze({
         id: 'safe',
-        label: '同步 89ms 毫秒脉冲校准全舰星际原子钟',
+        label: '用脉冲信号校准全舰原子钟',
         tag: '稳健遥测',
         risky: false,
         outcomeText: '全舰跃迁导航时间基准精度提升两个数量级，奖励丰厚数据与铬金属。',
@@ -700,7 +703,7 @@ export const COSMIC_WONDERS_CATALOG = Object.freeze([
       }),
       Object.freeze({
         id: 'bold',
-        label: '切入磁极喷流外缘捕捉高能正负电子对谱',
+        label: '切入喷流外缘捕捉高能正负电子对谱',
         tag: '极限高回报',
         risky: true,
         outcomeText: '磁流体护盾在蓝白电光喷流外侧擦过，采集到珍贵重元素核合成微尘！',

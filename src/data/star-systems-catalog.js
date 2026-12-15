@@ -389,7 +389,7 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
   Object.freeze({
     id: 'vela-pulsar',
     isCatalogPreset: true,
-    name: '船帆座 · 毫秒脉冲星域',
+    name: '船帆座 · 脉冲星域',
     shortName: '船帆脉冲星',
     badge: 'PSR',
     region: '936 ly · 超新星遗迹中子星',
@@ -429,7 +429,7 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
         moons: [{ id: 'velad-i', name: 'Remnant I', color: 0xc2cfe4, radius: 0.32, phase: 2.4 }],
       }),
     ]),
-    summary: '89ms 周期双极相对论蓝白喷流 · 强磁层电弧与超新星遗迹行星',
+    summary: '自转周期约 89 毫秒 · 双极喷流与超新星遗迹行星示意',
   }),
 
   Object.freeze({
