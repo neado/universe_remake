@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { LAYOUT } from './journey.mjs';
+import { CITY_TRANSIT_FINISH as rail } from './city-crystal-materials.mjs';
 
 export const CITY_EDGE=Object.freeze({
   approach:Object.freeze({x:3.32,from:-9.87,to:10.47,height:1.02}),
@@ -34,7 +35,7 @@ export function respectCityEdge(edge,prior,next) {
   if(prior.z>=side.to+LAYOUT.avatar)return {...next,z:side.to+LAYOUT.avatar+eps};
   return prior;
 }
-const tint=new T.Color('#91c8cf');
+const tint=new T.Color(rail.signal);
 function geo(positions,indices,colors){
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
@@ -45,8 +46,8 @@ const clay=(color,extra={})=>new T.MeshStandardMaterial({color,roughness:.50,met
 const flat=(color,extra={})=>new T.MeshBasicMaterial({color,...extra});
 function membrane(x,z0,z1,h,phase=0){
   const p=[],ix=[],colors=[];
-  const heights=[0,.052,.10,.42,.79,.915,.965,1],alpha=[.72,.43,.12,.095,.11,.18,.53,.13],n=Math.ceil((z1-z0)*1.10);
-  const nY=heights.length, pale=new T.Color('#d7edef');
+  const heights=[0,.052,.10,.42,.79,.915,.965,1],alpha=[.52,.285,.085,.07,.086,.126,.36,.095],n=Math.ceil((z1-z0)*1.10);
+  const nY=heights.length, pale=new T.Color(rail.softSignal);
   for(let j=0;j<=n;j++){
     const t=j/n,z=z0+(z1-z0)*t;
     for(let k=0;k<nY;k++){
@@ -93,10 +94,10 @@ export function buildCityEnergyEdge(){
     return o;
   };
   const bar=(name,m,x,y,z,w,h,d,parent)=>add(name,new T.BoxGeometry(w,h,d),m,x,y,z,parent);
-  const pearl=clay('#647d83',{metalness:.37,emissive:'#427079',emissiveIntensity:.11,side:T.DoubleSide});
-  const luminous=flat('#a3d4d7',{side:T.DoubleSide});
-  const trace=flat('#99cace');
-  const damped=clay('#5b7981',{roughness:.64});
+  const pearl=clay(rail.crystal,{metalness:.31,emissive:rail.azure,emissiveIntensity:.08,side:T.DoubleSide});
+  const luminous=flat(rail.silver,{side:T.DoubleSide});
+  const trace=flat(rail.signal);
+  const damped=clay(rail.azure,{roughness:.64});
   const shell=flat(0xffffff,{vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide});
   const gateShell=shell.clone();
   function floorBatch(name,mat,segments){
@@ -134,7 +135,7 @@ export function buildCityEnergyEdge(){
   const rx=side.x+.007, rz=side.to-.05;
   const stem=add('Recessed field-coupling skin',new T.CylinderGeometry(.037,.072,.91,12),pearl,rx,.455,rz,receiver);
   bar('Release control recess',damped,rx+.033,.855,rz-.017,.034,.144,.097,receiver);
-  const status=flat('#e0be8f');
+  const status=flat(rail.champagne);
   const light=bar('Release control touch indicator',status,rx+.054,.863,rz-.017,.006,.055,.040,receiver);
   const stance=bar('Release control walking-side inlay',trace,side.readerX,.015,side.readerZ,.095,.010,.19,receiver);
   // raycast is disabled when the membrane is powered down: Three's direct
@@ -145,7 +146,7 @@ export function buildCityEnergyEdge(){
   function update(edge){
     door.visible=!edge.released;
     stance.visible=!edge.released;
-    light.material.color.set(edge.released?'#9bd3bd':'#e0be8f');
+    light.material.color.set(edge.released?rail.softSignal:rail.champagne);
   }
   function dispose(){owned.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());}
   return {root,cameraStops:[...walls,door,stem],update,dispose};

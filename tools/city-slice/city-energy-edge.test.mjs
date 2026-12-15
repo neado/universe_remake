@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {readFileSync} from 'node:fs';
 import {buildSync} from 'esbuild';
-import { buildCityMetalDeck } from './city-crystal-materials.mjs';
+import { CITY_TRANSIT_FINISH,buildCityMetalDeck } from './city-crystal-materials.mjs';
+import { portColor } from '../../src/explore/elysanthem-design.js';
+import { buildMaglevTrainGroup } from '../../src/explore/elysanthem-transit.js';
+import { buildCityGlide } from './city-mobility.mjs';
 import { buildLaunchHallArt,launchHallRoofPoint } from './launch-hall-art.mjs';
 import {advance,createJourney,LAYOUT} from './journey.mjs';
 import { CITY_EDGE,createCityEdge,buildCityEnergyEdge,edgeOffer,inServiceRecess,useCityEdge,respectCityEdge } from './city-energy-edge.mjs';
@@ -66,6 +69,29 @@ test('obsidian-form roof really transmits and the machined gold-gray deck stays 
   assert(deck.material.metalness>.35&&b.max.y<.004&&b.min.y>=0);
   assert.equal(b.max.x-b.min.x<LAYOUT.width,true);
   assert(deck.geometry.index.count/3<1250);
+});
+
+test('station, passages, floor joints and hover equipment use matte variants of the real train palette',()=>{
+  const R=CITY_TRANSIT_FINISH, colors=Object.fromEntries(Object.entries(R).map(([k,v])=>[k,new T.Color(v)]));
+  const train=buildMaglevTrainGroup().getObjectByName('RingRailTrain_PearlHull');
+  const trainNames=['PearlSilk','AzureGlass','GoldFrame'];
+  for(let k=0;k<3;k++)assert(train.material[k].color.equals(portColor(trainNames[k])));
+  const vec=c=>new T.Vector3(c.r,c.g,c.b);
+  assert(vec(colors.pearl).distanceTo(vec(train.material[0].color))<.19);
+  assert(vec(colors.azure).distanceTo(vec(train.material[1].color))<.07);
+  assert(colors.champagne.r>colors.champagne.g&&colors.champagne.g>colors.champagne.b);
+  const hall=buildLaunchHallArt({crystal:true});
+  const seat=hall.group.children.find(o=>o.userData.sections?.includes('HallSeatSurface'));
+  assert(seat.material.color.equals(colors.pearl));
+  assert(hall.group.getObjectByName('HallRoofEdges').material.color.equals(colors.champagne));
+  assert(hall.group.getObjectByName('HallCounterTop').material.color.equals(colors.pearl));
+  const edge=buildCityEnergyEdge();
+  assert(edge.root.getObjectByName('Shore field embedded emitter for all edges').material.color.equals(colors.azure));
+  const device=buildCityGlide().root;
+  assert(device.getObjectByName('One continuous pearl platform').material.color.equals(colors.pearl));
+  assert(device.getObjectByName('Narrow inset assembly seam').material.color.equals(colors.azure));
+  assert(device.getObjectByName('Grip contour inside the field').material.opacity<.5);
+  hall.dispose();edge.dispose();
 });
 
 test('independent corner release and close alter a real recess, but cannot create an opening off the deck',()=>{

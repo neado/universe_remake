@@ -1,4 +1,22 @@
 import { Color,BufferGeometry,Float32BufferAttribute,MeshStandardMaterial,DoubleSide,Mesh } from 'three';
+import { portColor } from '../../src/explore/elysanthem-design.js';
+
+// Same three base pigments as the actual train, but matte, architectural
+// values calculated in linear color space, with no spacecraft glint shader.
+const trainPearl=portColor('PearlSilk'),trainAzure=portColor('AzureGlass'),trainGold=portColor('GoldFrame');
+const from=(a,b,t,gain=1)=>a.clone().lerp(b,t).multiplyScalar(gain);
+const hex=c=>'#'+c.getHexString();
+export const CITY_TRANSIT_FINISH=Object.freeze({
+  pearl:hex(from(trainPearl,trainGold,.105,.92)),
+  silver:hex(from(trainPearl,trainGold,.062,.74)),
+  ceramic:hex(from(trainPearl,trainGold,.160,.97)),
+  azure:hex(from(trainAzure,trainPearl,.034,.98)),
+  smoke:hex(from(trainAzure,trainPearl,.18,.96)),
+  crystal:hex(from(trainAzure,trainPearl,.31,.94)),
+  champagne:hex(from(trainGold,trainPearl,.54,.79)),
+  signal:hex(from(trainAzure,trainPearl,.58,.90)),
+  softSignal:hex(from(trainAzure,trainPearl,.72,.98)),
+});
 
 // Render-only finish for Fold Tide. These meshes never define the deck
 // collision, doors, skylight apertures or other authority over the player.
@@ -37,7 +55,7 @@ export function crystalFaces(g,palette){
 }
 export function buildCityMetalDeck(){
   const p=[],ix=[],c=[];
-  const palette=['#a8babd','#a3b5b7','#9eafb3','#adbdbf','#a8b6bb','#a4b2bc'].map(x=>new Color(x));
+  const palette=[.145,.191,.215,.169,.204,.174].map(v=>from(trainPearl,trainAzure,v,.74));
   const width=6.73,stepX=width/8, z0=-9.98,stepZ=20.36/15;
   // Equally spaced, clipped-outline metal billets with capped diamond joints.
   // Maximum lift 3 mm with no collision proxy, under the original chalk trim.
@@ -64,7 +82,7 @@ export function buildCityMetalDeck(){
   geo.setAttribute('position',new Float32BufferAttribute(p,3));
   geo.setAttribute('color',new Float32BufferAttribute(c,3));
   geo.setIndex(ix);geo.computeVertexNormals();
-  const mat=new MeshStandardMaterial({vertexColors:true,roughness:.53,metalness:.43,side:DoubleSide});
+  const mat=new MeshStandardMaterial({vertexColors:true,roughness:.53,metalness:.40,side:DoubleSide});
   const plates=new Mesh(geo,mat);plates.name='Level machined metal deck octagons with diamond joints';
   return plates;
 }

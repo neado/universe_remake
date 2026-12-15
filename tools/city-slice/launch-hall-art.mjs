@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { FIXTURES, LAYOUT } from './journey.mjs';
 import { portColor } from '../../src/explore/elysanthem-design.js';
-import { crystalFaces } from './city-crystal-materials.mjs';
+import { CITY_TRANSIT_FINISH as rail,crystalFaces } from './city-crystal-materials.mjs';
 
 // The art builder owns only this group's resources. Journey remains the sole
 // authority on interlocks, hand range and whether this walk is complete.
@@ -337,7 +337,8 @@ export function buildLaunchHallArt({
   const group=new THREE.Group();
   group.name='AtlasFoldTideLaunchHall';
   const materials=new Set(), owned=new Set(), cameraSolids=[];
-  const palette=LAUNCH_HALL_COLORS;
+  const palette=crystal?{...LAUNCH_HALL_COLORS,ceramic:rail.pearl,underside:rail.silver,edge:rail.champagne,
+    spine:rail.azure,skin:rail.smoke,stone:rail.silver,board:rail.azure}:LAUNCH_HALL_COLORS;
   function material(name, roughness, extra={}) {
     const m=new THREE.MeshStandardMaterial({color:palette[name],roughness,...extra});
     materials.add(m);return m;
@@ -381,31 +382,31 @@ export function buildLaunchHallArt({
       transparent:true,opacity:.70,depthWrite:false});
     smoke=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,metalness:.30,roughness:.57,
       transparent:true,opacity:.78,depthWrite:false});
-    rims=new THREE.MeshStandardMaterial({color:'#647a82',metalness:.38,roughness:.34,side:THREE.DoubleSide});
+    rims=new THREE.MeshStandardMaterial({color:rail.champagne,metalness:.27,roughness:.46,side:THREE.DoubleSide});
     facetOccupy=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,metalness:.31,roughness:.49,side:THREE.DoubleSide});
-    roofBody=new THREE.MeshStandardMaterial({color:'#718a95',metalness:.32,roughness:.43,
+    roofBody=new THREE.MeshStandardMaterial({color:rail.crystal,metalness:.32,roughness:.43,
       transparent:true,opacity:.53,depthWrite:false,side:THREE.DoubleSide});
     for(const m of [glass,smoke,rims,facetOccupy,roofBody])materials.add(m);
   }
   const finish=(g,tone)=>crystal?crystalFaces(g,tone):g;
-  const top=mesh(finish(roofSheet(true),'#607781'),glass??ceramic,'HallRoofCeramic',group,true);
-  const lower=mesh(finish(roofSheet(false),'#9bb1b4'),smoke??underside,'HallRoofUnderside',group,true);
+  const top=mesh(finish(roofSheet(true),rail.smoke),glass??ceramic,'HallRoofCeramic',group,true);
+  const lower=mesh(finish(roofSheet(false),rail.pearl),smoke??underside,'HallRoofUnderside',group,true);
   if(crystal){
     top.renderOrder=1;lower.renderOrder=1;
-    const eave=mesh(crystalFaces(eaveCrystalSplices(),'#87a1ac'),glass,'Obsidian facets along interleaved roof splices',group,true);
+    const eave=mesh(crystalFaces(eaveCrystalSplices(),rail.crystal),glass,'Obsidian facets along interleaved roof splices',group,true);
     eave.renderOrder=2;
   }
   mesh(roofEdge(),rims??edge,'HallRoofEdges',group,true);
   mesh(lightLip(),rims??edge,'HallWestSeam');
-  mesh(finish(eastSpan(),'#5d737c'),facetOccupy??spine,'HallEastLoadSpine',group,true);
+  mesh(finish(eastSpan(),rail.smoke),facetOccupy??spine,'HallEastLoadSpine',group,true);
   for(const [i,p] of FIXTURES.supports.entries()){
-    mesh(finish(foldedSupport(p),'#687d84'),facetOccupy??skin,'HallSupport'+i,group,true);
+    mesh(finish(foldedSupport(p),rail.crystal),facetOccupy??skin,'HallSupport'+i,group,true);
     const b=p.pedestal;
     batch(stone,'HallPedestals',b.x,.27,b.z,b.w,.56,b.d,true);
   }
   // The closed/open art follows exactly the existing gap and leaf travel.
   // Structural cheeks stay inside the guard plane's visible half-thickness.
-  mesh(finish(mergeOwned([continuousPortal(),railFamilyShoulders()]),'#7b9098'),facetOccupy??railFinish,'HallContinuousPortal',group,true);
+  mesh(finish(mergeOwned([continuousPortal(),railFamilyShoulders()]),rail.crystal),facetOccupy??railFinish,'HallContinuousPortal',group,true);
   const wingEdge=3.395, leafWidth=gap/2;
   for(const side of [-1,1]){
     const wing=wingEdge-gap/2, x=side*(wingEdge+gap/2)/2;
@@ -445,7 +446,7 @@ export function buildLaunchHallArt({
   const deskDot=box(amber,'HallDeskStatus',x,1.097,z-.104,.298,.011,.042);
   for(const s of FIXTURES.seats){
     batch(spine,'HallSeatingFrame',s.x,.185,s.z,s.w-.19,.37,s.d-.23,true);
-    batch(stone,'HallSeatSurface',s.x,.421,s.z,s.w,.102,s.d,true);
+    batch(crystal?ceramic:stone,'HallSeatSurface',s.x,.421,s.z,s.w,.102,s.d,true);
   }
   for(const b of boxBatches.values()){
     const part=mesh(geo(b.p,b.ix),b.mat,b.names.values().next().value,group,b.blocksCamera);

@@ -6,11 +6,11 @@ import { LAYOUT, createJourney, interaction, use } from './journey.mjs';
 
 import { cameraClearance,createDirectionInput,dragView,LEVEL_VIEW,NUDGE_SECONDS,updateLook,viewFacing,worldMove } from './controls.mjs';
 
-import { buildLaunchHallArt, LAUNCH_HALL_COLORS } from './launch-hall-art.mjs';
+import { buildLaunchHallArt } from './launch-hall-art.mjs';
 import { approachTravelerYaw,createCityTraveler,travelerStride } from './traveler.mjs';
 import { CITY_GLIDE,buildCityGlide,createCityGlide,cityGlideOffer,toggleCityGlide,moveWithCityGlide } from './city-mobility.mjs';
 import { createCityEdge,buildCityEnergyEdge,edgeOffer,useCityEdge,respectCityEdge } from './city-energy-edge.mjs';
-import { buildCityMetalDeck } from './city-crystal-materials.mjs';
+import { CITY_TRANSIT_FINISH as rail,buildCityMetalDeck } from './city-crystal-materials.mjs';
 
 const { end } = LAYOUT;
 const scene=new T.Scene();
@@ -47,8 +47,8 @@ function localPort(key, roughness) {
   return m;
 }
 const pearl=localPort('PearlSilk',.51);
-const shade=make('#293e45'), trim=make('#607579',{metalness:.29,roughness:.51});
-const paving=make('#73848a'), dark=make('#34484d'), seam=make('#526565');
+const shade=make(rail.azure), trim=make(rail.smoke,{metalness:.29,roughness:.51});
+const paving=make(rail.crystal), dark=make(rail.azure), seam=make(rail.smoke);
 const coast=make('#435e65',{metalness:.15,roughness:.48});
 const mesh=(g,mat,root=scene)=>{const m=new T.Mesh(g,mat);root.add(m);return m;};
 const box=(mat,x,y,z,w,h,d,root)=>{const m=mesh(new T.BoxGeometry(w,h,d),mat,root);m.position.set(x,y,z);return m;};
@@ -64,7 +64,7 @@ box(dark,0,-.36,.25,6.8,.59,20.50);
 obstruction(paving,0,-.082,.25,6.80,.163,20.50);
 scene.add(buildCityMetalDeck());
 box(seam,.02,.005,-4.43,.088,.008,8.73);
-box(make(LAUNCH_HALL_COLORS.amber),.02,.011,-1.26,.087,.004,1.93);
+box(make(rail.champagne),.02,.011,-1.26,.087,.004,1.93);
 box(dark,3.26,-.72,.25,.75,1.15,20.5);
 box(dark,-2.3,-1.08,5.5,.74,1.83,4.9);
 // All three exposed sides use conformal fields. The original level
