@@ -6,6 +6,7 @@ import { makeNaturalEnceladus } from './scene/enceladus-natural-stage.js';
 import { makeNaturalTethysGlobe } from './scene/tethys-natural-stage.js';
 import { makeNaturalMirandaGlobe } from './scene/miranda-natural-stage.js';
 import { makeNaturalTritonGlobe } from './scene/triton-natural-stage.js';
+import { shapeProteus } from './scene/proteus-limb.js';
 import { ioNaturalSurface, isSolarIo } from './scene/io-natural-surface.js';
 import { marsSurface, europaSurface, saturnWeather } from './scene/planet-surfaces.js';
 import { isMainSaturn, saturnMainRingsGLSL, SATURN_RING_INNER_RATIO, SATURN_RING_OUTER_RATIO } from './scene/saturn-main-rings.js';
@@ -92,12 +93,14 @@ const MIRANDA_PARENT = SOLAR_BODIES.find(body => body.id === 'uranus');
 const SOLAR_MIRANDA = MIRANDA_PARENT.moons.find(moon => moon.id === 'miranda');
 const TRITON_PARENT = SOLAR_BODIES.find(body => body.id === 'neptune');
 const SOLAR_TRITON = TRITON_PARENT.moons.find(moon => moon.id === 'triton');
+const SOLAR_PROTEUS = TRITON_PARENT.moons.find(moon => moon.id === 'proteus');
 
 // Only the direct near-orbit view needs these surfaces. A single descriptor
 // also distinguishes a prepared real moon from an identically named copy.
 const DIRECT_ICE_MOONS = new Map([
   ['dione', { moon: TITAN_PARENT.moons.find(moon => moon.id === 'dione'), parent: TITAN_PARENT, makeGlobe: makeNaturalDioneGlobe }],
   ['triton', { moon: SOLAR_TRITON, parent: TRITON_PARENT, makeGlobe: makeNaturalTritonGlobe }],
+  ['proteus', { moon: SOLAR_PROTEUS, parent: TRITON_PARENT, makeGlobe: r => shapeProteus(satelliteMesh(SOLAR_PROTEUS, r)) }],
   ['tethys', { moon: SOLAR_TETHYS, parent: TITAN_PARENT, makeGlobe: makeNaturalTethysGlobe }],
   ['miranda', { moon: SOLAR_MIRANDA, parent: MIRANDA_PARENT, makeGlobe: r => makeNaturalMirandaGlobe(r, reliefNormalGLSL) }],
 ]);
