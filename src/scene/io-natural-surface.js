@@ -28,10 +28,10 @@ void ioSurface(vec3 p, out vec3 albedo, out float height, out float lava) {
   float grain = (rough-.5)*microVis;
   float dusty = .70*terrain + .34*small + .06*stipple;
   float latitude = smoothstep(.45,.98,abs(p.y));
-  vec3 yellow = mix(vec3(.67,.43,.107),vec3(.58,.34,.122),latitude * .60);
-  vec3 pale = mix(vec3(.77,.69,.43),vec3(.89,.84,.71),smoothstep(.44,.69,stipple+.31*terrain));
-  float coldFrost = smoothstep(.44,.73,dusty + .10*(1.0-latitude));
-  albedo = mix(yellow,pale,coldFrost) * (.81 + .20*small + .10*stipple + .073*grain);
+  vec3 yellow = mix(vec3(.65,.43,.117),vec3(.53,.30,.125),latitude * .60);
+  vec3 pale = mix(vec3(.72,.65,.47),vec3(.865,.808,.642),smoothstep(.44,.69,stipple+.31*terrain));
+  float coldFrost = smoothstep(.48,.76,dusty + .055*(1.0-latitude));
+  albedo = mix(yellow,pale,coldFrost) * (.82 + .18*small + .12*stipple + .075*grain);
 
   // Broad sulfurous fallout ring with an uneven soft edge.
   vec3 dp = p-pele;
@@ -60,7 +60,7 @@ void ioSurface(vec3 p, out vec3 albedo, out float height, out float lava) {
   vec3 rock = mix(vec3(.065,.047,.037),vec3(.183,.113,.064),small);
   albedo = mix(albedo,rock,max(max(dark,core*.89),localPaterae));
 
-  height = .09*terrain+.085*small+.025*stipple+.011*grain-.033*core-.020*dark;
+  height = .075*terrain+.047*small+.012*stipple+.009*grain-.018*core-.013*dark;
   float peleGlow = 1.-smoothstep(.0023,.0075,dist);
   float pillanGlow = 1.-smoothstep(.0016,.005,q);
   lava = max(peleGlow,pillanGlow*.56) * (1.-smoothstep(.003,.011,pixel));

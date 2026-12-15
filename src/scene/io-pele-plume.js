@@ -15,7 +15,7 @@ export function createIoPelePlume(radius, sunUniform) {
     const t=y/STEPS;
     for(let j=0;j<=SLICES;j++){
       const a=2*Math.PI*j/SLICES;
-      const density=1+.08*Math.sin(5*a+.35)+.045*Math.cos(8*a-.4);
+      const density=1+.045*Math.sin(5*a+.35)+.025*Math.cos(8*a-.4);
       const spread=lateral*t*density;
       bearing.copy(e).multiplyScalar(Math.cos(a)).addScaledVector(n,Math.sin(a));
       const extent=1+4*h*t*(1-t)*(1+.045*Math.sin(3*a+1.1));
@@ -58,11 +58,12 @@ export function createIoPelePlume(radius, sunUniform) {
         float sun=hit>0. ? smoothstep(.986,1.012,sqrt(b2)) : 1.;
         float a=vUv.x*6.2831853;
         float r=vUv.y;
-        float fade=smoothstep(.025,.19,r)*(1.-smoothstep(.64,1.,r));
-        float strands=.54+.16*sin(13.*a+7.*r)+.13*cos(24.*a-19.*r+uTime*.68)
-                         +.12*sin(37.*a+25.*r-uTime*.42);
+        float fade=smoothstep(.055,.25,r)*(1.-smoothstep(.52,1.,r));
+        float local=a+.22*sin(5.*a+r*8.)+.13*cos(3.*a-r*12.);
+        float strands=.56+.12*sin(7.*local+r*23.)+.09*cos(21.*local-35.*r+uTime*.68)
+                         +.049*sin(37.*a+46.*r-uTime*.42);
         float scatter=.52+.48*pow(max(0.,dot(-L,normalize(vEye))),2.);
-        float opacity=clamp(.58*fade*strands*scatter*sun,0.,.27);
+        float opacity=clamp(.45*fade*strands*scatter*sun,0.,.23);
         if(opacity<.002) discard;
         gl_FragColor=vec4(mix(vec3(.35,.47,.60),vec3(.61,.72,.77),fade),opacity);
         #include <tonemapping_fragment>
