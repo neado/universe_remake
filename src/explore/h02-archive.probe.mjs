@@ -25,11 +25,13 @@ assert.equal(history.length,1,'two tabs cannot write the same receipt from a sta
 assert.equal(a.read(feet).phase,'delivered');
 assert.match(b.read(feet).storageStatus,/另一标签/);
 b.tick(2);assert.equal(b.read(feet).phase,'delivered');
+assert.doesNotMatch(b.read(feet).storageStatus,/另一标签/,'fresh durable phase clears an obsolete notice');
 assert.ok(a.divert(feet)&&b.divert(feet));
 await step();assert.equal(history.length,2,'only first rain wins');
 assert.equal(a.read(feet).rainElapsed,0);
 assert.equal(b.read(feet).rainElapsed,Infinity);
 b.tick(2);assert.equal(b.read(feet).phase,'recorded');
+assert.doesNotMatch(b.read(feet).storageStatus,/另一标签/,'fresh durable phase clears an obsolete notice');
 assert.equal(b.divert(feet),false);
 const reload=createIceSample(db());
 assert.ok(reload.read(feet).waterline);

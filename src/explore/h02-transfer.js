@@ -10,7 +10,9 @@ export function createIceSample(archive=null) {
   let pending=false, status='', pulse=0, live=true, generation=0;
   const adopt=next=>{
     if(!next)return;
+    const before=state.phase;
     state=merge(state,next);
+    if(state.phase!==before) status='';
     if(state.phase!=='waiting')inHand=false;
   };
   function action(event, available, feet) {
