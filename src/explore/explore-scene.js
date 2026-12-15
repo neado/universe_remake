@@ -51,6 +51,7 @@ import {
   attachExploreCelestialPhenomena,
   applyMathematicalMoonRelief,
   getCelestialPhenomenonTag,
+  getExplorationCategory,
 } from './celestial-phenomena.js';
 import { RESONANCE_BEACON_SPECS, buildHomeportResonanceBeacons, ExploreArchiveStore } from './resonance-beacons.js';
 import { ORBITAL_STATES, STATE_LABELS, OrbitalMechanicsController } from './orbital-mechanics.js';
@@ -6739,6 +6740,7 @@ export class ExploreScene {
         id: w.id,
         name: w.name,
         kind: w.kind || '',
+        category: getExplorationCategory(w),
         phenomenonTag: isHomeportRing ? '人造巨环城 · 立体交通' : getCelestialPhenomenonTag(w),
         showcaseName: meta?.name || `${w.name} · 环式探索视角`,
         subtitle: meta?.subtitle || w.kind || '',

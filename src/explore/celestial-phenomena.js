@@ -557,6 +557,14 @@ export function attachExploreCelestialPhenomena(THREE, group, bodyMesh, spec, su
   return { updaters, disposables };
 }
 
+// The guide follows the actual catalog role, not names like “星门守望气态巨星”.
+export function getExplorationCategory(spec) {
+  if (spec.isStarAnchor || spec.isBlackHole || spec.isDysonAnchor || spec.isPulsar) return 'stars';
+  if (spec.isStation || spec.isOutpost || spec.isGate || spec.isElysanthem) return 'structures';
+  if (spec.isAsteroidBelt || spec.isComet) return 'phenomena';
+  return 'planets';
+}
+
 /**
  * Concise astronomical phenomenon badge for any celestial body in the showcase directory.
  */
@@ -569,6 +577,8 @@ export function getCelestialPhenomenonTag(spec) {
   if (spec.isElysanthem) return '三叶互锁环廊 · 深蓝双锥晶体';
   if (spec.isOutpost) return '双弧观测塔 · 错层观星廊';
   if (spec.isStation) return '双弧港 · 开放航道';
+  if (spec.id === 'car-star') return '亚巨星光球 · 等离子日珥磁拱';
+  if (spec.id === 'tr1-star') return '超冷红矮星 · 暗星斑与局部耀斑';
   if (spec.isStarAnchor) return '太阳光球米粒对流 · 等离子日珥磁拱';
   if (spec.isComet) return '冰蓝离子尾 + 暖白尘埃双尾 · 彗发升华';
   if (spec.isAsteroidBelt) return '3D 硅酸盐碎岩小行星带 · 共振轨道';
