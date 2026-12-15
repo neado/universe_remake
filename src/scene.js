@@ -6,6 +6,7 @@ import { makeNaturalRheaGlobe } from './scene/rhea-natural-stage.js';
 import { makeNaturalEnceladus } from './scene/enceladus-natural-stage.js';
 import { makeNaturalTethysGlobe } from './scene/tethys-natural-stage.js';
 import { makeNaturalArielGlobe, makeNaturalUmbrielGlobe } from './scene/ariel-umbriel-natural-stage.js';
+import { makeNaturalTitaniaGlobe, makeNaturalOberonGlobe } from './scene/titania-oberon-natural-stage.js';
 import { makeNaturalMirandaGlobe } from './scene/miranda-natural-stage.js';
 import { makeNaturalTritonGlobe } from './scene/triton-natural-stage.js';
 import { shapeProteus } from './scene/proteus-limb.js';
@@ -108,6 +109,8 @@ const DIRECT_ICE_MOONS = new Map([
   ['miranda', { moon: SOLAR_MIRANDA, parent: MIRANDA_PARENT, makeGlobe: r => makeNaturalMirandaGlobe(r, reliefNormalGLSL) }],
   ['ariel', { moon: MIRANDA_PARENT.moons.find(moon => moon.id === 'ariel'), parent: MIRANDA_PARENT, makeGlobe: r => makeNaturalArielGlobe(r, reliefNormalGLSL) }],
   ['umbriel', { moon: MIRANDA_PARENT.moons.find(moon => moon.id === 'umbriel'), parent: MIRANDA_PARENT, makeGlobe: r => makeNaturalUmbrielGlobe(r, reliefNormalGLSL) }],
+  ['titania', { moon: MIRANDA_PARENT.moons.find(moon => moon.id === 'titania'), parent: MIRANDA_PARENT, makeGlobe: r => makeNaturalTitaniaGlobe(r, reliefNormalGLSL) }],
+  ['oberon', { moon: MIRANDA_PARENT.moons.find(moon => moon.id === 'oberon'), parent: MIRANDA_PARENT, makeGlobe: r => makeNaturalOberonGlobe(r, reliefNormalGLSL) }],
 ]);
 
 function orbitStageTarget(state) {
