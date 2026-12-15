@@ -8,7 +8,8 @@
 :root {font-family: system-ui,"Microsoft YaHei",sans-serif;color:#e9f2eb;background:#23303a;color-scheme:dark}
 * {box-sizing:border-box}
 body{margin:0;overflow:hidden}
-canvas{display:block;width:100vw;height:100dvh}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}canvas.dragging{cursor:grabbing}
+#head{pointer-events:none}
 section{position:absolute;z-index:1;left:clamp(10px,3vw,36px);max-width:calc(100vw - 20px);background:#14232be8;color:#eef2ec;padding:12px 16px;border-left:2px solid #dfc69b}
 #head{top:clamp(8px,3vh,32px)}
 #head small{color:#dfc69b;letter-spacing:.12em}h1{font-size:clamp(17px,3.5vw,26px);margin:3px 0}
@@ -19,6 +20,9 @@ button{touch-action:none;color:#edf1ea;background:#34434b;border-radius:3px;bord
 button:focus-visible{outline:2px solid #f6d7a1;outline-offset:2px}
 button:disabled{opacity:.56}#use:not(:disabled){background:#e0c89b;color:#17262b;border-color:#e0c89b}
 #pad{display:contents} #readout{min-height:1.35em}
+#camera{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px;margin-bottom:6px;align-items:center}
+#view[aria-pressed=true]{background:#325d5b;color:#eef8f3;border-color:#6cc2b8}
+#camera button{min-height:36px}
 [hidden]{display:none!important}
 @media(max-width:580px){#bar{gap:6px}#controls{padding:9px 10px}#pad{display:flex;gap:5px}#head{padding:8px 10px}}
 </style>
@@ -34,7 +38,8 @@ button:disabled{opacity:.56}#use:not(:disabled){background:#e0c89b;color:#17262b
   </div>
   <button id="use" disabled>靠近核验台</button><button id="reset">重新出发</button>
  </div>
- <small>WASD 或方向键移动 · E 交互 · 可用触屏按键</small>
+ <div id="camera"><button id="view" aria-label="切换第三人称" aria-pressed="false" title="V 切换视角">第一人称</button><button id="center">视角回正</button><small>拖动画面转身 · V 切换</small></div>
+ <small>WASD / 方向键移动 · E 交互 · Q / R 转身 · PgUp / PgDn 抬低头</small>
 </section>
 <noscript>需要启用 JavaScript 和 WebGL 才能使用独立试片。</noscript>
 <script type="module" src="./visual.mjs"></script>

@@ -4,6 +4,8 @@ import { buildMaglevTrainGroup } from '../../src/explore/elysanthem-transit.js';
 import { sampleTerrainAt } from '../../src/explore/ring-biosphere-layout.js';
 import { LAYOUT, FIXTURES, createJourney, interaction, advance, use } from './journey.mjs';
 
+import { cameraClearance,createDirectionInput,dragView,LEVEL_VIEW,NUDGE_SECONDS,updateLook,viewFacing,worldMove } from './controls.mjs';
+
 const { gate, gap, panelTravel, start, end } = LAYOUT;
 const scene=new T.Scene();
 scene.background=new T.Color('#93b5bf');
@@ -48,6 +50,8 @@ const box=(mat,x,y,z,w,h,d,root)=>{const m=mesh(new T.BoxGeometry(w,h,d),mat,roo
 
 // A sloped plate over the rail vestibule carries its broad face from two
 // service roots. The lookout remains uncovered, not a copy of the H02 arc.
+const cameraSolids=[];
+const obstruction=(...a)=>{const m=box(...a);cameraSolids.push(m);return m;};
 function roof() {
   const v=[],ix=[];
   const seg=32, lanes=6;
@@ -77,16 +81,16 @@ function roof() {
   const m=pearl.clone();m.side=T.DoubleSide;
   return mesh(g,m);
 }
-roof();
+const roofMesh=roof();
 for(const p of FIXTURES.supports){
-  const leg=box(pearl,p.x,p.y,p.z,p.w,p.height,p.d);
+  const leg=obstruction(pearl,p.x,p.y,p.z,p.w,p.height,p.d);
   leg.rotation.z=p.lean;
   const b=p.pedestal;
-  box(shade,b.x,.27,b.z,b.w,.56,b.d);
+  obstruction(shade,b.x,.27,b.z,b.w,.56,b.d);
 }
 box(turn,3.185,3.57,6.19,.041,.042,6.21);
 box(dark,0,-.36,.25,6.8,.59,20.50);
-box(paving,0,-.082,.25,6.80,.163,20.50);
+obstruction(paving,0,-.082,.25,6.80,.163,20.50);
 box(slab,-1.85,-.001,-5.05,2.60,.003,9.5);
 for(let z=-9.04;z<10.2;z+=2.28) box(seam,0,.0015,z,6.77,.003,.021);
 box(seam,.02,.005,-4.43,.088,.008,8.73);
@@ -95,21 +99,21 @@ box(dark,3.26,-.72,.25,.75,1.15,20.5);
 box(dark,-2.3,-1.08,5.5,.74,1.83,4.9);
 for(const x of [-3.32,3.32]){
   box(dark,x,.081,.27,.16,.162,20.37);
-  box(trim,x,.925,.26,.077,.067,20.37);
-  for(const z of [-9.40,-6.05,-2.70,.65,4.0,7.35,10.25]) box(trim,x,.491,z,.046,.888,.046);
+  obstruction(trim,x,.925,.26,.077,.067,20.37);
+  for(const z of [-9.40,-6.05,-2.70,.65,4.0,7.35,10.25]) obstruction(trim,x,.491,z,.046,.888,.046);
 }
 box(dark,0,.059,end+.07,6.64,.12,.11);
-box(trim,0,.96,end+.07,6.64,.057,.081);
+obstruction(trim,0,.96,end+.07,6.64,.057,.081);
 
 // Seated scale in the public space and a second bench in the vestibule.
 for(const {x,z,w,d} of FIXTURES.seats){
   box(dark,x-.035,.193,z,.16,.38,d-.14);
-  box(pearl,x,.420,z,w,.110,d);
+  obstruction(pearl,x,.420,z,w,.110,d);
 }
-box(pearl,0,2.62,gate,6.76,.33,.33); 
+obstruction(pearl,0,2.62,gate,6.76,.33,.33); 
 for(const side of [-1,1]){
   const x=side*(3.39+gap/2)*.5;
-  box(pearl,x,1.193,gate,3.39-gap/2,2.386,.222);
+  obstruction(pearl,x,1.193,gate,3.39-gap/2,2.386,.222);
   box(trim,side*(gap/2+.016),1.223,gate-.133,.065,2.41,.045);
   box(shade,x,.087,gate-.14,3.39-gap/2,.176,.086);
 }
@@ -125,8 +129,8 @@ const gates=[-1,1].map(side=>{
 const pin=box(turn,1.34,1.467,gate-.163,.16,.090,.023);
 const lobbyPin=box(turn,-.61,1.065,7.54,.20,.11,.045);
 const counter=FIXTURES.counter;
-box(dark,counter.x,.51,counter.z,counter.w-.09,1.03,counter.d-.10);
-box(pearl,counter.x,1.045,counter.z,counter.w,.085,counter.d);
+obstruction(dark,counter.x,.51,counter.z,counter.w-.09,1.03,counter.d-.10);
+obstruction(pearl,counter.x,1.045,counter.z,counter.w,.085,counter.d);
 box(turn,-.61,.008,7.34,.80,.008,.12);
 box(shade,1.24,1.324,gate-.163,.14,.46,.022);
 
@@ -196,15 +200,69 @@ for(const [x,z,span,units] of [[-21,-21,8,2],[-44,21,7.5,4],[-43,-8,8.2,3],[-54,
   }
 }
 
-let state=createJourney(),clock=0,last=performance.now(), angle=.04;
-const keyInputs=new Set();
-const lookup={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d'};
+let state=createJourney(),clock=0,last=performance.now(), view={...LEVEL_VIEW}, third=false;
+const input = createDirectionInput(), lookKeys=new Set();
+const viewButton=document.getElementById('view');
 const readout=document.getElementById('readout'),button=document.getElementById('use');
-const capture = new URLSearchParams(location.search);
+const capture=new URLSearchParams(location.search);
+const cameraStops = [roofMesh];
+for(const solid of cameraSolids) cameraStops.push(solid);
+for(const p of gates) cameraStops.push(...p.children);
+
+// Compact non-interactive walker showing scale and body facing. Character
+// art and collision stay unchanged outside the isolated departure fixture.
+const traveler=new T.Group();
+traveler.visible=false;scene.add(traveler);
+const makeJoint=(x,y,z,mat,r,l)=>{
+  const pivot=new T.Group();pivot.position.set(x,y,z);traveler.add(pivot);
+  const part=mesh(new T.CapsuleGeometry(r,l,3,6),mat,pivot);part.position.y=-l*.46;
+  return pivot;
+};
+const textile=make('#516668'), boot=make('#344348'), visor=make('#1d3941',{roughness:.51});
+const suitMesh=mesh(new T.CapsuleGeometry(.216,.30,4,8),pearl,traveler);
+suitMesh.position.y=1.10;suitMesh.scale.set(1,1,.78);
+const helmet=mesh(new T.SphereGeometry(.133,10,8),textile,traveler);helmet.position.y=1.512;
+const face=mesh(new T.SphereGeometry(.120,10,8),visor,traveler);
+face.position.set(0,1.526,.059);face.scale.set(.92,.81,.65);
+box(trim,0,1.16,-.154,.237,.30,.094,traveler);
+const limbs=[makeJoint(-.245,1.27,0,textile,.059,.40),makeJoint(.245,1.27,0,textile,.059,.40),
+  makeJoint(-.102,.825,0,textile,.085,.58),makeJoint(.102,.825,0,textile,.085,.58)];
+for(const p of limbs.slice(2))box(boot,0,-.585,.043,.156,.13,.238,p);
+
+const LOOK_KEYS=new Set(['KeyQ','KeyR','PageUp','PageDown']);
+const movement=(side,forward,seconds)=>{state=advance(state,worldMove(view.yaw,side,forward),seconds);};
+const nudge=dir=>movement(dir==='a'?-1:dir==='d'?1:0,dir==='w'?1:dir==='s'?-1:0,NUDGE_SECONDS);
+const resetView=()=>{view={...LEVEL_VIEW};};
+const toggleView=()=>{
+  third=!third; viewButton.setAttribute('aria-pressed',String(third));
+  viewButton.textContent=third?'第三人称':'第一人称';
+};
+viewButton.addEventListener('click',toggleView);
+document.getElementById('center').addEventListener('click',resetView);
+const canvas=r.domElement;
+let dragging=null;
+function clearInput(){
+  input.reset();lookKeys.clear();dragging=null;canvas.classList.remove('dragging');
+}
+canvas.addEventListener('pointerdown',e=>{
+  if(dragging||e.button!==0)return;
+  dragging={id:e.pointerId,x:e.clientX,y:e.clientY};
+  canvas.setPointerCapture(e.pointerId);canvas.classList.add('dragging');
+});
+canvas.addEventListener('pointermove',e=>{
+  if(dragging?.id!==e.pointerId)return;
+  view=dragView(view,e.clientX-dragging.x,e.clientY-dragging.y);
+  dragging.x=e.clientX;dragging.y=e.clientY;
+});
+for(const evt of ['pointerup','pointercancel','lostpointercapture']){
+  canvas.addEventListener(evt,e=>{
+    if(dragging?.id===e.pointerId){dragging=null;canvas.classList.remove('dragging');}
+  });
+}
 const draw=()=>{
   const choice=interaction(state);
   const text=state.complete?'已抵达发射接驳前厅。本段结束，未进入正式发射流程。'
-    :state.passed?'你已穿过闸门。前往左侧接驳台确认抵达。'
+    :state.passed?'你已穿过闸门。沿导向线到接驳台确认抵达。'
     :state.door==='open'?'核验通过。门已打开，请亲自通过。'
     :state.door==='opening'?'正在打开实体闸门。'
     :choice.enabled?'已到达核验位。':'沿中央引导线走到发射接驳闸口。';
@@ -214,23 +272,31 @@ const draw=()=>{
 };
 const action=()=>{state=use(state);draw();};
 button.addEventListener('click',action);
-document.getElementById('reset').addEventListener('click',()=>{state=createJourney();keyInputs.clear();draw();});
-window.addEventListener('keydown',e=>{
-  if(lookup[e.code]){e.preventDefault();keyInputs.add(lookup[e.code]);}
-  if(e.code==='KeyE'&&!e.repeat)action();
+document.getElementById('reset').addEventListener('click',()=>{
+  state=createJourney();clearInput();resetView();draw();
 });
-window.addEventListener('keyup',e=>keyInputs.delete(lookup[e.code]));
-window.addEventListener('blur',()=>keyInputs.clear());
+window.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(input.keyboard(e.code,true)){e.preventDefault();return;}
+  if(LOOK_KEYS.has(e.code)){e.preventDefault();lookKeys.add(e.code);return;}
+  if(e.repeat)return;
+  if(e.code==='KeyE')action();
+  if(e.code==='KeyV')toggleView();
+});
+window.addEventListener('keyup',e=>{input.keyboard(e.code,false);lookKeys.delete(e.code);});
+window.addEventListener('blur',clearInput);
 for(const b of document.querySelectorAll('[data-dir]')){
   const dir=b.dataset.dir;
-  b.addEventListener('pointerdown', e=>{b.setPointerCapture(e.pointerId);keyInputs.add(dir);});
-  for(const ev of ['pointercancel','pointerup','lostpointercapture'])b.addEventListener(ev,()=>keyInputs.delete(dir));
+  b.addEventListener('pointerdown',e=>{
+    if(e.button!==0)return;
+    b.setPointerCapture(e.pointerId);input.touchStart(e.pointerId,dir);
+  });
+  for(const evt of ['pointerup','pointercancel','lostpointercapture']){
+    b.addEventListener(evt,e=>{const tap=input.touchEnd(e.pointerId,evt==='pointerup');if(tap)nudge(tap);});
+  }
   b.addEventListener('click',e=>{
-    // Keyboard / assistive activation has no click count. Pointer input
-    // already drives the held direction above, so never move it twice.
-    if(e.detail!==0) return;
-    state=advance(state,{x:dir==='a'?-1:dir==='d'?1:0,z:dir==='w'?1:dir==='s'?-1:0},.05);
-    draw();
+    if(e.detail!==0||e.pointerType)return; // screen-reader/keyboard, not a duplicate tap
+    nudge(dir);draw();
   });
 }
 function resize(){
@@ -239,20 +305,62 @@ function resize(){
   camera.updateProjectionMatrix();r.setSize(window.innerWidth,window.innerHeight,false);
 }
 window.addEventListener('resize',resize);resize();draw();
+const origin=new T.Vector3(),offset=new T.Vector3(),rayDirection=new T.Vector3();
+const aim=new T.Vector3(),right=new T.Vector3(),rayStart=new T.Vector3();
+const raycaster=new T.Raycaster();
+let moveStride=0,speed=0;
 function present() {
-  const e=state.panel*state.panel*(3-2*state.panel);
-  for(let i=0;i<gates.length;i++) gates[i].position.x=(i?-1:1)*(doorWidth/2+panelTravel*e);
+  const ease=state.panel*state.panel*(3-2*state.panel);
+  for(let i=0;i<gates.length;i++) gates[i].position.x=(i?-1:1)*(doorWidth/2+panelTravel*ease);
   pin.material=state.door==='open'?go:turn;
   lobbyPin.material=state.complete?go:turn;
+  const look=viewFacing(view);
+  aim.set(look.x,look.y,look.z);
+  origin.set(state.x,1.37,state.z);
   camera.position.set(state.x,eye,state.z);
-  camera.lookAt(state.x-2.55+Math.sin(angle)*.32,1.85,state.z+11.4);
-  train.position.z=(clock*6.25%72)-29.1;
-  r.render(scene,camera);
+  let distance=0;
+  if(third){
+    offset.set(-Math.sin(view.yaw)*3.15,T.MathUtils.clamp(.64-aim.y*2.55,-.73,2.22),-Math.cos(view.yaw)*3.15);
+    const length=offset.length();
+    rayDirection.copy(offset).divideScalar(length);
+    right.set(-Math.cos(view.yaw),0,Math.sin(view.yaw));
+    raycaster.near=0;raycaster.far=length;
+    const hits=[];
+    // Actual solid meshes, including the moving door. Four additional
+    // parallel rays are a conservative camera shell at grazing angles.
+    for(const stop of cameraStops)stop.updateWorldMatrix(true,false);
+    for(const [side,up] of [[0,0],[-.16,0],[.16,0],[0,-.14],[0,.14]]){
+      rayStart.copy(origin).addScaledVector(right,side);rayStart.y+=up;
+      raycaster.set(rayStart,rayDirection);
+      const hit=raycaster.intersectObjects(cameraStops,false)[0];
+      if(hit)hits.push(hit.distance);
+    }
+    distance=cameraClearance(length,hits);
+    if(distance)camera.position.copy(origin).addScaledVector(rayDirection,distance);
+  }
+  traveler.visible=third&&distance!==0;
+  if(traveler.visible){
+    traveler.position.set(state.x,0,state.z);traveler.rotation.y=view.yaw;
+    const beat=Math.sin(moveStride)*Math.min(.56,speed*.17);
+    for(let i=0;i<4;i++)limbs[i].rotation.x=beat*(i===0||i===3?1:-1);
+  }
+  camera.lookAt(offset.copy(camera.position).addScaledVector(aim,6));
+  train.position.z=(clock*6.25%72)-29.1;r.render(scene,camera);
+  if(capture.has('proof')){
+    const data=document.body.dataset;
+    data.x=state.x.toFixed(3);data.yaw=view.yaw.toFixed(3);data.pitch=view.pitch.toFixed(3);
+    data.view=third?'third-person':'first-person';data.camera=distance.toFixed(3);
+  }
 }
 function frame(time){
-  const dt=Math.min(.05,(time-last)/1000);last=time;clock+=dt;
-  state=advance(state,{x:Number(keyInputs.has('d'))-Number(keyInputs.has('a')),
-    z:Number(keyInputs.has('w'))-Number(keyInputs.has('s'))},dt);
+  const dt=T.MathUtils.clamp((time-last)/1000,0,.05);last=time;clock+=dt;
+  if(lookKeys.size)view=updateLook(view,(Number(lookKeys.has('KeyQ'))-Number(lookKeys.has('KeyR')))*1.42*dt,
+    (Number(lookKeys.has('PageUp'))-Number(lookKeys.has('PageDown')))*1.03*dt);
+  const {side,forward}=input.read(dt);
+  const before=state;movement(side,forward,dt);
+  const travelled=Math.hypot(state.x-before.x,state.z-before.z);
+  speed=T.MathUtils.lerp(speed,dt?travelled/dt:0,.24);
+  moveStride+=travelled*7;
   draw();present();
   document.body.dataset.phase=state.complete?'lobby-complete':state.passed?'inside':state.door;
   document.body.dataset.z=state.z.toFixed(3);
