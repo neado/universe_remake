@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { marsSurface, europaSurface, saturnWeather } from './scene/planet-surfaces.js';
+import { callistoSurface } from './scene/callisto-surface.js';
 import { createWorldMaterial, resolveWorldSurface } from './scene/exoplanet-surfaces.js';
 import { createOuterMaterial, resolveOuterSurface } from './scene/outer-worlds.js';
 import { createIntraWarp, createInterstellarWarp, orbitArrivalScale } from './scene/atlas-warp-fx.js';
@@ -1175,6 +1176,7 @@ function satelliteMesh(body, displayRadius) {
         return (rim * .32 - bowl) * fade * r;
       }
       ${europaSurface}
+      ${body.id === 'callisto' ? '#define CALLISTO_SURFACE\n' + callistoSurface : ''}
       // Shared slope and colour for three icy horizons. Direction-space
       // fields keep the grooves continuous as the moon turns.
       void icyHorizon(vec3 p, out vec3 albedo, out float height) {
@@ -1230,9 +1232,13 @@ function satelliteMesh(body, displayRadius) {
         vec3 iceColor = vec3(0.);
         float h0;
         bool icy = uKind==2. || uKind==5. || uKind==9.;
+        #ifdef CALLISTO_SURFACE
+        callistoSurface(p,iceColor,h0);
+        #else
         if (icy) icyHorizon(p,iceColor,h0);
         else if (uKind == 1.) europaSurface(p, iceColor, h0);
         else h0 = satHeight(p, uKind);
+        #endif
         vec3 n = reliefNormal(baseN, h0, uLunar ? .033 : .018);
         vec3 L = normalize(uLight);
         float rawNdl = dot(baseN, L);
@@ -1243,6 +1249,9 @@ function satelliteMesh(body, displayRadius) {
         vec3 albedo = uTint * (0.82 + h0 * 0.34);
         vec3 emissive = vec3(0.0);
 
+        #ifdef CALLISTO_SURFACE
+        albedo = iceColor;
+        #else
         if (uLunar) {
           float maria = smoothstep(.40, .62, noise3(p * 3.4) * .73 + noise3(p * 12.) * .27);
           albedo = mix(vec3(.27,.26,.255), vec3(.65,.63,.58), maria)
@@ -1267,6 +1276,7 @@ function satelliteMesh(body, displayRadius) {
           albedo = mix(vec3(0.82, 0.80, 0.76), vec3(0.18, 0.15, 0.13), darkSide);
         }
 
+        #endif
         vec3 color = albedo * (vec3(.023, .029, .041) + light * .94) + emissive;
         color += albedo * limb * sunFacing * 0.10;
         gl_FragColor = vec4(color, 1.);
