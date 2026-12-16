@@ -1,0 +1,101 @@
+{
+  "browser": "138.0.7204.0",
+  "viewport": {
+    "width": 1360,
+    "height": 840
+  },
+  "errors": [],
+  "failures": [],
+  "kind": "组件渲染 · 隔离构建（未接入原生游戏）",
+  "buildSHA256": "2fef156bc3961f7ef5a3584ea313564cbd8b0ca78e40df58c0687ef14ba0ed4d",
+  "frames": [
+    {
+      "name": "01-rise.png",
+      "sha256": "dc8713504a43009b1a366b01c391dceb64b1c84a439f9ac4346f28024167a98c",
+      "viewport": {
+        "width": 1360,
+        "height": 840
+      },
+      "site": "01\n近轨",
+      "mode": "可见光",
+      "probe": "湖心冷壳 · 36 / 100"
+    },
+    {
+      "name": "02-disc.png",
+      "sha256": "0a1e1bb909723fbed97981638392ae3e76d8ab8595df00abec4054f54f269641",
+      "viewport": {
+        "width": 1360,
+        "height": 840
+      },
+      "site": "02\n全月",
+      "mode": "可见光",
+      "probe": "岩原 · 14 / 100"
+    },
+    {
+      "name": "03-crust.png",
+      "sha256": "c54b4bbfc6ccefd7461ae557bcddc86b418a5dfc0cb0cf4d2fa9eb08e72fc967",
+      "viewport": {
+        "width": 1360,
+        "height": 840
+      },
+      "site": "03\n弦湖",
+      "mode": "可见光",
+      "probe": "浮壳 · 19 / 100"
+    },
+    {
+      "name": "04-peak.png",
+      "sha256": "a395459e784a7b30e1e789eb5b67eaa39ace26eab7f9bd5adb7546303fa6104e",
+      "viewport": {
+        "width": 1360,
+        "height": 840
+      },
+      "site": "03\n弦湖",
+      "mode": "热像",
+      "probe": "热岸 · 100 / 100"
+    },
+    {
+      "name": "05-bay.png",
+      "sha256": "ceb8e856dcea30db248a95719dae257c4ae75a5e883676d526da2306e69668f1",
+      "viewport": {
+        "width": 1360,
+        "height": 840
+      },
+      "site": "04\n北湾",
+      "mode": "地形",
+      "probe": "浮壳 · 29 / 100"
+    },
+    {
+      "name": "06-dusk.png",
+      "sha256": "dcf0e96c493c02b6d81dc6e12f6ae74592b98a1d8204a9d09a41705d7a49c519",
+      "viewport": {
+        "width": 1360,
+        "height": 840
+      },
+      "site": "05\n暮线",
+      "mode": "可见光",
+      "probe": "浮壳 · 31 / 100"
+    },
+    {
+      "name": "07-thermal.png",
+      "sha256": "734a22f18a8713f3c4e179ebfebe2b0f3826b2f07b7a7a3537f3bd499395f3b8",
+      "viewport": {
+        "width": 1360,
+        "height": 840
+      },
+      "site": "02\n全月",
+      "mode": "热像",
+      "probe": "岩原 · 14 / 100"
+    },
+    {
+      "name": "08-pocket.png",
+      "sha256": "92ad95cfe59594e459b7734d72910b8f12f8eedcc5c6f2aaea37acd2446b8f80",
+      "viewport": {
+        "width": 430,
+        "height": 880
+      },
+      "site": "04\n北湾",
+      "mode": "热像",
+      "probe": "热岸 · 100 / 100"
+    }
+  ]
+}

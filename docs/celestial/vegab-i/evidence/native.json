@@ -1,0 +1,28 @@
+{
+  "browser": "138.0.7204.0",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "errors": [],
+  "failures": [],
+  "kind": "旧版原生游戏基线 · 不含候选组件",
+  "appSHA256": "7b03ca794b706bc5c22ad38c876a84befbcd355c7231361dfb803ad409b7c550",
+  "route": "atlas-orbit:vegab-i",
+  "frames": [
+    {
+      "name": "native-orbit.png",
+      "sha256": "dea3a2640bff8a0aec074214b684a2fada24534f6505a59318fc185a92e99139",
+      "title": "Lyra I 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)"
+    },
+    {
+      "name": "native-chase.png",
+      "sha256": "25700389e0b61e2702f6a75d8c62482b1d1157548e5d8a40ece4a8c344118b39",
+      "title": "Lyra I 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)"
+    }
+  ],
+  "before": "织女星 · Vega 碎屑盘系 · Lyra I",
+  "after": "织女星 · Vega 碎屑盘系 · Lyra I"
+}

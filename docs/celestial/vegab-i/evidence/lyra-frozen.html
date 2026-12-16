@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>Lyra I · 观测组件独立构建</title>
+<style>body{margin:0;display:grid;height:100dvh;place-items:center;color:#ffd498;background:#08121d}button{font:16px sans-serif;color:inherit;background:#142435;padding:16px 24px;border-radius:8px;border:1px solid #ffd49855;cursor:pointer}main{position:fixed;inset:0}</style>
+<button type="button">进入 Lyra I · 独立观测组件</button><main hidden></main>
+<script>(()=>{var G="vegab-i",tt="atlas-orbit:"+G,rt="moon:vega:"+G,U=[{name:"近轨",title:"母星升起",hint:"辨认橙色母星下方的弧形湖岸。",radius:1.38,cy:1.68,cx:.45,yaw:.1,pitch:-1.005,sun:-.8},{name:"全月",title:"双湖定位",hint:"大湖在低纬，小湖偏北。切换热像，找出两圈热边。",radius:.394,cy:.48,cx:.51,yaw:-.39,pitch:.12,sun:-.69},{name:"弦湖",title:"湖心与湖岸",hint:"点按湖心和亮边，比较两处的相对热度。",radius:1.96,cy:.5,cx:.5,yaw:0,pitch:0,sun:-.64},{name:"北湾",title:"破碎的冷壳",hint:"沿小湖寻找暗斑。冷壳把热边分隔成几段。",radius:3.43,cy:.48,cx:.51,yaw:-.464,pitch:.493,sun:-.82},{name:"暮线",title:"夜侧余热",hint:"对比明暗交界两侧。外照减弱，岸缘仍在发光。",radius:.623,cy:.64,cx:.57,yaw:-.14,pitch:.023,sun:-1.49}],E=t=>Math.min(1,Math.max(0,t)),X=t=>t*t*(3-2*t),W=(t,o,s)=>X(E((s-t)/(o-t)));function T(t,o,s){let l=Math.imul(7331^t,521288629)^Math.imul(o,1597334677)^Math.imul(s,1821285621);return l=Math.imul(l^l>>>16,73244475),((l^l>>>16)>>>0)/4294967296}function R(t,o,s){let l=Math.floor(t),n=Math.floor(o),i=Math.floor(s),e=X(t-l),p=X(o-n),d=X(s-i),x=1-e,h=1-p;return(1-d)*(h*(T(l,n,i)*x+T(l+1,n,i)*e)+p*(T(l,n+1,i)*x+T(l+1,n+1,i)*e))+d*(h*(T(l,n,i+1)*x+T(l+1,n,i+1)*e)+p*(T(l,n+1,i+1)*x+T(l+1,n+1,i+1)*e))}function et(t,o,s,l){let{yaw:n,pitch:i,cx:e,cy:p,radius:d}=U[s],x=t<o*.89,h=s===0?Math.max(o*d,t*.76):Math.min(o*d,t*d*(s===1?1.11:1.31))*l;return{w:t,h:o,r:h,ox:t*e,oy:s===0?o*.34+h:o*(x?.456:p),sy:Math.sin(n),cy:Math.cos(n),sp:Math.sin(i),cp:Math.cos(i)}}function Q(t,o,s){let l=(o-t.ox)/t.r,n=(t.oy-s)/t.r,i=1-l*l-n*n;if(i<0)return null;let e=Math.sqrt(i),p=e*t.cp-n*t.sp;return{x:l*t.cy+p*t.sy,y:n*t.cp+e*t.sp,z:p*t.cy-l*t.sy,facing:e}}function _(t,o,s,l){let n=t*l,i=o*l,e=Math.floor(n),p=Math.floor(i),d=.043+T(e,p,8)*.24,x=n-e-.373-.254*T(e,p,19),h=i-p-.373-.254*T(e,p,38),q=Math.sqrt(x*x+h*h)/d;return q>1.3?0:(.64*W(.66,1,q)-.39)*W(1.3,1,q)*Math.abs(s)*d}function Z(t,o,s){let l=R(t*5,o*5,s*5),n=R(t*17+l,o*17,s*17),i=R(t*48,o*48+n,s*48),e=R(t*142,o*142,s*142),p=R(t*385,o*385,s*385),d=R(t*940,o*940,s*940),x=Math.abs(R(t*24+i*.48,o*24+n*.84,s*24)-.5),h=.52*l+.22*n+.13*i+.08*e+.05*p,q=.1*l+.029*n+.012*i+.005*e+.002*p+75e-5*d+.05*_(t,o,s,7)+.022*_(t,o,s,19)+.009*_(t,o,s,54)-.003*W(.035,.002,x),M=0,k=0,z=0,c=0,A=0;if(s>.58){let b=o>.26,C=b?(t+.395)/.109:t/.21,g=b?(o-.473)/.076:o/.145,I=b?-.43:.32,v=Math.sqrt(C*C+(g-I*C)*(g-I*C)),S=v+.31*(n-.5)+.16*(i-.5)+.054*(e-.5)+.019*(p-.5)+(b?.23*C*g:.28*C*C*g)*W(1.64,.83,v);if(S<1.58){A=b?2:1,M=W(1.03,.972,S);let w=R(t*35+5,o*35,s*35)*.73+.27*i;c=W(.62,.75,w)*M;let j=b?.03+.97*W(.29,.64,w):.58+.42*w;k=W(.094,.008,Math.abs(S-.976))*j,z=W(1,1.09,S)*W(1.31,1.09,S)}}let m=.055+h*.18+.025*d,y=E(m+M*(.24-.2*c)+k*.84),f=q*(1-M)+M*(.061+c*.006+.001*e+55e-5*d)+z*.008,u=E(.28+.53*h+.37*(i-.5)+.25*(p-.5)+.16*(d-.5)-.27*x);return{relief:f,thermal:y,lake:M,shore:k,island:c,wall:z,basin:A,albedo:u}}function V(t,o,s){let l=Q(t,o,s);if(!l)return null;let n=Z(l.x,l.y,l.z);return{value:Math.round(100*n.thermal),feature:n.shore>.32?"热岸":n.island>.5?"浮壳":n.lake>.5?"湖心冷壳":n.wall>.25?"外壁":"岩原",basin:n.basin}}function st(t,o,s,l){t.fillStyle="#050913",t.fillRect(0,0,o,s);let n=(y,f,u,b)=>{let C=t.createRadialGradient(y,f,0,y,f,u);C.addColorStop(0,b),C.addColorStop(1,"transparent"),t.fillStyle=C,t.fillRect(y-u,f-u,2*u,2*u)},i=o*.201,e=s*.24;n(i,e,o*.49,"#284261"),n(o*.9,s*.52,o*.4,"#4d2f2930");let p=42,d=()=>(p=Math.imul(p,1664525)+1013904223>>>0)/4294967296;for(let y=0;y<o*s/690;++y){let f=d()*o,u=d()*s,b=d()**4;t.fillStyle="rgba(214,237,255,"+(.22+.77*b)+")",t.beginPath(),t.arc(f,u,.31+b*.86,0,Math.PI*2),t.fill(),b>.89&&n(f,u,4,"#b2cffa5c")}if(l!==0&&l!==4)return;n(i,e,o*.14,"#285b8966"),n(i,e,41,"#5fbdff"),n(i,e,13,"#edfaff"),t.fillStyle="#fffff2",t.beginPath(),t.arc(i,e,4,0,Math.PI*2),t.fill();let x=t.createLinearGradient(i-110,0,i+110,0);if(x.addColorStop(0,"transparent"),x.addColorStop(.5,"#ceeeff"),x.addColorStop(1,"transparent"),t.fillStyle=x,t.fillRect(i-110,e,220,1),l!==0)return;let h=Math.min(s*.259,o*.26),q=o*.716,M=s*.242;n(q,M,h*1.2,"#feab64");let k=Math.floor(q-h),z=Math.floor(M-h),c=Math.ceil(h*2),A=t.getImageData(k,z,c,c),m=A.data;for(let y=0;y<c;y++)for(let f=0;f<c;f++){let u=(f+k-q)/h,b=(y+z-M)/h,C=1-u*u-b*b;if(C<0)continue;let g=Math.sqrt(C),I=.949*u-.315*b,v=.314*u+.943*b+.16*g,S=Math.hypot((I+.36)*.75,(v-.09)*2.46);v+=.12*Math.sin(21*S)*Math.exp(-S*6),v+=.048*(R(I*5,v*6,g*5)-.5)+.016*(R(I*19,v*32,g*19)-.5);let w=.52*R(I*1.8,v*16,1)+.24*R(I*5,v*57,g*3)+.17*R(I*8,v*129,g*7)+.07*R(I*40,v*360,g*39),j=Math.pow(E(.2-.87*u-.32*b+.49*g),.68),N=Math.pow(1-g,3)*E(.6-u),D=(y*c+f)*4;m[D]=24+(109+191*w)*j+N*151,m[D+1]=20+(17+231*w)*j+N*147,m[D+2]=26+(-9+189*w)*j+N*126,m[D+3]=255}t.putImageData(A,k,z)}var nt=[[9,12,34],[29,44,87],[40,100,147],[75,194,181],[243,121,61],[255,211,80],[255,252,221]];function lt(t,o,s,l){let n=E(s)*5.9999,i=Math.floor(n),e=n-i;for(let p=0;p<3;++p)t[o+p]=(nt[i][p]*(1-e)+nt[i+1][p]*e)*l}async function ot(t,o,s){let l=t.getContext("2d",{alpha:!1,willReadFrequently:!0}),n=t.width,i=t.height,e=et(n,i,o,1);st(l,n,i,o);let p=l.getImageData(0,0,n,i),d=p.data,x=new ImageData(new Uint8ClampedArray(d),n,i),h=new ImageData(new Uint8ClampedArray(d),n,i),q=new Float32Array(n),M=performance.now()+12,k=U[o].sun,z=Math.sin(k)*.9165,c=.4,A=Math.cos(k)*.9165;for(let m=0;m<i;m++){if(performance.now()>M){if(await(globalThis.scheduler?.yield?.()??new Promise(f=>setTimeout(f,0))),s())return null;M=performance.now()+12}let y=NaN;for(let f=0;f<n;f++){let u=Q(e,f+.5,m+.5);if(!u){q[f]=NaN;continue}let b=(f+.5-e.ox)/e.r,C=(e.oy-m-.5)/e.r,g=Z(u.x,u.y,u.z),I=.67*e.r*u.facing,v=(g.relief-y)*I||0,S=(q[f]-g.relief)*I||0;y=q[f]=g.relief;let w=4*(m*n+f),j=b*z+C*c+u.facing*A,N=E((j-v*z-S*c)/Math.sqrt(1+v*v+S*S)),D=E(.35+j*3),J=.115+D*(.09+.83*Math.sqrt(N)),B=E(.52+.42*(S-v));lt(x.data,w,g.thermal,.77+.31*B);{let H=h.data,Y=.19*E(1-Math.abs(g.relief*145%1-.5)*14),$=E((g.relief-.027)*10),a=(.52+B*.81)*(1-Y);H[w]=(32+185*$)*a,H[w+1]=(64+158*$)*a,H[w+2]=(79+118*$)*a}{let H=g.albedo+.065*g.wall,Y=1-.77*g.lake+.3*g.island,$=Math.min(1,g.shore*1.35),a=(.085+.915*D)*J*Y,r=Math.pow(1-u.facing,4)*(.17+D*.8);d[w]=12+(92+238*H)*a+287*$**.55+136*r,d[w+1]=16+(44+219*H)*a+181*$**1.51+118*r,d[w+2]=26+(23+155*H)*a+62*$**3+96*r}}}return{f:e,layers:{visible:p,heat:x,rock:h}}}var it=[["visible","可见光","增强色 · 虚构光照"],["heat","热像","相对热度 · 低 → 高"],["rock","地形","示意高程 · 低 → 高"]],dt=`
+  :host { display:block; width:100%; height:100%; isolation:isolate; overflow:auto; color:#f6f6f0;
+    background:#07101b; font:14px/1.5 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+    --warm:#ffd498; --aqua:#8fe8e8; --muted:#aec0cf; --edge:#ffffff2b; }
+  *{box-sizing:border-box} svg{display:block} [hidden]{display:none!important}
+  .view{display:flex; flex-direction:column; height:100%; min-height:505px; margin:0; container-type:inline-size}
+  .stage{position:relative; flex:auto; min-height:0; overflow:hidden; background:#060c16}
+  .field,.fade{position:absolute; inset:0; width:100%; height:100%}
+  .field{touch-action:none;cursor:crosshair}
+  .fade{pointer-events:none; background:linear-gradient(180deg,#020812c9,transparent 21%,transparent 63%,#060d17d9 95%,#060d17)}
+  button{border:1px solid transparent;color:inherit;cursor:pointer;font:inherit;background:transparent;
+    padding:8px 14px;min-height:40px;border-radius:8px;white-space:nowrap}
+  button:hover{background:#ffffff15}
+  :focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+  .field:focus-visible{outline-offset:-4px}
+  .working{position:absolute;inset:0;display:grid;place-items:center;background:#060d17aa;pointer-events:none;letter-spacing:.12em}
+  .working span{background:#081421cf;border:1px solid var(--edge);color:var(--aqua);padding:12px 19px;border-radius:8px}
+  .find:disabled{opacity:.54;cursor:wait}
+  .ref{pointer-events:auto;position:relative;z-index:3}header{z-index:2}
+  .ref summary{cursor:pointer;border:1px solid var(--edge);border-radius:7px;list-style:none;padding:9px 11px;background:#101c2bd9}
+  .ref section{position:absolute;right:0;top:110%;width:min(340px,84vw);padding:14px 18px;border:1px solid var(--edge);background:#091321fb;border-radius:10px;box-shadow:0 8px 40px #04091288}
+  .ref p{margin:8px 0;font-size:13px;line-height:1.72}.ref b{color:var(--warm)}
+  header,.identity,.tabs,.frame-actions,.headline,.dock,.plot-label,.strap,.legend{display:flex;align-items:center}
+  header{position:absolute;top:0;left:0;width:100%;padding:24px 3.2%;gap:16px;pointer-events:none}
+  header button,.tabs{pointer-events:auto}
+  .identity{gap:14px;margin-right:auto;white-space:nowrap}
+  .identity svg{color:var(--warm);width:36px;height:36px}
+  .identity b{font:600 25px/1.15 'Liberation Sans',sans-serif;letter-spacing:1px}
+  .identity small,.strap,.label,.no,.legend{font:11px/1.5 'Liberation Mono',monospace;letter-spacing:1.5px}
+  .identity small{display:block;color:var(--warm);font-size:10px;letter-spacing:2px;margin-bottom:4px}
+  .identity i{font-size:12px;font-style:normal;color:#e1e5e4;margin-left:10px}
+  .tabs{gap:4px;padding:4px;background:#07101cdb;border:1px solid var(--edge);border-radius:11px}
+  .tabs button{font-size:13px;min-width:70px}
+  .tabs button[aria-pressed=true]{color:#151823;background:var(--warm);font-weight:700}
+  .close,.find{background:#101c2bd9;border-color:var(--edge);display:flex;gap:8px;align-items:center}
+  .close{min-height:48px}
+  .legend{position:absolute;right:3.2%;top:91px;gap:8px;color:#e5ebf1;letter-spacing:.5px;text-shadow:0 1px 4px #000}
+  .legend i{width:79px;height:5px;border-radius:5px;border:1px solid #ffffff29}
+  .legend[data-mode=heat] i{background:linear-gradient(90deg,#101724,#286493,#4bc2b5,#f3793d,#ffd350,#fff)}
+  .legend[data-mode=rock] i{background:linear-gradient(90deg,#20404f,#d9dec5)}
+  .legend[data-mode=visible] i{display:none}
+  .story{pointer-events:none;position:absolute;bottom:25px;left:3.2%;max-width:75%;text-shadow:0 2px 8px #030508}
+  .strap{color:var(--warm);font-weight:600;gap:10px;font-size:12px}
+  .strap:before{content:"";width:28px;height:1px;background:var(--warm)}
+  h2{margin:6px 0;font-size:clamp(24px,2.65cqw,42px);line-height:1.22;letter-spacing:.05em;font-weight:600}
+  .story p{margin:7px 0 0;color:#e4ebf2;font-size:14px}
+  .pin{position:absolute;pointer-events:none;width:32px;height:32px;border-radius:50%;border:1px solid white;
+    transform:translate(-50%,-50%);box-shadow:0 0 0 1px #08212c5c,0 0 14px #09121d8c;display:grid;place-items:center}
+  .pin:after{content:"";width:5px;height:5px;border:1px solid #092137;border-radius:50%;background:white}
+  .pin span{position:absolute;left:39px;top:-1px;padding:5px 10px;font-size:13px;border-radius:6px;color:white;
+    white-space:nowrap;background:#081320d9;border:1px solid #fff5}
+  .pin.flip span{left:auto;right:39px}
+  .dock{flex:none;padding:19px 3.2%;border-top:1px solid #c6d4e62b;gap:2.6%;background:#09111d}
+  nav{display:flex;justify-content:space-between;gap:6px;flex:1}
+  nav button{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:15px;border-radius:8px}
+  .no{color:#8197b0;font-size:11px;letter-spacing:.5px}
+  nav button[aria-pressed=true]{border-color:#ffd59869;color:var(--warm);background:#f9b95a12}
+  nav button[aria-pressed=true] .no{color:var(--warm)}
+  .scan{width:34%;border-left:1px solid var(--edge);padding-left:2.6%}
+  .plot-label{gap:8px;justify-content:space-between;margin-bottom:6px;font-size:12px;color:var(--muted)}
+  output{color:var(--aqua);font-weight:600}
+  .plot{display:block;width:100%;height:34px}
+  .find{color:var(--aqua);font-size:13px;min-height:44px}
+  @container(max-width:1050px){nav button{padding:9px 10px;gap:6px;flex-direction:column;font-size:14px}
+    .scan{width:36%}.identity i{display:none}}
+  @container(max-width:750px){
+    header{flex-wrap:wrap;gap:12px 6px;padding:17px 5%}.identity svg{width:28px}.identity{gap:9px}
+    .identity b{font-size:21px}.identity small{font-size:9px}.identity i{display:inline;font-size:11px}
+    .ref summary{font-size:12px;padding:8px}.ref section{right:-70px}.identity i{display:none}.tabs{order:3;flex-basis:100%;justify-content:space-between;padding:3px}
+    .tabs button{flex:1;padding:5px;min-height:36px}
+    .close{padding:6px 10px;min-height:40px;font-size:12px}
+    .legend{top:126px;right:5%;font-size:10px}
+    .dock{flex-wrap:wrap;gap:11px 3%;padding:12px 5% max(14px,env(safe-area-inset-bottom))}
+    nav{flex-basis:100%;gap:4px}nav button{padding:4px;flex:1;gap:1px;font-size:13px}
+    .scan{flex:1;padding:0;border:none}
+    .plot-label{font-size:11px;gap:4px}
+    .find{padding:7px;min-height:44px;font-size:12px}
+    .find svg{display:none}
+    .story{max-width:90%;bottom:17px;left:5%}
+    .story p{font-size:12px;margin-top:3px}.strap{font-size:10px}
+    .pin{width:24px;height:24px}.pin span{font-size:11px;top:-4px;left:29px}.pin.flip span{right:29px}
+    .fade{background:linear-gradient(180deg,#020812d9,transparent 32%,transparent 60%,#060d17ec 99%)}
+  }
+  @container(max-width:390px){.identity i{display:none}.plot-label span{font-size:10px}}
+`;function at(t,{onExit:o}={}){let s=t.ownerDocument,l=s.activeElement,n=s.createElement("div");n.dataset.observer=G;let i=n.attachShadow({mode:"open"});i.innerHTML=`<style>${dt}</style>
+    <section class="view" aria-label="Lyra I 轨道观测">
+      <div class="stage">
+        <canvas tabindex="0" class="field" aria-label="虚构天体热度探针，点按月面或使用方向键移动"></canvas>
+        <div class="fade"></div><div role="status" class="working" hidden><span>正在重建月面…</span></div>
+        <div class="pin" hidden><span></span></div>
+        <header>
+          <div class="identity">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1.35">
+              <path d="m6 4 10 28 18-10L25 7 6 4 30 23M13 8l7 18m-1-17 5 14"/>
+              <circle cx="6" cy="4" r="2.4" fill="currentColor"/><circle cx="16" cy="32" r="2.4"/><circle cx="34" cy="22" r="2.4"/>
+            </g></svg>
+            <div><small>VEGA B / 01</small><b>Lyra I</b><i>虚构卫星 · 模型推演</i></div>
+          </div>
+          <div class="tabs" role="group" aria-label="观测通道">
+            ${it.map(([a,r])=>`<button type="button" data-mode="${a}">${r}</button>`).join("")}
+          </div>
+          <details class="ref"><summary>依据</summary><section>
+            <p><b>观测</b>　哈勃与韦布拍到了织女星的碎屑盘。朱诺号在木卫一的熔岩湖边缘探测到强红外信号。</p>
+            <p><b>推演</b>　用破裂的冷壳和露出的熔融物解释亮边。热度 0–100 只表示模型内的相对强弱，不是温标。</p>
+            <p><b>虚构</b>　这里的 Vega b、Lyra I、湖泊和观测站位都是游戏设定。画面不按实际比例绘制。</p>
+          </section></details>
+          <button type="button" class="close" aria-label="退出观测"><span aria-hidden="true">×</span> 退出</button>
+        </header>
+        <div class="legend"><i></i><span></span></div>
+        <div class="story" aria-live="polite"><div class="strap"></div><h2></h2><p></p></div>
+      </div>
+      <div class="dock">
+        <nav aria-label="观测站位">${U.map(({name:a},r)=>`<button type="button" data-site="${r}"><span class="no">0${r+1}</span>${a}</button>`).join("")}</nav>
+        <div class="scan"><div class="plot-label"><span>横截线 · 相对热度</span><output aria-live="polite"></output></div>
+          <canvas class="plot" width="630" height="70" aria-label="当前探针所在行的模型热度曲线"></canvas></div>
+        <button type="button" class="find" title="找出当前横截线上最热的可见月面采样点">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.3"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/>
+          </svg>找热峰</button>
+      </div>
+    </section>`;let e=a=>i.querySelector(a),p=e(".stage"),d=e(".field"),x=e(".pin"),h=e(".plot"),q=new AbortController,M=(a,r,L)=>a.addEventListener(r,L,{signal:q.signal}),k=0,z="visible",c,A=.45,m=.56,y=!1,f=null,u=[],b;function C(){u=Array.from({length:315},(a,r)=>{let L=(r+.5)/315;return{x:L,data:V(c,L*c.w,m*c.h)}}),b=m}function g(){if(!c)return;let a=V(c,A*c.w,m*c.h);if(!a)return;b!==m&&C(),x.hidden=!1,x.style.left=A*100+"%",x.style.top=m*100+"%",x.classList.toggle("flip",A>.66),e(".pin span").textContent=a.feature+"  /  "+a.value,e("output").textContent=a.feature+" · "+a.value+" / 100";let r=h.getContext("2d");r.clearRect(0,0,630,70),r.fillStyle="#60799126",r.fillRect(0,34,630,2),r.fillRect(0,68,630,2),r.strokeStyle="#8fe8e8",r.lineWidth=2.8,r.beginPath();let L=!1;for(let P of u){if(!P.data){L=!1;continue}r[L?"lineTo":"moveTo"](P.x*630,68-.64*P.data.value),L=!0}r.stroke(),r.fillStyle="#ffcf87",r.fillRect(A*630-1,0,3,70)}function I(a,r){let L=E(a),P=E(r);V(c,L*c.w,P*c.h)&&(A=L,m=P,g())}let v=0,S,w=s.createElement("canvas");function j(){S&&d.getContext("2d",{alpha:!1}).putImageData(S[z],0,0);for(let a of i.querySelectorAll("button[data-mode]"))a.setAttribute("aria-pressed",String(a.dataset.mode===z));e(".legend").dataset.mode=z,e(".legend span").textContent=it.find(a=>a[0]===z)[2]}async function N(a=!1){if(y||!p.clientWidth||!p.clientHeight)return;let r=Math.min(1.5,s.defaultView.devicePixelRatio||1,1550/p.clientWidth,990/p.clientHeight),L=++v;c=S=null,e(".working").hidden=!1,e(".find").disabled=!0,x.hidden=!0,e("output").textContent="采样中",h.getContext("2d").clearRect(0,0,h.width,h.height),w.width=Math.max(1,Math.round(p.clientWidth*r)),w.height=Math.max(1,Math.round(p.clientHeight*r));let P=await ot(w,k,()=>y||L!==v);if(!(y||L!==v||!P)){({f:c,layers:S}=P),d.width=c.w,d.height=c.h,e(".working").hidden=!0,e(".find").disabled=!1,(a||!V(c,A*c.w,m*c.h))&&(A=k===0?.39:c.ox/c.w,m=k===0?.56:c.oy/c.h),b=null,g();for(let O of i.querySelectorAll("button[data-site]"))O.setAttribute("aria-pressed",String(+O.dataset.site===k));j(),e(".strap").textContent="LYRA I  /  虚构观测  ·  0"+(k+1),e("h2").textContent=U[k].title,e(".story p").textContent=U[k].hint}}function D(a){if(!c)return;let r=d.getBoundingClientRect();I((a.clientX-r.left)/r.width,(a.clientY-r.top)/r.height)}M(d,"pointerdown",a=>{!a.isPrimary||a.button!==0||(f=a.pointerId,d.setPointerCapture(f),D(a))}),M(d,"pointermove",a=>{f===a.pointerId&&D(a)});for(let a of["pointercancel","lostpointercapture","pointerup"])M(d,a,r=>{r.pointerId===f&&(f=null)});M(i,"click",a=>{let r=a.target.closest("button");if(r){if(e(".ref").open=!1,r.dataset.site!=null&&(k=+r.dataset.site,N(!0)),r.dataset.mode&&(z=r.dataset.mode,j()),r===e(".find")&&u.length){let L=u.reduce((P,O)=>(O.data?.value??-1)>(P.data?.value??-1)?O:P);I(L.x,m)}r===e(".close")&&$()}}),M(i,"keydown",a=>{if(a.stopPropagation(),a.key==="Escape"){a.preventDefault(),e(".ref").open?(e(".ref").open=!1,e(".ref summary").focus()):$();return}let r={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[a.key];r&&c&&(a.preventDefault(),I(A+.014*r[0],m+.014*r[1]))});let J=new ResizeObserver(()=>{(d.clientWidth!==B||d.clientHeight!==H)&&(B=d.clientWidth,H=d.clientHeight,N())});t.append(n);let B=d.clientWidth,H=d.clientHeight;N(!0),J.observe(p),e(".close").focus({preventScroll:!0});function Y(){y||(y=!0,J.disconnect(),q.abort(),f!=null&&d.hasPointerCapture(f)&&d.releasePointerCapture(f),d.width=d.height=h.width=h.height=w.width=w.height=0,S=c=null,u=[],n.remove(),l?.isConnected&&l.focus({preventScroll:!0}))}function $(){y||(Y(),o?.({id:G,route:tt,site:U[k].name,channel:z}))}return{destroy:Y}}var F=document.querySelector("button"),K=document.querySelector("main");F.addEventListener("click",()=>{K.hidden=!1,at(K,{onExit(t){K.hidden=!0,F.dataset.last=JSON.stringify(t),F.dataset.exits=String(Number(F.dataset.exits||0)+1),F.focus()}}),K.firstElementChild.shadowRoot.querySelector(".close").focus()});})();
+</script></html>

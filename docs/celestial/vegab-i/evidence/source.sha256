@@ -1,0 +1,8 @@
+6c3d734b1abda7a82e3a12f93a80ba3a360533c8c0d86d87f3275ffea5c77ccb  src/celestial-observers/vegab-i/index.mjs
+d9b86ecaaed52f490ba253766beafc104f58c2e8dacb740b27185e47a2a529fa  src/celestial-observers/vegab-i/model.mjs
+f8fbd93b59620596e02d85c519d29ea9e567301c2c6d02a2dfaaf8d7e5507372  src/celestial-observers/vegab-i/render.mjs
+bd3a1fe6d790825872b11070743ec382b731a13c28267529fae92616b338775c  tools/celestial-tests/vegab-i/browser.mjs
+e4bb3e00a70a9f5daf715fcf9f364b9206b1a66b7608995faa6a483864181e8d  tools/celestial-tests/vegab-i/freeze.mjs
+c5ca59ef5856aa709d88ee47c4da3a4a01648535fd1adc05df4ec3df2fa84772  tools/celestial-tests/vegab-i/model.test.mjs
+c58d498358a37d201b6a1132dc1fb8608e5b4d5ded906270eb90c54f2a43ca44  tools/celestial-tests/vegab-i/native.mjs
+67342e0ac51265162591e00db4b4c017d83fa61ced4790728a9e6c2e36327667  tools/celestial-tests/vegab-i/verify.mjs
