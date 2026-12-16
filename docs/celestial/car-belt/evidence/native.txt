@@ -1,0 +1,14 @@
+Stock Explore e20114ea24246033450ad9454721ca1245df343434737707d8200810233831b5
+entry {"systemId":"carina-pillars","cameraMode":"system","lockedWonderId":null,"intraWarp":null,"wonderDiveBodyId":null,"wonderDiveActive":false,"position":[-6.2,-3.4,24]}
+guide 船底座主小行星带
+⚡ 跃迁
+3D 碎岩小行星环带
+✦ 3D 硅酸盐碎岩小行星带 · 共振轨道
+warp {"systemId":"carina-pillars","cameraMode":"chase","lockedWonderId":"car-belt","intraWarp":{"active":true,"targetId":"car-belt","targetName":"船底座主小行星带","progress":0,"remainingKm":12616},"wonderDiveBodyId":null,"wonderDiveActive":false,"position":[-6.2,-3.4,24]}
+arrival {"systemId":"carina-pillars","cameraMode":"chase","lockedWonderId":"car-belt","intraWarp":null,"wonderDiveBodyId":null,"wonderDiveActive":false,"position":[-551.6,-134.8,1154]}
+observe {"systemId":"carina-pillars","cameraMode":"bridge","lockedWonderId":"car-belt","intraWarp":null,"wonderDiveBodyId":null,"wonderDiveActive":false,"position":[-551.6,-134.8,1154]}
+return {"systemId":"carina-pillars","cameraMode":"system","lockedWonderId":"car-belt","intraWarp":null,"wonderDiveBodyId":null,"wonderDiveActive":false,"position":[-551.6,-134.8,1154]}
+tour {"systemId":"carina-pillars","cameraMode":"cruise","lockedWonderId":"car-belt","intraWarp":null,"wonderDiveBodyId":"car-belt","wonderDiveActive":true,"position":[1651.2,62,-10.4]}
+moving {"systemId":"carina-pillars","cameraMode":"cruise","lockedWonderId":"car-belt","intraWarp":null,"wonderDiveBodyId":"car-belt","wonderDiveActive":true,"position":[1647.9,60.9,-6.4]}
+exit {"systemId":"carina-pillars","cameraMode":"chase","lockedWonderId":"car-belt","intraWarp":null,"wonderDiveBodyId":null,"wonderDiveActive":false,"position":[1627.3,53.9,18.6]}
+PASS: stock Carina guide flight and body tour, not integrated acceptance

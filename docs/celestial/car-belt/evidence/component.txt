@@ -1,0 +1,10 @@
+Chromium 138.0.7204.0
+survey-01.png 断脊 视差 166.5 px · 9.53° 72.0 km e36f960505e5cfda6939037e033434ed88b496f2f831c3162161570f9c64fd2f
+survey-02.png 镜门 视差 85.0 px · 4.87° 141.0 km d52f50213dd8cbe760e0667dff3a96aa7d7bb9546d7cc03fcb8b437b3896927c
+survey-03.png 月牙 视差 260.6 px · 14.86° 46.0 km 84b78905c7d636e37ddb36bb271aecbdc43e334484508fba3371f0ebf480afff
+survey-04.png 琥珀湾 视差 55.0 px · 3.15° 218.0 km 38ba72171c1be840eb419e424263b7b8f43935be84ae3c86284e00074db971e7
+survey-05.png 刻痕 视差 299.7 px · 17.06° 40.0 km 7ae7df189b8229d116109341e538ee061f5173af794c667890281d144b2d866a
+survey-06.png 远帆 视差 71.4 px · 4.09° 168.0 km 6ba625a223c148927c0d0860fe62647ccbd50e0cd3ac6cf02e4a70e4d995428d
+survey-07.png 霜桥 视差 128.9 px · 7.38° 93.0 km 8e9991d80bf5f2a136cc56d10533934f505dc3e27923020ddc949678811fb314
+survey-08.png 回声 视差 42.8 px · 2.46° 280.0 km f8f6128288bdef58b742f41b3b6241fa6afa499069efa6a3a7ca4b0972590886
+PASS: 8 fields, independent stereo pairs, recalibration, drag, resize, Escape, re-open, button exit
