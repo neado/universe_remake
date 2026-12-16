@@ -1321,9 +1321,12 @@
       "id": "sanctum-mirror",
       "lane": "fictional-zones",
       "system": "elysian-sanctum",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:sanctum-mirror"
+      ],
+      "local_evidence_builds": [
+        "2d40a08afed66cdfa5483514d94c350def176085cce487cbd7ad98102258a253"
       ]
     },
     {
