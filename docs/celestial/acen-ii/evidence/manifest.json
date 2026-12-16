@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "target": "acen-ii",
+  "route": "atlas-orbit:acen-ii",
+  "workId": "dot-atlas-orbit-73e9/slot-5",
+  "base": "e922ede603b417fd64eebad4d2e659b00566bafdb38081ad1c800c1092cf21df",
+  "evidenceKind": "actual-rendered-component-pbuffer",
+  "componentBuildDefinition": "SHA-256(observer.mjs + NUL + capture.mjs + NUL + capture.py; exact UTF-8 bytes)",
+  "digest": {
+    "observer": "15d50b0cc6a10de1576877e6ce93a48f91ed3024e51e6752206f856c72523fa6",
+    "contract": "ee41cee59da3c77dcf6355bfff8e78f3bfbde0e49dbd631e0882ca6669babd67",
+    "captureJS": "9822e0608a5a9a1427c66b29f51e3c696b9884851776c104feb7666dec5d9804",
+    "capturePy": "c4523749c615f35742b4ee764136d63e7db262523a9035901b55de089118aa9b",
+    "componentBuild": "50fdac90d9be95cffb06534ef796977741eaaca2efdb77b366f0074ed7860b0c"
+  },
+  "test": "Node contract PASS; both production shader stages compiled in a GLES3 adapter; eight component shader captures rendered without GL error.",
+  "notVerified": [
+    "native Atlas traversal",
+    "Three.js injected production chunks",
+    "mobile device",
+    "GPU performance",
+    "integrated build/release"
+  ],
+  "frames": [
+    {
+      "id": "01-arrival-globe",
+      "mode": "natural",
+      "position": [
+        2.0349352709847306,
+        1.2287096264041912,
+        2.2600245788229767
+      ],
+      "aim": [
+        0.606626457136668,
+        0.39460659341591203,
+        0.7014400256837413
+      ],
+      "light": [
+        0.8407384229858913,
+        0.48480962024633706,
+        0.24107786342134122
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 384,
+      "height": 240,
+      "sha256": "86f14aa7f0d3cd06475e23362ea8c936bb32b2c1f617e12475a3475998e18806",
+      "sample_unique_rgb": 1840,
+      "file": "01-arrival-globe.png"
+    },
+    {
+      "id": "02-crossing-bands",
+      "mode": "natural",
+      "position": [
+        1.2187441939122157,
+        0.17578631383519577,
+        2.198672727277413
+      ],
+      "aim": [
+        0.48362864837786335,
+        0.0697564737441253,
+        0.8724891774910369
+      ],
+      "light": [
+        0.9494269693389861,
+        0.27563735581699916,
+        0.15037445916777598
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 384,
+      "height": 240,
+      "sha256": "6ed9c4e3a4f0e3f2fc6b6d4ed9bb0d7507453d9dbb3abcf33c8a04e51ff200cf",
+      "sample_unique_rgb": 2463,
+      "file": "02-crossing-bands.png"
+    },
+    {
+      "id": "03-grazing-double-ridge",
+      "mode": "relief",
+      "position": [
+        0.9960964833295763,
+        0.032810524102093,
+        1.5940875965286843
+      ],
+      "aim": [
+        0.5298385549625406,
+        0.01745240643728351,
+        0.8479189343237683
+      ],
+      "light": [
+        0.9186500513499989,
+        0.3090169943749474,
+        -0.2461515393860416
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 384,
+      "height": 240,
+      "sha256": "f5bdf9165f7773e47757140b81d394d1cf8f11df4c758b17c7ecc977bf133d33",
+      "sample_unique_rgb": 586,
+      "file": "03-grazing-double-ridge.png"
+    },
+    {
+      "id": "04-basin-ejecta",
+      "mode": "natural",
+      "position": [
+        -0.544375564108953,
+        -0.8592074477065917,
+        1.6754157116986172
+      ],
+      "aim": [
+        -0.27774263474946587,
+        -0.4383711467890774,
+        0.8548039345401108
+      ],
+      "light": [
+        0.3386916268018252,
+        -0.13917310096006544,
+        0.9305475967963662
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 384,
+      "height": 240,
+      "sha256": "3c1d71c217cc831b34887fbe8447ef3b1f362cbdf30a221ffca1bf5eae367c5b",
+      "sample_unique_rgb": 2820,
+      "file": "04-basin-ejecta.png"
+    },
+    {
+      "id": "05-basin-rim",
+      "mode": "relief",
+      "position": [
+        -0.5750246385652551,
+        -0.842864835185802,
+        2.00534923009687
+      ],
+      "aim": [
+        -0.25556650602900227,
+        -0.374606593415912,
+        0.8912663244874977
+      ],
+      "light": [
+        0.7540334324835053,
+        0.39073112848927377,
+        0.5279798934870926
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 384,
+      "height": 240,
+      "sha256": "851f3342b9024b698ec90d1fd6f0a531ae7f877cb3cfaf3cf9b79904d35febca",
+      "sample_unique_rgb": 592,
+      "file": "05-basin-rim.png"
+    },
+    {
+      "id": "06-northern-frost",
+      "mode": "survey",
+      "position": [
+        -0.6192516824043689,
+        1.8754655935839983,
+        -1.3279895184533572
+      ],
+      "aim": [
+        -0.2601897825228441,
+        0.788010753606722,
+        -0.5579787892661165
+      ],
+      "light": [
+        -0.4253496502521494,
+        0.898794046299167,
+        0.10605157880741381
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 384,
+      "height": 240,
+      "sha256": "0a89bcb4b4013497816d7b537135758a5122427781a982d6bbadb21a796fa51f",
+      "sample_unique_rgb": 1858,
+      "file": "06-northern-frost.png"
+    },
+    {
+      "id": "07-opposing-hemisphere",
+      "mode": "natural",
+      "position": [
+        -2.2427182331686555,
+        0.6392101345114252,
+        -2.405020858651906
+      ],
+      "aim": [
+        -0.6694681293040763,
+        0.1908089953765448,
+        -0.7179166742244495
+      ],
+      "light": [
+        -0.9920992900156518,
+        0.0697564737441253,
+        0.10427383718471592
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 384,
+      "height": 240,
+      "sha256": "c01d3367d8992936002c82c84de33107d69f5a8fff6865320455cb9eb6d0503c",
+      "sample_unique_rgb": 1778,
+      "file": "07-opposing-hemisphere.png"
+    },
+    {
+      "id": "08-limb-shadow",
+      "mode": "natural",
+      "position": [
+        1.7645829702901161,
+        -0.4176800216574164,
+        -1.959767930258675
+      ],
+      "aim": [
+        0.7196121365958091,
+        -0.12643446504023087,
+        -0.6811240796387512
+      ],
+      "light": [
+        -0.6709884604742247,
+        0.25881904510252074,
+        -0.6948288910247251
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 384,
+      "height": 240,
+      "sha256": "e1cfc53225ae809ed91d6c6c6f55c500d007131412c005d62f31cc17e3b501f1",
+      "sample_unique_rgb": 1553,
+      "file": "08-limb-shadow.png"
+    }
+  ]
+}
