@@ -1,6 +1,8 @@
+import { getAureliaDField } from './terrain.mjs';
+export { prewarmAureliaD } from './terrain.mjs';
 /**
  * Aurelia-D, a fictional moon of the fictional Dyson Garden planet.
- * A seam-free analytic crater field; no textures, altimetry or spectral claim.
+ * Deterministic model terrain, not measured altimetry or spectroscopy.
  */
 export const DG_ID='dgarden-i';
 export const DG_SYSTEM='dyson-horizon';
@@ -14,9 +16,10 @@ export function direction(lat,lon) {
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
 const unit=v=>{
   if(!Array.isArray(v)||v.length!==3||!v.every(Number.isFinite))throw new TypeError('Expected a finite three-vector');
-  const d=Math.hypot(...v);
-  if(d<1e-8)throw new RangeError('Zero direction');
-  return v.map(x=>x/d);
+  const largest = Math.max(...v.map(Math.abs));
+  if (!largest) throw new RangeError('Zero direction');
+  const scaled = v.map(x=>x/largest), d=Math.hypot(...scaled);
+  return scaled.map(x=>x/d);
 };
 export const DG_SITES=Object.freeze([
   ['bright-crown','白冠峰',15,62,.953,'观察暗坑底、分段坑缘与中央反弹峰。'],
@@ -69,107 +72,124 @@ export function createAureliaDObservation() {
     close(){closed=true;},
   });
 }
-const vecGL=v=>'vec3('+v.map(x=>x.toFixed(8)).join(',')+')';
 
-export const DG_SURFACE_GLSL=`
-#define DG_CROWN ${vecGL(DG_SITES[0].normal)}
-#define DG_TERRACE ${vecGL(DG_SITES[1].normal)}
-#define DG_OLD vec3(-.4290,.2755,-.8605)
-float dgHash(vec3 p) {
-  p=fract(p*.1031);
-  p+=dot(p,p.yzx+33.33);
-  return fract((p.x+p.y)*p.z);
+// World-space lighting, body-space terrain. Explicit LOD avoids a derivative
+// seam in longitude. Geometric displacements use the same field as shadows.
+const dgAtlas = `
+uniform highp sampler2D uTerrain;
+const float dgTau=6.28318530718;
+vec2 dgUv(vec3 n) {
+  return vec2(atan(n.z,abs(n.x)+abs(n.z)<1e-7?1e-7:n.x)/dgTau,
+              .5+asin(clamp(n.y,-1.,1.))*2./dgTau);
 }
-float dgNoise(vec3 p) {
-  vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
-  return mix(mix(mix(dgHash(i),dgHash(i+vec3(1,0,0)),f.x),
-                 mix(dgHash(i+vec3(0,1,0)),dgHash(i+vec3(1,1,0)),f.x),f.y),
-             mix(mix(dgHash(i+vec3(0,0,1)),dgHash(i+vec3(1,0,1)),f.x),
-                 mix(dgHash(i+vec3(0,1,1)),dgHash(i+vec3(1,1,1)),f.x),f.y),f.z);
+float dgUnpack(vec4 m) {
+  return m.r;
 }
-float dgCrater(vec3 n, vec3 c, float r, float depth, float peak) {
-  float t=length(n-c)/r;
-  if(t>=1.41)return 0.;
-  t+=(sin(n.x*58.3+n.z*29.7)*sin(n.y*61.8+n.x*15.5))*.049;
-  float floorDepth=-depth*(1.-smoothstep(.66,1.03,t));
-  float terrace=.21*depth*smoothstep(.55,.62,t)*(1.-smoothstep(.73,.83,t));
-  float rim=.48*depth*(1.-smoothstep(.025,.30,abs(t-.99)));
-  float uplift=peak*depth*pow(max(0.,1.-t/.34),1.42);
-  return floorDepth+terrace+rim+uplift;
+float dgZ(vec3 n,float lod) {return dgUnpack(textureLod(uTerrain,dgUv(n),lod));}
+`;
+
+export const DG_SURFACE_GLSL=dgAtlas+`
+float dgHorizon(vec3 n,vec3 s,float h,float sun,float lod,float step0){
+  if(sun>.68)return 1.;
+  if(sun<-.35)return 0.;
+  // Elevation of the terrain over the ray, accounting for globe curvature.
+  // The cone broadens at distance to keep small ridges from blinking.
+  float dist=step0, obscured=-.3;
+  vec3 P=n*(1.+h);
+  for(int i=0;i<12;i++){
+    vec3 samplePos=P+dist*s;
+    float norm=length(samplePos);
+    float z=dgZ(samplePos/norm,max(lod,log2(1.+dist*23.)-.68));
+    float occluder=(1.+z-norm)/dist;
+    obscured=max(obscured,occluder);
+    if(obscured>.043) break;
+    dist*=1.46;
+  }
+  return mix(1.-smoothstep(-.039,.061,obscured),1.,smoothstep(.50,.68,sun));
 }
-// Height only. No ray tracing or extra material lookups in the two slope taps.
-float dgHeight(vec3 n) {
-  float micro=(dgNoise(n*31.+15.)-.5)*.006;
-  float mountain=(dgNoise(n*10.1+5.)-.5)*.014;
-  float crater=dgCrater(n,DG_CROWN,.215,.038,1.18)
-    +dgCrater(n,DG_TERRACE,.217,.030,.21)
-    +dgCrater(n,normalize(vec3(.494,-.255,.831)),.126,.029,.17)
-    +dgCrater(n,normalize(DG_OLD),.262,.047,.58)
-    +dgCrater(n,normalize(vec3(-.36,.75,.56)),.119,.024,.07)
-    +dgCrater(n,normalize(vec3(-.74,-.50,.46)),.135,.030,.34)
-    +dgCrater(n,normalize(vec3(.64,.64,.43)),.097,.023,.09)
-    +dgCrater(n,normalize(vec3(.796,-.567,-.21)),.172,.026,.14);
-  return micro+mountain+crater;
-}
-// Filament angles are anchored to the primary impact rather than view space.
-float dgRays(vec3 n) {
-  vec3 c=DG_CROWN;
-  float d=distance(n,c);
-  if(d>.94)return 0.;
-  vec3 t=normalize(cross(vec3(0.,1.,0.),c)), b=cross(c,t);
-  float x=dot(n,t), y=dot(n,b);
-  float a=atan(y,x+1e-7);
-  float fibers=sin(a*11.+sin(a*3.1)+d*2.)*.52+sin(a*23.-d*1.5)*.31+sin(a*41.+d*4.)*.17;
-  float ray=smoothstep(.41,.81,fibers);
-  float envelope=smoothstep(.12,.22,d)*(1.-smoothstep(.32,.94,d));
-  float dust=dgNoise(n*38.4+6.);
-  float fringe=(1.-smoothstep(.012,.10,abs(d-.220)))*.34;
-  return clamp(ray*envelope*(.62+.72*dust)+fringe,0.,1.);
+float dgDetail(vec3 p) {
+  // Object-locked sub-texel dither. Suppressed for the full globe.
+  vec3 i=floor(p*1727.);
+  i=fract(i*vec3(.1057,.1131,.1201));
+  i+=dot(i,i.yzx+23.22);
+  return fract((i.x+i.y)*i.z)-.5;
 }
 vec3 shadeAureliaD(vec3 n,vec3 s,vec3 eye,vec3 tx,vec3 ty,float foot,int mode) {
-  float h=dgHeight(n), e=clamp(foot*.80,.003,.019);
-  float hx=dgHeight(normalize(n+tx*e)), hy=dgHeight(normalize(n+ty*e));
-  vec3 bn=normalize(n-.52*(tx*(hx-h)+ty*(hy-h))/e);
-  float sun=dot(n,s), day=smoothstep(-.020,.019,sun);
-  float lit=max(0.,dot(bn,s))*day;
-  float large=dgNoise(n*5.+7.);
-  float grit=dgNoise(n*45.+56.);
-  float field=dgNoise(n*14.+22.);
-  float fine=dgNoise(n*137.+79.)*(1.-smoothstep(.01,.025,foot));
-  float rays=dgRays(n);
-  // Navy-old powder pools, ochre substrate, freshly excavated ivory.
-  float old=smoothstep(-.35,.6,n.x*.43-n.y*.55-n.z*.25+(large-.5)*1.2);
-  vec3 loose=mix(vec3(.105,.124,.15),vec3(.35,.26,.17),field);
-  vec3 pale=mix(vec3(.31,.28,.25),vec3(.62,.56,.43),large);
-  float fresher=clamp((1.-old)*.66+rays*.87+.2*max(0.,h)*10.,0.,1.);
-  vec3 surf=mix(loose,pale,fresher);
-  surf*=.91+.20*grit+.13*(fine-.5);
-  surf*=1.-.38*smoothstep(.002,.04,-h);
-  if(mode==1) {
-    surf=vec3(.50,.50,.50)*(1.-.17*smoothstep(.011,.050,-h));
-    lit=pow(lit,.72);
-  } else if(mode==2) {
-    surf=mix(vec3(.115,.195,.28),vec3(.37,.29,.21),1.-old);
-    surf=mix(surf,vec3(.86,.68,.23),rays*.93);
-    surf=mix(surf,vec3(.59,.24,.08),smoothstep(.002,.046,-h)*.57);
+  float sun=dot(n,s), mu=max(.01,dot(n,eye));
+  float pitch=dgTau/2048.;
+  float lod=clamp(log2(max(foot/pitch,1.))-.37,0.,4.);
+  float step0=max(.71*pitch,.47*foot);
+  vec4 terrain=textureLod(uTerrain,dgUv(n),lod);
+  float h=dgUnpack(terrain);
+  float xp=dgZ(normalize(n+tx*step0),lod);
+  float xm=dgZ(normalize(n-tx*step0),lod);
+  float yp=dgZ(normalize(n+ty*step0),lod);
+  float ym=dgZ(normalize(n-ty*step0),lod);
+  vec3 slope=(tx*(xp-xm)+ty*(yp-ym))/(2.*step0*(1.+h));
+  vec3 bn=normalize(n-slope*.91);
+  float albedo=terrain.b, rays=terrain.a;
+  // Near the wall, recover sub-texel regolith from a rotated, higher
+  // frequency sample of the same field. This is shading, not geometry.
+  float nearRock=1.-smoothstep(.0009,.0027,foot);
+  if(nearRock>0.){
+    vec2 uv=dgUv(vec3(n.y,n.z,n.x));
+    vec4 fine=textureLod(uTerrain,vec2(uv.x*4.,.50+.36*sin(uv.y*31.4)),0.);
+    vec4 pore=textureLod(uTerrain,vec2(uv.x*8.,.50+.37*sin(uv.y*42.1+7.17)),0.);
+    float angle=(1.-smoothstep(.93,.999,abs(n.x)))*nearRock*(.125+.23*min(1.,length(slope)));
+    bn=normalize(bn+angle*(tx*fine.g+ty*pore.g));
   }
-  float backscatter=.06*pow(max(0.,dot(s,eye)),5.)*day;
-  return surf*(.019+backscatter+lit*1.18)*vec3(1.02,.982,.913);
+  float local=max(0.,dot(bn,s));
+  float shadow=dgHorizon(n,s,h,sun,lod,step0*1.64);
+  float facing=max(.1,dot(bn,eye));
+  float direct=local*shadow;
+  // Porous, airless regolith: low diffuse at grazing incidence, a modest
+  // backscatter response and a cool indirect floor, never atmospheric bloom.
+  float scatter=.64+.48/(.36+facing+local);
+  float contrast=1.+.21*pow(clamp(dot(eye,s),0.,1.),10.);
+  float cavity=clamp((xp+xm+yp+ym-4.*h)/step0,-1.,1.);
+  float ao=clamp(.9-.57*cavity,.36,1.06);
+  float roughness=length(slope);
+  float grain=dgDetail(n)*(1.-smoothstep(.0005,.0019,foot));
+  vec3 stone=mix(vec3(.019,.033,.053),vec3(.438,.315,.224),smoothstep(.03,.75,albedo));
+  stone=mix(stone,vec3(.84,.763,.656),clamp(.75*rays+.13*smoothstep(.17,.62,roughness),0.,1.));
+  if(mode==1)stone=mix(vec3(.20,.23,.27),vec3(.72,.68,.58),.52*albedo+.19*rays);
+  if(mode==2){
+    stone=mix(vec3(.023,.076,.144),vec3(.09,.30,.32),smoothstep(.15,.65,albedo));
+    stone=mix(stone,vec3(.80,.168,.043),smoothstep(.09,.43,rays));
+    stone=mix(stone,vec3(1.,.81,.30),smoothstep(.35,.82,rays));
+  }
+  float indirect=.013+.059*max(0.,sun);
+  vec3 irradiance=vec3(1.15,1.04,.885)*(direct*scatter*contrast*1.27)
+                 +indirect*vec3(.51,.78,1.27)*ao;
+  vec3 radiance=stone*irradiance*(1.+.165*grain+.071*terrain.g)*mix(.42+.58*ao,1.,.48*mu);
+  return radiance/(1.+.55*radiance);
 }
 `;
 
+export const DG_GRID=Object.freeze([288,144]);
 export function createAureliaDGlobe(THREE, radius, { mode = 'natural' } = {}) {
   if (!Number.isFinite(radius) || radius <= 0) throw new RangeError('radius');
   if (!DG_MODES.includes(mode)) throw new RangeError('mode');
+  const levels=getAureliaDField(), base=levels[0];
+  const map=new THREE.DataTexture(base.data,base.width,base.height,THREE.RGBAFormat,THREE.HalfFloatType);
+  map.mipmaps=levels.map(m=>({...m}));
+  map.wrapS=THREE.RepeatWrapping;
+  map.wrapT=THREE.ClampToEdgeWrapping;
+  map.minFilter=THREE.LinearMipmapLinearFilter;
+  map.magFilter=THREE.LinearFilter;
+  map.generateMipmaps=false;
+  map.needsUpdate=true;
   const material = new THREE.ShaderMaterial({
-    uniforms:{ uLight:{value:new THREE.Vector3(-.52,.36,.78).normalize()}, uMode:{value:DG_MODES.indexOf(mode)} },
+    uniforms:{ uLight:{value:new THREE.Vector3(-.52,.36,.78).normalize()}, uMode:{value:DG_MODES.indexOf(mode)}, uTerrain:{value:map} },
     vertexShader: `
       varying vec3 dgLocal, dgWorld, dgAxisX, dgAxisY, dgAxisZ;
+      ${dgAtlas}
       void main() {
         dgLocal = normal;
         mat3 m=mat3(modelMatrix);
         dgAxisX=normalize(m[0]); dgAxisY=normalize(m[1]); dgAxisZ=normalize(m[2]);
-        vec4 w=modelMatrix*vec4(position,1.);
+        float z=dgZ(normalize(normal),1.15);
+        vec4 w=modelMatrix*vec4(position*(1.+z),1.);
         dgWorld=w.xyz;
         gl_Position=projectionMatrix*viewMatrix*w;
       }`,
@@ -181,29 +201,29 @@ export function createAureliaDGlobe(THREE, radius, { mode = 'natural' } = {}) {
       void main() {
         vec3 n=normalize(dgLocal);
         vec3 t=normalize(cross(abs(n.y)<.91?vec3(0.,1.,0.):vec3(1.,0.,0.),n)), b=cross(n,t);
-        // Candidate adapter assumes the usual uniform-scale orbit sphere.
         vec3 light=normalize(uLight), view=normalize(cameraPosition-dgWorld);
         vec3 sl=vec3(dot(light,dgAxisX),dot(light,dgAxisY),dot(light,dgAxisZ));
         vec3 vl=vec3(dot(view,dgAxisX),dot(view,dgAxisY),dot(view,dgAxisZ));
-        vec3 objectDx=dFdx(n), objectDy=dFdy(n);
-        float pixel=min(.032,max(length(objectDx),length(objectDy)));
+        float pixel=min(.032,max(length(dFdx(n)),length(dFdy(n))));
         vec3 color=shadeAureliaD(n,sl,vl,t,b,pixel,uMode);
         gl_FragColor=vec4(color,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
   });
-  const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius,64,48),material);
+  const geometry=new THREE.SphereGeometry(radius,...DG_GRID);
+  geometry.boundingSphere=new THREE.Sphere(new THREE.Vector3(),radius*1.09);
+  const mesh=new THREE.Mesh(geometry,material);
   mesh.name='dgarden-i-ejecta-globe';
   mesh.userData.aureliaD=true;
-  mesh.userData.setAureliaDMode = next => {
-    if (!DG_MODES.includes(next)) throw new RangeError('mode');
+  const release=()=>{material.removeEventListener('dispose',release);map.dispose();};
+  material.addEventListener('dispose',release);
+  mesh.userData.setAureliaDMode=next=>{
+    if(!DG_MODES.includes(next))throw new RangeError('mode');
     material.uniforms.uMode.value=DG_MODES.indexOf(next);
   };
   return mesh;
 }
-
-
 
 function still(id,mode,lat,lon,range,sLat,sLon,shift=[0,0]) {
   const n=direction(lat,lon), tangent=[-n[2],0,n[0]];
@@ -219,4 +239,8 @@ export const DG_VIEWS=Object.freeze([
   still('06-weathered-farside','natural',11,237,3.18,24,264),
   still('07-polar-limb','natural',64,140,2.89,14,67,[.06,.03]),
   still('08-dust-to-rays','ejecta',-7,10,3.12,17,25,[0,.02]),
+  still('09-copper-crescent','natural',10,82,2.77,36,7,[-.08,.067]),
+  still('10-orbital-pass','natural',44,82,1.78,-20,122,[-.18,-.26]),
+  still('11-cradle','natural',16,38,1.84,12,135,[.29,.15]),
+  still('12-dust-veil','natural',8,78,2.91,22,-36,[-.15,.16]),
 ]);

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { DG_ID,DG_SYSTEM,DG_PARENT,DG_DISCLOSURE,DG_SITES,DG_VIEWS,
-  isAureliaDTarget,createAureliaDObservation,createAureliaDGlobe,
+  isAureliaDTarget,createAureliaDObservation,createAureliaDGlobe,prewarmAureliaD,
 } from '../../../src/celestial-observers/dgarden-i/observer.mjs';
 import { getStarSystemPreset } from '../../../src/data/star-systems-catalog.js';
 import { buildIntraSystemWarpTargets,createAtlasWarpDrive } from '../../../src/scene/atlas-warp-drive.js';
@@ -65,10 +65,24 @@ assert.throws(()=>run.setMode('relief'),/closed/);
 assert.equal(createAureliaDObservation().snapshot().records.length,0);
 
 class Vec {normalize(){return this;}}
-class Sphere {constructor(radius){this.radius=radius;}}
-class Material {constructor(params){Object.assign(this,params);}}
+class Sphere {
+  constructor(radius){this.radius=radius;}
+  computeBoundingSphere(){this.boundingSphere={radius:this.radius};}
+}
+class Material {
+  constructor(params){Object.assign(this,params);}
+  addEventListener(k,cb){this[k]=cb;}
+  removeEventListener(k,cb){assert.equal(this[k],cb);delete this[k];}
+}
+class DataTexture {
+  constructor(array,w,h){this.array=array;this.w=w;this.h=h; this.released=0;}
+  dispose(){this.released++;}
+}
 class Mesh {constructor(geometry,material){Object.assign(this,{geometry,material,userData:{}});}}
-const THREE={Vector3:Vec,SphereGeometry:Sphere,ShaderMaterial:Material,Mesh};
+const THREE={Sphere,DataTexture,Vector3:Vec,SphereGeometry:Sphere,ShaderMaterial:Material,Mesh};
+const prewarms=prewarmAureliaD();
+assert.strictEqual(prewarmAureliaD(),prewarms);
+await prewarms;
 const m=createAureliaDGlobe(THREE,20);
 assert.equal(m.geometry.radius,20);
 assert.equal(m.material.uniforms.uMode.value,0);
@@ -76,5 +90,26 @@ m.userData.setAureliaDMode('ejecta');
 assert.equal(m.material.uniforms.uMode.value,2);
 assert.throws(()=>m.userData.setAureliaDMode('heat-map'),RangeError);
 assert.throws(()=>createAureliaDGlobe(THREE,-1),RangeError);
-assert.equal(new Set(DG_VIEWS.map(x=>x.id)).size,8);
+assert.equal(new Set(DG_VIEWS.map(x=>x.id)).size,12);
+const second=createAureliaDGlobe(THREE,11);
+const a=m.material.uniforms.uTerrain.value,b=second.material.uniforms.uTerrain.value;
+assert.notEqual(a,b);
+assert.equal(a.array,b.array);
+assert.equal(a.mipmaps.length,12);
+let bytes=0;
+for(const [level,item] of a.mipmaps.entries()) {
+  assert.equal(item.width,2048>>level);
+  assert.equal(item.height,Math.max(1,1024>>level));
+  assert(item.data instanceof Uint16Array);
+  bytes+=item.data.byteLength;
+  for(const bits of item.data)if((bits&0x7c00)===0x7c00)throw Error('Non-finite terrain');
+}
+assert.equal(bytes,22369624);
+assert.equal(a.generateMipmaps,false);
+m.material.dispose();
+assert.equal(a.released,1);
+assert.equal(b.released,0);
+second.material.dispose();
+assert.equal(b.released,1);
+assert.equal(createAureliaDObservation().inspect(crown.map(x=>x*1.6e308)).id,'bright-crown');
 console.log('Aurelia-D: pinned catalog gate, eight native negatives, warp arrival & cancel/re-entry, observation lifecycle, component mode API & shot inventory PASS');
