@@ -32,11 +32,16 @@ void main() {
 }
 `;
 
+function usableDirection(direction) {
+  const lengthSq = direction?.isVector3 ? direction.lengthSq() : 0;
+  return Number.isFinite(lengthSq) && lengthSq > 1e-10;
+}
+
 // Use only for the already-identified physical target. Owns one mesh and no
 // global resources; caller disposes geometry/material with the existing stage.
 export function createCenMoonGlobe(THREE, radius, { lightingDirection } = {}) {
   if (!Number.isFinite(radius) || radius <= 0) throw new RangeError('Cen-Moon radius must be positive');
-  const light = lightingDirection?.isVector3 && lightingDirection.lengthSq() > 1e-10
+  const light = usableDirection(lightingDirection)
     ? lightingDirection.clone().normalize() : new THREE.Vector3(-.68,.48,.55).normalize();
   const mesh = new THREE.Mesh(
     new THREE.SphereGeometry(radius, 112, 72),
@@ -57,8 +62,7 @@ export function createCenMoonGlobe(THREE, radius, { lightingDirection } = {}) {
 export function updateCenMoonParentLight(globe, direction, strength = 0) {
   if (globe?.userData?.celestialObserverId !== CEN_MOON_ID) return false;
   const {uParentLightDir,uParentLight} = globe.material.uniforms;
-  if (!direction?.isVector3 || !Number.isFinite(direction.lengthSq())
-      || direction.lengthSq() < 1e-10 || !Number.isFinite(strength)) {
+  if (!usableDirection(direction) || !Number.isFinite(strength)) {
     uParentLight.value = 0;
   } else {
     uParentLightDir.value.copy(direction).normalize();

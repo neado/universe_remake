@@ -68,4 +68,10 @@ updateCenMoonParentLight(globe,direction,-.2);
 assert.equal(u.uParentLight.value,0);
 const other=createCenMoonGlobe(THREE,100);
 assert.notEqual(u.uLight.value,other.material.uniforms.uLight.value,'stage uniforms must not be shared');
+const fallback=other.material.uniforms.uLight.value;
+for (const bad of [new V(0,0,0),new V(Infinity,0,0),new V(NaN,0,0),new V(1e308,0,0)]) {
+  const actual=createCenMoonGlobe(THREE,100,{lightingDirection:bad}).material.uniforms.uLight.value;
+  assert.ok(Number.isFinite(actual.lengthSq()),'non-finite initial light must not reach GLSL');
+  assert.deepEqual(actual,fallback);
+}
 console.log('OK: identity, crater descriptors, shader contract, geometry and lighting lifecycle.');
