@@ -25,9 +25,9 @@ export function approachTravelerYaw(current,target,seconds){
 const swatch={
   textile:CIVIC_NANO_TINT, suitEdge:CIVIC_NANO_TINT, sole:CIVIC_NANO_TINT,
   skin:'#cda18c', face:'#ffffff', eye:'#ffffff', iris:'#61776c',
-  pupil:'#303934', brow:'#816d59', hair:'#ffffff', lash:'#5b4b41',
+  pupil:'#2e372f', brow:'#67523b', hair:'#ffffff', lash:'#5b4b41',
 };
-const skinBase=new T.Color('#d1ab93'),lipColor=new T.Color('#ac7471'),shadowColor=new T.Color('#9e7568');
+const skinBase=new T.Color('#c99d86'),lipColor=new T.Color('#a46966'),shadowColor=new T.Color('#966e5e');
 const eyeWhite=new T.Color('#e0d7c8'),irisWarm=new T.Color('#697e70'),irisDark=new T.Color('#34423a');
 function decodeSection(name,pigment,closed=false){
   const data=anatomicalSections[name];
@@ -110,13 +110,29 @@ function rings(rows,n=14){
   return g;
 }
 const sharp=.0003;
-function soleGeo(isSole=false){
-  return rings(isSole?[
-    [0,sharp,sharp,.049],[.003,.054,.117,.046],[.012,.055,.117,.046],[.019,sharp,sharp,.047],
+function soleGeo(isSole=false,side=1){
+  // Foot last: snug heel cup, inward arch, flared toe box, and ankle
+  // above a slim midsole. The original level datum remains y=0.
+  const g=rings(isSole?[
+    [0,sharp,sharp,.055],[.001,.048,.112,.052],[.010,.051,.115,.050],
+    [.015,.048,.111,.049],[.016,sharp,sharp,.046]
   ]:[
-    [.013,sharp,sharp,.046],[.017,.053,.114,.046],[.040,.053,.109,.045],
-    [.065,.047,.082,.026],[.089,.038,.052,.003],[.105,.036,.039,-.006],[.110,sharp,sharp,-.007],
-  ],18);
+    [.012,sharp,sharp,.050],[.016,.049,.113,.050],[.032,.050,.108,.049],
+    [.054,.044,.090,.035],[.071,.039,.071,.021],[.089,.035,.051,.009],
+    [.103,.034,.045,.001],[.116,.033,.039,-.005],[.119,sharp,sharp,-.006]
+  ],20);
+  const p=g.attributes.position;
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+    const toe=clamp((z-.037)/.120,0,1), heel=clamp((.010-z)/.068,0,1);
+    const inseam=clamp(side*x/.046,0,1),arch=Math.exp(-(((z-.024)/.034)**2));
+    const ease=Math.exp(-(((y-.057)/.025)**2)),across=clamp(Math.abs(x)/.045,0,1);
+    const upperFold=isSole?0:.0016*ease*Math.sin(88*z+36*x)*across;
+    p.setXYZ(i,x*(1-.24*heel-.075*arch*inseam)+side*.007*toe,
+      y+upperFold+(isSole?0:.006*toe**3*clamp((.045-y)/.030,0,1)),
+      z-.015*toe**2*Math.max(0,-side*x/.043)+.0028*heel*across);
+  }
+  g.computeVertexNormals();return g;
 }
 export function createCityTraveler(){
   const root=new T.Group(),body=new T.Group(),head=new T.Group(),upper=new T.Group();
@@ -181,48 +197,66 @@ export function createCityTraveler(){
   add(collar,'suitEdge','SoftLowCollar',upper);
   // Reconstructed anatomical features from the CC0 base mesh. The face,
   // ears and neck are continuous geometry, with pigment at actual features.
-  add(decodeSection('head',([x,y,z],i)=>{
+  const face=add(decodeSection('head',([x,y,z],i)=>{
     const t=(p,w)=>Math.exp(-((p/w)**2));const front=clamp((z-.048)*21,0,1);
     const mouthCurve=1.563+.0015*t(Math.abs(x)-.015,.012);
     const lips=front*t(x,.026)*t(y-mouthCurve,.0061)*.54;
     const cheeks=front*t(Math.abs(x)-.053,.024)*t(y-1.604,.024)*.20;
-    const lid=front*t(Math.abs(x)-.031,.018)*t(y-1.635,.0068)*.041;
-    const jaw=front*t(y-1.536,.018)*.15;
-    const freckles=front*t(y-1.606,.016)*Math.max(0,Math.sin(i*87.196)-.81)*.25;
-    const local=.009*Math.sin(x*278+y*193)+.007*Math.cos(y*518+z*284)+
-      .0061*Math.cos(i*371.47)*Math.sin(i*47.03);
-    const lowerLid=front*t(Math.abs(x)-.033,.020)*t(y-1.620,.011);
-    const lids=front*t(Math.abs(x)-.032,.015)*t(y-1.628,.0018)*.050;
-    return skinBase.clone().lerp(lipColor,lips+cheeks).lerp(shadowColor,lid+lids+jaw+freckles)
-      .multiplyScalar(1+local+.077*lowerLid);
+    // Pigment follows the actual cheek plane and soft orbital crease.
+    // Deliberately avoid uniform beige surfaces or painted-on heavy liner.
+    const lid=front*t(Math.abs(x)-.032,.018)*t(y-1.638,.0083)*.108;
+    const innerEye=front*t(Math.abs(x)-.020,.0091)*t(y-1.630,.016)*.062;
+    const jaw=front*t(y-1.536,.019)*.093;
+    const freckles=front*t(y-1.606,.015)*Math.max(0,Math.sin(i*87.196)-.81)*.32;
+    const noseLight=front*t(x,.014)*t(y-1.606,.036)*.047;
+    const lateral=front*t(Math.abs(x)-.051,.030)*t(y-1.596,.043)*.035;
+    const local=.010*Math.sin(x*278+y*193)+.007*Math.cos(y*518+z*284)+
+      .0051*Math.cos(i*371.47)*Math.sin(i*47.03);
+    const waterline=front*t(Math.abs(x)-.033,.014)*t(y-1.6205,.0037);
+    return skinBase.clone().lerp(lipColor,lips+cheeks+lateral).lerp(shadowColor,lid+innerEye+jaw+freckles)
+      .multiplyScalar(1+local+noseLight+.046*waterline);
   }),'face','AnatomicalFaceAndNeck',head);
+  const faceProbe=new T.Raycaster(new T.Vector3(),new T.Vector3(0,0,-1),0,.40);
+  // Sample the forward-most actual face triangle for details placed on
+  // shaped brow bones—not a fixed-Z decal that disappears inside the skull.
+  const faceZ=(x,y)=>{
+    faceProbe.ray.origin.set(x,y,.29);
+    return faceProbe.intersectObject(face,false)[0]?.point.z?? .071;
+  };
   add(decodeSection('eyes',([x,y,z])=>{
     const radial=Math.hypot(Math.abs(x)-.03125,y-1.627);
     const iris=z>.066&&radial<.0065;
-    return iris?(radial<.0031?irisDark:irisWarm):eyeWhite;
+    const corner=Math.max(0,Math.abs(Math.abs(x)-.03125)-.004)*50;
+    return iris?(radial<.0031?irisDark:irisWarm):eyeWhite.clone().lerp(lipColor,Math.min(.16,corner));
   }),'eye','AnatomicalEyeGlobes',head);
   // Explicit small irises sit inside the shaped eyelid opening; the lenses
   // are low contrast and small enough not to read as glass toy eyes.
   for(const side of [-1,1]){
     blob(head,'NaturalIris','iris',side*.03125,1.6272,.07068,.0044,.00435,.00101,14);
     blob(head,'Pupil','pupil',side*.03125,1.6272,.0719,.0019,.00196,.00057,12);
-    const curve=new T.CatmullRomCurve3([
-      new T.Vector3(side*.016,1.648,.0785),
-      new T.Vector3(side*.029,1.652,.0775),
-      new T.Vector3(side*.042,1.649,.072),
-      new T.Vector3(side*.054,1.643,.0645),
-    ]);
-    // Lay individual brow fibers into one short ribbon. Ends thin out
-    // asymmetrically as they do on the actual bone, not a round tube.
-    const ps=[],is=[];
-    for(let k=0;k<=17;k++){
-      const u=k/17,at=curve.getPoint(u),w=(.00065+.0011*Math.sin(Math.PI*u)**.75)*(1-.36*u);
-      ps.push(at.x,at.y-w,at.z,at.x,at.y+w,at.z+.00018);
-      if(k<17){const i=k*2;is.push(i,i+2,i+1,i+1,i+2,i+3);}
+    const ps=[],is=[],n=17;
+    const base=(u)=>[side*(.014+.047*u),1.644+.0034*Math.sin(Math.PI*u)+.0021*Math.sin(Math.PI*u*1.37)-.0050*u*u,
+      (.00095+.00113*Math.sin(Math.PI*(u**.62)))*Math.max(.17,1-.87*u*u)];
+    for(let k=0;k<=n;k++){
+      const [x,y,w]=base(k/n);
+      for(const off of [-1,1]){
+        const Y=y+w*off;ps.push(x,Y,faceZ(x,Y)+.00135);
+      }
+      if(k<n){const i=k*2;is.push(i,i+2,i+1,i+1,i+2,i+3);}
+    }
+    for(let k=0;k<22;k++){
+      const u=(k+.6)/22,[x,y,w]=base(u),start=ps.length/3;
+      for(let i=0;i<=2;i++){
+        const t=i/2,xx=x+side*(.0013+.0017*u)*t,yy=y-.61*w+t*(w*1.24+.0011*(1-u));
+        const z=faceZ(xx,yy)+.00155;
+        ps.push(xx-.00019*(1-.8*t),yy,z,xx+.00022*(1-.8*t),yy,z);
+      }
+      is.push(start,start+2,start+1,start+1,start+2,start+3,start+2,start+4,start+3,start+3,start+4,start+5);
     }
     if(side<0)for(let i=0;i<is.length;i+=3)[is[i],is[i+1]]=[is[i+1],is[i]];
     const eyebrow=new T.BufferGeometry();eyebrow.setAttribute('position',new T.Float32BufferAttribute(ps,3));eyebrow.setIndex(is);
     eyebrow.computeVertexNormals();
+    mats.brow.side=T.DoubleSide;
     add(eyebrow,'brow','NaturalBrow',head);
   }
   for(const side of [-1,1]){
@@ -240,7 +274,7 @@ export function createCityTraveler(){
     const calf=new T.Group();calf.name='TrouserCalf';body.add(calf);
     add(fabric.geometry,'textile','ContinuousTrouserTextile');
     const foot=new T.Group();foot.name='LowTransitBoot';body.add(foot);
-    add(soleGeo(false),'suitEdge','BootUpper',foot);add(soleGeo(true),'sole','ThinRubberSole',foot);
+    add(soleGeo(false,side),'suitEdge','BootUpper',foot);add(soleGeo(true,side),'sole','ThinRubberSole',foot);
     return {side,fabric,calf,foot};
   });
   const handGeometry=decodeSection('hand'),guidingHandGeometry=decodeSection('hand',null,true);

@@ -215,3 +215,32 @@ test('neck and stand collar stay joined through idle, rotation, stride and mount
    assert(neck.distanceTo(rim)<.000001,'corresponding collar and neck share their pivot');
  }
 });
+
+test('eyebrow strips are physically above the sculpt and fitted asymmetric soles maintain contact',()=>{
+ const {root}=createCityTraveler();
+ root.updateMatrixWorld(true);
+ const brows=[],soles=[];
+ root.traverse(o=>{if(o.name==='NaturalBrow')brows.push(o);if(o.name==='ThinRubberSole')soles.push(o);});
+ const face=root.getObjectByName('AnatomicalFaceAndNeck');
+ assert(brows.length===2&&soles.length===2);
+ let normalSamples=0;
+ for(const brow of brows){
+   const p=brow.geometry.attributes.position;
+   for(let k=0;k<34;k+=5){
+     const v=brow.localToWorld(new Vector3(p.getX(k),p.getY(k),p.getZ(k)));
+     const r=new Raycaster(v.clone().add(new Vector3(0,0,.08)),new Vector3(0,0,-1),0,.10);
+     const hit=r.intersectObject(face)[0];
+     assert(hit&&v.z-hit.point.z>.0005&&v.z-hit.point.z<.0032,'not hidden inside brow geometry');
+     normalSamples++;
+   }
+ }
+ assert(normalSamples>=12);
+ for(const s of soles){
+  const p=s.geometry.attributes.position, rows=[];
+  let lo=1;
+  for(let n=0;n<p.count;n++){lo=Math.min(lo,p.getY(n));if(p.getY(n)>.003&&p.getY(n)<.013)rows.push([p.getX(n),p.getZ(n)]);}
+  const wid=items=>Math.max(...items.map(p=>p[0]))-Math.min(...items.map(p=>p[0]));
+  assert.equal(lo,0,'original underside ground datum retained');
+  assert(wid(rows.filter(p=>p[1]>.09))>wid(rows.filter(p=>p[1]<-.017)),'real narrowed heel');
+ }
+});

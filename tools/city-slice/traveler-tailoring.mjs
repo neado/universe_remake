@@ -276,8 +276,8 @@ export function makeClothLimb(kind,side){
  * the crown along the swept cap, instead of dozens of individually glossy tubes.
  */
 export function makeFiberLob(){
-  const n=96,rows=25,positions=[],colors=[],indices=[],uv=[];
-  const rootTone=new T.Color('#877053'),midtone=new T.Color('#c7a774'),lightTone=new T.Color('#e9d39e'),
+  const n=94,rows=21,positions=[],colors=[],indices=[],uv=[];
+  const rootTone=new T.Color('#78613e'),midtone=new T.Color('#bca06c'),lightTone=new T.Color('#e9d29b'),
     shadeTone=new T.Color('#ab895f');
   const dye=new T.Color();
   function scalp(a,t,layer=0){
@@ -293,7 +293,9 @@ export function makeFiberLob(){
     const tuck=.0177*bell(wrapped(phi-1.38),.37)*bell(t-.66,.26);
     const sweep=.017*bell(wrapped(phi+.68),.69)*Math.sin(Math.PI*Math.min(t,.99))**.77;
     const rearTurn=.0062*bell(wrapped(phi-2.81),1.23)*Math.sin(4*a-4.4*t)*bell(t-.78,.23);
-    const ends=1.491+.221*front**1.15+ears+wave+.017*Math.sin(phi-.18)
+    const lace=(.0027*Math.sin(a*30.1+.8)+.0012*Math.sin(a*46.0))*front**.7;
+    const ends=1.496+.216*front**1.20+ears+wave+.019*Math.sin(phi-.29)+lace
+      +.012*bell(wrapped(phi-.43),.28)-.008*bell(wrapped(phi+.88),.31)
       -layer*(.009+.031*bunch);
     const y=mix(1.7757,ends,t)+.007*bell(part-.29,.55)*Math.sin(Math.PI*t)*Math.sin(1.65*a+.6)
       +.002*layer*(1-t)*Math.sin(Math.PI*t);
@@ -305,8 +307,8 @@ export function makeFiberLob(){
     const off=(grain*Math.sin(Math.PI*t*.89)**.73+
       .009*Math.sin(5*a-t*7.4)*bell(t-.76,.22)*bunch+
       .0045*layer*t*t);
-    const rx=(.094+off)*follow-.67*partSink-.007*ears*(1+3*t)+sweep-tuck+rearTurn;
-    const rz=(.108+off)*follow-partSink+.82*sweep-.34*tuck+.62*rearTurn;
+    const rx=(.092+off)*follow-.67*partSink-.007*ears*(1+3*t)+sweep-tuck+rearTurn;
+    const rz=(.106+off)*follow-partSink+.82*sweep-.34*tuck+.62*rearTurn;
     return [Math.sin(phi)*rx+.007*Math.sin(Math.PI*t)*Math.sin(a+.77),
       y,-.018+Math.cos(phi)*rz+.005*front*t,partSink];
   }
@@ -333,29 +335,29 @@ export function makeFiberLob(){
   // These are curved cloth-thin wedges of hair, not tubular cords. Their
   // long arcs leave staggered gaps on the ends and taper back to the scalp.
   const locks=[
-    [.223,-1.03,.18,.96,.201,.011,.64],
-    [.305,-1.36,.18,.98,.152,.012,.90],
-    [.462,-1.68,.235,1.013,.153,.015,.75],
-    [.195,-2.06,.284,1.016,.174,.010,.92],
-    [.63,1.24,.25,.99,.119,.008,.70],
-    [.73,1.53,.315,1.03,.138,.010,.82],
-    [1.72,2.42,.37,1.01,.165,.009,.65],
-    [2.23,2.96,.38,1.029,.167,.011,.77],
-    [3.37,3.45,.43,1.031,.174,.010,.88],
-    [4.06,4.45,.37,1.02,.153,.012,.96],
+    [.16,-.93,.14,.93,.060,.017,.54], [.21,-1.04,.235,1.012,.074,.018,.83],
+    [.28,-1.26,.19,.98,.052,.012,.90], [.34,-1.43,.25,1.003,.072,.015,.85],
+    [.45,-1.66,.25,1.044,.093,.018,.75], [.27,-1.92,.30,1.004,.069,.012,.92],
+    [.19,-2.07,.33,1.018,.073,.011,.78], [.16,-2.31,.35,1.014,.060,.013,.82],
+    [.58,1.03,.22,.92,.069,.009,.78], [.66,1.14,.27,.975,.069,.012,.74],
+    [.71,1.39,.33,1.013,.075,.011,.64], [.81,1.58,.34,1.028,.059,.010,.83],
+    [1.08,1.95,.42,1.017,.079,.009,.70], [1.42,2.18,.40,1.025,.094,.009,.85],
+    [1.71,2.48,.37,1.018,.076,.010,.79], [2.32,2.89,.39,1.036,.083,.014,.91],
+    [2.91,3.24,.41,1.018,.083,.009,.72], [3.29,3.61,.43,1.028,.095,.012,.88],
+    [3.77,3.99,.37,1.020,.075,.009,.86], [4.15,4.47,.36,1.028,.092,.012,.96],
   ];
   for(let i=0;i<locks.length;i++){
     const [start,end,t0,t1,width,rise,bend]=locks[i];
-    const base=positions.length/3,steps=16,cols=7;
+    const base=positions.length/3,steps=15,cols=4;
     for(let j=0;j<=steps;j++){
       const u=j/steps,t=mix(t0,t1,u);
-      const w=width*Math.sin(Math.PI*u**.81)**.64+.0022;
+      const w=width*Math.sin(Math.PI*u**.81)**.71+.0008;
       const center=mix(start,end,u**.78)+.11*Math.sin(2.42*u)*(start>end?-1:1);
       for(let k=0;k<=cols;k++){
         const v=k/cols,round=Math.sin(Math.PI*v)**.71,a=center+(v*2-1)*w;
         const [x,y,z,p]=scalp(a,t,round*(.27+.73*u));
         const side=Math.atan2(x,z+.018),gap=rise*Math.sin(Math.PI*u*.75)**1.5*round+.00028;
-        const flick=.012*bend*Math.sin(u*4.5)*u*u*(.56+.44*round);
+        const flick=.0185*bend*Math.sin(u*4.5)*u*u*(.56+.44*round);
         positions.push(x+Math.sin(side)*gap+Math.cos(side)*flick,y+.005*Math.sin(u*5.3)*(1-round),
           z+Math.cos(side)*gap-Math.sin(side)*flick);
         tint(a,t,k+i*7,p);uv.push(v,t);
@@ -368,7 +370,7 @@ export function makeFiberLob(){
   }
   // Few actual fine wisps rise above the silhouette rather than a painted
   // halo. Two face-local layers use different loops so ears are partly open.
-  for(let i=0;i<33;i++){
+  for(let i=0;i<36;i++){
     const small=i<13,steps=8,base=positions.length/3;
     const lane=small?-.18-(i%13)*.112:.92+(i-13)*.252;
     const bow=.15*Math.sin(i*3.105),height=.007+.021*Math.sin(i*1.16+.31)**2;
