@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vega d · 组件测试</title>
+<style>
+  html,body,#host { margin:0; width:100%; height:100%; background:#09101c; }
+  #enter { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:white; background:#182841; border:0; border-radius:24px; padding:14px 20px; }
+</style>
+<button id="enter" type="button">进入 Vega d · 组件测试</button>
+<div id="host"></div>
+<script type="module">
+// src/celestial-observers/vega-d/model.mjs
+var observerId = "vega-d";
+var routes = Object.freeze(["atlas-orbit:vega-d"]);
+var ringMin = 1.16;
+var ringMax = 2.4;
+var depthLimit = 2.5;
+var deg = Math.PI / 180;
+var clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+var ramp = (x, a, b) => {
+  const t = clamp((x - a) / (b - a), 0, 1);
+  return t * t * (3 - 2 * t);
+};
+function depth(r) {
+  if (!(r >= ringMin && r <= ringMax)) return 0;
+  const zone = (a, b, edge) => ramp(r, a, a + edge) * (1 - ramp(r, b - edge, b));
+  const envelope = 0.19 * zone(1.16, 1.49, 0.068) + 0.39 * zone(1.27, 1.5, 0.022) + 1.41 * zone(1.5, 1.905, 8e-3) + 0.33 * zone(1.7, 1.88, 0.017) + 0.75 * zone(1.977, 2.257, 6e-3) + 0.17 * zone(2.273, 2.323, 0.01) + 0.34 * zone(2.346, 2.361, 2e-3) + 0.07 * zone(2.365, 2.4, 0.01);
+  const striation = 0.92 + 0.13 * Math.sin(49 * r + 2 * Math.sin(17 * r)) + 0.17 * Math.sin(157 * r + 4 * Math.sin(39 * r)) + 0.12 * Math.sin(298 * r + 3 * Math.cos(57 * r)) + 0.1 * Math.sin(710 * r + Math.cos(168 * r)) + 0.08 * Math.sin(1477 * r);
+  return clamp(envelope * striation * (1 - 0.88 * zone(1.598, 1.613, 2e-3)) * (1 - 0.94 * zone(2.136, 2.154, 2e-3)) * (1 - 0.79 * zone(1.807, 1.812, 1e-3)), 0, depthLimit);
+}
+function transmission(r, elevation) {
+  const tau = depth(r);
+  return tau === 0 ? 1 : Math.exp(-tau / Math.max(1e-6, Math.abs(Math.sin(elevation * deg))));
+}
+var views = [
+  ["双向投影", "看云顶的细窄环影，再看行星投向右上方的暗影。", 22, 12, -54, 17, 1, -0.12, 0, 1.73],
+  ["掠过环面", "把光源调低，看看宽阔的环影怎样收成一根细线。", 3, 2, 61, -6, 1.36, 0.28, 0, 2.04],
+  ["北极俯瞰", "沿着背光方向寻找行星投在环上的楔形阴影。", 73, 12, 62, -29, 0.75, -0.12, 0, 1.39],
+  ["云上日食", "恒星移到环下，浓密的主环在北半球投下暗带。", 18, -24, -25, 29, 2.22, -0.37, 0.29, 1.82],
+  ["透光环隙", "从主环移向外环，比较暗隙与两侧的直射透光率。", 47, 34, 15, -27, 2.64, 1.63, -0.14, 1.94],
+  ["背光尘幕", "行星挡住了大半光线，薄环却因前向散射而更醒目。", 9, -10, 174, 38, 1.08, 0, 0, 2.35],
+  ["南极仰望", "从未被照亮的一侧看环，稀薄的外带比致密主环更透光。", -52, 24, -83, -34, 1.35, 0.28, 0.12, 2.28],
+  ["淡金涡流", "追踪浅色云带弯折的地方。这里是高空云层，不是地表。", 28, 33, -30, -12, 3.35, -0.16, -0.09, 1.59]
+].map(([title, caption, latitude, light, azimuth, roll, zoom, x, y, radius]) => Object.freeze({ title, caption, latitude, light, azimuth, roll, zoom, x, y, radius }));
+Object.freeze(views);
+
+// src/celestial-observers/vega-d/optics.mjs
+var vertex = `#version 300 es
+void main() {
+  vec2 c = vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.);
+  gl_Position = vec4(c, 0., 1.);
+}`;
+var fragment = `#version 300 es
+precision highp float;
+uniform vec2 uSize, uCentre;
+uniform float uScale, uProbe;
+uniform vec4 uOrbit; // observer latitude, source elevation, source azimuth, roll
+uniform sampler2D uGrain, uDepth;
+out vec4 colour;
+const float inner = ${ringMin}, outer = ${ringMax}, maxDepth = ${depthLimit};
+const vec3 shape = vec3(1., 1./.914, 1.);
+
+mat2 spin(float a) { return mat2(cos(a), sin(a), -sin(a), cos(a)); }
+float noise(vec2 p) { return textureLod(uGrain, p/512., 0.).r; }
+float field(vec2 uv) {
+  float t = 0., s = .52;
+  for(int i = 0; i < 5; i++) {
+    t += (noise(uv) - .5) * s;
+    uv = mat2(1.93, .79, -.79, 1.93) * uv + 36.;
+    s *= .51;
+  }
+  return t;
+}
+float hash(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * vec3(.1031, .11369, .13787));
+  p3 += dot(p3, p3.yzx + 19.19);
+  return fract((p3.x + p3.y) * p3.z);
+}
+float sq(float a) { return a*a; }
+float gauss(float x) { return exp(-x*x); }
+float opticalDepth(float radius, float footprint) {
+  float u = (radius-inner)/(outer-inner);
+  if(u < 0. || u >= 1.) return 0.;
+  float lod = max(0., log2(max(.000001, footprint)*4096./(outer-inner))-.25);
+  return maxDepth*textureLod(uDepth, vec2(u,.5), lod).r;
+}
+
+vec3 sky(vec2 uv, vec2 pixels) {
+  vec2 p = spin(-.28)*uv;
+  float haze = field(7.*p+2.);
+  float belt = gauss((p.y-.38+.09*haze)*8.);
+  vec3 c = vec3(.012,.022,.042) + vec3(.036,.059,.094)*(.51+haze)*(.6+belt);
+  c += vec3(.063,.044,.025)*belt*(.49+field(p*18.));
+  for(int i=0; i<2; i++) {
+    float grain = i == 0 ? 21. : 94.;
+    vec2 point = pixels/grain+float(i)*84.;
+    vec2 cell = floor(point);
+    float seed = hash(cell+609.);
+    vec2 delta = (fract(point)-.14-.72*vec2(hash(cell),hash(cell+65.)))*grain;
+    float r2 = dot(delta,delta);
+    float size = .16+.36*pow(seed,4.)+float(i)*.39;
+    float intensity = pow(seed, 3.7)*(.46+float(i)*.48);
+    float core = exp(-r2/size) + .063*exp(-r2/(size*16.));
+    c += mix(vec3(1.,.84,.58),vec3(.58,.78,1.),hash(cell+8.))*intensity*core;
+  }
+  return c;
+}
+
+// Banded gas and an isolated anticyclone-like oval. Two horizontal components
+// of the 3D surface keep the pattern continuous across the visible meridian.
+vec3 clouds(vec3 p) {
+  float lat = asin(clamp(p.y,-1.,1.));
+  vec2 q = vec2(p.x + .33*p.z, lat);
+  vec2 vortex = (q-vec2(.08,.302))*vec2(1.,1.88);
+  float rad = length(vortex);
+  float strength = gauss(6.3*rad)*smoothstep(.2,.7,p.z);
+  vec2 curled = spin(4.8*strength)*vortex;
+  q += (curled-vortex)/vec2(1.,1.88);
+  float a = field(q*vec2(5.,11.)+p.z*3.);
+  float b = field(q*vec2(11.,34.)+a*3.);
+  float c = field(q*vec2(40.,98.)+b*3.+a);
+  float w = q.y + a*.043 + b*.021 + c*.008;
+  float jets = .54 + .18*sin(w*25.+1.6*cos(9.*w)) + .11*sin(w*46.-2.)
+             + .07*sin(122.*w+4.*b) + .035*sin(w*328.+7.*a) + .15*(b+c);
+  vec3 gold = mix(vec3(.49,.269,.155), vec3(1.05,.922,.74), smoothstep(.07,.91,jets));
+  gold = mix(gold, vec3(.98,.835,.58), .34*gauss(w*6.));
+  gold += vec3(.17,.19,.21)*(.92*c+.52*b+.32*a);
+  float rim = gauss((rad-.104-.018*c)/.027)*smoothstep(.4,.8,p.z);
+  gold = mix(gold,vec3(.66,.292,.137)+.22*b,.7*strength);
+  gold += vec3(.125,.136,.145)*rim;
+  float polar = smoothstep(.62,1.34,abs(w));
+  return mix(gold,vec3(.36,.51,.57)*(.49+jets+.25*c),polar*.93);
+}
+
+vec3 planet(vec3 p, vec3 eye, vec3 sun, float visibility) {
+  vec3 n = normalize(p*shape*shape);
+  float limb = max(.0, dot(n,eye));
+  float mu = dot(n,sun);
+  float scattered = pow(1.-limb,3.);
+  float diffuse = pow(max(mu,0.),.52) * (.68+.32*pow(limb,.38));
+  vec3 tint = clouds(p*shape);
+  vec3 c = tint * (vec3(.037,.043,.075) + vec3(1.14,1.12,1.09)*diffuse*(.13+.87*visibility));
+  c += vec3(.024,.045,.085)*(.5+.5*mu);
+  c += vec3(.28,.45,.64)*scattered*(.14+.86*smoothstep(-.42,.42,mu));
+  c += vec3(.93,.75,.48)*pow(1.-limb,18.)*smoothstep(-.25,.35,mu);
+  return c;
+}
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy - .5*uSize) / uSize.y;
+  vec2 projected = spin(-uOrbit.w) * ((gl_FragCoord.xy - .5*uSize) / uScale) + uCentre;
+  float elevation = uOrbit.x, source = uOrbit.y;
+  vec3 eye = vec3(0.,sin(elevation),cos(elevation));
+  vec3 sun = vec3(sin(uOrbit.z)*cos(source),sin(source),cos(uOrbit.z)*cos(source));
+  vec3 ray = vec3(projected.x,projected.y*eye.z,-projected.y*eye.y);
+  vec3 a = ray*shape, b = eye*shape;
+  float ab = dot(a,b), bb = dot(b,b);
+  float disc = (ab*ab - bb*(dot(a,a)-1.))/bb;
+  float tPlanet = -ab/bb + sqrt(max(disc,0.)/bb);
+  vec3 p = ray+tPlanet*eye;
+  // Intersect the ray from the cloud top to the star with the equatorial sheet.
+  float plane = -p.y/(abs(sun.y) < .00001 ? .00001 : sun.y);
+  float rho = length((p+plane*sun).xz);
+  float shadowWidth = fwidth(rho);
+  float obscuration = opticalDepth(rho, shadowWidth);
+  float trans = plane > 0. && abs(sun.y)>.00001 ? exp(-obscuration/abs(sun.y)) : 1.;
+  // The plane may be behind the body, or in front of it.
+  float tRing = -ray.y / eye.y;
+  vec3 hit = ray+tRing*eye;
+  float r = length(hit.xz);
+  float width = fwidth(r);
+  float tau = opticalDepth(r,width);
+  float coverage = smoothstep(-1.5/uScale,1.5/uScale,disc);
+  float phase = .5-.5*dot(sun,eye);
+  float glow = exp(-abs(disc)*19.)*smoothstep(-.46,.42,dot(normalize(p),sun)+.12);
+  vec3 result = sky(uv,gl_FragCoord.xy) + vec3(.105,.164,.24)*glow;
+  if (coverage>0.) result = mix(result,planet(p,eye,sun,trans),coverage);
+  if (tau>0. && (disc<0. || tRing>tPlanet)) {
+    // Closest point on the stellar ray in the scaled ellipsoid metric.
+    vec3 rs = hit*shape, ss = sun*shape;
+    float t = max(0.,-dot(rs,ss)/dot(ss,ss));
+    float visible = smoothstep(.986,1.016,length(rs+t*ss));
+    float viewCos = abs(eye.y);
+    float sunCos = abs(sun.y);
+    float opacity = 1.-exp(-tau/viewCos);
+    float opposition = max(.0, dot(sun,eye));
+    float reflected = .93*pow(sunCos,.36)*(.78+.32*opposition);
+    float transmitted = .85*pow(sunCos,.32)*exp(-.72*tau/max(.09,sunCos));
+    float intensity = eye.y*sun.y > 0. ? reflected : transmitted;
+    intensity += pow(phase,15.) * 1.32 * exp(-.95*tau);
+    vec3 tint = mix(vec3(.58,.64,.70),vec3(1.,.853,.666),smoothstep(.02,1.04,tau));
+    tint += vec3(.11,.12,.13)*gauss((r-2.055)/.16);
+    vec3 ring = tint * (.047+intensity*visible) * (.82+.28*smoothstep(.0,1.7,tau));
+    ring += vec3(.012,.02,.036)*(1.-visible);
+    result = mix(result,ring,opacity);
+  }
+  if (uProbe>0. && (disc<0. || tRing>tPlanet)) {
+    float guide = 1.-smoothstep(.22,1.04,abs(r-uProbe)/max(width,.0001));
+    result = mix(result,vec3(.34,1.,.92),.79*guide);
+  }
+  result *= 1.-.21*smoothstep(.30,1.18,length(uv));
+  result += (hash(gl_FragCoord.xy)-.5)*.010;
+  colour = vec4(clamp(result,0.,1.),1.);
+}`;
+function createOptics(canvas) {
+  const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false });
+  if (!gl) throw new Error("WebGL 2 unavailable");
+  const program = gl.createProgram();
+  const textures = [];
+  function dispose() {
+    for (const texture2 of textures) gl.deleteTexture(texture2);
+    gl.useProgram(null);
+    gl.deleteProgram(program);
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+  }
+  function compile(type, code) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, code);
+    gl.compileShader(shader);
+    const ok = gl.getShaderParameter(shader, gl.COMPILE_STATUS);
+    const error = gl.getShaderInfoLog(shader);
+    if (ok) gl.attachShader(program, shader);
+    gl.deleteShader(shader);
+    if (!ok) throw new Error(error);
+  }
+  function texture(index, width, height, name, bytes, repeat) {
+    const tex = gl.createTexture();
+    textures.push(tex);
+    gl.activeTexture(gl.TEXTURE0 + index);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, width, height, 0, gl.RED, gl.UNSIGNED_BYTE, bytes);
+    for (const axis of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T])
+      gl.texParameteri(gl.TEXTURE_2D, axis, repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.uniform1i(gl.getUniformLocation(program, name), index);
+  }
+  try {
+    compile(gl.VERTEX_SHADER, vertex);
+    compile(gl.FRAGMENT_SHADER, fragment);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    let seed = 720076;
+    texture(0, 512, 512, "uGrain", Uint8Array.from({ length: 512 * 512 }, () => {
+      seed = Math.imul(seed, 1664525) + 1013904223 >>> 0;
+      return seed >>> 24;
+    }), true);
+    texture(1, 4096, 1, "uDepth", Uint8Array.from({ length: 4096 }, (_, i) => Math.round(255 * depth(ringMin + (i + 0.5) / 4096 * (ringMax - ringMin)) / depthLimit)), false);
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+  const loc = (name) => gl.getUniformLocation(program, name);
+  function draw(state) {
+    const { width, height } = canvas;
+    const { latitude, light, azimuth, roll, x, y, zoom, radius, probe } = state;
+    gl.viewport(0, 0, width, height);
+    gl.uniform2f(loc("uSize"), width, height);
+    gl.uniform2f(loc("uCentre"), x, y);
+    gl.uniform1f(loc("uScale"), Math.min(width / 5.35, height / 2.75) * zoom);
+    gl.uniform1f(loc("uProbe"), probe ? radius : -1);
+    gl.uniform4f(loc("uOrbit"), latitude * deg, light * deg, azimuth * deg, roll * deg);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  return { draw, dispose };
+}
+
+// src/celestial-observers/vega-d/styles.mjs
+var styles = `
+:host { display:block; width:100%; height:100%; color-scheme:dark; }
+* { box-sizing:border-box; }
+section {
+  --pale:#f4ecd9; --amber:#edc181; --ice:#8ce0d9; --muted:#aab7c7; --line:#425162;
+  position:relative; width:100%; height:100%; overflow:auto; color:var(--pale); background:#080d17;
+  font:14px/1.45 Arial, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; isolation:isolate;
+  container-type:inline-size;
+}
+button,input { cursor:pointer; font:inherit; color:inherit; appearance:none; margin:0; }
+button { border:1px solid #8499b047; border-radius:22px; background:#101622bb; padding:0 15px; min-height:40px; }
+button:hover,button[aria-pressed="true"] { color:var(--ice); border-color:#8ce0d9ae; }
+button:focus-visible,input:focus-visible,canvas:focus-visible { outline:2px solid var(--ice); outline-offset:2px; }
+button:active { transform:translateY(1px); }
+[hidden] { display:none!important; }
+h1,h2,p { margin:0; font-weight:400; }
+.shell { min-height:510px; height:100%; display:flex; flex-direction:column; }
+main { flex:1; position:relative; min-height:330px; overflow:hidden; }
+canvas { position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:none; }
+canvas:active { cursor:grabbing; }
+canvas:focus-visible { outline-offset:-3px; }
+header,.summary { pointer-events:none; position:absolute; left:0; right:0; display:flex; align-items:center; justify-content:space-between; gap:15px; padding:22px 3.1%; }
+header { top:0; background:linear-gradient(#030814ed,#030814a6 56%,transparent); text-shadow:0 1px 5px #000; }
+header button,.summary button { pointer-events:auto; }
+header>div,.row { display:flex; align-items:center; gap:12px; }
+.logo { width:39px; height:39px; color:var(--amber); }
+h1 { font-size:23px; font-weight:600; letter-spacing:.025em; }
+h1 small { font-size:15px; color:#d3dce7; margin-left:10px; font-weight:400; }
+.mono,output,.idx { font:12px/1.5 "DejaVu Sans Mono",monospace; letter-spacing:.075em; }
+.brand { color:var(--amber); letter-spacing:.2em; font-size:10px; }
+.tag { font-size:12px; color:var(--amber); border-left:1px solid #ffd99e66; padding-left:12px; }
+.summary { bottom:0; align-items:end; padding-block:40px 25px; background:linear-gradient(transparent,#040811e6); text-shadow:0 1px 7px #000; }
+.idx { color:var(--amber); font-size:12px; }
+h2 { margin:5px 0; font-size:clamp(24px,2.25cqw,36px); font-weight:500; letter-spacing:.06em; }
+.desc { line-height:1.65; color:#d2dce8; }
+.stats { text-align:right; min-width:210px; }
+.stats .mono { font-size:13px; color:var(--ice); }
+.stats p { color:#becbd8; font-size:12px; margin-top:6px; }
+.dock { background:linear-gradient(110deg,#101a29,#0a111d 47%,#101b27); border-top:1px solid #334356; display:grid; grid-template-columns:1fr 1fr 1.15fr; padding:23px 3.1% max(21px,env(safe-area-inset-bottom)); gap:3.6%; align-items:center; }
+.dock>div { min-width:0; }
+.title { color:#c4d1de; font-size:13px; display:flex; justify-content:space-between; gap:7px; align-items:center; }
+output { color:var(--ice); }
+.nav { display:flex; gap:8px; align-items:center; margin-top:8px; justify-content:space-between; }
+.nav button { padding:0; width:38px; background:transparent; border:0; font-size:20px; }
+.nav .mark { flex:1; display:flex; width:auto; min-width:12px; align-items:center; justify-content:center; }
+.mark:before { content:''; display:block; width:100%; height:4px; background:#405267; border-radius:5px; }
+.mark[aria-pressed="true"]:before { background:var(--amber); box-shadow:0 0 8px #e8b76c56; }
+.mark:hover:before { background:var(--ice); }
+.reset { padding:0; font-size:12px; border:0; min-height:20px; color:var(--muted); background:none; }
+.ruler { display:flex; position:relative; align-items:center; width:100%; height:40px; margin-top:8px; }
+input { width:100%; display:block; position:absolute; height:40px; background:transparent; border-radius:0; }
+input::-webkit-slider-runnable-track { background:transparent; height:2px; }
+input::-webkit-slider-thumb { appearance:none; background:var(--ice); border:2px solid #193d49; width:14px; height:14px; border-radius:50%; margin-top:-6px; box-shadow:0 0 9px #63c5ce83; }
+input::-moz-range-thumb { background:var(--ice); border:2px solid #193d49; width:12px; height:12px; border-radius:50%; }
+.rail { width:100%; height:2px; background:linear-gradient(to right,#466075,#a2b4c5 48%,#bfa17c); }
+.rail:after { content:''; position:absolute; inset:11px 7px; background:repeating-linear-gradient(to right, #aabbcd60 0 1px,transparent 1px 10%); }
+.profile { height:34px; width:calc(100% - 14px); margin:0 7px; overflow:visible; }
+.profile path { fill:#d6ad7845; stroke:var(--amber); stroke-width:1.1; vector-effect:non-scaling-stroke; }
+.probe input::-webkit-slider-thumb { width:3px; height:38px; margin-top:-18px; border:0; border-radius:0; }
+.probe input { width:calc(100% - 11px); left:5.5px; }
+.probe input::-moz-range-thumb { width:3px; height:38px; border:0; border-radius:0; }
+.probe button { padding:0; border:0; border-bottom:1px dotted var(--muted); background:none; min-height:22px; border-radius:0; }
+.probe output { letter-spacing:.01em; }
+aside { position:absolute; top:86px; right:3.1%; background:#0d1828f5; border:1px solid var(--line); border-radius:12px; width:min(26rem,94%); padding:20px; box-shadow:0 10px 28px #02061180; max-height:calc(100% - 98px); overflow:auto; }
+aside p { margin-bottom:13px; color:#d0dbea; line-height:1.65; }
+aside b { color:var(--amber); }
+.error { position:absolute; left:10%; top:45%; width:80%; text-align:center; color:#ffd79c; }
+@container (max-width:900px) {
+  .dock { gap:2%; padding-inline:2%; }
+  .nav { gap:5px; }
+  h1 small { display:none; }
+  .stats p { display:none; }
+  .stats { min-width:100px; }
+  .stats span { display:block; }
+  .probe output { font-size:11px; }
+  .probe button { font-size:12px; }
+}
+@container (max-width:720px) {
+  .shell { min-height:590px; }
+  .dock { grid-template-columns:1fr 1fr; gap:10px 6%; padding:13px 5% 20px; }
+  .probe { grid-column:1/-1; }
+  .nav,.ruler { margin-top:4px; }
+  .nav { gap:4px; }
+  .nav button { width:18px; }
+  .nav .mark { min-width:8px; }
+  header { padding:14px 4%; gap:6px; }
+  h1 { font-size:19px; }
+  .brand { font-size:9px; }
+  .logo { display:none; }
+  .tag { font-size:11px; padding-left:7px; }
+  header>div { gap:7px; }
+  header button { font-size:12px; padding:0 10px; }
+  .summary { padding:24px 5% 14px; display:block; }
+  .stats { text-align:left; margin-top:7px; }
+  .stats .mono { font-size:11px; }
+  .stats span { display:inline; }
+  .desc { font-size:13px; }
+  .title { font-size:12px; }
+  .idx { font-size:11px; }
+  aside { top:70px; }
+}
+@container (max-width:425px) {
+  .dock { padding-inline:4%; gap:7px 4%; }
+  .nav { gap:3px; }
+  .stats { margin-top:4px; }
+  .title { font-size:11px; }
+  .reset { font-size:11px; }
+}
+`;
+
+// src/celestial-observers/vega-d/index.mjs
+var pad = (n) => String(n).padStart(2, "0");
+var signed = (n) => (n > 0 ? "+" : "") + n + "°";
+var profile = Array.from({ length: 601 }, (_, i) => {
+  const r = ringMin + i * (ringMax - ringMin) / 600;
+  return i + " " + (34 - 34 * depth(r) / depthLimit).toFixed(2);
+}).join(" L");
+function mountObserver(host2, { onExit } = {}) {
+  if (!host2?.isConnected) throw new TypeError("A connected observer host is required.");
+  const doc = host2.ownerDocument;
+  const previous = doc.activeElement;
+  const frame = doc.createElement("div");
+  frame.dataset.observer = observerId;
+  const root = frame.attachShadow({ mode: "open" });
+  root.innerHTML = `
+    <style>${styles}</style>
+    <section aria-label="Vega d 环影观测" lang="zh-CN">
+      <div class="shell">
+        <main>
+          <canvas tabindex="0" aria-label="行星与星环，拖动改变视点；方向键调节，数字 1 到 8 选景"></canvas>
+          <header>
+            <div>
+              <svg class="logo" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+                <circle cx="20" cy="20" r="12"/><ellipse cx="20" cy="20" rx="21" ry="5" transform="rotate(-28 20 20)"/>
+                <path d="M31 2v8M27 6h8"/><circle cx="9" cy="26" r="2" fill="currentColor"/>
+              </svg>
+              <div><p class="brand mono">ATLAS / LYRA</p><h1>Vega d<small>外环气态巨星</small></h1></div>
+              <span class="tag">虚构天体</span>
+            </div>
+            <div>
+              <button type="button" class="info" aria-expanded="false" aria-controls="facts">科学边界</button>
+              <button type="button" class="exit" aria-label="退出观测">退出 ↗</button>
+            </div>
+          </header>
+          <div class="summary">
+            <div>
+              <div class="idx"></div>
+              <h2 aria-live="polite"></h2>
+              <p class="desc"></p>
+            </div>
+            <div class="stats">
+              <div class="mono"><span class="angle"></span> <span class="gain"></span></div>
+              <p>拖动改变视点 · 点选环谱定位 · Esc 退出</p>
+            </div>
+          </div>
+          <aside id="facts" hidden>
+            <p><b>观测</b>　哈勃和韦布拍到了织女星周围的碎屑盘。那是环绕恒星的尘埃，不是画面里的行星环。</p>
+            <p><b>推演</b>　参考卡西尼号拍下的土星环影。环谱高度表示模型光学厚度，读数是该处环层让多少恒星直射光穿过，不计行星挡光。环面越贴近入射方向，光在环内走得越远。</p>
+            <p><b>虚构</b>　这颗半径 56,000 km 的气态巨星、环隙与涡流都属于游戏设定，不可着陆。Rₚ 表示行星赤道半径。八幅是独立机位，不是沿轨道拍摄的连续时刻。</p>
+            <button type="button" class="back">继续观测</button>
+          </aside>
+          <p class="error" role="alert" hidden></p>
+        </main>
+        <div class="dock">
+          <div>
+            <div class="title"><span>观测机位</span><button class="reset" type="button">复位 ↺</button></div>
+            <div class="nav">
+              <button type="button" class="prev" aria-label="上一机位">‹</button>
+              ${views.map((v, i) => '<button type="button" class="mark" data-view="' + i + '" title="' + v.title + '" aria-label="' + v.title + '"></button>').join("")}
+              <button type="button" class="next" aria-label="下一机位">›</button>
+            </div>
+          </div>
+          <div>
+            <label class="title" for="light">恒星仰角 <output id="source"></output></label>
+            <div class="ruler"><div class="rail"></div><input type="range" id="light" min="-42" max="42" step="1" aria-label="恒星仰角"></div>
+          </div>
+          <div class="probe">
+            <div class="title"><button type="button" aria-pressed="false" title="显示或隐藏环带定位线">环谱定位</button><output id="reading" for="radius"></output></div>
+            <div class="ruler">
+              <svg viewBox="0 0 600 34" class="profile" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 L${profile} L600 34 Z"/></svg>
+              <input type="range" id="radius" min="${ringMin}" max="${ringMax}" step="0.001" aria-label="采样环半径，单位为行星赤道半径">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>`;
+  host2.append(frame);
+  const $ = (selector) => root.querySelector(selector);
+  const canvas = $("canvas"), light = $("#light"), radius = $("#radius");
+  const section = $("section"), info = $(".info"), facts = $("#facts");
+  const markers = [...root.querySelectorAll(".mark")];
+  let state, current = 0, optics = null, closed = false, drag = null, raf = 0;
+  let revision = 0;
+  const abort = new AbortController();
+  const listen = (target, type, fn) => target.addEventListener(type, fn, { signal: abort.signal });
+  function queueDraw() {
+    if (closed || !optics || raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const scale = Math.min(devicePixelRatio || 1, 2, 2200 / Math.max(canvas.clientWidth, canvas.clientHeight, 1));
+      const w = Math.max(1, Math.round(canvas.clientWidth * scale));
+      const h = Math.max(1, Math.round(canvas.clientHeight * scale));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      optics.draw(state);
+      canvas.dataset.revision = String(++revision);
+    });
+  }
+  function update() {
+    const { latitude, light: elevation, radius: r, roll, zoom, probe } = state;
+    const custom = elevation !== views[current].light || roll !== views[current].roll || latitude !== views[current].latitude;
+    const percent = (transmission(r, elevation) * 100).toFixed(1);
+    $(".idx").textContent = "RING SURVEY   /   " + pad(current + 1) + " : 08" + (custom ? "   /   自由视点" : "");
+    $("h2").textContent = state.title;
+    $(".desc").textContent = custom ? "调节恒星仰角，比较云顶环影的宽度与位置。" : state.caption;
+    $(".angle").textContent = "视点纬度 " + signed(latitude);
+    $(".gain").textContent = "  /  " + zoom.toFixed(2) + "×";
+    light.value = String(elevation);
+    radius.value = String(r);
+    $("#source").textContent = signed(elevation);
+    $("#reading").textContent = r.toFixed(3) + " Rₚ · 透光 " + percent + "%";
+    radius.setAttribute("aria-valuetext", r.toFixed(3) + " 倍行星半径，直射透光率 " + percent + "%");
+    $(".probe button").setAttribute("aria-pressed", String(probe));
+    markers.forEach((button, i) => button.setAttribute("aria-pressed", String(i === current)));
+    queueDraw();
+  }
+  function setView(i) {
+    current = (i + views.length) % views.length;
+    state = { ...views[current], probe: current === 4 };
+    drag = null;
+    update();
+  }
+  function setFacts(open) {
+    facts.hidden = !open;
+    info.setAttribute("aria-expanded", String(open));
+    (open ? $(".back") : info).focus({ preventScroll: true });
+  }
+  function start() {
+    try {
+      optics = createOptics(canvas);
+      $(".error").hidden = true;
+      $(".dock").hidden = false;
+      queueDraw();
+    } catch (error) {
+      $(".error").hidden = false;
+      $(".error").textContent = "无法启动 WebGL 2 观测。请检查图形支持或退出。";
+      $(".dock").hidden = true;
+      console.error("Vega d:", error.message);
+    }
+  }
+  const resize = new ResizeObserver(queueDraw);
+  function destroy() {
+    if (closed) return;
+    closed = true;
+    abort.abort();
+    resize.disconnect();
+    cancelAnimationFrame(raf);
+    optics?.dispose();
+    optics = null;
+    const hadFocus = doc.activeElement === frame;
+    frame.remove();
+    if (hadFocus && previous?.isConnected) previous.focus({ preventScroll: true });
+  }
+  function exit() {
+    if (closed) return;
+    destroy();
+    onExit?.(observerId);
+  }
+  function adjust(latitude, roll) {
+    state.latitude = clamp(Math.round(latitude), -88, 88);
+    if (state.latitude === 0) state.latitude = latitude < 0 ? -1 : 1;
+    state.roll = Math.round(roll) % 360;
+    update();
+  }
+  listen(info, "click", () => setFacts(facts.hidden));
+  listen($(".back"), "click", () => setFacts(false));
+  listen($(".exit"), "click", exit);
+  listen($(".reset"), "click", () => setView(current));
+  listen($(".prev"), "click", () => setView(current - 1));
+  listen($(".next"), "click", () => setView(current + 1));
+  markers.forEach((button, i) => listen(button, "click", () => setView(i)));
+  listen(light, "input", () => {
+    state.light = light.valueAsNumber;
+    update();
+  });
+  listen(radius, "input", () => {
+    state.radius = radius.valueAsNumber;
+    state.probe = true;
+    update();
+  });
+  listen($(".probe button"), "click", () => {
+    state.probe = !state.probe;
+    update();
+  });
+  listen(section, "keydown", (event) => {
+    event.stopPropagation();
+    if (event.key === "Escape") {
+      event.preventDefault();
+      if (facts.hidden) exit();
+      else setFacts(false);
+    } else if (event.target === canvas) {
+      if (/^[1-8]$/.test(event.key)) setView(Number(event.key) - 1);
+      else if (event.key === "ArrowLeft") adjust(state.latitude, state.roll - 4);
+      else if (event.key === "ArrowRight") adjust(state.latitude, state.roll + 4);
+      else if (event.key === "ArrowDown") adjust(state.latitude - 3, state.roll);
+      else if (event.key === "ArrowUp") adjust(state.latitude + 3, state.roll);
+      else return;
+      event.preventDefault();
+    }
+  });
+  listen(section, "keyup", (event) => event.stopPropagation());
+  listen(canvas, "pointerdown", (e) => {
+    if (e.button || drag) return;
+    canvas.focus({ preventScroll: true });
+    canvas.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, latitude: state.latitude, roll: state.roll };
+  });
+  listen(canvas, "pointermove", (e) => {
+    if (e.pointerId !== drag?.id) return;
+    adjust(drag.latitude - (e.clientY - drag.y) * 0.24, drag.roll + (e.clientX - drag.x) * 0.18);
+  });
+  for (const event of ["lostpointercapture", "pointerup", "pointercancel"]) listen(canvas, event, (e) => {
+    if (e.pointerId === drag?.id) drag = null;
+  });
+  listen(canvas, "webglcontextlost", (e) => {
+    e.preventDefault();
+    cancelAnimationFrame(raf);
+    raf = 0;
+    optics = null;
+    $(".error").hidden = false;
+    $(".error").textContent = "图形上下文中断，等待恢复。";
+  });
+  listen(canvas, "webglcontextrestored", start);
+  setView(0);
+  start();
+  resize.observe(canvas);
+  canvas.focus({ preventScroll: true });
+  return Object.freeze({ destroy });
+}
+
+// tools/celestial-tests/vega-d/harness.mjs
+var enter = document.getElementById("enter");
+var host = document.getElementById("host");
+document.body.dataset.exits = "0";
+enter.onclick = () => {
+  if (host.childElementCount) return;
+  enter.style.opacity = "0";
+  enter.style.pointerEvents = "none";
+  window.instance = mountObserver(host, {
+    onExit(id) {
+      document.body.dataset.exited = id;
+      document.body.dataset.exits = String(Number(document.body.dataset.exits) + 1);
+      enter.style.cssText = "";
+      enter.focus();
+    }
+  });
+};
+
+</script>
+</html>

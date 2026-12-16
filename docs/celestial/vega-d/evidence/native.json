@@ -1,0 +1,42 @@
+{
+  "kind": "native-baseline",
+  "target": "vega-d",
+  "route": "atlas-orbit:vega-d",
+  "alias": "body:vega:vega-d",
+  "files": {
+    "app.js": "7b03ca794b706bc5c22ad38c876a84befbcd355c7231361dfb803ad409b7c550",
+    "app.css": "084fce12cea11d02afb0a3ef96aeb1f124f7b391f00ba8aa589397d32e21c75c",
+    "index.html": "b2bb23252d5506cee03f50761e45fd65c5d2a9496973079aadc54efe40963220"
+  },
+  "candidateIntegrated": false,
+  "snapshots": [
+    {
+      "name": "09-native-arrival.png",
+      "sha256": "bdfce0cd1d7b60441f0d6f6649a166edb70f4795efc80c7ee09da90631a8d2aa",
+      "location": "Vega d · 外环气态巨星 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "app": "flight-mode"
+    },
+    {
+      "name": "10-native-chase.png",
+      "sha256": "4db1f2d4deaca041cdf38099d797e567703d2d81740a7ddb249f00349753a13e",
+      "location": "Vega d · 外环气态巨星 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "app": "flight-mode"
+    },
+    {
+      "name": "11-native-return.png",
+      "sha256": "68ed62c60b40e8909b625828239fc379eebafe7d7f64700c07a2a32bebba603b",
+      "location": "织女星 · Vega 碎屑盘系 · Vega d · 外环气态巨星",
+      "meta": "星图预设 · 轨道与行星环境为探索示意",
+      "app": "solar-mode"
+    }
+  ],
+  "browser": "141.0.7390.0",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "selection": "织女星 · Vega 碎屑盘系 · Vega d · 外环气态巨星",
+  "pageErrors": []
+}

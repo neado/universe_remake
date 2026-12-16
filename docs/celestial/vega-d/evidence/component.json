@@ -1,0 +1,130 @@
+{
+  "kind": "component",
+  "target": "vega-d",
+  "routes": [
+    "atlas-orbit:vega-d"
+  ],
+  "sourceSha256": {
+    "src/celestial-observers/vega-d/index.mjs": "31a58c8d129be7687af368ef3d90dc6e4ae78b170c888130d17fcadc920da98d",
+    "src/celestial-observers/vega-d/model.mjs": "1236fc5841db1f50041d5019903130de1598046c44c8355b1e18dfaaf0000f12",
+    "src/celestial-observers/vega-d/styles.mjs": "ba105d9ffa4300124dfa3b33476411b37a6cb66bcabb96525088e6a9d98d29e4",
+    "src/celestial-observers/vega-d/optics.mjs": "86081a4e2e87b16f448c6fb274ad47288652f7a52d1ddf926d6f1b5ef980348f"
+  },
+  "build": {
+    "name": "frozen.html",
+    "sha256": "15a0458d4c7617e913c1aef77979115c291767f9e1929401b147999995a706c8",
+    "esbuild": "0.24.2"
+  },
+  "snapshots": [
+    {
+      "name": "01-mutual-shadows.png",
+      "title": "双向投影",
+      "sha256": "99b4702a11afa8d6e261c10be1576c00cce13fbfdd4fff8953c1a281483370a4",
+      "latitude": 22,
+      "sourceElevation": 12,
+      "sourceAzimuth": -54,
+      "zoom": 1,
+      "sampleRp": 1.73
+    },
+    {
+      "name": "02-grazing.png",
+      "title": "掠过环面",
+      "sha256": "ea50380a88fe8b98f562ce56b81817a0b3710fe2c54bac9aafdbfc320c2e1843",
+      "latitude": 3,
+      "sourceElevation": 2,
+      "sourceAzimuth": 61,
+      "zoom": 1.36,
+      "sampleRp": 2.04
+    },
+    {
+      "name": "03-umbra.png",
+      "title": "北极俯瞰",
+      "sha256": "5a0352c85c5549cb5de88184acf0238e01fe3114b8d27084f5c7c1d8fc6099d1",
+      "latitude": 73,
+      "sourceElevation": 12,
+      "sourceAzimuth": 62,
+      "zoom": 0.75,
+      "sampleRp": 1.39
+    },
+    {
+      "name": "04-cloud-eclipse.png",
+      "title": "云上日食",
+      "sha256": "36e41dbd01c0ec6dd9ed5afd06b81bfd51ee094b0703fd735bb467eac2367346",
+      "latitude": 18,
+      "sourceElevation": -24,
+      "sourceAzimuth": -25,
+      "zoom": 2.22,
+      "sampleRp": 1.82
+    },
+    {
+      "name": "05-gap.png",
+      "title": "透光环隙",
+      "sha256": "43d19be5f9bf5c235de5474655ca554df251ed4efc36c6f8de9ec5154daad514",
+      "latitude": 47,
+      "sourceElevation": 34,
+      "sourceAzimuth": 15,
+      "zoom": 2.64,
+      "sampleRp": 1.94
+    },
+    {
+      "name": "06-backlight.png",
+      "title": "背光尘幕",
+      "sha256": "f159d0f6d1902a3747e6639a24f0a00bcc3118bc1fa7b9534635aee265421cf1",
+      "latitude": 9,
+      "sourceElevation": -10,
+      "sourceAzimuth": 174,
+      "zoom": 1.08,
+      "sampleRp": 2.35
+    },
+    {
+      "name": "07-south.png",
+      "title": "南极仰望",
+      "sha256": "f6eb946bffb41bb31db4b2e921954b36cde9b968e17ada85942c06e3669aa00c",
+      "latitude": -52,
+      "sourceElevation": 24,
+      "sourceAzimuth": -83,
+      "zoom": 1.35,
+      "sampleRp": 2.28
+    },
+    {
+      "name": "08-vortex.png",
+      "title": "淡金涡流",
+      "sha256": "9ba5d779ba37a590f5acedd6c9bbcf3b11ded58d2ce7a5225c376aa2d82f328d",
+      "latitude": 28,
+      "sourceElevation": 33,
+      "sourceAzimuth": -30,
+      "zoom": 3.35,
+      "sampleRp": 1.59
+    }
+  ],
+  "browser": "141.0.7390.0",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "graphics": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "generation": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "glyphs": {
+    "织": 1997183481,
+    "星": 619616967,
+    "环": 769077739,
+    "天": 4273674936,
+    "V": 3165101246,
+    "e": 3832122748
+  },
+  "probes": [
+    "8 camera positions",
+    "wrap both directions",
+    "light changes canvas pixels",
+    "radial probe",
+    "reset",
+    "pointer drag",
+    "facts and Esc",
+    "exit and reentry",
+    "390×844 desktop viewport",
+    "repeated destroy without callback"
+  ],
+  "pageErrors": []
+}
