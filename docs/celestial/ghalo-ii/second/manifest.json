@@ -1,0 +1,248 @@
+{
+  "id": "ghalo-ii",
+  "route": "atlas-orbit:ghalo-ii",
+  "source": "Cloud isolated browser, actual scene component / SwiftShader; not full game, telescope image or physical phone",
+  "browser": "HeadlessChrome/158.0.8127.0",
+  "probe": {
+    "stationaryPixels": 457838,
+    "movingPixels": 309400,
+    "yawBoundaryEvents": 8,
+    "redundantDraws": 0,
+    "reverseDraws": 1,
+    "pixelBudget": 760000,
+    "uncappedAt2x": 2715452,
+    "actualPixels": 759278
+  },
+  "files": [
+    {
+      "file": "01-alignment.png",
+      "flight": {
+        "progress": 0,
+        "playing": false
+      },
+      "canvasPixels": 457838,
+      "sha256": "1e04b2ce904784ad4314d3ad081bb3dfaa37c34e0ebaa8aeaa382429eac86437",
+      "bytes": 703314,
+      "size": [
+        1280,
+        825
+      ],
+      "description": "三体同框：蓝灰卫星、金色母星环、背景弯光示意",
+      "mode": {
+        "id": "alignment",
+        "yaw": 0,
+        "pitch": 0,
+        "gain": 1,
+        "guides": true,
+        "lensing": true
+      }
+    },
+    {
+      "file": "02-ice-fractures.png",
+      "flight": {
+        "progress": 0,
+        "playing": false
+      },
+      "canvasPixels": 457838,
+      "sha256": "487603ce8d14ebeddf5d8ff8d5a7556ec1cd178051d3827f3ddc8d242a7726b2",
+      "bytes": 745858,
+      "size": [
+        1280,
+        825
+      ],
+      "description": "近掠：冷色折脊和暗坑，实际 WebGL 组件画面",
+      "mode": {
+        "id": "fracture",
+        "yaw": 0,
+        "pitch": 0,
+        "gain": 1,
+        "guides": true,
+        "lensing": true
+      }
+    },
+    {
+      "file": "03-ring-transit.png",
+      "flight": {
+        "progress": 0,
+        "playing": false
+      },
+      "canvasPixels": 446775,
+      "sha256": "f218e7cf829c276041b46b9ebba7cdb12f8e56b5d7b7be5309e6f2bb3237a4c1",
+      "bytes": 673629,
+      "size": [
+        1280,
+        825
+      ],
+      "description": "母星环系：前后遮挡与外侧卫星",
+      "mode": {
+        "id": "rings",
+        "yaw": 0,
+        "pitch": 0,
+        "gain": 1,
+        "guides": true,
+        "lensing": true
+      }
+    },
+    {
+      "file": "04-shadow.png",
+      "flight": {
+        "progress": 0,
+        "playing": false
+      },
+      "canvasPixels": 446775,
+      "sha256": "6e43922679b2927ab88a9698ae293779daebaeee075dff81adcb8b624337d151",
+      "bytes": 675169,
+      "size": [
+        1280,
+        825
+      ],
+      "description": "掩光：同一卫星的低照度轮廓",
+      "mode": {
+        "id": "shadow",
+        "yaw": 0,
+        "pitch": 0,
+        "gain": 1,
+        "guides": true,
+        "lensing": true
+      }
+    },
+    {
+      "file": "05-warped-disk.png",
+      "flight": {
+        "progress": 0,
+        "playing": false
+      },
+      "canvasPixels": 457838,
+      "sha256": "efbfdcae7fae4343b2f96a5421ebed5f40699cc59356cc975b6113f100718226",
+      "bytes": 662719,
+      "size": [
+        1280,
+        825
+      ],
+      "description": "开弯光示意：亮带绕过黑影（非相对论数值模拟）",
+      "mode": {
+        "id": "lensing",
+        "yaw": 0,
+        "pitch": 0,
+        "gain": 1,
+        "guides": true,
+        "lensing": true
+      }
+    },
+    {
+      "file": "06-flat-disk.png",
+      "flight": {
+        "progress": 0,
+        "playing": false
+      },
+      "canvasPixels": 457838,
+      "sha256": "2cdc64294f6b7ff6623d99884e6900476d7a94bf2e7904f09d23d98c24d3a818",
+      "bytes": 615423,
+      "size": [
+        1280,
+        825
+      ],
+      "description": "关弯光示意：平盘基线，供定性对照",
+      "mode": {
+        "id": "lensing",
+        "yaw": 0,
+        "pitch": 0,
+        "gain": 1,
+        "guides": true,
+        "lensing": false
+      }
+    },
+    {
+      "file": "07-reverse-terrain.png",
+      "flight": {
+        "progress": 0,
+        "playing": false
+      },
+      "canvasPixels": 457838,
+      "sha256": "a630d13e6415f89ddccdf8fbb18903bf46d8b17262e24e6ae5dcd9311e5f83a4",
+      "bytes": 775015,
+      "size": [
+        1280,
+        825
+      ],
+      "description": "真实拖动后转到另一面，调高显示增益且关闭标线",
+      "mode": {
+        "id": "fracture",
+        "yaw": 0.976,
+        "pitch": 0.41600000000000004,
+        "gain": 1.8,
+        "guides": false,
+        "lensing": true
+      }
+    },
+    {
+      "file": "08-narrow-keys.png",
+      "flight": {
+        "progress": 0,
+        "playing": false
+      },
+      "canvasPixels": 138504,
+      "sha256": "e883ec28c7b8b6ba7c18c810c13a2aea6c2ee2efdd11556688808dda3a0d339e",
+      "bytes": 305537,
+      "size": [
+        422,
+        1030
+      ],
+      "description": "422px 窄屏模拟，使用方向键旋转；非手机真机",
+      "mode": {
+        "id": "rings",
+        "yaw": -0.36,
+        "pitch": 0,
+        "gain": 1,
+        "guides": true,
+        "lensing": true
+      }
+    },
+    {
+      "file": "09-approach.png",
+      "flight": {
+        "progress": 1,
+        "playing": false
+      },
+      "canvasPixels": 758688,
+      "sha256": "0e673767e9763034711ed4336dec9c8fa48864e8587b5638fef673c80f7cc351",
+      "bytes": 1032311,
+      "size": [
+        1280,
+        825
+      ],
+      "description": "全景近掠终点。减少动态效果时直接定格，不触发动画。",
+      "mode": {
+        "id": "alignment",
+        "yaw": 0,
+        "pitch": 0,
+        "gain": 1,
+        "guides": true,
+        "lensing": true
+      }
+    },
+    {
+      "file": "10-caustic.png",
+      "flight": {
+        "progress": 0,
+        "playing": false
+      },
+      "canvasPixels": 758688,
+      "sha256": "79694a5233cf1262527bfcb353fada30aa1b872956f8ca9528afe0bc763da955",
+      "bytes": 885451,
+      "size": [
+        1280,
+        825
+      ],
+      "description": "全景弯光对照：相同投影模型，近侧亮带覆盖后方弯光像。",
+      "mode": {
+        "id": "lensing",
+        "yaw": 0,
+        "pitch": 0,
+        "gain": 1,
+        "guides": true,
+        "lensing": true
+      }
+    }
+  ]
+}

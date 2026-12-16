@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PROFILE, ROUTE, PIXEL_BUDGET, VIEWS, isHorizonIiRoute, createState, reduce, viewport, lookupView } from '../../../src/celestial-observers/ghalo-ii/model.mjs';
+import { camera, makeLattice, MOTION_BUDGET, PROFILE, ROUTE, PIXEL_BUDGET, VIEWS, isHorizonIiRoute, createState, reduce, viewport, lookupView } from '../../../src/celestial-observers/ghalo-ii/model.mjs';
 import { mountGhaloIiObserver } from '../../../src/celestial-observers/ghalo-ii/observer.mjs';
 
 test('only the exact fixed Horizon II route dispatches, no neighbor hijack', () => {
@@ -44,5 +44,27 @@ test('canvas buffer stays under pixel budget without forcing oversampling',()=>{
     assert.ok(w*h<=PIXEL_BUDGET);
     assert.ok(w<=1440&&h<=1050);
     assert.ok(Math.abs(w/h-spec[0]/spec[1])<.04);
+  }
+});
+
+test('camera eases, stays finite and keeps the authored frame at rest',()=>{
+  for(const v of VIEWS){
+    for(const p of [-1,0,NaN,Infinity]) assert.equal(camera(v.id,p),v.coords);
+    assert.deepEqual(camera(v.id,2),camera(v.id,1));
+    const at=camera(v.id,.5);
+    assert.ok(at.every(Number.isFinite));
+    for(let i=0;i<at.length;i++)assert.ok(Math.abs(at[i]-(v.coords[i]+camera(v.id,1)[i])*.5)<1e-12);
+  }
+  assert.throws(()=>camera('unknown',.5),RangeError);
+  const [x,y]=viewport(1280,825,1,true);
+  assert.ok(x*y<=MOTION_BUDGET && x*y>300000);
+});
+test('filtered noise lattice is deterministic and wraps Z into adjacent RG slices',()=>{
+  const data=makeLattice();
+  assert.deepEqual(data,makeLattice());
+  assert.equal(data.length,256*256*4);
+  for(let i=0;i<65536;i++){
+    const next=(((i>>8)+17)&255)*256+(((i&255)+37)&255);
+    assert.equal(data[4*i+1],data[4*next]);
   }
 });

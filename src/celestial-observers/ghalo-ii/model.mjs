@@ -60,8 +60,39 @@ export function reduce(state, action) {
   return Object.keys(state).every(k => state[k] === next[k]) ? state : Object.freeze(next);
 }
 
-export function viewport(width, height, dpr) {
+export const MOTION_BUDGET = 310000;
+export function viewport(width, height, dpr, moving=false) {
   if (![width, height, dpr].every(finite) || width < 1 || height < 1 || dpr <= 0) return null;
-  const scale = Math.min(1.6, dpr, Math.sqrt(PIXEL_BUDGET / (width * height)), 1440 / width, 1050 / height);
+  const scale = Math.min(1.6, dpr, Math.sqrt((moving?MOTION_BUDGET:PIXEL_BUDGET) / (width * height)), 1440 / width, 1050 / height);
   return [Math.max(1, Math.floor(width * scale)), Math.max(1, Math.floor(height * scale))];
+}
+
+// One finite flyby on request. Ctrl/keyboard users can jump to the end
+// without motion using the OS setting. Coordinates retain the same units
+// as VIEWS; the moon advances faster than the planet and distant disk.
+export const FLYBY_MS = 7400;
+export function camera(id,progress) {
+  const view=lookupView(id);
+  if(!view) throw new RangeError('Unknown Horizon II view');
+  const c=view.coords;
+  const t=finite(progress)? clamp(progress,0,1):0;
+  if(!t) return c;
+  const s=t*t*(3-2*t);
+  const a=[.17,-1.48,1.49, -.85,-.14,.24, -.18,.385,.245, .104, c[10]+.41,c[11]-.16];
+  return c.map((x,i)=>x+(a[i]-x)*s);
+}
+
+// Two adjacent Z slices share one filtered lookup (RG); BA are independent
+// star distribution values. No network textures or mutable global state.
+export function makeLattice() {
+  const data=new Uint8Array(256*256*4);
+  let seed=0x49c38e4;
+  for(let i=0;i<data.length;i++) {
+    seed^=seed<<13; seed^=seed>>>17; seed^=seed<<5;
+    data[i]=seed>>>24;
+  }
+  for(let y=0;y<256;y++) for(let x=0;x<256;x++) {
+    data[4*(y*256+x)+1]=data[4*(((y+17)&255)*256+((x+37)&255))];
+  }
+  return data;
 }

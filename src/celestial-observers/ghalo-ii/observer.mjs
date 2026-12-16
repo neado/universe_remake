@@ -1,4 +1,4 @@
-import { PROFILE, VIEWS, ROUTE, createState, isHorizonIiRoute, lookupView, reduce, viewport } from './model.mjs';
+import { makeLattice, camera, FLYBY_MS, PROFILE, VIEWS, ROUTE, createState, isHorizonIiRoute, lookupView, reduce, viewport } from './model.mjs';
 import { vertex, fragment } from './shader.mjs';
 
 function shader(gl, kind, src) {
@@ -16,7 +16,7 @@ function shader(gl, kind, src) {
 function init(canvas) {
   const gl = canvas.getContext('webgl', { depth:false, alpha:false, antialias:false, preserveDrawingBuffer:true });
   if (!gl) throw new Error('WebGL unavailable');
-  let ve, fr, program, buffer;
+  let ve, fr, program, buffer, lattice;
   try {
     ve = shader(gl, gl.VERTEX_SHADER, vertex);
     fr = shader(gl, gl.FRAGMENT_SHADER, fragment);
@@ -30,41 +30,53 @@ function init(canvas) {
     gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     gl.enableVertexAttribArray(attr); gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0); gl.useProgram(program);
-    const names = ['uSize','uMoon','uGiant','uHole','uSpin','uOpen','uGain','uMode','uGuides','uLens'];
+    lattice=gl.createTexture();
+    if (!lattice) throw new Error('Horizon II texture allocation failed');
+    gl.bindTexture(gl.TEXTURE_2D,lattice);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,makeLattice());
+    gl.uniform1i(gl.getUniformLocation(program,'uLattice'),0);
+    const names = ['uSize','uMoon','uGiant','uHole','uSpin','uOpen','uGain','uMode','uGuides','uLens','uPass'];
     const u = Object.fromEntries(names.map(n=>[n,gl.getUniformLocation(program,n)]));
-    let lastState, lastW, lastH;
+    let lastState, lastPass, lastW, lastH;
     return {
-      draw(state) {
+      draw(state,pass,moving) {
         if (gl.isContextLost()) return false;
         const box = canvas.getBoundingClientRect();
-        const sizes = viewport(box.width,box.height,canvas.ownerDocument.defaultView.devicePixelRatio||1);
+        const sizes = viewport(box.width,box.height,canvas.ownerDocument.defaultView.devicePixelRatio||1,moving);
         if (!sizes) return false;
         const [w,h] = sizes;
-        if (state===lastState && w===lastW && h===lastH) return true;
+        if (state===lastState && pass===lastPass && w===lastW && h===lastH) return true;
         if (canvas.width!==w) canvas.width=w;
         if (canvas.height!==h) canvas.height=h;
         gl.viewport(0,0,w,h);
         const v = lookupView(state.id);
-        const [mx,my,mr,gx,gy,gr,bx,by,br,open,yaw,pitch] = v.coords;
-        const narrow = w/h < 1.0;
-        const shrink = narrow ? Math.max(.44,w/h*.83) : 1;
+        const [mx,my,mr,gx,gy,gr,bx,by,br,open,yaw,pitch] = camera(v.id,pass);
+        const shrink = Math.min(1,(w/h)/1.54);
+        // Shrink rings before their ansae leave a portrait frame. Keep
+        // the flyby foreground filling the lower field even in that frame.
+        const close = pass*pass*(3-2*pass);
+        const moonScale = 1-(1-shrink)*.72*(1-close);
         gl.uniform2f(u.uSize,w,h);
-        gl.uniform3f(u.uMoon,mx*shrink,my,mr*(narrow?.86:1));
-        gl.uniform3f(u.uGiant,gx*shrink,gy,gr*(narrow?.77:1));
-        gl.uniform3f(u.uHole,bx*shrink,by,br*(narrow?.83:1));
+        gl.uniform3f(u.uMoon,mx*shrink,my,mr*moonScale);
+        gl.uniform3f(u.uGiant,gx*shrink,gy,gr*shrink);
+        gl.uniform3f(u.uHole,bx*shrink,by,br*(.5+.5*shrink));
         gl.uniform2f(u.uSpin,yaw+state.yaw,pitch+state.pitch);
         gl.uniform1f(u.uOpen,open);
+        gl.uniform1f(u.uPass,pass);
         gl.uniform1f(u.uGain,state.gain);
         gl.uniform1f(u.uMode,VIEWS.indexOf(v));
         gl.uniform1f(u.uGuides,Number(state.guides));
         gl.uniform1f(u.uLens,Number(state.lensing));
         gl.drawArrays(gl.TRIANGLES,0,3);
-        lastState=state; lastW=w; lastH=h;
+        lastState=state; lastPass=pass; lastW=w; lastH=h;
         return !gl.isContextLost();
       },
-      dispose() { gl.deleteBuffer(buffer); gl.deleteProgram(program); },
+      dispose() { gl.deleteTexture(lattice); gl.deleteBuffer(buffer); gl.deleteProgram(program); },
     };
   } catch (error) {
+    if (lattice) gl.deleteTexture(lattice);
     if (buffer) gl.deleteBuffer(buffer);
     if (program) gl.deleteProgram(program);
     throw error;
@@ -89,8 +101,8 @@ export function mountGhaloIiObserver(host, { route = ROUTE, onExit = () => {}, i
   const ui = doc.createElement('div');
   ui.className = 'station';
   ui.setAttribute('aria-label','Horizon II 虚构轨道观察仪');
-  ui.innerHTML = '<header><div class="emblem" aria-hidden="true"><i></i></div><div><div class="micro banner">ATLAS DRIFT&nbsp; / &nbsp;GARGANTUA</div><div class="annex">外环掠影观测台</div></div><span class="badge">游戏虚构 · FICTION</span><div class="exit"></div></header>'
-    + '<main class="stage" data-render="pending"><canvas tabindex="0" aria-label="使用方向键或拖动旋转 Horizon II 轨道模型"></canvas><div class="window" aria-hidden="true"></div><div class="frame-title micro" aria-hidden="true"></div><div class="frame-mode micro" aria-hidden="true">VIRTUAL OPTICS</div><div class="fallback" role="status" hidden></div><div class="legend" aria-hidden="true"><b></b> HORIZON II &ensp; <i></i> ACCRETION SCHEMATIC</div><div class="tip">拖动或按方向键观测</div></main>'
+  ui.innerHTML = '<header><div class="emblem" aria-hidden="true"><i></i></div><div><div class="micro banner">ATLAS DRIFT&nbsp; / &nbsp;GARGANTUA</div><div class="annex">外环掠影观测台</div></div><span class="badge">游戏虚构 · FICTION</span><div class="flight"></div><div class="exit"></div></header>'
+    + '<main class="stage" data-render="pending"><canvas tabindex="0" aria-label="使用方向键或拖动旋转 Horizon II 轨道模型"></canvas><div class="window" aria-hidden="true"></div><div class="flight-title micro">HORIZON II &nbsp;/&nbsp; 近掠</div><div class="frame-title micro" aria-hidden="true"></div><div class="frame-mode micro" aria-hidden="true">VIRTUAL OPTICS</div><div class="fallback" role="status" hidden></div><div class="legend" aria-hidden="true"><b></b> HORIZON II &ensp; <i></i> ACCRETION SCHEMATIC</div><div class="tip">拖动或按方向键观测</div></main>'
     + '<aside><div class="micro plate">CAT. / GH–02 / OUTER SATELLITE</div><h1>Horizon<span>II</span></h1><p class="host">吸积尘环巨星 · 外侧卫星</p><div class="pane" aria-live="polite"><div class="micro status"></div><h2></h2><p class="read"></p></div><div class="tools"><label for="gh-gain">显示增益</label><output for="gh-gain"></output><input id="gh-gain" type="range" min=".6" max="2.4" step=".1"></div><div class="actions"></div><footer><p class="boundary"></p><p class="approx"></p></footer></aside>'
     + '<nav aria-label="观测档位"></nav>';
   root.append(css,ui);
@@ -101,6 +113,8 @@ export function mountGhaloIiObserver(host, { route = ROUTE, onExit = () => {}, i
   }
   const close=button('退出观测 ↗','exit'), guide=button('标线','guide');
   const lens=button('弯光示意','lens'), reset=button('重置','reset');
+  const flight=button('近掠 ▷','flight'), wide=button('全景','wide');
+  query('.flight').append(flight,wide);
   query('.exit').append(close);
   query('.actions').append(lens,guide,reset);
   const tabs=VIEWS.map(v=>button(v.tab,v.id)); query('nav').append(...tabs);
@@ -111,15 +125,52 @@ export function mountGhaloIiObserver(host, { route = ROUTE, onExit = () => {}, i
   const controller=new win.AbortController();
   const listen=(el,name,fn)=>el.addEventListener(name,fn,{signal:controller.signal});
   let state, drawing=null, failure=null, disposed=false, frame=0, drag=null;
+  let pass=0, started=0, flying=false, lastFrame=0;
+  const reduced=win.matchMedia('(prefers-reduced-motion: reduce)');
+  function describeFlight() {
+    // Leave a persistent return control even when the film frame is paused.
+    ui.dataset.pass=String(pass>0||flying);
+    query('.flight-title').textContent='HORIZON II / '+(flying?'近掠中':pass>=1?'近掠终点':'近掠暂停');
+    query('.tip').textContent=flying?'拖动可暂停并转动卫星':'拖动或按方向键观测';
+  }
+  function stopFlight(clear=false) {
+    flying=false;
+    if(clear) pass=0;
+    flight.textContent=pass>=1?'返回机位':pass?'继续 ▷':reduced.matches?'近掠定格':'近掠 ▷';
+    flight.setAttribute('aria-pressed','false');
+    describeFlight();
+    // Refresh full resolution when a paused shot becomes stationary.
+    if(!clear && pass<1) schedule();
+  }
+  function toggleFlight() {
+    if(failure || doc.hidden) return;
+    if (flying) { stopFlight(); return; }
+    if(pass>=1) stopFlight(true);
+    else if(reduced.matches) { pass=1; stopFlight(); }
+    else {
+      flying=true; started=win.performance.now()-pass*FLYBY_MS;
+      flight.textContent='暂停 Ⅱ'; flight.setAttribute('aria-pressed','true');
+      describeFlight();
+    }
+    schedule();
+  }
   function schedule() {
     if (disposed || frame || !drawing || failure) return;
-    frame=win.requestAnimationFrame(()=>{
+    frame=win.requestAnimationFrame(now=>{
       frame=0;
-      try { if (drawing.draw(state)) stage.dataset.render='ready'; }
+      if(flying) {
+        if(now-lastFrame<40) { schedule();return; }
+        lastFrame=now;
+        pass=Math.max(0,Math.min(1,(now-started)/FLYBY_MS));
+        if(pass>=1) stopFlight();
+      }
+      try { if (drawing.draw(state,pass,flying)) stage.dataset.render='ready'; }
       catch (err) { unavailable(err); }
+      if(flying) schedule();
     });
   }
   function unavailable(err) {
+    stopFlight(true); flight.disabled=true;
     failure=err;
     stage.dataset.render='unavailable';
     fallback.hidden=false;
@@ -150,7 +201,7 @@ export function mountGhaloIiObserver(host, { route = ROUTE, onExit = () => {}, i
     }
     if(changedLens) {
       lens.setAttribute('aria-pressed',String(state.lensing));
-      query('.frame-mode').textContent=state.lensing?'VIRTUAL OPTICS / LENSING':'SCHEMATIC / FLAT DISK';
+      query('.frame-mode').textContent=state.lensing?'定性弯光 / LENSING':'平盘示意 / FLAT DISK';
     }
     if(changedGuides) {
       guide.setAttribute('aria-pressed',String(state.guides));
@@ -158,13 +209,24 @@ export function mountGhaloIiObserver(host, { route = ROUTE, onExit = () => {}, i
     }
     schedule();
   }
-  function dispatch(a){ update(reduce(state,a)); }
+  function dispatch(a){
+    if(a.type==='view'||a.type==='reset') { stopFlight(true); schedule(); }
+    else if(a.type==='pan'&&flying) stopFlight();
+    update(reduce(state,a));
+  }
+  function setWide(value) {
+    ui.dataset.wide=String(value);
+    wide.textContent=value?'还原':'全景';
+    wide.setAttribute('aria-pressed',String(value));
+    schedule();
+  }
   function dispose() {
     if (disposed) return;
     disposed=true;
     if (frame) win.cancelAnimationFrame(frame);
+    const shouldRestore=doc.activeElement===owner;
     controller.abort(); ro.disconnect(); drawing?.dispose(); drawing=null; owner.remove();
-    if (focus?.isConnected && typeof focus.focus==='function') focus.focus({preventScroll:true});
+    if (shouldRestore && focus?.isConnected && typeof focus.focus==='function') focus.focus({preventScroll:true});
   }
   function exit() {
     if(disposed) return;
@@ -172,6 +234,10 @@ export function mountGhaloIiObserver(host, { route = ROUTE, onExit = () => {}, i
     onExit({ id:PROFILE.id, route });
   }
   listen(close,'click',exit);
+  listen(wide,'click',()=>setWide(ui.dataset.wide!=='true'));
+  listen(flight,'click',toggleFlight);
+  listen(doc,'visibilitychange',()=>{ if(doc.hidden && flying) stopFlight(); });
+  listen(reduced,'change',()=>stopFlight());
   listen(lens,'click',()=>dispatch({type:'lens'}));
   listen(guide,'click',()=>dispatch({type:'guide'}));
   listen(reset,'click',()=>dispatch({type:'reset'}));
@@ -203,11 +269,12 @@ export function mountGhaloIiObserver(host, { route = ROUTE, onExit = () => {}, i
     unavailable(new Error('Horizon II WebGL context lost'));
   });
   listen(canvas,'webglcontextrestored',()=>{
-    try{drawing=init(canvas);failure=null;fallback.hidden=true;stage.dataset.render='pending';schedule();}
+    try{drawing=init(canvas);flight.disabled=false;failure=null;fallback.hidden=true;stage.dataset.render='pending';schedule();}
     catch(e){unavailable(e);}
   });
   try{drawing=init(canvas);}catch(e){unavailable(e);}
+  stopFlight(true); setWide(false);
   update(initial);
   close.focus({preventScroll:true});
-  return Object.freeze({ getState:()=>state, getRenderError:()=>failure, dispose, exit });
+  return Object.freeze({ getState:()=>state, getFlight:()=>({progress:pass,playing:flying}), getRenderError:()=>failure, dispose, exit });
 }

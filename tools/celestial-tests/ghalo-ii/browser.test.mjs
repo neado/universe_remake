@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const repo = fileURLToPath(new URL('../../../', import.meta.url));
 const originPaths = ['/src/celestial-observers/ghalo-ii/', '/tools/celestial-tests/ghalo-ii/'];
-const screenshotDir = resolve(process.argv[2] ?? join(repo, 'docs/celestial/ghalo-ii/evidence'));
+const screenshotDir = resolve(process.argv[2] ?? join(repo, 'docs/celestial/ghalo-ii/second'));
 const mime = { '.mjs': 'text/javascript', '.html':'text/html', '.css':'text/css' };
 const server = createServer(async (req,res) => {
   try {
@@ -105,6 +105,8 @@ try {
   });
   await ev('document.fonts.ready.then(()=>true)');
   const files=[], canvases = new Set();
+  const flight=()=>ev('window.subject.getFlight()');
+  const area=()=>ev(selector('canvas')+'.width*'+selector('canvas')+'.height');
   async function capture(name, description, size) {
     await settle();
     const mode=await ev('window.subject.getState()');
@@ -119,7 +121,7 @@ try {
     assert.deepEqual([image.readUInt32BE(16),image.readUInt32BE(20)],size);
     const file=name+'.png';
     await writeFile(join(screenshotDir,file),image);
-    files.push({file,sha256:createHash('sha256').update(image).digest('hex'),bytes:image.length,size,description,mode});
+    files.push({file,flight:await flight(),canvasPixels:await area(),sha256:createHash('sha256').update(image).digest('hex'),bytes:image.length,size,description,mode});
   }
 
   assert.match(await ev(selector('header')+'.textContent'),/游戏虚构/);
@@ -130,6 +132,21 @@ try {
   assert.equal(await ev('document.querySelector("#host").childElementCount'),1);
   const wide=[1280,825];
   await capture('01-alignment','三体同框：蓝灰卫星、金色母星环、背景弯光示意',[...wide]);
+  const stationaryPixels=await area();
+  await click('flight');
+  await retry(async()=>assert.ok((await flight()).progress>0));
+  const movingPixels=await area();
+  assert.ok(movingPixels<=310000&&movingPixels<stationaryPixels);
+  await click('flight');
+  const held=await flight();
+  assert.ok(!held.playing && held.progress>0 && held.progress<1);
+  await settle();await settle();
+  assert.deepEqual(await flight(),held);
+  assert.equal(await area(),stationaryPixels);
+  await click('flight');
+  await retry(async()=>assert.ok((await flight()).progress>held.progress));
+  await click('reset');
+  assert.deepEqual(await flight(),{progress:0,playing:false});
   await click('fracture');
   await capture('02-ice-fractures','近掠：冷色折脊和暗坑，实际 WebGL 组件画面',[...wide]);
   await click('rings');
@@ -174,6 +191,22 @@ try {
   assert.equal((await ev('window.horizonDraws'))-yawDraws,0,'unchanged yaw does not redraw');
   await key('ArrowLeft',37);
   assert.equal((await ev('window.horizonDraws'))-yawDraws,1,'opposite direction draws once');
+  await setSize(...wide);
+  await click('alignment');await click('reset');
+  await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+  await retry(async()=>assert.equal(await ev('matchMedia("(prefers-reduced-motion: reduce)").matches'),true));
+  await settle();
+  await click('wide');
+  await click('flight');
+  assert.deepEqual(await flight(),{playing:false,progress:1});
+  await capture('09-approach','全景近掠终点。减少动态效果时直接定格，不触发动画。',[...wide]);
+  await click('flight');assert.deepEqual(await flight(),{playing:false,progress:0});
+  await click('wide');await click('lensing');await click('wide');
+  await capture('10-caustic','全景弯光对照：相同投影模型，近侧亮带覆盖后方弯光像。',[...wide]);
+  await click('wide');await click('alignment');await click('reset');
+  await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+  await settle();
+  assert.equal(await ev('document.documentElement.scrollWidth<=innerWidth'),true);
   // Set a high-density viewport; verify actual WebGL buffer at 2× DPR.
   await call('Emulation.setDeviceMetricsOverride',{width:1920,height:1080,deviceScaleFactor:2,mobile:false});
   await settle();
@@ -204,7 +237,9 @@ try {
   await ev('document.querySelector("#home").click()');
   await retry(async()=>assert.equal(await ev(selector('.stage')+'.dataset.render'),'ready'));
   assert.equal(await ev('window.subject.getState().id'),'alignment');
-  await ev('window.subject.dispose();window.subject.dispose()');
+  // Disposal during another host's navigation must not take focus back.
+  await ev('const nextHost=document.createElement("button");document.body.append(nextHost);nextHost.focus();window.subject.dispose();window.subject.dispose()');
+  assert.equal(await ev('document.activeElement===nextHost'),true);
   assert.equal(await ev('document.querySelector("#host").childElementCount'),0);
   await ev('window.WebGLRenderingContext&&Object.defineProperty(HTMLCanvasElement.prototype,"getContext",{value:()=>null});document.querySelector("#home").click();true');
   assert.equal(await ev(selector('.stage')+'.dataset.render'),'unavailable');
@@ -212,10 +247,10 @@ try {
   await click('alignment'); await click('exit');
   assert.equal(await ev('document.body.dataset.status'),'exited');
   assert.deepEqual(exceptions,[]);
-  const probe={yawBoundaryEvents:8,redundantDraws:0,reverseDraws:1,pixelBudget:760000,uncappedAt2x:uncapped,actualPixels:pixels};
+  const probe={stationaryPixels,movingPixels,yawBoundaryEvents:8,redundantDraws:0,reverseDraws:1,pixelBudget:760000,uncappedAt2x:uncapped,actualPixels:pixels};
   const manifest={id:'ghalo-ii',route:'atlas-orbit:ghalo-ii',source:'Cloud isolated browser, actual scene component / SwiftShader; not full game, telescope image or physical phone', browser:browser.Browser,probe,files};
   await writeFile(join(screenshotDir,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
-  console.log(JSON.stringify({browser:browser.Browser,probe,verified:'neighbor routes refused, actual WebGL, optics and rotation, responsive, context loss and restoration, WebGL unavailable fallback, exit/dispose/reopen',captures:files.map(x=>[x.file,x.sha256])}));
+  console.log(JSON.stringify({browser:browser.Browser,probe,verified:'flight/pause/return, reduced-motion still, owner focus, neighbor routes refused, actual WebGL, optics and rotation, responsive, context loss and restoration, WebGL unavailable fallback, exit/dispose/reopen',captures:files.map(x=>[x.file,x.sha256])}));
 } finally {
   ws?.close();
   chromium.kill();

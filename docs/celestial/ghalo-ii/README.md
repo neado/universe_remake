@@ -5,6 +5,8 @@
 - 冻结开发基准：4ac3a1ce0b878af986387d423ddfd4ac0c3251925de564eb38ee5ca90a4c40f6。
 - V2 槽 3 认领记录：1d4741822626c1b76f4cc8ad382da2e8de495923006b43e53a4c9eb2778bcdc9。
 
+**最新候选**：[第二版同机位对照和十张图](./second/README.md) · [全景近掠终点](./second/09-approach.png)。点击「近掠」启动有限运镜，暂停时恢复静态分辨率。系统开启减少动态效果时可直接定格；点击「全景」收起侧栏，再点「还原」恢复。
+
 ## 世界设定、示意和实测边界
 
 **Horizon II、吸积尘环巨星、卡冈图雅及其位置关系是游戏虚构。** 冰岩折脊、撞击坑和掩光画面为手工参数化的示意，不来自图像测量。母星周围的金色环与黑洞背景吸积盘是不同的几何对象；背景黑影并非事件视界的原始测量。前景亮度、母星环尺度、黑洞阴影、距离和波长均为美术表现。没有模拟地表辐射剂量、轨道稳定性、时间膨胀、光谱、Kerr 光线追踪或自旋估计。
@@ -38,7 +40,7 @@
     node --test tools/celestial-tests/ghalo-ii/model.test.mjs
     CHROMIUM=/path/to/headless-chromium node tools/celestial-tests/ghalo-ii/browser.test.mjs /tmp/horizon-ii-evidence
 
-[原始浏览器画面索引](./evidence/README.md) · [SHA-256 及测量清单](./evidence/manifest.json)。
+[首版原始浏览器画面索引](./evidence/README.md) · [SHA-256 及测量清单](./evidence/manifest.json)。
 
 截图来自加载候选生产组件的隔离 Chromium 浏览器；不是全游戏、天文观测、真机、VR 或最终级别验收。移动端尺寸是响应式模拟。实际画布在 1920×1080、2× DPR 测试中为 759,278 像素，按实测 CSS 尺寸不设上限时为 2,715,452 像素，约减少 72%。相机转到边界后 8 次继续转动均不触发 GPU 重绘，反向一次触发一次。这里测的是提交次数和像素数，不等于 FPS、功耗或原生游戏性能。
 

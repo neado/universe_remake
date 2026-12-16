@@ -1,8 +1,8 @@
 
-:host{display:block;background:#101018;color:#e4e2ee;color-scheme:dark;font-family:"Noto Sans CJK SC",system-ui,sans-serif;container-type:inline-size}
+:host{display:block;background:#070d13;color:#e4e2ee;color-scheme:dark;font-family:"Noto Sans CJK SC",system-ui,sans-serif;container-type:inline-size}
 *,*::before,*::after{box-sizing:border-box}
-.station{display:grid;grid-template-columns:minmax(0,1fr) minmax(315px,29%);grid-template-rows:auto minmax(520px,1fr) auto;gap:14px;padding:clamp(12px,2.25vw,31px);background:radial-gradient(ellipse at 72% 6%,#2a2124 0%,#171822 39%,#0e111a 82%);min-height:min(720px,100dvh)}
-header{grid-column:1/-1;display:flex;align-items:center;gap:14px;border-bottom:1px solid #675147;padding-bottom:15px}
+.station{display:grid;grid-template-columns:minmax(0,1fr) minmax(315px,29%);grid-template-rows:auto minmax(520px,1fr) auto;gap:14px;padding:clamp(12px,2.25vw,31px);background:radial-gradient(ellipse at 30% 4%,#141b23 0%,#0b121b 50%,#090c11 90%);min-height:min(720px,100dvh)}
+header{grid-column:1/-1;display:flex;align-items:center;gap:14px;border-bottom:1px solid #3c3a39;padding-bottom:15px}
 .emblem{position:relative;width:46px;height:46px;background:#2c2023;border:1px solid #a77a57;flex:none;display:grid;place-items:center}
 .emblem::before,.emblem::after,.emblem i{content:"";position:absolute;width:25px;height:15px;border:1px solid #81aac2;border-radius:50%;transform:rotate(-25deg)}
 .emblem::after{border-color:#f7c894;border-radius:100%;width:15px;height:15px;transform:none;z-index:1;background:#2c2023}
@@ -11,11 +11,11 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:14px;border-bottom:1
 .banner{color:#f1bd83}
 .annex{color:#dedbe5;font-size:14px;margin-top:5px}
 .badge{margin-left:auto;white-space:nowrap;background:#473025;border:1px solid #875e3e;padding:7px 11px;color:#ffd095;letter-spacing:.10em}
-.stage{position:relative;min-height:520px;background:#0b121f;border:1px solid #474757;overflow:hidden;isolation:isolate}
+.stage{position:relative;min-height:520px;background:#0b121f;border:1px solid #3c454f;overflow:hidden;isolation:isolate}
 canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
 canvas:focus-visible{outline:2px solid #d7e9fa;outline-offset:-5px}
-.window{position:absolute;inset:11px;border:1px solid #5066786d;pointer-events:none}
+.window{position:absolute;inset:11px;border:1px solid #50667849;pointer-events:none}
 .frame-title,.frame-mode,.legend,.tip,.fallback{position:absolute;pointer-events:none;z-index:1}
 .frame-title{top:25px;left:26px;color:#f2cfab}
 .frame-mode{top:25px;right:24px;color:#a8c9e6;text-align:right}
@@ -26,7 +26,7 @@ canvas:focus-visible{outline:2px solid #d7e9fa;outline-offset:-5px}
 [data-guides=false] .window,[data-guides=false] .legend{visibility:hidden}
 .fallback{inset:0;display:grid;place-items:center;color:#f9cd97;text-align:center;padding:24px}
 .fallback[hidden]{display:none}
-aside{background:linear-gradient(150deg,#252330 0%,#161b2a 64%);border:1px solid #4e495a;padding:clamp(17px,2.15vw,30px);display:flex;flex-direction:column}
+aside{background:linear-gradient(150deg,#16202a 0%,#111922 64%);border:1px solid #2f3a48;padding:clamp(17px,2.15vw,30px);display:flex;flex-direction:column}
 .plate{color:#b8c1d7}
 h1{font:600 clamp(43px,4.8vw,75px)/1 Georgia,serif;letter-spacing:-.071em;color:#fff0dd;margin:11px 0 8px;white-space:nowrap}
 h1 span{color:#f3b27a;margin-left:.21em;font-style:italic;font-size:.79em}
@@ -39,15 +39,15 @@ h2{margin:6px 0 7px;font-size:20px;color:#ffe5ca}
 output{color:#f9cf9a;font:600 12px ui-monospace,monospace}
 input{grid-column:1/-1;width:100%;margin:6px 0 11px;accent-color:#f3b87f}
 .actions{display:flex;gap:7px;flex-wrap:wrap}
-button{background:#212739;color:#e7e3f0;border:1px solid #53556c;border-radius:0;min-height:37px;padding:7px 11px;font:500 12px/1.25 "Noto Sans CJK SC",system-ui,sans-serif;cursor:pointer}
-button:hover{background:#38465b}
+button{background:#131d27;color:#e7e3f0;border:1px solid #344455;border-radius:0;min-height:37px;padding:7px 11px;font:500 12px/1.25 "Noto Sans CJK SC",system-ui,sans-serif;cursor:pointer}
+button:hover{background:#24374b}
 button:focus-visible,input:focus-visible{outline:2px solid #deb78d;outline-offset:2px}
 button[aria-pressed=true]{background:#443528;color:#ffdbad;border-color:#cb9d6c}
 footer{margin-top:16px;padding-top:9px;border-top:1px solid #50475a;font-size:11px;line-height:1.56;color:#bec3d3}
 footer p{margin:0 0 5px}
 .boundary{color:#f6c98d}
 nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-nav button{text-align:left;min-height:45px}
+nav button{text-align:center;min-height:45px;font-size:13px;letter-spacing:.08em}
 @container(max-width:920px){.station{grid-template-columns:minmax(0,1fr) minmax(242px,34%);gap:9px}h1{font-size:50px}}
 @container(max-width:680px){
  .station{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;padding:11px}
@@ -67,3 +67,28 @@ nav button{text-align:left;min-height:45px}
  .frame-mode{right:21px}
  h1{font-size:55px}
 }
+.flight{display:flex;gap:7px}
+.flight button{min-width:68px}
+.station[data-wide=true]{grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:100dvh;padding:0;gap:0}
+.station[data-wide=true] header{padding:8px 18px}
+.station[data-wide=true] .stage{min-height:380px;border:0}
+.station[data-wide=true] nav,.station[data-wide=true] aside,.station[data-wide=true] .window{display:none}
+.station[data-wide=true] .legend,.station[data-wide=true] .tip{display:none}
+@container(max-width:815px){
+ header{flex-wrap:wrap;gap:6px}
+ .flight{gap:5px}
+ .flight button{font-size:10px;min-width:52px;min-height:29px;padding:4px 6px}
+}
+@container(max-width:510px){
+ .station[data-wide=true] .stage{min-height:350px;max-height:118cqw}
+ .flight{margin-left:auto}
+ .flight,.exit{order:2}
+ .annex{display:none}
+ .banner{font-size:8px}
+}
+
+.flight-title{position:absolute;top:25px;left:26px;color:#ffdda7;display:none;pointer-events:none}
+[data-pass=true] .flight-title{display:block}
+[data-pass=true] .frame-title{display:none}
+.frame-title,.flight-title,.frame-mode,.legend,.tip{text-shadow:0 1px 5px #000,0 0 6px #000b}
+@container(max-width:680px){.flight-title{left:21px;font-size:8px}}
