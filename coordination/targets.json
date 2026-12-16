@@ -1254,9 +1254,12 @@
       "id": "dyson-shepherd",
       "lane": "fictional-zones",
       "system": "dyson-horizon",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:dyson-shepherd"
+      ],
+      "local_evidence_builds": [
+        "d557ce01fe7735812c6d518f436b97ef4a5cc7a4533a957083c7987d122bbb37"
       ]
     },
     {
@@ -1396,36 +1399,48 @@
       "id": "sanctum-ember",
       "lane": "fictional-zones",
       "system": "elysian-sanctum",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:sanctum-ember"
+      ],
+      "local_evidence_builds": [
+        "5e481b59233778290eee4c817ebad80b2f6fdbeec31e5c4f7cd52edcc9a9f447"
       ]
     },
     {
       "id": "sanctum-crown",
       "lane": "fictional-zones",
       "system": "elysian-sanctum",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:sanctum-crown"
+      ],
+      "local_evidence_builds": [
+        "3967914f453df6f94575543f7f684ff7837c778e748fd3d1c893c3fa23ca1e1e"
       ]
     },
     {
       "id": "scrown-i",
       "lane": "fictional-zones",
       "system": "elysian-sanctum",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:scrown-i"
+      ],
+      "local_evidence_builds": [
+        "e8f3f9f3e4745af9682b822b032ecb97e1615616a38b7fd25657cc3fad5fc3cd"
       ]
     },
     {
       "id": "scrown-ii",
       "lane": "fictional-zones",
       "system": "elysian-sanctum",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:scrown-ii"
+      ],
+      "local_evidence_builds": [
+        "bf89fb721b004a34c08fa6700a79526ab92e2d9a24e868a4ebdd859e2440fd6d"
       ]
     },
     {
@@ -1507,9 +1522,12 @@
       "id": "imp-comet",
       "lane": "fictional-zones",
       "system": "imperial-core",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:imp-comet"
+      ],
+      "local_evidence_builds": [
+        "0e4c810bf453ea07ff666479279d2d5b8dd9fe802761923851b423971a122b87"
       ]
     },
     {
