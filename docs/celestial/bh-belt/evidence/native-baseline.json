@@ -1,0 +1,168 @@
+{
+  "kind": "native-baseline",
+  "sha256": "e20114ea24246033450ad9454721ca1245df343434737707d8200810233831b5",
+  "errors": [],
+  "steps": [
+    {
+      "step": "catalog",
+      "systemId": "gargantua-bh",
+      "cameraMode": "system",
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "lockedWonderId": null,
+      "wonderDiveName": "",
+      "autopilotActive": false,
+      "autopilotTargetId": null,
+      "autopilotTargetName": null,
+      "autopilotDistance": null,
+      "position": [
+        -4.8,
+        -1.35,
+        25.5
+      ],
+      "file": "catalog.png",
+      "sha256": "f1fad85488a6511f4b75c9dca36bc16922fa354821248d1c7f799f44bd41b581"
+    },
+    {
+      "step": "showcase-enter",
+      "systemId": "gargantua-bh",
+      "cameraMode": "cruise",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-belt",
+      "lockedWonderId": "bh-belt",
+      "wonderDiveName": "洛希碎岩陨石带 · 碎岩主带低空蛇形穿梭",
+      "autopilotActive": false,
+      "autopilotTargetId": null,
+      "autopilotTargetName": null,
+      "autopilotDistance": null,
+      "position": [
+        899.7816809217984,
+        58,
+        -124.0112994490247
+      ]
+    },
+    {
+      "step": "showcase-observe",
+      "systemId": "gargantua-bh",
+      "cameraMode": "cruise",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-belt",
+      "lockedWonderId": "bh-belt",
+      "wonderDiveName": "洛希碎岩陨石带 · 碎岩主带低空蛇形穿梭",
+      "autopilotActive": false,
+      "autopilotTargetId": null,
+      "autopilotTargetName": null,
+      "autopilotDistance": null,
+      "position": [
+        896.7427388929726,
+        56.82215970733122,
+        -121.9844209693911
+      ],
+      "file": "showcase-observe.png",
+      "sha256": "405fb10fddeba7b3c94eec9c151d9393c71e3de76e6df3508a36bb1f525e6fd1"
+    },
+    {
+      "step": "showcase-exit",
+      "systemId": "gargantua-bh",
+      "cameraMode": "chase",
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "lockedWonderId": "bh-belt",
+      "wonderDiveName": "洛希碎岩陨石带 · 碎岩主带低空蛇形穿梭",
+      "autopilotActive": false,
+      "autopilotTargetId": null,
+      "autopilotTargetName": null,
+      "autopilotDistance": null,
+      "position": [
+        871.914414553767,
+        47.350999272662804,
+        -105.49871666952015
+      ]
+    },
+    {
+      "step": "approach-enter",
+      "systemId": "gargantua-bh",
+      "cameraMode": "chase",
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "lockedWonderId": "bh-belt",
+      "wonderDiveName": "洛希碎岩陨石带 · 碎岩主带低空蛇形穿梭",
+      "autopilotActive": true,
+      "autopilotTargetId": "bh-belt",
+      "autopilotTargetName": "洛希碎岩陨石带",
+      "autopilotDistance": 0,
+      "position": [
+        871.914414553767,
+        47.350999272662804,
+        -105.49871666952015
+      ]
+    },
+    {
+      "step": "approach-observe",
+      "systemId": "gargantua-bh",
+      "cameraMode": "chase",
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "lockedWonderId": "bh-belt",
+      "wonderDiveName": "洛希碎岩陨石带 · 碎岩主带低空蛇形穿梭",
+      "autopilotActive": true,
+      "autopilotTargetId": "bh-belt",
+      "autopilotTargetName": "洛希碎岩陨石带",
+      "autopilotDistance": 882.9,
+      "position": [
+        867.7674510011171,
+        45.92150414604436,
+        -103.03015938167731
+      ],
+      "file": "approach-observe.png",
+      "sha256": "1835794deeab1fa20b9472993f888b3647b0a820e79b84fad7661bc4f2152e97"
+    },
+    {
+      "step": "approach-exit",
+      "systemId": "gargantua-bh",
+      "cameraMode": "chase",
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "lockedWonderId": "bh-belt",
+      "wonderDiveName": "洛希碎岩陨石带 · 碎岩主带低空蛇形穿梭",
+      "autopilotActive": false,
+      "autopilotTargetId": null,
+      "autopilotTargetName": null,
+      "autopilotDistance": null,
+      "position": [
+        637.4452340974892,
+        32.63482468811056,
+        -137.5436257029564
+      ]
+    },
+    {
+      "step": "return-system",
+      "systemId": "gargantua-bh",
+      "cameraMode": "system",
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "lockedWonderId": "bh-belt",
+      "wonderDiveName": "洛希碎岩陨石带 · 碎岩主带低空蛇形穿梭",
+      "autopilotActive": false,
+      "autopilotTargetId": null,
+      "autopilotTargetName": null,
+      "autopilotDistance": null,
+      "position": [
+        637.4452340974892,
+        32.63482468811056,
+        -137.5436257029564
+      ],
+      "file": "return-system.png",
+      "sha256": "e2f777a3126a89d2c54da22b7676d385569002778a663865e0b6cae422a6a52c"
+    }
+  ],
+  "chromium": "133.0.6943.0",
+  "route": "deep-approach:bh-belt",
+  "candidateIntegrated": false,
+  "entry": {
+    "id": "bh-belt",
+    "name": "洛希碎岩陨石带",
+    "standOff": 34.64
+  },
+  "passed": true
+}

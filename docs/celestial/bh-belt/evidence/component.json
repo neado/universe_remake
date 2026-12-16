@@ -1,0 +1,89 @@
+{
+  "kind": "component",
+  "sha256": "69221b0c47216bcf22a106315433171d1b2c177686aa5905e3d938efdb095597",
+  "errors": [],
+  "steps": [
+    {
+      "step": "01-drift",
+      "title": "外缘巡弋",
+      "r": 920,
+      "vectors": false,
+      "file": "01-drift.png",
+      "sha256": "4029c853662631069adf99d94f5f1e9f20a0b1fd5dedb0cadc39bf0482a25018"
+    },
+    {
+      "step": "02-occultation",
+      "title": "掠过暗影",
+      "r": 875,
+      "vectors": false,
+      "file": "02-occultation.png",
+      "sha256": "adca7c09fa5e6e7a55b618e5a8d97ff0c8eaf5a2dbdebaa0ebcbbbda0b4b2dd5"
+    },
+    {
+      "step": "03-edge",
+      "title": "尘脊侧视",
+      "r": 845,
+      "vectors": false,
+      "file": "03-edge.png",
+      "sha256": "b384bdb8e7a33152ef276f67b751da1baa7f4e102e35ebba28224ae284d67b4b"
+    },
+    {
+      "step": "04-scarp",
+      "title": "岩壁近照",
+      "r": 815,
+      "vectors": false,
+      "file": "04-scarp.png",
+      "sha256": "bfbfe5556502b7081096630f350688597600824235d873d402ad0eb2bda2055b"
+    },
+    {
+      "step": "05-axes",
+      "title": "潮差取样",
+      "r": 790,
+      "vectors": true,
+      "file": "05-axes.png",
+      "sha256": "11d57f56f46a8d862a542e807e17e7350619f5635e88596955e9e39f15b5d925"
+    },
+    {
+      "step": "06-trace",
+      "title": "内弧俯巡",
+      "r": 750,
+      "vectors": false,
+      "file": "06-trace.png",
+      "sha256": "96e60e4cfb9f5e77aa9ae2c851346f4e9c35b173cec03b0fc4b369d93de964b0"
+    },
+    {
+      "step": "07-backlight",
+      "title": "断面逆光",
+      "r": 715,
+      "vectors": false,
+      "file": "07-backlight.png",
+      "sha256": "0b7e6395138bb56dd3724b6779c0ee33600e0ed66391ec12abcb55222b5cc3ef"
+    },
+    {
+      "step": "08-inner",
+      "title": "内缘复测",
+      "r": 680,
+      "vectors": true,
+      "file": "08-inner.png",
+      "sha256": "7240b830cb9abc08c7f9a0fda85f71141a05b511fbef6015183068da83f71040"
+    }
+  ],
+  "chromium": "133.0.6943.0",
+  "controls": [
+    "arrow-key",
+    "previous",
+    "next",
+    "wrap",
+    "drag",
+    "range",
+    "vectors",
+    "source",
+    "Escape",
+    "focus",
+    "reentry",
+    "exit",
+    "touch emulation",
+    "resize"
+  ],
+  "passed": true
+}

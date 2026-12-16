@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>洛希碎岩陨石带 · 独立观测组件</title>
+<style>
+body { margin:0; background:#060d17; display:grid; place-items:center; height:100dvh; }
+#enter { position:absolute; border:1px solid #e2bc92; background:none; color:#fee3bf; padding:15px 25px; font-size:18px; cursor:pointer; }
+</style>
+<button type="button" id="enter">进入洛希碎岩陨石带</button><div id="root"></div>
+<script>(() => {
+  // src/celestial-observers/bh-belt/model.js
+  var belt = Object.freeze({ id: "bh-belt", name: "洛希碎岩陨石带", inner: 680, outer: 920, count: 420 });
+  function gradient(r) {
+    if (!Number.isFinite(r) || r < belt.inner || r > belt.outer) throw new RangeError("Outside bh-belt");
+    const radial = (belt.outer / r) ** 3;
+    return { radial, transverse: -radial / 2 };
+  }
+  var views = [
+    {
+      title: "外缘巡弋",
+      code: "OUTER DRIFT",
+      note: "以外缘为基准。向左拖动画面，向内取样。",
+      r: 920,
+      shadow: [0.608, 0.393, 0.208, -0.147],
+      lane: [0.675, -0.21, -0.54, 0.09],
+      rock: [0.31, 0.565, 0.146, 106]
+    },
+    {
+      title: "掠过暗影",
+      code: "OCCULTATION",
+      note: "石块遮断亮弧，暗影不是黑洞的实体表面。",
+      r: 875,
+      shadow: [0.432, 0.54, 0.385, 0.235],
+      lane: [0.47, 0.61, 0.44, 0.068],
+      rock: [0.617, 0.54, 0.107, 278]
+    },
+    {
+      title: "尘脊侧视",
+      code: "EDGE ON",
+      note: "沿环带侧望，远近岩屑重叠成一条暗脊。",
+      r: 845,
+      shadow: [0.729, 0.448, 0.128, -0.045],
+      lane: [0.53, -0.044, 0.017, 0.025],
+      rock: [0.37, 0.497, 0.105, 813]
+    },
+    {
+      title: "岩壁近照",
+      code: "SCARP",
+      note: "侧光显出撞击坑与脊线。岩性和地貌均为虚构。",
+      r: 815,
+      shadow: [0.263, 0.381, 0.105, -0.518],
+      lane: [0.69, 0.25, 0.28, 0.128],
+      rock: [0.719, 0.569, 0.398, 301]
+    },
+    {
+      title: "潮差取样",
+      code: "TIDAL AXES",
+      note: "金色向外拉伸，青色向内压缩。箭长表示相对潮差。",
+      r: 790,
+      vectors: true,
+      shadow: [0.826, 0.331, 0.178, 0.71],
+      lane: [0.476, -0.72, 0.88, 0.066],
+      rock: [0.466, 0.466, 0.128, 415]
+    },
+    {
+      title: "内弧俯巡",
+      code: "RING TRACE",
+      note: "顺着内弧转向，岩屑的亮面始终朝向盘光。",
+      r: 750,
+      shadow: [0.386, 0.275, 0.103, -0.368],
+      lane: [0.646, -0.42, -1.72, 0.052],
+      rock: [0.72, 0.442, 0.133, 909]
+    },
+    {
+      title: "断面逆光",
+      code: "BACKLIGHT",
+      note: "重叠的暗面轮廓揭示前后层次，不代表真实岩块密度。",
+      r: 715,
+      shadow: [0.66, 0.782, 0.478, -0.335],
+      lane: [0.392, -0.162, 0.475, 0.123],
+      rock: [0.527, 0.314, 0.196, 345]
+    },
+    {
+      title: "内缘复测",
+      code: "INNER LIMIT",
+      note: "对照外缘：相同长度下，内缘的径向潮差约为 2.48 倍。",
+      r: 680,
+      vectors: true,
+      shadow: [0.198, 0.426, 0.265, 0.16],
+      lane: [0.633, 0.289, -0.99, 0.112],
+      rock: [0.62, 0.465, 0.125, 746]
+    }
+  ];
+
+  // src/celestial-observers/bh-belt/field.js
+  var { abs, sin, cos, exp, sqrt, min, max, pow, PI } = Math;
+  var clamp = (n) => max(0, min(1, n));
+  function random(seed) {
+    return () => (seed = Math.imul(seed, 1664525) + 1013904223 >>> 0) / 4294967296;
+  }
+  var lattice = Float32Array.from({ length: 65536 }, random(2583));
+  function noise(x, y) {
+    const i = Math.floor(x), j = Math.floor(y);
+    x -= i;
+    y -= j;
+    x = x * x * (3 - 2 * x);
+    y = y * y * (3 - 2 * y);
+    const a = (j & 255) * 256, b = (j + 1 & 255) * 256;
+    const u = i & 255, v = i + 1 & 255;
+    return (lattice[a + u] * (1 - x) + lattice[a + v] * x) * (1 - y) + (lattice[b + u] * (1 - x) + lattice[b + v] * x) * y;
+  }
+  function fbm(x, y) {
+    return 0.46 * noise(x, y) + 0.26 * noise(2.11 * x, 2.17 * y) + 0.153 * noise(4.24 * x, 4.7 * y) + 0.083 * noise(9.18 * x, 9.42 * y) + 0.048 * noise(21 * x, 19 * y);
+  }
+  function sheet(w, h) {
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    return canvas.getContext("2d");
+  }
+  function glow(c, x, y, r, color) {
+    const g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, color + "c0");
+    g.addColorStop(0.18, color + "45");
+    g.addColorStop(1, color + "00");
+    c.fillStyle = g;
+    c.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  function strand(x, v, grain) {
+    if (abs(v) > 4.6) return 0;
+    const bend = v + 0.75 * (noise(x * 0.74, v * 0.78) - 0.5) + 0.17 * (noise(x * 4, v * 4) - 0.5);
+    const braided = fbm(2 * x + 12 * grain, 7.6 * bend + grain);
+    const fine = noise(11 * x, 36 * bend);
+    const texture = pow(0.23 + 1.14 * braided + 0.36 * fine, 3);
+    return exp(-v * v * 1.14) * texture + 0.13 * exp(-abs(v) * 0.83);
+  }
+  function sky(c, W, H, cx, cy, R, angle, seed) {
+    const ca = cos(angle), sa = sin(angle), rnd = random(seed);
+    const image = c.createImageData(W, H), pixels = image.data;
+    let p = 0;
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+      const dx = (i - cx) / R, dy = (j - cy) / R;
+      const x = dx * ca + dy * sa, y = dy * ca - dx * sa;
+      const r = sqrt(x * x + y * y), ax = abs(x);
+      const t = (i + j * 0.6) / H * 2.1 + seed, u = (j - i * 0.31) / H * 3.8;
+      const cloud = fbm(t, u), dust = fbm(2 * t + 2.3 * cloud, 3 * u + 4 * cloud);
+      const filaments = pow(clamp(1 - abs(cloud + 0.27 * dust - 0.748) * 2.44), 4);
+      const extinction = 0.19 + 0.81 * clamp((dust - 0.26) * 2.4);
+      const emission = (8 * cloud + filaments * 60) * extinction;
+      const visibility = clamp((r - 0.985) * 34);
+      const skyLight = emission * visibility;
+      const grain = rnd() - 0.5;
+      const near = 1 / (1 + ax * ax * 0.094);
+      const speed = 1.04 - 0.54 * x / (1 + ax);
+      const rearY = ax < 1.08 ? sqrt(1.29 - x * x * 0.91) + 0.065 : 0.108 + 0.435 / (1 + 4.73 * (ax - 1.08));
+      const v = (y + rearY) / (0.154 + 0.052 * ax);
+      const rear = strand(x, v, 0) * clamp(1.4 - ax * 0.22);
+      const bottom = strand(x, (y + 0.065 - sqrt(max(0, 1.078 - x * x * 0.73))) / (0.064 + 0.018 * ax), 3) * clamp((1.25 - ax) * 10);
+      const ring = exp(-abs(r - 1) * min(R * 0.82, 148)) * 1.25 + 0.13 * exp(-abs(r - 1.02) * 16);
+      const forward = (y - 0.16 - 0.12 * exp(-x * x * 0.76)) / (0.105 + 0.042 * ax);
+      const disk = strand(x, forward, 5.1);
+      const flux = (disk * 1.24 + (rear * 1.12 + bottom * 0.82) * visibility) * speed * near + ring;
+      const haze = near * speed * (0.26 * exp(-1.69 * abs(y)) + 0.29 * exp(-1.92 * abs(r - 1.22))) * visibility;
+      const hazeTop = haze * (0.9 + 0.45 * dust);
+      const amber = flux + hazeTop, warmth = clamp(0.6 + x * 0.2);
+      const floor = grain * (1.4 + skyLight * 0.107);
+      pixels[p++] = 2 + floor + skyLight * 0.65 + 251 * (1 - exp(-amber * 1.9));
+      pixels[p++] = 3 + floor + skyLight * 0.92 + 247 * (1 - exp(-amber * (1.02 - warmth * 0.33)));
+      pixels[p++] = 7 + floor + skyLight * 1.53 + 238 * (1 - exp(-amber * (0.78 - warmth * 0.55)));
+      pixels[p++] = 255;
+    }
+    c.putImageData(image, 0, 0);
+    c.save();
+    c.globalCompositeOperation = "lighter";
+    for (let i = 0; i < W * H * 31e-4; i++) {
+      const x = rnd() * W, y = rnd() * H;
+      if ((x - cx) ** 2 + (y - cy) ** 2 < (R * 1.03) ** 2) continue;
+      const magnitude = pow(rnd(), 8);
+      const s = 0.23 + magnitude * 0.71;
+      const color = rnd() > 0.23 ? "#c8d9ff" : "#ffdfc9";
+      c.globalAlpha = 0.26 + magnitude * 0.56;
+      if (magnitude > 0.92) glow(c, x, y, s * 4.6, color);
+      c.fillStyle = color;
+      c.fillRect(x, y, s, s);
+      if (magnitude > 0.994) {
+        c.globalAlpha = 0.28;
+        c.fillRect(x - 6, y, 13, 0.6);
+        c.fillRect(x, y - 4, 0.6, 9);
+        glow(c, x, y, 11, color);
+      }
+    }
+    c.restore();
+  }
+  function fragment(size, seed) {
+    const c = sheet(size, size), image = c.createImageData(size, size);
+    const heights = new Float32Array(size * size);
+    const rnd = random(seed), phase = rnd() * PI * 2;
+    const mid = size / 2;
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      const a = (x - mid) / mid, b = (y - mid) / mid;
+      const u = a * 0.975 + b * 0.16, v = b * 1.18;
+      const radial = u * u + v * v;
+      if (radial > 1) continue;
+      const theta = Math.atan2(v, u);
+      const rough = fbm(u * 3 + seed, v * 3);
+      const shape = 0.704 + min(1, 1.62 * radial) * (0.085 * cos(3 * theta + phase) + 0.073 * sin(5 * theta + seed) + 0.047 * sin(9 * theta + seed) + 0.034 * cos(11 * theta + phase));
+      const skin = shape - radial + 0.39 * (rough - 0.5);
+      if (skin <= 0) continue;
+      const crag = abs(fbm(u * 17 + seed, v * 21 + 2 * rough) - 0.45);
+      const fold = abs(noise(7 * u + seed + rough, 9 * v) - 0.56);
+      heights[y * size + x] = 0.08 + 0.78 * sqrt(skin) + 0.078 * fold + 0.139 * crag + 0.016 * (noise(u * 81, v * 88) - 0.5);
+    }
+    const impacts = size < 70 ? 16 : 246;
+    for (let k = 0; k < impacts; k++) {
+      const cx = k === 0 ? mid * 1.39 : rnd() * size, cy = k === 0 ? mid * 0.9 : rnd() * size;
+      const radius = (k === 0 ? 0.168 : 9e-3 + 0.119 * pow(rnd(), 6)) * mid;
+      if (radius < 1.2) continue;
+      const d = radius * 1.4;
+      for (let j = max(1, Math.floor(cy - d)); j < min(size - 1, cy + d); j++) {
+        for (let i = max(1, Math.floor(cx - d)); i < min(size - 1, cx + d); i++) {
+          const t = j * size + i;
+          if (!heights[t]) continue;
+          const q = ((i - cx) ** 2 + 1.32 * (j - cy) ** 2) / radius ** 2;
+          heights[t] += radius / mid * (0.156 * exp(-18 * (q - 0.93) ** 2) - 0.39 * max(0, 1 - q) ** 2);
+        }
+      }
+    }
+    for (let y = 1; y < size - 1; y++) {
+      let horizon = 0;
+      for (let x = size - 2; x >= 1; x--) {
+        const t = y * size + x, h = heights[t];
+        horizon -= 0.26 / mid;
+        if (!h) continue;
+        const nx = 0.5 * mid * (heights[t - 1] - heights[t + 1]);
+        const ny = 0.5 * mid * (heights[t - size] - heights[t + size]);
+        const nz = 1 / sqrt(1 + nx * nx + ny * ny);
+        const terrain = 0.68 + 0.49 * noise(x / mid * 26, y / mid * 32) + 0.34 * (rnd() - 0.5);
+        const shadow = clamp(1 + (h - horizon) * mid * 0.59);
+        horizon = max(h, horizon);
+        const warm = terrain * clamp((nx - 0.126) * nz) * (0.067 + 0.933 * shadow);
+        const fill = terrain * clamp((-nx - 0.43 * ny + 0.19) * nz) * (0.25 + 0.75 * h);
+        const edge = heights[t + 1] === 0 || heights[t + 2] === 0 ? clamp((x - mid * 0.66) / mid) : 0;
+        image.data[t * 4] = 6 + warm * 230 + fill * 27 + edge * 149;
+        image.data[t * 4 + 1] = 7 + warm * 175 + fill * 38 + edge * 92;
+        image.data[t * 4 + 2] = 11 + warm * 133 + fill * 61 + edge * 53;
+        image.data[t * 4 + 3] = 255;
+      }
+    }
+    c.putImageData(image, 0, 0);
+    return c.canvas;
+  }
+  function place(c, sprite, x, y, r, angle) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(angle);
+    c.drawImage(sprite, -r, -r, 2 * r, 2 * r);
+    c.restore();
+  }
+  function lane(c, W, H, cx, cy, view, atlas, offset) {
+    const [zero, incline, bow, scatter] = view.lane;
+    const rnd = random(view.rock[3] + 23);
+    const yAt = (t) => (zero + t * incline + t * t * bow) * H;
+    for (let j = 0; j < 12e3; j++) {
+      const t = rnd() * 1.24 - 0.62, x = offset + W * (t + 0.5);
+      const f = rnd() + rnd() + rnd() + rnd() - 2;
+      const y = yAt(t) + H * scatter * (f + 0.16 * sin(t * 42));
+      c.fillStyle = rnd() > 0.42 ? "#ffc489" : "#ced7f4";
+      const d = rnd() * 1.6 + 0.3;
+      c.globalAlpha = 0.06 + rnd() * 0.45;
+      c.fillRect(x, y, d + 0.35, d * 0.77);
+    }
+    c.globalAlpha = 1;
+    for (let k = 0; k < belt.count - 1; k++) {
+      const t = rnd() * 1.14 - 0.57, x = offset + W * (t + 0.5);
+      const z = k / belt.count;
+      const y = yAt(t) + H * scatter * (rnd() + rnd() + rnd() - 1.5) * (1 + 1.5 * z);
+      const r = max(1.9, H * (2e-3 + pow(z, 5) * 0.023 + pow(z, 44) * 0.057) * (0.5 + rnd()));
+      const a = Math.atan2(cy - y, cx + offset - x);
+      place(c, atlas[k % atlas.length], x, y, r, a + rnd() * 0.55 - 0.275);
+    }
+  }
+  function arrows(c, x, y, r, a, k, H) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(a);
+    c.lineWidth = max(1.5, H / 390);
+    c.lineCap = "round";
+    c.shadowColor = "#040506";
+    c.shadowBlur = 4;
+    for (let i = 0; i < 4; i++) {
+      const radial = i % 2 === 0;
+      const length = (radial ? k.radial : -k.transverse) * H * 0.049;
+      const head = 9e-3 * H, radius = r * 1.04;
+      const tip = radial ? radius + length : radius;
+      const tail = radial ? radius : radius + length;
+      c.strokeStyle = radial ? "#ffe0a4" : "#8bf0fd";
+      c.beginPath();
+      c.moveTo(tail, 0);
+      c.lineTo(tip, 0);
+      c.moveTo(tip + (radial ? -head : head), -head * 0.61);
+      c.lineTo(tip, 0);
+      c.lineTo(tip + (radial ? -head : head), head * 0.61);
+      c.stroke();
+      c.rotate(PI / 2);
+    }
+    c.restore();
+  }
+  function createField(canvas) {
+    const c = canvas.getContext("2d", { alpha: false });
+    const atlas = Array.from({ length: 23 }, (_, k) => fragment(k < 10 ? 109 : 156, 140 + k * 11));
+    let cache;
+    return function draw(view, radius, vectors) {
+      if (!view) {
+        cache = null;
+        atlas.length = 0;
+        return;
+      }
+      const W = canvas.width, H = canvas.height;
+      const portrait = W / H < 0.95;
+      const unit = min(H, W * 1.06), pad = Math.ceil(W * 0.07);
+      const [bx, by, bs, angle] = view.shadow, [fx, fy, fs, seed] = view.rock;
+      const cx = W * bx, cy = H * (portrait ? 0.32 + 0.42 * (by - 0.39) : by);
+      const R = bs * unit;
+      if (!cache || cache.view !== view || cache.W !== W || cache.H !== H) {
+        const background = sheet(W, H), ribbon = sheet(W + 2 * pad, H);
+        sky(background, W, H, cx, cy, R, angle, seed);
+        lane(ribbon, W, H, cx, cy, view, atlas, pad);
+        const rock = fragment(min(890, max(206, Math.ceil(fs * unit * 2.45))), seed);
+        cache = { background: background.canvas, ribbon: ribbon.canvas, rock, view, W, H };
+      }
+      const shift = (radius - view.r) / (belt.outer - belt.inner);
+      const homeX = fx * W, homeY = H * (portrait ? 0.49 + 0.35 * (fy - 0.49) : fy);
+      const axis = Math.atan2(homeY - cy, homeX - cx);
+      const bound = (v, limit) => vectors ? min(limit - unit * 0.28, max(unit * 0.28, v)) : v;
+      const x = bound(homeX + shift * 0.153 * unit * cos(axis), W), y = bound(homeY + shift * 0.153 * unit * sin(axis), H);
+      const size = (vectors ? min(0.133, fs) : fs) * unit * (1 - shift * 0.21);
+      const direction = Math.atan2(cy - y, cx - x);
+      c.drawImage(cache.background, 0, 0);
+      c.drawImage(cache.ribbon, -pad + shift * 0.054 * W, 0);
+      place(c, cache.rock, x, y, size, direction);
+      if (vectors) arrows(c, x, y, size, direction, gradient(radius), unit);
+    };
+  }
+
+  // src/celestial-observers/bh-belt/index.js
+  var style = `
+:host { position:absolute; inset:0; display:block; color-scheme:dark; }
+* { box-sizing:border-box; }
+main {
+  --ink:#f5f2eb; --gold:#fed39c; --cool:#bce8f3;
+  --gutter:clamp(18px,3.2vw,68px);
+  position:absolute; inset:0; isolation:isolate; overflow:hidden;
+  font:14px/1.48 "Noto Sans CJK SC","Microsoft YaHei",sans-serif; color:var(--ink);
+  background:#03050a; font-variant-numeric:tabular-nums; container-type:size;
+}
+canvas { cursor:ew-resize; touch-action:none; }
+canvas,.scrim { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
+.scrim { pointer-events:none; background:linear-gradient(#030610b0, transparent 22%, transparent 63%, #030714ce 87%, #030714fc),radial-gradient(ellipse at center,transparent 50%,#03071444); }
+header,footer,.row,nav,.sampling { display:flex; align-items:center; gap:14px; }
+header,footer { position:absolute; left:var(--gutter); right:var(--gutter); justify-content:space-between; }
+header { top:clamp(14px,4cqh,56px); align-items:flex-start; }
+footer { bottom:clamp(14px,4cqh,56px); align-items:end; }
+h1,h2,p { margin:0; font-weight:400; text-shadow:0 2px 6px #000; }
+h1 { font-size:clamp(18px,2.15cqw,34px); letter-spacing:.095em; margin-top:3px; }
+h2 { font-size:clamp(22px,2.6cqw,44px); letter-spacing:.075em; margin:5px 0; }
+p { color:#e3e7f0; font-size:14px; }
+small,.tag { color:var(--gold); letter-spacing:.17em; font:12px/1.4 "DejaVu Sans Mono",monospace; }
+small { letter-spacing:.13em; }
+.tag { display:flex; gap:10px; align-items:center; }
+.tag:before { content:''; width:25px; border-top:1px solid; }
+button,input { cursor:pointer; font:inherit; }
+button { color:var(--ink); background:#08101d92; border:1px solid #b3cbe04d; border-radius:4px; min-height:42px; padding:8px 15px; }
+button:focus-visible,input:focus-visible,main:focus-visible { outline:2px solid var(--cool); outline-offset:2px; }
+button[aria-pressed=true],button[aria-expanded=true],button:hover { background:#302a24; color:var(--gold); border-color:var(--gold); }
+button:active { transform:translateY(1px); }
+nav { margin-top:20px; gap:10px; }
+nav button { font:22px/1.2 "DejaVu Sans",sans-serif; min-width:48px; }
+nav small { min-width:72px; text-align:center; color:var(--ink); }
+.meta { width:49%; }
+.panel { width:min(399px,45%); text-shadow:0 1px 5px #000; }
+.panel p { margin:7px 0 0; font-size:12px; color:#cbd4e4; }
+.sampling { justify-content:space-between; border-bottom:1px solid #e6cb9966; padding:0 0 10px; }
+output { font:23px "DejaVu Sans Mono", monospace; color:var(--gold); }
+label { display:flex; align-items:center; gap:13px; margin-top:12px; }
+input { accent-color:var(--gold); width:0; min-width:54px; flex:1; margin:0; height:30px; }
+.secondary { color:var(--cool); }
+aside { position:absolute; right:var(--gutter); top:clamp(74px,14cqh,138px); width:min(387px,100% - 2*var(--gutter)); max-height:68%; overflow:auto; background:#070f1df7; border:1px solid #d9ba866b; border-radius:6px; padding:22px; box-shadow:0 15px 50px #0008; }
+aside p+p { margin-top:14px; }
+aside b { color:var(--gold); font-weight:500; }
+@container (max-width:740px) {
+ .row { gap:7px; } button { padding:8px 10px; min-height:40px; }
+ header .tag { font-size:10px; letter-spacing:0; } .tag:before { display:none; }
+ footer { display:block; } .meta,.panel { width:100%; }
+ nav { position:absolute; top:3px; right:0; margin:0; gap:5px; }
+ nav button { min-width:37px; padding:5px; } nav small { min-width:48px; letter-spacing:0; }
+ .meta small { font-size:10px; } .meta p { min-height:39px; font-size:13px; }
+ .panel p { font-size:11px; } .panel { margin-top:5px; }
+ .sampling { padding-bottom:6px; } output { font-size:20px; } label { margin-top:5px; }
+}
+@container (max-height:520px) {
+ .scrim { background:linear-gradient(#03071489,transparent 30%,transparent 50%, #030714df); }
+ header { top:10px; } footer { display:flex; bottom:10px; }
+ .meta,.panel { width:49%; } .meta p,.panel p,.tag:before { display:none; }
+ .sampling { padding:0; border:none; } h1,h2 { font-size:17px; } nav { position:static; margin:5px 0 0; }
+ button,nav button { min-height:34px; padding:4px 9px; }
+ .sampling,.row,label { gap:5px; font-size:12px; } output { font-size:15px; }
+}
+`;
+  function mountBhBelt(host2, { onExit = () => {
+  } } = {}) {
+    const previous = host2.ownerDocument.activeElement;
+    const shell = host2.ownerDocument.createElement("div");
+    const root = shell.attachShadow({ mode: "open" });
+    root.innerHTML = `<style>${style}</style>
+  <main tabindex="-1" aria-label="${belt.name}潮差观测">
+    <canvas role="img"></canvas><div class="scrim"></div>
+    <header>
+      <div><small class="tag">BH–BELT &nbsp; / &nbsp; TIDAL SURVEY</small><h1>${belt.name}</h1></div>
+      <div class="row">
+        <button type="button" id="info" aria-expanded="false" aria-controls="source">依据</button>
+        <button type="button" id="exit">退出</button>
+      </div>
+    </header>
+    <footer>
+      <div class="meta">
+        <div aria-live="polite"><small id="code"></small><h2></h2><p id="note"></p></div>
+        <nav aria-label="切换观测机位">
+          <button type="button" aria-label="上一机位" id="prev">←</button><small id="index"></small>
+          <button type="button" aria-label="下一机位" id="next">→</button>
+        </nav>
+      </div>
+      <div class="panel">
+        <div class="sampling"><span>径向潮差 <span class="secondary">/ 外缘</span></span><output for="r"></output>
+          <button type="button" id="vector" aria-pressed="false">潮差箭头</button>
+        </div>
+        <label>内缘 <input aria-label="取样半径" id="r" type="range" min="${belt.inner}" max="${belt.outer}" step="1"> 外缘 <span id="value"></span></label>
+        <p>虚构场景 · 牛顿潮差推演 · u 为游戏单位</p>
+      </div>
+    </footer>
+    <aside id="source" hidden>
+      <p><b>观测参照</b>　哈勃在紫外波段观测了恒星被撕裂的事件 AT2022dsb，不是这里的碎岩带。</p>
+      <p><b>模型</b>　同一质量、相同小间距，径向潮差比为 (920 / r)³。金箭头表示拉伸，青箭头表示横向压缩，大小为径向的一半。</p>
+      <p><b>虚构</b>　盘光、暗影、岩屑与机位均为光学插画。不解算克尔光线，也不由此判定洛希极限或岩石破裂。</p>
+    </aside>
+  </main>`;
+    host2.appendChild(shell);
+    const $ = (selector) => root.querySelector(selector);
+    const area = $("main"), canvas = $("canvas"), slider = $("#r");
+    const render = createField(canvas);
+    let current = 0, vectors = false, disposed = false;
+    const getState = () => ({ id: belt.id, view: current, radius: Number(slider.value), vectors, ...gradient(Number(slider.value)) });
+    const paint = () => {
+      if (disposed) return;
+      const { radius, radial } = getState();
+      const dpr = Math.min(2, window.devicePixelRatio || 1, 1800 / Math.max(1, area.clientWidth), 1200 / Math.max(1, area.clientHeight));
+      const w = Math.round(area.clientWidth * dpr), h = Math.round(area.clientHeight * dpr);
+      if (w > 0 && h > 0) {
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        render(views[current], radius, vectors);
+      }
+      $("#value").textContent = radius + " u";
+      $("output").textContent = radial.toFixed(2) + "×";
+      $("#vector").setAttribute("aria-pressed", String(vectors));
+      slider.setAttribute("aria-valuetext", radius + " 游戏单位，径向潮差为外缘的 " + radial.toFixed(2) + " 倍");
+      canvas.setAttribute("aria-label", views[current].title + "，逆光碎岩与弯曲盘光" + (vectors ? "，金色拉伸和青色压缩箭头" : ""));
+    };
+    const plate = (n) => {
+      current = (n + views.length) % views.length;
+      const view = views[current];
+      $("#code").textContent = view.code;
+      $("h2").textContent = view.title;
+      $("#note").textContent = view.note;
+      $("#index").textContent = String(current + 1).padStart(2, "0") + " / " + String(views.length).padStart(2, "0");
+      slider.value = String(view.r);
+      vectors = Boolean(view.vectors);
+      paint();
+    };
+    const observer = new ResizeObserver(paint);
+    const dispose = () => {
+      if (disposed) return;
+      disposed = true;
+      observer.disconnect();
+      render(null);
+      canvas.width = canvas.height = 0;
+      shell.remove();
+      if (previous?.isConnected) previous.focus?.({ preventScroll: true });
+    };
+    const leave = () => {
+      if (!disposed) {
+        const snapshot = getState();
+        dispose();
+        onExit(snapshot);
+      }
+    };
+    const info = () => {
+      const card = $("#source");
+      card.hidden = !card.hidden;
+      $("#info").setAttribute("aria-expanded", String(!card.hidden));
+    };
+    $("#info").onclick = info;
+    $("#exit").onclick = leave;
+    $("#prev").onclick = () => plate(current - 1);
+    $("#next").onclick = () => plate(current + 1);
+    $("#vector").onclick = () => {
+      vectors = !vectors;
+      paint();
+    };
+    slider.oninput = paint;
+    let drag = null;
+    canvas.onpointerdown = (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      canvas.setPointerCapture(e.pointerId);
+      drag = { x: e.clientX, r: Number(slider.value), id: e.pointerId };
+    };
+    canvas.onpointermove = (e) => {
+      if (drag?.id !== e.pointerId) return;
+      const fraction = (e.clientX - drag.x) / Math.max(1, canvas.clientWidth * 0.6);
+      slider.value = String(Math.round(drag.r + fraction * (belt.outer - belt.inner)));
+      paint();
+    };
+    canvas.onlostpointercapture = () => {
+      drag = null;
+    };
+    area.onkeydown = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!$("#source").hidden) info();
+        else leave();
+      } else if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && e.target !== slider) {
+        e.preventDefault();
+        e.stopPropagation();
+        plate(current + (e.key === "ArrowRight" ? 1 : -1));
+      }
+    };
+    plate(0);
+    observer.observe(area);
+    area.focus({ preventScroll: true });
+    return { getState, dispose };
+  }
+
+  // standalone.js
+  var enter = document.querySelector("#enter");
+  var host = document.querySelector("#root");
+  enter.onclick = () => {
+    enter.hidden = true;
+    mountBhBelt(host, { onExit: () => {
+      enter.hidden = false;
+      enter.focus();
+    } });
+  };
+})();
+</script></html>
