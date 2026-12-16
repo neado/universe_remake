@@ -1,13 +1,16 @@
 {
   "route": "atlas-orbit:sirius-2",
+  "buildScope": "frozen standalone component + test harness; not a native game build",
   "evidenceType": "component-render",
   "nativeRoute": "not exercised by this harness",
-  "engine": "131.0.6778.0",
+  "engine": "138.0.7204.0",
   "checks": [
     "touch-emulated narrow enter / observe / exit; no horizontal overflow",
     "WebGL unavailable: visible failure and exit recovery",
-    "desktop enter / target route / rendered WebGL pixel",
-    "seven independently captured mode / viewpoint states",
+    "desktop entered atlas-orbit:sirius-2 in component host; WebGL initialization passed",
+    "eight view buttons, headings, rendering and selection; 1600 × 900 DPR 1",
+    "flight advances longitude, pauses and resets to preset",
+    "solar direction slider and keyboard + H clean framing and restoration",
     "keyboard, drag, wheel, Escape / button exit, focus recovery, clean re-entry"
   ],
   "product": {
@@ -15,15 +18,15 @@
     "inputs": [
       {
         "path": "src/celestial-observers/sirius-2/index.mjs",
-        "sha256": "1090f23ffcd4c0b199cc86652fc4d9cc3b33ec247d8ffafc1fa1d0b9453f1829"
+        "sha256": "2ed62a6811014f3cb193978098e01d28a6bc731f0e437cc8c6c3a2826d13bc0d"
       },
       {
         "path": "src/celestial-observers/sirius-2/planet.mjs",
-        "sha256": "865368fb5299fda6cb03cd6ac8f0ebb6baf4dd1a30a0f557ac575aaa1088fb5f"
+        "sha256": "4a40969a3a0c6c14a8239bb8ceb887247abf1519c0c3d777303ee618f570f101"
       },
       {
         "path": "src/celestial-observers/sirius-2/style.mjs",
-        "sha256": "685b6b9097a9dd44fb9282d86b45cd0a63e1e6b483fd88836e3205fc33a9455e"
+        "sha256": "6882c5256d22f8fb721bd0e03caa14255d4e49663bd242ae71c4dd13458db124"
       },
       {
         "path": "tools/celestial-tests/sirius-2/harness.html",
@@ -31,171 +34,315 @@
       },
       {
         "path": "tools/celestial-tests/sirius-2/verify.mjs",
-        "sha256": "4d7d8cf148ba9d821165442b83814e596555fc675530aa93288e4a320b1866af"
+        "sha256": "feb0bb933d51573b289a56903d3083eb5b3cad4ab49ae1e0b4aa6da4833f3de1"
       }
     ],
-    "sha256": "4a44e794903173ab92eab4cf4150da0fe2e5393a5436f4c60e83b68af2da6bb5"
+    "sha256": "03f6b531085e14403f6a297f5c68f9a151352619838d7d440bdb1ae257861da0"
   },
   "captures": [
     {
       "file": "01-visible-disc.jpg",
       "type": "component-render",
       "route": "atlas-orbit:sirius-2",
-      "description": "矿物色盘、光向和全盘尘缘",
+      "description": "近轨全貌：夜侧、山脊、断层和被山体分割的尘涡",
       "viewport": {
-        "width": 1120,
-        "height": 668
+        "width": 1600,
+        "height": 900
       },
       "view": {
         "selected": "disk",
-        "yaw": -0.35,
-        "pitch": 0.15,
+        "yaw": -0.02,
+        "pitch": 0.1,
         "zoom": 1,
-        "phase": 0,
-        "band": 0
+        "phase": 1.24,
+        "band": 0,
+        "flying": false,
+        "quiet": false
       },
-      "sha256": "42273cee028eae10d6889c69a1523598b999bf5c7b7f97a86ada018e0bbafe1f",
-      "reusedOriginal": true
+      "sha256": "45eb332db64422161e24b56bd4efe599e2d6f7ce5f9de5be5aa1690e5d9b6477",
+      "surface": {
+        "width": 1600,
+        "height": 900,
+        "high": 1521,
+        "low": 8730,
+        "sampled": 10511,
+        "error": 0
+      },
+      "deviceScaleFactor": 1
     },
     {
       "file": "02-rift-close.jpg",
       "type": "component-render",
       "route": "atlas-orbit:sirius-2",
-      "description": "局部脊谷和细沙纹",
+      "description": "H 隐藏界面：近看谷地内断续的局部热源和两侧岩层",
       "viewport": {
-        "width": 1120,
-        "height": 668
+        "width": 1600,
+        "height": 900
       },
       "view": {
         "selected": "rift",
-        "yaw": 0.69,
-        "pitch": -0.12,
-        "zoom": 2.35,
-        "phase": -0.19,
-        "band": 0
+        "yaw": 0.19,
+        "pitch": 0.09,
+        "zoom": 3.21,
+        "phase": 1.51,
+        "band": 0,
+        "flying": false,
+        "quiet": true
       },
-      "sha256": "723f89282d8a78bc60b1977b8ac15fc4b756b275195a105dd0fec781540c3717",
-      "reusedOriginal": true
+      "sha256": "421a5913589ea24447fd3d9edface726f4d340d1a708d6a419eb825d1f991dd7",
+      "surface": {
+        "width": 1600,
+        "height": 900,
+        "high": 5013,
+        "low": 4745,
+        "sampled": 10511,
+        "error": 0
+      },
+      "deviceScaleFactor": 1
     },
     {
       "file": "03-high-latitude.jpg",
       "type": "component-render",
       "route": "atlas-orbit:sirius-2",
-      "description": "高纬撞击构造和极侧坡面",
+      "description": "北部高纬撞击坑内的自遮挡与阴影",
       "viewport": {
-        "width": 1120,
-        "height": 668
+        "width": 1600,
+        "height": 900
       },
       "view": {
         "selected": "pole",
-        "yaw": -0.95,
-        "pitch": 0.95,
-        "zoom": 1.2,
-        "phase": 0.26,
-        "band": 0
+        "yaw": -2.25,
+        "pitch": 1.06,
+        "zoom": 3.6,
+        "phase": 1.29,
+        "band": 0,
+        "flying": false,
+        "quiet": false
       },
-      "sha256": "fdc51ae0068aba512e5acc0071a2afe29772e92262b92790419951dc97ddfeb9",
-      "reusedOriginal": true
+      "sha256": "c8a52a5beba8c231e43817f7a31d62347da95dc8b079c4ddc7d118b9be30a004",
+      "surface": {
+        "width": 1600,
+        "height": 900,
+        "high": 6053,
+        "low": 3180,
+        "sampled": 10511,
+        "error": 0
+      },
+      "deviceScaleFactor": 1
     },
     {
       "file": "04-terminator.jpg",
       "type": "component-render",
       "route": "atlas-orbit:sirius-2",
-      "description": "斜入射光及昼夜过渡",
+      "description": "切向掠地镜头：白色恒星辉光与起伏的地平线",
       "viewport": {
-        "width": 1120,
-        "height": 668
+        "width": 1600,
+        "height": 900
       },
       "view": {
         "selected": "dawn",
-        "yaw": 0.25,
-        "pitch": -0.15,
-        "zoom": 1.12,
-        "phase": 1.43,
-        "band": 0
+        "yaw": -0.78,
+        "pitch": -0.45,
+        "zoom": 3.32,
+        "phase": 2.48,
+        "band": 0,
+        "dx": 0.91,
+        "dy": -0.77,
+        "anchor": 3.32,
+        "flying": false,
+        "quiet": false
       },
-      "sha256": "03f70cf4b9d99109fbbc1a60a07407a718fd36275abb083d2d8ec278aa58ec4b",
-      "reusedOriginal": true
+      "sha256": "ca65ad2ccb3b6eac8d1868b40a8fc8c7be6eef6530b51d481589f55b02ffc064",
+      "surface": {
+        "width": 1600,
+        "height": 900,
+        "high": 1950,
+        "low": 7932,
+        "sampled": 10511,
+        "error": 0
+      },
+      "deviceScaleFactor": 1
     },
     {
       "file": "05-night-crescent.jpg",
       "type": "component-render",
       "route": "atlas-orbit:sirius-2",
-      "description": "低照度夜侧和受照薄缘",
+      "description": "逆光下的尘缘与局部炽热裂隙",
       "viewport": {
-        "width": 1120,
-        "height": 668
+        "width": 1600,
+        "height": 900
       },
       "view": {
         "selected": "night",
-        "yaw": 1.82,
-        "pitch": 0.27,
-        "zoom": 1.02,
-        "phase": 2.45,
-        "band": 0
+        "yaw": 0.36,
+        "pitch": 0.17,
+        "zoom": 0.84,
+        "phase": 2.8,
+        "band": 0,
+        "dx": 0.05,
+        "flying": false,
+        "quiet": false
       },
-      "sha256": "c0571981741ce0f3df6bcab8390cb3bcc6e167dfb505cb9ec2c42d39709fedfd",
-      "reusedOriginal": true
+      "sha256": "8eafaab7e25bb50ec283c3bca801ea1c7e0aa2d170c9d4eefc086c1876486c7b",
+      "surface": {
+        "width": 1600,
+        "height": 900,
+        "high": 287,
+        "low": 10014,
+        "sampled": 10511,
+        "error": 0
+      },
+      "deviceScaleFactor": 1
     },
     {
       "file": "06-height-palette.jpg",
       "type": "component-render",
       "route": "atlas-orbit:sirius-2",
-      "description": "程序高程假色、等值线和图例",
+      "description": "与 01 同一地形、同一视角，去除尘层和发光后的相对高程",
       "viewport": {
-        "width": 1120,
-        "height": 668
+        "width": 1600,
+        "height": 900
       },
       "view": {
         "selected": "relief",
-        "yaw": 0.42,
-        "pitch": -0.14,
-        "zoom": 1.65,
-        "phase": -0.36,
-        "band": 1
+        "yaw": -0.02,
+        "pitch": 0.1,
+        "zoom": 1,
+        "phase": 1.24,
+        "band": 1,
+        "flying": false,
+        "quiet": false
       },
-      "sha256": "c7adf05dc2e3632c5814b6ff9855849f09c622c9fe77d3eb6f098b6fff8b2d15",
-      "reusedOriginal": true
+      "sha256": "ad2cf4b3c9cb27048296c9abcd5d885e068b4b5fed76bfde43a8cdcddd5076fc",
+      "surface": {
+        "width": 1600,
+        "height": 900,
+        "high": 1611,
+        "low": 8563,
+        "sampled": 10511,
+        "error": 0
+      },
+      "deviceScaleFactor": 1
     },
     {
       "file": "07-irradiance-proxy.jpg",
       "type": "component-render",
       "route": "atlas-orbit:sirius-2",
-      "description": "入射角的定性假色，不是实测温度",
+      "description": "坡度与自遮挡入射代理，不是实测温度",
       "viewport": {
-        "width": 1120,
-        "height": 668
+        "width": 1600,
+        "height": 900
       },
       "view": {
         "selected": "thermal",
-        "yaw": -0.71,
-        "pitch": 0.22,
-        "zoom": 1.04,
-        "phase": 0.94,
-        "band": 2
+        "yaw": 0.44,
+        "pitch": 0.14,
+        "zoom": 1.24,
+        "phase": 0.97,
+        "band": 2,
+        "flying": false,
+        "quiet": false
       },
-      "sha256": "5c08d4f225f17230269eb467bf40b40b07d41b0de7e7804d55aa2df4cc82e159",
-      "reusedOriginal": true
+      "sha256": "78f3a03e79b82c568a07ff725bab6f7962063af538859a5b1e65f0e7870fb968",
+      "surface": {
+        "width": 1600,
+        "height": 900,
+        "high": 2179,
+        "low": 8040,
+        "sampled": 10511,
+        "error": 0
+      },
+      "deviceScaleFactor": 1
     },
     {
       "file": "08-narrow-touch.jpg",
       "type": "component-render",
       "route": "atlas-orbit:sirius-2",
-      "description": "窄屏触控模拟：进入后切换晨昏线并检验布局，非手机真机",
+      "description": "390×844 触控模拟，隐藏与恢复界面，残月弧切回全貌；非真机",
       "viewport": {
         "width": 390,
         "height": 844
       },
       "view": {
-        "selected": "dawn",
-        "yaw": 0.25,
-        "pitch": -0.15,
-        "zoom": 1.12,
-        "phase": 1.43,
-        "band": 0
+        "selected": "disk",
+        "yaw": -0.02,
+        "pitch": 0.1,
+        "zoom": 1,
+        "phase": 1.24,
+        "band": 0,
+        "flying": false,
+        "quiet": false
       },
-      "sha256": "2ca35fe24aeb92035b1910e08344acb20bbd238b3284610fb53787da929bbbb6",
-      "reusedOriginal": false
+      "sha256": "6db5b78c6e3a6b3e2de050d25ea00a180d1728c646bf7cdae92321f58a9b7e6f",
+      "surface": {
+        "width": 390,
+        "height": 844,
+        "high": 281,
+        "low": 2068,
+        "sampled": 2403,
+        "error": 0
+      },
+      "deviceScaleFactor": 1
+    },
+    {
+      "file": "09-dust-plume.jpg",
+      "type": "component-render",
+      "route": "atlas-orbit:sirius-2",
+      "description": "硅尘涡、地形和断层的相对位置",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "view": {
+        "selected": "storm",
+        "yaw": -0.41,
+        "pitch": -0.11,
+        "zoom": 2.56,
+        "phase": 1.04,
+        "band": 0,
+        "flying": false,
+        "quiet": false
+      },
+      "sha256": "5993891720b2b88c5ce3514484d00460915e8050a8ac6c47c9a58b53d65e3b45",
+      "surface": {
+        "width": 1600,
+        "height": 900,
+        "high": 7542,
+        "low": 2216,
+        "sampled": 10511,
+        "error": 0
+      },
+      "deviceScaleFactor": 1
+    },
+    {
+      "file": "10-quiet-globe.jpg",
+      "type": "component-render",
+      "route": "atlas-orbit:sirius-2",
+      "description": "净屏自由镜头：偏西转动并放大，光向角 103°，侧看尘缘和夜侧断层",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "view": {
+        "selected": "disk",
+        "yaw": -0.38000000000000256,
+        "pitch": -0.01999999999999999,
+        "zoom": 1.13,
+        "phase": 1.7976891295541593,
+        "band": 0,
+        "flying": false,
+        "quiet": true
+      },
+      "sha256": "7dca17b3a0e15e9332fbf8a248f79613fe99ec2513579e7a8a300850b77f89cf",
+      "surface": {
+        "width": 1600,
+        "height": 900,
+        "high": 953,
+        "low": 9066,
+        "sampled": 10511,
+        "error": 0
+      },
+      "deviceScaleFactor": 1
     }
   ]
 }

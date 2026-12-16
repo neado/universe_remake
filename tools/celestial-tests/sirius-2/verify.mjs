@@ -23,13 +23,14 @@ const captures = [];
 const checks = [];
 const faults = [];
 const notes = [
-  ['01-visible-disc.jpg','disk','白光全貌','矿物色盘、光向和全盘尘缘'],
-  ['02-rift-close.jpg','rift','裂谷近景','局部脊谷和细沙纹'],
-  ['03-high-latitude.jpg','pole','北部台地','高纬撞击构造和极侧坡面'],
-  ['04-terminator.jpg','dawn','晨昏线','斜入射光及昼夜过渡'],
-  ['05-night-crescent.jpg','night','夜侧薄弧','低照度夜侧和受照薄缘'],
-  ['06-height-palette.jpg','relief','相对高程','程序高程假色、等值线和图例'],
-  ['07-irradiance-proxy.jpg','thermal','辐照代理','入射角的定性假色，不是实测温度'],
+  ['01-visible-disc.jpg','disk','炽漠岩星','近轨全貌：夜侧、山脊、断层和被山体分割的尘涡'],
+  ['02-rift-close.jpg','rift','赤焰断层','H 隐藏界面：近看谷地内断续的局部热源和两侧岩层'],
+  ['03-high-latitude.jpg','pole','北境环山','北部高纬撞击坑内的自遮挡与阴影'],
+  ['04-terminator.jpg','dawn','晨光掠境','切向掠地镜头：白色恒星辉光与起伏的地平线'],
+  ['05-night-crescent.jpg','night','残月弧','逆光下的尘缘与局部炽热裂隙'],
+  ['06-height-palette.jpg','relief','高程图','与 01 同一地形、同一视角，去除尘层和发光后的相对高程'],
+  ['07-irradiance-proxy.jpg','thermal','入射图','坡度与自遮挡入射代理，不是实测温度'],
+  ['09-dust-plume.jpg','storm','硅尘涡','硅尘涡、地形和断层的相对位置'],
 ];
 const endpoints = new Set(sourceFiles.map(path => '/' + path));
 const server = createServer(async (req,res) => {
@@ -63,12 +64,28 @@ try {
   async function capture(p,file,key,description) {
     await expectView(p,key);
     await awaitFrame(p);
-    const reuse = process.env.SIRIUS_REUSE_DESKTOP === '1' && file !== '08-narrow-touch.jpg';
-    const bytes = reuse ? await readFile(resolve(output,file))
-      : await p.screenshot({path:resolve(output,file),quality:87,type:'jpeg',animations:'disabled',timeout:120_000});
+    const surface = await p.locator('canvas').evaluate(c => {
+      const gl = c.getContext('webgl2');
+      const data = new Uint8Array(c.width*c.height*4);
+      gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,data);
+      let high=0,low=0,sampled=0;
+      for(let i=0; i<data.length; i+=4*137) {
+        const l = (data[i]+data[i+1]+data[i+2])/3;
+        if(l>65)high++;
+        if(l<49)low++;
+        sampled++;
+      }
+      return {width:c.width,height:c.height,high,low,sampled,error:gl.getError()};
+    });
+    assert.equal(surface.error,0);
+    assert.ok(surface.high/surface.sampled>.008 && surface.low/surface.sampled>.01,JSON.stringify(surface));
+    assert.equal(surface.width,p.viewportSize().width);
+    assert.equal(surface.height,p.viewportSize().height);
+    assert.equal(await p.locator('.error').isVisible(),false);
+    const bytes = await p.screenshot({path:resolve(output,file),quality:94,type:'jpeg',animations:'disabled',timeout:120_000});
     assert.equal(bytes.readUInt16BE(0), 0xffd8);
     assert.equal(bytes.readUInt16BE(bytes.length-2), 0xffd9);
-    captures.push({file,type:'component-render',route,description,viewport:p.viewportSize(),view:await getView(p),sha256:sha256(bytes),reusedOriginal:reuse});
+    captures.push({file,type:'component-render',route,description,viewport:p.viewportSize(),view:await getView(p),sha256:sha256(bytes),surface,deviceScaleFactor:1});
   }
   const mobile = await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
   const phone = await mobile.newPage();
@@ -76,9 +93,15 @@ try {
   await phone.goto(url);
   await phone.getByRole('button',{name:'进入天狼星 II'}).tap();
   await expectView(phone,'disk');
-  await phone.locator('button[data-view="dawn"]').tap();
+  await phone.locator('button[data-view="disk"]').tap();
+  await phone.getByRole('button',{name:'隐藏界面'}).tap();
+  assert.equal((await getView(phone)).quiet,true);
+  await phone.locator('canvas').tap();
+  assert.equal((await getView(phone)).quiet,false);
+  await phone.locator('button[data-view="night"]').tap();
+  await phone.locator('button[data-view="disk"]').tap();
   assert.equal(await phone.evaluate(()=>document.documentElement.scrollWidth),390);
-  await capture(phone,'08-narrow-touch.jpg','dawn','窄屏触控模拟：进入后切换晨昏线并检验布局，非手机真机');
+  await capture(phone,'08-narrow-touch.jpg','disk','390×844 触控模拟，隐藏与恢复界面，残月弧切回全貌；非真机');
   await phone.getByRole('button',{name:/退出观测/}).tap();
   assert.equal(await phone.evaluate(()=>window.siriusHarness.exits),1);
   checks.push('touch-emulated narrow enter / observe / exit; no horizontal overflow');
@@ -98,7 +121,7 @@ try {
   checks.push('WebGL unavailable: visible failure and exit recovery');
   await mobile.close();
   console.log('PASS: narrow touch and fallback; mobile context closed');
-  const desktop = await browser.newContext({viewport:{width:1120,height:668},deviceScaleFactor:1});
+  const desktop = await browser.newContext({viewport:{width:1600,height:900},deviceScaleFactor:1});
   const page = await desktop.newPage();
   track(page);
   await page.goto(url);
@@ -107,23 +130,45 @@ try {
   await expectView(page,'disk');
   await awaitFrame(page);
   assert.equal(await page.locator('.error').isVisible(),false,'WebGL2 must initialize');
-  const pixels = await page.locator('canvas').evaluate(canvas => {
-    const gl = canvas.getContext('webgl2');
-    const pixel = new Uint8Array(4), off = new Uint8Array(4);
-    gl.readPixels(canvas.width >> 1, canvas.height >> 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
-    gl.readPixels(6, 6, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, off);
-    return { center: Array.from(pixel), corner: Array.from(off) };
-  });
-  assert.ok(pixels.center[0]>75 && pixels.corner[0]<45,JSON.stringify(pixels)); checks.push('desktop enter / target route / rendered WebGL pixel');
+  checks.push('desktop entered atlas-orbit:sirius-2 in component host; WebGL initialization passed');
   for(const [file,key,button,description] of notes){
     await page.locator('button[data-view="'+key+'"]').click();
     await expectView(page,key);
     assert.equal(await page.locator('h2').textContent(),button);
     assert.ok((await page.locator('h2').boundingBox())?.height>0,'mode heading must render');
     assert.equal(await page.locator('button[data-view="'+key+'"]').getAttribute('aria-pressed'),'true');
+    if(key==='rift') await page.keyboard.press('h');
     await capture(page,file,key,description);
+    if(key==='rift') await page.keyboard.press('h');
   }
-  checks.push('seven independently captured mode / viewpoint states');
+  checks.push('eight view buttons, headings, rendering and selection; 1600 × 900 DPR 1');
+  await page.locator('[data-view="disk"]').click();
+  const origin = await getView(page);
+  await page.locator('.motion').click();
+  await page.waitForFunction(a=>window.siriusHarness.view.flying && Math.abs(window.siriusHarness.view.yaw-a)>.03,origin.yaw);
+  await page.locator('.motion').click();
+  assert.equal((await getView(page)).flying,false);
+  await page.locator('.reset').click();
+  assert.deepEqual(await getView(page),origin);
+  checks.push('flight advances longitude, pauses and resets to preset');
+  await page.locator('#azimuth').focus();
+  await page.keyboard.press('Home');
+  await page.keyboard.press('ArrowRight');
+  assert.ok(Math.abs((await getView(page)).phase-Math.PI/180)<1e-6);
+  await page.locator('#azimuth').fill('103');
+  assert.ok(Math.abs((await getView(page)).phase-103*Math.PI/180)<1e-6);
+  await page.locator('canvas').focus();
+  for(let i=0;i<3;i++)await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('=');
+  await page.keyboard.press('h');
+  assert.equal((await getView(page)).quiet,true);
+  assert.equal(await page.locator('header').isVisible(),false);
+  await capture(page,'10-quiet-globe.jpg','disk','净屏自由镜头：偏西转动并放大，光向角 103°，侧看尘缘和夜侧断层');
+  await page.keyboard.press('h');
+  assert.equal((await getView(page)).quiet,false);
+  checks.push('solar direction slider and keyboard + H clean framing and restoration');
+  await page.locator('[data-view="disk"]').click();
   await page.locator('canvas').focus();
   const before = await getView(page);
   await page.keyboard.press('ArrowRight');
@@ -152,10 +197,10 @@ try {
   await desktop.close();
   console.log('PASS: desktop rendering and input lifecycle');
   assert.deepEqual(faults,[]);
-  assert.equal(new Set(captures.map(x=>x.sha256)).size,8);
+  assert.equal(new Set(captures.map(x=>x.sha256)).size,10);
   const files=await Promise.all(sourceFiles.map(async path=>({path,sha256:sha256(await readFile(resolve(root,path)))})));
   const product={kind:'component-source-build-manifest', inputs:files, sha256:sha256(files.map(x=>x.sha256+'  '+x.path+'\n').join(''))};
-  const manifest = { route, evidenceType:'component-render', nativeRoute:'not exercised by this harness', engine:await browser.version(), checks, product, captures:captures.sort((a,b)=>a.file.localeCompare(b.file)) };
+  const manifest = { route,buildScope:'frozen standalone component + test harness; not a native game build', evidenceType:'component-render', nativeRoute:'not exercised by this harness', engine:await browser.version(), checks, product, captures:captures.sort((a,b)=>a.file.localeCompare(b.file)) };
   await writeFile(resolve(output,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
   console.log(JSON.stringify({route,checks,product:product.sha256,pictures:captures.length,native:'not tested'},null,2));
 } finally {
