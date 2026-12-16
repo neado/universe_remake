@@ -21,8 +21,15 @@ const berth = waypoints.at(-1);
 const tangents = waypoints.map((p, i) => waypoints[Math.min(waypoints.length - 1, i + 1)]
   .clone().sub(waypoints[Math.max(0, i - 1)]).normalize());
 const smooth = MathUtils.smoothstep;
+const ease = MathUtils.smootherstep;
 const mix = MathUtils.lerp;
 const upAxis = new Vector3(0, 1, 0);
+const negativeFace = new Vector3(0, -140, 0);
+// Ring-local framing point between the real bridge-0 (theta=0, y=-36)
+// and the inlet on the inner wall. It is ahead of the ship in this beat;
+// the camera will never have to whip backward across the ship to see it.
+const innerShore = new Vector3(1389.3, -33, -10);
+const verticalShore = new Vector3(1389.3, -33, -2);
 
 export function arrivalStage(t) {
   if (t < 9) return 0;
@@ -37,7 +44,8 @@ export function createHomeportApproach() {
     point: new Vector3(), velocity: new Vector3(), fwd: new Vector3(),
     eye: new Vector3(), aim: new Vector3(), up: new Vector3(), fov: 50,
   };
-  const slide = new Vector3(), side = new Vector3(), target = new Vector3(), inward = new Vector3(), sight = new Vector3();
+  const slide = new Vector3(), side = new Vector3(), target = new Vector3();
+  const inward = new Vector3(), sight = new Vector3(), landmark = new Vector3();
   return {
     sample(seconds, aspect) {
       const t = MathUtils.clamp(seconds, 0, ARRIVAL_SECONDS);
@@ -75,19 +83,43 @@ export function createHomeportApproach() {
       const horizon = smooth(t, 10, 20);
       pose.up.copy(upAxis).lerp(inward, horizon).normalize();
       side.crossVectors(pose.fwd, pose.up).normalize();
-      const wide = 1 - smooth(aspect, .50, 1.22);
+      const narrow = 1 - smooth(aspect, .50, 1.22);
       const close = smooth(t, 19.8, ARRIVAL_SECONDS);
-      pose.eye.copy(pose.point).addScaledVector(pose.fwd, -mix(24, 12, close))
-        .addScaledVector(pose.up, mix(4.2, 2.5, close))
-        .addScaledVector(side, mix(3.8, 2.0, wide));
-      // Look at the macroform, then the district, finally down through the
-      // real terminal approach. Don't look back over the ship at the berth.
+      // Stay alongside the original pearl hull, ease out to show the
+      // megastructure, then settle into the ordinary chase by shield entry.
+      // These offsets move the camera only, never the ship, speed or berth.
+      // Portrait spends its horizontal margin differently: a broader rim
+      // reveal and a narrower lateral move toward the actual bridge.
+      const room = smooth(aspect, .63, 1.34);
+      const portrait = 1 - room;
+      const flank = room * (1 - ease(t, 2.0, 10.6));
+      const rim = room * ease(t, 2.6, 7.25) * (1 - ease(t, 8.8, 13.7));
+      const shore = room * ease(t, 15.5, 19.2) * (1 - ease(t, 22.1, 24.2));
+      const tallReveal = portrait * ease(t, 1.65, 5.4) * (1 - ease(t, 5.8, 9.3));
+      const tallShore = portrait * ease(t, 16.05, 19.1) * (1 - ease(t, 23.95, 26.4));
+      const back = mix(24, 12, close) - 8.6 * flank - 1.4 * tallShore;
+      const above = mix(4.2, 2.5, close) + .35 * flank + 6.0 * shore + 3.4 * tallShore;
+      const across = mix(3.8, 2.0, narrow)
+        - mix(13.8, 7.3, narrow) * flank + mix(1.8, .5, narrow) * shore - 3.4 * tallShore;
+      pose.eye.copy(pose.point).addScaledVector(pose.fwd, -back)
+        .addScaledVector(pose.up, above).addScaledVector(side, across);
+      // Scale progression: whole rim, then a real coastline/bridge, then
+      // the original confirmation view. Blend directions rather than the
+      // unequal distances to the geographical targets.
       target.copy(berth).multiplyScalar(mix(.16, 1, smooth(t, 3.5, 16.5)))
-        .addScaledVector(pose.fwd, mix(0, 19, smooth(t, 20, 28)));
-      target.sub(pose.eye).normalize();
+        .addScaledVector(pose.fwd, mix(0, 19, smooth(t, 20, 28)))
+        .sub(pose.eye).normalize();
+      landmark.subVectors(negativeFace, pose.eye).normalize();
+      target.lerp(landmark, .66 * flank + .18 * rim + .61 * rim * (1 - flank)).normalize();
+      target.lerp(landmark, .53 * tallReveal).normalize();
+      landmark.subVectors(innerShore, pose.eye).normalize();
+      target.lerp(landmark, .71 * shore).normalize();
+      landmark.subVectors(verticalShore, pose.eye).normalize();
+      target.lerp(landmark, .77 * tallShore).normalize();
       pose.distance = pose.point.distanceTo(berth);
-      pose.fov = mix(53 + 20 * wide, 49 + 14 * wide, smooth(t, 6, 14))
-        + 12 * smooth(t, 15, 24) - 8 * close;
+      pose.fov = mix(53 + 20 * narrow, 49 + 14 * narrow, smooth(t, 6, 14))
+        + 12 * smooth(t, 15, 24) - 8 * close
+        + 22 * rim + 3 * flank - 6 * shore + 10 * tallReveal + 3.4 * tallShore;
       // Reframe for narrow displays while keeping the same ship track.
       // Projecting this angular budget into the narrower image dimension
       // bounds the ship centre during the tight inward turn.
