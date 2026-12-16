@@ -905,9 +905,12 @@
       "id": "care-i",
       "lane": "heat-light",
       "system": "carina",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:care-i"
+      ],
+      "local_evidence_builds": [
+        "89a1a0f43ae29bc8d3c24f1b8f09a0c4d8fb9a6841fac49cbc32ee496c377734"
       ]
     },
     {
@@ -1012,9 +1015,12 @@
       "id": "ghalo-i",
       "lane": "extreme",
       "system": "gargantua",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:ghalo-i"
+      ],
+      "local_evidence_builds": [
+        "30345708b0393b500166c743056779dfc21a08ac75ade688d6c8d2bf568f704a"
       ]
     },
     {
@@ -1067,9 +1073,12 @@
       "id": "velac-i",
       "lane": "extreme",
       "system": "vela-pulsar",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:velac-i"
+      ],
+      "local_evidence_builds": [
+        "d3acd6b7b1d840c5a0cf1775dc8167151063486031ca78e873519c6b414399f2"
       ]
     },
     {
@@ -1134,9 +1143,12 @@
       "id": "cygc-i",
       "lane": "extreme",
       "system": "cygnus-binary",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:cygc-i"
+      ],
+      "local_evidence_builds": [
+        "ea33c339faac9f6b5a6ec6ba8816dab66c3cfae3e7193c928029e8a762da1818"
       ]
     },
     {
@@ -1182,9 +1194,12 @@
       "id": "dyson-garden",
       "lane": "fictional-zones",
       "system": "dyson-horizon",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:dyson-garden"
+      ],
+      "local_evidence_builds": [
+        "e23cd2f59aae6b49dfbdd8ac1cb1dc3bbc5943dab032173f19c4fd8dcdcbd31a"
       ]
     },
     {
@@ -1282,9 +1297,12 @@
       "id": "cfrost-i",
       "lane": "heat-light",
       "system": "crab-nebula",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:cfrost-i"
+      ],
+      "local_evidence_builds": [
+        "112091ded5a020c50362b08c74fb436faa9d8691add882219069ec27c095ca02"
       ]
     },
     {
