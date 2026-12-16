@@ -1,0 +1,96 @@
+{
+  "kind": "component",
+  "id": "card-iii",
+  "route": "atlas-orbit:card-iii",
+  "integrated": false,
+  "shots": [
+    {
+      "file": "01-ringrise.png",
+      "width": 1440,
+      "height": 900,
+      "title": "星环升起",
+      "alpha": 12,
+      "mode": 0,
+      "sha256": "8a636bdf4ec2b4d98fb47f29b54af8eda166f1f16756f8e884621460d8b911fd"
+    },
+    {
+      "file": "02-rays.png",
+      "width": 1440,
+      "height": 900,
+      "title": "白羽辐射纹",
+      "alpha": 64,
+      "mode": 0,
+      "sha256": "1f9bdee81b5bb4ca805735b3a273564b9f7e732c759c3ef2089f1695a5a26122"
+    },
+    {
+      "file": "03-limb.png",
+      "width": 1440,
+      "height": 900,
+      "title": "夜侧薄弧",
+      "alpha": -38,
+      "mode": 0,
+      "sha256": "73d424634d8f27b23239c3c36f1056061f667a6ad0e72f5f2ebc5dd8574bccca"
+    },
+    {
+      "file": "04-sunrise.png",
+      "width": 1440,
+      "height": 900,
+      "title": "破晓坑心",
+      "alpha": 7,
+      "mode": 0,
+      "sha256": "6c8b8cbbde8b343639045c9a4048d17652ca39b751133ac4be9828c2c4e63e09"
+    },
+    {
+      "file": "05-pair.png",
+      "width": 1440,
+      "height": 900,
+      "title": "双生环壁",
+      "alpha": 25,
+      "mode": 0,
+      "sha256": "cda934819bd50e754eaf9850d5d3e36035fc750dde83ca7ae5db7e6449c7db5a"
+    },
+    {
+      "file": "06-plume.png",
+      "width": 1440,
+      "height": 900,
+      "title": "溅射物图谱",
+      "alpha": 45,
+      "mode": 1,
+      "sha256": "94c5738d4260ea329f01bb03bb27a029e614a08731414a9ada705d029fb24127"
+    },
+    {
+      "file": "07-relief.png",
+      "width": 1440,
+      "height": 900,
+      "title": "沉降盆地",
+      "alpha": 18,
+      "mode": 2,
+      "sha256": "d1fd7e6fe2ad983be78624c1526dae2183826b59e3eae7f5f8e3d3b3bc7484d9"
+    },
+    {
+      "file": "08-far.png",
+      "width": 1440,
+      "height": 900,
+      "title": "背面残照",
+      "alpha": 3,
+      "mode": 0,
+      "sha256": "3d3e976928201f2db7d8e20a7638ec10a6fdb8bb8e9e48a7fa75df3bbdb4aaee"
+    }
+  ],
+  "errors": [],
+  "engine": "138.0.7204.0",
+  "frozenSHA256": "1de768c73a9b9c812829345714ceb77a22c367378489934c31a6600e6faf4f96",
+  "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "checks": [
+    "8 presets",
+    "light slider",
+    "night",
+    "albedo switch",
+    "keyboard",
+    "drag image changed",
+    "notes / Esc",
+    "exit",
+    "390×844 desktop viewport remount / last scene / exit"
+  ],
+  "passed": true
+}
