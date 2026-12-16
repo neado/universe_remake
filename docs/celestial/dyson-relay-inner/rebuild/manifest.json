@@ -1,0 +1,116 @@
+{
+  "id": "dyson-relay-inner",
+  "slot": 6,
+  "claim": "219d083418c9892a8969225a232e30bbfae32bb28de2be8db85e8b511bd6bec7",
+  "base": "b0e5e2ba122c65e297bebea0d43f562bd880805f45f3bb001763c9b2e7ac1de4",
+  "previousHead": "0e8a40f83e8d7a7c25d9fda8baa2440eb9f7f0a5865f95cd3aad663d9a056a43",
+  "kind": "Fictional rocky planet hosted by Helios-IX Dyson. Not game-native or calibrated observation.",
+  "sourcePath": "src/celestial-observers/dyson-relay-inner/index.js",
+  "probeTests": 11,
+  "sameCameraMatch": "arrival, lon 20 / tilt 12 / roll 15, (x .66,y .55,r .305h), star (.77w,.38h,.064h) and incident vector [-.60,-.57,.65].",
+  "canvas": {
+    "route": "atlas-orbit:dyson-relay-inner",
+    "kind": "component render only, schematic fiction",
+    "resolution": [
+      1280,
+      720
+    ],
+    "records": [
+      {
+        "id": "arrival",
+        "filename": "arrival.webp",
+        "sha256": "4f15876739b5020f4052be6b9c1eb50fe4d61b629fd06d5647e9dfde8fbf798b",
+        "bytes": 112168
+      },
+      {
+        "id": "basalt",
+        "filename": "basalt.webp",
+        "sha256": "2b239e7844d30ed80d00e722d385e57d68a6c306f5d1231080cfb5ad58712abc",
+        "bytes": 143700
+      },
+      {
+        "id": "transit",
+        "filename": "transit.webp",
+        "sha256": "90d26a85062a05865c623666e7a62242f89c11055977a1232c208579920ac3dd",
+        "bytes": 99732
+      },
+      {
+        "id": "nightside",
+        "filename": "nightside.webp",
+        "sha256": "bb938cd8530d56ad6a5ea02c663d67b1f65be26c9a565478d4575176b8ea3c7d",
+        "bytes": 62226
+      },
+      {
+        "id": "thermal",
+        "filename": "thermal.webp",
+        "sha256": "4f17e910f13ca75083e2fa981b071e3fa97875163e8346d9cac6bd29eccc4e86",
+        "bytes": 58658
+      },
+      {
+        "id": "grazing",
+        "filename": "grazing.webp",
+        "sha256": "3533b48897213f9654f882d1f4e2c2b65e130385f1e3ccb557e1b2c561e869d5",
+        "bytes": 143756
+      },
+      {
+        "id": "polar",
+        "filename": "polar.webp",
+        "sha256": "bd861331dd28c90bedac640fb9c7c639de108747cb69fcde59bacb00316e45ba",
+        "bytes": 104466
+      },
+      {
+        "id": "departure",
+        "filename": "departure.webp",
+        "sha256": "ca0d947cdb47d85b4c21d42702329dbf76e814d3d561164853a0b52f3abd4cf1",
+        "bytes": 59470
+      },
+      {
+        "id": "same-camera",
+        "filename": "same-camera.webp",
+        "sha256": "720b430d1c8e7932a5f16155d2bd44fd613b415373f18479826db417054bb9eb",
+        "bytes": 63694
+      }
+    ],
+    "comparison": {
+      "filename": "compare.webp",
+      "scale": 0.25,
+      "sha256": "4770b983d494b31fece6db4dd84239015ee592531aa5c5f203c27c71103ab745"
+    },
+    "sourceSHA256": "a94dcc42d0dce57eea0e2b8c91442468363303747c423f9a98592b3ab6b15c9a",
+    "backend": "@napi-rs/canvas 0.1.100"
+  },
+  "browser": {
+    "engine": "158.0.8127.0",
+    "kind": "isolated browser component only",
+    "records": [
+      {
+        "filename": "stage-a.jpg",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "bytes": 191169,
+        "sha256": "439e570acb4da55b0733516ecda3e956ff7a60389c30a32744ab4a4274975638"
+      },
+      {
+        "filename": "stage-b.jpg",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "bytes": 193751,
+        "sha256": "c71f6dab168d8924db3aa61a891c5c390f083d4a22b00bf126b697f3fca551c6"
+      },
+      {
+        "filename": "narrow-thermal.jpg",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "bytes": 62256,
+        "sha256": "b420de646cecfbb725d07a6e186df3c609a83c69fa0cc1bf393f59c8f9886744"
+      }
+    ],
+    "pageErrors": []
+  }
+}

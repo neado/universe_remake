@@ -101,3 +101,69 @@ test('preview route denial never activates the observer for a different body',()
   assert.equal(p.canvas.dataset.view,undefined);
   assert.equal(p.d.get('#enter').hidden,true);
 });
+
+test('staged collectors move across the star; foreground stays fixed and no surfaces are allocated on scrub',()=>{
+  const canvas=createCanvas(800,450), c=canvas.getContext('2d'),o=createDysonRelayObserver();
+  o.enter(DYSON_RELAY.route,7);
+  const draw=p=>{
+    o.observe(c,{view:'transit',phase:p,clean:true});
+    const front=createHash('sha256').update(c.getImageData(10,180,120,200).data).digest('hex');
+    const disc=c.getImageData(418,130,137,137).data;
+    let covered=0;
+    for(let j=0;j<137;j++)for(let i=0;i<137;i++){
+      if((i-68)**2+(j-68)**2<65**2&&disc[(137*j+i)*4]<80)covered++;
+    }
+    return {front,all:pixelHash(c),covered};
+  };
+  const left=draw(0),count=allocations,mid=draw(.47),end=draw(1);
+  assert.equal(left.front,mid.front);assert.equal(left.front,end.front);
+  assert.equal(new Set([left.all,mid.all,end.all]).size,3);
+  assert.ok(Math.abs(mid.covered-left.covered)>60||Math.abs(end.covered-left.covered)>60);
+  assert.deepEqual(draw(0),left);assert.equal(allocations,count);
+  assert.equal(o.exit().returnTo,7);
+});
+test('invalid phases, tiny hosts and unknown views fail without losing the session or mutating caller state',()=>{
+  const c=createCanvas(320,240).getContext('2d'),o=createDysonRelayObserver();
+  o.enter(DYSON_RELAY.route,'map');
+  c.globalAlpha=.5;c.translate(9,8);c.shadowBlur=3;c.globalCompositeOperation='lighter';
+  o.observe(c);
+  const initial=pixelHash(c);
+  for(const phase of [NaN,Infinity,-.5,1.01,'0']){
+    assert.throws(()=>o.observe(c,{phase}),RangeError);
+    assert.throws(()=>renderDysonRelay(c,{view:'transit',phase}),RangeError);
+  }
+  assert.throws(()=>o.observe(c,{view:'exit'}),RangeError);
+  assert.throws(()=>o.observe(null),TypeError);
+  assert.throws(()=>o.observe(createCanvas(80,90).getContext('2d')),RangeError);
+  assert.equal(pixelHash(c),initial);
+  assert.ok(Math.abs(c.globalAlpha-.5)<.005);assert.equal(c.getTransform().e,9);
+  assert.equal(c.shadowBlur,3);assert.equal(c.globalCompositeOperation,'lighter');
+  assert.equal(o.exit().returnTo,'map');
+});
+test('unmount is final, clears active control and rejects a late reopen',()=>{
+  const p=page('?view=arrival'), ui=mountDysonRelayPreview(p);
+  ui.dispose();ui.dispose();
+  p.d.get('#enter').event('click');p.win.event('resize');p.win.event('keydown',{key:'Escape'});
+  assert.equal(ui.open(),false);assert.equal(ui.isActive(),false);
+  assert.equal(p.canvas.dataset.view,undefined);
+});
+
+test('the synthetic thermal warning remains visible in clean mode',()=>{
+  const c=createCanvas(390,600).getContext('2d'),o=createDysonRelayObserver();
+  o.enter(DYSON_RELAY.route,0);o.observe(c,{view:'thermal'});
+  const normal=pixelHash(c);o.observe(c,{view:'thermal',clean:true});assert.equal(pixelHash(c),normal);
+  o.exit();
+});
+test('explicit retained targets skip idle copies but never suppress another context or a forced redraw',()=>{
+  const o=createDysonRelayObserver(),a=createCanvas(400,240).getContext('2d'),b=createCanvas(400,240).getContext('2d');
+  let calls=0;
+  const draw=a.drawImage.bind(a);a.drawImage=(...args)=>{calls++;return draw(...args);};
+  assert.ok(o.enter(DYSON_RELAY.route,null));
+  o.observe(a,{retained:true});const frame=pixelHash(a);
+  o.observe(a,{retained:true});assert.equal(calls,1);
+  o.observe(b,{retained:true});assert.equal(pixelHash(b),frame);
+  a.clearRect(0,0,400,240);o.observe(a);assert.equal(pixelHash(a),frame);
+  assert.equal(calls,2);
+  o.observe(a,{retained:true,phase:.3});assert.equal(calls,3);
+  assert.notEqual(pixelHash(a),frame);o.exit();
+});
