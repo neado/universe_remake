@@ -1,0 +1,130 @@
+{
+  "renderer": "isolated headless Chromium / Canvas 2D",
+  "mode": "component render; not native game",
+  "browser": "131.0.6778.0",
+  "build": {
+    "artifact": "atlas-canis-i.html",
+    "bytes": 20350,
+    "sha256": "330f465eb51ab3e133299cfe45d19a11128db49f015e33efd250b88062d42b00"
+  },
+  "route": "atlas-orbit:sir3-i",
+  "externalRequests": [],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "checks": [
+    {
+      "name": "desktop enters exact registered component route; default survey visible",
+      "result": "pass"
+    },
+    {
+      "name": "all seven desktop observation views render, are selectable and have correct identity",
+      "result": "pass"
+    },
+    {
+      "name": "keyboard next and button wrap-around operate",
+      "result": "pass"
+    },
+    {
+      "name": "Escape exits, removes overlay, emits callback and restores launcher focus",
+      "result": "pass"
+    },
+    {
+      "name": "desktop re-entry and visible exit return cleanly",
+      "result": "pass"
+    },
+    {
+      "name": "narrow simulated touch entry, departure view and exit (not real phone)",
+      "result": "pass"
+    },
+    {
+      "name": "unknown route is rejected without mounting",
+      "result": "pass"
+    },
+    {
+      "name": "no external requests or browser errors; eight independent PNG captures and hashes",
+      "result": "pass"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "01-survey.png",
+      "view": "survey",
+      "viewport": {
+        "width": 1000,
+        "height": 680
+      },
+      "bytes": 458002,
+      "sha256": "16dbe69376f0ec5cc0ae9dcc35d7d8ac9c840095b9c01b2c963ebbe51118e771"
+    },
+    {
+      "file": "02-basin.png",
+      "view": "basin",
+      "viewport": {
+        "width": 1000,
+        "height": 680
+      },
+      "bytes": 410328,
+      "sha256": "2ded73f8b33a1404e947351ac8bd4403bfe7504b73bd1cfb442cb14b48320f38"
+    },
+    {
+      "file": "03-limb.png",
+      "view": "limb",
+      "viewport": {
+        "width": 1000,
+        "height": 680
+      },
+      "bytes": 373356,
+      "sha256": "6d1c79ac9acd5d04ac400bc2470ef4b0653d11c96cabd3ad3b9d67e5e0dc6719"
+    },
+    {
+      "file": "04-ringpass.png",
+      "view": "ringpass",
+      "viewport": {
+        "width": 1000,
+        "height": 680
+      },
+      "bytes": 420035,
+      "sha256": "bc9f9ad792fb1f01736d05d5f03bcdd075447369dea84f7b9113e31b766388f2"
+    },
+    {
+      "file": "05-relief.png",
+      "view": "relief",
+      "viewport": {
+        "width": 1000,
+        "height": 680
+      },
+      "bytes": 637263,
+      "sha256": "937dfb30bf6f51ba1f17784cec8f69d5dff115224387887cc7b463b4cfee2c3d"
+    },
+    {
+      "file": "06-scarps.png",
+      "view": "scarps",
+      "viewport": {
+        "width": 1000,
+        "height": 680
+      },
+      "bytes": 466977,
+      "sha256": "d80324cb7c00b50397102498d6359cee7340784cfb4e37cf09ed2afd744195f1"
+    },
+    {
+      "file": "07-shadow.png",
+      "view": "shadow",
+      "viewport": {
+        "width": 1000,
+        "height": 680
+      },
+      "bytes": 393697,
+      "sha256": "5a5697190dd5cc7ab4ba04b6d3df4aa12ec6ddc397c5435831a56e37f210761a"
+    },
+    {
+      "file": "08-depart-narrow.png",
+      "view": "depart",
+      "viewport": {
+        "width": 390,
+        "height": 750
+      },
+      "bytes": 215016,
+      "sha256": "fdd9450fbc9f0c3633a8d9728bfc56c76e887a1d1ccb5e088c77b13e537e3519"
+    }
+  ]
+}
