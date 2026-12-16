@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vega-M2 · 独立观测组件</title>
+<style>
+body { margin:0; color:#e9faff; background:#081721; font:20px system-ui; }
+main { position:fixed; inset:0; display:grid; place-items:center; }
+button { color:inherit; background:#193746; border:1px solid; padding:14px; border-radius:5px; font:inherit; }
+#host:not(:empty) { position:fixed; inset:0; }
+</style>
+</head>
+<body>
+<main><button type="button" id="launch">进入 Vega-M2 观测</button></main>
+<div id="host"></div>
+<script>
+(() => {
+  // src/celestial-observers/vegac-ii/optics.js
+  var target = Object.freeze({
+    systemId: "vega",
+    bodyId: "vega-c",
+    moonId: "vegac-ii",
+    key: "moon:vega:vegac-ii",
+    route: "atlas-orbit:vegac-ii",
+    name: "Vega-M2"
+  });
+  var limits = Object.freeze({ min: 1.12, max: 2.52, minB: 5, maxB: 65 });
+  var clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(x, b));
+  function ease(a, b, x) {
+    const t = clamp((x - a) / (b - a));
+    return t * t * (3 - 2 * t);
+  }
+  function band(r, start, end, feather) {
+    return ease(start, start + feather, r) * (1 - ease(end - feather, end, r));
+  }
+  function normalDepth(r) {
+    if (r < 1.165 || r > 2.448) return 0;
+    const weave = 1 + 0.12 * Math.sin(138 * r + Math.cos(74 * r)) + 0.085 * Math.sin(355 * r) + 0.04 * Math.cos(827 * r);
+    const base = 0.095 * band(r, 1.165, 1.397, 0.026) + 0.42 * band(r, 1.315, 1.358, 6e-3) + 0.63 * band(r, 1.405, 1.729, 0.012) + 0.48 * band(r, 1.546, 1.678, 0.032) + 0.019 * band(r, 1.729, 1.837, 0.011) + 0.27 * band(r, 1.797, 1.812, 3e-3) + 0.37 * band(r, 1.828, 2.241, 0.018) + 0.19 * band(r, 1.91, 2.037, 0.015) + 0.12 * band(r, 2.28, 2.339, 0.011) + 0.037 * band(r, 2.362, 2.448, 0.035);
+    return base * weave * (1 - 0.91 * band(r, 2.067, 2.102, 6e-3)) * (1 - 0.44 * band(r, 1.484, 1.51, 4e-3));
+  }
+  function measure(radius, opening) {
+    if (!Number.isFinite(radius) || !Number.isFinite(opening)) throw new TypeError("Expected finite radius and opening");
+    if (radius < limits.min || radius > limits.max || Math.abs(opening) < limits.minB || Math.abs(opening) > limits.maxB) throw new RangeError("Outside Vega-M2 model domain");
+    const depth = normalDepth(radius);
+    const mu = Math.abs(Math.sin(opening * Math.PI / 180));
+    const transmission = Math.exp(-depth / mu);
+    return { radius, opening, depth, transmission };
+  }
+  function describe(r) {
+    if (r < 1.165 || r > 2.448) return "环外基线";
+    if (r < 1.405) return "内侧尘纱";
+    if (r < 1.729) return "厚实主环";
+    if (r < 1.828) return r >= 1.797 && r <= 1.812 ? "隙中细环" : "主环间隙";
+    if (r < 2.241) return r > 2.067 && r < 2.102 ? "外环狭缝" : "外侧亮带";
+    return "远端薄环";
+  }
+  function projection(width, height, lens, opening, anchor) {
+    const roll = [-13, -23, 17, -34][lens] * Math.PI / 180;
+    const cos = Math.cos(roll), sin = Math.sin(roll);
+    const mu = Math.sin(opening * Math.PI / 180);
+    const radius = Math.min(width, height * 1.72) * [0.161, 0.203, 0.365, 1.03][lens];
+    const x = lens === 0 ? width * 0.433 : lens === 1 ? width * 0.495 : width * 0.56 - anchor * radius * cos;
+    const y = lens === 0 ? height * 0.446 : lens === 1 ? height * 0.5 : height * 0.51 - anchor * radius * sin;
+    const place = (r) => [x + r * radius * cos, y + r * radius * sin];
+    return { x, y, cos, sin, radius, mu, place };
+  }
+
+  // src/celestial-observers/vegac-ii/renderer.js
+  function seeded(initial) {
+    let a = initial;
+    return () => (a = Math.imul(a, 1664525) + 1013904223 >>> 0) / 4294967296;
+  }
+  var random = seeded(10007228);
+  var map = Float32Array.from({ length: 256 * 256 }, () => random() - 0.5);
+  function noise(x, y) {
+    const i = Math.floor(x), j = Math.floor(y);
+    const a = (j & 255) << 8, b = (j + 1 & 255) << 8, l = i & 255, r = i + 1 & 255;
+    x -= i;
+    y -= j;
+    x *= x * (3 - 2 * x);
+    y *= y * (3 - 2 * y);
+    return ((1 - x) * map[a + l] + x * map[a + r]) * (1 - y) + ((1 - x) * map[b + l] + x * map[b + r]) * y;
+  }
+  function fbm(x, y) {
+    return noise(x, y) + 0.51 * noise(2.03 * x - 17, y * 2.07) + 0.28 * noise(x * 4.13, y * 4.22 - 82) + 0.17 * noise(8.3 * x, 8.6 * y) + 0.09 * noise(17 * x, 17 * y) + 0.041 * noise(34 * x, 35 * y);
+  }
+  function halo(ctx, x, y, r, color) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, color);
+    g.addColorStop(1, "transparent");
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  function sky(ctx, w, h, lens) {
+    const rand = seeded(667 + lens);
+    const pw = Math.ceil(w / 3), ph = Math.ceil(h / 3);
+    const layer = document.createElement("canvas");
+    layer.width = pw;
+    layer.height = ph;
+    const c = layer.getContext("2d");
+    const tile = c.createImageData(pw, ph);
+    for (let y = 0, p = 0; y < ph; y++) for (let x = 0; x < pw; x++, p += 4) {
+      const u = x / pw, v = y / ph;
+      const f = fbm(4.2 * u + lens * 7, v * 4.8);
+      const g = fbm(13 * u + f, v * 13 + f);
+      const dust = Math.exp(-13 * (v - 0.94 + u * 0.65 + f * 0.25) ** 2) * Math.max(0, f + 0.66 + g * 0.36) ** 2;
+      const gas = Math.exp(-((u - 0.61) ** 2 * 8 + (v - 0.65) ** 2 * 6));
+      tile.data[p] = 3 + gas * 7 + dust * 16;
+      tile.data[p + 1] = 7 + gas * 16 + dust * 11;
+      tile.data[p + 2] = 16 + gas * 28 + dust * 18;
+      tile.data[p + 3] = 255;
+    }
+    c.putImageData(tile, 0, 0);
+    ctx.drawImage(layer, 0, 0, w, h);
+    const colors = ["#b9d6ff", "#ffffff", "#ffcba4", "#83b6ec"];
+    for (let i = 0; i < w * h / 390; i++) {
+      const x = rand() * w, y = rand() * h, t = rand() ** 8;
+      const r = 0.35 + t * 1.15;
+      ctx.globalAlpha = 0.3 + 0.68 * rand();
+      if (t > 0.94) halo(ctx, x, y, r * 5.3, "#89c8ff59");
+      ctx.fillStyle = colors[Math.floor(rand() * colors.length)];
+      ctx.fillRect(x, y, r, r);
+    }
+    ctx.globalAlpha = 1;
+  }
+  function disk(ctx, w, h, camera) {
+    const { x: cx, y: cy, radius: R, cos, sin, mu } = camera;
+    const k = Math.sqrt(1 - mu ** 2);
+    const sx = -0.84, sy = -0.49, sz = Math.sqrt(1 - sx * sx - sy * sy);
+    const lightDotPole = -k * sy + mu * sz;
+    const image = ctx.getImageData(0, 0, w, h), pixels = image.data;
+    const line = Math.abs(mu);
+    const inv = 1 / R, edge = 2.46 * R;
+    const rand = seeded(5733);
+    for (let y = Math.max(0, Math.floor(cy - edge)); y < Math.min(h, cy + edge); y++) {
+      for (let x = Math.max(0, Math.floor(cx - edge)); x < Math.min(w, cx + edge); x++) {
+        const u = ((x - cx) * cos + (y - cy) * sin) * inv;
+        const v = (-(x - cx) * sin + (y - cy) * cos) * inv;
+        const rr = u * u + v * v, j = (y * w + x) * 4;
+        const rin = v / mu, rz = rin * k;
+        const r = Math.sqrt(u * u + rin * rin);
+        let red = pixels[j], green = pixels[j + 1], blue = pixels[j + 2];
+        if (rr <= 1) {
+          const z = Math.sqrt(1 - rr), lat = -v * k + mu * z;
+          const ndl = sx * u + sy * v + sz * z;
+          let light = Math.max(0, ndl) ** 0.68;
+          const cloud = fbm(u * 4 + z, 14 * lat + u * 0.26);
+          const streak = lat + 0.019 * cloud + 5e-3 * fbm(19 * u, 21 * v);
+          const jet = 0.13 * Math.sin(18 * streak) + 0.08 * Math.sin(49 * streak) + 0.048 * Math.cos(154 * streak + cloud * 5) + 0.03 * Math.sin(297 * streak);
+          const plume = fbm(11 * u, 89 * streak) * 0.14 + fbm(32 * u, 239 * streak) * 0.053;
+          const polar = ease(0.49, 0.99, Math.abs(streak));
+          const albedo = 0.9 + jet + plume;
+          const t = -lat / lightDotPole;
+          if (t > 0 && light > 0 && Math.abs(lightDotPole) > 1e-3) {
+            const sr = Math.sqrt((u + t * sx) ** 2 + (v + t * sy) ** 2 + (z + t * sz) ** 2);
+            light *= 0.14 + 0.86 * Math.exp(-normalDepth(sr) / Math.abs(lightDotPole));
+          }
+          const rim = (1 - z) ** 4 * (0.28 + 0.72 * ease(-0.44, 0.58, ndl));
+          const ambient = 0.25 + 0.75 * albedo;
+          red = 4 + ambient * 3 + (70 + 43 * polar + 86 * (albedo - 0.66)) * light + 103 * rim;
+          green = 11 + ambient * 8 + (199 + 22 * polar) * light * albedo + 159 * rim;
+          blue = 21 + ambient * 18 + (244 - 31 * polar) * light * albedo + 178 * rim;
+        } else if (rr < 1.61) {
+          const scatter = Math.exp(-19 * (rr - 1)) * (0.06 + 0.83 * ease(-0.3, 0.89, sx * u + sy * v));
+          red += 45 * scatter;
+          green += 122 * scatter;
+          blue += 170 * scatter;
+        }
+        if (r > 1.16 && r < 2.45 && (rr > 1 || rz > 0)) {
+          const depth = normalDepth(r), alpha = 1 - Math.exp(-depth / line);
+          const q = u * sx + v * sy + rz * sz;
+          const shadow = q < 0 ? ease(0.92, 1.08, r * r - q * q) : 1;
+          const ridges = Math.sin(1138 * r + 0.7 * Math.sin(62 * r)) + Math.cos(1915 * r);
+          const reflect = (0.12 + 0.88 * shadow) * (0.91 + 0.06 * ridges + 0.14 * (rand() - 0.5));
+          const f = ease(1.42, 2.39, r);
+          red = red * (1 - alpha) + alpha * reflect * (236 - f * 65);
+          green = green * (1 - alpha) + alpha * reflect * (204 + f * 2);
+          blue = blue * (1 - alpha) + alpha * reflect * (163 + f * 78);
+        }
+        pixels[j] = red;
+        pixels[j + 1] = green;
+        pixels[j + 2] = blue;
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+  }
+  function ice(ctx, w, h) {
+    const field = ctx.getImageData(0, 0, w, h), data = field.data;
+    const rand = seeded(9227);
+    const n = Math.ceil(h * 0.67);
+    const top = new Int32Array(w).fill(h);
+    const last = new Float32Array(w);
+    for (let row = n - 1; row >= 0; row--) {
+      const dist = row / n, z = 1 - dist;
+      let prev = 0;
+      for (let x = 0; x < w; x++) {
+        const u = x / w;
+        const a = (u - 0.47) * (3.5 + 5 * z) + 5.8;
+        const b = z * (2.2 + 4 * z);
+        const fold = fbm(a * 0.79 + 16, b * 0.82);
+        const fissure = Math.abs(fbm(a * 1.5, b * 1.25 + fold * 0.88));
+        const crack = Math.exp(-Math.abs(fissure - 0.035) * 39);
+        const signal = 0.55 * fold + 0.35 * fissure + 0.042 * crack + 0.024 * noise(28 * a, 21 * b);
+        const spine = (0.19 + 0.13 * dist) * signal;
+        const yf = h * (0.753 + dist ** 1.67 * 0.495 + spine - 0.08 * Math.cos(u * 4.1 + 0.2) + 0.055 * (u - 0.4) ** 2);
+        const y = Math.floor(yf);
+        const dx = yf - prev, dz = last[x] - yf;
+        prev = yf;
+        last[x] = yf;
+        if (y >= h || y >= top[x]) continue;
+        const end = top[x];
+        top[x] = Math.max(0, y);
+        const shade = clamp((0.29 - 1.45 * dx - 0.14 * dz) / Math.sqrt(1 + dx ** 2 + 0.14 * dz ** 2));
+        const glint = shade * (1 - crack * 0.46) * (0.78 + 0.13 * fold - 0.24 * dist);
+        for (let yy = top[x]; yy < end; yy++) {
+          const p = (yy * w + x) * 4, grit = 0.9 + 0.2 * rand();
+          data[p] = 5 + (21 * z + 164 * glint) * grit;
+          data[p + 1] = 12 + (35 * z + 192 * glint) * grit;
+          data[p + 2] = 19 + (53 * z + 198 * glint) * grit;
+        }
+      }
+    }
+    ctx.putImageData(field, 0, 0);
+  }
+  function renderField(canvas, { lens, opening, anchor }) {
+    const w = canvas.width, h = canvas.height;
+    const ctx = canvas.getContext("2d", { alpha: false, willReadFrequently: true });
+    const camera = projection(w, h, lens, opening, anchor);
+    sky(ctx, w, h, lens);
+    disk(ctx, w, h, camera);
+    if (lens === 0) ice(ctx, w, h);
+    return camera;
+  }
+  function renderStar(canvas, camera, { radius, transmission }) {
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const [x, y] = camera.place(radius);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(clamp(canvas.width / 1250, 0.77, 1.4), clamp(canvas.width / 1250, 0.77, 1.4));
+    ctx.globalCompositeOperation = "lighter";
+    ctx.globalAlpha = Math.sqrt(transmission);
+    halo(ctx, 0, 0, 50, "#ffad525c");
+    halo(ctx, 0, 0, 18, "#ffde8ed0");
+    ctx.fillStyle = "#fff6c9";
+    for (let i = 0; i < 4; i++) {
+      ctx.rotate(Math.PI / 2);
+      ctx.beginPath();
+      ctx.moveTo(0, -1.25);
+      ctx.lineTo(36 * (i % 2 ? 0.65 : 1), 0);
+      ctx.lineTo(0, 1.25);
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+    ctx.strokeStyle = "#f9dba4";
+    ctx.lineWidth = 1.25;
+    ctx.shadowColor = "#020817";
+    ctx.shadowBlur = 3;
+    for (let i = 0; i < 4; i++) {
+      const t = (i + 0.5) * Math.PI / 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 28, t - 0.31, t + 0.31);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // src/celestial-observers/vegac-ii/style.js
+  var style = `
+:host { color-scheme:dark; color:#eff8fb; background:#040b13; font:15px/1.4 system-ui,"Noto Sans CJK SC",sans-serif; }
+* { box-sizing:border-box; }
+section { width:100%; height:100%; min-height:550px; display:flex; flex-direction:column; container-type:inline-size; }
+.stage { flex:1 0 318px; position:relative; isolation:isolate; background:#050b14; overflow:hidden; }
+.stage canvas { width:100%; height:100%; position:absolute; inset:0; }
+header,.lower,.line,.sides,.shortcuts,.lens { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+header,.lower { position:absolute; width:100%; padding:22px clamp(18px,4cqw,74px); }
+header { top:0; align-items:flex-start; background:linear-gradient(#030812b8,transparent); }
+.lower { bottom:0; align-items:center; background:linear-gradient(transparent,#030812aa); }
+small,.label { font:12px/1.4 monospace; letter-spacing:0.12em; color:#abe3ea; }
+h2 { margin:6px 0; font:500 clamp(22px,2.4cqw,36px)/1.12 "Noto Serif CJK SC",serif; letter-spacing:0.09em; text-shadow:0 2px 9px #000; }
+button { font:inherit; letter-spacing:0.035em; color:#b7cbd6; background:none; border:none; border-radius:6px; padding:8px 13px; cursor:pointer; min-height:38px; touch-action:manipulation; }
+button:hover { color:white; background:#8fc8e21f; }
+button:focus-visible,input:focus-visible { outline:2px solid #ffcf92; outline-offset:3px; }
+#exit { background:#08172294; color:#e2f0f1; font-size:14px; border:1px solid #deedf33d; }
+#exit span { margin-left:9px; color:#fece91; }
+.lens,.sides { background:#07101ee6; border:1px solid #d9f3ff36; border-radius:9px; padding:3px; gap:0; }
+.lens button,.sides button { flex:1; white-space:nowrap; }
+button[aria-pressed="true"] { color:#071721; background:#c2e9ed; font-weight:600; }
+.label { color:#eddcbd; letter-spacing:0.02em; font:13px/1.5 system-ui,sans-serif; text-shadow:0 1px 5px #000; }
+.console { display:grid; grid-template-columns:0.75fr 2fr 1fr; gap:14px clamp(20px,4cqw,66px); padding:22px clamp(18px,4cqw,74px) max(14px, env(safe-area-inset-bottom)); background:linear-gradient(120deg,#0c1d2b,#071019 70%); border-top:1px solid #95adbd38; }
+.reading,.track,.angle { min-width:0; }
+.reading small { color:#b4c6cf; letter-spacing:0.06em; }
+output { display:block; font:clamp(34px,3.6cqw,52px)/1.22 "DejaVu Sans",sans-serif; letter-spacing:-.06em; color:#ffdb9f; font-variant-numeric:tabular-nums; }
+.depth { font-size:13px; color:#aec2cd; }
+.depth b,.line b,#radial { color:#abe3ea; font:15px monospace; }
+#pin { margin-top:9px; font-size:13px; color:#f2d6a6; border:1px solid #fae3ad66; }
+.line { font-size:15px; min-height:21px; }
+.line strong { font-weight:500; }
+.graph { height:66px; position:relative; margin:9px 0 7px; }
+#plot,#radius { position:absolute; width:100%; height:100%; inset:0; }
+input { cursor:pointer; accent-color:#d0eef2; width:100%; margin:0; }
+#radius { appearance:none; background:transparent; touch-action:pan-y; }
+#radius::-webkit-slider-thumb { appearance:none; width:8px; background:transparent; height:55px; }
+#radius::-moz-range-thumb { border:0; width:8px; background:transparent; height:55px; }
+#opening { height:66px; margin:9px 0 4px; }
+.sides { padding:2px; }
+.sides button { padding:5px 12px; min-height:33px; }
+.shortcuts button { padding:4px 12px; font-size:14px; min-height:36px; border:1px solid #9ac5d529; background:#7cc5e109; }
+.shortcuts button[aria-pressed="true"] { background:#ffdc9e17; border-color:#eccf9273; color:#f5d094; }
+.hint { grid-column:1/-1; border-top:1px solid #95adbd24; color:#b1c4d2; padding-top:11px; font-size:13px; }
+@container (max-width:700px) {
+  header,.lower { padding:16px 14px; }
+  small { font-size:10px; }
+  #exit { padding:5px 9px; font-size:12px; }
+  #exit span { margin-left:3px; }
+  .lower { flex-direction:column-reverse; gap:7px; align-items:flex-start; }
+  .lens { width:100%; }
+  .lens button { font-size:14px; padding:8px; }
+  .label { font-size:11px; }
+  .console { grid-template-columns:1fr 1.18fr; gap:12px 16px; padding:14px; }
+  .track { grid-row:1; grid-column:1/-1; }
+  .graph { height:47px; margin:6px 0; }
+  .shortcuts button { flex:1; padding:4px; }
+  .line { font-size:14px; }
+  #opening { height:39px; margin:5px 0 6px; }
+  #pin { min-height:33px; padding:4px 11px; margin-top:6px; }
+  .hint { font-size:12px; min-height:43px; padding-top:7px; }
+  .depth,.depth b { font-size:12px; }
+  .sides button { padding:5px 6px; min-height:33px; font-size:13px; }
+}
+`;
+
+  // src/celestial-observers/vegac-ii/index.js
+  var pct = (value) => (100 * value).toFixed(1) + "%";
+  var radii = [2.475, 2.084, 1.771, 1.604];
+  var lensNames = ["冰原", "全环", "环缘", "微隙"];
+  function template() {
+    return `<style>${style}</style>
+    <section aria-label="Vega-M2 环掩星观测仪">
+      <div class="stage">
+        <canvas id="field" aria-hidden="true"></canvas>
+        <canvas id="star" aria-hidden="true"></canvas>
+        <header>
+          <div class="title">
+            <small>VEGA-M2 &nbsp; / &nbsp; ORBITAL OPTICS</small>
+            <h2>星光穿过冰环</h2>
+          </div>
+          <button type="button" id="exit" aria-label="退出观测">退出观测 <span>×</span></button>
+        </header>
+        <div class="lower">
+          <div class="lens" role="group" aria-label="构图">
+            ${lensNames.map((name, n) => `<button type="button" data-lens="${n}">${name}</button>`).join("")}
+          </div>
+          <span class="label">Vega c / Vega-M2 · 虚构系统</span>
+        </div>
+      </div>
+      <div class="console">
+        <div class="reading">
+          <small>背景星透射率 · 模型</small>
+          <output id="transmission" for="radius opening"></output>
+          <div class="depth">法向光深 <b id="tau"></b></div>
+          <button type="button" id="pin">记下读数</button>
+        </div>
+        <div class="track">
+          <div class="line"><strong id="zone"></strong><span id="radial"></span></div>
+          <div class="graph">
+            <canvas id="plot" aria-hidden="true"></canvas>
+            <input id="radius" type="range" aria-label="沿环半径移动背景星" min="1120" max="2520" step="1">
+          </div>
+          <div class="shortcuts" role="group" aria-label="测光位置">
+            ${["主环", "环隙", "狭缝", "环外"].map((name, i) => `<button type="button" data-point="${3 - i}">${name}</button>`).join("")}
+          </div>
+        </div>
+        <div class="angle">
+          <div class="line"><label for="opening">环面张角</label><b id="degrees"></b></div>
+          <input id="opening" type="range" min="5" max="65" step="1" aria-label="视线与环面夹角绝对值">
+          <div class="sides" role="group" aria-label="模拟观测侧">
+            <button type="button" data-side="1">北侧</button>
+            <button type="button" data-side="-1">南侧</button>
+          </div>
+        </div>
+        <div class="hint" aria-live="polite" id="hint"></div>
+      </div>
+    </section>`;
+  }
+  function plot(canvas, reading, pinned) {
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.round(rect.width)), h = Math.max(1, Math.round(rect.height));
+    const d = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(w * d);
+    canvas.height = Math.round(h * d);
+    const ctx = canvas.getContext("2d");
+    ctx.scale(d, d);
+    const dx = (r) => (r - limits.min) / (limits.max - limits.min) * (w - 8) + 4;
+    const dy = (t) => h - 5 - t * (h - 10);
+    ctx.strokeStyle = "#46617473";
+    for (const t of [0, 0.5, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(4, dy(t));
+      ctx.lineTo(w - 4, dy(t));
+      ctx.stroke();
+    }
+    const gradient = ctx.createLinearGradient(0, 4, 0, h);
+    gradient.addColorStop(0, "#71e0ee40");
+    gradient.addColorStop(1, "#7cc9e300");
+    const curve = new Path2D();
+    for (let i = 0; i <= 840; i++) {
+      const r = clamp(limits.min + i / 840 * (limits.max - limits.min), limits.min, limits.max);
+      const point = measure(r, reading.opening);
+      curve.lineTo(dx(r), dy(point.transmission));
+    }
+    ctx.lineWidth = 1.35;
+    ctx.strokeStyle = "#9de7ec";
+    ctx.stroke(curve);
+    curve.lineTo(w - 4, h);
+    curve.lineTo(4, h);
+    ctx.fillStyle = gradient;
+    ctx.fill(curve);
+    for (const point of [pinned, reading]) {
+      if (!point) continue;
+      const x = dx(point.radius), y = dy(point.transmission);
+      ctx.strokeStyle = ctx.fillStyle = point === reading ? "#ffd495" : "#e8e6f5";
+      ctx.setLineDash(point === reading ? [] : [2, 3]);
+      ctx.beginPath();
+      ctx.moveTo(x, 1);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x, y, 3.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  function mountVegaM2(host2, { onExit = () => {
+  } } = {}) {
+    if (!(host2 instanceof HTMLElement) || typeof onExit !== "function") throw new TypeError("Expected an HTML host and exit callback");
+    const restore = document.activeElement;
+    const root = document.createElement("div");
+    root.style.cssText = "width:100%;height:100%;display:block;overflow:auto";
+    const view = root.attachShadow({ mode: "open" });
+    view.innerHTML = template();
+    host2.append(root);
+    const get = (id) => view.getElementById(id);
+    const stage = view.querySelector(".stage");
+    const state = { radius: 2.475, opening: 25, lens: 0, anchor: 1.78 };
+    let camera, pinned, disposed = false, frame, idle;
+    const snapshot = () => ({ ...measure(state.radius, state.opening), lens: state.lens, pinned: pinned && { ...pinned } });
+    const abort = new AbortController();
+    const listen = (el, type, fn) => el.addEventListener(type, fn, { signal: abort.signal });
+    const redraw = () => {
+      if (disposed) return;
+      const bounds = stage.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const scale = Math.min(window.devicePixelRatio || 1, 1620 / bounds.width, 1150 / bounds.height);
+      for (const canvas of [get("field"), get("star")]) {
+        canvas.width = Math.max(1, Math.round(bounds.width * scale));
+        canvas.height = Math.max(1, Math.round(bounds.height * scale));
+      }
+      camera = renderField(get("field"), state);
+      update();
+    };
+    const schedule = () => {
+      clearTimeout(idle);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(redraw);
+    };
+    const update = () => {
+      const reading = measure(state.radius, state.opening);
+      get("radius").value = Math.round(state.radius * 1e3);
+      get("opening").value = Math.abs(state.opening);
+      get("zone").textContent = describe(state.radius);
+      get("radial").textContent = state.radius.toFixed(3) + " Rₚ";
+      get("radius").setAttribute("aria-valuetext", describe(state.radius) + "，母星半径的 " + state.radius.toFixed(3) + " 倍");
+      get("opening").setAttribute("aria-valuetext", Math.abs(state.opening) + " 度");
+      get("transmission").textContent = pct(reading.transmission);
+      get("tau").textContent = reading.depth.toFixed(3);
+      get("degrees").textContent = (state.opening > 0 ? "+" : "−") + Math.abs(state.opening) + "°";
+      for (const btn of view.querySelectorAll("[data-lens]")) btn.setAttribute("aria-pressed", String(+btn.dataset.lens === state.lens));
+      for (const btn of view.querySelectorAll("[data-side]")) btn.setAttribute("aria-pressed", String(+btn.dataset.side === Math.sign(state.opening)));
+      for (const btn of view.querySelectorAll("[data-point]")) btn.setAttribute("aria-pressed", String(radii[+btn.dataset.point] === state.radius));
+      get("pin").textContent = pinned ? "清除对照" : "记下读数";
+      let hint = "拖动曲线上的金线，让背景星穿过不同环带。试着对比主环和环隙。";
+      if (pinned) {
+        const delta = (reading.transmission - pinned.transmission) * 100;
+        hint = `对照：${describe(pinned.radius)} ${pinned.radius.toFixed(3)} Rₚ，${pinned.opening}°，透射率 ${pct(pinned.transmission)}。当前相差 ${delta >= 0 ? "+" : ""}${delta.toFixed(1)} 个百分点。`;
+      }
+      get("hint").textContent = hint;
+      plot(get("plot"), reading, pinned);
+      if (camera) renderStar(get("star"), camera, reading);
+    };
+    const move = (radius) => {
+      state.radius = radius;
+      if (state.lens === 3 && Math.abs(state.anchor - radius) > 0.31) {
+        state.anchor = radius;
+        schedule();
+      } else update();
+    };
+    const ro = new ResizeObserver(schedule);
+    ro.observe(stage);
+    listen(get("radius"), "input", (event) => move(+event.target.value / 1e3));
+    listen(get("opening"), "input", (event) => {
+      state.opening = Math.sign(state.opening) * +event.target.value;
+      update();
+      clearTimeout(idle);
+      idle = setTimeout(schedule, 120);
+    });
+    listen(get("opening"), "change", schedule);
+    listen(get("pin"), "click", () => {
+      pinned = pinned ? null : measure(state.radius, state.opening);
+      update();
+    });
+    for (const btn of view.querySelectorAll("[data-lens]")) listen(btn, "click", () => {
+      state.lens = +btn.dataset.lens;
+      state.anchor = state.lens === 3 ? state.radius : 1.78;
+      schedule();
+    });
+    for (const btn of view.querySelectorAll("[data-side]")) listen(btn, "click", () => {
+      state.opening = +btn.dataset.side * Math.abs(state.opening);
+      schedule();
+    });
+    for (const btn of view.querySelectorAll("[data-point]")) listen(btn, "click", () => move(radii[+btn.dataset.point]));
+    function dispose() {
+      if (disposed) return;
+      disposed = true;
+      ro.disconnect();
+      abort.abort();
+      clearTimeout(idle);
+      cancelAnimationFrame(frame);
+      root.remove();
+      if (restore instanceof HTMLElement && restore.isConnected) restore.focus({ preventScroll: true });
+    }
+    function exit() {
+      if (disposed) return;
+      const final = snapshot();
+      dispose();
+      onExit(final);
+    }
+    listen(view, "keydown", (event) => {
+      event.stopPropagation();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        exit();
+      }
+    });
+    listen(view, "keyup", (event) => event.stopPropagation());
+    listen(get("exit"), "click", exit);
+    update();
+    schedule();
+    get("exit").focus({ preventScroll: true });
+    return { snapshot, exit, dispose };
+  }
+
+  // tools/celestial-tests/vegac-ii/preview.js
+  var launch = document.querySelector("#launch");
+  var host = document.querySelector("#host");
+  launch.addEventListener("click", () => {
+    launch.focus();
+    mountVegaM2(host, { onExit: () => {
+      launch.closest("main").inert = false;
+      launch.focus();
+    } });
+    launch.closest("main").inert = true;
+  });
+})();
+</script>
+</body>
+</html>
