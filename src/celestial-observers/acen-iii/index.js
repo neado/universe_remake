@@ -53,6 +53,23 @@ for(let i=0;i<72;i++){
 }
 export const ACEN_III_FEATURE_COUNT = craters.length;
 
+// A crater that passes the original chord check must lie inside this conservative
+// axis-aligned extent. Grid buckets retain catalog order and don't approximate shading.
+const GRID = 8;
+const CHORD_LIMIT_SQ = 2.82;
+const GRID_EPSILON = 1e-9;
+const cell = v => clamp(Math.floor((v+1)*(GRID/2)),0,GRID-1);
+const bucket = (x,y,z) => ((x*GRID+y)*GRID+z);
+const craterGrid = Array.from({length:GRID**3},()=>[]);
+for(const f of craters){
+  const [cx,cy,cz,size]=f;
+  const extent=Math.sqrt(CHORD_LIMIT_SQ)*size+GRID_EPSILON;
+  for(let x=cell(cx-extent);x<=cell(cx+extent);x++)
+    for(let y=cell(cy-extent);y<=cell(cy+extent);y++)
+      for(let z=cell(cz-extent);z<=cell(cz+extent);z++)
+        craterGrid[bucket(x,y,z)].push(f);
+}
+
 function field(x,y,z, gradient) {
   // Directional frequencies intentionally evaluated in 3D for seam-free albedo.
   const f1=Math.sin(7.1*x+8.7*y+5.4*z), f2=Math.sin(-13.2*x+9.5*y+11.7*z);
@@ -66,9 +83,10 @@ function field(x,y,z, gradient) {
     dx=7.1*a-13.2*b+23.6*c+40.4*d;dy=8.7*a+9.5*b-11.8*c+23.4*d;dz=5.4*a+11.7*b+15.1*c-36.7*d;
   }
   let alb=.480+.046*f1+.032*f2+.018*f3+.016*f4+.013*f5+.01*f6;
-  for(const [cx,cy,cz,size,depth,bright,rings] of craters){
+  const nearby=craterGrid[bucket(cell(x),cell(y),cell(z))];
+  for(const [cx,cy,cz,size,depth,bright,rings] of nearby){
     const q=2*(1-(x*cx+y*cy+z*cz))/(size*size);
-    if(q>2.82)continue;
+    if(q>CHORD_LIMIT_SQ)continue;
     const r=Math.sqrt(Math.max(0,q));
     const bowl=r<1 ? (1-r*r)**2 : 0;
     const p=(r-1)*7.8, rim=Math.exp(-p*p);
@@ -104,6 +122,14 @@ function axes(v){
   const u=[Math.cos(l),0,-Math.sin(l)], t=[-Math.sin(l)*Math.sin(p),Math.cos(p),-Math.cos(l)*Math.sin(p)];
   const z=[Math.sin(l)*Math.cos(p),Math.sin(p),Math.cos(l)*Math.cos(p)];
   return [u.map((x,i)=>x*c+t[i]*s),t.map((x,i)=>x*s-t[i]*c),z];
+}
+
+function makeScratchCanvas(owner,w,h){
+  const scratch=owner.ownerDocument?.createElement('canvas') ??
+    (typeof OffscreenCanvas!=='undefined' ? new OffscreenCanvas(w,h) : null);
+  if(!scratch) throw new TypeError('Canvas factory unavailable');
+  scratch.width=w;scratch.height=h;
+  return scratch;
 }
 
 function body(c,w,h,v,giant){
@@ -151,10 +177,8 @@ function body(c,w,h,v,giant){
     dst[k]=gamma(rgb[0]);dst[k+1]=gamma(rgb[1]);dst[k+2]=gamma(rgb[2]);dst[k+3]=Math.round(255*cover);
   }
   // putImageData does not composite; stage in a transient canvas so edge alpha preserves stars.
-  const scratch=c.canvas.ownerDocument?.createElement('canvas') ??
-    (typeof OffscreenCanvas!=='undefined' ? new OffscreenCanvas(sw,sh) : null);
-  if(!scratch) throw new TypeError('Canvas factory unavailable');
-  scratch.width=sw;scratch.height=sh;scratch.getContext('2d').putImageData(im,0,0);
+  const scratch=makeScratchCanvas(c.canvas,sw,sh);
+  scratch.getContext('2d').putImageData(im,0,0);
   c.drawImage(scratch,left,top);
 }
 
@@ -237,4 +261,35 @@ export function renderAcenIII(ctx, { view='approach' }={}){
     annotations(ctx,w,h,state);
     return state;
   } finally {ctx.restore();}
+}
+
+/**
+ * Optional host-owned observer lifecycle. Render a cached opaque plate when only
+ * the destination changed; keep exactly one (view,width,height,surface owner).
+ * Dispose the cached pixels on exit and call render again on a later entry.
+ */
+export function createAcenIIIObserver(){
+  let last=null;
+  return Object.freeze({
+    render(ctx,{view='approach'}={}){
+      if(!ctx?.canvas||typeof ctx.createImageData!=='function') throw new TypeError('Expected a CanvasRenderingContext2D');
+      const {width,height,ownerDocument}=ctx.canvas;
+      if(width<150||height<150) throw new RangeError('Toliman III canvas is too small');
+      const state=resolveAcenIIIView(view);
+      const owner=ownerDocument??null;
+      if(!last||last.width!==width||last.height!==height||last.state!==state||last.owner!==owner){
+        const canvas=makeScratchCanvas(ctx.canvas,width,height);
+        renderAcenIII(canvas.getContext('2d'),{view:state.id});
+        last={state,width,height,owner,canvas};
+      }
+      ctx.save();
+      try{
+        ctx.setTransform(1,0,0,1,0,0);
+        ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+        ctx.drawImage(last.canvas,0,0);
+      } finally {ctx.restore();}
+      return state;
+    },
+    dispose(){last=null;},
+  });
 }

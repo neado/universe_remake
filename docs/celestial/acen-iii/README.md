@@ -15,6 +15,13 @@
 - 独立交互页：从仓库目录运行静态服务器，打开 `tools/celestial-tests/acen-iii/preview.html?target=atlas-orbit%3Aacen-iii`（加 `&plate=1&view=relief` 仅保留证据画板）。可逐个切换视角、Esc 退出，之后重新进入。该退出只影响独立预览，不代替宿主恢复逻辑。
 - 只触及该目标的 `src/celestial-observers/acen-iii/`、`tools/celestial-tests/acen-iii/`、`docs/celestial/acen-iii/`；共享页面未修改，尚未走原生游戏入口。本轮无原生游戏截图。
 
+
+### 重绘接口与性能
+
+宿主建议为每次观察会话创建一个 `createAcenIIIObserver()`，保留该实例并调用 `observer.render(ctx, { view })`；退出调用 `observer.dispose()` 释放缓存，再由宿主恢复来源视图。缓存最多保留一幅画板，画面、尺寸或 Canvas 文档改变会重建。重绘仍会把画面画回目标画布，因此宿主清屏后可安全再调用；不要把 1.55 ms 的缓存拷贝当整机帧率。旧 `renderAcenIII(ctx, { view })` 继续作为无需生命周期管理的一次性接口。
+
+云端同一进程 1280×720 盆地画面五轮中位数：旧版直绘 1,584 ms，优化后未缓存 197 ms，命中缓存 1.55 ms。保守地貌网格只跳过不可能影响像素的撞击坑；八张原始 WebP 及 RGBA 和 390×620 窄屏重绘/释放后重开像素均保持一致。见 [性能验证](performance.json)，不是浏览器原生游戏验收。
+
 ## 八张独立画面
 
 以下是相同提交渲染器、不同独立视角实际绘制的 1280×720 原始 WebP。它们是组件画面，不是原生游戏截图、天文观测或手机实拍。每张图的最终原始字节 SHA-256、渲染器 SHA-256、冻结基准和领单记录均在 [manifest.json](manifest.json)。
@@ -28,4 +35,4 @@
 7. [南极巡视](evidence/polar.webp)
 8. [远离合相](evidence/recession.webp)
 
-云端 Node 验证 3 项通过：身份/入口与范围；程序形貌确定性、经度接缝与表面跨度；八个真实像素缓冲区彼此不同，且有透明盘缘、窄屏渲染差异与最小画布错误路径。`node --test tools/celestial-tests/acen-iii/probe.test.mjs`。有 `@napi-rs/canvas` 的环境可运行 `node tools/celestial-tests/acen-iii/render-evidence.mjs <独立输出目录>` 重新导出，字体和编码器版本差异可影响帧 SHA。浏览器预览交互、原生游戏入口以及宿主退出/恢复仍待集成验收。
+云端 Node 验证 4 项通过：身份/入口与范围；程序形貌确定性、经度接缝与表面跨度；八个真实像素缓冲区彼此不同，且有透明盘缘、窄屏渲染差异与最小画布错误路径；单画板缓存命中、视角与尺寸改变及释放重绘。`node --test tools/celestial-tests/acen-iii/probe.test.mjs`。有 `@napi-rs/canvas` 的环境可运行 `node tools/celestial-tests/acen-iii/render-evidence.mjs <独立输出目录>` 重新导出，字体和编码器版本差异可影响帧 SHA。浏览器预览交互、原生游戏入口以及宿主退出/恢复仍待集成验收。

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { ACEN_III, ACEN_III_FEATURE_COUNT, ACEN_III_VIEWS, renderAcenIII, resolveAcenIIIView, sampleAcenIII } from '../../../src/celestial-observers/acen-iii/index.js';
+import { ACEN_III, ACEN_III_FEATURE_COUNT, ACEN_III_VIEWS, createAcenIIIObserver, renderAcenIII, resolveAcenIIIView, sampleAcenIII } from '../../../src/celestial-observers/acen-iii/index.js';
 
 test('stable exact route, parent and scope', () => {
   assert.equal(ACEN_III.id, 'acen-iii');
@@ -63,4 +63,35 @@ test('eight camera/lighting views draw real, distinct nonempty pixel buffers', (
   assert.deepEqual(pixelsFor('approach'),rs[0]);
   assert.notEqual(pixelsFor('approach',240,480).hash,rs[0].hash);
   assert.throws(()=>renderAcenIII(offscreenRecorder(120,100).ctx),RangeError);
+});
+
+
+test('observer reuses one plate, redraws a cleared target, invalidates on view/size and release', () => {
+  let bodies=0, plates=0, composites=0;
+  const noop=()=>{};
+  const grad=()=>({addColorStop:noop});
+  const doc={createElement(){return canvas(0,0);}};
+  function canvas(width,height) {
+    const c={width,height,ownerDocument:doc};
+    const ctx={canvas:c, createImageData(w,h){bodies++;return {data:new Uint8ClampedArray(w*h*4),width:w,height:h};},
+      putImageData:noop, save:noop, restore:noop, setTransform:noop,
+      createLinearGradient:grad, createRadialGradient:grad, fillRect:noop,
+      drawImage(){if(c===target)composites++;}, beginPath:noop, moveTo:noop, lineTo:noop, stroke:noop,
+      fillText(){plates++;}, measureText(s){return {width:s.length*6};}};
+    c.getContext=()=>ctx;
+    return c;
+  }
+  const target=canvas(260,180);
+  const ctx=target.getContext('2d');
+  const observer=createAcenIIIObserver();
+  assert.equal(observer.render(ctx,{view:'approach'}).id,'approach');
+  assert.equal(bodies,2);assert.ok(plates>0);assert.equal(composites,1);
+  const initialPlates=plates;
+  observer.render(ctx,{view:'approach'});
+  assert.equal(bodies,2);assert.equal(plates,initialPlates);assert.equal(composites,2);
+  observer.render(ctx,{view:'basin'});assert.equal(bodies,3);
+  target.height=190;
+  observer.render(ctx,{view:'basin'});assert.equal(bodies,4);
+  observer.dispose();
+  observer.render(ctx,{view:'basin'});assert.equal(bodies,5);assert.equal(composites,5);
 });

@@ -79,5 +79,12 @@
       "sha256": "0f080a4aec4a84089a5fcb155066e286a29bbfe7183378f11b461e87a6e02530",
       "bytes": 52892
     }
-  ]
+  ],
+  "compatibilityRegression": {
+    "rendererSha256": "9c46831c22430871c4078efe12a323afe07d73bc19f3d22b7bff77853bf932c9",
+    "baselineCommit": "48c6b4da3f79d0bf18da1d57382a3b4252544e53c64e569439f7517be027d235",
+    "testCount": 4,
+    "imageByteMatches": 8,
+    "details": "performance.json"
+  }
 }

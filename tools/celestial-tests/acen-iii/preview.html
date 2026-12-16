@@ -24,7 +24,7 @@ aside{max-width:36rem;padding:2rem}
 <main id="observer"><figure><canvas id="plate" width="1280" height="720" aria-label="Fictional Toliman III observation component"></canvas></figure><nav aria-label="Camera views" id="buttons"></nav></main>
 <aside id="closed" hidden><h1>Observation closed</h1><p>Component-only exit. The integrated game must restore its originating view.</p><button id="again">Reopen Toliman III</button></aside>
 <script type="module">
-import {ACEN_III,ACEN_III_VIEWS,renderAcenIII} from '../../../src/celestial-observers/acen-iii/index.js';
+import {ACEN_III,ACEN_III_VIEWS,createAcenIIIObserver} from '../../../src/celestial-observers/acen-iii/index.js';
 const q=new URLSearchParams(location.search), canvas=document.querySelector('#plate'), bar=document.querySelector('#buttons');
 const target=q.get('target') ?? ACEN_III.route;
 if(target!==ACEN_III.route) throw Error('This preview only accepts '+ACEN_III.route);
@@ -34,11 +34,14 @@ const bounds=()=>({w:Math.min(1800,Math.max(320,window.innerWidth)),h:Math.min(1
 let pick=ACEN_III_VIEWS.some(v=>v.id===q.get('view'))?q.get('view'):ACEN_III_VIEWS[0].id;
 const observer=document.querySelector('#observer'), closed=document.querySelector('#closed');
 const buttons=new Map();
+const renderer=createAcenIIIObserver();
 function paint(id=pick){
   pick=id;
   const {w,h}=bounds();
-  canvas.width=w;canvas.height=h;
-  const view=renderAcenIII(canvas.getContext('2d'),{view:id});
+  if(canvas.width===w&&canvas.height===h&&canvas.dataset.state==='rendered'&&canvas.dataset.camera===id)return;
+  if(canvas.width!==w)canvas.width=w;
+  if(canvas.height!==h)canvas.height=h;
+  const view=renderer.render(canvas.getContext('2d'),{view:id});
   canvas.dataset.camera=view.id;canvas.dataset.state='rendered';
   canvas.setAttribute('aria-label','Fictional Toliman III observation component: '+view.heading);
   for(const [k,b] of buttons)b.setAttribute('aria-pressed',String(id===k));
@@ -46,7 +49,7 @@ function paint(id=pick){
 function toggle(open){
   observer.hidden=!open;closed.hidden=open;
   if(open){paint();buttons.get(pick)?.focus();}
-  else{document.querySelector('#again').focus();}
+  else{renderer.dispose();delete canvas.dataset.state;document.querySelector('#again').focus();}
 }
 for(const v of ACEN_III_VIEWS){
   const b=document.createElement('button');b.type='button';b.textContent=v.heading;
