@@ -1,0 +1,88 @@
+{
+  "kind": "standalone-component",
+  "build": "bb3f8a6b213c633294379918d501c2f63eecc92958fa3ba44df2af9c58ec7643",
+  "version": "138.0.7204.0",
+  "frames": [
+    {
+      "file": "01-ice-shelf.png",
+      "width": 1366,
+      "height": 840,
+      "lens": "冰原",
+      "opening": 25,
+      "radius": 2.475,
+      "transmission": 1,
+      "sha256": "d71360db1dedcd3c1654abbc522bfb0390674e35e84be90f0bdf5cdc27ea8fd7"
+    },
+    {
+      "file": "02-main-band.png",
+      "width": 1366,
+      "height": 840,
+      "lens": "全环",
+      "opening": 25,
+      "radius": 1.604,
+      "transmission": 0.06105154917855694,
+      "sha256": "0568c3fe7a231729aad35361f4f44e082b2fb043cdf8127da18056ee1a23253d"
+    },
+    {
+      "file": "03-wide-gap.png",
+      "width": 1366,
+      "height": 840,
+      "lens": "环缘",
+      "opening": 25,
+      "radius": 1.771,
+      "transmission": 0.9533784747000921,
+      "sha256": "0bf1bb3766c628b217d754fcfcce991d3d47bedb5b1d30ee9e2611cd5734cbe5"
+    },
+    {
+      "file": "04-grazing.png",
+      "width": 1366,
+      "height": 840,
+      "lens": "全环",
+      "opening": 7,
+      "radius": 2.084,
+      "transmission": 0.7989093132124679,
+      "sha256": "3039816508505e80ef043feb4a557ada72a8f5dcebf0c1b426ca941c3f14fe0c"
+    },
+    {
+      "file": "05-double-edge.png",
+      "width": 1366,
+      "height": 840,
+      "lens": "微隙",
+      "opening": 46,
+      "radius": 2.084,
+      "transmission": 0.9626785322252545,
+      "sha256": "6b1ddb64f3b81d146e4c393b87b6dd3d7d7c92a8063d4aba17c5c87829189891"
+    },
+    {
+      "file": "06-southern.png",
+      "width": 1366,
+      "height": 840,
+      "lens": "环缘",
+      "opening": -51,
+      "radius": 1.604,
+      "transmission": 0.21860094463259186,
+      "sha256": "700a1f3df85f8e013afc2354ee8a7a9927911949ddc154274ad6c237648b7e29"
+    },
+    {
+      "file": "07-polar-touch.png",
+      "width": 390,
+      "height": 844,
+      "lens": "全环",
+      "opening": 61,
+      "radius": 1.771,
+      "transmission": 0.9771943909946683,
+      "sha256": "8d25cdd66e0a566406ca87319b7a4c2129ac14bbaea816c8d06357365a0fd8e3"
+    },
+    {
+      "file": "08-outer-filaments.png",
+      "width": 820,
+      "height": 860,
+      "lens": "微隙",
+      "opening": -8,
+      "radius": 2.475,
+      "transmission": 1,
+      "sha256": "92e92aaafa089169d6a17d3f778f6c4ea4c0ebf9af2d042578024aba59e82d89"
+    }
+  ],
+  "errors": []
+}

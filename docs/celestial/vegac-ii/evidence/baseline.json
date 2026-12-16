@@ -1,0 +1,66 @@
+{
+  "kind": "native-baseline-only",
+  "integratedObserver": false,
+  "version": "138.0.7204.0",
+  "route": "atlas-orbit:vegac-ii",
+  "entry": "moon:vega:vegac-ii",
+  "files": {
+    "index.html": "b2bb23252d5506cee03f50761e45fd65c5d2a9496973079aadc54efe40963220",
+    "app.js": "7b03ca794b706bc5c22ad38c876a84befbcd355c7231361dfb803ad409b7c550",
+    "app.css": "084fce12cea11d02afb0a3ef96aeb1f124f7b391f00ba8aa589397d32e21c75c"
+  },
+  "steps": [
+    {
+      "step": "selected",
+      "location": "织女星 · Vega 碎屑盘系 · Vega-M2",
+      "detail": "Vega-M2Vega c · 碎屑清道冰巨星 的天然卫星 · 教学示意卫星轨道和球体半径经过视觉比例调整。",
+      "moon": "vegac-ii",
+      "app": "solar-mode",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "focus": "voyage-open",
+      "sha256": "fac9330f24c30e0693c35ab033c034145e4c3046541d46bc5ee3075dfd9ec045",
+      "archived": false,
+      "omitReason": "Selection and return have the same subject; only return.png is included."
+    },
+    {
+      "step": "orbit",
+      "location": "Vega-M2 超级近轨",
+      "detail": "Vega-M2Vega c · 碎屑清道冰巨星 的天然卫星 · 教学示意卫星轨道和球体半径经过视觉比例调整。",
+      "moon": "vegac-ii",
+      "app": "flight-mode",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "focus": "BUTTON",
+      "file": "orbit.png",
+      "sha256": "61ebc2f72e914bc618094efce3ed91f1c551a635be575550cefc65bddd6a2060"
+    },
+    {
+      "step": "observe",
+      "location": "Vega-M2 超级近轨",
+      "detail": "Vega-M2Vega c · 碎屑清道冰巨星 的天然卫星 · 教学示意卫星轨道和球体半径经过视觉比例调整。",
+      "moon": "vegac-ii",
+      "app": "flight-mode",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "focus": "BUTTON",
+      "file": "observe.png",
+      "sha256": "0300aeca7aa278bf16df00e86c85105102ff222fc15bdd8bad5f1bd3d546b9ed"
+    },
+    {
+      "step": "return",
+      "location": "织女星 · Vega 碎屑盘系 · Vega-M2",
+      "detail": "Vega-M2Vega c · 碎屑清道冰巨星 的天然卫星 · 教学示意卫星轨道和球体半径经过视觉比例调整。",
+      "moon": "vegac-ii",
+      "app": "solar-mode",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "focus": "BUTTON",
+      "file": "return.png",
+      "sha256": "b9f7d20b99bc85cf17a74eba95a055dd5b3d09951a3c283395478389168586b8"
+    }
+  ],
+  "passed": true,
+  "errors": [],
+  "source": "b420d0c695a64c41194bb7972dc4c515c1a326442059b548ef0c39cfbf899a7a",
+  "viewport": {
+    "width": 1152,
+    "height": 720
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vega-M2 · 独立观测组件</title>
+<style>
+body { margin:0; color:#e9faff; background:#081721; font:20px system-ui; }
+main { position:fixed; inset:0; display:grid; place-items:center; }
+button { color:inherit; background:#193746; border:1px solid; padding:14px; border-radius:5px; font:inherit; }
+#host:not(:empty) { position:fixed; inset:0; }
+</style>
+</head>
+<body>
+<main><button type="button" id="launch">进入 Vega-M2 观测</button></main>
+<div id="host"></div>
+<script type="module">
+import { mountVegaM2 } from '../../../src/celestial-observers/vegac-ii/index.js';
+const launch = document.querySelector('#launch');
+const host = document.querySelector('#host');
+launch.addEventListener('click', () => {
+  launch.focus();
+  mountVegaM2(host, { onExit: () => {
+    launch.closest('main').inert = false;
+    launch.focus();
+  } });
+  launch.closest('main').inert = true;
+});
+</script>
+</body>
+</html>
