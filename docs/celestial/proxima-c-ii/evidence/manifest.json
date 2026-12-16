@@ -1,0 +1,144 @@
+{
+  "id": "proxima-c-ii",
+  "route": "atlas-orbit:proxima-c-ii",
+  "environment": "isolated cloud Chromium; component harness; SwiftShader; not full game or real mobile",
+  "browser": "HeadlessChrome/158.0.8127.0",
+  "files": [
+    {
+      "file": "01-approach.png",
+      "sha256": "65d9a990d3e079e5e534f979d684099ece5c1158b57423b13170cbcd0f2f5020",
+      "bytes": 416646,
+      "size": [
+        1280,
+        800
+      ],
+      "description": "接近：完整轮廓、母星和虚构标记",
+      "mode": {
+        "id": "approach",
+        "longitude": 0,
+        "latitude": 0,
+        "exposure": 1,
+        "guides": true
+      }
+    },
+    {
+      "file": "02-ring-plane.png",
+      "sha256": "c53bfadcd7f5c5bee58ac1f6315600a650f96501d9f755faec678fcd6d401406",
+      "bytes": 402341,
+      "size": [
+        1280,
+        800
+      ],
+      "description": "环面：母星冰环从不同角度通过画面",
+      "mode": {
+        "id": "plane",
+        "longitude": 0,
+        "latitude": 0,
+        "exposure": 1,
+        "guides": true
+      }
+    },
+    {
+      "file": "03-scarp.png",
+      "sha256": "ad2bdeee4d0cda516c2453a8dfd16b4edc276651af0f373db711beb9f978b3ff",
+      "bytes": 466547,
+      "size": [
+        1280,
+        800
+      ],
+      "description": "断崖：近距离低角度光照下看到平行亮脊、暗沟",
+      "mode": {
+        "id": "scarp",
+        "longitude": 0,
+        "latitude": 0,
+        "exposure": 1,
+        "guides": true
+      }
+    },
+    {
+      "file": "04-impact-basin.png",
+      "sha256": "1982cf96a35009f0fa73dafd09b7ea2cbbf12edbf4661a9e3d1bc476f7cafe36",
+      "bytes": 477555,
+      "size": [
+        1280,
+        800
+      ],
+      "description": "撞击盆地：程序化中心洼地和射纹色差",
+      "mode": {
+        "id": "basin",
+        "longitude": 0,
+        "latitude": 0,
+        "exposure": 1,
+        "guides": true
+      }
+    },
+    {
+      "file": "05-eclipse.png",
+      "sha256": "1bff1a6b85e8a0f64bcc67d68b6932d7896d46bf6f9a954a6d0340649b744a61",
+      "bytes": 371337,
+      "size": [
+        1280,
+        800
+      ],
+      "description": "掩光：默认显示增益下的阴影边界",
+      "mode": {
+        "id": "eclipse",
+        "longitude": 0,
+        "latitude": 0,
+        "exposure": 1,
+        "guides": true
+      }
+    },
+    {
+      "file": "06-shadow-gain.png",
+      "sha256": "98df6ee4e4e8beda1f2665aa2f5b1d0051c07ea3da79aa2ad2e4c841773a2f95",
+      "bytes": 412289,
+      "size": [
+        1280,
+        800
+      ],
+      "description": "掩光检查：增益 2.4、标线关闭，显示暗侧细节",
+      "mode": {
+        "id": "eclipse",
+        "longitude": 0,
+        "latitude": 0,
+        "exposure": 2.4,
+        "guides": false
+      }
+    },
+    {
+      "file": "07-pointer-rotation.png",
+      "sha256": "ab6e8cc97129716de98e03dbc78448cee9a745499aa8f3a9473932902cc4a988",
+      "bytes": 469518,
+      "size": [
+        1280,
+        800
+      ],
+      "description": "真实鼠标拖动后：转到另一面，不是重复截图",
+      "mode": {
+        "id": "scarp",
+        "longitude": 1.063999755859375,
+        "latitude": 0.432,
+        "exposure": 1,
+        "guides": true
+      }
+    },
+    {
+      "file": "08-narrow-keyboard.png",
+      "sha256": "68fbaf912d2c34966c744fb3fb405a9e6815041eb33b1d891ebdd9a58ca91309",
+      "bytes": 209376,
+      "size": [
+        420,
+        990
+      ],
+      "description": "420px 窄屏模拟下使用方向键旋转后的环面。非手机真机",
+      "mode": {
+        "id": "plane",
+        "longitude": -0.36,
+        "latitude": 0,
+        "exposure": 1,
+        "guides": true
+      }
+    }
+  ]
+}

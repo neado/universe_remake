@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATLAS DRIFT · Notus observer component</title>
+<style>
+  html,body{margin:0;min-height:100%;background:#0b111c}
+  #host{max-width:1480px;margin:auto}
+  #home{display:none;margin:16px}
+  body[data-status=exited] #home{display:block}
+</style>
+<body data-status="observer">
+  <button id="home" type="button">打开 Notus 组件</button>
+  <main id="host"></main>
+  <script type="module">
+    import { mountProximaCiiObserver as mount } from '../../../src/celestial-observers/proxima-c-ii/observer.mjs';
+    const home = document.getElementById('home'), host = document.getElementById('host');
+    function open() {
+      window.subject = mount(host, {onExit: (exit) => {
+        document.body.dataset.status = 'exited';
+        window.lastExit = exit;
+        home.focus();
+      }});
+      document.body.dataset.status = 'observer';
+    }
+    home.addEventListener('click', open);
+    open();
+  </script>
+</body>
+</html>
