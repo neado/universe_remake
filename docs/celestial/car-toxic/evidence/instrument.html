@@ -1,0 +1,709 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>琥珀毒雾外行星 · 独立组件</title>
+<style>
+  html,body,#host {width:100%;height:100%;margin:0;background:#050a13}
+  body {display:grid;place-items:center}
+  #enter {padding:14px 24px;border-radius:6px;font-size:18px;background:#ffcf87;color:#18202d;border:none;cursor:pointer}
+</style>
+<button id="enter">进入琥珀毒雾外行星观测</button><div id="host" hidden></div>
+<script>
+(() => {
+  // src/celestial-observers/car-toxic/model.js
+  var DEG = Math.PI / 180;
+  var RADIUS_KM = 6200;
+  var LIMIT_HOURS = 12;
+  var tracers = [
+    { name: "琥珀眼", lon: -29, lat: 16, width: 23, turn: 5.6 },
+    { name: "北极冠", lon: 23, lat: 65, width: 17, turn: -6.1 },
+    { name: "南风带", lon: 11, lat: -37, width: 14, turn: 4.9 }
+  ];
+  var wrap = (lon) => ((lon + 180) % 360 + 360) % 360 - 180;
+  var clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(x, b));
+  var rate = (lat) => 0.65 + 1.9 * Math.cos(lat * DEG) ** 2 + 0.32 * Math.sin(4 * lat * DEG);
+  var advect = (lon, lat, hours) => wrap(lon + rate(lat) * hours);
+  var originAt = (lon, lat, hours) => ({ lon: advect(lon, lat, -hours), lat });
+  function measure({ lon, lat }, hours) {
+    if (![lon, lat, hours].every(Number.isFinite) || hours < 0 || hours > LIMIT_HOURS || Math.abs(lat) > 90) {
+      throw new RangeError("Outside the cloud model");
+    }
+    const end = advect(lon, lat, hours);
+    const arc = wrap(end - lon);
+    const km = RADIUS_KM * DEG * arc * Math.cos(lat * DEG);
+    return { lat, start: wrap(lon), end, hours, arc, km, speed: hours ? km / (3.6 * hours) : null };
+  }
+
+  // src/celestial-observers/car-toxic/clouds.js
+  var W = 2048;
+  var H = W / 2;
+  function sequence(seed) {
+    let n = seed >>> 0;
+    return () => (n = Math.imul(1664525, n) + 1013904223 >>> 0) / 4294967296;
+  }
+  var random = sequence(11477);
+  var grid = Float32Array.from({ length: 65536 }, () => 2 * random() - 1);
+  function noise(x, y, repeat = 256) {
+    const ix = Math.floor(x), iy = Math.floor(y);
+    const a = ix & repeat - 1, b = ix + 1 & repeat - 1;
+    const c = (iy & 255) << 8, d = (iy + 1 & 255) << 8;
+    const u = x - ix, v = y - iy;
+    const s = u * u * (3 - 2 * u), t = v * v * (3 - 2 * v);
+    const top = grid[c + a] * (1 - s) + grid[c + b] * s;
+    return top * (1 - t) + (grid[d + a] * (1 - s) + grid[d + b] * s) * t;
+  }
+  function lace(x, y, layers) {
+    let gain = 0.58, sum = 0;
+    for (let i = 0, n = 8; i < layers; i++, n *= 2) {
+      sum += noise(x * n, y * n, Math.min(256, n)) * gain;
+      gain *= 0.58;
+    }
+    return sum;
+  }
+  var storms = [...tracers];
+  for (let i = 0; i < 64; i++) {
+    const lon = random() * 360 - 180, lat = random() * 145 - 72;
+    if (tracers.some((t) => Math.hypot(t.lon - lon, t.lat - lat) < t.width * 1.22)) continue;
+    storms.push({ lon, lat, width: 2 + random() ** 2 * 8, turn: (random() - 0.5) * 8 });
+  }
+  function stormField(lon, lat, zones) {
+    let x = lon, y = lat, eye = 0, spiral = 0, shear = 0;
+    for (const s of zones) {
+      const polarScale = Math.cos(s.lat * DEG);
+      const a = wrap(lon - s.lon) * polarScale / s.width, b = (lat - s.lat) / s.width;
+      const r2 = a * a + b * b;
+      if (r2 > 5) continue;
+      const r = Math.sqrt(r2);
+      const angle = s.turn * Math.exp(-r2 * 1.4);
+      const u = Math.sin(angle), v = Math.cos(angle);
+      x += (a * (v - 1) - b * u) * s.width / polarScale;
+      y += (b * (v - 1) + a * u) * s.width;
+      if (s.width > 11) {
+        shear = Math.max(shear, Math.abs(angle) * r2 * 0.61);
+        const phase = 17 * r + Math.atan2(b, a) * 2 + angle * 0.6;
+        spiral += Math.exp(-r2 * 1.9) * (0.16 + 0.21 * Math.cos(phase));
+        eye += 0.91 * Math.exp(-r2 * 70);
+      }
+    }
+    const polar = clamp((89.9 - Math.abs(lat)) * 0.08);
+    const convection = noise(lon * 64 / 360, lat * 0.23, 64);
+    const wisps = noise(lon * 128 / 360 + convection * 0.7, lat * 0.6, 128);
+    const shiver = noise(lon * 256 / 360 + wisps * 0.8, lat * 1.35, 256);
+    const long = (x + convection * shear * 0.66) / 360;
+    const north = (y + (0.71 * convection + 0.24 * wisps) * shear) / 360;
+    const warp = lace(long + 3.71, north * 1.6, 5);
+    const curl = lace(long - 0.18, north * 2.9 + 0.042 * warp, 6);
+    const dx = long + 0.047 * warp - 0.033 * curl;
+    const dy = north + 0.027 * warp + 0.018 * curl;
+    const plume = lace(dx, 3.5 * dy, 7);
+    const front = dy + 0.015 * plume;
+    const streaks = lace(dx + 0.11, front * 10, 6);
+    const bands2 = 0.09 * Math.sin(front * 85) + 0.07 * Math.sin(front * 191);
+    const comb = Math.abs(Math.sin(front * 312 + streaks * 3));
+    const grain = 0.028 * shiver + 0.041 * wisps + 0.06 * convection;
+    const flow = 0.47 + 0.37 * plume + (0.25 - 0.11 * shear) * streaks + 0.21 * curl + bands2 + (0.083 - 0.046 * shear) * comb + grain + spiral - eye;
+    const pole = 0.52 + 0.17 * Math.cos(lat * 0.85);
+    return clamp(pole + polar * (flow - pole));
+  }
+  function* bakeRows() {
+    const cloud = new Uint8ClampedArray(W * H);
+    for (let j = 0; j < H; j++) {
+      const lat = 90 - 180 * j / (H - 1);
+      const zones = storms.filter((s) => Math.abs(lat - s.lat) < s.width * 2.24);
+      for (let i = 0; i < W; i++) cloud[i + j * W] = 255 * stormField(i * 360 / W - 180, lat, zones);
+      if (j % 8 === 7) yield (j + 1) / H;
+    }
+    return cloud;
+  }
+  function sample(cloud, lon, lat) {
+    const x = (lon + 180) * (W / 360);
+    const y = clamp((90 - lat) * ((H - 1) / 180), 0, H - 1);
+    const ix = Math.floor(x), iy = Math.floor(y);
+    const i = ix & W - 1, k = ix + 1 & W - 1, j = iy * W, l = Math.min(H - 1, iy + 1) * W;
+    const s = x - ix, t = y - iy;
+    return (cloud[j + i] * (1 - s) + cloud[j + k] * s) * (1 - t) + (cloud[l + i] * (1 - s) + cloud[l + k] * s) * t;
+  }
+
+  // src/celestial-observers/car-toxic/projection.js
+  function globe(cx, cy, radius, lon, lat, roll, phase, hours) {
+    const c = Math.cos(lat * DEG), s = Math.sin(lat * DEG);
+    const a = Math.cos(roll * DEG), b = Math.sin(roll * DEG);
+    const sinPhase = Math.sin(phase * DEG);
+    const light = [-0.84 * sinPhase, -0.5425864 * sinPhase, Math.cos(phase * DEG)];
+    function point(lambda, phi) {
+      const l = (lambda - lon) * DEG, p = phi * DEG;
+      const X = Math.cos(p) * Math.sin(l), Z = Math.cos(p) * Math.cos(l), Y = Math.sin(p);
+      const n = c * Y - s * Z;
+      return { x: cx + radius * (a * X - b * n), y: cy - radius * (b * X + a * n), visible: s * Y + c * Z >= 0 };
+    }
+    function trace(x, y, ray) {
+      const u = (x - cx) / radius, v = (y - cy) / radius;
+      const r2 = u * u + v * v;
+      if (r2 > 1) return false;
+      const z = Math.sqrt(1 - r2), e = a * u - b * v, n = -b * u - a * v;
+      ray.lat = Math.asin(clamp(c * n + s * z, -1, 1)) / DEG;
+      ray.lon = lon + Math.atan2(e, c * z - s * n) / DEG;
+      ray.mu = z;
+      ray.sun = light[0] * u + light[1] * v + light[2] * z;
+      return true;
+    }
+    return { cx, cy, radius, light, trace, point, hours };
+  }
+  function chart(cx, cy, radius, hours) {
+    return {
+      cx,
+      cy,
+      radius,
+      hours,
+      flat: true,
+      point: (lon, lat) => ({ x: cx + wrap(lon) / 180 * radius, y: cy - lat / 180 * radius, visible: true }),
+      trace(x, y, ray) {
+        const lon = 180 * (x - cx) / radius;
+        const lat = 180 * (cy - y) / radius;
+        if (Math.abs(lon) > 180 || Math.abs(lat) > 90) return false;
+        Object.assign(ray, { lon, lat, sun: 0.85, mu: 1 });
+        return true;
+      }
+    };
+  }
+  function views(width, height, { view, tracer, hours }) {
+    const cx = width / 2, cy = height / 2;
+    const radius = Math.min(width * 0.434, height * 0.454);
+    switch (view) {
+      case "chart":
+        return [chart(cx, cy, Math.min(0.474 * width, 0.84 * height), hours)];
+      case "eye":
+        return [globe(cx, cy, radius * 2.45, tracer.lon + 12, tracer.lat, -16, 62, hours)];
+      case "pole":
+        return [globe(cx, cy, radius, 12, 84, 28, 59, hours)];
+      case "south":
+        return [globe(cx, cy, radius, -5, -65, -25, 24, hours)];
+      case "night":
+        return [globe(cx, cy, radius, 39, -8, 38, 132, hours)];
+      case "pair": {
+        const side = width >= height;
+        const r = side ? Math.min(0.223 * width, 0.35 * height) : Math.min(0.19 * height, 0.42 * width);
+        return [0, hours].map((time, i) => {
+          const d = i ? 1 : -1;
+          return globe(
+            cx + (side ? width * 0.25 * d : 0),
+            cy + (side ? 0 : height * 0.245 * d),
+            r,
+            tracer.lon + 12,
+            tracer.lat,
+            0,
+            26,
+            time
+          );
+        });
+      }
+      default:
+        return [globe(cx, cy, radius, 6, 6, 22, 48, hours)];
+    }
+  }
+
+  // src/celestial-observers/car-toxic/render.js
+  function ramp(stops) {
+    const colors = new Float32Array(256 * 3);
+    for (let i = 0; i < 256; i++) {
+      const t = (stops.length - 1) * i / 255;
+      const k = Math.min(stops.length - 2, Math.floor(t));
+      for (let c = 0; c < 3; c++) colors[i * 3 + c] = stops[k][c] + (t - k) * (stops[k + 1][c] - stops[k][c]);
+    }
+    return colors;
+  }
+  var palettes = {
+    amber: ramp([[37, 10, 9], [88, 28, 8], [161, 62, 13], [217, 113, 20], [248, 172, 48], [255, 212, 116], [255, 234, 176], [255, 251, 220]]),
+    uv: ramp([[7, 9, 39], [29, 22, 93], [85, 45, 153], [171, 102, 174], [191, 168, 236], [128, 209, 245], [166, 243, 255], [249, 255, 255]]),
+    diff: ramp([[92, 246, 252], [43, 176, 196], [19, 96, 135], [10, 22, 40], [137, 41, 43], [249, 100, 45], [255, 228, 159]])
+  };
+  var halos = { amber: [255, 166, 56], uv: [105, 164, 255], diff: [71, 195, 213] };
+  var TAU = 2 * Math.PI;
+  function star(ctx, x, y, k) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, k * 23);
+    g.addColorStop(0, "#fffced");
+    g.addColorStop(0.04, "#ffe0accc");
+    g.addColorStop(0.17, "#f985354e");
+    g.addColorStop(1, "#ed604200");
+    ctx.fillStyle = g;
+    ctx.fillRect(x - k * 23, y - k * 23, k * 46, k * 46);
+    ctx.fillStyle = "#fff9d1";
+    ctx.beginPath();
+    ctx.arc(x, y, k * 0.69, 0, TAU);
+    ctx.fill();
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const a = i * TAU / 8 + 0.25;
+      const r = k * (i % 2 ? 0.18 : 4);
+      ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+    }
+    ctx.fill();
+  }
+  function sky(w, h) {
+    const layer = document.createElement("canvas");
+    layer.width = w;
+    layer.height = h;
+    const ctx = layer.getContext("2d");
+    const random2 = sequence(13895);
+    const pixels = ctx.createImageData(w, h);
+    const p = pixels.data;
+    let k = 0;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      const x = i / w, y = j / h;
+      let mist = 0;
+      for (let f = 2; f < 150; f *= 2) mist += noise(x * f + 17, y * f + 11) / f ** 0.77;
+      const band = Math.exp(-((y + 0.74 * x - 0.82 + 0.32 * mist) ** 2) * 18);
+      const fog = band * (0.7 + 0.57 * mist) * (0.9 + random2() * 0.24);
+      p[k++] = 5 + fog * (10 + 14 * x);
+      p[k++] = 10 + fog * (25 - 14 * x);
+      p[k++] = 19 + fog * 30;
+      p[k++] = 255;
+    }
+    ctx.putImageData(pixels, 0, 0);
+    for (let i = 0; i < w * h / 275; i++) {
+      const x = w * random2(), y = h * random2();
+      const b = random2() ** 6;
+      ctx.fillStyle = random2() > 0.3 ? "#a5d8fa" : "#ffdfb1";
+      ctx.globalAlpha = 0.12 + b * 0.76;
+      ctx.fillRect(x, y, 0.78 + b * 0.78, 0.78 + b * 0.78);
+      if (b > 0.991) star(ctx, x, y, 0.68 + random2() * 0.62);
+    }
+    return layer;
+  }
+  function paint(pixels, cloud, v, state) {
+    const { cx, cy, radius: r, light, hours } = v;
+    const { width: w, height: h, data: p } = pixels;
+    const x1 = Math.max(0, Math.floor(cx - r * 1.32)), x2 = Math.min(w, Math.ceil(cx + r * 1.32));
+    const y1 = Math.max(0, Math.floor(cy - r * 1.32)), y2 = Math.min(h, Math.ceil(cy + r * 1.32));
+    const color = palettes[state.band], glow = halos[state.band];
+    const difference = state.band === "diff";
+    const ray = {};
+    for (let y = y1; y < y2; y++) {
+      let prev = null;
+      for (let x = x1; x < x2; x++) {
+        const k = (y * w + x) * 4;
+        if (!v.trace(x + 0.5, y + 0.5, ray)) {
+          if (v.flat) continue;
+          const u = (x + 0.5 - cx) / r, t = (y + 0.5 - cy) / r;
+          const l = Math.sqrt(u * u + t * t) - 1;
+          if (l > 0.32) continue;
+          const a = Math.max(0, 0.16 + light[0] * u + light[1] * t);
+          const m = (0.88 * Math.exp(-l * 160) + 0.31 * Math.exp(-l * 32) + 0.12 * Math.exp(-l * 13)) * a;
+          p[k] += m * glow[0];
+          p[k + 1] += m * glow[1];
+          p[k + 2] += m * glow[2];
+          continue;
+        }
+        const { lon, lat, mu, sun } = ray;
+        const value = sample(cloud, lon - hours * rate(lat), lat);
+        const d = difference ? clamp(0.5 + (value - sample(cloud, lon, lat)) / 285) * 255 : value;
+        const idx = Math.round(d) * 3;
+        const scarp = prev == null ? 0 : clamp((value - prev) / 115, -0.23, 0.23) * mu;
+        prev = value;
+        const day = Math.sqrt(clamp((sun + 0.09) / 1.03));
+        const glare = (1 - mu) ** 3 * Math.max(0, 0.32 + sun * 1.3);
+        const illumination = difference ? 1 : 0.058 + day * (1 + scarp) * (0.87 + mu * 0.13);
+        const rim = difference ? 0 : glare * 0.65 + 0.14 * Math.exp(-Math.abs(sun) * 17);
+        const scatter = difference ? 0 : (1 - mu) ** 2 * day * 0.19 + 0.042 * (1 - day);
+        p[k] = color[idx] * illumination + glow[0] * rim + scatter * 99;
+        p[k + 1] = color[idx + 1] * illumination + glow[1] * rim + scatter * 184;
+        p[k + 2] = color[idx + 2] * illumination + glow[2] * rim + scatter * 254;
+      }
+    }
+  }
+  function annotation(ctx, v, state, index) {
+    const { cx, cy, radius: r, point, hours } = v;
+    const { tracer, view } = state;
+    ctx.save();
+    ctx.font = '12px "DejaVu Sans Mono", monospace';
+    ctx.textAlign = "center";
+    ctx.lineWidth = 1;
+    if (v.flat) {
+      ctx.strokeStyle = "#ebf6ff55";
+      for (let i = -5; i <= 5; i++) {
+        const x = cx + i * r / 6;
+        ctx.beginPath();
+        ctx.moveTo(x, cy - r / 2);
+        ctx.lineTo(x, cy + r / 2);
+        ctx.stroke();
+        if (i % 2 === 0) {
+          ctx.fillStyle = "#bbcadf";
+          ctx.fillText(Math.abs(i * 30) + "°" + (i < 0 ? "W" : i > 0 ? "E" : ""), x, cy + r / 2 + 22);
+        }
+      }
+      for (let i = -2; i <= 2; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cx - r, cy + i * r / 6);
+        ctx.lineTo(cx + r, cy + i * r / 6);
+        ctx.stroke();
+      }
+    }
+    if (view === "pair") {
+      ctx.fillStyle = "#d7e8ff";
+      ctx.fillText((index ? "B  + " : "A  + ") + hours + " h", cx, cy + r + 24);
+    }
+    if (state.marks) {
+      ctx.shadowColor = "#060e1e";
+      ctx.shadowBlur = 3;
+      const marker = (t) => point(advect(tracer.lon, tracer.lat, t), tracer.lat);
+      let prev = null;
+      ctx.setLineDash([3, 4]);
+      ctx.strokeStyle = "#ffffffc7";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const now = marker(i * hours / 60);
+        if (prev?.visible && now.visible && Math.abs(prev.x - now.x) < r) ctx.lineTo(now.x, now.y);
+        else ctx.moveTo(now.x, now.y);
+        prev = now;
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const start = marker(0), end = marker(hours);
+      if (start.visible && hours) {
+        ctx.strokeStyle = "#fff";
+        ctx.strokeRect(start.x - 4, start.y - 4, 8, 8);
+      }
+      if (end.visible) {
+        ctx.strokeStyle = "#82fff5";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(end.x, end.y, 10, 0, TAU);
+        ctx.stroke();
+        for (let i = 0; i < 4; i++) {
+          const a = i * TAU / 4;
+          ctx.beginPath();
+          ctx.moveTo(end.x + Math.cos(a) * 12, end.y + Math.sin(a) * 12);
+          ctx.lineTo(end.x + Math.cos(a) * 18, end.y + Math.sin(a) * 18);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.restore();
+  }
+  function instrument(canvas, cloud) {
+    const ctx = canvas.getContext("2d", { willReadFrequently: true, alpha: false });
+    let background, lenses = [];
+    function draw(state) {
+      const scale = Math.min(window.devicePixelRatio || 1, 1.5, 1600 / canvas.clientWidth, 1050 / canvas.clientHeight);
+      const w = Math.round(canvas.clientWidth * scale), h = Math.round(canvas.clientHeight * scale);
+      if (!w || !h) return;
+      if (!background || w !== canvas.width || h !== canvas.height) {
+        canvas.width = w;
+        canvas.height = h;
+        background = sky(w, h);
+      }
+      ctx.drawImage(background, 0, 0);
+      lenses = views(w, h, state);
+      if (state.view === "night") {
+        const v = lenses[0];
+        star(ctx, v.cx - v.radius * 0.97, v.cy - v.radius * 0.62, v.radius / 20);
+      }
+      const pixels = ctx.getImageData(0, 0, w, h);
+      lenses.forEach((v) => paint(pixels, cloud, v, state));
+      ctx.putImageData(pixels, 0, 0);
+      lenses.forEach((v, i) => annotation(ctx, v, state, i));
+    }
+    function pick(x, y) {
+      const ray = {};
+      for (const v of lenses) {
+        if (v.trace(x * canvas.width / canvas.clientWidth, y * canvas.height / canvas.clientHeight, ray)) {
+          return originAt(ray.lon, ray.lat, v.hours);
+        }
+      }
+      return null;
+    }
+    return { draw, pick };
+  }
+
+  // src/celestial-observers/car-toxic/style.js
+  var style = `
+:host { display:block; width:100%; height:100%; container-type:inline-size; color-scheme:dark; }
+* { box-sizing:border-box }
+main { --warm:#ffcf87; --ice:#84eee5; --dim:#a9baca; --line:#ffffff23;
+  height:100%; width:100%; background:#050a13; color:#f1f6fb; font:14px/1.6 "DejaVu Sans","Noto Sans CJK SC",sans-serif;
+  overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#4b637c #050a13; }
+button,input { font:inherit; cursor:pointer; accent-color:var(--ice); touch-action:manipulation }
+button { border:1px solid #cfdedd29; color:#d1deea; background:#10192599; border-radius:6px; min-height:38px; padding:6px 13px; white-space:nowrap }
+button:hover { background:#1b3146; color:white; }
+button[aria-pressed=true] { border-color:#f8c5799c; color:var(--warm); background:#f8c57912; }
+:focus-visible { outline:2px solid var(--ice); outline-offset:3px; }
+b,small,.number { font-family:"DejaVu Sans Mono",monospace; font-weight:normal; font-variant-numeric:tabular-nums }
+small { font-size:11px; letter-spacing:1.8px; color:var(--dim); }
+.layout { display:grid; min-height:100%; grid-template-columns:clamp(294px,24cqw,370px) 1fr;
+ grid-template-rows:auto minmax(546px,1fr) auto; gap:0 18px; padding:env(safe-area-inset-top,0) 3.2cqw env(safe-area-inset-bottom,0); }
+header,footer,nav,.row { display:flex; align-items:center; justify-content:space-between; }
+header,footer { grid-column:1 / -1; }
+header { gap:20px; min-height:82px; border-bottom:1px solid var(--line); }
+.brand { display:flex; align-items:center; gap:14px; font-size:16px; letter-spacing:3px; color:var(--warm) }
+.brand svg { width:38px; height:38px; flex-shrink:0 }
+nav { gap:2px; }
+nav button { background:none; border-color:transparent; }
+aside { padding:26px 12px 26px 0; display:flex; flex-flow:column; justify-content:center; gap:clamp(20px,3.5vh,44px); }
+h1 { margin:6px 0 2px; font:500 clamp(29px,2.32cqw,38px)/1.55 "Noto Serif CJK SC",serif; letter-spacing:.075em; color:#fff1d7; }
+p { margin:0; color:var(--dim); font-size:13px; }
+h2 { margin:0 0 10px; font-weight:500; font-size:14px; color:#dae6f2; }
+h2 small { margin-left:12px; }
+.group { display:flex; gap:7px; }
+.group button { padding:5px 6px; flex:1; font-size:13px; }
+.group+p { margin-top:10px; min-height:3.2em }
+#chart { width:100%; display:block; margin:6px 0; height:48px; }
+#value { color:var(--ice); font-size:40px; letter-spacing:-2px; }
+.unit { color:var(--ice); font-size:14px; padding-left:8px }
+.metrics { padding-top:15px; border-top:1px solid var(--line) }
+.metrics .row { color:var(--dim); font-size:13px; }
+.metrics .row b { font-size:14px; color:#f5fbff }
+.stage { position:relative; min-width:0; overflow:hidden; }
+canvas { position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; touch-action:manipulation;
+ mask-image:linear-gradient(90deg,transparent,#000 9%,#000 96%,transparent); }
+#load { position:absolute; top:46%; width:100%; text-align:center; color:var(--warm); }
+#marks { position:absolute; right:2%; top:15px; font-size:12px; padding:3px 12px; min-height:32px; background:#08121ce6; }
+.stage small { position:absolute; bottom:16px; right:3%; background:#060d18b0; padding:4px 10px; color:#d4e6f7;
+ letter-spacing:1px; pointer-events:none; border-radius:4px; }
+footer { min-height:102px; gap:22px; border-top:1px solid var(--line); padding:17px 0 23px; }
+footer label { width:156px; font-size:13px; color:var(--dim) }
+footer output { display:block; color:var(--warm); font:22px "DejaVu Sans Mono",monospace; }
+.slide { flex:1; }
+.slide .row { color:var(--dim); font-size:11px; }
+input { display:block; width:100%; height:30px; margin:0; }
+footer button { font-size:13px; }
+@container (max-width:1100px) {
+  .brand small {display:none}
+  nav button {padding:6px 9px;font-size:13px}
+  .layout {gap:0; padding-inline:2.5cqw}
+  footer {gap:14px}
+}
+@container (max-width:810px) {
+  .layout { display:flex; flex-direction:column; padding-inline:4cqw; }
+  header { position:relative; flex-wrap:wrap; gap:9px; padding:12px 0 9px; }
+  header>button { font-size:13px; }
+  .brand { font-size:14px; letter-spacing:1px; gap:7px }
+  nav { width:100%; order:3; flex-wrap:wrap; gap:0; }
+  nav button { flex:1; padding:4px; min-height:34px; font-size:13px; }
+  .stage { min-height:clamp(290px,84cqw,480px); order:1; flex:1; }
+  #marks { top:6px; right:0 }
+  .stage small { right:0; bottom:0; font-size:10px; }
+  aside { display:grid; grid-template-columns:1fr 1fr; gap:12px 18px; order:3; padding:12px 0 24px; }
+  aside>div:first-child { grid-column:1/-1; }
+  h1 { font-size:24px; margin:0; }
+  .metrics { border-top:none; padding-top:0; grid-column:2; grid-row:2 / 4; }
+  .group {gap:4px}
+  .group button { font-size:12px; padding:3px; }
+  footer { order:2; min-height:76px; flex-wrap:wrap; gap:5px 9px; padding:9px 0; border-bottom:1px solid var(--line); }
+  footer label {width:105px;font-size:12px}
+  footer output {font-size:17px}
+  footer button { padding:5px 9px; }
+  footer .slide { order:4; flex-basis:100% }
+  #value {font-size:32px}
+}
+@container (max-width:560px) {
+  aside { display:flex; gap:15px; }
+  .metrics { order:1; }
+  #chart { display:none; }
+  .group+p {min-height:auto}
+  .metrics .row {gap:4px;}
+  h2 { margin:0 0 5px; }
+  .group button { font-size:13px; }
+}
+`;
+
+  // src/celestial-observers/car-toxic/index.js
+  var cameras = { disk: "全景", eye: "近看", pole: "北极", south: "南极", night: "暮弧", chart: "展开", pair: "双时相" };
+  var bands = { amber: "琥珀光", uv: "模拟紫外", diff: "时差图" };
+  var explanation = {
+    amber: "金黄云层是游戏设定。点选云纹，再拖动时间，追踪它向东移动的距离。",
+    uv: "用紫蓝假色拉开云纹反差，借鉴金星紫外观测。并非实测光谱。",
+    diff: "同一经纬与起点相减：橙色变亮，青色变暗。零时刻没有差值。"
+  };
+  var group = (key, items) => Object.entries(items).map(([id, label]) => `<button type="button" data-${key}="${id}">${label}</button>`).join("");
+  var coordinate = (n, a, b) => Math.abs(n).toFixed(1) + "°" + (n < 0 ? a : b);
+  var east = (n) => coordinate(n, "W", "E");
+  var velocity = (lat) => measure({ lat, lon: 0 }, 1).speed;
+  var line = Array.from({ length: 181 }, (_, i) => (i ? "L" : "M") + (i * 1.6).toFixed(1) + " " + (44 - velocity(i - 90) * 0.45).toFixed(2)).join(" ");
+  function template() {
+    return `<style>${style}</style>
+  <main aria-label="琥珀毒雾外行星云层观测"><div class="layout">
+   <header>
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25">
+     <circle cx="20" cy="20" r="13"/><ellipse cx="20" cy="20" rx="20" ry="5" transform="rotate(-30 20 20)"/>
+     <circle fill="currentColor" cx="12" cy="14" r="1.4"/></svg>云迹测风 <small>DRIFT LAB</small></div>
+    <nav aria-label="观测视角">${group("view", cameras)}</nav>
+    <button id="exit">退出观测 <small>Esc</small></button>
+   </header>
+   <aside>
+    <div><small>CARINA　/　CAR-TOXIC</small><h1>琥珀毒雾外行星</h1><p>船底座星域　·　虚构行星，模拟云顶风场</p></div>
+    <div><h2>显像方式 <small>CHANNEL</small></h2><div class="group">${group("band", bands)}</div><p id="hint"></p></div>
+    <div><h2>跟踪点 <small>TRACER</small></h2><div class="group">${group("mark", tracers.map((t) => t.name))}</div></div>
+    <div class="metrics">
+     <div class="row"><span>东向风速 · 推演值</span><b id="lat"></b></div>
+     <div aria-live="polite"><b id="value"></b><b class="unit">m/s</b></div>
+     <svg id="chart" viewBox="0 0 288 48" role="img" aria-label="模拟东向风速剖面，左为南极，右为北极">
+      <path d="M0 44H288 M144 0V44" stroke="#f0fbff39" stroke-dasharray="3,4"/>
+      <path d="${line}" stroke="#84eee5" stroke-width="1.5" fill="none"/>
+      <circle id="dot" r="4" fill="#ffcf87"/>
+     </svg>
+     <div class="row"><span>经度变化</span><b id="lon"></b></div>
+     <div class="row"><span>沿纬圈东移</span><b id="arc"></b></div>
+    </div>
+   </aside>
+   <div class="stage"><canvas aria-label="模拟云层。点选可见云纹或使用跟踪点按钮。"></canvas>
+     <div id="load">建立云图…</div><button id="marks">轨迹标记</button><small id="legend"></small>
+   </div>
+   <footer>
+    <label for="elapsed">两次观测的间隔<output class="number" id="time"></output></label>
+    <button id="start">起点</button>
+    <div class="slide"><input type="range" min="0" max="${LIMIT_HOURS}" step=".5" id="elapsed" aria-label="观测间隔（小时）"/>
+    <div class="row number"><span>00 h</span><span>03</span><span>06</span><span>09</span><span>12 h</span></div></div>
+    <button id="end">12 小时后</button><button id="reset">重置</button>
+   </footer>
+  </div></main>`;
+  }
+  var initial = () => ({ view: "disk", band: "amber", mark: 0, tracer: tracers[0], hours: 6, marks: true });
+  function mountCarToxic(host2, { onExit } = {}) {
+    const previous = document.activeElement;
+    const shell = document.createElement("div");
+    const root = shell.attachShadow({ mode: "open" });
+    root.innerHTML = template();
+    host2.append(shell);
+    const find = (selector) => root.querySelector(selector);
+    const canvas = find("canvas"), slider = find("#elapsed");
+    let state = initial(), disposed = false, render, frame, timer;
+    let source = bakeRows();
+    const snapshot = () => ({
+      id: "car-toxic",
+      view: state.view,
+      band: state.band,
+      marks: state.marks,
+      tracer: state.tracer.name ?? "自由取点",
+      ready: !!render,
+      ...measure(state.tracer, state.hours)
+    });
+    function refresh() {
+      const m = snapshot();
+      for (const key of ["view", "band", "mark"]) {
+        for (const button of root.querySelectorAll("[data-" + key + "]")) {
+          button.setAttribute("aria-pressed", String(button.dataset[key] === String(state[key])));
+        }
+      }
+      slider.value = String(m.hours);
+      find("#marks").setAttribute("aria-pressed", String(m.marks));
+      find("#hint").textContent = explanation[m.band];
+      find("#time").textContent = "+ " + m.hours.toFixed(1) + " h";
+      find("#lat").textContent = m.tracer + " · " + coordinate(m.lat, "S", "N");
+      find("#lon").textContent = east(m.start) + " → " + east(m.end);
+      find("#arc").textContent = Math.round(m.km) + " km";
+      find("#value").textContent = m.speed == null ? "待比较" : m.speed.toFixed(1);
+      find("#dot").setAttribute("cx", (m.lat + 90) * 1.6);
+      find("#dot").setAttribute("cy", 44 - velocity(m.lat) * 0.45);
+      frame ??= requestAnimationFrame(draw);
+    }
+    function draw() {
+      frame = void 0;
+      if (!render || disposed) return;
+      render.draw(state);
+      const v = views(canvas.width, canvas.height, state).at(-1);
+      const end = v.point(advect(state.tracer.lon, state.tracer.lat, v.hours), state.tracer.lat);
+      const visible = end.visible && end.x >= 0 && end.y >= 0 && end.x <= canvas.width && end.y <= canvas.height;
+      find("#legend").textContent = !state.marks ? "标记已隐藏" : visible ? state.hours ? "□ 起点　◎ 当前点" : "◎ 起点 · 等待第二时刻" : "当前点在视野外 · 切换到展开";
+      canvas.dataset.frame = [state.view, state.band, state.hours, state.mark, state.marks].join("/");
+    }
+    function click(event) {
+      const el = event.target.closest("button,canvas");
+      if (!el || disposed) return;
+      const { view, band, mark } = el.dataset;
+      if (el.id === "exit") return exit();
+      if (view) state.view = view;
+      if (band) state.band = band;
+      if (mark != null) {
+        state.mark = Number(mark);
+        state.tracer = tracers[state.mark];
+        state.marks = true;
+      }
+      if (el.id === "start") state.hours = 0;
+      if (el.id === "end") state.hours = LIMIT_HOURS;
+      if (el.id === "marks") state.marks = !state.marks;
+      if (el.id === "reset") state = initial();
+      if (el === canvas) {
+        const point = render?.pick(event.offsetX, event.offsetY);
+        if (!point) return;
+        state.tracer = point;
+        state.mark = -1;
+        state.marks = true;
+      }
+      refresh();
+    }
+    const controller = new AbortController();
+    const options = { signal: controller.signal };
+    const resize = new ResizeObserver(refresh);
+    function dispose() {
+      if (disposed) return;
+      disposed = true;
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      controller.abort();
+      resize.disconnect();
+      source = render = null;
+      shell.remove();
+      previous?.focus?.({ preventScroll: true });
+    }
+    function exit() {
+      if (disposed) return;
+      const last = snapshot();
+      dispose();
+      onExit?.(last);
+    }
+    root.addEventListener("click", click, options);
+    root.addEventListener("keydown", (e) => {
+      e.stopPropagation();
+      if (e.key === "Escape") {
+        e.preventDefault();
+        exit();
+      }
+    }, options);
+    root.addEventListener("keyup", (e) => e.stopPropagation(), options);
+    slider.addEventListener("input", () => {
+      state.hours = slider.valueAsNumber;
+      refresh();
+    }, options);
+    resize.observe(canvas);
+    find("#exit").focus({ preventScroll: true });
+    refresh();
+    function prepare() {
+      if (disposed) return;
+      const until = performance.now() + 15;
+      let step;
+      do {
+        step = source.next();
+        if (step.done) {
+          render = instrument(canvas, step.value);
+          source = null;
+          find("#load").hidden = true;
+          refresh();
+          return;
+        }
+      } while (performance.now() < until);
+      find("#load").textContent = "建立云图　" + Math.round(step.value * 100) + "%";
+      timer = setTimeout(prepare, 0);
+    }
+    prepare();
+    return { dispose, exit, snapshot };
+  }
+
+  // tools/celestial-tests/car-toxic/preview.js
+  var enter = document.querySelector("#enter");
+  var host = document.querySelector("#host");
+  var observer;
+  window.readCarToxic = () => observer?.snapshot();
+  enter.onclick = () => {
+    host.hidden = false;
+    enter.hidden = true;
+    observer = mountCarToxic(host, { onExit(last) {
+      host.hidden = true;
+      observer = null;
+      enter.hidden = false;
+      enter.dataset.last = JSON.stringify(last);
+      enter.focus();
+    } });
+  };
+})();
+</script>
+</html>
