@@ -3,24 +3,26 @@
   "classification": "component-render",
   "native_candidate_route": "NOT WIRED",
   "route": "atlas-orbit:sir3-ii",
-  "build_sha256": "35fb40b9c6f38b0adaa1280d3024796b4f3a1edd4afcd1898024bc8dd5ee9bcf",
+  "build_sha256": "5428da9a66cd710b9e41bd30e528be9e12d808c9bde841966e44ebb45d7dd2d1",
   "build_inputs": {
-    "src/celestial-observers/sir3-ii/index.mjs": "c33d9e504469dc81e2e9727b4ab53c62925f4216b154bb1cf000000d1a6d98d5",
-    "src/celestial-observers/sir3-ii/model.mjs": "859b38f921fedd0312a0622fe9305c43e32ca75285f4eb107673ddb402b767ea",
-    "src/celestial-observers/sir3-ii/shader.mjs": "635fedc69ee8ab0aefbfa1cf016d25d6cb65d63050c3846d932e7af1d53a43be",
-    "tools/celestial-tests/sir3-ii/preview.html": "33791e7adbb3bd4eb2cb340b1237a40dd3ebd139ada79c65bc8ca6646a55d681"
+    "src/celestial-observers/sir3-ii/index.mjs": "d74bda3d35aa06cd49aa508d79dd51cc3c7823866723ba82acd432eb8c682e2d",
+    "src/celestial-observers/sir3-ii/model.mjs": "8f12adea4ee79d01638fcecb25c932b23092b11b8599238a17e158d3aa82f5e1",
+    "src/celestial-observers/sir3-ii/shader.mjs": "5a0f8cde6483936d6935830f530a1bf3a9317983461bc06790737de63c4a7145",
+    "src/celestial-observers/sir3-ii/terrain.mjs": "ef8c5b205824b34f5f067792c5c5906c3b5757d79ec6cdd6f8a4e09229e4ca9f",
+    "tools/celestial-tests/sir3-ii/preview.html": "a80acda83f1e49cb9774c85c69e4f5ca9faaf1ff4404bb07e5d151ffdbebab31"
   },
   "browser": "Chromium 158.0.8127.0",
-  "backend": "ANGLE SwiftShader requested",
+  "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "device_scale_factor": 1,
   "tested": [
-    "enter via visible fixture route button",
-    "8 camera/illumination views",
-    "relative elevation false-color toggle",
-    "keyboard changes lighting slider",
-    "Escape exit + focus restoration",
-    "re-entry resets state",
-    "button exit",
-    "390px simulated viewport: no horizontal overflow, preset and exit reachable"
+    "visible fixture route button",
+    "8 presets, including fixed-camera opposite illumination",
+    "sliding terrain transect, false color, science panel",
+    "manual light, drag, zoom and reset",
+    "clean view button and keyboard",
+    "Escape and button exits, exact callback and focus restoration",
+    "reset on re-entry",
+    "390 x 844 simulated viewport, keyboard selection and exit"
   ],
   "unverified": [
     "native game route with this component",
@@ -30,77 +32,83 @@
     {
       "file": "01-arrival.jpg",
       "preset": "arrival",
-      "description": "环外进近与母星星环",
+      "description": "断阶冰峡：崖顶起伏遮住星空，后方为宽环母星。净景。",
       "classification": "component-render",
-      "viewport": "960 × 642",
-      "capture_browser": "Chromium 131.0.6778.0",
-      "sha256": "261d6b159cd28d4ec6740164499af2f2a976599da07acdaaddbc83946727d803"
+      "hud": false,
+      "viewport": "1600 × 900",
+      "sha256": "41395510545adc8b560fdfd52909c573219fbba6f6b954ecf9c4eeeb85347b62"
     },
     {
       "file": "02-disk.jpg",
       "preset": "disk",
-      "description": "正照全貌与断阶弧",
+      "description": "全盘：两组交错的断阶、坑缘及观测控件。",
       "classification": "component-render",
-      "viewport": "960 × 642",
-      "capture_browser": "Chromium 131.0.6778.0",
-      "sha256": "162949e57fda6689bf3afb51f2c3e1c00cc3ddfc5cee58c0773f9350f3d7b3a4"
+      "hud": true,
+      "viewport": "1600 × 900",
+      "sha256": "c94cda7b457ab45add39376c8d4d77563ae55c0eeb6fb4e6365603737bfb4895"
     },
     {
       "file": "03-grazing.jpg",
       "preset": "grazing",
-      "description": "低太阳的断阶陡崖",
+      "description": "斜光 A：左上入射；陡崖在沟底投下长影。净景。",
       "classification": "component-render",
-      "viewport": "960 × 642",
-      "capture_browser": "Chromium 131.0.6778.0",
-      "sha256": "ff6375567731dc2c2067c07c3f36a4ff48ed6ac0d938862598b2e88743c6f9ad"
+      "hud": false,
+      "viewport": "1600 × 900",
+      "sha256": "f9de10302a7c6603c0f1855558ae7c4e2e063c4114895fc2d148d524cb1439e8"
     },
     {
       "file": "04-crosslight.jpg",
       "preset": "crosslight",
-      "description": "反向照明下的同一断阶",
+      "description": "斜光 B：机位和地形锁定，右下入射。净景。",
       "classification": "component-render",
-      "viewport": "960 × 642",
-      "capture_browser": "Chromium 131.0.6778.0",
-      "sha256": "37e5a6a50dd1cd44bdc35c0b72421e899a73fb941945e2043d727e9651cca866"
+      "hud": false,
+      "viewport": "1600 × 900",
+      "sha256": "9ec1d03be5eeb31fd05f49c80625b3943e7dd86e5b6dc030d25f766aea914b76"
     },
     {
       "file": "05-relief.jpg",
       "preset": "relief",
-      "description": "断阶的归一化高程伪色",
+      "description": "高程伪色与虚线剖面：暗谷、断阶、坑缘的相对高度，不是实测地形。",
       "classification": "component-render",
-      "viewport": "960 × 642",
-      "capture_browser": "Chromium 131.0.6778.0",
-      "sha256": "ca2a8b4e06f61ef15051825ef632d025ffb151600706abadfcd58d1d7cdc6b9c"
+      "hud": true,
+      "viewport": "1600 × 900",
+      "sha256": "8eafb61b8d86426e5ebb372d14017b9df6699fd0f15474b827e2a6d3b08ca937"
     },
     {
       "file": "06-pole.jpg",
       "preset": "pole",
-      "description": "高纬度的弧带尾端",
+      "description": "北望：高纬坑群与低仰角环面。净景。",
       "classification": "component-render",
-      "viewport": "960 × 642",
-      "capture_browser": "Chromium 131.0.6778.0",
-      "sha256": "b78952d87edda35dbc0319755314a4932e92cab9480f5cd1d9aea1132d1b9036"
+      "hud": false,
+      "viewport": "1600 × 900",
+      "sha256": "7ba096b3c6bbb17c02045577329f2fb545630787cad7ed0482cb202162c83d71"
     },
     {
       "file": "07-far.jpg",
       "preset": "far",
-      "description": "背面古坑群与月缘",
+      "description": "背面：老盆地和低地弧沟，主断阶不可见。净景。",
       "classification": "component-render",
-      "viewport": "960 × 642",
-      "capture_browser": "Chromium 131.0.6778.0",
-      "sha256": "392185cb6b22123b0f857641ae88426fd3f1359004b10516151f3822cfab070b"
+      "hud": false,
+      "viewport": "1600 × 900",
+      "sha256": "564fe75b82f7d1f2be9d9b59eca1be98e079805b22f589c5da9542e723e8eb0a"
     },
     {
       "file": "08-south.jpg",
       "preset": "south",
-      "description": "南纬古坑低地高程伪色",
+      "description": "南纬：喷出纹与叠压旧坑、中央突起。净景。",
       "classification": "component-render",
-      "viewport": "960 × 642",
-      "capture_browser": "Chromium 131.0.6778.0",
-      "sha256": "6b0ce1d4a39bcd7ed47c9497e405d3e3a69687e9b2b1ac203bf9cfb1670fe220"
+      "hud": false,
+      "viewport": "1600 × 900",
+      "sha256": "45d56cb35bd5d5270405a5bf779de1b20ff42672bc75ce8f8e09107e793a9ba0"
+    },
+    {
+      "file": "09-meridian.jpg",
+      "preset": "pole",
+      "description": "窄屏 390 × 844 模拟：北纬等高线及横切剖面。不是手机真机。",
+      "classification": "component-render",
+      "hud": true,
+      "viewport": "390 × 844",
+      "sha256": "d86b79640a86c2ce42e5bf1e9fa94001958c8c152d3cad002eaeb8b297438608"
     }
-  ],
-  "capture_browser": "Chromium 131.0.6778.0",
-  "notes": "Eight frames are original Playwright JPEGs from one capture batch. The later repaired harness completed the full interaction suite in Chromium 158 against the exact same frozen component and fixture bytes. Native candidate route is untested and unwired.",
-  "guard": "Original local guard attempt failed before obtaining a Git checkout; root's independent guard is separate from these component results."
+  ]
 }

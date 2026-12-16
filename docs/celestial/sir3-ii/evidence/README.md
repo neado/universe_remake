@@ -1,19 +1,19 @@
-# Canis II：组件渲染原图
+# Canis II · 断阶冰峡 / 组件渲染原图
 
-八张来自同一静态 WebGL 构建和同一采图批次的浏览器原图，分别使用不同机位、光照或观察模式。未后期裁剪或合成。**组件渲染，不是原生游戏实拍**。候选尚未接线，不能算作原生验收通过。
+同一冻结构建的九张独立浏览器原图。无剪裁、拼贴或后期绘图；不是原生游戏实拍，不计原生验收。03、04 为同一机位的反向照明实验，不是同一图像调色。
 
-- 构建 SHA-256：35fb40b9c6f38b0adaa1280d3024796b4f3a1edd4afcd1898024bc8dd5ee9bcf
-- 采图：Chromium 131.0.6778.0，960 × 642；同一构建的交互验收：Chromium 158.0.8127.0。
-- 构建 SHA-256 的输入为按仓库相对路径排序的清单，每行依次是文件 SHA-256、两个空格、仓库相对路径和换行。
-- [浏览器验收、构建输入与图片哈希](results.json)。
+- 构建 SHA-256：`5428da9a66cd710b9e41bd30e528be9e12d808c9bde841966e44ebb45d7dd2d1`。
+- [构建输入、浏览器与逐图 SHA-256](results.json)。
+- 固定排序以仓库相对路径为准，对各行「SHA256、两个空格、相对路径、LF」拼成的 UTF-8 清单再求 SHA-256。
 
 | 原图 | 观测内容 | 图片 SHA-256 |
 | --- | --- | --- |
-| [01-arrival.jpg](01-arrival.jpg) | 环外进近与母星星环 | 261d6b159cd28d4ec6740164499af2f2a976599da07acdaaddbc83946727d803 |
-| [02-disk.jpg](02-disk.jpg) | 正照全貌与断阶弧 | 162949e57fda6689bf3afb51f2c3e1c00cc3ddfc5cee58c0773f9350f3d7b3a4 |
-| [03-grazing.jpg](03-grazing.jpg) | 低太阳的断阶陡崖 | ff6375567731dc2c2067c07c3f36a4ff48ed6ac0d938862598b2e88743c6f9ad |
-| [04-crosslight.jpg](04-crosslight.jpg) | 反向照明下的同一断阶 | 37e5a6a50dd1cd44bdc35c0b72421e899a73fb941945e2043d727e9651cca866 |
-| [05-relief.jpg](05-relief.jpg) | 断阶的归一化高程伪色 | ca2a8b4e06f61ef15051825ef632d025ffb151600706abadfcd58d1d7cdc6b9c |
-| [06-pole.jpg](06-pole.jpg) | 高纬度的弧带尾端 | b78952d87edda35dbc0319755314a4932e92cab9480f5cd1d9aea1132d1b9036 |
-| [07-far.jpg](07-far.jpg) | 背面古坑群与月缘 | 392185cb6b22123b0f857641ae88426fd3f1359004b10516151f3822cfab070b |
-| [08-south.jpg](08-south.jpg) | 南纬古坑低地高程伪色 | 6b0ce1d4a39bcd7ed47c9497e405d3e3a69687e9b2b1ac203bf9cfb1670fe220 |
+| [01-arrival.jpg](01-arrival.jpg) | 断阶冰峡：崖顶起伏遮住星空，后方为宽环母星。净景。 | `41395510545adc8b560fdfd52909c573219fbba6f6b954ecf9c4eeeb85347b62` |
+| [02-disk.jpg](02-disk.jpg) | 全盘：两组交错的断阶、坑缘及观测控件。 | `c94cda7b457ab45add39376c8d4d77563ae55c0eeb6fb4e6365603737bfb4895` |
+| [03-grazing.jpg](03-grazing.jpg) | 斜光 A：左上入射；陡崖在沟底投下长影。净景。 | `f9de10302a7c6603c0f1855558ae7c4e2e063c4114895fc2d148d524cb1439e8` |
+| [04-crosslight.jpg](04-crosslight.jpg) | 斜光 B：机位和地形锁定，右下入射。净景。 | `9ec1d03be5eeb31fd05f49c80625b3943e7dd86e5b6dc030d25f766aea914b76` |
+| [05-relief.jpg](05-relief.jpg) | 高程伪色与虚线剖面：暗谷、断阶、坑缘的相对高度，不是实测地形。 | `8eafb61b8d86426e5ebb372d14017b9df6699fd0f15474b827e2a6d3b08ca937` |
+| [06-pole.jpg](06-pole.jpg) | 北望：高纬坑群与低仰角环面。净景。 | `7ba096b3c6bbb17c02045577329f2fb545630787cad7ed0482cb202162c83d71` |
+| [07-far.jpg](07-far.jpg) | 背面：老盆地和低地弧沟，主断阶不可见。净景。 | `564fe75b82f7d1f2be9d9b59eca1be98e079805b22f589c5da9542e723e8eb0a` |
+| [08-south.jpg](08-south.jpg) | 南纬：喷出纹与叠压旧坑、中央突起。净景。 | `45d56cb35bd5d5270405a5bf779de1b20ff42672bc75ce8f8e09107e793a9ba0` |
+| [09-meridian.jpg](09-meridian.jpg) | 窄屏 390 × 844 模拟：北纬等高线及横切剖面。不是手机真机。 | `d86b79640a86c2ce42e5bf1e9fa94001958c8c152d3cad002eaeb8b297438608` |
