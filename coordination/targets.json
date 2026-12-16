@@ -747,9 +747,12 @@
       "id": "vega-c",
       "lane": "nearby",
       "system": "vega",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:vega-c"
+      ],
+      "local_evidence_builds": [
+        "abb4f99817aaed01fa3a5d0c2ca67404cd4765dd7f72839b608db31de71d8c98"
       ]
     },
     {
@@ -949,9 +952,12 @@
       "id": "mann-i",
       "lane": "extreme",
       "system": "gargantua",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:mann-i"
+      ],
+      "local_evidence_builds": [
+        "4ffb4f755349335fe02ff8c364ac4e8175f7b3cc787fca3951bfe7b10ee9fd1b"
       ]
     },
     {
@@ -1234,9 +1240,12 @@
       "id": "crab-frost",
       "lane": "heat-light",
       "system": "crab-nebula",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:crab-frost"
+      ],
+      "local_evidence_builds": [
+        "6307a7403691b1d1826557ba21c08b6605a5b2957e0e2fe0fafb20c785decbb8"
       ]
     },
     {
