@@ -22,8 +22,13 @@
 - 云端 Node 探针 5/5；[离屏 Canvas 索引](./evidence/INDEX.md) 含 8 张实际组件渲染 PNG。[Chromium 组件实测与图集](./evidence/browser/INDEX.md) 含另 8 张未裁剪浏览器原图和每张 SHA-256。Chromium 158 的 5 组交互均通过，0 页面异常：进入组件、相位控制、通道切换、复位、Escape/按钮退出、焦点恢复和 390px 窄屏均通过。390px 是浏览器模拟，不是真机。原生游戏入口尚未接线或验收。
 - 可选复现离屏画面：`node tools/celestial-tests/proxima-c-i/capture.mjs NEW_OUTPUT_DIR`（运行环境须已有 `@napi-rs/canvas`，不修改仓库依赖）。
 
+### 输入与渲染回归
+
+- 已修复宿主先把焦点交给新页面、再销毁组件时旧入口会抢回焦点的问题。显式关闭和 Escape 仍归还入口焦点；组件内有焦点时宿主销毁也能恢复。测绘移动相位时复用伪彩图层，母星几何仍更新；普通着色不再逐像素创建临时数组。
+- `node tools/celestial-tests/proxima-c-i/interaction.mjs [旧版模块文件]` 用 Chromium 检查焦点、键盘、减弱动态与画面一致性（运行环境需有 `playwright`；可设置 `PLAYWRIGHT_CHROMIUM_EXECUTABLE`）。[两轮实测](./evidence/interaction-performance.json) 共比较 10 个画面状态，浏览器输出 PNG 全部逐字节相同。两轮自然色 p50 分别为 7.7→4.5 ms 和 9.4→5.6 ms，测绘重复相位变化均降至约 0.1 ms。是独立组件测量，不代表原生帧率；保留上一次真实截图。
+
 ### 候选文件范围
 
 - `src/celestial-observers/proxima-c-i/index.mjs`
-- `tools/celestial-tests/proxima-c-i/probe.mjs` 与独立 `component.html`
+- `tools/celestial-tests/proxima-c-i/probe.mjs` 、`interaction.mjs` 与独立 `component.html`
 - `docs/celestial/proxima-c-i/` 下的交接索引与组件证据（如有）

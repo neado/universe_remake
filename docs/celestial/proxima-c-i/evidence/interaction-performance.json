@@ -1,0 +1,152 @@
+{
+  "target": "proxima-c-i",
+  "baseline": "496c32830f48bd8b39c75c32913134dd871115b56487306c8ffc6c9104d522c3",
+  "scope": "Chromium headless isolated component fixture; not the native game or phone",
+  "timings": "ms, 1000×530 synchronous render calls; 64 warmed samples per mode per version in each run, alternating version order; not end-to-end game frame time",
+  "visualRegression": [
+    "64° visible",
+    "0° visible",
+    "90° visible with markers",
+    "150° visible crescent",
+    "150° marked survey",
+    "88° marked occultation",
+    "107° occultation egress",
+    "180° unilluminated",
+    "109° survey reuse",
+    "24° marked survey reuse"
+  ],
+  "nodeProbes": {
+    "passed": 5,
+    "failed": 0
+  },
+  "browserRuns": [
+    {
+      "browser": "158.0.8127.0",
+      "oldResult": {
+        "focus": "opener",
+        "exited": 0
+      },
+      "fit": {
+        "reduced": true,
+        "idlePuts": 0,
+        "surveyPuts": 0,
+        "changedValue": "109°",
+        "animationCount": 0,
+        "keptOther": true,
+        "externalCalls": 0,
+        "clickedExit": true,
+        "explicitCalls": 1,
+        "escapeExit": true,
+        "escapeCalls": 2,
+        "restoreOnFocusedTeardown": true,
+        "closed": true
+      },
+      "perf": {
+        "stats": [
+          {
+            "natural": {
+              "n": 64,
+              "p50": 7.7,
+              "p95": 19
+            },
+            "survey": {
+              "n": 64,
+              "p50": 11,
+              "p95": 14.9
+            }
+          },
+          {
+            "natural": {
+              "n": 64,
+              "p50": 4.5,
+              "p95": 10.9
+            },
+            "survey": {
+              "n": 64,
+              "p50": 0.1,
+              "p95": 0.2
+            }
+          }
+        ],
+        "identical": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "count": 10
+      },
+      "errors": []
+    },
+    {
+      "browser": "158.0.8127.0",
+      "oldResult": {
+        "focus": "opener",
+        "exited": 0
+      },
+      "fit": {
+        "reduced": true,
+        "idlePuts": 0,
+        "surveyPuts": 0,
+        "changedValue": "109°",
+        "animationCount": 0,
+        "keptOther": true,
+        "externalCalls": 0,
+        "clickedExit": true,
+        "explicitCalls": 1,
+        "escapeExit": true,
+        "escapeCalls": 2,
+        "restoreOnFocusedTeardown": true,
+        "closed": true
+      },
+      "perf": {
+        "stats": [
+          {
+            "natural": {
+              "n": 64,
+              "p50": 9.4,
+              "p95": 27.7
+            },
+            "survey": {
+              "n": 64,
+              "p50": 15.8,
+              "p95": 20.3
+            }
+          },
+          {
+            "natural": {
+              "n": 64,
+              "p50": 5.6,
+              "p95": 16.5
+            },
+            "survey": {
+              "n": 64,
+              "p50": 0.1,
+              "p95": 0.2
+            }
+          }
+        ],
+        "identical": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "count": 10
+      },
+      "errors": []
+    }
+  ]
+}

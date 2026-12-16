@@ -73,21 +73,23 @@ export function sampleSurface(nx, ny, nz, state, mode = 'natural') {
   const s = feature(nx, ny, nz);
   return shade(nx, ny, nz, s, state, mode);
 }
-function shade(nx, ny, nz, s, state, mode) {
+function shade(nx, ny, nz, s, state, mode, out = [0, 0, 0], at = 0) {
   const sun = Math.max(0, nx * state.star[0] + ny * state.star[1] + nz * state.star[2]);
   const rim = 1 - smooth(0.03, 0.40, nz);
   if (mode === 'survey') {
     const contour = Math.pow(1 - Math.abs(Math.sin(s.albedo * 34)), 13);
-    return [17 + 117 * s.albedo + 103 * s.edge,
-      37 + 111 * s.albedo + 58 * contour - 29 * s.basin,
-      57 + 147 * s.albedo + 40 * contour - 8 * s.fissure].map(v => clamp(v, 0, 255));
+    out[at] = clamp(17 + 117 * s.albedo + 103 * s.edge, 0, 255);
+    out[at + 1] = clamp(37 + 111 * s.albedo + 58 * contour - 29 * s.basin, 0, 255);
+    out[at + 2] = clamp(57 + 147 * s.albedo + 40 * contour - 8 * s.fissure, 0, 255);
+    return out;
   }
   const light = 0.09 + state.attenuation * 0.94 * Math.pow(sun, 0.79);
   const ice = s.albedo * light;
   const reflected = 7 * rim + 4 * s.frost;
-  return [9 + 215 * ice + 16 * sun * state.attenuation + reflected,
-    14 + 218 * ice + 10 * s.frost + reflected, 26 + 219 * ice + 13 * s.frost + 1.9 * reflected]
-    .map(v => clamp(v, 0, 255));
+  out[at] = clamp(9 + 215 * ice + 16 * sun * state.attenuation + reflected, 0, 255);
+  out[at + 1] = clamp(14 + 218 * ice + 10 * s.frost + reflected, 0, 255);
+  out[at + 2] = clamp(26 + 219 * ice + 13 * s.frost + 1.9 * reflected, 0, 255);
+  return out;
 }
 function buildRaster(doc, size = 312) {
   const layer = doc.createElement('canvas');
@@ -105,12 +107,17 @@ function buildRaster(doc, size = 312) {
       normals.push([(y * size + x) * 4, nx, ny, nz, feature(nx, ny, nz), 255 * (1 - smooth(0.981, 1.012, rr))]);
     }
   }
+  let lastMode = null;
   return (state, mode) => {
+    // Pseudo-color is independent of phase; the surrounding inset still redraws.
+    if (mode === 'survey' && lastMode === mode) return layer;
+    const pixels = image.data;
     for (const [at, x, y, z, f, alpha] of normals) {
-      const rgb = shade(x, y, z, f, state, mode);
-      image.data[at] = rgb[0]; image.data[at + 1] = rgb[1]; image.data[at + 2] = rgb[2]; image.data[at + 3] = alpha;
+      shade(x, y, z, f, state, mode, pixels, at);
+      pixels[at + 3] = alpha;
     }
     ctx.putImageData(image, 0, 0);
+    lastMode = mode;
     return layer;
   };
 }
@@ -245,14 +252,18 @@ export function mountBoreas(host, options = {}) {
         ? '在 88° 附近加入简化母星半影。几何亮面与入射光系数分开显示，并非实际掩星预测。'
         : '相位角是模拟光源与观测方向的夹角。蓝白冰壳、环系及地名均为游戏设定。';
   };
-  const dispose = () => {
+  const detach = restoreFocus => {
     if (!active) return;
     active = false; lifecycle.abort(); element.remove();
-    if (restore !== element && restore?.isConnected && typeof restore.focus === 'function') restore.focus({preventScroll: true});
+    if (restoreFocus && restore !== element && restore?.isConnected && typeof restore.focus === 'function') {
+      restore.focus({preventScroll: true});
+    }
   };
+  // The host may have already moved focus to a new route before disposing us.
+  const dispose = () => detach(Boolean(shadow.activeElement) || element.matches(':focus'));
   const close = () => {
     if (!active) return;
-    dispose();
+    detach(true);
     options.onExit?.();
   };
   const lifecycle = new AbortController(), cfg = {signal: lifecycle.signal};
