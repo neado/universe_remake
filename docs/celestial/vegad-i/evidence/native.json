@@ -1,0 +1,46 @@
+{
+  "type": "native-baseline",
+  "route": "atlas-orbit:vegad-i",
+  "build": "c1d9356e6977f8a1348262ed7a9c53a2746ecf88dd77dd981498e455b91bef26",
+  "actions": [
+    {
+      "action": "search Vega-D1",
+      "location": "织女星 · Vega 碎屑盘系 · Vega-D1",
+      "mode": "PROCEDURAL SYSTEM / 02",
+      "goal": "已选中Vega-D1。双击天体或点“抵近第一视角”可系内跃迁近轨，或直接登陆Vega-D1。",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "orbit": "false",
+      "moon": "vegad-i"
+    },
+    {
+      "action": "enter orbit",
+      "location": "Vega-D1 超级近轨",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "orbit": "true",
+      "moon": "vegad-i"
+    },
+    {
+      "action": "V",
+      "location": "Vega-D1 超级近轨",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（霜珠星舰追尾）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "orbit": "true",
+      "moon": "vegad-i"
+    },
+    {
+      "action": "X",
+      "location": "织女星 · Vega 碎屑盘系 · Vega-D1",
+      "mode": "PROCEDURAL SYSTEM / 02",
+      "goal": "已返回Vega-D1轨道观测。",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "orbit": "false",
+      "moon": "vegad-i"
+    }
+  ],
+  "browser": "138.0.7204.0",
+  "ok": true,
+  "errors": []
+}
