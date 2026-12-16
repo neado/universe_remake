@@ -1,0 +1,60 @@
+{
+  "entry": "atlas-orbit:dyson-ice-outpost",
+  "alias": "body:dyson-horizon:dyson-ice-outpost",
+  "kind": "native-baseline",
+  "candidateIntegrated": false,
+  "build": {
+    "app.css": "084fce12cea11d02afb0a3ef96aeb1f124f7b391f00ba8aa589397d32e21c75c",
+    "app.js": "2b57b4286991e14401d280eca489c2a256b76862b81d3d8f814a50f9d08e84df",
+    "chunk-OKZ4CIAB.js": "96e5cdf3752b7c59db81b4c95083af206bbfcc4fb38068870287a49a93443634",
+    "chunk-RR2FX6OW.js": "4be7ab1f8eed717ed74c241e1e1c66327b4fa9b6d4001f5964263d1c5a9a5546",
+    "chunk-V6O7RLOU.js": "0103a7945955439317bac996fd41cbb246116b45d1ca6da298426d22e66e9a42",
+    "encounter-model-W7ITZPTB.js": "de108431b7c6bd7b5cb49d3aa104eeff038cd32062b4fc6483cff617bdfaf6ac",
+    "gravity-wave-view-FC2SII3Y.js": "3233bf59f9ab591deceb5e614e8ab1fc9469422ed02ca039053a8a4a95c50f3e",
+    "index.html": "b2bb23252d5506cee03f50761e45fd65c5d2a9496973079aadc54efe40963220",
+    "mercury-pds-caloris-SPXN5JY2.js": "b45807760d48ebd35daacdff318e51aede94bbcdc8f63778a5887b87d56e0c67",
+    "mercury-pds-data-SLAEBDES.js": "179ba7bdc0ab7172378c1b2baaec277abe18cd2ed7b0d8350fc64190676db4d9",
+    "mercury-sander-survey-7DJLGUMD.js": "5d43d27a2fd99c70252493f5efb03832a85ad08a1f5ec26cc13df1b16c4bd89c",
+    "mercury-sander-tile-EAIC4LHR.js": "7cff2a427789be0d9c29ca7c903888dacd5808ff66f1680497a0e75d4436a7fc",
+    "procedural-catalog-CQXNHUDI.js": "b4a1725b92344c90f090081599f363d5237910a3925e8a047207fe3e5a55d0b5"
+  },
+  "steps": [
+    {
+      "name": "09-native-orbit.png",
+      "sha256": "7381e2464a496f50e4b0c3d2d41f696075df81bfd62a20823f85cd6c6e6c0058",
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "location": "戴森外轨 · 寒冰中继星 超级近轨",
+      "view": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "mode": "flight-mode"
+    },
+    {
+      "name": "10-native-chase.png",
+      "sha256": "5f4260b4efb97af2f09b833a9b936a86545483869f85e40181036e5d59e8d03e",
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "location": "戴森外轨 · 寒冰中继星 超级近轨",
+      "view": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "mode": "flight-mode"
+    },
+    {
+      "name": "11-native-return.png",
+      "sha256": "0f166ab11b201dc783e26013f08a91f516bbe30e067b87e492826bdc3c74b184",
+      "viewport": {
+        "width": 1152,
+        "height": 720
+      },
+      "location": "卡尔达肖夫 II · 戴森阵列 · 戴森外轨 · 寒冰中继星",
+      "view": "星图预设 · 轨道与行星环境为探索示意",
+      "mode": "solar-mode"
+    }
+  ],
+  "browser": "133.0.6943.0",
+  "start": "卡尔达肖夫 II · 戴森阵列 · 戴森外轨 · 寒冰中继星",
+  "errors": [],
+  "passed": true
+}

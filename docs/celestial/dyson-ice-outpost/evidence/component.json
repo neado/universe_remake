@@ -1,0 +1,125 @@
+{
+  "kind": "standalone-component",
+  "integrated": false,
+  "browser": "133.0.6943.0",
+  "frozen": "337be8d68dbed78345cc58928384578ab5bf764d504d2208d6581d7818a14480",
+  "views": [
+    {
+      "name": "01-double-arc.png",
+      "sha256": "6338fdb0de067129070ea44995339ae5f0cbc5322fa3ca9c7b0f2c84a75b38d6",
+      "viewport": {
+        "width": 1366,
+        "height": 840
+      },
+      "nameZh": "双弧初见",
+      "view": "0/12/21/0.352",
+      "phase": 18,
+      "reading": "274.01 ms"
+    },
+    {
+      "name": "02-ring-shadow.png",
+      "sha256": "72b1b2699c564cb0a3fa5fad481bc35135a9a92c0db87f24aff410e95c0fce6b",
+      "viewport": {
+        "width": 1366,
+        "height": 840
+      },
+      "nameZh": "环影",
+      "view": "1/-43/-14/0.738",
+      "phase": 61,
+      "reading": "335.30 ms"
+    },
+    {
+      "name": "03-aurora.png",
+      "sha256": "9659b14e621bf7b5fb997eb00be360019560967ec84d3bb2c55d40b3cca1e507",
+      "viewport": {
+        "width": 1366,
+        "height": 840
+      },
+      "nameZh": "极光帘",
+      "view": "2/112/51/0.624",
+      "phase": 94,
+      "reading": "396.03 ms"
+    },
+    {
+      "name": "04-occlusion.png",
+      "sha256": "cc4053505fac789f96f4e9fdd481c2b2f365ea1bca82ffb246392a5a8a18d892",
+      "viewport": {
+        "width": 1366,
+        "height": 840
+      },
+      "nameZh": "失联侧",
+      "view": "3/133/-19/0.408",
+      "phase": 180,
+      "reading": "回波丢失"
+    },
+    {
+      "name": "05-grazing.png",
+      "sha256": "b712f37494bd5de6477397ff2492b313d05e2e92b381188f4dcb2674b300b5ab",
+      "viewport": {
+        "width": 1366,
+        "height": 840
+      },
+      "nameZh": "掠环",
+      "view": "4/-75/4.2/0.24",
+      "phase": 257,
+      "reading": "411.42 ms"
+    },
+    {
+      "name": "06-vortex.png",
+      "sha256": "e15922937fac84b73ee4afa5a8fb8853973ce1f26082b32cfd7790f04c4c94ac",
+      "viewport": {
+        "width": 1366,
+        "height": 840
+      },
+      "nameZh": "风眼",
+      "view": "5/-28/16/1.39",
+      "phase": 290,
+      "reading": "351.94 ms"
+    },
+    {
+      "name": "07-relay.png",
+      "sha256": "5c4aefa6c106332f733362a5576343f18024be20bdf0d5e2380bc8c77e640382",
+      "viewport": {
+        "width": 1366,
+        "height": 840
+      },
+      "nameZh": "中继站",
+      "view": "6/28/9/1.05",
+      "phase": 330,
+      "reading": "286.17 ms"
+    },
+    {
+      "name": "08-ice-cap.png",
+      "sha256": "4917edfe418536f9ba35b13457ea8d403411fcc74a039830874b40d38883dd5e",
+      "viewport": {
+        "width": 1366,
+        "height": 840
+      },
+      "nameZh": "冰冠",
+      "view": "7/-132/79/0.369",
+      "phase": 103,
+      "reading": "411.42 ms"
+    }
+  ],
+  "desktop": [
+    "8 views",
+    "103/104/103°",
+    "info/Esc",
+    "key 1",
+    "drag",
+    "wheel",
+    "Esc exit",
+    "re-entry",
+    "button exit",
+    "double host dispose"
+  ],
+  "touchEmulation": [
+    "390×844",
+    "320×610",
+    "motion on",
+    "lost and successful pulse",
+    "tap exit"
+  ],
+  "errors": [],
+  "passed": true
+}
