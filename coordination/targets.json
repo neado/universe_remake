@@ -1459,27 +1459,36 @@
       "id": "imp-inner-lava",
       "lane": "fictional-zones",
       "system": "imperial-core",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:imp-inner-lava"
+      ],
+      "local_evidence_builds": [
+        "58322db026db4f4ea1c3fd0bc38346d9d0346a2be318aca4d19596109be66d8a"
       ]
     },
     {
       "id": "imp-desert",
       "lane": "fictional-zones",
       "system": "imperial-core",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:imp-desert"
+      ],
+      "local_evidence_builds": [
+        "94e9ab30e6522ebf0be73fda3bb7beea5b58ce912551e6558de1dd16f3ad13fa"
       ]
     },
     {
       "id": "imp-moon",
       "lane": "fictional-zones",
       "system": "imperial-core",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:imp-moon"
+      ],
+      "local_evidence_builds": [
+        "c9fe3a83c78e6864b2b8281950c8d7adc1f5e7f2606eac1975263c4022a269e6"
       ]
     },
     {
@@ -1495,27 +1504,36 @@
       "id": "imp-gas",
       "lane": "fictional-zones",
       "system": "imperial-core",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:imp-gas"
+      ],
+      "local_evidence_builds": [
+        "8fbc54c56c3296a7f151c120a9e65b654f2bc192754b6c44203877ed68ddf712"
       ]
     },
     {
       "id": "imp-gas-moon",
       "lane": "fictional-zones",
       "system": "imperial-core",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:imp-gas-moon"
+      ],
+      "local_evidence_builds": [
+        "463e671d4c4385ce5654db4594b09746ba7d03d8cd1fcc622ac18f89a96733e2"
       ]
     },
     {
       "id": "imp-icegiant",
       "lane": "fictional-zones",
       "system": "imperial-core",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:imp-icegiant"
+      ],
+      "local_evidence_builds": [
+        "cf456f0cd2ff1e1dcd9ab1c70276b93cb30f7527de4fd0ccb4eadf199b0ea6a1"
       ]
     },
     {
