@@ -1,0 +1,273 @@
+diff --git a/src/celestial-observers/shared/ring-optics.mjs b/src/celestial-observers/shared/ring-optics.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..d274b318df8eab6419837445c86aaa1d4053ec38
+--- /dev/null
++++ b/src/celestial-observers/shared/ring-optics.mjs
+@@ -0,0 +1,62 @@
++/** Thin-sheet optics, independent of observer, renderer and sky/camera.
++ * Radius uses one caller-defined unit (normally equatorial planet radii);
++ * normal optical depth, transmission and the ray/normal cosine are unitless.
++ * Direct light only: no multiple-scattering or finite ring thickness.
++ */
++export function smoothEdge(value, start, end) {
++  const t = Math.max(0, Math.min((value - start) / (end - start), 1));
++  return t * t * (3 - 2 * t);
++}
++
++function window(radius, start, end, feather) {
++  return smoothEdge(radius, start, start + feather)
++    * (1 - smoothEdge(radius, end - feather, end));
++}
++
++function compileLayers(layers, maxWeight, inner, outer) {
++  return layers.map(({ start, end, feather, weight }) => {
++    if (![start, end, feather, weight].every(Number.isFinite)
++        || start < inner || end > outer || end <= start
++        || feather <= 0 || feather > end - start || weight < 0 || weight > maxWeight) {
++      throw new RangeError('Invalid radial ring layer');
++    }
++    return [start, end, feather, weight];
++  });
++}
++
++/** Build one radial optical-depth field shared by an observer's display and probe.
++ * Overlapping bands add; gap weights are fractional attenuation, applied in order.
++ * Modulation is a caller-owned, deterministic fine-structure multiplier.
++ */
++export function createRingDepthProfile({
++  inner, outer, bands, gaps = [], modulation = () => 1, maximum = Infinity,
++}) {
++  if (!Number.isFinite(inner) || !Number.isFinite(outer) || inner < 0 || outer <= inner
++      || !(maximum > 0) || typeof modulation !== 'function') {
++    throw new RangeError('Invalid ring domain');
++  }
++  const layers = compileLayers(bands, Infinity, inner, outer);
++  const divisions = compileLayers(gaps, 1, inner, outer);
++  return radius => {
++    if (!(radius >= inner && radius <= outer)) return 0;
++    let tau = 0;
++    for (const [start, end, feather, weight] of layers) {
++      tau += weight * window(radius, start, end, feather);
++    }
++    tau *= modulation(radius);
++    for (const [start, end, feather, weight] of divisions) {
++      tau *= 1 - weight * window(radius, start, end, feather);
++    }
++    return Math.min(maximum, Math.max(0, tau));
++  };
++}
++
++/** Direct-beam transmission T = exp(-tau / |mu|), mu = ray·unit normal.
++ * A transparent gap is transparent at every angle, including exactly edge-on.
++ * Optional numerical floors belong to the caller, not to the physical profile.
++ */
++export function directBeamTransmission(normalDepth, rayNormalCosine, cosineFloor = 0) {
++  if (normalDepth === 0) return 1;
++  const mu = Math.max(cosineFloor, Math.abs(rayNormalCosine));
++  return mu === 0 ? 0 : Math.exp(-normalDepth / mu);
++}
+diff --git a/src/celestial-observers/vega-d/model.mjs b/src/celestial-observers/vega-d/model.mjs
+index ddbb3629520a9065958202734d60d3e3e073b1ae..9c26924c50400c24813e304a17659af66151296d 100644
+--- a/src/celestial-observers/vega-d/model.mjs
++++ b/src/celestial-observers/vega-d/model.mjs
+@@ -1,40 +1,39 @@
++import { createRingDepthProfile, directBeamTransmission } from '../shared/ring-optics.mjs';
++
+ // All distances in this toy model are in fictional equatorial planet radii (Rp).
+ export const observerId = 'vega-d';
+ export const routes = Object.freeze(['atlas-orbit:vega-d']);
+ export const ringMin = 1.16, ringMax = 2.40, depthLimit = 2.5;
+ export const deg = Math.PI / 180;
+ export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+-const ramp = (x, a, b) => {
+-  const t = clamp((x - a) / (b - a), 0, 1);
+-  return t * t * (3 - 2 * t);
+-};
+ 
+-// Deliberately non-periodic spacing. The *same* depth profile supplies both the
+-// ring shader and the interactive radial occultation instrument.
+-export function depth(r) {
+-  if (!(r >= ringMin && r <= ringMax)) return 0;
+-  const zone = (a, b, edge) => ramp(r, a, a + edge) * (1 - ramp(r, b - edge, b));
+-  const envelope = .19 * zone(1.16, 1.49, .068)
+-    + .39 * zone(1.27, 1.50, .022)
+-    + 1.41 * zone(1.50, 1.905, .008)
+-    + .33 * zone(1.70, 1.88, .017)
+-    + .75 * zone(1.977, 2.257, .006)
+-    + .17 * zone(2.273, 2.323, .01)
+-    + .34 * zone(2.346, 2.361, .002)
+-    + .07 * zone(2.365, 2.4, .01);
+-  const striation = .92 + .13 * Math.sin(49 * r + 2 * Math.sin(17 * r))
++// The same invented profile supplies the ring shader and the radial probe.
++export const depth = createRingDepthProfile({
++  inner: ringMin, outer: ringMax, maximum: depthLimit,
++  bands: [
++    { start: 1.16, end: 1.49, feather: .068, weight: .19 },
++    { start: 1.27, end: 1.50, feather: .022, weight: .39 },
++    { start: 1.50, end: 1.905, feather: .008, weight: 1.41 },
++    { start: 1.70, end: 1.88, feather: .017, weight: .33 },
++    { start: 1.977, end: 2.257, feather: .006, weight: .75 },
++    { start: 2.273, end: 2.323, feather: .01, weight: .17 },
++    { start: 2.346, end: 2.361, feather: .002, weight: .34 },
++    { start: 2.365, end: 2.4, feather: .01, weight: .07 },
++  ],
++  gaps: [
++    { start: 1.598, end: 1.613, feather: .002, weight: .88 },
++    { start: 2.136, end: 2.154, feather: .002, weight: .94 },
++    { start: 1.807, end: 1.812, feather: .001, weight: .79 },
++  ],
++  modulation: r => .92 + .13 * Math.sin(49 * r + 2 * Math.sin(17 * r))
+     + .17 * Math.sin(157 * r + 4 * Math.sin(39 * r))
+     + .12 * Math.sin(298 * r + 3 * Math.cos(57 * r))
+-    + .10 * Math.sin(710 * r + Math.cos(168 * r)) + .08 * Math.sin(1477 * r);
+-  return clamp(envelope * striation * (1 - .88 * zone(1.598, 1.613, .002))
+-    * (1 - .94 * zone(2.136, 2.154, .002)) * (1 - .79 * zone(1.807, 1.812, .001)), 0, depthLimit);
+-}
++    + .10 * Math.sin(710 * r + Math.cos(168 * r)) + .08 * Math.sin(1477 * r),
++});
+ 
+-// Direct beam only; homogeneous infinitesimal sheet, no multiple scattering.
+-// In-plane rays use the grazing limit (a true gap is always transparent).
++// In-plane rays use Vega d's original numerical grazing limit.
+ export function transmission(r, elevation) {
+-  const tau = depth(r);
+-  return tau === 0 ? 1 : Math.exp(-tau / Math.max(1e-6, Math.abs(Math.sin(elevation * deg))));
++  return directBeamTransmission(depth(r), Math.sin(elevation * deg), 1e-6);
+ }
+ 
+ // Independent experiments, not positions along an ephemeris. Offsets are in
+diff --git a/src/celestial-observers/vegac-ii/optics.js b/src/celestial-observers/vegac-ii/optics.js
+index e2440666b0596e9c48a41ab3d4fca33917744e63..a63dae165411de976a4a8cc0854cbf7572b52705 100644
+--- a/src/celestial-observers/vegac-ii/optics.js
++++ b/src/celestial-observers/vegac-ii/optics.js
+@@ -1,3 +1,5 @@
++import { createRingDepthProfile, directBeamTransmission, smoothEdge } from '../shared/ring-optics.mjs';
++
+ /** Vega-M2 is a fictional catalogue moon. Radii below are in projected Vega c
+  * equatorial radii; neither the orbit nor the rings are measured parameters. */
+ export const target = Object.freeze({
+@@ -6,34 +8,31 @@ export const target = Object.freeze({
+ });
+ export const limits = Object.freeze({ min: 1.12, max: 2.52, minB: 5, maxB: 65 });
+ export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(x, b));
+-export function ease(a, b, x) {
+-  const t = clamp((x - a) / (b - a));
+-  return t * t * (3 - 2 * t);
+-}
+-
+-function band(r, start, end, feather) {
+-  return ease(start, start + feather, r) * (1 - ease(end - feather, end, r));
+-}
++export const ease = (a, b, x) => smoothEdge(x, a, b);
+ 
+-// Deliberately invented optical depth field. All lenses, the profile and the
+-// photometer sample this one field; display grit is NOT integrated as signal.
+-export function normalDepth(r) {
+-  if (r < 1.165 || r > 2.448) return 0;
+-  const weave = 1 + 0.12 * Math.sin(138 * r + Math.cos(74 * r))
+-    + 0.085 * Math.sin(355 * r) + 0.04 * Math.cos(827 * r);
+-  const base = 0.095 * band(r, 1.165, 1.397, 0.026)
+-    + 0.42 * band(r, 1.315, 1.358, 0.006)
+-    + 0.63 * band(r, 1.405, 1.729, 0.012)
+-    + 0.48 * band(r, 1.546, 1.678, 0.032)
+-    + 0.019 * band(r, 1.729, 1.837, 0.011)
+-    + 0.27 * band(r, 1.797, 1.812, 0.003)
+-    + 0.37 * band(r, 1.828, 2.241, 0.018)
+-    + 0.19 * band(r, 1.91, 2.037, 0.015)
+-    + 0.12 * band(r, 2.28, 2.339, 0.011)
+-    + 0.037 * band(r, 2.362, 2.448, 0.035);
+-  return base * weave * (1 - 0.91 * band(r, 2.067, 2.102, 0.006))
+-    * (1 - 0.44 * band(r, 1.484, 1.51, 0.004));
+-}
++// Invented depths in Vega c equatorial radii. All lenses, the profile and
++// the photometer sample this field; display grit is NOT integrated as signal.
++export const normalDepth = createRingDepthProfile({
++  inner: 1.165, outer: 2.448,
++  bands: [
++    { start: 1.165, end: 1.397, feather: 0.026, weight: 0.095 },
++    { start: 1.315, end: 1.358, feather: 0.006, weight: 0.42 },
++    { start: 1.405, end: 1.729, feather: 0.012, weight: 0.63 },
++    { start: 1.546, end: 1.678, feather: 0.032, weight: 0.48 },
++    { start: 1.729, end: 1.837, feather: 0.011, weight: 0.019 },
++    { start: 1.797, end: 1.812, feather: 0.003, weight: 0.27 },
++    { start: 1.828, end: 2.241, feather: 0.018, weight: 0.37 },
++    { start: 1.91, end: 2.037, feather: 0.015, weight: 0.19 },
++    { start: 2.28, end: 2.339, feather: 0.011, weight: 0.12 },
++    { start: 2.362, end: 2.448, feather: 0.035, weight: 0.037 },
++  ],
++  gaps: [
++    { start: 2.067, end: 2.102, feather: 0.006, weight: 0.91 },
++    { start: 1.484, end: 1.51, feather: 0.004, weight: 0.44 },
++  ],
++  modulation: r => 1 + 0.12 * Math.sin(138 * r + Math.cos(74 * r))
++    + 0.085 * Math.sin(355 * r) + 0.04 * Math.cos(827 * r),
++});
+ 
+ export function measure(radius, opening) {
+   if (!Number.isFinite(radius) || !Number.isFinite(opening)) throw new TypeError('Expected finite radius and opening');
+@@ -41,7 +40,7 @@ export function measure(radius, opening) {
+       || Math.abs(opening) > limits.maxB) throw new RangeError('Outside Vega-M2 model domain');
+   const depth = normalDepth(radius);
+   const mu = Math.abs(Math.sin(opening * Math.PI / 180));
+-  const transmission = Math.exp(-depth / mu);
++  const transmission = directBeamTransmission(depth, mu);
+   return { radius, opening, depth, transmission };
+ }
+ 
+diff --git a/tools/celestial-tests/shared/ring-optics.test.mjs b/tools/celestial-tests/shared/ring-optics.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..3c8fa92857a1ceec0e8d69724706001955578a1a
+--- /dev/null
++++ b/tools/celestial-tests/shared/ring-optics.test.mjs
+@@ -0,0 +1,51 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {
++  createRingDepthProfile, directBeamTransmission, smoothEdge,
++} from '../../../src/celestial-observers/shared/ring-optics.mjs';
++import { normalDepth, measure } from '../../../src/celestial-observers/vegac-ii/optics.js';
++import { depth, transmission } from '../../../src/celestial-observers/vega-d/model.mjs';
++
++const layer = (start, end, feather, weight) => ({ start, end, feather, weight });
++test('radial ramps are bounded and taper at both band edges', () => {
++  assert.equal(smoothEdge(-1, 0, 1), 0);
++  assert.equal(smoothEdge(.5, 0, 1), .5);
++  assert.equal(smoothEdge(2, 0, 1), 1);
++  const field = createRingDepthProfile({ inner: 1, outer: 3, bands: [layer(1, 3, .5, 2)] });
++  assert.deepEqual([.9, 1, 1.25, 2, 2.75, 3, 3.1].map(field), [0, 0, 1, 2, 1, 0, 0]);
++});
++
++test('bands add, gaps attenuate, and maximum caps last', () => {
++  const field = createRingDepthProfile({
++    inner: 1, outer: 3, bands: [layer(1, 3, .2, 1), layer(1, 3, .2, 2)],
++    gaps: [layer(1.7, 2.3, .1, .5)], modulation: () => 2, maximum: 4,
++  });
++  assert.equal(field(1.35), 4);
++  assert.equal(field(2), 3);
++});
++
++test('invalid ring configuration is rejected and caller mutation cannot change the profile', () => {
++  const common = { inner: 1, outer: 3, bands: [layer(1, 3, .2, 1)] };
++  assert.throws(() => createRingDepthProfile({ ...common, outer: 0 }), RangeError);
++  assert.throws(() => createRingDepthProfile({ ...common, bands: [layer(1, 3, 0, 1)] }), RangeError);
++  assert.throws(() => createRingDepthProfile({ ...common, gaps: [layer(1.7, 2.3, .1, 1.01)] }), RangeError);
++  const field = createRingDepthProfile(common);
++  common.bands[0].weight = 0;
++  assert.equal(field(2), 1);
++});
++
++test('thin-sheet direct transmission respects normal-depth, side symmetry and grazing limits', () => {
++  assert.equal(directBeamTransmission(1, 1), Math.exp(-1));
++  assert.equal(directBeamTransmission(1, -.5), Math.exp(-2));
++  assert.equal(directBeamTransmission(0, 0), 1);
++  assert.equal(directBeamTransmission(1, 0), 0);
++  assert.equal(directBeamTransmission(1e-6, 0, 1e-6), Math.exp(-1));
++});
++
++test('the two observers use separate profiles and keep their existing angle domains', () => {
++  assert.notEqual(normalDepth(1.6), depth(1.6));
++  assert.throws(() => measure(1.6, 0), RangeError);
++  assert.equal(measure(1.6, -25).transmission, measure(1.6, 25).transmission);
++  assert.equal(transmission(1.94, 0), 1); // a true gap
++  assert.equal(transmission(1.76, 0), 0); // thick band, edge-on
++});
