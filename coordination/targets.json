@@ -789,9 +789,12 @@
       "id": "vegac-ii",
       "lane": "nearby",
       "system": "vega",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:vegac-ii"
+      ],
+      "local_evidence_builds": [
+        "4b370d54f0b0775fbd87c174ed0df3e223c254be026792322a4d08d71ce9dafb"
       ]
     },
     {
