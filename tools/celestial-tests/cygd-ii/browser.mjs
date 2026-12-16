@@ -1,0 +1,105 @@
+import {createRequire} from 'node:module';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const require=createRequire(import.meta.url);
+const {chromium}=require('playwright');
+const fixture=await readFile(new URL('./component.html',import.meta.url),'utf8');
+const source=await readFile(new URL('../../../src/celestial-observers/cygd-ii/index.mjs',import.meta.url),'utf8');
+if(!process.argv[2])throw Error('Use an unused output directory');
+const dir=resolve(process.argv[2]);
+await mkdir(dir);
+const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,args:['--disable-background-networking','--no-zygote','--disable-gpu']});
+const shots=[], errors=[], tests=[];
+try {
+ const fixturePage=async(width,height)=>{
+  const p=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'});
+  p.on('pageerror',error=>errors.push(error.message));
+  await p.route('**/*',r=>{
+   const url=new URL(r.request().url());
+   if(url.origin!=='https://cygd-ii.test')return r.abort();
+   if(url.pathname.endsWith('/component.html'))return r.fulfill({contentType:'text/html; charset=utf-8',body:fixture});
+   if(url.pathname==='/src/celestial-observers/cygd-ii/index.mjs')return r.fulfill({contentType:'text/javascript; charset=utf-8',body:source});
+   return r.fulfill({status:404});
+  });
+  await p.goto('https://cygd-ii.test/tools/celestial-tests/cygd-ii/component.html');
+  await p.getByRole('button',{name:'进入 Cygnus M2'}).click();
+  await p.getByRole('img').first().waitFor();
+  return p;
+ };
+ const snap=async(p,file,note)=>{
+  await p.evaluate(()=>document.fonts.ready);
+  const [kind,t]=await Promise.all([p.locator('[data-kind]').textContent(),p.locator('[data-transmit]').textContent()]);
+  const bytes=await p.screenshot({path:join(dir,file),fullPage:true,animations:'disabled'});
+  shots.push({file,note,kind,transmission:t,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
+ };
+ const station=async(p,name)=>p.getByRole('button',{name,exact:true}).click();
+ const kind=async(p,k)=>assert.equal(await p.locator('[data-kind]').textContent(),k);
+ const tx=async p=>Number.parseFloat(await p.locator('[data-transmit]').textContent());
+ const first=await fixturePage(1080,900);
+ assert.equal(await first.getByRole('img').count(),2);
+ assert.equal(await first.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches),true);
+ await kind(first,'环粒子衰减');
+ const baseTransmission=await tx(first);
+ const pixels=await first.locator('canvas').first().evaluate(c=>{
+   const g=c.getContext('2d');return [[85,345],[585,220],[970,35]].map(([x,y])=>Array.from(g.getImageData(x,y,1,1).data).join(','));
+ });
+ assert.equal(new Set(pixels).size,3);assert.ok(pixels.every(p=>p.endsWith(',255')));
+ await snap(first,'01-dense-ring.png','Desktop initial light scan at the dense ring');
+ tests.push('Mount reduced-motion component; both Canvas surfaces and a nonuniform rendered scene');
+ await station(first,'环外校准');await kind(first,'无环阻挡');assert.equal(await tx(first),100);
+ await snap(first,'02-outside-calibration.png','100% signal outside the modeled ring');
+ await station(first,'外环薄幕');await station(first,'14°');const low=await tx(first);await station(first,'60°');assert.ok(await tx(first)>low);
+ await station(first,'14°');await snap(first,'03-low-angle-veil.png','Low viewing angle increases extinction through the outer veil');
+ await station(first,'60°');await station(first,'狭缝');await kind(first,'低光深环隙');assert.ok(await tx(first)>baseTransmission);
+ await snap(first,'04-gap-recovery.png','High-angle recovery in the low-density gap');
+ tests.push('Stations traverse off-ring, outer veil and transparent gap; elevation changes transmission');
+ await station(first,'母星遮挡');await station(first,'几何校准');await kind(first,'母星不透明遮挡');
+ assert.equal(await tx(first),0);assert.equal(await first.locator('[data-depth]').textContent(),'—');
+ await snap(first,'05-opaque-disk-geometry.png','Opaque disk blocks the source; separate geometry trace');
+ await station(first,'密环');await station(first,'法向光深');await kind(first,'环粒子衰减');
+ await snap(first,'06-optical-depth.png','Dense ring resolved by normal optical-depth channel');
+ await station(first,'出掩');await station(first,'透过率');await kind(first,'环粒子衰减');
+ await snap(first,'07-egress.png','Reappearance of the source on the other side of the disk');
+ const slider=first.getByRole('slider');
+ await slider.press('Home');await kind(first,'无环阻挡');
+ await slider.press('ArrowRight');assert.match(await slider.getAttribute('aria-valuetext'),/^1%/);
+ await slider.press('End');await kind(first,'无环阻挡');assert.match(await slider.getAttribute('aria-valuetext'),/^100%/);
+ await station(first,'复位仪器');assert.match(await slider.getAttribute('aria-valuetext'),/^25%/);
+ tests.push('Body and depth data kept separate; plot modes, slider Home/ArrowRight/End and reset');
+ await slider.press('Escape');
+ const opener=first.getByRole('button',{name:'进入 Cygnus M2'});
+ await opener.waitFor();assert.equal(await first.getByRole('img').count(),0);
+ assert.equal(await opener.evaluate(e=>e===document.activeElement),true);
+ await opener.click();await first.getByRole('button',{name:/退出观测/}).click();assert.equal(await first.getByRole('img').count(),0);
+ await opener.click();
+ const outside=first.getByRole('button',{name:'切换到宿主控件'});
+ await outside.click();assert.equal(await first.getByRole('img').count(),0);assert.equal(await outside.evaluate(e=>e===document.activeElement),true);
+ tests.push('Escape/reset/explicit exit, reopening, route teardown preserves external focus');
+ const narrow=await fixturePage(390,844);await station(narrow,'狭缝');await station(narrow,'法向光深');
+ assert.equal(await narrow.evaluate(()=>document.documentElement.scrollWidth===innerWidth),true);
+ await snap(narrow,'08-narrow-survey.png','390px Chromium emulated narrow viewport, not a physical phone');
+ tests.push('Readable 390px emulated narrow viewport without page overflow');
+ const perf=await first.evaluate(async()=>{
+  const mod=await import('/src/celestial-observers/cygd-ii/index.mjs');
+  const host=document.createElement('div');document.body.append(host);
+  const h=mod.mountCygnusM2(host,{focus:false}),shadow=h.element.shadowRoot;
+  const slider=shadow.querySelector('[type=range]'), angle1=shadow.querySelector('[data-angle="14"]'),angle2=shadow.querySelector('[data-angle="60"]');
+  const time=(run,n)=>{const all=[];for(let i=0;i<n+8;i++){const t=performance.now();run(i);if(i>=8)all.push(performance.now()-t)}all.sort((a,b)=>a-b);
+     return {n,p50:all[Math.ceil(n*.5)-1],p95:all[Math.ceil(n*.95)-1]}};
+  try{
+   const start=h.diagnostics().plotRebuilds;
+   await new Promise(r=>setTimeout(r,130));const idle=h.diagnostics().plotRebuilds-start;
+   const cursor=time(i=>{slider.value=String((i*17)%101);slider.dispatchEvent(new Event('input',{bubbles:true}))},64);
+   const same=h.diagnostics().plotRebuilds-start;
+   const replot=time(i=>(i%2?angle1:angle2).click(),32);
+   return {cursor,replot,cursorStaticRebuilds:same,replotRebuilds:h.diagnostics().plotRebuilds-start-same,idleRebuilds:idle};
+  }finally{h.dispose();host.remove()}
+ });
+ assert.equal(perf.cursorStaticRebuilds,0);assert.equal(perf.idleRebuilds,0);assert.equal(perf.replotRebuilds,40);
+ assert.equal(new Set(shots.map(x=>x.sha256)).size,8);assert.deepEqual(errors,[]);
+ const out={scope:'Actual Chromium component screenshots; separate from native game or astronomical observations',browser:browser.version(),sourceSha256:createHash('sha256').update(source).digest('hex'),tests,performance:perf,pageErrors:errors,shots};
+ await writeFile(join(dir,'capture.json'),JSON.stringify(out,null,2)+'\n',{flag:'wx'});
+ console.log(JSON.stringify(out));
+}finally{await browser.close()}
