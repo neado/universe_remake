@@ -624,9 +624,12 @@
       "id": "sirius-1",
       "lane": "nearby",
       "system": "sirius",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:sirius-1"
+      ],
+      "local_evidence_builds": [
+        "15ab3044a3a513fd911f45ea0ae8c0940d7842fc5998a62f09b3afd88f421a7d"
       ]
     },
     {
@@ -720,9 +723,12 @@
       "id": "vega-b",
       "lane": "nearby",
       "system": "vega",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:vega-b"
+      ],
+      "local_evidence_builds": [
+        "f939b995940f52447722b015cc8e870435ba2040f622981dc5cd154a5c468938"
       ]
     },
     {
