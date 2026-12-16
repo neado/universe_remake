@@ -455,9 +455,12 @@
       "id": "alpha-cen-ab",
       "lane": "nearby",
       "system": "alpha-centauri",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:alpha-cen-ab"
+      ],
+      "local_evidence_builds": [
+        "03fee6f0b8cd33d69a383c6b0a8f04c8133b0796b2d2261e64e8311af46a4c93"
       ]
     },
     {
@@ -824,9 +827,12 @@
       "id": "carina-c",
       "lane": "heat-light",
       "system": "carina",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:carina-c"
+      ],
+      "local_evidence_builds": [
+        "83916c5b28ab24ce6716ee59d52bebabbb1d21f87581d080ac6976ec58979896"
       ]
     },
     {
@@ -1010,9 +1016,12 @@
       "id": "vela-b",
       "lane": "extreme",
       "system": "vela-pulsar",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:vela-b"
+      ],
+      "local_evidence_builds": [
+        "c5e0056e6dbbbd7a72b9235f7c6519321e816e4028525a5b359cde32f3611c8a"
       ]
     },
     {
@@ -1213,9 +1222,12 @@
       "id": "crab-anvil",
       "lane": "heat-light",
       "system": "crab-nebula",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:crab-anvil"
+      ],
+      "local_evidence_builds": [
+        "0e3feef292704d9eb2c551270c80b19b8fb06a29bfb355165493539b1ab42b26"
       ]
     },
     {
