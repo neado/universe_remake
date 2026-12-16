@@ -57,5 +57,6 @@ export const callistoSurface = /* glsl */ `
     albedo += ice * scars.x * (.31 + .28 * bed);
     height = .068 * region + .023 * bed + .006 * gravel + .0021 * dust
       + .029 * scarp + 3.12 * scars.z;
+    // @atlas-galilean-callisto
   }
 `;

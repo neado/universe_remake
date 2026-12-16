@@ -31,6 +31,7 @@ import {
   upgradeSatellitePhenomena,
 } from './ice-giants-and-moons.js';
 import { createSolarDeepBackdrop } from './solar-deep-backdrop.js';
+import { installCygnusDRingObservation } from './cygnus-d-ring-observation.js';
 import { createExtremeStarPhenomenon, createOrbitWonderBeacon, createStellarSphereMaterial } from './extreme-wonders.js';
 
 const GAS_GIANT_IDS = new Set(['jupiter', 'saturn']);
@@ -157,6 +158,7 @@ export function createGrandOrbitStage({
   airless = false,
   createPlanetMesh = null,
   createSatelliteMesh = null,
+  skipBuiltinRings = false,
   sunDirection = null,
   wonderSpec = null,
   aspect = 1.6,
@@ -306,7 +308,7 @@ export function createGrandOrbitStage({
   }
 
   // 4) 巨型星环（土星多层解析本影 + 粒子环；天王星或系外带环巨星冰环）
-  if (scale.hasRing) {
+  if (scale.hasRing && !skipBuiltinRings) {
     if (id === 'saturn' || scale.tier === 'gas-giant') {
       try {
         const saturnRings = createSaturnRingSystem({
@@ -327,6 +329,7 @@ export function createGrandOrbitStage({
         const deltaR = isMainSaturn(body) ? SATURN_RING_OUTER_RATIO - SATURN_RING_INNER_RATIO : 1.08;
         primary.material.uniforms?.uRingSpan?.value.set(innerR, deltaR);
         primary.add(saturnRings.group);
+        installCygnusDRingObservation(body, primary, saturnRings.group);
         const context = { sunDir, cameraPos: null };
         updaters.push((_t, pos, dt) => {
           context.cameraPos = pos;

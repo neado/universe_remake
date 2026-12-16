@@ -1,0 +1,41 @@
+.orbit-nebula-controls[data-giant-observation] {
+  display: block;
+  box-sizing: border-box;
+  padding: 0 13px;
+  color: #dce6f5;
+  overflow-x: visible;
+}
+.orbit-nebula-controls[data-giant-observation][open] {
+  width: min(282px, calc(100vw - 24px));
+  border-radius: 16px;
+  padding-bottom: 9px;
+}
+[data-giant-observation] summary {
+  min-height: 44px;
+  align-content: center;
+  color: #d9ebff;
+  cursor: pointer;
+  font-size: 12.5px;
+}
+[data-giant-observation] p {
+  margin: 0 0 5px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+[data-giant-observation] a { color: #b9d8f8; font-size: 12px; }
+[data-giant-observation] :is(summary, a):focus-visible {
+  outline: 2px solid #b9d8f8;
+  outline-offset: 2px;
+}
+@media (min-width: 701px) and (max-width: 960px) {
+  .orbit-nebula-controls[data-giant-observation] { left: calc(50% - 90px); }
+}
+@media (max-width: 700px) {
+  .orbit-nebula-controls[data-giant-observation] { top: calc(194px + env(safe-area-inset-top)); }
+  #app:has(.mission-panel:not(.collapsed, [hidden])) [data-giant-observation] { display: none; }
+  #app.flight-mode:has([data-giant-observation]) .toast { top: calc(255px + env(safe-area-inset-top)); }
+  #app.flight-mode:has([data-giant-observation][open]) .toast { top: calc(370px + env(safe-area-inset-top)); }
+}
+@media (max-width: 700px) and (max-height: 520px) {
+  .orbit-nebula-controls[data-giant-observation] { top: calc(109px + env(safe-area-inset-top)); }
+}

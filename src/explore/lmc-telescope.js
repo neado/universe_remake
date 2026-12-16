@@ -8,12 +8,14 @@ export const LMC_TELESCOPE_PROFILE = 10;
 
 export function createLmcTelescopeMaterial(vertexShader) {
   return new THREE.ShaderMaterial({
+    uniforms: { uObservationCompare: { value: false } },
     transparent: true,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     side: THREE.DoubleSide,
     vertexShader,
     fragmentShader: /* glsl */ `
+      uniform bool uObservationCompare;
       varying vec2 vUv;
       float grain(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
       float field(vec2 p){
@@ -84,6 +86,21 @@ export function createLmcTelescopeMaterial(vertexShader) {
         vec3 gas=vec3(.94,.29,.48)*rose+doradusGlow(q);
         float envelope=1.-smoothstep(.79,.99,r);
         vec3 color=(blue*(1.-shadow*.54)+cream+stars+gas)*envelope;
+        if (uObservationCompare) {
+          // Gaia-like density display: a broad stellar bar, a diffuse halo
+          // and traced arm, not the ionized-gas brightness of 30 Doradus.
+          float outer = gauss(vec2(winding*2.08,(diskR-.67)*7.8))
+                        * (1.-smoothstep(.67,.92,diskR)) * smoothstep(.36,.53,diskR);
+          float background = gauss(d*vec2(1.57,2.55)) * (1.-smoothstep(.57,.92,diskR));
+          float pockets = .57 + .43*clouds(d*vec2(37.,49.)+9.);
+          float density = (.29*broadBar + .43*denseBar)*(.83+.17*pockets)
+                        + (.26*arc + .15*outer)*pockets + .075*background + .045*halo;
+          float scaled = log(1.+5.1*density)/log(6.1);
+          vec3 densityColor = mix(vec3(.13,.26,.63),vec3(1.03,.80,.52),
+                                  smoothstep(.12,.78,scaled));
+          color = (densityColor * (.62*scaled) + .92*stars
+                 + vec3(.16,.25,.55)*outer*.057) * envelope;
+        }
         // Additive blending weights RGB by alpha. Keep line brightness but
         // decay the pure black margin, with no glowing circular boundary.
         gl_FragColor=vec4(color, envelope);

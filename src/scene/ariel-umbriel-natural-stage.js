@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { iceObservationGLSL } from './ice-observation.js';
 import { sphereNoiseGLSL } from './exoplanet-surfaces.js';
 
 // JPL mean radii and USGS/IAU spans (km). The features rotate with the
@@ -52,7 +53,7 @@ const umbrielSurface = /* glsl */ `
 function makeGlobe(radius, reliefNormalGLSL, id, feature, extent, surface) {
   const material = new THREE.ShaderMaterial({
     extensions: { derivatives: true },
-    uniforms: { uLight: { value: new THREE.Vector3(1, 0, 0) } },
+    uniforms: { uLight: { value: new THREE.Vector3(1, 0, 0) }, uIceMode: { value: 0 } },
     vertexShader: /* glsl */ `
       varying vec3 vBody, vNormal, vEye;
       void main() {
@@ -65,6 +66,7 @@ function makeGlobe(radius, reliefNormalGLSL, id, feature, extent, surface) {
     fragmentShader: /* glsl */ `
       varying vec3 vBody, vNormal, vEye;
       uniform vec3 uLight;
+      ${iceObservationGLSL}
       const vec3 axis = vec3(${feature.axis.join(', ')});
       const float extent = ${extent.toFixed(8)};
       ${sphereNoiseGLSL}
@@ -111,6 +113,7 @@ function makeGlobe(radius, reliefNormalGLSL, id, feature, extent, surface) {
         vec3 face = reliefNormal(N,height,smoothstep(.045,.2,eye));
         float sun = max(0.,dot(face,L))*smoothstep(-.018,.061,mu);
         gl_FragColor = vec4(albedo*(vec3(.010,.014,.022)+.074*max(0.,mu)+.85*sun),1.);
+        gl_FragColor.rgb = iceObservation(gl_FragColor.rgb, albedo, N, face, eye);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,

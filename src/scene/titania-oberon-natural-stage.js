@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { iceObservationGLSL } from './ice-observation.js';
 import { sphereNoiseGLSL } from './exoplanet-surfaces.js';
 
 // JPL mean radii; IAU/USGS features 6245, 2340 (diameters in km).
@@ -49,7 +50,7 @@ function globe(size, reliefNormalGLSL, id, feature, terrain) {
   // On a unit sphere, chord distance to the rim at half the surface span.
   const radius = 2*Math.sin(feature.diameter/(4*feature.radius));
   const material = new THREE.ShaderMaterial({
-    uniforms: { uLight: { value: new THREE.Vector3(1, 0, 0) } },
+    uniforms: { uLight: { value: new THREE.Vector3(1, 0, 0) }, uIceMode: { value: 0 } },
     extensions: { derivatives: true },
     vertexShader: /* glsl */ `
       varying vec3 vLocal, vNormal, vEye;
@@ -63,6 +64,7 @@ function globe(size, reliefNormalGLSL, id, feature, terrain) {
     fragmentShader: /* glsl */ `
       varying vec3 vLocal, vNormal, vEye;
       uniform vec3 uLight;
+      ${iceObservationGLSL}
       const vec3 axis = vec3(${feature.axis.join(', ')});
       const float radius = ${radius.toFixed(8)};
       ${sphereNoiseGLSL}
@@ -112,6 +114,7 @@ function globe(size, reliefNormalGLSL, id, feature, terrain) {
         vec3 normal = reliefNormal(N,height,smoothstep(.04,.19,view));
         float sun = max(0.,dot(normal,L))*smoothstep(-.015,.075,mu);
         gl_FragColor = vec4(albedo*(vec3(.01,.013,.019)+.077*max(0.,mu)+.88*sun),1.);
+        gl_FragColor.rgb = iceObservation(gl_FragColor.rgb, albedo, N, normal, view);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,

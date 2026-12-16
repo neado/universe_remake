@@ -1,0 +1,68 @@
+.card-occultation-launch {
+  position:fixed; z-index:26; left:17px; bottom:calc(133px + env(safe-area-inset-bottom));
+  min-height:44px; padding:0 13px; border:1px solid #8cb1c9; border-radius:8px;
+  background:#172b41f5; color:#dcf3fb; font:650 .89rem system-ui; cursor:pointer;
+}
+#app:is(.hud-hidden,.clean-view,.warp-active,.warp-cinema) .card-occultation-launch {display:none}
+.card-occultation-launch:focus-visible,.card-survey :focus-visible {outline:2px solid #a8edf9;outline-offset:2px}
+.card-survey {
+  box-sizing:border-box; inset:0; width:min(948px,calc(100vw - 22px)); max-width:none;
+  max-height:calc(100dvh - 22px); overflow:auto; overscroll-behavior:contain; margin:auto; padding:15px;
+  border:1px solid #6983a8; border-radius:14px; background:linear-gradient(149deg,#22324e,#0e1728 76%);
+  color:#eaf4ff; color-scheme:dark; font:14px/1.4 system-ui; box-shadow:0 13px 60px #030712b5;
+}
+.card-survey::backdrop {background:#050813bf}
+.card-survey * {box-sizing:border-box;min-width:0}
+.card-survey [hidden] {display:none!important}
+.card-survey header {display:flex;gap:8px;justify-content:space-between;align-items:center}
+.card-survey h2 {font-size:clamp(1.19rem,4.4vw,1.86rem);line-height:1.22;margin:0}
+.card-survey small {color:#b3dcef;letter-spacing:.11em;font-size:.74rem}
+.card-survey p {margin:.52rem 0}
+.card-boundary {font-size:.85rem;color:#d0dfee}
+.card-views {display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.card-views section {background:#101a2c;padding:7px;border:1px solid #536a8d;border-radius:8px}
+.card-overline {display:flex;justify-content:space-between;gap:4px;font-size:.75rem;color:#c7d8f2;padding:0 1px 5px}
+.card-rings {position:relative;overflow:hidden;border:1px solid #586889;border-radius:5px}
+.card-rings canvas {display:block;width:100%;height:auto}
+.card-marker {
+  position:absolute;width:15px;height:15px;transform:translate(-50%,-50%);border:1px solid #a8f8f7;border-radius:50%;
+  display:grid;place-items:center;box-shadow:0 0 7px #071020;background:#0d253899;
+}
+.card-marker i {width:3px;height:3px;background:#b2fdff;border-radius:50%}
+.card-sightline {position:absolute;right:5px;bottom:5px;font-size:.67rem;color:#bbdce8;background:#101829dc;padding:2px 5px;border-radius:4px}
+.card-chart {display:block;width:100%;height:auto;background:#0d1729;border:1px solid #475d7f;border-radius:5px;cursor:crosshair}
+.card-chart text {fill:#a9bfd8;font:13px system-ui}
+.card-gap {fill:#1d536660}
+.card-grid,.card-reference,.card-trace {fill:none;vector-effect:non-scaling-stroke}
+.card-grid {stroke:#3b5272;stroke-width:1}
+.card-reference {stroke:#c3a4ee;stroke-width:1.7;stroke-dasharray:4 3;opacity:.9}
+.card-trace {stroke:#a5f7f0;stroke-width:2}
+.card-cursor {stroke:#ffc093;stroke-width:1.2;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.card-dot {fill:#ffc093;stroke:#192b42;stroke-width:1.7}
+.card-meters,.card-chart-key {display:flex;flex-wrap:wrap;gap:3px 13px;padding:5px 1px;color:#c9ddf5;font-size:.76rem}
+.card-chart-key span:nth-child(2) {color:#dec4ff}
+.card-meters span {display:inline-flex;align-items:center;gap:5px}
+.card-meters i {display:inline-block;height:7px;width:7px;border-radius:50%;background:#fff1cc;box-shadow:0 0 7px #ffdb8d}
+.card-meters strong {color:#fce2b3;font-weight:600}
+.card-survey button {
+  min-height:44px;padding:0 .65rem;border:1px solid #597497;border-radius:7px;background:#19263e;
+  color:#eef7ff;font:inherit;font-size:.82rem;cursor:pointer;
+}
+.card-survey button[aria-pressed=true] {background:#294858;border-color:#9de6ed;color:#e0ffff}
+.card-controls {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px;margin-top:8px}
+.card-controls label {display:flex;align-items:center;gap:7px;font-size:.8rem;color:#d6e6f5}
+.card-controls [role=group] {display:flex;gap:4px;justify-content:flex-end}
+.card-controls input {flex:1;min-width:0;min-height:30px;margin:0;accent-color:#8ce5ef;touch-action:pan-y}
+.card-survey output {display:block;margin-top:7px;color:#f9d8b2;font-variant-numeric:tabular-nums;font-weight:600;font-size:.85rem}
+.card-survey footer {border-top:1px solid #586f91;margin-top:8px;color:#cad9ee;font-size:.81rem}
+.card-survey footer div {display:flex;flex-wrap:wrap;gap:6px 14px}
+.card-survey a {color:#a5dcf9;text-underline-offset:2px}
+@media(max-width:670px){
+  .card-occultation-launch {left:10px;bottom:calc(142px + env(safe-area-inset-bottom))}
+  .card-survey {padding:9px}
+  .card-views {grid-template-columns:1fr;gap:6px}
+  .card-controls {grid-template-columns:1fr;gap:3px}
+  .card-controls [role=group] {justify-content:flex-start;flex-wrap:wrap}
+  .card-controls [role=group] button {flex:1}
+  .card-survey button {padding:0 .49rem}
+}

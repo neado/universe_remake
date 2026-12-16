@@ -1,0 +1,11 @@
+# Sanctum Ember: cut scarps, bright layers and dark sand
+
+Exact fictional natural planet `sanctum-ember` in authored `elysian-sanctum`; native route `atlas-orbit:sanctum-ember`. This module changes only the near-orbit presentation and lens. It does not alter the chart catalog, sibling planets, landing, procedural surface, controls for normal flight, or saves.
+
+- [HiRISE's image of Candor Chasma](https://science.nasa.gov/photojournal/wallrock-and-light-toned-layering-in-candor-chasma/) shows dark wall rock with spurs and gullies alongside lighter layered deposits. The invented branching scarps, terraces, deposits and their relative scales are not copied from that image. No NASA pixels, colors or terrain data are embedded.
+- [HiRISE's paired Nili Patera photographs](https://science.nasa.gov/photojournal/ripple-movement-on-sand-dune-in-nili-patera-mars/) show dark rippled sand over lighter rock and reveal actual ripple motion between passes on Mars. Ember uses original static dark dune trains in bright bedrock only as a visual/physical analogue; no speed, motion, climate or composition is inferred.
+- Each of the wide, scarp, sand and far-hemisphere views selects a different registered region of the same spherical model. The same-pose low-light modes trace rays against the original relief height field with opposite light directions. The reflectance view removes illumination and sky haze, rather than treating every dark region as shadow, and is not a measured albedo map. The thin limb is stylized, not an atmospheric retrieval.
+- The optical scale modifies only this near-orbit projection (`camera.zoom`), not the ship's position or primary geometry. Teardown restores the previous projection setting; rerouting and leaving the document cannot carry the factor to other orbits. Natural-light reset copies the actual native stage light.
+- References are reachable through the in-game disclosure. Tested desktop Chromium/SwiftShader on the isolated freeze; no assertion about actual hardware performance/mobility or landing.
+
+Run `node --test tools/celestial-tests/sanctum-ember/check.mjs`. To regenerate the *invented* maps in their original format, run `python tools/celestial-tests/sanctum-ember/bake-terrain.py` (Python, NumPy and Pillow). To build the single-file Atlas product: `npm run build:main && npm run build:html`.

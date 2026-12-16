@@ -6,12 +6,14 @@ import * as THREE from 'three';
 export function createM33TelescopeMaterial(vertexShader) {
   return new THREE.ShaderMaterial({
     name: 'Triangulum telescope',
+    uniforms: { uObservationCompare: { value: false } },
     transparent: true,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     side: THREE.DoubleSide,
     vertexShader,
     fragmentShader: /* glsl */ `
+      uniform bool uObservationCompare;
       varying vec2 vUv;
 
       float seed(vec2 cell) {
@@ -37,6 +39,14 @@ export function createM33TelescopeMaterial(vertexShader) {
         float area = size * size + .14 * footprint * footprint;
         float resolved = 1. - smoothstep(.36, .90, footprint);
         return resolved * pow(brightness, 4.) * exp(-dot(offset, offset) / area) * size * size / area;
+      }
+
+      // Voids carved by young stars leave emitting rims. These positions,
+      // widths and contrast are illustrative, not projected H-alpha data.
+      float nurseryShell(vec2 d, float radius, float pixel) {
+        float rim = length(d) - radius;
+        float width = .0068 + .36 * pixel;
+        return exp(-rim*rim/(width*width)) * (.68 + .32*field(d * 63. + 2.7));
       }
 
       void main() {
@@ -72,6 +82,21 @@ export function createM33TelescopeMaterial(vertexShader) {
         vec2 u = (q - vec2(.24, -.43)) * vec2(29., 38.);
         emission += exp(-dot(u, u)) * (.32 + 1.8 * clouds);
         light += vec3(1.94, .18, .58) * emission;
+
+        if (uObservationCompare) {
+          vec2 d = q - vec2(.24,-.43);
+          float bubbles = nurseryShell(d * vec2(1.12,.92),.026,pixel)
+                        + .62 * nurseryShell(d - vec2(.030,.011),.016,pixel)
+                        + .38 * nurseryShell(d + vec2(.019,.025),.011,pixel);
+          float nebula = exp(-dot(u,u)) * (.16 + .80 * clouds);
+          float diffuse = winding * pow(clouds,2.2) * .045;
+          float hii = diffuse + .42 * nebula + 1.36 * bubbles
+                    + 1.7 * knots(q,pixel,13.,.18) * winding * (1. + 6. * clouds);
+          // Near-monochrome H-alpha contrast, alongside an extremely dim
+          // stellar reference. No velocity field or photometric scale.
+          light = vec3(.18,.095,.12) * (.13*disk + .060*exp(-24. * r))
+                + vec3(1.75,.20,.31) * hii;
+        }
 
         gl_FragColor = vec4(light, envelope);
         #include <tonemapping_fragment>

@@ -5,12 +5,14 @@ import * as THREE from 'three';
 export function createM87TelescopeMaterial(vertexShader) {
   return new THREE.ShaderMaterial({
     name: 'M87 telescope',
+    uniforms: { uObservationCompare: { value: false } },
     transparent: true,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     side: THREE.DoubleSide,
     vertexShader,
     fragmentShader: /* glsl */ `
+      uniform bool uObservationCompare;
       varying vec2 vUv;
 
       float seed(vec2 cell) {
@@ -59,6 +61,27 @@ export function createM87TelescopeMaterial(vertexShader) {
         return taper * (beam + knotsLight);
       }
 
+      // X-ray illustration of the SAME inner jet field, not of the whole
+      // jet. The Chandra comparison gives inner knots more weight relative
+      // to visible light, not new astrometry or absolute flux values.
+      vec3 xrayJet(vec2 p, float pixel) {
+        vec2 axis = normalize(vec2(.94, .34));
+        float x = dot(p, axis);
+        float y = dot(p, vec2(-axis.y, axis.x));
+        float taper = smoothstep(.012,.058,x) * (1. - smoothstep(.425,.545,x));
+        float width = .009 + .022 * max(x,0.);
+        float bend = .28 * sin(74. * x) + .29 * sin(28. * x);
+        float dy = y - (.004 + .021 * max(x,0.)) * bend;
+        float area = width*width + .22*pixel*pixel;
+        float line = exp(-dy*dy/area) * width * inversesqrt(area);
+        float haze = exp(-.14*dy*dy/area);
+        float peaks = 2.60 * knot(x,.087,.016) + 1.12 * knot(x,.182,.021)
+                    + .70 * knot(x,.246,.016) + .48 * knot(x,.343,.024)
+                    + .25 * knot(x,.393,.022) + .19 * knot(x,.457,.031);
+        return taper * (vec3(.64,.16,.97) * (line * .23 + haze * .15)
+             + vec3(1.16,.50,.84) * peaks * (line + .15 * haze));
+      }
+
       void main() {
         vec2 p = vUv;
         float pixel = max(length(dFdx(p)), length(dFdy(p)));
@@ -73,6 +96,14 @@ export function createM87TelescopeMaterial(vertexShader) {
         float points = clusters(p, pixel, 20., .086) + .56 * clusters(p, pixel, 49., .122);
         light += vec3(1., .91, .72) * points * 1.68 * exp(-1.24 * r);
         light += opticalJet(p, pixel);
+
+        if (uObservationCompare) {
+          // Residual diffuse signal is only a visual reference. No globular
+          // clusters or visible-light host profile is implied in this band.
+          light = vec3(.23,.11,.36) * (.065 * exp(-7.6 * r));
+          light += vec3(1.24,.73,.92) * (.78 * exp(-71. * r) + .21 * exp(-39. * r));
+          light += xrayJet(p,pixel);
+        }
 
         gl_FragColor = vec4(light, 1. - smoothstep(.58, .99, r));
         #include <tonemapping_fragment>

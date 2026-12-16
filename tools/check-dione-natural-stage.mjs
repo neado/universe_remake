@@ -19,7 +19,7 @@ assert(globe.isMesh && globe.material.depthWrite && !globe.material.transparent)
 assert.equal(globe.children.length, 0, 'no generic Rayleigh shell or overlays');
 assert.equal(globe.geometry.parameters.radius, stage.scale.radius);
 assert.equal(globe.geometry.index.count / 3, 10384, 'retain the generic near-orbit triangle budget');
-assert.deepEqual(Object.keys(globe.material.uniforms), ['uLight']);
+assert.deepEqual(Object.keys(globe.material.uniforms), ['uLight', 'uIceMode']);
 assert(globe.material.uniforms.uLight.value.equals(stage.sunDir));
 assert(stage.group.getObjectByName('grand-orbit-parent:saturn'));
 

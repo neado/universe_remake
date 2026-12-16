@@ -1,0 +1,10 @@
+# Red Sand: wind-cut rock, not dunes
+
+`imp-desert`, authored Imperial Core `imperial-core`, route `deep-approach:imp-desert` only. No Atlas orbit or surface/landing claim.
+
+- [HiRISE Apollonaris Patera](https://science.nasa.gov/photojournal/yardang-sculpted-deposits-from-apollonaris-patera/) shows erosion exposing elongated resistant formations parallel to the prevailing wind. [MGS Aeolis](https://science.nasa.gov/photojournal/yardangs-in-aeolis/) contrasts wind-eroded yardangs with deposited ripples. These are primary Mars analogues, not images or evidence of this world.
+- This is an original geological toy model. Some rock survives erosion while surrounding softer material is removed. Broad noses and tapering downwind tails are placed around the same local resistance cores. A different prevailing direction, held over a separate hypothetical episode, changes the ridge axis while the actual game camera remains in the same pose. A second comparison narrows the resistance contrast by suppressing 80% of the ridge-specific height contribution while holding colors and base terrain fixed. Neither option estimates wind speed, age, rock strength, scale, or migration.
+- The same spherical shape/renderer provides the wide and close parts of the real continuous Explore flyby. Highlights are generated from actual normal gradients and ray tests against the same height data; not colored outlines or fabricated photos. The wide/close sizes are authored for the existing compressed game scale. No mining, weapons, landing or ground actions are altered.
+- Esc and the explicit Take Over button use built-in native departure. The original map is restored whenever the exact orbit showcase ends. The neighbor uses existing unchanged Explore logic.
+
+`node --test tools/celestial-tests/imp-desert/check.mjs` and `python tools/celestial-tests/imp-desert/verify-field.py`. The original terrain can be regenerated with `python tools/celestial-tests/imp-desert/bake.py`. Standalone product: `npm run build:explore`.

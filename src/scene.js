@@ -1,3 +1,39 @@
+import { exactShepherd } from './celestial-observers/dyson-shepherd/model.mjs';
+import { makeShepherdGlobe, frameShepherdOrbit, shepherdFov } from './celestial-observers/dyson-shepherd/globe.mjs';
+import { createEmberGlobe, frameEmberOrbit } from './celestial-observers/sanctum-ember/globe.mjs';
+import { emberTarget } from './celestial-observers/sanctum-ember/model.mjs';
+import { isCrown } from './celestial-observers/sanctum-crown/atmosphere.mjs';
+import { makeCrownGlobe, frameCrownOrbit } from './celestial-observers/sanctum-crown/globe.mjs';
+import { getSanctumIHost } from './celestial-observers/scrown-i/model.js';
+import { createSanctumIGlobe, frameSanctumI, sanctumIFov } from './celestial-observers/scrown-i/globe.js';
+import { canonicalCrownFrostHost, CROWN_FROST_SUN } from './celestial-observers/scrown-ii/frost.js';
+import { createCrownFrostGlobe, frameCrownFrost, crownFrostFov } from './celestial-observers/scrown-ii/globe.js';
+import { exact as exactRelayMoon } from './celestial-observers/dice-i/model.mjs';
+import { createRelayMoon, composeRelayMoon } from './celestial-observers/dice-i/globe.mjs';
+import { createHeliosGlobe, frameHeliosOrbit } from './celestial-observers/dshep-i/globe.mjs';
+import { heliosIdentity } from './celestial-observers/dshep-i/model.mjs';
+import { getHeliosM2 } from './celestial-observers/dshep-ii/model.js';
+import { createHeliosM2Globe, frameHeliosM2, heliosM2Fov } from './celestial-observers/dshep-ii/globe.js';
+import { matchNebulaI } from './celestial-observers/ctitan-i/model.js';
+import { makeNebulaIGlobe, frameNebulaIOrbit, nebulaIRidgeFov } from './celestial-observers/ctitan-i/globe.js';
+import { createNebulaM2Globe, frameNebulaM2, nebulaM2Fov, resolveNebulaM2Mother } from './celestial-observers/ctitan-ii/globe.js';
+import { echoIdentity, ECHO_SUN } from './celestial-observers/smirror-i/terrain.js';
+import { createEchoGlobe, frameEchoOrbit, echoFov } from './celestial-observers/smirror-i/globe.js';
+import { coordinatorMoon } from './celestial-observers/_coordinator73/identity.js';
+import { createNotusGlobe } from './celestial-observers/proxima-c-ii/globe.mjs';
+import { createCenMoonGlobe, frameCenMoonOrbit, isCenMoon } from './celestial-observers/proxima-b-i/globe.mjs';
+import { BASIN as RIGIL_BASIN, createRigilOrbitGlobe, resolveRigilI } from './celestial-observers/acen-i/rigil-i.mjs';
+import { createTolimanIIGlobe, isTolimanIITarget } from './celestial-observers/acen-ii/observer.mjs';
+import { createAcenIIIRockGlobe } from './celestial-observers/acen-iii/index.js';
+import { frameTolimanIIIOrbit, isTolimanIIIComposition, tolimanIIIFov } from './celestial-observers/acen-iii/composition.js';
+import { enableInnerGalileanGuide } from './scene/inner-galilean-observation.js';
+import { enableLunarOrbitGuide } from './scene/lunar-orbit-guide.js';
+import { enableMimasOrbitGuide } from './scene/mimas-orbit-guide.js';
+import { enableIapetusObservation } from './scene/iapetus-observation.js';
+import { enableSolarCoronagraph } from './scene/solar-coronagraph.js';
+import { enableEarthObservation } from './scene/earth-orbit-guide.js';
+import { enableTritonDepositObservation } from './scene/triton-deposit-observation.js';
+import { enableMannIceHazeObservation } from './scene/mann-ice-haze-observation.js';
 import * as THREE from 'three';
 import { usesVenusClouds, makeVenusCloudGlobe } from './scene/venus-cloud-deck.js';
 import { makeNaturalTitanGlobe } from './scene/titan-visible-atmosphere.js';
@@ -10,12 +46,16 @@ import { makeNaturalTitaniaGlobe, makeNaturalOberonGlobe } from './scene/titania
 import { makeNaturalMirandaGlobe } from './scene/miranda-natural-stage.js';
 import { makeNaturalTritonGlobe } from './scene/triton-natural-stage.js';
 import { shapeProteus } from './scene/proteus-limb.js';
+import { installProteusObservation } from './scene/proteus-observation.js';
+import { makeNaturalNereidGlobe } from './scene/nereid-natural-stage.js';
+import { martianMoonSurfaces } from './scene/martian-moons.js';
 import { milonRelief } from './scene/iapetus-milon.js';
 import { ioNaturalSurface, isSolarIo } from './scene/io-natural-surface.js';
 import { marsSurface, europaSurface, saturnWeather } from './scene/planet-surfaces.js';
 import { isMainSaturn, saturnMainRingsGLSL, SATURN_RING_INNER_RATIO, SATURN_RING_OUTER_RATIO } from './scene/saturn-main-rings.js';
 import { usesMercuryRelief, makeMercuryGlobe } from './scene/mercury-natural-surface.js';
 import { callistoSurface } from './scene/callisto-surface.js';
+import { enableGalileanGuide } from './scene/galilean-observation.js';
 import { createWorldMaterial, resolveWorldSurface } from './scene/exoplanet-surfaces.js';
 import { createOuterMaterial, resolveOuterSurface } from './scene/outer-worlds.js';
 import { createIntraWarp, createInterstellarWarp, orbitArrivalScale } from './scene/atlas-warp-fx.js';
@@ -104,21 +144,33 @@ const SOLAR_PROTEUS = TRITON_PARENT.moons.find(moon => moon.id === 'proteus');
 // Only the direct near-orbit view needs these surfaces. A single descriptor
 // also distinguishes a prepared real moon from an identically named copy.
 const DIRECT_ICE_MOONS = new Map([
+  ...['ganymede', 'callisto'].map(id => [id, {
+    moon: SOLAR_IO_PARENT.moons.find(moon => moon.id === id), parent: SOLAR_IO_PARENT,
+    preserveAir: true,
+    makeGlobe(r) { return enableGalileanGuide(id, satelliteMesh(this.moon, r)); },
+  }]),
+  ['europa', {
+    moon: SOLAR_IO_PARENT.moons.find(moon => moon.id === 'europa'), parent: SOLAR_IO_PARENT,
+    preserveAir: true,
+    makeGlobe(r) { return enableInnerGalileanGuide('europa', satelliteMesh(this.moon, r)); },
+  }],
+  ...martianMoonSurfaces,
   // Rocky Luna shares the direct-only scope and cache, not an ice shader.
   ['moon', {
     moon: LUNA_PARENT.moons.find(moon => moon.id === 'moon'), parent: LUNA_PARENT,
-    makeGlobe(r) { return satelliteMesh(this.moon, r, false, false, false, true); },
+    makeGlobe(r) { return enableLunarOrbitGuide(satelliteMesh(this.moon, r, false, false, false, true)); },
   }],
   ['dione', { moon: TITAN_PARENT.moons.find(moon => moon.id === 'dione'), parent: TITAN_PARENT, makeGlobe: makeNaturalDioneGlobe }],
   ['rhea', { moon: TITAN_PARENT.moons.find(moon => moon.id === 'rhea'), parent: TITAN_PARENT, makeGlobe: r => makeNaturalRheaGlobe(r, reliefNormalGLSL) }],
   ['triton', { moon: SOLAR_TRITON, parent: TRITON_PARENT, makeGlobe: makeNaturalTritonGlobe }],
-  ['proteus', { moon: SOLAR_PROTEUS, parent: TRITON_PARENT, makeGlobe: r => shapeProteus(satelliteMesh(SOLAR_PROTEUS, r)) }],
+  ['proteus', { moon: SOLAR_PROTEUS, parent: TRITON_PARENT, makeGlobe: r => installProteusObservation(shapeProteus(satelliteMesh(SOLAR_PROTEUS, r))) }],
+  ['nereid', { moon: TRITON_PARENT.moons.find(moon => moon.id === 'nereid'), parent: TRITON_PARENT, makeGlobe: makeNaturalNereidGlobe }],
   ['iapetus', {
     moon: TITAN_PARENT.moons.find(moon => moon.id === 'iapetus'), parent: TITAN_PARENT,
-    makeGlobe(r) { return satelliteMesh(this.moon, r, false, false, false, true); },
+    makeGlobe(r) { return enableIapetusObservation(satelliteMesh(this.moon, r, false, false, false, true)); },
   }],
   ['mimas', {
-    moon: SOLAR_MIMAS, parent: TITAN_PARENT, makeGlobe: r => satelliteMesh(SOLAR_MIMAS, r),
+    moon: SOLAR_MIMAS, parent: TITAN_PARENT, makeGlobe: r => enableMimasOrbitGuide(satelliteMesh(SOLAR_MIMAS, r)),
     // A presentation pose for the existing Herschel basin, not a measured attitude.
     entryPose: [-1.10, -.55, -.14],
   }],
@@ -1349,6 +1401,7 @@ function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false, t
         float d = mix(hash3(i + vec3(0.,1.,1.)), hash3(i + vec3(1.,1.,1.)), f.x);
         return mix(mix(a,b,f.y), mix(c,d,f.y), f.z);
       }
+      // @atlas-galilean-shader
       ${body.id === 'deimos' ? deimosReliefGLSL : reliefNormalGLSL}
       uniform bool uLunar;
       // Jittered crater centres in object space, with raised rims and a
@@ -1397,6 +1450,7 @@ function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false, t
           albedo = mix(vec3(.152,.116,.095),vec3(.69,.67,.61),bright);
           albedo *= .94+.19*grit-.16*grooves+.14*frost+craters;
           height += .66*craters-.016*grooves;
+          // @atlas-galilean-ganymede
         } else if (uKind==5.) {
           float south = 1.-smoothstep(-.92,-.55,p.y);
           float seam = abs(plate-.48+.084*grit+.016*frost);
@@ -1491,6 +1545,7 @@ function satelliteMesh(body, displayRadius, trueIo = false, trueTitan = false, t
         vec3 color = albedo * (vec3(.023, .029, .041) + light * .94) + emissive;
         color += albedo * limb * sunFacing * 0.10;
         #endif
+        // @atlas-galilean-finish
         gl_FragColor = vec4(color, 1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -2865,12 +2920,39 @@ export class AtlasScene {
     const naturalEnceladus = orbitNaturalEnceladus(rawBody, this.state);
     const iceMoon = orbitNaturalIceMoon(rawBody, this.state);
     const parentBody = isMoon ? orbitParentBody(rawBody, body, this.state) : null;
+    const candidateInput = isMoon && rawBody?.isMoon === true ? coordinatorMoon(this.state.systemSpec,rawBody) : null;
+    const exactCandidate = candidateInput?.parent === parentBody?.id ? candidateInput : null;
+    const candidateIdentity = exactCandidate ? {id:exactCandidate.id, systemId:'alpha-centauri', parentId:exactCandidate.parent, route:exactCandidate.route, isMoon:true} : null;
+    const tolimanIII = isTolimanIIIComposition(candidateIdentity);
+    const shepherd = !isMoon && !isStar && !this.state.procedural && exactShepherd(this.state.systemSpec, rawBody);
+    const ember = !isMoon && !isStar && Boolean(emberTarget(this.state.systemSpec,rawBody));
+    const crown = !this.state.procedural && isCrown(this.state.systemSpec?.id,body?.id,isMoon,isStar);
+    const sanctumIHost = isMoon ? getSanctumIHost(this.state.systemSpec, rawBody) : null;
+    const sanctumI = Boolean(sanctumIHost && sanctumIHost === parentBody);
+    const frostHost = isMoon && canonicalCrownFrostHost(this.state.systemSpec, rawBody);
+    const crownFrost = Boolean(frostHost && frostHost === parentBody);
+    const relay = isMoon && exactRelayMoon(this.state.systemSpec?.id,body?.id,parentBody?.id,rawBody?.isMoon);
+    const heliosHost = isMoon ? heliosIdentity(this.state.systemSpec,rawBody) : null;
+    const helios = Boolean(heliosHost && heliosHost === parentBody);
+    const heliosM2Host = isMoon ? getHeliosM2(this.state.systemSpec, rawBody) : null;
+    const heliosM2 = Boolean(heliosM2Host && heliosM2Host === parentBody);
+    const nebulaI = isMoon && !this.state.procedural && matchNebulaI(this.state.systemSpec, rawBody, parentBody);
+    const nebulaM2Host = isMoon ? resolveNebulaM2Mother(this.state.systemSpec, rawBody) : null;
+    const nebulaM2 = Boolean(nebulaM2Host && nebulaM2Host === parentBody);
+    const echo = isMoon && echoIdentity(this.state.systemSpec, rawBody);
+    const echoMoon = Boolean(echo && echo === parentBody);
+    const makeCandidate = !candidateIdentity ? null
+      : isCenMoon(candidateIdentity) ? radius => createCenMoonGlobe(THREE,radius)
+      : resolveRigilI(candidateIdentity) ? radius => createRigilOrbitGlobe(THREE,radius).mesh
+      : isTolimanIITarget(candidateIdentity) ? radius => createTolimanIIGlobe(THREE,radius)
+      : candidateIdentity.id==='proxima-c-ii' && candidateIdentity.route==='atlas-orbit:proxima-c-ii' ? radius => createNotusGlobe(THREE,radius)
+      : tolimanIII ? radius => createAcenIIIRockGlobe(THREE,radius) : null;
     const moons = !isMoon && !isStar && Array.isArray(body?.moons) ? body.moons : [];
     const bodyId = String(body?.id || 'mars').toLowerCase();
     const hasRichAtmo = new Set(['earth', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'titan', 'triton']).has(bodyId);
     // Triton retains its physical tenuous atmosphere; the bespoke terrain
     // avoids rendering the generic, many-pixel turquoise Rayleigh shell.
-    const airless = (isMoon && Boolean(naturalEnceladus || iceMoon)) || !isStar && !hasRichAtmo && Boolean(getExpeditionBiome(`${this.state.seed}:${bodyId}`).airless);
+    const airless = shepherd || ember || sanctumI || crownFrost || relay || helios || heliosM2 || nebulaI || nebulaM2 || echoMoon || Boolean(makeCandidate) || (isMoon && Boolean(naturalEnceladus || (iceMoon && !iceMoon.preserveAir))) || !isStar && !hasRichAtmo && Boolean(getExpeditionBiome(`${this.state.seed}:${bodyId}`).airless);
     const wonderSysId = String(rawBody?.systemId || this.state.systemSpec?.id || 'sol').toLowerCase();
     const wonderSpec = COSMIC_WONDERS_CATALOG.find((w) => (
       w.systemId === wonderSysId && (isStar ? w.isStar : w.targetId.toLowerCase() === bodyId)
@@ -2887,16 +2969,77 @@ export class AtlasScene {
       originX,
       originZ,
       airless,
+      skipBuiltinRings: shepherd,
+      sunDirection: ember ? new THREE.Vector3(-.56,.48,.69)
+        : crown ? new THREE.Vector3(-.80,.36,.51)
+        : crownFrost ? new THREE.Vector3(...CROWN_FROST_SUN)
+        : relay ? new THREE.Vector3(-.89,.30,.42)
+        : echoMoon ? new THREE.Vector3(...ECHO_SUN)
+        : tolimanIII ? new THREE.Vector3(-.86,.27,.34)
+        : nebulaM2 ? new THREE.Vector3(-.89,.33,.30) : null,
       wonderSpec,
-      createPlanetMesh: usesMercuryRelief(rawBody, this.state)
+      createPlanetMesh: shepherd ? (_planet, radius) => makeShepherdGlobe(THREE, radius)
+        : ember ? (_planet,radius) => createEmberGlobe(THREE,radius)
+        : crown ? (p,radius) => p === body ? makeCrownGlobe(THREE,radius) : planetMesh(p,radius)
+        : usesMercuryRelief(rawBody, this.state)
         ? (_planet, radius) => makeMercuryGlobe(radius, reliefNormalGLSL)
         : usesVenusClouds(rawBody, this.state)
         ? (_planet, radius) => makeVenusCloudGlobe(radius) : planetMesh,
-      createSatelliteMesh: (moon, radius) => iceMoon && moon === body
-        ? iceMoon.makeGlobe(radius)
+      createSatelliteMesh: (moon, radius) => crownFrost && moon === body ? createCrownFrostGlobe(THREE,radius)
+        : relay && moon === body ? createRelayMoon(THREE,radius)
+        : helios && moon === body ? createHeliosGlobe(THREE,radius)
+        : heliosM2 && moon === body ? createHeliosM2Globe(radius)
+        : nebulaI && moon === body ? makeNebulaIGlobe(THREE, radius)
+        : nebulaM2 && moon === body ? createNebulaM2Globe(THREE,radius)
+        : echoMoon && moon === body ? createEchoGlobe(THREE, radius)
+        : sanctumI && moon === body ? createSanctumIGlobe(radius)
+        : makeCandidate && moon === body ? makeCandidate(radius)
+        : iceMoon && moon === body ? iceMoon.makeGlobe(radius)
         : satelliteMesh(moon, radius, moon === naturalIo, moon === naturalTitan, moon === naturalEnceladus),
     });
+    if (shepherd) frameShepherdOrbit(THREE, stage, { originX, originZ, aspect: this.camera.aspect });
+    if (ember) frameEmberOrbit(stage,{originX,originZ});
+    if (crown) frameCrownOrbit(THREE,stage,originX,originZ);
+    if (sanctumI) frameSanctumI(stage, { originX, originZ, aspect: this.camera.aspect });
+    if (crownFrost) frameCrownFrost(THREE, stage, {originX,originZ,aspect:this.camera.aspect});
     if (iceMoon?.entryPose) stage.primary.rotation.set(...iceMoon.entryPose);
+    if (relay) composeRelayMoon(THREE,stage,originX,originZ,this.camera.aspect);
+    if (helios) frameHeliosOrbit(stage,{originX,originZ,aspect:this.camera.aspect});
+    if (heliosM2) frameHeliosM2(stage, { originX, originZ, aspect: this.camera.aspect });
+    if (nebulaI) frameNebulaIOrbit(THREE, stage, { originX, originZ, aspect: this.camera.aspect });
+    if (nebulaM2) frameNebulaM2(THREE, stage, { originX, originZ, aspect: this.camera.aspect });
+    if (echoMoon) frameEchoOrbit(THREE, stage, {originX, originZ, aspect:this.camera.aspect});
+    if (makeCandidate) {
+      stage.primary.userData.coordinatorCandidate = exactCandidate.id;
+      if (exactCandidate.id === 'proxima-b-i') frameCenMoonOrbit(stage, { originX, originZ, aspect: this.camera.aspect });
+      if (exactCandidate.id === 'acen-i') {
+        const distance = stage.primary.position.distanceTo(new THREE.Vector3(originX, 0, originZ));
+        const offset = new THREE.Vector3(.10, -.14, -1).setLength(distance);
+        stage.primary.position.set(originX + offset.x, offset.y, originZ + offset.z);
+        stage.primary.quaternion.setFromUnitVectors(new THREE.Vector3(...RIGIL_BASIN).normalize(),
+          new THREE.Vector3(-.31, .23, .93).normalize());
+        const parent = stage.group.getObjectByName('grand-orbit-parent:alpha-cen-ab');
+        const oldFrameParent = stage.frameParent;
+        if (parent && oldFrameParent) {
+          parent.scale.setScalar(.43);
+          stage.frameParent = aspect => {
+            oldFrameParent(aspect);
+            const range = parent.position.distanceTo(new THREE.Vector3(originX, 0, originZ));
+            const wide = THREE.MathUtils.smoothstep(aspect, .66, 1.38);
+            parent.position.x -= range * (.40 + .28 * wide);
+            parent.position.y += range * (.22 + .06 * wide);
+          };
+          stage.frameParent(this.camera.aspect);
+        }
+      }
+      if (tolimanIII) frameTolimanIIIOrbit(THREE, stage, candidateIdentity, { originX, originZ, aspect: this.camera.aspect });
+      if (exactCandidate.id === 'proxima-c-ii') stage.primary.rotation.set(-1.05,-.10,-.22);
+    }
+    if (isMoon && naturalIo === body) enableInnerGalileanGuide('io', stage.primary);
+    enableSolarCoronagraph(stage.primary, rawBody, this.state);
+    enableEarthObservation(stage.primary, rawBody, this.state);
+    enableTritonDepositObservation(stage.primary);
+    enableMannIceHazeObservation(stage, rawBody, this.state);
     return stage;
   }
 
@@ -4535,7 +4678,17 @@ export class AtlasScene {
     const throttle = finite(input.throttle, finite(input.flightSpeed) / 65);
     const throttleNorm = clamp(throttle > 1 ? throttle / 100 : throttle, 0, 1);
     const boostFov = input.boosting ? 10 : 0;
-    this.setFov((first ? 74 : 58) + boostFov);
+    const rigil = grandOrbit?.primary.userData.coordinatorCandidate === 'acen-i';
+    const relayFov = grandOrbit?.primary.userData.relayPolar === true ? (first ? 101 : 89) : null;
+    this.setFov((shepherdFov(grandOrbit, first, this.camera.aspect) ?? relayFov
+      ?? sanctumIFov(grandOrbit, first, this.camera.aspect)
+      ?? crownFrostFov(grandOrbit, first, this.camera.aspect)
+      ?? heliosM2Fov(grandOrbit, first, this.camera.aspect)
+      ?? nebulaIRidgeFov(grandOrbit, first, this.camera.aspect)
+      ?? nebulaM2Fov(grandOrbit, first, this.camera.aspect)
+      ?? echoFov(grandOrbit, first, this.camera.aspect)
+      ?? tolimanIIIFov(grandOrbit, first, this.camera.aspect)
+      ?? (rigil ? (first ? 99 : 84) : (first ? 74 : 58))) + boostFov);
     this.angles.set(pitch, yaw, 0);
     this.direction.set(0, 0, -1).applyEuler(this.angles);
 

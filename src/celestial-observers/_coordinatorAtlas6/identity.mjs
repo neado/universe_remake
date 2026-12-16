@@ -1,0 +1,41 @@
+// Strictly the six registered Atlas orbits. Neither catalog aliases nor
+// deep-approach or generated bodies are dispatch keys.
+const entries = new Map([
+  ['sir3-iii', ['sirius','sirius-3']], ['sir4-i', ['sirius','sirius-4']],
+  ['vegab-i', ['vega','vega-b']], ['vegac-i', ['vega','vega-c']],
+  ['vegac-ii', ['vega','vega-c']], ['vega-d', ['vega',null]],
+]);
+
+export function atlas6Identity(system, raw) {
+  const row = entries.get(raw?.id);
+  if (!row || system?.id !== row[0] || system.isCatalogPreset !== true || system.procedural) return null;
+  const [systemId, parentId] = row, id = raw.id, route = 'atlas-orbit:' + id;
+  const moon = parentId !== null;
+  if (moon ? raw.isMoon !== true : raw.isMoon != null && raw.isMoon !== false) return null;
+  if ((raw.parentId ?? null) !== parentId || !Array.isArray(system.planets)) return null;
+  const host = system.planets.find(p => p.id === (parentId ?? id));
+  if (!host || host.procedural || host.isStar || host.isMoon) return null;
+  const spec = moon && Array.isArray(host.moons) ? host.moons.find(m => m.id === id) : host;
+  for (const obj of [raw, raw.body ?? raw, spec]) {
+    if (obj?.id !== id || obj.procedural || obj.isStar ||
+        (obj.isMoon != null && obj.isMoon !== moon) ||
+        (obj.parentId != null && obj.parentId !== parentId) ||
+        (obj.systemId != null && obj.systemId !== systemId) ||
+        (obj.route != null && obj.route !== route)) return null;
+  }
+  return {id, systemId, route, parentId, host};
+}
+export function atlas6MoonHost(system, raw) {
+  if (raw?.isMoon !== true) return null;
+  return atlas6Identity(system, raw)?.host ?? null;
+}
+
+export function atlas6Orbit(state, primary) {
+  if (!primary?.isMesh || state.view !== 'orbit') return null;
+  const m=atlas6Identity(state.systemSpec,state.orbitBody);
+  if (!m || primary.name !== 'grand-orbit-primary:'+m.id ||
+      state.selectedSystemId !== m.systemId ||
+      state.selectedSystemPlanet !== (m.parentId ?? m.id) ||
+      (state.selectedMoon ?? null) !== (m.parentId ? m.id : null)) return null;
+  return m;
+}

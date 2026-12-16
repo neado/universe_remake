@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {isVegaC,declination,rotationDayFraction as f} from '../../../src/celestial-observers/vega-c/index.js';
+assert(isVegaC('vega','vega-c'));assert(!isVegaC('vega','vega-b'));assert(!isVegaC('carina','vega-c'));
+assert(Math.abs(declination(82,90)-82)<1e-6);
+assert(Math.abs(declination(98,270)+82)<1e-6);
+assert.equal(f(65,82),1);assert.equal(f(65,-82),0);
+assert.equal(f(-65,82),0);assert.equal(f(65,0),.5);assert.equal(f(0,82),.5);
+for(const d of [5,22,34])assert(Math.abs(f(33,d)+f(-33,d)-1)<1e-12);
+assert.equal(f(90,0),.5);
+console.log('PASS exact fictional identity, seasonal geometry, polar extremes, north/south complement');

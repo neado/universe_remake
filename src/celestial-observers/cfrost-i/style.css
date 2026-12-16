@@ -1,0 +1,42 @@
+.atlas-observation-launch[data-atlas-observation=cfrost-i] {
+  position:fixed;z-index:26;bottom:calc(132px + env(safe-area-inset-bottom));
+  border-color:#96dced;background:#122a40f5;color:#dcf4ff;font:650 .85rem system-ui;
+}
+#app.warp-cinema .atlas-observation-launch[data-atlas-observation=cfrost-i] {display:none}
+.taurus-radar * {box-sizing:border-box;min-width:0}
+.taurus-radar p {margin:.5rem 0}
+.taurus-radar [hidden] {display:none!important}
+.taurus-boundary {color:#d0e8f1;font-size:.85rem}
+.taurus-deck {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.taurus-deck section {background:#0e1c2f;border:1px solid #567995;border-radius:8px;padding:7px}
+.tau-cap {display:flex;justify-content:space-between;gap:4px;color:#c3dfef;font-size:.76rem;padding-bottom:4px}
+.tau-img {position:relative;overflow:hidden;border:1px solid #587693;border-radius:4px}
+.tau-img canvas {display:block;width:100%;height:auto;cursor:crosshair}
+.tau-axis {position:absolute;left:0;right:0;top:50%;border-top:1px dashed #e8fffd;pointer-events:none}
+.tau-axis b,.tau-time-top,.tau-time-bottom {
+  position:absolute;padding:1px 4px;color:#def2ff;background:#101c2be8;border-radius:3px;
+  font-size:.67rem;font-style:normal;pointer-events:none
+}
+.tau-axis b {top:3px;right:3px}
+.tau-time-top {left:3px;top:3px}
+.tau-time-bottom {left:3px;bottom:3px}
+.tau-extent {display:flex;justify-content:space-between;gap:4px;color:#bed7e8;padding-top:4px;font-size:.72rem}
+.tau-cursor {position:absolute;top:0;bottom:0;border-left:1px dashed #ffc88f;pointer-events:none}
+.tau-dot {position:absolute;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;
+  outline:1px solid #1a3747;border:1px solid #fff3be;background:#ffd18e;pointer-events:none}
+[data-taurus-surface-dot] {top:50%}
+.taurus-controls {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 9px;margin-top:7px}
+.taurus-controls label {display:flex;align-items:center;gap:7px;color:#d7e6f0;font-size:.8rem}
+.taurus-controls input {min-width:0;flex:1;min-height:33px;margin:0;touch-action:pan-y}
+.taurus-controls [role=group],.taurus-modes {display:flex;gap:4px;flex-wrap:wrap}
+.taurus-modes {margin-top:6px}
+.taurus-radar button {min-height:44px;padding:4px 8px;font-size:.79rem}
+.taurus-radar output {display:block;margin-top:6px;color:#ffe0b4;font-weight:600;font-variant-numeric:tabular-nums;font-size:.86rem}
+.taurus-radar footer {border-top:1px solid #5d7891;margin-top:8px;color:#c8ddea;font-size:.8rem}
+.taurus-radar footer div {display:flex;gap:4px 15px;flex-wrap:wrap}
+.taurus-radar a {text-underline-offset:2px}
+@media(max-width:650px){
+  .taurus-deck,.taurus-controls {grid-template-columns:1fr;gap:5px}
+  .taurus-controls [role=group] button,.taurus-modes button {flex:1}
+  .atlas-observation-launch[data-atlas-observation=cfrost-i] {bottom:calc(144px + env(safe-area-inset-bottom))}
+}

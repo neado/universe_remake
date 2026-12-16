@@ -1,7 +1,10 @@
+import * as THREE from 'three';
+
 // NGC 5128: a warped absorbing disc across a spheroid, not a second
 // edge-on Sombrero. Orientation and star-forming knots are illustrative.
 // See docs/CENA_TELESCOPE.md for the Hubble references and lens checks.
 export const CENA_TELESCOPE_FRAGMENT = /* glsl */ `
+  uniform int uCenaBand;
   varying vec2 vUv;
 
   float hash(vec2 p) {
@@ -53,8 +56,53 @@ export const CENA_TELESCOPE_FRAGMENT = /* glsl */ `
     float clusters = smoothstep(.69, .94, field(q * 52.) + grain) * (1. - smoothstep(.39, .96, pixel * 52.));
     light += rim * complexes * (vec3(.16, .023, .033) + vec3(.24, .46, .85) * clusters);
 
+    if (uCenaBand == 1) {
+      // MIRI-inspired sketch, not photometry. Retain the optical warp and
+      // grain so the dark strip and the emitting disc can be compared in
+      // place. The inclined far/near folds and skewed ends make the
+      // parallelogram distinct from both an edge-on ring and a plane stripe.
+      float slant = -.040 * q.x + .024 * sin(4.1 * q.x);
+      float offset = .031 * textureField + .012 * streak;
+      float h = (q.y - slant + offset);
+      float side = q.x + 1.01 * h;
+      float longFade = 1. - smoothstep(.39, .65, abs(side));
+      float shortFade = 1. - smoothstep(.079, .153, abs(h));
+      float filament = sqrt(.019*.019 + pixel*pixel*.50);
+      float nearFold = bell((h - .106 + .009 * whorl) / filament);
+      float farFold = bell((h + .101 + .009 * cloud) / (filament*1.15));
+      float skewEnds = bell((abs(side) - .54) / (filament*1.7)) * shortFade;
+      float cloudKnots = clamp(.68 + .82 * cloud + .57 * whorl + .25 * streak + .33 * grain, .25, 1.35);
+      float ridge = (.83*nearFold + .69*farFold) * longFade + .35*skewEnds;
+      float diffuseDust = shortFade * longFade * cloudKnots;
+      float warmFilaments = ridge * cloudKnots;
+      light = .135 * host * vec3(.47,.27,.59);
+      light += diffuseDust * vec3(.64,.36,.59) * (.75 + .20*complexes);
+      light += warmFilaments * vec3(1.10,.70,.66);
+      // A subdued pair of projected wisps curves away from the nucleus.
+      // No luminous x-ray jet or radio lobes are implied by these colors.
+      float sCurve = .191 * sin(7.6 * q.x) + .041 * sin(16. * q.x);
+      float ribbons = bell((q.y - sCurve + .015 * streak) / (filament*1.33))
+        * smoothstep(.101,.171,abs(q.y)) * (1. - smoothstep(.20,.36,abs(q.x)));
+      light += .40 * ribbons * cloudKnots * vec3(.64,.30,.75);
+      float center = bell(length(p*vec2(1.,.88)) / sqrt(.041*.041 + pixel*pixel*.40));
+      light += 1.88 * center * vec3(1.04,.84,1.10);
+    }
+
     gl_FragColor = vec4(light, 1. - smoothstep(.70, .99, r));
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }
 `;
+
+export function createCenaTelescopeMaterial(vertexShader) {
+  return new THREE.ShaderMaterial({
+    name: 'Centaurus A telescope',
+    uniforms: { uCenaBand: { value: 0 } },
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    vertexShader,
+    fragmentShader: CENA_TELESCOPE_FRAGMENT,
+  });
+}

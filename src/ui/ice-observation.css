@@ -1,0 +1,42 @@
+/* Inherit the orbit instruments' glass, focus, clean-shot and warp rules.
+   Keep the same button positions when the observation prompt changes. */
+.orbit-nebula-controls:is([data-ice-observation],[data-earth-observation]) {
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px 6px 7px;
+  width: min(316px, calc(100vw - 24px));
+  box-sizing: border-box;
+  border-radius: 19px;
+}
+:is([data-ice-observation],[data-earth-observation]) .orbit-nebula-bands button { min-height: 44px; }
+/* The Jovian pair adds a guide without widening the shared capsule. */
+[data-ice-observation="io"] .orbit-nebula-bands button,
+[data-ice-observation="ganymede"] .orbit-nebula-bands button,
+[data-ice-observation="callisto"] .orbit-nebula-bands button {
+  padding-inline: clamp(4px, 1.4vw, 8px);
+}
+:is([data-ice-observation],[data-earth-observation]) [role="status"] {
+  color: #d5deee;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+/* Leave the right-hand mission card and the left-hand land control free. */
+@media (min-width: 701px) and (max-width: 960px) and (min-height: 521px) {
+  .orbit-nebula-controls:is([data-ice-observation],[data-earth-observation]) { left: calc(50% - 72px); }
+}
+@media (min-width: 701px) and (max-width: 820px) and (min-height: 521px) {
+  .orbit-nebula-controls:is([data-ice-observation],[data-earth-observation]) { left: calc(50% - 144px); }
+}
+@media (min-width: 701px) and (max-width: 820px) and (max-height: 520px) {
+  .orbit-nebula-controls:is([data-ice-observation],[data-earth-observation]) { left: calc(50% - 58px); }
+}
+@media (max-width: 700px) {
+  .orbit-nebula-controls:is([data-ice-observation],[data-earth-observation]) { top: calc(194px + env(safe-area-inset-top)); }
+  #app.flight-mode:has(:is([data-ice-observation],[data-earth-observation])) .toast { top: calc(280px + env(safe-area-inset-top)); }
+  #app:has(.mission-panel:not(.collapsed, [hidden])) :is([data-ice-observation],[data-earth-observation]) { display: none; }
+}
+@media (max-width: 700px) and (max-height: 520px) {
+  .orbit-nebula-controls:is([data-ice-observation],[data-earth-observation]) { top: calc(109px + env(safe-area-inset-top)); }
+  #app.flight-mode:has(:is([data-ice-observation],[data-earth-observation])) .toast { top: calc(191px + env(safe-area-inset-top)); }
+}

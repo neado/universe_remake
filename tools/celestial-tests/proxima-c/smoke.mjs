@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { CANDIDATE, isProximaC, velocity, buildWindow } from '../../../src/celestial-observers/proxima-c/index.js';
+assert(isProximaC('alpha-centauri','proxima-c'));
+assert(!isProximaC('alpha-centauri','proxima-b'));
+assert(!isProximaC('sirius','proxima-c'));
+assert.equal(CANDIDATE.days,1900);
+assert.equal(velocity(0),0);
+assert(Math.abs(velocity(CANDIDATE.days/365.25/4)-1.2)<1e-12);
+assert(buildWindow(10).residual>buildWindow(1).residual*5);
+assert(buildWindow(6,'monthly').phases.length>buildWindow(6,'season').phases.length);
+assert(Number.isFinite(buildWindow(NaN).residual));
+console.log('PASS: exact identity, periodic amplitude, long-baseline divergence, sampling');

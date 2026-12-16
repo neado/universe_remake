@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { iceObservationGLSL } from './ice-observation.js';
 
 // Cassini PIA18327: the bright wisps are exposed walls among fractures,
 // not luminous trails. Presentation direction only, not a measured location.
@@ -6,7 +7,7 @@ export const WISP_AXIS = Object.freeze([-.240422, .940054, .241858]);
 
 export function makeNaturalDioneGlobe(radius) {
   const material = new THREE.ShaderMaterial({
-    uniforms: { uLight: { value: new THREE.Vector3(1, 0, 0) } },
+    uniforms: { uLight: { value: new THREE.Vector3(1, 0, 0) }, uIceMode: { value: 0 } },
     extensions: { derivatives: true },
     vertexShader: /* glsl */ `
       varying vec3 vHome, vNormal, vEye;
@@ -20,6 +21,7 @@ export function makeNaturalDioneGlobe(radius) {
     fragmentShader: /* glsl */ `
       varying vec3 vHome, vNormal, vEye;
       uniform vec3 uLight;
+      ${iceObservationGLSL}
       const vec3 axis = vec3(${WISP_AXIS.join(', ')});
       float hash(vec3 p) {
         p = fract(p * vec3(.1031,.11369,.13787));
@@ -122,6 +124,7 @@ export function makeNaturalDioneGlobe(radius) {
         color *= 1.-.25*min(1.,chasms.z);
         color = mix(color,vec3(.83,.86,.90),min(1.,chasms.y));
         gl_FragColor = vec4(color*(vec3(.012,.016,.024)+light+.045*max(0.,incidence)),1.);
+        gl_FragColor.rgb = iceObservation(gl_FragColor.rgb, color, N, face, gaze);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,

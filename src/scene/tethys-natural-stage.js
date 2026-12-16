@@ -1,3 +1,4 @@
+import { tethysObservationUniforms, TETHYS_OBSERVATION_GLSL } from './tethys-observation.js';
 import * as THREE from 'three';
 
 // Rounded Cassini encounter scales, not a surveyed elevation map:
@@ -11,7 +12,7 @@ const chord = diameter => 2 * Math.sin(diameter / (4 * TETHYS_RADIUS_KM));
 
 export function makeNaturalTethysGlobe(radius) {
   const material = new THREE.ShaderMaterial({
-    uniforms: { uLight: { value: new THREE.Vector3(1, 0, 0) } },
+    uniforms: { uLight: { value: new THREE.Vector3(1, 0, 0) }, ...tethysObservationUniforms() },
     extensions: { derivatives: true },
     vertexShader: /* glsl */ `
       varying vec3 vHome, vNormal, vEye;
@@ -24,6 +25,7 @@ export function makeNaturalTethysGlobe(radius) {
       }`,
     fragmentShader: /* glsl */ `
       uniform vec3 uLight;
+      ${TETHYS_OBSERVATION_GLSL}
       varying vec3 vHome, vNormal, vEye;
       const vec3 axis = vec3(${ODYSSEUS_AXIS.join(', ')});
       const float basinRadius = ${chord(ODYSSEUS_DIAMETER_KM).toFixed(7)};
@@ -111,7 +113,8 @@ export function makeNaturalTethysGlobe(radius) {
         float value = .42+.57*oldIce+.32*ridges+.20*blocks+.14*grain+.09*frost;
         value += .19*floorIce+.11*rubble+.24*crown;
         vec3 iceColor = mix(vec3(.24,.275,.318),vec3(.72,.745,.75),clamp(value,0.,1.));
-        gl_FragColor = vec4(iceColor*(vec3(.012,.016,.023)+max(0.,solar)*.054+light),1.);
+        vec3 daylight = iceColor*(vec3(.012,.016,.023)+max(0.,solar)*.054+light);
+        gl_FragColor = vec4(iceObservation(daylight, iceColor, N, face, gaze), 1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,

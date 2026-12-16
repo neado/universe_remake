@@ -1,10 +1,16 @@
+import {exact as isRiftLake} from '../celestial-observers/dys-lava/model.js';
+import {exact as isCarinaWedge} from '../celestial-observers/car-ice-moon/model.js';
+import { exact as isOlympusTerraces } from '../celestial-observers/imp-gas-moon/model.js';
 import { Vector3, Quaternion, Euler, MathUtils } from 'three';
 
 const vec = (x,y,z) => new Vector3(x,y,z);
 const families = {
   ring: ['星环破晓', '外环冰屑 主环间隙 风暴云顶'],
   polar: ['磁极长夜', '外环微粒 环面横渡 极光之幕'],
+  terraces: ['岩冰折湾', '迎光阶肩 折湾转角 旧坑原'],
+  'wedge-terrain': ['楔带辨形', '楔带外肩 展宽断口 收尖旧纹'],
   ice: ['冰泉之森', '冰原南缘 羽流前锋 冰晶喷口'],
+  'rift-lake': ['双湾碎岸', '崖肩上空 暗壳侧缘 双湾交界'],
   lava: ['熔火之雨', '炽热地平线 火山羽冠 熔岩喷口'],
   desert: ['沙海潮汐', '沙海上空 尘墙前锋 风蚀高地'],
   ocean: ['极光之海', '暮色云海 晨昏交界 磁极光帘'],
@@ -19,6 +25,9 @@ const families = {
 };
 export function skyFamily(s) {
   if (!s) return null;
+  if (isRiftLake('dyson-horizon',s)) return 'rift-lake';
+  if (isOlympusTerraces('imperial-core',s)) return 'terraces';
+  if (isCarinaWedge('carina-pillars',s)) return 'wedge-terrain';
   if (s.id === 'bh-core') return 'lens';
   if (s.isDysonAnchor) return 'dyson';
   if (s.isPulsar) return 'pulse';
@@ -61,7 +70,10 @@ function tracks(kind) {
   switch (kind) {
     case 'ring': return [[-.56,.99,3.43],[-.34,.53,2.38],[.03,.015,1.96],[.41,.32,1.15]];
     case 'polar': return [[-.74,.84,3.55],[-.38,.41,2.4],[.03,.018,1.86],[.5,.95,.74]];
+    case 'wedge-terrain': return [[-1.48,.58,3.31],[-.94,.34,2.24],[-.48,.35,1.71],[.31,.58,1.24]];
+    case 'terraces': return [[-1.62,.8,3.21],[-1.05,.55,2.23],[-.54,.36,1.66],[.28,.23,1.38]];
     case 'ice': return [[-.75,-.49,3.22],[-.6,-.74,2.1],[-.26,-1.34,.9],[.24,-1.3,.29]];
+    case 'rift-lake': return [[-1.47,.62,3.43],[-.93,.38,2.4],[-.34,.19,1.89],[.28,.09,1.44]];
     case 'lava': case 'debris': case 'desert':
       return [[-.66,.34,3.46],[-.19,.32,2.19],[.59,.48,1.29],[1.03,.44,.76]];
     case 'star': return [[-.36,.57,3.65],[-.04,.34,2.51],[.84,.68,1.36],[1.12,.41,.72]];

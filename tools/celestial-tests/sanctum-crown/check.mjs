@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {ID,SYSTEM,VORTEX,isCrown,point,cloudColor,zonalDrift,trackAt,trackPolar,localSpin,eastTrack,westTrack} from '../../../src/celestial-observers/sanctum-crown/atmosphere.mjs';
+assert.ok(isCrown(SYSTEM,ID));
+for (const id of ['scrown-i','scrown-ii','sanctum-ember','sanctum-mirror','sanctum-crown-old'])
+ assert.equal(isCrown(SYSTEM,id),false);
+assert.equal(isCrown('dyson-horizon',ID),false);assert.equal(isCrown(SYSTEM,ID,true),false);
+const src=readFileSync(new URL('../../../src/data/star-systems-catalog.js',import.meta.url),'utf8');
+assert.match(src,/id: 'sanctum-crown'[\s\S]{0,600}hasRing: true[\s\S]{0,190}id: 'scrown-i'/);
+assert.ok(zonalDrift(eastTrack)>0&&zonalDrift(westTrack)<0);
+assert.ok(trackAt(0,eastTrack,.8)>0&&trackAt(0,westTrack,.8)<0);
+assert.ok(localSpin(.08)>localSpin(.171));
+const start=VORTEX[0]+.15/1.07, px=trackPolar(start,VORTEX[1],.7);
+assert.ok(Math.abs(Math.hypot((px[0]-VORTEX[0])*1.07,(px[1]-VORTEX[1])*.92)-.15)<1e-12);
+const sphere=(x,z)=>[x,Math.sqrt(1-x*x-z*z),z];
+const eye=cloudColor(...sphere(...VORTEX)), shoulder=cloudColor(...sphere(VORTEX[0]+.094,VORTEX[1]));
+assert.ok(eye.reduce((a,b)=>a+b)<shoulder.reduce((a,b)=>a+b));
+assert.notDeepEqual(cloudColor(...sphere(VORTEX[0]+.106,VORTEX[1]),0),cloudColor(...sphere(VORTEX[0]+.106,VORTEX[1]),.7));
+for(let j=0;j<50;j++)assert.ok(cloudColor(...point(j*.66,(j/49-.5)*Math.PI),.4).every(n=>n>=0&&n<=1));
+console.log('PASS: exact fictional giant + moons rejected, marked jet shear, radius-preserving local spin, dark eye and distinct bounded cloud field');

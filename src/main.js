@@ -1,4 +1,33 @@
+import { activeAtlas6, syncAtlas6 } from './celestial-observers/_coordinatorAtlas6/sync.mjs';
+import { atlas6MoonHost } from './celestial-observers/_coordinatorAtlas6/identity.mjs';
+import { syncShepherdObservation } from './celestial-observers/dyson-shepherd/index.mjs';
+import './celestial-observers/dyson-shepherd/style.css';
+import { syncEmberObservation } from './celestial-observers/sanctum-ember/index.js';
+import { syncCrownAtmosphere } from './celestial-observers/sanctum-crown/index.mjs';
+import { isCrown } from './celestial-observers/sanctum-crown/atmosphere.mjs';
+import { getSanctumIHost } from './celestial-observers/scrown-i/model.js';
+import { syncSanctumI } from './celestial-observers/scrown-i/index.js';
+import { canonicalCrownFrostHost } from './celestial-observers/scrown-ii/frost.js';
+import { syncCrownFrost } from './celestial-observers/scrown-ii/index.js';
+import { syncRelayPolar } from './celestial-observers/dice-i/index.mjs';
+import { exact as exactRelayMoon, relayCatalogHost } from './celestial-observers/dice-i/model.mjs';
+import { syncHeliosObservation } from './celestial-observers/dshep-i/index.js';
+import { heliosIdentity } from './celestial-observers/dshep-i/model.mjs';
+import { syncHeliosM2Observation } from './celestial-observers/dshep-ii/index.js';
+import { getHeliosM2 } from './celestial-observers/dshep-ii/model.js';
+import { syncNebulaIRidge } from './celestial-observers/ctitan-i/index.js';
+import { canonicalNebulaIHost } from './celestial-observers/ctitan-i/model.js';
+import './celestial-observers/ctitan-i/style.css';
+import { syncNebulaM2 } from './celestial-observers/ctitan-ii/index.js';
+import { resolveNebulaM2Mother } from './celestial-observers/ctitan-ii/globe.js';
+import { echoIdentity } from './celestial-observers/smirror-i/terrain.js';
+import { syncEchoOrbit } from './celestial-observers/smirror-i/index.js';
+import './ui/trappist-observation.css';
+import { coordinatorMoon } from './celestial-observers/_coordinator73/identity.js';
+import { getTolimanIICanvasSampler, syncCoordinator73 } from './celestial-observers/_coordinator73/sync.js';
+import { createTrappistObservation } from './ui/trappist-observation.js';
 import './styles.css';
+import './ui/ice-observation.css';
 import { orbitOnly, orbitControlHint, canSoundJupiter, instrumentBand, channelLabels, channelNotes } from './orbit-instrument.js';
 import { linkPrompt, occupied, tickLunarLink, useLunarLink } from './lunar-link.js';
 import { installVoyage } from './ui/voyage.js';
@@ -25,6 +54,61 @@ import {
 import { ExpeditionAudio } from './audio-feedback.js';
 import { AtlasScene, observationZoomLimits, SOLAR_UNITS_PER_AU } from './scene.js';
 import { bindVenusObservation } from './ui/venus-observation.js';
+import { syncIceObservation } from './ui/ice-observation.js';
+import { syncEarthOrbitGuide } from './ui/earth-orbit-guide.js';
+import { syncTritonDepositObservation } from './ui/triton-deposit-observation.js';
+import { syncMannIceHazeObservation } from './ui/mann-ice-haze-observation.js';
+import { syncCygnusX1Observation } from './cygnus-x1-observatory.js';
+import { syncCygnusCTideObservation } from './cygnus-c-tide-observatory.js';
+import './ui/cygnus-d-ring-observation.css';
+import { syncCygnusDRingObservation } from './ui/cygnus-d-ring-observation.js';
+import './ui/giant-observation.css';
+import { syncGiantObservation } from './ui/giant-observation.js';
+import { syncBinaryObservation } from './atlas-binary-observatory.js';
+import { syncVelaObservation } from './vela-observatory.js';
+import { syncVegaObservation } from './atlas-vega-observatory.js';
+import { syncProximaDObservation } from './celestial-observers/proxima-d/index.js';
+import { syncProximaBObservation } from './celestial-observers/proxima-b/index.js';
+import { syncProximaCObservation } from './celestial-observers/proxima-c/index.js';
+import { syncSwanIObservation } from './celestial-observers/cygc-i/index.js';
+import { syncDysonGardenObservation } from './celestial-observers/dyson-garden/index.js';
+import { syncHorizonIEclipseObservation } from './celestial-observers/ghalo-i/index.js';
+import { syncTaurusIObservation } from './celestial-observers/cfrost-i/index.js';
+import './celestial-observers/cfrost-i/style.css';
+import { syncBeaconLimbObservation } from './celestial-observers/velac-i/index.js';
+import { syncKeelIceObservation } from './celestial-observers/care-i/index.js';
+import { syncCygnusBObservation } from './celestial-observers/cygnus-b/index.js';
+import { syncGargantuaHaloObservation } from './celestial-observers/gargantua-halo/index.js';
+import { syncCarinaESpectrum } from './celestial-observers/carina-e/index.js';
+import { syncCarinaFObservation } from './celestial-observers/carina-f/index.js';
+import { syncCrabTitanObservation } from './celestial-observers/crab-titan/index.js';
+import './celestial-observers/crab-titan/style.css';
+import { syncVelaDDustObservation } from './celestial-observers/vela-d/index.js';
+import { syncSiriusIVObservation } from './celestial-observers/sirius-4/index.js';
+import { syncCarinaDObservation } from './celestial-observers/carina-d/index.js';
+import './celestial-observers/carina-d/style.css';
+import { syncVelaCObservation } from './celestial-observers/vela-c/index.js';
+import { syncEdmundsThermalObservation } from './celestial-observers/gargantua-edmunds/index.js';
+import { syncGlaciesTideObservation } from './celestial-observers/mann-i/index.js';
+import { syncCrabFrostObservation } from './celestial-observers/crab-frost/index.js';
+import { syncVelaBObservation } from './celestial-observers/vela-b/index.js';
+import { syncCarinaCObservation } from './celestial-observers/carina-c/index.js';
+import './celestial-observers/carina-c/style.css';
+import { syncAlphaCenOuterObservation } from './celestial-observers/alpha-cen-ab/index.js';
+import { syncCrabAnvilObservation } from './celestial-observers/crab-anvil/index.js';
+import { syncSiriusIObservation } from './celestial-observers/sirius-1/index.js';
+import { syncVegaBCloudObservation } from './celestial-observers/vega-b/index.js';
+import { syncVegaCObservation } from './celestial-observers/vega-c/index.js';
+import { syncAureliaObservation } from './celestial-observers/edmunds-i/index.js';
+import { syncSanctumMirrorObservation } from './celestial-observers/sanctum-mirror/index.js';
+import { syncCarinaObservation } from './ui/carina-observation.js';
+import { syncCarinaLavaObservation } from './ui/carina-lava-observation.js';
+import { syncGargantuaObservation } from './ui/gargantua-observation.js';
+import { syncMillerClockObservation } from './miller-clock-observatory.js';
+import { syncSolarCoronagraph } from './ui/solar-coronagraph.js';
+import './ui/enceladus-observation.css';
+import { syncEnceladusObservation } from './ui/enceladus-observation.js';
+import { syncProteusObservation } from './ui/proteus-observation.js';
 import { NEARBY_STARS_26LY, NEIGHBORHOOD_UNITS_PER_LY } from './data/observational-catalog.js';
 import { ORION_ARM_LANDMARKS } from './scene/orion-arm.js';
 import { MILKY_WAY_EXPLORE_MAP } from './scene/milky-way-extras.js';
@@ -190,6 +274,21 @@ const atlasWarpDrive = createAtlasWarpDrive({
         state.selectedMoon = null;
       } else if (dest.isMoon) {
         if (!state.systemSpec && dest.parentId) state.selectedPlanet = dest.parentId;
+        const candidate = dest.systemId === 'alpha-centauri' ? coordinatorMoon(state.systemSpec, dest) : null;
+        const wave11Host = relayCatalogHost(state.systemSpec, dest)
+          ?? heliosIdentity(state.systemSpec, dest)
+          ?? getHeliosM2(state.systemSpec, dest)
+          ?? (!state.procedural ? canonicalNebulaIHost(state.systemSpec, dest) : null)
+          ?? resolveNebulaM2Mother(state.systemSpec, dest)
+          ?? echoIdentity(state.systemSpec, dest)
+          ?? getSanctumIHost(state.systemSpec, dest)
+          ?? canonicalCrownFrostHost(state.systemSpec, dest)
+          ?? atlas6MoonHost(state.systemSpec, dest);
+        if (candidate || wave11Host) {
+          state.selectedSystemPlanet = wave11Host?.id ?? candidate.parent;
+          state.currentPlanetSpec = wave11Host ?? candidate.host;
+          state.selectedPlanet = null;
+        }
         state.selectedMoon = dest.id;
       } else if (state.systemSpec) {
         state.selectedSystemPlanet = dest.id;
@@ -455,7 +554,7 @@ function renderWarpPopover() {
       warpTargetCache.set(`intra:${item.id}`, enriched);
       const isCurrent = activeOrbitId === item.id;
       const badge = item.isStar ? '恒星' : (item.isMoon ? '卫星' : '行星');
-      const kindText = companionLabel(item.systemId, item.id)?.kind ?? PLANET_KINDS[item.kind] ?? item.kind ?? badge;
+      const kindText = companionLabel(item.systemId, item.id)?.kind ?? item.body?.scienceKind ?? PLANET_KINDS[item.kind] ?? item.kind ?? badge;
       html.push(
         `<button type="button" class="warp-target-item${item.isMoon ? ' is-moon' : ''}${isCurrent ? ' is-current' : ''}" data-warp-mode="intra" data-warp-id="${item.id}" style="--warp-accent:${item.accentHex}">`
         + `<span class="warp-target-main"><i class="warp-dot"></i><span class="warp-target-text"><strong>${zhName}</strong><small>${kindText}</small></span></span>`
@@ -920,6 +1019,22 @@ function renderSelectedDetails() {
     $('#planet-detail').innerHTML = `<strong>${catalogName(moon)}</strong><p>${chartName({ id: moon.parentId, name: moon.parentName })} 的天然卫星 · 教学示意</p><p>卫星轨道和球体半径经过视觉比例调整。</p>`;
   } else if (state.systemSpec && state.currentPlanetSpec) {
     const planet = state.currentPlanetSpec;
+    const companion = companionLabel(state.systemSpec.id, planet.id);
+    if (companion) {
+      $('#planet-detail').textContent = planet.name + ' · ' + companion.kind + ' · 近轨观测可对比双星轨道和实测光谱红移。';
+      return;
+    }
+    if (state.systemSpec.id === 'trappist-1' && Number.isFinite(planet.observedOrbitDays)) {
+      const details = $('#planet-detail');
+      const title = document.createElement('strong');
+      title.textContent = planet.name;
+      const measured = document.createElement('p');
+      measured.textContent = '实测公转周期约 ' + planet.observedOrbitDays + ' 天。';
+      const modeled = document.createElement('p');
+      modeled.textContent = planet.observationNote ?? '画面、地貌及大气为探索设定，并非实测。';
+      details.replaceChildren(title, measured, modeled);
+      return;
+    }
     if (state.systemSpec.isCatalogPreset) {
       $('#planet-detail').innerHTML = `<strong>${planet.name}</strong><p>环境设定 · ${planet.temperatureC} °C · ${planet.gravityG} g</p><p>${planet.atmosphere} · 探索模拟</p>`;
       return;
@@ -2463,7 +2578,13 @@ function syncOrbitNebulaControls(active, currentBand = 0) {
   if (!wrap) return;
   if (!active) {
     if (!wrap.hidden) wrap.hidden = true;
-    state.orbitNebulaBand = 0;
+    // Rendering can briefly lack telemetry during the dive → orbit handoff.
+    // Preserve the requested band only while the true remnant is the target.
+    const enteringRemnant = state.view === 'orbit' &&
+      state.systemSpec?.id === 'crab-nebula' &&
+      state.orbitBody?.id === 'crab-nebula-star' &&
+      !atlasWarpDrive.isActive();
+    if (!enteringRemnant) state.orbitNebulaBand = 0;
     return;
   }
   wrap.hidden = false;
@@ -2510,7 +2631,88 @@ function openMercurySanderSurvey(){
   });
 }
 
+let trappistOrbitId = null;
+let trappistOrbitButton = null;
+function syncTrappistOrbit(targetId) {
+  if (targetId === trappistOrbitId) return;
+  trappistOrbitId = targetId;
+  trappistOrbitButton?.remove();
+  trappistOrbitButton = targetId ? createTrappistObservation(targetId, { beforeOpen: resetNavigationInput }) : null;
+  if (trappistOrbitButton) {
+    trappistOrbitButton.classList.add('trappist-orbit-launch');
+    app.appendChild(trappistOrbitButton);
+  }
+}
+
 function updateOrbitWonderHUD(dt) {
+  const observationPrimary = state.view === 'orbit' && !atlasWarpDrive.isActive() ? scene?.data?.grandOrbit?.primary : null;
+  syncCoordinator73(app, state, scene, observationPrimary, resetNavigationInput, requestAppFrame);
+  syncAtlas6(app, state, observationPrimary, resetNavigationInput, requestAppFrame,
+    () => scene?.data?.grandOrbit?.primary === observationPrimary && !atlasWarpDrive.isActive() && !scene?.transfer && !state.paused && !voyage.modal
+      && !state.warpMenuOpen && !wonderTour.active && !state.voyage && !lightChase.active,
+    () => toast('无法启动观测仪，已返回近轨', 'warning'));
+  syncIceObservation(app, observationPrimary, requestAppFrame);
+  syncEarthOrbitGuide(app, observationPrimary, requestAppFrame);
+  syncTritonDepositObservation(app, observationPrimary, requestAppFrame);
+  syncMannIceHazeObservation(app, observationPrimary, requestAppFrame);
+  syncCygnusX1Observation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncCygnusCTideObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncCygnusDRingObservation(app, observationPrimary, requestAppFrame);
+  syncProteusObservation(app, observationPrimary, requestAppFrame);
+  syncGiantObservation(app, observationPrimary, state.orbitBody, state.systemSpec?.id);
+  syncTrappistOrbit(observationPrimary && state.systemSpec?.id === 'trappist-1' ? state.orbitBody?.id ?? null : null);
+  syncBinaryObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncVelaObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncVegaObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncProximaDObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncProximaBObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncProximaCObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  const relay = observationPrimary?.userData.relayPolar === true && exactRelayMoon(state.systemSpec?.id, state.orbitBody?.id, state.orbitBody?.parentId, state.orbitBody?.isMoon);
+  syncRelayPolar(app, relay ? state.systemSpec.id : null, relay ? state.orbitBody.id : null, resetNavigationInput);
+  syncHeliosObservation(app,state.systemSpec,state.orbitBody,observationPrimary,resetNavigationInput,requestAppFrame);
+  syncHeliosM2Observation(app, observationPrimary, state.systemSpec, state.orbitBody, scene?.data?.grandOrbit, resetNavigationInput, requestAppFrame);
+  syncNebulaIRidge(app, observationPrimary ? state.systemSpec?.id : null, state.orbitBody, scene?.data?.grandOrbit, resetNavigationInput, requestAppFrame);
+  syncNebulaM2(app, observationPrimary ? scene?.data?.grandOrbit : null, state.systemSpec, state.orbitBody, resetNavigationInput, requestAppFrame);
+  syncEchoOrbit(app, observationPrimary, scene?.data?.grandOrbit, resetNavigationInput, requestAppFrame);
+  syncShepherdObservation(app, observationPrimary ? state.systemSpec?.id : null, state.orbitBody?.id, scene?.data?.grandOrbit, resetNavigationInput, requestAppFrame);
+  syncEmberObservation(app,state.systemSpec,state.orbitBody,observationPrimary,scene?.camera,resetNavigationInput,requestAppFrame);
+  const crown = observationPrimary?.userData.crownWeather === true && isCrown(state.systemSpec?.id,state.orbitBody?.id,Boolean(state.orbitBody?.isMoon),Boolean(state.orbitBody?.isStar));
+  syncCrownAtmosphere(app,crown ? state.systemSpec.id : null,crown ? state.orbitBody.id : null,resetNavigationInput);
+  syncSanctumI(app, observationPrimary, state.systemSpec, state.orbitBody, scene?.data?.grandOrbit, resetNavigationInput, requestAppFrame);
+  syncCrownFrost(app, observationPrimary, scene?.data?.grandOrbit, resetNavigationInput, requestAppFrame);
+  syncSwanIObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncDysonGardenObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncHorizonIEclipseObservation(app, observationPrimary, state.systemSpec, state.orbitBody, resetNavigationInput);
+  syncTaurusIObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncBeaconLimbObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncKeelIceObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncCygnusBObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncGargantuaHaloObservation(app, observationPrimary, state.systemSpec, state.orbitBody, resetNavigationInput);
+  syncCarinaESpectrum(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncCarinaFObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncCrabTitanObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncVelaDDustObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncSiriusIVObservation(app, observationPrimary ? state.systemSpec : null, observationPrimary ? state.orbitBody : null, resetNavigationInput);
+  syncCarinaDObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncVelaCObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncEdmundsThermalObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncGlaciesTideObservation(app, observationPrimary, state.systemSpec, state.orbitBody, resetNavigationInput);
+  syncCrabFrostObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncVelaBObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncCarinaCObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncAlphaCenOuterObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncCrabAnvilObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncSiriusIObservation(app, observationPrimary ? state.systemSpec : null, observationPrimary ? state.orbitBody : null, resetNavigationInput);
+  syncVegaBCloudObservation(app, observationPrimary, state.systemSpec, state.orbitBody, resetNavigationInput);
+  syncVegaCObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncAureliaObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncSanctumMirrorObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncCarinaObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncCarinaLavaObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncGargantuaObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncMillerClockObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
+  syncSolarCoronagraph(app, observationPrimary, requestAppFrame);
+  syncEnceladusObservation(app, observationPrimary, requestAppFrame);
   const sanderSlot=byId('orbit-mercury-sander-slot');
   const sanderAllowed=mayOpenMercurySanderSurvey();
   if(sanderSlot && sanderSlot.hidden===sanderAllowed) sanderSlot.hidden=!sanderAllowed;
@@ -3380,6 +3582,7 @@ function updateTransitFocus(sceneCanvas, transition, dt) {
 
 function frame(now) {
   rafHandle = null;
+  if (activeAtlas6()) return;
   if (lightChase.active) {
     lightChase.frame(now);
     if (!bootSplashDismissed) {
@@ -3847,6 +4050,10 @@ for (const [id, code] of [['survey-lift','Space'], ['survey-dash','KeyR'], ['sur
   }
   control.addEventListener('click', event => { if (event.detail === 0) movementAction(code); });
 }
+function activeTolimanIICanvasSampler() {
+  if (pointerLocked || atlasWarpDrive.isActive() || voyage.modal || lightChase.active || wonderTour.active) return null;
+  return getTolimanIICanvasSampler(state, scene, canvas);
+}
 function steerGround(dx, dy, sens) {
   if (dx || dy) state.survey.navigate = false;
   state.player.yaw -= dx * .0034 * sens;
@@ -3888,6 +4095,7 @@ canvas.addEventListener('pointerdown', event => {
     labelId: (state.view === 'galaxy' || state.view === 'solar') && !state.hudHidden && !(state.view === 'solar' && state.cleanView)
       ? hudOverlays.labelAt(event.clientX, event.clientY) : null,
     button: event.button,
+    tolimanSample: event.button === 0 ? activeTolimanIICanvasSampler() : null,
     dragging: false,
   };
   requestAppFrame();
@@ -3909,7 +4117,17 @@ canvas.addEventListener('pointerup', event => {
   if (event.button === 2) { state.aiming = false; updateInterface(); }
   if (event.button === 0 && state.view === 'orbit') {
     const moved = Math.hypot(event.clientX - activePointer.startX, event.clientY - activePointer.startY);
-    if (!activePointer.dragging && moved < 7) shoot({ quick: true });
+    if (!activePointer.dragging && moved < 7) {
+      if (activePointer.tolimanSample) {
+        // The instrument owns this tap, even on a miss. Never let a tap
+        // pressed in this session become a shot if the session closes.
+        if (activePointer.tolimanSample === activeTolimanIICanvasSampler()) {
+          activePointer.tolimanSample(event.clientX, event.clientY);
+        }
+      } else {
+        shoot({ quick: true });
+      }
+    }
   }
   if (event.button === 0 && ['galaxy', 'solar'].includes(state.view)) {
     const moved = Math.hypot(event.clientX - activePointer.startX, event.clientY - activePointer.startY);
@@ -4032,6 +4250,9 @@ canvas.addEventListener('pointermove', event => {
   if (!pointer || event.pointerId !== pointer.id) return;
   const dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
   pointer.x = event.clientX; pointer.y = event.clientY;
+  if (pointer.tolimanSample && Math.hypot(pointer.x - pointer.startX, pointer.y - pointer.startY) >= 7) {
+    pointer.dragging = true; // Crossing the threshold cancels sampling even if the drag comes back.
+  }
   if (state.view === 'galaxy' || state.view === 'solar') {
     if (!pointer.dragging && Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY) >= 5) pointer.dragging = true;
     if (!pointer.dragging) return;
