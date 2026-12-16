@@ -2,9 +2,10 @@
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cygnus M2 · 外环掩星台</title>
-<style>body{margin:0;background:#131224;color:#e9dff2;font:13px/1.5 system-ui,sans-serif;padding:clamp(7px,2vw,22px)}
-main{max-width:1080px;margin:auto}main>p{margin:0 0 9px;letter-spacing:.05em}main>button{margin:0 4px 6px 0;padding:6px 8px;background:#382743;color:#efe4f1;border:1px solid #9e7faa;border-radius:4px}
-main>button:focus-visible{outline:2px solid #b2efdb}#test-fixture{min-width:0}</style>
+<style>body{margin:0;background:#060d14;color:#acc3cc;font:12px/1.5 system-ui,sans-serif}
+main{max-width:1440px;margin:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0}
+main>p{margin:0 auto 0 14px}main>button{margin:0 7px 0 0;padding:4px 9px;background:#0c1c26;color:#b0c8d1;border:1px solid #344853;border-radius:4px}
+main>button:focus-visible{outline:2px solid #b2efdb}#test-fixture{min-width:0;width:100%}</style>
 </head><body><main>
 <p>Chromium 独立组件 / 非游戏原生入口、非天文实拍</p>
 <button id="open" type="button">进入 Cygnus M2</button><button id="outside" type="button">切换到宿主控件</button>
@@ -24,3 +25,4 @@ document.querySelector('#outside').onclick=()=>{
  document.querySelector('#outside').focus();current?.dispose();current=null;
 };
 </script></body></html>
+
