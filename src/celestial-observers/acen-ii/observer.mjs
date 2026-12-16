@@ -102,7 +102,11 @@ vec2 iiRift(float d, float w) {
   return vec2(lane,banks);
 }
 vec2 iiBasin(vec3 n, vec3 center, float radius) {
-  float a=length(n-center)/radius; a+=(iiNoise(n*49.7+34.)-.5)*.085;
+  float a=length(n-center)/radius;
+  // The outer rim ends at 1 + 1/5.8, and roughness displaces a by
+  // at most 0.0425. Beyond 1.22 both terms must be exactly zero.
+  if (a>1.22) return vec2(0.);
+  a+=(iiNoise(n*49.7+34.)-.5)*.085;
   return vec2(1.-smoothstep(.68,1.,a), max(0.,1.-abs(a-1.)*5.8));
 }
 // height, dark-fracture fraction, frost index, narrow raised bank

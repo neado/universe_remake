@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Surfaceless Mesa GLES component capture. No network or native game launch."""
 import ctypes as C
-import json, os, struct, sys, zlib
+import json, os, statistics, struct, sys, time, zlib
 from pathlib import Path
 
 os.environ.setdefault('EGL_PLATFORM', 'surfaceless')
@@ -47,8 +47,7 @@ def make_program(v,f):
     gl('LinkProgram',None,U)(program); checked(program,'Program',0x8B82)
     return program
 if req.get('adapter'):
-    shader(0x8B31,req['adapter']['vert'])
-    shader(0x8B30,req['adapter']['frag'])
+    make_program(req['adapter']['vert'],req['adapter']['frag'])
 program=make_program(req['vertex'],req['fragment'])
 gl('UseProgram',None,U)(program)
 gl('Viewport',None,I,I,I,I)(0,0,W,H)
@@ -57,7 +56,22 @@ gl('Uniform2f',None,I,F,F)(uniform('size'),W,H)
 for name,vals in [('cam',req['position']),('aim',req['aim']),('light',req['light'])]:
     gl('Uniform3f',None,I,F,F,F)(uniform(name),*vals)
 gl('Uniform1i',None,I,I)(uniform('mode'),req['mode'])
-gl('DrawArrays',None,U,I,I)(0x0004,0,3)
+draw=gl('DrawArrays',None,U,I,I)
+draw(0x0004,0,3)
+profile={}
+if req.get('profile'):
+    finish=gl('Finish',None)
+    for _ in range(3):
+        draw(0x0004,0,3)
+        finish()
+    samples=[]
+    for _ in range(9):
+        start=time.perf_counter()
+        draw(0x0004,0,3)
+        finish()
+        samples.append((time.perf_counter()-start)*1000)
+    profile={'component_ms_median_min_max':[round(v,3) for v in (
+        statistics.median(samples),min(samples),max(samples))]}
 pixels=(C.c_ubyte*(W*H*4))()
 gl('ReadPixels',None,I,I,I,I,U,U,P)(0,0,W,H,0x1908,0x1401,pixels)
 error=gl('GetError',U)()
@@ -75,4 +89,4 @@ if len(sys.argv)==2:Path(sys.argv[1]).write_bytes(png)
 else:
     import base64, hashlib
     print(json.dumps({'renderer':renderer,'width':W,'height':H,'sha256':hashlib.sha256(png).hexdigest(),
-        'sample_unique_rgb':len({raw[i:i+3] for i in range(0,len(raw),28)}),'png':base64.b64encode(png).decode()}))
+        'sample_unique_rgb':len({raw[i:i+3] for i in range(0,len(raw),28)}),**profile,'png':base64.b64encode(png).decode()}))

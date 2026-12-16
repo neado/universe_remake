@@ -38,7 +38,7 @@ void main() {
   rgba=vec4(pow(clamp(color,0.,1.),vec3(1./2.2)),1.);
 }`;
 
-// Check that both production ShaderMaterial stages compile as GLES3 as well.
+// Check that the production ShaderMaterial compiles and links as GLES3.
 // These declarations stand in only for Three's injected built-ins/chunks.
 class Stub {constructor(value){this.value=value;} normalize(){return this;}}
 class Mesh {constructor(geometry,material){Object.assign(this,{geometry,material,userData:{}});}}
@@ -55,7 +55,8 @@ if (out) mkdirSync(out,{recursive:true});
 const manifest = [];
 for (const view of ACEN_II_COMPONENT_VIEWS) {
   if (process.argv[3] && view.id!==process.argv[3]) continue;
-  const request={...view,mode:ACEN_II_MODES.indexOf(view.mode),size:[384,240],vertex,fragment,adapter};
+  const profile=process.env.ACEN_PROFILE==='1';
+  const request={...view,mode:ACEN_II_MODES.indexOf(view.mode),size:profile?[1280,720]:[384,240],profile,vertex,fragment,adapter};
   const result=spawnSync('python3',['-c',py],{input:JSON.stringify(request),encoding:'utf8',maxBuffer:2e6});
   if (!result.stdout || result.status!==0) throw Error(result.stderr || result.error || 'Capture failed');
   const {png,...proof}=JSON.parse(result.stdout);

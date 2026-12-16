@@ -7,13 +7,14 @@
   "evidenceKind": "actual-rendered-component-pbuffer",
   "componentBuildDefinition": "SHA-256(observer.mjs + NUL + capture.mjs + NUL + capture.py; exact UTF-8 bytes)",
   "digest": {
-    "observer": "15d50b0cc6a10de1576877e6ce93a48f91ed3024e51e6752206f856c72523fa6",
+    "observer": "3b652cbcfdcff27670f72584122705fdbfb1c60870dfdea98940251bad5e1988",
     "contract": "ee41cee59da3c77dcf6355bfff8e78f3bfbde0e49dbd631e0882ca6669babd67",
-    "captureJS": "9822e0608a5a9a1427c66b29f51e3c696b9884851776c104feb7666dec5d9804",
-    "capturePy": "c4523749c615f35742b4ee764136d63e7db262523a9035901b55de089118aa9b",
-    "componentBuild": "50fdac90d9be95cffb06534ef796977741eaaca2efdb77b366f0074ed7860b0c"
+    "routeContract": "9dd47ed42b587d969ea027f70c1264cbabfcc141b7f12581e9dfb5e3b0cf0f0c",
+    "captureJS": "eb35422621c1efd36a03b118e0166d9f72c14be42574cf9bd2920c0698c64aea",
+    "capturePy": "1a742364c6eeddc5f68b18b7ece97c5abcbf65390e0c0ed4169ba4f3aef7ea81",
+    "componentBuild": "e262aac91072c996fad3d20b25c07278266d5e9b34624a119b177847152417d8"
   },
-  "test": "Node contract PASS; both production shader stages compiled in a GLES3 adapter; eight component shader captures rendered without GL error.",
+  "test": "Node observer contract and current-development catalog+warp route contract PASS. Adapter production shader compiled and linked under GLES3. Rerendered 8 component PNGs, all byte-identical to originals.",
   "notVerified": [
     "native Atlas traversal",
     "Three.js injected production chunks",
@@ -222,5 +223,38 @@
       "sample_unique_rgb": 1553,
       "file": "08-limb-shadow.png"
     }
-  ]
+  ],
+  "regression": {
+    "priorComponentBuild": "50fdac90d9be95cffb06534ef796977741eaaca2efdb77b366f0074ed7860b0c",
+    "verifiedOnDevelopment": "5f9e8fde1db250c5a703d9a504da4a295f804723f3df739ca9b8e6cf49e261cb",
+    "sha256Matches": 8,
+    "profile": {
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 1280,
+      "height": 720,
+      "method": "Median of 9 fence-completed pbuffer component draws after warm-up; two batches per variant interleaved base/optimized/optimized/base. Values shown are mean of the two batch medians. Not production GPU or native Atlas.",
+      "milliseconds": {
+        "arrival": {
+          "original": 6.77,
+          "optimized": 6.46
+        },
+        "grazingRelief": {
+          "original": 14.34,
+          "optimized": 15.08
+        },
+        "basin": {
+          "original": 15.61,
+          "optimized": 14.23
+        },
+        "frost": {
+          "original": 12.23,
+          "optimized": 10.36
+        },
+        "terminator": {
+          "original": 9.31,
+          "optimized": 8.73
+        }
+      }
+    }
+  }
 }
