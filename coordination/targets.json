@@ -705,9 +705,12 @@
       "id": "sir3-iii",
       "lane": "nearby",
       "system": "sirius",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:sir3-iii"
+      ],
+      "local_evidence_builds": [
+        "dbaa734a6bacf1e8af01c60cf645dc0a02ff3ea11a67a289309fbb3aa7b77aa6"
       ]
     },
     {
@@ -726,9 +729,12 @@
       "id": "sir4-i",
       "lane": "nearby",
       "system": "sirius",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:sir4-i"
+      ],
+      "local_evidence_builds": [
+        "dbaa734a6bacf1e8af01c60cf645dc0a02ff3ea11a67a289309fbb3aa7b77aa6"
       ]
     },
     {
@@ -759,9 +765,12 @@
       "id": "vegab-i",
       "lane": "nearby",
       "system": "vega",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:vegab-i"
+      ],
+      "local_evidence_builds": [
+        "dbaa734a6bacf1e8af01c60cf645dc0a02ff3ea11a67a289309fbb3aa7b77aa6"
       ]
     },
     {
@@ -780,27 +789,36 @@
       "id": "vegac-i",
       "lane": "nearby",
       "system": "vega",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:vegac-i"
+      ],
+      "local_evidence_builds": [
+        "dbaa734a6bacf1e8af01c60cf645dc0a02ff3ea11a67a289309fbb3aa7b77aa6"
       ]
     },
     {
       "id": "vegac-ii",
       "lane": "nearby",
       "system": "vega",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:vegac-ii"
+      ],
+      "local_evidence_builds": [
+        "dbaa734a6bacf1e8af01c60cf645dc0a02ff3ea11a67a289309fbb3aa7b77aa6"
       ]
     },
     {
       "id": "vega-d",
       "lane": "nearby",
       "system": "vega",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:vega-d"
+      ],
+      "local_evidence_builds": [
+        "dbaa734a6bacf1e8af01c60cf645dc0a02ff3ea11a67a289309fbb3aa7b77aa6"
       ]
     },
     {
