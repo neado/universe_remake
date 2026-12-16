@@ -28,6 +28,23 @@ for(let j=0;j<=48;j++) {
 assert.ok(peakScarp>.57&&peakHollow>.61&&peakFault>.90&&peakRelict>.96&&count>35,JSON.stringify({peakScarp,peakHollow,peakFault,peakRelict,count}));
 assert.equal(sampleBrokenIce(FEATURE.map(c=>-c)).crossFault,0);
 
+// Four simultaneous signatures of this moon, not merely a texture checksum.
+const traverse = (a,b) => {
+  const axis=[.8109312679268579,-.5526964723906147,-.1921382005367733];
+  const side=[.45328036933165705,.8010093802762532,-.3910509934625015];
+  return sampleBrokenIce(FEATURE.map((x,i)=>x+a*axis[i]+b*side[i]));
+};
+const edges=[-.18,.24].map(a=>{
+  const section=Array.from({length:241},(_,k)=>traverse(a,(k-120)/320));
+  const center=section.reduce((best,s,k)=>s.hollow>section[best].hollow?k:best,0);
+  assert.ok(section[center].hollow>.6);
+  assert.ok(Math.abs(section[center].distance)<.5);
+  assert.ok(section.some(s=>s.scarp>.5&&s.height>section[center].height+.009));
+  return (center-120)/320;
+});
+assert.ok(edges[1]-edges[0]>.095);
+assert.ok(traverse(-.18,0).side<.01&&traverse(.24,0).side>.99);
+
 const disposed={texture:0,material:0,geometry:0}, made={texture:0,material:0,geometry:0};
 class DataTexture{
   constructor(bytes,w,h){this.bytes=bytes;this.w=w;this.h=h;++made.texture;}
@@ -67,12 +84,12 @@ assert.deepEqual(disposed,made);
 
 const now=()=>performance.now();
 let start=now();prewarmCygnusM1();const coldMs=now()-start;
-const content=globe=>['iceAlbedo','iceTangentNormals'].map(k=>globe.mesh.material.uniforms[k].value);
+const content=globe=>['iceAlbedo','iceTangentNormals','iceRubble'].map(k=>globe.mesh.material.uniforms[k].value);
 const gib=tex=>createHash('sha256').update(tex.bytes).digest('hex');
 const a=createCygnusM1Globe(THREE,.36),b=createCygnusM1Globe(THREE,.71);
 const A=content(a),B=content(b),digest=A.map(gib);
-assert.deepEqual(A.map(x=>[x.w,x.h,x.bytes.length]),[[512,256,524288],[512,256,524288]]);
-assert.deepEqual(A.map(x=>[x.colorSpace,x.wrapS,x.generateMipmaps]),[['srgb',1,true],['',1,true]]);
+assert.deepEqual(A.map(x=>[x.w,x.h,x.bytes.length]),[[512,256,524288],[512,256,524288],[256,256,262144]]);
+assert.deepEqual(A.map(x=>[x.colorSpace,x.wrapS,x.generateMipmaps]),[['srgb',1,true],['',1,true],['',1,true]]);
 assert.deepEqual(B.map(gib),digest);
 for(const [i,tex] of A.entries()){assert.notStrictEqual(tex.bytes.buffer,B[i].bytes.buffer);tex.bytes[14]^=0xff;}
 assert.notDeepEqual(A.map(gib),digest);assert.deepEqual(B.map(gib),digest);
@@ -83,8 +100,16 @@ b.mesh.geometry.dispose();b.mesh.material.dispose();assert.equal(b.selectLightin
 assert.deepEqual(disposed,made);
 assert.throws(()=>createCygnusM1Globe(THREE,0),RangeError);
 assert.throws(()=>createCygnusM1Globe(THREE,1,300),RangeError);
+assert.throws(()=>createCygnusM1Globe(THREE,1,512,'unknown'),RangeError);
+const compact=createCygnusM1Globe(THREE,.36,512,'compact');
+assert.deepEqual(compact.mesh.material.defines,{ICE_COMPACT:1});
+assert.equal(compact.mesh.material.uniforms.iceRubble.value,null);
+assert.deepEqual(content(compact).slice(0,2).map(gib),digest.slice(0,2));
+compact.dispose();
+assert.deepEqual(disposed,made);
 const warmMs=[];
 for(let i=0;i<9;i++){start=now();const g=createCygnusM1Globe(THREE,.36);warmMs.push(now()-start);if(i===0)assert.deepEqual(content(g).map(gib),digest);g.dispose();}
 assert.deepEqual(disposed,made);
 const median=warmMs.slice().sort((a,b)=>a-b)[4];
-console.log(JSON.stringify({status:'PASS',node:process.version,target:CYGD_I.id,grid:96*49,peakScarp,peakHollow,peakFault,peakRelict,samples:count,digest,coldMs,median,warmMs,allocation:made,benchScope:'CPU + Three test double. No GPU, native atlas build, or frames benchmarked.'}));
+console.log(JSON.stringify({status:'PASS',node:process.version,target:CYGD_I.id,grid:96*49,peakScarp,peakHollow,peakFault,peakRelict,samples:count,edges,digest,coldMs,median,warmMs,allocation:made,benchScope:'CPU + Three test double. No GPU, native atlas build, or frames benchmarked.'}));
+
