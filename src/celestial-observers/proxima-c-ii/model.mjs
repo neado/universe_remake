@@ -39,8 +39,14 @@ export function stepState(state, action) {
   switch (action?.type) {
     case 'view': return viewById(action.id)
       ? Object.freeze({ ...state, id: action.id, longitude: 0, latitude: 0 }) : state;
-    case 'pan': return finite(action.x) && finite(action.y)
-      ? Object.freeze({ ...state, longitude: clamp(state.longitude + action.x, -1.3, 1.3), latitude: clamp(state.latitude + action.y, -0.75, 0.75) }) : state;
+    case 'pan': {
+      if (!finite(action.x) || !finite(action.y)) return state;
+      const longitude = clamp(state.longitude + action.x, -1.3, 1.3);
+      const latitude = clamp(state.latitude + action.y, -0.75, 0.75);
+      // Input at the travel limit does not change the camera or need a frame.
+      if (longitude === state.longitude && latitude === state.latitude) return state;
+      return Object.freeze({ ...state, longitude, latitude });
+    }
     case 'gain': return finite(action.value)
       ? Object.freeze({ ...state, exposure: clamp(action.value, 0.6, 2.4) }) : state;
     case 'guides': return Object.freeze({ ...state, guides: !state.guides });

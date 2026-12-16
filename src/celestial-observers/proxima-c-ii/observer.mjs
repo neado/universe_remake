@@ -87,7 +87,8 @@ export function mountProximaCiiObserver(host, { route = PROFILE.route, onExit = 
   if (!isNotusRoute(route)) throw new RangeError('wrong Atlas object route');
   if (!host || typeof host.append !== 'function') throw new TypeError('observer host is required');
   const returnFocus = host.ownerDocument.activeElement;
-  let state = createObserverState(initialView);
+  const initialState = createObserverState(initialView);
+  let state;
   let closed = false, frame = 0, frameError = null, renderer = null, drag = null;
   const listeners = new AbortController();
   const owner = document.createElement('div');
@@ -132,7 +133,7 @@ export function mountProximaCiiObserver(host, { route = PROFILE.route, onExit = 
     });
   }
   function update(next) {
-    if (closed) return;
+    if (closed || next === state) return;
     state = next;
     const view = viewById(state.id);
     overlay.dataset.view = state.id;
@@ -203,7 +204,7 @@ export function mountProximaCiiObserver(host, { route = PROFILE.route, onExit = 
   });
   try { renderer = initCanvas(canvas); }
   catch (error) { unavailable(error); }
-  update(state);
+  update(initialState);
   closeButton.focus({ preventScroll: true });
   return Object.freeze({ dispose, exit, getState: () => state, getRenderError: () => frameError });
 }

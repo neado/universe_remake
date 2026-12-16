@@ -24,6 +24,12 @@ test('interactive state clamps and returns calibrated defaults', () => {
   const panned = stepState(start, { type: 'pan', x: 7, y: -4 });
   assert.deepEqual([panned.longitude,panned.latitude], [1.3,-.75]);
   assert.equal(start.longitude, 0);
+  assert.equal(stepState(panned, { type: 'pan', x: .2, y: -.4 }), panned);
+  assert.equal(stepState(panned, { type: 'pan', x: .2, y: 0 }), panned);
+  assert.deepEqual(stepState(panned, { type: 'pan', x: .2, y: .25 }),
+    { ...panned, latitude: -.5 });
+  assert.deepEqual(stepState(panned, { type: 'pan', x: -.3, y: -.4 }),
+    { ...panned, longitude: 1 });
   assert.equal(stepState(panned, { type: 'pan', x: Infinity, y: 3 }), panned);
   assert.equal(stepState(panned, { type: 'gain', value: 0 }).exposure, .6);
   assert.equal(stepState(panned, { type: 'gain', value: 4 }).exposure, 2.4);

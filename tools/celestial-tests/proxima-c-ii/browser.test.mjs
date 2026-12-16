@@ -79,6 +79,12 @@ try {
   const setSize = (width,height,mobile=false) => call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
   await call('Runtime.enable');
   await call('Page.enable');
+  // Instrument the production WebGL context before mounting. Counts are GPU
+  // draw submissions, not frame-time claims about the full game.
+  await call('Page.addScriptToEvaluateOnNewDocument',{source:
+    'window.notusDraws=0;const oldDraw=WebGLRenderingContext.prototype.drawArrays;' +
+    'WebGLRenderingContext.prototype.drawArrays=function(...args){window.notusDraws++;return oldDraw.apply(this,args);};'});
+
   await setSize(1280,800);
   await call('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/tools/celestial-tests/proxima-c-ii/harness.html'});
   const root = 'document.querySelector(".atlas-notus-observer").shadowRoot';
@@ -149,6 +155,40 @@ try {
   assert.ok(await ev('window.subject.getState().longitude<-.2'));
   assert.equal(await ev('document.documentElement.scrollWidth<=innerWidth'),true);
   await capture('08-narrow-keyboard','420px 窄屏模拟下使用方向键旋转后的环面。非手机真机',[420,990]);
+  // Walk to the yaw limit, then keep sending real keyboard and mouse events.
+  async function right() {
+    await call('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
+    await call('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
+    await settle();
+  }
+  for(let i=0;i<22;i++) await right();
+  assert.equal(await ev('window.subject.getState().longitude'),1.3);
+  const beforeAtYawLimit=await ev('window.notusDraws');
+  for(let i=0;i<8;i++) await right();
+  const keyboardRedundantDraws=(await ev('window.notusDraws'))-beforeAtYawLimit;
+  const canvasRect=JSON.parse(await ev('JSON.stringify('+selector('canvas')+'.getBoundingClientRect().toJSON())'));
+  const bx=canvasRect.x+canvasRect.width*.42, by=canvasRect.y+canvasRect.height*.56;
+  await call('Input.dispatchMouseEvent',{type:'mousePressed',x:bx,y:by,button:'left',buttons:1,clickCount:1});
+  const beforePointer=await ev('window.notusDraws');
+  for(let i=1;i<=8;i++) {
+    await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:bx+i*5,y:by,button:'left',buttons:1});
+    await settle();
+  }
+  await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:bx+40,y:by,button:'left',buttons:0,clickCount:1});
+  const pointerRedundantDraws=(await ev('window.notusDraws'))-beforePointer;
+  assert.equal(await ev('window.subject.getState().longitude'),1.3);
+  const yawCap={ eventsPerMethod:8, keyboardRedundantDraws, pointerRedundantDraws };
+  console.log(JSON.stringify({ yawCap }));
+  const expectedRedraws=process.env.NOTUS_BASELINE === '1' ? 8 : 0;
+  assert.equal(keyboardRedundantDraws,expectedRedraws,'unchanged yaw from real keyboard input');
+  assert.equal(pointerRedundantDraws,expectedRedraws,'unchanged yaw from real captured pointer input');
+  const beforeReturn=await ev('window.notusDraws');
+  await call('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowLeft',code:'ArrowLeft',windowsVirtualKeyCode:37});
+  await call('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowLeft',code:'ArrowLeft',windowsVirtualKeyCode:37});
+  await settle();
+  assert.ok(await ev('window.subject.getState().longitude<1.3'));
+  assert.equal((await ev('window.notusDraws'))-beforeReturn,1,'turning back still draws exactly one frame');
+
   await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
   await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
   assert.equal(await ev('document.body.dataset.status'),'exited');

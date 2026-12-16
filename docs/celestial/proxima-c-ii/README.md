@@ -39,6 +39,10 @@ observerHost 不应由组件修改；组件在自己 Shadow DOM 内管理 DOM、
 
 浏览器工具在隔离临时配置里只打开这个组件，输出 evidence/ 的原始 PNG 和 SHA-256 清单。未启动全游戏，也不以组件渲染代替主入口验收。[证据目录](./evidence/README.md) 与 [SHA-256 清单](./evidence/manifest.json) 记录的 8 张是实际组件浏览器原图。420 px 窄屏只验证响应式，不表示真机。云端 Chromium 158 / SwiftShader 上验证了绘制、分段、两类旋转、增益、标线、Escape 退出、重新打开，不代表全游戏验收。
 
+## 观测相机边界优化
+
+隔离 Chromium 158.0.8127.0 / SwiftShader 的 420×990 组件测试，探针读取真实 WebGL `drawArrays` 提交次数。相机到达横向上限后，再发送 8 次方向键和 8 次真实鼠标拖动事件。候选基准 `fdbbf8d2` 提交 16 帧无变化画面（8+8），优化后 0 帧；反向转动仍准确提交 1 帧，八张原始组件截图的 SHA-256 全部保持不变。这是重复绘制次数，不是整机帧率、延迟或耗电测试。
+
 ## 允许文件
 
 - src/celestial-observers/proxima-c-ii/: model.mjs、observer.mjs、observer.css、shader.mjs
