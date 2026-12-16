@@ -1,3 +1,4 @@
+import { mountVegaM2 } from './celestial-observers/vegac-ii/index.js';
 import './styles.css';
 import { orbitOnly, orbitControlHint, canSoundJupiter, instrumentBand, channelLabels, channelNotes } from './orbit-instrument.js';
 import { linkPrompt, occupied, tickLunarLink, useLunarLink } from './lunar-link.js';
@@ -2482,6 +2483,69 @@ function setActiveOrbitNebulaBand(nextBand) {
   requestAppFrame();
 }
 
+// One explicitly routed native observer pilot. Keep the real orbit state in
+// place; suspending its frame loop preserves pose as well as camera mode.
+let vegaM2Session = null;
+let vegaM2ClosingEscape = false;
+
+function isVegaM2Orbit() {
+  return state.view === 'orbit' && state.systemSpec?.id === 'vega'
+    && state.orbitBody?.id === 'vegac-ii' && state.orbitBody?.parentId === 'vega-c'
+    && state.orbitBody?.isMoon === true && !atlasWarpDrive.isActive()
+    && !scene?.transfer && Boolean(scene?.data?.grandOrbit?.primary);
+}
+
+function closeVegaM2(session, restoreFocus = true) {
+  if (vegaM2Session !== session) return;
+  vegaM2Session = null;
+  try {
+    session.control?.dispose();
+  } finally {
+    session.listeners.abort();
+    if (session.dialog.open) session.dialog.close();
+    session.dialog.replaceChildren();
+    resetNavigationInput();
+    if (restoreFocus && isVegaM2Orbit() && !session.trigger.hidden) {
+      session.trigger.focus({ preventScroll: true });
+    }
+    requestAppFrame();
+  }
+}
+
+function openVegaM2() {
+  if (vegaM2Session || !isVegaM2Orbit() || state.paused || voyage.modal
+      || state.warpMenuOpen || wonderTour.active || state.voyage) return;
+  const dialog = byId('vegac-ii-observer');
+  const trigger = byId('vegac-ii-launch');
+  const session = { dialog, trigger, listeners: new AbortController(), control: null };
+  vegaM2Session = session;
+  const options = { signal: session.listeners.signal };
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeVegaM2(session);
+  }, options);
+  dialog.addEventListener('close', () => {
+    if (!dialog.open) closeVegaM2(session);
+  }, options);
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'Escape') vegaM2ClosingEscape = true;
+  }, { ...options, capture: true });
+  resetNavigationInput();
+  try {
+    dialog.showModal();
+    session.control = mountVegaM2(dialog, { onExit: () => closeVegaM2(session) });
+  } catch (error) {
+    closeVegaM2(session);
+    console.warn('Vega-M2 observer failed to mount', error);
+    toast('无法启动 Vega-M2 冰环测光，近轨飞行已恢复', 'info');
+  }
+}
+
+window.addEventListener('keyup', event => {
+  if (event.key === 'Escape') vegaM2ClosingEscape = false;
+}, true);
+window.addEventListener('blur', () => { vegaM2ClosingEscape = false; });
+
 let mercurySanderSurvey=null;
 let mercurySanderOpening=null;
 
@@ -2511,6 +2575,9 @@ function openMercurySanderSurvey(){
 }
 
 function updateOrbitWonderHUD(dt) {
+  const vegaM2Button = byId('vegac-ii-launch');
+  const vegaM2Hidden = !isVegaM2Orbit();
+  if (vegaM2Button.hidden !== vegaM2Hidden) vegaM2Button.hidden = vegaM2Hidden;
   const sanderSlot=byId('orbit-mercury-sander-slot');
   const sanderAllowed=mayOpenMercurySanderSurvey();
   if(sanderSlot && sanderSlot.hidden===sanderAllowed) sanderSlot.hidden=!sanderAllowed;
@@ -2905,6 +2972,7 @@ function performAction(action) {
       if (tracked) navigateToWonder(tracked.id);
       break;
     }
+    case 'vegac-ii-observe': { openVegaM2(); break; }
     case 'orbit-mercury-sander': {
       openMercurySanderSurvey();
       break;
@@ -3380,6 +3448,10 @@ function updateTransitFocus(sceneCanvas, transition, dt) {
 
 function frame(now) {
   rafHandle = null;
+  if (vegaM2Session) {
+    if (isVegaM2Orbit()) return;
+    closeVegaM2(vegaM2Session, false);
+  }
   if (lightChase.active) {
     lightChase.frame(now);
     if (!bootSplashDismissed) {
@@ -3574,6 +3646,7 @@ galaxySettings.addEventListener('keydown', event => {
 });
 
 document.addEventListener('click', event => {
+  if (vegaM2Session) return;
   if (event.target.closest('.brand')) { event.preventDefault(); setScale(5); return; }
   const view = event.target.closest('[data-view]');
   if (view) { setView(view.dataset.view); return; }
@@ -3673,6 +3746,8 @@ document.addEventListener('click', event => {
 });
 
 document.addEventListener('keydown', event => {
+  if (vegaM2Session) return;
+  if (event.key === 'Escape' && vegaM2ClosingEscape) { event.preventDefault(); return; }
   if (voyage.modal) return;
   const editing = event.target instanceof HTMLElement && Boolean(event.target.closest('input, textarea, select, [contenteditable="true"]'));
   if (editing) return;
@@ -3816,6 +3891,7 @@ document.addEventListener('keydown', event => {
   }
 });
 document.addEventListener('keyup', event => {
+  if (vegaM2Session) return;
   held.delete(event.code);
   if (state.freeFlight) scene.freeFlight.setKey(event.code, false);
   requestAppFrame();

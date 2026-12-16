@@ -1,0 +1,153 @@
+{
+  "kind": "native-game-integrated-pilot",
+  "passed": true,
+  "route": "atlas-orbit:vegac-ii",
+  "version": "133.0.6943.0",
+  "before": {
+    "location": "Vega-M2 超级近轨",
+    "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+    "moon": "vegac-ii",
+    "mode": "flight-mode"
+  },
+  "steps": [
+    "exact menu selection",
+    "native orbit",
+    "chase-camera capture",
+    "isolated flight keys",
+    "calibrated readings",
+    "Escape exit and focus",
+    "reopen reset and button exit",
+    "native V and X restored",
+    "sibling exclusion"
+  ],
+  "files": {
+    "app.css": "e95527332957094c1f034b7ea4030bd31d968b52fad0c8c301f446739c60faf4",
+    "app.js": "06c9477a71a7179ac070e11e540f14f38c8975840a9a61cd1383307bf249c424",
+    "chunk-OKZ4CIAB.js": "96e5cdf3752b7c59db81b4c95083af206bbfcc4fb38068870287a49a93443634",
+    "chunk-RR2FX6OW.js": "4be7ab1f8eed717ed74c241e1e1c66327b4fa9b6d4001f5964263d1c5a9a5546",
+    "chunk-V6O7RLOU.js": "0103a7945955439317bac996fd41cbb246116b45d1ca6da298426d22e66e9a42",
+    "encounter-model-W7ITZPTB.js": "de108431b7c6bd7b5cb49d3aa104eeff038cd32062b4fc6483cff617bdfaf6ac",
+    "gravity-wave-view-FC2SII3Y.js": "3233bf59f9ab591deceb5e614e8ab1fc9469422ed02ca039053a8a4a95c50f3e",
+    "index.html": "dd40be5a509105071d9e50d8bc2816e546faf761055b835a44a09ca581ae7acc",
+    "mercury-pds-caloris-SPXN5JY2.js": "b45807760d48ebd35daacdff318e51aede94bbcdc8f63778a5887b87d56e0c67",
+    "mercury-pds-data-SLAEBDES.js": "179ba7bdc0ab7172378c1b2baaec277abe18cd2ed7b0d8350fc64190676db4d9",
+    "mercury-sander-survey-7DJLGUMD.js": "5d43d27a2fd99c70252493f5efb03832a85ad08a1f5ec26cc13df1b16c4bd89c",
+    "mercury-sander-tile-EAIC4LHR.js": "7cff2a427789be0d9c29ca7c903888dacd5808ff66f1680497a0e75d4436a7fc",
+    "procedural-catalog-CQXNHUDI.js": "b4a1725b92344c90f090081599f363d5237910a3925e8a047207fe3e5a55d0b5"
+  },
+  "frames": [
+    {
+      "file": "01-ice-shelf.png",
+      "label": "冰原远望：环外参照",
+      "radius": 2.475,
+      "opening": 25,
+      "reading": "100.0%",
+      "rendered": {
+        "w": 1366,
+        "h": 611,
+        "lit": 122298,
+        "pixels": 555607804
+      },
+      "sha256": "de10bd7e69d2c3a72f303130102a8f0514f2d65ee287857decadf0d4d00c6d86"
+    },
+    {
+      "file": "02-main-band.png",
+      "label": "全环主带遮星",
+      "radius": 1.604,
+      "opening": 25,
+      "reading": "6.1%",
+      "rendered": {
+        "w": 1366,
+        "h": 611,
+        "lit": 149403,
+        "pixels": 566673455
+      },
+      "sha256": "394e29438047953cb85c0111d6544ca6978f56041c3d1acada6f3d42a9e1b3c3"
+    },
+    {
+      "file": "03-wide-gap.png",
+      "label": "环缘同张角对照",
+      "radius": 1.771,
+      "opening": 25,
+      "reading": "95.3%",
+      "rendered": {
+        "w": 1366,
+        "h": 611,
+        "lit": 140660,
+        "pixels": 2827956931
+      },
+      "sha256": "d3a4b0fc32da9b7c5ecdae1c2bdd6f91f57dd9f9165ba3f1a4c6983b5b78581f"
+    },
+    {
+      "file": "04-grazing.png",
+      "label": "掠视稀薄狭缝",
+      "radius": 2.084,
+      "opening": 7,
+      "reading": "79.9%",
+      "rendered": {
+        "w": 1366,
+        "h": 611,
+        "lit": 95118,
+        "pixels": 3695804706
+      },
+      "sha256": "3d833747660ed9eaeccbe5344865735a9300deac6e61dfadbb16dc455b4b799c"
+    },
+    {
+      "file": "05-double-edge.png",
+      "label": "高张角双缘微隙",
+      "radius": 2.084,
+      "opening": 46,
+      "reading": "96.3%",
+      "rendered": {
+        "w": 1366,
+        "h": 611,
+        "lit": 39650,
+        "pixels": 2317587164
+      },
+      "sha256": "1e8a35b71d88002c614f1673fd2d649a1bd24d4e00a3c7c213897a64fffc7f5e"
+    },
+    {
+      "file": "06-southern.png",
+      "label": "南侧主环逆光",
+      "radius": 1.604,
+      "opening": -51,
+      "reading": "21.9%",
+      "rendered": {
+        "w": 1366,
+        "h": 611,
+        "lit": 24540,
+        "pixels": 2407924185
+      },
+      "sha256": "f12259cb9c48ca66f3c1e5a9a4eb4b2db8cb2a37c83c49bd22300fdc0aa3c481"
+    },
+    {
+      "file": "07-high-angle.png",
+      "label": "高张角环隙",
+      "radius": 1.771,
+      "opening": 61,
+      "reading": "97.7%",
+      "rendered": {
+        "w": 1366,
+        "h": 611,
+        "lit": 68442,
+        "pixels": 3603267264
+      },
+      "sha256": "53317e3967e988f7cb3dab62fbee3b83b231ce9944a2ea2089f2102e1334b97e"
+    },
+    {
+      "file": "08-outer-filaments.png",
+      "label": "南侧低角外缘",
+      "radius": 2.475,
+      "opening": -8,
+      "reading": "100.0%",
+      "rendered": {
+        "w": 1366,
+        "h": 611,
+        "lit": 77518,
+        "pixels": 333560075
+      },
+      "sha256": "a327b852a33209d5ba18c61cef1ca11c6e9da828c412dbd5e35932af49ea238d"
+    }
+  ],
+  "errors": []
+}

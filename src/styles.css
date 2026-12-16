@@ -4277,3 +4277,11 @@ a:focus-visible {
   text-overflow: ellipsis;
   max-width: 220px;
 }
+
+/* Native Vega-M2 pilot: top-layer dialog keeps the underlying cockpit inert. */
+#vegac-ii-observer {
+  inset: 0; margin: 0; padding: 0; border: 0;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  overflow: auto; background: #071421; color: #f1f6ff;
+}
+#vegac-ii-observer::backdrop { background: #071421; }
