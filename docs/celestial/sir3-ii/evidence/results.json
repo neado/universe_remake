@@ -1,0 +1,106 @@
+{
+  "result": "PASS",
+  "classification": "component-render",
+  "native_candidate_route": "NOT WIRED",
+  "route": "atlas-orbit:sir3-ii",
+  "build_sha256": "35fb40b9c6f38b0adaa1280d3024796b4f3a1edd4afcd1898024bc8dd5ee9bcf",
+  "build_inputs": {
+    "src/celestial-observers/sir3-ii/index.mjs": "c33d9e504469dc81e2e9727b4ab53c62925f4216b154bb1cf000000d1a6d98d5",
+    "src/celestial-observers/sir3-ii/model.mjs": "859b38f921fedd0312a0622fe9305c43e32ca75285f4eb107673ddb402b767ea",
+    "src/celestial-observers/sir3-ii/shader.mjs": "635fedc69ee8ab0aefbfa1cf016d25d6cb65d63050c3846d932e7af1d53a43be",
+    "tools/celestial-tests/sir3-ii/preview.html": "33791e7adbb3bd4eb2cb340b1237a40dd3ebd139ada79c65bc8ca6646a55d681"
+  },
+  "browser": "Chromium 158.0.8127.0",
+  "backend": "ANGLE SwiftShader requested",
+  "tested": [
+    "enter via visible fixture route button",
+    "8 camera/illumination views",
+    "relative elevation false-color toggle",
+    "keyboard changes lighting slider",
+    "Escape exit + focus restoration",
+    "re-entry resets state",
+    "button exit",
+    "390px simulated viewport: no horizontal overflow, preset and exit reachable"
+  ],
+  "unverified": [
+    "native game route with this component",
+    "physical mobile device"
+  ],
+  "files": [
+    {
+      "file": "01-arrival.jpg",
+      "preset": "arrival",
+      "description": "环外进近与母星星环",
+      "classification": "component-render",
+      "viewport": "960 × 642",
+      "capture_browser": "Chromium 131.0.6778.0",
+      "sha256": "261d6b159cd28d4ec6740164499af2f2a976599da07acdaaddbc83946727d803"
+    },
+    {
+      "file": "02-disk.jpg",
+      "preset": "disk",
+      "description": "正照全貌与断阶弧",
+      "classification": "component-render",
+      "viewport": "960 × 642",
+      "capture_browser": "Chromium 131.0.6778.0",
+      "sha256": "162949e57fda6689bf3afb51f2c3e1c00cc3ddfc5cee58c0773f9350f3d7b3a4"
+    },
+    {
+      "file": "03-grazing.jpg",
+      "preset": "grazing",
+      "description": "低太阳的断阶陡崖",
+      "classification": "component-render",
+      "viewport": "960 × 642",
+      "capture_browser": "Chromium 131.0.6778.0",
+      "sha256": "ff6375567731dc2c2067c07c3f36a4ff48ed6ac0d938862598b2e88743c6f9ad"
+    },
+    {
+      "file": "04-crosslight.jpg",
+      "preset": "crosslight",
+      "description": "反向照明下的同一断阶",
+      "classification": "component-render",
+      "viewport": "960 × 642",
+      "capture_browser": "Chromium 131.0.6778.0",
+      "sha256": "37e5a6a50dd1cd44bdc35c0b72421e899a73fb941945e2043d727e9651cca866"
+    },
+    {
+      "file": "05-relief.jpg",
+      "preset": "relief",
+      "description": "断阶的归一化高程伪色",
+      "classification": "component-render",
+      "viewport": "960 × 642",
+      "capture_browser": "Chromium 131.0.6778.0",
+      "sha256": "ca2a8b4e06f61ef15051825ef632d025ffb151600706abadfcd58d1d7cdc6b9c"
+    },
+    {
+      "file": "06-pole.jpg",
+      "preset": "pole",
+      "description": "高纬度的弧带尾端",
+      "classification": "component-render",
+      "viewport": "960 × 642",
+      "capture_browser": "Chromium 131.0.6778.0",
+      "sha256": "b78952d87edda35dbc0319755314a4932e92cab9480f5cd1d9aea1132d1b9036"
+    },
+    {
+      "file": "07-far.jpg",
+      "preset": "far",
+      "description": "背面古坑群与月缘",
+      "classification": "component-render",
+      "viewport": "960 × 642",
+      "capture_browser": "Chromium 131.0.6778.0",
+      "sha256": "392185cb6b22123b0f857641ae88426fd3f1359004b10516151f3822cfab070b"
+    },
+    {
+      "file": "08-south.jpg",
+      "preset": "south",
+      "description": "南纬古坑低地高程伪色",
+      "classification": "component-render",
+      "viewport": "960 × 642",
+      "capture_browser": "Chromium 131.0.6778.0",
+      "sha256": "6b0ce1d4a39bcd7ed47c9497e405d3e3a69687e9b2b1ac203bf9cfb1670fe220"
+    }
+  ],
+  "capture_browser": "Chromium 131.0.6778.0",
+  "notes": "Eight frames are original Playwright JPEGs from one capture batch. The later repaired harness completed the full interaction suite in Chromium 158 against the exact same frozen component and fixture bytes. Native candidate route is untested and unwired.",
+  "guard": "Original local guard attempt failed before obtaining a Git checkout; root's independent guard is separate from these component results."
+}
