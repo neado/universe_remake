@@ -1495,9 +1495,12 @@
       "id": "imp-belt",
       "lane": "fictional-zones",
       "system": "imperial-core",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:imp-belt"
+      ],
+      "local_evidence_builds": [
+        "ade44ea30d6f9a9ece6f2857be9a81fa50c7b4bae67c2d9f7bc0cd1dbe2af06d"
       ]
     },
     {
@@ -1552,9 +1555,12 @@
       "id": "car-desert-far",
       "lane": "heat-light",
       "system": "carina-pillars",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:car-desert-far"
+      ],
+      "local_evidence_builds": [
+        "0c049d7204c701737c2f4716e277610fa1b44b5f5895a3a90b9854963fc8895a"
       ]
     },
     {
@@ -1570,36 +1576,48 @@
       "id": "car-gas",
       "lane": "heat-light",
       "system": "carina-pillars",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:car-gas"
+      ],
+      "local_evidence_builds": [
+        "de96a55f291b92fd06ca48af8d350a1b5c8d285dc9cddb02ea1733a5fcfb4b88"
       ]
     },
     {
       "id": "car-ice-moon",
       "lane": "heat-light",
       "system": "carina-pillars",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:car-ice-moon"
+      ],
+      "local_evidence_builds": [
+        "5422b06b80f80de1c438ded987ef16e49135f733ed8bd75b6ac235d3f03950a2"
       ]
     },
     {
       "id": "car-rock-moon",
       "lane": "heat-light",
       "system": "carina-pillars",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:car-rock-moon"
+      ],
+      "local_evidence_builds": [
+        "f711bef13cc3e5b848c6d7d59ae4977def37ab85e1d909107b5e31c48c960f68"
       ]
     },
     {
       "id": "car-icegiant",
       "lane": "heat-light",
       "system": "carina-pillars",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:car-icegiant"
+      ],
+      "local_evidence_builds": [
+        "d4a706344cb4397a6bad321d9babc43329bfe284244baf25ae07699f6bab070f"
       ]
     },
     {
