@@ -1110,9 +1110,12 @@
       "id": "cygnus-b",
       "lane": "extreme",
       "system": "cygnus-binary",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:cygnus-b"
+      ],
+      "local_evidence_builds": [
+        "93aa09a29f8eefb45671aedb3351954b09a2a5c6dbde580f63b4012d14b44c74"
       ]
     },
     {
