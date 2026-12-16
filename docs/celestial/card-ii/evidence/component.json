@@ -1,0 +1,164 @@
+{
+  "browser": "138.0.7204.0",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fontconfig": "Noto Sans CJK SC",
+  "warnings": [],
+  "errors": [],
+  "frames": [
+    {
+      "file": "01-first-light.png",
+      "sha256": "9a47ed5d107f7db2bdbfd7c07ab18614057442f9433014b844cdee37ddaa31ca",
+      "width": 1440,
+      "height": 900,
+      "title": "初入环影",
+      "index": 1,
+      "channel": "terrain",
+      "transmittance": 0.10703427820432188,
+      "directFlux": 0.1043261351984054,
+      "point": [
+        -0.32,
+        0.23
+      ]
+    },
+    {
+      "file": "02-fringe.png",
+      "sha256": "1d9ade3212a63b590731707da988905377d9ab24abd56063e6d1ade182b3fb34",
+      "width": 1440,
+      "height": 900,
+      "title": "西缘细环",
+      "index": 2,
+      "channel": "terrain",
+      "transmittance": 0.2589082041582821,
+      "directFlux": 0.2388805015064166,
+      "point": [
+        -0.65,
+        0.46
+      ]
+    },
+    {
+      "file": "03-umbra.png",
+      "sha256": "027c242ccd749efcd9b9f4865646931e90e3347dd5aa8596ca50d5dea3cbf899",
+      "width": 1440,
+      "height": 900,
+      "title": "穿过主带",
+      "index": 3,
+      "channel": "terrain",
+      "transmittance": 0.3347044875405537,
+      "directFlux": 0.3020645078261923,
+      "point": [
+        0.1,
+        0.35
+      ]
+    },
+    {
+      "file": "04-window.png",
+      "sha256": "e99afa36dfedd4e65e83a21b37824704f492f752fb6b51e32239f02cee6f2fe8",
+      "width": 1440,
+      "height": 900,
+      "title": "明隙剖面",
+      "index": 4,
+      "channel": "transmission",
+      "transmittance": 1,
+      "directFlux": 0.8665250724173448,
+      "point": [
+        0.13,
+        -0.06
+      ]
+    },
+    {
+      "file": "05-night-pass.png",
+      "sha256": "f9a6bda82d8099d8779bcf1684d97993335859060e8d2f18188cb8a48cba7b7d",
+      "width": 1440,
+      "height": 900,
+      "title": "远侧弯月",
+      "index": 5,
+      "channel": "terrain",
+      "transmittance": 0.8039742617679985,
+      "directFlux": 0,
+      "point": [
+        0.15,
+        -0.15
+      ]
+    },
+    {
+      "file": "06-scarp.png",
+      "sha256": "a245c83cbccf669cafdd4a0061f9d6f991b855504af0d08949b9470fdf05ddca",
+      "width": 1440,
+      "height": 900,
+      "title": "断崖斜照",
+      "index": 6,
+      "channel": "terrain",
+      "transmittance": 0.5828026558125416,
+      "directFlux": 0.3623781603034408,
+      "point": [
+        0.26,
+        0.4
+      ]
+    },
+    {
+      "file": "07-south-grid.png",
+      "sha256": "febee7af10016cdca6e83e760401d9540a77cac9830b915bbbe877a7ca94ad0f",
+      "width": 412,
+      "height": 880,
+      "title": "南极光栅",
+      "index": 7,
+      "channel": "transmission",
+      "transmittance": 0.4107008492901145,
+      "directFlux": 0.32084557077355275,
+      "point": [
+        0.31,
+        -0.49
+      ]
+    },
+    {
+      "file": "08-egress.png",
+      "sha256": "2db7d3e419bcc5c59d144c62aada67f1340d3c02dbf55ce20cb64b7016b32bfc",
+      "width": 1440,
+      "height": 900,
+      "title": "离影回望",
+      "index": 8,
+      "channel": "terrain",
+      "transmittance": 1,
+      "directFlux": 0.9459008290755817,
+      "point": [
+        -0.53,
+        -0.28
+      ]
+    }
+  ],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "route": "atlas-orbit:card-ii",
+  "kind": "component-only",
+  "integrated": false,
+  "file": "argos-ii.html",
+  "productSha256": "1191cab3fe2760ad3a850f9cbcaf3f7abe93fae82dccb610f8341a32bed3c4db",
+  "fonts": [
+    {
+      "familyName": "Liberation Sans (Fontations)",
+      "postScriptName": "LiberationSans-Bold",
+      "isCustomFont": false,
+      "glyphCount": 11
+    },
+    {
+      "familyName": "Noto Sans CJK SC (Fontations)",
+      "postScriptName": "NotoSansCJKsc-Bold",
+      "isCustomFont": false,
+      "glyphCount": 4
+    }
+  ],
+  "checks": [
+    "8 views / detector, flux, tau",
+    "opening & offset",
+    "channel",
+    "reset",
+    "pick",
+    "keyboard",
+    "close & restore focus",
+    "re-entry",
+    "escape",
+    "unchanged build"
+  ]
+}

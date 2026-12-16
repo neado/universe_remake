@@ -1,0 +1,289 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos II · 环影测光 | 组件渲染</title><style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#090e1a}button{padding:14px 26px;color:#ffe2a4;background:#191f30;border:1px solid #8d7957;border-radius:8px;cursor:pointer;font:16px sans-serif}</style><body><button id="start" type="button">进入观测 · Argos II</button><script>(()=>{var w=Object.freeze({id:"card-ii",parentId:"carina-d",systemId:"carina",name:"Argos II",aliases:Object.freeze(["card-ii","moon:carina:card-ii","atlas-orbit:card-ii"]),route:"atlas-orbit:card-ii",color:11189472,displayRadius:.34,catalogPhase:1.9,provenance:"fictional"}),P=Math.PI/180,U=(t,e,i)=>Math.min(i,Math.max(e,t)),Y=(t,e)=>t[0]*e[0]+t[1]*e[1]+t[2]*e[2],oe=(t,e)=>[t,e,Math.sqrt(Math.max(0,1-t*t-e*e))];function j({azimuth:t,phase:e,tilt:i}){let n=t*P,u=e*P,c=i*P,p=Math.cos(n),s=Math.sin(n),a=Math.cos(u),f=Math.sin(u),d=Math.cos(c),h=Math.sin(c);return{light:[p*f,s*f,a],axis:[-s*d+p*a*h,p*d+s*a*h,-f*h]}}var T=.61,K=t=>{let e=U(t,0,1);return e*e*(3-2*e)},y=(t,e,i,n=.012)=>K((t-e)/n)*K((i-t)/n);function ae(t){let e=.032*Math.sin(266*t)+.065*Math.sin(97*t)+.035*Math.cos(175*t),i=.5+.5*Math.cos(132*t+.7*Math.sin(46*t));return y(t,-.97,-.73)*(.09+.07*i)+y(t,-.68,-.397)*(.42+e+.13*i)+y(t,-.31,.295)*(.98+.32*Math.cos(12*t)+e+.18*i)*(1-.8*y(t,.12,.155,.004))+y(t,.417,.832)*(.38+.14*Math.sin(29*t)+e)*(1-.96*y(t,.66,.7,.006))+y(t,.9,.946)*(.21+.07*i)}var _=2048,M=Uint8Array.from({length:_},(t,e)=>Math.round(255*U(ae(e*2/(_-1)-1),0,2)/2));function G(t){let e=U((t+1)*.5,0,1)*(_-1),i=Math.floor(e),n=e-i;return 2/255*((1-n)*M[i]+n*M[Math.min(_-1,i+1)])}function F(t,e){if(!(t>=0&&Number.isFinite(t))||!(e>=1&&e<=90))throw RangeError("bad optical path");return Math.exp(-t/Math.sin(e*P))}function N(t,e=t.point){let{axis:i,light:n}=j(t),u=oe(...e),c=Y(u,i),p=Math.max(0,Y(u,n)),s=G((c-t.shift)/T),a=F(s,t.opening);return{tau:s,T:a,offset:c,incidence:p,flux:a*p}}var k=Object.freeze([{title:"\u521D\u5165\u73AF\u5F71",label:"FIRST LIGHT",note:"\u4ECE\u4EAE\u7F18\u5411\u5185\u53D6\u6837\uFF0C\u6BD4\u8F83\u73AF\u5E26\u4E0E\u95F4\u9699\u7684\u900F\u5149\u7387\u3002",phase:36,azimuth:148,tilt:12,opening:28,shift:-.14,yaw:23,radius:.41,centre:[.48,.5],point:[-.32,.23],mode:0},{title:"\u897F\u7F18\u7EC6\u73AF",label:"FRINGE",note:"\u5916\u4FA7\u7EC6\u73AF\u5728\u4F4E\u5F00\u89D2\u4E0B\u4E5F\u80FD\u622A\u53BB\u90E8\u5206\u76F4\u5C04\u5149\u3002",phase:69,azimuth:163,tilt:-32,opening:11,shift:-.53,yaw:84,radius:.65,centre:[.61,.28],point:[-.65,.46],mode:0},{title:"\u7A7F\u8FC7\u4E3B\u5E26",label:"UMBRA",note:"\u628A\u63A2\u9488\u79FB\u8FC7\u5BC6\u73AF\uFF1B\u6697\u90E8\u4ECD\u4FDD\u7559\u793A\u610F\u6027\u73AF\u5883\u5149\u3002",phase:43,azimuth:101,tilt:46,opening:47,shift:-.5,yaw:219,radius:.84,centre:[.44,.3],point:[.1,.35],mode:0},{title:"\u660E\u9699\u5256\u9762",label:"WINDOW",note:"\u4F2A\u5F69\u7F16\u7801\u900F\u5149\u7387\u3002\u4E3B\u5E26\u4E0E\u5916\u73AF\u4E4B\u95F4\u7559\u6709\u4EAE\u7A97\u3002",phase:24,azimuth:205,tilt:-28,opening:20,shift:.11,yaw:152,radius:.5,centre:[.48,.45],point:[.13,-.06],mode:1},{title:"\u8FDC\u4FA7\u5F2F\u6708",label:"NIGHT PASS",note:"\u5373\u4F7F\u900F\u5149\u7387\u5F88\u9AD8\uFF0C\u591C\u4FA7\u4E5F\u6536\u4E0D\u5230\u76F4\u5C04\u5149\u3002",phase:119,azimuth:27,tilt:18,opening:33,shift:.12,yaw:165,radius:.385,centre:[.53,.52],point:[.15,-.15],mode:0},{title:"\u65AD\u5D16\u659C\u7167",label:"SCARP",note:"\u7EC6\u770B\u63A0\u5C04\u5149\u4E0B\u7684\u65AD\u58C1\u3002\u88C2\u9699\u4E3A\u5408\u6210\u5730\u8C8C\uFF0C\u4E0D\u662F\u6C34\u51B0\u8BC1\u636E\u3002",phase:80,azimuth:60,tilt:-12,opening:64,shift:.42,yaw:318,radius:1.11,centre:[.28,.07],point:[.26,.4],mode:0},{title:"\u5357\u6781\u5149\u6805",label:"SOUTH GRID",note:"\u65CB\u8F6C\u89C6\u89D2\uFF0C\u8BFB\u51FA\u4E3B\u5E26\u5185\u7EC6\u7A84\u7F3A\u53E3\u5F62\u6210\u7684\u900F\u5149\u5CF0\u3002",phase:59,azimuth:259,tilt:30,opening:15,shift:.02,yaw:291,radius:.75,centre:[.56,.84],point:[.31,-.49],mode:1},{title:"\u79BB\u5F71\u56DE\u671B",label:"EGRESS",note:"\u79FB\u5F00\u6295\u5F71\uFF0C\u5728\u65E0\u906E\u6321\u7684\u5411\u9633\u9762\u5EFA\u7ACB\u53C2\u7167\u3002",phase:53,azimuth:222,tilt:-9,opening:35,shift:-1.6,yaw:103,radius:.36,centre:[.57,.54],point:[-.53,-.28],mode:0}].map(t=>Object.freeze({...t,point:Object.freeze(t.point),centre:Object.freeze(t.centre)})));function J(t,e,i,n,u){let c=t.radius*Math.min(e,i),p=(n-e*t.centre[0])/c,s=((1-t.centre[1])*i-u)/c;return p*p+s*s<.999?[p,s]:null}var ie=`#version 300 es
+void main(){
+  vec2 q=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
+  gl_Position=vec4(q*2.-1.,0.,1.);
+}`,ne=`#version 300 es
+precision highp float;
+precision highp sampler3D;
+uniform vec2 size, centre;
+uniform float radius, shift, opening, yaw, width;
+uniform vec3 light, axis;
+uniform sampler3D field;
+uniform sampler2D depth;
+uniform int mode;
+out vec4 color;
+float noise3(vec3 p) { return texture(field,p/64.).r; }
+float hash(vec2 p) {
+  vec3 q=fract(p.xyx*vec3(.1031,.1137,.0973));
+  q+=dot(q,q.yzx+17.73);return fract((q.x+q.y)*q.z);
+}
+float sq(float x){return x*x;}
+float bell(float x){return exp(-x*x);}
+mat2 turn(float angle){float c=cos(angle),s=sin(angle);return mat2(c,s,-s,c);}
+vec3 stars(vec2 p, float density){
+  vec2 g=p*density, cell=floor(g);
+  float key=hash(cell);
+  vec2 uv=(fract(g)-.15-.7*vec2(hash(cell+440.),hash(cell-61.)))*size.y/density;
+  float d=length(uv);
+  float peak=pow(key,9.);
+  float flux=bell(d/(.33+1.0*peak))+.10*bell(d/(1.1+2.4*peak));
+  return mix(vec3(.47,.65,1),vec3(1,.8,.57),hash(cell+495.))*(.25+1.3*peak)*flux;
+}
+// A stylised parent and rings give orientation only; this is not a joint
+// dynamical reconstruction of the moon and its parent.
+vec3 sky(vec2 uv) {
+  vec2 pos=(uv-.5)*vec2(size.x/size.y,1);
+  vec3 p=vec3(pos*4.,3.12);
+  float dust=noise3(p)+.54*noise3(p*2.7)+.28*noise3(p*6.2)+.15*noise3(p*15.);
+  vec3 c=vec3(.017,.028,.054)+vec3(.033,.05,.085)*dust*dust*bell(2.*(pos.y-pos.x*.55-.22));
+  c+=stars(pos+1.3,36.)+stars(pos-2.1,13.);
+  vec2 parent=radius<.40 ? vec2(.215,.69) : vec2(.81+max(radius-.5,0.)*4.,.756);
+  vec2 d=turn(.30)*((uv-parent)*size/min(size.x,size.y)/.15);
+  float body=length(d*vec2(1.,1.08));
+  float ring=length(d*vec2(1.,4.15));
+  c+=vec3(.11,.08,.18)*bell(max(0.,body-1.)*2.1);
+  if(body<1.){
+    vec3 n=vec3(d.x,d.y*1.08,sqrt(max(0.,1.-body*body)));
+    float h=n.y*.97+n.z*.24;
+    float v=noise3(n*vec3(6.,12.,6.)+82.);
+    float x=h+.025*sin(9.*n.x+v*3.)+.015*noise3(n*28.);
+    float stripe=.44*sin(x*28.)+.23*sin(x*97.)+.14*cos(x*176.)+.10*v;
+    vec3 gas=mix(vec3(.28,.19,.38),vec3(.91,.75,.82),.56+stripe*.57);
+    float diffuse=max(0.,dot(n,normalize(vec3(-.84,.36,.32))));
+    c=gas*(.12+.77*pow(diffuse,.67))*(1.-.43*bell((h+.17)/.072));
+    c+=vec3(.16,.24,.41)*pow(1.-n.z,4.)*(.32+diffuse);
+  }
+  if(ring>1.24 && ring<2.28 && (body>=1. || d.y<0.)){
+    float a=1.-smoothstep(1.83,1.86,ring)*.65;
+    a*=1.-smoothstep(1.79,1.8,ring)*(1.-smoothstep(1.83,1.85,ring));
+    a*=.66+.17*cos(51.*ring)+.095*sin(78.*ring);
+    c=mix(c,vec3(.87,.73,.81),a*(.75-.28*smoothstep(.0,1.,d.x)));
+  }
+  return c;
+}
+float impact(vec3 p) {
+  vec3 cell=floor(p);
+  float x=noise3(cell+.5);
+  vec3 delta=fract(p)-.5+vec3(.13,-.11,.08)*(x-.5);
+  float r=length(delta)/(.17+.22*x);
+  float rim=bell((r-.83)/.093);
+  return (.29*rim-.58*(1.-smoothstep(.2,.85,r))+.14*bell(r*6.))*smoothstep(.16,.64,x);
+}
+vec3 rock(vec3 n, float T) {
+  vec3 q=n;
+  q.xz=turn(yaw)*q.xz;
+  q.yz=turn(.29)*q.yz;
+  q+=vec3(10.2,34.8,2.3);
+  float plates=noise3(q*3.8);
+  float fold=noise3(q*9.+plates*.77);
+  float ridges=noise3(q*22.+fold*1.11);
+  float flake=noise3(q*63.+ridges);
+  float grain=noise3(q*158.+flake*.44);
+  float sand=noise3(q*382.);
+  float base=.44*plates+.31*fold+.15*ridges+.065*flake+.025*grain+.01*sand;
+  float seam=fract(1.62*q.y+.52*q.x-.29*q.z+.17*(fold-.5)+.054*(ridges-.5)+.012*(flake-.5))-.5;
+  float rift=bell(seam/.011)+.55*bell((seam+.044)/.007);
+  float filaments=bell((.54-ridges+.113*(flake-.5))/.046);
+  float slab=bell((.46-plates+.21*(fold-.5))/.039);
+  float crater=impact(q*5.4)+.34*impact(q*16.8)+.117*impact(q*55.);
+  float h=(base-.5)*.028-.0017*rift+.0012*slab-.0006*filaments+.011*crater;
+  vec3 point=n*(1.+h);
+  vec3 norm=normalize(cross(dFdx(point),dFdy(point)));
+  float day=max(0.,dot(n,light));
+  float slope=max(0.,dot(norm,light))*smoothstep(0.,.08,day);
+  float tint=clamp((base-.25)*1.69+.27*crater-.16*filaments,0.,1.);
+  vec3 paint=mix(vec3(.185,.255,.395),vec3(.795,.88,.988),tint);
+  paint=mix(paint,vec3(.093,.226,.36),clamp(.82*rift+.28*slab,0.,.94));
+  paint+=vec3(.21,.175,.139)*smoothstep(.52,.83,plates)*smoothstep(.28,.57,ridges);
+  paint+=.06*bell((seam-.018)/.005)+.075*(sand-.5);
+  float edge=pow(1.-n.z,3.);
+  float glint=pow(max(0.,dot(norm,normalize(light+vec3(0,0,1)))),24.)*.14;
+  vec3 ambient=vec3(.024,.043,.091)+vec3(.05,.071,.13)*max(0.,dot(n,vec3(.57,.74,.42)));
+  vec3 direct=vec3(.985,.992,1.)*paint*(.37*day+.75*slope);
+  vec3 c=ambient*(.39+paint*.83)+sqrt(max(T,0.))*(direct+glint*day);
+  return c+edge*vec3(.05,.091,.18)*(.25+day);
+}
+vec3 thermal(float v){
+  vec3 low=mix(vec3(.095,.077,.19),vec3(.084,.533,.61),smoothstep(.0,.48,v));
+  return mix(low,vec3(1.,.792,.436),smoothstep(.43,1.,v));
+}
+void main() {
+  vec2 uv=gl_FragCoord.xy/size;
+  vec2 p=(uv-centre)*size/(min(size.x,size.y)*radius);
+  float r=length(p);
+  vec3 n=vec3(p,sqrt(max(0.,1.-r*r)));
+  float strip=(dot(axis,n)-shift)/width;
+  float N=float(textureSize(depth,0).x);
+  float tau=texture(depth,vec2(((strip*.5+.5)*(N-1.)+.5)/N,.5)).r*2.;
+  float T=exp(-tau/sin(opening));
+  vec3 body=rock(n,T);
+  if(mode==1) body=thermal(T)*(.44+.56*n.z)*(.85+.15*body.b);
+  float px=1./(min(size.x,size.y)*radius);
+  vec3 c=body;
+  if(r>1.-px) c=mix(body,sky(uv),smoothstep(1.-px,1.+px,r));
+  c+=vec3(.023,.044,.086)*bell((r-1.)*38.)*max(0.,dot(n,light));
+  c+=(hash(gl_FragCoord.xy)-.5)/196.;
+  color=vec4(c,1);
+}`;function Z(t){let e=t.getContext("webgl2",{alpha:!1,antialias:!1,preserveDrawingBuffer:!0});if(!e)throw Error("\u9700\u8981 WebGL 2");let i=e.createProgram();for(let[a,f]of[[e.VERTEX_SHADER,ie],[e.FRAGMENT_SHADER,ne]]){let d=e.createShader(a);if(e.shaderSource(d,f),e.compileShader(d),!e.getShaderParameter(d,e.COMPILE_STATUS)){let h=e.getShaderInfoLog(d);throw e.deleteShader(d),e.deleteProgram(i),Error(h)}e.attachShader(i,d),e.deleteShader(d)}if(e.linkProgram(i),!e.getProgramParameter(i,e.LINK_STATUS)){let a=e.getProgramInfoLog(i);throw e.deleteProgram(i),Error(a)}e.useProgram(i);let n=a=>e.getUniformLocation(i,a),u=69913895,c=Uint8Array.from({length:64**3},()=>(u=Math.imul(u,1664525)+1013904223>>>0,u>>>24)),p=[];function s(a,f,d){let h=e.createTexture();p.push(h),e.activeTexture(e.TEXTURE0+a),e.bindTexture(f,h),e.texParameteri(f,e.TEXTURE_MIN_FILTER,e.LINEAR),e.texParameteri(f,e.TEXTURE_MAG_FILTER,e.LINEAR),e.uniform1i(n(d),a)}return s(0,e.TEXTURE_3D,"field"),e.texImage3D(e.TEXTURE_3D,0,e.R8,64,64,64,0,e.RED,e.UNSIGNED_BYTE,c),s(1,e.TEXTURE_2D,"depth"),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_S,e.CLAMP_TO_EDGE),e.texImage2D(e.TEXTURE_2D,0,e.R8,M.length,1,0,e.RED,e.UNSIGNED_BYTE,M),{render(a){let{light:f,axis:d}=j(a);e.viewport(0,0,t.width,t.height),e.uniform2f(n("size"),t.width,t.height),e.uniform2fv(n("centre"),a.centre),e.uniform3fv(n("axis"),d),e.uniform3fv(n("light"),f),e.uniform1i(n("mode"),a.mode),e.uniform1f(n("radius"),a.radius),e.uniform1f(n("width"),T),e.uniform1f(n("shift"),a.shift),e.uniform1f(n("opening"),a.opening*Math.PI/180),e.uniform1f(n("yaw"),a.yaw*Math.PI/180),e.drawArrays(e.TRIANGLES,0,3)},destroy(){for(let a of p)e.deleteTexture(a);e.deleteProgram(i),e.getExtension("WEBGL_lose_context")?.loseContext()}}}var Q=`
+:host{all:initial;color-scheme:dark}
+*,*::after,*::before{box-sizing:border-box}
+dialog{--gold:#f1c284;--mint:#8edadb;--quiet:#93a4ba;--line:#29303f;
+display:none;color:#f1f3f6;background:#0b0f19;max-width:none;max-height:none;padding:0;border:0;
+width:100vw;height:100dvh;overflow:auto;overscroll-behavior:contain;line-height:1.5;
+font:15px/1.5 "Liberation Sans","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+dialog[open]{display:grid;grid-template-rows:auto 1fr auto}
+dialog::backdrop{background:#04070e}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{background:transparent;border:1px solid var(--line);border-radius:6px;padding:9px 16px;white-space:nowrap}
+button:hover{background:#1c283a;color:white}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:-3px}
+h1,h2,p,figure{margin:0}
+header,footer,nav,.head,.row,.switch,.values,.measure{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between;padding:18px 3vw;background:#0d111c}
+header{border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:15px}
+.brand svg{width:40px;height:40px;color:var(--gold)}
+h1{font-size:21px;font-weight:600;letter-spacing:.02em}
+.mono,small,output,b{font:12px/1.4 "DejaVu Sans Mono",monospace;letter-spacing:.06em}
+small,.mono{color:var(--quiet)}
+header .mono{display:block;font-size:11px}
+.exit{font-size:14px;display:flex;align-items:center;gap:18px}
+.exit span{font:20px/1 "DejaVu Sans",sans-serif;color:var(--gold)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,26vw,408px);min-height:535px}
+figure{position:relative;overflow:hidden;isolation:isolate;background:#030810}
+canvas{display:block;position:absolute;width:100%;height:100%;touch-action:manipulation;cursor:crosshair}
+.mark{position:absolute;pointer-events:none;width:29px;height:29px;border:1px solid white;border-radius:100%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 3px #000)}
+.mark::before,.mark::after{content:'';position:absolute;inset:50% -6px auto;height:1px;background:linear-gradient(to right,#fff 0 23%,transparent 23% 77%,#fff 77%)}
+.mark::after{transform:rotate(90deg)}
+.mark i{position:absolute;border-radius:100%;width:5px;height:5px;background:var(--gold);top:11px;left:11px}
+.caption{isolation:isolate;position:absolute;inset:0 0 auto;padding:26px 3vw 34px;pointer-events:none;
+background:linear-gradient(#040610ac,transparent);text-shadow:0 1px 8px #08101d}
+.caption::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 300px 120px at 0% 0%,#090b18ae,transparent)}
+.caption small{color:var(--gold);font-size:12px;letter-spacing:.15em}
+.caption h2{font-size:29px;font-weight:500;letter-spacing:.09em;margin:2px 0}
+.overlay{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:end;justify-content:space-between;gap:15px;
+padding:36px 3vw 23px;background:linear-gradient(transparent,#030611c7);pointer-events:none}
+.overlay span{font-size:13px;text-shadow:0 1px 4px #010310;color:#d5dce8}
+.overlay small{color:#ddeaf5;flex:none}
+aside{display:flex;flex-direction:column;justify-content:center;gap:clamp(15px,2.55vh,32px);padding:25px clamp(20px,2.3vw,40px);
+border-left:1px solid var(--line);background:linear-gradient(145deg,#111928,#0d1321)}
+.row,.measure,.head,.values{justify-content:space-between}
+.head{color:#e2e9f3;font-weight:600}
+.head small{font-size:11px;color:var(--mint)}
+.switch{gap:0;border:1px solid #344051;border-radius:7px;padding:3px}
+.switch button{font-size:14px;flex:1;border:none;padding:7px}
+.switch button[aria-pressed=true]{color:var(--gold);background:#292933;box-shadow:0 0 0 1px #67553c}
+.measure{align-items:end;gap:4px;margin-top:12px}
+.measure strong{font-size:clamp(36px,3.4vw,53px);font-weight:400;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.measure strong span:last-child{font-size:22px;margin-left:3px;color:var(--mint)}
+.measure em{font-size:13px;color:var(--quiet);font-style:normal}
+.plot{display:block;width:100%;height:70px;overflow:visible;margin:14px 0 6px}
+.values{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.values p{color:#a7b6cc;font-size:13px}
+.values b{display:block;margin-top:3px;font-size:17px;color:#f1f3fa}
+.values p:last-child{text-align:right}
+.row{font-size:14px}
+output{color:var(--gold);font-size:14px}
+input[type=range]{display:block;width:100%;accent-color:var(--gold);margin:5px 0;height:22px}
+.note{font-size:13px;color:#afbfce;line-height:1.7;min-height:44px}
+.note .badge{color:var(--mint);font-weight:600;margin-right:9px}
+nav{gap:6px;justify-content:center}
+nav button{font:13px/1 "DejaVu Sans Mono",monospace;min-width:38px;padding:12px 8px;color:#abbad0}
+nav button[aria-current=true]{color:#18150f;background:#edc58a;border-color:#edc58a;font-weight:700}
+footer{border-top:1px solid var(--line)}
+footer p{font-size:13px;color:var(--quiet)}
+footer p span{display:block;color:#e7eaf1;font-size:14px;margin-bottom:2px}
+footer>button{font-size:14px;color:#e7effb}
+.fault{padding:10px;position:absolute;top:40%;text-align:center;width:100%;background:#121a29}
+@media(max-width:940px){
+ main{grid-template-columns:minmax(0,1fr) 285px}
+ nav button{min-width:32px;padding:11px 6px}
+ aside{padding:17px 16px}
+ .overlay{align-items:start;flex-direction:column;gap:5px}
+}
+@media(max-width:760px){
+ dialog[open]{display:flex;flex-direction:column}
+ header{padding:10px 15px}
+ .brand{gap:8px}.brand svg{width:26px}
+ h1{font-size:16px}header .mono{font-size:9px}
+ .exit{gap:7px;padding:9px}
+ main{min-height:0;display:flex;flex-direction:column;flex:1}
+ figure{flex:none;height:clamp(280px,43dvh,465px)}
+ .caption{padding:14px 17px}.caption h2{font-size:21px}.caption small{font-size:10px}
+ .overlay{padding:20px 16px 12px;align-items:end;flex-direction:row}
+ .overlay span,.overlay small{font-size:11px}
+ aside{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px 17px;padding:13px 17px;border:0;border-top:1px solid var(--line)}
+ .head{font-size:13px}.head small{font-size:10px}
+ .switch button{font-size:12px;padding:7px 3px}
+ .read{grid-column:1;align-self:center}
+ .measure{margin:0;flex-wrap:wrap}.measure strong{font-size:30px}
+ .plot{height:44px;margin:9px 0 2px}
+ .values{flex-direction:column;align-items:stretch;border:0;justify-content:center;gap:8px;padding:0}
+ .values p{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:12px}
+ .values b{font-size:14px}
+ .row,output{font-size:12px}
+ .note{grid-column:1/-1;font-size:12px;min-height:0}
+ footer{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 15px}
+ nav{grid-column:1/-1;grid-row:1;gap:4px}
+ nav button{flex:1;min-width:25px}
+ footer>button{padding:7px 12px;font-size:12px}
+ footer p,footer p span{font-size:11px;margin:0}
+}
+@media(max-width:375px){.brand svg,.head small{display:none}.exit{padding:6px}.measure strong{font-size:25px}aside{gap:9px}.overlay small{font-size:10px}}
+`;var ee=t=>String(t).padStart(2,"0"),re=`
+<style>${Q}</style>
+<dialog aria-labelledby="title" lang="zh-CN">
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="21" cy="21" r="12"/><path d="M13 12a10 10 0 0 0 14 19M6 33l31-24M4 29l30-23"/>
+        <circle cx="35.5" cy="29" r="2" fill="currentColor"/>
+      </svg>
+      <div><h1 id="title">Argos II \xB7 \u73AF\u5F71\u6D4B\u5149</h1><span class="mono">CARINA D &nbsp; / &nbsp; CARD-II</span></div>
+    </div>
+    <button type="button" class="exit" aria-label="\u9000\u51FA\u89C2\u6D4B">\u9000\u51FA\u89C2\u6D4B<span aria-hidden="true">\xD7</span></button>
+  </header>
+  <main>
+    <figure>
+      <canvas tabindex="0" aria-label="\u70B9\u51FB\u6708\u9762\u53D6\u6837\uFF0C\u6216\u7528\u65B9\u5411\u952E\u79FB\u52A8\u63A2\u9488"></canvas>
+      <div class="mark" aria-hidden="true"><i></i></div>
+      <div class="caption"><small id="label"></small><h2></h2></div>
+      <div class="overlay"><span id="mode"></span><small id="phase"></small></div>
+      <p class="fault" hidden role="alert"></p>
+    </figure>
+    <aside aria-label="\u6D4B\u5149\u8BFB\u6570\u4E0E\u8BBE\u7F6E">
+      <div class="head">\u53D6\u6837\u63A2\u9488<small>PHOTOMETER</small></div>
+      <div class="switch" role="group" aria-label="\u663E\u793A\u6A21\u5F0F">
+        <button type="button" data-mode="0">\u5730\u8C8C</button><button type="button" data-mode="1">\u900F\u5149\u7387</button>
+      </div>
+      <div class="read">
+        <div class="measure" aria-live="polite"><strong><span id="trans"></span><span>%</span></strong><em>\u73AF\u5E26\u900F\u5149\u7387</em></div>
+        <svg class="plot" role="img" aria-label="\u6CBF\u6295\u5F71\u6CD5\u5411\u4ECE\u8D1F\u4E00\u5230\u6B63\u4E00\u536B\u661F\u534A\u5F84\u7684\u900F\u5149\u7387\u66F2\u7EBF\uFF0C\u91D1\u70B9\u662F\u5F53\u524D\u63A2\u9488" preserveAspectRatio="none" viewBox="0 0 300 76">
+          <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#6ce1d6" stop-opacity=".26"/><stop offset="1" stop-color="#6ce1d6" stop-opacity=".02"/></linearGradient></defs>
+          <path d="M0 4H300 M0 38H300 M0 72H300" stroke="#364152" stroke-dasharray="3 3"/>
+          <path id="area" fill="url(#fill)"/><path id="curve" fill="none" stroke="#80d9da" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+          <line id="tick" y1="0" y2="76" stroke="#ffcb84" stroke-width="1"/>
+          <circle id="reading" r="4" fill="#ffcb84" stroke="#201810" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="values">
+        <p>\u6CD5\u5411\u5149\u6DF1<b id="tau"></b></p><p>\u76F8\u5BF9\u76F4\u5C04\u901A\u91CF<b id="flux"></b></p>
+      </div>
+      <div>
+        <label class="row" for="shift">\u73AF\u5F71\u504F\u79FB<output id="off"></output></label>
+        <input id="shift" aria-label="\u73AF\u5F71\u504F\u79FB" type="range" min="-160" max="160" step="1">
+      </div>
+      <div>
+        <label class="row" for="opening">\u5149\u7EBF\u5F00\u89D2<output id="deg"></output></label>
+        <input id="opening" aria-label="\u5149\u7EBF\u5F00\u89D2" type="range" min="5" max="80">
+      </div>
+      <p class="note"><span class="badge">\u63A8\u6F14</span><span id="note"></span></p>
+    </aside>
+  </main>
+  <footer>
+    <p><span>\u865A\u6784\u536B\u661F \xB7 \u5C40\u90E8\u73AF\u5F71\u6A21\u578B</span>\u70B9\u51FB\u6708\u9762\u53D6\u6837\uFF0C\u5207\u6362\u89C6\u70B9\u5BF9\u7167</p>
+    <nav aria-label="\u89C2\u6D4B\u89C6\u70B9">${k.map((t,e)=>`<button type="button" data-stop="${e}" aria-label="${t.title}" title="${t.title}">${ee(e+1)}</button>`).join("")}</nav>
+    <button class="reset" type="button">\u91CD\u7F6E\u89C6\u70B9</button>
+  </footer>
+</dialog>`;function se(t,e,i){let n=(p,s,a)=>t.querySelector(p).setAttribute(s,a),u="";for(let p=0;p<=600;p++){let s=p/300-1,a=72-68*F(G((s-e.shift)/T),e.opening);u+=(p?"L":"M")+p/2+" "+a.toFixed(2)}n("#area","d",u+"L300 72H0Z"),n("#curve","d",u);let c=150*(1+i.offset);n("#reading","cx",c),n("#reading","cy",72-68*i.T),n("#tick","x1",c),n("#tick","x2",c)}function te(t,{id:e,route:i,onExit:n=()=>{}}={}){if(e!==w.id||i!==w.route)throw RangeError("Expected atlas-orbit:card-ii");if(!t?.isConnected||typeof n!="function")throw TypeError("Connected host and exit handler required");let u=document.activeElement,c=document.createElement("div"),p=c.attachShadow({mode:"open"});p.innerHTML=re;let s=o=>p.querySelector(o),a=(o,l)=>{s(o).textContent=l},f=s("dialog"),d=s("canvas"),h=s("figure"),H=new AbortController,x=(o,l,m)=>o.addEventListener(l,m,{signal:H.signal}),z,b=0,r,E=!1,A=0,W=new ResizeObserver(()=>L());function L(){E||A||(c.dataset.ready="false",A=requestAnimationFrame(()=>{if(A=0,!z||E)return;let o=h.clientWidth,l=h.clientHeight,m=Math.min(window.devicePixelRatio||1,2,1800/Math.max(o,l)),g=Math.round(o*m),v=Math.round(l*m);(d.width!==g||d.height!==v)&&(d.width=g,d.height=v),z.render(r),R(),c.dataset.ready="true"}))}function R(){let o=N(r);a("#trans",(o.T*100).toFixed(1)),a("#tau",o.tau.toFixed(3)),a("#flux",o.flux.toFixed(3));let l=h.clientWidth,m=h.clientHeight,g=r.radius*Math.min(l,m),v=s(".mark");v.style.left=l*r.centre[0]+r.point[0]*g+"px",v.style.top=m*(1-r.centre[1])-r.point[1]*g+"px",se(p,r,o)}function C(){a("h2",r.title),a("#label",ee(b+1)+" / "+r.label),a("#note",r.note),a("#phase","\u76F8\u4F4D\u89D2 "+r.phase+"\xB0"),a("#mode",r.mode?"\u900F\u5149\u7387\u4F2A\u5F69 \xB7 \u7D2B 0% \u2192 \u91D1 100%":"\u5730\u8C8C\u793A\u610F \xB7 \u975E\u5B9E\u6D4B\u5F71\u50CF"),a("#off",(r.shift>0?"+":"")+r.shift.toFixed(2)+" R"),a("#deg",r.opening+"\xB0"),s("#shift").value=Math.round(r.shift*100),s("#opening").value=r.opening,p.querySelectorAll("[data-mode]").forEach(o=>o.setAttribute("aria-pressed",Number(o.dataset.mode)===r.mode)),p.querySelectorAll("[data-stop]").forEach((o,l)=>o.setAttribute("aria-current",l===b)),R(),L()}function q(o){E||!Number.isInteger(o)||!k[o]||(b=o,r={...k[b],point:[...k[b].point]},C())}function S(o="programmatic"){E||(E=!0,H.abort(),W.disconnect(),cancelAnimationFrame(A),z?.destroy(),f.open&&f.close(),c.remove(),u?.isConnected&&u.focus({preventScroll:!0}),n({id:e,route:i,reason:o}))}function X(){try{z=Z(d),s(".fault").hidden=!0,L()}catch(o){z=null,s(".fault").hidden=!1,a(".fault","\u56FE\u5F62\u521D\u59CB\u5316\u5931\u8D25\uFF0C\u8BF7\u4F7F\u7528\u652F\u6301 WebGL 2 \u7684\u8BBE\u5907\u3002"),console.error(o)}}c.dataset.observer=e,t.append(c),f.showModal(),x(f,"cancel",o=>{o.preventDefault(),S("escape")}),x(f,"close",()=>S("native")),x(f,"click",o=>{o.stopPropagation();let l=o.target.closest("button");if(l){if(l.matches(".exit"))return S("button");l.matches(".reset")&&q(b),l.hasAttribute("data-stop")&&q(Number(l.dataset.stop)),l.hasAttribute("data-mode")&&(r.mode=Number(l.dataset.mode),C())}}),x(f,"input",o=>{o.stopPropagation(),o.target.id==="opening"&&(r.opening=Number(o.target.value)),o.target.id==="shift"&&(r.shift=Number(o.target.value)/100),C()}),x(f,"keydown",o=>{if(o.stopPropagation(),o.target===d&&["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(o.key)){o.preventDefault();let[l,m]=r.point,g=d.getBoundingClientRect(),v=r.radius*Math.min(g.width,g.height),B=o.shiftKey?.08:.02,I=l+B*((o.key==="ArrowRight")-(o.key==="ArrowLeft")),D=m+B*((o.key==="ArrowUp")-(o.key==="ArrowDown")),$=r.centre[0]*g.width+I*v,V=(1-r.centre[1])*g.height-D*v;I*I+D*D<.999&&$>0&&$<g.width&&V>0&&V<g.height&&(r.point=[I,D],R())}});for(let o of["keyup","pointerdown","pointerup","pointermove","wheel"])x(f,o,l=>l.stopPropagation());return x(d,"click",o=>{let l=d.getBoundingClientRect(),m=J(r,l.width,l.height,o.clientX-l.left,o.clientY-l.top);m&&(r.point=m,R())}),x(d,"webglcontextlost",o=>{o.preventDefault(),z=null,c.dataset.ready="false",s(".fault").hidden=!1,a(".fault","\u56FE\u5F62\u4E0A\u4E0B\u6587\u5DF2\u6682\u505C\uFF0C\u7B49\u5F85\u6062\u590D\u3002")}),x(d,"webglcontextrestored",X),q(0),X(),W.observe(h),{select:q,inspect:()=>({index:b,...r,point:[...r.point],...N(r)}),dispose:()=>S()}}var O=document.querySelector("#start");O.addEventListener("click",()=>{let t=te(document.body,{id:w.id,route:w.route,onExit:({reason:e})=>{O.textContent="\u91CD\u65B0\u8FDB\u5165\u89C2\u6D4B \xB7 Argos II",O.dataset.closed=e}})});})();
+</script></body></html>

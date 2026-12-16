@@ -1,0 +1,109 @@
+{
+  "browser": "138.0.7204.0",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "fontconfig": "Noto Sans CJK SC",
+  "warnings": [],
+  "errors": [],
+  "frames": [
+    {
+      "file": "09-native-entry.png",
+      "sha256": "e827c7a231df11410a452928be45e32e16826b01d6d9d524e457821029a056c0",
+      "width": 1280,
+      "height": 800,
+      "site": "Argos II 超级近轨",
+      "moon": "card-ii",
+      "telemetry": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "mode": "flight-mode"
+    },
+    {
+      "file": "10-native-observe.png",
+      "sha256": "9fbcfcf79e480c373317092b2139b5bc7945e1ed2a1b155e138735c230ab3281",
+      "width": 1280,
+      "height": 800,
+      "site": "Argos II 超级近轨",
+      "moon": "card-ii",
+      "telemetry": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "mode": "flight-mode"
+    },
+    {
+      "file": "11-native-return.png",
+      "sha256": "6cdb20884e906a86a4cd3434f3c71a4ae0e3aa27a85d74f538afa6a753c1d51b",
+      "width": 1280,
+      "height": 800,
+      "site": "船底座 · Carina 蓝巨星域 · Argos II",
+      "moon": "card-ii",
+      "telemetry": "星图预设 · 轨道与行星环境为探索示意",
+      "mode": "solar-mode"
+    }
+  ],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "route": "atlas-orbit:card-ii",
+  "kind": "native-baseline",
+  "integrated": false,
+  "entry": "moon:carina:card-ii",
+  "nativeManifestSha256": "34d524582b340a74c45dbd570d6fb2daefe6d8b85eb3cdc8654c2165d436b299",
+  "product": {
+    "app.css": "084fce12cea11d02afb0a3ef96aeb1f124f7b391f00ba8aa589397d32e21c75c",
+    "app.js": "8fd7aab47e14d2b404fb99b0a1934dafda899d970a6d55ba2d1054e157b7eceb",
+    "chunk-FDUKNEJF.js": "0103a7945955439317bac996fd41cbb246116b45d1ca6da298426d22e66e9a42",
+    "chunk-OKZ4CIAB.js": "96e5cdf3752b7c59db81b4c95083af206bbfcc4fb38068870287a49a93443634",
+    "chunk-RR2FX6OW.js": "4be7ab1f8eed717ed74c241e1e1c66327b4fa9b6d4001f5964263d1c5a9a5546",
+    "encounter-model-W7ITZPTB.js": "de108431b7c6bd7b5cb49d3aa104eeff038cd32062b4fc6483cff617bdfaf6ac",
+    "gravity-wave-view-FC2SII3Y.js": "3233bf59f9ab591deceb5e614e8ab1fc9469422ed02ca039053a8a4a95c50f3e",
+    "index.html": "b2bb23252d5506cee03f50761e45fd65c5d2a9496973079aadc54efe40963220",
+    "mercury-pds-caloris-SPXN5JY2.js": "b45807760d48ebd35daacdff318e51aede94bbcdc8f63778a5887b87d56e0c67",
+    "mercury-pds-data-SLAEBDES.js": "179ba7bdc0ab7172378c1b2baaec277abe18cd2ed7b0d8350fc64190676db4d9",
+    "mercury-sander-survey-6PHEDQYG.js": "a6d0cc0c79de650bf9a6521440d1a9328fc49613c53bea4623f358bc360d5c2d",
+    "mercury-sander-tile-EAIC4LHR.js": "7cff2a427789be0d9c29ca7c903888dacd5808ff66f1680497a0e75d4436a7fc",
+    "procedural-catalog-CQXNHUDI.js": "b4a1725b92344c90f090081599f363d5237910a3925e8a047207fe3e5a55d0b5",
+    "assets/solar/asteroid-pack.glb": "ed0c38f3980e511e1bdc456f7e946cf31e091c623da998a4a7e101c7cb5f4a19",
+    "assets/solar/deep-space-observatory.glb": "c3ce98ec0719335b7f1b7f8cb181610ef410c7c13852c3e7bf435da780f67916",
+    "assets/solar/earth-epic.glb": "fbb8585657b482057ff3f4c19f7283aa9b67409cdbb4d0b8e0a0a403dc3f1057",
+    "assets/solar/nebula-skybox.glb": "6640f28b9270570e43a77c98ddf698f2973f6b19c3adf55373325cb992241c2e",
+    "assets/draco/draco_decoder.wasm": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac",
+    "assets/draco/draco_wasm_wrapper.js": "8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6",
+    "assets/combat/ancient-stargate.glb": "7dfe0f9c5124e094980a95f9293d0b2a1e81af8f428c8c68837a7fd562b88c75",
+    "assets/combat/fps-viewmodel.glb": "f36de67acda6e9b1b95a6f8ad4e06be1a9485670869a76e7e2410531bf612466"
+  },
+  "fonts": [
+    {
+      "familyName": "Liberation Sans (Fontations)",
+      "postScriptName": "LiberationSans",
+      "isCustomFont": false,
+      "glyphCount": 1
+    },
+    {
+      "familyName": "Noto Sans CJK SC (Fontations)",
+      "postScriptName": "NotoSansCJKsc-Regular",
+      "isCustomFont": false,
+      "glyphCount": 14
+    },
+    {
+      "familyName": "Liberation Sans (Fontations)",
+      "postScriptName": "LiberationSans-Bold",
+      "isCustomFont": false,
+      "glyphCount": 32
+    }
+  ],
+  "selected": {
+    "site": "船底座 · Carina 蓝巨星域 · Argos II",
+    "moon": "card-ii",
+    "telemetry": "星图预设 · 轨道与行星环境为探索示意",
+    "mode": "solar-mode"
+  },
+  "reentry": {
+    "site": "Argos II 超级近轨",
+    "moon": "card-ii",
+    "telemetry": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+    "mode": "flight-mode"
+  },
+  "secondExit": {
+    "site": "船底座 · Carina 蓝巨星域 · Argos II",
+    "moon": "card-ii",
+    "telemetry": "星图预设 · 轨道与行星环境为探索示意",
+    "mode": "solar-mode"
+  }
+}
