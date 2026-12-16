@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Boreas / 组件渲染探针</title>
+  <style>
+    body{margin:0;padding:clamp(8px,3vw,31px);background:#080d17;color:#b8cee1;font:14px system-ui,sans-serif}
+    .shell{max-width:1120px;margin:auto}.shell>p{margin:0 0 10px;letter-spacing:.06em}
+    #open{padding:8px 15px;background:#172637;color:#d7edf2;border:1px solid #4b728e;border-radius:6px;cursor:pointer}
+    #open:focus-visible{outline:2px solid #98dfd8;outline-offset:3px}
+  </style>
+</head>
+<body><main class="shell">
+  <p>独立组件渲染 / 非原生游戏入口、非天文实拍</p>
+  <button id="open" type="button">进入 Boreas 组件</button>
+  <div id="mount"></div>
+  <p id="after" hidden role="status">已退出组件，回到测试入口。</p>
+</main>
+<script type="module">
+  import {mountBoreas} from '../../../src/celestial-observers/proxima-c-i/index.mjs';
+  const button=document.querySelector('#open'), host=document.querySelector('#mount'), after=document.querySelector('#after');
+  button.addEventListener('click',()=> {
+    button.hidden=true; after.hidden=true;
+    mountBoreas(host,{returnFocus:button,onExit(){button.hidden=false; after.hidden=false; button.focus();}});
+  });
+</script>
+</body></html>

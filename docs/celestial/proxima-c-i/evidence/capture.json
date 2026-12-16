@@ -1,0 +1,91 @@
+{
+  "target": "proxima-c-i",
+  "base": "e922ede603b417fd64eebad4d2e659b00566bafdb38081ad1c800c1092cf21df",
+  "claim": "cf42fac17255e354ee22b7f453394e7737c7ec4997830ccb5597cb70ac18046d",
+  "renderer": "src/celestial-observers/proxima-c-i/index.mjs",
+  "rendererSourceSha256": "f05190ef5eb51227479bb10ab4bdfcf56dd249a4150804602d91bfc92bc6cb1c",
+  "mode": "1000×530 actual production Canvas 2D offscreen, Chromium/DOM and native game not exercised, not a photo",
+  "mime": "image/png",
+  "originals": [
+    {
+      "file": "01-natural-gibbous.png",
+      "note": "64° · 可见光初始盈凸相",
+      "phase": 64,
+      "mode": "natural",
+      "marks": false,
+      "bytes": 223491,
+      "sha256": "be95313a948d5653aa0ae4e28d0a6fd1ac76c434188664b9a9957bed8128fd06",
+      "blobSha": "d2ff969850daf90a264bd22f68f1a0532647a538569faccb3674bab98ccb184b"
+    },
+    {
+      "file": "02-natural-full.png",
+      "note": "0° · 可见光满相及全部冰面台地",
+      "phase": 0,
+      "mode": "natural",
+      "marks": false,
+      "bytes": 246622,
+      "sha256": "e8e190450d88d371b735e358750909e66ad5967af7d0e329c57f673e154d49c6",
+      "blobSha": "d48c546dbd8c759ddb1f9feaae432aa30ddeeefe51edb9ce5dff177db1508548"
+    },
+    {
+      "file": "03-quarter-labels.png",
+      "note": "90° · 明暗分界及地貌引线",
+      "phase": 90,
+      "mode": "natural",
+      "marks": true,
+      "bytes": 216080,
+      "sha256": "2a4257451cdd89ce3a7c2e6cd7a6074ddcd9001ce980be00072bcb47c9091e87",
+      "blobSha": "a0bb88fa250b964c6bc12184ffc4db8f43c767ab33a2d637df27d48226975375"
+    },
+    {
+      "file": "04-natural-crescent.png",
+      "note": "150° · 可见光细月相",
+      "phase": 150,
+      "mode": "natural",
+      "marks": false,
+      "bytes": 183988,
+      "sha256": "5c300e4dfbd9d2a8a767f8f7deab483c19a33ed8989df941346537ce4308f03e",
+      "blobSha": "6e027df9485bd5e597d9c50b820c89d6f3f44362a06cf1a10374a013b8520504"
+    },
+    {
+      "file": "05-survey-labels.png",
+      "note": "150° · 测绘，不受光照影响，伪彩图与地貌引线",
+      "phase": 150,
+      "mode": "survey",
+      "marks": true,
+      "bytes": 291094,
+      "sha256": "18a2ec4c6d27abc321d0e442d483af3f2c5e68a80f213d943c63a316f3059a0b",
+      "blobSha": "cb15a97b2340cb7173c08147028fcd55bed615917e8c33cf681a2e32705060ef"
+    },
+    {
+      "file": "06-occultation-core.png",
+      "note": "88° · 近全遮，几何亮面仍为 51.7%",
+      "phase": 88,
+      "mode": "occultation",
+      "marks": true,
+      "bytes": 192437,
+      "sha256": "51a276c3d4bec8c3b9ac7a5ff5ab5ff602df03d75ba88f73d6871879c2ab3a74",
+      "blobSha": "9e08a37e6c1a1ebefdaafa96210cc675c6e8862c00a30f376b4c8e7008ad5d21"
+    },
+    {
+      "file": "07-occultation-egress.png",
+      "note": "107° · 离开合成半影时的逐步增亮",
+      "phase": 107,
+      "mode": "occultation",
+      "marks": false,
+      "bytes": 195162,
+      "sha256": "806a509df2b6f86e491a8622004475bb5b6155db6dd77da6694f29f4e351b6c7",
+      "blobSha": "1ea395037842c34c9bd9880058d1042317e3529b49b19e51d5794145ce70d2bc"
+    },
+    {
+      "file": "08-natural-dark-disk.png",
+      "note": "180° · 新相，黑面仅保留模型底光",
+      "phase": 180,
+      "mode": "natural",
+      "marks": false,
+      "bytes": 179356,
+      "sha256": "15b5065d7748b99d0d78a11dcb76b37ab7b4948b57fff6a8b390d7eca698d8ef",
+      "blobSha": "ddfa139cd367bba9c88f330db06e2076553cc78cd074a8fe88b074bea129af27"
+    }
+  ]
+}
