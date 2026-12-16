@@ -1,33 +1,44 @@
-# Glacies · t1g-i
+# Glacies · 冰脊卫星 / 冰脊初照
 
-**唯一登记入口：** `atlas-orbit:t1g-i`。稳定 ID：`t1g-i`。显示名：Glacies（冰脊卫星），游戏目录中的 TRAPPIST-1g 虚构卫星。只允许轨道观察；本组件不包含着陆入口。
+唯一物理 ID `t1g-i`，唯一登记入口 `atlas-orbit:t1g-i`。TRAPPIST-1g 是母行星，不是本目标。该卫星是游戏虚构设定，不提供着陆。**这是独立轨道组件，未接入原生游戏。**
 
-## 观测、推演、虚构
+[远景原图](evidence/01-dawn.jpg) · [低掠与界面](evidence/02-rift-flight.jpg) · [琉璃断带无界面原图](evidence/05-glass-meridian.jpg) · [全部九张组件渲染原图与 SHA-256](evidence/INDEX.md) · [构建、输入、逐帧参数和实测清单](evidence/index.json)
 
-- **真实观测与拟合：** TRAPPIST-1g 是已确认的凌日行星；NASA 行星目录的参考质量为约 1.321 个地球、周期约 12.4 天、半长轴约 0.04683 AU。它们是该行星的参数，不是 Glacies 的数据。[NASA Exoplanet Catalog](https://science.nasa.gov/exoplanet-catalog/trappist-1-g/)；[Agol 等，凌日计时和测光分析，2021](https://doi.org/10.3847/PSJ/abd022)。
-- **推演与类比：** Cassini 在真实的土卫二拍到切过撞击坑地形的冰壳裂缝，可用作形态类比而不是 Glacies 地图。[NASA/JPL · Fractured World](https://science.nasa.gov/resource/fractured-world/)。Dey 与 Raymond 模拟了 TRAPPIST-1 中假想卫星的稳定区；有稳定区不等于有卫星，潮汐寿命也依赖参数。[预印本，2025](https://arxiv.org/abs/2512.19226)。
-- **纯设定与有意非物理：** Glacies、四处名胜、程序冰脊与撞击坑、无可见大气、母星圆盘的外观和背景位置均未观测。程序选择暗裂谷与相对明亮的撞击坑缘作为观察目标。不假定有喷流、液态海洋、实测大小或长期稳定公转。可见光档是画家调色；浮雕档是假色模型，不读测高、温度或成分。相机、照明、帧内大小和距离均为观察演示，不是轨道历表。
+## 怎么看
 
-## 进、看、退
+在独立测试页使用 `?route=atlas-orbit%3At1g-i`，点 Enter Glacies orbit 即进入。**先看 01 的晨昏线，再选 02 或 05**：这两档是掠过球形高度场的透视视角，岩脊轮廓遮住更远的沟底，并非裁切全景。用模拟光向滑块观察两侧山脊如何交换明暗。06 的暗蓝、青、金是相对高差假色，不是温度和成分。光向、视点经纬与倍率均为模型参数。
 
-组件入口可按正确登记 ID 挂载，错误 ID 拒绝。点 Enter 进入，拖曳或方向键调整角度，滚轮抵近，选下拉档位或按 **M** 切换假色浮雕与可见光模型。可按 **Escape** 或点 Exit orbit 返回入口；退出卸载，归还触发按钮焦点，再次进入重置初始相机。八个预设包括：入轨全景、晨昏线、北侧坑缘、背面、近景浮雕、南飞越、高纬远景、暗侧浮雕。
+- 拖动或方向键转向，滚轮缩放。数字 1–8、前后箭头或底部航段选景。M 切换通道，R 恢复当前预设。F 进入纯画面，再按 F 或点画面恢复。Esc 或退出轨道按钮返回同一入口；归还触发控件焦点，重进恢复初始画面。
+- 可见光模拟与假色地势共用一套 4096×2048 的确定性程序地貌。新版本按尺度不均匀散布撞击坑，刻蚀坑缘，以弯曲的分枝裂隙切过旧坑；沟底、侧脊和较完整的冰原分别着色。高纬混入独立平面构造，减轻经纬投影极点收束。全景按高度梯度计算光照、沿光向采样遮蔽；低掠在高度壳中求首次穿越，再二分细化。地平线、裂缝、阴影和星空都是运行时生成；没有加载美术底图。
+- 视觉复核以 1600×900、DPR 1 的游戏蟹状星云画面作为视觉层级、主体尺度、近远景分离的参照；冰脊采用冷色阴面与暖色轮缘，不复制星云外观。没有将“倍数”当作可测量的验收指标。
 
-## 协调员接线交接
+## 科学边界
 
-- `src/celestial-observers/t1g-i/glacies.mjs`：`GLACIES`、`createGlaciesGlobe(THREE, radius, { mode='visible' })`、`mountGlaciesObserver(root, { onExit, trigger })`。生成的 Three Mesh 为独立所有权；释放 geometry、material、map/bumpMap。轨道阶段需要继续提供已有的相机、光源、原生退出和状态恢复。组件挂载返回 `destroy()` / `snapshot()`；宿主动切航或卸载时调用 `destroy()`，用户按退出才触发 `onExit`，不触碰主游戏状态。样式单独从同目录 `glacies.css` 引入。
-- 共享接线建议：本分支不改 `src/scene.js`。由集成负责人在 `createOrbitStage` 给 `createGrandOrbitStage` 的 `createSatelliteMesh` 回调中按精确 ID 接入，避免把临近的 TRAPPIST-1g 或其他卫星误用本材质；按原设计接回原生星内/星图返回。无可见大气需由共享阶段在此目标明确设置。需要面板时在主图谱轨道会话挂载同 ID 的组件并在退出后卸载。合入后统一复测该入口的进入、操作观察、退出和重复进入；不要用下方组件截图替代游戏实拍。
-- 路径限制：`src/celestial-observers/t1g-i/`、`tools/celestial-tests/t1g-i/`、`docs/celestial/t1g-i/`，无其他目标与共享文件。
+**实测与拟合**：[NASA 行星目录](https://science.nasa.gov/exoplanet-catalog/trappist-1-g/)列出 TRAPPIST-1g；[Agol 等，2021](https://doi.org/10.3847/PSJ/abd022)分析凌日与测光。这些资料描述行星和系统，不证明这里有卫星。
 
-## 可复验产品与边界
+**类比与推演**：木卫二的[交叉裂隙](https://science.nasa.gov/missions/europa-clipper/europa-clipper-resources/europas-crisscrossed-ridges-and-fractures/)与[双脊地貌](https://science.nasa.gov/missions/europa-clipper/europa-clipper-resources/3d-view-of-double-ridges-on-europa/)，以及卡西尼拍摄的[土卫二裂隙](https://science.nasa.gov/resource/fractured-world/)，提供「沟脊切穿古老地形、亮脊与深色谷底形成对比」的形态类比。这里只借用形态逻辑，不从颜色反推物质，也不据此断定液态海洋、潮汐活动或喷流。
+
+**虚构与艺术处理**：卫星本身、古今顺序、坑脊分布、无明显大气、母行星的位置及云带、光源、假色标度、背景和冰的蓝色均为演示选择。深辐盆地（Harrow Basin）、琉璃断带（Glass Meridian）、蓝冠环山（Blue Crown）、远岸冰原（Far Rim）不是真实地名。没有实测高程、轨道历表、物理尺度或长期稳定性结论。
+
+## 接线交接
+
+1. 仅按精确 ID `t1g-i` 在原生轨道会话创建一个具有明确宽高的宿主，载入同目录 `glacies.css`，调用 `mountGlaciesObserver(root,{trigger,onExit,workerFactory})`。这条路径才是截图中的完整观察器，宿主进入时暂停自身操控，退出时恢复图谱选中目标与相机。**onExit 无参数**，宿主应使用闭包绑定原入口，不要依赖统一回调载荷。主动卸载调用幂等的 `destroy()`；仅用户退出会调用 onExit。可用 `snapshot()` 获取相机与通道快照。
+2. 需 WebGL 2、模块 Worker 和 ResizeObserver。ES 模块直载时默认从同目录解析 `ice-worker.mjs`。单文件部署须随构建内联 Worker 并传入 `workerFactory`（见测试页），或提供同源 Worker 资源。首次在工作线程生成地貌，期间可立即退出；以后重用 16 MiB 的双通道地图。运行时渲染按交互触发，拖动时先降低分辨率，停止后恢复。
+3. `createGlaciesGlobe(THREE,radius,{mode})` 是备选原生球体材质工厂；只提供同一地貌的贴图、凹凸图和普通网格，**不是**完整观察器，不含低掠相机与面板。首次单独调用会同步生成地图，不应在主帧内反复创建。调用方负责释放 geometry、map、bumpMap、material。只运行了网格构造和纹理检查，未验证游戏内渲染。
+4. 请集成负责人统一接线，在同一冻结原生构建核对进入 → 转向/改光/切换航段 → 退出 → 恢复同一目标 → 重进，补原生截图和独立验收。未改共享接线、队列、构建配置、其他目标。允许目录仅为 `src/celestial-observers/t1g-i/`、`tools/celestial-tests/t1g-i/`、`docs/celestial/t1g-i/`。
+
+## 复验
 
 ```sh
 node tools/celestial-tests/t1g-i/build.mjs /tmp/glacies.html
 node tools/celestial-tests/t1g-i/observer.test.mjs /tmp/glacies.html /tmp/glacies-evidence
 ```
 
-测试依赖 Node、仓库锁定的 esbuild 0.24.2 和 Three 0.160.1，以及可用的 Playwright + Chromium。可设 `GLACIES_NODE_PATH` 指向已经安装 esbuild / Three 的包根目录，`CHROMIUM_PATH` 指向 Chromium 可执行文件。测试证据输出目录必须不存在或为空。构建不访问外部资源。证据是未经重新编码的组件原图，宽窄屏均为 Chromium 仿真尺寸而非实机；没有原生游戏实拍，[截图索引和构建、原图 SHA-256](evidence/INDEX.md)。
+使用 Node 24、esbuild 0.24.2、Three 0.160.1、Playwright 1.57.0，测试目录须为空或不存在。可设 `GLACIES_NODE_PATH` 指向 esbuild 与 Three 的安装根目录；Playwright 由测试文件所在目录向上解析。可指定 `CHROMIUM_PATH`，本次独立无头 Chromium 143.0.7499.0，`GLACIES_SWIFTSHADER=1` 请求软件渲染。测试页内联脚本、Worker 与样式，不依赖外网；两次构建逐字节一致。输入清单为按相对路径排序的源文件和测试文件 SHA-256，序列化为紧凑 JSON 再求摘要。不同浏览器、字体与 GPU 生成的原图可能不会逐字节复现。
 
-官方 `guard` 在独立工作区实跑，停在私有远端 `git fetch` 的未登录错误（`could not read Username`），未通过。候选另走 GitHub 连接器核对领单、候选提交父节点、远端树和实际变更范围；该核对不是官方 guard。完整游戏应用新组件及共享接线未验证。
+- 已实测：错误入口拒绝、进入与焦点、首次生成中断、方向键、拖动、滚轮、光向、通道、还原、航段切换及回绕、纯画面与恢复、退出按钮与 Esc、重入复位、八个视角 WebGL 像素读回和差异、窄屏布局、网格构造与纹理、原图哈希。九张都是浏览器直接保存的独立 JPEG，非原生游戏实拍、非手机实机、非天文照片。
+- 当前独立工作区无私库 Git CLI 会话。原版 status / next / guard 在远端 fetch 阶段均返回 `could not read Username`，**本次未通过官方 guard**。已用连接器核对开发线 OPEN、v2 单父同树链、旧锁和本槽当前未关闭领单；该核对不冒充 guard。根协调员可在已登录的独立克隆重跑并补记复核结果。
+- 未测：新组件在原生游戏中的完整接线、实机触控、真实硬件驱动帧率、整站回归、正式部署。仅在组件层完成进入、观测、退出及再入，不计原生通过。
 
 ### 接线员的终端复验（Bash / Git Bash）
 

@@ -10,7 +10,11 @@ if(route!==GLACIES.route) {
 }
 trigger.addEventListener('click',()=>{
   gate.hidden=true;
-  mountGlaciesObserver(host,{trigger,onExit:()=>{
+  const workerFactory=()=>{
+    const url=URL.createObjectURL(new Blob([__GLACIES_WORKER__],{type:'text/javascript'}));
+    try{return new Worker(url);}finally{URL.revokeObjectURL(url);}
+  };
+  mountGlaciesObserver(host,{trigger,workerFactory,onExit:()=>{
     gate.hidden=false;
     status.textContent='Observer closed. Returned to route selection.';
   }});
