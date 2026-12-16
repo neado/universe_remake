@@ -13,8 +13,18 @@ Rigil I（`acen-i`）在本作目录是半人马座 α 系统中围绕 `alpha-ce
 候选限 `src/celestial-observers/acen-i/`、`tools/celestial-tests/acen-i/`、`docs/celestial/acen-i/`。基准 `e922ede603b417fd64eebad4d2e659b00566bafdb38081ad1c800c1092cf21df`，锁 `909969b365fc4ca96dd2e9013a44f7765ec4d261fa1e3f35bc42ca4a0be8ff0b`，worker `dot-atlas-orbit-73e9`、slot 4。未接线、未形成冻结原生安装包、未发布。
 
 1. 由集成负责人在 `AtlasScene.createOrbitStage` 用已解析的目标 `body.id`、`rawBody/systemSpec` 的真实系统 ID 和 `parentBody.id` 构造路由判定。仅当 `isMoon && moon === body` 且 `resolveRigilI({ id, systemId, parentId, route, procedural })` 命中，再从近轨 `createSatelliteMesh` 工厂返回 `createRigilOrbitGlobe(THREE, radius).mesh`。不要在缺少原生身份时仅以名称或字符串前缀兜底。默认保持当前恒星照明，避免给无观测大气套通用厚壳；不动主图对其他卫星、母星、存档或地表的处理。
-2. 工厂返回单不透明球体、无外部资源；贴图是 deterministic sRGB 反照率和 mipmapped 法线，默认 512×256。同步预备开销未量化；复测首次抵达，必要时在已有近轨预热路径预建。球体仍使用场景半径，凹槽是法线变化不是地形碰撞。共用舞台拒绝离开后残留材质；Three 材质的 `dispose` 事件会释放两张 DataTexture。需要调整首幕地标位置时，只对目标用 `BASIN` 本体方向做入场姿态；不要共用固定世界光照。
+2. 工厂返回单不透明球体、无外部资源；贴图是 deterministic sRGB 反照率和 mipmapped 法线，默认 512×256。默认材质的 CPU 预烘模板只留一份（两图合计 1 MiB）；每个舞台获得独立上传副本，非默认分辨率不缓存。复测首次抵达；可在已有预热机会单独调用 `prewarmRigilOrbitTextures()`，只算 CPU 字节，不创建 Three 对象。不要把第一次烘焙搬到抵达的关键帧。球体仍使用场景半径，凹槽是法线变化不是地形碰撞。共用舞台拒绝离开后残留材质；Three 材质的 `dispose` 事件会释放两张 DataTexture。需要调整首幕地标位置时，只对目标用 `BASIN` 本体方向做入场姿态；不要共用固定世界光照。
 3. 正式验收以冻结主图谱进行：进入半人马座 α → G 打开跃迁 → Rigil I → 核对 `.is-current`、第一人称与追尾（V）、从另一个角度观察主坑与明暗边界 → X 回星图 → 重进；近邻 Toliman II、Proxima b-i 作不变核对。模拟窄屏不是移动真机。记录哈希、动作、光向、视口、JS/WebGL 错误及基线/候选；交图前不能标记集成验收通过。组件图中的反向光可用观察控件明确标成模拟对照；未接原生控件前不要声称已实现游戏内按钮。
+
+## 贴图性能复验
+
+Node v24.24.0 云端同条件的构造小测（Three 桩、同任务、前后各 9 次，未量 GPU）。旧版 `de8b5c0` 首次约 335 ms，随后 8 次中位约 206 ms；当前首次约 246 ms，随后中位约 0.33 ms。首次仍有烘焙成本；近轨实际交还操控时间须单独测。仅测试相同球体的纹理 CPU 构造，不可解读为游戏帧率提升。
+
+离开时每舞台经 Three 材质 `dispose` 事件释放本舞台两张 GPU 纹理；CPU 模板不含 Three 对象。验证同时挂载、独立写入上传字节、释放一份不影响另一份套件，重复构造纹理 SHA-256 与基准一致。8 张 CPU 图在优化后全部重出，SHA-256 比对相同，无需替换原图。
+
+```sh
+node tools/celestial-tests/acen-i/rigil-i.probe.mjs --bench
+```
 
 ## 组件证据（不是 Three/WebGL 或原生游戏实拍）
 

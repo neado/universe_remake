@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { BASIN, RIGIL_STATIONS, createRigilOrbitGlobe, resolveRigilI, sampleRigilNormal, sampleRigilTerrain, target, uvDirection } from '../../../src/celestial-observers/acen-i/rigil-i.mjs';
+import { createHash } from 'node:crypto';
+import { performance } from 'node:perf_hooks';
+import { BASIN, RIGIL_STATIONS, createRigilOrbitGlobe, prewarmRigilOrbitTextures, resolveRigilI, sampleRigilNormal, sampleRigilTerrain, target, uvDirection } from '../../../src/celestial-observers/acen-i/rigil-i.mjs';
 assert.strictEqual(resolveRigilI(target),target);
 for(const item of [
  {}, {...target,systemId:'sol'}, {...target,parentId:'proxima-b'}, {...target,id:'acen-ii'},
@@ -59,4 +61,39 @@ assert.throws(()=>createRigilOrbitGlobe(T,0));
 assert.throws(()=>createRigilOrbitGlobe(T,1,51));
 dispose();dispose();
 assert.deepEqual(disposal,{texture:2,material:1,geometry:1});
-console.log(JSON.stringify({status:'PASS',target:target.id,checks:'routing, terrain feature range, UV seam, unit normals, opposite raking lights, sphere/resource contract',peakEjecta,peakRim}));
+// The templates must never alias upload memory owned by an independent orbit stage.
+let t=performance.now();
+prewarmRigilOrbitTextures();
+const bakeMs=performance.now()-t;
+const expected=[
+  '5d9992e2bfbe81d28c5c281177947a0d92e73c2df7cb77a02d142db719f6a14e',
+  'cfd4ef8de64331e63550723008ffa65ef28b8c1f0ee6fdab71a2d4f59b8fb79d',
+];
+const contents=c=>[c.mesh.material.map,c.mesh.material.normalMap].map(tex=>tex.args[0]);
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const first=createRigilOrbitGlobe(T,.38),second=createRigilOrbitGlobe(T,.7);
+const firstBytes=contents(first), secondBytes=contents(second);
+assert.notStrictEqual(first.mesh.material.map,second.mesh.material.map);
+assert.notStrictEqual(first.mesh.material.normalMap,second.mesh.material.normalMap);
+assert.deepEqual(firstBytes.map(sha),expected);
+assert.deepEqual(secondBytes.map(sha),expected);
+for(const [i,bytes] of firstBytes.entries()){assert.notStrictEqual(bytes.buffer,secondBytes[i].buffer);bytes[10]^=0xff;}
+assert.deepEqual(secondBytes.map(sha),expected);
+assert.notDeepEqual(firstBytes.map(sha),expected);
+first.dispose();
+assert.deepEqual(disposal,{texture:4,material:2,geometry:2});
+assert.deepEqual(secondBytes.map(sha),expected);
+second.dispose();
+assert.deepEqual(disposal,{texture:6,material:3,geometry:3});
+
+const warmMs=[];
+for(let i=0;i<8;i++) {
+  t=performance.now();
+  const globe=createRigilOrbitGlobe(T,.38);
+  warmMs.push(performance.now()-t);
+  if(i===0)assert.deepEqual(contents(globe).map(sha),expected);
+  // Stage's own normal route disposes via the material event.
+  globe.mesh.material.dispose();globe.mesh.geometry.dispose();
+}
+assert.deepEqual(disposal,{texture:22,material:11,geometry:11});
+console.log(JSON.stringify({status:'PASS',target:target.id,checks:'routing, terrain and UV, stable baseline texel SHA-256, isolated mutable uploads, disposal across mounts',peakEjecta,peakRim,...(process.argv.includes('--bench')?{node:process.version,bakeMs,warmMs,scope:'CPU bake/upload-copy with Three stub; no GPU'}:{})}));

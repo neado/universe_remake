@@ -23,7 +23,7 @@ function hash(x,y,z) {
   return ((h^(h>>>16))>>>0)/4294967295;
 }
 function noise(p,f) {
-  const [x,y,z]=p.map(v=>v*f), i=Math.floor(x),j=Math.floor(y),k=Math.floor(z);
+  const x=p[0]*f,y=p[1]*f,z=p[2]*f, i=Math.floor(x),j=Math.floor(y),k=Math.floor(z);
   const u=ramp(0,1,x-i),v=ramp(0,1,y-j),w=ramp(0,1,z-k);
   return mix(mix(mix(hash(i,j,k),hash(i+1,j,k),u),mix(hash(i,j+1,k),hash(i+1,j+1,k),u),v),
     mix(mix(hash(i,j,k+1),hash(i+1,j,k+1),u),mix(hash(i,j+1,k+1),hash(i+1,j+1,k+1),u),v),w);
@@ -102,10 +102,9 @@ export const RIGIL_STATIONS = Object.freeze([
 ].map(s=>Object.freeze({...s,center:Object.freeze(s.center),light:Object.freeze(s.light)})));
 export const rigilMath=Object.freeze({clamp,mix,dot,plus,cross,unit,hash});
 
-/** Explicitly pass the project's Three import, so the pure sampler stays testable without Three. */
-export function createRigilOrbitGlobe(THREE, radius, resolution = 512) {
-  if(!Number.isFinite(radius)||radius<=0) throw new RangeError('Rigil I globe requires a positive radius');
-  if (!Number.isInteger(resolution)||resolution<64||resolution>1024||resolution%2) throw new RangeError('Invalid Rigil I texture width');
+const DEFAULT_TEXTURE_WIDTH=512;
+let defaultCraterBytes;
+function bakeRigilTextures(resolution) {
   const w=resolution,h=w/2, rgb=new Uint8Array(w*h*4), nm=new Uint8Array(rgb.length), height=new Float32Array(w*h);
   for(let j=0;j<h;j++) for(let i=0;i<w;i++) {
     const ix=j*w+i, s=sampleRigilTerrain(uvDirection((i+.5)/w,(j+.5)/h));
@@ -114,16 +113,36 @@ export function createRigilOrbitGlobe(THREE, radius, resolution = 512) {
     rgb[ix*4+3]=255;
   }
   const row=(r,c)=>height[clamp(r,0,h-1)*w+(w+c)%w];
-  for(let j=0;j<h;j++) for(let i=0;i<w;i++) {
-    const p=(j*w+i)*4;
-    const du=(row(j,i+1)-row(j,i-1))*w/(4*Math.PI*Math.max(.025,Math.sin(Math.PI*(j+.5)/h)));
-    const dv=(row(j+1,i)-row(j-1,i))*h/((j===0||j===h-1)?Math.PI:2*Math.PI);
-    const n=unit([-du,-dv,1]);
-    for(let k=0;k<3;k++) nm[p+k]=Math.round((.5+.5*n[k])*255);
-    nm[p+3]=255;
+  for(let j=0;j<h;j++) {
+    const uDenominator=4*Math.PI*Math.max(.025,Math.sin(Math.PI*(j+.5)/h));
+    const vDenominator=(j===0||j===h-1)?Math.PI:2*Math.PI;
+    for(let i=0;i<w;i++) {
+      const p=(j*w+i)*4;
+      const du=(row(j,i+1)-row(j,i-1))*w/uDenominator;
+      const dv=(row(j+1,i)-row(j-1,i))*h/vDenominator;
+      const n=unit([-du,-dv,1]);
+      for(let k=0;k<3;k++) nm[p+k]=Math.round((.5+.5*n[k])*255);
+      nm[p+3]=255;
+    }
   }
+  return {rgb,nm,w,h};
+}
+
+/** CPU-only, lazy and bounded: at most two immutable-by-ownership 512×256 RGBA templates. */
+export function prewarmRigilOrbitTextures() {
+  defaultCraterBytes??=bakeRigilTextures(DEFAULT_TEXTURE_WIDTH);
+}
+
+/** Explicitly pass the project's Three import, so the pure sampler stays testable without Three. */
+export function createRigilOrbitGlobe(THREE, radius, resolution = DEFAULT_TEXTURE_WIDTH) {
+  if(!Number.isFinite(radius)||radius<=0) throw new RangeError('Rigil I globe requires a positive radius');
+  if (!Number.isInteger(resolution)||resolution<64||resolution>1024||resolution%2) throw new RangeError('Invalid Rigil I texture width');
+  const useTemplate=resolution===DEFAULT_TEXTURE_WIDTH;
+  if(useTemplate)prewarmRigilOrbitTextures();
+  const {rgb,nm,w,h}=useTemplate?defaultCraterBytes:bakeRigilTextures(resolution);
   const make=(buffer,space)=>{
-    const tex=new THREE.DataTexture(buffer,w,h,THREE.RGBAFormat);
+    // Never lend a template to a texture: mounted stages own mutable upload bytes independently.
+    const tex=new THREE.DataTexture(useTemplate?buffer.slice():buffer,w,h,THREE.RGBAFormat);
     tex.colorSpace=space; tex.wrapS=THREE.RepeatWrapping; tex.flipY=false;
     tex.magFilter=THREE.LinearFilter; tex.minFilter=THREE.LinearMipmapLinearFilter;
     tex.generateMipmaps=true; tex.needsUpdate=true;
