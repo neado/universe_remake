@@ -1,0 +1,114 @@
+{
+  "kind": "component-render",
+  "route": "atlas-orbit:vegac-i",
+  "bundle": "vega-m1.html",
+  "build": "25ca68639d91d478e875cf75c457617ec883f9f982f510e1e773d08e7de0f7fc",
+  "frames": [
+    {
+      "png": "01-disc.png",
+      "state": "0:visual:-43:-0.21:-0.17",
+      "temp": "241.5 K",
+      "albedo": "0.591",
+      "viewport": {
+        "width": 1420,
+        "height": 880
+      },
+      "sha256": "c33c9de9b67097bebe03b872bb78f815e5c1e155b520993fb8c282629d06e33f"
+    },
+    {
+      "png": "02-impact.png",
+      "state": "1:visual:-62:-0.21:-0.17",
+      "temp": "224.9 K",
+      "albedo": "0.591",
+      "viewport": {
+        "width": 1420,
+        "height": 880
+      },
+      "sha256": "b7200f876b1eecd3801644d1b2299d72906a8789b8d794ba09cb848ffea3cf43"
+    },
+    {
+      "png": "03-plains.png",
+      "state": "2:visual:68:0.42:0.3",
+      "temp": "266.3 K",
+      "albedo": "0.279",
+      "viewport": {
+        "width": 1420,
+        "height": 880
+      },
+      "sha256": "b00ab1ab703d9d5a176100025d6200d3ec13142d6573ae34af0a1d4911830929"
+    },
+    {
+      "png": "04-twilight.png",
+      "state": "3:visual:27:-0.64:0.34",
+      "temp": "215.5 K",
+      "albedo": "0.320",
+      "viewport": {
+        "width": 1420,
+        "height": 880
+      },
+      "sha256": "58a43f814b14dd02ab03aee437b42bd3c9a2a6f685f28a43274513659d44bdff"
+    },
+    {
+      "png": "05-reflectance.png",
+      "state": "0:albedo:-43:-0.21:-0.17",
+      "temp": "241.5 K",
+      "albedo": "0.591",
+      "viewport": {
+        "width": 1420,
+        "height": 880
+      },
+      "sha256": "6de09c72eaf7677015985e28191e3abc62b22449c317e06e42d9448122f4ebab"
+    },
+    {
+      "png": "06-cold-rays.png",
+      "state": "1:heat:-26:-0.21:-0.17",
+      "temp": "249.0 K",
+      "albedo": "0.591",
+      "viewport": {
+        "width": 1420,
+        "height": 880
+      },
+      "sha256": "3381c687c3ad42167a52a131e0261b32ee047d857435858794de1025bde6d4e8"
+    },
+    {
+      "png": "07-warm-basin.png",
+      "state": "2:heat:52:0.42:0.3",
+      "temp": "279.2 K",
+      "albedo": "0.279",
+      "viewport": {
+        "width": 1420,
+        "height": 880
+      },
+      "sha256": "13841d6b32ab8d31e98e869d61407e134d76f81d32fdc019fad9e61c9cc1b04b"
+    },
+    {
+      "png": "08-west-map.png",
+      "state": "3:albedo:27:-0.64:0.34",
+      "temp": "215.5 K",
+      "albedo": "0.320",
+      "viewport": {
+        "width": 412,
+        "height": 860
+      },
+      "sha256": "37815c6749213f48e292962e37be7315437de19146a0757aae7bdfcfe9465aec"
+    }
+  ],
+  "browser": "138.0.7204.0",
+  "viewport": {
+    "width": 1420,
+    "height": 880
+  },
+  "errors": [],
+  "warnings": [],
+  "tests": [
+    "pointer-sampling",
+    "keyboard-sampling",
+    "equal-angle-comparison",
+    "night-null",
+    "narrow-controls",
+    "Escape",
+    "re-entry",
+    "button-exit",
+    "abort-during-load"
+  ]
+}

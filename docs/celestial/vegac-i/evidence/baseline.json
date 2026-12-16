@@ -1,0 +1,57 @@
+{
+  "kind": "native-baseline",
+  "route": "atlas-orbit:vegac-i",
+  "build": {
+    "app.js": "7b03ca794b706bc5c22ad38c876a84befbcd355c7231361dfb803ad409b7c550",
+    "index.html": "b2bb23252d5506cee03f50761e45fd65c5d2a9496973079aadc54efe40963220",
+    "app.css": "084fce12cea11d02afb0a3ef96aeb1f124f7b391f00ba8aa589397d32e21c75c"
+  },
+  "frames": [
+    {
+      "step": "selected",
+      "mode": "solar",
+      "location": "织女星 · Vega 碎屑盘系 · Vega-M1",
+      "objective": "已选中Vega-M1。双击天体或点“抵近第一视角”可系内跃迁近轨，或直接登陆Vega-M1。",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "system-branch": "vega",
+      "system-planet": "vega-c",
+      "moon": "vegac-i",
+      "sha256": "732635ca4816a4e2ea221f05c3ba08c799ab7ead5415e0722d09e6de0dbb60ed"
+    },
+    {
+      "step": "orbit",
+      "mode": "orbit",
+      "location": "Vega-M1 超级近轨",
+      "objective": "Vega-M1 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "sha256": "c5090311e98a148f65079c1919c150626bf0037cd3344901659d7229ddd9b5b3"
+    },
+    {
+      "step": "chase",
+      "mode": "orbit",
+      "location": "Vega-M1 超级近轨",
+      "objective": "Vega-M1 超级巨无霸近轨（霜珠星舰追尾）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "sha256": "9bd6547960e0f0637513d317a77696fd85315a9cc39b27ddfadb8ecec26b30d0"
+    },
+    {
+      "step": "return",
+      "mode": "solar",
+      "location": "织女星 · Vega 碎屑盘系 · Vega-M1",
+      "objective": "已返回Vega-M1轨道观测。",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "system-branch": "vega",
+      "system-planet": "vega-c",
+      "moon": "vegac-i",
+      "sha256": "279c96f0b0b258631396a804b900ca785fcd1c3bf705d645b04a76b5476740cc"
+    }
+  ],
+  "browser": "138.0.7204.0",
+  "viewport": {
+    "width": 1360,
+    "height": 820
+  },
+  "errors": [],
+  "warnings": [],
+  "passed": true
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vega-M1 · 观测组件 / Component</title>
+<style>body{background:#030915;margin:0}#mount{height:100dvh}#launch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:16px;background:#a9efe8;border:0;border-radius:6px}</style>
+<body><button id="launch">重新进入 Vega-M1</button><div id="mount"></div>
+<script>(()=>{var Y="vegac-i",ot="atlas-orbit:"+Y,bt="moon:vega:"+Y,nt=Object.freeze({emissivity:.95,irradiance:1361*40.1/(152e7/1495978707e-1)**2}),xt=5670374419e-17,x=(t,e=0,i=1)=>Math.min(i,Math.max(e,t)),N=Object.freeze([{name:"远轨全貌",x:0,y:0,zoom:1,light:-43,mark:[-.21,-.17],note:"从亮坑向外追踪放射纹。点取月面，比较明暗两侧。"},{name:"霜冠坑",x:-.21,y:-.17,zoom:2.78,light:-62,mark:[-.21,-.17],note:"看坑缘向外伸出的亮纹。切到反照率，检查亮纹是否还在。"},{name:"暗原盆地",x:.45,y:.26,zoom:2.15,light:68,mark:[.42,.3],note:"暗原与亮纹的反照率不同。试着把两处换算到相同入射角。"},{name:"西缘高地",x:-.67,y:.35,zoom:1.84,light:27,mark:[-.64,.34],note:"西缘已近暮色。转动光向，分辨地形暗部和未受光区。"}]);function Z(t){let e=t*Math.PI/180;return{x:Math.sin(e),z:Math.cos(e)}}function J(t,e){if(e<=0)return null;let i=nt.irradiance*(1-x(t))*x(e);return Math.sqrt(Math.sqrt(i/(xt*nt.emissivity)))}function at(t,e){return J(e,1)-J(t,1)}function H(t,e,i,n){let s=1-e*e-i*i;if(!(s>=0))return null;let{size:o,albedo:a}=t,l=x(Math.floor((e+1)*o/2),0,o-1),f=x(Math.floor((i+1)*o/2),0,o-1),r=a[f*o+l],d=Z(n),c=x(e*d.x+Math.sqrt(s)*d.z);return{x:e,y:i,a:r,mu:c,kelvin:J(r,c)}}function rt(t){let e=t;return()=>(e=Math.imul(e,1664525)+1013904223>>>0)/4294967296}function vt(){let t=rt(53109),e=Float32Array.from({length:65536},()=>t()-.5);return(i,n)=>{let s=Math.floor(i),o=Math.floor(n),a=i-s,l=n-o;a*=a*(3-2*a),l*=l*(3-2*l);let f=s&255,r=s+1&255,d=(o&255)<<8,c=(o+1&255)<<8;return(e[f+d]*(1-a)+e[r+d]*a)*(1-l)+(e[f+c]*(1-a)+e[r+c]*a)*l}}function*it(t=1280){let e=vt(),i=rt(26111),n=t*t,s=new Float32Array(n),o=new Float32Array(n),a=new Float32Array(n),l=t/2,f=1/l;for(let d=0;d<t;d++){d%48===0&&(yield);let c=(d+.5)*f-1;for(let m=0;m<t;m++){let u=(m+.5)*f-1,k=m+d*t,C=1-u*u-c*c;if(C<-.015)continue;a[k]=Math.sqrt(Math.max(0,C));let y=u+e(5*u,5*c)*.095,A=c+e(5*c,3*u)*.092,b=e(y*3,A*3)+.52*e(8*y,8*A),z=e(u*45,c*45)+.6*e(u*100,c*100)+.4*e(u*220,c*220),M=e(u*445,c*445)+.7*e(u*833,c*833),S=e(y*16,A*17)+z*.52,g=x(1-((y-.45)**2*6+(A-.26)**2*10)+S*.18),v=c+.48*u-.23*Math.sin(3*u-.7)+.032*S,w=x(1-Math.abs(v-.32)*5)*Math.sin(208*v+b*4);s[k]=.49+.27*b+.14*S+.056*M-.22*g+.044*w,o[k]=.013*b+.007*S+.0019*M+.0018*w-.008*g}}function r(d,c,m,u){let k=u?m*8:m*1.7,C=Math.max(0,Math.floor((d+1-k)*l)),y=Math.max(0,Math.floor((c+1-k)*l)),A=Math.min(t,Math.ceil((d+1+k)*l)),b=Math.min(t,Math.ceil((c+1+k)*l)),z=d*d+c*c,S=(1/Math.sqrt(Math.max(.18,1-z))-1)/Math.max(.001,z);for(let g=y;g<b;g++)for(let v=C;v<A;v++){let w=v+g*t;if(!a[w])continue;let I=((v+.5)*f-1-d)/m,E=((g+.5)*f-1-c)/m,j=S*(I*d+E*c),R=I+d*j,$=E+c*j,P=Math.sqrt(R*R+$*$);if(P>(u?8:1.7))continue;let F=e(I*4,E*4)*.074+e(I*11,E*11)*.028;P+=F;let G=x(1-Math.abs(P-1)*(P<1?5:3.5)),K=x((.97-P)*2.4),U=m>.035?x(1-P*3.5):0;if(o[w]+=m*(.082*G**2-.118*K+.079*U),s[w]+=.09*G-.046*K,u){let V=(Math.atan2($,R)+Math.PI)*128/Math.PI,p=e(V*.2,35)*.76+e(V,0)*.67+.48*e(V*4,P*.7)+e(I*24,E*24)*.26,h=x(.22+1.8*p+.18*e(I*5,E*5)),q=x(1-P/8)**1.6*h,L=x(1.8-Math.abs(P-1)*1.5),O=x((.83*L+1.04*q)*(1-.65*K));s[w]+=(.9-s[w])*O}}}for(let d=0;d<2200;d++){let c=i()*Math.PI*2,m=Math.sqrt(i())*.99;r(Math.cos(c)*m,Math.sin(c)*m,.0024+.037*i()**10,!1)}r(.47,.23,.155,!1),r(-.68,.34,.102,!1),yield,r(-.21,-.17,.095,!0);for(let d=0;d<n;d++)s[d]=x(s[d],.12,.9);return{size:t,albedo:s,height:o,z:a}}function st(t){return Uint8ClampedArray.from({length:768},(e,i)=>{let n=Math.floor(i/3)/255*(t.length-1),s=Math.min(t.length-2,Math.floor(n));return t[s][i%3]*(1-n+s)+t[s+1][i%3]*(n-s)})}var yt=st([[19,24,52],[66,46,130],[151,63,138],[238,105,91],[255,184,92],[255,251,199]]),kt=st([[18,17,50],[39,53,97],[24,133,152],[94,215,201],[238,255,211]]);function lt(t,e,i,n){let s=Z(i),{size:o,z:a,albedo:l,height:f}=t,r=n.getContext("2d"),d=r.createImageData(o,o),c=d.data;for(let m=0;m<o;m++)for(let u=0;u<o;u++){let k=m*o+u,C=l[k],y=a[k];if(!y)continue;let b=((u+.5)*2/o-1)*s.x+y*s.z,z=(f[k+1]-f[k-1])*o/4||0,M=(f[k+o]-f[k-o])*o/4||0,S=x((-z*s.x+.18*M)*.75,-.65,.65),g=k*4;if(e==="visual"){let v=Math.sqrt(x(b+S*x(b*6)*y)),w=x(1-Math.abs(b))**8*x(b*15),I=(.052+v*.96+w*.12)*(.29+C*.95);c[g]=4+236*I,c[g+1]=9+255*I,c[g+2]=18+265*I}else{let v=e==="heat",w=v?J(C,b):C;if(w==null)c[g]=10,c[g+1]=17,c[g+2]=33;else{let I=Math.round(x(v?(w-100)/210:(w-.12)/.78)*255)*3,E=v?yt:kt;for(let j=0;j<3;j++)c[g+j]=E[I+j]}}c[g+3]=x(y*y*o/3)*255}r.putImageData(d,0,0)}function X(t,e,i,n,s){let o=t.createRadialGradient(e,i,0,e,i,n);o.addColorStop(0,s),o.addColorStop(1,"rgba(2,7,18,0)"),t.fillStyle=o,t.fillRect(e-n,i-n,n*2,n*2)}function ct(t,e,i){let n=2532,s=()=>(n=n*16807%2147483647)/2147483647;t.fillStyle="#020712",t.fillRect(0,0,e,i),X(t,e*.74,i*.36,e*.58,"#103347"),X(t,e*.22,i*.6,e*.44,"#142239"),t.save(),t.globalCompositeOperation="screen";for(let o=0;o<e*i/140;o++){let a=s()*e,l=s()+s()+s()-1.5,f=(o%2?s():.83-a/e*.72+.23*l)*i,r=s()**9;t.globalAlpha=.21+.74*s();let d=.26+r*.85;t.fillStyle=o%13===0?"#ffdaac":"#badbf5",t.fillRect(a,f,d,d),r>.985&&(X(t,a,f,7,"#609bd788"),t.fillRect(a-3.5,f,8,.5),t.fillRect(a,f-3.5,.5,8))}t.restore()}function pt(t,e,i,n){t.save(),t.translate(e,i),t.rotate(-.29),X(t,0,0,n*2.45,"#46bed136");let s=a=>{t.save(),t.scale(1,.24);for(let l=0;l<280;l++){let f=1.24+l/280*1.17;f>1.71&&f<1.82||f>2.13&&f<2.16||(t.strokeStyle=l%19<8?"#c3eff3":"#72bcdf",t.globalAlpha=(f>2.19?.086:.14+Math.sin(l*.11)*.08)+Math.sin(l*12)*.04,t.beginPath(),t.arc(0,0,f*n,a?0:Math.PI,a?Math.PI:Math.PI*2),t.stroke())}t.restore()};s(!1),t.save(),t.beginPath(),t.arc(0,0,n,0,Math.PI*2),t.clip(),t.fillStyle="#35778a",t.fillRect(-n,-n,n*2,n*2);for(let a=0;a<260;a++){let l=a/129-1;t.strokeStyle=a%17<9?"#89f6ea":"#092e56",t.globalAlpha=.1+.06*Math.sin(l*38),t.lineWidth=n/60,t.beginPath(),t.moveTo(-n,l*n),t.bezierCurveTo(-.4*n,(l+.12)*n,.2*n,(l+.12)*n,n,(l-.04)*n),t.stroke()}t.globalAlpha=1;let o=t.createRadialGradient(-.7*n,-.55*n,0,-.65*n,-.57*n,1.6*n);o.addColorStop(0,"#d9ffffd1"),o.addColorStop(.34,"#55e4f444"),o.addColorStop(.62,"#03172ecc"),o.addColorStop(.92,"#030d1efc"),t.fillStyle=o,t.fillRect(-n,-n,n*2,n*2),t.restore(),s(!0),t.restore()}function dt(t,e,i){let n=t<720,o=(n?Math.min(t*.435,e*.222):Math.min(t*.248,e*.35))*i.zoom;return{r:o,cx:t*(n?.5:.445)-i.x*o,cy:e*(n?.36:.46)-i.y*o}}function ft(t,e,{x:i,y:n,angle:s},o,a){t.clearRect(0,0,o,a);let l=Math.sqrt(1-n*n);t.beginPath();for(let r=0;r<o;r++){let d=H(e,l*((r+.5)*2/o-1),n,s)?.a??0;t.lineTo(r,a*(1-d))}t.strokeStyle="#95dfdf",t.lineWidth=1.4,t.stroke(),t.lineTo(o,a),t.lineTo(0,a),t.closePath();let f=t.createLinearGradient(0,0,0,a);f.addColorStop(0,"#48ead283"),f.addColorStop(1,"#62ded005"),t.fillStyle=f,t.fill(),t.fillStyle="#ffd18c",t.fillRect((i/Math.max(l,1e-6)+1)*.5*o,0,1.7,a)}var ht=`
+:host {
+  position:relative; display:block; width:100%; height:100%;
+  color:#eff8ff; background:#030915;
+  font:14px/1.52 "Noto Sans CJK SC","Microsoft Yahei",sans-serif;
+  --dim:#adbdce; --sea:#9debdc; --gold:#ffcf87; --line:#a7e7ff35;
+  --data:"DejaVu Sans Mono",monospace;
+  color-scheme:dark; contain:layout paint; isolation:isolate; container-type:inline-size;
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+main { height:100%; position:relative; overflow:auto; outline:0; overscroll-behavior:contain }
+.frame { min-height:620px; height:100%; position:relative; overflow:hidden }
+button,input { font:inherit; color:inherit; cursor:pointer; touch-action:manipulation }
+button { border:1px solid transparent; background:none; padding:8px 15px; border-radius:5px; min-height:39px }
+button:hover { background:#a7e7ff15 }
+button:focus-visible, input:focus-visible, canvas:focus-visible { outline:2px solid var(--gold); outline-offset:3px }
+button[aria-pressed=true] { background:#a9efe8; color:#092029; font-weight:650 }
+.scene,.veil { position:absolute; inset:0; width:100%; height:100% }
+.scene { touch-action:manipulation; cursor:crosshair }
+.veil { pointer-events:none; background:linear-gradient(90deg,#020714b3,transparent 26%,transparent 62%,#02091582),linear-gradient(0deg,#020715 0%,#020715c4 10%,transparent 28%,transparent 83%,#020714a1) }
+header,.readout,.controls,.exit,.stations,.loading { position:absolute }
+header { left:4%; top:5.1%; pointer-events:none }
+header .kicker, .small { font:11px/1.5 var(--data); letter-spacing:.16em; color:var(--sea) }
+header .kicker { display:flex; align-items:center; gap:12px }
+header svg { width:31px; height:31px }
+h1,h2,p { margin:0 }
+h1 { font:500 clamp(42px,4.3cqw,71px)/1.12 "OpenAI Sans","Arial",sans-serif; letter-spacing:-.055em; margin:14px 0 7px }
+header p { color:#d8edff; font-size:15px; letter-spacing:.14em }
+.exit { top:5%; right:4%; background:#071527a8; border-color:var(--line) }
+.exit b { color:var(--sea); font:13px var(--data); padding-left:12px }
+.stations { top:38%; left:4%; display:flex; flex-direction:column; gap:5px; align-items:flex-start; background:linear-gradient(90deg,#03101bc9,transparent); border-radius:7px }
+.stations button { display:flex; align-items:center; gap:15px; min-height:43px; color:#c4d4e5; white-space:nowrap; text-shadow:0 1px 4px #000 }
+.stations button span { font:12px var(--data); opacity:.8 }
+.stations button[aria-pressed=true] { border-left:2px solid var(--sea); border-radius:0; background:linear-gradient(90deg,#8be4df30,transparent); color:var(--sea) }
+.readout { bottom:22%; right:4%; width:clamp(245px,22cqw,325px); background:linear-gradient(120deg,#061223f5,#08192bca);
+  border:1px solid var(--line); padding:22px; border-radius:10px; box-shadow:0 18px 56px #01071133 }
+.readout .small { display:flex; justify-content:space-between; font-size:10px; letter-spacing:.12em }
+h2 { font-size:23px; margin:10px 0 7px; font-weight:550; letter-spacing:.04em }
+.tip { font-size:13px; color:#c6d6e3; min-height:3.2em; line-height:1.6 }
+.chart { margin:15px 0; padding:13px 0 7px; border-block:1px solid var(--line) }
+.chart label,.pair,.compare, .light label { display:flex; align-items:baseline; justify-content:space-between; gap:8px; color:var(--dim); font-size:13px }
+output { color:#eef9ff; font:15px/1.4 var(--data); font-variant-numeric:tabular-nums }
+.chart output,.heat { color:var(--gold) }
+.chart canvas { display:block; width:100%; height:55px; margin-top:7px; background:repeating-linear-gradient(0deg,#abcedb18 0 1px,transparent 1px 18px) }
+.pair + .pair { margin-top:6px; }
+.compare { margin-top:17px; align-items:center }
+.compare button { border-color:#89dcd86e; color:var(--sea); padding:5px 10px; min-height:35px; font-size:13px }
+.compare span { font-size:12px }
+.controls { bottom:4.2%; left:4%; right:4%; display:grid; grid-template-columns:minmax(320px,1.05fr) 1fr minmax(205px,.85fr); align-items:center; column-gap:4.5%; padding-top:19px; border-top:1px solid var(--line) }
+.filters { display:flex; gap:4px; border:1px solid var(--line); background:#08162a; border-radius:7px; padding:4px; align-items:center }
+.filters button { flex:1; padding:6px 2px; white-space:nowrap }
+.light { position:relative }
+.light label { font-size:13px; color:#c8deea }
+.light input { accent-color:var(--sea); width:100%; margin:7px 0 0; height:18px }
+.legend { font-size:12px; color:var(--dim) }
+.legend i { display:block; height:4px; border-radius:4px; margin-bottom:7px }
+.legend .albedo { background:linear-gradient(90deg,#121132,#273561,#188598,#5ed7c9,#eeffd3) }
+.legend .heat { background:linear-gradient(90deg,#131834,#422e82,#973f8a,#ee695b,#ffb85c,#fffbc7) }
+.legend .visual { background:linear-gradient(90deg,#0d1c31,#678598,#d2e8ec) }
+.legend span { color:#d7e5f3 }
+.loading { inset:0; display:grid; place-items:center; color:#bcf8ef; background:#020912eb; pointer-events:none; font-size:19px }
+@container (max-width: 970px) {
+  .readout { width:230px; padding:16px; right:3% }
+  .controls { grid-template-columns:1.2fr 1fr 1fr; gap:2.5% }
+  .stations { left:2% }
+  .stations button { gap:8px; padding:7px 11px }
+  h2 { font-size:19px }
+  .legend { font-size:11px }
+  .filters { font-size:13px }
+}
+@container (max-width: 719px) {
+  .frame { min-height:815px; display:flex; flex-direction:column; justify-content:flex-end; padding:0 4% max(14px,env(safe-area-inset-bottom)); gap:8px }
+  .veil { background:linear-gradient(0deg,#030c1b 0 30%,transparent 55%,transparent 81%,#020714b5) }
+  header { top:3%; left:5% }
+  header .kicker,.small { font-size:9px }
+  header svg { width:21px; height:21px }
+  header p { font-size:12px; letter-spacing:.06em }
+  h1 { font-size:32px; margin:4px 0 3px }
+  .exit { top:3%; padding:7px 13px; font-size:13px }
+  .exit b { display:none }
+  .readout,.controls,.stations { position:relative; width:100%; inset:auto; flex:none }
+  .stations { flex-direction:row; gap:0; background:#071629e8; justify-content:space-around; border:1px solid var(--line) }
+  .stations button { font-size:13px; padding:4px; gap:3px; justify-content:center }
+  .stations button[aria-pressed=true] { border:0; box-shadow:inset 0 -2px var(--sea) }
+  .stations button span,.readout .small,.readout h2 { display:none }
+  .readout { padding:12px; display:grid; grid-template-columns:1fr 1fr; column-gap:17px; row-gap:6px }
+  .chart { grid-row:2/4; margin:0; padding:0; border:none }
+  .tip,.compare { grid-column:1/-1; min-height:0; font-size:12px }
+  .compare { margin-top:0; justify-content:flex-start }
+  .pair + .pair { margin-top:0 }
+  .pair,.chart label { font-size:12px; gap:3px }
+  .chart canvas { height:34px; margin-top:2px }
+  output { font-size:13px }
+  .controls { grid-template-columns:1.2fr 1fr; gap:10px; padding-top:0; border:0 }
+  .filters { grid-column:1/-1 }
+  .legend { font-size:11px }
+}
+`;var gt={visual:["可见光","模拟色 · 地形明暗增强"],albedo:["反照率","模型伪色 · 0.12 至 0.90"],heat:["热平衡","伪色 100–310 K · 暗面无值"]},Mt=`
+  <style>${ht}</style>
+  <main tabindex="-1" aria-label="织女星 Vega-M1 观测">
+    <div class="frame">
+      <canvas class="scene" tabindex="0" aria-label="点取月面采样，或用方向键移动测点"></canvas>
+      <div class="veil"></div>
+      <header>
+        <div class="kicker">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="16" cy="16" r="10"/>
+            <path d="M5 17C-4 27 10 26 20 20S37 5 24 10M14 2v6m-3-3h6"/>
+            <circle cx="23" cy="27" r="1" fill="currentColor"/>
+          </svg> ATLAS DRIFT &nbsp; / &nbsp; VEGA C
+        </div>
+        <h1>Vega-M1</h1>
+        <p>冰月测温 &nbsp; / &nbsp; 虚构卫星</p>
+      </header>
+      <nav class="stations" aria-label="观测机位">
+        ${N.map((t,e)=>`<button type="button" data-view="${e}"><span>0${e+1}</span>${t.name}</button>`).join("")}
+      </nav>
+      <section class="readout" aria-label="月面数据">
+        <div class="small">TRANSECT <span class="coords"></span></div>
+        <h2></h2>
+        <p class="tip"></p>
+        <div class="chart">
+          <label>反照率剖面 <output id="albedo"></output></label>
+          <canvas class="graph" width="468" height="110" aria-label="沿测点所在纬线的反照率，金线为测点"></canvas>
+        </div>
+        <div class="pair">入射余弦 <output id="mu"></output></div>
+        <div class="pair">温度推演 <output class="heat" id="temp"></output></div>
+        <div class="compare">
+          <button type="button" class="pin">钉住样本</button>
+          <span aria-live="polite" class="delta">比较相同光照下的温差</span>
+        </div>
+      </section>
+      <footer class="controls">
+        <div class="filters" role="group" aria-label="显示模式">
+          ${Object.entries(gt).map(([t,[e]])=>`<button type="button" data-channel="${t}">${e}</button>`).join("")}
+        </div>
+        <div class="light">
+          <label for="angle">模拟光向 <output id="value"></output></label>
+          <input type="range" min="-130" max="130" step="1" id="angle">
+        </div>
+        <div class="legend"><i></i><span></span><br>织女星碎屑盘有观测依据</div>
+      </footer>
+      <div class="loading" role="status">正在建立月面剖面…</div>
+      <button type="button" class="exit">退出观测<b>ESC</b></button>
+    </div>
+  </main>`;function ut(t,{onExit:e}={}){let i=t.ownerDocument,n=i.activeElement,s=i.createElement("div"),o=s.attachShadow({mode:"open"});o.innerHTML=Mt,t.append(s);let a=p=>o.querySelector(p),l=a(".scene"),f=a(".frame"),r=l.getContext("2d"),d=a(".graph"),c=i.createElement("canvas"),m=i.createElement("canvas"),u=a("#angle"),k=new AbortController,C=(p,h,q)=>p.addEventListener(h,q,{signal:k.signal}),y=0,A="visual",b=N[0].light,[z,M]=N[0].mark,S,g,v,w,I,E,j=it(),R=!1;function $(p,h,q){if(r.save(),r.translate(p,h),r.strokeStyle=q?"#abffec":"#ffd080",r.lineWidth=1.6,r.shadowColor="#03101d",r.shadowBlur=3,r.beginPath(),r.arc(0,0,q?6:11,0,Math.PI*2),r.stroke(),!q)for(let L=0;L<4;L++)r.beginPath(),r.moveTo(0,7),r.lineTo(0,17),r.stroke(),r.rotate(Math.PI*.5);r.restore()}function P(){if(w=0,R||!S)return;let p=N[y],h=f.clientWidth,q=f.clientHeight;if(!h||!q)return;(l.width!==h||l.height!==q||!v)&&(l.width=m.width=h,l.height=m.height=q,ct(m.getContext("2d"),h,q));let L=A+":"+(A==="albedo"?"":b);E!==L&&(lt(S,A,b,c),E=L),v=dt(h,q,p);let{cx:O,cy:W,r:T}=v;r.drawImage(m,0,0),y||pt(r,h*(h<720?.8:.67),q*(h<720?.17:.195),T*.29),r.drawImage(c,O-T,W-T,T*2,T*2);let tt=Math.sqrt(1-M*M);r.beginPath(),r.setLineDash([2,6]),r.strokeStyle="#fae1b17a",r.moveTo(O-tt*T,W+M*T),r.lineTo(O+tt*T,W+M*T),r.stroke(),r.setLineDash([]),g&&$(O+T*g.x,W+T*g.y,!0),$(O+T*z,W+T*M,!1);let B=H(S,z,M,b);ft(d.getContext("2d"),S,{x:z,y:M,angle:b},d.width,d.height),a(".coords").textContent=[z,-M].map(D=>(D>=0?"+":"")+D.toFixed(2)).join("  /  "),a("h2").textContent=p.name,a(".tip").textContent=p.note,a("#albedo").textContent=B.a.toFixed(3),a("#mu").textContent=B.mu.toFixed(3),a("#temp").textContent=B.kelvin==null?"无直射":B.kelvin.toFixed(1)+" K",a(".pin").textContent=g?"清除样本":"钉住样本";let et=g?at(g.a,B.a):0;a(".delta").textContent=g?"同为直射："+(et>0?"+":"")+et.toFixed(1)+" K":"比较相同光照下的温差",u.value=String(b),a("#value").textContent=(b>0?"+":"")+b+"°",a(".legend i").className=A,a(".legend span").textContent=gt[A][1],o.querySelectorAll("[data-view]").forEach(D=>D.setAttribute("aria-pressed",String(+D.dataset.view===y))),o.querySelectorAll("[data-channel]").forEach(D=>D.setAttribute("aria-pressed",String(D.dataset.channel===A))),a(".loading").hidden=!0,s.dataset.rendered=[y,A,b,z,M].join(":")}function F(){!w&&!R&&(w=requestAnimationFrame(P))}function G(p,h){p*p+h*h>1||(z=p,M=h,F())}function K(){if(R)return;R=!0,k.abort(),Q.disconnect(),cancelAnimationFrame(w),clearTimeout(I),j?.return(),S=j=void 0,l.width=c.width=m.width=0;let p=i.activeElement===s;s.remove(),p&&n?.isConnected&&n.focus({preventScroll:!0})}function U(){R||(K(),e?.({id:Y,route:ot}))}let Q=new ResizeObserver(F);Q.observe(f),C(a(".exit"),"click",U),C(u,"input",()=>{b=Number(u.value),F()}),C(a(".pin"),"click",()=>{S&&(g=g?null:H(S,z,M,b),F())}),C(l,"click",p=>{if(!v)return;let h=l.getBoundingClientRect();G(((p.clientX-h.left)*l.width/h.width-v.cx)/v.r,((p.clientY-h.top)*l.height/h.height-v.cy)/v.r)}),C(o,"keydown",p=>{if(p.stopPropagation(),p.key==="Escape"){p.preventDefault(),U();return}if(p.target!==l||!p.key.startsWith("Arrow"))return;p.preventDefault();let h=p.shiftKey?.06:.01;G(z+(p.key==="ArrowRight"?h:p.key==="ArrowLeft"?-h:0),M+(p.key==="ArrowDown"?h:p.key==="ArrowUp"?-h:0))});for(let p of o.querySelectorAll("[data-view]"))C(p,"click",()=>{y=+p.dataset.view,b=N[y].light,[z,M]=N[y].mark,F()});for(let p of o.querySelectorAll("[data-channel]"))C(p,"click",()=>{A=p.dataset.channel,F()});function V(){let p=j.next();if(!p.done){I=setTimeout(V,0);return}S=p.value,j=void 0,c.width=c.height=S.size,F()}return a("main").focus({preventScroll:!0}),I=setTimeout(V,0),{destroy:K,exit:U}}var _=document.querySelector("#launch");function mt(){_.hidden=!0,ut(document.querySelector("#mount"),{onExit:()=>{_.hidden=!1,_.focus()}})}_.addEventListener("click",mt);mt();})();
+</script></body></html>
