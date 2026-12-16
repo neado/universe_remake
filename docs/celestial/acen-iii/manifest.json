@@ -1,0 +1,83 @@
+{
+  "target": "acen-iii",
+  "route": "atlas-orbit:acen-iii",
+  "parentId": "alpha-cen-ab",
+  "kind": "actual canvas component render; not native in-game, astronomical or device capture",
+  "provenance": "fictional target; modeled visual analog",
+  "resolution": {
+    "width": 1280,
+    "height": 720
+  },
+  "workBranch": "atlas/dot-work/acen-iii/dot-atlas-orbit-73e9/slot-6",
+  "claimedBase": "e922ede603b417fd64eebad4d2e659b00566bafdb38081ad1c800c1092cf21df",
+  "ledgerCommit": "77b772dfd1ace1a4cfa323da5efeeff5a2261b9ac144db5ab772c00dc7e12173",
+  "renderer": {
+    "path": "src/celestial-observers/acen-iii/index.js",
+    "sha256": "b194e23a5d323c4369570c38f1ca0a5ea47d8982984c8d9615facfb2241a4e5f",
+    "backend": "@napi-rs/canvas 0.1.100",
+    "encoding": "original WebP quality argument 91"
+  },
+  "proof": {
+    "numericAndPixels": "3 passed",
+    "nativeEntry": "not run: shared route is not wired by this candidate",
+    "previewBrowserInteraction": "not tested on the isolated cloud shell; controls provided"
+  },
+  "evidence": [
+    {
+      "id": "approach",
+      "label": "远距接近与条带母星",
+      "path": "evidence/approach.webp",
+      "sha256": "9630e335281f64f8d3c3cd97bfb767002c7d97443b2197a13951b3eb7d0d18d7",
+      "bytes": 58608
+    },
+    {
+      "id": "basin",
+      "label": "多环撞击盆地",
+      "path": "evidence/basin.webp",
+      "sha256": "a00a3886577e17712e0f917a6dad21bd759e2a61ce53c087d18ee7862b13a815",
+      "bytes": 45998
+    },
+    {
+      "id": "terminator",
+      "label": "低角度晨昏线",
+      "path": "evidence/terminator.webp",
+      "sha256": "32d8e3ea100f3edb99ad2a7fe6c1443bc9a599807e8fac9ad9579431d05eab90",
+      "bytes": 41752
+    },
+    {
+      "id": "antipodes",
+      "label": "背面半球",
+      "path": "evidence/antipodes.webp",
+      "sha256": "b28dc9c6242da4b8ca18225b2bb8b2cdfa0a906320407e553d880a17a512c264",
+      "bytes": 42734
+    },
+    {
+      "id": "companion-light",
+      "label": "伴星侧光",
+      "path": "evidence/companion-light.webp",
+      "sha256": "42c85a537482ce8b8f6db435bb673902299555016fe1f76fe160015a3463e60b",
+      "bytes": 39716
+    },
+    {
+      "id": "relief",
+      "label": "撞击地貌伪彩",
+      "path": "evidence/relief.webp",
+      "sha256": "152ef48f0887f400f68bff7a2a33fb6ca0ac296a49989a1769db8e3d8b6a8d5d",
+      "bytes": 44458
+    },
+    {
+      "id": "polar",
+      "label": "南极巡视",
+      "path": "evidence/polar.webp",
+      "sha256": "e7801e440a123f42b54981de9b5fea701f2a03ca535e4e00691eba53cf587fc1",
+      "bytes": 46754
+    },
+    {
+      "id": "recession",
+      "label": "远离合相",
+      "path": "evidence/recession.webp",
+      "sha256": "0f080a4aec4a84089a5fcb155066e286a29bbfe7183378f11b461e87a6e02530",
+      "bytes": 52892
+    }
+  ]
+}
