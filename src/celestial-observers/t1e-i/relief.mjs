@@ -22,135 +22,147 @@ function noiseLayer(values, width, height, nx, ny, amplitude, rand) {
   }
 }
 
-// The asymmetric double basin and two grooves are fixed geological landmarks.
-export function makeRelief(width = 1024) {
+export const common = {tau,clamp,smooth,lerp};
+
+// One body-fixed radial displacement field. In addition to height, store a
+// separate albedo mask: impact rays should *not* become raised wheel spokes.
+export function makeRelief(width = 2048) {
   const height = width / 2, size = width * height;
   const h = new Float32Array(size), dust = new Float32Array(size);
+  const ridge = new Float32Array(size), grit = new Float32Array(size);
   const rand = sequence(0x1e105);
-  for (let i = 0; i < 8; i++) {
-    noiseLayer(h, width, height, 6 << i, 3 << i, .088 * .62 ** i, rand);
-    noiseLayer(dust, width, height, 8 << i, 4 << i, .26 * .88 ** i, rand);
+  for (let i=0; i<9; i++) {
+    noiseLayer(h,width,height,5<<i,3<<i,.054 * .56**i,rand);
+    noiseLayer(ridge,width,height,11<<i,6<<i,.67 * .67**i,rand);
+    noiseLayer(dust,width,height,8<<i,4<<i,.37 * .78**i,rand);
+    if (i>=4) noiseLayer(grit,width,height,8<<i,4<<i,.85 * .72**(i-4),rand);
   }
-  function impact(lon, lat, radius, depth, seed) {
-    const cx = (lon + 180) * width / 360, cy = (90 - lat) * width / 360;
-    const r = radius * width / 360, squash = Math.max(.16, Math.cos(lat * tau / 360));
-    const extent = Math.ceil(1.7 * r);
-    for (let y = Math.max(0, Math.floor(cy) - extent); y <= Math.min(height - 1, Math.ceil(cy) + extent); y++) {
-      const dx = Math.ceil(extent / squash);
-      for (let x = Math.floor(cx) - dx; x <= Math.ceil(cx) + dx; x++) {
-        const i = y * width + wrap(x, width), u = (x-cx) * squash / r, v = (y-cy) / r;
-        const dist = Math.sqrt(u * u + v * v);
-        if (dist > 1.65) continue;
-        const a = Math.atan2(v,u);
-        const d = dist * (1 + .027 * Math.sin(5*a+seed) + .018 * Math.sin(11*a-seed) + .035 * dust[i]);
-        const bowl = smooth(clamp((1-d)/.43)), crest = Math.exp(-sq((d-1)/.1));
-        const peak = radius > 6 ? .38 * Math.exp(-sq(d/.17)) : 0;
-        const ejecta = Math.max(0, Math.sin(a*27+seed)*.6 + Math.cos(51*a+seed)*.4)
-          * Math.exp(-sq((d-1.15)/.24));
-        h[i] += depth * (-bowl + .34*crest + peak + .08*ejecta);
-        dust[i] += .26 * crest - .26 * bowl + .23 * ejecta;
-      }
-    }
-  }
-  impact(-15, 8, 20, .074, 4);
-  impact(10, -5, 11, .051, 8);
-  impact(117, -18, 25, .079, 3);
-  impact(-136, 34, 15, .05, 3);
-  for (let i=0; i<1550; i++) {
-    const radius = .38 + rand() ** 5 * (i<150 ? 7.5 : 2);
-    const lon = 360 * rand() - 180, lat = Math.asin(rand()*2 - 1) * 360 / tau;
-    if (Math.abs(lon+9) < 31 && Math.abs(lat) < 22 && radius > 4) continue;
-    impact(lon, lat, radius, radius * (.002 + rand() * .002), rand()*tau);
-  }
+  // Broad folded terrain, bright scarps and low-angle faults. Connect across
+  // the dateline, and taper towards the poles to avoid singular derivatives.
   for(let y=0; y<height; y++) {
-    const lat = Math.PI * (.5 - y/height), fade = smooth(clamp(Math.cos(lat) * 5));
+    const lat = Math.PI*(.5-y/height);
     for(let x=0; x<width; x++) {
-      const i = y*width+x, lon = tau * (x/width-.5);
-      const f = lat + .49 - .41*Math.sin(2*lon-1) + .028*Math.sin(9*lon) + dust[i]*.024;
-      h[i] = fade * (h[i] - .015*Math.exp(-sq(f/.028)) - .007*Math.exp(-sq((f-.085)/.016)));
-      dust[i] = fade * dust[i];
+      const i = y*width+x, lon = tau*(x/width-.5);
+      const z = Math.abs(ridge[i]+.17*dust[i]);
+      const f = lat+.72-.26*Math.sin(2*lon-1)+.032*Math.sin(8*lon)+ridge[i]*.055;
+      h[i] += .0031/(1+z*19) + .0016*grit[i] - .013*Math.exp(-sq(f/.034)) - .006*Math.exp(-sq((f-.09)/.016));
+      dust[i] += .21*grit[i] + .22*ridge[i]-.15 - .3*Math.exp(-sq(f/.042));
     }
   }
-  const east = new Float32Array(size), north = new Float32Array(size);
-  for(let y=1; y<height-1; y++) {
-    const scale = width / (2 * tau), lat = Math.PI*(.5-y/height);
-    for(let x=0; x<width; x++) {
-      const i = y*width+x;
-      east[i] = clamp((h[y*width + (x+1)%width] - h[y*width + (x+width-1)%width]) *
-        scale / Math.max(.25,Math.cos(lat)), -2, 2);
-      north[i] = clamp((h[i-width] - h[i+width])*scale, -2, 2);
-    }
-  }
-  return {width, height, h, dust, east, north};
-}
 
-// Interpolate slopes as well as altitude, so a close pass has no block seams.
-function sample(field,i,j,off,u,v){
-  return lerp(lerp(field[i],field[j],u),lerp(field[i+off],field[j+off],u),v);
-}
-const ramp = [[11,25,59],[20,77,128],[42,159,178],[144,222,196],[246,213,133],[252,121,81]];
-function tint(data, index, t, lum) {
-  const c = clamp(t,0,.9999)*(ramp.length-1), a = Math.floor(c);
-  for(let j=0; j<3; j++) data[index+j] = lum * lerp(ramp[a][j], ramp[a+1][j], c-a);
-}
-
-// Inverse orthographic projection; samples in body coordinates, not screen space.
-// The rough silhouette and exaggerated tri-axial aspect are illustrative.
-export function drawRock(ctx, surface, {x, y, r, longitude, light, channel, rectangular}) {
-  const {width: w, height: h, east, north, dust, h: relief} = surface;
-  const rx = r*1.13, ry = r*(rectangular ? .565 : .91);
-  const left = Math.max(0, Math.floor(x-rx*1.12)), top = Math.max(0, Math.floor(y-ry*1.12));
-  const outW = Math.min(ctx.canvas.width-left, Math.ceil(rx*2.24));
-  const outH = Math.min(ctx.canvas.height-top, Math.ceil(ry*2.24));
-  const img = ctx.getImageData(left,top,outW,outH), a=img.data;
-  const sx = Math.sin(light*tau/360)*.96, sy=.28, sz=Math.cos(light*tau/360)*.96;
-  const origin = longitude / 360 + .5;
-  for(let row = 0; row<outH; row++) {
-    const v = (y-top-row)/ry;
-    for(let col=0; col<outW; col++) {
-      const u = (left+col-x)/rx, k = (row*outW+col)*4;
-      let lat, lon, px, py, pz;
-      if (rectangular) {
-        if (Math.abs(u)>1 || Math.abs(v)>1) continue;
-        lat=v*Math.PI*.5; lon=u*Math.PI;
-        px = Math.sin(lon)*Math.cos(lat); py=Math.sin(lat); pz=Math.cos(lon)*Math.cos(lat);
-      } else {
-        const d=u*u+v*v;
-        if(d>1.21) continue;
-        const az = Math.atan2(v,u);
-        const edge = 1 + d * (.028*Math.cos(3*az+.011*longitude) + .026*Math.sin(5*az+.006*longitude)
-          + .013*Math.cos(9*az-.019*longitude) + .004*Math.sin(41*az) + .002*Math.sin(103*az));
-        if (d>=edge*edge) continue;
-        px=u/edge; py=v/edge; pz=Math.sqrt(1-px*px-py*py);
-        lat=Math.asin(py); lon=Math.atan2(px,pz);
+  function impact(lon,lat,radius,depth) {
+    const cx=(lon+180)*width/360, cy=(90-lat)*width/360;
+    const r=radius*width/360, squash=Math.max(.19, Math.cos(lat*tau/360));
+    const large=radius>8, young=lon===10&&lat===-5, fresh=radius>4 || rand()>.89;
+    const seed=rand()*tau, extent=Math.ceil(r*(fresh?3.4:1.8));
+    const dx=Math.min(width/2-1,Math.ceil(extent/squash));
+    const ref=h[clamp(Math.floor(cy),0,height-1)*width+wrap(Math.round(cx),width)];
+    const rayStrength=fresh?.42+.55*rand():.03;
+    const rays=new Float32Array(720);
+    if (fresh) {
+      for(let t=0;t<23;t++) {
+        const p=Math.floor(rand()*720), falloff=1.5+rand()*11, scale=rand();
+        for(let j=-23;j<=23;j++)rays[wrap(p+j,720)]+=scale*Math.exp(-sq(j/falloff));
       }
-      const xx = w * (origin+lon/tau+1) % w, yy = clamp(h*(.5-lat/Math.PI),0,h-1);
-      const row0 = Math.floor(yy), col0 = Math.floor(xx);
-      const i = row0*w+col0, j = col0===w-1 ? i+1-w : i+1;
-      const off = row0===h-1 ? 0 : w, fx=xx-col0, fy=yy-row0;
-      const altitude=sample(relief,i,j,off,fx,fy);
-      const cl=Math.cos(lon), sl=Math.sin(lon), cz=Math.cos(lat);
-      const de=sample(east,i,j,off,fx,fy)*.72, dn=sample(north,i,j,off,fx,fy)*.72;
-      const length=Math.sqrt(1+de*de+dn*dn);
-      const lx=px-cl*de+sl*py*dn, ly=py-cz*dn, lz=pz+sl*de+cl*py*dn;
-      const rawIncidence=(lx*sx + ly*sy + lz*sz)/length, sunward=px*sx+py*sy+pz*sz;
-      const incidence=Math.max(0,rawIncidence) * smooth(clamp((sunward+.085)/.17));
-      const shade = .85 + .19 * sample(dust,i,j,off,fx,fy) + clamp(altitude*1.45,-.16,.14);
-      if(channel==='relief'||rectangular){
-        const elevation = altitude*5.3+.51;
-        const isoline = Math.abs((altitude*52+30)%1 - .5)<.047 ? .73 : 1;
-        tint(a,k, elevation, isoline * (.78 + .30*clamp((.7*dn-.65*de+.6)/length,-1,1)));
-      } else if (channel==='sun') {
-        tint(a,k,incidence,.73+.26*shade);
-      } else {
-        const direct = Math.sqrt(incidence) * shade, fill = (.55+.4*(1-pz)+.26*lx)*shade;
-        const bounce = Math.max(0, lx*.85+ly*.3+lz*.05)/length;
-        a[k] = 248*direct + 19*fill + 6*bounce;
-        a[k+1] = 199*direct + 27*fill + 17*bounce;
-        a[k+2] = 158*direct + 44*fill + 34*bounce;
+    }
+    for (let y=Math.max(0,Math.floor(cy)-extent);y<=Math.min(height-1,Math.ceil(cy)+extent);y++) {
+      const v=(y-cy)/r;
+      for(let x=Math.floor(cx)-dx; x<=Math.ceil(cx)+dx; x++) {
+        const u=(x-cx)*squash/r, d2=u*u+v*v;
+        if (d2>(fresh?11.5:3.16))continue;
+        const i=y*width+wrap(x,width);
+        const a=Math.atan2(v,u), dz=ridge[i], gr=grit[i];
+        // Old multi-ring basins retain scalloped walls, slump terraces,
+        // interrupted breaches and ragged uplift. Not geodetic data.
+        const wobble=.026*Math.sin(a*5+seed)+.022*Math.sin(9*a)+.052*dz+.01*gr;
+        const d = Math.sqrt(d2)*(1+wobble*(young?.38:1));
+        const walls=smooth(clamp((d-.50)/.5)), crest=Math.exp(-sq((d-1)/.076));
+        const fall=Math.exp(-Math.max(0,d-1)*5.1);
+        const inner=smooth(clamp((1.1-d)/.6));
+        const rayIndex=(a/tau+.5)*720+dz*3+gr*.8;
+        const fan=rays[wrap(Math.floor(rayIndex),720)];
+        const blanket=fall*clamp((d-1)*12);
+        const raysMask=fan*rayStrength*clamp((d-.91)*13)*clamp(1.55-d*.48);
+        if(d<1.65) {
+          const uplift=large&&!young ? .69*Math.exp(-sq((d+.012-.091*dz-.016*gr)/.16)) : 0;
+          const slumps=large&&!young ? .034*Math.sin(d*63+9*dz+2*gr+1.4*Math.sin(9*a))*Math.exp(-sq((d-.83)/.21)) : 0;
+          const scarp=large ? .19*dz+.065*gr+.077*Math.sin(19*a+seed+3*dz) : .07*gr;
+          const shelf=large ? smooth(clamp((d-.24)/.38)) : clamp(d);
+          const bowl=large ? 1-walls : 1-smooth(clamp(d));
+          h[i] = lerp(h[i],ref+gr*.00165,inner*(large?.88:.32))
+            + depth*(-(young?1.05:.86)*bowl+uplift+slumps + (young?.41:.27)*crest+.14*blanket
+            + scarp*(.9*crest+.39*inner*shelf+.31*blanket)+.041*fan*blanket);
+          dust[i]=lerp(dust[i],-.58+.27*gr,.78*inner)+.24*crest+.22*blanket+.26*uplift+scarp*.55*crest;
+        }
+        dust[i]+=raysMask*(.77+gr*.5+dz*.2);
+        if(young)dust[i]+=.57*crest+.43*blanket;
       }
-      a[k+3]=255;
     }
   }
-  ctx.putImageData(img,left,top);
+  // The two overlapping impacts are the near-side landmark. Secondary
+  // craters are deposited after the primary so they cut through the rim.
+  impact(-15,8,20,.058);
+  impact(10,-5,11,.044);
+  impact(117,-18,25,.066);
+  impact(-136,34,15,.05);
+  for(let i=0;i<13400;i++) {
+    const r=(i<95?5.2:i<800?2.45:i<3100?1.15:.46)*(.21+.79*rand()**3);
+    const lon=360*rand()-180, lat=Math.asin(2*rand()-1)*360/tau;
+    if(Math.abs(lon+10)<29&&Math.abs(lat)<21&&r>1.65)continue;
+    if(Math.hypot(lon+15,lat-8)<10 && r>.8)continue;
+    if(Math.abs(lon-117)<21&&Math.abs(lat+18)<21&&r>3.8)continue;
+    impact(lon,lat,r,r*(.0017+rand()*.0026));
+  }
+  // Breach, inner satellites and a young ray crater on the southeast wall.
+  impact(-20,10,2.8,.012); impact(1,18,3.25,.013);
+  impact(-27,-1,2.15,.011); impact(-25.2,-2.8,1.22,.008);
+  impact(13,-13,3.4,.015); impact(-37,-9,5.1,.022);
+  impact(-9,31,7,.026); impact(-6,32,2,.01);
+
+  // Narrow rays from the youngest exposed deposit. Fade with distance and
+  // break them up with the same roughness map as the underlying terrain.
+  for(let y=0;y<height;y++){
+    const v=(90-y*360/width)-8;
+    for(let x=0;x<width;x++){
+      const u=x*360/width-165, r=Math.sqrt(u*u+v*v), i=y*width+x;
+      if(r>72)continue;
+      const du=u-25,dv=v+13, d2=Math.sqrt(du*du+dv*dv);
+      if(d2<43 && d2>7){
+        const a=Math.atan2(dv,du)+.019*ridge[i]+.009*grit[i];
+        const line=Math.cos(11*a+2.3*Math.sin(7*a))+.47*Math.sin(38*a)+.5*Math.cos(61*a);
+        dust[i]+=clamp((43-d2)/31)*clamp((d2-7)*.29)*(.11+1.05*clamp(line-.56))*(1+.5*grit[i]);
+      }
+      const noise=ridge[i]+.25*grit[i];
+      // The primary's dark, smooth central plain and bright melt fragments.
+      if(r<18){
+        const fade=1-smooth(clamp((r+noise*2-12)/6));
+        dust[i]-=.36*fade;
+        h[i]-=.0012*grit[i]*fade;
+      }
+      if(r>16){
+        const a=Math.atan2(v,u)+.023*noise;
+        const ray=Math.cos(17*a+1.43*Math.sin(6*a))+Math.sin(41*a+Math.cos(19*a))*.62+.31*Math.sin(153*a);
+        const f=clamp((r-17)/7)*clamp((72-r)/47);
+        dust[i]+=f*(.19+.81*clamp(ray-.53))*(.82+.48*grit[i]);
+      }
+    }
+  }
+  const east=new Float32Array(size), north=new Float32Array(size);
+  for(let y=0;y<height;y++){
+    const fade=smooth(clamp(Math.sin(y*Math.PI/(height-1))*5));
+    for(let x=0;x<width;x++){
+      const i=y*width+x;
+      h[i]*=fade;
+      dust[i]=clamp(dust[i]*fade,-.8,1);
+    }
+  }
+  for(let y=1;y<height-1;y++){
+    const scale=width/(2*tau), lat=Math.PI*(.5-y/height);
+    for(let x=0;x<width;x++){
+      const i=y*width+x;
+      east[i]=clamp((h[y*width+(x+1)%width]-h[y*width+(x+width-1)%width])*scale/Math.max(.2,Math.cos(lat)),-2,2);
+      north[i]=clamp((h[i-width]-h[i+width])*scale,-2,2);
+    }
+  }
+  return {width,height,h,dust,east,north};
 }

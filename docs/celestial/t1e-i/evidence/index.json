@@ -9,22 +9,38 @@
     "moonId": "t1e-i"
   },
   "kind": "component only / Chromium / narrow viewport is not a phone",
-  "browser": "138.0.7204.0",
+  "browser": "158.0.8127.0",
   "build": {
-    "sha256": "e669911d1c0649d0d7eb7bf69e1d044607f807fe7c5c707879529c734811d31d",
+    "sha256": "c11de929f7608e6ab640a1f0853fc71248c1c66957946c95e81c901bdaba0b3b",
     "method": "SHA-256 of exact module and harness bytes concatenated in listed order, no separators",
     "inputs": [
       {
         "path": "src/celestial-observers/t1e-i/index.mjs",
-        "sha256": "bcec71f89ce59fc37e2b94f5e1bc2dcb12b663d1280c74fe28461e85f35d718d"
+        "sha256": "749c6c2cd8d627701ecddb967f0c686df2654138fd141ab0d495c2b6caec26a0"
       },
       {
         "path": "src/celestial-observers/t1e-i/relief.mjs",
-        "sha256": "c99a1e997a105a449a13fa6be3acece92fc0e17ebab73823ad06bbfc682907b9"
+        "sha256": "210d04e2bc90e34b5a9426a06ee124389d2d2b9d37fac0dcdb988bcfbd7b839b"
       },
       {
         "path": "src/celestial-observers/t1e-i/scene.mjs",
-        "sha256": "a7fa7fde7f56d17a9789335218abcbc23aa0745bce2ce8a60f9bc12404df4e0e"
+        "sha256": "77799805839c4dbb6aaa9876b8ed2807f4b94d94ac95dfb424599c3a39c9e908"
+      },
+      {
+        "path": "src/celestial-observers/t1e-i/prepare.mjs",
+        "sha256": "a8121a6bad7bb891a75bcb20b7263ea662edd15c9cee4cd4055dcd582630f112"
+      },
+      {
+        "path": "src/celestial-observers/t1e-i/sky.mjs",
+        "sha256": "d4153a48538e072608c268764701e8f86aae8b03977b250dd1800f7d1dc12a14"
+      },
+      {
+        "path": "src/celestial-observers/t1e-i/terrain.mjs",
+        "sha256": "91320850c698812e6e10f4c7bf809e0a72ff2bbc08995ccea22d7722f6b0b069"
+      },
+      {
+        "path": "src/celestial-observers/t1e-i/fallback.mjs",
+        "sha256": "770aa8d25a47a618ddbb05798526423e5a576def33417fc722b24b7aa0c10497"
       },
       {
         "path": "tools/celestial-tests/t1e-i/preview.html",
@@ -36,68 +52,112 @@
     {
       "file": "01-eos.jpg",
       "description": "目视全貌，母星与双坑同框",
-      "sha256": "598c928f39d192464462d670f472d86ebaf01f33f1115ed920a809028a7aa9b4",
-      "bytes": 152273,
+      "engine": "mesh",
+      "hud": false,
+      "sha256": "9a05ce5edee9b99a63ba5c9021446ed9ee601474a6561db4aaee94575ab28ad2",
+      "bytes": 334476,
       "state": {
         "view": "image",
-        "light": -47,
-        "longitude": -1,
-        "zoom": 1,
+        "light": -73,
+        "longitude": 13,
+        "zoom": 1.3,
         "percent": 34
       },
-      "width": 1360,
-      "height": 820
+      "width": 1600,
+      "height": 900
     },
     {
       "file": "02-saddle.jpg",
       "description": "双坑边缘与鞍部，掠射光近察",
-      "sha256": "8dd0579d7576f430598cbfc11ab738961a3e92e686f21ffe86f2d255c13f38d1",
-      "bytes": 179243,
+      "engine": "mesh",
+      "hud": false,
+      "sha256": "5058e187da8d41b35b005680f8e1ef0fbc416051a609e6b0db290c71857b3e40",
+      "bytes": 411376,
       "state": {
-        "view": "image",
-        "light": -76,
-        "longitude": -12,
-        "zoom": 2.15,
+        "view": "flyby",
+        "light": -78,
+        "longitude": 1,
+        "zoom": 2.05,
         "percent": 34
       },
-      "width": 1360,
-      "height": 820
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "09-scarp.jpg",
+      "description": "掠地模式 · 背面掠光山脊与孤坑",
+      "engine": "mesh",
+      "hud": true,
+      "sha256": "2102911067bf65888f3e85d1ea99ae512fa75319500cd8ac84d4311c175141ad",
+      "bytes": 353367,
+      "state": {
+        "view": "flyby",
+        "light": 62,
+        "longitude": 122,
+        "zoom": 1.75,
+        "percent": 34
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "10-eyewall.jpg",
+      "description": "目视模式 · 反向照明下的年轻坑缘与射纹",
+      "engine": "mesh",
+      "hud": true,
+      "sha256": "65f8a90f7a90888bb7816121b6567b31e4b8064e44501347d3b4dfaade0924a3",
+      "bytes": 389382,
+      "state": {
+        "view": "image",
+        "light": 64,
+        "longitude": -19,
+        "zoom": 1.7,
+        "percent": 34
+      },
+      "width": 1600,
+      "height": 900
     },
     {
       "file": "03-far-basin.jpg",
       "description": "背面孤坑的相对高程与等值线",
-      "sha256": "ac1e96f9121d07246cd1bb605f9ff8f17c58bdc13e600b93f8496e3f409373fb",
-      "bytes": 189343,
+      "engine": "mesh",
+      "hud": true,
+      "sha256": "0fa401828a8ed2810dc32c4dd1ca7c5d5fcfd92a2dc2a26da103682dc352e420",
+      "bytes": 318924,
       "state": {
         "view": "relief",
-        "light": -76,
+        "light": 64,
         "longitude": 117,
         "zoom": 1.2,
         "percent": 34
       },
-      "width": 1360,
-      "height": 820
+      "width": 1600,
+      "height": 900
     },
     {
       "file": "04-map.jpg",
       "description": "全域展开，南部双沟与多个撞击坑",
-      "sha256": "fce7701641b6634909e773d6d7ccbb061ec9e27048e6ef2716bae0e55297629b",
-      "bytes": 218856,
+      "engine": "map",
+      "hud": true,
+      "sha256": "79c7bf3663236b4d1cb593511d88c95a1ba4b2022b45f2f30f0bd41113c894f5",
+      "bytes": 357487,
       "state": {
         "view": "map",
-        "light": -76,
+        "light": 64,
         "longitude": 12,
         "zoom": 1.2,
         "percent": 34
       },
-      "width": 1360,
-      "height": 820
+      "width": 1600,
+      "height": 900
     },
     {
       "file": "05-incidence.jpg",
       "description": "坡面入射权重，假色而非温度",
-      "sha256": "1c7f9f7d3ff8c52c9316ea674a662a8137bc5e343823985e1e36dd7ad36bea5a",
-      "bytes": 151705,
+      "engine": "mesh",
+      "hud": true,
+      "sha256": "3dc968beb73af2403a06e5364e20683559170800ed17fc249079eb5497bb6e52",
+      "bytes": 291162,
       "state": {
         "view": "sun",
         "light": 68,
@@ -105,14 +165,16 @@
         "zoom": 0.9,
         "percent": 34
       },
-      "width": 1360,
-      "height": 820
+      "width": 1600,
+      "height": 900
     },
     {
       "file": "06-trial.jpg",
       "description": "卫星轨道试算，半径超出顺行参考外缘",
-      "sha256": "076dfe3e1bddf34a641cf64930fefbff9d58628ec8dda889f0b314b4c0fb7014",
-      "bytes": 111306,
+      "engine": "diagram",
+      "hud": true,
+      "sha256": "8bf40c53f982421d25426cf743e163f40fea200c39d32b08ee69191657bad54b",
+      "bytes": 249699,
       "state": {
         "view": "orbit",
         "light": 68,
@@ -120,29 +182,33 @@
         "zoom": 0.9,
         "percent": 52
       },
-      "width": 1360,
-      "height": 820
+      "width": 1600,
+      "height": 900
     },
     {
       "file": "07-limb.jpg",
       "description": "拖转至西侧，暖色窄光缘",
-      "sha256": "1cd4af60cc44f8688925da8548ae31b104f71e5b7722117ff72edb6bbff96d04",
-      "bytes": 132756,
+      "engine": "mesh",
+      "hud": true,
+      "sha256": "1fe163860d4f2671613c3d29eae40e9397aff5fc29947bb69eb5f254f5bbb94c",
+      "bytes": 266681,
       "state": {
         "view": "image",
         "light": 123,
-        "longitude": -80,
+        "longitude": -66,
         "zoom": 1.1,
         "percent": 34
       },
-      "width": 1360,
-      "height": 820
+      "width": 1600,
+      "height": 900
     },
     {
       "file": "08-portrait.jpg",
       "description": "窄屏触控模拟，双坑地形对照",
-      "sha256": "1fc19b17cba9ae2375f3e14bf78feb7746eb670ccc18ed1b3c2b755a9cab97e7",
-      "bytes": 77358,
+      "engine": "mesh",
+      "hud": true,
+      "sha256": "521e88f08eb21566eca9d95d6fba97d16223dc6c3610128fca36be5661536cab",
+      "bytes": 95720,
       "state": {
         "view": "relief",
         "light": 123,
@@ -160,6 +226,8 @@
     "model limits",
     "enter + controls + record + exit + restore",
     "drag + keyboard + touch emulation + Escape",
+    "hover + clean mode + canvas return + H + touch restore",
+    "oblique flyby + relief + sun + chart + cylindrical map; mesh path verified",
     "visible controls fit viewport; no page errors"
   ],
   "nativeIntegration": "not tested by this harness"

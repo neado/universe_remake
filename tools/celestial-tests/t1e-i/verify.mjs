@@ -13,7 +13,8 @@ import {makeRelief} from '../../../src/celestial-observers/t1e-i/relief.mjs';
 const root=fileURLToPath(new URL('../../../',import.meta.url));
 const prefix='src/celestial-observers/t1e-i/';
 const entry='tools/celestial-tests/t1e-i/preview.html';
-const paths=[prefix+'index.mjs',prefix+'relief.mjs',prefix+'scene.mjs',entry];
+const paths=['index','relief','scene','prepare','sky','terrain','fallback'].map(name=>prefix+name+'.mjs');
+paths.push(entry);
 const dest=root+'docs/celestial/t1e-i/evidence/';
 const capture=process.argv.includes('--capture');
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -34,7 +35,10 @@ const a=makeRelief(256), b=makeRelief(256);
 assert.deepEqual(a.h,b.h);
 for(const data of [a.h,a.east,a.north,a.dust])assert.ok(data.every(Number.isFinite));
 
-const {chromium}=createRequire(import.meta.url)('playwright');
+const require=createRequire(import.meta.url);
+let playwright;
+try {playwright=require('playwright-core');} catch {playwright=require('playwright');}
+const {chromium}=playwright;
 const server=createServer((req,res)=>{
   const bytes=sources.get(req.url);
   if(!bytes){res.writeHead(404);res.end();return;}
@@ -46,7 +50,7 @@ let browser;
 const screenshots=[],errors=[];
 try {
   browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined});
-  const page=await browser.newPage({viewport:{width:1360,height:820},deviceScaleFactor:1,hasTouch:true});
+  const page=await browser.newPage({viewport:{width:1600,height:900},deviceScaleFactor:1,hasTouch:true});
   page.setDefaultTimeout(180000);
   page.on('pageerror',e=>{console.error(e);errors.push(e.message);});
   page.on('requestfailed',req=>errors.push(req.url()));
@@ -59,7 +63,7 @@ try {
     const n=document.querySelector('[data-observer="t1e-i"]');
     if(!n?.dataset.rendered)return false;
     const r=n.shadowRoot,s=JSON.parse(n.dataset.rendered);
-    return r.querySelector('[aria-pressed="true"]').dataset.view===s.view&&[...r.querySelectorAll('input')].every(i=>s[i.dataset.key]===+i.value);
+    return r.querySelector('canvas').width===innerWidth&&r.querySelector('canvas').height===innerHeight&&r.querySelector('[aria-pressed="true"]').dataset.view===s.view&&[...r.querySelectorAll('input')].every(i=>s[i.dataset.key]===+i.value);
   });
   const snapshot=async()=>{await rendered();return JSON.parse(await viewer.getAttribute('data-rendered'));};
   async function adjust(key,value) {
@@ -79,17 +83,31 @@ try {
       }).map(el=>el.textContent||el.dataset.key);
     });
     assert.deepEqual(overflow,[]);
-    const bytes=await page.screenshot({type:'jpeg',quality:92,scale:'css'});
+    const engine=await canvas.getAttribute('data-engine');
+    assert.equal(engine,state.view==='map'?'map':state.view==='orbit'?'diagram':'mesh');
+    const hud=await viewer.locator('nav').isVisible();
+    if (hud) await canvas.click({position:{x:2,y:2}});
+    const bytes=await page.screenshot({type:'jpeg',quality:95,scale:'css'});
     assert.ok(bytes.length>12500,'empty screenshot');
     if(capture){await mkdir(dest,{recursive:true});await writeFile(dest+file,bytes);}
-    screenshots.push({file,description,sha256:digest(bytes),bytes:bytes.length,state,...page.viewportSize()});
+    screenshots.push({file,description,engine,hud,sha256:digest(bytes),bytes:bytes.length,state,...page.viewportSize()});
     console.log(file,bytes.length);
   }
   await launch.click();
-  assert.deepEqual(await snapshot(),{view:'image',light:-47,longitude:-1,zoom:1,percent:34});
+  assert.deepEqual(await snapshot(),{view:'image',light:-73,longitude:13,zoom:1.3,percent:34});
+  const clean=page.locator('.clean');
+  await clean.hover(); await clean.click(); assert.equal(await viewer.locator('nav').isVisible(),false);
   await record('01-eos.jpg','目视全貌，母星与双坑同框');
-  await adjust('longitude',-12);await adjust('zoom',2.15);await adjust('light',-76);
+  await canvas.click({position:{x:760,y:300}});assert.equal(await viewer.locator('nav').isVisible(),true);
+  await btn('掠地').click();
+  await canvas.press('h');assert.equal(await viewer.locator('nav').isVisible(),false);
   await record('02-saddle.jpg','双坑边缘与鞍部，掠射光近察');
+  await canvas.press('h');
+  await adjust('longitude',122);await adjust('light',62);await adjust('zoom',1.75);
+  await record('09-scarp.jpg','掠地模式 · 背面掠光山脊与孤坑');
+  await btn('目视').click();
+  await adjust('longitude',-19);await adjust('zoom',1.7);await adjust('light',64);
+  await record('10-eyewall.jpg','目视模式 · 反向照明下的年轻坑缘与射纹');
   await btn('高程').click();await adjust('zoom',1.2);await adjust('longitude',117);
   await record('03-far-basin.jpg','背面孤坑的相对高程与等值线');
   await btn('全图').click();await adjust('longitude',12);
@@ -106,7 +124,7 @@ try {
   await launch.click();assert.equal((await snapshot()).percent,35);assert.equal((await snapshot()).view,'orbit');
   await btn('重置视角').click();await rendered();
   await page.mouse.move(940,350);await page.mouse.down();await page.mouse.move(1130,350,{steps:2});await page.mouse.up();
-  const dragState=await snapshot();assert.ok(dragState.longitude < -75,JSON.stringify(dragState));
+  const dragState=await snapshot();assert.ok(dragState.longitude < -62,JSON.stringify(dragState));
   await canvas.press('ArrowRight');assert.equal((await snapshot()).longitude,dragState.longitude+6);
   await adjust('light',123);await adjust('zoom',1.1);
   await record('07-limb.jpg','拖转至西侧，暖色窄光缘');
@@ -116,10 +134,13 @@ try {
   await btn('更新记录').tap();await canvas.press('Escape');
   assert.equal(await viewer.count(),0);
   await launch.tap();assert.equal((await snapshot()).view,'relief');
+  await clean.tap();assert.equal(await viewer.locator('nav').isVisible(),false);
+  await canvas.tap();assert.equal(await viewer.locator('nav').isVisible(),true);
   await btn('离开观测').tap();assert.equal(await viewer.count(),0);
+  assert.equal(await launch.evaluate(e=>e===document.activeElement),true);
   assert.deepEqual(errors,[]);
-  assert.equal(new Set(screenshots.map(s=>s.sha256)).size,8);
-  const result={target,kind:'component only / Chromium / narrow viewport is not a phone',browser:browser.version(),build,screenshots,componentChecks:['target identity & rejection','finite deterministic relief','model limits','enter + controls + record + exit + restore','drag + keyboard + touch emulation + Escape','visible controls fit viewport; no page errors'],nativeIntegration:'not tested by this harness'};
+  assert.equal(new Set(screenshots.map(s=>s.sha256)).size,10);
+  const result={target,kind:'component only / Chromium / narrow viewport is not a phone',browser:browser.version(),build,screenshots,componentChecks:['target identity & rejection','finite deterministic relief','model limits','enter + controls + record + exit + restore','drag + keyboard + touch emulation + Escape','hover + clean mode + canvas return + H + touch restore','oblique flyby + relief + sun + chart + cylindrical map; mesh path verified','visible controls fit viewport; no page errors'],nativeIntegration:'not tested by this harness'};
   if(capture)await writeFile(dest+'index.json',JSON.stringify(result,null,2)+'\n');
   else {
     const checked=JSON.parse(await readFile(dest+'index.json','utf8'));
@@ -127,6 +148,7 @@ try {
     assert.equal(checked.screenshots.length,screenshots.length);
     for(const [i,s] of checked.screenshots.entries()){
       assert.equal(s.file,screenshots[i].file);assert.deepEqual(s.state,screenshots[i].state);
+      assert.equal(s.hud,screenshots[i].hud);assert.equal(s.engine,screenshots[i].engine);
       assert.equal(digest(await readFile(dest+s.file)),s.sha256);
     }
   }

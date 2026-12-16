@@ -1,73 +1,93 @@
 import {makeRelief} from './relief.mjs';
-import {model, paint} from './scene.mjs';
+import {model, paint, pixelSize} from './scene.mjs';
 
 export const target = Object.freeze({
   id:'t1e-i', name:'Eos', route:'atlas-orbit:t1e-i', systemId:'trappist-1', bodyId:'trappist-1e',
   key:'moon:trappist-1:t1e-i', moonId:'t1e-i',
 });
 const views = {
-  image:['目视','擦过晨昏线','调成斜射光，放大双坑。找一找坑缘之间的暗鞍。','岩面、母星云海与相对大小均为虚构示意。'],
-  relief:['高程','双坑之间','低处偏蓝，隆起偏黄。转到东经 117°，比较背面更宽的孤坑。','以地形场着色，非测高数据。'],
-  sun:['受光','追寻日照','改变光源方向，观察向光坡与背光坡的分界。色阶表示模型入射权重。','忽略互遮与热惯性，不是温度或红外实测。'],
-  map:['全图','循迹南沟','拖动经线，让两道暗蓝沟槽穿过中央。切回目视，近看同一片地貌。','球面展开，两极拉伸；经度零点为设定。'],
-  orbit:['轨道','能否长久相伴？','改变假想轨道半径，寻找顺行卫星的稳定外缘。','圆轨道试算。未模拟长期潮汐衰减。'],
+  image:['目视','晨昏双环','明亮的新坑压在旧盆地边缘。沿着浅色喷射纹，找到两坑共用的鞍部。','岩面、母星云层与光照均为示意'],
+  flyby:['掠地','越过鞍部','拖动岩面，沿着光照的坑缘飞过。改变光向，看阴影翻过中央隆起。','斜视投影 · 起伏夸张，不表示真实航高'],
+  relief:['高程','盆地高程','东经 117° 有一座孤坑。转动岩面，比较它与双坑的深度。','相对高程 · 虚构地形的假色图'],
+  sun:['受光','岩壁与背光坡','拖动光向，让坑底从阴影中显现。暖色代表更直接的照射。','模拟入射权重 · 不是热辐射实测'],
+  map:['全图','南部双沟','追踪弯过南半球的两道沟槽。拖动地图，将想观察的地点移到中央再切回目视。','等距圆柱投影 · 两极拉伸，经度零点为设定'],
+  orbit:['轨道','引力的边界','试探稳定外缘。','假想圆轨道 · 未模拟长期潮汐衰减'],
 };
 const css=`
-:host{display:block;width:100%;height:100%;color:#eef5f9;font:14px/1.5 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:#050910;contain:layout style}
-*{box-sizing:border-box}button,input{font:inherit;cursor:pointer}button{color:inherit;border:0;background:none;min-height:40px;padding:6px 13px;border-radius:4px;white-space:nowrap}button:hover{background:#80c8d91f}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #a7ffef;outline-offset:2px}button[aria-pressed=true]{background:#b7f0df;color:#09232a;font-weight:600}button:disabled{opacity:.5;cursor:default}
-[hidden]{display:none!important}
-main{position:relative;isolation:isolate;overflow:hidden;width:100%;height:100%;min-height:490px;container-type:size;--jade:#a3e8d9;--mist:#9ab1c5;--edge:#95b6c533;--inset:clamp(20px,4cqw,72px)}
+:host{display:block;width:100%;height:100%;color:#f4f5f6;font:14px/1.5 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:#040810;contain:layout style}
+*{box-sizing:border-box}[hidden]{display:none!important}
+main{position:relative;isolation:isolate;overflow:hidden;width:100%;height:100%;min-height:480px;container-type:size;--gold:#ffda9f;--mist:#a9bcc7;--edge:#b5d3df42;--inset:clamp(20px,4.2cqw,72px)}
+main:not(.clear):before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(#030912a6,transparent 16%),radial-gradient(ellipse 45% 42% at 1% 81%,#030811 8%,#030811a0 49%,transparent 95%),linear-gradient(transparent 74%,#030812de 95%)}
 canvas{z-index:-3;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
-header,footer,.readout{position:absolute;left:var(--inset);right:var(--inset);display:flex;align-items:center}
-header{top:0;justify-content:space-between;height:9cqh;min-height:56px;border-bottom:1px solid var(--edge);font:12px monospace;letter-spacing:.14em}
-.brand{display:flex;gap:12px;align-items:center;font-weight:bold}.brand svg{width:29px;height:29px}.id{color:var(--mist);letter-spacing:.08em}
-.exit{display:flex;align-items:center;gap:8px;color:#d4e2ee;font:14px sans-serif;letter-spacing:0;padding-right:4px}.exit b{font-size:19px;font-weight:400}
-aside{position:absolute;bottom:23cqh;left:var(--inset);width:min(31cqw,412px);pointer-events:none;text-shadow:0 1px 6px #030812,0 0 22px #030812}
-aside:before{content:"";position:absolute;inset:-36px -20px -22px -45px;z-index:-1;background:radial-gradient(ellipse at 45% 50%,#050b15f0 5%,#050b1599 44%,transparent 80%)}
+button,input{font:inherit;cursor:pointer;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;background:none;min-height:39px;padding:6px 15px;border-radius:5px;white-space:nowrap;letter-spacing:.04em}
+button:hover{background:#84aac42c}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #a7ffef;outline-offset:2px}
+button[aria-pressed=true]{background:#30405290;color:var(--gold);font-weight:600}
+button svg{height:17px;width:17px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round}
+header,footer,.notice{position:absolute;left:var(--inset);right:var(--inset);display:flex;align-items:center}
+header{top:0;justify-content:space-between;height:11cqh;min-height:64px;font:12px monospace;letter-spacing:.18em}
+.brand{display:flex;gap:12px;align-items:center;font:600 14px/1.4 system-ui;letter-spacing:.24em}.brand svg{width:32px;height:32px}
+.exit,.clean,.pin,.reset{font:14px "Noto Sans CJK SC",sans-serif;border-color:var(--edge);background:#07101cc7}
+.clean{width:41px;padding:0}.clean svg{width:19px;height:19px}.tools{display:flex;gap:12px}
+nav{display:flex;position:absolute;top:5.5cqh;left:50%;transform:translate(-50%,-50%);background:#050b16da;border:1px solid var(--edge);padding:4px;border-radius:7px;flex-wrap:nowrap}
+nav button{min-height:31px;font-size:13px;gap:8px;padding:6px 14px}
+nav i{height:6px;width:6px;border-radius:50%;background:var(--hue)}
+aside{position:absolute;bottom:19cqh;left:var(--inset);width:min(30cqw,385px);pointer-events:none;text-shadow:0 2px 8px #01050c,0 0 22px #030812}
 small,.mono,output{font:12px/1.55 ui-monospace,"SF Mono",monospace;letter-spacing:.055em;font-variant-numeric:tabular-nums}
-small{color:var(--jade)}h1{font-size:clamp(29px,3.25cqw,60px);font-weight:400;line-height:1.2;letter-spacing:.025em;margin:.23em 0 .38em}
-p{margin:5px 0;max-width:26em;color:#d7e3ed;line-height:1.78}.fine{font-size:12px;color:#aac1d4}
-
-.scale{width:min(20cqw,223px);margin-top:18px}.bar{height:6px;border-radius:2px;background:linear-gradient(90deg,#0b193b,#144d80,#2a9fb2,#90dec4,#f6d585,#fc7951)}
+small{display:flex;align-items:center;gap:13px;color:var(--gold);letter-spacing:.12em}
+small:before{content:"";display:inline-block;width:30px;height:1px;background:var(--gold)}
+h1{font-size:clamp(29px,3.42cqw,60px);font-weight:700;line-height:1.16;letter-spacing:.08em;margin:.25em 0 .35em}
+p{margin:9px 0;color:#e1e7ee;font-size:16px;line-height:1.83;max-width:23em}.fine{font-size:13px;color:#adc3d3}
+.scale{width:min(20cqw,222px);margin-top:19px}.bar{height:4px;border-radius:2px;background:linear-gradient(90deg,#06112d,#147396,#8ddbc0,#ffc15e,#fc5526)}
 .ends{display:flex;justify-content:space-between;font-size:11px;margin:5px 0;color:#bbccdc}
-.stats{border-top:1px solid var(--edge);padding-top:7px;margin-top:10px;display:flex;justify-content:space-between;color:var(--jade);font:14px/1.75 monospace}
-footer{bottom:0;height:18cqh;min-height:112px;display:grid;grid-template-columns:auto 1fr auto;gap:12px 4cqw;border-top:1px solid var(--edge);padding:12px 0 20px}
-footer:before{content:"";position:absolute;z-index:-1;inset:-30px -8cqw 0;background:linear-gradient(transparent,#030911ef 24%,#050d18)}
-nav,.controls,.actions{display:flex;align-items:center;gap:4px}
-nav{background:#121f2d;border:1px solid #91ccdc33;padding:4px;border-radius:7px;flex-wrap:nowrap}
-.controls{gap:2cqw}.controls label{flex:1;min-width:0;line-height:1.45;color:#93aabe;font-size:12px;display:block}.controls output{float:right;color:#dff6f2;white-space:nowrap}
-input{width:100%;height:19px;display:block;accent-color:var(--jade);margin:5px 0;background:transparent}
-.actions{gap:8px}.pin{border:1px solid #7ecfbd88;color:var(--jade)}
-.reset{font-size:22px;line-height:22px;padding:5px 10px}
-.tag{position:absolute;right:var(--inset);top:12cqh;letter-spacing:.1em;font-size:11px;color:#b6cfdb;text-shadow:0 1px 5px #000;pointer-events:none}
-.notice{position:absolute;bottom:19cqh;right:var(--inset);font:12px monospace;color:var(--jade);text-shadow:0 1px 8px #000}
-@container (max-width: 1030px){footer{gap:8px 2cqw}nav button{padding:5px 8px}aside{width:33cqw}h1{font-size:27px}.controls{gap:1.5cqw}.controls label{font-size:11px;white-space:nowrap}output{font-size:11px}.actions{gap:3px}.pin{padding:5px 8px}}
-@container (max-width: 840px){footer{grid-template-columns:1fr auto;height:22cqh;min-height:124px;align-content:center;padding:10px 0}.controls{grid-row:2;grid-column:1/-1;gap:6cqw}nav{width:max-content}aside{bottom:25cqh}.notice{bottom:23cqh}}
-@container (max-width: 699px){.brand{gap:7px}header{font-size:11px;letter-spacing:.03em;height:7cqh}.brand svg{width:24px}.id,.tag{display:none}aside{width:auto;right:var(--inset);bottom:23cqh}.notice{top:9cqh;bottom:auto;font-size:11px}h1{font-size:24px;margin:4px 0}p{font-size:13px;line-height:1.5;margin:4px 0;max-width:100%}.fine{font-size:11px}.scale{position:absolute;right:0;top:14px;width:27cqw;margin:0}.stats{margin-top:4px;font-size:12px}.controls{gap:5cqw}footer{grid-template-columns:auto 1fr;gap:11px 6px;padding:10px 0;height:21cqh}nav{gap:0;padding:2px}nav button{padding:5px 1.55cqw;min-height:37px;font-size:13px}.pin{font-size:12px;padding:5px;min-height:37px}.reset{padding:1px 5px}.actions{justify-content:flex-end}small{font-size:11px}}
-@container (max-height: 660px){aside{bottom:147px}p{font-size:12px;line-height:1.45}.fine{font-size:11px}h1{font-size:22px}.tag{display:none}.notice{bottom:auto;top:64px}footer{height:124px}.scale{margin-top:5px}.stats{margin-top:4px;padding-top:4px}}
-@container (max-width: 699px) and (max-height: 644px){aside{bottom:128px;background:#060c16ae;padding:5px;border-radius:6px}aside small{font-size:10px}.notice{font-size:10px}.fine{font-size:10px}.scale{display:none}}
-@container (max-width: 359px){.reset{display:none}nav button{font-size:12px;padding:4px 5px}.pin{font-size:11px}.brand{letter-spacing:0}}
+.stats{border-top:1px solid var(--edge);padding-top:10px;margin-top:14px;color:var(--gold);font:14px/1.6 monospace}
+footer{bottom:0;height:12.5cqh;min-height:86px;display:grid;grid-template-columns:1fr auto;gap:5cqw;border-top:1px solid var(--edge)}
+.controls,.actions{display:flex;align-items:center;gap:4cqw}
+.controls label{flex:1;min-width:0;line-height:1.4;color:#cfdae2;font-size:13px;display:block}
+.controls output{float:right;color:var(--gold);white-space:nowrap}
+input{appearance:none;width:100%;height:23px;display:block;margin:5px 0 0;background:transparent}
+input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,var(--gold) var(--pct),#bed3e05e var(--pct))}
+input::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;margin-top:-5px;background:var(--gold);box-shadow:0 0 12px #ffd3825c}
+input::-moz-range-track{height:2px;background:#bed3e05e}input::-moz-range-progress{background:var(--gold)}
+input::-moz-range-thumb{height:11px;width:11px;border:0;background:var(--gold)}
+.actions{gap:12px}.pin{border-color:#ffd69378;color:var(--gold)}.reset{width:41px;padding:0}
+.notice{bottom:14cqh;left:auto;width:auto;font:12px monospace;color:var(--gold);text-shadow:0 1px 8px #000}
+.loading{position:absolute;inset:0;pointer-events:none;display:grid;place-content:center;color:var(--gold);font:14px monospace;letter-spacing:.13em}
+.loading:before{content:"";margin:0 auto 15px;width:32px;height:32px;border-radius:50%;border:1px solid #caeafa4c;border-top-color:var(--gold);animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.loading:before{animation:none}}
+.clear header,.clear nav,.clear aside,.clear footer,.clear .notice{display:none}
+@container (max-width: 1100px){nav button{padding:5px 9px}footer{gap:4cqw}aside{width:31cqw}p{font-size:14px;line-height:1.65}.controls{gap:3cqw}.fine{font-size:12px}.stats{font-size:12px}.brand{font-size:12px;letter-spacing:.16em;gap:7px}}
+@container (max-width: 890px){nav{top:auto;bottom:13cqh;transform:translate(-50%,0)}.notice{bottom:21cqh}aside{bottom:22cqh;width:35cqw}.actions{gap:7px}.pin{padding:4px 9px}.controls{gap:2.5cqw}.controls label,output{font-size:11px}header{height:9cqh}.scale{margin-top:12px}}
+@container (max-width: 699px){main:not(.clear):before{background:linear-gradient(#0309129a,transparent 16%,transparent 48%,#030812e3 66%,#030812 98%)}.brand{font-size:11px;letter-spacing:.12em}.brand svg{width:23px}
+header{height:8cqh}.tools{gap:6px}.exit{font-size:12px;padding:4px 8px;gap:5px}.clean{width:38px}aside{width:auto;right:var(--inset);bottom:22cqh}.notice{top:9cqh;bottom:auto;font-size:11px}h1{font-size:26px;margin:5px 0}p{font-size:13px;line-height:1.54;margin:5px 0;max-width:100%}.fine{font-size:11px}.scale{position:absolute;right:0;top:18px;width:28cqw;margin:0}.stats{margin-top:4px;padding-top:4px;font-size:12px}.controls{gap:5cqw}.controls label{white-space:nowrap}footer{grid-template-columns:1fr;gap:0;padding:0;height:12cqh;min-height:77px}.actions{position:absolute;right:0;bottom:6.1cqh;transform:translateY(50%)}.controls{padding-right:108px;gap:3cqw}.controls label{display:flex;flex-direction:column;align-items:flex-start}.controls output{font-size:11px}.controls input{margin-top:1px}
+nav{bottom:13.7cqh;padding:3px;justify-content:space-around;width:calc(100% - 2 * var(--inset))}nav button{padding:5px 2px;min-height:35px;font-size:13px;gap:5px;flex:1}nav i{width:4px;height:4px}.pin{font-size:12px;padding:4px;min-height:37px}.reset{width:34px;min-height:37px}.pin svg{display:none}small{font-size:11px}}
+@container (max-height: 670px){aside{bottom:120px}p{font-size:12px;line-height:1.45}.fine{font-size:11px}h1{font-size:23px}.notice{bottom:auto;top:64px}footer{height:84px}.scale{margin-top:5px}.stats{margin-top:4px;padding-top:4px}}
+@container (max-width:890px) and (max-height:670px){nav{bottom:88px}aside{bottom:143px}.actions{bottom:42px}}
+@container (max-width: 490px) and (max-height: 650px){aside{background:#060c16ae;padding:5px;border-radius:6px}aside small{font-size:10px}.notice{font-size:10px}.fine{font-size:10px}.scale{display:none}}
+@container (max-width: 359px){nav i,.brand svg{display:none}.controls{padding-right:90px;gap:7px}.pin{font-size:10px}.brand{letter-spacing:0}}
 `;
 
 const tag = (name, label, min, max, step) =>
   `<label>${label}<output id="${name}-out"></output><input aria-label="${label}" data-key="${name}" type="range" min="${min}" max="${max}" step="${step}"></label>`;
 
+const icon = path => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+const hues=['#ffd693','#ff9467','#71e2d3','#b9c4ff','#a5d2fc','#ddd1bb'];
 const markup = `<style>${css}</style><main lang="zh-CN">
 <canvas tabindex="0" aria-label="Eos 虚构卫星。左右方向键或拖动改变朝向，上下方向键改变放大倍率。"></canvas>
-<header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="11" fill="none" stroke="#b4ecdd" stroke-width="1.6"/><ellipse cx="18" cy="18" rx="18" ry="5" fill="none" transform="rotate(-28 18 18)" stroke="#b4ecdd" stroke-width="1.2"/><circle cx="30" cy="7" r="2" fill="#f5bc8f"/></svg> ATLAS DRIFT <span class="id"> / T1E-I</span></div>
-<button class="exit" type="button" aria-label="离开观测">离开观测 <b>×</b></button></header>
-<div class="tag mono">TRAPPIST-1e · 设定卫星</div>
-<aside><small>EOS &nbsp;/&nbsp; 虚构卫星 · 地貌模拟</small><h1></h1><p class="description"></p><p class="fine"></p>
+<header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#ffda9f" stroke-width="1.6"><path d="M3 32 17 3l14 29-14-9Z M11 21l6-12 8 15"/><path d="m1 25 33-14"/></svg>ATLAS DRIFT</div>
+<div class="tools">
+<button type="button" class="clean" title="净景 · 轻点画面恢复（H）" aria-label="净景 · 轻点画面恢复">${icon("M3 9V4h5M16 4h5v5M3 15v5h5M16 20h5v-5M9 9h6v6H9Z")}</button>
+<button class="exit" type="button" aria-label="离开观测">${icon("M9 5l-7 7 7 7M2 12h15M14 3h7v18h-7")}离开观测</button></div></header>
+<nav aria-label="观测模式">${Object.entries(views).map(([k,v],i)=>`<button type="button" data-view="${k}"><i style="--hue:${hues[i]}"></i>${v[0]}</button>`).join('')}</nav>
+<aside><small>EOS　/　TRAPPIST-1e · 虚构卫星</small><h1></h1><p class="description"></p><p class="fine"></p>
 <div class="scale"><div class="bar"></div><div class="ends"><span></span><span></span></div></div>
 <div class="stats"></div></aside>
 <div class="notice" role="status"></div>
-<footer><nav aria-label="观测模式">${Object.entries(views).map(([k,v])=>`<button type="button" data-view="${k}">${v[0]}</button>`).join('')}</nav>
-<div class="controls">${tag('longitude','经度',-180,180,1)}${tag('light','光向',-145,145,1)}${tag('zoom','倍率',.7,2.5,.05)}${tag('percent','试算轨道半径 · 占希尔半径',25,65,1)}</div>
-<div class="actions"><button type="button" class="reset" title="重置视角" aria-label="重置视角">↺</button><button type="button" class="pin">记录</button></div>
-</footer></main>`;
+<footer><div class="controls">${tag('longitude','经度',-180,180,1)}${tag('light','光向',-145,145,1)}${tag('zoom','倍率',.7,2.5,.05)}${tag('percent','试算轨道半径 · 占希尔半径',25,65,1)}</div>
+<div class="actions"><button type="button" class="reset" title="重置视角" aria-label="重置视角">${icon("M4 4v6h6M4 10a8.25 8.25 0 1 1 .8 6")}</button><button type="button" class="pin">${icon("M6 3h12v18l-6-4-6 4Z")}<span>记录</span></button></div>
+</footer><div class="loading" role="status">正在重建岩面</div></main>`;
 
 const surfaces = new WeakMap();
-const defaults = () => ({view:'image', light:-47, longitude:-1, zoom:1, percent:34});
+const defaults = () => ({view:'image', light:-73, longitude:13, zoom:1.3, percent:34});
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const wrap=x=>((Math.round(x)+180)%360+360)%360-180;
 const valid=s=>s&&Object.hasOwn(views,s.view)&&[['longitude',-180,180],['light',-145,145],['zoom',.7,2.5],['percent',25,65]].every(([k,a,b])=>Number.isFinite(s[k])&&s[k]>=a&&s[k]<=b);
@@ -77,8 +97,7 @@ export function mountEosObserver(host, {route, onExit, onRecord, record}={}) {
   if(!host || host.nodeType!==1 || host.querySelector('[data-observer="t1e-i"]'))throw new TypeError('Need an unoccupied host');
   const state=defaults();
   if(valid(record))for(const k of Object.keys(state))state[k]=record[k];
-  const surface=surfaces.get(host) ?? makeRelief();
-  surfaces.set(host,surface);
+  let surface=surfaces.get(host), worker, previousFrame;
   const prev=host.ownerDocument.activeElement;
   const node=host.ownerDocument.createElement('div');
   node.dataset.observer=target.id;
@@ -99,7 +118,9 @@ export function mountEosObserver(host, {route, onExit, onRecord, record}={}) {
     for(const input of controls) {
       const key=input.dataset.key;
       input.parentElement.hidden=orbit?key!=='percent':key==='percent'||(key==='light'&&(map||view==='relief'))||(key==='zoom'&&map);
-      input.value=state[key];$('#'+key+'-out').textContent=values[key];
+      input.value=state[key];
+      input.style.setProperty('--pct',100*(state[key]-Number(input.min))/(Number(input.max)-Number(input.min))+'%');
+      $('#'+key+'-out').textContent=values[key];
     }
     nav.forEach(b=>b.setAttribute('aria-pressed',String(view===b.dataset.view)));
     $('h1').textContent=title;
@@ -107,29 +128,52 @@ export function mountEosObserver(host, {route, onExit, onRecord, record}={}) {
     $('.fine').textContent=orbit?'推演 · '+boundary:boundary;
     $('.stats').hidden=!orbit;
     $('.stats').textContent=orbit?`${Math.round(info.distance).toLocaleString('en-US')} km · ${info.hours.toFixed(1)} h · ${zone}`:'';
-    $('.scale').hidden=orbit||view==='image';
+    $('.scale').hidden=orbit||view==='image'||view==='flyby';
     const labels=view==='sun'?['背光 · 0','直射 · 1']:['低洼','隆起'];
     [...root.querySelectorAll('.ends span')].forEach((el,i)=>el.textContent=labels[i]);
     $('.notice').textContent=saved?'已记录 · '+views[saved.view][0]+(saved.view==='orbit'?' '+saved.percent+'%':' '+saved.longitude+'°'):'';
-    $('.pin').textContent=saved?'更新记录':'记录';
+    $('.pin span').textContent=saved?'更新记录':'记录';
     canvas.style.cursor=orbit?'default':'grab';
     canvas.setAttribute('aria-label',orbit?'Eos 顺行轨道示意，使用半径滑杆试算。':'Eos 虚构卫星。拖动或方向键转动，滚轮调倍率。');
-    if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint(canvas,surface,state);node.dataset.rendered=JSON.stringify(state);});
+    if(surface&&!frame)frame=requestAnimationFrame(()=>{
+      frame=0;
+      const rect=canvas.getBoundingClientRect();
+      if(!rect.width||!rect.height)return;
+      const snapshot=JSON.stringify(state), frameKey=snapshot+':'+rect.width+':'+rect.height;
+      if(previousFrame===frameKey)return;
+      paint(canvas,surface,state);
+      if(canvas.dataset.engine==='fallback')$('.fine').textContent='简化目视 · 无 WebGL 2，不含斜俯视角与投影';
+      previousFrame=frameKey;
+      node.dataset.rendered=snapshot;
+      $('.loading').hidden=true;
+    });
   }
   const resize=new ResizeObserver(refresh);
   function close(notify=true) {
     if(closed)return;
     closed=true;
     resize.disconnect();controller.abort();cancelAnimationFrame(frame);
+    worker?.terminate();
+    surface?.renderer?.dispose();
+    if(surface)delete surface.renderer;
     node.remove();prev?.focus?.({preventScroll:true});
     if(notify)onExit?.({route,record:saved?{...saved}:null});
   }
+  function toggleHud(){
+    $('main').classList.toggle('clear');
+    canvas.focus({preventScroll:true});
+  }
+  bind($('.clean'),'click',toggleHud);
+  bind(canvas,'click',()=>{if($('main').classList.contains('clear'))toggleHud();});
   bind($('.exit'),'click',()=>close());
   bind($('.pin'),'click',()=>{
     saved=snapshot();refresh();onRecord?.({route,record:{...saved}});
   });
   bind($('.reset'),'click',()=>{Object.assign(state,defaults());refresh();});
-  for(const button of nav)bind(button,'click',()=>{state.view=button.dataset.view;refresh();});
+  for(const button of nav)bind(button,'click',()=>{state.view=button.dataset.view;
+    if(state.view==='flyby')Object.assign(state,{zoom:2.05,light:-78,longitude:1});
+    if(state.view==='image')state.zoom=1.3;
+    refresh();});
   for(const control of controls)bind(control,'input',()=>{state[control.dataset.key]=Number(control.value);refresh();});
   bind(canvas,'pointerdown',e=>{
     if(!e.isPrimary||e.button!==0||state.view==='orbit')return;
@@ -146,6 +190,7 @@ export function mountEosObserver(host, {route, onExit, onRecord, record}={}) {
     e.preventDefault();state.zoom=clamp(Math.round(state.zoom*20-2*Math.sign(e.deltaY))/20,.7,2.5);refresh();
   });
   bind(root,'keydown',e=>{
+    if(e.key.toLowerCase()==='h'&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();e.stopPropagation();toggleHud();return;}
     if(e.key==='Escape'){e.stopPropagation();e.preventDefault();close();return;}
     if(e.target!==canvas||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
     e.preventDefault();e.stopPropagation();
@@ -154,6 +199,26 @@ export function mountEosObserver(host, {route, onExit, onRecord, record}={}) {
     else if(state.view!=='map')state.zoom=clamp(Math.round(state.zoom*20+(e.key==='ArrowUp'?2:-2))/20,.7,2.5);
     refresh();
   });
+  const prepared=(terrain,sky)=>{
+    if(closed)return;
+    worker?.terminate();
+    surface=terrain;
+    if(sky)surface.sky=sky;
+    surfaces.set(host,surface);
+    refresh();
+  };
+  if(!surface){
+    // Worker keeps controls and Exit usable even on cold software devices.
+    // Embedders may restrict worker-src, so retain a local CPU fallback.
+    const synchronous=()=>{if(!closed)prepared(makeRelief());};
+    try{
+      worker=new Worker(new URL('./prepare.mjs',import.meta.url),{type:'module'});
+      worker.onmessage=e=>prepared(e.data.terrain,e.data.sky);
+      worker.onerror=e=>{e.preventDefault();worker.terminate();synchronous();};
+      const {width,height}=pixelSize(canvas.getBoundingClientRect());
+      worker.postMessage({width:Math.max(1,width),height:Math.max(1,height)});
+    } catch {synchronous();}
+  }
   resize.observe(node);refresh();canvas.focus({preventScroll:true});
   return Object.freeze({snapshot, exit:()=>close(), destroy:()=>close(false)});
 }
