@@ -1,0 +1,265 @@
+{
+  "id": "velad-i",
+  "name": "Remnant I",
+  "system": "vela-pulsar",
+  "parent": "vela-d",
+  "route": "atlas-orbit:velad-i",
+  "frozenBase": "c85a0a4baf34b9b0e36271736892ced74bd9c977984367381f63c1c4a881ee1f",
+  "claimCommit": "f9572836a998021856cc1a2551a37ed932d7035e6764f36ad31ba23675b71ed5",
+  "native": [],
+  "component": [
+    {
+      "slug": "01-fracture-disk",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "size": [
+        800,
+        520
+      ],
+      "supersampling": 2,
+      "bytes": 190175,
+      "sha256": "2f84fe4edf82d29fce24a57d335c6a9c73f71b58f1c150e2861c14560ab03160",
+      "path": "evidence/01-fracture-disk.png",
+      "camera": {
+        "slug": "01-fracture-disk",
+        "title": "Fracture arc / natural color",
+        "az": 0.12,
+        "el": 0.08,
+        "light": [
+          -0.66,
+          0.45,
+          0.67
+        ],
+        "distance": 3.5,
+        "tan": 0.416,
+        "offset": [
+          0.06,
+          0.043
+        ]
+      },
+      "proof": "EGL component render; fictional, not native gameplay or actual observation"
+    },
+    {
+      "slug": "02-terminal-shear",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "size": [
+        800,
+        520
+      ],
+      "supersampling": 2,
+      "bytes": 188635,
+      "sha256": "3f09a7534ae657b342811c6369f852557f838b69d4224a39e8f184558400caea",
+      "path": "evidence/02-terminal-shear.png",
+      "camera": {
+        "slug": "02-terminal-shear",
+        "title": "Grazing light / fractured plate margin",
+        "az": -0.24,
+        "el": 0.24,
+        "light": [
+          -0.87,
+          0.47,
+          0.13
+        ],
+        "distance": 2.7,
+        "tan": 0.52,
+        "offset": [
+          -0.11,
+          0.052
+        ]
+      },
+      "proof": "EGL component render; fictional, not native gameplay or actual observation"
+    },
+    {
+      "slug": "03-farside-impact",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "size": [
+        800,
+        520
+      ],
+      "supersampling": 2,
+      "bytes": 196765,
+      "sha256": "cc52c263077787b9905ef3f173320d9b26df3bafc673faa1bc56a8d3159f87a9",
+      "path": "evidence/03-farside-impact.png",
+      "camera": {
+        "slug": "03-farside-impact",
+        "title": "Far side / tessellated impact terrain",
+        "az": 2.71,
+        "el": -0.22,
+        "light": [
+          0.62,
+          0.34,
+          0.65
+        ],
+        "distance": 3.31,
+        "tan": 0.443,
+        "offset": [
+          0.012,
+          0.068
+        ]
+      },
+      "proof": "EGL component render; fictional, not native gameplay or actual observation"
+    },
+    {
+      "slug": "04-south-lowpass",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "size": [
+        800,
+        520
+      ],
+      "supersampling": 2,
+      "bytes": 248633,
+      "sha256": "0ebd1c70a8eb1854f00c2b398cee3a0f4a2b241c0816dbe81d80155e4e1b2aa3",
+      "path": "evidence/04-south-lowpass.png",
+      "camera": {
+        "slug": "04-south-lowpass",
+        "title": "South polar pass / overlapping bowls",
+        "az": 1.09,
+        "el": -0.96,
+        "light": [
+          0.59,
+          0.6,
+          0.52
+        ],
+        "distance": 1.88,
+        "tan": 0.59,
+        "offset": [
+          0.055,
+          0.021
+        ]
+      },
+      "proof": "EGL component render; fictional, not native gameplay or actual observation"
+    },
+    {
+      "slug": "05-night-limb",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "size": [
+        800,
+        520
+      ],
+      "supersampling": 2,
+      "bytes": 139028,
+      "sha256": "3d8ede284ea5a87d824b217b63b3da92767fa93c72ec2bd559f5d52b61627be8",
+      "path": "evidence/05-night-limb.png",
+      "camera": {
+        "slug": "05-night-limb",
+        "title": "Night limb / thin crescent; no atmosphere",
+        "az": -1.52,
+        "el": 0.25,
+        "light": [
+          -0.92,
+          0.29,
+          -0.47
+        ],
+        "distance": 3.43,
+        "tan": 0.42,
+        "offset": [
+          0.075,
+          0.046
+        ]
+      },
+      "proof": "EGL component render; fictional, not native gameplay or actual observation"
+    },
+    {
+      "slug": "06-relief-survey",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "size": [
+        800,
+        520
+      ],
+      "supersampling": 2,
+      "bytes": 140926,
+      "sha256": "9fdbbfaa8eeaa61a9ddb90baaa9ded32296830da9e3bde8d44b0b8f268fd9488",
+      "path": "evidence/06-relief-survey.png",
+      "camera": {
+        "slug": "06-relief-survey",
+        "title": "Relief mode / modeled slopes, no instrument data",
+        "az": 0.39,
+        "el": 0.53,
+        "light": [
+          0.62,
+          0.69,
+          0.32
+        ],
+        "distance": 2.88,
+        "tan": 0.475,
+        "offset": [
+          -0.07,
+          0.056
+        ],
+        "band": 1
+      },
+      "proof": "EGL component render; fictional, not native gameplay or actual observation"
+    },
+    {
+      "slug": "07-false-color",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "size": [
+        800,
+        520
+      ],
+      "supersampling": 2,
+      "bytes": 241609,
+      "sha256": "13d437ff8415ac60f762c98b5697ef12005357464ccac38fe099d3b03836f1ed",
+      "path": "evidence/07-false-color.png",
+      "camera": {
+        "slug": "07-false-color",
+        "title": "Strata mode / fictional composition proxy",
+        "az": -0.37,
+        "el": -0.1,
+        "light": [
+          -0.6,
+          0.49,
+          0.63
+        ],
+        "distance": 2.84,
+        "tan": 0.49,
+        "offset": [
+          0.02,
+          0.061
+        ],
+        "band": 2
+      },
+      "proof": "EGL component render; fictional, not native gameplay or actual observation"
+    },
+    {
+      "slug": "08-near-orbit",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "size": [
+        800,
+        520
+      ],
+      "supersampling": 2,
+      "bytes": 230285,
+      "sha256": "f4f92690eee5c03ccc0bb7a349ade8d7abeaef4dd7effcd8201144fe4fe0b94e",
+      "path": "evidence/08-near-orbit.png",
+      "camera": {
+        "slug": "08-near-orbit",
+        "title": "Near-orbit crop / grazing light on the rift",
+        "az": -0.37,
+        "el": -0.02,
+        "light": [
+          -0.82,
+          0.55,
+          0.13
+        ],
+        "distance": 1.42,
+        "tan": 0.73,
+        "offset": [
+          -0.06,
+          0.031
+        ]
+      },
+      "proof": "EGL component render; fictional, not native gameplay or actual observation"
+    }
+  ],
+  "benchmark": {
+    "size": [
+      640,
+      416
+    ],
+    "profile": "one offscreen raycast, not native frame rate",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "samplesPerTier": 12,
+    "lowMedianMs": 6.2918715000108705,
+    "highMedianMs": 6.669505999994385
+  }
+}
