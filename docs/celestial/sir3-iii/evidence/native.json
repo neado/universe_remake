@@ -1,0 +1,61 @@
+{
+  "route": "atlas-orbit:sir3-iii",
+  "label": "旧版原生基线",
+  "signature": "7b03ca794b706bc5c22ad38c876a84befbcd355c7231361dfb803ad409b7c550",
+  "browser": "138.0.7204.0",
+  "viewport": {
+    "width": 1360,
+    "height": 820
+  },
+  "failures": [],
+  "steps": [
+    {
+      "tag": "selected",
+      "label": "天狼星 · Sirius A/B 双星系 · Canis III",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "focus": "BODY",
+      "mode": "solar",
+      "sha256": "4643ffe3d816266fd132de624d4249d4c639712adb2a66f29261195fa54e6bdd"
+    },
+    {
+      "tag": "orbit",
+      "label": "Canis III 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "focus": "BODY",
+      "mode": "orbit",
+      "sha256": "f80c2ec171c984491c47d56da1f9efa5779da953e85eb947dbb92d4923ddae4b"
+    },
+    {
+      "tag": "chase",
+      "label": "Canis III 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "focus": "BODY",
+      "mode": "orbit",
+      "sha256": "a77faba4c0b6a06d3fb00e63483890ca4ca354cd7dc15550ca6c13088af6c08d"
+    },
+    {
+      "tag": "returned",
+      "label": "天狼星 · Sirius A/B 双星系 · Canis III",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "focus": "BODY",
+      "mode": "solar",
+      "sha256": "1ecd9f47bc376a5515895bd702fcd8f73cc5f38cd8a27b104e8a892d3939dc50"
+    }
+  ],
+  "returnTuple": [
+    1,
+    7,
+    "sirius",
+    null,
+    "sirius-3",
+    "sir3-iii",
+    {
+      "zoom": 1
+    },
+    "readable",
+    "balanced",
+    0,
+    true
+  ],
+  "result": "PASS"
+}

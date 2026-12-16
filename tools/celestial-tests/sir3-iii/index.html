@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canis III · 组件观测台</title>
+<style>
+  html,body,#host{margin:0;height:100%;background:#050a13;color:white}
+  #enter{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);padding:18px 30px;background:#0c2031;color:#daf3fe;border:1px solid #8de;width:max-content;border-radius:6px;font-size:18px}
+</style>
+<button id="enter">进入观测 · Canis III</button>
+<main id="host"></main>
+<script type="module">
+  import { mountCanisIII } from '../../../src/celestial-observers/sir3-iii/index.js';
+  const button=document.querySelector('#enter');
+  button.onclick=()=>{
+    const finish=()=>{button.hidden=false;button.focus();};
+    button.hidden=true;
+    try { mountCanisIII(document.querySelector('#host'),{onExit:finish}); }
+    catch(error){finish();throw error;}
+  };
+</script>
+</html>

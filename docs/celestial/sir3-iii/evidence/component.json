@@ -1,0 +1,78 @@
+{
+  "browser": "138.0.7204.0",
+  "viewport": {
+    "width": 1360,
+    "height": 820
+  },
+  "failures": [],
+  "htmlSha256": "d85ff3eda94efdc1f6b8c4f70c1de0ce92108823385696dec407cec4e0d9f0f3",
+  "fonts": {
+    "H1": [
+      {
+        "familyName": "Liberation Serif (Fontations)",
+        "postScriptName": "LiberationSerif",
+        "isCustomFont": false,
+        "glyphCount": 9
+      }
+    ],
+    "H2": [
+      {
+        "familyName": "Noto Sans CJK SC (Fontations)",
+        "postScriptName": "NotoSansCJKsc-Regular",
+        "isCustomFont": false,
+        "glyphCount": 4
+      }
+    ]
+  },
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "frames": [
+    {
+      "name": "宽环之下",
+      "file": "01.png",
+      "angle": "5°N  /  8°E　1.00×",
+      "sha256": "a1dcdb1043527ae6685d976a4e44f78cde79d25928f83f36cb36495a1c4ff940"
+    },
+    {
+      "name": "撞击留下的光纹",
+      "file": "02.png",
+      "angle": "13°N  /  20°W　1.00×",
+      "sha256": "ec957cee3e6e555d195565ac1218c39946a5f246db2e3f3ad53dcd89e51c9e28"
+    },
+    {
+      "name": "日界线上的双沟",
+      "file": "03.png",
+      "angle": "16°S  /  60°E　1.00×",
+      "sha256": "97fdd6dd6f2c118433e9bd7c33f1c52880f8b03fcf5244e2c3899e4b04fb8e18"
+    },
+    {
+      "name": "双坑间的鞍部",
+      "file": "04.png",
+      "angle": "17°S  /  63°W　1.00×",
+      "sha256": "4d7efc6307273b96f4c3e7660d8032713740df56ff269f39a7f8cef0b36d114b"
+    },
+    {
+      "name": "背光弯月",
+      "file": "05.png",
+      "angle": "8°N  /  24°E　1.00×",
+      "sha256": "49203cb27289fe35d389275f60c70e1a2bbb91e76131f39d199a1f09a8c181a7"
+    },
+    {
+      "name": "极区斜照",
+      "file": "06.png",
+      "angle": "61°N  /  107°E　1.00×",
+      "sha256": "69e34f13921b8ab735e2702d9daca701defcfe8e6f72abb9eec1b51e0bb6bf6d"
+    },
+    {
+      "name": "凌越蓝巨行星",
+      "file": "07.png",
+      "angle": "11°S  /  61°E　1.00×",
+      "sha256": "8172a2b86b946f9db80c25e8fa95bbad9c4ae501294ff4c81fbdede9c32f5344"
+    },
+    {
+      "name": "远侧盆地",
+      "file": "08.png",
+      "angle": "8°S  /  157°E　1.00×",
+      "sha256": "c2157a57fc24bd1cbcfd4d8e9ec4656ebd7af533f062ec2f120e1528aa631730"
+    }
+  ]
+}
