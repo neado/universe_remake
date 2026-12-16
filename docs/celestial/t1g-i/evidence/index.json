@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "target": "t1g-i",
+  "route": "atlas-orbit:t1g-i",
+  "classification": "Real Chromium component harness screenshots, not native game or astronomical imagery; narrow viewport, not physical device.",
+  "product": "esbuild 0.24.2 standalone inline HTML (build.mjs)",
+  "productSHA256": "408c4ba141d139825281c3dd494b0f788b0d421a68945d72c232bb6f0baa6228",
+  "evidence": [
+    {
+      "file": "01-approach.png",
+      "kind": "component-render",
+      "label": "Initial approach; Harrow Basin and stylized parent.",
+      "width": 924,
+      "height": 680,
+      "bytes": 330839,
+      "sha256": "9e98746c6f4d8d0e4b388ba3c0919b720da62f75f89e6ec01719e867f9e3f5f9"
+    },
+    {
+      "file": "02-terminator.png",
+      "kind": "component-render",
+      "label": "Oblique terminator and Glass Meridian.",
+      "width": 924,
+      "height": 680,
+      "bytes": 334445,
+      "sha256": "5aaa5686702278693443a5f2ffd3947ee05c002691bdb5d37f754cc19ef9a20d"
+    },
+    {
+      "file": "03-north-crown.png",
+      "kind": "component-render",
+      "label": "High northern look at Blue Crown.",
+      "width": 924,
+      "height": 680,
+      "bytes": 350697,
+      "sha256": "171d02a51697ea4d8baf73105bfe4e8eb621b5cf142df57c7f8001e804cc1e4a"
+    },
+    {
+      "file": "04-far-hemisphere.png",
+      "kind": "component-render",
+      "label": "Far-side view centered on Far Rim.",
+      "width": 924,
+      "height": 680,
+      "bytes": 329427,
+      "sha256": "d2af86c0a432c3ceab8e29a9b47a76678cb0240fd215eb19c031fced06e1c3d6"
+    },
+    {
+      "file": "05-near-relief.png",
+      "kind": "component-render",
+      "label": "Near approach, false-color relief of Harrow Basin.",
+      "width": 924,
+      "height": 680,
+      "bytes": 360330,
+      "sha256": "b7c16c68cdf72460b49be0b0de0f8e2058da5c2db2ec923e92273607b66031a1"
+    },
+    {
+      "file": "06-southern-pass.png",
+      "kind": "component-render",
+      "label": "High southern view in false-color relief.",
+      "width": 924,
+      "height": 680,
+      "bytes": 381206,
+      "sha256": "0aa04b99147107d8aecd154782088e6a208ebfa7e43a9dc4ecba5a4e104ff0b7"
+    },
+    {
+      "file": "07-high-latitude.png",
+      "kind": "component-render",
+      "label": "High-latitude wide-angle visible pass.",
+      "width": 924,
+      "height": 680,
+      "bytes": 321609,
+      "sha256": "c26a52ace070adcd9fa95277d653f35c558a21bf805cdd9a85a3b0534a5a2641"
+    },
+    {
+      "file": "08-dark-pass.png",
+      "kind": "component-render",
+      "label": "Dark oblique approach in false-color relief.",
+      "width": 924,
+      "height": 680,
+      "bytes": 324760,
+      "sha256": "cd8ad59d00c47a904d2e27373c06c79c64953daf24cfe7ad666efc8f15a6047e"
+    },
+    {
+      "file": "09-narrow-terminator.png",
+      "kind": "component-render",
+      "label": "Narrow viewport; cabin instrument layout, not a phone.",
+      "width": 412,
+      "height": 713,
+      "bytes": 147200,
+      "sha256": "0b974edfcd0e0cae3b5c1d99a0e8ba5f8b09eb04526796fe2a01c3a8bbb6b6f7"
+    },
+    {
+      "file": "10-orbit-exit.png",
+      "kind": "component-render",
+      "label": "Returned to route selection after pressing Exit orbit.",
+      "width": 924,
+      "height": 680,
+      "bytes": 163313,
+      "sha256": "ccfccccca65184b5fcf4aa61d4e2fd6377f80eeea43e86fa2e0df099dc795563"
+    }
+  ]
+}
