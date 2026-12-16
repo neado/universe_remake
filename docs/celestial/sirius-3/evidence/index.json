@@ -1,0 +1,112 @@
+{
+  "scope": "独立游戏组件实际渲染；非原生游戏",
+  "route": "atlas-orbit:sirius-3",
+  "browser": "158.0.8127.0",
+  "buildSHA256": "692526bff238e62d916960381f572024ec6a6b2ee9076fa14fbf36e332085b7c",
+  "sourceSHA256": {
+    "src/celestial-observers/sirius-3/index.mjs": "50dd03d491108872eff43ee84021e6745efb3d30b56e275c21bb1b38889df4ad",
+    "src/celestial-observers/sirius-3/scene.mjs": "3fbf6f6805b2809bd82c891875db0c8688ca88a4e9a69b9ef32391059804ec90",
+    "src/celestial-observers/sirius-3/styles.mjs": "caa3bd6624ba74d4bad2a8bb6942b7d9a90d354f685ad89fa410fda81d2b24bf"
+  },
+  "shots": [
+    {
+      "file": "01-overview.png",
+      "sha256": "1f5d7b3e120c9a67a77d50c6ccdda26ca76afb5728c6263b04ebd693b2ea4dcc",
+      "description": "总览：蓝白云带、行星亮面、主环与外缘。",
+      "width": 1200,
+      "height": 900,
+      "canvas": [
+        880,
+        394
+      ]
+    },
+    {
+      "file": "02-grazing-plane.png",
+      "sha256": "5baed4e4c7562fba8a6fe9f58987718557258989f4e6dc05afc53d819f7ca1e9",
+      "description": "近环平面：环面视角压扁，比较环与行星视尺寸。",
+      "width": 1200,
+      "height": 900,
+      "canvas": [
+        880,
+        394
+      ]
+    },
+    {
+      "file": "03-polar-survey.png",
+      "sha256": "7d1a8646914e0d0610f24c802d59b650b0ab022204b767507241cb6b5f746cb2",
+      "description": "高纬观测：偏俯视，辨认行星环径向结构。",
+      "width": 1200,
+      "height": 900,
+      "canvas": [
+        880,
+        394
+      ]
+    },
+    {
+      "file": "04-cloud-transect.png",
+      "sha256": "19948c00f6e9020ec0bafe405dd684aad0fb17bc92672f32e84ac4b43c320017",
+      "description": "低纬近景：云带、椭圆风暴与掠过的前景环。",
+      "width": 1200,
+      "height": 900,
+      "canvas": [
+        880,
+        394
+      ]
+    },
+    {
+      "file": "05-terminator.png",
+      "sha256": "0292f75e1a46d52df34725f545cba3a586517c8ad094496cfb7233e07417c896",
+      "description": "晨昏：侧照，观察暗面边缘、大气与前景环。",
+      "width": 1200,
+      "height": 900,
+      "canvas": [
+        880,
+        394
+      ]
+    },
+    {
+      "file": "06-backscatter.png",
+      "sha256": "16b513de0ad2162d888580138c62f896bdbf9c0460da4949bb47943e01810d0c",
+      "description": "夜侧：背光剪影和侧缘散射。",
+      "width": 1200,
+      "height": 900,
+      "canvas": [
+        880,
+        394
+      ]
+    },
+    {
+      "file": "07-ring-shadow.png",
+      "sha256": "b77d3a0d52d833246adb7c901bc9c76c35d30b83e3b3aa4fef7c03f12577df1e",
+      "description": "南半面：行星照明投射到环面的阴影。",
+      "width": 1200,
+      "height": 900,
+      "canvas": [
+        880,
+        394
+      ]
+    },
+    {
+      "file": "08-outer-annulus.png",
+      "sha256": "da7e19892ece3eeb23f68738dd472a2d01b0ed2e3d9cfcd0290c009b60acdb0a",
+      "description": "偏置视角：外环、细环纹理与断续间隙。",
+      "width": 1200,
+      "height": 900,
+      "canvas": [
+        880,
+        394
+      ]
+    }
+  ],
+  "componentChecks": [
+    "进入/默认视角",
+    "八个独立渲染视角",
+    "方向键转向与 Home 重置",
+    "鼠标拖动",
+    "Esc 退出与恢复焦点",
+    "窄屏组件无横向滚动",
+    "按钮退出",
+    "无页面错误"
+  ],
+  "nativeRoute": "候选分支未接线；本组件测试未验证原生游戏"
+}
