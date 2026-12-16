@@ -1,0 +1,51 @@
+--- a/src/explore/explore-scene.js
++++ b/src/explore/explore-scene.js
+@@ -40,6 +40,7 @@
+ import {
+   approachDistance, arrivalDistance, BRAKE_EXPONENT, OPEN_APPROACH, RING_APPROACH, STREAK_SECONDS, WarpFraming,
+ } from './warp-framing.js';
++import { velaExitCue, holdingVelaExit } from './vela-exit-take.js';
+ import { createElysanthemDysonArray } from './dyson-array-elysanthem.js';
+ import { applyPearlShellDetail } from './pearl-shell.js';
+ import { createInnerWarpBeacon } from './elysanthem-transit.js';
+@@ -4579,6 +4580,7 @@
+     this.undockState.active = false;
+     this.shipCloseInspect = false;
+     this.dockedAtPort = false;
++    this.warpOriginId = this.currentSystemId;
+     this.warpTargetId = targetId;
+     this.warpCosmos?.setDestinationProfile(targetId, color, this.camera.aspect);
+     this.warpPath = targetId === 'homeport-interior' ? RING_APPROACH : OPEN_APPROACH;
+@@ -4734,6 +4736,12 @@
+     this.setCameraMode('system', { smoothFromCurrent: true, withIntro: true, reveal: true });
+     this.sysIntro.anchor = anchor;
+     this.sysIntro.dur = 2.65;
++    this.sysIntro.velaExit = velaExitCue(this.warpOriginId, this.currentSystemId, this.clock.elapsedTime);
++    if (this.sysIntro.velaExit) {
++      // The camera object still contains the previous, penultimate frame.
++      this.camera.position.copy(this.warpFrame.eye);
++      this._camLookTarget.copy(this.warpFrame.look);
++    }
+     this.warpFrame.beginReveal(this.camera, this._camLookTarget, anchor, this.sysOrbitCenter, this.sysIntro);
+   }
+ 
+@@ -9401,7 +9409,9 @@
+       this.warpCosmos?.hide();
+       this.warpRimLight.intensity = 0;
+       for (const m of this.warpGlowMats) m.emissiveIntensity = 0.72;
+-      this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, targetFov, 1 - Math.exp(-dt * 6));
++      if (!holdingVelaExit(this.sysIntro, this.clock.elapsedTime)) {
++        this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, targetFov, 1 - Math.exp(-dt * 6));
++      }
+       this.shipGroup.position.copy(this.shipPos).add(this.flightRenderOffset);
+     }
+ 
+@@ -10158,7 +10168,7 @@
+     } else if (this.cameraMode === 'system' && this.warpState === 'idle') {
+       const si = this.sysIntro;
+       const c = this.sysOrbitCenter;
+-      if (si.active) si.t = Math.min(si.dur, si.t + dt);
++      if (si.active && !holdingVelaExit(si, this.clock.elapsedTime)) si.t = Math.min(si.dur, si.t + dt);
+       if (si.active && si.anchor) {
+         this.warpFrame.reveal(si.t / si.dur, si.anchor, c);
+         desiredCamPos = this.warpFrame.eye;
