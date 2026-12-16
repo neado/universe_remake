@@ -1,6 +1,8 @@
 {
-  "signal": "ATLAS-DOT-READY v1",
+  "signal": "ATLAS-DOT-READY v2",
   "state": "OPEN",
   "branch": "atlas/development",
-  "scope": "fixed-natural-v1"
+  "scope": "fixed-natural-v1",
+  "ledgerBranch": "atlas/dot-claims-v2",
+  "ledgerGenesis": "46661d6927dbdd2324968b7d5d3407859519899024abf5d404de74d5021472a2"
 }
