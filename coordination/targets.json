@@ -1242,9 +1242,12 @@
       "id": "dice-i",
       "lane": "fictional-zones",
       "system": "dyson-horizon",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:dice-i"
+      ],
+      "local_evidence_builds": [
+        "e57c4b480506b002a4ce15df536dcccf288409fd0a1d9a9146236e51779275ff"
       ]
     },
     {
@@ -1260,18 +1263,24 @@
       "id": "dshep-i",
       "lane": "fictional-zones",
       "system": "dyson-horizon",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:dshep-i"
+      ],
+      "local_evidence_builds": [
+        "2353a5613abb7f63c39f7bc5e4745a57a7804fc974422a5ed7204c218dea1433"
       ]
     },
     {
       "id": "dshep-ii",
       "lane": "fictional-zones",
       "system": "dyson-horizon",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:dshep-ii"
+      ],
+      "local_evidence_builds": [
+        "6ffefa9a69d2db3a544ccdc6ca91743743d2c2f176e6f17ae473400f32e32a8c"
       ]
     },
     {
@@ -1339,18 +1348,24 @@
       "id": "ctitan-i",
       "lane": "heat-light",
       "system": "crab-nebula",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:ctitan-i"
+      ],
+      "local_evidence_builds": [
+        "683a60f076318683500ce8ee44b5ad862049e969d4ac9a1132e46b7f648ecd26"
       ]
     },
     {
       "id": "ctitan-ii",
       "lane": "heat-light",
       "system": "crab-nebula",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:ctitan-ii"
+      ],
+      "local_evidence_builds": [
+        "eb010e4150ede083c07fb3e6057025f4b2e3a9ff08c6e8d290cbacb741f02524"
       ]
     },
     {
@@ -1369,9 +1384,12 @@
       "id": "smirror-i",
       "lane": "fictional-zones",
       "system": "elysian-sanctum",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:smirror-i"
+      ],
+      "local_evidence_builds": [
+        "23c1c16281c3c00d5de57f223122381b62df5a565f0e0cf8d89be8de8886ecd5"
       ]
     },
     {
