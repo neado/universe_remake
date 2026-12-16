@@ -1,0 +1,234 @@
+{
+  "overall": "PASS",
+  "profile": "targeted",
+  "cacheEnabled": false,
+  "passed": 37,
+  "cached": 0,
+  "executed": 37,
+  "failed": 0,
+  "skipped": 0,
+  "checks": [
+    {
+      "id": "syntax-src-celestial-observers-carc-i-index-mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "418520259007"
+    },
+    {
+      "id": "syntax-src-celestial-observers-carc-i-model-mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "c1f48ee27747"
+    },
+    {
+      "id": "syntax-src-celestial-observers-carc-i-optics-mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "15f0c7a5852c"
+    },
+    {
+      "id": "syntax-src-celestial-observers-carc-i-style-mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "ea9f83ce31f0"
+    },
+    {
+      "id": "syntax-src-celestial-observers-carc-i-terrain-mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "e177a7800f14"
+    },
+    {
+      "id": "syntax-tools-celestial-tests-carc-i-check-evidence-mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "09e509c06f81"
+    },
+    {
+      "id": "syntax-tools-celestial-tests-carc-i-component-mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "ab95bba2e718"
+    },
+    {
+      "id": "syntax-tools-celestial-tests-carc-i-freeze-mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "aedfcb8e1b6f"
+    },
+    {
+      "id": "syntax-tools-celestial-tests-carc-i-lab-mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "95859b5d9e35"
+    },
+    {
+      "id": "syntax-tools-celestial-tests-carc-i-native-mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "d4d4448d0948"
+    },
+    {
+      "id": "syntax-tools-celestial-tests-carc-i-test-mjs",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "dc2965c05fcd"
+    },
+    {
+      "id": "probe-encounter",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "e419af4d0f3f"
+    },
+    {
+      "id": "probe-ledger",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "d8c3d95b9459"
+    },
+    {
+      "id": "probe-galaxy",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "8264e0aea96c"
+    },
+    {
+      "id": "probe-procedural",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "34a3b627a00c"
+    },
+    {
+      "id": "check-aurora",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "d52b47f09078"
+    },
+    {
+      "id": "check-aurora-motion",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "3fd291c3763c"
+    },
+    {
+      "id": "check-aurora-trial",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "93703a5e59ef"
+    },
+    {
+      "id": "check-aurora-body",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "1d8d802a5637"
+    },
+    {
+      "id": "check-atlas-visual",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "e60a02ec1f22"
+    },
+    {
+      "id": "check-destinations",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "1ee125347a56"
+    },
+    {
+      "id": "check-landing-grid",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "d27977decb18"
+    },
+    {
+      "id": "check-terrain-detail",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "16e5b65695a2"
+    },
+    {
+      "id": "test-atlas-return",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "8c2643853411"
+    },
+    {
+      "id": "check-celestial-showcase",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "b47de788fe75"
+    },
+    {
+      "id": "check-atlas-free-flight",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "d29cd1900d16"
+    },
+    {
+      "id": "check-scale-warp-tunnel",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "d41a8a0905f1"
+    },
+    {
+      "id": "check-stargate-portal",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "8aaee69dd9ac"
+    },
+    {
+      "id": "check-ice-giants-and-moons",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "d0b327b3dc58"
+    },
+    {
+      "id": "check-elysanthem-style",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "a1383cedf719"
+    },
+    {
+      "id": "check-dyson-array-elysanthem",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "ec74d4bdf847"
+    },
+    {
+      "id": "check-save-fusion",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "7aa426b39b55"
+    },
+    {
+      "id": "check-surface-upgrades",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "643603704655"
+    },
+    {
+      "id": "check-grand-orbit",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "115588183701"
+    },
+    {
+      "id": "check-atlas-warp-drive",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "95ada9cdf5a1"
+    },
+    {
+      "id": "check-wonder-expedition",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "8e1ca5b7304c"
+    },
+    {
+      "id": "check-explore-celestials",
+      "status": "PASS",
+      "exitCode": 0,
+      "inputHash": "ecea4e2ae1fe"
+    }
+  ]
+}
