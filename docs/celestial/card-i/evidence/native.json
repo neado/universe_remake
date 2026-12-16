@@ -1,0 +1,97 @@
+{
+  "label": "旧版原生基线 · 未接入候选组件",
+  "route": "atlas-orbit:card-i",
+  "base": "798d4ae462f350a6040b247c822ddc43273bf79cd1f0c5c7bab2d0443007b3cc",
+  "chromium": "138.0.7204.0",
+  "viewport": {
+    "width": 1120,
+    "height": 720
+  },
+  "dpr": 1,
+  "errors": [],
+  "steps": [
+    {
+      "phase": "select",
+      "label": "船底座 · Carina 蓝巨星域 · Argos I",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "mode": "solar",
+      "moon": "card-i",
+      "planet": "carina-d",
+      "system": "carina"
+    },
+    {
+      "phase": "enter",
+      "label": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "mode": "orbit",
+      "moon": "card-i",
+      "planet": "carina-d",
+      "system": "carina",
+      "filename": "09-native-orbit.png",
+      "sha256": "c63930c9b60cd3f839a93d142a6a039d0eed31ff51e005d08009f1a8da28d918"
+    },
+    {
+      "phase": "observe",
+      "label": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "mode": "orbit",
+      "moon": "card-i",
+      "planet": "carina-d",
+      "system": "carina",
+      "filename": "10-native-chase.png",
+      "sha256": "bc78691cfc5a7f471fd579c1a5b195b81fbed25402db7880a6be7a5c975ff0f9"
+    },
+    {
+      "phase": "exit",
+      "label": "船底座 · Carina 蓝巨星域 · Argos I",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "mode": "solar",
+      "moon": "card-i",
+      "planet": "carina-d",
+      "system": "carina"
+    },
+    {
+      "phase": "re-enter",
+      "label": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "mode": "orbit",
+      "moon": "card-i",
+      "planet": "carina-d",
+      "system": "carina"
+    },
+    {
+      "phase": "return",
+      "label": "船底座 · Carina 蓝巨星域 · Argos I",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "mode": "solar",
+      "moon": "card-i",
+      "planet": "carina-d",
+      "system": "carina"
+    }
+  ],
+  "build": {
+    "app.css": "084fce12cea11d02afb0a3ef96aeb1f124f7b391f00ba8aa589397d32e21c75c",
+    "app.js": "7b03ca794b706bc5c22ad38c876a84befbcd355c7231361dfb803ad409b7c550",
+    "assets/combat/ancient-stargate.glb": "7dfe0f9c5124e094980a95f9293d0b2a1e81af8f428c8c68837a7fd562b88c75",
+    "assets/combat/fps-viewmodel.glb": "f36de67acda6e9b1b95a6f8ad4e06be1a9485670869a76e7e2410531bf612466",
+    "assets/draco/draco_decoder.wasm": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac",
+    "assets/draco/draco_wasm_wrapper.js": "8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6",
+    "assets/solar/asteroid-pack.glb": "ed0c38f3980e511e1bdc456f7e946cf31e091c623da998a4a7e101c7cb5f4a19",
+    "assets/solar/deep-space-observatory.glb": "c3ce98ec0719335b7f1b7f8cb181610ef410c7c13852c3e7bf435da780f67916",
+    "assets/solar/earth-epic.glb": "fbb8585657b482057ff3f4c19f7283aa9b67409cdbb4d0b8e0a0a403dc3f1057",
+    "assets/solar/nebula-skybox.glb": "6640f28b9270570e43a77c98ddf698f2973f6b19c3adf55373325cb992241c2e",
+    "chunk-OKZ4CIAB.js": "96e5cdf3752b7c59db81b4c95083af206bbfcc4fb38068870287a49a93443634",
+    "chunk-RR2FX6OW.js": "4be7ab1f8eed717ed74c241e1e1c66327b4fa9b6d4001f5964263d1c5a9a5546",
+    "chunk-VPP4PRLW.js": "0103a7945955439317bac996fd41cbb246116b45d1ca6da298426d22e66e9a42",
+    "encounter-model-W7ITZPTB.js": "de108431b7c6bd7b5cb49d3aa104eeff038cd32062b4fc6483cff617bdfaf6ac",
+    "gravity-wave-view-FC2SII3Y.js": "3233bf59f9ab591deceb5e614e8ab1fc9469422ed02ca039053a8a4a95c50f3e",
+    "index.html": "b2bb23252d5506cee03f50761e45fd65c5d2a9496973079aadc54efe40963220",
+    "mercury-pds-caloris-SPXN5JY2.js": "b45807760d48ebd35daacdff318e51aede94bbcdc8f63778a5887b87d56e0c67",
+    "mercury-pds-data-SLAEBDES.js": "179ba7bdc0ab7172378c1b2baaec277abe18cd2ed7b0d8350fc64190676db4d9",
+    "mercury-sander-survey-KFQ5OJ6O.js": "aa1e3bf694dacdcd031f4f880a793a94368ca54275cc5c0609c627f989b2562a",
+    "mercury-sander-tile-EAIC4LHR.js": "7cff2a427789be0d9c29ca7c903888dacd5808ff66f1680497a0e75d4436a7fc",
+    "procedural-catalog-CQXNHUDI.js": "b4a1725b92344c90f090081599f363d5237910a3925e8a047207fe3e5a55d0b5"
+  },
+  "buildSha256": "be49152d6e43ca43e7829a62188e867b4529cefac5d5f992513d66decce2e00c",
+  "result": "PASS"
+}
