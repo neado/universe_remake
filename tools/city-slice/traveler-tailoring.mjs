@@ -64,7 +64,8 @@ export function jacketSurface(rows){
     const localZone=bell(y-1.334,.037)*bell(wrapped(a-.78),.225);
     const shallow=.00078*localZone*Math.sin(a*51+y*131)*Math.cos(y*333-a*19);
     const dr=(hangs+pull+fold+shallow)*ramp(.905,.944,y)*(1-ramp(1.415,1.456,y));
-    const dy=-hemWeight*(.016*front+.014*Math.sin(a+.5)-.007*Math.sin(a)**2)+
+    const rearTail=.031*back**1.45*(1-ramp(.851,.985,y));
+    const dy=-rearTail-hemWeight*(.016*front+.014*Math.sin(a+.5)-.007*Math.sin(a)**2)+
       .007*bell(y-1.117,.19)*Math.sin(a)*Math.cos(a*.5);
     return [Math.sin(phi)*(w+dr+lift),y+dy,z+Math.cos(phi)*(d+dr+lift)];
   }
@@ -77,7 +78,8 @@ export function jacketSurface(rows){
       uv.push(v*9.2+.072*zone*Math.sin(y*309),(y-.88)*10.7+.044*Math.cos(a*2)+.125*zone);
       // Same unpigmented fiber at every panel. A few percent geometry AO
       // sits in the lap folds only; the color itself is uniform.
-      const crease=clamp(.16*bell(y-yoke(phi)+.006,.011)+.26*bell(wrapped(phi-seam(y)),.053)
+      const rearYoke=.023*bell(wrapped(phi-3.14),.79)*bell(y-1.289-.043*Math.cos(phi-3.14),.013);
+      const crease=clamp(rearYoke+.16*bell(y-yoke(phi)+.006,.011)+.26*bell(wrapped(phi-seam(y)),.053)
         +.12*bell(y-.928,.047));
       c.copy(cream).lerp(slate,crease).multiplyScalar(.985+.005*grain(h,k===n?0:k));
       colors.push(c.r,c.g,c.b);
@@ -113,7 +115,7 @@ export function jacketSurface(rows){
   // lightweight underlap; no UV sticker with trim pretends to be an opening.
   const hp=[],hi=[];
   for(let j=0;j<=63;j++){
-    const a=TAU*j/63,y=.905+.005*Math.cos(a*3);
+    const a=TAU*j/63,y=.853+.003*Math.cos(a*3);
     hp.push(...sample(y-.008,a,-.009),...sample(y+.007,a,-.001));
     if(j<63){const p=2*j;hi.push(p,p+2,p+1,p+1,p+2,p+3);}
   }
@@ -282,13 +284,16 @@ export function makeFiberLob(){
     const part=wrapped(a-.36),cross=bell(part,.11)*bell(t-.34,.30);
     // Real crown-to-temple sweep. Near the viewer the edge has different
     // lengths, leaving the right ear and the left cheek edge readable.
-    const phi=a-.47*(1-t)**2 + .14*Math.sin(a+.44)*t
+    const phi=a-.52*(1-t)**2 + .14*Math.sin(a+.44)*t
       +.074*Math.sin(3.2*a+3.7*t)*t;
     const front=clamp((Math.cos(phi+.05)+.18)/1.18);
-    const ears=.044*bell(wrapped(phi-1.29),.33)+.024*bell(wrapped(phi+1.24),.43);
+    const ears=.059*bell(wrapped(phi-1.27),.31)+.030*bell(wrapped(phi+1.18),.38);
     const bunch=1-front**.51;
-    const wave=.0070*bunch*(.61*Math.sin(a*5.0-1.1)+.39*Math.sin(a*9.0+.89));
-    const ends=1.483+.229*front**1.22+ears+wave+.017*Math.sin(phi-.18)
+    const wave=.0112*bunch*(.54*Math.sin(a*5.0-1.1)+.32*Math.sin(a*9.0+.89)+.14*Math.sin(a*17.0-.42));
+    const tuck=.0177*bell(wrapped(phi-1.38),.37)*bell(t-.66,.26);
+    const sweep=.017*bell(wrapped(phi+.68),.69)*Math.sin(Math.PI*Math.min(t,.99))**.77;
+    const rearTurn=.0062*bell(wrapped(phi-2.81),1.23)*Math.sin(4*a-4.4*t)*bell(t-.78,.23);
+    const ends=1.491+.221*front**1.15+ears+wave+.017*Math.sin(phi-.18)
       -layer*(.009+.031*bunch);
     const y=mix(1.7757,ends,t)+.007*bell(part-.29,.55)*Math.sin(Math.PI*t)*Math.sin(1.65*a+.6)
       +.002*layer*(1-t)*Math.sin(Math.PI*t);
@@ -300,8 +305,8 @@ export function makeFiberLob(){
     const off=(grain*Math.sin(Math.PI*t*.89)**.73+
       .009*Math.sin(5*a-t*7.4)*bell(t-.76,.22)*bunch+
       .0045*layer*t*t);
-    const rx=(.094+off)*follow-.67*partSink-.007*ears*(1+3*t);
-    const rz=(.108+off)*follow-partSink;
+    const rx=(.094+off)*follow-.67*partSink-.007*ears*(1+3*t)+sweep-tuck+rearTurn;
+    const rz=(.108+off)*follow-partSink+.82*sweep-.34*tuck+.62*rearTurn;
     return [Math.sin(phi)*rx+.007*Math.sin(Math.PI*t)*Math.sin(a+.77),
       y,-.018+Math.cos(phi)*rz+.005*front*t,partSink];
   }
@@ -363,7 +368,7 @@ export function makeFiberLob(){
   }
   // Few actual fine wisps rise above the silhouette rather than a painted
   // halo. Two face-local layers use different loops so ears are partly open.
-  for(let i=0;i<31;i++){
+  for(let i=0;i<33;i++){
     const small=i<13,steps=8,base=positions.length/3;
     const lane=small?-.18-(i%13)*.112:.92+(i-13)*.252;
     const bow=.15*Math.sin(i*3.105),height=.007+.021*Math.sin(i*1.16+.31)**2;
@@ -374,7 +379,7 @@ export function makeFiberLob(){
       const w=(.00026+.00012*Math.sin(i*5.1)**2)*(.18+.82*Math.sin(Math.PI*t)**.38);
       for(let k=-1;k<=1;k+=2){
         positions.push(x+Math.sin(side)*open+k*Math.cos(side)*w,
-          y+open*(small?.81:.45),z+Math.cos(side)*open-k*Math.sin(side)*w);
+          y+open*(small?.78:.43),z+Math.cos(side)*open-k*Math.sin(side)*w);
         tint(a,u,k+i,p);uv.push((k+1)/2,u);
       }
       if(j<steps){const p=base+j*2;indices.push(p,p+2,p+1,p+1,p+2,p+3);}

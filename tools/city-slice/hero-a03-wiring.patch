@@ -1,0 +1,40 @@
+--- a/src/explore/a03-station.js
++++ b/src/explore/a03-station.js
+@@ -155,9 +155,10 @@
+   return{room,platform,cabin,train,link,seal};
+ }
+ 
+-export function createA03Station(reduced=false){
++export function createA03Station(reduced=false,filmActor=null){
+   const walker=createA03Walker(reduced),rail=createA03Rail();
+   const {room,platform,cabin,train,link,seal}=furnish();
++  filmActor?.bind({room,platform,cabin});
+   const camera=new THREE.PerspectiveCamera(64,1,.035,130);
+   const scratch=new THREE.Vector3(),forward=new THREE.Vector3();
+   const tripStart=A03_ANCHOR.clone().add(new THREE.Vector3(0,1.36,CABIN_Z).applyMatrix4(STATION_ORIENT).multiplyScalar(STATION_METRE));
+@@ -195,14 +196,21 @@
+         camera.position.set(p.x,1.66,-p.d);camera.rotation.set(p.pitch,-p.yaw,0,'YXZ');
+         frame.worldEye.copy(A03_ANCHOR).add(scratch.copy(camera.position).applyMatrix4(STATION_ORIENT).multiplyScalar(STATION_METRE));
+       }
+-      camera.getWorldDirection(forward).transformDirection(STATION_ORIENT);
++      filmActor?.update(dt,p,r,{pitch:r.aboard?pitch:p.pitch});
++      const active=filmActor?.active()?filmActor.camera:camera;
++      if(active!==camera){
++        if(active.aspect!==aspect){active.aspect=aspect;active.updateProjectionMatrix();}
++        if(r.aboard)frame.worldEye.add(scratch.copy(active.position).sub(camera.position).applyMatrix4(STATION_ORIENT).multiplyScalar(STATION_METRE));
++        else frame.worldEye.copy(A03_ANCHOR).add(scratch.copy(active.position).applyMatrix4(STATION_ORIENT).multiplyScalar(STATION_METRE));
++      }
++      active.getWorldDirection(forward).transformDirection(STATION_ORIENT);
+       frame.worldAim.copy(frame.worldEye).addScaledVector(forward,80);
+       frame.worldEye.applyMatrix4(world);frame.worldAim.applyMatrix4(world);
+       frame.worldUp.set(-1,0,0).transformDirection(world);
+-      frame.fov=fov;
++      frame.fov=active.fov;
+     },
+-    draw(renderer){const old=renderer.autoClear;try{renderer.autoClear=false;renderer.clearDepth();renderer.render(room,camera);}finally{renderer.autoClear=old;}},
+-    dispose(){const geo=new Set(),mat=new Set();room.traverse(o=>{if(o.geometry)geo.add(o.geometry);if(o.material)for(const m of [o.material].flat())mat.add(m);});
++    draw(renderer){const old=renderer.autoClear;try{renderer.autoClear=false;renderer.clearDepth();renderer.render(room,filmActor?.active()?filmActor.camera:camera);}finally{renderer.autoClear=old;}},
++    dispose(){filmActor?.dispose();const geo=new Set(),mat=new Set();room.traverse(o=>{if(o.geometry)geo.add(o.geometry);if(o.material)for(const m of [o.material].flat())mat.add(m);});
+       geo.forEach(g=>g.dispose());mat.forEach(m=>m.dispose());room.clear();}
+   };
+ }

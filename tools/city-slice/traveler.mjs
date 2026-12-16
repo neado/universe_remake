@@ -150,11 +150,11 @@ export function createCityTraveler(){
     m.position.set(x,y,z);m.scale.set(sx,sy,sz);return m;
   };
   add(rings([
-    [.785,sharp,sharp],[.816,.125,.078,-.004],[.861,.145,.094,-.006],[.907,.143,.093,-.007],
+    [.791,sharp,.016,-.009],[.806,.062,.047,-.011],[.834,.114,.074,-.008],[.861,.139,.087,-.006],[.907,.143,.093,-.007],
     [.951,.133,.085,-.007],[.974,sharp,sharp,-.006],
   ]),'suitEdge','HighWaistTrousers');
   const mantle=[
-    [.892,.156,.111,-.008],[.919,.160,.114,-.006],[.959,.153,.110,-.006],
+    [.850,.156,.105,-.007],[.886,.158,.111,-.007],[.919,.160,.114,-.006],[.959,.153,.110,-.006],
     [1.002,.141,.104,-.004],[1.064,.134,.101,-.006],[1.126,.140,.105,-.008],
     [1.197,.148,.110,-.010],[1.254,.156,.106,-.012],[1.316,.165,.094,-.012],
     [1.354,.172,.088,-.013],[1.384,.156,.078,-.013],[1.418,.106,.060,-.010],
@@ -170,7 +170,7 @@ export function createCityTraveler(){
   // Soft stand collar fitted to the existing anatomical neckline.
   const collar=rings([
     [1.420,.071,.057,-.008],[1.429,.065,.053,-.008],[1.445,.057,.049,-.009],
-    [1.464,.051,.045,-.010],[1.477,.048,.043,-.010],
+    [1.464,.052,.047,-.010],[1.484,.049,.044,-.011],
   ],36);
   const collarP=collar.attributes.position;
   for(let i=0;i<collarP.count;i++){
@@ -262,7 +262,7 @@ export function createCityTraveler(){
   const torsoPivot=new T.Vector3(0,1.082,-.014),neckAnchor=new T.Vector3(0,1.463,-.024);
   const torsoOffset=new T.Vector3(),neckWorld=new T.Vector3(),headOffset=new T.Vector3();
   let precedingYaw=0,turnFollow=0;
-  function pose({phase=0,effort=0,sideMove=0,forwardMove=1,speed=2.15,mounted=false}={}){
+  function pose({phase=0,effort=0,sideMove=0,forwardMove=1,speed=2.15,mounted=false,gazeYaw=0,gazePitch=0}={}){
     const energy=mounted?0:clamp(effort,0,1), yawPhase=phase*Math.PI*2;
     const bob=-.013+(Math.sin(yawPhase*2)*.011+.013)*energy;
     const stand=mounted?0:(1-energy),support=mounted?-.009:-.010*stand;
@@ -279,8 +279,8 @@ export function createCityTraveler(){
     // by 5 cm at the neck and visibly made the head float above the collar.
     torsoOffset.copy(torsoPivot).applyQuaternion(upper.quaternion).negate().add(torsoPivot);
     upper.position.set(support,bob,mounted?.012:0).add(torsoOffset);
-    head.rotation.x=mounted?-.026:-.012*stand;head.rotation.z=-.58*lean;
-    head.rotation.y=(mounted?.035:0)-.24*contra+.145*turnFollow;
+    head.rotation.x=mounted?-.026:-.012*stand+clamp(gazePitch,-.30,.28);head.rotation.z=-.58*lean;
+    head.rotation.y=(mounted?.035:0)-.24*contra+.145*turnFollow+(mounted?0:clamp(gazeYaw,-.70,.70));
     neckWorld.copy(neckAnchor).applyQuaternion(upper.quaternion).add(upper.position);
     headOffset.copy(neckAnchor).multiply(head.scale).applyQuaternion(head.quaternion);
     head.position.copy(neckWorld).sub(headOffset);head.position.y-=.0065;
@@ -341,6 +341,7 @@ export function createCityTraveler(){
       fabric.deform(sleeveHead,sleeveHinge,sleeveWrist);
     }
     hairPose.rotation.y=-.029*turnFollow+.088*contra;
+    hairPose.rotation.z=mounted?-.008:.012*turnFollow;
   }
   pose();
   return {root,pose};
