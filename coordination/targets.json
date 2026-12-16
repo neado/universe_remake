@@ -1678,36 +1678,48 @@
       "id": "bh-moon",
       "lane": "extreme",
       "system": "gargantua-bh",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:bh-moon"
+      ],
+      "local_evidence_builds": [
+        "ab2c646e5883e9c31b28f5bc81b57da2258c5046570818ea421ebb5f19223d8c"
       ]
     },
     {
       "id": "bh-toxic-far",
       "lane": "extreme",
       "system": "gargantua-bh",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:bh-toxic-far"
+      ],
+      "local_evidence_builds": [
+        "ab2c646e5883e9c31b28f5bc81b57da2258c5046570818ea421ebb5f19223d8c"
       ]
     },
     {
       "id": "bh-gas",
       "lane": "extreme",
       "system": "gargantua-bh",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:bh-gas"
+      ],
+      "local_evidence_builds": [
+        "ab2c646e5883e9c31b28f5bc81b57da2258c5046570818ea421ebb5f19223d8c"
       ]
     },
     {
       "id": "bh-outer-belt",
       "lane": "extreme",
       "system": "gargantua-bh",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:bh-outer-belt"
+      ],
+      "local_evidence_builds": [
+        "ab2c646e5883e9c31b28f5bc81b57da2258c5046570818ea421ebb5f19223d8c"
       ]
     },
     {
@@ -1723,9 +1735,12 @@
       "id": "dys-lava",
       "lane": "fictional-zones",
       "system": "dyson-horizon",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:dys-lava"
+      ],
+      "local_evidence_builds": [
+        "ab2c646e5883e9c31b28f5bc81b57da2258c5046570818ea421ebb5f19223d8c"
       ]
     },
     {
@@ -1786,9 +1801,12 @@
       "id": "dys-comet",
       "lane": "fictional-zones",
       "system": "dyson-horizon",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:dys-comet"
+      ],
+      "local_evidence_builds": [
+        "ab2c646e5883e9c31b28f5bc81b57da2258c5046570818ea421ebb5f19223d8c"
       ]
     },
     {
