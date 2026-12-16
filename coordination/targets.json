@@ -893,9 +893,12 @@
       "id": "carina-e",
       "lane": "heat-light",
       "system": "carina",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:carina-e"
+      ],
+      "local_evidence_builds": [
+        "918ed21fcedbd29f190e236214afd5c4327aa6a589e91faefc2dc5452f7fab22"
       ]
     },
     {
@@ -911,9 +914,12 @@
       "id": "carina-f",
       "lane": "heat-light",
       "system": "carina",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:carina-f"
+      ],
+      "local_evidence_builds": [
+        "efed21ec69ae993beea6b27870b00699458bc4176578d172b8c0de1da3eb2539"
       ]
     },
     {
@@ -982,18 +988,24 @@
       "id": "edmunds-i",
       "lane": "extreme",
       "system": "gargantua",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:edmunds-i"
+      ],
+      "local_evidence_builds": [
+        "4f6d141cb53e705139c6989d872fcc3b034fe630c6e99a8b359998b425d6f238"
       ]
     },
     {
       "id": "gargantua-halo",
       "lane": "extreme",
       "system": "gargantua",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:gargantua-halo"
+      ],
+      "local_evidence_builds": [
+        "9730e3133661a370ce37050189d56aad7dd91d0303dcd93155313616e1f61f8a"
       ]
     },
     {
@@ -1064,9 +1076,12 @@
       "id": "vela-d",
       "lane": "extreme",
       "system": "vela-pulsar",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:vela-d"
+      ],
+      "local_evidence_builds": [
+        "0e2d0895e19b834fe20a4f897193aef2efd315aef7ce441fff3f34558570a92f"
       ]
     },
     {
@@ -1273,9 +1288,12 @@
       "id": "crab-titan",
       "lane": "heat-light",
       "system": "crab-nebula",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:crab-titan"
+      ],
+      "local_evidence_builds": [
+        "3d9eae0bfd2a0e00449312c540163d6a01eb1d9c1c29616b065a5b67c80dca7f"
       ]
     },
     {
