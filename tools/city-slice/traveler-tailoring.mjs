@@ -274,76 +274,86 @@ export function makeClothLimb(kind,side){
  * the crown along the swept cap, instead of dozens of individually glossy tubes.
  */
 export function makeFiberLob(){
-  const n=110,rows=24,positions=[],colors=[],indices=[];
-  const base=new T.Color('#8c7053'),gold=new T.Color('#c9a66d'),highlight=new T.Color('#ebd6a5'),lower=new T.Color('#ba9868');
-  const lock=new T.Color();
-  function capPoint(a,t,overlay=0){
-      const lean=Math.sin(a-.62);
-      const phi=a-(1-t)**2*.58+Math.sin(a+.15)*.20*t+.056*Math.sin(3*a+t*2.4)*t;
-      const front=clamp((Math.cos(phi+.12)+.21)/1.21);
-      const temple=bell(Math.atan2(Math.sin(phi-1.10),Math.cos(phi-1.10)),.36);
-      const otherTemple=bell(Math.atan2(Math.sin(phi+.98),Math.cos(phi+.98)),.53);
-      const seam=bell(Math.atan2(Math.sin(a-.34),Math.cos(a-.34)),.104);
-      const hem=1.483+.230*front**1.24+.065*temple+.039*otherTemple
-        +.011*Math.sin(phi-.39)-overlay*(.009*temple+.049*otherTemple+.030*(1-front))
-        +.012*Math.sin(5*a+1.55)*(1-front)+.0034*Math.cos(14*a)*(1-front)
-        +.0014*Math.cos(38*a)*(1-front);
-      const y=mix(1.766,hem,t)+.0035*lean*Math.sin(t*Math.PI)+.0025*overlay*(1-t);
-      const skull=Math.sqrt(clamp(1-((y-1.629)/.146)**2));
-      const follow=mix(skull,.98,clamp((1.649-y)/.153));
-      const part=(.0072+.0011*Math.sin(t*7))*seam*bell(t-.29,.22);
-      const ribbons=(.0025*Math.sin(a*14+Math.sin(a*4)*1.5+t*1.45)+.0007*Math.sin(a*33+t*4.2))
-        *Math.sin(Math.PI*t*.83)**.9;
-      const curl=.009*t**6*Math.cos(5*phi-1.2)-.004*t**5;
-      const rx=(.096+curl+ribbons+.0049*overlay*t*t)*follow-.53*part-.010*temple*t*t-.0037*otherTemple*t*t;
-      const rz=(.109+curl+ribbons+.0038*overlay*t*t)*follow-part;
-      return [Math.sin(phi)*rx+.004*Math.sin(Math.PI*t)*Math.sin(2*a),y,
-        -.019+Math.cos(phi)*rz+.007*front*t-.0067*temple*t*t*t,seam];
+  const n=96,rows=25,positions=[],colors=[],indices=[],uv=[];
+  const rootTone=new T.Color('#877053'),midtone=new T.Color('#c7a774'),lightTone=new T.Color('#e9d39e'),
+    shadeTone=new T.Color('#ab895f');
+  const dye=new T.Color();
+  function scalp(a,t,layer=0){
+    const part=wrapped(a-.36),cross=bell(part,.11)*bell(t-.34,.30);
+    // Real crown-to-temple sweep. Near the viewer the edge has different
+    // lengths, leaving the right ear and the left cheek edge readable.
+    const phi=a-.47*(1-t)**2 + .14*Math.sin(a+.44)*t
+      +.074*Math.sin(3.2*a+3.7*t)*t;
+    const front=clamp((Math.cos(phi+.05)+.18)/1.18);
+    const ears=.044*bell(wrapped(phi-1.29),.33)+.024*bell(wrapped(phi+1.24),.43);
+    const bunch=1-front**.51;
+    const wave=.0070*bunch*(.61*Math.sin(a*5.0-1.1)+.39*Math.sin(a*9.0+.89));
+    const ends=1.483+.229*front**1.22+ears+wave+.017*Math.sin(phi-.18)
+      -layer*(.009+.031*bunch);
+    const y=mix(1.7757,ends,t)+.007*bell(part-.29,.55)*Math.sin(Math.PI*t)*Math.sin(1.65*a+.6)
+      +.002*layer*(1-t)*Math.sin(Math.PI*t);
+    const skull=Math.sqrt(clamp(1-((y-1.630)/.146)**2));
+    const follow=mix(skull,.95,clamp((1.651-y)/.168));
+    const partSink=.007*cross;
+    const grain=.0017*Math.sin(a*21+t*4.9+1.15*Math.sin(a*4.2))+
+      .0012*Math.sin(a*37-t*3.0);
+    const off=(grain*Math.sin(Math.PI*t*.89)**.73+
+      .009*Math.sin(5*a-t*7.4)*bell(t-.76,.22)*bunch+
+      .0045*layer*t*t);
+    const rx=(.094+off)*follow-.67*partSink-.007*ears*(1+3*t);
+    const rz=(.108+off)*follow-partSink;
+    return [Math.sin(phi)*rx+.007*Math.sin(Math.PI*t)*Math.sin(a+.77),
+      y,-.018+Math.cos(phi)*rz+.005*front*t,partSink];
+  }
+  function tint(a,t,k,p){
+    const parting=clamp(.54*(1-t)**4+20*p);
+    const longitudinal=(.5+.5*Math.cos(a*40.5+t*3.1+1.07*Math.sin(a*6.8)))**1.8;
+    const ribbon=(.5+.5*Math.sin(a*12+t*1.26))**2;
+    dye.copy(midtone).lerp(rootTone,parting).
+      lerp(lightTone,.055+.23*longitudinal+.16*ribbon).lerp(shadeTone,.17*t**2)
+      .multiplyScalar(.981+.019*Math.cos(k*1.29+a*37+t*2.4));
+    colors.push(dye.r,dye.g,dye.b);
   }
   for(let j=0;j<=rows;j++){
     const t=j/rows;
     for(let k=0;k<n;k++){
-      const a=TAU*k/n,[x,y,z,seam]=capPoint(a,t);
-      positions.push(x,y,z);
-      const strand=.5+.5*Math.sin(52*a+1.7*Math.sin(14*a)+.45*Math.sin(t*4));
-      const sweep=.5+.5*Math.sin(a*17+.98*Math.sin(a*5+.2)+t*1.66);
-      const root=(1-t)**4*.49+seam*bell(t-.21,.31)*.21;
-      lock.copy(gold).lerp(base,clamp(root));
-      lock.lerp(highlight,.12+.245*sweep+.20*strand)
-        .lerp(lower,.23*t**3).multiplyScalar(.98+.029*grain(j,k)-.080*seam*bell(t-.21,.28)-.033*t**8*(1-strand));
-      colors.push(lock.r,lock.g,lock.b);
+      const a=TAU*k/n,[x,y,z,p]=scalp(a,t);
+      positions.push(x,y,z);tint(a,t,k,p);uv.push(k/n,t);
       if(j<rows){
         const p=j*n+k,q=j*n+(k+1)%n;
         indices.push(p,p+n,q,q,p+n,q+n);
       }
     }
   }
-  // Five unequal swept outer layers. Each begins against the crown; only
-  // the taper lifts away. A genuine void behind the ends breaks the cap
-  // silhouette and catches light without baking a dark stripe.
-  const sections=[
-    [-.25,-1.60,.23,.955,.185,.0026],
-    [-.03,-1.14,.18,1.0,.226,.0038],
-    [.54,1.31,.24,.96,.157,.0024],
-    [1.86,2.88,.48,1.0,.205,.0042],
-    [4.14,4.20,.37,1.0,.260,.0047],
+  // These are curved cloth-thin wedges of hair, not tubular cords. Their
+  // long arcs leave staggered gaps on the ends and taper back to the scalp.
+  const locks=[
+    [.223,-1.03,.18,.96,.201,.011,.64],
+    [.305,-1.36,.18,.98,.152,.012,.90],
+    [.462,-1.68,.235,1.013,.153,.015,.75],
+    [.195,-2.06,.284,1.016,.174,.010,.92],
+    [.63,1.24,.25,.99,.119,.008,.70],
+    [.73,1.53,.315,1.03,.138,.010,.82],
+    [1.72,2.42,.37,1.01,.165,.009,.65],
+    [2.23,2.96,.38,1.029,.167,.011,.77],
+    [3.37,3.45,.43,1.031,.174,.010,.88],
+    [4.06,4.45,.37,1.02,.153,.012,.96],
   ];
-  for(let si=0;si<sections.length;si++){
-    const [start,end,t0,t1,width,rise]=sections[si];
-    const base=positions.length/3,steps=19,cols=9;
+  for(let i=0;i<locks.length;i++){
+    const [start,end,t0,t1,width,rise,bend]=locks[i];
+    const base=positions.length/3,steps=16,cols=7;
     for(let j=0;j<=steps;j++){
-      const u=j/steps,t=mix(t0,t1,u),w=width*Math.sin(Math.PI*u**.76)**.59+.007;
-      const center=mix(start,end,u**.74)+.064*Math.sin(Math.PI*u);
+      const u=j/steps,t=mix(t0,t1,u);
+      const w=width*Math.sin(Math.PI*u**.81)**.64+.0022;
+      const center=mix(start,end,u**.78)+.11*Math.sin(2.42*u)*(start>end?-1:1);
       for(let k=0;k<=cols;k++){
-        const v=k/cols,fall=Math.sin(Math.PI*v)**.74,a=center+(v*2-1)*w;
-        const [x,y,z]=capPoint(a,t,Math.cos((v-.5)*Math.PI)*(.45+.55*u));
-        const drift=rise*(.18+u**2)*fall+.0009;
-        const away=Math.atan2(x,z+.019);
-        const endRoll=.0036*(1-fall)*u**5;
-        positions.push(x+Math.sin(away)*drift,y+.014*u**5*(1-fall)-endRoll,z+Math.cos(away)*drift);
-        const grainColor=.5+.5*Math.sin(5.6*v*Math.PI+t*1.4+si*.83);
-        lock.copy(gold).lerp(highlight,.18+.18*grainColor+.09*fall).lerp(lower,.065*(1-u));
-        colors.push(lock.r,lock.g,lock.b);
+        const v=k/cols,round=Math.sin(Math.PI*v)**.71,a=center+(v*2-1)*w;
+        const [x,y,z,p]=scalp(a,t,round*(.27+.73*u));
+        const side=Math.atan2(x,z+.018),gap=rise*Math.sin(Math.PI*u*.75)**1.5*round+.00028;
+        const flick=.012*bend*Math.sin(u*4.5)*u*u*(.56+.44*round);
+        positions.push(x+Math.sin(side)*gap+Math.cos(side)*flick,y+.005*Math.sin(u*5.3)*(1-round),
+          z+Math.cos(side)*gap-Math.sin(side)*flick);
+        tint(a,t,k+i*7,p);uv.push(v,t);
         if(j<steps&&k<cols){
           const p=base+j*(cols+1)+k,q=p+1,nx=p+cols+1;
           indices.push(p,nx,q,q,nx,nx+1);
@@ -351,28 +361,25 @@ export function makeFiberLob(){
       }
     }
   }
-  // Feather-fine flyaways break the compact cut at the part and nape.
-  // Same mesh/material; they are placed along the cut, never scatter-prisms.
-  for(let i=0;i<22;i++){
-    const front=i<8,shift=(i%11)*.19,
-      lane=front?-.65+shift:.71+(i-8)*.31,steps=9,baseI=positions.length/3;
-    const wave=.13*Math.sin(i*1.04),rise=.0057+.0082*Math.sin(.43+i*1.19)**2;
+  // Few actual fine wisps rise above the silhouette rather than a painted
+  // halo. Two face-local layers use different loops so ears are partly open.
+  for(let i=0;i<31;i++){
+    const small=i<13,steps=8,base=positions.length/3;
+    const lane=small?-.18-(i%13)*.112:.92+(i-13)*.252;
+    const bow=.15*Math.sin(i*3.105),height=.007+.021*Math.sin(i*1.16+.31)**2;
     for(let j=0;j<=steps;j++){
-      const t=j/steps,u=(front?.18:.69)+t*(front?.69:.34);
-      const a=lane+wave*t+.099*Math.sin(TAU_HALF*t),[x,y,z]=capPoint(a,u,.27);
-      const radial=Math.atan2(x,z+.019),open=rise*Math.sin(TAU_HALF*t)**.72;
-      const w=(.00029+.00013*Math.sin(i*5.1)**2)*(.13+.87*Math.sin(TAU_HALF*t)**.32);
+      const t=j/steps,u=(small?.17:.60)+t*(small?.78:.42);
+      const a=lane+bow*t+.13*Math.sin(Math.PI*t),[x,y,z,p]=scalp(a,u,.29);
+      const side=Math.atan2(x,z+.018),open=height*Math.sin(Math.PI*t)**.77;
+      const w=(.00026+.00012*Math.sin(i*5.1)**2)*(.18+.82*Math.sin(Math.PI*t)**.38);
       for(let k=-1;k<=1;k+=2){
-        const r=radial+k*.003;
-        positions.push(x+Math.sin(r)*(open+.0002)+Math.cos(radial)*w*k,
-          y+open*(front?.59:.18),z+Math.cos(r)*(open+.0002)-Math.sin(radial)*w*k);
-        lock.copy(gold).lerp(highlight,.36+.19*Math.sin(2*t+i)**2);
-        colors.push(lock.r,lock.g,lock.b);
+        positions.push(x+Math.sin(side)*open+k*Math.cos(side)*w,
+          y+open*(small?.81:.45),z+Math.cos(side)*open-k*Math.sin(side)*w);
+        tint(a,u,k+i,p);uv.push((k+1)/2,u);
       }
-      if(j<steps){const p=baseI+j*2;indices.push(p,p+2,p+1,p+1,p+2,p+3);}
+      if(j<steps){const p=base+j*2;indices.push(p,p+2,p+1,p+1,p+2,p+3);}
     }
   }
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
-  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.setIndex(indices);g.computeVertexNormals();
+  const g=patternGeometry(positions,indices,colors,uv);
   return g;
 }

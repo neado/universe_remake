@@ -8,7 +8,7 @@ export const TRAVELER_HEIGHT=1.765;
 export const CIVIC_NANO_TINT=0xd3ccc0;
 export const CIVIC_GRIP=Object.freeze({x:.176,y:.887,z:.235});
 const FORWARD=new T.Vector3(0,0,1);
-const HEAD_SCALE=1.032,HEAD_DATUM=1.575;
+const HEAD_SCALE=1.032;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const sCurve=t=>t*t*(3-2*t);
@@ -24,12 +24,12 @@ export function approachTravelerYaw(current,target,seconds){
 }
 const swatch={
   textile:CIVIC_NANO_TINT, suitEdge:CIVIC_NANO_TINT, sole:CIVIC_NANO_TINT,
-  skin:'#c39884', face:'#ffffff', eye:'#ffffff', iris:'#697b68',
-  pupil:'#2d332d', brow:'#8d7663', hair:'#ffffff', lash:'#594a43',
+  skin:'#cda18c', face:'#ffffff', eye:'#ffffff', iris:'#61776c',
+  pupil:'#303934', brow:'#816d59', hair:'#ffffff', lash:'#5b4b41',
 };
-const skinBase=new T.Color('#cfa58f'),lipColor=new T.Color('#ae7372'),shadowColor=new T.Color('#956f61');
-const eyeWhite=new T.Color('#d8cec1'),irisWarm=new T.Color('#6d7c67'),irisDark=new T.Color('#33392f');
-function decodeSection(name,pigment){
+const skinBase=new T.Color('#d1ab93'),lipColor=new T.Color('#ac7471'),shadowColor=new T.Color('#9e7568');
+const eyeWhite=new T.Color('#e0d7c8'),irisWarm=new T.Color('#697e70'),irisDark=new T.Color('#34423a');
+function decodeSection(name,pigment,closed=false){
   const data=anatomicalSections[name];
   const p=atob(data.positions),f=atob(data.indices),xyz=[],index=[],colors=[];
   for(let i=0;i<p.length;i+=6){
@@ -59,9 +59,13 @@ function decodeSection(name,pigment){
       const mouth=g(x,.024)*g(y-1.563,.009);
       const corner=g(Math.abs(x)-.020,.009)*g(y-1.564,.011);
       const philtrum=g(x,.012)*g(y-1.577,.010);
-      point[0]*=1+front*(.022*cheek-.041*jaw);
-      point[2]+=front*(.0030*cheek-.0021*jaw+.0028*mouth-.0011*philtrum);
-      point[1]+=front*(.0014*corner+.0006*mouth*Math.tanh(x*40)-.0007*jaw);
+      const noseBridge=g(x,.014)*g(y-1.618,.020),noseTip=g(x,.017)*g(y-1.597,.012);
+      const chin=g(x,.031)*g(y-1.540,.012);
+      const orbital=g(Math.abs(x)-.035,.019)*g(y-1.615,.016);
+      point[0]*=1+front*(.019*cheek-.034*jaw-.025*noseTip);
+      point[2]+=front*(.0042*cheek-.0019*jaw+.0021*mouth-.0016*philtrum+
+        .0034*noseBridge+.0022*noseTip+.0022*chin+.0016*orbital);
+      point[1]+=front*(.0023*corner+.0006*mouth*Math.tanh(x*40)-.0005*jaw);
     }
     if(name==='hand'){
       const finger=clamp((-point[1]-.045)/.092,0,1),fan=clamp((point[0]+.024)/.053,0,1);
@@ -69,6 +73,14 @@ function decodeSection(name,pigment){
       point[2]+=(.010+.008*fan)*finger*finger;
       point[1]+=.0031*fan*finger*finger;
       point[0]*=1-.072*finger;
+      if(closed){
+        // Gently curve the outer digits at the two knuckles while leaving
+        // pad and wrist in place. Thumb is already modeled in the CC0 mesh.
+        const distal=finger**1.43;
+        point[1]+=(.025+.009*fan)*distal;
+        point[2]+=(.033+.012*fan)*distal;
+        point[0]*=1-.16*distal;
+      }
     }
     xyz.push(...point);
     if(pigment)colors.push(...pigment(point,i/6).toArray());
@@ -124,6 +136,12 @@ export function createCityTraveler(){
   mats.panelFill=mats.textile.clone();mats.panelFill.roughness=.87;
   mats.panelFill.sheen=.29;mats.panelFill.sheenRoughness=.94;
   mats.panelFilled=mats.panelFill.clone();mats.panelFilled.vertexColors=false;
+  // Soft skin return, small specular lobe; no lacquer or globally luminous
+  // material. The eye and skin highlights derive from existing station lights.
+  mats.face=new T.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:.88,
+    specularIntensity:.235,clearcoat:0,sheen:.075,sheenColor:new T.Color('#b5887f'),sheenRoughness:.89});
+  mats.hair=new T.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:.84,
+    specularIntensity:.24,clearcoat:0,sheen:.185,sheenColor:new T.Color('#ba9b67'),sheenRoughness:.83});
   function add(g,style,name,parent=body){
     const m=new T.Mesh(g,Array.isArray(style)?style.map(s=>mats[s]):mats[style]);m.name=name;parent.add(m);return m;
   }
@@ -166,15 +184,17 @@ export function createCityTraveler(){
   add(decodeSection('head',([x,y,z],i)=>{
     const t=(p,w)=>Math.exp(-((p/w)**2));const front=clamp((z-.048)*21,0,1);
     const mouthCurve=1.563+.0015*t(Math.abs(x)-.015,.012);
-    const lips=front*t(x,.024)*t(y-mouthCurve,.0057)*.58;
-    const cheeks=front*t(Math.abs(x)-.054,.020)*t(y-1.604,.025)*.17;
-    const lid=front*t(Math.abs(x)-.031,.018)*t(y-1.635,.0065)*.064;
-    const jaw=front*t(y-1.536,.018)*.13;
+    const lips=front*t(x,.026)*t(y-mouthCurve,.0061)*.54;
+    const cheeks=front*t(Math.abs(x)-.053,.024)*t(y-1.604,.024)*.20;
+    const lid=front*t(Math.abs(x)-.031,.018)*t(y-1.635,.0068)*.041;
+    const jaw=front*t(y-1.536,.018)*.15;
     const freckles=front*t(y-1.606,.016)*Math.max(0,Math.sin(i*87.196)-.81)*.25;
-    const local=.011*Math.sin(x*278+y*193)+.008*Math.cos(y*518+z*284);
-    const lowerLid=front*t(Math.abs(x)-.032,.018)*t(y-1.619,.011);
-    return skinBase.clone().lerp(lipColor,lips+cheeks).lerp(shadowColor,lid+jaw+freckles)
-      .multiplyScalar(1+local+.067*lowerLid);
+    const local=.009*Math.sin(x*278+y*193)+.007*Math.cos(y*518+z*284)+
+      .0061*Math.cos(i*371.47)*Math.sin(i*47.03);
+    const lowerLid=front*t(Math.abs(x)-.033,.020)*t(y-1.620,.011);
+    const lids=front*t(Math.abs(x)-.032,.015)*t(y-1.628,.0018)*.050;
+    return skinBase.clone().lerp(lipColor,lips+cheeks).lerp(shadowColor,lid+lids+jaw+freckles)
+      .multiplyScalar(1+local+.077*lowerLid);
   }),'face','AnatomicalFaceAndNeck',head);
   add(decodeSection('eyes',([x,y,z])=>{
     const radial=Math.hypot(Math.abs(x)-.03125,y-1.627);
@@ -184,15 +204,26 @@ export function createCityTraveler(){
   // Explicit small irises sit inside the shaped eyelid opening; the lenses
   // are low contrast and small enough not to read as glass toy eyes.
   for(const side of [-1,1]){
-    blob(head,'NaturalIris','iris',side*.03125,1.627,.0705,.0044,.0046,.00105,14);
-    blob(head,'Pupil','pupil',side*.03125,1.627,.0719,.00205,.00215,.00060,12);
+    blob(head,'NaturalIris','iris',side*.03125,1.6272,.07068,.0044,.00435,.00101,14);
+    blob(head,'Pupil','pupil',side*.03125,1.6272,.0719,.0019,.00196,.00057,12);
     const curve=new T.CatmullRomCurve3([
       new T.Vector3(side*.016,1.648,.0785),
       new T.Vector3(side*.029,1.652,.0775),
       new T.Vector3(side*.042,1.649,.072),
       new T.Vector3(side*.054,1.643,.0645),
     ]);
-    add(new T.TubeGeometry(curve,12,.00101,5,false),'brow','NaturalBrow',head);
+    // Lay individual brow fibers into one short ribbon. Ends thin out
+    // asymmetrically as they do on the actual bone, not a round tube.
+    const ps=[],is=[];
+    for(let k=0;k<=17;k++){
+      const u=k/17,at=curve.getPoint(u),w=(.00065+.0011*Math.sin(Math.PI*u)**.75)*(1-.36*u);
+      ps.push(at.x,at.y-w,at.z,at.x,at.y+w,at.z+.00018);
+      if(k<17){const i=k*2;is.push(i,i+2,i+1,i+1,i+2,i+3);}
+    }
+    if(side<0)for(let i=0;i<is.length;i+=3)[is[i],is[i+1]]=[is[i+1],is[i]];
+    const eyebrow=new T.BufferGeometry();eyebrow.setAttribute('position',new T.Float32BufferAttribute(ps,3));eyebrow.setIndex(is);
+    eyebrow.computeVertexNormals();
+    add(eyebrow,'brow','NaturalBrow',head);
   }
   for(const side of [-1,1]){
     const lash=new T.CatmullRomCurve3([
@@ -212,7 +243,7 @@ export function createCityTraveler(){
     add(soleGeo(false),'suitEdge','BootUpper',foot);add(soleGeo(true),'sole','ThinRubberSole',foot);
     return {side,fabric,calf,foot};
   });
-  const handGeometry=decodeSection('hand');
+  const handGeometry=decodeSection('hand'),guidingHandGeometry=decodeSection('hand',null,true);
   const arms=[-1,1].map(side=>{
     const pivot=new T.Group(),elbow=new T.Group();upper.add(pivot);pivot.add(elbow);
     pivot.position.set(side*.151,1.359,-.014);elbow.position.y=-.274;
@@ -222,26 +253,37 @@ export function createCityTraveler(){
     hand.position.set(0,-.226,.005);hand.scale.set(side*.96,.88,.88);hand.rotation.z=side*.047;
     const palmDatum=new T.Object3D();palmDatum.name=side>0?'GuidePalmDatum':'FreePalmDatum';
     palmDatum.position.set(0,-.270,.003);elbow.add(palmDatum);
-    return {side,pivot,elbow,fabric};
+    return {side,pivot,elbow,fabric,hand};
   });
   const hip=new T.Vector3(),ankle=new T.Vector3(),delta=new T.Vector3(),bend=new T.Vector3(),knee=new T.Vector3();
   const sleeveHead=new T.Vector3(),sleeveHinge=new T.Vector3(),sleeveWrist=new T.Vector3(),wrist=new T.Vector3(0,-.230,.003);
   const down=new T.Vector3(0,-1,0),direction=new T.Vector3();
-  const reach=new T.Vector3(),reachAxis=new T.Vector3(),guideElbow=new T.Vector3(),elbowAway=new T.Vector3(1,0,-.49),guideQ=new T.Quaternion();
+  const reach=new T.Vector3(),reachAxis=new T.Vector3(),guideElbow=new T.Vector3(),elbowAway=new T.Vector3(1,0,-.43),guideQ=new T.Quaternion(),upperBack=new T.Quaternion();
+  const torsoPivot=new T.Vector3(0,1.082,-.014),neckAnchor=new T.Vector3(0,1.463,-.024);
+  const torsoOffset=new T.Vector3(),neckWorld=new T.Vector3(),headOffset=new T.Vector3();
   let precedingYaw=0,turnFollow=0;
   function pose({phase=0,effort=0,sideMove=0,forwardMove=1,speed=2.15,mounted=false}={}){
     const energy=mounted?0:clamp(effort,0,1), yawPhase=phase*Math.PI*2;
     const bob=-.013+(Math.sin(yawPhase*2)*.011+.013)*energy;
-    const stand=mounted?0:(1-energy),support=-.010*stand;
+    const stand=mounted?0:(1-energy),support=mounted?-.009:-.010*stand;
     const yaw=root.rotation.y, turn=Math.atan2(Math.sin(yaw-precedingYaw),Math.cos(yaw-precedingYaw));precedingYaw=yaw;
     turnFollow=mounted?0:lerp(turnFollow,clamp(turn*9,-1,1),.32);
     const contra=Math.sin(yawPhase)*.058*energy;
-    const lean=stand*.017-Math.sin(yawPhase)*.022*energy;
-    upper.position.set(support,bob,0);head.position.set(support*.64,bob-(HEAD_SCALE-1)*HEAD_DATUM-.0065,0);
-    upper.rotation.y=contra+turnFollow*.085;
+    const lean=mounted?.019:stand*.017-Math.sin(yawPhase)*.022*energy;
+    upper.rotation.y=mounted?-.029:contra+turnFollow*.085;
     upper.rotation.z=lean;
-    upper.rotation.x=.020*energy*forwardMove;
-    head.rotation.x=-.012*stand;head.rotation.z=-.58*lean;
+    upper.rotation.x=mounted?.038:.020*energy*forwardMove;
+    // Rotate the jacket around the chest rather than the foot plane.
+    // Lock the anatomical neck to the same collar reference, while allowing
+    // the head to glance. Without this, a slight lean moved the shoulders
+    // by 5 cm at the neck and visibly made the head float above the collar.
+    torsoOffset.copy(torsoPivot).applyQuaternion(upper.quaternion).negate().add(torsoPivot);
+    upper.position.set(support,bob,mounted?.012:0).add(torsoOffset);
+    head.rotation.x=mounted?-.026:-.012*stand;head.rotation.z=-.58*lean;
+    head.rotation.y=(mounted?.035:0)-.24*contra+.145*turnFollow;
+    neckWorld.copy(neckAnchor).applyQuaternion(upper.quaternion).add(upper.position);
+    headOffset.copy(neckAnchor).multiply(head.scale).applyQuaternion(head.quaternion);
+    head.position.copy(neckWorld).sub(headOffset);head.position.y-=.0065;
     const {meters,plant}=travelerStride(speed),travel=meters*plant;
     // Through the planted phase the foot moves backward in model space by
     // exactly the ground distance advanced. The easing applies in the air.
@@ -250,7 +292,7 @@ export function createCityTraveler(){
       const walk=t<plant?t/plant:(t-plant)/(1-plant);
       const stride=t<plant?.5-walk:sCurve(walk)-.5;
       const lift=t<plant?0:Math.sin(Math.PI*walk)**1.55*.089;
-      hip.set(support+side*.079,.888+bob-.028*energy+side*.005*stand,side*.007*stand);
+      hip.set(support+side*.079,.888+bob-.028*energy+side*.005*stand-(mounted?.008:0),side*.007*stand+(mounted?.012:0));
       const floor=lift*energy;
       const px=side*.094+(side<0?-.012:-.006)*stand+sideMove*travel*stride*energy;
       const pz=side*.027+(side<0?-.031:.022)*stand+forwardMove*travel*stride*energy;
@@ -268,14 +310,18 @@ export function createCityTraveler(){
       direction.subVectors(ankle,knee).normalize();calf.position.copy(knee);
       calf.quaternion.setFromUnitVectors(down,direction);
     }
-    for(const {side,pivot,elbow,fabric} of arms){
+    for(const {side,pivot,elbow,fabric,hand} of arms){
       const swing=Math.cos(yawPhase)*side;
       pivot.rotation.set(swing*.308*energy*forwardMove+(side>0?.014:.041)*stand+.020,0,side*(.060+.019*energy));
       elbow.rotation.x=-.100-(.217+swing*.067)*energy-(side<0?.041:.016)*stand;
       elbow.rotation.y=side*.049;
-      if(mounted&&side>0){
+      const guide=mounted&&side>0;
+      hand.geometry=guide?guidingHandGeometry:handGeometry;
+      hand.rotation.set(guide?-.047:0,guide?.13*side:0,side*.047);
+      if(guide){
         const upperLen=.274,lowerLen=.270;
-        reach.set(CIVIC_GRIP.x,CIVIC_GRIP.y-bob,CIVIC_GRIP.z);
+        reach.set(CIVIC_GRIP.x,CIVIC_GRIP.y,CIVIC_GRIP.z).sub(upper.position)
+          .applyQuaternion(upperBack.copy(upper.quaternion).invert());
         reachAxis.subVectors(reach,pivot.position);
         const length=clamp(reachAxis.length(),.06,upperLen+lowerLen-.0005);
         reachAxis.normalize();
@@ -294,7 +340,7 @@ export function createCityTraveler(){
         .applyQuaternion(pivot.quaternion).add(pivot.position);
       fabric.deform(sleeveHead,sleeveHinge,sleeveWrist);
     }
-    head.rotation.y=-.24*contra+.145*turnFollow;hairPose.rotation.y=-.025*turnFollow+.090*contra;
+    hairPose.rotation.y=-.029*turnFollow+.088*contra;
   }
   pose();
   return {root,pose};

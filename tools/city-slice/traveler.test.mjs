@@ -94,7 +94,9 @@ test('real opaque hair frames the eyes; vertex-tinted face extends into the uppe
  const lob=root.getObjectByName('LayeredBlondeLob');
  const face=root.getObjectByName('AnatomicalFaceAndNeck');
  assert(lob.geometry.attributes.color.count>3000);
- assert(lob.material.roughness>=.9&&face.material.roughness>=.9&&face.material.vertexColors);
+ assert(lob.material.roughness>=.8&&face.material.roughness>=.85&&face.material.vertexColors);
+ assert(lob.material.specularIntensity<.27&&face.material.specularIntensity<.27);
+ assert(lob.material.clearcoat===0&&face.material.clearcoat===0);
  const head=new Box3().setFromObject(face),collar=new Box3().setFromObject(root.getObjectByName('SoftLowCollar'));
  assert(head.min.y<collar.max.y-.013&&head.max.y>collar.max.y+.19);
  for(const x of [-.029,.029]){
@@ -160,12 +162,12 @@ test('natural off-board weight shift, mounted unmodified pads, and local head fo
  const boots=[];root.traverse(o=>{if(o.name==='LowTransitBoot')boots.push(o);});
  pose();let dx=boots[1].position.x+boots[0].position.x;
  assert(dx<-.010&&boots[1].position.z-boots[0].position.z>.070);
- assert(Math.abs(head.position.x)>.004&&head.position.x<0);
+ assert(root.getObjectByName('QuartzNanocellTransitSuit').children[0].rotation.z>0);
  root.rotation.y=.36;pose();assert(head.rotation.y>.025&&root.rotation.y===.36);
  let max=head.rotation.y;
  for(let i=0;i<20;i++)pose();
  assert(max<.16&&Math.abs(head.rotation.y)<.006,'stabilizes at rest, not continuous orbit');
- pose({mounted:true});assert(Math.abs(head.position.x)<.000001&&head.rotation.y===0);
+ pose({mounted:true});assert(Math.abs(head.rotation.y)<.05);
  assert(boots.every(p=>Math.abs(Math.abs(p.position.x)-.094)<.00001));
 });
 
@@ -187,4 +189,29 @@ test('proportional face and real geometry polygons align without extra metallic 
  const before=Array.from(sleeves[1].geometry.attributes.position.array);
  pose({mounted:true});
  assert(sleeves[1].geometry.attributes.position.array.some((v,i)=>Math.abs(v-before[i])>.012));
+});
+
+test('mounted torso and finger articulation do not pull the hand off the board or move the feet',()=>{
+ const {root,pose}=createCityTraveler();
+ const datum=root.getObjectByName('GuidePalmDatum'),hand=datum.parent.getObjectByName('AnatomicalRelaxedHand');
+ const relaxed=hand.geometry;
+ const guide=new Vector3(CIVIC_GRIP.x,CIVIC_GRIP.y,CIVIC_GRIP.z);
+ pose({mounted:true});assert(hand.geometry!==relaxed);
+ const close=hand.geometry.attributes.position.array,open=relaxed.attributes.position.array;
+ assert(close.some((x,i)=>Math.abs(x-open[i])>.020),'genuine curled knuckle geometry');
+ assert(datum.getWorldPosition(new Vector3()).distanceTo(guide)<.010);
+ pose({mounted:true,phase:.8,effort:.8});
+ assert(datum.getWorldPosition(new Vector3()).distanceTo(guide)<.010);
+ pose({mounted:false});assert(hand.geometry===relaxed);
+});
+
+test('neck and stand collar stay joined through idle, rotation, stride and mounting',()=>{
+ const {root,pose}=createCityTraveler(),head=root.getObjectByName('UncoveredHumanHead');
+ const collar=root.getObjectByName('SoftLowCollar'),datum=new Vector3(0,1.463,-.024);
+ for(const mounted of [false,true])for(const phase of [0,.2,.6,.875]){
+   root.rotation.y=(phase-.33)*1.14;pose({phase,effort:phase,mounted});
+   const neck=head.localToWorld(datum.clone()).sub(new Vector3(0,-.0065,0));
+   const rim=collar.localToWorld(datum.clone());
+   assert(neck.distanceTo(rim)<.000001,'corresponding collar and neck share their pivot');
+ }
 });
