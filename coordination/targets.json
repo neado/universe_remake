@@ -425,9 +425,12 @@
       "id": "proxima-c",
       "lane": "nearby",
       "system": "alpha-centauri",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:proxima-c"
+      ],
+      "local_evidence_builds": [
+        "60daa2c44e64fe28d5c6e6fa60b5602e3006a0e84401847a8f651ce2dc7e7d21"
       ]
     },
     {
