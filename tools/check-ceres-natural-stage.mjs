@@ -50,9 +50,9 @@ const api=runInNewContext([
   section('const atlasWarpDrive = createAtlasWarpDrive','function formatWarpTargetName'),
   ...['formatWarpTargetName','resolveCurrentOrbitWarpTarget','startIntraWarpToTarget','selectedBody',
     'currentMoonEntries','selectedMoonEntry','renderPlanetList','showSolarSystem','updateDestination',
-    'selectPlanet','captureSolarContext','resolveLandingTarget','enterSurface','enterOrbitMode'].map(take),
+    'selectPlanet','captureSolarContext','resolveLandingTarget','enterSurface','enterOrbitMode','returnToObservation'].map(take),
   'async '+take('navigate'),
-  '({showSolarSystem,navigate,selectPlanet,enterSurface,atlasWarpDrive})'
+  '({showSolarSystem,navigate,selectPlanet,enterSurface,atlasWarpDrive,returnToObservation})'
 ].join('\n'),{
   state,AU_KM,SOLAR_BODIES:SOLAR_CHART_BODIES,createAtlasWarpDrive,orbitControlHint,orbitOnly,canSoundJupiter,
   document:{createElement:()=>({dataset:{},setAttribute:noop})},$:id=>id==='#planet-list'?host:{},
@@ -77,6 +77,31 @@ assert.equal(state.player.camera,'first');
 assert.match(state.message,/仅近轨观测/);
 assert.equal(api.enterSurface(),false);
 assert.equal(state.orbitReturnContext.selectedPlanet,'ceres');
+
+// Retain the same catalog selection after leaving orbit; exercise another
+// arrival through the real control path, not by assigning state.view.
+api.returnToObservation();
+assert.equal(state.view,'solar');
+assert.equal(state.scaleId,8);
+assert.equal(state.catalogOpen,true);
+assert.equal(state.orbitReturnContext,null);
+assert.equal(state.selectedPlanet,'ceres');
+assert.equal(state.player.flying,false);
+assert.equal(buttons.filter(b=>b.dataset.planet==='ceres').length,1);
+assert.deepEqual(buttons.map(b=>b.dataset.planet).filter(id=>id && id!=='ceres'),
+                 SOLAR_BODIES.map(b=>b.id));
+assert(api.enterSurface());
+for(let i=0;i<600 && api.atlasWarpDrive.isActive();i++) api.atlasWarpDrive.step(1/30);
+assert(!api.atlasWarpDrive.isActive());
+assert.equal(state.view,'orbit');
+assert.equal(state.orbitBody.body,CERES);
+assert.equal(state.orbitReturnContext.selectedPlanet,'ceres');
+assert.equal(api.enterSurface(),false);
+for (const b of SOLAR_BODIES) {
+  const builtin = warpTargets.find(t => t.id === b.id);
+  assert.equal(builtin?.body,b);
+  assert(!isAtlasCeres(builtin, state));
+}
 
 const camera=new THREE.PerspectiveCamera(74,1170/660,.25,34000);
 const scene={state,camera};
@@ -169,4 +194,25 @@ mutable.procedural=true;
 warm(mutable);
 assert(!preview.orbitPreview.stage.primary.userData.ceresDawn);
 preview.discardOrbitPreview();
-console.log('Ceres: atlas search, catalog, warp, native orbit, camera, no landing, DTM, lifecycle, provenance and cache PASS');
+
+// Run all adjacent system selections through the real intra-system warp
+// callback and return handler to catch stale orbitBody and index drift.
+api.returnToObservation();
+for (const planet of [...SOLAR_BODIES, CERES]) {
+  const nextEntry = entries.find(e=>e.key==='body:sol:'+planet.id);
+  assert(nextEntry,planet.id);
+  await api.navigate(nextEntry);
+  assert.equal(state.selectedPlanet,planet.id);
+  const destination=warpTargets.find(t=>t.id===planet.id);
+  api.atlasWarpDrive.start(destination);
+  for(let i=0;i<600 && api.atlasWarpDrive.isActive();i++) api.atlasWarpDrive.step(1/30);
+  assert(!api.atlasWarpDrive.isActive());
+  assert.equal(state.view,'orbit');
+  assert.equal(state.orbitBody.body,planet);
+  assert.equal(state.orbitReturnContext.selectedPlanet,planet.id);
+  api.returnToObservation();
+  assert.equal(state.view,'solar');
+  assert.equal(state.selectedPlanet,planet.id);
+}
+
+console.log('Ceres: atlas search, catalog, warp, native orbit, return/re-entry, eight planets, camera, no landing, DTM, lifecycle, provenance and cache PASS');
