@@ -25,6 +25,13 @@ const fs=world.material.fragmentShader;
 for(const marker of ['float seenSide=', 'float capDetail=cap*seenSide;', 'float province=', 'float frostEdge=',
  'cantaloupe(local', 'float resolution=1.-smoothstep', 'const vec2 wind=vec2(-.965,.262)', 'vec3 stepGrad=']) assert(fs.includes(marker),marker);
 assert(!world.material.uniforms.uTime && !fs.includes('emissive'));
+assert.equal(native.primary.geometry.attributes.position.count, 89*61);
+assert.deepEqual(Object.keys(world.material.uniforms),['uLight'],'V2 must retain the opaque, no-asset, no-timer budget');
+assert(!/sampler[23D]|texture[23D]?\s*\(/.test(fs),'material refinements cannot trigger imagery uploads');
+for(const term of ['wall=smoothstep', 'openNotch=', 'frostCoverage=', 'lagSediment=', 'quietCap=',
+  'seenSide*frostCoverage', 'localFrequency=1.-smoothstep', 'float depositAlpha=',
+  'source+depositAlpha*(', 'stains*=smoothstep']) assert(fs.includes(term),term);
+assert(!fs.includes('gl_FragDepth'),'only surface normals/colors change, not actual depth, terrain, or collision');
 assert.equal(world.material.uniforms.uLight.value.distanceTo(native.sunDir),0);
 const parent=native.group.getObjectByName('grand-orbit-parent:neptune');
 assert(parent?.material?.uniforms?.uSunDir || parent?.material?.uniforms?.uLight);
@@ -116,7 +123,7 @@ for(const [s,natural,n] of [['sol',true,1],['sol',true,1],['generated',false,2],
 }
 nativeCtx.testStage.dispose();
 console.log(JSON.stringify({status:'PASS',nativeRoute:true,entryCamera:true,neptuneCompanionUnchanged:true,
-  lowerApproachUnchanged:true,terrainDraws:1,activeSurfaceTriangles:10384,surfaceClock:false,
+  lowerApproachUnchanged:true,terrainDraws:1,activeSurfaceTriangles:10384,surfaceClock:false,materialOnlyV2:true,
   scopePositives:allowed.length,scopeNegatives:denied.length,canonicalCacheTransfer:true,scopeCacheFlipBothWays:true,
   cameraAltitudesKm:[entry,close,chase].map(x=>Math.round(x*10)/10)}));
 
