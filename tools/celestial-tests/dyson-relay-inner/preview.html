@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Inner Relay · ATLAS Observation Component</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a0b16;color:#f2eee7;font:14px system-ui,sans-serif}
+[hidden],body.plate-only nav{display:none!important}
+#scene{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto}
+body.plate-only #scene{grid-template-rows:minmax(0,1fr)}
+canvas{width:100%;height:100%;object-fit:contain;display:block}
+nav,#views{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+nav{padding:8px;min-height:56px;background:#171b29;border-top:1px solid #58414a}
+button{min-height:34px;border:1px solid #8b7c80;border-radius:4px;background:#252a3a;color:#f2eee7;padding:.32rem .61rem;font:inherit}
+button[aria-pressed=true]{background:#ffb889;border-color:#ffb889;color:#171321}
+button:focus-visible{outline:2px solid #96d5f1;outline-offset:2px}
+#exit{border-color:#ffb889;margin-inline-start:6px}
+#closed{padding:2rem}
+</style>
+<main id="scene" hidden>
+<canvas id="plate" width="1280" height="720" aria-label="Fictional Inner Relay component render"></canvas>
+<nav aria-label="Observation controls"><span id="views" aria-label="Camera views"></span><button id="exit" type="button">Exit observer</button></nav>
+</main>
+<section id="closed"><h1>Inner Relay component</h1><p id="message">Local preview lobby. These views do not enter the native game.</p><button id="enter" type="button">Reopen observer</button></section>
+<script type="module">
+import {mountDysonRelayPreview} from './preview.js';
+mountDysonRelayPreview({doc:document,win:window});
+</script>
