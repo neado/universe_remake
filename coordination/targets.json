@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "fixed-natural-v1",
-  "snapshot": "2026-12-16T13:19:00+08:00",
+  "snapshot": "2026-12-16T13:23:00+08:00",
   "state_note": "local_verified 不代表代码已合入。active_external 由协调员交接；不得重复领取。",
   "targets": [
     {
@@ -796,12 +796,14 @@
       "id": "carina-b",
       "lane": "heat-light",
       "system": "carina",
-      "state": "active_external",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:carina-b",
         "deep-approach:car-lava"
       ],
-      "note": "旧工作流已交候选证据，正迁移到新队列。"
+      "local_evidence_builds": [
+        "8081bb931bc470a23ff5f880ffb55edeb61f8de83c2bc350f7e2bed794fea988"
+      ]
     },
     {
       "id": "carina-c",
@@ -901,22 +903,26 @@
       "id": "gargantua-miller",
       "lane": "extreme",
       "system": "gargantua",
-      "state": "active_external",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:gargantua-miller",
         "deep-approach:bh-ice"
       ],
-      "note": "已由旧工作流领做，原生验收进行中。"
+      "local_evidence_builds": [
+        "1ecf2067dc75a06a524272be0ad598def9ba6c13d5f1ada1ade38d704c023aef"
+      ]
     },
     {
       "id": "gargantua-mann",
       "lane": "extreme",
       "system": "gargantua",
-      "state": "active_external",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:gargantua-mann"
       ],
-      "note": "旧工作流已交候选证据，正迁移到新队列。"
+      "local_evidence_builds": [
+        "12b3d42ab0787c2a365fcdafcbbba5de2488b58ed0328f60a70f46907866930c"
+      ]
     },
     {
       "id": "mann-i",
@@ -1056,11 +1062,13 @@
       "id": "cygnus-c",
       "lane": "extreme",
       "system": "cygnus-binary",
-      "state": "active_external",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:cygnus-c"
       ],
-      "note": "旧工作流已交候选证据，正迁移到新队列。"
+      "local_evidence_builds": [
+        "53a8d9060685e9d54b1a300d34c24fc06bcf7cd50db67466c2cefcfaf9fe9d94"
+      ]
     },
     {
       "id": "cygc-i",
@@ -1075,11 +1083,13 @@
       "id": "cygnus-d",
       "lane": "extreme",
       "system": "cygnus-binary",
-      "state": "active_external",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:cygnus-d"
       ],
-      "note": "旧工作流已交候选证据，正迁移到新队列。"
+      "local_evidence_builds": [
+        "4bbea172aee920f4e09b672d892db689bbefe715765957b0066282c6b7ac2a54"
+      ]
     },
     {
       "id": "cygd-i",
