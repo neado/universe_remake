@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scope": "fixed-natural-v1",
-  "snapshot": "2026-12-16T05:48:32.405Z",
+  "snapshot": "2026-12-16T05:51:25.550Z",
   "state_note": "local_verified 不代表代码已合入。active_external 由协调员交接；不得重复领取。",
   "targets": [
     {
@@ -404,9 +404,12 @@
       "id": "proxima-b",
       "lane": "nearby",
       "system": "alpha-centauri",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:proxima-b"
+      ],
+      "local_evidence_builds": [
+        "50730d69aac0c07e8c5acd13ccdaf5805ecc49399b7e84799b64e886d68e54e3"
       ]
     },
     {
