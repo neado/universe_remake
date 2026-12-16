@@ -21,6 +21,7 @@ open.addEventListener('click',()=>{
   try{
     dock.hidden = true;
     mountCanisObserver(host, {route:requested,onExit: outcome=>{
+      status.dataset.target=outcome.targetId;
       dock.hidden=false;
       status.textContent = '已返回 ' + outcome.route;
       open.focus();
