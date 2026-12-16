@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Frostbite · 组件交互样机</title>
+<style>
+  body { margin:0; color:white; background:#07111c; font-family:sans-serif }
+  #harness { position:fixed; inset:0; display:grid; place-content:center; text-align:center }
+  #mount:not(:empty) { position:fixed; inset:0; }
+  #launch { color:#d3faf6; background:#0d262b; font-size:1rem; padding:1rem; border:1px solid #89d7c6; }
+</style>
+<div id="harness">
+  <p>Frostbite · 组件交互样机，不是原生游戏入口</p>
+  <button id="launch">进入冰月观测</button>
+  <output id="result"></output>
+</div>
+<div id="mount"></div>
+<script>(()=>{var V=Object.freeze({id:"sir4-i",systemId:"sirius",bodyId:"sirius-4",name:"Frostbite",route:"atlas-orbit:sir4-i"}),L=Object.freeze([{name:"母星同框",label:"CONJUNCTION",lon:-15,lat:18,phase:42,az:141,radius:.32,x:.57,y:.5,host:[-.08,.17,.53],note:"左上方的深蓝弧面是母星 Sirius IV。拖动冰月，跟踪冰原上穿过晨昏线的裂谷。"},{name:"低角度日照",label:"RAKING LIGHT",lon:94,lat:-8,phase:82,az:27,radius:.56,x:.38,y:.53,note:"光从右上方掠过。调整相位，观察同一块起伏的冰面怎样从亮缘变成阴影。"},{name:"北极霜原",label:"POLAR CAP",lon:-116,lat:74,phase:34,az:208,radius:.45,x:.5,y:.52,note:"视线转向北极。模型让高纬区更明亮；这里的浅色是预设反照率，不是成分证据。"},{name:"环形洼地",label:"IMPACT BASIN",lon:35,lat:12,phase:65,az:164,radius:1.86,x:.51,y:.53,note:"放大看环壁与中央低地。改变入射方向后，阴影会翻转，地貌本身保持不动。"},{name:"裂隙分布",label:"FRACTURE MAP",lon:-68,lat:-18,phase:28,az:60,radius:.43,x:.5,y:.5,mode:"fractures",note:"琥珀色标出程序生成的裂隙带。开关增强层对比原貌，这不是热像或矿物光谱。"},{name:"冰弧逆光",label:"BACKLIGHT",lon:115,lat:12,phase:137,az:74,radius:.39,x:.49,y:.54,note:"主光移到月背，仅留窄弧。暗面仍有少量人为补光，方便辨认轮廓。"},{name:"南缘飞掠",label:"LOW PASS",lon:-152,lat:-39,phase:49,az:113,radius:1.15,x:.73,y:1.41,note:"把视线压向地平线，月面弯曲，远处的纹理被压缩。拖动查看相邻经线的冰脊。"},{name:"凌越母星",label:"TRANSIT",lon:176,lat:-12,phase:118,az:182,radius:.205,x:.47,y:.47,host:[.12,.72,.99],note:"暗色冰月掠过蓝色云带。两颗天体的画面比例与相对位置只用于构图，不预报凌星。"}].map(t=>Object.freeze({...t,host:t.host&&Object.freeze(t.host)}))),B=Math.PI/180,N=(t,e,n)=>Math.max(e,Math.min(t,n)),Mt=t=>((t+180)%360+360)%360-180,st=t=>(1+Math.cos(N(t,0,180)*B))/2;function nt(t){if(!Number.isInteger(t)||!L[t])throw new RangeError("Unknown Frostbite view");return{...L[t],index:t,fractures:L[t].mode==="fractures"}}function at(t,e,n){return{...t,lon:Mt(t.lon-e),lat:N(t.lat+n,-90,90)}}function lt(t){let e=t.phase*B,n=t.az*B;return[Math.cos(n)*Math.sin(e),Math.sin(n)*Math.sin(e),Math.cos(e)]}function it(t,e,n){if(t*t+e*e>1)return null;let r=Math.sqrt(Math.max(0,1-t*t-e*e)),s=n.lat*B,c=n.lon*B,d=r*Math.cos(s)-e*Math.sin(s);return[t*Math.cos(c)+d*Math.sin(c),e*Math.cos(s)+r*Math.sin(s),d*Math.cos(c)-t*Math.sin(c)]}function ct(t){return()=>(t=Math.imul(t,1664525)+1013904223>>>0,t/4294967296)}var G=ct(7109375),T=Float32Array.from({length:64**3},G),K=t=>t*t*(3-2*t),z=(t,e,n)=>t+(e-t)*n,y=(t,e,n)=>K(N((n-t)/(e-t),0,1));function b(t,e,n){let r=Math.floor(t),s=Math.floor(e),c=Math.floor(n),d=r&63,a=r+1&63,o=(s&63)<<6,h=(s+1&63)<<6,g=(c&63)<<12,f=(c+1&63)<<12,l=K(t-r),u=K(e-s),C=K(n-c);return z(z(z(T[g+o+d],T[g+o+a],l),z(T[g+h+d],T[g+h+a],l),u),z(z(T[f+o+d],T[f+o+a],l),z(T[f+h+d],T[f+h+a],l),u),C)}var Y=new Map,pt=(t,e,n)=>t+64*e+4096*n;function dt(t,e,n,r){let s=1.55*r,c={x:t,y:e,z:n,radius:r};for(let d=Math.floor((t-s)*10);d<=(t+s)*10;d++)for(let a=Math.floor((e-s)*10);a<=(e+s)*10;a++)for(let o=Math.floor((n-s)*10);o<=(n+s)*10;o++){let h=pt(d,a,o);Y.has(h)||Y.set(h,[]),Y.get(h).push(c)}}dt(...it(0,0,{lat:12,lon:35}),.155);for(let t=0;t<3600;t++){let e=2*G()-1,n=2*Math.PI*G(),r=Math.sqrt(1-e*e);dt(Math.sin(n)*r,e,Math.cos(n)*r,.004+G()**7*(t<320?.102:.028))}function vt(t,e,n,r,s){let c=b(3*t+7,3*e,3*n),d=b(7*t,7*e,7*n),a=b(14*t,14*e+9,14*n),o=b(38*t,38*e,38*n),h=b(92*t,92*e,92*n),g=b(235*t,235*e,235*n),f=b(525*t,525*e,525*n),l=(d-.5)*.15+(a-.5)*.055+(o-.5)*.018+(h-.5)*.006,u=l*.41+(h-.5)*.003+(g-.5)*.0012,C=Math.min(Math.abs(.36*t+.89*e-.23*n-.05+u),Math.abs(.78*t-.48*e+.47*n-.18-u),Math.abs(.51*t+.12*e-.85*n+.48+u*.47),Math.abs(.03*t+.95*e+.31*n+.18+u)),x=Math.min(C*1.25,Math.abs(b(t*3.2+l,e*3.2+l,n*3.2+4)-.47+u*.57)*2.9),R=Math.abs(b(t*7+11,e*7+l,n*7+l)-.55),M=1-y(.002,.016,x),F=1-y(.001,.009,R),S=(1-y(.013,.064,x))*(.52+.72*d),I=1-y(.002,.014,Math.abs(x-.022)),m=Math.max(M,.45*F),i=y(.69,.94,Math.abs(e)+(a-.5)*.09+(o-.5)*.035),p=y(.23,.7,c*.56+d*.44),w=(o-.5)*.0038+(h-.5)*.0019+(g-.5)*9e-4+(f-.5)*42e-5,A=.004*c+.005*d+.002*a+w*(.19+p)+(.00148*I-.0025*M-78e-5*F)*(1-.68*i),v=.72+(c-.5)*.36+(d-.5)*.24+(a-.5)*.12+(o-.5)*.12+(g-.5)*.08+(f-.5)*.055+.14*i-.12*p+(.1*I-.27*m-.14*S)*(1-.65*i),q=Y.get(pt(Math.floor(t*10),Math.floor(e*10),Math.floor(n*10)));if(q)for(let k of q){let H=(t-k.x)**2+(e-k.y)**2+(n-k.z)**2;if(H>k.radius*k.radius*2.25)continue;let P=Math.sqrt(H)/k.radius+(o-.5)*.055+(h-.5)*.025,j=1-y(.015,.26,Math.abs(P-.97)),O=1-y(.48,1.02,P),E=(1-y(0,.21,P))*y(.036,.09,k.radius);A+=k.radius*(.047*j-.089*O+.039*E),v+=.115*j-.075*O+.07*E}r[s]=A,r[s+1]=v,r[s+2]=m,r[s+3]=S}function yt(t,e,n){let r=ct(198617),s=Math.max(e,n),c=t.createRadialGradient(e*.34,n*.65,0,e*.34,n*.65,s*.75);c.addColorStop(0,"#112334"),c.addColorStop(.52,"#08121e"),c.addColorStop(1,"#02060d"),t.fillStyle=c,t.fillRect(0,0,e,n);for(let d=0;d<e*n/1050;d++){let a=r()*e,o=r()*n,h=r();t.fillStyle="rgba(197,221,254,"+(.1+.84*h*h)+")",t.beginPath(),t.arc(a,o,.3+.84*h**5,0,Math.PI*2),t.fill(),h>.99&&(t.fillStyle="rgba(181,225,255,.24)",t.fillRect(a-.5,o-4,1,8),t.fillRect(a-4,o-.5,8,1))}}function wt(t,e,n,r,s,c){for(let d=0;d<n;d++)for(let a=0;a<e;a++){let o=(a-r)/c,h=(s-d)/c,g=1-o*o-h*h;if(g<-.042)continue;let f=4*(a+e*d);if(g<0){let m=Math.exp(g*121);t[f]+=44*m,t[f+1]+=104*m,t[f+2]+=163*m;continue}let l=Math.sqrt(g),u=.94*h-.3*o+.11*l,C=b(o*6,u*10,l*6)*.053+b(o*12,u*31,l*7)*.021,x=u+C+b(o*33,u*62,l*28)*.007,R=b(o*4,x*60,l*3),M=y(.52,.92,b(o*9,x*96,l*6))*y(.38,.64,R),F=.4*b(0,x*13,3)+.32*b(o*2,x*27,l)+.18*R+.1*b(o*7,x*157,l*6),S=N(.11+.81*l+.29*o+.39*h,.09,1),I=(1-l)**3;t[f]=(16+48*F+79*M)*S+95*I,t[f+1]=(37+97*F+91*M)*S+115*I,t[f+2]=(83+128*F+75*M)*S+138*I}}function ut(t,e,n=!1){let r=Math.min(n?.4:1.5,(n?360:1390)/Math.max(1,t.clientWidth)),s=Math.max(1,Math.round(t.clientWidth*r)),c=Math.max(1,Math.round(t.clientHeight*r));t.width=s,t.height=c;let d=t.getContext("2d",{alpha:!1,willReadFrequently:!0});yt(d,s,c);let a=d.getImageData(0,0,s,c),o=a.data,h=Math.min(s,c),g=e.x*s,f=e.y*c,l=e.radius*h;e.host&&wt(o,s,c,e.host[0]*s,e.host[1]*c,e.host[2]*h);let u=new Float32Array(s*c*4),C=Math.max(0,Math.floor(g-l)),x=Math.min(s,Math.ceil(g+l)),R=Math.max(0,Math.floor(f-l)),M=Math.min(c,Math.ceil(f+l));for(let m=R;m<M;m++)for(let i=C;i<x;i++){let p=it((i+.5-g)/l,(f-m-.5)/l,e);p&&vt(p[0],p[1],p[2],u,4*(i+m*s))}let[F,S,I]=lt(e);for(let m=R;m<M;m++)for(let i=C;i<x;i++){let p=4*(i+m*s),w=u[p+1];if(!w)continue;let A=(i+.5-g)/l,v=(f-m-.5)/l,q=Math.sqrt(Math.max(0,1-A*A-v*v)),k=i>0&&i<s-1&&u[p-3]&&u[p+5]?(u[p+4]-u[p-4])*l*.5:0,H=m>0&&m<c-1&&u[p-4*s+1]&&u[p+4*s+1]?(u[p-4*s]-u[p+4*s])*l*.5:0,P=A*k+v*H,j=A*(1+P)-k,O=v*(1+P)-H,E=q*(1+P),D=A*F+v*S+q*I,W=Math.max(0,(j*F+O*S+E*I)/Math.sqrt(j*j+O*O+E*E)),J=Math.pow(W,.63)*y(-.15,.055,D),xt=.045+.07*q+.055*(1-q)**3,bt=u[p+2],U=u[p+3],X=Math.pow(1-q,5)*y(-.25,.38,D),Z=N((w-.39)*1.39,0,1),$=(J*.99+xt)*w,Q=(188+95*Z-76*U)*$+20*X,_=(223+69*Z-21*U)*$+38*X,tt=(264+41*Z-11*U)*$+59*X;if(e.fractures){let ot=N(bt*1.1+U*.31,0,1);Q=z(Q*.52,255,ot),_=z(_*.75,164,ot),tt=z(tt*.81,65,ot)}let et=N((1-A*A-v*v)*l*.55,0,1);o[p]=z(o[p],Q,et),o[p+1]=z(o[p+1],_,et),o[p+2]=z(o[p+2],tt,et)}d.putImageData(a,0,0)}var ht=`
+:host { display:block; inline-size:100%; block-size:100%; color-scheme:dark; }
+* { box-sizing:border-box }
+.shell {
+  --rule:#263540; --snow:#edf4f3; --ice:#9ae0e3; --fog:#9cadaf;
+  --mono:"DejaVu Sans Mono",monospace;
+  height:100%; min-height:340px; display:grid; overflow:auto;
+  grid-template:60px minmax(490px,1fr) 78px / minmax(0,1fr) clamp(280px,26vw,370px);
+  background:#091218; color:var(--snow); font:14px/1.6 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+}
+button { cursor:pointer; color:inherit; background:transparent; border:1px solid #364b55;
+  font:inherit; border-radius:4px; min-height:40px; padding:0 13px; }
+button:hover { background:#192e36; border-color:var(--ice) }
+button:focus-visible, input:focus-visible, canvas:focus-visible { outline:2px solid #bcebe1; outline-offset:-3px }
+button[aria-pressed=true] { background:var(--ice); color:#07141a; border-color:var(--ice) }
+header,footer { display:flex; align-items:center; grid-column:1/-1; padding:0 26px; gap:18px; }
+header { border-bottom:1px solid var(--rule) }
+footer { border-top:1px solid var(--rule); justify-content:space-between; }
+.spacer { flex:1 }
+.brand,.micro,.small,.readout,output,.steps button { font-family:var(--mono); font-variant-numeric:tabular-nums }
+.brand { font-size:14px; font-weight:700; letter-spacing:.18em; display:flex; gap:14px; align-items:center }
+.brand svg { color:var(--ice); height:26px; width:26px }
+.path { color:#acbbc0; font-size:13px; border-inline-start:1px solid #3d515b; padding-left:18px }
+#exit { border:none; font-size:13px; color:#d8e8e9; min-width:44px }
+#exit span { color:var(--ice); font-size:17px; vertical-align:middle; margin-inline-end:6px }
+.viewport { position:relative; min-width:0; min-height:0; overflow:hidden; background:#060d15; isolation:isolate }
+canvas { display:block; width:100%; height:100%; touch-action:none; cursor:grab; position:absolute; inset:0 }
+canvas:active { cursor:grabbing }
+.viewport::after { position:absolute; inset:0; content:""; pointer-events:none;
+  background:linear-gradient(#0005,transparent 13%,transparent 82%,#02080ee6) }
+.tag,.corner,.readout,.reticle { pointer-events:none; position:absolute; z-index:1; text-shadow:0 1px 4px #000 }
+.tag,.corner { top:21px; font-size:12px }
+.tag { left:24px; display:flex; align-items:center; gap:9px }
+.tag::before { content:""; width:6px; height:6px; background:var(--ice); border-radius:50% }
+.corner { right:24px; font:12px/1.8 var(--mono); color:#d8e8ef }
+.readout { left:24px; right:24px; bottom:22px; display:flex; justify-content:space-between; gap:10px;
+  color:#c8d7dd; font-size:12px; line-height:1.4 }
+.readout b { color:white; font-weight:normal; white-space:pre; letter-spacing:.07em }
+.reticle { top:50%; left:50%; width:30px; height:30px; transform:translate(-50%,-50%); opacity:.58 }
+aside { display:flex; flex-direction:column; justify-content:space-between; gap:16px;
+  border-left:1px solid var(--rule); padding:clamp(18px,2.5vw,44px); background:#0b151c }
+.micro { color:#9bb5be; font-size:11px; letter-spacing:.13em; line-height:1.5 }
+h1,h2,p { margin:0 }
+h1 { font-family:system-ui,sans-serif; font-weight:420; font-size:clamp(36px,3.3vw,52px); line-height:1.25;
+  letter-spacing:-.048em; margin:.14em 0 .2em }
+.type { font-size:13px; color:var(--fog) }
+h2 { font-size:23px; font-weight:500; line-height:1.35; margin:.35em 0 .55em }
+.copy { color:#becbd0; font-size:14px; line-height:1.8; min-height:5.4em }
+#counter { color:var(--ice); margin-right:10px }
+.phase { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:2px 0 12px }
+.phase b { font-size:14px; font-weight:500 }
+.phase small { font-size:12px; display:block; color:var(--fog) }
+output { font-size:20px; color:var(--ice); line-height:1.25 }
+#dial { width:43px; height:43px; flex:none; transform:rotate(-18deg) }
+#angle { margin:0 0 12px; width:100%; height:20px; accent-color:var(--ice); cursor:ew-resize }
+.controls { display:flex; gap:9px; }
+.controls button { flex:1; font-size:13px; padding:0 5px }
+.caption { border-top:1px solid var(--rule); padding-top:14px; font-size:12px; color:#9db0ba; line-height:1.75 }
+.caption strong { color:#dce8e8; font-weight:500 }
+.steps,.group { display:flex; gap:7px; align-items:center }
+.steps button { border:0; width:42px; padding:0; font-size:13px; color:#bbced4; }
+.steps button[aria-pressed=true] { color:#07141a }
+.group button { font-size:14px; min-width:68px }
+.help { color:var(--fog); font-size:12px }
+@media(max-width:870px) { .help,.path { display:none } .shell{grid-template-columns:minmax(0,1fr) 275px} }
+@media(max-width:700px) {
+  .shell { grid-template:48px minmax(235px,46vh) auto auto / minmax(0,1fr) }
+  header,footer { padding:0 14px; gap:8px }
+  .brand { font-size:12px }
+  .brand svg { width:20px; height:20px }
+  .tag,.corner { top:12px }
+  .tag,.readout { left:14px }
+  .corner,.readout { right:14px }
+  .readout { bottom:11px; font-size:11px }
+  .readout b { letter-spacing:0 }
+  footer { grid-row:3; flex-wrap:wrap; justify-content:center; padding-block:7px; gap:8px; }
+  .steps { width:100%; justify-content:space-between; gap:2px }
+  .steps button { width:auto; flex:1; min-height:40px }
+  .group { display:none }
+  aside { grid-row:4; border:0; border-top:1px solid var(--rule); padding:18px; gap:18px }
+  .identity { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+  h1 { font-size:25px; margin:0 }
+  .identity .micro { display:none }
+  h2 { font-size:20px }
+  .copy { min-height:0 }
+}
+@media(max-height:560px) and (min-width:701px) {
+  .shell { grid-template-rows:48px minmax(250px,1fr) 54px }
+  aside { overflow:auto; padding:14px 18px; gap:12px }
+  h1 { font-size:25px }
+  .copy { min-height:0 }
+  .identity .micro { display:none }
+}
+`,ft=`
+<section class="shell" role="region" aria-label="Frostbite 冰月观测">
+  <header>
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="15" cy="15" r="9"/><ellipse cx="15" cy="15" rx="15" ry="4" transform="rotate(-39 15 15)"/>
+    </svg>ATLAS DRIFT</div>
+    <span class="path">天狼星系　/　Sirius IV　/　Frostbite</span><i class="spacer"></i>
+    <button id="exit"><span aria-hidden="true">×</span>退出观测</button>
+  </header>
+  <div class="viewport">
+    <canvas tabindex="0" aria-label="冰月图像，拖动或按方向键转动，按 Escape 退出"></canvas>
+    <div class="tag" id="mode"></div>
+    <div class="corner">SIR4-I</div>
+    <svg class="reticle" aria-hidden="true" viewBox="0 0 30 30" stroke="#fff" fill="none">
+      <path d="M0 15h8m14 0h8M15 0v8m0 14v8"/><circle cx="15" cy="15" r="2"/>
+    </svg>
+    <div class="readout"><b id="position"></b><span id="field"></span></div>
+  </div>
+  <aside>
+    <div class="identity">
+      <div class="micro">SIRIUS IV　/　MOON 01</div>
+      <h1>Frostbite</h1>
+      <div class="type">天狼星 IV 的虚构冰月</div>
+    </div>
+    <article aria-live="polite">
+      <div class="micro"><span id="counter"></span><span id="label"></span></div>
+      <h2></h2><p class="copy"></p>
+    </article>
+    <div>
+      <div class="phase">
+        <svg id="dial" viewBox="-22 -22 44 44" aria-hidden="true">
+          <circle fill="#1f323f" stroke="#58717a" r="20"/><path id="lit" fill="#b0e5e3"/>
+        </svg>
+        <label for="angle"><b>相位角</b><small id="percent"></small></label>
+        <i class="spacer"></i><output for="angle" id="value"></output>
+      </div>
+      <input id="angle" type="range" min="0" max="180" step="1" value="42">
+      <div class="controls">
+        <button type="button" id="flip">翻转光向</button>
+        <button type="button" id="map" aria-pressed="false">裂隙增强</button>
+      </div>
+    </div>
+    <p class="caption"><strong>观测</strong>　天狼星 A 与白矮星 B 组成双星。<br>
+      <strong>推演</strong>　亮面比例按球体几何计算。<br>
+      <strong>虚构</strong>　母星、冰月及其地貌均为设定。</p>
+  </aside>
+  <footer>
+    <nav class="steps" aria-label="选择观测机位"></nav>
+    <div class="help">拖动或按方向键转动冰月</div>
+    <div class="group"><button id="prev">上一景</button><button id="next">下一景</button></div>
+  </footer>
+</section>
+`;var rt=t=>String(t).padStart(2,"0");function mt(t,{onExit:e=()=>{},initialView:n=0}={}){if(!t||typeof t.append!="function"||typeof e!="function")throw new TypeError("Frostbite needs a host element and an exit callback");let r=nt(n),s=document.activeElement,c=document.createElement("div");c.dataset.observer=V.id;let d=c.attachShadow({mode:"open"});d.innerHTML="<style>"+ht+"</style>"+ft;let a=i=>d.querySelector(i),o=a("canvas"),h=i=>{f||(r=nt((i+L.length)%L.length),x())},g=L.map((i,p)=>{let w=document.createElement("button");return w.textContent=rt(p+1),w.setAttribute("aria-label",i.name),w.addEventListener("click",()=>h(p)),a(".steps").append(w),w}),f=!1,l=null,u=0,C="";function x(i=!1){if(f||!o.clientWidth||!o.clientHeight)return;let{name:p,label:w,note:A,phase:v,lon:q,lat:k,radius:H,index:P,fractures:j}=r;a("#counter").textContent=rt(P+1)+" / "+rt(L.length),a("#label").textContent=w,a("h2").textContent=p,a(".copy").textContent=A,a("#angle").value=v,a("#value").textContent=v+"°",a("#percent").textContent="亮面 "+Math.round(100*st(v))+"%",a("#map").setAttribute("aria-pressed",String(j)),a("#mode").textContent=j?"裂隙增强 · 伪彩色":"可见光 · 模拟";let O=(D,W,J)=>Math.abs(D).toFixed(1)+"°"+(D<0?W:J);a("#position").textContent=O(k,"S","N")+"   "+O(q,"W","E"),a("#field").textContent="ZOOM "+(H/.32).toFixed(2)+"×";let E=Math.cos(v*Math.PI/180);a("#lit").setAttribute("d","M0 -20 A20 20 0 0 1 0 20 A"+Math.abs(20*E)+" 20 0 0 "+(E>=0?1:0)+" 0 -20Z"),a("#dial").style.transform="rotate("+-r.az+"deg)",g.forEach((D,W)=>D.setAttribute("aria-pressed",String(W===P))),ut(o,r,i),C=o.clientWidth+":"+o.clientHeight,c.dataset.frame=i?"preview":"ready",c.dataset.scene=String(P+1)}function R(){u||(u=requestAnimationFrame(()=>{u=0,x(!0)}))}function M(){cancelAnimationFrame(u),u=0,x()}function F(i){l?.id===i.pointerId&&(l=null,M())}let S=new ResizeObserver(()=>{C!==o.clientWidth+":"+o.clientHeight&&M()});function I(){f||(f=!0,S.disconnect(),cancelAnimationFrame(u),c.remove(),s?.isConnected&&s.focus({preventScroll:!0}))}function m(){f||(I(),e({id:V.id,route:V.route}))}a("#exit").onclick=m,a("#prev").onclick=()=>h(r.index-1),a("#next").onclick=()=>h(r.index+1),a("#flip").onclick=()=>{r.az=(r.az+180)%360,M()},a("#map").onclick=()=>{r.fractures=!r.fractures,M()},a("#angle").oninput=i=>{r.phase=Number(i.target.value),R()},a("#angle").onchange=M,o.onpointerdown=i=>{!i.isPrimary||i.button!==0||(o.focus({preventScroll:!0}),o.setPointerCapture(i.pointerId),l={id:i.pointerId,x:i.clientX,y:i.clientY,start:r})},o.onpointermove=i=>{if(l?.id!==i.pointerId)return;let p=57.3/(Math.min(o.clientWidth,o.clientHeight)*r.radius);r=at(l.start,(i.clientX-l.x)*p,(i.clientY-l.y)*p),R()},o.onpointerup=o.onpointercancel=o.onlostpointercapture=F,d.addEventListener("keydown",i=>{if(i.stopPropagation(),i.key==="Escape"){i.preventDefault(),m();return}if(i.target!==o)return;let p={ArrowRight:[-8,0],ArrowLeft:[8,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[i.key];p&&(i.preventDefault(),r=at(r,...p),M())});for(let i of["keyup","pointerdown","pointermove","pointerup","click","wheel"])d.addEventListener(i,p=>p.stopPropagation());return t.append(c),S.observe(o),x(),o.focus({preventScroll:!0}),{dispose:I,exit:m,getState:()=>({...r})}}var gt=document.querySelector("#launch");gt.onclick=()=>{let t=document.querySelector("#harness");t.inert=!0,window.testObserver=mt(document.querySelector("#mount"),{onExit:({route:e})=>{t.inert=!1,document.querySelector("#result").textContent=e,gt.focus()}})};})();
+</script>
+</html>

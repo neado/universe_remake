@@ -1,0 +1,63 @@
+{
+  "browser": "138.0.7204.0",
+  "viewport": {
+    "width": 1360,
+    "height": 820
+  },
+  "errors": [],
+  "warnings": [],
+  "kind": "native-baseline-only",
+  "build": {
+    "app": "7b03ca794b706bc5c22ad38c876a84befbcd355c7231361dfb803ad409b7c550",
+    "html": "b2bb23252d5506cee03f50761e45fd65c5d2a9496973079aadc54efe40963220",
+    "css": "084fce12cea11d02afb0a3ef96aeb1f124f7b391f00ba8aa589397d32e21c75c"
+  },
+  "route": "atlas-orbit:sir4-i",
+  "steps": [
+    {
+      "location": "天狼星 · Sirius A/B 双星系 · Frostbite",
+      "objective": "已选中Frostbite。双击天体或点“抵近第一视角”可系内跃迁近轨，或直接登陆Frostbite。",
+      "meta": "星图预设 · 轨道与行星环境为探索示意",
+      "view": "solar",
+      "system": "sirius",
+      "planet": "sirius-4",
+      "moon": "sir4-i",
+      "stage": "select",
+      "sha256": "87491d062fdacdceb0aa7d068fa4e453774daa335559ed9945cabfcedcc1e884"
+    },
+    {
+      "location": "Frostbite 超级近轨",
+      "objective": "Frostbite 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "view": "orbit",
+      "system": "sirius",
+      "planet": "sirius-4",
+      "moon": "sir4-i",
+      "stage": "orbit",
+      "sha256": "b3ca6fd7ef91b301a507f3cac7d55911ac8f32b56a6f232cde1c9a58884cd9c9"
+    },
+    {
+      "location": "Frostbite 超级近轨",
+      "objective": "Frostbite 超级巨无霸近轨（霜珠星舰追尾）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "view": "orbit",
+      "system": "sirius",
+      "planet": "sirius-4",
+      "moon": "sir4-i",
+      "stage": "chase",
+      "sha256": "a9b52c8514079f6fe57ac07b1c033a95e73e07b7a28adf8736dea156c23027e8"
+    },
+    {
+      "location": "天狼星 · Sirius A/B 双星系 · Frostbite",
+      "objective": "已返回Frostbite轨道观测。",
+      "meta": "星图预设 · 轨道与行星环境为探索示意",
+      "view": "solar",
+      "system": "sirius",
+      "planet": "sirius-4",
+      "moon": "sir4-i",
+      "stage": "return",
+      "sha256": "094f944675ca1509e22fd045d9d6dad0b9e0f149148315391765b34ac7165da5"
+    }
+  ],
+  "result": "passed"
+}

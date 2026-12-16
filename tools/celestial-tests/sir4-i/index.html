@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Frostbite · 组件交互样机</title>
+<style>
+  body { margin:0; color:white; background:#07111c; font-family:sans-serif }
+  #harness { position:fixed; inset:0; display:grid; place-content:center; text-align:center }
+  #mount:not(:empty) { position:fixed; inset:0; }
+  #launch { color:#d3faf6; background:#0d262b; font-size:1rem; padding:1rem; border:1px solid #89d7c6; }
+</style>
+<div id="harness">
+  <p>Frostbite · 组件交互样机，不是原生游戏入口</p>
+  <button id="launch">进入冰月观测</button>
+  <output id="result"></output>
+</div>
+<div id="mount"></div>
+<script type="module">
+  import { mountFrostbite } from '../../../src/celestial-observers/sir4-i/index.mjs';
+  const launch = document.querySelector('#launch');
+  launch.onclick = () => {
+    const menu = document.querySelector('#harness');
+    menu.inert = true;
+    window.testObserver = mountFrostbite(document.querySelector('#mount'), {
+      onExit: ({route}) => {
+        menu.inert = false;
+        document.querySelector('#result').textContent = route;
+        launch.focus();
+      },
+    });
+  };
+</script>
+</html>

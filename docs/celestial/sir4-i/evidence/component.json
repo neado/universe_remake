@@ -1,0 +1,62 @@
+{
+  "browser": "138.0.7204.0",
+  "viewport": {
+    "width": 1360,
+    "height": 820
+  },
+  "errors": [],
+  "warnings": [],
+  "kind": "component-only",
+  "frames": [
+    {
+      "file": "01-conjunction.png",
+      "scene": "母星同框",
+      "sha256": "2cf8e08834d01a09c08a52f93e1eb319bfbe275a626fd411b433558de070203c",
+      "canvas": "e179faea694f8b1fd66659af7624e5e9e6511846dc36ad0760298df662decefe"
+    },
+    {
+      "file": "02-raking-light.png",
+      "scene": "低角度日照",
+      "sha256": "e8462e2fca4f363212153bcf1bf759d91657ef9a589318cb77c249818a3bcde9",
+      "canvas": "5c3650dbe931affb22f322a18f3b85f56d1bf8b22521c7c627b135dfa06475fc"
+    },
+    {
+      "file": "03-polar-cap.png",
+      "scene": "北极霜原",
+      "sha256": "710360bc02cac851f65549afd4a646eafa0079db66b81f216f42605a1ea5c923",
+      "canvas": "21528dd12308ce3506f6a5ae1a1222d78f9955e32f597b9e4475291571d51fc1"
+    },
+    {
+      "file": "04-impact-basin.png",
+      "scene": "环形洼地",
+      "sha256": "788a368a04d4ae7154f710d01a9c49ea9f23deadd3af59b4cc389bf6d8b882c7",
+      "canvas": "2abd40a5a73f164974b6254c595fedf69de1c55415f08348c821a78151359c1e"
+    },
+    {
+      "file": "05-fracture-map.png",
+      "scene": "裂隙分布",
+      "sha256": "bb1d1aaf41f04d50f8c86e7f32435913e05c4eacb60cf2cb102c1802bce47f7b",
+      "canvas": "ab3bdeeef804195525b9065d8215d9c8f7e55a18b6f1bae38945509138daea4e"
+    },
+    {
+      "file": "06-backlight.png",
+      "scene": "冰弧逆光",
+      "sha256": "69444b7fbf7d00f6b3e16e8edd47cef2c28e12a9534bc84c7338796cbb5c9415",
+      "canvas": "f28a85bab7522c8450500802559e5068815d71ae8390d662f94f97b87dfe69c7"
+    },
+    {
+      "file": "07-low-pass.png",
+      "scene": "南缘飞掠",
+      "sha256": "36132e4243c0e245f096295d197e5a638bb5d4b377a6df9399ea0aeede133cf7",
+      "canvas": "9ad8e13daddb5d959b832e6c04e688c1ca03dc2296f2456fb4aad7b57a614bd1"
+    },
+    {
+      "file": "08-transit.png",
+      "scene": "凌越母星",
+      "sha256": "ef38e24941d36cbae6c7664a640d7feeb2a2e53632b0f7b99da7fd6f9ba2e4b2",
+      "canvas": "f823c15dc42251eeaa46fe74f63e37ad0b75314b3abfcc883791507f8647a6e9"
+    }
+  ],
+  "frozen": true,
+  "result": "passed"
+}
