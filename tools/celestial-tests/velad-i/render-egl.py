@@ -2,6 +2,7 @@
 # Input JSON on stdin. Emits one PNG per line with SHA-256 and base64 bytes.
 # No file writes and no network. Environment: Linux Mesa EGL + Pillow.
 import base64, ctypes as C, hashlib, io, json, os, sys
+from array import array
 from PIL import Image, ImageDraw, ImageFont
 from time import perf_counter
 from statistics import median
@@ -26,8 +27,8 @@ current=bind(E,"eglMakeCurrent",U,P,P,P,P)
 egldestroyc=bind(E,"eglDestroyContext",U,P,P)
 egldestroys=bind(E,"eglDestroySurface",U,P,P)
 terminate=bind(E,"eglTerminate",U,P)
-vert="#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(2.*p-1.,0.,1.);}"
 job=json.load(sys.stdin)
+vert=job["vertex"]
 OUT_W,OUT_H=job.get("width",800),job.get("height",520)
 SS=1 if job.get("benchmark") else 2
 W,H=OUT_W*SS,OUT_H*SS
@@ -71,7 +72,30 @@ fi=bind(G,"glUniform1i",None,I,I)
 f2=bind(G,"glUniform2f",None,I,F,F)
 f3=bind(G,"glUniform3f",None,I,F,F,F)
 f4=bind(G,"glUniform4f",None,I,F,F,F,F)
-draw=bind(G,"glDrawArrays",None,U,I,I)
+# Same latitude / longitude vertices, triangle order and displacement as
+# THREE.SphereGeometry. A single indexed draw renders both preview sky and
+# moon. Depth resolves self-occlusion near grazing ridges.
+cols,rows=job["grid"]
+indices=array("I",[0,1,2])
+for j in range(rows):
+    for i in range(cols):
+        b=3+j*(cols+1)+i
+        a=b+1
+        c=b+cols+1
+        d=c+1
+        if j: indices.extend((a,b,d))
+        if j+1<rows: indices.extend((b,c,d))
+buffer=U()
+bind(G,"glGenBuffers",None,I,P)(1,C.byref(buffer))
+bind(G,"glBindBuffer",None,U,U)(0x8893,buffer)
+bind(G,"glBufferData",None,U,C.c_ssize_t,P,U)(0x8893,len(indices)*4,indices.buffer_info()[0],0x88E4)
+enable=bind(G,"glEnable",None,U)
+enable(0x0B71);enable(0x0B44)
+clear=bind(G,"glClear",None,U)
+elements=bind(G,"glDrawElements",None,U,I,U,P)
+def draw():
+    clear(0x4100)
+    elements(4,len(indices),0x1405,None)
 finish=bind(G,"glFinish",None)
 read=bind(G,"glReadPixels",None,I,I,I,I,U,U,P)
 err=bind(G,"glGetError",U)
@@ -88,14 +112,14 @@ if job.get("benchmark"):
     results={0:[],1:[]}
     for _ in range(4):
         for level in (1,0):
-            f1(q,level); draw(4,0,3); finish()
+            f1(q,level); draw(); finish()
     for i in range(12):
         for level in ((1,0) if i % 2 == 0 else (0,1)):
             f1(q,level)
-            t=perf_counter(); draw(4,0,3); finish()
+            t=perf_counter(); draw(); finish()
             results[level].append((perf_counter()-t)*1000)
     assert err()==0, "GL benchmark errors"
-    print(json.dumps({"size":[W,H],"profile":"one offscreen raycast, not native frame rate",
+    print(json.dumps({"size":[W,H],"profile":"displaced mesh + preview sky, not native frame rate",
        "renderer":renderer,"samplesPerTier":12,"lowMedianMs":median(results[0]),"highMedianMs":median(results[1])}))
     current(dis,None,None,None); egldestroyc(dis,ctx); egldestroys(dis,sur); terminate(dis)
     sys.exit(0)
@@ -105,7 +129,7 @@ for v in job["views"]:
     f2(loc(prog,b"shift"),*v["offset"])
     fi(loc(prog,b"band"),v.get("band",0))
     f1(loc(prog,b"quality"),v.get("quality",1))
-    draw(4,0,3); finish()
+    draw(); finish()
     read(0,0,W,H,0x1908,0x1401,pix)
     assert err()==0, "GL draw/read error"
     img=Image.frombytes("RGBA",(W,H),pix.raw).transpose(Image.Transpose.FLIP_TOP_BOTTOM).convert("RGB")

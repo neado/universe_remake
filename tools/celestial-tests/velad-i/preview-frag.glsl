@@ -9,10 +9,11 @@ uniform int band;
 uniform float quality;
 out vec4 pixel;
 %SHADER%
-vec3 sphereLocal(vec3 p){
-  float u=cos(pose.x), t=sin(pose.x), v=cos(pose.y), z=sin(pose.y);
-  return mat3(u,0.,-t,0.,1.,0.,t,0.,u)*mat3(1.,0.,0.,0.,v,z,0.,-z,v)*p;
-}
+in float riHorizon;
+in vec3 riLocal;
+in vec3 riWorld;
+in vec3 riNormal;
+flat in int riSky;
 vec3 sky(vec3 p){
   vec2 pt=gl_FragCoord.xy;
   vec2 art=pt*(520./resolution.y);
@@ -34,13 +35,9 @@ void main(){
   vec2 xy=gl_FragCoord.xy/resolution*2.-1.;
   vec2 view=(xy-shift)*vec2(resolution.x/resolution.y,1.)*pose.w;
   vec3 d=normalize(vec3(view,-1.));
-  vec3 eye=vec3(0,0,pose.z);
-  float b=dot(d,eye),c=dot(eye,eye)-1.;
-  float disc=b*b-c;
-  vec3 N=normalize(eye+d*(-b-sqrt(max(disc,0.))));
-  vec3 lunar=riShade(sphereLocal(N),N,normalize(illumination),normalize(eye-N),band,quality);
-  float footprint=max(.00001,fwidth(disc))*.56;
-  float edge=smoothstep(-footprint,footprint,disc);
-  vec3 rgb=mix(sky(d),lunar,edge);
+  vec3 rgb;
+  if(riSky==1) rgb=sky(d);
+  else rgb=riShade(normalize(riLocal),normalize(riNormal),normalize(illumination),
+                   normalize(vec3(0.,0.,pose.z)-riWorld),band,quality,riHorizon);
   pixel=vec4(pow(clamp(rgb,0.,1.),vec3(1./2.2)),1.);
 }

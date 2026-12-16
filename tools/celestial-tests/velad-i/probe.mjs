@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { REMNANT_I, REMNANT_CENTRES, REMNANT_GLSL, matchesRemnantI } from '../../../src/celestial-observers/velad-i/model.mjs';
+import { REMNANT_I, REMNANT_CENTRES, REMNANT_GRID, REMNANT_GLSL, matchesRemnantI } from '../../../src/celestial-observers/velad-i/model.mjs';
 import { createRemnantIObserver } from '../../../src/celestial-observers/velad-i/globe.mjs';
 import { bindRemnantIControls } from '../../../src/celestial-observers/velad-i/controls.mjs';
 import { getStarSystemPreset } from '../../../src/data/star-systems-catalog.js';
@@ -26,7 +26,8 @@ assert.equal(restored.selectedMoon,'velad-i');
 assert.equal(REMNANT_CENTRES.length,18);
 assert.equal((REMNANT_GLSL.match(/hit \+= riCrater/g)??[]).length,18);
 for(const c of REMNANT_CENTRES) assert.ok(Math.abs(Math.hypot(...c.axis)-1)<1e-14);
-assert.match(REMNANT_GLSL,/if\(fineQuality>\.5 && footprint<\.0055\)/);
+assert.match(REMNANT_GLSL,/float riRadius/);
+assert.match(REMNANT_GLSL,/fineQuality/);
 
 class V {
   constructor(x,y,z){Object.assign(this,{x,y,z,isVector3:true});}
@@ -35,7 +36,10 @@ class V {
   copy(v){Object.assign(this,{x:v.x,y:v.y,z:v.z});return this;}
   clone(){return new V(this.x,this.y,this.z);}
 }
-class G{dispose(){this.releases=(this.releases??0)+1;}}
+class G{
+  constructor(radius,cols,rows){this.radius=radius;this.grid=[cols,rows];}
+  computeBoundingSphere(){this.boundingSphere={radius:this.radius};}
+  dispose(){this.releases=(this.releases??0)+1;}}
 class S{constructor(values){Object.assign(this,values);} dispose(){this.releases=(this.releases??0)+1;}}
 class M{constructor(geometry,material){Object.assign(this,{geometry,material,userData:{}});} removeFromParent(){this.removed=true;}}
 const THREE={Vector3:V,SphereGeometry:G,ShaderMaterial:S,Mesh:M};
@@ -44,6 +48,12 @@ assert.throws(()=>createRemnantIObserver(THREE,{scope,radius:0}),RangeError);
 const direction=new V(Infinity,0,0);
 const observer=createRemnantIObserver(THREE,{scope,radius:3,lightingDirection:direction,quality:'high'});
 const u=observer.mesh.material.uniforms;
+assert.deepEqual(observer.mesh.geometry.grid,REMNANT_GRID);
+assert.ok(observer.mesh.geometry.boundingSphere.radius>3.4);
+assert.match(observer.mesh.material.vertexShader,/position\*riRadius\(riLocal\)/);
+assert.match(observer.mesh.material.vertexShader,/riClearance\(riLocal,/);
+assert.match(observer.mesh.material.fragmentShader,/riHorizon/);
+assert.ok(observer.mesh.userData.airless);
 assert.ok(Math.abs(u.uLight.value.lengthSq()-1)<1e-14);
 assert.equal(observer.setKeyLight(direction),false);
 assert.equal(observer.setKeyLight(new V(3,0,4)),true);

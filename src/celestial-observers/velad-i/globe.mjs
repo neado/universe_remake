@@ -1,15 +1,20 @@
-import { REMNANT_I, REMNANT_BANDS, REMNANT_GLSL, matchesRemnantI, remnantBandIndex } from './model.mjs';
+import { REMNANT_I, REMNANT_BANDS, REMNANT_GLSL, REMNANT_GRID, REMNANT_LAND, matchesRemnantI, remnantBandIndex } from './model.mjs';
 export { matchesRemnantI };
 
 const vertexShader=/* glsl */ `
+uniform vec3 uLight;
+uniform float uFine;
 varying vec3 riLocal;
 varying vec3 riWorld;
 varying vec3 riNormal;
+varying float riHorizon;
+${REMNANT_LAND}
 void main(){
   riLocal=normalize(position);
-  vec4 world=modelMatrix*vec4(position,1.);
+  vec4 world=modelMatrix*vec4(position*riRadius(riLocal),1.);
   riWorld=world.xyz;
   riNormal=mat3(modelMatrix)*normal;
+  riHorizon=riClearance(riLocal,normalize(uLight*mat3(modelMatrix)),uFine);
   gl_Position=projectionMatrix*viewMatrix*world;
 }
 `;
@@ -20,9 +25,10 @@ uniform float uFine;
 varying vec3 riLocal;
 varying vec3 riWorld;
 varying vec3 riNormal;
+varying float riHorizon;
 ${REMNANT_GLSL}
 void main(){
-  vec3 rgb=riShade(normalize(riLocal),normalize(riNormal),normalize(uLight),normalize(cameraPosition-riWorld),uBand,uFine);
+  vec3 rgb=riShade(normalize(riLocal),normalize(riNormal),normalize(uLight),normalize(cameraPosition-riWorld),uBand,uFine,riHorizon);
   gl_FragColor=vec4(rgb,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -42,8 +48,14 @@ export function createRemnantIObserver(THREE,{ scope,radius,lightingDirection,qu
     uLight:{value:validDir(lightingDirection)?lightingDirection.clone().normalize():new THREE.Vector3(-.68,.48,.55).normalize()},
     uBand:{value:0},uFine:{value:quality==='low'?0:1}
   };
-  const mesh=new THREE.Mesh(new THREE.SphereGeometry(radius,112,72),
+  const mesh=new THREE.Mesh(new THREE.SphereGeometry(radius,...REMNANT_GRID),
     new THREE.ShaderMaterial({vertexShader,fragmentShader,uniforms}));
+  // Vertex displacement lives outside the undeformed radius. Keep the
+  // sphere visible at the frustum edge without weakening global culling.
+  if(mesh.geometry.computeBoundingSphere) {
+    mesh.geometry.computeBoundingSphere();
+    mesh.geometry.boundingSphere.radius=radius*1.15;
+  }
   mesh.name='remnant-i-globe';
   mesh.userData.celestialObserverId=REMNANT_I.id;
   mesh.userData.airless=true;

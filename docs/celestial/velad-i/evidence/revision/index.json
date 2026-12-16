@@ -1,0 +1,440 @@
+{
+  "id": "velad-i",
+  "name": "Remnant I",
+  "system": "vela-pulsar",
+  "parent": "vela-d",
+  "route": "atlas-orbit:velad-i",
+  "frozenBase": "c85a0a4baf34b9b0e36271736892ced74bd9c977984367381f63c1c4a881ee1f",
+  "claimCommit": "f9572836a998021856cc1a2551a37ed932d7035e6764f36ad31ba23675b71ed5",
+  "native": [],
+  "component": [
+    {
+      "path": "evidence/revision/01-fracture-disk.png",
+      "bytes": 278825,
+      "sha256": "6c91f863759c7b22f6e56fe3b637425cc3da7097282eef726e8bd6427aaadb45",
+      "size": [
+        800,
+        520
+      ],
+      "renderer": "Mesa EGL/GLES3 llvmpipe (LLVM 19.1.7, 256 bits), indexed displaced mesh, 2x SSAA",
+      "camera": {
+        "slug": "01-fracture-disk",
+        "title": "Fracture arc / natural color",
+        "az": 0.12,
+        "el": 0.08,
+        "light": [
+          -0.66,
+          0.45,
+          0.67
+        ],
+        "distance": 3.5,
+        "tan": 0.416,
+        "offset": [
+          0.06,
+          0.043
+        ]
+      },
+      "proof": "Fictional component only; no game entry or device claims."
+    },
+    {
+      "path": "evidence/revision/02-terminal-shear.png",
+      "bytes": 281594,
+      "sha256": "da15eebb00287755a1bd0ec6bd2ebfecf082524837932ff2bf1b06c6a67dd3e2",
+      "size": [
+        800,
+        520
+      ],
+      "renderer": "Mesa EGL/GLES3 llvmpipe (LLVM 19.1.7, 256 bits), indexed displaced mesh, 2x SSAA",
+      "camera": {
+        "slug": "02-terminal-shear",
+        "title": "Grazing light / fractured plate margin",
+        "az": -0.24,
+        "el": 0.24,
+        "light": [
+          -0.87,
+          0.47,
+          0.13
+        ],
+        "distance": 2.7,
+        "tan": 0.52,
+        "offset": [
+          -0.11,
+          0.052
+        ]
+      },
+      "proof": "Fictional component only; no game entry or device claims."
+    },
+    {
+      "path": "evidence/revision/03-farside-impact.png",
+      "bytes": 281251,
+      "sha256": "a82c5c8581c33ddad0e8601cfb69f2844e5a616aa03a01e7f7802a4d8853dbd8",
+      "size": [
+        800,
+        520
+      ],
+      "renderer": "Mesa EGL/GLES3 llvmpipe (LLVM 19.1.7, 256 bits), indexed displaced mesh, 2x SSAA",
+      "camera": {
+        "slug": "03-farside-impact",
+        "title": "Far side / tessellated impact terrain",
+        "az": 2.71,
+        "el": -0.22,
+        "light": [
+          0.62,
+          0.34,
+          0.65
+        ],
+        "distance": 3.31,
+        "tan": 0.443,
+        "offset": [
+          0.012,
+          0.068
+        ]
+      },
+      "proof": "Fictional component only; no game entry or device claims."
+    },
+    {
+      "path": "evidence/revision/04-south-lowpass.png",
+      "bytes": 468825,
+      "sha256": "9c19bcb838ea9aee2935c680f2f166f8909d9a4a28d8549922afae492dcb1df5",
+      "size": [
+        800,
+        520
+      ],
+      "renderer": "Mesa EGL/GLES3 llvmpipe (LLVM 19.1.7, 256 bits), indexed displaced mesh, 2x SSAA",
+      "camera": {
+        "slug": "04-south-lowpass",
+        "title": "South polar pass / overlapping bowls",
+        "az": 1.09,
+        "el": -0.96,
+        "light": [
+          0.59,
+          0.6,
+          0.52
+        ],
+        "distance": 1.88,
+        "tan": 0.59,
+        "offset": [
+          0.055,
+          0.021
+        ]
+      },
+      "proof": "Fictional component only; no game entry or device claims."
+    },
+    {
+      "path": "evidence/revision/05-night-limb.png",
+      "bytes": 205402,
+      "sha256": "60374893a1f66f44e6a587b96919530a96759dd95e0c1f6a8cd7a349566b45a9",
+      "size": [
+        800,
+        520
+      ],
+      "renderer": "Mesa EGL/GLES3 llvmpipe (LLVM 19.1.7, 256 bits), indexed displaced mesh, 2x SSAA",
+      "camera": {
+        "slug": "05-night-limb",
+        "title": "Night limb / thin crescent; no atmosphere",
+        "az": -1.52,
+        "el": 0.25,
+        "light": [
+          -0.92,
+          0.29,
+          -0.47
+        ],
+        "distance": 3.43,
+        "tan": 0.42,
+        "offset": [
+          0.075,
+          0.046
+        ]
+      },
+      "proof": "Fictional component only; no game entry or device claims."
+    },
+    {
+      "path": "evidence/revision/06-relief-survey.png",
+      "bytes": 264630,
+      "sha256": "3eb11e46a784b2dec571575e8cc7511af485ed17760fb92323f1ecfc7c806d7d",
+      "size": [
+        800,
+        520
+      ],
+      "renderer": "Mesa EGL/GLES3 llvmpipe (LLVM 19.1.7, 256 bits), indexed displaced mesh, 2x SSAA",
+      "camera": {
+        "slug": "06-relief-survey",
+        "title": "Relief mode / modeled slopes, no instrument data",
+        "az": 0.39,
+        "el": 0.53,
+        "light": [
+          0.62,
+          0.69,
+          0.32
+        ],
+        "distance": 2.88,
+        "tan": 0.475,
+        "offset": [
+          -0.07,
+          0.056
+        ],
+        "band": 1
+      },
+      "proof": "Fictional component only; no game entry or device claims."
+    },
+    {
+      "path": "evidence/revision/07-false-color.png",
+      "bytes": 300222,
+      "sha256": "f75b758fd2207f3e67efa556828ff1dd17db3491d3a6fb632d462ad14d538912",
+      "size": [
+        800,
+        520
+      ],
+      "renderer": "Mesa EGL/GLES3 llvmpipe (LLVM 19.1.7, 256 bits), indexed displaced mesh, 2x SSAA",
+      "camera": {
+        "slug": "07-false-color",
+        "title": "Strata mode / fictional composition proxy",
+        "az": -0.37,
+        "el": -0.1,
+        "light": [
+          -0.6,
+          0.49,
+          0.63
+        ],
+        "distance": 2.84,
+        "tan": 0.49,
+        "offset": [
+          0.02,
+          0.061
+        ],
+        "band": 2
+      },
+      "proof": "Fictional component only; no game entry or device claims."
+    },
+    {
+      "path": "evidence/revision/08-near-orbit.png",
+      "bytes": 479288,
+      "sha256": "e1e7aa2c588f41807c1a8a661ed6468c035fb3c1a25053a38b5e582beb4fc180",
+      "size": [
+        800,
+        520
+      ],
+      "renderer": "Mesa EGL/GLES3 llvmpipe (LLVM 19.1.7, 256 bits), indexed displaced mesh, 2x SSAA",
+      "camera": {
+        "slug": "08-near-orbit",
+        "title": "Near-orbit crop / grazing light on the rift",
+        "az": -0.37,
+        "el": -0.02,
+        "light": [
+          -0.82,
+          0.55,
+          0.13
+        ],
+        "distance": 1.42,
+        "tan": 0.73,
+        "offset": [
+          -0.06,
+          0.031
+        ]
+      },
+      "proof": "Fictional component only; no game entry or device claims."
+    },
+    {
+      "path": "evidence/revision/09-scarp-crossing.png",
+      "bytes": 654395,
+      "sha256": "e2828f7aa4ae94ae1259d027205b2060d41718cfaec1301254d47584d2c7db88",
+      "size": [
+        800,
+        520
+      ],
+      "renderer": "Mesa EGL/GLES3 llvmpipe (LLVM 19.1.7, 256 bits), indexed displaced mesh, 2x SSAA",
+      "camera": {
+        "slug": "09-scarp-crossing",
+        "title": "Copper scarp / low orbit along the lee wall",
+        "az": -0.18,
+        "el": 0.1,
+        "light": [
+          -0.76,
+          0.49,
+          0.5
+        ],
+        "distance": 1.34,
+        "tan": 0.67,
+        "offset": [
+          -0.22,
+          0.16
+        ]
+      },
+      "proof": "Fictional component only; no game entry or device claims."
+    },
+    {
+      "path": "evidence/revision/10-terminator.png",
+      "bytes": 350675,
+      "sha256": "8ce7b3e8aa5365c6ab252333734edfa242bb9c193060d5393a319d5f060ab4c2",
+      "size": [
+        800,
+        520
+      ],
+      "renderer": "Mesa EGL/GLES3 llvmpipe (LLVM 19.1.7, 256 bits), indexed displaced mesh, 2x SSAA",
+      "camera": {
+        "slug": "10-terminator",
+        "title": "Raised rim / profile across the horizon",
+        "az": 0.18,
+        "el": 0.13,
+        "light": [
+          -0.83,
+          0.21,
+          0.25
+        ],
+        "distance": 1.69,
+        "tan": 0.579,
+        "offset": [
+          0.28,
+          -0.78
+        ]
+      },
+      "proof": "Fictional component only; no game entry or device claims."
+    },
+    {
+      "path": "evidence/revision/compare-disk.png",
+      "bytes": 418719,
+      "sha256": "2b3556ffb1ecb26946195b9728aeb561a38b15cb685dd64bd30d9cdb90e94be3",
+      "size": [
+        1648,
+        810
+      ],
+      "renderer": "Chromium 158, Three.js r160, WebGL 2, paired 800×520 at DPR 1, 200×130 inset",
+      "camera": {
+        "slug": "01-fracture-disk",
+        "title": "Fracture arc / natural color",
+        "az": 0.12,
+        "el": 0.08,
+        "light": [
+          -0.66,
+          0.45,
+          0.67
+        ],
+        "distance": 3.5,
+        "tan": 0.416,
+        "offset": [
+          0.06,
+          0.043
+        ]
+      },
+      "proof": "Fictional component only; no game entry or device claims."
+    },
+    {
+      "path": "evidence/revision/compare-grazing.png",
+      "bytes": 396066,
+      "sha256": "240bcf8f1ca87a74312cfbf109aaed719045eb0a575775049b5f6742ff373389",
+      "size": [
+        1648,
+        810
+      ],
+      "renderer": "Chromium 158, Three.js r160, WebGL 2, paired 800×520 at DPR 1, 200×130 inset",
+      "camera": {
+        "slug": "02-terminal-shear",
+        "title": "Grazing light / fractured plate margin",
+        "az": -0.24,
+        "el": 0.24,
+        "light": [
+          -0.87,
+          0.47,
+          0.13
+        ],
+        "distance": 2.7,
+        "tan": 0.52,
+        "offset": [
+          -0.11,
+          0.052
+        ]
+      },
+      "proof": "Fictional component only; no game entry or device claims."
+    }
+  ],
+  "benchmark": {
+    "size": [
+      640,
+      416
+    ],
+    "profile": "displaced mesh + preview sky, not native frame rate",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "samplesPerTier": 12,
+    "lowMedianMs": 24.882641999965927,
+    "highMedianMs": 58.67472249997263
+  },
+  "priorCandidate": "01112cd8346e61cc2c2e84a9c0f3d3c584fe06cc8265c1fde41acb588fc9ce0b",
+  "externalReference": "docs/galaxy-visual-performance.md — Crab remnant scale/contour/light criteria, no direct image comparison (local-only reference).",
+  "browserCheck": {
+    "browser": "158.0.8127.0",
+    "three": "160",
+    "modules": [
+      {
+        "name": "before",
+        "first": {
+          "lit": 5677,
+          "sat": 0,
+          "hash": -1985629820
+        },
+        "relief": {
+          "lit": 6024,
+          "sat": 0,
+          "hash": 1974646905
+        },
+        "strata": {
+          "lit": 4888,
+          "sat": 0,
+          "hash": 1450674131
+        },
+        "low": {
+          "lit": 5677,
+          "sat": 0,
+          "hash": -1985629820
+        }
+      },
+      {
+        "name": "after",
+        "first": {
+          "lit": 5096,
+          "sat": 0,
+          "hash": -1038789078
+        },
+        "relief": {
+          "lit": 5904,
+          "sat": 0,
+          "hash": 1557175147
+        },
+        "strata": {
+          "lit": 3775,
+          "sat": 0,
+          "hash": -1847499097
+        },
+        "low": {
+          "lit": 5091,
+          "sat": 0,
+          "hash": -1312150484
+        }
+      }
+    ],
+    "disk": [
+      {
+        "lit": 5677,
+        "sat": 0,
+        "hash": -1985629820
+      },
+      {
+        "lit": 5096,
+        "sat": 0,
+        "hash": -1038789078
+      }
+    ],
+    "grazing": [
+      {
+        "lit": 3341,
+        "sat": 0,
+        "hash": -1297420204
+      },
+      {
+        "lit": 3006,
+        "sat": 0,
+        "hash": -81943027
+      }
+    ],
+    "errors": []
+  }
+}

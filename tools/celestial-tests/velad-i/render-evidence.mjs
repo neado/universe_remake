@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { REMNANT_GLSL } from '../../../src/celestial-observers/velad-i/model.mjs';
+import { REMNANT_GLSL, REMNANT_LAND, REMNANT_GRID } from '../../../src/celestial-observers/velad-i/model.mjs';
 if(process.argv.length!==3){
   console.error('usage: node tools/celestial-tests/velad-i/render-evidence.mjs <out-dir|--benchmark>');
   process.exit(2);
@@ -12,10 +12,12 @@ const read=file=>readFileSync(new URL(file,import.meta.url),'utf8');
 const benchmark=process.argv[2]==='--benchmark';
 const out=benchmark?null:resolve(process.argv[2]);
 const fragment=read('./preview-frag.glsl').replace('%SHADER%',REMNANT_GLSL);
+const vertex=read('./preview-vert.glsl').replace('%LAND%',REMNANT_LAND)
+  .replace('%COLS%',String(REMNANT_GRID[0])).replace('%ROWS%',String(REMNANT_GRID[1]));
 const variants=JSON.parse(read('./views.json'));
-const views=benchmark?[variants.at(-1)]:variants;
+const views=benchmark?[variants[7]]:variants;
 const p=spawnSync('python3',[fileURLToPath(new URL('./render-egl.py',import.meta.url))],{
-  input:JSON.stringify({fragment,views,benchmark,width:benchmark?640:800,height:benchmark?416:520}),
+  input:JSON.stringify({fragment,vertex,grid:REMNANT_GRID,views,benchmark,width:benchmark?640:800,height:benchmark?416:520}),
   encoding:'utf8',maxBuffer:20*1024*1024
 });
 if(p.error||p.status!==0)throw Error(p.stderr||String(p.error||p.signal));
