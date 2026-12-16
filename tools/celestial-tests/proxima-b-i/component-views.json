@@ -1,0 +1,139 @@
+[
+  {
+    "slug": "01-nearside-basin",
+    "title": "Front arc / paired basins",
+    "az": -0.03,
+    "el": 0.12,
+    "light": [
+      -0.56,
+      0.34,
+      0.79
+    ],
+    "distance": 3.48,
+    "tan": 0.413,
+    "offset": [
+      0.06,
+      0.06
+    ]
+  },
+  {
+    "slug": "02-twilight-scarps",
+    "title": "Grazing light / scarps",
+    "az": 0.21,
+    "el": -0.11,
+    "light": [
+      -0.97,
+      0.24,
+      0.055
+    ],
+    "distance": 2.4,
+    "tan": 0.53,
+    "offset": [
+      0.105,
+      0.05
+    ]
+  },
+  {
+    "slug": "03-farside-highlands",
+    "title": "Far side / heavily impacted highlands",
+    "az": 2.68,
+    "el": 0.03,
+    "light": [
+      0.53,
+      0.42,
+      0.73
+    ],
+    "distance": 3.5,
+    "tan": 0.416,
+    "offset": [
+      -0.035,
+      0.05
+    ]
+  },
+  {
+    "slug": "04-southern-rims",
+    "title": "Southern arc / overlapping ejecta",
+    "az": 0.93,
+    "el": -0.7,
+    "light": [
+      0.68,
+      0.41,
+      0.57
+    ],
+    "distance": 2.88,
+    "tan": 0.403,
+    "offset": [
+      0.01,
+      0.045
+    ]
+  },
+  {
+    "slug": "05-polar-oblique",
+    "title": "North polar approach / broken highlands",
+    "az": -1.38,
+    "el": 1.12,
+    "light": [
+      -0.68,
+      0.31,
+      0.67
+    ],
+    "distance": 3.06,
+    "tan": 0.442,
+    "offset": [
+      0.06,
+      -0.02
+    ]
+  },
+  {
+    "slug": "06-crescent-planetshine",
+    "title": "Late crescent / optional simulated planetshine",
+    "az": -2.19,
+    "el": 0.32,
+    "light": [
+      0.57,
+      0.27,
+      -0.78
+    ],
+    "distance": 3.53,
+    "tan": 0.422,
+    "offset": [
+      -0.045,
+      0.065
+    ],
+    "fill": 0.083
+  },
+  {
+    "slug": "07-eastern-terminator",
+    "title": "Eastern limb / long shadows",
+    "az": 1.41,
+    "el": 0.35,
+    "light": [
+      0.91,
+      0.37,
+      0.14
+    ],
+    "distance": 2.55,
+    "tan": 0.51,
+    "offset": [
+      -0.13,
+      0.05
+    ]
+  },
+  {
+    "slug": "08-low-orbit-relief",
+    "title": "Low-orbit crop / basin rim at grazing light",
+    "az": -0.12,
+    "el": 0.03,
+    "light": [
+      -0.82,
+      0.46,
+      0.36
+    ],
+    "distance": 1.4,
+    "tan": 0.69,
+    "offset": [
+      0,
+      0.04
+    ]
+  }
+]

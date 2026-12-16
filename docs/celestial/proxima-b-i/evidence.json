@@ -1,0 +1,112 @@
+{
+  "target": "proxima-b-i",
+  "route": "atlas-orbit:proxima-b-i",
+  "frozenBase": "5d4dca6a99c078cdee8772947f8e02e8bc497df6c7fc5c8be671792aa9b1ab47",
+  "native": [],
+  "component": [
+    {
+      "slug": "01-nearside-basin",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "size": [
+        800,
+        520
+      ],
+      "bytes": 204137,
+      "sha256": "e38940b8447429865fe6ed57d98b5c17353330e2495cbe425d87f5285caa0a34",
+      "path": "renders/01-nearside-basin.png",
+      "description": "Front arc / paired basins",
+      "proof": "EGL component render, not gameplay, not observation"
+    },
+    {
+      "slug": "02-twilight-scarps",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "size": [
+        800,
+        520
+      ],
+      "bytes": 198251,
+      "sha256": "02cb9978c780f09f74389d64bcd7ae1e47c11fcbaa032571d8fce8be7e85caa0",
+      "path": "renders/02-twilight-scarps.png",
+      "description": "Grazing light / scarps",
+      "proof": "EGL component render, not gameplay, not observation"
+    },
+    {
+      "slug": "03-farside-highlands",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "size": [
+        800,
+        520
+      ],
+      "bytes": 197646,
+      "sha256": "90e1bf9469d09050224fa9052b0c54922f9e52ddf25f6fedd611d876c5ebeaff",
+      "path": "renders/03-farside-highlands.png",
+      "description": "Far side / heavily impacted highlands",
+      "proof": "EGL component render, not gameplay, not observation"
+    },
+    {
+      "slug": "04-southern-rims",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "size": [
+        800,
+        520
+      ],
+      "bytes": 249326,
+      "sha256": "d0f168e4583eda6f06f0a7588956ef3b244a4820a2f52ace9affa21ef4674e63",
+      "path": "renders/04-southern-rims.png",
+      "description": "Southern arc / overlapping ejecta",
+      "proof": "EGL component render, not gameplay, not observation"
+    },
+    {
+      "slug": "05-polar-oblique",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "size": [
+        800,
+        520
+      ],
+      "bytes": 213884,
+      "sha256": "87d88078702e164ef78d80a2ec566a1f5a7c891e1a4ebd63083ca61c3d770df9",
+      "path": "renders/05-polar-oblique.png",
+      "description": "North polar approach / broken highlands",
+      "proof": "EGL component render, not gameplay, not observation"
+    },
+    {
+      "slug": "06-crescent-planetshine",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "size": [
+        800,
+        520
+      ],
+      "bytes": 154535,
+      "sha256": "fd732953050db1da67572ae71c7f678df4a1c83df92da33ab8dc73b58f532cea",
+      "path": "renders/06-crescent-planetshine.png",
+      "description": "Late crescent / optional simulated planetshine",
+      "proof": "EGL component render, not gameplay, not observation"
+    },
+    {
+      "slug": "07-eastern-terminator",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "size": [
+        800,
+        520
+      ],
+      "bytes": 201363,
+      "sha256": "df73dfce765aaf221dd6eceba8c3a3409ed50861c676697a284b8872b14c238e",
+      "path": "renders/07-eastern-terminator.png",
+      "description": "Eastern limb / long shadows",
+      "proof": "EGL component render, not gameplay, not observation"
+    },
+    {
+      "slug": "08-low-orbit-relief",
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "size": [
+        800,
+        520
+      ],
+      "bytes": 246686,
+      "sha256": "d13387f234d445b9a5ed266e934b7e1bc960c7be9f5d406e6fe9ee3493582a32",
+      "path": "renders/08-low-orbit-relief.png",
+      "description": "Low-orbit crop / basin rim at grazing light",
+      "proof": "EGL component render, not gameplay, not observation"
+    }
+  ]
+}
