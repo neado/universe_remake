@@ -1,4 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Atlas Drift | Sirius III component harness</title>
 <style>body{margin:0;background:#0a111c;color:#ebf4fc;font:16px system-ui,sans-serif}
 #entry{display:grid;place-content:center;min-height:75vh;gap:12px;text-align:center}
@@ -11,9 +12,11 @@ import { mountObserver, routes } from '/src/celestial-observers/sirius-3/index.m
 const entry=document.querySelector('#entry');
 const enter=document.querySelector('#enter');
 enter.dataset.route=routes[0];
+enter.dataset.exits="0";
 enter.onclick=()=>{
   entry.hidden=true;
   mountObserver(document.querySelector('#host'),{onExit:()=>{
+    enter.dataset.exits=String(Number(enter.dataset.exits)+1);
     entry.hidden=false;
     enter.focus();
   }});
