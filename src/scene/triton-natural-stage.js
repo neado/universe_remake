@@ -59,33 +59,46 @@ export function makeNaturalTritonGlobe(radius){
             vec2 pos=offset+.5+(r-.5)*.53-f;
             vec2 axis=normalize(vec2(.71+r.x*.38,(r.y-.5)*1.85));
             vec2 d=vec2(dot(pos,axis),dot(pos,vec2(-axis.y,axis.x)));
-            d.y+=d.x*d.x*(r.y-.5)*.67;
-            d.x*=.78+.46*r.y;
+            d.y+=d.x*d.x*(r.y-.5)*.84;
+            d.x*=.75+.52*r.y;
+            // Lopsided, partly coalesced lows. A gentle interior shelf on
+            // one face and a broken scarp on the other, not a row of bowls.
+            d.y*=1.+d.x*(r.x-.5)*1.5;
+            d.x+=.48*d.y*abs(d.y)*(r.x-.5);
             float distanceToFloor=length(d);
             float reach=.405+.215*r.x;
             // Vary the oval floor and interrupt collars instead of drawing
             // the straight borders of a Voronoi grid like cracks in a tile.
-            float cup=(1.-smoothstep(reach*.26,reach*.99,distanceToFloor))*(.62+.38*r.y);
-            float rim=exp(-square((distanceToFloor-reach*.88)/(reach*.28)));
-            float pinch=smoothstep(-.23,.26,d.y+.28*d.x+(r.x-.5)*.35);
-            collar=max(collar,rim*(.27+.45*pinch));
+            float wall=smoothstep(-.22,.20,d.y+.42*d.x+(r.x-.5)*.31);
+            float openNotch=1.-smoothstep(.033,.123,abs(d.x+(r.y-.5)*.31));
+            float shoulder=reach*(.74+.13*wall+.07*r.y);
+            float floor=reach*(.34+.24*wall+.12*r.x);
+            float cup=(1.-smoothstep(floor,shoulder*1.06,distanceToFloor))*(.52+.48*r.y);
+            float capWidth=reach*(.31-.13*wall);
+            float rim=exp(-square((distanceToFloor-shoulder)/capWidth));
+            float ridge=rim*(.26+.52*wall)*(1.-.43*wall*openNotch);
+            collar=max(collar,ridge);
             depth=max(depth,cup);
-            rough=max(rough,rim*(.34+.33*r.y));
+            rough=max(rough,ridge*(.51+.46*r.x));
           }
         }
         return vec3(collar,depth,rough);
       }
       float deposition(vec2 q,vec2 origin,float run,float width,float weight){
         vec2 d=q-origin;
-        if(dot(d,d)>square(run+.019))return 0.;
-        // Local westward-looking axis in this artistic projection.
+        if(dot(d,d)>square(run+.018))return 0.;
+        // Local oriented deposit, not raised relief or an airborne trail.
         const vec2 wind=vec2(-.965,.262);
         float x=dot(d,wind),t=dot(d,vec2(-wind.y,wind.x));
         float a=clamp(x/run,0.,1.);
-        float lane=exp(-square((t-.004*a*a)/(width*(1.+.82*a))));
-        float falloff=smoothstep(-.006,.012,x)*(1.-smoothstep(run*.42,run,x));
-        float source=exp(-dot(d,d)/square(width*.89));
-        return weight*clamp(.28*source+falloff*lane,0.,1.);
+        float path=width*a*(.58*sin(4.7*a+origin.x*17.)+.64*a);
+        float fanWidth=width*(.50+2.0*a);
+        float core=exp(-square((t-path)/(fanWidth*(.65+.26*a))));
+        float feather=exp(-square((t-path+fanWidth*.42*a)/(fanWidth*1.21)))
+          *(.77+.23*cos(a*15.+origin.y*19.));
+        float depositAlpha=smoothstep(-width*.3,width*1.55,x)*(1.-smoothstep(.11,1.,a));
+        float source=exp(-square(x/(width*.82))-square(t/(width*.55)));
+        return weight*clamp(.94*source+depositAlpha*(.68*core+.43*feather),0.,1.);
       }
       void main(){
         vec3 p=normalize(vHome),N=normalize(vNormal),L=normalize(uLight),V=normalize(vEye);
@@ -105,25 +118,40 @@ export function makeNaturalTritonGlobe(radius){
         float lighterEquator=exp(-square((q.y+.035+.052*sin(q.x*5.4))/.185));
         // Nitrogen-rich frost looks like a thin, uneven screen over another
         // geological unit. Its perimeter need not coincide with the relief.
-        float frostEdge=-.315+.083*sin(q.x*7.1+.52)+.030*sin(q.x*19.7)+.129*(young-.5)+.07*(slabs-.5);
-        float cap=(1.-smoothstep(frostEdge-.063,frostEdge+.040,p.y));
+        float quietEdge=-.315+.083*sin(q.x*7.1+.52)+.030*sin(q.x*19.7)+.129*(young-.5)+.07*(slabs-.5);
+        float quietCap=1.-smoothstep(quietEdge-.063,quietEdge+.040,p.y);
+        float frostEdge=-.320+.100*sin(q.x*7.1+.52)+.032*sin(q.x*19.7)+.18*(young-.5)+.103*(slabs-.5);
+        float cap=(1.-smoothstep(frostEdge-.070,frostEdge+.054,p.y));
+        float capInterior=1.-smoothstep(frostEdge-.130,frostEdge-.021,p.y);
+        // Irregular islands of exposed substrate among pale frost. Break up
+        // the granular boundary without drawing a solid painted border.
+        float frostMask=smoothstep(.385,.67,.56*slabs+.28*young+.16*mantle);
+        float frostCoverage=cap*mix(.15+.84*frostMask,.73+.27*frostMask,capInterior);
+        float edgeShoulder=smoothstep(frostEdge-.086,frostEdge-.018,p.y)
+          *(1.-smoothstep(frostEdge+.041,frostEdge+.112,p.y));
+        float lagSediment=seenSide*edgeShoulder*(1.-frostMask)*(.70+.30*mottled);
         float capDetail=cap*seenSide;
         float facing=clamp(dot(N,V),0.,1.);
         float solar=dot(N,L);
         vec2 maskP=(q-vec2(-.255,.128))/vec2(.493,.326);
         float province=(1.-smoothstep(.739,1.132,length(maskP)+.24*(young-.5)))*seenSide;
-        float resolution=1.-smoothstep(.128,.533,fadeFoot*37.);
+        float resolution=1.-smoothstep(.092,.383,fadeFoot*37.);
+        float localFrequency=1.-smoothstep(.019,.078,fadeFoot*37.);
         vec2 bend=vec2(grain(q*10.4+vec2(7.,4.)),grain(q*10.8+vec2(-4.,8.)))-.5;
         vec3 cellular=vec3(.29,.22,.42);
         if(province*resolution>.003 && solar>-.15){
-          vec2 local=q+vec2(.46*q.y,-.18*q.x)*.29+bend*.018;
+          vec2 local=q+vec2(.46*q.y,-.18*q.x)*.29+bend*.035;
           // Interleave a nearly periodic arrangement with noncircular local
           // distortion, then resolve it only when the footprint allows.
           cellular=mix(cellular,cantaloupe(local*vec2(33.5,35.2)),resolution);
         }
         float tonalDetail=grain(q*37.8+vec2(16.,7.))-.5;
-        float relief=province*(cellular.x*.00063-cellular.y*.00088);
-        relief+=province*cellular.x*(young-.5)*.00027+province*(slabs-.5)*.00024;
+        // Make the ridges readable by lighting, and vary their heights
+        // across the interleaved province. No silhouette or collision change.
+        float relief=province*(cellular.x*(.00084+.00039*slabs)
+          -cellular.y*(.00072+.00049*young));
+        relief+=province*((slabs-.5)*.00076+(tonalDetail-.09)*.00031*localFrequency);
+        relief*=1.-.28*frostCoverage*seenSide;
         // A nearly quiet remote side, not made-up mapped features.
         relief+=seenSide*(young-.5)*.00061+seenSide*tonalDetail*.00021;
         // The unsurveyed side has general frosted-ice texture, but no
@@ -143,27 +171,41 @@ export function makeNaturalTritonGlobe(radius){
             clamp(.12+.79*mantle+.13*tonalDetail,0.,1.));
         vec3 shelf=mix(unchartedIce,mottledIce,seenSide);
         shelf=mix(shelf,vec3(.686,.753,.756),.36*lighterEquator*seenSide);
-        float ridgeGrade=clamp(.59+.34*cellular.x-.37*cellular.y+tonalDetail*.15+.17*(slabs-.5),0.,1.);
-        vec3 hardIce=mix(vec3(.45,.504,.528),vec3(.763,.793,.763),ridgeGrade);
+        // Some crests retain slightly darker substrate; others are bright.
+        // Tilted shadow is still computed from height, never painted black.
+        float exposedCrest=cellular.z*resolution*smoothstep(.38,.76,slabs);
+        float ridgeGrade=clamp(.60-.23*exposedCrest+.12*cellular.y
+          +.25*tonalDetail*localFrequency+.53*(slabs-.5),0.,1.);
+        vec3 hardIce=mix(vec3(.44,.486,.493),vec3(.78,.794,.751),ridgeGrade);
         vec3 crust=mix(shelf,hardIce,province*.77);
+        // Exposed gray-warm substrate shows through only at patchy frost
+        // margins; the surrounding mantle stays predominantly whitish.
+        crust=mix(crust,vec3(.485,.435,.397),lagSediment*.63);
         // Restrained variation inside the nitrogen-rich frosts; the regional
         // material changes are visible without Voyager's artificial colors.
-        float pale=smoothstep(.24,.76,.45*mantle+.27*slabs+.11*young+.17*fineIce);
-        vec3 polar=mix(vec3(.736,.593,.568),vec3(.881,.826,.781),.25+.72*pale);
-        vec3 albedo=mix(crust,polar,(.21+.73*seenSide)*cap);
+        float pale=smoothstep(.28,.72,.46*mantle+.32*slabs+.11*young
+          +.11*mix(.5,fineIce,frostGrainFade));
+        vec3 polar=mix(vec3(.693,.563,.525),vec3(.929,.879,.810),.30+.68*pale);
+        vec3 albedo=mix(crust,polar,.94*seenSide*frostCoverage);
+        // The unmapped side preserves the original quiet frost and brightness.
+        float quietPale=smoothstep(.24,.76,.45*mantle+.27*slabs+.11*young+.17*fineIce);
+        vec3 quietFrost=mix(vec3(.736,.593,.568),vec3(.881,.826,.781),.25+.72*quietPale);
+        albedo=mix(albedo,quietFrost,.21*(1.-seenSide)*quietCap);
         albedo*=.952+.086*young*seenSide+.045*(1.-seenSide)*coldFrost;
         albedo*=1.+.085*(fineIce-.5)*frostGrainFade;
         float stains=0.;
-        if(capDetail>.15 && fadeFoot<.028){
+        if(capDetail>.045 && fadeFoot<.021){
           ${marks}
         }
-        stains*=capDetail*(1.-smoothstep(.006,.028,fadeFoot));
-        albedo=mix(albedo,vec3(.276,.261,.255),stains*.72);
+        stains*=smoothstep(0.,.24,capDetail)*(1.-smoothstep(.006,.021,fadeFoot));
+        albedo=mix(albedo,vec3(.22,.196,.181),stains*(.63+.20*frostCoverage));
         float quietRim=1.-facing;
         vec3 H=(L+V)/max(length(L+V),.00001);
-        float sheen=.022*pow(max(0.,dot(surface,H)),15.)*smoothstep(.08,.40,solar);
+        float broadReflection=pow(max(0.,dot(surface,H)),12.);
+        float sheen=.022*broadReflection*smoothstep(.08,.40,solar);
         vec3 light=albedo*(vec3(.009,.011,.014)+groundLight*(.964+.036*facing));
-        light+=vec3(.90,.947,.955)*sheen*(.6+.4*quietRim)*(1.-.4*cap);
+        light+=vec3(.90,.947,.955)*sheen*(.6+.4*quietRim)
+          *mix(1.-.4*quietCap,.48+.33*(1.-frostCoverage),seenSide);
         gl_FragColor=vec4(light,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
