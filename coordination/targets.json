@@ -416,9 +416,12 @@
       "id": "proxima-b-i",
       "lane": "nearby",
       "system": "alpha-centauri",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:proxima-b-i"
+      ],
+      "local_evidence_builds": [
+        "b194442e251a956672d62f35db7cf2eab77004d8a41f614ccd11726de5a2c7d8"
       ]
     },
     {
