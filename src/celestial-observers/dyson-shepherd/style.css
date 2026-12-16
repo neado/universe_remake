@@ -1,0 +1,22 @@
+[data-atlas-observation="dyson-shepherd"]{background:#262326;border-color:#c0a078;color:#fff0d6}
+dialog[data-atlas-observation-panel="dyson-shepherd"]{--observation-accent:#efca94;margin:0;inset:auto auto max(10px,env(safe-area-inset-bottom)) max(13px,env(safe-area-inset-left));width:min(545px,calc(100vw - 28px));max-height:min(56dvh,430px);padding:9px 12px;color:#f2e3cc;background:#22242eef;border-color:#8d796a;border-radius:11px}
+dialog[data-atlas-observation-panel="dyson-shepherd"]::backdrop{background:transparent}
+dialog[data-atlas-observation-panel="dyson-shepherd"] .atlas-observation-header h2{font-size:20px}
+dialog[data-atlas-observation-panel="dyson-shepherd"] button{min-height:44px;color:#fff1d9;background:#3a3334;border-color:#8d7770;padding:4px 9px}
+dialog[data-atlas-observation-panel="dyson-shepherd"] button[aria-pressed="true"]{background:#674e37;border-color:#ddad7e}
+dialog[data-atlas-observation-panel="dyson-shepherd"] .shep-tools{display:grid;gap:5px;margin-top:5px}
+dialog[data-atlas-observation-panel="dyson-shepherd"] .shep-tools>div,dialog[data-atlas-observation-panel="dyson-shepherd"] .shep-links{display:flex;flex-wrap:wrap;gap:4px}
+dialog[data-atlas-observation-panel="dyson-shepherd"] .shep-links{column-gap:10px}
+dialog[data-atlas-observation-panel="dyson-shepherd"] label{display:flex;align-items:center;gap:.7em;flex-wrap:wrap}
+dialog[data-atlas-observation-panel="dyson-shepherd"] input{flex:1;min-width:100px;min-height:26px}
+dialog[data-atlas-observation-panel="dyson-shepherd"] output{color:#f1d39d}
+dialog[data-atlas-observation-panel="dyson-shepherd"] p{font-size:12px;margin:.4em 0}
+dialog[data-atlas-observation-panel="dyson-shepherd"] summary{cursor:pointer;min-height:28px}
+dialog[data-atlas-observation-panel="dyson-shepherd"][data-shepherd-compact="yes"]{width:auto;padding:1px;border-color:transparent;background:transparent;overflow:visible}
+dialog[data-atlas-observation-panel="dyson-shepherd"][data-shepherd-compact="yes"] :is(.atlas-observation-header,.atlas-observation-body){display:none}
+@media(max-width:545px){
+ dialog[data-atlas-observation-panel="dyson-shepherd"]{inset:auto 7px 7px 7px;width:auto;max-height:48dvh;padding:7px}
+ dialog[data-atlas-observation-panel="dyson-shepherd"][data-shepherd-compact="yes"]{inset:auto auto 8px 8px}
+ [data-atlas-observation="dyson-shepherd"]{max-width:46vw}
+}
+#app[data-shepherd-clean="yes"] :is(.topbar,.scale-ladder,#mission-panel,#controls-hint,.touch-orbit-actions,#toast,[data-atlas-observation="dyson-shepherd"]){display:none!important}

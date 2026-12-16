@@ -1,0 +1,63 @@
+.crabt-launch {
+  position:fixed;z-index:26;left:17px;bottom:calc(133px + env(safe-area-inset-bottom));
+  min-height:44px;padding:0 12px;border:1px solid #e0aaae;border-radius:8px;color:#ffe3d1;
+  background:#32213bf5;font:650 .88rem system-ui;cursor:pointer;
+}
+#app:is(.hud-hidden,.clean-view,.warp-active,.warp-cinema) .crabt-launch {display:none}
+.crabt-launch:focus-visible,.crabt-survey :focus-visible {outline:2px solid #ffd197;outline-offset:2px}
+.crabt-survey {
+  box-sizing:border-box;inset:0;width:min(984px,calc(100vw - 22px));max-width:none;
+  max-height:calc(100dvh - 22px);margin:auto;overflow:auto;overscroll-behavior:contain;padding:15px;
+  border:1px solid #9d829d;border-radius:14px;color:#f4edf7;color-scheme:dark;
+  background:linear-gradient(147deg,#322640,#151c2b 70%);box-shadow:0 12px 55px #000b;font:14px/1.43 system-ui;
+}
+.crabt-survey::backdrop {background:#070916c4}
+.crabt-survey * {box-sizing:border-box;min-width:0}
+.crabt-survey header {display:flex;justify-content:space-between;gap:8px;align-items:center}
+.crabt-survey p {margin:.5rem 0}
+.crabt-survey small {color:#f3bea8;letter-spacing:.115em;font-size:.73rem}
+.crabt-survey h2 {font-size:clamp(1.21rem,4.5vw,1.88rem);line-height:1.22;margin:0}
+.crabt-boundary {color:#d7cfe4;font-size:.85rem}
+.crabt-views {display:grid;grid-template-columns:1.28fr 1fr;gap:9px}
+.crabt-views section {background:#131b2b;padding:7px;border:1px solid #695c7c;border-radius:8px}
+.crabt-label {display:flex;justify-content:space-between;gap:5px;font-size:.76rem;color:#ddd4e9;padding:0 1px 5px}
+.crabt-map {position:relative;overflow:hidden;border:1px solid #725e7b;border-radius:5px}
+.crabt-map canvas {display:block;width:100%;height:auto}
+.crabt-cut {position:absolute;top:50%;inset-inline:0;height:1px;border-top:1px dashed #fff3c6;pointer-events:none}
+.crabt-scale,.crabt-cut b {position:absolute;padding:1px 4px;border-radius:3px;background:#1b1826e5;color:#ffe8bf;font-size:.66rem}
+.crabt-scale {bottom:3px;left:5px}
+.crabt-cut b {top:3px;right:4px}
+.crabt-section {display:block;width:100%;height:auto;background:#0f1728;border:1px solid #605773;border-radius:5px}
+.crabt-section text {font:15px system-ui;fill:#d8c2df}
+.crabt-rule {stroke:#42516a;stroke-width:1;stroke-dasharray:4 4;fill:none}
+.crabt-deck {fill:#574067}
+.crabt-railline {stroke:#a889bb;stroke-width:1.3}
+.crabt-ridge {stroke:#fff0c7;stroke-width:4.5}
+.crabt-ray {stroke:#ffc288;stroke-width:2;stroke-dasharray:5 4;fill:none}
+.crabt-arrow {stroke:#92e8ed;stroke-width:3}
+.crabt-tip {fill:#94e8ed;stroke:#18233a;stroke-width:1.5}
+.crabt-key,.crabt-equation {display:flex;flex-wrap:wrap;gap:2px 13px;padding:5px 1px 0;color:#d0cde5;font-size:.74rem}
+.crabt-key [data-crabt-edge] {color:#ffca9c}
+.crabt-equation {color:#a9e1e9}
+.crabt-survey button {
+  min-height:44px;padding:0 .65rem;border:1px solid #736584;border-radius:7px;background:#241e35;
+  color:#f8eef9;font:inherit;font-size:.83rem;cursor:pointer;
+}
+.crabt-survey button[aria-pressed=true] {background:#503444;color:#ffe9ce;border-color:#ffbc9b}
+.crabt-controls {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px;margin-top:8px}
+.crabt-controls label {display:flex;gap:8px;align-items:center;font-size:.8rem;color:#e5d7e8}
+.crabt-controls [role=group] {display:flex;justify-content:flex-end;gap:4px}
+.crabt-controls input {flex:1;min-width:0;min-height:30px;margin:0;accent-color:#efb6b3;touch-action:pan-y}
+.crabt-results {margin-top:6px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
+.crabt-survey output {color:#ffe0b6;font-size:.87rem;font-weight:600;font-variant-numeric:tabular-nums}
+.crabt-survey footer {border-top:1px solid #6b5c7c;margin-top:6px;color:#d6cadf;font-size:.81rem}
+.crabt-survey footer div {display:flex;flex-wrap:wrap;gap:4px 14px}
+.crabt-survey a {color:#b6e4f9;text-underline-offset:2px}
+@media(max-width:670px){
+  .crabt-launch {left:10px;bottom:calc(142px + env(safe-area-inset-bottom))}
+  .crabt-survey {padding:9px}
+  .crabt-views,.crabt-controls {grid-template-columns:1fr;gap:5px}
+  .crabt-controls [role=group] {justify-content:flex-start;flex-wrap:wrap}
+  .crabt-controls [role=group] button {flex:1}
+  .crabt-survey button {padding:0 .45rem}
+}

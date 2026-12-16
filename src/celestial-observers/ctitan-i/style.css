@@ -1,0 +1,23 @@
+[data-atlas-observation="ctitan-i"]{background:#29202a;border-color:#be9c92;color:#ffeddf}
+dialog[data-atlas-observation-panel="ctitan-i"]{--observation-accent:#e3b6a4;margin:0;inset:auto auto max(12px,env(safe-area-inset-bottom)) max(13px,env(safe-area-inset-left));width:min(521px,calc(100vw - 26px));max-height:min(58dvh,420px);padding:10px 12px;color:#f4ded5;background:#1e222df0;border-color:#957b79;border-radius:11px;scrollbar-color:#908291 #22232a}
+dialog[data-atlas-observation-panel="ctitan-i"]::backdrop{background:transparent}
+dialog[data-atlas-observation-panel="ctitan-i"] :is(.atlas-observation-header h2,summary){color:#ffece5}
+dialog[data-atlas-observation-panel="ctitan-i"] .atlas-observation-header h2{font-size:18px}
+dialog[data-atlas-observation-panel="ctitan-i"] button{min-height:44px;color:#fff2e8;background:#342c35;border-color:#8d777a;padding:4px 9px}
+dialog[data-atlas-observation-panel="ctitan-i"] button[aria-pressed="true"]{background:#684e51;border-color:#e3b6a4}
+dialog[data-atlas-observation-panel="ctitan-i"] .nebi-tools{display:grid;gap:5px;margin-top:6px}
+dialog[data-atlas-observation-panel="ctitan-i"] .nebi-tools>div,dialog[data-atlas-observation-panel="ctitan-i"] .nebi-links{display:flex;flex-wrap:wrap;gap:4px}
+dialog[data-atlas-observation-panel="ctitan-i"] .nebi-links{column-gap:11px}
+dialog[data-atlas-observation-panel="ctitan-i"] label{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
+dialog[data-atlas-observation-panel="ctitan-i"] label input{min-height:28px;flex:1;min-width:105px}
+dialog[data-atlas-observation-panel="ctitan-i"] output{color:#ebc6a9}
+dialog[data-atlas-observation-panel="ctitan-i"] p{font-size:12px;margin:.42em 0}
+dialog[data-atlas-observation-panel="ctitan-i"] summary{cursor:pointer;min-height:28px}
+dialog[data-atlas-observation-panel="ctitan-i"] [data-nebula-i-hide]{margin-top:3px}
+dialog[data-atlas-observation-panel="ctitan-i"][data-nebula-i-compact="yes"]{width:auto;padding:3px;border-color:transparent;background:transparent;overflow:visible}
+dialog[data-atlas-observation-panel="ctitan-i"][data-nebula-i-compact="yes"] :is(.atlas-observation-header,.atlas-observation-body){display:none}
+@media(max-width:545px){
+ dialog[data-atlas-observation-panel="ctitan-i"]{inset:auto 8px max(8px,env(safe-area-inset-bottom)) 8px;width:auto;max-height:48dvh;padding:8px}
+ dialog[data-atlas-observation-panel="ctitan-i"][data-nebula-i-compact="yes"]{inset:auto auto max(8px,env(safe-area-inset-bottom)) 8px}
+ [data-atlas-observation="ctitan-i"]{max-width:40vw}
+}

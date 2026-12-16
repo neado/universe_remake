@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { iceObservationGLSL } from './ice-observation.js';
 import { sphereNoiseGLSL } from './exoplanet-surfaces.js';
 
 // JPL mean radius; USGS/IAU spans, not elevation. Voyager 2 PIA01490
@@ -14,7 +15,7 @@ export const VERONA = Object.freeze([-.15857487, .57722560, .80103971]);
 
 export function makeNaturalMirandaGlobe(radius, reliefNormalGLSL) {
   const material = new THREE.ShaderMaterial({
-    uniforms: { uLight: { value: new THREE.Vector3(1, 0, 0) } },
+    uniforms: { uLight: { value: new THREE.Vector3(1, 0, 0) }, uIceMode: { value: 0 } },
     extensions: { derivatives: true },
     vertexShader: /* glsl */ `
       varying vec3 vBody, vNormal, vEye;
@@ -27,6 +28,7 @@ export function makeNaturalMirandaGlobe(radius, reliefNormalGLSL) {
       }`,
     fragmentShader: /* glsl */ `
       uniform vec3 uLight;
+      ${iceObservationGLSL}
       varying vec3 vBody, vNormal, vEye;
       const vec3 corona = vec3(${INVERNESS.join(', ')});
       const vec3 rupes = vec3(${VERONA.join(', ')});
@@ -110,6 +112,7 @@ export function makeNaturalMirandaGlobe(radius, reliefNormalGLSL) {
         tone += wall*(.21*stepFace-.19*talus);
         vec3 ice = mix(vec3(.095,.109,.135),vec3(.63,.655,.66),clamp(tone,0.,1.));
         gl_FragColor = vec4(ice*(vec3(.011,.014,.020)+.083*max(0.,mu)+.81*sun),1.);
+        gl_FragColor.rgb = iceObservation(gl_FragColor.rgb, ice, N, face, eye);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,

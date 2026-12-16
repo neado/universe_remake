@@ -1,0 +1,7 @@
+# Aurelia (edmunds-i) · crater illumination
+
+Enter Atlas Drift from the galaxy, use **G → Gargantua**, then use **G → Aurelia**. The panel distinguishes three representations of the exact same illustrative terrain: direct single-source lighting, geometric cast-shadow mask, and reflectance alone. Solar elevation and azimuth are independent. Escape and the close button restore focus to the launcher and X leaves orbit. The near-orbit 3D body is unchanged; the built-in lab supplies the corresponding controlled comparison, not an alternate route or a claim to have tested landing.
+
+The data are deliberately synthetic. A smooth deterministic height-field contains several crater rims and a central peak. The terrain-normal cosine contributes to the lit image; sampled rays to the directional light test local terrain occlusion. The displayed percentage is a raster fraction inside the modeled frame, not a region-wide result. The section uses exaggerated vertical relief and the source direction is illustrative. No spectral calibration, thermal signal, atmospheric modeling, mineralogy or absolute dimensions are implied.
+
+The basis for comparing unchanged geography under different lighting is [NASA LRO's paired low/high illumination views of a lunar mare crater](https://science.nasa.gov/photojournal/illumination-comparison-of-a-mare-crater/). Aurelia is fictional and neither image nor measurements are reproduced as target data.

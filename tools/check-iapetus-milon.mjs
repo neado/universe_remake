@@ -1,3 +1,4 @@
+import { IAPETUS_OBSERVATION_GLSL, IAPETUS_OBSERVATION_BRANCH } from '../src/scene/iapetus-observation.js';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { AtlasScene } from '../src/scene.js';
@@ -22,7 +23,7 @@ assert(stage.group.getObjectByName('grand-orbit-parent:saturn'));
 assert(material.fragmentShader.includes(milonRelief));
 
 // Removing the height term should leave exactly the previous two-tone shader.
-const generic = material.fragmentShader.replace(milonRelief, '');
+const generic = material.fragmentShader.replace(milonRelief, '').replace(IAPETUS_OBSERVATION_GLSL, '').replace(IAPETUS_OBSERVATION_BRANCH, '');
 for (const [raw, state] of [
   [target, { procedural: true }], [target, { scaleId: 7 }], [{ ...target, parentId: 'jupiter' }],
   [{ ...target, systemId: 'other' }], [{ ...target, body: { ...moon, color: 0 } }],

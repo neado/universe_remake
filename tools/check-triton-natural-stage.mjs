@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { AtlasScene } from '../src/scene.js';
 import { SOLAR_BODIES } from '../src/world-data.js';
-import { TRITON_RADIUS_KM, TRITON_STREAK_PROFILES } from '../src/scene/triton-natural-stage.js';
+import { makeNaturalTritonGlobe, TRITON_RADIUS_KM, TRITON_STREAK_PROFILES } from '../src/scene/triton-natural-stage.js';
 
 const neptune=SOLAR_BODIES.find(p=>p.id==='neptune');
 const triton=neptune.moons.find(m=>m.id==='triton');
@@ -26,7 +26,18 @@ for(const marker of ['float seenSide=', 'float capDetail=cap*seenSide;', 'float 
  'cantaloupe(local', 'float resolution=1.-smoothstep', 'const vec2 wind=vec2(-.965,.262)', 'vec3 stepGrad=']) assert(fs.includes(marker),marker);
 assert(!world.material.uniforms.uTime && !fs.includes('emissive'));
 assert.equal(native.primary.geometry.attributes.position.count, 89*61);
-assert.deepEqual(Object.keys(world.material.uniforms),['uLight'],'V2 must retain the opaque, no-asset, no-timer budget');
+// The uninstrumented V2 renderer is unchanged. The actual orbit adds one
+// integer display selector, not another surface, asset, timer or sampler.
+const bare=makeNaturalTritonGlobe(native.scale.radius);
+assert.deepEqual(Object.keys(bare.material.uniforms),['uLight'],'V2 must retain the opaque, no-asset, no-timer budget');
+assert.deepEqual(Object.keys(world.material.uniforms),['uLight','uTritonDepositMode']);
+assert.equal(world.material.uniforms.uTritonDepositMode.value,0);
+assert.equal(world.material.vertexShader,bare.material.vertexShader);
+assert.equal(fs.replace('uniform int uTritonDepositMode;\n','')
+  .replace(/\n        if \(uTritonDepositMode == 1\) \{[\s\S]*?\n        \}\n        (?=gl_FragColor=)/,''),
+  bare.material.fragmentShader,'the day view preserves the entire V2 shading path');
+bare.geometry.dispose();
+bare.material.dispose();
 assert(!/sampler[23D]|texture[23D]?\s*\(/.test(fs),'material refinements cannot trigger imagery uploads');
 for(const term of ['wall=smoothstep', 'openNotch=', 'frostCoverage=', 'lagSediment=', 'quietCap=',
   'seenSide*frostCoverage', 'localFrequency=1.-smoothstep', 'float depositAlpha=',

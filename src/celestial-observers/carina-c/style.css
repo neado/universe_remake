@@ -1,0 +1,68 @@
+.carc-launch {
+  position: fixed; z-index: 26; left: 17px; bottom: max(84px, env(safe-area-inset-bottom));
+  padding: 0 13px; min-height: 44px; border: 1px solid #bda78c; border-radius: 9px;
+  background: #22313be8; color: #ffe8c3; font: 600 .86rem system-ui; cursor: pointer;
+}
+#app:is(.hud-hidden,.clean-view,.warp-active,.warp-cinema) .carc-launch { display: none; }
+.carc-launch:focus-visible,.carc-survey :focus-visible {outline: 2px solid #ffd69c; outline-offset: 2px}
+.carc-survey {
+  inset: 0; width: min(925px,calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 22px);
+  margin: auto; padding: 16px; border: 1px solid #6c8290; border-radius: 14px;
+  color: #eaf3f9; color-scheme: dark; background: linear-gradient(136deg,#22323d,#121c2a 70%);
+  box-shadow: 0 12px 55px #000a; font: 14px/1.42 system-ui; overscroll-behavior: contain;
+}
+.carc-survey::backdrop { background: #060c14be; }
+.carc-survey * { box-sizing: border-box; min-width: 0; }
+.carc-survey header { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.carc-survey h2 { margin:0; font-size: clamp(1.2rem,4.8vw,1.86rem); line-height:1.2; }
+.carc-survey small { color:#eec798; letter-spacing:.10em; font-size:.73rem; }
+.carc-survey p { margin:.55rem 0; }
+.carc-survey .carc-boundary { color:#c9d8e0; font-size:.86rem; }
+.carc-survey nav,.carc-survey .carc-controls [role=group] { display:flex; flex-wrap:wrap; gap:5px; }
+.carc-survey nav button { flex:1 0 auto; }
+.carc-survey button {
+  min-height:44px; padding:0 .72rem; border:1px solid #5e798b; border-radius:7px; background:#14202c;
+  color:#edf5fa; font:inherit; font-size:.85rem; cursor:pointer;
+}
+.carc-survey button[aria-pressed=true] { border-color:#e8b683; background:#3f3430; color:#ffe4b9; }
+.carc-grid { display:grid; grid-template-columns:1.7fr 1fr; gap:9px; margin-top:10px; }
+.carc-grid section { border:1px solid #4d6577; border-radius:8px; background:#0f1a25; padding:7px; }
+.carc-label { display:flex; justify-content:space-between; gap:4px; color:#cfdee8; font-size:.77rem; line-height:1.45; margin-bottom:5px; }
+.carc-map { position:relative; overflow:hidden; border:1px solid #5e7280; border-radius:4px; }
+.carc-map canvas { display:block; width:100%; aspect-ratio:620/252; cursor:crosshair; }
+.carc-transect {
+  position:absolute; inset-inline:0; top:63%; height:0; border-top:2px dashed #fff1b8;
+  box-shadow:0 1px #16222c; pointer-events:none;
+}
+.carc-transect b { position:absolute; right:3px; top:2px; padding:0 4px; background:#111a23; color:#ffe6a4; font-size:.69rem; }
+.carc-legend { color:#c1cdd6; font-size:.74rem; padding-top:4px; }
+.carc-legend[data-legend=height]::before {
+  content:""; display:inline-block; width:88px; height:7px; margin-right:6px;
+  background:linear-gradient(90deg,#131c4d,#1f5b77,#469b97,#ae9f69,#fdedd0); border-radius:3px;
+}
+.carc-profile svg { display:block; width:100%; height: clamp(76px,13vw,152px); }
+.carc-gridline { fill:none; stroke:#465968; stroke-dasharray:6 5; stroke-width:1; }
+.carc-area { fill:#174050; }
+.carc-line { fill:none; stroke:#b2e1ee; stroke-width:2; vector-effect:non-scaling-stroke; }
+.carc-canyon,.carc-sand { stroke:#13212b; stroke-width:2; vector-effect:non-scaling-stroke; }
+.carc-canyon { fill:#84daff; }
+.carc-sand { fill:#ffca7d; }
+.carc-point-key { display:flex; justify-content:space-between; gap:5px; color:#a9d8ec; font-size:.73rem; padding:0 3px; }
+.carc-point-key [data-carc-sand-key] { color:#ecc895; }
+.carc-points { color:#f4e9d8; font-size:.81rem; padding:7px 3px 0; font-variant-numeric:tabular-nums; }
+.carc-controls { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:8px; align-items:center; }
+.carc-controls label {
+  display:flex; flex:1 1 220px; align-items:center; gap:7px; color:#d8e3ec; font-size:.8rem;
+}
+.carc-controls input { flex:1; min-height:36px; margin:0; accent-color:#f2bc82; touch-action:pan-y; }
+.carc-survey output { display:block; margin-top:5px; color:#f9dcae; font-size:.85rem; }
+.carc-survey footer { border-top:1px solid #566f80; margin-top:8px; color:#c5d7e3; font-size:.8rem; }
+.carc-survey footer div { display:flex; gap:5px 15px; flex-wrap:wrap; }
+.carc-survey a { color:#a5dafa; text-underline-offset:2px; }
+@media(max-width:650px) {
+  .carc-grid { grid-template-columns:1fr; gap:6px; }
+  .carc-survey { padding:10px; }
+  .carc-launch { bottom: calc(117px + env(safe-area-inset-bottom)); left:10px; }
+  .carc-survey nav { display:grid; grid-template-columns:repeat(3,1fr); }
+  .carc-survey button { padding:0 .38rem; font-size:.79rem; }
+}

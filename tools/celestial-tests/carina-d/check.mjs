@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { STAR_SYSTEMS_CATALOG } from '../../../src/data/star-systems-catalog.js';
+import { isCarinaDOrbit, CARINA_D_BOUNDARY, CARINA_D_SOURCE } from '../../../src/celestial-observers/carina-d/index.js';
+import { profileAt, normalDepth, ringMu } from '../../../src/celestial-observers/carina-d/model.js';
+import { chartX, chartY, samplePoint } from '../../../src/celestial-observers/carina-d/render.js';
+const s=STAR_SYSTEMS_CATALOG.find(x=>x.id==='carina'),d=s.planets.find(x=>x.id==='carina-d');
+assert(d.hasRing&&!d.landable);
+assert(d.moons.length===3);
+assert(isCarinaDOrbit(s.id,d.id));
+for(const id of ['car-gas','carina-c','carina-b',...d.moons.map(x=>x.id),'generated-4'])assert(!isCarinaDOrbit(s.id,id));
+for(const system of ['carina-pillars','cygnus-binary',null])assert(!isCarinaDOrbit(system,d.id));
+assert.match(CARINA_D_BOUNDARY,/虚构.*模型示意.*卡西尼 UVIS.*土星环/);
+assert.match(CARINA_D_SOURCE,/pds\.nasa\.gov/);
+const core=profileAt(1.63,38),gap=profileAt(1.83,38);
+assert(core.tau>1&&gap.tau<.15&&gap.transmission>.78&&core.transmission<.20);
+for(const r of [1.37,1.63,1.83,2.03]){
+  const ten=profileAt(r,12),mid=profileAt(r,38),high=profileAt(r,75),normal=profileAt(r,90);
+  assert(ten.transmission<mid.transmission&&mid.transmission<high.transmission&&high.transmission<normal.transmission);
+  assert(Math.abs(-Math.log(mid.transmission)*mid.mu-normalDepth(r))<1e-12);
+  assert.equal(normal.transmission,normal.normalTransmission);
+}
+assert.equal(ringMu(0),ringMu(8));
+assert.equal(profileAt(2.40,12).transmission,1);
+assert.equal(profileAt(Infinity,NaN).angle,38);
+assert(chartX(1.37)<chartX(2.03)&&chartY(.1)>chartY(.8));
+assert(samplePoint({width:620,height:302},1.37).x<samplePoint({width:620,height:302},2.03).x);
+const main=readFileSync(new URL('../../../src/main.js',import.meta.url),'utf8');
+assert.match(main,/syncCarinaDObservation\(app, observationPrimary \? state\.systemSpec\?\.id : null, observationPrimary \? state\.orbitBody\?\.id : null, resetNavigationInput\)/);
+console.log('PASS scoped Carina d, fixed depth under angle reversal, dense/gap contrast, inverse check and immutable native landing flag');

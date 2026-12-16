@@ -1,3 +1,15 @@
+import {syncUmbraRing,getUmbraRingProbe} from '../celestial-observers/bh-gas/index.js';
+import {syncRiftLake} from '../celestial-observers/dys-lava/index.js';
+import {syncCarinaRing} from '../celestial-observers/car-gas/index.js';
+import {syncCarinaWedge} from '../celestial-observers/car-ice-moon/index.js';
+import {syncOlympusTerraces} from '../celestial-observers/imp-gas-moon/index.js';
+import { createTrappistObservation } from '../ui/trappist-observation.js';
+import { createVelaObservation } from '../vela-observatory.js';
+import { createCarinaObservation } from '../ui/carina-observation.js';
+import { createCarinaLavaObservation } from '../ui/carina-lava-observation.js';
+import { createGargantuaObservation } from '../ui/gargantua-observation.js';
+import { createMillerClockObservation } from '../miller-clock-observatory.js';
+import { createCygnusX1Observation } from '../cygnus-x1-observatory.js';
 import * as THREE from 'three';
 import { FROST_PRESET } from '../scene/frost-inlay.js';
 import { layoutSystemMarkers } from './system-marker-layout.js';
@@ -9,6 +21,28 @@ import { ExploreScene, STAR_SYSTEMS } from './explore-scene.js';
 import { bindSkyPanel } from './sky-panel.js';
 import { bindWalkLook, walkCommand, walkHud } from './homeport-walk-hud.js';
 import { HOMEPORT_SYSTEM } from './homeport-approach.js';
+import { syncOuterShape, getOuterShapeProbe } from '../celestial-observers/bh-outer-belt/index.js';
+import { syncBeltSurvey, getBeltSurveyProbe } from '../celestial-observers/imp-belt/index.js';
+import { syncHephaistos } from '../celestial-observers/imp-inner-lava/index.js';
+import { syncIronBasin } from '../celestial-observers/car-desert-far/index.js';
+import { syncRedSand } from '../celestial-observers/imp-desert/index.js';
+import { syncOlympus } from '../celestial-observers/imp-gas/index.js';
+import { syncDysonComet } from '../celestial-observers/dys-comet/index.js';
+import { syncPilgrimComet } from '../celestial-observers/imp-comet/index.js';
+import { syncPaleMoon } from '../celestial-observers/imp-moon/index.js';
+import { syncTidalOffset } from '../celestial-observers/bh-moon/index.js';
+import { syncCassiniAsh } from '../celestial-observers/car-rock-moon/index.js';
+import { syncOuterAzure } from '../celestial-observers/imp-icegiant/index.js';
+import { syncAmberClouds } from '../celestial-observers/bh-toxic-far/index.js';
+import { syncCarinaPolar } from '../celestial-observers/car-icegiant/index.js';
+import { createKeplerObservation } from './kepler-transit.js';
+import { createStellarObservation } from './stellar-observatory.js';
+import { addCrabTelescopeObservation, syncCrabTelescopeObservation } from './crab-telescope-observation.js';
+import { addCartwheelObservation, resetCartwheelObservation } from './cartwheel-observation.js';
+import { addM104Observation, resetM104Observation } from './m104-observation.js';
+import { addGalaxyObservation, resetGalaxyObservation } from './galaxy-observation.js';
+import { addStellarTriadObservation, syncStellarTriadObservation } from './stellar-triad-observation.js';
+import { addQuintetCenaObservation, syncQuintetCenaObservation } from './quintet-cena-observation.js';
 import { skyLabel } from './sky-pass.js';
 import { endPass } from './sky-navigation.js';
 import { attachGpuSwitchControl } from '../utils/gpu-preference.js';
@@ -561,6 +595,43 @@ function syncColonyPanel(st) {
             return;
           }
           const res = scene.startBodyShowcase(item.id);
+          if (res?.id === 'bh-outer-belt' && st.systemId === 'gargantua-bh') {
+            colonyPanelOpen = false;
+            syncColonyPanel(scene.getStatus());
+          }
+          if (res?.id === 'bh-gas' && st.systemId === 'gargantua-bh') {
+            colonyPanelOpen=false;syncColonyPanel(scene.getStatus());
+          }
+          if (res?.id === 'car-desert-far' && st.systemId === 'carina-pillars') {
+            colonyPanelOpen=false;syncColonyPanel(scene.getStatus());
+          }
+          if (res?.id === 'dys-lava' && st.systemId === 'dyson-horizon') {
+            colonyPanelOpen=false;syncColonyPanel(scene.getStatus());
+          }
+          if (res?.id === 'bh-moon' && st.systemId === 'gargantua-bh') {
+            colonyPanelOpen = false;
+            syncColonyPanel(scene.getStatus());
+          }
+          if (res?.id === 'car-rock-moon' && st.systemId === 'carina-pillars') {
+            colonyPanelOpen = false;
+            syncColonyPanel(scene.getStatus());
+          }
+          if (res?.id === 'bh-toxic-far' && st.systemId === 'gargantua-bh') {
+            colonyPanelOpen = false;
+            syncColonyPanel(scene.getStatus());
+          }
+          if (res?.id === 'car-icegiant' && st.systemId === 'carina-pillars') {
+            colonyPanelOpen = false;
+            syncColonyPanel(scene.getStatus());
+          }
+          if (res?.id === 'dys-comet' && st.systemId === 'dyson-horizon') {
+            colonyPanelOpen = false;
+            syncColonyPanel(scene.getStatus());
+          }
+          if (((res?.id === 'imp-comet' || res?.id === 'imp-desert' || res?.id === 'imp-moon' || res?.id === 'imp-gas' || res?.id === 'imp-gas-moon' || res?.id === 'imp-icegiant') && st.systemId === 'imperial-core') || ((res?.id === 'car-gas' || res?.id === 'car-ice-moon') && st.systemId === 'carina-pillars')) {
+            colonyPanelOpen = false;
+            syncColonyPanel(scene.getStatus());
+          }
           if (res && scanToastEl) {
             bridgeAudio.scan();
             document.getElementById('scan-kind').textContent = `环式探索视角 · ${res.phenomenonTag || item.kind}`;
@@ -574,6 +645,25 @@ function syncColonyPanel(st) {
           }
         });
         listEl.appendChild(btn);
+        if (item.id === 'kep-star' || (item.id === 'kep-22b' && activeCat === 'planets')) {
+          listEl.appendChild(item.id === 'kep-star' ? createKeplerObservation(resetFlightInput, 'kep-star') : createKeplerObservation(resetFlightInput));
+        }
+        const trappistObservation = createTrappistObservation(item.id, { beforeOpen: resetFlightInput });
+        if (trappistObservation) listEl.appendChild(trappistObservation);
+        const velaObservation = createVelaObservation(item.id, resetFlightInput);
+        if (velaObservation) listEl.appendChild(velaObservation);
+        const carinaObservation = createCarinaObservation(item.id, resetFlightInput);
+        if (carinaObservation) listEl.appendChild(carinaObservation);
+        const carinaLavaObservation = createCarinaLavaObservation(item.id, resetFlightInput);
+        if (carinaLavaObservation) listEl.appendChild(carinaLavaObservation);
+        const gargantuaObservation = createGargantuaObservation(item.id, resetFlightInput);
+        if (gargantuaObservation) listEl.appendChild(gargantuaObservation);
+        const millerClock = createMillerClockObservation(st.systemId, item.id, resetFlightInput);
+        if (millerClock) listEl.appendChild(millerClock);
+        const cygnusObservation = createCygnusX1Observation(item.id, resetFlightInput);
+        if (cygnusObservation) listEl.appendChild(cygnusObservation);
+        const stellarObservation = createStellarObservation(item.id, resetFlightInput);
+        if (stellarObservation) listEl.appendChild(stellarObservation);
       }
     }
 
@@ -2017,6 +2107,13 @@ function openDeepTelescope(id) {
     if (choicesEl) {
       choicesEl.hidden = false;
       choicesEl.innerHTML = '';
+      if (id === 'obs-cartwheel') addCartwheelObservation(ds, choicesEl, document.getElementById('scan-desc'));
+      if (id === 'obs-m104') addM104Observation(ds, choicesEl, document.getElementById('scan-desc'));
+      const desc = document.getElementById('scan-desc');
+      addGalaxyObservation(ds, choicesEl, desc);
+      addStellarTriadObservation(ds, choicesEl, desc);
+      addCrabTelescopeObservation(ds, choicesEl, desc);
+      addQuintetCenaObservation(ds, choicesEl, desc);
       const exitBtn = document.createElement('button');
       exitBtn.className = 'btn-ghost';
       exitBtn.textContent = '退出望远镜凝视 [Esc]';
@@ -2032,6 +2129,12 @@ function openDeepTelescope(id) {
 }
 
 function syncDeepPanel(st) {
+  resetGalaxyObservation(st.telescopeTargetId);
+  syncStellarTriadObservation(st.telescopeTargetId);
+  syncCrabTelescopeObservation(st.telescopeTargetId);
+  syncQuintetCenaObservation(st.telescopeTargetId);
+  if (st.telescopeTargetId !== 'obs-cartwheel') resetCartwheelObservation();
+  if (st.telescopeTargetId !== 'obs-m104') resetM104Observation();
   if (!st.showDeepSpace || st.cameraMode === 'scenic' || typeof scene === 'undefined' || !scene?.deepSpaceObjects) {
     if (deepPanelEl) deepPanelEl.hidden = true;
     return;
@@ -2058,7 +2161,7 @@ function syncDeepPanel(st) {
 
 // 零抖动 3D 悬浮交互标牌渲染（带屏幕空间防重叠自动避让 + SVG 细引线指向天体锚点）
 const markerPool = new Map();
-const compactTelescopeTargets = new Set(['obs-m31', 'obs-m104', 'obs-3c273']);
+const compactTelescopeTargets = new Set(['obs-m1', 'obs-m31', 'obs-m104', 'obs-3c273', 'obs-cartwheel', 'obs-m51', 'obs-m87', 'obs-m33', 'obs-lmc', 'obs-m13', 'obs-m16', 'obs-m57', 'obs-stephan', 'obs-cena']);
 let markerSvg = null;
 let lastMarkerLines = '';
 function ensureMarkerSvg() {
@@ -2263,6 +2366,25 @@ function loop() {
   syncOrbitalHud();
   translation.show(!hudHidden && orbitalHudEl.hidden && scene.canSteerShip());
   const liveSt = scene.getStatus?.();
+  syncDysonComet(document,scene,resetFlightInput);
+  syncPilgrimComet(document,scene,resetFlightInput);
+  syncRiftLake(document,scene,resetFlightInput);
+  syncHephaistos(document,scene,resetFlightInput);
+  syncOuterShape(THREE,document,scene,resetFlightInput);
+  syncBeltSurvey(THREE,document,scene,resetFlightInput);
+  syncRedSand(document,scene,resetFlightInput);
+  syncIronBasin(document,scene,resetFlightInput);
+  syncPaleMoon(document,scene,resetFlightInput);
+  syncTidalOffset(document,scene,resetFlightInput);
+  syncCassiniAsh(document,scene,resetFlightInput);
+  syncOlympus(document,scene,resetFlightInput);
+  syncOlympusTerraces(document,scene,resetFlightInput);
+  syncUmbraRing(document,scene,resetFlightInput);
+  syncCarinaRing(document,scene,resetFlightInput);
+  syncCarinaWedge(document,scene,resetFlightInput);
+  syncOuterAzure(document,scene,resetFlightInput);
+  syncAmberClouds(document,scene,resetFlightInput);
+  syncCarinaPolar(document,scene,resetFlightInput);
   updateHomeportArrivalHud(liveSt?.homeportArrival, liveSt?.canDisembark);
   skyPanel.sync(liveSt, liveSt?.homeportArrival || hudHidden || colonyPanelOpen || !drawerEl.hidden || !albumDrawerEl.hidden ||
     autoTourScheduler.getState().active || scene.voyagerTour?.isActive() || scene.diveState?.active);
@@ -2373,6 +2495,9 @@ window.__ATLAS_EXPLORE__ = {
   focusDeepSpace: (id) => scene.focusDeepSpace(id),
   exitTelescope: () => scene.exitTelescope(),
   setQuality: (mode) => scene.setQualityMode(mode),
+  getOuterShapeProbe: () => getOuterShapeProbe(THREE,scene),
+  getUmbraRingProbe: () => getUmbraRingProbe(scene),
+  getImperialBeltSurveyProbe: () => getBeltSurveyProbe(THREE,scene),
   getParallaxProbe: () => {
     const proj = (v) => {
       const p = v.clone().project(scene.camera);

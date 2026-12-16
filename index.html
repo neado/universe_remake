@@ -7,6 +7,13 @@
   <title>ATLAS DRIFT · 深空远征</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./app.css">
+<style>
+  .trappist-orbit-launch {
+    position: absolute; z-index: 8; top: 53%; left: max(14px, env(safe-area-inset-left));
+    min-height: 44px; max-width: min(250px, 48vw);
+  }
+  #app:is(.hud-hidden,.clean-view,.warp-active) .trappist-orbit-launch { display:none; }
+</style>
 </head>
 <body>
   <main id="app">

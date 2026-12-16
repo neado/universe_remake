@@ -1,3 +1,22 @@
+import {exact as isOuterShape, pose as sampleOuterShape} from '../celestial-observers/bh-outer-belt/model.js';
+import {exact as isUmbraRing,pose as umbraPose} from '../celestial-observers/bh-gas/model.js';
+import {exact as isRiftLake, META as RIFT_LAKE_META, pose as sampleRiftLake} from '../celestial-observers/dys-lava/model.js';
+import {exact as isImperialBelt, META as BELT_META, pose as sampleImperialBelt} from '../celestial-observers/imp-belt/model.js';
+import {exact as isIronBasin,pose as sampleIronBasin} from '../celestial-observers/car-desert-far/model.mjs';
+import {exact as isCarinaWedge, META as CARINA_WEDGE_META, PARENT as CARINA_WEDGE_PARENT, wedgePose} from '../celestial-observers/car-ice-moon/model.js';
+import {exact as isHephaistos, META as HEPHAISTOS_META, pose as sampleHephaistos} from '../celestial-observers/imp-inner-lava/model.js';
+import {exact as isRedSand,pose as sampleRedSand} from '../celestial-observers/imp-desert/model.mjs';
+import { exact as isPaleMoon, pose as paleMoonPose } from '../celestial-observers/imp-moon/model.js';
+import { exact as isTidalOffset, pose as tidalOffsetPose, PARENT as TIDAL_OFFSET_PARENT } from '../celestial-observers/bh-moon/model.js';
+import { exact as isCassiniAsh, pose as cassiniAshPose, PARENT as CASSINI_PARENT } from '../celestial-observers/car-rock-moon/model.js';
+import {exact as isCarinaRing,pose as sampleCarinaRing} from '../celestial-observers/car-gas/model.js';
+import {exact as isOlympus,pose as sampleOlympus} from '../celestial-observers/imp-gas/model.js';
+import {exact as isOlympusTerraces, META as OLYMPUS_META, PARENT as OLYMPUS_PARENT, olympusPose} from '../celestial-observers/imp-gas-moon/model.js';
+import {exact as isDysonComet, pose as sampleDysonComet} from '../celestial-observers/dys-comet/model.js';
+import {exact as isPilgrimComet, pose as samplePilgrimComet} from '../celestial-observers/imp-comet/model.js';
+import {exact as isOuterAzure, pose as sampleOuterAzure} from '../celestial-observers/imp-icegiant/model.js';
+import {exact as isAmberClouds,pose as amberPose} from '../celestial-observers/bh-toxic-far/model.js';
+import {exact as isCarinaPolar, pose as sampleCarinaPolar} from '../celestial-observers/car-icegiant/model.js';
 /**
  * 全星系电影级导演俯冲 & 全天体「环式探索视角」样条引擎（C2 连续向心 Catmull-Rom 样条）
  * 1) 完整覆盖 8 大星系的默认奇观电影俯冲航线：
@@ -514,6 +533,8 @@ export function sampleWonderDive(systemId, mode, uRaw, ctx = {}) {
  */
 export function getBodyShowcaseMeta(spec) {
   if (!spec) return null;
+  if (isOlympusTerraces('imperial-core',spec)) return {...OLYMPUS_META};
+  if (isCarinaWedge('carina-pillars',spec)) return {...CARINA_WEDGE_META};
   const name = spec.name || '深空天体';
 
   if (spec.id === 'bh-core' || spec.isBlackHole) {
@@ -541,6 +562,7 @@ export function getBodyShowcaseMeta(spec) {
     return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 离子彗尾逆流冲核`, subtitle: '青蓝离子尾 · 尘埃尾 · 升华彗发', dur: 16.0, fovRange: [50, 68], isBodyShowcase: true };
   }
   if (spec.isAsteroidBelt) {
+    if (isImperialBelt('imperial-core',spec)) return {...BELT_META};
     return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 碎岩主带低空蛇形穿梭`, subtitle: '3D 旋转小行星群 · 太阳逆光剪影', dur: 17.0, fovRange: [54, 70], isBodyShowcase: true };
   }
 
@@ -552,6 +574,8 @@ export function getBodyShowcaseMeta(spec) {
     case 'ice':
       return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 南极冰泉羽流贴面飞掠`, subtitle: '土卫二式活跃冰火山喷流 · 欧罗巴张裂冰沟', dur: 16.0, fovRange: [48, 66], isBodyShowcase: true };
     case 'lava':
+      if (isRiftLake('dyson-horizon',spec)) return {...RIFT_LAKE_META};
+      if (isHephaistos('imperial-core',spec)) return {...HEPHAISTOS_META};
       return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 火山硫羽与熔岩晨昏线低掠`, subtitle: '木卫一式硫磺羽流 · 炽烈板块熔岩裂谷', dur: 16.0, fovRange: [48, 66], isBodyShowcase: true };
     case 'desert':
       return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 大峡谷与瑞利绯红晨昏线`, subtitle: spec.ring ? '岩尘星环掠影 · 赤铁大峡谷 · 瑞利黄昏红移' : '赤铁构造大峡谷 · 瑞利黄昏大气红移', dur: 16.0, fovRange: [48, 64], isBodyShowcase: true };
@@ -574,11 +598,129 @@ export function getBodyShowcaseMeta(spec) {
  */
 export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
   if (!spec) return null;
+  if (ctx.THREE && isOuterShape(ctx.systemId,spec)) {
+    const m=ctx.wonders?.find(x=>x.id===spec.id)?.mesh;
+    if(m?.userData.outerShape)return sampleOuterShape(ctx.THREE,m,uRaw,ctx.aspect);
+  }
+  if (ctx.THREE && isImperialBelt(ctx.systemId,spec)) {
+    const m=ctx.wonders?.find(x=>x.id===spec.id)?.mesh;
+    if(m?.userData.beltSurvey)return sampleImperialBelt(ctx.THREE,m,uRaw,ctx.aspect);
+  }
+  if (ctx.THREE && isRiftLake(ctx.systemId,spec)) {
+    const T=ctx.THREE,mesh=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;
+    const center=mesh?.getWorldPosition(new T.Vector3()) ?? new T.Vector3(...spec.pos);
+    const sun=mesh?.userData.riftLake?.axis ?? new T.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
+    return {...sampleRiftLake(T,center,sun,spec.radius,uRaw,ctx.aspect),riftLake:true};
+  }
+  if (ctx.THREE && isHephaistos(ctx.systemId,spec)) {
+    const T=ctx.THREE,live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;
+    const center=live?.getWorldPosition(new T.Vector3()) ?? new T.Vector3(...spec.pos);
+    const sun=live?.userData.hephaistosLava?.surveyAxis ?? new T.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
+    return {...sampleHephaistos(T,center,sun,spec.radius,uRaw,ctx.aspect),hephaistos:true};
+  }
   const meta = getBodyShowcaseMeta(spec);
   meta.systemId = ctx.systemId || '';
   const u = clamp(Number(uRaw) || 0, 0, 1);
   const THREE = ctx?.THREE;
 
+  if (THREE && isIronBasin(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(item=>item.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
+    return {...sampleIronBasin(THREE,center,sun,u,ctx.aspect),ironBasin:true};
+  }
+  if (THREE && isRedSand(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(item=>item.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
+    return {...sampleRedSand(THREE,center,sun,u,ctx.aspect),redSand:true};
+  }
+  if (THREE && isTidalOffset(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const parent=ctx.wonders?.find(w=>w.id===TIDAL_OFFSET_PARENT);
+    const source=parent?.mesh?.position ?? (parent?.pos ? new THREE.Vector3(...parent.pos) : null);
+    const sun=new THREE.Vector3(...(ctx.starPos ?? [0,12,-260])).sub(center);
+    return tidalOffsetPose(THREE,center,sun,source?.clone().sub(center),spec.radius,u,ctx.aspect);
+  }
+  if (THREE && isCassiniAsh(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const parent=ctx.wonders?.find(w=>w.id===CASSINI_PARENT);
+    const source=parent?.mesh?.position ?? (parent?.pos ? new THREE.Vector3(...parent.pos) : null);
+    const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
+    return cassiniAshPose(THREE,center,sun,source?.clone().sub(center),spec.radius,u,ctx.aspect);
+  }
+  if (THREE && isPaleMoon(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
+    return {...paleMoonPose(THREE,center,sun,spec.radius,u,ctx.aspect),paleMoon:true};
+  }
+  if (THREE && isUmbraRing(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;
+    const center=live?.getWorldPosition(new THREE.Vector3()) ?? new THREE.Vector3(...spec.pos);
+    return umbraPose(THREE,center,spec,u,ctx.aspect);
+  }
+  if (THREE && isCarinaRing(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;
+    const authoredCenter=new THREE.Vector3(...spec.pos);
+    const center=live?.getWorldPosition(new THREE.Vector3()) ?? authoredCenter;
+    // The parked lens translates with the body without rotating across its
+    // ring plane as simulated orbital time advances between comparisons.
+    const cameraAxis=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(authoredCenter);
+    return sampleCarinaRing(THREE,center,cameraAxis,spec,u,ctx.aspect);
+  }
+  if (THREE && isOlympus(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
+    return {...sampleOlympus(THREE,center,sun,spec,u,ctx.aspect),olympusFlow:true};
+  }
+  if (THREE && isCarinaWedge(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    const c=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const p=ctx.wonders?.find(w=>w.id===CARINA_WEDGE_PARENT)?.mesh?.position;
+    const light=new THREE.Vector3(...(ctx.starPos??[0,16,-260])).sub(c);
+    return wedgePose(THREE,c,light,p?.clone().sub(c),spec.radius,u,ctx.aspect);
+  }
+  if (THREE && isOlympusTerraces(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const mother=ctx.wonders?.find(w=>w.id===OLYMPUS_PARENT)?.mesh?.position;
+    const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
+    return olympusPose(THREE,center,sun,mother?.clone().sub(center),u,ctx.aspect);
+  }
+  if (THREE && isAmberClouds(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const light=new THREE.Vector3(...(ctx.starPos ?? [0,12,-260])).sub(center);
+    return {...amberPose(THREE,center,light,spec.radius,u,ctx.aspect),amberClouds:true};
+  }
+  if (THREE && isCarinaPolar(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
+    return {...sampleCarinaPolar(THREE,center,sun,spec.radius,u,ctx.aspect),carinaPolar:true};
+  }
+  if (THREE && isOuterAzure(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
+    return {...sampleOuterAzure(THREE,center,sun,spec.radius,u,ctx.aspect),outerAzure:true};
+  }
+  if (THREE && isDysonComet(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
+    return sampleDysonComet(THREE,center,sun,u,ctx.aspect);
+  }
+  if (THREE && isPilgrimComet(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
+    return {...samplePilgrimComet(THREE,center,sun,u,ctx.aspect),pilgrimComet:true};
+  }
   const c = resolveAnchor(ctx, spec.id, spec.pos || [0, 0, 0]);
   const starPos = Array.isArray(ctx?.starPos)
     ? v3(ctx.starPos[0], ctx.starPos[1], ctx.starPos[2])

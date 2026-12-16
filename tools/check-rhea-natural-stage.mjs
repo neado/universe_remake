@@ -18,7 +18,7 @@ assert(globe.isMesh && globe.material.depthWrite && !globe.material.transparent)
 assert.equal(globe.children.length, 0, 'no visible atmosphere or floating ray mesh');
 assert.equal(globe.geometry.parameters.radius, stage.scale.radius);
 assert.equal(globe.geometry.index.count / 3, 10384);
-assert.deepEqual(Object.keys(globe.material.uniforms), ['uLight']);
+assert.deepEqual(Object.keys(globe.material.uniforms), ['uLight', 'uIceMode']);
 assert(globe.material.uniforms.uLight.value.equals(stage.sunDir));
 
 // Project the centre and the full rim using the actual first-person entry.

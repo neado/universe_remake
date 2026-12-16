@@ -59,8 +59,11 @@ const alias = open(real, { procedural: true });
 for (const control of [companion, approach, alias.primary]) {
   assert.notDeepEqual(control.rotation.toArray(), pose);
   assert.equal(control.material.vertexShader, globe.material.vertexShader);
-  assert.equal(control.material.fragmentShader, globe.material.fragmentShader);
+  assert.equal(control.material.fragmentShader, companion.material.fragmentShader);
+  assert.equal(control.material.uniforms.uIceMode, undefined);
+  assert.notEqual(control.material.fragmentShader, globe.material.fragmentShader);
 }
+assert.equal(globe.material.uniforms.uIceMode.value, 0);
 assert.deepEqual(alias.primary.geometry.attributes.position.array, globe.geometry.attributes.position.array);
 assert(alias.primary.position.equals(globe.position) && alias.sunDir.equals(stage.sunDir));
 assert.match(globe.material.fragmentShader, /normalize\(vec3\(0\.45, 0\.12, 0\.88\)\)/);

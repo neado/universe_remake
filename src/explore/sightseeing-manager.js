@@ -76,9 +76,9 @@ export const STAMP_CATALOG = [
   {
     id: 'carina-pillars',
     category: 'system',
-    title: '船底座星云柱星域',
-    subtitle: '创生星云巨柱与卡西尼冰晶带环巨星',
-    region: '船底座悬臂 · 7,500 LY',
+    title: '船底座 · 虚构蓝巨星域',
+    subtitle: '蓝白亚巨星、尘柱主题与带环气态巨星',
+    region: '船底座悬臂 · 118.4 LY（设定）',
     icon: '🪐',
     accentColor: '#fbbf24',
   },

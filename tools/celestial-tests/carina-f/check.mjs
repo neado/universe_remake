@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { STAR_SYSTEMS_CATALOG } from '../../../src/data/star-systems-catalog.js';
+import { buildIntraSystemWarpTargets } from '../../../src/scene/atlas-warp-drive.js';
+import { orbit, sampleOrbit, phaseAtAngle, shares, sources } from '../../../src/celestial-observers/carina-f/index.js';
+const system=STAR_SYSTEMS_CATALOG.find(x=>x.id==='carina');
+const native=buildIntraSystemWarpTargets(system).find(x=>x.id==='carina-f');
+assert.equal(native.systemId,'carina');
+assert.equal(native.body.landable,false);
+assert.equal(orbit.e,.29);
+assert.equal(orbit.aKm,5.2e9);
+const close=(a,b)=>assert(Math.abs(a-b)<1e-10,[a,b]);
+const first=sampleOrbit(0), last=sampleOrbit(.5);
+close(first.r,.71);close(last.r,1.29);
+close(first.flux/last.flux,(1.29/.71)**2);
+close(first.v/last.v,1.29/.71);
+for(let i=0;i<=100;i++){
+  const t=i/100, a=sampleOrbit(t), solar=sampleOrbit(t,0);
+  close(solar.r,1);close(solar.v,1);close(solar.flux,1);
+  close(a.swept,t);close(a.r,Math.hypot(a.x,a.y));close(a.flux*a.r*a.r,1);
+  close(a.r,sampleOrbit(1-t).r);
+  const equalAngles=sampleOrbit(phaseAtAngle(t));
+  close(Math.cos(2*Math.PI*t),equalAngles.x/equalAngles.r);
+  close(Math.sin(2*Math.PI*t),equalAngles.y/equalAngles.r);
+}
+const s=shares();
+assert(s.time<.5&&s.incident>.5);
+close(s.time,2*phaseAtAngle(s.incident/2));
+close(sampleOrbit(s.time/2).r,1);
+assert.deepEqual(shares(0),{time:.5,incident:.5});
+assert(Object.values(sources).every(s=>s.startsWith('https://science.nasa.gov/')));
+console.log('PASS Carina f native catalog, equal areas, angle inversion, vis-viva, inverse-square and time-vs-energy controls');

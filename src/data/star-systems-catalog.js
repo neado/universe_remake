@@ -1,4 +1,5 @@
 import { SOLAR_BODIES } from '../world-data.js';
+import { TRAPPIST_FICTION, TRAPPIST_HOST, TRAPPIST_PLANETS } from './trappist-observation.js';
 
 /**
  * 07 恒星系父节点下的 6 大特色星系分支目录。
@@ -35,12 +36,12 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
     name: '半人马座 · Proxima / α Cen',
     shortName: '半人马座',
     badge: 'M5.5V',
-    region: '4.24 ly · 最近邻星系',
+    region: '4.24 ly（比邻星）· 最近邻三星系统',
     hazard: 14,
     star: Object.freeze({
       name: 'Proxima Centauri',
-      spectralClass: 'M5.5V / G2V',
-      starType: '红矮星 + 双星伴星',
+      spectralClass: 'M5.5V',
+      starType: '红矮星 · 半人马座三星系统 C',
       color: '#ff9457',
       temperatureK: 3042,
       luminosity: 0.0017,
@@ -53,27 +54,27 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
         id: 'proxima-d', name: 'Proxima d', color: 0xd46b45, radius: 1.05, realRadiusKm: 5200,
         orbit: 16, semiMajorAxisKm: 4_300_000, period: 0.014, kind: 'terrestrial', material: 'rocky',
         orbitElements: Object.freeze({ eccentricity: 0.04, inclination: 1.8, node: 32, periapsis: 148 }),
-        atmosphere: '稀薄硅酸盐蒸气', temperatureC: 87, gravityG: 0.68, landable: true, moons: [],
+        atmosphere: '稀薄硅酸盐蒸气（设定）', temperatureC: 87, gravityG: 0.68, landable: true, moons: [],
       }),
       Object.freeze({
         id: 'proxima-b', name: 'Proxima b', color: 0x3f88b8, radius: 1.82, realRadiusKm: 7100,
         orbit: 28, semiMajorAxisKm: 7_260_000, period: 0.031, kind: 'terrestrial', material: 'ocean',
         orbitElements: Object.freeze({ eccentricity: 0.09, inclination: 2.6, node: 85, periapsis: 310 }),
-        atmosphere: '潮汐锁定富氮湿润大气', temperatureC: 12, gravityG: 1.12, landable: true,
+        atmosphere: '潮汐锁定富氮湿润大气（设定）', temperatureC: 12, gravityG: 1.12, landable: true,
         moons: [{ id: 'proxima-b-i', name: 'Cen-Moon I', color: 0xb7c2cc, radius: 0.28, phase: 1.1 }],
       }),
       Object.freeze({
-        id: 'proxima-c', name: 'Proxima c', color: 0x8cc6db, radius: 2.45, realRadiusKm: 13200,
+        id: 'proxima-c', name: 'Proxima c · 候选', color: 0x8cc6db, radius: 2.45, realRadiusKm: 13200,
         orbit: 66, semiMajorAxisKm: 222_000_000, period: 5.28, kind: 'ice-giant', material: 'ice',
         orbitElements: Object.freeze({ eccentricity: 0.06, inclination: 6.4, node: 142, periapsis: 62 }),
-        hasRing: true, atmosphere: '冰晶甲烷层', temperatureC: -234, gravityG: 1.65, landable: false,
+        hasRing: true, atmosphere: '冰晶甲烷层（设定）', temperatureC: -234, gravityG: 1.65, landable: false,
         moons: [
           { id: 'proxima-c-i', name: 'Boreas', color: 0xc8d8e4, radius: 0.31, phase: 0.6 },
           { id: 'proxima-c-ii', name: 'Notus', color: 0x9aa9b8, radius: 0.22, phase: 2.9 },
         ],
       }),
       Object.freeze({
-        id: 'alpha-cen-ab', name: 'α Cen Companion', color: 0xf4c486, radius: 4.3, realRadiusKm: 64000,
+        id: 'alpha-cen-ab', name: 'Cen 外轨气巨星 · 虚构', color: 0xf4c486, radius: 4.3, realRadiusKm: 64000,
         orbit: 188, semiMajorAxisKm: 1_900_000_000, period: 42.0, kind: 'gas-giant', material: 'jovian',
         orbitElements: Object.freeze({ eccentricity: 0.44, inclination: 14.2, node: 205, periapsis: 232 }),
         atmosphere: '暖橙双星照耀氢氦云带', temperatureC: -110, gravityG: 2.3, landable: false,
@@ -84,7 +85,7 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
         ],
       }),
     ]),
-    summary: '4.24 光年外最近邻星系 · 比邻星 b 潮汐海洋与双星远光',
+    summary: '真实的半人马座 A/B 双星与比邻星 C；游戏中的气巨星、卫星、海洋和大气为设定。',
   }),
 
   Object.freeze({
@@ -102,6 +103,7 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
       color: '#ff6347',
       temperatureK: 2566,
       luminosity: 0.00055,
+      observationNote: TRAPPIST_HOST.science,
     }),
     beltRange: [96, 134],
     kuiperRange: [170, 235],
@@ -111,48 +113,62 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
         id: 'trappist-1b', name: 'TRAPPIST-1b', color: 0xd96846, radius: 1.48, realRadiusKm: 7120,
         orbit: 15, semiMajorAxisKm: 1_726_000, period: 0.0041, kind: 'terrestrial', material: 'rocky',
         orbitElements: Object.freeze({ eccentricity: 0.022, inclination: 1.4, node: 18, periapsis: 336 }),
-        atmosphere: '火山硫尘热气层', temperatureC: 127, gravityG: 1.10, landable: true, moons: [],
+        scienceKind: TRAPPIST_PLANETS.b.typeLabel, observedOrbitDays: TRAPPIST_PLANETS.b.periodDays,
+        observationNote: TRAPPIST_PLANETS.b.science,
+        atmosphere: '游戏设定：火山硫尘热气层', temperatureC: 127, gravityG: 1.10, landable: true, moons: [],
       }),
       Object.freeze({
         id: 'trappist-1c', name: 'TRAPPIST-1c', color: 0xe0b278, radius: 1.52, realRadiusKm: 6990,
         orbit: 21, semiMajorAxisKm: 2_364_000, period: 0.0066, kind: 'terrestrial', material: 'cloud',
         orbitElements: Object.freeze({ eccentricity: 0.018, inclination: 0.9, node: 74, periapsis: 282 }),
-        atmosphere: '高密度二氧化碳云层', temperatureC: 69, gravityG: 1.15, landable: true, moons: [],
+        scienceKind: TRAPPIST_PLANETS.c.typeLabel, observedOrbitDays: TRAPPIST_PLANETS.c.periodDays,
+        observationNote: TRAPPIST_PLANETS.c.science,
+        atmosphere: '游戏设定：高密度二氧化碳云层', temperatureC: 69, gravityG: 1.15, landable: true, moons: [],
       }),
       Object.freeze({
         id: 'trappist-1d', name: 'TRAPPIST-1d', color: 0xc28a6b, radius: 1.26, realRadiusKm: 5020,
         orbit: 28, semiMajorAxisKm: 3_330_000, period: 0.011, kind: 'terrestrial', material: 'rocky',
         orbitElements: Object.freeze({ eccentricity: 0.028, inclination: 2.1, node: 128, periapsis: 173 }),
-        atmosphere: '晨昏线薄水汽层', temperatureC: 15, gravityG: 0.62, landable: true, moons: [],
+        scienceKind: TRAPPIST_PLANETS.d.typeLabel, observedOrbitDays: TRAPPIST_PLANETS.d.periodDays,
+        observationNote: TRAPPIST_PLANETS.d.science,
+        atmosphere: '游戏设定：晨昏线薄水汽层', temperatureC: 15, gravityG: 0.62, landable: true, moons: [],
       }),
       Object.freeze({
         id: 'trappist-1e', name: 'TRAPPIST-1e', color: 0x458cd6, radius: 1.62, realRadiusKm: 5860,
         orbit: 37, semiMajorAxisKm: 4_376_000, period: 0.017, kind: 'terrestrial', material: 'ocean',
         orbitElements: Object.freeze({ eccentricity: 0.025, inclination: 1.6, node: 185, periapsis: 108 }),
-        atmosphere: '宜居带氮氧海洋大气', temperatureC: -22, gravityG: 0.93, landable: true,
-        moons: [{ id: 't1e-i', name: 'Eos', color: 0xc9d1dc, radius: 0.25, phase: 1.4 }],
+        scienceKind: TRAPPIST_PLANETS.e.typeLabel, observedOrbitDays: TRAPPIST_PLANETS.e.periodDays,
+        observationNote: TRAPPIST_PLANETS.e.science,
+        atmosphere: '游戏设定：宜居带氮氧海洋大气', temperatureC: -22, gravityG: 0.93, landable: true,
+        moons: [{ id: 't1e-i', name: TRAPPIST_FICTION['t1e-i'], isFictional: true, color: 0xc9d1dc, radius: 0.25, phase: 1.4 }],
       }),
       Object.freeze({
         id: 'trappist-1f', name: 'TRAPPIST-1f', color: 0x6ba7cf, radius: 1.72, realRadiusKm: 6660,
         orbit: 49, semiMajorAxisKm: 5_758_000, period: 0.025, kind: 'terrestrial', material: 'ocean',
         orbitElements: Object.freeze({ eccentricity: 0.032, inclination: 1.2, node: 240, periapsis: 36 }),
-        atmosphere: '深海冰壳水汽', temperatureC: -54, gravityG: 0.95, landable: true, moons: [],
+        scienceKind: TRAPPIST_PLANETS.f.typeLabel, observedOrbitDays: TRAPPIST_PLANETS.f.periodDays,
+        observationNote: TRAPPIST_PLANETS.f.science,
+        atmosphere: '游戏设定：深海冰壳水汽', temperatureC: -54, gravityG: 0.95, landable: true, moons: [],
       }),
       Object.freeze({
         id: 'trappist-1g', name: 'TRAPPIST-1g', color: 0x7ac3d4, radius: 1.88, realRadiusKm: 7190,
         orbit: 64, semiMajorAxisKm: 7_006_000, period: 0.034, kind: 'ice-giant', material: 'ice',
         orbitElements: Object.freeze({ eccentricity: 0.020, inclination: 1.8, node: 296, periapsis: 191 }),
-        atmosphere: '全球冰洋厚大气', temperatureC: -75, gravityG: 1.04, landable: false,
-        moons: [{ id: 't1g-i', name: 'Glacies', color: 0xd6e6f0, radius: 0.27, phase: 2.2 }],
+        scienceKind: TRAPPIST_PLANETS.g.typeLabel, observedOrbitDays: TRAPPIST_PLANETS.g.periodDays,
+        observationNote: TRAPPIST_PLANETS.g.science,
+        atmosphere: '游戏设定：全球冰洋厚大气', temperatureC: -75, gravityG: 1.04, landable: false,
+        moons: [{ id: 't1g-i', name: TRAPPIST_FICTION['t1g-i'], isFictional: true, color: 0xd6e6f0, radius: 0.27, phase: 2.2 }],
       }),
       Object.freeze({
         id: 'trappist-1h', name: 'TRAPPIST-1h', color: 0x9aaab8, radius: 1.24, realRadiusKm: 4800,
         orbit: 82, semiMajorAxisKm: 9_260_000, period: 0.051, kind: 'terrestrial', material: 'ice',
         orbitElements: Object.freeze({ eccentricity: 0.038, inclination: 2.8, node: 342, periapsis: 338 }),
-        atmosphere: '极寒稀薄氮霜', temperatureC: -104, gravityG: 0.59, landable: true, moons: [],
+        scienceKind: TRAPPIST_PLANETS.h.typeLabel, observedOrbitDays: TRAPPIST_PLANETS.h.periodDays,
+        observationNote: TRAPPIST_PLANETS.h.science,
+        atmosphere: '游戏设定：极寒稀薄氮霜', temperatureC: -104, gravityG: 0.59, landable: true, moons: [],
       }),
     ]),
-    summary: '7 颗拉普拉斯共振类地行星 · 含 3 颗宜居带海洋/冰洋世界',
+    summary: '7 颗已由凌星确认的地球尺度行星 · 宜居带不等于宜居 · 地表、大气景观与卫星为游戏设定',
   }),
 
   Object.freeze({
@@ -165,8 +181,8 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
     hazard: 26,
     star: Object.freeze({
       name: 'Sirius A',
-      spectralClass: 'A1V + DA2',
-      starType: '炽白蓝主序星 + 白矮星',
+      spectralClass: 'A1V',
+      starType: '蓝白主序星 · 伴星 Sirius B 为氢大气白矮星',
       color: '#a8d4ff',
       temperatureK: 9940,
       luminosity: 25.4,
@@ -176,13 +192,13 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
     planetCount: 5,
     planets: Object.freeze([
       Object.freeze({
-        id: 'sirius-1', name: 'Sirius I · 碳晶岩星', color: 0xc2d2e8, radius: 1.45, realRadiusKm: 6100,
+        id: 'sirius-1', name: 'Sirius I · 虚构碳晶岩星', color: 0xc2d2e8, radius: 1.45, realRadiusKm: 6100,
         orbit: 24, semiMajorAxisKm: 135_000_000, period: 0.58, kind: 'terrestrial', material: 'rocky',
         orbitElements: Object.freeze({ eccentricity: 0.14, inclination: 4.5, node: 44, periapsis: 88 }),
         atmosphere: '炽热金属钠蒸气', temperatureC: 640, gravityG: 1.25, landable: true, moons: [],
       }),
       Object.freeze({
-        id: 'sirius-2', name: 'Sirius II · 炽漠岩星', color: 0xdba97e, radius: 1.82, realRadiusKm: 7400,
+        id: 'sirius-2', name: 'Sirius II · 虚构炽漠岩星', color: 0xdba97e, radius: 1.82, realRadiusKm: 7400,
         orbit: 46, semiMajorAxisKm: 280_000_000, period: 1.82, kind: 'terrestrial', material: 'rocky',
         orbitElements: Object.freeze({ eccentricity: 0.08, inclination: 2.9, node: 118, periapsis: 214 }),
         atmosphere: '干燥硅酸尘雾', temperatureC: 310, gravityG: 1.38, landable: true, moons: [],
@@ -191,11 +207,11 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
         id: 'sirius-b-dwarf', name: 'Sirius B · 白矮星伴星', color: 0xe6f4ff, radius: 1.68, realRadiusKm: 5800,
         orbit: 118, semiMajorAxisKm: 1_100_000_000, period: 14.5, kind: 'ice-giant', material: 'ice',
         orbitElements: Object.freeze({ eccentricity: 0.52, inclination: 24.5, node: 44.6, periapsis: 147.3 }),
-        atmosphere: '高能简并态白矮星光球', temperatureC: 25200, gravityG: 350000, landable: false,
+        atmosphere: '白矮星氢大气 · 游戏比例仅供近轨观测', temperatureC: 25200, gravityG: 350000, landable: false,
         moons: [],
       }),
       Object.freeze({
-        id: 'sirius-3', name: 'Sirius III · 宽环蓝巨星', color: 0x6ea8eb, radius: 4.55, realRadiusKm: 66000,
+        id: 'sirius-3', name: 'Sirius III · 虚构宽环气巨星', color: 0x6ea8eb, radius: 4.55, realRadiusKm: 66000,
         orbit: 248, semiMajorAxisKm: 2_350_000_000, period: 36.4, kind: 'gas-giant', material: 'saturn',
         orbitElements: Object.freeze({ eccentricity: 0.12, inclination: 5.8, node: 196, periapsis: 312 }),
         hasRing: true, atmosphere: '蓝白高压氨冰云带', temperatureC: -95, gravityG: 2.15, landable: false,
@@ -206,14 +222,14 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
         ],
       }),
       Object.freeze({
-        id: 'sirius-4', name: 'Sirius IV · 冰封外星', color: 0x4f78c8, radius: 2.95, realRadiusKm: 24200,
+        id: 'sirius-4', name: 'Sirius IV · 虚构冰巨星', color: 0x4f78c8, radius: 2.95, realRadiusKm: 24200,
         orbit: 430, semiMajorAxisKm: 4_100_000_000, period: 92.0, kind: 'ice-giant', material: 'ice',
         orbitElements: Object.freeze({ eccentricity: 0.19, inclination: 9.4, node: 284, periapsis: 64 }),
         atmosphere: '深蓝甲烷超临界层', temperatureC: -188, gravityG: 1.18, landable: false,
         moons: [{ id: 'sir4-i', name: 'Frostbite', color: 0xc2d4e4, radius: 0.30, phase: 1.7 }],
       }),
     ]),
-    summary: '25.4 倍太阳光度蓝白双星系 · 含白矮星伴星与宽环蓝巨星',
+    summary: '真实的天狼星 A/B 约 50.13 年公转一圈；Sirius I–IV 和卫星均为游戏设定。',
   }),
 
   Object.freeze({
@@ -238,14 +254,14 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
     planetCount: 3,
     planets: Object.freeze([
       Object.freeze({
-        id: 'vega-b', name: 'Vega b · 炽热新生巨星', color: 0xe6a66c, radius: 4.2, realRadiusKm: 61500,
+        id: 'vega-b', name: 'Vega b · 虚构热巨行星', color: 0xe6a66c, radius: 4.2, realRadiusKm: 61500,
         orbit: 38, semiMajorAxisKm: 210_000_000, period: 1.42, kind: 'gas-giant', material: 'jovian',
         orbitElements: Object.freeze({ eccentricity: 0.16, inclination: 5.2, node: 52, periapsis: 120 }),
         atmosphere: '灼热硅酸盐与铁雾云带', temperatureC: 1180, gravityG: 2.05, landable: false,
         moons: [{ id: 'vegab-i', name: 'Lyra I', color: 0xdfb882, radius: 0.34, phase: 0.8 }],
       }),
       Object.freeze({
-        id: 'vega-c', name: 'Vega c · 碎屑清道冰巨星', color: 0x7fd2dc, radius: 3.45, realRadiusKm: 28000,
+        id: 'vega-c', name: 'Vega c · 虚构冰巨行星', color: 0x7fd2dc, radius: 3.45, realRadiusKm: 28000,
         orbit: 172, semiMajorAxisKm: 1_520_000_000, period: 18.6, kind: 'ice-giant', material: 'ice',
         orbitElements: Object.freeze({ eccentricity: 0.11, inclination: 3.8, node: 164, periapsis: 256 }),
         hasRing: true, atmosphere: '青蓝高压冰晶对流层', temperatureC: -115, gravityG: 1.42, landable: false,
@@ -255,7 +271,7 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
         ],
       }),
       Object.freeze({
-        id: 'vega-d', name: 'Vega d · 外环气态巨星', color: 0xdcc498, radius: 4.0, realRadiusKm: 56000,
+        id: 'vega-d', name: 'Vega d · 虚构外环巨行星', color: 0xdcc498, radius: 4.0, realRadiusKm: 56000,
         orbit: 325, semiMajorAxisKm: 3_100_000_000, period: 58.2, kind: 'gas-giant', material: 'saturn',
         orbitElements: Object.freeze({ eccentricity: 0.18, inclination: 7.4, node: 278, periapsis: 42 }),
         hasRing: true, atmosphere: '淡金原行星盘吸积带', temperatureC: -162, gravityG: 1.68, landable: false,
@@ -265,7 +281,7 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
         ],
       }),
     ]),
-    summary: '约 4.5 亿岁的蓝白星 · 碎屑盘有观测依据，行星与卫星为游戏设定',
+    summary: '真实的快速自转蓝白星与碎屑盘；Vega b/c/d 和卫星为游戏设定，不代表天文发现。',
   }),
 
   Object.freeze({
@@ -274,12 +290,12 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
     name: '船底座 · Carina 蓝巨星域',
     shortName: '船底座',
     badge: 'B2IV',
-    region: 'Carina Arm · 高光度蓝亚巨星',
+    region: 'Carina Arm · 虚构蓝亚巨星系',
     hazard: 34,
     star: Object.freeze({
       name: 'Carina Blue Giant',
       spectralClass: 'B2IV',
-      starType: '炽蓝亚巨星',
+      starType: '虚构 B2 IV 蓝白亚巨星',
       color: '#7dbbff',
       temperatureK: 21500,
       luminosity: 1850.0,
@@ -289,10 +305,10 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
     planetCount: 5,
     planets: Object.freeze([
       Object.freeze({
-        id: 'carina-b', name: 'Carina b · 裂壳熔岩星', color: 0xe05b3a, radius: 1.62, realRadiusKm: 6800,
+        id: 'carina-b', name: 'Carina b · 裂壳熔岩星（虚构）', color: 0xe05b3a, radius: 1.62, realRadiusKm: 6800,
         orbit: 28, semiMajorAxisKm: 180_000_000, period: 0.78, kind: 'terrestrial', material: 'rocky',
         orbitElements: Object.freeze({ eccentricity: 0.17, inclination: 6.2, node: 26, periapsis: 74 }),
-        atmosphere: '炽蓝辐射电离岩浆气', temperatureC: 1420, gravityG: 1.32, landable: true, moons: [],
+        atmosphere: '岩浆蒸气（设定；无实际测量）', temperatureC: 1420, gravityG: 1.32, landable: true, moons: [],
       }),
       Object.freeze({
         id: 'carina-c', name: 'Carina c · 峡谷红沙星', color: 0xc97b52, radius: 2.02, realRadiusKm: 8200,
@@ -326,22 +342,22 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
         atmosphere: '极寒氨氮冰层', temperatureC: -205, gravityG: 1.05, landable: false, moons: [],
       }),
     ]),
-    summary: '高光度炽蓝亚巨星域 · 裂壳熔岩内星与多环巨星奇观',
+    summary: 'ATLAS 虚构的 B2 IV 蓝白亚巨星与行星系，不是海山二（η Carinae）；天文对照另列于观测台。',
   }),
 
   Object.freeze({
     id: 'gargantua',
     isCatalogPreset: true,
-    name: '卡冈图雅 · 克尔黑洞奇点',
+    name: '卡冈图雅（虚构）· 克尔黑洞',
     shortName: '克尔黑洞',
     badge: 'Kerr BH',
-    region: '1,420 ly · 相对论引力奇点',
+    region: '1,420 ly · 虚构设定距离',
     hazard: 48,
     distanceLy: 1420,
     star: Object.freeze({
       name: 'Gargantua',
-      spectralClass: 'Kerr a*≈0.99',
-      starType: '高速旋转超大质量黑洞',
+      spectralClass: '克尔模型 a*≈0.99（设定）',
+      starType: '高速旋转超大质量黑洞（虚构）',
       phenomenon: 'black-hole',
       color: '#ff9d52',
       temperatureK: 0,
@@ -438,7 +454,7 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
     name: '天鹅座 · 密近吸积双星',
     shortName: '天鹅双星',
     badge: 'X-1',
-    region: '7,200 ly · 洛希瓣物质流双星',
+    region: '约 7,200 光年 · 场景为双星游戏演绎',
     hazard: 42,
     distanceLy: 7200,
     star: Object.freeze({
@@ -455,20 +471,20 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
     planetCount: 3,
     planets: Object.freeze([
       Object.freeze({
-        id: 'cygnus-b', name: 'Cygnus b · 双影熔岩星', color: 0xd8764c, radius: 1.66, realRadiusKm: 6750,
+        id: 'cygnus-b', name: 'Cygnus b · 虚构双影熔岩星', color: 0xd8764c, radius: 1.66, realRadiusKm: 6750,
         orbit: 30, semiMajorAxisKm: 210_000_000, period: 0.46, kind: 'terrestrial', material: 'rocky',
         orbitElements: Object.freeze({ eccentricity: 0.14, inclination: 6.4, node: 64, periapsis: 185 }),
         atmosphere: '红蓝双星电离硅酸蒸气', temperatureC: 960, gravityG: 1.28, landable: true, moons: [],
       }),
       Object.freeze({
-        id: 'cygnus-c', name: 'Cygnus c · 双辉潮汐海星', color: 0x5292d4, radius: 2.04, realRadiusKm: 8100,
+        id: 'cygnus-c', name: 'Cygnus c · 虚构双辉潮汐海星', color: 0x5292d4, radius: 2.04, realRadiusKm: 8100,
         orbit: 72, semiMajorAxisKm: 640_000_000, period: 2.45, kind: 'terrestrial', material: 'ocean',
         orbitElements: Object.freeze({ eccentricity: 0.08, inclination: 3.2, node: 178, periapsis: 304 }),
         atmosphere: '双日交替高湿氮氧云海', temperatureC: 26, gravityG: 1.16, landable: true,
         moons: [{ id: 'cygc-i', name: 'Swan I', color: 0xcbd8e8, radius: 0.30, phase: 0.9 }],
       }),
       Object.freeze({
-        id: 'cygnus-d', name: 'Cygnus d · 吸积外环巨星', color: 0x9cb4e4, radius: 4.5, realRadiusKm: 65000,
+        id: 'cygnus-d', name: 'Cygnus d · 虚构吸积外环巨星', color: 0x9cb4e4, radius: 4.5, realRadiusKm: 65000,
         orbit: 192, semiMajorAxisKm: 1_960_000_000, period: 15.8, kind: 'gas-giant', material: 'saturn',
         orbitElements: Object.freeze({ eccentricity: 0.15, inclination: 7.9, node: 288, periapsis: 92 }),
         hasRing: true, atmosphere: '紫蓝 X 射线极光高压云带', temperatureC: -112, gravityG: 2.25, landable: false,
@@ -478,7 +494,7 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
         ],
       }),
     ]),
-    summary: '炽红巨星与蓝白伴星螺旋洛希吸积桥 · 双日潮汐海洋与外环巨星',
+    summary: '红蓝双星、洛希桥及周围行星是游戏设定。真实 Cygnus X-1 是蓝超巨星与黑洞，黑洞主要捕获伴星星风。',
   }),
 
   Object.freeze({

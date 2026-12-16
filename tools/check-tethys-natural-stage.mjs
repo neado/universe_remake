@@ -21,7 +21,8 @@ assert(globe.isMesh && !globe.material.transparent && globe.material.depthWrite)
 assert.equal(globe.children.length, 0, 'no jets, atmosphere pass, or decal mesh');
 assert.equal(globe.geometry.parameters.radius, stage.scale.radius);
 assert.equal(globe.geometry.index.count / 3, 10384, 'unchanged near-orbit mesh budget');
-assert.deepEqual(Object.keys(globe.material.uniforms), ['uLight'], 'no clock, extra textures or moving overlay');
+assert.deepEqual(Object.keys(globe.material.uniforms), ['uLight','uIceMode'], 'one local mode selector, no clock, new textures or moving overlay');
+assert.equal(globe.material.uniforms.uIceMode.value, 0);
 assert(globe.material.uniforms.uLight.value.equals(stage.sunDir));
 assert(stage.group.getObjectByName('grand-orbit-parent:saturn'));
 assert.deepEqual([TETHYS_RADIUS_KM, ODYSSEUS_DIAMETER_KM, CROWN_DIAMETER_KM], [531, 450, 140]);

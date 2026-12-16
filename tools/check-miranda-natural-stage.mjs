@@ -23,7 +23,7 @@ assert.equal(globe.children.length, 0, 're-attachment cannot restore an arc');
 assert.equal(globe.geometry.index.count / 3, 10384);
 assert.equal(globe.geometry.parameters.radius, stage.scale.radius);
 assert(globe.material.depthWrite && !globe.material.transparent);
-assert.deepEqual(Object.keys(globe.material.uniforms), ['uLight']);
+assert.deepEqual(Object.keys(globe.material.uniforms), ['uLight', 'uIceMode']);
 assert(globe.material.uniforms.uLight.value.equals(stage.sunDir));
 assert.deepEqual([MIRANDA_RADIUS_KM, INVERNESS_SPAN_KM, VERONA_SPAN_KM], [235.8, 234, 116]);
 

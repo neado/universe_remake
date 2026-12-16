@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { iceObservationGLSL } from './ice-observation.js';
 import { sphereNoiseGLSL } from './exoplanet-surfaces.js';
 
 // Cassini PIA08402 and IAU/USGS feature 14671. Keep the angular size,
@@ -10,7 +11,7 @@ const rimChord = 2 * Math.sin(INKTOMI_DIAMETER_KM / (4 * RHEA_RADIUS_KM));
 
 export function makeNaturalRheaGlobe(radius, reliefNormalGLSL) {
   const material = new THREE.ShaderMaterial({
-    uniforms: { uLight: { value: new THREE.Vector3(1, 0, 0) } },
+    uniforms: { uLight: { value: new THREE.Vector3(1, 0, 0) }, uIceMode: { value: 0 } },
     extensions: { derivatives: true },
     vertexShader: /* glsl */ `
       varying vec3 vBody, vNormal, vEye;
@@ -23,6 +24,7 @@ export function makeNaturalRheaGlobe(radius, reliefNormalGLSL) {
       }`,
     fragmentShader: /* glsl */ `
       uniform vec3 uLight;
+      ${iceObservationGLSL}
       varying vec3 vBody, vNormal, vEye;
       const vec3 axis = vec3(${INKTOMI_AXIS.join(', ')});
       const float radius = ${rimChord.toFixed(8)};
@@ -104,6 +106,7 @@ export function makeNaturalRheaGlobe(radius, reliefNormalGLSL) {
         float incidence = dot(n,L);
         float direct = max(0.,dot(slope,L))*smoothstep(-.02,.08,incidence);
         gl_FragColor = vec4(albedo*(vec3(.011,.015,.022)+.85*direct+.055*max(0.,incidence)),1.);
+        gl_FragColor.rgb = iceObservation(gl_FragColor.rgb, albedo, n, slope, gaze);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,

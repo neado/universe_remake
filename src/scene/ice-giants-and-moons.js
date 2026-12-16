@@ -4,7 +4,7 @@ import * as THREE from 'three';
  * 太阳系冰巨星（天王星 / 海王星）差异化大气着色器与卫星扩展地质现象模块
  *
  * - 天王星（Uranus）：淡青碧蓝甲烷雾霾 + 亮白北极极帽（Polar Hood）+ 极领环 + JWST 亮白高空甲烷云斑
- * - 海王星（Neptune）：深邃钴蓝饱和大气 + 高速纬向急流云带 + 大暗斑（Great Dark Spot）反气旋涡旋 + 亮白高空甲烷卷云与 Scooter 快云
+ * - 海王星（Neptune）：近可见光蓝绿色大气 + 高速纬向急流云带 + 旅行者时期暗斑与高空亮云示意
  * - 卫星扩展活动现象：Io 夜面熔岩火山脉冲、Enceladus 南极冰蓝虎纹裂隙、Titan 北极蓝紫甲烷极涡、Triton 淡粉蓝氮气薄雾、Miranda 断层脊纹
  *
  * 硬约束：零外部贴图/GLB 依赖、0 每帧堆分配、无大角度 sin 哈希（防 D3D11 X4000 警告）。
@@ -211,7 +211,7 @@ export function createUranusAtmosphereMaterial(options = {}) {
 
 /**
  * 2. 海王星（Neptune）差异化冰巨星大气材质
- * 特征：深邃钴蓝高饱和大气 + 太阳系最快纬向急流条纹 + 标志性大暗斑反气旋涡旋 + 高空亮白伴生甲烷卷云 & Scooter 快云
+ * 特征：近可见光蓝绿色大气，略比天王星偏蓝。暗斑和高空亮云为参考旅行者时期的表现模型，不是天气预报。
  */
 export function createNeptuneAtmosphereMaterial(options = {}) {
   const sunDir = new THREE.Vector3(1, 0, 0);
@@ -270,18 +270,21 @@ export function createNeptuneAtmosphereMaterial(options = {}) {
         // multipliers produce a visible cut where atan wraps at +/- pi.
         float fineStreak = fbm3Safe(flowP * vec3(3.1,6.6,3.1) + .83*shear);
 
-        // 多层深邃钴蓝 / 蔚蓝 / 靛青云带结构
+        // Layered near-visible blue-green, slightly bluer than Uranus.
+        // Irwin et al. 2024 (doi:10.1093/mnras/stad3761) compare the two
+        // without the pronounced blue boost of historic Voyager releases.
+        // These linear RGB colors are illustrative, not fitted spectra.
         float bandWave = sin(lat * 16.0 + shear * 2.1) * 0.5 + 0.5;
         float narrowJet = sin(lat * 30.0 - shear * 1.5) * 0.5 + 0.5;
 
-        vec3 deepCobalt = vec3(0.07, 0.17, 0.52);
-        vec3 royalBlue = vec3(0.13, 0.34, 0.78);
-        vec3 brightAzure = vec3(0.24, 0.54, 0.92);
-        vec3 darkBand = vec3(0.05, 0.12, 0.39);
+        vec3 deepAqua = vec3(0.275, 0.503, 0.617);
+        vec3 midAqua = vec3(0.380, 0.656, 0.753);
+        vec3 brightAqua = vec3(0.510, 0.767, 0.850);
+        vec3 darkBand = vec3(0.225, 0.402, 0.505);
 
-        vec3 baseCol = mix(deepCobalt, royalBlue, .16 + .66*smoothstep(.14,.89,bandWave + .47*(fineStreak-.5)));
-        baseCol = mix(baseCol, brightAzure, smoothstep(0.55, 0.92, narrowJet) * 0.24);
-        // 南北中纬暗色深蓝带
+        vec3 baseCol = mix(deepAqua, midAqua, .16 + .66*smoothstep(.14,.89,bandWave + .47*(fineStreak-.5)));
+        baseCol = mix(baseCol, brightAqua, smoothstep(0.55, 0.92, narrowJet) * 0.24);
+        // 南北中纬较暗云带
         float darkBelt = exp(-pow(abs(abs(lat) - 0.58) / 0.14, 2.0));
         baseCol = mix(baseCol, darkBand, darkBelt * 0.58);
         baseCol += (fineStreak - 0.5) * vec3(0.05, 0.08, 0.12);
@@ -293,7 +296,7 @@ export function createNeptuneAtmosphereMaterial(options = {}) {
         float gdsR2 = dLat * dLat + dLon * dLon;
         float gdsMask = exp(-gdsR2 * 1.65);
         float gdsSwirl = fbm3Safe(vec3(dLon * 2.4, dLat * 2.4, uTime * 0.18));
-        vec3 gdsCoreCol = vec3(0.032, 0.075, 0.27) + vec3(0.02, 0.04, 0.08) * gdsSwirl;
+        vec3 gdsCoreCol = vec3(0.125, 0.265, 0.355) + vec3(0.025, 0.035, 0.05) * gdsSwirl;
         baseCol = mix(baseCol, gdsCoreCol, clamp(gdsMask * 0.92, 0.0, 0.92));
 
         // 大暗斑边缘紧贴的亮白高空甲烷伴生卷云（Companion Clouds）
@@ -311,7 +314,7 @@ export function createNeptuneAtmosphereMaterial(options = {}) {
         vec3 methaneIceCol = vec3(0.86, 0.94, 1.0);
         baseCol = mix(baseCol, methaneIceCol, highCirrus * 0.82);
 
-        // 光照 + 强烈深钴蓝/紫蓝瑞利大气边缘辉光
+        // 光照 + 与云层同色系的大气散射亮边。
         float ndl = dot(N, L);
         float day = smoothstep(-0.18, 0.65, ndl);
         float wrapDiff = max(0.0, (ndl + 0.18) / 1.18);
@@ -319,7 +322,7 @@ export function createNeptuneAtmosphereMaterial(options = {}) {
         float rim = pow(1.0 - ndv, 2.5);
 
         vec3 lit = baseCol * (0.045 + 0.955 * pow(wrapDiff, 0.95));
-        vec3 limbCol = vec3(0.32, 0.64, 1.0);
+        vec3 limbCol = vec3(0.49, 0.76, 0.91);
         lit += limbCol * rim * (0.12 + 0.48 * day);
 
         gl_FragColor = vec4(lit, 1.0);

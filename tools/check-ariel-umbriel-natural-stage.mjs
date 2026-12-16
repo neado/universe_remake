@@ -23,7 +23,7 @@ for (const [id, feature] of [['ariel', KACHINA], ['umbriel', WUNDA]]) {
   assert.equal(globe.geometry.index.count / 3, 10384);
   assert.equal(globe.geometry.parameters.radius, stage.scale.radius);
   assert(!globe.material.transparent && globe.material.depthWrite);
-  assert.deepEqual(Object.keys(globe.material.uniforms), ['uLight']);
+  assert.deepEqual(Object.keys(globe.material.uniforms), ['uLight', 'uIceMode']);
   assert(globe.material.uniforms.uLight.value.equals(stage.sunDir));
 
   stage.group.updateMatrixWorld(true);

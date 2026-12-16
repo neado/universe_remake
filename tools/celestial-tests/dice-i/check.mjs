@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {ID,SYSTEM,PARENT,SITE,POLE,exact,relayCatalogHost,plateau,surface,grid,horizon,summarize} from '../../../src/celestial-observers/dice-i/model.mjs';
+const item={systemId:SYSTEM,id:ID,parentId:PARENT,isMoon:true};
+const parent={id:PARENT,moons:[{id:ID}]},system={id:SYSTEM,planets:[parent]};
+assert.equal(relayCatalogHost(system,item),parent);
+for(const patch of [{id:'dshep-i'},{systemId:'carina'},{parentId:'dyson-shepherd'},{isMoon:false}])
+ assert.equal(relayCatalogHost(system,{...item,...patch}),null);
+assert.equal(relayCatalogHost({id:SYSTEM,planets:[{id:PARENT,moons:[]}]},item),null);
+assert.ok(exact(SYSTEM,ID,PARENT,true));
+assert.ok(!exact(SYSTEM,ID,PARENT,false));
+const catalog=readFileSync(new URL('../../../src/data/star-systems-catalog.js',import.meta.url),'utf8');
+assert.match(catalog,/id: 'dyson-ice-outpost'[\s\S]{0,600}id: 'dice-i', name: 'Relay-I'/);
+const g=grid(),[a,b,c]=SITE;
+const f=(s,e,az)=>summarize(g,s.x,s.y,e,az);
+assert.equal(f(a,4,240).hits,0);
+assert.equal(f(a,4,240).direct,false);
+assert.equal(f(a,26,240).direct,true);
+assert.ok(f(a,12,120).hits<f(b,12,120).hits&&f(b,12,120).hits<f(c,12,120).hits);
+assert.ok(horizon(g,b.x,b.y,30)>horizon(g,b.x,b.y,120));
+assert.ok(plateau(a.x,a.y).height<plateau(c.x,c.y).height);
+assert.deepEqual(surface(...POLE),surface(...POLE));
+console.log('PASS exact moon parent, monotone solar height, distinct angular horizons, bounded local geometry');

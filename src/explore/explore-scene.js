@@ -1,10 +1,21 @@
+import {exact as isUmbraRing, META as UMBRA_RING_META, TAG as UMBRA_RING_TAG} from '../celestial-observers/bh-gas/model.js';
+import {buildUmbraRing} from '../celestial-observers/bh-gas/globe.js';
+import {exact as isRiftLake} from '../celestial-observers/dys-lava/model.js';
+import {buildRiftLake} from '../celestial-observers/dys-lava/globe.js';
+import {exact as isCarinaRing, META as CARINA_RING_META, TAG as CARINA_RING_TAG} from '../celestial-observers/car-gas/model.js';
+import {buildCarinaGas} from '../celestial-observers/car-gas/globe.js';
+import {exact as isCarinaWedge} from '../celestial-observers/car-ice-moon/model.js';
+import {buildCarinaWedge} from '../celestial-observers/car-ice-moon/globe.js';
+import {exact as isOlympusTerraces} from '../celestial-observers/imp-gas-moon/model.js';
+import {buildOlympusMoon} from '../celestial-observers/imp-gas-moon/globe.js';
 import { frostBraidGLSL } from '../scene/frost-inlay.js';
 import { createOuterMaterial, resolveOuterSurface } from '../scene/outer-worlds.js';
 import { createWorldMaterial, resolveWorldSurface } from '../scene/exoplanet-surfaces.js';
 import { createMilkyWayDisk } from '../scene.js';
 import { buildStarCatalog } from '../star-catalog.js';
 import { createElysanthemGatePortalMaterial } from './stargate-portal-shader.js';
-import { CENA_TELESCOPE_FRAGMENT } from './cena-telescope.js';
+import { createCenaTelescopeMaterial } from './cena-telescope.js';
+import { createQuintetTelescopeMaterial } from './quintet-telescope.js';
 import { createStellarSphereMaterial } from '../scene/extreme-wonders.js';
 import { harbourHalfWidth, harbourPoint, harbourScale, pierAngles } from './harbour.js';
 import * as THREE from 'three';
@@ -91,8 +102,42 @@ function getSharedGLTFLoader() {
 
 import { STAR_SYSTEMS } from './explore-systems-catalog.js';
 import { LMC_TELESCOPE_PROFILE, createLmcTelescopeMaterial } from './lmc-telescope.js';
+import { create3C273TelescopeMaterial } from './3c273-telescope.js';
+import { createCartwheelTelescopeMaterial } from './cartwheel-telescope.js';
+import { createM51TelescopeMaterial } from './m51-telescope.js';
+import { createM31TelescopeMaterial } from './m31-telescope.js';
+import { createM104TelescopeMaterial } from './m104-telescope.js';
 import { createM33TelescopeMaterial } from './m33-telescope.js';
 import { createM87TelescopeMaterial } from './m87-telescope.js';
+import { exact as isImperialBelt, PHENOMENON as IMPERIAL_BELT_TAG } from '../celestial-observers/imp-belt/model.js';
+import { exact as isOuterShape, PHENOMENON as OUTER_SHAPE_TAG, META as OUTER_SHAPE_META } from '../celestial-observers/bh-outer-belt/model.js';
+import { attachOuterShape } from '../celestial-observers/bh-outer-belt/art.js';
+import { attachBeltSurvey } from '../celestial-observers/imp-belt/art.js';
+import { exact as isHephaistos } from '../celestial-observers/imp-inner-lava/model.js';
+import { buildLava as buildHephaistos } from '../celestial-observers/imp-inner-lava/globe.js';
+import {exact as isIronBasin,META as IRON_BASIN_META,GUIDE_KIND as IRON_GUIDE_KIND,GUIDE_PHENOMENON as IRON_GUIDE_PHENOMENON} from '../celestial-observers/car-desert-far/model.mjs';
+import {buildIronBasin} from '../celestial-observers/car-desert-far/globe.mjs';
+import { exact as isRedSand,META as RED_SAND_META,GUIDE_KIND as RED_SAND_KIND,GUIDE_PHENOMENON as RED_SAND_PHENOMENON } from '../celestial-observers/imp-desert/model.mjs';
+import { buildRedSand } from '../celestial-observers/imp-desert/globe.mjs';
+import { exact as isOlympus, META as OLYMPUS_META, OBLATE as OLYMPUS_OBLATE } from '../celestial-observers/imp-gas/model.js';
+import { createOlympusGlobeMaterial } from '../celestial-observers/imp-gas/globe.js';
+import { exact as isDysonComet, META as DYSON_COMET_META } from '../celestial-observers/dys-comet/model.js';
+import { buildDysonComet } from '../celestial-observers/dys-comet/globe.js';
+import { exact as isPilgrimComet, META as PILGRIM_COMET_META } from '../celestial-observers/imp-comet/model.js';
+import { exact as isPaleMoon, META as PALE_MOON_META } from '../celestial-observers/imp-moon/model.js';
+import { exact as isTidalOffset, META as TIDAL_OFFSET_META } from '../celestial-observers/bh-moon/model.js';
+import { buildTidalOffset } from '../celestial-observers/bh-moon/globe.js';
+import { exact as isCassiniAsh, META as CASSINI_ASH_META } from '../celestial-observers/car-rock-moon/model.js';
+import { buildCassiniAsh } from '../celestial-observers/car-rock-moon/globe.js';
+import { buildPaleMoon } from '../celestial-observers/imp-moon/globe.js';
+import { buildComet as buildPilgrimComet } from '../celestial-observers/imp-comet/globe.js';
+import { exact as isOuterAzure, META as OUTER_AZURE_META } from '../celestial-observers/imp-icegiant/model.js';
+import { buildAzure } from '../celestial-observers/imp-icegiant/globe.js';
+import { exact as isAmberClouds,META as AMBER_CLOUD_META,TAG as AMBER_CLOUD_TAG } from '../celestial-observers/bh-toxic-far/model.js';
+import { buildAmber } from '../celestial-observers/bh-toxic-far/globe.js';
+import { exact as isCarinaPolar, META as CARINA_POLAR_META } from '../celestial-observers/car-icegiant/model.js';
+import { buildCarinaPolar } from '../celestial-observers/car-icegiant/globe.js';
+
 export { STAR_SYSTEMS };
 
 export function createCygnusBridgeCurve(starPos) {
@@ -4035,6 +4080,83 @@ export class ExploreScene {
   }
 
   #buildPhysicalPlanet(w, starPos) {
+    if (isIronBasin(this.currentSystemId,w)) {
+      const optic=buildIronBasin(THREE,w,starPos);
+      this.planetAtmoDisposables.push(...optic.disposables);
+      this.planetAtmoUpdaters.push({group:optic.group,starPos:starPos.clone(),updaters:[optic.update]});
+      return optic.group;
+    }
+    if (isCarinaWedge(this.currentSystemId,w)) {
+      const out=buildCarinaWedge(THREE,w,starPos);
+      this.planetAtmoUpdaters.push({group:out.group,starPos:starPos.clone(),updaters:[out.update]});
+      return out.group;
+    }
+    if (isAmberClouds(this.currentSystemId,w)) {
+      const target=buildAmber(THREE,w,starPos);
+      this.planetAtmoDisposables.push(...target.disposables);
+      this.planetAtmoUpdaters.push({group:target.group,starPos:starPos.clone(),updaters:[target.update]});
+      return target.group;
+    }
+    if (isCarinaPolar(this.currentSystemId,w)) {
+      const target=buildCarinaPolar(THREE,w,starPos);
+      this.planetAtmoUpdaters.push({group:target.group,starPos:starPos.clone(),updaters:[target.update]});
+      return target.group;
+    }
+    if (isRiftLake(this.currentSystemId,w)) {
+      const out=buildRiftLake(THREE,w,starPos);
+      this.planetAtmoDisposables.push(...out.disposables);
+      this.planetAtmoUpdaters.push({group:out.group,starPos:starPos.clone(),updaters:[out.update]});
+      return out.group;
+    }
+    if (isHephaistos(this.currentSystemId,w)) {
+      const p=buildHephaistos(THREE,w,starPos);
+      this.planetAtmoDisposables.push(...p.disposables);
+      this.planetAtmoUpdaters.push({group:p.group,starPos:starPos.clone(),updaters:[p.update]});
+      return p.group;
+    }
+    if (isRedSand(this.currentSystemId,w)) {
+      const optic=buildRedSand(THREE,w,starPos);
+      this.planetAtmoDisposables.push(...optic.disposables);
+      this.planetAtmoUpdaters.push({group:optic.group,starPos:starPos.clone(),updaters:[optic.update]});
+      return optic.group;
+    }
+    if (isTidalOffset(this.currentSystemId,w)) {
+      const out=buildTidalOffset(THREE,w,starPos);
+      this.planetAtmoUpdaters.push({group:out.group,starPos:starPos.clone(),updaters:[out.update]});
+      return out.group;
+    }
+    if (isCassiniAsh(this.currentSystemId,w)) {
+      const out=buildCassiniAsh(THREE,w,starPos);
+      this.planetAtmoUpdaters.push({group:out.group,starPos:starPos.clone(),updaters:[out.update]});
+      return out.group;
+    }
+    if (isPaleMoon(this.currentSystemId,w)) {
+      const out=buildPaleMoon(THREE,w,starPos);
+      this.planetAtmoUpdaters.push({group:out.group,starPos:starPos.clone(),updaters:[out.update]});
+      return out.group;
+    }
+    if (isUmbraRing(this.currentSystemId,w)) {
+      const out=buildUmbraRing(THREE,w,starPos);
+      this.planetAtmoDisposables.push(...out.disposables);
+      this.planetAtmoUpdaters.push({group:out.group,starPos:starPos.clone(),updaters:[out.update]});
+      return out.group;
+    }
+    if (isCarinaRing(this.currentSystemId,w)) {
+      const out=buildCarinaGas(THREE,w,starPos);
+      this.planetAtmoDisposables.push(...out.disposables);
+      this.planetAtmoUpdaters.push({group:out.group,starPos:starPos.clone(),updaters:[out.update]});
+      return out.group;
+    }
+    if (isOlympusTerraces(this.currentSystemId,w)) {
+      const out=buildOlympusMoon(THREE,w,starPos);
+      this.planetAtmoUpdaters.push({group:out.group,starPos:starPos.clone(),updaters:[out.update]});
+      return out.group;
+    }
+    if (isOuterAzure(this.currentSystemId,w)) {
+      const a=buildAzure(THREE,w,starPos);
+      this.planetAtmoUpdaters.push({group:a.group,starPos:starPos.clone(),updaters:[a.update]});
+      return a.group;
+    }
     const group = new THREE.Group();
     const planetPos = new THREE.Vector3(...w.pos);
     // True Physical Sun Direction from planet center to actual star position!
@@ -4045,12 +4167,14 @@ export class ExploreScene {
     const atmoPatch = getAnimatedPlanetUniformsPatch(THREE, sunDir);
     const surface = resolveWorldSurface(w);
     const outer = surface ? null : resolveOuterSurface(w);
-    const material = surface ? createWorldMaterial(surface)
+    const olympus = isOlympus(this.currentSystemId,w);
+    const material = olympus ? createOlympusGlobeMaterial(THREE,w,sunDir) : surface ? createWorldMaterial(surface)
       : createOuterMaterial(outer ?? { type: 'rock', seed: 0, color: w.color ?? 0x969eab, variant: 0 });
     material.uniforms.uLight = atmoPatch.uniforms.uAtmoSunDir;
     material.uniforms.uWeatherTime = atmoPatch.uniforms.uAtmoTime;
     const small = w.radius < 6;
-    const bodyGeo = new THREE.SphereGeometry(w.radius, small ? 56 : 80, small ? 36 : 52);
+    const bodyGeo = new THREE.SphereGeometry(w.radius, olympus ? 120 : small ? 56 : 80, olympus ? 78 : small ? 36 : 52);
+    if (olympus) bodyGeo.scale(1,OLYMPUS_OBLATE,1);
     if (w.planetType === 'moon') {
       let seedHash = 0;
       const idStr = String(w.id || w.name || 'moon');
@@ -4069,7 +4193,8 @@ export class ExploreScene {
     }
     equator.add(body);
     group.userData.planetBody = body;
-    this.animatedObjects.push({ obj: body, rotY: 0.008 });
+    if (olympus) group.userData.olympusFlow=material.userData.olympus;
+    else this.animatedObjects.push({ obj: body, rotY: 0.008 });
 
     // Layer 2 & 3: Phase D 活体动态大气（差速纬向急流动态云层 + 瑞利/米氏地平线薄纱散射晕 + 磁极流动极光）
     const pTypeName = w.planetType || (w.ring ? 'gas' : 'terrestrial');
@@ -4080,7 +4205,7 @@ export class ExploreScene {
     const hasPolarAurora = ['terrestrial', 'ecumenopolis', 'ocean', 'eyeball', 'gas', 'iceGiant'].includes(pTypeName);
 
     const updaters = [(elapsed, nextSun) => atmoPatch.update(elapsed, nextSun)];
-    if (hasLivingClouds) {
+    if (hasLivingClouds && !olympus) {
       const cloudShell = createDynamicCloudShell(THREE, {
         radius: w.radius,
         sunDir,
@@ -4092,7 +4217,7 @@ export class ExploreScene {
       this.planetAtmoDisposables.push(cloudShell.mesh.geometry, cloudShell.material);
       updaters.push((elapsed, nextSun) => cloudShell.update(elapsed, nextSun));
     }
-    if (hasLivingLimb) {
+    if (hasLivingLimb && !olympus) {
       const limbShell = createAtmosphereLimbShell(THREE, {
         radius: w.radius,
         sunDir,
@@ -4104,7 +4229,7 @@ export class ExploreScene {
       this.planetAtmoDisposables.push(limbShell.mesh.geometry, limbShell.material);
       updaters.push((elapsed, nextSun) => limbShell.update(elapsed, nextSun));
     }
-    if (hasPolarAurora) {
+    if (hasPolarAurora && !olympus) {
       const auroraShell = createPolarAuroraShell(THREE, {
         radius: w.radius,
         sunDir,
@@ -4115,7 +4240,7 @@ export class ExploreScene {
       updaters.push((elapsed, nextSun) => auroraShell.update(elapsed, nextSun));
     }
     // Solar-Atlas 数学天文现象层（活火山硫磺喷羽 / 冰火山南极喷流 / 气态巨星等离子环与 E 环 / 偏心磁极极光 / 瑞利黄昏红移 / 泰坦光化学霾）
-    const phenom = attachExploreCelestialPhenomena(THREE, equator, body, w, sunDir);
+    const phenom = olympus ? {} : attachExploreCelestialPhenomena(THREE, equator, body, w, sunDir);
     if (phenom.disposables?.length) this.planetAtmoDisposables.push(...phenom.disposables);
     if (phenom.updaters?.length) updaters.push(...phenom.updaters);
     this.planetAtmoUpdaters.push({ group, starPos: starPos.clone(), updaters });
@@ -4325,6 +4450,8 @@ export class ExploreScene {
     beltDustRing.visible = false;
     group.add(beltDustRing);
     group.userData.rockInst = inst;
+    if(isOuterShape(this.currentSystemId,w))this.planetAtmoDisposables.push(...attachOuterShape(THREE,group,inst,w));
+    if(isImperialBelt(this.currentSystemId,w))this.planetAtmoDisposables.push(...attachBeltSurvey(THREE,group,inst,w));
     group.userData.beltDustRing = beltDustRing;
     group.position.set(...w.pos);
     if (Array.isArray(w.tilt)) {
@@ -4336,6 +4463,17 @@ export class ExploreScene {
 
   // 双尾活跃冰彗星（程序化冰晶彗核 + 全向朝向彗发 + 动态离子/尘埃双尾实时背离恒星）
   #buildComet(w, starPos) {
+    if (isDysonComet(this.currentSystemId,w)) {
+      const out=buildDysonComet(THREE,w,starPos);
+      this.planetAtmoUpdaters.push({group:out.group,starPos:starPos.clone(),updaters:[out.update]});
+      return out.group;
+    }
+    if (isPilgrimComet(this.currentSystemId,w)) {
+      const out=buildPilgrimComet(THREE,w,starPos);
+      this.animatedObjects.push({obj:out.halo,billboard:true});
+      this.planetAtmoUpdaters.push({group:out.group,starPos:starPos.clone(),updaters:[out.update]});
+      return out.group;
+    }
     const group = new THREE.Group();
     const pos = new THREE.Vector3(...w.pos);
     const awayDir = pos.clone().sub(starPos).normalize();
@@ -5476,7 +5614,7 @@ export class ExploreScene {
         dir: new THREE.Vector3(-0.52, 0.36, -0.77).normalize(),
         size: 310,
         shaderKind: 0,
-        desc: '本星系群中最大的旋涡星系，拥有约 1 万亿颗恒星、炽热金白核球与倾斜旋臂暗尘带，正以 110 km/s 向银河系靠近。',
+        desc: '星盘倾斜约 77°。沿暖色核球旁的暗尘带寻找成串的年轻蓝星。光学示意，尘环布局另参考赫歇尔远红外观测，颜色和位置为推演。',
       },
       {
         id: 'obs-m104',
@@ -5486,7 +5624,7 @@ export class ExploreScene {
         dir: new THREE.Vector3(0.58, 0.32, -0.75).normalize(),
         size: 270,
         shaderKind: 1,
-        desc: '几乎侧向地球的经典无棒旋涡星系，以明亮巨大的银核核球与腰部锐利对称的暗尘埃盘闻名深空。',
+        desc: '可见光示意：前缘暗尘带遮住明亮的球状星光，后缘隐在星光中。韦布 MIRI 中红外下，团块状尘埃环更亮，中央则以平滑内盘为主。配色与亮度为示意。',
       },
       {
         id: 'obs-m13',
@@ -5502,11 +5640,11 @@ export class ExploreScene {
         id: 'obs-3c273',
         name: '类星体 · 3C 273',
         kind: '超亮活动星系核 (AGN)',
-        distance: '24.4 亿光年',
+        distance: '约 25 亿光年',
         dir: new THREE.Vector3(-0.74, 0.24, 0.62).normalize(),
         size: 240,
         shaderKind: 3,
-        desc: '人类最早确认的光学明亮类星体，中心超大质量黑洞驱动着长达 20 万光年的单侧相对论高能蓝色喷流。',
+        desc: '光学示意：压低核光可沿单侧喷流分辨亮结和较暗的连接带。参考哈勃观测，亮度、颜色与角尺度经过调整。',
       },
       {
         id: 'obs-m16',
@@ -5526,7 +5664,7 @@ export class ExploreScene {
         dir: new THREE.Vector3(-0.22, 0.54, 0.81).normalize(),
         size: 285,
         shaderKind: 5,
-        desc: '猎犬座中正对地球的经典双旋臂旋涡星系，其主旋臂通过明亮的引力潮汐星桥与伴星系 NGC 5195 相连。',
+        desc: '沿主旋臂由内向外，可辨暗尘带、粉红的电离氢区与蓝色星团。NGC 5195 部分遮在旋臂之后。参考哈勃可见光观测，投影与配色为示意。',
       },
       {
         id: 'obs-cartwheel',
@@ -5536,7 +5674,7 @@ export class ExploreScene {
         dir: new THREE.Vector3(0.46, -0.34, -0.82).normalize(),
         size: 265,
         shaderKind: 6,
-        desc: '约 4 亿年前被伴星系高速正穿核心后激起的壮观星暴外环，炽蓝新生星环与辐射状尘埃辐条清晰可见。',
+        desc: '碰撞形成的亮内环与扩张外环之间分布不规则尘埃辐条。画面参考韦布近红外与中红外合成图；色彩和星团位置为示意。',
       },
       {
         id: 'obs-m87',
@@ -5596,7 +5734,7 @@ export class ExploreScene {
         dir: new THREE.Vector3(0.64, 0.56, -0.52).normalize(),
         size: 230,
         shaderKind: 7,
-        desc: '公元 1054 年超新星爆发留下的膨胀星云，中心高速脉冲星驱动着复杂的青白同步辐射丝状网络。',
+        desc: '合成示意：1054 年记录的超新星遗迹。暖色细丝是抛射物，中央脉冲星驱动同步辐射。颜色、比例与细丝位置不是原始观测数据。',
       },
       {
         id: 'obs-stephan',
@@ -5619,6 +5757,13 @@ export class ExploreScene {
       const mat = sp.shaderKind === LMC_TELESCOPE_PROFILE ? createLmcTelescopeMaterial(vertexShader)
         : sp.shaderKind === 11 ? createM33TelescopeMaterial(vertexShader)
         : sp.shaderKind === 13 ? createM87TelescopeMaterial(vertexShader)
+        : sp.shaderKind === 0 ? createM31TelescopeMaterial(vertexShader)
+        : sp.shaderKind === 1 ? createM104TelescopeMaterial(vertexShader)
+        : sp.shaderKind === 3 ? create3C273TelescopeMaterial()
+        : sp.shaderKind === 5 ? createM51TelescopeMaterial(vertexShader)
+        : sp.shaderKind === 6 ? createCartwheelTelescopeMaterial(vertexShader)
+        : sp.shaderKind === 12 ? createCenaTelescopeMaterial(vertexShader)
+        : sp.shaderKind === 9 ? createQuintetTelescopeMaterial(vertexShader)
         : new THREE.ShaderMaterial({
         uniforms: { uKind: { value: sp.shaderKind } },
         transparent: true,
@@ -5626,7 +5771,7 @@ export class ExploreScene {
         depthWrite: false,
         side: THREE.DoubleSide,
         vertexShader,
-        fragmentShader: sp.shaderKind === 12 ? CENA_TELESCOPE_FRAGMENT : `
+        fragmentShader: `
           uniform int uKind; varying vec2 vUv;
           float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
           float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
@@ -5637,29 +5782,7 @@ export class ExploreScene {
             if (r > 1.0) discard;
             vec3 col = vec3(0.0);
             float alpha = 0.0;
-            if (uKind == 0) {
-              // M31 仙女座斜倾旋涡星系
-              float ca = 0.84, sa = 0.54;
-              vec2 q = vec2(p.x * ca - p.y * sa, (p.x * sa + p.y * ca) * 2.75);
-              float rq = length(q);
-              float ang = atan(q.y, q.x);
-              float arm = 0.5 + 0.5 * sin(ang * 2.0 - rq * 12.5 + fbm(q * 6.0) * 2.4);
-              float disk = exp(-rq * 3.1) * (0.38 + 0.62 * pow(arm, 1.8));
-              float dust = smoothstep(0.32, 0.72, fbm(q * 9.0 + vec2(1.7, 0.4))) * smoothstep(0.12, 0.45, rq);
-              float core = exp(-rq * 9.5) * 1.65;
-              vec3 diskCol = mix(vec3(1.0, 0.84, 0.58), vec3(0.45, 0.74, 1.15), smoothstep(0.08, 0.65, rq));
-              col = diskCol * disk * (1.0 - dust * 0.45) + vec3(1.15, 0.96, 0.78) * core;
-              alpha = clamp((disk * 0.85 + core) * smoothstep(1.0, 0.2, r), 0.0, 0.95);
-            } else if (uKind == 1) {
-              // M104 草帽星系：明亮核球 + 锐利侧视暗尘埃带
-              float ca = 0.94, sa = -0.34;
-              vec2 q = vec2(p.x * ca - p.y * sa, p.x * sa + p.y * ca);
-              float bulge = exp(-length(vec2(q.x * 1.45, q.y * 2.6)) * 5.2) * 1.45;
-              float ring = exp(-abs(q.y) * 18.0) * exp(-abs(q.x) * 2.3) * 0.95;
-              float dustLane = exp(-pow((q.y + 0.035) * 34.0, 2.0)) * smoothstep(0.85, 0.1, abs(q.x));
-              col = (vec3(1.08, 0.88, 0.62) * bulge + vec3(0.82, 0.88, 1.05) * ring) * (1.0 - dustLane * 0.82);
-              alpha = clamp((bulge + ring) * smoothstep(1.0, 0.25, r), 0.0, 0.94);
-            } else if (uKind == 2) {
+            if (uKind == 2) {
               // M13: jitter stars independently instead of raising a regular noise lattice to a power.
               float pixel = max(length(dFdx(p)), length(dFdy(p)));
               float core = 1.32 * exp(-9.4 * r * r / (r + 0.10));
@@ -5683,15 +5806,6 @@ export class ExploreScene {
                 col += tint * exp(-3.25 * r) * 3.6 * light * light * light * spot * fade;
               }
               alpha = 1.0 - smoothstep(0.42, 0.98, r);
-            } else if (uKind == 3) {
-              // 3C 273 类星体：炽亮星芒核心 + 单侧相对论蓝色高能喷流
-              float core = exp(-r * 13.0) * 2.1;
-              float spike = (exp(-abs(p.x) * 42.0) + exp(-abs(p.y) * 42.0)) * exp(-r * 4.5) * 0.75;
-              float jetAxis = dot(p, normalize(vec2(0.76, 0.65)));
-              float jetPerp = abs(dot(p, normalize(vec2(-0.65, 0.76))));
-              float jet = smoothstep(0.02, 0.14, jetAxis) * smoothstep(0.88, 0.18, jetAxis) * exp(-jetPerp * (26.0 - jetAxis * 12.0));
-              col = vec3(1.0, 0.96, 0.90) * (core + spike) + vec3(0.35, 0.78, 1.45) * jet * 1.35;
-              alpha = clamp((core + spike + jet * 0.85) * smoothstep(1.0, 0.2, r), 0.0, 0.96);
             } else if (uKind == 4) {
               // M16: staggered, eroded dust heads; a stylized gold/teal interpretation, not a survey image.
               float n = fbm(p * 4.2 + vec2(0.6, 1.2));
@@ -5711,32 +5825,6 @@ export class ExploreScene {
               vec3 cloud = vec3(0.95, 0.56, 0.22) * max(0.055, 0.04 + n * 0.27 + grain * 0.31);
               col = mix(gas, cloud, dust) + vec3(1.06, 0.82, 0.48) * rim * (1.12 + grain);
               alpha = halo * (0.60 + 0.22 * dust) * (1.0 - smoothstep(0.41, 0.88, r));
-            } else if (uKind == 5) {
-              // M51 涡状星系 + 伴星系 NGC 5195 潮汐桥
-              vec2 q = p - vec2(-0.10, -0.04);
-              float rq = length(q);
-              float ang = atan(q.y, q.x);
-              float arm = 0.5 + 0.5 * sin(ang * 2.0 - rq * 13.5 + fbm(q * 6.5) * 1.8);
-              float disk = exp(-rq * 3.0) * (0.28 + 0.72 * pow(arm, 2.0));
-              float core = exp(-rq * 10.0) * 1.65;
-              vec2 comp = p - vec2(0.46, 0.30);
-              float rc = length(comp);
-              float compGlow = exp(-rc * 6.8) * 1.25;
-              vec3 cMain = mix(vec3(1.08, 0.88, 0.62), vec3(0.42, 0.76, 1.25), smoothstep(0.08, 0.58, rq)) * disk + vec3(1.15, 0.95, 0.72) * core;
-              vec3 cComp = vec3(1.05, 0.82, 0.52) * compGlow;
-              col = cMain + cComp;
-              alpha = clamp((disk * 0.88 + core + compGlow * 0.85) * smoothstep(1.0, 0.18, r), 0.0, 0.95);
-            } else if (uKind == 6) {
-              // 车轮星系：碰撞炽蓝外星暴环 + 辐射状尘埃辐条 + 金白核环
-              vec2 q = vec2(p.x, p.y * 1.32);
-              float rq = length(q);
-              float ang = atan(q.y, q.x);
-              float outerRing = exp(-pow((rq - 0.62) / 0.075, 2.0)) * (0.72 + 0.28 * fbm(q * 11.0));
-              float innerRing = exp(-pow((rq - 0.18) / 0.045, 2.0)) * 0.92;
-              float spokes = pow(0.5 + 0.5 * sin(ang * 7.0 + rq * 4.0), 4.0) * smoothstep(0.18, 0.30, rq) * smoothstep(0.64, 0.48, rq) * 0.42;
-              float core = exp(-rq * 12.0) * 1.5;
-              col = vec3(0.42, 0.80, 1.35) * outerRing * 1.25 + vec3(1.08, 0.88, 0.58) * (core + innerRing * 0.8 + spokes);
-              alpha = clamp((outerRing + innerRing * 0.75 + spokes + core) * smoothstep(1.0, 0.2, r), 0.0, 0.95);
             } else if (uKind == 7) {
               // 不规则星系/超新星丝状遗迹（LMC / M1 蟹状星云）
               float n1 = fbm(p * 4.6 + vec2(1.1, -0.7));
@@ -5767,51 +5855,6 @@ export class ExploreScene {
               float dwarf = 2.7 * exp(-r * r / psf) * 0.000036 / psf;
               col = gas * ring + vec3(0.012, 0.046, 0.102) * veil + vec3(0.89, 0.96, 1.11) * dwarf;
               alpha = 1.0 - smoothstep(0.56, 0.74, rq);
-            } else if (uKind == 9) {
-              // Stephan's Quintet: five projected nuclei, but only the central pair share a bright envelope.
-              float pixel = max(length(dFdx(p)), length(dFdy(p)));
-              float detail = 1.0 - smoothstep(0.004, 0.014, pixel);
-              float folds = fbm(p * 12.0) - 0.47;
-              float grain = (noise(mat2(0.8, 0.6, -0.6, 0.8) * p * 119.0 + 2.3 * folds) - 0.5) * detail;
-              float clouds = clamp(0.58 + 1.3 * folds + 0.65 * grain, 0.0, 1.0);
-
-              // Fainter, inclined foreground NGC 7320. Keep its mottled disk out of the shock.
-              vec2 front = mat2(0.8, 0.6, -0.6, 0.8) * (p - vec2(-0.45, 0.19));
-              float disk = length(front * vec2(1.0, 1.82));
-              vec2 grid = front * 69.0 + 0.64 * sin(front.yx * 15.0);
-              vec2 cell = floor(grid);
-              vec2 offset = fract(grid) - 0.20 - 0.60 * vec2(hash(cell + 5.3), hash(cell - 2.8));
-              float area = 0.012 + 0.15 * (pixel * 69.0) * (pixel * 69.0);
-              float dots = exp(-dot(offset, offset) / area) * (0.012 / area) * detail * pow(hash(cell + 1.4), 2.0);
-              col = vec3(0.57, 0.76, 1.0) * exp(-6.4 * disk) * (0.14 + 0.24 * clouds + 2.9 * dots);
-              col += vec3(0.92, 0.84, 0.70) * 0.81 * exp(-49.0 * length(front));
-
-              // NGC 7318 pair: limit the length of the arms to the shared envelope.
-              vec2 pair = p - vec2(0.06, 0.015);
-              float a = length(pair);
-              float b = length(p - vec2(0.21, -0.13));
-              float phase = a * 8.6 + 0.26 + 0.95 * folds;
-              float arm = dot(pair, vec2(cos(phase), sin(phase))) / (0.015 + a * 0.20);
-              float wisps = exp(-arm * arm - 5.2 * a) * clouds * (1.0 - smoothstep(0.20, 0.41, a));
-              col += vec3(0.70, 0.82, 1.0) * (0.42 * exp(-11.0 * a) + 0.49 * exp(-10.0 * b) + 0.31 * wisps);
-              col += vec3(1.0, 0.96, 0.91) * 1.88 * (exp(-48.0 * a) + exp(-48.0 * b));
-
-              // NGC 7319's swept-back light and the warm, broken ridge above the pair.
-              vec2 top = p - vec2(0.30, 0.46);
-              float c = length(top);
-              float tail = top.y + 0.48 * top.x + 1.25 * top.x * top.x + 0.07 * folds;
-              float plume = exp(-290.0 * tail * tail - 4.5 * c) * (1.0 - 0.55 * smoothstep(0.0, 0.24, top.x));
-              col += vec3(0.65, 0.80, 1.0) * (0.40 * exp(-9.5 * c) + 0.21 * plume * clouds);
-              col += vec3(1.0, 0.94, 0.84) * 2.08 * exp(-47.0 * c);
-              vec2 shock = p - vec2(0.16, 0.21);
-              shock.y -= 0.46 * shock.x - 1.7 * shock.x * shock.x + 0.11 * folds;
-              float ridge = exp(-26.0 * shock.x * shock.x - 280.0 * shock.y * shock.y);
-              col += vec3(1.0, 0.255, 0.063) * clouds * (0.47 * ridge + 0.28 * plume + 0.25 * wisps);
-
-              // The lower, nearly circular NGC 7317 is clear of the dust and shock.
-              float d = length((p - vec2(-0.12, -0.56)) * vec2(1.0, 1.09));
-              col += vec3(0.98, 0.94, 0.89) * (1.68 * exp(-42.0 * d) + 0.41 * exp(-11.0 * d));
-              alpha = 1.0 - smoothstep(0.69, 0.97, r);
             } else {
               // 斯蒂芬五重星系：多核相互作用致密星系群
               float g1 = exp(-length(p - vec2(-0.28, 0.18)) * 7.5) * 1.3;
@@ -6734,15 +6777,25 @@ export class ExploreScene {
     const sys = STAR_SYSTEMS.find((s) => s.id === this.currentSystemId) ?? STAR_SYSTEMS[0];
     return (sys?.wonders || []).map((w) => {
       const isHomeportRing = this.currentSystemId === 'imperial-core' && w.id === 'imp-station';
+      const ironBasin=isIronBasin(this.currentSystemId,w);
+      const redSand=isRedSand(this.currentSystemId,w);
       const meta = isHomeportRing
         ? { name: '阿特拉斯巨环 · 天穹俯冲 2.0', subtitle: '28,000 km 环城天际线 · 立体未来交通网' }
+        : ironBasin ? IRON_BASIN_META
+        : redSand ? RED_SAND_META
+        : isAmberClouds(this.currentSystemId,w) ? AMBER_CLOUD_META
+        : isTidalOffset(this.currentSystemId,w) ? TIDAL_OFFSET_META
+        : isCassiniAsh(this.currentSystemId,w) ? CASSINI_ASH_META
+        : isUmbraRing(this.currentSystemId,w) ? UMBRA_RING_META
+        : isPaleMoon(this.currentSystemId,w) ? PALE_MOON_META
+        : isOuterShape(this.currentSystemId,w) ? OUTER_SHAPE_META
         : getBodyShowcaseMeta(w);
       return {
         id: w.id,
         name: w.name,
-        kind: w.kind || '',
+        kind: ironBasin ? IRON_GUIDE_KIND : redSand ? RED_SAND_KIND : w.kind || '',
         category: getExplorationCategory(w),
-        phenomenonTag: isHomeportRing ? '人造巨环城 · 立体交通' : getCelestialPhenomenonTag(w),
+        phenomenonTag: isHomeportRing ? '人造巨环城 · 立体交通' : ironBasin ? IRON_GUIDE_PHENOMENON : redSand ? RED_SAND_PHENOMENON : isImperialBelt(this.currentSystemId,w) ? IMPERIAL_BELT_TAG : isUmbraRing(this.currentSystemId,w) ? UMBRA_RING_TAG : isCarinaRing(this.currentSystemId,w) ? CARINA_RING_TAG : isOuterShape(this.currentSystemId,w) ? OUTER_SHAPE_TAG : isAmberClouds(this.currentSystemId,w) ? AMBER_CLOUD_TAG : getCelestialPhenomenonTag(w),
         showcaseName: meta?.name || `${w.name} · 环式探索视角`,
         subtitle: meta?.subtitle || w.kind || '',
         desc: w.desc || '',
@@ -6785,7 +6838,20 @@ export class ExploreScene {
     if (!spec) return null;
 
     const ctx = this.#getWonderDiveContext();
-    const meta = getBodyShowcaseMeta(spec);
+    const meta = isIronBasin(this.currentSystemId,spec) ? IRON_BASIN_META
+      : isRedSand(this.currentSystemId,spec) ? RED_SAND_META
+      : isAmberClouds(this.currentSystemId,spec) ? AMBER_CLOUD_META
+      : isTidalOffset(this.currentSystemId,spec) ? TIDAL_OFFSET_META
+      : isCassiniAsh(this.currentSystemId,spec) ? CASSINI_ASH_META
+      : isPaleMoon(this.currentSystemId,spec) ? PALE_MOON_META
+      : isUmbraRing(this.currentSystemId,spec) ? UMBRA_RING_META
+      : isCarinaRing(this.currentSystemId,spec) ? CARINA_RING_META
+      : isOlympus(this.currentSystemId,spec) ? OLYMPUS_META
+      : isCarinaPolar(this.currentSystemId,spec) ? CARINA_POLAR_META
+      : isOuterAzure(this.currentSystemId,spec) ? OUTER_AZURE_META
+      : isOuterShape(this.currentSystemId,spec) ? OUTER_SHAPE_META
+      : isDysonComet(this.currentSystemId,spec) ? DYSON_COMET_META
+      : isPilgrimComet(this.currentSystemId,spec) ? PILGRIM_COMET_META : getBodyShowcaseMeta(spec);
     const pose = sampleBodyShowcase(spec, 0, ctx);
     if (!meta || !pose) return null;
 
@@ -6824,8 +6890,8 @@ export class ExploreScene {
       id: spec.id,
       name: meta.name,
       subtitle: meta.subtitle,
-      phenomenonTag: getCelestialPhenomenonTag(spec),
-      desc: spec.desc || '',
+      phenomenonTag: isIronBasin(this.currentSystemId,spec) ? IRON_GUIDE_PHENOMENON : isRedSand(this.currentSystemId,spec) ? RED_SAND_PHENOMENON : isImperialBelt(this.currentSystemId,spec) ? IMPERIAL_BELT_TAG : isUmbraRing(this.currentSystemId,spec) ? UMBRA_RING_TAG : isCarinaRing(this.currentSystemId,spec) ? CARINA_RING_TAG : isOuterShape(this.currentSystemId,spec) ? OUTER_SHAPE_TAG : isAmberClouds(this.currentSystemId,spec) ? AMBER_CLOUD_TAG : getCelestialPhenomenonTag(spec),
+      desc: isIronBasin(this.currentSystemId,spec) ? '飞越虚构的阶壁盆地，固定视角区分凹沟、凸脊与底色。' : isRedSand(this.currentSystemId,spec) ? '在虚构自然行星的深空巡礼中比较风蚀脊与沟槽。' : spec.desc || '',
     };
   }
 
@@ -9099,7 +9165,13 @@ export class ExploreScene {
       this.#syncSystemScaleVisuals();
     }
     const isMacroView = (this.cameraMode === 'system' && !this.diveState?.active && !this.revealPending) || this.cameraMode === 'galaxy';
-    if (this.parallaxDust) this.parallaxDust.visible = !isMacroView;
+    const olympusClean = this.warpState === 'idle' && this.wonderDive?.active
+      && this.currentSystemId === 'imperial-core' && this.wonderDive.bodyId === 'imp-gas-moon'
+      && this.wonderDive.olympusQuiet === true;
+    const carinaWedgeClean = this.warpState === 'idle' && this.wonderDive?.active
+      && this.currentSystemId === 'carina-pillars' && this.wonderDive.bodyId === 'car-ice-moon'
+      && this.wonderDive.carinaWedgeQuiet === true;
+    if (this.parallaxDust) this.parallaxDust.visible = !isMacroView && !olympusClean && !carinaWedgeClean;
     if (this.parallaxDust && this.parallaxDust.visible && this.parallaxDustBase) {
       const posAttr = this.parallaxDust.geometry.getAttribute('position');
       const cx = this.camera.position.x;
@@ -9133,6 +9205,59 @@ export class ExploreScene {
       && (this.cameraMode !== 'system' || Boolean(this.diveState?.active)
         || (this.sysIntro.active && this.sysIntro.anchor && this.sysIntro.t < 1.6))
     ) || this.warpState !== 'idle';
+    if (this.warpState === 'idle' && this.wonderDive?.active && this.currentSystemId === 'dyson-horizon'
+      && this.wonderDive.bodyId === 'dys-comet'
+      && (this.wonderDive.dysonCometQuiet || this.wonderDive.paused)) this.shipGroup.visible = false;
+    if (this.warpState === 'idle' && this.wonderDive?.active
+      && this.currentSystemId === 'imperial-core' && this.wonderDive.bodyId === 'imp-comet'
+      && this.wonderDive.pilgrimCometQuiet === true) this.shipGroup.visible = false;
+    if (this.warpState === 'idle' && this.wonderDive?.active
+      && this.currentSystemId === 'imperial-core' && this.wonderDive.bodyId === 'imp-inner-lava'
+      && this.wonderDive.hephaistosQuiet === true) this.shipGroup.visible = false;
+    if(this.warpState==='idle'&&this.wonderDive?.active&&this.currentSystemId==='gargantua-bh'
+      &&this.wonderDive.bodyId==='bh-outer-belt'&&(this.wonderDive.outerShapeQuiet===true||this.wonderDive.paused))this.shipGroup.visible=false;
+    if(this.warpState==='idle'&&this.wonderDive?.active&&this.currentSystemId==='imperial-core'
+      &&this.wonderDive.bodyId==='imp-belt'&&this.wonderDive.beltSurveyQuiet===true)this.shipGroup.visible=false;
+    if (this.warpState === 'idle' && this.wonderDive?.active && this.currentSystemId === 'imperial-core'
+      && this.wonderDive.bodyId === 'imp-desert' && this.wonderDive.redSandQuiet === true) this.shipGroup.visible = false;
+    if (this.warpState === 'idle' && this.wonderDive?.active
+      && this.currentSystemId === 'imperial-core' && this.wonderDive.bodyId === 'imp-moon'
+      && this.wonderDive.paleMoonQuiet === true) this.shipGroup.visible = false;
+    if (this.warpState === 'idle' && this.wonderDive?.active
+      && this.currentSystemId === 'imperial-core' && this.wonderDive.bodyId === 'imp-gas'
+      && this.wonderDive.olympusQuiet === true) this.shipGroup.visible = false;
+    if (this.currentSystemId==='dyson-horizon' && this.warpState==='idle' && this.wonderDive?.active
+      && this.wonderDive.bodyId==='dys-lava' && this.wonderDive.riftLakeQuiet===true) {
+      this.shipGroup.visible=false;
+      if (this.parallaxDust) this.parallaxDust.visible=false;
+    }
+    if (olympusClean || carinaWedgeClean) this.shipGroup.visible = false;
+    if (this.warpState === 'idle' && this.wonderDive?.active
+      && this.currentSystemId === 'gargantua-bh' && this.wonderDive.bodyId === 'bh-moon'
+      && this.wonderDive.tidalOffsetQuiet === true) this.shipGroup.visible = false;
+    if (this.warpState === 'idle' && this.wonderDive?.active
+      && this.currentSystemId === 'carina-pillars' && this.wonderDive.bodyId === 'car-rock-moon'
+      && this.wonderDive.cassiniAshQuiet === true) this.shipGroup.visible = false;
+    if (this.warpState === 'idle' && this.wonderDive?.active && this.currentSystemId === 'carina-pillars'
+      && this.wonderDive.bodyId === 'car-gas' && this.wonderDive.carinaRingQuiet === true) this.shipGroup.visible = false;
+    const amberObserving = this.wonderDive?.active && this.currentSystemId === 'gargantua-bh'
+      && this.wonderDive.bodyId === 'bh-toxic-far';
+    if (this.warpState === 'idle' && amberObserving && this.wonderDive.amberQuiet)
+      this.shipGroup.visible=false;
+    const umbraRingObserving = this.wonderDive?.active && this.currentSystemId === 'gargantua-bh'
+      && this.wonderDive.systemId === 'gargantua-bh' && this.wonderDive.bodyId === 'bh-gas';
+    if (this.warpState === 'idle' && umbraRingObserving && this.wonderDive.umbraRingQuiet === true)
+      this.shipGroup.visible = false;
+    const carinaPolarObserving = this.wonderDive?.active && this.currentSystemId === 'carina-pillars'
+      && this.wonderDive.bodyId === 'car-icegiant';
+    if (this.warpState === 'idle' && carinaPolarObserving && this.wonderDive.carinaPolarQuiet)
+      this.shipGroup.visible = false;
+    const outerAzureObserving = this.wonderDive?.active && this.currentSystemId === 'imperial-core'
+      && this.wonderDive.bodyId === 'imp-icegiant';
+    if (this.warpState === 'idle' && outerAzureObserving && this.wonderDive.outerAzureQuiet === true)
+      this.shipGroup.visible = false;
+    if (this.warpState === 'idle' && this.wonderDive?.active && this.currentSystemId === 'carina-pillars'
+      && this.wonderDive.bodyId === 'car-desert-far' && this.wonderDive.ironBasinQuiet === true) this.shipGroup.visible = false;
     const overviewBlend = this.lastOrbitalTelemetry?.overviewFactor ?? 0;
     const cruiseBaseFov = this.currentSystemId === 'carina-pillars'
       ? 38
@@ -10064,7 +10189,9 @@ export class ExploreScene {
           desiredCamPos = pose.camWorld;
           desiredLook = pose.lookWorld;
           ringDiveUp = pose.camUpWorld;
-          snapDive = this.wonderDive.mode === 'dyson-weave' || Boolean(this.wonderDive.paused);
+          // Lock the last remaining roll lag only for paired, parked seasonal exposures.
+          if (pose.umbraRing && this.wonderDive.paused) this.camera.up.copy(pose.camUpWorld);
+          snapDive = this.wonderDive.mode === 'dyson-weave' || Boolean(this.wonderDive.paused) || pose.pilgrimComet === true || pose.hephaistos === true || pose.redSand === true || pose.olympusFlow === true || pose.outerAzure === true || pose.beltSurvey === true || pose.ironBasin === true || pose.cassiniAsh === true || pose.carinaPolar === true || pose.outerShape === true || pose.amberClouds === true || pose.dysonComet === true || pose.umbraRing === true || pose.riftLake === true || pose.tidalOffset === true;
         }
         if (!this.wonderDive.paused && this.wonderDive.u >= 1.0) {
           // 场景跟随结束后彻底同步物理状态并平稳悬停在安全轨道，切回干净追尾视角，彻底根除卡住与闪烁
@@ -10461,8 +10588,11 @@ export class ExploreScene {
       this.deepUniverseGroup.position.copy(this.camera.position);
     }
 
+    // During this dedicated scientific view use its own thin rings and two
+    // cloud shells, not the automatic nearest-body ice blocks, aurora, or
+    // stock storm. Manual sky-pass and every other visual route are unchanged.
     updateSkyLayer(this, STAR_SYSTEMS.find(s=>s.id===this.currentSystemId)?.starPos,
-      this.systemGroup.visible && !isMacroView && this.warpState==='idle' && !this.intraWarp?.active);
+      this.systemGroup.visible && !isMacroView && this.warpState==='idle' && !this.intraWarp?.active && !outerAzureObserving && !carinaPolarObserving && !amberObserving && !umbraRingObserving);
 
     if (this.qualityMode === 'perf') {
       this.renderer.render(this.scene, this.camera);
