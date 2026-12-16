@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "target": "dgarden-i",
+  "label": "Aurelia-D",
+  "system": "dyson-horizon",
+  "parent": "dyson-garden",
+  "route": "atlas-orbit:dgarden-i",
+  "base": "dd0165a6d33623d4e4dd474f38a77a73809c1991a1c26a4a4deb14d9a2d9b472",
+  "claim": "426c362030db6e9c562bd5caefcfe5efb8a8910eee53a5c46599fccb4ed628d5",
+  "evidenceKind": "actual-rendered-component-pbuffer",
+  "componentBuildDefinition": "SHA-256(observer.mjs + NUL + capture.mjs + NUL + capture.py; exact UTF-8 bytes)",
+  "digest": {
+    "observer": "86e128478dfb8ab114cee5965215770b4582f12ee5c7ac663004d31166b591c1",
+    "contract": "cb84f2ba58e20e441667adce10d2745735e0d6a59177482b19e6c8a4d37b43a6",
+    "capture": "a3221924ec474e0977398b7fd1a27c7a7daf8727896c40f25551ffd48b715aa3",
+    "capturePy": "1a742364c6eeddc5f68b18b7ece97c5abcbf65390e0c0ed4169ba4f3aef7ea81",
+    "build": "795ad90e687a862ead39e7eb1697e2f4a704f61800c84b293a79dd7803ab2cb1"
+  },
+  "tests": [
+    "Pinned catalog gate positive/negatives; warp arrival/cancel/re-entry; observation session record/dedupe/close/reset; candidate mesh mode API, Node v24",
+    "Production ShaderMaterial stages compiled and linked using GLES3 adapter for Three built-ins",
+    "8 distinct actual GLSL component frames; 02 rerender matched original SHA-256"
+  ],
+  "profile": {
+    "renderer": "Mesa llvmpipe (LLVM 19.1.7, 256 bits)",
+    "method": "1280×720 isolated GLES3 pbuffer, three warmups, nine draw/finish samples per pose. Median/min/max in ms. Not full-game or hardware results.",
+    "views": [
+      {
+        "id": "01-dawn-arrival",
+        "mode": "natural",
+        "component_ms_median_min_max": [
+          3.631,
+          3.524,
+          3.849
+        ]
+      },
+      {
+        "id": "02-white-crown",
+        "mode": "natural",
+        "component_ms_median_min_max": [
+          8.462,
+          7.886,
+          10.837
+        ]
+      },
+      {
+        "id": "03-crown-raking-light",
+        "mode": "relief",
+        "component_ms_median_min_max": [
+          12.591,
+          10.691,
+          14.815
+        ]
+      },
+      {
+        "id": "05-ejecta-provenance",
+        "mode": "ejecta",
+        "component_ms_median_min_max": [
+          5.866,
+          5.639,
+          9.202
+        ]
+      },
+      {
+        "id": "06-weathered-farside",
+        "mode": "natural",
+        "component_ms_median_min_max": [
+          3.942,
+          3.515,
+          4.717
+        ]
+      }
+    ]
+  },
+  "frames": [
+    {
+      "file": "01-dawn-arrival.png",
+      "id": "01-dawn-arrival",
+      "mode": "natural",
+      "position": [
+        1.9225324404964867,
+        0.7738316269428956,
+        2.7456608727921106
+      ],
+      "aim": [
+        0.5349309925327684,
+        0.224951054343865,
+        0.8149235017462224
+      ],
+      "light": [
+        0.8927874019332731,
+        0.35836794954530027,
+        0.27295250079076655
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 384,
+      "height": 240,
+      "sha256": "269d21ead711d3f3219fcb37b15b1e876b5f4de10cb41ea6c1369c5cbe149ba9",
+      "sample_unique_rgb": 2105
+    },
+    {
+      "file": "02-white-crown.png",
+      "id": "02-white-crown",
+      "mode": "natural",
+      "position": [
+        0.920553655622459,
+        0.5254026615581171,
+        1.7313096229004714
+      ],
+      "aim": [
+        0.45347470720318184,
+        0.25881904510252074,
+        0.8528618832022028
+      ],
+      "light": [
+        0.48907380036690284,
+        0.6293203910498374,
+        0.6039558454088797
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 384,
+      "height": 240,
+      "sha256": "87b4631d1821dab331b65613ac862fc721e74bed6e35b0e7839f8ce7b6ce789d",
+      "sample_unique_rgb": 3170
+    },
+    {
+      "file": "03-crown-raking-light.png",
+      "id": "03-crown-raking-light",
+      "mode": "relief",
+      "position": [
+        0.8091029684419168,
+        0.4161056604314285,
+        1.4596603940010853
+      ],
+      "aim": [
+        0.5382998836988393,
+        0.28192189559966774,
+        0.8110070677475185
+      ],
+      "light": [
+        0.9497531263931349,
+        0.3090169943749474,
+        -0.04977445222138976
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 384,
+      "height": 240,
+      "sha256": "9d5eedb1c5f5cf27fc7ce182f6fe40dd52d5c08a4c62b4c49b457c15a1f5ad52",
+      "sample_unique_rgb": 532
+    },
+    {
+      "file": "04-overlapping-terraces.png",
+      "id": "04-overlapping-terraces",
+      "mode": "relief",
+      "position": [
+        -0.1188551704589746,
+        -0.7945223320725149,
+        1.6997081256184015
+      ],
+      "aim": [
+        -0.15363084203234828,
+        -0.42261826174069944,
+        0.8977779832832469
+      ],
+      "light": [
+        -0.876669557488673,
+        -0.374606593415912,
+        0.30186153637378166
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 384,
+      "height": 240,
+      "sha256": "cdbbed55741990af3b9a067ca71ce047c25f26437ddd4aed96bb8e4c7a8a3bf9",
+      "sample_unique_rgb": 562
+    },
+    {
+      "file": "05-ejecta-provenance.png",
+      "id": "05-ejecta-provenance",
+      "mode": "ejecta",
+      "position": [
+        -0.3027128500059171,
+        1.0608581752295674,
+        2.1539138475087363
+      ],
+      "aim": [
+        -0.12508795454789962,
+        0.4383711467890774,
+        0.8900470444250977
+      ],
+      "light": [
+        0.20043285704343575,
+        0.45399049973954675,
+        0.8681700846974874
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 384,
+      "height": 240,
+      "sha256": "b2beb57b1151ba0e07e58ddbbb3ce24d9a7f1232ff818d9b524955292162962c",
+      "sample_unique_rgb": 2546
+    },
+    {
+      "file": "06-weathered-farside.png",
+      "id": "06-weathered-farside",
+      "mode": "natural",
+      "position": [
+        -1.7001312925611058,
+        0.6067726052974125,
+        -2.6179726112996478
+      ],
+      "aim": [
+        -0.5346324819374546,
+        0.1908089953765448,
+        -0.8232618274527194
+      ],
+      "light": [
+        -0.09549150281252618,
+        0.4067366430758002,
+        -0.9085409600397961
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 384,
+      "height": 240,
+      "sha256": "48d6cbfd2cf2cf7bba6a39fb12b32ae130a7b7771a3c727cedda9e84ca6502d3",
+      "sample_unique_rgb": 2056
+    },
+    {
+      "file": "07-polar-limb.png",
+      "id": "07-polar-limb",
+      "mode": "natural",
+      "position": [
+        -0.9704960471520384,
+        2.597514793804593,
+        0.8143428752242838
+      ],
+      "aim": [
+        -0.3527185535174725,
+        0.9287940462991671,
+        0.2616308347388102
+      ],
+      "light": [
+        0.37912474409613955,
+        0.24192189559966773,
+        0.8931619253212153
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 384,
+      "height": 240,
+      "sha256": "200e490511d9cd4e3fe8c212bd952a1079b4c4fb833b3d28e50e147644c023ac",
+      "sample_unique_rgb": 1716
+    },
+    {
+      "file": "08-dust-to-rays.png",
+      "id": "08-dust-to-rays",
+      "mode": "ejecta",
+      "position": [
+        3.0496974935194707,
+        -0.38023235142406014,
+        0.5377439511064616
+      ],
+      "aim": [
+        0.9774671453588046,
+        -0.10186934340514747,
+        0.17235383048284025
+      ],
+      "light": [
+        0.8667064471094822,
+        0.29237170472273677,
+        0.4041518536594618
+      ],
+      "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "width": 384,
+      "height": 240,
+      "sha256": "d0d55ba54313f7878ea5f9707b69bddabd84ee295036ac58efd93503803d6023",
+      "sample_unique_rgb": 2329
+    }
+  ],
+  "notVerified": [
+    "native full-game route, UI, and actual orbital camera",
+    "integrated Three assets/chunks",
+    "visual and performance regressions on native browser hardware",
+    "mobile devices",
+    "release"
+  ]
+}
