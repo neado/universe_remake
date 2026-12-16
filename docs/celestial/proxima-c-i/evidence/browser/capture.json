@@ -1,0 +1,74 @@
+{
+  "capture": "component-only Chromium, deterministic game component; not native game or telescope image",
+  "browser": "158.0.8127.0",
+  "checks": [
+    "Mount, initial channel, readable slider value, and rendered nonempty Canvas 2D pixels",
+    "Phase endpoints and cosine fractions, terrain marker toggle, ArrowRight/ArrowLeft phase control",
+    "Survey channel, separate shadow vs phase telemetry, progressing penumbra",
+    "Reset, keyboard exit, focus restoration, repeated mount and button exit",
+    "390px emulated narrow viewport without horizontal overflow"
+  ],
+  "pageErrors": [],
+  "pictures": [
+    {
+      "file": "01-natural-64.png",
+      "note": "Desktop, natural channel and initial 64° geometry",
+      "bytes": 417700,
+      "sha256": "98a4699bb6682c6a948befef69cfe3543ae70f2c7f2598d8bf97b6135fd2dfd7",
+      "blobSha": "75ba802cbc15c7bae7dc62166eea2f7937ea3366df228109443f1ffb4f82a1ce"
+    },
+    {
+      "file": "02-natural-full.png",
+      "note": "Desktop, full-phase orthographic ice face",
+      "bytes": 439706,
+      "sha256": "ebfffad045c840deb15b14e844238657f417fd3f875982d13aa691158a35e794",
+      "blobSha": "f053e89b83e12a4233a24071b655d4bce5ec13527313cc16f85de6767a25e913"
+    },
+    {
+      "file": "03-quarter-labels.png",
+      "note": "Desktop, half disk illuminated with named terrain markers",
+      "bytes": 410237,
+      "sha256": "913b9c8cbd62308ee963475a4c954f23d7eadcee1371e9a7fbb1fc65427a0e81",
+      "blobSha": "477e2c3eb622dace50914cfd1586efadb05907fdb09261c85927f8404e83c865"
+    },
+    {
+      "file": "04-natural-crescent.png",
+      "note": "Desktop, 150° thin crescent after keyboard phase adjustment",
+      "bytes": 375591,
+      "sha256": "72fc6428d6dd203ff03fd411473f5803bb90ebf1a7eda59eaf3f5026fe40ff1e",
+      "blobSha": "815580aa7f15ed21d6d479387604d31cff6e6a4877cc0137085d53be574fdd52"
+    },
+    {
+      "file": "05-survey-labels.png",
+      "note": "Desktop, mapped relief in synthetic survey false color",
+      "bytes": 487764,
+      "sha256": "20f9f2762232ca6145a534065b70b4c132f076ea81cc1f54e32e5033c335e5af",
+      "blobSha": "c1127af50d6c714348f2583bb1536e468b72b71c949da268615ab3767c7dc051"
+    },
+    {
+      "file": "06-occultation-core.png",
+      "note": "Desktop, modelled deep shadow while geometric phase remains near 50%",
+      "bytes": 381896,
+      "sha256": "9b4ea93974df4f132b6f63e183be9ccf8a67920e9965b62017201a1e6a516806",
+      "blobSha": "f0f567fdb30c619b221f9af84e5e766c514c282a9cac53d26a1c54b795c15db3"
+    },
+    {
+      "file": "07-occultation-egress.png",
+      "note": "Desktop, penumbra egress with intermediate attenuation",
+      "bytes": 395363,
+      "sha256": "4b0e63302d0fc5e75b564cff54773065668f19d440aeba41666a207ffc858704",
+      "blobSha": "ecf7628f8239582154dfb5f04a4209043e6631a70b772eb801b5d80018f7a38d"
+    },
+    {
+      "file": "08-narrow-survey.png",
+      "note": "390px emulated desktop browser, no horizontal overflow; not a physical phone",
+      "bytes": 151950,
+      "sha256": "905c834623b12b92a59b972c22b775e7b5f0e0103fd06e702143be335296db26",
+      "blobSha": "03a1de9f6d6496a31a05b3c4650249bec617ac29dc99ddb75c0a888747a185dc"
+    }
+  ],
+  "target": "proxima-c-i",
+  "sourceCommit": "b849af5763499609dbef33339d9525033fa9469ec2530c214de51e5ca96dbe6e",
+  "rendererSourceSha256": "f05190ef5eb51227479bb10ab4bdfcf56dd249a4150804602d91bfc92bc6cb1c",
+  "nativeGame": "not run"
+}

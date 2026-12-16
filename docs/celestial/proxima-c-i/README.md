@@ -19,7 +19,8 @@
 
 - 在仓库根运行 `node --test tools/celestial-tests/proxima-c-i/probe.mjs`。涵盖精确路由、半月/满相判定、几何与遮光分离、确定性像素以及测绘不随照明变化。
 - 静态服务仓库根目录后访问 `/tools/celestial-tests/proxima-c-i/component.html`，点「进入 Boreas 组件」。此入口只用来验收组件，不是原生游戏入口。
-- 云端执行 5 项 Node 探针，均通过；[证据索引](./evidence/INDEX.md) 包含同一真实渲染器的 8 张独立 Canvas 2D 原始 PNG 及每张 SHA-256。没有用 Canvas 输出冒充浏览器、手机或原生游戏截图。云端 Chromium 没有可执行文件，官方备用安装 CDN 返回 403；独立浏览器交互与原生游戏的进入/退出尚未运行。可选复现命令：`node tools/celestial-tests/proxima-c-i/capture.mjs NEW_OUTPUT_DIR`（运行环境须已有 `@napi-rs/canvas`，不修改仓库依赖）。
+- 云端 Node 探针 5/5；[离屏 Canvas 索引](./evidence/INDEX.md) 含 8 张实际组件渲染 PNG。[Chromium 组件实测与图集](./evidence/browser/INDEX.md) 含另 8 张未裁剪浏览器原图和每张 SHA-256。Chromium 158 的 5 组交互均通过，0 页面异常：进入组件、相位控制、通道切换、复位、Escape/按钮退出、焦点恢复和 390px 窄屏均通过。390px 是浏览器模拟，不是真机。原生游戏入口尚未接线或验收。
+- 可选复现离屏画面：`node tools/celestial-tests/proxima-c-i/capture.mjs NEW_OUTPUT_DIR`（运行环境须已有 `@napi-rs/canvas`，不修改仓库依赖）。
 
 ### 候选文件范围
 

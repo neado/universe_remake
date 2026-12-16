@@ -16,4 +16,4 @@
 | [07-occultation-egress.png](./07-occultation-egress.png) | 107° · 离开合成半影时的逐步增亮 | `806a509df2b6f86e491a8622004475bb5b6155db6dd77da6694f29f4e351b6c7` |
 | [08-natural-dark-disk.png](./08-natural-dark-disk.png) | 180° · 新相，黑面仅保留模型底光 | `15b5065d7748b99d0d78a11dcb76b37ab7b4948b57fff6a8b390d7eca698d8ef` |
 
-原图字节数、参数与 Git blob 见 [capture.json](./capture.json)。实际浏览器交互、原生近轨入口与回退仍需集成验收。
+原图字节数、参数与 Git blob 见 [capture.json](./capture.json)。补充的 [Chromium 独立组件实测与图集](./browser/INDEX.md) 与本页离屏 PNG 分开记录；原生近轨入口与回退仍需集成验收。
