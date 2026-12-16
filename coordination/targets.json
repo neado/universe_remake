@@ -696,9 +696,12 @@
       "id": "sirius-4",
       "lane": "nearby",
       "system": "sirius",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:sirius-4"
+      ],
+      "local_evidence_builds": [
+        "891de61ed3e1ffe368216166a4f7beb54b35ed4544579e1bdf4836ec2f0eee41"
       ]
     },
     {
@@ -851,9 +854,12 @@
       "id": "carina-d",
       "lane": "heat-light",
       "system": "carina",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:carina-d"
+      ],
+      "local_evidence_builds": [
+        "22be295b993325a0b9674847025fc789c351f635af1bdb17a103eefc71d1a703"
       ]
     },
     {
@@ -964,9 +970,12 @@
       "id": "gargantua-edmunds",
       "lane": "extreme",
       "system": "gargantua",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:gargantua-edmunds"
+      ],
+      "local_evidence_builds": [
+        "4c3dd58dd7291695f9e048c9a6fb83a31e37e0607679b1b116aae3a7e9e843dd"
       ]
     },
     {
@@ -1034,9 +1043,12 @@
       "id": "vela-c",
       "lane": "extreme",
       "system": "vela-pulsar",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:vela-c"
+      ],
+      "local_evidence_builds": [
+        "5c55ee31e6af52c675dedd2bbebe173d44bfeaa666ed8948fd2d7716b18f7a79"
       ]
     },
     {
