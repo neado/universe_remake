@@ -14,42 +14,53 @@ body { margin:0; background:#060d17; display:grid; place-items:center; height:10
     const radial = (belt.outer / r) ** 3;
     return { radial, transverse: -radial / 2 };
   }
+  function cameraParallax(anchor, radius, pass = 0) {
+    const sample = (radius - anchor) / (belt.outer - belt.inner);
+    const motion = sample + pass;
+    return {
+      far: motion * 0.033,
+      middle: motion * 0.177,
+      near: motion * 0.55,
+      depth: Math.max(0.72, 1 + sample * 0.14 + pass * 0.73)
+    };
+  }
   var views = [
     {
       title: "外缘巡弋",
       code: "OUTER DRIFT",
       note: "以外缘为基准。向左拖动画面，向内取样。",
       r: 920,
-      shadow: [0.608, 0.393, 0.208, -0.147],
-      lane: [0.675, -0.21, -0.54, 0.09],
-      rock: [0.31, 0.565, 0.146, 106]
+      shadow: [0.63, 0.367, 0.193, -0.235],
+      lane: [0.562, -0.22, -0.6, 0.07],
+      rock: [0.245, 0.569, 0.311, 106]
     },
     {
       title: "掠过暗影",
       code: "OCCULTATION",
       note: "石块遮断亮弧，暗影不是黑洞的实体表面。",
       r: 875,
-      shadow: [0.432, 0.54, 0.385, 0.235],
-      lane: [0.47, 0.61, 0.44, 0.068],
-      rock: [0.617, 0.54, 0.107, 278]
+      shadow: [0.432, 0.518, 0.395, 0.235],
+      lane: [0.44, 0.61, 0.44, 0.065],
+      rock: [0.638, 0.525, 0.172, 278]
     },
     {
       title: "尘脊侧视",
       code: "EDGE ON",
-      note: "沿环带侧望，远近岩屑重叠成一条暗脊。",
+      note: "低曝光沿环带侧望。细小岩屑在盘光边缘交叠。",
       r: 845,
-      shadow: [0.729, 0.448, 0.128, -0.045],
-      lane: [0.53, -0.044, 0.017, 0.025],
-      rock: [0.37, 0.497, 0.105, 813]
+      shadow: [0.762, 0.451, 0.129, -0.045],
+      lane: [0.531, -0.044, 0.017, 0.027],
+      rock: [0.361, 0.516, 0.144, 813],
+      exposure: 0.38
     },
     {
       title: "岩壁近照",
       code: "SCARP",
       note: "侧光显出撞击坑与脊线。岩性和地貌均为虚构。",
       r: 815,
-      shadow: [0.263, 0.381, 0.105, -0.518],
-      lane: [0.69, 0.25, 0.28, 0.128],
-      rock: [0.719, 0.569, 0.398, 301]
+      shadow: [0.263, 0.358, 0.113, -0.518],
+      lane: [0.646, 0.25, 0.51, 0.074],
+      rock: [0.814, 0.532, 0.49, 301]
     },
     {
       title: "潮差取样",
@@ -57,8 +68,8 @@ body { margin:0; background:#060d17; display:grid; place-items:center; height:10
       note: "金色向外拉伸，青色向内压缩。箭长表示相对潮差。",
       r: 790,
       vectors: true,
-      shadow: [0.826, 0.331, 0.178, 0.71],
-      lane: [0.476, -0.72, 0.88, 0.066],
+      shadow: [0.782, 0.343, 0.178, 0.71],
+      lane: [0.503, -0.662, 0.88, 0.048],
       rock: [0.466, 0.466, 0.128, 415]
     },
     {
@@ -66,18 +77,20 @@ body { margin:0; background:#060d17; display:grid; place-items:center; height:10
       code: "RING TRACE",
       note: "顺着内弧转向，岩屑的亮面始终朝向盘光。",
       r: 750,
-      shadow: [0.386, 0.275, 0.103, -0.368],
-      lane: [0.646, -0.42, -1.72, 0.052],
-      rock: [0.72, 0.442, 0.133, 909]
+      shadow: [0.424, 0.285, 0.1, -0.368],
+      lane: [0.634, -0.44, -1.72, 0.049],
+      rock: [0.752, 0.394, 0.196, 909],
+      exposure: 0.86
     },
     {
       title: "断面逆光",
       code: "BACKLIGHT",
       note: "重叠的暗面轮廓揭示前后层次，不代表真实岩块密度。",
       r: 715,
-      shadow: [0.66, 0.782, 0.478, -0.335],
-      lane: [0.392, -0.162, 0.475, 0.123],
-      rock: [0.527, 0.314, 0.196, 345]
+      shadow: [0.646, 0.782, 0.481, -0.435],
+      lane: [0.433, -0.185, 0.475, 0.093],
+      rock: [0.468, 0.289, 0.198, 345],
+      exposure: 0.8
     },
     {
       title: "内缘复测",
@@ -133,7 +146,7 @@ body { margin:0; background:#060d17; display:grid; place-items:center; height:10
     const texture = pow(0.23 + 1.14 * braided + 0.36 * fine, 3);
     return exp(-v * v * 1.14) * texture + 0.13 * exp(-abs(v) * 0.83);
   }
-  function sky(c, W, H, cx, cy, R, angle, seed) {
+  function sky(c, W, H, cx, cy, R, angle, seed, exposure) {
     const ca = cos(angle), sa = sin(angle), rnd = random(seed);
     const image = c.createImageData(W, H), pixels = image.data;
     let p = 0;
@@ -145,27 +158,29 @@ body { margin:0; background:#060d17; display:grid; place-items:center; height:10
       const cloud = fbm(t, u), dust = fbm(2 * t + 2.3 * cloud, 3 * u + 4 * cloud);
       const filaments = pow(clamp(1 - abs(cloud + 0.27 * dust - 0.748) * 2.44), 4);
       const extinction = 0.19 + 0.81 * clamp((dust - 0.26) * 2.4);
-      const emission = (8 * cloud + filaments * 60) * extinction;
+      const density = 0.63 + 0.37 * noise(t * 0.56, u * 0.73);
+      const emission = (4 * cloud + filaments * 37) * extinction * density;
       const visibility = clamp((r - 0.985) * 34);
       const skyLight = emission * visibility;
       const grain = rnd() - 0.5;
-      const near = 1 / (1 + ax * ax * 0.094);
-      const speed = 1.04 - 0.54 * x / (1 + ax);
+      const near = 1 / (1 + ax * ax * ax * ax * 0.04);
+      const speed = 1.08 - 0.62 * x / (1 + ax);
       const rearY = ax < 1.08 ? sqrt(1.29 - x * x * 0.91) + 0.065 : 0.108 + 0.435 / (1 + 4.73 * (ax - 1.08));
-      const v = (y + rearY) / (0.154 + 0.052 * ax);
+      const v = (y + rearY) / (0.117 + 0.039 * ax);
       const rear = strand(x, v, 0) * clamp(1.4 - ax * 0.22);
       const bottom = strand(x, (y + 0.065 - sqrt(max(0, 1.078 - x * x * 0.73))) / (0.064 + 0.018 * ax), 3) * clamp((1.25 - ax) * 10);
-      const ring = exp(-abs(r - 1) * min(R * 0.82, 148)) * 1.25 + 0.13 * exp(-abs(r - 1.02) * 16);
-      const forward = (y - 0.16 - 0.12 * exp(-x * x * 0.76)) / (0.105 + 0.042 * ax);
+      const ring = exp(-abs(r - 1) * min(R * 0.77, 148)) * (0.53 + 0.47 * speed) + 0.09 * exp(-abs(r - 1.02) * 29);
+      const forward = (y - 0.14 - 0.094 * exp(-x * x * 0.76)) / (0.069 + 0.033 * ax);
       const disk = strand(x, forward, 5.1);
       const flux = (disk * 1.24 + (rear * 1.12 + bottom * 0.82) * visibility) * speed * near + ring;
-      const haze = near * speed * (0.26 * exp(-1.69 * abs(y)) + 0.29 * exp(-1.92 * abs(r - 1.22))) * visibility;
+      const haze = near * speed * (0.118 * exp(-2.6 * abs(y)) + 0.16 * exp(-2.7 * abs(r - 1.22))) * visibility;
       const hazeTop = haze * (0.9 + 0.45 * dust);
-      const amber = flux + hazeTop, warmth = clamp(0.6 + x * 0.2);
+      const amber = (flux + hazeTop) * exposure, warmth = clamp(0.47 + x * 0.18);
+      const hot = clamp((amber - 1.04) * 0.36);
       const floor = grain * (1.4 + skyLight * 0.107);
       pixels[p++] = 2 + floor + skyLight * 0.65 + 251 * (1 - exp(-amber * 1.9));
-      pixels[p++] = 3 + floor + skyLight * 0.92 + 247 * (1 - exp(-amber * (1.02 - warmth * 0.33)));
-      pixels[p++] = 7 + floor + skyLight * 1.53 + 238 * (1 - exp(-amber * (0.78 - warmth * 0.55)));
+      pixels[p++] = 3 + floor + skyLight * 0.92 + 247 * (1 - exp(-amber * (1.08 - warmth * 0.29 + hot * 0.48)));
+      pixels[p++] = 7 + floor + skyLight * 1.53 + 238 * (1 - exp(-amber * (0.77 - warmth * 0.55 + hot * 0.63)));
       pixels[p++] = 255;
     }
     c.putImageData(image, 0, 0);
@@ -190,7 +205,7 @@ body { margin:0; background:#060d17; display:grid; place-items:center; height:10
     }
     c.restore();
   }
-  function fragment(size, seed) {
+  function fragment(size, seed, hero = false) {
     const c = sheet(size, size), image = c.createImageData(size, size);
     const heights = new Float32Array(size * size);
     const rnd = random(seed), phase = rnd() * PI * 2;
@@ -203,16 +218,21 @@ body { margin:0; background:#060d17; display:grid; place-items:center; height:10
       const theta = Math.atan2(v, u);
       const rough = fbm(u * 3 + seed, v * 3);
       const shape = 0.704 + min(1, 1.62 * radial) * (0.085 * cos(3 * theta + phase) + 0.073 * sin(5 * theta + seed) + 0.047 * sin(9 * theta + seed) + 0.034 * cos(11 * theta + phase));
-      const skin = shape - radial + 0.39 * (rough - 0.5);
+      const scar = 0.034 * sin(14 * u + 7.5 * v) + 0.028 * cos(21 * u - 9 * v);
+      const skin = shape - radial + 0.39 * (rough - 0.5) + scar;
       if (skin <= 0) continue;
       const crag = abs(fbm(u * 17 + seed, v * 21 + 2 * rough) - 0.45);
       const fold = abs(noise(7 * u + seed + rough, 9 * v) - 0.56);
-      heights[y * size + x] = 0.08 + 0.78 * sqrt(skin) + 0.078 * fold + 0.139 * crag + 0.016 * (noise(u * 81, v * 88) - 0.5);
+      const base = 0.08 + 0.79 * sqrt(skin);
+      const foldV = v + 0.38 * u + 0.24 * (rough - 0.53);
+      const rift = hero ? 0.073 * exp(-abs(foldV + 0.046) * 17) * clamp((rough - 0.25) * 3.15) : 0;
+      const strata = hero ? 0.024 * (noise(8 * u + seed, 27 * foldV) - 0.5) : 0;
+      heights[y * size + x] = base + strata - rift + 0.062 * fold + 0.119 * crag + 0.013 * (noise(u * 81, v * 88) - 0.5);
     }
     const impacts = size < 70 ? 16 : 246;
     for (let k = 0; k < impacts; k++) {
-      const cx = k === 0 ? mid * 1.39 : rnd() * size, cy = k === 0 ? mid * 0.9 : rnd() * size;
-      const radius = (k === 0 ? 0.168 : 9e-3 + 0.119 * pow(rnd(), 6)) * mid;
+      const cx = k === 0 ? mid * 1.38 : rnd() * size, cy = k === 0 ? mid * 0.765 : rnd() * size;
+      const radius = (k === 0 ? hero ? 0.205 : 0.128 : 9e-3 + 0.106 * pow(rnd(), 6)) * mid;
       if (radius < 1.2) continue;
       const d = radius * 1.4;
       for (let j = max(1, Math.floor(cy - d)); j < min(size - 1, cy + d); j++) {
@@ -220,7 +240,7 @@ body { margin:0; background:#060d17; display:grid; place-items:center; height:10
           const t = j * size + i;
           if (!heights[t]) continue;
           const q = ((i - cx) ** 2 + 1.32 * (j - cy) ** 2) / radius ** 2;
-          heights[t] += radius / mid * (0.156 * exp(-18 * (q - 0.93) ** 2) - 0.39 * max(0, 1 - q) ** 2);
+          heights[t] += radius / mid * (0.226 * exp(-18 * (q - 0.93) ** 2) - 0.42 * max(0, 1 - q) ** 2);
         }
       }
     }
@@ -228,7 +248,7 @@ body { margin:0; background:#060d17; display:grid; place-items:center; height:10
       let horizon = 0;
       for (let x = size - 2; x >= 1; x--) {
         const t = y * size + x, h = heights[t];
-        horizon -= 0.26 / mid;
+        horizon -= 0.17 / mid;
         if (!h) continue;
         const nx = 0.5 * mid * (heights[t - 1] - heights[t + 1]);
         const ny = 0.5 * mid * (heights[t - size] - heights[t + size]);
@@ -236,12 +256,12 @@ body { margin:0; background:#060d17; display:grid; place-items:center; height:10
         const terrain = 0.68 + 0.49 * noise(x / mid * 26, y / mid * 32) + 0.34 * (rnd() - 0.5);
         const shadow = clamp(1 + (h - horizon) * mid * 0.59);
         horizon = max(h, horizon);
-        const warm = terrain * clamp((nx - 0.126) * nz) * (0.067 + 0.933 * shadow);
-        const fill = terrain * clamp((-nx - 0.43 * ny + 0.19) * nz) * (0.25 + 0.75 * h);
+        const warm = terrain * clamp((nx - 0.34) * nz) * (0.046 + 0.954 * shadow);
+        const fill = terrain * clamp((-nx - 0.58 * ny + 0.16) * nz) * (0.31 + 0.69 * h);
         const edge = heights[t + 1] === 0 || heights[t + 2] === 0 ? clamp((x - mid * 0.66) / mid) : 0;
-        image.data[t * 4] = 6 + warm * 230 + fill * 27 + edge * 149;
-        image.data[t * 4 + 1] = 7 + warm * 175 + fill * 38 + edge * 92;
-        image.data[t * 4 + 2] = 11 + warm * 133 + fill * 61 + edge * 53;
+        image.data[t * 4] = 6 + warm * 241 + fill * 32 + edge * 182;
+        image.data[t * 4 + 1] = 8 + warm * 183 + fill * 44 + edge * 111;
+        image.data[t * 4 + 2] = 12 + warm * 133 + fill * 66 + edge * 59;
         image.data[t * 4 + 3] = 255;
       }
     }
@@ -255,28 +275,35 @@ body { margin:0; background:#060d17; display:grid; place-items:center; height:10
     c.drawImage(sprite, -r, -r, 2 * r, 2 * r);
     c.restore();
   }
-  function lane(c, W, H, cx, cy, view, atlas, offset) {
+  function lane(c, W, H, cx, cy, view, atlas, offset, far, portrait) {
     const [zero, incline, bow, scatter] = view.lane;
-    const rnd = random(view.rock[3] + 23);
-    const yAt = (t) => (zero + t * incline + t * t * bow) * H;
-    for (let j = 0; j < 12e3; j++) {
-      const t = rnd() * 1.24 - 0.62, x = offset + W * (t + 0.5);
+    const rnd = random(view.rock[3] + (far ? 23 : 47));
+    const yAt = (t, b) => (zero + t * incline + t * t * bow + b * (far ? 0.074 : 0.13) * (1 - 0.4 * t) - (portrait ? 0.1 : 0)) * H;
+    const boulderCount = far ? 338 : belt.count - 1 - 338;
+    const thickness = far ? scatter * 0.99 : scatter * 0.72;
+    const source = view.exposure ?? 1;
+    const clusters = far ? 7200 : 2350;
+    for (let j = 0; j < clusters; j++) {
+      const t = rnd() * 1.75 - 0.875, x = offset + W * (t + 0.5);
+      const width = 1 + 0.35 * sin(t * 19);
       const f = rnd() + rnd() + rnd() + rnd() - 2;
-      const y = yAt(t) + H * scatter * (f + 0.16 * sin(t * 42));
-      c.fillStyle = rnd() > 0.42 ? "#ffc489" : "#ced7f4";
-      const d = rnd() * 1.6 + 0.3;
-      c.globalAlpha = 0.06 + rnd() * 0.45;
-      c.fillRect(x, y, d + 0.35, d * 0.77);
+      const lobe = j % 3 === 0 ? 1 : 0;
+      const y = yAt(t, lobe) + H * thickness * width * (f + 0.16 * sin(t * 42));
+      c.fillStyle = rnd() > (far ? 0.32 : 0.56) ? "#a78467" : "#a2aed1";
+      const d = pow(rnd(), 2) * (far ? 0.82 : 1.39) + 0.29;
+      c.globalAlpha = (0.055 + rnd() * 0.47) * (far ? 0.81 : 1) * (source * 0.65 + 0.35);
+      c.fillRect(x, y, d * (far ? 1 : 1.45), d * 0.62);
+    }
+    for (let k = 0; k < boulderCount; k++) {
+      const t = rnd() * 1.64 - 0.82, x = offset + W * (t + 0.5);
+      const z = k / boulderCount, lobe = k % 3 === 0 ? 1 : 0;
+      const y = yAt(t, lobe) + H * thickness * (rnd() + rnd() + rnd() - 1.5) * (1 + z);
+      const r = max(1.35, H * (far ? 17e-4 + pow(z, 3) * 82e-4 : 6e-3 + pow(z, 3) * 0.026) * (0.48 + rnd()));
+      const a = Math.atan2(cy - y, cx + offset - x);
+      c.globalAlpha = (far ? 0.69 : 0.99) * (source * 0.46 + 0.54);
+      place(c, atlas[k % atlas.length], x, y, r, a + rnd() * 0.7 - 0.35);
     }
     c.globalAlpha = 1;
-    for (let k = 0; k < belt.count - 1; k++) {
-      const t = rnd() * 1.14 - 0.57, x = offset + W * (t + 0.5);
-      const z = k / belt.count;
-      const y = yAt(t) + H * scatter * (rnd() + rnd() + rnd() - 1.5) * (1 + 1.5 * z);
-      const r = max(1.9, H * (2e-3 + pow(z, 5) * 0.023 + pow(z, 44) * 0.057) * (0.5 + rnd()));
-      const a = Math.atan2(cy - y, cx + offset - x);
-      place(c, atlas[k % atlas.length], x, y, r, a + rnd() * 0.55 - 0.275);
-    }
   }
   function arrows(c, x, y, r, a, k, H) {
     c.save();
@@ -306,9 +333,9 @@ body { margin:0; background:#060d17; display:grid; place-items:center; height:10
   }
   function createField(canvas) {
     const c = canvas.getContext("2d", { alpha: false });
-    const atlas = Array.from({ length: 23 }, (_, k) => fragment(k < 10 ? 109 : 156, 140 + k * 11));
+    const atlas = Array.from({ length: 25 }, (_, k) => fragment(k < 10 ? 109 : 156, 140 + k * 11));
     let cache;
-    return function draw(view, radius, vectors) {
+    return function draw(view, radius, vectors, pass = 0) {
       if (!view) {
         cache = null;
         atlas.length = 0;
@@ -316,28 +343,36 @@ body { margin:0; background:#060d17; display:grid; place-items:center; height:10
       }
       const W = canvas.width, H = canvas.height;
       const portrait = W / H < 0.95;
-      const unit = min(H, W * 1.06), pad = Math.ceil(W * 0.07);
+      const unit = min(H, W * 1.06), pad = Math.ceil(W * 0.27), extW = W + 2 * pad;
       const [bx, by, bs, angle] = view.shadow, [fx, fy, fs, seed] = view.rock;
       const cx = W * bx, cy = H * (portrait ? 0.32 + 0.42 * (by - 0.39) : by);
       const R = bs * unit;
       if (!cache || cache.view !== view || cache.W !== W || cache.H !== H) {
-        const background = sheet(W, H), ribbon = sheet(W + 2 * pad, H);
-        sky(background, W, H, cx, cy, R, angle, seed);
-        lane(ribbon, W, H, cx, cy, view, atlas, pad);
-        const rock = fragment(min(890, max(206, Math.ceil(fs * unit * 2.45))), seed);
-        cache = { background: background.canvas, ribbon: ribbon.canvas, rock, view, W, H };
+        const background = sheet(W, H), distance = sheet(extW, H), middle2 = sheet(extW, H);
+        sky(background, W, H, cx, cy, R, angle, seed, view.exposure ?? 1);
+        lane(distance, W, H, cx, cy, view, atlas, pad, true, portrait);
+        lane(middle2, W, H, cx, cy, view, atlas, pad, false, portrait);
+        const rock = fragment(min(1040, max(365, Math.ceil(fs * unit * 2.4))), seed, true);
+        cache = { background: background.canvas, distance: distance.canvas, middle: middle2.canvas, rock, view, W, H };
       }
       const shift = (radius - view.r) / (belt.outer - belt.inner);
-      const homeX = fx * W, homeY = H * (portrait ? 0.49 + 0.35 * (fy - 0.49) : fy);
+      const { far, middle, near, depth } = cameraParallax(view.r, radius, pass);
+      const homeX = fx * W, homeY = H * (portrait ? 0.497 + 0.35 * (fy - 0.49) : fy);
       const axis = Math.atan2(homeY - cy, homeX - cx);
-      const bound = (v, limit) => vectors ? min(limit - unit * 0.28, max(unit * 0.28, v)) : v;
-      const x = bound(homeX + shift * 0.153 * unit * cos(axis), W), y = bound(homeY + shift * 0.153 * unit * sin(axis), H);
-      const size = (vectors ? min(0.133, fs) : fs) * unit * (1 - shift * 0.21);
-      const direction = Math.atan2(cy - y, cx - x);
+      const bound = (v, limit) => vectors ? min(limit - unit * 0.27, max(unit * 0.27, v)) : v;
+      const x = bound(homeX + 0.15 * shift * unit * cos(axis) + near * unit * (fx < 0.5 ? 0.85 : -0.85), W);
+      const y = bound(homeY + 0.15 * shift * unit * sin(axis) + near * 0.285 * unit, H);
+      const size = (vectors ? min(0.133, fs) : fs) * unit * depth;
+      const direction = Math.atan2(cy - homeY, cx - homeX) + 0.117 * (shift + pass);
       c.drawImage(cache.background, 0, 0);
-      c.drawImage(cache.ribbon, -pad + shift * 0.054 * W, 0);
+      c.drawImage(cache.distance, -pad - far * unit, -0.13 * far * unit, extW, H * (1 + abs(far) * 0.2));
+      c.drawImage(cache.middle, -pad - middle * unit, -0.15 * middle * unit, extW, H * (1 + abs(middle) * 0.49));
+      const nearExposure = view.exposure ?? 1;
+      c.save();
+      if (nearExposure < 0.7) c.filter = "brightness(" + nearExposure + ")";
       place(c, cache.rock, x, y, size, direction);
-      if (vectors) arrows(c, x, y, size, direction, gradient(radius), unit);
+      c.restore();
+      if (vectors) arrows(c, x, y, size, Math.atan2(cy - y, cx - x), gradient(radius), unit);
     };
   }
 
@@ -376,6 +411,8 @@ nav { margin-top:20px; gap:10px; }
 nav button { font:22px/1.2 "DejaVu Sans",sans-serif; min-width:48px; }
 nav small { min-width:72px; text-align:center; color:var(--ink); }
 .meta { width:49%; }
+#fly { border-color:#9db5c6aa; min-height:38px; padding:6px 13px; margin-left:6px; font:13px/1.4 "Noto Sans CJK SC",sans-serif; }
+#fly[aria-pressed=true] { border-color:var(--cool); color:var(--cool); }
 .panel { width:min(399px,45%); text-shadow:0 1px 5px #000; }
 .panel p { margin:7px 0 0; font-size:12px; color:#cbd4e4; }
 .sampling { justify-content:space-between; border-bottom:1px solid #e6cb9966; padding:0 0 10px; }
@@ -390,18 +427,23 @@ aside b { color:var(--gold); font-weight:500; }
  .row { gap:7px; } button { padding:8px 10px; min-height:40px; }
  header .tag { font-size:10px; letter-spacing:0; } .tag:before { display:none; }
  footer { display:block; } .meta,.panel { width:100%; }
+ #fly { margin-left:0; min-height:38px; padding:6px 8px; }
  nav { position:absolute; top:3px; right:0; margin:0; gap:5px; }
  nav button { min-width:37px; padding:5px; } nav small { min-width:48px; letter-spacing:0; }
  .meta small { font-size:10px; } .meta p { min-height:39px; font-size:13px; }
  .panel p { font-size:11px; } .panel { margin-top:5px; }
  .sampling { padding-bottom:6px; } output { font-size:20px; } label { margin-top:5px; }
 }
+@container (max-width:430px) {
+ nav { position:static; justify-content:flex-start; margin:4px 0 0; }
+ .meta p { min-height:0; } .panel { margin-top:8px; }
+}
 @container (max-height:520px) {
  .scrim { background:linear-gradient(#03071489,transparent 30%,transparent 50%, #030714df); }
  header { top:10px; } footer { display:flex; bottom:10px; }
  .meta,.panel { width:49%; } .meta p,.panel p,.tag:before { display:none; }
  .sampling { padding:0; border:none; } h1,h2 { font-size:17px; } nav { position:static; margin:5px 0 0; }
- button,nav button { min-height:34px; padding:4px 9px; }
+ button,nav button,#fly { min-height:34px; padding:4px 9px; }
  .sampling,.row,label { gap:5px; font-size:12px; } output { font-size:15px; }
 }
 `;
@@ -426,6 +468,7 @@ aside b { color:var(--gold); font-weight:500; }
         <nav aria-label="切换观测机位">
           <button type="button" aria-label="上一机位" id="prev">←</button><small id="index"></small>
           <button type="button" aria-label="下一机位" id="next">→</button>
+          <button type="button" id="fly" aria-pressed="false">掠飞</button>
         </nav>
       </div>
       <div class="panel">
@@ -446,8 +489,13 @@ aside b { color:var(--gold); font-weight:500; }
     const $ = (selector) => root.querySelector(selector);
     const area = $("main"), canvas = $("canvas"), slider = $("#r");
     const render = createField(canvas);
-    let current = 0, vectors = false, disposed = false;
-    const getState = () => ({ id: belt.id, view: current, radius: Number(slider.value), vectors, ...gradient(Number(slider.value)) });
+    let current = 0, vectors = false, disposed = false, flight = 0, frame = 0;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const stopFlight = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+    const getState = () => ({ id: belt.id, view: current, radius: Number(slider.value), vectors, flightProgress: flight, ...gradient(Number(slider.value)) });
     const paint = () => {
       if (disposed) return;
       const { radius, radial } = getState();
@@ -458,15 +506,20 @@ aside b { color:var(--gold); font-weight:500; }
           canvas.width = w;
           canvas.height = h;
         }
-        render(views[current], radius, vectors);
+        render(views[current], radius, vectors, flight);
       }
       $("#value").textContent = radius + " u";
       $("output").textContent = radial.toFixed(2) + "×";
       $("#vector").setAttribute("aria-pressed", String(vectors));
+      $("#fly").setAttribute("aria-pressed", String(flight !== 0 || frame !== 0));
+      $("#fly").textContent = frame ? "定格" : flight ? "回位" : "掠飞";
+      canvas.dataset.flight = flight.toFixed(3);
       slider.setAttribute("aria-valuetext", radius + " 游戏单位，径向潮差为外缘的 " + radial.toFixed(2) + " 倍");
-      canvas.setAttribute("aria-label", views[current].title + "，逆光碎岩与弯曲盘光" + (vectors ? "，金色拉伸和青色压缩箭头" : ""));
+      canvas.setAttribute("aria-label", views[current].title + (flight ? "，掠飞机位" : "") + "，逆光碎岩与弯曲盘光" + (vectors ? "，金色拉伸和青色压缩箭头" : ""));
     };
     const plate = (n) => {
+      stopFlight();
+      flight = 0;
       current = (n + views.length) % views.length;
       const view = views[current];
       $("#code").textContent = view.code;
@@ -481,6 +534,7 @@ aside b { color:var(--gold); font-weight:500; }
     const dispose = () => {
       if (disposed) return;
       disposed = true;
+      stopFlight();
       observer.disconnect();
       render(null);
       canvas.width = canvas.height = 0;
@@ -507,10 +561,44 @@ aside b { color:var(--gold); font-weight:500; }
       vectors = !vectors;
       paint();
     };
-    slider.oninput = paint;
+    $("#fly").onclick = () => {
+      if (frame) {
+        stopFlight();
+        paint();
+        return;
+      }
+      if (flight) {
+        flight = 0;
+        paint();
+        return;
+      }
+      if (motion.matches) {
+        flight = 0.82;
+        paint();
+        return;
+      }
+      let start;
+      const fly = (now) => {
+        start ?? (start = now);
+        const t = Math.min(1, (now - start) / 2200);
+        flight = t * t * (3 - 2 * t);
+        frame = t < 1 ? requestAnimationFrame(fly) : 0;
+        paint();
+      };
+      frame = requestAnimationFrame(fly);
+      paint();
+    };
+    slider.oninput = () => {
+      stopFlight();
+      flight = 0;
+      paint();
+    };
     let drag = null;
     canvas.onpointerdown = (e) => {
       if (!e.isPrimary || e.button !== 0) return;
+      stopFlight();
+      flight = 0;
+      paint();
       canvas.setPointerCapture(e.pointerId);
       drag = { x: e.clientX, r: Number(slider.value), id: e.pointerId };
     };

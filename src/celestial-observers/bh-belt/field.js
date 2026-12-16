@@ -1,5 +1,5 @@
 // Original, deterministic 2-D optical study. Not a Kerr ray tracer.
-import { belt, gradient } from './model.js';
+import { belt, gradient, cameraParallax } from './model.js';
 const {abs,sin,cos,exp,sqrt,min,max,pow,PI} = Math;
 const clamp = n => max(0,min(1,n));
 function random(seed) {
@@ -39,7 +39,7 @@ function strand(x,v,grain) {
   const texture=pow(.23+1.14*braided+.36*fine,3);
   return exp(-v*v*1.14)*texture+.13*exp(-abs(v)*.83);
 }
-function sky(c,W,H,cx,cy,R,angle,seed) {
+function sky(c,W,H,cx,cy,R,angle,seed,exposure) {
   const ca=cos(angle),sa=sin(angle),rnd=random(seed);
   const image=c.createImageData(W,H), pixels=image.data;
   let p=0;
@@ -52,28 +52,31 @@ function sky(c,W,H,cx,cy,R,angle,seed) {
     const cloud=fbm(t,u), dust=fbm(2*t+2.3*cloud,3*u+4*cloud);
     const filaments=pow(clamp(1-abs(cloud+.27*dust-.748)*2.44),4);
     const extinction=.19+.81*clamp((dust-.26)*2.4);
-    const emission=(8*cloud+filaments*60)*extinction;
+    const density=.63+.37*noise(t*.56,u*.73);
+    const emission=(4*cloud+filaments*37)*extinction*density;
     const visibility=clamp((r-.985)*34);
     const skyLight=emission*visibility;
     const grain=rnd()-.5;
-    const near=1/(1+ax*ax*.094);
-    const speed=1.04-.54*x/(1+ax);
+    const near=1/(1+ax*ax*ax*ax*.040);
+    const speed=1.08-.62*x/(1+ax);
     // Continue the arch into each wing with matching value and slope.
     const rearY=ax<1.08 ? sqrt(1.29-x*x*.91)+.065 : .108+.435/(1+4.73*(ax-1.08));
-    const v=(y+rearY)/(.154+.052*ax);
+    const v=(y+rearY)/(.117+.039*ax);
     const rear=strand(x,v,0)*clamp(1.4-ax*.22);
     const bottom=strand(x,(y+.065-sqrt(max(0,1.078-x*x*.73)))/(.064+.018*ax),3)*clamp((1.25-ax)*10);
-    const ring=exp(-abs(r-1)*min(R*.82,148))*1.25+.13*exp(-abs(r-1.02)*16);
-    const forward=(y-.16-.12*exp(-x*x*.76))/(.105+.042*ax);
+    const ring=exp(-abs(r-1)*min(R*.77,148))*(.53+.47*speed)
+      +.09*exp(-abs(r-1.02)*29);
+    const forward=(y-.14-.094*exp(-x*x*.76))/(.069+.033*ax);
     const disk=strand(x,forward,5.1);
     const flux=(disk*1.24+(rear*1.12+bottom*.82)*visibility)*speed*near+ring;
-    const haze=near*speed*(.26*exp(-1.69*abs(y))+.29*exp(-1.92*abs(r-1.22)))*visibility;
+    const haze=near*speed*(.118*exp(-2.6*abs(y))+.16*exp(-2.7*abs(r-1.22)))*visibility;
     const hazeTop=haze*(.9+.45*dust);
-    const amber=flux+hazeTop, warmth=clamp(.6+x*.2);
+    const amber=(flux+hazeTop)*exposure, warmth=clamp(.47+x*.18);
+    const hot=clamp((amber-1.04)*.36);
     const floor=grain*(1.4+skyLight*.107);
     pixels[p++]=2+floor+skyLight*.65+251*(1-exp(-amber*1.9));
-    pixels[p++]=3+floor+skyLight*.92+247*(1-exp(-amber*(1.02-warmth*.33)));
-    pixels[p++]=7+floor+skyLight*1.53+238*(1-exp(-amber*(.78-warmth*.55)));
+    pixels[p++]=3+floor+skyLight*.92+247*(1-exp(-amber*(1.08-warmth*.29+hot*.48)));
+    pixels[p++]=7+floor+skyLight*1.53+238*(1-exp(-amber*(.77-warmth*.55+hot*.63)));
     pixels[p++]=255;
   }
   c.putImageData(image,0,0);
@@ -100,7 +103,7 @@ function sky(c,W,H,cx,cy,R,angle,seed) {
 // A local orthographic height field per fragment. Angular distortion is
 // anchored to the body. Crater rims, self-shadow and the normal map all
 // sample the same height field, including on the small debris sprites.
-function fragment(size, seed) {
+function fragment(size, seed, hero=false) {
   const c=sheet(size,size), image=c.createImageData(size,size);
   const heights=new Float32Array(size*size);
   const rnd=random(seed), phase=rnd()*PI*2;
@@ -114,16 +117,21 @@ function fragment(size, seed) {
     const rough=fbm(u*3+seed,v*3);
     const shape=.704+min(1,1.62*radial)*(.085*cos(3*theta+phase)+.073*sin(5*theta+seed)
       +.047*sin(9*theta+seed)+.034*cos(11*theta+phase));
-    const skin=shape-radial+.39*(rough-.5);
+    const scar=.034*sin(14*u+7.5*v)+.028*cos(21*u-9*v);
+    const skin=shape-radial+.39*(rough-.5)+scar;
     if (skin<=0)continue;
     const crag=abs(fbm(u*17+seed,v*21+2*rough)-.45);
     const fold=abs(noise(7*u+seed+rough,9*v)-.56);
-    heights[y*size+x]=.08+.78*sqrt(skin)+.078*fold+.139*crag+.016*(noise(u*81,v*88)-.5);
+    const base=.08+.79*sqrt(skin);
+    const foldV=v+.38*u+.24*(rough-.53);
+    const rift=hero ? .073*exp(-abs(foldV+.046)*17)*clamp((rough-.25)*3.15):0;
+    const strata=hero ? .024*(noise(8*u+seed,27*foldV)-.5):0;
+    heights[y*size+x]=base+strata-rift+.062*fold+.119*crag+.013*(noise(u*81,v*88)-.5);
   }
   const impacts=size<70?16:246;
   for(let k=0;k<impacts;k++){
-    const cx=k===0?mid*1.39:rnd()*size,cy=k===0?mid*.9:rnd()*size;
-    const radius=(k===0?.168:.009+.119*pow(rnd(),6))*mid;
+    const cx=k===0?mid*1.38:rnd()*size,cy=k===0?mid*.765:rnd()*size;
+    const radius=(k===0?(hero?.205:.128):.009+.106*pow(rnd(),6))*mid;
     if(radius<1.2)continue;
     const d=radius*1.4;
     for(let j=max(1,Math.floor(cy-d));j<min(size-1,cy+d);j++){
@@ -131,7 +139,7 @@ function fragment(size, seed) {
         const t=j*size+i;
         if(!heights[t])continue;
         const q=((i-cx)**2+1.32*(j-cy)**2)/radius**2;
-        heights[t]+=radius/mid*(.156*exp(-18*(q-.93)**2)-.39*max(0,1-q)**2);
+        heights[t]+=radius/mid*(.226*exp(-18*(q-.93)**2)-.42*max(0,1-q)**2);
       }
     }
   }
@@ -140,7 +148,7 @@ function fragment(size, seed) {
     let horizon=0;
     for(let x=size-2;x>=1;x--){
       const t=y*size+x, h=heights[t];
-      horizon-=.26/mid;
+      horizon-=.17/mid;
       if(!h)continue;
       const nx=.5*mid*(heights[t-1]-heights[t+1]);
       const ny=.5*mid*(heights[t-size]-heights[t+size]);
@@ -148,12 +156,12 @@ function fragment(size, seed) {
       const terrain=.68+.49*noise(x/mid*26,y/mid*32)+.34*(rnd()-.5);
       const shadow=clamp(1+(h-horizon)*mid*.59);
       horizon=max(h,horizon);
-      const warm=terrain*clamp((nx-.126)*nz)*(.067+.933*shadow);
-      const fill=terrain*clamp((-nx-.43*ny+.19)*nz)*(.25+.75*h);
+      const warm=terrain*clamp((nx-.34)*nz)*(.046+.954*shadow);
+      const fill=terrain*clamp((-nx-.58*ny+.16)*nz)*(.31+.69*h);
       const edge=heights[t+1]===0||heights[t+2]===0 ? clamp((x-mid*.66)/mid) : 0;
-      image.data[t*4]=6+warm*230+fill*27+edge*149;
-      image.data[t*4+1]=7+warm*175+fill*38+edge*92;
-      image.data[t*4+2]=11+warm*133+fill*61+edge*53;
+      image.data[t*4]=6+warm*241+fill*32+edge*182;
+      image.data[t*4+1]=8+warm*183+fill*44+edge*111;
+      image.data[t*4+2]=12+warm*133+fill*66+edge*59;
       image.data[t*4+3]=255;
     }
   }
@@ -168,29 +176,37 @@ function place(c,sprite,x,y,r,angle){
   c.restore();
 }
 
-function lane(c,W,H,cx,cy,view,atlas,offset) {
+// Each plane is an extended, cached image. Distant silhouettes, two
+// offset midground lanes and the reference boulder project independently.
+function lane(c,W,H,cx,cy,view,atlas,offset,far,portrait) {
   const [zero,incline,bow,scatter]=view.lane;
-  const rnd=random(view.rock[3]+23);
-  const yAt=t=>(zero+t*incline+t*t*bow)*H;
-  // Fine dust is not counted among the catalog's 420 solid bodies.
-  for(let j=0;j<12000;j++){
-    const t=rnd()*1.24-.62, x=offset+W*(t+.5);
+  const rnd=random(view.rock[3]+(far?23:47));
+  const yAt=(t,b)=>(zero+t*incline+t*t*bow+b*(far?.074:.13)*(1-.40*t)-(portrait?.1:0))*H;
+  const boulderCount=far?338:belt.count-1-338;
+  const thickness=far?scatter*.99:scatter*.72;
+  const source=view.exposure??1;
+  const clusters=far?7200:2350;
+  for(let j=0;j<clusters;j++){
+    const t=rnd()*1.75-.875, x=offset+W*(t+.5);
+    const width=1+.35*sin(t*19);
     const f=rnd()+rnd()+rnd()+rnd()-2;
-    const y=yAt(t)+H*scatter*(f+.16*sin(t*42));
-    c.fillStyle=rnd()>.42?'#ffc489':'#ced7f4';
-    const d=rnd()*1.6+.3;
-    c.globalAlpha=.06+rnd()*.45;
-    c.fillRect(x,y,d+.35,d*.77);
+    const lobe=j%3===0?1:0;
+    const y=yAt(t,lobe)+H*thickness*width*(f+.16*sin(t*42));
+    c.fillStyle=rnd()>(far?.32:.56)?'#a78467':'#a2aed1';
+    const d=pow(rnd(),2)*(far?.82:1.39)+.29;
+    c.globalAlpha=(.055+rnd()*.47)*(far?.81:1)*(source*.65+.35);
+    c.fillRect(x,y,d*(far?1:1.45),d*.62);
+  }
+  for(let k=0;k<boulderCount;k++){
+    const t=rnd()*1.64-.82, x=offset+W*(t+.5);
+    const z=k/boulderCount, lobe=k%3===0?1:0;
+    const y=yAt(t,lobe)+H*thickness*(rnd()+rnd()+rnd()-1.5)*(1+z);
+    const r=max(1.35,H*(far ? .0017+pow(z,3)*.0082 : .006+pow(z,3)*.026)*(.48+rnd()));
+    const a=Math.atan2(cy-y,cx+offset-x);
+    c.globalAlpha=(far?.69:.99)*(source*.46+.54);
+    place(c,atlas[k%atlas.length],x,y,r,a+rnd()*.7-.35);
   }
   c.globalAlpha=1;
-  for(let k=0;k<belt.count-1;k++){
-    const t=rnd()*1.14-.57, x=offset+W*(t+.5);
-    const z=k/belt.count;
-    const y=yAt(t)+H*scatter*(rnd()+rnd()+rnd()-1.5)*(1+1.5*z);
-    const r=max(1.9,H*(.002+pow(z,5)*.023+pow(z,44)*.057)*(.5+rnd()));
-    const a=Math.atan2(cy-y,cx+offset-x);
-    place(c,atlas[k%atlas.length],x,y,r,a+rnd()*.55-.275);
-  }
 }
 
 function arrows(c,x,y,r,a,k,H) {
@@ -212,37 +228,48 @@ function arrows(c,x,y,r,a,k,H) {
   c.restore();
 }
 
-// Only plate/size changes rebuild static depths. Slider movement and
-// toggles composite the two cached depths and relight the focal orientation.
+// The renderer never regenerates optical or rock assets per animation
+// frame. Only position, scale, occlusion and arrow geometry change.
 export function createField(canvas) {
   const c=canvas.getContext('2d',{alpha:false});
-  const atlas=Array.from({length:23},(_,k)=>fragment(k<10?109:156,140+k*11));
+  const atlas=Array.from({length:25},(_,k)=>fragment(k<10?109:156,140+k*11));
   let cache;
-  return function draw(view,radius,vectors) {
+  return function draw(view,radius,vectors,pass=0) {
     if (!view) { cache=null; atlas.length=0; return; }
     const W=canvas.width,H=canvas.height;
     const portrait=W/H<.95;
-    const unit=min(H,W*1.06), pad=Math.ceil(W*.07);
+    const unit=min(H,W*1.06), pad=Math.ceil(W*.27), extW=W+2*pad;
     const [bx,by,bs,angle]=view.shadow, [fx,fy,fs,seed]=view.rock;
     const cx=W*bx,cy=H*(portrait?.32+.42*(by-.39):by);
     const R=bs*unit;
     if(!cache||cache.view!==view||cache.W!==W||cache.H!==H){
-      const background=sheet(W,H), ribbon=sheet(W+2*pad,H);
-      sky(background,W,H,cx,cy,R,angle,seed);
-      lane(ribbon,W,H,cx,cy,view,atlas,pad);
-      const rock=fragment(min(890,max(206,Math.ceil(fs*unit*2.45))),seed);
-      cache={background:background.canvas,ribbon:ribbon.canvas,rock,view,W,H};
+      const background=sheet(W,H), distance=sheet(extW,H), middle=sheet(extW,H);
+      sky(background,W,H,cx,cy,R,angle,seed,view.exposure??1);
+      lane(distance,W,H,cx,cy,view,atlas,pad,true,portrait);
+      lane(middle,W,H,cx,cy,view,atlas,pad,false,portrait);
+      const rock=fragment(min(1040,max(365,Math.ceil(fs*unit*2.4))),seed,true);
+      cache={background:background.canvas,distance:distance.canvas,middle:middle.canvas,rock,view,W,H};
     }
     const shift=(radius-view.r)/(belt.outer-belt.inner);
-    const homeX=fx*W, homeY=H*(portrait?.49+.35*(fy-.49):fy);
+    const {far,middle,near,depth}=cameraParallax(view.r,radius,pass);
+    const homeX=fx*W, homeY=H*(portrait?.497+.35*(fy-.49):fy);
     const axis=Math.atan2(homeY-cy,homeX-cx);
-    const bound=(v,limit)=>vectors ? min(limit-unit*.28,max(unit*.28,v)) : v;
-    const x=bound(homeX+shift*.153*unit*cos(axis),W), y=bound(homeY+shift*.153*unit*sin(axis),H);
-    const size=(vectors?min(.133,fs):fs)*unit*(1-shift*.21);
-    const direction=Math.atan2(cy-y,cx-x);
+    const bound=(v,limit)=>vectors ? min(limit-unit*.27,max(unit*.27,v)) : v;
+    const x=bound(homeX+.15*shift*unit*cos(axis)+near*unit*(fx<.5?.85:-.85),W);
+    const y=bound(homeY+.15*shift*unit*sin(axis)+near*.285*unit,H);
+    const size=(vectors?min(.133,fs):fs)*unit*depth;
+    // The sunward rim remains near +x in rock space; slight viewpoint shift
+    // does not spin the rock to follow the camera.
+    const direction=Math.atan2(cy-homeY,cx-homeX)+.117*(shift+pass);
     c.drawImage(cache.background,0,0);
-    c.drawImage(cache.ribbon,-pad+shift*.054*W,0);
+    c.drawImage(cache.distance,-pad-far*unit,-.13*far*unit,extW,H*(1+abs(far)*.20));
+    c.drawImage(cache.middle,-pad-middle*unit,-.15*middle*unit,extW,H*(1+abs(middle)*.49));
+    const nearExposure=view.exposure??1;
+    c.save();
+    // Darken only the rock, not the HUD or the instrument ratios.
+    if(nearExposure<.7)c.filter='brightness('+nearExposure+')';
     place(c,cache.rock,x,y,size,direction);
-    if (vectors) arrows(c,x,y,size,direction,gradient(radius),unit);
+    c.restore();
+    if(vectors) arrows(c,x,y,size,Math.atan2(cy-y,cx-x),gradient(radius),unit);
   };
 }

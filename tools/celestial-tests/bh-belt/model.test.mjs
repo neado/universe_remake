@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {STAR_SYSTEMS} from '../../../src/explore/explore-systems-catalog.js';
-import {belt,views,gradient} from '../../../src/celestial-observers/bh-belt/model.js';
+import {belt,views,gradient,cameraParallax} from '../../../src/celestial-observers/bh-belt/model.js';
 
 test('one deep-approach target and matching catalog radii, identity and count',async()=>{
   const {targets}=JSON.parse(await readFile('coordination/targets.json','utf8'));
@@ -39,5 +39,19 @@ test('eight independent optical plates, both endpoints and unique terrain seeds'
   for (const [i,v] of views.entries()) {
     if(i)assert(v.r<views[i-1].r);
     assert([v.r,...v.shadow,...v.lane,...v.rock].every(Number.isFinite));
+  }
+});
+
+test('parallax recedes by depth, a flyby does not change the model reading',()=>{
+  for(const view of views) {
+    const rest=cameraParallax(view.r,view.r);
+    assert.equal(rest.far,0);
+    assert.equal(rest.middle,0);
+    assert.equal(rest.near,0);
+    assert.equal(rest.depth,1);
+    const pass=cameraParallax(view.r,view.r,.82);
+    assert(pass.near>pass.middle*3 && pass.middle>pass.far*4 && pass.far>0 && pass.depth>1);
+    const low=cameraParallax(view.r,680);
+    assert(low.near<=0 && low.depth>=.72);
   }
 });

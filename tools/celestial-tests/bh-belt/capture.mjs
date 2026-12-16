@@ -52,6 +52,41 @@ await exercise('docs/celestial/bh-belt/evidence/bh-belt.html','component',async 
   assert.equal(await page.evaluate(()=>document.activeElement.id),'enter');
   await page.locator('#enter').click();
   await verify(page,0);
+  const skyBefore=await page.locator('canvas').evaluate(c=>c.toDataURL());
+  // Reduced motion renders a still; measurement stays at the same range.
+  await page.locator('#fly').click();
+  assert.equal(await page.locator('canvas').getAttribute('data-flight'),'0.820');
+  assert.notEqual(await page.locator('canvas').evaluate(c=>c.toDataURL()),skyBefore);
+  await verify(page,0);
+  await page.locator('#fly').click();
+  assert.equal(await page.locator('canvas').getAttribute('data-flight'),'0.000');
+
+  // A genuine frozen frame caught during normal playback, not a simulated
+  // capture-only camera. Use the same route and user controls.
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.locator('#fly').click();
+  await page.waitForFunction(()=>{
+    const canvas=document.querySelector('#root > div').shadowRoot.querySelector('canvas');
+    return Number(canvas.dataset.flight)>.46;
+  });
+  await page.getByRole('button',{name:'定格',exact:true}).click();
+  const phase=Number(await page.locator('canvas').getAttribute('data-flight'));
+  assert(phase>.46&&phase<.93,`expected a mid-flight hold, got ${phase}`);
+  await verify(page,0);
+  const frozen=await page.locator('canvas').evaluate(c=>c.toDataURL());
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  assert.equal(await page.locator('canvas').evaluate(c=>c.toDataURL()),frozen);
+  assert.notEqual(frozen,skyBefore);
+  const flyby=await record(page,'09-flyby',{title:'外缘巡弋 · 掠飞定格',r:920,phase,vectors:false});
+  assert.notEqual(flyby.sha256,metadata.steps[0].sha256);
+  await page.locator('#fly').click();
+  assert.equal(await page.locator('canvas').evaluate(c=>c.toDataURL()),skyBefore);
+  // View changes and disposal keep a live RAF from mutating the new view.
+  await page.locator('#fly').click();
+  await page.locator('#next').click();
+  await verify(page,1);
+  assert.equal(await page.locator('canvas').getAttribute('data-flight'),'0.000');
+  await page.locator('#fly').click();
   await page.locator('#exit').click();
   assert(await page.locator('#enter').isVisible());
   await page.close();
@@ -61,6 +96,9 @@ await exercise('docs/celestial/bh-belt/evidence/bh-belt.html','component',async 
   await verify(mobile,7);
   await mobile.locator('#vector').tap();
   assert.equal(await mobile.locator('#vector').getAttribute('aria-pressed'),'false');
+  await mobile.locator('#fly').tap();
+  assert.equal(await mobile.locator('canvas').getAttribute('data-flight'),'0.820');
+  assert.equal(await mobile.locator('#r').inputValue(),'680');
   await mobile.screenshot({path:process.env.OUTPUT+'/portrait-check.png'});
   await mobile.setViewportSize({width:844,height:390});
   await mobile.locator('#next').tap();
@@ -68,5 +106,5 @@ await exercise('docs/celestial/bh-belt/evidence/bh-belt.html','component',async 
   await mobile.screenshot({path:process.env.OUTPUT+'/landscape-check.png'});
   await mobile.locator('#exit').tap();
   assert.equal(await mobile.locator('canvas').count(),0);
-  metadata.controls=['arrow-key','previous','next','wrap','drag','range','vectors','source','Escape','focus','reentry','exit','touch emulation','resize'];
+  metadata.controls=['arrow-key','previous','next','wrap','drag','range','vectors','source','Escape','focus','reentry','exit','touch emulation','resize','reduced-motion still','flyby via animation','mid-flight hold','reset','change station/exit while flying'];
 });
