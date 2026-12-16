@@ -1,0 +1,526 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>船底座长尾冰彗星 | 组件渲染</title>
+<body style="margin:0;background:#030713"><button>进入观测</button><script>(() => {
+  // src/celestial-observers/car-comet/model.js
+  var ID = "car-comet";
+  var ROUTE = "deep-approach:car-comet";
+  var NAME = "船底座长尾冰彗星";
+  var SIGHTS = [
+    ["fan", "双尾", "TWIN TAILS", "旋转视线，找出两尾叠在一起的角度。"],
+    ["plasma", "离子尾", "ION FILAMENTS", "背星方向的流丝怎样弯折？调整扰动，比较形态。"],
+    ["dust", "尘埃尾", "DUST SHEET", "暖白尘粒散射星光。切换视角，观察扇面如何收窄。"],
+    ["coma", "彗发", "INNER COMA", "靠近彗核，观察迎光侧的扇形射流。"],
+    ["nucleus", "彗核", "BILOBATE CORE", "改变光照，分辨颈部地形与背光处的阴影。"],
+    ["vent", "喷口", "VENT RIDGE", "追踪亮脊上方的尘束。喷口位置和地形为虚构。"]
+  ];
+  var radians = (angle) => angle * Math.PI / 180;
+  function section(inclination, station) {
+    if (!Number.isFinite(station) || Math.abs(inclination) > 90 || !(station >= 0 && station <= 100) || !Number.isFinite(inclination))
+      throw new RangeError("Outside model");
+    const u = station / 100;
+    const k = 0.57 * Math.sin(radians(inclination));
+    return { u, k, offset: k * u * u, opening: Math.atan(k * u) * 180 / Math.PI };
+  }
+  function camera(w, h, { sight, inclination, station }) {
+    const cut = section(inclination, station), m = Math.sin(radians(inclination));
+    const s = Math.min(w, h * 1.9), wide = w > h;
+    const [x, y, length, angle, radius] = [
+      [wide ? 0.207 : 0.13, 0.485 + 0.064 * m, 0.82, -0.32 * m, 4e-3],
+      [-0.08, 0.598, 1.24, -0.215, 0],
+      [-0.075, 0.58, 1.26, -0.52 * m, 0],
+      [0.43, 0.535, 4, -0.28, 0.053],
+      [0.53, 0.478, 7, -0.45, 0.202],
+      [0.91, 0.31, 11, -0.16, 0.5]
+    ][sight];
+    const lengthPx = s * length;
+    const c = Math.cos(angle), d = Math.sin(angle);
+    const px = w * 0.5 + s * (x - 0.5), py = h * y;
+    return { cut, m, r: s * radius, c, d, px, py, lengthPx, point: (u, v) => [
+      px + lengthPx * (u * c - v * d),
+      py + lengthPx * (v * c + u * d)
+    ] };
+  }
+
+  // src/celestial-observers/car-comet/render.js
+  function random(seed) {
+    let state = seed;
+    return () => (state = Math.imul(state, 1664525) + 1013904223 >>> 0) / 4294967296;
+  }
+  var next = random(9147);
+  var lattice = Float32Array.from({ length: 65536 }, () => next());
+  function noise(x, y) {
+    const i = Math.floor(x), j = Math.floor(y);
+    const a = i & 255, b = i + 1 & 255, k = (j & 255) << 8, l = (j + 1 & 255) << 8;
+    let u = x - i, v = y - j;
+    u *= u * (3 - 2 * u);
+    v *= v * (3 - 2 * v);
+    return (lattice[a + k] * (1 - u) + lattice[b + k] * u) * (1 - v) + (lattice[a + l] * (1 - u) + lattice[b + l] * u) * v;
+  }
+  function cloud(x, y, levels = 5) {
+    let value = 0, a = 0.54;
+    for (let i = 0; i < levels; i++) {
+      value += a * noise(x, y);
+      const z = x;
+      x = 1.72 * x + 1.17 * y + 27.19;
+      y = 1.72 * y - 1.17 * z + 6.8;
+      a *= 0.49;
+    }
+    return value;
+  }
+  var sq = (x) => x * x;
+  var bell = (x) => Math.exp(-x * x);
+  var clip = (t) => Math.max(0, Math.min(1, t));
+  var curve = (t) => 255 * (1 - Math.exp(-Math.max(0, t) / 255));
+  function glow(g, x, y, r, color) {
+    const grad = g.createRadialGradient(x, y, 0, x, y, r);
+    grad.addColorStop(0, color);
+    grad.addColorStop(1, "transparent");
+    g.fillStyle = grad;
+    g.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  function sky(g, w, h) {
+    const grainSource = random(583);
+    const field = g.createImageData(w, h), pixels = field.data;
+    for (let y = 0, n = 0; y < h; y++) for (let x = 0; x < w; x++, n += 4) {
+      const u = x / w, v = y / h;
+      const a = cloud(4 * u, 2.7 * v), b = cloud(9 * u + 1.5 * a, 5 * v + 0.6 * a);
+      const lane = v - 0.6 * u - 0.21 + 0.46 * (a - 0.5);
+      const mist = bell(lane / 0.26) * sq(Math.max(0, b - 0.2)) * 6;
+      const dark = bell((lane + 0.09 + 0.13 * (b - 0.5)) / 0.046);
+      const warm = bell((u - 0.25) / 0.37);
+      const dust = mist * (1 - 0.87 * dark);
+      const grain = (grainSource() - 0.5) * 3;
+      pixels[n] = 2 + grain + (8 + 13 * warm) * dust;
+      pixels[n + 1] = 6 + grain + (13 - 6 * warm) * dust;
+      pixels[n + 2] = 16 + grain + (27 - 14 * warm) * dust;
+      pixels[n + 3] = 255;
+    }
+    g.putImageData(field, 0, 0);
+    g.globalCompositeOperation = "lighter";
+    const rnd = random(30908), s = w / 1440;
+    for (let i = 0; i < 6150; i++) {
+      const x = rnd() * w, y = rnd() * h, b = Math.pow(rnd(), 7);
+      const size = (0.48 + 1.36 * b) * s;
+      const rgb = rnd() > 0.69 ? "255,214,163" : "170,211,255";
+      if (b > 0.87) glow(g, x, y, size * 4, "rgba(" + rgb + "," + (0.11 + b * 0.13) + ")");
+      if (b > 0.983) {
+        glow(g, x, y, size * 7, "rgba(" + rgb + ",.16)");
+        g.fillStyle = "rgba(" + rgb + ",.26)";
+        g.fillRect(x - size * 3, y - 0.33, size * 6, 0.66);
+        g.fillRect(x - 0.33, y - size * 4, 0.66, size * 8);
+      }
+      g.fillStyle = "rgba(" + rgb + "," + (0.15 + b * 0.82) + ")";
+      g.fillRect(x - size * 0.5, y - size * 0.5, size, size);
+    }
+    g.globalCompositeOperation = "source-over";
+  }
+  function relief(x, y) {
+    const plates = cloud(x * 5, y * 5), scar = cloud(x * 13, y * 13, 6);
+    const i = x + 0.097 * (plates - 0.5), j = y + 0.13 * (scar - 0.5);
+    const a = 1 - sq((i + 0.405) / 0.67) - sq((j - 0.125) / 0.72);
+    const b = 1 - sq((i - 0.493) / 0.59) - sq((j + 0.19) / 0.524);
+    const c = 1 - sq((i - 0.05) / 0.54) - sq((j + 0.065) / 0.392);
+    const envelope = Math.max(0.49 * a, 0.31 * b, 0.16 * c) + 0.205 * (plates - 0.49) + 0.046 * (scar - 0.5);
+    if (envelope <= 0) return -2;
+    const pits = Math.max(0, 0.39 - scar);
+    const strata = Math.abs(Math.sin(39 * (Math.sqrt(envelope) + i * 0.41 + plates * 0.39)));
+    return Math.sqrt(envelope) + 0.087 * (scar - 0.5) - pits * 0.32 + 0.018 * strata;
+  }
+  function rock(pixels, w, h, cam, phase) {
+    const { r, c, d, px, py } = cam;
+    const { cos, sin, sqrt, max } = Math;
+    const alt = radians(phase), slope = Math.tan(alt);
+    const x0 = max(0, Math.floor(px - 1.42 * r)), x1 = Math.min(w, Math.ceil(px + 1.42 * r));
+    const y0 = max(0, Math.floor(py - 1.42 * r)), y1 = Math.min(h, Math.ceil(py + 1.42 * r));
+    const z = new Float32Array(w * h).fill(-2);
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+      const a = (x - px) / r, b = (y - py) / r;
+      z[y * w + x] = relief(c * a + d * b, c * b - d * a);
+    }
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+      const i = y * w + x, h0 = z[i];
+      if (h0 < 0) continue;
+      const dx = (z[i + 1] ?? h0) - h0, dy = (z[i + w] ?? h0) - h0;
+      const nx = dx * r, ny = dy * r;
+      const lambert = max(0, ((nx * c + ny * d) * cos(alt) + sin(alt)) / sqrt(1 + nx * nx + ny * ny));
+      let light = lambert;
+      if (light > 0) for (let a = 2; a < 2.5 * r; a = a * 1.18 + 0.52) {
+        const xx = Math.round(x - c * a), yy = Math.round(y - d * a);
+        if (xx < 0 || yy < 0 || xx >= w || yy >= h) break;
+        if (z[yy * w + xx] > h0 + slope * a / r + 2e-3) {
+          light *= 0.045;
+          break;
+        }
+      }
+      const u = ((x - px) * c + (y - py) * d) / r, v = ((y - py) * c - (x - px) * d) / r;
+      const flecks = cloud(u * 56, v * 56, 4);
+      const frost = clip((noise(u * 6, v * 6) + 0.96 * flecks - 1.27) * 4);
+      const ambience = (0.22 + 0.78 * h0) * (0.45 + 0.83 * flecks);
+      const luminance = light * (0.48 + 0.75 * flecks + 0.68 * frost);
+      pixels[4 * i] = 3 + ambience * 9 + 202 * luminance;
+      pixels[4 * i + 1] = 7 + ambience * 17 + (186 + 20 * frost) * luminance;
+      pixels[4 * i + 2] = 13 + ambience * 29 + (167 + 65 * frost) * luminance;
+    }
+  }
+  function gas(g, w, h, cam, state) {
+    const { c, d, px, py, lengthPx: L, cut, m, r } = cam;
+    const block = g.getImageData(0, 0, w, h), p = block.data;
+    const near = state.sight >= 3;
+    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
+      const u = (c * (x - px) + d * (y - py)) / L, v = (c * (y - py) - d * (x - px)) / L;
+      let ions = 0, dust = 0, halo = 0, jet = 0;
+      if (!near) {
+        const t = Math.max(1e-4, u), dist = Math.hypot(u, v);
+        const on = clip(1 + u / 0.016) * clip((1.23 - u) * 2.1);
+        if (on && state.sight !== 2) {
+          const width = 6e-3 + 0.038 * t;
+          const z = v / width;
+          const wave = state.ripple / 60 * (0.62 * (cloud(13 * t, z * 0.22) - 0.5) + 0.13 * Math.sin(38 * t + 1.2 * z));
+          const fil = z - wave;
+          const veins = cloud(t * 7, fil * 13 + 4 * noise(t * 12, fil * 2));
+          const braid = cloud(t * 12, fil * 3 + t * 5);
+          const field = 0.12 * bell(z * 0.37) + bell(fil * 0.76) * (0.19 + 4 * sq(veins) * braid) + 0.87 * bell((fil + 0.14) * 4) + 0.84 * bell((fil - 0.26) * 5);
+          ions = on * field * (1.1 - 0.57 * t) * (0.82 + 0.43 * noise(29 * t, z)) * (state.sight === 1 ? 1.45 : 1);
+        }
+        if (on && state.sight !== 1) {
+          const width = 9e-3 + t * (0.035 + 0.088 * Math.abs(m));
+          const z = (v - cut.k * t * t) / width;
+          const grain = cloud(7 * t, z * 3);
+          const shell = z + 0.24 * (grain - 0.5);
+          const stream = cloud(4 * t, shell * 15 + 2 * t);
+          const bands = 0.93 * bell(shell) + 0.31 * bell(4 * (shell - 0.59)) + 0.24 * bell(5 * (shell + 0.94));
+          dust = on * bands * (0.45 + 2.2 * grain * stream) * (0.98 - 0.47 * t) * (state.sight === 2 ? 1.39 : 1);
+        }
+        halo = (state.sight === 0 ? 1 : 0) * (0.22 * bell(dist / 0.151) + 1.72 * bell(dist / 0.04) + 4.5 * bell(dist / 0.01));
+      } else {
+        const a = u * L / r, b = v * L / r, dist = Math.hypot(a, b);
+        const theta = Math.atan2(b, -a);
+        const structure = cloud(0.8 * a, 0.8 * b);
+        const fall = 1 / (0.67 + 0.23 * dist + 0.012 * dist * dist);
+        const ripple = 0.072 * Math.cos(6 * dist + 3 * theta + 2 * structure);
+        const exposure = state.sight === 3 ? 0.86 : 0.52;
+        halo = (0.37 + 0.65 * structure + ripple) * fall * exposure;
+        const angle = theta + 0.035 * (structure - 0.5) + 0.021 * dist;
+        const strands = cloud(angle * 52, dist * 0.68, 5);
+        jet = (bell((angle - 0.21) * 12) + 0.64 * bell((angle - 0.34) * 27) + 0.55 * bell((angle + 0.6) * 8) + 0.47 * bell((angle - 0.76) * 14) + 0.28 * bell((angle + 0.09) * 9)) * (0.14 + 3.4 * strands * strands) * fall;
+        dust = fall * (0.17 + 0.23 * structure) * exposure;
+        ions = clip(a) * bell((b - 0.14 * a) / (1.1 + 0.36 * a)) * fall * (0.35 + 0.44 * structure) * exposure;
+      }
+      const ice = jet * 164, neutral = dust * 168;
+      p[i] = curve(p[i] + ions * 36 + neutral + halo * 64 + ice);
+      p[i + 1] = curve(p[i + 1] + ions * 140 + neutral * 0.79 + halo * 205 + ice * 1.34);
+      p[i + 2] = curve(p[i + 2] + ions * 375 + neutral * 0.53 + halo * 271 + ice * 1.6);
+    }
+    if (near) rock(p, w, h, cam, state.phase);
+    g.putImageData(block, 0, 0);
+  }
+  function grains(g, w, h, cam, sight) {
+    const rnd = random(840), s = Math.min(w / 1400, h / 780);
+    const near = sight >= 3;
+    g.globalCompositeOperation = "lighter";
+    if (sight === 0) {
+      const { px, py } = cam;
+      glow(g, px, py, 0.13 * w, "rgba(83,219,188,.29)");
+      glow(g, px, py, 0.023 * w, "rgba(190,255,255,.9)");
+    }
+    if (sight !== 1) for (let i = 0; i < (near ? 980 : 4e3); i++) {
+      const u = rnd() * 1.13;
+      let x, y;
+      if (near) {
+        x = rnd() * w;
+        y = rnd() * h;
+        if (Math.hypot(x - cam.px, y - cam.py) < cam.r * 1.14) continue;
+      } else {
+        const v = cam.cut.k * u * u + (rnd() + rnd() + rnd() - 1.5) * (0.047 + 0.26 * Math.abs(cam.m)) * u;
+        [x, y] = cam.point(u, v);
+      }
+      const size = (0.45 + Math.pow(rnd(), 9) * (near ? 4 : 1.55)) * s;
+      const alpha = 0.1 + 0.59 * rnd();
+      g.fillStyle = near ? "rgba(177,227,255," + alpha + ")" : "rgba(245,189,142," + alpha + ")";
+      if (size > 1.65) {
+        g.beginPath();
+        g.arc(x, y, 0.47 * size, 0, 2 * Math.PI);
+        g.fill();
+      } else g.fillRect(x, y, size, size * 0.84);
+      if (size > 2.2 * s) glow(g, x, y, size * 3, "rgba(165,206,244,.17)");
+    }
+    g.globalCompositeOperation = "source-over";
+  }
+  function createRenderer(canvas) {
+    const g = canvas.getContext("2d", { alpha: false, willReadFrequently: true });
+    const backgrounds = [];
+    return function render(w, h, state) {
+      const slot = w <= 470 ? 0 : 1;
+      let background = backgrounds[slot];
+      if (!background || background.width !== w || background.height !== h) {
+        background = backgrounds[slot] = document.createElement("canvas");
+        background.width = w;
+        background.height = h;
+        sky(background.getContext("2d"), w, h);
+      }
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      g.drawImage(background, 0, 0);
+      const cam = camera(w, h, state);
+      gas(g, w, h, cam, state);
+      grains(g, w, h, cam, state.sight);
+    };
+  }
+
+  // src/celestial-observers/car-comet/style.js
+  var style = `
+:host{display:block;position:absolute;inset:0;background:#030613;color:#f3faff;container-type:size;overflow:hidden;isolation:isolate;--ice:#80e2ff;--mute:#b1c5d7;--line:#a3ceef47;--mono:'DejaVu Sans Mono',monospace;--pad:clamp(14px,3.1cqw,60px);font:14px/1.5 'DejaVu Sans','Noto Sans CJK SC',sans-serif}
+*{box-sizing:border-box}.small{display:none}
+[hidden]{display:none!important}
+main,canvas,.scope,.veil{position:absolute;inset:0;width:100%;height:100%}
+main{outline:0}
+canvas{touch-action:none;cursor:ew-resize}
+.scope,.veil{pointer-events:none}
+.veil{background:linear-gradient(#020712bd,transparent 20%,transparent 65%,#020714d9 89%,#020714)}
+header,.nav,.field,.brand,footer,.controls,.mark{display:flex;align-items:center;gap:16px}
+header,.field,footer{position:absolute;left:var(--pad);right:var(--pad);justify-content:space-between}
+header{top:clamp(14px,3.8cqh,42px)}
+.brand{gap:17px}
+.title{font-size:clamp(16px,1.34cqw,23px);letter-spacing:.075em;font-weight:500}
+.brand>svg{border-right:1px solid var(--line);padding-right:15px;width:64px;height:45px;color:var(--ice)}
+.mono,.number{font:11px/1.65 var(--mono);letter-spacing:.16em;color:var(--mute)}
+.mono{white-space:nowrap}
+.number{color:var(--ice);font-size:12px;letter-spacing:.04em}
+button{font:inherit;color:inherit;border:1px solid var(--line);background:#0d1d3099;cursor:pointer;padding:9px 16px;border-radius:4px}
+button:hover,button[aria-pressed=true]{border-color:#94e7ff;background:#1e425fcc;color:#b4efff}
+button:focus-visible,input:focus-visible{outline:2px solid #ffda93;outline-offset:4px}
+.mark{gap:7px;color:var(--mute);font-size:12px}
+.mark:before{content:"";display:inline-block;width:6px;height:6px;background:#efcb92;transform:rotate(45deg)}
+.field{bottom:clamp(120px,16cqh,163px);align-items:flex-end;pointer-events:none;text-shadow:0 1px 6px #020918}
+h2{font-size:clamp(25px,2.7cqw,40px);letter-spacing:.12em;margin:.08em 0;font-weight:500}
+.hint{font-size:14px;color:#d4e2f2;max-width:43cqw}
+footer{bottom:0;border-top:1px solid var(--line);height:clamp(94px,12cqh,132px)}
+.controls{gap:18px}
+.choices{display:flex;gap:6px}
+.choices button{display:grid;justify-items:center;gap:4px;padding:8px 0;min-width:clamp(54px,5.5cqw,96px);border:1px solid transparent;color:var(--mute);background:none}
+.choices button:hover,.choices button[aria-pressed=true]{color:var(--ice);background:#14375499;border:1px solid #609ab378}
+.choices svg{width:31px;height:23px;overflow:visible}
+label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;width:clamp(115px,13cqw,251px);gap:6px;font-size:12px}
+input[type=range]{width:100%;accent-color:var(--ice);height:18px;margin:0;cursor:pointer}
+.controls button{font-size:13px}
+aside{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(86cqw,510px);max-height:74cqh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:26px;background:#071323fa;box-shadow:0 0 0 150vmax #030712a8}
+aside h3{font-size:21px;margin:0 0 18px}
+aside p{color:#d3e0ec;line-height:1.8;margin:16px 0}
+aside b{font-weight:500;color:var(--ice)}
+.summary{text-align:right}
+.summary strong{display:block;font:clamp(22px,2.4cqw,38px)/1.45 var(--mono);letter-spacing:-.03em;color:#fff}
+.note{color:var(--mute);font-size:12px}
+@container(width<930px){
+  footer{height:146px;flex-direction:column;align-items:stretch;justify-content:space-evenly}
+  .choices{justify-content:space-between;gap:2px}.choices button{min-width:0;flex:1;font-size:13px;padding:5px}
+  .controls{justify-content:center;gap:16px}label{width:26cqw}
+  .field{bottom:162px}.hint{max-width:56cqw;font-size:13px}.mark{display:none}.small{display:inline}
+}
+@container(width<610px){
+  .nav{gap:7px}.nav button,.controls button{font-size:12px;padding:8px}
+  .brand>svg{display:none}.mono{font-size:9px;letter-spacing:.09em}
+  .field{gap:4px} .summary .mono{white-space:normal}
+  .choices svg{width:24px;height:18px}.choices button{font-size:12px;padding:5px 0}
+  label{width:29cqw;gap:3px}.controls{gap:11px}
+}
+@container(height<510px) and (width>610px){
+  .small{display:inline}
+  header{top:8px}.brand>svg,.hint,.choices svg,.mark{display:none}
+  .field{bottom:68px}.field h2,.summary strong{font-size:20px}
+  footer{height:61px;flex-direction:row;align-items:center;justify-content:space-between}
+  .controls{gap:7px}label{width:104px}.choices{gap:0}.choices button{min-width:48px;font-size:12px;padding:8px 2px}
+  .controls button{padding:5px}
+}
+`;
+
+  // src/celestial-observers/car-comet/index.js
+  var glyphs = [
+    "M9 14Q16 6 30 2M9 14Q22 13 30 19M6 11a4 4 0 1 0 .1 0",
+    "M1 13L31 4M4 17L30 8M8 20L24 14",
+    "M1 10Q17 3 30 19M2 12Q18 8 25 20M4 14Q13 13 19 19",
+    "M13 3a9 9 0 1 0 .01 0M13 8a4 4 0 1 0 .01 0M21 7L30 5M21 17L30 19",
+    "M5 9L10 5L15 7L20 3L27 6L29 12L24 16L18 15L13 20L6 18L3 14ZM15 7L18 15",
+    "M1 20L10 14L15 16L18 11L21 14L30 10M13 12L4 5M16 10L14 2M19 8L23 3"
+  ];
+  var icon = (i) => '<svg viewBox="0 0 32 24" aria-hidden="true" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.25"><path d="' + glyphs[i] + '"/></svg>';
+  function range(key, title, min, max) {
+    return `<label>${title}<output class="number" for="${key}"></output><input id="${key}" type="range" aria-label="${title}" min="${min}" max="${max}"></label>`;
+  }
+  function layout() {
+    return `<style>${style}</style><main tabindex="-1" aria-label="${NAME}">
+  <canvas role="img" aria-label="彗星模型渲染，横向拖动调整视角或光照"></canvas><div class="veil"></div>
+  <svg class="scope" aria-hidden="true"></svg>
+  <header>
+    <div class="brand">${icon(0)}<div><div class="mono">CARINA &nbsp;/&nbsp; CAR-COMET<span class="small"> · 虚构模型</span></div><div class="title">${NAME}</div></div></div>
+    <div class="nav"><span class="mark">虚构天体 · 模型推演</span><button id="guide">科学说明</button><button id="exit">退出</button></div>
+  </header>
+  <section class="field">
+    <div><div class="mono" id="code"></div><h2></h2><div class="hint"></div></div>
+    <div class="summary" aria-live="polite"><div class="mono" id="unit"></div><strong></strong><div class="note"></div></div>
+  </section>
+  <footer><nav class="choices" aria-label="观测视场">${SIGHTS.map(([id, name], i) => `<button data-sight="${id}" aria-keyshortcuts="${i + 1}">${icon(i)}${name}</button>`).join("")}</nav>
+    <div class="controls">
+      ${range("inclination", "倾角", -90, 90)}${range("station", "剖面", 20, 78)}${range("ripple", "扰动", 0, 100)}${range("phase", "光源仰角", -30, 75)}
+      <button id="measure">标尺</button><button id="reset">复位</button>
+    </div>
+  </footer></main>
+  <aside role="dialog" aria-modal="true" aria-label="科学说明" hidden>
+    <h3>为什么有时只看到一条尾巴？</h3>
+    <p><b>观测类比</b>　太阳系彗星的离子尾通常背向太阳，散射阳光的尘埃则可展开成弯曲的扇面。罗塞塔号也曾在 67P 彗核附近拍到喷流。</p>
+    <p><b>几何推演</b>　从侧面看，尘埃扇面投影变窄。将倾角调到 0°，两条参考线重叠，但两种成分都在。标尺从彗核连向剖面上的两点，显示投影张角，不是两条曲线的局部切线夹角。</p>
+    <p><b>虚构</b>　此处不是船底座实测影像。彗星、地形、色彩和粒子分布均为创作。剖面以模型基准长度为单位。扰动为相对强度。分层视图不是光谱；近景独立取景，仅改变彗核照明，不模拟活动强度。</p>
+    <button id="back">返回观测</button>
+  </aside>`;
+  }
+  var initial = () => ({ sight: 0, inclination: 63, station: 64, phase: 28, ripple: 60, measure: false });
+  var fmt = (n, d = 0) => n.toFixed(d) + "°";
+  function mountCarComet(host2, { id = ID, route = ROUTE, onExit = () => {
+  } } = {}) {
+    if (id !== ID || route !== ROUTE) throw new Error("Wrong route for car-comet");
+    const previous = document.activeElement;
+    const el = document.createElement("div");
+    const root = el.attachShadow({ mode: "open" });
+    root.innerHTML = layout();
+    host2.append(el);
+    const $ = (q) => root.querySelector(q);
+    const canvas = $("canvas"), main = $("main"), dialog = $("aside"), chart = $(".scope");
+    const render = createRenderer(canvas);
+    const keys = ["inclination", "station", "phase", "ripple"];
+    const state = initial(), choices = Array.from(root.querySelectorAll("[data-sight]"));
+    let disposed = false, drag = null, frame = 0, full = 0, last = "";
+    function draw(preview = false) {
+      if (disposed) return;
+      const w = el.clientWidth, h = el.clientHeight;
+      if (!w || !h) return;
+      const { sight, inclination, station, phase, measure } = state;
+      const near = sight >= 3;
+      const { cut, point } = camera(w, h, state);
+      const [key, cn, en, info] = SIGHTS[sight];
+      choices.forEach((b, i) => b.setAttribute("aria-pressed", i === sight));
+      $("#code").textContent = "0" + (1 + sight) + "   /   " + en;
+      $("h2").textContent = cn;
+      $(".hint").textContent = info;
+      for (const k of keys) {
+        const input = $("#" + k);
+        const visible = { phase: near, station: sight === 0, inclination: sight === 0 || sight === 2, ripple: sight === 1 };
+        input.parentElement.hidden = !visible[k];
+        input.value = state[k];
+        input.previousElementSibling.textContent = k === "station" || k === "ripple" ? state[k] + "%" : fmt(state[k]);
+      }
+      $("#measure").hidden = sight !== 0;
+      $("#measure").setAttribute("aria-pressed", measure);
+      $("#unit").textContent = near ? "LIGHT ELEVATION" : sight === 0 ? "PROJECTED ANGLE" : sight === 1 ? "FILAMENT RIPPLE" : "VIEW TILT";
+      $("strong").textContent = near ? fmt(phase) : sight === 0 ? fmt(Math.abs(cut.opening), 1) : sight === 1 ? state.ripple + "%" : fmt(inclination);
+      $(".note").textContent = near ? "彗核光源仰角" : sight === 0 ? "模型张角 · " + station + "% 处" : "模型分层 · 非光谱";
+      chart.replaceChildren();
+      if (sight === 0 && measure) {
+        const a = point(0, 0), b = point(cut.u, 0), e = point(cut.u, cut.offset);
+        const line = (a2, b2, color, dash) => `<path d="M${a2}L${b2}" stroke="${color}" stroke-dasharray="${dash}" fill="none"/>`;
+        const bead = ([x, y], tint) => `<circle cx="${x}" cy="${y}" r="5" fill="#021223" stroke="${tint}" stroke-width="2"/>`;
+        chart.innerHTML = line(a, b, "#d4fbff", "5 7") + line(a, e, "#ffdda4", "5 7") + line(b, e, "#fff", "3 3") + bead(b, "#8df5ff") + bead(e, "#ffd693");
+      }
+      const ratio = preview ? Math.min(1, 470 / w, 380 / h) : Math.min(window.devicePixelRatio || 1, 1800 / w, 1250 / h);
+      const rw = Math.max(1, Math.round(w * ratio)), rh = Math.max(1, Math.round(h * ratio));
+      const signature = [sight, near ? phase : sight === 1 ? state.ripple : inclination, rw, rh].join("/");
+      if (signature !== last) {
+        render(rw, rh, state);
+        last = signature;
+      }
+      el.dataset.view = key;
+      el.dataset.ready = preview ? "preview" : "full";
+    }
+    function update(quick = false) {
+      cancelAnimationFrame(frame);
+      clearTimeout(full);
+      el.dataset.ready = "pending";
+      frame = requestAnimationFrame(() => draw(quick));
+      if (quick) full = setTimeout(() => draw(), 150);
+    }
+    function exit() {
+      if (disposed) return;
+      disposed = true;
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+      clearTimeout(full);
+      el.remove();
+      previous?.focus?.({ preventScroll: true });
+      onExit({ id: ID, route: ROUTE });
+    }
+    function explain(show) {
+      main.inert = show;
+      dialog.hidden = !show;
+      $(show ? "#back" : "#guide").focus();
+    }
+    function choose(i) {
+      state.sight = i;
+      update();
+    }
+    choices.forEach((b, i) => b.onclick = () => choose(i));
+    $("#exit").onclick = exit;
+    $("#guide").onclick = () => explain(true);
+    $("#back").onclick = () => explain(false);
+    $("#measure").onclick = () => {
+      state.measure = !state.measure;
+      update();
+    };
+    $("#reset").onclick = () => {
+      Object.assign(state, initial());
+      update();
+    };
+    for (const k of keys) {
+      const input = $("#" + k);
+      input.oninput = () => {
+        state[k] = Number(input.value);
+        if (k === "station") state.measure = true;
+        update(k !== "station");
+      };
+      input.onchange = () => update();
+    }
+    canvas.onpointerdown = (e) => {
+      if (!e.isPrimary) return;
+      canvas.setPointerCapture(e.pointerId);
+      const k = state.sight >= 3 ? "phase" : state.sight === 1 ? "ripple" : "inclination";
+      drag = { k, x: e.clientX, v: state[k] };
+    };
+    canvas.onpointermove = (e) => {
+      if (!drag || !e.isPrimary) return;
+      const { k, x, v } = drag, input = $("#" + k);
+      input.value = v + (e.clientX - x) / el.clientWidth * (input.max - input.min);
+      state[k] = Number(input.value);
+      update(true);
+    };
+    canvas.onlostpointercapture = () => {
+      drag = null;
+      update();
+    };
+    root.addEventListener("keydown", (e) => {
+      e.stopPropagation();
+      if (e.key === "Escape") dialog.hidden ? exit() : explain(false);
+      if (!dialog.hidden && e.key === "Tab") {
+        e.preventDefault();
+        $("#back").focus();
+      }
+      if (dialog.hidden && /^[1-6]$/.test(e.key)) choose(+e.key - 1);
+    });
+    const resize = new ResizeObserver(() => update());
+    resize.observe(el);
+    main.focus({ preventScroll: true });
+    update();
+    return { dispose: exit, read: () => ({ ...state, disposed }) };
+  }
+
+  // <stdin>
+  var host = document.querySelector("body");
+  var start = document.querySelector("button");
+  start.onclick = () => {
+    start.hidden = true;
+    mountCarComet(host, { onExit() {
+      start.hidden = false;
+      start.focus();
+    } });
+  };
+  start.click();
+})();
+</script></body></html>

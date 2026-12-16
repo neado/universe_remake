@@ -1,0 +1,96 @@
+{
+  "sha256": "92801280aa62d55a108e36bed320cd4c6b756073287b78faa2c8b328fd816db1",
+  "chromium": "138.0.7204.0",
+  "viewport": {
+    "width": 1440,
+    "height": 864
+  },
+  "entry": "",
+  "checks": [
+    {
+      "sight": "fan",
+      "summary": "18.0°"
+    },
+    {
+      "sight": "fan",
+      "summary": "0.0°"
+    },
+    {
+      "sight": "fan",
+      "summary": "23.2°"
+    },
+    {
+      "sight": "fan",
+      "summary": "18.0°"
+    },
+    {
+      "sight": "plasma",
+      "summary": "60%"
+    },
+    {
+      "sight": "plasma",
+      "summary": "100%"
+    },
+    {
+      "sight": "dust",
+      "summary": "63°"
+    },
+    {
+      "sight": "coma",
+      "summary": "28°"
+    },
+    {
+      "sight": "nucleus",
+      "summary": "28°"
+    },
+    {
+      "sight": "nucleus",
+      "summary": "-17°"
+    },
+    {
+      "sight": "nucleus",
+      "summary": "47°"
+    },
+    {
+      "sight": "vent",
+      "summary": "47°"
+    },
+    {
+      "sight": "fan",
+      "summary": "18.0°"
+    },
+    {
+      "sight": "nucleus",
+      "summary": "28°"
+    },
+    {
+      "sight": "nucleus",
+      "summary": "69°"
+    },
+    {
+      "sight": "fan",
+      "summary": "18.0°"
+    },
+    {
+      "sight": "fan",
+      "summary": "20.0°"
+    },
+    "science dialog and Escape",
+    "exit and reentry at 412×846",
+    "846×412 keyboard tilt and footer fit",
+    "button exit"
+  ],
+  "shots": {
+    "01-fan": "ee6e71881fa713175282f5bd2de99a1d14b1ecb0e6dc3e640f457af27f3de540",
+    "02-edge": "64cd89278eff2a8ae5b7b259756c3e1403165bf6299179c8eee43df4f917c31d",
+    "03-reverse": "51d2616f0f0d8e6ace7314fdcdad4cce0045f42229cb3925269ca47e59d9c811",
+    "04-plasma": "dec4cfd8434343a7b38a8b1690d636036fb3d0fe1c9528799031ce5b925c62c4",
+    "05-dust": "ccb6eba5700e1832dc5167b5b54db36748833db75060f4540bf899a31a7d8d85",
+    "06-coma": "9148beeb460b75826c89d1f31411de1dbf6567a10950ddd20051c4e1ce1e3e00",
+    "07-nucleus": "882769f2d83b914038cda6b19da08acf79b736600eda038a787d806570d6e9ed",
+    "08-shadow": "fabacde3bf5b8c442630a46cdca32492cdf108972d5c0474089ed36d1c74f9c7",
+    "09-vent": "ab415b238c53aef380b61f3683b1d0788fbeaec156164e7b5c3b524ba04570f9",
+    "10-portrait": "b4150af8608dac5671f93661cad9edf9fe9ae162a97bd70fab4b85b8dc918fc6"
+  },
+  "errors": []
+}

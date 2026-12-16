@@ -1,0 +1,189 @@
+{
+  "sha256": "e20114ea24246033450ad9454721ca1245df343434737707d8200810233831b5",
+  "chromium": "138.0.7204.0",
+  "viewport": {
+    "width": 1056,
+    "height": 650
+  },
+  "entry": "?system=carina-pillars",
+  "checks": [
+    {
+      "label": "guide",
+      "system": "carina-pillars",
+      "lock": "car-comet",
+      "dive": "car-comet",
+      "active": true,
+      "camera": "cruise",
+      "title": "船底座长尾冰彗星 · 离子彗尾逆流冲核",
+      "desc": "青蓝离子尾 · 尘埃尾 · 升华彗发 — 受蓝巨星太阳风吹拂出笔直冰蓝离子尾与柔和暖白尘埃尾的深空彗星。",
+      "approaching": null,
+      "autopilot": false,
+      "distance": null,
+      "pass": null
+    },
+    {
+      "label": "tour exit",
+      "system": "carina-pillars",
+      "lock": "car-comet",
+      "dive": null,
+      "active": false,
+      "camera": "chase",
+      "title": "船底座长尾冰彗星 · 离子彗尾逆流冲核",
+      "desc": "青蓝离子尾 · 尘埃尾 · 升华彗发 — 受蓝巨星太阳风吹拂出笔直冰蓝离子尾与柔和暖白尘埃尾的深空彗星。",
+      "approaching": null,
+      "autopilot": false,
+      "distance": null,
+      "pass": null
+    },
+    {
+      "label": "deep-approach:car-comet",
+      "system": "carina-pillars",
+      "lock": "car-comet",
+      "dive": null,
+      "active": false,
+      "camera": "chase",
+      "title": "船底座长尾冰彗星 · 离子彗尾逆流冲核",
+      "desc": "青蓝离子尾 · 尘埃尾 · 升华彗发 — 受蓝巨星太阳风吹拂出笔直冰蓝离子尾与柔和暖白尘埃尾的深空彗星。",
+      "approaching": "car-comet",
+      "autopilot": true,
+      "distance": 0,
+      "pass": null
+    },
+    {
+      "label": "motion",
+      "system": "carina-pillars",
+      "lock": "car-comet",
+      "dive": null,
+      "active": false,
+      "camera": "chase",
+      "title": "船底座长尾冰彗星 · 离子彗尾逆流冲核",
+      "desc": "青蓝离子尾 · 尘埃尾 · 升华彗发 — 受蓝巨星太阳风吹拂出笔直冰蓝离子尾与柔和暖白尘埃尾的深空彗星。",
+      "approaching": "car-comet",
+      "autopilot": true,
+      "distance": 164,
+      "pass": null
+    },
+    {
+      "label": "approach exit",
+      "system": "carina-pillars",
+      "lock": "car-comet",
+      "dive": null,
+      "active": false,
+      "camera": "chase",
+      "title": "船底座长尾冰彗星 · 离子彗尾逆流冲核",
+      "desc": "青蓝离子尾 · 尘埃尾 · 升华彗发 — 受蓝巨星太阳风吹拂出笔直冰蓝离子尾与柔和暖白尘埃尾的深空彗星。",
+      "approaching": null,
+      "autopilot": false,
+      "distance": null,
+      "pass": null
+    },
+    {
+      "label": "sample 1",
+      "system": "carina-pillars",
+      "lock": "car-comet",
+      "dive": null,
+      "active": false,
+      "camera": "chase",
+      "title": "船底座长尾冰彗星 · 离子彗尾逆流冲核",
+      "desc": "青蓝离子尾 · 尘埃尾 · 升华彗发 — 受蓝巨星太阳风吹拂出笔直冰蓝离子尾与柔和暖白尘埃尾的深空彗星。",
+      "approaching": null,
+      "autopilot": false,
+      "distance": null,
+      "pass": {
+        "id": "car-comet",
+        "title": "双尾追逐",
+        "names": [
+          "蓝色离子尾",
+          "尘埃扇面",
+          "彗核前沿"
+        ],
+        "index": 1,
+        "assist": true,
+        "mask": 1,
+        "seen": 1,
+        "done": false,
+        "distance": 98,
+        "burst": true
+      }
+    },
+    {
+      "label": "sample 3",
+      "system": "carina-pillars",
+      "lock": "car-comet",
+      "dive": null,
+      "active": false,
+      "camera": "chase",
+      "title": "船底座长尾冰彗星 · 离子彗尾逆流冲核",
+      "desc": "青蓝离子尾 · 尘埃尾 · 升华彗发 — 受蓝巨星太阳风吹拂出笔直冰蓝离子尾与柔和暖白尘埃尾的深空彗星。",
+      "approaching": null,
+      "autopilot": false,
+      "distance": null,
+      "pass": {
+        "id": "car-comet",
+        "title": "双尾追逐",
+        "names": [
+          "蓝色离子尾",
+          "尘埃扇面",
+          "彗核前沿"
+        ],
+        "index": 2,
+        "assist": true,
+        "mask": 3,
+        "seen": 3,
+        "done": false,
+        "distance": 42,
+        "burst": true
+      }
+    },
+    {
+      "label": "sample 7",
+      "system": "carina-pillars",
+      "lock": "car-comet",
+      "dive": null,
+      "active": false,
+      "camera": "chase",
+      "title": "船底座长尾冰彗星 · 离子彗尾逆流冲核",
+      "desc": "青蓝离子尾 · 尘埃尾 · 升华彗发 — 受蓝巨星太阳风吹拂出笔直冰蓝离子尾与柔和暖白尘埃尾的深空彗星。",
+      "approaching": null,
+      "autopilot": false,
+      "distance": null,
+      "pass": {
+        "id": "car-comet",
+        "title": "双尾追逐",
+        "names": [
+          "蓝色离子尾",
+          "尘埃扇面",
+          "彗核前沿"
+        ],
+        "index": 2,
+        "assist": false,
+        "mask": 7,
+        "seen": 7,
+        "done": true,
+        "distance": 8,
+        "burst": true
+      }
+    },
+    {
+      "label": "pass exit",
+      "system": "carina-pillars",
+      "lock": "car-comet",
+      "dive": null,
+      "active": false,
+      "camera": "chase",
+      "title": "船底座长尾冰彗星 · 离子彗尾逆流冲核",
+      "desc": "青蓝离子尾 · 尘埃尾 · 升华彗发 — 受蓝巨星太阳风吹拂出笔直冰蓝离子尾与柔和暖白尘埃尾的深空彗星。",
+      "approaching": null,
+      "autopilot": false,
+      "distance": null,
+      "pass": null
+    }
+  ],
+  "shots": {
+    "guide": "2008f9ab334676a45062fb731b8648abdcebc2e5305733095f58561986a52e0d",
+    "sample-1": "196245e35e929fea8c91471158ed490db3e2d7379221dc05767db4d426378440",
+    "sample-3": "55a94a197f75ac9092e9cdbc1a656e5cf7daf57caf1eaca46b09f3b5fc5ff32e",
+    "sample-7": "2a0584a32576fe7cc179e00c95e1aa87ca749ff1be6169af2c9dc69afa7da017"
+  },
+  "errors": []
+}

@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import {inspect} from './browser.mjs';
+const [file,out]=process.argv.slice(2);
+await inspect(file,out,{width:1440,height:864},'',async(p,shot)=>{
+  const checks=[];
+  async function ready(sight) {
+    await p.locator('[data-ready="full"][data-view="'+sight+'"]').waitFor();
+    assert.equal(await p.locator('[data-sight][aria-pressed=true]').getAttribute('data-sight'),sight);
+    const summary=await p.locator('.summary strong').textContent();
+    checks.push({sight,summary});
+    return summary;
+  }
+  async function choose(sight,name) {
+    await p.locator('[data-sight="'+sight+'"]').click();
+    await ready(sight);
+    await shot(name);
+  }
+  const set=async(k,v)=>{await p.locator('#'+k).evaluate((el,n)=>{
+    el.value=n;
+    el.dispatchEvent(new Event('input',{bubbles:true}));
+    el.dispatchEvent(new Event('change',{bubbles:true}));
+  },v)};
+  assert.equal(await ready('fan'),'18.0°');
+  await shot('01-fan');
+  await p.locator('#measure').click();
+  await set('inclination',0);
+  assert.equal(await ready('fan'),'0.0°');
+  await shot('02-edge');
+  await set('inclination',-81);
+  await set('station',76);
+  assert.equal(await ready('fan'),'23.2°');
+  await shot('03-reverse');
+  await p.locator('#reset').click();
+  await ready('fan');
+  await choose('plasma','04-plasma');
+  await p.locator('#ripple').press('End');
+  assert.equal(await ready('plasma'),'100%');
+  await choose('dust','05-dust');
+  await choose('coma','06-coma');
+  await choose('nucleus','07-nucleus');
+  const {x,y,width,height}=await p.locator('canvas').boundingBox();
+  await p.mouse.move(x+width*.65,y+height*.46);await p.mouse.down();
+  await p.mouse.move(x+width*.22,y+height*.46,{steps:3});await p.mouse.up();
+  assert.equal(await ready('nucleus'),'-17°');
+  await shot('08-shadow');
+  await set('phase',47);
+  await ready('nucleus');
+  await choose('vent','09-vent');
+  await p.locator('#guide').click();
+  await p.getByRole('dialog').waitFor();
+  await p.keyboard.press('Escape');
+  await p.getByRole('dialog').waitFor({state:'hidden'});
+  await p.keyboard.press('Escape');
+  await p.getByText('进入观测').waitFor();
+  assert.equal(await p.locator('canvas').count(),0);
+  await p.setViewportSize({width:412,height:846});
+  await p.getByText('进入观测').click();
+  await ready('fan');
+  await p.keyboard.press('5');await ready('nucleus');
+  await set('phase',69);await ready('nucleus');
+  await shot('10-portrait');
+  await p.setViewportSize({width:846,height:412});
+  await p.locator('#reset').click();await ready('fan');
+  await p.locator('#inclination').press('Home');await ready('fan');
+  assert.equal(await p.locator('#inclination').inputValue(),'-90');
+  assert.equal(await p.locator('footer').evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+  await p.locator('#exit').click();
+  await p.getByText('进入观测').waitFor();
+  return [...checks,'science dialog and Escape','exit and reentry at 412×846','846×412 keyboard tilt and footer fit','button exit'];
+});
