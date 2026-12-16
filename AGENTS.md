@@ -7,3 +7,11 @@
 - 高不确定性视觉用集成截图审查。适用分工时，Luna 首版被否决后以 1–3 个可见缺陷、截图和冻结目标改派一次定向修正；仍未通过则先重定视觉目标。比较模型额度须有同窗口实际用量差值，另记质量、返工、轮数和到验收通过的时间。
 - 查 [当前状态索引](docs/PROJECT_COMPLETION.md#当前状态索引)，按 [知识库](docs/KNOWLEDGE_BASE.md) 选专题和 Skill，精确检索相关符号与段落，历史按需。更新功能后同步证据。
 - 按改动范围走 [工程验收](docs/DEVELOPMENT_METHODOLOGY.md) 与 [完整可玩门禁](docs/PROJECT_COMPLETION.md#完成门禁)。按输入哈希复用可验证结果；重型检查统一由主会话安排唯一执行者。隔离无头 Edge 优先，浏览器验收禁止接管用户前台 CDP。完整日志写到 `D:/SolarAtlasLogs/` 的任务独立目录，对话只回传结构化摘要和关键失败。
+
+## 多 Dot 协作：先领单，再改文件
+
+- 独立 Dot 通过 GitHub 交接互不重叠的天体；不改变上面的会话内独立执行要求。以远端 `atlas/development` 为开发协调入口，`main` 不用于领单。
+- 醒来或接到新的本项目工作时，先执行 `node tools/dot-coordination.mjs status`，再执行 `node tools/dot-coordination.mjs next --worker <你的固定ID>`。不能联网、读不到最新队列、未获得唯一领单分支时，只读，不改文件。
+- 用 `claim --worker <固定ID> --id <天体ID>` 原子认领。一个 ID 可以有多个入口，但只能一人认领。已有领取、正在做、本地验收、已合并或阻塞的任务不要抢。
+- 写入仅限该 ID 的专属目录。需改共享入口、渲染器、目录、验收或发布配置时，在交接中申请接线，不自行改；禁止自行推开发分支或 main、抢锁、删分支、合并或部署。
+- 交接前跑 `guard --worker <固定ID> --id <天体ID>`。观察/推演/虚构必须明示；每个原生入口须验证进入、观测和退出，每 ID 独立 8–16 张真实渲染。详见 [协作操作手册](coordination/README.md)。

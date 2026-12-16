@@ -1,0 +1,2172 @@
+{
+  "version": 1,
+  "scope": "fixed-natural-v1",
+  "snapshot": "2026-12-16T13:19:00+08:00",
+  "state_note": "local_verified 不代表代码已合入。active_external 由协调员交接；不得重复领取。",
+  "targets": [
+    {
+      "id": "sol-star",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:sol-star"
+      ],
+      "local_evidence_builds": [
+        "337c4c96974324ccda3c607920ab3626204b8ffd583ab0bf49fedda01a9d5eb9"
+      ]
+    },
+    {
+      "id": "mercury",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:mercury"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "venus",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:venus"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "earth",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:earth"
+      ],
+      "local_evidence_builds": [
+        "94499062dc6833c526d9c2b9c198062164d75b981a469c94daef427bf0baa629"
+      ]
+    },
+    {
+      "id": "moon",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:moon"
+      ],
+      "local_evidence_builds": [
+        "f1d9e44c36d8f7745c2a36ff14de30442ecac79d4531f15b8b2586a1aac40759"
+      ]
+    },
+    {
+      "id": "mars",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:mars"
+      ],
+      "local_evidence_builds": [
+        "47c9e2d3fedc8253d7a37ed19c7a0711a61a2bace0072ebfd490055105b414b8"
+      ]
+    },
+    {
+      "id": "phobos",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:phobos"
+      ],
+      "local_evidence_builds": [
+        "47c9e2d3fedc8253d7a37ed19c7a0711a61a2bace0072ebfd490055105b414b8"
+      ]
+    },
+    {
+      "id": "deimos",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:deimos"
+      ],
+      "local_evidence_builds": [
+        "47c9e2d3fedc8253d7a37ed19c7a0711a61a2bace0072ebfd490055105b414b8"
+      ]
+    },
+    {
+      "id": "jupiter",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:jupiter"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "io",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:io"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "europa",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:europa"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "ganymede",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:ganymede"
+      ],
+      "local_evidence_builds": [
+        "53be28d386adb7aa4ca0bcbe631e25041d55444550141e59c4f030d77303d523"
+      ]
+    },
+    {
+      "id": "callisto",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:callisto"
+      ],
+      "local_evidence_builds": [
+        "53be28d386adb7aa4ca0bcbe631e25041d55444550141e59c4f030d77303d523"
+      ]
+    },
+    {
+      "id": "saturn",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:saturn"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "mimas",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:mimas"
+      ],
+      "local_evidence_builds": [
+        "b16fb89de9f330212738b5e7270d5350b39e899e52820906419e9fe5ab783169"
+      ]
+    },
+    {
+      "id": "enceladus",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:enceladus"
+      ],
+      "local_evidence_builds": [
+        "8fa3651336c12d8c0c2202fab09a9e70d939d8195b7a30777d80758de36cf448"
+      ]
+    },
+    {
+      "id": "tethys",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:tethys"
+      ],
+      "local_evidence_builds": [
+        "eb9f82e2fa0b55e01fb50a9357a39dc78b29386261845744c207b1793856310a"
+      ]
+    },
+    {
+      "id": "dione",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:dione"
+      ],
+      "local_evidence_builds": [
+        "47c9e2d3fedc8253d7a37ed19c7a0711a61a2bace0072ebfd490055105b414b8"
+      ]
+    },
+    {
+      "id": "rhea",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:rhea"
+      ],
+      "local_evidence_builds": [
+        "47c9e2d3fedc8253d7a37ed19c7a0711a61a2bace0072ebfd490055105b414b8"
+      ]
+    },
+    {
+      "id": "titan",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:titan"
+      ],
+      "local_evidence_builds": [
+        "47c9e2d3fedc8253d7a37ed19c7a0711a61a2bace0072ebfd490055105b414b8"
+      ]
+    },
+    {
+      "id": "iapetus",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:iapetus"
+      ],
+      "local_evidence_builds": [
+        "6af838b6facd3c9ba9d2bc99aa3c5734d883151a631d9406c9dd6d88a1741596"
+      ]
+    },
+    {
+      "id": "uranus",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:uranus"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "miranda",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:miranda"
+      ],
+      "local_evidence_builds": [
+        "47c9e2d3fedc8253d7a37ed19c7a0711a61a2bace0072ebfd490055105b414b8"
+      ]
+    },
+    {
+      "id": "ariel",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:ariel"
+      ],
+      "local_evidence_builds": [
+        "47c9e2d3fedc8253d7a37ed19c7a0711a61a2bace0072ebfd490055105b414b8"
+      ]
+    },
+    {
+      "id": "umbriel",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:umbriel"
+      ],
+      "local_evidence_builds": [
+        "47c9e2d3fedc8253d7a37ed19c7a0711a61a2bace0072ebfd490055105b414b8"
+      ]
+    },
+    {
+      "id": "titania",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:titania"
+      ],
+      "local_evidence_builds": [
+        "47c9e2d3fedc8253d7a37ed19c7a0711a61a2bace0072ebfd490055105b414b8"
+      ]
+    },
+    {
+      "id": "oberon",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:oberon"
+      ],
+      "local_evidence_builds": [
+        "47c9e2d3fedc8253d7a37ed19c7a0711a61a2bace0072ebfd490055105b414b8"
+      ]
+    },
+    {
+      "id": "neptune",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:neptune"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "proteus",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:proteus"
+      ],
+      "local_evidence_builds": [
+        "53be28d386adb7aa4ca0bcbe631e25041d55444550141e59c4f030d77303d523"
+      ]
+    },
+    {
+      "id": "triton",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:triton"
+      ],
+      "local_evidence_builds": [
+        "b16fb89de9f330212738b5e7270d5350b39e899e52820906419e9fe5ab783169"
+      ]
+    },
+    {
+      "id": "nereid",
+      "lane": "sol",
+      "system": "sol",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:nereid"
+      ],
+      "local_evidence_builds": [
+        "94499062dc6833c526d9c2b9c198062164d75b981a469c94daef427bf0baa629"
+      ]
+    },
+    {
+      "id": "alpha-centauri-star",
+      "lane": "nearby",
+      "system": "alpha-centauri",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:alpha-centauri-star"
+      ],
+      "local_evidence_builds": [
+        "47c9e2d3fedc8253d7a37ed19c7a0711a61a2bace0072ebfd490055105b414b8"
+      ]
+    },
+    {
+      "id": "proxima-d",
+      "lane": "nearby",
+      "system": "alpha-centauri",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:proxima-d"
+      ]
+    },
+    {
+      "id": "proxima-b",
+      "lane": "nearby",
+      "system": "alpha-centauri",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:proxima-b"
+      ]
+    },
+    {
+      "id": "proxima-b-i",
+      "lane": "nearby",
+      "system": "alpha-centauri",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:proxima-b-i"
+      ]
+    },
+    {
+      "id": "proxima-c",
+      "lane": "nearby",
+      "system": "alpha-centauri",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:proxima-c"
+      ]
+    },
+    {
+      "id": "proxima-c-i",
+      "lane": "nearby",
+      "system": "alpha-centauri",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:proxima-c-i"
+      ]
+    },
+    {
+      "id": "proxima-c-ii",
+      "lane": "nearby",
+      "system": "alpha-centauri",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:proxima-c-ii"
+      ]
+    },
+    {
+      "id": "alpha-cen-ab",
+      "lane": "nearby",
+      "system": "alpha-centauri",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:alpha-cen-ab"
+      ]
+    },
+    {
+      "id": "acen-i",
+      "lane": "nearby",
+      "system": "alpha-centauri",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:acen-i"
+      ]
+    },
+    {
+      "id": "acen-ii",
+      "lane": "nearby",
+      "system": "alpha-centauri",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:acen-ii"
+      ]
+    },
+    {
+      "id": "acen-iii",
+      "lane": "nearby",
+      "system": "alpha-centauri",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:acen-iii"
+      ]
+    },
+    {
+      "id": "trappist-1-star",
+      "lane": "nearby",
+      "system": "trappist-1",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:trappist-1-star",
+        "deep-approach:tr1-star"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "trappist-1b",
+      "lane": "nearby",
+      "system": "trappist-1",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:trappist-1b",
+        "deep-approach:tr1-b"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "trappist-1c",
+      "lane": "nearby",
+      "system": "trappist-1",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:trappist-1c"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "trappist-1d",
+      "lane": "nearby",
+      "system": "trappist-1",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:trappist-1d",
+        "deep-approach:tr1-d"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "trappist-1e",
+      "lane": "nearby",
+      "system": "trappist-1",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:trappist-1e",
+        "deep-approach:tr1-e"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "t1e-i",
+      "lane": "nearby",
+      "system": "trappist-1",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:t1e-i"
+      ]
+    },
+    {
+      "id": "trappist-1f",
+      "lane": "nearby",
+      "system": "trappist-1",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:trappist-1f",
+        "deep-approach:tr1-f"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "trappist-1g",
+      "lane": "nearby",
+      "system": "trappist-1",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:trappist-1g",
+        "deep-approach:tr1-g"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "t1g-i",
+      "lane": "nearby",
+      "system": "trappist-1",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:t1g-i"
+      ]
+    },
+    {
+      "id": "trappist-1h",
+      "lane": "nearby",
+      "system": "trappist-1",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:trappist-1h",
+        "deep-approach:tr1-h"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "sirius-star",
+      "lane": "nearby",
+      "system": "sirius",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:sirius-star"
+      ],
+      "local_evidence_builds": [
+        "47c9e2d3fedc8253d7a37ed19c7a0711a61a2bace0072ebfd490055105b414b8"
+      ]
+    },
+    {
+      "id": "sirius-1",
+      "lane": "nearby",
+      "system": "sirius",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:sirius-1"
+      ]
+    },
+    {
+      "id": "sirius-2",
+      "lane": "nearby",
+      "system": "sirius",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:sirius-2"
+      ]
+    },
+    {
+      "id": "sirius-b-dwarf",
+      "lane": "nearby",
+      "system": "sirius",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:sirius-b-dwarf"
+      ],
+      "local_evidence_builds": [
+        "47c9e2d3fedc8253d7a37ed19c7a0711a61a2bace0072ebfd490055105b414b8"
+      ]
+    },
+    {
+      "id": "sirius-3",
+      "lane": "nearby",
+      "system": "sirius",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:sirius-3"
+      ]
+    },
+    {
+      "id": "sir3-i",
+      "lane": "nearby",
+      "system": "sirius",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:sir3-i"
+      ]
+    },
+    {
+      "id": "sir3-ii",
+      "lane": "nearby",
+      "system": "sirius",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:sir3-ii"
+      ]
+    },
+    {
+      "id": "sir3-iii",
+      "lane": "nearby",
+      "system": "sirius",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:sir3-iii"
+      ]
+    },
+    {
+      "id": "sirius-4",
+      "lane": "nearby",
+      "system": "sirius",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:sirius-4"
+      ]
+    },
+    {
+      "id": "sir4-i",
+      "lane": "nearby",
+      "system": "sirius",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:sir4-i"
+      ]
+    },
+    {
+      "id": "vega-star",
+      "lane": "nearby",
+      "system": "vega",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:vega-star"
+      ],
+      "local_evidence_builds": [
+        "337c4c96974324ccda3c607920ab3626204b8ffd583ab0bf49fedda01a9d5eb9"
+      ]
+    },
+    {
+      "id": "vega-b",
+      "lane": "nearby",
+      "system": "vega",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:vega-b"
+      ]
+    },
+    {
+      "id": "vegab-i",
+      "lane": "nearby",
+      "system": "vega",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:vegab-i"
+      ]
+    },
+    {
+      "id": "vega-c",
+      "lane": "nearby",
+      "system": "vega",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:vega-c"
+      ]
+    },
+    {
+      "id": "vegac-i",
+      "lane": "nearby",
+      "system": "vega",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:vegac-i"
+      ]
+    },
+    {
+      "id": "vegac-ii",
+      "lane": "nearby",
+      "system": "vega",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:vegac-ii"
+      ]
+    },
+    {
+      "id": "vega-d",
+      "lane": "nearby",
+      "system": "vega",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:vega-d"
+      ]
+    },
+    {
+      "id": "vegad-i",
+      "lane": "nearby",
+      "system": "vega",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:vegad-i"
+      ]
+    },
+    {
+      "id": "vegad-ii",
+      "lane": "nearby",
+      "system": "vega",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:vegad-ii"
+      ]
+    },
+    {
+      "id": "carina-star",
+      "lane": "heat-light",
+      "system": "carina",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:carina-star",
+        "deep-approach:car-star"
+      ],
+      "local_evidence_builds": [
+        "b16fb89de9f330212738b5e7270d5350b39e899e52820906419e9fe5ab783169"
+      ]
+    },
+    {
+      "id": "carina-b",
+      "lane": "heat-light",
+      "system": "carina",
+      "state": "active_external",
+      "routes": [
+        "atlas-orbit:carina-b",
+        "deep-approach:car-lava"
+      ],
+      "note": "旧工作流已交候选证据，正迁移到新队列。"
+    },
+    {
+      "id": "carina-c",
+      "lane": "heat-light",
+      "system": "carina",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:carina-c"
+      ]
+    },
+    {
+      "id": "carc-i",
+      "lane": "heat-light",
+      "system": "carina",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:carc-i"
+      ]
+    },
+    {
+      "id": "carina-d",
+      "lane": "heat-light",
+      "system": "carina",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:carina-d"
+      ]
+    },
+    {
+      "id": "card-i",
+      "lane": "heat-light",
+      "system": "carina",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:card-i"
+      ]
+    },
+    {
+      "id": "card-ii",
+      "lane": "heat-light",
+      "system": "carina",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:card-ii"
+      ]
+    },
+    {
+      "id": "card-iii",
+      "lane": "heat-light",
+      "system": "carina",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:card-iii"
+      ]
+    },
+    {
+      "id": "carina-e",
+      "lane": "heat-light",
+      "system": "carina",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:carina-e"
+      ]
+    },
+    {
+      "id": "care-i",
+      "lane": "heat-light",
+      "system": "carina",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:care-i"
+      ]
+    },
+    {
+      "id": "carina-f",
+      "lane": "heat-light",
+      "system": "carina",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:carina-f"
+      ]
+    },
+    {
+      "id": "gargantua-star",
+      "lane": "extreme",
+      "system": "gargantua",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:gargantua-star",
+        "deep-approach:bh-core"
+      ],
+      "local_evidence_builds": [
+        "666eed8a52a5e3c57f1980b87851ad72834bb5c1012b3d7cbe3571658cb3b3bf"
+      ]
+    },
+    {
+      "id": "gargantua-miller",
+      "lane": "extreme",
+      "system": "gargantua",
+      "state": "active_external",
+      "routes": [
+        "atlas-orbit:gargantua-miller",
+        "deep-approach:bh-ice"
+      ],
+      "note": "已由旧工作流领做，原生验收进行中。"
+    },
+    {
+      "id": "gargantua-mann",
+      "lane": "extreme",
+      "system": "gargantua",
+      "state": "active_external",
+      "routes": [
+        "atlas-orbit:gargantua-mann"
+      ],
+      "note": "旧工作流已交候选证据，正迁移到新队列。"
+    },
+    {
+      "id": "mann-i",
+      "lane": "extreme",
+      "system": "gargantua",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:mann-i"
+      ]
+    },
+    {
+      "id": "gargantua-edmunds",
+      "lane": "extreme",
+      "system": "gargantua",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:gargantua-edmunds"
+      ]
+    },
+    {
+      "id": "edmunds-i",
+      "lane": "extreme",
+      "system": "gargantua",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:edmunds-i"
+      ]
+    },
+    {
+      "id": "gargantua-halo",
+      "lane": "extreme",
+      "system": "gargantua",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:gargantua-halo"
+      ]
+    },
+    {
+      "id": "ghalo-i",
+      "lane": "extreme",
+      "system": "gargantua",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:ghalo-i"
+      ]
+    },
+    {
+      "id": "ghalo-ii",
+      "lane": "extreme",
+      "system": "gargantua",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:ghalo-ii"
+      ]
+    },
+    {
+      "id": "vela-pulsar-star",
+      "lane": "extreme",
+      "system": "vela-pulsar",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:vela-pulsar-star",
+        "deep-approach:vela-ns"
+      ],
+      "local_evidence_builds": [
+        "47c9e2d3fedc8253d7a37ed19c7a0711a61a2bace0072ebfd490055105b414b8"
+      ]
+    },
+    {
+      "id": "vela-b",
+      "lane": "extreme",
+      "system": "vela-pulsar",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:vela-b"
+      ]
+    },
+    {
+      "id": "vela-c",
+      "lane": "extreme",
+      "system": "vela-pulsar",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:vela-c"
+      ]
+    },
+    {
+      "id": "velac-i",
+      "lane": "extreme",
+      "system": "vela-pulsar",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:velac-i"
+      ]
+    },
+    {
+      "id": "vela-d",
+      "lane": "extreme",
+      "system": "vela-pulsar",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:vela-d"
+      ]
+    },
+    {
+      "id": "velad-i",
+      "lane": "extreme",
+      "system": "vela-pulsar",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:velad-i"
+      ]
+    },
+    {
+      "id": "cygnus-binary-star",
+      "lane": "extreme",
+      "system": "cygnus-binary",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:cygnus-binary-star",
+        "deep-approach:bin-stars"
+      ],
+      "local_evidence_builds": [
+        "228cee8f91c04da6aeae28cde5b1e8321488f35d4e948a0570096910795e8059"
+      ]
+    },
+    {
+      "id": "cygnus-b",
+      "lane": "extreme",
+      "system": "cygnus-binary",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:cygnus-b"
+      ]
+    },
+    {
+      "id": "cygnus-c",
+      "lane": "extreme",
+      "system": "cygnus-binary",
+      "state": "active_external",
+      "routes": [
+        "atlas-orbit:cygnus-c"
+      ],
+      "note": "旧工作流已交候选证据，正迁移到新队列。"
+    },
+    {
+      "id": "cygc-i",
+      "lane": "extreme",
+      "system": "cygnus-binary",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:cygc-i"
+      ]
+    },
+    {
+      "id": "cygnus-d",
+      "lane": "extreme",
+      "system": "cygnus-binary",
+      "state": "active_external",
+      "routes": [
+        "atlas-orbit:cygnus-d"
+      ],
+      "note": "旧工作流已交候选证据，正迁移到新队列。"
+    },
+    {
+      "id": "cygd-i",
+      "lane": "extreme",
+      "system": "cygnus-binary",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:cygd-i"
+      ]
+    },
+    {
+      "id": "cygd-ii",
+      "lane": "extreme",
+      "system": "cygnus-binary",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:cygd-ii"
+      ]
+    },
+    {
+      "id": "dyson-relay-inner",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:dyson-relay-inner"
+      ]
+    },
+    {
+      "id": "dyson-garden",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:dyson-garden"
+      ]
+    },
+    {
+      "id": "dgarden-i",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:dgarden-i"
+      ]
+    },
+    {
+      "id": "dyson-ice-outpost",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:dyson-ice-outpost"
+      ]
+    },
+    {
+      "id": "dice-i",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:dice-i"
+      ]
+    },
+    {
+      "id": "dyson-shepherd",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:dyson-shepherd"
+      ]
+    },
+    {
+      "id": "dshep-i",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:dshep-i"
+      ]
+    },
+    {
+      "id": "dshep-ii",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:dshep-ii"
+      ]
+    },
+    {
+      "id": "crab-nebula-star",
+      "lane": "heat-light",
+      "system": "crab-nebula",
+      "state": "local_verified",
+      "routes": [
+        "atlas-orbit:crab-nebula-star",
+        "telescope:obs-m1"
+      ],
+      "local_evidence_builds": [
+        "a8f2b558e736ddf2da295079a16a1c2d94a2708487ab3592231047670e5ef978"
+      ]
+    },
+    {
+      "id": "crab-anvil",
+      "lane": "heat-light",
+      "system": "crab-nebula",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:crab-anvil"
+      ]
+    },
+    {
+      "id": "crab-frost",
+      "lane": "heat-light",
+      "system": "crab-nebula",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:crab-frost"
+      ]
+    },
+    {
+      "id": "cfrost-i",
+      "lane": "heat-light",
+      "system": "crab-nebula",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:cfrost-i"
+      ]
+    },
+    {
+      "id": "crab-titan",
+      "lane": "heat-light",
+      "system": "crab-nebula",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:crab-titan"
+      ]
+    },
+    {
+      "id": "ctitan-i",
+      "lane": "heat-light",
+      "system": "crab-nebula",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:ctitan-i"
+      ]
+    },
+    {
+      "id": "ctitan-ii",
+      "lane": "heat-light",
+      "system": "crab-nebula",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:ctitan-ii"
+      ]
+    },
+    {
+      "id": "sanctum-mirror",
+      "lane": "fictional-zones",
+      "system": "elysian-sanctum",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:sanctum-mirror"
+      ]
+    },
+    {
+      "id": "smirror-i",
+      "lane": "fictional-zones",
+      "system": "elysian-sanctum",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:smirror-i"
+      ]
+    },
+    {
+      "id": "sanctum-ember",
+      "lane": "fictional-zones",
+      "system": "elysian-sanctum",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:sanctum-ember"
+      ]
+    },
+    {
+      "id": "sanctum-crown",
+      "lane": "fictional-zones",
+      "system": "elysian-sanctum",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:sanctum-crown"
+      ]
+    },
+    {
+      "id": "scrown-i",
+      "lane": "fictional-zones",
+      "system": "elysian-sanctum",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:scrown-i"
+      ]
+    },
+    {
+      "id": "scrown-ii",
+      "lane": "fictional-zones",
+      "system": "elysian-sanctum",
+      "state": "open",
+      "routes": [
+        "atlas-orbit:scrown-ii"
+      ]
+    },
+    {
+      "id": "imp-star",
+      "lane": "fictional-zones",
+      "system": "imperial-core",
+      "state": "local_verified",
+      "routes": [
+        "deep-approach:imp-star"
+      ],
+      "local_evidence_builds": [
+        "53be28d386adb7aa4ca0bcbe631e25041d55444550141e59c4f030d77303d523"
+      ]
+    },
+    {
+      "id": "imp-inner-lava",
+      "lane": "fictional-zones",
+      "system": "imperial-core",
+      "state": "open",
+      "routes": [
+        "deep-approach:imp-inner-lava"
+      ]
+    },
+    {
+      "id": "imp-desert",
+      "lane": "fictional-zones",
+      "system": "imperial-core",
+      "state": "open",
+      "routes": [
+        "deep-approach:imp-desert"
+      ]
+    },
+    {
+      "id": "imp-moon",
+      "lane": "fictional-zones",
+      "system": "imperial-core",
+      "state": "open",
+      "routes": [
+        "deep-approach:imp-moon"
+      ]
+    },
+    {
+      "id": "imp-belt",
+      "lane": "fictional-zones",
+      "system": "imperial-core",
+      "state": "open",
+      "routes": [
+        "deep-approach:imp-belt"
+      ]
+    },
+    {
+      "id": "imp-gas",
+      "lane": "fictional-zones",
+      "system": "imperial-core",
+      "state": "open",
+      "routes": [
+        "deep-approach:imp-gas"
+      ]
+    },
+    {
+      "id": "imp-gas-moon",
+      "lane": "fictional-zones",
+      "system": "imperial-core",
+      "state": "open",
+      "routes": [
+        "deep-approach:imp-gas-moon"
+      ]
+    },
+    {
+      "id": "imp-icegiant",
+      "lane": "fictional-zones",
+      "system": "imperial-core",
+      "state": "open",
+      "routes": [
+        "deep-approach:imp-icegiant"
+      ]
+    },
+    {
+      "id": "imp-comet",
+      "lane": "fictional-zones",
+      "system": "imperial-core",
+      "state": "open",
+      "routes": [
+        "deep-approach:imp-comet"
+      ]
+    },
+    {
+      "id": "car-desert-far",
+      "lane": "heat-light",
+      "system": "carina-pillars",
+      "state": "open",
+      "routes": [
+        "deep-approach:car-desert-far"
+      ]
+    },
+    {
+      "id": "car-belt",
+      "lane": "heat-light",
+      "system": "carina-pillars",
+      "state": "open",
+      "routes": [
+        "deep-approach:car-belt"
+      ]
+    },
+    {
+      "id": "car-gas",
+      "lane": "heat-light",
+      "system": "carina-pillars",
+      "state": "open",
+      "routes": [
+        "deep-approach:car-gas"
+      ]
+    },
+    {
+      "id": "car-ice-moon",
+      "lane": "heat-light",
+      "system": "carina-pillars",
+      "state": "open",
+      "routes": [
+        "deep-approach:car-ice-moon"
+      ]
+    },
+    {
+      "id": "car-rock-moon",
+      "lane": "heat-light",
+      "system": "carina-pillars",
+      "state": "open",
+      "routes": [
+        "deep-approach:car-rock-moon"
+      ]
+    },
+    {
+      "id": "car-icegiant",
+      "lane": "heat-light",
+      "system": "carina-pillars",
+      "state": "open",
+      "routes": [
+        "deep-approach:car-icegiant"
+      ]
+    },
+    {
+      "id": "car-toxic",
+      "lane": "heat-light",
+      "system": "carina-pillars",
+      "state": "open",
+      "routes": [
+        "deep-approach:car-toxic"
+      ]
+    },
+    {
+      "id": "car-comet",
+      "lane": "heat-light",
+      "system": "carina-pillars",
+      "state": "open",
+      "routes": [
+        "deep-approach:car-comet"
+      ]
+    },
+    {
+      "id": "bh-belt",
+      "lane": "extreme",
+      "system": "gargantua-bh",
+      "state": "open",
+      "routes": [
+        "deep-approach:bh-belt"
+      ]
+    },
+    {
+      "id": "bh-lava",
+      "lane": "extreme",
+      "system": "gargantua-bh",
+      "state": "open",
+      "routes": [
+        "deep-approach:bh-lava"
+      ]
+    },
+    {
+      "id": "bh-moon",
+      "lane": "extreme",
+      "system": "gargantua-bh",
+      "state": "open",
+      "routes": [
+        "deep-approach:bh-moon"
+      ]
+    },
+    {
+      "id": "bh-toxic-far",
+      "lane": "extreme",
+      "system": "gargantua-bh",
+      "state": "open",
+      "routes": [
+        "deep-approach:bh-toxic-far"
+      ]
+    },
+    {
+      "id": "bh-gas",
+      "lane": "extreme",
+      "system": "gargantua-bh",
+      "state": "open",
+      "routes": [
+        "deep-approach:bh-gas"
+      ]
+    },
+    {
+      "id": "bh-outer-belt",
+      "lane": "extreme",
+      "system": "gargantua-bh",
+      "state": "open",
+      "routes": [
+        "deep-approach:bh-outer-belt"
+      ]
+    },
+    {
+      "id": "dys-desert",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "deep-approach:dys-desert"
+      ]
+    },
+    {
+      "id": "dys-lava",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "deep-approach:dys-lava"
+      ]
+    },
+    {
+      "id": "dys-belt",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "deep-approach:dys-belt"
+      ]
+    },
+    {
+      "id": "dys-ice",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "deep-approach:dys-ice"
+      ]
+    },
+    {
+      "id": "dys-moon",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "deep-approach:dys-moon"
+      ]
+    },
+    {
+      "id": "dys-gas",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "deep-approach:dys-gas"
+      ]
+    },
+    {
+      "id": "dys-gas-moon",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "deep-approach:dys-gas-moon"
+      ]
+    },
+    {
+      "id": "dys-icegiant",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "deep-approach:dys-icegiant"
+      ]
+    },
+    {
+      "id": "dys-comet",
+      "lane": "fictional-zones",
+      "system": "dyson-horizon",
+      "state": "open",
+      "routes": [
+        "deep-approach:dys-comet"
+      ]
+    },
+    {
+      "id": "bin-lava",
+      "lane": "extreme",
+      "system": "cygnus-binary",
+      "state": "open",
+      "routes": [
+        "deep-approach:bin-lava"
+      ]
+    },
+    {
+      "id": "bin-moon",
+      "lane": "extreme",
+      "system": "cygnus-binary",
+      "state": "open",
+      "routes": [
+        "deep-approach:bin-moon"
+      ]
+    },
+    {
+      "id": "bin-belt",
+      "lane": "extreme",
+      "system": "cygnus-binary",
+      "state": "open",
+      "routes": [
+        "deep-approach:bin-belt"
+      ]
+    },
+    {
+      "id": "bin-toxic",
+      "lane": "extreme",
+      "system": "cygnus-binary",
+      "state": "open",
+      "routes": [
+        "deep-approach:bin-toxic"
+      ]
+    },
+    {
+      "id": "bin-desert",
+      "lane": "extreme",
+      "system": "cygnus-binary",
+      "state": "open",
+      "routes": [
+        "deep-approach:bin-desert"
+      ]
+    },
+    {
+      "id": "bin-icegiant",
+      "lane": "extreme",
+      "system": "cygnus-binary",
+      "state": "open",
+      "routes": [
+        "deep-approach:bin-icegiant"
+      ]
+    },
+    {
+      "id": "bin-comet",
+      "lane": "extreme",
+      "system": "cygnus-binary",
+      "state": "open",
+      "routes": [
+        "deep-approach:bin-comet"
+      ]
+    },
+    {
+      "id": "ori-star",
+      "lane": "fictional-zones",
+      "system": "ancient-gate",
+      "state": "local_verified",
+      "routes": [
+        "deep-approach:ori-star"
+      ],
+      "local_evidence_builds": [
+        "53be28d386adb7aa4ca0bcbe631e25041d55444550141e59c4f030d77303d523"
+      ]
+    },
+    {
+      "id": "ori-desert",
+      "lane": "fictional-zones",
+      "system": "ancient-gate",
+      "state": "open",
+      "routes": [
+        "deep-approach:ori-desert"
+      ]
+    },
+    {
+      "id": "ori-belt",
+      "lane": "fictional-zones",
+      "system": "ancient-gate",
+      "state": "open",
+      "routes": [
+        "deep-approach:ori-belt"
+      ]
+    },
+    {
+      "id": "ori-ice",
+      "lane": "fictional-zones",
+      "system": "ancient-gate",
+      "state": "open",
+      "routes": [
+        "deep-approach:ori-ice"
+      ]
+    },
+    {
+      "id": "ori-moon",
+      "lane": "fictional-zones",
+      "system": "ancient-gate",
+      "state": "open",
+      "routes": [
+        "deep-approach:ori-moon"
+      ]
+    },
+    {
+      "id": "ori-gas",
+      "lane": "fictional-zones",
+      "system": "ancient-gate",
+      "state": "open",
+      "routes": [
+        "deep-approach:ori-gas"
+      ]
+    },
+    {
+      "id": "ori-icegiant",
+      "lane": "fictional-zones",
+      "system": "ancient-gate",
+      "state": "open",
+      "routes": [
+        "deep-approach:ori-icegiant"
+      ]
+    },
+    {
+      "id": "ori-comet",
+      "lane": "fictional-zones",
+      "system": "ancient-gate",
+      "state": "open",
+      "routes": [
+        "deep-approach:ori-comet"
+      ]
+    },
+    {
+      "id": "arr-star",
+      "lane": "nearby",
+      "system": "arrakis-dune",
+      "state": "local_verified",
+      "routes": [
+        "deep-approach:arr-star"
+      ],
+      "local_evidence_builds": [
+        "53be28d386adb7aa4ca0bcbe631e25041d55444550141e59c4f030d77303d523"
+      ]
+    },
+    {
+      "id": "arr-lava",
+      "lane": "nearby",
+      "system": "arrakis-dune",
+      "state": "open",
+      "routes": [
+        "deep-approach:arr-lava"
+      ]
+    },
+    {
+      "id": "arr-desert",
+      "lane": "nearby",
+      "system": "arrakis-dune",
+      "state": "open",
+      "routes": [
+        "deep-approach:arr-desert"
+      ]
+    },
+    {
+      "id": "arr-moon",
+      "lane": "nearby",
+      "system": "arrakis-dune",
+      "state": "open",
+      "routes": [
+        "deep-approach:arr-moon"
+      ]
+    },
+    {
+      "id": "arr-belt",
+      "lane": "nearby",
+      "system": "arrakis-dune",
+      "state": "open",
+      "routes": [
+        "deep-approach:arr-belt"
+      ]
+    },
+    {
+      "id": "arr-toxic",
+      "lane": "nearby",
+      "system": "arrakis-dune",
+      "state": "open",
+      "routes": [
+        "deep-approach:arr-toxic"
+      ]
+    },
+    {
+      "id": "arr-gas",
+      "lane": "nearby",
+      "system": "arrakis-dune",
+      "state": "open",
+      "routes": [
+        "deep-approach:arr-gas"
+      ]
+    },
+    {
+      "id": "arr-ice",
+      "lane": "nearby",
+      "system": "arrakis-dune",
+      "state": "open",
+      "routes": [
+        "deep-approach:arr-ice"
+      ]
+    },
+    {
+      "id": "arr-comet",
+      "lane": "nearby",
+      "system": "arrakis-dune",
+      "state": "open",
+      "routes": [
+        "deep-approach:arr-comet"
+      ]
+    },
+    {
+      "id": "vela-belt",
+      "lane": "extreme",
+      "system": "vela-pulsar",
+      "state": "open",
+      "routes": [
+        "deep-approach:vela-belt"
+      ]
+    },
+    {
+      "id": "vela-lava",
+      "lane": "extreme",
+      "system": "vela-pulsar",
+      "state": "open",
+      "routes": [
+        "deep-approach:vela-lava"
+      ]
+    },
+    {
+      "id": "vela-toxic",
+      "lane": "extreme",
+      "system": "vela-pulsar",
+      "state": "open",
+      "routes": [
+        "deep-approach:vela-toxic"
+      ]
+    },
+    {
+      "id": "vela-moon",
+      "lane": "extreme",
+      "system": "vela-pulsar",
+      "state": "open",
+      "routes": [
+        "deep-approach:vela-moon"
+      ]
+    },
+    {
+      "id": "vela-icegiant",
+      "lane": "extreme",
+      "system": "vela-pulsar",
+      "state": "open",
+      "routes": [
+        "deep-approach:vela-icegiant"
+      ]
+    },
+    {
+      "id": "vela-ice",
+      "lane": "extreme",
+      "system": "vela-pulsar",
+      "state": "open",
+      "routes": [
+        "deep-approach:vela-ice"
+      ]
+    },
+    {
+      "id": "vela-comet",
+      "lane": "extreme",
+      "system": "vela-pulsar",
+      "state": "open",
+      "routes": [
+        "deep-approach:vela-comet"
+      ]
+    },
+    {
+      "id": "bet-star",
+      "lane": "heat-light",
+      "system": "betelgeuse-supergiant",
+      "state": "local_verified",
+      "routes": [
+        "deep-approach:bet-star"
+      ],
+      "local_evidence_builds": [
+        "53be28d386adb7aa4ca0bcbe631e25041d55444550141e59c4f030d77303d523"
+      ]
+    },
+    {
+      "id": "bet-hotjup",
+      "lane": "heat-light",
+      "system": "betelgeuse-supergiant",
+      "state": "open",
+      "routes": [
+        "deep-approach:bet-hotjup"
+      ]
+    },
+    {
+      "id": "bet-carbon",
+      "lane": "heat-light",
+      "system": "betelgeuse-supergiant",
+      "state": "open",
+      "routes": [
+        "deep-approach:bet-carbon"
+      ]
+    },
+    {
+      "id": "bet-belt",
+      "lane": "heat-light",
+      "system": "betelgeuse-supergiant",
+      "state": "open",
+      "routes": [
+        "deep-approach:bet-belt"
+      ]
+    },
+    {
+      "id": "bet-icegiant",
+      "lane": "heat-light",
+      "system": "betelgeuse-supergiant",
+      "state": "open",
+      "routes": [
+        "deep-approach:bet-icegiant"
+      ]
+    },
+    {
+      "id": "bet-comet",
+      "lane": "heat-light",
+      "system": "betelgeuse-supergiant",
+      "state": "open",
+      "routes": [
+        "deep-approach:bet-comet"
+      ]
+    },
+    {
+      "id": "tr1-comet",
+      "lane": "nearby",
+      "system": "trappist-seven",
+      "state": "open",
+      "routes": [
+        "deep-approach:tr1-comet"
+      ]
+    },
+    {
+      "id": "kep-star",
+      "lane": "heat-light",
+      "system": "kepler-oceanica",
+      "state": "local_verified",
+      "routes": [
+        "deep-approach:kep-star"
+      ],
+      "local_evidence_builds": [
+        "94499062dc6833c526d9c2b9c198062164d75b981a469c94daef427bf0baa629"
+      ]
+    },
+    {
+      "id": "kep-lava",
+      "lane": "heat-light",
+      "system": "kepler-oceanica",
+      "state": "open",
+      "routes": [
+        "deep-approach:kep-lava"
+      ]
+    },
+    {
+      "id": "kep-22b",
+      "lane": "heat-light",
+      "system": "kepler-oceanica",
+      "state": "local_verified",
+      "routes": [
+        "deep-approach:kep-22b"
+      ],
+      "local_evidence_builds": [
+        "53be28d386adb7aa4ca0bcbe631e25041d55444550141e59c4f030d77303d523"
+      ]
+    },
+    {
+      "id": "kep-desert",
+      "lane": "heat-light",
+      "system": "kepler-oceanica",
+      "state": "open",
+      "routes": [
+        "deep-approach:kep-desert"
+      ]
+    },
+    {
+      "id": "kep-belt",
+      "lane": "heat-light",
+      "system": "kepler-oceanica",
+      "state": "open",
+      "routes": [
+        "deep-approach:kep-belt"
+      ]
+    },
+    {
+      "id": "kep-gas",
+      "lane": "heat-light",
+      "system": "kepler-oceanica",
+      "state": "open",
+      "routes": [
+        "deep-approach:kep-gas"
+      ]
+    },
+    {
+      "id": "kep-gas-moon",
+      "lane": "heat-light",
+      "system": "kepler-oceanica",
+      "state": "open",
+      "routes": [
+        "deep-approach:kep-gas-moon"
+      ]
+    },
+    {
+      "id": "kep-icegiant",
+      "lane": "heat-light",
+      "system": "kepler-oceanica",
+      "state": "open",
+      "routes": [
+        "deep-approach:kep-icegiant"
+      ]
+    },
+    {
+      "id": "obs-m31",
+      "lane": "telescope",
+      "system": "telescope",
+      "state": "local_verified",
+      "routes": [
+        "telescope:obs-m31"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "obs-m104",
+      "lane": "telescope",
+      "system": "telescope",
+      "state": "local_verified",
+      "routes": [
+        "telescope:obs-m104"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "obs-m13",
+      "lane": "telescope",
+      "system": "telescope",
+      "state": "local_verified",
+      "routes": [
+        "telescope:obs-m13"
+      ],
+      "local_evidence_builds": [
+        "53be28d386adb7aa4ca0bcbe631e25041d55444550141e59c4f030d77303d523"
+      ]
+    },
+    {
+      "id": "obs-3c273",
+      "lane": "telescope",
+      "system": "telescope",
+      "state": "local_verified",
+      "routes": [
+        "telescope:obs-3c273"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "obs-m16",
+      "lane": "telescope",
+      "system": "telescope",
+      "state": "local_verified",
+      "routes": [
+        "telescope:obs-m16"
+      ],
+      "local_evidence_builds": [
+        "53be28d386adb7aa4ca0bcbe631e25041d55444550141e59c4f030d77303d523"
+      ]
+    },
+    {
+      "id": "obs-m51",
+      "lane": "telescope",
+      "system": "telescope",
+      "state": "local_verified",
+      "routes": [
+        "telescope:obs-m51"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "obs-cartwheel",
+      "lane": "telescope",
+      "system": "telescope",
+      "state": "local_verified",
+      "routes": [
+        "telescope:obs-cartwheel"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    },
+    {
+      "id": "obs-m87",
+      "lane": "telescope",
+      "system": "telescope",
+      "state": "local_verified",
+      "routes": [
+        "telescope:obs-m87"
+      ],
+      "local_evidence_builds": [
+        "53be28d386adb7aa4ca0bcbe631e25041d55444550141e59c4f030d77303d523"
+      ]
+    },
+    {
+      "id": "obs-cena",
+      "lane": "telescope",
+      "system": "telescope",
+      "state": "local_verified",
+      "routes": [
+        "telescope:obs-cena"
+      ],
+      "local_evidence_builds": [
+        "53be28d386adb7aa4ca0bcbe631e25041d55444550141e59c4f030d77303d523"
+      ]
+    },
+    {
+      "id": "obs-m33",
+      "lane": "telescope",
+      "system": "telescope",
+      "state": "local_verified",
+      "routes": [
+        "telescope:obs-m33"
+      ],
+      "local_evidence_builds": [
+        "53be28d386adb7aa4ca0bcbe631e25041d55444550141e59c4f030d77303d523"
+      ]
+    },
+    {
+      "id": "obs-lmc",
+      "lane": "telescope",
+      "system": "telescope",
+      "state": "local_verified",
+      "routes": [
+        "telescope:obs-lmc"
+      ],
+      "local_evidence_builds": [
+        "53be28d386adb7aa4ca0bcbe631e25041d55444550141e59c4f030d77303d523"
+      ]
+    },
+    {
+      "id": "obs-m57",
+      "lane": "telescope",
+      "system": "telescope",
+      "state": "local_verified",
+      "routes": [
+        "telescope:obs-m57"
+      ],
+      "local_evidence_builds": [
+        "53be28d386adb7aa4ca0bcbe631e25041d55444550141e59c4f030d77303d523"
+      ]
+    },
+    {
+      "id": "obs-stephan",
+      "lane": "telescope",
+      "system": "telescope",
+      "state": "local_verified",
+      "routes": [
+        "telescope:obs-stephan"
+      ],
+      "local_evidence_builds": [
+        "210dad5f4d65a5b783c3c8664a298fee00eb6926cef9b092e02ae0813ffcc6c5"
+      ]
+    }
+  ]
+}
