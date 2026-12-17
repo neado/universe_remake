@@ -1,0 +1,224 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "ori-icegiant",
+  "sourceCommit": "5ccd10b41e37b7d887ab47bbc123e85f86b4a1e6738f6088ea2a6d9bf2dfe3f5",
+  "build": "478f38aa2aefc364e56e53d304d2dd588458701b09fbdb21635174bc3c022b4a",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "1f9e5e302b4f39ace1876b94dd9d09d9c5e92c3ce78885644568bcf48894db92"
+    }
+  },
+  "routes": {
+    "deep-approach:ori-icegiant": {
+      "kind": "flight-scene",
+      "entry": "Explore 古代星门 → G 打开天体指南 → 选择深蓝带环冰巨星。选中即安装风暴，不二次按 G。",
+      "exit": "Esc 结束并还原旧材质；W 实测移动。",
+      "reset": "G 收起 +16h，GPU 归零且材质 UUID 不变；重开为 0h。",
+      "focus": "对照打开 compare 得焦；G 关或 Esc 退出回游戏画布。",
+      "neighbor": "实选同系 ori-ice，此云壳和路线均不存在。",
+      "report": {
+        "file": "route-report.json",
+        "sha256": "240e5134fbfa888b0bb2535cc0eaac296222a1cfabd539f387b6533565b34a18"
+      },
+      "change": {
+        "channel": "main-renderer",
+        "action": "同机位点击 16h 风切变对照，实际球面及高云着色器相位改变，点回还原。",
+        "before": 0,
+        "after": 33.6
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/cold.png",
+      "sha256": "adc98586b72f7e3f7b26e6cb1a0891285be7a23977a28b9797349ad26b702b19",
+      "caption": "首次选中冰巨星 · 对照尚未打开",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:ori-icegiant",
+      "build": "478f38aa2aefc364e56e53d304d2dd588458701b09fbdb21635174bc3c022b4a",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "frames/cold-15.png",
+      "sha256": "84c647b8b933c773bf653ca206912183e51cdc8d84a907fd1ca1a6943dc51b1a",
+      "caption": "默认巡飞：近侧云层",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:ori-icegiant",
+      "build": "478f38aa2aefc364e56e53d304d2dd588458701b09fbdb21635174bc3c022b4a",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "frames/cold-45.png",
+      "sha256": "c6997df49169b8aa8eaaff4867750a5c9127123ad51e3db45ef847a361f34b3e",
+      "caption": "默认巡飞：云带与星环",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:ori-icegiant",
+      "build": "478f38aa2aefc364e56e53d304d2dd588458701b09fbdb21635174bc3c022b4a",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "frames/cold-75.png",
+      "sha256": "698a72f164eb318b883438094609bcbb55b37ebb268cbf34ed330cd0e478b6b1",
+      "caption": "默认巡飞：掠光云丝",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:ori-icegiant",
+      "build": "478f38aa2aefc364e56e53d304d2dd588458701b09fbdb21635174bc3c022b4a",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "frames/cold-105.png",
+      "sha256": "e6dbf1206767352e2e701b65a7e00b1183597bea43c82d6e50b087af528d8dc8",
+      "caption": "默认巡飞：离开近掠弧段",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:ori-icegiant",
+      "build": "478f38aa2aefc364e56e53d304d2dd588458701b09fbdb21635174bc3c022b4a",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "frames/8-a.png",
+      "sha256": "6245daba0b8e36719248d4b6270595299d671d53855a80629438d927ee69238c",
+      "caption": "8% 全盘风暴 · 0 h",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:ori-icegiant",
+      "build": "478f38aa2aefc364e56e53d304d2dd588458701b09fbdb21635174bc3c022b4a",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "frames/8-b.png",
+      "sha256": "ba4c7338f5d1f60cba78110a1a74b9c56c583c4d21ff6d6cede567697873ad32",
+      "caption": "8% 全盘风暴 · +16 h",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:ori-icegiant",
+      "build": "478f38aa2aefc364e56e53d304d2dd588458701b09fbdb21635174bc3c022b4a",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "frames/15-a.png",
+      "sha256": "28c09e32c3b307ab92837a64d802ee00d392b2a56532fe84c78d0a89683e3728",
+      "caption": "15% 中距眼墙 · 0 h",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:ori-icegiant",
+      "build": "478f38aa2aefc364e56e53d304d2dd588458701b09fbdb21635174bc3c022b4a",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "frames/15-b.png",
+      "sha256": "939cf209d800579f18e385a513b63f75bf8ea82c8f901a3dc6ea7652e8561638",
+      "caption": "15% 中距眼墙 · +16 h",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:ori-icegiant",
+      "build": "478f38aa2aefc364e56e53d304d2dd588458701b09fbdb21635174bc3c022b4a",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "frames/25-a.png",
+      "sha256": "140be48b74c4a009ef81baa37dba130f34cf50d9e5fcd5d0f888a21bf8487061",
+      "caption": "25% 近掠云带 · 0 h",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:ori-icegiant",
+      "build": "478f38aa2aefc364e56e53d304d2dd588458701b09fbdb21635174bc3c022b4a",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "frames/25-b.png",
+      "sha256": "ab566e1eccfc01c9bac2dab9810aab488288ff706f8b7777732d05e649efa238",
+      "caption": "25% 近掠云带 · +16 h",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:ori-icegiant",
+      "build": "478f38aa2aefc364e56e53d304d2dd588458701b09fbdb21635174bc3c022b4a",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "frames/37-a.png",
+      "sha256": "e2a99c07a3ec766f11dc71f38e46b4f4c1d8cb2fb9c3accfd5df279adefb82b8",
+      "caption": "37% 侧光晨昏线 · 0 h",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:ori-icegiant",
+      "build": "478f38aa2aefc364e56e53d304d2dd588458701b09fbdb21635174bc3c022b4a",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "frames/37-b.png",
+      "sha256": "40446274b171d4c865bcae7350ea17d98974577072257d1e067744ced76cb90c",
+      "caption": "37% 侧光晨昏线 · +16 h",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:ori-icegiant",
+      "build": "478f38aa2aefc364e56e53d304d2dd588458701b09fbdb21635174bc3c022b4a",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "frames/closed.png",
+      "sha256": "6e1a803e3684ee59edd0776a99d8f9c946cbf6ba5caf50f0043297e6da928ab8",
+      "caption": "G 关闭对照 · 基准 0 h 主景保留",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:ori-icegiant",
+      "build": "478f38aa2aefc364e56e53d304d2dd588458701b09fbdb21635174bc3c022b4a",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "d814671ddb5b4339cb4bc828b5b16bcacdb5d637e5e8e05ba8fbff32718fd0ae"
+  }
+}
