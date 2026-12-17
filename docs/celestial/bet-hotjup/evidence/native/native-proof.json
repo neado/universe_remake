@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "bet-hotjup",
+  "sourceCommit": "fb2cec3c7c06bc31158f58d3202b8c3646a35e298b821ea63345b3cd0cec41cb",
+  "build": "b531b4f728c7f5f6e09acac3b08e073283a21bfa8aa2e532dbf11ad1121e4037",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "5d95c4624eef165539dbd58a0bd69a793057fd037150490620b199bac871d8e7"
+    }
+  },
+  "routes": {
+    "deep-approach:bet-hotjup": {
+      "kind": "flight-scene",
+      "entry": "真实 Explore 参宿四星系 → G 目录 → 赤焰热木星 → G 开启主景对照，焦点 compare。",
+      "exit": "Esc 结束巡飞、控件隐藏；手动驾驶发生位移。",
+      "reset": "四组 A→B→A；G 关闭并重开得到默认紧致模式。",
+      "neighbor": "从目录切换到 bet-icegiant，热木星控件不再出现。",
+      "focus": "开启时为 compare；Esc 返回 explore-canvas。",
+      "change": {
+        "channel": "main-renderer",
+        "action": "同机位 59% 紧致和延展包层切换；固定无 HUD 区域 [150, 270, 1480, 735] 的平均显示亮度（0–255）。",
+        "before": 33.56739,
+        "after": 45.89236
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "17876d65432f303a20c0019c169e09dc672b7ff7424c5f14f12f9a0fcf833b99"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-compact.png",
+      "sha256": "e4f4bb6c85c4546e8fd0b6bc5c4bdff30f7f786aa00c1e2086495536cb0196ab",
+      "route": "deep-approach:bet-hotjup",
+      "build": "b531b4f728c7f5f6e09acac3b08e073283a21bfa8aa2e532dbf11ad1121e4037",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞机位 8% / 紧致包层，模型下风端 1.8 Rₚ。"
+    },
+    {
+      "file": "01-extended.png",
+      "sha256": "7f91e3b9a9c92ef9c44effc5deefdcba0cd4dd51040be91d0661666d0e912856",
+      "route": "deep-approach:bet-hotjup",
+      "build": "b531b4f728c7f5f6e09acac3b08e073283a21bfa8aa2e532dbf11ad1121e4037",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞机位 8% / 延展包层，模型下风端 5.4 Rₚ。"
+    },
+    {
+      "file": "02-compact.png",
+      "sha256": "05668c2c172a5f9ce902d66d12ecc325972256b7a505c9abaa6eee86eb077b7f",
+      "route": "deep-approach:bet-hotjup",
+      "build": "b531b4f728c7f5f6e09acac3b08e073283a21bfa8aa2e532dbf11ad1121e4037",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞机位 32% / 紧致包层，模型下风端 1.8 Rₚ。"
+    },
+    {
+      "file": "02-extended.png",
+      "sha256": "c3c5130ab6e30344d74c9b44ec16810254e04e52afff1267652d8444dd92298e",
+      "route": "deep-approach:bet-hotjup",
+      "build": "b531b4f728c7f5f6e09acac3b08e073283a21bfa8aa2e532dbf11ad1121e4037",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞机位 32% / 延展包层，模型下风端 5.4 Rₚ。"
+    },
+    {
+      "file": "03-compact.png",
+      "sha256": "da52ff4ce5f52a7b115bdbc35fc44a7772550255952bc3f87bcd7016b65f1f97",
+      "route": "deep-approach:bet-hotjup",
+      "build": "b531b4f728c7f5f6e09acac3b08e073283a21bfa8aa2e532dbf11ad1121e4037",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞机位 59% / 紧致包层，模型下风端 1.8 Rₚ。"
+    },
+    {
+      "file": "03-extended.png",
+      "sha256": "761941c575e5552991d4e205c258af375ae572fbf0488faf9546cf63ce6dd89a",
+      "route": "deep-approach:bet-hotjup",
+      "build": "b531b4f728c7f5f6e09acac3b08e073283a21bfa8aa2e532dbf11ad1121e4037",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞机位 59% / 延展包层，模型下风端 5.4 Rₚ。"
+    },
+    {
+      "file": "04-compact.png",
+      "sha256": "5b809b2f8b79d405b609e4c2ad288220294347a1461b5e4f47ddc04ec5646bd0",
+      "route": "deep-approach:bet-hotjup",
+      "build": "b531b4f728c7f5f6e09acac3b08e073283a21bfa8aa2e532dbf11ad1121e4037",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞机位 86% / 紧致包层，模型下风端 1.8 Rₚ。"
+    },
+    {
+      "file": "04-extended.png",
+      "sha256": "0839284952a76b50bddb9037c2facc791ca5e0bd48713e710813cf94a70500e4",
+      "route": "deep-approach:bet-hotjup",
+      "build": "b531b4f728c7f5f6e09acac3b08e073283a21bfa8aa2e532dbf11ad1121e4037",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞机位 86% / 延展包层，模型下风端 5.4 Rₚ。"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "82650955096a07927f3e0c95c731acaf089b9b3e74c0b2f4ff51000c2e5fd617"
+  }
+}

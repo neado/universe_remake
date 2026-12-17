@@ -1,0 +1,682 @@
+{
+  "id": "bet-hotjup",
+  "sys": "betelgeuse-supergiant",
+  "entry": {
+    "route": "deep-approach:bet-hotjup",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "tipRp": 1.8,
+      "axis": [
+        -0.8816099451691312,
+        -0.0007194796128010346,
+        0.4719781636134967
+      ],
+      "label": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+    },
+    "status": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+  },
+  "frames": [
+    {
+      "phase": 8,
+      "before": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "scrub",
+        "camera": [
+          -965.434673,
+          66.924974,
+          -38.598744,
+          0.017559,
+          0.994636,
+          0.094849,
+          0.037333,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "tipRp": 1.8,
+          "axis": [
+            -0.8832965033403606,
+            -0.0008431496468538522,
+            0.46881401033391207
+          ],
+          "label": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+        },
+        "status": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+      },
+      "after": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "1",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          -965.434673,
+          66.924974,
+          -38.598744,
+          0.017559,
+          0.994636,
+          0.094849,
+          0.037333,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "tipRp": 5.4,
+          "axis": [
+            -0.8832965033403606,
+            -0.0008431496468538522,
+            0.46881401033391207
+          ],
+          "label": "虚构 · 大气逃逸包层 | 延展  · 下风端 5.4 Rₚ（模型）"
+        },
+        "status": "虚构 · 大气逃逸包层 | 延展  · 下风端 5.4 Rₚ（模型）"
+      },
+      "restore": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          -965.434673,
+          66.924974,
+          -38.598744,
+          0.017559,
+          0.994636,
+          0.094849,
+          0.037333,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "tipRp": 1.8,
+          "axis": [
+            -0.8832965033403606,
+            -0.0008431496468538522,
+            0.46881401033391207
+          ],
+          "label": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+        },
+        "status": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+      },
+      "pathA": "01-compact.png",
+      "pathB": "01-extended.png",
+      "control": "8-restored.png (diagnostic; regenerate via probe, not counted as an original)",
+      "flightA": {
+        "position": [
+          -966.8747802724577,
+          60.44121845169707,
+          -28.2080268150671
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -966.8747802724577,
+          60.44121845169707,
+          -28.2080268150671
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 32,
+      "before": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "scrub",
+        "camera": [
+          -966.938298,
+          32.685538,
+          44.067391,
+          -0.069836,
+          0.996266,
+          0.037983,
+          0.033669,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "tipRp": 1.8,
+          "axis": [
+            -0.8850876075925024,
+            -0.0009753962534471309,
+            0.4654234367630509
+          ],
+          "label": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+        },
+        "status": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+      },
+      "after": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "1",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          -966.938298,
+          32.685538,
+          44.067391,
+          -0.069836,
+          0.996266,
+          0.037983,
+          0.033669,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "tipRp": 5.4,
+          "axis": [
+            -0.8850876075925024,
+            -0.0009753962534471309,
+            0.4654234367630509
+          ],
+          "label": "虚构 · 大气逃逸包层 | 延展  · 下风端 5.4 Rₚ（模型）"
+        },
+        "status": "虚构 · 大气逃逸包层 | 延展  · 下风端 5.4 Rₚ（模型）"
+      },
+      "restore": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          -966.938298,
+          32.685538,
+          44.067391,
+          -0.069836,
+          0.996266,
+          0.037983,
+          0.033669,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "tipRp": 1.8,
+          "axis": [
+            -0.8850876075925024,
+            -0.0009753962534471309,
+            0.4654234367630509
+          ],
+          "label": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+        },
+        "status": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+      },
+      "pathA": "02-compact.png",
+      "pathB": "02-extended.png",
+      "control": "32-restored.png (diagnostic; regenerate via probe, not counted as an original)",
+      "flightA": {
+        "position": [
+          -975.8315413872702,
+          27.923066369244353,
+          51.16028139239667
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -975.8315413872702,
+          27.923066369244353,
+          51.16028139239667
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 59,
+      "before": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "scrub",
+        "camera": [
+          -1052.900893,
+          49.678258,
+          48.15845,
+          0.203096,
+          0.942639,
+          0.030244,
+          -0.263191,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "tipRp": 1.8,
+          "axis": [
+            -0.8871545981797976,
+            -0.0011292052887884724,
+            0.46147095664175647
+          ],
+          "label": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+        },
+        "status": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+      },
+      "after": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "1",
+        "phase": "0.59000",
+        "active": "compare",
+        "camera": [
+          -1052.900893,
+          49.678258,
+          48.15845,
+          0.203096,
+          0.942639,
+          0.030244,
+          -0.263191,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "tipRp": 5.4,
+          "axis": [
+            -0.8871545981797976,
+            -0.0011292052887884724,
+            0.46147095664175647
+          ],
+          "label": "虚构 · 大气逃逸包层 | 延展  · 下风端 5.4 Rₚ（模型）"
+        },
+        "status": "虚构 · 大气逃逸包层 | 延展  · 下风端 5.4 Rₚ（模型）"
+      },
+      "restore": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "compare",
+        "camera": [
+          -1052.900893,
+          49.678258,
+          48.15845,
+          0.203096,
+          0.942639,
+          0.030244,
+          -0.263191,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "tipRp": 1.8,
+          "axis": [
+            -0.8871545981797976,
+            -0.0011292052887884724,
+            0.46147095664175647
+          ],
+          "label": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+        },
+        "status": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+      },
+      "pathA": "03-compact.png",
+      "pathB": "03-extended.png",
+      "control": "59-restored.png (diagnostic; regenerate via probe, not counted as an original)",
+      "flightA": {
+        "position": [
+          -1064.8938712378217,
+          52.256772438606426,
+          49.42326007243986
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -1064.8938712378217,
+          52.256772438606426,
+          49.42326007243986
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 86,
+      "before": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "scrub",
+        "camera": [
+          -1141.425263,
+          113.614746,
+          125.573492,
+          -0.516713,
+          -0.633897,
+          0.091681,
+          0.568135,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "tipRp": 1.8,
+          "axis": [
+            -0.8903243871612291,
+            -0.0013676311039907197,
+            0.45532473599744755
+          ],
+          "label": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+        },
+        "status": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+      },
+      "after": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "1",
+        "phase": "0.86000",
+        "active": "compare",
+        "camera": [
+          -1141.425263,
+          113.614746,
+          125.573492,
+          -0.516713,
+          -0.633897,
+          0.091681,
+          0.568135,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "tipRp": 5.4,
+          "axis": [
+            -0.8903243871612291,
+            -0.0013676311039907197,
+            0.45532473599744755
+          ],
+          "label": "虚构 · 大气逃逸包层 | 延展  · 下风端 5.4 Rₚ（模型）"
+        },
+        "status": "虚构 · 大气逃逸包层 | 延展  · 下风端 5.4 Rₚ（模型）"
+      },
+      "restore": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "compare",
+        "camera": [
+          -1141.425263,
+          113.614746,
+          125.573492,
+          -0.516713,
+          -0.633897,
+          0.091681,
+          0.568135,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "tipRp": 1.8,
+          "axis": [
+            -0.8903243871612291,
+            -0.0013676311039907197,
+            0.45532473599744755
+          ],
+          "label": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+        },
+        "status": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+      },
+      "pathA": "04-compact.png",
+      "pathB": "04-extended.png",
+      "control": "86-restored.png (diagnostic; regenerate via probe, not counted as an original)",
+      "flightA": {
+        "position": [
+          -1137.0778292079704,
+          121.66747701523245,
+          133.83989108319145
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -1137.0778292079704,
+          121.66747701523245,
+          133.83989108319145
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:bet-hotjup",
+    "mode": "0",
+    "phase": "0.86000",
+    "active": "compare",
+    "camera": [
+      -1141.425263,
+      113.614746,
+      125.573492,
+      -0.516713,
+      -0.633897,
+      0.091681,
+      0.568135,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "tipRp": 1.8,
+      "axis": [
+        -0.8903243871612291,
+        -0.0013676311039907197,
+        0.45532473599744755
+      ],
+      "label": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+    },
+    "status": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+  },
+  "flight0": {
+    "sys": "betelgeuse-supergiant",
+    "id": "bet-hotjup",
+    "active": true,
+    "flight": {
+      "position": [
+        -1137.0778292079704,
+        121.66747701523245,
+        133.83989108319145
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "betelgeuse-supergiant",
+    "id": "bet-hotjup",
+    "active": true,
+    "flight": {
+      "position": [
+        -1132.7310853645527,
+        132.55910341918633,
+        135.873637374707
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "betelgeuse-supergiant",
+    "id": "bet-hotjup",
+    "active": false,
+    "flight": {
+      "position": [
+        -1133.4990600874698,
+        132.50066813272534,
+        134.36226543884632
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "betelgeuse-supergiant",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        -1127.9365962908503,
+        144.28505486636965,
+        137.72223482528722
+      ],
+      "velocity": [
+        23.798760696919228,
+        39.94012712353788,
+        21.43185847157098
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.87521",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "bet-icegiant",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.87521",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": [],
+  "measure": {
+    "8": {
+      "roiLTRB": [
+        150,
+        270,
+        1480,
+        735
+      ],
+      "pixels": 618450,
+      "AmeanY": 32.52472,
+      "BmeanY": 40.07609,
+      "treatment": {
+        "over12": 132516,
+        "peak": 211,
+        "meanPeak": 15.50078
+      },
+      "restore": {
+        "over12": 0,
+        "peak": 0,
+        "meanPeak": 0.0
+      },
+      "Asha256RGB8": "bbe9998aee17ba7c52da0ce872902138431e10c077b74ed0d667f3615d6a86b2",
+      "restoreSha256RGB8": "bbe9998aee17ba7c52da0ce872902138431e10c077b74ed0d667f3615d6a86b2"
+    },
+    "32": {
+      "roiLTRB": [
+        150,
+        270,
+        1480,
+        735
+      ],
+      "pixels": 618450,
+      "AmeanY": 65.07549,
+      "BmeanY": 76.804,
+      "treatment": {
+        "over12": 225067,
+        "peak": 211,
+        "meanPeak": 26.835
+      },
+      "restore": {
+        "over12": 0,
+        "peak": 0,
+        "meanPeak": 0.0
+      },
+      "Asha256RGB8": "84278057eb2e9c44d6dfeff377f43f37545b07bfd08bd57ea037e5a08334e40f",
+      "restoreSha256RGB8": "84278057eb2e9c44d6dfeff377f43f37545b07bfd08bd57ea037e5a08334e40f"
+    },
+    "59": {
+      "roiLTRB": [
+        150,
+        270,
+        1480,
+        735
+      ],
+      "pixels": 618450,
+      "AmeanY": 33.56739,
+      "BmeanY": 45.89236,
+      "treatment": {
+        "over12": 314776,
+        "peak": 205,
+        "meanPeak": 28.9866
+      },
+      "restore": {
+        "over12": 0,
+        "peak": 0,
+        "meanPeak": 0.0
+      },
+      "Asha256RGB8": "517c5ed8386ee518a7c7cb0b3566d4b70be59c37f2bf135ed9e57cb4f0972eff",
+      "restoreSha256RGB8": "517c5ed8386ee518a7c7cb0b3566d4b70be59c37f2bf135ed9e57cb4f0972eff"
+    },
+    "86": {
+      "roiLTRB": [
+        150,
+        270,
+        1480,
+        735
+      ],
+      "pixels": 618450,
+      "AmeanY": 29.33814,
+      "BmeanY": 35.44859,
+      "treatment": {
+        "over12": 148879,
+        "peak": 176,
+        "meanPeak": 11.42912
+      },
+      "restore": {
+        "over12": 0,
+        "peak": 0,
+        "meanPeak": 0.0
+      },
+      "Asha256RGB8": "a1e5344ec188cfcede689875803f63b6ba91094db3c43520915a2d553c64d870",
+      "restoreSha256RGB8": "a1e5344ec188cfcede689875803f63b6ba91094db3c43520915a2d553c64d870"
+    }
+  },
+  "scienceScope": "Rendered comparison of a fictional atmosphere; luma is screen space only."
+}
