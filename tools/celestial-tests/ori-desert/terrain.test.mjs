@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
-import {terrain,epochs} from '../../../src/celestial-observers/ori-desert/windfield.mjs';
+import {terrain,epochs,provinces} from '../../../src/celestial-observers/ori-desert/windfield.mjs';
 import {createNativeEffect} from '../../../src/celestial-observers/ori-desert/native.mjs';
 test('fixed windfield and bounded illustrative mantle at 2048 equal-area stations',()=>{
  for(let i=0;i<2048;i++){
@@ -29,4 +29,20 @@ test('sand is a local deposit; the same permanent ridge train survives both epoc
  const f=terrain(r*Math.cos(a),y,r*Math.sin(a));if(f.loose>.008)deep++;
  if(f.basin>.6)basin++;if(f.spindle>.45)ridge++;if(f.bed<-.055)low++;if(f.bed>.055)high++;}
  assert.ok(deep/n>.01&&deep/n<.32);assert.ok(ridge>40&&basin>400&&low>200&&high>80);
+});
+test('fixed flagship transect: precipitous windward head, long taper, and local mantle on same bed',()=>{
+ const q=provinces[0],L=.94,cx=-.53,cy=.08,j=2;
+ // Fixed crest stations on the flagship's third ridge, not a search for optimum slopes.
+ function onAxis(t){
+   const d=t*L,u=cx+d-.032*Math.sin(q.seed+j),k=Math.max(0,Math.min(1,(t+.2)/.41));
+   const axis=cy+.025*d+.019*Math.sin(5*d+q.seed+j)*k*k*(3-2*k)+.008*Math.sin(20*d+j)+.004*Math.cos(39*d+q.seed);
+   let v=axis;for(let i=0;i<6;i++)v=axis-.065*Math.sin(3.7*u+q.seed)+.035*Math.sin(7.9*u-2*v+q.seed);
+   const au=u*q.w,bv=v*q.h,cc=Math.sqrt(1-au*au-bv*bv),p=q.c.map((n,i)=>cc*n+au*q.a[i]+bv*q.b[i]);
+   return {p,...terrain(...p)};
+ }
+ const windward=onAxis(-.21),head=onAxis(.05),tail=onAxis(.90),lee=onAxis(.29);
+ const dist=(a,b)=>Math.acos(Math.max(-1,Math.min(1,a.p.reduce((v,n,i)=>v+n*b.p[i],0))));
+ const sUp=(head.bed-windward.bed)/dist(head,windward),sDown=(head.bed-tail.bed)/dist(head,tail);
+ assert.ok(sUp>2*sDown && sDown>.1);assert.ok(lee.loose>head.loose*1.8);
+ assert.ok(head.spindle>.9 && tail.spindle<.12);
 });

@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {terrain,epochs,clamp} from './windfield.mjs';
 const mounted=new WeakSet();
-const NX=448, NY=224, stride=NX+1;
+const NX=608, NY=304, stride=NX+1;
 const vert=`
 attribute vec3 fromPos;attribute vec3 fromNormal;
 attribute vec4 geology;attribute vec2 deposits;attribute vec2 shadePair;
@@ -43,14 +43,7 @@ void main(){
  ripple=mix(ripple,.5,smoothstep(.4,2.8,fwidth(phase)));
  vec3 grit=mix(vec3(.29,.174,.12),vec3(.76,.466,.235),.35+.26*ripple+.25*coarse+.14*grain);
  vec3 albedo=mix(stone,grit,sand)*(.85+.21*grain+.095*joints);
- // Rock surface micro-relief: screen derivatives reorient a shading normal
- // without changing the cast-shadow geometry. Fine detritus fills its cracks.
  vec3 n=normalize(nrm),l=normalize(sun);
- vec3 dx=dFdx(p),dy=dFdy(p),sdir=cross(dy,n),tdir=cross(n,dx);
- float det=dot(dx,sdir);
- float relief=(.00090*noise3(128.*p)+.00031*noise3(325.*p))*(.27+.73*exposed)*(1.-.80*sand);
- vec3 tilt=(dFdx(relief)*sdir+dFdy(relief)*tdir);
- n=normalize(n-sign(det)*tilt/max(abs(det),.00000004));
  float ndl=dot(n,l),occ=clamp(mantle.z,0.,1.);
  float direct=max(ndl,0.)*(1.-.86*occ);
  vec3 indirect=mix(vec3(.18,.135,.15),vec3(.101,.085,.11),occ);
@@ -67,6 +60,24 @@ function fieldGrid() {
    land.set([f.bed,f.spindle,f.basin,f.rim],i*4);dep.set([f.loose/.055,f.dune],i*2);
    epochs.forEach((e,j)=>{hs[j][i]=f.bed+f.loose*e.fraction;});
  }
+ // Antialias elevation and facies in object space, not the finished image.
+ // A two-pass compact binomial reconstruction preserves the province footprint
+ // and removes single-triangle teeth where many steep crests graze a silhouette.
+ function filter(a,channels){
+   const tmp=new Float32Array(a.length);
+   for(let pass=0;pass<2;pass++){
+     for(let yy=0;yy<=NY;yy++)for(let xx=0;xx<=NX;xx++){
+       const x=xx%NX, k=(yy*stride+xx)*channels;const l=(yy*stride+(x+NX-1)%NX)*channels,r=(yy*stride+(x+1)%NX)*channels;
+       for(let c=0;c<channels;c++)tmp[k+c]=.5*a[k+c]+.25*(a[l+c]+a[r+c]);
+     }
+     for(let yy=0;yy<=NY;yy++)for(let x=0;x<=NX;x++){
+       const k=(yy*stride+x)*channels,up=(Math.max(0,yy-1)*stride+x)*channels,dn=(Math.min(NY,yy+1)*stride+x)*channels;
+       for(let c=0;c<channels;c++)a[k+c]=.5*tmp[k+c]+.25*(tmp[up+c]+tmp[dn+c]);
+     }
+   }
+ }
+ filter(land,4);filter(dep,2);
+ for(let i=0;i<p.count;i++)epochs.forEach((e,j)=>{hs[j][i]=land[i*4]+dep[i*2]*.055*e.fraction;});
  return {unit,land,dep,hs};
 }
 function at(h,x,y,z) {

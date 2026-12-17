@@ -39,6 +39,7 @@ export function terrain(x,y,z) {
    const vv=v+.065*sin(3.7*u+seed)-.035*sin(7.9*u-2*v+seed);
    const r=hypot(u*(1+.05*v),vv)*(1+.035*sin(9*u+4*v+seed)+.021*cos(15*v-4*u));
    if(r>1.39)continue;
+   const incomingBed=bed;
    const floor=1-S(.67,1.01,r);
    // Collapsed outlet and secondary notches cut the ramparts, rather than a complete ring.
    const breach=1-.90*exp(-14*(u-.78)**2-36*(v+.25)**2)-.46*exp(-32*(u+.82)**2-22*(v-.40)**2);
@@ -81,7 +82,11 @@ export function terrain(x,y,z) {
    const sand=clamp(.86*apron+.80*pocket+.26*exp(-21*(u+.57)**2-25*(vv-.30)**2))*floor;
    dune=Math.max(dune,sand);
    const ribbons=.5+.5*cos(44*u-19*vv+2.0*sin(7*vv+seed)+.8*sin(11*u));
-   loose=Math.max(loose,.00025+sand*(.044+.018*ribbons)+.006*ledge*S(.1,.67,vv));
+   // A smaller province should not inherit the flagship's absolute cliff height.
+   // At the grazing terminator, aged flanks slope into a wider talus bench.
+   const maturity=q===provinces[0]?1:(.48+.30*q.w);
+   bed=incomingBed+(bed-incomingBed)*maturity;
+   loose=Math.max(loose,.00025+maturity*(sand*(.044+.018*ribbons)+.006*ledge*S(.1,.67,vv)));
  }
  return {bed,loose,spindle,dune,basin,rim};
 }
