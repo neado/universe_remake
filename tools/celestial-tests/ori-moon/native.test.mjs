@@ -14,3 +14,20 @@ test('in-render optics tracks the moon and restores the exact host camera and hu
  const a=surveyOptics(h,moon,3.2);const restore=h.nativeFlightView();assert.equal(camera.fov,39);assert.ok(camera.position.length()<12);assert.equal(h.shipGroup.visible,false);assert.ok(a.read().pose.every(Number.isFinite));restore();assert.ok(camera.matrixWorld.equals(original));assert.equal(camera.fov,53);assert.equal(h.shipGroup.visible,true);
  h.wonderDive.bodyId='ori-ice';assert.equal(h.nativeFlightView(),null);a.dispose();assert.equal(h.nativeFlightView,undefined);
 });
+import {basin,local} from '../../../src/celestial-observers/ori-moon/terrain.mjs';
+test('faceted multi-summit massif, relief, terraced walls and exposed vs frosted substrate',()=>{
+ const apex=basin(-.055,.032),floor=basin(.139,-.087);
+ assert.ok(apex.h-floor.h>.088);
+ const samples=Array.from({length:180},(_,i)=>{const t=i/179*.59;return basin(t,0)});
+ const risers=samples.map((v,i)=>i?Math.max(0,v.h-samples[i-1].h):0);let bands=0,prev=false;
+ for(let i=50;i<165;i++){const steep=risers[i]>.004;if(steep&&!prev)bands++;prev=steep}assert.ok(bands>=3);
+ assert.ok(samples.some(p=>p.frost>.50));assert.ok(samples.some(p=>p.strata>.7&&p.frost<.15));
+ const geo=terrain(local(-.055,.032));assert.ok(geo.every(Number.isFinite));
+});
+test('light toggle preserves every coordinate, both permanent horizon masks and terrain finish',()=>{
+ const host=new T.Group(),rock=new T.Mesh();host.userData.planetBody=rock;host.add(rock);
+ const fx=createNativeEffect({body:host,id,systemId,radius:1,route}),g=rock.geometry;
+ const baseline=Object.fromEntries(['position','stone','frost','exposed'].map(k=>[k,g.attributes[k].array.slice()]));
+ const initial=fx.getReadout(),reversed=fx.toggle();assert.ok(initial.westWallDirect-reversed.westWallDirect>.34);
+ for(const k in baseline)assert.deepEqual(g.attributes[k].array,baseline[k]);assert.deepEqual(fx.toggle(),initial);fx.dispose();
+});
