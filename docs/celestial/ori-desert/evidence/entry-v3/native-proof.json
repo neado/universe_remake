@@ -1,0 +1,198 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "ori-desert",
+  "sourceCommit": "1fdbb2941d70fe51cc57d3ed067dd076e56a30105c52df30038ca5d65646e3cd",
+  "build": "2386445731ba7cd1c337e4600d56a734aad485499622a3e725b1921c3da511a6",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "9660553f68137dd6d49b3c4e0f42793c118e72fbbf387cc6b3997ff8ac6045c2"
+    }
+  },
+  "routes": {
+    "deep-approach:ori-desert": {
+      "kind": "flight-scene",
+      "entry": "Explore 古代星门→G 目录→点古沙遗迹内星名称，未二次按 G 即有盆缘/雅丹/积沙。",
+      "exit": "关闭比较继续正常飞行，Esc 或按钮退出巡飞；退出后恢复原生追尾并可 W 手动推进。",
+      "reset": "从露脊按 G 关对照即回默认积沙，同一新版地貌不卸载；重开与再进目标均默认覆沙。",
+      "focus": "冷入场 canvas，G 打开对照按钮获取焦点，关闭面板和退出恢复画布。",
+      "neighbor": "退出切换同系统 ori-moon 无古沙状态或对照，返回目标冷入场可再次挂载。",
+      "report": {
+        "file": "replay-report.json",
+        "sha256": "c780b0e1ccf998437555ccdebd47cd248ef6c560b75e60b75ecd2d7bc7d42bd6"
+      },
+      "change": {
+        "action": "同一 22% 机位玩家切换风蚀状态，实测行星网格平均积沙厚度 / %R",
+        "channel": "main-renderer",
+        "before": 0.18046,
+        "after": 0.01444
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-guide.png",
+      "sha256": "e055e562ae5c8246018016964a40ada20d436b727c0a0ff1d0d71336af5cb9cb",
+      "caption": "普通目录：点古沙遗迹内星名称",
+      "route": "deep-approach:ori-desert",
+      "build": "2386445731ba7cd1c337e4600d56a734aad485499622a3e725b1921c3da511a6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/02-cold.png",
+      "sha256": "1ecd0ffee9b7b548e9bd1ac9489a4483b2024a934dca8382716eb51950411030",
+      "caption": "冷入场：不再按 G，直接看见盆地与雅丹",
+      "route": "deep-approach:ori-desert",
+      "build": "2386445731ba7cd1c337e4600d56a734aad485499622a3e725b1921c3da511a6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/03-mid.png",
+      "sha256": "ab0d90ea3b16410a6e331eff24ded6db01804bd8038ef55efae911688f360514",
+      "caption": "未开对照：沿岩脊抵近",
+      "route": "deep-approach:ori-desert",
+      "build": "2386445731ba7cd1c337e4600d56a734aad485499622a3e725b1921c3da511a6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/04-pass.png",
+      "sha256": "b1bf407e5f79be3d5b1bdeb810c9a1e4bb79f616c9d435ad091513af9073b7c1",
+      "caption": "持续默认巡飞：背风覆沙",
+      "route": "deep-approach:ori-desert",
+      "build": "2386445731ba7cd1c337e4600d56a734aad485499622a3e725b1921c3da511a6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/05-covered.png",
+      "sha256": "0fe567801f412e64234a67d68b627132156f5d96964f80bb6c1f6159321ef1d7",
+      "caption": "22% 同机位：覆沙原貌",
+      "route": "deep-approach:ori-desert",
+      "build": "2386445731ba7cd1c337e4600d56a734aad485499622a3e725b1921c3da511a6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/06-exposed.png",
+      "sha256": "dd02a3ac1e9db0fe993b9e56524db8556684171d3ede83be4d59a994d1de2753",
+      "caption": "22% 同机位：玩家对照露出岩脊",
+      "route": "deep-approach:ori-desert",
+      "build": "2386445731ba7cd1c337e4600d56a734aad485499622a3e725b1921c3da511a6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/07-covered.png",
+      "sha256": "45dbebd85757d754a10e4a1ea57e31036aac3e06e0bd08ad6baa213749f8766c",
+      "caption": "33% 近掠：默认积沙与盆壁",
+      "route": "deep-approach:ori-desert",
+      "build": "2386445731ba7cd1c337e4600d56a734aad485499622a3e725b1921c3da511a6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/08-exposed.png",
+      "sha256": "54769bd142b578e42b179f908e79b955ec840adfbf93f565caa9ff028cb26aeb",
+      "caption": "33% 近掠：露出岩脊与背风尾",
+      "route": "deep-approach:ori-desert",
+      "build": "2386445731ba7cd1c337e4600d56a734aad485499622a3e725b1921c3da511a6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/09-default-again.png",
+      "sha256": "e675551933bb9a7c2057410d6c47f2cfe87c40297f12b60d0b4b9f3a5cecfeef",
+      "caption": "按 G 关对照：飞行主景保留并复位",
+      "route": "deep-approach:ori-desert",
+      "build": "2386445731ba7cd1c337e4600d56a734aad485499622a3e725b1921c3da511a6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/10-depart.png",
+      "sha256": "1c04a36896cb48b2c74c3db6c44e1dbebb800280f60ee71b83249ba8ee8c21bd",
+      "caption": "重开对照：72% 离境视野",
+      "route": "deep-approach:ori-desert",
+      "build": "2386445731ba7cd1c337e4600d56a734aad485499622a3e725b1921c3da511a6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/11-manual.png",
+      "sha256": "cb0770a23f1f07092f97561fa3f54f590f437b4d093340d370a24d47476ca193",
+      "caption": "Esc / 按钮退出，W 接管位移",
+      "route": "deep-approach:ori-desert",
+      "build": "2386445731ba7cd1c337e4600d56a734aad485499622a3e725b1921c3da511a6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/12-neighbor.png",
+      "sha256": "68412bcc8b2a03e427d89ed7c67146a5ef38f184e587474f95e3899143b3b302",
+      "caption": "邻体 ori-moon：无古沙主景或对照",
+      "route": "deep-approach:ori-desert",
+      "build": "2386445731ba7cd1c337e4600d56a734aad485499622a3e725b1921c3da511a6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "8222337f186dd5c43744ad052a8e763aebfa4102ac895c0bd2b8e9aef663893d"
+  }
+}

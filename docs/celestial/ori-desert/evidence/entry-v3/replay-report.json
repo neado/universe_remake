@@ -1,0 +1,233 @@
+{
+  "videoEncoded": {
+    "duration": "93.201000",
+    "nb_read_frames": "138"
+  },
+  "sourceCommit": "1fdbb2941d70fe51cc57d3ed067dd076e56a30105c52df30038ca5d65646e3cd",
+  "build": "2386445731ba7cd1c337e4600d56a734aad485499622a3e725b1921c3da511a6",
+  "defaultChecks": [
+    {
+      "stage": "02-cold",
+      "old": {
+        "file": "old-controls/02-cold.png",
+        "sha256": "9aa76586da7a6dddc6b1296d585fd8c0179f488850547220d185f1944bd0d57a"
+      },
+      "new": {
+        "file": "frames/02-cold.png",
+        "sha256": "1ecd0ffee9b7b548e9bd1ac9489a4483b2024a934dca8382716eb51950411030"
+      },
+      "normalNoSecondG": true,
+      "roi": [
+        490,
+        220,
+        680,
+        403
+      ],
+      "averageAbsoluteChannelDelta": 25.8448,
+      "pixelsAbove8": 33777,
+      "pixels": 34770,
+      "shipDistanceDelta": 0.0,
+      "oldCameraProbe": {
+        "ship": {
+          "x": 586.4,
+          "y": 589.9
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.09495855905027,
+        "fov": 48.30802709541224,
+        "shipVisible": true
+      },
+      "newCameraProbe": {
+        "ship": {
+          "x": 586.4,
+          "y": 589.9
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.09495855905027,
+        "fov": 48.30802709541224,
+        "shipVisible": true
+      },
+      "oldMount": null,
+      "newMount": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.8758,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      }
+    },
+    {
+      "stage": "03-mid",
+      "old": {
+        "file": "old-controls/03-mid.png",
+        "sha256": "6e5ad00fc7864aa1ce06ba8d61b4193789e0891c1153794d3ec724bbe4601bf5"
+      },
+      "new": {
+        "file": "frames/03-mid.png",
+        "sha256": "ab0d90ea3b16410a6e331eff24ded6db01804bd8038ef55efae911688f360514"
+      },
+      "normalNoSecondG": true,
+      "roi": [
+        554,
+        270,
+        780,
+        490
+      ],
+      "averageAbsoluteChannelDelta": 22.3638,
+      "pixelsAbove8": 45533,
+      "pixels": 49720,
+      "shipDistanceDelta": 0.0,
+      "oldCameraProbe": {
+        "ship": {
+          "x": 528.5,
+          "y": 549.1
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.81771302223922,
+        "fov": 49.381317383768014,
+        "shipVisible": true
+      },
+      "newCameraProbe": {
+        "ship": {
+          "x": 528.5,
+          "y": 549.1
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.81771302223922,
+        "fov": 49.381317383768014,
+        "shipVisible": true
+      },
+      "oldMount": null,
+      "newMount": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.8758,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      }
+    },
+    {
+      "stage": "04-pass",
+      "old": {
+        "file": "old-controls/04-pass.png",
+        "sha256": "b572744b6517b3ed279d89acbbe7c2558e178de261f0dfdc8c4fd4cc159aad97"
+      },
+      "new": {
+        "file": "frames/04-pass.png",
+        "sha256": "b1bf407e5f79be3d5b1bdeb810c9a1e4bb79f616c9d435ad091513af9073b7c1"
+      },
+      "normalNoSecondG": true,
+      "roi": [
+        590,
+        285,
+        875,
+        500
+      ],
+      "averageAbsoluteChannelDelta": 22.5046,
+      "pixelsAbove8": 58635,
+      "pixels": 61275,
+      "shipDistanceDelta": 0.0,
+      "oldCameraProbe": {
+        "ship": {
+          "x": 355.2,
+          "y": 433.9
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.73064818259752,
+        "fov": 52.33020893926663,
+        "shipVisible": true
+      },
+      "newCameraProbe": {
+        "ship": {
+          "x": 355.2,
+          "y": 433.9
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.73064818259752,
+        "fov": 52.33020893926663,
+        "shipVisible": true
+      },
+      "oldMount": null,
+      "newMount": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.8758,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      }
+    }
+  ],
+  "comparison22Percent": {
+    "roiXYXYExclusive": [
+      590,
+      285,
+      1050,
+      640
+    ],
+    "pixels": 163300,
+    "metric": "Mean absolute 8-bit sRGB channel change, original full-viewport PNGs; background-noise and round-trip use the same mask.",
+    "meanRGBBefore": [
+      192.7602,
+      141.1295,
+      104.9375
+    ],
+    "meanRGBAfter": [
+      189.8848,
+      134.1788,
+      99.8047
+    ],
+    "meanAbsoluteChange": 9.7517,
+    "noOpNoise": 0.0,
+    "roundTripResidual": 0.0,
+    "changedPixelFractionAbove8": 0.361023
+  },
+  "manualWDistance": 4.142561496756198,
+  "realFlightSeconds": 93.21,
+  "realCompositorFrames": 138,
+  "movie": {
+    "file": "flight.mp4",
+    "sha256": "1ff40f13f5aeaa0e79c1f02d7243f8092cb206356e3b15dcc6554db6baccee67"
+  },
+  "rendererFromExactRoute": true,
+  "testBoundary": "Exact official route in isolated playable trial. No ground truth published acceptance implied. Captures and continuous CDP video come from software Chromium 138, CJK Noto, 1120x720; no real-device FPS test.",
+  "logs": [
+    {
+      "file": "logs/movie-times.json",
+      "sha256": "6054f7aea7bfc1c2c2017cd1d5f0f072315a571cb0a7bb9b9a851d87a5b07ffe"
+    },
+    {
+      "file": "logs/movie.json",
+      "sha256": "b330024cf2384b66b162ad0fd2a618e99aede42f8c2f3d46b19af3e9293d9371"
+    },
+    {
+      "file": "logs/new.json",
+      "sha256": "0ffe19b321f422a698d8242abc5563a32d463df12e28230b06651bedb3046ead"
+    },
+    {
+      "file": "logs/old.json",
+      "sha256": "9b96d0ce66173de0f528737f2767beedc0a736885aec72dbbc8f26c9f7b5dee2"
+    },
+    {
+      "file": "logs/video-timing.json",
+      "sha256": "1b7ab16c6cf7eb6b9101b06092773816a7b497531d01ade948851b7fe485479e"
+    }
+  ]
+}
