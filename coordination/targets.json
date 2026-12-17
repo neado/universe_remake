@@ -1063,9 +1063,12 @@
       "id": "ghalo-ii",
       "lane": "extreme",
       "system": "gargantua",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:ghalo-ii"
+      ],
+      "local_evidence_builds": [
+        "9b5926b7e5fdbd6a991eeac18b412ec7ab8960058adf045f6b4f06b0239371e8"
       ]
     },
     {
@@ -1133,9 +1136,12 @@
       "id": "velad-i",
       "lane": "extreme",
       "system": "vela-pulsar",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:velad-i"
+      ],
+      "local_evidence_builds": [
+        "9b5926b7e5fdbd6a991eeac18b412ec7ab8960058adf045f6b4f06b0239371e8"
       ]
     },
     {
@@ -1203,27 +1209,36 @@
       "id": "cygd-i",
       "lane": "extreme",
       "system": "cygnus-binary",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:cygd-i"
+      ],
+      "local_evidence_builds": [
+        "9b5926b7e5fdbd6a991eeac18b412ec7ab8960058adf045f6b4f06b0239371e8"
       ]
     },
     {
       "id": "cygd-ii",
       "lane": "extreme",
       "system": "cygnus-binary",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:cygd-ii"
+      ],
+      "local_evidence_builds": [
+        "9b5926b7e5fdbd6a991eeac18b412ec7ab8960058adf045f6b4f06b0239371e8"
       ]
     },
     {
       "id": "dyson-relay-inner",
       "lane": "fictional-zones",
       "system": "dyson-horizon",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:dyson-relay-inner"
+      ],
+      "local_evidence_builds": [
+        "9b5926b7e5fdbd6a991eeac18b412ec7ab8960058adf045f6b4f06b0239371e8"
       ]
     },
     {
@@ -1242,9 +1257,12 @@
       "id": "dgarden-i",
       "lane": "fictional-zones",
       "system": "dyson-horizon",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:dgarden-i"
+      ],
+      "local_evidence_builds": [
+        "9b5926b7e5fdbd6a991eeac18b412ec7ab8960058adf045f6b4f06b0239371e8"
       ]
     },
     {
