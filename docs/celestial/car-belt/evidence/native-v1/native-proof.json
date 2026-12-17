@@ -1,0 +1,198 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "car-belt",
+  "sourceCommit": "696297413e63d75238c04b4de8c3f8cc5860df918899d650318db9b6458b3e75",
+  "build": "2b7ac3234c90a8549248796e2c0a983efae555099341c4b90aab4cdaa32c6372",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "efa3f57558fdd3a7500b314d3861041fb89c30c17752a8e321d641701b412a6d"
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-arrival.png",
+      "sha256": "26d3f11f553ff25c0cb503ba0503749fbdaa559e9f4533a9568380507a68aa13",
+      "caption": "跃迁抵达 · 带内追尾视角",
+      "route": "deep-approach:car-belt",
+      "build": "2b7ac3234c90a8549248796e2c0a983efae555099341c4b90aab4cdaa32c6372",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        850
+      ]
+    },
+    {
+      "file": "frames/02-guide.png",
+      "sha256": "db307f76fad23491e2204d65f6bdd3ed3e36acca6161675146c63950d7178b1b",
+      "caption": "G 导览 · 天文现象下的双站测距",
+      "route": "deep-approach:car-belt",
+      "build": "2b7ac3234c90a8549248796e2c0a983efae555099341c4b90aab4cdaa32c6372",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        850
+      ]
+    },
+    {
+      "file": "frames/03-A.png",
+      "sha256": "9dd48fc1d5192c7872d49f49089b01a9b5ead48bdbe7713246b4396133215475",
+      "caption": "断脊 · A 站，等待第二次采样",
+      "route": "deep-approach:car-belt",
+      "build": "2b7ac3234c90a8549248796e2c0a983efae555099341c4b90aab4cdaa32c6372",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        850
+      ]
+    },
+    {
+      "file": "frames/04-B.png",
+      "sha256": "76d68c4f4bfc66c1e4f5abe08430a3d830de99fc895f48fb972cfab7cf98b377",
+      "caption": "断脊 · B 站，视差 144.3 px",
+      "route": "deep-approach:car-belt",
+      "build": "2b7ac3234c90a8549248796e2c0a983efae555099341c4b90aab4cdaa32c6372",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        850
+      ]
+    },
+    {
+      "file": "frames/05-diff.png",
+      "sha256": "f30217df82fe57b4dc05da55f69d9a70844b0f51502735499fd92f78c2d12112",
+      "caption": "断脊 · 双站差分，远景抵消",
+      "route": "deep-approach:car-belt",
+      "build": "2b7ac3234c90a8549248796e2c0a983efae555099341c4b90aab4cdaa32c6372",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        850
+      ]
+    },
+    {
+      "file": "frames/06-field-2.png",
+      "sha256": "6c75e5239dcd66514f8d8a93ed2add94eb947e7249923c8deb755c55f67a4d77",
+      "caption": "镜门 · 141.0 km，视差 73.7 px",
+      "route": "deep-approach:car-belt",
+      "build": "2b7ac3234c90a8549248796e2c0a983efae555099341c4b90aab4cdaa32c6372",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        850
+      ]
+    },
+    {
+      "file": "frames/07-field-3.png",
+      "sha256": "5d451b98e93fe45c03423d932f883a835d7e373bb4cb6390ed7d73f130b586fa",
+      "caption": "月牙 · 46.0 km，视差 225.9 px",
+      "route": "deep-approach:car-belt",
+      "build": "2b7ac3234c90a8549248796e2c0a983efae555099341c4b90aab4cdaa32c6372",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        850
+      ]
+    },
+    {
+      "file": "frames/08-field-4.png",
+      "sha256": "befc7d152de931bcc80daae8802ea5c6623b7d381e479ae7022cf60dfc3e4700",
+      "caption": "琥珀湾 · 218.0 km，视差 47.7 px",
+      "route": "deep-approach:car-belt",
+      "build": "2b7ac3234c90a8549248796e2c0a983efae555099341c4b90aab4cdaa32c6372",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        850
+      ]
+    },
+    {
+      "file": "frames/09-field-5.png",
+      "sha256": "54256414e74eb2bfe5b3fc8ac8f72a0d9de6b5ed8ae0ef3271671219e272f542",
+      "caption": "刻痕 · 40.0 km，视差 259.7 px",
+      "route": "deep-approach:car-belt",
+      "build": "2b7ac3234c90a8549248796e2c0a983efae555099341c4b90aab4cdaa32c6372",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        850
+      ]
+    },
+    {
+      "file": "frames/10-field-6.png",
+      "sha256": "054b113b31b2876fbbf609f622f5366124aaa2b214db2b0011000a98c2da156c",
+      "caption": "远帆 · 168.0 km，视差 61.8 px",
+      "route": "deep-approach:car-belt",
+      "build": "2b7ac3234c90a8549248796e2c0a983efae555099341c4b90aab4cdaa32c6372",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        850
+      ]
+    },
+    {
+      "file": "frames/11-field-7.png",
+      "sha256": "01b8d9a48672f60fa5649a4b2062806c8b326a3f2e2d15b3283db8a065b5827f",
+      "caption": "霜桥 · 93.0 km，视差 111.7 px",
+      "route": "deep-approach:car-belt",
+      "build": "2b7ac3234c90a8549248796e2c0a983efae555099341c4b90aab4cdaa32c6372",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        850
+      ]
+    },
+    {
+      "file": "frames/12-field-8.png",
+      "sha256": "59d0a4574563326825720723703fbf138e00082c5d1eacbe310e82d18cc21a48",
+      "caption": "回声 · 280.0 km，视差 37.1 px",
+      "route": "deep-approach:car-belt",
+      "build": "2b7ac3234c90a8549248796e2c0a983efae555099341c4b90aab4cdaa32c6372",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        850
+      ]
+    }
+  ],
+  "routes": {
+    "deep-approach:car-belt": {
+      "kind": "native-instrument",
+      "entry": "Explore → carina-pillars → G → 天文现象 → 主带跃迁 → G → 双站测距",
+      "exit": "Esc 先关闭原理，再 Esc 回 G；重开后退出按钮回 G。G 收起 → B 舰桥 → C 两次回系统；标题巡礼移动后 Esc 接管。",
+      "reset": "切换末视场、基线调到 18 km；退出再 G 关闭并重开，Enter 进入，恢复断脊 A 站、12 km、待读数、差分禁用。",
+      "neighbor": "另点 car-comet 标题，确认其巡礼 ID、移动及 Esc 接管，没有打开主带观测仪。",
+      "focus": "首视场 01 获焦；G/B/Shift+J 不穿透；两种退出均回原 G 入口。",
+      "change": {
+        "action": "同一 B 站、断脊、12 km：按差分；比较无文字区域 RGB 像素 SHA-256（04 → 05）。",
+        "channel": "instrument-renderer",
+        "before": "1596b055cabaf6c3c9bf4a6e09096b448d17bff616a2893c88fbb9b105a78040",
+        "after": "10bad3d9a5e8df94c80c82e24ecfa3905283f7ddf809ef9df06aecdf1cf82b8e"
+      },
+      "report": {
+        "file": "report.json",
+        "sha256": "ca62114cdc00391868b46a969929a7c4f8fb9fc3652ad992cddc7f2a800cb764"
+      }
+    }
+  },
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "84f42c06ca05df1256fb4c3a7290e36dc48d683026c3f783b8c2d867de0a9cca"
+  }
+}

@@ -201,6 +201,8 @@ try {
   assert.deepEqual(errors,[]);
   for (const name of names) assert.deepEqual(products[name],ref(name));
   const report = {id,route,build,sourceCommit,products,browser:browser.version(),canvas,viewport,trace,readings,errors};
+  await browser.close();
+  writeFileSync(join(out,'run-trace.json'),JSON.stringify({...report,frames},null,2)+'\n');
   const rec = {schema:'ATLAS-NATIVE-PROOF v1',id,sourceCommit,build,products,frames};
   const reportPath = fileURLToPath(new URL('report.py',import.meta.url));
   const metrics = JSON.parse(execFileSync('python3',[reportPath,out],{input:JSON.stringify({frames,canvas,build}),encoding:'utf8'}));
