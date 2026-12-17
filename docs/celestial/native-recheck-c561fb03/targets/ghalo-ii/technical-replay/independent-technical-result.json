@@ -1,0 +1,299 @@
+{
+  "id": "ghalo-ii",
+  "route": "atlas-orbit:ghalo-ii",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "formalCoordinatorAcceptance": "pending",
+  "mode": "reverse-control independent cloud technical replay",
+  "measurement": {
+    "action": "固定 05 透镜档、1× 增益和标线，从平盘逆切弯光示意；只比较背景吸积盘。",
+    "channel": "instrument-renderer",
+    "before": "平盘示意 / FLAT DISK",
+    "after": "定性弯光 / LENSING",
+    "camera": {
+      "view": "lensing",
+      "gain": "1.0×",
+      "guide": "true",
+      "box": {
+        "x": 32,
+        "y": 144,
+        "width": 1030.546875,
+        "height": 629
+      }
+    },
+    "files": [
+      "frames/06-flat.png",
+      "frames/07-lens.png"
+    ],
+    "rect": [
+      291,
+      237,
+      312,
+      292
+    ],
+    "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+    "shaRGB": [
+      "b05bee90894cb12d74e7e39020c54f63195e53e4f0d8d4ceaa1bd37b221f056a",
+      "1816caab7fb8c7ac59f24ed6e637440b62d80a8317394090c2f29f9ba131b22e"
+    ],
+    "pixels": 91104,
+    "changedMaxChannelAtLeast8": 40911,
+    "rgbMAE": 23.024265308511882,
+    "maxChannelDifference": 175,
+    "meanLuma709": [
+      43.729052693623245,
+      67.10429967949439
+    ],
+    "meanLumaDelta": 23.375246985871147,
+    "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+  },
+  "comparisons": [
+    {
+      "action": "固定 05 透镜档、1× 增益和标线，从平盘逆切弯光示意；只比较背景吸积盘。",
+      "channel": "instrument-renderer",
+      "before": "平盘示意 / FLAT DISK",
+      "after": "定性弯光 / LENSING",
+      "camera": {
+        "view": "lensing",
+        "gain": "1.0×",
+        "guide": "true",
+        "box": {
+          "x": 32,
+          "y": 144,
+          "width": 1030.546875,
+          "height": 629
+        }
+      },
+      "files": [
+        "frames/06-flat.png",
+        "frames/07-lens.png"
+      ],
+      "rect": [
+        291,
+        237,
+        312,
+        292
+      ],
+      "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+      "shaRGB": [
+        "b05bee90894cb12d74e7e39020c54f63195e53e4f0d8d4ceaa1bd37b221f056a",
+        "1816caab7fb8c7ac59f24ed6e637440b62d80a8317394090c2f29f9ba131b22e"
+      ],
+      "pixels": 91104,
+      "changedMaxChannelAtLeast8": 40911,
+      "rgbMAE": 23.024265308511882,
+      "maxChannelDifference": 175,
+      "meanLuma709": [
+        43.729052693623245,
+        67.10429967949439
+      ],
+      "meanLumaDelta": 23.375246985871147,
+      "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+    },
+    {
+      "action": "固定暗面扫描机位和范围，使用增益滑杆 End，比较卫星表面。",
+      "channel": "instrument-renderer",
+      "before": "1.0×",
+      "after": "2.4×",
+      "camera": {
+        "view": "shadow",
+        "lens": "true",
+        "guide": "true",
+        "box": {
+          "x": 32,
+          "y": 144,
+          "width": 1030.546875,
+          "height": 629
+        }
+      },
+      "files": [
+        "frames/04-shadow.png",
+        "frames/05-gain.png"
+      ],
+      "rect": [
+        566,
+        405,
+        151,
+        151
+      ],
+      "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+      "shaRGB": [
+        "1e31334fbdfabd511c547c9fbcfdb5aa15572954089eb8ed6b0583fa8bd56b7b",
+        "f42909d845d91a1d8ef99de1ec92a1688745f1248e565074d672a88ddd5592d5"
+      ],
+      "pixels": 22801,
+      "changedMaxChannelAtLeast8": 22480,
+      "rgbMAE": 10.545707059631887,
+      "maxChannelDifference": 22,
+      "meanLuma709": [
+        18.596132213499352,
+        28.398347686504508
+      ],
+      "meanLumaDelta": 9.802215473005157,
+      "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+    },
+    {
+      "action": "启动近掠至自然结束；仅观测仪相机移动，测量相同视口中心区域。",
+      "channel": "instrument-renderer",
+      "before": "近掠起点",
+      "after": "近掠终点",
+      "camera": {
+        "motion": "instrument flyby camera only (not main flight)",
+        "view": "lensing",
+        "guide": "false",
+        "gain": "1.0×",
+        "box": {
+          "x": 32,
+          "y": 144,
+          "width": 1030.546875,
+          "height": 629
+        }
+      },
+      "files": [
+        "frames/08-unmarked.png",
+        "frames/09-flyby-end.png"
+      ],
+      "rect": [
+        393,
+        370,
+        309,
+        176
+      ],
+      "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+      "shaRGB": [
+        "6d92b7ce0eb68a5be64b545762baea78a3428c9f823e8902b22a3bf20dee58b1",
+        "4b0cd63c6c3f8cadcf8e00f7ae818666d0477aa7c6376f0bd16cc73265fbf795"
+      ],
+      "pixels": 54384,
+      "changedMaxChannelAtLeast8": 50860,
+      "rgbMAE": 64.24156614690595,
+      "maxChannelDifference": 210,
+      "meanLuma709": [
+        40.82619356060498,
+        79.82593706604895
+      ],
+      "meanLumaDelta": 38.999743505443966,
+      "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+    },
+    {
+      "action": "把焦点放在观测画布，按4次右键；机位与增益不动，检查折脊在地形上随旋转。",
+      "channel": "instrument-renderer",
+      "before": "初始方位",
+      "after": "向右旋转 0.36 rad",
+      "camera": {
+        "motion": "instrument model rotation only",
+        "view": "fracture",
+        "box": {
+          "x": 32,
+          "y": 144,
+          "width": 1030.546875,
+          "height": 629
+        }
+      },
+      "files": [
+        "frames/11-rotation-base.png",
+        "frames/12-rotation-turn.png"
+      ],
+      "rect": [
+        563,
+        421,
+        176,
+        176
+      ],
+      "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+      "shaRGB": [
+        "d9a99b68209b2531d2769dc9e0b091cff6c9d05258a6ab70639c5e761916d069",
+        "8cf63edf99e8227cdb6140f054a3cc82356171c1d6bacab8bdca5e2f37c0952a"
+      ],
+      "pixels": 30976,
+      "changedMaxChannelAtLeast8": 22880,
+      "rgbMAE": 18.888386707988982,
+      "maxChannelDifference": 155,
+      "meanLuma709": [
+        57.44479090909203,
+        58.4134163675099
+      ],
+      "meanLumaDelta": 0.968625458417877,
+      "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+    }
+  ],
+  "mapLoop": {
+    "catalog": {
+      "selected": "ghalo-ii",
+      "title": "↳ Horizon II",
+      "approachText": "抵近第一视角 · Horizon II",
+      "visible": true
+    },
+    "return-map": {
+      "selected": "ghalo-ii",
+      "title": "↳ Horizon II",
+      "approachText": "抵近第一视角 · Horizon II",
+      "visible": true
+    },
+    "return-map-again": {
+      "selected": "ghalo-ii",
+      "title": "↳ Horizon II",
+      "approachText": "抵近第一视角 · Horizon II",
+      "visible": true
+    }
+  },
+  "reset": {
+    "initial": {
+      "view": "alignment",
+      "lens": "true",
+      "mode": "定性弯光 / LENSING",
+      "gain": "1.0×",
+      "guide": "true",
+      "pass": "false",
+      "wide": "false"
+    },
+    "again": {
+      "view": "alignment",
+      "lens": "true",
+      "mode": "定性弯光 / LENSING",
+      "gain": "1.0×",
+      "guide": "true",
+      "pass": "false",
+      "wide": "false"
+    },
+    "afterMap": {
+      "view": "alignment",
+      "lens": "true",
+      "mode": "定性弯光 / LENSING",
+      "gain": "1.0×",
+      "guide": "true",
+      "pass": "false",
+      "wide": "false"
+    }
+  },
+  "verification": {
+    "id": "ghalo-ii",
+    "frames": 12,
+    "trustedInputs": 117,
+    "roiRGBMAE": 23.024265308511882,
+    "changedMaxChannelAtLeast8": 40911,
+    "phase": "independent-technical-replay",
+    "scope": "local evidence cross-check only; not coordinator acceptance",
+    "formalCoordinatorAcceptance": "pending",
+    "comparisonsVerified": 4,
+    "restoredRgbMAE": 0,
+    "restoredExtras": [
+      {
+        "file": "checks/rotation-restored.png",
+        "shaRGB": "d9a99b68209b2531d2769dc9e0b091cff6c9d05258a6ab70639c5e761916d069",
+        "rgbMAE": 0,
+        "reference": "frames/11-rotation-base.png",
+        "rect": [
+          563,
+          421,
+          176,
+          176
+        ]
+      }
+    ],
+    "mapReentryAndFocusVerified": true
+  },
+  "originalReportSha256": "bc863da300e80f7e10e857d72013613d24ab951caa2cee21e2c0d850290f7a33",
+  "stageReportSha256": "1ff04adf4a5e8d70a2c28a0babe7a50be60b442c7e61027a0706139bef6b416a",
+  "stageManifestSha256": "f1ac0ecde0b746c6efdf94a5af5c25f32f4644eb70c338ede7b7ea0580f190ee"
+}

@@ -1,0 +1,213 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "cygd-i",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "routes": {
+    "atlas-orbit:cygd-i": {
+      "kind": "flight-scene",
+      "entry": "首页 → 主图谱 → 航行搜索 cygd-ii → 4 近轨 → G 点选 cygd-i → 原生飞行画面内控制面板。W 接管：速度 0→1，油门 0→4%。",
+      "exit": "G 离开后旧面板消失；G 重入后 X 返回系统图，选中 cygd-i，抵近第一视角 · Cygnus M1",
+      "reset": "G → cygd-ii → 打开相邻仪器并按 Esc 关闭 → G → cygd-i；面板恢复为 {\"view\":\"wide\",\"band\":\"survey\",\"status\":\"循亮壁找暗沟，留意两岸的错位。\"}",
+      "neighbor": "cygd-ii 近轨仅存在自身观测入口，打开仪器「Cygnus M2 · 外环掩星台 · 虚构」，目标飞行面板不存在。",
+      "focus": "同区前后实际焦点：冷侧 / 暖侧；相邻仪器 Esc 退出并返回 cygd-ii，重开后 X 返回 BODY#.。",
+      "report": {
+        "file": "report.json",
+        "sha256": "b382de7de232669060dd260402565abd4a23a316cf5fd0e4049b862f15ac7971"
+      },
+      "change": {
+        "action": "断层镜头固定；先冷侧、再暖侧，比较同一冰崖的受光和阴影。",
+        "channel": "main-renderer",
+        "before": "ROI SHA-256 fa2a7bd4cf01f60f9e5aeedd7efcdbcf6b25f97f6da4f22fd8aa56a4a5967375",
+        "after": "ROI SHA-256 bb92dda8fe2c6d9bc03cc4b431fda4487862f756b9b876b5cbab890a692ccea4"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-wide-start.png",
+      "sha256": "7ae6666aecbefdab81e74437a5017be8e5c04f4704a5895f9d84cdbc2428bcda",
+      "caption": "全盘 · 默认双光",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "wide-start",
+      "reading": {
+        "view": "wide",
+        "band": "survey",
+        "status": "循亮壁找暗沟，留意两岸的错位。"
+      }
+    },
+    {
+      "file": "frames/02-scarp-both.png",
+      "sha256": "e62a65224d7f038cc4a57edd93fec4c656d97a3f25acac1e1059de570460950f",
+      "caption": "断层 · 双光",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "scarp-both",
+      "reading": {
+        "view": "scarp",
+        "band": "survey",
+        "status": "切换光向，比较横断层两侧的崖影。"
+      }
+    },
+    {
+      "file": "frames/03-scarp-cool-first.png",
+      "sha256": "599ce0cf22cc0399a4560b4a03a73d6cc286c4da841c4c48f5dcd5ed0c4cc7c7",
+      "caption": "断层 · 冷侧光（A）",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "scarp-cool-first",
+      "reading": {
+        "view": "scarp",
+        "band": "cool",
+        "status": "切换光向，比较横断层两侧的崖影。"
+      }
+    },
+    {
+      "file": "frames/04-scarp-warm-second.png",
+      "sha256": "88bdba46a318eb24e3e71a8164407012f187f5f018c1795b566a65095c9300d1",
+      "caption": "断层 · 暖侧光（B）",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "scarp-warm-second",
+      "reading": {
+        "view": "scarp",
+        "band": "warm",
+        "status": "切换光向，比较横断层两侧的崖影。"
+      }
+    },
+    {
+      "file": "frames/05-limb-cool.png",
+      "sha256": "ab2c204c7b0c7881357d3334d5eb0c9baa3ae11c9843e34a09f658ba65da7251",
+      "caption": "斜掠 · 冷侧光",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "limb-cool",
+      "reading": {
+        "view": "limb",
+        "band": "cool",
+        "status": "横看冰带如何在盘缘收窄。"
+      }
+    },
+    {
+      "file": "frames/06-limb-warm.png",
+      "sha256": "b5bd2c73df5c4bde4b4029a38c6cb343e0bbb3469eb26407b64faadcfd8aec71",
+      "caption": "斜掠 · 暖侧光",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "limb-warm",
+      "reading": {
+        "view": "limb",
+        "band": "warm",
+        "status": "横看冰带如何在盘缘收窄。"
+      }
+    },
+    {
+      "file": "frames/07-far-warm.png",
+      "sha256": "b495636d4df046cabdebc7fb70013d7a6123b67ea71d6a1fe28d89c1cea5ad58",
+      "caption": "背面 · 暖侧光",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "far-warm",
+      "reading": {
+        "view": "far",
+        "band": "warm",
+        "status": "对照另一半球留下的撞击坑。"
+      }
+    },
+    {
+      "file": "frames/08-far-both.png",
+      "sha256": "d12b27b5a86e26a8a7cc12b9475b521a6589f0b2e7efb47abd5421de591b02cf",
+      "caption": "背面 · 双光",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "far-both",
+      "reading": {
+        "view": "far",
+        "band": "survey",
+        "status": "对照另一半球留下的撞击坑。"
+      }
+    },
+    {
+      "file": "frames/09-far-cool.png",
+      "sha256": "555dff865e31813410e66739aff92acf53c0edcd13cccf3a36b2f7b0fd21c730",
+      "caption": "背面 · 冷侧光",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "far-cool",
+      "reading": {
+        "view": "far",
+        "band": "cool",
+        "status": "对照另一半球留下的撞击坑。"
+      }
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "f937057ce2260273a4846a5ca17d266caf387f25246b29510a8807c4c9ba2c5e"
+  }
+}

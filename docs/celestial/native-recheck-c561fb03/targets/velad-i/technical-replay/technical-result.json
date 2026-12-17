@@ -1,0 +1,83 @@
+{
+  "id": "velad-i",
+  "route": "atlas-orbit:velad-i",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "stage": "independent technical/native replay PASS; formal coordinator sign-off not declared",
+  "trustedInputs": 72,
+  "warningCount": 0,
+  "errorCount": 0,
+  "nativeFrameCount": 9,
+  "closedProcessCount": 5,
+  "primary": {
+    "action": "先选层理假色，再从同一控件焦点按两次 M（经自然色）切到低角度地形；画幅不变。",
+    "before": "层理假色",
+    "after": "低角度地形",
+    "rect": [
+      840,
+      378,
+      175,
+      146
+    ],
+    "rgbMAE": 44.68696673189824,
+    "pixels": 25550,
+    "changedMaxChannelAtLeast8": 24609,
+    "files": [
+      "frames/01-rift-strata-first.png",
+      "frames/03-rift-relief-second.png"
+    ]
+  },
+  "secondary": [
+    {
+      "action": "同一盆地机位反向改变材质，从层理假色切回自然色。",
+      "before": "层理假色",
+      "after": "自然色",
+      "rect": [
+        840,
+        378,
+        175,
+        146
+      ],
+      "rgbMAE": 26.293672537508154,
+      "pixels": 25550,
+      "changedMaxChannelAtLeast8": 25228,
+      "files": [
+        "frames/04-basin-strata-first.png",
+        "frames/05-basin-natural-second.png"
+      ]
+    }
+  ],
+  "aRestored": {
+    "file": "checks/A-restored.png",
+    "rgbMAE": 0
+  },
+  "takeover": {
+    "speed": [
+      0,
+      1
+    ],
+    "throttlePercent": [
+      0,
+      4
+    ],
+    "holdMs": 1170.6999999999534,
+    "focus": "自然色",
+    "claim": "actual W takeover; not measured distance"
+  },
+  "stages": {
+    "enterFocus": "BODY#.",
+    "neighbor": "velac-i",
+    "neighborFocusReturnedByEscape": true,
+    "resetMatchesInitial": true,
+    "exactMapReturn": "velad-i",
+    "alignment": null,
+    "terrainSamples": null
+  },
+  "sha256": {
+    "manifest": "6e91fa4e2a9a34d53b6b9c98a9750c2b91a07aa12425c1ac447e87d3a6a89bef",
+    "report": "b2ad3eefb942d1bc88ccab94084fccb08fce990ee54286ffb8a1172077744193",
+    "sheet": "a9a027a75bd0ee14c8641d5f1f13c292657f1a1db4a364e58372b046946c4ef6",
+    "originalManifest": "76bd0163c160e940290ff39faab5cbcf694b5262dbd96a17263c1a9edc53cf00",
+    "originalReport": "db597faaecfc6b2d5ddedd0eed03dd1fb9459bf5606de31c40c3bd813338e13c"
+  }
+}

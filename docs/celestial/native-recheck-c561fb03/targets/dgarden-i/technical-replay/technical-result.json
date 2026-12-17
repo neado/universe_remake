@@ -1,0 +1,141 @@
+{
+  "id": "dgarden-i",
+  "route": "atlas-orbit:dgarden-i",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "stage": "independent technical/native replay PASS; formal coordinator sign-off not declared",
+  "trustedInputs": 105,
+  "warningCount": 0,
+  "errorCount": 0,
+  "nativeFrameCount": 9,
+  "closedProcessCount": 5,
+  "primary": {
+    "action": "选择同一白冠峰保持对准，先启用斜照再切自然色；比较虚线圈上方同一区域。",
+    "before": "斜照",
+    "after": "自然色",
+    "rect": [
+      811,
+      295,
+      204,
+      100
+    ],
+    "rgbMAE": 61.01027777777778,
+    "pixels": 20400,
+    "changedMaxChannelAtLeast8": 20000,
+    "files": [
+      "frames/02-crown-relief-first.png",
+      "frames/03-crown-natural-second.png"
+    ]
+  },
+  "secondary": [
+    {
+      "action": "同一白冠峰从自然色切换至喷出物伪色，只比较圈上方同一区域。",
+      "before": "自然色",
+      "after": "喷出物伪色",
+      "rect": [
+        811,
+        295,
+        204,
+        100
+      ],
+      "rgbMAE": 29.774738562091503,
+      "pixels": 20400,
+      "changedMaxChannelAtLeast8": 20400,
+      "files": [
+        "frames/03-crown-natural-second.png",
+        "frames/04-crown-ejecta.png"
+      ]
+    }
+  ],
+  "aRestored": {
+    "file": "checks/A-restored.png",
+    "rgbMAE": 1.3595424836601306
+  },
+  "takeover": {
+    "speed": [
+      0,
+      1
+    ],
+    "throttlePercent": [
+      0,
+      6
+    ],
+    "holdMs": 1171.7000000001863,
+    "focus": "喷出物伪色",
+    "claim": "actual W takeover; not measured distance"
+  },
+  "stages": {
+    "enterFocus": "BODY#.",
+    "neighbor": "dyson-garden",
+    "neighborFocusReturnedByEscape": true,
+    "resetMatchesInitial": true,
+    "exactMapReturn": "dgarden-i",
+    "alignment": [
+      {
+        "label": "A",
+        "x": 913.125,
+        "y": 420.390625,
+        "deltaPx": 0
+      },
+      {
+        "label": "B",
+        "x": 913.125,
+        "y": 420.390625,
+        "deltaPx": 0
+      },
+      {
+        "label": "restore",
+        "x": 913.125,
+        "y": 420.390625,
+        "deltaPx": 0
+      },
+      {
+        "label": "C",
+        "x": 913.125,
+        "y": 420.390625,
+        "deltaPx": 0
+      }
+    ],
+    "terrainSamples": [
+      {
+        "n": 1,
+        "x": 913.046875,
+        "y": 420.375,
+        "site": "bright-crown",
+        "mode": "natural",
+        "status": "1/4 · 下一项：白冠峰 / 斜照"
+      },
+      {
+        "n": 2,
+        "x": 914.6875,
+        "y": 420.53125,
+        "site": "bright-crown",
+        "mode": "relief",
+        "status": "2/4 · 下一项：南侧重叠台地 / 斜照"
+      },
+      {
+        "n": 3,
+        "x": 916.375,
+        "y": 420.046875,
+        "site": "south-terrace",
+        "mode": "relief",
+        "status": "3/4 · 下一项：扇状喷出毯 / 喷出物伪色"
+      },
+      {
+        "n": 4,
+        "x": 914.609375,
+        "y": 420.578125,
+        "site": "rayed-blanket",
+        "mode": "ejecta",
+        "status": "4/4 · 本次观测完成"
+      }
+    ]
+  },
+  "sha256": {
+    "manifest": "80896355101b0b2a75ea2fc8aa4bf721153affb78897b905c107946ddfccaf14",
+    "report": "08829b004b2debdae2a0d4774c35d84f8391d9ffae52a9581e68bfcb84ad325c",
+    "sheet": "c6a47b3e0f85ecb67d023c03a5829c8785ec5aef730a648cbe9e6bad98fbfaa5",
+    "originalManifest": "5697cfd433b6b165649127765e4d573194a69f3fb4e6a7f646f2e6f4892e50fa",
+    "originalReport": "b01aee8c04d30b6fd1715dc08ae25f91da6a8ad70100a091c75a60d745db684a"
+  }
+}

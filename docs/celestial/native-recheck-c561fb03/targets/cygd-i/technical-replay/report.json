@@ -1,0 +1,2556 @@
+{
+  "id": "cygd-i",
+  "route": "atlas-orbit:cygd-i",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "queue": {
+    "id": "cygd-i",
+    "lane": "extreme",
+    "system": "cygnus-binary",
+    "state": "local_verified",
+    "routes": [
+      "atlas-orbit:cygd-i"
+    ],
+    "local_evidence_builds": [
+      "9b5926b7e5fdbd6a991eeac18b412ec7ab8960058adf045f6b4f06b0239371e8"
+    ]
+  },
+  "kind": "flight-scene",
+  "scientificScope": "虚构冰卫星；冷暖侧光来自双光源模型，不表示实测温度或冰的成分。",
+  "sourceWiring": [
+    "src/main.js:2657-2659",
+    "src/scene.js:3000-3002,3015-3017",
+    "src/celestial-observers/_coordinatorAtlas6/sync.mjs",
+    "src/celestial-observers/_coordinatorAtlas6/identity.mjs",
+    "src/celestial-observers/cygd-i/bridge.mjs",
+    "src/celestial-observers/cygd-i/broken-ice.mjs"
+  ],
+  "replayMode": "fresh route and reversed A→B→A flight-control order",
+  "viewport": {
+    "width": 1536,
+    "height": 864
+  },
+  "platform": "Linux",
+  "rendering": "Native offline flight scene, ANGLE/Vulkan SwiftShader WebGL (not Windows hardware GPU)",
+  "clock": "natural; offline game; passive DOM reads & trusted key/pointer actions only; no app state, time, or RAF overrides",
+  "inputs": [
+    {
+      "t": 2743.600000000093,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424.2900390625,
+        51.09000015258789
+      ]
+    },
+    {
+      "t": 2746,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424,
+        51
+      ]
+    },
+    {
+      "t": 3659.5,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417.5,
+        41
+      ]
+    },
+    {
+      "t": 3665.899999999907,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417,
+        41
+      ]
+    },
+    {
+      "t": 3939.6999999999534,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230.5
+      ]
+    },
+    {
+      "t": 3940,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230
+      ]
+    },
+    {
+      "t": 3943.600000000093,
+      "type": "keydown",
+      "code": "KeyC",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3944.8000000000466,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "c",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3996.899999999907,
+      "type": "keyup",
+      "code": "KeyC",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "c",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4022.1999999999534,
+      "type": "keydown",
+      "code": "KeyY",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "c",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4023,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cy",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4063.399999999907,
+      "type": "keyup",
+      "code": "KeyY",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cy",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4080.1999999999534,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cy",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4080.8000000000466,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cyg",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4096.600000000093,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cyg",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4124.800000000047,
+      "type": "keydown",
+      "code": "KeyD",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cyg",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4125.600000000093,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cygd",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4146.899999999907,
+      "type": "keyup",
+      "code": "KeyD",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cygd",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4166.800000000047,
+      "type": "keydown",
+      "code": "Minus",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cygd",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4167.600000000093,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cygd-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4182.600000000093,
+      "type": "keyup",
+      "code": "Minus",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cygd-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4196.699999999953,
+      "type": "keydown",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cygd-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4197.399999999907,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cygd-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4213.100000000093,
+      "type": "keyup",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cygd-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4230.100000000093,
+      "type": "keydown",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cygd-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4230.699999999953,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cygd-ii",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4234.899999999907,
+      "type": "keyup",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cygd-ii",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4299.199999999953,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "Cygnus M2Cygnus d · 虚构吸积外环巨星 的卫星 · 天鹅双星",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390.5
+      ]
+    },
+    {
+      "t": 4299.699999999953,
+      "type": "change",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "cygd-ii",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4300.399999999907,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "Cygnus M2Cygnus d · 虚构吸积外环巨星 的卫星 · 天鹅双星",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390
+      ]
+    },
+    {
+      "t": 13033.899999999907,
+      "type": "keydown",
+      "code": "Digit4",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 13162.800000000047,
+      "type": "keyup",
+      "code": "Digit4",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 23086.100000000093,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 23108.399999999907,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 32706.899999999907,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Cygnus M1Cygnus d · 虚构吸积外环巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "cygd-i"
+      },
+      "xy": [
+        1343,
+        459.260009765625
+      ]
+    },
+    {
+      "t": 32707.600000000093,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Cygnus M1Cygnus d · 虚构吸积外环巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "cygd-i"
+      },
+      "xy": [
+        1343,
+        459
+      ]
+    },
+    {
+      "t": 54561,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "断层",
+      "value": "",
+      "data": {
+        "iceView": "scarp"
+      },
+      "xy": [
+        125.12000274658203,
+        598.6699829101562
+      ]
+    },
+    {
+      "t": 54562,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "断层",
+      "value": "",
+      "data": {
+        "iceView": "scarp"
+      },
+      "xy": [
+        125,
+        598
+      ]
+    },
+    {
+      "t": 64007.69999999995,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "冷侧",
+      "value": "",
+      "data": {
+        "iceLight": "cool"
+      },
+      "xy": [
+        245.66000366210938,
+        638.6699829101562
+      ]
+    },
+    {
+      "t": 64008.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "冷侧",
+      "value": "",
+      "data": {
+        "iceLight": "cool"
+      },
+      "xy": [
+        245,
+        638
+      ]
+    },
+    {
+      "t": 72487.19999999995,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "暖侧",
+      "value": "",
+      "data": {
+        "iceLight": "warm"
+      },
+      "xy": [
+        157.99000549316406,
+        638.6699829101562
+      ]
+    },
+    {
+      "t": 72489.69999999995,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "暖侧",
+      "value": "",
+      "data": {
+        "iceLight": "warm"
+      },
+      "xy": [
+        157,
+        638
+      ]
+    },
+    {
+      "t": 81209.3999999999,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "冷侧",
+      "value": "",
+      "data": {
+        "iceLight": "cool"
+      },
+      "xy": [
+        245.66000366210938,
+        638.6699829101562
+      ]
+    },
+    {
+      "t": 81210.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "冷侧",
+      "value": "",
+      "data": {
+        "iceLight": "cool"
+      },
+      "xy": [
+        245,
+        638
+      ]
+    },
+    {
+      "t": 89104.5,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "斜掠",
+      "value": "",
+      "data": {
+        "iceView": "limb"
+      },
+      "xy": [
+        190.8699951171875,
+        598.6699829101562
+      ]
+    },
+    {
+      "t": 89105.80000000005,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "斜掠",
+      "value": "",
+      "data": {
+        "iceView": "limb"
+      },
+      "xy": [
+        190,
+        598
+      ]
+    },
+    {
+      "t": 97256.8999999999,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "暖侧",
+      "value": "",
+      "data": {
+        "iceLight": "warm"
+      },
+      "xy": [
+        157.99000549316406,
+        638.6699829101562
+      ]
+    },
+    {
+      "t": 97257.80000000005,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "暖侧",
+      "value": "",
+      "data": {
+        "iceLight": "warm"
+      },
+      "xy": [
+        157,
+        638
+      ]
+    },
+    {
+      "t": 105442.3999999999,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "背面",
+      "value": "",
+      "data": {
+        "iceView": "far"
+      },
+      "xy": [
+        256.6199951171875,
+        598.6699829101562
+      ]
+    },
+    {
+      "t": 105443.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "背面",
+      "value": "",
+      "data": {
+        "iceView": "far"
+      },
+      "xy": [
+        256,
+        598
+      ]
+    },
+    {
+      "t": 113225.69999999995,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "双光",
+      "value": "",
+      "data": {
+        "iceLight": "survey"
+      },
+      "xy": [
+        70.31999969482422,
+        638.6699829101562
+      ]
+    },
+    {
+      "t": 113227.80000000005,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "双光",
+      "value": "",
+      "data": {
+        "iceLight": "survey"
+      },
+      "xy": [
+        70,
+        638
+      ]
+    },
+    {
+      "t": 121481.80000000005,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "冷侧",
+      "value": "",
+      "data": {
+        "iceLight": "cool"
+      },
+      "xy": [
+        245.66000366210938,
+        638.6699829101562
+      ]
+    },
+    {
+      "t": 121485.69999999995,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "冷侧",
+      "value": "",
+      "data": {
+        "iceLight": "cool"
+      },
+      "xy": [
+        245,
+        638
+      ]
+    },
+    {
+      "t": 136884.6000000001,
+      "type": "keydown",
+      "code": "KeyW",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "冷侧",
+      "value": "",
+      "data": {
+        "iceLight": "cool"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 138057.8999999999,
+      "type": "keyup",
+      "code": "KeyW",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "冷侧",
+      "value": "",
+      "data": {
+        "iceLight": "cool"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 145765.8999999999,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "冷侧",
+      "value": "",
+      "data": {
+        "iceLight": "cool"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 145810.19999999995,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "冷侧",
+      "value": "",
+      "data": {
+        "iceLight": "cool"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 154643.80000000005,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Cygnus M2Cygnus d · 虚构吸积外环巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "cygd-ii"
+      },
+      "xy": [
+        1343,
+        513.5999755859375
+      ]
+    },
+    {
+      "t": 154644.6000000001,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Cygnus M2Cygnus d · 虚构吸积外环巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "cygd-ii"
+      },
+      "xy": [
+        1343,
+        513
+      ]
+    },
+    {
+      "t": 168319.69999999995,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Cygnus M2 · 外环掩星台",
+      "value": "",
+      "data": {
+        "atlasObservation": "cygd-ii"
+      },
+      "xy": [
+        163.6199951171875,
+        147
+      ]
+    },
+    {
+      "t": 168320.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Cygnus M2 · 外环掩星台",
+      "value": "",
+      "data": {
+        "atlasObservation": "cygd-ii"
+      },
+      "xy": [
+        163,
+        147
+      ]
+    },
+    {
+      "t": 178514.3999999999,
+      "type": "keydown",
+      "code": "Escape",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "退出观测 ↗",
+      "value": "",
+      "data": {
+        "exit": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 178525.30000000005,
+      "type": "keyup",
+      "code": "Escape",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Cygnus M2 · 外环掩星台",
+      "value": "",
+      "data": {
+        "atlasObservation": "cygd-ii"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 187270.80000000005,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Cygnus M2 · 外环掩星台",
+      "value": "",
+      "data": {
+        "atlasObservation": "cygd-ii"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 187276.8999999999,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    太阳系猎户臂 · R",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 196768.80000000005,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Cygnus M1Cygnus d · 虚构吸积外环巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "cygd-i"
+      },
+      "xy": [
+        1343,
+        459.260009765625
+      ]
+    },
+    {
+      "t": 196769.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Cygnus M1Cygnus d · 虚构吸积外环巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "cygd-i"
+      },
+      "xy": [
+        1343,
+        459
+      ]
+    },
+    {
+      "t": 217341.80000000005,
+      "type": "keydown",
+      "code": "KeyX",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    太阳系猎户臂 · R",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 217544.80000000005,
+      "type": "keyup",
+      "code": "KeyX",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    太阳系猎户臂 · R",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "tag": "catalog",
+      "inline": [],
+      "hud": {
+        "text": "星图预设 · 轨道与行星环境为探索示意",
+        "speed": null,
+        "throttle": null,
+        "camera": "轨道与行星环境为探索示意"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "导航",
+      "t": 4968.699999999953,
+      "location": "天鹅座 · 密近吸积双星 · Cygnus M2",
+      "grand": "抵近第一视角 · Cygnus M2",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/catalog.png",
+        "sha256": "4704503f43de4223275bc6a360b2eff7b8d05031cc63d53c270f4b78f5528487"
+      }
+    },
+    {
+      "tag": "neighbor-before",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "导航",
+      "t": 14773.600000000093,
+      "location": "Cygnus M2 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M2",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [
+        "cygd-ii"
+      ],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-before.png",
+        "sha256": "47a0d10250da8a00d6094f2c5061b47f65bfe8e4e93fdf4d13f16d182d9412e4"
+      }
+    },
+    {
+      "tag": "first-G",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "导航",
+      "t": 23743.399999999907,
+      "location": "Cygnus M2 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M2",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-G.png",
+        "sha256": "77fe3247b20ab19024d7cb0782c131ab4f1b7e2775816ec56b18f1ee6fe83ec9"
+      }
+    },
+    {
+      "tag": "first-orbit",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 38485.30000000005,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-orbit.png",
+        "sha256": "237aa2f719ae544693098b8b422029a9ee9d21a7fe35f763fd93d1d7cb576714"
+      }
+    },
+    {
+      "tag": "entry",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 46303.19999999995,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "wide-start",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 46904.30000000005,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "scarp-both",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "断层",
+      "t": 55518.80000000005,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "scarp-cool-first",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "冷侧",
+      "t": 64269.69999999995,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "scarp-warm-second",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "暖侧",
+      "t": 72753.80000000005,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "A-restored",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "冷侧",
+      "t": 81465.3999999999,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/A-restored.png",
+        "sha256": "10b719d3540a1492ab6e04f4e7dee27d3e7262068cc89c5d26cb007f73033fb7"
+      }
+    },
+    {
+      "tag": "limb-cool",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "斜掠",
+      "t": 89379.6000000001,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "limb-warm",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "暖侧",
+      "t": 97511.30000000005,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "far-warm",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "背面",
+      "t": 105720.6000000001,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "far-both",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "双光",
+      "t": 113484.5,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "far-cool",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "冷侧",
+      "t": 121735.80000000005,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "pilot-before",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "冷侧",
+      "t": 129127,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/pilot-before.png",
+        "sha256": "ba81a75c4ace9ba4f3625ec851d545d5a4f1577c3feecc5334bc3ced4a34a2ba"
+      }
+    },
+    {
+      "tag": "pilot-after",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 4% · 速度 1 · 第一视角 (V切追尾)",
+        "speed": 1,
+        "throttle": 4,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "冷侧",
+      "t": 138311.30000000005,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/pilot-after.png",
+        "sha256": "06af1c10dd2dca77866d50acb697752b5e1b6f0e5693f64441e6f374279a71a4"
+      }
+    },
+    {
+      "tag": "neighbor-G",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 4% · 速度 1 · 第一视角 (V切追尾)",
+        "speed": 1,
+        "throttle": 4,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "冷侧",
+      "t": 146366.8999999999,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-G.png",
+        "sha256": "8d609874a8dc8b4639a4f738f830392551a361909a05232ffc0c78df5112f6cd"
+      }
+    },
+    {
+      "tag": "neighbor-orbit",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 159967.6000000001,
+      "location": "Cygnus M2 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M2",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [
+        "cygd-ii"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-orbit.png",
+        "sha256": "a353099cce726c052a617b00653caec7f351529c27f9abe882eb9f2c00a1545c"
+      }
+    },
+    {
+      "tag": "isolation",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 176662.19999999995,
+      "location": "Cygnus M2 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M2",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [
+        "cygd-ii"
+      ],
+      "dialog": "cygd-ii",
+      "host": "cygd-ii",
+      "dialogTitle": "Cygnus M2 · 外环掩星台 · 虚构",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "neighbor-instrument",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 177882.3999999999,
+      "location": "Cygnus M2 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M2",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [
+        "cygd-ii"
+      ],
+      "dialog": "cygd-ii",
+      "host": "cygd-ii",
+      "dialogTitle": "Cygnus M2 · 外环掩星台 · 虚构",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-instrument.png",
+        "sha256": "cdef57b947dc6a313a79fd13fb34eb886dbf4b1862700cdc5a8312162be66306"
+      }
+    },
+    {
+      "tag": "neighbor-close",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "Cygnus M2 · 外环掩星台",
+      "t": 178835.19999999995,
+      "location": "Cygnus M2 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M2",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [
+        "cygd-ii"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "cygd-ii",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-close.png",
+        "sha256": "ac78e18bdfb74bb09f3efd6ba3245a1a5d968380c0de4919cf33d819fd07c6dc"
+      }
+    },
+    {
+      "tag": "return-G",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 188096.19999999995,
+      "location": "Cygnus M2 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M2",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-G.png",
+        "sha256": "6168b23082af27e6f8a289ff29951e532001530f181e16c61497ed63c4e1dde4"
+      }
+    },
+    {
+      "tag": "return-orbit",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 203141.3999999999,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-orbit.png",
+        "sha256": "835d346e821a1353f31853227ae162d9db5dfdeddbbf1d06166a165ac2a06998"
+      }
+    },
+    {
+      "tag": "reopen",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 209623.6000000001,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reset",
+      "inline": [
+        "cygd-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 210007.30000000005,
+      "location": "Cygnus M1 超级近轨",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-ii",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/reset.png",
+        "sha256": "3791dbeac3494e56a7b853dcfab4f1c0c97167386b0b4de19b222e91fe42616d"
+      }
+    },
+    {
+      "tag": "return-map",
+      "inline": [],
+      "hud": {
+        "text": "星图预设 · 轨道与行星环境为探索示意",
+        "speed": null,
+        "throttle": null,
+        "camera": "轨道与行星环境为探索示意"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 219043.80000000005,
+      "location": "天鹅座 · 密近吸积双星 · Cygnus M1",
+      "grand": "抵近第一视角 · Cygnus M1",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "cygnus-d",
+      "moon": "cygd-i",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-map.png",
+        "sha256": "10b94defb46c4a55bb93cc154dcb1e21cb8cb215a5dcf00809e720362f977608"
+      }
+    }
+  ],
+  "frames": [
+    {
+      "file": "frames/01-wide-start.png",
+      "sha256": "7ae6666aecbefdab81e74437a5017be8e5c04f4704a5895f9d84cdbc2428bcda",
+      "caption": "全盘 · 默认双光",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "wide-start",
+      "reading": {
+        "view": "wide",
+        "band": "survey",
+        "status": "循亮壁找暗沟，留意两岸的错位。"
+      }
+    },
+    {
+      "file": "frames/02-scarp-both.png",
+      "sha256": "e62a65224d7f038cc4a57edd93fec4c656d97a3f25acac1e1059de570460950f",
+      "caption": "断层 · 双光",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "scarp-both",
+      "reading": {
+        "view": "scarp",
+        "band": "survey",
+        "status": "切换光向，比较横断层两侧的崖影。"
+      }
+    },
+    {
+      "file": "frames/03-scarp-cool-first.png",
+      "sha256": "599ce0cf22cc0399a4560b4a03a73d6cc286c4da841c4c48f5dcd5ed0c4cc7c7",
+      "caption": "断层 · 冷侧光（A）",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "scarp-cool-first",
+      "reading": {
+        "view": "scarp",
+        "band": "cool",
+        "status": "切换光向，比较横断层两侧的崖影。"
+      }
+    },
+    {
+      "file": "frames/04-scarp-warm-second.png",
+      "sha256": "88bdba46a318eb24e3e71a8164407012f187f5f018c1795b566a65095c9300d1",
+      "caption": "断层 · 暖侧光（B）",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "scarp-warm-second",
+      "reading": {
+        "view": "scarp",
+        "band": "warm",
+        "status": "切换光向，比较横断层两侧的崖影。"
+      }
+    },
+    {
+      "file": "frames/05-limb-cool.png",
+      "sha256": "ab2c204c7b0c7881357d3334d5eb0c9baa3ae11c9843e34a09f658ba65da7251",
+      "caption": "斜掠 · 冷侧光",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "limb-cool",
+      "reading": {
+        "view": "limb",
+        "band": "cool",
+        "status": "横看冰带如何在盘缘收窄。"
+      }
+    },
+    {
+      "file": "frames/06-limb-warm.png",
+      "sha256": "b5bd2c73df5c4bde4b4029a38c6cb343e0bbb3469eb26407b64faadcfd8aec71",
+      "caption": "斜掠 · 暖侧光",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "limb-warm",
+      "reading": {
+        "view": "limb",
+        "band": "warm",
+        "status": "横看冰带如何在盘缘收窄。"
+      }
+    },
+    {
+      "file": "frames/07-far-warm.png",
+      "sha256": "b495636d4df046cabdebc7fb70013d7a6123b67ea71d6a1fe28d89c1cea5ad58",
+      "caption": "背面 · 暖侧光",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "far-warm",
+      "reading": {
+        "view": "far",
+        "band": "warm",
+        "status": "对照另一半球留下的撞击坑。"
+      }
+    },
+    {
+      "file": "frames/08-far-both.png",
+      "sha256": "d12b27b5a86e26a8a7cc12b9475b521a6589f0b2e7efb47abd5421de591b02cf",
+      "caption": "背面 · 双光",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "far-both",
+      "reading": {
+        "view": "far",
+        "band": "survey",
+        "status": "对照另一半球留下的撞击坑。"
+      }
+    },
+    {
+      "file": "frames/09-far-cool.png",
+      "sha256": "555dff865e31813410e66739aff92acf53c0edcd13cccf3a36b2f7b0fd21c730",
+      "caption": "背面 · 冷侧光",
+      "route": "atlas-orbit:cygd-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "far-cool",
+      "reading": {
+        "view": "far",
+        "band": "cool",
+        "status": "对照另一半球留下的撞击坑。"
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+  "browser": "158.0.8127.0",
+  "matches": [
+    "Cygnus M2"
+  ],
+  "comparisons": [
+    {
+      "action": "断层镜头固定；先冷侧、再暖侧，比较同一冰崖的受光和阴影。",
+      "channel": "main-renderer",
+      "before": "冷侧光",
+      "after": "暖侧光",
+      "camera": {
+        "view": "scarp",
+        "material": "iceWeights",
+        "focalArea": "断层",
+        "spin": "native route pose locked",
+        "hud": {
+          "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+          "speed": 0,
+          "throttle": 0,
+          "camera": "第一视角 (V切追尾)"
+        }
+      },
+      "files": [
+        "frames/03-scarp-cool-first.png",
+        "frames/04-scarp-warm-second.png"
+      ],
+      "rect": [
+        861,
+        305,
+        230,
+        145
+      ],
+      "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+      "shaRGB": [
+        "fa2a7bd4cf01f60f9e5aeedd7efcdbcf6b25f97f6da4f22fd8aa56a4a5967375",
+        "bb92dda8fe2c6d9bc03cc4b431fda4487862f756b9b876b5cbab890a692ccea4"
+      ],
+      "pixels": 33350,
+      "changedMaxChannelAtLeast8": 33350,
+      "rgbMAE": 82.51894052973513,
+      "maxChannelDifference": 193,
+      "meanLuma709": [
+        70.9803240239884,
+        53.667328905546725
+      ],
+      "meanLumaDelta": -17.312995118441673,
+      "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+    }
+  ],
+  "change": {
+    "action": "断层镜头固定；先冷侧、再暖侧，比较同一冰崖的受光和阴影。",
+    "channel": "main-renderer",
+    "before": "冷侧光",
+    "after": "暖侧光",
+    "camera": {
+      "view": "scarp",
+      "material": "iceWeights",
+      "focalArea": "断层",
+      "spin": "native route pose locked",
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      }
+    },
+    "files": [
+      "frames/03-scarp-cool-first.png",
+      "frames/04-scarp-warm-second.png"
+    ],
+    "rect": [
+      861,
+      305,
+      230,
+      145
+    ],
+    "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+    "shaRGB": [
+      "fa2a7bd4cf01f60f9e5aeedd7efcdbcf6b25f97f6da4f22fd8aa56a4a5967375",
+      "bb92dda8fe2c6d9bc03cc4b431fda4487862f756b9b876b5cbab890a692ccea4"
+    ],
+    "pixels": 33350,
+    "changedMaxChannelAtLeast8": 33350,
+    "rgbMAE": 82.51894052973513,
+    "maxChannelDifference": 193,
+    "meanLuma709": [
+      70.9803240239884,
+      53.667328905546725
+    ],
+    "meanLumaDelta": -17.312995118441673,
+    "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+  },
+  "control": {
+    "file": "checks/A-restored.png",
+    "shaRGB": "fa2a7bd4cf01f60f9e5aeedd7efcdbcf6b25f97f6da4f22fd8aa56a4a5967375",
+    "rgbMAE": 0
+  },
+  "pilot": {
+    "before": {
+      "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "speed": 0,
+      "throttle": 0,
+      "camera": "第一视角 (V切追尾)"
+    },
+    "after": {
+      "text": "超级巨无霸近轨 · 高度 132 km · 油门 4% · 速度 1 · 第一视角 (V切追尾)",
+      "speed": 1,
+      "throttle": 4,
+      "camera": "第一视角 (V切追尾)"
+    },
+    "speedDelta": 1,
+    "throttleDelta": 4,
+    "keyHoldMs": 1173.2999999998137,
+    "focus": "冷侧",
+    "evidence": "W takeover; rendered speed and throttle respond, not a measured displacement distance"
+  },
+  "reset": {
+    "initial": {
+      "view": "wide",
+      "band": "survey",
+      "status": "循亮壁找暗沟，留意两岸的错位。"
+    },
+    "again": {
+      "view": "wide",
+      "band": "survey",
+      "status": "循亮壁找暗沟，留意两岸的错位。"
+    }
+  },
+  "completed": true,
+  "closed": true,
+  "replayProvenance": {
+    "kind": "independently operated same-build technical flight replay",
+    "originalReplayManifestSha256": "d1fee9395f7e3bd2f16dac31b5bb26a30a9f51cff7ae67b03d126c5b5da54703",
+    "originalReplayReportSha256": "e6095c380b3536fccc78cacda8fa74c17169279f9dcc089cd21a18def5bc1f03",
+    "firstPassOriginalManifestSha256": "86feac7791daadebb8e2739b7db8851aab231440718de1adeb9de6b944ccb97d",
+    "closedProcessCount": 5,
+    "redactions": "Removed implementation host process numbers, trial label, host wall-clock timestamps and unrelated diagnostics/reference URLs. Player input timings relative to the page, screenshots, focus, renderer GPU description, build and measured data are preserved.",
+    "scope": "Independent technical replay; coordinator final sign-off and release are separate."
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "cygd-ii",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "routes": {
+    "atlas-orbit:cygd-ii": {
+      "kind": "native-instrument",
+      "entry": "独立逆序复跑：主图谱 → 航行搜索直接选中 cygd-ii → 4 近轨 → 点击「Cygnus M2 · 外环掩星台 · 虚构」",
+      "exit": "Esc 回近轨；G 往返重开后点「返回近轨」；X 回系统图 → 4 重入同一目标 → 再次 X 返回；两次 X 实际可见并选中 ↳ Cygnus M2，抵近第一视角 · Cygnus M2",
+      "reset": "G → cygc-i → 开合相邻仪器 → G → cygd-ii，重开后与初始完全一致：{\"kind\":\"环粒子衰减\",\"transmit\":\"17.6%\",\"depth\":\"0.971\",\"radius\":\"1.48 R\",\"percent\":\"25\",\"mode\":\"light\",\"angle\":\"34\",\"clean\":\"false\",\"wide\":\"false\",\"play\":\"false\"}",
+      "neighbor": "cygc-i 近轨可见入口 cygc-i；打开对应仪器「Swan I：同一颗月亮，两边都能看见它凌过吗？」，未遗留 cygd-ii 对话框。",
+      "focus": "初开 BUTTON#.，重开 BUTTON#.，Esc 和返回按钮均将焦点归还 cygd-ii 入口。",
+      "report": {
+        "file": "report.json",
+        "sha256": "a17140f45f0339769680f672064903d7762f675d8f832d32665f275465042962"
+      },
+      "change": {
+        "action": "34° 固定视场下，从狭缝逆切密环，核对星点亮度与透过率。",
+        "channel": "instrument-renderer",
+        "before": "98.1%",
+        "after": "17.6%"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-slit.png",
+      "sha256": "9be9da1ef12eab5c03ad0bbbba8500c4e7de7b4fa3805c013a10582eea61bea0",
+      "caption": "狭缝 · 34° · 98.1%",
+      "route": "atlas-orbit:cygd-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "slit",
+      "reading": {
+        "kind": "低光深环隙",
+        "transmit": "98.1%",
+        "depth": "0.011",
+        "radius": "1.80 R",
+        "percent": "19",
+        "mode": "light",
+        "angle": "34",
+        "clean": "true",
+        "wide": "false",
+        "play": "false"
+      }
+    },
+    {
+      "file": "frames/02-dense.png",
+      "sha256": "45095dfb278efe94480891cb55a9a944e11acb5910d9ac909b0c7410b5d87a46",
+      "caption": "密环 · 34° · 17.6%",
+      "route": "atlas-orbit:cygd-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "dense",
+      "reading": {
+        "kind": "环粒子衰减",
+        "transmit": "17.6%",
+        "depth": "0.971",
+        "radius": "1.48 R",
+        "percent": "25",
+        "mode": "light",
+        "angle": "34",
+        "clean": "true",
+        "wide": "false",
+        "play": "false"
+      }
+    },
+    {
+      "file": "frames/03-emerge.png",
+      "sha256": "c86d0bcd4e693f87cff80a6d1cc5544e8ef05f9ae71496605dd8daadd513b8f5",
+      "caption": "出掩 · 34° · 14.2%",
+      "route": "atlas-orbit:cygd-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "emerge",
+      "reading": {
+        "kind": "环粒子衰减",
+        "transmit": "14.2%",
+        "depth": "1.092",
+        "radius": "1.53 R",
+        "percent": "76",
+        "mode": "light",
+        "angle": "34",
+        "clean": "true",
+        "wide": "false",
+        "play": "false"
+      }
+    },
+    {
+      "file": "frames/04-disk.png",
+      "sha256": "399d51cd51544ece2c2772655eec41ed3c8817642edde803bddadf8caf529c03",
+      "caption": "母星盘遮挡 · 34° · 0.0%",
+      "route": "atlas-orbit:cygd-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "disk",
+      "reading": {
+        "kind": "母星不透明遮挡",
+        "transmit": "0.0%",
+        "depth": "—",
+        "radius": "0.47 R",
+        "percent": "50",
+        "mode": "light",
+        "angle": "34",
+        "clean": "true",
+        "wide": "false",
+        "play": "false"
+      }
+    },
+    {
+      "file": "frames/05-thin.png",
+      "sha256": "7b4d6f765b6388b65d29a1b6098692309d270f9c2fc4dd900dbf153d5c2cbcd3",
+      "caption": "外环薄幕 · 34° · 56.9%",
+      "route": "atlas-orbit:cygd-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "thin",
+      "reading": {
+        "kind": "环粒子衰减",
+        "transmit": "56.9%",
+        "depth": "0.316",
+        "radius": "2.18 R",
+        "percent": "12",
+        "mode": "light",
+        "angle": "34",
+        "clean": "true",
+        "wide": "false",
+        "play": "false"
+      }
+    },
+    {
+      "file": "frames/06-clear.png",
+      "sha256": "ddb3c6c360951631a4070b15d0bbe3183e9273280835cc5487da181afd8ce2dd",
+      "caption": "环外校准 · 34° · 100.0%",
+      "route": "atlas-orbit:cygd-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "clear",
+      "reading": {
+        "kind": "无环阻挡",
+        "transmit": "100.0%",
+        "depth": "0.000",
+        "radius": "2.56 R",
+        "percent": "5",
+        "mode": "light",
+        "angle": "34",
+        "clean": "true",
+        "wide": "false",
+        "play": "false"
+      }
+    },
+    {
+      "file": "frames/07-angle-60.png",
+      "sha256": "b44ea44a3edecd8e42756be4b679f1af0120908d47a6641f2af99daefe669464",
+      "caption": "同一密环 · 60° · 32.6%",
+      "route": "atlas-orbit:cygd-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "angle-60",
+      "reading": {
+        "kind": "环粒子衰减",
+        "transmit": "32.6%",
+        "depth": "0.971",
+        "radius": "1.48 R",
+        "percent": "25",
+        "mode": "light",
+        "angle": "60",
+        "clean": "true",
+        "wide": "false",
+        "play": "false"
+      }
+    },
+    {
+      "file": "frames/08-angle-14.png",
+      "sha256": "c0b714503591de39839d7e9d8e705f5b7858e246cf316f85aaa55e98464bf608",
+      "caption": "同一密环 · 14° · 1.8%",
+      "route": "atlas-orbit:cygd-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "angle-14",
+      "reading": {
+        "kind": "环粒子衰减",
+        "transmit": "1.8%",
+        "depth": "0.971",
+        "radius": "1.48 R",
+        "percent": "25",
+        "mode": "light",
+        "angle": "14",
+        "clean": "true",
+        "wide": "false",
+        "play": "false"
+      }
+    },
+    {
+      "file": "frames/09-depth.png",
+      "sha256": "3ef1d5734cdac8d1f9cdc11eec0697808cf9d7ac1aca07ed71c9ee400a58aece",
+      "caption": "法向光深 · τ = 0.971",
+      "route": "atlas-orbit:cygd-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "depth",
+      "reading": {
+        "kind": "环粒子衰减",
+        "transmit": "1.8%",
+        "depth": "0.971",
+        "radius": "1.48 R",
+        "percent": "25",
+        "mode": "depth",
+        "angle": "14",
+        "clean": "true",
+        "wide": "false",
+        "play": "false"
+      }
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "b118154997f986502596d4d379232a058c214bd0c9f16d5ed46b822d5e3bf0dd"
+  }
+}

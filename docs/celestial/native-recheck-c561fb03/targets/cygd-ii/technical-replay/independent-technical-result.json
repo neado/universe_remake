@@ -1,0 +1,171 @@
+{
+  "id": "cygd-ii",
+  "route": "atlas-orbit:cygd-ii",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "formalCoordinatorAcceptance": "pending",
+  "mode": "reverse-control independent cloud technical replay",
+  "measurement": {
+    "action": "34° 固定视场下，从狭缝逆切密环，核对星点亮度与透过率。",
+    "channel": "instrument-renderer",
+    "before": "98.1%",
+    "after": "17.6%",
+    "camera": {
+      "mode": "light",
+      "elevation": 34,
+      "wide": false,
+      "clean": true,
+      "box": {
+        "x": 48,
+        "y": -252,
+        "width": 1440,
+        "height": 768
+      }
+    },
+    "files": [
+      "frames/01-slit.png",
+      "frames/02-dense.png"
+    ],
+    "rect": [
+      478,
+      231,
+      108,
+      62
+    ],
+    "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+    "shaRGB": [
+      "2d8c83eafc1346e59cdf59966239daf0437d37e02b4875fccf024414ee5eba6d",
+      "716110717b839788162f849451d221a8a1682d2cec3d06002bc86051475b7463"
+    ],
+    "pixels": 6696,
+    "changedMaxChannelAtLeast8": 3621,
+    "rgbMAE": 15.531461569095978,
+    "maxChannelDifference": 244,
+    "meanLuma709": [
+      151.77845943847083,
+      138.68661332138595
+    ],
+    "meanLumaDelta": -13.091846117084874,
+    "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+  },
+  "comparisons": [
+    {
+      "action": "34° 固定视场下，从狭缝逆切密环，核对星点亮度与透过率。",
+      "channel": "instrument-renderer",
+      "before": "98.1%",
+      "after": "17.6%",
+      "camera": {
+        "mode": "light",
+        "elevation": 34,
+        "wide": false,
+        "clean": true,
+        "box": {
+          "x": 48,
+          "y": -252,
+          "width": 1440,
+          "height": 768
+        }
+      },
+      "files": [
+        "frames/01-slit.png",
+        "frames/02-dense.png"
+      ],
+      "rect": [
+        478,
+        231,
+        108,
+        62
+      ],
+      "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+      "shaRGB": [
+        "2d8c83eafc1346e59cdf59966239daf0437d37e02b4875fccf024414ee5eba6d",
+        "716110717b839788162f849451d221a8a1682d2cec3d06002bc86051475b7463"
+      ],
+      "pixels": 6696,
+      "changedMaxChannelAtLeast8": 3621,
+      "rgbMAE": 15.531461569095978,
+      "maxChannelDifference": 244,
+      "meanLuma709": [
+        151.77845943847083,
+        138.68661332138595
+      ],
+      "meanLumaDelta": -13.091846117084874,
+      "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+    }
+  ],
+  "mapLoop": {
+    "catalog": {
+      "selected": "cygd-ii",
+      "title": "↳ Cygnus M2",
+      "approachText": "抵近第一视角 · Cygnus M2",
+      "visible": true
+    },
+    "return-map": {
+      "selected": "cygd-ii",
+      "title": "↳ Cygnus M2",
+      "approachText": "抵近第一视角 · Cygnus M2",
+      "visible": true
+    },
+    "return-map-again": {
+      "selected": "cygd-ii",
+      "title": "↳ Cygnus M2",
+      "approachText": "抵近第一视角 · Cygnus M2",
+      "visible": true
+    }
+  },
+  "reset": {
+    "initial": {
+      "kind": "环粒子衰减",
+      "transmit": "17.6%",
+      "depth": "0.971",
+      "radius": "1.48 R",
+      "percent": "25",
+      "mode": "light",
+      "angle": "34",
+      "clean": "false",
+      "wide": "false",
+      "play": "false"
+    },
+    "again": {
+      "kind": "环粒子衰减",
+      "transmit": "17.6%",
+      "depth": "0.971",
+      "radius": "1.48 R",
+      "percent": "25",
+      "mode": "light",
+      "angle": "34",
+      "clean": "false",
+      "wide": "false",
+      "play": "false"
+    },
+    "afterMap": {
+      "kind": "环粒子衰减",
+      "transmit": "17.6%",
+      "depth": "0.971",
+      "radius": "1.48 R",
+      "percent": "25",
+      "mode": "light",
+      "angle": "34",
+      "clean": "false",
+      "wide": "false",
+      "play": "false"
+    }
+  },
+  "verification": {
+    "id": "cygd-ii",
+    "frames": 9,
+    "trustedInputs": 86,
+    "roiRGBMAE": 15.531461569095978,
+    "changedMaxChannelAtLeast8": 3621,
+    "phase": "independent-technical-replay",
+    "scope": "local evidence cross-check only; not coordinator acceptance",
+    "formalCoordinatorAcceptance": "pending",
+    "comparisonsVerified": 1,
+    "restoredRgbMAE": 0,
+    "restoredExtras": [],
+    "mapReentryAndFocusVerified": true
+  },
+  "originalReportSha256": "06a6d1055a692f08eac5e8c372424988528c9814b0a786b54af6af84568ed82c",
+  "stageReportSha256": "a17140f45f0339769680f672064903d7762f675d8f832d32665f275465042962",
+  "stageManifestSha256": "b52b3c75953dd1a41ae77560dc8607b068393abc2f7bda64f8e58c086d255262"
+}

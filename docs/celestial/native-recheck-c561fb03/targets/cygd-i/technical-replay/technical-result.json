@@ -1,0 +1,64 @@
+{
+  "id": "cygd-i",
+  "route": "atlas-orbit:cygd-i",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "stage": "independent technical/native replay PASS; formal coordinator sign-off not declared",
+  "trustedInputs": 70,
+  "warningCount": 0,
+  "errorCount": 0,
+  "nativeFrameCount": 9,
+  "closedProcessCount": 5,
+  "primary": {
+    "action": "断层镜头固定；先冷侧、再暖侧，比较同一冰崖的受光和阴影。",
+    "before": "冷侧光",
+    "after": "暖侧光",
+    "rect": [
+      861,
+      305,
+      230,
+      145
+    ],
+    "rgbMAE": 82.51894052973513,
+    "pixels": 33350,
+    "changedMaxChannelAtLeast8": 33350,
+    "files": [
+      "frames/03-scarp-cool-first.png",
+      "frames/04-scarp-warm-second.png"
+    ]
+  },
+  "secondary": [],
+  "aRestored": {
+    "file": "checks/A-restored.png",
+    "rgbMAE": 0
+  },
+  "takeover": {
+    "speed": [
+      0,
+      1
+    ],
+    "throttlePercent": [
+      0,
+      4
+    ],
+    "holdMs": 1173.2999999998137,
+    "focus": "冷侧",
+    "claim": "actual W takeover; not measured distance"
+  },
+  "stages": {
+    "enterFocus": "BODY#.",
+    "neighbor": "cygd-ii",
+    "neighborFocusReturnedByEscape": true,
+    "resetMatchesInitial": true,
+    "exactMapReturn": "cygd-i",
+    "alignment": null,
+    "terrainSamples": null
+  },
+  "sha256": {
+    "manifest": "9337f2fc96bfe9ad4bdcdc89c2ce62038d531ae86b6d0358b8d0a99e82adc439",
+    "report": "b382de7de232669060dd260402565abd4a23a316cf5fd0e4049b862f15ac7971",
+    "sheet": "f937057ce2260273a4846a5ca17d266caf387f25246b29510a8807c4c9ba2c5e",
+    "originalManifest": "d1fee9395f7e3bd2f16dac31b5bb26a30a9f51cff7ae67b03d126c5b5da54703",
+    "originalReport": "e6095c380b3536fccc78cacda8fa74c17169279f9dcc089cd21a18def5bc1f03"
+  }
+}

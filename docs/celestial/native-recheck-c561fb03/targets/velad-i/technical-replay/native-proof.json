@@ -1,0 +1,213 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "velad-i",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "routes": {
+    "atlas-orbit:velad-i": {
+      "kind": "flight-scene",
+      "entry": "首页 → 主图谱 → 航行搜索 velac-i → 4 近轨 → G 点选 velad-i → 原生飞行画面内控制面板。W 接管：速度 0→1，油门 0→4%。",
+      "exit": "G 离开后旧面板消失；G 重入后 X 返回系统图，选中 velad-i，抵近第一视角 · Remnant I",
+      "reset": "G → velac-i → 打开相邻仪器并按 Esc 关闭 → G → velad-i；面板恢复为 {\"view\":\"rift\",\"band\":\"natural\",\"status\":\"模拟可见光反照率 · 虚构卫星\"}",
+      "neighbor": "velac-i 近轨仅存在自身观测入口，打开仪器「Beacon I · 边缘柱量实验」，目标飞行面板不存在。",
+      "focus": "同区前后实际焦点：层理假色 / 层理假色；相邻仪器 Esc 退出并返回 velac-i，重开后 X 返回 BODY#.。",
+      "report": {
+        "file": "report.json",
+        "sha256": "b2ad3eefb942d1bc88ccab94084fccb08fce990ee54286ffb8a1172077744193"
+      },
+      "change": {
+        "action": "先选层理假色，再从同一控件焦点按两次 M（经自然色）切到低角度地形；画幅不变。",
+        "channel": "main-renderer",
+        "before": "ROI SHA-256 5d28f51e6c3113f6492e19016b71618e6760449a4d3395aab94b128d4d385331",
+        "after": "ROI SHA-256 411dd20d35d927ab74cf757893d9c09a0ee43c74a46cb9e5cfb21109caacb0bc"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-rift-strata-first.png",
+      "sha256": "a276cb763637263c25dff66b1f01ccaa17c7b9ca43ae156dc2210fc453100ce5",
+      "caption": "断崖 · 层理假色（A）",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "rift-strata-first",
+      "reading": {
+        "view": "rift",
+        "band": "strata",
+        "status": "程序生成色带，不代表实测光谱 · 虚构卫星"
+      }
+    },
+    {
+      "file": "frames/02-rift-natural-cycle.png",
+      "sha256": "afcbea922d6ac910078769a548de177a436293d6324dd57acf8af2f906c3d253",
+      "caption": "断崖 · M 循环至自然色",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "rift-natural-cycle",
+      "reading": {
+        "view": "rift",
+        "band": "natural",
+        "status": "模拟可见光反照率 · 虚构卫星"
+      }
+    },
+    {
+      "file": "frames/03-rift-relief-second.png",
+      "sha256": "7199cccb7d3cca08597d999835f89338ba74b42fdd410fdbf0a65fdeb87b6d97",
+      "caption": "断崖 · M 循环至低角度地形（B）",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "rift-relief-second",
+      "reading": {
+        "view": "rift",
+        "band": "relief",
+        "status": "模型地形阴影；使用同一照明方向 · 虚构卫星"
+      }
+    },
+    {
+      "file": "frames/04-basin-strata-first.png",
+      "sha256": "a753b502f6942b4d4be4c08819458ed283cdde9db3f3ebc67f39df772ae22807",
+      "caption": "撞击盆地 · 层理假色",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "basin-strata-first",
+      "reading": {
+        "view": "basin",
+        "band": "strata",
+        "status": "程序生成色带，不代表实测光谱 · 虚构卫星"
+      }
+    },
+    {
+      "file": "frames/05-basin-natural-second.png",
+      "sha256": "c705d438ede76233efb5f19c9c0964d3eca28a1ff071e95b03f1b51d3ca70d54",
+      "caption": "撞击盆地 · 自然色",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "basin-natural-second",
+      "reading": {
+        "view": "basin",
+        "band": "natural",
+        "status": "模拟可见光反照率 · 虚构卫星"
+      }
+    },
+    {
+      "file": "frames/06-basin-relief.png",
+      "sha256": "6fb51f788c9dfc71e698e7cd798364d81205af449dc87a57ace1f014ce51f1a0",
+      "caption": "撞击盆地 · 低角度地形",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "basin-relief",
+      "reading": {
+        "view": "basin",
+        "band": "relief",
+        "status": "模型地形阴影；使用同一照明方向 · 虚构卫星"
+      }
+    },
+    {
+      "file": "frames/07-far-relief.png",
+      "sha256": "cc526574d1ab23325765d5d849156cd5698efb28a86ea111cdec64a07cedd354",
+      "caption": "背面 · 低角度地形",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "far-relief",
+      "reading": {
+        "view": "far",
+        "band": "relief",
+        "status": "模型地形阴影；使用同一照明方向 · 虚构卫星"
+      }
+    },
+    {
+      "file": "frames/08-far-strata.png",
+      "sha256": "d3a1a2cc69d65bab15bbb010a36c30ca371ac445792f85972dd20f22a275da72",
+      "caption": "背面 · 层理假色",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "far-strata",
+      "reading": {
+        "view": "far",
+        "band": "strata",
+        "status": "程序生成色带，不代表实测光谱 · 虚构卫星"
+      }
+    },
+    {
+      "file": "frames/09-far-natural.png",
+      "sha256": "b5696be14bf16ade5cb3e264750e3a1990bd57fb006d719a606c976a23f1e19f",
+      "caption": "背面 · 自然色",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "far-natural",
+      "reading": {
+        "view": "far",
+        "band": "natural",
+        "status": "模拟可见光反照率 · 虚构卫星"
+      }
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "a9a027a75bd0ee14c8641d5f1f13c292657f1a1db4a364e58372b046946c4ef6"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "id": "dyson-relay-inner",
+  "route": "atlas-orbit:dyson-relay-inner",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "formalCoordinatorAcceptance": "pending",
+  "mode": "reverse-control independent cloud technical replay",
+  "measurement": {
+    "action": "凌日模式点击相位滑杆，按 Home；从100%逆至0%，同一恒星盘区域测采集翼遮挡变化。",
+    "channel": "instrument-renderer",
+    "before": "100%",
+    "after": "0%",
+    "camera": {
+      "view": "transit",
+      "box": {
+        "x": 0,
+        "y": 36,
+        "width": 1536,
+        "height": 722
+      }
+    },
+    "files": [
+      "frames/03-phase-end.png",
+      "frames/04-phase-home.png"
+    ],
+    "rect": [
+      834,
+      255,
+      200,
+      200
+    ],
+    "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+    "shaRGB": [
+      "98e3a687254f5ce4255f8c8c833245431106916df8654141fee6c0d0e6d9a232",
+      "4c25e385f12c5250914fa5c1b8c42ded40448ca7f6047defd715405736bd66b4"
+    ],
+    "pixels": 40000,
+    "changedMaxChannelAtLeast8": 5389,
+    "rgbMAE": 11.857208333333332,
+    "maxChannelDifference": 239,
+    "meanLuma709": [
+      177.12065286500828,
+      179.75652250500582
+    ],
+    "meanLumaDelta": 2.6358696399975337,
+    "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+  },
+  "comparisons": [
+    {
+      "action": "凌日模式点击相位滑杆，按 Home；从100%逆至0%，同一恒星盘区域测采集翼遮挡变化。",
+      "channel": "instrument-renderer",
+      "before": "100%",
+      "after": "0%",
+      "camera": {
+        "view": "transit",
+        "box": {
+          "x": 0,
+          "y": 36,
+          "width": 1536,
+          "height": 722
+        }
+      },
+      "files": [
+        "frames/03-phase-end.png",
+        "frames/04-phase-home.png"
+      ],
+      "rect": [
+        834,
+        255,
+        200,
+        200
+      ],
+      "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+      "shaRGB": [
+        "98e3a687254f5ce4255f8c8c833245431106916df8654141fee6c0d0e6d9a232",
+        "4c25e385f12c5250914fa5c1b8c42ded40448ca7f6047defd715405736bd66b4"
+      ],
+      "pixels": 40000,
+      "changedMaxChannelAtLeast8": 5389,
+      "rgbMAE": 11.857208333333332,
+      "maxChannelDifference": 239,
+      "meanLuma709": [
+        177.12065286500828,
+        179.75652250500582
+      ],
+      "meanLumaDelta": 2.6358696399975337,
+      "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+    }
+  ],
+  "mapLoop": {
+    "catalog": {
+      "selected": "dyson-relay-inner",
+      "title": "聚能熔岩前哨星",
+      "approachText": "抵近第一视角 · 聚能熔岩前哨星",
+      "visible": true
+    },
+    "return-map": {
+      "selected": "dyson-relay-inner",
+      "title": "聚能熔岩前哨星",
+      "approachText": "抵近第一视角 · 聚能熔岩前哨星",
+      "visible": true
+    },
+    "return-map-again": {
+      "selected": "dyson-relay-inner",
+      "title": "聚能熔岩前哨星",
+      "approachText": "抵近第一视角 · 聚能熔岩前哨星",
+      "visible": true
+    }
+  },
+  "reset": {
+    "initial": {
+      "view": "arrival",
+      "phase": "0",
+      "display": "0%",
+      "enabled": true,
+      "value": "0",
+      "button": "arrival"
+    },
+    "again": {
+      "view": "arrival",
+      "phase": "0",
+      "display": "0%",
+      "enabled": true,
+      "value": "0",
+      "button": "arrival"
+    },
+    "afterMap": {
+      "view": "arrival",
+      "phase": "0",
+      "display": "0%",
+      "enabled": true,
+      "value": "0",
+      "button": "arrival"
+    }
+  },
+  "verification": {
+    "id": "dyson-relay-inner",
+    "frames": 11,
+    "trustedInputs": 127,
+    "roiRGBMAE": 11.857208333333332,
+    "changedMaxChannelAtLeast8": 5389,
+    "phase": "independent-technical-replay",
+    "scope": "local evidence cross-check only; not coordinator acceptance",
+    "formalCoordinatorAcceptance": "pending",
+    "comparisonsVerified": 1,
+    "restoredRgbMAE": 0,
+    "restoredExtras": [],
+    "mapReentryAndFocusVerified": true
+  },
+  "originalReportSha256": "44cb55e8371234288c2530882f75805e3e0848772bbdb46f838cf551d861fe64",
+  "stageReportSha256": "19af9388a1fab7130adb1a89f81c87f4b2d777e583e6b053ac2b5be8b1bb8eeb",
+  "stageManifestSha256": "5b3e6c796ac437ed17fac84dd2b7400b0556fbf63e2621d216568f824306c475"
+}

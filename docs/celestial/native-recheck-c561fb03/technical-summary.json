@@ -1,0 +1,688 @@
+{
+  "schema": "ATLAS_NATIVE_TECHNICAL_SUMMARY_V1",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "productsSha256": {
+    "atlas-drift.html": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a",
+    "explore/atlas-explore.html": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+  },
+  "baselineBranch": "atlas/development",
+  "runtime": "Dot Cloud Linux / ANGLE SwiftShader; not Windows GPU validation",
+  "acceptanceScope": "First pass and independent technical replay passed the pinned file checker locally. No formal coordinator acceptance or queue release inferred.",
+  "totals": {
+    "targets": 12,
+    "byKind": {
+      "native-instrument": 9,
+      "flight-scene": 3
+    },
+    "formalAccepted": 0,
+    "firstPass": {
+      "targets": 12,
+      "framesDistinctWithinEachManifest": 113,
+      "uniquePngHashesAcrossManifests": 113,
+      "trustedInputs": 899
+    },
+    "technicalReplay": {
+      "targets": 12,
+      "framesDistinctWithinEachManifest": 120,
+      "uniquePngHashesAcrossManifests": 120,
+      "trustedInputs": 1008
+    },
+    "combinedDistinctPngHashes": 162,
+    "combinedFrameEntries": 233,
+    "combinedTrustedInputs": 1907
+  },
+  "targets": [
+    {
+      "id": "sirius-2",
+      "kind": "native-instrument",
+      "route": "atlas-orbit:sirius-2",
+      "effect": "定机位模拟光向和星面阴影",
+      "firstPass": {
+        "distinctFrames": 9,
+        "trustedInputs": 66,
+        "measurement": {
+          "before": "71°",
+          "after": "0°",
+          "roiXYWH": [
+            760,
+            280,
+            320,
+            288
+          ],
+          "rgbMae8Bit": 62.549483,
+          "changedPixelsMaxChannelDeltaAtLeast8": 86772
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0
+      },
+      "technicalReplay": {
+        "distinctFrames": 10,
+        "trustedInputs": 72,
+        "measurement": {
+          "before": "71°",
+          "after": "0°",
+          "roiXYWH": [
+            760,
+            280,
+            320,
+            288
+          ],
+          "rgbMae8Bit": 62.549483,
+          "changedPixelsMaxChannelDeltaAtLeast8": 86772
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0,
+        "simulatedAzimuthDegrees": [
+          71,
+          0,
+          180
+        ],
+        "additional0To180RgbMae8Bit": 115.915003,
+        "resetRgbMae8Bit": 0.0,
+        "reviewerLink": "targets/sirius-2/technical-replay/native-proof.json"
+      },
+      "formalAcceptance": false
+    },
+    {
+      "id": "sirius-3",
+      "kind": "native-instrument",
+      "route": "atlas-orbit:sirius-3",
+      "effect": "定方位和倍率的仰角、环带投影；不是飞船穿环",
+      "firstPass": {
+        "distinctFrames": 10,
+        "trustedInputs": 67,
+        "measurement": {
+          "before": "+17°",
+          "after": "−17°",
+          "roiXYWH": [
+            1020,
+            225,
+            320,
+            418
+          ],
+          "rgbMae8Bit": 41.853716,
+          "changedPixelsMaxChannelDeltaAtLeast8": 118557
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0
+      },
+      "technicalReplay": {
+        "distinctFrames": 9,
+        "trustedInputs": 65,
+        "measurement": {
+          "before": "+17°",
+          "after": "−17°",
+          "roiXYWH": [
+            1160,
+            270,
+            140,
+            307
+          ],
+          "rgbMae8Bit": 56.047355,
+          "changedPixelsMaxChannelDeltaAtLeast8": 38767
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0,
+        "observationElevationDegrees": [
+          17,
+          -17,
+          17
+        ],
+        "originalWiderRoiRgbMae8Bit": 41.853716,
+        "resetRgbMae8Bit": 0.0,
+        "reviewerLink": "targets/sirius-3/technical-replay/native-proof.json"
+      },
+      "formalAcceptance": false
+    },
+    {
+      "id": "sir3-i",
+      "kind": "native-instrument",
+      "route": "atlas-orbit:sir3-i",
+      "effect": "固定机位的冰盆地反射光／模拟等高线",
+      "firstPass": {
+        "distinctFrames": 9,
+        "trustedInputs": 65,
+        "measurement": {
+          "before": "反射光",
+          "after": "等高线",
+          "roiXYWH": [
+            650,
+            468,
+            360,
+            175
+          ],
+          "rgbMae8Bit": 33.118519,
+          "changedPixelsMaxChannelDeltaAtLeast8": 50898
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0
+      },
+      "technicalReplay": {
+        "distinctFrames": 10,
+        "trustedInputs": 63,
+        "measurement": {
+          "before": "反射光",
+          "after": "等高线",
+          "roiXYWH": [
+            650,
+            468,
+            360,
+            175
+          ],
+          "rgbMae8Bit": 33.118519,
+          "changedPixelsMaxChannelDeltaAtLeast8": 50898
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0,
+        "reverseContourRgbMae8Bit": 54.003409,
+        "reverseContourResetRgbMae8Bit": 0,
+        "resetRgbMae8Bit": 0.0,
+        "reviewerLink": "targets/sir3-i/technical-replay/native-proof.json"
+      },
+      "formalAcceptance": false
+    },
+    {
+      "id": "sir3-ii",
+      "kind": "native-instrument",
+      "route": "atlas-orbit:sir3-ii",
+      "effect": "同机位反向光照、高程伪色与冰崖模拟剖面",
+      "firstPass": {
+        "distinctFrames": 11,
+        "trustedInputs": 67,
+        "measurement": {
+          "before": "SIR3-II / 模拟反射光 · -3° 9°",
+          "after": "SIR3-II / 高程伪色 · -3° 9°",
+          "roiXYWH": [
+            670,
+            300,
+            276,
+            248
+          ],
+          "rgbMae8Bit": 48.814292,
+          "changedPixelsMaxChannelDeltaAtLeast8": 68215
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0
+      },
+      "technicalReplay": {
+        "distinctFrames": 12,
+        "trustedInputs": 73,
+        "measurement": {
+          "before": "81°",
+          "after": "-81°",
+          "roiXYWH": [
+            670,
+            300,
+            276,
+            248
+          ],
+          "rgbMae8Bit": 41.659284,
+          "changedPixelsMaxChannelDeltaAtLeast8": 52789
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0,
+        "elevationFalseColorRgbMae8Bit": 48.814292,
+        "transectRowPct": [
+          50,
+          15,
+          85,
+          50
+        ],
+        "simulatedReliefPctOfRadius": [
+          5.36,
+          3.5,
+          4.42,
+          5.36
+        ],
+        "transectResetRgbMae8Bit": 0,
+        "resetRgbMae8Bit": 0.0,
+        "reviewerLink": "targets/sir3-ii/technical-replay/native-proof.json"
+      },
+      "formalAcceptance": false
+    },
+    {
+      "id": "t1e-i",
+      "kind": "native-instrument",
+      "route": "atlas-orbit:t1e-i",
+      "effect": "盆地模拟光向和独立的卫星轨道试算",
+      "firstPass": {
+        "distinctFrames": 9,
+        "trustedInputs": 63,
+        "measurement": {
+          "before": "-73°",
+          "after": "145°",
+          "roiXYWH": [
+            770,
+            295,
+            280,
+            234
+          ],
+          "rgbMae8Bit": 95.0776,
+          "changedPixelsMaxChannelDeltaAtLeast8": 62360
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0
+      },
+      "technicalReplay": {
+        "distinctFrames": 10,
+        "trustedInputs": 76,
+        "measurement": {
+          "before": "-73°",
+          "after": "145°",
+          "roiXYWH": [
+            770,
+            295,
+            280,
+            234
+          ],
+          "rgbMae8Bit": 95.0776,
+          "changedPixelsMaxChannelDeltaAtLeast8": 62360
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0,
+        "modelRadiusPctOfHillRadius": [
+          34,
+          25,
+          65,
+          34
+        ],
+        "modelRadiusKm": [
+          29376,
+          21600,
+          56159,
+          29376
+        ],
+        "modelPeriodHours": [
+          16.7,
+          10.5,
+          44.2,
+          16.7
+        ],
+        "marker34To65Px": 81.907184,
+        "orbitResetRgbMae8Bit": 0,
+        "resetRgbMae8Bit": 0.0,
+        "reviewerLink": "targets/t1e-i/technical-replay/native-proof.json"
+      },
+      "formalAcceptance": false
+    },
+    {
+      "id": "t1g-i",
+      "kind": "native-instrument",
+      "route": "atlas-orbit:t1g-i",
+      "effect": "冰谷低掠模拟光向和轨道假色通道",
+      "firstPass": {
+        "distinctFrames": 9,
+        "trustedInputs": 57,
+        "measurement": {
+          "before": "轨道成像 · 艺术模拟",
+          "after": "轨道成像 · 相对高差",
+          "roiXYWH": [
+            695,
+            295,
+            320,
+            230
+          ],
+          "rgbMae8Bit": 30.83832,
+          "changedPixelsMaxChannelDeltaAtLeast8": 73273
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0
+      },
+      "technicalReplay": {
+        "distinctFrames": 10,
+        "trustedInputs": 82,
+        "measurement": {
+          "before": "-77°",
+          "after": "77°",
+          "roiXYWH": [
+            640,
+            480,
+            400,
+            170
+          ],
+          "rgbMae8Bit": 29.78401,
+          "changedPixelsMaxChannelDeltaAtLeast8": 57528
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0,
+        "simulatedLowSkimLightDegrees": [
+          -77,
+          77,
+          -77
+        ],
+        "visibleToFalseColorRgbMae8Bit": 30.83832,
+        "lowSkimResetRgbMae8Bit": 0,
+        "resetRgbMae8Bit": 0.0,
+        "reviewerLink": "targets/t1g-i/technical-replay/native-proof.json"
+      },
+      "formalAcceptance": false
+    },
+    {
+      "id": "velad-i",
+      "kind": "flight-scene",
+      "route": "atlas-orbit:velad-i",
+      "effect": "飞行主景断崖层理／低角度地形",
+      "firstPass": {
+        "distinctFrames": 9,
+        "trustedInputs": 70,
+        "measurement": {
+          "before": "低角度地形",
+          "after": "层理假色",
+          "roiXYWH": [
+            840,
+            378,
+            175,
+            146
+          ],
+          "rgbMae8Bit": 44.686967,
+          "changedPixelsMaxChannelDeltaAtLeast8": 24609
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0
+      },
+      "technicalReplay": {
+        "distinctFrames": 9,
+        "trustedInputs": 72,
+        "measurement": {
+          "before": "层理假色",
+          "after": "低角度地形",
+          "roiXYWH": [
+            840,
+            378,
+            175,
+            146
+          ],
+          "rgbMae8Bit": 44.686967,
+          "changedPixelsMaxChannelDeltaAtLeast8": 24609
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0,
+        "controlRecoveryRgbMae8Bit": 0,
+        "pilotTakeover": {
+          "key": "W",
+          "speedHudDelta": 1,
+          "throttlePercentagePointDelta": 4,
+          "measuredDisplacementDistance": false
+        },
+        "reviewerLink": "targets/velad-i/technical-replay/native-proof.json"
+      },
+      "formalAcceptance": false
+    },
+    {
+      "id": "cygd-i",
+      "kind": "flight-scene",
+      "route": "atlas-orbit:cygd-i",
+      "effect": "飞行主景同一冰崖的冷侧／暖侧照明",
+      "firstPass": {
+        "distinctFrames": 9,
+        "trustedInputs": 70,
+        "measurement": {
+          "before": "暖侧光",
+          "after": "冷侧光",
+          "roiXYWH": [
+            861,
+            305,
+            230,
+            145
+          ],
+          "rgbMae8Bit": 82.518941,
+          "changedPixelsMaxChannelDeltaAtLeast8": 33350
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0
+      },
+      "technicalReplay": {
+        "distinctFrames": 9,
+        "trustedInputs": 70,
+        "measurement": {
+          "before": "冷侧光",
+          "after": "暖侧光",
+          "roiXYWH": [
+            861,
+            305,
+            230,
+            145
+          ],
+          "rgbMae8Bit": 82.518941,
+          "changedPixelsMaxChannelDeltaAtLeast8": 33350
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0,
+        "controlRecoveryRgbMae8Bit": 0,
+        "pilotTakeover": {
+          "key": "W",
+          "speedHudDelta": 1,
+          "throttlePercentagePointDelta": 4,
+          "measuredDisplacementDistance": false
+        },
+        "reviewerLink": "targets/cygd-i/technical-replay/native-proof.json"
+      },
+      "formalAcceptance": false
+    },
+    {
+      "id": "dgarden-i",
+      "kind": "flight-scene",
+      "route": "atlas-orbit:dgarden-i",
+      "effect": "飞行主景白冠峰斜照／自然色及实地目标判定",
+      "firstPass": {
+        "distinctFrames": 9,
+        "trustedInputs": 105,
+        "measurement": {
+          "before": "自然色",
+          "after": "斜照",
+          "roiXYWH": [
+            811,
+            295,
+            204,
+            100
+          ],
+          "rgbMae8Bit": 61.011193,
+          "changedPixelsMaxChannelDeltaAtLeast8": 20010
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0
+      },
+      "technicalReplay": {
+        "distinctFrames": 9,
+        "trustedInputs": 105,
+        "measurement": {
+          "before": "斜照",
+          "after": "自然色",
+          "roiXYWH": [
+            811,
+            295,
+            204,
+            100
+          ],
+          "rgbMae8Bit": 61.010278,
+          "changedPixelsMaxChannelDeltaAtLeast8": 20000
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0,
+        "controlRecoveryRgbMae8Bit": 1.359542,
+        "pilotTakeover": {
+          "key": "W",
+          "speedHudDelta": 1,
+          "throttlePercentagePointDelta": 6,
+          "measuredDisplacementDistance": false
+        },
+        "terrainHits": 4,
+        "reviewerLink": "targets/dgarden-i/technical-replay/native-proof.json"
+      },
+      "formalAcceptance": false
+    },
+    {
+      "id": "cygd-ii",
+      "kind": "native-instrument",
+      "route": "atlas-orbit:cygd-ii",
+      "effect": "固定 34° 视场，密环／狭缝透过率",
+      "firstPass": {
+        "distinctFrames": 9,
+        "trustedInputs": 79,
+        "measurement": {
+          "before": "17.6%",
+          "after": "98.1%",
+          "roiXYWH": [
+            478,
+            231,
+            108,
+            62
+          ],
+          "rgbMae8Bit": 15.531462,
+          "changedPixelsMaxChannelDeltaAtLeast8": 3621
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0
+      },
+      "technicalReplay": {
+        "distinctFrames": 9,
+        "trustedInputs": 86,
+        "measurement": {
+          "before": "98.1%",
+          "after": "17.6%",
+          "roiXYWH": [
+            478,
+            231,
+            108,
+            62
+          ],
+          "rgbMae8Bit": 15.531462,
+          "changedPixelsMaxChannelDeltaAtLeast8": 3621
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0,
+        "simulatedTransmissionPct": [
+          98.1,
+          17.6
+        ],
+        "deltaPercentagePoints": -80.5,
+        "resetRgbMae8Bit": 0,
+        "reviewerLink": "targets/cygd-ii/technical-replay/native-proof.json"
+      },
+      "formalAcceptance": false
+    },
+    {
+      "id": "ghalo-ii",
+      "kind": "native-instrument",
+      "route": "atlas-orbit:ghalo-ii",
+      "effect": "定机位平盘／定性弯光示意和模拟增益，不是科研测量",
+      "firstPass": {
+        "distinctFrames": 10,
+        "trustedInputs": 88,
+        "measurement": {
+          "before": "定性弯光 / LENSING",
+          "after": "平盘示意 / FLAT DISK",
+          "roiXYWH": [
+            291,
+            237,
+            312,
+            292
+          ],
+          "rgbMae8Bit": 23.024265,
+          "changedPixelsMaxChannelDeltaAtLeast8": 40911
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0
+      },
+      "technicalReplay": {
+        "distinctFrames": 12,
+        "trustedInputs": 117,
+        "measurement": {
+          "before": "平盘示意 / FLAT DISK",
+          "after": "定性弯光 / LENSING",
+          "roiXYWH": [
+            291,
+            237,
+            312,
+            292
+          ],
+          "rgbMae8Bit": 23.024265,
+          "changedPixelsMaxChannelDeltaAtLeast8": 40911
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0,
+        "simulatedGainDeltaX": 1.4,
+        "resetRgbMae8Bit": 0,
+        "rotationResetRgbMae8Bit": 0,
+        "reviewerLink": "targets/ghalo-ii/technical-replay/native-proof.json"
+      },
+      "formalAcceptance": false
+    },
+    {
+      "id": "dyson-relay-inner",
+      "kind": "native-instrument",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "effect": "仪器的凌日采集翼遮挡；不改变飞行主景",
+      "firstPass": {
+        "distinctFrames": 10,
+        "trustedInputs": 102,
+        "measurement": {
+          "before": "0%",
+          "after": "100%",
+          "roiXYWH": [
+            834,
+            255,
+            200,
+            200
+          ],
+          "rgbMae8Bit": 11.857208,
+          "changedPixelsMaxChannelDeltaAtLeast8": 5389
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0
+      },
+      "technicalReplay": {
+        "distinctFrames": 11,
+        "trustedInputs": 127,
+        "measurement": {
+          "before": "100%",
+          "after": "0%",
+          "roiXYWH": [
+            834,
+            255,
+            200,
+            200
+          ],
+          "rgbMae8Bit": 11.857208,
+          "changedPixelsMaxChannelDeltaAtLeast8": 5389
+        },
+        "reopenResetDefaultRestored": true,
+        "errors": 0,
+        "warnings": 0,
+        "transitPhasePct": [
+          100,
+          0,
+          100
+        ],
+        "unchangedForegroundControl": true,
+        "resetRgbMae8Bit": 0,
+        "reviewerLink": "targets/dyson-relay-inner/technical-replay/native-proof.json"
+      },
+      "formalAcceptance": false
+    }
+  ]
+}

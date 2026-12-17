@@ -1,0 +1,3785 @@
+{
+  "protocol": "independent-instrument-reverse-replay-v1",
+  "id": "dyson-relay-inner",
+  "route": "atlas-orbit:dyson-relay-inner",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "queue": {
+    "id": "dyson-relay-inner",
+    "lane": "fictional-zones",
+    "system": "dyson-horizon",
+    "state": "local_verified",
+    "routes": [
+      "atlas-orbit:dyson-relay-inner"
+    ],
+    "local_evidence_builds": [
+      "9b5926b7e5fdbd6a991eeac18b412ec7ab8960058adf045f6b4f06b0239371e8"
+    ]
+  },
+  "kind": "native-instrument",
+  "scientificScope": "受技术迹象研究概念启发。轨道、相位及采集翼均为艺术示意，不是观测记录或工程测量。",
+  "sourceWiring": [
+    "src/main.js:2653",
+    "src/celestial-observers/_coordinatorAtlas6/sync.mjs",
+    "src/celestial-observers/_coordinatorAtlas6/identity.mjs",
+    "src/celestial-observers/dyson-relay-inner/index.js",
+    "src/celestial-observers/dyson-relay-inner/mount.mjs",
+    "src/celestial-observers/_coordinatorAtlas6/sync.mjs"
+  ],
+  "trial": "independent-technical-replay",
+  "viewport": {
+    "width": 1536,
+    "height": 864
+  },
+  "platform": "Dot Cloud Linux",
+  "rendering": "Native offline game, ANGLE/Vulkan SwiftShader WebGL (not Windows GPU); Canvas 2D for M2 and Inner Relay instruments",
+  "clock": "natural; offline game; passive DOM reads & trusted key/pointer actions only; no app state, time, or RAF overrides",
+  "started": "2026-12-17T11:24:13.712Z",
+  "inputs": [
+    {
+      "t": 2078.9000000003725,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424.2900390625,
+        51.09000015258789
+      ]
+    },
+    {
+      "t": 2081.100000000093,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424,
+        51
+      ]
+    },
+    {
+      "t": 2692.600000000093,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417.5,
+        41
+      ]
+    },
+    {
+      "t": 2693.600000000093,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417,
+        41
+      ]
+    },
+    {
+      "t": 2841.8000000002794,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230.5
+      ]
+    },
+    {
+      "t": 2842.3000000002794,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230
+      ]
+    },
+    {
+      "t": 2862,
+      "type": "keydown",
+      "code": "KeyD",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 2863.9000000003725,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "d",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 2986.3000000002794,
+      "type": "keyup",
+      "code": "KeyD",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "d",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 2998.7000000001863,
+      "type": "keydown",
+      "code": "KeyY",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "d",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 2999.4000000003725,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dy",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3033.3000000002794,
+      "type": "keyup",
+      "code": "KeyY",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dy",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3053.8000000002794,
+      "type": "keydown",
+      "code": "KeyS",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dy",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3054.5,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dys",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3065.100000000093,
+      "type": "keyup",
+      "code": "KeyS",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dys",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3081.4000000003725,
+      "type": "keydown",
+      "code": "KeyO",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dys",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3081.9000000003725,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyso",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3097.8000000002794,
+      "type": "keyup",
+      "code": "KeyO",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyso",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3114.7000000001863,
+      "type": "keydown",
+      "code": "KeyN",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyso",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3115.600000000093,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3131.3000000002794,
+      "type": "keyup",
+      "code": "KeyN",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3147.8000000002794,
+      "type": "keydown",
+      "code": "Minus",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3148.600000000093,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3165.4000000003725,
+      "type": "keyup",
+      "code": "Minus",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3184.5,
+      "type": "keydown",
+      "code": "KeyR",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3185.4000000003725,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-r",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3209.4000000003725,
+      "type": "keyup",
+      "code": "KeyR",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-r",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3214,
+      "type": "keydown",
+      "code": "KeyE",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-r",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3214.9000000003725,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-re",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3231,
+      "type": "keyup",
+      "code": "KeyE",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-re",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3231.7000000001863,
+      "type": "keydown",
+      "code": "KeyL",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-re",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3232.3000000002794,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-rel",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3246,
+      "type": "keyup",
+      "code": "KeyL",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-rel",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3246.9000000003725,
+      "type": "keydown",
+      "code": "KeyA",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-rel",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3247.5,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-rela",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3255.100000000093,
+      "type": "keyup",
+      "code": "KeyA",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-rela",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3257.600000000093,
+      "type": "keydown",
+      "code": "KeyY",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-rela",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3258.600000000093,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3265,
+      "type": "keyup",
+      "code": "KeyY",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3265.9000000003725,
+      "type": "keydown",
+      "code": "Minus",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3266.4000000003725,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3272.3000000002794,
+      "type": "keyup",
+      "code": "Minus",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3272.7000000001863,
+      "type": "keydown",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3273.3000000002794,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3282.8000000002794,
+      "type": "keyup",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3289.3000000002794,
+      "type": "keydown",
+      "code": "KeyN",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3290.2000000001863,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-in",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3300.8000000002794,
+      "type": "keyup",
+      "code": "KeyN",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-in",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3301.600000000093,
+      "type": "keydown",
+      "code": "KeyN",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-in",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3302.2000000001863,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-inn",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3314.5,
+      "type": "keyup",
+      "code": "KeyN",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-inn",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3315.3000000002794,
+      "type": "keydown",
+      "code": "KeyE",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-inn",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3315.9000000003725,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-inne",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3325.600000000093,
+      "type": "keyup",
+      "code": "KeyE",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-inne",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3326,
+      "type": "keydown",
+      "code": "KeyR",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-inne",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3326.5,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-inner",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3349.5,
+      "type": "keyup",
+      "code": "KeyR",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-inner",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3450.2000000001863,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "聚能熔岩前哨星戴森阵列 · 行星",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390.5
+      ]
+    },
+    {
+      "t": 3450.7000000001863,
+      "type": "change",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-relay-inner",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3451.4000000003725,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "聚能熔岩前哨星戴森阵列 · 行星",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390
+      ]
+    },
+    {
+      "t": 13711.5,
+      "type": "keydown",
+      "code": "Digit4",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 14872.600000000093,
+      "type": "keyup",
+      "code": "Digit4",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 24666.700000000186,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Inner Relay · 热像图示",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-relay-inner"
+      },
+      "xy": [
+        157.02000427246094,
+        147
+      ]
+    },
+    {
+      "t": 24667.900000000373,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Inner Relay · 热像图示",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-relay-inner"
+      },
+      "xy": [
+        157,
+        147
+      ]
+    },
+    {
+      "t": 33033.40000000037,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "凌日",
+      "value": "",
+      "data": {
+        "relayView": "transit"
+      },
+      "xy": [
+        645.5,
+        785
+      ]
+    },
+    {
+      "t": 33035,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "凌日",
+      "value": "",
+      "data": {
+        "relayView": "transit"
+      },
+      "xy": [
+        645,
+        785
+      ]
+    },
+    {
+      "t": 33983.200000000186,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "0",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        1262.75,
+        838
+      ]
+    },
+    {
+      "t": 33983.5,
+      "type": "input",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "50",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 33984.80000000028,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "50",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        1262,
+        838
+      ]
+    },
+    {
+      "t": 33987,
+      "type": "keydown",
+      "code": "End",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "50",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 33987.200000000186,
+      "type": "input",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "100",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 33988,
+      "type": "keyup",
+      "code": "End",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "100",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 34590.700000000186,
+      "type": "keydown",
+      "code": "Home",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "100",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 34591,
+      "type": "input",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "0",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 34594,
+      "type": "keyup",
+      "code": "Home",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "0",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 35200.40000000037,
+      "type": "keydown",
+      "code": "End",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "0",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 35200.700000000186,
+      "type": "input",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "100",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 35201.90000000037,
+      "type": "keyup",
+      "code": "End",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "100",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 35834,
+      "type": "keydown",
+      "code": "Home",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "100",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 35834.40000000037,
+      "type": "input",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "0",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 35835.80000000028,
+      "type": "keyup",
+      "code": "Home",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "0",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 35900.40000000037,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "黑曜岩",
+      "value": "",
+      "data": {
+        "relayView": "basalt"
+      },
+      "xy": [
+        561.5,
+        785
+      ]
+    },
+    {
+      "t": 35901.10000000009,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "黑曜岩",
+      "value": "",
+      "data": {
+        "relayView": "basalt"
+      },
+      "xy": [
+        561,
+        785
+      ]
+    },
+    {
+      "t": 37016.80000000028,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "夜面",
+      "value": "",
+      "data": {
+        "relayView": "nightside"
+      },
+      "xy": [
+        722.5,
+        785
+      ]
+    },
+    {
+      "t": 37017.40000000037,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "夜面",
+      "value": "",
+      "data": {
+        "relayView": "nightside"
+      },
+      "xy": [
+        722,
+        785
+      ]
+    },
+    {
+      "t": 37798.10000000009,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "合成热像",
+      "value": "",
+      "data": {
+        "relayView": "thermal"
+      },
+      "xy": [
+        813.5,
+        785
+      ]
+    },
+    {
+      "t": 37798.60000000009,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "合成热像",
+      "value": "",
+      "data": {
+        "relayView": "thermal"
+      },
+      "xy": [
+        813,
+        785
+      ]
+    },
+    {
+      "t": 38632.40000000037,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "掠日",
+      "value": "",
+      "data": {
+        "relayView": "grazing"
+      },
+      "xy": [
+        904.5,
+        785
+      ]
+    },
+    {
+      "t": 38632.90000000037,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "掠日",
+      "value": "",
+      "data": {
+        "relayView": "grazing"
+      },
+      "xy": [
+        904,
+        785
+      ]
+    },
+    {
+      "t": 39764.700000000186,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "南极",
+      "value": "",
+      "data": {
+        "relayView": "polar"
+      },
+      "xy": [
+        981.5,
+        785
+      ]
+    },
+    {
+      "t": 39765.30000000028,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "南极",
+      "value": "",
+      "data": {
+        "relayView": "polar"
+      },
+      "xy": [
+        981,
+        785
+      ]
+    },
+    {
+      "t": 40631.60000000009,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "远景",
+      "value": "",
+      "data": {
+        "relayView": "departure"
+      },
+      "xy": [
+        1058.5,
+        785
+      ]
+    },
+    {
+      "t": 40632,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "远景",
+      "value": "",
+      "data": {
+        "relayView": "departure"
+      },
+      "xy": [
+        1058,
+        785
+      ]
+    },
+    {
+      "t": 41297.60000000009,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "0",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        1262.75,
+        838
+      ]
+    },
+    {
+      "t": 41297.90000000037,
+      "type": "input",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "50",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 41298.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "50",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        1262,
+        838
+      ]
+    },
+    {
+      "t": 41300.200000000186,
+      "type": "keydown",
+      "code": "End",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "50",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 41300.200000000186,
+      "type": "input",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "100",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 41300.80000000028,
+      "type": "keyup",
+      "code": "End",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "100",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 41829.5,
+      "type": "keydown",
+      "code": "Escape",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "采集翼相位",
+      "value": "100",
+      "data": {
+        "relayPhase": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 41837.10000000009,
+      "type": "keyup",
+      "code": "Escape",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Inner Relay · 热像图示",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-relay-inner"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 49829.200000000186,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Inner Relay · 热像图示",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-relay-inner"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 49845.700000000186,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    太阳系猎户臂 · R",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 59350.30000000028,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item",
+      "label": "弧光生态花园星类地行星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "dyson-garden"
+      },
+      "xy": [
+        1343,
+        275.1199951171875
+      ]
+    },
+    {
+      "t": 59351.10000000009,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item",
+      "label": "弧光生态花园星类地行星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "dyson-garden"
+      },
+      "xy": [
+        1343,
+        275
+      ]
+    },
+    {
+      "t": 72673.90000000037,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "花园星 · 红边对照",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-garden"
+      },
+      "xy": [
+        86.22000122070312,
+        744
+      ]
+    },
+    {
+      "t": 72674.70000000019,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "花园星 · 红边对照",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-garden"
+      },
+      "xy": [
+        86,
+        744
+      ]
+    },
+    {
+      "t": 81905.90000000037,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "关闭",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "dyson-garden"
+      },
+      "xy": [
+        1167,
+        191.1199951171875
+      ]
+    },
+    {
+      "t": 81907.6000000001,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "关闭",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "dyson-garden"
+      },
+      "xy": [
+        1167,
+        191
+      ]
+    },
+    {
+      "t": 90014,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "花园星 · 红边对照",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-garden"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 90019.40000000037,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "花园星 · 红边对照",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-garden"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 99365.20000000019,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item",
+      "label": "聚能熔岩前哨星类地行星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "dyson-relay-inner"
+      },
+      "xy": [
+        1343,
+        229.22000122070312
+      ]
+    },
+    {
+      "t": 99366,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item",
+      "label": "聚能熔岩前哨星类地行星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "dyson-relay-inner"
+      },
+      "xy": [
+        1343,
+        229
+      ]
+    },
+    {
+      "t": 112172.6000000001,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Inner Relay · 热像图示",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-relay-inner"
+      },
+      "xy": [
+        157.02000427246094,
+        147
+      ]
+    },
+    {
+      "t": 112173.40000000037,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Inner Relay · 热像图示",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-relay-inner"
+      },
+      "xy": [
+        157,
+        147
+      ]
+    },
+    {
+      "t": 119111.20000000019,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "dyson-relay-inner"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 119113,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "dyson-relay-inner"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 125900.70000000019,
+      "type": "keydown",
+      "code": "KeyX",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Inner Relay · 热像图示",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-relay-inner"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 126018.30000000028,
+      "type": "keyup",
+      "code": "KeyX",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    太阳系猎户臂 · R",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 135257.2000000002,
+      "type": "keydown",
+      "code": "Digit4",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    太阳系猎户臂 · R",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 135464.80000000028,
+      "type": "keyup",
+      "code": "Digit4",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    太阳系猎户臂 · R",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 144710.6000000001,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Inner Relay · 热像图示",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-relay-inner"
+      },
+      "xy": [
+        157.02000427246094,
+        147
+      ]
+    },
+    {
+      "t": 144712.2000000002,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Inner Relay · 热像图示",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-relay-inner"
+      },
+      "xy": [
+        157,
+        147
+      ]
+    },
+    {
+      "t": 146106.30000000028,
+      "type": "keydown",
+      "code": "Escape",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "初见",
+      "value": "",
+      "data": {
+        "relayView": "arrival"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 146112.1000000001,
+      "type": "keyup",
+      "code": "Escape",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Inner Relay · 热像图示",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-relay-inner"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 153808.7000000002,
+      "type": "keydown",
+      "code": "KeyX",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Inner Relay · 热像图示",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-relay-inner"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 153930.90000000037,
+      "type": "keyup",
+      "code": "KeyX",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    太阳系猎户臂 · R",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "tag": "catalog",
+      "inline": [],
+      "hud": {
+        "text": "星图预设 · 轨道与行星环境为探索示意",
+        "speed": null,
+        "throttle": null,
+        "camera": "轨道与行星环境为探索示意"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "导航",
+      "t": 4666.600000000093,
+      "location": "卡尔达肖夫 II · 戴森阵列 · 聚能熔岩前哨星",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/catalog.png",
+        "sha256": "cdbcedcf80ef85efad350d94d221e1e902bab2c11f60a42c1b151195e3509bbf"
+      }
+    },
+    {
+      "tag": "first-orbit",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "导航",
+      "t": 15220,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-orbit.png",
+        "sha256": "f5fa5da4f4fc542339505db434fa24fbdf980b1d6c995c954cbbbfb3aeb90eda"
+      }
+    },
+    {
+      "tag": "entry",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 26173.700000000186,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "dialog": "dyson-relay-inner",
+      "host": "dyson-relay-inner",
+      "dialogTitle": "Inner Relay · 热像图示 · 虚构",
+      "reference": "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "arrival",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 26484.400000000373,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "dialog": "dyson-relay-inner",
+      "host": "dyson-relay-inner",
+      "dialogTitle": "Inner Relay · 热像图示 · 虚构",
+      "reference": "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1320,
+          620
+        ],
+        "display": [
+          0,
+          36,
+          1536,
+          722
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "transit",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 33610.5,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "dialog": "dyson-relay-inner",
+      "host": "dyson-relay-inner",
+      "dialogTitle": "Inner Relay · 热像图示 · 虚构",
+      "reference": "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1320,
+          620
+        ],
+        "display": [
+          0,
+          36,
+          1536,
+          722
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "phase-end",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 34289,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "dialog": "dyson-relay-inner",
+      "host": "dyson-relay-inner",
+      "dialogTitle": "Inner Relay · 热像图示 · 虚构",
+      "reference": "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/",
+      "focus": "INPUT#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1320,
+          620
+        ],
+        "display": [
+          0,
+          36,
+          1536,
+          722
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "phase-home",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 34877.30000000028,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "dialog": "dyson-relay-inner",
+      "host": "dyson-relay-inner",
+      "dialogTitle": "Inner Relay · 热像图示 · 虚构",
+      "reference": "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/",
+      "focus": "INPUT#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1320,
+          620
+        ],
+        "display": [
+          0,
+          36,
+          1536,
+          722
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "A-restored",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 35533.30000000028,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "dialog": "dyson-relay-inner",
+      "host": "dyson-relay-inner",
+      "dialogTitle": "Inner Relay · 热像图示 · 虚构",
+      "reference": "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/",
+      "focus": "INPUT#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/A-restored.png",
+        "sha256": "7c32a9a7b4342c9865391e76494f5d20d68bcdb07e0b37105a0cf04061f0f116"
+      }
+    },
+    {
+      "tag": "basalt",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 36644.10000000009,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "dialog": "dyson-relay-inner",
+      "host": "dyson-relay-inner",
+      "dialogTitle": "Inner Relay · 热像图示 · 虚构",
+      "reference": "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1320,
+          620
+        ],
+        "display": [
+          0,
+          36,
+          1536,
+          722
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "nightside",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 37533.700000000186,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "dialog": "dyson-relay-inner",
+      "host": "dyson-relay-inner",
+      "dialogTitle": "Inner Relay · 热像图示 · 虚构",
+      "reference": "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1320,
+          620
+        ],
+        "display": [
+          0,
+          36,
+          1536,
+          722
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "thermal",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 38327.40000000037,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "dialog": "dyson-relay-inner",
+      "host": "dyson-relay-inner",
+      "dialogTitle": "Inner Relay · 热像图示 · 虚构",
+      "reference": "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1320,
+          620
+        ],
+        "display": [
+          0,
+          36,
+          1536,
+          722
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "grazing",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 39387.700000000186,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "dialog": "dyson-relay-inner",
+      "host": "dyson-relay-inner",
+      "dialogTitle": "Inner Relay · 热像图示 · 虚构",
+      "reference": "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1320,
+          620
+        ],
+        "display": [
+          0,
+          36,
+          1536,
+          722
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "polar",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 40345.10000000009,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "dialog": "dyson-relay-inner",
+      "host": "dyson-relay-inner",
+      "dialogTitle": "Inner Relay · 热像图示 · 虚构",
+      "reference": "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1320,
+          620
+        ],
+        "display": [
+          0,
+          36,
+          1536,
+          722
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "departure",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 41038.200000000186,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "dialog": "dyson-relay-inner",
+      "host": "dyson-relay-inner",
+      "dialogTitle": "Inner Relay · 热像图示 · 虚构",
+      "reference": "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1320,
+          620
+        ],
+        "display": [
+          0,
+          36,
+          1536,
+          722
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "departure-end",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 41597.40000000037,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "dialog": "dyson-relay-inner",
+      "host": "dyson-relay-inner",
+      "dialogTitle": "Inner Relay · 热像图示 · 虚构",
+      "reference": "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/",
+      "focus": "INPUT#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1320,
+          620
+        ],
+        "display": [
+          0,
+          36,
+          1536,
+          722
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "escape",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "Inner Relay · 热像图示",
+      "t": 42148.200000000186,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "dyson-relay-inner",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/escape.png",
+        "sha256": "10345889e6b58527cfa764883d93240e9a3f8d6998ac9aa532816bb30b9215f1"
+      }
+    },
+    {
+      "tag": "neighbor-G",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 50753.80000000028,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-G.png",
+        "sha256": "36d8099975893d186f06fb8b572005ff5a4f749ea11497e04195b4cfa70c6e55"
+      }
+    },
+    {
+      "tag": "neighbor-orbit",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 66389.5,
+      "location": "弧光生态花园星 超级近轨",
+      "grand": "抵近第一视角 · 弧光生态花园星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-garden"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-orbit.png",
+        "sha256": "1172f634781ba9b02763914d9a81b2a1a2192e10831a9f27e4e1b38e65588258"
+      }
+    },
+    {
+      "tag": "isolation",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "关闭",
+      "t": 73149.20000000019,
+      "location": "弧光生态花园星 超级近轨",
+      "grand": "抵近第一视角 · 弧光生态花园星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-garden"
+      ],
+      "dialog": "dyson-garden",
+      "dialogTitle": "两个波段，能证明有植物吗？",
+      "reference": "https://science.nasa.gov/earth/earth-observatory/measuring-vegetation-ndvi-evi/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "neighbor-instrument",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "关闭",
+      "t": 74358.30000000028,
+      "location": "弧光生态花园星 超级近轨",
+      "grand": "抵近第一视角 · 弧光生态花园星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-garden"
+      ],
+      "dialog": "dyson-garden",
+      "dialogTitle": "两个波段，能证明有植物吗？",
+      "reference": "https://science.nasa.gov/earth/earth-observatory/measuring-vegetation-ndvi-evi/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-instrument.png",
+        "sha256": "41ab77d7230d38cc94643ffe963a17f904e43089c81cd5e2a214e6ccb016e783"
+      }
+    },
+    {
+      "tag": "neighbor-close",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "花园星 · 红边对照",
+      "t": 82225.70000000019,
+      "location": "弧光生态花园星 超级近轨",
+      "grand": "抵近第一视角 · 弧光生态花园星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-garden"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "dyson-garden",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-close.png",
+        "sha256": "eccecb3d841403066eba86613bba8d77430518f22786b35da08628fd442452d8"
+      }
+    },
+    {
+      "tag": "return-G",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "花园星 · 红边对照",
+      "t": 90405.80000000028,
+      "location": "弧光生态花园星 超级近轨",
+      "grand": "抵近第一视角 · 弧光生态花园星",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-garden"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "dyson-garden",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-G.png",
+        "sha256": "6843416b1ae2123ce55fa6b201cae550a7c0266b8d388b01862f70a4bd7cfcd8"
+      }
+    },
+    {
+      "tag": "return-orbit",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 105193.30000000028,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-orbit.png",
+        "sha256": "62c5c17925a476199b26f89f6ff68cb47dac9ef9e90880fca176eab92adb05f4"
+      }
+    },
+    {
+      "tag": "reopen",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 113249.20000000019,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "dialog": "dyson-relay-inner",
+      "host": "dyson-relay-inner",
+      "dialogTitle": "Inner Relay · 热像图示 · 虚构",
+      "reference": "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reset",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 113568.70000000019,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "dialog": "dyson-relay-inner",
+      "host": "dyson-relay-inner",
+      "dialogTitle": "Inner Relay · 热像图示 · 虚构",
+      "reference": "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/reset.png",
+        "sha256": "52c2a754421da9ea9979b78d56c33427eea961811889c00549e7cea2d4371f74"
+      }
+    },
+    {
+      "tag": "button-close",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "Inner Relay · 热像图示",
+      "t": 119419.1000000001,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "dyson-relay-inner",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/button-close.png",
+        "sha256": "40c6d119814ab40e37bd66b52ec8002b1269ff0b581afb94559ef60741062de5"
+      }
+    },
+    {
+      "tag": "return-map",
+      "inline": [],
+      "hud": {
+        "text": "星图预设 · 轨道与行星环境为探索示意",
+        "speed": null,
+        "throttle": null,
+        "camera": "轨道与行星环境为探索示意"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 126397.6000000001,
+      "location": "卡尔达肖夫 II · 戴森阵列 · 聚能熔岩前哨星",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-map.png",
+        "sha256": "7983c82ea0ecd003934f1ec87d4f1f693e491a8fee1d9a219d4cec2567d66ab2"
+      }
+    },
+    {
+      "tag": "map-reenter-orbit",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 136990.90000000037,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/map-reenter-orbit.png",
+        "sha256": "fcabb0b7475146195dc9f83cc1983e8d05a81724faeec8a1a6da630482be9f95"
+      }
+    },
+    {
+      "tag": "map-reopen",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 145801.30000000028,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "dialog": "dyson-relay-inner",
+      "host": "dyson-relay-inner",
+      "dialogTitle": "Inner Relay · 热像图示 · 虚构",
+      "reference": "https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "map-reopen-escape",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "Inner Relay · 热像图示",
+      "t": 146418.80000000028,
+      "location": "聚能熔岩前哨星 超级近轨",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [
+        "dyson-relay-inner"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "dyson-relay-inner",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/map-reopen-escape.png",
+        "sha256": "c4b1c7a362364d21800908e86033672b44e33911af554b0922bb23fda0a30c36"
+      }
+    },
+    {
+      "tag": "return-map-again",
+      "inline": [],
+      "hud": {
+        "text": "星图预设 · 轨道与行星环境为探索示意",
+        "speed": null,
+        "throttle": null,
+        "camera": "轨道与行星环境为探索示意"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 156379.80000000028,
+      "location": "卡尔达肖夫 II · 戴森阵列 · 聚能熔岩前哨星",
+      "grand": "抵近第一视角 · 聚能熔岩前哨星",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-relay-inner",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-map-again.png",
+        "sha256": "0a4ecb20aa7d7e7cbcb8e100a80d7b84727a0a249eee53fd00046f8f70ca9bca"
+      }
+    }
+  ],
+  "frames": [
+    {
+      "file": "frames/01-arrival.png",
+      "sha256": "52c2a754421da9ea9979b78d56c33427eea961811889c00549e7cea2d4371f74",
+      "caption": "初见 · 近侧熔岩裂谷",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "arrival",
+      "reading": {
+        "view": "arrival",
+        "phase": "0",
+        "display": "0%",
+        "enabled": true,
+        "value": "0",
+        "button": "arrival"
+      }
+    },
+    {
+      "file": "frames/02-transit.png",
+      "sha256": "a403f2baf2e4fbff46a8b95ad2ba7cefa55f5841cbc2f0174cad0f5ad1e57f09",
+      "caption": "凌日 · 初始采集翼 0%",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "transit",
+      "reading": {
+        "view": "transit",
+        "phase": "0",
+        "display": "0%",
+        "enabled": true,
+        "value": "0",
+        "button": "transit"
+      }
+    },
+    {
+      "file": "frames/03-phase-end.png",
+      "sha256": "7c32a9a7b4342c9865391e76494f5d20d68bcdb07e0b37105a0cf04061f0f116",
+      "caption": "凌日 · 采集翼 100%（逆测起点）",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "phase-end",
+      "reading": {
+        "view": "transit",
+        "phase": "1",
+        "display": "100%",
+        "enabled": true,
+        "value": "100",
+        "button": "transit"
+      }
+    },
+    {
+      "file": "frames/04-phase-home.png",
+      "sha256": "735f7c69433b69183d16eea5bc1288e2720f1e384d929b8509d9812948144177",
+      "caption": "同机位 · 采集翼 0%",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "phase-home",
+      "reading": {
+        "view": "transit",
+        "phase": "0",
+        "display": "0%",
+        "enabled": true,
+        "value": "0",
+        "button": "transit"
+      }
+    },
+    {
+      "file": "frames/05-basalt.png",
+      "sha256": "b48d6f2d459565ab3cec1525ea25b73a3c385c4dd8e17e51a10df42e64711468",
+      "caption": "黑曜岩 · 低角度侧光",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "basalt",
+      "reading": {
+        "view": "basalt",
+        "phase": "0",
+        "display": "0%",
+        "enabled": false,
+        "value": "0",
+        "button": "basalt"
+      }
+    },
+    {
+      "file": "frames/06-nightside.png",
+      "sha256": "a42527b45a249b09c88fa7d12ffe23df89928d16d78fa885751c63f6bacbac77",
+      "caption": "夜面 · 热点与裂隙",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "nightside",
+      "reading": {
+        "view": "nightside",
+        "phase": "0",
+        "display": "0%",
+        "enabled": false,
+        "value": "0",
+        "button": "nightside"
+      }
+    },
+    {
+      "file": "frames/07-thermal.png",
+      "sha256": "5b5f103a778043a9cd5b82bcaa92fbc3d75373e3b75a60c2a95a4bc64c861d68",
+      "caption": "合成热像 · 相对辐射伪彩，非实测温度",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "thermal",
+      "reading": {
+        "view": "thermal",
+        "phase": "0",
+        "display": "0%",
+        "enabled": false,
+        "value": "0",
+        "button": "thermal"
+      }
+    },
+    {
+      "file": "frames/08-grazing.png",
+      "sha256": "0204a18252b7b81a2a0af35030b9d498da35e2ab067d27b589248251c7a107b1",
+      "caption": "掠日 · 弧形边缘",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "grazing",
+      "reading": {
+        "view": "grazing",
+        "phase": "0",
+        "display": "0%",
+        "enabled": true,
+        "value": "0",
+        "button": "grazing"
+      }
+    },
+    {
+      "file": "frames/09-polar.png",
+      "sha256": "ce80938bebd0cc544e132428fdb35119c6e98ee597d92d3136bd0d9fb151e102",
+      "caption": "南极 · 断层分支",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "polar",
+      "reading": {
+        "view": "polar",
+        "phase": "0",
+        "display": "0%",
+        "enabled": false,
+        "value": "0",
+        "button": "polar"
+      }
+    },
+    {
+      "file": "frames/10-departure.png",
+      "sha256": "1ed6bafecf73ebb155ca597c3b349d93b31e63fd6782320c75e0de416b9bcc68",
+      "caption": "远景 · 采集阵层次",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "departure",
+      "reading": {
+        "view": "departure",
+        "phase": "0",
+        "display": "0%",
+        "enabled": true,
+        "value": "0",
+        "button": "departure"
+      }
+    },
+    {
+      "file": "frames/11-departure-end.png",
+      "sha256": "f03884b49790191a0255fe17ae331e3cd1e8348221f6b29354258b92b5eada2d",
+      "caption": "远景 · 采集翼 100%",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "departure-end",
+      "reading": {
+        "view": "departure",
+        "phase": "1",
+        "display": "100%",
+        "enabled": true,
+        "value": "100",
+        "button": "departure"
+      }
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "warnings": [],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+  "browser": "158.0.8127.0",
+  "matches": [
+    "聚能熔岩前哨星"
+  ],
+  "maps": {
+    "catalog": {
+      "selected": "dyson-relay-inner",
+      "title": "聚能熔岩前哨星",
+      "approachText": "抵近第一视角 · 聚能熔岩前哨星",
+      "visible": true
+    },
+    "return-map": {
+      "selected": "dyson-relay-inner",
+      "title": "聚能熔岩前哨星",
+      "approachText": "抵近第一视角 · 聚能熔岩前哨星",
+      "visible": true
+    },
+    "return-map-again": {
+      "selected": "dyson-relay-inner",
+      "title": "聚能熔岩前哨星",
+      "approachText": "抵近第一视角 · 聚能熔岩前哨星",
+      "visible": true
+    }
+  },
+  "comparisons": [
+    {
+      "action": "凌日模式点击相位滑杆，按 Home；从100%逆至0%，同一恒星盘区域测采集翼遮挡变化。",
+      "channel": "instrument-renderer",
+      "before": "100%",
+      "after": "0%",
+      "camera": {
+        "view": "transit",
+        "box": {
+          "x": 0,
+          "y": 36,
+          "width": 1536,
+          "height": 722
+        }
+      },
+      "files": [
+        "frames/03-phase-end.png",
+        "frames/04-phase-home.png"
+      ],
+      "rect": [
+        834,
+        255,
+        200,
+        200
+      ],
+      "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+      "shaRGB": [
+        "98e3a687254f5ce4255f8c8c833245431106916df8654141fee6c0d0e6d9a232",
+        "4c25e385f12c5250914fa5c1b8c42ded40448ca7f6047defd715405736bd66b4"
+      ],
+      "pixels": 40000,
+      "changedMaxChannelAtLeast8": 5389,
+      "rgbMAE": 11.857208333333332,
+      "maxChannelDifference": 239,
+      "meanLuma709": [
+        177.12065286500828,
+        179.75652250500582
+      ],
+      "meanLumaDelta": 2.6358696399975337,
+      "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+    }
+  ],
+  "change": {
+    "action": "凌日模式点击相位滑杆，按 Home；从100%逆至0%，同一恒星盘区域测采集翼遮挡变化。",
+    "channel": "instrument-renderer",
+    "before": "100%",
+    "after": "0%",
+    "camera": {
+      "view": "transit",
+      "box": {
+        "x": 0,
+        "y": 36,
+        "width": 1536,
+        "height": 722
+      }
+    },
+    "files": [
+      "frames/03-phase-end.png",
+      "frames/04-phase-home.png"
+    ],
+    "rect": [
+      834,
+      255,
+      200,
+      200
+    ],
+    "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+    "shaRGB": [
+      "98e3a687254f5ce4255f8c8c833245431106916df8654141fee6c0d0e6d9a232",
+      "4c25e385f12c5250914fa5c1b8c42ded40448ca7f6047defd715405736bd66b4"
+    ],
+    "pixels": 40000,
+    "changedMaxChannelAtLeast8": 5389,
+    "rgbMAE": 11.857208333333332,
+    "maxChannelDifference": 239,
+    "meanLuma709": [
+      177.12065286500828,
+      179.75652250500582
+    ],
+    "meanLumaDelta": 2.6358696399975337,
+    "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+  },
+  "stableArea": {
+    "caption": "固定前景地壳区域应不随采集翼相位变化。",
+    "rect": [
+      46,
+      484,
+      154,
+      61
+    ],
+    "rectOrder": "x,y,width,height viewport pixels",
+    "files": [
+      "frames/03-phase-end.png",
+      "frames/04-phase-home.png"
+    ],
+    "shaRGB": [
+      "4b4c83f71c7bb2b45b827e0b2a22fd721502f8abc1484912ca2a1c18f9ecd312",
+      "4b4c83f71c7bb2b45b827e0b2a22fd721502f8abc1484912ca2a1c18f9ecd312"
+    ]
+  },
+  "control": {
+    "file": "checks/A-restored.png",
+    "shaRGB": "98e3a687254f5ce4255f8c8c833245431106916df8654141fee6c0d0e6d9a232",
+    "rgbMAE": 0
+  },
+  "reset": {
+    "initial": {
+      "view": "arrival",
+      "phase": "0",
+      "display": "0%",
+      "enabled": true,
+      "value": "0",
+      "button": "arrival"
+    },
+    "again": {
+      "view": "arrival",
+      "phase": "0",
+      "display": "0%",
+      "enabled": true,
+      "value": "0",
+      "button": "arrival"
+    },
+    "afterMap": {
+      "view": "arrival",
+      "phase": "0",
+      "display": "0%",
+      "enabled": true,
+      "value": "0",
+      "button": "arrival"
+    }
+  },
+  "completed": true,
+  "closed": true,
+  "ended": "2026-12-17T11:27:03.164Z",
+  "receiptProvenance": {
+    "originalReportSha256": "44cb55e8371234288c2530882f75805e3e0848772bbdb46f838cf551d861fe64",
+    "scope": "Same receipt, excluding private process IDs and trial label. Measurements, route samples, inputs, capture and build identity unchanged."
+  }
+}
