@@ -35,6 +35,12 @@ async function run(id) {
   measured:el.dataset.rendererState ? JSON.parse(el.dataset.rendererState):null,
   status:el.hidden?'hidden':el.querySelector('output').textContent,
  }));
+ const waitDraw=mode=>p.waitForFunction(n=>{
+   const e=document.querySelector('[data-native-flight]');
+   if(!e?.dataset.rendererState)return false;
+   const v=JSON.parse(e.dataset.rendererState);
+   return v.mode===n && v.drawnMode===n && v.draws>0 && v.frostUniform===n;
+ },mode,{polling:120,timeout:45000});
  const scene=()=>p.evaluate(()=>{const api=window.__ATLAS_EXPLORE__,s=api.getStatus();return {
   sys:s.systemId,id:s.lockedWonderId,active:s.activeDiveActive,flight:api.getFlightVector(),cam:s.cameraMode,
  }});
@@ -88,11 +94,13 @@ async function run(id) {
   const frames=[];
   for (const phase of phases) {
    await setPhase(phase);
+   await waitDraw(0);
    const poseA=await scene(), before=await read();
    const pathA=await shot(`${phase}-a`);
    await selector('compare').click();
 
    await settled();
+   await waitDraw(1);
    const poseB=await scene(), after=await read();
    const pathB=await shot(`${phase}-b`);
    assert.notEqual(before.mode,after.mode); assert(after.measured.draws>0); assert.equal(after.measured.drawnMode,1); assert(after.measured.sampleRadius>before.measured.sampleRadius+.14);
@@ -100,6 +108,7 @@ async function run(id) {
    assert(before.camera?.length===8 && after.camera?.length===8,'record actual held camera');
    assert.deepEqual(before.camera,after.camera,'same real camera transform before/after');
    await selector('compare').click();await settled();
+   await waitDraw(0);
    const restore=await read();assert.deepEqual(before.camera,restore.camera);
    const control=out+'/'+phase+'-restored.png'; await p.screenshot({path:control,animations:'disabled'});
    const diff={}; frames.push({phase,before,after,restore,pathA,pathB,control,flightA:poseA.flight,flightB:poseB.flight});
