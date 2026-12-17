@@ -1,3 +1,4 @@
+import { sampleOceanicaPose } from '../celestial-observers/kep-gas-moon/native.mjs';
 import {exact as isDarkDeposit, pose as darkDepositPose} from '../celestial-observers/dys-ice/model.js';
 import {exact as isCryoVeil, pose as cryoVeilPose, PARENT as CRYO_VEIL_PARENT} from '../celestial-observers/dys-gas-moon/model.js';
 import { exact as isDustFan, pose as sampleDustFan } from '../celestial-observers/dys-belt/model.js';
@@ -611,6 +612,10 @@ export function getBodyShowcaseMeta(spec) {
  */
 export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
   if (!spec) return null;
+  if (ctx.systemId === 'kepler-oceanica' && spec.id === 'kep-gas-moon') {
+    const pose = sampleOceanicaPose(spec, uRaw, ctx);
+    if (pose) return pose;
+  }
   if (ctx.THREE && isDustFan(ctx.systemId,spec)) {
     const m = ctx.wonders?.find(x=>x.id===spec.id)?.mesh;
     if (m?.userData.dustFan) return sampleDustFan(ctx.THREE,m,uRaw,ctx.aspect);

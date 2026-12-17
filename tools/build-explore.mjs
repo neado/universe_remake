@@ -27,7 +27,12 @@ const inlineAssets = {
   },
 };
 
+const kepIceWorker = buildSync({
+  entryPoints: [resolve(root, 'src/celestial-observers/kep-gas-moon/ice.mjs')],
+  bundle: true, minify: true, format: 'iife', write: false,
+}).outputFiles[0].text;
 const bundledJs = buildSync({
+  define: { __KEP_NATIVE_ICE_WORKER__: JSON.stringify(kepIceWorker) },
   entryPoints: [resolve(root, 'src/explore/explore-app.js')],
   bundle: true,
   minify: true,
