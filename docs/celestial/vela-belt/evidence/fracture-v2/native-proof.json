@@ -1,0 +1,160 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "vela-belt",
+  "sourceCommit": "de68261f02904d35130d93b3bca1c8cce8b20c1a802f4bf1917df5df2f0684d3",
+  "developmentBaseline": "4f732aed371798d7c6f10759e11b07b26a3fae9623aab4db795ee92bb047d303",
+  "build": "50f28fc98ad4c995194ae2c234abaf401b8acdc99cd3d86d43f1e628ec58e92d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "b9ff755128e726063725d18975f79b21cd4ff9c35ec2916a34c13c26416146a4"
+    }
+  },
+  "routes": {
+    "deep-approach:vela-belt": {
+      "kind": "flight-scene",
+      "entry": "游戏 G 目录选择船帆座残骸内带，默认出现 Hα 断裂冲击前缘；G 打开冻结/对照。",
+      "exit": "Esc 退出，原生舰船接管。",
+      "reset": "四组 A/B/A 和 G 开关重开，均恢复默认谱线。",
+      "focus": "对照获得焦点，Esc 后为 explore-canvas。",
+      "neighbor": "同系 vela-toxic 不挂载主景对照。",
+      "report": {
+        "file": "trial.json",
+        "sha256": "648de3894fcd76b43ad19ffa190f48ccbd34da275fbb7aa61ed676ba0f3a1342"
+      },
+      "change": {
+        "channel": "main-renderer",
+        "action": "巡飞 8% 定格，切换谱线；固定 455×290 像素框的平均红通道（0–255）",
+        "before": 90.556,
+        "after": 40.967
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "00-arrival.png",
+      "sha256": "bc27036a9ca77f08615fd77d106b0560edf8a59c782022fddce0da6e32c81460",
+      "caption": "目录默认进场 · 未打开主景对照时的氢发射前缘",
+      "route": "deep-approach:vela-belt",
+      "build": "50f28fc98ad4c995194ae2c234abaf401b8acdc99cd3d86d43f1e628ec58e92d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "01-hydrogen.png",
+      "sha256": "8dd4a5cca0e230195b5895a53bae80a0d82958c1f25559bbc495551505875508",
+      "caption": "巡飞 8% / 氢丝与亮结",
+      "route": "deep-approach:vela-belt",
+      "build": "50f28fc98ad4c995194ae2c234abaf401b8acdc99cd3d86d43f1e628ec58e92d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "01-oxygen.png",
+      "sha256": "467f196633c975b1f47a22c42188a6d302b17fbee6111a6554ddbf8c94cf5b9c",
+      "caption": "巡飞 8% / 氧线断弧与暗隙",
+      "route": "deep-approach:vela-belt",
+      "build": "50f28fc98ad4c995194ae2c234abaf401b8acdc99cd3d86d43f1e628ec58e92d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "02-hydrogen.png",
+      "sha256": "1a12353e6478005ce9ac8b7848869fc7a0033207706be7036b33dda5be99a7de",
+      "caption": "巡飞 32% / 氢丝与亮结",
+      "route": "deep-approach:vela-belt",
+      "build": "50f28fc98ad4c995194ae2c234abaf401b8acdc99cd3d86d43f1e628ec58e92d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "02-oxygen.png",
+      "sha256": "fb510da83c03ef38a84f4f8eb9dc468d66ff74bb323cae664856d6311b350262",
+      "caption": "巡飞 32% / 氧线断弧与暗隙",
+      "route": "deep-approach:vela-belt",
+      "build": "50f28fc98ad4c995194ae2c234abaf401b8acdc99cd3d86d43f1e628ec58e92d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "03-hydrogen.png",
+      "sha256": "c201a7ec8d4702370a6e6d9a5ed647ee0aee9563f152553d1d2103982fcf51bf",
+      "caption": "巡飞 59% / 氢丝与亮结",
+      "route": "deep-approach:vela-belt",
+      "build": "50f28fc98ad4c995194ae2c234abaf401b8acdc99cd3d86d43f1e628ec58e92d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "03-oxygen.png",
+      "sha256": "c34a7cff43cf50cd1d00f15dbbd99a582bdb13b93bbe4f76756090eeaf230c0b",
+      "caption": "巡飞 59% / 氧线断弧与暗隙",
+      "route": "deep-approach:vela-belt",
+      "build": "50f28fc98ad4c995194ae2c234abaf401b8acdc99cd3d86d43f1e628ec58e92d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "04-hydrogen.png",
+      "sha256": "cd3e57ea7ba805127691159b7ce48c6dc0997a15707982adbc615d71998c24e5",
+      "caption": "巡飞 86% / 氢丝与亮结",
+      "route": "deep-approach:vela-belt",
+      "build": "50f28fc98ad4c995194ae2c234abaf401b8acdc99cd3d86d43f1e628ec58e92d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "04-oxygen.png",
+      "sha256": "d143ad04cee4923760839875883f75a254253d49c887a981dddf881ceeba1577",
+      "caption": "巡飞 86% / 氧线断弧与暗隙",
+      "route": "deep-approach:vela-belt",
+      "build": "50f28fc98ad4c995194ae2c234abaf401b8acdc99cd3d86d43f1e628ec58e92d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "4458c83112626c70bccf6f21c3bec522789d25927b2ad0f43b5a6d5b985f2261"
+  }
+}

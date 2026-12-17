@@ -1,0 +1,1015 @@
+{
+  "id": "vela-belt",
+  "sys": "vela-pulsar",
+  "clipStart": {
+    "sys": "vela-pulsar",
+    "id": "vela-belt",
+    "active": true,
+    "flight": {
+      "position": [
+        912.3705996718807,
+        48.09981686577753,
+        -90.59999916017246
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "clipEnd": {
+    "sys": "vela-pulsar",
+    "id": "vela-belt",
+    "active": true,
+    "flight": {
+      "position": [
+        891.395230988891,
+        40.450552128657755,
+        -75.95835020795371
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "entry": {
+    "route": "deep-approach:vela-belt",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "band": "Hα",
+      "channel": "main-renderer",
+      "strands": 240,
+      "retainedStockRocks": 440,
+      "label": "Hα · 氢丝与结团"
+    },
+    "status": "Hα · 氢丝与结团"
+  },
+  "frames": [
+    {
+      "phase": 8,
+      "before": {
+        "route": "deep-approach:vela-belt",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "scrub",
+        "camera": [
+          922.931792,
+          54.620267,
+          -100.325021,
+          0.013439,
+          0.721534,
+          0.100345,
+          0.684938,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "band": "Hα",
+          "channel": "main-renderer",
+          "strands": 240,
+          "retainedStockRocks": 440,
+          "label": "Hα · 氢丝与结团"
+        },
+        "status": "Hα · 氢丝与结团"
+      },
+      "after": {
+        "route": "deep-approach:vela-belt",
+        "mode": "1",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          922.931792,
+          54.620267,
+          -100.325021,
+          0.013439,
+          0.721534,
+          0.100345,
+          0.684938,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "band": "O III",
+          "channel": "main-renderer",
+          "strands": 90,
+          "retainedStockRocks": 440,
+          "label": "[O III] · 断续的冷却前缘"
+        },
+        "status": "[O III] · 断续的冷却前缘"
+      },
+      "restore": {
+        "route": "deep-approach:vela-belt",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          922.931792,
+          54.620267,
+          -100.325021,
+          0.013439,
+          0.721534,
+          0.100345,
+          0.684938,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "band": "Hα",
+          "channel": "main-renderer",
+          "strands": 240,
+          "retainedStockRocks": 440,
+          "label": "Hα · 氢丝与结团"
+        },
+        "status": "Hα · 氢丝与结团"
+      },
+      "pathA": "01-hydrogen.png",
+      "pathB": "01-oxygen.png",
+      "control": "same-camera restore; not counted",
+      "flightA": {
+        "position": [
+          916.2197575475301,
+          49.52660480684834,
+          -93.29770331144391
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          916.2197575475301,
+          49.52660480684834,
+          -93.29770331144391
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": {
+        "pair": {
+          "box": [
+            175,
+            280,
+            630,
+            570
+          ],
+          "pixels": 131950,
+          "over12": 85359,
+          "maxDelta": 213,
+          "meanRGB_A": [
+            90.556,
+            75.474,
+            78.405
+          ],
+          "meanRGB_B": [
+            40.967,
+            59.062,
+            74.666
+          ]
+        },
+        "restored": {
+          "box": [
+            175,
+            280,
+            630,
+            570
+          ],
+          "pixels": 131950,
+          "over12": 0,
+          "maxDelta": 0,
+          "meanRGB_A": [
+            90.556,
+            75.474,
+            78.405
+          ],
+          "meanRGB_B": [
+            90.556,
+            75.474,
+            78.405
+          ]
+        }
+      }
+    },
+    {
+      "phase": 32,
+      "before": {
+        "route": "deep-approach:vela-belt",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "scrub",
+        "camera": [
+          769.495851,
+          7.54844,
+          -6.664927,
+          0.029907,
+          0.733219,
+          0.021263,
+          0.679002,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "band": "Hα",
+          "channel": "main-renderer",
+          "strands": 240,
+          "retainedStockRocks": 440,
+          "label": "Hα · 氢丝与结团"
+        },
+        "status": "Hα · 氢丝与结团"
+      },
+      "after": {
+        "route": "deep-approach:vela-belt",
+        "mode": "1",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          769.495851,
+          7.54844,
+          -6.664927,
+          0.029907,
+          0.733219,
+          0.021263,
+          0.679002,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "band": "O III",
+          "channel": "main-renderer",
+          "strands": 90,
+          "retainedStockRocks": 440,
+          "label": "[O III] · 断续的冷却前缘"
+        },
+        "status": "[O III] · 断续的冷却前缘"
+      },
+      "restore": {
+        "route": "deep-approach:vela-belt",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          769.495851,
+          7.54844,
+          -6.664927,
+          0.029907,
+          0.733219,
+          0.021263,
+          0.679002,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "band": "Hα",
+          "channel": "main-renderer",
+          "strands": 240,
+          "retainedStockRocks": 440,
+          "label": "Hα · 氢丝与结团"
+        },
+        "status": "Hα · 氢丝与结团"
+      },
+      "pathA": "02-hydrogen.png",
+      "pathB": "02-oxygen.png",
+      "control": "same-camera restore; not counted",
+      "flightA": {
+        "position": [
+          765.2522687847278,
+          4.473603882910143,
+          2.974439532350424
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          765.2522687847278,
+          4.473603882910143,
+          2.974439532350424
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": {
+        "pair": {
+          "box": [
+            175,
+            280,
+            630,
+            570
+          ],
+          "pixels": 131950,
+          "over12": 70829,
+          "maxDelta": 221,
+          "meanRGB_A": [
+            65.505,
+            55.661,
+            58.145
+          ],
+          "meanRGB_B": [
+            28.785,
+            44.666,
+            56.015
+          ]
+        },
+        "restored": {
+          "box": [
+            175,
+            280,
+            630,
+            570
+          ],
+          "pixels": 131950,
+          "over12": 0,
+          "maxDelta": 0,
+          "meanRGB_A": [
+            65.505,
+            55.661,
+            58.145
+          ],
+          "meanRGB_B": [
+            65.505,
+            55.661,
+            58.145
+          ]
+        }
+      }
+    },
+    {
+      "phase": 59,
+      "before": {
+        "route": "deep-approach:vela-belt",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "scrub",
+        "camera": [
+          743.313303,
+          16.739924,
+          142.678711,
+          0.013537,
+          0.625728,
+          0.05295,
+          0.778125,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "band": "Hα",
+          "channel": "main-renderer",
+          "strands": 240,
+          "retainedStockRocks": 440,
+          "label": "Hα · 氢丝与结团"
+        },
+        "status": "Hα · 氢丝与结团"
+      },
+      "after": {
+        "route": "deep-approach:vela-belt",
+        "mode": "1",
+        "phase": "0.59000",
+        "active": "compare",
+        "camera": [
+          743.313303,
+          16.739924,
+          142.678711,
+          0.013537,
+          0.625728,
+          0.05295,
+          0.778125,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "band": "O III",
+          "channel": "main-renderer",
+          "strands": 90,
+          "retainedStockRocks": 440,
+          "label": "[O III] · 断续的冷却前缘"
+        },
+        "status": "[O III] · 断续的冷却前缘"
+      },
+      "restore": {
+        "route": "deep-approach:vela-belt",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "compare",
+        "camera": [
+          743.313303,
+          16.739924,
+          142.678711,
+          0.013537,
+          0.625728,
+          0.05295,
+          0.778125,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "band": "Hα",
+          "channel": "main-renderer",
+          "strands": 240,
+          "retainedStockRocks": 440,
+          "label": "Hα · 氢丝与结团"
+        },
+        "status": "Hα · 氢丝与结团"
+      },
+      "pathA": "03-hydrogen.png",
+      "pathB": "03-oxygen.png",
+      "control": "same-camera restore; not counted",
+      "flightA": {
+        "position": [
+          734.4397102051672,
+          12.654747082302059,
+          147.673777155301
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          734.4397102051672,
+          12.654747082302059,
+          147.673777155301
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": {
+        "pair": {
+          "box": [
+            175,
+            280,
+            630,
+            570
+          ],
+          "pixels": 131950,
+          "over12": 92133,
+          "maxDelta": 226,
+          "meanRGB_A": [
+            70.826,
+            49.014,
+            48.486
+          ],
+          "meanRGB_B": [
+            19.808,
+            28.825,
+            38.94
+          ]
+        },
+        "restored": {
+          "box": [
+            175,
+            280,
+            630,
+            570
+          ],
+          "pixels": 131950,
+          "over12": 0,
+          "maxDelta": 0,
+          "meanRGB_A": [
+            70.826,
+            49.014,
+            48.486
+          ],
+          "meanRGB_B": [
+            70.826,
+            49.014,
+            48.486
+          ]
+        }
+      }
+    },
+    {
+      "phase": 86,
+      "before": {
+        "route": "deep-approach:vela-belt",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "scrub",
+        "camera": [
+          699.807681,
+          37.523575,
+          308.91791,
+          -0.039134,
+          0.603392,
+          -0.132936,
+          0.785312,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "band": "Hα",
+          "channel": "main-renderer",
+          "strands": 240,
+          "retainedStockRocks": 440,
+          "label": "Hα · 氢丝与结团"
+        },
+        "status": "Hα · 氢丝与结团"
+      },
+      "after": {
+        "route": "deep-approach:vela-belt",
+        "mode": "1",
+        "phase": "0.86000",
+        "active": "compare",
+        "camera": [
+          699.807681,
+          37.523575,
+          308.91791,
+          -0.039134,
+          0.603392,
+          -0.132936,
+          0.785312,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "band": "O III",
+          "channel": "main-renderer",
+          "strands": 90,
+          "retainedStockRocks": 440,
+          "label": "[O III] · 断续的冷却前缘"
+        },
+        "status": "[O III] · 断续的冷却前缘"
+      },
+      "restore": {
+        "route": "deep-approach:vela-belt",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "compare",
+        "camera": [
+          699.807681,
+          37.523575,
+          308.91791,
+          -0.039134,
+          0.603392,
+          -0.132936,
+          0.785312,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "band": "Hα",
+          "channel": "main-renderer",
+          "strands": 240,
+          "retainedStockRocks": 440,
+          "label": "Hα · 氢丝与结团"
+        },
+        "status": "Hα · 氢丝与结团"
+      },
+      "pathA": "04-hydrogen.png",
+      "pathB": "04-oxygen.png",
+      "control": "same-camera restore; not counted",
+      "flightA": {
+        "position": [
+          701.5423483895547,
+          38.28057461304607,
+          319.7252172171875
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          701.5423483895547,
+          38.28057461304607,
+          319.7252172171875
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "comparison": {
+        "pair": {
+          "box": [
+            175,
+            280,
+            630,
+            570
+          ],
+          "pixels": 131950,
+          "over12": 14615,
+          "maxDelta": 226,
+          "meanRGB_A": [
+            1.972,
+            3.669,
+            6.333
+          ],
+          "meanRGB_B": [
+            6.108,
+            11.926,
+            14.971
+          ]
+        },
+        "restored": {
+          "box": [
+            175,
+            280,
+            630,
+            570
+          ],
+          "pixels": 131950,
+          "over12": 0,
+          "maxDelta": 0,
+          "meanRGB_A": [
+            1.972,
+            3.669,
+            6.333
+          ],
+          "meanRGB_B": [
+            1.972,
+            3.669,
+            6.333
+          ]
+        }
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:vela-belt",
+    "mode": "0",
+    "phase": "0.86000",
+    "active": "compare",
+    "camera": [
+      699.807681,
+      37.523575,
+      308.91791,
+      -0.039134,
+      0.603392,
+      -0.132936,
+      0.785312,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "band": "Hα",
+      "channel": "main-renderer",
+      "strands": 240,
+      "retainedStockRocks": 440,
+      "label": "Hα · 氢丝与结团"
+    },
+    "status": "Hα · 氢丝与结团"
+  },
+  "flight0": {
+    "sys": "vela-pulsar",
+    "id": "vela-belt",
+    "active": true,
+    "flight": {
+      "position": [
+        701.5423483895547,
+        38.28057461304607,
+        319.7252172171875
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "vela-pulsar",
+    "id": "vela-belt",
+    "active": true,
+    "flight": {
+      "position": [
+        701.2314944543175,
+        42.25501282538294,
+        334.12774480041935
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "vela-pulsar",
+    "id": "vela-belt",
+    "active": false,
+    "flight": {
+      "position": [
+        701.2314944543175,
+        42.25501282538294,
+        334.12774480041935
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "vela-pulsar",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        701.0104881766032,
+        44.53287466191433,
+        342.28344102309427
+      ],
+      "velocity": [
+        -1.7902999849997359,
+        18.45221798196226,
+        66.06664288498921
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.87412",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "vela-toxic",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.87412",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": [],
+  "build": "50f28fc98ad4c995194ae2c234abaf401b8acdc99cd3d86d43f1e628ec58e92d",
+  "developmentBaseline": "4f732aed371798d7c6f10759e11b07b26a3fae9623aab4db795ee92bb047d303",
+  "sourceCommit": "de68261f02904d35130d93b3bca1c8cce8b20c1a802f4bf1917df5df2f0684d3",
+  "oldSourceCommit": "5aa3ee3ebb6e709cba681c9154b5ee618f0b7d42de1a9945efd23bc54003765c",
+  "oldBuild": "f392b94178007ed5f81871ffe60031792d157b5b19a885759e41c05295441523",
+  "oldVsNew": {
+    "8": {
+      "box": [
+        175,
+        280,
+        630,
+        570
+      ],
+      "pixels": 131950,
+      "over12": 96605,
+      "maxDelta": 217,
+      "meanRGB_A": [
+        93.956,
+        78.276,
+        82.126
+      ],
+      "meanRGB_B": [
+        90.556,
+        75.474,
+        78.405
+      ],
+      "oldFile": "../native/01-hydrogen.png",
+      "oldSHA256": "ac98193bd17c6f289b7daa45556b136ba83f17e891b2a19c766f05cc44257470",
+      "newFile": "01-hydrogen.png",
+      "camera": [
+        922.931792,
+        54.620267,
+        -100.325021,
+        0.013439,
+        0.721534,
+        0.100345,
+        0.684938,
+        40
+      ],
+      "oldCamera": [
+        922.931792,
+        54.620267,
+        -100.325021,
+        0.013439,
+        0.721534,
+        0.100345,
+        0.684938,
+        40
+      ]
+    },
+    "32": {
+      "box": [
+        175,
+        280,
+        630,
+        570
+      ],
+      "pixels": 131950,
+      "over12": 115467,
+      "maxDelta": 221,
+      "meanRGB_A": [
+        115.712,
+        80.856,
+        74.028
+      ],
+      "meanRGB_B": [
+        65.505,
+        55.661,
+        58.145
+      ],
+      "oldFile": "../native/02-hydrogen.png",
+      "oldSHA256": "f1e31bd608a69a83b305f9702ebe4ebf7c503e9f60852796a0d55956a64fb4a7",
+      "newFile": "02-hydrogen.png",
+      "camera": [
+        769.495851,
+        7.54844,
+        -6.664927,
+        0.029907,
+        0.733219,
+        0.021263,
+        0.679002,
+        40
+      ],
+      "oldCamera": [
+        769.495851,
+        7.54844,
+        -6.664927,
+        0.029907,
+        0.733219,
+        0.021263,
+        0.679002,
+        40
+      ]
+    },
+    "59": {
+      "box": [
+        175,
+        280,
+        630,
+        570
+      ],
+      "pixels": 131950,
+      "over12": 107510,
+      "maxDelta": 244,
+      "meanRGB_A": [
+        90.464,
+        60.063,
+        54.699
+      ],
+      "meanRGB_B": [
+        70.826,
+        49.014,
+        48.486
+      ],
+      "oldFile": "../native/03-hydrogen.png",
+      "oldSHA256": "45af8f211b3fccde8467c89ae2b5fb2495012cb7bc54351a7b4c755f41409cf8",
+      "newFile": "03-hydrogen.png",
+      "camera": [
+        743.313303,
+        16.739924,
+        142.678711,
+        0.013537,
+        0.625728,
+        0.05295,
+        0.778125,
+        40
+      ],
+      "oldCamera": [
+        743.313303,
+        16.739924,
+        142.678711,
+        0.013537,
+        0.625728,
+        0.05295,
+        0.778125,
+        40
+      ]
+    },
+    "86": {
+      "box": [
+        175,
+        280,
+        630,
+        570
+      ],
+      "pixels": 131950,
+      "over12": 6754,
+      "maxDelta": 231,
+      "meanRGB_A": [
+        1.847,
+        3.294,
+        5.896
+      ],
+      "meanRGB_B": [
+        1.972,
+        3.669,
+        6.333
+      ],
+      "oldFile": "../native/04-hydrogen.png",
+      "oldSHA256": "f18ff8cb4b1eb3c9fb4820244023256846e5267fbb8b3b3ba6678359ffa69c12",
+      "newFile": "04-hydrogen.png",
+      "camera": [
+        699.807681,
+        37.523575,
+        308.91791,
+        -0.039134,
+        0.603392,
+        -0.132936,
+        0.785312,
+        40
+      ],
+      "oldCamera": [
+        699.807681,
+        37.523575,
+        308.91791,
+        -0.039134,
+        0.603392,
+        -0.132936,
+        0.785312,
+        40
+      ]
+    }
+  },
+  "continuous": {
+    "clipStart": {
+      "sys": "vela-pulsar",
+      "id": "vela-belt",
+      "active": true,
+      "flight": {
+        "position": [
+          944.2723185756785,
+          60.10072667495323,
+          -113.04100489262716
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cam": "cruise"
+    },
+    "clipEnd": {
+      "sys": "vela-pulsar",
+      "id": "vela-belt",
+      "active": true,
+      "flight": {
+        "position": [
+          713.7042119660305,
+          8.605283054460017,
+          155.5446647933186
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cam": "cruise"
+    },
+    "viewport": [
+      896,
+      504
+    ],
+    "errors": [],
+    "metadata": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vp8",
+          "width": 896,
+          "height": 504,
+          "nb_read_frames": "81"
+        }
+      ]
+    },
+    "artifact": {
+      "file": "continuous.webm",
+      "sha256": "e18d1faff29af36fb74866a8bb8cbf9995edb72cb13b0fa9937bd75c7db6f51b"
+    }
+  },
+  "width": 1600,
+  "height": 900
+}
