@@ -18,3 +18,10 @@ ATLAS_BROWSER_DEPS=/path/to/browser-dependencies node tools/celestial-tests/vela
 浏览器依赖目录的 node_modules 需要 playwright-core、@sparticuz/chromium；使用系统中英文字体与独立缓存。两处共享接线仅由临时重放脚本创建；候选分支不提交共享文件。脚本校验原认领基线及开发线 29821064 两个已知版本的 SHA-256，不覆盖未知版本。兼容新版时保留 Kepler 窄环接线。协调者自行决定是否接入：在 native-six-flight.js 注册目标工厂，在 explore-scene.js 只对本路线定格时重绘同一场景，正常飞行不被暂停。两个不同基线的构建证据不能混用。
 
 证据和对照统计见 [原生证据](evidence/native/README.md)。原版清单自查不取代协调者独立复跑或 Git guard。未测移动真机和硬件 GPU 性能。
+
+## v2 · 断裂激波弧与丝网（旧版记录保留，不计入新版）
+开发底版 `4f732aed371798d7c6f10759e11b07b26a3fae9623aab4db795ee92bb047d303`，目标分支从原认领基线直系快进。在上面的 worktree 流程用该开发底版及 **v2** 清单中的 sourceCommit。把构建步骤的接线脚本换成 `tools/celestial-tests/vela-belt/wire-local-v2.mjs`，重放换成 `replay-v2.mjs`，另用 `continuous.mjs` 在 896×504 游戏画布上直录连续巡飞。接线适配只接受这版两个共享文件的精确指纹；分支不提交共享文件。候选还不是开发线合入。
+
+[新版原生图/复现与旧版同机位对照](evidence/fracture-v2/README.md)。沿用同一游戏路线和四个定格机位；进入后默认就有 Hα 结构，G 打开的是控件而不是另一个场景。分裂的是独立世界坐标的前沿，深度测试保留原来的碎岩遮挡；每条束内的亮结和尘隙由局部激波密度场控制，氧层更薄、更断续，且不复用氢层的网格。材料按本路线降低双极喷流在窄带显示中的贡献，不修改全局曝光；退出时恢复原星体材质。G 可重开复位，Esc 回飞船。
+ 
+[NASA APOD 船帆座超新星遗迹](https://science.nasa.gov/image-article/apod-2026-june-2-the-vela-supernova-remnant/)和前述 NASA/ESO 观测为复杂丝状冲击前沿的形态类比。游戏中的局部张角、色谱、发射带间隔、碎石数量和可穿行几何均为虚构数值，不是实际船帆座光谱测量。没有用外部图片冒充游戏帧。
