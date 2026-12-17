@@ -43,10 +43,10 @@ void main(){
  vec3 floorC=mix(vec3(.002,.008,.025),vec3(.012,.049,.103),smoothstep(.23,1.,ring)+.11*wool);
  deep=mix(deep,floorC,.94*lid);
  // Richardson-like folds are a visual model, not measured velocities.
- float spiral=cos(18.*ring+2.*ang-2.4*cos(ang+.4)+4.3*wool);
+ float spiral=cos(15.*ring+2.*ang-3.6*cos(ang+.4)+5.5*wool+1.35*sin(3.*ang+9.*ring));
  float ridges=pow(.5+.5*spiral,2.6);
  float shelf=exp(-sq((ring-.99)/.39));
- float opening=.28+.72*smoothstep(-.96,.40,cos(ang+.72)+.29*sin(3.*ang));
+ float opening=.13+.87*smoothstep(-.62,.54,cos(ang+.72)+.36*sin(3.*ang));
  float eyeWall=shelf*opening*(.28+.74*ridges)*(.58+.68*wool);
  float skirts=exp(-sq((ring-1.50)/.40))*smoothstep(.26,.72,spiral)*opening*.33;
  // Swept, broken companion clouds on the downstream side; nonperiodic neighbourhood.

@@ -37,6 +37,14 @@ function atmosphere(body,mesh){
  return ()=>{for(const restore of undo)restore()};
 }
 const owners=new WeakSet();
+// The host's automatic near-volume adds a white stock vortex, floating turquoise curtains
+// and sparkling ring blocks. Suppress only while this registered effect owns this exact planet.
+export function replacesAutomaticSky(scene){
+ const d=scene?.wonderDive;
+ return !!(d?.active && !scene.skyPass && scene.warpState==='idle' &&
+   scene.currentSystemId===systemId && d.systemId===systemId && d.bodyId===id &&
+   scene.wonderMeshes?.some(w=>w.spec?.id===id && owners.has(w.mesh)));
+}
 export function createNativeEffect(ctx={}){
  const {body,radius}=ctx;
  if(ctx.id!==id||ctx.systemId!==systemId||ctx.route!==route||!Number.isFinite(radius)||radius<=0||!body?.isObject3D||owners.has(body))return null;

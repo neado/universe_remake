@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
-import {id,systemId,route,createNativeEffect,jetPhases} from '../../../src/celestial-observers/ori-icegiant/native.mjs';
+import {id,systemId,route,createNativeEffect,jetPhases,replacesAutomaticSky} from '../../../src/celestial-observers/ori-icegiant/native.mjs';
 import {drawHeldCloudFrame} from '../../../src/celestial-observers/ori-icegiant/hold.mjs';
 function fixture(){
  const body=new T.Group(),mesh=new T.Mesh(new T.SphereGeometry(30,16,8),new T.MeshBasicMaterial());
@@ -45,4 +45,11 @@ test('sparse upper atmosphere replaces generic shell, not planet or ring geometr
  const before=Array.from(ring.geometry.attributes.position.array);effect.toggle();effect.update();
  assert.equal(ring.material.uniforms.uSunDir,ku.uSunDir);assert.equal(ring.geometry,geo);assert.deepEqual(Array.from(geo.attributes.position.array),before);assert(ring.quaternion.equals(pose));assert.equal(ringMat.fragmentShader,s);
  effect.dispose();assert.equal(ring.material,ringMat);assert.equal(aurora.material,auraMat);assert.equal(cloud.visible,true);
+});
+
+test('remove stock near-body volume only during a mounted native observation; manual sky passes retain it',()=>{
+ const {ctx}=fixture(),s={wonderDive:{active:true,bodyId:id,systemId},warpState:'idle',currentSystemId:systemId,wonderMeshes:[{spec:{id},mesh:ctx.body}]};
+ assert.equal(replacesAutomaticSky(s),false);const fx=createNativeEffect(ctx);assert.equal(replacesAutomaticSky(s),true);
+ s.skyPass={};assert.equal(replacesAutomaticSky(s),false);s.skyPass=null;
+ s.wonderDive.bodyId='ori-ice';assert.equal(replacesAutomaticSky(s),false);s.wonderDive.bodyId=id;fx.dispose();assert.equal(replacesAutomaticSky(s),false);
 });
