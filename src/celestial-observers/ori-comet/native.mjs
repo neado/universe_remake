@@ -3,23 +3,42 @@ import {CASES,pitchKm,unroll,turns,seeded} from './shell-model.mjs';
 
 const own = new WeakMap(), N=384,W=10,TAU=2*Math.PI;
 function nucleus() {
-  const geo=new THREE.IcosahedronGeometry(.72,5), pos=geo.attributes.position;
-  const cols=[]; const v=new THREE.Vector3(); const col=new THREE.Color();
+  const geo=new THREE.IcosahedronGeometry(1,22), pos=geo.attributes.position, v=new THREE.Vector3();
   for(let i=0;i<pos.count;i++){
-    v.fromBufferAttribute(pos,i).normalize();
-    const {x,y,z}=v;
-    const ridge=Math.sin(13*x+7*Math.sin(3*y)+9*z)*Math.sin(14*z-4*y);
-    const valley=Math.exp(-Math.pow((x+.12)/.22,2));
-    const fac=.78+.14*Math.sin(4*x+3*y)*Math.cos(5*z-2*y)+.065*ridge-.2*valley;
-    pos.setXYZ(i,1.3*x*fac,.82*y*fac,.98*z*fac);
-    const sun=Math.max(0,.23*x+.86*y+.45*z);
-    const ice=Math.min(1,Math.max(0,(ridge+.53*sun-.42)*2.2));
-    col.setRGB(.037+.22*sun+ice*.34,.035+.17*sun+ice*.4,.049+.17*sun+ice*.44);
-    cols.push(col.r,col.g,col.b);
+    v.fromBufferAttribute(pos,i).normalize();const {x,y,z}=v;
+    const neck=Math.exp(-((x+.16)**2)/.038);
+    const weather=.027*Math.sin(12*x+8*y)*Math.cos(7*z-3*x)+.018*Math.sin(18*z-4*y);
+    const bulk=.8+.083*Math.sin(4*x+3*y)*Math.cos(5*z-2*y)+weather;
+    const taper=1-.27*neck;
+    pos.setXYZ(i,1.37*x*bulk,(y*.86*taper+.13*x)*bulk,(z*.95*taper+.11*x*x)*bulk);
   }
-  geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));geo.computeVertexNormals();
-  const obj=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true}));
-  obj.name='ori-comet/striated-double-lobed-nucleus';return obj;
+  geo.computeVertexNormals();
+  const mat=new THREE.ShaderMaterial({vertexShader:`varying vec3 p; varying vec3 n; varying vec3 viewD;
+    void main(){p=position;n=normal;vec4 mv=modelViewMatrix*vec4(position,1.);viewD=normalize(-(mat3(modelViewMatrix)*normal));gl_Position=projectionMatrix*mv;}`,
+    fragmentShader:`varying vec3 p;varying vec3 n;varying vec3 viewD;
+    float h(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+    float noise3(vec3 p){vec3 a=floor(p),b=fract(p);b=b*b*(3.-2.*b);
+      return mix(mix(mix(h(a),h(a+vec3(1,0,0)),b.x),mix(h(a+vec3(0,1,0)),h(a+vec3(1,1,0)),b.x),b.y),
+      mix(mix(h(a+vec3(0,0,1)),h(a+vec3(1,0,1)),b.x),mix(h(a+vec3(0,1,1)),h(a+vec3(1)),b.x),b.y),b.z);}
+    float field(vec3 q){return noise3(q)*.5+noise3(q*2.03+3.7)*.27+noise3(q*4.13+12.1)*.15+noise3(q*8.07)*.08;}
+    float terrain(vec3 q){return .77*field(q*6.3)+.15*noise3(q*30.)+.08*noise3(q*70.);}
+    void main(){vec3 q=p+vec3(.34,.91,2.71);float f=terrain(q);
+      vec3 g=vec3(terrain(q+vec3(.006,0,0))-f,terrain(q+vec3(0,.006,0))-f,terrain(q+vec3(0,0,.006))-f)/.006;
+      vec3 nn=normalize(normalize(n)-.16*g);vec3 sun=normalize(vec3(-.5,.82,.59));
+      float light=max(0.,dot(nn,sun)),dust=field(q*4.);
+      float terrace=q.y*16.+.9*sin(q.x*5.)+4.*field(q*2.1);
+      float ledge=pow(.5+.5*sin(terrace*3.15),10.)*smoothstep(.35,.69,dust);
+      float fine=noise3(q*115.);float pit=smoothstep(.05,.53,f);float depth=.64+.36*pit;
+      float frost=smoothstep(.60,.76,f+.12*ledge+.075*max(0.,nn.y));
+      vec3 regolith=mix(vec3(.079,.066,.055),vec3(.29,.24,.205),.65*dust+.35*fine);
+      vec3 ice=vec3(.56,.63,.66)*(.66+.34*fine);
+      vec3 c=mix(regolith,ice,frost*.80)*(.17+.99*light)*depth; c+=.031*ledge*light*vec3(1.,.87,.72);
+      c+=.014*(1.-light)*vec3(.41,.55,1.);
+      gl_FragColor=vec4(c,1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`});
+  const obj=new THREE.Mesh(geo,mat);obj.name='ori-comet/striated-double-lobed-nucleus';return obj;
 }
 function ribbon(k) {
   const geo=new THREE.BufferGeometry(),pts=new Float32Array((N+1)*(W+1)*3),uv=[],idx=[];
@@ -30,10 +49,12 @@ function ribbon(k) {
   const mat=new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,depthTest:true,depthWrite:false,
     uniforms:{layer:{value:k}},vertexShader:'varying vec2 t;void main(){t=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:`varying vec2 t;uniform float layer;void main(){
-      float u=t.x,v=t.y;float rim=exp(-pow((v-.68)/.13,2.));float veil=pow(max(0.,sin(3.14159*v)),1.55);
+      float u=t.x,v=t.y;float curl=.030*sin(44.*u)+.018*sin(153.*u+3.*v)+.01*sin(392.*u);
+      float rim=exp(-pow((v-.66-curl)/(.104+.036*sin(25.*u)),2.)); float veil=pow(max(0.,sin(3.14159*v)),1.55);
       float flute=.72+.16*sin(150.*u+8.*v+layer)+.08*sin(307.*u-9.*v);
       float flare=.47+.53*pow(.5+.5*cos(15.4*u+layer*.21),.8);
-      float a=(.53*rim+.15*veil)*flute*flare*(1.-smoothstep(.69,1.,u))*smoothstep(0.,.04,u);
+      float strand=.55+.24*sin((v+curl)*27.+sin(u*64.)*.9)+.16*sin((v+curl)*63.+7.*u);float seam=.83+.17*sin(u*92.+6.*v);
+      float a=(.51*rim+.26*veil*strand)*flute*flare*seam*(1.-smoothstep(.69,1.,u))*smoothstep(0.,.04,u);
       vec3 color=mix(vec3(.33,.47,.59),vec3(1.04,.77,.49),rim*.72+.2*flare);
       gl_FragColor=vec4(color,a*(layer<.5?1.:.52));
       #include <tonemapping_fragment>
