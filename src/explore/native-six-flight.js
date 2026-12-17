@@ -1,3 +1,4 @@
+import { createNativeEffect as oceanicaArc } from '../celestial-observers/kep-icegiant/native.mjs';
 import { openNativeStudy as iceGiantStudy } from '../celestial-observers/bin-icegiant/index.js';
 import { openNativeStudy as beltStudy } from '../celestial-observers/ori-belt/index.js';
 import { openNativeStudy as lavaStudy } from '../celestial-observers/arr-lava/index.mjs';
@@ -12,6 +13,7 @@ import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-ca
 import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
 
 const targets = new Map([
+  ['kep-icegiant', ['kepler-oceanica', oceanicaArc, '窄环弧掩光对照', null]],
   ['bin-icegiant', ['cygnus-binary', iceGiant, '双星照明对照', iceGiantStudy]],
   ['ori-belt', ['ancient-gate', orionBelt, '冰岩反照率对照', beltStudy]],
   ['arr-lava', ['arrakis-dune', lavaWorld, '短波热辐射对照', lavaStudy]],
@@ -68,6 +70,7 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
       reading ? String(reading.label ?? scope.config[2]) : scope.config[2] + ' · 飞行主景';
     if (status.textContent !== label) status.textContent = label;
     launch.textContent = open ? '关闭实景观测 [G]' : '开始实景观测 [G]';
+    instrument.hidden = typeof scope.config[3] !== "function";
     toggle.hidden = !open;
     pause.hidden = !open;
     timeline.style.display = open ? 'flex' : 'none';
