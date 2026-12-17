@@ -843,18 +843,24 @@
       "id": "vegad-i",
       "lane": "nearby",
       "system": "vega",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:vegad-i"
+      ],
+      "local_evidence_builds": [
+        "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd"
       ]
     },
     {
       "id": "vegad-ii",
       "lane": "nearby",
       "system": "vega",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:vegad-ii"
+      ],
+      "local_evidence_builds": [
+        "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd"
       ]
     },
     {
@@ -899,9 +905,12 @@
       "id": "carc-i",
       "lane": "heat-light",
       "system": "carina",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:carc-i"
+      ],
+      "local_evidence_builds": [
+        "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd"
       ]
     },
     {
@@ -920,27 +929,36 @@
       "id": "card-i",
       "lane": "heat-light",
       "system": "carina",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:card-i"
+      ],
+      "local_evidence_builds": [
+        "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd"
       ]
     },
     {
       "id": "card-ii",
       "lane": "heat-light",
       "system": "carina",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:card-ii"
+      ],
+      "local_evidence_builds": [
+        "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd"
       ]
     },
     {
       "id": "card-iii",
       "lane": "heat-light",
       "system": "carina",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:card-iii"
+      ],
+      "local_evidence_builds": [
+        "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd"
       ]
     },
     {
@@ -1287,9 +1305,12 @@
       "id": "dyson-ice-outpost",
       "lane": "fictional-zones",
       "system": "dyson-horizon",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:dyson-ice-outpost"
+      ],
+      "local_evidence_builds": [
+        "d5dce35e5d4469de0bbd55178cb3a9e177c2a023fa88d82e9c175e49a6712540"
       ]
     },
     {
@@ -1621,9 +1642,12 @@
       "id": "car-belt",
       "lane": "heat-light",
       "system": "carina-pillars",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:car-belt"
+      ],
+      "local_evidence_builds": [
+        "2b7ac3234c90a8549248796e2c0a983efae555099341c4b90aab4cdaa32c6372"
       ]
     },
     {
@@ -1678,36 +1702,48 @@
       "id": "car-toxic",
       "lane": "heat-light",
       "system": "carina-pillars",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:car-toxic"
+      ],
+      "local_evidence_builds": [
+        "d4f322f53db2c335327c7c35ce94c6de85b74260cefb2d2df49b516974c9d6d2"
       ]
     },
     {
       "id": "car-comet",
       "lane": "heat-light",
       "system": "carina-pillars",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:car-comet"
+      ],
+      "local_evidence_builds": [
+        "0231bfbe64efa238b2e74335109af74ccec817c316a10a8d300ccb1842cfff25"
       ]
     },
     {
       "id": "bh-belt",
       "lane": "extreme",
       "system": "gargantua-bh",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:bh-belt"
+      ],
+      "local_evidence_builds": [
+        "fbd857746651e592e9631e988a3db44a88e95b65d37f174e3a0b8e2f0e87211e"
       ]
     },
     {
       "id": "bh-lava",
       "lane": "extreme",
       "system": "gargantua-bh",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:bh-lava"
+      ],
+      "local_evidence_builds": [
+        "928e5394d52466a7018116b812e9b6cbc7353363a1c169b0421a304b874af740"
       ]
     },
     {
@@ -1930,9 +1966,12 @@
       "id": "bin-icegiant",
       "lane": "extreme",
       "system": "cygnus-binary",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:bin-icegiant"
+      ],
+      "local_evidence_builds": [
+        "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d"
       ]
     },
     {
@@ -1969,9 +2008,12 @@
       "id": "ori-belt",
       "lane": "fictional-zones",
       "system": "ancient-gate",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:ori-belt"
+      ],
+      "local_evidence_builds": [
+        "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d"
       ]
     },
     {
@@ -2035,9 +2077,12 @@
       "id": "arr-lava",
       "lane": "nearby",
       "system": "arrakis-dune",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:arr-lava"
+      ],
+      "local_evidence_builds": [
+        "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d"
       ]
     },
     {
@@ -2161,9 +2206,12 @@
       "id": "vela-comet",
       "lane": "extreme",
       "system": "vela-pulsar",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:vela-comet"
+      ],
+      "local_evidence_builds": [
+        "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d"
       ]
     },
     {
@@ -2191,9 +2239,12 @@
       "id": "bet-carbon",
       "lane": "heat-light",
       "system": "betelgeuse-supergiant",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:bet-carbon"
+      ],
+      "local_evidence_builds": [
+        "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d"
       ]
     },
     {
@@ -2296,9 +2347,12 @@
       "id": "kep-gas-moon",
       "lane": "heat-light",
       "system": "kepler-oceanica",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:kep-gas-moon"
+      ],
+      "local_evidence_builds": [
+        "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d"
       ]
     },
     {
