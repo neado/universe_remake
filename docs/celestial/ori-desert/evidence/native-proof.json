@@ -1,0 +1,159 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "ori-desert",
+  "sourceCommit": "956dbfee741e0af9514fdf3014c24dd757d4468f1914d9606ccd5bc104bcd3d0",
+  "build": "1ef3a38f4249c3eec473efdfab180bbbbb9c93941c2a7c0ffcac9988ede245c7",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "d625b95f9bf05e149408077880e5e43e2876302f2689b3f98741f378a6a11e20"
+    }
+  },
+  "routes": {
+    "deep-approach:ori-desert": {
+      "kind": "flight-scene",
+      "entry": "猎户座远古星门 (ancient-gate) → G → 古沙遗迹内星（点名称）→ G，现有 Explore 主飞行画布与巡飞相机原位装载目标地表。",
+      "exit": "点击“返回飞行并接管”返回 chase；重进后使用 Escape 也退出。",
+      "reset": "关闭实景后 G 重开复位为覆沙，另从邻居返回本星全新进入再重验。",
+      "neighbor": "同系统的 ori-moon 经过同样的 G 目录路径；其巡飞生效，而古沙 rendererState 为空，未串线。",
+      "focus": "两次打开都将键盘焦点放在 compare，返回飞行和 Escape 将焦点还给 CANVAS。",
+      "report": {
+        "file": "replay-report.json",
+        "sha256": "464e4eb326c3faa2ab27dcff14bb616911cf8a39a5d047b17e0e8374920494ca"
+      },
+      "change": {
+        "action": "22% 巡飞机位锁定，点击切换实景对照：从覆沙切为雅丹裸岩；比较同一块地表，排除 HUD、飞船和天空。before/after 是当前模型的平均覆沙厚度（参考半径的百分比）。",
+        "channel": "main-renderer",
+        "before": 2.3043,
+        "after": 0.18434
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-guide.png",
+      "sha256": "6b1e475deaf8ebe54e8a7dc40ccc5bd498c1b551c0719035282173b6e2af6ef7",
+      "caption": "G：古沙遗迹内星所在的猎户座目录",
+      "route": "deep-approach:ori-desert",
+      "build": "1ef3a38f4249c3eec473efdfab180bbbbb9c93941c2a7c0ffcac9988ede245c7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/02-tour-entry.png",
+      "sha256": "f4186ff83ea14882cbeeca9f50c9a38e027b7a1362998d61ae90c3c201d2133e",
+      "caption": "由条目进入古沙遗迹：原生巡飞、观测未打开",
+      "route": "deep-approach:ori-desert",
+      "build": "1ef3a38f4249c3eec473efdfab180bbbbb9c93941c2a7c0ffcac9988ede245c7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/03-cover-forward.png",
+      "sha256": "80810dbe78da3a09f16b5993d33ba3ace51e8a51f2c49dac3752c2b607428efd",
+      "caption": "22% 机位 · 沙层覆盖的风蚀脊",
+      "route": "deep-approach:ori-desert",
+      "build": "1ef3a38f4249c3eec473efdfab180bbbbb9c93941c2a7c0ffcac9988ede245c7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/04-rock-forward.png",
+      "sha256": "5b0baf2b0c3a0654315a07a59f609dc03912afbcf2104d9b9b6db943673ab03d",
+      "caption": "22% 同机位 · 剥去沙层后的暗色岩床",
+      "route": "deep-approach:ori-desert",
+      "build": "1ef3a38f4249c3eec473efdfab180bbbbb9c93941c2a7c0ffcac9988ede245c7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/05-cover-limb.png",
+      "sha256": "c27380f4f2ca7f525c002467dcb03e3ba04d5fc1c101657ec31c181128384477",
+      "caption": "49% 机位 · 斜掠视角的覆沙地形",
+      "route": "deep-approach:ori-desert",
+      "build": "1ef3a38f4249c3eec473efdfab180bbbbb9c93941c2a7c0ffcac9988ede245c7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/06-rock-limb.png",
+      "sha256": "86ed5b1583fdba55dcc2ad0483971eabb3074e547668324886079beb6c61b218",
+      "caption": "49% 同机位 · 露出的层状岩脊",
+      "route": "deep-approach:ori-desert",
+      "build": "1ef3a38f4249c3eec473efdfab180bbbbb9c93941c2a7c0ffcac9988ede245c7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/07-rock-departure.png",
+      "sha256": "0b0dbf868866bf643e5fe753d2112a14a17e81841ea00e1b5d48592b1bd04194",
+      "caption": "77% 机位 · 巡飞后段的古沙岩层",
+      "route": "deep-approach:ori-desert",
+      "build": "1ef3a38f4249c3eec473efdfab180bbbbb9c93941c2a7c0ffcac9988ede245c7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/08-resumed-flight.png",
+      "sha256": "45b9d329dd077835bcf6793b1657efb57c73089110bd89ab4ddabb308eb6e5bd",
+      "caption": "关闭实景并接管：手动 W 飞行",
+      "route": "deep-approach:ori-desert",
+      "build": "1ef3a38f4249c3eec473efdfab180bbbbb9c93941c2a7c0ffcac9988ede245c7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/09-neighbor.png",
+      "sha256": "bad50797b4f840222e310beed11852a5340cdca753e9130142971aae4eae1b1b",
+      "caption": "邻近天体对照：霜晶伴行卫星无本目标对照",
+      "route": "deep-approach:ori-desert",
+      "build": "1ef3a38f4249c3eec473efdfab180bbbbb9c93941c2a7c0ffcac9988ede245c7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "8f35fd6042365605d2b4ef02952373dc21428aa6f475968b0e3b7c18f621698d"
+  }
+}

@@ -1,0 +1,426 @@
+{
+  "sourceCommit": "956dbfee741e0af9514fdf3014c24dd757d4468f1914d9606ccd5bc104bcd3d0",
+  "route": "deep-approach:ori-desert",
+  "viewport": [
+    1120,
+    720
+  ],
+  "routeSteps": [
+    {
+      "label": "stock-system",
+      "system": "ancient-gate",
+      "id": null,
+      "dive": false,
+      "camera": "system",
+      "pos": [
+        -4.8,
+        -1.35,
+        25.5
+      ],
+      "hudHidden": true,
+      "readout": null,
+      "focus": "BODY"
+    },
+    {
+      "label": "entry",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "pos": [
+        819.8305303597674,
+        34.271512700907245,
+        -597.0403388674076
+      ],
+      "route": "deep-approach:ori-desert",
+      "hudHidden": false,
+      "readout": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "G-open",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "pos": [
+        829.6147198640443,
+        29.872671895984553,
+        -588.2798938087337
+      ],
+      "route": "deep-approach:ori-desert",
+      "hudHidden": false,
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 2.3043,
+        "minReliefPctR": -0.3533,
+        "maxReliefPctR": 8.2365,
+        "vertices": 32625,
+        "label": "古沙遗迹 · 雅丹风蚀地貌对照 / 沙层覆盖 · 模型平均覆沙厚度 2.30% R（虚构，垂向夸张）"
+      },
+      "held": "false",
+      "phase": "0.07586",
+      "focus": "compare"
+    },
+    {
+      "label": "22-covered",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "pos": [
+        839.702633193688,
+        20.083203211675233,
+        -615.6642909057017
+      ],
+      "route": "deep-approach:ori-desert",
+      "hudHidden": false,
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 2.3043,
+        "minReliefPctR": -0.3533,
+        "maxReliefPctR": 8.2365,
+        "vertices": 32625,
+        "label": "古沙遗迹 · 雅丹风蚀地貌对照 / 沙层覆盖 · 模型平均覆沙厚度 2.30% R（虚构，垂向夸张）"
+      },
+      "held": "true",
+      "phase": "0.22000",
+      "pose": "[836.769092,23.193511,-607.234266,-0.121016,-0.312921,-0.002991,0.942033,40]",
+      "focus": "scrub"
+    },
+    {
+      "label": "22-exposed",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "pos": [
+        839.702633193688,
+        20.083203211675233,
+        -615.6642909057017
+      ],
+      "route": "deep-approach:ori-desert",
+      "hudHidden": false,
+      "readout": {
+        "mode": 1,
+        "meanMantlePctR": 0.18434,
+        "minReliefPctR": -2.6855,
+        "maxReliefPctR": 6.5442,
+        "vertices": 32625,
+        "label": "古沙遗迹 · 雅丹风蚀地貌对照 / 风蚀露岩 · 模型平均覆沙厚度 0.18% R（虚构，垂向夸张）"
+      },
+      "held": "true",
+      "phase": "0.22000",
+      "pose": "[836.769092,23.193511,-607.234266,-0.121016,-0.312921,-0.002991,0.942033,40]",
+      "focus": "compare"
+    },
+    {
+      "label": "22-return-cover",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "pos": [
+        839.702633193688,
+        20.083203211675233,
+        -615.6642909057017
+      ],
+      "route": "deep-approach:ori-desert",
+      "hudHidden": false,
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 2.3043,
+        "minReliefPctR": -0.3533,
+        "maxReliefPctR": 8.2365,
+        "vertices": 32625,
+        "label": "古沙遗迹 · 雅丹风蚀地貌对照 / 沙层覆盖 · 模型平均覆沙厚度 2.30% R（虚构，垂向夸张）"
+      },
+      "held": "true",
+      "phase": "0.22000",
+      "pose": "[836.769092,23.193511,-607.234266,-0.121016,-0.312921,-0.002991,0.942033,40]",
+      "focus": "compare"
+    },
+    {
+      "label": "49-covered",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "pos": [
+        861.4900205089128,
+        19.90992371524796,
+        -653.9442698950787
+      ],
+      "route": "deep-approach:ori-desert",
+      "hudHidden": false,
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 2.3043,
+        "minReliefPctR": -0.3533,
+        "maxReliefPctR": 8.2365,
+        "vertices": 32625,
+        "label": "古沙遗迹 · 雅丹风蚀地貌对照 / 沙层覆盖 · 模型平均覆沙厚度 2.30% R（虚构，垂向夸张）"
+      },
+      "held": "true",
+      "phase": "0.49000",
+      "pose": "[852.223152,19.606273,-652.106354,0.067017,-0.841068,-0.044313,0.53493,40]",
+      "focus": "scrub"
+    },
+    {
+      "label": "49-exposed",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "pos": [
+        861.4900205089128,
+        19.90992371524796,
+        -653.9442698950787
+      ],
+      "route": "deep-approach:ori-desert",
+      "hudHidden": false,
+      "readout": {
+        "mode": 1,
+        "meanMantlePctR": 0.18434,
+        "minReliefPctR": -2.6855,
+        "maxReliefPctR": 6.5442,
+        "vertices": 32625,
+        "label": "古沙遗迹 · 雅丹风蚀地貌对照 / 风蚀露岩 · 模型平均覆沙厚度 0.18% R（虚构，垂向夸张）"
+      },
+      "held": "true",
+      "phase": "0.49000",
+      "pose": "[852.223152,19.606273,-652.106354,0.067017,-0.841068,-0.044313,0.53493,40]",
+      "focus": "compare"
+    },
+    {
+      "label": "77-exposed",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "pos": [
+        894.6526757938154,
+        35.27192291121818,
+        -640.9356715029962
+      ],
+      "route": "deep-approach:ori-desert",
+      "hudHidden": false,
+      "readout": {
+        "mode": 1,
+        "meanMantlePctR": 0.18434,
+        "minReliefPctR": -2.6855,
+        "maxReliefPctR": 6.5442,
+        "vertices": 32625,
+        "label": "古沙遗迹 · 雅丹风蚀地貌对照 / 风蚀露岩 · 模型平均覆沙厚度 0.18% R（虚构，垂向夸张）"
+      },
+      "held": "true",
+      "phase": "0.77000",
+      "pose": "[891.881413,33.141009,-649.717716,-0.183131,0.963146,0.062254,0.186913,40]",
+      "focus": "scrub"
+    },
+    {
+      "label": "closed-by-button",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "pos": [
+        894.6526757938154,
+        35.27192291121818,
+        -640.9356715029962
+      ],
+      "route": "deep-approach:ori-desert",
+      "hudHidden": false,
+      "readout": null,
+      "held": "true",
+      "phase": "0.77000",
+      "pose": "[891.881413,33.141009,-649.717716,-0.183131,0.963146,0.062254,0.186913,40]",
+      "focus": "CANVAS"
+    },
+    {
+      "label": "G-reopen-reset",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "pos": [
+        894.6526757938154,
+        35.27192291121818,
+        -640.9356715029962
+      ],
+      "route": "deep-approach:ori-desert",
+      "hudHidden": false,
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 2.3043,
+        "minReliefPctR": -0.3533,
+        "maxReliefPctR": 8.2365,
+        "vertices": 32625,
+        "label": "古沙遗迹 · 雅丹风蚀地貌对照 / 沙层覆盖 · 模型平均覆沙厚度 2.30% R（虚构，垂向夸张）"
+      },
+      "held": "true",
+      "phase": "0.77000",
+      "pose": "[891.881413,33.141009,-649.717716,-0.183131,0.963146,0.062254,0.186913,40]",
+      "focus": "compare"
+    },
+    {
+      "label": "return-to-flight",
+      "system": "ancient-gate",
+      "id": null,
+      "dive": false,
+      "camera": "chase",
+      "pos": [
+        899.3569485882632,
+        36.04009892318112,
+        -630.0180385294191
+      ],
+      "route": "",
+      "hudHidden": true,
+      "readout": null,
+      "held": "false",
+      "phase": "0.78547",
+      "focus": "CANVAS"
+    },
+    {
+      "label": "W-manual-flight",
+      "system": "ancient-gate",
+      "id": null,
+      "dive": false,
+      "camera": "chase",
+      "pos": [
+        899.59564288037,
+        36.018391764432515,
+        -629.4421490893493
+      ],
+      "route": "",
+      "hudHidden": true,
+      "readout": null,
+      "held": "false",
+      "phase": "0.78547",
+      "focus": "CANVAS"
+    },
+    {
+      "label": "neighbor",
+      "system": "ancient-gate",
+      "id": "ori-moon",
+      "dive": true,
+      "camera": "cruise",
+      "pos": [
+        1791.6336460226196,
+        21.916775541968768,
+        730.9354721014342
+      ],
+      "route": "",
+      "hudHidden": true,
+      "readout": null,
+      "held": "false",
+      "phase": "0.78547",
+      "focus": "BODY"
+    },
+    {
+      "label": "neighbor-exit",
+      "system": "ancient-gate",
+      "id": null,
+      "dive": false,
+      "camera": "chase",
+      "pos": [
+        1779.1615103041215,
+        19.908015557043328,
+        736.2182485784051
+      ],
+      "route": "",
+      "hudHidden": true,
+      "readout": null,
+      "held": "false",
+      "phase": "0.78547",
+      "focus": "BODY"
+    },
+    {
+      "label": "fresh-entry-reset",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "pos": [
+        848.3953495083849,
+        30.26020213633554,
+        -524.1082857602046
+      ],
+      "route": "deep-approach:ori-desert",
+      "hudHidden": false,
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 2.3043,
+        "minReliefPctR": -0.3533,
+        "maxReliefPctR": 8.2365,
+        "vertices": 32625,
+        "label": "古沙遗迹 · 雅丹风蚀地貌对照 / 沙层覆盖 · 模型平均覆沙厚度 2.30% R（虚构，垂向夸张）"
+      },
+      "held": "false",
+      "phase": "0.04218",
+      "focus": "compare"
+    },
+    {
+      "label": "Escape-returns",
+      "system": "ancient-gate",
+      "id": null,
+      "dive": false,
+      "camera": "chase",
+      "pos": [
+        849.5717841626636,
+        30.135380363790272,
+        -520.7031703032211
+      ],
+      "route": "",
+      "hudHidden": true,
+      "readout": null,
+      "held": "false",
+      "phase": "0.04218",
+      "focus": "CANVAS"
+    }
+  ],
+  "errors": [],
+  "pixelProof": {
+    "roiXYXYExclusive": [
+      580,
+      287,
+      1060,
+      650
+    ],
+    "pixels": 174240,
+    "metric": "Mean absolute 8-bit sRGB channel change, original full-viewport PNGs; background-noise and round-trip use the same mask.",
+    "meanRGBBefore": [
+      197.8958,
+      158.4978,
+      116.4043
+    ],
+    "meanRGBAfter": [
+      158.6749,
+      110.8108,
+      82.4424
+    ],
+    "meanAbsoluteChange": 45.18574,
+    "noOpNoise": 0.01112,
+    "roundTripResidual": 0.0115,
+    "changedPixelFractionAbove8": 0.835882,
+    "samePose": true,
+    "reason": "The ROI lies wholly within the illuminated right-hand terrain, below the HUD and above the lower caption; star gate, animation, ship and controls left out.",
+    "before": {
+      "file": "frames/03-cover-forward.png",
+      "sha256": "80810dbe78da3a09f16b5993d33ba3ace51e8a51f2c49dac3752c2b607428efd"
+    },
+    "after": {
+      "file": "frames/04-rock-forward.png",
+      "sha256": "5b0baf2b0c3a0654315a07a59f609dc03912afbcf2104d9b9b6db943673ab03d"
+    },
+    "noOp": {
+      "file": "controls/noise.png",
+      "sha256": "a35dfa59f394971daeb42a18672598cd559d2ae0a2ba0a4c873866adef10fe4d"
+    },
+    "undo": {
+      "file": "controls/undo.png",
+      "sha256": "b317d071ea981b31bcd94b716c57a5c5c33b2f63671e48c0737f6077d70d685a"
+    }
+  },
+  "manualTakeoverDistanceWorldUnits": 0.62377
+}
