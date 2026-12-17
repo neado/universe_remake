@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "ori-icegiant",
+  "sourceCommit": "5a17af0988ae27b007867ece21803dab2754a0e5754d150af36f68f99f921627",
+  "build": "5db26fc31e0d0306447d4b436c101b4b855e2a18928c990359891c0484481c73",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "51767c1b3fbeec9851abbb07992445d5d91e125bd1f18ec3364790075fe7db1f"
+    }
+  },
+  "routes": {
+    "deep-approach:ori-icegiant": {
+      "kind": "flight-scene",
+      "entry": "进入 Explore ancient-gate，G 打开天体指南 → 深蓝带环冰巨星 → G 开启飞行主景，实际焦点在对照按钮。",
+      "exit": "Esc 退出巡飞，原生 HUD 隐藏，归还飞船；实测按 W 后船位变化。",
+      "reset": "四个机位各以 G 关闭、G 重开，实际 epoch 均复位 0 h。",
+      "neighbor": "同星系邻近目标 ori-ice 已实际选中；本目标飞行工具隐藏且无活动路线。",
+      "focus": "进入对照后 compare 获焦；G 收起和 Esc 接管后均验证 explore-canvas 获焦。",
+      "change": {
+        "action": "玩家定格后点击「切换实景对照」，改变原生行星球面着色器两组采样经度；同机位回切复位。",
+        "channel": "main-renderer",
+        "before": 0,
+        "after": 33.6
+      },
+      "report": {
+        "file": "route-report.json",
+        "sha256": "96016ce2cc5e505293ba30f843cf4781512dc564d4a38947d80724d9aa194263"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/15-a.png",
+      "sha256": "cca83a9567efa4c3768028fd4f1199d25cb9fd6888fc47b30edb2f674c0e4232",
+      "route": "deep-approach:ori-icegiant",
+      "build": "5db26fc31e0d0306447d4b436c101b4b855e2a18928c990359891c0484481c73",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞 15% · 巡飞全貌，暖白云珠横过北侧的暗蓝纬带；0 h 云迹原位"
+    },
+    {
+      "file": "frames/15-b.png",
+      "sha256": "cc647f68da9aaf3a4bad18990662e6c98277cdc46b0090067ad24a2a5cce5dbc",
+      "route": "deep-approach:ori-icegiant",
+      "build": "5db26fc31e0d0306447d4b436c101b4b855e2a18928c990359891c0484481c73",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞 15% · 巡飞全貌，暖白云珠横过北侧的暗蓝纬带；+16 h 两条云列相向漂移"
+    },
+    {
+      "file": "frames/37-a.png",
+      "sha256": "e01773a5de913178844a644ed716a5825bd6aba63edf57cf56628cf8cee43c03",
+      "route": "deep-approach:ori-icegiant",
+      "build": "5db26fc31e0d0306447d4b436c101b4b855e2a18928c990359891c0484481c73",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞 37% · 临近云顶，跟踪亮斑相对行星边缘的位置；0 h 云迹原位"
+    },
+    {
+      "file": "frames/37-b.png",
+      "sha256": "c3c1a780b83e44551a6c659e8cd5b4cc9615b407ef1b6fe89bc09dff8f16afdb",
+      "route": "deep-approach:ori-icegiant",
+      "build": "5db26fc31e0d0306447d4b436c101b4b855e2a18928c990359891c0484481c73",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞 37% · 临近云顶，跟踪亮斑相对行星边缘的位置；+16 h 两条云列相向漂移"
+    },
+    {
+      "file": "frames/59-a.png",
+      "sha256": "39bea5df87cb21a8210e012e2b3f0fb163833edf7ac87978b075319c2bf85024",
+      "route": "deep-approach:ori-icegiant",
+      "build": "5db26fc31e0d0306447d4b436c101b4b855e2a18928c990359891c0484481c73",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞 59% · 行星夜侧，观察微弱云迹相对明亮星环的位置；0 h 云迹原位"
+    },
+    {
+      "file": "frames/59-b.png",
+      "sha256": "f8a60f16f8465aec407422cfec6d8256a7e58af69c8c8e42ef859cafcb1fa459",
+      "route": "deep-approach:ori-icegiant",
+      "build": "5db26fc31e0d0306447d4b436c101b4b855e2a18928c990359891c0484481c73",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞 59% · 行星夜侧，观察微弱云迹相对明亮星环的位置；+16 h 两条云列相向漂移"
+    },
+    {
+      "file": "frames/82-a.png",
+      "sha256": "b1dd186402b871ff31034a3c7d85c1e64373275dcc445115483f813316b166a9",
+      "route": "deep-approach:ori-icegiant",
+      "build": "5db26fc31e0d0306447d4b436c101b4b855e2a18928c990359891c0484481c73",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞 82% · 后段夜侧机位，暗侧云列与极光同框；0 h 云迹原位"
+    },
+    {
+      "file": "frames/82-b.png",
+      "sha256": "f80cc91414063120d1c8ae05b3ddf60c7f6625285942355829cf33b4cb5fdac5",
+      "route": "deep-approach:ori-icegiant",
+      "build": "5db26fc31e0d0306447d4b436c101b4b855e2a18928c990359891c0484481c73",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞 82% · 后段夜侧机位，暗侧云列与极光同框；+16 h 两条云列相向漂移"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "3aa15589c211d4dcd7f750e47b4c18a1d4e50ee2a05e2c1c2589f34f46c24fa4"
+  }
+}

@@ -1,0 +1,94 @@
+[
+  {
+    "phase": 15,
+    "rect": [
+      839,
+      104,
+      1226,
+      373
+    ],
+    "area": 104103,
+    "effect": {
+      "pixels_over_8": 21569,
+      "max_8bit_delta": 208,
+      "mean_max_delta": 16.55216
+    },
+    "restored": {
+      "pixels_over_8": 0,
+      "max_8bit_delta": 0,
+      "mean_max_delta": 0.0
+    },
+    "beforeRgbSha256": "ba9ba1c369bc14387d0c2451694e94b1c8573538073befbe110c423806a561cf",
+    "afterRgbSha256": "798c7af8c80aa2ff5009b86c4b895bd13f77fe4f7f3a744613a61f02ae99bb1c",
+    "restoredRgbSha256": "ba9ba1c369bc14387d0c2451694e94b1c8573538073befbe110c423806a561cf"
+  },
+  {
+    "phase": 37,
+    "rect": [
+      1075,
+      204,
+      1240,
+      375
+    ],
+    "area": 28215,
+    "effect": {
+      "pixels_over_8": 13524,
+      "max_8bit_delta": 134,
+      "mean_max_delta": 19.3166
+    },
+    "restored": {
+      "pixels_over_8": 0,
+      "max_8bit_delta": 0,
+      "mean_max_delta": 0.0
+    },
+    "beforeRgbSha256": "1696eb3ccd80d723204bc4762b91c10721b5bf4a9af1970b05876a4730c5f6c6",
+    "afterRgbSha256": "6eb14cac53218ecf4f8679c3cd67b62bdcf1292e89fddcdf668a9a62e7e7657b",
+    "restoredRgbSha256": "1696eb3ccd80d723204bc4762b91c10721b5bf4a9af1970b05876a4730c5f6c6"
+  },
+  {
+    "phase": 59,
+    "rect": [
+      1140,
+      530,
+      1550,
+      858
+    ],
+    "area": 134480,
+    "effect": {
+      "pixels_over_8": 15522,
+      "max_8bit_delta": 43,
+      "mean_max_delta": 2.98552
+    },
+    "restored": {
+      "pixels_over_8": 0,
+      "max_8bit_delta": 0,
+      "mean_max_delta": 0.0
+    },
+    "beforeRgbSha256": "d200a8104d6471ad387d75ffb2c6a1e933df215072a6ed6b7313c84e107feb1c",
+    "afterRgbSha256": "529ebb71cefabf268a3493b91a0eecc8d401c88cf55b0783e56813ccd535bef9",
+    "restoredRgbSha256": "d200a8104d6471ad387d75ffb2c6a1e933df215072a6ed6b7313c84e107feb1c"
+  },
+  {
+    "phase": 82,
+    "rect": [
+      1185,
+      650,
+      1530,
+      860
+    ],
+    "area": 72450,
+    "effect": {
+      "pixels_over_8": 15939,
+      "max_8bit_delta": 47,
+      "mean_max_delta": 5.49596
+    },
+    "restored": {
+      "pixels_over_8": 0,
+      "max_8bit_delta": 0,
+      "mean_max_delta": 0.0
+    },
+    "beforeRgbSha256": "4ca17143e5e587d5928192ddf477c746a97421554047e9ea8867984823af3199",
+    "afterRgbSha256": "7ab99c1e733709ff2ee0cb1f9ac27c5e78abca04f99ffb95d8dbe7d327a2dc0f",
+    "restoredRgbSha256": "4ca17143e5e587d5928192ddf477c746a97421554047e9ea8867984823af3199"
+  }
+]
