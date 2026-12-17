@@ -14,4 +14,4 @@
 - 醒来或接到新的本项目工作时，先执行 `node tools/dot-coordination.mjs status`，再执行 `node tools/dot-coordination.mjs next --worker <你的固定ID> --slot <1–7>`。不能联网、读不到最新队列、未获得唯一领单分支时，只读，不改文件。
 - 用 `claim --worker <固定ID> --slot <1–7> --id <天体ID>` 原子认领。一个 ID 可以有多个入口，但只能一人认领。已有领取、正在做、本地验收、已合并或阻塞的任务不要抢。
 - 写入仅限该 ID 的专属目录。需改共享入口、渲染器、目录、验收或发布配置时，在交接中申请接线，不自行改；禁止自行推开发分支或 main、抢锁、删分支、合并或部署。
-- 交接前跑 `guard --worker <固定ID> --slot <1–7> --id <天体ID>`。观察/推演/虚构必须明示；每个原生入口须验证进入、观测和退出，每 ID 独立 8–16 张真实渲染。详见 [协作操作手册](coordination/README.md)。
+- 交接前跑 `guard --worker <固定ID> --slot <1–7> --id <天体ID>`。观察/推演/虚构必须明示；每个原生入口须验证进入、观测和退出，每 ID 独立 8–16 张同构建的原生全视口原图，组件图不能计入；观测窗与飞行主景分别验收。按[原生验收规范](coordination/NATIVE_ACCEPTANCE.md)核验。详见 [协作操作手册](coordination/README.md)。

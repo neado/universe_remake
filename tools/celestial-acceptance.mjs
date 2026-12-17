@@ -42,7 +42,7 @@ export function tallyAcceptance(catalog, evidence) {
     const screenshots = text(rec.sheet?.artifact) && frames.length >= 8 && frames.length <= 16 &&
       new Set(frames.map(f => f.sha256)).size === frames.length &&
       new Set(frames.map(f => f.caption)).size === frames.length &&
-      frames.every(f => sha(f.sha256) && text(f.caption) && ['game-capture','component-capture'].includes(f.origin));
+      frames.every(f => sha(f.sha256) && text(f.caption) && f.origin === 'game-capture');
     const accepted = provenance && acceptedRoutes.length === routes.length && screenshots;
     return {id, routes, acceptedRoutes, provenance, screenshots: screenshots ? frames.length : 0, status: accepted ? 'accepted' : (rec.progress ?? 'unreviewed'),
       reviewMode, artEvidence, system: atlasSystem ?? deepSector ?? 'telescope', note: rec.note ?? ''};
