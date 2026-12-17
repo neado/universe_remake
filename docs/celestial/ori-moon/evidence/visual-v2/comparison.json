@@ -1,0 +1,203 @@
+{
+  "pairs": [
+    {
+      "old": {
+        "file": "comparison/03-entrance.png",
+        "sha256": "fe4a6b3627ec2f5330043ea57b599ea7d93ea90c152ffa850053cb85d31b0179"
+      },
+      "new": {
+        "file": "03-entrance.png",
+        "sha256": "5e9b28c63317a450dc1b21fb54db4d869153163e35f3110b13b5a297af804831"
+      },
+      "oldBuild": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "newBuild": "83db7b2d533bf07c159cdab5a85b02a8a0e6dd39212c2989f6c76d79f6b34ce6",
+      "route": "deep-approach:ori-moon",
+      "mode": "E, 19°",
+      "preset": "perf, device scale 1, 1120×704, FOV 39°, ACESFilmicToneMapping exposure=1.0, unmodified local survey optics",
+      "phase": 0.1,
+      "rangeMoonRadii": 5.3567,
+      "oldOptics": {
+        "phase": 0.1,
+        "rangeR": 5.3567,
+        "center": [
+          1826.43877,
+          14.47396,
+          698.09432
+        ],
+        "pose": [
+          1810.470594,
+          19.89957,
+          695.026915,
+          -0.177256,
+          -0.746695,
+          -0.055952,
+          0.638668,
+          39
+        ]
+      },
+      "newOptics": {
+        "phase": 0.1,
+        "rangeR": 5.3567,
+        "center": [
+          1826.85411,
+          14.49058,
+          697.77325
+        ],
+        "pose": [
+          1810.886318,
+          19.916196,
+          694.703837,
+          -0.177252,
+          -0.746735,
+          -0.055963,
+          0.638621,
+          39
+        ]
+      },
+      "actualCentreInCameraSpaceOld": [
+        -1.2642208902846619e-05,
+        -0.12068734066226128,
+        -17.14102328050465
+      ],
+      "actualCentreInCameraSpaceNew": [
+        -4.095488840505368e-06,
+        -0.12070851692919593,
+        -17.14101703150844
+      ],
+      "cameraRelativeCentreDifferenceWorldUnits": 2.3675528690162934e-05
+    },
+    {
+      "old": {
+        "file": "comparison/04-mid.png",
+        "sha256": "6d922e84a551f801882284ca2ca2900a1db81ab8e9889fe807f4eca1253488c8"
+      },
+      "new": {
+        "file": "04-mid.png",
+        "sha256": "e20c0caffe72aa74bfb12b18d876c17aa88a212afb1cbb2118199337d89d4a9e"
+      },
+      "oldBuild": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "newBuild": "83db7b2d533bf07c159cdab5a85b02a8a0e6dd39212c2989f6c76d79f6b34ce6",
+      "route": "deep-approach:ori-moon",
+      "mode": "E, 19°",
+      "preset": "perf, device scale 1, 1120×704, FOV 39°, ACESFilmicToneMapping exposure=1.0, unmodified local survey optics",
+      "phase": 0.28,
+      "rangeMoonRadii": 3.9389,
+      "oldOptics": {
+        "phase": 0.28,
+        "rangeR": 3.9389,
+        "center": [
+          1826.43877,
+          14.47396,
+          698.09432
+        ],
+        "pose": [
+          1815.082136,
+          18.471556,
+          701.824626,
+          -0.153566,
+          -0.571722,
+          -0.047906,
+          0.804522,
+          39
+        ]
+      },
+      "newOptics": {
+        "phase": 0.28,
+        "rangeR": 3.9389,
+        "center": [
+          1826.85411,
+          14.49058,
+          697.77325
+        ],
+        "pose": [
+          1815.497007,
+          18.488183,
+          701.502127,
+          -0.153563,
+          -0.571773,
+          -0.047916,
+          0.804486,
+          39
+        ]
+      },
+      "actualCentreInCameraSpaceOld": [
+        1.243019160312997e-05,
+        -0.203740540092884,
+        -12.60267445613948
+      ],
+      "actualCentreInCameraSpaceNew": [
+        -6.978067013108102e-08,
+        -0.2037407969336842,
+        -12.602680212478086
+      ],
+      "cameraRelativeCentreDifferenceWorldUnits": 1.3764109421728078e-05
+    },
+    {
+      "old": {
+        "file": "comparison/05-close.png",
+        "sha256": "dc073111cfa80926c63103ff20109d279a9277f94f5e451400581f74210c7908"
+      },
+      "new": {
+        "file": "05-close.png",
+        "sha256": "041ba9c26f7c2678673ede4a8085ea758a9c60878a9e6c5cf6576869ca6626f1"
+      },
+      "oldBuild": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "newBuild": "83db7b2d533bf07c159cdab5a85b02a8a0e6dd39212c2989f6c76d79f6b34ce6",
+      "route": "deep-approach:ori-moon",
+      "mode": "E, 19°",
+      "preset": "perf, device scale 1, 1120×704, FOV 39°, ACESFilmicToneMapping exposure=1.0, unmodified local survey optics",
+      "phase": 0.5,
+      "rangeMoonRadii": 2.96,
+      "oldOptics": {
+        "phase": 0.5,
+        "rangeR": 2.96,
+        "center": [
+          1826.43877,
+          14.47396,
+          698.09432
+        ],
+        "pose": [
+          1820.869577,
+          16.3455,
+          705.524008,
+          -0.086989,
+          -0.316608,
+          -0.052924,
+          0.943075,
+          39
+        ]
+      },
+      "newOptics": {
+        "phase": 0.5,
+        "rangeR": 2.96,
+        "center": [
+          1826.85411,
+          14.49058,
+          697.77325
+        ],
+        "pose": [
+          1821.283983,
+          16.362126,
+          705.202237,
+          -0.086986,
+          -0.316668,
+          -0.052929,
+          0.943055,
+          39
+        ]
+      },
+      "actualCentreInCameraSpaceOld": [
+        1.0642723142773036e-05,
+        1.3867956414337357e-06,
+        -9.472000964126515
+      ],
+      "actualCentreInCameraSpaceNew": [
+        -4.713223177965631e-06,
+        -1.5955728080996323e-06,
+        -9.47200210050677
+      ],
+      "cameraRelativeCentreDifferenceWorldUnits": 1.5684099242853025e-05
+    }
+  ],
+  "registration": "Same target-fixed camera path, position, framing, FOV, slider phase, light, native renderer exposure and quality. Planet and ship are travelling, so absolute galactic translations are reported, not treated as invariant. No image registration, resizing, cropping or post-processing on originals."
+}

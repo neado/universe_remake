@@ -35,3 +35,6 @@ sha256sum dist/atlas-drift.html dist/explore/atlas-explore.html
 ```
 
 独立浏览器（配置真实中英文字体，隔离输出与缓存；共享机器需先取得完整游戏浏览器许可），用候选中的 `tools/celestial-tests/ori-moon/capture.py`，参数依次为冻结目录、空输出目录、`--chromium <可执行程序>`。复跑不能使用测试 API 改变游戏状态。提交者只读取原生状态/相机，使用实际 G、Esc、W、点击与滑动条键盘控制。
+
+## #55 原生画面返工
+上一版证据保留。新的实际主景、三组原生同机位对比、同一坑壁的双向阴影测量、未剪断飞行原片和冻结复跑清单在[独立 V2 证据索引](evidence/visual-v2/README.md)。候选，待协调员独立复核和接线。

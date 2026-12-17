@@ -27,6 +27,10 @@ def count(f):
  s=luma(f)[295:423,340:715];return dict(xyxy=[340,295,715,423],sampleCount=s.size,p99=round(float(np.percentile(s,99)),3),over245Pct=round(float(np.mean(s>=245)*100),4))
 report={'build':r['build'],'sourceCommit':a.source,'route':r['route'],'kind':'flight-scene','units':'8-bit display-code luminance (.2126R+.7152G+.0722B); half-open bounds on original 1120×704 viewport, no scientific radiance claim','frames':[art(before),art(after)],'action':'19° east lamp to 19° west via player compare button, held native 39% camera; same mesh, albedo and renderer ACES exposure 1.0.','innerScarp':inner,'outerFaceOfSameWall':outer,'skyControl':control,'fixedComparison':q,'basinRange':{f:count(f) for f in [before,after]},'interactions':r['checks']}
 dump('measurements.json',report)
+# The movie run records the boot/setup PNGs in a scratch directory, not in the scientific frame set.
+# Keep all continuous video timestamps/poses but do not leave dangling scratch-frame references.
+if 'frames' in video:
+ video.pop('frames');video['file']='flythrough.mp4';video['scope']='Uncut native compositor stream only; setup navigation was not included in the requested flight segment.';dump('video-report.json',video)
 pairs=[]
 for key in ['03-entrance.png','04-mid.png','05-close.png']:
  x=next(f for f in old['frames'] if f['file']==key);y=next(f for f in r['frames'] if f['file']==key)

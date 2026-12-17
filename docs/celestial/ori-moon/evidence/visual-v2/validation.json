@@ -1,0 +1,9 @@
+{
+  "id": "ori-moon",
+  "build": "83db7b2d533bf07c159cdab5a85b02a8a0e6dd39212c2989f6c76d79f6b34ce6",
+  "frames": 10,
+  "routes": [
+    "deep-approach:ori-moon"
+  ],
+  "verified": "files-and-structure-only; independent live replay still required"
+}

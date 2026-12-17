@@ -1,0 +1,256 @@
+{
+  "route": "deep-approach:ori-moon",
+  "products": {
+    "atlas-drift.html": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1",
+    "explore/atlas-explore.html": "c08fba30233363d4ea47ca294ff09b740ef2afe9789457363b3db97eb0b2ccea"
+  },
+  "frames": [
+    {
+      "file": "01-guide.png",
+      "caption": "正式 G 导览：在远古星门星系选择霜晶伴行卫星",
+      "sha256": "15ace557ca402e71035f30e8d1865712c514903c604e998f650f864e2f6fdede",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": false,
+        "id": null,
+        "sys": "ancient-gate",
+        "cam": "system",
+        "pos": {
+          "x": -4.8,
+          "y": -1.4,
+          "z": 25.5
+        },
+        "focus": "BODY"
+      }
+    },
+    {
+      "file": "02-approach.png",
+      "caption": "启动巡飞，尚未替换灰岩卫星原生材质",
+      "sha256": "5a9c14a7bd6cba910e306655c2c7435826ade065bf29468d97ee30670fce4f40",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1816.1,
+          "y": 20.5,
+          "z": 715.9
+        },
+        "focus": "explore-canvas"
+      }
+    },
+    {
+      "file": "03-entrance.png",
+      "caption": "东灯 10% · 巡飞入口全貌，斜视盆地及坑缘",
+      "sha256": "fe4a6b3627ec2f5330043ea57b599ea7d93ea90c152ffa850053cb85d31b0179",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1813.2,
+          "y": 20.3,
+          "z": 717.4
+        },
+        "focus": "scrub",
+        "optics": {
+          "phase": 0.1,
+          "rangeR": 5.3567,
+          "center": [
+            1826.43877,
+            14.47396,
+            698.09432
+          ],
+          "pose": [
+            1810.470594,
+            19.89957,
+            695.026915,
+            -0.177256,
+            -0.746695,
+            -0.055952,
+            0.638668,
+            39
+          ]
+        },
+        "shipCamera": [
+          1810.064578,
+          24.573348,
+          722.950306,
+          -0.168158,
+          -0.306897,
+          -0.074449,
+          0.933806,
+          40
+        ],
+        "lamp": [
+          0.3982036846231901,
+          0.081359338731475,
+          0.9136818284029141
+        ]
+      }
+    },
+    {
+      "file": "04-mid.png",
+      "caption": "东灯 28% · 大坡面与坍塌缺口，中距横掠",
+      "sha256": "6d922e84a551f801882284ca2ca2900a1db81ab8e9889fe807f4eca1253488c8",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1825.4,
+          "y": 16.3,
+          "z": 710.6
+        },
+        "focus": "scrub",
+        "optics": {
+          "phase": 0.28,
+          "rangeR": 3.9389,
+          "center": [
+            1826.43877,
+            14.47396,
+            698.09432
+          ],
+          "pose": [
+            1815.082136,
+            18.471556,
+            701.824626,
+            -0.153566,
+            -0.571722,
+            -0.047906,
+            0.804522,
+            39
+          ]
+        },
+        "shipCamera": [
+          1818.841282,
+          18.694129,
+          713.667464,
+          -0.083052,
+          -0.434963,
+          -0.069535,
+          0.89391,
+          40
+        ],
+        "lamp": [
+          0.3982036846231901,
+          0.081359338731475,
+          0.9136818284029141
+        ]
+      }
+    },
+    {
+      "file": "05-close.png",
+      "caption": "东灯 50% · 最近点，台地、中央山体和低洼薄霜",
+      "sha256": "dc073111cfa80926c63103ff20109d279a9277f94f5e451400581f74210c7908",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1835,
+          "y": 16.4,
+          "z": 709.3
+        },
+        "focus": "scrub",
+        "optics": {
+          "phase": 0.5,
+          "rangeR": 2.96,
+          "center": [
+            1826.43877,
+            14.47396,
+            698.09432
+          ],
+          "pose": [
+            1820.869577,
+            16.3455,
+            705.524008,
+            -0.086989,
+            -0.316608,
+            -0.052924,
+            0.943075,
+            39
+          ]
+        },
+        "shipCamera": [
+          1827.548235,
+          15.314779,
+          707.980193,
+          0.060873,
+          -0.607589,
+          0.166043,
+          0.774313,
+          40
+        ],
+        "lamp": [
+          0.3982036846231901,
+          0.081359338731475,
+          0.9136818284029141
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "entry": {
+      "active": true,
+      "id": "ori-moon",
+      "sys": "ancient-gate",
+      "cam": "cruise",
+      "pos": {
+        "x": 1829.7,
+        "y": 23.5,
+        "z": 709.9
+      },
+      "focus": "explore-canvas"
+    },
+    "launchFocus": "compare"
+  },
+  "pageErrors": [],
+  "glErrors": [],
+  "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+  "browser": "138.0.7204.0",
+  "ok": true
+}
