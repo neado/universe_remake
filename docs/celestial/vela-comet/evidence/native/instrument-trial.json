@@ -1,0 +1,36 @@
+{
+  "id": "vela-comet",
+  "route": "deep-approach:vela-comet",
+  "category": "native-instrument",
+  "action": "固定测角仪机位：8U → 12U",
+  "before": [
+    "31.6°",
+    "8 U"
+  ],
+  "after": [
+    "41.3°",
+    "12 U"
+  ],
+  "caseReport": {},
+  "pixelDelta": {
+    "viewport": [
+      1600,
+      900
+    ],
+    "region": [
+      200,
+      180,
+      1200,
+      720
+    ],
+    "meanChannelDiff": [
+      0.3284388888888889,
+      0.3264740740740741,
+      0.27942407407407405
+    ],
+    "pixelsOver16": 2752,
+    "samplePixels": 540000
+  },
+  "focus": "instrument",
+  "errors": []
+}

@@ -1,0 +1,561 @@
+{
+  "id": "vela-comet",
+  "sys": "vela-pulsar",
+  "entry": {
+    "route": "deep-approach:vela-comet",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "id": "vela-comet",
+      "mode": 0,
+      "label": "双尾合成",
+      "ionGain": 1,
+      "dustGain": 1,
+      "ventGain": 1,
+      "grains": 7600,
+      "nucleusTriangles": 34608,
+      "filamentTriangles": 22108
+    },
+    "status": "双尾合成"
+  },
+  "frames": [
+    {
+      "phase": 12,
+      "before": {
+        "route": "deep-approach:vela-comet",
+        "mode": "0",
+        "phase": "0.12000",
+        "active": "scrub",
+        "camera": [
+          1257.22551,
+          33.241149,
+          1092.614704,
+          -0.058841,
+          0.436129,
+          0.031071,
+          0.897421,
+          40
+        ],
+        "measured": {
+          "id": "vela-comet",
+          "mode": 0,
+          "label": "双尾合成",
+          "ionGain": 1,
+          "dustGain": 1,
+          "ventGain": 1,
+          "grains": 7600,
+          "nucleusTriangles": 34608,
+          "filamentTriangles": 22108
+        },
+        "status": "双尾合成"
+      },
+      "after": {
+        "route": "deep-approach:vela-comet",
+        "mode": "1",
+        "phase": "0.12000",
+        "active": "compare",
+        "camera": [
+          1257.22551,
+          33.241149,
+          1092.614704,
+          -0.058841,
+          0.436129,
+          0.031071,
+          0.897421,
+          40
+        ],
+        "measured": {
+          "id": "vela-comet",
+          "mode": 1,
+          "label": "离子流",
+          "ionGain": 2.65,
+          "dustGain": 0,
+          "ventGain": 1.65,
+          "grains": 0,
+          "nucleusTriangles": 34608,
+          "filamentTriangles": 15452
+        },
+        "status": "离子流"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          13.305375925925926,
+          9.008994444444445,
+          8.054864814814815
+        ],
+        "pixelsOver16": 122586,
+        "samplePixels": 540000
+      },
+      "pathA": "12-a.png",
+      "pathB": "12-b.png",
+      "flightA": {
+        "position": [
+          1249.6086202749048,
+          30.123328056835174,
+          1088.8052178957303
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1249.6086202749048,
+          30.123328056835174,
+          1088.8052178957303
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 32,
+      "before": {
+        "route": "deep-approach:vela-comet",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "scrub",
+        "camera": [
+          1192.268733,
+          24.124787,
+          1047.874148,
+          -0.041658,
+          0.415034,
+          0.016797,
+          0.908696,
+          40
+        ],
+        "measured": {
+          "id": "vela-comet",
+          "mode": 0,
+          "label": "双尾合成",
+          "ionGain": 1,
+          "dustGain": 1,
+          "ventGain": 1,
+          "grains": 7600,
+          "nucleusTriangles": 34608,
+          "filamentTriangles": 22108
+        },
+        "status": "双尾合成"
+      },
+      "after": {
+        "route": "deep-approach:vela-comet",
+        "mode": "1",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          1192.268733,
+          24.124787,
+          1047.874148,
+          -0.041658,
+          0.415034,
+          0.016797,
+          0.908696,
+          40
+        ],
+        "measured": {
+          "id": "vela-comet",
+          "mode": 1,
+          "label": "离子流",
+          "ionGain": 2.65,
+          "dustGain": 0,
+          "ventGain": 1.65,
+          "grains": 0,
+          "nucleusTriangles": 34608,
+          "filamentTriangles": 15452
+        },
+        "status": "离子流"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          16.971422222222223,
+          9.590603703703703,
+          12.437835185185186
+        ],
+        "pixelsOver16": 164528,
+        "samplePixels": 540000
+      },
+      "pathA": "32-a.png",
+      "pathB": "32-b.png",
+      "flightA": {
+        "position": [
+          1185.1336550843937,
+          22.124366797205763,
+          1042.6454791698793
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1185.1336550843937,
+          22.124366797205763,
+          1042.6454791698793
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 55,
+      "before": {
+        "route": "deep-approach:vela-comet",
+        "mode": "0",
+        "phase": "0.55000",
+        "active": "scrub",
+        "camera": [
+          1149.007676,
+          23.240016,
+          998.583944,
+          0.112403,
+          0.666194,
+          -0.004344,
+          0.737246,
+          40
+        ],
+        "measured": {
+          "id": "vela-comet",
+          "mode": 0,
+          "label": "双尾合成",
+          "ionGain": 1,
+          "dustGain": 1,
+          "ventGain": 1,
+          "grains": 7600,
+          "nucleusTriangles": 34608,
+          "filamentTriangles": 22108
+        },
+        "status": "双尾合成"
+      },
+      "after": {
+        "route": "deep-approach:vela-comet",
+        "mode": "1",
+        "phase": "0.55000",
+        "active": "compare",
+        "camera": [
+          1149.007676,
+          23.240016,
+          998.583944,
+          0.112403,
+          0.666194,
+          -0.004344,
+          0.737246,
+          40
+        ],
+        "measured": {
+          "id": "vela-comet",
+          "mode": 1,
+          "label": "离子流",
+          "ionGain": 2.65,
+          "dustGain": 0,
+          "ventGain": 1.65,
+          "grains": 0,
+          "nucleusTriangles": 34608,
+          "filamentTriangles": 15452
+        },
+        "status": "离子流"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          3.3768425925925927,
+          3.2453685185185184,
+          3.1372537037037036
+        ],
+        "pixelsOver16": 20849,
+        "samplePixels": 540000
+      },
+      "pathA": "55-a.png",
+      "pathB": "55-b.png",
+      "flightA": {
+        "position": [
+          1140.6740996005778,
+          24.604134091958183,
+          995.2762744831024
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1140.6740996005778,
+          24.604134091958183,
+          995.2762744831024
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 78,
+      "before": {
+        "route": "deep-approach:vela-comet",
+        "mode": "0",
+        "phase": "0.78000",
+        "active": "scrub",
+        "camera": [
+          1107.94306,
+          36.672573,
+          994.905211,
+          0.142812,
+          0.975579,
+          0.039258,
+          -0.162201,
+          40
+        ],
+        "measured": {
+          "id": "vela-comet",
+          "mode": 0,
+          "label": "双尾合成",
+          "ionGain": 1,
+          "dustGain": 1,
+          "ventGain": 1,
+          "grains": 7600,
+          "nucleusTriangles": 34608,
+          "filamentTriangles": 22108
+        },
+        "status": "双尾合成"
+      },
+      "after": {
+        "route": "deep-approach:vela-comet",
+        "mode": "1",
+        "phase": "0.78000",
+        "active": "compare",
+        "camera": [
+          1107.94306,
+          36.672573,
+          994.905211,
+          0.142812,
+          0.975579,
+          0.039258,
+          -0.162201,
+          40
+        ],
+        "measured": {
+          "id": "vela-comet",
+          "mode": 1,
+          "label": "离子流",
+          "ionGain": 2.65,
+          "dustGain": 0,
+          "ventGain": 1.65,
+          "grains": 0,
+          "nucleusTriangles": 34608,
+          "filamentTriangles": 15452
+        },
+        "status": "离子流"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          3.5439962962962963,
+          2.0145666666666666,
+          1.1405351851851853
+        ],
+        "pixelsOver16": 34163,
+        "samplePixels": 540000
+      },
+      "pathA": "78-a.png",
+      "pathB": "78-b.png",
+      "flightA": {
+        "position": [
+          1100.9463957791588,
+          37.50388736358376,
+          1000.615342851755
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1100.9463957791588,
+          37.50388736358376,
+          1000.615342851755
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:vela-comet",
+    "mode": "0",
+    "phase": "0.78000",
+    "active": "compare",
+    "camera": [
+      1107.94306,
+      36.672573,
+      994.905211,
+      0.142812,
+      0.975579,
+      0.039258,
+      -0.162201,
+      40
+    ],
+    "measured": {
+      "id": "vela-comet",
+      "mode": 0,
+      "label": "双尾合成",
+      "ionGain": 1,
+      "dustGain": 1,
+      "ventGain": 1,
+      "grains": 7600,
+      "nucleusTriangles": 34608,
+      "filamentTriangles": 22108
+    },
+    "status": "双尾合成"
+  },
+  "flight0": {
+    "sys": "vela-pulsar",
+    "id": "vela-comet",
+    "active": true,
+    "flight": {
+      "position": [
+        1100.9463957791588,
+        37.50388736358376,
+        1000.615342851755
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "vela-pulsar",
+    "id": "vela-comet",
+    "active": true,
+    "flight": {
+      "position": [
+        1098.6417936328285,
+        38.04773384256701,
+        1002.3218558937381
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "vela-pulsar",
+    "id": "vela-comet",
+    "active": false,
+    "flight": {
+      "position": [
+        1095.9943548656736,
+        38.64278385127608,
+        1004.472648051803
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "vela-pulsar",
+    "id": "vela-comet",
+    "active": false,
+    "flight": {
+      "position": [
+        1092.3965385958284,
+        39.1292562355715,
+        1007.6892405770017
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.79500",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "vela-lava",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.79500",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": []
+}

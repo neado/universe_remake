@@ -1,0 +1,205 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-lava",
+  "sourceCommit": "214e9504c8e01d590f2cec94f488f67b65452652943efce8720bf0787d2a80a5",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "routes": {
+    "deep-approach:arr-lava": {
+      "kind": "flight-scene",
+      "entry": "Explore 主画面按 G，目录天体，近轨中按 G 开原生主景操作",
+      "exit": "按 Esc 退出巡飞回到飞船；W 接管，见 trial 的位置差",
+      "reset": "G 关闭再按 G，默认模式 0",
+      "neighbor": "同系统实际点击 arr-desert，没有目标主景控制或残留路线",
+      "focus": "打开时焦点为切换实景对照，退出回到 Explore 全视口画布",
+      "report": {
+        "file": "trial.json",
+        "sha256": "af31bbbc7be04078202adea576396c561176f6939ce5917a42ff18899709477a"
+      },
+      "change": {
+        "action": "在同一停住的巡飞机位按「切换实景对照」；trial 有实际渲染状态与中心区域差值",
+        "channel": "main-renderer",
+        "before": "3e94780439d1c0d1a8cdb8409ee093999a7f839cbc5a9b8282b42fa1a821b4dc",
+        "after": "f579681c93616d990e372a6aab5cd09564ca9c02e4ed7342eeef6feafb906387"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-reference.png",
+      "sha256": "e519148791d5f6b9a6a3e4ddd81dbda97b72819e39126d322b9ca6cc8da5a9dc",
+      "caption": "机位 12% · 炽沙 · 凝壳与熔池 · 模式 0",
+      "route": "deep-approach:arr-lava",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "01-comparison.png",
+      "sha256": "81ae52c4ff94adc5697897267c13767dd64034a5e72205d37e7c33bd04a6465c",
+      "caption": "机位 12% · 炽沙 · 2 μm 热对照 · 模式 1",
+      "route": "deep-approach:arr-lava",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "02-reference.png",
+      "sha256": "11d7b6ce1f042f416db494c51aad1f0044d6c4d5f111779442a4487540b83a68",
+      "caption": "机位 33% · 炽沙 · 凝壳与熔池 · 模式 0",
+      "route": "deep-approach:arr-lava",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "02-comparison.png",
+      "sha256": "3ffa6cb88ce5b3274d24741266a4afe1d858e2a0dd7416167c4529f8be47068c",
+      "caption": "机位 33% · 炽沙 · 2 μm 热对照 · 模式 1",
+      "route": "deep-approach:arr-lava",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "03-reference.png",
+      "sha256": "277fb9f7b5c745219c3adb3b98c3bc12c56d31f13ba81725e16c4cf8a638b1f4",
+      "caption": "机位 56% · 炽沙 · 凝壳与熔池 · 模式 0",
+      "route": "deep-approach:arr-lava",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "03-comparison.png",
+      "sha256": "24e125ba316d9f8823ea04ff468dc8ab1d6bccc7065c51d3b2b464d2dc373754",
+      "caption": "机位 56% · 炽沙 · 2 μm 热对照 · 模式 1",
+      "route": "deep-approach:arr-lava",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "04-reference.png",
+      "sha256": "76e407fc7091bff904c67e78d0ab206cc306db2832b95ea608e9519b41d25319",
+      "caption": "机位 78% · 炽沙 · 凝壳与熔池 · 模式 0",
+      "route": "deep-approach:arr-lava",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "04-comparison.png",
+      "sha256": "79700250f1fb1f1b14fe67e07bc87f41daea290be4dab39bb9c721a9af2c9599",
+      "caption": "机位 78% · 炽沙 · 2 μm 热对照 · 模式 1",
+      "route": "deep-approach:arr-lava",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "instrument-after.png",
+      "sha256": "8f93450dbb506336913b171b7fc93ab956440c4066fb8fb2fca61e77da3b1c5d",
+      "caption": "原生观测仪 · 操作后 · 同一机位与取样点对比 2 与 4.5 μm，再操作热阈",
+      "route": "deep-approach:arr-lava",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "instrument-renderer"
+    },
+    {
+      "file": "instrument-before.png",
+      "sha256": "4f15324dcbe7542287ed5816b920399b88426776c47d8ed262735bde84a6f5e0",
+      "caption": "原生观测仪 · 操作前 · 同一机位与取样点对比 2 与 4.5 μm，再操作热阈",
+      "route": "deep-approach:arr-lava",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "instrument-renderer"
+    },
+    {
+      "file": "instrument-threshold.png",
+      "sha256": "970d14104ed05a4b15fb97d400c3f0456d4b29700bcaa750c3b836bf8686ce20",
+      "caption": "原生观测仪 · 热阈 · 同一机位与取样点对比 2 与 4.5 μm，再操作热阈",
+      "route": "deep-approach:arr-lava",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "instrument-renderer"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "2953eabb121c356a8e186a78ea6a52d132392bdc325f321d108404b5a9aee85d"
+  },
+  "instrumentChecks": {
+    "deep-approach:arr-lava": {
+      "channel": "instrument-renderer",
+      "report": {
+        "file": "instrument-trial.json",
+        "sha256": "e59afbc90173dd0ded6a55e077ca1a53e2e40a50eab66733e866509d58de4f9f"
+      }
+    }
+  }
+}

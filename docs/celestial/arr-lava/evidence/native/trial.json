@@ -1,0 +1,582 @@
+{
+  "id": "arr-lava",
+  "sys": "arrakis-dune",
+  "entry": {
+    "route": "deep-approach:arr-lava",
+    "mode": "0",
+    "phase": "0.03056",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "id": "arr-lava",
+      "mode": 0,
+      "label": "炽沙 · 凝壳与熔池",
+      "channel": "main-renderer",
+      "visible": true,
+      "draws": 0,
+      "drawnMode": null,
+      "vertexCount": 32625,
+      "heatGain": 1,
+      "peakK": 2445,
+      "hotFraction": 0.0927
+    },
+    "status": "炽沙 · 凝壳与熔池"
+  },
+  "frames": [
+    {
+      "phase": 12,
+      "before": {
+        "route": "deep-approach:arr-lava",
+        "mode": "0",
+        "phase": "0.12000",
+        "active": "scrub",
+        "camera": [
+          -583.390736,
+          30.096847,
+          92.725124,
+          -0.016874,
+          0.957809,
+          0.139245,
+          0.250854,
+          40
+        ],
+        "measured": {
+          "id": "arr-lava",
+          "mode": 0,
+          "label": "炽沙 · 凝壳与熔池",
+          "channel": "main-renderer",
+          "visible": true,
+          "draws": 6,
+          "drawnMode": 0,
+          "vertexCount": 32625,
+          "heatGain": 1,
+          "peakK": 2445,
+          "hotFraction": 0.0927
+        },
+        "status": "炽沙 · 凝壳与熔池"
+      },
+      "after": {
+        "route": "deep-approach:arr-lava",
+        "mode": "1",
+        "phase": "0.12000",
+        "active": "compare",
+        "camera": [
+          -583.390736,
+          30.096847,
+          92.725124,
+          -0.016874,
+          0.957809,
+          0.139245,
+          0.250854,
+          40
+        ],
+        "measured": {
+          "id": "arr-lava",
+          "mode": 1,
+          "label": "炽沙 · 2 μm 热对照",
+          "channel": "main-renderer",
+          "visible": true,
+          "draws": 16,
+          "drawnMode": 0,
+          "vertexCount": 32625,
+          "heatGain": 1.32,
+          "peakK": 2445,
+          "hotFraction": 0.0927
+        },
+        "status": "炽沙 · 2 μm 热对照"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          27.201975925925925,
+          21.047535185185186,
+          22.391085185185187
+        ],
+        "pixelsOver16": 253452,
+        "samplePixels": 540000
+      },
+      "pathA": "12-a.png",
+      "pathB": "12-b.png",
+      "flightA": {
+        "position": [
+          -587.0833532802665,
+          27.055193296512904,
+          99.98084014960273
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -587.0833532802665,
+          27.055193296512904,
+          99.98084014960273
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 33,
+      "before": {
+        "route": "deep-approach:arr-lava",
+        "mode": "0",
+        "phase": "0.33000",
+        "active": "scrub",
+        "camera": [
+          -589.187273,
+          26.457978,
+          127.6788,
+          -0.040317,
+          0.849993,
+          0.241865,
+          0.466249,
+          40
+        ],
+        "measured": {
+          "id": "arr-lava",
+          "mode": 0,
+          "label": "炽沙 · 凝壳与熔池",
+          "channel": "main-renderer",
+          "visible": true,
+          "draws": 2,
+          "drawnMode": 0,
+          "vertexCount": 32625,
+          "heatGain": 1,
+          "peakK": 2445,
+          "hotFraction": 0.0927
+        },
+        "status": "炽沙 · 凝壳与熔池"
+      },
+      "after": {
+        "route": "deep-approach:arr-lava",
+        "mode": "1",
+        "phase": "0.33000",
+        "active": "compare",
+        "camera": [
+          -589.187273,
+          26.457978,
+          127.6788,
+          -0.040317,
+          0.849993,
+          0.241865,
+          0.466249,
+          40
+        ],
+        "measured": {
+          "id": "arr-lava",
+          "mode": 1,
+          "label": "炽沙 · 2 μm 热对照",
+          "channel": "main-renderer",
+          "visible": true,
+          "draws": 13,
+          "drawnMode": 0,
+          "vertexCount": 32625,
+          "heatGain": 1.32,
+          "peakK": 2445,
+          "hotFraction": 0.0927
+        },
+        "status": "炽沙 · 2 μm 热对照"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          12.05567037037037,
+          12.375296296296296,
+          15.310659259259259
+        ],
+        "pixelsOver16": 128597,
+        "samplePixels": 540000
+      },
+      "pathA": "33-a.png",
+      "pathB": "33-b.png",
+      "flightA": {
+        "position": [
+          -593.3479988094291,
+          22.57876995248305,
+          134.24938604129468
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -593.3479988094291,
+          22.57876995248305,
+          134.24938604129468
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 56,
+      "before": {
+        "route": "deep-approach:arr-lava",
+        "mode": "0",
+        "phase": "0.56000",
+        "active": "scrub",
+        "camera": [
+          -607.184956,
+          13.363758,
+          143.776872,
+          0.069611,
+          0.453522,
+          -0.196656,
+          0.866486,
+          40
+        ],
+        "measured": {
+          "id": "arr-lava",
+          "mode": 0,
+          "label": "炽沙 · 凝壳与熔池",
+          "channel": "main-renderer",
+          "visible": true,
+          "draws": 5,
+          "drawnMode": 0,
+          "vertexCount": 32625,
+          "heatGain": 1,
+          "peakK": 2445,
+          "hotFraction": 0.0927
+        },
+        "status": "炽沙 · 凝壳与熔池"
+      },
+      "after": {
+        "route": "deep-approach:arr-lava",
+        "mode": "1",
+        "phase": "0.56000",
+        "active": "compare",
+        "camera": [
+          -607.184956,
+          13.363758,
+          143.776872,
+          0.069611,
+          0.453522,
+          -0.196656,
+          0.866486,
+          40
+        ],
+        "measured": {
+          "id": "arr-lava",
+          "mode": 1,
+          "label": "炽沙 · 2 μm 热对照",
+          "channel": "main-renderer",
+          "visible": true,
+          "draws": 19,
+          "drawnMode": 1,
+          "vertexCount": 32625,
+          "heatGain": 1.32,
+          "peakK": 2445,
+          "hotFraction": 0.0927
+        },
+        "status": "炽沙 · 2 μm 热对照"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          3.6443555555555553,
+          6.291414814814815,
+          8.84383888888889
+        ],
+        "pixelsOver16": 63868,
+        "samplePixels": 540000
+      },
+      "pathA": "56-a.png",
+      "pathB": "56-b.png",
+      "flightA": {
+        "position": [
+          -615.6555039971837,
+          15.284697672472296,
+          143.47304546905804
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -615.6555039971837,
+          15.284697672472296,
+          143.47304546905804
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 78,
+      "before": {
+        "route": "deep-approach:arr-lava",
+        "mode": "0",
+        "phase": "0.78000",
+        "active": "scrub",
+        "camera": [
+          -636.775351,
+          26.394318,
+          136.14308,
+          0.00819,
+          -0.075537,
+          -0.164235,
+          0.983491,
+          40
+        ],
+        "measured": {
+          "id": "arr-lava",
+          "mode": 0,
+          "label": "炽沙 · 凝壳与熔池",
+          "channel": "main-renderer",
+          "visible": true,
+          "draws": 4,
+          "drawnMode": 0,
+          "vertexCount": 32625,
+          "heatGain": 1,
+          "peakK": 2445,
+          "hotFraction": 0.0927
+        },
+        "status": "炽沙 · 凝壳与熔池"
+      },
+      "after": {
+        "route": "deep-approach:arr-lava",
+        "mode": "1",
+        "phase": "0.78000",
+        "active": "compare",
+        "camera": [
+          -636.775351,
+          26.394318,
+          136.14308,
+          0.00819,
+          -0.075537,
+          -0.164235,
+          0.983491,
+          40
+        ],
+        "measured": {
+          "id": "arr-lava",
+          "mode": 1,
+          "label": "炽沙 · 2 μm 热对照",
+          "channel": "main-renderer",
+          "visible": true,
+          "draws": 17,
+          "drawnMode": 0,
+          "vertexCount": 32625,
+          "heatGain": 1.32,
+          "peakK": 2445,
+          "hotFraction": 0.0927
+        },
+        "status": "炽沙 · 2 μm 热对照"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          3.908375925925926,
+          3.483322222222222,
+          4.589135185185185
+        ],
+        "pixelsOver16": 43022,
+        "samplePixels": 540000
+      },
+      "pathA": "78-a.png",
+      "pathB": "78-b.png",
+      "flightA": {
+        "position": [
+          -640.3562225219041,
+          28.610023327425115,
+          128.54041565040433
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -640.3562225219041,
+          28.610023327425115,
+          128.54041565040433
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:arr-lava",
+    "mode": "0",
+    "phase": "0.78000",
+    "active": "compare",
+    "camera": [
+      -636.775351,
+      26.394318,
+      136.14308,
+      0.00819,
+      -0.075537,
+      -0.164235,
+      0.983491,
+      40
+    ],
+    "measured": {
+      "id": "arr-lava",
+      "mode": 0,
+      "label": "炽沙 · 凝壳与熔池",
+      "channel": "main-renderer",
+      "visible": true,
+      "draws": 0,
+      "drawnMode": null,
+      "vertexCount": 32625,
+      "heatGain": 1,
+      "peakK": 2445,
+      "hotFraction": 0.0927
+    },
+    "status": "炽沙 · 凝壳与熔池"
+  },
+  "flight0": {
+    "sys": "arrakis-dune",
+    "id": "arr-lava",
+    "active": true,
+    "flight": {
+      "position": [
+        -640.3562225219041,
+        28.610023327425115,
+        128.54041565040433
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "arrakis-dune",
+    "id": "arr-lava",
+    "active": true,
+    "flight": {
+      "position": [
+        -642.0231967441512,
+        29.07117179722049,
+        125.89631529061873
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "arrakis-dune",
+    "id": "arr-lava",
+    "active": false,
+    "flight": {
+      "position": [
+        -643.9118175638602,
+        29.519640495530496,
+        122.78115141835875
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "arrakis-dune",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        -646.6684009671892,
+        30.095224270262985,
+        118.13732816559215
+      ],
+      "velocity": [
+        -4.881985552100694,
+        4.638351080059509,
+        -8.29263331208949
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.79500",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "arr-desert",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.79500",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": []
+}
