@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "ori-ice",
+  "sourceCommit": "c9708a4ed1b21c981c09dfc217d8a448d613e85504acdf987f396a5568e327f7",
+  "build": "17a28ce25a5b3fad99d24cce2188d4c4d39ea712fdcfea1d7bf20091fe7d93bc",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "99c8468988d6b7f20d93e274fdb9c2a3736ef25699f9eb0c39f5dd00aa16a99a"
+    }
+  },
+  "routes": {
+    "deep-approach:ori-ice": {
+      "kind": "flight-scene",
+      "entry": "古星门系统 G → 欧罗巴 II → G，在真实飞行中打开对照。",
+      "exit": "Esc 结束巡飞并返回驾驶；手动方向输入后有位移。",
+      "reset": "经四个机位 A→B→A 后分别关闭/重开，回到压实冰筏。",
+      "neighbor": "转向同系统 ori-moon，旧目标开关和读值消失。",
+      "focus": "打开时焦点在对照按钮，Esc 恢复 explore-canvas。",
+      "change": {
+        "action": "定格 8% 机位切换冰盖张裂，测量 trial.json 所示 HUD 外同框 8 位显示亮度均值",
+        "channel": "main-renderer",
+        "before": 140.2201,
+        "after": 120.0488
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "ba0799b8880a8dea6aabf3831d6991f58c978829080d47e68d2a827c6747f9f8"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-packed.png",
+      "sha256": "37bbd06730e8d4b7a3a95b7fe32ffdb0ba4af8223fd4d5768d4dd6d240571dc8",
+      "caption": "巡航 8% · 压实冰面 · 固定机位冰筏与水面的主景对照",
+      "route": "deep-approach:ori-ice",
+      "build": "17a28ce25a5b3fad99d24cce2188d4c4d39ea712fdcfea1d7bf20091fe7d93bc",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "01-open.png",
+      "sha256": "f34c063451d8be6c72f7ed3e56c90e4fc10d6bf90e79cf16cef61a6f97e13b4b",
+      "caption": "巡航 8% · 张裂水道 · 固定机位冰筏与水面的主景对照",
+      "route": "deep-approach:ori-ice",
+      "build": "17a28ce25a5b3fad99d24cce2188d4c4d39ea712fdcfea1d7bf20091fe7d93bc",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "02-packed.png",
+      "sha256": "1957e1ca30e37159bfeeac7c50eefd7234c722049cbf864ccecee9a3cf66ca9b",
+      "caption": "巡航 32% · 压实冰面 · 固定机位冰筏与水面的主景对照",
+      "route": "deep-approach:ori-ice",
+      "build": "17a28ce25a5b3fad99d24cce2188d4c4d39ea712fdcfea1d7bf20091fe7d93bc",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "02-open.png",
+      "sha256": "6e48726a2f758e5396356147392a162f96ee320657216937d77f586a4ef6394d",
+      "caption": "巡航 32% · 张裂水道 · 固定机位冰筏与水面的主景对照",
+      "route": "deep-approach:ori-ice",
+      "build": "17a28ce25a5b3fad99d24cce2188d4c4d39ea712fdcfea1d7bf20091fe7d93bc",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "03-packed.png",
+      "sha256": "554acbe074d78a8cb9f7650e6b8d807cf6d3fa5f1195426cc2a703ab13f316ad",
+      "caption": "巡航 59% · 压实冰面 · 固定机位冰筏与水面的主景对照",
+      "route": "deep-approach:ori-ice",
+      "build": "17a28ce25a5b3fad99d24cce2188d4c4d39ea712fdcfea1d7bf20091fe7d93bc",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "03-open.png",
+      "sha256": "2dacbf2deb990491de91602664668d39dbf5a5c68453612eeca3801dd9999ed9",
+      "caption": "巡航 59% · 张裂水道 · 固定机位冰筏与水面的主景对照",
+      "route": "deep-approach:ori-ice",
+      "build": "17a28ce25a5b3fad99d24cce2188d4c4d39ea712fdcfea1d7bf20091fe7d93bc",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "04-packed.png",
+      "sha256": "062d1fd0f0a89215fb8c64af50e847947f39a2e3d185a58bc296a52ca891d123",
+      "caption": "巡航 86% · 压实冰面 · 固定机位冰筏与水面的主景对照",
+      "route": "deep-approach:ori-ice",
+      "build": "17a28ce25a5b3fad99d24cce2188d4c4d39ea712fdcfea1d7bf20091fe7d93bc",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "04-open.png",
+      "sha256": "fdccca4f28c9502f9c928d286b35763e6a9c87a4b861ccca1bc8e3d6346a9a28",
+      "caption": "巡航 86% · 张裂水道 · 固定机位冰筏与水面的主景对照",
+      "route": "deep-approach:ori-ice",
+      "build": "17a28ce25a5b3fad99d24cce2188d4c4d39ea712fdcfea1d7bf20091fe7d93bc",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "2a94bfa892177bf2052b6f21b2b15be7f924bc1b3cb2acbf55c6232bc94c78cb"
+  }
+}

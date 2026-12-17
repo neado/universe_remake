@@ -1,0 +1,640 @@
+{
+  "id": "ori-ice",
+  "sys": "ancient-gate",
+  "entry": {
+    "route": "deep-approach:ori-ice",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "plates": 481,
+      "angularReach": [
+        0.976,
+        0.976
+      ],
+      "label": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+    },
+    "status": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+  },
+  "frames": [
+    {
+      "phase": 8,
+      "before": {
+        "route": "deep-approach:ori-ice",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "scrub",
+        "camera": [
+          1778.951567,
+          33.918135,
+          601.757836,
+          -0.181711,
+          -0.656063,
+          -0.088731,
+          0.72711,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "plates": 481,
+          "angularReach": [
+            0.976,
+            0.976
+          ],
+          "label": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+        },
+        "status": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+      },
+      "after": {
+        "route": "deep-approach:ori-ice",
+        "mode": "1",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          1778.951567,
+          33.918135,
+          601.757836,
+          -0.181711,
+          -0.656063,
+          -0.088731,
+          0.72711,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "plates": 481,
+          "angularReach": [
+            0.69,
+            0.83
+          ],
+          "label": "推演 · 冰盖开度 / 张裂 · 深水道 · 481 块冰筏"
+        },
+        "status": "推演 · 冰盖开度 / 张裂 · 深水道 · 481 块冰筏"
+      },
+      "restore": {
+        "route": "deep-approach:ori-ice",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          1778.951567,
+          33.918135,
+          601.757836,
+          -0.181711,
+          -0.656063,
+          -0.088731,
+          0.72711,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "plates": 481,
+          "angularReach": [
+            0.976,
+            0.976
+          ],
+          "label": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+        },
+        "status": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+      },
+      "pathA": "01-packed.png",
+      "pathB": "01-open.png",
+      "control": "8-restored.png",
+      "flightA": {
+        "position": [
+          1783.7559383078249,
+          27.240826334809803,
+          598.9535421525561
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1783.7559383078249,
+          27.240826334809803,
+          598.9535421525561
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "controlNote": "恢复帧不计入 8 张证据；复跑 replay.mjs 可生成该帧"
+    },
+    {
+      "phase": 32,
+      "before": {
+        "route": "deep-approach:ori-ice",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "scrub",
+        "camera": [
+          1822.044247,
+          -8.778027,
+          589.512933,
+          -0.014235,
+          -0.766042,
+          0.15203,
+          0.624391,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "plates": 481,
+          "angularReach": [
+            0.976,
+            0.976
+          ],
+          "label": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+        },
+        "status": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+      },
+      "after": {
+        "route": "deep-approach:ori-ice",
+        "mode": "1",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          1822.044247,
+          -8.778027,
+          589.512933,
+          -0.014235,
+          -0.766042,
+          0.15203,
+          0.624391,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "plates": 481,
+          "angularReach": [
+            0.69,
+            0.83
+          ],
+          "label": "推演 · 冰盖开度 / 张裂 · 深水道 · 481 块冰筏"
+        },
+        "status": "推演 · 冰盖开度 / 张裂 · 深水道 · 481 块冰筏"
+      },
+      "restore": {
+        "route": "deep-approach:ori-ice",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          1822.044247,
+          -8.778027,
+          589.512933,
+          -0.014235,
+          -0.766042,
+          0.15203,
+          0.624391,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "plates": 481,
+          "angularReach": [
+            0.976,
+            0.976
+          ],
+          "label": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+        },
+        "status": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+      },
+      "pathA": "02-packed.png",
+      "pathB": "02-open.png",
+      "control": "32-restored.png",
+      "flightA": {
+        "position": [
+          1828.2935557504409,
+          -13.41590670576729,
+          585.6439901602934
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1828.2935557504409,
+          -13.41590670576729,
+          585.6439901602934
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "controlNote": "恢复帧不计入 8 张证据；复跑 replay.mjs 可生成该帧"
+    },
+    {
+      "phase": 59,
+      "before": {
+        "route": "deep-approach:ori-ice",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "scrub",
+        "camera": [
+          1861.889464,
+          -3.736072,
+          585.639975,
+          -0.253299,
+          0.894601,
+          -0.368143,
+          0.000516,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "plates": 481,
+          "angularReach": [
+            0.976,
+            0.976
+          ],
+          "label": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+        },
+        "status": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+      },
+      "after": {
+        "route": "deep-approach:ori-ice",
+        "mode": "1",
+        "phase": "0.59000",
+        "active": "compare",
+        "camera": [
+          1861.889464,
+          -3.736072,
+          585.639975,
+          -0.253299,
+          0.894601,
+          -0.368143,
+          0.000516,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "plates": 481,
+          "angularReach": [
+            0.69,
+            0.83
+          ],
+          "label": "推演 · 冰盖开度 / 张裂 · 深水道 · 481 块冰筏"
+        },
+        "status": "推演 · 冰盖开度 / 张裂 · 深水道 · 481 块冰筏"
+      },
+      "restore": {
+        "route": "deep-approach:ori-ice",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "compare",
+        "camera": [
+          1861.889464,
+          -3.736072,
+          585.639975,
+          -0.253299,
+          0.894601,
+          -0.368143,
+          0.000516,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "plates": 481,
+          "angularReach": [
+            0.976,
+            0.976
+          ],
+          "label": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+        },
+        "status": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+      },
+      "pathA": "03-packed.png",
+      "pathB": "03-open.png",
+      "control": "59-restored.png",
+      "flightA": {
+        "position": [
+          1867.7751580113902,
+          1.0624693908033576,
+          589.8666881667152
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1867.7751580113902,
+          1.0624693908033576,
+          589.8666881667152
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "controlNote": "恢复帧不计入 8 张证据；复跑 replay.mjs 可生成该帧"
+    },
+    {
+      "phase": 86,
+      "before": {
+        "route": "deep-approach:ori-ice",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "scrub",
+        "camera": [
+          1871.728253,
+          38.199519,
+          623.189688,
+          -0.190832,
+          0.728882,
+          -0.018326,
+          0.657251,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "plates": 481,
+          "angularReach": [
+            0.976,
+            0.976
+          ],
+          "label": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+        },
+        "status": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+      },
+      "after": {
+        "route": "deep-approach:ori-ice",
+        "mode": "1",
+        "phase": "0.86000",
+        "active": "compare",
+        "camera": [
+          1871.728253,
+          38.199519,
+          623.189688,
+          -0.190832,
+          0.728882,
+          -0.018326,
+          0.657251,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "plates": 481,
+          "angularReach": [
+            0.69,
+            0.83
+          ],
+          "label": "推演 · 冰盖开度 / 张裂 · 深水道 · 481 块冰筏"
+        },
+        "status": "推演 · 冰盖开度 / 张裂 · 深水道 · 481 块冰筏"
+      },
+      "restore": {
+        "route": "deep-approach:ori-ice",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "compare",
+        "camera": [
+          1871.728253,
+          38.199519,
+          623.189688,
+          -0.190832,
+          0.728882,
+          -0.018326,
+          0.657251,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "plates": 481,
+          "angularReach": [
+            0.976,
+            0.976
+          ],
+          "label": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+        },
+        "status": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+      },
+      "pathA": "04-packed.png",
+      "pathB": "04-open.png",
+      "control": "86-restored.png",
+      "flightA": {
+        "position": [
+          1866.6067998218791,
+          40.57251598494066,
+          629.7981751477575
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1866.6067998218791,
+          40.57251598494066,
+          629.7981751477575
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "controlNote": "恢复帧不计入 8 张证据；复跑 replay.mjs 可生成该帧"
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:ori-ice",
+    "mode": "0",
+    "phase": "0.87599",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "plates": 481,
+      "angularReach": [
+        0.976,
+        0.976
+      ],
+      "label": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+    },
+    "status": "推演 · 冰盖开度 / 压实 · 细冰缝 · 481 块冰筏"
+  },
+  "flight0": {
+    "sys": "ancient-gate",
+    "id": "ori-ice",
+    "active": true,
+    "flight": {
+      "position": [
+        1861.7816450989467,
+        42.73881579788433,
+        635.3733665843054
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "ancient-gate",
+    "id": "ori-ice",
+    "active": true,
+    "flight": {
+      "position": [
+        1859.3595258641508,
+        43.732175048023684,
+        637.9248068881457
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "ancient-gate",
+    "id": "ori-ice",
+    "active": false,
+    "flight": {
+      "position": [
+        1858.8310473768458,
+        43.71709373460052,
+        639.0302382809447
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "ancient-gate",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        1854.670358274156,
+        45.288121099655065,
+        643.5433340593214
+      ],
+      "velocity": [
+        -9.884565203025804,
+        5.10249520760552,
+        7.339414049139146
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "autoDisplacement": 3.655580912996788,
+  "manualDisplacement": 6.336205038964184,
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.88349",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "ori-moon",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.88349",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": [],
+  "measurements": {
+    "8": {
+      "xyxyExclusive": [
+        680,
+        305,
+        940,
+        488
+      ],
+      "pixels": 47580,
+      "maxChannelDeltaAbove12": 15868,
+      "brightnessDecreasedOver12": 10843,
+      "beforeMeanY": 140.2201,
+      "afterMeanY": 120.0488,
+      "restoredMaxError": 0,
+      "restoredOver12": 0,
+      "packedROIsha256": "40773af8de210e1ec2b0f6ecd51f0dde751c461c644a4984bcd47869bb8fe8a7",
+      "openedROIsha256": "63270f5a9dc032918a2dc19dc7296a340f3d12935119a2bbc4a83e6684103647"
+    },
+    "32": {
+      "xyxyExclusive": [
+        1000,
+        50,
+        1200,
+        195
+      ],
+      "pixels": 29000,
+      "maxChannelDeltaAbove12": 22017,
+      "brightnessDecreasedOver12": 16224,
+      "beforeMeanY": 130.42,
+      "afterMeanY": 94.2386,
+      "restoredMaxError": 0,
+      "restoredOver12": 0,
+      "packedROIsha256": "2813e86158524148ecfcf7e46e858c6643aa9014dcdc327307ecb77012dbc0e3",
+      "openedROIsha256": "dfe6e0a015711c289a5904b75d3882da916a3a0799990865aa94e18023f5fda4"
+    },
+    "59": {
+      "xyxyExclusive": [
+        1130,
+        415,
+        1490,
+        700
+      ],
+      "pixels": 102600,
+      "maxChannelDeltaAbove12": 30952,
+      "brightnessDecreasedOver12": 22422,
+      "beforeMeanY": 37.0923,
+      "afterMeanY": 31.5399,
+      "restoredMaxError": 0,
+      "restoredOver12": 0,
+      "packedROIsha256": "ccf76c50ab1a273b4b1d451956512101052c56a1645d0b38ed52a367b3479dca",
+      "openedROIsha256": "f7c2ddfc672546082f10a97a6ce1d1495d6697816edd07f78a6d8c16dd25e4cf"
+    },
+    "86": {
+      "xyxyExclusive": [
+        1050,
+        460,
+        1420,
+        700
+      ],
+      "pixels": 88800,
+      "maxChannelDeltaAbove12": 42100,
+      "brightnessDecreasedOver12": 33380,
+      "beforeMeanY": 47.3358,
+      "afterMeanY": 36.9171,
+      "restoredMaxError": 0,
+      "restoredOver12": 0,
+      "packedROIsha256": "5c195a88299ab57f6abcc1f91b4d77162c9171a0db44611fb3e4b9527d795ebd",
+      "openedROIsha256": "27c0852c3e1b3f85a723973fe3f7c0a3a435f5ce5d7ad8c2cb8fa06ab971c1b4"
+    }
+  }
+}
