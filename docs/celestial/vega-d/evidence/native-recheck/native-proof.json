@@ -1,0 +1,172 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "vega-d",
+  "sourceCommit": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "255986568707e6eb8cb5ea0be8e7b855b3cb2527a1500f6ac8061b18868f85fc"
+    }
+  },
+  "routes": {
+    "atlas-orbit:vega-d": {
+      "kind": "native-instrument",
+      "entry": "星图导航搜 vega-d → Vega d · 虚构外环巨行星 → 轨道 → 专属观察按钮",
+      "exit": "Esc 和组件退出键均回到近轨",
+      "reset": "G 打开原跃迁菜单，关闭后重开仪器恢复默认：+12°",
+      "focus": "两种退出均恢复到原发起按钮",
+      "neighbor": "Vega-M2 近轨只显示邻居入口，原目标按钮及原 dialog 均不可见",
+      "report": {
+        "file": "replay.json",
+        "sha256": "f191db54afc343ddd5f9c5c2a8bc238cdda22d69e7569aca85b3d5492a3fffab"
+      },
+      "change": {
+        "action": "同机位升高恒星仰角",
+        "channel": "instrument-renderer",
+        "before": "操作前原图是比较基线；撤销该操作后相对基线变化 0/190800 像素",
+        "after": "操作后相对基线变化 155351/190800 像素（任一 RGB 通道绝对变化 > 8）"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01.png",
+      "sha256": "7b103aea6a3f09c30ef1274076a2a331118225bcce4a060764f62edcc919beb1",
+      "caption": "真实近轨： Vega d · 环影",
+      "route": "atlas-orbit:vega-d",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "02.png",
+      "sha256": "0a9279ce230b995af42a11c2dba0a9af6bbb7fdfbbfcadbf3f08764b00ca6360",
+      "caption": "默认仰角环影",
+      "route": "atlas-orbit:vega-d",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "03.png",
+      "sha256": "0392a5ff8ed9e5ec79e23542caf4eb254129f114d5a6a49b8151ad9036bfc1a6",
+      "caption": "同机位升高恒星仰角",
+      "route": "atlas-orbit:vega-d",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "04.png",
+      "sha256": "7c0ae91854c363a16ffc8922101fd5e18f55402d89b956f45c9d87e032dfe780",
+      "caption": "Vega d · 虚构外环巨行星 · 机位 2 / 掠过环面",
+      "route": "atlas-orbit:vega-d",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "05.png",
+      "sha256": "57aa8f2a86e4e361a807925c2724fc11ab1dcc750601d90f304dc1643097ba01",
+      "caption": "Vega d · 虚构外环巨行星 · 机位 3 / 北极俯瞰",
+      "route": "atlas-orbit:vega-d",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "06.png",
+      "sha256": "d7a5a42599e4bd923969cd9943e49059f369207f12d624587bc53d75f33a9ffe",
+      "caption": "Vega d · 虚构外环巨行星 · 机位 4 / 云上日食",
+      "route": "atlas-orbit:vega-d",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "07.png",
+      "sha256": "9f096ea15231794dd8c30bb62a5583c659472890edd3691d79afaae3bfc9d2e0",
+      "caption": "Vega d · 虚构外环巨行星 · 机位 5 / 透光环隙",
+      "route": "atlas-orbit:vega-d",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "08.png",
+      "sha256": "c857b1aa7b708ef9fc9cca4107c89a7c957472af5ed14a58a6f579330ce537ec",
+      "caption": "Vega d · 虚构外环巨行星 · 机位 6 / 背光尘幕",
+      "route": "atlas-orbit:vega-d",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "09.png",
+      "sha256": "d37f761e7bd09a9c0861cd03c377e50b3b144e77a2c3acc7cdc03353fa48e371",
+      "caption": "Vega d · 虚构外环巨行星 · 机位 7 / 南极仰望",
+      "route": "atlas-orbit:vega-d",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "10.png",
+      "sha256": "0b2a6c054aca7834b71b0f07ce03eceaa71a7cb1f7d9ba184ed2a3e212ec7d3a",
+      "caption": "Vega d · 虚构外环巨行星 · 机位 8 / 淡金涡流",
+      "route": "atlas-orbit:vega-d",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "279a98d16819f703adbd3caaf0887337d8c607e2d748ea3d846070897cb6d966"
+  }
+}
