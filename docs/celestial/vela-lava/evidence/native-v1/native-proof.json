@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "vela-lava",
+  "sourceCommit": "6a37cb800b2e8528cbf2ff3d9e94f6c5f35b5911c807f73a8be570436dcf3d85",
+  "build": "32f5e5570fd0a2ea9a3c3706f28f58ad68234f55ea3690908a1bed4322a7ca02",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "bd68e9967e892d38becc2e070405eeee7a5428eebb9e899d21d27598a20640c8"
+    }
+  },
+  "routes": {
+    "deep-approach:vela-lava": {
+      "kind": "flight-scene",
+      "entry": "Production Explore: Vela system, G catalog, select 脉冲炙烤熔岩星 (vela-lava), G open. Visible comparison control receives focus.",
+      "exit": "Esc exits flight approach to canvas. Scripted flight traveled 9.8278 world units; after takeover, W produced total displacement 5.7739 world units.",
+      "reset": "After each fixed-phase pair G closes and G reopens; each new surface reports mode 0 (1 h). A second comparison also restores the original material before close.",
+      "neighbor": "G catalog after takeover, select vela-toxic; current target changed, Vela lava launcher/renderer readout absent.",
+      "focus": "Entry focuses compare, live player clicks compare/scrub, exit focuses explore-canvas; no direct scene writes in the capture.",
+      "report": {
+        "file": "trial.json",
+        "sha256": "1a981076aba04bc22e0a8c562b85c5cc220e1bfc18b76be3b2d6174159eda6a7"
+      },
+      "change": {
+        "action": "Repeated at four fixed flight camera/lighting states: click the real comparison control (1 h to 16 h); click again to restore. The native fragment shader narrows emitting cracks, and the vertex shader raises insulating infill. See same-ROI measurements.",
+        "channel": "main-renderer",
+        "before": 107.86199957894736,
+        "after": 84.15198573961219
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/9-a.png",
+      "sha256": "8b54ff0b37330fc12f300fcd4f7f7a16838ff98a3e352123029de1687042a4b7",
+      "caption": "09% approach | fresh 1 h | fissure aperture 100%",
+      "route": "deep-approach:vela-lava",
+      "build": "32f5e5570fd0a2ea9a3c3706f28f58ad68234f55ea3690908a1bed4322a7ca02",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/9-b.png",
+      "sha256": "58ec10c0c820ae961c2131e98ff6d5d0f1069916c80dc1119f3c6c703cc07ba3",
+      "caption": "09% approach | quenched 16 h | fissure aperture 21%",
+      "route": "deep-approach:vela-lava",
+      "build": "32f5e5570fd0a2ea9a3c3706f28f58ad68234f55ea3690908a1bed4322a7ca02",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/30-a.png",
+      "sha256": "b2ccdce26f5635eb5aa9c07c88156341c1699c5db812fd9075855ad012f04a67",
+      "caption": "30% approach | fresh 1 h | fissure aperture 100%",
+      "route": "deep-approach:vela-lava",
+      "build": "32f5e5570fd0a2ea9a3c3706f28f58ad68234f55ea3690908a1bed4322a7ca02",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/30-b.png",
+      "sha256": "f333ab89f6eea18a704cabbb2ea665b7819d516fe385c5633ebae89f3668ffb1",
+      "caption": "30% approach | quenched 16 h | fissure aperture 21%",
+      "route": "deep-approach:vela-lava",
+      "build": "32f5e5570fd0a2ea9a3c3706f28f58ad68234f55ea3690908a1bed4322a7ca02",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/56-a.png",
+      "sha256": "741a3f5c5d8c97bd4fb20da492d410447728170e1eebb4f73063f2a869ec5153",
+      "caption": "56% approach | fresh 1 h | fissure aperture 100%",
+      "route": "deep-approach:vela-lava",
+      "build": "32f5e5570fd0a2ea9a3c3706f28f58ad68234f55ea3690908a1bed4322a7ca02",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/56-b.png",
+      "sha256": "90e71f0ad845952a78f004e2f7ba0967ca28175ad9517c85ae0e3a7b497dc59e",
+      "caption": "56% approach | quenched 16 h | fissure aperture 21%",
+      "route": "deep-approach:vela-lava",
+      "build": "32f5e5570fd0a2ea9a3c3706f28f58ad68234f55ea3690908a1bed4322a7ca02",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/84-a.png",
+      "sha256": "9ee8f7b80c8d026c989a518e8242f0cde064dc2d52e48de28622712236df03fd",
+      "caption": "84% approach | fresh 1 h | fissure aperture 100%",
+      "route": "deep-approach:vela-lava",
+      "build": "32f5e5570fd0a2ea9a3c3706f28f58ad68234f55ea3690908a1bed4322a7ca02",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/84-b.png",
+      "sha256": "52fbec473f45849c6bc4072186eb17a8cc41a43e9f55ec37e3570257b55b79d4",
+      "caption": "84% approach | quenched 16 h | fissure aperture 21%",
+      "route": "deep-approach:vela-lava",
+      "build": "32f5e5570fd0a2ea9a3c3706f28f58ad68234f55ea3690908a1bed4322a7ca02",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "cec5e9cfabeff27d972883a272e8bb4170c4f8b249c8cbeb193bd8dfdbd639b5"
+  }
+}

@@ -1,0 +1,733 @@
+{
+  "id": "vela-lava",
+  "sys": "vela-pulsar",
+  "entry": {
+    "route": "deep-approach:vela-lava",
+    "mode": "0",
+    "phase": "0.02399",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "id": "vela-lava",
+      "mode": 0,
+      "channel": "main-renderer",
+      "coolingHours": 1,
+      "diffusionScaleM": 0.1073,
+      "apertureFactor": 1,
+      "vertices": 21809,
+      "draws": 0,
+      "drawnMode": null,
+      "label": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+    },
+    "status": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+  },
+  "frames": [
+    {
+      "phase": 9,
+      "before": {
+        "route": "deep-approach:vela-lava",
+        "mode": "0",
+        "phase": "0.09000",
+        "active": "scrub",
+        "camera": [
+          -1110.168986,
+          32.264476,
+          243.670999,
+          -0.026566,
+          0.939896,
+          0.13624,
+          0.311974,
+          40
+        ],
+        "measured": {
+          "id": "vela-lava",
+          "mode": 0,
+          "channel": "main-renderer",
+          "coolingHours": 1,
+          "diffusionScaleM": 0.1073,
+          "apertureFactor": 1,
+          "vertices": 21809,
+          "draws": 6,
+          "drawnMode": 0,
+          "label": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+        },
+        "status": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+      },
+      "after": {
+        "route": "deep-approach:vela-lava",
+        "mode": "1",
+        "phase": "0.09000",
+        "active": "compare",
+        "camera": [
+          -1110.168986,
+          32.264476,
+          243.670999,
+          -0.026566,
+          0.939896,
+          0.13624,
+          0.311974,
+          40
+        ],
+        "measured": {
+          "id": "vela-lava",
+          "mode": 1,
+          "channel": "main-renderer",
+          "coolingHours": 16,
+          "diffusionScaleM": 0.4293,
+          "apertureFactor": 0.21,
+          "vertices": 21809,
+          "draws": 20,
+          "drawnMode": 1,
+          "label": "裂壳回凝 · 冷却盖层 / 模型 16 h；扩散尺度 0.43 m"
+        },
+        "status": "裂壳回凝 · 冷却盖层 / 模型 16 h；扩散尺度 0.43 m"
+      },
+      "restore": {
+        "route": "deep-approach:vela-lava",
+        "mode": "0",
+        "phase": "0.09000",
+        "active": "compare",
+        "camera": [
+          -1110.168986,
+          32.264476,
+          243.670999,
+          -0.026566,
+          0.939896,
+          0.13624,
+          0.311974,
+          40
+        ],
+        "measured": {
+          "id": "vela-lava",
+          "mode": 0,
+          "channel": "main-renderer",
+          "coolingHours": 1,
+          "diffusionScaleM": 0.1073,
+          "apertureFactor": 1,
+          "vertices": 21809,
+          "draws": 32,
+          "drawnMode": 0,
+          "label": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+        },
+        "status": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+      },
+      "pathA": "9-a.png",
+      "pathB": "9-b.png",
+      "control": "9-restored.png",
+      "flightA": {
+        "position": [
+          -1114.9167044680307,
+          29.159449361599105,
+          250.255107309265
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -1114.9167044680307,
+          29.159449361599105,
+          250.255107309265
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 30,
+      "before": {
+        "route": "deep-approach:vela-lava",
+        "mode": "0",
+        "phase": "0.30000",
+        "active": "scrub",
+        "camera": [
+          -1122.976823,
+          27.180554,
+          281.092252,
+          -0.047095,
+          0.875838,
+          0.200016,
+          0.436672,
+          40
+        ],
+        "measured": {
+          "id": "vela-lava",
+          "mode": 0,
+          "channel": "main-renderer",
+          "coolingHours": 1,
+          "diffusionScaleM": 0.1073,
+          "apertureFactor": 1,
+          "vertices": 21809,
+          "draws": 6,
+          "drawnMode": 0,
+          "label": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+        },
+        "status": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+      },
+      "after": {
+        "route": "deep-approach:vela-lava",
+        "mode": "1",
+        "phase": "0.30000",
+        "active": "compare",
+        "camera": [
+          -1122.976823,
+          27.180554,
+          281.092252,
+          -0.047095,
+          0.875838,
+          0.200016,
+          0.436672,
+          40
+        ],
+        "measured": {
+          "id": "vela-lava",
+          "mode": 1,
+          "channel": "main-renderer",
+          "coolingHours": 16,
+          "diffusionScaleM": 0.4293,
+          "apertureFactor": 0.21,
+          "vertices": 21809,
+          "draws": 18,
+          "drawnMode": 1,
+          "label": "裂壳回凝 · 冷却盖层 / 模型 16 h；扩散尺度 0.43 m"
+        },
+        "status": "裂壳回凝 · 冷却盖层 / 模型 16 h；扩散尺度 0.43 m"
+      },
+      "restore": {
+        "route": "deep-approach:vela-lava",
+        "mode": "0",
+        "phase": "0.30000",
+        "active": "compare",
+        "camera": [
+          -1122.976823,
+          27.180554,
+          281.092252,
+          -0.047095,
+          0.875838,
+          0.200016,
+          0.436672,
+          40
+        ],
+        "measured": {
+          "id": "vela-lava",
+          "mode": 0,
+          "channel": "main-renderer",
+          "coolingHours": 1,
+          "diffusionScaleM": 0.1073,
+          "apertureFactor": 1,
+          "vertices": 21809,
+          "draws": 32,
+          "drawnMode": 0,
+          "label": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+        },
+        "status": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+      },
+      "pathA": "30-a.png",
+      "pathB": "30-b.png",
+      "control": "30-restored.png",
+      "flightA": {
+        "position": [
+          -1126.4895418225801,
+          24.27454462210099,
+          288.4914699085675
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -1126.4895418225801,
+          24.27454462210099,
+          288.4914699085675
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 56,
+      "before": {
+        "route": "deep-approach:vela-lava",
+        "mode": "0",
+        "phase": "0.56000",
+        "active": "scrub",
+        "camera": [
+          -1143.800142,
+          13.099362,
+          306.16014,
+          0.077789,
+          0.37715,
+          -0.195741,
+          0.901882,
+          40
+        ],
+        "measured": {
+          "id": "vela-lava",
+          "mode": 0,
+          "channel": "main-renderer",
+          "coolingHours": 1,
+          "diffusionScaleM": 0.1073,
+          "apertureFactor": 1,
+          "vertices": 21809,
+          "draws": 3,
+          "drawnMode": 0,
+          "label": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+        },
+        "status": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+      },
+      "after": {
+        "route": "deep-approach:vela-lava",
+        "mode": "1",
+        "phase": "0.56000",
+        "active": "compare",
+        "camera": [
+          -1143.800142,
+          13.099362,
+          306.16014,
+          0.077789,
+          0.37715,
+          -0.195741,
+          0.901882,
+          40
+        ],
+        "measured": {
+          "id": "vela-lava",
+          "mode": 1,
+          "channel": "main-renderer",
+          "coolingHours": 16,
+          "diffusionScaleM": 0.4293,
+          "apertureFactor": 0.21,
+          "vertices": 21809,
+          "draws": 19,
+          "drawnMode": 1,
+          "label": "裂壳回凝 · 冷却盖层 / 模型 16 h；扩散尺度 0.43 m"
+        },
+        "status": "裂壳回凝 · 冷却盖层 / 模型 16 h；扩散尺度 0.43 m"
+      },
+      "restore": {
+        "route": "deep-approach:vela-lava",
+        "mode": "0",
+        "phase": "0.56000",
+        "active": "compare",
+        "camera": [
+          -1143.800142,
+          13.099362,
+          306.16014,
+          0.077789,
+          0.37715,
+          -0.195741,
+          0.901882,
+          40
+        ],
+        "measured": {
+          "id": "vela-lava",
+          "mode": 0,
+          "channel": "main-renderer",
+          "coolingHours": 1,
+          "diffusionScaleM": 0.1073,
+          "apertureFactor": 1,
+          "vertices": 21809,
+          "draws": 33,
+          "drawnMode": 0,
+          "label": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+        },
+        "status": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+      },
+      "pathA": "56-a.png",
+      "pathB": "56-b.png",
+      "control": "56-restored.png",
+      "flightA": {
+        "position": [
+          -1152.1813147917615,
+          15.02051441621748,
+          304.8961718391662
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -1152.1813147917615,
+          15.02051441621748,
+          304.8961718391662
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 84,
+      "before": {
+        "route": "deep-approach:vela-lava",
+        "mode": "0",
+        "phase": "0.84000",
+        "active": "scrub",
+        "camera": [
+          -1179.915225,
+          32.250088,
+          288.554412,
+          -0.029622,
+          -0.333972,
+          -0.160869,
+          0.928282,
+          40
+        ],
+        "measured": {
+          "id": "vela-lava",
+          "mode": 0,
+          "channel": "main-renderer",
+          "coolingHours": 1,
+          "diffusionScaleM": 0.1073,
+          "apertureFactor": 1,
+          "vertices": 21809,
+          "draws": 6,
+          "drawnMode": 0,
+          "label": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+        },
+        "status": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+      },
+      "after": {
+        "route": "deep-approach:vela-lava",
+        "mode": "1",
+        "phase": "0.84000",
+        "active": "compare",
+        "camera": [
+          -1179.915225,
+          32.250088,
+          288.554412,
+          -0.029622,
+          -0.333972,
+          -0.160869,
+          0.928282,
+          40
+        ],
+        "measured": {
+          "id": "vela-lava",
+          "mode": 1,
+          "channel": "main-renderer",
+          "coolingHours": 16,
+          "diffusionScaleM": 0.4293,
+          "apertureFactor": 0.21,
+          "vertices": 21809,
+          "draws": 18,
+          "drawnMode": 1,
+          "label": "裂壳回凝 · 冷却盖层 / 模型 16 h；扩散尺度 0.43 m"
+        },
+        "status": "裂壳回凝 · 冷却盖层 / 模型 16 h；扩散尺度 0.43 m"
+      },
+      "restore": {
+        "route": "deep-approach:vela-lava",
+        "mode": "0",
+        "phase": "0.84000",
+        "active": "compare",
+        "camera": [
+          -1179.915225,
+          32.250088,
+          288.554412,
+          -0.029622,
+          -0.333972,
+          -0.160869,
+          0.928282,
+          40
+        ],
+        "measured": {
+          "id": "vela-lava",
+          "mode": 0,
+          "channel": "main-renderer",
+          "coolingHours": 1,
+          "diffusionScaleM": 0.1073,
+          "apertureFactor": 1,
+          "vertices": 21809,
+          "draws": 32,
+          "drawnMode": 0,
+          "label": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+        },
+        "status": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+      },
+      "pathA": "84-a.png",
+      "pathB": "84-b.png",
+      "control": "84-restored.png",
+      "flightA": {
+        "position": [
+          -1178.9393067399383,
+          33.93968960548297,
+          280.0853317640389
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -1178.9393067399383,
+          33.93968960548297,
+          280.0853317640389
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:vela-lava",
+    "mode": "0",
+    "phase": "0.85590",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "id": "vela-lava",
+      "mode": 0,
+      "channel": "main-renderer",
+      "coolingHours": 1,
+      "diffusionScaleM": 0.1073,
+      "apertureFactor": 1,
+      "vertices": 21809,
+      "draws": 1,
+      "drawnMode": 0,
+      "label": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+    },
+    "status": "裂壳回凝 · 新鲜熔流 / 模型 1 h；扩散尺度 0.11 m"
+  },
+  "flight0": {
+    "sys": "vela-pulsar",
+    "id": "vela-lava",
+    "active": true,
+    "flight": {
+      "position": [
+        -1180.347187369125,
+        35.06894384775087,
+        273.62679994548307
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "vela-pulsar",
+    "id": "vela-lava",
+    "active": true,
+    "flight": {
+      "position": [
+        -1181.3571820486181,
+        36.74821108321597,
+        263.9963694110572
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "vela-pulsar",
+    "id": "vela-lava",
+    "active": false,
+    "flight": {
+      "position": [
+        -1182.003151009713,
+        36.71280295278177,
+        262.5846825192043
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "vela-pulsar",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        -1183.628172552748,
+        37.01996938629705,
+        257.0527230502522
+      ],
+      "velocity": [
+        2.319700436065847,
+        3.165117400289814,
+        -9.895358931137565
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.87840",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "vela-toxic",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.87840",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": [],
+  "sourceCommit": "6a37cb800b2e8528cbf2ff3d9e94f6c5f35b5911c807f73a8be570436dcf3d85",
+  "build": "32f5e5570fd0a2ea9a3c3706f28f58ad68234f55ea3690908a1bed4322a7ca02",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "bd68e9967e892d38becc2e070405eeee7a5428eebb9e899d21d27598a20640c8"
+    }
+  },
+  "measurements": [
+    {
+      "phase": 9,
+      "roiXYWH": [
+        630,
+        245,
+        190,
+        95
+      ],
+      "unit": "8-bit framebuffer code values; RGB MAE is per channel; luma is Rec.709 weighting on sRGB bytes (not physical flux)",
+      "fresh": {
+        "file": "frames/9-a.png",
+        "sha256": "8b54ff0b37330fc12f300fcd4f7f7a16838ff98a3e352123029de1687042a4b7"
+      },
+      "quenched": {
+        "file": "frames/9-b.png",
+        "sha256": "58ec10c0c820ae961c2131e98ff6d5d0f1069916c80dc1119f3c6c703cc07ba3"
+      },
+      "restoredControl": {
+        "file": "controls/9-restored.png",
+        "sha256": "c88aecaf6c007540c9460d8f5ed7b3c1e16772e29585f7b5e90b31204f6fd817"
+      },
+      "mae": 21.864801477377654,
+      "restoreMAE": 0.0,
+      "yFresh": 107.86199957894736,
+      "yQuenched": 84.15198573961219,
+      "pixelsChangedAtLeast8": 10067,
+      "pixels": 18050
+    },
+    {
+      "phase": 30,
+      "roiXYWH": [
+        845,
+        365,
+        240,
+        260
+      ],
+      "unit": "8-bit framebuffer code values; RGB MAE is per channel; luma is Rec.709 weighting on sRGB bytes (not physical flux)",
+      "fresh": {
+        "file": "frames/30-a.png",
+        "sha256": "b2ccdce26f5635eb5aa9c07c88156341c1699c5db812fd9075855ad012f04a67"
+      },
+      "quenched": {
+        "file": "frames/30-b.png",
+        "sha256": "f333ab89f6eea18a704cabbb2ea665b7819d516fe385c5633ebae89f3668ffb1"
+      },
+      "restoredControl": {
+        "file": "controls/30-restored.png",
+        "sha256": "41afe176f4f60fab9708b02a6db8e255dec04b9d9e29aa197a4e0350f4792f5c"
+      },
+      "mae": 28.829508547008547,
+      "restoreMAE": 0.0,
+      "yFresh": 112.6139139551282,
+      "yQuenched": 80.87815519871796,
+      "pixelsChangedAtLeast8": 37740,
+      "pixels": 62400
+    },
+    {
+      "phase": 56,
+      "roiXYWH": [
+        870,
+        300,
+        270,
+        240
+      ],
+      "unit": "8-bit framebuffer code values; RGB MAE is per channel; luma is Rec.709 weighting on sRGB bytes (not physical flux)",
+      "fresh": {
+        "file": "frames/56-a.png",
+        "sha256": "741a3f5c5d8c97bd4fb20da492d410447728170e1eebb4f73063f2a869ec5153"
+      },
+      "quenched": {
+        "file": "frames/56-b.png",
+        "sha256": "90e71f0ad845952a78f004e2f7ba0967ca28175ad9517c85ae0e3a7b497dc59e"
+      },
+      "restoredControl": {
+        "file": "controls/56-restored.png",
+        "sha256": "0cb3d53d9818bd2a2c7974534380893ff27ded3d6045d5f5cea480619186e934"
+      },
+      "mae": 45.253647119341565,
+      "restoreMAE": 0.0,
+      "yFresh": 99.29357450925924,
+      "yQuenched": 47.91717146296296,
+      "pixelsChangedAtLeast8": 47909,
+      "pixels": 64800
+    },
+    {
+      "phase": 84,
+      "roiXYWH": [
+        860,
+        315,
+        245,
+        250
+      ],
+      "unit": "8-bit framebuffer code values; RGB MAE is per channel; luma is Rec.709 weighting on sRGB bytes (not physical flux)",
+      "fresh": {
+        "file": "frames/84-a.png",
+        "sha256": "9ee8f7b80c8d026c989a518e8242f0cde064dc2d52e48de28622712236df03fd"
+      },
+      "quenched": {
+        "file": "frames/84-b.png",
+        "sha256": "52fbec473f45849c6bc4072186eb17a8cc41a43e9f55ec37e3570257b55b79d4"
+      },
+      "restoredControl": {
+        "file": "controls/84-restored.png",
+        "sha256": "9522139fc7067a5d892b64c92825626ca3316b794116a3155984f82d38ef87a9"
+      },
+      "mae": 50.24121360544218,
+      "restoreMAE": 0.0,
+      "yFresh": 111.58573880163264,
+      "yQuenched": 54.63446295183674,
+      "pixelsChangedAtLeast8": 50968,
+      "pixels": 61250
+    }
+  ]
+}

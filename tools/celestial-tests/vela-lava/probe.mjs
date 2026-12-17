@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 // Player controls drive navigation, the scene status API and HUD telemetry are read-only.
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { resolve } from 'node:path';
+import { resolve,basename } from 'node:path';
 import { createRequire } from 'node:module';
 const require=createRequire(process.env.ATLAS_BROWSER_DEPS?resolve(process.env.ATLAS_BROWSER_DEPS,'package.json'):import.meta.url);
 async function launch() {
@@ -58,6 +58,10 @@ async function run(id) {
    assert.equal(Number(await slider.inputValue()),value);
    await settled();
  }
+ async function rendered(mode) {
+   // HUD samples a real Mesh.onAfterRender at 0.2 simulated seconds, not on click.
+   await p.waitForFunction(m=>{const s=JSON.parse(document.querySelector('[data-native-flight]').dataset.rendererState||'null');return s?.mode===m && s?.drawnMode===m && s.draws>0;},mode,{polling:200,timeout:60000});
+ }
  async function shot(name) {
   const file=out+'/'+name+'.png';
   await p.screenshot({path:file,animations:'disabled'});
@@ -81,11 +85,13 @@ async function run(id) {
   const frames=[];
   for (const phase of phases) {
    await setPhase(phase);
+   await rendered(0);
    const poseA=await scene(), before=await read();
    console.log(id,'capture A',phase,JSON.stringify(before));const pathA=await shot(`${phase}-a`);
    await selector('compare').click();
    
    await settled();
+   await rendered(1);
    const poseB=await scene(), after=await read();
    const pathB=await shot(`${phase}-b`);
    assert.equal(before.measured.drawnMode,0); assert.equal(after.measured.drawnMode,1); assert(after.measured.draws>before.measured.draws); assert.notEqual(before.mode,after.mode);
@@ -93,9 +99,10 @@ async function run(id) {
    assert(before.camera?.length===8 && after.camera?.length===8,'record actual held camera');
    assert.deepEqual(before.camera,after.camera,'same real camera transform before/after');
    await selector('compare').click();await settled();
+   await rendered(0);
    const restore=await read();assert.equal(restore.measured.drawnMode,0);assert.deepEqual(before.camera,restore.camera);
    const control=out+'/'+phase+'-restored.png'; await p.screenshot({path:control,animations:'disabled'});
-   frames.push({phase,before,after,restore,pathA,pathB,control,flightA:poseA.flight,flightB:poseB.flight});
+   frames.push({phase,before,after,restore,pathA:basename(pathA),pathB:basename(pathB),control:basename(control),flightA:poseA.flight,flightB:poseB.flight});
    console.log(JSON.stringify({id,phase,mode:after.mode,openingFactor:after.measured.apertureFactor}));
    await p.keyboard.press('g');
    await p.keyboard.press('g');
