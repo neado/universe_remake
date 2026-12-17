@@ -6,6 +6,9 @@ import {mountLyraI} from '../vegab-i/index.mjs';
 import {mountVegaM1} from '../vegac-i/index.mjs';
 import {mountVegaM2} from '../vegac-ii/index.js';
 import {mountObserver as mountVegaD} from '../vega-d/index.mjs';
+import {mountCygnusM2} from '../cygd-ii/index.mjs';
+import {mountGhaloIiObserver} from '../ghalo-ii/observer.mjs';
+import {mountDysonRelay} from '../dyson-relay-inner/mount.mjs';
 
 // Hold Esc must not become a second command when focus returns to the HUD.
 function fenceRepeat(win) {
@@ -25,6 +28,9 @@ const flights = [
   ['vegac-i','Vega-M1 · 射纹',mountVegaM1,'木卫三射纹','https://www.jpl.nasa.gov/images/pia00334-crater-rays-on-ganymede/'],
   ['vegac-ii','Vega-M2 · 冰环测光',mountVegaM2,'土星环掩星','https://science.nasa.gov/resource/a-helpful-star/'],
   ['vega-d','Vega d · 环影', mountVegaD,'土星环影','https://science.nasa.gov/resource/crescent-at-equinox/'],
+  ['cygd-ii','Cygnus M2 · 外环掩星台', mountCygnusM2,'卡西尼恒星掩星','https://science.nasa.gov/resource/flickering-aldebaran-1/'],
+  ['ghalo-ii','Horizon II · 外环掠影', mountGhaloIiObserver,'吸积盘可视化','https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/'],
+  ['dyson-relay-inner','Inner Relay · 热像图示', mountDysonRelay,'技术迹象概念','https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/'],
 ];
 let session=null;
 export function activeAtlas6() {
@@ -90,8 +96,8 @@ const shells=flights.map(([id,label,mount,reference,url]) => createObservationSh
         }
       },{capture:true,signal:listeners.signal});
       try{
-        // The six mounts all dispose before reporting a user exit.
-        view=mount(host,{onExit:()=>{view=null;finish();}});
+        // Native observation mounts dispose before reporting a user exit.
+        view=mount(host,{route:'atlas-orbit:'+id,onExit:()=>{view=null;finish();}});
       }catch(error){
         finish();ctx.fail?.(error);
       }

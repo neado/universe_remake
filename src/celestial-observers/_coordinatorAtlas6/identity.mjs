@@ -1,9 +1,12 @@
-// Strictly the six registered Atlas orbits. Neither catalog aliases nor
+// Strictly registered Atlas orbits. Neither catalog aliases nor
 // deep-approach or generated bodies are dispatch keys.
 const entries = new Map([
   ['sir3-iii', ['sirius','sirius-3']], ['sir4-i', ['sirius','sirius-4']],
   ['vegab-i', ['vega','vega-b']], ['vegac-i', ['vega','vega-c']],
   ['vegac-ii', ['vega','vega-c']], ['vega-d', ['vega',null]],
+  ['velad-i', ['vela-pulsar','vela-d']], ['cygd-i', ['cygnus-binary','cygnus-d']],
+  ['cygd-ii', ['cygnus-binary','cygnus-d']], ['ghalo-ii', ['gargantua','gargantua-halo']],
+  ['dgarden-i', ['dyson-horizon','dyson-garden']], ['dyson-relay-inner', ['dyson-horizon',null]],
 ]);
 
 export function atlas6Identity(system, raw) {
@@ -31,7 +34,7 @@ export function atlas6MoonHost(system, raw) {
 }
 
 export function atlas6Orbit(state, primary) {
-  if (!primary?.isMesh || state.view !== 'orbit') return null;
+  if (!primary?.isMesh || state.view !== 'orbit' || state.procedural) return null;
   const m=atlas6Identity(state.systemSpec,state.orbitBody);
   if (!m || primary.name !== 'grand-orbit-primary:'+m.id ||
       state.selectedSystemId !== m.systemId ||

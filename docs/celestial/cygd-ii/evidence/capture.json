@@ -1,0 +1,105 @@
+{
+  "scope": "Actual Chromium component screenshots; separate from native game or astronomical observations",
+  "browser": "158.0.8127.0",
+  "sourceSha256": "b97d775e556a7db8f159625b81867a9b3a34f7c2d4b4b2c627e55906e456f4ac",
+  "tests": [
+    "Mount reduced-motion component; both Canvas surfaces and a nonuniform rendered scene",
+    "Stations traverse off-ring, outer veil and transparent gap; elevation changes transmission",
+    "Body and depth data kept separate; plot modes, slider Home/ArrowRight/End and reset",
+    "Escape/reset/explicit exit, reopening, route teardown preserves external focus",
+    "Readable 390px emulated narrow viewport without page overflow"
+  ],
+  "performance": {
+    "cursor": {
+      "n": 64,
+      "p50": 0,
+      "p95": 0.10000000000582077
+    },
+    "replot": {
+      "n": 32,
+      "p50": 0.6000000000058208,
+      "p95": 0.7999999999883585
+    },
+    "cursorStaticRebuilds": 0,
+    "replotRebuilds": 40,
+    "idleRebuilds": 0
+  },
+  "pageErrors": [],
+  "shots": [
+    {
+      "file": "01-dense-ring.png",
+      "note": "Desktop initial light scan at the dense ring",
+      "kind": "环粒子衰减",
+      "transmission": "17.6%",
+      "bytes": 418667,
+      "sha256": "46329a166ae2fc2c47a9042bb66da067335a7d295bbedc82db8757d264c809ce",
+      "blobSha": "423dc8f757f19c86509dac10facdcb5c7360cf884cac8f9e4b2505f2693b3fec"
+    },
+    {
+      "file": "02-outside-calibration.png",
+      "note": "100% signal outside the modeled ring",
+      "kind": "无环阻挡",
+      "transmission": "100.0%",
+      "bytes": 421795,
+      "sha256": "8bbb6be85e6f6960d624c3e9fee89150de8859f83b153f9092b802f1e39b0d86",
+      "blobSha": "ac481b39d057bacf011094ccc32134dcd28a1d3623e2bf08cdc81943ff4d9295"
+    },
+    {
+      "file": "03-low-angle-veil.png",
+      "note": "Low viewing angle increases extinction through the outer veil",
+      "kind": "环粒子衰减",
+      "transmission": "27.1%",
+      "bytes": 421599,
+      "sha256": "35a315b29752d4e78e40544fa940b92ab990da7a4c993cfec96fd7c12abfaafd",
+      "blobSha": "a59fae4d3a57f944386fc02ca30ec495e0557776d6deec3bbe0623954be60c6d"
+    },
+    {
+      "file": "04-gap-recovery.png",
+      "note": "High-angle recovery in the low-density gap",
+      "kind": "低光深环隙",
+      "transmission": "98.8%",
+      "bytes": 417075,
+      "sha256": "698e83c885e8faa24093cdd9633deb59687a3eed9743873e5c65dde67ca7d4cc",
+      "blobSha": "4ab575a69debded2721f7cac484e8610baf81dd6ec46857b4859a5eb3bd82592"
+    },
+    {
+      "file": "05-opaque-disk-geometry.png",
+      "note": "Opaque disk blocks the source; separate geometry trace",
+      "kind": "母星不透明遮挡",
+      "transmission": "0.0%",
+      "bytes": 416368,
+      "sha256": "1399a3f3daffacc1f4f5cda7b4a37dc0f9bc6dc1eea746666d7bbb9c767f24ed",
+      "blobSha": "3bf099ff65d4dc156bbff3ca5e0bfac6ada35d51f967d8de7c3d44fdbd775fe3"
+    },
+    {
+      "file": "06-optical-depth.png",
+      "note": "Dense ring resolved by normal optical-depth channel",
+      "kind": "环粒子衰减",
+      "transmission": "32.6%",
+      "bytes": 415419,
+      "sha256": "8acd156e45b99d2eeb435ef24efaf34b4a0dabe0c26fa38dc488d566c11bc4ba",
+      "blobSha": "ee874ef0d6a294c0daad4fd697739d97fe8ad0ad6899b2162b7b155c03b29164"
+    },
+    {
+      "file": "07-egress.png",
+      "note": "Reappearance of the source on the other side of the disk",
+      "kind": "环粒子衰减",
+      "transmission": "28.4%",
+      "bytes": 418774,
+      "sha256": "ff9b21051491c405bd30eb9d4a0d6c608a22c7482df2766a6539374c47045717",
+      "blobSha": "93bc0234d43642e379a2d8cf5037d563d693d4c5a002926e20b10c0924ddaa44"
+    },
+    {
+      "file": "08-narrow-survey.png",
+      "note": "390px Chromium emulated narrow viewport, not a physical phone",
+      "kind": "低光深环隙",
+      "transmission": "98.1%",
+      "bytes": 140913,
+      "sha256": "2d649a461dd53b3a8bd3374c2a7e11c32d6a75dba57af704e1fd0ed4121da755",
+      "blobSha": "ffcb65a533c38a1b92a448d3895daf17484968958466435bb07ca374053a77cc"
+    }
+  ],
+  "target": "cygd-ii",
+  "base": "c85a0a4baf34b9b0e36271736892ced74bd9c977984367381f63c1c4a881ee1f",
+  "claim": "ba1bb97a502ca3be9a9b8248207899435bc2f49c9b2e4f514f5b70e7eff5d97b"
+}

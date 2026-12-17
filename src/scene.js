@@ -1,3 +1,9 @@
+import { prewarmCygnusM1 } from './celestial-observers/cygd-i/broken-ice.mjs';
+import { prewarmAureliaD } from './celestial-observers/dgarden-i/terrain.mjs';
+import { atlas6Identity } from './celestial-observers/_coordinatorAtlas6/identity.mjs';
+import { makeRemnantGlobe, frameRemnantOrbit } from './celestial-observers/velad-i/bridge.mjs';
+import { makeCygnusM1Globe, frameCygnusM1Orbit, cygnusM1Fov } from './celestial-observers/cygd-i/bridge.mjs';
+import { makeAureliaDNativeGlobe, frameAureliaDOrbit } from './celestial-observers/dgarden-i/bridge.mjs';
 import { exactShepherd } from './celestial-observers/dyson-shepherd/model.mjs';
 import { makeShepherdGlobe, frameShepherdOrbit, shepherdFov } from './celestial-observers/dyson-shepherd/globe.mjs';
 import { createEmberGlobe, frameEmberOrbit } from './celestial-observers/sanctum-ember/globe.mjs';
@@ -2923,6 +2929,11 @@ export class AtlasScene {
     const candidateInput = isMoon && rawBody?.isMoon === true ? coordinatorMoon(this.state.systemSpec,rawBody) : null;
     const exactCandidate = candidateInput?.parent === parentBody?.id ? candidateInput : null;
     const candidateIdentity = exactCandidate ? {id:exactCandidate.id, systemId:'alpha-centauri', parentId:exactCandidate.parent, route:exactCandidate.route, isMoon:true} : null;
+    const catalogObservation = !this.state.procedural && isMoon ? atlas6Identity(this.state.systemSpec, rawBody) : null;
+    const exactObservation = catalogObservation?.parentId === parentBody?.id ? catalogObservation?.id : null;
+    const remnant = exactObservation === 'velad-i';
+    const cygnusM1 = exactObservation === 'cygd-i';
+    const aureliaD = exactObservation === 'dgarden-i';
     const tolimanIII = isTolimanIIIComposition(candidateIdentity);
     const shepherd = !isMoon && !isStar && !this.state.procedural && exactShepherd(this.state.systemSpec, rawBody);
     const ember = !isMoon && !isStar && Boolean(emberTarget(this.state.systemSpec,rawBody));
@@ -2952,7 +2963,7 @@ export class AtlasScene {
     const hasRichAtmo = new Set(['earth', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'titan', 'triton']).has(bodyId);
     // Triton retains its physical tenuous atmosphere; the bespoke terrain
     // avoids rendering the generic, many-pixel turquoise Rayleigh shell.
-    const airless = shepherd || ember || sanctumI || crownFrost || relay || helios || heliosM2 || nebulaI || nebulaM2 || echoMoon || Boolean(makeCandidate) || (isMoon && Boolean(naturalEnceladus || (iceMoon && !iceMoon.preserveAir))) || !isStar && !hasRichAtmo && Boolean(getExpeditionBiome(`${this.state.seed}:${bodyId}`).airless);
+    const airless = remnant || cygnusM1 || aureliaD || shepherd || ember || sanctumI || crownFrost || relay || helios || heliosM2 || nebulaI || nebulaM2 || echoMoon || Boolean(makeCandidate) || (isMoon && Boolean(naturalEnceladus || (iceMoon && !iceMoon.preserveAir))) || !isStar && !hasRichAtmo && Boolean(getExpeditionBiome(`${this.state.seed}:${bodyId}`).airless);
     const wonderSysId = String(rawBody?.systemId || this.state.systemSpec?.id || 'sol').toLowerCase();
     const wonderSpec = COSMIC_WONDERS_CATALOG.find((w) => (
       w.systemId === wonderSysId && (isStar ? w.isStar : w.targetId.toLowerCase() === bodyId)
@@ -2970,7 +2981,8 @@ export class AtlasScene {
       originZ,
       airless,
       skipBuiltinRings: shepherd,
-      sunDirection: ember ? new THREE.Vector3(-.56,.48,.69)
+      sunDirection: aureliaD ? new THREE.Vector3(-.7,.4,.72)
+        : ember ? new THREE.Vector3(-.56,.48,.69)
         : crown ? new THREE.Vector3(-.80,.36,.51)
         : crownFrost ? new THREE.Vector3(...CROWN_FROST_SUN)
         : relay ? new THREE.Vector3(-.89,.30,.42)
@@ -2985,7 +2997,10 @@ export class AtlasScene {
         ? (_planet, radius) => makeMercuryGlobe(radius, reliefNormalGLSL)
         : usesVenusClouds(rawBody, this.state)
         ? (_planet, radius) => makeVenusCloudGlobe(radius) : planetMesh,
-      createSatelliteMesh: (moon, radius) => crownFrost && moon === body ? createCrownFrostGlobe(THREE,radius)
+      createSatelliteMesh: (moon, radius) => remnant && moon === body ? makeRemnantGlobe(THREE,radius,this.qualityMode)
+        : cygnusM1 && moon === body ? makeCygnusM1Globe(THREE,radius,this.qualityMode)
+        : aureliaD && moon === body ? makeAureliaDNativeGlobe(THREE,radius,this.qualityMode)
+        : crownFrost && moon === body ? createCrownFrostGlobe(THREE,radius)
         : relay && moon === body ? createRelayMoon(THREE,radius)
         : helios && moon === body ? createHeliosGlobe(THREE,radius)
         : heliosM2 && moon === body ? createHeliosM2Globe(radius)
@@ -2997,6 +3012,9 @@ export class AtlasScene {
         : iceMoon && moon === body ? iceMoon.makeGlobe(radius)
         : satelliteMesh(moon, radius, moon === naturalIo, moon === naturalTitan, moon === naturalEnceladus),
     });
+    if (remnant) frameRemnantOrbit(THREE,stage,{ originX, originZ, aspect:this.camera.aspect });
+    if (cygnusM1) frameCygnusM1Orbit(THREE,stage,{ originX, originZ, aspect:this.camera.aspect });
+    if (aureliaD) frameAureliaDOrbit(THREE,stage,{ originX, originZ, aspect:this.camera.aspect });
     if (shepherd) frameShepherdOrbit(THREE, stage, { originX, originZ, aspect: this.camera.aspect });
     if (ember) frameEmberOrbit(stage,{originX,originZ});
     if (crown) frameCrownOrbit(THREE,stage,originX,originZ);
@@ -3453,6 +3471,9 @@ export class AtlasScene {
       this.intraWarp ??= createIntraWarp();
       this.intraWarp.begin(this.camera, this.data, dest);
       this._intraActive = true;
+      const exact = !this.state.procedural && atlas6Identity(this.state.systemSpec, dest);
+      if (exact?.id === 'cygd-i') prewarmCygnusM1();
+      if (exact?.id === 'dgarden-i') prewarmAureliaD();
       this.prepareOrbitPreview(dest);
     } else {
       this.discardOrbitPreview();
@@ -4681,6 +4702,7 @@ export class AtlasScene {
     const rigil = grandOrbit?.primary.userData.coordinatorCandidate === 'acen-i';
     const relayFov = grandOrbit?.primary.userData.relayPolar === true ? (first ? 101 : 89) : null;
     this.setFov((shepherdFov(grandOrbit, first, this.camera.aspect) ?? relayFov
+      ?? cygnusM1Fov(grandOrbit, first, this.camera.aspect)
       ?? sanctumIFov(grandOrbit, first, this.camera.aspect)
       ?? crownFrostFov(grandOrbit, first, this.camera.aspect)
       ?? heliosM2Fov(grandOrbit, first, this.camera.aspect)

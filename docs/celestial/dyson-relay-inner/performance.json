@@ -1,0 +1,31 @@
+{
+  "rendererSha256": "cecba3cf57e102508e8f3818130c67e4c4cd8ed2848a3ef28c6ace2e676a767c",
+  "kind": "Node component CPU cost, not browser FPS",
+  "node": "v24.24.0",
+  "canvas": "0.1.100",
+  "resolution": [
+    1280,
+    720
+  ],
+  "view": "arrival",
+  "trials": 9,
+  "firstFrameRgbaGoldenSha256": "8b2c4da73cfc13bc2e78c8e675320e7a282d6e59047b9de0e76ea15c7178054b",
+  "cacheHitAllocations": 0,
+  "stats": {
+    "direct": {
+      "medianMs": 106.52,
+      "minMs": 76.86,
+      "maxMs": 133.69
+    },
+    "cold": {
+      "medianMs": 139.74,
+      "minMs": 89.87,
+      "maxMs": 166.96
+    },
+    "cached": {
+      "medianMs": 1.57,
+      "minMs": 0.45,
+      "maxMs": 14.65
+    }
+  }
+}
