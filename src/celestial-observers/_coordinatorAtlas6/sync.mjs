@@ -42,7 +42,7 @@ const flights = [
   ['sirius-2','Sirius II · 风成峡谷', mountSiriusII,'火星风成地形','https://science.nasa.gov/photojournal/wind-at-work/'],
   ['sirius-3','Sirius III · 星芒与环影', mountSiriusIII,'卡西尼环影','https://science.nasa.gov/resource/me-and-my-shadow/'],
   ['sir3-i','Canis I · 冰盆地', mountCanisObserver,'土卫四撞击盆地','https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/'],
-  ['sir3-ii','Canis II · 冰脊扫描', mountCanisII,'木卫二裂隙','https://science.nasa.gov/missions/europa-clipper/europa-clipper-resources/europas-crisscrossed-ridges-and-fractures/'],
+  ['sir3-ii','Canis II · 冰脊扫描', mountCanisII,'卡西尼土卫四断崖','https://science.nasa.gov/resource/chasms-on-dione/'],
 ];
 let session=null;
 export function activeAtlas6() {
@@ -61,6 +61,7 @@ const shells=flights.map(([id,label,mount,reference,url]) => createObservationSh
     const ctx=context, win=doc.defaultView, listeners=new win.AbortController();
     const host=doc.createElement('div');
     host.dataset.atlas6Host=id;
+    if (id==='sir3-ii') host.style.setProperty('--canis-height','100%');
     dialog.dataset.atlas6=id;
     Object.assign(dialog.style,{inset:'0',margin:'0',padding:'0',border:'none',borderRadius:'0',
       width:'100%',height:'100%',maxWidth:'none',maxHeight:'none',background:'#071421'});

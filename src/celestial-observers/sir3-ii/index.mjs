@@ -416,7 +416,11 @@ export function mountCanisII(container, { onExit = () => {} } = {}) {
     if (typeof __CANIS2_WORKER__ === 'string') {
       workerUrl = win.URL.createObjectURL(new win.Blob([__CANIS2_WORKER__], { type: 'text/javascript' }));
     }
-    worker = new win.Worker(workerUrl ?? new win.URL('./terrain.mjs', import.meta.url), { type: 'module' });
+    // Chromium allows a classic Blob worker in file:// Atlas. Module workers
+    // on that opaque origin fail to load; the build define contains an IIFE.
+    worker = workerUrl
+      ? new win.Worker(workerUrl)
+      : new win.Worker(new win.URL('./terrain.mjs', import.meta.url), { type: 'module' });
     worker.addEventListener('message', event => {
       releaseTerrainWorker();
       data = event.data;
