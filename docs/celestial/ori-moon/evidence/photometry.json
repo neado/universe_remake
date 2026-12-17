@@ -1,0 +1,131 @@
+{
+  "sourceCommit": "f3bfd6d4882669b88aafaaefe0e89daa965457fa4ad55e3302454cac1caa4968",
+  "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+  "route": "deep-approach:ori-moon",
+  "action": "按「切换实景对照」；固定原生巡飞进度 39%、机身、实际渲染光学机位与 FOV。只切换 19° 东/西局部灯光。",
+  "frames": [
+    {
+      "file": "04-basin-east.png",
+      "sha256": "2c2b36db254a0a6a42d381ffda09415d462eadc3e27ac28196e0150f98e35e34"
+    },
+    {
+      "file": "05-basin-west.png",
+      "sha256": "a7bf0359cb73c3182f0bfe0e9507b51b8f90babe11627fb78cbaa096bf39b9a7"
+    }
+  ],
+  "units": "8-bit display-code luma Y = .2126R + .7152G + .0722B; no linearization; not a radiometric measurement. Pixel bounds half-open from top left.",
+  "moon": {
+    "xyxy": [
+      440,
+      300,
+      533,
+      490
+    ],
+    "pixels": 17670,
+    "meanBefore": 171.3514,
+    "meanAfter": 123.8295,
+    "signedChange": -47.522,
+    "meanAbsoluteChange": 78.9548,
+    "changedByAtLeast12CodesPercent": 92.937
+  },
+  "skyControl": {
+    "xyxy": [
+      6,
+      46,
+      108,
+      105
+    ],
+    "pixels": 6018,
+    "meanBefore": 4.0281,
+    "meanAfter": 4.0539,
+    "signedChange": 0.0258,
+    "meanAbsoluteChange": 0.0258,
+    "changedByAtLeast12CodesPercent": 0.0
+  },
+  "readback": {
+    "cameraBefore": [
+      1826.491923,
+      17.321761,
+      710.465182,
+      -0.048737,
+      -0.414331,
+      -0.01873,
+      0.908628,
+      40
+    ],
+    "cameraAfter": [
+      1826.491923,
+      17.321761,
+      710.465182,
+      -0.048737,
+      -0.414331,
+      -0.01873,
+      0.908628,
+      40
+    ],
+    "before": {
+      "mode": 0,
+      "opticalCamera": {
+        "phase": 0.39,
+        "rangeR": 3.2278,
+        "center": [
+          1828.39131,
+          14.5522,
+          696.57817
+        ],
+        "pose": [
+          1820.336219,
+          17.3458,
+          702.409274,
+          -0.122463,
+          -0.448989,
+          -0.046323,
+          0.883892,
+          39
+        ]
+      },
+      "grazingDeg": 19,
+      "lamp": [
+        0.3982036846231901,
+        0.081359338731475,
+        0.9136818284029141
+      ],
+      "westWallDirect": 0.4182,
+      "vertices": 25425,
+      "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.418 · 虚构地形"
+    },
+    "after": {
+      "mode": 1,
+      "opticalCamera": {
+        "phase": 0.39,
+        "rangeR": 3.2278,
+        "center": [
+          1828.39131,
+          14.5522,
+          696.57817
+        ],
+        "pose": [
+          1820.336219,
+          17.3458,
+          702.409274,
+          -0.122463,
+          -0.448989,
+          -0.046323,
+          0.883892,
+          39
+        ]
+      },
+      "grazingDeg": 19,
+      "lamp": [
+        -0.866833475716486,
+        0.08135933873147498,
+        -0.4919150164189478
+      ],
+      "westWallDirect": 0.2016,
+      "vertices": 25425,
+      "label": "双向斜照 · 西灯 19° / 坑壁直射系数 0.202 · 虚构地形"
+    },
+    "phase": 39
+  },
+  "replay": "capture-report.json"
+}

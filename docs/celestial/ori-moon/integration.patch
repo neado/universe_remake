@@ -1,0 +1,61 @@
+From f3bfd6d4882669b88aafaaefe0e89daa965457fa4ad55e3302454cac1caa4968 Mon Sep 17 00:00:00 2001
+From: Atlas Dot <atlas-dot@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 08:57:15 -0800
+Subject: [PATCH] Trial only: wire the Ori moon and scoped main-renderer optics
+
+---
+ src/explore/explore-scene.js     | 11 ++++++-----
+ src/explore/native-six-flight.js |  4 +++-
+ 2 files changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/src/explore/explore-scene.js b/src/explore/explore-scene.js
+index 1ca7d10..181ac32 100644
+--- a/src/explore/explore-scene.js
++++ b/src/explore/explore-scene.js
+@@ -10794,11 +10794,12 @@ export class ExploreScene {
+     updateSkyLayer(this, STAR_SYSTEMS.find(s=>s.id===this.currentSystemId)?.starPos,
+       this.systemGroup.visible && !isMacroView && this.warpState==='idle' && !this.intraWarp?.active && !outerAzureObserving && !cloudReliefObserving && !carinaPolarObserving && !amberObserving && !heliosObserving && !umbraRingObserving && !darkDepositObserving && !ashIslandObserving && !binaryFrontObserving && !cryoVeilObserving && !frostReboundObserving && !dustFanObserving && !slideRunoutObserving && !mareBreachObserving && !mesaObserving);
+ 
+-    if (this.qualityMode === 'perf') {
+-      this.renderer.render(this.scene, this.camera);
+-    } else {
+-      this.composer.render();
+-    }
++    // Optional scoped optics change only this render; never alter flight simulation or the return pose.
++    const restoreFlightView = this.nativeFlightView?.();
++    try {
++      if (this.qualityMode === 'perf') this.renderer.render(this.scene, this.camera);
++      else this.composer.render();
++    } finally { restoreFlightView?.(); }
+     // The metre-scale foreground shares the real city camera; only depth is cleared.
+     this.homeportArrival?.visit?.draw(this.renderer);
+   }
+diff --git a/src/explore/native-six-flight.js b/src/explore/native-six-flight.js
+index ab62aef..401f579 100644
+--- a/src/explore/native-six-flight.js
++++ b/src/explore/native-six-flight.js
+@@ -1,3 +1,4 @@
++import { createNativeEffect as oriMoon } from '../celestial-observers/ori-moon/native.mjs';
+ import { createNativeEffect as oceanicaArc } from '../celestial-observers/kep-icegiant/native.mjs';
+ import { openNativeStudy as iceGiantStudy } from '../celestial-observers/bin-icegiant/index.js';
+ import { openNativeStudy as beltStudy } from '../celestial-observers/ori-belt/index.js';
+@@ -13,6 +14,7 @@ import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-ca
+ import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
+ 
+ const targets = new Map([
++  ['ori-moon', ['ancient-gate', oriMoon, '双向斜照陨坑', null]],
+   ['kep-icegiant', ['kepler-oceanica', oceanicaArc, '窄环弧掩光对照', null]],
+   ['bin-icegiant', ['cygnus-binary', iceGiant, '双星照明对照', iceGiantStudy]],
+   ['ori-belt', ['ancient-gate', orionBelt, '冰岩反照率对照', beltStudy]],
+@@ -207,7 +209,7 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
+     const { id, systemId, item, config } = scope;
+     try {
+       const radius = item.spec.radius ?? (item.spec.innerR + item.spec.outerR) / 2;
+-      const effect = config[1]({body: item.mesh, id, radius,
++      const effect = config[1]({body: item.mesh, id, radius, flightScene: scene,
+         systemId, route: 'deep-approach:' + id});
+       if (!effect) { failed = true; refresh(); return true; }
+       mounted = effect;
+-- 
+2.56.1
+

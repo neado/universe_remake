@@ -1,0 +1,159 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "ori-moon",
+  "sourceCommit": "f3bfd6d4882669b88aafaaefe0e89daa965457fa4ad55e3302454cac1caa4968",
+  "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+  "products": {
+    "atlas-drift.html": {
+      "file": "frozen/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "frozen/explore/atlas-explore.html",
+      "sha256": "c08fba30233363d4ea47ca294ff09b740ef2afe9789457363b3db97eb0b2ccea"
+    }
+  },
+  "routes": {
+    "deep-approach:ori-moon": {
+      "kind": "flight-scene",
+      "entry": "Explore → ancient-gate → G 天体导览 → 霜晶伴行卫星 → 开始实景观测，原生星体网格达到 25,425 顶点。",
+      "exit": "返回飞行并接管按钮、另一次 Escape 均结束巡飞，回到原星系 chase；W 由玩家推进。",
+      "reset": "先切至西灯，G 关闭再 G 重开，回东灯；离开路线、进入邻居、再走该路线，亦恢复东灯。",
+      "neighbor": "同星系母体 ori-ice 实际进入导览巡飞，未出现 ori-moon 控件/路线。",
+      "focus": "开始/重开后 compare 获取焦点，G 关闭回 launch；接管返回 explore-canvas。",
+      "change": {
+        "channel": "main-renderer",
+        "action": "固定机位/同区域，玩家点击实景对照；下值是月面 ROI 平均亮度（8 位显示码）。",
+        "before": 171.3514,
+        "after": 123.8295
+      },
+      "report": {
+        "file": "photometry.json",
+        "sha256": "ef56350faa5beaf7aaf40242ea6a87504b555dfec33441f980290d596b567c3f"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-guide.png",
+      "caption": "正式 G 导览：在远古星门星系选择霜晶伴行卫星",
+      "sha256": "a5df1bc80bc165f9141eba9d1d8888ced2828d602651586b381d935bdb03f99b",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "02-approach.png",
+      "caption": "启动巡飞，尚未替换灰岩卫星原生材质",
+      "sha256": "2ba0de9c2744569b42135699f754e778bca59c3242940eb0a53f204ae2ed3c9d",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "03-east-inbound.png",
+      "caption": "东灯进场：主盆地在暗面右缘进入视野",
+      "sha256": "9db2b49db5b400584631cb928e16127e9fca36cc5e3a66de1559c1892fefb0d3",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "04-basin-east.png",
+      "caption": "固定巡飞 39%：东灯照射陨坑台阶与抛射纹",
+      "sha256": "2c2b36db254a0a6a42d381ffda09415d462eadc3e27ac28196e0150f98e35e34",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "05-basin-west.png",
+      "caption": "同机位同地形：西灯反向照射，亮壁与阴影翻转",
+      "sha256": "a7bf0359cb73c3182f0bfe0e9507b51b8f90babe11627fb78cbaa096bf39b9a7",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "06-rim.png",
+      "caption": "西灯侧掠：母行星从坑缘背后进入视野",
+      "sha256": "9069a09feb4a583d97711009eb9004798280c8af0957c5a8d1afadbe0e2dcbdf",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "07-parent-rise.png",
+      "caption": "东灯远侧掠影：主盆地落到左缘，次级环形山铺开",
+      "sha256": "7b2c6991c405ef805245eb6c662ffc7f1db569deb84a2189a03cc14057741ab6",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "08-depart.png",
+      "caption": "离场回望：卫星远侧和右方母行星同时入画",
+      "sha256": "4c9807299bd70dded585d68f6e5329eb181fa722f14fd7a86a444711f6b7b8d3",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "09-takeover.png",
+      "caption": "退出实景观测后接管飞船，W 前进回到追尾视角",
+      "sha256": "f57fc19261bc73fed74ddf644b5a33d981739d5866f95ec0093b8011fd18f73f",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    }
+  ],
+  "sheet": {
+    "file": "index.jpg",
+    "sha256": "3cb01b71638ea740af1d50e9503d5113b4e46b003abf30a0aabf121818373256"
+  }
+}
