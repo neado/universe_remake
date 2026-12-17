@@ -1,3 +1,6 @@
+import { syncRemnantOrbit } from './celestial-observers/velad-i/bridge.mjs';
+import { syncCygnusM1Orbit } from './celestial-observers/cygd-i/bridge.mjs';
+import { syncAureliaDOrbit, getAureliaDCanvasSampler } from './celestial-observers/dgarden-i/bridge.mjs';
 import { activeAtlas6, syncAtlas6 } from './celestial-observers/_coordinatorAtlas6/sync.mjs';
 import { atlas6MoonHost } from './celestial-observers/_coordinatorAtlas6/identity.mjs';
 import { syncShepherdObservation } from './celestial-observers/dyson-shepherd/index.mjs';
@@ -2651,6 +2654,9 @@ function updateOrbitWonderHUD(dt) {
     () => scene?.data?.grandOrbit?.primary === observationPrimary && !atlasWarpDrive.isActive() && !scene?.transfer && !state.paused && !voyage.modal
       && !state.warpMenuOpen && !wonderTour.active && !state.voyage && !lightChase.active,
     () => toast('无法启动观测仪，已返回近轨', 'warning'));
+  syncRemnantOrbit(app, observationPrimary, state.systemSpec, state.orbitBody, resetNavigationInput, requestAppFrame);
+  syncCygnusM1Orbit(app, observationPrimary, state.systemSpec, state.orbitBody, resetNavigationInput, requestAppFrame);
+  syncAureliaDOrbit(app, observationPrimary, state.systemSpec, state.orbitBody, resetNavigationInput, requestAppFrame, scene);
   syncIceObservation(app, observationPrimary, requestAppFrame);
   syncEarthOrbitGuide(app, observationPrimary, requestAppFrame);
   syncTritonDepositObservation(app, observationPrimary, requestAppFrame);
@@ -4050,9 +4056,9 @@ for (const [id, code] of [['survey-lift','Space'], ['survey-dash','KeyR'], ['sur
   }
   control.addEventListener('click', event => { if (event.detail === 0) movementAction(code); });
 }
-function activeTolimanIICanvasSampler() {
+function activeObservationCanvasSampler() {
   if (pointerLocked || atlasWarpDrive.isActive() || voyage.modal || lightChase.active || wonderTour.active) return null;
-  return getTolimanIICanvasSampler(state, scene, canvas);
+  return getTolimanIICanvasSampler(state, scene, canvas) ?? getAureliaDCanvasSampler(state, scene, canvas);
 }
 function steerGround(dx, dy, sens) {
   if (dx || dy) state.survey.navigate = false;
@@ -4095,7 +4101,7 @@ canvas.addEventListener('pointerdown', event => {
     labelId: (state.view === 'galaxy' || state.view === 'solar') && !state.hudHidden && !(state.view === 'solar' && state.cleanView)
       ? hudOverlays.labelAt(event.clientX, event.clientY) : null,
     button: event.button,
-    tolimanSample: event.button === 0 ? activeTolimanIICanvasSampler() : null,
+    observationSample: event.button === 0 ? activeObservationCanvasSampler() : null,
     dragging: false,
   };
   requestAppFrame();
@@ -4118,11 +4124,11 @@ canvas.addEventListener('pointerup', event => {
   if (event.button === 0 && state.view === 'orbit') {
     const moved = Math.hypot(event.clientX - activePointer.startX, event.clientY - activePointer.startY);
     if (!activePointer.dragging && moved < 7) {
-      if (activePointer.tolimanSample) {
+      if (activePointer.observationSample) {
         // The instrument owns this tap, even on a miss. Never let a tap
         // pressed in this session become a shot if the session closes.
-        if (activePointer.tolimanSample === activeTolimanIICanvasSampler()) {
-          activePointer.tolimanSample(event.clientX, event.clientY);
+        if (activePointer.observationSample === activeObservationCanvasSampler()) {
+          activePointer.observationSample(event.clientX, event.clientY);
         }
       } else {
         shoot({ quick: true });
@@ -4250,7 +4256,7 @@ canvas.addEventListener('pointermove', event => {
   if (!pointer || event.pointerId !== pointer.id) return;
   const dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
   pointer.x = event.clientX; pointer.y = event.clientY;
-  if (pointer.tolimanSample && Math.hypot(pointer.x - pointer.startX, pointer.y - pointer.startY) >= 7) {
+  if (pointer.observationSample && Math.hypot(pointer.x - pointer.startX, pointer.y - pointer.startY) >= 7) {
     pointer.dragging = true; // Crossing the threshold cancels sampling even if the drag comes back.
   }
   if (state.view === 'galaxy' || state.view === 'solar') {

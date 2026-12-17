@@ -1,0 +1,143 @@
+{
+  "scope": "Isolated Three component. No game, hardware or navigation check.",
+  "browser": "158.0.8127.0",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "renderer": "WebKit WebGL",
+  "three": "160",
+  "views": [
+    [
+      "01-approach",
+      22,
+      14,
+      0.78,
+      "survey"
+    ],
+    [
+      "02-broken-belt",
+      22,
+      14,
+      1.18,
+      "survey"
+    ],
+    [
+      "03-warm",
+      22,
+      14,
+      1.18,
+      "warm"
+    ],
+    [
+      "04-cool",
+      22,
+      14,
+      1.18,
+      "cool"
+    ],
+    [
+      "05-scarp",
+      22,
+      14,
+      2.92,
+      "survey"
+    ],
+    [
+      "06-grazing",
+      73,
+      17,
+      1.6,
+      "cool"
+    ],
+    [
+      "07-antipode",
+      199,
+      4,
+      0.95,
+      "warm"
+    ],
+    [
+      "08-departure",
+      -44,
+      -12,
+      0.6,
+      "survey"
+    ],
+    [
+      "09-crossing",
+      39,
+      -6,
+      1.8,
+      "survey"
+    ],
+    [
+      "10-closepass",
+      -9,
+      33,
+      2.09,
+      "survey"
+    ]
+  ],
+  "timingsMs": {
+    "before": {
+      "cold": 332,
+      "warm": 5.2000000001862645,
+      "samples": [
+        21.399999999906868,
+        21,
+        18.5,
+        17.300000000046566,
+        17.4000000001397,
+        19.4000000001397
+      ],
+      "calls": 1,
+      "triangles": 9024,
+      "textures": 2
+    },
+    "after": {
+      "cold": 288,
+      "warm": 12.099999999860302,
+      "samples": [
+        57.0999999998603,
+        43.60000000009313,
+        53.699999999953434,
+        53.199999999953434,
+        54.199999999953434,
+        62.800000000046566
+      ],
+      "calls": 1,
+      "triangles": 20448,
+      "textures": 3
+    },
+    "compact": {
+      "cold": 0,
+      "warm": 3.699999999953434,
+      "samples": [
+        20.100000000093132,
+        20.800000000046566,
+        20.699999999953434,
+        21.700000000186265,
+        23.199999999953434,
+        20.800000000046566
+      ],
+      "calls": 1,
+      "triangles": 9024,
+      "textures": 2
+    }
+  },
+  "hashes": {
+    "before-01-approach": "5a77716ab2ce890b50da9c077ce7d14844638ca5a928434a2aa23cd9619bcaef",
+    "before-02-broken-belt": "df4f94b48914bc768e5bd9914330730674572d7d5a362628aa5dfd82b938e46e",
+    "before-05-scarp": "23bedc71e4393a85eb35e9feffc444b0d808223cbd73369f584871fc3e6c374e",
+    "01-approach": "bb6e307fd19c9b4875091b38c9a49481bcd1299c08ee403d7a4a4df58156945a",
+    "02-broken-belt": "0665cd88fac0707acef9fdfea62b10736cd710a0082e5a922a8a00d205d917a9",
+    "03-warm": "4784ebb11247d8c1d7b48f6a16ec2eb38891ebc13d629f65772547ed66872e4b",
+    "04-cool": "356b37f94ccdd13fcf929bbcafd22b92b8a037efe8749ad0cd8049b6cd723a4b",
+    "05-scarp": "b48215cdb159c460937b79e7d2f8b02e85c4ce7f489b04fe7b6f707bb10147cd",
+    "06-grazing": "7ee3d8da57f73d466a7e7024a56b57fd579362df8293576b696c0809390ceca5",
+    "07-antipode": "c00628350dc4e7edb689b04dee868fa426f24767214ba772ca6af4fb32baafc6",
+    "08-departure": "58381085724eba605fb6d7fa055ccd1d8f3b981093ea819b000a23c3a6a95c42",
+    "09-crossing": "024c7b34f5b038d737210cfa1ed7a8a05aed0b11054cbce5a86a50ca86e97e5e",
+    "10-closepass": "955fd189d2ad41f4485b376a7d1bfc7bca9e2d09c301f0422480fb1c2a769017",
+    "11-compact-portrait": "2509a0cdd3651980f74e5eccefd6b563b546845a3284a07d7413d1f71ef84f6e",
+    "quarter-pairs": "beaf0ee8c8d48b9a5f1b589ebfa5dbcd9b1700b6cb4be7bb5723f53a0ac2b505"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "scope": "Actual Chromium component screenshots; separate from native game or astronomical observations",
+  "browser": "158.0.8127.0",
+  "sourceSha256": "186812057bf531c43737cd4fd018129eec977b1da4a52d1a4d05280a60853f92",
+  "tests": [
+    "Mount reduced-motion component; both Canvas surfaces and a nonuniform rendered scene",
+    "Stations traverse off-ring, outer veil and transparent gap; elevation changes transmission",
+    "Identical hidden-star pixels across two chord positions; recovery in gap; field pointer projection; opt-in scan and pause",
+    "Body and depth data kept separate; plot modes, slider Home/ArrowRight/End and reset",
+    "Escape/reset/explicit exit, reopening, route teardown preserves external focus",
+    "Readable 390px emulated narrow viewport without page overflow",
+    "Camera-matched wide and quarter browser comparison, previous left and revised right"
+  ],
+  "performance": {
+    "mountMs": 340.5,
+    "bakeMs": 349.89999999990687,
+    "transferMs": 4.100000000093132,
+    "transferredRebuilds": 0,
+    "identicalPrewarm": true,
+    "cursor": {
+      "n": 64,
+      "p50": 0,
+      "p95": 0.10000000009313226
+    },
+    "replot": {
+      "n": 32,
+      "p50": 0.7999999998137355,
+      "p95": 1.3000000000465661
+    },
+    "skyCursorRebuilds": 0,
+    "skyDistinctLayers": 3,
+    "cursorStaticRebuilds": 0,
+    "replotRebuilds": 40,
+    "idleRebuilds": 0
+  },
+  "pageErrors": [],
+  "shots": [
+    {
+      "file": "01-dense-ring.jpg",
+      "note": "Desktop initial light scan at the dense ring",
+      "kind": "环粒子衰减",
+      "transmission": "17.6%",
+      "bytes": 260747,
+      "sha256": "69a3e4e9d2be46c0ef092ef17659a6b811319ff6187bebd3853b914db3f6bce2"
+    },
+    {
+      "file": "02-outside-calibration.jpg",
+      "note": "100% signal outside the modeled ring",
+      "kind": "无环阻挡",
+      "transmission": "100.0%",
+      "bytes": 261792,
+      "sha256": "2952e051eb25404c06279b8acbc6b914ca11a6e6aa9b465e0b99078894ada3a8"
+    },
+    {
+      "file": "03-low-angle-veil.jpg",
+      "note": "Low viewing angle increases extinction through the outer veil",
+      "kind": "环粒子衰减",
+      "transmission": "27.1%",
+      "bytes": 241057,
+      "sha256": "d676bb8680a7c2dbb0ca4334ffbd9d38b8b6adedf0a1154e70af85d31713e7c4"
+    },
+    {
+      "file": "04-gap-recovery.jpg",
+      "note": "High-angle recovery in the low-density gap",
+      "kind": "低光深环隙",
+      "transmission": "98.8%",
+      "bytes": 247521,
+      "sha256": "5a6af38224749c88d2eca60a778a466af1a1717a6c631360e6cbd2e1dc2183b9"
+    },
+    {
+      "file": "05-opaque-disk-geometry.jpg",
+      "note": "Opaque disk blocks the source; separate geometry trace",
+      "kind": "母星不透明遮挡",
+      "transmission": "0.0%",
+      "bytes": 248662,
+      "sha256": "ba119c8dc0cfd6f834d0ba865089827ea77a7a7959b9332fd6ad610f5ce2daac"
+    },
+    {
+      "file": "06-optical-depth.jpg",
+      "note": "Dense ring resolved by normal optical-depth channel",
+      "kind": "环粒子衰减",
+      "transmission": "32.6%",
+      "bytes": 246657,
+      "sha256": "2260ea6850b02e2858367208f1a28ce45978030bbb366e50e302137d43f9ff78"
+    },
+    {
+      "file": "07-egress.jpg",
+      "note": "Reappearance of the source on the other side of the disk",
+      "kind": "环粒子衰减",
+      "transmission": "28.4%",
+      "bytes": 249221,
+      "sha256": "c40f791e3da6fca8a32abc3ef1937d14d52db6e5042a4ab5bc29b8af9e81cc7c"
+    },
+    {
+      "file": "09-clean-gap.jpg",
+      "note": "Unobstructed clean view, sky HUD hidden, source revealed through the gap",
+      "kind": "低光深环隙",
+      "transmission": "98.1%",
+      "bytes": 256749,
+      "sha256": "90a3431c4cb93bbed4326897b07e1d61910569e2ae9bc92ba76d95f10ce3bdd3"
+    },
+    {
+      "file": "10-clean-grazing.jpg",
+      "note": "14 degree opening and unobstructed calibration star; foreground M2 terrain at lower left",
+      "kind": "无环阻挡",
+      "transmission": "100.0%",
+      "bytes": 237425,
+      "sha256": "33baece7f68b801c196141322302cc1b6ebd0ef1979a6e435ca5d9aec6aa5865"
+    },
+    {
+      "file": "08-narrow-survey.jpg",
+      "note": "390px Chromium emulated narrow viewport, not a physical phone",
+      "kind": "低光深环隙",
+      "transmission": "98.1%",
+      "bytes": 77011,
+      "sha256": "ba7cc1a7a574ad7e2a18dcf80f9055350910fc03bcd66f91abbbc281b6e9f8e7"
+    },
+    {
+      "file": "11-paired-wide.jpg",
+      "note": "Browser A/B of original vs revised wide canvas; same camera and M2 dense station 25%, 34°; no wrapper UI",
+      "beforeSourceSha256": "b97d775e556a7db8f159625b81867a9b3a34f7c2d4b4b2c627e55906e456f4ac",
+      "bytes": 201391,
+      "sha256": "2985fe6785e17b162670fc45baae7dd61643b6c78957f8857d8c98c73e82b1d9"
+    },
+    {
+      "file": "12-paired-quarter.jpg",
+      "note": "Browser A/B of original vs revised wide canvas; same camera and M2 dense station 25%, 34°; no wrapper UI",
+      "beforeSourceSha256": "b97d775e556a7db8f159625b81867a9b3a34f7c2d4b4b2c627e55906e456f4ac",
+      "bytes": 21219,
+      "sha256": "2487f4befb6f381bff12f47106c0b9ae1cae74f664b3d5fac250f6eac64ec572"
+    }
+  ]
+}

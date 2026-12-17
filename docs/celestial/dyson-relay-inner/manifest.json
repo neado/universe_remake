@@ -1,0 +1,81 @@
+{
+  "id": "dyson-relay-inner",
+  "route": "atlas-orbit:dyson-relay-inner",
+  "system": "dyson-horizon",
+  "parent": "Helios-IX Dyson",
+  "kind": "actual component render only",
+  "provenance": "fictional target and configuration, historical Dyson hypothesis only as inspiration",
+  "claimedBase": "b0e5e2ba122c65e297bebea0d43f562bd880805f45f3bb001763c9b2e7ac1de4",
+  "ledgerClaim": "219d083418c9892a8969225a232e30bbfae32bb28de2be8db85e8b511bd6bec7",
+  "dimensions": [
+    1280,
+    720
+  ],
+  "colorScale": "schematic and uncalibrated",
+  "renderer": {
+    "sha256": "cecba3cf57e102508e8f3818130c67e4c4cd8ed2848a3ef28c6ace2e676a767c",
+    "backend": "@napi-rs/canvas 0.1.100"
+  },
+  "acceptance": {
+    "componentTests": "6 passed",
+    "browserNativeEntry": "not run; integrate the shared game route first"
+  },
+  "originals": [
+    {
+      "id": "arrival",
+      "label": "初见采集阵",
+      "path": "evidence/arrival.webp",
+      "sha256": "99df5720446c614417e64c2b34f47784e2d2d54e4da94878eb7064f125a990ec",
+      "bytes": 58906
+    },
+    {
+      "id": "basalt",
+      "label": "黑曜岩省",
+      "path": "evidence/basalt.webp",
+      "sha256": "e50e02f9b3c1730469deebd4d9f0478b8cc6a1f51f4a262887b03fc3f6e9c05a",
+      "bytes": 63006
+    },
+    {
+      "id": "transit",
+      "label": "采集翼凌日",
+      "path": "evidence/transit.webp",
+      "sha256": "170c3ae4090a61e538a7355cd6adcc21193a2b0d6ab4b5b8d9b18ec653bd3cd7",
+      "bytes": 49592
+    },
+    {
+      "id": "nightside",
+      "label": "夜半球熔流",
+      "path": "evidence/nightside.webp",
+      "sha256": "748ecb35826941db739b0c831a39b3f4a97b28c783c7cb2cbb91d07d56796e5c",
+      "bytes": 57864
+    },
+    {
+      "id": "thermal",
+      "label": "伪彩相对热辐射",
+      "path": "evidence/thermal.webp",
+      "sha256": "1a0bbba64c0185beb8dd848082e8b66527fd33edc5e21cc328cb052086897f3c",
+      "bytes": 65324
+    },
+    {
+      "id": "grazing",
+      "label": "低角掠光",
+      "path": "evidence/grazing.webp",
+      "sha256": "e4e63c8c3ea17a1e35e53cafa98ba5f3fec07c1c4002b48af045a9db6c0de739",
+      "bytes": 58932
+    },
+    {
+      "id": "polar",
+      "label": "南极地形",
+      "path": "evidence/polar.webp",
+      "sha256": "a2492e8ad0b89db36057a77d446ca9b1ccc4fd31bfb3ec650ad3e29ffdc6ebfa",
+      "bytes": 57460
+    },
+    {
+      "id": "departure",
+      "label": "离场阵列远景",
+      "path": "evidence/departure.webp",
+      "sha256": "d9f3020fa3fce91f935c4c286142a70f1fef1f0f3110e4d96bdefcce03a862e4",
+      "bytes": 46088
+    }
+  ]
+}

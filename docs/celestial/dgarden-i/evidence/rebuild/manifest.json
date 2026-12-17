@@ -1,0 +1,479 @@
+{
+  "target": "dgarden-i",
+  "route": "atlas-orbit:dgarden-i",
+  "worker": "dot-atlas-orbit-73e9",
+  "slot": 5,
+  "base": "dd0165a6d33623d4e4dd474f38a77a73809c1991a1c26a4a4deb14d9a2d9b472",
+  "previous": "a48dbb4afd8a94afaab54501c057aca16ec4b186b17c634b8439f795ec50fd4f",
+  "baseline": "before-*.jpg: prior observer, rendered inside same browser session with the new capture adapter and exactly matching camera/light input",
+  "claim": "426c362030db6e9c562bd5caefcfe5efb8a8910eee53a5c46599fccb4ed628d5",
+  "disclosure": "Fictional airless impact moon. All stills: isolated Three.js component in Chromium, no shared Atlas hookup. Natural = model colour; relief = neutralized material; ejecta = model proxy, not a physical spectral band.",
+  "format": "Direct WebGL2 canvas JPEG .93, same 1280 x 800 viewport and DPR 1 throughout. Camera FOV Y: 2 atan(0.455), near=0.02, far=20, up=[0,1,0]. No post-processing or external maps.",
+  "componentSHA256": {
+    "src/celestial-observers/dgarden-i/observer.mjs": "142a20de17173a1740e13b758390f180c7a83de80a667c1257d593e01a5cfeec",
+    "src/celestial-observers/dgarden-i/terrain.mjs": "04249a65ae8fcd51299525f018e48ce1c1705d255fe6d31f0d4e9d11e0fc2d4c",
+    "tools/celestial-tests/dgarden-i/browser.cjs": "907d1687e214347313ee55613c2fc88ac02391f18445fe6c156f498d420c7ae4",
+    "tools/celestial-tests/dgarden-i/capture.mjs": "f6731583c3d018b1e0ce58ef1ccada323859257b5f405b62242af9fdc093b327",
+    "tools/celestial-tests/dgarden-i/capture.py": "1a8cb1bba626f0a5f3b3cdc469e58d0432963d905c98d9df7b2c6625963c147d",
+    "tools/celestial-tests/dgarden-i/contract.mjs": "3b0658705f4748a2793351059f400159233ab2d372e52be24eab9f631ecf1ce7"
+  },
+  "tests": {
+    "node": "24.24.0 | contract pass: own catalog target, 8 negative neighbors, real warp cancellation and re-entry, session lifecycle, independent texture ownership, finite mip chain",
+    "chromiumPageErrors": 0,
+    "glErrors": 0,
+    "gpuResourceCountersAfterUnmount": {
+      "textures": 0,
+      "geometries": 0
+    }
+  },
+  "three": "160",
+  "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "width": 1280,
+  "height": 800,
+  "prewarmMs": 1981.3,
+  "warmFactoryMs": 20.2,
+  "remountMs": 18.1,
+  "reentryIdentical": true,
+  "frames": [
+    {
+      "id": "01-dawn-arrival",
+      "mode": "natural",
+      "position": [
+        1.922532440496487,
+        0.7738316269428956,
+        2.7456608727921106
+      ],
+      "aim": [
+        0.5349309925327685,
+        0.224951054343865,
+        0.8149235017462224
+      ],
+      "light": [
+        0.8927874019332731,
+        0.35836794954530027,
+        0.27295250079076655
+      ],
+      "triangles": 82368,
+      "bytes": 99100,
+      "sha256": "412e091d47a9404fb44edcfc05528daac4fd5e272d326e6fa521b82983e5ca8b"
+    },
+    {
+      "id": "02-white-crown",
+      "mode": "natural",
+      "position": [
+        0.920553655622459,
+        0.5254026615581171,
+        1.7313096229004714
+      ],
+      "aim": [
+        0.45347470720318184,
+        0.25881904510252074,
+        0.8528618832022028
+      ],
+      "light": [
+        0.48907380036690284,
+        0.6293203910498374,
+        0.6039558454088797
+      ],
+      "triangles": 82368,
+      "bytes": 200900,
+      "sha256": "4dd7a2d237695a985719c0c7906bd7aef7cdcedff783f17bd85bdf3df495ff29"
+    },
+    {
+      "id": "03-crown-raking-light",
+      "mode": "relief",
+      "position": [
+        0.8091029684419168,
+        0.4161056604314285,
+        1.4596603940010853
+      ],
+      "aim": [
+        0.5382998836988393,
+        0.28192189559966774,
+        0.8110070677475185
+      ],
+      "light": [
+        0.9497531263931349,
+        0.3090169943749474,
+        -0.04977445222138976
+      ],
+      "triangles": 82368,
+      "bytes": 264978,
+      "sha256": "c424aa48b0b1b8338cf5604872d7fcbc46c64dddb87544a810372d7050f11804"
+    },
+    {
+      "id": "04-overlapping-terraces",
+      "mode": "relief",
+      "position": [
+        -0.1188551704589746,
+        -0.7945223320725149,
+        1.6997081256184015
+      ],
+      "aim": [
+        -0.15363084203234828,
+        -0.42261826174069944,
+        0.8977779832832469
+      ],
+      "light": [
+        -0.876669557488673,
+        -0.374606593415912,
+        0.30186153637378166
+      ],
+      "triangles": 82368,
+      "bytes": 226076,
+      "sha256": "181b378109a34ec602a919804d91a51b1ef162b7f69767748b0752afa2686e9a"
+    },
+    {
+      "id": "05-ejecta-provenance",
+      "mode": "ejecta",
+      "position": [
+        -0.3027128500059171,
+        1.0608581752295674,
+        2.1539138475087363
+      ],
+      "aim": [
+        -0.12508795454789962,
+        0.4383711467890774,
+        0.8900470444250977
+      ],
+      "light": [
+        0.20043285704343575,
+        0.45399049973954675,
+        0.8681700846974874
+      ],
+      "triangles": 82368,
+      "bytes": 191201,
+      "sha256": "91d94ee15bd2e5b7e07bd36635f288be91c180f42b0748f7cd3d1e9fa8b99ed8"
+    },
+    {
+      "id": "06-weathered-farside",
+      "mode": "natural",
+      "position": [
+        -1.7001312925611058,
+        0.6067726052974125,
+        -2.6179726112996478
+      ],
+      "aim": [
+        -0.5346324819374546,
+        0.1908089953765448,
+        -0.8232618274527194
+      ],
+      "light": [
+        -0.09549150281252618,
+        0.4067366430758002,
+        -0.9085409600397961
+      ],
+      "triangles": 82368,
+      "bytes": 91120,
+      "sha256": "bf1724e10a01b66327ef97b7265d2ac026f795023306cd59c1debcc31177f8ee"
+    },
+    {
+      "id": "07-polar-limb",
+      "mode": "natural",
+      "position": [
+        -0.9704960471520384,
+        2.597514793804593,
+        0.8143428752242838
+      ],
+      "aim": [
+        -0.3527185535174725,
+        0.9287940462991671,
+        0.2616308347388102
+      ],
+      "light": [
+        0.37912474409613955,
+        0.24192189559966773,
+        0.8931619253212153
+      ],
+      "triangles": 82368,
+      "bytes": 102017,
+      "sha256": "fe5472339964f5f95c6d0cbdce7bdbb29337fca7be5f725485ca3ab3f8f1675b"
+    },
+    {
+      "id": "08-dust-to-rays",
+      "mode": "ejecta",
+      "position": [
+        3.0496974935194707,
+        -0.38023235142406014,
+        0.5377439511064616
+      ],
+      "aim": [
+        0.9774671453588046,
+        -0.10186934340514747,
+        0.17235383048284025
+      ],
+      "light": [
+        0.8667064471094822,
+        0.29237170472273677,
+        0.4041518536594618
+      ],
+      "triangles": 82368,
+      "bytes": 96919,
+      "sha256": "56b0ea1d233c361de5f337fa589f94b91f93eb80eeef05b9caa7ce1436378396"
+    },
+    {
+      "id": "09-copper-crescent",
+      "mode": "natural",
+      "position": [
+        0.3796527342763384,
+        0.48100545213739704,
+        2.701369570490235
+      ],
+      "aim": [
+        0.21507664256879322,
+        0.24064817766693034,
+        0.9642589717502268
+      ],
+      "light": [
+        0.8029867043792831,
+        0.5877852522924731,
+        0.09859436990808074
+      ],
+      "triangles": 82368,
+      "bytes": 143241,
+      "sha256": "60d6c78f3c02abb54debf29dc103471a30b9c948b4ce0ec03286295b1ebf4266"
+    },
+    {
+      "id": "10-orbital-pass",
+      "mode": "natural",
+      "position": [
+        0.1782006961696815,
+        1.236491899417015,
+        1.2679638380335392
+      ],
+      "aim": [
+        0.22833381293017896,
+        0.43465837045899725,
+        0.6943189397320205
+      ],
+      "light": [
+        -0.49796122221224054,
+        -0.3420201433256687,
+        0.796904538029732
+      ],
+      "triangles": 82368,
+      "bytes": 247865,
+      "sha256": "2d1deb50ce29b2870e806580e100f411c8ae9f6cefd8b60ca7dafce3a8ae94a5"
+    },
+    {
+      "id": "11-cradle",
+      "mode": "natural",
+      "position": [
+        1.3937715783105198,
+        0.5071727347032785,
+        1.088933700767591
+      ],
+      "aim": [
+        0.5858591331999556,
+        0.42563735581699913,
+        0.8114823143900226
+      ],
+      "light": [
+        -0.6916548014802255,
+        0.20791169081775934,
+        0.6916548014802256
+      ],
+      "triangles": 82368,
+      "bytes": 178889,
+      "sha256": "8a7e93f0f75955bd4a0cd4d62aaf0506d6e2f249b3b1e82cde4f64b351842685"
+    },
+    {
+      "id": "12-dust-veil",
+      "mode": "natural",
+      "position": [
+        0.5991349778365507,
+        0.40499372379379045,
+        2.818708456371541
+      ],
+      "aim": [
+        0.35118255886332705,
+        0.29917310096006544,
+        0.9377450892426318
+      ],
+      "light": [
+        0.7501074952546007,
+        0.374606593415912,
+        -0.5449849958780468
+      ],
+      "triangles": 82368,
+      "bytes": 90441,
+      "sha256": "669e773e1ba255f5fb7d99e1117b83bcbb940cbffefad1babf4564a0b1134930"
+    },
+    {
+      "id": "before-01-dawn-arrival",
+      "mode": "natural",
+      "position": [
+        1.922532440496487,
+        0.7738316269428956,
+        2.7456608727921106
+      ],
+      "aim": [
+        0.5349309925327685,
+        0.224951054343865,
+        0.8149235017462224
+      ],
+      "light": [
+        0.8927874019332731,
+        0.35836794954530027,
+        0.27295250079076655
+      ],
+      "triangles": 6016,
+      "bytes": 54790,
+      "sha256": "b5110fd2a6b11ac18aac920f077c9e676d825ee324adac8df88ccaf40382f32d"
+    },
+    {
+      "id": "before-03-crown-raking-light",
+      "mode": "relief",
+      "position": [
+        0.8091029684419168,
+        0.4161056604314285,
+        1.4596603940010853
+      ],
+      "aim": [
+        0.5382998836988393,
+        0.28192189559966774,
+        0.8110070677475185
+      ],
+      "light": [
+        0.9497531263931349,
+        0.3090169943749474,
+        -0.04977445222138976
+      ],
+      "triangles": 6016,
+      "bytes": 64848,
+      "sha256": "1d6c45233ee38bc048923c77470b4e3244b93939d976cd2f9f3f4ac218abd62c"
+    },
+    {
+      "id": "before-05-ejecta-provenance",
+      "mode": "ejecta",
+      "position": [
+        -0.3027128500059171,
+        1.0608581752295674,
+        2.1539138475087363
+      ],
+      "aim": [
+        -0.12508795454789962,
+        0.4383711467890774,
+        0.8900470444250977
+      ],
+      "light": [
+        0.20043285704343575,
+        0.45399049973954675,
+        0.8681700846974874
+      ],
+      "triangles": 6016,
+      "bytes": 67351,
+      "sha256": "8d13ff22401626a65e122be621919905c7fb09db6bda0bc7281d88263c386693"
+    }
+  ],
+  "browser": "158.0.8127.0",
+  "softwareProfile": {
+    "capture": "Mesa EGL GLES3 harness, 4 llvmpipe threads, 1280x720, 1 setup + 3 warm-ups + 9 timed fenced draws. Not a full-game or hardware GPU rate; no additional images from this profile included.",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "atlasSHA256": "e32ef3b7ed8ebb8f956c7870dfe53da43d73c6c35ec4daf045d5a7ece05ff41b",
+    "atlasBytes": 22369624,
+    "coldNodeBakeMs": 1690.9,
+    "grid": [
+      288,
+      144
+    ],
+    "timings": [
+      {
+        "id": "01-dawn-arrival",
+        "component_ms_median_min_max": [
+          37.527,
+          31.242,
+          53.377
+        ]
+      },
+      {
+        "id": "02-white-crown",
+        "component_ms_median_min_max": [
+          48.376,
+          42.626,
+          52.446
+        ]
+      },
+      {
+        "id": "03-crown-raking-light",
+        "component_ms_median_min_max": [
+          70.101,
+          58.83,
+          85.316
+        ]
+      },
+      {
+        "id": "04-overlapping-terraces",
+        "component_ms_median_min_max": [
+          68.257,
+          63.356,
+          87.037
+        ]
+      },
+      {
+        "id": "05-ejecta-provenance",
+        "component_ms_median_min_max": [
+          50.89,
+          46.696,
+          58.438
+        ]
+      },
+      {
+        "id": "06-weathered-farside",
+        "component_ms_median_min_max": [
+          36.677,
+          34.508,
+          43.908
+        ]
+      },
+      {
+        "id": "07-polar-limb",
+        "component_ms_median_min_max": [
+          50.672,
+          49.774,
+          62.875
+        ]
+      },
+      {
+        "id": "08-dust-to-rays",
+        "component_ms_median_min_max": [
+          41.415,
+          38.786,
+          55.004
+        ]
+      },
+      {
+        "id": "09-copper-crescent",
+        "component_ms_median_min_max": [
+          48.599,
+          47.74,
+          56.653
+        ]
+      },
+      {
+        "id": "10-orbital-pass",
+        "component_ms_median_min_max": [
+          73.563,
+          64.159,
+          87.697
+        ]
+      },
+      {
+        "id": "11-cradle",
+        "component_ms_median_min_max": [
+          67.556,
+          58.777,
+          73.306
+        ]
+      },
+      {
+        "id": "12-dust-veil",
+        "component_ms_median_min_max": [
+          40.213,
+          37.505,
+          44.257
+        ]
+      }
+    ]
+  }
+}

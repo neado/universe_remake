@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas Drift · Horizon II component harness</title>
+<style>
+  html,body{margin:0;min-height:100%;background:#101018}
+  #host{margin:auto}
+  #home{margin:10px}
+  body[data-status=observer] #home{position:absolute;opacity:0;pointer-events:none}
+</style>
+<body data-status="observer"><button id="home" type="button">打开 Horizon II 组件</button><div id="host"></div>
+<script type="module">
+  import { mountGhaloIiObserver as mount } from '../../../src/celestial-observers/ghalo-ii/observer.mjs';
+  const home=document.getElementById('home'), host=document.getElementById('host');
+  window.mountHorizon=mount;
+  function open() {
+    home.focus();
+    window.subject=mount(host,{onExit(result){
+      window.lastExit=result;
+      document.body.dataset.status='exited';
+      home.focus();
+    }});
+    document.body.dataset.status='observer';
+  }
+  home.addEventListener('click',open);
+  open();
+</script>
+</body></html>

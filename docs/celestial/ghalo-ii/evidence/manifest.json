@@ -1,0 +1,160 @@
+{
+  "id": "ghalo-ii",
+  "route": "atlas-orbit:ghalo-ii",
+  "source": "Cloud isolated browser, actual scene component / SwiftShader; not full game, telescope image or physical phone",
+  "browser": "HeadlessChrome/158.0.8127.0",
+  "probe": {
+    "yawBoundaryEvents": 8,
+    "redundantDraws": 0,
+    "reverseDraws": 1,
+    "pixelBudget": 760000,
+    "uncappedAt2x": 2715452,
+    "actualPixels": 759278
+  },
+  "files": [
+    {
+      "file": "01-alignment.png",
+      "sha256": "6afc75a95754f9a3171a43fd36b2be18bd28322c84b333bd90634e7e46fe70b2",
+      "bytes": 450762,
+      "size": [
+        1280,
+        825
+      ],
+      "description": "三体同框：蓝灰卫星、金色母星环、背景弯光示意",
+      "mode": {
+        "id": "alignment",
+        "yaw": 0,
+        "pitch": 0,
+        "gain": 1,
+        "guides": true,
+        "lensing": true
+      }
+    },
+    {
+      "file": "02-ice-fractures.png",
+      "sha256": "71e59528b2ed709bd0cd3964f015a7928bef6f59624eb08dcdcd3da16e7524b9",
+      "bytes": 494623,
+      "size": [
+        1280,
+        825
+      ],
+      "description": "近掠：冷色折脊和暗坑，实际 WebGL 组件画面",
+      "mode": {
+        "id": "fracture",
+        "yaw": 0,
+        "pitch": 0,
+        "gain": 1,
+        "guides": true,
+        "lensing": true
+      }
+    },
+    {
+      "file": "03-ring-transit.png",
+      "sha256": "23670070fa88c60b7721f203664965b5fc6a2fa44f8e3921518cfd04a2561d6e",
+      "bytes": 441147,
+      "size": [
+        1280,
+        825
+      ],
+      "description": "母星环系：前后遮挡与外侧卫星",
+      "mode": {
+        "id": "rings",
+        "yaw": 0,
+        "pitch": 0,
+        "gain": 1,
+        "guides": true,
+        "lensing": true
+      }
+    },
+    {
+      "file": "04-shadow.png",
+      "sha256": "319cd45ec0d69dffe4547e9c3776a13eea9e28ae2b95af67dd785d26c2729a7c",
+      "bytes": 439261,
+      "size": [
+        1280,
+        825
+      ],
+      "description": "掩光：同一卫星的低照度轮廓",
+      "mode": {
+        "id": "shadow",
+        "yaw": 0,
+        "pitch": 0,
+        "gain": 1,
+        "guides": true,
+        "lensing": true
+      }
+    },
+    {
+      "file": "05-warped-disk.png",
+      "sha256": "ca16101d9f72464dfdec76ebdd2a7bec51e6d5bd26af5c5391ecfa80bb3f39c9",
+      "bytes": 418185,
+      "size": [
+        1280,
+        825
+      ],
+      "description": "开弯光示意：亮带绕过黑影（非相对论数值模拟）",
+      "mode": {
+        "id": "lensing",
+        "yaw": 0,
+        "pitch": 0,
+        "gain": 1,
+        "guides": true,
+        "lensing": true
+      }
+    },
+    {
+      "file": "06-flat-disk.png",
+      "sha256": "b97bd6d1b2acd1034448d5c7d00f977b66a0574d7f344911bede668d69562d99",
+      "bytes": 388803,
+      "size": [
+        1280,
+        825
+      ],
+      "description": "关弯光示意：平盘基线，供定性对照",
+      "mode": {
+        "id": "lensing",
+        "yaw": 0,
+        "pitch": 0,
+        "gain": 1,
+        "guides": true,
+        "lensing": false
+      }
+    },
+    {
+      "file": "07-reverse-terrain.png",
+      "sha256": "298c9fca7ff438667bb18877734111e497c0101b82d3138cb6b9e6b2aaffd6b2",
+      "bytes": 522245,
+      "size": [
+        1280,
+        825
+      ],
+      "description": "真实拖动后转到另一面，调高显示增益且关闭标线",
+      "mode": {
+        "id": "fracture",
+        "yaw": 0.976,
+        "pitch": 0.41600000000000004,
+        "gain": 1.8,
+        "guides": false,
+        "lensing": true
+      }
+    },
+    {
+      "file": "08-narrow-keys.png",
+      "sha256": "fbe7532d133539aba0a8027e2f5198cd91226cab9c6639fc51ac81dff9dc7439",
+      "bytes": 219464,
+      "size": [
+        422,
+        1030
+      ],
+      "description": "422px 窄屏模拟，使用方向键旋转；非手机真机",
+      "mode": {
+        "id": "rings",
+        "yaw": -0.36,
+        "pitch": 0,
+        "gain": 1,
+        "guides": true,
+        "lensing": true
+      }
+    }
+  ]
+}
