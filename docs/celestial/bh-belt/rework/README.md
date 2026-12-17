@@ -7,7 +7,7 @@
 ```sh
 set -eu
 base=80f86a62501af65fc75e7d0429319ec6cad476d93fd64c392a7c88041ae7e088
-target=2843ed7050870dcecdcdb4259906b9ced030933626ca6bce25b9191080c99cef
+target=4217abb68a1802e372be878420434b72a6cf2c4d083e11905cb9c8a716f4480e
 src=src/celestial-observers/bh-belt
 testdir=tools/celestial-tests/bh-belt
 patches="$PWD/docs/celestial/bh-belt/rework"

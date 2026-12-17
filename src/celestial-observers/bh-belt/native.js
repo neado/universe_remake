@@ -17,6 +17,7 @@ export function bindTidalSurvey({scene,resetFlight}) {
     }
   },true);
   const current=()=>{
+    if(!scene.wonderDive?.active)return false;
     const st=scene.getStatus();
     return st.wonderDiveActive && st.lockedWonderId===st.wonderDiveBodyId &&
       isTidalSurveyTarget(st.systemId,st.wonderDiveBodyId);
@@ -69,10 +70,18 @@ export function bindTidalSurvey({scene,resetFlight}) {
       launcher.type='button';
       launcher.dataset.bhTidal='flight';
       launcher.textContent='观测洛希带 · 碎岩潮差';
-      launcher.style.cssText='position:fixed;top:clamp(64px,12vh,120px);right:3vw;z-index:950;pointer-events:auto;cursor:pointer;border:1px solid #e5bd83;border-radius:20px;color:#ffdfaa;background:#0b172be6;font:600 14px/1.5 sans-serif;padding:10px 21px';
+      launcher.style.cssText='position:fixed;left:max(14px,env(safe-area-inset-left));z-index:29;pointer-events:auto;cursor:pointer;border:1px solid #e5bd83;border-radius:20px;color:#ffdfaa;background:#0b172be6;font:600 14px/1.5 sans-serif;padding:10px 21px';
       launcher.addEventListener('click',open);
       document.body.appendChild(launcher);
     }
+    // Keep the stock guide, ribbon settings and HUD toggles usable.
+    const narrow=window.innerWidth<=700;
+    if(launcher.dataset.narrow!==String(narrow)){
+      launcher.style.top=narrow?'calc(154px + env(safe-area-inset-top))':'max(76px, calc(env(safe-area-inset-top) + 64px))';
+      launcher.dataset.narrow=String(narrow);
+    }
+    const busy=!!document.querySelector('.colony-panel:not([hidden]), #ribbon-settings[open], body.hud-hidden');
+    if(launcher.hidden!==busy)launcher.hidden=busy;
     return !!dialog;
   }
   function guideButton(start){

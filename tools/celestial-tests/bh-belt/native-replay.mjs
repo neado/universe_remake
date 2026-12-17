@@ -137,6 +137,9 @@ try{
   assert.equal(before.body,ID);assert.equal(before.instrument,null);
   await moved(before);
   await check('Ship moves on original trajectory');
+  const surveyRect=await flight.boundingBox(),settingsRect=await page.locator('#ribbon-settings summary').boundingBox();
+  assert(surveyRect && settingsRect && surveyRect.x+surveyRect.width<settingsRect.x,'Keep survey left of ribbon-settings');
+  record.flightControls={surveyRect,settingsRect};
   await frame('02-cruise','正常巡礼 · 飞行中仍可打开潮差观测仪');
   await flight.click();
   await dialog.waitFor({state:'visible'});
