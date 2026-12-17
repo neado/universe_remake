@@ -1,0 +1,35 @@
+diff --git a/src/explore/explore-app.js b/src/explore/explore-app.js
+index 217a51d..cb182da 100644
+--- a/src/explore/explore-app.js
++++ b/src/explore/explore-app.js
+@@ -9,6 +9,7 @@ import {syncOlympusTerraces} from '../celestial-observers/imp-gas-moon/index.js'
+ import { createTrappistObservation } from '../ui/trappist-observation.js';
+ import { createVelaObservation } from '../vela-observatory.js';
+ import { createCarinaObservation } from '../ui/carina-observation.js';
++import { createCarToxicBridge } from '../celestial-observers/car-toxic/bridge.js';
+ import { createCarinaLavaObservation } from '../ui/carina-lava-observation.js';
+ import { createGargantuaObservation } from '../ui/gargantua-observation.js';
+ import { createMillerClockObservation } from '../miller-clock-observatory.js';
+@@ -709,6 +710,7 @@ function syncColonyPanel(st) {
+         if (velaObservation) listEl.appendChild(velaObservation);
+         const carinaObservation = createCarinaObservation(item.id, resetFlightInput);
+         if (carinaObservation) listEl.appendChild(carinaObservation);
++        carToxicBridge.addGuideEntry(listEl, st.systemId, item.id);
+         const carinaLavaObservation = createCarinaLavaObservation(item.id, resetFlightInput);
+         if (carinaLavaObservation) listEl.appendChild(carinaLavaObservation);
+         const gargantuaObservation = createGargantuaObservation(item.id, resetFlightInput);
+@@ -2401,12 +2403,13 @@ const skyPanel = bindSkyPanel(scene,{
+   },
+   photo:captureSightseeingPostcard,
+ });
++const carToxicBridge = createCarToxicBridge(scene, resetFlightInput);
+ const session = bindAtlasSession({
+   host, ledger, ship: scene, audio: bridgeAudio, resetFlight: resetFlightInput,
+   stopTour: () => { autoTourScheduler.stop(); setSettingsPopoverOpen(false); },
+ });
+ function loop() {
+-  if (session.frame(input)) {
++  if (carToxicBridge.sync(hudHidden) || session.frame(input)) {
+     skyPanel.hide();
+     lastLoopPerfMs = performance.now();
+     requestAnimationFrame(loop);
