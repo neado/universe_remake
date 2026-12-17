@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-gas",
+  "sourceCommit": "18ae8caf242c22505b22ce31b4660425b4b43a927ac026756eb7919f8f5c5e2f",
+  "build": "2a2721311c2c378ba79e194d3b4e022caa55d56af97423d7ee8af1ffbeb8d66d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "7004fea764f67cc177dd6ec3f563dc7e4e5c8318851c68ef62d62a5fbaa8d925"
+    }
+  },
+  "routes": {
+    "deep-approach:arr-gas": {
+      "kind": "flight-scene",
+      "entry": "Loaded actual Explore with Arrakis system selected; G destination list → clicked arr-gas → active native dive → G opened flight material; compare button focused.",
+      "exit": "Esc released native flight control, removed target HUD and returned focus to explore-canvas. Post-exit W moved ship.",
+      "reset": "After each held epoch pair, G closed observation and G reopened initial epoch 0; normal flight resumed without a held camera.",
+      "neighbor": "After takeover, G opened destination list; selected arr-toxic, confirmed locked target and hidden target controls with empty arr-gas route.",
+      "focus": "Target open focused compare; exit focused explore-canvas instead of a hidden flight control.",
+      "change": {
+        "channel": "main-renderer",
+        "action": "Hold original camera at 12% via native scrub slider; compare button switches signed tracer advection on the real globe material from 0 to 36 simulated hours while light and view stay fixed.",
+        "before": "T+0 h; equatorial shift 0 degrees; ROI mean encoded Y = 172.311448",
+        "after": "T+36 h; equatorial shift +45.72 degrees; ROI mean encoded Y = 163.903651; RGB8 MAE = 38.615084"
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "0c9db261be5cd8f80129f1de4a114813c053be0fb4d88db1ba6bac69df158612"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/12-a.png",
+      "sha256": "0873a259116a557ecbc6baeef030a262abd6f88dc4b74941518f80727b3d371d",
+      "caption": "巡飞 12% · 行星全盘云带 · T+0 h",
+      "route": "deep-approach:arr-gas",
+      "build": "2a2721311c2c378ba79e194d3b4e022caa55d56af97423d7ee8af1ffbeb8d66d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/12-b.png",
+      "sha256": "380d1b32c0d9b0315953944540d26c5fd6a6595275ded096ed2b787661dc6438",
+      "caption": "巡飞 12% · 行星全盘云带 · T+36 h",
+      "route": "deep-approach:arr-gas",
+      "build": "2a2721311c2c378ba79e194d3b4e022caa55d56af97423d7ee8af1ffbeb8d66d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/35-a.png",
+      "sha256": "de63cee839da18e5b062f4cadfe553018333ab067b7143362e7fc6c29659687f",
+      "caption": "巡飞 35% · 受光云带边缘 · T+0 h",
+      "route": "deep-approach:arr-gas",
+      "build": "2a2721311c2c378ba79e194d3b4e022caa55d56af97423d7ee8af1ffbeb8d66d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/35-b.png",
+      "sha256": "5dd4fd0d354728b56546006587d4045dc8c679e878b56eac1eaf917eeb079e46",
+      "caption": "巡飞 35% · 受光云带边缘 · T+36 h",
+      "route": "deep-approach:arr-gas",
+      "build": "2a2721311c2c378ba79e194d3b4e022caa55d56af97423d7ee8af1ffbeb8d66d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/62-a.png",
+      "sha256": "5b21e172d795fc94bb902838154ac6d6ad14d5ed29e200fb3701bf79455975f3",
+      "caption": "巡飞 62% · 环平面上方的背光云层 · T+0 h",
+      "route": "deep-approach:arr-gas",
+      "build": "2a2721311c2c378ba79e194d3b4e022caa55d56af97423d7ee8af1ffbeb8d66d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/62-b.png",
+      "sha256": "2c69eb21dbc7a4bf73d9326aa9ba3dd7b96c48b61a9397d53bdc72eb6066e66f",
+      "caption": "巡飞 62% · 环平面上方的背光云层 · T+36 h",
+      "route": "deep-approach:arr-gas",
+      "build": "2a2721311c2c378ba79e194d3b4e022caa55d56af97423d7ee8af1ffbeb8d66d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/85-a.png",
+      "sha256": "b33e53cf645563b0682c34a9b5f211dad0605a874183aea3f98ddd96b71dcb18",
+      "caption": "巡飞 85% · 背光侧近距云带 · T+0 h",
+      "route": "deep-approach:arr-gas",
+      "build": "2a2721311c2c378ba79e194d3b4e022caa55d56af97423d7ee8af1ffbeb8d66d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/85-b.png",
+      "sha256": "75e79fc5872fe5c04dadccf50e1c275016093e223789fce18587cd39931abf2b",
+      "caption": "巡飞 85% · 背光侧近距云带 · T+36 h",
+      "route": "deep-approach:arr-gas",
+      "build": "2a2721311c2c378ba79e194d3b4e022caa55d56af97423d7ee8af1ffbeb8d66d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "023ccab983f16909986e63447154880c49c561f0fe362a84408b0a856fd8dd8f"
+  }
+}

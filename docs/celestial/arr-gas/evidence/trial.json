@@ -1,0 +1,667 @@
+{
+  "id": "arr-gas",
+  "sys": "arrakis-dune",
+  "browser": "138.0.7204.0",
+  "viewport": [
+    1320,
+    820
+  ],
+  "entry": {
+    "route": "deep-approach:arr-gas",
+    "mode": "0",
+    "phase": "0.01976",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "forecastHours": 0,
+      "equatorialDriftDeg": 0,
+      "latitude30DriftDeg": 0,
+      "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+    },
+    "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+  },
+  "frames": [
+    {
+      "phase": 12,
+      "before": {
+        "route": "deep-approach:arr-gas",
+        "mode": "0",
+        "phase": "0.12000",
+        "active": "scrub",
+        "camera": [
+          2129.526605,
+          48.249703,
+          -1501.650294,
+          -0.149369,
+          -0.21865,
+          0.018979,
+          0.964117,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "forecastHours": 0,
+          "equatorialDriftDeg": 0,
+          "latitude30DriftDeg": 0,
+          "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "after": {
+        "route": "deep-approach:arr-gas",
+        "mode": "1",
+        "phase": "0.12000",
+        "active": "compare",
+        "camera": [
+          2129.526605,
+          48.249703,
+          -1501.650294,
+          -0.149369,
+          -0.21865,
+          0.018979,
+          0.964117,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "forecastHours": 36,
+          "equatorialDriftDeg": 45.72,
+          "latitude30DriftDeg": -29.30629966406541,
+          "label": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+      },
+      "restore": {
+        "route": "deep-approach:arr-gas",
+        "mode": "0",
+        "phase": "0.12000",
+        "active": "compare",
+        "camera": [
+          2129.526605,
+          48.249703,
+          -1501.650294,
+          -0.149369,
+          -0.21865,
+          0.018979,
+          0.964117,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "forecastHours": 0,
+          "equatorialDriftDeg": 0,
+          "latitude30DriftDeg": 0,
+          "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "pathA": "frames/12-a.png",
+      "pathB": "frames/12-b.png",
+      "flightA": {
+        "position": [
+          2132.995501183921,
+          42.25659020422375,
+          -1510.137600142562
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          2132.995501183921,
+          42.25659020422375,
+          -1510.137600142562
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "controlSHA256": "847687025cb4b23f0fa0d281375296e2e1fc107d54a3875b4c105efde6f98efe"
+    },
+    {
+      "phase": 35,
+      "before": {
+        "route": "deep-approach:arr-gas",
+        "mode": "0",
+        "phase": "0.35000",
+        "active": "scrub",
+        "camera": [
+          2121.532358,
+          24.121602,
+          -1623.392943,
+          -0.049323,
+          -0.530755,
+          -0.015012,
+          0.845956,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "forecastHours": 0,
+          "equatorialDriftDeg": 0,
+          "latitude30DriftDeg": 0,
+          "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "after": {
+        "route": "deep-approach:arr-gas",
+        "mode": "1",
+        "phase": "0.35000",
+        "active": "compare",
+        "camera": [
+          2121.532358,
+          24.121602,
+          -1623.392943,
+          -0.049323,
+          -0.530755,
+          -0.015012,
+          0.845956,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "forecastHours": 36,
+          "equatorialDriftDeg": 45.72,
+          "latitude30DriftDeg": -29.30629966406541,
+          "label": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+      },
+      "restore": {
+        "route": "deep-approach:arr-gas",
+        "mode": "0",
+        "phase": "0.35000",
+        "active": "compare",
+        "camera": [
+          2121.532358,
+          24.121602,
+          -1623.392943,
+          -0.049323,
+          -0.530755,
+          -0.015012,
+          0.845956,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "forecastHours": 0,
+          "equatorialDriftDeg": 0,
+          "latitude30DriftDeg": 0,
+          "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "pathA": "frames/35-a.png",
+      "pathB": "frames/35-b.png",
+      "flightA": {
+        "position": [
+          2125.826442789141,
+          21.70210855162867,
+          -1633.1751654318443
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          2125.826442789141,
+          21.70210855162867,
+          -1633.1751654318443
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "controlSHA256": "792d273e3451a6ca1fc535f3176fd81d838dd2231d024905eaf9c9dd1031c517"
+    },
+    {
+      "phase": 62,
+      "before": {
+        "route": "deep-approach:arr-gas",
+        "mode": "0",
+        "phase": "0.62000",
+        "active": "scrub",
+        "camera": [
+          2187.590256,
+          35.756351,
+          -1703.686916,
+          -0.130224,
+          0.928704,
+          0.056257,
+          -0.342615,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "forecastHours": 0,
+          "equatorialDriftDeg": 0,
+          "latitude30DriftDeg": 0,
+          "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "after": {
+        "route": "deep-approach:arr-gas",
+        "mode": "1",
+        "phase": "0.62000",
+        "active": "compare",
+        "camera": [
+          2187.590256,
+          35.756351,
+          -1703.686916,
+          -0.130224,
+          0.928704,
+          0.056257,
+          -0.342615,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "forecastHours": 36,
+          "equatorialDriftDeg": 45.72,
+          "latitude30DriftDeg": -29.30629966406541,
+          "label": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+      },
+      "restore": {
+        "route": "deep-approach:arr-gas",
+        "mode": "0",
+        "phase": "0.62000",
+        "active": "compare",
+        "camera": [
+          2187.590256,
+          35.756351,
+          -1703.686916,
+          -0.130224,
+          0.928704,
+          0.056257,
+          -0.342615,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "forecastHours": 0,
+          "equatorialDriftDeg": 0,
+          "latitude30DriftDeg": 0,
+          "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "pathA": "frames/62-a.png",
+      "pathB": "frames/62-b.png",
+      "flightA": {
+        "position": [
+          2198.4366454883625,
+          37.265916443697066,
+          -1703.4378428356808
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          2198.4366454883625,
+          37.265916443697066,
+          -1703.4378428356808
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "controlSHA256": "b5f4b7458db569c56ccc24dce37c7e4cbe4dbdd5d350192e5c4273599f8e3c05"
+    },
+    {
+      "phase": 85,
+      "before": {
+        "route": "deep-approach:arr-gas",
+        "mode": "0",
+        "phase": "0.85000",
+        "active": "scrub",
+        "camera": [
+          2268.178076,
+          68.286802,
+          -1660.315441,
+          -0.089015,
+          0.961962,
+          0.111377,
+          0.233023,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "forecastHours": 0,
+          "equatorialDriftDeg": 0,
+          "latitude30DriftDeg": 0,
+          "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "after": {
+        "route": "deep-approach:arr-gas",
+        "mode": "1",
+        "phase": "0.85000",
+        "active": "compare",
+        "camera": [
+          2268.178076,
+          68.286802,
+          -1660.315441,
+          -0.089015,
+          0.961962,
+          0.111377,
+          0.233023,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "forecastHours": 36,
+          "equatorialDriftDeg": 45.72,
+          "latitude30DriftDeg": -29.30629966406541,
+          "label": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+      },
+      "restore": {
+        "route": "deep-approach:arr-gas",
+        "mode": "0",
+        "phase": "0.85000",
+        "active": "compare",
+        "camera": [
+          2268.178076,
+          68.286802,
+          -1660.315441,
+          -0.089015,
+          0.961962,
+          0.111377,
+          0.233023,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "forecastHours": 0,
+          "equatorialDriftDeg": 0,
+          "latitude30DriftDeg": 0,
+          "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "pathA": "frames/85-a.png",
+      "pathB": "frames/85-b.png",
+      "flightA": {
+        "position": [
+          2268.537016385417,
+          68.23117531722869,
+          -1649.3676984997371
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          2268.537016385417,
+          68.23117531722869,
+          -1649.3676984997371
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "controlSHA256": "d03b6ebb0758b2e83518f7ebc076767620ef3d27005de2774ab80cb06d1ae2df"
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:arr-gas",
+    "mode": "0",
+    "phase": "0.85000",
+    "active": "compare",
+    "camera": [
+      2268.178076,
+      68.286802,
+      -1660.315441,
+      -0.089015,
+      0.961962,
+      0.111377,
+      0.233023,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "forecastHours": 0,
+      "equatorialDriftDeg": 0,
+      "latitude30DriftDeg": 0,
+      "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+    },
+    "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+  },
+  "flight0": {
+    "sys": "arrakis-dune",
+    "id": "arr-gas",
+    "active": true,
+    "flight": {
+      "position": [
+        2268.537016385417,
+        68.23117531722869,
+        -1649.3676984997371
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "arrakis-dune",
+    "id": "arr-gas",
+    "active": true,
+    "flight": {
+      "position": [
+        2271.142954822664,
+        69.86210439040663,
+        -1637.8817734640684
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "arrakis-dune",
+    "id": "arr-gas",
+    "active": false,
+    "flight": {
+      "position": [
+        2271.709876663083,
+        69.86614965180999,
+        -1636.9547795237604
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "arrakis-dune",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        2273.0208139511237,
+        70.15115301497367,
+        -1633.3033091145928
+      ],
+      "velocity": [
+        1.3039253093202268,
+        2.026134110103221,
+        13.146957240706097
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.86439",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "arr-toxic",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.86439",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": [],
+  "schema": "arr-gas-native-trial-v1",
+  "sourceCommit": "18ae8caf242c22505b22ce31b4660425b4b43a927ac026756eb7919f8f5c5e2f",
+  "baseCommit": "29821064365e7c0d31f222cbea56c541025b853e1ba8b355d2861c7cc6c01adb",
+  "build": "2a2721311c2c378ba79e194d3b4e022caa55d56af97423d7ee8af1ffbeb8d66d",
+  "route": "deep-approach:arr-gas",
+  "trialScope": "temporary shared wiring applied to production game; coordinator replay pending",
+  "renderer": "Three.js original planet mesh material, not HUD or instrument",
+  "pixelUnits": "display RGB8; rectangles [x0,y0,x1,y1) from top-left; RGB MAE = mean abs channel difference",
+  "metrics": {
+    "12": {
+      "roiXYXY": [
+        600,
+        300,
+        900,
+        505
+      ],
+      "pixels": 61500,
+      "pixelsMaxChannelAtLeast12": 41835,
+      "rgbMAE": 38.615084,
+      "meanLumaA": 172.311448,
+      "meanLumaB": 163.903651,
+      "roiRgbSHA256A": "0df5b2a8cfe863015c7081e19f030de9070132224301ab09b3e6aab37f3f7d32",
+      "roiRgbSHA256B": "9b2871d63292b3a7ff8100ec5d4548b476dccbc475b4023c940c5be7e063fb89",
+      "restoreControl": {
+        "fullPngSHA256": "847687025cb4b23f0fa0d281375296e2e1fc107d54a3875b4c105efde6f98efe",
+        "pixels": 61500,
+        "pixelsMaxChannelAtLeast12": 0,
+        "rgbMAE": 0.0,
+        "meanLumaA": 172.311448,
+        "meanLumaB": 172.311448,
+        "roiRgbSHA256A": "0df5b2a8cfe863015c7081e19f030de9070132224301ab09b3e6aab37f3f7d32",
+        "roiRgbSHA256B": "0df5b2a8cfe863015c7081e19f030de9070132224301ab09b3e6aab37f3f7d32"
+      }
+    },
+    "35": {
+      "roiXYXY": [
+        1000,
+        340,
+        1220,
+        520
+      ],
+      "pixels": 39600,
+      "pixelsMaxChannelAtLeast12": 31831,
+      "rgbMAE": 59.792837,
+      "meanLumaA": 95.479785,
+      "meanLumaB": 141.412622,
+      "roiRgbSHA256A": "61d27537188e0b47cf5c7691867763ff8db724db74f5257366ff91da9a8bc827",
+      "roiRgbSHA256B": "878689f1b84356697de4d20885f74928cb235e7d71c148702b5b2e446717b66c",
+      "restoreControl": {
+        "fullPngSHA256": "792d273e3451a6ca1fc535f3176fd81d838dd2231d024905eaf9c9dd1031c517",
+        "pixels": 39600,
+        "pixelsMaxChannelAtLeast12": 0,
+        "rgbMAE": 0.0,
+        "meanLumaA": 95.479785,
+        "meanLumaB": 95.479785,
+        "roiRgbSHA256A": "61d27537188e0b47cf5c7691867763ff8db724db74f5257366ff91da9a8bc827",
+        "roiRgbSHA256B": "61d27537188e0b47cf5c7691867763ff8db724db74f5257366ff91da9a8bc827"
+      }
+    },
+    "62": {
+      "roiXYXY": [
+        1040,
+        300,
+        1255,
+        405
+      ],
+      "pixels": 22575,
+      "pixelsMaxChannelAtLeast12": 8092,
+      "rgbMAE": 8.32663,
+      "meanLumaA": 20.512078,
+      "meanLumaB": 21.262693,
+      "roiRgbSHA256A": "9ca7245a22168ccea75f58256f663fde2d178b4149f751d209f1c9e68583ffff",
+      "roiRgbSHA256B": "6d9030e6eea224a276b85b8ac390dfc69e2947ebaa5962219e143eb578498ce7",
+      "restoreControl": {
+        "fullPngSHA256": "b5f4b7458db569c56ccc24dce37c7e4cbe4dbdd5d350192e5c4273599f8e3c05",
+        "pixels": 22575,
+        "pixelsMaxChannelAtLeast12": 0,
+        "rgbMAE": 0.0,
+        "meanLumaA": 20.512078,
+        "meanLumaB": 20.512078,
+        "roiRgbSHA256A": "9ca7245a22168ccea75f58256f663fde2d178b4149f751d209f1c9e68583ffff",
+        "roiRgbSHA256B": "9ca7245a22168ccea75f58256f663fde2d178b4149f751d209f1c9e68583ffff"
+      }
+    },
+    "85": {
+      "roiXYXY": [
+        940,
+        540,
+        1180,
+        725
+      ],
+      "pixels": 44400,
+      "pixelsMaxChannelAtLeast12": 24061,
+      "rgbMAE": 17.778514,
+      "meanLumaA": 43.933799,
+      "meanLumaB": 34.228921,
+      "roiRgbSHA256A": "493a38f916f34748c85bbf3fcfb688cea2d7f3d81433427831d37787d5ffdcce",
+      "roiRgbSHA256B": "c820137fca39c8bd83181c8d2cc42f54a2799a3fa45511ecb3fff9d3265a5724",
+      "restoreControl": {
+        "fullPngSHA256": "d03b6ebb0758b2e83518f7ebc076767620ef3d27005de2774ab80cb06d1ae2df",
+        "pixels": 44400,
+        "pixelsMaxChannelAtLeast12": 0,
+        "rgbMAE": 0.0,
+        "meanLumaA": 43.933799,
+        "meanLumaB": 43.933799,
+        "roiRgbSHA256A": "493a38f916f34748c85bbf3fcfb688cea2d7f3d81433427831d37787d5ffdcce",
+        "roiRgbSHA256B": "493a38f916f34748c85bbf3fcfb688cea2d7f3d81433427831d37787d5ffdcce"
+      }
+    }
+  },
+  "lifecycle": {
+    "scriptedPositionDelta": 11.89021945573169,
+    "takeoverPositionDelta": 3.890118203758967,
+    "takeoverKey": "w"
+  },
+  "controlHandling": "Four A-restored captures are negative controls only; individual ROI byte SHA-256 and PNG SHA-256 retained, same ROI can be matched to A; repeated images are not submitted as original frames."
+}
