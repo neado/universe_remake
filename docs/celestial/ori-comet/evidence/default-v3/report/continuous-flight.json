@@ -1,0 +1,1689 @@
+{
+  "route": "deep-approach:ori-comet",
+  "source": "CDP Page.screencastFrame (Chrome compositor), original presentation timestamps, uninterrupted, audio absent",
+  "action": "Cold selection from real guide. One click on comet name; no second G, scrub, pause or further input until the route ends naturally.",
+  "travelUnits": 449.2269967605591,
+  "dimensions": [
+    1060,
+    696
+  ],
+  "productSha": "6fb39c3495cb796bc52d3fe07ea96a9b0a1700b5c8a12e3de33dcdc7566e328a",
+  "videoSha": "6a62d98440c83d7fcadf7a3ff4a0cb99635fad65c91a2ee10c38be5c116f617e",
+  "firstFrameTimestamp": 1797544944.591727,
+  "lastFrameTimestamp": 1797544979.168469,
+  "frameCount": 143,
+  "baseline": {
+    "open": false,
+    "reading": null,
+    "active": false,
+    "ship": [
+      -4.8,
+      -1.35,
+      25.5
+    ]
+  },
+  "telemetry": [
+    {
+      "ms": 562,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1067.5290374530864,
+        -6.634014868820337,
+        963.275739171914
+      ]
+    },
+    {
+      "ms": 1133,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1071.180400570416,
+        -5.59793039421055,
+        961.8132443817267
+      ]
+    },
+    {
+      "ms": 1714,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1081.9422567657523,
+        -2.151304952552273,
+        957.003900562193
+      ]
+    },
+    {
+      "ms": 2276,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1088.980626969394,
+        0.37919041683962007,
+        953.5035520635204
+      ]
+    },
+    {
+      "ms": 2843,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1095.9329868514205,
+        3.051093415542205,
+        949.8177814550598
+      ]
+    },
+    {
+      "ms": 3430,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1106.2420159966075,
+        7.239430881073702,
+        944.0278823778115
+      ]
+    },
+    {
+      "ms": 4258,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1116.9961957887888,
+        11.705168783538369,
+        937.6624347570088
+      ]
+    },
+    {
+      "ms": 4830,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1123.7765897109684,
+        14.542962937764898,
+        933.6118617836081
+      ]
+    },
+    {
+      "ms": 5399,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1133.8950093545166,
+        18.650542541250655,
+        927.553567943342
+      ]
+    },
+    {
+      "ms": 5973,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1140.6420863105063,
+        21.24817797417277,
+        923.5556350142409
+      ]
+    },
+    {
+      "ms": 6545,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1150.718569039732,
+        24.824800051309946,
+        917.7029778923211
+      ]
+    },
+    {
+      "ms": 7167,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1160.694152723458,
+        27.926803186875365,
+        912.0943167327921
+      ]
+    },
+    {
+      "ms": 7732,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1167.2515942921518,
+        29.695868367341653,
+        908.5206714705563
+      ]
+    },
+    {
+      "ms": 8303,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1176.8826467465701,
+        31.876852357806907,
+        903.4342398319293
+      ]
+    },
+    {
+      "ms": 8878,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1183.1270192717302,
+        33.016811350214454,
+        900.2299674025991
+      ]
+    },
+    {
+      "ms": 9441,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1192.1661203694168,
+        34.27997841175265,
+        895.6915765265384
+      ]
+    },
+    {
+      "ms": 10007,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1197.9431198793047,
+        34.848340799852195,
+        892.8276409895072
+      ]
+    },
+    {
+      "ms": 10643,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1203.6269682933246,
+        35.23243987956263,
+        889.9885926128932
+      ]
+    },
+    {
+      "ms": 11211,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1208.953918126924,
+        35.429708664811564,
+        887.3239639548335
+      ]
+    },
+    {
+      "ms": 11788,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1214.0471383482168,
+        35.475464414224604,
+        884.7240787931694
+      ]
+    },
+    {
+      "ms": 12475,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1219.0333883200299,
+        35.39459047214597,
+        882.0714956351112
+      ]
+    },
+    {
+      "ms": 13049,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1223.660133092185,
+        35.19186241129434,
+        879.5242079783403
+      ]
+    },
+    {
+      "ms": 13777,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1228.1750183883053,
+        34.88901701101004,
+        876.8800622571001
+      ]
+    },
+    {
+      "ms": 14350,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1232.3742246961685,
+        34.49032404120969,
+        874.2800914578925
+      ]
+    },
+    {
+      "ms": 14924,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1236.3863741072685,
+        34.00284855509218,
+        871.6175144519489
+      ]
+    },
+    {
+      "ms": 15504,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1240.2332668322442,
+        33.42620284157404,
+        868.8710906874063
+      ]
+    },
+    {
+      "ms": 16073,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1245.749868261872,
+        32.38362257884757,
+        864.5561584490586
+      ]
+    },
+    {
+      "ms": 16648,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1249.300604173279,
+        31.55866816345159,
+        861.5310493456108
+      ]
+    },
+    {
+      "ms": 17210,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1252.7861867332865,
+        30.619167241719122,
+        858.3791598697874
+      ]
+    },
+    {
+      "ms": 17779,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1256.2388290774545,
+        29.5572164594627,
+        855.0996733676851
+      ]
+    },
+    {
+      "ms": 18841,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1263.5366090786124,
+        26.99957028901376,
+        847.7904358761502
+      ]
+    },
+    {
+      "ms": 19414,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1267.0720694073436,
+        25.5601180309088,
+        844.1599349189188
+      ]
+    },
+    {
+      "ms": 19979,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1270.682293832878,
+        24.018576737437854,
+        840.4334908636869
+      ]
+    },
+    {
+      "ms": 20545,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1274.3825203771528,
+        22.39688154693799,
+        836.6174864704172
+      ]
+    },
+    {
+      "ms": 21109,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1280.1242821851806,
+        19.87409257339711,
+        830.7283147276846
+      ]
+    },
+    {
+      "ms": 21685,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1284.0900717152695,
+        18.176822461577718,
+        826.6856264138282
+      ]
+    },
+    {
+      "ms": 22256,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1288.1728314353736,
+        16.504370879026393,
+        822.538808272122
+      ]
+    },
+    {
+      "ms": 23082,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1294.9210659265825,
+        14.050874425986482,
+        815.6788026984203
+      ]
+    },
+    {
+      "ms": 23659,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1299.330991410943,
+        12.581579326403755,
+        811.2084795730118
+      ]
+    },
+    {
+      "ms": 24219,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1303.8830703912674,
+        11.242107582606362,
+        806.5917775097249
+      ]
+    },
+    {
+      "ms": 24781,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1310.9962555793609,
+        9.529615709096316,
+        799.3793475866172
+      ]
+    },
+    {
+      "ms": 25342,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1315.9390950389452,
+        8.615666009788356,
+        794.3785946600916
+      ]
+    },
+    {
+      "ms": 25918,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1323.6650313046064,
+        7.623186622773371,
+        786.6026044698327
+      ]
+    },
+    {
+      "ms": 26483,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1329.022658774874,
+        7.224594252884074,
+        781.2512856957427
+      ]
+    },
+    {
+      "ms": 27055,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1337.3528328835928,
+        7.017416153663433,
+        773.009360196237
+      ]
+    },
+    {
+      "ms": 27885,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1345.9927887293518,
+        7.241894524666598,
+        764.5555566233393
+      ]
+    },
+    {
+      "ms": 28446,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1352.7516190784609,
+        7.681371692724575,
+        757.9139085906019
+      ]
+    },
+    {
+      "ms": 29027,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1361.7399733453253,
+        8.447275677634309,
+        749.1823381390176
+      ]
+    },
+    {
+      "ms": 29604,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1367.7715796242842,
+        9.043512091539519,
+        743.2815601222496
+      ]
+    },
+    {
+      "ms": 30186,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1376.78675435646,
+        9.952437897669562,
+        734.295138894341
+      ]
+    },
+    {
+      "ms": 30745,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1382.717923422788,
+        10.496293806475848,
+        728.1945018097164
+      ]
+    },
+    {
+      "ms": 31321,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1388.53738847858,
+        10.930564090367042,
+        721.9840498709021
+      ]
+    },
+    {
+      "ms": 31883,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1396.9607167683391,
+        11.260972187299743,
+        712.4111410264754
+      ]
+    },
+    {
+      "ms": 32472,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1404.8760521995453,
+        11.044971622978906,
+        702.4520212099126
+      ]
+    },
+    {
+      "ms": 33033,
+      "route": "deep-approach:ori-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "active": true,
+      "ship": [
+        -1409.7864419932787,
+        10.506813845514309,
+        695.5548334673664
+      ]
+    },
+    {
+      "ms": 33612,
+      "route": "",
+      "open": false,
+      "reading": null,
+      "active": false,
+      "ship": [
+        -1413.4570000263873,
+        10.684256869944065,
+        690.7506042841957
+      ]
+    }
+  ]
+}
