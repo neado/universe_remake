@@ -1,23 +1,77 @@
-// Smooth, deterministic 3D field, evaluated on the unit sphere. Heights are fractions of
-// the reference radius; deliberately exaggerated. This is not elevation data from Mars.
-export const epochs = [
-  {name:'沙层覆盖', fraction:1},
-  {name:'风蚀露岩', fraction:.08},
+// Synthetic geomorphology, not a DEM. All heights are fractions of a model radius.
+// Wind points towards +u in each erosional field; the flanks have real thickness.
+export const epochs=[{name:'背风积沙',fraction:1},{name:'风蚀露脊',fraction:.08}];
+export const clamp=x=>Math.min(1,Math.max(0,x));
+const S=(a,b,x)=>{const k=clamp((x-a)/(b-a));return k*k*(3-2*k);};
+const {sin,cos,abs,exp,hypot}=Math;
+const unit=v=>{const l=hypot(...v);return v.map(x=>x/l);};
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function province(c,w,h,rotation,seed){
+ c=unit(c);const east=unit(cross([0,1,0],c)),north=cross(c,east);
+ const a=east.map((x,i)=>x*cos(rotation)+north[i]*sin(rotation)),b=cross(c,a);
+ return {c,a,b,w,h,seed};
+}
+// Wide, breached flagship depression, oblique cliff basin at the terminator,
+// a polar amphitheatre, and two much smaller provinces. Not a tiled heightmap.
+export const provinces=[
+ province([-.88,.27,.46],.80,.52,-.46,.4),
+ province([-.49,.08,-.87],.59,.39,.62,2.8),
+ province([.12,.87,.47],.43,.34,-.82,4.3),
+ province([.95,-.07,-.23],.54,.37,.34,6.6),
+ province([-.06,-.83,.54],.52,.43,.77,8.2)
 ];
-const clamp=x=>Math.max(0,Math.min(1,x));
-const smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a));return t*t*(3-2*t);};
-const sin=Math.sin,cos=Math.cos;
+// Local peak u,v, length of the tapered lee, width, height and slight fan angle.
+// Different lengths, a detached outlier and a small second rank break the comb.
+const trains=[
+ [-.49,-.37,.77,.084,.089,-.07],[-.26,-.17,.88,.076,.102,-.02],
+ [-.53,.08,.94,.091,.128,.025],[-.13,.28,.70,.067,.098,.065],
+ [-.48,.47,.54,.057,.070,.08],[.33,-.52,.45,.055,.060,-.095],
+ [.50,.09,.35,.045,.047,.09],[-.63,-.02,.29,.044,.050,-.1],
+];
 export function terrain(x,y,z) {
-  const warp=.62*sin(3.8*z-2*y)+.32*sin(6.6*x+4*z)+.18*cos(9*y-3*z);
-  const s=8.8*x+5.1*y+1.2*z+warp;
-  const t=-1.7*x+2.5*y+1.1*z+.38*sin(3.2*z+4*y);
-  // Longitudinally varying envelopes interrupt the parallel wind-aligned spindles.
-  const spindle=Math.pow(Math.max(0,.5+.5*cos(4.5*s+.75*sin(2*t))),3.4)
-    * smooth(-.6,.72,cos(5*t+.85*sin(s*.75))+.26*cos(1.6*s+2.8*t));
-  const basin=.5+.5*sin(4*x+1.5*z-2*y+warp);
-  const terraces=smooth(-.34,.58,cos(3.3*t-2.8*sin(.7*s)));
-  const bed=.007*sin(2.5*s+t)+.011*terraces+.048*spindle-.022*basin;
-  const dune=Math.pow(.5+.5*cos(2.7*s+5.3*t+.95*sin(1.8*t)),1.5);
-  const loose=.008+.032*basin*(.54+.46*dune)+.010*(1-spindle)*dune;
-  return {bed,loose,spindle,dune,terraces,basin};
+ const p=[x,y,z],regional=.47*sin(4*x+3*z-.8*y)+.31*sin(8*y-3*x)+.22*cos(6*z+4*y);
+ let bed=.006*regional+.0023*sin(14*y+6*z)*cos(10*x-3*y);
+ let loose=.00025,spindle=0,dune=0,basin=0,rim=0;
+ for(const q of provinces) {
+   if(dot(p,q.c)<.34)continue;
+   const u=dot(p,q.a)/q.w,v=dot(p,q.b)/q.h,seed=q.seed;
+   const vv=v+.065*sin(3.7*u+seed)-.035*sin(7.9*u-2*v+seed);
+   const r=hypot(u*(1+.05*v),vv)*(1+.035*sin(9*u+4*v+seed)+.021*cos(15*v-4*u));
+   if(r>1.39)continue;
+   const floor=1-S(.67,1.01,r);
+   // Collapsed outlet and secondary notches cut the ramparts, rather than a complete ring.
+   const breach=1-.90*exp(-14*(u-.78)**2-36*(v+.25)**2)-.46*exp(-32*(u+.82)**2-22*(v-.40)**2);
+   const ledge=(S(.72,.88,r)-S(.93,1.23,r))*breach;
+   const step=(S(.66,.704,r)-S(.745,.79,r))*.016*breach;
+   bed+=-.070*floor+.074*ledge+step;basin=Math.max(basin,floor);rim=Math.max(rim,ledge);
+   let high=0,apron=0;
+   for(let j=0;j<trains.length;j++){
+     const [cx,cy,L,W,H,bend]=trains[j];
+     const d=u-cx+.032*sin(seed+j),t=d/L;
+     if(t<-.28||t>1.16)continue;
+     const axis=cy+bend*d+.019*sin(5*d+seed+j)*S(-.2,.21,t);
+     const offset=vv-axis, ww=W*(1-.72*clamp(t))*(1+.12*sin(13*d+j));
+     const zc=abs(offset)/ww;if(zc>3.4)continue;
+     // Abrupt upwind nose, long downwind taper. Two benches and irregular
+     // transverse wind gaps produce distinct blocks within the same spine.
+     const axial=S(-.20,.025,t)*(1-S(.035,1.06,t));
+     const brk=1-(.38+.17*cos(j))*exp(-((t-.36-.10*sin(j))**2)/.0022);
+     const flank=(1-S(.08,1.05,zc))*.76+(1-S(.45,1.48,zc))*.24;
+     const core=axial*flank*brk;
+     high=Math.max(high,H*core*(.94+.06*sin(22*d+6*vv)));
+     spindle=Math.max(spindle,core);
+     // Sand banks against a sheltered flank and fills a few wind gaps, not
+     // the whole planet. The summit station stays in place across epochs.
+     const bank=exp(-((offset/ww-.67)**2)*1.65)*S(-.03,.18,t)*(1-S(.53,1.02,t));
+     apron=Math.max(apron,bank*(.55+.45*cos(j*2+seed)**2));
+   }
+   bed+=high;
+   const pocket=exp(-((u-.25-.05*sin(seed))**2)/.095-((vv+.31)**2)/.036);
+   const sand=clamp(.86*apron+.80*pocket+.26*exp(-21*(u+.57)**2-25*(vv-.30)**2))*floor;
+   dune=Math.max(dune,sand);
+   const ribbons=.5+.5*cos(44*u-19*vv+2.0*sin(7*vv+seed)+.8*sin(11*u));
+   loose=Math.max(loose,.00025+sand*(.044+.018*ribbons)+.006*ledge*S(.1,.67,vv));
+ }
+ return {bed,loose,spindle,dune,basin,rim};
 }

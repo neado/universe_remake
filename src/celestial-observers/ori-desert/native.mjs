@@ -1,63 +1,121 @@
 import * as T from 'three';
-import {terrain,epochs} from './windfield.mjs';
+import {terrain,epochs,clamp} from './windfield.mjs';
 const mounted=new WeakSet();
-const vert=`attribute vec4 strata;varying vec4 st;varying vec3 ray;varying vec3 nrm;
-void main(){ st=strata; ray=normalize(position); nrm=normalize((modelMatrix*vec4(normal,0.)).xyz);
-gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
-const frag=`uniform vec3 sun; uniform float epoch;
-varying vec3 ray;varying vec3 nrm; varying vec4 st;
+const NX=352, NY=176, stride=NX+1;
+const vert=`
+attribute vec3 fromPos;attribute vec3 fromNormal;
+attribute vec4 geology;attribute vec2 deposits;attribute vec2 shadePair;
+uniform float blend;uniform float epoch;
+varying vec3 ray,nrm;varying vec4 land;varying vec3 mantle;
+void main(){
+ vec3 pose=mix(fromPos,position,blend);
+ ray=normalize(pose);nrm=mat3(modelMatrix)*normalize(mix(fromNormal,normal,blend));
+ land=geology;mantle=vec3(deposits.x,mix(1.-epoch,epoch,blend),mix(shadePair.y,shadePair.x,blend));
+ gl_Position=projectionMatrix*modelViewMatrix*vec4(pose,1.);
+}`;
+const frag=`uniform vec3 sun;
+varying vec3 ray,nrm;varying vec4 land;varying vec3 mantle;
 float hash3(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
 float noise3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec3 e=vec3(1,0,0);
 return mix(mix(mix(hash3(i),hash3(i+e.xyy),f.x),mix(hash3(i+e.yxy),hash3(i+e.xxy),f.x),f.y),
-mix(mix(hash3(i+e.yyx),hash3(i+e.xyx),f.x),mix(hash3(i+e.yxx),hash3(i+vec3(1.)),f.x),f.y),f.z);}
-void main(){vec3 p=normalize(ray);float grain=noise3(p*160.)*.64+noise3(p*350.)*.25+noise3(p*720.)*.11;
-float beds=.5+.5*sin(135.*st.x+8.*p.y+5.*noise3(10.*p)+2.*noise3(28.*p));
-float ledge=smoothstep(.41,.7,beds);vec3 rock=mix(vec3(.105,.049,.043),vec3(.54,.235,.115),ledge);
-rock=mix(rock,vec3(.81,.54,.31),smoothstep(.84,.97,beds)*(.4+.6*st.y));
-float wav=.5+.5*sin(360.*dot(p,vec3(.51,.84,.19))+15.*noise3(7.*p));
-vec3 sand=mix(vec3(.46,.178,.056),vec3(.94,.619,.273),.25+.48*st.z+.27*wav);
-float cover=clamp(st.w*(1.-.94*epoch)+.2-1.1*st.y,0.,1.);
-vec3 albedo=mix(rock,sand,smoothstep(.045,.82,cover))*(.70+.60*grain);
-float light=dot(normalize(nrm),normalize(sun));float direct=max(0.,light);
-vec3 twilight=vec3(.11,.099,.145);
-gl_FragColor=vec4(albedo*(twilight+vec3(1.12,.99,.85)*direct)+vec3(.007,.004,.006),1.);
-#include <tonemapping_fragment>
-#include <colorspace_fragment>
+mix(mix(hash3(i+e.yyx),hash3(i+e.yxx),f.x),mix(hash3(i+e.yxy+e.yyx),hash3(i+vec3(1.)),f.x),f.y),f.z);}
+void main(){
+ vec3 p=normalize(ray);float bed=land.x,ridge=land.y,basin=land.z;
+ float coarse=noise3(p*9.),joints=noise3(p*32.),grain=noise3(p*173.);
+ float tilted=dot(p,vec3(.016,.029,-.014));
+ float cut=(bed+tilted+.007*(coarse-.5)+.0025*(joints-.5))*59.;
+ float thick=fract(cut);float aa=clamp(fwidth(cut)*1.35,.018,.21);
+ float bedding=(smoothstep(.14-aa,.14+aa,thick)-smoothstep(.49-aa,.49+aa,thick));
+ float seam=(smoothstep(.66-aa,.66+aa,thick)-smoothstep(.72-aa,.72+aa,thick));
+ float exposed=clamp(.09+.74*ridge+.58*land.w+.17*basin,0.,1.);
+ float gap=smoothstep(.18,.54,joints+.17*sin(dot(p,vec3(31.,-23.,11.))));
+ vec3 silt=mix(vec3(.30,.127,.067),vec3(.55,.267,.132),coarse*.77+.10*grain);
+ vec3 stone=mix(silt,vec3(.68,.40,.225),bedding*exposed*(.48+.52*gap));
+ stone=mix(stone,vec3(.105,.063,.058),seam*exposed*gap*.79);
+ stone=mix(stone,vec3(.35,.204,.155),basin*(1.-ridge)*.40);
+ float dep=clamp(mantle.x*mix(1.,.08,mantle.y),0.,1.);
+ float sand=smoothstep(.07,.70,dep+.055*(grain-.5));
+ float phase=dot(p,vec3(253.,102.,132.))+6.*noise3(p*11.);
+ float ripple=.5+.5*cos(phase);
+ ripple=mix(ripple,.5,smoothstep(.4,2.8,fwidth(phase)));
+ vec3 grit=mix(vec3(.29,.174,.12),vec3(.76,.466,.235),.35+.26*ripple+.25*coarse+.14*grain);
+ vec3 albedo=mix(stone,grit,sand)*(.85+.21*grain+.095*joints);
+ vec3 n=normalize(nrm),l=normalize(sun);float ndl=dot(n,l),occ=clamp(mantle.z,0.,1.);
+ float direct=max(ndl,0.)*(1.-.86*occ);
+ vec3 indirect=mix(vec3(.18,.135,.15),vec3(.101,.085,.11),occ);
+ gl_FragColor=vec4(albedo*(indirect+vec3(1.17,1.02,.91)*direct),1.);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
 }`;
-function geometry(radius,epoch) {
- const g=new T.SphereGeometry(1,224,144),p=g.attributes.position,fields=[],dirs=new T.Vector3();
- let wsum=0,sum=0,minimum=Infinity,maximum=-Infinity;
- for(let i=0;i<p.count;++i){
-   dirs.fromBufferAttribute(p,i).normalize();const {x,y,z}=dirs,{bed,loose,spindle,dune}=terrain(x,y,z);
-   const mantle=loose*epochs[epoch].fraction,h=bed+mantle;
-   // Latitude-weighted readout, omitting the duplicate wrap vertex of each latitude.
-   const w=(i%225===224?0:Math.sqrt(Math.max(0,1-y*y)));
-   wsum+=w;sum+=w*mantle; minimum=Math.min(minimum,h);maximum=Math.max(maximum,h);
-   p.setXYZ(i,x*radius*(1+h),y*radius*(1+h),z*radius*(1+h));
-   fields.push(bed,spindle,dune,loose/.037);
+function fieldGrid() {
+ const unit=new T.SphereGeometry(1,NX,NY),p=unit.attributes.position,dir=new T.Vector3();
+ const hs=epochs.map(()=>new Float32Array(p.count));
+ const land=new Float32Array(p.count*4),dep=new Float32Array(p.count*2);
+ for(let i=0;i<p.count;i++){
+   dir.fromBufferAttribute(p,i).normalize();const f=terrain(dir.x,dir.y,dir.z);
+   land.set([f.bed,f.spindle,f.basin,f.rim],i*4);dep.set([f.loose/.055,f.dune],i*2);
+   epochs.forEach((e,j)=>{hs[j][i]=f.bed+f.loose*e.fraction;});
  }
- g.setAttribute('strata',new T.Float32BufferAttribute(fields,4));g.computeVertexNormals();g.computeBoundingSphere();
- g.userData.stats={meanMantlePctR:+(100*sum/wsum).toFixed(5),
-   minReliefPctR:+(100*minimum).toFixed(4),maxReliefPctR:+(100*maximum).toFixed(4),vertices:p.count};
- return g;
+ return {unit,land,dep,hs};
 }
-/** Mount on the live globe only. No new canvas, HUD, camera, or overlay. */
-export function createNativeEffect({body,id,radius,systemId,route}={}){
+function at(h,x,y,z) {
+ let a=Math.atan2(z,-x)/(2*Math.PI);a=(a-Math.floor(a))*NX;
+ const b=Math.acos(Math.min(1,Math.max(-1,y)))*NY/Math.PI,i=Math.floor(a),j=Math.min(NY-1,Math.floor(b)),q=b-j,t=a-i,k=j*stride+i;
+ return (h[k]*(1-t)+h[k+1]*t)*(1-q)+(h[k+stride]*(1-t)+h[k+stride+1]*t)*q;
+}
+// March along a ray aimed at the actual host star, against the same displaced
+// surface drawn on screen. The angular size of a penumbra is illustrative.
+function horizons(s,dir,positions,data) {
+ for(let i=0;i<positions.count;i++){
+   const x=positions.getX(i),y=positions.getY(i),z=positions.getZ(i),r=1+s[i],mu=x*dir.x+y*dir.y+z*dir.z;
+   if(mu<-.24){data[i]=1;continue;} if(mu>.94){data[i]=0;continue;}
+   let obstruction=-10;
+   for (const t of [.016,.029,.046,.069,.097,.134,.181,.244,.321]){
+     const xx=x*r+dir.x*t,yy=y*r+dir.y*t,zz=z*r+dir.z*t,rr=Math.sqrt(xx*xx+yy*yy+zz*zz);
+     obstruction=Math.max(obstruction,(1+at(s,xx/rr,yy/rr,zz/rr)-rr)/t);
+   }
+   const u=clamp((obstruction-.004)/.105);data[i]=u*u*(3-2*u);
+ }
+}
+function surfaces(radius,grid) {
+ const {unit,hs,land,dep}=grid;
+ const geometries=hs.map((h,j)=>{
+   const g=unit.clone(),p=g.attributes.position;let sum=0,wSum=0,sh=0,min=Infinity,max=-Infinity,crest=0;
+   for(let i=0;i<p.count;i++){
+     const x=p.getX(i),y=p.getY(i),z=p.getZ(i),w=i%stride===NX?0:Math.sqrt(Math.max(0,1-y*y)),mantle=dep[2*i]*.055*epochs[j].fraction;
+     const r=radius*(1+h[i]);p.setXYZ(i,x*r,y*r,z*r);min=Math.min(min,h[i]);max=Math.max(max,h[i]);sum+=w*mantle; wSum+=w;
+     if(mantle>.008)sh+=w; if(land[4*i+1]>.55)crest+=w;
+   }
+   g.setAttribute('geology',new T.BufferAttribute(land,4));g.setAttribute('deposits',new T.BufferAttribute(dep,2));
+   g.setAttribute('shadePair',new T.BufferAttribute(new Float32Array(p.count*2),2));
+   g.computeVertexNormals();g.computeBoundingSphere();g.userData={};g.userData.stats={meanMantlePctR:+(100*sum/wSum).toFixed(5),deepDepositAreaPct:+(100*sh/wSum).toFixed(3),minReliefPctR:+(100*min).toFixed(4),maxReliefPctR:+(100*max).toFixed(4),crestAreaPct:+(100*crest/wSum).toFixed(3),vertices:p.count}; return g;
+ });
+ geometries.forEach((g,j)=>{g.setAttribute('fromPos',geometries[1-j].attributes.position);g.setAttribute('fromNormal',geometries[1-j].attributes.normal);});return geometries;
+}
+export function createNativeEffect({body,id,radius,systemId,route}={}) {
  const mesh=body?.userData?.planetBody;
- if(id!=='ori-desert'||systemId!=='ancient-gate'||route!=='deep-approach:ori-desert'||
-  !body?.isObject3D||!mesh?.isMesh||!body.getObjectById(mesh.id)||!body.userData.sunDir?.isVector3||
-  !body.userData.sunDir.lengthSq()||!(Number.isFinite(radius)&&radius>0)||mounted.has(body))return null;
- const oldGeometry=mesh.geometry,oldMaterial=mesh.material;
- const geometries=epochs.map((_,i)=>geometry(radius,i));
- const uniforms={sun:{value:body.userData.sunDir.clone().normalize()},epoch:{value:0}};
- const material=new T.ShaderMaterial({name:'Ori desert · stratigraphic wind cuts',uniforms,vertexShader:vert,fragmentShader:frag});
- let mode=0,closed=false;mounted.add(body);
+ if(id!=='ori-desert'||systemId!=='ancient-gate'||route!=='deep-approach:ori-desert'||!body?.isObject3D||!mesh?.isMesh||!body.getObjectById(mesh.id)||!body.userData.sunDir?.isVector3||!body.userData.sunDir.lengthSq()||!(Number.isFinite(radius)&&radius>0)||mounted.has(body))return null;
+ const oldGeometry=mesh.geometry,oldMaterial=mesh.material,oldRender=mesh.onBeforeRender;
+ const grid=fieldGrid(),gs=surfaces(radius,grid),n=grid.unit.attributes.position.count,ss=[new Float32Array(n),new Float32Array(n)];
+ const uniforms={sun:{value:body.userData.sunDir.clone().normalize()},epoch:{value:0},blend:{value:1}};
+ const mat=new T.ShaderMaterial({name:'Ori desert · breached basin and yardang fleet',uniforms,vertexShader:vert,fragmentShader:frag});
+ const q=new T.Quaternion(),last=new T.Vector3(20,20,20),local=new T.Vector3();
+ function update(){
+   if(closed)return;uniforms.sun.value.copy(body.userData.sunDir).normalize();
+   local.copy(uniforms.sun.value).applyQuaternion(mesh.getWorldQuaternion(q).invert());
+   if(local.distanceToSquared(last)<.003)return;last.copy(local);
+   gs.forEach((g,j)=>horizons(grid.hs[j],local,grid.unit.attributes.position,ss[j]));
+   gs.forEach((g,j)=>{const a=g.attributes.shadePair;let dark=0,wt=0;
+     for(let i=0;i<n;i++){a.setXY(i,ss[j][i],ss[1-j][i]);const x=grid.unit.attributes.position.getX(i),y=grid.unit.attributes.position.getY(i),z=grid.unit.attributes.position.getZ(i),w=i%stride===NX?0:Math.sqrt(Math.max(0,1-y*y));if(x*local.x+y*local.y+z*local.z>.065){wt+=w;dark+=w*ss[j][i];}}
+     g.userData.stats.sunlitCastShadowPct=+(100*dark/Math.max(wt,1e-10)).toFixed(4);a.needsUpdate=true;});
+ }
+ let mode=0,closed=false,started=-Infinity;mounted.add(body);
+ function getReadout(){if(closed)return null;const stats=gs[mode].userData.stats;return {mode,...stats,label:'古沙遗迹 · 破环盆地 / '+epochs[mode].name+' · 深积沙区 '+stats.deepDepositAreaPct.toFixed(1)+'%（虚构模型）'};}
  function setMode(i){if(closed||!Number.isInteger(i)||!epochs[i])return null;
-   mode=i;mesh.geometry=geometries[i];mesh.material=material;uniforms.epoch.value=i;return getReadout();}
- function getReadout(){if(closed)return null;const stats=mesh.geometry.userData.stats;
-   return {mode,...stats,label:'古沙遗迹 · 雅丹风蚀地貌对照 / '+epochs[mode].name+' · 模型平均覆沙厚度 '+stats.meanMantlePctR.toFixed(2)+'% R（虚构，垂向夸张）'};}
- function update(){if(!closed)uniforms.sun.value.copy(body.userData.sunDir).normalize();}
- function dispose(){if(closed)return;closed=true;if(geometries.includes(mesh.geometry))mesh.geometry=oldGeometry;
-   if(mesh.material===material)mesh.material=oldMaterial;geometries.forEach(g=>g.dispose());material.dispose();mounted.delete(body);}
- setMode(0);return {getReadout,setMode,toggle:()=>setMode(1-mode),update,dispose};
+   if(mode!==i){const moment=performance.now(),t=clamp((moment-started)/750);started=moment-(1-t)*750;mode=i;}
+   mesh.geometry=gs[i];mesh.material=mat;uniforms.epoch.value=i;return getReadout();}
+ mesh.onBeforeRender=function(...args){oldRender?.apply(this,args);const t=clamp((performance.now()-started)/750);uniforms.blend.value=t*t*(3-2*t);};
+ function dispose(){if(closed)return;closed=true;if(gs.includes(mesh.geometry))mesh.geometry=oldGeometry;
+  if(mesh.material===mat)mesh.material=oldMaterial;mesh.onBeforeRender=oldRender;gs.forEach(g=>g.dispose());grid.unit.dispose();mat.dispose();mounted.delete(body);}
+ update();setMode(0);return {getReadout,setMode,toggle:()=>setMode(1-mode),update,dispose};
 }
