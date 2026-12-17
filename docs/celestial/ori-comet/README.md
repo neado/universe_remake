@@ -9,3 +9,6 @@
 **巡飞视角。** 首次两种喷速确实改写了几何，但原通用追尾镜头掠向星门，不能作为尘壳画面证据（这一版图不计数）。额外的目标模块 `camera.mjs:cometFlight(spec,u,ctx)` 指向实时彗核，在向阳半空间作弧形巡飞。建议协调员在 `cinematic-dives.js:sampleBodyShowcase` 仅对 `ancient-gate/ori-comet` 转入这个函数；其他目标、退出、按键、焦点、变焦控制仍为已有游戏逻辑。隔离构建用内存打包钩子演练这一建议，不改公共文件、不推开发线。
 
 **最新候选证据：** [完整游戏八张原图、同机位对照、源提交与双冻结产物](evidence/README.md) · [带图注总览](evidence/contact-sheet.jpg)。本目标已完成隔离完整游戏内实测与文件校验，**仍待协调员独立复跑、正式接线并验收**。
+
+## #55 美术返工：局部活动喷口替换完整规则尘环
+原验收记录及原认领保留。二版让三个活动源在有限角域内喷出粉尘，沿流向展扇为三维不连贯尘幕，并与原飞行双尾区分。喷速对照移动真实顶点；颜色与亮度不代替几何变化。ESA/Rosetta 的 [67P 活动形态分类](https://www.esa.int/media/guide-to-comet-activity) 与 [OSIRIS 喷流细结构](https://blogs.esa.int/rosetta/2015/01/16/fine-structure-in-the-comets-jets/) 仅作形态类比，不移植该彗星实测值或照片。该虚构目标仍需在协调员正式接线后独立重放；参见下方独立证据索引（如尚不存在，即为待交付）。

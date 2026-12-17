@@ -14,7 +14,7 @@ try{
  await page.keyboard.press('g');await page.locator('.colony-filter-pill').filter({hasText:'全部'}).click();
  await page.locator('.colony-item[data-body-id="ori-comet"] strong').click();
  const button=k=>page.locator('[data-native-flight-action="'+k+'"]');await button('launch').waitFor();await page.keyboard.press('g');await button('compare').waitFor();
- const scrub=button('scrub');const bx=await scrub.boundingBox();await page.mouse.click(bx.x+8,bx.y+bx.height/2);
+ const scrub=button('scrub');const bx=await scrub.boundingBox();await page.mouse.click(bx.x+Math.round(bx.width*.14),bx.y+bx.height/2);await page.waitForFunction(()=>document.querySelector('[data-native-flight]').dataset.held==='true');await page.mouse.click(bx.x+8,bx.y+bx.height/2);
  const hud=page.locator('[data-native-flight]');await page.waitForFunction(()=>document.querySelector('[data-native-flight]').dataset.held==='true');
  const get=()=>hud.evaluate(h=>({route:h.dataset.route,phase:h.dataset.phase,held:h.dataset.held,reading:h.dataset.rendererState?JSON.parse(h.dataset.rendererState):null,active:window.__ATLAS_EXPLORE__.getStatus().wonderDiveActive}));
  const baseline=await get();assert.equal(baseline.route,'deep-approach:ori-comet');assert.equal(baseline.reading.mode,0);

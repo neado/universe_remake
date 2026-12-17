@@ -16,9 +16,9 @@ for(const [label,product] of [['old',oldProduct],['new',newProduct]]){
  await page.goto(pathToFileURL(product).href+'?system=ancient-gate',{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);
  await page.waitForFunction(()=>!!window.__ATLAS_EXPLORE__,null,{polling:50,timeout:120000});
  const tick=t=>page.clock.runFor(t);
- const click=async(sel,txt=null)=>{let a=page.locator(sel);if(txt)a=a.filter({hasText:txt});const c=await a.first().boundingBox();assert(c,sel);await page.mouse.click(c.x+c.width/2,c.y+c.height/2);};
+ const click=async(sel,txt=null)=>{let a=page.locator(sel);if(txt)a=a.filter({hasText:txt});await a.first().evaluate(e=>e.scrollIntoView({block:'center',inline:'center',behavior:'instant'}));const c=await a.first().boundingBox();assert(c,sel);const hit=await a.first().evaluate(e=>{const z=e.getBoundingClientRect(),hit=document.elementFromPoint(z.x+z.width/2,z.y+z.height/2);return hit===e||e.contains(hit);});assert(hit,'Not a clickable onscreen player control: '+sel);await page.mouse.click(c.x+c.width/2,c.y+c.height/2);};
  await tick(128);await page.keyboard.press('g');await tick(48);await click('.colony-filter-pill','全部');await tick(32);
- await click('.colony-item[data-body-id="ori-comet"] strong');await tick(96);await page.keyboard.press('g');await tick(48);
+ await click('.colony-item[data-body-id="ori-comet"] strong');await tick(256);const st=await page.evaluate(()=>window.__ATLAS_EXPLORE__.getStatus());console.log(label,'selection',st.wonderDiveBodyId,st.wonderDiveActive);assert.equal(st.wonderDiveBodyId,'ori-comet');await page.keyboard.press('g');await tick(192);
  const h=page.locator('[data-native-flight]');assert.equal(await h.getAttribute('data-route'),route);
  const thumb=page.locator('[data-native-flight-action="scrub"]'),box=await thumb.boundingBox();assert(box);
  const meta=report.views[label]={sha256:createHash('sha256').update(await readFile(product)).digest('hex'),captures:[]};
