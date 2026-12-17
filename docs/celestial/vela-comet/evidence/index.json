@@ -1,0 +1,175 @@
+{
+  "kind": "WebGL 2 observer component, not integrated native game",
+  "systemId": "vela-pulsar",
+  "targetId": "vela-comet",
+  "route": "deep-approach:vela-comet",
+  "title": "残骸带掠空彗星",
+  "base": "9d0c4a97b795f89044e7b6b4d45c00bf66b37955bd3a3d4b90de13400f96a7c0",
+  "build": {
+    "entry": "src/celestial-observers/vela-comet/index.mjs",
+    "esbuild": "0.28.2",
+    "target": "es2022",
+    "format": "esm",
+    "bytes": 45137,
+    "sha256": "7323aa799d2aea67e22f5fb2667d930f7576818a8d96700ba3a5a469940d6ebd",
+    "sourceHashes": {
+      "src/celestial-observers/vela-comet/index.mjs": "4bb059f7a10ba01e248da1a10890dc3a55c087e7d84018f9dde5f8493fbd3150",
+      "src/celestial-observers/vela-comet/nucleus.mjs": "c15d81fd67ea8f3b33bee55009507fa6f72ea58076823c8dd9c88debea5e14a4",
+      "src/celestial-observers/vela-comet/optics.mjs": "60bec0cae8c46265232304f7a80dbe4912bb31aeb4b8c0bb6884d12c9f18199e",
+      "src/celestial-observers/vela-comet/renderer.mjs": "c229389e03ba16719420e4bec347daa6bc87288e452194f5720858215cbeaca6",
+      "src/celestial-observers/vela-comet/survey.mjs": "15fa4874b7b78b87c5cc9709a4c75dd90540880e30ebb6251085fd05c5114924"
+    }
+  },
+  "screenshots": [
+    {
+      "file": "01-split.jpg",
+      "subject": "分岔的尾迹",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "dpr": 1,
+      "view": 1,
+      "flow": 1,
+      "phase": 0,
+      "meter": false,
+      "bytes": 287224,
+      "sha256": "1f11cc088dc6f1d3e458a240662cfcba00da471b02f998f693794e97c110ef8a"
+    },
+    {
+      "file": "02-angle.jpg",
+      "subject": "分离角",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "dpr": 1,
+      "view": 2,
+      "flow": 1,
+      "phase": 0,
+      "meter": true,
+      "bytes": 238675,
+      "sha256": "62708ebe907a2eff99d71e8a804471cefb94a4605525f785917d0354ccc4f1ac"
+    },
+    {
+      "file": "03-neck.jpg",
+      "subject": "双瓣接触带",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "dpr": 1,
+      "view": 3,
+      "flow": 1,
+      "phase": 0,
+      "meter": false,
+      "bytes": 382373,
+      "sha256": "187044a558cb9e614ff92b83f45dd228b41ad2d5b1e0b66ac47508e48302c756"
+    },
+    {
+      "file": "04-wall.jpg",
+      "subject": "陷坑内壁",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "dpr": 1,
+      "view": 4,
+      "flow": 1,
+      "phase": 0,
+      "meter": false,
+      "bytes": 392969,
+      "sha256": "edf79d5f96ccadd7b42e973ebad71c54396b8eb1b923e27aa670a4deddfbcaac"
+    },
+    {
+      "file": "05-source.jpg",
+      "subject": "喷口上方",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "dpr": 1,
+      "view": 5,
+      "flow": 1.72,
+      "phase": 0,
+      "meter": false,
+      "bytes": 392798,
+      "sha256": "9791637730030ecf358515a3a5fede0a194da34226f405a99001611c257b4c7f"
+    },
+    {
+      "file": "06-pole.jpg",
+      "subject": "长轴端视",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "dpr": 1,
+      "view": 6,
+      "flow": 1,
+      "phase": 0,
+      "meter": false,
+      "bytes": 341909,
+      "sha256": "87b26eee94d7cd90e3f714802e85580728eff64423cf6d24f3894b73c647f956"
+    },
+    {
+      "file": "07-grazing.jpg",
+      "subject": "低掠南壁",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "dpr": 1,
+      "view": 7,
+      "flow": 1,
+      "phase": 1,
+      "meter": false,
+      "bytes": 344110,
+      "sha256": "5fe4221c24d4a0d6ff245702ddfcc71f6ec72e788d6e9d508014dbc8d2bb4e2d"
+    },
+    {
+      "file": "08-nightside.jpg",
+      "subject": "背光绕行",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "dpr": 1,
+      "view": 8,
+      "flow": 1,
+      "phase": 0,
+      "meter": false,
+      "bytes": 279478,
+      "sha256": "ce61a048cae7fd16308f6b0ff40adb368973dde2008e5bcd5b3a0f029421f539"
+    },
+    {
+      "file": "09-portrait.jpg",
+      "subject": "窄屏模拟触控 · 纵向取景",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "view": 1,
+      "flow": 1,
+      "phase": 0,
+      "meter": false,
+      "bytes": 99520,
+      "sha256": "1587e030842dc765e840a93a8ccf63cc2ffc98fd9e06bc0ae2518f15c01a8c95"
+    }
+  ],
+  "actions": [
+    "Scoped system+route+body negative cases, exact open and idempotent re-open",
+    "8 stations, adjustable projected separation, gas gain and simulated phase",
+    "Mouse orbit/release, synthetic pointer cancel, wheel, reset, keyboard orbit and station, notes dismissal, exit + focus restore",
+    "Reentry, portrait touch zoom/reset, landscape bounds, Escape + focus, third entry and host route disposal"
+  ],
+  "runtime": {
+    "browser": "158.0.8127.0",
+    "playwright": "1.66.0",
+    "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "headless": true,
+    "encoding": "Playwright page.screenshot JPEG quality 94, no edits",
+    "touch": "emulated"
+  },
+  "errors": []
+}
