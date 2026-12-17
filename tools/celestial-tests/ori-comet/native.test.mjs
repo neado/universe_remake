@@ -21,3 +21,11 @@ test('three disjoint asymmetric vent footprints: rooted near the nucleus with ge
  assert.deepEqual(d(0,0,0,42),d(0,0,0));assert(d(.8,0,0,42).distanceTo(d(0,0,0))>1.4*d(.8,0,0).distanceTo(d(0,0,0)));
  }
 });
+
+test('closing comparison retains live nucleus, jets and base tails, restores 24 m/s on the identical attached buffers',()=>{
+ const b=new THREE.Group();for(const g of [new THREE.IcosahedronGeometry(),new THREE.PlaneGeometry(),new THREE.CylinderGeometry(),new THREE.CylinderGeometry()])b.add(new THREE.Mesh(g));
+ const old=b.children.slice(),e=createNativeEffect({...opts,body:b}),root=b.getObjectByName('ori-comet/native-dust-shells'),ribbon=b.getObjectByName('ori-comet/fold-0');
+ const pos=ribbon.geometry.getAttribute('position'),initial=Array.from(pos.array),r=e.getReadout();assert(r.geometryMounted&&r.stockCoreHidden&&r.nucleusVertices>1000);
+ e.toggle();assert.notDeepEqual(Array.from(pos.array),initial);e.resetDefault();e.resetDefault();assert.equal(root.parent,b);assert.equal(e.getReadout().mode,0);assert.equal(pos,ribbon.geometry.attributes.position);assert.deepEqual(Array.from(pos.array),initial);
+ assert.deepEqual(old.map(o=>o.visible),[false,false,true,true]);e.dispose();assert.deepEqual(b.children,old);assert(old.every(o=>o.visible));e.resetDefault();assert.equal(e.getReadout(),null);for(const o of old){o.geometry.dispose();o.material.dispose();}
+});

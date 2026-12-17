@@ -112,11 +112,12 @@ export function createNativeEffect({body,id,radius,systemId,route}={}) {
   write();
   const api={
     toggle(){if(!closed){mode=1-mode;write();}},
+    resetDefault(){if(!closed && mode!==0){mode=0;write();}},
     update(dt){if(!closed&&Number.isFinite(dt)&&dt>0){elapsed+=Math.min(.25,dt);spin.rotation.y=elapsed*.032%TAU;for(const o of [...shells,grain])o.mesh.material.uniforms.tm.value=elapsed;}},
     getReadout(){if(closed)return null;
       const pos=shells[0].mesh.geometry.attributes.position,i=58*(W+1)+W/2;
       const xyz=[pos.getX(i),pos.getY(i),pos.getZ(i)].map(x=>+x.toFixed(5));
-      return {mode,id,channel:'main-renderer',pitchKm:pitchKm(CASES[mode].v),sampleVertex:i,vertexLocal:xyz,vertexRadius:+Math.hypot(...xyz).toFixed(5),grains:grain.mesh.geometry.attributes.position.count,vents:vents.length,label:'局部活动喷口 · '+CASES[mode].name+' '+CASES[mode].v+' m/s · 模型壳距 '+pitchKm(CASES[mode].v).toFixed(1)+' km'};},
+      return {mode,id,channel:'main-renderer',geometryMounted:group.parent===body&&core.parent===spin,nucleusVertices:core.geometry.attributes.position.count,stockCoreHidden:stock.length===2&&!stock[0].visible&&!stock[1].visible,pitchKm:pitchKm(CASES[mode].v),sampleVertex:i,vertexLocal:xyz,vertexRadius:+Math.hypot(...xyz).toFixed(5),grains:grain.mesh.geometry.attributes.position.count,vents:vents.length,label:'局部活动喷口 · '+CASES[mode].name+' '+CASES[mode].v+' m/s · 模型壳距 '+pitchKm(CASES[mode].v).toFixed(1)+' km'};},
     dispose(){if(closed)return;closed=true;body.remove(group);for(const o of [core,...shells.map(s=>s.mesh),grain.mesh]){o.geometry.dispose();o.material.dispose();}stock.forEach((o,i)=>{o.visible=saved[i];});own.delete(body);}
   };own.set(body,api);return api;
 }
