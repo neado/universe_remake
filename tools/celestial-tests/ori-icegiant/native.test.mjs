@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {id,systemId,route,createNativeEffect,jetPhases} from '../../../src/celestial-observers/ori-icegiant/native.mjs';
+import {drawHeldCloudFrame} from '../../../src/celestial-observers/ori-icegiant/hold.mjs';
+function fixture(){
+ const body=new T.Group(),mesh=new T.Mesh(new T.SphereGeometry(30,16,8),new T.MeshBasicMaterial());
+ body.userData.planetBody=mesh;body.add(mesh);body.rotation.z=.45;body.userData.sunDir=new T.Vector3(1,2,-3);
+ return {ctx:{body,id,systemId,route,radius:30},mesh};
+}
+test('two angular velocities yield opposite 16-hour drifts and 33.6 degree shear',()=>{
+ const [a,b]=jetPhases(16);assert.ok(Math.abs((a-b)*180/Math.PI-33.6)<1e-9);
+ assert.ok(a>0&&b<0);assert.throws(()=>jetPhases(NaN));
+});
+test('wrong target and duplicate mounts do not touch neighboring materials',()=>{
+ const {ctx,mesh}=fixture(),original=mesh.material;
+ for(const key of ['id','systemId','route'])assert.equal(createNativeEffect({...ctx,[key]:'other'}),null);
+ assert.equal(mesh.material,original);const api=createNativeEffect(ctx);assert.equal(createNativeEffect(ctx),null);api.dispose();
+});
+test('GPU inputs, readout, reset and release on the native mesh',()=>{
+ const {ctx,mesh}=fixture(),orig=mesh.material,geo=mesh.geometry,fx=createNativeEffect(ctx),mat=mesh.material;
+ assert.equal(mat.isShaderMaterial,true);assert.equal(mesh.geometry,geo);assert.equal(fx.toggle().southEastDeg,-13.6);
+ assert.deepEqual(mat.uniforms.shifts.value.toArray(),jetPhases(16));
+ assert.ok(Math.abs(mat.uniforms.localStar.value.length()-1)<1e-10);assert.equal(fx.setMode(8),null);
+ assert.equal(fx.toggle().northEastDeg,0);let n=0;mat.addEventListener('dispose',()=>n++);fx.dispose();fx.dispose();
+ assert.equal(mesh.material,orig);assert.equal(n,1);assert.equal(fx.getReadout(),null);
+ const other=createNativeEffect(ctx);assert.equal(other.getReadout().shearDeg,0);other.dispose();
+});
+test('exposure hold draws actual frames only on the owned paused route',()=>{
+ const d={active:true,paused:true,u:.43,bodyId:id,systemId};
+ const s={nativeObservationHold:{dive:d},wonderDive:d,currentSystemId:systemId,warpState:'idle',
+ clock:{elapsedTime:4,getDelta(){this.elapsedTime+=1;}},renderSnapshotFrame(){return true;}};
+ assert.equal(drawHeldCloudFrame(s),false);assert.equal(drawHeldCloudFrame(s),true);
+ assert.equal(s.clock.elapsedTime,4);d.u=.68;assert.equal(drawHeldCloudFrame(s),false);d.bodyId='ori-belt';assert.equal(drawHeldCloudFrame(s),false);
+});
