@@ -1,0 +1,121 @@
+{
+  "method": "Both builds use common native camera track, held exposure, phase and viewport; scrubbed via game UI after setting world clock scale to zero and resetting the game catalog epoch. Old target ice implementation is restored from the previous candidate, on the same integration fixture. Not a rerun of its previous flight track.",
+  "engineBase": "4f732aed371798d7c6f10759e11b07b26a3fae9623aab4db795ee92bb047d303",
+  "oldSource": "30c6a46f3c79aeff078d1bba42505d0d507aa53da071bb2977a179c172dff0ae",
+  "newSource": "b69210ac006c806f4e0791e38823806efe74e908eedcaecb980b2d1fa9690cb3",
+  "products": {
+    "old": {
+      "sha256": {
+        "atlas-drift.html": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625",
+        "explore/atlas-explore.html": "88d9dfc32e5485a1f14ecaf4ad5d94aff52cbfe431b708df7f8e308c9ca32a7a"
+      },
+      "combinedSHA256": "ac43ebc7d031a8f6f93c8b297145b36040e66af9e0c052fce3d1ec97a11c56d5"
+    },
+    "new": {
+      "sha256": {
+        "atlas-drift.html": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625",
+        "explore/atlas-explore.html": "7d92e2bf60194ee084421d1a83a4e40b4be314afd9862c5d1a6123bd1e044062"
+      },
+      "combinedSHA256": "a11a0a2cbe4c298eabc9f0c2e0666ca28ee032dcdeee9d97c2bf527b979c2132"
+    }
+  },
+  "comparisons": [
+    {
+      "name": "overview",
+      "phase": 8,
+      "viewport": [
+        1600,
+        900
+      ],
+      "camera": [
+        1819.632748,
+        54.85282,
+        565.506742,
+        0.221705,
+        0.800964,
+        0.339302,
+        -0.440655,
+        40
+      ],
+      "cameraComponents": "world position xyz, quaternion xyzw, fov degrees (recorded 6 decimals)",
+      "mode": "0",
+      "route": "deep-approach:ori-ice",
+      "quality": "high",
+      "timeScale": 0,
+      "old": {
+        "file": "matched/old-overview.png",
+        "sha256": "eac41fd2a70a879948ec5b267086d44db04fc564ca0a992efaf312bcc0050d36"
+      },
+      "new": {
+        "file": "matched/new-overview.png",
+        "sha256": "92306f956aa2300fc09b3a10f987b67fe735ac614ef075ad9132dbef8a837846"
+      }
+    },
+    {
+      "name": "banks",
+      "phase": 32,
+      "viewport": [
+        1600,
+        900
+      ],
+      "camera": [
+        1837.412474,
+        32.010856,
+        572.440901,
+        -0.678218,
+        -0.402629,
+        0.015231,
+        0.614556,
+        40
+      ],
+      "cameraComponents": "world position xyz, quaternion xyzw, fov degrees (recorded 6 decimals)",
+      "mode": "0",
+      "route": "deep-approach:ori-ice",
+      "quality": "high",
+      "timeScale": 0,
+      "old": {
+        "file": "matched/old-banks.png",
+        "sha256": "186ed64fda36eac2d92077d5c2140ee926f32b0eec9439f7f0f03623d0e0bb25"
+      },
+      "new": {
+        "file": "matched/new-banks.png",
+        "sha256": "064e5d393cb42f1f9d130ca3e965288a59f1be442f452996fef2de80690d9b6f"
+      }
+    },
+    {
+      "name": "skim",
+      "phase": 59,
+      "viewport": [
+        1600,
+        900
+      ],
+      "camera": [
+        1843.273307,
+        25.563445,
+        572.057539,
+        -0.653919,
+        -0.401192,
+        0.062077,
+        0.638422,
+        40
+      ],
+      "cameraComponents": "world position xyz, quaternion xyzw, fov degrees (recorded 6 decimals)",
+      "mode": "0",
+      "route": "deep-approach:ori-ice",
+      "quality": "high",
+      "timeScale": 0,
+      "old": {
+        "file": "matched/old-skim.png",
+        "sha256": "eec69b167dee9cd236489fbe5ebdf1892d3c66d1c1e878c8fdb3986a2e874cd5"
+      },
+      "new": {
+        "file": "matched/new-skim.png",
+        "sha256": "52db6d0c77edbea11fc865971df89019d8c3bb6821a9b24f9188646dafc24251"
+      }
+    }
+  ],
+  "sheet": {
+    "file": "matched-sheet.jpg",
+    "sha256": "e522cb0f59a660db2ef6c92c13bc2c0bcaa49cc638011c8ab868a831d2069f0a"
+  }
+}

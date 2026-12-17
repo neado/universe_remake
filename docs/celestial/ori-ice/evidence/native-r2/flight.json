@@ -1,0 +1,121 @@
+{
+  "first": {
+    "route": "deep-approach:ori-ice",
+    "mode": "0",
+    "phase": "0.35000",
+    "active": "hold",
+    "camera": [
+      1833.422738,
+      30.878528,
+      584.365532,
+      -0.702309,
+      -0.29551,
+      0.072854,
+      0.643528,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "plates": 1412,
+      "activeBanks": "packed",
+      "label": "推演 · 冰盖开度 / 压实 · 细冰缝 · 1412 块冰脊与碎冰"
+    },
+    "status": "推演 · 冰盖开度 / 压实 · 细冰缝 · 1412 块冰脊与碎冰"
+  },
+  "last": {
+    "route": "deep-approach:ori-ice",
+    "mode": "0",
+    "phase": "0.49250",
+    "active": "hold",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "plates": 1412,
+      "activeBanks": "packed",
+      "label": "推演 · 冰盖开度 / 压实 · 细冰缝 · 1412 块冰脊与碎冰"
+    },
+    "status": "推演 · 冰盖开度 / 压实 · 细冰缝 · 1412 块冰脊与碎冰"
+  },
+  "v0": {
+    "sys": "ancient-gate",
+    "id": "ori-ice",
+    "active": true,
+    "flight": {
+      "position": [
+        1834.474582618063,
+        17.493771310579884,
+        587.4023713708441
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "v1": {
+    "sys": "ancient-gate",
+    "id": "ori-ice",
+    "active": true,
+    "flight": {
+      "position": [
+        1826.691088302784,
+        14.703696558915832,
+        606.7907221031365
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "errors": [],
+  "defaultOnArrival": {
+    "route": "deep-approach:ori-ice",
+    "mode": "0",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "plates": 1412,
+      "activeBanks": "packed",
+      "label": "推演 · 冰盖开度 / 压实 · 细冰缝 · 1412 块冰脊与碎冰"
+    },
+    "status": "推演 · 冰盖开度 / 压实 · 细冰缝 · 1412 块冰脊与碎冰"
+  },
+  "productSHA": "7d92e2bf60194ee084421d1a83a4e40b4be314afd9862c5d1a6123bd1e044062",
+  "displacement": 21.077842512796234,
+  "frameSeconds": [
+    0.0,
+    0.313897,
+    2.473197,
+    2.64262,
+    4.82318,
+    6.066509,
+    6.244959,
+    8.430748,
+    9.732942,
+    11.16942,
+    11.663065,
+    13.019999,
+    15.113854,
+    16.384769,
+    17.700784,
+    18.222687,
+    20.268171,
+    21.738373
+  ],
+  "movie": {
+    "file": "lead-flight.webm",
+    "sha256": "8281c2eb5c3c5da642e002ca0cd264f421f7cd3bb87570fb6592eb94497c5d2a",
+    "durationSec": 21.76,
+    "codec": "VP9",
+    "width": 1120,
+    "height": 630,
+    "sourceFrames": 18,
+    "timeBase": "real browser compositor wall time; slow software-graphics run, no retiming or interpolation"
+  }
+}
