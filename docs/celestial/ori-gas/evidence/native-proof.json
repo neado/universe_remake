@@ -1,0 +1,159 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "ori-gas",
+  "sourceCommit": "12e3ffffcf55af99d4ad452560d88d9f89aac760a25b2ee2e6556efee3e0e818",
+  "build": "6070c029f83a159295050cad67fee33841713007334947a065c0049ba0c22875",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "a11ce5ee88ac9975fc6838d2fe89f47bd7ebd770c2e33a0bf3f4f8479f74fc77"
+    }
+  },
+  "routes": {
+    "deep-approach:ori-gas": {
+      "kind": "flight-scene",
+      "entry": "Explore: ancient-gate → 天体导览 → 星门守望气态巨星 → 开始实景观测；测试走正式游戏控件。私有试接构建。",
+      "exit": "返回飞行并接管 → chase；Esc 亦退出。按 W 实际位移 47.4826 世界单位。",
+      "reset": "关闭后按 G 再开，及重新进入巡飞：均读回 T+0 h，北纬漂移 0°。",
+      "neighbor": "切换相邻 ori-icegiant 原生导览，本目标 HUD 和读数都消失；再返回而不是继承旧模式。",
+      "focus": "首次启动焦点 compare，关闭返回 launch；退出与 Esc 焦点均回 CANVAS。",
+      "change": {
+        "channel": "main-renderer",
+        "action": "同机位、同一实际星面区域 [840,310,1150,630)，点击切换实景对照：T+0→12 h。整区 RGB8 每通道均值，绝对差逐像素另计。",
+        "before": "[111.787722, 150.28502, 171.51253]",
+        "after": "[104.819899, 144.914274, 167.621643]"
+      },
+      "report": {
+        "file": "telemetry.json",
+        "sha256": "24c136654c877dc6583aefe3772f3a97651b1c0f664fa67599a38f6d20eecebd"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-approach.png",
+      "sha256": "6bde72f9c08d87838477b26dd4a82bd45ac3a6c142609d499ecdf020de765ad2",
+      "caption": "原生导览抵近：尚未开启测风，冰环与原星体材质",
+      "route": "deep-approach:ori-gas",
+      "build": "6070c029f83a159295050cad67fee33841713007334947a065c0049ba0c22875",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1180,
+        760
+      ]
+    },
+    {
+      "file": "frames/02-first-sweep.png",
+      "sha256": "ed9202aee7458f7ae26ff654a5c139d5d4d8a9e5f9f9c5c824b8d15b42f87bb2",
+      "caption": "T+0 h：巡飞初段，原生环与新的云面同在视野",
+      "route": "deep-approach:ori-gas",
+      "build": "6070c029f83a159295050cad67fee33841713007334947a065c0049ba0c22875",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1180,
+        760
+      ]
+    },
+    {
+      "file": "frames/03-fix-t0.png",
+      "sha256": "3e304efa8d94c61c9393f90519f81e639277d3809bfe71051b0f45b8fb7b5c57",
+      "caption": "同机位 A · T+0 h：记录云面基准",
+      "route": "deep-approach:ori-gas",
+      "build": "6070c029f83a159295050cad67fee33841713007334947a065c0049ba0c22875",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1180,
+        760
+      ]
+    },
+    {
+      "file": "frames/04-fix-t12.png",
+      "sha256": "aa87e1ff7355e46019b1cd304b869e4ebca8f4dd9dc79bbbf51ac7427991ef62",
+      "caption": "同机位 B · T+12 h：反向急流重新拉伸云纹",
+      "route": "deep-approach:ori-gas",
+      "build": "6070c029f83a159295050cad67fee33841713007334947a065c0049ba0c22875",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1180,
+        760
+      ]
+    },
+    {
+      "file": "frames/05-fix-t36.png",
+      "sha256": "6d5d6b73b92d7167b26db8a954cde55cc90eaa9bc073a6b536a50a0462cac412",
+      "caption": "同机位 C · T+36 h：比较累计漂移与涡列",
+      "route": "deep-approach:ori-gas",
+      "build": "6070c029f83a159295050cad67fee33841713007334947a065c0049ba0c22875",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1180,
+        760
+      ]
+    },
+    {
+      "file": "frames/06-crossing.png",
+      "sha256": "8e8dacaa01dae9e638264876be8c33b255cdbd39330b5e1e3fab74a9ecb37c15",
+      "caption": "T+0 h：切换独立环带近掠机位，观察前后层次",
+      "route": "deep-approach:ori-gas",
+      "build": "6070c029f83a159295050cad67fee33841713007334947a065c0049ba0c22875",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1180,
+        760
+      ]
+    },
+    {
+      "file": "frames/07-far-side.png",
+      "sha256": "ee2c3cd2022ac14e8a0962765d19b356b776feb27ea0825cfd17434b34985e51",
+      "caption": "T+12 h：远侧巡飞机位，追踪纬向云带",
+      "route": "deep-approach:ori-gas",
+      "build": "6070c029f83a159295050cad67fee33841713007334947a065c0049ba0c22875",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1180,
+        760
+      ]
+    },
+    {
+      "file": "frames/08-egress.png",
+      "sha256": "37caaeacfb3fe52ab79f975b8368667c276bea9f553fe821534c372a8a95f40b",
+      "caption": "T+36 h：离场机位，从远方重看涡列和环",
+      "route": "deep-approach:ori-gas",
+      "build": "6070c029f83a159295050cad67fee33841713007334947a065c0049ba0c22875",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1180,
+        760
+      ]
+    },
+    {
+      "file": "frames/09-free-flight.png",
+      "sha256": "e2278c5e8ccdf983222aa47e2d5cebb6fc57c1682685f08b7af55adba122d542",
+      "caption": "退出专属巡飞，玩家按 W 后在普通飞行中接管",
+      "route": "deep-approach:ori-gas",
+      "build": "6070c029f83a159295050cad67fee33841713007334947a065c0049ba0c22875",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1180,
+        760
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "8303797a16ec70148448f3632cc8afee4907fbcf4ba98584c301278a45a5e24c"
+  }
+}

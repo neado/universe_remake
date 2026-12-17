@@ -1,0 +1,17 @@
+diff --git a/src/explore/native-six-flight.js b/src/explore/native-six-flight.js
+index ab62aef..a4571f4 100644
+--- a/src/explore/native-six-flight.js
++++ b/src/explore/native-six-flight.js
+@@ -1,3 +1,4 @@
++import { createNativeEffect as orionJet } from '../celestial-observers/ori-gas/native.mjs';
+ import { createNativeEffect as oceanicaArc } from '../celestial-observers/kep-icegiant/native.mjs';
+ import { openNativeStudy as iceGiantStudy } from '../celestial-observers/bin-icegiant/index.js';
+ import { openNativeStudy as beltStudy } from '../celestial-observers/ori-belt/index.js';
+@@ -13,6 +14,7 @@ import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-ca
+ import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
+ 
+ const targets = new Map([
++  ['ori-gas', ['ancient-gate', orionJet, '云带测风 · 双历元漂移', null]],
+   ['kep-icegiant', ['kepler-oceanica', oceanicaArc, '窄环弧掩光对照', null]],
+   ['bin-icegiant', ['cygnus-binary', iceGiant, '双星照明对照', iceGiantStudy]],
+   ['ori-belt', ['ancient-gate', orionBelt, '冰岩反照率对照', beltStudy]],

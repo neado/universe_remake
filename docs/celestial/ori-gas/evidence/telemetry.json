@@ -1,0 +1,658 @@
+{
+  "exploreSHA256": "a11ce5ee88ac9975fc6838d2fe89f47bd7ebd770c2e33a0bf3f4f8479f74fc77",
+  "screens": {
+    "01-approach": {
+      "system": "ancient-gate",
+      "camera": "cruise",
+      "body": "ori-gas",
+      "active": true,
+      "pos": [
+        -2002.59384509547,
+        60.85891981886434,
+        -1539.2789685128594
+      ],
+      "attitude": {
+        "yaw": 1.7630597179817185,
+        "pitch": -0.4724368912849917,
+        "roll": -0.0345980603209495
+      },
+      "focus": "CANVAS",
+      "route": "deep-approach:ori-gas",
+      "hidden": false,
+      "held": false,
+      "pose": null,
+      "reading": null
+    },
+    "02-first-sweep": {
+      "system": "ancient-gate",
+      "camera": "cruise",
+      "body": "ori-gas",
+      "active": true,
+      "pos": [
+        -2032.8747252501134,
+        42.47976589638981,
+        -1542.516013876435
+      ],
+      "attitude": {
+        "yaw": 1.8712596359923197,
+        "pitch": -0.39253211927186044,
+        "roll": -0.17527353363273926
+      },
+      "focus": "scrub",
+      "route": "deep-approach:ori-gas",
+      "hidden": false,
+      "held": true,
+      "pose": [
+        -2023.721214,
+        48.428659,
+        -1543.415406,
+        -0.059797,
+        0.710471,
+        0.136788,
+        0.68771,
+        40
+      ],
+      "phase": "0.12314",
+      "reading": {
+        "mode": 0,
+        "elapsedModelHours": 0,
+        "northDegrees": 0,
+        "southDegrees": 0,
+        "material": "Stargate | zonal drift cloud deck",
+        "label": "云带测风 · T+0 h ｜ 北纬18° 0.0° / 南纬28° 0.0° · 模型"
+      }
+    },
+    "03-fix-t0": {
+      "system": "ancient-gate",
+      "camera": "cruise",
+      "body": "ori-gas",
+      "active": true,
+      "pos": [
+        -2137.946506155879,
+        22.111572882374045,
+        -1476.1188876219176
+      ],
+      "attitude": {
+        "yaw": 1.8489282600116983,
+        "pitch": -0.04176835455897454,
+        "roll": -0.3390340260886088
+      },
+      "focus": "scrub",
+      "route": "deep-approach:ori-gas",
+      "hidden": false,
+      "held": true,
+      "pose": [
+        -2127.337129,
+        24.602401,
+        -1477.224277,
+        -0.03834,
+        0.467217,
+        0.03844,
+        0.882474,
+        40
+      ],
+      "phase": "0.34000",
+      "reading": {
+        "mode": 0,
+        "elapsedModelHours": 0,
+        "northDegrees": 0,
+        "southDegrees": 0,
+        "material": "Stargate | zonal drift cloud deck",
+        "label": "云带测风 · T+0 h ｜ 北纬18° 0.0° / 南纬28° 0.0° · 模型"
+      }
+    },
+    "04-fix-t12": {
+      "system": "ancient-gate",
+      "camera": "cruise",
+      "body": "ori-gas",
+      "active": true,
+      "pos": [
+        -2137.946506155879,
+        22.111572882374045,
+        -1476.1188876219176
+      ],
+      "attitude": {
+        "yaw": 1.8489282600116983,
+        "pitch": -0.04176835455897454,
+        "roll": -0.3390340260886088
+      },
+      "focus": "compare",
+      "route": "deep-approach:ori-gas",
+      "hidden": false,
+      "held": true,
+      "pose": [
+        -2127.337129,
+        24.602401,
+        -1477.224277,
+        -0.03834,
+        0.467217,
+        0.03844,
+        0.882474,
+        40
+      ],
+      "phase": "0.34000",
+      "reading": {
+        "mode": 1,
+        "elapsedModelHours": 12,
+        "northDegrees": 20.54,
+        "southDegrees": -19.07,
+        "material": "Stargate | zonal drift cloud deck",
+        "label": "云带测风 · T+12 h ｜ 北纬18° +20.5° / 南纬28° -19.1° · 模型"
+      }
+    },
+    "05-fix-t36": {
+      "system": "ancient-gate",
+      "camera": "cruise",
+      "body": "ori-gas",
+      "active": true,
+      "pos": [
+        -2137.946506155879,
+        22.111572882374045,
+        -1476.1188876219176
+      ],
+      "attitude": {
+        "yaw": 1.8489282600116983,
+        "pitch": -0.04176835455897454,
+        "roll": -0.3390340260886088
+      },
+      "focus": "compare",
+      "route": "deep-approach:ori-gas",
+      "hidden": false,
+      "held": true,
+      "pose": [
+        -2127.337129,
+        24.602401,
+        -1477.224277,
+        -0.03834,
+        0.467217,
+        0.03844,
+        0.882474,
+        40
+      ],
+      "phase": "0.34000",
+      "reading": {
+        "mode": 2,
+        "elapsedModelHours": 36,
+        "northDegrees": 61.63,
+        "southDegrees": -57.22,
+        "material": "Stargate | zonal drift cloud deck",
+        "label": "云带测风 · T+36 h ｜ 北纬18° +61.6° / 南纬28° -57.2° · 模型"
+      }
+    },
+    "calibration-return": {
+      "system": "ancient-gate",
+      "camera": "cruise",
+      "body": "ori-gas",
+      "active": true,
+      "pos": [
+        -2137.946506155879,
+        22.111572882374045,
+        -1476.1188876219176
+      ],
+      "attitude": {
+        "yaw": 1.8489282600116983,
+        "pitch": -0.04176835455897454,
+        "roll": -0.3390340260886088
+      },
+      "focus": "compare",
+      "route": "deep-approach:ori-gas",
+      "hidden": false,
+      "held": true,
+      "pose": [
+        -2127.337129,
+        24.602401,
+        -1477.224277,
+        -0.03834,
+        0.467217,
+        0.03844,
+        0.882474,
+        40
+      ],
+      "phase": "0.34000",
+      "reading": {
+        "mode": 0,
+        "elapsedModelHours": 0,
+        "northDegrees": 0,
+        "southDegrees": 0,
+        "material": "Stargate | zonal drift cloud deck",
+        "label": "云带测风 · T+0 h ｜ 北纬18° 0.0° / 南纬28° 0.0° · 模型"
+      }
+    },
+    "06-crossing": {
+      "system": "ancient-gate",
+      "camera": "cruise",
+      "body": "ori-gas",
+      "active": true,
+      "pos": [
+        -2231.674150352121,
+        32.853119298564785,
+        -1493.9620677130415
+      ],
+      "attitude": {
+        "yaw": 0.8260220269471252,
+        "pitch": 0.2942961348734711,
+        "roll": -0.189337709605984
+      },
+      "focus": "scrub",
+      "route": "deep-approach:ori-gas",
+      "hidden": false,
+      "held": true,
+      "pose": [
+        -2225.032409,
+        31.74028,
+        -1485.322979,
+        0.013697,
+        -0.09476,
+        -0.125074,
+        0.987517,
+        40
+      ],
+      "phase": "0.58000",
+      "reading": {
+        "mode": 0,
+        "elapsedModelHours": 0,
+        "northDegrees": 0,
+        "southDegrees": 0,
+        "material": "Stargate | zonal drift cloud deck",
+        "label": "云带测风 · T+0 h ｜ 北纬18° 0.0° / 南纬28° 0.0° · 模型"
+      }
+    },
+    "07-far-side": {
+      "system": "ancient-gate",
+      "camera": "cruise",
+      "body": "ori-gas",
+      "active": true,
+      "pos": [
+        -2247.103099879475,
+        59.49522063828747,
+        -1562.3203149449282
+      ],
+      "attitude": {
+        "yaw": -0.32166083972115794,
+        "pitch": 0.3228089721601111,
+        "roll": 0.08248373847043844
+      },
+      "focus": "scrub",
+      "route": "deep-approach:ori-gas",
+      "hidden": false,
+      "held": true,
+      "pose": [
+        -2252.241833,
+        58.076678,
+        -1552.751294,
+        0.005956,
+        -0.524456,
+        -0.136451,
+        0.840412,
+        40
+      ],
+      "phase": "0.77000",
+      "reading": {
+        "mode": 1,
+        "elapsedModelHours": 12,
+        "northDegrees": 20.54,
+        "southDegrees": -19.07,
+        "material": "Stargate | zonal drift cloud deck",
+        "label": "云带测风 · T+12 h ｜ 北纬18° +20.5° / 南纬28° -19.1° · 模型"
+      }
+    },
+    "08-egress": {
+      "system": "ancient-gate",
+      "camera": "cruise",
+      "body": "ori-gas",
+      "active": true,
+      "pos": [
+        -2179.4776297645026,
+        76.82984223685905,
+        -1619.9777939237233
+      ],
+      "attitude": {
+        "yaw": -1.1561530861180502,
+        "pitch": 0.0934084879986512,
+        "roll": 0.26733806692645035
+      },
+      "focus": "scrub",
+      "route": "deep-approach:ori-gas",
+      "hidden": false,
+      "held": true,
+      "pose": [
+        -2190.057396,
+        77.882215,
+        -1617.342258,
+        -0.083089,
+        -0.834054,
+        -0.211696,
+        0.502628,
+        40
+      ],
+      "phase": "0.92000",
+      "reading": {
+        "mode": 2,
+        "elapsedModelHours": 36,
+        "northDegrees": 61.63,
+        "southDegrees": -57.22,
+        "material": "Stargate | zonal drift cloud deck",
+        "label": "云带测风 · T+36 h ｜ 北纬18° +61.6° / 南纬28° -57.2° · 模型"
+      }
+    },
+    "09-free-flight": {
+      "system": "ancient-gate",
+      "camera": "chase",
+      "body": null,
+      "active": false,
+      "pos": [
+        -2100.9418191879085,
+        83.13456965986038,
+        -1655.123956293549
+      ],
+      "attitude": {
+        "yaw": -1.2098991993250594,
+        "pitch": 0.07474416044929608,
+        "roll": 0
+      },
+      "focus": "CANVAS",
+      "route": "",
+      "hidden": true,
+      "held": false,
+      "pose": null,
+      "phase": "0.96381",
+      "reading": null
+    }
+  },
+  "errors": [],
+  "browser": "138.0.7204.0",
+  "entry": {
+    "system": "ancient-gate",
+    "camera": "cruise",
+    "body": "ori-gas",
+    "active": true,
+    "pos": [
+      -2002.1760072153384,
+      61.46942446948926,
+      -1538.3107888228335
+    ],
+    "attitude": {
+      "yaw": 1.7589248977132936,
+      "pitch": -0.47550599143906974,
+      "roll": -0.022467366971776367
+    },
+    "focus": "CANVAS",
+    "route": "deep-approach:ori-gas",
+    "hidden": false,
+    "held": false,
+    "pose": null,
+    "reading": null
+  },
+  "firstFocus": "compare",
+  "close": {
+    "system": "ancient-gate",
+    "camera": "cruise",
+    "body": "ori-gas",
+    "active": true,
+    "pos": [
+      -2168.1531572016665,
+      77.8308960618891,
+      -1626.2076177325491
+    ],
+    "attitude": {
+      "yaw": -1.1771510764822992,
+      "pitch": 0.08606458184145471,
+      "roll": 0.27985843647132985
+    },
+    "focus": "launch",
+    "route": "deep-approach:ori-gas",
+    "hidden": false,
+    "held": true,
+    "pose": [
+      -2190.057396,
+      77.882215,
+      -1617.342258,
+      -0.083089,
+      -0.834054,
+      -0.211696,
+      0.502628,
+      40
+    ],
+    "phase": "0.92000",
+    "reading": null
+  },
+  "reopen": {
+    "system": "ancient-gate",
+    "camera": "cruise",
+    "body": "ori-gas",
+    "active": true,
+    "pos": [
+      -2157.78580048692,
+      78.66510623353442,
+      -1631.8135111782863
+    ],
+    "attitude": {
+      "yaw": -1.1942380415761558,
+      "pitch": 0.08011509703020299,
+      "roll": 0.29130015906253215
+    },
+    "focus": "compare",
+    "route": "deep-approach:ori-gas",
+    "hidden": false,
+    "held": false,
+    "pose": null,
+    "phase": "0.94824",
+    "reading": {
+      "mode": 0,
+      "elapsedModelHours": 0,
+      "northDegrees": 0,
+      "southDegrees": 0,
+      "material": "Stargate | zonal drift cloud deck",
+      "label": "云带测风 · T+0 h ｜ 北纬18° 0.0° / 南纬28° 0.0° · 模型"
+    }
+  },
+  "exit": {
+    "system": "ancient-gate",
+    "camera": "chase",
+    "body": null,
+    "active": false,
+    "pos": [
+      -2147.866241094991,
+      79.37874861976216,
+      -1637.4133923483423
+    ],
+    "attitude": {
+      "yaw": -1.2098991993250594,
+      "pitch": 0.07474416044929608,
+      "roll": 0
+    },
+    "focus": "CANVAS",
+    "route": "",
+    "hidden": true,
+    "held": false,
+    "pose": null,
+    "phase": "0.96381",
+    "reading": null
+  },
+  "takeover": {
+    "before": {
+      "system": "ancient-gate",
+      "camera": "chase",
+      "body": null,
+      "active": false,
+      "pos": [
+        -2147.866241094991,
+        79.37874861976216,
+        -1637.4133923483423
+      ],
+      "attitude": {
+        "yaw": -1.2098991993250594,
+        "pitch": 0.07474416044929608,
+        "roll": 0
+      },
+      "focus": "CANVAS",
+      "route": "",
+      "hidden": true,
+      "held": false,
+      "pose": null,
+      "phase": "0.96381",
+      "reading": null
+    },
+    "after": {
+      "system": "ancient-gate",
+      "camera": "chase",
+      "body": null,
+      "active": false,
+      "pos": [
+        -2103.566484196933,
+        82.92449201450076,
+        -1654.1333357256683
+      ],
+      "attitude": {
+        "yaw": -1.2098991993250594,
+        "pitch": 0.07474416044929608,
+        "roll": 0
+      },
+      "focus": "CANVAS",
+      "route": "",
+      "hidden": true,
+      "held": false,
+      "pose": null,
+      "phase": "0.96381",
+      "reading": null
+    },
+    "delta": 47.482599591738555
+  },
+  "neighbor": {
+    "system": "ancient-gate",
+    "camera": "cruise",
+    "body": "ori-icegiant",
+    "active": true,
+    "pos": [
+      631.6128117346201,
+      56.26194759757587,
+      2765.508047127185
+    ],
+    "attitude": {
+      "yaw": -2.1911075666035127,
+      "pitch": -0.47557157807676975,
+      "roll": -0.022080090260369677
+    },
+    "focus": "BODY",
+    "route": "",
+    "hidden": true,
+    "held": false,
+    "pose": null,
+    "phase": "0.96381",
+    "reading": null
+  },
+  "routeReentry": {
+    "system": "ancient-gate",
+    "camera": "cruise",
+    "body": "ori-gas",
+    "active": true,
+    "pos": [
+      -1971.2606568805522,
+      60.06795459774778,
+      -1589.8554225104192
+    ],
+    "attitude": {
+      "yaw": 1.7437880638111605,
+      "pitch": -0.4681710192367376,
+      "roll": -0.049549297991694816
+    },
+    "focus": "compare",
+    "route": "deep-approach:ori-gas",
+    "hidden": false,
+    "held": false,
+    "pose": null,
+    "phase": "0.03325",
+    "reading": {
+      "mode": 0,
+      "elapsedModelHours": 0,
+      "northDegrees": 0,
+      "southDegrees": 0,
+      "material": "Stargate | zonal drift cloud deck",
+      "label": "云带测风 · T+0 h ｜ 北纬18° 0.0° / 南纬28° 0.0° · 模型"
+    }
+  },
+  "escExit": {
+    "system": "ancient-gate",
+    "camera": "chase",
+    "body": null,
+    "active": false,
+    "pos": [
+      -1970.67828013097,
+      60.07299948127077,
+      -1590.7895155937194
+    ],
+    "attitude": {
+      "yaw": 1.7437880638111605,
+      "pitch": -0.4681710192367376,
+      "roll": 0
+    },
+    "focus": "CANVAS",
+    "route": "",
+    "hidden": true,
+    "held": false,
+    "pose": null,
+    "phase": "0.03325",
+    "reading": null
+  },
+  "complete": true,
+  "pixelMetric": {
+    "roi": [
+      840,
+      310,
+      1150,
+      630
+    ],
+    "origin": "top-left, right/bottom exclusive; cloud deck only, no reticle, ship, ring or HUD",
+    "comparisons": {
+      "04-fix-t12": {
+        "meanBeforeRGB": [
+          111.787722,
+          150.28502,
+          171.51253
+        ],
+        "meanAfterRGB": [
+          104.819899,
+          144.914274,
+          167.621643
+        ],
+        "maeRGB8": 42.727796,
+        "changedPercentMaxChannelGT8": 89.50806,
+        "pixelCount": 99200
+      },
+      "05-fix-t36": {
+        "meanBeforeRGB": [
+          111.787722,
+          150.28502,
+          171.51253
+        ],
+        "meanAfterRGB": [
+          115.820252,
+          149.859496,
+          169.664919
+        ],
+        "maeRGB8": 52.496317,
+        "changedPercentMaxChannelGT8": 94.10383,
+        "pixelCount": 99200
+      },
+      "calibration-return": {
+        "meanBeforeRGB": [
+          111.787722,
+          150.28502,
+          171.51253
+        ],
+        "meanAfterRGB": [
+          111.787722,
+          150.28502,
+          171.51253
+        ],
+        "maeRGB8": 0.0,
+        "changedPercentMaxChannelGT8": 0.0,
+        "pixelCount": 99200
+      }
+    }
+  },
+  "calibrationArtifact": {
+    "file": "frames/calibration-return.png",
+    "sha256": "ae0f7e25cd74f30416a6d8dbad54dec7d2e756153a878e51ba7eb1c639383fff"
+  }
+}
