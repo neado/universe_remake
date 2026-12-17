@@ -1,0 +1,177 @@
+{
+  "id": "t1e-i",
+  "route": "atlas-orbit:t1e-i",
+  "kind": "native-instrument",
+  "entry": "正式 Atlas 返回视角；Digit4 进入轨道；点击专属观测仪按钮",
+  "frames": [
+    {
+      "index": 1,
+      "before": {
+        "longitude": -121,
+        "light": -92,
+        "view": "image",
+        "zoom": 1.3
+      },
+      "after": {
+        "longitude": -121,
+        "light": 40,
+        "view": "image",
+        "zoom": 1.3
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          36.94088703703704,
+          38.133996296296296,
+          40.088425925925925
+        ],
+        "pixelsOver16": 224386,
+        "samplePixels": 540000
+      },
+      "description": "同一经度 -121 的地形照明对照"
+    },
+    {
+      "index": 2,
+      "before": {
+        "longitude": -57,
+        "light": -92,
+        "view": "image",
+        "zoom": 1.3
+      },
+      "after": {
+        "longitude": -57,
+        "light": 40,
+        "view": "image",
+        "zoom": 1.3
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          42.596059259259256,
+          42.091877777777775,
+          41.961785185185185
+        ],
+        "pixelsOver16": 222581,
+        "samplePixels": 540000
+      },
+      "description": "同一经度 -57 的地形照明对照"
+    },
+    {
+      "index": 3,
+      "before": {
+        "longitude": 25,
+        "light": -92,
+        "view": "image",
+        "zoom": 1.3
+      },
+      "after": {
+        "longitude": 25,
+        "light": 40,
+        "view": "image",
+        "zoom": 1.3
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          49.790725925925926,
+          47.82367037037037,
+          45.714703703703705
+        ],
+        "pixelsOver16": 237545,
+        "samplePixels": 540000
+      },
+      "description": "同一经度 25 的地形照明对照"
+    },
+    {
+      "index": 4,
+      "before": {
+        "longitude": 96,
+        "light": -92,
+        "view": "image",
+        "zoom": 1.3
+      },
+      "after": {
+        "longitude": 96,
+        "light": 40,
+        "view": "image",
+        "zoom": 1.3
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          39.45453888888889,
+          40.19473888888889,
+          40.82258518518518
+        ],
+        "pixelsOver16": 228632,
+        "samplePixels": 540000
+      },
+      "description": "同一经度 96 的地形照明对照"
+    }
+  ],
+  "initial": [
+    "目视"
+  ],
+  "reset": [
+    "目视"
+  ],
+  "focus": "t1e-i",
+  "neighbor": "t1g-i",
+  "errors": [],
+  "reviewedAgainstDevelopment": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "verifiedCompositor": "Live WebGL mesh explicitly required before and after. No flat fallback.",
+  "controlledEffectRegion": {
+    "before": "1-reference.png",
+    "after": "1-comparison.png",
+    "pixelRectangle": [
+      875,
+      250,
+      1180,
+      540
+    ],
+    "object": "Eos 盘面地貌，排除按钮和 HUD",
+    "samplePixels": 88450,
+    "pixelsWithMaxChannelDeltaOver16": 80367,
+    "meanAbsRgb8bit": [
+      73.79100056529113,
+      77.92539287733183,
+      81.56931599773884
+    ]
+  }
+}

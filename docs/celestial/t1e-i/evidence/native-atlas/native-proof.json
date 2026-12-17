@@ -1,0 +1,155 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "t1e-i",
+  "sourceCommit": "ca7b4c7f80229b408daf243ead9189c85a6f9dc4517610af6ec7eeaf2d4e761c",
+  "reviewedAgainstDevelopment": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "build": "16d5174432cc9730532f600cab9b476e63989e0994caf58e32ad39e350e15461",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "d074e495f4e14066a30871433001551d7bbe08fa7cf4b6a03bf6e43c2d02ae90"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "frames": [
+    {
+      "file": "1-reference.png",
+      "sha256": "a30d830a10e9daf082f85a8d8fa61d96e513a037947bb61d99d243d9c2a3e3d7",
+      "caption": "同一经度 -121 的地形照明对照 · 操作前",
+      "route": "atlas-orbit:t1e-i",
+      "channel": "instrument-renderer",
+      "build": "16d5174432cc9730532f600cab9b476e63989e0994caf58e32ad39e350e15461",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "1-comparison.png",
+      "sha256": "7a6f6b104a6d373399d08f2e70d4780ffb4d3893975e83d52f7a2264f88463ba",
+      "caption": "同一经度 -121 的地形照明对照 · 操作后",
+      "route": "atlas-orbit:t1e-i",
+      "channel": "instrument-renderer",
+      "build": "16d5174432cc9730532f600cab9b476e63989e0994caf58e32ad39e350e15461",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "2-reference.png",
+      "sha256": "38cdcbe0546be6c052071a803a2014dea91493d5a112447fda9e657b057794f6",
+      "caption": "同一经度 -57 的地形照明对照 · 操作前",
+      "route": "atlas-orbit:t1e-i",
+      "channel": "instrument-renderer",
+      "build": "16d5174432cc9730532f600cab9b476e63989e0994caf58e32ad39e350e15461",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "2-comparison.png",
+      "sha256": "4b9c2d768997f7f0e2fd7f94cf26a77efc429aada06dcb877db6263d9a94cd1f",
+      "caption": "同一经度 -57 的地形照明对照 · 操作后",
+      "route": "atlas-orbit:t1e-i",
+      "channel": "instrument-renderer",
+      "build": "16d5174432cc9730532f600cab9b476e63989e0994caf58e32ad39e350e15461",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "3-reference.png",
+      "sha256": "4a64965b0b9b72730fee6a82d08544ecce2f4ba51aadf6b03d49a164923ca4fa",
+      "caption": "同一经度 25 的地形照明对照 · 操作前",
+      "route": "atlas-orbit:t1e-i",
+      "channel": "instrument-renderer",
+      "build": "16d5174432cc9730532f600cab9b476e63989e0994caf58e32ad39e350e15461",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "3-comparison.png",
+      "sha256": "046e2f37af2f0f43bbf770f810d4e32c999278d7ce424bf15c0d8e6be77d7b06",
+      "caption": "同一经度 25 的地形照明对照 · 操作后",
+      "route": "atlas-orbit:t1e-i",
+      "channel": "instrument-renderer",
+      "build": "16d5174432cc9730532f600cab9b476e63989e0994caf58e32ad39e350e15461",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "4-reference.png",
+      "sha256": "a42bb10b5ca096f114aafc17b4d19e50c8cbe6123de42dfedb9dfa1e86c2fdbd",
+      "caption": "同一经度 96 的地形照明对照 · 操作前",
+      "route": "atlas-orbit:t1e-i",
+      "channel": "instrument-renderer",
+      "build": "16d5174432cc9730532f600cab9b476e63989e0994caf58e32ad39e350e15461",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "4-comparison.png",
+      "sha256": "d7f02b3119c8225d5f6d01033d0aedf6d5371116545aa8984d8fe2fd9d9996b4",
+      "caption": "同一经度 96 的地形照明对照 · 操作后",
+      "route": "atlas-orbit:t1e-i",
+      "channel": "instrument-renderer",
+      "build": "16d5174432cc9730532f600cab9b476e63989e0994caf58e32ad39e350e15461",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "b74341aacdc30772ba6d031ca08ea912e8ddb54ff351a838d5dbafb7a5dea991"
+  },
+  "routes": {
+    "atlas-orbit:t1e-i": {
+      "kind": "native-instrument",
+      "entry": "正式 Atlas 返回视角；Digit4 进入轨道；点击专属观测仪按钮",
+      "exit": "Escape 与观测窗口「返回近轨」按钮均返回原来的轨道正文",
+      "reset": "退出后焦点回正式按钮，用 G 重开恢复原观测模式",
+      "neighbor": "另入同系统 t1g-i 的实际轨道，目标按钮不存在",
+      "focus": "Escape 后 DOM 焦点实为该目标原生发射按钮",
+      "report": {
+        "file": "trial.json",
+        "sha256": "9fbeee5ee5be1dc736f98678f6dfb73134691710f5f67c9d73c17e74064711df"
+      },
+      "change": {
+        "action": "同一经度 25 的地形照明对照；玩家使用实际按钮或滑杆，同机位像素差和原图见报告",
+        "channel": "instrument-renderer",
+        "before": "{\"light\":-92,\"longitude\":25,\"view\":\"image\",\"zoom\":1.3}",
+        "after": "{\"light\":40,\"longitude\":25,\"view\":\"image\",\"zoom\":1.3}"
+      }
+    }
+  }
+}
