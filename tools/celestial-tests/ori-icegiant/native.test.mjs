@@ -54,3 +54,14 @@ test('remove stock near-body volume only during a mounted native observation; ma
  s.skyPass={};assert.equal(replacesAutomaticSky(s),false);s.skyPass=null;
  s.wonderDive.bodyId='ori-ice';assert.equal(replacesAutomaticSky(s),false);s.wonderDive.bodyId=id;fx.dispose();assert.equal(replacesAutomaticSky(s),false);
 });
+
+test('default-entry owner starts at 0 h, panel close resets uniforms without removing the sphere, and leaving restores the stock mesh',()=>{
+ const {ctx,mesh}=fixture(), stock=mesh.material;
+ const fx=createNativeEffect(ctx), installed=mesh.material, cirrus=mesh.getObjectByName('OrionGateUpperCirrus');
+ assert.equal(fx.getReadout().hours,0); assert.ok(cirrus.parent===mesh);
+ assert.equal(fx.toggle().hours,16);fx.resetDefault();
+ assert.equal(mesh.material,installed);assert.equal(mesh.getObjectByName('OrionGateUpperCirrus'),cirrus);
+ assert.deepEqual(fx.getReadout().highCloudShiftRadians,jetPhases(0));
+ assert.equal(fx.getReadout().cirrusRadiusRatio,1.017);fx.dispose();
+ assert.equal(mesh.material,stock);assert.equal(mesh.getObjectByName('OrionGateUpperCirrus'),undefined);
+});

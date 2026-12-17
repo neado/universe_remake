@@ -62,8 +62,9 @@ export function createNativeEffect(ctx={}){
  function getReadout(){if(closed)return null;
    const [n,s]=uniforms.shifts.value.toArray().map(v=>+(v*180/Math.PI).toFixed(3)),shear=+(n-s).toFixed(3);
    return {mode,hours:mode*16,northEastDeg:n,southEastDeg:s,shearDeg:shear,
-     label:'虚构云迹 · '+(mode?'+16 h':'基准 0 h')+'　北纬35° '+(n>0?'+':'')+n+'° / 南纬15° '+s+'°　相对漂移 '+shear+'°'};}
+     gpuCloudMaterial:mesh.material.name, cirrusRadiusRatio:cirrus.parent===mesh?cirrus.scale.x:null,
+     highCloudShiftRadians:highMat.uniforms.shifts.value.toArray(), label:'虚构云迹 · '+(mode?'+16 h':'基准 0 h')+'　北纬35° '+(n>0?'+':'')+n+'° / 南纬15° '+s+'°　相对漂移 '+shear+'°'};}
  function setMode(m){if(closed||(m!==0&&m!==1))return null;mode=m;uniforms.shifts.value.set(...jetPhases(m*16));return getReadout();}
  function dispose(){if(closed)return;closed=true;if(mesh.material===mat)mesh.material=orig;cirrus.removeFromParent();highMat.dispose();restoreLayers();mat.dispose();owners.delete(body);}
- mesh.material=mat;owners.add(body);update();return {update,dispose,setMode,toggle:()=>setMode(1-mode),getReadout};
+ mesh.material=mat;owners.add(body);update();return {update,dispose,setMode,resetDefault:()=>setMode(0),toggle:()=>setMode(1-mode),getReadout};
 }
