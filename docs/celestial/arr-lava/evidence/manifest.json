@@ -1,0 +1,115 @@
+{
+  "route": "deep-approach:arr-lava",
+  "kind": "component on isolated approach fixture; not native gameplay",
+  "inputs": {
+    "src/celestial-observers/arr-lava/index.mjs": "1c66ed97646fbbefd2d6a70ab53cb3fb440ee7ae558445e1086353de00d54c25",
+    "src/celestial-observers/arr-lava/panel.mjs": "5cf75a78b270c991202b47c06a273565ad0177cef9d243998ff73d6ea34ec986",
+    "src/celestial-observers/arr-lava/survey.mjs": "465dbfbf873e6b2b8b70ba3d13a3f6755835dd92d30e97155be96be6ebfb4b81",
+    "src/celestial-observers/arr-lava/relief.mjs": "bb5b853ea15383a319ebc92a68e1ee85a74d48ff2cb0daf431f72c6cc1ba4991",
+    "src/data/trappist-observation.js": "f2d8f06514079f19c9849d84134d9c2ad68b185908fc8be1c33b65c12911b31a",
+    "src/explore/explore-systems-catalog.js": "6e841a6e53db1ba6c8fbfbadc5b1b790d40f2cc835b4e010ff464779c7b5fcda",
+    "src/explore/flight-controller.js": "a66cfefed9bf698f1281f871d02288eb432742826588ce4b700653d20caeb5b8",
+    "src/explore/explore-scene.js": "7bd78138102752e6ae9f516f36cfefc7129cde83d696c02983bbaec97fd1e07e",
+    "tools/celestial-tests/arr-lava/probe.mjs": "5d43540900db3d7d68a7c3f3185ce683d4fb63f8a19bce336562aeb9a8c23887"
+  },
+  "sha256": {
+    "componentBundle": "dc747c2874937db348c4da6f3043cd79854f9e534e9a3d10b733e0217424a8f2",
+    "executedFixtureBundle": "b4921fd85589b4f12947c4f52935b8bc90bda69a27ef56f62b61f3aed9a775f4"
+  },
+  "esbuild": "0.24.2",
+  "frames": [
+    {
+      "name": "01-first-light.jpg",
+      "description": "日出断崖 · 模型地平线遮挡恒星",
+      "width": 1600,
+      "height": 900,
+      "dpr": 1,
+      "sha256": "f22dec1cbcd166d23bfe816330d642fac346bd5cc50ba5965f0eafd8359cf0dd",
+      "bytes": 358074
+    },
+    {
+      "name": "02-shortwave.jpg",
+      "description": "赤道潮沟 · 2 μm 黑体相对辐亮度及所选像元曲线",
+      "width": 1600,
+      "height": 900,
+      "dpr": 1,
+      "sha256": "81d13c9fc1a8ca9c47dccdeb7cd37592a3969d752814784a482a836871caf596",
+      "bytes": 388408
+    },
+    {
+      "name": "03-rafts.jpg",
+      "description": "凝壳群岛 · 净景近掠，亮流中的冷却浮筏",
+      "width": 1600,
+      "height": 900,
+      "dpr": 1,
+      "sha256": "3d6be8fa4544ad89d486c68d7252f21d3b2f8b68b337aecaa670a9aaed51f6fa",
+      "bytes": 500799
+    },
+    {
+      "name": "04-occultation.jpg",
+      "description": "薄暮弧 · 掩星时背光半球与发亮的裂隙",
+      "width": 1600,
+      "height": 900,
+      "dpr": 1,
+      "sha256": "b082384025cdfa1ec7cbd1d2a6d21b2bdca08069f8d04074ec5fce518d406478",
+      "bytes": 302082
+    },
+    {
+      "name": "05-longwave.jpg",
+      "description": "旧陆边界 · 4.5 μm 长波伪色及局部热谱",
+      "width": 1600,
+      "height": 900,
+      "dpr": 1,
+      "sha256": "4ef7533eb487ec42dfc35723ec795d063f53650f09cf78b7ca522398d2fe2c67",
+      "bytes": 345722
+    },
+    {
+      "name": "06-ridge.jpg",
+      "description": "夜侧裂隙 · 拖动后低角度观察山脊与后方支流",
+      "width": 1600,
+      "height": 900,
+      "dpr": 1,
+      "sha256": "204bc72f3a48c99d82753914d82b91f6494aa6bb12e483ac181ffd67cc464540",
+      "bytes": 451156
+    },
+    {
+      "name": "07-isotherm.jpg",
+      "description": "熔池中脊 · 1650 K 模型热阈，非熔点",
+      "width": 1600,
+      "height": 900,
+      "dpr": 1,
+      "sha256": "22802d196ee1452ffc706926d5b0779821c6c13e083f9af9f2c5d42fb707ac3d",
+      "bytes": 647136
+    },
+    {
+      "name": "08-terminator.jpg",
+      "description": "反照半球 · 掠射侧光下的绳状褶皱",
+      "width": 1600,
+      "height": 900,
+      "dpr": 1,
+      "sha256": "ab41235470410cfd7888e1aa01559cb5ba48fdfabcb9afffef51b1de0cf3329b",
+      "bytes": 441783
+    },
+    {
+      "name": "09-narrow.jpg",
+      "description": "390×844 模拟窄屏 · 重开后侧照半球短波读数，非手机真机",
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "sha256": "4c542a2059450cb497ceb171cfcbf62a11fd74618330497c91665aaba6a6c323",
+      "bytes": 110803
+    }
+  ],
+  "chromium": "158.0.8127.0",
+  "arrival": {
+    "steps": 245,
+    "distance": 27.18706175036843,
+    "arrived": true
+  },
+  "short": "≈ 1863 K",
+  "long": "≈ 1147 K",
+  "exit": {
+    "resetCount": 6,
+    "leaks": 0
+  }
+}
