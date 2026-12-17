@@ -41,7 +41,7 @@ function validDir(v){
   return Number.isFinite(a)&&a>1.e-10;
 }
 
-export function createRemnantIObserver(THREE,{ scope,radius,lightingDirection,quality='high' }={}){
+export function createRemnantIObserver(THREE,{ scope,radius,lightingDirection,quality='high', lightOnlyRelief=false }={}){
   if(!matchesRemnantI(scope)) return null;
   if(!Number.isFinite(radius)||radius<=0) throw new RangeError('Remnant I radius must be finite and positive');
   const uniforms={
@@ -59,24 +59,32 @@ export function createRemnantIObserver(THREE,{ scope,radius,lightingDirection,qu
   mesh.name='remnant-i-globe';
   mesh.userData.celestialObserverId=REMNANT_I.id;
   mesh.userData.airless=true;
-  let disposed=false;
+  let disposed=false, bandIndex=0;
   const listeners=new Set();
   const notify=()=>{
-    for(const fn of [...listeners]) if(listeners.has(fn)) fn(REMNANT_BANDS[uniforms.uBand.value]);
+    for(const fn of [...listeners]) if(listeners.has(fn)) fn(REMNANT_BANDS[bandIndex]);
+  };
+  const selectBand = next => {
+    if(next===bandIndex) return;
+    bandIndex=next;
+    // Native grazing compares the same material under a different key.
+    // Standalone component relief still uses its original contrast channel.
+    uniforms.uBand.value=lightOnlyRelief&&next===1 ? 0 : next;
+    notify();
   };
   return {
     mesh,
     get disposed(){return disposed;},
-    get band(){return REMNANT_BANDS[uniforms.uBand.value];},
+    get band(){return REMNANT_BANDS[bandIndex];},
     setBand(id){
       const next=remnantBandIndex(id);
       if(disposed||next<0) return false;
-      if(next!==uniforms.uBand.value){uniforms.uBand.value=next;notify();}
+      selectBand(next);
       return true;
     },
     cycleBand(){
       if(disposed) return false;
-      uniforms.uBand.value=(uniforms.uBand.value+1)%REMNANT_BANDS.length;notify();return true;
+      selectBand((bandIndex+1)%REMNANT_BANDS.length);return true;
     },
     setKeyLight(dir){
       if(disposed||!validDir(dir)) return false;
@@ -103,4 +111,21 @@ export function createRemnantIObserver(THREE,{ scope,radius,lightingDirection,qu
       return true;
     }
   };
+}
+
+
+// Keep the native key's bearing around the arrival eye, but light the moon
+// from about 81 degrees off that eye vector. Only this mesh is affected.
+export function bindRemnantStageLight(observer,towardArrivalEye) {
+  const key=observer?.mesh?.material?.uniforms?.uLight?.value;
+  if(observer?.disposed || !validDir(key) || !validDir(towardArrivalEye)) return ()=>{};
+  const arrival=key.clone(), eye=towardArrivalEye.clone().normalize();
+  const tangent=arrival.clone().addScaledVector(eye,-arrival.dot(eye));
+  if(!validDir(tangent)){
+    if(Math.abs(eye.x)<.66)tangent.set(1,0,0);
+    else tangent.set(0,1,0);
+    tangent.addScaledVector(eye,-tangent.dot(eye));
+  }
+  const grazing=tangent.normalize().addScaledVector(eye,.16).normalize();
+  return observer.subscribe(band=>key.copy(band.id==='relief' ? grazing : arrival));
 }

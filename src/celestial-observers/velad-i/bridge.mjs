@@ -1,6 +1,6 @@
 import { atlas6Identity } from '../_coordinatorAtlas6/identity.mjs';
 import { REMNANT_I, REMNANT_BANDS } from './model.mjs';
-import { createRemnantIObserver } from './globe.mjs';
+import { createRemnantIObserver, bindRemnantStageLight } from './globe.mjs';
 import { bindRemnantIControls } from './controls.mjs';
 
 const observers = new WeakMap(), mounts = new WeakMap();
@@ -14,7 +14,7 @@ const views = [
 // Keep the same mesh for warp prewarming, flight and all three comparisons.
 export function makeRemnantGlobe(THREE, radius, quality) {
   const observer = createRemnantIObserver(THREE, {
-    scope: {...REMNANT_I, isMoon:true}, radius, quality,
+    scope: {...REMNANT_I, isMoon:true}, radius, quality, lightOnlyRelief:true,
   });
   observers.set(observer.mesh, { observer, view:views[0] });
   return observer.mesh;
@@ -44,6 +44,8 @@ export function frameRemnantOrbit(THREE, stage, {originX=0, originZ=0, aspect=1.
     globe.position.set(originX + (.04+.41*w)*R, (-.20+.09*w)*R, originZ - Math.max(2.56, 2.05/Math.max(.34,ratio))*R);
   };
   stage.frameParent(aspect);
+  const towardArrivalEye=new THREE.Vector3(originX,0,originZ).sub(globe.position);
+  const unbindLighting=bindRemnantStageLight(entry.observer,towardArrivalEye);
   const {update, dispose} = stage;
   stage.update = (time, dt, ship, reduce) => {
     // Stop only this moon's slow spin so toggling relief never loses registration.
@@ -54,6 +56,7 @@ export function frameRemnantOrbit(THREE, stage, {originX=0, originZ=0, aspect=1.
   stage.dispose = retireMaterial => {
     if (entry.observer.disposed) return;
     entry.detach?.();
+    unbindLighting();
     entry.observer.dispose({releaseMesh:false});
     observers.delete(globe);
     dispose(retireMaterial);
@@ -113,7 +116,10 @@ export function syncRemnantOrbit(app, primary, system, raw, reset, wake) {
   };
   poses.addEventListener('click', select);
   root.addEventListener('pointerdown', isolate);
-  const unbind = bindRemnantIControls({root, observer});
+  const unbind = bindRemnantIControls({root, observer, labels:{
+    relief:{title:'掠射照明', description:'同一地形与自然色材质，模拟近水平的主光方向'},
+    strata:{description:'恢复入场主光；程序生成色带，不代表实测光谱'},
+  }});
   root.querySelectorAll('.remnant-i-modes button').forEach((b,i) => b.dataset.remnantBand = REMNANT_BANDS[i].id);
   const unsubscribe = observer.subscribe(refresh);
   entry.detach = () => {
