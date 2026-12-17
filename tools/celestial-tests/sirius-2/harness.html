@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATLAS DRIFT · Sirius II · 组件测试</title>
+<style>
+html,body{margin:0;min-height:100%;background:#10121a;color:#fff;font:16px system-ui}
+#landing{padding:75px 24px;max-width:630px;margin:auto}
+button{padding:10px 18px;border:1px solid #edb785;background:#272028;color:white;border-radius:5px;font:inherit}
+</style>
+<main id="landing"><p>ATLAS DRIFT / 独立组件试验台</p><h1>天狼星 II · 炽漠岩星</h1>
+<p>非原生游戏实拍。使用下方按钮打开近轨观测组件。</p><button id="enter">进入天狼星 II</button><p role="status" id="status"></p></main>
+<div id="observer"></div>
+<script type="module">
+  import { id, route, mountSiriusII } from "../../../src/celestial-observers/sirius-2/index.mjs";
+  const start = document.querySelector("#enter");
+  start.dataset.route = route;
+  const landing = document.querySelector("#landing");
+  let current, exits = 0;
+  start.addEventListener("click", () => {
+    if (current) return;
+    landing.hidden = true;
+    current = mountSiriusII(document.querySelector("#observer"), {onExit() {
+      current = null;
+      document.querySelector("#status").textContent = "已退出观测";
+      exits++;
+      landing.hidden = false;
+      start.focus();
+    }});
+  });
+  window.siriusHarness = { id, route, get view() { return current?.getView() }, get exits() { return exits } };
+</script>
+</html>

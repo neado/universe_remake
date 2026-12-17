@@ -1,3 +1,9 @@
+import {mountEosAtlas} from '../t1e-i/atlas-bridge.mjs';
+import {mountGlaciesAtlas} from '../t1g-i/atlas-bridge.mjs';
+import {mountSiriusII} from '../sirius-2/index.mjs';
+import {mountObserver as mountSiriusIII} from '../sirius-3/index.mjs';
+import {mountCanisObserver} from '../sir3-i/observer.js';
+import {mountCanisII} from '../sir3-ii/index.mjs';
 import {createObservationShell} from '../_shared/shell.js';
 import {atlas6Orbit} from './identity.mjs';
 import {mountCanisIII} from '../sir3-iii/index.js';
@@ -31,6 +37,12 @@ const flights = [
   ['cygd-ii','Cygnus M2 · 外环掩星台', mountCygnusM2,'卡西尼恒星掩星','https://science.nasa.gov/resource/flickering-aldebaran-1/'],
   ['ghalo-ii','Horizon II · 外环掠影', mountGhaloIiObserver,'吸积盘可视化','https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/'],
   ['dyson-relay-inner','Inner Relay · 热像图示', mountDysonRelay,'技术迹象概念','https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/'],
+  ['t1e-i','Eos · 盆地观测', mountEosAtlas,'月面撞击盆地','https://science.nasa.gov/moon/facts/'],
+  ['t1g-i','Glacies · 裂隙观测', mountGlaciesAtlas,'木卫二交叉冰脊','https://science.nasa.gov/missions/europa-clipper/europa-clipper-resources/europas-crisscrossed-ridges-and-fractures/'],
+  ['sirius-2','Sirius II · 风成峡谷', mountSiriusII,'火星风成地形','https://science.nasa.gov/photojournal/wind-at-work/'],
+  ['sirius-3','Sirius III · 星芒与环影', mountSiriusIII,'卡西尼环影','https://science.nasa.gov/resource/me-and-my-shadow/'],
+  ['sir3-i','Canis I · 冰盆地', mountCanisObserver,'土卫四撞击盆地','https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/'],
+  ['sir3-ii','Canis II · 冰脊扫描', mountCanisII,'木卫二裂隙','https://science.nasa.gov/missions/europa-clipper/europa-clipper-resources/europas-crisscrossed-ridges-and-fractures/'],
 ];
 let session=null;
 export function activeAtlas6() {

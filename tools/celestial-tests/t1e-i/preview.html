@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eos · 组件测试</title>
+<style>
+html,body,#host{width:100%;height:100%;margin:0;background:#050910;color:white;font:16px sans-serif}
+#launch{position:absolute;inset:42% auto auto 50%;transform:translateX(-50%);font:inherit;padding:20px}
+#log{position:absolute;top:55%;left:10%;right:10%;text-align:center}
+</style>
+<button id="launch">进入观测 · Eos</button><output id="log"></output>
+<div id="host"></div>
+<script type="module">
+import {target,mountEosObserver} from '../../../src/celestial-observers/t1e-i/index.mjs';
+const button=document.querySelector('#launch'), log=document.querySelector('#log');
+let saved=null;
+button.addEventListener('click',()=>{
+  const viewer=mountEosObserver(document.querySelector('#host'),{
+    route:target.route,record:saved,
+    onExit:({route,record})=>{
+      saved=record;
+      button.hidden=log.hidden=false;
+      button.focus();
+      log.textContent=route+' · 已退出 · '+(record?record.view:'无记录');
+    },
+  });
+  button.hidden=log.hidden=true;
+});
+</script>
+</html>

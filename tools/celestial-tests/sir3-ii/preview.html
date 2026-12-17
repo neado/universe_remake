@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canis II | ATLAS 组件验收</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;padding:0;background:#070b13;color:#e0edfa;font:14px/1.5 system-ui,sans-serif}
+main{margin:auto}#entry{margin-bottom:10px}#enter{color:#dceaf8;background:#122336;border:1px solid #54758c;border-radius:5px;padding:10px 14px}#map{padding:8px 0;font-family:monospace}#result{padding-left:8px;color:#a7d0e6}[hidden]{display:none}
+</style>
+<main>
+  <section id="entry"><button id="enter" type="button">进入 Canis II · 组件夹具</button><span id="result" role="status"></span></section>
+  <div id="observer"></div>
+</main>
+<script type="module">
+import { mountCanisII, ROUTE } from '../../../src/celestial-observers/sir3-ii/index.mjs';
+const entry = document.querySelector('#entry');
+const enter = document.querySelector('#enter');
+const result = document.querySelector('#result');
+enter.addEventListener('click', () => {
+  entry.hidden = true;
+  mountCanisII(document.querySelector('#observer'), { onExit(out) {
+    result.dataset.route = out.route;
+    result.dataset.id = out.id;
+    result.dataset.exits = String(Number(result.dataset.exits || 0)+1);
+    result.textContent = '已返回星图夹具 · ' + out.lastPreset;
+    entry.hidden = false;
+    enter.focus();
+  }});
+});
+enter.dataset.route = ROUTE;
+</script>
+</html>
