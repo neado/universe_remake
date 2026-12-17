@@ -1,3 +1,4 @@
+import {exact as isDarkDeposit,TAG as DARK_DEPOSIT_TAG} from '../celestial-observers/dys-ice/model.js';
 import {exact as isMesaLights} from '../celestial-observers/bin-desert/model.js';
 import {exact as isRiftLake,TAG as RIFT_LAKE_TAG} from '../celestial-observers/dys-lava/model.js';
 import {exact as isCarinaWedge, TAG as CARINA_WEDGE_TAG} from '../celestial-observers/car-ice-moon/model.js';
@@ -588,6 +589,7 @@ export function getCelestialPhenomenonTag(spec) {
   if (spec.id === 'car-star') return '亚巨星光球 · 等离子日珥磁拱';
   if (spec.id === 'tr1-star') return '超冷红矮星 · 暗星斑与局部耀斑';
   if (spec.isStarAnchor) return '太阳光球米粒对流 · 等离子日珥磁拱';
+  if (isDarkDeposit('dyson-horizon',spec)) return DARK_DEPOSIT_TAG;
   if (spec.id==='dys-comet' && spec.isComet===true && !spec.parentId && !spec.procedural) return '炽阳彗核 · 短曝看崖壁，长曝看尘流';
   if (spec.isComet) return '冰蓝离子尾 + 暖白尘埃双尾 · 彗发升华';
   if (spec.isAsteroidBelt) return '3D 硅酸盐碎岩小行星带 · 共振轨道';
