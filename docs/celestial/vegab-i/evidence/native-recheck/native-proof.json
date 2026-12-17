@@ -1,0 +1,159 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "vegab-i",
+  "sourceCommit": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "255986568707e6eb8cb5ea0be8e7b855b3cb2527a1500f6ac8061b18868f85fc"
+    }
+  },
+  "routes": {
+    "atlas-orbit:vegab-i": {
+      "kind": "native-instrument",
+      "entry": "星图导航搜 vegab-i → Lyra I → 轨道 → 专属观察按钮",
+      "exit": "Esc 和组件退出键均回到近轨",
+      "reset": "G 打开原跃迁菜单，关闭后重开仪器恢复默认：visible",
+      "focus": "两种退出均恢复到原发起按钮",
+      "neighbor": "Vega-M1 近轨只显示邻居入口，原目标按钮及原 dialog 均不可见",
+      "report": {
+        "file": "replay.json",
+        "sha256": "ee2975fcaa971d4a183c2c48afd0e4921a8ca402a4fb79f7dbb0a093b4838a25"
+      },
+      "change": {
+        "action": "同机位热像",
+        "channel": "instrument-renderer",
+        "before": "操作前原图是比较基线；撤销该操作后相对基线变化 0/186850 像素",
+        "after": "操作后相对基线变化 148296/186850 像素（任一 RGB 通道绝对变化 > 8）"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01.png",
+      "sha256": "4c5d361d37d3222116ad3b53f88c87100c46e98f36aa825ae1b2056e149a20f0",
+      "caption": "真实近轨： Lyra I · 熔岩湖",
+      "route": "atlas-orbit:vegab-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "02.png",
+      "sha256": "d46af251368e47cf33ef77874e0c005e099c344ef32956af68240d01466d4d3e",
+      "caption": "默认可见光",
+      "route": "atlas-orbit:vegab-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "03.png",
+      "sha256": "f2049155fa5d25099a2c7accae1096d53bf9d1f1e5a29168ef21efeeaf5690ae",
+      "caption": "同机位热像",
+      "route": "atlas-orbit:vegab-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "04.png",
+      "sha256": "991fcdbb8465519f5a7357911ed1c98afe1f3ea06c06d740cadcf5706c79a1ef",
+      "caption": "Lyra I · 地形通道",
+      "route": "atlas-orbit:vegab-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "05.png",
+      "sha256": "c093b5dcb2300419cd47f5a914678533821a4e234a39b8a0788675ee6b078e04",
+      "caption": "Lyra I · 全月双湖定位",
+      "route": "atlas-orbit:vegab-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "06.png",
+      "sha256": "689c6170d48f575d8691cda2f11057d320baac5d69c8f80e5fad96a750c564b9",
+      "caption": "Lyra I · 全月热像",
+      "route": "atlas-orbit:vegab-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "07.png",
+      "sha256": "9f527659045868100f48ac6511bee9a26b6cc8249053d2ead0252373b0cad385",
+      "caption": "Lyra I · 弦湖热边",
+      "route": "atlas-orbit:vegab-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "08.png",
+      "sha256": "dcdb235ce4197d89f1b9b5c7a1675688d0c97469e170dddf67cbb195b8021b2e",
+      "caption": "Lyra I · 北湾冷壳",
+      "route": "atlas-orbit:vegab-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "09.png",
+      "sha256": "88a079e1d71c2d223c57abfa122d3e7945e42f0e1f21e1c7238ede072e16200f",
+      "caption": "Lyra I · 暮线余热",
+      "route": "atlas-orbit:vegab-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "fec9b826101e89b21455038da70af2da07dd77ca7448d42632946b6155671ec8"
+  }
+}
