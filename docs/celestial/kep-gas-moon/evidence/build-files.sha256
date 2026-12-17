@@ -1,0 +1,7 @@
+e52950eef436e305aaa5cd6c7e9209305d24dcdddf6e118d2ae52f38dfe55770  src/celestial-observers/kep-gas-moon/ice.mjs
+04ea337eeca84dd9dd157a9dbdf00f2cdccb575d00c531394d4eb210ee7c616d  src/celestial-observers/kep-gas-moon/index.mjs
+ad90e793f78d3332057718953b560cdb63416ec77d3e22b10675f8840d1f593b  src/celestial-observers/kep-gas-moon/model.mjs
+87b4584a300c281a7f06dedc2977e98ca2eebcf7051e58ae031b0893a10c9e9f  src/celestial-observers/kep-gas-moon/render.mjs
+5efe2571364b32173f471b5509460e2a14e664921eb134485d1c41d7ad3c381e  src/celestial-observers/kep-gas-moon/shader.mjs
+7fd9088037e574abbc2f5684857a3fd3bbe7c1400ba951fb293c2847c0b916ce  src/celestial-observers/kep-gas-moon/style.mjs
+791647b07eb955330f26b9b532c2113a419858f8f4e75b1ee70c7885823be43c  tools/celestial-tests/kep-gas-moon/preview.html

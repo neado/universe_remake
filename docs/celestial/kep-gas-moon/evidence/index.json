@@ -1,0 +1,59 @@
+{
+  "id": "kep-gas-moon",
+  "route": "deep-approach:kep-gas-moon",
+  "kind": "isolated component; not native",
+  "build": "b4882b7f163cbd0f10971844cbf512e4e9f899dc5c81bf6f86601b63a3e28279",
+  "algorithm": "SHA-256 of build-files.sha256, UTF-8 LF",
+  "browser": "158.0.8127.0",
+  "width": 1600,
+  "height": 900,
+  "dpr": 1,
+  "jpegQuality": 94,
+  "screenshots": [
+    {
+      "file": "01-curtain.jpg",
+      "caption": "01 冰幕初升：连续裂隙、低角度逆光、赫利俄斯的投影环。",
+      "sha256": "2bce8172bc3b2ac8f4e7ce9a425f88a2102197b63c106e204271d1a1944165b3"
+    },
+    {
+      "file": "02-transit.jpg",
+      "caption": "02 净景：冰月遮住母星的部分环带，冰粒在左上月缘外。",
+      "sha256": "8283d7f5368da489882d55d330c1ed7f34af6649846aae984c7d7651fc5cc75d"
+    },
+    {
+      "file": "03-backlight.jpg",
+      "caption": "03 控制组 A：相位角 158°，侧望源线的折叠处。",
+      "sha256": "1f6d7da098dd4e65ad5f2f5a7dcfa14dd2803fa4b18320c570a3aca4c120d265"
+    },
+    {
+      "file": "04-quadrature.jpg",
+      "caption": "03 控制组 B：相位角 90°，几何和粒子不变，源线投影不变。",
+      "sha256": "1d65a9899f789b78a35f625067ae0ebb5ab31011b7a36acc814af358aa52046b"
+    },
+    {
+      "file": "05-vents.jpg",
+      "caption": "04 关闭羽流，俯瞰双脊、横切裂纹和撞击坑。",
+      "sha256": "f07a732ea362dcb7e0414212f024055eb29fbd4be272477e6e4b5253834a906c"
+    },
+    {
+      "file": "06-hidden.jpg",
+      "caption": "05 净景：喷口转至背面，只有高出地平线的冰幕可见。",
+      "sha256": "6b98976b3dca88867be6821b4b09a845c4892fcfac4b2a554421664cb7fba95a"
+    },
+    {
+      "file": "07-oblique.jpg",
+      "caption": "06 斜向追光：近侧裂隙与远侧冰幕错开。",
+      "sha256": "9417d230ef75bf920b40377a9726fae9e767ae600620cd40b26d6f8db9dcfffd"
+    },
+    {
+      "file": "08-farside.jpg",
+      "caption": "07 净景：顺光下的远侧冰原，喷发区在背面。",
+      "sha256": "65d8942bb73ab9d08e06561f13e0608e1ff634adbcf7f1f8c0a223e989fe5a3f"
+    },
+    {
+      "file": "09-low-pass.jpg",
+      "caption": "08 横越源区：看喷流与坑缘之间的前后遮挡。",
+      "sha256": "9dabbd9c6ad0eb3ec6b009286055abd8c9b088fec0ffba87f4d1d7f76ad9a6d5"
+    }
+  ]
+}

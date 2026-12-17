@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>羽流冰火山卫星 · 组件预览</title>
+<style>
+  body{margin:0;color:white;background:#07111a;font:16px/1.6 system-ui}
+  section{margin:12vh auto;max-width:45em;padding:2em}
+  button{font:inherit;cursor:pointer;padding:.75em 1.25em}
+</style>
+<section>
+  <p>隔离组件预览，非游戏原生入口。</p>
+  <button id="open">进入羽流冰火山卫星</button>
+  <output></output>
+</section>
+<main></main>
+<script type="module">
+import { matches, mountKepGasMoon } from '../../../src/celestial-observers/kep-gas-moon/index.mjs';
+const button=document.querySelector('#open'), section=document.querySelector('section');
+button.onclick=()=>{
+  if(!matches('kepler-oceanica','kep-gas-moon','deep-approach:kep-gas-moon'))throw Error('入口不匹配');
+  section.hidden=true;
+  mountKepGasMoon(document.querySelector('main'),{onExit(result){
+    section.hidden=false;
+    document.querySelector('output').value='已退出 '+result.route+' / '+result.lastStation;
+    button.focus();
+  }});
+};
+</script>
+</html>
