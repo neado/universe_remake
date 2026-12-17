@@ -73,6 +73,7 @@ export function mountObserver(host,{onExit=()=>{}}={}){
         <div class="buttons">
           <button type="button" class="orbit" aria-pressed="false">${symbol.orbit}<span>自动环绕</span></button>
           <button type="button" class="cross">${symbol.crossing}<span>穿越环面</span></button>
+          <button type="button" class="ring-shadow" aria-pressed="true" title="在同一机位开关行星盘面上的环影；可见环不变">盘面环影</button>
           <div class="zoom">
             <button type="button" aria-label="缩小" data-zoom="-1">${symbol.minus}</button>
             <button type="button" aria-label="重置视野" title="重置视野 · Home" class="reset">1.0×</button>
@@ -96,7 +97,7 @@ export function mountObserver(host,{onExit=()=>{}}={}){
   }
   let renderer,resize,raf=0,destroyed=false,pointer;
   let current=0,yaw=0,pitch=0,magnification=1,playing=false,transit=null,prev=0;
-  let lowResUntil=0,hide=false,refine=0;
+  let lowResUntil=0,hide=false,refine=0,applyRingShadow=true;
   function guide(open){
     panel.hidden=!open;
     $('.info').setAttribute('aria-expanded',String(open));
@@ -129,13 +130,25 @@ export function mountObserver(host,{onExit=()=>{}}={}){
     root.dataset.hemisphere=pitch<0?'south':'north';
     const moving=Boolean(playing||transit);
     const draft=moving||now<lowResUntil;
-    const ok=renderer.draw({...v,yaw,pitch,focal:v.focal*fit*magnification,dx:v.dx*fit,dy:v.dy*fit},draft);
+    const framePose={...v,yaw,pitch,focal:v.focal*fit*magnification,dx:v.dx*fit,dy:v.dy*fit,applyRingShadow};
+    const ok=renderer.draw(framePose,draft);
     if(!ok){handleError('成像中断，请退出并重新进入。');return;}
     error.hidden=true;
     root.dataset.rendered=draft?'preview':'true';
+    root.dataset.renderedRingShadow=String(applyRingShadow);
+    root.dataset.renderedPose=JSON.stringify([
+      framePose.yaw,framePose.pitch,framePose.distance,framePose.focal,
+      framePose.dx,framePose.dy,framePose.roll ?? 0
+    ]);
     if(moving)schedule();
     else if(draft){clearTimeout(refine);refine=setTimeout(()=>schedule(),Math.max(10,lowResUntil-now+10));}
   }
+  $('.ring-shadow').addEventListener('click',()=>{
+    auto(false);cancelTransit();
+    applyRingShadow=!applyRingShadow;
+    $('.ring-shadow').setAttribute('aria-pressed',String(applyRingShadow));
+    schedule();
+  },{signal});
   function schedule(){
     if(raf||destroyed||!renderer)return;
     root.dataset.rendered='pending';

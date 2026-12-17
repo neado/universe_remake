@@ -142,6 +142,7 @@ const observatory=common+`
 uniform sampler2D weather;
 uniform sampler2D profile;
 uniform vec4 camera; // longitude, elevation, radius, focal length
+uniform float ringShadowWeight; // instrument-only same-view comparison
 uniform vec3 framing; // camera offsets (screen height units), roll
 const vec3 star=vec3(-.896611,.274721,.347293);
 const vec3 ice=vec3(.21,.48,.92);
@@ -204,7 +205,7 @@ vec3 globe(vec3 n,vec3 ray){
   vec2 point=vec2(atan(n.z,n.x)/TAU,asin(n.y)/PI)+.5;
   float lod=clamp(log2(3072./(resolution.y*camera.w)*camera.z/max(.05,nv)/TAU)-.35,0.,4.);
   vec4 gas=textureLod(weather,point,lod);
-  float shadow=transmittance(n);
+  float shadow=mix(1.,transmittance(n),ringShadowWeight);
   float lit=pow(sat((nl+.075)/1.075),.72);
   float limb=pow(1.-nv,1.83);
   vec3 reflected=gas.rgb*vec3(.67,.97,1.12)*(1.25-.17*limb);
@@ -383,9 +384,9 @@ export function createRenderer(canvas){
     const particles=program(shader(gl.VERTEX_SHADER,particleVertex),particleFragment);
     const final=program(vertex,observatory);
     const loc=name=>gl.getUniformLocation(final,name);
-    const resolution=loc('resolution'),camera=loc('camera'),framing=loc('framing');
+    const resolution=loc('resolution'),camera=loc('camera'),framing=loc('framing'),ringShadow=loc('ringShadowWeight');
     return {
-      draw({yaw,pitch,distance,focal,dx=0,dy=0,roll=0},preview=false){
+      draw({yaw,pitch,distance,focal,dx=0,dy=0,roll=0,applyRingShadow=true},preview=false){
         if(dead||gl.isContextLost())return false;
         const rect=canvas.getBoundingClientRect();
         if(!rect.width||!rect.height)return false;
@@ -398,6 +399,7 @@ export function createRenderer(canvas){
         gl.uniform2f(resolution,w,h);
         gl.uniform4f(camera,yaw,pitch,distance,focal);
         gl.uniform3f(framing,dx,dy,roll);
+        gl.uniform1f(ringShadow,applyRingShadow?1:0);
         gl.drawArrays(gl.TRIANGLES,0,3);
         if(distance<4.16 && Math.abs(pitch)<.29){
           gl.useProgram(particles);

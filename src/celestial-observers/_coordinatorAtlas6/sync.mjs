@@ -117,6 +117,7 @@ const shells=flights.map(([id,label,mount,reference,url]) => createObservationSh
     };
   },
 }));
+const nativeReopen = new Set(['t1e-i','t1g-i','sirius-2','sirius-3','sir3-i','sir3-ii']);
 export function syncAtlas6(app,state,primary,reset,wake,ready,fail) {
   const found = primary && state.view==='orbit' && ready() ?
     atlas6Orbit(state,primary) : null;
@@ -132,4 +133,21 @@ export function syncAtlas6(app,state,primary,reset,wake,ready,fail) {
   if(session && (!found || found.id!==context.id))session.finish();
   context=found ? {state,primary,reset,wake,ready,fail,id:found.id} : null;
   for(const sync of shells)sync(app,found?.systemId,found?.id,reset);
+  // Returning from these six instruments restores this button's focus. G
+  // then reopens the same instrument; elsewhere Atlas keeps its warp shortcut.
+  if (found && nativeReopen.has(found.id)) {
+    const launch = app.querySelector(`button[data-atlas-observation="${found.id}"]`);
+    if (launch && !launch.dataset.nativeReopen) {
+      launch.dataset.nativeReopen = 'g';
+      launch.title = '焦点在此时按 G 或 Enter 打开观测仪';
+      launch.setAttribute('aria-keyshortcuts', 'G Enter');
+      launch.addEventListener('keydown', event => {
+        if (event.code !== 'KeyG' || event.shiftKey || event.ctrlKey ||
+            event.metaKey || event.altKey || event.repeat) return;
+        event.preventDefault();
+        event.stopPropagation();
+        launch.click();
+      });
+    }
+  }
 }
