@@ -222,18 +222,23 @@ export function prepare(field, w, h) {
     if (d<field.d && Math.hypot(Math.max(0, Math.abs(t*w)-sweep),y-mid) < r+radius*.67) continue;
     add(x,y,r,d,atlas[(r>17 ? 8+Math.floor(rand()*4) : Math.floor(rand()*8))]);
   }
+  const anchor = rocks[0];
   rocks.sort((a,b) => b.d-a.d);
   return {
     focal, mid,
     draw(ctx,side,baseline) {
       ctx.drawImage(backdrop,0,0);
-      for (const {x,y,r,d,tex} of rocks) {
+      let measuredX;
+      for (const rock of rocks) {
+        const {x,y,r,d,tex} = rock;
         const cx = x+project(d,baseline,focal,side);
         if (cx+r<0 || cx-r>w || y+r<0 || y-r>h) continue;
         ctx.globalAlpha = Math.min(1, .53+1.87*field.d/d);
         ctx.drawImage(tex,cx-r,y-r,2*r,2*r);
+        if (rock===anchor) measuredX = cx;
       }
       ctx.globalAlpha = 1;
+      return measuredX;
     },
   };
 }

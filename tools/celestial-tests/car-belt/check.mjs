@@ -31,3 +31,9 @@ for (const bad of [0,-1,NaN,Infinity]) {
 }
 assert.throws(() => project(20,4,80,-2),RangeError);
 console.log('PASS: identity, native belt parameters, 360 stereo geometries, degenerate inputs');
+const {isBeltEntry} = await import('../../../src/celestial-observers/car-belt/explore.js');
+const row = {id:'car-belt',category:'phenomena'};
+assert.equal(isBeltEntry('carina-pillars',row),true);
+assert.equal(isBeltEntry('carina-pillars',{...row,id:'car-comet'}),false);
+assert.equal(isBeltEntry('carina-pillars',{...row,category:'stars'}),false);
+assert.equal(isBeltEntry('gargantua-bh',row),false);

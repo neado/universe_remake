@@ -1,0 +1,35 @@
+diff --git a/src/explore/explore-app.js b/src/explore/explore-app.js
+index 217a51df759e202cce173e8fd8507fcf6a01c2f32954fe18d30fc6d70ff8cd6e..e105aac0cd1d0db5c85eb0157c0459a36971cf38b4698c65ebb052725c634b86 100644
+--- a/src/explore/explore-app.js
++++ b/src/explore/explore-app.js
+@@ -3,6 +3,7 @@ import {syncCryoVeil} from '../celestial-observers/dys-gas-moon/index.js';
+ import {syncMesaLights} from '../celestial-observers/bin-desert/index.js';
+ import {syncUmbraRing,getUmbraRingProbe} from '../celestial-observers/bh-gas/index.js';
+ import {syncRiftLake} from '../celestial-observers/dys-lava/index.js';
++import { bindCarBeltGuide } from '../celestial-observers/car-belt/explore.js';
+ import {syncCarinaRing} from '../celestial-observers/car-gas/index.js';
+ import {syncCarinaWedge} from '../celestial-observers/car-ice-moon/index.js';
+ import {syncOlympusTerraces} from '../celestial-observers/imp-gas-moon/index.js';
+@@ -703,6 +704,7 @@ function syncColonyPanel(st) {
+         if (item.id === 'kep-star' || (item.id === 'kep-22b' && activeCat === 'planets')) {
+           listEl.appendChild(item.id === 'kep-star' ? createKeplerObservation(resetFlightInput, 'kep-star') : createKeplerObservation(resetFlightInput));
+         }
++        carBeltGuide.append(listEl, st.systemId, item);
+         const trappistObservation = createTrappistObservation(item.id, { beforeOpen: resetFlightInput });
+         if (trappistObservation) listEl.appendChild(trappistObservation);
+         const velaObservation = createVelaObservation(item.id, resetFlightInput);
+@@ -2401,12 +2403,13 @@ const skyPanel = bindSkyPanel(scene,{
+   },
+   photo:captureSightseeingPostcard,
+ });
++const carBeltGuide = bindCarBeltGuide(scene, resetFlightInput);
+ const session = bindAtlasSession({
+   host, ledger, ship: scene, audio: bridgeAudio, resetFlight: resetFlightInput,
+   stopTour: () => { autoTourScheduler.stop(); setSettingsPopoverOpen(false); },
+ });
+ function loop() {
+-  if (session.frame(input)) {
++  if (carBeltGuide.paused() || session.frame(input)) {
+     skyPanel.hide();
+     lastLoopPerfMs = performance.now();
+     requestAnimationFrame(loop);

@@ -1,4 +1,4 @@
-import { BELT, FIELDS, project, transect, triangulate } from './model.js';
+import { BELT, FIELDS, transect, triangulate } from './model.js';
 import { prepare } from './field.js';
 
 export const targetId = 'car-belt';
@@ -11,6 +11,7 @@ const layout = `
 button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button{border:1px solid #afc6d73d;background:#0c1424aa;border-radius:5px;padding:8px 13px}
 button:hover,button[aria-pressed=true]{border-color:#9ce9dc;background:#9ce9dc;color:#091e27}
+button:disabled{cursor:not-allowed;opacity:.6;color:#cbd5dd;border-color:#afc6d73d;background:transparent}
 button:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
 header,footer,.measure,.stations,.fields,.heading,.controls,.credits{display:flex;align-items:center}
 header,footer,.credits{justify-content:space-between}
@@ -47,7 +48,8 @@ footer{bottom:45px;padding:16px 20px;border:1px solid #aabfd540;border-radius:8p
 label{color:#c7cfdb;font-size:13px}
 label output{color:#ffdfaa;white-space:nowrap}
 .measure input{width:clamp(80px,11cqw,190px);accent-color:#ffd992}
-.stations button{min-width:99px}
+.stations button{min-width:82px}
+@container scope (width < 1050px){.stations button{min-width:68px;padding-inline:8px}}
 .credits{bottom:15px;color:#adbfd3;font:13px/1.3 "Noto Sans CJK SC",sans-serif}
 .guide{z-index:2;top:16%;right:3.4%;width:min(395px,93%);max-height:67%;overflow:auto;background:#08121bf7;border:1px solid #7292909e;padding:22px 25px;border-radius:10px}
 .guide p{margin:12px 0;font-size:14px;color:#cadce8}
@@ -128,7 +130,7 @@ label output{color:#ffdfaa;white-space:nowrap}
 </header>
 <section id="guide" class="guide" hidden>
   <strong>沿基线移动，看近岩掠过远星</strong>
-  <p>先选一片视场。切换左、右站，或水平拖动到两端。青色标记跟着岩心，金色空圈保留另一站的位置。拉长基线再试：偏移变大，距离应不变。</p>
+  <p>先选一片视场。切换左、右站，或水平拖动到两端。青色标记跟着岩心，金色空圈保留另一站的位置。拉长基线再试：偏移变大，距离应不变。按「差分」查看两站对应像素的颜色差绝对值，静止远景消失，近岩留下两道轮廓。</p>
   <p><strong>观测依据</strong>　太阳系小行星常有不规则轮廓和撞击坑。测距借用几何视差原理，并非对这条虚构岩带的观测。</p>
   <p><strong>推演</strong>　两台平行相机相距 B，焦距 f 以屏幕像素计。同一岩心的水平视差为 Δ，轴向距离 <b>D = Bf / Δ</b>。双站总夹角不是周年视差。</p>
   <p><strong>虚构</strong>　八个视场从内缘到外缘等分游戏半径 1380–1740。岩体、光照和距离为教学场景，图中大小、密度和千米数不对应原生游戏比例。</p>
@@ -149,6 +151,7 @@ label output{color:#ffdfaa;white-space:nowrap}
   <div class="stations" role="group" aria-label="切换观测站">
     <button id="left">A &nbsp; 左站</button>
     <button id="right">B &nbsp; 右站</button>
+    <button id="diff" disabled aria-pressed="false" title="逐像素比较双站视图，静止背景变黑">差分</button>
   </div>
 </footer>
 <div class="credits"><span>虚构星域 · 双站视差推演</span><span>左右拖动切换视点，采集两端后测距</span></div>
@@ -164,7 +167,9 @@ export function mountCarBelt(host, { onExit } = {}) {
   const canvas = $('canvas'), ctx = canvas.getContext('2d', {alpha:false});
   let index = 0, side = -1, baseline = 12, frame, scale, pointer;
   let cacheKey, stopped = false, raf = 0;
-  const samples = new Set();
+  const samples = new Map();
+  const other = document.createElement('canvas');
+  let difference = false;
   const buttons = FIELDS.map(({name},i) => {
     const btn = document.createElement('button');
     btn.textContent = String(i+1).padStart(2,'0');
@@ -191,15 +196,26 @@ export function mountCarBelt(host, { onExit } = {}) {
       frame = prepare(field,w,h);
       cacheKey = key;
     }
-    frame.draw(ctx,side,baseline);
-    const px = v => w*.5+project(field.d,baseline,frame.focal,v);
-    const x = px(side), y = frame.mid;
-    if (Math.abs(side)===1) samples.add(side);
+    // Use the very centre projected by drawImage. Store disparity in focal
+    // units, so resizing reprojects acquired endpoints without a second capture.
+    const x = frame.draw(ctx,side,baseline), y = frame.mid;
+    if (Math.abs(side)===1 && Number.isFinite(x)) samples.set(side,(x-w*.5)/frame.focal);
+    const px = station => w*.5+samples.get(station)*frame.focal;
     const measured = samples.size===2;
-    const pixels = frame.focal/scale;
-    const reading = measured && triangulate(px(-1)/scale,px(1)/scale,baseline,pixels);
-    // Fixed stereopair: retain acquired endpoints across viewport changes,
-    // reprojecting both markers at the new focal length.
+    const reading = measured && triangulate(px(-1)/scale,px(1)/scale,baseline,frame.focal/scale);
+    const available = measured && Math.abs(side)===1;
+    if (!available) difference = false;
+    $('#diff').disabled = !available;
+    $('#diff').setAttribute('aria-pressed',String(difference));
+    if (difference) {
+      // Subtract only the two rendered fields; reticles and readouts follow.
+      if (other.width!==w || other.height!==h) { other.width=w; other.height=h; }
+      frame.draw(other.getContext('2d',{alpha:false}),-side,baseline);
+      ctx.save();
+      ctx.globalCompositeOperation = 'difference';
+      ctx.drawImage(other,0,0);
+      ctx.restore();
+    }
     ctx.save();
     ctx.translate(x,y);
     ctx.scale(scale,scale);
@@ -242,7 +258,8 @@ export function mountCarBelt(host, { onExit } = {}) {
   function redraw() {
     if (!raf && !stopped) raf = requestAnimationFrame(() => { raf=0; draw(); });
   }
-  function move(v) { side = v; redraw(); }
+  function move(v) { difference = false; side = v; redraw(); }
+  $('#diff').onclick = () => { difference = !difference; redraw(); };
   $('#left').onclick = () => move(-1);
   $('#right').onclick = () => move(1);
   $('#baseline').oninput = e => {
