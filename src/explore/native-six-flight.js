@@ -1,3 +1,7 @@
+import { createNativeEffect as escapeWake } from '../celestial-observers/bet-hotjup/native.mjs';
+import { createNativeEffect as orionJet } from '../celestial-observers/ori-gas/native.mjs';
+import {createNativeEffect as binaryComet} from '../celestial-observers/bin-comet/native.mjs';
+import {createNativeEffect as arrMoonRelief} from '../celestial-observers/arr-moon/native.mjs';
 import { createNativeEffect as oceanicaArc } from '../celestial-observers/kep-icegiant/native.mjs';
 import { openNativeStudy as iceGiantStudy } from '../celestial-observers/bin-icegiant/index.js';
 import { openNativeStudy as beltStudy } from '../celestial-observers/ori-belt/index.js';
@@ -13,6 +17,10 @@ import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-ca
 import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
 
 const targets = new Map([
+  ['bet-hotjup', ['betelgeuse-supergiant', escapeWake, '大气逃逸包层对照', null]],
+  ['ori-gas', ['ancient-gate', orionJet, '云带测风 · 双历元漂移', null]],
+  ['bin-comet',['cygnus-binary',binaryComet,'双星尘帘分光',null]],
+  ['arr-moon',['arrakis-dune',arrMoonRelief,'新鲜抛射纹 / 风化表面',null]],
   ['kep-icegiant', ['kepler-oceanica', oceanicaArc, '窄环弧掩光对照', null]],
   ['bin-icegiant', ['cygnus-binary', iceGiant, '双星照明对照', iceGiantStudy]],
   ['ori-belt', ['ancient-gate', orionBelt, '冰岩反照率对照', beltStudy]],
