@@ -1,7 +1,8 @@
 import * as THREE from 'three';
-import {CASES,pitchKm,unroll,turns,seeded} from './shell-model.mjs';
+import {CASES,pitchKm,seeded} from './shell-model.mjs';
 
-const own = new WeakMap(), N=384,W=10,TAU=2*Math.PI;
+import {vents,jetPoint} from './outflow.mjs';
+const own = new WeakMap(), N=120,W=28,TAU=2*Math.PI;
 function nucleus() {
   const geo=new THREE.IcosahedronGeometry(1,22), pos=geo.attributes.position, v=new THREE.Vector3();
   for(let i=0;i<pos.count;i++){
@@ -40,39 +41,61 @@ function nucleus() {
     }`});
   const obj=new THREE.Mesh(geo,mat);obj.name='ori-comet/striated-double-lobed-nucleus';return obj;
 }
+// Three-dimensional, overlapping optically thin fans. Variation in lateral emission
+// and grain age breaks density ridges into short arcs; neither geometry nor UVs wrap.
 function ribbon(k) {
-  const geo=new THREE.BufferGeometry(),pts=new Float32Array((N+1)*(W+1)*3),uv=[],idx=[];
-  for(let i=0;i<=N;i++)for(let j=0;j<=W;j++){uv.push(i/N,j/W);if(i<N&&j<W){const a=i*(W+1)+j;idx.push(a,a+1,a+W+1,a+1,a+W+2,a+W+1);}}
-  geo.setIndex(idx);geo.setAttribute('position',new THREE.BufferAttribute(pts,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-  // Side dependent, layered optically thin dust: the sharper sun-facing lip is
-  // deliberately amber, diffuse reflected starlight on the far side is blue.
-  const mat=new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,depthTest:true,depthWrite:false,
-    uniforms:{layer:{value:k}},vertexShader:'varying vec2 t;void main(){t=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`varying vec2 t;uniform float layer;void main(){
-      float u=t.x,v=t.y;float curl=.030*sin(44.*u)+.018*sin(153.*u+3.*v)+.01*sin(392.*u);
-      float rim=exp(-pow((v-.66-curl)/(.104+.036*sin(25.*u)),2.)); float veil=pow(max(0.,sin(3.14159*v)),1.55);
-      float flute=.72+.16*sin(150.*u+8.*v+layer)+.08*sin(307.*u-9.*v);
-      float flare=.47+.53*pow(.5+.5*cos(15.4*u+layer*.21),.8);
-      float strand=.55+.24*sin((v+curl)*27.+sin(u*64.)*.9)+.16*sin((v+curl)*63.+7.*u);float seam=.83+.17*sin(u*92.+6.*v);
-      float a=(.51*rim+.26*veil*strand)*flute*flare*seam*(1.-smoothstep(.69,1.,u))*smoothstep(0.,.04,u);
-      vec3 color=mix(vec3(.33,.47,.59),vec3(1.04,.77,.49),rim*.72+.2*flare);
-      gl_FragColor=vec4(color,a*(layer<.5?1.:.52));
-      #include <tonemapping_fragment>
-      #include <colorspace_fragment>
-    }`});
-  const mesh=new THREE.Mesh(geo,mat);mesh.name='ori-comet/fold-'+k;mesh.frustumCulled=false;mesh.renderOrder=3+k;
-  function write(v){const a=geo.attributes.position;for(let i=0;i<=N;i++)for(let j=0;j<=W;j++){
-    const t=(i/N)*turns, s=(j/W-.5)*2, az=.28*s+.15*k+.022*Math.cos(20*t+1.2*s);
-    const p=unroll(t,v,az,s+.20*k);p[1]+=.07*k+.055*Math.sin(t*20+k+.8*s)*(1+t*.16);a.setXYZ(i*(W+1)+j,...p);
-  }a.needsUpdate=true;geo.computeBoundingSphere();}
-  return {mesh,write};
+ const geo=new THREE.BufferGeometry(),uv=[],idx=[],pos=new Float32Array((N+1)*(W+1)*3);
+ for(let i=0;i<=N;i++)for(let j=0;j<=W;j++){uv.push(i/N,j/W);if(i<N&&j<W){const a=i*(W+1)+j;idx.push(a,a+1,a+W+1,a+1,a+W+2,a+W+1);}}
+ geo.setIndex(idx);geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{weight:{value:vents[k].weight},seed:{value:vents[k].phase},tm:{value:0}},
+ vertexShader:`varying vec2 st;varying vec3 eye;varying vec3 norm;void main(){st=uv;vec4 q=modelViewMatrix*vec4(position,1.);eye=normalize(-q.xyz);norm=normalMatrix*normal;gl_Position=projectionMatrix*q;}`,
+ fragmentShader:`varying vec2 st;varying vec3 eye;varying vec3 norm;uniform float weight,seed,tm;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 p){vec2 a=floor(p),b=fract(p);b=b*b*(3.-2.*b);return mix(mix(h(a),h(a+vec2(1,0)),b.x),mix(h(a+vec2(0,1)),h(a+vec2(1)),b.x),b.y);}
+ void main(){float u=st.x,v=2.*st.y-1.;float q=n(vec2(5.*u+seed,3.4*v))+n(vec2(13.*u,9.*v+seed))*.43;
+ float feather=pow(max(0.,1.-v*v),1.7)*(1.-smoothstep(.56,1.,u));float lip=1.-abs(dot(normalize(norm),normalize(eye)));
+ float lanes=.5+.5*cos(18.*v+1.8*sin(6.*u+seed)+2.4*q);
+ float pulse=.64+.36*cos(18.*u-2.6*v*v+1.7*n(vec2(v*4.,u*3.))-.16*tm+seed);
+ float den=weight*feather*(.18+.28*pow(lanes,3.)+.22*pulse)*(.34+.66*q)*(.72+.28*lip)*pow(1.-u,.74);
+ vec3 dust=mix(vec3(.33,.39,.46),vec3(.76,.67,.54),.24+.46*pulse+.20*lip);
+ gl_FragColor=vec4(dust,min(.70,den));
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`});
+ const mesh=new THREE.Mesh(geo,mat);mesh.name='ori-comet/fold-'+k;mesh.frustumCulled=false;mesh.renderOrder=3+k;
+ return {mesh,write(v){const a=geo.attributes.position;for(let i=0;i<=N;i++)for(let j=0;j<=W;j++){const t=i/N,x=2*j/W-1;
+ a.setXYZ(i*(W+1)+j,...jetPoint(k,t,x,.32*Math.sin(x*3.8+t*7+k),v));}a.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();}};
 }
+// Volume built from discrete 3D parcels, not a billboard of a comet. Soft projected
+// splats resolve the close vent throat, accelerating wisps, delaminated outer pulses
+// and broad low-density grains. Camera motion exposes their distinct depths.
 function particulate() {
-  const rand=seeded(310),count=1750, pos=new Float32Array(3*count), cols=[],tags=[];
-  for(let i=0;i<count;i++){const t=turns*Math.pow(rand(),1.35),a=(rand()+rand()+rand()-1.5)*.41,w=(rand()+rand()-1)*2, c=.43+.5*rand();tags.push([t,a,w]);cols.push(c*.94,c*.82,c*.69);}
-  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
-  const mesh=new THREE.Points(geo,new THREE.PointsMaterial({size:.035,sizeAttenuation:true,vertexColors:true,transparent:true,opacity:.53,depthWrite:false}));mesh.name='ori-comet/dust-grains';mesh.frustumCulled=false;
-  return {mesh,write(v){const p=geo.attributes.position;tags.forEach(([t,a,w],i)=>p.setXYZ(i,...unroll(t,v,a,w)));p.needsUpdate=true;geo.computeBoundingSphere();}};
+ const rand=seeded(310),tags=[],diam=[],power=[],tone=[],life=[],puffed=7500, trails=3200, fine=1250;
+ for(let i=0;i<puffed+trails+fine;i++){const rr=rand(),k=rr<.59?0:rr<.87?1:2;
+ const t=Math.pow(rand(),i<puffed?1.28:.84),fan=rand(),d=(rand()+rand()+rand()-1.5)*.90;
+ let x=(rand()+rand()-1);if(i>=puffed&&i<puffed+trails){const strand=[-.66,-.31,.04,.38,.69][Math.floor(rand()*5)];
+ x=strand+.13*Math.sin(5.4*t+strand*3+vents[k].phase)+(rand()-.5)*(.035+.19*t);}
+ const pulse=.55+.45*Math.cos(24*t-2*x*x+vents[k].phase);
+ const grain=i>=puffed+trails, filament=i>=puffed&&!grain;
+ tags.push([k,t,x,d]);
+ diam.push(grain?.011+.018*rand():(filament?.040:.065)+(.19+.46*t)*t*(.4+.7*rand()));
+ power.push((grain?.27:(filament?.14:.075))*vents[k].weight*(1-.88*t)*(.60+.40*pulse)*(.59+.41*fan));
+ tone.push(.32+.35*rand()+.14*(1-t));life.push(rand()*6.28);}
+ const count=tags.length,geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(count*3),3));
+ for(const [name,val] of Object.entries({diam,power,tone,life}))geo.setAttribute(name,new THREE.Float32BufferAttribute(val,1));
+ const mat=new THREE.ShaderMaterial({transparent:true,depthTest:true,depthWrite:false,uniforms:{tm:{value:0}},
+ vertexShader:`attribute float diam,power,tone,life;uniform float tm;varying float a,b;
+ void main(){vec3 p=position; p+=sin(life+tm*.33+position.zxy*1.2)*min(.045,diam*.20);vec4 q=modelViewMatrix*vec4(p,1.);
+ gl_Position=projectionMatrix*q; gl_PointSize=clamp(760.*projectionMatrix[1][1]*length(modelViewMatrix[0].xyz)*diam/max(.05,-q.z),1.,160.);
+ vec3 sun=normalize(mat3(modelViewMatrix)*vec3(-.50,.82,.59));float scatter=.67+.33*pow(max(0.,dot(sun,normalize(q.xyz))),3.);
+ a=power*scatter;b=tone;}`,
+ fragmentShader:`varying float a,b;void main(){vec2 q=gl_PointCoord*2.-1.;float d=dot(q,q);if(d>1.)discard;
+ float g=exp(-3.8*d)*(1.-smoothstep(.34,1.,d));gl_FragColor=vec4(mix(vec3(.30,.38,.46),vec3(.82,.77,.68),b),a*g);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`});
+ const mesh=new THREE.Points(geo,mat);mesh.name='ori-comet/dust-grains';mesh.frustumCulled=false;mesh.renderOrder=8;
+ return {mesh,write(v){const p=geo.attributes.position;tags.forEach(([k,t,a,w],i)=>p.setXYZ(i,...jetPoint(k,t,a,w,v)));p.needsUpdate=true;geo.computeBoundingSphere();}};
 }
 export function createNativeEffect({body,id,radius,systemId,route}={}) {
   if(!body?.isObject3D||id!=='ori-comet'||systemId!=='ancient-gate'||route!=='deep-approach:ori-comet'||!Number.isFinite(radius)||radius<=0)return null;
@@ -80,19 +103,19 @@ export function createNativeEffect({body,id,radius,systemId,route}={}) {
   const [base,coma,ion,dust]=body.children;
   const stock=base?.geometry?.type==='IcosahedronGeometry'&&coma?.geometry?.type==='PlaneGeometry'&&ion?.geometry?.type==='CylinderGeometry'&&dust?.geometry?.type==='CylinderGeometry'?[base,coma]:[];
   const saved=stock.map(o=>o.visible);stock.forEach(x=>{x.visible=false;}); // stock dual tail remains in the native scene
-  const group=new THREE.Group(),spin=new THREE.Group(), core=nucleus(), shells=[ribbon(0),ribbon(1)],grain=particulate();
+  const group=new THREE.Group(),spin=new THREE.Group(), core=nucleus(), shells=vents.map((_,k)=>ribbon(k)),grain=particulate();
   group.name='ori-comet/native-dust-shells';group.scale.setScalar(radius);group.rotation.set(.63,.14,.47);
   spin.add(core,...shells.map(s=>s.mesh),grain.mesh);group.add(spin);body.add(group);
-  let mode=0,closed=false;
+  let mode=0,closed=false,elapsed=0;
   function write(){for(const obj of [...shells,grain])obj.write(CASES[mode].v);}
   write();
   const api={
     toggle(){if(!closed){mode=1-mode;write();}},
-    update(dt){if(!closed&&Number.isFinite(dt)&&dt>0)spin.rotation.y=(spin.rotation.y+Math.min(.25,dt)*.053)%TAU;},
+    update(dt){if(!closed&&Number.isFinite(dt)&&dt>0){elapsed+=Math.min(.25,dt);spin.rotation.y=elapsed*.032%TAU;for(const o of [...shells,grain])o.mesh.material.uniforms.tm.value=elapsed;}},
     getReadout(){if(closed)return null;
-      const pos=shells[0].mesh.geometry.attributes.position,i=193*(W+1)+W/2;
+      const pos=shells[0].mesh.geometry.attributes.position,i=58*(W+1)+W/2;
       const xyz=[pos.getX(i),pos.getY(i),pos.getZ(i)].map(x=>+x.toFixed(5));
-      return {mode,id,channel:'main-renderer',pitchKm:pitchKm(CASES[mode].v),sampleVertex:i,vertexLocal:xyz,vertexRadius:+Math.hypot(...xyz).toFixed(5),grains:grain.mesh.geometry.attributes.position.count,label:'旋喷尘壳 · '+CASES[mode].name+' '+CASES[mode].v+' m/s · 模型壳距 '+pitchKm(CASES[mode].v).toFixed(1)+' km'};},
+      return {mode,id,channel:'main-renderer',pitchKm:pitchKm(CASES[mode].v),sampleVertex:i,vertexLocal:xyz,vertexRadius:+Math.hypot(...xyz).toFixed(5),grains:grain.mesh.geometry.attributes.position.count,vents:vents.length,label:'局部活动喷口 · '+CASES[mode].name+' '+CASES[mode].v+' m/s · 模型壳距 '+pitchKm(CASES[mode].v).toFixed(1)+' km'};},
     dispose(){if(closed)return;closed=true;body.remove(group);for(const o of [core,...shells.map(s=>s.mesh),grain.mesh]){o.geometry.dispose();o.material.dispose();}stock.forEach((o,i)=>{o.visible=saved[i];});own.delete(body);}
   };own.set(body,api);return api;
 }

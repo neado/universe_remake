@@ -11,3 +11,13 @@ test('mount preserves native tails and dispose restores prior core/coma visibili
 
 import {cometFlight} from '../../../src/celestial-observers/ori-comet/camera.mjs';
 test('player flyby looks at translated, live nucleus and moves around it, not the catalog origin',()=>{const mesh=new THREE.Group(),spec={id:'ori-comet',radius:5.6,pos:[0,0,0]},ctx={THREE,systemId:'ancient-gate',starPos:[0,16,-260],wonders:[{...spec,mesh}]};mesh.position.set(170,30,-170);const a=cometFlight(spec,0,ctx),b=cometFlight(spec,.5,ctx);assert(a.camWorld.distanceTo(b.camWorld)>20);assert(b.lookWorld.distanceTo(mesh.position)<5.6);assert(Math.abs(b.fwdWorld.length()-1)<1e-10);assert.equal(cometFlight({...spec,id:'ori-belt'},0,ctx),null);});
+import {vents,jetPoint} from '../../../src/celestial-observers/ori-comet/outflow.mjs';
+test('three disjoint asymmetric vent footprints: rooted near the nucleus with genuine lateral and depth expansion',()=>{
+ assert.equal(vents.length,3);
+ for(let k=0;k<3;k++){
+ const d=(u,a,b,v=24)=>new THREE.Vector3(...jetPoint(k,u,a,b,v));
+ const w=u=>d(u,-1,0).distanceTo(d(u,1,0)),z=u=>d(u,0,-1).distanceTo(d(u,0,1));
+ assert(w(.8)>12*w(0));assert(z(.8)>8*z(0));assert(d(0,0,0).length()<1.4);
+ assert.deepEqual(d(0,0,0,42),d(0,0,0));assert(d(.8,0,0,42).distanceTo(d(0,0,0))>1.4*d(.8,0,0).distanceTo(d(0,0,0)));
+ }
+});
