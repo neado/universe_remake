@@ -1,0 +1,87 @@
+{
+  "id": "vegac-ii",
+  "sourceCommit": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "browser": "138.0.7204.0",
+  "viewport": [
+    1510,
+    926
+  ],
+  "entry": "星图导航搜 vegac-ii → Vega-M2 → 轨道 → 专属观察按钮",
+  "exit": "Esc 和组件退出键均回到近轨",
+  "focus": "两种退出均恢复到原发起按钮",
+  "reset": "G 打开原跃迁菜单，关闭后重开仪器恢复默认：100.0%",
+  "reopenedVal": "100.0%",
+  "neighbor": "Vega-M1 近轨只显示邻居入口，原目标按钮及原 dialog 均不可见",
+  "action": "环隙测光，同一全环机位",
+  "beforeVal": "6.1%",
+  "afterVal": "95.3%",
+  "initialRef": "default-control.png",
+  "before": "02.png",
+  "after": "03.png",
+  "undo": "undo-control.png",
+  "reopened": "reopened-control.png",
+  "fixed": [
+    1080,
+    140,
+    1210,
+    300
+  ],
+  "frames": [
+    {
+      "file": "01.png",
+      "caption": "真实近轨： Vega-M2 · 冰环测光"
+    },
+    {
+      "file": "02.png",
+      "caption": "主环测光，同一全环机位"
+    },
+    {
+      "file": "03.png",
+      "caption": "环隙测光，同一全环机位"
+    },
+    {
+      "file": "04.png",
+      "caption": "Vega-M2 · 狭缝测光"
+    },
+    {
+      "file": "05.png",
+      "caption": "Vega-M2 · 环外校准"
+    },
+    {
+      "file": "06.png",
+      "caption": "Vega-M2 · 环缘视角"
+    },
+    {
+      "file": "07.png",
+      "caption": "Vega-M2 · 南侧环缘视角"
+    },
+    {
+      "file": "08.png",
+      "caption": "Vega-M2 · 微隙视角"
+    },
+    {
+      "file": "09.png",
+      "caption": "Vega-M2 · 低开口角微隙 / 视线与环面夹角绝对值"
+    }
+  ],
+  "measurement": {
+    "roi": {
+      "xyxyScreenPx": [
+        1080,
+        140,
+        1210,
+        300
+      ],
+      "cropUsedForMeasurementOnly": true
+    },
+    "pixelMetric": "任一 RGB 通道绝对变化 > 8/255",
+    "beforeToAfterChangedPixels": 5899,
+    "totalPixels": 20800,
+    "meanAbsoluteRGBDifference": 9.554022435897435,
+    "undoVsBeforeChangedPixels": 0,
+    "reopenedVsDefaultChangedPixels": 0,
+    "beforeFullViewport": "02.png",
+    "afterFullViewport": "03.png",
+    "controlFramesExcludedFromContactSheet": true
+  }
+}

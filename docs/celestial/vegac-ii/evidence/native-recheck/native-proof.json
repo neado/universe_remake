@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "vegac-ii",
+  "sourceCommit": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "255986568707e6eb8cb5ea0be8e7b855b3cb2527a1500f6ac8061b18868f85fc"
+    }
+  },
+  "routes": {
+    "atlas-orbit:vegac-ii": {
+      "kind": "native-instrument",
+      "entry": "星图导航搜 vegac-ii → Vega-M2 → 轨道 → 专属观察按钮",
+      "exit": "Esc 和组件退出键均回到近轨",
+      "reset": "G 打开原跃迁菜单，关闭后重开仪器恢复默认：100.0%",
+      "focus": "两种退出均恢复到原发起按钮",
+      "neighbor": "Vega-M1 近轨只显示邻居入口，原目标按钮及原 dialog 均不可见",
+      "report": {
+        "file": "replay.json",
+        "sha256": "43e096b0a24e742414f5538c9034f8c7d6f69a90895d56a9f407c0886117ee08"
+      },
+      "change": {
+        "action": "环隙测光，同一全环机位",
+        "channel": "instrument-renderer",
+        "before": "操作前原图是比较基线；撤销该操作后相对基线变化 0/20800 像素",
+        "after": "操作后相对基线变化 5899/20800 像素（任一 RGB 通道绝对变化 > 8）"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01.png",
+      "sha256": "c790e02b69d0cd2eade6e9f6d18dcea05783e797be4376a0d14f4481ad77d461",
+      "caption": "真实近轨： Vega-M2 · 冰环测光",
+      "route": "atlas-orbit:vegac-ii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "02.png",
+      "sha256": "27078508824bfc3f51a4d949f3a8788ba424bd63043880d2862496878f82597c",
+      "caption": "主环测光，同一全环机位",
+      "route": "atlas-orbit:vegac-ii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "03.png",
+      "sha256": "978ff78999d573e04085ac3cdf6d5b82fe7fb930ea0a893d5a3c5d9f8287d072",
+      "caption": "环隙测光，同一全环机位",
+      "route": "atlas-orbit:vegac-ii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "04.png",
+      "sha256": "6be66237672b41a98f3c19779bdccf29b882761d84fe43853e8aef98d12586ca",
+      "caption": "Vega-M2 · 狭缝测光",
+      "route": "atlas-orbit:vegac-ii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "06.png",
+      "sha256": "9cbb7c2c9a00ca3e3976263724b07f06688e9ca1e789ba26d206215797708394",
+      "caption": "Vega-M2 · 环缘视角",
+      "route": "atlas-orbit:vegac-ii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "07.png",
+      "sha256": "282b5876d164673c24dd5edb14552ca5b0f324da696968419688777d899389c5",
+      "caption": "Vega-M2 · 南侧环缘视角",
+      "route": "atlas-orbit:vegac-ii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "08.png",
+      "sha256": "9a60223cc4c4c3678dba87ce2aace1917ac0c30bb60582e1d7b2b217c1049d79",
+      "caption": "Vega-M2 · 微隙视角",
+      "route": "atlas-orbit:vegac-ii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "09.png",
+      "sha256": "a39a971b5dd3ba245c2503c89dabe955d895c988321ea7490760c21cc3e120c7",
+      "caption": "Vega-M2 · 低开口角微隙 / 视线与环面夹角绝对值",
+      "route": "atlas-orbit:vegac-ii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "7df6fb54e1fad438ccc65cbf1eaffee9212effdae39b90f7f80f1c32b366a785"
+  }
+}
