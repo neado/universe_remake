@@ -1,0 +1,146 @@
+{
+  "route": "deep-approach:arr-desert",
+  "trialSourceCommit": "a6072aaeda16a0e6d40a8e5131ff8e56f815ca06be7277d99a1183cf52cb7436",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "11cddb5d04b046f842edde5949114e22a56e2fcc3366774c4d6d2dc6980b80ef"
+    }
+  },
+  "build": "a6d158a6d31dbf9abf2d6b7aa3a4f26b8d77103075673b0fe72387ff78f7e173",
+  "mode": "flight-scene",
+  "playerActions": "G guide → arr-desert name → G → scrub 36% → optical / Compare / Compare. No test API sets any game state.",
+  "sameCamera": [
+    [
+      1016.019419,
+      21.28256,
+      317.889433,
+      0.01462,
+      0.938087,
+      0.064264,
+      -0.340073,
+      40
+    ],
+    [
+      1016.019419,
+      21.28256,
+      317.889433,
+      0.01462,
+      0.938087,
+      0.064264,
+      -0.340073,
+      40
+    ],
+    [
+      1016.019419,
+      21.28256,
+      317.889433,
+      0.01462,
+      0.938087,
+      0.064264,
+      -0.340073,
+      40
+    ]
+  ],
+  "phase": [
+    0.36,
+    0.36,
+    0.36
+  ],
+  "region": {
+    "xyxyHalfOpen": [
+      850,
+      360,
+      1190,
+      620
+    ],
+    "pixelCount": 88400,
+    "units": "8-bit screenshot RGB digital numbers (DN); not physical radiance. Unweighted arithmetic channel means; no scaling or filtering."
+  },
+  "rawFiles": [
+    "frames/03-canyon.png",
+    "frames/04-contours.png",
+    "control-return.png"
+  ],
+  "returnControlSHA256": "a9aca7737cb32d14e9d06534ef7d7717ffd2c05a044decc28ed8419c01fbb003",
+  "canopyMeanRGB": {
+    "optical": [
+      150.4058,
+      103.7265,
+      68.9701
+    ],
+    "contours": [
+      84.213,
+      127.4475,
+      136.3044
+    ],
+    "opticalReturn": [
+      150.4058,
+      103.7265,
+      68.9701
+    ]
+  },
+  "pairedChange": {
+    "meanAbsoluteChannelChangeDN": 62.9889,
+    "fractionWithAnyChannelAbove12DN": 0.99991,
+    "maxChangeDN": 208
+  },
+  "repeatabilityOpticalToOptical": {
+    "meanAbsoluteChannelChangeDN": 0.0,
+    "fractionWithAnyChannelAbove12DN": 0.0,
+    "maxChangeDN": 0
+  },
+  "drawCallsAndGeometry": {
+    "optical": {
+      "id": "arr-desert",
+      "mode": 0,
+      "label": "阿拉基斯大峡谷 · 阶壁与风蚀台地",
+      "channel": "main-renderer",
+      "visible": true,
+      "draws": 7,
+      "drawnMode": 0,
+      "vertexCount": 41377,
+      "lowKm": -3.876,
+      "highKm": 1.6261,
+      "contourStepKm": 0,
+      "verticalExaggeration": 18
+    },
+    "contours": {
+      "id": "arr-desert",
+      "mode": 1,
+      "label": "峡谷测高 · 每线 500 m · 模型高差 5.50 km",
+      "channel": "main-renderer",
+      "visible": true,
+      "draws": 18,
+      "drawnMode": 1,
+      "vertexCount": 41377,
+      "lowKm": -3.876,
+      "highKm": 1.6261,
+      "contourStepKm": 0.5,
+      "verticalExaggeration": 18
+    },
+    "opticalReturn": {
+      "id": "arr-desert",
+      "mode": 0,
+      "label": "阿拉基斯大峡谷 · 阶壁与风蚀台地",
+      "channel": "main-renderer",
+      "visible": true,
+      "draws": 29,
+      "drawnMode": 0,
+      "vertexCount": 41377,
+      "lowKm": -3.876,
+      "highKm": 1.6261,
+      "contourStepKm": 0,
+      "verticalExaggeration": 18
+    }
+  },
+  "movementGameUnits": 6.554759678805712,
+  "rawTelemetry": {
+    "file": "capture-log.json",
+    "sha256": "9f98ab72d96ace2211595bcd3d4de6d20e1e1e22bc0a422d179c988cbc9cc436"
+  }
+}

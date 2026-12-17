@@ -1,0 +1,159 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-desert",
+  "sourceCommit": "a6072aaeda16a0e6d40a8e5131ff8e56f815ca06be7277d99a1183cf52cb7436",
+  "build": "a6d158a6d31dbf9abf2d6b7aa3a4f26b8d77103075673b0fe72387ff78f7e173",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "11cddb5d04b046f842edde5949114e22a56e2fcc3366774c4d6d2dc6980b80ef"
+    }
+  },
+  "routes": {
+    "deep-approach:arr-desert": {
+      "kind": "flight-scene",
+      "entry": "Explore → arrakis-dune → G 导览 → 点击目标名称 → G 实景观测。",
+      "exit": "退出按钮和 Escape 均结束巡飞、回到飞行；按 W 后船的位置确实改变。",
+      "reset": "G 关闭，G 重开；天然色重置，机位解除定格。退出后重新进入仍为天然色。",
+      "neighbor": "在同星系选择 arr-lava，其主景显示自己的热观测，而非峡谷效果。",
+      "focus": "名称进入后焦点在游戏画布；打开后在切换实景对照；返回飞行后回到画布。",
+      "change": {
+        "action": "在巡飞进度 36% 固定机位点击「切换实景对照」；区域 RGB 平均值（8-bit DN）及回切对照见报告。",
+        "channel": "main-renderer",
+        "before": "[150.4058, 103.7265, 68.9701]",
+        "after": "[84.213, 127.4475, 136.3044]"
+      },
+      "report": {
+        "file": "measured.json",
+        "sha256": "4613c3d1d1da0c68e370458ba5aed542ba92cd2beee5eb1c35ee0d946c72ddd0"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-guide.png",
+      "sha256": "98f2d9f7893df6e1796161cacde89bbdaf7156a5943cdb14a72aa1efe2eddafb",
+      "caption": "G 导览：在行星／卫星列表选择阿拉基斯大峡谷星。",
+      "route": "deep-approach:arr-desert",
+      "build": "a6d158a6d31dbf9abf2d6b7aa3a4f26b8d77103075673b0fe72387ff78f7e173",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/02-arrival.png",
+      "sha256": "ccc73ed3a26ec2ca67cc1aeb33468933e312eb08aa8108ad5242f9c1c00ff478",
+      "caption": "正式抵近巡飞：主景观测尚未打开，保留原生星环。",
+      "route": "deep-approach:arr-desert",
+      "build": "a6d158a6d31dbf9abf2d6b7aa3a4f26b8d77103075673b0fe72387ff78f7e173",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/03-canyon.png",
+      "sha256": "ee5d4b79e96d1f9c0384e15be21cac52b25d89ebb8972866fb1255111ced4497",
+      "caption": "同机位 A：天然色阶壁、风蚀台地与暗色峡谷底。",
+      "route": "deep-approach:arr-desert",
+      "build": "a6d158a6d31dbf9abf2d6b7aa3a4f26b8d77103075673b0fe72387ff78f7e173",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/04-contours.png",
+      "sha256": "0958d7def70a02fa242a33347f891e3b234d40a39b69e0a8ac83d46720b3f91c",
+      "caption": "同机位 B：切换 500 米等高线，色阶和线纹取自实际顶点高程。",
+      "route": "deep-approach:arr-desert",
+      "build": "a6d158a6d31dbf9abf2d6b7aa3a4f26b8d77103075673b0fe72387ff78f7e173",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/05-rim.png",
+      "sha256": "2a2d1256feac53011bad3622b51e74a2a1e2f10f65b4f9775d3a776c76708b0a",
+      "caption": "沿轨巡飞后段：另一侧台地、环平面与明暗交界。",
+      "route": "deep-approach:arr-desert",
+      "build": "a6d158a6d31dbf9abf2d6b7aa3a4f26b8d77103075673b0fe72387ff78f7e173",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/06-survey-arc.png",
+      "sha256": "02a1eecf68650de330b1b26a7db9acc48ba9a72d8ed2f4b402e0de742b4dc308",
+      "caption": "巡飞 90%：测高着色与星环处于同一三维场景。",
+      "route": "deep-approach:arr-desert",
+      "build": "a6d158a6d31dbf9abf2d6b7aa3a4f26b8d77103075673b0fe72387ff78f7e173",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/07-orbit.png",
+      "sha256": "6eb940a3f1810729ba09d9e069040ead87ec3b70c4de21340987b9f671ba6fbf",
+      "caption": "G 重开回到天然色；巡飞 14% 观察另一侧地貌。",
+      "route": "deep-approach:arr-desert",
+      "build": "a6d158a6d31dbf9abf2d6b7aa3a4f26b8d77103075673b0fe72387ff78f7e173",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/08-flight.png",
+      "sha256": "70621ca7e619644c589a610ce91fedf53533bab7c0d2dd33c92a4ee02191a678",
+      "caption": "返回飞行后按 W 推进；玩家已接管，不是巡飞镜头。",
+      "route": "deep-approach:arr-desert",
+      "build": "a6d158a6d31dbf9abf2d6b7aa3a4f26b8d77103075673b0fe72387ff78f7e173",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/09-neighbor.png",
+      "sha256": "234968c0ca14353cb0e918f9d6b259c2a8737f1e8ded61544217780f6cc886d7",
+      "caption": "相邻炽沙熔岩内星：显示它自己的熔池观测，不出现峡谷测高。",
+      "route": "deep-approach:arr-desert",
+      "build": "a6d158a6d31dbf9abf2d6b7aa3a4f26b8d77103075673b0fe72387ff78f7e173",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "sheet.jpg",
+    "sha256": "4323e36cdb0ea4354ee785e97220636d517adaf49057787b7d48fb1672db2ea1"
+  }
+}
