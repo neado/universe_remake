@@ -105,3 +105,29 @@ footer p{margin:3px 0 0}
  .stage,canvas{min-height:0}
  .topline{font-size:9px}
 }
+
+/* The original game shell already labels this target. Keep the science
+   disclosure in the instrument but give the scan enough vertical space. */
+.meter{padding:6px 9px;margin:1px 0 3px;background:#0d1d28;font-size:11px;color:#bfd6dc}
+.meter>div{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.meter output{font:600 15px/1.25 ui-monospace,monospace;color:#ffd59c}
+.meter svg{display:block;width:100%;height:35px;margin-top:2px}
+.aux{gap:5px;margin-top:4px}
+.aux button{padding:6px;flex:1 0 auto}
+.station[data-view="eclipse"] .science-note{min-height:28px}
+.station[data-view="eclipse"] .gesture{bottom:39px}
+.station[data-view="eclipse"] .measure{color:#ffe2b7}
+.station[data-view="eclipse"] .aux button{font-size:11px}
+@media(min-width:676px){
+ .station{grid-template-columns:minmax(0,1fr) minmax(255px,28%)}
+ .station:is([data-view="eclipse"],[data-view="plane"]) .name{display:none}
+ .station:is([data-view="eclipse"],[data-view="plane"]) .identity{font-size:10px;padding:4px 0}
+ .station[data-view="eclipse"] .aux button{min-height:38px}
+ .station[data-view="eclipse"] .science-note{margin:2px 0;line-height:1.45}
+}
+@media(max-width:675px){
+ .aux button{min-height:44px}
+ .stage .mode-label{font-size:9px;letter-spacing:.05em}
+ .stage .measure{font-size:8px}
+ .stage .gesture{font-size:9px}
+}
