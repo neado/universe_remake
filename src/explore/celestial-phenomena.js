@@ -1,3 +1,4 @@
+import {exact as isMesaLights} from '../celestial-observers/bin-desert/model.js';
 import {exact as isRiftLake,TAG as RIFT_LAKE_TAG} from '../celestial-observers/dys-lava/model.js';
 import {exact as isCarinaWedge, TAG as CARINA_WEDGE_TAG} from '../celestial-observers/car-ice-moon/model.js';
 import {exact as isOlympusTerraces, TAG as OLYMPUS_TAG} from '../celestial-observers/imp-gas-moon/model.js';
@@ -574,6 +575,7 @@ export function getExplorationCategory(spec) {
 export function getCelestialPhenomenonTag(spec) {
   if (!spec) return '深空探索目标';
   if (isOlympusTerraces('imperial-core',spec)) return OLYMPUS_TAG;
+  if (isMesaLights('cygnus-binary',spec)) return '双星投影 · 分光与统一岩色对照';
   if (isRiftLake('dyson-horizon',spec)) return RIFT_LAKE_TAG;
   if (isCarinaWedge('carina-pillars',spec)) return CARINA_WEDGE_TAG;
   if (spec.isBlackHole || spec.id === 'bh-core') return '克尔视界 · 引力透镜光子环与吸积盘';
