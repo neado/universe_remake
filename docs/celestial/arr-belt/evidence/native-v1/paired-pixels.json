@@ -1,0 +1,205 @@
+{
+  "metric": "Absolute difference in encoded, uncalibrated 8-bit RGB. Y code is dot([R,G,B],[.2126,.7152,.0722]), not physical luminance. x,y from upper left. Controls are extra originals, not counted as new observation scenarios.",
+  "roi": [
+    135,
+    170,
+    64,
+    64
+  ],
+  "pairs": [
+    {
+      "phase": 8,
+      "roi_xywh": [
+        135,
+        170,
+        64,
+        64
+      ],
+      "pixels": 4096,
+      "rind_mean_Y_code": 128.040307,
+      "section_mean_Y_code": 159.729553,
+      "Y_difference": 31.689246,
+      "RGB_MAE": 52.337728,
+      "pixels_channel_delta_ge12": 4096,
+      "restored_RGB_MAE": 0.0,
+      "restored_max_channel_difference": 0,
+      "held_camera": [
+        1756.407537,
+        53.595221,
+        50.737174,
+        0.030678,
+        0.718906,
+        0.076045,
+        0.690254,
+        40
+      ],
+      "raw_before": "frames/08-rind.png",
+      "raw_after": "frames/08-section.png",
+      "raw_restored": "controls/08-restored.png",
+      "visible_cap_counts": [
+        0,
+        10,
+        0
+      ]
+    },
+    {
+      "phase": 29,
+      "roi_xywh": [
+        135,
+        170,
+        64,
+        64
+      ],
+      "pixels": 4096,
+      "rind_mean_Y_code": 97.958164,
+      "section_mean_Y_code": 166.01861,
+      "Y_difference": 68.060446,
+      "RGB_MAE": 76.770671,
+      "pixels_channel_delta_ge12": 4096,
+      "restored_RGB_MAE": 0.0,
+      "restored_max_channel_difference": 0,
+      "held_camera": [
+        1591.102239,
+        10.261412,
+        243.319111,
+        0.027636,
+        0.690245,
+        0.032869,
+        0.7223,
+        40
+      ],
+      "raw_before": "frames/29-rind.png",
+      "raw_after": "frames/29-section.png",
+      "raw_restored": "controls/29-restored.png",
+      "visible_cap_counts": [
+        0,
+        10,
+        0
+      ]
+    },
+    {
+      "phase": 56,
+      "roi_xywh": [
+        135,
+        170,
+        64,
+        64
+      ],
+      "pixels": 4096,
+      "rind_mean_Y_code": 60.704802,
+      "section_mean_Y_code": 135.042088,
+      "Y_difference": 74.337286,
+      "RGB_MAE": 74.863363,
+      "pixels_channel_delta_ge12": 4096,
+      "restored_RGB_MAE": 0.0,
+      "restored_max_channel_difference": 0,
+      "held_camera": [
+        1512.762473,
+        20.358757,
+        532.054738,
+        0.017893,
+        0.615223,
+        0.044662,
+        0.786884,
+        40
+      ],
+      "raw_before": "frames/56-rind.png",
+      "raw_after": "frames/56-section.png",
+      "raw_restored": "controls/56-restored.png",
+      "visible_cap_counts": [
+        0,
+        10,
+        0
+      ]
+    },
+    {
+      "phase": 83,
+      "roi_xywh": [
+        135,
+        170,
+        64,
+        64
+      ],
+      "pixels": 4096,
+      "rind_mean_Y_code": 77.533749,
+      "section_mean_Y_code": 164.464156,
+      "Y_difference": 86.930408,
+      "RGB_MAE": 87.617839,
+      "pixels_channel_delta_ge12": 4096,
+      "restored_RGB_MAE": 0.0,
+      "restored_max_channel_difference": 0,
+      "held_camera": [
+        1369.680642,
+        31.826219,
+        808.717536,
+        -0.02718,
+        0.575032,
+        -0.074171,
+        0.814308,
+        40
+      ],
+      "raw_before": "frames/83-rind.png",
+      "raw_after": "frames/83-section.png",
+      "raw_restored": "controls/83-restored.png",
+      "visible_cap_counts": [
+        0,
+        10,
+        0
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "file": "controls/08-restored.png",
+      "sha256": "240925eb37b5f73487f04430641b648e110eab93d8419a236d1a07418a87d431",
+      "caption": "Rail 8%: restored rind (noise control)",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "bc2a47ef5761cfd19d7219f9573e975df49eed64fe4517552b5c56758aef701d",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "controls/29-restored.png",
+      "sha256": "2def619649a07fd2be25e623967e9db2ef5e6826106cc1bf9281520194ca64d1",
+      "caption": "Rail 29%: restored rind (noise control)",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "bc2a47ef5761cfd19d7219f9573e975df49eed64fe4517552b5c56758aef701d",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "controls/56-restored.png",
+      "sha256": "75dfb71c82f5f70a5dd3c6a9113d8689ca775fda25697958c701f405ae9273e8",
+      "caption": "Rail 56%: restored rind (noise control)",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "bc2a47ef5761cfd19d7219f9573e975df49eed64fe4517552b5c56758aef701d",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "controls/83-restored.png",
+      "sha256": "68ab610c137a708b9a4df9cc8b4741d1ff08ff33edab1238ec816f57e38a6879",
+      "caption": "Rail 83%: restored rind (noise control)",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "bc2a47ef5761cfd19d7219f9573e975df49eed64fe4517552b5c56758aef701d",
+      "viewport": [
+        1280,
+        800
+      ]
+    }
+  ]
+}

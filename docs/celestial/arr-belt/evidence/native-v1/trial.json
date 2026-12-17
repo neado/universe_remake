@@ -1,0 +1,1589 @@
+{
+  "retainedOriginalsVerified": true,
+  "returned": {
+    "route": "deep-approach:arr-belt",
+    "mode": "0",
+    "phase": "0.33235",
+    "active": "compare",
+    "camera": [
+      1565.674302,
+      6.360486,
+      281.457424,
+      0.01283,
+      0.690901,
+      0.002423,
+      0.722832,
+      40
+    ],
+    "measured": {
+      "id": "arr-belt",
+      "mode": 0,
+      "draws": 0,
+      "exposedFaces": 0,
+      "sections": [
+        {
+          "site": 17,
+          "projected": null
+        },
+        {
+          "site": 34,
+          "projected": null
+        },
+        {
+          "site": 51,
+          "projected": null
+        },
+        {
+          "site": 68,
+          "projected": null
+        },
+        {
+          "site": 13,
+          "projected": null
+        },
+        {
+          "site": 28,
+          "projected": null
+        },
+        {
+          "site": 45,
+          "projected": null
+        },
+        {
+          "site": 59,
+          "projected": null
+        },
+        {
+          "site": 74,
+          "projected": null
+        },
+        {
+          "site": 91,
+          "projected": null
+        }
+      ],
+      "label": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+    },
+    "status": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+  },
+  "buttonExit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.02118",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "browser": "141.0.7390.0",
+  "id": "arr-belt",
+  "sys": "arrakis-dune",
+  "entry": {
+    "route": "deep-approach:arr-belt",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "id": "arr-belt",
+      "mode": 0,
+      "draws": 0,
+      "exposedFaces": 0,
+      "sections": [
+        {
+          "site": 17,
+          "projected": null
+        },
+        {
+          "site": 34,
+          "projected": null
+        },
+        {
+          "site": 51,
+          "projected": null
+        },
+        {
+          "site": 68,
+          "projected": null
+        },
+        {
+          "site": 13,
+          "projected": null
+        },
+        {
+          "site": 28,
+          "projected": null
+        },
+        {
+          "site": 45,
+          "projected": null
+        },
+        {
+          "site": 59,
+          "projected": null
+        },
+        {
+          "site": 74,
+          "projected": null
+        },
+        {
+          "site": 91,
+          "projected": null
+        }
+      ],
+      "label": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+    },
+    "status": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+  },
+  "frames": [
+    {
+      "phase": 8,
+      "before": {
+        "route": "deep-approach:arr-belt",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "scrub",
+        "camera": [
+          1756.407537,
+          53.595221,
+          50.737174,
+          0.030678,
+          0.718906,
+          0.076045,
+          0.690254,
+          40
+        ],
+        "measured": {
+          "id": "arr-belt",
+          "mode": 0,
+          "draws": 27,
+          "exposedFaces": 0,
+          "sections": [
+            {
+              "site": 17,
+              "projected": [
+                -0.647439,
+                0.655492,
+                0.994392
+              ]
+            },
+            {
+              "site": 34,
+              "projected": [
+                -0.919263,
+                0.184408,
+                0.998
+              ]
+            },
+            {
+              "site": 51,
+              "projected": null
+            },
+            {
+              "site": 68,
+              "projected": null
+            },
+            {
+              "site": 13,
+              "projected": [
+                -0.512111,
+                -0.303413,
+                0.996606
+              ]
+            },
+            {
+              "site": 28,
+              "projected": [
+                -0.985121,
+                0.378275,
+                0.996595
+              ]
+            },
+            {
+              "site": 45,
+              "projected": null
+            },
+            {
+              "site": 59,
+              "projected": null
+            },
+            {
+              "site": 74,
+              "projected": null
+            },
+            {
+              "site": 91,
+              "projected": null
+            }
+          ],
+          "label": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+        },
+        "status": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+      },
+      "after": {
+        "route": "deep-approach:arr-belt",
+        "mode": "1",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          1756.407537,
+          53.595221,
+          50.737174,
+          0.030678,
+          0.718906,
+          0.076045,
+          0.690254,
+          40
+        ],
+        "measured": {
+          "id": "arr-belt",
+          "mode": 1,
+          "draws": 66,
+          "exposedFaces": 10,
+          "sections": [
+            {
+              "site": 17,
+              "projected": [
+                -0.647439,
+                0.655492,
+                0.994392
+              ]
+            },
+            {
+              "site": 34,
+              "projected": [
+                -0.919263,
+                0.184408,
+                0.998
+              ]
+            },
+            {
+              "site": 51,
+              "projected": null
+            },
+            {
+              "site": 68,
+              "projected": null
+            },
+            {
+              "site": 13,
+              "projected": [
+                -0.512111,
+                -0.303413,
+                0.996606
+              ]
+            },
+            {
+              "site": 28,
+              "projected": [
+                -0.985121,
+                0.378275,
+                0.996595
+              ]
+            },
+            {
+              "site": 45,
+              "projected": null
+            },
+            {
+              "site": 59,
+              "projected": null
+            },
+            {
+              "site": 74,
+              "projected": null
+            },
+            {
+              "site": 91,
+              "projected": null
+            }
+          ],
+          "label": "虚构采矿带 · 数字剖面：10 处角砾与浅色细脉（模型）"
+        },
+        "status": "虚构采矿带 · 数字剖面：10 处角砾与浅色细脉（模型）"
+      },
+      "restore": {
+        "route": "deep-approach:arr-belt",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          1756.407537,
+          53.595221,
+          50.737174,
+          0.030678,
+          0.718906,
+          0.076045,
+          0.690254,
+          40
+        ],
+        "measured": {
+          "id": "arr-belt",
+          "mode": 0,
+          "draws": 102,
+          "exposedFaces": 0,
+          "sections": [
+            {
+              "site": 17,
+              "projected": [
+                -0.647439,
+                0.655492,
+                0.994392
+              ]
+            },
+            {
+              "site": 34,
+              "projected": [
+                -0.919263,
+                0.184408,
+                0.998
+              ]
+            },
+            {
+              "site": 51,
+              "projected": null
+            },
+            {
+              "site": 68,
+              "projected": null
+            },
+            {
+              "site": 13,
+              "projected": [
+                -0.512111,
+                -0.303413,
+                0.996606
+              ]
+            },
+            {
+              "site": 28,
+              "projected": [
+                -0.985121,
+                0.378275,
+                0.996595
+              ]
+            },
+            {
+              "site": 45,
+              "projected": null
+            },
+            {
+              "site": 59,
+              "projected": null
+            },
+            {
+              "site": 74,
+              "projected": null
+            },
+            {
+              "site": 91,
+              "projected": null
+            }
+          ],
+          "label": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+        },
+        "status": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+      },
+      "fileA": "8-a.png",
+      "fileB": "8-b.png",
+      "controlFile": "8-restored.png",
+      "flightA": {
+        "position": [
+          1751.8127142158437,
+          49.48091556334174,
+          59.81131843019273
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1751.8127142158437,
+          49.48091556334174,
+          59.81131843019273
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 29,
+      "before": {
+        "route": "deep-approach:arr-belt",
+        "mode": "0",
+        "phase": "0.29000",
+        "active": "scrub",
+        "camera": [
+          1591.102239,
+          10.261412,
+          243.319111,
+          0.027636,
+          0.690245,
+          0.032869,
+          0.7223,
+          40
+        ],
+        "measured": {
+          "id": "arr-belt",
+          "mode": 0,
+          "draws": 12,
+          "exposedFaces": 0,
+          "sections": [
+            {
+              "site": 17,
+              "projected": [
+                -0.335748,
+                0.478894,
+                0.99379
+              ]
+            },
+            {
+              "site": 34,
+              "projected": [
+                -0.738109,
+                0.572522,
+                0.994606
+              ]
+            },
+            {
+              "site": 51,
+              "projected": null
+            },
+            {
+              "site": 68,
+              "projected": null
+            },
+            {
+              "site": 13,
+              "projected": [
+                -0.282568,
+                -0.204601,
+                0.99639
+              ]
+            },
+            {
+              "site": 28,
+              "projected": [
+                -0.609934,
+                0.265609,
+                0.996368
+              ]
+            },
+            {
+              "site": 45,
+              "projected": null
+            },
+            {
+              "site": 59,
+              "projected": null
+            },
+            {
+              "site": 74,
+              "projected": null
+            },
+            {
+              "site": 91,
+              "projected": null
+            }
+          ],
+          "label": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+        },
+        "status": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+      },
+      "after": {
+        "route": "deep-approach:arr-belt",
+        "mode": "1",
+        "phase": "0.29000",
+        "active": "compare",
+        "camera": [
+          1591.102239,
+          10.261412,
+          243.319111,
+          0.027636,
+          0.690245,
+          0.032869,
+          0.7223,
+          40
+        ],
+        "measured": {
+          "id": "arr-belt",
+          "mode": 1,
+          "draws": 24,
+          "exposedFaces": 10,
+          "sections": [
+            {
+              "site": 17,
+              "projected": [
+                -0.335748,
+                0.478894,
+                0.99379
+              ]
+            },
+            {
+              "site": 34,
+              "projected": [
+                -0.738109,
+                0.572522,
+                0.994606
+              ]
+            },
+            {
+              "site": 51,
+              "projected": null
+            },
+            {
+              "site": 68,
+              "projected": null
+            },
+            {
+              "site": 13,
+              "projected": [
+                -0.282568,
+                -0.204601,
+                0.99639
+              ]
+            },
+            {
+              "site": 28,
+              "projected": [
+                -0.609934,
+                0.265609,
+                0.996368
+              ]
+            },
+            {
+              "site": 45,
+              "projected": null
+            },
+            {
+              "site": 59,
+              "projected": null
+            },
+            {
+              "site": 74,
+              "projected": null
+            },
+            {
+              "site": 91,
+              "projected": null
+            }
+          ],
+          "label": "虚构采矿带 · 数字剖面：10 处角砾与浅色细脉（模型）"
+        },
+        "status": "虚构采矿带 · 数字剖面：10 处角砾与浅色细脉（模型）"
+      },
+      "restore": {
+        "route": "deep-approach:arr-belt",
+        "mode": "0",
+        "phase": "0.29000",
+        "active": "compare",
+        "camera": [
+          1591.102239,
+          10.261412,
+          243.319111,
+          0.027636,
+          0.690245,
+          0.032869,
+          0.7223,
+          40
+        ],
+        "measured": {
+          "id": "arr-belt",
+          "mode": 0,
+          "draws": 37,
+          "exposedFaces": 0,
+          "sections": [
+            {
+              "site": 17,
+              "projected": [
+                -0.335748,
+                0.478894,
+                0.99379
+              ]
+            },
+            {
+              "site": 34,
+              "projected": [
+                -0.738109,
+                0.572522,
+                0.994606
+              ]
+            },
+            {
+              "site": 51,
+              "projected": null
+            },
+            {
+              "site": 68,
+              "projected": null
+            },
+            {
+              "site": 13,
+              "projected": [
+                -0.282568,
+                -0.204601,
+                0.99639
+              ]
+            },
+            {
+              "site": 28,
+              "projected": [
+                -0.609934,
+                0.265609,
+                0.996368
+              ]
+            },
+            {
+              "site": 45,
+              "projected": null
+            },
+            {
+              "site": 59,
+              "projected": null
+            },
+            {
+              "site": 74,
+              "projected": null
+            },
+            {
+              "site": 91,
+              "projected": null
+            }
+          ],
+          "label": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+        },
+        "status": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+      },
+      "fileA": "29-a.png",
+      "fileB": "29-b.png",
+      "controlFile": "29-restored.png",
+      "flightA": {
+        "position": [
+          1586.3911722258665,
+          7.073178355963204,
+          252.70106294394836
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1586.3911722258665,
+          7.073178355963204,
+          252.70106294394836
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 56,
+      "before": {
+        "route": "deep-approach:arr-belt",
+        "mode": "0",
+        "phase": "0.56000",
+        "active": "scrub",
+        "camera": [
+          1512.762473,
+          20.358757,
+          532.054738,
+          0.017893,
+          0.615223,
+          0.044662,
+          0.786884,
+          40
+        ],
+        "measured": {
+          "id": "arr-belt",
+          "mode": 0,
+          "draws": 9,
+          "exposedFaces": 0,
+          "sections": [
+            {
+              "site": 17,
+              "projected": null
+            },
+            {
+              "site": 34,
+              "projected": [
+                -0.339633,
+                0.32841,
+                0.994236
+              ]
+            },
+            {
+              "site": 51,
+              "projected": [
+                -0.764145,
+                0.848821,
+                0.993731
+              ]
+            },
+            {
+              "site": 68,
+              "projected": null
+            },
+            {
+              "site": 13,
+              "projected": null
+            },
+            {
+              "site": 28,
+              "projected": null
+            },
+            {
+              "site": 45,
+              "projected": [
+                -0.991853,
+                0.674522,
+                0.994718
+              ]
+            },
+            {
+              "site": 59,
+              "projected": null
+            },
+            {
+              "site": 74,
+              "projected": null
+            },
+            {
+              "site": 91,
+              "projected": null
+            }
+          ],
+          "label": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+        },
+        "status": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+      },
+      "after": {
+        "route": "deep-approach:arr-belt",
+        "mode": "1",
+        "phase": "0.56000",
+        "active": "compare",
+        "camera": [
+          1512.762473,
+          20.358757,
+          532.054738,
+          0.017893,
+          0.615223,
+          0.044662,
+          0.786884,
+          40
+        ],
+        "measured": {
+          "id": "arr-belt",
+          "mode": 1,
+          "draws": 22,
+          "exposedFaces": 10,
+          "sections": [
+            {
+              "site": 17,
+              "projected": null
+            },
+            {
+              "site": 34,
+              "projected": [
+                -0.339633,
+                0.32841,
+                0.994236
+              ]
+            },
+            {
+              "site": 51,
+              "projected": [
+                -0.764145,
+                0.848821,
+                0.993731
+              ]
+            },
+            {
+              "site": 68,
+              "projected": null
+            },
+            {
+              "site": 13,
+              "projected": null
+            },
+            {
+              "site": 28,
+              "projected": null
+            },
+            {
+              "site": 45,
+              "projected": [
+                -0.991853,
+                0.674522,
+                0.994718
+              ]
+            },
+            {
+              "site": 59,
+              "projected": null
+            },
+            {
+              "site": 74,
+              "projected": null
+            },
+            {
+              "site": 91,
+              "projected": null
+            }
+          ],
+          "label": "虚构采矿带 · 数字剖面：10 处角砾与浅色细脉（模型）"
+        },
+        "status": "虚构采矿带 · 数字剖面：10 处角砾与浅色细脉（模型）"
+      },
+      "restore": {
+        "route": "deep-approach:arr-belt",
+        "mode": "0",
+        "phase": "0.56000",
+        "active": "compare",
+        "camera": [
+          1512.762473,
+          20.358757,
+          532.054738,
+          0.017893,
+          0.615223,
+          0.044662,
+          0.786884,
+          40
+        ],
+        "measured": {
+          "id": "arr-belt",
+          "mode": 0,
+          "draws": 35,
+          "exposedFaces": 0,
+          "sections": [
+            {
+              "site": 17,
+              "projected": null
+            },
+            {
+              "site": 34,
+              "projected": [
+                -0.339633,
+                0.32841,
+                0.994236
+              ]
+            },
+            {
+              "site": 51,
+              "projected": [
+                -0.764145,
+                0.848821,
+                0.993731
+              ]
+            },
+            {
+              "site": 68,
+              "projected": null
+            },
+            {
+              "site": 13,
+              "projected": null
+            },
+            {
+              "site": 28,
+              "projected": null
+            },
+            {
+              "site": 45,
+              "projected": [
+                -0.991853,
+                0.674522,
+                0.994718
+              ]
+            },
+            {
+              "site": 59,
+              "projected": null
+            },
+            {
+              "site": 74,
+              "projected": null
+            },
+            {
+              "site": 91,
+              "projected": null
+            }
+          ],
+          "label": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+        },
+        "status": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+      },
+      "fileA": "56-a.png",
+      "fileB": "56-b.png",
+      "controlFile": "56-restored.png",
+      "flightA": {
+        "position": [
+          1505.8754638899143,
+          17.038418667373044,
+          539.9239480529316
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1505.8754638899143,
+          17.038418667373044,
+          539.9239480529316
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 83,
+      "before": {
+        "route": "deep-approach:arr-belt",
+        "mode": "0",
+        "phase": "0.83000",
+        "active": "scrub",
+        "camera": [
+          1369.680642,
+          31.826219,
+          808.717536,
+          -0.02718,
+          0.575032,
+          -0.074171,
+          0.814308,
+          40
+        ],
+        "measured": {
+          "id": "arr-belt",
+          "mode": 0,
+          "draws": 13,
+          "exposedFaces": 0,
+          "sections": [
+            {
+              "site": 17,
+              "projected": null
+            },
+            {
+              "site": 34,
+              "projected": null
+            },
+            {
+              "site": 51,
+              "projected": [
+                -0.329184,
+                0.492101,
+                0.993101
+              ]
+            },
+            {
+              "site": 68,
+              "projected": [
+                -0.864127,
+                0.114085,
+                0.993803
+              ]
+            },
+            {
+              "site": 13,
+              "projected": null
+            },
+            {
+              "site": 28,
+              "projected": null
+            },
+            {
+              "site": 45,
+              "projected": [
+                1.202036,
+                0.419919,
+                0.992694
+              ]
+            },
+            {
+              "site": 59,
+              "projected": null
+            },
+            {
+              "site": 74,
+              "projected": [
+                0.850692,
+                -0.910724,
+                0.993298
+              ]
+            },
+            {
+              "site": 91,
+              "projected": [
+                -1.134816,
+                -0.517354,
+                0.995998
+              ]
+            }
+          ],
+          "label": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+        },
+        "status": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+      },
+      "after": {
+        "route": "deep-approach:arr-belt",
+        "mode": "1",
+        "phase": "0.83000",
+        "active": "compare",
+        "camera": [
+          1369.680642,
+          31.826219,
+          808.717536,
+          -0.02718,
+          0.575032,
+          -0.074171,
+          0.814308,
+          40
+        ],
+        "measured": {
+          "id": "arr-belt",
+          "mode": 1,
+          "draws": 52,
+          "exposedFaces": 10,
+          "sections": [
+            {
+              "site": 17,
+              "projected": null
+            },
+            {
+              "site": 34,
+              "projected": null
+            },
+            {
+              "site": 51,
+              "projected": [
+                -0.329184,
+                0.492101,
+                0.993101
+              ]
+            },
+            {
+              "site": 68,
+              "projected": [
+                -0.864127,
+                0.114085,
+                0.993803
+              ]
+            },
+            {
+              "site": 13,
+              "projected": null
+            },
+            {
+              "site": 28,
+              "projected": null
+            },
+            {
+              "site": 45,
+              "projected": [
+                1.202036,
+                0.419919,
+                0.992694
+              ]
+            },
+            {
+              "site": 59,
+              "projected": null
+            },
+            {
+              "site": 74,
+              "projected": [
+                0.850692,
+                -0.910724,
+                0.993298
+              ]
+            },
+            {
+              "site": 91,
+              "projected": [
+                -1.134816,
+                -0.517354,
+                0.995998
+              ]
+            }
+          ],
+          "label": "虚构采矿带 · 数字剖面：10 处角砾与浅色细脉（模型）"
+        },
+        "status": "虚构采矿带 · 数字剖面：10 处角砾与浅色细脉（模型）"
+      },
+      "restore": {
+        "route": "deep-approach:arr-belt",
+        "mode": "0",
+        "phase": "0.83000",
+        "active": "compare",
+        "camera": [
+          1369.680642,
+          31.826219,
+          808.717536,
+          -0.02718,
+          0.575032,
+          -0.074171,
+          0.814308,
+          40
+        ],
+        "measured": {
+          "id": "arr-belt",
+          "mode": 0,
+          "draws": 94,
+          "exposedFaces": 0,
+          "sections": [
+            {
+              "site": 17,
+              "projected": null
+            },
+            {
+              "site": 34,
+              "projected": null
+            },
+            {
+              "site": 51,
+              "projected": [
+                -0.329184,
+                0.492101,
+                0.993101
+              ]
+            },
+            {
+              "site": 68,
+              "projected": [
+                -0.864127,
+                0.114085,
+                0.993803
+              ]
+            },
+            {
+              "site": 13,
+              "projected": null
+            },
+            {
+              "site": 28,
+              "projected": null
+            },
+            {
+              "site": 45,
+              "projected": [
+                1.202036,
+                0.419919,
+                0.992694
+              ]
+            },
+            {
+              "site": 59,
+              "projected": null
+            },
+            {
+              "site": 74,
+              "projected": [
+                0.850692,
+                -0.910724,
+                0.993298
+              ]
+            },
+            {
+              "site": 91,
+              "projected": [
+                -1.134816,
+                -0.517354,
+                0.995998
+              ]
+            }
+          ],
+          "label": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+        },
+        "status": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+      },
+      "fileA": "83-a.png",
+      "fileB": "83-b.png",
+      "controlFile": "83-restored.png",
+      "flightA": {
+        "position": [
+          1368.8242077068219,
+          31.368370147831826,
+          819.6462544517817
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1368.8242077068219,
+          31.368370147831826,
+          819.6462544517817
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:arr-belt",
+    "mode": "0",
+    "phase": "0.83000",
+    "active": "compare",
+    "camera": [
+      1369.680642,
+      31.826219,
+      808.717536,
+      -0.02718,
+      0.575032,
+      -0.074171,
+      0.814308,
+      40
+    ],
+    "measured": {
+      "id": "arr-belt",
+      "mode": 0,
+      "draws": 0,
+      "exposedFaces": 0,
+      "sections": [
+        {
+          "site": 17,
+          "projected": null
+        },
+        {
+          "site": 34,
+          "projected": null
+        },
+        {
+          "site": 51,
+          "projected": null
+        },
+        {
+          "site": 68,
+          "projected": null
+        },
+        {
+          "site": 13,
+          "projected": null
+        },
+        {
+          "site": 28,
+          "projected": null
+        },
+        {
+          "site": 45,
+          "projected": null
+        },
+        {
+          "site": 59,
+          "projected": null
+        },
+        {
+          "site": 74,
+          "projected": null
+        },
+        {
+          "site": 91,
+          "projected": null
+        }
+      ],
+      "label": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+    },
+    "status": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+  },
+  "flight0": {
+    "sys": "arrakis-dune",
+    "id": "arr-belt",
+    "active": true,
+    "flight": {
+      "position": [
+        1563.4764701325569,
+        4.022358323082936,
+        291.94945398473646
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "arrakis-dune",
+    "id": "arr-belt",
+    "active": true,
+    "flight": {
+      "position": [
+        1563.4764701325569,
+        4.022358323082936,
+        291.94945398473646
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "railA": {
+    "route": "deep-approach:arr-belt",
+    "mode": "0",
+    "phase": "0.29000",
+    "active": "scrub",
+    "camera": [
+      1591.102239,
+      10.261412,
+      243.319111,
+      0.027636,
+      0.690245,
+      0.032869,
+      0.7223,
+      40
+    ],
+    "measured": {
+      "id": "arr-belt",
+      "mode": 0,
+      "draws": 9,
+      "exposedFaces": 0,
+      "sections": [
+        {
+          "site": 17,
+          "projected": null
+        },
+        {
+          "site": 34,
+          "projected": [
+            -0.738109,
+            0.572522,
+            0.994606
+          ]
+        },
+        {
+          "site": 51,
+          "projected": null
+        },
+        {
+          "site": 68,
+          "projected": [
+            -0.383222,
+            0.066675,
+            0.993839
+          ]
+        },
+        {
+          "site": 13,
+          "projected": null
+        },
+        {
+          "site": 28,
+          "projected": null
+        },
+        {
+          "site": 45,
+          "projected": null
+        },
+        {
+          "site": 59,
+          "projected": null
+        },
+        {
+          "site": 74,
+          "projected": [
+            0.658725,
+            -0.5428,
+            0.993476
+          ]
+        },
+        {
+          "site": 91,
+          "projected": [
+            -0.610733,
+            -0.320197,
+            0.995985
+          ]
+        }
+      ],
+      "label": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+    },
+    "status": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+  },
+  "railB": {
+    "route": "deep-approach:arr-belt",
+    "mode": "0",
+    "phase": "0.33235",
+    "active": "hold",
+    "camera": [
+      1565.674302,
+      6.360486,
+      281.457424,
+      0.01283,
+      0.690901,
+      0.002423,
+      0.722832,
+      40
+    ],
+    "measured": {
+      "id": "arr-belt",
+      "mode": 0,
+      "draws": 25,
+      "exposedFaces": 0,
+      "sections": [
+        {
+          "site": 17,
+          "projected": null
+        },
+        {
+          "site": 34,
+          "projected": [
+            -0.289519,
+            0.622398,
+            0.993427
+          ]
+        },
+        {
+          "site": 51,
+          "projected": null
+        },
+        {
+          "site": 68,
+          "projected": [
+            -0.383222,
+            0.066675,
+            0.993839
+          ]
+        },
+        {
+          "site": 13,
+          "projected": null
+        },
+        {
+          "site": 28,
+          "projected": null
+        },
+        {
+          "site": 45,
+          "projected": [
+            -0.902025,
+            0.68199,
+            0.994078
+          ]
+        },
+        {
+          "site": 59,
+          "projected": null
+        },
+        {
+          "site": 74,
+          "projected": [
+            0.658725,
+            -0.5428,
+            0.993476
+          ]
+        },
+        {
+          "site": 91,
+          "projected": [
+            -0.610733,
+            -0.320197,
+            0.995985
+          ]
+        }
+      ],
+      "label": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+    },
+    "status": "虚构采矿带 · 表面：赭色风化壳 / 10 处岩样"
+  },
+  "railDelta": 46.00356640761043,
+  "manual0": {
+    "sys": "arrakis-dune",
+    "id": "arr-belt",
+    "active": false,
+    "flight": {
+      "position": [
+        1563.4764701325569,
+        4.022358323082936,
+        291.94945398473646
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "arrakis-dune",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        1560.515233926271,
+        3.844641878045739,
+        299.2639743681891
+      ],
+      "velocity": [
+        -22.989420137595626,
+        -1.3796933900940422,
+        56.785940224302635
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.33235",
+    "active": "explore-canvas",
+    "camera": [
+      1565.674302,
+      6.360486,
+      281.457424,
+      0.01283,
+      0.690901,
+      0.002423,
+      0.722832,
+      40
+    ],
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "arr-desert",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.33235",
+    "active": "btn-colony",
+    "camera": [
+      1565.674302,
+      6.360486,
+      281.457424,
+      0.01283,
+      0.690901,
+      0.002423,
+      0.722832,
+      40
+    ],
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": []
+}

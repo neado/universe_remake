@@ -1,0 +1,155 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-belt",
+  "sourceCommit": "b2251679a3d5fe0824e3b538820d51b1e8389db20960dced36cd86e7a04e79f3",
+  "build": "bc2a47ef5761cfd19d7219f9573e975df49eed64fe4517552b5c56758aef701d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "frozen/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "frozen/explore/atlas-explore.html",
+      "sha256": "ebdbf2ae4b26940a78f0b1786bc1399a3482d200b1aa927a556dd687501b144b"
+    }
+  },
+  "routes": {
+    "deep-approach:arr-belt": {
+      "kind": "flight-scene",
+      "entry": "Native Explore Arrakis system → G catalog → exact arr-belt item → G → focus compare.",
+      "exit": "Esc ended dive, hid HUD, returned to canvas; also repeated using native exit button.",
+      "reset": "G close/reopen after each held pair reset mode to 0 and reactivated surface geometry.",
+      "neighbor": "Esc → G → arr-desert: HUD hidden and route empty. After closing the catalog verified hidden target HUD; reopened catalog via native guide button → arr-belt: exact route and 0 exposed faces.",
+      "focus": "Native compare on entry and reopen; explore-canvas after Escape and exit button.",
+      "report": {
+        "file": "report.md",
+        "sha256": "ab30e85fed96043bc06d6d94b439d917fbae9fb78f4a36bdba1c7bcf825be8fd"
+      },
+      "change": {
+        "channel": "main-renderer",
+        "action": "Hold four actual native rail cameras; toggle the quarry button to swap surface mesh ends for modeled breccia caps.",
+        "before": 0,
+        "after": 10,
+        "unit": "visible section meshes across the field; per-camera RGB deltas in report."
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/08-rind.png",
+      "sha256": "92f9642aeedb5af08541ccb1fe4b42d180fc835d02a08b9140c4ee5866f0726c",
+      "caption": "Rail 8%: intact ochre rind",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "bc2a47ef5761cfd19d7219f9573e975df49eed64fe4517552b5c56758aef701d",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/08-section.png",
+      "sha256": "6ae7d9a8b6544b740a14fb59aebe9ea78450c8c35cbdba72bbb27af1d4ff9c38",
+      "caption": "Rail 8%: exposed clasts and vein",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "bc2a47ef5761cfd19d7219f9573e975df49eed64fe4517552b5c56758aef701d",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/29-rind.png",
+      "sha256": "2ef051283de0296bcd08678904da9f2a78dc588b861ac50af0cac775815a5fb3",
+      "caption": "Rail 29%: intact ochre rind",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "bc2a47ef5761cfd19d7219f9573e975df49eed64fe4517552b5c56758aef701d",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/29-section.png",
+      "sha256": "8bc4feed284e21b4c43fae7336266243a75beb6a9cf242080a2d0fa83d2e4d02",
+      "caption": "Rail 29%: exposed clasts and vein",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "bc2a47ef5761cfd19d7219f9573e975df49eed64fe4517552b5c56758aef701d",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/56-rind.png",
+      "sha256": "65fbfabb157c41eed481e75d4022ec95e7250095657b78e69dd711165df36b56",
+      "caption": "Rail 56%: intact ochre rind",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "bc2a47ef5761cfd19d7219f9573e975df49eed64fe4517552b5c56758aef701d",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/56-section.png",
+      "sha256": "a1aa7ce1574a30af20c650218bce57189556e018951a9d21f4b96178c1d35d9d",
+      "caption": "Rail 56%: exposed clasts and vein",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "bc2a47ef5761cfd19d7219f9573e975df49eed64fe4517552b5c56758aef701d",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/83-rind.png",
+      "sha256": "d76e178045397cf7503b2e9f07476177e5b3a3f13666fa479746912dc31ea161",
+      "caption": "Rail 83%: intact ochre rind",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "bc2a47ef5761cfd19d7219f9573e975df49eed64fe4517552b5c56758aef701d",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/83-section.png",
+      "sha256": "9f3ff6539701a7dd453b1be6b6be43f0bc27ebef26cc8730852575d7a905df1f",
+      "caption": "Rail 83%: exposed clasts and vein",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "bc2a47ef5761cfd19d7219f9573e975df49eed64fe4517552b5c56758aef701d",
+      "viewport": [
+        1280,
+        800
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "57a37416656f1e385434a0279f1ad7c7729bbc0f2e68e28b568d533be9eb6d6c"
+  },
+  "trial": {
+    "file": "trial.json",
+    "sha256": "a1ea41f099acfef17e4b1f3bb5bb3069c8b24e315d8b32fc05b97a15b20d48c9"
+  },
+  "metrics": {
+    "file": "paired-pixels.json",
+    "sha256": "d857103a867dd229e34c3e16b19ad89224c1951f3fcc7a6ea76ef072e1ab1ae2"
+  }
+}
