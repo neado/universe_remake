@@ -1,0 +1,81 @@
+{
+  "id": "bin-icegiant",
+  "route": "deep-approach:bin-icegiant",
+  "scope": "component only; no native integration",
+  "build": "esbuild 0.24.2 ESM, ES2020, utf8, minified",
+  "buildSHA256": "d7494c021da3b2bf8a9bff209e705855c39069f9169a52b7404ddcaf37f9b2d4",
+  "inputs": {
+    "src/celestial-observers/bin-icegiant/index.js": "903968e44a378646e019aadb633e51637e0807ba5c61b47fabf415356473c0ee",
+    "src/celestial-observers/bin-icegiant/model.js": "d52622e34b5045fb4a89ba10626dfc9afb048e29913ec50db4080d3ec6987794",
+    "src/celestial-observers/bin-icegiant/panel.js": "75025886eb1da792eb92a854336589a602630837d3a0afa98daa5355fe27f995",
+    "src/celestial-observers/bin-icegiant/renderer.js": "98785dfa3384b58cde1a7b3391a0dee57155293937123786f647236ab8983b57"
+  },
+  "browser": "Chromium 158.0.8127.0",
+  "dpr": 1,
+  "quality": 94,
+  "frames": [
+    {
+      "file": "01-binary.jpg",
+      "width": 1600,
+      "height": 900,
+      "action": "双照 · 按钮进入，显示操控与模型角度",
+      "sha256": "117d40aec4b801d0ca882e7bc78bc0b205ffa7cecf646d5849269c0e59935d24"
+    },
+    {
+      "file": "02-eyewall.jpg",
+      "width": 1600,
+      "height": 900,
+      "action": "风眼 · H 隐藏界面，两道逆向缠卷的伴云",
+      "sha256": "c08e3f6fc970c3b3c4accfc4ae35b1725540a2d9f6e790baf1dad5dc32fde69d"
+    },
+    {
+      "file": "03-blade.jpg",
+      "width": 1600,
+      "height": 900,
+      "action": "薄刃 · 近共面观测，红蓝星芒在两侧",
+      "sha256": "9fffe4c1d35f9b4be9a9a82c0ad88392e654064f7cc9656b4a375eae477ac938"
+    },
+    {
+      "file": "04-polar.jpg",
+      "width": 1600,
+      "height": 900,
+      "action": "极冠 · 北极偏心光帘与环盘",
+      "sha256": "d76d416a4f80b5381f907e8b05240ad2c046ccc0b0e8a754533e946c349ed436"
+    },
+    {
+      "file": "05-divisions.jpg",
+      "width": 1600,
+      "height": 900,
+      "action": "环隙 · 接近细环和低密度区",
+      "sha256": "8df7e6d006b6af995826255e87f8240041cb4d7c35dd6911babda3171b1107bf"
+    },
+    {
+      "file": "06-crossing.jpg",
+      "width": 1600,
+      "height": 900,
+      "action": "弧影 · 点按 (584,155)，蓝光在 1.56R 穿环，红光不交",
+      "sha256": "45af3426bbf5756286ef60eda7eeb8487001e72e6412e63c79beeeb9303a686c"
+    },
+    {
+      "file": "07-aurora.jpg",
+      "width": 1600,
+      "height": 900,
+      "action": "背照 · 夜侧冷色极光与两束星光",
+      "sha256": "3df5a7872271849edda99f4e583b3d9dabde301e698da56e403b047672379ab9"
+    },
+    {
+      "file": "08-distance.jpg",
+      "width": 1600,
+      "height": 900,
+      "action": "远望 · 行星在两侧环段投下不同颜色的影子",
+      "sha256": "35e3d0300e0e36ef02de5307a9dcbf50990a2ce4e5c12c4213e3a70811cc11e7"
+    },
+    {
+      "file": "09-red.jpg",
+      "width": 390,
+      "height": 844,
+      "action": "390×844 窄屏 · 重新进入，触控切到红星，拖动至仰角 50.2°",
+      "sha256": "09d4e0441af5fe2eb967416751ebb9d3f6a53b5e517a6467892e5b95a67ac76a"
+    }
+  ]
+}
