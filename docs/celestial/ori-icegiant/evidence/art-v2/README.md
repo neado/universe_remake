@@ -4,4 +4,6 @@
 
 开发基线 4f732aed371798d7c6f10759e11b07b26a3fae9623aab4db795ee92bb047d303。共享接线仅在独立试玩构建中，见 wiring.patch。尚未完成独立复验。
 
-当前隔离源码 ，以开发基线为 Git bundle 前置条件。Playwright 回放脚本与打包工具保留在目标测试目录；等真实捕获后才生成清单。
+当前隔离源码 87aa9ac75a10bf340ea8340d0e4383e49a35eb2d977c631c7f7b9bd3e718be96，以开发基线为 Git bundle 前置条件。Playwright 回放脚本与打包工具保留在目标测试目录；等真实捕获后才生成清单。
+
+[原生游戏全视口：8% 机位、0 h](frames/8-a.png)。Explore 944039e62c22e2557f83f0177079a924f71b2f09a9522f43f5f2e4e99847bd9d。首帧已实测；整套仍待验收。

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createRequire} from 'node:module';
@@ -11,6 +12,8 @@ await mkdir(out,{recursive:true});
 const b=await chromium.launch({headless:true,executablePath:process.env.ATLAS_CHROMIUM,args:['--js-flags=--random-seed=7815','--no-sandbox','--disable-dev-shm-usage','--disable-gpu-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-background-timer-throttling']});
 const p=await b.newPage({viewport:{width:1600,height:900},deviceScaleFactor:1,locale:'zh-CN'});
 const cdp=await p.context().newCDPSession(p);
+const productHashes={};for(const rel of ['atlas-drift.html','explore/atlas-explore.html'])productHashes[rel]=createHash('sha256').update(await readFile(resolve(buildRoot,rel))).digest('hex');
+const build=createHash('sha256').update(Object.entries(productHashes).map(([k,v])=>k+' '+v+'\n').join('')).digest('hex');console.log('PRODUCTS',productHashes,build);
 const errors=[];p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>{if(m.type()==='error'&&!/ERR_FILE_NOT_FOUND/.test(m.text()))errors.push(m.text())});
 const action=k=>p.locator('[data-native-flight-action="'+k+'"]');
 const tick=async(t=64)=>{await p.clock.fastForward(t);await p.evaluate(()=>document.documentElement.clientWidth);};
@@ -45,15 +48,16 @@ try{
  await choose(id);await wait(()=>action('launch').isVisible());await press('g');await wait(()=>action('compare').isVisible());
  const entry=await read();assert.equal(entry.route,r);assert.equal(entry.active,'compare');assert.equal(entry.measured.shearDeg,0);
  const frames=[];
+ const checkpoint=async()=>writeFile(out+'/partial.json',JSON.stringify({incomplete:true,variant,entry,frames,build,productHashes}));
  for(const phase of [8,15,25,37]){
    const before=await setPhase(phase);await shot(phase+'-a');
    console.log(variant,phase,'A',before.camera);
-   if(variant==='old'){await step(4);frames.push({phase,before});continue;}
+   if(variant==='old'){await step(4);frames.push({phase,before});await checkpoint();continue;}
    await click(action('compare'));const after=await read();assert.deepEqual(after.camera,before.camera);assert.equal(after.measured.shearDeg,33.6);await shot(phase+'-b');
    await click(action('compare'));const restored=await read();assert.equal(restored.measured.shearDeg,0);assert.deepEqual(restored.camera,before.camera);await shot(phase+'-restored');
-   frames.push({phase,before,after,restored});
+   frames.push({phase,before,after,restored});await checkpoint();
  }
- const saved={variant,entry,frames,errors};
+ const saved={variant,entry,frames,errors,build,productHashes};
  if(variant!=='old'){
   await setPhase(15);await click(action('compare'));await press('g');saved.closed=await read();assert.equal(saved.closed.active,'explore-canvas');
   await press('g');saved.reopen=await read();assert.equal(saved.reopen.active,'compare');assert.equal(saved.reopen.measured.shearDeg,0);

@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys,json,hashlib,shutil
 from PIL import Image,ImageDraw,ImageFont
-work,ev=map(Path,sys.argv[1:]); old,new=work/'cap-old',work/'cap-new'
+work,ev=map(Path,sys.argv[1:]); old,new=work/'cap-old',work/'cap-final'
 def out(rel): p=ev/rel;p.parent.mkdir(parents=True,exist_ok=True);return p
 def cp(src,rel):shutil.copyfile(src,out(rel))
 def desc(rel):
@@ -15,6 +15,7 @@ oldrecord=load(old/'session.json');source=(work/'new-source').read_text().strip(
 fn=['atlas-drift.html','explore/atlas-explore.html']; products={}
 for k in fn:cp(work/'new/products'/k,'products/'+k);products[k]=desc('products/'+k)
 build=hashlib.sha256(''.join(k+' '+products[k]['sha256']+'\n' for k in fn).encode()).hexdigest()
+assert products=={k:{'file':'products/'+k,'sha256':v} for k,v in session['productHashes'].items()} and build==session['build']
 fr=[]; controls=[];baseline=[]
 caps={8:'入口全貌与北侧风暴边界',15:'全盘中景：断开的暖色云墙与南侧冷云带',25:'斜向近掠：气旋羽流与高速云丝',37:'近掠：云层明暗与晨昏线'}
 for f in session['frames']:
