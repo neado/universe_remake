@@ -1,0 +1,161 @@
+{
+  "id": "t1g-i",
+  "route": "atlas-orbit:t1g-i",
+  "kind": "native-instrument",
+  "entry": "正式 Atlas 返回视角；Digit4 进入轨道；点击专属观测仪按钮",
+  "frames": [
+    {
+      "index": 1,
+      "before": {
+        "pose": "-0.080/0.130/1.000/1.210",
+        "channel": "visible"
+      },
+      "after": {
+        "pose": "-0.080/0.130/1.000/1.210",
+        "channel": "relief"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          25.508733333333332,
+          15.882024074074074,
+          17.34157037037037
+        ],
+        "pixelsOver16": 234749,
+        "samplePixels": 540000
+      },
+      "description": "航段 1 的可见光和假色地势"
+    },
+    {
+      "index": 2,
+      "before": {
+        "pose": "-0.210/-0.460/1.000/-1.340",
+        "channel": "visible"
+      },
+      "after": {
+        "pose": "-0.210/-0.460/1.000/-1.340",
+        "channel": "relief"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          19.132946296296296,
+          11.026624074074075,
+          15.419138888888888
+        ],
+        "pixelsOver16": 265569,
+        "samplePixels": 540000
+      },
+      "description": "航段 2 的可见光和假色地势"
+    },
+    {
+      "index": 3,
+      "before": {
+        "pose": "-0.840/-0.610/1.280/1.190",
+        "channel": "visible"
+      },
+      "after": {
+        "pose": "-0.840/-0.610/1.280/1.190",
+        "channel": "relief"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          20.76646851851852,
+          13.80696111111111,
+          24.09091111111111
+        ],
+        "pixelsOver16": 296172,
+        "samplePixels": 540000
+      },
+      "description": "航段 5 的可见光和假色地势"
+    },
+    {
+      "index": 4,
+      "before": {
+        "pose": "-2.080/1.060/0.890/-0.740",
+        "channel": "visible"
+      },
+      "after": {
+        "pose": "-2.080/1.060/0.890/-0.740",
+        "channel": "relief"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          53.363675925925925,
+          26.13999259259259,
+          22.435166666666667
+        ],
+        "pixelsOver16": 338436,
+        "samplePixels": 540000
+      },
+      "description": "航段 8 的可见光和假色地势"
+    }
+  ],
+  "initial": [
+    "01"
+  ],
+  "reset": [
+    "01"
+  ],
+  "focus": "t1g-i",
+  "neighbor": "t1e-i",
+  "errors": [],
+  "reviewedAgainstDevelopment": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "controlledEffectRegion": {
+    "object": "冰脊与盆地地表",
+    "beforeFile": "1-reference.png",
+    "afterFile": "1-comparison.png",
+    "pixelRectangle": [
+      820,
+      240,
+      1150,
+      530
+    ],
+    "pixelsExamined": 95700,
+    "pixelsWithMaxChannelDeltaOver16": 92826,
+    "meanAbsRgb8bit": [
+      62.9353,
+      37.0201,
+      39.4766
+    ],
+    "note": "同机位原图；只在取数时用局部，不把裁切作为交付，无按钮或 HUD。"
+  }
+}

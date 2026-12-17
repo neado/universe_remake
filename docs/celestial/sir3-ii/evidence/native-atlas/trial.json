@@ -1,0 +1,169 @@
+{
+  "id": "sir3-ii",
+  "route": "atlas-orbit:sir3-ii",
+  "kind": "native-instrument",
+  "entry": "正式 Atlas 返回视角；Digit4 进入轨道；点击专属观测仪按钮",
+  "frames": [
+    {
+      "index": 1,
+      "before": {
+        "view": "arrival",
+        "relief": "false",
+        "draw": 2
+      },
+      "after": {
+        "view": "arrival",
+        "relief": "true",
+        "draw": 3
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          41.12204444444444,
+          42.165851851851855,
+          35.39271851851852
+        ],
+        "pixelsOver16": 383383,
+        "samplePixels": 540000
+      },
+      "description": "Canis II arrival 机位的可见光／高程"
+    },
+    {
+      "index": 2,
+      "before": {
+        "view": "disk",
+        "relief": "false",
+        "draw": 4
+      },
+      "after": {
+        "view": "disk",
+        "relief": "true",
+        "draw": 5
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          27.22621296296296,
+          33.36291111111111,
+          31.447466666666667
+        ],
+        "pixelsOver16": 339215,
+        "samplePixels": 540000
+      },
+      "description": "Canis II disk 机位的可见光／高程"
+    },
+    {
+      "index": 3,
+      "before": {
+        "view": "grazing",
+        "relief": "false",
+        "draw": 6
+      },
+      "after": {
+        "view": "grazing",
+        "relief": "true",
+        "draw": 7
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          53.48221296296296,
+          68.5942925925926,
+          59.687222222222225
+        ],
+        "pixelsOver16": 526176,
+        "samplePixels": 540000
+      },
+      "description": "Canis II grazing 机位的可见光／高程"
+    },
+    {
+      "index": 4,
+      "before": {
+        "view": "crosslight",
+        "relief": "false",
+        "draw": 8
+      },
+      "after": {
+        "view": "crosslight",
+        "relief": "true",
+        "draw": 9
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          48.78632777777778,
+          77.65304444444445,
+          65.89021666666666
+        ],
+        "pixelsOver16": 525107,
+        "samplePixels": 540000
+      },
+      "description": "Canis II crosslight 机位的可见光／高程"
+    }
+  ],
+  "initial": [
+    "01掠境"
+  ],
+  "reset": [
+    "01掠境"
+  ],
+  "focus": "sir3-ii",
+  "neighbor": "sir3-i",
+  "errors": [],
+  "reviewedAgainstDevelopment": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "controlledEffectRegion": {
+    "object": "断阶冰脊表面",
+    "beforeFile": "1-reference.png",
+    "afterFile": "1-comparison.png",
+    "pixelRectangle": [
+      760,
+      230,
+      1120,
+      575
+    ],
+    "pixelsExamined": 124200,
+    "pixelsWithMaxChannelDeltaOver16": 64004,
+    "meanAbsRgb8bit": [
+      33.6363,
+      28.923,
+      33.8813
+    ],
+    "note": "同机位原图；只在取数时用局部，不把裁切作为交付，无按钮或 HUD。"
+  }
+}

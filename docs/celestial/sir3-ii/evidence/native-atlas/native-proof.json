@@ -1,0 +1,155 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "sir3-ii",
+  "sourceCommit": "4547b20388fcbb67924d064bca0b69ac3ed50a93031c09dc463a90a1979261be",
+  "reviewedAgainstDevelopment": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "build": "cd11bc72f38f53be56d2470053700f5102594e8866d94878a961abda752c2664",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "2762fd5cef591f0c7c9bdada3e7b1987f53c4385ea1b575aa7b5a2760a2fadf9"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "frames": [
+    {
+      "file": "1-reference.png",
+      "sha256": "288d700f26eb2f9189c10f8cec9c39d8444cd693c42afb007b152d618d5763ea",
+      "caption": "Canis II arrival 机位的可见光／高程 · 操作前",
+      "route": "atlas-orbit:sir3-ii",
+      "channel": "instrument-renderer",
+      "build": "cd11bc72f38f53be56d2470053700f5102594e8866d94878a961abda752c2664",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "1-comparison.png",
+      "sha256": "791c446131d6ed8ccf7487c0ad4eaaaba1897ec9d62b40d5036bbe06f692bbb8",
+      "caption": "Canis II arrival 机位的可见光／高程 · 操作后",
+      "route": "atlas-orbit:sir3-ii",
+      "channel": "instrument-renderer",
+      "build": "cd11bc72f38f53be56d2470053700f5102594e8866d94878a961abda752c2664",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "2-reference.png",
+      "sha256": "83fd6b0db812486fa22e6390036c56b7f7b3158cec573cec39822d6f687181cc",
+      "caption": "Canis II disk 机位的可见光／高程 · 操作前",
+      "route": "atlas-orbit:sir3-ii",
+      "channel": "instrument-renderer",
+      "build": "cd11bc72f38f53be56d2470053700f5102594e8866d94878a961abda752c2664",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "2-comparison.png",
+      "sha256": "ecd5ea09ec161d691e311af09f39538bb014b3dd10ba9b635c5186a1e542d291",
+      "caption": "Canis II disk 机位的可见光／高程 · 操作后",
+      "route": "atlas-orbit:sir3-ii",
+      "channel": "instrument-renderer",
+      "build": "cd11bc72f38f53be56d2470053700f5102594e8866d94878a961abda752c2664",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "3-reference.png",
+      "sha256": "16ec6f4ad5fc5eaf2d929cd8289304f8ed9c8fe5a54df399eb84afaf807ee729",
+      "caption": "Canis II grazing 机位的可见光／高程 · 操作前",
+      "route": "atlas-orbit:sir3-ii",
+      "channel": "instrument-renderer",
+      "build": "cd11bc72f38f53be56d2470053700f5102594e8866d94878a961abda752c2664",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "3-comparison.png",
+      "sha256": "98c65e4214d3d2cc021d0a0af21d8514cd92ecb780d0972a2cda9924b93b4b16",
+      "caption": "Canis II grazing 机位的可见光／高程 · 操作后",
+      "route": "atlas-orbit:sir3-ii",
+      "channel": "instrument-renderer",
+      "build": "cd11bc72f38f53be56d2470053700f5102594e8866d94878a961abda752c2664",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "4-reference.png",
+      "sha256": "67d3202ce8ffe8e4f7941c3fa22c773de399d43ed1e883bdf1a2ca447a445699",
+      "caption": "Canis II crosslight 机位的可见光／高程 · 操作前",
+      "route": "atlas-orbit:sir3-ii",
+      "channel": "instrument-renderer",
+      "build": "cd11bc72f38f53be56d2470053700f5102594e8866d94878a961abda752c2664",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "4-comparison.png",
+      "sha256": "611f2d4c99a4919849fa31cfc1d48672daad3c247ea610b9696f43949ded8320",
+      "caption": "Canis II crosslight 机位的可见光／高程 · 操作后",
+      "route": "atlas-orbit:sir3-ii",
+      "channel": "instrument-renderer",
+      "build": "cd11bc72f38f53be56d2470053700f5102594e8866d94878a961abda752c2664",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "c8492240d674d0ee8123e73b315652a43202069bd2f2e508e6db8fb73cffca02"
+  },
+  "routes": {
+    "atlas-orbit:sir3-ii": {
+      "kind": "native-instrument",
+      "entry": "正式 Atlas 返回视角；Digit4 进入轨道；点击专属观测仪按钮",
+      "exit": "Escape 与观测窗口「返回近轨」按钮均返回原来的轨道正文",
+      "reset": "退出后焦点回正式按钮，用 G 重开恢复原观测模式",
+      "neighbor": "另入同系统 sir3-i 的实际轨道，目标按钮不存在",
+      "focus": "Escape 后 DOM 焦点实为该目标原生发射按钮",
+      "report": {
+        "file": "trial.json",
+        "sha256": "8be2181139fd091a12aa9cdf9471e5d610cf93cee385c9a8a4db733519330090"
+      },
+      "change": {
+        "action": "Canis II grazing 机位的可见光／高程；玩家使用实际按钮或滑杆，同机位像素差和原图见报告",
+        "channel": "instrument-renderer",
+        "before": "{\"draw\":6,\"relief\":\"false\",\"view\":\"grazing\"}",
+        "after": "{\"draw\":7,\"relief\":\"true\",\"view\":\"grazing\"}"
+      }
+    }
+  }
+}

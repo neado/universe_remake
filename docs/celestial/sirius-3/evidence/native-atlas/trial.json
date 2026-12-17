@@ -1,0 +1,161 @@
+{
+  "id": "sirius-3",
+  "route": "atlas-orbit:sirius-3",
+  "kind": "native-instrument",
+  "entry": "正式 Atlas 返回视角；Digit4 进入轨道；点击专属观测仪按钮",
+  "frames": [
+    {
+      "index": 1,
+      "before": {
+        "pose": "[2.76,-0.41,3.6,1.64,0.15,0.11,0.175]",
+        "ring": "true"
+      },
+      "after": {
+        "pose": "[2.76,-0.41,3.6,1.64,0.15,0.11,0.175]",
+        "ring": "false"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          4.86685,
+          12.32017037037037,
+          16.807742592592593
+        ],
+        "pixelsOver16": 120747,
+        "samplePixels": 540000
+      },
+      "description": "固定环影机位 1 的盘面环影模拟"
+    },
+    {
+      "index": 2,
+      "before": {
+        "pose": "[2.8649999999999998,-0.41,3.6,1.64,0.15,0.11,0.175]",
+        "ring": "true"
+      },
+      "after": {
+        "pose": "[2.8649999999999998,-0.41,3.6,1.64,0.15,0.11,0.175]",
+        "ring": "false"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          4.789687037037037,
+          12.218359259259259,
+          16.72156851851852
+        ],
+        "pixelsOver16": 121255,
+        "samplePixels": 540000
+      },
+      "description": "固定环影机位 2 的盘面环影模拟"
+    },
+    {
+      "index": 3,
+      "before": {
+        "pose": "[2.9699999999999998,-0.41,3.6,1.64,0.15,0.11,0.175]",
+        "ring": "true"
+      },
+      "after": {
+        "pose": "[2.9699999999999998,-0.41,3.6,1.64,0.15,0.11,0.175]",
+        "ring": "false"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          4.7783037037037035,
+          12.117407407407407,
+          16.590487037037036
+        ],
+        "pixelsOver16": 121808,
+        "samplePixels": 540000
+      },
+      "description": "固定环影机位 3 的盘面环影模拟"
+    },
+    {
+      "index": 4,
+      "before": {
+        "pose": "[3.0749999999999997,-0.41,3.6,1.64,0.15,0.11,0.175]",
+        "ring": "true"
+      },
+      "after": {
+        "pose": "[3.0749999999999997,-0.41,3.6,1.64,0.15,0.11,0.175]",
+        "ring": "false"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          4.6916722222222225,
+          11.901990740740741,
+          16.322425925925927
+        ],
+        "pixelsOver16": 122039,
+        "samplePixels": 540000
+      },
+      "description": "固定环影机位 4 的盘面环影模拟"
+    }
+  ],
+  "initial": [
+    "01宽环"
+  ],
+  "reset": [
+    "01宽环"
+  ],
+  "focus": "sirius-3",
+  "neighbor": "sirius-2",
+  "errors": [],
+  "reviewedAgainstDevelopment": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "controlledEffectRegion": {
+    "object": "盘面环影区域",
+    "beforeFile": "1-reference.png",
+    "afterFile": "1-comparison.png",
+    "pixelRectangle": [
+      690,
+      310,
+      1060,
+      620
+    ],
+    "pixelsExamined": 114700,
+    "pixelsWithMaxChannelDeltaOver16": 27951,
+    "meanAbsRgb8bit": [
+      6.0712,
+      13.8857,
+      17.5468
+    ],
+    "note": "同机位原图；只在取数时用局部，不把裁切作为交付，无按钮或 HUD。"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "id": "sir3-i",
+  "route": "atlas-orbit:sir3-i",
+  "kind": "native-instrument",
+  "entry": "正式 Atlas 返回视角；Digit4 进入轨道；点击专属观测仪按钮",
+  "frames": [
+    {
+      "index": 1,
+      "before": {
+        "view": 0,
+        "map": "false"
+      },
+      "after": {
+        "view": 0,
+        "map": "true"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          14.885616666666667,
+          11.39765,
+          11.67925925925926
+        ],
+        "pixelsOver16": 170411,
+        "samplePixels": 540000
+      },
+      "description": "Canis I 机位 1 的可见光／等高线"
+    },
+    {
+      "index": 2,
+      "before": {
+        "view": 1,
+        "map": "false"
+      },
+      "after": {
+        "view": 1,
+        "map": "true"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          63.01333148148148,
+          36.516703703703705,
+          40.566687037037035
+        ],
+        "pixelsOver16": 524481,
+        "samplePixels": 540000
+      },
+      "description": "Canis I 机位 2 的可见光／等高线"
+    },
+    {
+      "index": 3,
+      "before": {
+        "view": 4,
+        "map": "false"
+      },
+      "after": {
+        "view": 4,
+        "map": "true"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          41.96829814814815,
+          26.157162962962964,
+          28.86451111111111
+        ],
+        "pixelsOver16": 365127,
+        "samplePixels": 540000
+      },
+      "description": "Canis I 机位 5 的可见光／等高线"
+    },
+    {
+      "index": 4,
+      "before": {
+        "view": 6,
+        "map": "false"
+      },
+      "after": {
+        "view": 6,
+        "map": "true"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          7.39097962962963,
+          16.494387037037036,
+          14.390490740740741
+        ],
+        "pixelsOver16": 232667,
+        "samplePixels": 540000
+      },
+      "description": "Canis I 机位 7 的可见光／等高线"
+    }
+  ],
+  "initial": [
+    "01环升"
+  ],
+  "reset": [
+    "01环升"
+  ],
+  "focus": "sir3-i",
+  "neighbor": "sir3-ii",
+  "errors": [],
+  "reviewedAgainstDevelopment": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "controlledEffectRegion": {
+    "object": "冰月盆地地形",
+    "beforeFile": "1-reference.png",
+    "afterFile": "1-comparison.png",
+    "pixelRectangle": [
+      700,
+      260,
+      1110,
+      610
+    ],
+    "pixelsExamined": 143500,
+    "pixelsWithMaxChannelDeltaOver16": 31003,
+    "meanAbsRgb8bit": [
+      12.8917,
+      8.7257,
+      10.2484
+    ],
+    "note": "同机位原图；只在取数时用局部，不把裁切作为交付，无按钮或 HUD。"
+  }
+}

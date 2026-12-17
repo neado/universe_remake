@@ -1,0 +1,161 @@
+{
+  "id": "sirius-2",
+  "route": "atlas-orbit:sirius-2",
+  "kind": "native-instrument",
+  "entry": "正式 Atlas 返回视角；Digit4 进入轨道；点击专属观测仪按钮",
+  "frames": [
+    {
+      "index": 1,
+      "before": {
+        "v": "disk",
+        "light": "32"
+      },
+      "after": {
+        "v": "disk",
+        "light": "115"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          49.39219074074074,
+          38.08478518518518,
+          30.86588888888889
+        ],
+        "pixelsOver16": 277937,
+        "samplePixels": 540000
+      },
+      "description": "disk 机位的固定光向对照"
+    },
+    {
+      "index": 2,
+      "before": {
+        "v": "rift",
+        "light": "32"
+      },
+      "after": {
+        "v": "rift",
+        "light": "115"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          116.80458703703704,
+          102.07488148148148,
+          81.69240185185186
+        ],
+        "pixelsOver16": 523252,
+        "samplePixels": 540000
+      },
+      "description": "rift 机位的固定光向对照"
+    },
+    {
+      "index": 3,
+      "before": {
+        "v": "storm",
+        "light": "32"
+      },
+      "after": {
+        "v": "storm",
+        "light": "115"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          107.20960185185186,
+          86.08431296296297,
+          68.36802962962963
+        ],
+        "pixelsOver16": 522376,
+        "samplePixels": 540000
+      },
+      "description": "storm 机位的固定光向对照"
+    },
+    {
+      "index": 4,
+      "before": {
+        "v": "dawn",
+        "light": "32"
+      },
+      "after": {
+        "v": "dawn",
+        "light": "115"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          20.540487037037035,
+          20.74876111111111,
+          19.38391851851852
+        ],
+        "pixelsOver16": 170572,
+        "samplePixels": 540000
+      },
+      "description": "dawn 机位的固定光向对照"
+    }
+  ],
+  "initial": [
+    "01近轨全貌"
+  ],
+  "reset": [
+    "01近轨全貌"
+  ],
+  "focus": "sirius-2",
+  "neighbor": "sirius-3",
+  "errors": [],
+  "reviewedAgainstDevelopment": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "controlledEffectRegion": {
+    "object": "炽漠星盘和照明地平线",
+    "beforeFile": "1-reference.png",
+    "afterFile": "1-comparison.png",
+    "pixelRectangle": [
+      870,
+      220,
+      1210,
+      540
+    ],
+    "pixelsExamined": 108800,
+    "pixelsWithMaxChannelDeltaOver16": 108154,
+    "meanAbsRgb8bit": [
+      125.9868,
+      95.4891,
+      74.8249
+    ],
+    "note": "同机位原图；只在取数时用局部，不把裁切作为交付，无按钮或 HUD。"
+  }
+}
