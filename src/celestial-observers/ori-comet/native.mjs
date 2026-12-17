@@ -9,8 +9,8 @@ function nucleus() {
     v.fromBufferAttribute(pos,i).normalize();const {x,y,z}=v;
     const neck=Math.exp(-((x+.16)**2)/.038);
     const weather=.027*Math.sin(12*x+8*y)*Math.cos(7*z-3*x)+.018*Math.sin(18*z-4*y);
-    const bulk=.8+.083*Math.sin(4*x+3*y)*Math.cos(5*z-2*y)+weather;
-    const taper=1-.27*neck;
+    const bulk=.8+.10*Math.sin(4*x+3*y)*Math.cos(5*z-2*y)+weather;
+    const taper=1-.37*neck;
     pos.setXYZ(i,1.37*x*bulk,(y*.86*taper+.13*x)*bulk,(z*.95*taper+.11*x*x)*bulk);
   }
   geo.computeVertexNormals();
@@ -25,15 +25,15 @@ function nucleus() {
     float terrain(vec3 q){return .77*field(q*6.3)+.15*noise3(q*30.)+.08*noise3(q*70.);}
     void main(){vec3 q=p+vec3(.34,.91,2.71);float f=terrain(q);
       vec3 g=vec3(terrain(q+vec3(.006,0,0))-f,terrain(q+vec3(0,.006,0))-f,terrain(q+vec3(0,0,.006))-f)/.006;
-      vec3 nn=normalize(normalize(n)-.16*g);vec3 sun=normalize(vec3(-.5,.82,.59));
+      vec3 nn=normalize(normalize(n)-.057*g);vec3 sun=normalize(vec3(-.5,.82,.59));
       float light=max(0.,dot(nn,sun)),dust=field(q*4.);
       float terrace=q.y*16.+.9*sin(q.x*5.)+4.*field(q*2.1);
       float ledge=pow(.5+.5*sin(terrace*3.15),10.)*smoothstep(.35,.69,dust);
-      float fine=noise3(q*115.);float pit=smoothstep(.05,.53,f);float depth=.64+.36*pit;
-      float frost=smoothstep(.60,.76,f+.12*ledge+.075*max(0.,nn.y));
-      vec3 regolith=mix(vec3(.079,.066,.055),vec3(.29,.24,.205),.65*dust+.35*fine);
+      float fine=noise3(q*115.);float pit=smoothstep(.05,.53,f);float depth=.64+.36*pit;float strata=.5+.5*cos(terrace*1.9+1.4*field(q*3.));float scarp=smoothstep(.66,.84,strata)*smoothstep(.08,.58,dust);
+      float frost=smoothstep(.64,.83,f+.08*ledge+.038*max(0.,nn.y));
+      vec3 regolith=mix(vec3(.065,.066,.075),vec3(.34,.29,.245),.72*dust+.12*fine+.16*scarp);
       vec3 ice=vec3(.56,.63,.66)*(.66+.34*fine);
-      vec3 c=mix(regolith,ice,frost*.80)*(.17+.99*light)*depth; c+=.031*ledge*light*vec3(1.,.87,.72);
+      vec3 c=mix(regolith,ice,frost*.54)*(.24+1.13*light)*depth*(.71+.42*scarp+.14*strata); c+=.031*ledge*light*vec3(1.,.87,.72);
       c+=.014*(1.-light)*vec3(.41,.55,1.);
       gl_FragColor=vec4(c,1.);
       #include <tonemapping_fragment>
@@ -56,7 +56,7 @@ function ribbon(k) {
  float feather=pow(max(0.,1.-v*v),1.7)*(1.-smoothstep(.56,1.,u));float lip=1.-abs(dot(normalize(norm),normalize(eye)));
  float lanes=.5+.5*cos(18.*v+1.8*sin(6.*u+seed)+2.4*q);
  float pulse=.64+.36*cos(18.*u-2.6*v*v+1.7*n(vec2(v*4.,u*3.))-.16*tm+seed);
- float den=weight*feather*(.18+.28*pow(lanes,3.)+.22*pulse)*(.34+.66*q)*(.72+.28*lip)*pow(1.-u,.74);
+ float fronts=pow(max(0.,.5+.5*cos(29.*u+4.8*v*v+2.*q+seed-.13*tm)),5.);float den=weight*feather*(.09+.31*pow(lanes,4.)+.30*fronts)*(.35+.65*q)*(.70+.30*lip)*pow(1.-u,.84);
  vec3 dust=mix(vec3(.33,.39,.46),vec3(.76,.67,.54),.24+.46*pulse+.20*lip);
  gl_FragColor=vec4(dust,min(.70,den));
  #include <tonemapping_fragment>
@@ -70,7 +70,7 @@ function ribbon(k) {
 // splats resolve the close vent throat, accelerating wisps, delaminated outer pulses
 // and broad low-density grains. Camera motion exposes their distinct depths.
 function particulate() {
- const rand=seeded(310),tags=[],diam=[],power=[],tone=[],life=[],puffed=7500, trails=3200, fine=1250;
+ const rand=seeded(310),tags=[],diam=[],power=[],tone=[],life=[],puffed=3400, trails=2500, fine=1250;
  for(let i=0;i<puffed+trails+fine;i++){const rr=rand(),k=rr<.59?0:rr<.87?1:2;
  const t=Math.pow(rand(),i<puffed?1.28:.84),fan=rand(),d=(rand()+rand()+rand()-1.5)*.90;
  let x=(rand()+rand()-1);if(i>=puffed&&i<puffed+trails){const strand=[-.66,-.31,.04,.38,.69][Math.floor(rand()*5)];
@@ -78,8 +78,8 @@ function particulate() {
  const pulse=.55+.45*Math.cos(24*t-2*x*x+vents[k].phase);
  const grain=i>=puffed+trails, filament=i>=puffed&&!grain;
  tags.push([k,t,x,d]);
- diam.push(grain?.011+.018*rand():(filament?.040:.065)+(.19+.46*t)*t*(.4+.7*rand()));
- power.push((grain?.27:(filament?.14:.075))*vents[k].weight*(1-.88*t)*(.60+.40*pulse)*(.59+.41*fan));
+ diam.push(grain?.011+.018*rand():(filament?.014:.046)+(filament?.16:.32)*t*(.4+.7*rand()));
+ const wake=.23+.77*Math.pow(pulse,1.8), strandBias=.72+.28*Math.sin(24*x+t*7+vents[k].phase);power.push((grain?.30:(filament?.11:.050))*vents[k].weight*Math.pow(1-.91*t,1.35)*wake*strandBias*(.59+.41*fan));
  tone.push(.32+.35*rand()+.14*(1-t));life.push(rand()*6.28);}
  const count=tags.length,geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(count*3),3));
  for(const [name,val] of Object.entries({diam,power,tone,life}))geo.setAttribute(name,new THREE.Float32BufferAttribute(val,1));
