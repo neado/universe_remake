@@ -46,3 +46,13 @@ test('fixed flagship transect: precipitous windward head, long taper, and local 
  assert.ok(sUp>2*sDown && sDown>.1);assert.ok(lee.loose>head.loose*1.8);
  assert.ok(head.spindle>.9 && tail.spindle<.12);
 });
+
+test('comparison close resets without disposal; leaving releases stock geometry and material',()=>{
+ const body=new T.Group(),stock=new T.SphereGeometry(2),stockMat=new T.MeshBasicMaterial(),mesh=new T.Mesh(stock,stockMat);
+ body.add(mesh);Object.assign(body.userData,{planetBody:mesh,sunDir:new T.Vector3(1,0,0)});
+ const fx=createNativeEffect({body,id:'ori-desert',systemId:'ancient-gate',route:'deep-approach:ori-desert',radius:2});
+ const covered=mesh.geometry,material=mesh.material;assert.notEqual(covered,stock);assert.equal(fx.getReadout().mode,0);
+ fx.toggle();assert.notEqual(mesh.geometry,covered);assert.equal(fx.resetDefault().mode,0);
+ assert.equal(mesh.geometry,covered);assert.equal(mesh.material,material);assert.equal(material.uniforms.blend.value,1);
+ fx.dispose();assert.equal(mesh.geometry,stock);assert.equal(mesh.material,stockMat);assert.equal(fx.resetDefault(),null);
+});

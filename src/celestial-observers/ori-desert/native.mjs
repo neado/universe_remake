@@ -139,5 +139,7 @@ export function createNativeEffect({body,id,radius,systemId,route}={}) {
  mesh.onBeforeRender=function(...args){oldRender?.apply(this,args);const t=clamp((performance.now()-started)/750);uniforms.blend.value=t*t*(3-2*t);};
  function dispose(){if(closed)return;closed=true;if(gs.includes(mesh.geometry))mesh.geometry=oldGeometry;
   if(mesh.material===mat)mesh.material=oldMaterial;mesh.onBeforeRender=oldRender;gs.forEach(g=>g.dispose());grid.unit.dispose();mat.dispose();mounted.delete(body);}
- update();setMode(0);return {getReadout,setMode,toggle:()=>setMode(1-mode),update,dispose};
+ // Closing comparison returns the *existing* terrain to accumulation immediately.
+ function resetDefault(){if(closed)return null;setMode(0);started=-Infinity;uniforms.blend.value=1;return getReadout();}
+ update();resetDefault();return {getReadout,setMode,resetDefault,toggle:()=>setMode(1-mode),update,dispose};
 }
