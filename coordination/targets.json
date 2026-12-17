@@ -1834,9 +1834,12 @@
       "id": "dys-gas-moon",
       "lane": "fictional-zones",
       "system": "dyson-horizon",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:dys-gas-moon"
+      ],
+      "local_evidence_builds": [
+        "5746bd18e26f8fb6fda50e94bf3918e58102baa464ba9c66ccd65d7bcc3c09d7"
       ]
     },
     {
@@ -1867,45 +1870,60 @@
       "id": "bin-lava",
       "lane": "extreme",
       "system": "cygnus-binary",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:bin-lava"
+      ],
+      "local_evidence_builds": [
+        "5746bd18e26f8fb6fda50e94bf3918e58102baa464ba9c66ccd65d7bcc3c09d7"
       ]
     },
     {
       "id": "bin-moon",
       "lane": "extreme",
       "system": "cygnus-binary",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:bin-moon"
+      ],
+      "local_evidence_builds": [
+        "5746bd18e26f8fb6fda50e94bf3918e58102baa464ba9c66ccd65d7bcc3c09d7"
       ]
     },
     {
       "id": "bin-belt",
       "lane": "extreme",
       "system": "cygnus-binary",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:bin-belt"
+      ],
+      "local_evidence_builds": [
+        "5746bd18e26f8fb6fda50e94bf3918e58102baa464ba9c66ccd65d7bcc3c09d7"
       ]
     },
     {
       "id": "bin-toxic",
       "lane": "extreme",
       "system": "cygnus-binary",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:bin-toxic"
+      ],
+      "local_evidence_builds": [
+        "5746bd18e26f8fb6fda50e94bf3918e58102baa464ba9c66ccd65d7bcc3c09d7"
       ]
     },
     {
       "id": "bin-desert",
       "lane": "extreme",
       "system": "cygnus-binary",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:bin-desert"
+      ],
+      "local_evidence_builds": [
+        "5746bd18e26f8fb6fda50e94bf3918e58102baa464ba9c66ccd65d7bcc3c09d7"
       ]
     },
     {
