@@ -1,3 +1,9 @@
+import { openNativeStudy as iceGiantStudy } from '../celestial-observers/bin-icegiant/index.js';
+import { openNativeStudy as beltStudy } from '../celestial-observers/ori-belt/index.js';
+import { openNativeStudy as lavaStudy } from '../celestial-observers/arr-lava/index.mjs';
+import { openNativeStudy as velaStudy } from '../celestial-observers/vela-comet/native-study.mjs';
+import { openNativeStudy as carbonStudy } from '../celestial-observers/bet-carbon/index.mjs';
+import { openNativeStudy as oceanicaStudy } from '../celestial-observers/kep-gas-moon/native-study.mjs';
 import { createNativeEffect as iceGiant } from '../celestial-observers/bin-icegiant/native.mjs';
 import { createNativeEffect as orionBelt } from '../celestial-observers/ori-belt/native.mjs';
 import { createNativeEffect as lavaWorld } from '../celestial-observers/arr-lava/native.mjs';
@@ -6,12 +12,12 @@ import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-ca
 import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
 
 const targets = new Map([
-  ['bin-icegiant', ['cygnus-binary', iceGiant, '双星照明对照']],
-  ['ori-belt', ['ancient-gate', orionBelt, '冰岩反照率对照']],
-  ['arr-lava', ['arrakis-dune', lavaWorld, '短波热辐射对照']],
-  ['vela-comet', ['vela-pulsar', velaComet, '尘尾与离子尾对照']],
-  ['bet-carbon', ['betelgeuse-supergiant', carbonWorld, '晶层偏振对照']],
-  ['kep-gas-moon', ['kepler-oceanica', oceanica, '冰羽喷泉对照']],
+  ['bin-icegiant', ['cygnus-binary', iceGiant, '双星照明对照', iceGiantStudy]],
+  ['ori-belt', ['ancient-gate', orionBelt, '冰岩反照率对照', beltStudy]],
+  ['arr-lava', ['arrakis-dune', lavaWorld, '短波热辐射对照', lavaStudy]],
+  ['vela-comet', ['vela-pulsar', velaComet, '尘尾与离子尾对照', velaStudy]],
+  ['bet-carbon', ['betelgeuse-supergiant', carbonWorld, '晶层偏振对照', carbonStudy]],
+  ['kep-gas-moon', ['kepler-oceanica', oceanica, '冰羽喷泉对照', oceanicaStudy]],
 ]);
 
 export const hasNativeSixFlight = (id, systemId) => targets.get(id)?.[0] === systemId && targets.has(id);
@@ -38,6 +44,7 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
   let failed = false;
   let hold = null;
   let sampleElapsed = 0;
+  let study = null;
 
   function button(key, label, action) {
     const b = doc.createElement('button');
@@ -95,6 +102,10 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
   }
 
   const launch = button('launch', '开始实景观测 [G]', () => { flip(launch); });
+  const instrument = button('instrument', '原生观测仪', openInstrument);
+  instrument.setAttribute('aria-haspopup', 'dialog');
+  instrument.title = '打开模拟读数和独立对照，不是飞行主景材质';
+
   const toggle = button('compare', '切换实景对照', () => {
     if (!open || !mounted) return;
     mounted.toggle();
@@ -142,6 +153,51 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
     sync(0);
   });
 
+  function endStudy(session) {
+    if (study !== session) return;
+    study = null;
+    if (session.ownHold) unhold();
+    resetInput();
+    if (!session.leaving && scope === session.scope && instrument.isConnected) {
+      instrument.focus({preventScroll:true});
+      refresh();
+    } else restoreFocus(true);
+  }
+
+  function dismissStudy(leaving = false) {
+    const session = study;
+    if (!session) return;
+    session.leaving = leaving;
+    try { session.api?.close(); }
+    finally { endStudy(session); }
+  }
+
+  function openInstrument() {
+    if (!scope || study) return;
+    const session = {scope, ownHold: !hold, api: null, leaving: false};
+    study = session;
+    if (!hold) holdView();
+    resetInput();
+    try {
+      const workerFactory = scope.id === 'kep-gas-moon' ? () => {
+        const win = doc.defaultView;
+        const url = win.URL.createObjectURL(new win.Blob([__KEP_NATIVE_ICE_WORKER__], {type:'text/javascript'}));
+        try { return new win.Worker(url); }
+        finally { win.URL.revokeObjectURL(url); }
+      } : undefined;
+      const api = scope.config[3]({doc, scene, trigger:instrument,
+        onExit: () => endStudy(session), workerFactory, resetFlightInput: resetInput, resetInput});
+      if (!api) {
+        endStudy(session);
+        instrument.title = '无法启动此目标的观测仪，请回到目标重开';
+      } else if (study === session) session.api = api;
+      else api.close();
+    } catch (error) {
+      endStudy(session);
+      console.error('Native instrument failed:', scope?.id, error);
+    }
+  }
+
   function flip(trigger) {
     if (!scope) return false;
     if (open) { close(); refresh(); return true; }
@@ -178,6 +234,7 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
       dive.mode === 'body:' + id && scene.warpState === 'idle' && !scene.telescopeTarget &&
       scene.wonderMeshes.find(({spec}) => spec.id === id) || null;
     if ((scope?.item ?? null) !== item || (item && scope?.dive !== dive)) {
+      dismissStudy(true);
       const ownedFocus = hud.contains(doc.activeElement);
       const wasOpen = open;
       close({leaving:true});
@@ -188,6 +245,7 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
       if (scope) refresh();
       else { hud.dataset.rendererState = ''; hud.dataset.mode = ''; }
     }
+    study?.api?.sync?.();
     hud.hidden = !scope || suppressed;
     if (open && scope) {
       const u = scope.dive.u;
@@ -210,6 +268,7 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
   return {
     sync,
     handleKey(event) {
+      if (study) { study.api?.handleKey?.(event); return true; }
       // Let actual buttons own Enter and Space rather than flying the ship.
       if (hud.contains(event.target) &&
           (['Enter', 'Space'].includes(event.code) || (event.target === scrub &&

@@ -239,7 +239,12 @@ export function createNativeEffect({body,id,radius,systemId,route}={}){
   let iceDraws=0, plumeDraws=0;
   shell.onAfterRender=()=>{iceDraws++;};
   plume.onAfterRender=()=>{plumeDraws++;};
-  const vents=anchor.children.filter(c=>isStockVent(c,radius)).map(c=>[c,c.visible]);
+  // Only the Explore-generated stock plumes for this exact planet are hidden.
+  // Direct object identity avoids mistaking a background or neighboring sprite for a vent.
+  const stock = anchor.userData.stockIcePlumeAnchors;
+  const exactStock = Array.isArray(stock) ? stock.filter(c=>c?.parent===anchor)
+    : anchor.children.filter(c=>isStockVent(c,radius));
+  const vents=exactStock.map(c=>[c,c.visible]);
   for(const [c] of vents)c.visible=false;
   stage.add(shell,plume);
   anchor.add(stage);
@@ -262,6 +267,7 @@ export function createNativeEffect({body,id,radius,systemId,route}={}){
       mode:active?1:0, label:active?'裂隙喷发':'冰壳静息', channel:'main-renderer',
       visible, particles:active?plume.geometry.attributes.position.count:0,
       sourceGain:visible?shell.material.uniforms.uActive.value:0, iceDraws, plumeDraws,
+      stockVents: vents.length, stockVentsVisible: vents.filter(([anchor])=>anchor.visible).length,
       elapsed:active?plume.material.uniforms.uClock.value:0
     };
   }

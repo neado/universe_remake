@@ -203,6 +203,7 @@ function mountSurfacePlume(THREE, hostMesh, radius, normalArr, opts, disposables
   );
   anchor.add(plumeMesh, parts.points);
   hostMesh.add(anchor);
+  opts.recordAnchor?.(anchor);
   disposables.push(plumeGeo, plumeMat, parts.geo, parts.mat);
   return (elapsed) => {
     plumeMat.uniforms.uTime.value = elapsed;
@@ -273,6 +274,8 @@ export function attachExploreCelestialPhenomena(THREE, group, bodyMesh, spec, su
 
   // 1. Ice Worlds & Icy Moons -> Active Cryovolcanic Ice-Geyser Plumes (Enceladus / Europa model)
   if (pType === 'ice') {
+    const realIcePlumeAnchors = [];
+    bodyMesh.userData.stockIcePlumeAnchors = realIcePlumeAnchors;
     const vents = spec.parentId
       ? [[0.0, -1.0, 0.0], [0.22, -0.95, 0.18], [-0.18, -0.96, -0.15]]
       : [[0.14, -0.96, 0.24], [-0.36, -0.88, -0.30], [0.42, 0.84, -0.32]];
@@ -282,6 +285,7 @@ export function attachExploreCelestialPhenomena(THREE, group, bodyMesh, spec, su
         plumeHeight: r * (spec.parentId ? (0.68 - idx * 0.08) : (0.38 - idx * 0.05)),
         baseColor: '#a8e6ff',
         tipColor: '#eefaff',
+        recordAnchor: anchor => realIcePlumeAnchors.push(anchor),
         particleCount: 96,
         particleOpacity: 0.58,
         seed: seed + idx * 53,

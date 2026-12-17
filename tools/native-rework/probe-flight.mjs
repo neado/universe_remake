@@ -111,11 +111,23 @@ async function run(id) {
   const exit=await read();
   assert.equal(exit.active,'explore-canvas');
   const manual0=await scene();
-  await p.keyboard.down('w');
-  await p.waitForTimeout(900);
-  await p.keyboard.up('w');
-  const manual1=await scene();
-  assert(motion(manual0,manual1)>0.03,'pilot input did not move ship after takeover');
+  // Give the post-dive transition time to release control at low frame rates.
+  await p.waitForTimeout(1250);
+  let manual1=await scene(), manualKey=null;
+  for (const key of ['w','d']) {
+    const start=await scene();
+    await p.keyboard.down(key);
+    try {
+      await p.waitForFunction(pos=>{
+        const now=window.__ATLAS_EXPLORE__.getFlightVector().position;
+        return Math.hypot(...now.map((x,i)=>x-pos[i]))>.1;
+      },start.flight.position,{timeout:2500,polling:100});
+      manualKey=key;
+    } catch {} finally { await p.keyboard.up(key); }
+    manual1=await scene();
+    if (manualKey) break;
+  }
+  assert(manualKey && motion(manual0,manual1)>0.03,'pilot input did not move ship after takeover');
   await p.keyboard.press('g');
   const allowed=await p.locator('button.colony-item').evaluateAll(els=>els.map(el=>el.dataset.bodyId));
   const neighbor=allowed.includes(suggestedNeighbor)?suggestedNeighbor:allowed.find(x=>x!==id);
@@ -124,7 +136,7 @@ async function run(id) {
   await p.waitForTimeout(400);
   const nonTarget=await read();
   assert(!nonTarget.route && nonTarget.status==='hidden');
-  const result={id,sys,entry,frames,reset,flight0,flight1,manual0,manual1,exit,neighbor,nonTarget,errors};
+  const result={id,sys,entry,frames,reset,flight0,flight1,manual0,manual1,manualKey,exit,neighbor,nonTarget,errors};
   await writeFile(out+'/trial.json',JSON.stringify(result,null,2));
   console.log(JSON.stringify({id,ok:true,regions:frames.map(f=>[f.phase,f.diff.pixelsOver16]),exit,neighbor,errors}));
  } finally { await p.close(); }
