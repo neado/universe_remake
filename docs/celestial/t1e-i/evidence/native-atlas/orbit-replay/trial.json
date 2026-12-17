@@ -1,0 +1,102 @@
+{
+  "id": "t1e-i",
+  "pairs": [
+    {
+      "name": "flyby",
+      "before": {
+        "view": "flyby",
+        "light": -92,
+        "longitude": 1,
+        "zoom": 2.05,
+        "percent": 34
+      },
+      "after": {
+        "view": "flyby",
+        "light": 40,
+        "longitude": 1,
+        "zoom": 2.05,
+        "percent": 34
+      },
+      "cleanViewportRegion": [
+        580,
+        210,
+        1340,
+        610
+      ],
+      "pixels": 304000,
+      "pixelsMaxRgbDeltaAbove8": 188351,
+      "meanAbsoluteRgb8bit": [
+        39.453069078947365,
+        41.5819177631579,
+        44.1545625
+      ],
+      "frames": [
+        {
+          "file": "flyby-before.png",
+          "sha256": "9653c80ceb0d938b2cc62489c885a2c7376f55676c064b3fe5399c36a9a3f76e",
+          "viewport": [
+            1600,
+            900
+          ]
+        },
+        {
+          "file": "flyby-after.png",
+          "sha256": "c37510568b0f768b791f013ad48f2ada2037f54914c0996cb1f5c892d1c74e14",
+          "viewport": [
+            1600,
+            900
+          ]
+        }
+      ]
+    },
+    {
+      "name": "orbit",
+      "before": {
+        "percent": 25,
+        "model": "21,600 km · 10.5 h · 参考外缘以内"
+      },
+      "after": {
+        "percent": 65,
+        "model": "56,159 km · 44.2 h · 超出参考外缘"
+      },
+      "cleanViewportRegion": [
+        770,
+        210,
+        1290,
+        545
+      ],
+      "pixels": 174200,
+      "pixelsMaxRgbDeltaAbove8": 5891,
+      "meanAbsoluteRgb8bit": [
+        3.5034730195177954,
+        5.331670493685419,
+        4.57134328358209
+      ],
+      "frames": [
+        {
+          "file": "orbit-before.png",
+          "sha256": "a0b064612d6f67416aab24a0b7902c9cdd81511b852784da8d8702cc2f9ad684",
+          "viewport": [
+            1600,
+            900
+          ]
+        },
+        {
+          "file": "orbit-after.png",
+          "sha256": "64db4287901cb769eff423ae05f8de4438d34ac5523bbc16e4853b0f4fb7200c",
+          "viewport": [
+            1600,
+            900
+          ]
+        }
+      ]
+    }
+  ],
+  "focus": "t1e-i",
+  "reset": "G",
+  "errors": [],
+  "products": {
+    "atlas-drift.html": "e5208c94ae73f68d74690a53784d692c7faf57a89670a525162ae7deb01480a8",
+    "explore/atlas-explore.html": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+  }
+}

@@ -18,7 +18,7 @@ const css=`
 *{box-sizing:border-box}[hidden]{display:none!important}
 main{position:relative;isolation:isolate;overflow:hidden;width:100%;height:100%;min-height:480px;container-type:size;--gold:#ffda9f;--mist:#a9bcc7;--edge:#b5d3df42;--inset:clamp(20px,4.2cqw,72px)}
 main:not(.clear):before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(#030912a6,transparent 16%),radial-gradient(ellipse 45% 42% at 1% 81%,#030811 8%,#030811a0 49%,transparent 95%),linear-gradient(transparent 74%,#030812de 95%)}
-canvas{z-index:-3;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+canvas{z-index:-3;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.orbit-viz{position:absolute;inset:0;width:100%;height:100%;z-index:-2;background:#060c17}.orbit-viz:focus-visible{outline:2px solid #a7ffef;outline-offset:-2px}
 button,input{font:inherit;cursor:pointer;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;background:none;min-height:39px;padding:6px 15px;border-radius:5px;white-space:nowrap;letter-spacing:.04em}
 button:hover{background:#84aac42c}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #a7ffef;outline-offset:2px}
 button[aria-pressed=true]{background:#30405290;color:var(--gold);font-weight:600}
@@ -73,6 +73,23 @@ const icon = path => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${pat
 const hues=['#ffd693','#ff9467','#71e2d3','#b9c4ff','#a5d2fc','#ddd1bb'];
 const markup = `<style>${css}</style><main lang="zh-CN">
 <canvas tabindex="0" aria-label="Eos 虚构卫星。左右方向键或拖动改变朝向，上下方向键改变放大倍率。"></canvas>
+<svg class="orbit-viz" hidden tabindex="0" viewBox="0 0 1000 620" role="img" aria-label="Eos 假想圆轨道；左右方向键调整半径">
+  <defs><radialGradient id="orbit-planet"><stop stop-color="#659fbe"/><stop offset="1" stop-color="#152a44"/></radialGradient></defs>
+  <g transform="translate(660 285)" fill="none" stroke="#6792ae" stroke-dasharray="2 6">
+    <circle r="220"/><circle r="143"/><circle r="88" stroke="#e7ae6b"/><circle r="99" stroke="#e7ae6b"/>
+    <circle r="26" stroke="#8ab2ce" stroke-dasharray="none" fill="url(#orbit-planet)"/>
+    <line x2="0" y2="-220" opacity=".4"/>
+    <circle data-trial-ring stroke="#9cf4df" stroke-width="1.8" stroke-dasharray="none"/>
+    <line data-trial-lead stroke="#9cf4df" stroke-width="1"/>
+    <circle data-trial-marker r="5" stroke="none" fill="#b3fff0"/>
+    <g fill="#bed2e2" stroke="none" font-family="monospace" font-size="13" text-anchor="middle">
+      <text y="-237">Rₕ · 参考希尔半径</text>
+      <text y="45">TRAPPIST-1e</text>
+      <text y="117" fill="#e7ae6b">0.40–0.45 Rₕ · 参考外缘</text>
+      <text data-trial-label fill="#b3fff0" text-anchor="start"></text>
+    </g>
+  </g>
+</svg>
 <header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#ffda9f" stroke-width="1.6"><path d="M3 32 17 3l14 29-14-9Z M11 21l6-12 8 15"/><path d="m1 25 33-14"/></svg>ATLAS DRIFT</div>
 <div class="tools">
 <button type="button" class="clean" title="净景 · 轻点画面恢复（H）" aria-label="净景 · 轻点画面恢复">${icon("M3 9V4h5M16 4h5v5M3 15v5h5M16 20h5v-5M9 9h6v6H9Z")}</button>
@@ -103,7 +120,7 @@ export function mountEosObserver(host, {route, onExit, onRecord, record, workerF
   node.dataset.observer=target.id;
   const root=node.attachShadow({mode:'open'});root.innerHTML=markup;host.append(node);
   const $=q=>root.querySelector(q), nav=[...root.querySelectorAll('[data-view]')];
-  const controls=[...root.querySelectorAll('[data-key]')], canvas=$('canvas');
+  const controls=[...root.querySelectorAll('[data-key]')], canvas=$('canvas'), orbitViz=$('.orbit-viz');
   let closed=false, frame=0, drag=null, saved=valid(record)?{...state}:null;
   const controller=new AbortController();
   const bind=(el,event,fn)=>el.addEventListener(event,fn,{signal:controller.signal});
@@ -135,6 +152,21 @@ export function mountEosObserver(host, {route, onExit, onRecord, record, workerF
     $('.pin span').textContent=saved?'更新记录':'记录';
     canvas.style.cursor=orbit?'default':'grab';
     canvas.setAttribute('aria-label',orbit?'Eos 顺行轨道示意，使用半径滑杆试算。':'Eos 虚构卫星。拖动或方向键转动，滚轮调倍率。');
+    canvas.hidden=orbit;
+    orbitViz.toggleAttribute('hidden',!orbit);
+    if(orbit){
+      const radius=220*state.percent/100, x=radius*.8021,y=-radius*.5972;
+      $('[data-trial-ring]').setAttribute('r',radius);
+      const lead=$('[data-trial-lead]'),marker=$('[data-trial-marker]'),label=$('[data-trial-label]');
+      lead.setAttribute('x2',x);lead.setAttribute('y2',y);
+      marker.setAttribute('cx',x);marker.setAttribute('cy',y);
+      label.setAttribute('x',x+12);label.setAttribute('y',y-10);
+      label.textContent='Eos · '+state.percent+'% Rₕ';
+      cancelAnimationFrame(frame);frame=0;previousFrame=null;
+      node.dataset.rendered=JSON.stringify(state);
+      $('.loading').hidden=true;
+      return;
+    }
     if(surface&&!frame)frame=requestAnimationFrame(()=>{
       frame=0;
       const rect=canvas.getBoundingClientRect();
@@ -161,7 +193,7 @@ export function mountEosObserver(host, {route, onExit, onRecord, record, workerF
   }
   function toggleHud(){
     $('main').classList.toggle('clear');
-    canvas.focus({preventScroll:true});
+    (state.view==='orbit'?orbitViz:canvas).focus({preventScroll:true});
   }
   bind($('.clean'),'click',toggleHud);
   bind(canvas,'click',()=>{if($('main').classList.contains('clear'))toggleHud();});
@@ -192,7 +224,7 @@ export function mountEosObserver(host, {route, onExit, onRecord, record, workerF
   bind(root,'keydown',e=>{
     if(e.key.toLowerCase()==='h'&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();e.stopPropagation();toggleHud();return;}
     if(e.key==='Escape'){e.stopPropagation();e.preventDefault();close();return;}
-    if(e.target!==canvas||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+    if((e.target!==canvas&&e.target!==orbitViz)||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
     e.preventDefault();e.stopPropagation();
     if(state.view==='orbit')state.percent=clamp(state.percent+(['ArrowUp','ArrowRight'].includes(e.key)?1:-1),25,65);
     else if(e.key==='ArrowLeft'||e.key==='ArrowRight')state.longitude=wrap(state.longitude+(e.key==='ArrowLeft'?-6:6));
