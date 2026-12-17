@@ -1,0 +1,15 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+const root=process.argv[2]||'.', paths=['src/explore/native-six-flight.js','src/explore/explore-scene.js'];
+const src=paths.map(p=>readFileSync(join(root,p),'utf8'));
+assert.deepEqual(src.map(x=>createHash('sha256').update(x).digest('hex')),['fadbb9cd2c419ef27a38fb7fc0c979b5ecae80d4ae18b2d91a15c4128065941d','02fa1ae00d2abde731ec9c17d741b6d3096e22078362fca6eef58eab8ee557f6']);
+const a="import { createNativeEffect as escapeWake } from '../celestial-observers/bet-hotjup/native.mjs';\n"+src[0].replace('const targets = new Map([',"const targets = new Map([\n  ['bet-hotjup', ['betelgeuse-supergiant', escapeWake, '大气逃逸包层对照', null]],");
+const b="import { drawHeldWakeFrame } from '../celestial-observers/bet-hotjup/hold.mjs';\n"+src[1].replace('|| drawHeldArcFrame(this))','|| drawHeldWakeFrame(this) || drawHeldArcFrame(this))');
+[a,b].forEach((x,i)=>writeFileSync(join(root,paths[i]),x));
+const cp=join(root,'src/explore/cinematic-dives.js'), c=readFileSync(cp,'utf8');
+assert.equal(createHash('sha256').update(c).digest('hex'),'ae674cc24875f25d8540b4f83b0118c33a1e38b7f18fd0a74347a1709e3c2c91');
+const key="  } else if (spec.planetType === 'gas' || spec.planetType === 'iceGiant') {";
+const hook="  } else if (ctx.systemId==='betelgeuse-supergiant' && spec.id==='bet-hotjup') {\n    const path=wakeTrack(r,u,rel);pts=path.pts;lookTarget=path.aim;fov=51;targetWeight=.97;camDist=12;camElev=2.2;camSide=-1.8;bank=.06*Math.sin(u*6.28);\n";
+assert.equal(c.split(key).length,2);writeFileSync(cp,"import { wakeTrack } from '../celestial-observers/bet-hotjup/trajectory.mjs';\n"+c.replace(key,hook+key));
