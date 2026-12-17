@@ -1,0 +1,30 @@
+From 5c22473b2a02ae9fc7465e8af6d6f2d9907f2c0d6be9272a425183bfefe53fe3 Mon Sep 17 00:00:00 2001
+From: Atlas slot 7 <atlas@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 08:55:16 -0800
+Subject: [PATCH] Trial only: hook canyon altimetry to the official Arrakis
+ flight
+
+---
+ src/explore/native-six-flight.js | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/explore/native-six-flight.js b/src/explore/native-six-flight.js
+index ab62aef..a74dbf9 100644
+--- a/src/explore/native-six-flight.js
++++ b/src/explore/native-six-flight.js
+@@ -1,3 +1,4 @@
++import {createNativeEffect as canyonAltimetry} from '../celestial-observers/arr-desert/native.mjs';
+ import { createNativeEffect as oceanicaArc } from '../celestial-observers/kep-icegiant/native.mjs';
+ import { openNativeStudy as iceGiantStudy } from '../celestial-observers/bin-icegiant/index.js';
+ import { openNativeStudy as beltStudy } from '../celestial-observers/ori-belt/index.js';
+@@ -13,6 +14,7 @@ import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-ca
+ import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
+ 
+ const targets = new Map([
++  ['arr-desert',['arrakis-dune',canyonAltimetry,'峡谷测高 · 阶壁等高线',null]],
+   ['kep-icegiant', ['kepler-oceanica', oceanicaArc, '窄环弧掩光对照', null]],
+   ['bin-icegiant', ['cygnus-binary', iceGiant, '双星照明对照', iceGiantStudy]],
+   ['ori-belt', ['ancient-gate', orionBelt, '冰岩反照率对照', beltStudy]],
+-- 
+2.56.1
+
