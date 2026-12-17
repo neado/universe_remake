@@ -1,0 +1,135 @@
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+import { launch } from './launch.mjs';
+
+const cases = {
+  'bin-icegiant': ['cygnus-binary', 'bin-moon', [14,34,57,80]],
+  'ori-belt': ['ancient-gate', 'ori-gate', [5,25,55,83]],
+  'arr-lava': ['arrakis-dune', 'arr-desert', [12,33,56,78]],
+  'vela-comet': ['vela-pulsar', 'vela-lava', [12,32,55,78]],
+  'bet-carbon': ['betelgeuse-supergiant', 'bet-star', [14,35,57,81]],
+  'kep-gas-moon': ['kepler-oceanica', 'kep-gas', [14,32,58,82]],
+};
+const buildRoot=resolve(process.argv[2] || process.cwd());
+const saveRoot=resolve(process.argv[3] || 'native-flight-captures');
+const comparePixels = fileURLToPath(new URL('change.py', import.meta.url));
+const issues=[];
+const b = await launch();
+async function run(id) {
+ const [sys, suggestedNeighbor, phases]=cases[id];
+ const out=saveRoot+'/'+id;
+ await mkdir(out,{recursive:true});
+ const p=await b.newPage({viewport:{width:1600,height:900},deviceScaleFactor:1});
+ p.setDefaultTimeout(25000);
+ const errors=[];
+ p.on('pageerror',e=>{errors.push(String(e));console.error(id,'pageerror',String(e));});
+ p.on('console',m=>{ if (m.type()==='error' && !/ERR_FILE_NOT_FOUND/.test(m.text())) errors.push(m.text()); });
+ const read=()=>p.locator('[data-native-flight]').evaluate(el=>({
+  route:el.dataset.route, mode:el.dataset.mode, phase:el.dataset.phase,
+  active:document.activeElement?.dataset.nativeFlightAction || document.activeElement?.id,
+  camera:el.dataset.heldCamera ? JSON.parse(el.dataset.heldCamera) : null,
+  measured:el.dataset.rendererState ? JSON.parse(el.dataset.rendererState):null,
+  status:el.hidden?'hidden':el.querySelector('output').textContent,
+ }));
+ const scene=()=>p.evaluate(()=>{const api=window.__ATLAS_EXPLORE__,s=api.getStatus();return {
+  sys:s.systemId,id:s.lockedWonderId,active:s.activeDiveActive,flight:api.getFlightVector(),cam:s.cameraMode,
+ }});
+ const selector=act=>p.locator('[data-native-flight-action="'+act+'"]');
+ const settled=()=>p.waitForTimeout(550);
+ async function select(target) {
+   await p.keyboard.press('g');
+   await p.locator('button.colony-item[data-body-id="'+target+'"] strong').click();
+   await p.waitForFunction(t=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId===t,target);
+ }
+ async function setPhase(value) {
+   const slider=selector('scrub');
+   const box=await slider.boundingBox();
+   assert(box&&box.width>35);
+   await slider.click({position:{x:8+(box.width-16)*value/98,y:box.height/2}});
+   const got=Number(await slider.inputValue());
+   const delta=value-got;
+   for(let i=0;i<Math.abs(delta);i++) await slider.press(delta<0?'ArrowLeft':'ArrowRight');
+   await p.waitForFunction(v=>{
+     const e=document.querySelector('[data-native-flight]');
+     return e?.dataset.held === 'true' && Math.abs(Number(e.dataset.phase)-v/100)<0.00001;
+   },value,{polling:100,timeout:30000});
+   assert.equal(Number(await slider.inputValue()),value);
+   await settled();
+ }
+ async function shot(name) {
+  const file=out+'/'+name+'.png';
+  await p.screenshot({path:file,animations:'disabled'});
+  return file;
+ }
+ try {
+  const entryUrl=pathToFileURL(resolve(buildRoot,'dist/explore/atlas-explore.html'));
+  entryUrl.searchParams.set('system',sys);
+  await p.goto(entryUrl.href,{waitUntil:'domcontentloaded'});
+  await p.waitForFunction(()=>Boolean(window.__ATLAS_EXPLORE__)&&document.querySelector('#atlas-boot-veil')?.classList.contains('is-done'),null,{timeout:120000,polling:250});
+  await select(id);
+  await selector('launch').waitFor();
+  assert.equal((await scene()).active,true);
+  await p.keyboard.press('g');
+  await selector('compare').waitFor();
+  const entry=await read();
+  assert.equal(entry.route,'deep-approach:'+id);
+  assert.equal(entry.active,'compare');
+  assert.equal(Number(entry.mode),0);
+  const frames=[];
+  for (const phase of phases) {
+   await setPhase(phase);
+   const poseA=await scene(), before=await read();
+   const pathA=await shot(`${phase}-a`);
+   await selector('compare').click();
+   await settled();
+   const poseB=await scene(), after=await read();
+   const pathB=await shot(`${phase}-b`);
+   assert.notEqual(before.mode,after.mode);
+   assert.equal(before.phase,after.phase);
+   assert(before.camera?.length===7 && after.camera?.length===7,'record actual held camera');
+   assert.deepEqual(before.camera,after.camera,'same real camera transform before/after');
+   const diff=JSON.parse(execFileSync('python',[comparePixels,pathA,pathB],{encoding:'utf8'}));
+   frames.push({phase,before,after,diff,pathA,pathB,flightA:poseA.flight,flightB:poseB.flight});
+   console.log(JSON.stringify({id,phase,mode:after.mode,changed:diff.pixelsOver16}));
+   await p.keyboard.press('g');
+   await p.keyboard.press('g');
+   await selector('compare').waitFor();
+   assert.equal(Number((await read()).mode),0,'G must reset the visual mode');
+  }
+  const reset=await read();
+  const flight0=await scene();
+  await p.waitForTimeout(800);
+  const flight1=await scene();
+  const motion=(a,b)=>Math.hypot(...a.flight.position.map((x,i)=>x-b.flight.position[i]));
+  assert(motion(flight0,flight1)>0.03,'scripted flight did not move');
+  await p.keyboard.press('Escape');
+  await p.waitForFunction(()=>window.__ATLAS_EXPLORE__.getStatus().activeDiveActive===false);
+  await p.locator("[data-native-flight]").waitFor({state:"hidden"});
+  const exit=await read();
+  assert.equal(exit.active,'explore-canvas');
+  const manual0=await scene();
+  await p.keyboard.down('w');
+  await p.waitForTimeout(900);
+  await p.keyboard.up('w');
+  const manual1=await scene();
+  assert(motion(manual0,manual1)>0.03,'pilot input did not move ship after takeover');
+  await p.keyboard.press('g');
+  const allowed=await p.locator('button.colony-item').evaluateAll(els=>els.map(el=>el.dataset.bodyId));
+  const neighbor=allowed.includes(suggestedNeighbor)?suggestedNeighbor:allowed.find(x=>x!==id);
+  assert(neighbor);
+  await p.locator('button.colony-item[data-body-id="'+neighbor+'"] strong').click();
+  await p.waitForTimeout(400);
+  const nonTarget=await read();
+  assert(!nonTarget.route && nonTarget.status==='hidden');
+  const result={id,sys,entry,frames,reset,flight0,flight1,manual0,manual1,exit,neighbor,nonTarget,errors};
+  await writeFile(out+'/trial.json',JSON.stringify(result,null,2));
+  console.log(JSON.stringify({id,ok:true,regions:frames.map(f=>[f.phase,f.diff.pixelsOver16]),exit,neighbor,errors}));
+ } finally { await p.close(); }
+}
+try { for(const id of process.argv.slice(4).length?process.argv.slice(4):Object.keys(cases)) {
+  try { await run(id); } catch(e){ issues.push({id,error:String(e)});console.error(id,e); }
+} } finally {await b.close();}
+if(issues.length)process.exitCode=1;

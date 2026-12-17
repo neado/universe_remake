@@ -9949,7 +9949,12 @@ export class ExploreScene {
       this._prevShipRingY = null;
     }
 
-    for (const item of this.animatedObjects) {
+    // A held observation changes only its actual render mode, not orbit,
+    // rotation, or atmospheric time. The main renderer still draws every frame.
+    const nativeFrameHold = this.nativeObservationHold?.dive === this.wonderDive
+      && this.wonderDive?.active && this.warpState === 'idle'
+      ? this.nativeObservationHold : null;
+    for (const item of nativeFrameHold ? [] : this.animatedObjects) {
       if (item.rotY) item.obj.rotation.y += item.rotY * dt;
       if (item.rotZ) item.obj.rotation.z += item.rotZ * dt;
       if (item.billboard) item.obj.quaternion.copy(this.camera.quaternion);
@@ -9966,7 +9971,7 @@ export class ExploreScene {
     }
 
     // 真实开普勒椭圆公转（行星绕恒星 + 伴生卫星绕母行星 + 动态昼夜光照 + 旗舰同步伴飞）
-    if (this.systemGroup.visible && this.orbitBodies.length > 0 && this.timeScale > 0) {
+    if (!nativeFrameHold && this.systemGroup.visible && this.orbitBodies.length > 0 && this.timeScale > 0) {
       const orbitDt = dt * this.timeScale;
       const lockedDelta = new THREE.Vector3();
       // Stopping N keeps its selected planet. During an arrival or a manual
@@ -10080,7 +10085,7 @@ export class ExploreScene {
     }
 
     // Phase D：每帧驱动活体动态大气（云层、地平线散射晕、磁极极光、地表云影）与时空凹陷网格
-    const elapsedNow = this.clock.elapsedTime || 0;
+    const elapsedNow = nativeFrameHold?.elapsed ?? (this.clock.elapsedTime || 0);
     if (this.systemGroup.visible && this.planetAtmoUpdaters?.length > 0) {
       const tmpSunDir = this._tmpAtmoSun || (this._tmpAtmoSun = new THREE.Vector3());
       for (let i = 0; i < this.planetAtmoUpdaters.length; i += 1) {
@@ -10368,7 +10373,7 @@ export class ExploreScene {
           desiredLook = pose.lookWorld;
           ringDiveUp = pose.camUpWorld;
           // Lock the last remaining roll lag only for paired, parked seasonal exposures.
-          if (pose.cloudRelief) this.camera.up.copy(pose.camUpWorld);
+          if (pose.cloudRelief || pose.oceanica) this.camera.up.copy(pose.camUpWorld);
           if (pose.heliosSpokes) this.camera.up.copy(pose.camUpWorld);
           if (pose.umbraRing && this.wonderDive.paused) this.camera.up.copy(pose.camUpWorld);
           if (pose.ashIsland) this.camera.up.copy(pose.camUpWorld);
@@ -10381,7 +10386,7 @@ export class ExploreScene {
           if (pose.mesaLights && this.wonderDive.paused) this.camera.up.copy(pose.camUpWorld);
           if (pose.dustFan) this.camera.up.copy(pose.camUpWorld);
           if (pose.twinTransit) this.camera.up.copy(pose.camUpWorld);
-          snapDive = this.wonderDive.mode === 'dyson-weave' || Boolean(this.wonderDive.paused) || pose.pilgrimComet === true || pose.hephaistos === true || pose.redSand === true || pose.olympusFlow === true || pose.outerAzure === true || pose.beltSurvey === true || pose.ironBasin === true || pose.cassiniAsh === true || pose.cloudRelief === true || pose.carinaPolar === true || pose.outerShape === true || pose.amberClouds === true || pose.dysonComet === true || pose.heliosSpokes === true || pose.umbraRing === true || pose.riftLake === true || pose.tidalOffset === true || pose.ashIsland === true || pose.binaryFront === true || pose.darkDeposit === true || pose.cryoVeil === true || pose.frostRebound === true || pose.slideRunout === true || pose.mareBreach === true || pose.mesaLights === true || pose.dustFan === true || pose.twinTransit === true;
+          snapDive = pose.oceanica === true || this.wonderDive.mode === 'dyson-weave' || Boolean(this.wonderDive.paused) || pose.pilgrimComet === true || pose.hephaistos === true || pose.redSand === true || pose.olympusFlow === true || pose.outerAzure === true || pose.beltSurvey === true || pose.ironBasin === true || pose.cassiniAsh === true || pose.cloudRelief === true || pose.carinaPolar === true || pose.outerShape === true || pose.amberClouds === true || pose.dysonComet === true || pose.heliosSpokes === true || pose.umbraRing === true || pose.riftLake === true || pose.tidalOffset === true || pose.ashIsland === true || pose.binaryFront === true || pose.darkDeposit === true || pose.cryoVeil === true || pose.frostRebound === true || pose.slideRunout === true || pose.mareBreach === true || pose.mesaLights === true || pose.dustFan === true || pose.twinTransit === true;
         }
         if (!this.wonderDive.paused && this.wonderDive.u >= 1.0) {
           // 场景跟随结束后彻底同步物理状态并平稳悬停在安全轨道，切回干净追尾视角，彻底根除卡住与闪烁
