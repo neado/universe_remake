@@ -7,6 +7,6 @@ T="$(realpath "${1:?empty directory}")"; deps="$(realpath "${2:?pinned node_modu
 test -z "$(ls -A "$T")"; test -f "$deps/esbuild/package.json"; test -f "$deps/three/package.json"
 git archive "$D" -- assets src package.json package-lock.json build-html.mjs tools/build-explore.mjs tools/bundle-observation-workers.mjs index.html explore.html | tar -xf - -C "$T"
 git archive "$S" -- src/celestial-observers/ori-comet docs/celestial/ori-comet/evidence/default-v3/coordination-entry.patch | tar -xf - -C "$T"
-cd "$T"; patch -p1 --batch --forward < docs/celestial/ori-comet/evidence/default-v3/coordination-entry.patch; ln -s $deps node_modules
+cd "$T"; patch -p1 --batch --forward < docs/celestial/ori-comet/evidence/default-v3/coordination-entry.patch; ln -s "$deps" node_modules
 node build-html.mjs && node tools/build-explore.mjs
 printf '%s  %s\n' 09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625 dist/atlas-drift.html 6fb39c3495cb796bc52d3fe07ea96a9b0a1700b5c8a12e3de33dcdc7566e328a dist/explore/atlas-explore.html | sha256sum -c -
