@@ -1,0 +1,18 @@
+diff --git a/src/celestial-observers/bh-belt/index.js b/src/celestial-observers/bh-belt/index.js
+index 5b4c2a8..01319e0 100644
+--- a/src/celestial-observers/bh-belt/index.js
++++ b/src/celestial-observers/bh-belt/index.js
+@@ -76,3 +76,3 @@ aside b { color:var(--gold); font-weight:500; }
+  * window, or storage changes. Explicit disposal never calls onExit. */
+-export function mountBhBelt(host,{onExit=()=>{}}={}) {
++export function mountBhBelt(host,{onExit=()=>{},native=false}={}) {
+   const previous=host.ownerDocument.activeElement;
+@@ -84,6 +84,6 @@ export function mountBhBelt(host,{onExit=()=>{}}={}) {
+     <header>
+-      <div><small class="tag">BH–BELT &nbsp; / &nbsp; TIDAL SURVEY</small><h1>${belt.name}</h1></div>
++      <div><small class="tag">BH–BELT &nbsp; / &nbsp; TIDAL SURVEY${native?' · 深空观测仪':''}</small><h1>${belt.name}</h1></div>
+       <div class="row">
+         <button type="button" id="info" aria-expanded="false" aria-controls="source">依据</button>
+-        <button type="button" id="exit">退出</button>
++        <button type="button" id="exit">${native?'返回巡礼':'退出'}</button>
+       </div>

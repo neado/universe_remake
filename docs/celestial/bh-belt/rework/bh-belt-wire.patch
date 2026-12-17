@@ -1,0 +1,48 @@
+diff --git a/src/explore/explore-app.js b/src/explore/explore-app.js
+index 217a51d..ee3b483 100644
+--- a/src/explore/explore-app.js
++++ b/src/explore/explore-app.js
+@@ -10,6 +10,7 @@ import { createTrappistObservation } from '../ui/trappist-observation.js';
+ import { createVelaObservation } from '../vela-observatory.js';
+ import { createCarinaObservation } from '../ui/carina-observation.js';
+ import { createCarinaLavaObservation } from '../ui/carina-lava-observation.js';
++import { bindTidalSurvey, isTidalSurveyTarget } from '../celestial-observers/bh-belt/native.js';
+ import { createGargantuaObservation } from '../ui/gargantua-observation.js';
+ import { createMillerClockObservation } from '../miller-clock-observatory.js';
+ import { createCygnusX1Observation } from '../cygnus-x1-observatory.js';
+@@ -618,6 +619,10 @@ function syncColonyPanel(st) {
+             colonyPanelOpen = false;
+             syncColonyPanel(scene.getStatus());
+           }
++          if (isTidalSurveyTarget(st.systemId, res?.id)) {
++            colonyPanelOpen = false;
++            syncColonyPanel(scene.getStatus());
++          }
+           if (res?.id === 'bh-outer-belt' && st.systemId === 'gargantua-bh') {
+             colonyPanelOpen = false;
+             syncColonyPanel(scene.getStatus());
+@@ -700,6 +705,9 @@ function syncColonyPanel(st) {
+           }
+         });
+         listEl.appendChild(btn);
++        if (isTidalSurveyTarget(st.systemId, item.id)) {
++          listEl.appendChild(tidalInstrument.guideButton(() => btn.click()));
++        }
+         if (item.id === 'kep-star' || (item.id === 'kep-22b' && activeCat === 'planets')) {
+           listEl.appendChild(item.id === 'kep-star' ? createKeplerObservation(resetFlightInput, 'kep-star') : createKeplerObservation(resetFlightInput));
+         }
+@@ -2401,12 +2409,13 @@ const skyPanel = bindSkyPanel(scene,{
+   },
+   photo:captureSightseeingPostcard,
+ });
++const tidalInstrument = bindTidalSurvey({ scene, resetFlight: resetFlightInput });
+ const session = bindAtlasSession({
+   host, ledger, ship: scene, audio: bridgeAudio, resetFlight: resetFlightInput,
+   stopTour: () => { autoTourScheduler.stop(); setSettingsPopoverOpen(false); },
+ });
+ function loop() {
+-  if (session.frame(input)) {
++  if (tidalInstrument.sync() || session.frame(input)) {
+     skyPanel.hide();
+     lastLoopPerfMs = performance.now();
+     requestAnimationFrame(loop);
