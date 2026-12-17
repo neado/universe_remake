@@ -1,0 +1,209 @@
+{
+  "route": "deep-approach:ori-moon",
+  "products": {
+    "atlas-drift.html": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625",
+    "explore/atlas-explore.html": "a714932587ff9fd0cf853beb19ebf83b56c7923c8894dc04b8e521cf49ddd879"
+  },
+  "frames": [
+    {
+      "file": "01-guide.png",
+      "caption": "正式 G 导览：在远古星门星系选择霜晶伴行卫星",
+      "sha256": "12c0520def157fa3bc5d8f482edc79d06b89f7993201e08d7f476ec8a06db599",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": false,
+        "id": null,
+        "sys": "ancient-gate",
+        "cam": "system",
+        "pos": {
+          "x": -4.8,
+          "y": -1.4,
+          "z": 25.5
+        },
+        "focus": "BODY"
+      }
+    },
+    {
+      "file": "02-approach.png",
+      "caption": "只选目标：新版台地与中央峰已在正常巡飞主景；东灯开启，对照面板关闭",
+      "sha256": "48b1c44b62b40bea694acd928aacb54e8cbe15215ed48eb1fa1c9c1609b419d1",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1812.1,
+          "y": 21.7,
+          "z": 694.8
+        },
+        "focus": "explore-canvas",
+        "effect": {
+          "mode": 0,
+          "mesh": true,
+          "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+          "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+          "phase": 0.07784516129032108,
+          "driverFov": 44,
+          "opticalCamera": null,
+          "grazingDeg": 19,
+          "lamp": [
+            0.3982036846231901,
+            0.081359338731475,
+            0.9136818284029141
+          ],
+          "westWallDirect": 0.5608,
+          "vertices": 74305,
+          "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+        }
+      }
+    },
+    {
+      "file": "03-entrance.png",
+      "caption": "东灯 10% · 巡飞入口全貌，斜视盆地及坑缘",
+      "sha256": "9aba6dbef3cf0653515a0195820b6d3ff5413b43ce89706a0940081e0a2f825e",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1809.8,
+          "y": 21.5,
+          "z": 697.7
+        },
+        "focus": "scrub",
+        "effect": {
+          "mode": 0,
+          "mesh": true,
+          "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+          "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+          "phase": 0.1,
+          "driverFov": 40,
+          "opticalCamera": {
+            "phase": 0.1,
+            "rangeR": 5.3567,
+            "center": [
+              1828.37279,
+              14.55146,
+              696.59263
+            ],
+            "pose": [
+              1812.406407,
+              19.977071,
+              693.515884,
+              -0.177239,
+              -0.746882,
+              -0.056003,
+              0.63845,
+              39
+            ]
+          },
+          "grazingDeg": 19,
+          "lamp": [
+            0.3982036846231901,
+            0.081359338731475,
+            0.9136818284029141
+          ],
+          "westWallDirect": 0.5608,
+          "vertices": 74305,
+          "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+        },
+        "optics": {
+          "phase": 0.1,
+          "rangeR": 5.3567,
+          "center": [
+            1828.37279,
+            14.55146,
+            696.59263
+          ],
+          "pose": [
+            1812.406407,
+            19.977071,
+            693.515884,
+            -0.177239,
+            -0.746882,
+            -0.056003,
+            0.63845,
+            39
+          ]
+        },
+        "shipCamera": [
+          1814.962306,
+          19.73861,
+          698.338368,
+          -0.171718,
+          -0.638109,
+          -0.055469,
+          0.7485,
+          40
+        ],
+        "lamp": [
+          0.3982036846231901,
+          0.081359338731475,
+          0.9136818284029141
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "entry": {
+      "active": true,
+      "id": "ori-moon",
+      "sys": "ancient-gate",
+      "cam": "cruise",
+      "pos": {
+        "x": 1822.9,
+        "y": 22.4,
+        "z": 682.9
+      },
+      "focus": "explore-canvas"
+    },
+    "coldDefaultNoSecondG": {
+      "mode": 0,
+      "mesh": true,
+      "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+      "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+      "phase": 0.015483870967741935,
+      "driverFov": 44,
+      "opticalCamera": null,
+      "grazingDeg": 19,
+      "lamp": [
+        0.3982036846231901,
+        0.081359338731475,
+        0.9136818284029141
+      ],
+      "westWallDirect": 0.5608,
+      "vertices": 74305,
+      "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+    },
+    "launchFocus": "compare"
+  },
+  "pageErrors": [],
+  "glErrors": [],
+  "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+  "browser": "138.0.7204.0"
+}
