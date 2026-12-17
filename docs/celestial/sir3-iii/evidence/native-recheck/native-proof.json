@@ -1,0 +1,172 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "sir3-iii",
+  "sourceCommit": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "255986568707e6eb8cb5ea0be8e7b855b3cb2527a1500f6ac8061b18868f85fc"
+    }
+  },
+  "routes": {
+    "atlas-orbit:sir3-iii": {
+      "kind": "native-instrument",
+      "entry": "星图导航搜 sir3-iii → Canis III → 轨道 → Canis III · 放射纹",
+      "exit": "Esc 和退出按钮两次，回到相同近轨",
+      "reset": "G 打开跃迁菜单（不占用原键），关闭后点击观测仪，机位 0 / 明暗模式复位",
+      "neighbor": "同母星 Canis II 近轨出现自己的入口，Canis III 按钮和 dialog 均不可见",
+      "focus": "两次均恢复至同一个观测入口按钮",
+      "report": {
+        "file": "replay.json",
+        "sha256": "93f2cb1cb7f6c1f01a1324270df3a28f4e658f0d8c80d7a2b2de2507ba31319c"
+      },
+      "change": {
+        "action": "同一撞击纹观测点点击「高程」，然后切回。只比较仪器内地貌。",
+        "channel": "instrument-renderer",
+        "before": "同机位切回明暗后，地貌测区相对原始明暗图差异为 0 像素",
+        "after": "高程模式相对原始明暗图变化 128338/128700 像素（任一通道 >8）"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "00-orbit.png",
+      "sha256": "de585136a1f587f47828961e4773587f0aede3c912a570647df7034dca3d0283",
+      "caption": "Canis III 近轨原生入口",
+      "route": "atlas-orbit:sir3-iii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "01-station.png",
+      "sha256": "1f006514aca7aade125a096ba663fb92a12cbd5d4a07e802d563c3bc1bb2ab06",
+      "caption": "宽环之下",
+      "route": "atlas-orbit:sir3-iii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "02-station.png",
+      "sha256": "9b7fe415ce428784a2c638c2483778d7b917d4472e1b96ae4d07020b3bbb539d",
+      "caption": "撞击留下的光纹",
+      "route": "atlas-orbit:sir3-iii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "10-relief.png",
+      "sha256": "98133e275915207ccc3bc5fe9020778b020f8dbde1b7cd20684818964ec296be",
+      "caption": "撞击纹同机位切换相对高程通道",
+      "route": "atlas-orbit:sir3-iii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "03-station.png",
+      "sha256": "e57811967db6311db0088af03fe0e837bf8436b353059cb1fccc012d4806f322",
+      "caption": "日界线上的双沟",
+      "route": "atlas-orbit:sir3-iii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "04-station.png",
+      "sha256": "2898581352ffe3fc643d191c4af0b1c5ccd158ec3d69ea06d4f9266c88eb6497",
+      "caption": "双坑间的鞍部",
+      "route": "atlas-orbit:sir3-iii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "05-station.png",
+      "sha256": "c35b0a11eb2960480b305b531204db5b5369ec07e2cbacb9f045147aef865a61",
+      "caption": "背光弯月",
+      "route": "atlas-orbit:sir3-iii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "06-station.png",
+      "sha256": "3fae33341870e2467bb89a498edf59b10d58c8053bb0c0e304ddc1f0f2284e20",
+      "caption": "极区斜照",
+      "route": "atlas-orbit:sir3-iii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "07-station.png",
+      "sha256": "c3895d9429af778f6a39e5a0d6cd19aea858debed1f455d87111e31d2ce9e1dd",
+      "caption": "凌越蓝巨行星",
+      "route": "atlas-orbit:sir3-iii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "08-station.png",
+      "sha256": "e6e5f7b3a05af50b1ae0dd9739bb36fd4a9e47b50cdd5c38d2c192c5f72129df",
+      "caption": "远侧盆地",
+      "route": "atlas-orbit:sir3-iii",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "bfb9bb6e645783e26ea1469c13678675f5f08ca485bf0ecbf4f89fc3c7c25967"
+  }
+}

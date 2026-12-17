@@ -1,0 +1,73 @@
+{
+  "sourceCommit": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "browser": "138.0.7204.0",
+  "viewport": [
+    1510,
+    926
+  ],
+  "entry": "星图导航搜 sir3-iii → Canis III → 轨道 → Canis III · 放射纹",
+  "exit": "Esc 和退出按钮两次，回到相同近轨",
+  "focus": "两次均恢复至同一个观测入口按钮",
+  "reset": "G 打开跃迁菜单（不占用原键），关闭后点击观测仪，机位 0 / 明暗模式复位",
+  "neighbor": "同母星 Canis II 近轨出现自己的入口，Canis III 按钮和 dialog 均不可见",
+  "frames": [
+    {
+      "file": "00-orbit.png",
+      "caption": "Canis III 近轨原生入口"
+    },
+    {
+      "file": "01-station.png",
+      "caption": "宽环之下"
+    },
+    {
+      "file": "02-station.png",
+      "caption": "撞击留下的光纹"
+    },
+    {
+      "file": "10-relief.png",
+      "caption": "撞击纹同机位切换相对高程通道"
+    },
+    {
+      "file": "03-station.png",
+      "caption": "日界线上的双沟"
+    },
+    {
+      "file": "04-station.png",
+      "caption": "双坑间的鞍部"
+    },
+    {
+      "file": "05-station.png",
+      "caption": "背光弯月"
+    },
+    {
+      "file": "06-station.png",
+      "caption": "极区斜照"
+    },
+    {
+      "file": "07-station.png",
+      "caption": "凌越蓝巨行星"
+    },
+    {
+      "file": "08-station.png",
+      "caption": "远侧盆地"
+    }
+  ],
+  "measurement": {
+    "regionPx": [
+      650,
+      270,
+      1040,
+      600
+    ],
+    "threshold": "any RGB channel absolute change >8/255",
+    "controlBefore": "02-station.png",
+    "controlAfter": "10-relief.png",
+    "roundtrip": "reset-control.png",
+    "reopened": "reopened-control.png",
+    "changedPixelsAfter": 128338,
+    "totalPixels": 128700,
+    "averageAbsoluteRGBChange": 62.174200984200986,
+    "revertedDifferentPixels": 0,
+    "reopenedDifferentPixels": 0
+  }
+}
