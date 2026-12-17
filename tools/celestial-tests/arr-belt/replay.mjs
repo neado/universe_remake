@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { execFileSync } from 'node:child_process';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { createRequire } from 'node:module';
 // Production-player replay adapted from the repo's Kepler ice-giant probe.
@@ -37,8 +36,8 @@ async function run(id) {
  }});
  const selector=act=>p.locator('[data-native-flight-action="'+act+'"]');
  const settled=()=>p.waitForTimeout(850);
- async function select(target) {
-   await p.keyboard.press('g');
+ async function select(target, catalogKey='g') {
+   await p.keyboard.press(catalogKey);
    await p.locator('button.colony-item[data-body-id="'+target+'"] strong').click();
    await p.waitForFunction(t=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId===t,target);
  }
@@ -81,12 +80,12 @@ async function run(id) {
   for (const phase of phases) {
    await setPhase(phase);
    const poseA=await scene(), before=await read();
-   const pathA=await shot(`${phase}-a`);
+   await shot(`${phase}-a`);
    await selector('compare').click();
    assert.equal(before.measured.exposedFaces,0);
    await settled();
    const poseB=await scene(), after=await read();
-   const pathB=await shot(`${phase}-b`);
+   await shot(`${phase}-b`);
    assert.notEqual(before.mode,after.mode);assert.equal(after.measured.exposedFaces,10);
    assert.equal(before.phase,after.phase);
    assert(before.camera?.length===8 && after.camera?.length===8,'record actual held camera');
@@ -154,7 +153,9 @@ async function run(id) {
   assert.equal(neighbor,suggestedNeighbor);
   assert(!nonTarget.route && nonTarget.status==='hidden');
   assert.equal(errors.length,0,errors.join('\n'));
-  await select(id);
+  // The ringed neighbor may place the ship in orbital mode. Plain G is
+  // then the documented escape burn; Shift+G opens the actual catalog.
+  await select(id,'Shift+g');
   await selector('launch').waitFor();
   await p.keyboard.press('g');
   await selector('compare').waitFor();

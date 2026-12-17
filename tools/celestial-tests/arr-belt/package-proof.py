@@ -37,7 +37,7 @@ for i,row in enumerate(trial['frames']):
             raw=im.convert('RGB');pair.append(np.asarray(raw.crop((x,y,x+w,y+h)),dtype=np.int16))
             if j!=2:imgs.append(raw.resize((478,299),Image.Resampling.LANCZOS))
         label={'rind':'intact ochre rind','section':'exposed clasts and vein','restored':'restored rind (noise control)'}[kind]
-        imrec=dict(**shot,caption=f"Rail {phase}% — site {17*(i+1)}: {label}",origin='game-capture',captureScope='viewport',route=route,build=build,viewport=[1280,800])
+        imrec=dict(**shot,caption=f"Rail {phase}%: {label}",origin='game-capture',captureScope='viewport',route=route,build=build,viewport=[1280,800])
         (frames if j<2 else ctrl).append(imrec)
     p,q,r=pair; mae=float(abs(p-q).mean());noise=float(abs(p-r).mean());delta=abs(p-q).max(axis=2)
     assert mae>20 and noise<3 and (delta>=12).sum()>2000
@@ -54,7 +54,7 @@ report=f'''# 实测：赭石小行星采矿带（飞行主景）
 实际入口：Explore 正式单文件游戏，以 ?system=arrakis-dune 选择星系，G 打开天体目录，点击赭石小行星采矿带，再按 G 打开实景观测。唯一登记路线：`{route}`。无组件页、参考图、调试路由或仪器帧。玩家拖动「巡飞机位」定格，再点击「切换实景对照」。观测器未暴露；可见改变来自渲染岩体的真实网格，不是 HUD 文字。
 
 - 同机位测量：每组 A→B→A 的相机 3 坐标、4 元数、FOV 和时间轴位置不变；真实绘制网格换成剖面，启用面数 0→10→0（全景模型总数，不代表十个同时在视口内）。岩体 ROI 原图左上角起 (135,170)，64×64 像素，避开按钮、星光、飞船；下表对照真实原图，黄色框仅叠在汇总图上。
-- 重开与焦点：每组结束连按 G 关闭再打开，实际回到风化壳。进入焦点 compare；Esc 离开并将焦点交回 explore-canvas。之后进入同星系 arr-desert，观察 HUD 已隐藏且无目标路由；从目录返回 arr-belt 重开为 0 个外露面，点击原生退出按钮再次回到游戏画布。
+- 重开与焦点：每组结束连按 G 关闭再打开，实际回到风化壳。进入焦点 compare；Esc 离开并将焦点交回 explore-canvas。之后进入同星系 arr-desert，观察 HUD 已隐藏且无目标路由；从邻居按 Shift+G 打开目录返回 arr-belt 重开为 0 个外露面，点击原生退出按钮再次回到游戏画布。
 - 运动：在 29% 机位释放定格后随原生轨迹前进，再定格比较真实相机；位置移动 {trial['railDelta']:.4f} 游戏单位（不是静止飞船的 getFlightVector）。Esc 后实按 {trial['manualKey'].upper()}，两次读取自由飞行位移 {np.linalg.norm(np.array(trial['manual1']['flight']['position'])-np.array(trial['manual0']['flight']['position'])):.4f} 游戏单位。浏览器 {trial['browser']}，记录到的页面异常：{len(trial['errors'])}。
 - 每行屏幕亮度表示编码后 Y' (0–255)，不是辐亮度或成分观测。MAE 为每像素每通道绝对差的均值。「变化」为至少一通道绝对变化 ≥12 的像素数。
 
@@ -65,7 +65,7 @@ for b in boxes:
     report+=f"| {b['phase']}% | [风化壳]({b['raw_before']}) | [角砾剖面]({b['raw_after']}) | {b['rind_mean_Y_code']:.3f} → {b['section_mean_Y_code']:.3f} | {b['Y_difference']:+.3f} | {b['RGB_MAE']:.3f} | {b['pixels_channel_delta_ge12']} | {b['restored_RGB_MAE']:.3f} |\n"
 report+='\n[原始运行记录](trial.json) · [固定 ROI 重算结果及四张回切控制图的哈希](paired-pixels.json) · [图注板](contact-sheet.jpg)\n'
 (dest/'report.md').write_text(report)
-routes={route:{'kind':'flight-scene','entry':'Native Explore Arrakis system → G catalog → exact arr-belt item → G → focus compare.','exit':'Esc ended dive, hid HUD, returned to canvas; also repeated using native exit button.','reset':'G close/reopen after each held pair reset mode to 0 and reactivated surface geometry.','neighbor':'Esc → G → arr-desert: HUD hidden and route empty. Return to arr-belt: exact route and 0 exposed faces.','focus':'Native compare on entry and reopen; explore-canvas after Escape and exit button.','report':obj('report.md'),'change':{'channel':'main-renderer','action':'Hold four actual native rail cameras; toggle the quarry button to swap surface mesh ends for modeled breccia caps.','before':0,'after':10,'unit':'visible section meshes across the field; per-camera RGB deltas in report.'}}}
+routes={route:{'kind':'flight-scene','entry':'Native Explore Arrakis system → G catalog → exact arr-belt item → G → focus compare.','exit':'Esc ended dive, hid HUD, returned to canvas; also repeated using native exit button.','reset':'G close/reopen after each held pair reset mode to 0 and reactivated surface geometry.','neighbor':'Esc → G → arr-desert: HUD hidden and route empty. Shift+G catalog → return to arr-belt: exact route and 0 exposed faces.','focus':'Native compare on entry and reopen; explore-canvas after Escape and exit button.','report':obj('report.md'),'change':{'channel':'main-renderer','action':'Hold four actual native rail cameras; toggle the quarry button to swap surface mesh ends for modeled breccia caps.','before':0,'after':10,'unit':'visible section meshes across the field; per-camera RGB deltas in report.'}}}
 manifest=dict(schema='ATLAS-NATIVE-PROOF v1',id='arr-belt',sourceCommit=source,build=build,products=products,routes=routes,frames=frames,sheet=obj('contact-sheet.jpg'),trial=samples,metrics=metrics)
 data('native-proof.json',manifest)
 idx=f'''# 赭石小行星采矿带：原生游戏实拍（飞行主景）
