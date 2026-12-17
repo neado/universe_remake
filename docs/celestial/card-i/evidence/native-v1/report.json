@@ -1,0 +1,1122 @@
+{
+  "id": "card-i",
+  "route": "atlas-orbit:card-i",
+  "sourceCommit": "d6d8fe77244d9e8c6c7292d507f08ce270b5c5bce1e69797d4f2c28aa5bb23c5",
+  "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "aeec4637c90fbff8db67dc863d7bbdd94b81e4d2dee4867fd47f3981a809990f"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "15e5054627e4abf3f915c257e7b26bc97f0f01154221613752cabfab914a41d1"
+    }
+  },
+  "kind": "native-instrument",
+  "browser": "138.0.7204.0",
+  "viewport": {
+    "width": 1240,
+    "height": 760
+  },
+  "dpr": 1,
+  "locale": "zh-CN",
+  "motion": "reduce",
+  "steps": [
+    {
+      "step": "map: Keel I",
+      "location": "船底座 · Carina 蓝巨星域 · Keel I",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "solar",
+      "available": [],
+      "focus": "BODY",
+      "warpOpen": false,
+      "panelOpen": false,
+      "inside": false,
+      "instrument": null
+    },
+    {
+      "step": "G target",
+      "id": "card-i",
+      "caption": "Argos I\nCarina d · 多环巨星 · 卫星\n跃迁近轨"
+    },
+    {
+      "step": "G arrived card-i",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "BODY",
+      "warpOpen": false,
+      "panelOpen": false,
+      "inside": false,
+      "instrument": null
+    },
+    {
+      "step": "orbit",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "BODY",
+      "warpOpen": false,
+      "panelOpen": false,
+      "inside": false,
+      "instrument": null
+    },
+    {
+      "step": "open",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "拖动旋转 Argos I，滚轮缩放，方向键切换机位",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "双环之间",
+        "phase": 56,
+        "reading": "56°",
+        "relief": "false",
+        "extent": "λ 345°  /  1.00×",
+        "angle": "01",
+        "canvas": true
+      }
+    },
+    {
+      "step": "ridge",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "拖动旋转 Argos I，滚轮缩放，方向键切换机位",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "双环之间",
+        "phase": 56,
+        "reading": "56°",
+        "relief": "false",
+        "extent": "λ 345°  /  1.00×",
+        "angle": "01",
+        "canvas": true
+      }
+    },
+    {
+      "step": "input barrier: g",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "拖动旋转 Argos I，滚轮缩放，方向键切换机位",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "双环之间",
+        "phase": 56,
+        "reading": "56°",
+        "relief": "false",
+        "extent": "λ 345°  /  1.00×",
+        "angle": "01",
+        "canvas": true
+      }
+    },
+    {
+      "step": "input barrier: v",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "拖动旋转 Argos I，滚轮缩放，方向键切换机位",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "双环之间",
+        "phase": 56,
+        "reading": "56°",
+        "relief": "false",
+        "extent": "λ 345°  /  1.00×",
+        "angle": "01",
+        "canvas": true
+      }
+    },
+    {
+      "step": "input barrier: x",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "拖动旋转 Argos I，滚轮缩放，方向键切换机位",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "双环之间",
+        "phase": 56,
+        "reading": "56°",
+        "relief": "false",
+        "extent": "λ 345°  /  1.00×",
+        "angle": "01",
+        "canvas": true
+      }
+    },
+    {
+      "step": "input barrier: 4",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "拖动旋转 Argos I，滚轮缩放，方向键切换机位",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "双环之间",
+        "phase": 56,
+        "reading": "56°",
+        "relief": "false",
+        "extent": "λ 345°  /  1.00×",
+        "angle": "01",
+        "canvas": true
+      }
+    },
+    {
+      "step": "input barrier: Shift+Tab",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "BUTTON",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "双环之间",
+        "phase": 56,
+        "reading": "56°",
+        "relief": "false",
+        "extent": "λ 345°  /  1.00×",
+        "angle": "01",
+        "canvas": false
+      }
+    },
+    {
+      "step": "input barrier: Tab",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "拖动旋转 Argos I，滚轮缩放，方向键切换机位",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "双环之间",
+        "phase": 56,
+        "reading": "56°",
+        "relief": "false",
+        "extent": "λ 345°  /  1.00×",
+        "angle": "01",
+        "canvas": true
+      }
+    },
+    {
+      "step": "edge",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "拖动旋转 Argos I，滚轮缩放，方向键切换机位",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "赤道侧影",
+        "phase": 85,
+        "reading": "85°",
+        "relief": "false",
+        "extent": "λ 076°  /  1.00×",
+        "angle": "02",
+        "canvas": true
+      }
+    },
+    {
+      "step": "turn",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "拖动旋转 Argos I，滚轮缩放，方向键切换机位",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "赤道侧影",
+        "phase": 85,
+        "reading": "85°",
+        "relief": "false",
+        "extent": "λ 102°  /  1.00×",
+        "angle": "02",
+        "canvas": true
+      }
+    },
+    {
+      "step": "reset pose",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "BUTTON",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "赤道侧影",
+        "phase": 85,
+        "reading": "85°",
+        "relief": "false",
+        "extent": "λ 076°  /  1.00×",
+        "angle": "02",
+        "canvas": false
+      }
+    },
+    {
+      "step": "polar",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "北极盆地",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "北极盆地",
+        "phase": 42,
+        "reading": "42°",
+        "relief": "false",
+        "extent": "λ 291°  /  1.00×",
+        "angle": "03",
+        "canvas": false
+      }
+    },
+    {
+      "step": "crater",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "撞击坑壁",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "撞击坑壁",
+        "phase": 83,
+        "reading": "83°",
+        "relief": "false",
+        "extent": "λ 345°  /  1.00×",
+        "angle": "04",
+        "canvas": false
+      }
+    },
+    {
+      "step": "zoom",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "撞击坑壁",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "撞击坑壁",
+        "phase": 83,
+        "reading": "83°",
+        "relief": "false",
+        "extent": "λ 345°  /  1.26×",
+        "angle": "04",
+        "canvas": false
+      }
+    },
+    {
+      "step": "dusk",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "掠过晨昏线",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "掠过晨昏线",
+        "phase": 123,
+        "reading": "123°",
+        "relief": "false",
+        "extent": "λ 164°  /  1.00×",
+        "angle": "05",
+        "canvas": false
+      }
+    },
+    {
+      "step": "noon",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "light",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "掠过晨昏线",
+        "phase": 0,
+        "reading": "0°",
+        "relief": "false",
+        "extent": "λ 164°  /  1.00×",
+        "angle": "05",
+        "canvas": false
+      }
+    },
+    {
+      "step": "height",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "虚拟高程",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "虚拟高程",
+        "phase": 61,
+        "reading": "61°",
+        "relief": "true",
+        "extent": "λ 255°  /  1.00×",
+        "angle": "06",
+        "canvas": false
+      }
+    },
+    {
+      "step": "stone",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "BUTTON",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "虚拟高程",
+        "phase": 61,
+        "reading": "61°",
+        "relief": "false",
+        "extent": "λ 255°  /  1.00×",
+        "angle": "06",
+        "canvas": false
+      }
+    },
+    {
+      "step": "transit",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "环前凌越",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "环前凌越",
+        "phase": 149,
+        "reading": "149°",
+        "relief": "false",
+        "extent": "λ 172°  /  1.00×",
+        "angle": "07",
+        "canvas": false
+      }
+    },
+    {
+      "step": "south",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "南侧远眺",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "南侧远眺",
+        "phase": 27,
+        "reading": "27°",
+        "relief": "false",
+        "extent": "λ 133°  /  1.00×",
+        "angle": "08",
+        "canvas": false
+      }
+    },
+    {
+      "step": "close: Esc",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "opener",
+      "warpOpen": false,
+      "panelOpen": false,
+      "inside": false,
+      "instrument": null
+    },
+    {
+      "step": "G target",
+      "id": "card-ii",
+      "caption": "Argos II\nCarina d · 多环巨星 · 卫星\n跃迁近轨"
+    },
+    {
+      "step": "G arrived card-ii",
+      "location": "Argos II 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-ii"
+      ],
+      "focus": "BODY",
+      "warpOpen": false,
+      "panelOpen": false,
+      "inside": false,
+      "instrument": null
+    },
+    {
+      "step": "G target",
+      "id": "card-i",
+      "caption": "Argos I\nCarina d · 多环巨星 · 卫星\n跃迁近轨"
+    },
+    {
+      "step": "G arrived card-i",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "BODY",
+      "warpOpen": false,
+      "panelOpen": false,
+      "inside": false,
+      "instrument": null
+    },
+    {
+      "step": "open",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "拖动旋转 Argos I，滚轮缩放，方向键切换机位",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "双环之间",
+        "phase": 56,
+        "reading": "56°",
+        "relief": "false",
+        "extent": "λ 345°  /  1.00×",
+        "angle": "01",
+        "canvas": true
+      }
+    },
+    {
+      "step": "toggle after G",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "BUTTON",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "双环之间",
+        "phase": 56,
+        "reading": "56°",
+        "relief": "true",
+        "extent": "λ 345°  /  1.00×",
+        "angle": "01",
+        "canvas": false
+      }
+    },
+    {
+      "step": "close: button",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-c",
+      "moon": "carc-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "opener",
+      "warpOpen": false,
+      "panelOpen": false,
+      "inside": false,
+      "instrument": null
+    },
+    {
+      "step": "X return",
+      "location": "船底座 · Carina 蓝巨星域 · Argos I",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "system": "carina",
+      "planet": "carina-d",
+      "moon": "card-i",
+      "mode": "solar",
+      "available": [],
+      "focus": "BODY",
+      "warpOpen": false,
+      "panelOpen": false,
+      "inside": false,
+      "instrument": null
+    },
+    {
+      "step": "return",
+      "location": "船底座 · Carina 蓝巨星域 · Argos I",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "system": "carina",
+      "planet": "carina-d",
+      "moon": "card-i",
+      "mode": "solar",
+      "available": [],
+      "focus": "BODY",
+      "warpOpen": false,
+      "panelOpen": false,
+      "inside": false,
+      "instrument": null
+    },
+    {
+      "step": "open",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-d",
+      "moon": "card-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "拖动旋转 Argos I，滚轮缩放，方向键切换机位",
+      "warpOpen": false,
+      "panelOpen": true,
+      "inside": true,
+      "instrument": {
+        "title": "双环之间",
+        "phase": 56,
+        "reading": "56°",
+        "relief": "false",
+        "extent": "λ 345°  /  1.00×",
+        "angle": "01",
+        "canvas": true
+      }
+    },
+    {
+      "step": "close: host",
+      "location": "Argos I 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "system": "carina",
+      "planet": "carina-d",
+      "moon": "card-i",
+      "mode": "orbit",
+      "available": [
+        "card-i"
+      ],
+      "focus": "opener",
+      "warpOpen": false,
+      "panelOpen": false,
+      "inside": false,
+      "instrument": null
+    },
+    {
+      "step": "X return",
+      "location": "船底座 · Carina 蓝巨星域 · Argos I",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "system": "carina",
+      "planet": "carina-d",
+      "moon": "card-i",
+      "mode": "solar",
+      "available": [],
+      "focus": "BODY",
+      "warpOpen": false,
+      "panelOpen": false,
+      "inside": false,
+      "instrument": null
+    }
+  ],
+  "errors": [],
+  "canvas": {
+    "x": 0,
+    "y": 36,
+    "width": 1240,
+    "height": 724
+  },
+  "frames": [
+    {
+      "file": "01-orbit.png",
+      "sha256": "d6ae2785e2479cd5b66dfee6db265ec420006ada5dddd29211e2db36b58a822d",
+      "caption": "近轨入口 · 从 Keel I 经 G 跃迁至 Argos I",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "02-ridge.png",
+      "sha256": "7b2f588409b5b2eeef3cdca9e6bb82a210082f0d00396b0f0c03b8d12c575c8e",
+      "caption": "01 双环之间 · 赤道脊与母星环，56°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "03-edge.png",
+      "sha256": "b9583059fb4abd554d36c5c93e3d85311c74602308a7d558f80a2f4a6131a01e",
+      "caption": "02 赤道侧影 · 脊缘与坑壁，85°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "04-turn.png",
+      "sha256": "7d0c240b9e61db97b7c7bdb3fb3ac0b0e61c9713eca31aec331da60c24f36bf0",
+      "caption": "02 拖转 · 保持相位角，脊线投影改变",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "05-polar.png",
+      "sha256": "17b6f5b149cb2c8ad009c292c7e5ed2db5f544744bfd365dd39da447babdba8c",
+      "caption": "03 北极盆地 · 高纬度坑群，42°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "06-crater.png",
+      "sha256": "25a32cfe8e05dd2476431b6991c97c6d2bc7a23680f9529a36ae257cf50140ce",
+      "caption": "04 撞击坑壁 · 近景原倍率，83°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "07-zoom.png",
+      "sha256": "3e12e07f46a40b513f63680367ef096f0271690d277b7de4e9dd6bcc54dd2416",
+      "caption": "04 滚轮推进 · 同一组坑壁放大至 1.26×",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "08-dusk.png",
+      "sha256": "0e1969989022497ae832b93de92849cc93b2c90d76e45c0df22b420882ec370b",
+      "caption": "05 掠过晨昏线 · 原始相位 123°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "09-noon.png",
+      "sha256": "e9aeaa64cda0cb983efc473cff1a0c0756f17891c4861422b46743fbf7b040e2",
+      "caption": "05 滑块 Home · 同机位正照 0°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "10-height.png",
+      "sha256": "feae317202c18e2b0b081ffb1d9075ec3130d38ae512be10a65e95373307ecf6",
+      "caption": "06 高程开 · 青橙表示相对地势，61°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "11-stone.png",
+      "sha256": "98090b39f994efd63437af512c3f336d4f552cf50c4b2fea81dd46fbf5b8d5c3",
+      "caption": "06 高程关 · 同机位同相位的原材质",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "12-transit.png",
+      "sha256": "11314fa906330ccf550873160a367bfb511dcf7a2ade5451f6813c1552684929",
+      "caption": "07 环前凌越 · 前景暗月与背景环隙，149°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "13-south.png",
+      "sha256": "fbfe1a798e1b37e1b2fd1fe813f7eae1840c5999d796201b30bc28490ca21284",
+      "caption": "08 南侧远眺 · 南半球长脊，27°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "14-return.png",
+      "sha256": "b4eea5f84e6b669b6a0f0783ede2ee251eb27aa01398e52734e550425049e926",
+      "caption": "X 返回星图 · Carina d 与 Argos I 保持选中",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "effect": "drag",
+      "viewportRectXYXY": [
+        707,
+        289,
+        955,
+        463
+      ],
+      "before": {
+        "file": "03-edge.png",
+        "rgbSha256": "494742ad4b8a9013ef3a517fca8fa502f325c89a2c92bf2956f70def0bd7ed3f",
+        "meanRGB": [
+          90.5098,
+          79.8707,
+          116.6782
+        ],
+        "luma709": 84.7901
+      },
+      "after": {
+        "file": "04-turn.png",
+        "rgbSha256": "85e350a154c8fe1df60679b29229288100f301b83325dff259936c5250cc0cf5",
+        "meanRGB": [
+          94.0192,
+          82.9556,
+          123.4996
+        ],
+        "luma709": 88.235
+      },
+      "meanAbsoluteRGB": 39.5319,
+      "pixels": 43152,
+      "pixelsMaxChannelDeltaAtLeast8": 38298,
+      "changedPercent": 88.751
+    },
+    {
+      "effect": "wheel",
+      "viewportRectXYXY": [
+        744,
+        297,
+        992,
+        470
+      ],
+      "before": {
+        "file": "06-crater.png",
+        "rgbSha256": "0d6b0133c4f4dc988983da8b2e01d0b1e5f83260e323f17291450348d07e2556",
+        "meanRGB": [
+          180.8618,
+          160.6688,
+          213.6661
+        ],
+        "luma709": 168.7883
+      },
+      "after": {
+        "file": "07-zoom.png",
+        "rgbSha256": "d2697b11fd0c40649f6b6038b566799ece68f5a767f7ea0946f52882d9b53f3d",
+        "meanRGB": [
+          167.8852,
+          149.1194,
+          201.9077
+        ],
+        "luma709": 156.9203
+      },
+      "meanAbsoluteRGB": 32.9231,
+      "pixels": 42904,
+      "pixelsMaxChannelDeltaAtLeast8": 37364,
+      "changedPercent": 87.087
+    },
+    {
+      "effect": "phase",
+      "viewportRectXYXY": [
+        694,
+        297,
+        967,
+        470
+      ],
+      "before": {
+        "file": "08-dusk.png",
+        "rgbSha256": "1677542c36d1b5d42adecef6bc909ae97d64b7fb2ffabfd13438bcae9026a0f4",
+        "meanRGB": [
+          36.277,
+          32.3345,
+          63.7928
+        ],
+        "luma709": 35.444
+      },
+      "after": {
+        "file": "09-noon.png",
+        "rgbSha256": "fc637f3c6137f0fba76fc961846ecffd166e786549a17b7d7ae26f67ea452023",
+        "meanRGB": [
+          229.3336,
+          204.3933,
+          248.5681
+        ],
+        "luma709": 212.885
+      },
+      "meanAbsoluteRGB": 183.3171,
+      "pixels": 47229,
+      "pixelsMaxChannelDeltaAtLeast8": 47192,
+      "changedPercent": 99.922
+    },
+    {
+      "effect": "elevation",
+      "viewportRectXYXY": [
+        682,
+        282,
+        930,
+        478
+      ],
+      "before": {
+        "file": "10-height.png",
+        "rgbSha256": "8056b960bed4b1ee07ee87275af567e6289ae159f80b98f70a67f82053e902a8",
+        "meanRGB": [
+          38.8845,
+          103.8939,
+          116.9573
+        ],
+        "luma709": 91.0161
+      },
+      "after": {
+        "file": "11-stone.png",
+        "rgbSha256": "eba1d64e88580963c56bfff7ad753c72fb5d5ff0bcf88b1b96bcd45b76ce8ffe",
+        "meanRGB": [
+          143.3227,
+          126.2967,
+          176.7684
+        ],
+        "luma709": 133.5605
+      },
+      "meanAbsoluteRGB": 66.1304,
+      "pixels": 48608,
+      "pixelsMaxChannelDeltaAtLeast8": 48608,
+      "changedPercent": 100.0
+    }
+  ],
+  "method": "Viewport PNGs, sRGB 8-bit RGB row-major order, left/top included, right/bottom excluded; luma709 = .2126 R + .7152 G + .0722 B in code values; changed when max(abs(deltaRGB)) >= 8. No annotation in original frames."
+}

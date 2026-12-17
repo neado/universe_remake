@@ -1,0 +1,250 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "card-iii",
+  "sourceCommit": "d6d8fe77244d9e8c6c7292d507f08ce270b5c5bce1e69797d4f2c28aa5bb23c5",
+  "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "aeec4637c90fbff8db67dc863d7bbdd94b81e4d2dee4867fd47f3981a809990f"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "15e5054627e4abf3f915c257e7b26bc97f0f01154221613752cabfab914a41d1"
+    }
+  },
+  "routes": {
+    "atlas-orbit:card-iii": {
+      "kind": "native-instrument",
+      "entry": "atlas-drift.html → 导航 card-iii → Argos III / Carina d → 4 近轨 → V 追尾 → 点击 Argos III · 晨昏线与射纹",
+      "exit": "科学说明 Esc 仅收起说明；滑杆 X 退出到原追尾近轨，X 恢复目录；重开后分别测试退出观测按钮及 Esc",
+      "reset": "目录 G → Argos III，及邻星 G → Argos III，重新打开时均为星环升起、光影 12°、4.70 ×，环星区像素摘要与首次一致",
+      "neighbor": "G → Argos II：近轨、母星 carina-d、卫星 card-ii；只有 card-ii 入口，无 card-iii 入口或仪器残留；再 G 回 card-iii",
+      "focus": "三次打开焦点均在仪器 main；按 6 禁用滑杆时焦点回 main；三次关闭均回原生 card-iii 启动按钮",
+      "report": {
+        "file": "instrument.json",
+        "sha256": "1878e5a0e57a88db66a2684c5a4beb289d98ed3672d29d20bd8c3659a56523af"
+      },
+      "change": {
+        "action": "图 07 → 08：破晓坑心同机位光角滑杆 7° → 45°；以下为影长/杆高读数，仪器图像实测见 comparisons[3]",
+        "channel": "instrument-renderer",
+        "before": "8.14 ×",
+        "after": "1.00 ×"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-ringrise-a.png",
+      "sha256": "fb37c015a77c54d297a90a31ca172e3259f79f527c287abfdecf6b3fd87021dd",
+      "caption": "星环升起 · 环巨星与投影 · 光影 12° 4.70 ×",
+      "route": "atlas-orbit:card-iii",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "02-ringrise-b.png",
+      "sha256": "22e92610dd0b1786c33396e07436483da22d5fb8d071be4a5e3376aa683042d6",
+      "caption": "星环升起 · 环巨星与投影 · 光影 55° 0.70 ×",
+      "route": "atlas-orbit:card-iii",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "03-rays-a.png",
+      "sha256": "63e3e3a9d3a98f18c8607f30fcf7f2152ea3bff57a40892a77508b76b7c07db8",
+      "caption": "白羽辐射纹 · 整盘射纹 · 光影 64° 0.49 ×",
+      "route": "atlas-orbit:card-iii",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "04-rays-b.png",
+      "sha256": "05c5587670be62ccf427fce269222d47096b749614b497565fbd9bb19ac4a2bf",
+      "caption": "白羽辐射纹 · 整盘射纹 · 反照率",
+      "route": "atlas-orbit:card-iii",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "05-limb-a.png",
+      "sha256": "321f5cee0218250f6aebec587184b5a0cdc90880af801ff462fac4cf5bd99c68",
+      "caption": "夜侧薄弧 · 右缘明暗界 · 光影 -38° 夜侧",
+      "route": "atlas-orbit:card-iii",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "06-limb-b.png",
+      "sha256": "aa6b4f91e640de99382474bcf66662dcaaf21a5ce654f4120b5d21ca7f6296d7",
+      "caption": "夜侧薄弧 · 右缘明暗界 · 光影 15° 3.73 ×",
+      "route": "atlas-orbit:card-iii",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "07-sunrise-a.png",
+      "sha256": "bde4c70cf88c11deed1cc8c623e4c50db563f05d0408d61fb1cd579147995569",
+      "caption": "破晓坑心 · 中央峰与坑底 · 光影 7° 8.14 ×",
+      "route": "atlas-orbit:card-iii",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "08-sunrise-b.png",
+      "sha256": "42b378993aa082e5e29e5b29579500ecf04f8a73aed9a16d537b11f97aee5e7d",
+      "caption": "破晓坑心 · 中央峰与坑底 · 光影 45° 1.00 ×",
+      "route": "atlas-orbit:card-iii",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "09-pair-a.png",
+      "sha256": "d07ccc4b8a60807e9e8c04881d323932f830ef01ce2735ab13ee4ffce29477e6",
+      "caption": "双生环壁 · 交叠坑缘 · 光影 25° 2.14 ×",
+      "route": "atlas-orbit:card-iii",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "10-pair-b.png",
+      "sha256": "95ae32b84205226abf33d6c702a5f3f161e6a1c6f18a2bf2867bfce08a59fe02",
+      "caption": "双生环壁 · 交叠坑缘 · 等高线 25° 2.14 ×",
+      "route": "atlas-orbit:card-iii",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "11-plume-a.png",
+      "sha256": "ce32c81a11eca4f7d3527a4fad7724ba6f180f01513bb2763a24b8679f24c281",
+      "caption": "溅射物图谱 · 辐射纹与坑壁 · 反照率",
+      "route": "atlas-orbit:card-iii",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "12-plume-b.png",
+      "sha256": "ea7a12cad646820ad315c419ca64811b57d1d1292f020ca924942aab112a6695",
+      "caption": "溅射物图谱 · 辐射纹与坑壁 · 光影 45° 1.00 ×",
+      "route": "atlas-orbit:card-iii",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "13-relief-a.png",
+      "sha256": "254ce1fa1ba390996ed4d809012457cd3b1fdee88330c355975c6f827781de46",
+      "caption": "沉降盆地 · 低地与环壁 · 等高线 18° 3.08 ×",
+      "route": "atlas-orbit:card-iii",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "14-relief-b.png",
+      "sha256": "9bedcfd10f8ceddb257043757dc91fa40989e04a3b05824733f9e8f38bdce772",
+      "caption": "沉降盆地 · 低地与环壁 · 光影 18° 3.08 ×",
+      "route": "atlas-orbit:card-iii",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "15-far-a.png",
+      "sha256": "e2680b293f385653bce59e0e8e3b16e70b7f8ee47df55d4ff38548e57e51e4a0",
+      "caption": "背面残照 · 背面高原 · 光影 3° 19.08 ×",
+      "route": "atlas-orbit:card-iii",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "16-far-b.png",
+      "sha256": "d24162fb6030077dd6147a44a6c3a554c13f14dc51ce7f6abfc3ce2604a4e013",
+      "caption": "背面残照 · 背面高原 · 光影 60° 0.58 ×",
+      "route": "atlas-orbit:card-iii",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.png",
+    "sha256": "e3e4703f09d27c6eaa5c06793d9253d753d7f58f8f8d8403eed72cb8242c6d01"
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "carc-i",
+  "sourceCommit": "d6d8fe77244d9e8c6c7292d507f08ce270b5c5bce1e69797d4f2c28aa5bb23c5",
+  "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "aeec4637c90fbff8db67dc863d7bbdd94b81e4d2dee4867fd47f3981a809990f"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "15e5054627e4abf3f915c257e7b26bc97f0f01154221613752cabfab914a41d1"
+    }
+  },
+  "routes": {
+    "atlas-orbit:carc-i": {
+      "kind": "native-instrument",
+      "report": {
+        "file": "trial.json",
+        "sha256": "4b690f39a764e77f297c21f7d70f34023f9df472679a7c0e88dfa8eb9d3ecd38"
+      },
+      "entry": "原版 atlas-drift.html → 搜索 carc-i → Keel I · Carina c → 轨道 → 近轨专属入口。进入时画布聚焦，机位 01。",
+      "exit": "Esc 先关科学说明再退出；另验退出观测、返回近轨、V 切追尾、X 还原母星与卫星选择、4 重入和再次 X。",
+      "reset": "Enter 重开及 G 邻星往返重开，均为 01 伴星同框：30° / 145° / 可见光。读值、机位与默认 ROI 像素复核见 trial.json。",
+      "neighbor": "G 当前 carc-i → care-i (Keel Ice) 无 carc-i 入口或弹窗 → G carc-i，核对唯一入口及返回目标。",
+      "focus": "首次和重开均聚焦仪器画布。帮助 Esc 还焦说明按钮；三条退出路径均还焦近轨专属入口。仪器内 V/X/G/斜杠未穿透。",
+      "change": {
+        "channel": "instrument-renderer",
+        "action": "05/06 中央峰仰角 7° → 45°，同坑底 ROI 的平均 Y8；另见 13/14 方位 220° → 40°，橙色占比 96.3656% → 0%。",
+        "before": 15.288,
+        "after": 112.2007
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-orbit-a.png",
+      "sha256": "ade8fc602604e99ff2865b1ad631d8f98278f0956868185adbb170c22dd73e7b",
+      "caption": "伴星同框 · 仰角30°（操作前）",
+      "route": "atlas-orbit:carc-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1360,
+        840
+      ]
+    },
+    {
+      "file": "frames/02-orbit-b.png",
+      "sha256": "5b7283d7d9a9d82b0237ef4889c37988facc1acdf0de2f84e3e907b5cac99097",
+      "caption": "伴星同框 · 仰角0°（晨昏线横移）",
+      "route": "atlas-orbit:carc-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1360,
+        840
+      ]
+    },
+    {
+      "file": "frames/03-rim-a.png",
+      "sha256": "4463b3babfdb7f2169ab6a4b8c89b3c6bdf3b2b70043619f0ac7180dfc8bb5f8",
+      "caption": "月缘 · 仰角8°（操作前）",
+      "route": "atlas-orbit:carc-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1360,
+        840
+      ]
+    },
+    {
+      "file": "frames/04-rim-b.png",
+      "sha256": "310a6ef4eaf1abee6695a2392befe208f9d4d7f5554d2f70a6b2306bff756da5",
+      "caption": "月缘 · 仰角35°（坑缘受光）",
+      "route": "atlas-orbit:carc-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1360,
+        840
+      ]
+    },
+    {
+      "file": "frames/05-summit-a.png",
+      "sha256": "e4df9ecd9efe1ce57b8cf8115f60039b75420e79a57ad9d8fb1c0712efae52e2",
+      "caption": "中央峰 · 仰角7°（操作前）",
+      "route": "atlas-orbit:carc-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1360,
+        840
+      ]
+    },
+    {
+      "file": "frames/06-summit-b.png",
+      "sha256": "7f5b04896c9f93181de492361fb77b8d023aeb765c8d34e72c20174a98f8fd20",
+      "caption": "中央峰 · 仰角45°（坑底投影退去）",
+      "route": "atlas-orbit:carc-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1360,
+        840
+      ]
+    },
+    {
+      "file": "frames/07-rays-a.png",
+      "sha256": "67793f7557ee9cac55ddb68a840e22cce30ff87be13f99db044cc133f5154c57",
+      "caption": "溅射纹 · 仰角72°（操作前）",
+      "route": "atlas-orbit:carc-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1360,
+        840
+      ]
+    },
+    {
+      "file": "frames/08-rays-b.png",
+      "sha256": "f4dd92d611c8bf69fcbdd45a47cc167a4330ba2694745ae991b07814058ee775",
+      "caption": "溅射纹 · 仰角8°（反照与投影对照）",
+      "route": "atlas-orbit:carc-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1360,
+        840
+      ]
+    },
+    {
+      "file": "frames/09-contours-a.png",
+      "sha256": "3bad49dcee7a44544f0fa136619a548c4167f869acaa10299842e2908155c977",
+      "caption": "南部高程 · 相对高程（操作前）",
+      "route": "atlas-orbit:carc-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1360,
+        840
+      ]
+    },
+    {
+      "file": "frames/10-contours-b.png",
+      "sha256": "24ea0c44dfd11a145a9d3b05a3e5b55b53920d98ec180fdb7dba4c0fa3b30bab",
+      "caption": "南部高程 · 可见光（伪彩与可见光）",
+      "route": "atlas-orbit:carc-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1360,
+        840
+      ]
+    },
+    {
+      "file": "frames/11-chain-a.png",
+      "sha256": "c0f97132d4870cdf4bade6e0fd5187f97de102416c96b308dd3c44a0faf7f737",
+      "caption": "串坑带 · 仰角15°（操作前）",
+      "route": "atlas-orbit:carc-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1360,
+        840
+      ]
+    },
+    {
+      "file": "frames/12-chain-b.png",
+      "sha256": "8025c8d69221ca2e19acb2cac172791c159bdf9093d3a8b8cadc99e7ec1f112d",
+      "caption": "串坑带 · 仰角50°（相邻坑壁投影）",
+      "route": "atlas-orbit:carc-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1360,
+        840
+      ]
+    },
+    {
+      "file": "frames/13-polar-a.png",
+      "sha256": "4251e85434cbdcf5d809483fab6ba884a5988f20f48845fa285fa9cb27e07815",
+      "caption": "极区阴影 · 方位220°（操作前）",
+      "route": "atlas-orbit:carc-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1360,
+        840
+      ]
+    },
+    {
+      "file": "frames/14-polar-b.png",
+      "sha256": "79e21f8b4a0728ed461e4e4939d2eb54e9228b653f98e4f150e69ce6f7aba03d",
+      "caption": "极区阴影 · 方位40°（反转直射方向）",
+      "route": "atlas-orbit:carc-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1360,
+        840
+      ]
+    },
+    {
+      "file": "frames/15-sliver-a.png",
+      "sha256": "5597470cf37c07e4ca54ecfc4fe7bf081e6692ed6c524606f63946ecdf81927d",
+      "caption": "夜侧回望 · 仰角-28°（操作前）",
+      "route": "atlas-orbit:carc-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1360,
+        840
+      ]
+    },
+    {
+      "file": "frames/16-sliver-b.png",
+      "sha256": "c41e67bb5414faf4162dafac1c52324dc84859c563c8ea49d70f80909b6f0adf",
+      "caption": "夜侧回望 · 仰角6°（重新受光）",
+      "route": "atlas-orbit:carc-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1360,
+        840
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact.png",
+    "sha256": "ef888eae3b2ebe7b932b6a230c908cc20894e345e67bd6d85c00c5439b07f7e8"
+  }
+}

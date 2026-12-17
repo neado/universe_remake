@@ -1,0 +1,250 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "vegad-i",
+  "sourceCommit": "d6d8fe77244d9e8c6c7292d507f08ce270b5c5bce1e69797d4f2c28aa5bb23c5",
+  "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "aeec4637c90fbff8db67dc863d7bbdd94b81e4d2dee4867fd47f3981a809990f"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "15e5054627e4abf3f915c257e7b26bc97f0f01154221613752cabfab914a41d1"
+    }
+  },
+  "routes": {
+    "atlas-orbit:vegad-i": {
+      "kind": "native-instrument",
+      "entry": "Atlas → 星图 → / 搜索 Vega-D1 → 4 → Vega-D1 相角与陨坑；X 后 G 再选 vegad-i。",
+      "exit": "Esc、退出观测、返回近轨分别退至 Vega-D1，V 可切星舰追尾，X 回织女星系，卫星仍选中。",
+      "reset": "Enter 与 G 重开均回伴月初升、52°、1.0×、00 / 08；对照重测 08 → 07。",
+      "neighbor": "G → Vega-D2：只显示 vegad-ii 入口；G → Vega-D1 只显示 vegad-i，重进无旧状态。",
+      "focus": "开窗聚焦画布；说明 Esc 不关仪器；G/X/V/斜杠不穿透；三种退出均恢复发起按钮焦点。",
+      "report": {
+        "file": "trial.json",
+        "sha256": "d469c7bfc5e6c35f3ff27340659e98f9e794adffd7541817699e7e6833611dfb"
+      },
+      "change": {
+        "action": "针晷环谷 79° → 39°：中央峰影区的屏幕平均 Y（04-A / 04-B）",
+        "channel": "instrument-renderer",
+        "before": 21.7983,
+        "after": 89.9438
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-A.png",
+      "sha256": "5b99c60a74d1d00e0bd34c5518769825a34733ea9806da272c51b06bcbcef1dd",
+      "caption": "伴月初升 · 明暗线 · A 52° / 受光 81%",
+      "route": "atlas-orbit:vegad-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "01-B.png",
+      "sha256": "731fad8270905a6c4524799015fc877d81635e0867ffa6ff8b19ff63a8aad7fe",
+      "caption": "伴月初升 · 明暗线 · B 105° / 受光 37%",
+      "route": "atlas-orbit:vegad-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "02-A.png",
+      "sha256": "d7b7a400d0556d384f9f894567f9b68871459ed70bc988e5bab3a448184a0071",
+      "caption": "散羽坑 · 放射纹及峰 · A 25° / 受光 95%",
+      "route": "atlas-orbit:vegad-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "02-B.png",
+      "sha256": "916a910cc35519e446a416ce3a8810989b30b49b6203cc6a40e3f7acf602f76c",
+      "caption": "散羽坑 · 放射纹及峰 · B 65° / 受光 71%",
+      "route": "atlas-orbit:vegad-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "03-A.png",
+      "sha256": "7f3af4307cba11bdae8106d61b7b1601110ec60e6b4cfd61e1e1daf0c1bbdcbc",
+      "caption": "双生洼地 · 重叠坑缘 · A 67° / 受光 70%",
+      "route": "atlas-orbit:vegad-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "03-B.png",
+      "sha256": "9423425bd16eeefedeaa64bbba5474a91fd489a3a9749628e187f1c3c0db0a85",
+      "caption": "双生洼地 · 重叠坑缘 · B 27° / 受光 95%",
+      "route": "atlas-orbit:vegad-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "04-A.png",
+      "sha256": "474a0972857113fbbb5d82b51b553893771d490b6c990e1a54ed3ae8cb203df0",
+      "caption": "针晷环谷 · 中央峰长影 · A 79° / 受光 60%",
+      "route": "atlas-orbit:vegad-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "04-B.png",
+      "sha256": "31cd800cab63be7494761c26a2beb49cc679e5e89496b4389dd6a107927094e8",
+      "caption": "针晷环谷 · 中央峰长影 · B 39° / 受光 89%",
+      "route": "atlas-orbit:vegad-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "05-A.png",
+      "sha256": "034e26baf18ed07258f1d5fd3623e82a285800282dbffea35b20e78e4f4e6b82",
+      "caption": "极冠坑群 · 高纬坑壁 · A 59° / 受光 76%",
+      "route": "atlas-orbit:vegad-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "05-B.png",
+      "sha256": "4827b9b1c1b4836fc3e55af1d09d968d63bcc1776595ed423080032c3b6ddb2d",
+      "caption": "极冠坑群 · 高纬坑壁 · B 19° / 受光 97%",
+      "route": "atlas-orbit:vegad-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "06-A.png",
+      "sha256": "ff98e4385999b59eae9dd2c0485b76986923f5f9173a4be9663908c6f3843dd8",
+      "caption": "琥珀盆地 · 盆底与高地 · A 40° / 受光 88%",
+      "route": "atlas-orbit:vegad-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "06-B.png",
+      "sha256": "68de7db662ffe470a59fd3e4b4c3ff835b9a69bdd68f9c3229074b78d37ee8cc",
+      "caption": "琥珀盆地 · 盆底与高地 · B 80° / 受光 59%",
+      "route": "atlas-orbit:vegad-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "07-A.png",
+      "sha256": "b5841371adde5a555d32dfccf4d9bf24920d9b20223f573f1d3d66b8f6a5bdfd",
+      "caption": "七珠列坑 · 弧形列坑 · A 63° / 受光 73%",
+      "route": "atlas-orbit:vegad-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "07-B.png",
+      "sha256": "54f26a6f2ea3c5118d9ea6783a444a056a42512320e41465c5f54fb025159268",
+      "caption": "七珠列坑 · 弧形列坑 · B 23° / 受光 96%",
+      "route": "atlas-orbit:vegad-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "08-A.png",
+      "sha256": "d9cf6fb982fb0e5808b9a6f4db40703a48ca0b5920e3ba15632e87536c524136",
+      "caption": "背光掠过 · 亮弧与暗面 · A 143° / 受光 10%",
+      "route": "atlas-orbit:vegad-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "08-B.png",
+      "sha256": "ddb8ebb0df66c0db854e014a48363853372350d07a4a6a345349744281465896",
+      "caption": "背光掠过 · 亮弧与暗面 · B 73° / 受光 65%",
+      "route": "atlas-orbit:vegad-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "sheet.jpg",
+    "sha256": "cef6342729c92ea7e70bd3d85436351571b5f6073841637fe0b8fb6e40bc5241"
+  }
+}

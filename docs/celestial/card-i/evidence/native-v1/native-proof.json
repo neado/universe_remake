@@ -1,0 +1,224 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "card-i",
+  "sourceCommit": "d6d8fe77244d9e8c6c7292d507f08ce270b5c5bce1e69797d4f2c28aa5bb23c5",
+  "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "aeec4637c90fbff8db67dc863d7bbdd94b81e4d2dee4867fd47f3981a809990f"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "15e5054627e4abf3f915c257e7b26bc97f0f01154221613752cabfab914a41d1"
+    }
+  },
+  "routes": {
+    "atlas-orbit:card-i": {
+      "kind": "native-instrument",
+      "entry": "星图 → / 检索 Keel I → G 精确选择 Argos I → 近轨观测按钮 → 01 双环之间。",
+      "exit": "Esc、退出观测与返回近轨按钮均回 Argos I 近轨；X 退回 Carina d / Argos I。再按 4 可复入。",
+      "reset": "08 退出后 G 到 Argos II 再 G 回 Argos I，重开 01、56°、高程关、345° / 1.00×。4 再入同样复位。",
+      "neighbor": "从 Carina c / Keel I 跨母星 G 到 Argos I；再到 Argos II，仅显示相应 ID 的观测按钮。",
+      "focus": "初始焦点为观测画布；Tab 与 Shift+Tab 不穿透，G/V/X/4 不影响底层；Esc 和按钮均还焦近轨入口。",
+      "report": {
+        "file": "report.json",
+        "sha256": "a5e120145e2b6c216de6a7ed29d5b5568cb84ba94ef9af3f063da8a3a87ccc3c"
+      },
+      "change": {
+        "action": "05 掠过晨昏线：相位角滑块 Home，123° → 0°；对照月面固定区域 RGB SHA-256。",
+        "channel": "instrument-renderer",
+        "before": "1677542c36d1b5d42adecef6bc909ae97d64b7fb2ffabfd13438bcae9026a0f4",
+        "after": "fc637f3c6137f0fba76fc961846ecffd166e786549a17b7d7ae26f67ea452023"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-orbit.png",
+      "sha256": "d6ae2785e2479cd5b66dfee6db265ec420006ada5dddd29211e2db36b58a822d",
+      "caption": "近轨入口 · 从 Keel I 经 G 跃迁至 Argos I",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "02-ridge.png",
+      "sha256": "7b2f588409b5b2eeef3cdca9e6bb82a210082f0d00396b0f0c03b8d12c575c8e",
+      "caption": "01 双环之间 · 赤道脊与母星环，56°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "03-edge.png",
+      "sha256": "b9583059fb4abd554d36c5c93e3d85311c74602308a7d558f80a2f4a6131a01e",
+      "caption": "02 赤道侧影 · 脊缘与坑壁，85°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "04-turn.png",
+      "sha256": "7d0c240b9e61db97b7c7bdb3fb3ac0b0e61c9713eca31aec331da60c24f36bf0",
+      "caption": "02 拖转 · 保持相位角，脊线投影改变",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "05-polar.png",
+      "sha256": "17b6f5b149cb2c8ad009c292c7e5ed2db5f544744bfd365dd39da447babdba8c",
+      "caption": "03 北极盆地 · 高纬度坑群，42°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "06-crater.png",
+      "sha256": "25a32cfe8e05dd2476431b6991c97c6d2bc7a23680f9529a36ae257cf50140ce",
+      "caption": "04 撞击坑壁 · 近景原倍率，83°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "07-zoom.png",
+      "sha256": "3e12e07f46a40b513f63680367ef096f0271690d277b7de4e9dd6bcc54dd2416",
+      "caption": "04 滚轮推进 · 同一组坑壁放大至 1.26×",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "08-dusk.png",
+      "sha256": "0e1969989022497ae832b93de92849cc93b2c90d76e45c0df22b420882ec370b",
+      "caption": "05 掠过晨昏线 · 原始相位 123°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "09-noon.png",
+      "sha256": "e9aeaa64cda0cb983efc473cff1a0c0756f17891c4861422b46743fbf7b040e2",
+      "caption": "05 滑块 Home · 同机位正照 0°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "10-height.png",
+      "sha256": "feae317202c18e2b0b081ffb1d9075ec3130d38ae512be10a65e95373307ecf6",
+      "caption": "06 高程开 · 青橙表示相对地势，61°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "11-stone.png",
+      "sha256": "98090b39f994efd63437af512c3f336d4f552cf50c4b2fea81dd46fbf5b8d5c3",
+      "caption": "06 高程关 · 同机位同相位的原材质",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "12-transit.png",
+      "sha256": "11314fa906330ccf550873160a367bfb511dcf7a2ade5451f6813c1552684929",
+      "caption": "07 环前凌越 · 前景暗月与背景环隙，149°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "13-south.png",
+      "sha256": "fbfe1a798e1b37e1b2fd1fe813f7eae1840c5999d796201b30bc28490ca21284",
+      "caption": "08 南侧远眺 · 南半球长脊，27°",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    },
+    {
+      "file": "14-return.png",
+      "sha256": "b4eea5f84e6b669b6a0f0783ede2ee251eb27aa01398e52734e550425049e926",
+      "caption": "X 返回星图 · Carina d 与 Argos I 保持选中",
+      "route": "atlas-orbit:card-i",
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1240,
+        760
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "6ef470df2115acd78915e1be9cd52efbfb19c6b82e6aa3472a5287e92502bc17"
+  }
+}

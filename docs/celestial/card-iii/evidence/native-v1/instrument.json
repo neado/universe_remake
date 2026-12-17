@@ -1,0 +1,841 @@
+{
+  "kind": "instrument",
+  "id": "card-iii",
+  "route": "atlas-orbit:card-iii",
+  "integrated": true,
+  "shots": [
+    {
+      "file": "01-ringrise-a.png",
+      "width": 1440,
+      "height": 900,
+      "caption": "星环升起 · 环巨星与投影 · 光影 12° 4.70 ×",
+      "preset": 0,
+      "channel": 0,
+      "scene": "星环升起",
+      "angle": "12°",
+      "slider": 12,
+      "disabled": false,
+      "ratio": "4.70 ×",
+      "focus": "BUTTON",
+      "drawn": 2,
+      "sha256": "fb37c015a77c54d297a90a31ca172e3259f79f527c287abfdecf6b3fd87021dd"
+    },
+    {
+      "file": "02-ringrise-b.png",
+      "width": 1440,
+      "height": 900,
+      "caption": "星环升起 · 环巨星与投影 · 光影 55° 0.70 ×",
+      "preset": 0,
+      "channel": 0,
+      "scene": "星环升起",
+      "angle": "55°",
+      "slider": 55,
+      "disabled": false,
+      "ratio": "0.70 ×",
+      "focus": "angle",
+      "drawn": 3,
+      "sha256": "22e92610dd0b1786c33396e07436483da22d5fb8d071be4a5e3376aa683042d6"
+    },
+    {
+      "file": "03-rays-a.png",
+      "width": 1440,
+      "height": 900,
+      "caption": "白羽辐射纹 · 整盘射纹 · 光影 64° 0.49 ×",
+      "preset": 1,
+      "channel": 0,
+      "scene": "白羽辐射纹",
+      "angle": "64°",
+      "slider": 64,
+      "disabled": false,
+      "ratio": "0.49 ×",
+      "focus": "BUTTON",
+      "drawn": 4,
+      "sha256": "63e3e3a9d3a98f18c8607f30fcf7f2152ea3bff57a40892a77508b76b7c07db8"
+    },
+    {
+      "file": "04-rays-b.png",
+      "width": 1440,
+      "height": 900,
+      "caption": "白羽辐射纹 · 整盘射纹 · 反照率",
+      "preset": 1,
+      "channel": 1,
+      "scene": "白羽辐射纹",
+      "angle": "64°",
+      "slider": 64,
+      "disabled": true,
+      "ratio": null,
+      "focus": "BUTTON",
+      "drawn": 5,
+      "sha256": "05c5587670be62ccf427fce269222d47096b749614b497565fbd9bb19ac4a2bf"
+    },
+    {
+      "file": "05-limb-a.png",
+      "width": 1440,
+      "height": 900,
+      "caption": "夜侧薄弧 · 右缘明暗界 · 光影 -38° 夜侧",
+      "preset": 2,
+      "channel": 0,
+      "scene": "夜侧薄弧",
+      "angle": "-38°",
+      "slider": -38,
+      "disabled": false,
+      "ratio": "夜侧",
+      "focus": "BUTTON",
+      "drawn": 6,
+      "sha256": "321f5cee0218250f6aebec587184b5a0cdc90880af801ff462fac4cf5bd99c68"
+    },
+    {
+      "file": "06-limb-b.png",
+      "width": 1440,
+      "height": 900,
+      "caption": "夜侧薄弧 · 右缘明暗界 · 光影 15° 3.73 ×",
+      "preset": 2,
+      "channel": 0,
+      "scene": "夜侧薄弧",
+      "angle": "15°",
+      "slider": 15,
+      "disabled": false,
+      "ratio": "3.73 ×",
+      "focus": "angle",
+      "drawn": 7,
+      "sha256": "aa6b4f91e640de99382474bcf66662dcaaf21a5ce654f4120b5d21ca7f6296d7"
+    },
+    {
+      "file": "07-sunrise-a.png",
+      "width": 1440,
+      "height": 900,
+      "caption": "破晓坑心 · 中央峰与坑底 · 光影 7° 8.14 ×",
+      "preset": 3,
+      "channel": 0,
+      "scene": "破晓坑心",
+      "angle": "7°",
+      "slider": 7,
+      "disabled": false,
+      "ratio": "8.14 ×",
+      "focus": "BUTTON",
+      "drawn": 8,
+      "sha256": "bde4c70cf88c11deed1cc8c623e4c50db563f05d0408d61fb1cd579147995569"
+    },
+    {
+      "file": "08-sunrise-b.png",
+      "width": 1440,
+      "height": 900,
+      "caption": "破晓坑心 · 中央峰与坑底 · 光影 45° 1.00 ×",
+      "preset": 3,
+      "channel": 0,
+      "scene": "破晓坑心",
+      "angle": "45°",
+      "slider": 45,
+      "disabled": false,
+      "ratio": "1.00 ×",
+      "focus": "angle",
+      "drawn": 9,
+      "sha256": "42b378993aa082e5e29e5b29579500ecf04f8a73aed9a16d537b11f97aee5e7d"
+    },
+    {
+      "file": "09-pair-a.png",
+      "width": 1440,
+      "height": 900,
+      "caption": "双生环壁 · 交叠坑缘 · 光影 25° 2.14 ×",
+      "preset": 4,
+      "channel": 0,
+      "scene": "双生环壁",
+      "angle": "25°",
+      "slider": 25,
+      "disabled": false,
+      "ratio": "2.14 ×",
+      "focus": "BUTTON",
+      "drawn": 10,
+      "sha256": "d07ccc4b8a60807e9e8c04881d323932f830ef01ce2735ab13ee4ffce29477e6"
+    },
+    {
+      "file": "10-pair-b.png",
+      "width": 1440,
+      "height": 900,
+      "caption": "双生环壁 · 交叠坑缘 · 等高线 25° 2.14 ×",
+      "preset": 4,
+      "channel": 2,
+      "scene": "双生环壁",
+      "angle": "25°",
+      "slider": 25,
+      "disabled": false,
+      "ratio": "2.14 ×",
+      "focus": "BUTTON",
+      "drawn": 11,
+      "sha256": "95ae32b84205226abf33d6c702a5f3f161e6a1c6f18a2bf2867bfce08a59fe02"
+    },
+    {
+      "file": "11-plume-a.png",
+      "width": 1440,
+      "height": 900,
+      "caption": "溅射物图谱 · 辐射纹与坑壁 · 反照率",
+      "preset": 5,
+      "channel": 1,
+      "scene": "溅射物图谱",
+      "angle": "45°",
+      "slider": 45,
+      "disabled": true,
+      "ratio": null,
+      "focus": "BUTTON",
+      "drawn": 12,
+      "sha256": "ce32c81a11eca4f7d3527a4fad7724ba6f180f01513bb2763a24b8679f24c281"
+    },
+    {
+      "file": "12-plume-b.png",
+      "width": 1440,
+      "height": 900,
+      "caption": "溅射物图谱 · 辐射纹与坑壁 · 光影 45° 1.00 ×",
+      "preset": 5,
+      "channel": 0,
+      "scene": "溅射物图谱",
+      "angle": "45°",
+      "slider": 45,
+      "disabled": false,
+      "ratio": "1.00 ×",
+      "focus": "BUTTON",
+      "drawn": 13,
+      "sha256": "ea7a12cad646820ad315c419ca64811b57d1d1292f020ca924942aab112a6695"
+    },
+    {
+      "file": "13-relief-a.png",
+      "width": 1440,
+      "height": 900,
+      "caption": "沉降盆地 · 低地与环壁 · 等高线 18° 3.08 ×",
+      "preset": 6,
+      "channel": 2,
+      "scene": "沉降盆地",
+      "angle": "18°",
+      "slider": 18,
+      "disabled": false,
+      "ratio": "3.08 ×",
+      "focus": "BUTTON",
+      "drawn": 14,
+      "sha256": "254ce1fa1ba390996ed4d809012457cd3b1fdee88330c355975c6f827781de46"
+    },
+    {
+      "file": "14-relief-b.png",
+      "width": 1440,
+      "height": 900,
+      "caption": "沉降盆地 · 低地与环壁 · 光影 18° 3.08 ×",
+      "preset": 6,
+      "channel": 0,
+      "scene": "沉降盆地",
+      "angle": "18°",
+      "slider": 18,
+      "disabled": false,
+      "ratio": "3.08 ×",
+      "focus": "BUTTON",
+      "drawn": 15,
+      "sha256": "9bedcfd10f8ceddb257043757dc91fa40989e04a3b05824733f9e8f38bdce772"
+    },
+    {
+      "file": "15-far-a.png",
+      "width": 1440,
+      "height": 900,
+      "caption": "背面残照 · 背面高原 · 光影 3° 19.08 ×",
+      "preset": 7,
+      "channel": 0,
+      "scene": "背面残照",
+      "angle": "3°",
+      "slider": 3,
+      "disabled": false,
+      "ratio": "19.08 ×",
+      "focus": "BUTTON",
+      "drawn": 16,
+      "sha256": "e2680b293f385653bce59e0e8e3b16e70b7f8ee47df55d4ff38548e57e51e4a0"
+    },
+    {
+      "file": "16-far-b.png",
+      "width": 1440,
+      "height": 900,
+      "caption": "背面残照 · 背面高原 · 光影 60° 0.58 ×",
+      "preset": 7,
+      "channel": 0,
+      "scene": "背面残照",
+      "angle": "60°",
+      "slider": 60,
+      "disabled": false,
+      "ratio": "0.58 ×",
+      "focus": "angle",
+      "drawn": 17,
+      "sha256": "d24162fb6030077dd6147a44a6c3a554c13f14dc51ce7f6abfc3ce2604a4e013"
+    }
+  ],
+  "errors": [],
+  "engine": "138.0.7204.0",
+  "sourceCommit": "d6d8fe77244d9e8c6c7292d507f08ce270b5c5bce1e69797d4f2c28aa5bb23c5",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "aeec4637c90fbff8db67dc863d7bbdd94b81e4d2dee4867fd47f3981a809990f"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "15e5054627e4abf3f915c257e7b26bc97f0f01154221613752cabfab914a41d1"
+    }
+  },
+  "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+  "lifecycle": [
+    {
+      "action": "导航 card-iii → Argos III · Carina d",
+      "view": "solar",
+      "catalogVisible": true,
+      "planet": "carina-d",
+      "moon": "card-iii",
+      "title": "船底座 · Carina 蓝巨星域 · Argos III",
+      "meta": "星图预设 · 轨道与行星环境为探索示意",
+      "launch": [],
+      "focus": "BUTTON"
+    },
+    {
+      "action": "4 近轨",
+      "view": "orbit",
+      "catalogVisible": false,
+      "planet": "carina-d",
+      "moon": "card-iii",
+      "title": "Argos III 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "card-iii"
+      ],
+      "focus": "BUTTON"
+    },
+    {
+      "action": "V 切换追尾视角",
+      "view": "orbit",
+      "catalogVisible": false,
+      "planet": "carina-d",
+      "moon": "card-iii",
+      "title": "Argos III 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "launch": [
+        "card-iii"
+      ],
+      "focus": "BUTTON"
+    },
+    {
+      "action": "点击原生近轨观测入口",
+      "view": "orbit",
+      "catalogVisible": false,
+      "planet": "carina-d",
+      "moon": "card-iii",
+      "title": "Argos III 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "launch": [
+        "card-iii"
+      ],
+      "focus": "card-iii"
+    },
+    {
+      "action": "Esc 收起科学说明；G、V、/ 不穿透",
+      "view": "orbit",
+      "catalogVisible": false,
+      "planet": "carina-d",
+      "moon": "card-iii",
+      "title": "Argos III 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "launch": [
+        "card-iii"
+      ],
+      "focus": "card-iii"
+    },
+    {
+      "action": "滑杆聚焦按 X → 原近轨及入口焦点",
+      "view": "orbit",
+      "catalogVisible": false,
+      "planet": "carina-d",
+      "moon": "card-iii",
+      "title": "Argos III 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "launch": [
+        "card-iii"
+      ],
+      "focus": "card-iii"
+    },
+    {
+      "action": "X 返回原目录",
+      "view": "solar",
+      "catalogVisible": true,
+      "planet": "carina-d",
+      "moon": "card-iii",
+      "title": "船底座 · Carina 蓝巨星域 · Argos III",
+      "meta": "星图预设 · 轨道与行星环境为探索示意",
+      "launch": [],
+      "focus": "BODY"
+    },
+    {
+      "action": "G → Argos III · Carina d · 多环巨星 · 卫星 · 跃迁近轨",
+      "view": "orbit",
+      "catalogVisible": false,
+      "planet": "carina-d",
+      "moon": "card-iii",
+      "title": "Argos III 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "launch": [
+        "card-iii"
+      ],
+      "focus": "BODY"
+    },
+    {
+      "action": "G 重返近轨后重开 → 初始机位和像素相同",
+      "view": "orbit",
+      "catalogVisible": false,
+      "planet": "carina-d",
+      "moon": "card-iii",
+      "title": "Argos III 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "launch": [
+        "card-iii"
+      ],
+      "focus": "card-iii"
+    },
+    {
+      "action": "点击退出观测 → 原近轨及入口焦点",
+      "view": "orbit",
+      "catalogVisible": false,
+      "planet": "carina-d",
+      "moon": "card-iii",
+      "title": "Argos III 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "launch": [
+        "card-iii"
+      ],
+      "focus": "card-iii"
+    },
+    {
+      "action": "G 当前近轨",
+      "from": "card-iii",
+      "label": "Argos III\nCarina d · 多环巨星 · 卫星\n当前近轨"
+    },
+    {
+      "action": "G → Argos II · Carina d · 多环巨星 · 卫星 · 跃迁近轨",
+      "view": "orbit",
+      "catalogVisible": false,
+      "planet": "carina-d",
+      "moon": "card-iii",
+      "title": "Argos II 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "launch": [
+        "card-ii"
+      ],
+      "focus": "BODY"
+    },
+    {
+      "action": "G 当前近轨",
+      "from": "card-ii",
+      "label": "Argos II\nCarina d · 多环巨星 · 卫星\n当前近轨"
+    },
+    {
+      "action": "X 核实邻体可见目录",
+      "view": "solar",
+      "catalogVisible": true,
+      "planet": "carina-d",
+      "moon": "card-ii",
+      "title": "船底座 · Carina 蓝巨星域 · Argos II",
+      "meta": "星图预设 · 轨道与行星环境为探索示意",
+      "launch": [],
+      "focus": "BODY"
+    },
+    {
+      "action": "G → Argos III · Carina d · 多环巨星 · 卫星 · 跃迁近轨",
+      "view": "orbit",
+      "catalogVisible": false,
+      "planet": "carina-d",
+      "moon": "card-ii",
+      "title": "Argos III 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "launch": [
+        "card-iii"
+      ],
+      "focus": "BODY"
+    },
+    {
+      "action": "G 从 Argos II 返回重开 → 初始机位和像素相同",
+      "view": "orbit",
+      "catalogVisible": false,
+      "planet": "carina-d",
+      "moon": "card-ii",
+      "title": "Argos III 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "launch": [
+        "card-iii"
+      ],
+      "focus": "card-iii"
+    },
+    {
+      "action": "Esc → 近轨及入口焦点",
+      "view": "orbit",
+      "catalogVisible": false,
+      "planet": "carina-d",
+      "moon": "card-ii",
+      "title": "Argos III 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "launch": [
+        "card-iii"
+      ],
+      "focus": "card-iii"
+    },
+    {
+      "action": "X 再回原目录",
+      "view": "solar",
+      "catalogVisible": true,
+      "planet": "carina-d",
+      "moon": "card-iii",
+      "title": "船底座 · Carina 蓝巨星域 · Argos III",
+      "meta": "星图预设 · 轨道与行星环境为探索示意",
+      "launch": [],
+      "focus": "BODY"
+    }
+  ],
+  "openings": [
+    {
+      "preset": 0,
+      "channel": 0,
+      "scene": "星环升起",
+      "angle": "12°",
+      "slider": 12,
+      "disabled": false,
+      "ratio": "4.70 ×",
+      "focus": "MAIN",
+      "drawn": 1,
+      "roi": {
+        "rgbSHA256": "1f278c11357151943c46ed0a23a57d06ff943c5ff0404cd02bfca81b41cb1f6b",
+        "luma": 59.4395,
+        "percentBelow45": 56.3529
+      }
+    },
+    {
+      "preset": 0,
+      "channel": 0,
+      "scene": "星环升起",
+      "angle": "12°",
+      "slider": 12,
+      "disabled": false,
+      "ratio": "4.70 ×",
+      "focus": "MAIN",
+      "drawn": 1,
+      "roi": {
+        "rgbSHA256": "1f278c11357151943c46ed0a23a57d06ff943c5ff0404cd02bfca81b41cb1f6b",
+        "luma": 59.4395,
+        "percentBelow45": 56.3529
+      }
+    },
+    {
+      "preset": 0,
+      "channel": 0,
+      "scene": "星环升起",
+      "angle": "12°",
+      "slider": 12,
+      "disabled": false,
+      "ratio": "4.70 ×",
+      "focus": "MAIN",
+      "drawn": 1,
+      "roi": {
+        "rgbSHA256": "1f278c11357151943c46ed0a23a57d06ff943c5ff0404cd02bfca81b41cb1f6b",
+        "luma": 59.4395,
+        "percentBelow45": 56.3529
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "scene": "星环升起",
+      "region": "环巨星与投影",
+      "from": "01-ringrise-a.png",
+      "to": "02-ringrise-b.png",
+      "before": {
+        "rgbSHA256": "1f278c11357151943c46ed0a23a57d06ff943c5ff0404cd02bfca81b41cb1f6b",
+        "luma": 59.4395,
+        "percentBelow45": 56.3529
+      },
+      "after": {
+        "rgbSHA256": "9ba6ed7a96f7f5de929d0d1e1e50eb0537ccb413478d289330caf141be3648af",
+        "luma": 75.1589,
+        "percentBelow45": 39.8184
+      },
+      "xywh": [
+        475,
+        208,
+        470,
+        205
+      ],
+      "pixels": 96350,
+      "changed": 47512,
+      "percentChanged": 49.3119,
+      "maeRGB": 24.0868,
+      "foreground": {
+        "before": {
+          "rgbSHA256": "79f675e77992553742881488c26fe4558392d00152036c5c55bed343b8a1f241",
+          "luma": 95.7732,
+          "percentBelow45": 22.3043
+        },
+        "after": {
+          "rgbSHA256": "2e95c17df5bc764441da08f5046a3c4531d846cfb722263bed255ac53fa3ee49",
+          "luma": 209.85,
+          "percentBelow45": 0.0032
+        },
+        "xywh": [
+          460,
+          535,
+          480,
+          66
+        ],
+        "pixels": 31680,
+        "changed": 31646,
+        "percentChanged": 99.8927,
+        "maeRGB": 115.3623
+      }
+    },
+    {
+      "scene": "白羽辐射纹",
+      "region": "整盘射纹",
+      "from": "03-rays-a.png",
+      "to": "04-rays-b.png",
+      "before": {
+        "rgbSHA256": "d9a5764b5fc0892b55837c4de99fc94a52bf3c670144bb7c61949a2531a9fda0",
+        "luma": 164.1084,
+        "percentBelow45": 0.785
+      },
+      "after": {
+        "rgbSHA256": "40d89a6b741a6e0add16e1847b3defc2a1a8c3244c2755bb03c6edb623801233",
+        "luma": 175.4994,
+        "percentBelow45": 0
+      },
+      "xywh": [
+        520,
+        270,
+        400,
+        300
+      ],
+      "pixels": 120000,
+      "changed": 119935,
+      "percentChanged": 99.9458,
+      "maeRGB": 21.7141
+    },
+    {
+      "scene": "夜侧薄弧",
+      "region": "右缘明暗界",
+      "from": "05-limb-a.png",
+      "to": "06-limb-b.png",
+      "before": {
+        "rgbSHA256": "3b5908a5c7bd92a7b4bb7b71e0a3d2fcc0c82f78f1c3a4903a58035372a95afb",
+        "luma": 45.1836,
+        "percentBelow45": 61.6571
+      },
+      "after": {
+        "rgbSHA256": "bf91baef994cc27f8cb196b1c22271ffb268eb615407c12e8cf31dd3fb20d028",
+        "luma": 133.235,
+        "percentBelow45": 2.9945
+      },
+      "xywh": [
+        840,
+        205,
+        285,
+        350
+      ],
+      "pixels": 99750,
+      "changed": 97056,
+      "percentChanged": 97.2992,
+      "maeRGB": 92.3879
+    },
+    {
+      "scene": "破晓坑心",
+      "region": "中央峰与坑底",
+      "from": "07-sunrise-a.png",
+      "to": "08-sunrise-b.png",
+      "before": {
+        "rgbSHA256": "32614f469ec0d06ebe7c8ff3eb58e99002aa315bf95ebc4541415dc81f722460",
+        "luma": 61.534,
+        "percentBelow45": 44.8286
+      },
+      "after": {
+        "rgbSHA256": "8cbea83c2af25540298eb885ebf04558ae75d5ccff74d660b2fc7d86c34b14f9",
+        "luma": 171.3707,
+        "percentBelow45": 0.0857
+      },
+      "xywh": [
+        525,
+        245,
+        390,
+        350
+      ],
+      "pixels": 136500,
+      "changed": 136467,
+      "percentChanged": 99.9758,
+      "maeRGB": 113.6361
+    },
+    {
+      "scene": "双生环壁",
+      "region": "交叠坑缘",
+      "from": "09-pair-a.png",
+      "to": "10-pair-b.png",
+      "before": {
+        "rgbSHA256": "34f0ab6c19d947a90d0f19fc35778f894e9ca10884d57167101254609ac0725b",
+        "luma": 92.6175,
+        "percentBelow45": 6.8249
+      },
+      "after": {
+        "rgbSHA256": "5ac72ba47c2f577ac14ead19dff6ae1cc0b5944f25294905d647d507899e7509",
+        "luma": 76.8873,
+        "percentBelow45": 40.9808
+      },
+      "xywh": [
+        470,
+        250,
+        490,
+        335
+      ],
+      "pixels": 164150,
+      "changed": 163895,
+      "percentChanged": 99.8447,
+      "maeRGB": 49.296
+    },
+    {
+      "scene": "溅射物图谱",
+      "region": "辐射纹与坑壁",
+      "from": "11-plume-a.png",
+      "to": "12-plume-b.png",
+      "before": {
+        "rgbSHA256": "0b9b6755f01eeb7171811cdefbac9db5691973ff7a704097368e3c62d2f791b8",
+        "luma": 184.6861,
+        "percentBelow45": 0
+      },
+      "after": {
+        "rgbSHA256": "db1828dc20d96daeb32dffa83b94d28d4586eb5f198c14d61a31a38561972ba4",
+        "luma": 157.3383,
+        "percentBelow45": 1.0844
+      },
+      "xywh": [
+        505,
+        255,
+        430,
+        350
+      ],
+      "pixels": 150500,
+      "changed": 150489,
+      "percentChanged": 99.9927,
+      "maeRGB": 29.2609
+    },
+    {
+      "scene": "沉降盆地",
+      "region": "低地与环壁",
+      "from": "13-relief-a.png",
+      "to": "14-relief-b.png",
+      "before": {
+        "rgbSHA256": "021283db68198cc7ce154c49f90638a1c921a290edc88ddec3bb945f66a78526",
+        "luma": 76.4563,
+        "percentBelow45": 40.2988
+      },
+      "after": {
+        "rgbSHA256": "1f1ebe6ef9350c71c4345786bf398e4d8be6a2569eb2b4242636d3e5f181250b",
+        "luma": 84.679,
+        "percentBelow45": 17.0119
+      },
+      "xywh": [
+        465,
+        215,
+        510,
+        380
+      ],
+      "pixels": 193800,
+      "changed": 193186,
+      "percentChanged": 99.6832,
+      "maeRGB": 54.3579
+    },
+    {
+      "scene": "背面残照",
+      "region": "背面高原",
+      "from": "15-far-a.png",
+      "to": "16-far-b.png",
+      "before": {
+        "rgbSHA256": "ef83823730ae6409f9760d9544a4ce0695cce36889e717df03c5c64bb90fcc85",
+        "luma": 49.4429,
+        "percentBelow45": 59.637
+      },
+      "after": {
+        "rgbSHA256": "d65aa3069693ed3422acec8590060ff4cc006dbc345385507ed074f26c50aea6",
+        "luma": 132.5387,
+        "percentBelow45": 3.0454
+      },
+      "xywh": [
+        435,
+        255,
+        535,
+        345
+      ],
+      "pixels": 184575,
+      "changed": 179735,
+      "percentChanged": 97.3778,
+      "maeRGB": 87.2557
+    }
+  ],
+  "canvas": {
+    "x": 0,
+    "y": 36,
+    "width": 1440,
+    "height": 864
+  },
+  "gestures": {
+    "albedo": {
+      "preset": 5,
+      "channel": 1,
+      "scene": "溅射物图谱",
+      "angle": "45°",
+      "slider": 45,
+      "disabled": true,
+      "ratio": null,
+      "focus": "MAIN",
+      "drawn": 19
+    },
+    "drag": {
+      "before": {
+        "rgbSHA256": "32614f469ec0d06ebe7c8ff3eb58e99002aa315bf95ebc4541415dc81f722460",
+        "luma": 61.534,
+        "percentBelow45": 44.8286
+      },
+      "after": {
+        "rgbSHA256": "46ed6a61219dfa1c45a77375e69ae88bfa8007be2fd5d6ca699dfa4c2a6173c4",
+        "luma": 44.1559,
+        "percentBelow45": 47.8667
+      },
+      "xywh": [
+        525,
+        245,
+        390,
+        350
+      ],
+      "pixels": 136500,
+      "changed": 122669,
+      "percentChanged": 89.8674,
+      "maeRGB": 43.5133
+    },
+    "arrow": {
+      "before": {
+        "rgbSHA256": "46ed6a61219dfa1c45a77375e69ae88bfa8007be2fd5d6ca699dfa4c2a6173c4",
+        "luma": 44.1559,
+        "percentBelow45": 47.8667
+      },
+      "after": {
+        "rgbSHA256": "bd6f4ec02c8ca2b32649eec7fe343d397cb383eda87f88e9781fb7b6dd201191",
+        "luma": 46.7727,
+        "percentBelow45": 50.5055
+      },
+      "xywh": [
+        525,
+        245,
+        390,
+        350
+      ],
+      "pixels": 136500,
+      "changed": 103159,
+      "percentChanged": 75.5744,
+      "maeRGB": 25.671
+    },
+    "reset": {
+      "rgbSHA256": "32614f469ec0d06ebe7c8ff3eb58e99002aa315bf95ebc4541415dc81f722460",
+      "luma": 61.534,
+      "percentBelow45": 44.8286
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,838 @@
+{
+  "id": "vegad-ii",
+  "sourceCommit": "d6d8fe77244d9e8c6c7292d507f08ce270b5c5bce1e69797d4f2c28aa5bb23c5",
+  "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "aeec4637c90fbff8db67dc863d7bbdd94b81e4d2dee4867fd47f3981a809990f"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "15e5054627e4abf3f915c257e7b26bc97f0f01154221613752cabfab914a41d1"
+    }
+  },
+  "route": "atlas-orbit:vegad-ii",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "deviceScaleFactor": 1,
+  "reducedMotion": "reduce",
+  "metric": "Fixed [left,top,width,height] in viewport pixels, origin top left. SHA-256 over row-major RGB8, MAE over all RGB channels. Changed pixel: max absolute channel difference >= 8. No HUD or text in ROI.",
+  "steps": [
+    {
+      "action": "追光 → 星图 → 导航 → 精确 Vega-D2 / Vega d",
+      "location": "织女星 · Vega 碎屑盘系 · Vega-D2",
+      "objective": "已选中Vega-D2。双击天体或点“抵近第一视角”可系内跃迁近轨，或直接登陆Vega-D2。",
+      "flight": "星图预设 · 轨道与行星环境为探索示意",
+      "launch": [],
+      "dialogs": [],
+      "focus": "voyage-open"
+    },
+    {
+      "action": "G → Vega-D2",
+      "location": "Vega-D2 超级近轨",
+      "objective": "Vega-D2 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "vegad-ii"
+      ],
+      "dialogs": [],
+      "focus": "BODY",
+      "target": "vegad-ii",
+      "label": "Vega-D2\nVega d · 虚构外环巨行星 · 卫星\n跃迁近轨"
+    },
+    {
+      "action": "Vega-D2 观测入口 → 观测仪",
+      "location": "Vega-D2 超级近轨",
+      "objective": "Vega-D2 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "vegad-ii"
+      ],
+      "dialogs": [
+        "vegad-ii"
+      ],
+      "focus": "Vega-D2 三维观测，方向键转动，加减键缩放",
+      "value": {
+        "title": "双弦断带",
+        "coords": "10.0° N　3.0° E",
+        "distanceR": 3.82,
+        "phaseDeg": 32,
+        "band": "VIS　/　反射光模拟",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      }
+    },
+    {
+      "action": "观测中 G、V、X、/、Ctrl+K 不穿透",
+      "location": "Vega-D2 超级近轨",
+      "objective": "Vega-D2 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "vegad-ii"
+      ],
+      "dialogs": [
+        "vegad-ii"
+      ],
+      "focus": "Vega-D2 三维观测，方向键转动，加减键缩放"
+    },
+    {
+      "action": "复位、月面点选、方向键、拖动、滚轮后转至第六站",
+      "location": "Vega-D2 超级近轨",
+      "objective": "Vega-D2 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "vegad-ii"
+      ],
+      "dialogs": [
+        "vegad-ii"
+      ],
+      "focus": "高差图谱",
+      "reset": {
+        "title": "薄弦余照",
+        "coords": "13.0° S　50.0° W",
+        "distanceR": 3.49,
+        "phaseDeg": 122,
+        "band": "VIS　/　反射光模拟",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "marked": {
+        "title": "双弦断带",
+        "coords": "10.0° N　3.0° E",
+        "distanceR": 3.82,
+        "phaseDeg": 32,
+        "band": "VIS　/　反射光模拟",
+        "marker": "10.0° N　3.0° E",
+        "pinVisible": true,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "turned": {
+        "title": "双弦断带",
+        "coords": "10.0° N　8.0° E",
+        "distanceR": 3.82,
+        "phaseDeg": 32,
+        "band": "VIS　/　反射光模拟",
+        "marker": "10.0° N　3.0° E",
+        "pinVisible": true,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "dragged": {
+        "title": "双弦断带",
+        "coords": "16.3° N　12.9° W",
+        "distanceR": 3.82,
+        "phaseDeg": 32,
+        "band": "VIS　/　反射光模拟",
+        "marker": "10.0° N　3.0° E",
+        "pinVisible": true,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "zoomed": {
+        "title": "双弦断带",
+        "coords": "16.3° N　12.9° W",
+        "distanceR": 3.65,
+        "phaseDeg": 32,
+        "band": "VIS　/　反射光模拟",
+        "marker": "10.0° N　3.0° E",
+        "pinVisible": true,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      }
+    },
+    {
+      "action": "Esc（含连发） → 恢复近轨焦点",
+      "location": "Vega-D2 超级近轨",
+      "objective": "Vega-D2 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "vegad-ii"
+      ],
+      "dialogs": [],
+      "focus": "vegad-ii"
+    },
+    {
+      "action": "X → 织女星图，保留 D2",
+      "location": "织女星 · Vega 碎屑盘系 · Vega-D2",
+      "objective": "已返回Vega-D2轨道观测。",
+      "flight": "星图预设 · 轨道与行星环境为探索示意",
+      "launch": [],
+      "dialogs": [],
+      "focus": "BODY"
+    },
+    {
+      "action": "G → Vega-D2",
+      "location": "Vega-D2 超级近轨",
+      "objective": "Vega-D2 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "vegad-ii"
+      ],
+      "dialogs": [],
+      "focus": "BODY",
+      "target": "vegad-ii",
+      "label": "Vega-D2\nVega d · 虚构外环巨行星 · 卫星\n跃迁近轨"
+    },
+    {
+      "action": "Vega-D2 观测入口 → 观测仪",
+      "location": "Vega-D2 超级近轨",
+      "objective": "Vega-D2 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "vegad-ii"
+      ],
+      "dialogs": [
+        "vegad-ii"
+      ],
+      "focus": "Vega-D2 三维观测，方向键转动，加减键缩放",
+      "value": {
+        "title": "双弦断带",
+        "coords": "10.0° N　3.0° E",
+        "distanceR": 3.82,
+        "phaseDeg": 32,
+        "band": "VIS　/　反射光模拟",
+        "marker": "10.0° N　3.0° E",
+        "pinVisible": true,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      }
+    },
+    {
+      "action": "390×844 召回标记并复核旧窄屏条件（桌面模拟）",
+      "location": "Vega-D2 超级近轨",
+      "objective": "Vega-D2 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "vegad-ii"
+      ],
+      "dialogs": [
+        "vegad-ii"
+      ],
+      "focus": "BUTTON",
+      "recalled": {
+        "title": "错切交点",
+        "coords": "10.0° N　3.0° E",
+        "distanceR": 1.68,
+        "phaseDeg": 32,
+        "band": "VIS　/　反射光模拟",
+        "marker": "10.0° N　3.0° E",
+        "pinVisible": true,
+        "canvas": {
+          "x": 0,
+          "y": 92,
+          "width": 390,
+          "height": 489.71875
+        }
+      },
+      "narrow": {
+        "title": "错切交点",
+        "coords": "10.0° N　3.0° E",
+        "distanceR": 1.23,
+        "phaseDeg": 0,
+        "band": "RELIEF　/　相对高差",
+        "marker": "10.0° N　3.0° E",
+        "pinVisible": true,
+        "canvas": {
+          "x": 0,
+          "y": 92,
+          "width": 390,
+          "height": 489.71875
+        }
+      }
+    },
+    {
+      "action": "退出观测 → 恢复近轨焦点",
+      "location": "Vega-D2 超级近轨",
+      "objective": "Vega-D2 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "vegad-ii"
+      ],
+      "dialogs": [],
+      "focus": "vegad-ii"
+    },
+    {
+      "action": "Enter → 观测仪",
+      "location": "Vega-D2 超级近轨",
+      "objective": "Vega-D2 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "vegad-ii"
+      ],
+      "dialogs": [
+        "vegad-ii"
+      ],
+      "focus": "Vega-D2 三维观测，方向键转动，加减键缩放",
+      "value": {
+        "title": "双弦断带",
+        "coords": "10.0° N　3.0° E",
+        "distanceR": 3.82,
+        "phaseDeg": 32,
+        "band": "VIS　/　反射光模拟",
+        "marker": "10.0° N　3.0° E",
+        "pinVisible": true,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      }
+    },
+    {
+      "action": "壳层“返回近轨” → 恢复近轨焦点",
+      "location": "Vega-D2 超级近轨",
+      "objective": "Vega-D2 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "vegad-ii"
+      ],
+      "dialogs": [],
+      "focus": "vegad-ii"
+    },
+    {
+      "action": "G → Vega-D1",
+      "location": "Vega-D1 超级近轨",
+      "objective": "Vega-D1 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "vegad-i"
+      ],
+      "dialogs": [],
+      "focus": "BODY",
+      "target": "vegad-i",
+      "label": "Vega-D1\nVega d · 虚构外环巨行星 · 卫星\n跃迁近轨"
+    },
+    {
+      "action": "G → Vega d",
+      "location": "Vega d · 虚构外环巨行星 超级近轨",
+      "objective": "Vega d · 虚构外环巨行星 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · 仅近轨观测 · X 返回",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "vega-d"
+      ],
+      "dialogs": [],
+      "focus": "BODY",
+      "target": "vega-d",
+      "label": "Vega d · 虚构外环巨行星\n气态巨行星\n跃迁近轨"
+    },
+    {
+      "action": "G → Vega-D2",
+      "location": "Vega-D2 超级近轨",
+      "objective": "Vega-D2 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "vegad-ii"
+      ],
+      "dialogs": [],
+      "focus": "BODY",
+      "target": "vegad-ii",
+      "label": "Vega-D2\nVega d · 虚构外环巨行星 · 卫星\n跃迁近轨"
+    },
+    {
+      "action": "Vega-D2 观测入口 → 观测仪",
+      "location": "Vega-D2 超级近轨",
+      "objective": "Vega-D2 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "vegad-ii"
+      ],
+      "dialogs": [
+        "vegad-ii"
+      ],
+      "focus": "Vega-D2 三维观测，方向键转动，加减键缩放",
+      "value": {
+        "title": "双弦断带",
+        "coords": "10.0° N　3.0° E",
+        "distanceR": 3.82,
+        "phaseDeg": 32,
+        "band": "VIS　/　反射光模拟",
+        "marker": "10.0° N　3.0° E",
+        "pinVisible": true,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      }
+    },
+    {
+      "action": "Esc → 恢复近轨焦点",
+      "location": "Vega-D2 超级近轨",
+      "objective": "Vega-D2 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [
+        "vegad-ii"
+      ],
+      "dialogs": [],
+      "focus": "vegad-ii"
+    },
+    {
+      "action": "G 核对当前目标为 D2",
+      "location": "Vega-D2 超级近轨",
+      "objective": "Vega-D2 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "flight": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "launch": [],
+      "dialogs": [],
+      "focus": "BODY"
+    },
+    {
+      "action": "X → 织女星图，保留 D2",
+      "location": "织女星 · Vega 碎屑盘系 · Vega-D2",
+      "objective": "已返回Vega-D2轨道观测。",
+      "flight": "星图预设 · 轨道与行星环境为探索示意",
+      "launch": [],
+      "dialogs": [],
+      "focus": "BODY"
+    }
+  ],
+  "pairs": [
+    {
+      "station": 1,
+      "action": "反射光 → 高差假色",
+      "roi": {
+        "left": 653,
+        "top": 300,
+        "width": 332,
+        "height": 231
+      },
+      "before": {
+        "file": "01-a.png",
+        "sha256": "33684572ae976b4be305f71e056bf6aeb2218930f495ef753d73ac7ee5b07e17",
+        "title": "双弦断带",
+        "coords": "10.0° N　3.0° E",
+        "distanceR": 3.82,
+        "phaseDeg": 32,
+        "band": "VIS　/　反射光模拟",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "after": {
+        "file": "01-b.png",
+        "sha256": "b2542408ae4da968c3fba3d84bfde4b44df9ab7e579ecf227fdee83d8b563d61",
+        "title": "双弦断带",
+        "coords": "10.0° N　3.0° E",
+        "distanceR": 3.82,
+        "phaseDeg": 32,
+        "band": "RELIEF　/　相对高差",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "measure": {
+        "rgbBefore": "e1c846cc63066f33c6cb47ecc3fa7ce8264ffc6def486e328c3393022724ddb0",
+        "rgbAfter": "29f0330d863b0a5ff9aea56adb48f74b634b0c22de45c088df6199e7f9934cff",
+        "pixels": 76692,
+        "changedAtLeast8": 76499,
+        "mae255": 31.9802
+      }
+    },
+    {
+      "station": 2,
+      "action": "反射光 → 高差假色",
+      "roi": {
+        "left": 607,
+        "top": 246,
+        "width": 415,
+        "height": 334
+      },
+      "before": {
+        "file": "02-a.png",
+        "sha256": "4ba3c4ed975634d1e4795f0450c6910154cfc4e7659b4bf7e0f5f2d651e876fe",
+        "title": "弦眼撞击坑",
+        "coords": "22.0° N　26.0° W",
+        "distanceR": 1.69,
+        "phaseDeg": 59,
+        "band": "VIS　/　反射光模拟",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "after": {
+        "file": "02-b.png",
+        "sha256": "7bf93e25213fb2e2a72d8dddd07033878379023590cd29fb2192efb8390864e4",
+        "title": "弦眼撞击坑",
+        "coords": "22.0° N　26.0° W",
+        "distanceR": 1.69,
+        "phaseDeg": 59,
+        "band": "RELIEF　/　相对高差",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "measure": {
+        "rgbBefore": "3d86ce7d8b54448d9ee0799a7cb3c837f8cc68458545f42232207210b22e52e2",
+        "rgbAfter": "0c8f7047c8436f4d9a98f8045c97b532e35deb5c89158be4390905a9867cbf8c",
+        "pixels": 138610,
+        "changedAtLeast8": 138594,
+        "mae255": 43.1198
+      }
+    },
+    {
+      "station": 3,
+      "action": "反射光 → 高差假色",
+      "roi": {
+        "left": 644,
+        "top": 276,
+        "width": 350,
+        "height": 316
+      },
+      "before": {
+        "file": "03-a.png",
+        "sha256": "b9af0d956f8978277f734fcb20eed9c2aecbbdb738ac2116f1dbdf8a485a15be",
+        "title": "错切交点",
+        "coords": "2.0° N　1.0° E",
+        "distanceR": 1.45,
+        "phaseDeg": 55,
+        "band": "VIS　/　反射光模拟",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "after": {
+        "file": "03-b.png",
+        "sha256": "a4bfdf1f6369cc0970ac047f3d86e2c8413dacc6c4484c26217a10b1b12e02e7",
+        "title": "错切交点",
+        "coords": "2.0° N　1.0° E",
+        "distanceR": 1.45,
+        "phaseDeg": 55,
+        "band": "RELIEF　/　相对高差",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "measure": {
+        "rgbBefore": "71d27adb73be66ae9ba74fa6c94dab6eadb02536da62dd6bc3803425f718fda9",
+        "rgbAfter": "04b28f844be4258fcad422521cd950ba5449d9026cb7f41de5568acc04dffd1a",
+        "pixels": 110600,
+        "changedAtLeast8": 110600,
+        "mae255": 24.6714
+      }
+    },
+    {
+      "station": 4,
+      "action": "相位角 78° → Home 0°",
+      "roi": {
+        "left": 653,
+        "top": 307,
+        "width": 359,
+        "height": 249
+      },
+      "before": {
+        "file": "04-a.png",
+        "sha256": "0279fa892f08e9f8e570c67a227821a9a6d9fc27e6bf23e7ed8eaf56710fc39a",
+        "title": "掠光剖面",
+        "coords": "14.0° N　30.0° E",
+        "distanceR": 1.83,
+        "phaseDeg": 78,
+        "band": "VIS　/　反射光模拟",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "after": {
+        "file": "04-b.png",
+        "sha256": "01c5e88e647cb9eb84ffd31e94a8a51f3524f6aa768b694810a116f8565cf5b7",
+        "title": "掠光剖面",
+        "coords": "14.0° N　30.0° E",
+        "distanceR": 1.83,
+        "phaseDeg": 0,
+        "band": "VIS　/　反射光模拟",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "measure": {
+        "rgbBefore": "4091a7fd1956dad0912050fea5baf24dd86dbc9ad62ea289c3628cc5c7da05fa",
+        "rgbAfter": "71a6aa973f0cba5d46fe7a8bc185856389e07a5e75bbfbe62474c76d4b890baa",
+        "pixels": 89391,
+        "changedAtLeast8": 89258,
+        "mae255": 88.6998
+      }
+    },
+    {
+      "station": 5,
+      "action": "反射光 → 高差假色",
+      "roi": {
+        "left": 626,
+        "top": 246,
+        "width": 387,
+        "height": 334
+      },
+      "before": {
+        "file": "05-a.png",
+        "sha256": "f69b3d6b58f2d80d86725fc07172302cd271b3ddba81b11c27cbd0b942e4da95",
+        "title": "南侧遗盆",
+        "coords": "23.0° S　126.0° E",
+        "distanceR": 2.42,
+        "phaseDeg": 27,
+        "band": "VIS　/　反射光模拟",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "after": {
+        "file": "05-b.png",
+        "sha256": "2b7b060b8b6dea5bc64d75fde97b5d14952a7fbae77bc45c64e580c0d9909157",
+        "title": "南侧遗盆",
+        "coords": "23.0° S　126.0° E",
+        "distanceR": 2.42,
+        "phaseDeg": 27,
+        "band": "RELIEF　/　相对高差",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "measure": {
+        "rgbBefore": "f918308ae6c1e63c4b63d6f5810ed0c64e21ce2f6049974051ddf7719e22ff2f",
+        "rgbAfter": "60c45c06478cdabdb3afb6ce174b8e9b04cc903a59855dc5d6bf34443636f15c",
+        "pixels": 129258,
+        "changedAtLeast8": 129175,
+        "mae255": 40.0614
+      }
+    },
+    {
+      "station": 6,
+      "action": "高差假色 → 反射光",
+      "roi": {
+        "left": 644,
+        "top": 264,
+        "width": 359,
+        "height": 316
+      },
+      "before": {
+        "file": "06-a.png",
+        "sha256": "0045d467deb0e16f2fc24b4b9d0608a4e1edbf2191f912d4a6fed0e6dd907391",
+        "title": "高差图谱",
+        "coords": "26.0° S　111.0° E",
+        "distanceR": 1.7,
+        "phaseDeg": 41,
+        "band": "RELIEF　/　相对高差",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "after": {
+        "file": "06-b.png",
+        "sha256": "6738f2f545999f6e10c2c2a1e9d40a66a59d59de9dfdacdd1864e0848e41d2ee",
+        "title": "高差图谱",
+        "coords": "26.0° S　111.0° E",
+        "distanceR": 1.7,
+        "phaseDeg": 41,
+        "band": "VIS　/　反射光模拟",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "measure": {
+        "rgbBefore": "06f6509a5a125556bffdb48a3ec5f167627ad1196fe914ab9e50a538e5c0986f",
+        "rgbAfter": "809992b2ed715a8aa91d85352f48747b37794beefe2c17e3ae20c79f55eb7662",
+        "pixels": 113444,
+        "changedAtLeast8": 113404,
+        "mae255": 33.5392
+      }
+    },
+    {
+      "station": 7,
+      "action": "相位角 49° → Home 0°",
+      "roi": {
+        "left": 635,
+        "top": 282,
+        "width": 369,
+        "height": 280
+      },
+      "before": {
+        "file": "07-a.png",
+        "sha256": "e1b6902b36f8f3927145e72065abb1459cbb708c614d78b893846064602ca542",
+        "title": "北极坑原",
+        "coords": "68.0° N　106.0° W",
+        "distanceR": 2.03,
+        "phaseDeg": 49,
+        "band": "VIS　/　反射光模拟",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "after": {
+        "file": "07-b.png",
+        "sha256": "436b8c85491673d3e8150ff2a9447efe08d6b2a0c86b1a0d43dabd9b462902e8",
+        "title": "北极坑原",
+        "coords": "68.0° N　106.0° W",
+        "distanceR": 2.03,
+        "phaseDeg": 0,
+        "band": "VIS　/　反射光模拟",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "measure": {
+        "rgbBefore": "45ec4f05db01bb7f74e9a40d20c2d5598f7913664bfdfe142280ab0f03e097fb",
+        "rgbAfter": "6063c08c006ec74d36f46651a1236e3fef7a5a1773e00aded3c700c29d89394b",
+        "pixels": 103320,
+        "changedAtLeast8": 96741,
+        "mae255": 22.6946
+      }
+    },
+    {
+      "station": 8,
+      "action": "相位角 122° → Home 0°",
+      "roi": {
+        "left": 874,
+        "top": 246,
+        "width": 166,
+        "height": 207
+      },
+      "before": {
+        "file": "08-a.png",
+        "sha256": "f023150c9e6b93cfa7abbf18a3b82a6c20be738e5e2bcff702bd7e03516050a8",
+        "title": "薄弦余照",
+        "coords": "13.0° S　50.0° W",
+        "distanceR": 3.49,
+        "phaseDeg": 122,
+        "band": "VIS　/　反射光模拟",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "after": {
+        "file": "08-b.png",
+        "sha256": "13081c8b9e0b4fca0d9c3103c9024f6a56fbef8054108f6d258fd065af2b960c",
+        "title": "薄弦余照",
+        "coords": "13.0° S　50.0° W",
+        "distanceR": 3.49,
+        "phaseDeg": 0,
+        "band": "VIS　/　反射光模拟",
+        "marker": "点击月面，记录一处地貌",
+        "pinVisible": false,
+        "canvas": {
+          "x": 358.390625,
+          "y": 112,
+          "width": 921.609375,
+          "height": 608
+        }
+      },
+      "measure": {
+        "rgbBefore": "8e7b24d709df23bcff29e21f620fa1d1b701bd99fc0d73d8e03fea8c1f12a609",
+        "rgbAfter": "6ed751e76398aa8cdc739efff15c4bf9383b93b5d627ba71b9ff355cc0c969a2",
+        "pixels": 34362,
+        "changedAtLeast8": 33806,
+        "mae255": 155.4892
+      }
+    }
+  ],
+  "errors": [],
+  "browser": "141.0.7390.0"
+}

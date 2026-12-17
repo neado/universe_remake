@@ -1,0 +1,1683 @@
+{
+  "browser": "138.0.7204.0",
+  "viewport": {
+    "width": 1360,
+    "height": 860
+  },
+  "fontconfig": "Noto Sans CJK SC",
+  "warnings": [],
+  "errors": [],
+  "frames": [
+    {
+      "file": "01-orbit.png",
+      "sha256": "05bbe6ba333d6a7efbcf7e41484d7cb1cf981f2446e44e118d37474832ccd0fc",
+      "width": 1360,
+      "height": 860,
+      "caption": "近轨 · Argos II 的原生测光入口"
+    },
+    {
+      "file": "02-base.png",
+      "sha256": "f2c40f5008b8b1648020b84b6d908e758330ad41b7412cd70f3efd79a20b9e14",
+      "width": 1360,
+      "height": 860,
+      "caption": "01 地貌 · 开角 28°，偏移 −0.14 R",
+      "reading": {
+        "stop": 1,
+        "title": "初入环影",
+        "mode": "地貌",
+        "phase": "相位角 36°",
+        "openingDeg": 28,
+        "shiftR": -0.14,
+        "TPercent": 10.7,
+        "tau": 1.049,
+        "flux": 0.104,
+        "marker": [
+          382,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "file": "03-opening.png",
+      "sha256": "aa25212ee800bab2bc76c1020b0a437f93b0ebf9d1b85cb86996d0850f3cac63",
+      "width": 1360,
+      "height": 860,
+      "caption": "只改开角至 80° · 固定探针",
+      "reading": {
+        "stop": 1,
+        "title": "初入环影",
+        "mode": "地貌",
+        "phase": "相位角 36°",
+        "openingDeg": 80,
+        "shiftR": -0.14,
+        "TPercent": 34.5,
+        "tau": 1.049,
+        "flux": 0.336,
+        "marker": [
+          382,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "file": "04-shift.png",
+      "sha256": "aee03b0ce647af3832c6bbb6dcf075d07f0b3bbef6fb2dfe9cbfc524d619c486",
+      "width": 1360,
+      "height": 860,
+      "caption": "只改偏移至 +1.60 R · 移出环影",
+      "reading": {
+        "stop": 1,
+        "title": "初入环影",
+        "mode": "地貌",
+        "phase": "相位角 36°",
+        "openingDeg": 28,
+        "shiftR": 1.6,
+        "TPercent": 100,
+        "tau": 0,
+        "flux": 0.975,
+        "marker": [
+          382,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "file": "05-color.png",
+      "sha256": "e2684cd4ee31ec981cb66059f5d49e65425577066c2d06b02fb81b23864614a4",
+      "width": 1360,
+      "height": 860,
+      "caption": "只换透光率伪彩 · 读值不变",
+      "reading": {
+        "stop": 1,
+        "title": "初入环影",
+        "mode": "透光率",
+        "phase": "相位角 36°",
+        "openingDeg": 28,
+        "shiftR": -0.14,
+        "TPercent": 10.7,
+        "tau": 1.049,
+        "flux": 0.104,
+        "marker": [
+          382,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "file": "06-fringe.png",
+      "sha256": "0052bc394a5aa5e67cf0009324e3fd4104754bf65e5e8d3921449bce3d92b8ad",
+      "width": 1360,
+      "height": 860,
+      "caption": "02 西缘 · 低开角下的细环",
+      "reading": {
+        "stop": 2,
+        "title": "西缘细环",
+        "mode": "地貌",
+        "phase": "相位角 69°",
+        "openingDeg": 11,
+        "shiftR": -0.53,
+        "TPercent": 25.9,
+        "tau": 0.258,
+        "flux": 0.239,
+        "marker": [
+          320,
+          384,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          452,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "file": "07-band.png",
+      "sha256": "209ca4579894ca7f736584fbb4375c2d2fda63f291c2703a0e95f7b787ac6fa0",
+      "width": 1360,
+      "height": 860,
+      "caption": "03 主带 · 暗区仍有环境光",
+      "reading": {
+        "stop": 3,
+        "title": "穿过主带",
+        "mode": "地貌",
+        "phase": "相位角 43°",
+        "openingDeg": 47,
+        "shiftR": -0.5,
+        "TPercent": 33.5,
+        "tau": 0.8,
+        "flux": 0.302,
+        "marker": [
+          484,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "file": "08-gap.png",
+      "sha256": "8348f426c7e3981f8eb4609bf1a64dbdd94c50bd5d51d478423fa145e638dcf0",
+      "width": 1360,
+      "height": 860,
+      "caption": "04 明隙 · 探针在金色亮窗",
+      "reading": {
+        "stop": 4,
+        "title": "明隙剖面",
+        "mode": "透光率",
+        "phase": "相位角 24°",
+        "openingDeg": 20,
+        "shiftR": 0.11,
+        "TPercent": 100,
+        "tau": 0,
+        "flux": 0.867,
+        "marker": [
+          511,
+          489,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "file": "09-dark.png",
+      "sha256": "4497c2f3b99b666192bb67c02caebf4fce39c3860b3c9c7487ccf9cb5a2cf69c",
+      "width": 1360,
+      "height": 860,
+      "caption": "向上移动探针两步 · 进入暗带",
+      "reading": {
+        "stop": 4,
+        "title": "明隙剖面",
+        "mode": "透光率",
+        "phase": "相位角 24°",
+        "openingDeg": 20,
+        "shiftR": 0.11,
+        "TPercent": 6.8,
+        "tau": 0.918,
+        "flux": 0.057,
+        "marker": [
+          511,
+          436,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "file": "10-night.png",
+      "sha256": "62daaf8625de882bc5f360530dd1cd14443552cf83e5161444548934e4f057ca",
+      "width": 1360,
+      "height": 860,
+      "caption": "05 夜侧 · 环可透光，直射为零",
+      "reading": {
+        "stop": 5,
+        "title": "远侧弯月",
+        "mode": "地貌",
+        "phase": "相位角 119°",
+        "openingDeg": 33,
+        "shiftR": 0.12,
+        "TPercent": 80.4,
+        "tau": 0.119,
+        "flux": 0,
+        "marker": [
+          557,
+          461,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          452,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "file": "11-day.png",
+      "sha256": "2e27bafee6b3e5dc5e1561067eba2658114009c4f8f01d2e52517df4e2263641",
+      "width": 1360,
+      "height": 860,
+      "caption": "同视点点击向阳面 · 恢复直射",
+      "reading": {
+        "stop": 5,
+        "title": "远侧弯月",
+        "mode": "地貌",
+        "phase": "相位角 119°",
+        "openingDeg": 33,
+        "shiftR": 0.12,
+        "TPercent": 100,
+        "tau": 0,
+        "flux": 0.433,
+        "marker": [
+          735,
+          409,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          452,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "file": "12-scarp.png",
+      "sha256": "1c8d773aeb162ecc2bea9df37454ad2e9ea82fa08eaa492e5d76c0981f95bb4a",
+      "width": 1360,
+      "height": 860,
+      "caption": "06 断崖 · 掠射光下的合成裂隙",
+      "reading": {
+        "stop": 6,
+        "title": "断崖斜照",
+        "mode": "地貌",
+        "phase": "相位角 80°",
+        "openingDeg": 64,
+        "shiftR": 0.42,
+        "TPercent": 58.3,
+        "tau": 0.485,
+        "flux": 0.362,
+        "marker": [
+          458,
+          427,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "file": "13-polar.png",
+      "sha256": "3816197719beb12c97c80bf8442220b62aa5866219c5ae08949b5770596cc252",
+      "width": 1360,
+      "height": 860,
+      "caption": "07 南极 · 透光率窄峰",
+      "reading": {
+        "stop": 7,
+        "title": "南极光栅",
+        "mode": "透光率",
+        "phase": "相位角 59°",
+        "openingDeg": 15,
+        "shiftR": 0.02,
+        "TPercent": 41.1,
+        "tau": 0.23,
+        "flux": 0.321,
+        "marker": [
+          703,
+          454,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "file": "14-egress.png",
+      "sha256": "b698498933f19825660575329b495d70133706f061931bb3fda608a485d13f84",
+      "width": 1360,
+      "height": 860,
+      "caption": "08 离影 · 无遮挡向阳面",
+      "reading": {
+        "stop": 8,
+        "title": "离影回望",
+        "mode": "地貌",
+        "phase": "相位角 53°",
+        "openingDeg": 35,
+        "shiftR": -1.6,
+        "TPercent": 100,
+        "tau": 0,
+        "flux": 0.946,
+        "marker": [
+          433,
+          476,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          452,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "file": "15-current.png",
+      "sha256": "7c9034e62d1649806a931b6046282c984a5a8cca41be31bb0aae2238287b37b9",
+      "width": 1360,
+      "height": 860,
+      "caption": "退出观测 · G 确认当前近轨"
+    },
+    {
+      "file": "16-return.png",
+      "sha256": "010900508cec7b5214c718f138222ed01b1456cc03818e08ce4c1e3be1be3fa3",
+      "width": 1360,
+      "height": 860,
+      "caption": "X 返回星图 · 仍选中 Argos II"
+    }
+  ],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "id": "card-ii",
+  "route": "atlas-orbit:card-ii",
+  "kind": "native-instrument",
+  "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+  "products": {
+    "atlas-drift.html": {
+      "file": "frozen/atlas-drift.html",
+      "sha256": "aeec4637c90fbff8db67dc863d7bbdd94b81e4d2dee4867fd47f3981a809990f"
+    },
+    "explore/atlas-explore.html": {
+      "file": "frozen/explore/atlas-explore.html",
+      "sha256": "15e5054627e4abf3f915c257e7b26bc97f0f01154221613752cabfab914a41d1"
+    }
+  },
+  "sourceCommit": "d6d8fe77244d9e8c6c7292d507f08ce270b5c5bce1e69797d4f2c28aa5bb23c5",
+  "events": [
+    {
+      "action": "navigation → card-ii",
+      "location": "船底座 · Carina 蓝巨星域 · Argos II",
+      "selected": "card-ii",
+      "classes": "solar-mode",
+      "launches": [],
+      "panels": [],
+      "warpMenu": false
+    },
+    {
+      "action": "orbit card-ii",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-ii"
+      ],
+      "panels": [],
+      "warpMenu": false
+    },
+    {
+      "action": "click → instrument",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-ii"
+      ],
+      "panels": [
+        "card-ii"
+      ],
+      "warpMenu": false,
+      "focus": {
+        "shell": true,
+        "modalCount": 1,
+        "embedded": true,
+        "inside": true,
+        "control": "退出观测"
+      },
+      "reading": {
+        "stop": 1,
+        "title": "初入环影",
+        "mode": "地貌",
+        "phase": "相位角 36°",
+        "openingDeg": 28,
+        "shiftR": -0.14,
+        "TPercent": 10.7,
+        "tau": 1.049,
+        "flux": 0.104,
+        "marker": [
+          382,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "action": "instrument: G X / Ctrl+K",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-ii"
+      ],
+      "panels": [
+        "card-ii"
+      ],
+      "warpMenu": false
+    },
+    {
+      "action": "reset 1",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-ii"
+      ],
+      "panels": [
+        "card-ii"
+      ],
+      "warpMenu": false,
+      "reading": {
+        "stop": 1,
+        "title": "初入环影",
+        "mode": "地貌",
+        "phase": "相位角 36°",
+        "openingDeg": 28,
+        "shiftR": -0.14,
+        "TPercent": 10.7,
+        "tau": 1.049,
+        "flux": 0.104,
+        "marker": [
+          382,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "action": "reset 1",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-ii"
+      ],
+      "panels": [
+        "card-ii"
+      ],
+      "warpMenu": false,
+      "reading": {
+        "stop": 1,
+        "title": "初入环影",
+        "mode": "地貌",
+        "phase": "相位角 36°",
+        "openingDeg": 28,
+        "shiftR": -0.14,
+        "TPercent": 10.7,
+        "tau": 1.049,
+        "flux": 0.104,
+        "marker": [
+          382,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "action": "reset 4",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-ii"
+      ],
+      "panels": [
+        "card-ii"
+      ],
+      "warpMenu": false,
+      "reading": {
+        "stop": 4,
+        "title": "明隙剖面",
+        "mode": "透光率",
+        "phase": "相位角 24°",
+        "openingDeg": 20,
+        "shiftR": 0.11,
+        "TPercent": 100,
+        "tau": 0,
+        "flux": 0.867,
+        "marker": [
+          511,
+          489,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "action": "click sunlit surface",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-ii"
+      ],
+      "panels": [
+        "card-ii"
+      ],
+      "warpMenu": false,
+      "point": {
+        "x": 750,
+        "y": 304
+      }
+    },
+    {
+      "action": "instrument exit",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-ii"
+      ],
+      "panels": [],
+      "launcherFocused": "card-ii",
+      "warpMenu": false
+    },
+    {
+      "action": "G → current",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [],
+      "panels": [],
+      "warpMenu": true,
+      "item": "Argos II\nCarina d · 多环巨星 · 卫星\n当前近轨"
+    },
+    {
+      "action": "X → map",
+      "location": "船底座 · Carina 蓝巨星域 · Argos II",
+      "selected": "card-ii",
+      "classes": "solar-mode",
+      "launches": [],
+      "panels": [],
+      "warpMenu": false
+    },
+    {
+      "action": "G → card-ii",
+      "location": "船底座 · Carina 蓝巨星域 · Argos II",
+      "selected": "card-ii",
+      "classes": "solar-mode",
+      "launches": [],
+      "panels": [],
+      "warpMenu": true,
+      "item": "Argos II\nCarina d · 多环巨星 · 卫星\n跃迁近轨"
+    },
+    {
+      "action": "orbit card-ii",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-ii"
+      ],
+      "panels": [],
+      "warpMenu": false
+    },
+    {
+      "action": "click → instrument",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-ii"
+      ],
+      "panels": [
+        "card-ii"
+      ],
+      "warpMenu": false,
+      "focus": {
+        "shell": true,
+        "modalCount": 1,
+        "embedded": true,
+        "inside": true,
+        "control": "退出观测"
+      },
+      "reading": {
+        "stop": 1,
+        "title": "初入环影",
+        "mode": "地貌",
+        "phase": "相位角 36°",
+        "openingDeg": 28,
+        "shiftR": -0.14,
+        "TPercent": 10.7,
+        "tau": 1.049,
+        "flux": 0.104,
+        "marker": [
+          382,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "action": "Esc",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-ii"
+      ],
+      "panels": [],
+      "launcherFocused": "card-ii",
+      "warpMenu": false
+    },
+    {
+      "action": "Enter → instrument",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-ii"
+      ],
+      "panels": [
+        "card-ii"
+      ],
+      "warpMenu": false,
+      "focus": {
+        "shell": true,
+        "modalCount": 1,
+        "embedded": true,
+        "inside": true,
+        "control": "退出观测"
+      },
+      "reading": {
+        "stop": 1,
+        "title": "初入环影",
+        "mode": "地貌",
+        "phase": "相位角 36°",
+        "openingDeg": 28,
+        "shiftR": -0.14,
+        "TPercent": 10.7,
+        "tau": 1.049,
+        "flux": 0.104,
+        "marker": [
+          382,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "action": "outer return",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-ii"
+      ],
+      "panels": [],
+      "launcherFocused": "card-ii",
+      "warpMenu": false
+    },
+    {
+      "action": "G: exact origin",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [],
+      "panels": [],
+      "warpMenu": true,
+      "currentId": "card-ii"
+    },
+    {
+      "action": "G → card-i",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [],
+      "panels": [],
+      "warpMenu": true,
+      "item": "Argos I\nCarina d · 多环巨星 · 卫星\n跃迁近轨"
+    },
+    {
+      "action": "orbit card-i",
+      "location": "Argos I 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-i"
+      ],
+      "panels": [],
+      "warpMenu": false
+    },
+    {
+      "action": "G: exact origin",
+      "location": "Argos I 超级近轨",
+      "classes": "flight-mode",
+      "launches": [],
+      "panels": [],
+      "warpMenu": true,
+      "currentId": "card-i"
+    },
+    {
+      "action": "G → card-iii",
+      "location": "Argos I 超级近轨",
+      "classes": "flight-mode",
+      "launches": [],
+      "panels": [],
+      "warpMenu": true,
+      "item": "Argos III\nCarina d · 多环巨星 · 卫星\n跃迁近轨"
+    },
+    {
+      "action": "orbit card-iii",
+      "location": "Argos III 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-iii"
+      ],
+      "panels": [],
+      "warpMenu": false
+    },
+    {
+      "action": "G: exact origin",
+      "location": "Argos III 超级近轨",
+      "classes": "flight-mode",
+      "launches": [],
+      "panels": [],
+      "warpMenu": true,
+      "currentId": "card-iii"
+    },
+    {
+      "action": "G → card-ii",
+      "location": "Argos III 超级近轨",
+      "classes": "flight-mode",
+      "launches": [],
+      "panels": [],
+      "warpMenu": true,
+      "item": "Argos II\nCarina d · 多环巨星 · 卫星\n跃迁近轨"
+    },
+    {
+      "action": "orbit card-ii",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-ii"
+      ],
+      "panels": [],
+      "warpMenu": false
+    },
+    {
+      "action": "click → instrument",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-ii"
+      ],
+      "panels": [
+        "card-ii"
+      ],
+      "warpMenu": false,
+      "focus": {
+        "shell": true,
+        "modalCount": 1,
+        "embedded": true,
+        "inside": true,
+        "control": "退出观测"
+      },
+      "reading": {
+        "stop": 1,
+        "title": "初入环影",
+        "mode": "地貌",
+        "phase": "相位角 36°",
+        "openingDeg": 28,
+        "shiftR": -0.14,
+        "TPercent": 10.7,
+        "tau": 1.049,
+        "flux": 0.104,
+        "marker": [
+          382,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      }
+    },
+    {
+      "action": "Esc",
+      "location": "Argos II 超级近轨",
+      "classes": "flight-mode",
+      "launches": [
+        "card-ii"
+      ],
+      "panels": [],
+      "launcherFocused": "card-ii",
+      "warpMenu": false
+    },
+    {
+      "action": "X → map",
+      "location": "船底座 · Carina 蓝巨星域 · Argos II",
+      "selected": "card-ii",
+      "classes": "solar-mode",
+      "launches": [],
+      "panels": [],
+      "warpMenu": false
+    }
+  ],
+  "servedAtlasSha256": "aeec4637c90fbff8db67dc863d7bbdd94b81e4d2dee4867fd47f3981a809990f",
+  "independentGetSha256": "aeec4637c90fbff8db67dc863d7bbdd94b81e4d2dee4867fd47f3981a809990f",
+  "locationFonts": [
+    {
+      "familyName": "Noto Sans CJK SC (Fontations)",
+      "postScriptName": "NotoSansCJKsc-Regular",
+      "isCustomFont": false,
+      "glyphCount": 4
+    },
+    {
+      "familyName": "Liberation Sans (Fontations)",
+      "postScriptName": "LiberationSans-Bold",
+      "isCustomFont": false,
+      "glyphCount": 9
+    }
+  ],
+  "titleFonts": [
+    {
+      "familyName": "Liberation Sans (Fontations)",
+      "postScriptName": "LiberationSans-Bold",
+      "isCustomFont": false,
+      "glyphCount": 11
+    },
+    {
+      "familyName": "Noto Sans CJK SC (Fontations)",
+      "postScriptName": "NotoSansCJKsc-Bold",
+      "isCustomFont": false,
+      "glyphCount": 4
+    }
+  ],
+  "pairs": [
+    {
+      "action": "01：光线开角滑杆 End，28° → 80°，探针不动",
+      "control": "openingDeg",
+      "frames": [
+        "02-base.png",
+        "03-opening.png"
+      ],
+      "before": {
+        "stop": 1,
+        "title": "初入环影",
+        "mode": "地貌",
+        "phase": "相位角 36°",
+        "openingDeg": 28,
+        "shiftR": -0.14,
+        "TPercent": 10.7,
+        "tau": 1.049,
+        "flux": 0.104,
+        "marker": [
+          382,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      },
+      "after": {
+        "stop": 1,
+        "title": "初入环影",
+        "mode": "地貌",
+        "phase": "相位角 36°",
+        "openingDeg": 80,
+        "shiftR": -0.14,
+        "TPercent": 34.5,
+        "tau": 1.049,
+        "flux": 0.336,
+        "marker": [
+          382,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      },
+      "roi": "terrain",
+      "boxXYWH": [
+        491,
+        337,
+        141,
+        244
+      ],
+      "rgbSha256": [
+        "c21a853a4c61e54b1b67278b3588db1a479aeefd9cc0199c0a73fb325460d3a4",
+        "67016c3fdc13229911cd289aa55f06b5239d64ce2a3de259f7b0db517a07746a"
+      ],
+      "pixels": 34404,
+      "changedMaxChannelAtLeast8": 25067,
+      "meanAbsoluteRGB": 14.420726,
+      "deltaTPoints": 23.8,
+      "deltaTau": 0,
+      "deltaFlux": 0.232
+    },
+    {
+      "action": "01：复位后环影偏移滑杆 End，−0.14 R → +1.60 R",
+      "control": "shiftR",
+      "frames": [
+        "02-base.png",
+        "04-shift.png"
+      ],
+      "before": {
+        "stop": 1,
+        "title": "初入环影",
+        "mode": "地貌",
+        "phase": "相位角 36°",
+        "openingDeg": 28,
+        "shiftR": -0.14,
+        "TPercent": 10.7,
+        "tau": 1.049,
+        "flux": 0.104,
+        "marker": [
+          382,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      },
+      "after": {
+        "stop": 1,
+        "title": "初入环影",
+        "mode": "地貌",
+        "phase": "相位角 36°",
+        "openingDeg": 28,
+        "shiftR": 1.6,
+        "TPercent": 100,
+        "tau": 0,
+        "flux": 0.975,
+        "marker": [
+          382,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      },
+      "roi": "terrain",
+      "boxXYWH": [
+        491,
+        337,
+        141,
+        244
+      ],
+      "rgbSha256": [
+        "c21a853a4c61e54b1b67278b3588db1a479aeefd9cc0199c0a73fb325460d3a4",
+        "e053e3c168ee751b596e0e9c350a48390b53a07ab4784bc8e9570bfd60aa06af"
+      ],
+      "pixels": 34404,
+      "changedMaxChannelAtLeast8": 27907,
+      "meanAbsoluteRGB": 35.403374,
+      "deltaTPoints": 89.3,
+      "deltaTau": -1.049,
+      "deltaFlux": 0.871
+    },
+    {
+      "action": "01：复位后地貌 → 透光率伪彩",
+      "control": "mode",
+      "frames": [
+        "02-base.png",
+        "05-color.png"
+      ],
+      "before": {
+        "stop": 1,
+        "title": "初入环影",
+        "mode": "地貌",
+        "phase": "相位角 36°",
+        "openingDeg": 28,
+        "shiftR": -0.14,
+        "TPercent": 10.7,
+        "tau": 1.049,
+        "flux": 0.104,
+        "marker": [
+          382,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      },
+      "after": {
+        "stop": 1,
+        "title": "初入环影",
+        "mode": "透光率",
+        "phase": "相位角 36°",
+        "openingDeg": 28,
+        "shiftR": -0.14,
+        "TPercent": 10.7,
+        "tau": 1.049,
+        "flux": 0.104,
+        "marker": [
+          382,
+          374,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      },
+      "roi": "terrain",
+      "boxXYWH": [
+        491,
+        337,
+        141,
+        244
+      ],
+      "rgbSha256": [
+        "c21a853a4c61e54b1b67278b3588db1a479aeefd9cc0199c0a73fb325460d3a4",
+        "af4b7b706de50a10e44fa6b995a8628b0589fc87960f00e8161f526d62b0bed0"
+      ],
+      "pixels": 34404,
+      "changedMaxChannelAtLeast8": 31896,
+      "meanAbsoluteRGB": 35.507373,
+      "deltaTPoints": 0,
+      "deltaTau": 0,
+      "deltaFlux": 0
+    },
+    {
+      "action": "04：画布获得焦点，Shift+↑ 两次，从明隙移至暗带",
+      "control": "marker",
+      "frames": [
+        "08-gap.png",
+        "09-dark.png"
+      ],
+      "before": {
+        "stop": 4,
+        "title": "明隙剖面",
+        "mode": "透光率",
+        "phase": "相位角 24°",
+        "openingDeg": 20,
+        "shiftR": 0.11,
+        "TPercent": 100,
+        "tau": 0,
+        "flux": 0.867,
+        "marker": [
+          511,
+          489,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      },
+      "after": {
+        "stop": 4,
+        "title": "明隙剖面",
+        "mode": "透光率",
+        "phase": "相位角 24°",
+        "openingDeg": 20,
+        "shiftR": 0.11,
+        "TPercent": 6.8,
+        "tau": 0.918,
+        "flux": 0.057,
+        "marker": [
+          511,
+          436,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          451,
+          290,
+          63
+        ]
+      },
+      "roi": "plot",
+      "boxXYWH": [
+        1039,
+        279,
+        290,
+        151
+      ],
+      "rgbSha256": [
+        "e46464447ab9bef2bb2f75aa86b7d613b9c1a69fe69009ebb5c4cf51b75e8387",
+        "42d652217ff410c041a117e5af39e6ae69bdb1346370a43c2f1a3bd6de999efd"
+      ],
+      "pixels": 43790,
+      "changedMaxChannelAtLeast8": 2378,
+      "meanAbsoluteRGB": 7.896841,
+      "deltaTPoints": -93.2,
+      "deltaTau": 0.918,
+      "deltaFlux": -0.81
+    },
+    {
+      "action": "05：点击向阳月面，对照夜侧探针直射通量",
+      "control": "marker",
+      "frames": [
+        "10-night.png",
+        "11-day.png"
+      ],
+      "before": {
+        "stop": 5,
+        "title": "远侧弯月",
+        "mode": "地貌",
+        "phase": "相位角 119°",
+        "openingDeg": 33,
+        "shiftR": 0.12,
+        "TPercent": 80.4,
+        "tau": 0.119,
+        "flux": 0,
+        "marker": [
+          557,
+          461,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          452,
+          290,
+          63
+        ]
+      },
+      "after": {
+        "stop": 5,
+        "title": "远侧弯月",
+        "mode": "地貌",
+        "phase": "相位角 119°",
+        "openingDeg": 33,
+        "shiftR": 0.12,
+        "TPercent": 100,
+        "tau": 0,
+        "flux": 0.433,
+        "marker": [
+          735,
+          409,
+          29,
+          29
+        ],
+        "canvas": [
+          0,
+          120,
+          1006,
+          661
+        ],
+        "plot": [
+          1039,
+          279,
+          290,
+          151
+        ],
+        "values": [
+          1039,
+          452,
+          290,
+          63
+        ]
+      },
+      "roi": "values",
+      "boxXYWH": [
+        1039,
+        452,
+        290,
+        63
+      ],
+      "rgbSha256": [
+        "a810b09539ab320d2eb18bb5c17e3863a9d6ec39cd77a7d73e38001c8a091cf8",
+        "d8076474b77d7517fcc121feb17852c6fd1e7d58dd5e6eebf053d21a2ef3a310"
+      ],
+      "pixels": 18270,
+      "changedMaxChannelAtLeast8": 479,
+      "meanAbsoluteRGB": 2.774056,
+      "deltaTPoints": 19.6,
+      "deltaTau": -0.119,
+      "deltaFlux": 0.433
+    }
+  ]
+}

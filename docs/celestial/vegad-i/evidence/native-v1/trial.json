@@ -1,0 +1,1067 @@
+{
+  "id": "vegad-i",
+  "route": "atlas-orbit:vegad-i",
+  "kind": "native-instrument",
+  "sourceCommit": "d6d8fe77244d9e8c6c7292d507f08ce270b5c5bce1e69797d4f2c28aa5bb23c5",
+  "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "aeec4637c90fbff8db67dc863d7bbdd94b81e4d2dee4867fd47f3981a809990f"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "15e5054627e4abf3f915c257e7b26bc97f0f01154221613752cabfab914a41d1"
+    }
+  },
+  "mode": "Atlas offline HTML / native orbit menu / no renderer imports or DOM writes",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "deviceScaleFactor": 1,
+  "reducedMotion": "reduce",
+  "method": "[x,y,w,h] from top-left of original viewport, outside controls. Y=0.2126R+0.7152G+0.0722B on 8-bit sRGB (not irradiance); dark Y<35; changed |ΔY|≥8. RGB SHA-256 over row-major R,G,B. Lit % is ideal disk area, not mean Y.",
+  "fonts": {
+    "Noto Sans CJK SC:charset=89c2": "NotoSansCJK-Regular.ttc: \"Noto Sans CJK SC\" \"Regular\"",
+    "sans-serif:charset=41": "DejaVuSans.ttf: \"DejaVu Sans\" \"Book\"",
+    "sans-serif:charset=21b3": "DejaVuSans.ttf: \"DejaVu Sans\" \"Book\""
+  },
+  "timeline": [
+    {
+      "action": "/ → Vega-D1",
+      "mode": "PROCEDURAL SYSTEM / 02",
+      "goal": "已选中Vega-D1。双击天体或点“抵近第一视角”可系内跃迁近轨，或直接登陆Vega-D1。",
+      "location": "织女星 · Vega 碎屑盘系 · Vega-D1",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "moon": "vegad-i",
+      "orbit": "false",
+      "launchers": [],
+      "focus": "BUTTON"
+    },
+    {
+      "action": "orbit vegad-i",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D1 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [
+        "vegad-i"
+      ],
+      "focus": "BODY"
+    },
+    {
+      "action": "click → instrument",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D1 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [
+        "vegad-i"
+      ],
+      "panel": "vegad-i",
+      "focus": "CANVAS",
+      "defaults": {
+        "pose": {
+          "title": "伴月初升",
+          "coords": "λ 0.0°　 φ 5.0°　 /　模拟坐标",
+          "zoom": "1.0×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 52,
+        "lit": 81,
+        "light": "52°　/　受光 81%",
+        "action": "记录光照",
+        "hint": "同一机位记录两次，比较阴影。",
+        "count": "00 / 08"
+      }
+    },
+    {
+      "action": "guide → Esc; g x v / within instrument",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D1 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [
+        "vegad-i"
+      ],
+      "panel": "vegad-i",
+      "focus": "BUTTON"
+    },
+    {
+      "action": "drag → return camera → wheel → reset → ArrowRight + zoom",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D1 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [
+        "vegad-i"
+      ],
+      "panel": "vegad-i",
+      "focus": "CANVAS",
+      "rotated": {
+        "pose": {
+          "title": "伴月初升",
+          "coords": "λ -13.4°　 φ 15.4°　 /　模拟坐标",
+          "zoom": "1.0×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 52,
+        "lit": 81,
+        "light": "52°　/　受光 81%",
+        "action": "返回机位",
+        "hint": "已换机位，点击返回首张。",
+        "count": "00 / 08"
+      },
+      "zoomed": {
+        "pose": {
+          "title": "伴月初升",
+          "coords": "λ 0.0°　 φ 5.0°　 /　模拟坐标",
+          "zoom": "1.4×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 52,
+        "lit": 81,
+        "light": "52°　/　受光 81%",
+        "action": "返回机位",
+        "hint": "已换机位，点击返回首张。",
+        "count": "00 / 08"
+      },
+      "adjusted": {
+        "pose": {
+          "title": "伴月初升",
+          "coords": "λ 3.0°　 φ 5.0°　 /　模拟坐标",
+          "zoom": "1.2×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 52,
+        "lit": 81,
+        "light": "52°　/　受光 81%",
+        "action": "返回机位",
+        "hint": "已换机位，点击返回首张。",
+        "count": "00 / 08"
+      }
+    },
+    {
+      "action": "Escape → orbit",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D1 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [
+        "vegad-i"
+      ],
+      "focus": "vegad-i"
+    },
+    {
+      "action": "Enter → instrument",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D1 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [
+        "vegad-i"
+      ],
+      "panel": "vegad-i",
+      "focus": "CANVAS",
+      "defaults": {
+        "pose": {
+          "title": "伴月初升",
+          "coords": "λ 0.0°　 φ 5.0°　 /　模拟坐标",
+          "zoom": "1.0×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 52,
+        "lit": 81,
+        "light": "52°　/　受光 81%",
+        "action": "记录光照",
+        "hint": "同一机位记录两次，比较阴影。",
+        "count": "00 / 08"
+      }
+    },
+    {
+      "action": "reject Δ29°",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D1 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [
+        "vegad-i"
+      ],
+      "panel": "vegad-i",
+      "focus": "INPUT",
+      "denied": {
+        "pose": {
+          "title": "伴月初升",
+          "coords": "λ 0.0°　 φ 5.0°　 /　模拟坐标",
+          "zoom": "1.0×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 81,
+        "lit": 58,
+        "light": "81°　/　受光 58%",
+        "action": "记录对照",
+        "hint": "首张 52°，请调节相角，至少相差 30°。",
+        "count": "00 / 08"
+      }
+    },
+    {
+      "action": "inner → orbit",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（宏大第一视角）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D1 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [
+        "vegad-i"
+      ],
+      "focus": "vegad-i"
+    },
+    {
+      "action": "V → chase",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（霜珠星舰追尾）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D1 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [
+        "vegad-i"
+      ],
+      "focus": "vegad-i"
+    },
+    {
+      "action": "X → Vega system",
+      "mode": "PROCEDURAL SYSTEM / 02",
+      "goal": "已返回Vega-D1轨道观测。",
+      "location": "织女星 · Vega 碎屑盘系 · Vega-D1",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "moon": "vegad-i",
+      "orbit": "false",
+      "launchers": [],
+      "focus": "BODY"
+    },
+    {
+      "action": "G → vegad-i",
+      "mode": "PROCEDURAL SYSTEM / 02",
+      "goal": "已返回Vega-D1轨道观测。",
+      "location": "织女星 · Vega 碎屑盘系 · Vega-D1",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "moon": "vegad-i",
+      "orbit": "false",
+      "launchers": [],
+      "focus": "BODY",
+      "previousOrbit": null,
+      "target": "Vega-D1Vega d · 虚构外环巨行星 · 卫星跃迁近轨"
+    },
+    {
+      "action": "orbit vegad-i",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（霜珠星舰追尾）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D1 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [
+        "vegad-i"
+      ],
+      "focus": "BODY"
+    },
+    {
+      "action": "click → instrument",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（霜珠星舰追尾）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D1 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [
+        "vegad-i"
+      ],
+      "panel": "vegad-i",
+      "focus": "CANVAS",
+      "defaults": {
+        "pose": {
+          "title": "伴月初升",
+          "coords": "λ 0.0°　 φ 5.0°　 /　模拟坐标",
+          "zoom": "1.0×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 52,
+        "lit": 81,
+        "light": "52°　/　受光 81%",
+        "action": "记录光照",
+        "hint": "同一机位记录两次，比较阴影。",
+        "count": "00 / 08"
+      }
+    },
+    {
+      "action": "outer → orbit",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（霜珠星舰追尾）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D1 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [
+        "vegad-i"
+      ],
+      "focus": "vegad-i"
+    },
+    {
+      "action": "G → vegad-ii",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（霜珠星舰追尾）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D1 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [],
+      "focus": "BODY",
+      "previousOrbit": "vegad-i",
+      "target": "Vega-D2Vega d · 虚构外环巨行星 · 卫星跃迁近轨"
+    },
+    {
+      "action": "orbit vegad-ii",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D2 超级巨无霸近轨（霜珠星舰追尾）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D2 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [
+        "vegad-ii"
+      ],
+      "focus": "BODY"
+    },
+    {
+      "action": "G → vegad-i",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D2 超级巨无霸近轨（霜珠星舰追尾）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D2 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [],
+      "focus": "BODY",
+      "previousOrbit": "vegad-ii",
+      "target": "Vega-D1Vega d · 虚构外环巨行星 · 卫星跃迁近轨"
+    },
+    {
+      "action": "orbit vegad-i",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（霜珠星舰追尾）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D1 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [
+        "vegad-i"
+      ],
+      "focus": "BODY"
+    },
+    {
+      "action": "click → instrument",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（霜珠星舰追尾）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D1 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [
+        "vegad-i"
+      ],
+      "panel": "vegad-i",
+      "focus": "CANVAS",
+      "defaults": {
+        "pose": {
+          "title": "伴月初升",
+          "coords": "λ 0.0°　 φ 5.0°　 /　模拟坐标",
+          "zoom": "1.0×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 52,
+        "lit": 81,
+        "light": "52°　/　受光 81%",
+        "action": "记录光照",
+        "hint": "同一机位记录两次，比较阴影。",
+        "count": "00 / 08"
+      }
+    },
+    {
+      "action": "Escape → orbit",
+      "mode": "ORBITAL FLIGHT / 04",
+      "goal": "Vega-D1 超级巨无霸近轨（霜珠星舰追尾）· V 切换星舰追尾 · G 系内/系外跃迁 · L 降落地表 · X 返回观测",
+      "location": "Vega-D1 超级近轨",
+      "camera": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "moon": "vegad-i",
+      "orbit": "true",
+      "launchers": [
+        "vegad-i"
+      ],
+      "focus": "vegad-i"
+    },
+    {
+      "action": "X → Vega system",
+      "mode": "PROCEDURAL SYSTEM / 02",
+      "goal": "已返回Vega-D1轨道观测。",
+      "location": "织女星 · Vega 碎屑盘系 · Vega-D1",
+      "camera": "星图预设 · 轨道与行星环境为探索示意",
+      "moon": "vegad-i",
+      "orbit": "false",
+      "launchers": [],
+      "focus": "BODY"
+    }
+  ],
+  "pairs": [
+    {
+      "action": "station button 1 → 记录光照 → 相角 → 记录对照 → 切换光照 ×2",
+      "a": {
+        "file": "01-A.png",
+        "pose": {
+          "title": "伴月初升",
+          "coords": "λ 0.0°　 φ 5.0°　 /　模拟坐标",
+          "zoom": "1.0×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 52,
+        "lit": 81,
+        "light": "52°　/　受光 81%",
+        "action": "记录光照",
+        "hint": "同一机位记录两次，比较阴影。",
+        "count": "00 / 08"
+      },
+      "b": {
+        "file": "01-B.png",
+        "pose": {
+          "title": "伴月初升",
+          "coords": "λ 0.0°　 φ 5.0°　 /　模拟坐标",
+          "zoom": "1.0×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 105,
+        "lit": 37,
+        "light": "105°　/　受光 37%",
+        "action": "切换光照",
+        "hint": "已对照 52° 与 105°",
+        "count": "01 / 08"
+      },
+      "regions": [
+        {
+          "label": "明暗线",
+          "rect": [
+            602,
+            196,
+            435,
+            367
+          ],
+          "before": {
+            "rgbSha256": "c91853a8568b9439a248b9a4fc1757cb69a51e0731e1a5041475b4a4cfc5e9a0",
+            "meanY": 116.3593,
+            "darkPx": 36370
+          },
+          "after": {
+            "rgbSha256": "243688a4275a6e6b017e985190e081befce8572983160e747ac5b7d3e4e0ced6",
+            "meanY": 44.7818,
+            "darkPx": 115532
+          },
+          "meanAbsY": 71.9905,
+          "changedPx": 122791,
+          "totalPx": 159645,
+          "changedPct": 76.915
+        },
+        {
+          "label": "母星及环",
+          "rect": [
+            166,
+            158,
+            307,
+            130
+          ],
+          "before": {
+            "rgbSha256": "d4d3fd6bff59740addc6ede44c8a44cc3cbd6a9acae13873e566b45c78a2ab04",
+            "meanY": 30.1038,
+            "darkPx": 26312
+          },
+          "after": {
+            "rgbSha256": "890bb9103828969cb147de351b91313f0f91e8e47dfca0ff2086f9747ba7a891",
+            "meanY": 19.4492,
+            "darkPx": 34020
+          },
+          "meanAbsY": 12.469,
+          "changedPx": 15183,
+          "totalPx": 39910,
+          "changedPct": 38.0431
+        }
+      ],
+      "recallRgbSha256": [
+        "c91853a8568b9439a248b9a4fc1757cb69a51e0731e1a5041475b4a4cfc5e9a0",
+        "d4d3fd6bff59740addc6ede44c8a44cc3cbd6a9acae13873e566b45c78a2ab04"
+      ]
+    },
+    {
+      "action": "key 2 → 记录光照 → 相角 → 记录对照 → 切换光照 ×2",
+      "a": {
+        "file": "02-A.png",
+        "pose": {
+          "title": "散羽坑",
+          "coords": "λ -23.0°　 φ 12.0°　 /　模拟坐标",
+          "zoom": "4.1×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 25,
+        "lit": 95,
+        "light": "25°　/　受光 95%",
+        "action": "记录光照",
+        "hint": "同一机位记录两次，比较阴影。",
+        "count": "01 / 08"
+      },
+      "b": {
+        "file": "02-B.png",
+        "pose": {
+          "title": "散羽坑",
+          "coords": "λ -23.0°　 φ 12.0°　 /　模拟坐标",
+          "zoom": "4.1×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 65,
+        "lit": 71,
+        "light": "65°　/　受光 71%",
+        "action": "切换光照",
+        "hint": "已对照 25° 与 65°",
+        "count": "02 / 08"
+      },
+      "regions": [
+        {
+          "label": "放射纹及峰",
+          "rect": [
+            512,
+            212,
+            614,
+            336
+          ],
+          "before": {
+            "rgbSha256": "12e3832665a846830782caf4f47a99ba8c86d4d3f3040fb91eaaf21ac7ea60df",
+            "meanY": 180.4773,
+            "darkPx": 50
+          },
+          "after": {
+            "rgbSha256": "9fde5f454fbc22154428116d58d1434feccbd78cc22fc3c20710748e962f5970",
+            "meanY": 108.496,
+            "darkPx": 31798
+          },
+          "meanAbsY": 72.248,
+          "changedPx": 201321,
+          "totalPx": 206304,
+          "changedPct": 97.5846
+        }
+      ],
+      "recallRgbSha256": [
+        "12e3832665a846830782caf4f47a99ba8c86d4d3f3040fb91eaaf21ac7ea60df"
+      ]
+    },
+    {
+      "action": "station button 3 → 记录光照 → 相角 → 记录对照 → 切换光照 ×2",
+      "a": {
+        "file": "03-A.png",
+        "pose": {
+          "title": "双生洼地",
+          "coords": "λ 60.0°　 φ -25.0°　 /　模拟坐标",
+          "zoom": "4.7×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 67,
+        "lit": 70,
+        "light": "67°　/　受光 70%",
+        "action": "记录光照",
+        "hint": "同一机位记录两次，比较阴影。",
+        "count": "02 / 08"
+      },
+      "b": {
+        "file": "03-B.png",
+        "pose": {
+          "title": "双生洼地",
+          "coords": "λ 60.0°　 φ -25.0°　 /　模拟坐标",
+          "zoom": "4.7×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 27,
+        "lit": 95,
+        "light": "27°　/　受光 95%",
+        "action": "切换光照",
+        "hint": "已对照 67° 与 27°",
+        "count": "03 / 08"
+      },
+      "regions": [
+        {
+          "label": "重叠坑缘",
+          "rect": [
+            602,
+            204,
+            448,
+            382
+          ],
+          "before": {
+            "rgbSha256": "816fb322516a67ee0f6f7309819d4eb62cfd5f51b96f9c9d377dbb131da01ff9",
+            "meanY": 79.3728,
+            "darkPx": 31073
+          },
+          "after": {
+            "rgbSha256": "2023c0a3b4656ad0e5eda10e55c75b1d1b58fe198ec73c59bd6d99e11bb26984",
+            "meanY": 137.1051,
+            "darkPx": 0
+          },
+          "meanAbsY": 57.7536,
+          "changedPx": 168656,
+          "totalPx": 171136,
+          "changedPct": 98.5509
+        }
+      ],
+      "recallRgbSha256": [
+        "816fb322516a67ee0f6f7309819d4eb62cfd5f51b96f9c9d377dbb131da01ff9"
+      ]
+    },
+    {
+      "action": "key 4 → 记录光照 → 相角 → 记录对照 → 切换光照 ×2",
+      "a": {
+        "file": "04-A.png",
+        "pose": {
+          "title": "针晷环谷",
+          "coords": "λ 131.0°　 φ 16.0°　 /　模拟坐标",
+          "zoom": "5.8×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 79,
+        "lit": 60,
+        "light": "79°　/　受光 60%",
+        "action": "记录光照",
+        "hint": "同一机位记录两次，比较阴影。",
+        "count": "03 / 08"
+      },
+      "b": {
+        "file": "04-B.png",
+        "pose": {
+          "title": "针晷环谷",
+          "coords": "λ 131.0°　 φ 16.0°　 /　模拟坐标",
+          "zoom": "5.8×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 39,
+        "lit": 89,
+        "light": "39°　/　受光 89%",
+        "action": "切换光照",
+        "hint": "已对照 79° 与 39°",
+        "count": "04 / 08"
+      },
+      "regions": [
+        {
+          "label": "中央峰长影",
+          "rect": [
+            819,
+            353,
+            262,
+            115
+          ],
+          "before": {
+            "rgbSha256": "b7cfd6d82e41d1acb911331c15bd4834185a9c7ad26a5c29f31c73b3a2fab6e4",
+            "meanY": 21.7983,
+            "darkPx": 25667
+          },
+          "after": {
+            "rgbSha256": "f3326ef85b26e4b192707e2af94d7811df1b4c300a211384fc842dca3fd64311",
+            "meanY": 89.9438,
+            "darkPx": 3537
+          },
+          "meanAbsY": 68.1455,
+          "changedPx": 26996,
+          "totalPx": 30130,
+          "changedPct": 89.5984
+        }
+      ],
+      "recallRgbSha256": [
+        "b7cfd6d82e41d1acb911331c15bd4834185a9c7ad26a5c29f31c73b3a2fab6e4"
+      ]
+    },
+    {
+      "action": "station button 5 → 记录光照 → 相角 → 记录对照 → 切换光照 ×2",
+      "a": {
+        "file": "05-A.png",
+        "pose": {
+          "title": "极冠坑群",
+          "coords": "λ -108.0°　 φ 66.0°　 /　模拟坐标",
+          "zoom": "2.1×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 59,
+        "lit": 76,
+        "light": "59°　/　受光 76%",
+        "action": "记录光照",
+        "hint": "同一机位记录两次，比较阴影。",
+        "count": "04 / 08"
+      },
+      "b": {
+        "file": "05-B.png",
+        "pose": {
+          "title": "极冠坑群",
+          "coords": "λ -108.0°　 φ 66.0°　 /　模拟坐标",
+          "zoom": "2.1×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 19,
+        "lit": 97,
+        "light": "19°　/　受光 97%",
+        "action": "切换光照",
+        "hint": "已对照 59° 与 19°",
+        "count": "05 / 08"
+      },
+      "regions": [
+        {
+          "label": "高纬坑壁",
+          "rect": [
+            589,
+            212,
+            499,
+            351
+          ],
+          "before": {
+            "rgbSha256": "8a63822cf7d00acf79441c64322bc97f3f0d7b9db96690346f2890b7e3851709",
+            "meanY": 97.0182,
+            "darkPx": 19650
+          },
+          "after": {
+            "rgbSha256": "5a0696760190dd160b291373562d93f4d7e2556bfe721d009c36a663ee01fda9",
+            "meanY": 149.9899,
+            "darkPx": 73
+          },
+          "meanAbsY": 53.6371,
+          "changedPx": 168797,
+          "totalPx": 175149,
+          "changedPct": 96.3734
+        }
+      ],
+      "recallRgbSha256": [
+        "8a63822cf7d00acf79441c64322bc97f3f0d7b9db96690346f2890b7e3851709"
+      ]
+    },
+    {
+      "action": "key 6 → 记录光照 → 相角 → 记录对照 → 切换光照 ×2",
+      "a": {
+        "file": "06-A.png",
+        "pose": {
+          "title": "琥珀盆地",
+          "coords": "λ -91.0°　 φ -24.0°　 /　模拟坐标",
+          "zoom": "2.5×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 40,
+        "lit": 88,
+        "light": "40°　/　受光 88%",
+        "action": "记录光照",
+        "hint": "同一机位记录两次，比较阴影。",
+        "count": "05 / 08"
+      },
+      "b": {
+        "file": "06-B.png",
+        "pose": {
+          "title": "琥珀盆地",
+          "coords": "λ -91.0°　 φ -24.0°　 /　模拟坐标",
+          "zoom": "2.5×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 80,
+        "lit": 59,
+        "light": "80°　/　受光 59%",
+        "action": "切换光照",
+        "hint": "已对照 40° 与 80°",
+        "count": "06 / 08"
+      },
+      "regions": [
+        {
+          "label": "盆底与高地",
+          "rect": [
+            499,
+            181,
+            627,
+            420
+          ],
+          "before": {
+            "rgbSha256": "74a36650459416293f41bb24123f66245a3df2433caeaec9b177b7eccebb0383",
+            "meanY": 105.4618,
+            "darkPx": 2273
+          },
+          "after": {
+            "rgbSha256": "a7635414433899e99a94e7abe01aa9a5a2db40162efdb114290519c0dd69011b",
+            "meanY": 44.8388,
+            "darkPx": 121192
+          },
+          "meanAbsY": 60.6841,
+          "changedPx": 260733,
+          "totalPx": 263340,
+          "changedPct": 99.01
+        }
+      ],
+      "recallRgbSha256": [
+        "74a36650459416293f41bb24123f66245a3df2433caeaec9b177b7eccebb0383"
+      ]
+    },
+    {
+      "action": "station button 7 → 记录光照 → 相角 → 记录对照 → 切换光照 ×2",
+      "a": {
+        "file": "07-A.png",
+        "pose": {
+          "title": "七珠列坑",
+          "coords": "λ -164.0°　 φ -17.0°　 /　模拟坐标",
+          "zoom": "4.3×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 63,
+        "lit": 73,
+        "light": "63°　/　受光 73%",
+        "action": "记录光照",
+        "hint": "同一机位记录两次，比较阴影。",
+        "count": "06 / 08"
+      },
+      "b": {
+        "file": "07-B.png",
+        "pose": {
+          "title": "七珠列坑",
+          "coords": "λ -164.0°　 φ -17.0°　 /　模拟坐标",
+          "zoom": "4.3×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 23,
+        "lit": 96,
+        "light": "23°　/　受光 96%",
+        "action": "切换光照",
+        "hint": "已对照 63° 与 23°",
+        "count": "07 / 08"
+      },
+      "regions": [
+        {
+          "label": "弧形列坑",
+          "rect": [
+            453,
+            189,
+            678,
+            336
+          ],
+          "before": {
+            "rgbSha256": "037a6b4c968dc6d8e3f71498a010545f58552a8ad301022541fde957593a15b4",
+            "meanY": 109.0107,
+            "darkPx": 10849
+          },
+          "after": {
+            "rgbSha256": "d2d89228b31ffd55b42117c86829e2736b54b87d483175da769a984a87361f0b",
+            "meanY": 166.3351,
+            "darkPx": 10
+          },
+          "meanAbsY": 57.442,
+          "changedPx": 224991,
+          "totalPx": 227808,
+          "changedPct": 98.7634
+        }
+      ],
+      "recallRgbSha256": [
+        "037a6b4c968dc6d8e3f71498a010545f58552a8ad301022541fde957593a15b4"
+      ]
+    },
+    {
+      "action": "key 8 → 记录光照 → 相角 → 记录对照 → 切换光照 ×2",
+      "a": {
+        "file": "08-A.png",
+        "pose": {
+          "title": "背光掠过",
+          "coords": "λ 173.0°　 φ 22.0°　 /　模拟坐标",
+          "zoom": "1.1×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 143,
+        "lit": 10,
+        "light": "143°　/　受光 10%",
+        "action": "记录光照",
+        "hint": "同一机位记录两次，比较阴影。",
+        "count": "07 / 08"
+      },
+      "b": {
+        "file": "08-B.png",
+        "pose": {
+          "title": "背光掠过",
+          "coords": "λ 173.0°　 φ 22.0°　 /　模拟坐标",
+          "zoom": "1.1×",
+          "canvas": {
+            "x": 0,
+            "y": 36,
+            "width": 1280,
+            "height": 764
+          }
+        },
+        "phase": 73,
+        "lit": 65,
+        "light": "73°　/　受光 65%",
+        "action": "切换光照",
+        "hint": "已对照 143° 与 73°",
+        "count": "08 / 08"
+      },
+      "regions": [
+        {
+          "label": "亮弧与暗面",
+          "rect": [
+            538,
+            181,
+            550,
+            405
+          ],
+          "before": {
+            "rgbSha256": "768be1845c4c4ac423bda931827f765ce65d7b358a659276d531939cd69950e2",
+            "meanY": 20.3598,
+            "darkPx": 208838
+          },
+          "after": {
+            "rgbSha256": "471caaeea94f147327e8094aab2412579ffe34b9e674137edc3472b0cf9557f5",
+            "meanY": 78.9257,
+            "darkPx": 96691
+          },
+          "meanAbsY": 58.5997,
+          "changedPx": 127235,
+          "totalPx": 222750,
+          "changedPct": 57.1201
+        }
+      ],
+      "recallRgbSha256": [
+        "768be1845c4c4ac423bda931827f765ce65d7b358a659276d531939cd69950e2"
+      ]
+    }
+  ],
+  "errors": [],
+  "browser": "141.0.7390.0"
+}

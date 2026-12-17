@@ -1,0 +1,250 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "vegad-ii",
+  "sourceCommit": "d6d8fe77244d9e8c6c7292d507f08ce270b5c5bce1e69797d4f2c28aa5bb23c5",
+  "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "aeec4637c90fbff8db67dc863d7bbdd94b81e4d2dee4867fd47f3981a809990f"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "15e5054627e4abf3f915c257e7b26bc97f0f01154221613752cabfab914a41d1"
+    }
+  },
+  "routes": {
+    "atlas-orbit:vegad-ii": {
+      "kind": "native-instrument",
+      "entry": "追光 → 星图 → 导航 Vega-D2 → G 选 Vega-D2 近轨 → 双弦断带",
+      "exit": "Esc（含连发）、退出观测、返回近轨三种退出；G 当前为 D2，Esc 关菜单，X 回织女星图保留 D2",
+      "reset": "X 后 G 再进：默认 01、10° N 3° E、3.82 R、32°、VIS；仅保留玩家标记，召回后到达所记经纬度",
+      "focus": "进入时焦点在观测画布，退出时回到 D2 入口；Enter 可再开，G / X / V 与导航快捷键不穿透",
+      "neighbor": "G → Vega-D1 → Vega d → Vega-D2；逐站检查唯一入口与名称，D2 观测窗不残留",
+      "report": {
+        "file": "trials.json",
+        "sha256": "e2d75ad6fa63e861cd136100dece7f4b77a178c6a623a297266a8b89bce80295"
+      },
+      "change": {
+        "channel": "instrument-renderer",
+        "action": "04 掠光剖面：相位角控件按 Home，78° → 0°；同坐标 ROI 的原始 RGB8 摘要",
+        "before": "4091a7fd1956dad0912050fea5baf24dd86dbc9ad62ea289c3628cc5c7da05fa",
+        "after": "71a6aa973f0cba5d46fe7a8bc185856389e07a5e75bbfbe62474c76d4b890baa"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-a.png",
+      "sha256": "33684572ae976b4be305f71e056bf6aeb2218930f495ef753d73ac7ee5b07e17",
+      "caption": "01 操作前 · 双弦断带 · 双带交叠与偏心坑 · VIS　/　反射光模拟 · 10.0° N　3.0° E · 3.82 R · 32°",
+      "viewport": [
+        1280,
+        800
+      ],
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "route": "atlas-orbit:vegad-ii",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "01-b.png",
+      "sha256": "b2542408ae4da968c3fba3d84bfde4b44df9ab7e579ecf227fdee83d8b563d61",
+      "caption": "01 操作后 · 双弦断带 · 双带交叠与偏心坑 · RELIEF　/　相对高差 · 10.0° N　3.0° E · 3.82 R · 32°",
+      "viewport": [
+        1280,
+        800
+      ],
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "route": "atlas-orbit:vegad-ii",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "02-a.png",
+      "sha256": "4ba3c4ed975634d1e4795f0450c6910154cfc4e7659b4bf7e0f5f2d651e876fe",
+      "caption": "02 操作前 · 弦眼撞击坑 · 峰、阶地和坑缘 · VIS　/　反射光模拟 · 22.0° N　26.0° W · 1.69 R · 59°",
+      "viewport": [
+        1280,
+        800
+      ],
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "route": "atlas-orbit:vegad-ii",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "02-b.png",
+      "sha256": "7bf93e25213fb2e2a72d8dddd07033878379023590cd29fb2192efb8390864e4",
+      "caption": "02 操作后 · 弦眼撞击坑 · 峰、阶地和坑缘 · RELIEF　/　相对高差 · 22.0° N　26.0° W · 1.69 R · 59°",
+      "viewport": [
+        1280,
+        800
+      ],
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "route": "atlas-orbit:vegad-ii",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "03-a.png",
+      "sha256": "b9af0d956f8978277f734fcb20eed9c2aecbbdb738ac2116f1dbdf8a485a15be",
+      "caption": "03 操作前 · 错切交点 · 斜带切过宽带 · VIS　/　反射光模拟 · 2.0° N　1.0° E · 1.45 R · 55°",
+      "viewport": [
+        1280,
+        800
+      ],
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "route": "atlas-orbit:vegad-ii",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "03-b.png",
+      "sha256": "a4bfdf1f6369cc0970ac047f3d86e2c8413dacc6c4484c26217a10b1b12e02e7",
+      "caption": "03 操作后 · 错切交点 · 斜带切过宽带 · RELIEF　/　相对高差 · 2.0° N　1.0° E · 1.45 R · 55°",
+      "viewport": [
+        1280,
+        800
+      ],
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "route": "atlas-orbit:vegad-ii",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "04-a.png",
+      "sha256": "0279fa892f08e9f8e570c67a227821a9a6d9fc27e6bf23e7ed8eaf56710fc39a",
+      "caption": "04 操作前 · 掠光剖面 · 可见光下的陡坎 · VIS　/　反射光模拟 · 14.0° N　30.0° E · 1.83 R · 78°",
+      "viewport": [
+        1280,
+        800
+      ],
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "route": "atlas-orbit:vegad-ii",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "04-b.png",
+      "sha256": "01c5e88e647cb9eb84ffd31e94a8a51f3524f6aa768b694810a116f8565cf5b7",
+      "caption": "04 操作后 · 掠光剖面 · 可见光下的陡坎 · VIS　/　反射光模拟 · 14.0° N　30.0° E · 1.83 R · 0°",
+      "viewport": [
+        1280,
+        800
+      ],
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "route": "atlas-orbit:vegad-ii",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "05-a.png",
+      "sha256": "f69b3d6b58f2d80d86725fc07172302cd271b3ddba81b11c27cbd0b942e4da95",
+      "caption": "05 操作前 · 南侧遗盆 · 残环被沟带切断 · VIS　/　反射光模拟 · 23.0° S　126.0° E · 2.42 R · 27°",
+      "viewport": [
+        1280,
+        800
+      ],
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "route": "atlas-orbit:vegad-ii",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "05-b.png",
+      "sha256": "2b7b060b8b6dea5bc64d75fde97b5d14952a7fbae77bc45c64e580c0d9909157",
+      "caption": "05 操作后 · 南侧遗盆 · 残环被沟带切断 · RELIEF　/　相对高差 · 23.0° S　126.0° E · 2.42 R · 27°",
+      "viewport": [
+        1280,
+        800
+      ],
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "route": "atlas-orbit:vegad-ii",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "06-a.png",
+      "sha256": "0045d467deb0e16f2fc24b4b9d0608a4e1edbf2191f912d4a6fed0e6dd907391",
+      "caption": "06 操作前 · 高差图谱 · 盆侧低地与坡面 · RELIEF　/　相对高差 · 26.0° S　111.0° E · 1.70 R · 41°",
+      "viewport": [
+        1280,
+        800
+      ],
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "route": "atlas-orbit:vegad-ii",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "06-b.png",
+      "sha256": "6738f2f545999f6e10c2c2a1e9d40a66a59d59de9dfdacdd1864e0848e41d2ee",
+      "caption": "06 操作后 · 高差图谱 · 盆侧低地与坡面 · VIS　/　反射光模拟 · 26.0° S　111.0° E · 1.70 R · 41°",
+      "viewport": [
+        1280,
+        800
+      ],
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "route": "atlas-orbit:vegad-ii",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "07-a.png",
+      "sha256": "e1b6902b36f8f3927145e72065abb1459cbb708c614d78b893846064602ca542",
+      "caption": "07 操作前 · 北极坑原 · 高纬坑和暗原 · VIS　/　反射光模拟 · 68.0° N　106.0° W · 2.03 R · 49°",
+      "viewport": [
+        1280,
+        800
+      ],
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "route": "atlas-orbit:vegad-ii",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "07-b.png",
+      "sha256": "436b8c85491673d3e8150ff2a9447efe08d6b2a0c86b1a0d43dabd9b462902e8",
+      "caption": "07 操作后 · 北极坑原 · 高纬坑和暗原 · VIS　/　反射光模拟 · 68.0° N　106.0° W · 2.03 R · 0°",
+      "viewport": [
+        1280,
+        800
+      ],
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "route": "atlas-orbit:vegad-ii",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "08-a.png",
+      "sha256": "f023150c9e6b93cfa7abbf18a3b82a6c20be738e5e2bcff702bd7e03516050a8",
+      "caption": "08 操作前 · 薄弦余照 · 弦眼坑与晨昏线 · VIS　/　反射光模拟 · 13.0° S　50.0° W · 3.49 R · 122°",
+      "viewport": [
+        1280,
+        800
+      ],
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "route": "atlas-orbit:vegad-ii",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "08-b.png",
+      "sha256": "13081c8b9e0b4fca0d9c3103c9024f6a56fbef8054108f6d258fd065af2b960c",
+      "caption": "08 操作后 · 薄弦余照 · 弦眼坑与晨昏线 · VIS　/　反射光模拟 · 13.0° S　50.0° W · 3.49 R · 0°",
+      "viewport": [
+        1280,
+        800
+      ],
+      "build": "31e6c47ae6ad15110b0b9d6eb02aeb94cb57fb14be707b93c65308600e98f7bd",
+      "route": "atlas-orbit:vegad-ii",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "b2ec6146389dc8aa7ad2627cc2909a5d3a50ea241711e81bd3bfb3a883d6cb3d"
+  }
+}
