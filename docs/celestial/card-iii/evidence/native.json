@@ -1,0 +1,66 @@
+{
+  "kind": "native",
+  "id": "card-iii",
+  "route": "atlas-orbit:card-iii",
+  "integrated": false,
+  "shots": [
+    {
+      "file": "09-native-orbit.png",
+      "width": 1180,
+      "height": 720,
+      "view": "orbit",
+      "title": "Argos III 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "planet": "carina-d",
+      "moon": "card-iii",
+      "sha256": "66a00efe217466c28cf591ad4843f3d1624126062c6c1256c224ef0c05bd0da6"
+    },
+    {
+      "file": "10-native-chase.png",
+      "width": 1180,
+      "height": 720,
+      "view": "orbit",
+      "title": "Argos III 超级近轨",
+      "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)",
+      "planet": "carina-d",
+      "moon": "card-iii",
+      "sha256": "7ab3bbb62bb21a856413debc541d6599fbd132db01a98f1e1a0e04cbb8098caf"
+    },
+    {
+      "file": "11-native-return.png",
+      "width": 1180,
+      "height": 720,
+      "view": "solar",
+      "title": "船底座 · Carina 蓝巨星域 · Argos III",
+      "meta": "星图预设 · 轨道与行星环境为探索示意",
+      "planet": "carina-d",
+      "moon": "card-iii",
+      "sha256": "c15ecbc521b82d611820b60b7b1fc995953328d5a92ddb5e305aa7a64b3026d2"
+    }
+  ],
+  "errors": [],
+  "engine": "138.0.7204.0",
+  "manifest": "53d87bcfb4106deded01dec2f758453b2fb3b3c96084bb1e3d2f85fc90d482e3",
+  "selection": {
+    "view": "solar",
+    "title": "船底座 · Carina 蓝巨星域 · Argos III",
+    "meta": "星图预设 · 轨道与行星环境为探索示意",
+    "planet": "carina-d",
+    "moon": "card-iii"
+  },
+  "reentry": {
+    "view": "orbit",
+    "title": "Argos III 超级近轨",
+    "meta": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+    "planet": "carina-d",
+    "moon": "card-iii"
+  },
+  "restored": {
+    "view": "solar",
+    "title": "船底座 · Carina 蓝巨星域 · Argos III",
+    "meta": "星图预设 · 轨道与行星环境为探索示意",
+    "planet": "carina-d",
+    "moon": "card-iii"
+  },
+  "passed": true
+}

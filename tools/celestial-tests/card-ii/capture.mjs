@@ -1,0 +1,70 @@
+import { pathToFileURL } from 'node:url';
+import { join } from 'node:path';
+import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import { run, hash, save, out } from './browser.mjs';
+import { stops, measure, pick } from '../../../src/celestial-observers/card-ii/model.js';
+const product = join(out,'argos-ii.html'), original = hash(await readFile(product));
+const shots=['first-light','fringe','umbra','window','night-pass','scarp','south-grid','egress'];
+await run({width:1440,height:900}, async ({page,report,snap,fonts})=>{
+  Object.assign(report,{route:'atlas-orbit:card-ii',kind:'component-only',integrated:false,
+    file:'argos-ii.html',productSha256:original});
+  await page.goto(pathToFileURL(product).href);
+  const find=s=>page.locator(s);
+  const ready=()=>find('[data-observer="card-ii"][data-ready="true"]').waitFor({state:'attached'});
+  const begin=async()=>{await find('#start').click();await ready();};
+  await begin();
+  report.fonts = await fonts('title');
+  console.log("actual fonts",report.fonts);
+  assert(report.fonts.some(f=>f.familyName.includes('CJK')&&f.glyphCount>=4));
+  assert(report.fonts.some(f=>!f.familyName.includes('CJK') && f.glyphCount>=5));
+  const read=async s=>await find(s).textContent();
+  for(const [i,stop] of stops.entries()){
+    // Select stops through the same controls as a user, never injected state.
+    if(i===6)await page.setViewportSize({width:412,height:880});
+    if(i===7)await page.setViewportSize({width:1440,height:900});
+    await find('[data-stop="'+i+'"]').click();
+    await ready();
+    const calc=measure(stop);
+    assert.equal(await read('#trans'),(calc.T*100).toFixed(1));
+    assert.equal(await read('#flux'),calc.flux.toFixed(3));
+    assert.equal(await read('#tau'),calc.tau.toFixed(3));
+    assert.equal(await read('h2'),stop.title);
+    const box=await find('canvas').boundingBox(), marker=await find('.mark').boundingBox();
+    assert(marker.x>box.x && marker.x+marker.width<box.x+box.width);
+    assert(marker.y>box.y && marker.y+marker.height<box.y+box.height);
+    assert(await find('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth+1));
+    await snap('0'+(i+1)+'-'+shots[i],{title:stop.title,index:i+1,channel:stop.mode?'transmission':'terrain',
+      transmittance:calc.T,directFlux:calc.flux,point:stop.point});
+  }
+  await find('[data-stop="0"]').click();await ready();
+  const startT=await read('#trans');
+  await find('#opening').press('End');await ready();
+  assert.notEqual(await read('#trans'),startT);
+  await find('#shift').press('Home');await ready();
+  assert.equal(await read('#trans'),'100.0');
+  await find('[data-mode="1"]').click();await ready();
+  assert.equal(await find('[data-mode="1"]').getAttribute('aria-pressed'),'true');
+  await find('.reset').click();await ready();
+  assert.equal(await read('#trans'),startT);
+  const b=await find('canvas').boundingBox();
+  const px=Math.round(b.x+b.width*.48),py=Math.round(b.y+b.height*.5);
+  const point=pick(stops[0],b.width,b.height,px-b.x,py-b.y);
+  await page.mouse.click(px,py);
+  const moved=await read('#flux');
+  assert.equal(moved,measure(stops[0],point).flux.toFixed(3));
+  await find('canvas').press('ArrowLeft');
+  assert.equal(await read('#flux'),measure(stops[0],[point[0]-.02,point[1]]).flux.toFixed(3));
+  await find('.exit').click();
+  await find('[data-observer]').waitFor({state:'detached'});
+  assert.equal(await find('#start').getAttribute('data-closed'),'button');
+  assert(await find('#start').evaluate(b=>b===document.activeElement));
+  await begin();assert.equal(await read('#trans'),startT);
+  await page.keyboard.press('Escape');
+  await find('[data-observer]').waitFor({state:'detached'});
+  assert.equal(await find('#start').getAttribute('data-closed'),'escape');
+  assert.equal(hash(await readFile(product)),original);
+  report.checks=['8 views / detector, flux, tau','opening & offset','channel','reset','pick','keyboard','close & restore focus','re-entry','escape','unchanged build'];
+  assert.deepEqual(report.errors,[]);
+  await save('component.json',report);
+});

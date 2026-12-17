@@ -1,0 +1,30 @@
+{
+  "base": "798d4ae462f350a6040b247c822ddc43273bf79cd1f0c5c7bab2d0443007b3cc",
+  "lease": "4330a3ed5c75c4d60203a29fcf4d9e9ebe69c0b7e41731b32e4ccf9e76ea9664",
+  "slot": 6,
+  "worker": "dot-atlas-quasar-b31f2a7d",
+  "node": "24.24.0",
+  "esbuild": "0.24.2",
+  "three": "0.160.1",
+  "playwright": "1.62.1",
+  "chromiumDistribution": "@sparticuz/chromium@138.0.2",
+  "files": {
+    "build.mjs": "a79a7ace4ab97cd426f81ea0f84b996b221eb97aabaa20633774c5e28e06a024",
+    "index.html": "b2bb23252d5506cee03f50761e45fd65c5d2a9496973079aadc54efe40963220",
+    "package-lock.json": "1b1e8af192828cd669a29658d099d41965298950f3b2c2b94ce28999019966d7",
+    "src/celestial-observers/card-ii/index.js": "1f46ccab43b14f1d230b322432816eba8312a957a866dcc5d2a39433443ede09",
+    "src/celestial-observers/card-ii/model.js": "1883f061e78a1b7abab9b34ca2f76a0a0a201470d80ebd5709e031173aa83239",
+    "src/celestial-observers/card-ii/render.js": "0202609ca7ae866254a7f1dd72af5ac4e395702248a000e39a07b6cce3d6b12c",
+    "src/celestial-observers/card-ii/style.js": "eaeb21862df580baa059727728f3c7f42664df8bf563620f3938a4f36af5728f",
+    "src/data/star-systems-catalog.js": "807423570521db985f79079312080e99f18f9da04825bd36b275a37b9cc980c6",
+    "src/main.js": "033628cceffa346601ce844997f023d8bf1163665b497d2f7d613b32408fccbb",
+    "src/scene.js": "ec2a1b61aa408b9ca4f352348e7861e175883f431bb070cda959d9de326cb565",
+    "src/scene/outer-worlds.js": "0106898559a5da01ca5983e4e2ac8f54162cc8ca866053b77c6db12831b15139",
+    "tools/celestial-tests/card-ii/browser.mjs": "731755a202251260e274891d75815e90f3bc1b3f9ba245a25264defb20b673a6",
+    "tools/celestial-tests/card-ii/capture.mjs": "db0970c3929b5124ba849802050eb42ea00558cf944030f9f1f0bed02dc7e8bd",
+    "tools/celestial-tests/card-ii/check.mjs": "cb2ff030978744a849e47b074f0c92d90119272065525526c0a360405ae6bbc2",
+    "tools/celestial-tests/card-ii/freeze.mjs": "07322d1df7566e9bde84e8c82b6f5b962bd6967c423726e10590b6826ee922df",
+    "tools/celestial-tests/card-ii/native.mjs": "ae470d072568b64316c93d39d776121f30382bf39528a634df56acfba202de87",
+    "tools/celestial-tests/card-ii/verify.mjs": "c10a400fa1b08904e9ea8bd2997b50e4d158202e3c25fd2f36c4d660b5ddef69"
+  }
+}

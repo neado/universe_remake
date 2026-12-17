@@ -1,3 +1,9 @@
+import {mountObserver as mountVegaD1} from '../vegad-i/index.js';
+import {mountVegaD2} from '../vegad-ii/station.js';
+import {mountObserver as mountKeelI} from '../carc-i/index.mjs';
+import {mountArgosI} from '../card-i/index.js';
+import {mountObserver as mountArgosII} from '../card-ii/index.js';
+import {mountObserver as mountArgosIII} from '../card-iii/index.mjs';
 import {mountEosAtlas} from '../t1e-i/atlas-bridge.mjs';
 import {mountGlaciesAtlas} from '../t1g-i/atlas-bridge.mjs';
 import {mountSiriusII} from '../sirius-2/index.mjs';
@@ -28,6 +34,12 @@ function fenceRepeat(win) {
   },opts);
 }
 const flights = [
+  ['vegad-i','Vega-D1 · 相角与陨坑', mountVegaD1,'月面撞击坑','https://science.nasa.gov/moon/lunar-craters/'],
+  ['vegad-ii','Vega-D2 · 双弦断带', mountVegaD2,'木卫三沟槽','https://science.nasa.gov/photojournal/ganymede-groove-lanes/'],
+  ['carc-i','Keel I · 撞击环阴影', mountKeelI,'月面撞击坑','https://science.nasa.gov/moon/lunar-craters/'],
+  ['card-i','Argos I · 赤道脊与掠照', mountArgosI,'土卫十八赤道脊','https://science.nasa.gov/saturn/moons/pan/'],
+  ['card-ii','Argos II · 环影透射', mountArgosII,'卡西尼环影','https://science.nasa.gov/resource/me-and-my-shadow/'],
+  ['card-iii','Argos III · 晨昏线与射纹', mountArgosIII,'月面撞击坑','https://science.nasa.gov/moon/lunar-craters/'],
   ['sir3-iii','Canis III · 放射纹', mountCanisIII,'月面撞击坑','https://science.nasa.gov/moon/lunar-craters/'],
   ['sir4-i','Frostbite · 冰脊', mountFrostbite,'木卫二冰脊','https://science.nasa.gov/missions/spacecraft/europas-crisscrossed-ridges-and-fractures/'],
   ['vegab-i','Lyra I · 熔岩湖', mountLyraI,'木卫一热像','https://www.jpl.nasa.gov/images/pia26371-juno-captures-lava-lake-chors-patera-on-io/'],
@@ -85,8 +97,10 @@ const shells=flights.map(([id,label,mount,reference,url]) => createObservationSh
       if(session?.dialog===dialog)session=null;
       listeners.abort();
       try{
-        if(typeof view?.dispose==='function')view.dispose();
-        else view?.destroy?.();
+        if(typeof view==='function')view();
+        else if(typeof view?.dispose==='function')view.dispose();
+        else if(typeof view?.destroy==='function')view.destroy();
+        else view?.close?.();
       }finally{
         if(dialog.open)dialog.close();
         ctx.reset();ctx.wake();
@@ -110,7 +124,14 @@ const shells=flights.map(([id,label,mount,reference,url]) => createObservationSh
       },{capture:true,signal:listeners.signal});
       try{
         // Native observation mounts dispose before reporting a user exit.
-        view=mount(host,{route:'atlas-orbit:'+id,onExit:()=>{view=null;finish();}});
+        view=mount(host,{id,route:'atlas-orbit:'+id,onExit:()=>{view=null;finish();}});
+        if(view?.ready && typeof view.ready.then==='function'){
+          view.ready.then(ready=>{
+            if(!closed && ready===false){finish();ctx.fail?.();}
+          },error=>{
+            if(!closed){finish();ctx.fail?.(error);}
+          });
+        }
       }catch(error){
         finish();ctx.fail?.(error);
       }

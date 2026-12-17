@@ -1,0 +1,89 @@
+{
+  "type": "component",
+  "build": "7b33fbbd905fc6088a918d4309e9bd341ab66ed7fb35b9c46fdb374ef854d07d",
+  "browser": "138.0.7204.0",
+  "frames": [
+    {
+      "name": "01-field.png",
+      "title": "伴月初升",
+      "phase": 52,
+      "lon": 0,
+      "lat": 5,
+      "zoom": 1,
+      "sha256": "8eb4c56f5010dbf2c341f55b22fb8a7b97d0f70a42d8b904cf75deb916a50f36"
+    },
+    {
+      "name": "02-field.png",
+      "title": "散羽坑",
+      "phase": 25,
+      "lon": -23,
+      "lat": 12,
+      "zoom": 4.1,
+      "sha256": "b293dd701aeff3628c5ea3050697888465ab00a352a509cefc8653c6f4629c53"
+    },
+    {
+      "name": "03-field.png",
+      "title": "双生洼地",
+      "phase": 67,
+      "lon": 60,
+      "lat": -25,
+      "zoom": 4.7,
+      "sha256": "3b3bc92bdffc828aa048bf69fc990beb35144b9d202e1d5a9d578a605e34fc56"
+    },
+    {
+      "name": "04-field.png",
+      "title": "针晷环谷",
+      "phase": 79,
+      "lon": 131,
+      "lat": 16,
+      "zoom": 5.8,
+      "sha256": "80ab466665f3912460046a7318dbb152da88ead43ce14339dc95be3ff83eb134"
+    },
+    {
+      "name": "05-field.png",
+      "title": "极冠坑群",
+      "phase": 59,
+      "lon": -108,
+      "lat": 66,
+      "zoom": 2.1,
+      "sha256": "6bc23c83ade548443c45bb1ca204f1603677fbba687dae10ac5f42b4c9ee8f02"
+    },
+    {
+      "name": "06-field.png",
+      "title": "琥珀盆地",
+      "phase": 40,
+      "lon": -91,
+      "lat": -24,
+      "zoom": 2.5,
+      "sha256": "dfeb3346d1a221adb2fddcf0156f0f9e690c5ce7f4560e0d1d9d44601670f204"
+    },
+    {
+      "name": "07-field.png",
+      "title": "七珠列坑",
+      "phase": 63,
+      "lon": -164,
+      "lat": -17,
+      "zoom": 4.3,
+      "sha256": "b8431d6f955baf28dd386f6212de01645b1c92434762919065b935d4a50828bf"
+    },
+    {
+      "name": "08-field.png",
+      "title": "背光掠过",
+      "phase": 143,
+      "lon": 173,
+      "lat": 22,
+      "zoom": 1.13,
+      "sha256": "aabdfcce2a209d6a4c785904c30e440eceb0b171d9829959c23769c34b76e90b"
+    }
+  ],
+  "tests": [
+    "science / simulation boundaries, dismiss without leaving",
+    "eight presets, illuminated fraction, two samples >= 30° apart, duplicate rejection, session count",
+    "rotation, original camera recovery, wheel zoom, reset, keyboard, Escape and clean re-entry",
+    "simulated touch portrait/landscape: preset, zoom, control bounds, exit",
+    "close during initialisation / immediate exit"
+  ],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "ok": true,
+  "errors": []
+}
