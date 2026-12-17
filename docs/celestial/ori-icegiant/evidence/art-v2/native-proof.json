@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "ori-icegiant",
+  "sourceCommit": "87aa9ac75a10bf340ea8340d0e4383e49a35eb2d977c631c7f7b9bd3e718be96",
+  "build": "6c10476bee3ddda4c6d24d064db243deabb9f9fe8e818bd087cdbbaae8b97da7",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "944039e62c22e2557f83f0177079a924f71b2f09a9522f43f5f2e4e99847bd9d"
+    }
+  },
+  "routes": {
+    "deep-approach:ori-icegiant": {
+      "kind": "flight-scene",
+      "entry": "Explore 古代星门 → G 天体指南 → 深蓝带环冰巨星 → G 开始实景观测。",
+      "exit": "Esc 还原玩家飞行，W 移动验证。",
+      "focus": "G 进入对照后 compare，G 关闭、Esc 退出均回 explore-canvas。",
+      "neighbor": "实际选中同星系 ori-ice，不出现本目标路线与工具。",
+      "reset": "实测 G 关闭 +16 h 后重开回 0 h；各机位实测 0 / +16 / 0 h。",
+      "report": {
+        "file": "route-report.json",
+        "sha256": "ab9627dea981b12df386b48cdebb3aff6d55ff30f62b414a627d169330df6545"
+      },
+      "change": {
+        "action": "定格后玩家点击切换实景对照，北纬眼墙与南纬分岔急流采样独立移动；0/+16 h 同机位像素与验证值见报告。",
+        "channel": "main-renderer",
+        "before": 0,
+        "after": 33.6
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/8-a.png",
+      "sha256": "f048f2cc16e110e257271e8c7a9730cfdac2574b40f613c4ca14811f9f63600c",
+      "route": "deep-approach:ori-icegiant",
+      "build": "6c10476bee3ddda4c6d24d064db243deabb9f9fe8e818bd087cdbbaae8b97da7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "08% 入口全貌与北侧风暴边界 · 0 h"
+    },
+    {
+      "file": "frames/8-b.png",
+      "sha256": "e0b9a34ad2336d97f8d985d762217fdaa54aa21b3cc7c0780e4df374b64ebe95",
+      "route": "deep-approach:ori-icegiant",
+      "build": "6c10476bee3ddda4c6d24d064db243deabb9f9fe8e818bd087cdbbaae8b97da7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "08% 入口全貌与北侧风暴边界 · +16 h"
+    },
+    {
+      "file": "frames/15-a.png",
+      "sha256": "44ea80492327f251f0e6d4cc3a36cdc8e64cd416efec73b76f130d1db1c22182",
+      "route": "deep-approach:ori-icegiant",
+      "build": "6c10476bee3ddda4c6d24d064db243deabb9f9fe8e818bd087cdbbaae8b97da7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "15% 全盘中景：断开的暖色云墙与南侧冷云带 · 0 h"
+    },
+    {
+      "file": "frames/15-b.png",
+      "sha256": "cd0e93971393518f1ff5f1f8ff4aa1eaca31233c6e6f9d6e74c341e691c1f2cd",
+      "route": "deep-approach:ori-icegiant",
+      "build": "6c10476bee3ddda4c6d24d064db243deabb9f9fe8e818bd087cdbbaae8b97da7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "15% 全盘中景：断开的暖色云墙与南侧冷云带 · +16 h"
+    },
+    {
+      "file": "frames/25-a.png",
+      "sha256": "e5432e5a772af7f1b295d82aa91babac2b4d388ee48838ce93293b5d84f9e374",
+      "route": "deep-approach:ori-icegiant",
+      "build": "6c10476bee3ddda4c6d24d064db243deabb9f9fe8e818bd087cdbbaae8b97da7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "25% 斜向近掠：气旋羽流与高速云丝 · 0 h"
+    },
+    {
+      "file": "frames/25-b.png",
+      "sha256": "b114f8547c5eef5e5a05e7e21ef66f29c62d9a5047efda646fdaef75ddc8dde5",
+      "route": "deep-approach:ori-icegiant",
+      "build": "6c10476bee3ddda4c6d24d064db243deabb9f9fe8e818bd087cdbbaae8b97da7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "25% 斜向近掠：气旋羽流与高速云丝 · +16 h"
+    },
+    {
+      "file": "frames/37-a.png",
+      "sha256": "730fd5f167e56fd3ea44e46a3ac4e684cae48cda8789b4b2b53768fb3a60feb3",
+      "route": "deep-approach:ori-icegiant",
+      "build": "6c10476bee3ddda4c6d24d064db243deabb9f9fe8e818bd087cdbbaae8b97da7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "37% 近掠：云层明暗与晨昏线 · 0 h"
+    },
+    {
+      "file": "frames/37-b.png",
+      "sha256": "3529edee68e197bea22bf62eb95fc2e8db4de4691cc464c1b9e714d5fbb1cc8d",
+      "route": "deep-approach:ori-icegiant",
+      "build": "6c10476bee3ddda4c6d24d064db243deabb9f9fe8e818bd087cdbbaae8b97da7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "37% 近掠：云层明暗与晨昏线 · +16 h"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "1f08f8b49d44397f83668cfbd7d0b07f6c6f3138e973af4e41534b48b63c4e16"
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "8": {
+    "camera": [
+      655.304513,
+      53.919781,
+      2765.789542,
+      0.101336,
+      0.907192,
+      0.125572,
+      -0.388543,
+      40
+    ],
+    "model": {
+      "before": {
+        "mode": 0,
+        "hours": 0,
+        "northEastDeg": 0,
+        "southEastDeg": 0,
+        "shearDeg": 0,
+        "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+      },
+      "after": {
+        "mode": 1,
+        "hours": 16,
+        "northEastDeg": 20,
+        "southEastDeg": -13.6,
+        "shearDeg": 33.6,
+        "label": "虚构云迹 · +16 h　北纬35° +20° / 南纬15° -13.6°　相对漂移 33.6°"
+      }
+    },
+    "regions": {
+      "north-west eye wall": {
+        "xyxy": [
+          765,
+          164,
+          1065,
+          327
+        ],
+        "oldNew0h": {
+          "pixelsOver8": 48121,
+          "pixels": 48900,
+          "peak8bit": 209,
+          "meanMaxRGB": 65.87082
+        },
+        "new0h16h": {
+          "pixelsOver8": 36957,
+          "pixels": 48900,
+          "peak8bit": 207,
+          "meanMaxRGB": 43.61112
+        },
+        "reset0h": {
+          "pixelsOver8": 0,
+          "pixels": 48900,
+          "peak8bit": 0,
+          "meanMaxRGB": 0.0
+        },
+        "rgbByteOrder": "row-major RGB 8 bit",
+        "regionSha256": {
+          "old": "a976975c248d6bab48b5bced252cd363bfc0d3c735196301d13615f681f7a5c2",
+          "new": "7a3967fa7ca0a16eeb5c9a323a9c8b07833017e04909c04f03a9cb158e3db6f6",
+          "t16": "1041ff26cd270117f284891ab04282762ee4f0d95132071936c8094b2eca0d1f",
+          "reset": "7a3967fa7ca0a16eeb5c9a323a9c8b07833017e04909c04f03a9cb158e3db6f6"
+        }
+      },
+      "near-equatorial stream": {
+        "xyxy": [
+          664,
+          334,
+          940,
+          463
+        ],
+        "oldNew0h": {
+          "pixelsOver8": 35598,
+          "pixels": 35604,
+          "peak8bit": 211,
+          "meanMaxRGB": 82.58819
+        },
+        "new0h16h": {
+          "pixelsOver8": 16819,
+          "pixels": 35604,
+          "peak8bit": 200,
+          "meanMaxRGB": 25.69961
+        },
+        "reset0h": {
+          "pixelsOver8": 0,
+          "pixels": 35604,
+          "peak8bit": 0,
+          "meanMaxRGB": 0.0
+        },
+        "rgbByteOrder": "row-major RGB 8 bit",
+        "regionSha256": {
+          "old": "c6c3357659a7077d36892964b7c946f65272d37817b3f3d3f75ad4130256d0db",
+          "new": "25d0d9097a26fa6240047b511b94f3f80d955870fd068ee91f2cdf7ffb180e31",
+          "t16": "61edf845696edefc42107de3d537d21619afe00624f57f0363081b0acdacc254",
+          "reset": "25d0d9097a26fa6240047b511b94f3f80d955870fd068ee91f2cdf7ffb180e31"
+        }
+      }
+    }
+  },
+  "15": {
+    "camera": [
+      679.939952,
+      40.389079,
+      2780.907691,
+      0.101357,
+      0.909444,
+      0.095669,
+      -0.391773,
+      40
+    ],
+    "model": {
+      "before": {
+        "mode": 0,
+        "hours": 0,
+        "northEastDeg": 0,
+        "southEastDeg": 0,
+        "shearDeg": 0,
+        "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+      },
+      "after": {
+        "mode": 1,
+        "hours": 16,
+        "northEastDeg": 20,
+        "southEastDeg": -13.6,
+        "shearDeg": 33.6,
+        "label": "虚构云迹 · +16 h　北纬35° +20° / 南纬15° -13.6°　相对漂移 33.6°"
+      }
+    },
+    "regions": {
+      "north-eye mixed wall": {
+        "xyxy": [
+          844,
+          133,
+          1180,
+          320
+        ],
+        "oldNew0h": {
+          "pixelsOver8": 62780,
+          "pixels": 62832,
+          "peak8bit": 206,
+          "meanMaxRGB": 69.29289
+        },
+        "new0h16h": {
+          "pixelsOver8": 54844,
+          "pixels": 62832,
+          "peak8bit": 206,
+          "meanMaxRGB": 53.09933
+        },
+        "reset0h": {
+          "pixelsOver8": 0,
+          "pixels": 62832,
+          "peak8bit": 0,
+          "meanMaxRGB": 0.0
+        },
+        "rgbByteOrder": "row-major RGB 8 bit",
+        "regionSha256": {
+          "old": "9e83ef5370407f8e0d9449c7f73d15125ddffd25af272496170b305eb5e0381a",
+          "new": "6d530ab5aacfacec79117018632f0abbd1021a8a50ce72dc02b87ae9ec77b76c",
+          "t16": "8117078d7fe1208f77c58a3c44b8b82b22a45635d9b291e70b7cb9faf8691a5e",
+          "reset": "6d530ab5aacfacec79117018632f0abbd1021a8a50ce72dc02b87ae9ec77b76c"
+        }
+      },
+      "southern flow": {
+        "xyxy": [
+          800,
+          404,
+          1050,
+          540
+        ],
+        "oldNew0h": {
+          "pixelsOver8": 33988,
+          "pixels": 34000,
+          "peak8bit": 199,
+          "meanMaxRGB": 87.76871
+        },
+        "new0h16h": {
+          "pixelsOver8": 11060,
+          "pixels": 34000,
+          "peak8bit": 122,
+          "meanMaxRGB": 11.64888
+        },
+        "reset0h": {
+          "pixelsOver8": 0,
+          "pixels": 34000,
+          "peak8bit": 0,
+          "meanMaxRGB": 0.0
+        },
+        "rgbByteOrder": "row-major RGB 8 bit",
+        "regionSha256": {
+          "old": "5ce196db5eb514fa74f5a473edaf53683a3bde65696b8a5459350c5b4bce5a84",
+          "new": "b9b1deb2c8c01a08c4639027bc68ab5d53199cf9b50489376cb8b261a2b7a4ef",
+          "t16": "0646450217cb4e1ad1729bbe097e3d50acee72c8c0ab9a584e2ae3f61a52ec74",
+          "reset": "b9b1deb2c8c01a08c4639027bc68ab5d53199cf9b50489376cb8b261a2b7a4ef"
+        }
+      }
+    }
+  },
+  "25": {
+    "camera": [
+      728.135577,
+      28.225897,
+      2792.934315,
+      0.064708,
+      0.932215,
+      0.063628,
+      -0.350341,
+      40
+    ],
+    "model": {
+      "before": {
+        "mode": 0,
+        "hours": 0,
+        "northEastDeg": 0,
+        "southEastDeg": 0,
+        "shearDeg": 0,
+        "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+      },
+      "after": {
+        "mode": 1,
+        "hours": 16,
+        "northEastDeg": 20,
+        "southEastDeg": -13.6,
+        "shearDeg": 33.6,
+        "label": "虚构云迹 · +16 h　北纬35° +20° / 南纬15° -13.6°　相对漂移 33.6°"
+      }
+    },
+    "regions": {
+      "near-side cloud streak": {
+        "xyxy": [
+          1030,
+          407,
+          1300,
+          595
+        ],
+        "oldNew0h": {
+          "pixelsOver8": 50758,
+          "pixels": 50760,
+          "peak8bit": 175,
+          "meanMaxRGB": 68.91673
+        },
+        "new0h16h": {
+          "pixelsOver8": 29623,
+          "pixels": 50760,
+          "peak8bit": 156,
+          "meanMaxRGB": 36.51005
+        },
+        "reset0h": {
+          "pixelsOver8": 0,
+          "pixels": 50760,
+          "peak8bit": 0,
+          "meanMaxRGB": 0.0
+        },
+        "rgbByteOrder": "row-major RGB 8 bit",
+        "regionSha256": {
+          "old": "058d0a36e56b606c22022a44b972f57b71746570f9e80aa3c9307cbcdbf07f5e",
+          "new": "15d8884a1ccf3b93bd4561f550004b2bada0c57cd27cfea594f4356a3a146bc1",
+          "t16": "d916a7e183ffb93b3c04d4d65961c9962d378cde71adfac86ea0f7f845db3a00",
+          "reset": "15d8884a1ccf3b93bd4561f550004b2bada0c57cd27cfea594f4356a3a146bc1"
+        }
+      }
+    }
+  },
+  "37": {
+    "camera": [
+      786.61977,
+      23.29629,
+      2805.303165,
+      0.008751,
+      0.998619,
+      0.045432,
+      -0.024892,
+      40
+    ],
+    "model": {
+      "before": {
+        "mode": 0,
+        "hours": 0,
+        "northEastDeg": 0,
+        "southEastDeg": 0,
+        "shearDeg": 0,
+        "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+      },
+      "after": {
+        "mode": 1,
+        "hours": 16,
+        "northEastDeg": 20,
+        "southEastDeg": -13.6,
+        "shearDeg": 33.6,
+        "label": "虚构云迹 · +16 h　北纬35° +20° / 南纬15° -13.6°　相对漂移 33.6°"
+      }
+    },
+    "regions": {
+      "limb shear streamer": {
+        "xyxy": [
+          1120,
+          220,
+          1235,
+          366
+        ],
+        "oldNew0h": {
+          "pixelsOver8": 16790,
+          "pixels": 16790,
+          "peak8bit": 170,
+          "meanMaxRGB": 98.05176
+        },
+        "new0h16h": {
+          "pixelsOver8": 11180,
+          "pixels": 16790,
+          "peak8bit": 111,
+          "meanMaxRGB": 25.0972
+        },
+        "reset0h": {
+          "pixelsOver8": 0,
+          "pixels": 16790,
+          "peak8bit": 0,
+          "meanMaxRGB": 0.0
+        },
+        "rgbByteOrder": "row-major RGB 8 bit",
+        "regionSha256": {
+          "old": "6db6414b8d394bc6cd9d7d8a6bc4b8c80e589c28661d2522f9c50d155f049a67",
+          "new": "65f0a663715521d64f44308b5ddba57775c992281aadb945da423ba5ff3404e3",
+          "t16": "4922b76338be388088fc47e3a2fa1c2fc6e9edd6b3868af68f84f3f150514ef5",
+          "reset": "65f0a663715521d64f44308b5ddba57775c992281aadb945da423ba5ff3404e3"
+        }
+      }
+    }
+  }
+}

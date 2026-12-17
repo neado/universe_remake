@@ -1,0 +1,1390 @@
+{
+  "variant": "new",
+  "entry": {
+    "route": "deep-approach:ori-icegiant",
+    "mode": "0",
+    "status": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°",
+    "held": "false",
+    "phase": "0.01552",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "hours": 0,
+      "northEastDeg": 0,
+      "southEastDeg": 0,
+      "shearDeg": 0,
+      "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+    },
+    "flight": {
+      "position": [
+        647.0881668926535,
+        56.17469923339094,
+        2762.283525596338
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "locked": "ori-icegiant",
+    "diving": true
+  },
+  "frames": [
+    {
+      "phase": 8,
+      "before": {
+        "route": "deep-approach:ori-icegiant",
+        "mode": "0",
+        "status": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°",
+        "held": "true",
+        "phase": "0.08000",
+        "active": "scrub",
+        "camera": [
+          655.304513,
+          53.919781,
+          2765.789542,
+          0.101336,
+          0.907192,
+          0.125572,
+          -0.388543,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "hours": 0,
+          "northEastDeg": 0,
+          "southEastDeg": 0,
+          "shearDeg": 0,
+          "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+        },
+        "flight": {
+          "position": [
+            661.6821832359213,
+            47.542101840534606,
+            2772.0052913212826
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "locked": "ori-icegiant",
+        "diving": true
+      },
+      "after": {
+        "route": "deep-approach:ori-icegiant",
+        "mode": "1",
+        "status": "虚构云迹 · +16 h　北纬35° +20° / 南纬15° -13.6°　相对漂移 33.6°",
+        "held": "true",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          655.304513,
+          53.919781,
+          2765.789542,
+          0.101336,
+          0.907192,
+          0.125572,
+          -0.388543,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "hours": 16,
+          "northEastDeg": 20,
+          "southEastDeg": -13.6,
+          "shearDeg": 33.6,
+          "label": "虚构云迹 · +16 h　北纬35° +20° / 南纬15° -13.6°　相对漂移 33.6°"
+        },
+        "flight": {
+          "position": [
+            661.6821832359213,
+            47.542101840534606,
+            2772.0052913212826
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "locked": "ori-icegiant",
+        "diving": true
+      },
+      "restored": {
+        "route": "deep-approach:ori-icegiant",
+        "mode": "0",
+        "status": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°",
+        "held": "true",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          655.304513,
+          53.919781,
+          2765.789542,
+          0.101336,
+          0.907192,
+          0.125572,
+          -0.388543,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "hours": 0,
+          "northEastDeg": 0,
+          "southEastDeg": 0,
+          "shearDeg": 0,
+          "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+        },
+        "flight": {
+          "position": [
+            661.6821832359213,
+            47.542101840534606,
+            2772.0052913212826
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "locked": "ori-icegiant",
+        "diving": true
+      }
+    },
+    {
+      "phase": 15,
+      "before": {
+        "route": "deep-approach:ori-icegiant",
+        "mode": "0",
+        "status": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°",
+        "held": "true",
+        "phase": "0.15000",
+        "active": "scrub",
+        "camera": [
+          679.939952,
+          40.389079,
+          2780.907691,
+          0.101357,
+          0.909444,
+          0.095669,
+          -0.391773,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "hours": 0,
+          "northEastDeg": 0,
+          "southEastDeg": 0,
+          "shearDeg": 0,
+          "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+        },
+        "flight": {
+          "position": [
+            687.714367275398,
+            34.97766752888897,
+            2786.408608394048
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "locked": "ori-icegiant",
+        "diving": true
+      },
+      "after": {
+        "route": "deep-approach:ori-icegiant",
+        "mode": "1",
+        "status": "虚构云迹 · +16 h　北纬35° +20° / 南纬15° -13.6°　相对漂移 33.6°",
+        "held": "true",
+        "phase": "0.15000",
+        "active": "compare",
+        "camera": [
+          679.939952,
+          40.389079,
+          2780.907691,
+          0.101357,
+          0.909444,
+          0.095669,
+          -0.391773,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "hours": 16,
+          "northEastDeg": 20,
+          "southEastDeg": -13.6,
+          "shearDeg": 33.6,
+          "label": "虚构云迹 · +16 h　北纬35° +20° / 南纬15° -13.6°　相对漂移 33.6°"
+        },
+        "flight": {
+          "position": [
+            687.714367275398,
+            34.97766752888897,
+            2786.408608394048
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "locked": "ori-icegiant",
+        "diving": true
+      },
+      "restored": {
+        "route": "deep-approach:ori-icegiant",
+        "mode": "0",
+        "status": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°",
+        "held": "true",
+        "phase": "0.15000",
+        "active": "compare",
+        "camera": [
+          679.939952,
+          40.389079,
+          2780.907691,
+          0.101357,
+          0.909444,
+          0.095669,
+          -0.391773,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "hours": 0,
+          "northEastDeg": 0,
+          "southEastDeg": 0,
+          "shearDeg": 0,
+          "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+        },
+        "flight": {
+          "position": [
+            687.714367275398,
+            34.97766752888897,
+            2786.408608394048
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "locked": "ori-icegiant",
+        "diving": true
+      }
+    },
+    {
+      "phase": 25,
+      "before": {
+        "route": "deep-approach:ori-icegiant",
+        "mode": "0",
+        "status": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°",
+        "held": "true",
+        "phase": "0.25000",
+        "active": "scrub",
+        "camera": [
+          728.135577,
+          28.225897,
+          2792.934315,
+          0.064708,
+          0.932215,
+          0.063628,
+          -0.350341,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "hours": 0,
+          "northEastDeg": 0,
+          "southEastDeg": 0,
+          "shearDeg": 0,
+          "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+        },
+        "flight": {
+          "position": [
+            738.2257678746276,
+            25.01253884589319,
+            2795.7356319915375
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "locked": "ori-icegiant",
+        "diving": true
+      },
+      "after": {
+        "route": "deep-approach:ori-icegiant",
+        "mode": "1",
+        "status": "虚构云迹 · +16 h　北纬35° +20° / 南纬15° -13.6°　相对漂移 33.6°",
+        "held": "true",
+        "phase": "0.25000",
+        "active": "compare",
+        "camera": [
+          728.135577,
+          28.225897,
+          2792.934315,
+          0.064708,
+          0.932215,
+          0.063628,
+          -0.350341,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "hours": 16,
+          "northEastDeg": 20,
+          "southEastDeg": -13.6,
+          "shearDeg": 33.6,
+          "label": "虚构云迹 · +16 h　北纬35° +20° / 南纬15° -13.6°　相对漂移 33.6°"
+        },
+        "flight": {
+          "position": [
+            738.2257678746276,
+            25.01253884589319,
+            2795.7356319915375
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "locked": "ori-icegiant",
+        "diving": true
+      },
+      "restored": {
+        "route": "deep-approach:ori-icegiant",
+        "mode": "0",
+        "status": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°",
+        "held": "true",
+        "phase": "0.25000",
+        "active": "compare",
+        "camera": [
+          728.135577,
+          28.225897,
+          2792.934315,
+          0.064708,
+          0.932215,
+          0.063628,
+          -0.350341,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "hours": 0,
+          "northEastDeg": 0,
+          "southEastDeg": 0,
+          "shearDeg": 0,
+          "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+        },
+        "flight": {
+          "position": [
+            738.2257678746276,
+            25.01253884589319,
+            2795.7356319915375
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "locked": "ori-icegiant",
+        "diving": true
+      }
+    },
+    {
+      "phase": 37,
+      "before": {
+        "route": "deep-approach:ori-icegiant",
+        "mode": "0",
+        "status": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°",
+        "held": "true",
+        "phase": "0.37000",
+        "active": "scrub",
+        "camera": [
+          786.61977,
+          23.29629,
+          2805.303165,
+          0.008751,
+          0.998619,
+          0.045432,
+          -0.024892,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "hours": 0,
+          "northEastDeg": 0,
+          "southEastDeg": 0,
+          "shearDeg": 0,
+          "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+        },
+        "flight": {
+          "position": [
+            794.0750053576785,
+            21.039481539277777,
+            2813.004546963592
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "locked": "ori-icegiant",
+        "diving": true
+      },
+      "after": {
+        "route": "deep-approach:ori-icegiant",
+        "mode": "1",
+        "status": "虚构云迹 · +16 h　北纬35° +20° / 南纬15° -13.6°　相对漂移 33.6°",
+        "held": "true",
+        "phase": "0.37000",
+        "active": "compare",
+        "camera": [
+          786.61977,
+          23.29629,
+          2805.303165,
+          0.008751,
+          0.998619,
+          0.045432,
+          -0.024892,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "hours": 16,
+          "northEastDeg": 20,
+          "southEastDeg": -13.6,
+          "shearDeg": 33.6,
+          "label": "虚构云迹 · +16 h　北纬35° +20° / 南纬15° -13.6°　相对漂移 33.6°"
+        },
+        "flight": {
+          "position": [
+            794.0750053576785,
+            21.039481539277777,
+            2813.004546963592
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "locked": "ori-icegiant",
+        "diving": true
+      },
+      "restored": {
+        "route": "deep-approach:ori-icegiant",
+        "mode": "0",
+        "status": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°",
+        "held": "true",
+        "phase": "0.37000",
+        "active": "compare",
+        "camera": [
+          786.61977,
+          23.29629,
+          2805.303165,
+          0.008751,
+          0.998619,
+          0.045432,
+          -0.024892,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "hours": 0,
+          "northEastDeg": 0,
+          "southEastDeg": 0,
+          "shearDeg": 0,
+          "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+        },
+        "flight": {
+          "position": [
+            794.0750053576785,
+            21.039481539277777,
+            2813.004546963592
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "locked": "ori-icegiant",
+        "diving": true
+      }
+    }
+  ],
+  "errors": [],
+  "build": "6c10476bee3ddda4c6d24d064db243deabb9f9fe8e818bd087cdbbaae8b97da7",
+  "productHashes": {
+    "atlas-drift.html": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625",
+    "explore/atlas-explore.html": "944039e62c22e2557f83f0177079a924f71b2f09a9522f43f5f2e4e99847bd9d"
+  },
+  "closed": {
+    "route": "deep-approach:ori-icegiant",
+    "mode": "",
+    "status": "双纬云迹 · 十六小时风切变 · 飞行主景",
+    "held": "true",
+    "phase": "0.15000",
+    "active": "explore-canvas",
+    "camera": [
+      679.939952,
+      40.389079,
+      2780.907691,
+      0.101357,
+      0.909444,
+      0.095669,
+      -0.391773,
+      40
+    ],
+    "measured": null,
+    "flight": {
+      "position": [
+        688.7313681846871,
+        33.945388954920524,
+        2788.0543624590946
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "locked": "ori-icegiant",
+    "diving": true
+  },
+  "reopen": {
+    "route": "deep-approach:ori-icegiant",
+    "mode": "0",
+    "status": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°",
+    "held": "false",
+    "phase": "0.16552",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "hours": 0,
+      "northEastDeg": 0,
+      "southEastDeg": 0,
+      "shearDeg": 0,
+      "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+    },
+    "flight": {
+      "position": [
+        689.6607178325128,
+        33.05091855525935,
+        2789.554999042666
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "locked": "ori-icegiant",
+    "diving": true
+  },
+  "pass": [
+    {
+      "index": 0,
+      "phase": 0.16382,
+      "position": [
+        686.2955528161696,
+        33.24360690735065,
+        2789.9575013385106
+      ]
+    },
+    {
+      "index": 1,
+      "phase": 0.16988,
+      "position": [
+        687.7740899929408,
+        32.53659618817028,
+        2791.0237886149657
+      ]
+    },
+    {
+      "index": 2,
+      "phase": 0.17594,
+      "position": [
+        689.594001314472,
+        31.799171298428544,
+        2792.0772607193794
+      ]
+    },
+    {
+      "index": 3,
+      "phase": 0.182,
+      "position": [
+        691.5364793074821,
+        31.092215255672297,
+        2793.0425995286737
+      ]
+    },
+    {
+      "index": 4,
+      "phase": 0.18806,
+      "position": [
+        693.59117801161,
+        30.41514531196564,
+        2793.928423355635
+      ]
+    },
+    {
+      "index": 5,
+      "phase": 0.19412,
+      "position": [
+        695.7477411085652,
+        29.767378740670598,
+        2794.7433379467966
+      ]
+    },
+    {
+      "index": 6,
+      "phase": 0.20018,
+      "position": [
+        697.9958019316522,
+        29.148332836446865,
+        2795.495936474638
+      ]
+    },
+    {
+      "index": 7,
+      "phase": 0.20624,
+      "position": [
+        700.3249834752997,
+        28.557424915251552,
+        2796.194799529791
+      ]
+    },
+    {
+      "index": 8,
+      "phase": 0.2123,
+      "position": [
+        702.7248984045947,
+        27.994072314338993,
+        2796.8484951132414
+      ]
+    },
+    {
+      "index": 9,
+      "phase": 0.21836,
+      "position": [
+        705.1851490648219,
+        27.45769239226043,
+        2797.4655786285543
+      ]
+    },
+    {
+      "index": 10,
+      "phase": 0.22442,
+      "position": [
+        707.695327491009,
+        26.94770252886378,
+        2798.054592874091
+      ]
+    },
+    {
+      "index": 11,
+      "phase": 0.23048,
+      "position": [
+        710.2450154174757,
+        26.4635201252933,
+        2798.6240680352375
+      ]
+    },
+    {
+      "index": 12,
+      "phase": 0.23655,
+      "position": [
+        712.8237842873893,
+        26.004562603989342,
+        2799.1825216766433
+      ]
+    },
+    {
+      "index": 13,
+      "phase": 0.24261,
+      "position": [
+        715.4211952623233,
+        25.570247408688058,
+        2799.7384587344563
+      ]
+    },
+    {
+      "index": 14,
+      "phase": 0.24867,
+      "position": [
+        718.0267992318247,
+        25.159992004421035,
+        2800.3003715085783
+      ]
+    },
+    {
+      "index": 15,
+      "phase": 0.25473,
+      "position": [
+        720.6301368229823,
+        24.773213877515012,
+        2800.876739654913
+      ]
+    },
+    {
+      "index": 16,
+      "phase": 0.26079,
+      "position": [
+        723.2207384100018,
+        24.409330535591515,
+        2801.4760301776264
+      ]
+    },
+    {
+      "index": 17,
+      "phase": 0.26685,
+      "position": [
+        725.788124123788,
+        24.067759507566546,
+        2802.106697421419
+      ]
+    },
+    {
+      "index": 18,
+      "phase": 0.27291,
+      "position": [
+        728.3218038615287,
+        23.747918343650184,
+        2802.777183063792
+      ]
+    },
+    {
+      "index": 19,
+      "phase": 0.27897,
+      "position": [
+        730.8112772962853,
+        23.449224615346264,
+        2803.4959161073302
+      ]
+    },
+    {
+      "index": 20,
+      "phase": 0.28503,
+      "position": [
+        733.2460338865894,
+        23.17109591545194,
+        2804.2713128719874
+      ]
+    },
+    {
+      "index": 21,
+      "phase": 0.29109,
+      "position": [
+        735.6155528860418,
+        22.91294985805736,
+        2805.1117769873763
+      ]
+    },
+    {
+      "index": 22,
+      "phase": 0.29715,
+      "position": [
+        737.9093033529201,
+        22.674204078545234,
+        2806.0256993850703
+      ]
+    },
+    {
+      "index": 23,
+      "phase": 0.30321,
+      "position": [
+        740.1167441597881,
+        22.45427623359041,
+        2807.021458290905
+      ]
+    },
+    {
+      "index": 24,
+      "phase": 0.30927,
+      "position": [
+        742.2273240031121,
+        22.252584001159487,
+        2808.10741921729
+      ]
+    },
+    {
+      "index": 25,
+      "phase": 0.31533,
+      "position": [
+        744.2304814128826,
+        22.068545080510365,
+        2809.2919349555295
+      ]
+    },
+    {
+      "index": 26,
+      "phase": 0.32139,
+      "position": [
+        746.1156447622383,
+        21.901577192191798,
+        2810.5833455681422
+      ]
+    },
+    {
+      "index": 27,
+      "phase": 0.32745,
+      "position": [
+        747.872232277099,
+        21.751098078042954,
+        2811.98997838119
+      ]
+    },
+    {
+      "index": 28,
+      "phase": 0.33352,
+      "position": [
+        749.4769768623115,
+        21.617191015844373,
+        2813.513109575051
+      ]
+    },
+    {
+      "index": 29,
+      "phase": 0.33958,
+      "position": [
+        750.593261994044,
+        21.516598355931688,
+        2814.9004200423255
+      ]
+    },
+    {
+      "index": 30,
+      "phase": 0.34564,
+      "position": [
+        751.692785985999,
+        21.42474528409789,
+        2816.342928143652
+      ]
+    },
+    {
+      "index": 31,
+      "phase": 0.3517,
+      "position": [
+        752.773038344749,
+        21.342303376108635,
+        2817.8384303570992
+      ]
+    },
+    {
+      "index": 32,
+      "phase": 0.35776,
+      "position": [
+        753.8315112338947,
+        21.269944198027684,
+        2819.3847201514072
+      ]
+    },
+    {
+      "index": 33,
+      "phase": 0.36382,
+      "position": [
+        754.8656994763314,
+        21.208339306217063,
+        2820.9795879880103
+      ]
+    }
+  ],
+  "exit": {
+    "route": "",
+    "mode": "",
+    "status": "hidden",
+    "held": "false",
+    "phase": "0.36382",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "flight": {
+      "position": [
+        752.9661014124528,
+        21.214166922843305,
+        2821.4122099935544
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "locked": "ori-icegiant",
+    "diving": false
+  },
+  "manual0": {
+    "route": "",
+    "mode": "",
+    "status": "hidden",
+    "held": "false",
+    "phase": "0.36382",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "flight": {
+      "position": [
+        739.6620040939099,
+        21.254957731479603,
+        2824.409841621198
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "locked": "ori-icegiant",
+    "diving": false
+  },
+  "manual1": {
+    "route": "",
+    "mode": "",
+    "status": "hidden",
+    "held": "false",
+    "phase": "0.36382",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "flight": {
+      "position": [
+        749.0611078615311,
+        20.971618991697635,
+        2831.094991887605
+      ],
+      "velocity": [
+        12.42032851547235,
+        -0.374414445915026,
+        8.834008490267555
+      ]
+    },
+    "locked": null,
+    "diving": false
+  },
+  "neighbor": {
+    "route": "",
+    "mode": "",
+    "status": "hidden",
+    "held": "false",
+    "phase": "0.36382",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "flight": {
+      "position": [
+        1716.0398858550666,
+        34.45374186148467,
+        711.8413644570785
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "locked": "ori-ice",
+    "diving": true
+  },
+  "sourceCommit": "87aa9ac75a10bf340ea8340d0e4383e49a35eb2d977c631c7f7b9bd3e718be96",
+  "developmentBaseline": "4f732aed371798d7c6f10759e11b07b26a3fae9623aab4db795ee92bb047d303",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "944039e62c22e2557f83f0177079a924f71b2f09a9522f43f5f2e4e99847bd9d"
+    }
+  },
+  "pixelMeasurements": {
+    "8": {
+      "camera": [
+        655.304513,
+        53.919781,
+        2765.789542,
+        0.101336,
+        0.907192,
+        0.125572,
+        -0.388543,
+        40
+      ],
+      "model": {
+        "before": {
+          "mode": 0,
+          "hours": 0,
+          "northEastDeg": 0,
+          "southEastDeg": 0,
+          "shearDeg": 0,
+          "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+        },
+        "after": {
+          "mode": 1,
+          "hours": 16,
+          "northEastDeg": 20,
+          "southEastDeg": -13.6,
+          "shearDeg": 33.6,
+          "label": "虚构云迹 · +16 h　北纬35° +20° / 南纬15° -13.6°　相对漂移 33.6°"
+        }
+      },
+      "regions": {
+        "north-west eye wall": {
+          "xyxy": [
+            765,
+            164,
+            1065,
+            327
+          ],
+          "oldNew0h": {
+            "pixelsOver8": 48121,
+            "pixels": 48900,
+            "peak8bit": 209,
+            "meanMaxRGB": 65.87082
+          },
+          "new0h16h": {
+            "pixelsOver8": 36957,
+            "pixels": 48900,
+            "peak8bit": 207,
+            "meanMaxRGB": 43.61112
+          },
+          "reset0h": {
+            "pixelsOver8": 0,
+            "pixels": 48900,
+            "peak8bit": 0,
+            "meanMaxRGB": 0.0
+          },
+          "rgbByteOrder": "row-major RGB 8 bit",
+          "regionSha256": {
+            "old": "a976975c248d6bab48b5bced252cd363bfc0d3c735196301d13615f681f7a5c2",
+            "new": "7a3967fa7ca0a16eeb5c9a323a9c8b07833017e04909c04f03a9cb158e3db6f6",
+            "t16": "1041ff26cd270117f284891ab04282762ee4f0d95132071936c8094b2eca0d1f",
+            "reset": "7a3967fa7ca0a16eeb5c9a323a9c8b07833017e04909c04f03a9cb158e3db6f6"
+          }
+        },
+        "near-equatorial stream": {
+          "xyxy": [
+            664,
+            334,
+            940,
+            463
+          ],
+          "oldNew0h": {
+            "pixelsOver8": 35598,
+            "pixels": 35604,
+            "peak8bit": 211,
+            "meanMaxRGB": 82.58819
+          },
+          "new0h16h": {
+            "pixelsOver8": 16819,
+            "pixels": 35604,
+            "peak8bit": 200,
+            "meanMaxRGB": 25.69961
+          },
+          "reset0h": {
+            "pixelsOver8": 0,
+            "pixels": 35604,
+            "peak8bit": 0,
+            "meanMaxRGB": 0.0
+          },
+          "rgbByteOrder": "row-major RGB 8 bit",
+          "regionSha256": {
+            "old": "c6c3357659a7077d36892964b7c946f65272d37817b3f3d3f75ad4130256d0db",
+            "new": "25d0d9097a26fa6240047b511b94f3f80d955870fd068ee91f2cdf7ffb180e31",
+            "t16": "61edf845696edefc42107de3d537d21619afe00624f57f0363081b0acdacc254",
+            "reset": "25d0d9097a26fa6240047b511b94f3f80d955870fd068ee91f2cdf7ffb180e31"
+          }
+        }
+      }
+    },
+    "15": {
+      "camera": [
+        679.939952,
+        40.389079,
+        2780.907691,
+        0.101357,
+        0.909444,
+        0.095669,
+        -0.391773,
+        40
+      ],
+      "model": {
+        "before": {
+          "mode": 0,
+          "hours": 0,
+          "northEastDeg": 0,
+          "southEastDeg": 0,
+          "shearDeg": 0,
+          "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+        },
+        "after": {
+          "mode": 1,
+          "hours": 16,
+          "northEastDeg": 20,
+          "southEastDeg": -13.6,
+          "shearDeg": 33.6,
+          "label": "虚构云迹 · +16 h　北纬35° +20° / 南纬15° -13.6°　相对漂移 33.6°"
+        }
+      },
+      "regions": {
+        "north-eye mixed wall": {
+          "xyxy": [
+            844,
+            133,
+            1180,
+            320
+          ],
+          "oldNew0h": {
+            "pixelsOver8": 62780,
+            "pixels": 62832,
+            "peak8bit": 206,
+            "meanMaxRGB": 69.29289
+          },
+          "new0h16h": {
+            "pixelsOver8": 54844,
+            "pixels": 62832,
+            "peak8bit": 206,
+            "meanMaxRGB": 53.09933
+          },
+          "reset0h": {
+            "pixelsOver8": 0,
+            "pixels": 62832,
+            "peak8bit": 0,
+            "meanMaxRGB": 0.0
+          },
+          "rgbByteOrder": "row-major RGB 8 bit",
+          "regionSha256": {
+            "old": "9e83ef5370407f8e0d9449c7f73d15125ddffd25af272496170b305eb5e0381a",
+            "new": "6d530ab5aacfacec79117018632f0abbd1021a8a50ce72dc02b87ae9ec77b76c",
+            "t16": "8117078d7fe1208f77c58a3c44b8b82b22a45635d9b291e70b7cb9faf8691a5e",
+            "reset": "6d530ab5aacfacec79117018632f0abbd1021a8a50ce72dc02b87ae9ec77b76c"
+          }
+        },
+        "southern flow": {
+          "xyxy": [
+            800,
+            404,
+            1050,
+            540
+          ],
+          "oldNew0h": {
+            "pixelsOver8": 33988,
+            "pixels": 34000,
+            "peak8bit": 199,
+            "meanMaxRGB": 87.76871
+          },
+          "new0h16h": {
+            "pixelsOver8": 11060,
+            "pixels": 34000,
+            "peak8bit": 122,
+            "meanMaxRGB": 11.64888
+          },
+          "reset0h": {
+            "pixelsOver8": 0,
+            "pixels": 34000,
+            "peak8bit": 0,
+            "meanMaxRGB": 0.0
+          },
+          "rgbByteOrder": "row-major RGB 8 bit",
+          "regionSha256": {
+            "old": "5ce196db5eb514fa74f5a473edaf53683a3bde65696b8a5459350c5b4bce5a84",
+            "new": "b9b1deb2c8c01a08c4639027bc68ab5d53199cf9b50489376cb8b261a2b7a4ef",
+            "t16": "0646450217cb4e1ad1729bbe097e3d50acee72c8c0ab9a584e2ae3f61a52ec74",
+            "reset": "b9b1deb2c8c01a08c4639027bc68ab5d53199cf9b50489376cb8b261a2b7a4ef"
+          }
+        }
+      }
+    },
+    "25": {
+      "camera": [
+        728.135577,
+        28.225897,
+        2792.934315,
+        0.064708,
+        0.932215,
+        0.063628,
+        -0.350341,
+        40
+      ],
+      "model": {
+        "before": {
+          "mode": 0,
+          "hours": 0,
+          "northEastDeg": 0,
+          "southEastDeg": 0,
+          "shearDeg": 0,
+          "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+        },
+        "after": {
+          "mode": 1,
+          "hours": 16,
+          "northEastDeg": 20,
+          "southEastDeg": -13.6,
+          "shearDeg": 33.6,
+          "label": "虚构云迹 · +16 h　北纬35° +20° / 南纬15° -13.6°　相对漂移 33.6°"
+        }
+      },
+      "regions": {
+        "near-side cloud streak": {
+          "xyxy": [
+            1030,
+            407,
+            1300,
+            595
+          ],
+          "oldNew0h": {
+            "pixelsOver8": 50758,
+            "pixels": 50760,
+            "peak8bit": 175,
+            "meanMaxRGB": 68.91673
+          },
+          "new0h16h": {
+            "pixelsOver8": 29623,
+            "pixels": 50760,
+            "peak8bit": 156,
+            "meanMaxRGB": 36.51005
+          },
+          "reset0h": {
+            "pixelsOver8": 0,
+            "pixels": 50760,
+            "peak8bit": 0,
+            "meanMaxRGB": 0.0
+          },
+          "rgbByteOrder": "row-major RGB 8 bit",
+          "regionSha256": {
+            "old": "058d0a36e56b606c22022a44b972f57b71746570f9e80aa3c9307cbcdbf07f5e",
+            "new": "15d8884a1ccf3b93bd4561f550004b2bada0c57cd27cfea594f4356a3a146bc1",
+            "t16": "d916a7e183ffb93b3c04d4d65961c9962d378cde71adfac86ea0f7f845db3a00",
+            "reset": "15d8884a1ccf3b93bd4561f550004b2bada0c57cd27cfea594f4356a3a146bc1"
+          }
+        }
+      }
+    },
+    "37": {
+      "camera": [
+        786.61977,
+        23.29629,
+        2805.303165,
+        0.008751,
+        0.998619,
+        0.045432,
+        -0.024892,
+        40
+      ],
+      "model": {
+        "before": {
+          "mode": 0,
+          "hours": 0,
+          "northEastDeg": 0,
+          "southEastDeg": 0,
+          "shearDeg": 0,
+          "label": "虚构云迹 · 基准 0 h　北纬35° 0° / 南纬15° 0°　相对漂移 0°"
+        },
+        "after": {
+          "mode": 1,
+          "hours": 16,
+          "northEastDeg": 20,
+          "southEastDeg": -13.6,
+          "shearDeg": 33.6,
+          "label": "虚构云迹 · +16 h　北纬35° +20° / 南纬15° -13.6°　相对漂移 33.6°"
+        }
+      },
+      "regions": {
+        "limb shear streamer": {
+          "xyxy": [
+            1120,
+            220,
+            1235,
+            366
+          ],
+          "oldNew0h": {
+            "pixelsOver8": 16790,
+            "pixels": 16790,
+            "peak8bit": 170,
+            "meanMaxRGB": 98.05176
+          },
+          "new0h16h": {
+            "pixelsOver8": 11180,
+            "pixels": 16790,
+            "peak8bit": 111,
+            "meanMaxRGB": 25.0972
+          },
+          "reset0h": {
+            "pixelsOver8": 0,
+            "pixels": 16790,
+            "peak8bit": 0,
+            "meanMaxRGB": 0.0
+          },
+          "rgbByteOrder": "row-major RGB 8 bit",
+          "regionSha256": {
+            "old": "6db6414b8d394bc6cd9d7d8a6bc4b8c80e589c28661d2522f9c50d155f049a67",
+            "new": "65f0a663715521d64f44308b5ddba57775c992281aadb945da423ba5ff3404e3",
+            "t16": "4922b76338be388088fc47e3a2fa1c2fc6e9edd6b3868af68f84f3f150514ef5",
+            "reset": "65f0a663715521d64f44308b5ddba57775c992281aadb945da423ba5ff3404e3"
+          }
+        }
+      }
+    }
+  },
+  "fullResetFrames": [
+    {
+      "file": "controls/8-restored.png",
+      "sha256": "5d86a2feae188539bf742714543072b21bfd9490201c90e17dbf936c9956074a"
+    },
+    {
+      "file": "controls/15-restored.png",
+      "sha256": "cae3e4c5cc90c5b107a04958bfeee4e3766722bf00e3b3d7e723a0f113119cb4"
+    },
+    {
+      "file": "controls/25-restored.png",
+      "sha256": "f5813688da39e8f29944c7ddb436ad59d131c7db09c3dfbb28850f8de511d226"
+    },
+    {
+      "file": "controls/37-restored.png",
+      "sha256": "9ad634e54e659ae681d8ae2395fb37ab5338da9ee47c2da67c71a9348eeb2af5"
+    }
+  ],
+  "comparison": {
+    "leftBuild": "5db26fc31e0d0306447d4b436c101b4b855e2a18928c990359891c0484481c73",
+    "leftFrames": [
+      {
+        "file": "comparison/original-8.png",
+        "sha256": "547f11c0aa06e5f10c39ec4b8e5b4596e7e6d04e87b18de254bd31bb56c5e118"
+      },
+      {
+        "file": "comparison/original-15.png",
+        "sha256": "3836446d743750dc7866ee1a512066dc9c49b91b74f8c6bac99681131fff49b1"
+      },
+      {
+        "file": "comparison/original-25.png",
+        "sha256": "818ccfed00d8ed041457405704678741b2dc55fb49550f87320fd1101393d4f6"
+      },
+      {
+        "file": "comparison/original-37.png",
+        "sha256": "184b4367b5a19ec961d68f504fd6622a241eb04d8850ba79c916a36d424fc181"
+      }
+    ],
+    "match": "position xyz, quaternion xyzw, FOV, 1600x900 1x, phase, starting epoch, renderer exposure=1.0, 0 h",
+    "report": {
+      "file": "comparison/old-native-report.json",
+      "sha256": "039cb10faa9a847df7784d30f21766a644a5300bacf72a3e3fbe7aad44211f2a"
+    }
+  },
+  "uninterruptedFlythrough": {
+    "file": "flight.mp4",
+    "sha256": "37d574ae519d8827812832d91d8d2203fa0b17871f58af3de39e56d54f0cead8"
+  }
+}
