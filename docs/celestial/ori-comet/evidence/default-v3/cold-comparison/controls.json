@@ -1,0 +1,470 @@
+{
+  "route": "deep-approach:ori-comet",
+  "viewport": [
+    1060,
+    696
+  ],
+  "method": "Same deterministic display clock; player T ×3 to stop orbital time, then guide and one comet click. No second G. Normal uninterrupted real-time flyby recorded independently.",
+  "views": {
+    "v2": {
+      "productSha": "1414aaf1e366d40244e9d7ecb29a8361e9494972e28525b6edeab61d507f8033",
+      "shots": [
+        {
+          "file": "cold-comparison/v2-tick-12.png",
+          "tick": 12,
+          "route": "deep-approach:ori-comet",
+          "open": false,
+          "reading": null,
+          "ship": [
+            -1074.7476639974975,
+            -0.12087892822747648,
+            968.3970116702418
+          ],
+          "referenceProjection": {
+            "ship": {
+              "x": 1096.7,
+              "y": 1105.2
+            },
+            "station": null,
+            "planetLimb": null,
+            "depth": 45.076215838369194,
+            "fov": 48,
+            "shipVisible": true
+          },
+          "matrices": {
+            "projectionMatrix": [
+              1.4747562408447266,
+              0,
+              0,
+              0,
+              0,
+              2.2460367679595947,
+              0,
+              0,
+              0,
+              0,
+              -1.000012755393982,
+              -1,
+              0,
+              0,
+              -0.7000044584274292,
+              0
+            ],
+            "viewMatrix": [
+              0.2665925621986389,
+              -0.21506068110466003,
+              0.9395090937614441,
+              0,
+              -0.002568392548710108,
+              0.974625289440155,
+              0.22382783889770508,
+              0,
+              -0.9638059139251709,
+              -0.06208387017250061,
+              0.25927552580833435,
+              0,
+              1252.547119140625,
+              -214.56182861328125,
+              713.6043701171875,
+              1
+            ]
+          },
+          "sha256": "476fe8f211687176209e769a814f7f1bc999837c8793be5d7a9f552040a82368",
+          "viewport": [
+            1060,
+            696
+          ]
+        },
+        {
+          "file": "cold-comparison/v2-tick-46.png",
+          "tick": 46,
+          "route": "deep-approach:ori-comet",
+          "open": false,
+          "reading": null,
+          "ship": [
+            -1149.79644394305,
+            26.671022078948788,
+            944.2178420604401
+          ],
+          "referenceProjection": {
+            "ship": {
+              "x": 1118.2,
+              "y": 1086
+            },
+            "station": null,
+            "planetLimb": null,
+            "depth": 19.31788187560187,
+            "fov": 48,
+            "shipVisible": true
+          },
+          "matrices": {
+            "projectionMatrix": [
+              1.4747562408447266,
+              0,
+              0,
+              0,
+              0,
+              2.2460367679595947,
+              0,
+              0,
+              0,
+              0,
+              -1.000012755393982,
+              -1,
+              0,
+              0,
+              -0.7000044584274292,
+              0
+            ],
+            "viewMatrix": [
+              -0.2890632450580597,
+              -0.5295782685279846,
+              0.7974893450737,
+              0,
+              -0.02053079567849636,
+              0.8362902402877808,
+              0.547902524471283,
+              0,
+              -0.9570898413658142,
+              0.14200538396835327,
+              -0.2526134252548218,
+              0,
+              586.42236328125,
+              -783.5353393554688,
+              1121.54150390625,
+              1
+            ]
+          },
+          "sha256": "498b06bf2f79b34d2f103474548f9ac68c553d8e7a1d0011542c01a083e0cd97",
+          "viewport": [
+            1060,
+            696
+          ]
+        },
+        {
+          "file": "cold-comparison/v2-tick-80.png",
+          "tick": 80,
+          "route": "deep-approach:ori-comet",
+          "open": false,
+          "reading": null,
+          "ship": [
+            -1183.91080539645,
+            8.630163217702377,
+            931.6966143841374
+          ],
+          "referenceProjection": {
+            "ship": {
+              "x": 1135.4,
+              "y": 1141.4
+            },
+            "station": null,
+            "planetLimb": null,
+            "depth": 15.693217808982808,
+            "fov": 48,
+            "shipVisible": true
+          },
+          "matrices": {
+            "projectionMatrix": [
+              1.4747562408447266,
+              0,
+              0,
+              0,
+              0,
+              2.2460367679595947,
+              0,
+              0,
+              0,
+              0,
+              -1.000012755393982,
+              -1,
+              0,
+              0,
+              -0.7000044584274292,
+              0
+            ],
+            "viewMatrix": [
+              -0.9189088940620422,
+              -0.06389620900154114,
+              0.3892604410648346,
+              0,
+              -0.013771065510809422,
+              0.991388738155365,
+              0.13022547960281372,
+              0,
+              -0.39422932267189026,
+              0.11430482566356659,
+              -0.9118759036064148,
+              0,
+              -708.330078125,
+              -206.62950134277344,
+              1293.624267578125,
+              1
+            ]
+          },
+          "sha256": "3235fcd5f034aa5b7330fdae495e3015b3e02b5d32b755c267bc2752853bd36d",
+          "viewport": [
+            1060,
+            696
+          ]
+        }
+      ]
+    },
+    "v3": {
+      "productSha": "6fb39c3495cb796bc52d3fe07ea96a9b0a1700b5c8a12e3de33dcdc7566e328a",
+      "shots": [
+        {
+          "file": "cold-comparison/v3-tick-12.png",
+          "tick": 12,
+          "route": "deep-approach:ori-comet",
+          "open": false,
+          "reading": {
+            "mode": 0,
+            "id": "ori-comet",
+            "channel": "main-renderer",
+            "geometryMounted": true,
+            "nucleusVertices": 31740,
+            "stockCoreHidden": true,
+            "pitchKm": 518.4,
+            "sampleVertex": 1696,
+            "vertexLocal": [
+              -2.16129,
+              2.5296,
+              0.31526
+            ],
+            "vertexRadius": 3.34207,
+            "grains": 7150,
+            "vents": 3,
+            "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+          },
+          "ship": [
+            -1074.7476639974975,
+            -0.12087892822747648,
+            968.3970116702418
+          ],
+          "referenceProjection": {
+            "ship": {
+              "x": 1096.7,
+              "y": 1105.2
+            },
+            "station": null,
+            "planetLimb": null,
+            "depth": 45.076215838369194,
+            "fov": 48,
+            "shipVisible": true
+          },
+          "matrices": {
+            "projectionMatrix": [
+              1.4747562408447266,
+              0,
+              0,
+              0,
+              0,
+              2.2460367679595947,
+              0,
+              0,
+              0,
+              0,
+              -1.000012755393982,
+              -1,
+              0,
+              0,
+              -0.7000044584274292,
+              0
+            ],
+            "viewMatrix": [
+              0.2665925621986389,
+              -0.21506068110466003,
+              0.9395090937614441,
+              0,
+              -0.002568392548710108,
+              0.974625289440155,
+              0.22382783889770508,
+              0,
+              -0.9638059139251709,
+              -0.06208387017250061,
+              0.25927552580833435,
+              0,
+              1252.547119140625,
+              -214.56182861328125,
+              713.6043701171875,
+              1
+            ]
+          },
+          "sha256": "6e95d1f0c313ea47fdd048a239ff9b763a22347af7698070c7441e3e349b1258",
+          "viewport": [
+            1060,
+            696
+          ]
+        },
+        {
+          "file": "cold-comparison/v3-tick-46.png",
+          "tick": 46,
+          "route": "deep-approach:ori-comet",
+          "open": false,
+          "reading": {
+            "mode": 0,
+            "id": "ori-comet",
+            "channel": "main-renderer",
+            "geometryMounted": true,
+            "nucleusVertices": 31740,
+            "stockCoreHidden": true,
+            "pitchKm": 518.4,
+            "sampleVertex": 1696,
+            "vertexLocal": [
+              -2.16129,
+              2.5296,
+              0.31526
+            ],
+            "vertexRadius": 3.34207,
+            "grains": 7150,
+            "vents": 3,
+            "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+          },
+          "ship": [
+            -1149.79644394305,
+            26.671022078948788,
+            944.2178420604401
+          ],
+          "referenceProjection": {
+            "ship": {
+              "x": 1118.2,
+              "y": 1086
+            },
+            "station": null,
+            "planetLimb": null,
+            "depth": 19.31788187560187,
+            "fov": 48,
+            "shipVisible": true
+          },
+          "matrices": {
+            "projectionMatrix": [
+              1.4747562408447266,
+              0,
+              0,
+              0,
+              0,
+              2.2460367679595947,
+              0,
+              0,
+              0,
+              0,
+              -1.000012755393982,
+              -1,
+              0,
+              0,
+              -0.7000044584274292,
+              0
+            ],
+            "viewMatrix": [
+              -0.2890632450580597,
+              -0.5295782685279846,
+              0.7974893450737,
+              0,
+              -0.02053079567849636,
+              0.8362902402877808,
+              0.547902524471283,
+              0,
+              -0.9570898413658142,
+              0.14200538396835327,
+              -0.2526134252548218,
+              0,
+              586.42236328125,
+              -783.5353393554688,
+              1121.54150390625,
+              1
+            ]
+          },
+          "sha256": "207db98b2258289d46a4eed2d69240ba6f4bd17664486c4543422aaed87f8e9f",
+          "viewport": [
+            1060,
+            696
+          ]
+        },
+        {
+          "file": "cold-comparison/v3-tick-80.png",
+          "tick": 80,
+          "route": "deep-approach:ori-comet",
+          "open": false,
+          "reading": {
+            "mode": 0,
+            "id": "ori-comet",
+            "channel": "main-renderer",
+            "geometryMounted": true,
+            "nucleusVertices": 31740,
+            "stockCoreHidden": true,
+            "pitchKm": 518.4,
+            "sampleVertex": 1696,
+            "vertexLocal": [
+              -2.16129,
+              2.5296,
+              0.31526
+            ],
+            "vertexRadius": 3.34207,
+            "grains": 7150,
+            "vents": 3,
+            "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+          },
+          "ship": [
+            -1183.91080539645,
+            8.630163217702377,
+            931.6966143841374
+          ],
+          "referenceProjection": {
+            "ship": {
+              "x": 1135.4,
+              "y": 1141.4
+            },
+            "station": null,
+            "planetLimb": null,
+            "depth": 15.693217808982808,
+            "fov": 48,
+            "shipVisible": true
+          },
+          "matrices": {
+            "projectionMatrix": [
+              1.4747562408447266,
+              0,
+              0,
+              0,
+              0,
+              2.2460367679595947,
+              0,
+              0,
+              0,
+              0,
+              -1.000012755393982,
+              -1,
+              0,
+              0,
+              -0.7000044584274292,
+              0
+            ],
+            "viewMatrix": [
+              -0.9189088940620422,
+              -0.06389620900154114,
+              0.3892604410648346,
+              0,
+              -0.013771065510809422,
+              0.991388738155365,
+              0.13022547960281372,
+              0,
+              -0.39422932267189026,
+              0.11430482566356659,
+              -0.9118759036064148,
+              0,
+              -708.330078125,
+              -206.62950134277344,
+              1293.624267578125,
+              1
+            ]
+          },
+          "sha256": "090588b8bae503989b3a76d8841bc41f31ceba3309bf9bc1c7905f35bad5e90d",
+          "viewport": [
+            1060,
+            696
+          ]
+        }
+      ]
+    }
+  }
+}

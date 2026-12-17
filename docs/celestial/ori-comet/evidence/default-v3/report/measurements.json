@@ -328,5 +328,9 @@
     "sha256": "6a62d98440c83d7fcadf7a3ff4a0cb99635fad65c91a2ee10c38be5c116f617e"
   },
   "developmentBase": "4f732aed371798d7c6f10759e11b07b26a3fae9623aab4db795ee92bb047d303",
-  "targetCommit": "87c7f26f11695a58682f99643cef5f3b75110c9bd537627ada244a082bc7fbad"
+  "targetCommit": "87c7f26f11695a58682f99643cef5f3b75110c9bd537627ada244a082bc7fbad",
+  "coldMatchedViews": {
+    "file": "cold-comparison/controls.json",
+    "sha256": "4cc47256635cb471ae6d4a0dd10aa6914ba38c5dd80192b721c86dab95388854"
+  }
 }

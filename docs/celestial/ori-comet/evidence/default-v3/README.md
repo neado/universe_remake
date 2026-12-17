@@ -4,6 +4,7 @@
 - [十张新冻结游戏原图总览](contact-sheet.jpg) · [逐图 SHA、路线和尺寸](native-proof.json) · [同区域像素与几何实测](report/measurements.json)
 - [从目录正常进入到整段飞行结束，无第二次 G 的连续录像](cold-flythrough.mp4) · [合成器时间、轨迹、产物 SHA](report/continuous-flight.json)
 - [进入／切换／关闭／退出／重开／相邻航线的键鼠回放记录](report/replay.json)
+- [三组 V2/V3 不按第二次 G 的同机位对照](cold-comparison/paired.jpg)（[全视口与相机矩阵](cold-comparison/controls.json)）。辅助对照，在十张新版原图之外。
 
 ## 玩家路线和结果
 进入 Explore 的星门系统，按 G 打开普通天体导览，点击“星门掠空冰彗星”名称。**不用再按 G**，初次飞近就能看到分叶的崎岖彗核、三处局部活动喷口和断续尘幕。底层场景在精确的 `ancient-gate / deep-approach:ori-comet` 上挂载。实际新核 31,740 个几何顶点、7,150 个尘粒样本、3 组喷流；旧彗核和彗发隐藏，原有远场双尾保留。再按 G 仅开放对照：速度从 24 切到 42 m/s 后关闭面板，仍是同一份新版主景，喷速恢复 24 m/s。离开和切邻体才卸载；测试保留旧模型原本的可见性，及重复卸载安全性。

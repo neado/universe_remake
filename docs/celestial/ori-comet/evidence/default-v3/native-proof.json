@@ -23,7 +23,7 @@
       "focus": "启动后 compare 获得焦点，按钮退出与 Esc 接管后均为原游戏 CANVAS。",
       "report": {
         "file": "report/measurements.json",
-        "sha256": "600d2f034f07958a10c3bd00d8c0bec6f04bb3416ac5deb20c8c678aca9caf07"
+        "sha256": "80be9d054c898e30bbdbe36014221135080c5a1f9588e28685fe5959304feff8"
       },
       "change": {
         "channel": "main-renderer",
