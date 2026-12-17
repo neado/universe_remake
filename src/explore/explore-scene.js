@@ -1,4 +1,3 @@
-import { drawHeldArcFrame } from '../celestial-observers/kep-icegiant/hold.mjs';
 import {exact as isDarkDeposit, META as DARK_DEPOSIT_META} from '../celestial-observers/dys-ice/model.js';
 import {buildDarkDeposit} from '../celestial-observers/dys-ice/globe.js';
 import {exact as isCryoVeil, META as CRYO_VEIL_META, TAG as CRYO_VEIL_TAG} from '../celestial-observers/dys-gas-moon/model.js';
@@ -9120,7 +9119,7 @@ export class ExploreScene {
   }
 
   update(input = {}) {
-    if (this._webglContextLost || drawHeldArcFrame(this)) return;
+    if (this._webglContextLost) return;
     if (this.skyPass && (!this.canSteerShip() || this.lockedWonderId !== this.skyPass.id ||
       this.flightController.autopilot.active || !['chase','bridge'].includes(this.cameraMode))) endPass(this);
     const rawDt = this.clock.getDelta();
