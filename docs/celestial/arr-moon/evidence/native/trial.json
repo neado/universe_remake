@@ -1,0 +1,599 @@
+{
+  "id": "arr-moon",
+  "sys": "arrakis-dune",
+  "entry": {
+    "route": "deep-approach:arr-moon",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "ejectaContrast": 0.96,
+      "vertices": 40349,
+      "label": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+    },
+    "status": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+  },
+  "frames": [
+    {
+      "phase": 5,
+      "before": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.05000",
+        "active": "scrub",
+        "camera": [
+          979.257453,
+          26.719898,
+          422.293473,
+          -0.167989,
+          -0.421082,
+          -0.09191,
+          0.886579,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 40349,
+          "label": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+        },
+        "status": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+      },
+      "after": {
+        "route": "deep-approach:arr-moon",
+        "mode": "1",
+        "phase": "0.05000",
+        "active": "compare",
+        "camera": [
+          979.257453,
+          26.719898,
+          422.293473,
+          -0.167989,
+          -0.421082,
+          -0.09191,
+          0.886579,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "ejectaContrast": 0.09,
+          "vertices": 40349,
+          "label": "赤岩陨坑卫星 · 抛射纹 成熟风化层 · 对照推演"
+        },
+        "status": "赤岩陨坑卫星 · 抛射纹 成熟风化层 · 对照推演"
+      },
+      "restore": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.05000",
+        "active": "compare",
+        "camera": [
+          979.257453,
+          26.719898,
+          422.293473,
+          -0.167989,
+          -0.421082,
+          -0.09191,
+          0.886579,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 40349,
+          "label": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+        },
+        "status": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+      },
+      "pathA": "5-a.png",
+      "pathB": "5-b.png",
+      "control": "5-restored.png",
+      "flightA": {
+        "position": [
+          983.3916749959589,
+          22.26824850916745,
+          417.6412128421201
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          983.3916749959589,
+          22.26824850916745,
+          417.6412128421201
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 13,
+      "before": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.13000",
+        "active": "scrub",
+        "camera": [
+          979.677722,
+          23.198716,
+          420.30043,
+          -0.141941,
+          -0.463229,
+          -0.10365,
+          0.868636,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 40349,
+          "label": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+        },
+        "status": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+      },
+      "after": {
+        "route": "deep-approach:arr-moon",
+        "mode": "1",
+        "phase": "0.13000",
+        "active": "compare",
+        "camera": [
+          979.677722,
+          23.198716,
+          420.30043,
+          -0.141941,
+          -0.463229,
+          -0.10365,
+          0.868636,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "ejectaContrast": 0.09,
+          "vertices": 40349,
+          "label": "赤岩陨坑卫星 · 抛射纹 成熟风化层 · 对照推演"
+        },
+        "status": "赤岩陨坑卫星 · 抛射纹 成熟风化层 · 对照推演"
+      },
+      "restore": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.13000",
+        "active": "compare",
+        "camera": [
+          979.677722,
+          23.198716,
+          420.30043,
+          -0.141941,
+          -0.463229,
+          -0.10365,
+          0.868636,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 40349,
+          "label": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+        },
+        "status": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+      },
+      "pathA": "13-a.png",
+      "pathB": "13-b.png",
+      "control": "13-restored.png",
+      "flightA": {
+        "position": [
+          984.750894022325,
+          19.077139667510895,
+          416.3219851874878
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          984.750894022325,
+          19.077139667510895,
+          416.3219851874878
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 22,
+      "before": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.22000",
+        "active": "scrub",
+        "camera": [
+          980.728097,
+          19.597203,
+          418.342189,
+          -0.084124,
+          -0.564737,
+          -0.098503,
+          0.815042,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 40349,
+          "label": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+        },
+        "status": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+      },
+      "after": {
+        "route": "deep-approach:arr-moon",
+        "mode": "1",
+        "phase": "0.22000",
+        "active": "compare",
+        "camera": [
+          980.728097,
+          19.597203,
+          418.342189,
+          -0.084124,
+          -0.564737,
+          -0.098503,
+          0.815042,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "ejectaContrast": 0.09,
+          "vertices": 40349,
+          "label": "赤岩陨坑卫星 · 抛射纹 成熟风化层 · 对照推演"
+        },
+        "status": "赤岩陨坑卫星 · 抛射纹 成熟风化层 · 对照推演"
+      },
+      "restore": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.22000",
+        "active": "compare",
+        "camera": [
+          980.728097,
+          19.597203,
+          418.342189,
+          -0.084124,
+          -0.564737,
+          -0.098503,
+          0.815042,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 40349,
+          "label": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+        },
+        "status": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+      },
+      "pathA": "22-a.png",
+      "pathB": "22-b.png",
+      "control": "22-restored.png",
+      "flightA": {
+        "position": [
+          987.636582251521,
+          16.67047052611596,
+          416.83900241326813
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          987.636582251521,
+          16.67047052611596,
+          416.83900241326813
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 30,
+      "before": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.30000",
+        "active": "scrub",
+        "camera": [
+          979.473781,
+          17.167657,
+          421.635214,
+          -0.061879,
+          -0.595479,
+          -0.072679,
+          0.79768,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 40349,
+          "label": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+        },
+        "status": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+      },
+      "after": {
+        "route": "deep-approach:arr-moon",
+        "mode": "1",
+        "phase": "0.30000",
+        "active": "compare",
+        "camera": [
+          979.473781,
+          17.167657,
+          421.635214,
+          -0.061879,
+          -0.595479,
+          -0.072679,
+          0.79768,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "ejectaContrast": 0.09,
+          "vertices": 40349,
+          "label": "赤岩陨坑卫星 · 抛射纹 成熟风化层 · 对照推演"
+        },
+        "status": "赤岩陨坑卫星 · 抛射纹 成熟风化层 · 对照推演"
+      },
+      "restore": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.30000",
+        "active": "compare",
+        "camera": [
+          979.473781,
+          17.167657,
+          421.635214,
+          -0.061879,
+          -0.595479,
+          -0.072679,
+          0.79768,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 40349,
+          "label": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+        },
+        "status": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+      },
+      "pathA": "30-a.png",
+      "pathB": "30-b.png",
+      "control": "30-restored.png",
+      "flightA": {
+        "position": [
+          986.804058014043,
+          14.9829687281693,
+          421.4191787821777
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          986.804058014043,
+          14.9829687281693,
+          421.4191787821777
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:arr-moon",
+    "mode": "0",
+    "phase": "0.30000",
+    "active": "compare",
+    "camera": [
+      979.473781,
+      17.167657,
+      421.635214,
+      -0.061879,
+      -0.595479,
+      -0.072679,
+      0.79768,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "ejectaContrast": 0.96,
+      "vertices": 40349,
+      "label": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+    },
+    "status": "赤岩陨坑卫星 · 抛射纹 新鲜浅色碎屑 · 对照推演"
+  },
+  "flight0": {
+    "sys": "arrakis-dune",
+    "id": "arr-moon",
+    "active": true,
+    "flight": {
+      "position": [
+        986.804058014043,
+        14.9829687281693,
+        421.4191787821777
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "arrakis-dune",
+    "id": "arr-moon",
+    "active": true,
+    "flight": {
+      "position": [
+        985.714392567137,
+        14.773829155304117,
+        422.4628448891728
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "arrakis-dune",
+    "id": "arr-moon",
+    "active": false,
+    "flight": {
+      "position": [
+        984.0608014516002,
+        14.524049351899588,
+        423.86039184268014
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "arrakis-dune",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        983.9084200825292,
+        14.279482006190593,
+        425.0910163062934
+      ],
+      "velocity": [
+        9.653153177707738,
+        -0.7468918384266644,
+        1.7979201726077565
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.31548",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "arr-desert",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.31548",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": [],
+  "fixedRegionPairs": {
+    "5": {
+      "roi": [
+        690,
+        340,
+        820,
+        460
+      ],
+      "rgbMaxChannelThreshold": 10,
+      "changedPixels": 14211,
+      "totalPixels": 15600,
+      "beforeMeanLuma": 130.36788,
+      "afterMeanLuma": 100.99525,
+      "lumaDelta": -29.37263,
+      "restorationMaxChannelDelta": 0,
+      "note": "8-bit display RGB, Rec.709 weighted average code value, not physical radiance"
+    },
+    "13": {
+      "roi": [
+        630,
+        340,
+        745,
+        480
+      ],
+      "rgbMaxChannelThreshold": 10,
+      "changedPixels": 15061,
+      "totalPixels": 16100,
+      "beforeMeanLuma": 131.28962,
+      "afterMeanLuma": 99.8431,
+      "lumaDelta": -31.44652,
+      "restorationMaxChannelDelta": 0,
+      "note": "8-bit display RGB, Rec.709 weighted average code value, not physical radiance"
+    },
+    "22": {
+      "roi": [
+        355,
+        414,
+        500,
+        570
+      ],
+      "rgbMaxChannelThreshold": 10,
+      "changedPixels": 21202,
+      "totalPixels": 22620,
+      "beforeMeanLuma": 133.3322,
+      "afterMeanLuma": 100.06935,
+      "lumaDelta": -33.26285,
+      "restorationMaxChannelDelta": 0,
+      "note": "8-bit display RGB, Rec.709 weighted average code value, not physical radiance"
+    },
+    "30": {
+      "roi": [
+        62,
+        438,
+        238,
+        612
+      ],
+      "rgbMaxChannelThreshold": 10,
+      "changedPixels": 24456,
+      "totalPixels": 30624,
+      "beforeMeanLuma": 97.467,
+      "afterMeanLuma": 76.38283,
+      "lumaDelta": -21.08417,
+      "restorationMaxChannelDelta": 0,
+      "note": "8-bit display RGB, Rec.709 weighted average code value, not physical radiance"
+    }
+  },
+  "sourceCommit": "88dda756825621f0e03551d0d841387d247fe899f1600e3f4aa12b8694ea632d",
+  "targetOnlySource": "c249573fec2ac64b5bc4d0ba2c52734c43ea8ed7a377662ba08321946d50aa1d"
+}

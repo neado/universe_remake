@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-moon",
+  "sourceCommit": "88dda756825621f0e03551d0d841387d247fe899f1600e3f4aa12b8694ea632d",
+  "build": "e9eb4c22ce22a564c9bc39610494d1cc88bc256b6578df2cac2eaf1714357750",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "5ebde19d1273e66b804c06b7c627425b51d33ec00d670d0628a9815cc42f5596"
+    }
+  },
+  "frames": [
+    {
+      "file": "01-fresh.png",
+      "sha256": "6286d8a1e6cdb7fd4db711b7b649f100e7c4b5f63014f0671eda14333234d9ef",
+      "caption": "巡飞 5% · 固定撞击地形 · 新鲜亮色抛射纹",
+      "route": "deep-approach:arr-moon",
+      "build": "e9eb4c22ce22a564c9bc39610494d1cc88bc256b6578df2cac2eaf1714357750",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "01-mature.png",
+      "sha256": "39cb7ca3ae853681310866d194356d93315f394fa06002de771ed953e7fdac16",
+      "caption": "巡飞 5% · 固定撞击地形 · 风化端元 / 射纹减弱",
+      "route": "deep-approach:arr-moon",
+      "build": "e9eb4c22ce22a564c9bc39610494d1cc88bc256b6578df2cac2eaf1714357750",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "02-fresh.png",
+      "sha256": "4e7b1697cecaf421cba9fb82b60cd98e8bc076bd0180be3facb45fe4bef0ec4b",
+      "caption": "巡飞 13% · 固定撞击地形 · 新鲜亮色抛射纹",
+      "route": "deep-approach:arr-moon",
+      "build": "e9eb4c22ce22a564c9bc39610494d1cc88bc256b6578df2cac2eaf1714357750",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "02-mature.png",
+      "sha256": "e48a3440ab2dab3f55076483755c16d78d18f1e0b1218b2490e86891568334b9",
+      "caption": "巡飞 13% · 固定撞击地形 · 风化端元 / 射纹减弱",
+      "route": "deep-approach:arr-moon",
+      "build": "e9eb4c22ce22a564c9bc39610494d1cc88bc256b6578df2cac2eaf1714357750",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "03-fresh.png",
+      "sha256": "5e2c9c3185504ee5819c3be584789f5dba1a275fea957e2482d6af52c223cc50",
+      "caption": "巡飞 22% · 固定撞击地形 · 新鲜亮色抛射纹",
+      "route": "deep-approach:arr-moon",
+      "build": "e9eb4c22ce22a564c9bc39610494d1cc88bc256b6578df2cac2eaf1714357750",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "03-mature.png",
+      "sha256": "def737035c4cc6e6dcf5f42c4af70f146de917c3b528d925e4dfba0a4ae9e963",
+      "caption": "巡飞 22% · 固定撞击地形 · 风化端元 / 射纹减弱",
+      "route": "deep-approach:arr-moon",
+      "build": "e9eb4c22ce22a564c9bc39610494d1cc88bc256b6578df2cac2eaf1714357750",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "04-fresh.png",
+      "sha256": "e1572cfaace4f3f5725fa4f04237b7f845e2860ff167eb0346e0f3dc523d5940",
+      "caption": "巡飞 30% · 固定撞击地形 · 新鲜亮色抛射纹",
+      "route": "deep-approach:arr-moon",
+      "build": "e9eb4c22ce22a564c9bc39610494d1cc88bc256b6578df2cac2eaf1714357750",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "04-mature.png",
+      "sha256": "e731584cee2e2f022843557b17d0b9fb8e51d3115b9821cadfaa6e206c681402",
+      "caption": "巡飞 30% · 固定撞击地形 · 风化端元 / 射纹减弱",
+      "route": "deep-approach:arr-moon",
+      "build": "e9eb4c22ce22a564c9bc39610494d1cc88bc256b6578df2cac2eaf1714357750",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "aa68b9250bcdf88b8b5316bd7c43d7c64db91cb2d424ea9c00a7ba32b567f724"
+  },
+  "routes": {
+    "deep-approach:arr-moon": {
+      "kind": "flight-scene",
+      "entry": "G 目录点赤岩陨坑卫星，再按 G 打开飞行主景，初始模式0。",
+      "exit": "Esc 离开巡飞，activeDiveActive=false；验证键盘接管并产生位移。",
+      "reset": "各机位 G 关闭再打开，恢复新鲜射纹；另做 A→B→A 负控。",
+      "neighbor": "同星系 arr-desert 锁定后卫星实景控制消失。",
+      "focus": "G 开启焦点在 compare；Esc 后回到 explore-canvas。",
+      "report": {
+        "file": "trial.json",
+        "sha256": "ae85d9ca62b558062282da6e1fad560701c3a444a1046a815939e92db72a0a2f"
+      },
+      "change": {
+        "channel": "main-renderer",
+        "action": "巡飞13%固定框内，切换表面抛射层端元；同区域平均8位亮度码值。",
+        "before": 131.28962,
+        "after": 99.8431
+      }
+    }
+  }
+}
