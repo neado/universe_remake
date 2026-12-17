@@ -1,0 +1,172 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "ori-comet",
+  "sourceCommit": "87c7f26f11695a58682f99643cef5f3b75110c9bd537627ada244a082bc7fbad",
+  "build": "71711acc3846494ecef141954c0f353298f985909265898ec22df8e7b2eb3227",
+  "products": {
+    "atlas-drift.html": {
+      "file": "frozen/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "frozen/explore/atlas-explore.html",
+      "sha256": "6fb39c3495cb796bc52d3fe07ea96a9b0a1700b5c8a12e3de33dcdc7566e328a"
+    }
+  },
+  "routes": {
+    "deep-approach:ori-comet": {
+      "kind": "flight-scene",
+      "entry": "Explore 星门系统 → G 分类天体导览 → 点击彗星名称。未再次按 G、对照未打开时，新版彗核和局部喷流已在原生飞行场景。",
+      "exit": "点击返回飞行并接管，飞船实际 W 推进；重新入场后另测 Esc。两种路径均退出目标巡飞。",
+      "reset": "42 m/s 关闭比较→24 m/s，主景保持挂载；重开和离开邻体后重新进入均复位。",
+      "neighbor": "在同系统打开展示 ori-belt，验证仍为邻体路线且无 ori-comet 读数。",
+      "focus": "启动后 compare 获得焦点，按钮退出与 Esc 接管后均为原游戏 CANVAS。",
+      "report": {
+        "file": "report/measurements.json",
+        "sha256": "600d2f034f07958a10c3bd00d8c0bec6f04bb3416ac5deb20c8c678aca9caf07"
+      },
+      "change": {
+        "channel": "main-renderer",
+        "action": "固定同一巡飞机位，点击切换实景对照，三维尘壳增宽；相同粒龄的几何顶点半径（压缩局部场景单位）。",
+        "before": 3.34207,
+        "after": 5.29795
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "originals/00-default.png",
+      "sha256": "8ee3cce33cf3022a2199f860c5677e4030365b55404bc08715b2a080a560cea2",
+      "viewport": [
+        1060,
+        696
+      ],
+      "route": "deep-approach:ori-comet",
+      "build": "71711acc3846494ecef141954c0f353298f985909265898ec22df8e7b2eb3227",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "普通导览首次入场：未开面板，默认彗核与喷流已在飞行主景"
+    },
+    {
+      "file": "originals/01-inbound.png",
+      "sha256": "0d4c976c917ae989a18582608c4422e66bae7172654fc280f8d0d7ee1c17c8f5",
+      "viewport": [
+        1060,
+        696
+      ],
+      "route": "deep-approach:ori-comet",
+      "build": "71711acc3846494ecef141954c0f353298f985909265898ec22df8e7b2eb3227",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "入场全貌：从彗核发散的局部喷流与远尾"
+    },
+    {
+      "file": "originals/02-folds.png",
+      "sha256": "50934663e51fb77f3a57fc8a4f6cfaf00877a246a42e49a390045aa6b7bf8026",
+      "viewport": [
+        1060,
+        696
+      ],
+      "route": "deep-approach:ori-comet",
+      "build": "71711acc3846494ecef141954c0f353298f985909265898ec22df8e7b2eb3227",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "中景：向阳喷口、稀薄外弧与弥散尘幕"
+    },
+    {
+      "file": "originals/03-narrow.png",
+      "sha256": "cd79cfd7b326767076d991ca2ff6adfbe402026a97ed27460311467815826e0e",
+      "viewport": [
+        1060,
+        696
+      ],
+      "route": "deep-approach:ori-comet",
+      "build": "71711acc3846494ecef141954c0f353298f985909265898ec22df8e7b2eb3227",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "同机位对照 A：24 m/s，近核致密的多股窄喷束"
+    },
+    {
+      "file": "originals/04-wide.png",
+      "sha256": "4a2e743031f0c52bd313d13685823c813eb6b8b09c0faac4f654e0f0e188ad0a",
+      "viewport": [
+        1060,
+        696
+      ],
+      "route": "deep-approach:ori-comet",
+      "build": "71711acc3846494ecef141954c0f353298f985909265898ec22df8e7b2eb3227",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "同机位对照 B：42 m/s，宽展的断续尘幕"
+    },
+    {
+      "file": "originals/05-nucleus.png",
+      "sha256": "03e7fc903945e77bbf85de6a846c71e22bfe6e2a61bd85f502022f43d766263b",
+      "viewport": [
+        1060,
+        696
+      ],
+      "route": "deep-approach:ori-comet",
+      "build": "71711acc3846494ecef141954c0f353298f985909265898ec22df8e7b2eb3227",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "掠越彗核：颗粒群与喷口根部的遮挡"
+    },
+    {
+      "file": "originals/06-sunward.png",
+      "sha256": "d4d6f81ee5e437dda0133e7040c9a6ba5ddeb8d8c87daa3fbac58902d28cf128",
+      "viewport": [
+        1060,
+        696
+      ],
+      "route": "deep-approach:ori-comet",
+      "build": "71711acc3846494ecef141954c0f353298f985909265898ec22df8e7b2eb3227",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "侧逆光：颗粒与扇状尘幕的透视厚度"
+    },
+    {
+      "file": "originals/07-oblique.png",
+      "sha256": "9daf3c4b6dbd92a3b0cd67fc63a8de64ad309297aaaceb9447d33909c760aba6",
+      "viewport": [
+        1060,
+        696
+      ],
+      "route": "deep-approach:ori-comet",
+      "build": "71711acc3846494ecef141954c0f353298f985909265898ec22df8e7b2eb3227",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "反向斜视：局部扇形喷口与尾迹纵深"
+    },
+    {
+      "file": "originals/08-outbound.png",
+      "sha256": "b3036edf412e6c41692988237bd037d9e7f6312eec8baf47c9241da81a217c5f",
+      "viewport": [
+        1060,
+        696
+      ],
+      "route": "deep-approach:ori-comet",
+      "build": "71711acc3846494ecef141954c0f353298f985909265898ec22df8e7b2eb3227",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "飞离：分离的喷口、稀薄尾迹与原生离子尾"
+    },
+    {
+      "file": "originals/09-closed.png",
+      "sha256": "ed9ae80c33f66cf1511dfa5e3c69bf281a8c842fcdea06ffdc8aaa67df6d3975",
+      "viewport": [
+        1060,
+        696
+      ],
+      "route": "deep-approach:ori-comet",
+      "build": "71711acc3846494ecef141954c0f353298f985909265898ec22df8e7b2eb3227",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "关闭速度对照后续飞：彗核与局部喷流保留，24 m/s 已恢复"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "c4b35b647830a9ad791a8b3b641791156501e5d67f382885f25b9daaf9148772"
+  }
+}

@@ -1,0 +1,1164 @@
+{
+  "productSha": "6fb39c3495cb796bc52d3fe07ea96a9b0a1700b5c8a12e3de33dcdc7566e328a",
+  "route": "deep-approach:ori-comet",
+  "frames": [
+    {
+      "file": "00-default.png",
+      "caption": "普通导览首次入场：未开面板，默认彗核与喷流已在飞行主景",
+      "system": "ancient-gate",
+      "id": "ori-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1085.243177498406,
+          -0.911741040599459,
+          955.5322476980466
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:ori-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "camera": null,
+      "comparisonOpen": false,
+      "focus": "CANVAS"
+    },
+    {
+      "file": "01-inbound.png",
+      "caption": "入场全貌：从彗核发散的局部喷流与远尾",
+      "system": "ancient-gate",
+      "id": "ori-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1121.8087448180227,
+          15.210826511760153,
+          936.645515791657
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:ori-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "phase": "0.16000",
+      "held": "true",
+      "camera": [
+        -1104.240961,
+        60.016106,
+        966.369452,
+        -0.121289,
+        0.631668,
+        0.10094,
+        0.759009,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    {
+      "file": "02-folds.png",
+      "caption": "中景：向阳喷口、稀薄外弧与弥散尘幕",
+      "system": "ancient-gate",
+      "id": "ori-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1168.59138263624,
+          30.394835990738635,
+          921.2505372069368
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:ori-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "phase": "0.32000",
+      "held": "true",
+      "camera": [
+        -1159.173866,
+        58.498483,
+        934.477062,
+        -0.174051,
+        0.748702,
+        0.216503,
+        0.601896,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    {
+      "file": "03-narrow.png",
+      "caption": "同机位对照 A：24 m/s，近核致密的多股窄喷束",
+      "system": "ancient-gate",
+      "id": "ori-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1196.727300254939,
+          23.95374792887059,
+          915.9214458369144
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:ori-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "phase": "0.49000",
+      "held": "true",
+      "camera": [
+        -1184.885333,
+        42.301914,
+        918.411842,
+        -0.083442,
+        0.901316,
+        0.200732,
+        0.374665,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    {
+      "file": "04-wide.png",
+      "caption": "同机位对照 B：42 m/s，宽展的断续尘幕",
+      "system": "ancient-gate",
+      "id": "ori-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1196.727300254939,
+          23.95374792887059,
+          915.9214458369144
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:ori-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 1,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 907.2,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -3.45659,
+          3.97406,
+          0.57193
+        ],
+        "vertexRadius": 5.29795,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 快速尘壳 42 m/s · 模型壳距 907.2 km"
+      },
+      "phase": "0.49000",
+      "held": "true",
+      "camera": [
+        -1184.885333,
+        42.301914,
+        918.411842,
+        -0.083442,
+        0.901316,
+        0.200732,
+        0.374665,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "compare"
+    },
+    {
+      "file": "05-nucleus.png",
+      "caption": "掠越彗核：颗粒群与喷口根部的遮挡",
+      "system": "ancient-gate",
+      "id": "ori-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1207.1114447275556,
+          13.686038465550252,
+          908.1203404926517
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:ori-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "phase": "0.59000",
+      "held": "true",
+      "camera": [
+        -1191.252786,
+        31.284621,
+        901.337916,
+        -0.016614,
+        0.972192,
+        0.072767,
+        0.221974,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    {
+      "file": "06-sunward.png",
+      "caption": "侧逆光：颗粒与扇状尘幕的透视厚度",
+      "system": "ancient-gate",
+      "id": "ori-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1223.3911515644959,
+          -0.3978336344212394,
+          894.9199796573595
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:ori-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 1,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 907.2,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -3.45659,
+          3.97406,
+          0.57193
+        ],
+        "vertexRadius": 5.29795,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 快速尘壳 42 m/s · 模型壳距 907.2 km"
+      },
+      "phase": "0.70000",
+      "held": "true",
+      "camera": [
+        -1204.961984,
+        20.437211,
+        873.972152,
+        0.001253,
+        0.99824,
+        -0.02286,
+        0.054707,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "compare"
+    },
+    {
+      "file": "07-oblique.png",
+      "caption": "反向斜视：局部扇形喷口与尾迹纵深",
+      "system": "ancient-gate",
+      "id": "ori-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1254.0353959052784,
+          -7.6831133878818925,
+          871.7227266354596
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:ori-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 1,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 907.2,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -3.45659,
+          3.97406,
+          0.57193
+        ],
+        "vertexRadius": 5.29795,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 快速尘壳 42 m/s · 模型壳距 907.2 km"
+      },
+      "phase": "0.83000",
+      "held": "true",
+      "camera": [
+        -1236.03878,
+        27.907201,
+        834.20475,
+        0.001834,
+        0.994668,
+        0.017964,
+        -0.101532,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    {
+      "file": "08-outbound.png",
+      "caption": "飞离：分离的喷口、稀薄尾迹与原生离子尾",
+      "system": "ancient-gate",
+      "id": "ori-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1289.3290151720687,
+          -5.913262585279668,
+          845.7346607299913
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:ori-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "phase": "0.95000",
+      "held": "true",
+      "camera": [
+        -1269.777622,
+        50.767641,
+        795.166987,
+        0.014806,
+        0.980483,
+        0.081395,
+        -0.178352,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "compare"
+    },
+    {
+      "file": "09-closed.png",
+      "caption": "关闭速度对照后续飞：彗核与局部喷流保留，24 m/s 已恢复",
+      "system": "ancient-gate",
+      "id": "ori-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1181.5397121498675,
+          29.7934634079624,
+          919.3793097055351
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:ori-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "phase": "0.38000",
+      "held": "true",
+      "camera": [
+        -1172.331304,
+        53.025982,
+        928.796267,
+        -0.15838,
+        0.800023,
+        0.240792,
+        0.526211,
+        40
+      ],
+      "comparisonOpen": false,
+      "focus": "CANVAS"
+    }
+  ],
+  "errors": [],
+  "start": {
+    "system": "ancient-gate",
+    "id": null,
+    "active": false,
+    "cameraMode": "system",
+    "flight": {
+      "position": [
+        -4.8,
+        -1.35,
+        25.5
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hidden": true,
+    "reading": null,
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "BODY"
+  },
+  "entry": {
+    "system": "ancient-gate",
+    "id": "ori-comet",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        -1062.853061112537,
+        -7.78949900917214,
+        965.3057679291113
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:ori-comet",
+    "hidden": false,
+    "reading": {
+      "mode": 0,
+      "id": "ori-comet",
+      "channel": "main-renderer",
+      "geometryMounted": true,
+      "nucleusVertices": 31740,
+      "stockCoreHidden": true,
+      "pitchKm": 518.4,
+      "sampleVertex": 1696,
+      "vertexLocal": [
+        -2.16129,
+        2.5296,
+        0.31526
+      ],
+      "vertexRadius": 3.34207,
+      "grains": 7150,
+      "vents": 3,
+      "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+    },
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "open": {
+    "system": "ancient-gate",
+    "id": "ori-comet",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        -1106.748703681057,
+        7.484749481332351,
+        943.778020029655
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:ori-comet",
+    "hidden": false,
+    "reading": {
+      "mode": 0,
+      "id": "ori-comet",
+      "channel": "main-renderer",
+      "geometryMounted": true,
+      "nucleusVertices": 31740,
+      "stockCoreHidden": true,
+      "pitchKm": 518.4,
+      "sampleVertex": 1696,
+      "vertexLocal": [
+        -2.16129,
+        2.5296,
+        0.31526
+      ],
+      "vertexRadius": 3.34207,
+      "grains": 7150,
+      "vents": 3,
+      "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+    },
+    "camera": null,
+    "comparisonOpen": true,
+    "focus": "compare"
+  },
+  "matched": {
+    "before": {
+      "system": "ancient-gate",
+      "id": "ori-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1196.727300254939,
+          23.95374792887059,
+          915.9214458369144
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:ori-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "phase": "0.49000",
+      "held": "true",
+      "camera": [
+        -1184.885333,
+        42.301914,
+        918.411842,
+        -0.083442,
+        0.901316,
+        0.200732,
+        0.374665,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    "after": {
+      "system": "ancient-gate",
+      "id": "ori-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1196.727300254939,
+          23.95374792887059,
+          915.9214458369144
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:ori-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 1,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 907.2,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -3.45659,
+          3.97406,
+          0.57193
+        ],
+        "vertexRadius": 5.29795,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 快速尘壳 42 m/s · 模型壳距 907.2 km"
+      },
+      "phase": "0.49000",
+      "held": "true",
+      "camera": [
+        -1184.885333,
+        42.301914,
+        918.411842,
+        -0.083442,
+        0.901316,
+        0.200732,
+        0.374665,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "compare"
+    },
+    "restored": {
+      "system": "ancient-gate",
+      "id": "ori-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1196.727300254939,
+          23.95374792887059,
+          915.9214458369144
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:ori-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "ori-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "nucleusVertices": 31740,
+        "stockCoreHidden": true,
+        "pitchKm": 518.4,
+        "sampleVertex": 1696,
+        "vertexLocal": [
+          -2.16129,
+          2.5296,
+          0.31526
+        ],
+        "vertexRadius": 3.34207,
+        "grains": 7150,
+        "vents": 3,
+        "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+      },
+      "phase": "0.49000",
+      "held": "true",
+      "camera": [
+        -1184.885333,
+        42.301914,
+        918.411842,
+        -0.083442,
+        0.901316,
+        0.200732,
+        0.374665,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "compare"
+    }
+  },
+  "closed": {
+    "system": "ancient-gate",
+    "id": "ori-comet",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        -1181.5397121498675,
+        29.7934634079624,
+        919.3793097055351
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:ori-comet",
+    "hidden": false,
+    "reading": {
+      "mode": 0,
+      "id": "ori-comet",
+      "channel": "main-renderer",
+      "geometryMounted": true,
+      "nucleusVertices": 31740,
+      "stockCoreHidden": true,
+      "pitchKm": 518.4,
+      "sampleVertex": 1696,
+      "vertexLocal": [
+        -2.16129,
+        2.5296,
+        0.31526
+      ],
+      "vertexRadius": 3.34207,
+      "grains": 7150,
+      "vents": 3,
+      "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+    },
+    "phase": "0.38000",
+    "held": "true",
+    "camera": [
+      -1172.331304,
+      53.025982,
+      928.796267,
+      -0.15838,
+      0.800023,
+      0.240792,
+      0.526211,
+      40
+    ],
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "reopen": {
+    "system": "ancient-gate",
+    "id": "ori-comet",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        -1201.29404555719,
+        28.2600992139687,
+        908.2348367876384
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:ori-comet",
+    "hidden": false,
+    "reading": {
+      "mode": 0,
+      "id": "ori-comet",
+      "channel": "main-renderer",
+      "geometryMounted": true,
+      "nucleusVertices": 31740,
+      "stockCoreHidden": true,
+      "pitchKm": 518.4,
+      "sampleVertex": 1696,
+      "vertexLocal": [
+        -2.16129,
+        2.5296,
+        0.31526
+      ],
+      "vertexRadius": 3.34207,
+      "grains": 7150,
+      "vents": 3,
+      "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+    },
+    "phase": "0.38000",
+    "held": "true",
+    "camera": [
+      -1172.331304,
+      53.025982,
+      928.796267,
+      -0.15838,
+      0.800023,
+      0.240792,
+      0.526211,
+      40
+    ],
+    "comparisonOpen": true,
+    "focus": "compare"
+  },
+  "exit": {
+    "system": "ancient-gate",
+    "id": null,
+    "active": false,
+    "cameraMode": "chase",
+    "flight": {
+      "position": [
+        -1205.1807837134184,
+        27.670100475207228,
+        905.5740432111288
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "",
+    "hidden": true,
+    "reading": null,
+    "phase": "0.46250",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "moved": {
+    "system": "ancient-gate",
+    "id": null,
+    "active": false,
+    "cameraMode": "chase",
+    "flight": {
+      "position": [
+        -1213.863873289698,
+        21.617568614804572,
+        912.5652220718628
+      ],
+      "velocity": [
+        -2.6057334611559737,
+        -1.8163217890147283,
+        2.0980030817723465
+      ]
+    },
+    "route": "",
+    "hidden": true,
+    "reading": null,
+    "phase": "0.46250",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "neighbor": {
+    "system": "ancient-gate",
+    "id": "ori-belt",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        1631.102845096095,
+        61.87181311123492,
+        -12.98116818112371
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:ori-belt",
+    "hidden": false,
+    "reading": null,
+    "phase": "0.46250",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "neighborExit": {
+    "system": "ancient-gate",
+    "id": null,
+    "active": false,
+    "cameraMode": "chase",
+    "flight": {
+      "position": [
+        1631.102845096095,
+        61.87181311123492,
+        -12.98116818112371
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "",
+    "hidden": true,
+    "reading": null,
+    "phase": "0.46250",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "reenterDefault": {
+    "system": "ancient-gate",
+    "id": "ori-comet",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        -1110.2919058419382,
+        -1.0310628663872592,
+        923.1866315477291
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:ori-comet",
+    "hidden": false,
+    "reading": {
+      "mode": 0,
+      "id": "ori-comet",
+      "channel": "main-renderer",
+      "geometryMounted": true,
+      "nucleusVertices": 31740,
+      "stockCoreHidden": true,
+      "pitchKm": 518.4,
+      "sampleVertex": 1696,
+      "vertexLocal": [
+        -2.16129,
+        2.5296,
+        0.31526
+      ],
+      "vertexRadius": 3.34207,
+      "grains": 7150,
+      "vents": 3,
+      "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+    },
+    "phase": "0.46250",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "reenter": {
+    "system": "ancient-gate",
+    "id": "ori-comet",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        -1112.8267490232145,
+        -0.4532941212942987,
+        921.7850145556496
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:ori-comet",
+    "hidden": false,
+    "reading": {
+      "mode": 0,
+      "id": "ori-comet",
+      "channel": "main-renderer",
+      "geometryMounted": true,
+      "nucleusVertices": 31740,
+      "stockCoreHidden": true,
+      "pitchKm": 518.4,
+      "sampleVertex": 1696,
+      "vertexLocal": [
+        -2.16129,
+        2.5296,
+        0.31526
+      ],
+      "vertexRadius": 3.34207,
+      "grains": 7150,
+      "vents": 3,
+      "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+    },
+    "phase": "0.46250",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": true,
+    "focus": "compare"
+  },
+  "keyboardExit": {
+    "system": "ancient-gate",
+    "id": null,
+    "active": false,
+    "cameraMode": "chase",
+    "flight": {
+      "position": [
+        -1113.8761814567683,
+        -0.28825571149805285,
+        920.6950808105407
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "",
+    "hidden": true,
+    "reading": null,
+    "phase": "0.46250",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "closedPanelRouteExit": {
+    "system": "ancient-gate",
+    "id": null,
+    "active": false,
+    "cameraMode": "chase",
+    "flight": {
+      "position": [
+        -1113.558250152726,
+        -1.218622365396314,
+        915.9640666767689
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "",
+    "hidden": true,
+    "reading": null,
+    "phase": "0.46250",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  }
+}
