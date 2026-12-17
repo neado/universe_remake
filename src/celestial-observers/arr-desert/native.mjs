@@ -1,16 +1,16 @@
-import {Float32BufferAttribute,Mesh,ShaderMaterial,SphereGeometry,Vector3} from 'three';
+import {Float32BufferAttribute,Mesh,ShaderMaterial,SphereGeometry,Vector2,Vector3} from 'three';
 import {landscape,displayFactor,EXAGGERATION,INTERVAL_KM} from './topography.mjs';
 const owned=new WeakMap();
 const vertexShader=`
 attribute vec4 relief;
-varying vec4 geology;varying vec3 coord,surfN,eye;
+uniform vec3 sun;varying vec4 geology;varying vec3 coord,surfN,eye,localSun;
 void main(){
-  geology=relief; coord=normalize(position);surfN=mat3(modelMatrix)*normal;
+  geology=relief; coord=normalize(position);localSun=vec3(dot(normalize(modelMatrix[0].xyz),sun),dot(normalize(modelMatrix[1].xyz),sun),dot(normalize(modelMatrix[2].xyz),sun));surfN=mat3(modelMatrix)*normal;
   vec4 w=modelMatrix*vec4(position,1.);eye=cameraPosition-w.xyz;
   gl_Position=projectionMatrix*viewMatrix*w;
 }`;
 const fragmentShader=`
-varying vec4 geology;varying vec3 coord,surfN,eye;uniform vec3 sun;uniform int survey;
+varying vec4 geology;varying vec3 coord,surfN,eye,localSun;uniform vec3 sun;uniform int survey;uniform vec2 ringSpan;uniform float ringDepth;
 float hash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
 float noise3(vec3 p){
   vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -30,7 +30,13 @@ void main(){
   vec3 plate=mix(vec3(.51,.225,.086),vec3(.88,.57,.285),.31+.29*broad+.23*yard+.08*grain);
   vec3 rock=mix(plate,sandstone,g);rock=mix(rock,bottom,valley*.88);
   rock=mix(rock,vec3(.75,.81,.83)*(.76+.19*local+.09*broad),geology.w*.95);
-  float day=max(0.,dot(N,L));vec3 col=rock*(vec3(.23,.26,.30)+day*vec3(1.,.94,.82))*(.88+.2*local);
+  float day=max(0.,dot(N,L));vec3 ls=normalize(localSun);
+  if(p.y*ls.y<0. && abs(ls.y)>.001 && ringSpan.y>0.){
+    float impact=length(p.xz-p.y*ls.xz/ls.y);
+    float ring=(impact-ringSpan.x)/ringSpan.y;
+    float zone=smoothstep(.02,.17,ring)*(1.-smoothstep(.85,1.,ring));
+    day*=1.-ringDepth*zone*(.27+.73*smoothstep(.015,.052,abs(ring-.58)));
+  }vec3 col=rock*(vec3(.23,.26,.30)+day*vec3(1.,.94,.82))*(.88+.2*local);
   if(survey==1){
     float t=smoothstep(-3.9,1.29,h);
     vec3 q=mix(vec3(.021,.072,.17),vec3(.025,.32,.38),smoothstep(0.,.42,t));
@@ -47,7 +53,9 @@ void main(){
 export function createNativeEffect({body,id,radius,systemId,route}={}) {
   if(id!=='arr-desert'||systemId!=='arrakis-dune'||route!=='deep-approach:arr-desert'||!body?.isObject3D||!Number.isFinite(radius)||radius<=0)return null;
   const planet=body.userData.planetBody??body;
-  if(!planet?.isObject3D||(planet!==body&&planet.parent!==body))return null;
+  if(!planet?.isObject3D)return null;
+  // Ringed bodies nest the rotating globe under a tilted equatorial Group.
+  let owner=planet;while(owner&&owner!==body)owner=owner.parent;if(owner!==body)return null;
   if(owned.has(planet))return owned.get(planet);
   const W=256,H=160,geo=new SphereGeometry(radius,W,H),pos=geo.attributes.position,data=new Float32BufferAttribute(new Float32Array(pos.count*4),4);
   const u=new Vector3();let low=Infinity,high=-Infinity;
@@ -64,7 +72,7 @@ export function createNativeEffect({body,id,radius,systemId,route}={}) {
     for(let i=0;i<=W;i+=step)n.setXYZ(offset+i,avg.x,avg.y,avg.z);
   }
   const light=planet.material?.uniforms?.uLight;
-  const uniforms={sun:light?.value?.isVector3?light:{value:new Vector3(620,8,-420).normalize()},survey:{value:0}};
+  const uniforms={sun:light?.value?.isVector3?light:{value:new Vector3(620,8,-420).normalize()},survey:{value:0},ringSpan:planet.material?.uniforms?.uRingSpan??{value:new Vector2()},ringDepth:planet.material?.uniforms?.uRingDepth??{value:0}};
   const mat=new ShaderMaterial({uniforms,vertexShader,fragmentShader});mat.name='arr-desert:hypsometry';
   const skin=new Mesh(geo,mat);skin.name='arr-desert:terraced-canyon';planet.add(skin);
   let draws=0,drawnMode=null,disposed=false;

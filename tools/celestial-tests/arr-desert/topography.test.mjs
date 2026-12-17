@@ -11,9 +11,10 @@ test('finite periodic relief, floors, plateaus and polar caps',()=>{
  assert(Math.abs(displayFactor(1)-displayFactor(0)-EXAGGERATION/RADIUS_MODEL_KM)<1e-12);
 });
 test('exact route; stable depth-tested mesh; same elevations; idempotent lifecycle',()=>{
- const body=new Object3D(),planet=new Mesh();body.add(planet);body.userData.planetBody=planet;
+ const body=new Object3D(),planet=new Mesh();const equator=new Object3D();body.add(equator);equator.add(planet);body.userData.planetBody=planet;
  const args={id:'arr-desert',systemId:'arrakis-dune',route:'deep-approach:arr-desert',body,radius:15};
  for(const bad of [{id:'arr-moon'},{systemId:'other'},{route:'atlas-orbit:arr-desert'},{radius:NaN}])assert.equal(createNativeEffect({...args,...bad}),null);
+ const alien=new Object3D();alien.userData.planetBody=planet;assert.equal(createNativeEffect({...args,body:alien}),null);
  const f=createNativeEffect(args),skin=planet.children[0];assert.equal(createNativeEffect(args),f);assert.equal(skin.material.depthTest,true);
  const h=skin.geometry.attributes.relief,positions=skin.geometry.attributes.position,V=new Vector3();const raw=positions.array.slice();
  for(let i=0;i<h.count;i+=113)assert(Math.abs(V.fromBufferAttribute(positions,i).length()/15-displayFactor(h.getX(i)))<1e-6);
