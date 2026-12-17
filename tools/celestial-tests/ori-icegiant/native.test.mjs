@@ -33,3 +33,16 @@ test('exposure hold draws actual frames only on the owned paused route',()=>{
  assert.equal(drawHeldCloudFrame(s),false);assert.equal(drawHeldCloudFrame(s),true);
  assert.equal(s.clock.elapsedTime,4);d.u=.68;assert.equal(drawHeldCloudFrame(s),false);d.bodyId='ori-belt';assert.equal(drawHeldCloudFrame(s),false);
 });
+test('sparse upper atmosphere replaces generic shell, not planet or ring geometry',()=>{
+ const {ctx,mesh}=fixture(); const cloud=new T.Mesh(new T.SphereGeometry(31,8,6),new T.MeshBasicMaterial());cloud.name='PlanetaryDynamicCloudShell';ctx.body.add(cloud);
+ const ku={uPlanetR:{value:30},uRingTint:{value:new T.Color(0x509aca)},uSunDir:{value:new T.Vector3(1,0,0)}};
+ const ringMat=new T.ShaderMaterial({uniforms:ku,fragmentShader:'void main(){gl_FragColor=vec4(1.);\n#include <tonemapping_fragment>\n}'});
+ const ring=new T.Mesh(new T.RingGeometry(39.6,72.6),ringMat);ring.rotation.x=.76;ctx.body.add(ring);
+ const aurora=new T.Mesh(new T.SphereGeometry(31,8,6),new T.ShaderMaterial({uniforms:{uPrimaryColor:{value:new T.Color(.5,.8,1)},uSecondaryColor:{value:new T.Color(.2,.9,.4)},uTime:{value:3}}}));aurora.name='PlanetaryPolarAuroraShell';ctx.body.add(aurora);
+ const auraMat=aurora.material,geo=ring.geometry,pose=ring.quaternion.clone(),s=ringMat.fragmentShader;
+ const effect=createNativeEffect(ctx);assert.equal(cloud.visible,false);assert.notEqual(ring.material,ringMat);assert.notEqual(aurora.material,auraMat);
+ assert.equal(aurora.material.uniforms.uTime,auraMat.uniforms.uTime);assert(aurora.material.uniforms.uPrimaryColor.value.g<.25*auraMat.uniforms.uPrimaryColor.value.g);
+ const before=Array.from(ring.geometry.attributes.position.array);effect.toggle();effect.update();
+ assert.equal(ring.material.uniforms.uSunDir,ku.uSunDir);assert.equal(ring.geometry,geo);assert.deepEqual(Array.from(geo.attributes.position.array),before);assert(ring.quaternion.equals(pose));assert.equal(ringMat.fragmentShader,s);
+ effect.dispose();assert.equal(ring.material,ringMat);assert.equal(aurora.material,auraMat);assert.equal(cloud.visible,true);
+});
