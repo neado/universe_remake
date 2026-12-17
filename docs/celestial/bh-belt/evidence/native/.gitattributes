@@ -1,0 +1,5 @@
+# Preserve exact contents of the frozen game and its measured JSON on Windows.
+*.json -text
+*.png binary
+products/*.html binary
+products/explore/*.html binary

@@ -1,0 +1,940 @@
+{
+  "sourceCommit": "4217abb68a1802e372be878420434b72a6cf2c4d083e11905cb9c8a716f4480e",
+  "build": "fbd857746651e592e9631e988a3db44a88e95b65d37f174e3a0b8e2f0e87211e",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "44c294018584b62deab99b7337124f49d7eea9ef869b59564ab8b61a6d77c3b2"
+    }
+  },
+  "id": "bh-belt",
+  "viewport": [
+    1440,
+    900
+  ],
+  "route": "deep-approach:bh-belt",
+  "actions": [
+    {
+      "action": "G / 天文现象",
+      "system": "gargantua-bh",
+      "mode": "system",
+      "atlas": false,
+      "locked": null,
+      "body": null,
+      "dive": false,
+      "position": [
+        -4.8,
+        -1.35,
+        25.5
+      ],
+      "focus": "BODY",
+      "launcher": false,
+      "guideVisible": true,
+      "instrument": null
+    },
+    {
+      "action": "Click target title / stock cruise",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        898.1113541974884,
+        57.35175548367394,
+        -122.89682737203607
+      ],
+      "focus": "BODY",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": null
+    },
+    {
+      "action": "Ship moves on original trajectory",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        896.2876124047392,
+        56.646280378732385,
+        -121.68111920239443
+      ],
+      "focus": "BODY",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": null
+    },
+    {
+      "action": "Open in-flight instrument",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "MAIN",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "外缘巡弋",
+        "r": 920,
+        "reading": "1.00×",
+        "vector": "false",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": false
+      }
+    },
+    {
+      "action": "G W 2 Shift+J stay inside instrument",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "MAIN",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "外缘巡弋",
+        "r": 920,
+        "reading": "1.00×",
+        "vector": "false",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": false
+      }
+    },
+    {
+      "action": "Flyby / freeze",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "fly",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "外缘巡弋",
+        "r": 920,
+        "reading": "1.00×",
+        "vector": "false",
+        "phase": 0.5,
+        "fly": "回位",
+        "source": false
+      }
+    },
+    {
+      "action": "Frozen after two frames",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "fly",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "外缘巡弋",
+        "r": 920,
+        "reading": "1.00×",
+        "vector": "false",
+        "phase": 0.5,
+        "fly": "回位",
+        "source": false
+      }
+    },
+    {
+      "action": "Flyby / restore",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "fly",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "外缘巡弋",
+        "r": 920,
+        "reading": "1.00×",
+        "vector": "false",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": false
+      }
+    },
+    {
+      "action": "Next / 掠过暗影",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "next",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "掠过暗影",
+        "r": 875,
+        "reading": "1.16×",
+        "vector": "false",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": false
+      }
+    },
+    {
+      "action": "Next / 尘脊侧视",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "next",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "尘脊侧视",
+        "r": 845,
+        "reading": "1.29×",
+        "vector": "false",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": false
+      }
+    },
+    {
+      "action": "Next / 岩壁近照",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "next",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "岩壁近照",
+        "r": 815,
+        "reading": "1.44×",
+        "vector": "false",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": false
+      }
+    },
+    {
+      "action": "Next / 潮差取样",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "next",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "潮差取样",
+        "r": 790,
+        "reading": "1.58×",
+        "vector": "true",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": false
+      }
+    },
+    {
+      "action": "Same sightline / arrows off",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "vector",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "潮差取样",
+        "r": 790,
+        "reading": "1.58×",
+        "vector": "false",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": false
+      }
+    },
+    {
+      "action": "Same sightline / move sample to inner radius",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "r",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "潮差取样",
+        "r": 680,
+        "reading": "2.48×",
+        "vector": "true",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": false
+      }
+    },
+    {
+      "action": "Outer radius recheck",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "r",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "潮差取样",
+        "r": 920,
+        "reading": "1.00×",
+        "vector": "true",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": false
+      }
+    },
+    {
+      "action": "Next / 内弧俯巡",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "next",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "内弧俯巡",
+        "r": 750,
+        "reading": "1.85×",
+        "vector": "false",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": false
+      }
+    },
+    {
+      "action": "Next / 断面逆光",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "next",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "断面逆光",
+        "r": 715,
+        "reading": "2.13×",
+        "vector": "false",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": false
+      }
+    },
+    {
+      "action": "Next / 内缘复测",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "next",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "内缘复测",
+        "r": 680,
+        "reading": "2.48×",
+        "vector": "true",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": false
+      }
+    },
+    {
+      "action": "Source card",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "info",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "内缘复测",
+        "r": 680,
+        "reading": "2.48×",
+        "vector": "true",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": true
+      }
+    },
+    {
+      "action": "Esc only dismisses source card",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        851.7281199472203,
+        39.834081441730824,
+        -92.1846709254269
+      ],
+      "focus": "info",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "内缘复测",
+        "r": 680,
+        "reading": "2.48×",
+        "vector": "true",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": false
+      }
+    },
+    {
+      "action": "Esc restores the same cruise and launcher focus",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        845.5181177249567,
+        37.562127263797905,
+        -88.10855140192231
+      ],
+      "focus": "flight",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": null
+    },
+    {
+      "action": "Esc / take control",
+      "system": "gargantua-bh",
+      "mode": "chase",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": null,
+      "dive": false,
+      "position": [
+        844.3733790304927,
+        37.14579125325803,
+        -87.35837242368054
+      ],
+      "focus": "btn-colony",
+      "launcher": false,
+      "guideVisible": false,
+      "instrument": null
+    },
+    {
+      "action": "G / 抵近并观测 opens a fresh survey",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        899.7816809217984,
+        58,
+        -124.0112994490247
+      ],
+      "focus": "MAIN",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "外缘巡弋",
+        "r": 920,
+        "reading": "1.00×",
+        "vector": "false",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": false
+      }
+    },
+    {
+      "action": "Previous wraps",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        899.7816809217984,
+        58,
+        -124.0112994490247
+      ],
+      "focus": "prev",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": {
+        "plate": "内缘复测",
+        "r": 680,
+        "reading": "2.48×",
+        "vector": "true",
+        "phase": 0,
+        "fly": "掠飞",
+        "source": false
+      }
+    },
+    {
+      "action": "Return button / cruise",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": "bh-belt",
+      "dive": true,
+      "position": [
+        899.0660414264331,
+        57.72192342929047,
+        -123.53364577781146
+      ],
+      "focus": "flight",
+      "launcher": true,
+      "guideVisible": false,
+      "instrument": null
+    },
+    {
+      "action": "Esc / take control",
+      "system": "gargantua-bh",
+      "mode": "chase",
+      "atlas": false,
+      "locked": "bh-belt",
+      "body": null,
+      "dive": false,
+      "position": [
+        899.0660414264331,
+        57.72192342929047,
+        -123.53364577781146
+      ],
+      "focus": "btn-colony",
+      "launcher": false,
+      "guideVisible": false,
+      "instrument": null
+    },
+    {
+      "action": "Neighbour bh-outer-belt has no tidal controls",
+      "system": "gargantua-bh",
+      "mode": "cruise",
+      "atlas": false,
+      "locked": "bh-outer-belt",
+      "body": "bh-outer-belt",
+      "dive": true,
+      "position": [
+        1092.0870675591948,
+        344.7044457697693,
+        2080.1254442477984
+      ],
+      "focus": "BODY",
+      "launcher": false,
+      "guideVisible": false,
+      "instrument": null
+    },
+    {
+      "action": "Neighbour handoff",
+      "system": "gargantua-bh",
+      "mode": "chase",
+      "atlas": false,
+      "locked": "bh-outer-belt",
+      "body": null,
+      "dive": false,
+      "position": [
+        1092.0870675591948,
+        344.7044457697693,
+        2080.1254442477984
+      ],
+      "focus": "BODY",
+      "launcher": false,
+      "guideVisible": false,
+      "instrument": null
+    },
+    {
+      "action": "Return to system view",
+      "system": "gargantua-bh",
+      "mode": "system",
+      "atlas": false,
+      "locked": "bh-outer-belt",
+      "body": null,
+      "dive": false,
+      "position": [
+        1092.0870675591948,
+        344.7044457697693,
+        2080.1254442477984
+      ],
+      "focus": "BODY",
+      "launcher": false,
+      "guideVisible": false,
+      "instrument": null
+    }
+  ],
+  "frames": [
+    {
+      "file": "01-guide.png",
+      "caption": "G 导览 · 洛希带独立观测入口与原巡礼并列",
+      "sha256": "b550047a29c685ab2dd9351f41c3d61210702dcb5d4a91a062dcab32e85f6f47",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "deep-approach:bh-belt",
+      "build": "fbd857746651e592e9631e988a3db44a88e95b65d37f174e3a0b8e2f0e87211e"
+    },
+    {
+      "file": "02-cruise.png",
+      "caption": "正常巡礼 · 飞行中仍可打开潮差观测仪",
+      "sha256": "0d0f8d0e1990f2225910fa81909a4d581a6bfad16c15539ed75bb0aa44c8a9b3",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "deep-approach:bh-belt",
+      "build": "fbd857746651e592e9631e988a3db44a88e95b65d37f174e3a0b8e2f0e87211e"
+    },
+    {
+      "file": "03-drift.png",
+      "caption": "外缘巡弋 · 920 u 参考读数 1.00×",
+      "sha256": "78b6cf0d7d4eedcd0cb1ea79029733355a30eb4d70aa416417206dd0a2f32913",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "deep-approach:bh-belt",
+      "build": "fbd857746651e592e9631e988a3db44a88e95b65d37f174e3a0b8e2f0e87211e"
+    },
+    {
+      "file": "04-flyby.png",
+      "caption": "掠飞定格 · 近岩掠过尘道，外缘读数保持不变",
+      "sha256": "1af9902e139ecdc68f199bae613155eb7c4d885d6d298c8746ccf30789ad64e0",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "deep-approach:bh-belt",
+      "build": "fbd857746651e592e9631e988a3db44a88e95b65d37f174e3a0b8e2f0e87211e"
+    },
+    {
+      "file": "05-shadow.png",
+      "caption": "掠过暗影 · 岩屑剪影截断亮弧",
+      "sha256": "d639d2f25d25b7c184dbd51593008f121ead2242cd00c60d0a2403249bb69707",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "deep-approach:bh-belt",
+      "build": "fbd857746651e592e9631e988a3db44a88e95b65d37f174e3a0b8e2f0e87211e"
+    },
+    {
+      "file": "06-edge.png",
+      "caption": "尘脊侧视 · 低曝光盘光与双层碎岩",
+      "sha256": "65394299ca031c2ae5cb4cc24deec46cecbe86374db2566940b2e49146c23ea0",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "deep-approach:bh-belt",
+      "build": "fbd857746651e592e9631e988a3db44a88e95b65d37f174e3a0b8e2f0e87211e"
+    },
+    {
+      "file": "07-scarp.png",
+      "caption": "岩壁近照 · 侧光下的撞击坑与断面",
+      "sha256": "1bfff5e8bd900de4ded58b5553ba7d77e1595a6cab821020f2b78f9b5d24931e",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "deep-approach:bh-belt",
+      "build": "fbd857746651e592e9631e988a3db44a88e95b65d37f174e3a0b8e2f0e87211e"
+    },
+    {
+      "file": "08-axes.png",
+      "caption": "潮差取样 · 790 u 参照岩周围的径向及横向差分",
+      "sha256": "c787bdc3f8e8adbb7ef7ec7983737b9b22067f83105dd970ea801ae0d07958dc",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "deep-approach:bh-belt",
+      "build": "fbd857746651e592e9631e988a3db44a88e95b65d37f174e3a0b8e2f0e87211e"
+    },
+    {
+      "file": "09-no-axes.png",
+      "caption": "同机位关箭头 · 岩石、半径和盘光不变",
+      "sha256": "101166fb2fec669afe66256210bbb4057d2e0ce2fb4762d9b1bf622a9db288af",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "deep-approach:bh-belt",
+      "build": "fbd857746651e592e9631e988a3db44a88e95b65d37f174e3a0b8e2f0e87211e"
+    },
+    {
+      "file": "10-sample.png",
+      "caption": "同机位改为 680 u · 更长的向量与更大潮差",
+      "sha256": "edd1071accb2b1bcc4d5e3e597f6b845c0e427c0a89c272a70341a47050c9227",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "deep-approach:bh-belt",
+      "build": "fbd857746651e592e9631e988a3db44a88e95b65d37f174e3a0b8e2f0e87211e"
+    },
+    {
+      "file": "11-trace.png",
+      "caption": "内弧俯巡 · 弯曲尘道与岩屑堆叠",
+      "sha256": "fa260af5ebe77e360a3e0756e054dffb0ec7e00efc60b1dc5b9cf43f44450360",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "deep-approach:bh-belt",
+      "build": "fbd857746651e592e9631e988a3db44a88e95b65d37f174e3a0b8e2f0e87211e"
+    },
+    {
+      "file": "12-backlight.png",
+      "caption": "断面逆光 · 从重叠剪影辨认前后层次",
+      "sha256": "cbb59c3b260c858263cf8f4eaf451ce22e16216414218c2cac94304015ca5b2d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "deep-approach:bh-belt",
+      "build": "fbd857746651e592e9631e988a3db44a88e95b65d37f174e3a0b8e2f0e87211e"
+    },
+    {
+      "file": "13-inner.png",
+      "caption": "内缘复测 · 相对外缘 2.48× 的牛顿推演",
+      "sha256": "598f1f9e9ace16d83c82916dd263a357cf63f61c0a772b6319f7805d34a49673",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ],
+      "route": "deep-approach:bh-belt",
+      "build": "fbd857746651e592e9631e988a3db44a88e95b65d37f174e3a0b8e2f0e87211e"
+    }
+  ],
+  "errors": [],
+  "comparisons": [
+    {
+      "action": "外缘巡弋 · 掠飞并定格",
+      "beforeFile": "03-drift.png",
+      "afterFile": "04-flyby.png",
+      "roiXYWH": [
+        50,
+        180,
+        930,
+        440
+      ],
+      "channel": "instrument-renderer",
+      "before": "7f0d7de57b079b90567da4d7e302e64b7b0eb8c18e317e4127025f8ca596a265",
+      "after": "86ee52eb482be92f724ecfd33260c31f3a3c1e4ffa48621784e60f618bdb3d80",
+      "pixels": 409200,
+      "changed": 227424,
+      "peakRGBDeltaAtLeast8": 204512,
+      "meanAbsoluteRGB": 27.14153
+    },
+    {
+      "action": "潮差取样 · 790 u 同机位关箭头",
+      "beforeFile": "08-axes.png",
+      "afterFile": "09-no-axes.png",
+      "roiXYWH": [
+        400,
+        193,
+        530,
+        446
+      ],
+      "channel": "instrument-renderer",
+      "before": "8876ae501e0c453b552997333fadeeb280721c7618f0dd7b5142f9f1e14a5f00",
+      "after": "b6a1144d97709c3fa68b7dbda9fb7b038f605f062c3cc84c58f4bc1c00a5bdd1",
+      "pixels": 236380,
+      "changed": 2443,
+      "peakRGBDeltaAtLeast8": 999,
+      "meanAbsoluteRGB": 0.5453
+    },
+    {
+      "action": "潮差取样 · 790 → 680 u，箭头均开",
+      "beforeFile": "08-axes.png",
+      "afterFile": "10-sample.png",
+      "roiXYWH": [
+        140,
+        167,
+        900,
+        460
+      ],
+      "channel": "instrument-renderer",
+      "before": "81f2f2d6e695955845e3c1d22fe32fcbb80c6ebf524fd9960a8cc660c31ae1d9",
+      "after": "6d1d28b2002e697e2a977496ed24747a7047b43cd7b21e132ad9c04f0a45561b",
+      "pixels": 414000,
+      "changed": 78421,
+      "peakRGBDeltaAtLeast8": 52121,
+      "meanAbsoluteRGB": 5.13769
+    }
+  ],
+  "chromium": "133.0.6943.0",
+  "flightControls": {
+    "surveyRect": {
+      "x": 14,
+      "y": 76,
+      "width": 185,
+      "height": 43
+    },
+    "settingsRect": {
+      "x": 1326,
+      "y": 76,
+      "width": 100,
+      "height": 38.296875
+    }
+  },
+  "complete": true
+}

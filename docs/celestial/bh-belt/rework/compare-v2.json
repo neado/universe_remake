@@ -1,0 +1,67 @@
+{
+  "kind": "historical-reference-only",
+  "roiXYWH": [
+    0,
+    180,
+    1440,
+    400
+  ],
+  "matches": [
+    {
+      "standalone": "01-drift.png",
+      "game": "03-drift.png",
+      "standaloneArea": "5e05b8bd1d3997ab2b94845eb33f6a5189e37998edc1bffc9f50bd5415aa9f8f",
+      "gameArea": "5e05b8bd1d3997ab2b94845eb33f6a5189e37998edc1bffc9f50bd5415aa9f8f",
+      "changed": 0
+    },
+    {
+      "standalone": "02-occultation.png",
+      "game": "05-shadow.png",
+      "standaloneArea": "7206bc8a8c786762f0f035e4795064c46341f1880d158c31fa447506c39afb1c",
+      "gameArea": "7206bc8a8c786762f0f035e4795064c46341f1880d158c31fa447506c39afb1c",
+      "changed": 0
+    },
+    {
+      "standalone": "03-edge.png",
+      "game": "06-edge.png",
+      "standaloneArea": "a4798fbdb7e64b53fdc03fbad430d149457457f5dd5612bae413747d49fedbb3",
+      "gameArea": "a4798fbdb7e64b53fdc03fbad430d149457457f5dd5612bae413747d49fedbb3",
+      "changed": 0
+    },
+    {
+      "standalone": "04-scarp.png",
+      "game": "07-scarp.png",
+      "standaloneArea": "0138bd077ddd2657254fb38b970c2c903465c48442ef166db16e8b5da8cf93dc",
+      "gameArea": "0138bd077ddd2657254fb38b970c2c903465c48442ef166db16e8b5da8cf93dc",
+      "changed": 0
+    },
+    {
+      "standalone": "05-axes.png",
+      "game": "08-axes.png",
+      "standaloneArea": "197918350600a45cabb9370657f5ca309a944bfd030692ef1ddcfb1269800fc4",
+      "gameArea": "197918350600a45cabb9370657f5ca309a944bfd030692ef1ddcfb1269800fc4",
+      "changed": 0
+    },
+    {
+      "standalone": "06-trace.png",
+      "game": "11-trace.png",
+      "standaloneArea": "197ce6646658aa7be2ddc2537bbd6bb2bd1f5e7d839caad3d90fe6d54eecb0a6",
+      "gameArea": "197ce6646658aa7be2ddc2537bbd6bb2bd1f5e7d839caad3d90fe6d54eecb0a6",
+      "changed": 0
+    },
+    {
+      "standalone": "07-backlight.png",
+      "game": "12-backlight.png",
+      "standaloneArea": "725c2cd02c87e85245df62ef839118b21b1d36abf426972ad314263561084de5",
+      "gameArea": "725c2cd02c87e85245df62ef839118b21b1d36abf426972ad314263561084de5",
+      "changed": 0
+    },
+    {
+      "standalone": "08-inner.png",
+      "game": "13-inner.png",
+      "standaloneArea": "5e857893810847ceaa58d62239ee090a64c752a0640142dd1cb51c0d6ad216a3",
+      "gameArea": "5e857893810847ceaa58d62239ee090a64c752a0640142dd1cb51c0d6ad216a3",
+      "changed": 0
+    }
+  ]
+}
