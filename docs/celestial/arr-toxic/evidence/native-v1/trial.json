@@ -1,0 +1,499 @@
+{
+  "id": "arr-toxic",
+  "sourceCommit": "c5db1d4b1051a96c595b2caac06e110b6ded35ae19bc6bf57d3046950b314476",
+  "build": "e1c2dbbac4f5a2fbb69d987236135080fa512170fd6fc767224e62700e58240c",
+  "registeredRoute": "deep-approach:arr-toxic",
+  "scope": "temporary isolated integration of the exact target-local patch, using native Explore entry, camera and canvas; not merged",
+  "environment": {
+    "browser": "138.0.7204.0",
+    "viewport": {
+      "width": 1152,
+      "height": 760
+    },
+    "font": "Noto Sans CJK SC"
+  },
+  "entered": {
+    "route": "deep-approach:arr-toxic",
+    "held": "false",
+    "pose": null,
+    "phase": 0.03901,
+    "read": {
+      "id": "arr-toxic",
+      "mode": 0,
+      "channel": "main-renderer",
+      "wavelengthNm": 550,
+      "coefficient": 0.18,
+      "unitTransmission": 0.835270211411272,
+      "draws": 4,
+      "drawnMode": 0,
+      "label": "模拟 · 琥珀云顶 · 可见光 550 nm ｜ 单位柱透射 83.5%"
+    },
+    "focus": "compare",
+    "system": "arrakis-dune",
+    "mode": "cruise",
+    "dive": "arr-toxic",
+    "active": true,
+    "focusTag": "BUTTON"
+  },
+  "pairs": [
+    {
+      "phase": 12,
+      "roi": {
+        "left": 810,
+        "top": 356,
+        "width": 102,
+        "height": 141
+      },
+      "totalPixels": 14382,
+      "maxChannelOver8": 14246,
+      "rgbMAE": 64.27293375979234,
+      "Yvisible": 173.0535484355431,
+      "Yabsorption": 104.69502583785572,
+      "A": {
+        "route": "deep-approach:arr-toxic",
+        "held": "true",
+        "pose": [
+          -2014.830776,
+          34.701463,
+          -1344.603622,
+          -0.086154,
+          0.697129,
+          0.152429,
+          0.695237,
+          40
+        ],
+        "phase": 0.12,
+        "read": {
+          "id": "arr-toxic",
+          "mode": 0,
+          "channel": "main-renderer",
+          "wavelengthNm": 550,
+          "coefficient": 0.18,
+          "unitTransmission": 0.835270211411272,
+          "draws": 6,
+          "drawnMode": 0,
+          "label": "模拟 · 琥珀云顶 · 可见光 550 nm ｜ 单位柱透射 83.5%"
+        },
+        "focus": "scrub",
+        "system": "arrakis-dune",
+        "mode": "cruise",
+        "dive": "arr-toxic",
+        "active": true,
+        "focusTag": "INPUT"
+      },
+      "B": {
+        "route": "deep-approach:arr-toxic",
+        "held": "true",
+        "pose": [
+          -2014.830776,
+          34.701463,
+          -1344.603622,
+          -0.086154,
+          0.697129,
+          0.152429,
+          0.695237,
+          40
+        ],
+        "phase": 0.12,
+        "read": {
+          "id": "arr-toxic",
+          "mode": 1,
+          "channel": "main-renderer",
+          "wavelengthNm": 365,
+          "coefficient": 1.72,
+          "unitTransmission": 0.17906614791149322,
+          "draws": 21,
+          "drawnMode": 1,
+          "label": "模拟 · 云顶吸收带 · 365 nm 假彩 ｜ 单位柱透射 17.9%"
+        },
+        "focus": "compare",
+        "system": "arrakis-dune",
+        "mode": "cruise",
+        "dive": "arr-toxic",
+        "active": true,
+        "focusTag": "BUTTON"
+      },
+      "frames": [
+        "01-visible.png",
+        "02-absorption.png"
+      ]
+    },
+    {
+      "phase": 37,
+      "roi": {
+        "left": 810,
+        "top": 356,
+        "width": 102,
+        "height": 141
+      },
+      "totalPixels": 14382,
+      "maxChannelOver8": 14382,
+      "rgbMAE": 105.97496871088862,
+      "Yvisible": 167.6093739118236,
+      "Yabsorption": 36.659458809624276,
+      "A": {
+        "route": "deep-approach:arr-toxic",
+        "held": "true",
+        "pose": [
+          -2069.542456,
+          21.56114,
+          -1319.995312,
+          -0.058129,
+          0.380101,
+          0.010719,
+          0.923054,
+          40
+        ],
+        "phase": 0.37,
+        "read": {
+          "id": "arr-toxic",
+          "mode": 0,
+          "channel": "main-renderer",
+          "wavelengthNm": 550,
+          "coefficient": 0.18,
+          "unitTransmission": 0.835270211411272,
+          "draws": 38,
+          "drawnMode": 0,
+          "label": "模拟 · 琥珀云顶 · 可见光 550 nm ｜ 单位柱透射 83.5%"
+        },
+        "focus": "scrub",
+        "system": "arrakis-dune",
+        "mode": "cruise",
+        "dive": "arr-toxic",
+        "active": true,
+        "focusTag": "INPUT"
+      },
+      "B": {
+        "route": "deep-approach:arr-toxic",
+        "held": "true",
+        "pose": [
+          -2069.542456,
+          21.56114,
+          -1319.995312,
+          -0.058129,
+          0.380101,
+          0.010719,
+          0.923054,
+          40
+        ],
+        "phase": 0.37,
+        "read": {
+          "id": "arr-toxic",
+          "mode": 1,
+          "channel": "main-renderer",
+          "wavelengthNm": 365,
+          "coefficient": 1.72,
+          "unitTransmission": 0.17906614791149322,
+          "draws": 53,
+          "drawnMode": 1,
+          "label": "模拟 · 云顶吸收带 · 365 nm 假彩 ｜ 单位柱透射 17.9%"
+        },
+        "focus": "compare",
+        "system": "arrakis-dune",
+        "mode": "cruise",
+        "dive": "arr-toxic",
+        "active": true,
+        "focusTag": "BUTTON"
+      },
+      "frames": [
+        "03-visible.png",
+        "04-absorption.png"
+      ]
+    },
+    {
+      "phase": 62,
+      "roi": {
+        "left": 810,
+        "top": 356,
+        "width": 102,
+        "height": 141
+      },
+      "totalPixels": 14382,
+      "maxChannelOver8": 14382,
+      "rgbMAE": 34.794094469939274,
+      "Yvisible": 52.06144664163879,
+      "Yabsorption": 23.011600000004325,
+      "A": {
+        "route": "deep-approach:arr-toxic",
+        "held": "true",
+        "pose": [
+          -2108.22785,
+          27.274224,
+          -1332.54274,
+          0.017977,
+          -0.258613,
+          -0.159805,
+          0.952501,
+          40
+        ],
+        "phase": 0.62,
+        "read": {
+          "id": "arr-toxic",
+          "mode": 0,
+          "channel": "main-renderer",
+          "wavelengthNm": 550,
+          "coefficient": 0.18,
+          "unitTransmission": 0.835270211411272,
+          "draws": 69,
+          "drawnMode": 0,
+          "label": "模拟 · 琥珀云顶 · 可见光 550 nm ｜ 单位柱透射 83.5%"
+        },
+        "focus": "scrub",
+        "system": "arrakis-dune",
+        "mode": "cruise",
+        "dive": "arr-toxic",
+        "active": true,
+        "focusTag": "INPUT"
+      },
+      "B": {
+        "route": "deep-approach:arr-toxic",
+        "held": "true",
+        "pose": [
+          -2108.22785,
+          27.274224,
+          -1332.54274,
+          0.017977,
+          -0.258613,
+          -0.159805,
+          0.952501,
+          40
+        ],
+        "phase": 0.62,
+        "read": {
+          "id": "arr-toxic",
+          "mode": 1,
+          "channel": "main-renderer",
+          "wavelengthNm": 365,
+          "coefficient": 1.72,
+          "unitTransmission": 0.17906614791149322,
+          "draws": 84,
+          "drawnMode": 1,
+          "label": "模拟 · 云顶吸收带 · 365 nm 假彩 ｜ 单位柱透射 17.9%"
+        },
+        "focus": "compare",
+        "system": "arrakis-dune",
+        "mode": "cruise",
+        "dive": "arr-toxic",
+        "active": true,
+        "focusTag": "BUTTON"
+      },
+      "frames": [
+        "05-visible.png",
+        "06-absorption.png"
+      ]
+    },
+    {
+      "phase": 87,
+      "roi": {
+        "left": 810,
+        "top": 356,
+        "width": 102,
+        "height": 141
+      },
+      "totalPixels": 14382,
+      "maxChannelOver8": 14382,
+      "rgbMAE": 32.955824410142306,
+      "Yvisible": 47.42078731748285,
+      "Yabsorption": 23.011600000004325,
+      "A": {
+        "route": "deep-approach:arr-toxic",
+        "held": "true",
+        "pose": [
+          -2104.739056,
+          47.891099,
+          -1378.85731,
+          -0.037549,
+          -0.807587,
+          -0.23423,
+          0.539934,
+          40
+        ],
+        "phase": 0.87,
+        "read": {
+          "id": "arr-toxic",
+          "mode": 0,
+          "channel": "main-renderer",
+          "wavelengthNm": 550,
+          "coefficient": 0.18,
+          "unitTransmission": 0.835270211411272,
+          "draws": 100,
+          "drawnMode": 0,
+          "label": "模拟 · 琥珀云顶 · 可见光 550 nm ｜ 单位柱透射 83.5%"
+        },
+        "focus": "scrub",
+        "system": "arrakis-dune",
+        "mode": "cruise",
+        "dive": "arr-toxic",
+        "active": true,
+        "focusTag": "INPUT"
+      },
+      "B": {
+        "route": "deep-approach:arr-toxic",
+        "held": "true",
+        "pose": [
+          -2104.739056,
+          47.891099,
+          -1378.85731,
+          -0.037549,
+          -0.807587,
+          -0.23423,
+          0.539934,
+          40
+        ],
+        "phase": 0.87,
+        "read": {
+          "id": "arr-toxic",
+          "mode": 1,
+          "channel": "main-renderer",
+          "wavelengthNm": 365,
+          "coefficient": 1.72,
+          "unitTransmission": 0.17906614791149322,
+          "draws": 115,
+          "drawnMode": 1,
+          "label": "模拟 · 云顶吸收带 · 365 nm 假彩 ｜ 单位柱透射 17.9%"
+        },
+        "focus": "compare",
+        "system": "arrakis-dune",
+        "mode": "cruise",
+        "dive": "arr-toxic",
+        "active": true,
+        "focusTag": "BUTTON"
+      },
+      "frames": [
+        "07-visible.png",
+        "08-absorption.png"
+      ]
+    }
+  ],
+  "preClose": {
+    "route": "deep-approach:arr-toxic",
+    "held": "true",
+    "pose": [
+      -2104.739056,
+      47.891099,
+      -1378.85731,
+      -0.037549,
+      -0.807587,
+      -0.23423,
+      0.539934,
+      40
+    ],
+    "phase": 0.87,
+    "read": {
+      "id": "arr-toxic",
+      "mode": 1,
+      "channel": "main-renderer",
+      "wavelengthNm": 365,
+      "coefficient": 1.72,
+      "unitTransmission": 0.17906614791149322,
+      "draws": 123,
+      "drawnMode": 1,
+      "label": "模拟 · 云顶吸收带 · 365 nm 假彩 ｜ 单位柱透射 17.9%"
+    },
+    "focus": "compare",
+    "system": "arrakis-dune",
+    "mode": "cruise",
+    "dive": "arr-toxic",
+    "active": true,
+    "focusTag": "BUTTON"
+  },
+  "closed": {
+    "route": "deep-approach:arr-toxic",
+    "held": "true",
+    "pose": [
+      -2104.739056,
+      47.891099,
+      -1378.85731,
+      -0.037549,
+      -0.807587,
+      -0.23423,
+      0.539934,
+      40
+    ],
+    "phase": 0.87,
+    "read": null,
+    "focus": "explore-canvas",
+    "system": "arrakis-dune",
+    "mode": "cruise",
+    "dive": "arr-toxic",
+    "active": true,
+    "focusTag": "CANVAS"
+  },
+  "reopened": {
+    "route": "deep-approach:arr-toxic",
+    "held": "false",
+    "pose": null,
+    "phase": 0.88599,
+    "read": {
+      "id": "arr-toxic",
+      "mode": 0,
+      "channel": "main-renderer",
+      "wavelengthNm": 550,
+      "coefficient": 0.18,
+      "unitTransmission": 0.835270211411272,
+      "draws": 1,
+      "drawnMode": 0,
+      "label": "模拟 · 琥珀云顶 · 可见光 550 nm ｜ 单位柱透射 83.5%"
+    },
+    "focus": "compare",
+    "system": "arrakis-dune",
+    "mode": "cruise",
+    "dive": "arr-toxic",
+    "active": true,
+    "focusTag": "BUTTON"
+  },
+  "exited": {
+    "route": "",
+    "held": "false",
+    "pose": null,
+    "phase": 0.90099,
+    "read": null,
+    "focus": "explore-canvas",
+    "system": "arrakis-dune",
+    "mode": "chase",
+    "dive": null,
+    "active": false,
+    "focusTag": "CANVAS"
+  },
+  "movement": {
+    "before": {
+      "position": [
+        -2080.9997351273596,
+        51.13577396168533,
+        -1392.9425219246352
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "after": {
+      "position": [
+        -2078.1102804278707,
+        51.806322358489936,
+        -1393.8009486327007
+      ],
+      "velocity": [
+        0.7990822190341421,
+        0.18544097645237648,
+        -0.2373989524320296
+      ]
+    },
+    "distanceGameUnits": 3.087957257796101
+  },
+  "neighbor": {
+    "route": "",
+    "held": "false",
+    "pose": null,
+    "phase": 0.90099,
+    "read": null,
+    "focus": "BODY",
+    "system": "arrakis-dune",
+    "mode": "cruise",
+    "dive": "arr-desert",
+    "active": true,
+    "focusTag": "BODY"
+  },
+  "errors": []
+}
