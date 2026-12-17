@@ -1,0 +1,1221 @@
+{
+  "route": "deep-approach:ori-moon",
+  "products": {
+    "atlas-drift.html": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625",
+    "explore/atlas-explore.html": "a714932587ff9fd0cf853beb19ebf83b56c7923c8894dc04b8e521cf49ddd879"
+  },
+  "frames": [
+    {
+      "file": "01-guide.png",
+      "caption": "正式 G 导览：在远古星门星系选择霜晶伴行卫星",
+      "sha256": "12c0520def157fa3bc5d8f482edc79d06b89f7993201e08d7f476ec8a06db599",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": false,
+        "id": null,
+        "sys": "ancient-gate",
+        "cam": "system",
+        "pos": {
+          "x": -4.8,
+          "y": -1.4,
+          "z": 25.5
+        },
+        "focus": "BODY"
+      }
+    },
+    {
+      "file": "02-approach.png",
+      "caption": "只选目标：新版台地与中央峰已在正常巡飞主景；东灯开启，对照面板关闭",
+      "sha256": "48b1c44b62b40bea694acd928aacb54e8cbe15215ed48eb1fa1c9c1609b419d1",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1812.1,
+          "y": 21.7,
+          "z": 694.8
+        },
+        "focus": "explore-canvas",
+        "effect": {
+          "mode": 0,
+          "mesh": true,
+          "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+          "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+          "phase": 0.07784516129032108,
+          "driverFov": 44,
+          "opticalCamera": null,
+          "grazingDeg": 19,
+          "lamp": [
+            0.3982036846231901,
+            0.081359338731475,
+            0.9136818284029141
+          ],
+          "westWallDirect": 0.5608,
+          "vertices": 74305,
+          "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+        }
+      }
+    },
+    {
+      "file": "03-entrance.png",
+      "caption": "东灯 10% · 巡飞入口全貌，斜视盆地及坑缘",
+      "sha256": "9aba6dbef3cf0653515a0195820b6d3ff5413b43ce89706a0940081e0a2f825e",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1809.8,
+          "y": 21.5,
+          "z": 697.7
+        },
+        "focus": "scrub",
+        "effect": {
+          "mode": 0,
+          "mesh": true,
+          "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+          "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+          "phase": 0.1,
+          "driverFov": 40,
+          "opticalCamera": {
+            "phase": 0.1,
+            "rangeR": 5.3567,
+            "center": [
+              1828.37279,
+              14.55146,
+              696.59263
+            ],
+            "pose": [
+              1812.406407,
+              19.977071,
+              693.515884,
+              -0.177239,
+              -0.746882,
+              -0.056003,
+              0.63845,
+              39
+            ]
+          },
+          "grazingDeg": 19,
+          "lamp": [
+            0.3982036846231901,
+            0.081359338731475,
+            0.9136818284029141
+          ],
+          "westWallDirect": 0.5608,
+          "vertices": 74305,
+          "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+        },
+        "optics": {
+          "phase": 0.1,
+          "rangeR": 5.3567,
+          "center": [
+            1828.37279,
+            14.55146,
+            696.59263
+          ],
+          "pose": [
+            1812.406407,
+            19.977071,
+            693.515884,
+            -0.177239,
+            -0.746882,
+            -0.056003,
+            0.63845,
+            39
+          ]
+        },
+        "shipCamera": [
+          1814.962306,
+          19.73861,
+          698.338368,
+          -0.171718,
+          -0.638109,
+          -0.055469,
+          0.7485,
+          40
+        ],
+        "lamp": [
+          0.3982036846231901,
+          0.081359338731475,
+          0.9136818284029141
+        ]
+      }
+    },
+    {
+      "file": "04-mid.png",
+      "caption": "东灯 28% · 大坡面与坍塌缺口，中距横掠",
+      "sha256": "c639c004131fbe983884f420d3077a55fcf91491db0d6f28ae61020edfdc20f5",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1814,
+          "y": 20.1,
+          "z": 703.1
+        },
+        "focus": "scrub",
+        "effect": {
+          "mode": 0,
+          "mesh": true,
+          "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+          "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+          "phase": 0.28,
+          "driverFov": 40,
+          "opticalCamera": {
+            "phase": 0.28,
+            "rangeR": 3.9389,
+            "center": [
+              1828.37279,
+              14.55146,
+              696.59263
+            ],
+            "pose": [
+              1817.013974,
+              18.549058,
+              700.31629,
+              -0.153552,
+              -0.571958,
+              -0.047951,
+              0.804355,
+              39
+            ]
+          },
+          "grazingDeg": 19,
+          "lamp": [
+            0.3982036846231901,
+            0.081359338731475,
+            0.9136818284029141
+          ],
+          "westWallDirect": 0.5608,
+          "vertices": 74305,
+          "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+        },
+        "optics": {
+          "phase": 0.28,
+          "rangeR": 3.9389,
+          "center": [
+            1828.37279,
+            14.55146,
+            696.59263
+          ],
+          "pose": [
+            1817.013974,
+            18.549058,
+            700.31629,
+            -0.153552,
+            -0.571958,
+            -0.047951,
+            0.804355,
+            39
+          ]
+        },
+        "shipCamera": [
+          1818.983625,
+          18.414037,
+          701.763758,
+          -0.152467,
+          -0.497207,
+          -0.05598,
+          0.852294,
+          40
+        ],
+        "lamp": [
+          0.3982036846231901,
+          0.081359338731475,
+          0.9136818284029141
+        ]
+      }
+    },
+    {
+      "file": "05-close.png",
+      "caption": "东灯 50% · 最近点，台地、中央山体和低洼薄霜",
+      "sha256": "537a27906b8d7afda3aee416c6a424c57e615f65968add9138409f481b173ec0",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1819,
+          "y": 18.7,
+          "z": 707.5
+        },
+        "focus": "scrub",
+        "effect": {
+          "mode": 0,
+          "mesh": true,
+          "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+          "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+          "phase": 0.5,
+          "driverFov": 40,
+          "opticalCamera": {
+            "phase": 0.5,
+            "rangeR": 2.96,
+            "center": [
+              1828.37279,
+              14.55146,
+              696.59263
+            ],
+            "pose": [
+              1822.79925,
+              16.423001,
+              704.019057,
+              -0.086974,
+              -0.316884,
+              -0.052949,
+              0.942983,
+              39
+            ]
+          },
+          "grazingDeg": 19,
+          "lamp": [
+            0.3982036846231901,
+            0.081359338731475,
+            0.9136818284029141
+          ],
+          "westWallDirect": 0.5608,
+          "vertices": 74305,
+          "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+        },
+        "optics": {
+          "phase": 0.5,
+          "rangeR": 2.96,
+          "center": [
+            1828.37279,
+            14.55146,
+            696.59263
+          ],
+          "pose": [
+            1822.79925,
+            16.423001,
+            704.019057,
+            -0.086974,
+            -0.316884,
+            -0.052949,
+            0.942983,
+            39
+          ]
+        },
+        "shipCamera": [
+          1823.013438,
+          17.180353,
+          704.111029,
+          -0.117557,
+          -0.305528,
+          -0.064433,
+          0.942699,
+          40
+        ],
+        "lamp": [
+          0.3982036846231901,
+          0.081359338731475,
+          0.9136818284029141
+        ]
+      }
+    },
+    {
+      "file": "06-basin-east.png",
+      "caption": "东灯 39% · 锁定机位和同一坑壁",
+      "sha256": "c2b793578d99c61e8cbe90838d8ba805d2045a377eae5d4e5330885e498b164e",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1816.6,
+          "y": 19.3,
+          "z": 705.4
+        },
+        "focus": "scrub",
+        "effect": {
+          "mode": 0,
+          "mesh": true,
+          "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+          "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+          "phase": 0.39,
+          "driverFov": 40,
+          "opticalCamera": {
+            "phase": 0.39,
+            "rangeR": 3.2278,
+            "center": [
+              1828.37279,
+              14.55146,
+              696.59263
+            ],
+            "pose": [
+              1820.31773,
+              17.345057,
+              702.423783,
+              -0.122463,
+              -0.448987,
+              -0.046323,
+              0.883894,
+              39
+            ]
+          },
+          "grazingDeg": 19,
+          "lamp": [
+            0.3982036846231901,
+            0.081359338731475,
+            0.9136818284029141
+          ],
+          "westWallDirect": 0.5608,
+          "vertices": 74305,
+          "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+        },
+        "optics": {
+          "phase": 0.39,
+          "rangeR": 3.2278,
+          "center": [
+            1828.37279,
+            14.55146,
+            696.59263
+          ],
+          "pose": [
+            1820.31773,
+            17.345057,
+            702.423783,
+            -0.122463,
+            -0.448987,
+            -0.046323,
+            0.883894,
+            39
+          ]
+        },
+        "shipCamera": [
+          1821.23718,
+          17.698419,
+          702.971555,
+          -0.137391,
+          -0.403495,
+          -0.059561,
+          0.902645,
+          40
+        ],
+        "lamp": [
+          0.3982036846231901,
+          0.081359338731475,
+          0.9136818284029141
+        ]
+      }
+    },
+    {
+      "file": "07-basin-west.png",
+      "caption": "西灯 39% · 同一实体坑壁与坑底，投影转向",
+      "sha256": "ee0dbfc0c7ecb3188043b19d091f60081a791458f87bb9a1140435cd643acfc1",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1816.6,
+          "y": 19.3,
+          "z": 705.4
+        },
+        "focus": "compare",
+        "effect": {
+          "mode": 1,
+          "mesh": true,
+          "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+          "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+          "phase": 0.39,
+          "driverFov": 40,
+          "opticalCamera": {
+            "phase": 0.39,
+            "rangeR": 3.2278,
+            "center": [
+              1828.37279,
+              14.55146,
+              696.59263
+            ],
+            "pose": [
+              1820.31773,
+              17.345057,
+              702.423783,
+              -0.122463,
+              -0.448987,
+              -0.046323,
+              0.883894,
+              39
+            ]
+          },
+          "grazingDeg": 19,
+          "lamp": [
+            -0.866833475716486,
+            0.08135933873147498,
+            -0.4919150164189478
+          ],
+          "westWallDirect": 0,
+          "vertices": 74305,
+          "label": "双向斜照 · 西灯 19° / 坑壁直射系数 0.000 · 虚构地形"
+        },
+        "optics": {
+          "phase": 0.39,
+          "rangeR": 3.2278,
+          "center": [
+            1828.37279,
+            14.55146,
+            696.59263
+          ],
+          "pose": [
+            1820.31773,
+            17.345057,
+            702.423783,
+            -0.122463,
+            -0.448987,
+            -0.046323,
+            0.883894,
+            39
+          ]
+        },
+        "shipCamera": [
+          1821.23718,
+          17.698419,
+          702.971555,
+          -0.137391,
+          -0.403495,
+          -0.059561,
+          0.902645,
+          40
+        ],
+        "lamp": [
+          -0.866833475716486,
+          0.08135933873147498,
+          -0.4919150164189478
+        ]
+      }
+    },
+    {
+      "file": "07b-east-return.png",
+      "caption": "同机位回切东灯，验证原图可逆",
+      "sha256": "875d9feb4b3cd6497971df79b6d8fcfe303c1144f44b91821934bec6b19d5c85",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1816.6,
+          "y": 19.3,
+          "z": 705.4
+        },
+        "focus": "compare",
+        "effect": {
+          "mode": 0,
+          "mesh": true,
+          "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+          "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+          "phase": 0.39,
+          "driverFov": 40,
+          "opticalCamera": {
+            "phase": 0.39,
+            "rangeR": 3.2278,
+            "center": [
+              1828.37279,
+              14.55146,
+              696.59263
+            ],
+            "pose": [
+              1820.31773,
+              17.345057,
+              702.423783,
+              -0.122463,
+              -0.448987,
+              -0.046323,
+              0.883894,
+              39
+            ]
+          },
+          "grazingDeg": 19,
+          "lamp": [
+            0.3982036846231901,
+            0.081359338731475,
+            0.9136818284029141
+          ],
+          "westWallDirect": 0.5608,
+          "vertices": 74305,
+          "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+        },
+        "optics": {
+          "phase": 0.39,
+          "rangeR": 3.2278,
+          "center": [
+            1828.37279,
+            14.55146,
+            696.59263
+          ],
+          "pose": [
+            1820.31773,
+            17.345057,
+            702.423783,
+            -0.122463,
+            -0.448987,
+            -0.046323,
+            0.883894,
+            39
+          ]
+        },
+        "shipCamera": [
+          1821.23718,
+          17.698419,
+          702.971555,
+          -0.137391,
+          -0.403495,
+          -0.059561,
+          0.902645,
+          40
+        ],
+        "lamp": [
+          0.3982036846231901,
+          0.081359338731475,
+          0.9136818284029141
+        ]
+      }
+    },
+    {
+      "file": "07c-driving.png",
+      "caption": "解除光学定格，恢复 44° 实际飞行视角，西灯主景仍在",
+      "sha256": "2bfbef9173b2241422a7558b2edfea20d780b4450c554cd552e5d546b350e37f",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1803.5,
+          "y": 18.2,
+          "z": 718.3
+        },
+        "focus": "hold",
+        "effect": {
+          "mode": 1,
+          "mesh": true,
+          "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+          "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+          "phase": 0.4764322580645132,
+          "driverFov": 44,
+          "opticalCamera": null,
+          "grazingDeg": 19,
+          "lamp": [
+            -0.866833475716486,
+            0.08135933873147498,
+            -0.4919150164189478
+          ],
+          "westWallDirect": 0,
+          "vertices": 74305,
+          "label": "双向斜照 · 西灯 19° / 坑壁直射系数 0.000 · 虚构地形"
+        }
+      }
+    },
+    {
+      "file": "08-rim.png",
+      "caption": "西灯 62% · 远壁错台与穿出轮廓的山峰",
+      "sha256": "2378b1c68fd0aa68ef634db10f84796b9b0bd9b57a127ee41fbeb82f85f07911",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1806.6,
+          "y": 17.5,
+          "z": 721.3
+        },
+        "focus": "scrub",
+        "effect": {
+          "mode": 1,
+          "mesh": true,
+          "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+          "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+          "phase": 0.62,
+          "driverFov": 40,
+          "opticalCamera": {
+            "phase": 0.62,
+            "rangeR": 3.277,
+            "center": [
+              1813.32708,
+              13.95418,
+              707.8421
+            ],
+            "pose": [
+              1810.002464,
+              15.037726,
+              717.728208,
+              -0.047884,
+              -0.163601,
+              -0.068823,
+              0.982957,
+              39
+            ]
+          },
+          "grazingDeg": 19,
+          "lamp": [
+            -0.866833475716486,
+            0.08135933873147498,
+            -0.4919150164189478
+          ],
+          "westWallDirect": 0,
+          "vertices": 74305,
+          "label": "双向斜照 · 西灯 19° / 坑壁直射系数 0.000 · 虚构地形"
+        },
+        "optics": {
+          "phase": 0.62,
+          "rangeR": 3.277,
+          "center": [
+            1813.32708,
+            13.95418,
+            707.8421
+          ],
+          "pose": [
+            1810.002464,
+            15.037726,
+            717.728208,
+            -0.047884,
+            -0.163601,
+            -0.068823,
+            0.982957,
+            39
+          ]
+        },
+        "shipCamera": [
+          1809.663049,
+          16.177112,
+          717.057912,
+          -0.089227,
+          -0.193122,
+          -0.07146,
+          0.974493,
+          40
+        ],
+        "lamp": [
+          -0.866833475716486,
+          0.08135933873147498,
+          -0.4919150164189478
+        ]
+      }
+    },
+    {
+      "file": "09-depart.png",
+      "caption": "东灯 77% · 远侧坑缘与母星参照",
+      "sha256": "2d6d875f36f53bccdb6da613892c7f427a8c476ef7e67412ef892830418bace6",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1810.5,
+          "y": 16.5,
+          "z": 724.9
+        },
+        "focus": "compare",
+        "effect": {
+          "mode": 0,
+          "mesh": true,
+          "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+          "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+          "phase": 0.77,
+          "driverFov": 40,
+          "opticalCamera": {
+            "phase": 0.77,
+            "rangeR": 4.3448,
+            "center": [
+              1813.32708,
+              13.95418,
+              707.8421
+            ],
+            "pose": [
+              1814.126562,
+              13.800869,
+              721.721494,
+              -0.004633,
+              0.029887,
+              -0.098117,
+              0.994715,
+              39
+            ]
+          },
+          "grazingDeg": 19,
+          "lamp": [
+            0.3982036846231901,
+            0.081359338731475,
+            0.9136818284029141
+          ],
+          "westWallDirect": 0.5608,
+          "vertices": 74305,
+          "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+        },
+        "optics": {
+          "phase": 0.77,
+          "rangeR": 4.3448,
+          "center": [
+            1813.32708,
+            13.95418,
+            707.8421
+          ],
+          "pose": [
+            1814.126562,
+            13.800869,
+            721.721494,
+            -0.004633,
+            0.029887,
+            -0.098117,
+            0.994715,
+            39
+          ]
+        },
+        "shipCamera": [
+          1812.211307,
+          15.569112,
+          719.877958,
+          -0.048229,
+          -0.052705,
+          -0.085825,
+          0.993746,
+          40
+        ],
+        "lamp": [
+          0.3982036846231901,
+          0.081359338731475,
+          0.9136818284029141
+        ]
+      }
+    },
+    {
+      "file": "09b-closed.png",
+      "caption": "G 关对照，驾驶视角与东灯复位，保留同一个盆地网格",
+      "sha256": "9d758bef01d4d2c20798bf57ced6cd71c132d7ac3c1c42792a6b4761afdc6f2e",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": true,
+        "id": "ori-moon",
+        "sys": "ancient-gate",
+        "cam": "cruise",
+        "pos": {
+          "x": 1800.6,
+          "y": 15.3,
+          "z": 735
+        },
+        "focus": "launch",
+        "effect": {
+          "mode": 0,
+          "mesh": true,
+          "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+          "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+          "phase": 0.840825806451608,
+          "driverFov": 44,
+          "opticalCamera": null,
+          "grazingDeg": 19,
+          "lamp": [
+            0.3982036846231901,
+            0.081359338731475,
+            0.9136818284029141
+          ],
+          "westWallDirect": 0.5608,
+          "vertices": 74305,
+          "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+        }
+      }
+    },
+    {
+      "file": "10-takeover.png",
+      "caption": "退出实景观测后接管飞船，W 前进回到追尾视角",
+      "sha256": "676bdffb2505a678efc79c09ed63765a08adc9252a63c850849e7513268e9c66",
+      "viewport": [
+        1120,
+        704
+      ],
+      "route": "deep-approach:ori-moon",
+      "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "state": {
+        "active": false,
+        "id": null,
+        "sys": "ancient-gate",
+        "cam": "chase",
+        "pos": {
+          "x": 1807.2,
+          "y": 13.3,
+          "z": 736.5
+        },
+        "focus": "explore-canvas"
+      }
+    }
+  ],
+  "checks": {
+    "entry": {
+      "active": true,
+      "id": "ori-moon",
+      "sys": "ancient-gate",
+      "cam": "cruise",
+      "pos": {
+        "x": 1822.9,
+        "y": 22.4,
+        "z": 682.9
+      },
+      "focus": "explore-canvas"
+    },
+    "coldDefaultNoSecondG": {
+      "mode": 0,
+      "mesh": true,
+      "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+      "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+      "phase": 0.015483870967741935,
+      "driverFov": 44,
+      "opticalCamera": null,
+      "grazingDeg": 19,
+      "lamp": [
+        0.3982036846231901,
+        0.081359338731475,
+        0.9136818284029141
+      ],
+      "westWallDirect": 0.5608,
+      "vertices": 74305,
+      "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+    },
+    "launchFocus": "compare",
+    "fixedComparison": {
+      "cameraBefore": [
+        1821.23718,
+        17.698419,
+        702.971555,
+        -0.137391,
+        -0.403495,
+        -0.059561,
+        0.902645,
+        40
+      ],
+      "cameraAfter": [
+        1821.23718,
+        17.698419,
+        702.971555,
+        -0.137391,
+        -0.403495,
+        -0.059561,
+        0.902645,
+        40
+      ],
+      "before": {
+        "mode": 0,
+        "mesh": true,
+        "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+        "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+        "phase": 0.39,
+        "driverFov": 40,
+        "opticalCamera": {
+          "phase": 0.39,
+          "rangeR": 3.2278,
+          "center": [
+            1828.37279,
+            14.55146,
+            696.59263
+          ],
+          "pose": [
+            1820.31773,
+            17.345057,
+            702.423783,
+            -0.122463,
+            -0.448987,
+            -0.046323,
+            0.883894,
+            39
+          ]
+        },
+        "grazingDeg": 19,
+        "lamp": [
+          0.3982036846231901,
+          0.081359338731475,
+          0.9136818284029141
+        ],
+        "westWallDirect": 0.5608,
+        "vertices": 74305,
+        "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+      },
+      "after": {
+        "mode": 1,
+        "mesh": true,
+        "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+        "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+        "phase": 0.39,
+        "driverFov": 40,
+        "opticalCamera": {
+          "phase": 0.39,
+          "rangeR": 3.2278,
+          "center": [
+            1828.37279,
+            14.55146,
+            696.59263
+          ],
+          "pose": [
+            1820.31773,
+            17.345057,
+            702.423783,
+            -0.122463,
+            -0.448987,
+            -0.046323,
+            0.883894,
+            39
+          ]
+        },
+        "grazingDeg": 19,
+        "lamp": [
+          -0.866833475716486,
+          0.08135933873147498,
+          -0.4919150164189478
+        ],
+        "westWallDirect": 0,
+        "vertices": 74305,
+        "label": "双向斜照 · 西灯 19° / 坑壁直射系数 0.000 · 虚构地形"
+      },
+      "phase": 39
+    },
+    "unfreezeReturnsToDriver": {
+      "mode": 1,
+      "mesh": true,
+      "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+      "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+      "phase": 0.4137741935483871,
+      "driverFov": 44,
+      "opticalCamera": null,
+      "grazingDeg": 19,
+      "lamp": [
+        -0.866833475716486,
+        0.08135933873147498,
+        -0.4919150164189478
+      ],
+      "westWallDirect": 0,
+      "vertices": 74305,
+      "label": "双向斜照 · 西灯 19° / 坑壁直射系数 0.000 · 虚构地形"
+    },
+    "closeFocus": "launch",
+    "closeRetainsMesh": {
+      "mode": 0,
+      "mesh": true,
+      "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+      "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+      "phase": 0.7777419354838709,
+      "driverFov": 44,
+      "opticalCamera": null,
+      "grazingDeg": 19,
+      "lamp": [
+        0.3982036846231901,
+        0.081359338731475,
+        0.9136818284029141
+      ],
+      "westWallDirect": 0.5608,
+      "vertices": 74305,
+      "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+    },
+    "gReopen": {
+      "mode": 0,
+      "mesh": true,
+      "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+      "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+      "phase": 0.840825806451608,
+      "driverFov": 44,
+      "opticalCamera": null,
+      "grazingDeg": 19,
+      "lamp": [
+        0.3982036846231901,
+        0.081359338731475,
+        0.9136818284029141
+      ],
+      "westWallDirect": 0.5608,
+      "vertices": 74305,
+      "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+    },
+    "explicitTakeover": {
+      "active": false,
+      "id": null,
+      "sys": "ancient-gate",
+      "cam": "chase",
+      "pos": {
+        "x": 1798.6,
+        "y": 15.1,
+        "z": 737
+      },
+      "focus": "explore-canvas"
+    },
+    "movementAfterTakeover": {
+      "before": {
+        "x": 1798.6,
+        "y": 15.1,
+        "z": 737
+      },
+      "after": {
+        "x": 1805.5,
+        "y": 13.7,
+        "z": 736.6
+      },
+      "distance": 7.05195008490568
+    },
+    "neighbor": {
+      "active": true,
+      "id": "ori-ice",
+      "sys": "ancient-gate",
+      "cam": "cruise",
+      "pos": {
+        "x": 1744,
+        "y": 34.9,
+        "z": 660.9
+      },
+      "focus": "BODY"
+    },
+    "newRouteFreshMesh": {
+      "mode": 0,
+      "mesh": true,
+      "geometryId": "90b420d4-30f4-4028-9f55-411359876397",
+      "materialId": "a99c1ad1-df22-4029-b290-5d812f485abf",
+      "phase": 0.015483870967741935,
+      "driverFov": 44,
+      "opticalCamera": null,
+      "grazingDeg": 19,
+      "lamp": [
+        0.3982036846231901,
+        0.081359338731475,
+        0.9136818284029141
+      ],
+      "westWallDirect": 0.5608,
+      "vertices": 74305,
+      "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+    },
+    "routeReentry": {
+      "mode": 0,
+      "mesh": true,
+      "geometryId": "90b420d4-30f4-4028-9f55-411359876397",
+      "materialId": "a99c1ad1-df22-4029-b290-5d812f485abf",
+      "phase": 0.018851612903230314,
+      "driverFov": 44,
+      "opticalCamera": null,
+      "grazingDeg": 19,
+      "lamp": [
+        0.3982036846231901,
+        0.081359338731475,
+        0.9136818284029141
+      ],
+      "westWallDirect": 0.5608,
+      "vertices": 74305,
+      "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+    },
+    "escape": {
+      "active": false,
+      "id": null,
+      "sys": "ancient-gate",
+      "cam": "chase",
+      "pos": {
+        "x": 1746.6,
+        "y": 19.5,
+        "z": 735.7
+      },
+      "focus": "explore-canvas"
+    }
+  },
+  "pageErrors": [],
+  "glErrors": [],
+  "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+  "browser": "138.0.7204.0",
+  "ok": true
+}
