@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { R, dot, link, station, sound, destination } from '../../../src/celestial-observers/dyson-ice-outpost/ranging.js';
+import { R, dot, link, trace, station, sound, destination } from '../../../src/celestial-observers/dyson-ice-outpost/ranging.js';
 import { camera, shots } from '../../../src/celestial-observers/dyson-ice-outpost/camera.js';
 
 test('identity and only registered route', async ()=>{
@@ -44,6 +44,21 @@ test('orthographic viewing frames and relay tracking',()=>{
     if(target===station) {
       assert(Math.abs(cx+dot(station,right)*radius-683)<1e-8);
       assert(Math.abs(cy-dot(station,up)*radius-378)<1e-8);
+    }
+  }
+});
+
+test('overlay reaches the calibrated beacon or the first sphere hit',()=>{
+  for(let i=0;i<360;i++) {
+    const signal=sound(i), {reach,end,nearest}=trace(signal);
+    assert(Math.abs((Math.hypot(...nearest)-1)*R-signal.clearanceKm)<1e-7);
+    if(signal.visible) {
+      assert.equal(reach,1);
+      assert(end.every((v,k)=>Math.abs(v-signal.beacon[k])<1e-10));
+    } else {
+      assert(reach>0 && reach<1);
+      assert(Math.abs(Math.hypot(...end)-1)<1e-10);
+      assert(dot(end,signal.beacon.map((x,j)=>x-station[j]))<0);
     }
   }
 });

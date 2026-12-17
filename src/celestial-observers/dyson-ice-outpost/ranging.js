@@ -24,3 +24,15 @@ export function sound(phase) {
   const beacon = [2.7*Math.sin(rad*phase),0,2.7*Math.cos(rad*phase)];
   return { ...link(station,beacon), phase, beacon };
 }
+
+// First point reached by the outbound signal. Never draw a returned signal
+// through the sphere even if the beacon itself is in the observer's sky.
+export function trace(signal) {
+  const d=signal.beacon.map((x,i)=>x-station[i]);
+  const dd=dot(d,d);
+  const t0=-dot(station,d)/dd;
+  const closest=Math.max(0,Math.min(1,t0));
+  const hit=signal.visible ? 1 : t0-Math.sqrt(Math.max(0,t0*t0-(dot(station,station)-1)/dd));
+  const point=t=>station.map((x,i)=>x+t*d[i]);
+  return {reach:hit, nearest:point(closest), end:point(hit)};
+}

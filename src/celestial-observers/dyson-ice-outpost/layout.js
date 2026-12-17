@@ -104,7 +104,7 @@ nav button{background:#06172b9c;font-size:13px;padding:7px 13px}
   #status{letter-spacing:-.1px}
 }
 </style>
-<section aria-label="寒冰中继星独立观测" tabindex="-1">
+<section aria-label="寒冰中继星测距仪" tabindex="-1">
   <canvas id="field" aria-label="冰巨星、行星环和极光；在画面上拖动观测视角"></canvas>
   <canvas id="orbiter" aria-hidden="true"></canvas>
   <div class="veil"></div>
@@ -142,7 +142,8 @@ nav button{background:#06172b9c;font-size:13px;padding:7px 13px}
   <div id="explain" role="dialog" aria-modal="true" aria-label="读图" hidden>
     <em>RADIO OCCULTATION</em>
     <h2>找到最后一束回波</h2>
-    <p>把相位调到 <b>103°</b>，发射脉冲。再增加一度重试。距离只是稍微变长，为什么突然收不到回波了？</p>
+    <p>按 <b>8</b> 切到冰冠，把相位调到 <b>103°</b>，发射脉冲。再增加一度重试。距离只是稍微变长，为什么突然收不到回波了？</p>
+    <p>主镜中的测距线是透视遮挡物的仪器叠图，随镜头旋转。青色菱形标出最近点，橙色叉号是射线第一次碰到球面的位置。净空是直线路径距参考球面的最小高度。</p>
     <p>剖面图始终切过星心、<b>金色中继站</b>和青色校准信标，不跟随主镜头。实线可以往返，红色虚线被星体截断。回波时间为真空中的往返光时，不计折射、转发延迟及运动。</p>
     <p>冰巨星的环与云带参考真实天王星。此天体、氮冰薄雾、蓝绿极光和双弧站均为虚构；站体放大示意，色彩非光谱数据。相位只控制测距模型，非卫星轨道。动画为示意速度。</p>
     <button id="back">继续观测</button>

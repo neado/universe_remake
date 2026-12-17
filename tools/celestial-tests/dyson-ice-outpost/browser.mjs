@@ -35,7 +35,7 @@ export async function exercise(dir, run) {
     browser = await chromium.launch({ executablePath:process.env.CHROMIUM || undefined, headless:true,
       args:['--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'] });
     const errors = [];
-    const open = async (width,height,touch=false) => {
+    const open = async (width,height,touch=false,entry='index.html') => {
       const page = await browser.newPage({ viewport:{width,height}, deviceScaleFactor:1, locale:'zh-CN',
         reducedMotion:'reduce', hasTouch:touch });
       page.setDefaultTimeout(85000);
@@ -43,7 +43,7 @@ export async function exercise(dir, run) {
       page.on('crash', () => errors.push('crash'));
       page.on('console', msg => { if (msg.type()==='error') errors.push(msg.text()); });
       page.on('requestfailed', req => errors.push(req.url()+': '+req.failure().errorText));
-      await page.goto('http://127.0.0.1:'+server.address().port+'/index.html',{waitUntil:'domcontentloaded'});
+      await page.goto('http://127.0.0.1:'+server.address().port+'/'+entry,{waitUntil:'domcontentloaded'});
       await page.evaluate(() => document.fonts.ready);
       return page;
     };
@@ -53,5 +53,5 @@ export async function exercise(dir, run) {
     };
     await run({open, capture, errors, browser:browser.version()});
     assert.deepEqual(errors,[]);
-  } finally { await browser?.close(); server.close(); }
+  } finally { try { await browser?.close(); } finally { server.close(); } }
 }

@@ -1,6 +1,7 @@
-import { destination, dot, sound, station } from './ranging.js';
+import { destination, dot, sound, station, trace } from './ranging.js';
 import { camera, relay, shots } from './camera.js';
 import { createIce } from './ice.js';
+import { echo } from './echo.js';
 import { layout } from './layout.js';
 
 export { destination };
@@ -23,6 +24,12 @@ export function mountIceOutpost(container,{onExit=()=>{}}={}) {
     el.addEventListener(event,f,{...options,signal:listeners.signal});
   }
   let view, shot, drag, renderFrame=0, ping=0, disposed=false;
+  let instrument, measurement=null, progress=null;
+  function drawOrbit() {
+    if(!instrument || disposed) return;
+    relay(ctx,instrument);
+    if(measurement) echo(ctx,instrument,measurement,progress);
+  }
   function draw() {
     renderFrame=0;
     const w=field.clientWidth, h=field.clientHeight;
@@ -35,7 +42,8 @@ export function mountIceOutpost(container,{onExit=()=>{}}={}) {
     const cam=camera(view,width,height);
     if(w<=715) cam.cy-=Math.min(90*ratio,.11*height);
     artist.render(cam);
-    relay(ctx,cam);
+    instrument=cam;
+    drawOrbit();
     field.dataset.view=[shot,view.az,view.lat,view.size].join('/');
   }
   function schedule() { if(!renderFrame && !disposed) renderFrame=requestAnimationFrame(draw); }
@@ -54,6 +62,9 @@ export function mountIceOutpost(container,{onExit=()=>{}}={}) {
   function display(fire=false) {
     cancelPulse();
     const link=sound(phase.valueAsNumber);
+    measurement=fire ? link : null;
+    progress=null;
+    drawOrbit();
     const aNorm=Math.hypot(...station);
     const angle=Math.acos(dot(station,link.beacon)/(aNorm*2.7));
     const alpha=Math.atan2(station[1],station[2]);
@@ -67,7 +78,10 @@ export function mountIceOutpost(container,{onExit=()=>{}}={}) {
     const status=get('#status');
     const finish=()=>{
       cancelPulse();
-      status.textContent=active?'真空往返光时':'星体遮挡 · 无直达路径';
+      progress=null;
+      drawOrbit();
+      const margin=Math.round(link.clearanceKm);
+      status.textContent=(active?'往返 · 净空 +':'遮挡 · 净空 ')+margin+' km';
       read.classList.toggle('lost',!active);
       read.textContent=active?link.delayMs.toFixed(2)+' ms':'回波丢失';
     };
@@ -81,15 +95,15 @@ export function mountIceOutpost(container,{onExit=()=>{}}={}) {
     const start=performance.now();
     // When obstructed, stop the animated outgoing signal at the first sphere hit.
     const dx=b[0]-a[0],dy=b[1]-a[1];
-    const len2=dx*dx+dy*dy;
-    const projection=((52-a[0])*dx+(52-a[1])*dy)/len2;
-    const reach=active?1:projection-Math.sqrt(Math.max(0,projection**2-17.4**2*(aNorm**2-1)/len2));
+    const {reach}=trace(link);
     attrs(pulse,{visibility:'visible'});
     const tick=now=>{
       const t=(now-start)/650;
       if(t>=(active?2:reach+.35)) return finish();
       const f=active?1-Math.abs(1-t):Math.min(reach,t);
       position(pulse,[a[0]+dx*f,a[1]+dy*f]);
+      progress=f;
+      drawOrbit();
       ping=requestAnimationFrame(tick);
     };
     tick(start);

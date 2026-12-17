@@ -1,0 +1,29 @@
+diff --git a/src/celestial-observers/_coordinatorAtlas6/identity.mjs b/src/celestial-observers/_coordinatorAtlas6/identity.mjs
+index b790c92..8e3d603 100644
+--- a/src/celestial-observers/_coordinatorAtlas6/identity.mjs
++++ b/src/celestial-observers/_coordinatorAtlas6/identity.mjs
+@@ -1,6 +1,7 @@
+ // Strictly registered Atlas orbits. Neither catalog aliases nor
+ // deep-approach or generated bodies are dispatch keys.
+ const entries = new Map([
++  ['dyson-ice-outpost', ['dyson-horizon',null]],
+   ['sir3-iii', ['sirius','sirius-3']], ['sir4-i', ['sirius','sirius-4']],
+   ['vegab-i', ['vega','vega-b']], ['vegac-i', ['vega','vega-c']],
+   ['vegac-ii', ['vega','vega-c']], ['vega-d', ['vega',null]],
+diff --git a/src/celestial-observers/_coordinatorAtlas6/sync.mjs b/src/celestial-observers/_coordinatorAtlas6/sync.mjs
+index eb214e2..770e5ce 100644
+--- a/src/celestial-observers/_coordinatorAtlas6/sync.mjs
++++ b/src/celestial-observers/_coordinatorAtlas6/sync.mjs
+@@ -1,3 +1,4 @@
++import {mountIceOutpost} from '../dyson-ice-outpost/index.js';
+ import {mountEosAtlas} from '../t1e-i/atlas-bridge.mjs';
+ import {mountGlaciesAtlas} from '../t1g-i/atlas-bridge.mjs';
+ import {mountSiriusII} from '../sirius-2/index.mjs';
+@@ -28,6 +29,7 @@ function fenceRepeat(win) {
+   },opts);
+ }
+ const flights = [
++  ['dyson-ice-outpost','寒冰中继星 · 脉冲测距仪',mountIceOutpost,'双程测距','https://science.nasa.gov/learn/basics-of-space-flight/chapter13-1/'],
+   ['sir3-iii','Canis III · 放射纹', mountCanisIII,'月面撞击坑','https://science.nasa.gov/moon/lunar-craters/'],
+   ['sir4-i','Frostbite · 冰脊', mountFrostbite,'木卫二冰脊','https://science.nasa.gov/missions/spacecraft/europas-crisscrossed-ridges-and-fractures/'],
+   ['vegab-i','Lyra I · 熔岩湖', mountLyraI,'木卫一热像','https://www.jpl.nasa.gov/images/pia26371-juno-captures-lava-lake-chors-patera-on-io/'],
