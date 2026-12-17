@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {terrain,epochs,clamp} from './windfield.mjs';
 const mounted=new WeakSet();
-const NX=352, NY=176, stride=NX+1;
+const NX=448, NY=224, stride=NX+1;
 const vert=`
 attribute vec3 fromPos;attribute vec3 fromNormal;
 attribute vec4 geology;attribute vec2 deposits;attribute vec2 shadePair;
@@ -27,10 +27,13 @@ void main(){
  float thick=fract(cut);float aa=clamp(fwidth(cut)*1.35,.018,.21);
  float bedding=(smoothstep(.14-aa,.14+aa,thick)-smoothstep(.49-aa,.49+aa,thick));
  float seam=(smoothstep(.66-aa,.66+aa,thick)-smoothstep(.72-aa,.72+aa,thick));
- float exposed=clamp(.09+.74*ridge+.58*land.w+.17*basin,0.,1.);
- float gap=smoothstep(.18,.54,joints+.17*sin(dot(p,vec3(31.,-23.,11.))));
+ float facies=smoothstep(.43,.66,.64*coarse+.36*noise3(p*18.+4.));
+ float exposed=clamp(.045+.87*ridge+.75*land.w*facies+.10*basin,0.,1.);
+ float gap=smoothstep(.34,.64,joints+.24*sin(dot(p,vec3(31.,-23.,11.))+2.2*coarse));
  vec3 silt=mix(vec3(.30,.127,.067),vec3(.55,.267,.132),coarse*.77+.10*grain);
- vec3 stone=mix(silt,vec3(.68,.40,.225),bedding*exposed*(.48+.52*gap));
+ vec3 stone=mix(silt,vec3(.69,.46,.293),bedding*exposed*(.13+.87*gap));
+ float oxide=smoothstep(.52,.75,coarse*.55+.45*noise3(25.*p+2.))*smoothstep(.03,.32,ridge+.40*land.w);
+ stone=mix(stone,vec3(.235,.101,.077),oxide*.68);
  stone=mix(stone,vec3(.105,.063,.058),seam*exposed*gap*.79);
  stone=mix(stone,vec3(.35,.204,.155),basin*(1.-ridge)*.40);
  float dep=clamp(mantle.x*mix(1.,.08,mantle.y),0.,1.);
@@ -40,7 +43,15 @@ void main(){
  ripple=mix(ripple,.5,smoothstep(.4,2.8,fwidth(phase)));
  vec3 grit=mix(vec3(.29,.174,.12),vec3(.76,.466,.235),.35+.26*ripple+.25*coarse+.14*grain);
  vec3 albedo=mix(stone,grit,sand)*(.85+.21*grain+.095*joints);
- vec3 n=normalize(nrm),l=normalize(sun);float ndl=dot(n,l),occ=clamp(mantle.z,0.,1.);
+ // Rock surface micro-relief: screen derivatives reorient a shading normal
+ // without changing the cast-shadow geometry. Fine detritus fills its cracks.
+ vec3 n=normalize(nrm),l=normalize(sun);
+ vec3 dx=dFdx(p),dy=dFdy(p),sdir=cross(dy,n),tdir=cross(n,dx);
+ float det=dot(dx,sdir);
+ float relief=(.00090*noise3(128.*p)+.00031*noise3(325.*p))*(.27+.73*exposed)*(1.-.80*sand);
+ vec3 tilt=(dFdx(relief)*sdir+dFdy(relief)*tdir);
+ n=normalize(n-sign(det)*tilt/max(abs(det),.00000004));
+ float ndl=dot(n,l),occ=clamp(mantle.z,0.,1.);
  float direct=max(ndl,0.)*(1.-.86*occ);
  vec3 indirect=mix(vec3(.18,.135,.15),vec3(.101,.085,.11),occ);
  gl_FragColor=vec4(albedo*(indirect+vec3(1.17,1.02,.91)*direct),1.);

@@ -42,7 +42,14 @@ export function terrain(x,y,z) {
    const floor=1-S(.67,1.01,r);
    // Collapsed outlet and secondary notches cut the ramparts, rather than a complete ring.
    const breach=1-.90*exp(-14*(u-.78)**2-36*(v+.25)**2)-.46*exp(-32*(u+.82)**2-22*(v-.40)**2);
-   const ledge=(S(.72,.88,r)-S(.93,1.23,r))*breach;
+   const az=Math.atan2(vv,u);
+   const slot=exp(-((r-.92)**2)/.052);
+   // Subparallel erosional gullies cross the rim and drain inward. Several
+   // sections have collapsed; individual benches should never form a lathe.
+   const groove=(.5+.5*cos(19*az+3*sin(5*az+seed)+6.2*r))**5;
+   const collapse=.18+.82*S(-.65,.57,.85*sin(2*az+seed)+.52*sin(6*az-2*r));
+   const ledge=(S(.72,.88,r)-S(.93,1.23,r))*breach*(.45+.55*collapse)*(1-.37*groove);
+   bed-=.017*groove*slot*collapse;
    const step=(S(.66,.704,r)-S(.745,.79,r))*.016*breach;
    bed+=-.070*floor+.074*ledge+step;basin=Math.max(basin,floor);rim=Math.max(rim,ledge);
    let high=0,apron=0;
@@ -50,15 +57,18 @@ export function terrain(x,y,z) {
      const [cx,cy,L,W,H,bend]=trains[j];
      const d=u-cx+.032*sin(seed+j),t=d/L;
      if(t<-.28||t>1.16)continue;
-     const axis=cy+bend*d+.019*sin(5*d+seed+j)*S(-.2,.21,t);
+     const axis=cy+bend*d+.019*sin(5*d+seed+j)*S(-.2,.21,t)+.008*sin(20*d+j)+.004*cos(39*d+seed);
      const offset=vv-axis, ww=W*(1-.72*clamp(t))*(1+.12*sin(13*d+j));
      const zc=abs(offset)/ww;if(zc>3.4)continue;
      // Abrupt upwind nose, long downwind taper. Two benches and irregular
      // transverse wind gaps produce distinct blocks within the same spine.
      const axial=S(-.20,.025,t)*(1-S(.035,1.06,t));
-     const brk=1-(.38+.17*cos(j))*exp(-((t-.36-.10*sin(j))**2)/.0022);
+     const joint1=exp(-((t-.36-.11*sin(j)+.045*offset/ww)**2)/.0023);
+     const joint2=exp(-((t-.66+.07*cos(j)-.035*offset/ww)**2)/.0013);
+     const brk=1-(.58+.18*cos(j))*joint1-.32*joint2;
      const flank=(1-S(.08,1.05,zc))*.76+(1-S(.45,1.48,zc))*.24;
-     const core=axial*flank*brk;
+     const fluting=(.5+.5*cos(30*t+1.9*j+6*offset/ww))**4;
+     const core=axial*flank*brk*(1-.11*fluting*S(.1,.9,zc));
      high=Math.max(high,H*core*(.94+.06*sin(22*d+6*vv)));
      spindle=Math.max(spindle,core);
      // Sand banks against a sheltered flank and fills a few wind gaps, not
