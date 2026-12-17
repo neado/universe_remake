@@ -1,0 +1,995 @@
+{
+  "id": "kep-icegiant",
+  "sys": "kepler-oceanica",
+  "entry": {
+    "route": "deep-approach:kep-icegiant",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "normalOpticalDepth": 0.055,
+      "normalTransmissionReference": 0.9464851479534838,
+      "centerR": [
+        1.201,
+        2.562
+      ],
+      "radius": 28,
+      "ringWorld": [
+        0.9358818220186048,
+        0.338096913526729,
+        0.09907417564045679,
+        0,
+        -0.06784349244183388,
+        0.4488926758001941,
+        -0.8910065241883679,
+        0,
+        -0.345720227566209,
+        0.8271552712016296,
+        0.44304817071615055,
+        0,
+        -2521.3392430353856,
+        16.118428414965305,
+        -1923.8569661116846,
+        1
+      ],
+      "label": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+    },
+    "status": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+  },
+  "frames": [
+    {
+      "phase": 8,
+      "before": {
+        "route": "deep-approach:kep-icegiant",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "scrub",
+        "camera": [
+          -2387.204811,
+          51.855717,
+          -1914.622669,
+          -0.079808,
+          0.69628,
+          0.14112,
+          0.699221,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "normalOpticalDepth": 0.055,
+          "normalTransmissionReference": 0.9464851479534838,
+          "centerR": [
+            1.201,
+            2.562
+          ],
+          "radius": 28,
+          "ringWorld": [
+            0.9358818220186048,
+            0.338096913526729,
+            0.09907417564045679,
+            0,
+            -0.06784349244183388,
+            0.4488926758001941,
+            -0.8910065241883679,
+            0,
+            -0.345720227566209,
+            0.8271552712016296,
+            0.44304817071615055,
+            0,
+            -2520.238414544006,
+            16.154556585204528,
+            -1925.544600731383,
+            1
+          ],
+          "label": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+        },
+        "status": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+      },
+      "after": {
+        "route": "deep-approach:kep-icegiant",
+        "mode": "1",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          -2387.204811,
+          51.855717,
+          -1914.622669,
+          -0.079808,
+          0.69628,
+          0.14112,
+          0.699221,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "normalOpticalDepth": 1.65,
+          "normalTransmissionReference": 0.19204990862075413,
+          "centerR": [
+            1.201,
+            2.562
+          ],
+          "radius": 28,
+          "ringWorld": [
+            0.9358818220186048,
+            0.338096913526729,
+            0.09907417564045679,
+            0,
+            -0.06784349244183388,
+            0.4488926758001941,
+            -0.8910065241883679,
+            0,
+            -0.345720227566209,
+            0.8271552712016296,
+            0.44304817071615055,
+            0,
+            -2520.238414544006,
+            16.154556585204528,
+            -1925.544600731383,
+            1
+          ],
+          "label": "虚构 · 窄环弧掩光 / 稠密   τ₀ 1.650 · 单位柱透射 19.2%"
+        },
+        "status": "虚构 · 窄环弧掩光 / 稠密   τ₀ 1.650 · 单位柱透射 19.2%"
+      },
+      "restore": {
+        "route": "deep-approach:kep-icegiant",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          -2387.204811,
+          51.855717,
+          -1914.622669,
+          -0.079808,
+          0.69628,
+          0.14112,
+          0.699221,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "normalOpticalDepth": 0.055,
+          "normalTransmissionReference": 0.9464851479534838,
+          "centerR": [
+            1.201,
+            2.562
+          ],
+          "radius": 28,
+          "ringWorld": [
+            0.9358818220186048,
+            0.338096913526729,
+            0.09907417564045679,
+            0,
+            -0.06784349244183388,
+            0.4488926758001941,
+            -0.8910065241883679,
+            0,
+            -0.345720227566209,
+            0.8271552712016296,
+            0.44304817071615055,
+            0,
+            -2520.238414544006,
+            16.154556585204528,
+            -1925.544600731383,
+            1
+          ],
+          "label": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+        },
+        "status": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+      },
+      "pathA": "01-thin.png",
+      "pathB": "01-dense.png",
+      "flightA": {
+        "position": [
+          -2396.109448452789,
+          45.47812095385855,
+          -1914.759443186209
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -2396.109448452789,
+          45.47812095385855,
+          -1914.759443186209
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "restoredViewportSHA256": "936f9fedbbb838176aea40ce6198dad5397402d227bd3557ae46923575bb51dc",
+      "fixedROI": {
+        "roi": [
+          140,
+          455,
+          480,
+          666
+        ],
+        "pixels": 71740,
+        "beforeMeanLuma": 34.39561,
+        "afterMeanLuma": 42.1329,
+        "lumaDelta": 7.73729,
+        "lumaIncreasedOver12": 5907,
+        "lumaDecreasedOver12": 1,
+        "effect": {
+          "pixelsOver12": 5934,
+          "meanMaxChannelDelta": 8.13509,
+          "maxDelta": 132
+        },
+        "restoration": {
+          "pixelsOver12": 0,
+          "meanMaxChannelDelta": 1e-05,
+          "maxDelta": 1
+        },
+        "beforeRawROIsha256": "25772d6a2c75172a531bd8c6923b9d6efd91224152ac87709fce56384a7a1687",
+        "restoredRawROIsha256": "cb1026cc54b1974ba33f79b6cd0b3ed328b4674ae3396e7312283fdac024d124"
+      },
+      "frontOfGlobe": {
+        "roi": [
+          704,
+          301,
+          794,
+          361
+        ],
+        "pixels": 5400,
+        "beforeMeanLuma": 179.24675,
+        "afterMeanLuma": 176.37089,
+        "lumaDelta": -2.87586,
+        "lumaDecreasedOver8": 720,
+        "effect": {
+          "pixelsOver12": 691,
+          "meanMaxChannelDelta": 3.92815,
+          "maxDelta": 56
+        },
+        "restoration": {
+          "pixelsOver12": 0,
+          "meanMaxChannelDelta": 0.0,
+          "maxDelta": 0
+        }
+      }
+    },
+    {
+      "phase": 32,
+      "before": {
+        "route": "deep-approach:kep-icegiant",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "scrub",
+        "camera": [
+          -2481.950179,
+          24.162503,
+          -1866.197388,
+          -0.041252,
+          0.515345,
+          0.049681,
+          0.854546,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "normalOpticalDepth": 0.055,
+          "normalTransmissionReference": 0.9464851479534838,
+          "centerR": [
+            1.201,
+            2.562
+          ],
+          "radius": 28,
+          "ringWorld": [
+            0.9358818220186048,
+            0.338096913526729,
+            0.09907417564045679,
+            0,
+            -0.06784349244183388,
+            0.4488926758001941,
+            -0.8910065241883679,
+            0,
+            -0.345720227566209,
+            0.8271552712016296,
+            0.44304817071615055,
+            0,
+            -2519.1365080033297,
+            16.19068468933111,
+            -1927.2315314580728,
+            1
+          ],
+          "label": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+        },
+        "status": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+      },
+      "after": {
+        "route": "deep-approach:kep-icegiant",
+        "mode": "1",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          -2481.950179,
+          24.162503,
+          -1866.197388,
+          -0.041252,
+          0.515345,
+          0.049681,
+          0.854546,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "normalOpticalDepth": 1.65,
+          "normalTransmissionReference": 0.19204990862075413,
+          "centerR": [
+            1.201,
+            2.562
+          ],
+          "radius": 28,
+          "ringWorld": [
+            0.9358818220186048,
+            0.338096913526729,
+            0.09907417564045679,
+            0,
+            -0.06784349244183388,
+            0.4488926758001941,
+            -0.8910065241883679,
+            0,
+            -0.345720227566209,
+            0.8271552712016296,
+            0.44304817071615055,
+            0,
+            -2519.1365080033297,
+            16.19068468933111,
+            -1927.2315314580728,
+            1
+          ],
+          "label": "虚构 · 窄环弧掩光 / 稠密   τ₀ 1.650 · 单位柱透射 19.2%"
+        },
+        "status": "虚构 · 窄环弧掩光 / 稠密   τ₀ 1.650 · 单位柱透射 19.2%"
+      },
+      "restore": {
+        "route": "deep-approach:kep-icegiant",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          -2481.950179,
+          24.162503,
+          -1866.197388,
+          -0.041252,
+          0.515345,
+          0.049681,
+          0.854546,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "normalOpticalDepth": 0.055,
+          "normalTransmissionReference": 0.9464851479534838,
+          "centerR": [
+            1.201,
+            2.562
+          ],
+          "radius": 28,
+          "ringWorld": [
+            0.9358818220186048,
+            0.338096913526729,
+            0.09907417564045679,
+            0,
+            -0.06784349244183388,
+            0.4488926758001941,
+            -0.8910065241883679,
+            0,
+            -0.345720227566209,
+            0.8271552712016296,
+            0.44304817071615055,
+            0,
+            -2519.1365080033297,
+            16.19068468933111,
+            -1927.2315314580728,
+            1
+          ],
+          "label": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+        },
+        "status": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+      },
+      "pathA": "02-thin.png",
+      "pathB": "02-dense.png",
+      "flightA": {
+        "position": [
+          -2492.3349205810687,
+          21.530143873430795,
+          -1863.9142236249304
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -2492.3349205810687,
+          21.530143873430795,
+          -1863.9142236249304
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "restoredViewportSHA256": "4b978f762efa3368d07af07f74cfcd865b172a8095d0f5368576bee4fbae8816",
+      "fixedROI": {
+        "roi": [
+          835,
+          620,
+          1095,
+          820
+        ],
+        "pixels": 52000,
+        "beforeMeanLuma": 88.08997,
+        "afterMeanLuma": 94.39724,
+        "lumaDelta": 6.30727,
+        "lumaIncreasedOver12": 4697,
+        "lumaDecreasedOver12": 95,
+        "effect": {
+          "pixelsOver12": 4820,
+          "meanMaxChannelDelta": 7.27725,
+          "maxDelta": 117
+        },
+        "restoration": {
+          "pixelsOver12": 0,
+          "meanMaxChannelDelta": 0.0,
+          "maxDelta": 0
+        },
+        "beforeRawROIsha256": "4d8ac0daffdc0cf9a39af2b9c64f003b2ede1147b900e1502f678e4ac7b1f844",
+        "restoredRawROIsha256": "4d8ac0daffdc0cf9a39af2b9c64f003b2ede1147b900e1502f678e4ac7b1f844"
+      }
+    },
+    {
+      "phase": 59,
+      "before": {
+        "route": "deep-approach:kep-icegiant",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "scrub",
+        "camera": [
+          -2572.04027,
+          29.814742,
+          -1874.349428,
+          0.01733,
+          -0.127842,
+          -0.127527,
+          0.983409,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "normalOpticalDepth": 0.055,
+          "normalTransmissionReference": 0.9464851479534838,
+          "centerR": [
+            1.201,
+            2.562
+          ],
+          "radius": 28,
+          "ringWorld": [
+            0.9358818220186048,
+            0.338096913526729,
+            0.09907417564045679,
+            0,
+            -0.06784349244183388,
+            0.4488926758001941,
+            -0.8910065241883679,
+            0,
+            -0.345720227566209,
+            0.8271552712016296,
+            0.44304817071615055,
+            0,
+            -2517.863568609502,
+            16.23237641913225,
+            -1929.1773737350625,
+            1
+          ],
+          "label": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+        },
+        "status": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+      },
+      "after": {
+        "route": "deep-approach:kep-icegiant",
+        "mode": "1",
+        "phase": "0.59000",
+        "active": "compare",
+        "camera": [
+          -2572.04027,
+          29.814742,
+          -1874.349428,
+          0.01733,
+          -0.127842,
+          -0.127527,
+          0.983409,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "normalOpticalDepth": 1.65,
+          "normalTransmissionReference": 0.19204990862075413,
+          "centerR": [
+            1.201,
+            2.562
+          ],
+          "radius": 28,
+          "ringWorld": [
+            0.9358818220186048,
+            0.338096913526729,
+            0.09907417564045679,
+            0,
+            -0.06784349244183388,
+            0.4488926758001941,
+            -0.8910065241883679,
+            0,
+            -0.345720227566209,
+            0.8271552712016296,
+            0.44304817071615055,
+            0,
+            -2517.863568609502,
+            16.23237641913225,
+            -1929.1773737350625,
+            1
+          ],
+          "label": "虚构 · 窄环弧掩光 / 稠密   τ₀ 1.650 · 单位柱透射 19.2%"
+        },
+        "status": "虚构 · 窄环弧掩光 / 稠密   τ₀ 1.650 · 单位柱透射 19.2%"
+      },
+      "restore": {
+        "route": "deep-approach:kep-icegiant",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "compare",
+        "camera": [
+          -2572.04027,
+          29.814742,
+          -1874.349428,
+          0.01733,
+          -0.127842,
+          -0.127527,
+          0.983409,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "normalOpticalDepth": 0.055,
+          "normalTransmissionReference": 0.9464851479534838,
+          "centerR": [
+            1.201,
+            2.562
+          ],
+          "radius": 28,
+          "ringWorld": [
+            0.9358818220186048,
+            0.338096913526729,
+            0.09907417564045679,
+            0,
+            -0.06784349244183388,
+            0.4488926758001941,
+            -0.8910065241883679,
+            0,
+            -0.345720227566209,
+            0.8271552712016296,
+            0.44304817071615055,
+            0,
+            -2517.863568609502,
+            16.23237641913225,
+            -1929.1773737350625,
+            1
+          ],
+          "label": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+        },
+        "status": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+      },
+      "pathA": "03-thin.png",
+      "pathB": "03-dense.png",
+      "flightA": {
+        "position": [
+          -2577.9127706719523,
+          31.033939586557857,
+          -1883.5152497180165
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -2577.9127706719523,
+          31.033939586557857,
+          -1883.5152497180165
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "restoredViewportSHA256": "4da7a2bda8916c3b47bfe01f8c759050a2920b5ee75582e897a6c556f5573adc",
+      "fixedROI": {
+        "roi": [
+          904,
+          484,
+          1060,
+          824
+        ],
+        "pixels": 53040,
+        "beforeMeanLuma": 3.24152,
+        "afterMeanLuma": 14.85568,
+        "lumaDelta": 11.61416,
+        "lumaIncreasedOver12": 14439,
+        "lumaDecreasedOver12": 0,
+        "effect": {
+          "pixelsOver12": 14691,
+          "meanMaxChannelDelta": 15.28822,
+          "maxDelta": 79
+        },
+        "restoration": {
+          "pixelsOver12": 0,
+          "meanMaxChannelDelta": 0.0,
+          "maxDelta": 0
+        },
+        "beforeRawROIsha256": "5e708192d71a17f518a6eb235491fac5f99e1691fa0999a608b36aa7738ae688",
+        "restoredRawROIsha256": "5e708192d71a17f518a6eb235491fac5f99e1691fa0999a608b36aa7738ae688"
+      }
+    },
+    {
+      "phase": 86,
+      "before": {
+        "route": "deep-approach:kep-icegiant",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "scrub",
+        "camera": [
+          -2573.126245,
+          61.82429,
+          -1963.650795,
+          -0.055859,
+          -0.730995,
+          -0.136944,
+          0.666162,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "normalOpticalDepth": 0.055,
+          "normalTransmissionReference": 0.9464851479534838,
+          "centerR": [
+            1.201,
+            2.562
+          ],
+          "radius": 28,
+          "ringWorld": [
+            0.9358818220186048,
+            0.338096913526729,
+            0.09907417564045679,
+            0,
+            -0.06784349244183388,
+            0.4488926758001941,
+            -0.8910065241883679,
+            0,
+            -0.345720227566209,
+            0.8271552712016296,
+            0.44304817071615055,
+            0,
+            -2516.58588011564,
+            16.27417640006801,
+            -1931.127331405619,
+            1
+          ],
+          "label": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+        },
+        "status": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+      },
+      "after": {
+        "route": "deep-approach:kep-icegiant",
+        "mode": "1",
+        "phase": "0.86000",
+        "active": "compare",
+        "camera": [
+          -2573.126245,
+          61.82429,
+          -1963.650795,
+          -0.055859,
+          -0.730995,
+          -0.136944,
+          0.666162,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "normalOpticalDepth": 1.65,
+          "normalTransmissionReference": 0.19204990862075413,
+          "centerR": [
+            1.201,
+            2.562
+          ],
+          "radius": 28,
+          "ringWorld": [
+            0.9358818220186048,
+            0.338096913526729,
+            0.09907417564045679,
+            0,
+            -0.06784349244183388,
+            0.4488926758001941,
+            -0.8910065241883679,
+            0,
+            -0.345720227566209,
+            0.8271552712016296,
+            0.44304817071615055,
+            0,
+            -2516.58588011564,
+            16.27417640006801,
+            -1931.127331405619,
+            1
+          ],
+          "label": "虚构 · 窄环弧掩光 / 稠密   τ₀ 1.650 · 单位柱透射 19.2%"
+        },
+        "status": "虚构 · 窄环弧掩光 / 稠密   τ₀ 1.650 · 单位柱透射 19.2%"
+      },
+      "restore": {
+        "route": "deep-approach:kep-icegiant",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "compare",
+        "camera": [
+          -2573.126245,
+          61.82429,
+          -1963.650795,
+          -0.055859,
+          -0.730995,
+          -0.136944,
+          0.666162,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "normalOpticalDepth": 0.055,
+          "normalTransmissionReference": 0.9464851479534838,
+          "centerR": [
+            1.201,
+            2.562
+          ],
+          "radius": 28,
+          "ringWorld": [
+            0.9358818220186048,
+            0.338096913526729,
+            0.09907417564045679,
+            0,
+            -0.06784349244183388,
+            0.4488926758001941,
+            -0.8910065241883679,
+            0,
+            -0.345720227566209,
+            0.8271552712016296,
+            0.44304817071615055,
+            0,
+            -2516.58588011564,
+            16.27417640006801,
+            -1931.127331405619,
+            1
+          ],
+          "label": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+        },
+        "status": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+      },
+      "pathA": "04-thin.png",
+      "pathB": "04-dense.png",
+      "flightA": {
+        "position": [
+          -2563.028207706743,
+          61.49997710705187,
+          -1967.8827527353867
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -2563.028207706743,
+          61.49997710705187,
+          -1967.8827527353867
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "restoredViewportSHA256": "3d5b760c91ac7354c704a8ea83fc2644607ffbd911abf6fa3b87fb683ffb5b6c",
+      "fixedROI": {
+        "roi": [
+          714,
+          466,
+          1032,
+          773
+        ],
+        "pixels": 97626,
+        "beforeMeanLuma": 38.11124,
+        "afterMeanLuma": 49.2554,
+        "lumaDelta": 11.14417,
+        "lumaIncreasedOver12": 13162,
+        "lumaDecreasedOver12": 0,
+        "effect": {
+          "pixelsOver12": 13202,
+          "meanMaxChannelDelta": 11.59626,
+          "maxDelta": 138
+        },
+        "restoration": {
+          "pixelsOver12": 0,
+          "meanMaxChannelDelta": 0.0,
+          "maxDelta": 0
+        },
+        "beforeRawROIsha256": "c5229b81debb7fd420aa069f70cea7cc34dbdbae7700d47bf0e77175e0ca0969",
+        "restoredRawROIsha256": "c5229b81debb7fd420aa069f70cea7cc34dbdbae7700d47bf0e77175e0ca0969"
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:kep-icegiant",
+    "mode": "0",
+    "phase": "0.86000",
+    "active": "compare",
+    "camera": [
+      -2573.126245,
+      61.82429,
+      -1963.650795,
+      -0.055859,
+      -0.730995,
+      -0.136944,
+      0.666162,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "normalOpticalDepth": 0.055,
+      "normalTransmissionReference": 0.9464851479534838,
+      "centerR": [
+        1.201,
+        2.562
+      ],
+      "radius": 28,
+      "ringWorld": [
+        0.9358818220186048,
+        0.338096913526729,
+        0.09907417564045679,
+        0,
+        -0.06784349244183388,
+        0.4488926758001941,
+        -0.8910065241883679,
+        0,
+        -0.345720227566209,
+        0.8271552712016296,
+        0.44304817071615055,
+        0,
+        -2516.58588011564,
+        16.27417640006801,
+        -1931.127331405619,
+        1
+      ],
+      "label": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+    },
+    "status": "虚构 · 窄环弧掩光 / 稀薄   τ₀ 0.055 · 单位柱透射 94.6%"
+  },
+  "flight0": {
+    "sys": "kepler-oceanica",
+    "id": "kep-icegiant",
+    "active": true,
+    "flight": {
+      "position": [
+        -2563.028207706743,
+        61.49997710705187,
+        -1967.8827527353867
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "kepler-oceanica",
+    "id": "kep-icegiant",
+    "active": true,
+    "flight": {
+      "position": [
+        -2558.7327933198776,
+        62.19376079327958,
+        -1970.9990302989802
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "kepler-oceanica",
+    "id": "kep-icegiant",
+    "active": false,
+    "flight": {
+      "position": [
+        -2554.083404679316,
+        62.86570063827047,
+        -1974.1865468837566
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "kepler-oceanica",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        -2551.616228662018,
+        63.179139654212634,
+        -1976.0505965742045
+      ],
+      "velocity": [
+        14.087467886181772,
+        2.1740235379213493,
+        -7.522421128573659
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.87455",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "kep-gas",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.87455",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": [],
+  "environment": {
+    "engine": "headless Chromium, SwiftShader",
+    "viewport": [
+      1600,
+      900
+    ],
+    "deviceScaleFactor": 1,
+    "sourceCommit": "c655b0a527a2172270b8eb7d64ae10bf86494b7f5fa0f9240bfcb647242ad721",
+    "build": "8d12dcdd80e536f84c36b07a6cb5c0ec23e5a754b6a516d92fccb02045145b15",
+    "method": "Real G catalog and player buttons; no game state injected. Telemetry is read-only. For each pose A → B → A, unrelated motion/time parked. Raw pixel metrics use sRGB 8-bit R/G/B, luma is display-code Y′ (0.2126R+0.7152G+0.0722B), not calibrated photometry. ROI origin is top-left, end exclusive."
+  },
+  "movementU": {
+    "scripted": 5.3519254863575485,
+    "afterManualControl": 3.10803519373662
+  }
+}

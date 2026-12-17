@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "kep-icegiant",
+  "sourceCommit": "c655b0a527a2172270b8eb7d64ae10bf86494b7f5fa0f9240bfcb647242ad721",
+  "build": "8d12dcdd80e536f84c36b07a6cb5c0ec23e5a754b6a516d92fccb02045145b15",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "71d8da1c4c0b3fcb44bf9431efe723cefe22d17a91b27d55a6396677ad2d2f2f"
+    }
+  },
+  "routes": {
+    "deep-approach:kep-icegiant": {
+      "kind": "flight-scene",
+      "entry": "Explore → Kepler Oceanica → G 目录 → 极光海王冰巨星 → G 打开主景；初始 τ₀ 0.055，焦点到对照按钮。",
+      "exit": "Esc 离开巡飞，activeDiveActive=false；按 W 手动接管有位置变化。",
+      "reset": "4 个巡飞机位都用 G 关闭和重开，恢复稀薄模式 0；另实测 A→B→A 复位对照。",
+      "neighbor": "接管后从同星系目录选 kep-gas；锁定邻居，冰巨星对照面板与读值消失。",
+      "focus": "G 打开后焦点 compare；Esc 后为 explore-canvas，可直接驾驶。",
+      "change": {
+        "action": "固定巡飞 8% 机位，按切换实景对照：将窄环弧 τ₀ 从 0.055 增至 1.65；亮云前固定框 (704,301)–(794,361) 的 8 位屏幕亮度均值",
+        "channel": "main-renderer",
+        "before": 179.24675,
+        "after": 176.37089
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "cc1a4d3a4ace7b847fbf75bb5a8025255f16d91aa30a42586314b5e84d6b988a"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-thin.png",
+      "sha256": "67fa692755fa0708e21fbaae359cf1759f0faa3e41f1c7dae9de9076a2587590",
+      "caption": "巡飞 8% · 掩过亮云 · 稀薄环弧：τ₀ = 0.055",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:kep-icegiant",
+      "build": "8d12dcdd80e536f84c36b07a6cb5c0ec23e5a754b6a516d92fccb02045145b15",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "01-dense.png",
+      "sha256": "a4e52e3a37bcd26d2546b07ff0ded1e37e95baf6112214c4ff1264c4e2a2bd07",
+      "caption": "巡飞 8% · 掩过亮云 · 稠密环弧：τ₀ = 1.65",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:kep-icegiant",
+      "build": "8d12dcdd80e536f84c36b07a6cb5c0ec23e5a754b6a516d92fccb02045145b15",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "02-thin.png",
+      "sha256": "be48bbe5561407cfd2dc35e329da77b11158e86a4a72df1717544ce71ccd58c7",
+      "caption": "巡飞 32% · 掠近晨昏线 · 稀薄环弧：τ₀ = 0.055",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:kep-icegiant",
+      "build": "8d12dcdd80e536f84c36b07a6cb5c0ec23e5a754b6a516d92fccb02045145b15",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "02-dense.png",
+      "sha256": "93a4f76327ffc87cb3890725b96cb1b695b647d868f60558063bc31efa526bb8",
+      "caption": "巡飞 32% · 掠近晨昏线 · 稠密环弧：τ₀ = 1.65",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:kep-icegiant",
+      "build": "8d12dcdd80e536f84c36b07a6cb5c0ec23e5a754b6a516d92fccb02045145b15",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "03-thin.png",
+      "sha256": "592df035f82a186c6cfaeb21f2e3c3567f90d8ba57722c063ccee7110c53c70d",
+      "caption": "巡飞 59% · 进入暗侧 · 稀薄环弧：τ₀ = 0.055",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:kep-icegiant",
+      "build": "8d12dcdd80e536f84c36b07a6cb5c0ec23e5a754b6a516d92fccb02045145b15",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "03-dense.png",
+      "sha256": "38ada8bd721a898db58c66f35bd50a7a64396b5b896746100942df333ccd64c0",
+      "caption": "巡飞 59% · 进入暗侧 · 稠密环弧：τ₀ = 1.65",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:kep-icegiant",
+      "build": "8d12dcdd80e536f84c36b07a6cb5c0ec23e5a754b6a516d92fccb02045145b15",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "04-thin.png",
+      "sha256": "b01a15e61eae680dbdefcecd9ccb49d71234b72b2b75407e5934ea80dc4d793a",
+      "caption": "巡飞 86% · 弧端回望 · 稀薄环弧：τ₀ = 0.055",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:kep-icegiant",
+      "build": "8d12dcdd80e536f84c36b07a6cb5c0ec23e5a754b6a516d92fccb02045145b15",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "04-dense.png",
+      "sha256": "7037a89d27fd2803e9f2383d3894dd0a1b9cbb13c3b14e5bb04bf40138243730",
+      "caption": "巡飞 86% · 弧端回望 · 稠密环弧：τ₀ = 1.65",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:kep-icegiant",
+      "build": "8d12dcdd80e536f84c36b07a6cb5c0ec23e5a754b6a516d92fccb02045145b15",
+      "viewport": [
+        1600,
+        900
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "00ce2d517d00041490f8857ac94013109728711a182ffe3520d0aaf242859222"
+  }
+}
