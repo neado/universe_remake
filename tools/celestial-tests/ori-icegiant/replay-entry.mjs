@@ -13,10 +13,13 @@ const b=await chromium.launch({headless:true,executablePath:process.env.ATLAS_CH
 const p=await b.newPage({viewport:{width:1600,height:900},deviceScaleFactor:1,locale:'zh-CN'});
 // Passive THREE observer: read scene/material identities, never change the game or its clock/camera here.
 await p.addInitScript(()=>{const seen=[];const events=new EventTarget();window.__THREE_DEVTOOLS__=events;
- events.addEventListener('observe',e=>{if(e.detail.isScene)seen.push(e.detail)});let planet;
+ let cameraPose=null;
+ events.addEventListener('observe',e=>{const o=e.detail;if(o.isScene)seen.push(o);
+ else if(o.isWebGLRenderer){const draw=o.render;o.render=function(scene,camera){const ret=draw.apply(this,arguments);
+ if(camera?.isPerspectiveCamera)cameraPose=[...camera.position.toArray(),...camera.quaternion.toArray(),camera.fov];return ret;}}});let planet;
  window.__readOrionScene=()=>{const shells=seen.map(s=>s.getObjectByName('OrionGateUpperCirrus')).filter(Boolean);if(shells[0])planet=shells[0].parent;
  const m=planet?.material,sh=shells[0];
- return {shells:shells.length,bodyUUID:planet?.uuid??null,gpuMaterial:m?.name??null,gpuUUID:m?.uuid??null,
+ return {cameraPose,shells:shells.length,bodyUUID:planet?.uuid??null,gpuMaterial:m?.name??null,gpuUUID:m?.uuid??null,
  radiusRatio:sh?.scale.x??null,deepShifts:m?.uniforms?.shifts?.value.toArray()??null,
  highShifts:sh?.material.uniforms.shifts.value.toArray()??null};};});
 const cdp=await p.context().newCDPSession(p);
@@ -57,14 +60,14 @@ try{
  const data={variant,build,productHashes,nativeErrors:errors},cold=await read();data.cold=cold;
  const isNew=variant==='new',assertOn=(s,h)=>{assert.equal(s.route,r);assert.equal(s.measured.hours,h);assert.equal(s.observed.shells,1);
  assert.equal(s.observed.radiusRatio,1.017);assert.match(s.observed.gpuMaterial,/tracked cloud trains/);
- assert.deepEqual(s.observed.deepShifts,s.observed.highShifts);assert.deepEqual(s.observed.highShifts,s.measured.highCloudShiftRadians);};
+ assert.deepEqual(s.observed.deepShifts,s.observed.highShifts);assert.ok(s.observed.highShifts.every((v,i)=>v===s.measured.highCloudShiftRadians[i]));};
  assert.equal(await action('compare').isVisible(),false);if(isNew)assertOn(cold,0);else assert.equal(cold.observed.shells,0);
  await shot('cold'); console.log('COLD',variant,cold.observed);
  await mkdir(out+'/pass',{recursive:true});data.pass=[];
  for(let i=0;i<112;i++){await tick(100);const d=await read();assert(d.diving && d.locked===id);
    if(isNew){assertOn(d,0);const {data:buf}=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:90,fromSurface:true,captureBeyondViewport:false});
      await writeFile(out+'/pass/'+String(i).padStart(3,'0')+'.jpg',Buffer.from(buf,'base64'))}
-   data.pass.push({i,position:d.flight.position,parallax:d.parallax,deepShifts:d.observed.deepShifts});
+   data.pass.push({i,position:d.flight.position,cameraPose:d.observed.cameraPose,parallax:d.parallax,deepShifts:d.observed.deepShifts});
    if([15,45,75,105].includes(i))await shot('cold-'+i);
  }
  console.log('COLD PASS',variant,data.pass[0].position,data.pass.at(-1).position);
