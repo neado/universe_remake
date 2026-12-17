@@ -1,0 +1,248 @@
+{
+  "route": "deep-approach:ori-comet",
+  "viewport": [
+    1060,
+    696
+  ],
+  "operations": "Player T ×3 pauses orbital motion; stock G guide, native G, mouse on native camera slider; deterministic browser clock and identical native control sequence.",
+  "views": {
+    "old": {
+      "sha256": "be200153ba9ebd71cd23c4e3d057c7cd84e1bb254bb017768c42e00b911ca3f8",
+      "captures": [
+        {
+          "stage": "entry",
+          "file": "matched/old-entry.png",
+          "pose": [
+            -1078.731951,
+            56.385907,
+            988.799118,
+            -0.120998,
+            0.639414,
+            0.102844,
+            0.752284,
+            40
+          ],
+          "phase": "0.16000",
+          "readout": {
+            "mode": 0,
+            "id": "ori-comet",
+            "channel": "main-renderer",
+            "pitchKm": 518.4,
+            "sampleVertex": 2128,
+            "vertexLocal": [
+              0.42695,
+              1.00352,
+              2.34446
+            ],
+            "vertexRadius": 2.5857,
+            "grains": 1750,
+            "label": "旋喷尘壳 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+          },
+          "held": "true",
+          "route": "deep-approach:ori-comet",
+          "sha256": "785fb967601b9f83862b11db0cac1664f687c6944c4bfa12d741a461c5707163",
+          "viewport": [
+            1060,
+            696
+          ]
+        },
+        {
+          "stage": "structure",
+          "file": "matched/old-structure.png",
+          "pose": [
+            -1134.288902,
+            54.73167,
+            958.072705,
+            -0.172236,
+            0.754791,
+            0.218898,
+            0.593893,
+            40
+          ],
+          "phase": "0.32000",
+          "readout": {
+            "mode": 0,
+            "id": "ori-comet",
+            "channel": "main-renderer",
+            "pitchKm": 518.4,
+            "sampleVertex": 2128,
+            "vertexLocal": [
+              0.42695,
+              1.00352,
+              2.34446
+            ],
+            "vertexRadius": 2.5857,
+            "grains": 1750,
+            "label": "旋喷尘壳 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+          },
+          "held": "true",
+          "route": "deep-approach:ori-comet",
+          "sha256": "77cc0b994a32b4f3b486952f5f852f36327b4ca70404856b322e7034fed21a72",
+          "viewport": [
+            1060,
+            696
+          ]
+        },
+        {
+          "stage": "near",
+          "file": "matched/old-near.png",
+          "pose": [
+            -1160.29613,
+            38.518981,
+            942.554771,
+            -0.081641,
+            0.90502,
+            0.202354,
+            0.365138,
+            40
+          ],
+          "phase": "0.49000",
+          "readout": {
+            "mode": 0,
+            "id": "ori-comet",
+            "channel": "main-renderer",
+            "pitchKm": 518.4,
+            "sampleVertex": 2128,
+            "vertexLocal": [
+              0.42695,
+              1.00352,
+              2.34446
+            ],
+            "vertexRadius": 2.5857,
+            "grains": 1750,
+            "label": "旋喷尘壳 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+          },
+          "held": "true",
+          "route": "deep-approach:ori-comet",
+          "sha256": "586df7f1a5bc044500f2bc4ca7bce4481ab004e986046603260da91c34cb2894",
+          "viewport": [
+            1060,
+            696
+          ]
+        }
+      ]
+    },
+    "new": {
+      "sha256": "1414aaf1e366d40244e9d7ecb29a8361e9494972e28525b6edeab61d507f8033",
+      "captures": [
+        {
+          "stage": "entry",
+          "file": "matched/new-entry.png",
+          "pose": [
+            -1078.731951,
+            56.385907,
+            988.799118,
+            -0.120998,
+            0.639414,
+            0.102844,
+            0.752284,
+            40
+          ],
+          "phase": "0.16000",
+          "readout": {
+            "mode": 0,
+            "id": "ori-comet",
+            "channel": "main-renderer",
+            "pitchKm": 518.4,
+            "sampleVertex": 1696,
+            "vertexLocal": [
+              -2.16129,
+              2.5296,
+              0.31526
+            ],
+            "vertexRadius": 3.34207,
+            "grains": 7150,
+            "vents": 3,
+            "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+          },
+          "held": "true",
+          "route": "deep-approach:ori-comet",
+          "sha256": "ea7a893e88d4af7f09505736a3b38197c9c74a6e11c95f7c616e247588c3d9a6",
+          "viewport": [
+            1060,
+            696
+          ]
+        },
+        {
+          "stage": "structure",
+          "file": "matched/new-structure.png",
+          "pose": [
+            -1134.288902,
+            54.73167,
+            958.072705,
+            -0.172236,
+            0.754791,
+            0.218898,
+            0.593893,
+            40
+          ],
+          "phase": "0.32000",
+          "readout": {
+            "mode": 0,
+            "id": "ori-comet",
+            "channel": "main-renderer",
+            "pitchKm": 518.4,
+            "sampleVertex": 1696,
+            "vertexLocal": [
+              -2.16129,
+              2.5296,
+              0.31526
+            ],
+            "vertexRadius": 3.34207,
+            "grains": 7150,
+            "vents": 3,
+            "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+          },
+          "held": "true",
+          "route": "deep-approach:ori-comet",
+          "sha256": "93b42fbf0e555823f7a42ebe51db920084802061508aa82a6a4b1f3d9ec0b154",
+          "viewport": [
+            1060,
+            696
+          ]
+        },
+        {
+          "stage": "near",
+          "file": "matched/new-near.png",
+          "pose": [
+            -1160.29613,
+            38.518981,
+            942.554771,
+            -0.081641,
+            0.90502,
+            0.202354,
+            0.365138,
+            40
+          ],
+          "phase": "0.49000",
+          "readout": {
+            "mode": 0,
+            "id": "ori-comet",
+            "channel": "main-renderer",
+            "pitchKm": 518.4,
+            "sampleVertex": 1696,
+            "vertexLocal": [
+              -2.16129,
+              2.5296,
+              0.31526
+            ],
+            "vertexRadius": 3.34207,
+            "grains": 7150,
+            "vents": 3,
+            "label": "局部活动喷口 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+          },
+          "held": "true",
+          "route": "deep-approach:ori-comet",
+          "sha256": "bdab07cf8430b50210cff1412e1fbac3a46377639e6ab4e072f2c762842fe6ca",
+          "viewport": [
+            1060,
+            696
+          ]
+        }
+      ]
+    }
+  },
+  "oldBuild": "3794d08728d153ad3f3effd3ad44bb9a93e7d9fdbd79048ef2f919375c816674",
+  "newBuild": "9d1f86f2ef662b9df4a89c57a73ae09ee7fc606a9a9cc888af08aa024456197e",
+  "exposure": "Both untouched game renderers initialize toneMappingExposure=1.0; no session preset or exposure control touched. The fixed browser clock is for these six plates only."
+}

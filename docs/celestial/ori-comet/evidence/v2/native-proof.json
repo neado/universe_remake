@@ -23,11 +23,11 @@
       "focus": "启动后 compare 获得焦点，按钮退出与 Esc 接管后均为原游戏 CANVAS。",
       "report": {
         "file": "report/measurements.json",
-        "sha256": "cbe2b25940ae819148b60d38253e0de6efbd35cdc4a8bb63af3317ad7b3c7e7e"
+        "sha256": "66c2f325874ea9e6c6cf23e8668f57068cc608b68bccc455b87295497916d8b2"
       },
       "change": {
         "channel": "main-renderer",
-        "action": "固定同一巡飞机位，点击切换实景对照，三维尘壳增宽；相同粒龄的几何顶点半径（压缩局部场景单位）。",
+        "action": "固定同一原生机位，玩家按“切换实景对照”改变喷速和真实尘幕三维顶点，并恢复；单位为彗核局部压缩场景单位。",
         "before": 3.34207,
         "after": 5.29795
       }

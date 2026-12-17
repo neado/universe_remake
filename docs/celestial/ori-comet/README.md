@@ -11,4 +11,4 @@
 **最新候选证据：** [完整游戏八张原图、同机位对照、源提交与双冻结产物](evidence/README.md) · [带图注总览](evidence/contact-sheet.jpg)。本目标已完成隔离完整游戏内实测与文件校验，**仍待协调员独立复跑、正式接线并验收**。
 
 ## #55 美术返工：局部活动喷口替换完整规则尘环
-原验收记录及原认领保留。二版让三个活动源在有限角域内喷出粉尘，沿流向展扇为三维不连贯尘幕，并与原飞行双尾区分。喷速对照移动真实顶点；颜色与亮度不代替几何变化。ESA/Rosetta 的 [67P 活动形态分类](https://www.esa.int/media/guide-to-comet-activity) 与 [OSIRIS 喷流细结构](https://blogs.esa.int/rosetta/2015/01/16/fine-structure-in-the-comets-jets/) 仅作形态类比，不移植该彗星实测值或照片。该虚构目标仍需在协调员正式接线后独立重放；参见下方独立证据索引（如尚不存在，即为待交付）。
+原验收记录及原认领保留。二版让三个活动源在有限角域内喷出粉尘，沿流向展扇为三维不连贯尘幕，并与原飞行双尾区分。喷速对照移动真实顶点；颜色与亮度不代替几何变化。ESA/Rosetta 的 [67P 活动形态分类](https://www.esa.int/media/guide-to-comet-activity) 与 [OSIRIS 喷流细结构](https://blogs.esa.int/rosetta/2015/01/16/fine-structure-in-the-comets-jets/) 仅作形态类比，不移植该彗星实测值或照片。该虚构目标仍需在协调员正式接线后独立重放；[二版独立实测索引](evidence/v2/README.md) · [旧/新三机位对照总览](evidence/v2/matched/paired-sheet.jpg) · [连续原生飞行](evidence/v2/flythrough.mp4)。上一级 evidence 为保留不动的首版记录。

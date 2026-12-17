@@ -1,5 +1,5 @@
 {
-  "scope": "Native Explore main renderer, virtual coordinator wiring in isolated full build; not live development",
+  "scope": "Isolated integration using exact development tree 4f732aed371798d7c6f10759e11b07b26a3fae9623aab4db795ee92bb047d303 and original-claim target source d7ac4c0540340f97f271fe7dd0fa579cd5721d57a24c221c1cb8c9513fa4e3aa; not a released development feature.",
   "pixelCoords": "x0,y0 inclusive; x1,y1 exclusive, from upper-left of uncropped 1060x696 PNG; excludes native HUD",
   "fixedROI": [
     110,
@@ -115,5 +115,21 @@
   "restoreControl": {
     "file": "report/control-restored.png",
     "sha256": "6fea00a9e97ddb667ef59b897a1ddf76dacb791fceb20bf8f6f525bd493d2a87"
-  }
+  },
+  "pairedViews": {
+    "file": "matched/comparison.json",
+    "sha256": "8c11b6a97274722eb0e709cb710ce484e55a4480c0e373d3cac4f66f109e3742"
+  },
+  "continuousFlight": {
+    "file": "report/continuous-flight.json",
+    "sha256": "2316655efdea11370f9f9ed66eb7bb2db0228f1372159e40bdc760672ec6f3bc"
+  },
+  "video": {
+    "file": "flythrough.mp4",
+    "sha256": "b8ecd70ce572cf3afc7ab8084b56094705cb8dee545997969db8bd7867561086"
+  },
+  "movementAfterControlWorldUnits": 2.679362860681225,
+  "latestDevelopmentBase": "4f732aed371798d7c6f10759e11b07b26a3fae9623aab4db795ee92bb047d303",
+  "targetSourceCommit": "d7ac4c0540340f97f271fe7dd0fa579cd5721d57a24c221c1cb8c9513fa4e3aa",
+  "geometryRestoredExactly": true
 }
