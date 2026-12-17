@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
@@ -15,6 +15,8 @@ const cases = {'ori-ice':['ancient-gate','ori-moon',[8,32,59,86]]};
 const buildRoot=resolve(process.argv[2] || process.cwd());
 const saveRoot=resolve(process.argv[3] || 'native-flight-captures');
 
+const {createHash}=await import('node:crypto');
+const productSHA=createHash('sha256').update(await readFile(resolve(buildRoot,'dist/explore/atlas-explore.html'))).digest('hex');
 const issues=[];
 const b = await launch();
 async function run(id) {
@@ -68,8 +70,16 @@ async function run(id) {
   entryUrl.searchParams.set('system',sys);
   await p.goto(entryUrl.href,{waitUntil:'domcontentloaded'});
   await p.waitForFunction(()=>Boolean(window.__ATLAS_EXPLORE__)&&document.querySelector('#atlas-boot-veil')?.classList.contains('is-done'),null,{timeout:120000,polling:250});
+  if(process.env.ORI_MATCH_EPOCH){
+    // The game exposes its own orbital-time control. Prepare identical catalog
+    // epoch for cross-build art references only. Do not use this as route proof.
+    for(let j=0;j<4 && (await p.evaluate(()=>window.__ATLAS_EXPLORE__.getStatus().timeScale))!==0;j++) await p.keyboard.press('t');
+    const st=await p.evaluate(()=>{const api=window.__ATLAS_EXPLORE__;return api.loadSystemImmediate("ancient-gate")});
+    assert.equal(st.timeScale,0);await p.waitForTimeout(900);
+  }
   await select(id);
   await selector('launch').waitFor();
+  const defaultOnArrival=await read();assert.equal(Number(defaultOnArrival.mode),0);assert(defaultOnArrival.measured?.plates>0,'default needs physical model before pressing G');
   assert.equal((await scene()).active,true);
   await p.keyboard.press('g');
   await selector('compare').waitFor();
@@ -79,6 +89,27 @@ async function run(id) {
   assert(await selector('instrument').isHidden());
   assert.equal(Number(entry.mode),0);
   const frames=[];
+  // Old comparison is a separate frozen product: same HUD, trajectory,
+  // viewport, and preset, with the original physical ice pack restored.
+  if(process.env.ORI_OLD_REFERENCE){
+    const comp=[];for(const phase of phases){await setPhase(phase);const state=await read();await shot('old-'+phase);const status=await p.evaluate(()=>window.__ATLAS_EXPLORE__.getStatus());comp.push({phase,camera:state.camera,mode:state.mode,route:state.route,quality:status.qualityMode,timeScale:status.timeScale,productSHA});}
+    await writeFile(out+'/matched-old.json',JSON.stringify(comp,null,2));return;
+  }
+  if(process.env.ORI_CONTINUOUS){
+    await setPhase(35);
+    const client=await p.context().newCDPSession(p);const samples=[];
+    await mkdir(out+'/sequence',{recursive:true});
+    const writes=[];
+    client.on('Page.screencastFrame',e=>{const k=samples.length;samples.push({file:'f'+k+'.jpg',t:e.metadata.timestamp});writes.push(writeFile(out+'/sequence/f'+k+'.jpg',Buffer.from(e.data,'base64')));void client.send('Page.screencastFrameAck',{sessionId:e.sessionId}).catch(()=>{});});
+    await client.send('Page.startScreencast',{format:'jpeg',quality:84,maxWidth:1120,maxHeight:630,everyNthFrame:1});
+    await selector('hold').click();const v0=await scene();const first=await read();
+    await p.waitForFunction(()=>Number(document.querySelector('[data-native-flight]').dataset.phase)>.49,null,{polling:150,timeout:140000});
+    const v1=await scene(),last=await read();await client.send('Page.stopScreencast');await Promise.all(writes);
+    const abs=out+'/sequence/';const concat=samples.map((z,i)=>"file '"+abs+z.file+"'\n"+"duration "+(i+1<samples.length?Math.max(.001,samples[i+1].t-z.t):.04)).join('\n');
+    await writeFile(out+'/concat.txt',concat+"\n");
+    assert(samples.length>=8&&v0.active&&v1.active);
+    await writeFile(out+'/continuous.json',JSON.stringify({samples,first,last,v0,v1,errors,defaultOnArrival,productSHA},null,2));return;
+  }
   for (const phase of phases) {
    await setPhase(phase);
    const poseA=await scene(), before=await read();
@@ -143,7 +174,7 @@ async function run(id) {
   const nonTarget=await read();
   assert(!nonTarget.route && nonTarget.status==='hidden');
   assert.equal(errors.length,0,errors.join('\n'));
-  const result={id,sys,entry,frames,reset,flight0,flight1,manual0,manual1,manualKey,autoDisplacement,manualDisplacement:motion(manual0,manual1),exit,neighbor,nonTarget,errors};
+  const result={id,sys,defaultOnArrival,productSHA,entry,frames,reset,flight0,flight1,manual0,manual1,manualKey,autoDisplacement,manualDisplacement:motion(manual0,manual1),exit,neighbor,nonTarget,errors};
   await writeFile(out+'/trial.json',JSON.stringify(result,null,2));
   console.log(JSON.stringify({id,ok:true,regions:frames.map(f=>f.phase),exit,neighbor,errors}));
  } finally { await p.close(); }
