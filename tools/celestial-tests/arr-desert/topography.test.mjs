@@ -1,0 +1,24 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {Object3D,Mesh,Vector3} from 'three';
+import {landscape,displayFactor,EXAGGERATION,RADIUS_MODEL_KM} from '../../../src/celestial-observers/arr-desert/topography.mjs';
+import {createNativeEffect} from '../../../src/celestial-observers/arr-desert/native.mjs';
+test('finite periodic relief, floors, plateaus and polar caps',()=>{
+ let floor=0,plate=0;for(let j=-89;j<90;j+=3)for(let i=-180;i<180;i+=2){const lat=j*Math.PI/180,lon=i*Math.PI/180;
+ const at=t=>landscape(Math.cos(t)*Math.cos(lat),Math.sin(lat),Math.sin(t)*Math.cos(lat));const v=at(lon);
+ assert(v.every(Number.isFinite));assert(Math.abs(v[0]-at(lon+2*Math.PI)[0])<1e-10);
+ assert(displayFactor(v[0])>1);if(v[0]<-2.5)floor++;if(v[0]>.5)plate++;}
+ assert(floor>300&&plate>300);assert(landscape(0,1,0)[3]>.99);assert(landscape(0,0,1)[3]===0);
+ assert(Math.abs(displayFactor(1)-displayFactor(0)-EXAGGERATION/RADIUS_MODEL_KM)<1e-12);
+});
+test('exact route; stable depth-tested mesh; same elevations; idempotent lifecycle',()=>{
+ const body=new Object3D(),planet=new Mesh();body.add(planet);body.userData.planetBody=planet;
+ const args={id:'arr-desert',systemId:'arrakis-dune',route:'deep-approach:arr-desert',body,radius:15};
+ for(const bad of [{id:'arr-moon'},{systemId:'other'},{route:'atlas-orbit:arr-desert'},{radius:NaN}])assert.equal(createNativeEffect({...args,...bad}),null);
+ const f=createNativeEffect(args),skin=planet.children[0];assert.equal(createNativeEffect(args),f);assert.equal(skin.material.depthTest,true);
+ const h=skin.geometry.attributes.relief,positions=skin.geometry.attributes.position,V=new Vector3();const raw=positions.array.slice();
+ for(let i=0;i<h.count;i+=113)assert(Math.abs(V.fromBufferAttribute(positions,i).length()/15-displayFactor(h.getX(i)))<1e-6);
+ assert(f.getReadout().lowKm< -3.7);assert(f.getReadout().highKm>1);assert.equal(f.getReadout().draws,0);
+ f.toggle();assert.equal(f.getReadout().contourStepKm,.5);assert.deepEqual(positions.array,raw);assert.equal(f.setMode(2),false);
+ f.dispose();f.dispose();assert.equal(planet.children.length,0);assert.equal(f.getReadout().visible,false);assert.equal(f.setMode(0),false);
+ const newRun=createNativeEffect(args);assert.equal(newRun.getReadout().mode,0);newRun.dispose();
+});
