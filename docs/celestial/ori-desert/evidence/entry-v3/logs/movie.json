@@ -1,0 +1,2384 @@
+{
+  "notes": [
+    {
+      "label": "stock-system",
+      "system": "ancient-gate",
+      "id": null,
+      "dive": false,
+      "camera": "system",
+      "quality": "high",
+      "position": [
+        -4.8,
+        -1.35,
+        25.5
+      ],
+      "probe": {
+        "ship": {
+          "x": 600.5,
+          "y": 381.3
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 4545.699957197802,
+        "fov": 44.86689747338429,
+        "shipVisible": false
+      },
+      "compareVisible": true,
+      "orbitRate": 1,
+      "readout": null,
+      "pose": null,
+      "focus": "BODY"
+    },
+    {
+      "label": "cold-entry",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        820.5472125026573,
+        34.01067133644659,
+        -596.1221669299541
+      ],
+      "probe": {
+        "ship": {
+          "x": 577.4,
+          "y": 583.6
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.230654575183964,
+        "fov": 48.417935537309305,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.8506,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        829.5211332153048,
+        29.665585720187977,
+        -589.5103866880632
+      ],
+      "probe": {
+        "ship": {
+          "x": 552.1,
+          "y": 567.2
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.296122408303859,
+        "fov": 48.97495452883616,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.8506,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        833.4378458420167,
+        27.428233836187378,
+        -588.5374023995491
+      ],
+      "probe": {
+        "ship": {
+          "x": 535,
+          "y": 556.7
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.334898805502576,
+        "fov": 49.32244104305638,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.8506,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        836.0832374059067,
+        25.937782969598487,
+        -588.0352375360233
+      ],
+      "probe": {
+        "ship": {
+          "x": 521.1,
+          "y": 547.3
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.35512775506561,
+        "fov": 49.60470966398267,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.8506,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        838.689595718275,
+        24.523801423907884,
+        -587.5553346744937
+      ],
+      "probe": {
+        "ship": {
+          "x": 505,
+          "y": 535
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.371075829226127,
+        "fov": 49.932073709872306,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.8506,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        841.1986153270611,
+        23.251119248094923,
+        -587.0173359069865
+      ],
+      "probe": {
+        "ship": {
+          "x": 485.8,
+          "y": 518.4
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.382189934974235,
+        "fov": 50.308117896092305,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.8506,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        844.6682417776576,
+        21.732566826036734,
+        -585.9811889121818
+      ],
+      "probe": {
+        "ship": {
+          "x": 446.5,
+          "y": 481.3
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.38188986415855,
+        "fov": 50.96994015813949,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.8506,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        846.8792538472848,
+        20.83054111338938,
+        -585.7036301503493
+      ],
+      "probe": {
+        "ship": {
+          "x": 405.4,
+          "y": 460.5
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.349394915542462,
+        "fov": 51.479362528369904,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.8506,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        848.955881423792,
+        20.008160384088942,
+        -585.6809278901053
+      ],
+      "probe": {
+        "ship": {
+          "x": 370.9,
+          "y": 444.1
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.282426019833906,
+        "fov": 52.044443190116375,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.615,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        851.2016846564889,
+        19.202833514140526,
+        -585.5443762027297
+      ],
+      "probe": {
+        "ship": {
+          "x": 339.3,
+          "y": 430
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.210783169128376,
+        "fov": 52.70988628754156,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.615,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        853.1411488673897,
+        18.53952388793439,
+        -585.8315357588516
+      ],
+      "probe": {
+        "ship": {
+          "x": 313.2,
+          "y": 419.8
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.099197547752965,
+        "fov": 53.38700696615504,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.615,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        855.080104906568,
+        17.950297285944426,
+        -586.1625963847414
+      ],
+      "probe": {
+        "ship": {
+          "x": 288.8,
+          "y": 411.6
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 8.990949388961665,
+        "fov": 54.11352548180756,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.615,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        857.0599661061914,
+        17.43332648102789,
+        -586.4675022570185
+      ],
+      "probe": {
+        "ship": {
+          "x": 265.8,
+          "y": 405.3
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 8.871269822708198,
+        "fov": 54.88403374710356,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.615,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        859.1210695253756,
+        16.986776862926174,
+        -586.6755687683489
+      ],
+      "probe": {
+        "ship": {
+          "x": 244.5,
+          "y": 400.8
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 8.743680565448471,
+        "fov": 55.69132793884479,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.615,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        861.3026700387069,
+        16.60880644593765,
+        -586.7154929081413
+      ],
+      "probe": {
+        "ship": {
+          "x": 226,
+          "y": 398.2
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 8.6167346567413,
+        "fov": 56.52642039328895,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.615,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        863.6429345123564,
+        16.297565877181416,
+        -586.5153636911489
+      ],
+      "probe": {
+        "ship": {
+          "x": 212.8,
+          "y": 397.4
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 8.506361137189856,
+        "fov": 57.378626241988336,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.615,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        867.5316231400941,
+        15.951759923988314,
+        -585.6062967225014
+      ],
+      "probe": {
+        "ship": {
+          "x": 211.2,
+          "y": 398.9
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 8.429199286000994,
+        "fov": 58.66193973989314,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.615,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        870.3699370184321,
+        15.7864964100501,
+        -583.9646789244464
+      ],
+      "probe": {
+        "ship": {
+          "x": 216,
+          "y": 400.4
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 8.39322329919355,
+        "fov": 59.537210311594364,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.615,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        872.9767296455713,
+        15.67848462068633,
+        -582.2529721009129
+      ],
+      "probe": {
+        "ship": {
+          "x": 211.5,
+          "y": 400.4
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 8.327182728205571,
+        "fov": 60.343780844393166,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.615,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        875.6709537534165,
+        15.608246145556013,
+        -580.43849131202
+      ],
+      "probe": {
+        "ship": {
+          "x": 205.5,
+          "y": 400.1
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 8.260734230976482,
+        "fov": 61.10396335557362,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.4983,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        880.1582373459783,
+        15.564680224616904,
+        -577.0505967375756
+      ],
+      "probe": {
+        "ship": {
+          "x": 193.7,
+          "y": 399.8
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 8.144647154613267,
+        "fov": 62.16637675178647,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.4983,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        883.0214418616606,
+        15.59570764829533,
+        -574.9353244357989
+      ],
+      "probe": {
+        "ship": {
+          "x": 184.9,
+          "y": 399.4
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 8.06344467115889,
+        "fov": 62.740150522015945,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.4983,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        885.9290498510887,
+        15.667877383503159,
+        -572.6897666135967
+      ],
+      "probe": {
+        "ship": {
+          "x": 175.4,
+          "y": 399.1
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.981088342513431,
+        "fov": 63.217808814455,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.4983,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        888.8687595505047,
+        15.782149053819706,
+        -570.3066225815373
+      ],
+      "probe": {
+        "ship": {
+          "x": 165.4,
+          "y": 398.8
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.8997173283568145,
+        "fov": 63.58868219446707,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.4983,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        891.8281624232283,
+        15.939488889541826,
+        -567.7787696367569
+      ],
+      "probe": {
+        "ship": {
+          "x": 155.5,
+          "y": 398.3
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.822932375948085,
+        "fov": 63.84432554811232,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.4983,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        894.794744852438,
+        16.140869717912086,
+        -565.0992640453651
+      ],
+      "probe": {
+        "ship": {
+          "x": 146,
+          "y": 397.5
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.7550010389810495,
+        "fov": 63.978837694517765,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.4983,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        897.7558898416911,
+        16.387270952822522,
+        -562.2613420105935
+      ],
+      "probe": {
+        "ship": {
+          "x": 137.7,
+          "y": 396.2
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.7007302685027526,
+        "fov": 63.98908782653569,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.4983,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        900.7034585938715,
+        16.68076735297563,
+        -559.2592926654595
+      ],
+      "probe": {
+        "ship": {
+          "x": 131.5,
+          "y": 394.1
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.666871610858211,
+        "fov": 63.87483664686789,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.4983,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        905.305764758541,
+        17.25099663749824,
+        -554.4614352328479
+      ],
+      "probe": {
+        "ship": {
+          "x": 121.3,
+          "y": 390.1
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.633098475959061,
+        "fov": 63.47661200261183,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.4983,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        908.4712064750704,
+        17.708103066698193,
+        -551.0616044417585
+      ],
+      "probe": {
+        "ship": {
+          "x": 108.2,
+          "y": 386.9
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.578607780195938,
+        "fov": 63.06881697202612,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.4983,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        911.6777469900115,
+        18.218668525918805,
+        -547.5029448194477
+      ],
+      "probe": {
+        "ship": {
+          "x": 90.8,
+          "y": 383.3
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.5034580391177315,
+        "fov": 62.55759038316043,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.551,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        914.8939742631477,
+        18.775763380388838,
+        -543.7878491716256
+      ],
+      "probe": {
+        "ship": {
+          "x": 69.9,
+          "y": 379.3
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.4134155948315765,
+        "fov": 61.9542630902917,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.551,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        916.495914530024,
+        19.069597824745436,
+        -541.8725132167641
+      ],
+      "probe": {
+        "ship": {
+          "x": 58.4,
+          "y": 377.3
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.364884722620332,
+        "fov": 61.6220749505471,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.551,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        919.9867859146913,
+        19.714531084072377,
+        -537.3171554849155
+      ],
+      "probe": {
+        "ship": {
+          "x": 32.3,
+          "y": 372.4
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.266778317709226,
+        "fov": 60.854154741597064,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.551,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        923.0827905028887,
+        20.3594626315903,
+        -533.2133938854919
+      ],
+      "probe": {
+        "ship": {
+          "x": 7.9,
+          "y": 367.2
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.165930602094194,
+        "fov": 60.076658103262716,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.551,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        929.0485885752063,
+        21.721612784802378,
+        -524.3308526924517
+      ],
+      "probe": {
+        "ship": {
+          "x": -32.7,
+          "y": 352.5
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.045067703756104,
+        "fov": 58.390569945077644,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.551,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        931.7393726142539,
+        22.41186010505882,
+        -519.805148033444
+      ],
+      "probe": {
+        "ship": {
+          "x": -41.8,
+          "y": 341.9
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.048602581937757,
+        "fov": 57.53399185539975,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.551,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        934.2419669757354,
+        23.10806353247235,
+        -515.1438277892162
+      ],
+      "probe": {
+        "ship": {
+          "x": -39.1,
+          "y": 328
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.113788201215641,
+        "fov": 56.679950676830536,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.551,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        936.7216365418226,
+        23.906164135142806,
+        -510.1936546746794
+      ],
+      "probe": {
+        "ship": {
+          "x": -40.2,
+          "y": 314
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.1687191924016815,
+        "fov": 55.84091620183456,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.551,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        940.3613710932518,
+        25.230214695228046,
+        -502.11054383819203
+      ],
+      "probe": {
+        "ship": {
+          "x": -59.3,
+          "y": 291.2
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.184208488336596,
+        "fov": 54.617535003576194,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.551,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        942.5945930447534,
+        26.156660842910803,
+        -496.62026818180493
+      ],
+      "probe": {
+        "ship": {
+          "x": -78,
+          "y": 276.9
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.103836745231888,
+        "fov": 53.86126542305163,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 7.551,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        946.6264802560229,
+        28.07246826456484,
+        -485.1961752161197
+      ],
+      "probe": {
+        "ship": {
+          "x": -127,
+          "y": 247.6
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 6.9479829360607255,
+        "fov": 52.491618834714004,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.0383,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        947.5280041061504,
+        28.554111446324328,
+        -482.2712118689788
+      ],
+      "probe": {
+        "ship": {
+          "x": -139.6,
+          "y": 240.2
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 6.906450440229264,
+        "fov": 52.18201120603131,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.0383,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        949.1846826973657,
+        29.50813467469623,
+        -476.36702802183265
+      ],
+      "probe": {
+        "ship": {
+          "x": -162.8,
+          "y": 225.3
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 6.831306140763445,
+        "fov": 51.604168559303766,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.0383,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        951.2649726654802,
+        30.88925689323164,
+        -467.4368528226446
+      ],
+      "probe": {
+        "ship": {
+          "x": -185.4,
+          "y": 202.1
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 6.765961343983236,
+        "fov": 50.841667175042396,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.0383,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        952.352533940372,
+        31.75593019497294,
+        -461.4826080220767
+      ],
+      "probe": {
+        "ship": {
+          "x": -186.3,
+          "y": 185.7
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 6.777339096764079,
+        "fov": 50.40165598105973,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.0383,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        953.1777074109723,
+        32.56271235464817,
+        -455.56690284675744
+      ],
+      "probe": {
+        "ship": {
+          "x": -170.9,
+          "y": 168.5
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 6.851547460345387,
+        "fov": 50.01398142165196,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.0383,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        953.6408213319748,
+        33.38055584326023,
+        -449.4739844626619
+      ],
+      "probe": {
+        "ship": {
+          "x": -100.1,
+          "y": 153.1
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.1755159149219025,
+        "fov": 49.67574216005731,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.0383,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        953.3791997185546,
+        34.30353299749979,
+        -442.7893915141459
+      ],
+      "probe": {
+        "ship": {
+          "x": -41.4,
+          "y": 131.4
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.449604817539013,
+        "fov": 49.383458088411565,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.0383,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        952.4813502650578,
+        35.249188662454706,
+        -435.765024368203
+      ],
+      "probe": {
+        "ship": {
+          "x": -39.1,
+          "y": 105.5
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.454685601265394,
+        "fov": 49.133266084544694,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.0383,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        951.0977001535925,
+        36.190204704250085,
+        -428.54877889575175
+      ],
+      "probe": {
+        "ship": {
+          "x": -73.4,
+          "y": 79.6
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.2920303127808666,
+        "fov": 48.92109590400635,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.0383,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        950.2713075172322,
+        36.65041058889061,
+        -424.91428056394045
+      ],
+      "probe": {
+        "ship": {
+          "x": -101.9,
+          "y": 67.2
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 7.162763231744403,
+        "fov": 48.82797835496478,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.0383,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        948.4020025040187,
+        37.562575679940096,
+        -417.1473145573055
+      ],
+      "probe": {
+        "ship": {
+          "x": -183.3,
+          "y": 43.2
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 6.8190037316163625,
+        "fov": 48.65866372097978,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.1883,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        946.4738764819544,
+        38.36806104002719,
+        -410.0940324126703
+      ],
+      "probe": {
+        "ship": {
+          "x": -287.6,
+          "y": 27.5
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 6.391999644007683,
+        "fov": 48.52481464792511,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.1883,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        944.6105650791095,
+        39.07135211372968,
+        -403.3540045833855
+      ],
+      "probe": {
+        "ship": {
+          "x": -413.4,
+          "y": 19.3
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 5.932898514334511,
+        "fov": 48.41491126576429,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.1883,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        942.972287640833,
+        39.64471004259849,
+        -397.06430679457435
+      ],
+      "probe": {
+        "ship": {
+          "x": -550.8,
+          "y": 20.1
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 5.481166430336884,
+        "fov": 48.32547046206376,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.1883,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        941.2924099950495,
+        40.20021827227553,
+        -388.7680023995447
+      ],
+      "probe": {
+        "ship": {
+          "x": -735,
+          "y": 32.5
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 4.941037997570561,
+        "fov": 48.222835497653634,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.1883,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        940.9312877440186,
+        40.32678562540563,
+        -384.18785563593326
+      ],
+      "probe": {
+        "ship": {
+          "x": -800,
+          "y": 39.3
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 4.753828213534689,
+        "fov": 48.17141878572284,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:ori-desert",
+      "readout": {
+        "mode": 0,
+        "meanMantlePctR": 0.18046,
+        "deepDepositAreaPct": 5.896,
+        "minReliefPctR": -7.5326,
+        "maxReliefPctR": 9.7815,
+        "crestAreaPct": 1.218,
+        "vertices": 185745,
+        "sunlitCastShadowPct": 8.1883,
+        "label": "古沙遗迹 · 破环盆地 / 背风积沙 · 深积沙区 5.9%（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "ancient-gate",
+      "id": null,
+      "dive": false,
+      "camera": "chase",
+      "quality": "high",
+      "position": [
+        941.2931911788927,
+        40.246515102229466,
+        -380.4339687606051
+      ],
+      "probe": {
+        "ship": {
+          "x": -805.7,
+          "y": 37
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 4.768702780071635,
+        "fov": 47.998267364880924,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "",
+      "readout": null,
+      "pose": null,
+      "focus": "CANVAS"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,124 @@
+{
+  "notes": [
+    {
+      "label": "stock-system",
+      "system": "ancient-gate",
+      "id": null,
+      "dive": false,
+      "camera": "system",
+      "quality": "high",
+      "position": [
+        -4.8,
+        -1.35,
+        25.5
+      ],
+      "probe": {
+        "ship": {
+          "x": 599.6,
+          "y": 382.5
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 4707.1649720920395,
+        "fov": 41.86387454485467,
+        "shipVisible": false
+      },
+      "compareVisible": true,
+      "orbitRate": 0,
+      "readout": null,
+      "pose": null,
+      "focus": "BODY"
+    },
+    {
+      "label": "cold-entry",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        810.5682638428788,
+        35.26958611602671,
+        -617.9720269222292
+      ],
+      "probe": {
+        "ship": {
+          "x": 586.4,
+          "y": 589.9
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.09495855905027,
+        "fov": 48.30802709541224,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 0,
+      "route": "deep-approach:ori-desert",
+      "readout": null,
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "cold-17",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        816.4094053267142,
+        28.663995340448267,
+        -629.8617821176214
+      ],
+      "probe": {
+        "ship": {
+          "x": 528.5,
+          "y": 549.1
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.81771302223922,
+        "fov": 49.381317383768014,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 0,
+      "route": "deep-approach:ori-desert",
+      "readout": null,
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "cold-35",
+      "system": "ancient-gate",
+      "id": "ori-desert",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        822.546769757996,
+        22.060687755849113,
+        -649.3646472228974
+      ],
+      "probe": {
+        "ship": {
+          "x": 355.2,
+          "y": 433.9
+        },
+        "station": null,
+        "planetLimb": null,
+        "depth": 9.73064818259752,
+        "fov": 52.33020893926663,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 0,
+      "route": "deep-approach:ori-desert",
+      "readout": null,
+      "pose": null,
+      "focus": "CANVAS"
+    }
+  ],
+  "errors": []
+}
