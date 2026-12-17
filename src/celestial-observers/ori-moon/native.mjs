@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {surveyOptics} from './camera.mjs';
 import {GRAZE_DEG,LIGHTS,HERO,dot,terrain,visibility} from './terrain.mjs';
 export const target='ori-moon',system='ancient-gate',route='deep-approach:ori-moon';
 const owners=new WeakSet();
@@ -30,13 +31,13 @@ function build(r){
  for(let k=0;k<2;k++){ex[2*i+k]=visibility(p,cache[i],LIGHTS[k],terrainAt);if(inWestWall)sample[k]+=Math.max(0,dot([normals.getX(i),normals.getY(i),normals.getZ(i)],LIGHTS[k]))*ex[2*i+k]}}
  g.setAttribute('exposed',new T.BufferAttribute(ex,2));g.setAttribute('stone',new T.BufferAttribute(stone,1));g.computeBoundingSphere();return {geometry:g,wall:sample.map(v=>+(v/count).toFixed(4))};
 }
-export function createNativeEffect({body,id,radius,systemId,route:at}={}){
+export function createNativeEffect({body,id,radius,systemId,route:at,flightScene}={}){
  if(id!==target||systemId!==system||at!==route||!Number.isFinite(radius)||radius<=0||!body?.userData?.planetBody?.isMesh||owners.has(body))return null;
  const rock=body.userData.planetBody,stockG=rock.geometry,stockM=rock.material,{geometry,wall}=build(radius);
  const uniforms={mode:{value:0},lamp:{value:new T.Vector3(...LIGHTS[0])}};
  const mat=new T.ShaderMaterial({name:'Ori moon · reciprocal raking illumination',vertexShader:VERT,fragmentShader:FRAG,uniforms});
- rock.geometry=geometry;rock.material=mat;owners.add(body);let closed=false,mode=0;
- const getReadout=()=>closed?null:{mode,grazingDeg:GRAZE_DEG,lamp:[...LIGHTS[mode]],westWallDirect:wall[mode],vertices:geometry.attributes.position.count,label:'双向斜照 · '+(mode?'西灯':'东灯')+' '+GRAZE_DEG+'° / 坑壁直射系数 '+wall[mode].toFixed(3)+' · 虚构地形'};
+ rock.geometry=geometry;rock.material=mat;owners.add(body);const optics=surveyOptics(flightScene,rock,radius);let closed=false,mode=0;
+ const getReadout=()=>closed?null:{mode,opticalCamera:optics.read(),grazingDeg:GRAZE_DEG,lamp:[...LIGHTS[mode]],westWallDirect:wall[mode],vertices:geometry.attributes.position.count,label:'双向斜照 · '+(mode?'西灯':'东灯')+' '+GRAZE_DEG+'° / 坑壁直射系数 '+wall[mode].toFixed(3)+' · 虚构地形'};
  function setMode(m){if(closed||!(m===0||m===1))return null;mode=m;uniforms.mode.value=m;uniforms.lamp.value.fromArray(LIGHTS[m]);return getReadout()}
- return {getReadout,setMode,toggle:()=>setMode(1-mode),update(){},dispose(){if(closed)return;closed=true;if(rock.geometry===geometry)rock.geometry=stockG;if(rock.material===mat)rock.material=stockM;geometry.dispose();mat.dispose();owners.delete(body)}};
+ return {getReadout,setMode,toggle:()=>setMode(1-mode),update(){},dispose(){if(closed)return;closed=true;optics.dispose();if(rock.geometry===geometry)rock.geometry=stockG;if(rock.material===mat)rock.material=stockM;geometry.dispose();mat.dispose();owners.delete(body)}};
 }
