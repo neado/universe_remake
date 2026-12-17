@@ -9,6 +9,7 @@ export function surveyOptics(host,moon,radius){
  if(!host?.camera?.isPerspectiveCamera||host.nativeFlightView)return {read:()=>null,dispose(){}};
  function frame(){
   const d=host.wonderDive,c=host.camera;
+  if(host.nativeObservationHold?.dive!==d||!d?.paused){last=null;return null;}
   if(!d?.active||d.bodyId!=='ori-moon'||d.systemId!=='ancient-gate'||host.currentSystemId!=='ancient-gate')return null;
   const phase=Math.max(0,Math.min(1,d.u)),q=moon.getWorldQuaternion(new T.Quaternion()),center=moon.getWorldPosition(new T.Vector3());
   const angle=-1.15+2.66*phase;

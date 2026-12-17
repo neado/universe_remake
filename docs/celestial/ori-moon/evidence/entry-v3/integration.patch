@@ -1,0 +1,134 @@
+diff --git a/src/explore/cinematic-dives.js b/src/explore/cinematic-dives.js
+index 0d9da0f..d3ddb8d 100644
+--- a/src/explore/cinematic-dives.js
++++ b/src/explore/cinematic-dives.js
+@@ -1,3 +1,4 @@
++import {basinPass} from '../celestial-observers/ori-moon/navigation.mjs';
+ import { sampleOceanicaPose } from '../celestial-observers/kep-gas-moon/native.mjs';
+ import {exact as isDarkDeposit, pose as darkDepositPose} from '../celestial-observers/dys-ice/model.js';
+ import {exact as isCryoVeil, pose as cryoVeilPose, PARENT as CRYO_VEIL_PARENT} from '../celestial-observers/dys-gas-moon/model.js';
+@@ -612,6 +613,9 @@ export function getBodyShowcaseMeta(spec) {
+  */
+ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
+   if (!spec) return null;
++  if (ctx.systemId === 'ancient-gate' && spec.id === 'ori-moon') {
++    const pass=basinPass(spec,uRaw,ctx); if(pass)return pass;
++  }
+   if (ctx.systemId === 'kepler-oceanica' && spec.id === 'kep-gas-moon') {
+     const pose = sampleOceanicaPose(spec, uRaw, ctx);
+     if (pose) return pose;
+diff --git a/src/explore/explore-scene.js b/src/explore/explore-scene.js
+index 19e27f4..fbf4a62 100644
+--- a/src/explore/explore-scene.js
++++ b/src/explore/explore-scene.js
+@@ -10797,11 +10797,12 @@ export class ExploreScene {
+     updateSkyLayer(this, STAR_SYSTEMS.find(s=>s.id===this.currentSystemId)?.starPos,
+       this.systemGroup.visible && !isMacroView && this.warpState==='idle' && !this.intraWarp?.active && !outerAzureObserving && !cloudReliefObserving && !carinaPolarObserving && !amberObserving && !heliosObserving && !umbraRingObserving && !darkDepositObserving && !ashIslandObserving && !binaryFrontObserving && !cryoVeilObserving && !frostReboundObserving && !dustFanObserving && !slideRunoutObserving && !mareBreachObserving && !mesaObserving);
+ 
+-    if (this.qualityMode === 'perf') {
+-      this.renderer.render(this.scene, this.camera);
+-    } else {
+-      this.composer.render();
+-    }
++    // Optional scoped optics change only this render; never alter flight simulation or the return pose.
++    const restoreFlightView = this.nativeFlightView?.();
++    try {
++      if (this.qualityMode === 'perf') this.renderer.render(this.scene, this.camera);
++      else this.composer.render();
++    } finally { restoreFlightView?.(); }
+     // The metre-scale foreground shares the real city camera; only depth is cleared.
+     this.homeportArrival?.visit?.draw(this.renderer);
+   }
+diff --git a/src/explore/native-six-flight.js b/src/explore/native-six-flight.js
+index 18e5c0a..32abc00 100644
+--- a/src/explore/native-six-flight.js
++++ b/src/explore/native-six-flight.js
+@@ -1,3 +1,4 @@
++import {createNativeEffect as orionMoon} from '../celestial-observers/ori-moon/native.mjs';
+ import { createNativeEffect as escapeWake } from '../celestial-observers/bet-hotjup/native.mjs';
+ import { createNativeEffect as orionJet } from '../celestial-observers/ori-gas/native.mjs';
+ import {createNativeEffect as binaryComet} from '../celestial-observers/bin-comet/native.mjs';
+@@ -17,6 +18,7 @@ import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-ca
+ import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
+ 
+ const targets = new Map([
++  ['ori-moon', ['ancient-gate', orionMoon, '双向斜照陨坑', null, { defaultOnEntry: true }]],
+   ['bet-hotjup', ['betelgeuse-supergiant', escapeWake, '大气逃逸包层对照', null]],
+   ['ori-gas', ['ancient-gate', orionJet, '云带测风 · 双历元漂移', null]],
+   ['bin-comet',['cygnus-binary',binaryComet,'双星尘帘分光',null]],
+@@ -104,12 +106,16 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
+   }
+ 
+   function close({leaving = false} = {}) {
+-    if (!open) return;
++    const wasOpen = open;
+     unhold();
+-    mounted?.dispose();
+-    mounted = null;
++    if (!leaving && scope?.config[4]?.defaultOnEntry && mounted) {
++      mounted.resetDefault();
++    } else {
++      mounted?.dispose();
++      mounted = null;
++    }
+     open = false;
+-    restoreFocus(leaving);
++    if (wasOpen) restoreFocus(leaving);
+   }
+ 
+   const launch = button('launch', '开始实景观测 [G]', () => { flip(launch); });
+@@ -209,30 +215,29 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
+     }
+   }
+ 
+-  function flip(trigger) {
+-    if (!scope) return false;
+-    if (open) { close(); refresh(); return true; }
++  function ensureEffect() {
++    if (mounted) return true;
+     const { id, systemId, item, config } = scope;
+     try {
+       const radius = item.spec.radius ?? (item.spec.innerR + item.spec.outerR) / 2;
+-      const effect = config[1]({body: item.mesh, id, radius,
+-        systemId, route: 'deep-approach:' + id});
+-      if (!effect) { failed = true; refresh(); return true; }
+-      mounted = effect;
+-      open = true;
+-      failed = false;
+-      previousFocus = trigger ?? doc.activeElement;
+-      resetInput();
+-      refresh();
+-      toggle.focus({preventScroll:true});
++      mounted = config[1]({body: item.mesh, id, radius, flightScene: scene, systemId, route: 'deep-approach:' + id});
++      failed = !mounted;
+     } catch (error) {
+-      mounted?.dispose();
+-      mounted = null;
+-      open = false;
+       failed = true;
+-      refresh();
+       console.error('Native flight effect failed:', id, error);
+     }
++    return !!mounted;
++  }
++
++  function flip(trigger) {
++    if (!scope) return false;
++    if (open) { close(); refresh(); return true; }
++    if (!ensureEffect()) { refresh(); return true; }
++    open = true;
++    previousFocus = trigger ?? doc.activeElement;
++    resetInput();
++    refresh();
++    toggle.focus({preventScroll:true});
+     return true;
+   }
+ 
+@@ -253,6 +258,7 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
+       failed = false;
+       scope = item ? { dive, item, id, systemId, config } : null;
+       hud.dataset.route = scope ? 'deep-approach:' + id : '';
++      if (scope?.config[4]?.defaultOnEntry) ensureEffect();
+       if (scope) refresh();
+       else { hud.dataset.rendererState = ''; hud.dataset.mode = ''; }
+     }

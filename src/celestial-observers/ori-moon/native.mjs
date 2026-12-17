@@ -53,7 +53,7 @@ export function createNativeEffect({body,id,radius,systemId,route:at,flightScene
  const uniforms={mode:{value:0},lamp:{value:new T.Vector3(...LIGHTS[0])}};
  const mat=new T.ShaderMaterial({name:'Ori moon · reciprocal raking illumination',vertexShader:VERT,fragmentShader:FRAG,uniforms});
  rock.geometry=geometry;rock.material=mat;owners.add(body);const optics=surveyOptics(flightScene,rock,radius);let closed=false,mode=0;
- const getReadout=()=>closed?null:{mode,opticalCamera:optics.read(),grazingDeg:GRAZE_DEG,lamp:[...LIGHTS[mode]],westWallDirect:wall[mode],vertices:geometry.attributes.position.count,label:'双向斜照 · '+(mode?'西灯':'东灯')+' '+GRAZE_DEG+'° / 坑壁直射系数 '+wall[mode].toFixed(3)+' · 虚构地形'};
+ const getReadout=()=>closed?null:{mode,mesh:rock.geometry===geometry&&rock.material===mat,geometryId:geometry.uuid,materialId:mat.uuid,phase:flightScene?.wonderDive?.u??null,driverFov:flightScene?.camera?.fov??null,opticalCamera:optics.read(),grazingDeg:GRAZE_DEG,lamp:[...LIGHTS[mode]],westWallDirect:wall[mode],vertices:geometry.attributes.position.count,label:'双向斜照 · '+(mode?'西灯':'东灯')+' '+GRAZE_DEG+'° / 坑壁直射系数 '+wall[mode].toFixed(3)+' · 虚构地形'};
  function setMode(m){if(closed||!(m===0||m===1))return null;mode=m;uniforms.mode.value=m;uniforms.lamp.value.fromArray(LIGHTS[m]);return getReadout()}
- return {getReadout,setMode,toggle:()=>setMode(1-mode),update(){},dispose(){if(closed)return;closed=true;optics.dispose();if(rock.geometry===geometry)rock.geometry=stockG;if(rock.material===mat)rock.material=stockM;geometry.dispose();mat.dispose();owners.delete(body)}};
+ return {getReadout,setMode,resetDefault:()=>setMode(0),toggle:()=>setMode(1-mode),update(){},dispose(){if(closed)return;closed=true;optics.dispose();if(rock.geometry===geometry)rock.geometry=stockG;if(rock.material===mat)rock.material=stockM;geometry.dispose();mat.dispose();owners.delete(body)}};
 }
