@@ -12,7 +12,7 @@ try{
  await page.goto(pathToFileURL(product).href+'?system=ancient-gate',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.__ATLAS_EXPLORE__?.getStatus().systemId==='ancient-gate');
  await page.keyboard.press('g');await page.locator('.colony-filter-pill').filter({hasText:'全部'}).click();
- const hud=page.locator('[data-native-flight]');const get=()=>hud.evaluate(h=>({route:h.dataset.route,open:!h.querySelector('[data-native-flight-action=compare]').hidden,reading:h.dataset.rendererState?JSON.parse(h.dataset.rendererState):null,active:window.__ATLAS_EXPLORE__.getStatus().wonderDiveActive,ship:window.__ATLAS_EXPLORE__.getFlightVector().position}));
+ const hud=page.locator('[data-native-flight]');const get=()=>hud.evaluate(h=>({route:h.dataset.route,open:!h.hidden&&!h.querySelector('[data-native-flight-action=compare]').hidden,reading:h.dataset.rendererState?JSON.parse(h.dataset.rendererState):null,active:window.__ATLAS_EXPLORE__.getStatus().wonderDiveActive,ship:window.__ATLAS_EXPLORE__.getFlightVector().position}));
  const baseline=await get();assert(!baseline.active);
  const session=await page.context().newCDPSession(page),list=[],writes=[],telemetry=[];
  session.on('Page.screencastFrame',ev=>{const name='p'+String(list.length).padStart(5,'0')+'.jpg';
