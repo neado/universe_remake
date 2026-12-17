@@ -1,0 +1,87 @@
+{
+  "id": "sir4-i",
+  "sourceCommit": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "browser": "138.0.7204.0",
+  "viewport": [
+    1510,
+    926
+  ],
+  "entry": "星图导航搜 sir4-i → Frostbite → 轨道 → 专属观察按钮",
+  "exit": "Esc 和组件退出键均回到近轨",
+  "focus": "两种退出均恢复到原发起按钮",
+  "reset": "G 打开原跃迁菜单，关闭后重开仪器恢复默认：42°",
+  "reopenedVal": "42°",
+  "neighbor": "Canis III 近轨只显示邻居入口，原目标按钮及原 dialog 均不可见",
+  "action": "同机位翻转光向",
+  "beforeVal": "42°",
+  "afterVal": "42°",
+  "initialRef": "default-control.png",
+  "before": "02.png",
+  "after": "03.png",
+  "undo": "undo-control.png",
+  "reopened": "reopened-control.png",
+  "fixed": [
+    300,
+    250,
+    850,
+    620
+  ],
+  "frames": [
+    {
+      "file": "01.png",
+      "caption": "真实近轨： Frostbite · 冰脊"
+    },
+    {
+      "file": "02.png",
+      "caption": "默认光向"
+    },
+    {
+      "file": "03.png",
+      "caption": "同机位翻转光向"
+    },
+    {
+      "file": "04.png",
+      "caption": "Frostbite · 裂隙增强"
+    },
+    {
+      "file": "05.png",
+      "caption": "Frostbite · 第二机位 / 低角度日照"
+    },
+    {
+      "file": "06.png",
+      "caption": "Frostbite · 第三机位 / 北极霜原"
+    },
+    {
+      "file": "07.png",
+      "caption": "Frostbite · 第四机位 / 环形洼地"
+    },
+    {
+      "file": "08.png",
+      "caption": "Frostbite · 第五机位 / 裂隙分布"
+    },
+    {
+      "file": "09.png",
+      "caption": "Frostbite · 第六机位 / 冰弧逆光"
+    }
+  ],
+  "measurement": {
+    "roi": {
+      "xyxyScreenPx": [
+        300,
+        250,
+        850,
+        620
+      ],
+      "cropUsedForMeasurementOnly": true
+    },
+    "pixelMetric": "任一 RGB 通道绝对变化 > 8/255",
+    "beforeToAfterChangedPixels": 137840,
+    "totalPixels": 203500,
+    "meanAbsoluteRGBDifference": 51.310848484848485,
+    "undoVsBeforeChangedPixels": 0,
+    "reopenedVsDefaultChangedPixels": 0,
+    "beforeFullViewport": "02.png",
+    "afterFullViewport": "03.png",
+    "controlFramesExcludedFromContactSheet": true
+  }
+}

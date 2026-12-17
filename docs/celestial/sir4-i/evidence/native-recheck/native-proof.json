@@ -1,0 +1,159 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "sir4-i",
+  "sourceCommit": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "255986568707e6eb8cb5ea0be8e7b855b3cb2527a1500f6ac8061b18868f85fc"
+    }
+  },
+  "routes": {
+    "atlas-orbit:sir4-i": {
+      "kind": "native-instrument",
+      "entry": "星图导航搜 sir4-i → Frostbite → 轨道 → 专属观察按钮",
+      "exit": "Esc 和组件退出键均回到近轨",
+      "reset": "G 打开原跃迁菜单，关闭后重开仪器恢复默认：42°",
+      "focus": "两种退出均恢复到原发起按钮",
+      "neighbor": "Canis III 近轨只显示邻居入口，原目标按钮及原 dialog 均不可见",
+      "report": {
+        "file": "replay.json",
+        "sha256": "78f4ea41cd98aee3e1140975a349770bf9b2da2f78ca6509b06b27e4abd8c7ff"
+      },
+      "change": {
+        "action": "同机位翻转光向",
+        "channel": "instrument-renderer",
+        "before": "操作前原图是比较基线；撤销该操作后相对基线变化 0/203500 像素",
+        "after": "操作后相对基线变化 137840/203500 像素（任一 RGB 通道绝对变化 > 8）"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01.png",
+      "sha256": "19fa8023aebbf2e39fd5bb02b7ac2491c857df49879e232a1ad4663022283ebd",
+      "caption": "真实近轨： Frostbite · 冰脊",
+      "route": "atlas-orbit:sir4-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "02.png",
+      "sha256": "015f17435e2fb30e84e1b7af693cb03b8e4773cb54ceeec7c33aea280c2cb990",
+      "caption": "默认光向",
+      "route": "atlas-orbit:sir4-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "03.png",
+      "sha256": "d601e2c3f5a8611965909834657b0b01ad05d1f373dd109abed1e1cca984cb30",
+      "caption": "同机位翻转光向",
+      "route": "atlas-orbit:sir4-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "04.png",
+      "sha256": "3269f79fde7a129428ba430198892f9cbe3fb7a1307ebf0414ca9dafdeb77b54",
+      "caption": "Frostbite · 裂隙增强",
+      "route": "atlas-orbit:sir4-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "05.png",
+      "sha256": "8f5330cd3c110f49587f080865d2d5bd9696aa2137d99051292502f94fda8b6a",
+      "caption": "Frostbite · 第二机位 / 低角度日照",
+      "route": "atlas-orbit:sir4-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "06.png",
+      "sha256": "dcd928d4dc23f26845ea454eb4df416d10996955e84339a3b72922343328c1bd",
+      "caption": "Frostbite · 第三机位 / 北极霜原",
+      "route": "atlas-orbit:sir4-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "07.png",
+      "sha256": "36ed7d832006750aeb3b3795d82cc5165179c35f2636da59c5309f37c1daff37",
+      "caption": "Frostbite · 第四机位 / 环形洼地",
+      "route": "atlas-orbit:sir4-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "08.png",
+      "sha256": "3757c1c92ae52ec37028ea7d80a4ecd09f34c6b62f3ecaaef49ff33da00871ea",
+      "caption": "Frostbite · 第五机位 / 裂隙分布",
+      "route": "atlas-orbit:sir4-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "09.png",
+      "sha256": "68fea1c23eae4c53d93da83407a32b9e5e7dc82985ee56da119816969ceddfed",
+      "caption": "Frostbite · 第六机位 / 冰弧逆光",
+      "route": "atlas-orbit:sir4-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "17bd95fab91b46c16bea584283bc290e8376fad862bbe90c61cee3a9921ff689"
+  }
+}
