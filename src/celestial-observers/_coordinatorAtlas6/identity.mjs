@@ -1,6 +1,7 @@
 // Strictly registered Atlas orbits. Neither catalog aliases nor
 // deep-approach or generated bodies are dispatch keys.
 const entries = new Map([
+  ['dyson-ice-outpost', ['dyson-horizon',null]],
   ['vegad-i', ['vega','vega-d']], ['vegad-ii', ['vega','vega-d']],
   ['carc-i', ['carina','carina-c']], ['card-i', ['carina','carina-d']],
   ['card-ii', ['carina','carina-d']], ['card-iii', ['carina','carina-d']],

@@ -1,3 +1,4 @@
+import {mountIceOutpost} from '../dyson-ice-outpost/index.js';
 import {mountObserver as mountVegaD1} from '../vegad-i/index.js';
 import {mountVegaD2} from '../vegad-ii/station.js';
 import {mountObserver as mountKeelI} from '../carc-i/index.mjs';
@@ -34,6 +35,7 @@ function fenceRepeat(win) {
   },opts);
 }
 const flights = [
+  ['dyson-ice-outpost','寒冰中继星 · 脉冲测距仪',mountIceOutpost,'双程测距','https://science.nasa.gov/learn/basics-of-space-flight/chapter13-1/'],
   ['vegad-i','Vega-D1 · 相角与陨坑', mountVegaD1,'月面撞击坑','https://science.nasa.gov/moon/lunar-craters/'],
   ['vegad-ii','Vega-D2 · 双弦断带', mountVegaD2,'木卫三沟槽','https://science.nasa.gov/photojournal/ganymede-groove-lanes/'],
   ['carc-i','Keel I · 撞击环阴影', mountKeelI,'月面撞击坑','https://science.nasa.gov/moon/lunar-craters/'],

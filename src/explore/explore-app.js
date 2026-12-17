@@ -9,6 +9,9 @@ import {syncCarinaWedge} from '../celestial-observers/car-ice-moon/index.js';
 import {syncOlympusTerraces} from '../celestial-observers/imp-gas-moon/index.js';
 import { createTrappistObservation } from '../ui/trappist-observation.js';
 import { createVelaObservation } from '../vela-observatory.js';
+import { bindCarBeltGuide } from '../celestial-observers/car-belt/explore.js';
+import { createCarCometAction, suspendCarCometFrame } from '../celestial-observers/car-comet/native.js';
+import { createCarToxicBridge } from '../celestial-observers/car-toxic/bridge.js';
 import { createCarinaObservation } from '../ui/carina-observation.js';
 import { createCarinaLavaObservation } from '../ui/carina-lava-observation.js';
 import { createGargantuaObservation } from '../ui/gargantua-observation.js';
@@ -707,8 +710,8 @@ function syncColonyPanel(st) {
           }
         });
         listEl.appendChild(btn);
-        if (item.id === 'kep-star' || (item.id === 'kep-22b' && activeCat === 'planets')) {
-          listEl.appendChild(item.id === 'kep-star' ? createKeplerObservation(resetFlightInput, 'kep-star') : createKeplerObservation(resetFlightInput));
+        if (st.systemId === 'kepler-oceanica' && (item.id === 'kep-star' || item.id === 'kep-22b')) {
+          listEl.appendChild(createKeplerObservation(resetFlightInput, item.id));
         }
         const trappistObservation = createTrappistObservation(item.id, { beforeOpen: resetFlightInput });
         if (trappistObservation) listEl.appendChild(trappistObservation);
@@ -716,6 +719,14 @@ function syncColonyPanel(st) {
         if (velaObservation) listEl.appendChild(velaObservation);
         const carinaObservation = createCarinaObservation(item.id, resetFlightInput);
         if (carinaObservation) listEl.appendChild(carinaObservation);
+        carBeltGuide.append(listEl, st.systemId, item);
+        carToxicBridge.addGuideEntry(listEl, st.systemId, item.id);
+        const cometAction = createCarCometAction(scene, item, resetFlightInput, () => {
+          autoTourScheduler.stop();
+          colonyPanelOpen = false;
+          syncColonyPanel(scene.getStatus());
+        });
+        if (cometAction) listEl.appendChild(cometAction);
         const carinaLavaObservation = createCarinaLavaObservation(item.id, resetFlightInput);
         if (carinaLavaObservation) listEl.appendChild(carinaLavaObservation);
         const gargantuaObservation = createGargantuaObservation(item.id, resetFlightInput);
@@ -2410,12 +2421,19 @@ const skyPanel = bindSkyPanel(scene,{
   },
   photo:captureSightseeingPostcard,
 });
+const carBeltGuide = bindCarBeltGuide(scene, resetFlightInput);
+const carToxicBridge = createCarToxicBridge(scene, resetFlightInput);
 const session = bindAtlasSession({
   host, ledger, ship: scene, audio: bridgeAudio, resetFlight: resetFlightInput,
   stopTour: () => { autoTourScheduler.stop(); setSettingsPopoverOpen(false); },
 });
 function loop() {
-  if (session.frame(input)) {
+  if (suspendCarCometFrame(scene)) {
+    lastLoopPerfMs = performance.now();
+    requestAnimationFrame(loop);
+    return;
+  }
+  if (carToxicBridge.sync(hudHidden) || carBeltGuide.paused() || session.frame(input)) {
     nativeSixFlight.sync(0, true);
     skyPanel.hide();
     lastLoopPerfMs = performance.now();
