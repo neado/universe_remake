@@ -576,9 +576,12 @@
       "id": "t1e-i",
       "lane": "nearby",
       "system": "trappist-1",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:t1e-i"
+      ],
+      "local_evidence_builds": [
+        "44af78728f6485f0f1ae1441ed8a930ec8c251d3a20be4988bbd4e68fb1b487b"
       ]
     },
     {
@@ -611,9 +614,12 @@
       "id": "t1g-i",
       "lane": "nearby",
       "system": "trappist-1",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:t1g-i"
+      ],
+      "local_evidence_builds": [
+        "44af78728f6485f0f1ae1441ed8a930ec8c251d3a20be4988bbd4e68fb1b487b"
       ]
     },
     {
@@ -657,9 +663,12 @@
       "id": "sirius-2",
       "lane": "nearby",
       "system": "sirius",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:sirius-2"
+      ],
+      "local_evidence_builds": [
+        "44af78728f6485f0f1ae1441ed8a930ec8c251d3a20be4988bbd4e68fb1b487b"
       ]
     },
     {
@@ -678,27 +687,36 @@
       "id": "sirius-3",
       "lane": "nearby",
       "system": "sirius",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:sirius-3"
+      ],
+      "local_evidence_builds": [
+        "44af78728f6485f0f1ae1441ed8a930ec8c251d3a20be4988bbd4e68fb1b487b"
       ]
     },
     {
       "id": "sir3-i",
       "lane": "nearby",
       "system": "sirius",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:sir3-i"
+      ],
+      "local_evidence_builds": [
+        "44af78728f6485f0f1ae1441ed8a930ec8c251d3a20be4988bbd4e68fb1b487b"
       ]
     },
     {
       "id": "sir3-ii",
       "lane": "nearby",
       "system": "sirius",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "atlas-orbit:sir3-ii"
+      ],
+      "local_evidence_builds": [
+        "44af78728f6485f0f1ae1441ed8a930ec8c251d3a20be4988bbd4e68fb1b487b"
       ]
     },
     {

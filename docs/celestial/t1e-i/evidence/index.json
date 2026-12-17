@@ -1,0 +1,234 @@
+{
+  "target": {
+    "id": "t1e-i",
+    "name": "Eos",
+    "route": "atlas-orbit:t1e-i",
+    "systemId": "trappist-1",
+    "bodyId": "trappist-1e",
+    "key": "moon:trappist-1:t1e-i",
+    "moonId": "t1e-i"
+  },
+  "kind": "component only / Chromium / narrow viewport is not a phone",
+  "browser": "158.0.8127.0",
+  "build": {
+    "sha256": "c11de929f7608e6ab640a1f0853fc71248c1c66957946c95e81c901bdaba0b3b",
+    "method": "SHA-256 of exact module and harness bytes concatenated in listed order, no separators",
+    "inputs": [
+      {
+        "path": "src/celestial-observers/t1e-i/index.mjs",
+        "sha256": "749c6c2cd8d627701ecddb967f0c686df2654138fd141ab0d495c2b6caec26a0"
+      },
+      {
+        "path": "src/celestial-observers/t1e-i/relief.mjs",
+        "sha256": "210d04e2bc90e34b5a9426a06ee124389d2d2b9d37fac0dcdb988bcfbd7b839b"
+      },
+      {
+        "path": "src/celestial-observers/t1e-i/scene.mjs",
+        "sha256": "77799805839c4dbb6aaa9876b8ed2807f4b94d94ac95dfb424599c3a39c9e908"
+      },
+      {
+        "path": "src/celestial-observers/t1e-i/prepare.mjs",
+        "sha256": "a8121a6bad7bb891a75bcb20b7263ea662edd15c9cee4cd4055dcd582630f112"
+      },
+      {
+        "path": "src/celestial-observers/t1e-i/sky.mjs",
+        "sha256": "d4153a48538e072608c268764701e8f86aae8b03977b250dd1800f7d1dc12a14"
+      },
+      {
+        "path": "src/celestial-observers/t1e-i/terrain.mjs",
+        "sha256": "91320850c698812e6e10f4c7bf809e0a72ff2bbc08995ccea22d7722f6b0b069"
+      },
+      {
+        "path": "src/celestial-observers/t1e-i/fallback.mjs",
+        "sha256": "770aa8d25a47a618ddbb05798526423e5a576def33417fc722b24b7aa0c10497"
+      },
+      {
+        "path": "tools/celestial-tests/t1e-i/preview.html",
+        "sha256": "f6dded286161d28f7fbc693a08771a31c78750caa8ff8aae61804bd77b82a4ad"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "01-eos.jpg",
+      "description": "目视全貌，母星与双坑同框",
+      "engine": "mesh",
+      "hud": false,
+      "sha256": "9a05ce5edee9b99a63ba5c9021446ed9ee601474a6561db4aaee94575ab28ad2",
+      "bytes": 334476,
+      "state": {
+        "view": "image",
+        "light": -73,
+        "longitude": 13,
+        "zoom": 1.3,
+        "percent": 34
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "02-saddle.jpg",
+      "description": "双坑边缘与鞍部，掠射光近察",
+      "engine": "mesh",
+      "hud": false,
+      "sha256": "5058e187da8d41b35b005680f8e1ef0fbc416051a609e6b0db290c71857b3e40",
+      "bytes": 411376,
+      "state": {
+        "view": "flyby",
+        "light": -78,
+        "longitude": 1,
+        "zoom": 2.05,
+        "percent": 34
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "09-scarp.jpg",
+      "description": "掠地模式 · 背面掠光山脊与孤坑",
+      "engine": "mesh",
+      "hud": true,
+      "sha256": "2102911067bf65888f3e85d1ea99ae512fa75319500cd8ac84d4311c175141ad",
+      "bytes": 353367,
+      "state": {
+        "view": "flyby",
+        "light": 62,
+        "longitude": 122,
+        "zoom": 1.75,
+        "percent": 34
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "10-eyewall.jpg",
+      "description": "目视模式 · 反向照明下的年轻坑缘与射纹",
+      "engine": "mesh",
+      "hud": true,
+      "sha256": "65f8a90f7a90888bb7816121b6567b31e4b8064e44501347d3b4dfaade0924a3",
+      "bytes": 389382,
+      "state": {
+        "view": "image",
+        "light": 64,
+        "longitude": -19,
+        "zoom": 1.7,
+        "percent": 34
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "03-far-basin.jpg",
+      "description": "背面孤坑的相对高程与等值线",
+      "engine": "mesh",
+      "hud": true,
+      "sha256": "0fa401828a8ed2810dc32c4dd1ca7c5d5fcfd92a2dc2a26da103682dc352e420",
+      "bytes": 318924,
+      "state": {
+        "view": "relief",
+        "light": 64,
+        "longitude": 117,
+        "zoom": 1.2,
+        "percent": 34
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "04-map.jpg",
+      "description": "全域展开，南部双沟与多个撞击坑",
+      "engine": "map",
+      "hud": true,
+      "sha256": "79c7bf3663236b4d1cb593511d88c95a1ba4b2022b45f2f30f0bd41113c894f5",
+      "bytes": 357487,
+      "state": {
+        "view": "map",
+        "light": 64,
+        "longitude": 12,
+        "zoom": 1.2,
+        "percent": 34
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "05-incidence.jpg",
+      "description": "坡面入射权重，假色而非温度",
+      "engine": "mesh",
+      "hud": true,
+      "sha256": "3dc968beb73af2403a06e5364e20683559170800ed17fc249079eb5497bb6e52",
+      "bytes": 291162,
+      "state": {
+        "view": "sun",
+        "light": 68,
+        "longitude": -42,
+        "zoom": 0.9,
+        "percent": 34
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "06-trial.jpg",
+      "description": "卫星轨道试算，半径超出顺行参考外缘",
+      "engine": "diagram",
+      "hud": true,
+      "sha256": "8bf40c53f982421d25426cf743e163f40fea200c39d32b08ee69191657bad54b",
+      "bytes": 249699,
+      "state": {
+        "view": "orbit",
+        "light": 68,
+        "longitude": -42,
+        "zoom": 0.9,
+        "percent": 52
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "07-limb.jpg",
+      "description": "拖转至西侧，暖色窄光缘",
+      "engine": "mesh",
+      "hud": true,
+      "sha256": "1fe163860d4f2671613c3d29eae40e9397aff5fc29947bb69eb5f254f5bbb94c",
+      "bytes": 266681,
+      "state": {
+        "view": "image",
+        "light": 123,
+        "longitude": -66,
+        "zoom": 1.1,
+        "percent": 34
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "08-portrait.jpg",
+      "description": "窄屏触控模拟，双坑地形对照",
+      "engine": "mesh",
+      "hud": true,
+      "sha256": "521e88f08eb21566eca9d95d6fba97d16223dc6c3610128fca36be5661536cab",
+      "bytes": 95720,
+      "state": {
+        "view": "relief",
+        "light": 123,
+        "longitude": -3,
+        "zoom": 1.05,
+        "percent": 34
+      },
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "componentChecks": [
+    "target identity & rejection",
+    "finite deterministic relief",
+    "model limits",
+    "enter + controls + record + exit + restore",
+    "drag + keyboard + touch emulation + Escape",
+    "hover + clean mode + canvas return + H + touch restore",
+    "oblique flyby + relief + sun + chart + cylindrical map; mesh path verified",
+    "visible controls fit viewport; no page errors"
+  ],
+  "nativeIntegration": "not tested by this harness"
+}

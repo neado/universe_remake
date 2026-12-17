@@ -1,0 +1,145 @@
+{
+  "scope": "独立游戏组件实际渲染；非原生游戏",
+  "route": "atlas-orbit:sirius-3",
+  "browser": "143.0.7499.0",
+  "buildSHA256": "5bcb7cde8c86c1e10e16b0b88edad9e4e579af17da4424d0fcb3645d744cea81",
+  "sourceSHA256": {
+    "src/celestial-observers/sirius-3/index.mjs": "666f63afabc0e6d030678616c1ed82cfab7335bb26888dbf37ff89509c91a63f",
+    "src/celestial-observers/sirius-3/scene.mjs": "4af2f8b2f82527fd6c71dc78566efff3a987d780eda35078c0bb30b11f55cd03",
+    "src/celestial-observers/sirius-3/styles.mjs": "0d85ca1d0325eb4442ca101f282962a2ffcf9daf293d72ce5ee8fc5967812934"
+  },
+  "shots": [
+    {
+      "file": "01-crown.jpg",
+      "sha256": "aa8e1d830d9f1d3441c0740f53d5a9cf39ee1d2fb99d9b2edfe71a9215c1fc90",
+      "description": "冰尘之冠：倾斜环系、上层风眼和气辉。",
+      "width": 1600,
+      "height": 900,
+      "canvas": [
+        1600,
+        900
+      ],
+      "minMeanLumaDifferenceToPrior": null
+    },
+    {
+      "file": "02-edge.jpg",
+      "sha256": "53dc5df7a92f242cced6e37c908c210f725d6e14b058fad29ecb379f95b47b2b",
+      "description": "薄如刀锋：极低仰角掠过近乎重合的环带。",
+      "width": 1600,
+      "height": 900,
+      "canvas": [
+        1600,
+        900
+      ],
+      "minMeanLumaDifferenceToPrior": 28.15
+    },
+    {
+      "file": "03-polar.jpg",
+      "sha256": "bfe82ffb54966e2cac265fe03a6dbc8d9368c7f1f0b07a7ca2146feca8a38879",
+      "description": "北极旋流：高纬视点辨认环缝和行星投射的本影。",
+      "width": 1600,
+      "height": 900,
+      "canvas": [
+        1600,
+        900
+      ],
+      "minMeanLumaDifferenceToPrior": 23.86
+    },
+    {
+      "file": "04-eye.jpg",
+      "sha256": "f4d33f2efdec2acb5573c094b5a7b26a819d4c7aba32647683b55f06718677f6",
+      "description": "风暴流场：斜看合成的风眼、剪切云纹和浓淡界面。",
+      "width": 1600,
+      "height": 900,
+      "canvas": [
+        1600,
+        900
+      ],
+      "minMeanLumaDifferenceToPrior": 60.37
+    },
+    {
+      "file": "05-terminator.jpg",
+      "sha256": "d6b1fb76868b792de6139682f97aea6a40b6c519c4279681ce726e533f5a2063",
+      "description": "暮光弧线：向夜半球转向，亮边与暗侧同框。",
+      "width": 1600,
+      "height": 900,
+      "canvas": [
+        1600,
+        900
+      ],
+      "minMeanLumaDifferenceToPrior": 36.11
+    },
+    {
+      "file": "06-eclipse.jpg",
+      "sha256": "9c82f0e4430ce53a214ea2646ad252cf146f62c8e840e4a27e2bb6ef96a8d45b",
+      "description": "星芒掠影：掠过地平线的主光、透射薄环与下缘极光。",
+      "width": 1600,
+      "height": 900,
+      "canvas": [
+        1600,
+        900
+      ],
+      "minMeanLumaDifferenceToPrior": 35.48
+    },
+    {
+      "file": "07-shadows.jpg",
+      "sha256": "329403c4648810c92051f0958cd510fa4db9dcb54368393e8ad0e3e1d003c2c2",
+      "description": "阴影刻度：从南侧看环带在云层上投影。",
+      "width": 1600,
+      "height": 900,
+      "canvas": [
+        1600,
+        900
+      ],
+      "minMeanLumaDifferenceToPrior": 35.43
+    },
+    {
+      "file": "08-ice.jpg",
+      "sha256": "e1cf77402dd0538b81dfe0cceb09b6dbf9ead817cb9a35ca3d35a57026fb9b0f",
+      "description": "冰屑海岸：近环外缘的冰屑散射和径向起伏。",
+      "width": 1600,
+      "height": 900,
+      "canvas": [
+        1600,
+        900
+      ],
+      "minMeanLumaDifferenceToPrior": 39.93
+    },
+    {
+      "file": "09-crossing.jpg",
+      "sha256": "47b46ed3a91a33c284623193c9df27b3b5d406112aaa07116c570ef4c17b30d1",
+      "description": "点按「穿越环面」完成南向越面，近侧环带转至行星上方。",
+      "width": 1600,
+      "height": 900,
+      "canvas": [
+        1600,
+        900
+      ],
+      "minMeanLumaDifferenceToPrior": 39.23
+    }
+  ],
+  "capture": {
+    "type": "jpeg",
+    "quality": 95,
+    "dpr": 1,
+    "viewport": [
+      1600,
+      900
+    ]
+  },
+  "componentChecks": [
+    "进入/默认视角",
+    "八个视点和一次跨环、场景像素差异",
+    "方向键与 Home 重置",
+    "拖动与数字键跳转",
+    "环绕/暂停",
+    "变焦复位",
+    "H 纯净视野",
+    "科学说明",
+    "Esc、X 与按钮三次独立退出",
+    "重进、回调次数与恢复焦点",
+    "窄屏组件无横向滚动",
+    "无页面错误"
+  ],
+  "nativeRoute": "候选分支未接线；本组件测试未验证原生游戏"
+}

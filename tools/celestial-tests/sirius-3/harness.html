@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas Drift | Sirius III component harness</title>
+<style>body{margin:0;background:#0a111c;color:#ebf4fc;font:16px system-ui,sans-serif}
+#entry{display:grid;place-content:center;min-height:75vh;gap:12px;text-align:center}
+#entry[hidden]{display:none} button{padding:10px;border:1px solid #547088;background:#193944;color:#fff}
+</style>
+<section id="entry"><h1>Sirius III / Sirius 3</h1><span>组件测试入口（不是原生游戏）</span><button type="button" id="enter">进入 Sirius III 观测</button></section>
+<main id="host"></main>
+<script type="module">
+import { mountObserver, routes } from '/src/celestial-observers/sirius-3/index.mjs';
+const entry=document.querySelector('#entry');
+const enter=document.querySelector('#enter');
+enter.dataset.route=routes[0];
+enter.dataset.exits="0";
+enter.onclick=()=>{
+  entry.hidden=true;
+  mountObserver(document.querySelector('#host'),{onExit:()=>{
+    enter.dataset.exits=String(Number(enter.dataset.exits)+1);
+    entry.hidden=false;
+    enter.focus();
+  }});
+};
+</script>
+</html>

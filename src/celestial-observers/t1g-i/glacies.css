@@ -1,0 +1,89 @@
+.glacies-instrument{font:15px/1.45 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#f4f7fb;color-scheme:dark;position:relative;width:100%;height:100%;overflow:hidden;isolation:isolate;background:#050a12;container-type:size;--gl-amber:#ffdc9a;--gl-ice:#a6ddea;--gl-line:#ccddf352;--gl-panel:#07121fc7;--gl-pad:4.15cqw}
+.glacies-instrument *{box-sizing:border-box}
+.glacies-instrument [hidden]{display:none!important}
+.glacies-instrument canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+.glacies-instrument canvas[data-dragging]{cursor:grabbing}
+.glacies-instrument .gl-hud{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#00060c8c,transparent 13%,transparent 83%,#020612e6);text-shadow:0 1px 10px #01050c}
+.glacies-instrument :is(button,input){cursor:pointer;pointer-events:auto}
+.glacies-instrument button{display:inline-flex;align-items:center;justify-content:center;font:500 14px/1.25 system-ui,"Noto Sans CJK SC",sans-serif;color:inherit;background:transparent;border:0;padding:0;min-height:38px;letter-spacing:.04em;transition:background-color .2s,color .2s}
+.glacies-instrument :is(button,input):focus-visible{outline:2px solid var(--gl-amber);outline-offset:3px}
+.glacies-instrument button:hover{color:var(--gl-amber);background:#91c6ea1e}
+.glacies-instrument svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.glacies-instrument :is(header,footer){position:absolute;left:var(--gl-pad);right:var(--gl-pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.glacies-instrument header{top:clamp(15px,3.4cqh,37px)}
+.glacies-instrument :is(.gl-id,.gl-modes,.gl-tools,nav,[data-chapters],.gl-info,.gl-light){display:flex;align-items:center}
+.glacies-instrument .gl-id{gap:12px;font-weight:600;font-size:15px;letter-spacing:.25em;white-space:nowrap}
+.glacies-instrument .gl-id svg{width:32px;height:32px;color:var(--gl-amber);stroke-width:1.85}
+.glacies-instrument .gl-modes{border:1px solid var(--gl-line);padding:3px;gap:1px;background:#07111ee8;border-radius:7px}
+.glacies-instrument .gl-modes button{min-height:32px;border-radius:4px;color:#d2dfec;padding:0 16px;font-size:13px}
+.glacies-instrument .gl-modes button[aria-pressed=true]{background:#324054;color:#ffdfa0}
+.glacies-instrument .gl-modes button:before{content:'';width:5px;height:5px;background:var(--gl-ice);border-radius:100%;margin-right:8px}
+.glacies-instrument .gl-modes [data-mode=visible]:before{background:var(--gl-amber)}
+.glacies-instrument .gl-tools{justify-self:end;gap:14px}
+.glacies-instrument [data-frame]{width:40px;border-radius:5px}
+.glacies-instrument [data-exit],.glacies-instrument [data-reset]{height:40px;padding-inline:16px;background:var(--gl-panel);border:1px solid var(--gl-line);border-radius:6px}
+.glacies-instrument [data-exit] span{margin-left:11px;color:var(--gl-amber)}
+.glacies-instrument .gl-caption{position:absolute;bottom:16.5cqh;left:var(--gl-pad);width:min(27cqw,405px);color:#f4f7fa}
+.glacies-instrument[data-close=true] .gl-hud{background:linear-gradient(90deg,#010611df,transparent 38%),linear-gradient(#00050ec9,transparent 22%,transparent 64%,#020814e6)}
+.glacies-instrument .gl-caption small{color:var(--gl-amber);font-size:13px;line-height:16px;letter-spacing:.105em}
+.glacies-instrument .gl-caption small span{display:inline-block;width:30px;height:1px;background:linear-gradient(90deg,#e7bc77, #e7bc7726);vertical-align:middle;margin-inline:9px}
+.glacies-instrument h1{font:400 clamp(52px,min(6.1cqw,11cqh),102px)/1.06 "Georgia","Liberation Serif","Noto Serif",serif;letter-spacing:-.04em;margin:9px 0 6px}
+.glacies-instrument .gl-local{letter-spacing:.31em;font-weight:500;font-size:clamp(15px,1.2cqw,21px);color:#dfeff5}
+.glacies-instrument .gl-info{font-size:clamp(16px,1.32cqw,21px);gap:13px;margin-top:clamp(20px,4cqh,41px);font-weight:500}
+.glacies-instrument .gl-info b{font:400 .72em/1.22 monospace;color:var(--gl-ice);border-right:1px solid var(--gl-line);padding-right:13px}
+.glacies-instrument p{line-height:1.8;max-width:23em;font-size:clamp(14px,1cqw,16px);margin:8px 0 13px;color:#ccdbe7}
+.glacies-instrument .gl-coords,.glacies-instrument .gl-light output{font:12px/1.4 ui-monospace,monospace;letter-spacing:.08em;white-space:pre;color:var(--gl-ice)}
+.glacies-instrument .gl-light{position:absolute;right:var(--gl-pad);bottom:15.3cqh;gap:12px;color:#e1e9ed}
+.glacies-instrument .gl-light label{display:grid;grid-template-columns:1fr auto;gap:7px 15px;font-size:12px;padding:8px 14px;background:#050b14b8;border:1px solid var(--gl-line);border-radius:6px;pointer-events:auto}
+.glacies-instrument .gl-light input{accent-color:var(--gl-amber);width:133px;margin:0;height:11px;grid-column:span 2}
+.glacies-instrument [data-reset]{height:54px;padding-inline:13px}
+.glacies-instrument footer{bottom:0;height:10.35cqh;min-height:57px;border-top:1px solid var(--gl-line)}
+.glacies-instrument .gl-keys,.glacies-instrument .gl-badge{font-size:13px;color:#b9cada;letter-spacing:.06em;white-space:nowrap}
+.glacies-instrument .gl-keys span{color:#f7f7f7;margin-left:15px}
+.glacies-instrument .gl-keys span:first-child{margin:0}
+.glacies-instrument .gl-badge{text-align:right}
+.glacies-instrument [data-chapters]{gap:2px}
+.glacies-instrument nav button{color:#becbd6;width:clamp(34px,3.2cqw,49px);font:500 14px ui-monospace,monospace;position:relative;border-radius:4px}
+.glacies-instrument nav button:is([data-prev],[data-next]){font:normal 27px/1 sans-serif;color:#fff}
+.glacies-instrument nav button[aria-current=true]{color:var(--gl-amber)}
+.glacies-instrument nav button[aria-current=true]:after{content:'';width:57%;position:absolute;bottom:1px;height:2px;border-radius:2px;background:var(--gl-amber);box-shadow:0 0 12px #f6b458b8}
+.glacies-instrument .gl-boot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 21px;border-radius:6px;white-space:nowrap;background:#111a29ef;letter-spacing:.06em;color:var(--gl-ice);font-size:14px}
+@container (max-width:1000px) {
+ .glacies-instrument .gl-keys,.glacies-instrument .gl-badge{display:none}
+ .glacies-instrument footer{display:flex;justify-content:center}
+ .glacies-instrument .gl-caption{width:32cqw}
+ .glacies-instrument .gl-id{font-size:13px;letter-spacing:.165em}
+}
+@container (max-aspect-ratio: 7/6) {
+ .glacies-instrument .gl-caption{left:var(--gl-pad);right:var(--gl-pad);bottom:auto;top:13cqh;width:auto}
+ .glacies-instrument .gl-caption h1{font-size:clamp(39px,9cqw,52px);margin:2px 0 1px}
+ .glacies-instrument .gl-info,.glacies-instrument .gl-coords{position:absolute;top:65cqh;margin:0;font-size:16px}
+ .glacies-instrument .gl-coords{top:69cqh;font-size:11px}
+ .glacies-instrument .gl-light{bottom:15.7cqh;gap:5px}
+ .glacies-instrument .gl-light input{width:100px}
+ .glacies-instrument .gl-light label{font-size:11px}
+ .glacies-instrument [data-reset]{display:none}
+ .glacies-instrument .gl-caption p,.glacies-instrument .gl-local{display:none}
+ .glacies-instrument .gl-caption small{font-size:10px;letter-spacing:.05em}
+ .glacies-instrument .gl-caption small span{width:19px;margin:0 4px}
+ .glacies-instrument .gl-id span{display:none}
+ .glacies-instrument .gl-id svg{width:26px}
+ .glacies-instrument .gl-tools{gap:5px}
+ .glacies-instrument [data-exit]{padding:0 8px;font-size:12px}
+ .glacies-instrument [data-exit] span{display:none}
+ .glacies-instrument [data-frame]{width:28px}
+ .glacies-instrument header{display:flex;gap:7px;justify-content:space-between}
+ .glacies-instrument .gl-modes button{padding:0 8px;font-size:12px;min-height:34px}
+ .glacies-instrument nav button{width:8.55cqw;min-height:42px;font-size:13px}
+ .glacies-instrument .gl-light,.glacies-instrument .gl-info,.glacies-instrument .gl-coords{filter:drop-shadow(0 1px 4px #030911)}
+ .glacies-instrument .gl-hud,.glacies-instrument[data-close=true] .gl-hud{background:linear-gradient(#020610db,transparent 26%,transparent 65%,#020a16eb 89%)}
+}
+@container (max-height:650px) {
+ .glacies-instrument .gl-caption p,.glacies-instrument .gl-local{display:none}
+ .glacies-instrument .gl-info{margin-top:9px}
+ .glacies-instrument .gl-caption{bottom:19cqh}
+ .glacies-instrument .gl-caption h1{font-size:37px;margin:1px 0}
+ .glacies-instrument .gl-light{bottom:21cqh}
+ .glacies-instrument .gl-coords{display:none}
+ .glacies-instrument footer{min-height:44px}
+}

@@ -7,6 +7,9 @@ const entries = new Map([
   ['velad-i', ['vela-pulsar','vela-d']], ['cygd-i', ['cygnus-binary','cygnus-d']],
   ['cygd-ii', ['cygnus-binary','cygnus-d']], ['ghalo-ii', ['gargantua','gargantua-halo']],
   ['dgarden-i', ['dyson-horizon','dyson-garden']], ['dyson-relay-inner', ['dyson-horizon',null]],
+  ['t1e-i', ['trappist-1','trappist-1e']], ['t1g-i', ['trappist-1','trappist-1g']],
+  ['sirius-2', ['sirius',null]], ['sirius-3', ['sirius',null]],
+  ['sir3-i', ['sirius','sirius-3']], ['sir3-ii', ['sirius','sirius-3']],
 ]);
 
 export function atlas6Identity(system, raw) {

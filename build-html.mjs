@@ -1,3 +1,4 @@
+import { observationWorkerDefines } from './tools/bundle-observation-workers.mjs';
 import { build } from 'esbuild';
 import { mkdir, readFile, writeFile, rm, rename } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -11,6 +12,7 @@ await mkdir(out, { recursive: true });
 
 await build({
   entryPoints: [resolve(root, 'src/main.js')],
+  define: await observationWorkerDefines(root),
   bundle: true,
   splitting: false,
   minify: true,

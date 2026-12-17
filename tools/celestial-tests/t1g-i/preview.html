@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glacies / ATLAS Orbit Component</title>
+<style>
+:root{color-scheme:dark}
+main,#host:not(:empty){height:100dvh;}#host:not(:empty){position:fixed;inset:0;}body:has(#host:not(:empty)){overflow:hidden;padding:0}body{background:radial-gradient(ellipse at 50% 5%,#1e3946 0%,#101928 46%,#070d18 100%);margin:0;color:#edf8fb;min-height:100dvh;padding:19px 17px;box-sizing:border-box;font:15px/1.45 system-ui,sans-serif}
+#gate{max-width:640px;padding:30px;border:1px solid #41656a;border-radius:15px;background:#10232d;margin:23px auto}
+#gate p{color:#bad1d9}
+#gate small{color:#99d7d9;letter-spacing:.09em}
+#gate button{color:#effaf8;background:#183b46;padding:10px 14px;border:1px solid #70afbc;border-radius:8px;font:inherit;cursor:pointer}
+#gate button:focus-visible{outline:2px solid #aaffea;outline-offset:4px}
+@media(max-width:510px){body{padding:8px 5px}}
+<!-- GLACIES_STYLE -->
+</style>
+<main>
+<section id="gate"><small>ATLAS ORBIT / COMPONENT HARNESS</small>
+<h1>Glacies · Glacial fault observatory</h1>
+<p>Fictional satellite of TRAPPIST-1g. Model terrain only; not an astronomical image or a native game entry.</p>
+<button id="enter" type="button">Enter Glacies orbit</button>
+<p id="status" role="status">Standing by: atlas-orbit:t1g-i</p>
+</section>
+<div id="host"></div>
+</main>
+<script><!-- GLACIES_JS --></script>
+</html>
