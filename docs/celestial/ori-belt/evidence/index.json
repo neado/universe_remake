@@ -1,0 +1,263 @@
+{
+  "id": "ori-belt",
+  "system": "ancient-gate",
+  "route": "deep-approach:ori-belt",
+  "kind": "component only; simulated approach, not native Explore",
+  "buildSha256": "0174b3bee6bf1112d3910ce9f128d1b18513d547e1fa272efa8885adaa3b0b17",
+  "browser": "158.0.8127.0",
+  "quality": 94,
+  "deviceScaleFactor": 1,
+  "screenshots": [
+    {
+      "file": "01-track.jpg",
+      "description": "断航道 · 全景与破损的环形肋骨",
+      "sha256": "35b7eeb653448e3696e8707d46b026dbbae162ef12bb8663fde171b63812b8f7",
+      "width": 1600,
+      "height": 900,
+      "bytes": 431695,
+      "frame": {
+        "width": 1600,
+        "height": 900,
+        "view": 0,
+        "band": 0,
+        "slide": 0,
+        "climb": 0,
+        "zoom": 1,
+        "fragments": 8802,
+        "camera": [
+          0,
+          0,
+          12
+        ],
+        "calls": 56,
+        "triangles": 407272
+      }
+    },
+    {
+      "file": "02-scarp.jpg",
+      "description": "崖壁 · 比较暗色覆尘面和断崖露出的亮冰。",
+      "sha256": "4d95b7e31f5eda7a26234b3f1cbe3417811acb181a7e2cca21f70963f4f7c205",
+      "width": 1600,
+      "height": 900,
+      "bytes": 434203,
+      "frame": {
+        "width": 1600,
+        "height": 900,
+        "view": 1,
+        "band": 0,
+        "slide": 0,
+        "climb": 0,
+        "zoom": 1,
+        "fragments": 8802,
+        "camera": [
+          -2.2,
+          0.35,
+          6.7
+        ],
+        "calls": 48,
+        "triangles": 342142
+      }
+    },
+    {
+      "file": "03-keel.jpg",
+      "description": "龙骨 · 穿过断裂的肋骨，沿铜色内梁寻找断面。",
+      "sha256": "d08ff5ee19dd3ed55aa1856b2c4b093bd1f99c9cdde58d4814e3bf78b77e3403",
+      "width": 1600,
+      "height": 900,
+      "bytes": 438119,
+      "frame": {
+        "width": 1600,
+        "height": 900,
+        "view": 2,
+        "band": 0,
+        "slide": 0,
+        "climb": 0,
+        "zoom": 1,
+        "fragments": 8802,
+        "camera": [
+          2.8,
+          -1.35,
+          2.1
+        ],
+        "calls": 52,
+        "triangles": 377112
+      }
+    },
+    {
+      "file": "04-ice.jpg",
+      "description": "冰锋 · 转动视角，观察晶面反光的位置变化。",
+      "sha256": "09739b7b59fcffa9814cdf93876ad376d96b9e33ed12ba8c02a1ba4cc79f4407",
+      "width": 1600,
+      "height": 900,
+      "bytes": 386428,
+      "frame": {
+        "width": 1600,
+        "height": 900,
+        "view": 3,
+        "band": 0,
+        "slide": 0,
+        "climb": 0,
+        "zoom": 1,
+        "fragments": 8802,
+        "camera": [
+          3.65,
+          1.6,
+          5.7
+        ],
+        "calls": 47,
+        "triangles": 342186
+      }
+    },
+    {
+      "file": "05-overhead.jpg",
+      "description": "俯瞰 · 俯看分散的碎块，再与沿带投影比较。",
+      "sha256": "77b749a93564fee7cb992443299f560e1b3ad9fa7c66edc9f42a6081714e8386",
+      "width": 1600,
+      "height": 900,
+      "bytes": 435642,
+      "frame": {
+        "width": 1600,
+        "height": 900,
+        "view": 4,
+        "band": 0,
+        "slide": 0,
+        "climb": 0,
+        "zoom": 1,
+        "fragments": 8802,
+        "camera": [
+          1,
+          11,
+          4.5
+        ],
+        "calls": 54,
+        "triangles": 398272
+      }
+    },
+    {
+      "file": "06-reverse.jpg",
+      "description": "背弧 · 绕到背侧，观察亮面方向和断环缺口。",
+      "sha256": "6e45d64a363e362f576e66162018199e8548224f7fcb90d63715372f87e4197a",
+      "width": 1600,
+      "height": 900,
+      "bytes": 447068,
+      "frame": {
+        "width": 1600,
+        "height": 900,
+        "view": 5,
+        "band": 0,
+        "slide": 0,
+        "climb": 0,
+        "zoom": 1,
+        "fragments": 8802,
+        "camera": [
+          -5.7,
+          1.6,
+          -7.7
+        ],
+        "calls": 53,
+        "triangles": 361772
+      }
+    },
+    {
+      "file": "07-sheet.jpg",
+      "description": "薄层 · 沿碎片层掠视，近大远小并不代表密度相同。",
+      "sha256": "6b6c34c4419428b2f9a40f6ba831f8444b999630f1fc3e73c8952480fc0bcbfd",
+      "width": 1600,
+      "height": 900,
+      "bytes": 441539,
+      "frame": {
+        "width": 1600,
+        "height": 900,
+        "view": 6,
+        "band": 0,
+        "slide": 0,
+        "climb": 0,
+        "zoom": 1,
+        "fragments": 8802,
+        "camera": [
+          6.84,
+          1.2,
+          3.65
+        ],
+        "calls": 53,
+        "triangles": 381612
+      }
+    },
+    {
+      "file": "08-ice-map.jpg",
+      "description": "伪彩推演 · 岩崖露冰与覆尘",
+      "sha256": "6b2d37c12001dd051d4c5fff35f38081059e3c4073acf24d99da88550b491655",
+      "width": 1600,
+      "height": 900,
+      "bytes": 454644,
+      "frame": {
+        "width": 1600,
+        "height": 900,
+        "view": 1,
+        "band": 1,
+        "slide": 0,
+        "climb": 0,
+        "zoom": 1.14,
+        "fragments": 8802,
+        "camera": [
+          -2.2,
+          0.35,
+          6.7
+        ],
+        "calls": 46,
+        "triangles": 337640
+      }
+    },
+    {
+      "file": "09-cut.jpg",
+      "description": "移轴观察 · 仅保留示意半径至少 0.12 的大块与残骸",
+      "sha256": "82c4461bc5017979974302907f5e73c747bf213004d6a199a9fabe44e6ca38a0",
+      "width": 1600,
+      "height": 900,
+      "bytes": 390195,
+      "frame": {
+        "width": 1600,
+        "height": 900,
+        "view": 4,
+        "band": 2,
+        "slide": 0.52,
+        "climb": 0,
+        "zoom": 2.08,
+        "fragments": 782,
+        "camera": [
+          1.4784980161212082,
+          10.859735783029855,
+          4.647531684752192
+        ],
+        "calls": 33,
+        "triangles": 140792
+      }
+    },
+    {
+      "file": "10-narrow.jpg",
+      "description": "窄屏触控模拟 · 冰锋露冰示踪，非手机真机",
+      "sha256": "106139e8c068ce6659cddc6f1c587ca9d800a7bcc0acbac0834ffae5af1d4a66",
+      "width": 432,
+      "height": 852,
+      "bytes": 127175,
+      "frame": {
+        "width": 432,
+        "height": 852,
+        "view": 3,
+        "band": 1,
+        "slide": 0,
+        "climb": 0,
+        "zoom": 1,
+        "fragments": 8802,
+        "camera": [
+          3.65,
+          1.6,
+          5.7
+        ],
+        "calls": 40,
+        "triangles": 300998
+      }
+    }
+  ],
+  "errors": []
+}
