@@ -1,0 +1,595 @@
+{
+  "id": "bin-icegiant",
+  "sys": "cygnus-binary",
+  "entry": {
+    "route": "deep-approach:bin-icegiant",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "label": "虚构 · 冰巨星环影 / 双星 · 蓝 1 红 1",
+      "blue": 1,
+      "red": 1,
+      "ringFlux": [
+        1,
+        1
+      ],
+      "curtainTriangles": 9216,
+      "shadowDepth": 0.26
+    },
+    "status": "虚构 · 冰巨星环影 / 双星 · 蓝 1 红 1"
+  },
+  "frames": [
+    {
+      "phase": 14,
+      "before": {
+        "route": "deep-approach:bin-icegiant",
+        "mode": "0",
+        "phase": "0.14000",
+        "active": "scrub",
+        "camera": [
+          -1336.646055,
+          44.561332,
+          2350.098761,
+          0.062478,
+          0.987826,
+          0.129749,
+          -0.058835,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "label": "虚构 · 冰巨星环影 / 双星 · 蓝 1 红 1",
+          "blue": 1,
+          "red": 1,
+          "ringFlux": [
+            1,
+            1
+          ],
+          "curtainTriangles": 9216,
+          "shadowDepth": 0.26
+        },
+        "status": "虚构 · 冰巨星环影 / 双星 · 蓝 1 红 1"
+      },
+      "after": {
+        "route": "deep-approach:bin-icegiant",
+        "mode": "1",
+        "phase": "0.14000",
+        "active": "compare",
+        "camera": [
+          -1336.646055,
+          44.561332,
+          2350.098761,
+          0.062478,
+          0.987826,
+          0.129749,
+          -0.058835,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "label": "虚构 · 冰巨星环影 / 仅红星 · 蓝 0 红 1",
+          "blue": 0,
+          "red": 1,
+          "ringFlux": [
+            0,
+            1
+          ],
+          "curtainTriangles": 9216,
+          "shadowDepth": 0.26
+        },
+        "status": "虚构 · 冰巨星环影 / 仅红星 · 蓝 0 红 1"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          13.090072222222222,
+          32.64325925925926,
+          59.724746296296296
+        ],
+        "pixelsOver16": 298806,
+        "samplePixels": 540000
+      },
+      "pathA": "14-a.png",
+      "pathB": "14-b.png",
+      "flightA": {
+        "position": [
+          -1334.5228407615016,
+          38.907581582762226,
+          2359.237254284265
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -1334.5228407615016,
+          38.907581582762226,
+          2359.237254284265
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 34,
+      "before": {
+        "route": "deep-approach:bin-icegiant",
+        "mode": "0",
+        "phase": "0.34000",
+        "active": "scrub",
+        "camera": [
+          -1272.979908,
+          25.77985,
+          2431.367911,
+          0.002215,
+          0.966698,
+          0.055175,
+          0.249893,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "label": "虚构 · 冰巨星环影 / 双星 · 蓝 1 红 1",
+          "blue": 1,
+          "red": 1,
+          "ringFlux": [
+            1,
+            1
+          ],
+          "curtainTriangles": 9216,
+          "shadowDepth": 0.26
+        },
+        "status": "虚构 · 冰巨星环影 / 双星 · 蓝 1 红 1"
+      },
+      "after": {
+        "route": "deep-approach:bin-icegiant",
+        "mode": "1",
+        "phase": "0.34000",
+        "active": "compare",
+        "camera": [
+          -1272.979908,
+          25.77985,
+          2431.367911,
+          0.002215,
+          0.966698,
+          0.055175,
+          0.249893,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "label": "虚构 · 冰巨星环影 / 仅红星 · 蓝 0 红 1",
+          "blue": 0,
+          "red": 1,
+          "ringFlux": [
+            0,
+            1
+          ],
+          "curtainTriangles": 9216,
+          "shadowDepth": 0.26
+        },
+        "status": "虚构 · 冰巨星环影 / 仅红星 · 蓝 0 红 1"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          8.088725925925926,
+          12.933757407407407,
+          21.926077777777778
+        ],
+        "pixelsOver16": 259078,
+        "samplePixels": 540000
+      },
+      "pathA": "34-a.png",
+      "pathB": "34-b.png",
+      "flightA": {
+        "position": [
+          -1270.9989198220578,
+          23.288250322987675,
+          2441.84897058409
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -1270.9989198220578,
+          23.288250322987675,
+          2441.84897058409
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 57,
+      "before": {
+        "route": "deep-approach:bin-icegiant",
+        "mode": "0",
+        "phase": "0.57000",
+        "active": "scrub",
+        "camera": [
+          -1272.159054,
+          30.943189,
+          2516.809668,
+          -0.07943,
+          0.683712,
+          -0.090317,
+          0.719772,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "label": "虚构 · 冰巨星环影 / 双星 · 蓝 1 红 1",
+          "blue": 1,
+          "red": 1,
+          "ringFlux": [
+            1,
+            1
+          ],
+          "curtainTriangles": 9216,
+          "shadowDepth": 0.26
+        },
+        "status": "虚构 · 冰巨星环影 / 双星 · 蓝 1 红 1"
+      },
+      "after": {
+        "route": "deep-approach:bin-icegiant",
+        "mode": "1",
+        "phase": "0.57000",
+        "active": "compare",
+        "camera": [
+          -1272.159054,
+          30.943189,
+          2516.809668,
+          -0.07943,
+          0.683712,
+          -0.090317,
+          0.719772,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "label": "虚构 · 冰巨星环影 / 仅红星 · 蓝 0 红 1",
+          "blue": 0,
+          "red": 1,
+          "ringFlux": [
+            0,
+            1
+          ],
+          "curtainTriangles": 9216,
+          "shadowDepth": 0.26
+        },
+        "status": "虚构 · 冰巨星环影 / 仅红星 · 蓝 0 红 1"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          2.7685351851851854,
+          3.9831796296296296,
+          4.581105555555555
+        ],
+        "pixelsOver16": 31525,
+        "samplePixels": 540000
+      },
+      "pathA": "57-a.png",
+      "pathB": "57-b.png",
+      "flightA": {
+        "position": [
+          -1279.904273735952,
+          31.943220291441193,
+          2524.4905870376097
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -1279.904273735952,
+          31.943220291441193,
+          2524.4905870376097
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 80,
+      "before": {
+        "route": "deep-approach:bin-icegiant",
+        "mode": "0",
+        "phase": "0.80000",
+        "active": "scrub",
+        "camera": [
+          -1349.301923,
+          60.043004,
+          2546.776107,
+          -0.104757,
+          0.197796,
+          -0.088301,
+          0.970621,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "label": "虚构 · 冰巨星环影 / 双星 · 蓝 1 红 1",
+          "blue": 1,
+          "red": 1,
+          "ringFlux": [
+            1,
+            1
+          ],
+          "curtainTriangles": 9216,
+          "shadowDepth": 0.26
+        },
+        "status": "虚构 · 冰巨星环影 / 双星 · 蓝 1 红 1"
+      },
+      "after": {
+        "route": "deep-approach:bin-icegiant",
+        "mode": "1",
+        "phase": "0.80000",
+        "active": "compare",
+        "camera": [
+          -1349.301923,
+          60.043004,
+          2546.776107,
+          -0.104757,
+          0.197796,
+          -0.088301,
+          0.970621,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "label": "虚构 · 冰巨星环影 / 仅红星 · 蓝 0 红 1",
+          "blue": 0,
+          "red": 1,
+          "ringFlux": [
+            0,
+            1
+          ],
+          "curtainTriangles": 9216,
+          "shadowDepth": 0.26
+        },
+        "status": "虚构 · 冰巨星环影 / 仅红星 · 蓝 0 红 1"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          7.9646888888888885,
+          14.411298148148148,
+          16.487968518518517
+        ],
+        "pixelsOver16": 120342,
+        "samplePixels": 540000
+      },
+      "pathA": "80-a.png",
+      "pathB": "80-b.png",
+      "flightA": {
+        "position": [
+          -1358.5292260918527,
+          61.16931912836017,
+          2540.9818617230094
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -1358.5292260918527,
+          61.16931912836017,
+          2540.9818617230094
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:bin-icegiant",
+    "mode": "0",
+    "phase": "0.80000",
+    "active": "compare",
+    "camera": [
+      -1349.301923,
+      60.043004,
+      2546.776107,
+      -0.104757,
+      0.197796,
+      -0.088301,
+      0.970621,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "label": "虚构 · 冰巨星环影 / 双星 · 蓝 1 红 1",
+      "blue": 1,
+      "red": 1,
+      "ringFlux": [
+        1,
+        1
+      ],
+      "curtainTriangles": 9216,
+      "shadowDepth": 0.26
+    },
+    "status": "虚构 · 冰巨星环影 / 双星 · 蓝 1 红 1"
+  },
+  "flight0": {
+    "sys": "cygnus-binary",
+    "id": "bin-icegiant",
+    "active": true,
+    "flight": {
+      "position": [
+        -1358.5292260918527,
+        61.16931912836017,
+        2540.9818617230094
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "cygnus-binary",
+    "id": "bin-icegiant",
+    "active": true,
+    "flight": {
+      "position": [
+        -1362.1189049861632,
+        62.02689254333026,
+        2539.37548207589
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "cygnus-binary",
+    "id": "bin-icegiant",
+    "active": false,
+    "flight": {
+      "position": [
+        -1366.530210403913,
+        62.833478101462646,
+        2537.2290534515737
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "cygnus-binary",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        -1369.1024507044892,
+        63.25838580806099,
+        2535.9351322793877
+      ],
+      "velocity": [
+        -10.727977932129054,
+        3.436540961072782,
+        -5.474233535706265
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.81455",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "bin-moon",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.81455",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": [],
+  "reviewedAgainstDevelopment": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "controlledEffectRegion": {
+    "object": "云涡球面",
+    "fullViewport": [
+      1600,
+      900
+    ],
+    "beforeFile": "01-reference.png",
+    "afterFile": "01-comparison.png",
+    "inclusiveStartExclusiveEndPixelBox": [
+      735,
+      420,
+      1115,
+      583
+    ],
+    "regionPixels": 61940,
+    "pixelsMaxRgbDeltaOver16": 61940,
+    "meanAbsRgb8bit": [
+      19.176,
+      74.307,
+      147.443
+    ],
+    "notes": "Original same-camera frame pair. Crop for numerical analysis only; no HUD/buttons in ROI. Not an astronomy measurement."
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "kep-gas-moon",
+  "sourceCommit": "214e9504c8e01d590f2cec94f488f67b65452652943efce8720bf0787d2a80a5",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "routes": {
+    "deep-approach:kep-gas-moon": {
+      "kind": "flight-scene",
+      "entry": "Explore 主画面按 G，目录天体，近轨中按 G 开原生主景操作",
+      "exit": "按 Esc 退出巡飞回到飞船；W 接管，见 trial 的位置差",
+      "reset": "G 关闭再按 G，默认模式 0",
+      "neighbor": "同系统实际点击 kep-gas，没有目标主景控制或残留路线",
+      "focus": "打开时焦点为切换实景对照，退出回到 Explore 全视口画布",
+      "report": {
+        "file": "trial.json",
+        "sha256": "c497b1c842182c1163c8d15243c5dc8925ccde27bdb2d686c1ebd7df23f5ffe7"
+      },
+      "change": {
+        "action": "在同一停住的巡飞机位按「切换实景对照」；trial 有实际渲染状态与中心区域差值",
+        "channel": "main-renderer",
+        "before": "6d9a8ba45d8d3150a66bc46b84a26630803a818ce7bd70e19f765009b92798e4",
+        "after": "05c5e636d6c86b03abb7269c9fab37734ee107d5661860677a7cbe2d74594e94"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-reference.png",
+      "sha256": "986ab3017f2b12d328c1057282792eeca76de83ffe86b2cf266b61fa2d0a9a27",
+      "caption": "机位 14% · 冰壳静息 · 模式 0",
+      "route": "deep-approach:kep-gas-moon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "01-comparison.png",
+      "sha256": "33b212a783e348f610d2bcee276997c1c8bb856d854fbc021502fdb0e464c3c5",
+      "caption": "机位 14% · 裂隙喷发 · 模式 1",
+      "route": "deep-approach:kep-gas-moon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "02-reference.png",
+      "sha256": "bcddaf9c2d0efcb5f4f176f71dfb2137b5fbb2a8496a7221345bd3a69d0226b9",
+      "caption": "机位 32% · 冰壳静息 · 模式 0",
+      "route": "deep-approach:kep-gas-moon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "02-comparison.png",
+      "sha256": "7fb604422e210952509e6159109004fc5b50b8bfa3d94dce00a3cdd164b7d430",
+      "caption": "机位 32% · 裂隙喷发 · 模式 1",
+      "route": "deep-approach:kep-gas-moon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "03-reference.png",
+      "sha256": "b50578d7512da35b2fefaa5b047a54fdb3124969029f94114d101ac6a813cbf6",
+      "caption": "机位 58% · 冰壳静息 · 模式 0",
+      "route": "deep-approach:kep-gas-moon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "03-comparison.png",
+      "sha256": "8871698c9c325d0ca986cf6d021f64c3e37aec7f98b0ec24a65764d0391a0d8b",
+      "caption": "机位 58% · 裂隙喷发 · 模式 1",
+      "route": "deep-approach:kep-gas-moon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "04-reference.png",
+      "sha256": "1feb1c5c13a2b58ac86ed1bf8fbb6de5cbbe14028cc319dc867d56d57540ce1f",
+      "caption": "机位 82% · 冰壳静息 · 模式 0",
+      "route": "deep-approach:kep-gas-moon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "04-comparison.png",
+      "sha256": "77a81b1afb8fcf8e2853e57bab9968e8c995844cc23bc16466dc49bb4c6777e1",
+      "caption": "机位 82% · 裂隙喷发 · 模式 1",
+      "route": "deep-approach:kep-gas-moon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "instrument-after.png",
+      "sha256": "07d4a9e71349ad3b27951f71e1f0c61c944909f631dae94551fa1eb5a8db6b06",
+      "caption": "原生观测仪 · 操作后 · 固定机位相位对照：逆光→侧光，源线投影不变",
+      "route": "deep-approach:kep-gas-moon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "instrument-renderer"
+    },
+    {
+      "file": "instrument-before.png",
+      "sha256": "4027cda600486ca4bf4bd4c241499bd1b675f3d153b39f012266d859d2b94cf8",
+      "caption": "原生观测仪 · 操作前 · 固定机位相位对照：逆光→侧光，源线投影不变",
+      "route": "deep-approach:kep-gas-moon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "instrument-renderer"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "2aca9b44173e7a38370e8433f6e389b66d3a5e3b44c2c09ad864ce0cf526acaa"
+  },
+  "instrumentChecks": {
+    "deep-approach:kep-gas-moon": {
+      "channel": "instrument-renderer",
+      "report": {
+        "file": "instrument-trial.json",
+        "sha256": "29d41cca2abbee31de359cf1e3d7bd754447e9b013abe3957cdc9cc612f300fb"
+      }
+    }
+  },
+  "reviewedAgainstDevelopment": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f"
+}

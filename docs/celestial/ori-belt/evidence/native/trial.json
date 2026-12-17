@@ -1,0 +1,579 @@
+{
+  "id": "ori-belt",
+  "sys": "ancient-gate",
+  "entry": {
+    "route": "deep-approach:ori-belt",
+    "mode": "0",
+    "phase": "0.02912",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "id": "ori-belt",
+      "route": "deep-approach:ori-belt",
+      "mode": 0,
+      "label": "反射光",
+      "channel": "main-renderer",
+      "fragments": 3156,
+      "fineVisible": true,
+      "drawnMode": null,
+      "draws": 0
+    },
+    "status": "反射光"
+  },
+  "frames": [
+    {
+      "phase": 5,
+      "before": {
+        "route": "deep-approach:ori-belt",
+        "mode": "0",
+        "phase": "0.05000",
+        "active": "scrub",
+        "camera": [
+          1620.235027,
+          60.779079,
+          -2.856122,
+          0.029765,
+          0.725265,
+          0.082132,
+          0.682905,
+          40
+        ],
+        "measured": {
+          "id": "ori-belt",
+          "route": "deep-approach:ori-belt",
+          "mode": 0,
+          "label": "反射光",
+          "channel": "main-renderer",
+          "fragments": 3156,
+          "fineVisible": true,
+          "drawnMode": 0,
+          "draws": 149
+        },
+        "status": "反射光"
+      },
+      "after": {
+        "route": "deep-approach:ori-belt",
+        "mode": "1",
+        "phase": "0.05000",
+        "active": "compare",
+        "camera": [
+          1620.235027,
+          60.779079,
+          -2.856122,
+          0.029765,
+          0.725265,
+          0.082132,
+          0.682905,
+          40
+        ],
+        "measured": {
+          "id": "ori-belt",
+          "route": "deep-approach:ori-belt",
+          "mode": 1,
+          "label": "露冰示踪 · 青绿露冰 / 赭色覆尘（推演）",
+          "channel": "main-renderer",
+          "fragments": 3156,
+          "fineVisible": true,
+          "drawnMode": null,
+          "draws": 0
+        },
+        "status": "露冰示踪 · 青绿露冰 / 赭色覆尘（推演）"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          14.72922037037037,
+          14.824357407407408,
+          10.36625
+        ],
+        "pixelsOver16": 82720,
+        "samplePixels": 540000
+      },
+      "pathA": "5-a.png",
+      "pathB": "5-b.png",
+      "flightA": {
+        "position": [
+          1615.355760049921,
+          56.478843835238244,
+          5.980208937687264
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1615.355760049921,
+          56.478843835238244,
+          5.980208937687264
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 25,
+      "before": {
+        "route": "deep-approach:ori-belt",
+        "mode": "0",
+        "phase": "0.25000",
+        "active": "scrub",
+        "camera": [
+          1468.413977,
+          16.543453,
+          165.094984,
+          0.02933,
+          0.690832,
+          0.050697,
+          0.720639,
+          40
+        ],
+        "measured": {
+          "id": "ori-belt",
+          "route": "deep-approach:ori-belt",
+          "mode": 0,
+          "label": "反射光",
+          "channel": "main-renderer",
+          "fragments": 3156,
+          "fineVisible": true,
+          "drawnMode": 0,
+          "draws": 81
+        },
+        "status": "反射光"
+      },
+      "after": {
+        "route": "deep-approach:ori-belt",
+        "mode": "2",
+        "phase": "0.25000",
+        "active": "compare",
+        "camera": [
+          1468.413977,
+          16.543453,
+          165.094984,
+          0.02933,
+          0.690832,
+          0.050697,
+          0.720639,
+          40
+        ],
+        "measured": {
+          "id": "ori-belt",
+          "route": "deep-approach:ori-belt",
+          "mode": 2,
+          "label": "大块筛选 · 仅显示半径 ≥ 2.4 的模型碎块",
+          "channel": "main-renderer",
+          "fragments": 336,
+          "fineVisible": false,
+          "drawnMode": null,
+          "draws": 0
+        },
+        "status": "大块筛选 · 仅显示半径 ≥ 2.4 的模型碎块"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          0.9140703703703704,
+          0.9360333333333334,
+          0.9974611111111111
+        ],
+        "pixelsOver16": 8302,
+        "samplePixels": 540000
+      },
+      "pathA": "25-a.png",
+      "pathB": "25-b.png",
+      "flightA": {
+        "position": [
+          1462.3703622045016,
+          12.801394864914645,
+          173.45271843132
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1462.3703622045016,
+          12.801394864914645,
+          173.45271843132
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 55,
+      "before": {
+        "route": "deep-approach:ori-belt",
+        "mode": "0",
+        "phase": "0.55000",
+        "active": "scrub",
+        "camera": [
+          1380.303478,
+          21.734206,
+          450.13447,
+          0.016111,
+          0.619465,
+          0.04642,
+          0.783485,
+          40
+        ],
+        "measured": {
+          "id": "ori-belt",
+          "route": "deep-approach:ori-belt",
+          "mode": 0,
+          "label": "反射光",
+          "channel": "main-renderer",
+          "fragments": 3156,
+          "fineVisible": true,
+          "drawnMode": 0,
+          "draws": 76
+        },
+        "status": "反射光"
+      },
+      "after": {
+        "route": "deep-approach:ori-belt",
+        "mode": "1",
+        "phase": "0.55000",
+        "active": "compare",
+        "camera": [
+          1380.303478,
+          21.734206,
+          450.13447,
+          0.016111,
+          0.619465,
+          0.04642,
+          0.783485,
+          40
+        ],
+        "measured": {
+          "id": "ori-belt",
+          "route": "deep-approach:ori-belt",
+          "mode": 1,
+          "label": "露冰示踪 · 青绿露冰 / 赭色覆尘（推演）",
+          "channel": "main-renderer",
+          "fragments": 3156,
+          "fineVisible": true,
+          "drawnMode": null,
+          "draws": 0
+        },
+        "status": "露冰示踪 · 青绿露冰 / 赭色覆尘（推演）"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          56.92151111111111,
+          45.27127592592593,
+          26.90303148148148
+        ],
+        "pixelsOver16": 250871,
+        "samplePixels": 540000
+      },
+      "pathA": "55-a.png",
+      "pathB": "55-b.png",
+      "flightA": {
+        "position": [
+          1373.4435067888337,
+          18.401124623783826,
+          458.02188731524893
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1373.4435067888337,
+          18.401124623783826,
+          458.02188731524893
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 83,
+      "before": {
+        "route": "deep-approach:ori-belt",
+        "mode": "0",
+        "phase": "0.83000",
+        "active": "scrub",
+        "camera": [
+          1243.650073,
+          31.693193,
+          709.608068,
+          -0.02864,
+          0.581089,
+          -0.080734,
+          0.809319,
+          40
+        ],
+        "measured": {
+          "id": "ori-belt",
+          "route": "deep-approach:ori-belt",
+          "mode": 0,
+          "label": "反射光",
+          "channel": "main-renderer",
+          "fragments": 3156,
+          "fineVisible": true,
+          "drawnMode": 0,
+          "draws": 120
+        },
+        "status": "反射光"
+      },
+      "after": {
+        "route": "deep-approach:ori-belt",
+        "mode": "1",
+        "phase": "0.83000",
+        "active": "compare",
+        "camera": [
+          1243.650073,
+          31.693193,
+          709.608068,
+          -0.02864,
+          0.581089,
+          -0.080734,
+          0.809319,
+          40
+        ],
+        "measured": {
+          "id": "ori-belt",
+          "route": "deep-approach:ori-belt",
+          "mode": 1,
+          "label": "露冰示踪 · 青绿露冰 / 赭色覆尘（推演）",
+          "channel": "main-renderer",
+          "fragments": 3156,
+          "fineVisible": true,
+          "drawnMode": 1,
+          "draws": 14
+        },
+        "status": "露冰示踪 · 青绿露冰 / 赭色覆尘（推演）"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          61.48675740740741,
+          73.65005185185186,
+          54.022614814814816
+        ],
+        "pixelsOver16": 333363,
+        "samplePixels": 540000
+      },
+      "pathA": "83-a.png",
+      "pathB": "83-b.png",
+      "flightA": {
+        "position": [
+          1243.1964291038744,
+          31.369482390976742,
+          720.5656874764945
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1243.1964291038744,
+          31.369482390976742,
+          720.5656874764945
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:ori-belt",
+    "mode": "0",
+    "phase": "0.84412",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "id": "ori-belt",
+      "route": "deep-approach:ori-belt",
+      "mode": 0,
+      "label": "反射光",
+      "channel": "main-renderer",
+      "fragments": 3156,
+      "fineVisible": true,
+      "drawnMode": null,
+      "draws": 0
+    },
+    "status": "反射光"
+  },
+  "flight0": {
+    "sys": "ancient-gate",
+    "id": "ori-belt",
+    "active": true,
+    "flight": {
+      "position": [
+        1239.1615254198198,
+        34.28691306802262,
+        737.31804463911
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "ancient-gate",
+    "id": "ori-belt",
+    "active": true,
+    "flight": {
+      "position": [
+        1236.5059574036766,
+        36.164135267555494,
+        747.6096391823462
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "ancient-gate",
+    "id": "ori-belt",
+    "active": false,
+    "flight": {
+      "position": [
+        1236.5059574036766,
+        36.164135267555494,
+        747.6096391823462
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "ancient-gate",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        1226.294125004494,
+        38.64731949596307,
+        759.2829202012814
+      ],
+      "velocity": [
+        -55.399872879034824,
+        2.3150347804473936,
+        -1.1663987057977916
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "d",
+  "autoMoved": true,
+  "manualMoved": true,
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.85194",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "ori-gate",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.85194",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": [],
+  "reviewedAgainstDevelopment": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "controlledEffectRegion": {
+    "object": "冰岩露冰断崖",
+    "fullViewport": [
+      1600,
+      900
+    ],
+    "beforeFile": "01-reference.png",
+    "afterFile": "01-comparison.png",
+    "inclusiveStartExclusiveEndPixelBox": [
+      300,
+      50,
+      520,
+      300
+    ],
+    "regionPixels": 55000,
+    "pixelsMaxRgbDeltaOver16": 41079,
+    "meanAbsRgb8bit": [
+      60.456,
+      74.328,
+      57.96
+    ],
+    "notes": "Original same-camera frame pair. Crop for numerical analysis only; no HUD/buttons in ROI. Not an astronomy measurement."
+  }
+}

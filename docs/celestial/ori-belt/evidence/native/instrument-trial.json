@@ -1,0 +1,30 @@
+{
+  "id": "ori-belt",
+  "route": "deep-approach:ori-belt",
+  "category": "native-instrument",
+  "action": "同一俯瞰镜头切大块筛选",
+  "before": "俯看分散的碎块，再与沿带投影比较。\n× 1.00 / 8,802 模型碎块",
+  "after": "俯看分散的碎块，再与沿带投影比较。\n× 1.00 / 782 模型碎块\n仅留示意半径 ≥ 0.12 的碎块和残骸，比较投影遮叠。",
+  "caseReport": {},
+  "pixelDelta": {
+    "viewport": [
+      1600,
+      900
+    ],
+    "region": [
+      200,
+      180,
+      1200,
+      720
+    ],
+    "meanChannelDiff": [
+      0.7121296296296297,
+      1.068361111111111,
+      1.2669296296296297
+    ],
+    "pixelsOver16": 10483,
+    "samplePixels": 540000
+  },
+  "focus": "instrument",
+  "errors": []
+}

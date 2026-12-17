@@ -1,0 +1,575 @@
+{
+  "id": "bet-carbon",
+  "sys": "betelgeuse-supergiant",
+  "entry": {
+    "route": "deep-approach:bet-carbon",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "label": "石墨原色 · 模拟",
+      "channel": "main-renderer",
+      "visible": true,
+      "vertexCount": 4293,
+      "analyzer": 0,
+      "draws": 0,
+      "lastDrawnMode": null
+    },
+    "status": "石墨原色 · 模拟"
+  },
+  "frames": [
+    {
+      "phase": 14,
+      "before": {
+        "route": "deep-approach:bet-carbon",
+        "mode": "0",
+        "phase": "0.14000",
+        "active": "scrub",
+        "camera": [
+          1159.137786,
+          35.405362,
+          -678.285833,
+          -0.167148,
+          -0.367737,
+          -0.01644,
+          0.914637,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "label": "石墨原色 · 模拟",
+          "channel": "main-renderer",
+          "visible": true,
+          "vertexCount": 4293,
+          "analyzer": 0,
+          "draws": 4,
+          "lastDrawnMode": 0
+        },
+        "status": "石墨原色 · 模拟"
+      },
+      "after": {
+        "route": "deep-approach:bet-carbon",
+        "mode": "1",
+        "phase": "0.14000",
+        "active": "compare",
+        "camera": [
+          1159.137786,
+          35.405362,
+          -678.285833,
+          -0.167148,
+          -0.367737,
+          -0.01644,
+          0.914637,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "label": "片层偏振 · 模拟伪彩",
+          "channel": "main-renderer",
+          "visible": true,
+          "vertexCount": 4293,
+          "analyzer": 1,
+          "draws": 16,
+          "lastDrawnMode": 1
+        },
+        "status": "片层偏振 · 模拟伪彩"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          16.51534074074074,
+          16.767833333333332,
+          26.88222777777778
+        ],
+        "pixelsOver16": 296149,
+        "samplePixels": 540000
+      },
+      "pathA": "14-a.png",
+      "pathB": "14-b.png",
+      "flightA": {
+        "position": [
+          1164.4076498496445,
+          30.449885160286115,
+          -684.5193540938169
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1164.4076498496445,
+          30.449885160286115,
+          -684.5193540938169
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 35,
+      "before": {
+        "route": "deep-approach:bet-carbon",
+        "mode": "0",
+        "phase": "0.35000",
+        "active": "scrub",
+        "camera": [
+          1174.742549,
+          25.470829,
+          -720.269683,
+          -0.046648,
+          -0.654217,
+          -0.045065,
+          0.753521,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "label": "石墨原色 · 模拟",
+          "channel": "main-renderer",
+          "visible": true,
+          "vertexCount": 4293,
+          "analyzer": 0,
+          "draws": 4,
+          "lastDrawnMode": 0
+        },
+        "status": "石墨原色 · 模拟"
+      },
+      "after": {
+        "route": "deep-approach:bet-carbon",
+        "mode": "1",
+        "phase": "0.35000",
+        "active": "compare",
+        "camera": [
+          1174.742549,
+          25.470829,
+          -720.269683,
+          -0.046648,
+          -0.654217,
+          -0.045065,
+          0.753521,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "label": "片层偏振 · 模拟伪彩",
+          "channel": "main-renderer",
+          "visible": true,
+          "vertexCount": 4293,
+          "analyzer": 1,
+          "draws": 16,
+          "lastDrawnMode": 0
+        },
+        "status": "片层偏振 · 模拟伪彩"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          8.538164814814815,
+          6.60895,
+          18.194474074074073
+        ],
+        "pixelsOver16": 164829,
+        "samplePixels": 540000
+      },
+      "pathA": "35-a.png",
+      "pathB": "35-b.png",
+      "flightA": {
+        "position": [
+          1182.0150467004096,
+          23.817725520964046,
+          -726.2331566081236
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1182.0150467004096,
+          23.817725520964046,
+          -726.2331566081236
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 57,
+      "before": {
+        "route": "deep-approach:bet-carbon",
+        "mode": "0",
+        "phase": "0.57000",
+        "active": "scrub",
+        "camera": [
+          1201.861385,
+          27.981502,
+          -737.50463,
+          -0.122366,
+          0.951349,
+          0.03913,
+          -0.280055,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "label": "石墨原色 · 模拟",
+          "channel": "main-renderer",
+          "visible": true,
+          "vertexCount": 4293,
+          "analyzer": 0,
+          "draws": 3,
+          "lastDrawnMode": 0
+        },
+        "status": "石墨原色 · 模拟"
+      },
+      "after": {
+        "route": "deep-approach:bet-carbon",
+        "mode": "1",
+        "phase": "0.57000",
+        "active": "compare",
+        "camera": [
+          1201.861385,
+          27.981502,
+          -737.50463,
+          -0.122366,
+          0.951349,
+          0.03913,
+          -0.280055,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "label": "片层偏振 · 模拟伪彩",
+          "channel": "main-renderer",
+          "visible": true,
+          "vertexCount": 4293,
+          "analyzer": 1,
+          "draws": 15,
+          "lastDrawnMode": 1
+        },
+        "status": "片层偏振 · 模拟伪彩"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          6.1284074074074075,
+          3.2824555555555555,
+          8.996242592592592
+        ],
+        "pixelsOver16": 77476,
+        "samplePixels": 540000
+      },
+      "pathA": "57-a.png",
+      "pathB": "57-b.png",
+      "flightA": {
+        "position": [
+          1210.9432943748052,
+          29.302447715558674,
+          -734.8666343166874
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1210.9432943748052,
+          29.302447715558674,
+          -734.8666343166874
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 81,
+      "before": {
+        "route": "deep-approach:bet-carbon",
+        "mode": "0",
+        "phase": "0.81000",
+        "active": "scrub",
+        "camera": [
+          1237.972487,
+          43.594479,
+          -713.027298,
+          -0.20341,
+          0.911152,
+          0.073779,
+          0.35069,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "label": "石墨原色 · 模拟",
+          "channel": "main-renderer",
+          "visible": true,
+          "vertexCount": 4293,
+          "analyzer": 0,
+          "draws": 8,
+          "lastDrawnMode": 0
+        },
+        "status": "石墨原色 · 模拟"
+      },
+      "after": {
+        "route": "deep-approach:bet-carbon",
+        "mode": "1",
+        "phase": "0.81000",
+        "active": "compare",
+        "camera": [
+          1237.972487,
+          43.594479,
+          -713.027298,
+          -0.20341,
+          0.911152,
+          0.073779,
+          0.35069,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "label": "片层偏振 · 模拟伪彩",
+          "channel": "main-renderer",
+          "visible": true,
+          "vertexCount": 4293,
+          "analyzer": 1,
+          "draws": 18,
+          "lastDrawnMode": 0
+        },
+        "status": "片层偏振 · 模拟伪彩"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          7.920994444444444,
+          7.8508962962962965,
+          8.285733333333333
+        ],
+        "pixelsOver16": 86661,
+        "samplePixels": 540000
+      },
+      "pathA": "81-a.png",
+      "pathB": "81-b.png",
+      "flightA": {
+        "position": [
+          1237.8225556885495,
+          45.5376753139597,
+          -703.6792234103052
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          1237.8225556885495,
+          45.5376753139597,
+          -703.6792234103052
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:bet-carbon",
+    "mode": "0",
+    "phase": "0.81000",
+    "active": "compare",
+    "camera": [
+      1237.972487,
+      43.594479,
+      -713.027298,
+      -0.20341,
+      0.911152,
+      0.073779,
+      0.35069,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "label": "石墨原色 · 模拟",
+      "channel": "main-renderer",
+      "visible": true,
+      "vertexCount": 4293,
+      "analyzer": 0,
+      "draws": 0,
+      "lastDrawnMode": null
+    },
+    "status": "石墨原色 · 模拟"
+  },
+  "flight0": {
+    "sys": "betelgeuse-supergiant",
+    "id": "bet-carbon",
+    "active": true,
+    "flight": {
+      "position": [
+        1237.8225556885495,
+        45.5376753139597,
+        -703.6792234103052
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "betelgeuse-supergiant",
+    "id": "bet-carbon",
+    "active": true,
+    "flight": {
+      "position": [
+        1238.4559915660536,
+        46.06197189109621,
+        -700.9271967337395
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "betelgeuse-supergiant",
+    "id": "bet-carbon",
+    "active": false,
+    "flight": {
+      "position": [
+        1239.0895031617101,
+        46.570006530667776,
+        -697.9579577037001
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "betelgeuse-supergiant",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        1240.0289202232243,
+        46.71952205035189,
+        -694.681766123644
+      ],
+      "velocity": [
+        0.3242127483078399,
+        2.655350779064289,
+        6.67313412536862
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.82500",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "bet-star",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.82500",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": [],
+  "reviewedAgainstDevelopment": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "controlledEffectRegion": {
+    "object": "石墨球面片层",
+    "fullViewport": [
+      1600,
+      900
+    ],
+    "beforeFile": "01-reference.png",
+    "afterFile": "01-comparison.png",
+    "inclusiveStartExclusiveEndPixelBox": [
+      780,
+      250,
+      1060,
+      530
+    ],
+    "regionPixels": 78400,
+    "pixelsMaxRgbDeltaOver16": 78165,
+    "meanAbsRgb8bit": [
+      35.822,
+      29.53,
+      48.342
+    ],
+    "notes": "Original same-camera frame pair. Crop for numerical analysis only; no HUD/buttons in ROI. Not an astronomy measurement."
+  }
+}

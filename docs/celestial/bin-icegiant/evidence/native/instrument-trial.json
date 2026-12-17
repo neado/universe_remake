@@ -1,0 +1,42 @@
+{
+  "id": "bin-icegiant",
+  "route": "deep-approach:bin-icegiant",
+  "category": "native-instrument",
+  "action": "选穿环机位，点同一个像素取样，再切红光",
+  "before": "纬度 -10.9°　蓝 0.84 · 1.56R",
+  "after": "纬度 -10.9°　红 0.66 · 不相交",
+  "caseReport": {
+    "position": [
+      584,
+      155
+    ],
+    "station": 6
+  },
+  "pixelDelta": {
+    "viewport": [
+      1600,
+      900
+    ],
+    "region": [
+      200,
+      180,
+      1200,
+      720
+    ],
+    "meanChannelDiff": [
+      42.26773703703704,
+      19.812253703703703,
+      39.47695370370371
+    ],
+    "pixelsOver16": 454553,
+    "samplePixels": 540000
+  },
+  "focus": "instrument",
+  "reset": {
+    "visible": true,
+    "defaultLens": null,
+    "defaultStation": null,
+    "defaultDrawMode": null
+  },
+  "errors": []
+}

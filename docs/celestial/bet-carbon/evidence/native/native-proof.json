@@ -1,0 +1,206 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "bet-carbon",
+  "sourceCommit": "214e9504c8e01d590f2cec94f488f67b65452652943efce8720bf0787d2a80a5",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "routes": {
+    "deep-approach:bet-carbon": {
+      "kind": "flight-scene",
+      "entry": "Explore 主画面按 G，目录天体，近轨中按 G 开原生主景操作",
+      "exit": "按 Esc 退出巡飞回到飞船；实际 w 接管位置差 3.411",
+      "reset": "G 关闭再按 G，默认模式 0",
+      "neighbor": "同系统实际点击 bet-star，没有目标主景控制或残留路线",
+      "focus": "打开时焦点为切换实景对照，退出回到 Explore 全视口画布",
+      "report": {
+        "file": "trial.json",
+        "sha256": "d6ac84e3068a207949b94abec058c2d76b9420eed7ceef1af24b3b4d817a7c14"
+      },
+      "change": {
+        "action": "在同一停住的巡飞机位按「切换实景对照」；trial 有实际渲染状态与中心区域差值",
+        "channel": "main-renderer",
+        "before": "7b714bcafc50af6c58ff49aa85c5836299bcb974f08473f67b936f1353db8904",
+        "after": "44d84e2445d8ef6675a6bb77caeacec55123a056a20a0bde27d85d5bfb051fd9"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-reference.png",
+      "sha256": "72bc84363ab8d81f1da413b65632d4e4a7f45104c7fd483cc5b7b8654b4a1d85",
+      "caption": "机位 14% · 石墨原色 · 模拟 · 模式 0",
+      "route": "deep-approach:bet-carbon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "01-comparison.png",
+      "sha256": "083e7ad0eabf1a61251f75e9f7b5460625275d510965736423324419b991af5b",
+      "caption": "机位 14% · 片层偏振 · 模拟伪彩 · 模式 1",
+      "route": "deep-approach:bet-carbon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "02-reference.png",
+      "sha256": "12833fc54c518fd89b9578ac079a56ca08810b6d2d81ca860ca61754ad2d7ed3",
+      "caption": "机位 35% · 石墨原色 · 模拟 · 模式 0",
+      "route": "deep-approach:bet-carbon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "02-comparison.png",
+      "sha256": "c8652f5034d236b52bb8f33c9d9a40ec80d9b74b448ce9eb00cae78750a6b8d4",
+      "caption": "机位 35% · 片层偏振 · 模拟伪彩 · 模式 1",
+      "route": "deep-approach:bet-carbon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "03-reference.png",
+      "sha256": "db84ba0a933ed99d355f9428c1a2f436539b3828975c913889d6356cf849f469",
+      "caption": "机位 57% · 石墨原色 · 模拟 · 模式 0",
+      "route": "deep-approach:bet-carbon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "03-comparison.png",
+      "sha256": "8a12ed94534625a55c832a7ac7b6f021d0e1f3d8fe964ade9e9661cd2026f0a6",
+      "caption": "机位 57% · 片层偏振 · 模拟伪彩 · 模式 1",
+      "route": "deep-approach:bet-carbon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "04-reference.png",
+      "sha256": "f932b96bddce2b4da8f2bdf35cb34e42283a6d51e45b1ffcd4e6feb5f3e936db",
+      "caption": "机位 81% · 石墨原色 · 模拟 · 模式 0",
+      "route": "deep-approach:bet-carbon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "04-comparison.png",
+      "sha256": "72f8f701fd6a4e93c13109c989a196c1aee56e28da78dfaed56065332efcb0d2",
+      "caption": "机位 81% · 片层偏振 · 模拟伪彩 · 模式 1",
+      "route": "deep-approach:bet-carbon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "instrument-after.png",
+      "sha256": "358aae347f904eb53e152860cd2ef604042f6187ab4dde2ec2d36e4719de69f3",
+      "caption": "原生观测仪 · 操作后 · 固定近掠站，从反光切热脉再到高程，读取已经渲染的通道",
+      "route": "deep-approach:bet-carbon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "instrument-renderer"
+    },
+    {
+      "file": "instrument-before.png",
+      "sha256": "2c42318f278a799ca85f19096f0d9d913bc6abb41912a56b7cc6fc2395639702",
+      "caption": "原生观测仪 · 操作前 · 固定近掠站，从反光切热脉再到高程，读取已经渲染的通道",
+      "route": "deep-approach:bet-carbon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "instrument-renderer"
+    },
+    {
+      "file": "instrument-relief.png",
+      "sha256": "9002e73c0b0d70841b0a979cd4b417b9959ae269670196a9ef6f92e2ad4de515",
+      "caption": "原生观测仪 · 高程 · 固定近掠站，从反光切热脉再到高程，读取已经渲染的通道",
+      "route": "deep-approach:bet-carbon",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "instrument-renderer"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "f26cf859f7732e4738fa44e9bcd033157304b2148ff4529a44a4cf54f93fe87e"
+  },
+  "instrumentChecks": {
+    "deep-approach:bet-carbon": {
+      "channel": "instrument-renderer",
+      "report": {
+        "file": "instrument-trial.json",
+        "sha256": "d30367366ba09d0ecad7b86509e5f2f45da332befc773b76c1b3fb7119ee18a9"
+      }
+    }
+  },
+  "reviewedAgainstDevelopment": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f"
+}

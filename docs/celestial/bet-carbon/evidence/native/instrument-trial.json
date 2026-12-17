@@ -1,0 +1,47 @@
+{
+  "id": "bet-carbon",
+  "route": "deep-approach:bet-carbon",
+  "category": "native-instrument",
+  "action": "固定近掠站，从反光切热脉再到高程，读取已经渲染的通道",
+  "before": {
+    "view": "4",
+    "lens": "1"
+  },
+  "after": {
+    "view": "4",
+    "lens": "2"
+  },
+  "caseReport": {
+    "relief": {
+      "view": "4",
+      "lens": "3"
+    }
+  },
+  "pixelDelta": {
+    "viewport": [
+      1600,
+      900
+    ],
+    "region": [
+      200,
+      180,
+      1200,
+      720
+    ],
+    "meanChannelDiff": [
+      54.52837962962963,
+      35.053353703703706,
+      32.50840925925926
+    ],
+    "pixelsOver16": 416685,
+    "samplePixels": 540000
+  },
+  "focus": "instrument",
+  "reset": {
+    "visible": true,
+    "defaultLens": "0",
+    "defaultStation": "0",
+    "defaultDrawMode": null
+  },
+  "errors": []
+}

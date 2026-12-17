@@ -1,0 +1,192 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "bin-icegiant",
+  "sourceCommit": "214e9504c8e01d590f2cec94f488f67b65452652943efce8720bf0787d2a80a5",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "routes": {
+    "deep-approach:bin-icegiant": {
+      "kind": "flight-scene",
+      "entry": "Explore 主画面按 G，目录天体，近轨中按 G 开原生主景操作",
+      "exit": "按 Esc 退出巡飞回到飞船；实际 w 接管位置差 2.911",
+      "reset": "G 关闭再按 G，默认模式 0",
+      "neighbor": "同系统实际点击 bin-moon，没有目标主景控制或残留路线",
+      "focus": "打开时焦点为切换实景对照，退出回到 Explore 全视口画布",
+      "report": {
+        "file": "trial.json",
+        "sha256": "c554e8280e8af985fc7ee917f09ace9662bcdcef36c901bfa7c759d3faae636c"
+      },
+      "change": {
+        "action": "在同一停住的巡飞机位按「切换实景对照」；trial 有实际渲染状态与中心区域差值",
+        "channel": "main-renderer",
+        "before": "8edc9f85926e5bfa9f90ecc263ca0a9236c8700a4d19df827e106a61676b6770",
+        "after": "670eebc9c63fa30acf74310e8c5f884fdee625cc6faf9060afeba711a11d5820"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-reference.png",
+      "sha256": "a6b9fa6d134ffd70fa71d06efddb8fbae06776725befbbb7edec76a844889237",
+      "caption": "机位 14% · 虚构 · 冰巨星环影 / 双星 · 蓝 1 红 1 · 模式 0",
+      "route": "deep-approach:bin-icegiant",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "01-comparison.png",
+      "sha256": "1b6e8e431876c387844893189ca4504798f27c9c02a6237968db15341fb9e075",
+      "caption": "机位 14% · 虚构 · 冰巨星环影 / 仅红星 · 蓝 0 红 1 · 模式 1",
+      "route": "deep-approach:bin-icegiant",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "02-reference.png",
+      "sha256": "c5e05aa36abd9b5108a7fc96e4fea091ffc4949d326c976926f80c766761bbdc",
+      "caption": "机位 34% · 虚构 · 冰巨星环影 / 双星 · 蓝 1 红 1 · 模式 0",
+      "route": "deep-approach:bin-icegiant",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "02-comparison.png",
+      "sha256": "4e69b23b11c283e8fb0de6f51667fc42834bbe2dda648bffd31c77bbad91f273",
+      "caption": "机位 34% · 虚构 · 冰巨星环影 / 仅红星 · 蓝 0 红 1 · 模式 1",
+      "route": "deep-approach:bin-icegiant",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "03-reference.png",
+      "sha256": "97f084ff3d788995ca296a39891548fe51d596529873bb50a4709600025a9e1b",
+      "caption": "机位 57% · 虚构 · 冰巨星环影 / 双星 · 蓝 1 红 1 · 模式 0",
+      "route": "deep-approach:bin-icegiant",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "03-comparison.png",
+      "sha256": "d3e019c08706a7a2657f3f452ff15092fb6081a67c353c6d0e13c1d298ddd8b2",
+      "caption": "机位 57% · 虚构 · 冰巨星环影 / 仅红星 · 蓝 0 红 1 · 模式 1",
+      "route": "deep-approach:bin-icegiant",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "04-reference.png",
+      "sha256": "e34ef757d109c7616bba4b2580f691d00ccedfe0ff44fac1c4e00340b4c8ebe6",
+      "caption": "机位 80% · 虚构 · 冰巨星环影 / 双星 · 蓝 1 红 1 · 模式 0",
+      "route": "deep-approach:bin-icegiant",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "04-comparison.png",
+      "sha256": "b33404c1b2642fc7e48518f712b569cbedc40c05030eec7052190ef15036c8e5",
+      "caption": "机位 80% · 虚构 · 冰巨星环影 / 仅红星 · 蓝 0 红 1 · 模式 1",
+      "route": "deep-approach:bin-icegiant",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "main-renderer"
+    },
+    {
+      "file": "instrument-after.png",
+      "sha256": "d460940f2f48060308d1e1e3b635177cf04ac7c379543d276b3bdd3ee3b75a1a",
+      "caption": "原生观测仪 · 操作后 · 选穿环机位，点同一个像素取样，再切红光",
+      "route": "deep-approach:bin-icegiant",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "instrument-renderer"
+    },
+    {
+      "file": "instrument-before.png",
+      "sha256": "9b454453584fab3989f88005dbb4bdc9d862f4e6321b185c0c779a7e0b8eb70b",
+      "caption": "原生观测仪 · 操作前 · 选穿环机位，点同一个像素取样，再切红光",
+      "route": "deep-approach:bin-icegiant",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "channel": "instrument-renderer"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "e538713a4fef45f8a81001dd135291bf6d6bab0cada4430c75f525857ac13ee1"
+  },
+  "instrumentChecks": {
+    "deep-approach:bin-icegiant": {
+      "channel": "instrument-renderer",
+      "report": {
+        "file": "instrument-trial.json",
+        "sha256": "a93172e33382f925fe9e68a703c88e84ee431ad505818553604a3da3902a83bf"
+      }
+    }
+  },
+  "reviewedAgainstDevelopment": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f"
+}

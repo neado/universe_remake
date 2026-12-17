@@ -1,0 +1,605 @@
+{
+  "id": "kep-gas-moon",
+  "sys": "kepler-oceanica",
+  "entry": {
+    "route": "deep-approach:kep-gas-moon",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "label": "冰壳静息",
+      "channel": "main-renderer",
+      "visible": true,
+      "particles": 0,
+      "sourceGain": 0,
+      "iceDraws": 0,
+      "plumeDraws": 0,
+      "stockVents": 3,
+      "stockVentsVisible": 0,
+      "elapsed": 0
+    },
+    "status": "冰壳静息"
+  },
+  "frames": [
+    {
+      "phase": 14,
+      "before": {
+        "route": "deep-approach:kep-gas-moon",
+        "mode": "0",
+        "phase": "0.14000",
+        "active": "scrub",
+        "camera": [
+          2109.664875,
+          11.948986,
+          -1373.582636,
+          0.143744,
+          -0.495189,
+          -0.044613,
+          0.855649,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "label": "冰壳静息",
+          "channel": "main-renderer",
+          "visible": true,
+          "particles": 0,
+          "sourceGain": 0,
+          "iceDraws": 3,
+          "plumeDraws": 0,
+          "stockVents": 3,
+          "stockVentsVisible": 0,
+          "elapsed": 0
+        },
+        "status": "冰壳静息"
+      },
+      "after": {
+        "route": "deep-approach:kep-gas-moon",
+        "mode": "1",
+        "phase": "0.14000",
+        "active": "compare",
+        "camera": [
+          2109.664875,
+          11.948986,
+          -1373.582636,
+          0.143744,
+          -0.495189,
+          -0.044613,
+          0.855649,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "label": "裂隙喷发",
+          "channel": "main-renderer",
+          "visible": true,
+          "particles": 16512,
+          "sourceGain": 1,
+          "iceDraws": 16,
+          "plumeDraws": 0,
+          "stockVents": 3,
+          "stockVentsVisible": 0,
+          "elapsed": 0
+        },
+        "status": "裂隙喷发"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          0.3693074074074074,
+          0.5945592592592592,
+          0.8728296296296296
+        ],
+        "pixelsOver16": 10818,
+        "samplePixels": 540000
+      },
+      "pathA": "14-a.png",
+      "pathB": "14-b.png",
+      "flightA": {
+        "position": [
+          2114.837944827887,
+          12.061104519190396,
+          -1383.2231779962651
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          2114.837944827887,
+          12.061104519190396,
+          -1383.2231779962651
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 32,
+      "before": {
+        "route": "deep-approach:kep-gas-moon",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "scrub",
+        "camera": [
+          2125.298567,
+          14.769339,
+          -1366.119291,
+          0.02527,
+          -0.057915,
+          -0.088505,
+          0.99407,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "label": "冰壳静息",
+          "channel": "main-renderer",
+          "visible": true,
+          "particles": 0,
+          "sourceGain": 0,
+          "iceDraws": 3,
+          "plumeDraws": 0,
+          "stockVents": 3,
+          "stockVentsVisible": 0,
+          "elapsed": 0
+        },
+        "status": "冰壳静息"
+      },
+      "after": {
+        "route": "deep-approach:kep-gas-moon",
+        "mode": "1",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          2125.298567,
+          14.769339,
+          -1366.119291,
+          0.02527,
+          -0.057915,
+          -0.088505,
+          0.99407,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "label": "裂隙喷发",
+          "channel": "main-renderer",
+          "visible": true,
+          "particles": 16512,
+          "sourceGain": 1,
+          "iceDraws": 15,
+          "plumeDraws": 0,
+          "stockVents": 3,
+          "stockVentsVisible": 0,
+          "elapsed": 0
+        },
+        "status": "裂隙喷发"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          4.331444444444444,
+          4.6515759259259255,
+          5.060642592592592
+        ],
+        "pixelsOver16": 41501,
+        "samplePixels": 540000
+      },
+      "pathA": "32-a.png",
+      "pathB": "32-b.png",
+      "flightA": {
+        "position": [
+          2122.3297648539437,
+          13.746531209802095,
+          -1373.6966188682122
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          2122.3297648539437,
+          13.746531209802095,
+          -1373.6966188682122
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 58,
+      "before": {
+        "route": "deep-approach:kep-gas-moon",
+        "mode": "0",
+        "phase": "0.58000",
+        "active": "scrub",
+        "camera": [
+          2144.139109,
+          12.306177,
+          -1382.889872,
+          0.17557,
+          0.709166,
+          0.015145,
+          0.682664,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "label": "冰壳静息",
+          "channel": "main-renderer",
+          "visible": true,
+          "particles": 0,
+          "sourceGain": 0,
+          "iceDraws": 3,
+          "plumeDraws": 0,
+          "stockVents": 3,
+          "stockVentsVisible": 0,
+          "elapsed": 0
+        },
+        "status": "冰壳静息"
+      },
+      "after": {
+        "route": "deep-approach:kep-gas-moon",
+        "mode": "1",
+        "phase": "0.58000",
+        "active": "compare",
+        "camera": [
+          2144.139109,
+          12.306177,
+          -1382.889872,
+          0.17557,
+          0.709166,
+          0.015145,
+          0.682664,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "label": "裂隙喷发",
+          "channel": "main-renderer",
+          "visible": true,
+          "particles": 16512,
+          "sourceGain": 1,
+          "iceDraws": 17,
+          "plumeDraws": 1,
+          "stockVents": 3,
+          "stockVentsVisible": 0,
+          "elapsed": 0
+        },
+        "status": "裂隙喷发"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          6.513118518518518,
+          7.479953703703703,
+          8.050772222222223
+        ],
+        "pixelsOver16": 34714,
+        "samplePixels": 540000
+      },
+      "pathA": "58-a.png",
+      "pathB": "58-b.png",
+      "flightA": {
+        "position": [
+          2136.2505474415075,
+          10.78486289535686,
+          -1379.0881740544141
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          2136.2505474415075,
+          10.78486289535686,
+          -1379.0881740544141
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 82,
+      "before": {
+        "route": "deep-approach:kep-gas-moon",
+        "mode": "0",
+        "phase": "0.82000",
+        "active": "scrub",
+        "camera": [
+          2126.38972,
+          4.80177,
+          -1386.049619,
+          0.016596,
+          0.844278,
+          -0.535646,
+          -0.001697,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "label": "冰壳静息",
+          "channel": "main-renderer",
+          "visible": true,
+          "particles": 0,
+          "sourceGain": 0,
+          "iceDraws": 2,
+          "plumeDraws": 0,
+          "stockVents": 3,
+          "stockVentsVisible": 0,
+          "elapsed": 0
+        },
+        "status": "冰壳静息"
+      },
+      "after": {
+        "route": "deep-approach:kep-gas-moon",
+        "mode": "1",
+        "phase": "0.82000",
+        "active": "compare",
+        "camera": [
+          2126.38972,
+          4.80177,
+          -1386.049619,
+          0.016596,
+          0.844278,
+          -0.535646,
+          -0.001697,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "label": "裂隙喷发",
+          "channel": "main-renderer",
+          "visible": true,
+          "particles": 16512,
+          "sourceGain": 1,
+          "iceDraws": 15,
+          "plumeDraws": 1,
+          "stockVents": 3,
+          "stockVentsVisible": 0,
+          "elapsed": 0
+        },
+        "status": "裂隙喷发"
+      },
+      "diff": {
+        "viewport": [
+          1600,
+          900
+        ],
+        "region": [
+          200,
+          180,
+          1200,
+          720
+        ],
+        "meanChannelDiff": [
+          16.570837037037037,
+          18.72062962962963,
+          20.19782962962963
+        ],
+        "pixelsOver16": 161990,
+        "samplePixels": 540000
+      },
+      "pathA": "82-a.png",
+      "pathB": "82-b.png",
+      "flightA": {
+        "position": [
+          2129.4663187978995,
+          8.635814664763286,
+          -1382.3029614293855
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          2129.4663187978995,
+          8.635814664763286,
+          -1382.3029614293855
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:kep-gas-moon",
+    "mode": "0",
+    "phase": "0.82000",
+    "active": "compare",
+    "camera": [
+      2126.38972,
+      4.80177,
+      -1386.049619,
+      0.016596,
+      0.844278,
+      -0.535646,
+      -0.001697,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "label": "冰壳静息",
+      "channel": "main-renderer",
+      "visible": true,
+      "particles": 0,
+      "sourceGain": 0,
+      "iceDraws": 0,
+      "plumeDraws": 0,
+      "stockVents": 3,
+      "stockVentsVisible": 0,
+      "elapsed": 0
+    },
+    "status": "冰壳静息"
+  },
+  "flight0": {
+    "sys": "kepler-oceanica",
+    "id": "kep-gas-moon",
+    "active": true,
+    "flight": {
+      "position": [
+        2129.4663187978995,
+        8.635814664763286,
+        -1382.3029614293855
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "kepler-oceanica",
+    "id": "kep-gas-moon",
+    "active": true,
+    "flight": {
+      "position": [
+        2129.333734067906,
+        8.876559548633965,
+        -1382.0752298686232
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "kepler-oceanica",
+    "id": "kep-gas-moon",
+    "active": false,
+    "flight": {
+      "position": [
+        2129.0808334498247,
+        9.353635144414024,
+        -1381.7538706550288
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "kepler-oceanica",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        2129.0839106142107,
+        11.966873414738094,
+        -1380.1848682746013
+      ],
+      "velocity": [
+        0.30666268584933654,
+        6.145250622064205,
+        3.1669130623107966
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.83500",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "kep-gas",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.83500",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": [],
+  "reviewedAgainstDevelopment": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "controlledEffectRegion": {
+    "object": "冰幕源区",
+    "fullViewport": [
+      1600,
+      900
+    ],
+    "beforeFile": "02-reference.png",
+    "afterFile": "02-comparison.png",
+    "inclusiveStartExclusiveEndPixelBox": [
+      530,
+      420,
+      1055,
+      775
+    ],
+    "regionPixels": 186375,
+    "pixelsMaxRgbDeltaOver16": 48668,
+    "meanAbsRgb8bit": [
+      12.436,
+      14.559,
+      16.751
+    ],
+    "notes": "Original same-camera frame pair. Crop for numerical analysis only; no HUD/buttons in ROI. Not an astronomy measurement."
+  }
+}
