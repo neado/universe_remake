@@ -1,3 +1,5 @@
+import {syncCryoVeil} from '../celestial-observers/dys-gas-moon/index.js';
+import {syncMesaLights} from '../celestial-observers/bin-desert/index.js';
 import {syncUmbraRing,getUmbraRingProbe} from '../celestial-observers/bh-gas/index.js';
 import {syncRiftLake} from '../celestial-observers/dys-lava/index.js';
 import {syncCarinaRing} from '../celestial-observers/car-gas/index.js';
@@ -21,8 +23,10 @@ import { ExploreScene, STAR_SYSTEMS } from './explore-scene.js';
 import { bindSkyPanel } from './sky-panel.js';
 import { bindWalkLook, walkCommand, walkHud } from './homeport-walk-hud.js';
 import { HOMEPORT_SYSTEM } from './homeport-approach.js';
+import { syncTwinTransit, getTwinTransitProbe } from '../celestial-observers/bin-belt/index.js';
 import { syncOuterShape, getOuterShapeProbe } from '../celestial-observers/bh-outer-belt/index.js';
 import { syncBeltSurvey, getBeltSurveyProbe } from '../celestial-observers/imp-belt/index.js';
+import { syncAshIsland } from '../celestial-observers/bin-lava/index.js';
 import { syncHephaistos } from '../celestial-observers/imp-inner-lava/index.js';
 import { syncIronBasin } from '../celestial-observers/car-desert-far/index.js';
 import { syncRedSand } from '../celestial-observers/imp-desert/index.js';
@@ -30,9 +34,11 @@ import { syncOlympus } from '../celestial-observers/imp-gas/index.js';
 import { syncDysonComet } from '../celestial-observers/dys-comet/index.js';
 import { syncPilgrimComet } from '../celestial-observers/imp-comet/index.js';
 import { syncPaleMoon } from '../celestial-observers/imp-moon/index.js';
+import { syncMareBreach } from '../celestial-observers/bin-moon/index.js';
 import { syncTidalOffset } from '../celestial-observers/bh-moon/index.js';
 import { syncCassiniAsh } from '../celestial-observers/car-rock-moon/index.js';
 import { syncOuterAzure } from '../celestial-observers/imp-icegiant/index.js';
+import { syncBinaryFront } from '../celestial-observers/bin-toxic/index.js';
 import { syncAmberClouds } from '../celestial-observers/bh-toxic-far/index.js';
 import { syncCarinaPolar } from '../celestial-observers/car-icegiant/index.js';
 import { createKeplerObservation } from './kepler-transit.js';
@@ -595,6 +601,13 @@ function syncColonyPanel(st) {
             return;
           }
           const res = scene.startBodyShowcase(item.id);
+          if (res?.id === 'bin-lava' && st.systemId === 'cygnus-binary') {
+            colonyPanelOpen=false;syncColonyPanel(scene.getStatus());
+          }
+          if (res?.id === 'bin-belt' && st.systemId === 'cygnus-binary') {
+            colonyPanelOpen = false;
+            syncColonyPanel(scene.getStatus());
+          }
           if (res?.id === 'bh-outer-belt' && st.systemId === 'gargantua-bh') {
             colonyPanelOpen = false;
             syncColonyPanel(scene.getStatus());
@@ -605,14 +618,28 @@ function syncColonyPanel(st) {
           if (res?.id === 'car-desert-far' && st.systemId === 'carina-pillars') {
             colonyPanelOpen=false;syncColonyPanel(scene.getStatus());
           }
+          if (res?.id === 'bin-desert' && st.systemId === 'cygnus-binary') {
+            colonyPanelOpen=false;syncColonyPanel(scene.getStatus());
+          }
           if (res?.id === 'dys-lava' && st.systemId === 'dyson-horizon') {
             colonyPanelOpen=false;syncColonyPanel(scene.getStatus());
+          }
+          if (res?.id === 'dys-gas-moon' && st.systemId === 'dyson-horizon') {
+            colonyPanelOpen=false;syncColonyPanel(scene.getStatus());
+          }
+          if (res?.id === 'bin-moon' && st.systemId === 'cygnus-binary') {
+            colonyPanelOpen = false;
+            syncColonyPanel(scene.getStatus());
           }
           if (res?.id === 'bh-moon' && st.systemId === 'gargantua-bh') {
             colonyPanelOpen = false;
             syncColonyPanel(scene.getStatus());
           }
           if (res?.id === 'car-rock-moon' && st.systemId === 'carina-pillars') {
+            colonyPanelOpen = false;
+            syncColonyPanel(scene.getStatus());
+          }
+          if (res?.id === 'bin-toxic' && st.systemId === 'cygnus-binary') {
             colonyPanelOpen = false;
             syncColonyPanel(scene.getStatus());
           }
@@ -2369,12 +2396,17 @@ function loop() {
   syncDysonComet(document,scene,resetFlightInput);
   syncPilgrimComet(document,scene,resetFlightInput);
   syncRiftLake(document,scene,resetFlightInput);
+  syncAshIsland(document,scene,resetFlightInput);
+  syncMesaLights(document,scene,resetFlightInput);
   syncHephaistos(document,scene,resetFlightInput);
+  syncTwinTransit(THREE,document,scene,resetFlightInput);
   syncOuterShape(THREE,document,scene,resetFlightInput);
   syncBeltSurvey(THREE,document,scene,resetFlightInput);
   syncRedSand(document,scene,resetFlightInput);
   syncIronBasin(document,scene,resetFlightInput);
   syncPaleMoon(document,scene,resetFlightInput);
+  syncCryoVeil(document,scene,resetFlightInput);
+  syncMareBreach(document,scene,resetFlightInput);
   syncTidalOffset(document,scene,resetFlightInput);
   syncCassiniAsh(document,scene,resetFlightInput);
   syncOlympus(document,scene,resetFlightInput);
@@ -2383,6 +2415,7 @@ function loop() {
   syncCarinaRing(document,scene,resetFlightInput);
   syncCarinaWedge(document,scene,resetFlightInput);
   syncOuterAzure(document,scene,resetFlightInput);
+  syncBinaryFront(document,scene,resetFlightInput);
   syncAmberClouds(document,scene,resetFlightInput);
   syncCarinaPolar(document,scene,resetFlightInput);
   updateHomeportArrivalHud(liveSt?.homeportArrival, liveSt?.canDisembark);
@@ -2495,6 +2528,7 @@ window.__ATLAS_EXPLORE__ = {
   focusDeepSpace: (id) => scene.focusDeepSpace(id),
   exitTelescope: () => scene.exitTelescope(),
   setQuality: (mode) => scene.setQualityMode(mode),
+  getTwinTransitProbe: () => getTwinTransitProbe(THREE,scene),
   getOuterShapeProbe: () => getOuterShapeProbe(THREE,scene),
   getUmbraRingProbe: () => getUmbraRingProbe(scene),
   getImperialBeltSurveyProbe: () => getBeltSurveyProbe(THREE,scene),

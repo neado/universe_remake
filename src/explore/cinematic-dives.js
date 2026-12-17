@@ -1,12 +1,17 @@
+import {exact as isCryoVeil, pose as cryoVeilPose, PARENT as CRYO_VEIL_PARENT} from '../celestial-observers/dys-gas-moon/model.js';
+import { exact as isTwinTransit, pose as sampleTwinTransit } from '../celestial-observers/bin-belt/model.js';
+import {exact as isMesaLights,META as MESA_META,pose as sampleMesa} from '../celestial-observers/bin-desert/model.js';
 import {exact as isOuterShape, pose as sampleOuterShape} from '../celestial-observers/bh-outer-belt/model.js';
 import {exact as isUmbraRing,pose as umbraPose} from '../celestial-observers/bh-gas/model.js';
 import {exact as isRiftLake, META as RIFT_LAKE_META, pose as sampleRiftLake} from '../celestial-observers/dys-lava/model.js';
 import {exact as isImperialBelt, META as BELT_META, pose as sampleImperialBelt} from '../celestial-observers/imp-belt/model.js';
 import {exact as isIronBasin,pose as sampleIronBasin} from '../celestial-observers/car-desert-far/model.mjs';
 import {exact as isCarinaWedge, META as CARINA_WEDGE_META, PARENT as CARINA_WEDGE_PARENT, wedgePose} from '../celestial-observers/car-ice-moon/model.js';
+import {exact as isAshIsland, pose as sampleAshIsland, axes as ashAxes} from '../celestial-observers/bin-lava/model.js';
 import {exact as isHephaistos, META as HEPHAISTOS_META, pose as sampleHephaistos} from '../celestial-observers/imp-inner-lava/model.js';
 import {exact as isRedSand,pose as sampleRedSand} from '../celestial-observers/imp-desert/model.mjs';
 import { exact as isPaleMoon, pose as paleMoonPose } from '../celestial-observers/imp-moon/model.js';
+import { exact as isMareBreach, pose as mareBreachPose, PARENT as MARE_BREACH_PARENT } from '../celestial-observers/bin-moon/model.js';
 import { exact as isTidalOffset, pose as tidalOffsetPose, PARENT as TIDAL_OFFSET_PARENT } from '../celestial-observers/bh-moon/model.js';
 import { exact as isCassiniAsh, pose as cassiniAshPose, PARENT as CASSINI_PARENT } from '../celestial-observers/car-rock-moon/model.js';
 import {exact as isCarinaRing,pose as sampleCarinaRing} from '../celestial-observers/car-gas/model.js';
@@ -15,6 +20,7 @@ import {exact as isOlympusTerraces, META as OLYMPUS_META, PARENT as OLYMPUS_PARE
 import {exact as isDysonComet, pose as sampleDysonComet} from '../celestial-observers/dys-comet/model.js';
 import {exact as isPilgrimComet, pose as samplePilgrimComet} from '../celestial-observers/imp-comet/model.js';
 import {exact as isOuterAzure, pose as sampleOuterAzure} from '../celestial-observers/imp-icegiant/model.js';
+import {exact as isBinaryFront, pose as binaryFrontPose} from '../celestial-observers/bin-toxic/model.js';
 import {exact as isAmberClouds,pose as amberPose} from '../celestial-observers/bh-toxic-far/model.js';
 import {exact as isCarinaPolar, pose as sampleCarinaPolar} from '../celestial-observers/car-icegiant/model.js';
 /**
@@ -578,6 +584,7 @@ export function getBodyShowcaseMeta(spec) {
       if (isHephaistos('imperial-core',spec)) return {...HEPHAISTOS_META};
       return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 火山硫羽与熔岩晨昏线低掠`, subtitle: '木卫一式硫磺羽流 · 炽烈板块熔岩裂谷', dur: 16.0, fovRange: [48, 66], isBodyShowcase: true };
     case 'desert':
+      if (isMesaLights('cygnus-binary',spec)) return {...MESA_META};
       return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 大峡谷与瑞利绯红晨昏线`, subtitle: spec.ring ? '岩尘星环掠影 · 赤铁大峡谷 · 瑞利黄昏红移' : '赤铁构造大峡谷 · 瑞利黄昏大气红移', dur: 16.0, fovRange: [48, 64], isBodyShowcase: true };
     case 'toxic':
       return { id: `body:${spec.id}`, bodyId: spec.id, name: `${name} · 泰坦琥珀霾海云顶滑翔`, subtitle: '光化学琥珀霾外层 · 硫云深层闪电', dur: 16.0, fovRange: [48, 64], isBodyShowcase: true };
@@ -598,6 +605,10 @@ export function getBodyShowcaseMeta(spec) {
  */
 export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
   if (!spec) return null;
+  if (ctx.THREE && isTwinTransit(ctx.systemId,spec)) {
+    const m = ctx.wonders?.find(x=>x.id===spec.id)?.mesh;
+    if (m?.userData.twinTransit) return sampleTwinTransit(ctx.THREE,m,uRaw,ctx.aspect);
+  }
   if (ctx.THREE && isOuterShape(ctx.systemId,spec)) {
     const m=ctx.wonders?.find(x=>x.id===spec.id)?.mesh;
     if(m?.userData.outerShape)return sampleOuterShape(ctx.THREE,m,uRaw,ctx.aspect);
@@ -606,11 +617,21 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
     const m=ctx.wonders?.find(x=>x.id===spec.id)?.mesh;
     if(m?.userData.beltSurvey)return sampleImperialBelt(ctx.THREE,m,uRaw,ctx.aspect);
   }
+  if (ctx.THREE && isMesaLights(ctx.systemId,spec)) {
+    const group=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;
+    if(group?.userData.mesaLights)return sampleMesa(ctx.THREE,group,spec.radius,uRaw,ctx.aspect);
+  }
   if (ctx.THREE && isRiftLake(ctx.systemId,spec)) {
     const T=ctx.THREE,mesh=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;
     const center=mesh?.getWorldPosition(new T.Vector3()) ?? new T.Vector3(...spec.pos);
     const sun=mesh?.userData.riftLake?.axis ?? new T.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
     return {...sampleRiftLake(T,center,sun,spec.radius,uRaw,ctx.aspect),riftLake:true};
+  }
+  if (ctx.THREE && isAshIsland(ctx.systemId,spec)) {
+    const T=ctx.THREE,mesh=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;
+    const center=mesh?.getWorldPosition(new T.Vector3()) ?? new T.Vector3(...spec.pos);
+    const frame=mesh?.userData.ashIsland?.basis ?? ashAxes(T,new T.Vector3(...(ctx.starPos ?? [0,18,-260])).sub(center));
+    return sampleAshIsland(T,center,frame,spec.radius,uRaw,ctx.aspect);
   }
   if (ctx.THREE && isHephaistos(ctx.systemId,spec)) {
     const T=ctx.THREE,live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;
@@ -634,6 +655,22 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
     const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
     const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
     return {...sampleRedSand(THREE,center,sun,u,ctx.aspect),redSand:true};
+  }
+  if (THREE && isCryoVeil(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const parent=ctx.wonders?.find(w=>w.id===CRYO_VEIL_PARENT);
+    const source=parent?.mesh?.position ?? (parent?.pos ? new THREE.Vector3(...parent.pos) : null);
+    const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
+    return cryoVeilPose(THREE,center,sun,source?.clone().sub(center),spec.radius,u,ctx.aspect);
+  }
+  if (THREE && isMareBreach(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const parent=ctx.wonders?.find(w=>w.id===MARE_BREACH_PARENT);
+    const source=parent?.mesh?.position ?? (parent?.pos ? new THREE.Vector3(...parent.pos) : null);
+    const sun=new THREE.Vector3(...(ctx.starPos ?? [0,18,-260])).sub(center);
+    return mareBreachPose(THREE,center,sun,source?.clone().sub(center),spec.radius,u,ctx.aspect);
   }
   if (THREE && isTidalOffset(ctx.systemId,spec)) {
     const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
@@ -690,6 +727,12 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
     const mother=ctx.wonders?.find(w=>w.id===OLYMPUS_PARENT)?.mesh?.position;
     const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
     return olympusPose(THREE,center,sun,mother?.clone().sub(center),u,ctx.aspect);
+  }
+  if (THREE && isBinaryFront(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;
+    const center=live?.getWorldPosition(new THREE.Vector3()) ?? new THREE.Vector3(...spec.pos);
+    const sun=new THREE.Vector3(...ctx.starPos).sub(center);
+    return binaryFrontPose(THREE,center,sun,spec.radius,u,ctx.aspect);
   }
   if (THREE && isAmberClouds(ctx.systemId,spec)) {
     const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
