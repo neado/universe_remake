@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黑曜碳晶行星 · 组件回归</title>
+<body style="background:#111c25;color:white">
+<button id="approach" type="button">组件夹具 · 飞近</button>
+<button id="release" type="button">解除飞近</button>
+<script type="module">
+import {STAR_SYSTEMS} from '/src/explore/explore-systems-catalog.js';
+import {createFlightController} from '/src/explore/flight-controller.js';
+import {ID, SYSTEM} from '/src/celestial-observers/bet-carbon/model.mjs';
+import {syncBetCarbon} from '/src/celestial-observers/bet-carbon/index.mjs';
+
+const system=STAR_SYSTEMS.find(s=>s.id===SYSTEM);
+const scene={
+  currentSystemId:SYSTEM,warpState:'idle',lockedWonderId:null,
+  wonderMeshes:system.wonders.map(spec=>({spec})),flightController:createFlightController()
+};
+const state=window.fixture={scene,resets:0,flightKeys:0};
+const tick=state.tick=()=>syncBetCarbon(document,scene,()=>state.resets++);
+window.addEventListener('keydown',()=>state.flightKeys++);
+function engage(id=ID){
+  const spec=system.wonders.find(s=>s.id===id);
+  const [x,y,z]=spec.pos;
+  scene.lockedWonderId=spec.id;
+  scene.flightController.engageApproach({
+    id,name:spec.name,position:{x,y,z},radius:spec.radius,standOff:Math.max(16,spec.radius*1.48+8)
+  });
+  tick();
+}
+state.engage=engage;
+document.querySelector('#approach').onclick=()=>engage();
+document.querySelector('#release').onclick=()=>{scene.flightController.disengageApproach();tick();};
+tick();
+</script>
+</body></html>

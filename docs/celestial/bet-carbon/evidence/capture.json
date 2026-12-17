@@ -1,0 +1,129 @@
+{
+  "id": "bet-carbon",
+  "route": "deep-approach:bet-carbon",
+  "type": "isolated component, original flight controller + catalogue, fixture scene",
+  "files": {
+    "src/celestial-observers/bet-carbon/index.mjs": "bab52bfe430707cbcad41d353a9f78bb8f66ddc9ab3557638d9381e76ade284d",
+    "src/celestial-observers/bet-carbon/model.mjs": "111e9aa97e29808da70bd8bb0e309a64bc0e4d4cbd9ace140935452dff1cfc1d",
+    "src/celestial-observers/bet-carbon/optics.mjs": "026c888c8a269b61cf31f57a595ff2ec038930b44d5ed611c2a68dd3b3a577fc",
+    "src/celestial-observers/bet-carbon/style.mjs": "16709ab4ff20adab86d8bddc5e6ab15689936f3df7ff24bc824fe5f8707a5641",
+    "src/data/trappist-observation.js": "f2d8f06514079f19c9849d84134d9c2ad68b185908fc8be1c33b65c12911b31a",
+    "src/explore/explore-systems-catalog.js": "6e841a6e53db1ba6c8fbfbadc5b1b790d40f2cc835b4e010ff464779c7b5fcda",
+    "src/explore/flight-controller.js": "a66cfefed9bf698f1281f871d02288eb432742826588ce4b700653d20caeb5b8",
+    "tools/celestial-tests/bet-carbon/fixture.html": "0a3d308282eb17699a462577ccd8d69cffdf9d3912202de5900724a49b2f1096",
+    "tools/celestial-tests/bet-carbon/verify.mjs": "0d4b49249294d5ab5f1af7caa448ea88e17bd659b2b43c6c97182e46102c7e17"
+  },
+  "build": "9ff6631567b4cbc92f52d2c55c582f2300c438e2c2d68440f6a493a7d76a7610",
+  "source": "5857cbc9df4e270d02ad9884ec921f7029351e66b765e93796683b86117863a9",
+  "captures": [
+    {
+      "file": "01-occultation.jpg",
+      "station": 0,
+      "lens": 0,
+      "quiet": false,
+      "spin": "0.0000,0.1200",
+      "zoom": "1.000",
+      "sha256": "faa65ebb74f03d2e28bc27528a7ac3db041c390fb7fec0306965046dd32ffb18",
+      "bytes": 397024
+    },
+    {
+      "file": "02-return.jpg",
+      "station": 1,
+      "lens": 1,
+      "quiet": false,
+      "spin": "-0.7300,-0.6200",
+      "zoom": "1.000",
+      "sha256": "29f7832898a65347e15f90e0e5028b5dafc5bcb83ab3a6ccdae49ddd14403404",
+      "bytes": 296865
+    },
+    {
+      "file": "03-horizon.jpg",
+      "station": 2,
+      "lens": 0,
+      "quiet": true,
+      "spin": "0.2100,-0.7200",
+      "zoom": "1.000",
+      "sha256": "d56df80f3d5271e456a7af7f4959d1803a28f21933fa94ec0fb89a1a08f2c17d",
+      "bytes": 361343
+    },
+    {
+      "file": "04-folds.jpg",
+      "station": 3,
+      "lens": 0,
+      "quiet": true,
+      "spin": "2.8400,1.1600",
+      "zoom": "1.000",
+      "sha256": "b7614acbf958fd33d54a3b31f1e051f82fc6ffea4047867e42659ef220b9dd9c",
+      "bytes": 506967
+    },
+    {
+      "file": "05-cleavage.jpg",
+      "station": 4,
+      "lens": 0,
+      "quiet": true,
+      "spin": "0.0570,0.0610",
+      "zoom": "1.000",
+      "sha256": "da7527d6bd15e58314db866286687e9f017f57243e0410be0144fed83bab51db",
+      "bytes": 447396
+    },
+    {
+      "file": "06-night.jpg",
+      "station": 5,
+      "lens": 0,
+      "quiet": false,
+      "spin": "1.3000,0.3900",
+      "zoom": "1.000",
+      "sha256": "2324b1a713a3031d31a8f9947c3965721dff17233ccc86ecc8484fde7d8bd493",
+      "bytes": 353931
+    },
+    {
+      "file": "07-heat.jpg",
+      "station": 1,
+      "lens": 2,
+      "quiet": false,
+      "spin": "0.4727,-0.0437",
+      "zoom": "1.127",
+      "sha256": "f9e00a5a2aff52f816182d311f3b7594e490ba0869274c8984b76f6aac596a40",
+      "bytes": 248467
+    },
+    {
+      "file": "08-relief.jpg",
+      "station": 3,
+      "lens": 3,
+      "quiet": false,
+      "spin": "2.2688,0.9109",
+      "zoom": "1.000",
+      "sha256": "5e8904e832a6c82c07b54c492b57dbda155f6aeec24b7fa5a22b58317c04eaa3",
+      "bytes": 510050
+    },
+    {
+      "file": "09-boundary.jpg",
+      "station": 0,
+      "lens": 0,
+      "quiet": false,
+      "spin": "-1.1320,0.3887",
+      "zoom": "1.488",
+      "sha256": "c889a9bb5ef508fc39a1d88f81120d12bdd5ec9789b393856d6996203c870ca7",
+      "bytes": 370039
+    }
+  ],
+  "checks": [
+    "exact identity, arrival, negative gates, scale and projection",
+    "engage original AP, no neighbour activation, enter unique observer",
+    "6 cameras, 4 channels, pointer drag, wheel, clean view, science and keys",
+    "Escape, focus restore, keyboard reentry, button exit, AP disengage",
+    "390 × 844 synthetic touch, cancel, article end, 844 × 390 tap, live route teardown",
+    "WebGL2 unavailable: visible failure and usable exit",
+    "no browser errors or failed requests; frozen inputs unchanged"
+  ],
+  "errors": [],
+  "chromium": "158.0.8127.0",
+  "viewport": {
+    "width": 1600,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "quality": 94,
+  "openToReadyMs": 2327,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}
