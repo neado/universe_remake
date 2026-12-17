@@ -26,15 +26,16 @@ function nucleus() {
     void main(){vec3 q=p+vec3(.34,.91,2.71);float f=terrain(q);
       vec3 g=vec3(terrain(q+vec3(.006,0,0))-f,terrain(q+vec3(0,.006,0))-f,terrain(q+vec3(0,0,.006))-f)/.006;
       vec3 nn=normalize(normalize(n)-.057*g);vec3 sun=normalize(vec3(-.5,.82,.59));
-      float light=max(0.,dot(nn,sun)),dust=field(q*4.);
-      float terrace=q.y*16.+.9*sin(q.x*5.)+4.*field(q*2.1);
-      float ledge=pow(.5+.5*sin(terrace*3.15),10.)*smoothstep(.35,.69,dust);
-      float fine=noise3(q*115.);float pit=smoothstep(.05,.53,f);float depth=.64+.36*pit;float strata=.5+.5*cos(terrace*1.9+1.4*field(q*3.));float scarp=smoothstep(.66,.84,strata)*smoothstep(.08,.58,dust);
-      float frost=smoothstep(.64,.83,f+.08*ledge+.038*max(0.,nn.y));
-      vec3 regolith=mix(vec3(.065,.066,.075),vec3(.34,.29,.245),.72*dust+.12*fine+.16*scarp);
-      vec3 ice=vec3(.56,.63,.66)*(.66+.34*fine);
-      vec3 c=mix(regolith,ice,frost*.54)*(.24+1.13*light)*depth*(.71+.42*scarp+.14*strata); c+=.031*ledge*light*vec3(1.,.87,.72);
-      c+=.014*(1.-light)*vec3(.41,.55,1.);
+      float mu=dot(nn,sun),light=max(0.,mu),dust=field(q*3.1),fine=noise3(q*82.);
+      // Outcrops are local, irregular patches, not planet-wide painted bands.
+      float face=field(q*2.7+vec3(3.1,1.7,8.)),rubble=field(q*8.0+8.);
+      float seam=1.-smoothstep(.008,.077,abs(face+.13*(rubble-.5)-.48));
+      float coarse=smoothstep(.22,.79,face*.58+f*.42);
+      float pit=smoothstep(.18,.67,f);float frost=.22*smoothstep(.63,.80,f+.03*max(0.,nn.y));
+      vec3 soil=mix(vec3(.090,.084,.077),vec3(.31,.285,.25),.44*coarse+.36*dust+.20*fine);
+      vec3 c=mix(soil,vec3(.56,.59,.59),frost)*(.32+.83*light+.21*max(0.,.5+.5*mu))*(.72+.28*pit);
+      c+=vec3(.047,.043,.039)*seam*(.36+.64*light)*smoothstep(.22,.69,rubble);
+      c+=.012*(1.-light)*vec3(.41,.55,1.);
       gl_FragColor=vec4(c,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
