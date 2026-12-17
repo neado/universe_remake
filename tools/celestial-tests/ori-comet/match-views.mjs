@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const [oldProduct,newProduct,output]=process.argv.slice(2).map(x=>resolve(x));await mkdir(output,{recursive:true});
 const epoch=new Date('2026-01-01T00:00:00Z'), route='deep-approach:ori-comet';
-const report={route,viewport:[1060,696],operations:'Stock G guide, native G, mouse on native camera slider; deterministic browser clock and identical native control sequence.',views:{}};
+const report={route,viewport:[1060,696],operations:'Player T ×3 pauses orbital motion; stock G guide, native G, mouse on native camera slider; deterministic browser clock and identical native control sequence.',views:{}};
 for(const [label,product] of [['old',oldProduct],['new',newProduct]]){
  const b=await chromium.launch({executablePath:process.env.CHROMIUM,headless:true,args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
  try{
@@ -15,6 +15,10 @@ for(const [label,product] of [['old',oldProduct],['new',newProduct]]){
  await page.clock.install({time:epoch});await page.clock.pauseAt(new Date(+epoch+2000));
  await page.goto(pathToFileURL(product).href+'?system=ancient-gate',{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);
  await page.waitForFunction(()=>!!window.__ATLAS_EXPLORE__,null,{polling:50,timeout:120000});
+ // Freeze the native orbital ephemeris BEFORE the first timed RAF. At 1× this
+ // otherwise advances by a renderer-dependent fraction of a frame between builds.
+ for(let i=0;i<3;i++)await page.keyboard.press('t');
+ assert.equal(await page.evaluate(()=>window.__ATLAS_EXPLORE__.getStatus().timeScale),0);
  const tick=t=>page.clock.runFor(t);
  const click=async(sel,txt=null)=>{let a=page.locator(sel);if(txt)a=a.filter({hasText:txt});await a.first().evaluate(e=>e.scrollIntoView({block:'center',inline:'center',behavior:'instant'}));const c=await a.first().boundingBox();assert(c,sel);const hit=await a.first().evaluate(e=>{const z=e.getBoundingClientRect(),hit=document.elementFromPoint(z.x+z.width/2,z.y+z.height/2);return hit===e||e.contains(hit);});assert(hit,'Not a clickable onscreen player control: '+sel);await page.mouse.click(c.x+c.width/2,c.y+c.height/2);};
  await tick(128);await page.keyboard.press('g');await tick(48);await click('.colony-filter-pill','全部');await tick(32);

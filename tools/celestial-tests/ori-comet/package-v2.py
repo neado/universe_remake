@@ -48,12 +48,13 @@ doc='''# 猎户彗星（ori-comet）返工二版：原生飞行主景
 星门系统 → G 分类天体导览 → 点击“星门掠空冰彗星”名称 → G 开启主景。按机位滑块固定视觉位置，玩家“切换实景对照” 24 → 42 → 24 m/s；图 03、04 与[恢复原件](report/control-restored.png)为完整 1060×696 原图。两次相同的主景几何得到完全一致的读数，而未冻结的背景颗粒仍可能不同，故另外测量噪声。核心 ROI 左上 (110,140) 到右下 (640,485)，右下不含，不含 HUD。
 '''
 doc+=f"\n|指标|24 → 42 m/s|24 → 24 m/s 恢复对照|\n|---|---:|---:|\n|任一 RGB 通道差 > 8（共 {measure['A/B']['pixels']:,} 像素）|{measure['A/B']['changedOver8']:,}|{measure['A/A-restored']['changedOver8']:,}|\n|平均通道差 / 255|{measure['A/B']['meanAbsRGB8bit']}|{measure['A/A-restored']['meanAbsRGB8bit']}|\n\n"
-doc+=f"同一个实际绘制顶点 {a['sampleVertex']} 的局部半径：{a['vertexRadius']} → {b['vertexRadius']} → {a['vertexRadius']}。原生按钮与 Esc 均能退出，焦点回到画布、W 接管位移 {dist:.3f} 场景单位；重进复位，邻居 ori-belt 未串线。连续录像使用玩家“继续巡飞”，后台以原浏览器合成帧时序记录 {v['frameCount']} 帧，不截取拼贴、不加速、不更改相机。\n\n"
+doc+=f"同一个实际绘制顶点 {a['sampleVertex']} 的局部半径：{a['vertexRadius']} → {b['vertexRadius']} → {a['vertexRadius']}。原生按钮与 Esc 均能退出，焦点回到画布、W 接管位移 {dist:.3f} 场景单位；重进复位，邻居 ori-belt 未串线。连续录像使用玩家“继续巡飞”，后台以原浏览器合成帧时序记录 {v['frameCount']} 帧，原生无头软件渲染持续 {v['lastFrameTimestamp']-v['firstFrameTimestamp']:.1f} 秒；这段实录约 {v['frameCount']/(v['lastFrameTimestamp']-v['firstFrameTimestamp']):.1f} fps，不代表硬件 GPU 帧率。不删帧拼贴、不加速、不更改相机。\n\n"
 doc+='## 八幅同构建全视口原图\n'+rows+'\n\n## 冻结与复跑\n'
 doc+=f"- 开发基准：`{parent}`；目标源码：`{commit}`；原锁与队列未改动。\n- 双产物标识：`{m['build']}`。\n"
 for k,i in m['products'].items():doc+='- ['+k+']('+i['file']+')：`'+i['sha256']+'`。\n'
 doc+='''- 从上述开发基准导出独立可写构建树；仅将目标源码提交中的 `src/celestial-observers/ori-comet` 和 `tools/celestial-tests/ori-comet` 放入该树，安装对应锁文件依赖。在独立树用 `node tools/celestial-tests/ori-comet/build-trial.mjs <独立目录>` 构建。该脚本先验证未改 Explore JS 与原版字节一致，仅在独立产品里模拟协调员接线，不改共享源文件。
-- 原始分支使用 `node --test tools/celestial-tests/ori-comet/native.test.mjs`。对冻结产品用独立无头 Chromium / Playwright：`replay-v2.mjs <新版 Explore> <空输出>` 跑正式键鼠路径；`match-views.mjs <旧 Explore> <新 Explore> <空输出>` 比对带相同浏览器时钟的三个原生相机；`flythrough.mjs <新 Explore> <空输出>` 实时录制。每次为脚本指定 CHROMIUM，独立缓存、可读中文字库和浏览器限流锁。
+- 原始分支使用 `node --test tools/celestial-tests/ori-comet/native.test.mjs`。对冻结产品也可用仓库目标目录内的 `bash tools/celestial-tests/ori-comet/rebuild-v2.sh <空目录> <已锁定 node_modules>` 复建。
+- 用独立无头 Chromium / Playwright：`replay-v2.mjs <新版 Explore> <空输出>` 跑正式键鼠路径；`match-views.mjs <旧 Explore> <新 Explore> <空输出>` 比对带相同浏览器时钟的三个原生相机；`flythrough.mjs <新 Explore> <空输出>` 实时录制。每次为脚本指定 CHROMIUM，独立缓存、可读中文字库和浏览器限流锁。
 - `node tools/celestial-native-proof.mjs docs/celestial/ori-comet/evidence/v2/native-proof.json` 核哈希、尺寸与路线。此门禁不替代协调员同构建重播。
 - 协调员接线：只在 `ancient-gate/ori-comet` 的 `native-six-flight.js` 注册 `createNativeEffect`，在 `cinematic-dives.js:sampleBodyShowcase` 按该 ID 调 `cometFlight`。其他目标保留原路径。未测：正式开发线合入后回归、独立物理 GPU、真机移动端及全游戏性能。
 '''
