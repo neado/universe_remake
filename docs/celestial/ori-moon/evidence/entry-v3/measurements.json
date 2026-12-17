@@ -1,0 +1,346 @@
+{
+  "units": "8-bit sRGB display-code luminance Y=.2126R+.7152G+.0722B (not physical radiance). Half-open ROI on original 1120x704; no registration or edited samples.",
+  "fixedA_B_A": [
+    {
+      "file": "06-basin-east.png",
+      "sha256": "c2b793578d99c61e8cbe90838d8ba805d2045a377eae5d4e5330885e498b164e"
+    },
+    {
+      "file": "07-basin-west.png",
+      "sha256": "ee0dbfc0c7ecb3188043b19d091f60081a791458f87bb9a1140435cd643acfc1"
+    },
+    {
+      "file": "07b-east-return.png",
+      "sha256": "875d9feb4b3cd6497971df79b6d8fcfe303c1144f44b91821934bec6b19d5c85"
+    }
+  ],
+  "roiInnerOuterSkyWide": [
+    {
+      "xyxy": [
+        448,
+        310,
+        474,
+        384
+      ],
+      "pixels": 1924,
+      "east": 48.11338970893971,
+      "west": 8.364392723492724,
+      "eastReturn": 48.11338970893971,
+      "mae": 39.74899698544698,
+      "resetMae": 0.0
+    },
+    {
+      "xyxy": [
+        369,
+        310,
+        395,
+        384
+      ],
+      "pixels": 1924,
+      "east": 14.730814553014554,
+      "west": 96.09880062370063,
+      "eastReturn": 14.730814553014554,
+      "mae": 81.36798607068606,
+      "resetMae": 0.0
+    },
+    {
+      "xyxy": [
+        7,
+        58,
+        72,
+        95
+      ],
+      "pixels": 2405,
+      "east": 5.334181704781705,
+      "west": 5.334181704781705,
+      "eastReturn": 5.334181704781705,
+      "mae": 0.0,
+      "resetMae": 0.0
+    },
+    {
+      "xyxy": [
+        340,
+        295,
+        715,
+        423
+      ],
+      "pixels": 48000,
+      "east": 52.791009562499994,
+      "west": 59.49028771666667,
+      "eastReturn": 52.88136611666667,
+      "mae": 54.0982901125,
+      "resetMae": 0.8812303958333332
+    }
+  ],
+  "build": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+  "sourceCommit": "eb6d4c271dd66977036499c5be7eed4c61eb83500765ae09fd9e9341ea201c55",
+  "route": "deep-approach:ori-moon",
+  "interactions": {
+    "entry": {
+      "active": true,
+      "id": "ori-moon",
+      "sys": "ancient-gate",
+      "cam": "cruise",
+      "pos": {
+        "x": 1822.9,
+        "y": 22.4,
+        "z": 682.9
+      },
+      "focus": "explore-canvas"
+    },
+    "coldDefaultNoSecondG": {
+      "mode": 0,
+      "mesh": true,
+      "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+      "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+      "phase": 0.015483870967741935,
+      "driverFov": 44,
+      "opticalCamera": null,
+      "grazingDeg": 19,
+      "lamp": [
+        0.3982036846231901,
+        0.081359338731475,
+        0.9136818284029141
+      ],
+      "westWallDirect": 0.5608,
+      "vertices": 74305,
+      "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+    },
+    "launchFocus": "compare",
+    "fixedComparison": {
+      "cameraBefore": [
+        1821.23718,
+        17.698419,
+        702.971555,
+        -0.137391,
+        -0.403495,
+        -0.059561,
+        0.902645,
+        40
+      ],
+      "cameraAfter": [
+        1821.23718,
+        17.698419,
+        702.971555,
+        -0.137391,
+        -0.403495,
+        -0.059561,
+        0.902645,
+        40
+      ],
+      "before": {
+        "mode": 0,
+        "mesh": true,
+        "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+        "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+        "phase": 0.39,
+        "driverFov": 40,
+        "opticalCamera": {
+          "phase": 0.39,
+          "rangeR": 3.2278,
+          "center": [
+            1828.37279,
+            14.55146,
+            696.59263
+          ],
+          "pose": [
+            1820.31773,
+            17.345057,
+            702.423783,
+            -0.122463,
+            -0.448987,
+            -0.046323,
+            0.883894,
+            39
+          ]
+        },
+        "grazingDeg": 19,
+        "lamp": [
+          0.3982036846231901,
+          0.081359338731475,
+          0.9136818284029141
+        ],
+        "westWallDirect": 0.5608,
+        "vertices": 74305,
+        "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+      },
+      "after": {
+        "mode": 1,
+        "mesh": true,
+        "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+        "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+        "phase": 0.39,
+        "driverFov": 40,
+        "opticalCamera": {
+          "phase": 0.39,
+          "rangeR": 3.2278,
+          "center": [
+            1828.37279,
+            14.55146,
+            696.59263
+          ],
+          "pose": [
+            1820.31773,
+            17.345057,
+            702.423783,
+            -0.122463,
+            -0.448987,
+            -0.046323,
+            0.883894,
+            39
+          ]
+        },
+        "grazingDeg": 19,
+        "lamp": [
+          -0.866833475716486,
+          0.08135933873147498,
+          -0.4919150164189478
+        ],
+        "westWallDirect": 0,
+        "vertices": 74305,
+        "label": "双向斜照 · 西灯 19° / 坑壁直射系数 0.000 · 虚构地形"
+      },
+      "phase": 39
+    },
+    "unfreezeReturnsToDriver": {
+      "mode": 1,
+      "mesh": true,
+      "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+      "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+      "phase": 0.4137741935483871,
+      "driverFov": 44,
+      "opticalCamera": null,
+      "grazingDeg": 19,
+      "lamp": [
+        -0.866833475716486,
+        0.08135933873147498,
+        -0.4919150164189478
+      ],
+      "westWallDirect": 0,
+      "vertices": 74305,
+      "label": "双向斜照 · 西灯 19° / 坑壁直射系数 0.000 · 虚构地形"
+    },
+    "closeFocus": "launch",
+    "closeRetainsMesh": {
+      "mode": 0,
+      "mesh": true,
+      "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+      "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+      "phase": 0.7777419354838709,
+      "driverFov": 44,
+      "opticalCamera": null,
+      "grazingDeg": 19,
+      "lamp": [
+        0.3982036846231901,
+        0.081359338731475,
+        0.9136818284029141
+      ],
+      "westWallDirect": 0.5608,
+      "vertices": 74305,
+      "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+    },
+    "gReopen": {
+      "mode": 0,
+      "mesh": true,
+      "geometryId": "29ec9405-5e9e-4bce-ace4-20fd1dfd42bc",
+      "materialId": "46f0c162-000b-485e-b34d-c0e6ef2cb0c0",
+      "phase": 0.840825806451608,
+      "driverFov": 44,
+      "opticalCamera": null,
+      "grazingDeg": 19,
+      "lamp": [
+        0.3982036846231901,
+        0.081359338731475,
+        0.9136818284029141
+      ],
+      "westWallDirect": 0.5608,
+      "vertices": 74305,
+      "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+    },
+    "explicitTakeover": {
+      "active": false,
+      "id": null,
+      "sys": "ancient-gate",
+      "cam": "chase",
+      "pos": {
+        "x": 1798.6,
+        "y": 15.1,
+        "z": 737
+      },
+      "focus": "explore-canvas"
+    },
+    "movementAfterTakeover": {
+      "before": {
+        "x": 1798.6,
+        "y": 15.1,
+        "z": 737
+      },
+      "after": {
+        "x": 1805.5,
+        "y": 13.7,
+        "z": 736.6
+      },
+      "distance": 7.05195008490568
+    },
+    "neighbor": {
+      "active": true,
+      "id": "ori-ice",
+      "sys": "ancient-gate",
+      "cam": "cruise",
+      "pos": {
+        "x": 1744,
+        "y": 34.9,
+        "z": 660.9
+      },
+      "focus": "BODY"
+    },
+    "newRouteFreshMesh": {
+      "mode": 0,
+      "mesh": true,
+      "geometryId": "90b420d4-30f4-4028-9f55-411359876397",
+      "materialId": "a99c1ad1-df22-4029-b290-5d812f485abf",
+      "phase": 0.015483870967741935,
+      "driverFov": 44,
+      "opticalCamera": null,
+      "grazingDeg": 19,
+      "lamp": [
+        0.3982036846231901,
+        0.081359338731475,
+        0.9136818284029141
+      ],
+      "westWallDirect": 0.5608,
+      "vertices": 74305,
+      "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+    },
+    "routeReentry": {
+      "mode": 0,
+      "mesh": true,
+      "geometryId": "90b420d4-30f4-4028-9f55-411359876397",
+      "materialId": "a99c1ad1-df22-4029-b290-5d812f485abf",
+      "phase": 0.018851612903230314,
+      "driverFov": 44,
+      "opticalCamera": null,
+      "grazingDeg": 19,
+      "lamp": [
+        0.3982036846231901,
+        0.081359338731475,
+        0.9136818284029141
+      ],
+      "westWallDirect": 0.5608,
+      "vertices": 74305,
+      "label": "双向斜照 · 东灯 19° / 坑壁直射系数 0.561 · 虚构地形"
+    },
+    "escape": {
+      "active": false,
+      "id": null,
+      "sys": "ancient-gate",
+      "cam": "chase",
+      "pos": {
+        "x": 1746.6,
+        "y": 19.5,
+        "z": 735.7
+      },
+      "focus": "explore-canvas"
+    }
+  }
+}

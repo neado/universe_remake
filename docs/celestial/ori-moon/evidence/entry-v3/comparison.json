@@ -1,0 +1,143 @@
+[
+  {
+    "file": "03-entrance.png",
+    "historical": "../visual-v2/comparison/03-entrance.png",
+    "oldSHA256": "fe4a6b3627ec2f5330043ea57b599ea7d93ea90c152ffa850053cb85d31b0179",
+    "newSHA256": "9aba6dbef3cf0653515a0195820b6d3ff5413b43ce89706a0940081e0a2f825e",
+    "oldOptics": {
+      "phase": 0.1,
+      "rangeR": 5.3567,
+      "center": [
+        1826.43877,
+        14.47396,
+        698.09432
+      ],
+      "pose": [
+        1810.470594,
+        19.89957,
+        695.026915,
+        -0.177256,
+        -0.746695,
+        -0.055952,
+        0.638668,
+        39
+      ]
+    },
+    "newOptics": {
+      "phase": 0.1,
+      "rangeR": 5.3567,
+      "center": [
+        1828.37279,
+        14.55146,
+        696.59263
+      ],
+      "pose": [
+        1812.406407,
+        19.977071,
+        693.515884,
+        -0.177239,
+        -0.746882,
+        -0.056003,
+        0.63845,
+        39
+      ]
+    },
+    "oldBuild": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+    "newBuild": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+    "centerDifferenceWorldUnits": 3.8916942465016834e-05
+  },
+  {
+    "file": "04-mid.png",
+    "historical": "../visual-v2/comparison/04-mid.png",
+    "oldSHA256": "6d922e84a551f801882284ca2ca2900a1db81ab8e9889fe807f4eca1253488c8",
+    "newSHA256": "c639c004131fbe983884f420d3077a55fcf91491db0d6f28ae61020edfdc20f5",
+    "oldOptics": {
+      "phase": 0.28,
+      "rangeR": 3.9389,
+      "center": [
+        1826.43877,
+        14.47396,
+        698.09432
+      ],
+      "pose": [
+        1815.082136,
+        18.471556,
+        701.824626,
+        -0.153566,
+        -0.571722,
+        -0.047906,
+        0.804522,
+        39
+      ]
+    },
+    "newOptics": {
+      "phase": 0.28,
+      "rangeR": 3.9389,
+      "center": [
+        1828.37279,
+        14.55146,
+        696.59263
+      ],
+      "pose": [
+        1817.013974,
+        18.549058,
+        700.31629,
+        -0.153552,
+        -0.571958,
+        -0.047951,
+        0.804355,
+        39
+      ]
+    },
+    "oldBuild": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+    "newBuild": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+    "centerDifferenceWorldUnits": 2.563602298426167e-05
+  },
+  {
+    "file": "05-close.png",
+    "historical": "../visual-v2/comparison/05-close.png",
+    "oldSHA256": "dc073111cfa80926c63103ff20109d279a9277f94f5e451400581f74210c7908",
+    "newSHA256": "537a27906b8d7afda3aee416c6a424c57e615f65968add9138409f481b173ec0",
+    "oldOptics": {
+      "phase": 0.5,
+      "rangeR": 2.96,
+      "center": [
+        1826.43877,
+        14.47396,
+        698.09432
+      ],
+      "pose": [
+        1820.869577,
+        16.3455,
+        705.524008,
+        -0.086989,
+        -0.316608,
+        -0.052924,
+        0.943075,
+        39
+      ]
+    },
+    "newOptics": {
+      "phase": 0.5,
+      "rangeR": 2.96,
+      "center": [
+        1828.37279,
+        14.55146,
+        696.59263
+      ],
+      "pose": [
+        1822.79925,
+        16.423001,
+        704.019057,
+        -0.086974,
+        -0.316884,
+        -0.052949,
+        0.942983,
+        39
+      ]
+    },
+    "oldBuild": "728a6c8e24309d5613a8d213b23eff54f6d57a16bf33a376ee1ef48fc27be7a5",
+    "newBuild": "a3e5a8b966d7f5c2873594fa7bbde2fac4013670189f55759d57f6ecfdf13a75",
+    "centerDifferenceWorldUnits": 8.769398939221725e-06
+  }
+]
