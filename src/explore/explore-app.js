@@ -1,3 +1,4 @@
+import { createNativeSixFlight, hasNativeSixFlight } from './native-six-flight.js';
 import {syncDarkDeposit} from '../celestial-observers/dys-ice/index.js';
 import {syncCryoVeil} from '../celestial-observers/dys-gas-moon/index.js';
 import {syncMesaLights} from '../celestial-observers/bin-desert/index.js';
@@ -607,6 +608,12 @@ function syncColonyPanel(st) {
             return;
           }
           const res = scene.startBodyShowcase(item.id);
+          if (res && hasNativeSixFlight(res.id, st.systemId)) {
+            colonyPanelOpen = false;
+            syncColonyPanel(scene.getStatus());
+            if (!canvas.hasAttribute('tabindex')) canvas.tabIndex = 0;
+            canvas.focus({ preventScroll: true });
+          }
           if (res?.id === 'bin-lava' && st.systemId === 'cygnus-binary') {
             colonyPanelOpen=false;syncColonyPanel(scene.getStatus());
           }
@@ -1975,7 +1982,9 @@ canvas.addEventListener('wheel', (e) => {
   if (!scene.homeportArrival) scene.handleWheel(e.deltaY);
 }, { passive: false });
 
+const nativeSixFlight = createNativeSixFlight(document, scene, canvas, resetFlightInput);
 window.addEventListener('keydown', (e) => {
+  if (nativeSixFlight.handleKey(e)) return;
   if (scene.homeportArrival?.visit) {
     if (e.ctrlKey || e.altKey || e.metaKey) return;
     if (['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Escape'].includes(e.code)) {
@@ -2407,6 +2416,7 @@ const session = bindAtlasSession({
 });
 function loop() {
   if (session.frame(input)) {
+    nativeSixFlight.sync(0, true);
     skyPanel.hide();
     lastLoopPerfMs = performance.now();
     requestAnimationFrame(loop);
@@ -2458,6 +2468,7 @@ function loop() {
   const nowLoopMs = performance.now();
   const loopDt = Math.min(0.1, Math.max(0, (nowLoopMs - lastLoopPerfMs) / 1000));
   lastLoopPerfMs = nowLoopMs;
+  nativeSixFlight.sync(loopDt, hudHidden || colonyPanelOpen || !drawerEl.hidden || !albumDrawerEl.hidden || settingsPopoverEl?.hidden === false);
   if (autoTourScheduler.getState().active) {
     if (liveSt?.homeportArrival) autoTourScheduler.stop();
     else autoTourScheduler.tick(loopDt);
