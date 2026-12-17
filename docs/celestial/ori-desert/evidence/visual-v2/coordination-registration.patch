@@ -1,0 +1,17 @@
+diff --git a/src/explore/native-six-flight.js b/src/explore/native-six-flight.js
+index 18e5c0a..aaf5f58 100644
+--- a/src/explore/native-six-flight.js
++++ b/src/explore/native-six-flight.js
+@@ -1,3 +1,4 @@
++import {createNativeEffect as orionDesert} from '../celestial-observers/ori-desert/native.mjs';
+ import { createNativeEffect as escapeWake } from '../celestial-observers/bet-hotjup/native.mjs';
+ import { createNativeEffect as orionJet } from '../celestial-observers/ori-gas/native.mjs';
+ import {createNativeEffect as binaryComet} from '../celestial-observers/bin-comet/native.mjs';
+@@ -17,6 +18,7 @@ import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-ca
+ import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
+ 
+ const targets = new Map([
++  ['ori-desert', ['ancient-gate', orionDesert, '古沙遗迹地层风蚀对照', null]],
+   ['bet-hotjup', ['betelgeuse-supergiant', escapeWake, '大气逃逸包层对照', null]],
+   ['ori-gas', ['ancient-gate', orionJet, '云带测风 · 双历元漂移', null]],
+   ['bin-comet',['cygnus-binary',binaryComet,'双星尘帘分光',null]],
