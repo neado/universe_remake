@@ -9,7 +9,7 @@ const stopServer=()=>new Promise(r=>server.close(r));
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));try{
  browser=await chromium.launch({executablePath:exe,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox','--mute-audio']});
  page=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1,locale:'zh-CN'});page.setDefaultTimeout(60000);
- page.on('pageerror',err=>issues.push(err.message));page.on('console',msg=>{if(msg.type()==='error'&&/shader|WebGLProgram|Native flight effect failed/i.test(msg.text()))issues.push(msg.text());});
+ page.on('pageerror',err=>{issues.push(err.message);console.error('GAME ERROR:',err.message);});page.on('console',msg=>{if(msg.type()==='error'&&/shader|WebGLProgram|Native flight effect failed/i.test(msg.text())){issues.push(msg.text());console.error('RENDER ERROR:',msg.text());}});
  const status=()=>page.evaluate(()=>{const api=window.__ATLAS_EXPLORE__,s=api.getStatus(),h=document.querySelector('[data-native-flight]'),f=document.activeElement;return {
  system:s.systemId,dive:s.wonderDiveActive,body:s.wonderDiveBodyId,camera:s.cameraMode,position:api.getFlightVector().position,velocity:api.getFlightVector().velocity,speed:s.speed,locked:s.lockedWonderId,warp:s.intraWarp,
  route:h?.dataset.route||'',hudVisible:!!h&&!h.hidden,held:h?.dataset.held,phase:Number(h?.dataset.phase),pose:h?.dataset.heldCamera?JSON.parse(h.dataset.heldCamera):null,
@@ -30,7 +30,7 @@ const stopServer=()=>new Promise(r=>server.close(r));
  await page.waitForFunction(()=>window.__ATLAS_EXPLORE__?.getStatus().systemId==='arrakis-dune',null,{timeout:120000});const skip=page.locator('#btn-skip-opening');if(await skip.isVisible())await skip.click();
  const select=await guide('arr-desert');await state('entryGuide');await frame('01-guide','G 导览：在行星／卫星列表选择阿拉基斯大峡谷星。');
  await select.click();await ctl('launch').waitFor({state:'visible'});let s=await state('entered');assert(s.dive&&s.body==='arr-desert'&&s.route===route&&s.focus==='explore-canvas');
- await frame('02-arrival','正式抵近巡飞：主景观测尚未打开，保留原生星环。');await key('g');await waitRead(0);s=await state('opened');assert.equal(s.focus,'compare');
+ await frame('02-arrival','正式抵近巡飞：主景观测尚未打开，保留原生星环。');await key('g');await state('openRequested');await waitRead(0);s=await state('opened');assert.equal(s.focus,'compare');
  await phase(36);await waitRead(0);await state('optical');await frame('03-canyon','同机位 A：天然色阶壁、风蚀台地与暗色峡谷底。');
  await ctl('compare').click();await waitRead(1);await state('contours');await frame('04-contours','同机位 B：切换 500 米等高线，色阶和线纹取自实际顶点高程。');
  await ctl('compare').click();await waitRead(0);await state('opticalReturn');await page.screenshot({path:path.join(out,'control-return.png')});
@@ -45,4 +45,4 @@ const stopServer=()=>new Promise(r=>server.close(r));
  await page.waitForFunction(()=>{const d=document.querySelector('[data-native-flight]')?.dataset.rendererState;return d&&JSON.parse(d).id==='arr-lava';});s=await state('neighbor');assert.equal(s.readout.id,'arr-lava');assert.notEqual(s.route,route);
  await frame('09-neighbor','相邻炽沙熔岩内星：显示它自己的熔池观测，不出现峡谷测高。');await exit();
  if(issues.length)throw Error('Renderer errors: '+issues.join(';'));console.log('CAPTURE COMPLETE');
- }finally{fs.writeFileSync(path.join(out,'capture-log.json'),JSON.stringify({steps,frames:notes,issues},null,2)+'\n');await browser?.close();await stopServer();}})().catch(e=>{console.error(e);process.exitCode=1;});
+ }catch(error){if(page){try{console.error('Failure status',JSON.stringify(await page.evaluate(()=>({hud:document.querySelector('[data-native-flight]')?.innerText,focus:document.activeElement?.outerHTML.slice(0,130),errors:document.querySelector('[data-native-flight]')?.dataset?.rendererState}))));}catch{}}throw error;}finally{fs.writeFileSync(path.join(out,'capture-log.json'),JSON.stringify({steps,frames:notes,issues},null,2)+'\n');await browser?.close();await stopServer();}})().catch(e=>{console.error(e);process.exitCode=1;});

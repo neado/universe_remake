@@ -1,6 +1,6 @@
-tree 88263a845ac1e7996ff8c90cc0d29be6577569d8f8c362cac5e1674946a87fbf
-parent 34c4044254a35ab04401385a9327dba1e442c3256308e32be5fd6d7e4559bcf6
-author Atlas slot 7 <atlas@users.noreply.github.com> 1797526516 -0800
-committer Atlas slot 7 <atlas@users.noreply.github.com> 1797526516 -0800
+tree c21e72db34b488fdd2dc300d63bb98c9ab1b9813adbfef2412609cb8f88e9c30
+parent e3f280bfec01cc20afa1145db190987f813762007f6899abe9385ecefd434908
+author Atlas slot 7 <atlas@users.noreply.github.com> 1797526879 -0800
+committer Atlas slot 7 <atlas@users.noreply.github.com> 1797526879 -0800
 
-Trial only: hook canyon altimetry to the official Arrakis flight
+Trial only: connect Arrakis canyon to the formal flight route

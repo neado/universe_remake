@@ -1,8 +1,7 @@
-From 5c22473b2a02ae9fc7465e8af6d6f2d9907f2c0d6be9272a425183bfefe53fe3 Mon Sep 17 00:00:00 2001
+From a6072aaeda16a0e6d40a8e5131ff8e56f815ca06be7277d99a1183cf52cb7436 Mon Sep 17 00:00:00 2001
 From: Atlas slot 7 <atlas@users.noreply.github.com>
-Date: Thu, 17 Dec 2026 08:55:16 -0800
-Subject: [PATCH] Trial only: hook canyon altimetry to the official Arrakis
- flight
+Date: Thu, 17 Dec 2026 09:01:19 -0800
+Subject: [PATCH] Trial only: connect Arrakis canyon to the formal flight route
 
 ---
  src/explore/native-six-flight.js | 2 ++
