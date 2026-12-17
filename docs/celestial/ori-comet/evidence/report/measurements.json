@@ -1,0 +1,116 @@
+{
+  "scope": "Native Explore main renderer, virtual coordinator wiring in isolated full build; not live development",
+  "pixelCoords": "x0,y0 inclusive; x1,y1 exclusive, from upper-left of uncropped 1060x696 PNG; excludes native HUD",
+  "fixedROI": [
+    110,
+    140,
+    640,
+    485
+  ],
+  "A/B": {
+    "pixels": 182850,
+    "changedOver8": 66978,
+    "percentOver8": 36.63,
+    "meanAbsRGB8bit": 18.6487,
+    "p95MaxChannel": 119.0
+  },
+  "A/A-restored": {
+    "pixels": 182850,
+    "changedOver8": 6094,
+    "percentOver8": 3.333,
+    "meanAbsRGB8bit": 1.2292,
+    "p95MaxChannel": 1.0
+  },
+  "A": {
+    "phase": "0.49000",
+    "camera": [
+      -1171.956535,
+      40.305893,
+      931.197556,
+      -0.082495,
+      0.903283,
+      0.20159,
+      0.369643,
+      40
+    ],
+    "reading": {
+      "mode": 0,
+      "id": "ori-comet",
+      "channel": "main-renderer",
+      "pitchKm": 518.4,
+      "sampleVertex": 2128,
+      "vertexLocal": [
+        0.42695,
+        1.00352,
+        2.34446
+      ],
+      "vertexRadius": 2.5857,
+      "grains": 1750,
+      "label": "旋喷尘壳 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+    }
+  },
+  "B": {
+    "phase": "0.49000",
+    "camera": [
+      -1171.956535,
+      40.305893,
+      931.197556,
+      -0.082495,
+      0.903283,
+      0.20159,
+      0.369643,
+      40
+    ],
+    "reading": {
+      "mode": 1,
+      "id": "ori-comet",
+      "channel": "main-renderer",
+      "pitchKm": 907.2,
+      "sampleVertex": 2128,
+      "vertexLocal": [
+        0.70539,
+        1.00352,
+        3.87344
+      ],
+      "vertexRadius": 4.06302,
+      "grains": 1750,
+      "label": "旋喷尘壳 · 快速尘壳 42 m/s · 模型壳距 907.2 km"
+    }
+  },
+  "restored": {
+    "phase": "0.49000",
+    "camera": [
+      -1171.956535,
+      40.305893,
+      931.197556,
+      -0.082495,
+      0.903283,
+      0.20159,
+      0.369643,
+      40
+    ],
+    "reading": {
+      "mode": 0,
+      "id": "ori-comet",
+      "channel": "main-renderer",
+      "pitchKm": 518.4,
+      "sampleVertex": 2128,
+      "vertexLocal": [
+        0.42695,
+        1.00352,
+        2.34446
+      ],
+      "vertexRadius": 2.5857,
+      "grains": 1750,
+      "label": "旋喷尘壳 · 缓速尘壳 24 m/s · 模型壳距 518.4 km"
+    }
+  },
+  "gameplayEvidence": {
+    "file": "report/replay.json",
+    "sha256": "afbb6bcfc78c24bd9358c3a05d61a92dd52f33627601de245a60a559bf45397b"
+  },
+  "restoreControl": {
+    "file": "report/control-restored.png",
+    "sha256": "d7fed76c52309ead9ec544cade7f1a0d203f022ac9b92c7ed3213d71f665a6a2"
+  }
+}
