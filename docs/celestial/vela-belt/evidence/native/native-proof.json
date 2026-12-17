@@ -1,0 +1,147 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "vela-belt",
+  "sourceCommit": "5aa3ee3ebb6e709cba681c9154b5ee618f0b7d42de1a9945efd23bc54003765c",
+  "developmentBaseline": "29821064365e7c0d31f222cbea56c541025b853e1ba8b355d2861c7cc6c01adb",
+  "build": "f392b94178007ed5f81871ffe60031792d157b5b19a885759e41c05295441523",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "4a7a37a654a2fc45f6c37a125a7a2dda942386610ed6acc2848e4c288e44b4e1"
+    }
+  },
+  "frames": [
+    {
+      "file": "01-hydrogen.png",
+      "sha256": "ac98193bd17c6f289b7daa45556b136ba83f17e891b2a19c766f05cc44257470",
+      "caption": "巡飞 8% · Hα 内侧冷却褶层（铜红）",
+      "route": "deep-approach:vela-belt",
+      "build": "f392b94178007ed5f81871ffe60031792d157b5b19a885759e41c05295441523",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "01-oxygen.png",
+      "sha256": "95492fe9f5cd0cf07b4f0af50d58998f4db4c2d152c814e4e8b85a4eb1d94a66",
+      "caption": "巡飞 8% · [O III] 外侧氧线细脊（青白）",
+      "route": "deep-approach:vela-belt",
+      "build": "f392b94178007ed5f81871ffe60031792d157b5b19a885759e41c05295441523",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "02-hydrogen.png",
+      "sha256": "f1e31bd608a69a83b305f9702ebe4ebf7c503e9f60852796a0d55956a64fb4a7",
+      "caption": "巡飞 32% · Hα 内侧冷却褶层（铜红）",
+      "route": "deep-approach:vela-belt",
+      "build": "f392b94178007ed5f81871ffe60031792d157b5b19a885759e41c05295441523",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "02-oxygen.png",
+      "sha256": "616c8fd76caad79b2b9d5cfac483f1770bd2d6dc2e27119699cfabafc99a4a20",
+      "caption": "巡飞 32% · [O III] 外侧氧线细脊（青白）",
+      "route": "deep-approach:vela-belt",
+      "build": "f392b94178007ed5f81871ffe60031792d157b5b19a885759e41c05295441523",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "03-hydrogen.png",
+      "sha256": "45af8f211b3fccde8467c89ae2b5fb2495012cb7bc54351a7b4c755f41409cf8",
+      "caption": "巡飞 59% · Hα 内侧冷却褶层（铜红）",
+      "route": "deep-approach:vela-belt",
+      "build": "f392b94178007ed5f81871ffe60031792d157b5b19a885759e41c05295441523",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "03-oxygen.png",
+      "sha256": "cbe24817ec564e54a4b5fa205acd3d78de3e8e403af989b12c2d049993e74511",
+      "caption": "巡飞 59% · [O III] 外侧氧线细脊（青白）",
+      "route": "deep-approach:vela-belt",
+      "build": "f392b94178007ed5f81871ffe60031792d157b5b19a885759e41c05295441523",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "04-hydrogen.png",
+      "sha256": "f18ff8cb4b1eb3c9fb4820244023256846e5267fbb8b3b3ba6678359ffa69c12",
+      "caption": "巡飞 86% · Hα 内侧冷却褶层（铜红）",
+      "route": "deep-approach:vela-belt",
+      "build": "f392b94178007ed5f81871ffe60031792d157b5b19a885759e41c05295441523",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "04-oxygen.png",
+      "sha256": "2eda7a13c1a622e0c99bab03816b431bb6b10bfe66a1ac2e72188c4facabf363",
+      "caption": "巡飞 86% · [O III] 外侧氧线细脊（青白）",
+      "route": "deep-approach:vela-belt",
+      "build": "f392b94178007ed5f81871ffe60031792d157b5b19a885759e41c05295441523",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "4d1a9c105edd04d4d01d61370bd8acfa8d0a71c1a61ee490c858af7c7707c302"
+  },
+  "routes": {
+    "deep-approach:vela-belt": {
+      "kind": "flight-scene",
+      "entry": "G 目录选超新星残骸内带，G 打开主景效果，初始为 Hα。",
+      "exit": "Esc 退出，activeDiveActive=false；舰船可用 W 接管。",
+      "reset": "四次 G 关闭/重开，模式均复位到 Hα；同机位切回，固定框逐像素一致。",
+      "neighbor": "目录切换同系 vela-toxic 后不保留主景模组。",
+      "focus": "进入后焦点在 compare，Esc 后返回 explore-canvas。",
+      "change": {
+        "channel": "main-renderer",
+        "action": "8% 机位定格，玩家切换 Hα → [O III]；测量左侧固定框平均 8 位红通道",
+        "before": 93.956,
+        "after": 62.773
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "cdb24c8333b78336bbfc8db514fd68637e1149b65135121830d547504b4389f7"
+      }
+    }
+  }
+}

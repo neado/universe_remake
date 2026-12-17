@@ -1,0 +1,691 @@
+{
+  "id": "vela-belt",
+  "sys": "vela-pulsar",
+  "entry": {
+    "route": "deep-approach:vela-belt",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "band": "Hα",
+      "channel": "main-renderer",
+      "sheets": 3,
+      "retainedStockRocks": 440,
+      "label": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+    },
+    "status": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+  },
+  "frames": [
+    {
+      "phase": 8,
+      "before": {
+        "route": "deep-approach:vela-belt",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "scrub",
+        "camera": [
+          922.931792,
+          54.620267,
+          -100.325021,
+          0.013439,
+          0.721534,
+          0.100345,
+          0.684938,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "band": "Hα",
+          "channel": "main-renderer",
+          "sheets": 3,
+          "retainedStockRocks": 440,
+          "label": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+        },
+        "status": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+      },
+      "after": {
+        "route": "deep-approach:vela-belt",
+        "mode": "1",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          922.931792,
+          54.620267,
+          -100.325021,
+          0.013439,
+          0.721534,
+          0.100345,
+          0.684938,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "band": "O III",
+          "channel": "main-renderer",
+          "sheets": 3,
+          "retainedStockRocks": 440,
+          "label": "虚构内带 · 冲击冷却层　[O III] 氧线 · 外侧青白细脊"
+        },
+        "status": "虚构内带 · 冲击冷却层　[O III] 氧线 · 外侧青白细脊"
+      },
+      "restore": {
+        "route": "deep-approach:vela-belt",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          922.931792,
+          54.620267,
+          -100.325021,
+          0.013439,
+          0.721534,
+          0.100345,
+          0.684938,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "band": "Hα",
+          "channel": "main-renderer",
+          "sheets": 3,
+          "retainedStockRocks": 440,
+          "label": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+        },
+        "status": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+      },
+      "pathA": "01-hydrogen.png",
+      "pathB": "01-oxygen.png",
+      "control": "local restore frame (not counted)",
+      "flightA": {
+        "position": [
+          916.2197575475301,
+          49.52660480684834,
+          -93.29770331144391
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          916.2197575475301,
+          49.52660480684834,
+          -93.29770331144391
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "measurement": {
+        "roiXYXY": [
+          175,
+          280,
+          630,
+          570
+        ],
+        "pixels": 131950,
+        "pixelsOver12": 74593,
+        "restorePixelsOver12": 0,
+        "maxRestoredChannelDelta": 0,
+        "meanRGBH": [
+          93.956,
+          78.276,
+          82.126
+        ],
+        "meanRGBO": [
+          62.773,
+          97.037,
+          110.564
+        ],
+        "warmCount": 36781,
+        "coolCount": 40861,
+        "warmCentroid": [
+          451.25,
+          355.02
+        ],
+        "coolCentroid": [
+          432.45,
+          361.12
+        ]
+      }
+    },
+    {
+      "phase": 32,
+      "before": {
+        "route": "deep-approach:vela-belt",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "scrub",
+        "camera": [
+          769.495851,
+          7.54844,
+          -6.664927,
+          0.029907,
+          0.733219,
+          0.021263,
+          0.679002,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "band": "Hα",
+          "channel": "main-renderer",
+          "sheets": 3,
+          "retainedStockRocks": 440,
+          "label": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+        },
+        "status": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+      },
+      "after": {
+        "route": "deep-approach:vela-belt",
+        "mode": "1",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          769.495851,
+          7.54844,
+          -6.664927,
+          0.029907,
+          0.733219,
+          0.021263,
+          0.679002,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "band": "O III",
+          "channel": "main-renderer",
+          "sheets": 3,
+          "retainedStockRocks": 440,
+          "label": "虚构内带 · 冲击冷却层　[O III] 氧线 · 外侧青白细脊"
+        },
+        "status": "虚构内带 · 冲击冷却层　[O III] 氧线 · 外侧青白细脊"
+      },
+      "restore": {
+        "route": "deep-approach:vela-belt",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          769.495851,
+          7.54844,
+          -6.664927,
+          0.029907,
+          0.733219,
+          0.021263,
+          0.679002,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "band": "Hα",
+          "channel": "main-renderer",
+          "sheets": 3,
+          "retainedStockRocks": 440,
+          "label": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+        },
+        "status": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+      },
+      "pathA": "02-hydrogen.png",
+      "pathB": "02-oxygen.png",
+      "control": "local restore frame (not counted)",
+      "flightA": {
+        "position": [
+          765.2522687847278,
+          4.473603882910143,
+          2.974439532350424
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          765.2522687847278,
+          4.473603882910143,
+          2.974439532350424
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "measurement": {
+        "roiXYXY": [
+          175,
+          280,
+          630,
+          570
+        ],
+        "pixels": 131950,
+        "pixelsOver12": 120774,
+        "restorePixelsOver12": 0,
+        "maxRestoredChannelDelta": 0,
+        "meanRGBH": [
+          115.712,
+          80.856,
+          74.028
+        ],
+        "meanRGBO": [
+          66.223,
+          114.022,
+          123.432
+        ],
+        "warmCount": 59811,
+        "coolCount": 58231,
+        "warmCentroid": [
+          392.48,
+          405.7
+        ],
+        "coolCentroid": [
+          396.24,
+          410.87
+        ]
+      }
+    },
+    {
+      "phase": 59,
+      "before": {
+        "route": "deep-approach:vela-belt",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "scrub",
+        "camera": [
+          743.313303,
+          16.739924,
+          142.678711,
+          0.013537,
+          0.625728,
+          0.05295,
+          0.778125,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "band": "Hα",
+          "channel": "main-renderer",
+          "sheets": 3,
+          "retainedStockRocks": 440,
+          "label": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+        },
+        "status": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+      },
+      "after": {
+        "route": "deep-approach:vela-belt",
+        "mode": "1",
+        "phase": "0.59000",
+        "active": "compare",
+        "camera": [
+          743.313303,
+          16.739924,
+          142.678711,
+          0.013537,
+          0.625728,
+          0.05295,
+          0.778125,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "band": "O III",
+          "channel": "main-renderer",
+          "sheets": 3,
+          "retainedStockRocks": 440,
+          "label": "虚构内带 · 冲击冷却层　[O III] 氧线 · 外侧青白细脊"
+        },
+        "status": "虚构内带 · 冲击冷却层　[O III] 氧线 · 外侧青白细脊"
+      },
+      "restore": {
+        "route": "deep-approach:vela-belt",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "compare",
+        "camera": [
+          743.313303,
+          16.739924,
+          142.678711,
+          0.013537,
+          0.625728,
+          0.05295,
+          0.778125,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "band": "Hα",
+          "channel": "main-renderer",
+          "sheets": 3,
+          "retainedStockRocks": 440,
+          "label": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+        },
+        "status": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+      },
+      "pathA": "03-hydrogen.png",
+      "pathB": "03-oxygen.png",
+      "control": "local restore frame (not counted)",
+      "flightA": {
+        "position": [
+          734.4397102051672,
+          12.654747082302059,
+          147.673777155301
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          734.4397102051672,
+          12.654747082302059,
+          147.673777155301
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "measurement": {
+        "roiXYXY": [
+          175,
+          280,
+          630,
+          570
+        ],
+        "pixels": 131950,
+        "pixelsOver12": 91726,
+        "restorePixelsOver12": 0,
+        "maxRestoredChannelDelta": 0,
+        "meanRGBH": [
+          90.464,
+          60.063,
+          54.699
+        ],
+        "meanRGBO": [
+          49.001,
+          80.011,
+          88.543
+        ],
+        "warmCount": 47205,
+        "coolCount": 34056,
+        "warmCentroid": [
+          344.48,
+          386.24
+        ],
+        "coolCentroid": [
+          340.67,
+          401.95
+        ]
+      }
+    },
+    {
+      "phase": 86,
+      "before": {
+        "route": "deep-approach:vela-belt",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "scrub",
+        "camera": [
+          699.807681,
+          37.523575,
+          308.91791,
+          -0.039134,
+          0.603392,
+          -0.132936,
+          0.785312,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "band": "Hα",
+          "channel": "main-renderer",
+          "sheets": 3,
+          "retainedStockRocks": 440,
+          "label": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+        },
+        "status": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+      },
+      "after": {
+        "route": "deep-approach:vela-belt",
+        "mode": "1",
+        "phase": "0.86000",
+        "active": "compare",
+        "camera": [
+          699.807681,
+          37.523575,
+          308.91791,
+          -0.039134,
+          0.603392,
+          -0.132936,
+          0.785312,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "band": "O III",
+          "channel": "main-renderer",
+          "sheets": 3,
+          "retainedStockRocks": 440,
+          "label": "虚构内带 · 冲击冷却层　[O III] 氧线 · 外侧青白细脊"
+        },
+        "status": "虚构内带 · 冲击冷却层　[O III] 氧线 · 外侧青白细脊"
+      },
+      "restore": {
+        "route": "deep-approach:vela-belt",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "compare",
+        "camera": [
+          699.807681,
+          37.523575,
+          308.91791,
+          -0.039134,
+          0.603392,
+          -0.132936,
+          0.785312,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "band": "Hα",
+          "channel": "main-renderer",
+          "sheets": 3,
+          "retainedStockRocks": 440,
+          "label": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+        },
+        "status": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+      },
+      "pathA": "04-hydrogen.png",
+      "pathB": "04-oxygen.png",
+      "control": "local restore frame (not counted)",
+      "flightA": {
+        "position": [
+          701.5423483895547,
+          38.28057461304607,
+          319.7252172171875
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          701.5423483895547,
+          38.28057461304607,
+          319.7252172171875
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "measurement": {
+        "roiXYXY": [
+          175,
+          280,
+          630,
+          570
+        ],
+        "pixels": 131950,
+        "pixelsOver12": 7548,
+        "restorePixelsOver12": 0,
+        "maxRestoredChannelDelta": 0,
+        "meanRGBH": [
+          1.847,
+          3.294,
+          5.896
+        ],
+        "meanRGBO": [
+          2.865,
+          7.912,
+          10.896
+        ],
+        "warmCount": 693,
+        "coolCount": 3303,
+        "warmCentroid": [
+          603.45,
+          563.39
+        ],
+        "coolCentroid": [
+          563.48,
+          532.64
+        ]
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:vela-belt",
+    "mode": "0",
+    "phase": "0.86000",
+    "active": "compare",
+    "camera": [
+      699.807681,
+      37.523575,
+      308.91791,
+      -0.039134,
+      0.603392,
+      -0.132936,
+      0.785312,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "band": "Hα",
+      "channel": "main-renderer",
+      "sheets": 3,
+      "retainedStockRocks": 440,
+      "label": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+    },
+    "status": "虚构内带 · 冲击冷却层　Hα 氢线 · 内侧赤铜褶层"
+  },
+  "flight0": {
+    "sys": "vela-pulsar",
+    "id": "vela-belt",
+    "active": true,
+    "flight": {
+      "position": [
+        701.5423483895547,
+        38.28057461304607,
+        319.7252172171875
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "vela-pulsar",
+    "id": "vela-belt",
+    "active": true,
+    "flight": {
+      "position": [
+        701.4101906518162,
+        40.22736723820943,
+        326.8263468096676
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "vela-pulsar",
+    "id": "vela-belt",
+    "active": false,
+    "flight": {
+      "position": [
+        701.2314944543175,
+        42.25501282538294,
+        334.12774480041935
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "vela-pulsar",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        700.97943107221,
+        44.85297322916342,
+        343.4295275125945
+      ],
+      "velocity": [
+        -1.992763552335892,
+        20.5389642866007,
+        73.53806572612875
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.87412",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "vela-toxic",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.87412",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": [],
+  "sourceCommit": "5aa3ee3ebb6e709cba681c9154b5ee618f0b7d42de1a9945efd23bc54003765c",
+  "developmentBaseline": "29821064365e7c0d31f222cbea56c541025b853e1ba8b355d2861c7cc6c01adb",
+  "build": "f392b94178007ed5f81871ffe60031792d157b5b19a885759e41c05295441523",
+  "replayNote": "A/B/A compares only player-selected emission field; centroids are thresholded pixel measurements, not astrophysical distances."
+}
