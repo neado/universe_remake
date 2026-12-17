@@ -180,7 +180,7 @@ export function createAureliaDGlobe(THREE, radius, { mode = 'natural' } = {}) {
   map.generateMipmaps=false;
   map.needsUpdate=true;
   const material = new THREE.ShaderMaterial({
-    uniforms:{ uLight:{value:new THREE.Vector3(-.52,.36,.78).normalize()}, uMode:{value:DG_MODES.indexOf(mode)}, uTerrain:{value:map} },
+    uniforms:{ uLight:{value:new THREE.Vector3(-.52,.36,.78).normalize()}, uIlluminant:{value:new THREE.Vector3(1,1,1)}, uMode:{value:DG_MODES.indexOf(mode)}, uTerrain:{value:map} },
     vertexShader: `
       varying vec3 dgLocal, dgWorld, dgAxisX, dgAxisY, dgAxisZ;
       ${dgAtlas}
@@ -195,6 +195,7 @@ export function createAureliaDGlobe(THREE, radius, { mode = 'natural' } = {}) {
       }`,
     fragmentShader: `
       uniform vec3 uLight;
+      uniform vec3 uIlluminant;
       uniform int uMode;
       varying vec3 dgLocal, dgWorld, dgAxisX, dgAxisY, dgAxisZ;
       ${DG_SURFACE_GLSL}
@@ -206,7 +207,7 @@ export function createAureliaDGlobe(THREE, radius, { mode = 'natural' } = {}) {
         vec3 vl=vec3(dot(view,dgAxisX),dot(view,dgAxisY),dot(view,dgAxisZ));
         float pixel=min(.032,max(length(dFdx(n)),length(dFdy(n))));
         vec3 color=shadeAureliaD(n,sl,vl,t,b,pixel,uMode);
-        gl_FragColor=vec4(color,1.);
+        gl_FragColor=vec4(uMode==2 ? color : color*uIlluminant,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,

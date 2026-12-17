@@ -1,12 +1,13 @@
 import { Raycaster, Vector2, Vector3 } from 'three';
 import {
-  DG_DISCLOSURE, DG_ID, DG_PARENT, DG_SYSTEM, DG_SITES, createAureliaDGlobe,
-  createAureliaDObservation, isAureliaDTarget, direction,
+  DG_DISCLOSURE, DG_ID, DG_PARENT, DG_SYSTEM, DG_SITES, DG_VIEWS, createAureliaDGlobe,
+  createAureliaDObservation, isAureliaDTarget,
 } from './observer.mjs';
 export { prewarmAureliaD } from './observer.mjs';
 
 const modes = { natural: '自然色', relief: '斜照', ejecta: '喷出物伪色' };
 const goals = ['bright-crown:natural', 'bright-crown:relief', 'south-terrace:relief', 'rayed-blanket:ejecta'];
+const copperCrescent = DG_VIEWS.find(view => view.id === '09-copper-crescent');
 const site = id => DG_SITES.find(s => s.id === id);
 const route = 'atlas-orbit:' + DG_ID;
 const visible = (system, body) =>
@@ -33,7 +34,7 @@ export function frameAureliaDOrbit(THREE, stage, { originX, originZ, aspect }) {
     frameParent?.(ratio);
     const wide = THREE.MathUtils.smoothstep(ratio, .67, 1.42);
     primary.position.set(.016 + .237 * wide, .119 - .158 * wide, -1)
-      .setLength(stage.scale.radius * 2.39).add(origin);
+      .setLength(stage.scale.radius * Math.hypot(...copperCrescent.position)).add(origin);
     if (parent) {
       const d = parent.position.distanceTo(origin);
       parent.position.x -= d * (.108 + .14 * wide);
@@ -41,7 +42,28 @@ export function frameAureliaDOrbit(THREE, stage, { originX, originZ, aspect }) {
     }
   };
   stage.frameParent(aspect);
-  primary.quaternion.setFromUnitVectors(new THREE.Vector3(...direction(13, 55)), origin.clone().sub(primary.position).normalize());
+  const towardPilot = origin.clone().sub(primary.position).normalize();
+  primary.quaternion.setFromUnitVectors(
+    new THREE.Vector3(...copperCrescent.position).normalize(), towardPilot);
+  primary.material.uniforms.uLight.value.fromArray(copperCrescent.light)
+    .applyQuaternion(primary.quaternion).normalize();
+  // A light-only comparison uses the same side of the same physical surface.
+  const sun = primary.material.uniforms.uLight.value;
+  const tangent = sun.clone().addScaledVector(towardPilot, -sun.dot(towardPilot)).normalize();
+  primary.userData.aureliaComparisonLight = sun.clone();
+  sun.copy(tangent.multiplyScalar(Math.sqrt(1 - .36 ** 2))
+    .addScaledVector(towardPilot, -.36));
+  primary.material.uniforms.uIlluminant.value.set(1, .72, .47);
+  // Hold the native body's own bearing between user site selections. Flight,
+  // parent/body hierarchy and other stage animation still update normally.
+  const update = stage.update;
+  const bearing = primary.quaternion.clone();
+  stage.update = (...args) => {
+    bearing.copy(primary.quaternion);
+    update.apply(stage, args);
+    primary.quaternion.copy(bearing);
+  };
+
 }
 
 let active;
@@ -100,14 +122,15 @@ export function syncAureliaDOrbit(app, primary, system, body, reset, wake, scene
   marker.dataset.dgReticle = '';
   marker.hidden = true;
   const light = primary.material.uniforms.uLight.value;
-  const daylight = light.clone();
+  const crescentLight = light.clone();
+  const siteDaylight = light.clone().set(-.52, .36, .78).normalize();
   const note = node('p'), status = node('output'), advice = node('span');
   note.style.margin = '4px 0';
   const row1 = node('div'), row2 = node('div');
   panel.append(node('style', styles), node('strong', 'Aurelia-D · 白冠撞击盆地'), row1, row2, note, status,
     advice, node('small', DG_DISCLOSURE));
-  let selected = null;
-  let hint = '点选地貌对准，再点击月面虚线圈采样。';
+  let selected = null, copperRake = false;
+  let hint = '铜色弯月：切换补光对照，原位查看同一坑缘。';
   const center = new Vector3(), point = new Vector3(), eye = new Vector3(), radial = new Vector3();
   function track() {
     if (!selected) { marker.hidden = true; return; }
@@ -125,7 +148,10 @@ export function syncAureliaDOrbit(app, primary, system, body, reset, wake, scene
   function paint() {
     const { records, mode, complete } = session.snapshot();
     const pending = goals.filter(g => !records.some(r => r.id + ':' + r.mode === g));
-    for (const b of row1.children) b.setAttribute('aria-pressed', String(b.dataset.dgMode === mode));
+    for (const b of row1.children) {
+      b.setAttribute('aria-pressed', String(b.dataset.dgLight ? copperRake : b.dataset.dgMode === mode));
+      if (b.dataset.dgLight) b.disabled = selected !== null;
+    }
     for (const b of row2.children) b.setAttribute('aria-pressed', String(b.dataset.dgSite === selected?.id));
     note.textContent = mode === 'ejecta' ? '金黄、朱橙：模拟喷出物由强至弱。青蓝：旧基底。非成分图。' :
       selected?.note ?? '比较白冠峰的暗坑底、分段坑缘与中央峰。';
@@ -150,14 +176,24 @@ export function syncAureliaDOrbit(app, primary, system, body, reset, wake, scene
     row.append(b);
   }
   for (const [mode, label] of Object.entries(modes)) button(row1, 'dgMode', mode, label, () => {
+    copperRake = false;
     session.setMode(mode);
     primary.userData.setAureliaDMode(mode);
     if (mode === 'relief') light.set(-.85, .48, .10).normalize();
-    else light.copy(daylight);
+    else light.copy(selected ? siteDaylight : crescentLight);
     hint = selected ? '点击月面虚线圈，对照记录。' : '点选地貌对准，再点击月面虚线圈采样。';
+  });
+  button(row1, 'dgLight', 'crescent-rake', '补光对照', () => {
+    copperRake = !copperRake;
+    session.setMode('natural');
+    primary.userData.setAureliaDMode('natural');
+    light.copy(copperRake ? primary.userData.aureliaComparisonLight : crescentLight);
+    hint = copperRake ? '固定机位：只改变光向，照亮原先藏在暗缘里的地形。' : '已恢复铜色弯月光向。';
   });
   for (const s of DG_SITES) button(row2, 'dgSite', s.id, s.label, () => {
     selected = s;
+    copperRake = false;
+    if (session.snapshot().mode !== 'relief') light.copy(siteDaylight);
     const toward = camera.getWorldPosition(eye).sub(primary.getWorldPosition(center)).normalize();
     primary.quaternion.setFromUnitVectors(new Vector3(...s.normal), toward);
     hint = '已对准 ' + s.label + '，点击月面虚线圈采样。';
