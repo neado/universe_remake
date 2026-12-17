@@ -1,0 +1,192 @@
+{
+  "source": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "route": "deep-approach:vela-comet",
+  "products": {
+    "atlas-drift.html": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a",
+    "explore/atlas-explore.html": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+  },
+  "checks": {
+    "dust": {
+      "roi": [
+        140,
+        310,
+        695,
+        670
+      ],
+      "pixels": 199800,
+      "pixelsMaxChannelDeltaOver16": 45990,
+      "meanAbsoluteRgbDelta": [
+        4.8466166166166165,
+        6.727042042042042,
+        11.602472472472472
+      ],
+      "frames": [
+        {
+          "file": "dust-before.png",
+          "sha256": "11f4401ea35bb251c4559ce37a227d6e710e07d9e65ec7bebd02e589582aa5ab",
+          "viewport": [
+            1600,
+            900
+          ]
+        },
+        {
+          "file": "dust-after.png",
+          "sha256": "bd2a9d62e6d100338d834a9b0bbcc1ec8bd89ca030af43dd0826be895338b430",
+          "viewport": [
+            1600,
+            900
+          ]
+        }
+      ],
+      "position": 12,
+      "camera": [
+        1255.46548,
+        33.483475,
+        1094.251681,
+        -0.058919,
+        0.435544,
+        0.031062,
+        0.8977,
+        40
+      ],
+      "before": {
+        "id": "vela-comet",
+        "mode": 0,
+        "label": "双尾合成",
+        "ionGain": 1,
+        "dustGain": 1,
+        "ventGain": 1,
+        "grains": 7600,
+        "nucleusTriangles": 34608,
+        "filamentTriangles": 22108
+      },
+      "after": {
+        "id": "vela-comet",
+        "mode": 2,
+        "label": "尘埃扇",
+        "ionGain": 0,
+        "dustGain": 2.45,
+        "ventGain": 0.44,
+        "grains": 7600,
+        "nucleusTriangles": 34608,
+        "filamentTriangles": 9316
+      }
+    },
+    "phase": {
+      "roi": [
+        470,
+        298,
+        1180,
+        580
+      ],
+      "pixels": 200220,
+      "pixelsMaxChannelDeltaOver16": 8998,
+      "meanAbsoluteRgbDelta": [
+        3.2832933772849864,
+        3.703086604734792,
+        3.5364249325741683
+      ],
+      "frames": [
+        {
+          "file": "phase-before.png",
+          "sha256": "e8c51ef3ecf067f4c8e0fe84fe57c87b001528629c41cecff9920a164f7de868",
+          "viewport": [
+            1600,
+            900
+          ]
+        },
+        {
+          "file": "phase-after.png",
+          "sha256": "c7d4a87e0ca66133a1b6b457f72bc771ac3fd0b9637744fc9354f518bb336dec",
+          "viewport": [
+            1600,
+            900
+          ]
+        }
+      ],
+      "before": {
+        "angle": "31.6°",
+        "range": "8",
+        "phase": "0"
+      },
+      "after": {
+        "angle": "31.6°",
+        "range": "8",
+        "phase": "100"
+      },
+      "focus": "instrument"
+    }
+  },
+  "flight": {
+    "entry": {
+      "route": "deep-approach:vela-comet",
+      "mode": "0",
+      "active": "compare",
+      "camera": null,
+      "measured": {
+        "id": "vela-comet",
+        "mode": 0,
+        "label": "双尾合成",
+        "ionGain": 1,
+        "dustGain": 1,
+        "ventGain": 1,
+        "grains": 7600,
+        "nucleusTriangles": 34608,
+        "filamentTriangles": 22108
+      },
+      "status": "双尾合成"
+    },
+    "reset": {
+      "route": "deep-approach:vela-comet",
+      "mode": "0",
+      "phase": "0.12000",
+      "active": "compare",
+      "camera": [
+        1255.46548,
+        33.483475,
+        1094.251681,
+        -0.058919,
+        0.435544,
+        0.031062,
+        0.8977,
+        40
+      ],
+      "measured": {
+        "id": "vela-comet",
+        "mode": 0,
+        "label": "双尾合成",
+        "ionGain": 1,
+        "dustGain": 1,
+        "ventGain": 1,
+        "grains": 7600,
+        "nucleusTriangles": 34608,
+        "filamentTriangles": 22108
+      },
+      "status": "双尾合成"
+    },
+    "exit": {
+      "route": "",
+      "mode": "",
+      "phase": "0.13500",
+      "active": "explore-canvas",
+      "camera": null,
+      "measured": null,
+      "status": "hidden"
+    },
+    "neighbor": "vela-lava",
+    "nonTarget": {
+      "route": "",
+      "mode": "",
+      "phase": "0.13500",
+      "active": "",
+      "camera": null,
+      "measured": null,
+      "status": "hidden"
+    },
+    "manualKey": "w",
+    "autoMoved": null,
+    "manualMoved": null,
+    "errors": []
+  },
+  "note": "Actual merged development build. Supplemental controls only; not new formal acceptance. Crops for numerical analysis only; source PNGs are unmodified full game viewports."
+}
