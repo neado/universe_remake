@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import { mkdir, writeFile, copyFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { createRequire } from 'node:module';
@@ -58,7 +59,15 @@ async function run(id) {
  }
  async function shot(name) {
   const file=out+'/'+name+'.png';
-  await p.screenshot({path:file,animations:'disabled'});
+  if (process.env.MATCH_NATIVE_ORIGINALS) {
+    // Do not overwrite prior same-build originals. Inspect a fresh, in-memory
+    // game framebuffer and independently compare the exact fixed mesh ROI.
+    const orig=resolve(process.env.MATCH_NATIVE_ORIGINALS,name+'.png');
+    const fresh=await p.screenshot({animations:'disabled'});
+    const py="import io,sys;from PIL import Image;r=(135,170,199,234);a=Image.open(sys.argv[1]);b=Image.open(io.BytesIO(sys.stdin.buffer.read()));assert a.size==b.size==(1280,800) and a.convert('RGB').crop(r).tobytes()==b.convert('RGB').crop(r).tobytes()";
+    execFileSync('python3',['-c',py,orig],{input:fresh});
+    await copyFile(orig,file);
+  } else await p.screenshot({path:file,animations:'disabled'});
   return file;
  }
  try {
@@ -92,8 +101,9 @@ async function run(id) {
    assert.deepEqual(before.camera,after.camera,'same real camera transform before/after');
    await selector('compare').click();await settled();
    const restore=await read();assert.deepEqual(before.camera,restore.camera);
-   const control=out+'/'+phase+'-restored.png'; await p.screenshot({path:control,animations:'disabled'});
+   await shot(phase+'-restored');
    frames.push({phase,before,after,restore,fileA:phase+'-a.png',fileB:phase+'-b.png',controlFile:phase+'-restored.png',flightA:poseA.flight,flightB:poseB.flight});
+   await writeFile(out+'/pairs-in-progress.json',JSON.stringify(frames));
    console.log(JSON.stringify({id,phase,mode:after.mode,exposed:after.measured.exposedFaces}));
    await p.keyboard.press('g');
    await p.keyboard.press('g');
@@ -148,14 +158,19 @@ async function run(id) {
   assert(neighbor);
   await p.locator('button.colony-item[data-body-id="'+neighbor+'"] strong').click();
   await p.waitForFunction(t=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId===t,neighbor);
+  // Stock non-native target keeps the catalog open: unmask the neighbor
+  // before checking that our overlay is really absent, not merely covered.
+  const guide=p.locator('.colony-panel'), guideButton=p.locator('#btn-colony');
+  if(await guide.isVisible()){await guideButton.click();await guide.waitFor({state:'hidden'});}
   await p.waitForTimeout(400);
   const nonTarget=await read();
   assert.equal(neighbor,suggestedNeighbor);
   assert(!nonTarget.route && nonTarget.status==='hidden');
   assert.equal(errors.length,0,errors.join('\n'));
-  // The ringed neighbor may place the ship in orbital mode. Plain G is
-  // then the documented escape burn; Shift+G opens the actual catalog.
-  await select(id,'Shift+g');
+  await guideButton.click();
+  await guide.waitFor({state:'visible'});
+  await p.locator('button.colony-item[data-body-id="arr-belt"] strong').click();
+  await p.waitForFunction(()=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId==='arr-belt');
   await selector('launch').waitFor();
   await p.keyboard.press('g');
   await selector('compare').waitFor();
@@ -165,7 +180,7 @@ async function run(id) {
   await p.locator('[data-native-flight]').waitFor({state:'hidden'});
   const buttonExit=await read();assert.equal(buttonExit.active,'explore-canvas');
   assert.equal(errors.length,0);
-  const result={returned,buttonExit,browser:b.version(),id,sys,entry,frames,reset,flight0,flight1,railA,railB,railDelta,manual0,manual1,manualKey,exit,neighbor,nonTarget,errors};
+  const result={retainedOriginalsVerified:!!process.env.MATCH_NATIVE_ORIGINALS,returned,buttonExit,browser:b.version(),id,sys,entry,frames,reset,flight0,flight1,railA,railB,railDelta,manual0,manual1,manualKey,exit,neighbor,nonTarget,errors};
   await writeFile(out+'/trial.json',JSON.stringify(result,null,2));
   console.log(JSON.stringify({id,ok:true,regions:frames.map(f=>f.phase),exit,neighbor,errors}));
  } catch (error){try{await p.screenshot({path:out+'/debug.png',timeout:5000});}catch{} console.error('last scene',await scene().catch(()=>null),'last HUD',await read().catch(()=>null),'errors',errors);throw error;} finally {await p.close();}
