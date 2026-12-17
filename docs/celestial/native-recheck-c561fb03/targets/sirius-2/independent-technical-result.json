@@ -1,0 +1,123 @@
+{
+  "source": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "viewport": [
+    1536,
+    864
+  ],
+  "roi_xywh": [
+    760,
+    280,
+    320,
+    288
+  ],
+  "type": "Cloud independent technical re-run; not remote coordinator signoff",
+  "route": "atlas-orbit:sirius-2",
+  "channel": "instrument-renderer",
+  "n_frames": 10,
+  "n_inputs": 72,
+  "all_trusted": true,
+  "errors": [],
+  "warnings": [],
+  "tests": {
+    "71_to_0": {
+      "mae_8bit": 62.54948278356481,
+      "changed_rgb_at_least8": 86772,
+      "mean_Y709": [
+        96.60611555989583,
+        158.68388968967014
+      ],
+      "delta_Y709": 62.07777412977431,
+      "before_rgb_sha": "ce6882988329c920a7ea838a06f580727368a09aac9f542c037b8eec3d9cc922",
+      "after_rgb_sha": "a11d5da805a53222ef1e98bf4e701fb4d1d643f2934fd7f95e1e1b864ff1b403"
+    },
+    "0_to_180": {
+      "mae_8bit": 115.91500289351852,
+      "changed_rgb_at_least8": 92141,
+      "mean_Y709": [
+        158.68388968967014,
+        39.5669021875
+      ],
+      "delta_Y709": -119.11698750217013,
+      "before_rgb_sha": "a11d5da805a53222ef1e98bf4e701fb4d1d643f2934fd7f95e1e1b864ff1b403",
+      "after_rgb_sha": "f45bc1e6ebfc8c6fed606e5b3b8099d592d151db685c8339217404ef8dfd9ec8"
+    },
+    "71_to_relief": {
+      "mae_8bit": 58.737297453703704,
+      "changed_rgb_at_least8": 92147,
+      "mean_Y709": [
+        96.60611555989583,
+        107.34059984157986
+      ],
+      "delta_Y709": 10.734484281684033,
+      "before_rgb_sha": "ce6882988329c920a7ea838a06f580727368a09aac9f542c037b8eec3d9cc922",
+      "after_rgb_sha": "de49b4beba68674cccc6da66e52cf4f436b7988ae759012fb0cf7d2566de6f64"
+    },
+    "home_recover": {
+      "mae_8bit": 0.0,
+      "changed_rgb_at_least8": 0,
+      "mean_Y709": [
+        158.68388968967014,
+        158.68388968967014
+      ],
+      "delta_Y709": 0.0,
+      "before_rgb_sha": "a11d5da805a53222ef1e98bf4e701fb4d1d643f2934fd7f95e1e1b864ff1b403",
+      "after_rgb_sha": "a11d5da805a53222ef1e98bf4e701fb4d1d643f2934fd7f95e1e1b864ff1b403"
+    },
+    "button_recover": {
+      "mae_8bit": 0.0,
+      "changed_rgb_at_least8": 0,
+      "mean_Y709": [
+        96.60611555989583,
+        96.60611555989583
+      ],
+      "delta_Y709": 0.0,
+      "before_rgb_sha": "ce6882988329c920a7ea838a06f580727368a09aac9f542c037b8eec3d9cc922",
+      "after_rgb_sha": "ce6882988329c920a7ea838a06f580727368a09aac9f542c037b8eec3d9cc922"
+    },
+    "reopen_recover": {
+      "mae_8bit": 0.0,
+      "changed_rgb_at_least8": 0,
+      "mean_Y709": [
+        96.60611555989583,
+        96.60611555989583
+      ],
+      "delta_Y709": 0.0,
+      "before_rgb_sha": "ce6882988329c920a7ea838a06f580727368a09aac9f542c037b8eec3d9cc922",
+      "after_rgb_sha": "ce6882988329c920a7ea838a06f580727368a09aac9f542c037b8eec3d9cc922"
+    },
+    "old_71_to_new_71": {
+      "mae_8bit": 0.0,
+      "changed_rgb_at_least8": 0,
+      "mean_Y709": [
+        96.60611555989583,
+        96.60611555989583
+      ],
+      "delta_Y709": 0.0,
+      "before_rgb_sha": "ce6882988329c920a7ea838a06f580727368a09aac9f542c037b8eec3d9cc922",
+      "after_rgb_sha": "ce6882988329c920a7ea838a06f580727368a09aac9f542c037b8eec3d9cc922"
+    },
+    "old_home_to_new_home": {
+      "mae_8bit": 0.0,
+      "changed_rgb_at_least8": 0,
+      "mean_Y709": [
+        158.68388968967014,
+        158.68388968967014
+      ],
+      "delta_Y709": 0.0,
+      "before_rgb_sha": "a11d5da805a53222ef1e98bf4e701fb4d1d643f2934fd7f95e1e1b864ff1b403",
+      "after_rgb_sha": "a11d5da805a53222ef1e98bf4e701fb4d1d643f2934fd7f95e1e1b864ff1b403"
+    },
+    "old_relief_to_new_relief": {
+      "mae_8bit": 0.0,
+      "changed_rgb_at_least8": 0,
+      "mean_Y709": [
+        107.34059984157986,
+        107.34059984157986
+      ],
+      "delta_Y709": 0.0,
+      "before_rgb_sha": "de49b4beba68674cccc6da66e52cf4f436b7988ae759012fb0cf7d2566de6f64",
+      "after_rgb_sha": "de49b4beba68674cccc6da66e52cf4f436b7988ae759012fb0cf7d2566de6f64"
+    }
+  }
+}

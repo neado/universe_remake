@@ -1,0 +1,55 @@
+{
+  "schema": "private-staged-proof-provenance/v1",
+  "phase": "independent-technical-replay",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "redaction": {
+    "reportRemovedKeys": [
+      "process",
+      "processes"
+    ],
+    "reportReplacedKeys": [
+      "trial"
+    ],
+    "reportAddedKeys": [
+      "receiptProvenance"
+    ],
+    "manifestRehashedKeys": [
+      "routes.atlas-orbit:sir3-i.report.sha256"
+    ],
+    "testScriptAdjustment": "The private fallback dependency path was replaced with the adjacent package.json; test steps preserved."
+  },
+  "originalSha256": {
+    "report": "25b16443df61ca2066cdf69f6195ea54f978c6e4e1bdff7b025e406de8b874bd",
+    "manifest": "49162086ac1c52b0843767e91a9a49b70c51b6fffea2bc09f503370453821acb",
+    "localVerification": "530fd8fbd647853a59de3f3ee1309a4325643ec50da3627d301970bbea29ad43"
+  },
+  "stagedSha256": {
+    "report": "f74ad233b387fe6443de19748bf6b6d3242897ae33c68b8a5796666ba3b0531f",
+    "manifest": "3979d851a5d2cbf55051cf0c4e64290eb73fc1882b7b769234bc6377ed2b47ce",
+    "localVerification": "530fd8fbd647853a59de3f3ee1309a4325643ec50da3627d301970bbea29ad43"
+  },
+  "historicalTests": {
+    "capture.cjs": {
+      "originalSha256": "99c57dbe00232de923c39a15d8bc949bda3755a3ab3cc4edf42929134eb2ef63",
+      "stagedSha256": "2cb7ee962602024d200f6ad60de2789576665f40d5b4d5c21dccd30513fd2352"
+    },
+    "pack.cjs": {
+      "originalSha256": "b15f0cb494bb9635abc85a498cfec9d405f7c0c1adbc4dd134593329d71560c3",
+      "stagedSha256": "df825ba3af2f361f939f0194ab7ad7fcd64ddb73ee0eacba68f211557e2f7fe9"
+    },
+    "sir3-i.cjs": {
+      "originalSha256": "bddb04f2905aa7739ae83b0de62ca51354fb74da6a75966b7052e4d8c3018264",
+      "stagedSha256": "bddb04f2905aa7739ae83b0de62ca51354fb74da6a75966b7052e4d8c3018264"
+    },
+    "freeze.json": {
+      "originalSha256": "f8861afeb1fdcc39c1910452b3916b669ab9dba1c6c4b70a761671c728041761",
+      "stagedSha256": "f8861afeb1fdcc39c1910452b3916b669ab9dba1c6c4b70a761671c728041761"
+    },
+    "source-receipt.json": {
+      "originalSha256": "72981af420c3ac31ba07034ef048ec9841267d5d3883a6225fd61c4ed17ebd8d",
+      "stagedSha256": "72981af420c3ac31ba07034ef048ec9841267d5d3883a6225fd61c4ed17ebd8d"
+    }
+  },
+  "officialCheckerSha256": "2405a39b4c0b6da9bf5f10169159b82d56862a4df863f58e2491dbc18a54a9ce"
+}

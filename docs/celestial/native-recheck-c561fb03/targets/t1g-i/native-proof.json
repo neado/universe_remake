@@ -1,0 +1,240 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "t1g-i",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "routes": {
+    "atlas-orbit:t1g-i": {
+      "kind": "native-instrument",
+      "entry": "首页 → 主图谱 → 航行搜索 t1e-i → 4 近轨 → G 点选 t1g-i → 点击「Glacies · 裂隙观测 · 虚构」",
+      "exit": "Esc 回近轨；G 往返重开后点「返回近轨」；X 返回系统图，选中 t1g-i，抵近第一视角 · Glacies〔虚构〕",
+      "reset": "G → t1e-i → 开合相邻仪器 → G → t1g-i，重开后与初始完全一致：{\"view\":\"0\",\"title\":\"冰脊初照\",\"pose\":\"7°N   5°W   /   1.00×\",\"light\":\"69°\",\"sensor\":\"轨道成像 · 艺术模拟\",\"mode\":\"visible\"}",
+      "neighbor": "t1e-i 近轨可见入口 t1e-i；打开对应仪器「Eos · 盆地观测 · 虚构」，未遗留 t1g-i 对话框。",
+      "focus": "初开 CANVAS#.，重开 CANVAS#.，Esc 和返回按钮均将焦点归还 t1g-i 入口。",
+      "report": {
+        "file": "report.json",
+        "sha256": "d92194b0e10ff66f85364aa2c61fac632a85c71f29a86f213c29281b37ab0a72"
+      },
+      "change": {
+        "action": "冰脊初照：点「假色地势」。光向、坐标和倍率不变，核对传感器读值和同一区域地势。",
+        "channel": "instrument-renderer",
+        "before": "轨道成像 · 艺术模拟",
+        "after": "轨道成像 · 相对高差"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-visible.png",
+      "sha256": "a04c59105b850afb7e61bebd7873762be55f7ff9edfcaeede45706d11cc25a65",
+      "caption": "冰脊初照 · 可见光模拟",
+      "route": "atlas-orbit:t1g-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "visible",
+      "reading": {
+        "view": "0",
+        "title": "冰脊初照",
+        "pose": "7°N   5°W   /   1.00×",
+        "light": "69°",
+        "sensor": "轨道成像 · 艺术模拟",
+        "mode": "visible"
+      }
+    },
+    {
+      "file": "frames/02-relief.png",
+      "sha256": "cf201a5f8078061113f32636139dc82ee97b2638722b2403a9b0abc06473f861",
+      "caption": "同机位 · 假色地势",
+      "route": "atlas-orbit:t1g-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "relief",
+      "reading": {
+        "view": "0",
+        "title": "冰脊初照",
+        "pose": "7°N   5°W   /   1.00×",
+        "light": "69°",
+        "sensor": "轨道成像 · 相对高差",
+        "mode": "relief"
+      }
+    },
+    {
+      "file": "frames/03-preset-1.png",
+      "sha256": "984eb7afb76e06ec169af310ac3eaa62e280fcbf744e3ca7d960c8c79d56dc42",
+      "caption": "裂谷低掠 · -77°",
+      "route": "atlas-orbit:t1g-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "preset-1",
+      "reading": {
+        "view": "1",
+        "title": "裂谷低掠",
+        "pose": "26°S   12°W   /   1.00×",
+        "light": "-77°",
+        "sensor": "低空掠视 · 艺术模拟",
+        "mode": "visible"
+      }
+    },
+    {
+      "file": "frames/04-preset-2.png",
+      "sha256": "d57011f5b0f355fc54f1fbc8a5823c0d69654aaa1e61144b0be6a082da2ee519",
+      "caption": "蓝冠环山 · -70°",
+      "route": "atlas-orbit:t1g-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "preset-2",
+      "reading": {
+        "view": "2",
+        "title": "蓝冠环山",
+        "pose": "30°N   80°E   /   2.54×",
+        "light": "-70°",
+        "sensor": "轨道成像 · 艺术模拟",
+        "mode": "visible"
+      }
+    },
+    {
+      "file": "frames/05-preset-3.png",
+      "sha256": "1555a5d83c11b1acde10a4ccdc8965c11b51d9d8ee9b34e619ac4144990d69e1",
+      "caption": "远岸薄弦 · 116°",
+      "route": "atlas-orbit:t1g-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "preset-3",
+      "reading": {
+        "view": "3",
+        "title": "远岸薄弦",
+        "pose": "8°S   132°E   /   0.94×",
+        "light": "116°",
+        "sensor": "轨道成像 · 艺术模拟",
+        "mode": "visible"
+      }
+    },
+    {
+      "file": "frames/06-preset-4.png",
+      "sha256": "541322040f4796f13dc242e0b96f9e23d3d34c3bfdd733d268a75edaf34bc3a7",
+      "caption": "琉璃断带 · 68°",
+      "route": "atlas-orbit:t1g-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "preset-4",
+      "reading": {
+        "view": "4",
+        "title": "琉璃断带",
+        "pose": "35°S   48°W   /   1.28×",
+        "light": "68°",
+        "sensor": "低空掠视 · 艺术模拟",
+        "mode": "visible"
+      }
+    },
+    {
+      "file": "frames/07-preset-5.png",
+      "sha256": "71ab4d173b7d7b5772d08651c1607386b0a2f719b86f6b351798e18601c1dcd6",
+      "caption": "冰原地势 · 33°",
+      "route": "atlas-orbit:t1g-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "preset-5",
+      "reading": {
+        "view": "5",
+        "title": "冰原地势",
+        "pose": "3°S   153°E   /   1.96×",
+        "light": "33°",
+        "sensor": "轨道成像 · 相对高差",
+        "mode": "relief"
+      }
+    },
+    {
+      "file": "frames/08-preset-6.png",
+      "sha256": "037b2326d2d3123b655db5afb37765822692f99f3dfacf0da257d4f4ee52528d",
+      "caption": "晨昏交界 · -92°",
+      "route": "atlas-orbit:t1g-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "preset-6",
+      "reading": {
+        "view": "6",
+        "title": "晨昏交界",
+        "pose": "28°S   54°W   /   1.28×",
+        "light": "-92°",
+        "sensor": "轨道成像 · 艺术模拟",
+        "mode": "visible"
+      }
+    },
+    {
+      "file": "frames/09-preset-7.png",
+      "sha256": "ee05bbf6b5c69c0826d9e482ed15398f5cdff741e24cd2a59f1f4225979bcf39",
+      "caption": "极地远望 · -42°",
+      "route": "atlas-orbit:t1g-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "preset-7",
+      "reading": {
+        "view": "7",
+        "title": "极地远望",
+        "pose": "61°N   119°W   /   0.89×",
+        "light": "-42°",
+        "sensor": "轨道成像 · 艺术模拟",
+        "mode": "visible"
+      }
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "99fe053c2989b3e5554f3c239c6ee2c5cf48e8341649dbed96b2d187e52a8301"
+  }
+}

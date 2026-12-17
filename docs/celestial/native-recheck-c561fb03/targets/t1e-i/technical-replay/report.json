@@ -1,0 +1,2458 @@
+{
+  "id": "t1e-i",
+  "route": "atlas-orbit:t1e-i",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "queue": {
+    "id": "t1e-i",
+    "lane": "nearby",
+    "system": "trappist-1",
+    "state": "local_verified",
+    "routes": [
+      "atlas-orbit:t1e-i"
+    ],
+    "local_evidence_builds": [
+      "44af78728f6485f0f1ae1441ed8a930ec8c251d3a20be4988bbd4e68fb1b487b"
+    ]
+  },
+  "kind": "native-instrument",
+  "scientificScope": "TRAPPIST-1 e 为已知行星。Eos 与表面均属虚构，希尔半径内的轨道试算为假设模型，不表示卫星实测数据。",
+  "sourceWiring": [
+    "src/main.js:2653",
+    "src/celestial-observers/_coordinatorAtlas6/sync.mjs",
+    "src/celestial-observers/_coordinatorAtlas6/identity.mjs",
+    "src/celestial-observers/t1e-i/atlas-bridge.mjs",
+    "src/celestial-observers/t1e-i/index.mjs",
+    "src/celestial-observers/t1e-i/scene.mjs"
+  ],
+  "trial": "independent-technical-replay",
+  "viewport": {
+    "width": 1536,
+    "height": 864
+  },
+  "platform": "Dot Cloud Linux",
+  "rendering": "native game WebGL 2 through ANGLE/SwiftShader; not Windows GPU validation",
+  "clock": "natural; offline game; passive DOM reads & trusted key/pointer actions only; no app state, time, or RAF overrides",
+  "started": "2026-12-17T10:36:59.523Z",
+  "inputs": [
+    {
+      "t": 806.2000000001863,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424.2900390625,
+        51.09000015258789
+      ]
+    },
+    {
+      "t": 807.7000000001863,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424,
+        51
+      ]
+    },
+    {
+      "t": 3290.899999999907,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417.5,
+        41
+      ]
+    },
+    {
+      "t": 3292,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417,
+        41
+      ]
+    },
+    {
+      "t": 3426.399999999907,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230.5
+      ]
+    },
+    {
+      "t": 3426.8000000002794,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230
+      ]
+    },
+    {
+      "t": 3429.899999999907,
+      "type": "keydown",
+      "code": "KeyT",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3431.5,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "t",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3518.5,
+      "type": "keydown",
+      "code": "Digit1",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "t",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3519.3000000002794,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "t1",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3535.8000000002794,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "t1",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3536.399999999907,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "t1g",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3541.8000000002794,
+      "type": "keydown",
+      "code": "Minus",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "t1g",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3542.2000000001863,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "t1g-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3545.2000000001863,
+      "type": "keydown",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "t1g-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3545.600000000093,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "t1g-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3638.100000000093,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "Glacies〔虚构〕TRAPPIST-1g 的卫星 · TRAPPIST-1",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390.5
+      ]
+    },
+    {
+      "t": 3650.399999999907,
+      "type": "change",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "t1g-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3651.600000000093,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "Glacies〔虚构〕TRAPPIST-1g 的卫星 · TRAPPIST-1",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390
+      ]
+    },
+    {
+      "t": 11293.30000000028,
+      "type": "keydown",
+      "code": "Digit4",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 22156.30000000028,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 32740.899999999907,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Eos〔虚构〕TRAPPIST-1e · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "t1e-i"
+      },
+      "xy": [
+        1343,
+        405.3699951171875
+      ]
+    },
+    {
+      "t": 32741.899999999907,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Eos〔虚构〕TRAPPIST-1e · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "t1e-i"
+      },
+      "xy": [
+        1343,
+        405
+      ]
+    },
+    {
+      "t": 46133.60000000009,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Eos · 盆地观测",
+      "value": "",
+      "data": {
+        "atlasObservation": "t1e-i"
+      },
+      "xy": [
+        133.27999877929688,
+        147
+      ]
+    },
+    {
+      "t": 46134.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Eos · 盆地观测",
+      "value": "",
+      "data": {
+        "atlasObservation": "t1e-i"
+      },
+      "xy": [
+        133,
+        147
+      ]
+    },
+    {
+      "t": 53483.30000000028,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向",
+      "value": "-73",
+      "data": {
+        "key": "light"
+      },
+      "xy": [
+        659.530029296875,
+        824.3400268554688
+      ]
+    },
+    {
+      "t": 53483.60000000009,
+      "type": "input",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向",
+      "value": "0",
+      "data": {
+        "key": "light"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 53486.10000000009,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向",
+      "value": "0",
+      "data": {
+        "key": "light"
+      },
+      "xy": [
+        659,
+        824
+      ]
+    },
+    {
+      "t": 53487.80000000028,
+      "type": "keydown",
+      "code": "End",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向",
+      "value": "0",
+      "data": {
+        "key": "light"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 53488,
+      "type": "input",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向",
+      "value": "145",
+      "data": {
+        "key": "light"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 54267.10000000009,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "reset",
+      "label": "重置视角",
+      "value": "",
+      "data": {},
+      "xy": [
+        1351.8699951171875,
+        812.75
+      ]
+    },
+    {
+      "t": 54267.700000000186,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "reset",
+      "label": "重置视角",
+      "value": "",
+      "data": {},
+      "xy": [
+        1351,
+        812
+      ]
+    },
+    {
+      "t": 54933.700000000186,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向",
+      "value": "-73",
+      "data": {
+        "key": "light"
+      },
+      "xy": [
+        659.530029296875,
+        824.3400268554688
+      ]
+    },
+    {
+      "t": 54934,
+      "type": "input",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向",
+      "value": "0",
+      "data": {
+        "key": "light"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 54935.30000000028,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向",
+      "value": "0",
+      "data": {
+        "key": "light"
+      },
+      "xy": [
+        659,
+        824
+      ]
+    },
+    {
+      "t": 54937.10000000009,
+      "type": "keydown",
+      "code": "Home",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向",
+      "value": "0",
+      "data": {
+        "key": "light"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 54937.200000000186,
+      "type": "input",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向",
+      "value": "-145",
+      "data": {
+        "key": "light"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 55650.700000000186,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "reset",
+      "label": "重置视角",
+      "value": "",
+      "data": {},
+      "xy": [
+        1351.8699951171875,
+        812.75
+      ]
+    },
+    {
+      "t": 55651.39999999991,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "reset",
+      "label": "重置视角",
+      "value": "",
+      "data": {},
+      "xy": [
+        1351,
+        812
+      ]
+    },
+    {
+      "t": 55684.89999999991,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "轨道",
+      "value": "",
+      "data": {
+        "view": "orbit"
+      },
+      "xy": [
+        945.6099853515625,
+        81.52999877929688
+      ]
+    },
+    {
+      "t": 55686,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "轨道",
+      "value": "",
+      "data": {
+        "view": "orbit"
+      },
+      "xy": [
+        945,
+        81
+      ]
+    },
+    {
+      "t": 56616.10000000009,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "试算轨道半径 · 占希尔半径",
+      "value": "34",
+      "data": {
+        "key": "percent"
+      },
+      "xy": [
+        659.530029296875,
+        824.3400268554688
+      ]
+    },
+    {
+      "t": 56616.30000000028,
+      "type": "input",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "试算轨道半径 · 占希尔半径",
+      "value": "45",
+      "data": {
+        "key": "percent"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 56617.80000000028,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "试算轨道半径 · 占希尔半径",
+      "value": "45",
+      "data": {
+        "key": "percent"
+      },
+      "xy": [
+        659,
+        824
+      ]
+    },
+    {
+      "t": 56619.39999999991,
+      "type": "keydown",
+      "code": "Home",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "试算轨道半径 · 占希尔半径",
+      "value": "45",
+      "data": {
+        "key": "percent"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 56619.60000000009,
+      "type": "input",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "试算轨道半径 · 占希尔半径",
+      "value": "25",
+      "data": {
+        "key": "percent"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 57290,
+      "type": "keydown",
+      "code": "End",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "试算轨道半径 · 占希尔半径",
+      "value": "25",
+      "data": {
+        "key": "percent"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 57290.200000000186,
+      "type": "input",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "试算轨道半径 · 占希尔半径",
+      "value": "65",
+      "data": {
+        "key": "percent"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 57949.60000000009,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "reset",
+      "label": "重置视角",
+      "value": "",
+      "data": {},
+      "xy": [
+        1351.8699951171875,
+        812.75
+      ]
+    },
+    {
+      "t": 57950.200000000186,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "reset",
+      "label": "重置视角",
+      "value": "",
+      "data": {},
+      "xy": [
+        1351,
+        812
+      ]
+    },
+    {
+      "t": 57999.39999999991,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "轨道",
+      "value": "",
+      "data": {
+        "view": "orbit"
+      },
+      "xy": [
+        945.6099853515625,
+        81.52999877929688
+      ]
+    },
+    {
+      "t": 58000.39999999991,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "轨道",
+      "value": "",
+      "data": {
+        "view": "orbit"
+      },
+      "xy": [
+        945,
+        81
+      ]
+    },
+    {
+      "t": 58699.700000000186,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "全图",
+      "value": "",
+      "data": {
+        "view": "map"
+      },
+      "xy": [
+        874.5700073242188,
+        81.52999877929688
+      ]
+    },
+    {
+      "t": 58700.30000000028,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "全图",
+      "value": "",
+      "data": {
+        "view": "map"
+      },
+      "xy": [
+        874,
+        81
+      ]
+    },
+    {
+      "t": 59415.700000000186,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "受光",
+      "value": "",
+      "data": {
+        "view": "sun"
+      },
+      "xy": [
+        803.52001953125,
+        81.52999877929688
+      ]
+    },
+    {
+      "t": 59416.200000000186,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "受光",
+      "value": "",
+      "data": {
+        "view": "sun"
+      },
+      "xy": [
+        803,
+        81
+      ]
+    },
+    {
+      "t": 60099.10000000009,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "高程",
+      "value": "",
+      "data": {
+        "view": "relief"
+      },
+      "xy": [
+        732.469970703125,
+        81.52999877929688
+      ]
+    },
+    {
+      "t": 60099.60000000009,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "高程",
+      "value": "",
+      "data": {
+        "view": "relief"
+      },
+      "xy": [
+        732,
+        81
+      ]
+    },
+    {
+      "t": 60816.700000000186,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "掠地",
+      "value": "",
+      "data": {
+        "view": "flyby"
+      },
+      "xy": [
+        661.4199829101562,
+        81.52999877929688
+      ]
+    },
+    {
+      "t": 60817.30000000028,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "掠地",
+      "value": "",
+      "data": {
+        "view": "flyby"
+      },
+      "xy": [
+        661,
+        81
+      ]
+    },
+    {
+      "t": 61536.700000000186,
+      "type": "keydown",
+      "code": "Escape",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "掠地",
+      "value": "",
+      "data": {
+        "view": "flyby"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 69005.6000000001,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Eos · 盆地观测",
+      "value": "",
+      "data": {
+        "atlasObservation": "t1e-i"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 77592.8999999999,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Glacies〔虚构〕TRAPPIST-1g · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "t1g-i"
+      },
+      "xy": [
+        1343,
+        535.3699951171875
+      ]
+    },
+    {
+      "t": 77593.8999999999,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Glacies〔虚构〕TRAPPIST-1g · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "t1g-i"
+      },
+      "xy": [
+        1343,
+        535
+      ]
+    },
+    {
+      "t": 89775.80000000028,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Glacies · 裂隙观测",
+      "value": "",
+      "data": {
+        "atlasObservation": "t1g-i"
+      },
+      "xy": [
+        144.55999755859375,
+        147
+      ]
+    },
+    {
+      "t": 89776.8999999999,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Glacies · 裂隙观测",
+      "value": "",
+      "data": {
+        "atlasObservation": "t1g-i"
+      },
+      "xy": [
+        144,
+        147
+      ]
+    },
+    {
+      "t": 96597.3999999999,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "t1g-i"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 96598.8999999999,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "t1g-i"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 104360.5,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Glacies · 裂隙观测",
+      "value": "",
+      "data": {
+        "atlasObservation": "t1g-i"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 112433.30000000028,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Eos〔虚构〕TRAPPIST-1e · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "t1e-i"
+      },
+      "xy": [
+        1343,
+        405.3699951171875
+      ]
+    },
+    {
+      "t": 112434.3999999999,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Eos〔虚构〕TRAPPIST-1e · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "t1e-i"
+      },
+      "xy": [
+        1343,
+        405
+      ]
+    },
+    {
+      "t": 125057.8999999999,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Eos · 盆地观测",
+      "value": "",
+      "data": {
+        "atlasObservation": "t1e-i"
+      },
+      "xy": [
+        133.27999877929688,
+        147
+      ]
+    },
+    {
+      "t": 125059.20000000019,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Eos · 盆地观测",
+      "value": "",
+      "data": {
+        "atlasObservation": "t1e-i"
+      },
+      "xy": [
+        133,
+        147
+      ]
+    },
+    {
+      "t": 133580.30000000028,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "t1e-i"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 133582.30000000028,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "t1e-i"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 141653.7000000002,
+      "type": "keydown",
+      "code": "KeyX",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Eos · 盆地观测",
+      "value": "",
+      "data": {
+        "atlasObservation": "t1e-i"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "tag": "catalog",
+      "t": 4182.300000000279,
+      "location": "TRAPPIST-1 共振七星系 · Glacies〔虚构〕",
+      "grand": "抵近第一视角 · Glacies〔虚构〕",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/catalog.png",
+        "sha256": "a6ed3029a3613193bdef35c5c9f31a327ae8a7fa41c39770ec5059a10fd09203"
+      }
+    },
+    {
+      "tag": "neighbor-before",
+      "t": 13068.899999999907,
+      "location": "Glacies〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Glacies〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1g-i"
+      ],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-before.png",
+        "sha256": "b58b543ed788c0511e15f7f35f499ce4a1a72413a16b784c15efb356b1086914"
+      }
+    },
+    {
+      "tag": "first-G",
+      "t": 22728.80000000028,
+      "location": "Glacies〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Glacies〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-G.png",
+        "sha256": "87c01073042102a79f9629ba475f4ca272c64044e9d7b3b38c0abe2d3afe8f07"
+      }
+    },
+    {
+      "tag": "first-orbit",
+      "t": 39637.30000000028,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-orbit.png",
+        "sha256": "40ab012c61fd9d838ed4d994ec754a1f6cc426945c2d7339c5a94f1d889effe5"
+      }
+    },
+    {
+      "tag": "entry",
+      "t": 46608.89999999991,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "dialog": "t1e-i",
+      "host": "t1e-i",
+      "dialogTitle": "Eos · 盆地观测 · 虚构",
+      "reference": "https://science.nasa.gov/moon/facts/",
+      "focus": "CANVAS#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "image",
+      "t": 53041.60000000009,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "dialog": "t1e-i",
+      "host": "t1e-i",
+      "dialogTitle": "Eos · 盆地观测 · 虚构",
+      "reference": "https://science.nasa.gov/moon/facts/",
+      "focus": "CANVAS#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "light",
+      "t": 53746.200000000186,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "dialog": "t1e-i",
+      "host": "t1e-i",
+      "dialogTitle": "Eos · 盆地观测 · 虚构",
+      "reference": "https://science.nasa.gov/moon/facts/",
+      "focus": "INPUT#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reverse",
+      "t": 54527,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "dialog": "t1e-i",
+      "host": "t1e-i",
+      "dialogTitle": "Eos · 盆地观测 · 虚构",
+      "reference": "https://science.nasa.gov/moon/facts/",
+      "focus": "BUTTON#.reset",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/reverse.png",
+        "sha256": "59f69e18373b59422b70679cc3426391aa47bab8618285ad8d9f295ead93eafe"
+      }
+    },
+    {
+      "tag": "other-side",
+      "t": 55199.700000000186,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "dialog": "t1e-i",
+      "host": "t1e-i",
+      "dialogTitle": "Eos · 盆地观测 · 虚构",
+      "reference": "https://science.nasa.gov/moon/facts/",
+      "focus": "INPUT#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "orbit",
+      "t": 55962.89999999991,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "dialog": "t1e-i",
+      "host": "t1e-i",
+      "dialogTitle": "Eos · 盆地观测 · 虚构",
+      "reference": "https://science.nasa.gov/moon/facts/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "orbit-home",
+      "t": 56888.80000000028,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "dialog": "t1e-i",
+      "host": "t1e-i",
+      "dialogTitle": "Eos · 盆地观测 · 虚构",
+      "reference": "https://science.nasa.gov/moon/facts/",
+      "focus": "INPUT#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "orbit-end",
+      "t": 57550.60000000009,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "dialog": "t1e-i",
+      "host": "t1e-i",
+      "dialogTitle": "Eos · 盆地观测 · 虚构",
+      "reference": "https://science.nasa.gov/moon/facts/",
+      "focus": "INPUT#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "orbit-return",
+      "t": 58263.200000000186,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "dialog": "t1e-i",
+      "host": "t1e-i",
+      "dialogTitle": "Eos · 盆地观测 · 虚构",
+      "reference": "https://science.nasa.gov/moon/facts/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/orbit-return.png",
+        "sha256": "97611eb8223bd77db1c95d4d2cb3e1239d6c2ac832306778ccde6c4d41e68fb9"
+      }
+    },
+    {
+      "tag": "map",
+      "t": 58960.80000000028,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "dialog": "t1e-i",
+      "host": "t1e-i",
+      "dialogTitle": "Eos · 盆地观测 · 虚构",
+      "reference": "https://science.nasa.gov/moon/facts/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "sun",
+      "t": 59690.39999999991,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "dialog": "t1e-i",
+      "host": "t1e-i",
+      "dialogTitle": "Eos · 盆地观测 · 虚构",
+      "reference": "https://science.nasa.gov/moon/facts/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "relief",
+      "t": 60362.80000000028,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "dialog": "t1e-i",
+      "host": "t1e-i",
+      "dialogTitle": "Eos · 盆地观测 · 虚构",
+      "reference": "https://science.nasa.gov/moon/facts/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "flyby",
+      "t": 61075.700000000186,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "dialog": "t1e-i",
+      "host": "t1e-i",
+      "dialogTitle": "Eos · 盆地观测 · 虚构",
+      "reference": "https://science.nasa.gov/moon/facts/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "escape",
+      "t": 61869.30000000028,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "t1e-i",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/escape.png",
+        "sha256": "cfb2c12c9733067a291e79cbf7477bb0836944c8ae8cccad637444e0f97cee3a"
+      }
+    },
+    {
+      "tag": "neighbor-G",
+      "t": 69474.80000000028,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-G.png",
+        "sha256": "0c603be1453662ef7be3abcb9782e407c092dbb7220f04fdb874ba65803f6422"
+      }
+    },
+    {
+      "tag": "neighbor-orbit",
+      "t": 82600.80000000028,
+      "location": "Glacies〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Glacies〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1g-i"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-orbit.png",
+        "sha256": "fd07b9db56172a4f1601ce022264b1e68493fd5972edbf77b740f154ed8b4f96"
+      }
+    },
+    {
+      "tag": "isolation",
+      "t": 90249.1000000001,
+      "location": "Glacies〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Glacies〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1g-i"
+      ],
+      "dialog": "t1g-i",
+      "host": "t1g-i",
+      "dialogTitle": "Glacies · 裂隙观测 · 虚构",
+      "reference": "https://science.nasa.gov/missions/europa-clipper/europa-clipper-resources/europas-crisscrossed-ridges-and-fractures/",
+      "focus": "CANVAS#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "neighbor-instrument",
+      "t": 91461.1000000001,
+      "location": "Glacies〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Glacies〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1g-i"
+      ],
+      "dialog": "t1g-i",
+      "host": "t1g-i",
+      "dialogTitle": "Glacies · 裂隙观测 · 虚构",
+      "reference": "https://science.nasa.gov/missions/europa-clipper/europa-clipper-resources/europas-crisscrossed-ridges-and-fractures/",
+      "focus": "CANVAS#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-instrument.png",
+        "sha256": "70de5377dc802c1d41f08feab6e8a345a0d0c7e901db0b8e9ed00375e0c9eb8f"
+      }
+    },
+    {
+      "tag": "neighbor-close",
+      "t": 96908.80000000028,
+      "location": "Glacies〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Glacies〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1g-i"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "t1g-i",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-close.png",
+        "sha256": "8e2a452ac23179ea4c980f1046f2912b6cbb179db5c6e12064af1deb3e4a70fb"
+      }
+    },
+    {
+      "tag": "return-G",
+      "t": 104684.70000000019,
+      "location": "Glacies〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Glacies〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-G.png",
+        "sha256": "5c498cd57c617c79e023a018ea6c6b46b11f3ff8dec83a34803a81ee3702bada"
+      }
+    },
+    {
+      "tag": "return-orbit",
+      "t": 117561.1000000001,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-orbit.png",
+        "sha256": "901838b3bab53de46174385c849b142ba84b560c711e528e6b292bbe7e97a981"
+      }
+    },
+    {
+      "tag": "reopen",
+      "t": 125533.1000000001,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "dialog": "t1e-i",
+      "host": "t1e-i",
+      "dialogTitle": "Eos · 盆地观测 · 虚构",
+      "reference": "https://science.nasa.gov/moon/facts/",
+      "focus": "CANVAS#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reset",
+      "t": 129778.20000000019,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "dialog": "t1e-i",
+      "host": "t1e-i",
+      "dialogTitle": "Eos · 盆地观测 · 虚构",
+      "reference": "https://science.nasa.gov/moon/facts/",
+      "focus": "CANVAS#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/reset.png",
+        "sha256": "f2e8767e1512602b1a48d1e03f76bbf5f59a06ebc42bf0d8df5ff6b08f868ac5"
+      }
+    },
+    {
+      "tag": "button-close",
+      "t": 133889.8999999999,
+      "location": "Eos〔虚构〕 超级近轨",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1g",
+      "moon": "t1g-i",
+      "launches": [
+        "t1e-i"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "t1e-i",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/button-close.png",
+        "sha256": "44d42df46427baa1566eb8e9d03adf345c08d75284d98d95f3757773f2511a1f"
+      }
+    },
+    {
+      "tag": "return-map",
+      "t": 141737.2000000002,
+      "location": "TRAPPIST-1 共振七星系 · Eos〔虚构〕",
+      "grand": "抵近第一视角 · Eos〔虚构〕",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "trappist-1e",
+      "moon": "t1e-i",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-map.png",
+        "sha256": "2626d63e4494ea154718a471ddb28f88ce8887570c4cf51c16ad0f4347ce0218"
+      }
+    }
+  ],
+  "frames": [
+    {
+      "file": "frames/01-image.png",
+      "sha256": "f2e8767e1512602b1a48d1e03f76bbf5f59a06ebc42bf0d8df5ff6b08f868ac5",
+      "caption": "目视 · 光向 −73°",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "image",
+      "reading": {
+        "view": "image",
+        "title": "晨昏双环",
+        "engine": "mesh",
+        "longitude": "13°",
+        "zoom": "1.30×",
+        "light": "-73°",
+        "percent": "34%"
+      }
+    },
+    {
+      "file": "frames/02-light.png",
+      "sha256": "192df70d27e1fb917a4d9bcab37161e131a4dfeaef53309d345184321dfd6060",
+      "caption": "同机位 · 光向 +145°",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "light",
+      "reading": {
+        "view": "image",
+        "title": "晨昏双环",
+        "engine": "mesh",
+        "longitude": "13°",
+        "zoom": "1.30×",
+        "light": "145°",
+        "percent": "34%"
+      }
+    },
+    {
+      "file": "frames/03-other-side.png",
+      "sha256": "08e7a583f49f14985855e67091458bef07cb79e39bf456152f6e8fd99e9bf5d4",
+      "caption": "同机位 · 光向 −145°",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "other-side",
+      "reading": {
+        "view": "image",
+        "title": "晨昏双环",
+        "engine": "mesh",
+        "longitude": "13°",
+        "zoom": "1.30×",
+        "light": "-145°",
+        "percent": "34%"
+      }
+    },
+    {
+      "file": "frames/04-orbit.png",
+      "sha256": "97611eb8223bd77db1c95d4d2cb3e1239d6c2ac832306778ccde6c4d41e68fb9",
+      "caption": "试算 34% · 29,376 km / 16.7 h",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "orbit",
+      "reading": {
+        "view": "orbit",
+        "title": "引力的边界",
+        "engine": "diagram",
+        "longitude": "13°",
+        "zoom": "1.30×",
+        "light": "-73°",
+        "percent": "34%",
+        "stats": "29,376 km · 16.7 h · 参考外缘以内"
+      }
+    },
+    {
+      "file": "frames/05-orbit-home.png",
+      "sha256": "66f8e5275fbae588f777ae3e768b89c767b021f0f69a2f3eb67bfaf0732ca11a",
+      "caption": "试算 25% · 21,600 km / 10.5 h",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "orbit-home",
+      "reading": {
+        "view": "orbit",
+        "title": "引力的边界",
+        "engine": "diagram",
+        "longitude": "13°",
+        "zoom": "1.30×",
+        "light": "-73°",
+        "percent": "25%",
+        "stats": "21,600 km · 10.5 h · 参考外缘以内"
+      }
+    },
+    {
+      "file": "frames/06-orbit-end.png",
+      "sha256": "57046dca27e666b828b80e1e311237b04202173c987a0e3349407fbb77d480aa",
+      "caption": "试算 65% · 56,159 km / 44.2 h",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "orbit-end",
+      "reading": {
+        "view": "orbit",
+        "title": "引力的边界",
+        "engine": "diagram",
+        "longitude": "13°",
+        "zoom": "1.30×",
+        "light": "-73°",
+        "percent": "65%",
+        "stats": "56,159 km · 44.2 h · 超出参考外缘"
+      }
+    },
+    {
+      "file": "frames/07-map.png",
+      "sha256": "b34a03cb2b898654a628e39e9f189f18d2570a8ceaf803a5b74b1fac677e8ad8",
+      "caption": "南部双沟 · 13°",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "map",
+      "reading": {
+        "view": "map",
+        "title": "南部双沟",
+        "engine": "map",
+        "longitude": "13°",
+        "zoom": "1.30×",
+        "light": "-73°",
+        "percent": "34%"
+      }
+    },
+    {
+      "file": "frames/08-sun.png",
+      "sha256": "d0295be1bdaac69ed077f0866727f5d5fcf79374e81b1a44dd39259ed8422e39",
+      "caption": "岩壁与背光坡 · 13°",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "sun",
+      "reading": {
+        "view": "sun",
+        "title": "岩壁与背光坡",
+        "engine": "mesh",
+        "longitude": "13°",
+        "zoom": "1.30×",
+        "light": "-73°",
+        "percent": "34%"
+      }
+    },
+    {
+      "file": "frames/09-relief.png",
+      "sha256": "c08fb00ad7f6a618fa344a17b9bd28fde4633eb6a294b0fe94549068f1cc85bf",
+      "caption": "盆地高程 · 13°",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "relief",
+      "reading": {
+        "view": "relief",
+        "title": "盆地高程",
+        "engine": "mesh",
+        "longitude": "13°",
+        "zoom": "1.30×",
+        "light": "-73°",
+        "percent": "34%"
+      }
+    },
+    {
+      "file": "frames/10-flyby.png",
+      "sha256": "c660c90bf41f95b669b8e832e7aede7fb9e8b0634e23a9517769402ac2e839cb",
+      "caption": "越过鞍部 · 1°",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "flyby",
+      "reading": {
+        "view": "flyby",
+        "title": "越过鞍部",
+        "engine": "mesh",
+        "longitude": "1°",
+        "zoom": "2.05×",
+        "light": "-78°",
+        "percent": "34%"
+      }
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "warnings": [],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+  "browser": "158.0.8127.0",
+  "matches": [
+    "Glacies〔虚构〕"
+  ],
+  "change": {
+    "action": "目视光向：点滑杆、End，同一盆地对照光照，点重置视角复原。",
+    "channel": "instrument-renderer",
+    "before": "-73°",
+    "after": "145°",
+    "camera": {
+      "view": "image",
+      "zoom": "1.30×",
+      "longitude": "13°"
+    },
+    "files": [
+      "frames/01-image.png",
+      "frames/02-light.png"
+    ],
+    "rect": [
+      770,
+      295,
+      280,
+      234
+    ],
+    "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; only instrument scene",
+    "shaRGB": [
+      "5466547e006ca1392f1fe37859de7a9ea5f80c039336a0381ba452c399cf9d11",
+      "d343ec0c0cca8490f6b69da2b993033042afa1f2c61083ad39303dd1ce08d26f"
+    ],
+    "pixels": 65520,
+    "changedMaxChannelAtLeast8": 62360,
+    "rgbMAE": 95.07759971509971,
+    "maxChannelDifference": 224,
+    "meanLuma709": [
+      101.0046181562916,
+      6.017550302197346
+    ],
+    "meanLumaDelta": -94.98706785409425,
+    "delta": {
+      "value": 218,
+      "unit": "signed change of displayed simulated light angle (degrees, unwrapped)"
+    }
+  },
+  "reverseTest": {
+    "first": {
+      "view": "image",
+      "title": "晨昏双环",
+      "engine": "mesh",
+      "longitude": "13°",
+      "zoom": "1.30×",
+      "light": "-73°",
+      "percent": "34%"
+    },
+    "changed": {
+      "view": "image",
+      "title": "晨昏双环",
+      "engine": "mesh",
+      "longitude": "13°",
+      "zoom": "1.30×",
+      "light": "145°",
+      "percent": "34%"
+    },
+    "recovered": {
+      "view": "image",
+      "title": "晨昏双环",
+      "engine": "mesh",
+      "longitude": "13°",
+      "zoom": "1.30×",
+      "light": "-73°",
+      "percent": "34%"
+    }
+  },
+  "orbitTrial": {
+    "first": {
+      "view": "orbit",
+      "title": "引力的边界",
+      "engine": "diagram",
+      "longitude": "13°",
+      "zoom": "1.30×",
+      "light": "-73°",
+      "percent": "34%",
+      "stats": "29,376 km · 16.7 h · 参考外缘以内"
+    },
+    "home": {
+      "view": "orbit",
+      "title": "引力的边界",
+      "engine": "diagram",
+      "longitude": "13°",
+      "zoom": "1.30×",
+      "light": "-73°",
+      "percent": "25%",
+      "stats": "21,600 km · 10.5 h · 参考外缘以内"
+    },
+    "end": {
+      "view": "orbit",
+      "title": "引力的边界",
+      "engine": "diagram",
+      "longitude": "13°",
+      "zoom": "1.30×",
+      "light": "-73°",
+      "percent": "65%",
+      "stats": "56,159 km · 44.2 h · 超出参考外缘"
+    },
+    "recovered": {
+      "view": "orbit",
+      "title": "引力的边界",
+      "engine": "diagram",
+      "longitude": "13°",
+      "zoom": "1.30×",
+      "light": "-73°",
+      "percent": "34%",
+      "stats": "29,376 km · 16.7 h · 参考外缘以内"
+    },
+    "action": "试算半径：点击滑条后 Home、End，重置后再进轨道。"
+  },
+  "reset": {
+    "initial": {
+      "view": "image",
+      "title": "晨昏双环",
+      "engine": "mesh",
+      "longitude": "13°",
+      "zoom": "1.30×",
+      "light": "-73°",
+      "percent": "34%"
+    },
+    "again": {
+      "view": "image",
+      "title": "晨昏双环",
+      "engine": "mesh",
+      "longitude": "13°",
+      "zoom": "1.30×",
+      "light": "-73°",
+      "percent": "34%"
+    }
+  },
+  "completed": true,
+  "closed": true,
+  "ended": "2026-12-17T10:39:34.875Z",
+  "receiptProvenance": {
+    "originalReportSha256": "2ab0e8fe09d8dfe5bfcb4e1dc3cdbc9bff03278f8e210a9da4cafc8a27f9bc5f",
+    "scope": "Same receipt, excluding private process IDs and trial label. Measurements, route samples, inputs, capture and build identity unchanged."
+  }
+}

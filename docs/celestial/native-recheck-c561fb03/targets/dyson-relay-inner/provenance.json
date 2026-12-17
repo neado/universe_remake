@@ -1,0 +1,63 @@
+{
+  "schema": "private-staged-proof-provenance/v1",
+  "phase": "first-pass",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "redaction": {
+    "reportRemovedKeys": [
+      "process",
+      "processes"
+    ],
+    "reportReplacedKeys": [
+      "trial"
+    ],
+    "reportAddedKeys": [
+      "receiptProvenance"
+    ],
+    "manifestRehashedKeys": [
+      "routes.atlas-orbit:dyson-relay-inner.report.sha256"
+    ],
+    "testScriptAdjustment": "None; scripts were copied byte-for-byte."
+  },
+  "originalSha256": {
+    "report": "1f773707468c085e8cb1a3e02b8e4f4fb82b828523d27a6b3c417a19f1c2294f",
+    "manifest": "27448644c5c08e6cfa4fe45b96e34f8d00ecc22ba9975128c0a991193314b6b3",
+    "localVerification": "15794c4bcf6917f45963a7ca97d1feeb4e43404ba51de4f9cfae9bf08fdff1b9"
+  },
+  "stagedSha256": {
+    "report": "785d9bcd198c4e5901d5da92e810e3b74e4d98ed57ff71739fb640aa82005f57",
+    "manifest": "543764b261505c8ff0d28869d3a43cb3e83c2dd03b1c13341a1cf9950230fecc",
+    "localVerification": "15794c4bcf6917f45963a7ca97d1feeb4e43404ba51de4f9cfae9bf08fdff1b9"
+  },
+  "historicalTests": {
+    "capture.cjs": {
+      "originalSha256": "3dec0b80c3fabc9564be84eaf3c3417f0eae91e586dfd4b3ce2de47cafbe2b06",
+      "stagedSha256": "3dec0b80c3fabc9564be84eaf3c3417f0eae91e586dfd4b3ce2de47cafbe2b06"
+    },
+    "pack.cjs": {
+      "originalSha256": "38db0073ddaa4f116ff3db5428322b8daaf5b8ea214df15ac3dd1a71e44730da",
+      "stagedSha256": "38db0073ddaa4f116ff3db5428322b8daaf5b8ea214df15ac3dd1a71e44730da"
+    },
+    "dyson-relay-inner.cjs": {
+      "originalSha256": "f36ea8e60d3a10d588490ea357d29134c1790f6cfb492ebeae70e6c9e3b34ca6",
+      "stagedSha256": "f36ea8e60d3a10d588490ea357d29134c1790f6cfb492ebeae70e6c9e3b34ca6"
+    },
+    "freeze.json": {
+      "originalSha256": "f8861afeb1fdcc39c1910452b3916b669ab9dba1c6c4b70a761671c728041761",
+      "stagedSha256": "f8861afeb1fdcc39c1910452b3916b669ab9dba1c6c4b70a761671c728041761"
+    },
+    "source-receipt.json": {
+      "originalSha256": "72981af420c3ac31ba07034ef048ec9841267d5d3883a6225fd61c4ed17ebd8d",
+      "stagedSha256": "72981af420c3ac31ba07034ef048ec9841267d5d3883a6225fd61c4ed17ebd8d"
+    },
+    "outer.test.mjs": {
+      "originalSha256": "76b2ab274ecea630b387c97419296ef1cecd6113bcf6a4427c1d3cb3a896d8df",
+      "stagedSha256": "76b2ab274ecea630b387c97419296ef1cecd6113bcf6a4427c1d3cb3a896d8df"
+    },
+    "scope.cjs": {
+      "originalSha256": "99abb12cf4b898136c8d2b4c0b6ff14b2db0a7ad38a0a53900d8c165c8395f9b",
+      "stagedSha256": "99abb12cf4b898136c8d2b4c0b6ff14b2db0a7ad38a0a53900d8c165c8395f9b"
+    }
+  },
+  "officialCheckerSha256": "2405a39b4c0b6da9bf5f10169159b82d56862a4df863f58e2491dbc18a54a9ce"
+}

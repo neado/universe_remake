@@ -1,0 +1,10 @@
+{
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "verifiedProductionFiles": true,
+  "archivalScope": "all production src/ and coordination/, both standalone entry/build dependencies and required assets; no private/untracked source included",
+  "verifiedTreeFiles": 682,
+  "requiredTreeFiles": 682,
+  "treeManifestSha256": "7574d188a833188801462aceef893019917b85f2f5dc471ff5990debbf0eab85",
+  "specSha256": "078ce02e3c1fe4b35fcd44d56c880dad4c5683b8f724a3af071c40ec248643a1",
+  "ledgerTargetsSha256": "ce8b78428c3d54ced5aa128077bff1f006fbecf1740f643cdf24444166d968d9"
+}

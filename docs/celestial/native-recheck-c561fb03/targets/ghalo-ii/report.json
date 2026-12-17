@@ -1,0 +1,3094 @@
+{
+  "id": "ghalo-ii",
+  "route": "atlas-orbit:ghalo-ii",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "queue": {
+    "id": "ghalo-ii",
+    "lane": "extreme",
+    "system": "gargantua",
+    "state": "local_verified",
+    "routes": [
+      "atlas-orbit:ghalo-ii"
+    ],
+    "local_evidence_builds": [
+      "9b5926b7e5fdbd6a991eeac18b412ec7ab8960058adf045f6b4f06b0239371e8"
+    ]
+  },
+  "kind": "native-instrument",
+  "scientificScope": "借鉴吸积盘可视化的定性弯光效果；卫星和系统为虚构，不能用于反推真实光度、尺度或质量。",
+  "sourceWiring": [
+    "src/main.js:2653",
+    "src/celestial-observers/_coordinatorAtlas6/sync.mjs",
+    "src/celestial-observers/_coordinatorAtlas6/identity.mjs",
+    "src/celestial-observers/ghalo-ii/observer.mjs",
+    "src/celestial-observers/ghalo-ii/shader.mjs",
+    "src/celestial-observers/ghalo-ii/model.mjs",
+    "src/celestial-observers/_coordinatorAtlas6/sync.mjs"
+  ],
+  "trial": "first-pass",
+  "viewport": {
+    "width": 1536,
+    "height": 864
+  },
+  "platform": "Dot Cloud Linux",
+  "rendering": "Native offline game, ANGLE/Vulkan SwiftShader WebGL (not Windows GPU); Canvas 2D for M2 and Inner Relay instruments",
+  "clock": "natural; offline game; passive DOM reads & trusted key/pointer actions only; no app state, time, or RAF overrides",
+  "started": "2026-12-17T10:25:13.600Z",
+  "inputs": [
+    {
+      "t": 904.2999999998137,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424.2900390625,
+        51.09000015258789
+      ]
+    },
+    {
+      "t": 905.7999999998137,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424,
+        51
+      ]
+    },
+    {
+      "t": 3162.1999999997206,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417.5,
+        41
+      ]
+    },
+    {
+      "t": 3163.1999999997206,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417,
+        41
+      ]
+    },
+    {
+      "t": 3265.7999999998137,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230.5
+      ]
+    },
+    {
+      "t": 3266,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230
+      ]
+    },
+    {
+      "t": 3273.1999999997206,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3274.399999999907,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "g",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3328.1999999997206,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "g",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3344.7999999998137,
+      "type": "keydown",
+      "code": "KeyH",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "g",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3345.5,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "gh",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3362.399999999907,
+      "type": "keyup",
+      "code": "KeyH",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "gh",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3378.2999999998137,
+      "type": "keydown",
+      "code": "KeyA",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "gh",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3378.899999999907,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "gha",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3394.7999999998137,
+      "type": "keyup",
+      "code": "KeyA",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "gha",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3411.399999999907,
+      "type": "keydown",
+      "code": "KeyL",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "gha",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3412.2999999998137,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "ghal",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3428,
+      "type": "keyup",
+      "code": "KeyL",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "ghal",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3444.6999999997206,
+      "type": "keydown",
+      "code": "KeyO",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "ghal",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3445.5,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "ghalo",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3462.5,
+      "type": "keyup",
+      "code": "KeyO",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "ghalo",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3477.7999999998137,
+      "type": "keydown",
+      "code": "Minus",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "ghalo",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3478.5,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "ghalo-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3494.6999999997206,
+      "type": "keyup",
+      "code": "Minus",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "ghalo-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3511.2999999998137,
+      "type": "keydown",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "ghalo-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3512,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "ghalo-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3528.5,
+      "type": "keyup",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "ghalo-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3598.100000000093,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "Horizon I吸积尘环巨星 的卫星 · 克尔黑洞",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390.5
+      ]
+    },
+    {
+      "t": 3598.6999999997206,
+      "type": "change",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "ghalo-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3599.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "Horizon I吸积尘环巨星 的卫星 · 克尔黑洞",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390
+      ]
+    },
+    {
+      "t": 12034.799999999814,
+      "type": "keydown",
+      "code": "Digit4",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 12714.299999999814,
+      "type": "keyup",
+      "code": "Digit4",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 20436,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 20484.100000000093,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 30549.100000000093,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Horizon II吸积尘环巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "ghalo-ii"
+      },
+      "xy": [
+        1343,
+        550.5399780273438
+      ]
+    },
+    {
+      "t": 30549.799999999814,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Horizon II吸积尘环巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "ghalo-ii"
+      },
+      "xy": [
+        1343,
+        550
+      ]
+    },
+    {
+      "t": 45087.39999999991,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Horizon II · 外环掠影",
+      "value": "",
+      "data": {
+        "atlasObservation": "ghalo-ii"
+      },
+      "xy": [
+        151.1699981689453,
+        147
+      ]
+    },
+    {
+      "t": 45088.299999999814,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Horizon II · 外环掠影",
+      "value": "",
+      "data": {
+        "atlasObservation": "ghalo-ii"
+      },
+      "xy": [
+        151,
+        147
+      ]
+    },
+    {
+      "t": 52848.19999999972,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "02 冰痕",
+      "value": "",
+      "data": {
+        "action": "fracture"
+      },
+      "xy": [
+        471.7799987792969,
+        810.5
+      ]
+    },
+    {
+      "t": 52849.799999999814,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "02 冰痕",
+      "value": "",
+      "data": {
+        "action": "fracture"
+      },
+      "xy": [
+        471,
+        810
+      ]
+    },
+    {
+      "t": 53478.10000000009,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "03 母星环",
+      "value": "",
+      "data": {
+        "action": "rings"
+      },
+      "xy": [
+        767.989990234375,
+        810.5
+      ]
+    },
+    {
+      "t": 53479.299999999814,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "03 母星环",
+      "value": "",
+      "data": {
+        "action": "rings"
+      },
+      "xy": [
+        767,
+        810
+      ]
+    },
+    {
+      "t": 54128,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "04 掩光",
+      "value": "",
+      "data": {
+        "action": "shadow"
+      },
+      "xy": [
+        1064.18994140625,
+        810.5
+      ]
+    },
+    {
+      "t": 54129.19999999972,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "04 掩光",
+      "value": "",
+      "data": {
+        "action": "shadow"
+      },
+      "xy": [
+        1064,
+        810
+      ]
+    },
+    {
+      "t": 54728,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "gh-gain",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "",
+      "value": "1",
+      "data": {},
+      "xy": [
+        1291.27001953125,
+        616.6799926757812
+      ]
+    },
+    {
+      "t": 54728.299999999814,
+      "type": "input",
+      "trusted": true,
+      "id": "gh-gain",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "",
+      "value": "1.5",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 54730,
+      "type": "click",
+      "trusted": true,
+      "id": "gh-gain",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "",
+      "value": "1.5",
+      "data": {},
+      "xy": [
+        1291,
+        616
+      ]
+    },
+    {
+      "t": 54731.89999999991,
+      "type": "keydown",
+      "code": "End",
+      "trusted": true,
+      "id": "gh-gain",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "",
+      "value": "1.5",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 54732,
+      "type": "input",
+      "trusted": true,
+      "id": "gh-gain",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "",
+      "value": "2.4",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 54743.299999999814,
+      "type": "keyup",
+      "code": "End",
+      "trusted": true,
+      "id": "gh-gain",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "",
+      "value": "2.4",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 55378.10000000009,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "重置",
+      "value": "",
+      "data": {
+        "action": "reset"
+      },
+      "xy": [
+        1266.5799560546875,
+        654.1799926757812
+      ]
+    },
+    {
+      "t": 55379,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "重置",
+      "value": "",
+      "data": {
+        "action": "reset"
+      },
+      "xy": [
+        1266,
+        654
+      ]
+    },
+    {
+      "t": 55442.10000000009,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "05 透镜",
+      "value": "",
+      "data": {
+        "action": "lensing"
+      },
+      "xy": [
+        1360.3900146484375,
+        810.5
+      ]
+    },
+    {
+      "t": 55442.60000000009,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "05 透镜",
+      "value": "",
+      "data": {
+        "action": "lensing"
+      },
+      "xy": [
+        1360,
+        810
+      ]
+    },
+    {
+      "t": 56060.89999999991,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "弯光示意",
+      "value": "",
+      "data": {
+        "action": "lens"
+      },
+      "xy": [
+        1144.550048828125,
+        654.1799926757812
+      ]
+    },
+    {
+      "t": 56061.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "弯光示意",
+      "value": "",
+      "data": {
+        "action": "lens"
+      },
+      "xy": [
+        1144,
+        654
+      ]
+    },
+    {
+      "t": 56727.799999999814,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "弯光示意",
+      "value": "",
+      "data": {
+        "action": "lens"
+      },
+      "xy": [
+        1144.550048828125,
+        654.1799926757812
+      ]
+    },
+    {
+      "t": 56728.299999999814,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "弯光示意",
+      "value": "",
+      "data": {
+        "action": "lens"
+      },
+      "xy": [
+        1144,
+        654
+      ]
+    },
+    {
+      "t": 57327.10000000009,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "弯光示意",
+      "value": "",
+      "data": {
+        "action": "lens"
+      },
+      "xy": [
+        1144.550048828125,
+        654.1799926757812
+      ]
+    },
+    {
+      "t": 57327.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "弯光示意",
+      "value": "",
+      "data": {
+        "action": "lens"
+      },
+      "xy": [
+        1144,
+        654
+      ]
+    },
+    {
+      "t": 57693.89999999991,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "标线",
+      "value": "",
+      "data": {
+        "action": "guide"
+      },
+      "xy": [
+        1211.5699462890625,
+        654.1799926757812
+      ]
+    },
+    {
+      "t": 57694.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "标线",
+      "value": "",
+      "data": {
+        "action": "guide"
+      },
+      "xy": [
+        1211,
+        654
+      ]
+    },
+    {
+      "t": 58360.60000000009,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "近掠 ▷",
+      "value": "",
+      "data": {
+        "action": "flight"
+      },
+      "xy": [
+        1295.2900390625,
+        90
+      ]
+    },
+    {
+      "t": 58361.799999999814,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "近掠 ▷",
+      "value": "",
+      "data": {
+        "action": "flight"
+      },
+      "xy": [
+        1295,
+        90
+      ]
+    },
+    {
+      "t": 67861.6000000001,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回机位",
+      "value": "",
+      "data": {
+        "action": "flight"
+      },
+      "xy": [
+        1293.280029296875,
+        90
+      ]
+    },
+    {
+      "t": 67862.29999999981,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回机位",
+      "value": "",
+      "data": {
+        "action": "flight"
+      },
+      "xy": [
+        1293,
+        90
+      ]
+    },
+    {
+      "t": 68195.1000000001,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "全景",
+      "value": "",
+      "data": {
+        "action": "wide"
+      },
+      "xy": [
+        1370.2900390625,
+        90
+      ]
+    },
+    {
+      "t": 68195.6000000001,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "全景",
+      "value": "",
+      "data": {
+        "action": "wide"
+      },
+      "xy": [
+        1370,
+        90
+      ]
+    },
+    {
+      "t": 68923.29999999981,
+      "type": "keydown",
+      "code": "Escape",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "还原",
+      "value": "",
+      "data": {
+        "action": "wide"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 68932.29999999981,
+      "type": "keyup",
+      "code": "Escape",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Horizon II · 外环掠影",
+      "value": "",
+      "data": {
+        "atlasObservation": "ghalo-ii"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 76137.29999999981,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Horizon II · 外环掠影",
+      "value": "",
+      "data": {
+        "atlasObservation": "ghalo-ii"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 76144.29999999981,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    太阳系猎户臂 · R",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 85011.8999999999,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Horizon I吸积尘环巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "ghalo-i"
+      },
+      "xy": [
+        1343,
+        504.6400146484375
+      ]
+    },
+    {
+      "t": 85012.6000000001,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Horizon I吸积尘环巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "ghalo-i"
+      },
+      "xy": [
+        1343,
+        504
+      ]
+    },
+    {
+      "t": 96996.5,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Horizon I · 本影与半影",
+      "value": "",
+      "data": {
+        "atlasObservation": "ghalo-i"
+      },
+      "xy": [
+        592.22998046875,
+        90
+      ]
+    },
+    {
+      "t": 96997.29999999981,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Horizon I · 本影与半影",
+      "value": "",
+      "data": {
+        "atlasObservation": "ghalo-i"
+      },
+      "xy": [
+        592,
+        90
+      ]
+    },
+    {
+      "t": 106217.6000000001,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "关闭",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "ghalo-i"
+      },
+      "xy": [
+        1222,
+        124.5999984741211
+      ]
+    },
+    {
+      "t": 106219.19999999972,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "关闭",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "ghalo-i"
+      },
+      "xy": [
+        1222,
+        124
+      ]
+    },
+    {
+      "t": 113485.1000000001,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Horizon I · 本影与半影",
+      "value": "",
+      "data": {
+        "atlasObservation": "ghalo-i"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 113516.1000000001,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Horizon I · 本影与半影",
+      "value": "",
+      "data": {
+        "atlasObservation": "ghalo-i"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 121924.1000000001,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Horizon II吸积尘环巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "ghalo-ii"
+      },
+      "xy": [
+        1343,
+        550.5399780273438
+      ]
+    },
+    {
+      "t": 121925.19999999972,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Horizon II吸积尘环巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "ghalo-ii"
+      },
+      "xy": [
+        1343,
+        550
+      ]
+    },
+    {
+      "t": 133481.5,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Horizon II · 外环掠影",
+      "value": "",
+      "data": {
+        "atlasObservation": "ghalo-ii"
+      },
+      "xy": [
+        151.1699981689453,
+        147
+      ]
+    },
+    {
+      "t": 133482.2999999998,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Horizon II · 外环掠影",
+      "value": "",
+      "data": {
+        "atlasObservation": "ghalo-ii"
+      },
+      "xy": [
+        151,
+        147
+      ]
+    },
+    {
+      "t": 140757.6000000001,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "ghalo-ii"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 140759.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "ghalo-ii"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 147785.2999999998,
+      "type": "keydown",
+      "code": "KeyX",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Horizon II · 外环掠影",
+      "value": "",
+      "data": {
+        "atlasObservation": "ghalo-ii"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 147871.6000000001,
+      "type": "keyup",
+      "code": "KeyX",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    太阳系猎户臂 · R",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "tag": "catalog",
+      "inline": [],
+      "hud": {
+        "text": "星图预设 · 轨道与行星环境为探索示意",
+        "speed": null,
+        "throttle": null,
+        "camera": "轨道与行星环境为探索示意"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "导航",
+      "t": 4168.899999999907,
+      "location": "卡冈图雅（虚构）· 克尔黑洞 · Horizon I",
+      "grand": "抵近第一视角 · Horizon I",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/catalog.png",
+        "sha256": "51766f89fb6df356f07dd693bc33ab3917d8d96bc4c93137b09c449d784a8151"
+      }
+    },
+    {
+      "tag": "neighbor-before",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "导航",
+      "t": 13040.5,
+      "location": "Horizon I 超级近轨",
+      "grand": "抵近第一视角 · Horizon I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-i"
+      ],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-before.png",
+        "sha256": "a29d1ad7dfc01e6e53d0f263bd7bcb9d7910c1956c395492d57f764784fe9d77"
+      }
+    },
+    {
+      "tag": "first-G",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "导航",
+      "t": 21036.69999999972,
+      "location": "Horizon I 超级近轨",
+      "grand": "抵近第一视角 · Horizon I",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-i"
+      ],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-G.png",
+        "sha256": "ab96444abb9ab140d0b922987a75b35696f8c16e9f4a9ebff6050d0e51f82f2f"
+      }
+    },
+    {
+      "tag": "first-orbit",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 37553.5,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-orbit.png",
+        "sha256": "d118378b6a9d98301544ac896cf9132f6b98c89c9f2ad7ac324006e9bc6d35ba"
+      }
+    },
+    {
+      "tag": "entry",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 46688.5,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "dialog": "ghalo-ii",
+      "host": "ghalo-ii",
+      "dialogTitle": "Horizon II · 外环掠影 · 虚构",
+      "reference": "https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "alignment",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 47317.60000000009,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "dialog": "ghalo-ii",
+      "host": "ghalo-ii",
+      "dialogTitle": "Horizon II · 外环掠影 · 虚构",
+      "reference": "https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1030,
+          629
+        ],
+        "display": [
+          32,
+          144,
+          1030.546875,
+          629
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "fracture",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 53156.5,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "dialog": "ghalo-ii",
+      "host": "ghalo-ii",
+      "dialogTitle": "Horizon II · 外环掠影 · 虚构",
+      "reference": "https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1030,
+          629
+        ],
+        "display": [
+          32,
+          144,
+          1030.546875,
+          629
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "rings",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 53781.60000000009,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "dialog": "ghalo-ii",
+      "host": "ghalo-ii",
+      "dialogTitle": "Horizon II · 外环掠影 · 虚构",
+      "reference": "https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1030,
+          629
+        ],
+        "display": [
+          32,
+          144,
+          1030.546875,
+          629
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "shadow",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 54427.5,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "dialog": "ghalo-ii",
+      "host": "ghalo-ii",
+      "dialogTitle": "Horizon II · 外环掠影 · 虚构",
+      "reference": "https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1030,
+          629
+        ],
+        "display": [
+          32,
+          144,
+          1030.546875,
+          629
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "gain",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 55047.60000000009,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "dialog": "ghalo-ii",
+      "host": "ghalo-ii",
+      "dialogTitle": "Horizon II · 外环掠影 · 虚构",
+      "reference": "https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/",
+      "focus": "INPUT#gh-gain.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1030,
+          629
+        ],
+        "display": [
+          32,
+          144,
+          1030.546875,
+          629
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "lens",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 55747.299999999814,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "dialog": "ghalo-ii",
+      "host": "ghalo-ii",
+      "dialogTitle": "Horizon II · 外环掠影 · 虚构",
+      "reference": "https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1030,
+          629
+        ],
+        "display": [
+          32,
+          144,
+          1030.546875,
+          629
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "flat",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 56385.10000000009,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "dialog": "ghalo-ii",
+      "host": "ghalo-ii",
+      "dialogTitle": "Horizon II · 外环掠影 · 虚构",
+      "reference": "https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1030,
+          629
+        ],
+        "display": [
+          32,
+          144,
+          1030.546875,
+          629
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "A-restored",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 57024.19999999972,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "dialog": "ghalo-ii",
+      "host": "ghalo-ii",
+      "dialogTitle": "Horizon II · 外环掠影 · 虚构",
+      "reference": "https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/A-restored.png",
+        "sha256": "1979ff9a13829491cef10eeaf92d6d621d28be5861372f0efc5929fe3c14d74e"
+      }
+    },
+    {
+      "tag": "unmarked",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 57988.69999999972,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "dialog": "ghalo-ii",
+      "host": "ghalo-ii",
+      "dialogTitle": "Horizon II · 外环掠影 · 虚构",
+      "reference": "https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1030,
+          629
+        ],
+        "display": [
+          32,
+          144,
+          1030.546875,
+          629
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "flyby-end",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 66595.1000000001,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "dialog": "ghalo-ii",
+      "host": "ghalo-ii",
+      "dialogTitle": "Horizon II · 外环掠影 · 虚构",
+      "reference": "https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1030,
+          629
+        ],
+        "display": [
+          32,
+          144,
+          1030.546875,
+          629
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "panorama",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 68494.3999999999,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "dialog": "ghalo-ii",
+      "host": "ghalo-ii",
+      "dialogTitle": "Horizon II · 外环掠影 · 虚构",
+      "reference": "https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1235,
+          615
+        ],
+        "display": [
+          0,
+          99,
+          1536,
+          765
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "escape",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "Horizon II · 外环掠影",
+      "t": 69240.6000000001,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "ghalo-ii",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/escape.png",
+        "sha256": "f32499aeb436503ae84b9978db8ce17ca3673c936571e2dece2c203ffc5990dd"
+      }
+    },
+    {
+      "tag": "neighbor-G",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 77643.6000000001,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-G.png",
+        "sha256": "b44e478ea85f96aa8c58e60b0eb10e783378c6c6dd42e75a5a8b11e9d15da4db"
+      }
+    },
+    {
+      "tag": "neighbor-orbit",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 90588.1000000001,
+      "location": "Horizon I 超级近轨",
+      "grand": "抵近第一视角 · Horizon I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-i"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-orbit.png",
+        "sha256": "215b10552e090334e83f5acdb57fa36050154bc8a86ca1b40e15dfa1923e8044"
+      }
+    },
+    {
+      "tag": "isolation",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 97944.3999999999,
+      "location": "Horizon I 超级近轨",
+      "grand": "抵近第一视角 · Horizon I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-i"
+      ],
+      "dialog": "ghalo-i",
+      "dialogTitle": "Horizon I · 本影与半影",
+      "reference": "https://www.jpl.nasa.gov/edu/resources/lesson-plan/watch-and-measure-a-lunar-eclipse/",
+      "focus": "INPUT#horizon-i-pass.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "neighbor-instrument",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 99170.29999999981,
+      "location": "Horizon I 超级近轨",
+      "grand": "抵近第一视角 · Horizon I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-i"
+      ],
+      "dialog": "ghalo-i",
+      "dialogTitle": "Horizon I · 本影与半影",
+      "reference": "https://www.jpl.nasa.gov/edu/resources/lesson-plan/watch-and-measure-a-lunar-eclipse/",
+      "focus": "INPUT#horizon-i-pass.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-instrument.png",
+        "sha256": "77915ac0c9c2eda6a682085ba7a2da506d0f4f3179ec4b37c6ec70ade1d4bda8"
+      }
+    },
+    {
+      "tag": "neighbor-close",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "Horizon I · 本影与半影",
+      "t": 106531,
+      "location": "Horizon I 超级近轨",
+      "grand": "抵近第一视角 · Horizon I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-i"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "ghalo-i",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-close.png",
+        "sha256": "ba7f340772b19bd33d592569edb7c1671f5f6f6d5083d9ab51714c51f25479e3"
+      }
+    },
+    {
+      "tag": "return-G",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "Horizon I · 本影与半影",
+      "t": 113987,
+      "location": "Horizon I 超级近轨",
+      "grand": "抵近第一视角 · Horizon I",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-i"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "ghalo-i",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-G.png",
+        "sha256": "84e4251135c8532f7f94eb294dca52f806f0a0e5eb0d3a4a832647f8beb6596c"
+      }
+    },
+    {
+      "tag": "return-orbit",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 127136.3999999999,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-orbit.png",
+        "sha256": "fff3540e573ef2975e207238f13233a9c44c0c24bd7f93eca042b5bc80075fd1"
+      }
+    },
+    {
+      "tag": "reopen",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 134839,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "dialog": "ghalo-ii",
+      "host": "ghalo-ii",
+      "dialogTitle": "Horizon II · 外环掠影 · 虚构",
+      "reference": "https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reset",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "",
+      "t": 135155.3999999999,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "dialog": "ghalo-ii",
+      "host": "ghalo-ii",
+      "dialogTitle": "Horizon II · 外环掠影 · 虚构",
+      "reference": "https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/reset.png",
+        "sha256": "6da9c0f78673cf14f5cb91303f4438f792ddaa2020ae809ccd48e3a6ddd77ba4"
+      }
+    },
+    {
+      "tag": "button-close",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "Horizon II · 外环掠影",
+      "t": 141071.3999999999,
+      "location": "Horizon II 超级近轨",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-i",
+      "launches": [
+        "ghalo-ii"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "ghalo-ii",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/button-close.png",
+        "sha256": "0020681f3b889a5024fa94af6d281477454b105f2a99309b319a8ea5d5e6c809"
+      }
+    },
+    {
+      "tag": "return-map",
+      "inline": [],
+      "hud": {
+        "text": "星图预设 · 轨道与行星环境为探索示意",
+        "speed": null,
+        "throttle": null,
+        "camera": "轨道与行星环境为探索示意"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 149704.1000000001,
+      "location": "卡冈图雅（虚构）· 克尔黑洞 · Horizon II",
+      "grand": "抵近第一视角 · Horizon II",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "gargantua-halo",
+      "moon": "ghalo-ii",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-map.png",
+        "sha256": "842a68a3a250a923cb88ceb1677a07d00eb235f314fa19e6fdecee1080a48978"
+      }
+    }
+  ],
+  "frames": [
+    {
+      "file": "frames/01-alignment.png",
+      "sha256": "6da9c0f78673cf14f5cb91303f4438f792ddaa2020ae809ccd48e3a6ddd77ba4",
+      "caption": "三体同框 · 默认机位",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "alignment",
+      "reading": {
+        "view": "alignment",
+        "lens": "true",
+        "mode": "定性弯光 / LENSING",
+        "gain": "1.0×",
+        "guide": "true",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/02-fracture.png",
+      "sha256": "7f601102bef1c554b03468644a4d2eae527248c44be8ebec66254d73eb13bd00",
+      "caption": "折脊与暗坑",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "fracture",
+      "reading": {
+        "view": "fracture",
+        "lens": "true",
+        "mode": "定性弯光 / LENSING",
+        "gain": "1.0×",
+        "guide": "true",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/03-rings.png",
+      "sha256": "3d4b5350475763c285e9d57685cd33c1c11aa405400091392c542dea49ed0e7b",
+      "caption": "尘环过境",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "rings",
+      "reading": {
+        "view": "rings",
+        "lens": "true",
+        "mode": "定性弯光 / LENSING",
+        "gain": "1.0×",
+        "guide": "true",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/04-shadow.png",
+      "sha256": "8fd77b68d30df3341243757f886ff0cad1cec1e01e8d8aadbf87dc5d7e32a9c3",
+      "caption": "暗面 · 标准增益",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "shadow",
+      "reading": {
+        "view": "shadow",
+        "lens": "true",
+        "mode": "定性弯光 / LENSING",
+        "gain": "1.0×",
+        "guide": "true",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/05-gain.png",
+      "sha256": "2f23e9d79471ce80b31160dd2820016a142f620fe21ad5d1d0eff67270f8e483",
+      "caption": "暗面 · 增益 2.4×",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "gain",
+      "reading": {
+        "view": "shadow",
+        "lens": "true",
+        "mode": "定性弯光 / LENSING",
+        "gain": "2.4×",
+        "guide": "true",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/06-lens.png",
+      "sha256": "1979ff9a13829491cef10eeaf92d6d621d28be5861372f0efc5929fe3c14d74e",
+      "caption": "透镜 · 定性弯光",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "lens",
+      "reading": {
+        "view": "lensing",
+        "lens": "true",
+        "mode": "定性弯光 / LENSING",
+        "gain": "1.0×",
+        "guide": "true",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/07-flat.png",
+      "sha256": "b84d6979cf59b61252adb62c9e155cb8da34f25d5eb934777a635dcb24a16171",
+      "caption": "同机位 · 平盘示意",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "flat",
+      "reading": {
+        "view": "lensing",
+        "lens": "false",
+        "mode": "平盘示意 / FLAT DISK",
+        "gain": "1.0×",
+        "guide": "true",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/08-unmarked.png",
+      "sha256": "db8726bb3ea06661e1654e31ca804d566834ef3cf5d8a06d1916bf744ad1926a",
+      "caption": "平盘 · 隐藏标线",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "unmarked",
+      "reading": {
+        "view": "lensing",
+        "lens": "false",
+        "mode": "平盘示意 / FLAT DISK",
+        "gain": "1.0×",
+        "guide": "false",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/09-flyby-end.png",
+      "sha256": "0ec06358b8979b6c842d754e9cde6cb8ac7fae47b3f909aa13c71808717dd6f1",
+      "caption": "近掠终点 · 观测仪运镜，非飞船接管",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "flyby-end",
+      "reading": {
+        "view": "lensing",
+        "lens": "false",
+        "mode": "平盘示意 / FLAT DISK",
+        "gain": "1.0×",
+        "guide": "false",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/10-panorama.png",
+      "sha256": "044033fd1eaac90f5ea5634ccfde9d5c108387186664732dd4175b0359ae91d9",
+      "caption": "平盘 · 全景对照",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "panorama",
+      "reading": {
+        "view": "lensing",
+        "lens": "false",
+        "mode": "平盘示意 / FLAT DISK",
+        "gain": "1.0×",
+        "guide": "false",
+        "pass": "false",
+        "wide": "true"
+      }
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "warnings": [],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+  "browser": "158.0.8127.0",
+  "matches": [
+    "Horizon I",
+    "Horizon II"
+  ],
+  "comparisons": [
+    {
+      "action": "固定 05 透镜档、1× 增益和标线，切换弯光示意；只比较背景吸积盘。",
+      "channel": "instrument-renderer",
+      "before": "定性弯光 / LENSING",
+      "after": "平盘示意 / FLAT DISK",
+      "camera": {
+        "view": "lensing",
+        "gain": "1.0×",
+        "guide": "true",
+        "box": {
+          "x": 32,
+          "y": 144,
+          "width": 1030.546875,
+          "height": 629
+        }
+      },
+      "files": [
+        "frames/06-lens.png",
+        "frames/07-flat.png"
+      ],
+      "rect": [
+        291,
+        237,
+        312,
+        292
+      ],
+      "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+      "shaRGB": [
+        "1816caab7fb8c7ac59f24ed6e637440b62d80a8317394090c2f29f9ba131b22e",
+        "b05bee90894cb12d74e7e39020c54f63195e53e4f0d8d4ceaa1bd37b221f056a"
+      ],
+      "pixels": 91104,
+      "changedMaxChannelAtLeast8": 40911,
+      "rgbMAE": 23.024265308511882,
+      "maxChannelDifference": 175,
+      "meanLuma709": [
+        67.10429967949439,
+        43.729052693623245
+      ],
+      "meanLumaDelta": -23.375246985871147,
+      "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+    },
+    {
+      "action": "固定暗面扫描机位和范围，使用增益滑杆 End，比较卫星表面。",
+      "channel": "instrument-renderer",
+      "before": "1.0×",
+      "after": "2.4×",
+      "camera": {
+        "view": "shadow",
+        "lens": "true",
+        "guide": "true",
+        "box": {
+          "x": 32,
+          "y": 144,
+          "width": 1030.546875,
+          "height": 629
+        }
+      },
+      "files": [
+        "frames/04-shadow.png",
+        "frames/05-gain.png"
+      ],
+      "rect": [
+        566,
+        405,
+        151,
+        151
+      ],
+      "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+      "shaRGB": [
+        "1e31334fbdfabd511c547c9fbcfdb5aa15572954089eb8ed6b0583fa8bd56b7b",
+        "f42909d845d91a1d8ef99de1ec92a1688745f1248e565074d672a88ddd5592d5"
+      ],
+      "pixels": 22801,
+      "changedMaxChannelAtLeast8": 22480,
+      "rgbMAE": 10.545707059631887,
+      "maxChannelDifference": 22,
+      "meanLuma709": [
+        18.596132213499352,
+        28.398347686504508
+      ],
+      "meanLumaDelta": 9.802215473005157,
+      "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+    },
+    {
+      "action": "启动近掠至自然结束；仅观测仪相机移动，测量相同视口中心区域。",
+      "channel": "instrument-renderer",
+      "before": "近掠起点",
+      "after": "近掠终点",
+      "camera": {
+        "motion": "instrument flyby camera only (not main flight)",
+        "view": "lensing",
+        "guide": "false",
+        "gain": "1.0×",
+        "box": {
+          "x": 32,
+          "y": 144,
+          "width": 1030.546875,
+          "height": 629
+        }
+      },
+      "files": [
+        "frames/08-unmarked.png",
+        "frames/09-flyby-end.png"
+      ],
+      "rect": [
+        393,
+        370,
+        309,
+        176
+      ],
+      "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+      "shaRGB": [
+        "6d92b7ce0eb68a5be64b545762baea78a3428c9f823e8902b22a3bf20dee58b1",
+        "4b0cd63c6c3f8cadcf8e00f7ae818666d0477aa7c6376f0bd16cc73265fbf795"
+      ],
+      "pixels": 54384,
+      "changedMaxChannelAtLeast8": 50860,
+      "rgbMAE": 64.24156614690595,
+      "maxChannelDifference": 210,
+      "meanLuma709": [
+        40.82619356060498,
+        79.82593706604895
+      ],
+      "meanLumaDelta": 38.999743505443966,
+      "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+    }
+  ],
+  "change": {
+    "action": "固定 05 透镜档、1× 增益和标线，切换弯光示意；只比较背景吸积盘。",
+    "channel": "instrument-renderer",
+    "before": "定性弯光 / LENSING",
+    "after": "平盘示意 / FLAT DISK",
+    "camera": {
+      "view": "lensing",
+      "gain": "1.0×",
+      "guide": "true",
+      "box": {
+        "x": 32,
+        "y": 144,
+        "width": 1030.546875,
+        "height": 629
+      }
+    },
+    "files": [
+      "frames/06-lens.png",
+      "frames/07-flat.png"
+    ],
+    "rect": [
+      291,
+      237,
+      312,
+      292
+    ],
+    "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+    "shaRGB": [
+      "1816caab7fb8c7ac59f24ed6e637440b62d80a8317394090c2f29f9ba131b22e",
+      "b05bee90894cb12d74e7e39020c54f63195e53e4f0d8d4ceaa1bd37b221f056a"
+    ],
+    "pixels": 91104,
+    "changedMaxChannelAtLeast8": 40911,
+    "rgbMAE": 23.024265308511882,
+    "maxChannelDifference": 175,
+    "meanLuma709": [
+      67.10429967949439,
+      43.729052693623245
+    ],
+    "meanLumaDelta": -23.375246985871147,
+    "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+  },
+  "control": {
+    "file": "checks/A-restored.png",
+    "shaRGB": "1816caab7fb8c7ac59f24ed6e637440b62d80a8317394090c2f29f9ba131b22e",
+    "rgbMAE": 0
+  },
+  "gain": {
+    "delta": 1.4,
+    "unit": "simulated display gain ×"
+  },
+  "reset": {
+    "initial": {
+      "view": "alignment",
+      "lens": "true",
+      "mode": "定性弯光 / LENSING",
+      "gain": "1.0×",
+      "guide": "true",
+      "pass": "false",
+      "wide": "false"
+    },
+    "again": {
+      "view": "alignment",
+      "lens": "true",
+      "mode": "定性弯光 / LENSING",
+      "gain": "1.0×",
+      "guide": "true",
+      "pass": "false",
+      "wide": "false"
+    }
+  },
+  "completed": true,
+  "closed": true,
+  "ended": "2026-12-17T10:27:56.690Z",
+  "receiptProvenance": {
+    "originalReportSha256": "9b62416cdd6ba167f1912a882afaa4e7d1ec63b471ead48249d2d5e1ee587535",
+    "scope": "Same receipt, excluding private process IDs and trial label. Measurements, route samples, inputs, capture and build identity unchanged."
+  }
+}

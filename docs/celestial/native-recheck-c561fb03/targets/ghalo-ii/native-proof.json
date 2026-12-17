@@ -1,0 +1,272 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "ghalo-ii",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "routes": {
+    "atlas-orbit:ghalo-ii": {
+      "kind": "native-instrument",
+      "entry": "首页 → 主图谱 → 航行搜索 ghalo-i → 4 近轨 → G 点选 ghalo-ii → 点击「Horizon II · 外环掠影 · 虚构」",
+      "exit": "Esc 回近轨；G 往返重开后点「返回近轨」；X 返回系统图，选中 ghalo-ii，抵近第一视角 · Horizon II",
+      "reset": "G → ghalo-i → 开合相邻仪器 → G → ghalo-ii，重开后与初始完全一致：{\"view\":\"alignment\",\"lens\":\"true\",\"mode\":\"定性弯光 / LENSING\",\"gain\":\"1.0×\",\"guide\":\"true\",\"pass\":\"false\",\"wide\":\"false\"}",
+      "neighbor": "ghalo-i 近轨可见入口 ghalo-i；打开对应仪器「Horizon I · 本影与半影」，未遗留 ghalo-ii 对话框。",
+      "focus": "初开 BUTTON#.，重开 BUTTON#.，Esc 和返回按钮均将焦点归还 ghalo-ii 入口。",
+      "report": {
+        "file": "report.json",
+        "sha256": "8880765f75f5e7ac86a1c78f29a082236a4e3c6112bb3fbb9843a7dadb713f9a"
+      },
+      "change": {
+        "action": "固定 05 透镜档、1× 增益和标线，切换弯光示意；只比较背景吸积盘。",
+        "channel": "instrument-renderer",
+        "before": "定性弯光 / LENSING",
+        "after": "平盘示意 / FLAT DISK"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-alignment.png",
+      "sha256": "6da9c0f78673cf14f5cb91303f4438f792ddaa2020ae809ccd48e3a6ddd77ba4",
+      "caption": "三体同框 · 默认机位",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "alignment",
+      "reading": {
+        "view": "alignment",
+        "lens": "true",
+        "mode": "定性弯光 / LENSING",
+        "gain": "1.0×",
+        "guide": "true",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/02-fracture.png",
+      "sha256": "7f601102bef1c554b03468644a4d2eae527248c44be8ebec66254d73eb13bd00",
+      "caption": "折脊与暗坑",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "fracture",
+      "reading": {
+        "view": "fracture",
+        "lens": "true",
+        "mode": "定性弯光 / LENSING",
+        "gain": "1.0×",
+        "guide": "true",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/03-rings.png",
+      "sha256": "3d4b5350475763c285e9d57685cd33c1c11aa405400091392c542dea49ed0e7b",
+      "caption": "尘环过境",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "rings",
+      "reading": {
+        "view": "rings",
+        "lens": "true",
+        "mode": "定性弯光 / LENSING",
+        "gain": "1.0×",
+        "guide": "true",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/04-shadow.png",
+      "sha256": "8fd77b68d30df3341243757f886ff0cad1cec1e01e8d8aadbf87dc5d7e32a9c3",
+      "caption": "暗面 · 标准增益",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "shadow",
+      "reading": {
+        "view": "shadow",
+        "lens": "true",
+        "mode": "定性弯光 / LENSING",
+        "gain": "1.0×",
+        "guide": "true",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/05-gain.png",
+      "sha256": "2f23e9d79471ce80b31160dd2820016a142f620fe21ad5d1d0eff67270f8e483",
+      "caption": "暗面 · 增益 2.4×",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "gain",
+      "reading": {
+        "view": "shadow",
+        "lens": "true",
+        "mode": "定性弯光 / LENSING",
+        "gain": "2.4×",
+        "guide": "true",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/06-lens.png",
+      "sha256": "1979ff9a13829491cef10eeaf92d6d621d28be5861372f0efc5929fe3c14d74e",
+      "caption": "透镜 · 定性弯光",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "lens",
+      "reading": {
+        "view": "lensing",
+        "lens": "true",
+        "mode": "定性弯光 / LENSING",
+        "gain": "1.0×",
+        "guide": "true",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/07-flat.png",
+      "sha256": "b84d6979cf59b61252adb62c9e155cb8da34f25d5eb934777a635dcb24a16171",
+      "caption": "同机位 · 平盘示意",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "flat",
+      "reading": {
+        "view": "lensing",
+        "lens": "false",
+        "mode": "平盘示意 / FLAT DISK",
+        "gain": "1.0×",
+        "guide": "true",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/08-unmarked.png",
+      "sha256": "db8726bb3ea06661e1654e31ca804d566834ef3cf5d8a06d1916bf744ad1926a",
+      "caption": "平盘 · 隐藏标线",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "unmarked",
+      "reading": {
+        "view": "lensing",
+        "lens": "false",
+        "mode": "平盘示意 / FLAT DISK",
+        "gain": "1.0×",
+        "guide": "false",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/09-flyby-end.png",
+      "sha256": "0ec06358b8979b6c842d754e9cde6cb8ac7fae47b3f909aa13c71808717dd6f1",
+      "caption": "近掠终点 · 观测仪运镜，非飞船接管",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "flyby-end",
+      "reading": {
+        "view": "lensing",
+        "lens": "false",
+        "mode": "平盘示意 / FLAT DISK",
+        "gain": "1.0×",
+        "guide": "false",
+        "pass": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "file": "frames/10-panorama.png",
+      "sha256": "044033fd1eaac90f5ea5634ccfde9d5c108387186664732dd4175b0359ae91d9",
+      "caption": "平盘 · 全景对照",
+      "route": "atlas-orbit:ghalo-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "panorama",
+      "reading": {
+        "view": "lensing",
+        "lens": "false",
+        "mode": "平盘示意 / FLAT DISK",
+        "gain": "1.0×",
+        "guide": "false",
+        "pass": "false",
+        "wide": "true"
+      }
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "4d1e444d7668019dd2597e7da1930984e276244c1a96fe5a1fffbb2316bc75ad"
+  }
+}

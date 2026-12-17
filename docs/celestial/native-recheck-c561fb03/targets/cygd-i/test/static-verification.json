@@ -1,0 +1,11 @@
+{
+  "scope": "CPU-only; no browser and no acceptance",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "tests": [
+    "v2 gate + frozen product hash pair is internally consistent (not byte verification)",
+    "cygd-i exact registered route; reject sibling/other identity",
+    "Cygnus M1: twin lights operate on one mesh (lightweight CPU texture)"
+  ],
+  "pass": 3,
+  "fail": 0
+}

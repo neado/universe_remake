@@ -1,0 +1,294 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "sir3-ii",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "routes": {
+    "atlas-orbit:sir3-ii": {
+      "kind": "native-instrument",
+      "entry": "首页 → 主图谱 → 航行搜索 sir3-i → 4 近轨 → G 点选 sir3-ii → 点击「Canis II · 冰脊扫描 · 虚构」",
+      "exit": "Esc 回近轨；G 往返重开后点「返回近轨」；X 返回系统图，选中 sir3-ii，抵近第一视角 · Canis II",
+      "reset": "G → sir3-i → 开合相邻仪器 → G → sir3-ii，重开后与初始完全一致：{\"position\":\"SIR3-II / 模拟反射光 · -47° 20°\",\"view\":\"arrival\",\"mode\":\"false\",\"scan\":\"false\",\"lon\":\"-47°\",\"lat\":\"20°\",\"sun\":\"82°\",\"range\":\"1.61×\"}",
+      "neighbor": "sir3-i 近轨可见入口 sir3-i；打开对应仪器「Canis I · 冰盆地 · 虚构」，未遗留 sir3-ii 对话框。",
+      "focus": "初开 BUTTON#.，重开 BUTTON#.，Esc 和返回按钮均将焦点归还 sir3-ii 入口。",
+      "report": {
+        "file": "report.json",
+        "sha256": "906035558126a2c9cd728cdb808a11850de831e2de4d1c09e026f96fef9ff833"
+      },
+      "change": {
+        "action": "全貌：点击「高程」。经纬、光向和视半径不变，核对反射光与高程伪色通道。",
+        "channel": "instrument-renderer",
+        "before": "SIR3-II / 模拟反射光 · -3° 9°",
+        "after": "SIR3-II / 高程伪色 · -3° 9°"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-arrival.png",
+      "sha256": "ea3fb8df52b70a229a51b97c24fe9ec86b4be8470108f78d0c03b4c2b4280e5b",
+      "caption": "掠境 · 断阶冰峡",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "arrival",
+      "reading": {
+        "position": "SIR3-II / 模拟反射光 · -47° 20°",
+        "view": "arrival",
+        "mode": "false",
+        "scan": "false",
+        "lon": "-47°",
+        "lat": "20°",
+        "sun": "82°",
+        "range": "1.61×"
+      }
+    },
+    {
+      "file": "frames/02-disk.png",
+      "sha256": "52386d0d156eb1e92d49b6042ff78d9a3bcace99386ef592abb9048f42ba1ce4",
+      "caption": "全貌 · 模拟反射光",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "disk",
+      "reading": {
+        "position": "SIR3-II / 模拟反射光 · -3° 9°",
+        "view": "disk",
+        "mode": "false",
+        "scan": "false",
+        "lon": "-3°",
+        "lat": "9°",
+        "sun": "-39°",
+        "range": "0.411×"
+      }
+    },
+    {
+      "file": "frames/03-disk-relief.png",
+      "sha256": "096bf60ba83cae879c0255a57a3adb859a6ba5875e04807fed493b45eadba9f0",
+      "caption": "同机位 · 高程伪色",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "disk-relief",
+      "reading": {
+        "position": "SIR3-II / 高程伪色 · -3° 9°",
+        "view": "disk",
+        "mode": "true",
+        "scan": "false",
+        "lon": "-3°",
+        "lat": "9°",
+        "sun": "-39°",
+        "range": "0.411×"
+      }
+    },
+    {
+      "file": "frames/04-grazing.png",
+      "sha256": "c33da104ba48d1c6881041457b9e5358f6aa8275eda10c74ceb39702b0c11701",
+      "caption": "掠光 · -18° / 15°",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "grazing",
+      "reading": {
+        "position": "SIR3-II / 模拟反射光 · -18° 15°",
+        "view": "grazing",
+        "mode": "false",
+        "scan": "false",
+        "lon": "-18°",
+        "lat": "15°",
+        "sun": "-81°",
+        "range": "1.23×"
+      }
+    },
+    {
+      "file": "frames/05-crosslight.png",
+      "sha256": "0c16a814f1a72a8c8d5557ebbed870fb4bf4f5d2fd59538fb0ac0c8a0977320b",
+      "caption": "逆照 · -18° / 15°",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "crosslight",
+      "reading": {
+        "position": "SIR3-II / 模拟反射光 · -18° 15°",
+        "view": "crosslight",
+        "mode": "false",
+        "scan": "false",
+        "lon": "-18°",
+        "lat": "15°",
+        "sun": "81°",
+        "range": "1.23×"
+      }
+    },
+    {
+      "file": "frames/06-relief.png",
+      "sha256": "8af05925b7ec57dc75b2922c9c0867da17a040f06b2c3fe91e6608da16ee76e1",
+      "caption": "高程 · -22° / 16°",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "relief",
+      "reading": {
+        "position": "SIR3-II / 高程伪色 · -22° 16°",
+        "view": "relief",
+        "mode": "true",
+        "scan": "false",
+        "lon": "-22°",
+        "lat": "16°",
+        "sun": "-38°",
+        "range": "1.25×"
+      }
+    },
+    {
+      "file": "frames/07-pole.png",
+      "sha256": "81cfc7b1522362b62ed8b90f27e714cb4a3d6e763bf624d9b45267c1283eca4b",
+      "caption": "北望 · 22° / 67°",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "pole",
+      "reading": {
+        "position": "SIR3-II / 模拟反射光 · 22° 67°",
+        "view": "pole",
+        "mode": "false",
+        "scan": "false",
+        "lon": "22°",
+        "lat": "67°",
+        "sun": "69°",
+        "range": "0.69×"
+      }
+    },
+    {
+      "file": "frames/08-far.png",
+      "sha256": "df5c23dccd27b77f416cdb64c2d271a38c3a8b98ece466d7eb602b14a9591e37",
+      "caption": "背面 · -145° / -15°",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "far",
+      "reading": {
+        "position": "SIR3-II / 模拟反射光 · -145° -15°",
+        "view": "far",
+        "mode": "false",
+        "scan": "false",
+        "lon": "-145°",
+        "lat": "-15°",
+        "sun": "-49°",
+        "range": "0.72×"
+      }
+    },
+    {
+      "file": "frames/09-south.png",
+      "sha256": "d3c195412dd64871e14368a7ceb27ef6d478a9a51b8e0eae0a69a7e777cda76e",
+      "caption": "南巡 · -11° / -19°",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "south",
+      "reading": {
+        "position": "SIR3-II / 模拟反射光 · -11° -19°",
+        "view": "south",
+        "mode": "false",
+        "scan": "false",
+        "lon": "-11°",
+        "lat": "-19°",
+        "sun": "57°",
+        "range": "1.89×"
+      }
+    },
+    {
+      "file": "frames/10-scan-centre.png",
+      "sha256": "e5a8a81aa8e39f946632f9ee00d0dee31a68da120e466343fff892505776e05f",
+      "caption": "剖面 · 横切 50%",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "scan-centre",
+      "reading": {
+        "line": "50%",
+        "value": "相对起伏 5.36% R"
+      }
+    },
+    {
+      "file": "frames/11-scan-end.png",
+      "sha256": "5f341075cf23d4c9ecc0952a3adae804ad4acb1c32cb10ee7439e56bc58e02f5",
+      "caption": "剖面 · 横切 85%",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "scan-end",
+      "reading": {
+        "line": "85%",
+        "value": "相对起伏 4.42% R"
+      }
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "751db6118b7120f6da4ad505c9fdf706dae4438fddc8447a9228810a78a268d3"
+  }
+}

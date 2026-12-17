@@ -1,0 +1,2223 @@
+{
+  "id": "sir3-i",
+  "route": "atlas-orbit:sir3-i",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "queue": {
+    "id": "sir3-i",
+    "lane": "nearby",
+    "system": "sirius",
+    "state": "local_verified",
+    "routes": [
+      "atlas-orbit:sir3-i"
+    ],
+    "local_evidence_builds": [
+      "44af78728f6485f0f1ae1441ed8a930ec8c251d3a20be4988bbd4e68fb1b487b"
+    ]
+  },
+  "kind": "native-instrument",
+  "scientificScope": "虚构卫星；冰盆地形貌基于土星冰卫星的科学类比。等高线为模拟模型高差，并非实测高程。",
+  "sourceWiring": [
+    "src/main.js:2653",
+    "src/celestial-observers/_coordinatorAtlas6/sync.mjs",
+    "src/celestial-observers/_coordinatorAtlas6/identity.mjs",
+    "src/celestial-observers/sir3-i/observer.js",
+    "src/celestial-observers/sir3-i/render.js"
+  ],
+  "trial": "independent-technical-replay",
+  "viewport": {
+    "width": 1536,
+    "height": 864
+  },
+  "platform": "Dot Cloud Linux",
+  "rendering": "native game WebGL 2 through ANGLE/SwiftShader; not Windows GPU validation",
+  "clock": "natural; offline game; passive DOM reads & trusted key/pointer actions only; no app state, time, or RAF overrides",
+  "started": "2026-12-17T10:52:30.534Z",
+  "inputs": [
+    {
+      "t": 847,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424.2900390625,
+        51.09000015258789
+      ]
+    },
+    {
+      "t": 848.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424,
+        51
+      ]
+    },
+    {
+      "t": 3283.600000000093,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417.5,
+        41
+      ]
+    },
+    {
+      "t": 3284.3000000000466,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417,
+        41
+      ]
+    },
+    {
+      "t": 3377.8000000000466,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230.5
+      ]
+    },
+    {
+      "t": 3378.3000000000466,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230
+      ]
+    },
+    {
+      "t": 3381.3000000000466,
+      "type": "keydown",
+      "code": "KeyS",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3382.3000000000466,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "s",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3456.600000000093,
+      "type": "keydown",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "s",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3457.3000000000466,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "si",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3493,
+      "type": "keydown",
+      "code": "KeyR",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "si",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3493.8000000000466,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3524.4000000000233,
+      "type": "keydown",
+      "code": "Digit3",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3525,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir3",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3559.70000000007,
+      "type": "keydown",
+      "code": "Minus",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir3",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3560.4000000000233,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir3-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3589.8000000000466,
+      "type": "keydown",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir3-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3590.600000000093,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir3-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3627,
+      "type": "keydown",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir3-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3627.600000000093,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir3-ii",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3715.600000000093,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "Canis IISirius III · 虚构宽环气巨星 的卫星 · 天狼星",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390.5
+      ]
+    },
+    {
+      "t": 3716.4000000000233,
+      "type": "change",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir3-ii",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3717.3000000000466,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "Canis IISirius III · 虚构宽环气巨星 的卫星 · 天狼星",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390
+      ]
+    },
+    {
+      "t": 12990.800000000047,
+      "type": "keydown",
+      "code": "Digit4",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 23319.600000000093,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 33449.20000000007,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Canis ISirius III · 虚构宽环气巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sir3-i"
+      },
+      "xy": [
+        1343,
+        405.3699951171875
+      ]
+    },
+    {
+      "t": 33450.20000000007,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Canis ISirius III · 虚构宽环气巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sir3-i"
+      },
+      "xy": [
+        1343,
+        405
+      ]
+    },
+    {
+      "t": 47337.90000000002,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis I · 冰盆地",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-i"
+      },
+      "xy": [
+        136,
+        147
+      ]
+    },
+    {
+      "t": 47339.10000000009,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis I · 冰盆地",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-i"
+      },
+      "xy": [
+        136,
+        147
+      ]
+    },
+    {
+      "t": 50823.30000000005,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "start",
+      "label": "进入近轨观测 ↗",
+      "value": "",
+      "data": {},
+      "xy": [
+        146,
+        731.3699951171875
+      ]
+    },
+    {
+      "t": 50824.30000000005,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "start",
+      "label": "进入近轨观测 ↗",
+      "value": "",
+      "data": {},
+      "xy": [
+        146,
+        731
+      ]
+    },
+    {
+      "t": 55523,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "map",
+      "label": "等高线",
+      "value": "",
+      "data": {},
+      "xy": [
+        1268.9300537109375,
+        714.8400268554688
+      ]
+    },
+    {
+      "t": 55523.70000000007,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "map",
+      "label": "等高线",
+      "value": "",
+      "data": {},
+      "xy": [
+        1268,
+        714
+      ]
+    },
+    {
+      "t": 56572.90000000002,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "map",
+      "label": "等高线",
+      "value": "",
+      "data": {},
+      "xy": [
+        1268.9300537109375,
+        714.8400268554688
+      ]
+    },
+    {
+      "t": 56573.30000000005,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "map",
+      "label": "等高线",
+      "value": "",
+      "data": {},
+      "xy": [
+        1268,
+        714
+      ]
+    },
+    {
+      "t": 57524.30000000005,
+      "type": "keydown",
+      "code": "ArrowLeft",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "map",
+      "label": "等高线",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 58463.70000000007,
+      "type": "keydown",
+      "code": "ArrowLeft",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "map",
+      "label": "等高线",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 59494.80000000005,
+      "type": "keydown",
+      "code": "ArrowLeft",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "map",
+      "label": "等高线",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 60451,
+      "type": "keydown",
+      "code": "ArrowLeft",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "map",
+      "label": "等高线",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 61472.80000000005,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "map",
+      "label": "等高线",
+      "value": "",
+      "data": {},
+      "xy": [
+        1268.9300537109375,
+        714.8400268554688
+      ]
+    },
+    {
+      "t": 61473.20000000007,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "map",
+      "label": "等高线",
+      "value": "",
+      "data": {},
+      "xy": [
+        1268,
+        714
+      ]
+    },
+    {
+      "t": 62445.70000000007,
+      "type": "keydown",
+      "code": "Digit0",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "map",
+      "label": "等高线",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 63395.10000000009,
+      "type": "keydown",
+      "code": "ArrowLeft",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "map",
+      "label": "等高线",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 64395.30000000005,
+      "type": "keydown",
+      "code": "ArrowLeft",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "map",
+      "label": "等高线",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 65365.30000000005,
+      "type": "keydown",
+      "code": "ArrowLeft",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "map",
+      "label": "等高线",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 66331.5,
+      "type": "keydown",
+      "code": "Escape",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "map",
+      "label": "等高线",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 73019.40000000002,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis I · 冰盆地",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-i"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 81733.30000000005,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Canis IISirius III · 虚构宽环气巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sir3-ii"
+      },
+      "xy": [
+        1343,
+        445.3699951171875
+      ]
+    },
+    {
+      "t": 81734,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Canis IISirius III · 虚构宽环气巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sir3-ii"
+      },
+      "xy": [
+        1343,
+        445
+      ]
+    },
+    {
+      "t": 95720.30000000005,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis II · 冰脊扫描",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-ii"
+      },
+      "xy": [
+        144.9499969482422,
+        147
+      ]
+    },
+    {
+      "t": 95721.30000000005,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis II · 冰脊扫描",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-ii"
+      },
+      "xy": [
+        144,
+        147
+      ]
+    },
+    {
+      "t": 103645.6000000001,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "sir3-ii"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 103647.19999999995,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "sir3-ii"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 112075.30000000005,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis II · 冰脊扫描",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-ii"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 120615,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Canis ISirius III · 虚构宽环气巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sir3-i"
+      },
+      "xy": [
+        1343,
+        405.3699951171875
+      ]
+    },
+    {
+      "t": 120615.69999999995,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Canis ISirius III · 虚构宽环气巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sir3-i"
+      },
+      "xy": [
+        1343,
+        405
+      ]
+    },
+    {
+      "t": 134469.69999999995,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis I · 冰盆地",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-i"
+      },
+      "xy": [
+        136,
+        147
+      ]
+    },
+    {
+      "t": 134470.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis I · 冰盆地",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-i"
+      },
+      "xy": [
+        136,
+        147
+      ]
+    },
+    {
+      "t": 137939,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "start",
+      "label": "进入近轨观测 ↗",
+      "value": "",
+      "data": {},
+      "xy": [
+        146,
+        731.3699951171875
+      ]
+    },
+    {
+      "t": 137940.30000000005,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "start",
+      "label": "进入近轨观测 ↗",
+      "value": "",
+      "data": {},
+      "xy": [
+        146,
+        731
+      ]
+    },
+    {
+      "t": 142902.30000000005,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "sir3-i"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 142903.30000000005,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "sir3-i"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 150755.90000000014,
+      "type": "keydown",
+      "code": "KeyX",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis I · 冰盆地",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-i"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "tag": "catalog",
+      "t": 4431.70000000007,
+      "location": "天狼星 · Sirius A/B 双星系 · Canis II",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/catalog.png",
+        "sha256": "fb4c2c35a97434b92f584b8590f1bdbf413ba905823ed77df9f639f75b49355a"
+      }
+    },
+    {
+      "tag": "neighbor-before",
+      "t": 14675.400000000023,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-ii"
+      ],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-before.png",
+        "sha256": "a5c6e3c64ef4a34b8cf18427f09f845abde80764810574fbba2060512e65869d"
+      }
+    },
+    {
+      "tag": "first-G",
+      "t": 24050.100000000093,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-G.png",
+        "sha256": "dfde75c4e6b4159ec6229efb8ff49523fc1acb347a0b7f95b28be877daa68e4c"
+      }
+    },
+    {
+      "tag": "first-orbit",
+      "t": 39351.20000000007,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-orbit.png",
+        "sha256": "c0a8f3ed91071e4ad05a022140ffc5356e94520c4d0447a595aa56af15965224"
+      }
+    },
+    {
+      "tag": "entry",
+      "t": 50672,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "BUTTON#.start",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "normal",
+      "t": 51332.20000000007,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "CANVAS#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "isolines",
+      "t": 55995.5,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "BUTTON#.map",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reverse",
+      "t": 57044.90000000002,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "BUTTON#.map",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/reverse.png",
+        "sha256": "d28f96d458b89acec7c322f1e14d61a31f2be8a955686a9a2a8247d2cc69e2be"
+      }
+    },
+    {
+      "tag": "reverse-7",
+      "t": 58013.40000000002,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "BUTTON#.map",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reverse-6",
+      "t": 58948.20000000007,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "BUTTON#.map",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reverse-5",
+      "t": 59988.60000000009,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "BUTTON#.map",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reverse-4",
+      "t": 60936.90000000002,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "BUTTON#.map",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "basin-lit",
+      "t": 61950.30000000005,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "BUTTON#.map",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "basin-return",
+      "t": 62932.10000000009,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "BUTTON#.map",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/basin-return.png",
+        "sha256": "bb351433d051bda971c02eacb299ec14f4ff25e721e3d645413ec31f4b0f654f"
+      }
+    },
+    {
+      "tag": "reverse-3",
+      "t": 63892.70000000007,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "BUTTON#.map",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reverse-2",
+      "t": 64885.10000000009,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "BUTTON#.map",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reverse-1",
+      "t": 65858.5,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "BUTTON#.map",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "escape",
+      "t": 66647.30000000005,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "sir3-i",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/escape.png",
+        "sha256": "358e1a928732c390e85533ffc8a070bd1834d611fb8c03766e5c9b2d63dc012a"
+      }
+    },
+    {
+      "tag": "neighbor-G",
+      "t": 73767,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-G.png",
+        "sha256": "54dc508d87edd0ec1a00f7181aab113520ec034e512f0187ce3b4490e08c763a"
+      }
+    },
+    {
+      "tag": "neighbor-orbit",
+      "t": 88208.90000000014,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-ii"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-orbit.png",
+        "sha256": "74755f3e24732310ee27eaceb1e719ac2e2fc70c0948894f63f6d666351fed2d"
+      }
+    },
+    {
+      "tag": "isolation",
+      "t": 97992.1000000001,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "neighbor-instrument",
+      "t": 99215.1000000001,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-instrument.png",
+        "sha256": "22a14c0471d66879e558ca908ad4b7e82d8f4b6404c1056e6ff70af7493cbbc9"
+      }
+    },
+    {
+      "tag": "neighbor-close",
+      "t": 104180,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-ii"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "sir3-ii",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-close.png",
+        "sha256": "bb28932cbd716d44475aafb9d3f3dd4b816a3f98f013016963ec457721406ec2"
+      }
+    },
+    {
+      "tag": "return-G",
+      "t": 112885.1000000001,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-G.png",
+        "sha256": "e3ea452030da14fcaf16254b9992e33d21f01efa3558930b550fc619e43be308"
+      }
+    },
+    {
+      "tag": "return-orbit",
+      "t": 126141.6000000001,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-orbit.png",
+        "sha256": "ea5c397b2cd38b05369734be82a873669b6910b272a836f10ab77c7682ac8ff6"
+      }
+    },
+    {
+      "tag": "reopen",
+      "t": 137758.40000000014,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "BUTTON#.start",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reset",
+      "t": 138434,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "CANVAS#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/reset.png",
+        "sha256": "044b06225cd9f1515b7c4c001b403426ce9aa2bc7c156c72e3729326624ba74e"
+      }
+    },
+    {
+      "tag": "button-close",
+      "t": 143211,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [
+        "sir3-i"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "sir3-i",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/button-close.png",
+        "sha256": "b18ef707fde02ae03468d3ac4c2208e9595cd804e806d90695905b18a6736716"
+      }
+    },
+    {
+      "tag": "return-map",
+      "t": 150893.69999999995,
+      "location": "天狼星 · Sirius A/B 双星系 · Canis I",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-map.png",
+        "sha256": "6659dd76080e8093e1544698ac4c79c0ec62aa2a59e949377fad793b57d6bf8d"
+      }
+    }
+  ],
+  "frames": [
+    {
+      "file": "frames/01-normal.png",
+      "sha256": "044b06225cd9f1515b7c4c001b403426ce9aa2bc7c156c72e3729326624ba74e",
+      "caption": "蓝环升起 · 反射光",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "normal",
+      "reading": {
+        "title": "蓝环升起",
+        "view": "0",
+        "angle": "视轴　010° E　56° S",
+        "zoom": "1.00 倍",
+        "mode": "反射光",
+        "label": "蓝环升起，虚构冰月视图。拖动旋转，按 H 切换净图。",
+        "renderKey": "0:1536:828:0:0:1:false:false"
+      }
+    },
+    {
+      "file": "frames/02-isolines.png",
+      "sha256": "e98f62ef01dc75bdd1c6a2eec0826127fa8e640e92474b2210f1239b2e35f7b4",
+      "caption": "同机位 · 等高线",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "isolines",
+      "reading": {
+        "title": "蓝环升起",
+        "view": "0",
+        "angle": "视轴　010° E　56° S",
+        "zoom": "1.00 倍",
+        "mode": "等高线",
+        "label": "蓝环升起，相对高度假色示意。拖动旋转，按 H 切换净图。",
+        "renderKey": "0:1536:828:0:0:1:true:false"
+      }
+    },
+    {
+      "file": "frames/03-reverse-7.png",
+      "sha256": "eff33ef79861e9df9d32d7f2626580a96a894712cdb92c8aa1847996577dc75a",
+      "caption": "远离冰月 · 反射光",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "reverse-7",
+      "reading": {
+        "title": "远离冰月",
+        "view": "7",
+        "angle": "视轴　019° E　6° N",
+        "zoom": "1.00 倍",
+        "mode": "反射光",
+        "label": "远离冰月，虚构冰月视图。拖动旋转，按 H 切换净图。",
+        "renderKey": "7:1536:828:0:0:1:false:false"
+      }
+    },
+    {
+      "file": "frames/04-reverse-6.png",
+      "sha256": "d58e09235bcec45863969fdfbcb2764499db1c679b1fea7e194d7c649967b686",
+      "caption": "夜面伴照 · 反射光",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "reverse-6",
+      "reading": {
+        "title": "夜面伴照",
+        "view": "6",
+        "angle": "视轴　281° E　5° S",
+        "zoom": "1.00 倍",
+        "mode": "反射光",
+        "label": "夜面伴照，虚构冰月视图。拖动旋转，按 H 切换净图。",
+        "renderKey": "6:1536:828:0:0:1:false:false"
+      }
+    },
+    {
+      "file": "frames/05-reverse-5.png",
+      "sha256": "ec2baad82ee7fd9a94370eae79d61b045f2c911291d52ee4c4020ebd54abce11",
+      "caption": "极区裂隙 · 反射光",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "reverse-5",
+      "reading": {
+        "title": "极区裂隙",
+        "view": "5",
+        "angle": "视轴　322° E　41° N",
+        "zoom": "1.00 倍",
+        "mode": "反射光",
+        "label": "极区裂隙，虚构冰月视图。拖动旋转，按 H 切换净图。",
+        "renderKey": "5:1536:828:0:0:1:false:false"
+      }
+    },
+    {
+      "file": "frames/06-reverse-4.png",
+      "sha256": "bb351433d051bda971c02eacb299ec14f4ff25e721e3d645413ec31f4b0f654f",
+      "caption": "冰面高差 · 等高线",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "reverse-4",
+      "reading": {
+        "title": "冰面高差",
+        "view": "4",
+        "angle": "视轴　005° E　14° N",
+        "zoom": "1.00 倍",
+        "mode": "等高线",
+        "label": "冰面高差，相对高度假色示意。拖动旋转，按 H 切换净图。",
+        "renderKey": "4:1536:828:0:0:1:true:false"
+      }
+    },
+    {
+      "file": "frames/07-basin-lit.png",
+      "sha256": "735164d4e00d0177ce618022eba749b4ce8547e9feaa2ee9eca893ba5872fe68",
+      "caption": "同机位 · 移除等高线",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "basin-lit",
+      "reading": {
+        "title": "冰面高差",
+        "view": "4",
+        "angle": "视轴　005° E　14° N",
+        "zoom": "1.00 倍",
+        "mode": "反射光",
+        "label": "冰面高差，虚构冰月视图。拖动旋转，按 H 切换净图。",
+        "renderKey": "4:1536:828:0:0:1:false:false"
+      }
+    },
+    {
+      "file": "frames/08-reverse-3.png",
+      "sha256": "1cf4ffd01d8812ecbd671df32a5fc358df5c6e065126698ab6aeb32ad58a1ebe",
+      "caption": "掠过星环 · 反射光",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "reverse-3",
+      "reading": {
+        "title": "掠过星环",
+        "view": "3",
+        "angle": "视轴　033° E　12° S",
+        "zoom": "1.00 倍",
+        "mode": "反射光",
+        "label": "掠过星环，虚构冰月视图。拖动旋转，按 H 切换净图。",
+        "renderKey": "3:1536:828:0:0:1:false:false"
+      }
+    },
+    {
+      "file": "frames/09-reverse-2.png",
+      "sha256": "2e8e72cc5b8ec95c935607ba4ff7c0f601021f297ca28dd1fa49dd9714e63942",
+      "caption": "冰质弦月 · 反射光",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "reverse-2",
+      "reading": {
+        "title": "冰质弦月",
+        "view": "2",
+        "angle": "视轴　052° E　11° S",
+        "zoom": "1.00 倍",
+        "mode": "反射光",
+        "label": "冰质弦月，虚构冰月视图。拖动旋转，按 H 切换净图。",
+        "renderKey": "2:1536:828:0:0:1:false:false"
+      }
+    },
+    {
+      "file": "frames/10-reverse-1.png",
+      "sha256": "9993e8f537280dc51b1c96b17177bdc0c34ba531e2d99ca68b907f451e059654",
+      "caption": "断环盆地 · 反射光",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "reverse-1",
+      "reading": {
+        "title": "断环盆地",
+        "view": "1",
+        "angle": "视轴　011° E　5° N",
+        "zoom": "1.00 倍",
+        "mode": "反射光",
+        "label": "断环盆地，虚构冰月视图。拖动旋转，按 H 切换净图。",
+        "renderKey": "1:1536:828:0:0:1:false:false"
+      }
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "warnings": [],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+  "browser": "158.0.8127.0",
+  "matches": [
+    "Canis II",
+    "Canis III"
+  ],
+  "change": {
+    "action": "进入近轨观测后点等高线，保持视轴与倍率并复点恢复；取下方冰脊，不含图例和按钮。",
+    "channel": "instrument-renderer",
+    "before": "反射光",
+    "after": "等高线",
+    "camera": {
+      "view": "0",
+      "angle": "视轴　010° E　56° S",
+      "zoom": "1.00 倍"
+    },
+    "files": [
+      "frames/01-normal.png",
+      "frames/02-isolines.png"
+    ],
+    "rect": [
+      650,
+      468,
+      360,
+      175
+    ],
+    "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; only instrument scene",
+    "shaRGB": [
+      "2273856046410f851b3757c769184f430921efbf80175de2ab4d0684e70c347d",
+      "63a13a05dd14605abacd3972603d0495a836677f0363c70dbdc4b036eff0301a"
+    ],
+    "pixels": 63000,
+    "changedMaxChannelAtLeast8": 50898,
+    "rgbMAE": 33.11851851851852,
+    "maxChannelDifference": 222,
+    "meanLuma709": [
+      64.5905046317485,
+      54.20866142857364
+    ],
+    "meanLumaDelta": -10.381843203174853
+  },
+  "reverseTest": {
+    "first": {
+      "title": "蓝环升起",
+      "view": "0",
+      "angle": "视轴　010° E　56° S",
+      "zoom": "1.00 倍",
+      "mode": "反射光",
+      "label": "蓝环升起，虚构冰月视图。拖动旋转，按 H 切换净图。",
+      "renderKey": "0:1536:828:0:0:1:false:false"
+    },
+    "changed": {
+      "title": "蓝环升起",
+      "view": "0",
+      "angle": "视轴　010° E　56° S",
+      "zoom": "1.00 倍",
+      "mode": "等高线",
+      "label": "蓝环升起，相对高度假色示意。拖动旋转，按 H 切换净图。",
+      "renderKey": "0:1536:828:0:0:1:true:false"
+    },
+    "recovered": {
+      "title": "蓝环升起",
+      "view": "0",
+      "angle": "视轴　010° E　56° S",
+      "zoom": "1.00 倍",
+      "mode": "反射光",
+      "label": "蓝环升起，虚构冰月视图。拖动旋转，按 H 切换净图。",
+      "renderKey": "0:1536:828:0:0:1:false:false"
+    }
+  },
+  "basinChange": {
+    "action": "反向切换到 05 冰面高差，取消等高线，按 0 还原。",
+    "channel": "instrument-renderer",
+    "before": "等高线",
+    "after": "反射光",
+    "camera": {
+      "view": "4",
+      "angle": "视轴　005° E　14° N",
+      "zoom": "1.00 倍"
+    },
+    "files": [
+      "frames/06-reverse-4.png",
+      "frames/07-basin-lit.png"
+    ],
+    "rect": [
+      680,
+      320,
+      295,
+      240
+    ],
+    "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; only instrument scene",
+    "shaRGB": [
+      "154d132aff422b888e9567c369f08a1a9c327db2b3f054fa0ceb9dfed68d3c7e",
+      "2fc500bb14b4d0b6752020331f522d6469477cc77db1cecc8ac51dfd514f8ef8"
+    ],
+    "pixels": 70800,
+    "changedMaxChannelAtLeast8": 70800,
+    "rgbMAE": 54.003408662900185,
+    "maxChannelDifference": 242,
+    "meanLuma709": [
+      84.01466624011361,
+      109.15303516949453
+    ],
+    "meanLumaDelta": 25.138368929380928
+  },
+  "basin": {
+    "first": {
+      "title": "冰面高差",
+      "view": "4",
+      "angle": "视轴　005° E　14° N",
+      "zoom": "1.00 倍",
+      "mode": "等高线",
+      "label": "冰面高差，相对高度假色示意。拖动旋转，按 H 切换净图。",
+      "renderKey": "4:1536:828:0:0:1:true:false"
+    },
+    "changed": {
+      "title": "冰面高差",
+      "view": "4",
+      "angle": "视轴　005° E　14° N",
+      "zoom": "1.00 倍",
+      "mode": "反射光",
+      "label": "冰面高差，虚构冰月视图。拖动旋转，按 H 切换净图。",
+      "renderKey": "4:1536:828:0:0:1:false:false"
+    },
+    "recovered": {
+      "title": "冰面高差",
+      "view": "4",
+      "angle": "视轴　005° E　14° N",
+      "zoom": "1.00 倍",
+      "mode": "等高线",
+      "label": "冰面高差，相对高度假色示意。拖动旋转，按 H 切换净图。",
+      "renderKey": "4:1536:828:0:0:1:true:false"
+    }
+  },
+  "reset": {
+    "initial": {
+      "title": "蓝环升起",
+      "view": "0",
+      "angle": "视轴　010° E　56° S",
+      "zoom": "1.00 倍",
+      "mode": "反射光",
+      "label": "蓝环升起，虚构冰月视图。拖动旋转，按 H 切换净图。",
+      "renderKey": "0:1536:828:0:0:1:false:false"
+    },
+    "again": {
+      "title": "蓝环升起",
+      "view": "0",
+      "angle": "视轴　010° E　56° S",
+      "zoom": "1.00 倍",
+      "mode": "反射光",
+      "label": "蓝环升起，虚构冰月视图。拖动旋转，按 H 切换净图。",
+      "renderKey": "0:1536:828:0:0:1:false:false"
+    }
+  },
+  "completed": true,
+  "closed": true,
+  "ended": "2026-12-17T10:55:17.806Z",
+  "receiptProvenance": {
+    "originalReportSha256": "25b16443df61ca2066cdf69f6195ea54f978c6e4e1bdff7b025e406de8b874bd",
+    "scope": "Same receipt, excluding private process IDs and trial label. Measurements, route samples, inputs, capture and build identity unchanged."
+  }
+}

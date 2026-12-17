@@ -1,0 +1,9 @@
+{
+  "id": "sirius-3",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "frames": 9,
+  "routes": [
+    "atlas-orbit:sirius-3"
+  ],
+  "verified": "files-and-structure-only; independent live replay still required"
+}

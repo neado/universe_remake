@@ -1,0 +1,262 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "dyson-relay-inner",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "routes": {
+    "atlas-orbit:dyson-relay-inner": {
+      "kind": "native-instrument",
+      "entry": "首页 → 主图谱 → 航行搜索 dyson-garden → 4 近轨 → G 点选 dyson-relay-inner → 点击「Inner Relay · 热像图示 · 虚构」",
+      "exit": "Esc 回近轨；G 往返重开后点「返回近轨」；X 返回系统图，选中 dyson-relay-inner，抵近第一视角 · 聚能熔岩前哨星",
+      "reset": "G → dyson-garden → 开合相邻仪器 → G → dyson-relay-inner，重开后与初始完全一致：{\"view\":\"arrival\",\"phase\":\"0\",\"display\":\"0%\",\"enabled\":true,\"value\":\"0\",\"button\":\"arrival\"}",
+      "neighbor": "dyson-garden 近轨可见入口 dyson-garden；打开对应仪器「两个波段，能证明有植物吗？」，未遗留 dyson-relay-inner 对话框。",
+      "focus": "初开 BUTTON#.，重开 BUTTON#.，Esc 和返回按钮均将焦点归还 dyson-relay-inner 入口。",
+      "report": {
+        "file": "report.json",
+        "sha256": "785d9bcd198c4e5901d5da92e810e3b74e4d98ed57ff71739fb640aa82005f57"
+      },
+      "change": {
+        "action": "凌日模式点击相位滑杆，按 End；在同一恒星盘区域量取采集翼遮挡变化。",
+        "channel": "instrument-renderer",
+        "before": "0%",
+        "after": "100%"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-arrival.png",
+      "sha256": "52c2a754421da9ea9979b78d56c33427eea961811889c00549e7cea2d4371f74",
+      "caption": "初见 · 近侧熔岩裂谷",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "arrival",
+      "reading": {
+        "view": "arrival",
+        "phase": "0",
+        "display": "0%",
+        "enabled": true,
+        "value": "0",
+        "button": "arrival"
+      }
+    },
+    {
+      "file": "frames/02-transit.png",
+      "sha256": "a403f2baf2e4fbff46a8b95ad2ba7cefa55f5841cbc2f0174cad0f5ad1e57f09",
+      "caption": "凌日 · 采集翼 0%",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "transit",
+      "reading": {
+        "view": "transit",
+        "phase": "0",
+        "display": "0%",
+        "enabled": true,
+        "value": "0",
+        "button": "transit"
+      }
+    },
+    {
+      "file": "frames/03-phase-end.png",
+      "sha256": "7c32a9a7b4342c9865391e76494f5d20d68bcdb07e0b37105a0cf04061f0f116",
+      "caption": "同机位 · 采集翼 100%",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "phase-end",
+      "reading": {
+        "view": "transit",
+        "phase": "1",
+        "display": "100%",
+        "enabled": true,
+        "value": "100",
+        "button": "transit"
+      }
+    },
+    {
+      "file": "frames/04-basalt.png",
+      "sha256": "b48d6f2d459565ab3cec1525ea25b73a3c385c4dd8e17e51a10df42e64711468",
+      "caption": "黑曜岩 · 低角度侧光",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "basalt",
+      "reading": {
+        "view": "basalt",
+        "phase": "0",
+        "display": "0%",
+        "enabled": false,
+        "value": "0",
+        "button": "basalt"
+      }
+    },
+    {
+      "file": "frames/05-nightside.png",
+      "sha256": "a42527b45a249b09c88fa7d12ffe23df89928d16d78fa885751c63f6bacbac77",
+      "caption": "夜面 · 热点与裂隙",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "nightside",
+      "reading": {
+        "view": "nightside",
+        "phase": "0",
+        "display": "0%",
+        "enabled": false,
+        "value": "0",
+        "button": "nightside"
+      }
+    },
+    {
+      "file": "frames/06-thermal.png",
+      "sha256": "5b5f103a778043a9cd5b82bcaa92fbc3d75373e3b75a60c2a95a4bc64c861d68",
+      "caption": "合成热像 · 相对辐射伪彩，非实测温度",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "thermal",
+      "reading": {
+        "view": "thermal",
+        "phase": "0",
+        "display": "0%",
+        "enabled": false,
+        "value": "0",
+        "button": "thermal"
+      }
+    },
+    {
+      "file": "frames/07-grazing.png",
+      "sha256": "0204a18252b7b81a2a0af35030b9d498da35e2ab067d27b589248251c7a107b1",
+      "caption": "掠日 · 弧形边缘",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "grazing",
+      "reading": {
+        "view": "grazing",
+        "phase": "0",
+        "display": "0%",
+        "enabled": true,
+        "value": "0",
+        "button": "grazing"
+      }
+    },
+    {
+      "file": "frames/08-polar.png",
+      "sha256": "ce80938bebd0cc544e132428fdb35119c6e98ee597d92d3136bd0d9fb151e102",
+      "caption": "南极 · 断层分支",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "polar",
+      "reading": {
+        "view": "polar",
+        "phase": "0",
+        "display": "0%",
+        "enabled": false,
+        "value": "0",
+        "button": "polar"
+      }
+    },
+    {
+      "file": "frames/09-departure.png",
+      "sha256": "1ed6bafecf73ebb155ca597c3b349d93b31e63fd6782320c75e0de416b9bcc68",
+      "caption": "远景 · 采集阵层次",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "departure",
+      "reading": {
+        "view": "departure",
+        "phase": "0",
+        "display": "0%",
+        "enabled": true,
+        "value": "0",
+        "button": "departure"
+      }
+    },
+    {
+      "file": "frames/10-departure-end.png",
+      "sha256": "f03884b49790191a0255fe17ae331e3cd1e8348221f6b29354258b92b5eada2d",
+      "caption": "远景 · 采集翼 100%",
+      "route": "atlas-orbit:dyson-relay-inner",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "departure-end",
+      "reading": {
+        "view": "departure",
+        "phase": "1",
+        "display": "100%",
+        "enabled": true,
+        "value": "100",
+        "button": "departure"
+      }
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "6bc3a5ff14848f40edb1443a7cfeb82a814e5ea90cf3f6ea03e37f9b46005f60"
+  }
+}

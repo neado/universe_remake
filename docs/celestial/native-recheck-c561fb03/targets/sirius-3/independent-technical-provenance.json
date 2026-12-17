@@ -1,0 +1,8 @@
+{
+  "phase": "independent-technical-replay",
+  "formalCoordinatorAcceptance": "pending",
+  "originalVerifierSha256": "269b5687a3fbcffd4a8ac36029b2971659e2bcadce31c48492c8058180112d0a",
+  "stagedVerifierSha256": "33ad7e2bf827c0b6b61f47437b9fbaa9a335e8b02084bf6375cd150c88321f2d",
+  "technicalResultSha256": "53c5cea3d353135b8e3cd2ade3d406f1c885cf5a6518b822536c2720d64f126d",
+  "verifierAdjustment": "Use staged relative directories and print without writing. Recomputed result matched the historical result exactly."
+}

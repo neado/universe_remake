@@ -1,0 +1,2281 @@
+{
+  "id": "sirius-2",
+  "route": "atlas-orbit:sirius-2",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "queue": {
+    "id": "sirius-2",
+    "lane": "nearby",
+    "system": "sirius",
+    "state": "local_verified",
+    "routes": [
+      "atlas-orbit:sirius-2"
+    ],
+    "local_evidence_builds": [
+      "44af78728f6485f0f1ae1441ed8a930ec8c251d3a20be4988bbd4e68fb1b487b"
+    ]
+  },
+  "kind": "native-instrument",
+  "scientificScope": "天狼星 II 为虚构，光向角为玩家模拟条件，入射光不是温度。",
+  "sourceWiring": [
+    "src/main.js:2653",
+    "src/celestial-observers/_coordinatorAtlas6/sync.mjs",
+    "src/celestial-observers/_coordinatorAtlas6/identity.mjs",
+    "src/celestial-observers/sirius-2/index.mjs",
+    "src/celestial-observers/sirius-2/planet.mjs"
+  ],
+  "trial": "independent-technical-replay",
+  "viewport": {
+    "width": 1536,
+    "height": 864
+  },
+  "platform": "Dot Cloud Linux",
+  "rendering": "native game WebGL 2 through ANGLE/SwiftShader; not Windows GPU validation",
+  "clock": "natural; offline game; passive DOM reads & trusted key/pointer actions only; no app state, time, or RAF overrides",
+  "started": "2026-12-17T09:47:07.452Z",
+  "inputs": [
+    {
+      "t": 2684.6999999999534,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424.2900390625,
+        51.09000015258789
+      ]
+    },
+    {
+      "t": 2686.1999999999534,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424,
+        51
+      ]
+    },
+    {
+      "t": 3375.0999999999767,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417.5,
+        41
+      ]
+    },
+    {
+      "t": 3376.0999999999767,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417,
+        41
+      ]
+    },
+    {
+      "t": 3497.399999999907,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230.5
+      ]
+    },
+    {
+      "t": 3497.6999999999534,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230
+      ]
+    },
+    {
+      "t": 3546.5,
+      "type": "keydown",
+      "code": "KeyS",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3547.5999999999767,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "s",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3593,
+      "type": "keydown",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "s",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3593.5,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "si",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3613.79999999993,
+      "type": "keydown",
+      "code": "KeyR",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "si",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3614.1999999999534,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3618.5999999999767,
+      "type": "keydown",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3619,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "siri",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3629.0999999999767,
+      "type": "keydown",
+      "code": "KeyU",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "siri",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3630,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "siriu",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3637.5,
+      "type": "keydown",
+      "code": "KeyS",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "siriu",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3637.899999999907,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sirius",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3642.0999999999767,
+      "type": "keydown",
+      "code": "Minus",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sirius",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3642.399999999907,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sirius-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3646.0999999999767,
+      "type": "keydown",
+      "code": "Digit3",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sirius-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3646.5999999999767,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sirius-3",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3744.5,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "Sirius III · 虚构宽环气巨星天狼星 · 行星",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390.5
+      ]
+    },
+    {
+      "t": 3745.1999999999534,
+      "type": "change",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sirius-3",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3745.899999999907,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "Sirius III · 虚构宽环气巨星天狼星 · 行星",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390
+      ]
+    },
+    {
+      "t": 11709.699999999953,
+      "type": "keydown",
+      "code": "Digit4",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 20197.099999999977,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 29096.599999999977,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item",
+      "label": "Sirius II · 虚构炽漠岩星类地行星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sirius-2"
+      },
+      "xy": [
+        1343,
+        272.8699951171875
+      ]
+    },
+    {
+      "t": 29097.399999999907,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item",
+      "label": "Sirius II · 虚构炽漠岩星类地行星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sirius-2"
+      },
+      "xy": [
+        1343,
+        272
+      ]
+    },
+    {
+      "t": 41824.39999999991,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Sirius II · 风成峡谷",
+      "value": "",
+      "data": {
+        "atlasObservation": "sirius-2"
+      },
+      "xy": [
+        144.55999755859375,
+        147
+      ]
+    },
+    {
+      "t": 41825.29999999993,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Sirius II · 风成峡谷",
+      "value": "",
+      "data": {
+        "atlasObservation": "sirius-2"
+      },
+      "xy": [
+        144,
+        147
+      ]
+    },
+    {
+      "t": 50455.59999999998,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "azimuth",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向角",
+      "value": "71",
+      "data": {},
+      "xy": [
+        180.75,
+        589.25
+      ]
+    },
+    {
+      "t": 50455.79999999993,
+      "type": "input",
+      "trusted": true,
+      "id": "azimuth",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向角",
+      "value": "90",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 50457.89999999991,
+      "type": "click",
+      "trusted": true,
+      "id": "azimuth",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向角",
+      "value": "90",
+      "data": {},
+      "xy": [
+        180,
+        589
+      ]
+    },
+    {
+      "t": 50459.79999999993,
+      "type": "keydown",
+      "code": "Home",
+      "trusted": true,
+      "id": "azimuth",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向角",
+      "value": "90",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 50460.09999999998,
+      "type": "input",
+      "trusted": true,
+      "id": "azimuth",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向角",
+      "value": "0",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 51427.79999999993,
+      "type": "keydown",
+      "code": "End",
+      "trusted": true,
+      "id": "azimuth",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向角",
+      "value": "0",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 51428,
+      "type": "input",
+      "trusted": true,
+      "id": "azimuth",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向角",
+      "value": "180",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 52315.89999999991,
+      "type": "keydown",
+      "code": "Home",
+      "trusted": true,
+      "id": "azimuth",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向角",
+      "value": "180",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 52316.19999999995,
+      "type": "input",
+      "trusted": true,
+      "id": "azimuth",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "光向角",
+      "value": "0",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 53287.19999999995,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "reset",
+      "label": "复位",
+      "value": "",
+      "data": {},
+      "xy": [
+        242.5399932861328,
+        533.25
+      ]
+    },
+    {
+      "t": 53287.79999999993,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "reset",
+      "label": "复位",
+      "value": "",
+      "data": {},
+      "xy": [
+        242,
+        533
+      ]
+    },
+    {
+      "t": 54237.19999999995,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "07高程图",
+      "value": "",
+      "data": {
+        "view": "relief"
+      },
+      "xy": [
+        1208.1500244140625,
+        816.6699829101562
+      ]
+    },
+    {
+      "t": 54237.79999999993,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "07高程图",
+      "value": "",
+      "data": {
+        "view": "relief"
+      },
+      "xy": [
+        1208,
+        816
+      ]
+    },
+    {
+      "t": 55236.79999999993,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "06残月弧",
+      "value": "",
+      "data": {
+        "view": "night"
+      },
+      "xy": [
+        1032.0899658203125,
+        816.6699829101562
+      ]
+    },
+    {
+      "t": 55237.29999999993,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "06残月弧",
+      "value": "",
+      "data": {
+        "view": "night"
+      },
+      "xy": [
+        1032,
+        816
+      ]
+    },
+    {
+      "t": 56187.19999999995,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "05晨光掠境",
+      "value": "",
+      "data": {
+        "view": "dawn"
+      },
+      "xy": [
+        856.030029296875,
+        816.6699829101562
+      ]
+    },
+    {
+      "t": 56187.69999999995,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "05晨光掠境",
+      "value": "",
+      "data": {
+        "view": "dawn"
+      },
+      "xy": [
+        856,
+        816
+      ]
+    },
+    {
+      "t": 57117.19999999995,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "04北境环山",
+      "value": "",
+      "data": {
+        "view": "pole"
+      },
+      "xy": [
+        679.9600219726562,
+        816.6699829101562
+      ]
+    },
+    {
+      "t": 57118.19999999995,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "04北境环山",
+      "value": "",
+      "data": {
+        "view": "pole"
+      },
+      "xy": [
+        679,
+        816
+      ]
+    },
+    {
+      "t": 58120.69999999995,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "03硅尘涡",
+      "value": "",
+      "data": {
+        "view": "storm"
+      },
+      "xy": [
+        503.8900146484375,
+        816.6699829101562
+      ]
+    },
+    {
+      "t": 58121.29999999993,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "03硅尘涡",
+      "value": "",
+      "data": {
+        "view": "storm"
+      },
+      "xy": [
+        503,
+        816
+      ]
+    },
+    {
+      "t": 59136.39999999991,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "02赤焰断层",
+      "value": "",
+      "data": {
+        "view": "rift"
+      },
+      "xy": [
+        327.82000732421875,
+        816.6699829101562
+      ]
+    },
+    {
+      "t": 59136.89999999991,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "02赤焰断层",
+      "value": "",
+      "data": {
+        "view": "rift"
+      },
+      "xy": [
+        327,
+        816
+      ]
+    },
+    {
+      "t": 60103,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "08入射图",
+      "value": "",
+      "data": {
+        "view": "thermal"
+      },
+      "xy": [
+        1384.219970703125,
+        816.6699829101562
+      ]
+    },
+    {
+      "t": 60103.59999999998,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "08入射图",
+      "value": "",
+      "data": {
+        "view": "thermal"
+      },
+      "xy": [
+        1384,
+        816
+      ]
+    },
+    {
+      "t": 61001.5,
+      "type": "keydown",
+      "code": "Escape",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "08入射图",
+      "value": "",
+      "data": {
+        "view": "thermal"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 67590.29999999993,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Sirius II · 风成峡谷",
+      "value": "",
+      "data": {
+        "atlasObservation": "sirius-2"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 75293.8999999999,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item",
+      "label": "Sirius III · 虚构宽环气巨星气态巨行星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sirius-3"
+      },
+      "xy": [
+        1343,
+        362.8699951171875
+      ]
+    },
+    {
+      "t": 75294.59999999998,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item",
+      "label": "Sirius III · 虚构宽环气巨星气态巨行星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sirius-3"
+      },
+      "xy": [
+        1343,
+        362
+      ]
+    },
+    {
+      "t": 86910.8999999999,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Sirius III · 星芒与环影",
+      "value": "",
+      "data": {
+        "atlasObservation": "sirius-3"
+      },
+      "xy": [
+        153.5,
+        147
+      ]
+    },
+    {
+      "t": 86912.3999999999,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Sirius III · 星芒与环影",
+      "value": "",
+      "data": {
+        "atlasObservation": "sirius-3"
+      },
+      "xy": [
+        153,
+        147
+      ]
+    },
+    {
+      "t": 95252.69999999995,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "sirius-3"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 95254.69999999995,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "sirius-3"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 102261.19999999995,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Sirius III · 星芒与环影",
+      "value": "",
+      "data": {
+        "atlasObservation": "sirius-3"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 109863.8999999999,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item",
+      "label": "Sirius II · 虚构炽漠岩星类地行星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sirius-2"
+      },
+      "xy": [
+        1343,
+        272.8699951171875
+      ]
+    },
+    {
+      "t": 109864.8999999999,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item",
+      "label": "Sirius II · 虚构炽漠岩星类地行星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sirius-2"
+      },
+      "xy": [
+        1343,
+        272
+      ]
+    },
+    {
+      "t": 121372.79999999993,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Sirius II · 风成峡谷",
+      "value": "",
+      "data": {
+        "atlasObservation": "sirius-2"
+      },
+      "xy": [
+        144.55999755859375,
+        147
+      ]
+    },
+    {
+      "t": 121373.8999999999,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Sirius II · 风成峡谷",
+      "value": "",
+      "data": {
+        "atlasObservation": "sirius-2"
+      },
+      "xy": [
+        144,
+        147
+      ]
+    },
+    {
+      "t": 129634.19999999995,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "sirius-2"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 129635.69999999995,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "sirius-2"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 136621.59999999986,
+      "type": "keydown",
+      "code": "KeyX",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Sirius II · 风成峡谷",
+      "value": "",
+      "data": {
+        "atlasObservation": "sirius-2"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "tag": "catalog",
+      "t": 3981.79999999993,
+      "location": "天狼星 · Sirius A/B 双星系 · Sirius III · 虚构宽环气巨星",
+      "grand": "抵近第一视角 · Sirius III · 虚构宽环气巨星",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/catalog.png",
+        "sha256": "3c879e5ae594e77465ebfd920d1ed4face26f2fd054bd3024bc181d70aca3fb9"
+      }
+    },
+    {
+      "tag": "neighbor-before",
+      "t": 13001.099999999977,
+      "location": "Sirius III · 虚构宽环气巨星 超级近轨",
+      "grand": "抵近第一视角 · Sirius III · 虚构宽环气巨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-3"
+      ],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-before.png",
+        "sha256": "6e8f4c165b29d46577fb16594fe4086e63acb0f758da15b1a5dda73b5c70a322"
+      }
+    },
+    {
+      "tag": "first-G",
+      "t": 20434.5,
+      "location": "Sirius III · 虚构宽环气巨星 超级近轨",
+      "grand": "抵近第一视角 · Sirius III · 虚构宽环气巨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-G.png",
+        "sha256": "54656be6c498a7f13e7e08cabc45a828c21e4627d567831bcd84652379abb18d"
+      }
+    },
+    {
+      "tag": "first-orbit",
+      "t": 34284.19999999995,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-orbit.png",
+        "sha256": "366c957b6331869e9cc3871f7bd0818799c158d16ea1c8d6b9140c4ee8fe839a"
+      }
+    },
+    {
+      "tag": "entry",
+      "t": 43527.59999999998,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "dialog": "sirius-2",
+      "host": "sirius-2",
+      "dialogTitle": "Sirius II · 风成峡谷 · 虚构",
+      "reference": "https://science.nasa.gov/photojournal/wind-at-work/",
+      "focus": "CANVAS#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "default",
+      "t": 44019.09999999998,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "dialog": "sirius-2",
+      "host": "sirius-2",
+      "dialogTitle": "Sirius II · 风成峡谷 · 虚构",
+      "reference": "https://science.nasa.gov/photojournal/wind-at-work/",
+      "focus": "CANVAS#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "home",
+      "t": 50935.69999999995,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "dialog": "sirius-2",
+      "host": "sirius-2",
+      "dialogTitle": "Sirius II · 风成峡谷 · 虚构",
+      "reference": "https://science.nasa.gov/photojournal/wind-at-work/",
+      "focus": "INPUT#azimuth.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "end",
+      "t": 51895.29999999993,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "dialog": "sirius-2",
+      "host": "sirius-2",
+      "dialogTitle": "Sirius II · 风成峡谷 · 虚构",
+      "reference": "https://science.nasa.gov/photojournal/wind-at-work/",
+      "focus": "INPUT#azimuth.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "home-recovery",
+      "t": 52822.19999999995,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "dialog": "sirius-2",
+      "host": "sirius-2",
+      "dialogTitle": "Sirius II · 风成峡谷 · 虚构",
+      "reference": "https://science.nasa.gov/photojournal/wind-at-work/",
+      "focus": "INPUT#azimuth.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/home-recovery.png",
+        "sha256": "417842d02807956f24cff69aefb7676cf47b916da91a5b183fdd35db7bd3de22"
+      }
+    },
+    {
+      "tag": "button-recovery",
+      "t": 53750.69999999995,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "dialog": "sirius-2",
+      "host": "sirius-2",
+      "dialogTitle": "Sirius II · 风成峡谷 · 虚构",
+      "reference": "https://science.nasa.gov/photojournal/wind-at-work/",
+      "focus": "BUTTON#.reset",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/button-recovery.png",
+        "sha256": "dd996eba04841980229a6f6ca74f512c8f366ae11a338d23dc5e0f9be315901c"
+      }
+    },
+    {
+      "tag": "relief",
+      "t": 54703.39999999991,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "dialog": "sirius-2",
+      "host": "sirius-2",
+      "dialogTitle": "Sirius II · 风成峡谷 · 虚构",
+      "reference": "https://science.nasa.gov/photojournal/wind-at-work/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "night",
+      "t": 55699.89999999991,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "dialog": "sirius-2",
+      "host": "sirius-2",
+      "dialogTitle": "Sirius II · 风成峡谷 · 虚构",
+      "reference": "https://science.nasa.gov/photojournal/wind-at-work/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "dawn",
+      "t": 56650.69999999995,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "dialog": "sirius-2",
+      "host": "sirius-2",
+      "dialogTitle": "Sirius II · 风成峡谷 · 虚构",
+      "reference": "https://science.nasa.gov/photojournal/wind-at-work/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "pole",
+      "t": 57595.19999999995,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "dialog": "sirius-2",
+      "host": "sirius-2",
+      "dialogTitle": "Sirius II · 风成峡谷 · 虚构",
+      "reference": "https://science.nasa.gov/photojournal/wind-at-work/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "storm",
+      "t": 58585.79999999993,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "dialog": "sirius-2",
+      "host": "sirius-2",
+      "dialogTitle": "Sirius II · 风成峡谷 · 虚构",
+      "reference": "https://science.nasa.gov/photojournal/wind-at-work/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "rift",
+      "t": 59600.39999999991,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "dialog": "sirius-2",
+      "host": "sirius-2",
+      "dialogTitle": "Sirius II · 风成峡谷 · 虚构",
+      "reference": "https://science.nasa.gov/photojournal/wind-at-work/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "thermal",
+      "t": 60568,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "dialog": "sirius-2",
+      "host": "sirius-2",
+      "dialogTitle": "Sirius II · 风成峡谷 · 虚构",
+      "reference": "https://science.nasa.gov/photojournal/wind-at-work/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "escape",
+      "t": 61310.59999999998,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "sirius-2",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/escape.png",
+        "sha256": "38f8f92c5d0f751994bf1a72c3e8575172aa435eb5015d4bd82088d21597d718"
+      }
+    },
+    {
+      "tag": "neighbor-G",
+      "t": 67928.09999999998,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-G.png",
+        "sha256": "11a80d759876f3eff2a81bbd7729cba103bdb4a76652d52f3658923e51fb041b"
+      }
+    },
+    {
+      "tag": "neighbor-orbit",
+      "t": 80482.69999999995,
+      "location": "Sirius III · 虚构宽环气巨星 超级近轨",
+      "grand": "抵近第一视角 · Sirius III · 虚构宽环气巨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-3"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-orbit.png",
+        "sha256": "2beac58377dfca39430e7c47e6bd3f867402f4b147a21f9717d79a53eaed8013"
+      }
+    },
+    {
+      "tag": "isolation",
+      "t": 88629.19999999995,
+      "location": "Sirius III · 虚构宽环气巨星 超级近轨",
+      "grand": "抵近第一视角 · Sirius III · 虚构宽环气巨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-3"
+      ],
+      "dialog": "sirius-3",
+      "host": "sirius-3",
+      "dialogTitle": "Sirius III · 星芒与环影 · 虚构",
+      "reference": "https://science.nasa.gov/resource/me-and-my-shadow/",
+      "focus": "DIV#.stage",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "neighbor-instrument",
+      "t": 89837.79999999993,
+      "location": "Sirius III · 虚构宽环气巨星 超级近轨",
+      "grand": "抵近第一视角 · Sirius III · 虚构宽环气巨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-3"
+      ],
+      "dialog": "sirius-3",
+      "host": "sirius-3",
+      "dialogTitle": "Sirius III · 星芒与环影 · 虚构",
+      "reference": "https://science.nasa.gov/resource/me-and-my-shadow/",
+      "focus": "DIV#.stage",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-instrument.png",
+        "sha256": "7d1aefd6b4657459a4cbf4d57c2257ba87c11721b846cf30c27db48f0f86a0a0"
+      }
+    },
+    {
+      "tag": "neighbor-close",
+      "t": 95565.29999999993,
+      "location": "Sirius III · 虚构宽环气巨星 超级近轨",
+      "grand": "抵近第一视角 · Sirius III · 虚构宽环气巨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-3"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "sirius-3",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-close.png",
+        "sha256": "afc5b693a08a83bbd4848034769a72e98007e1157e41cbf3147080652018bfa6"
+      }
+    },
+    {
+      "tag": "return-G",
+      "t": 102619,
+      "location": "Sirius III · 虚构宽环气巨星 超级近轨",
+      "grand": "抵近第一视角 · Sirius III · 虚构宽环气巨星",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-G.png",
+        "sha256": "1d6a187a8308942993e783527a5ea961e7f1d3353936da18c461fc547c8cab99"
+      }
+    },
+    {
+      "tag": "return-orbit",
+      "t": 115113,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-orbit.png",
+        "sha256": "8c1b87d4247160c048088668c04c4154ceec59883ddaf5367c244a49b7dc85ea"
+      }
+    },
+    {
+      "tag": "reopen",
+      "t": 123228.29999999993,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "dialog": "sirius-2",
+      "host": "sirius-2",
+      "dialogTitle": "Sirius II · 风成峡谷 · 虚构",
+      "reference": "https://science.nasa.gov/photojournal/wind-at-work/",
+      "focus": "CANVAS#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reset",
+      "t": 123697.19999999995,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "dialog": "sirius-2",
+      "host": "sirius-2",
+      "dialogTitle": "Sirius II · 风成峡谷 · 虚构",
+      "reference": "https://science.nasa.gov/photojournal/wind-at-work/",
+      "focus": "CANVAS#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/reset.png",
+        "sha256": "52de56848fb5db53ca59c8dfa09ce38c6ea34148f9c306021a5ec04d7ce31eaa"
+      }
+    },
+    {
+      "tag": "button-close",
+      "t": 129945.29999999993,
+      "location": "Sirius II · 虚构炽漠岩星 超级近轨",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "launches": [
+        "sirius-2"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "sirius-2",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/button-close.png",
+        "sha256": "50364c85aa9e8dff5cae54b9d32391ab8f59dc1c7a79df148ccbda3801d6e02d"
+      }
+    },
+    {
+      "tag": "return-map",
+      "t": 136671,
+      "location": "天狼星 · Sirius A/B 双星系 · Sirius II · 虚构炽漠岩星",
+      "grand": "抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-2",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-map.png",
+        "sha256": "1e6588b0c33bd3b2df459e433735c6bc07e10c8f68468cde748f15f940705e53"
+      }
+    }
+  ],
+  "frames": [
+    {
+      "file": "frames/01-default.png",
+      "sha256": "52de56848fb5db53ca59c8dfa09ce38c6ea34148f9c306021a5ec04d7ce31eaa",
+      "caption": "初入近轨仪 · 光向角 71°",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "default",
+      "reading": {
+        "camera": "LON -1° · LAT 6°",
+        "zoom": "1.00×",
+        "angle": "71°",
+        "band": "可见光艺术模拟",
+        "view": "disk"
+      }
+    },
+    {
+      "file": "frames/02-home.png",
+      "sha256": "417842d02807956f24cff69aefb7676cf47b916da91a5b183fdd35db7bd3de22",
+      "caption": "同机位 · Home 调至 0°",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "home",
+      "reading": {
+        "camera": "LON -1° · LAT 6°",
+        "zoom": "1.00×",
+        "angle": "0°",
+        "band": "可见光艺术模拟",
+        "view": "disk"
+      }
+    },
+    {
+      "file": "frames/03-end.png",
+      "sha256": "278526aaac1ec1082380048b2534104ef542c25c30dabbf77bfd9fd513b66ecf",
+      "caption": "同机位 · End 调至 180°",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "end",
+      "reading": {
+        "camera": "LON -1° · LAT 6°",
+        "zoom": "1.00×",
+        "angle": "180°",
+        "band": "可见光艺术模拟",
+        "view": "disk"
+      }
+    },
+    {
+      "file": "frames/04-relief.png",
+      "sha256": "1c1714cd35692b8ad2385b1276f099df0d84b5b52d9420e4251c0297bf5eb657",
+      "caption": "同机位 · 相对高程假色 · 1.00×",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "relief",
+      "reading": {
+        "camera": "LON -1° · LAT 6°",
+        "zoom": "1.00×",
+        "angle": "71°",
+        "band": "相对高程 · 假色",
+        "view": "relief"
+      }
+    },
+    {
+      "file": "frames/05-night.png",
+      "sha256": "cb2e8d3c09c3815753c2874064f2761bfe4cb17cb65afcff55a0238f14225bee",
+      "caption": "残月弧 · 0.84×",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "night",
+      "reading": {
+        "camera": "LON 21° · LAT 10°",
+        "zoom": "0.84×",
+        "angle": "160°",
+        "band": "可见光艺术模拟",
+        "view": "night"
+      }
+    },
+    {
+      "file": "frames/06-dawn.png",
+      "sha256": "ff5124c1775869e60eefa01eccae030ed6579c17e86680829d478912e2ad9ff9",
+      "caption": "晨光掠境 · 3.32×",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "dawn",
+      "reading": {
+        "camera": "LON -45° · LAT -26°",
+        "zoom": "3.32×",
+        "angle": "142°",
+        "band": "可见光艺术模拟",
+        "view": "dawn"
+      }
+    },
+    {
+      "file": "frames/07-pole.png",
+      "sha256": "2229b4a3788f94390c6e762b666112148267d6cc680803bcd7fb96eaa2c15545",
+      "caption": "北境环山 · 3.60×",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "pole",
+      "reading": {
+        "camera": "LON -129° · LAT 61°",
+        "zoom": "3.60×",
+        "angle": "74°",
+        "band": "可见光艺术模拟",
+        "view": "pole"
+      }
+    },
+    {
+      "file": "frames/08-storm.png",
+      "sha256": "5438c99e4f9bfc04d2fa090b23a768b5bccefd24f2a304fafa0141169936d596",
+      "caption": "硅尘涡 · 2.56×",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "storm",
+      "reading": {
+        "camera": "LON -23° · LAT -6°",
+        "zoom": "2.56×",
+        "angle": "60°",
+        "band": "可见光艺术模拟",
+        "view": "storm"
+      }
+    },
+    {
+      "file": "frames/09-rift.png",
+      "sha256": "f1f759a17dc4e6b5f689495f941e0fa0ca2178b5cb257186c5df015e6ccca547",
+      "caption": "赤焰断层 · 3.21×",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "rift",
+      "reading": {
+        "camera": "LON 11° · LAT 5°",
+        "zoom": "3.21×",
+        "angle": "87°",
+        "band": "可见光艺术模拟",
+        "view": "rift"
+      }
+    },
+    {
+      "file": "frames/10-thermal.png",
+      "sha256": "871d493f3a8ba06bb049f439b603203d0bf3e13f5fdd6d95376c5a8050a468bb",
+      "caption": "入射光 · 假色 · 1.24×",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "thermal",
+      "reading": {
+        "camera": "LON 25° · LAT 8°",
+        "zoom": "1.24×",
+        "angle": "56°",
+        "band": "入射光代理 · 假色",
+        "view": "thermal"
+      }
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "warnings": [],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+  "browser": "158.0.8127.0",
+  "matches": [
+    "Sirius III · 虚构宽环气巨星",
+    "Canis I",
+    "Canis II",
+    "Canis III"
+  ],
+  "change": {
+    "action": "点击光向角滑杆并按 Home，光向角从初始显示 71° 调到 0°，量取同一星面区域。",
+    "channel": "instrument-renderer",
+    "before": "71°",
+    "after": "0°",
+    "camera": {
+      "camera": "LON -1° · LAT 6°",
+      "zoom": "1.00×",
+      "band": "可见光艺术模拟"
+    },
+    "files": [
+      "frames/01-default.png",
+      "frames/02-home.png"
+    ],
+    "delta": {
+      "value": -71,
+      "unit": "degrees of simulated solar illumination azimuth"
+    },
+    "rect": [
+      760,
+      280,
+      320,
+      288
+    ],
+    "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; only instrument scene",
+    "shaRGB": [
+      "ce6882988329c920a7ea838a06f580727368a09aac9f542c037b8eec3d9cc922",
+      "a11d5da805a53222ef1e98bf4e701fb4d1d643f2934fd7f95e1e1b864ff1b403"
+    ],
+    "pixels": 92160,
+    "changedMaxChannelAtLeast8": 86772,
+    "rgbMAE": 62.54948278356481,
+    "maxChannelDifference": 234,
+    "meanLuma709": [
+      96.60611555989817,
+      158.68388968967167
+    ],
+    "meanLumaDelta": 62.07777412977351
+  },
+  "unrelatedControls": {
+    "first": {
+      "camera": "LON -1° · LAT 6°",
+      "zoom": "1.00×",
+      "angle": "71°",
+      "band": "可见光艺术模拟",
+      "view": "disk"
+    },
+    "min": {
+      "camera": "LON -1° · LAT 6°",
+      "zoom": "1.00×",
+      "angle": "0°",
+      "band": "可见光艺术模拟",
+      "view": "disk"
+    },
+    "max": {
+      "camera": "LON -1° · LAT 6°",
+      "zoom": "1.00×",
+      "angle": "180°",
+      "band": "可见光艺术模拟",
+      "view": "disk"
+    },
+    "minAgain": {
+      "camera": "LON -1° · LAT 6°",
+      "zoom": "1.00×",
+      "angle": "0°",
+      "band": "可见光艺术模拟",
+      "view": "disk"
+    },
+    "resetButton": {
+      "camera": "LON -1° · LAT 6°",
+      "zoom": "1.00×",
+      "angle": "71°",
+      "band": "可见光艺术模拟",
+      "view": "disk"
+    }
+  },
+  "reset": {
+    "initial": {
+      "camera": "LON -1° · LAT 6°",
+      "zoom": "1.00×",
+      "angle": "71°",
+      "band": "可见光艺术模拟",
+      "view": "disk"
+    },
+    "again": {
+      "camera": "LON -1° · LAT 6°",
+      "zoom": "1.00×",
+      "angle": "71°",
+      "band": "可见光艺术模拟",
+      "view": "disk"
+    }
+  },
+  "completed": true,
+  "closed": true,
+  "ended": "2026-12-17T09:49:38.248Z",
+  "receiptProvenance": {
+    "originalReportSha256": "51cec12e77c5deabc377818574db593c71943bee0050f0697f32839b4ea3aadc",
+    "scope": "Same receipt, excluding private process IDs and trial label. Measurements, route samples, inputs, capture and build identity unchanged."
+  }
+}

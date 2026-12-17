@@ -1,0 +1,327 @@
+{
+  "id": "sir3-i",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a",
+    "explore/atlas-explore.html": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+  },
+  "trial": "independent-technical-replay",
+  "kind": "native-instrument",
+  "frames": 10,
+  "units": "Top-left raw viewport x,y,w,h. Mean absolute per RGB channel and Rec.709 luma on 0–255. Δ = after minus before.",
+  "status": "Local cloud technical replay only; coordinator decision and remote release NOT inferred.",
+  "originalManifest": "230babf6141a3a4e9c49a4c53e13a5044d77c725c2e241748bb96a41c3454cf1",
+  "manifest": "3979d851a5d2cbf55051cf0c4e64290eb73fc1882b7b769234bc6377ed2b47ce",
+  "report": "f74ad233b387fe6443de19748bf6b6d3242897ae33c68b8a5796666ba3b0531f",
+  "primary": {
+    "files": [
+      "technical-replay/frames/01-normal.png",
+      "technical-replay/frames/02-isolines.png"
+    ],
+    "rect": [
+      650,
+      468,
+      360,
+      175
+    ],
+    "shaRGB": [
+      "2273856046410f851b3757c769184f430921efbf80175de2ab4d0684e70c347d",
+      "63a13a05dd14605abacd3972603d0495a836677f0363c70dbdc4b036eff0301a"
+    ],
+    "rgbMAE": 33.11851851851852,
+    "meanLuma709": [
+      64.59050463174603,
+      54.208661428571425
+    ],
+    "meanLumaDelta": -10.381843203174604,
+    "changedMaxChannelAtLeast8": 50898
+  },
+  "baselinePair": {
+    "files": [
+      "technical-replay/frames/01-normal.png",
+      "technical-replay/frames/02-isolines.png"
+    ],
+    "rect": [
+      650,
+      468,
+      360,
+      175
+    ],
+    "shaRGB": [
+      "2273856046410f851b3757c769184f430921efbf80175de2ab4d0684e70c347d",
+      "63a13a05dd14605abacd3972603d0495a836677f0363c70dbdc4b036eff0301a"
+    ],
+    "rgbMAE": 33.11851851851852,
+    "meanLuma709": [
+      64.59050463174603,
+      54.208661428571425
+    ],
+    "meanLumaDelta": -10.381843203174604,
+    "changedMaxChannelAtLeast8": 50898
+  },
+  "baselineReverse": {
+    "files": [
+      "technical-replay/frames/02-isolines.png",
+      "technical-replay/checks/reverse.png"
+    ],
+    "rect": [
+      650,
+      468,
+      360,
+      175
+    ],
+    "shaRGB": [
+      "63a13a05dd14605abacd3972603d0495a836677f0363c70dbdc4b036eff0301a",
+      "2273856046410f851b3757c769184f430921efbf80175de2ab4d0684e70c347d"
+    ],
+    "rgbMAE": 33.11851851851852,
+    "meanLuma709": [
+      54.208661428571425,
+      64.59050463174603
+    ],
+    "meanLumaDelta": 10.381843203174604,
+    "changedMaxChannelAtLeast8": 50898
+  },
+  "baselineRecovery": {
+    "files": [
+      "technical-replay/frames/01-normal.png",
+      "technical-replay/checks/reverse.png"
+    ],
+    "rect": [
+      650,
+      468,
+      360,
+      175
+    ],
+    "shaRGB": [
+      "2273856046410f851b3757c769184f430921efbf80175de2ab4d0684e70c347d",
+      "2273856046410f851b3757c769184f430921efbf80175de2ab4d0684e70c347d"
+    ],
+    "rgbMAE": 0.0,
+    "meanLuma709": [
+      64.59050463174603,
+      64.59050463174603
+    ],
+    "meanLumaDelta": 0.0,
+    "changedMaxChannelAtLeast8": 0
+  },
+  "reopenRecovery": {
+    "files": [
+      "technical-replay/frames/01-normal.png",
+      "technical-replay/checks/reset.png"
+    ],
+    "rect": [
+      650,
+      468,
+      360,
+      175
+    ],
+    "shaRGB": [
+      "2273856046410f851b3757c769184f430921efbf80175de2ab4d0684e70c347d",
+      "2273856046410f851b3757c769184f430921efbf80175de2ab4d0684e70c347d"
+    ],
+    "rgbMAE": 0.0,
+    "meanLuma709": [
+      64.59050463174603,
+      64.59050463174603
+    ],
+    "meanLumaDelta": 0.0,
+    "changedMaxChannelAtLeast8": 0
+  },
+  "innerCore": {
+    "files": [
+      "technical-replay/frames/01-normal.png",
+      "technical-replay/frames/02-isolines.png"
+    ],
+    "rect": [
+      704,
+      542,
+      175,
+      75
+    ],
+    "shaRGB": [
+      "5774f65f06d75fb3647730d20bfc174d931c2fc1497b0fb197e2c12758a97475",
+      "0efd807125aef1ee10097ef6bd38854e55427df72bcd16c9c092a89bea480542"
+    ],
+    "rgbMAE": 39.06229841269841,
+    "meanLuma709": [
+      76.21189578666667,
+      49.690110247619046
+    ],
+    "meanLumaDelta": -26.521785539047627,
+    "changedMaxChannelAtLeast8": 12864
+  },
+  "oldVsReplay": [
+    {
+      "files": [
+        "frames/01-normal.png",
+        "technical-replay/frames/01-normal.png"
+      ],
+      "rect": [
+        650,
+        468,
+        360,
+        175
+      ],
+      "shaRGB": [
+        "2273856046410f851b3757c769184f430921efbf80175de2ab4d0684e70c347d",
+        "2273856046410f851b3757c769184f430921efbf80175de2ab4d0684e70c347d"
+      ],
+      "rgbMAE": 0.0,
+      "meanLuma709": [
+        64.59050463174603,
+        64.59050463174603
+      ],
+      "meanLumaDelta": 0.0,
+      "changedMaxChannelAtLeast8": 0
+    },
+    {
+      "files": [
+        "frames/02-isolines.png",
+        "technical-replay/frames/02-isolines.png"
+      ],
+      "rect": [
+        650,
+        468,
+        360,
+        175
+      ],
+      "shaRGB": [
+        "63a13a05dd14605abacd3972603d0495a836677f0363c70dbdc4b036eff0301a",
+        "63a13a05dd14605abacd3972603d0495a836677f0363c70dbdc4b036eff0301a"
+      ],
+      "rgbMAE": 0.0,
+      "meanLuma709": [
+        54.208661428571425,
+        54.208661428571425
+      ],
+      "meanLumaDelta": 0.0,
+      "changedMaxChannelAtLeast8": 0
+    }
+  ],
+  "reversedContours": {
+    "forward": {
+      "files": [
+        "technical-replay/frames/06-reverse-4.png",
+        "technical-replay/frames/07-basin-lit.png"
+      ],
+      "rect": [
+        680,
+        320,
+        295,
+        240
+      ],
+      "shaRGB": [
+        "154d132aff422b888e9567c369f08a1a9c327db2b3f054fa0ceb9dfed68d3c7e",
+        "2fc500bb14b4d0b6752020331f522d6469477cc77db1cecc8ac51dfd514f8ef8"
+      ],
+      "rgbMAE": 54.003408662900185,
+      "meanLuma709": [
+        84.014666240113,
+        109.15303516949152
+      ],
+      "meanLumaDelta": 25.138368929378515,
+      "changedMaxChannelAtLeast8": 70800
+    },
+    "reverse": {
+      "files": [
+        "technical-replay/frames/07-basin-lit.png",
+        "technical-replay/checks/basin-return.png"
+      ],
+      "rect": [
+        680,
+        320,
+        295,
+        240
+      ],
+      "shaRGB": [
+        "2fc500bb14b4d0b6752020331f522d6469477cc77db1cecc8ac51dfd514f8ef8",
+        "154d132aff422b888e9567c369f08a1a9c327db2b3f054fa0ceb9dfed68d3c7e"
+      ],
+      "rgbMAE": 54.003408662900185,
+      "meanLuma709": [
+        109.15303516949152,
+        84.014666240113
+      ],
+      "meanLumaDelta": -25.138368929378515,
+      "changedMaxChannelAtLeast8": 70800
+    },
+    "restored": {
+      "files": [
+        "technical-replay/frames/06-reverse-4.png",
+        "technical-replay/checks/basin-return.png"
+      ],
+      "rect": [
+        680,
+        320,
+        295,
+        240
+      ],
+      "shaRGB": [
+        "154d132aff422b888e9567c369f08a1a9c327db2b3f054fa0ceb9dfed68d3c7e",
+        "154d132aff422b888e9567c369f08a1a9c327db2b3f054fa0ceb9dfed68d3c7e"
+      ],
+      "rgbMAE": 0.0,
+      "meanLuma709": [
+        84.014666240113,
+        84.014666240113
+      ],
+      "meanLumaDelta": 0.0,
+      "changedMaxChannelAtLeast8": 0
+    },
+    "core": {
+      "files": [
+        "technical-replay/frames/06-reverse-4.png",
+        "technical-replay/frames/07-basin-lit.png"
+      ],
+      "rect": [
+        735,
+        377,
+        150,
+        115
+      ],
+      "shaRGB": [
+        "b31b68942b67c775eb573784c2fa03d68075c7b2a4f2660b3ff1da86ea88a730",
+        "91bdae1b88a34731ed5359fca8623f2f6ea5949aa1606ceeee9c209f92b3030f"
+      ],
+      "rgbMAE": 57.861487922705315,
+      "meanLuma709": [
+        62.06833666086956,
+        91.5052783884058
+      ],
+      "meanLumaDelta": 29.436941727536237,
+      "changedMaxChannelAtLeast8": 17250
+    },
+    "oldVsReplay": {
+      "files": [
+        "frames/06-preset-4.png",
+        "technical-replay/frames/06-reverse-4.png"
+      ],
+      "rect": [
+        680,
+        320,
+        295,
+        240
+      ],
+      "shaRGB": [
+        "154d132aff422b888e9567c369f08a1a9c327db2b3f054fa0ceb9dfed68d3c7e",
+        "154d132aff422b888e9567c369f08a1a9c327db2b3f054fa0ceb9dfed68d3c7e"
+      ],
+      "rgbMAE": 0.0,
+      "meanLuma709": [
+        84.014666240113,
+        84.014666240113
+      ],
+      "meanLumaDelta": 0.0,
+      "changedMaxChannelAtLeast8": 0
+    }
+  },
+  "provenance": {
+    "originalTechnicalResultSha256": "ccf787eabd3b33161689aa05e94e9e46f23db62256fa120fdb7d5edbd14c1710",
+    "originalFirstManifestSha256": "dc79aabb964a535df2158aeac2df3df0646861646bc88f189608798dd8a86c6c",
+    "originalReplayManifestSha256": "49162086ac1c52b0843767e91a9a49b70c51b6fffea2bc09f503370453821acb",
+    "originalReplayReportSha256": "25b16443df61ca2066cdf69f6195ea54f978c6e4e1bdff7b025e406de8b874bd",
+    "notes": "Paths now relative to the package; manifest and report digests reflect the redactions. Numeric measurements unchanged."
+  }
+}

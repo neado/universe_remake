@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "exports": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "size": 13870351,
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a",
+      "git": "a7db5551d422d634e664b94abdd791aaf53233fbc518c404b182ca3b92b85f03"
+    },
+    "explore/atlas-explore.html": {
+      "size": 27554027,
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295",
+      "parts": [
+        {
+          "file": "atlas-explore-html.part-00",
+          "sha256": "6d29b08372675d60c7c4173d8b7f8ef2454f78da63961d84ec4182bb1f50cf8e",
+          "size": 9437184,
+          "git": "ab2979fcf2c046d8f9ff3cdf386da015707162070f0e41b50dfe20390b6428ef"
+        },
+        {
+          "file": "atlas-explore-html.part-01",
+          "sha256": "ad58cc7dbd77f5ebeabde8de041d116f87bdddefdd65b050533e0304ba5997b3",
+          "size": 9437184,
+          "git": "654ec8870dd6baf61e5f98a901e47685522b722ab8cf3bc164be8b06d64deb4b"
+        },
+        {
+          "file": "atlas-explore-html.part-02",
+          "sha256": "a89779931b633b68d905677ce8c25572bccb6d921de99b568e4b4e2760c00fa2",
+          "size": 8679659,
+          "git": "eb9b4159860fdccb49fc926d75bdb1d3dbc023a7684aca53e66054ade062f792"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "dgarden-i",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "routes": {
+    "atlas-orbit:dgarden-i": {
+      "kind": "flight-scene",
+      "entry": "首页 → 主图谱 → 航行搜索 dyson-garden → 4 近轨 → G 点选 dgarden-i → 原生飞行画面内控制面板。W 接管：速度 0→1，油门 0→6%。",
+      "exit": "G 离开后旧面板消失；G 重入后 X 返回系统图，选中 dgarden-i，抵近第一视角 · Aurelia-D",
+      "reset": "G → dyson-garden → 打开并关闭相邻仪器 → G → dgarden-i；面板恢复为 {\"site\":null,\"mode\":\"natural\",\"status\":\"0/4 · 下一项：白冠峰 / 自然色\",\"reticle\":false}",
+      "neighbor": "dyson-garden 近轨仅存在自身观测入口，打开仪器「两个波段，能证明有植物吗？」，目标飞行面板不存在。",
+      "focus": "同区前后实际焦点：自然色 / 斜照；相邻仪器返回 dyson-garden，重开后 X 返回 BODY#.。",
+      "report": {
+        "file": "report.json",
+        "sha256": "272d547838153157708e67e54997536d22999d207703cf9760a703834f5d98b0"
+      },
+      "change": {
+        "action": "白冠峰对准后，自然色切至斜照，比较虚线圈上方的同一地貌。",
+        "channel": "main-renderer",
+        "before": "ROI SHA-256 7026fa01863bd46fe33059d09531db3f9ed28999d1eab2ee1ca0773cb6ed5878",
+        "after": "ROI SHA-256 8ce7f61515883423dd8b628b28954ec162b4ced14c211023c19a6cf9ee1b9c72"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-awaiting.png",
+      "sha256": "a6c1b2e454656040fa99cd0dfc7f88836d130f744358c9fa283d4eeffd9f9bed",
+      "caption": "自然色 · 尚未选区",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "awaiting",
+      "reading": {
+        "site": null,
+        "mode": "natural",
+        "status": "0/4 · 下一项：白冠峰 / 自然色",
+        "reticle": false
+      }
+    },
+    {
+      "file": "frames/02-crown-natural.png",
+      "sha256": "d35c0512e237787cc529121eb50bdf46376486f04157a67bc065479aac3b0c44",
+      "caption": "白冠峰 · 自然色 1/4",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "crown-natural",
+      "reading": {
+        "site": "bright-crown",
+        "mode": "natural",
+        "status": "1/4 · 下一项：白冠峰 / 斜照",
+        "reticle": true
+      }
+    },
+    {
+      "file": "frames/03-crown-relief.png",
+      "sha256": "0ccdb53acba349af0e54c2e8c9f3331d435611ecd3d34e45a8f0d8f76650da4d",
+      "caption": "白冠峰 · 同区斜照",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "crown-relief",
+      "reading": {
+        "site": "bright-crown",
+        "mode": "relief",
+        "status": "1/4 · 下一项：白冠峰 / 斜照",
+        "reticle": true
+      }
+    },
+    {
+      "file": "frames/04-crown-ejecta.png",
+      "sha256": "5cddbeaedf2c7af17fe3f5b3c250918845e44bc691b0d951faed4ddf999e6145",
+      "caption": "白冠峰 · 喷出物伪色 2/4",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "crown-ejecta",
+      "reading": {
+        "site": "bright-crown",
+        "mode": "ejecta",
+        "status": "2/4 · 下一项：南侧重叠台地 / 斜照",
+        "reticle": true
+      }
+    },
+    {
+      "file": "frames/05-south-ejecta.png",
+      "sha256": "38e9023e994e5b6b8ad29c8a158d894932fc482b6a337348256e5fc1ceb4faea",
+      "caption": "南台地 · 喷出物伪色",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "south-ejecta",
+      "reading": {
+        "site": "south-terrace",
+        "mode": "ejecta",
+        "status": "2/4 · 下一项：南侧重叠台地 / 斜照",
+        "reticle": true
+      }
+    },
+    {
+      "file": "frames/06-south-relief.png",
+      "sha256": "4e603152a93176884555171a6507d8c31fdaf4e362093b19878f1b91c56e3cbd",
+      "caption": "南台地 · 斜照 3/4",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "south-relief",
+      "reading": {
+        "site": "south-terrace",
+        "mode": "relief",
+        "status": "3/4 · 下一项：扇状喷出毯 / 喷出物伪色",
+        "reticle": true
+      }
+    },
+    {
+      "file": "frames/07-south-natural.png",
+      "sha256": "c21f7d1c7560b4a87720ab38517f1f12eac0e74b591afa4725c49d1222b6b3e9",
+      "caption": "南台地 · 自然色",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "south-natural",
+      "reading": {
+        "site": "south-terrace",
+        "mode": "natural",
+        "status": "3/4 · 下一项：扇状喷出毯 / 喷出物伪色",
+        "reticle": true
+      }
+    },
+    {
+      "file": "frames/08-blanket-natural.png",
+      "sha256": "5535102acb6bbf5f1b50a1749e97cc0c54444e64ca0f28fb33602643baa12398",
+      "caption": "扇状喷出毯 · 自然色",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "blanket-natural",
+      "reading": {
+        "site": "rayed-blanket",
+        "mode": "natural",
+        "status": "3/4 · 下一项：扇状喷出毯 / 喷出物伪色",
+        "reticle": true
+      }
+    },
+    {
+      "file": "frames/09-blanket-ejecta.png",
+      "sha256": "cfd7b05e9bce41725318017a0a41a5c118667b649b939cfcd57743cb62f055b3",
+      "caption": "扇状喷出毯 · 伪色 4/4",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "blanket-ejecta",
+      "reading": {
+        "site": "rayed-blanket",
+        "mode": "ejecta",
+        "status": "4/4 · 本次观测完成",
+        "reticle": true
+      }
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "e40f2f3710361cd51dc35b53893cf1a6b1b9837c45dbb4b15b0b08c41fa2cda1"
+  }
+}

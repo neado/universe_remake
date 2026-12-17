@@ -1,0 +1,2668 @@
+{
+  "id": "sir3-ii",
+  "route": "atlas-orbit:sir3-ii",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "queue": {
+    "id": "sir3-ii",
+    "lane": "nearby",
+    "system": "sirius",
+    "state": "local_verified",
+    "routes": [
+      "atlas-orbit:sir3-ii"
+    ],
+    "local_evidence_builds": [
+      "44af78728f6485f0f1ae1441ed8a930ec8c251d3a20be4988bbd4e68fb1b487b"
+    ]
+  },
+  "kind": "native-instrument",
+  "scientificScope": "天狼星 A/B 为实测双星；卡西尼土卫四断崖提供形态类比，Canis II、光向及高程均属虚构。",
+  "sourceWiring": [
+    "src/main.js:2653",
+    "src/celestial-observers/_coordinatorAtlas6/sync.mjs",
+    "src/celestial-observers/_coordinatorAtlas6/identity.mjs",
+    "src/celestial-observers/sir3-ii/index.mjs",
+    "src/celestial-observers/sir3-ii/model.mjs",
+    "src/celestial-observers/sir3-ii/shader.mjs"
+  ],
+  "trial": "independent-technical-replay",
+  "viewport": {
+    "width": 1536,
+    "height": 864
+  },
+  "platform": "Dot Cloud Linux",
+  "rendering": "native game WebGL 2 through ANGLE/SwiftShader; not Windows GPU validation",
+  "clock": "natural; offline game; passive DOM reads & trusted key/pointer actions only; no app state, time, or RAF overrides",
+  "started": "2026-12-17T10:55:30.699Z",
+  "inputs": [
+    {
+      "t": 2218.5,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424.2900390625,
+        51.09000015258789
+      ]
+    },
+    {
+      "t": 2219.899999999907,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424,
+        51
+      ]
+    },
+    {
+      "t": 2893.1999999999534,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417.5,
+        41
+      ]
+    },
+    {
+      "t": 2894,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417,
+        41
+      ]
+    },
+    {
+      "t": 3076.5,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230.5
+      ]
+    },
+    {
+      "t": 3077,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230
+      ]
+    },
+    {
+      "t": 3103.5999999998603,
+      "type": "keydown",
+      "code": "KeyS",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3104.8000000000466,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "s",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3180,
+      "type": "keydown",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "s",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3180.5999999998603,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "si",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3226,
+      "type": "keydown",
+      "code": "KeyR",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "si",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3226.5999999998603,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3258.3000000000466,
+      "type": "keydown",
+      "code": "Digit3",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3258.8000000000466,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir3",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3291.5,
+      "type": "keydown",
+      "code": "Minus",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir3",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3291.899999999907,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir3-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3308.0999999998603,
+      "type": "keydown",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir3-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3308.399999999907,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir3-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3415.899999999907,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "Canis ISirius III · 虚构宽环气巨星 的卫星 · 天狼星",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390.5
+      ]
+    },
+    {
+      "t": 3416.399999999907,
+      "type": "change",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "sir3-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3417.0999999998603,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "Canis ISirius III · 虚构宽环气巨星 的卫星 · 天狼星",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390
+      ]
+    },
+    {
+      "t": 13344.399999999907,
+      "type": "keydown",
+      "code": "Digit4",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 22082.399999999907,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 32348.09999999986,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Canis IISirius III · 虚构宽环气巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sir3-ii"
+      },
+      "xy": [
+        1343,
+        445.3699951171875
+      ]
+    },
+    {
+      "t": 32349,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Canis IISirius III · 虚构宽环气巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sir3-ii"
+      },
+      "xy": [
+        1343,
+        445
+      ]
+    },
+    {
+      "t": 46852,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis II · 冰脊扫描",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-ii"
+      },
+      "xy": [
+        144.9499969482422,
+        147
+      ]
+    },
+    {
+      "t": 46853,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis II · 冰脊扫描",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-ii"
+      },
+      "xy": [
+        144,
+        147
+      ]
+    },
+    {
+      "t": 54291.89999999991,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "02全貌",
+      "value": "",
+      "data": {
+        "view": "disk"
+      },
+      "xy": [
+        318.1099853515625,
+        820.3499755859375
+      ]
+    },
+    {
+      "t": 54293.19999999995,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "02全貌",
+      "value": "",
+      "data": {
+        "view": "disk"
+      },
+      "xy": [
+        318,
+        820
+      ]
+    },
+    {
+      "t": 55108.80000000005,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "高程",
+      "value": "",
+      "data": {
+        "mode": ""
+      },
+      "xy": [
+        1265.25,
+        753.8499755859375
+      ]
+    },
+    {
+      "t": 55109.59999999986,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "高程",
+      "value": "",
+      "data": {
+        "mode": ""
+      },
+      "xy": [
+        1265,
+        753
+      ]
+    },
+    {
+      "t": 55991.59999999986,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "高程",
+      "value": "",
+      "data": {
+        "mode": ""
+      },
+      "xy": [
+        1265.25,
+        753.8499755859375
+      ]
+    },
+    {
+      "t": 55992,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "高程",
+      "value": "",
+      "data": {
+        "mode": ""
+      },
+      "xy": [
+        1265,
+        753
+      ]
+    },
+    {
+      "t": 56758,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "04逆照",
+      "value": "",
+      "data": {
+        "view": "crosslight"
+      },
+      "xy": [
+        678.02001953125,
+        820.3499755859375
+      ]
+    },
+    {
+      "t": 56758.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "04逆照",
+      "value": "",
+      "data": {
+        "view": "crosslight"
+      },
+      "xy": [
+        678,
+        820
+      ]
+    },
+    {
+      "t": 57641,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "03掠光",
+      "value": "",
+      "data": {
+        "view": "grazing"
+      },
+      "xy": [
+        498.07000732421875,
+        820.3499755859375
+      ]
+    },
+    {
+      "t": 57641.89999999991,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "03掠光",
+      "value": "",
+      "data": {
+        "view": "grazing"
+      },
+      "xy": [
+        498,
+        820
+      ]
+    },
+    {
+      "t": 58508.30000000005,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "04逆照",
+      "value": "",
+      "data": {
+        "view": "crosslight"
+      },
+      "xy": [
+        678.02001953125,
+        820.3499755859375
+      ]
+    },
+    {
+      "t": 58509.30000000005,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "04逆照",
+      "value": "",
+      "data": {
+        "view": "crosslight"
+      },
+      "xy": [
+        678,
+        820
+      ]
+    },
+    {
+      "t": 59358,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "08南巡",
+      "value": "",
+      "data": {
+        "view": "south"
+      },
+      "xy": [
+        1397.8299560546875,
+        820.3499755859375
+      ]
+    },
+    {
+      "t": 59358.59999999986,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "08南巡",
+      "value": "",
+      "data": {
+        "view": "south"
+      },
+      "xy": [
+        1397,
+        820
+      ]
+    },
+    {
+      "t": 60207.69999999995,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "07背面",
+      "value": "",
+      "data": {
+        "view": "far"
+      },
+      "xy": [
+        1217.8800048828125,
+        820.3499755859375
+      ]
+    },
+    {
+      "t": 60208.19999999995,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "07背面",
+      "value": "",
+      "data": {
+        "view": "far"
+      },
+      "xy": [
+        1217,
+        820
+      ]
+    },
+    {
+      "t": 60991.39999999991,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "06北望",
+      "value": "",
+      "data": {
+        "view": "pole"
+      },
+      "xy": [
+        1037.9200439453125,
+        820.3499755859375
+      ]
+    },
+    {
+      "t": 60991.89999999991,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "06北望",
+      "value": "",
+      "data": {
+        "view": "pole"
+      },
+      "xy": [
+        1037,
+        820
+      ]
+    },
+    {
+      "t": 61774.39999999991,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "05高程",
+      "value": "",
+      "data": {
+        "view": "relief"
+      },
+      "xy": [
+        857.969970703125,
+        820.3499755859375
+      ]
+    },
+    {
+      "t": 61775,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "05高程",
+      "value": "",
+      "data": {
+        "view": "relief"
+      },
+      "xy": [
+        857,
+        820
+      ]
+    },
+    {
+      "t": 62674.30000000005,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "剖面",
+      "value": "",
+      "data": {
+        "scan": ""
+      },
+      "xy": [
+        1329.27001953125,
+        753.8499755859375
+      ]
+    },
+    {
+      "t": 62674.89999999991,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "剖面",
+      "value": "",
+      "data": {
+        "scan": ""
+      },
+      "xy": [
+        1329,
+        753
+      ]
+    },
+    {
+      "t": 63775,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "",
+      "value": "50",
+      "data": {
+        "scanY": ""
+      },
+      "xy": [
+        220.67999267578125,
+        245.08999633789062
+      ]
+    },
+    {
+      "t": 63775.89999999991,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "",
+      "value": "50",
+      "data": {
+        "scanY": ""
+      },
+      "xy": [
+        220,
+        245
+      ]
+    },
+    {
+      "t": 63778.09999999986,
+      "type": "keydown",
+      "code": "Home",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "",
+      "value": "50",
+      "data": {
+        "scanY": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 63778.69999999995,
+      "type": "input",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "",
+      "value": "15",
+      "data": {
+        "scanY": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 64771.30000000005,
+      "type": "keydown",
+      "code": "End",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "",
+      "value": "15",
+      "data": {
+        "scanY": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 64771.39999999991,
+      "type": "input",
+      "trusted": true,
+      "id": "",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "",
+      "value": "85",
+      "data": {
+        "scanY": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 65858.80000000005,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "复位",
+      "value": "",
+      "data": {
+        "reset": ""
+      },
+      "xy": [
+        1457.300048828125,
+        753.8499755859375
+      ]
+    },
+    {
+      "t": 65859.3999999999,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "复位",
+      "value": "",
+      "data": {
+        "reset": ""
+      },
+      "xy": [
+        1457,
+        753
+      ]
+    },
+    {
+      "t": 67194.30000000005,
+      "type": "keydown",
+      "code": "Escape",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "复位",
+      "value": "",
+      "data": {
+        "reset": ""
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 75735.30000000005,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis II · 冰脊扫描",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-ii"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 84693.19999999995,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Canis ISirius III · 虚构宽环气巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sir3-i"
+      },
+      "xy": [
+        1343,
+        405.3699951171875
+      ]
+    },
+    {
+      "t": 84693.8999999999,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Canis ISirius III · 虚构宽环气巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sir3-i"
+      },
+      "xy": [
+        1343,
+        405
+      ]
+    },
+    {
+      "t": 97511.5,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis I · 冰盆地",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-i"
+      },
+      "xy": [
+        136,
+        147
+      ]
+    },
+    {
+      "t": 97512.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis I · 冰盆地",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-i"
+      },
+      "xy": [
+        136,
+        147
+      ]
+    },
+    {
+      "t": 105156,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "sir3-i"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 105157.8999999999,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "sir3-i"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 112668.3999999999,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis I · 冰盆地",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-i"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 120655.59999999986,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Canis IISirius III · 虚构宽环气巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sir3-ii"
+      },
+      "xy": [
+        1343,
+        445.3699951171875
+      ]
+    },
+    {
+      "t": 120656.30000000005,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Canis IISirius III · 虚构宽环气巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "sir3-ii"
+      },
+      "xy": [
+        1343,
+        445
+      ]
+    },
+    {
+      "t": 133725.30000000005,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis II · 冰脊扫描",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-ii"
+      },
+      "xy": [
+        144.9499969482422,
+        147
+      ]
+    },
+    {
+      "t": 133726.30000000005,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis II · 冰脊扫描",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-ii"
+      },
+      "xy": [
+        144,
+        147
+      ]
+    },
+    {
+      "t": 142105,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "sir3-ii"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 142106.69999999995,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "返回近轨",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "sir3-ii"
+      },
+      "xy": [
+        1493,
+        18
+      ]
+    },
+    {
+      "t": 149642.09999999986,
+      "type": "keydown",
+      "code": "KeyX",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "Canis II · 冰脊扫描",
+      "value": "",
+      "data": {
+        "atlasObservation": "sir3-ii"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "tag": "catalog",
+      "t": 4705.699999999953,
+      "location": "天狼星 · Sirius A/B 双星系 · Canis I",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/catalog.png",
+        "sha256": "13e0d1fdce6d2200c68fe3cab6ff7a319e6390772582935826972286d26ee58d"
+      }
+    },
+    {
+      "tag": "neighbor-before",
+      "t": 14423.199999999953,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-i"
+      ],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-before.png",
+        "sha256": "bce02a000bc47d9155c4148d6cc04f3636311edd246ae1e02d5560bbd3017c02"
+      }
+    },
+    {
+      "tag": "first-G",
+      "t": 22657.800000000047,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-G.png",
+        "sha256": "640240d07f006000c94368f7e0e54deacbc518fcab02bdf708c6dd3539a68c7b"
+      }
+    },
+    {
+      "tag": "first-orbit",
+      "t": 39074,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-orbit.png",
+        "sha256": "dd7707f404c2275442d606ce85d97ea3643aee9a7605df939aad57a847572b56"
+      }
+    },
+    {
+      "tag": "entry",
+      "t": 48686.5,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "arrival",
+      "t": 52347.89999999991,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "disk",
+      "t": 54635.5,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "disk-relief",
+      "t": 55460.89999999991,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reverse",
+      "t": 56317,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/reverse.png",
+        "sha256": "d80c07e3ba4e2c6a491004af6202b085d9c0198bfb586d90ed19bba0cad592f3"
+      }
+    },
+    {
+      "tag": "crosslight",
+      "t": 57084,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "grazing",
+      "t": 57975.80000000005,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "light-return",
+      "t": 58842.19999999995,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/light-return.png",
+        "sha256": "0c16a814f1a72a8c8d5557ebbed870fb4bf4f5d2fd59538fb0ac0c8a0977320b"
+      }
+    },
+    {
+      "tag": "south",
+      "t": 59694.39999999991,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "far",
+      "t": 60546.59999999986,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "pole",
+      "t": 61329.5,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "relief",
+      "t": 62117.59999999986,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "scan-centre",
+      "t": 63153.80000000005,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "scan-home",
+      "t": 64258.30000000005,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "INPUT#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "scan-end",
+      "t": 65256.19999999995,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "INPUT#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "scan-return",
+      "t": 66655.59999999986,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/scan-return.png",
+        "sha256": "6b8215de03cf3976a42211637cd83917e7955c5e331ed6993502a130fe805274"
+      }
+    },
+    {
+      "tag": "escape",
+      "t": 67538.80000000005,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "sir3-ii",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/escape.png",
+        "sha256": "641924c470420a5abb1dab77ef3e4c613189ea311db6fd160830f898dded7b7c"
+      }
+    },
+    {
+      "tag": "neighbor-G",
+      "t": 76442.3999999999,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-G.png",
+        "sha256": "e97c60faad2f7efdd1239b1388beacb92efa52bedcef0ba89df2d4b1011af685"
+      }
+    },
+    {
+      "tag": "neighbor-orbit",
+      "t": 89757.30000000005,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-i"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-orbit.png",
+        "sha256": "5570d2ed9a0d3791eb34bb27aaecdaa7964ec4c309d32d70ce2e2a4315ed7047"
+      }
+    },
+    {
+      "tag": "isolation",
+      "t": 97972.5,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "BUTTON#.start",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "neighbor-instrument",
+      "t": 100758.80000000005,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-i"
+      ],
+      "dialog": "sir3-i",
+      "host": "sir3-i",
+      "dialogTitle": "Canis I · 冰盆地 · 虚构",
+      "reference": "https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/",
+      "focus": "BUTTON#.start",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-instrument.png",
+        "sha256": "09f7a2c0ce1c059fe833b0257459b5f54835c6de0e080378158bbde7542aa2c6"
+      }
+    },
+    {
+      "tag": "neighbor-close",
+      "t": 105469,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-i"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "sir3-i",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-close.png",
+        "sha256": "c0def3532032535189e46fe49791933becbf7ad1ae56e221dfe5bac73473ba93"
+      }
+    },
+    {
+      "tag": "return-G",
+      "t": 113131.80000000005,
+      "location": "Canis I 超级近轨",
+      "grand": "抵近第一视角 · Canis I",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-G.png",
+        "sha256": "1a1c1862c512e36f213fea90debb0434ea2866eaf00a951d3f00c451fe05ea0e"
+      }
+    },
+    {
+      "tag": "return-orbit",
+      "t": 125578.5,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-orbit.png",
+        "sha256": "8f00fe42377602fc03c157edcad96262a09e9373e7598798d280c491fa85416b"
+      }
+    },
+    {
+      "tag": "reopen",
+      "t": 135241,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reset",
+      "t": 138347.09999999986,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "dialog": "sir3-ii",
+      "host": "sir3-ii",
+      "dialogTitle": "Canis II · 冰脊扫描 · 虚构",
+      "reference": "https://science.nasa.gov/resource/chasms-on-dione/",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/reset.png",
+        "sha256": "ea3fb8df52b70a229a51b97c24fe9ec86b4be8470108f78d0c03b4c2b4280e5b"
+      }
+    },
+    {
+      "tag": "button-close",
+      "t": 142414.09999999986,
+      "location": "Canis II 超级近轨",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-i",
+      "launches": [
+        "sir3-ii"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "sir3-ii",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/button-close.png",
+        "sha256": "5f1230c64728e2b2d41145a81d54254738f71f9d2d52ca914f67094bc2210eb0"
+      }
+    },
+    {
+      "tag": "return-map",
+      "t": 151104.5,
+      "location": "天狼星 · Sirius A/B 双星系 · Canis II",
+      "grand": "抵近第一视角 · Canis II",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "sirius-3",
+      "moon": "sir3-ii",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-map.png",
+        "sha256": "f9003de7ab247559cef8054fb8f2eb35bafbc5343fabf3d593250d602965714d"
+      }
+    }
+  ],
+  "frames": [
+    {
+      "file": "frames/01-arrival.png",
+      "sha256": "ea3fb8df52b70a229a51b97c24fe9ec86b4be8470108f78d0c03b4c2b4280e5b",
+      "caption": "初始机位 · 断阶冰峡",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "arrival",
+      "reading": {
+        "position": "SIR3-II / 模拟反射光 · -47° 20°",
+        "view": "arrival",
+        "mode": "false",
+        "scan": "false",
+        "lon": "-47°",
+        "lat": "20°",
+        "sun": "82°",
+        "range": "1.61×"
+      }
+    },
+    {
+      "file": "frames/02-disk.png",
+      "sha256": "52386d0d156eb1e92d49b6042ff78d9a3bcace99386ef592abb9048f42ba1ce4",
+      "caption": "全貌 · 模拟反射光",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "disk",
+      "reading": {
+        "position": "SIR3-II / 模拟反射光 · -3° 9°",
+        "view": "disk",
+        "mode": "false",
+        "scan": "false",
+        "lon": "-3°",
+        "lat": "9°",
+        "sun": "-39°",
+        "range": "0.411×"
+      }
+    },
+    {
+      "file": "frames/03-disk-relief.png",
+      "sha256": "096bf60ba83cae879c0255a57a3adb859a6ba5875e04807fed493b45eadba9f0",
+      "caption": "同机位 · 高程伪色",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "disk-relief",
+      "reading": {
+        "position": "SIR3-II / 高程伪色 · -3° 9°",
+        "view": "disk",
+        "mode": "true",
+        "scan": "false",
+        "lon": "-3°",
+        "lat": "9°",
+        "sun": "-39°",
+        "range": "0.411×"
+      }
+    },
+    {
+      "file": "frames/04-crosslight.png",
+      "sha256": "0c16a814f1a72a8c8d5557ebbed870fb4bf4f5d2fd59538fb0ac0c8a0977320b",
+      "caption": "逆照 · 光向 +81°",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "crosslight",
+      "reading": {
+        "position": "SIR3-II / 模拟反射光 · -18° 15°",
+        "view": "crosslight",
+        "mode": "false",
+        "scan": "false",
+        "lon": "-18°",
+        "lat": "15°",
+        "sun": "81°",
+        "range": "1.23×"
+      }
+    },
+    {
+      "file": "frames/05-grazing.png",
+      "sha256": "c33da104ba48d1c6881041457b9e5358f6aa8275eda10c74ceb39702b0c11701",
+      "caption": "同机位 · 掠光 −81°",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "grazing",
+      "reading": {
+        "position": "SIR3-II / 模拟反射光 · -18° 15°",
+        "view": "grazing",
+        "mode": "false",
+        "scan": "false",
+        "lon": "-18°",
+        "lat": "15°",
+        "sun": "-81°",
+        "range": "1.23×"
+      }
+    },
+    {
+      "file": "frames/06-south.png",
+      "sha256": "d3c195412dd64871e14368a7ceb27ef6d478a9a51b8e0eae0a69a7e777cda76e",
+      "caption": "南巡 · -11° / -19°",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "south",
+      "reading": {
+        "position": "SIR3-II / 模拟反射光 · -11° -19°",
+        "view": "south",
+        "mode": "false",
+        "scan": "false",
+        "lon": "-11°",
+        "lat": "-19°",
+        "sun": "57°",
+        "range": "1.89×"
+      }
+    },
+    {
+      "file": "frames/07-far.png",
+      "sha256": "df5c23dccd27b77f416cdb64c2d271a38c3a8b98ece466d7eb602b14a9591e37",
+      "caption": "背面 · -145° / -15°",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "far",
+      "reading": {
+        "position": "SIR3-II / 模拟反射光 · -145° -15°",
+        "view": "far",
+        "mode": "false",
+        "scan": "false",
+        "lon": "-145°",
+        "lat": "-15°",
+        "sun": "-49°",
+        "range": "0.72×"
+      }
+    },
+    {
+      "file": "frames/08-pole.png",
+      "sha256": "81cfc7b1522362b62ed8b90f27e714cb4a3d6e763bf624d9b45267c1283eca4b",
+      "caption": "北望 · 22° / 67°",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "pole",
+      "reading": {
+        "position": "SIR3-II / 模拟反射光 · 22° 67°",
+        "view": "pole",
+        "mode": "false",
+        "scan": "false",
+        "lon": "22°",
+        "lat": "67°",
+        "sun": "69°",
+        "range": "0.69×"
+      }
+    },
+    {
+      "file": "frames/09-relief.png",
+      "sha256": "8af05925b7ec57dc75b2922c9c0867da17a040f06b2c3fe91e6608da16ee76e1",
+      "caption": "高程 · -22° / 16°",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "relief",
+      "reading": {
+        "position": "SIR3-II / 高程伪色 · -22° 16°",
+        "view": "relief",
+        "mode": "true",
+        "scan": "false",
+        "lon": "-22°",
+        "lat": "16°",
+        "sun": "-38°",
+        "range": "1.25×"
+      }
+    },
+    {
+      "file": "frames/10-scan-centre.png",
+      "sha256": "e5a8a81aa8e39f946632f9ee00d0dee31a68da120e466343fff892505776e05f",
+      "caption": "剖面 50% · 相对起伏 5.36% R",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "scan-centre",
+      "reading": {
+        "state": {
+          "position": "SIR3-II / 高程伪色 · -22° 16°",
+          "view": "relief",
+          "mode": "true",
+          "scan": "true",
+          "lon": "-22°",
+          "lat": "16°",
+          "sun": "-38°",
+          "range": "1.25×"
+        },
+        "line": "50%",
+        "value": "相对起伏 5.36% R"
+      }
+    },
+    {
+      "file": "frames/11-scan-home.png",
+      "sha256": "5fc9e8d5a8264ec0829aa3a511e6d302c43dacc9392b8be2d25171e56b59a0bf",
+      "caption": "剖面 15% · 相对起伏 3.50% R",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "scan-home",
+      "reading": {
+        "state": {
+          "position": "SIR3-II / 高程伪色 · -22° 16°",
+          "view": "relief",
+          "mode": "true",
+          "scan": "true",
+          "lon": "-22°",
+          "lat": "16°",
+          "sun": "-38°",
+          "range": "1.25×"
+        },
+        "line": "15%",
+        "value": "相对起伏 3.50% R"
+      }
+    },
+    {
+      "file": "frames/12-scan-end.png",
+      "sha256": "5f341075cf23d4c9ecc0952a3adae804ad4acb1c32cb10ee7439e56bc58e02f5",
+      "caption": "剖面 85% · 相对起伏 4.42% R",
+      "route": "atlas-orbit:sir3-ii",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "scan-end",
+      "reading": {
+        "state": {
+          "position": "SIR3-II / 高程伪色 · -22° 16°",
+          "view": "relief",
+          "mode": "true",
+          "scan": "true",
+          "lon": "-22°",
+          "lat": "16°",
+          "sun": "-38°",
+          "range": "1.25×"
+        },
+        "line": "85%",
+        "value": "相对起伏 4.42% R"
+      }
+    }
+  ],
+  "console": [],
+  "errors": [],
+  "warnings": [],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+  "browser": "158.0.8127.0",
+  "matches": [
+    "Canis I",
+    "Canis II",
+    "Canis III"
+  ],
+  "change": {
+    "action": "逆照 → 掠光 → 逆照；经纬、倍率、取景偏移和滚转相同，光照向量改变。",
+    "channel": "instrument-renderer",
+    "before": "81°",
+    "after": "-81°",
+    "camera": {
+      "longitude": "-18°",
+      "latitude": "15°",
+      "range": "1.23×",
+      "mode": "反射光",
+      "framingXYRoll": [
+        0.08,
+        0.05,
+        0.31
+      ]
+    },
+    "files": [
+      "frames/04-crosslight.png",
+      "frames/05-grazing.png"
+    ],
+    "rect": [
+      670,
+      300,
+      276,
+      248
+    ],
+    "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; only instrument scene",
+    "shaRGB": [
+      "daccc157882f9245341cf312ad1dc6ed05ffd6628575ac1a740b1030b8d119c5",
+      "4d8e895e7de0fe52e4b83acae8b389de2f2bc801bb444d551d9a7d3e44ac3a99"
+    ],
+    "pixels": 68448,
+    "changedMaxChannelAtLeast8": 52789,
+    "rgbMAE": 41.65928393330216,
+    "maxChannelDifference": 237,
+    "meanLuma709": [
+      29.221023769865965,
+      46.55947929230798
+    ],
+    "meanLumaDelta": 17.33845552244201,
+    "delta": {
+      "value": -162,
+      "unit": "displayed simulated sun degrees",
+      "solarElevationTerm": [
+        -0.46,
+        0.46
+      ]
+    }
+  },
+  "channelChange": {
+    "action": "全貌：开启高程伪色，再点击同一控件复原。",
+    "channel": "instrument-renderer",
+    "before": "反射光",
+    "after": "高程伪色",
+    "camera": {
+      "longitude": "-3°",
+      "latitude": "9°",
+      "sun": "-39°",
+      "range": "0.411×"
+    },
+    "files": [
+      "frames/02-disk.png",
+      "frames/03-disk-relief.png"
+    ],
+    "rect": [
+      670,
+      300,
+      276,
+      248
+    ],
+    "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; only instrument scene",
+    "shaRGB": [
+      "da5d1cc43e7407cb3c1d31551b3b8fafb469cdb897bbb050b8f2bca2cebec68b",
+      "34e9cf7883716c019ec827ce00f6aac919402beaa6503286624e3b0d78a8abe0"
+    ],
+    "pixels": 68448,
+    "changedMaxChannelAtLeast8": 68215,
+    "rgbMAE": 48.81429211469534,
+    "maxChannelDifference": 239,
+    "meanLuma709": [
+      119.13110211839141,
+      137.3327929230952
+    ],
+    "meanLumaDelta": 18.20169080470379
+  },
+  "reverseTest": {
+    "first": {
+      "position": "SIR3-II / 模拟反射光 · -3° 9°",
+      "view": "disk",
+      "mode": "false",
+      "scan": "false",
+      "lon": "-3°",
+      "lat": "9°",
+      "sun": "-39°",
+      "range": "0.411×"
+    },
+    "changed": {
+      "position": "SIR3-II / 高程伪色 · -3° 9°",
+      "view": "disk",
+      "mode": "true",
+      "scan": "false",
+      "lon": "-3°",
+      "lat": "9°",
+      "sun": "-39°",
+      "range": "0.411×"
+    },
+    "recovered": {
+      "position": "SIR3-II / 模拟反射光 · -3° 9°",
+      "view": "disk",
+      "mode": "false",
+      "scan": "false",
+      "lon": "-3°",
+      "lat": "9°",
+      "sun": "-39°",
+      "range": "0.411×"
+    }
+  },
+  "opposed": {
+    "first": {
+      "position": "SIR3-II / 模拟反射光 · -18° 15°",
+      "view": "crosslight",
+      "mode": "false",
+      "scan": "false",
+      "lon": "-18°",
+      "lat": "15°",
+      "sun": "81°",
+      "range": "1.23×"
+    },
+    "changed": {
+      "position": "SIR3-II / 模拟反射光 · -18° 15°",
+      "view": "grazing",
+      "mode": "false",
+      "scan": "false",
+      "lon": "-18°",
+      "lat": "15°",
+      "sun": "-81°",
+      "range": "1.23×"
+    },
+    "recovered": {
+      "position": "SIR3-II / 模拟反射光 · -18° 15°",
+      "view": "crosslight",
+      "mode": "false",
+      "scan": "false",
+      "lon": "-18°",
+      "lat": "15°",
+      "sun": "81°",
+      "range": "1.23×"
+    }
+  },
+  "transect": {
+    "first": {
+      "state": {
+        "position": "SIR3-II / 高程伪色 · -22° 16°",
+        "view": "relief",
+        "mode": "true",
+        "scan": "true",
+        "lon": "-22°",
+        "lat": "16°",
+        "sun": "-38°",
+        "range": "1.25×"
+      },
+      "line": "50%",
+      "value": "相对起伏 5.36% R",
+      "path": "M0 29.81L1 29.42L2 30.23L3 31.06L4 30.17L5 29.44L6 30.92L7 32.93L8 34.53L9 35.21L10 35.18L11 35.35L12 36.76L13 38.16L14 37.95L15 29.86L16 28.35L17 29.27L18 28.73L19 29.09L20 28.59L21 29.53L22 29.70L23 28.96L24 29.00L25 29.01L26 29.26L27 29.50L28 29.33L29 29.20L30 28.97L31 28.89L32 28.73L33 28.30L34 28.05L35 28.20L36 28.56L37 28.74L38 29.16L39 28.70L40 27.91L41 27.65L42 27.35L43 27.93L44 27.85L45 30.83L46 32.67L47 34.23L48 35.40L49 31.93L50 32.08L51 32.67L52 32.88L53 33.51L54 33.62L55 33.88L56 33.34L57 33.11L58 33.17L59 32.17L60 32.35L61 33.44L62 32.87L63 33.05L64 33.50L65 33.04L66 31.98L67 33.83L68 35.53L69 36.29L70 36.60L71 36.40L72 36.78L73 37.15L74 37.21L75 37.09L76 36.54L77 35.78L78 35.89L79 36.39L80 37.31L81 39.52L82 42.54L83 41.73L84 42.23L85 45.62L86 44.14L87 43.28L88 44.57L89 46.76L90 49.04L91 49.64L92 49.85L93 50.00L94 49.71L95 48.61L96 47.98L97 46.65L98 44.47L99 42.39L100 38.57L101 32.66L102 31.00L103 27.51L104 27.30L105 26.12L106 26.51L107 27.08L108 27.38L109 27.19L110 27.27L111 27.70L112 27.89L113 27.62L114 27.71L115 30.40L116 32.20L117 32.53L118 32.48L119 32.49L120 31.84L121 31.35L122 30.42L123 25.39L124 24.82L125 24.91L126 24.84L127 25.67L128 26.32L129 26.93L130 27.06L131 27.04L132 26.97L133 27.21L134 26.97L135 27.08L136 27.35L137 27.49L138 27.81L139 27.83L140 28.01L141 27.81L142 27.81L143 27.79L144 27.92L145 28.08L146 28.04L147 28.27L148 28.21L149 28.04L150 28.27L151 28.30L152 28.04L153 28.05L154 28.27L155 28.04L156 28.19L157 28.27L158 28.27L159 28.06L160 28.48L161 27.81L162 27.75L163 27.35L164 27.75L165 27.71L166 27.89L167 27.83L168 27.81L169 27.77L170 27.76L171 28.26L172 28.55L173 27.94L174 27.33L175 27.22L176 27.27L177 27.35L178 27.60L179 27.21L180 27.10L181 26.61L182 26.09L183 28.36L184 30.97L185 31.95L186 31.97L187 31.43L188 30.47L189 30.22L190 29.72L191 33.87L192 31.93L193 30.47L194 29.38L195 30.44L196 29.92L197 27.93L198 26.02L199 31.09L200 32.01"
+    },
+    "home": {
+      "state": {
+        "position": "SIR3-II / 高程伪色 · -22° 16°",
+        "view": "relief",
+        "mode": "true",
+        "scan": "true",
+        "lon": "-22°",
+        "lat": "16°",
+        "sun": "-38°",
+        "range": "1.25×"
+      },
+      "line": "15%",
+      "value": "相对起伏 3.50% R",
+      "path": "M0 34.55L1 36.47L2 38.06L3 39.71L4 41.01L5 39.30L6 34.72L7 34.24L8 34.95L9 35.42L10 35.48L11 34.97L12 35.09L13 34.99L14 34.56L15 34.89L16 34.92L17 34.76L18 34.50L19 32.11L20 25.97L21 25.86L22 24.54L23 24.88L24 26.50L25 27.47L26 27.40L27 28.30L28 29.60L29 30.95L30 30.54L31 30.66L32 29.76L33 29.74L34 29.83L35 31.48L36 30.05L37 29.93L38 29.29L39 28.86L40 28.93L41 29.10L42 28.64L43 29.90L44 29.83L45 29.45L46 29.42L47 29.19L48 29.08L49 27.52L50 27.84L51 33.05L52 38.41L53 40.63L54 40.48L55 39.45L56 38.71L57 38.43L58 35.77L59 32.79L60 26.99L61 24.65L62 26.06L63 26.94L64 27.03L65 28.00L66 29.16L67 30.15L68 30.35L69 30.81L70 30.66L71 30.79L72 30.93L73 31.29L74 32.66L75 32.84L76 32.89L77 33.28L78 33.40L79 34.15L80 33.41L81 33.08L82 33.46L83 33.69L84 34.51L85 35.06L86 35.17L87 34.52L88 34.49L89 34.03L90 33.09L91 32.76L92 33.14L93 32.92L94 33.37L95 32.87L96 33.31L97 34.04L98 34.14L99 34.93L100 34.15L101 33.83L102 32.74L103 32.39L104 32.28L105 32.06L106 31.04L107 30.32L108 30.36L109 30.13L110 31.19L111 32.34L112 31.86L113 32.07L114 32.38L115 31.95L116 30.61L117 31.16L118 31.37L119 32.20L120 32.44L121 32.79L122 32.29L123 32.46L124 31.50L125 30.95L126 31.50L127 32.46L128 33.62L129 34.28L130 34.11L131 34.25L132 34.00L133 33.76L134 34.40L135 33.82L136 32.62L137 31.63L138 30.57L139 29.10L140 28.63L141 28.74L142 28.73L143 28.64L144 28.73L145 28.73L146 28.73L147 28.73L148 28.50L149 28.50L150 28.40L151 28.50L152 28.44L153 28.27L154 28.46L155 28.27L156 28.57L157 28.73L158 28.73L159 28.60L160 28.73L161 28.53L162 28.45L163 28.50L164 28.57L165 28.73L166 28.80L167 28.83L168 28.86L169 28.93L170 28.77L171 28.73L172 28.93L173 28.50L174 27.76L175 30.70L176 33.48L177 34.54L178 34.53L179 34.72L180 34.95L181 34.99L182 34.95L183 34.05L184 32.61L185 31.07L186 29.28L187 28.48L188 28.94L189 28.74L190 30.06L191 29.17L192 29.42L193 29.11L194 29.06L195 28.50L196 28.04L197 27.85L198 27.68L199 27.59L200 28.33"
+    },
+    "end": {
+      "state": {
+        "position": "SIR3-II / 高程伪色 · -22° 16°",
+        "view": "relief",
+        "mode": "true",
+        "scan": "true",
+        "lon": "-22°",
+        "lat": "16°",
+        "sun": "-38°",
+        "range": "1.25×"
+      },
+      "line": "85%",
+      "value": "相对起伏 4.42% R",
+      "path": "M0 29.37L1 29.42L2 29.53L3 29.56L4 29.42L5 29.27L6 29.19L7 28.46L8 27.68L9 27.86L10 28.54L11 28.52L12 28.49L13 28.13L14 28.31L15 27.85L16 28.04L17 28.50L18 28.62L19 28.62L20 28.90L21 28.73L22 28.73L23 28.54L24 28.78L25 28.51L26 28.30L27 28.04L28 28.17L29 28.04L30 27.81L31 27.81L32 27.81L33 27.58L34 26.67L35 25.73L36 27.37L37 28.72L38 29.43L39 30.46L40 30.97L41 31.54L42 31.51L43 31.33L44 31.61L45 30.88L46 30.98L47 29.48L48 25.52L49 25.85L50 26.25L51 26.23L52 26.43L53 26.10L54 26.19L55 25.98L56 25.96L57 25.97L58 25.83L59 25.76L60 26.13L61 26.40L62 26.47L63 26.43L64 26.65L65 26.43L66 26.50L67 26.66L68 26.65L69 26.46L70 26.89L71 26.89L72 27.06L73 26.91L74 27.04L75 26.88L76 26.88L77 27.09L78 27.01L79 26.94L80 27.11L81 27.12L82 26.97L83 27.12L84 27.32L85 27.17L86 26.62L87 26.39L88 28.19L89 28.76L90 28.55L91 28.39L92 28.27L93 28.95L94 29.67L95 30.49L96 31.78L97 30.95L98 31.44L99 30.80L100 29.76L101 29.46L102 28.27L103 30.36L104 28.17L105 27.87L106 28.91L107 29.77L108 28.47L109 28.07L110 27.17L111 27.26L112 26.94L113 27.77L114 27.85L115 27.88L116 28.06L117 28.40L118 28.32L119 28.65L120 28.27L121 28.27L122 28.33L123 28.34L124 28.59L125 28.50L126 28.50L127 28.03L128 28.00L129 28.98L130 30.78L131 31.77L132 32.11L133 32.15L134 32.41L135 32.19L136 32.13L137 31.58L138 31.34L139 30.04L140 28.77L141 26.54L142 26.57L143 26.66L144 26.61L145 26.19L146 26.13L147 26.61L148 26.87L149 28.36L150 31.07L151 35.90L152 36.66L153 36.48L154 36.48L155 35.84L156 35.27L157 34.27L158 33.91L159 34.52L160 36.71L161 41.56L162 41.38L163 42.87L164 42.69L165 42.41L166 40.52L167 37.99L168 35.12L169 34.80L170 33.50L171 32.73L172 32.13L173 32.06L174 32.13L175 31.54L176 30.98L177 30.22L178 29.36L179 27.60L180 25.81L181 22.69L182 22.08L183 22.33L184 22.42L185 22.86L186 23.27L187 23.42L188 24.69L189 24.92L190 24.74L191 24.09L192 25.21L193 26.65L194 26.50L195 27.75L196 28.07L197 28.52L198 28.72L199 29.86L200 29.53"
+    },
+    "recovered": {
+      "state": {
+        "position": "SIR3-II / 高程伪色 · -22° 16°",
+        "view": "relief",
+        "mode": "true",
+        "scan": "true",
+        "lon": "-22°",
+        "lat": "16°",
+        "sun": "-38°",
+        "range": "1.25×"
+      },
+      "line": "50%",
+      "value": "相对起伏 5.36% R",
+      "path": "M0 29.81L1 29.42L2 30.23L3 31.06L4 30.17L5 29.44L6 30.92L7 32.93L8 34.53L9 35.21L10 35.18L11 35.35L12 36.76L13 38.16L14 37.95L15 29.86L16 28.35L17 29.27L18 28.73L19 29.09L20 28.59L21 29.53L22 29.70L23 28.96L24 29.00L25 29.01L26 29.26L27 29.50L28 29.33L29 29.20L30 28.97L31 28.89L32 28.73L33 28.30L34 28.05L35 28.20L36 28.56L37 28.74L38 29.16L39 28.70L40 27.91L41 27.65L42 27.35L43 27.93L44 27.85L45 30.83L46 32.67L47 34.23L48 35.40L49 31.93L50 32.08L51 32.67L52 32.88L53 33.51L54 33.62L55 33.88L56 33.34L57 33.11L58 33.17L59 32.17L60 32.35L61 33.44L62 32.87L63 33.05L64 33.50L65 33.04L66 31.98L67 33.83L68 35.53L69 36.29L70 36.60L71 36.40L72 36.78L73 37.15L74 37.21L75 37.09L76 36.54L77 35.78L78 35.89L79 36.39L80 37.31L81 39.52L82 42.54L83 41.73L84 42.23L85 45.62L86 44.14L87 43.28L88 44.57L89 46.76L90 49.04L91 49.64L92 49.85L93 50.00L94 49.71L95 48.61L96 47.98L97 46.65L98 44.47L99 42.39L100 38.57L101 32.66L102 31.00L103 27.51L104 27.30L105 26.12L106 26.51L107 27.08L108 27.38L109 27.19L110 27.27L111 27.70L112 27.89L113 27.62L114 27.71L115 30.40L116 32.20L117 32.53L118 32.48L119 32.49L120 31.84L121 31.35L122 30.42L123 25.39L124 24.82L125 24.91L126 24.84L127 25.67L128 26.32L129 26.93L130 27.06L131 27.04L132 26.97L133 27.21L134 26.97L135 27.08L136 27.35L137 27.49L138 27.81L139 27.83L140 28.01L141 27.81L142 27.81L143 27.79L144 27.92L145 28.08L146 28.04L147 28.27L148 28.21L149 28.04L150 28.27L151 28.30L152 28.04L153 28.05L154 28.27L155 28.04L156 28.19L157 28.27L158 28.27L159 28.06L160 28.48L161 27.81L162 27.75L163 27.35L164 27.75L165 27.71L166 27.89L167 27.83L168 27.81L169 27.77L170 27.76L171 28.26L172 28.55L173 27.94L174 27.33L175 27.22L176 27.27L177 27.35L178 27.60L179 27.21L180 27.10L181 26.61L182 26.09L183 28.36L184 30.97L185 31.95L186 31.97L187 31.43L188 30.47L189 30.22L190 29.72L191 33.87L192 31.93L193 30.47L194 29.38L195 30.44L196 29.92L197 27.93L198 26.02L199 31.09L200 32.01"
+    },
+    "action": "高程预设开剖面，点横切位置，按 Home、End，再复位。"
+  },
+  "reset": {
+    "initial": {
+      "position": "SIR3-II / 模拟反射光 · -47° 20°",
+      "view": "arrival",
+      "mode": "false",
+      "scan": "false",
+      "lon": "-47°",
+      "lat": "20°",
+      "sun": "82°",
+      "range": "1.61×"
+    },
+    "again": {
+      "position": "SIR3-II / 模拟反射光 · -47° 20°",
+      "view": "arrival",
+      "mode": "false",
+      "scan": "false",
+      "lon": "-47°",
+      "lat": "20°",
+      "sun": "82°",
+      "range": "1.61×"
+    }
+  },
+  "completed": true,
+  "closed": true,
+  "ended": "2026-12-17T10:58:15.176Z",
+  "receiptProvenance": {
+    "originalReportSha256": "dc382b8b1846d56cadb0a648cb5b227a80c6a499274feb13a9cda6063680eede",
+    "scope": "Same receipt, excluding private process IDs and trial label. Measurements, route samples, inputs, capture and build identity unchanged."
+  }
+}

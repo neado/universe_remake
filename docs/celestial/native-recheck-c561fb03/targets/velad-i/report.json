@@ -1,0 +1,2606 @@
+{
+  "id": "velad-i",
+  "route": "atlas-orbit:velad-i",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "queue": {
+    "id": "velad-i",
+    "lane": "extreme",
+    "system": "vela-pulsar",
+    "state": "local_verified",
+    "routes": [
+      "atlas-orbit:velad-i"
+    ],
+    "local_evidence_builds": [
+      "9b5926b7e5fdbd6a991eeac18b412ec7ab8960058adf045f6b4f06b0239371e8"
+    ]
+  },
+  "kind": "flight-scene",
+  "scientificScope": "卫星及其地形为虚构；层理为程序生成的模拟色带，不是光谱或遥感实测。",
+  "sourceWiring": [
+    "src/main.js:2657-2659",
+    "src/scene.js:3000-3002,3015-3017",
+    "src/celestial-observers/_coordinatorAtlas6/sync.mjs",
+    "src/celestial-observers/_coordinatorAtlas6/identity.mjs",
+    "src/celestial-observers/velad-i/bridge.mjs",
+    "src/celestial-observers/velad-i/globe.mjs",
+    "src/celestial-observers/velad-i/model.mjs",
+    "src/celestial-observers/velad-i/controls.mjs"
+  ],
+  "viewport": {
+    "width": 1536,
+    "height": 864
+  },
+  "platform": "Linux",
+  "rendering": "Native offline flight scene; ANGLE/Vulkan SwiftShader WebGL software renderer (not a hardware-GPU Windows run).",
+  "clock": "natural; offline game; passive DOM reads & trusted key/pointer actions only; no app state, time, or RAF overrides",
+  "inputs": [
+    {
+      "t": 2277.6999999997206,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424.2900390625,
+        51.09000015258789
+      ]
+    },
+    {
+      "t": 2279,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424,
+        51
+      ]
+    },
+    {
+      "t": 3166.7999999998137,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417.5,
+        41
+      ]
+    },
+    {
+      "t": 3167.899999999907,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417,
+        41
+      ]
+    },
+    {
+      "t": 3335.6999999997206,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230.5
+      ]
+    },
+    {
+      "t": 3336.1999999997206,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230
+      ]
+    },
+    {
+      "t": 3362.899999999907,
+      "type": "keydown",
+      "code": "KeyV",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3364.899999999907,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "v",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3461.5,
+      "type": "keyup",
+      "code": "KeyV",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "v",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3463,
+      "type": "keydown",
+      "code": "KeyE",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "v",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3465.5,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "ve",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3477.399999999907,
+      "type": "keyup",
+      "code": "KeyE",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "ve",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3478.1999999997206,
+      "type": "keydown",
+      "code": "KeyL",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "ve",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3478.5999999996275,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "vel",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3484.399999999907,
+      "type": "keyup",
+      "code": "KeyL",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "vel",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3485.0999999996275,
+      "type": "keydown",
+      "code": "KeyA",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "vel",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3485.399999999907,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "vela",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3507.6999999997206,
+      "type": "keyup",
+      "code": "KeyA",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "vela",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3533.0999999996275,
+      "type": "keydown",
+      "code": "KeyC",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "vela",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3533.6999999997206,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "velac",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3545.2999999998137,
+      "type": "keyup",
+      "code": "KeyC",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "velac",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3546,
+      "type": "keydown",
+      "code": "Minus",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "velac",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3546.2999999998137,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "velac-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3574.1999999997206,
+      "type": "keyup",
+      "code": "Minus",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "velac-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3591.0999999996275,
+      "type": "keydown",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "velac-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3591.5999999996275,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "velac-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3608,
+      "type": "keyup",
+      "code": "KeyI",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "velac-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3714.1999999997206,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "Beacon IVela c · 磁极蓝冰环星 的卫星 · 船帆脉冲星",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390.5
+      ]
+    },
+    {
+      "t": 3714.6999999997206,
+      "type": "change",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "velac-i",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3715.399999999907,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "Beacon IVela c · 磁极蓝冰环星 的卫星 · 船帆脉冲星",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390
+      ]
+    },
+    {
+      "t": 12504.5,
+      "type": "keydown",
+      "code": "Digit4",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 12620.299999999814,
+      "type": "keyup",
+      "code": "Digit4",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 22133,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 22152.299999999814,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 31119.5,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Remnant IVela d · 遗迹尘云巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "velad-i"
+      },
+      "xy": [
+        1343,
+        459.260009765625
+      ]
+    },
+    {
+      "t": 31120.299999999814,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Remnant IVela d · 遗迹尘云巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "velad-i"
+      },
+      "xy": [
+        1343,
+        459
+      ]
+    },
+    {
+      "t": 69305.69999999972,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "低角度地形",
+      "value": "",
+      "data": {
+        "remnantBand": "relief"
+      },
+      "xy": [
+        232.99000549316406,
+        709.0999755859375
+      ]
+    },
+    {
+      "t": 69306.59999999963,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "低角度地形",
+      "value": "",
+      "data": {
+        "remnantBand": "relief"
+      },
+      "xy": [
+        232,
+        709
+      ]
+    },
+    {
+      "t": 83588.3999999999,
+      "type": "keydown",
+      "code": "KeyM",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "低角度地形",
+      "value": "",
+      "data": {
+        "remnantBand": "relief"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 83591.3999999999,
+      "type": "keyup",
+      "code": "KeyM",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "低角度地形",
+      "value": "",
+      "data": {
+        "remnantBand": "relief"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 99110.09999999963,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "低角度地形",
+      "value": "",
+      "data": {
+        "remnantBand": "relief"
+      },
+      "xy": [
+        232.99000549316406,
+        709.0999755859375
+      ]
+    },
+    {
+      "t": 99110.79999999981,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "低角度地形",
+      "value": "",
+      "data": {
+        "remnantBand": "relief"
+      },
+      "xy": [
+        232,
+        709
+      ]
+    },
+    {
+      "t": 113222.29999999981,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "撞击盆地",
+      "value": "",
+      "data": {
+        "remnantView": "basin"
+      },
+      "xy": [
+        232.99000549316406,
+        666.0999755859375
+      ]
+    },
+    {
+      "t": 113223.09999999963,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "撞击盆地",
+      "value": "",
+      "data": {
+        "remnantView": "basin"
+      },
+      "xy": [
+        232,
+        666
+      ]
+    },
+    {
+      "t": 128520.79999999981,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "自然色",
+      "value": "",
+      "data": {
+        "remnantBand": "natural"
+      },
+      "xy": [
+        142.32000732421875,
+        709.0999755859375
+      ]
+    },
+    {
+      "t": 128522.09999999963,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "自然色",
+      "value": "",
+      "data": {
+        "remnantBand": "natural"
+      },
+      "xy": [
+        142,
+        709
+      ]
+    },
+    {
+      "t": 143814.2999999998,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "层理假色",
+      "value": "",
+      "data": {
+        "remnantBand": "strata"
+      },
+      "xy": [
+        323.6499938964844,
+        709.0999755859375
+      ]
+    },
+    {
+      "t": 143815.19999999972,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "层理假色",
+      "value": "",
+      "data": {
+        "remnantBand": "strata"
+      },
+      "xy": [
+        323,
+        709
+      ]
+    },
+    {
+      "t": 158997,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "背面",
+      "value": "",
+      "data": {
+        "remnantView": "far"
+      },
+      "xy": [
+        323.6499938964844,
+        666.0999755859375
+      ]
+    },
+    {
+      "t": 158997.8999999999,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "背面",
+      "value": "",
+      "data": {
+        "remnantView": "far"
+      },
+      "xy": [
+        323,
+        666
+      ]
+    },
+    {
+      "t": 173405.09999999963,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "自然色",
+      "value": "",
+      "data": {
+        "remnantBand": "natural"
+      },
+      "xy": [
+        142.32000732421875,
+        709.0999755859375
+      ]
+    },
+    {
+      "t": 173406.19999999972,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "自然色",
+      "value": "",
+      "data": {
+        "remnantBand": "natural"
+      },
+      "xy": [
+        142,
+        709
+      ]
+    },
+    {
+      "t": 189444.3999999999,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "低角度地形",
+      "value": "",
+      "data": {
+        "remnantBand": "relief"
+      },
+      "xy": [
+        232.99000549316406,
+        709.0999755859375
+      ]
+    },
+    {
+      "t": 189445.2999999998,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "低角度地形",
+      "value": "",
+      "data": {
+        "remnantBand": "relief"
+      },
+      "xy": [
+        232,
+        709
+      ]
+    },
+    {
+      "t": 217993.7999999998,
+      "type": "keydown",
+      "code": "KeyW",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "低角度地形",
+      "value": "",
+      "data": {
+        "remnantBand": "relief"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 219192.69999999972,
+      "type": "keyup",
+      "code": "KeyW",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "低角度地形",
+      "value": "",
+      "data": {
+        "remnantBand": "relief"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 234349.3999999999,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "低角度地形",
+      "value": "",
+      "data": {
+        "remnantBand": "relief"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 234357.59999999963,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "低角度地形",
+      "value": "",
+      "data": {
+        "remnantBand": "relief"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 252864.19999999972,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Beacon IVela c · 磁极蓝冰环星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "velac-i"
+      },
+      "xy": [
+        1343,
+        350.57000732421875
+      ]
+    },
+    {
+      "t": 252864.8999999999,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Beacon IVela c · 磁极蓝冰环星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "velac-i"
+      },
+      "xy": [
+        1343,
+        350
+      ]
+    },
+    {
+      "t": 270933.7999999998,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "边缘柱量实验",
+      "value": "",
+      "data": {
+        "atlasObservation": "velac-i"
+      },
+      "xy": [
+        73,
+        744
+      ]
+    },
+    {
+      "t": 270934.5999999996,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "边缘柱量实验",
+      "value": "",
+      "data": {
+        "atlasObservation": "velac-i"
+      },
+      "xy": [
+        73,
+        744
+      ]
+    },
+    {
+      "t": 279703.5999999996,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "关闭",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "velac-i"
+      },
+      "xy": [
+        1160,
+        146
+      ]
+    },
+    {
+      "t": 279705.3999999999,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "关闭",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "velac-i"
+      },
+      "xy": [
+        1160,
+        146
+      ]
+    },
+    {
+      "t": 286828.5999999996,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "边缘柱量实验",
+      "value": "",
+      "data": {
+        "atlasObservation": "velac-i"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 286838.2999999998,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "边缘柱量实验",
+      "value": "",
+      "data": {
+        "atlasObservation": "velac-i"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 295066.1999999997,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Remnant IVela d · 遗迹尘云巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "velad-i"
+      },
+      "xy": [
+        1343,
+        459.260009765625
+      ]
+    },
+    {
+      "t": 295074.7999999998,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Remnant IVela d · 遗迹尘云巨星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "velad-i"
+      },
+      "xy": [
+        1343,
+        459
+      ]
+    },
+    {
+      "t": 329781.5,
+      "type": "keydown",
+      "code": "KeyX",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    太阳系猎户臂 · R",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 329928.3999999999,
+      "type": "keyup",
+      "code": "KeyX",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    太阳系猎户臂 · R",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "tag": "catalog",
+      "inline": [],
+      "hud": {
+        "text": "星图预设 · 轨道与行星环境为探索示意",
+        "speed": null,
+        "throttle": null,
+        "camera": "轨道与行星环境为探索示意"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "导航",
+      "t": 4661.5,
+      "location": "船帆座 · 脉冲星域 · Beacon I",
+      "grand": "抵近第一视角 · Beacon I",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/catalog.png",
+        "sha256": "60c948a62e53e3b2a0efc8fddfc6b3b07fbfc6b52ea23c6da9704725cdd2401a"
+      }
+    },
+    {
+      "tag": "neighbor-before",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "导航",
+      "t": 14242.799999999814,
+      "location": "Beacon I 超级近轨",
+      "grand": "抵近第一视角 · Beacon I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [
+        "velac-i"
+      ],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-before.png",
+        "sha256": "52175f65aabe603ea37cdfb21d58784bbe17a019de434db3456aaf46b185ec06"
+      }
+    },
+    {
+      "tag": "first-G",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "导航",
+      "t": 22605.299999999814,
+      "location": "Beacon I 超级近轨",
+      "grand": "抵近第一视角 · Beacon I",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [
+        "velac-i"
+      ],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-G.png",
+        "sha256": "00a0d7a8fa39485ef93604a1a6e9fea1bf287b22ab67d82681ed992ebff34ddd"
+      }
+    },
+    {
+      "tag": "first-orbit",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 39138.299999999814,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-orbit.png",
+        "sha256": "25f3f5814c7a26b87a1b38f9ba12bc980c6c947a676386fd8818043b0ed3d957"
+      }
+    },
+    {
+      "tag": "entry",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 52999.09999999963,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "natural",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 53441.69999999972,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "relief",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "低角度地形",
+      "t": 69579.5,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "strata",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "低角度地形",
+      "t": 83847.8999999999,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "A-restored",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "低角度地形",
+      "t": 99480.59999999963,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/A-restored.png",
+        "sha256": "c4507581200b14ec3c30bec244d4098e4c6b0f61c0142088db8ca5ac6dc9abcc"
+      }
+    },
+    {
+      "tag": "basin-low",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "撞击盆地",
+      "t": 113487.3999999999,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "basin-natural",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "自然色",
+      "t": 128794.5,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "basin-strata",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "层理假色",
+      "t": 144079.09999999963,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "far-strata",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "背面",
+      "t": 159246.7999999998,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "far-natural",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "自然色",
+      "t": 173666.3999999999,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "far-low",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "低角度地形",
+      "t": 189697.19999999972,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "pilot-before",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "低角度地形",
+      "t": 204114.69999999972,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/pilot-before.png",
+        "sha256": "a3e713511cd1b3ff8045adeee7e9024ac062159dfb562e29da917682109744c5"
+      }
+    },
+    {
+      "tag": "pilot-after",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 4% · 速度 1 · 第一视角 (V切追尾)",
+        "speed": 1,
+        "throttle": 4,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "低角度地形",
+      "t": 219446,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/pilot-after.png",
+        "sha256": "a51f17916e195015b77411c2eb892aa37e070a5ea3bb93285e38572945e9de8d"
+      }
+    },
+    {
+      "tag": "neighbor-G",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 4% · 速度 1 · 第一视角 (V切追尾)",
+        "speed": 1,
+        "throttle": 4,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "低角度地形",
+      "t": 236119.19999999972,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-G.png",
+        "sha256": "b07265af9523912a10ccaf8d25948687482eab61b338db7caf256aef4c7e44b8"
+      }
+    },
+    {
+      "tag": "neighbor-orbit",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 263482.5999999996,
+      "location": "Beacon I 超级近轨",
+      "grand": "抵近第一视角 · Beacon I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [
+        "velac-i"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-orbit.png",
+        "sha256": "ece4dc6d9a8801b4ee52a8debbdca3cfa1726854842e0577c7eae67fbefd3526"
+      }
+    },
+    {
+      "tag": "isolation",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "关闭",
+      "t": 271397.3999999999,
+      "location": "Beacon I 超级近轨",
+      "grand": "抵近第一视角 · Beacon I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [
+        "velac-i"
+      ],
+      "dialog": "velac-i",
+      "dialogTitle": "Beacon I · 边缘柱量实验",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "neighbor-instrument",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "关闭",
+      "t": 272605.6999999997,
+      "location": "Beacon I 超级近轨",
+      "grand": "抵近第一视角 · Beacon I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [
+        "velac-i"
+      ],
+      "dialog": "velac-i",
+      "dialogTitle": "Beacon I · 边缘柱量实验",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-instrument.png",
+        "sha256": "45ecd7742464494dc6937e6031a2c8ad62b6cea5d1115dc063239a4cd05e75a7"
+      }
+    },
+    {
+      "tag": "neighbor-close",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "边缘柱量实验",
+      "t": 280024.3999999999,
+      "location": "Beacon I 超级近轨",
+      "grand": "抵近第一视角 · Beacon I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [
+        "velac-i"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "velac-i",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-close.png",
+        "sha256": "c31f3e0ace94b6558503164c2ef9a0d8a236b7117eac4c992666c8b136643443"
+      }
+    },
+    {
+      "tag": "return-G",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "边缘柱量实验",
+      "t": 287360.5,
+      "location": "Beacon I 超级近轨",
+      "grand": "抵近第一视角 · Beacon I",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [
+        "velac-i"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "velac-i",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-G.png",
+        "sha256": "c9e285fc103c12d3e4a616021dd47e5c0dae5d7c80db6f9aef791d69b83a2274"
+      }
+    },
+    {
+      "tag": "return-orbit",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 302560.7999999998,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-orbit.png",
+        "sha256": "6857a323e90e6704dba70cd46f13832b2306838f3ba1e6a38506f25e10a40583"
+      }
+    },
+    {
+      "tag": "reopen",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 315259.2999999998,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reset",
+      "inline": [
+        "velad-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 315603.5,
+      "location": "Remnant I 超级近轨",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-c",
+      "moon": "velac-i",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/reset.png",
+        "sha256": "b2f739cf4435e432adc8e8d294cbb07e7a6fd0b0e43867454f571500bc4728fb"
+      }
+    },
+    {
+      "tag": "return-map",
+      "inline": [],
+      "hud": {
+        "text": "星图预设 · 轨道与行星环境为探索示意",
+        "speed": null,
+        "throttle": null,
+        "camera": "轨道与行星环境为探索示意"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 332610.5,
+      "location": "船帆座 · 脉冲星域 · Remnant I",
+      "grand": "抵近第一视角 · Remnant I",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "vela-d",
+      "moon": "velad-i",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-map.png",
+        "sha256": "24065b9aff6c03afaeee771c100a92e6d997df07cb1d61820070f900b071c671"
+      }
+    }
+  ],
+  "frames": [
+    {
+      "file": "frames/01-natural.png",
+      "sha256": "5527220c5eae37accf40ef94f4aa4666abebbf123392bff7ebf1c1978d0e68c0",
+      "caption": "断崖 · 自然色",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "natural",
+      "reading": {
+        "view": "rift",
+        "band": "natural",
+        "status": "模拟可见光反照率 · 虚构卫星"
+      }
+    },
+    {
+      "file": "frames/02-relief.png",
+      "sha256": "bebfc5390d221bd7037cf3514404d089c4f58440f521f9789f0888a61be5b96f",
+      "caption": "断崖 · 低角度地形",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "relief",
+      "reading": {
+        "view": "rift",
+        "band": "relief",
+        "status": "模型地形阴影；使用同一照明方向 · 虚构卫星"
+      }
+    },
+    {
+      "file": "frames/03-strata.png",
+      "sha256": "e8ec818a8d69b6db3fa3a42f6c92f14fad069ed4310f22f57d6c253dff54b0b0",
+      "caption": "断崖 · 层理假色",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "strata",
+      "reading": {
+        "view": "rift",
+        "band": "strata",
+        "status": "程序生成色带，不代表实测光谱 · 虚构卫星"
+      }
+    },
+    {
+      "file": "frames/04-basin-low.png",
+      "sha256": "8e4ba81fe33efe4d4786d52a28a50e4558e84f3723511001e612ba675d11c5ad",
+      "caption": "撞击盆地 · 低角度",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "basin-low",
+      "reading": {
+        "view": "basin",
+        "band": "relief",
+        "status": "模型地形阴影；使用同一照明方向 · 虚构卫星"
+      }
+    },
+    {
+      "file": "frames/05-basin-natural.png",
+      "sha256": "94fa3e25f5384153f52f53703fc04e96443a124e343d32fd1d9c3e5d28ff14f5",
+      "caption": "撞击盆地 · 自然色",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "basin-natural",
+      "reading": {
+        "view": "basin",
+        "band": "natural",
+        "status": "模拟可见光反照率 · 虚构卫星"
+      }
+    },
+    {
+      "file": "frames/06-basin-strata.png",
+      "sha256": "c538dc81d447a51cda07a8b640ac2b9819c9f1fa0c15d068917078931a54cbc0",
+      "caption": "撞击盆地 · 层理假色",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "basin-strata",
+      "reading": {
+        "view": "basin",
+        "band": "strata",
+        "status": "程序生成色带，不代表实测光谱 · 虚构卫星"
+      }
+    },
+    {
+      "file": "frames/07-far-strata.png",
+      "sha256": "47b76880c92b4e98b73a3f77f88cc5d1d1f429c79fccb0ffd71e52e578891eda",
+      "caption": "背面 · 层理假色",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "far-strata",
+      "reading": {
+        "view": "far",
+        "band": "strata",
+        "status": "程序生成色带，不代表实测光谱 · 虚构卫星"
+      }
+    },
+    {
+      "file": "frames/08-far-natural.png",
+      "sha256": "0f84974846ed64497f1407d03f66662ef87c1f2b5ee751d59c1b69e955b6b9a2",
+      "caption": "背面 · 自然色",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "far-natural",
+      "reading": {
+        "view": "far",
+        "band": "natural",
+        "status": "模拟可见光反照率 · 虚构卫星"
+      }
+    },
+    {
+      "file": "frames/09-far-low.png",
+      "sha256": "d584c3abf16bbb814e9612760f007ec31c172158c2e3999c0ec7f6eee4aef7c6",
+      "caption": "背面 · 低角度",
+      "route": "atlas-orbit:velad-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "far-low",
+      "reading": {
+        "view": "far",
+        "band": "relief",
+        "status": "模型地形阴影；使用同一照明方向 · 虚构卫星"
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+  "browser": "158.0.8127.0",
+  "matches": [
+    "Beacon I"
+  ],
+  "comparisons": [
+    {
+      "action": "断崖同一朝向：点击低角度地形，焦点留在观测模式按钮，按 M 切至层理假色。",
+      "channel": "main-renderer",
+      "before": "低角度地形",
+      "after": "层理假色",
+      "camera": {
+        "view": "rift",
+        "material": "uBand",
+        "focalArea": "断崖",
+        "spin": "pose locked",
+        "hud": {
+          "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+          "speed": 0,
+          "throttle": 0,
+          "camera": "第一视角 (V切追尾)"
+        }
+      },
+      "files": [
+        "frames/02-relief.png",
+        "frames/03-strata.png"
+      ],
+      "rect": [
+        840,
+        378,
+        175,
+        146
+      ],
+      "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+      "shaRGB": [
+        "411dd20d35d927ab74cf757893d9c09a0ee43c74a46cb9e5cfb21109caacb0bc",
+        "5d28f51e6c3113f6492e19016b71618e6760449a4d3395aab94b128d4d385331"
+      ],
+      "pixels": 25550,
+      "changedMaxChannelAtLeast8": 24609,
+      "rgbMAE": 44.68696673189824,
+      "maxChannelDifference": 154,
+      "meanLuma709": [
+        135.38715369080845,
+        105.12867394912037
+      ],
+      "meanLumaDelta": -30.258479741688074,
+      "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+    },
+    {
+      "action": "撞击盆地同机位：从自然色切换至层理假色。",
+      "channel": "main-renderer",
+      "before": "自然色",
+      "after": "层理假色",
+      "camera": {
+        "view": "basin",
+        "material": "uBand",
+        "focalArea": "撞击盆地",
+        "spin": "pose locked",
+        "hud": {
+          "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+          "speed": 0,
+          "throttle": 0,
+          "camera": "第一视角 (V切追尾)"
+        }
+      },
+      "files": [
+        "frames/05-basin-natural.png",
+        "frames/06-basin-strata.png"
+      ],
+      "rect": [
+        840,
+        378,
+        175,
+        146
+      ],
+      "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+      "shaRGB": [
+        "58466815a3f9c10148ebe47d8d2188fb647977ee1dda60732f5786fc738b335a",
+        "aaf3fae45db56e882df33b67a31b29d816f625ddd56be0ff9907815e38b0dc7d"
+      ],
+      "pixels": 25550,
+      "changedMaxChannelAtLeast8": 25228,
+      "rgbMAE": 26.293672537508154,
+      "maxChannelDifference": 149,
+      "meanLuma709": [
+        72.85663618004077,
+        64.70792005479323
+      ],
+      "meanLumaDelta": -8.148716125247523,
+      "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+    }
+  ],
+  "change": {
+    "action": "断崖同一朝向：点击低角度地形，焦点留在观测模式按钮，按 M 切至层理假色。",
+    "channel": "main-renderer",
+    "before": "低角度地形",
+    "after": "层理假色",
+    "camera": {
+      "view": "rift",
+      "material": "uBand",
+      "focalArea": "断崖",
+      "spin": "pose locked",
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      }
+    },
+    "files": [
+      "frames/02-relief.png",
+      "frames/03-strata.png"
+    ],
+    "rect": [
+      840,
+      378,
+      175,
+      146
+    ],
+    "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+    "shaRGB": [
+      "411dd20d35d927ab74cf757893d9c09a0ee43c74a46cb9e5cfb21109caacb0bc",
+      "5d28f51e6c3113f6492e19016b71618e6760449a4d3395aab94b128d4d385331"
+    ],
+    "pixels": 25550,
+    "changedMaxChannelAtLeast8": 24609,
+    "rgbMAE": 44.68696673189824,
+    "maxChannelDifference": 154,
+    "meanLuma709": [
+      135.38715369080845,
+      105.12867394912037
+    ],
+    "meanLumaDelta": -30.258479741688074,
+    "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+  },
+  "control": {
+    "file": "checks/A-restored.png",
+    "shaRGB": "411dd20d35d927ab74cf757893d9c09a0ee43c74a46cb9e5cfb21109caacb0bc",
+    "rgbMAE": 0
+  },
+  "pilot": {
+    "before": {
+      "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "speed": 0,
+      "throttle": 0,
+      "camera": "第一视角 (V切追尾)"
+    },
+    "after": {
+      "text": "超级巨无霸近轨 · 高度 132 km · 油门 4% · 速度 1 · 第一视角 (V切追尾)",
+      "speed": 1,
+      "throttle": 4,
+      "camera": "第一视角 (V切追尾)"
+    },
+    "speedDelta": 1,
+    "throttleDelta": 4
+  },
+  "reset": {
+    "initial": {
+      "view": "rift",
+      "band": "natural",
+      "status": "模拟可见光反照率 · 虚构卫星"
+    },
+    "again": {
+      "view": "rift",
+      "band": "natural",
+      "status": "模拟可见光反照率 · 虚构卫星"
+    }
+  },
+  "completed": true,
+  "closed": true,
+  "evidenceReview": {
+    "status": "first-pass-runtime-complete; independent offline evidence review complete; coordinator same-build live replay pending",
+    "staticReviewIsNotLiveReplay": true,
+    "frozenReady": {
+      "signal": "ATLAS-DOT-READY v2",
+      "state": "OPEN",
+      "branch": "atlas/development"
+    },
+    "originalReportSha256": "6562c1b4bfcceb19092cc477387e5a84bca52b8b518c112ba3b212328981b524",
+    "redaction": "Removed process and wall-clock host metadata, empty raw console, internal trial label and unrelated neighbor-reference hrefs. All captured PNGs, player input events, in-game samples, errors and warnings are unchanged apart from removal of said hrefs. Renderer description narrowed to the reviewed scene.",
+    "flightTakeover": "Trusted KeyW down/up with measured HUD speed and throttle changes; not a measured flight distance."
+  }
+}

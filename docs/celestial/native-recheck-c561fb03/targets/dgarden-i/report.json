@@ -1,0 +1,3204 @@
+{
+  "id": "dgarden-i",
+  "route": "atlas-orbit:dgarden-i",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "queue": {
+    "id": "dgarden-i",
+    "lane": "fictional-zones",
+    "system": "dyson-horizon",
+    "state": "local_verified",
+    "routes": [
+      "atlas-orbit:dgarden-i"
+    ],
+    "local_evidence_builds": [
+      "9b5926b7e5fdbd6a991eeac18b412ec7ab8960058adf045f6b4f06b0239371e8"
+    ]
+  },
+  "kind": "flight-scene",
+  "scientificScope": "虚构生态花园星的卫星；撞击峰、扇状喷出毯、斜照和伪色均为模型，不是真实高程或物质成分测量。",
+  "sourceWiring": [
+    "src/main.js:2657-2659",
+    "src/scene.js:3000-3002,3015-3017",
+    "src/celestial-observers/_coordinatorAtlas6/sync.mjs",
+    "src/celestial-observers/_coordinatorAtlas6/identity.mjs",
+    "src/celestial-observers/dgarden-i/bridge.mjs",
+    "src/celestial-observers/dgarden-i/observer.mjs",
+    "src/celestial-observers/dgarden-i/terrain.mjs"
+  ],
+  "viewport": {
+    "width": 1536,
+    "height": 864
+  },
+  "platform": "Linux",
+  "rendering": "Native offline flight scene; ANGLE/Vulkan SwiftShader WebGL software renderer (not a hardware-GPU Windows run).",
+  "clock": "natural; offline game; passive DOM reads & trusted key/pointer actions only; no app state, time, or RAF overrides",
+  "inputs": [
+    {
+      "t": 874.2999999998137,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424.2900390625,
+        51.09000015258789
+      ]
+    },
+    {
+      "t": 876.2000000001863,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "星图",
+      "value": "",
+      "data": {
+        "lc": "map"
+      },
+      "xy": [
+        1424,
+        51
+      ]
+    },
+    {
+      "t": 3657.899999999907,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417.5,
+        41
+      ]
+    },
+    {
+      "t": 3659.100000000093,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        1417,
+        41
+      ]
+    },
+    {
+      "t": 3776.2000000001863,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230.5
+      ]
+    },
+    {
+      "t": 3776.600000000093,
+      "type": "click",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        230
+      ]
+    },
+    {
+      "t": 3779.7000000001863,
+      "type": "keydown",
+      "code": "KeyD",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3781.100000000093,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "d",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3871.5,
+      "type": "keyup",
+      "code": "KeyD",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "d",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3888.899999999907,
+      "type": "keydown",
+      "code": "KeyY",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "d",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3889.5,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dy",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3932.5,
+      "type": "keyup",
+      "code": "KeyY",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dy",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3938.600000000093,
+      "type": "keydown",
+      "code": "KeyS",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dy",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3939.100000000093,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dys",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3947.600000000093,
+      "type": "keyup",
+      "code": "KeyS",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dys",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3948.2999999998137,
+      "type": "keydown",
+      "code": "KeyO",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dys",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3948.7000000001863,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyso",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3951.600000000093,
+      "type": "keyup",
+      "code": "KeyO",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyso",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3952.5,
+      "type": "keydown",
+      "code": "KeyN",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyso",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3952.7000000001863,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3958.600000000093,
+      "type": "keyup",
+      "code": "KeyN",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3971.2999999998137,
+      "type": "keydown",
+      "code": "Minus",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3971.899999999907,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 3988.600000000093,
+      "type": "keyup",
+      "code": "Minus",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4004.7000000001863,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4005.2000000001863,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-g",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4022,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-g",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4037.899999999907,
+      "type": "keydown",
+      "code": "KeyA",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-g",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4038.899999999907,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-ga",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4054.7000000001863,
+      "type": "keyup",
+      "code": "KeyA",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-ga",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4073.600000000093,
+      "type": "keydown",
+      "code": "KeyR",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-ga",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4074.100000000093,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-gar",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4090.7999999998137,
+      "type": "keyup",
+      "code": "KeyR",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-gar",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4106.399999999907,
+      "type": "keydown",
+      "code": "KeyD",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-gar",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4107,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-gard",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4111.600000000093,
+      "type": "keyup",
+      "code": "KeyD",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-gard",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4112.200000000186,
+      "type": "keydown",
+      "code": "KeyE",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-gard",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4112.700000000186,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-garde",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4116.5,
+      "type": "keyup",
+      "code": "KeyE",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-garde",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4117.100000000093,
+      "type": "keydown",
+      "code": "KeyN",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-garde",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4117.5,
+      "type": "input",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-garden",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4121.899999999907,
+      "type": "keyup",
+      "code": "KeyN",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-garden",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4190.799999999814,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "弧光生态花园星戴森阵列 · 行星",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390.5
+      ]
+    },
+    {
+      "t": 4191.600000000093,
+      "type": "change",
+      "trusted": true,
+      "id": "voyage-query",
+      "tag": "INPUT",
+      "cls": "",
+      "label": "搜索天体和尺度",
+      "value": "dyson-garden",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 4192.399999999907,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "弧光生态花园星戴森阵列 · 行星",
+      "value": "",
+      "data": {},
+      "xy": [
+        768,
+        390
+      ]
+    },
+    {
+      "t": 13112.299999999814,
+      "type": "keydown",
+      "code": "Digit4",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 13247,
+      "type": "keyup",
+      "code": "Digit4",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 22920.100000000093,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 22934.299999999814,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "voyage-open",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "导航",
+      "value": "",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 31780.799999999814,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Aurelia-D弧光生态花园星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "dgarden-i"
+      },
+      "xy": [
+        1343,
+        321.0199890136719
+      ]
+    },
+    {
+      "t": 31781.600000000093,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Aurelia-D弧光生态花园星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "dgarden-i"
+      },
+      "xy": [
+        1343,
+        321
+      ]
+    },
+    {
+      "t": 57341.5,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "白冠峰",
+      "value": "",
+      "data": {
+        "dgSite": "bright-crown"
+      },
+      "xy": [
+        74.31999969482422,
+        632.3499755859375
+      ]
+    },
+    {
+      "t": 57342.60000000009,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "白冠峰",
+      "value": "",
+      "data": {
+        "dgSite": "bright-crown"
+      },
+      "xy": [
+        74,
+        632
+      ]
+    },
+    {
+      "t": 57373.700000000186,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "scene",
+      "tag": "CANVAS",
+      "cls": "",
+      "label": "可交互的三维宇宙场景",
+      "data": {
+        "engine": "three.js r160"
+      },
+      "xy": [
+        913.046875,
+        420.375
+      ]
+    },
+    {
+      "t": 57418.60000000009,
+      "type": "click",
+      "trusted": true,
+      "id": "scene",
+      "tag": "CANVAS",
+      "cls": "",
+      "label": "可交互的三维宇宙场景",
+      "data": {
+        "engine": "three.js r160"
+      },
+      "xy": [
+        913,
+        420
+      ]
+    },
+    {
+      "t": 58130.10000000009,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "白冠峰",
+      "value": "",
+      "data": {
+        "dgSite": "bright-crown"
+      },
+      "xy": [
+        74.31999969482422,
+        632.3499755859375
+      ]
+    },
+    {
+      "t": 58130.89999999991,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "白冠峰",
+      "value": "",
+      "data": {
+        "dgSite": "bright-crown"
+      },
+      "xy": [
+        74,
+        632
+      ]
+    },
+    {
+      "t": 58909.700000000186,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "自然色",
+      "value": "",
+      "data": {
+        "dgMode": "natural"
+      },
+      "xy": [
+        74.31999969482422,
+        590.3499755859375
+      ]
+    },
+    {
+      "t": 58911,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "自然色",
+      "value": "",
+      "data": {
+        "dgMode": "natural"
+      },
+      "xy": [
+        74,
+        590
+      ]
+    },
+    {
+      "t": 67996.29999999981,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "白冠峰",
+      "value": "",
+      "data": {
+        "dgSite": "bright-crown"
+      },
+      "xy": [
+        74.31999969482422,
+        632.3499755859375
+      ]
+    },
+    {
+      "t": 67997.20000000019,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "白冠峰",
+      "value": "",
+      "data": {
+        "dgSite": "bright-crown"
+      },
+      "xy": [
+        74,
+        632
+      ]
+    },
+    {
+      "t": 68403.70000000019,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "斜照",
+      "value": "",
+      "data": {
+        "dgMode": "relief"
+      },
+      "xy": [
+        165.99000549316406,
+        590.3499755859375
+      ]
+    },
+    {
+      "t": 68404.5,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "斜照",
+      "value": "",
+      "data": {
+        "dgMode": "relief"
+      },
+      "xy": [
+        165,
+        590
+      ]
+    },
+    {
+      "t": 78099.70000000019,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "白冠峰",
+      "value": "",
+      "data": {
+        "dgSite": "bright-crown"
+      },
+      "xy": [
+        74.31999969482422,
+        632.3499755859375
+      ]
+    },
+    {
+      "t": 78100.79999999981,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "白冠峰",
+      "value": "",
+      "data": {
+        "dgSite": "bright-crown"
+      },
+      "xy": [
+        74,
+        632
+      ]
+    },
+    {
+      "t": 79016.79999999981,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "自然色",
+      "value": "",
+      "data": {
+        "dgMode": "natural"
+      },
+      "xy": [
+        74.31999969482422,
+        590.3499755859375
+      ]
+    },
+    {
+      "t": 79017.70000000019,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "自然色",
+      "value": "",
+      "data": {
+        "dgMode": "natural"
+      },
+      "xy": [
+        74,
+        590
+      ]
+    },
+    {
+      "t": 88421.5,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "斜照",
+      "value": "",
+      "data": {
+        "dgMode": "relief"
+      },
+      "xy": [
+        165.99000549316406,
+        590.3499755859375
+      ]
+    },
+    {
+      "t": 88422.6000000001,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "斜照",
+      "value": "",
+      "data": {
+        "dgMode": "relief"
+      },
+      "xy": [
+        165,
+        590
+      ]
+    },
+    {
+      "t": 88439.70000000019,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "scene",
+      "tag": "CANVAS",
+      "cls": "",
+      "label": "可交互的三维宇宙场景",
+      "data": {
+        "engine": "three.js r160"
+      },
+      "xy": [
+        914.84375,
+        420.546875
+      ]
+    },
+    {
+      "t": 88478.70000000019,
+      "type": "click",
+      "trusted": true,
+      "id": "scene",
+      "tag": "CANVAS",
+      "cls": "",
+      "label": "可交互的三维宇宙场景",
+      "data": {
+        "engine": "three.js r160"
+      },
+      "xy": [
+        914,
+        420
+      ]
+    },
+    {
+      "t": 89272.79999999981,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "白冠峰",
+      "value": "",
+      "data": {
+        "dgSite": "bright-crown"
+      },
+      "xy": [
+        74.31999969482422,
+        632.3499755859375
+      ]
+    },
+    {
+      "t": 89276.20000000019,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "白冠峰",
+      "value": "",
+      "data": {
+        "dgSite": "bright-crown"
+      },
+      "xy": [
+        74,
+        632
+      ]
+    },
+    {
+      "t": 90155.5,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "喷出物伪色",
+      "value": "",
+      "data": {
+        "dgMode": "ejecta"
+      },
+      "xy": [
+        257.6600036621094,
+        590.3499755859375
+      ]
+    },
+    {
+      "t": 90160.20000000019,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "喷出物伪色",
+      "value": "",
+      "data": {
+        "dgMode": "ejecta"
+      },
+      "xy": [
+        257,
+        590
+      ]
+    },
+    {
+      "t": 99165.70000000019,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "南侧重叠台地",
+      "value": "",
+      "data": {
+        "dgSite": "south-terrace"
+      },
+      "xy": [
+        165.99000549316406,
+        614.8400268554688
+      ]
+    },
+    {
+      "t": 99166.6000000001,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "南侧重叠台地",
+      "value": "",
+      "data": {
+        "dgSite": "south-terrace"
+      },
+      "xy": [
+        165,
+        614
+      ]
+    },
+    {
+      "t": 108505,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "斜照",
+      "value": "",
+      "data": {
+        "dgMode": "relief"
+      },
+      "xy": [
+        165.99000549316406,
+        572.8400268554688
+      ]
+    },
+    {
+      "t": 108505.8999999999,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "斜照",
+      "value": "",
+      "data": {
+        "dgMode": "relief"
+      },
+      "xy": [
+        165,
+        572
+      ]
+    },
+    {
+      "t": 108519,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "scene",
+      "tag": "CANVAS",
+      "cls": "",
+      "label": "可交互的三维宇宙场景",
+      "data": {
+        "engine": "three.js r160"
+      },
+      "xy": [
+        914.65625,
+        420.21875
+      ]
+    },
+    {
+      "t": 108524.70000000019,
+      "type": "click",
+      "trusted": true,
+      "id": "scene",
+      "tag": "CANVAS",
+      "cls": "",
+      "label": "可交互的三维宇宙场景",
+      "data": {
+        "engine": "three.js r160"
+      },
+      "xy": [
+        914,
+        420
+      ]
+    },
+    {
+      "t": 118100.3999999999,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "自然色",
+      "value": "",
+      "data": {
+        "dgMode": "natural"
+      },
+      "xy": [
+        74.31999969482422,
+        572.8400268554688
+      ]
+    },
+    {
+      "t": 118101.1000000001,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "自然色",
+      "value": "",
+      "data": {
+        "dgMode": "natural"
+      },
+      "xy": [
+        74,
+        572
+      ]
+    },
+    {
+      "t": 127404.79999999981,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "扇状喷出毯",
+      "value": "",
+      "data": {
+        "dgSite": "rayed-blanket"
+      },
+      "xy": [
+        257.6600036621094,
+        614.8400268554688
+      ]
+    },
+    {
+      "t": 127405.79999999981,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "扇状喷出毯",
+      "value": "",
+      "data": {
+        "dgSite": "rayed-blanket"
+      },
+      "xy": [
+        257,
+        614
+      ]
+    },
+    {
+      "t": 136480.2000000002,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "喷出物伪色",
+      "value": "",
+      "data": {
+        "dgMode": "ejecta"
+      },
+      "xy": [
+        257.6600036621094,
+        572.8400268554688
+      ]
+    },
+    {
+      "t": 136484.2000000002,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "喷出物伪色",
+      "value": "",
+      "data": {
+        "dgMode": "ejecta"
+      },
+      "xy": [
+        257,
+        572
+      ]
+    },
+    {
+      "t": 136521.2999999998,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "scene",
+      "tag": "CANVAS",
+      "cls": "",
+      "label": "可交互的三维宇宙场景",
+      "data": {
+        "engine": "three.js r160"
+      },
+      "xy": [
+        914.609375,
+        420.578125
+      ]
+    },
+    {
+      "t": 136541,
+      "type": "click",
+      "trusted": true,
+      "id": "scene",
+      "tag": "CANVAS",
+      "cls": "",
+      "label": "可交互的三维宇宙场景",
+      "data": {
+        "engine": "three.js r160"
+      },
+      "xy": [
+        914,
+        420
+      ]
+    },
+    {
+      "t": 154838.2000000002,
+      "type": "keydown",
+      "code": "KeyW",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    戴森外轨 · 寒冰中",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 156080.2000000002,
+      "type": "keyup",
+      "code": "KeyW",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    戴森外轨 · 寒冰中",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 165750.7999999998,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    戴森外轨 · 寒冰中",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 165825.7999999998,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    戴森外轨 · 寒冰中",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 175948.6000000001,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item",
+      "label": "弧光生态花园星类地行星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "dyson-garden"
+      },
+      "xy": [
+        1343,
+        275.1199951171875
+      ]
+    },
+    {
+      "t": 175949.2999999998,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item",
+      "label": "弧光生态花园星类地行星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "dyson-garden"
+      },
+      "xy": [
+        1343,
+        275
+      ]
+    },
+    {
+      "t": 189536.2000000002,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "花园星 · 红边对照",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-garden"
+      },
+      "xy": [
+        86.22000122070312,
+        744
+      ]
+    },
+    {
+      "t": 189537,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "花园星 · 红边对照",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-garden"
+      },
+      "xy": [
+        86,
+        744
+      ]
+    },
+    {
+      "t": 198577,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "关闭",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "dyson-garden"
+      },
+      "xy": [
+        1167,
+        191.1199951171875
+      ]
+    },
+    {
+      "t": 198578.3999999999,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "",
+      "label": "关闭",
+      "value": "",
+      "data": {
+        "atlasObservationClose": "dyson-garden"
+      },
+      "xy": [
+        1167,
+        191
+      ]
+    },
+    {
+      "t": 205641.6000000001,
+      "type": "keydown",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "花园星 · 红边对照",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-garden"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 205656,
+      "type": "keyup",
+      "code": "KeyG",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "atlas-observation-launch",
+      "label": "花园星 · 红边对照",
+      "value": "",
+      "data": {
+        "atlasObservation": "dyson-garden"
+      },
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 214774,
+      "type": "pointerdown",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Aurelia-D弧光生态花园星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "dgarden-i"
+      },
+      "xy": [
+        1343,
+        321.0199890136719
+      ]
+    },
+    {
+      "t": 214774.8999999999,
+      "type": "click",
+      "trusted": true,
+      "id": "",
+      "tag": "BUTTON",
+      "cls": "warp-target-item is-moon",
+      "label": "Aurelia-D弧光生态花园星 · 卫星跃迁近轨",
+      "value": "",
+      "data": {
+        "warpMode": "intra",
+        "warpId": "dgarden-i"
+      },
+      "xy": [
+        1343,
+        321
+      ]
+    },
+    {
+      "t": 235924.2000000002,
+      "type": "keydown",
+      "code": "KeyX",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    戴森外轨 · 寒冰中",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    },
+    {
+      "t": 236045.2000000002,
+      "type": "keyup",
+      "code": "KeyX",
+      "trusted": true,
+      "id": "",
+      "tag": "BODY",
+      "cls": "",
+      "label": "ATLAS DRIFT\n      正在初始化深空星图与行星地表引擎…\n    \n    \n    \n    \n    戴森外轨 · 寒冰中",
+      "data": {},
+      "xy": [
+        null,
+        null
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "tag": "catalog",
+      "inline": [],
+      "hud": {
+        "text": "星图预设 · 轨道与行星环境为探索示意",
+        "speed": null,
+        "throttle": null,
+        "camera": "轨道与行星环境为探索示意"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "导航",
+      "t": 4631.700000000186,
+      "location": "卡尔达肖夫 II · 戴森阵列 · 弧光生态花园星",
+      "grand": "抵近第一视角 · 弧光生态花园星",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/catalog.png",
+        "sha256": "a94a85327b15ce7994e52db2f633f2af7bd95bebaac8703da87e14dcfcccfda2"
+      }
+    },
+    {
+      "tag": "neighbor-before",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "导航",
+      "t": 14602.600000000093,
+      "location": "弧光生态花园星 超级近轨",
+      "grand": "抵近第一视角 · 弧光生态花园星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [
+        "dyson-garden"
+      ],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-before.png",
+        "sha256": "5e82a70c490abab01745a4e560f16d34e9efb354c7f4f60d4476e4a738c63ba4"
+      }
+    },
+    {
+      "tag": "first-G",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "导航",
+      "t": 23383.899999999907,
+      "location": "弧光生态花园星 超级近轨",
+      "grand": "抵近第一视角 · 弧光生态花园星",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [
+        "dyson-garden"
+      ],
+      "focus": "BUTTON#voyage-open.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-G.png",
+        "sha256": "c0e87b8322a242bd14638760b74016f56ca94e4a4190cbed5d9890a567da2978"
+      }
+    },
+    {
+      "tag": "first-orbit",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 39926.5,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/first-orbit.png",
+        "sha256": "4a938a2ef06b94a7ea7e8a3d1571b18159e1a39f8229ac9a0344f7e216675e70"
+      }
+    },
+    {
+      "tag": "entry",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 47009.60000000009,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "awaiting",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 47284.700000000186,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "crown-natural",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "自然色",
+      "t": 59137.39999999991,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "crown-relief",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "斜照",
+      "t": 68624.6000000001,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "A-restored",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "自然色",
+      "t": 79244.5,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/A-restored.png",
+        "sha256": "826886dc1c7e2752f619698b22ce695dd8082535449b541d72b25a2abfd9f8c9"
+      }
+    },
+    {
+      "tag": "crown-ejecta",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "喷出物伪色",
+      "t": 90378.6000000001,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "south-ejecta",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "南侧重叠台地",
+      "t": 99384.20000000019,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "south-relief",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 109178.1000000001,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "south-natural",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "自然色",
+      "t": 118313.29999999981,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "blanket-natural",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": true,
+      "focusControl": "扇状喷出毯",
+      "t": 127620.5,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BUTTON#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "blanket-ejecta",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 137082.2000000002,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "rendererCanvas": {
+        "size": [
+          1536,
+          864
+        ],
+        "display": [
+          0,
+          0,
+          1536,
+          864
+        ],
+        "connected": true
+      }
+    },
+    {
+      "tag": "pilot-before",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 146013.2999999998,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/pilot-before.png",
+        "sha256": "697070603d4e34708c0e85ccd4189eb2729efa08674e204ae10f6e4e1820204f"
+      }
+    },
+    {
+      "tag": "pilot-after",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 6% · 速度 1 · 第一视角 (V切追尾)",
+        "speed": 1,
+        "throttle": 6,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 156462,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/pilot-after.png",
+        "sha256": "6b3e7ab3c23109e12144eb6506dd4713eb4f00bda1476fbb067f60f754825ea3"
+      }
+    },
+    {
+      "tag": "neighbor-G",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 6% · 速度 1 · 第一视角 (V切追尾)",
+        "speed": 1,
+        "throttle": 6,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 166488.8999999999,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-G.png",
+        "sha256": "8a8d8e8bf20c8136c24015b1d3dc50f427e56ed7e46f0f6093d69c49670181a1"
+      }
+    },
+    {
+      "tag": "neighbor-orbit",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 183128.8999999999,
+      "location": "弧光生态花园星 超级近轨",
+      "grand": "抵近第一视角 · 弧光生态花园星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [
+        "dyson-garden"
+      ],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-orbit.png",
+        "sha256": "229ece97d0ce75e12f3eae78d50b476bc7bd92c6eaba7dbf0eb0b7f755ad7b1c"
+      }
+    },
+    {
+      "tag": "isolation",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "关闭",
+      "t": 190256.3999999999,
+      "location": "弧光生态花园星 超级近轨",
+      "grand": "抵近第一视角 · 弧光生态花园星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [
+        "dyson-garden"
+      ],
+      "dialog": "dyson-garden",
+      "dialogTitle": "两个波段，能证明有植物吗？",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "neighbor-instrument",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "关闭",
+      "t": 191465.1000000001,
+      "location": "弧光生态花园星 超级近轨",
+      "grand": "抵近第一视角 · 弧光生态花园星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [
+        "dyson-garden"
+      ],
+      "dialog": "dyson-garden",
+      "dialogTitle": "两个波段，能证明有植物吗？",
+      "focus": "BUTTON#.",
+      "focusInside": true,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-instrument.png",
+        "sha256": "8b37b05e1dfb4316f8c4e44e10fe84ae433893deeebeea3e333fcce27fb1d3b5"
+      }
+    },
+    {
+      "tag": "neighbor-close",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "花园星 · 红边对照",
+      "t": 198901.1000000001,
+      "location": "弧光生态花园星 超级近轨",
+      "grand": "抵近第一视角 · 弧光生态花园星",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [
+        "dyson-garden"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "dyson-garden",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/neighbor-close.png",
+        "sha256": "852b99b657f28d69f0922927a6e0fa81304710540a4ec3a6afc6c6c0905e6f8e"
+      }
+    },
+    {
+      "tag": "return-G",
+      "inline": [],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "花园星 · 红边对照",
+      "t": 206078.7000000002,
+      "location": "弧光生态花园星 超级近轨",
+      "grand": "抵近第一视角 · 弧光生态花园星",
+      "view": "orbit",
+      "warp": false,
+      "menu": true,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [
+        "dyson-garden"
+      ],
+      "focus": "BUTTON#.atlas-observation-launch",
+      "focusLaunch": "dyson-garden",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-G.png",
+        "sha256": "e3a940db94495cb3d6a6edb42f5e58a5a32e6e3a3868dc6d60ca3a0547862562"
+      }
+    },
+    {
+      "tag": "return-orbit",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 220950.5,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-orbit.png",
+        "sha256": "feab45d9a9954fd3ccf47ee03785347e63a4b9eaee7d83f4f54c4d3477a7123e"
+      }
+    },
+    {
+      "tag": "reopen",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 227229.7000000002,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ]
+    },
+    {
+      "tag": "reset",
+      "inline": [
+        "dgarden-i"
+      ],
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 227527.8999999999,
+      "location": "Aurelia-D 超级近轨",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "orbit",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/reset.png",
+        "sha256": "613a839b64f65966a5f99159762699ea9a828b4492a03217c3706ea4422b4e19"
+      }
+    },
+    {
+      "tag": "return-map",
+      "inline": [],
+      "hud": {
+        "text": "星图预设 · 轨道与行星环境为探索示意",
+        "speed": null,
+        "throttle": null,
+        "camera": "轨道与行星环境为探索示意"
+      },
+      "connected": true,
+      "focusInline": false,
+      "focusControl": "\n  \n    \n      \n      ATLAS DRIF",
+      "t": 236213.2999999998,
+      "location": "卡尔达肖夫 II · 戴森阵列 · Aurelia-D",
+      "grand": "抵近第一视角 · Aurelia-D",
+      "view": "solar",
+      "warp": false,
+      "menu": false,
+      "settings": false,
+      "parent": "dyson-garden",
+      "moon": "dgarden-i",
+      "launches": [],
+      "focus": "BODY#.",
+      "focusInside": false,
+      "size": [
+        1536,
+        864,
+        1
+      ],
+      "capture": {
+        "file": "checks/return-map.png",
+        "sha256": "25d8899f7b697f0f9afd42225c2296872f5debaddee9b9f98e7b8fde2aafeb78"
+      }
+    }
+  ],
+  "frames": [
+    {
+      "file": "frames/01-awaiting.png",
+      "sha256": "a6c1b2e454656040fa99cd0dfc7f88836d130f744358c9fa283d4eeffd9f9bed",
+      "caption": "自然色 · 尚未选区",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "awaiting",
+      "reading": {
+        "site": null,
+        "mode": "natural",
+        "status": "0/4 · 下一项：白冠峰 / 自然色",
+        "reticle": false
+      }
+    },
+    {
+      "file": "frames/02-crown-natural.png",
+      "sha256": "d35c0512e237787cc529121eb50bdf46376486f04157a67bc065479aac3b0c44",
+      "caption": "白冠峰 · 自然色 1/4",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "crown-natural",
+      "reading": {
+        "site": "bright-crown",
+        "mode": "natural",
+        "status": "1/4 · 下一项：白冠峰 / 斜照",
+        "reticle": true
+      }
+    },
+    {
+      "file": "frames/03-crown-relief.png",
+      "sha256": "0ccdb53acba349af0e54c2e8c9f3331d435611ecd3d34e45a8f0d8f76650da4d",
+      "caption": "白冠峰 · 同区斜照",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "crown-relief",
+      "reading": {
+        "site": "bright-crown",
+        "mode": "relief",
+        "status": "1/4 · 下一项：白冠峰 / 斜照",
+        "reticle": true
+      }
+    },
+    {
+      "file": "frames/04-crown-ejecta.png",
+      "sha256": "5cddbeaedf2c7af17fe3f5b3c250918845e44bc691b0d951faed4ddf999e6145",
+      "caption": "白冠峰 · 喷出物伪色 2/4",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "crown-ejecta",
+      "reading": {
+        "site": "bright-crown",
+        "mode": "ejecta",
+        "status": "2/4 · 下一项：南侧重叠台地 / 斜照",
+        "reticle": true
+      }
+    },
+    {
+      "file": "frames/05-south-ejecta.png",
+      "sha256": "38e9023e994e5b6b8ad29c8a158d894932fc482b6a337348256e5fc1ceb4faea",
+      "caption": "南台地 · 喷出物伪色",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "south-ejecta",
+      "reading": {
+        "site": "south-terrace",
+        "mode": "ejecta",
+        "status": "2/4 · 下一项：南侧重叠台地 / 斜照",
+        "reticle": true
+      }
+    },
+    {
+      "file": "frames/06-south-relief.png",
+      "sha256": "4e603152a93176884555171a6507d8c31fdaf4e362093b19878f1b91c56e3cbd",
+      "caption": "南台地 · 斜照 3/4",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "south-relief",
+      "reading": {
+        "site": "south-terrace",
+        "mode": "relief",
+        "status": "3/4 · 下一项：扇状喷出毯 / 喷出物伪色",
+        "reticle": true
+      }
+    },
+    {
+      "file": "frames/07-south-natural.png",
+      "sha256": "c21f7d1c7560b4a87720ab38517f1f12eac0e74b591afa4725c49d1222b6b3e9",
+      "caption": "南台地 · 自然色",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "south-natural",
+      "reading": {
+        "site": "south-terrace",
+        "mode": "natural",
+        "status": "3/4 · 下一项：扇状喷出毯 / 喷出物伪色",
+        "reticle": true
+      }
+    },
+    {
+      "file": "frames/08-blanket-natural.png",
+      "sha256": "5535102acb6bbf5f1b50a1749e97cc0c54444e64ca0f28fb33602643baa12398",
+      "caption": "扇状喷出毯 · 自然色",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "blanket-natural",
+      "reading": {
+        "site": "rayed-blanket",
+        "mode": "natural",
+        "status": "3/4 · 下一项：扇状喷出毯 / 喷出物伪色",
+        "reticle": true
+      }
+    },
+    {
+      "file": "frames/09-blanket-ejecta.png",
+      "sha256": "cfd7b05e9bce41725318017a0a41a5c118667b649b939cfcd57743cb62f055b3",
+      "caption": "扇状喷出毯 · 伪色 4/4",
+      "route": "atlas-orbit:dgarden-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "blanket-ejecta",
+      "reading": {
+        "site": "rayed-blanket",
+        "mode": "ejecta",
+        "status": "4/4 · 本次观测完成",
+        "reticle": true
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+  "browser": "158.0.8127.0",
+  "matches": [
+    "弧光生态花园星",
+    "Aurelia-D"
+  ],
+  "terrainHits": [
+    {
+      "n": 1,
+      "x": 913.046875,
+      "y": 420.375,
+      "site": "bright-crown",
+      "mode": "natural",
+      "status": "1/4 · 下一项：白冠峰 / 斜照"
+    },
+    {
+      "n": 2,
+      "x": 914.84375,
+      "y": 420.546875,
+      "site": "bright-crown",
+      "mode": "relief",
+      "status": "2/4 · 下一项：南侧重叠台地 / 斜照"
+    },
+    {
+      "n": 3,
+      "x": 914.65625,
+      "y": 420.21875,
+      "site": "south-terrace",
+      "mode": "relief",
+      "status": "3/4 · 下一项：扇状喷出毯 / 喷出物伪色"
+    },
+    {
+      "n": 4,
+      "x": 914.609375,
+      "y": 420.578125,
+      "site": "rayed-blanket",
+      "mode": "ejecta",
+      "status": "4/4 · 本次观测完成"
+    }
+  ],
+  "alignment": [
+    {
+      "label": "A",
+      "x": 913.125,
+      "y": 420.390625,
+      "deltaPx": 0
+    },
+    {
+      "label": "B",
+      "x": 913.125,
+      "y": 420.390625,
+      "deltaPx": 0
+    },
+    {
+      "label": "restore",
+      "x": 913.125,
+      "y": 420.390625,
+      "deltaPx": 0
+    },
+    {
+      "label": "C",
+      "x": 913.125,
+      "y": 420.390625,
+      "deltaPx": 0
+    }
+  ],
+  "comparisons": [
+    {
+      "action": "白冠峰对准后，自然色切至斜照，比较虚线圈上方的同一地貌。",
+      "channel": "main-renderer",
+      "before": "自然色",
+      "after": "斜照",
+      "camera": {
+        "view": "bright-crown",
+        "material": "uMode + uLight",
+        "focalArea": "白冠峰",
+        "spin": "native slow spin; A–B–A control",
+        "hud": {
+          "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+          "speed": 0,
+          "throttle": 0,
+          "camera": "第一视角 (V切追尾)"
+        }
+      },
+      "files": [
+        "frames/02-crown-natural.png",
+        "frames/03-crown-relief.png"
+      ],
+      "rect": [
+        811,
+        295,
+        204,
+        100
+      ],
+      "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+      "shaRGB": [
+        "7026fa01863bd46fe33059d09531db3f9ed28999d1eab2ee1ca0773cb6ed5878",
+        "8ce7f61515883423dd8b628b28954ec162b4ced14c211023c19a6cf9ee1b9c72"
+      ],
+      "pixels": 20400,
+      "changedMaxChannelAtLeast8": 20010,
+      "rgbMAE": 61.011192810457516,
+      "maxChannelDifference": 206,
+      "meanLuma709": [
+        157.54584031371942,
+        98.23325898038803
+      ],
+      "meanLumaDelta": -59.3125813333314,
+      "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+    },
+    {
+      "action": "同一白冠峰机位：由自然色切至喷出物伪色，保持选区。",
+      "channel": "main-renderer",
+      "before": "自然色",
+      "after": "喷出物伪色",
+      "camera": {
+        "view": "bright-crown",
+        "material": "uMode",
+        "focalArea": "白冠峰",
+        "spin": "native slow spin",
+        "hud": {
+          "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+          "speed": 0,
+          "throttle": 0,
+          "camera": "第一视角 (V切追尾)"
+        }
+      },
+      "files": [
+        "frames/02-crown-natural.png",
+        "frames/04-crown-ejecta.png"
+      ],
+      "rect": [
+        811,
+        295,
+        204,
+        100
+      ],
+      "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+      "shaRGB": [
+        "7026fa01863bd46fe33059d09531db3f9ed28999d1eab2ee1ca0773cb6ed5878",
+        "4d74c84ae0fdc5b26fac64d76cbf215587141b32c9b88bff60cf8d7282c3d40d"
+      ],
+      "pixels": 20400,
+      "changedMaxChannelAtLeast8": 20400,
+      "rgbMAE": 29.774738562091503,
+      "maxChannelDifference": 109,
+      "meanLuma709": [
+        157.54584031371942,
+        145.60193449019545
+      ],
+      "meanLumaDelta": -11.943905823523997,
+      "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+    }
+  ],
+  "change": {
+    "action": "白冠峰对准后，自然色切至斜照，比较虚线圈上方的同一地貌。",
+    "channel": "main-renderer",
+    "before": "自然色",
+    "after": "斜照",
+    "camera": {
+      "view": "bright-crown",
+      "material": "uMode + uLight",
+      "focalArea": "白冠峰",
+      "spin": "native slow spin; A–B–A control",
+      "hud": {
+        "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+        "speed": 0,
+        "throttle": 0,
+        "camera": "第一视角 (V切追尾)"
+      }
+    },
+    "files": [
+      "frames/02-crown-natural.png",
+      "frames/03-crown-relief.png"
+    ],
+    "rect": [
+      811,
+      295,
+      204,
+      100
+    ],
+    "rectOrder": "x,y,width,height in the original 1536x864 viewport, top left; target renderer only; excludes controls",
+    "shaRGB": [
+      "7026fa01863bd46fe33059d09531db3f9ed28999d1eab2ee1ca0773cb6ed5878",
+      "8ce7f61515883423dd8b628b28954ec162b4ced14c211023c19a6cf9ee1b9c72"
+    ],
+    "pixels": 20400,
+    "changedMaxChannelAtLeast8": 20010,
+    "rgbMAE": 61.011192810457516,
+    "maxChannelDifference": 206,
+    "meanLuma709": [
+      157.54584031371942,
+      98.23325898038803
+    ],
+    "meanLumaDelta": -59.3125813333314,
+    "measurementUnits": "pixel coordinates, 8-bit RGB MAE and Y709 weighted luma; threshold max channel delta >= 8"
+  },
+  "control": {
+    "file": "checks/A-restored.png",
+    "shaRGB": "7026fa01863bd46fe33059d09531db3f9ed28999d1eab2ee1ca0773cb6ed5878",
+    "rgbMAE": 0
+  },
+  "pilot": {
+    "before": {
+      "text": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)",
+      "speed": 0,
+      "throttle": 0,
+      "camera": "第一视角 (V切追尾)"
+    },
+    "after": {
+      "text": "超级巨无霸近轨 · 高度 132 km · 油门 6% · 速度 1 · 第一视角 (V切追尾)",
+      "speed": 1,
+      "throttle": 6,
+      "camera": "第一视角 (V切追尾)"
+    },
+    "speedDelta": 1,
+    "throttleDelta": 6
+  },
+  "reset": {
+    "initial": {
+      "site": null,
+      "mode": "natural",
+      "status": "0/4 · 下一项：白冠峰 / 自然色",
+      "reticle": false
+    },
+    "again": {
+      "site": null,
+      "mode": "natural",
+      "status": "0/4 · 下一项：白冠峰 / 自然色",
+      "reticle": false
+    }
+  },
+  "completed": true,
+  "closed": true,
+  "evidenceReview": {
+    "status": "first-pass-runtime-complete; independent offline evidence review complete; coordinator same-build live replay pending",
+    "staticReviewIsNotLiveReplay": true,
+    "frozenReady": {
+      "signal": "ATLAS-DOT-READY v2",
+      "state": "OPEN",
+      "branch": "atlas/development"
+    },
+    "originalReportSha256": "619976546154f208e708e96b1cc7d5a9c6e7c919ebd69d99bb4256504381d434",
+    "redaction": "Removed process and wall-clock host metadata, empty raw console, internal trial label and unrelated neighbor-reference hrefs. All captured PNGs, player input events, in-game samples, errors and warnings are unchanged apart from removal of said hrefs. Renderer description narrowed to the reviewed scene.",
+    "flightTakeover": "Trusted KeyW down/up with measured HUD speed and throttle changes; not a measured flight distance."
+  }
+}

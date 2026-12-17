@@ -1,0 +1,486 @@
+{
+  "id": "sir3-ii",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a",
+    "explore/atlas-explore.html": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+  },
+  "trial": "independent-technical-replay",
+  "kind": "native-instrument",
+  "frames": 12,
+  "units": "Top-left raw viewport x,y,w,h. Mean absolute per RGB channel and Rec.709 luma on 0–255. Δ = after minus before.",
+  "status": "Local cloud technical replay only; coordinator decision and remote release NOT inferred.",
+  "originalManifest": "8f41955dcb71c77a92c848a600c94445a1a8220defeacec3ff0014bc503aca27",
+  "manifest": "0f9f89e87c8000fbb2065885fb1aa1c3c6c3394c97204ac0c3318724b6066194",
+  "report": "f6924ad2a06159705d387076509571dc361e7a674d863ef128cf8d72f4b46790",
+  "primary": {
+    "files": [
+      "technical-replay/frames/04-crosslight.png",
+      "technical-replay/frames/05-grazing.png"
+    ],
+    "rect": [
+      670,
+      300,
+      276,
+      248
+    ],
+    "shaRGB": [
+      "daccc157882f9245341cf312ad1dc6ed05ffd6628575ac1a740b1030b8d119c5",
+      "4d8e895e7de0fe52e4b83acae8b389de2f2bc801bb444d551d9a7d3e44ac3a99"
+    ],
+    "rgbMAE": 41.65928393330216,
+    "meanLuma709": [
+      29.221023769869095,
+      46.55947929230949
+    ],
+    "meanLumaDelta": 17.338455522440395,
+    "changedMaxChannelAtLeast8": 52789
+  },
+  "baselinePair": {
+    "files": [
+      "technical-replay/frames/02-disk.png",
+      "technical-replay/frames/03-disk-relief.png"
+    ],
+    "rect": [
+      670,
+      300,
+      276,
+      248
+    ],
+    "shaRGB": [
+      "da5d1cc43e7407cb3c1d31551b3b8fafb469cdb897bbb050b8f2bca2cebec68b",
+      "34e9cf7883716c019ec827ce00f6aac919402beaa6503286624e3b0d78a8abe0"
+    ],
+    "rgbMAE": 48.81429211469534,
+    "meanLuma709": [
+      119.13110211839644,
+      137.3327929230949
+    ],
+    "meanLumaDelta": 18.20169080469846,
+    "changedMaxChannelAtLeast8": 68215
+  },
+  "baselineReverse": {
+    "files": [
+      "technical-replay/frames/03-disk-relief.png",
+      "technical-replay/checks/reverse.png"
+    ],
+    "rect": [
+      670,
+      300,
+      276,
+      248
+    ],
+    "shaRGB": [
+      "34e9cf7883716c019ec827ce00f6aac919402beaa6503286624e3b0d78a8abe0",
+      "da5d1cc43e7407cb3c1d31551b3b8fafb469cdb897bbb050b8f2bca2cebec68b"
+    ],
+    "rgbMAE": 48.81429211469534,
+    "meanLuma709": [
+      137.3327929230949,
+      119.13110211839644
+    ],
+    "meanLumaDelta": -18.20169080469846,
+    "changedMaxChannelAtLeast8": 68215
+  },
+  "baselineRecovery": {
+    "files": [
+      "technical-replay/frames/02-disk.png",
+      "technical-replay/checks/reverse.png"
+    ],
+    "rect": [
+      670,
+      300,
+      276,
+      248
+    ],
+    "shaRGB": [
+      "da5d1cc43e7407cb3c1d31551b3b8fafb469cdb897bbb050b8f2bca2cebec68b",
+      "da5d1cc43e7407cb3c1d31551b3b8fafb469cdb897bbb050b8f2bca2cebec68b"
+    ],
+    "rgbMAE": 0.0,
+    "meanLuma709": [
+      119.13110211839644,
+      119.13110211839644
+    ],
+    "meanLumaDelta": 0.0,
+    "changedMaxChannelAtLeast8": 0
+  },
+  "reopenRecovery": {
+    "files": [
+      "technical-replay/frames/01-arrival.png",
+      "technical-replay/checks/reset.png"
+    ],
+    "rect": [
+      670,
+      300,
+      276,
+      248
+    ],
+    "shaRGB": [
+      "7b94c61bdee62d8f0be2b0ca72a32adae582deaa3b3fa04b313080fcdd9ea671",
+      "7b94c61bdee62d8f0be2b0ca72a32adae582deaa3b3fa04b313080fcdd9ea671"
+    ],
+    "rgbMAE": 0.0,
+    "meanLuma709": [
+      111.74234268057504,
+      111.74234268057504
+    ],
+    "meanLumaDelta": 0.0,
+    "changedMaxChannelAtLeast8": 0
+  },
+  "innerCore": {
+    "files": [
+      "technical-replay/frames/02-disk.png",
+      "technical-replay/frames/03-disk-relief.png"
+    ],
+    "rect": [
+      724,
+      368,
+      151,
+      105
+    ],
+    "shaRGB": [
+      "cb4ed8b67223e8f68b2995df5a111a70733c00702e6f67e33bb2f09bd428ac99",
+      "2401798e09a6c6d2eb91b8d7658fed45b12e61d1675945321e4ebda33245b4c5"
+    ],
+    "rgbMAE": 52.36520550825187,
+    "meanLuma709": [
+      135.64848090823085,
+      148.52766138126773
+    ],
+    "meanLumaDelta": 12.879180473036882,
+    "changedMaxChannelAtLeast8": 15854
+  },
+  "oldVsReplay": [
+    {
+      "files": [
+        "frames/02-disk.png",
+        "technical-replay/frames/02-disk.png"
+      ],
+      "rect": [
+        670,
+        300,
+        276,
+        248
+      ],
+      "shaRGB": [
+        "da5d1cc43e7407cb3c1d31551b3b8fafb469cdb897bbb050b8f2bca2cebec68b",
+        "da5d1cc43e7407cb3c1d31551b3b8fafb469cdb897bbb050b8f2bca2cebec68b"
+      ],
+      "rgbMAE": 0.0,
+      "meanLuma709": [
+        119.13110211839644,
+        119.13110211839644
+      ],
+      "meanLumaDelta": 0.0,
+      "changedMaxChannelAtLeast8": 0
+    },
+    {
+      "files": [
+        "frames/03-disk-relief.png",
+        "technical-replay/frames/03-disk-relief.png"
+      ],
+      "rect": [
+        670,
+        300,
+        276,
+        248
+      ],
+      "shaRGB": [
+        "34e9cf7883716c019ec827ce00f6aac919402beaa6503286624e3b0d78a8abe0",
+        "34e9cf7883716c019ec827ce00f6aac919402beaa6503286624e3b0d78a8abe0"
+      ],
+      "rgbMAE": 0.0,
+      "meanLuma709": [
+        137.3327929230949,
+        137.3327929230949
+      ],
+      "meanLumaDelta": 0.0,
+      "changedMaxChannelAtLeast8": 0
+    }
+  ],
+  "opposedLight": {
+    "forward": {
+      "files": [
+        "technical-replay/frames/04-crosslight.png",
+        "technical-replay/frames/05-grazing.png"
+      ],
+      "rect": [
+        670,
+        300,
+        276,
+        248
+      ],
+      "shaRGB": [
+        "daccc157882f9245341cf312ad1dc6ed05ffd6628575ac1a740b1030b8d119c5",
+        "4d8e895e7de0fe52e4b83acae8b389de2f2bc801bb444d551d9a7d3e44ac3a99"
+      ],
+      "rgbMAE": 41.65928393330216,
+      "meanLuma709": [
+        29.221023769869095,
+        46.55947929230949
+      ],
+      "meanLumaDelta": 17.338455522440395,
+      "changedMaxChannelAtLeast8": 52789
+    },
+    "reverse": {
+      "files": [
+        "technical-replay/frames/05-grazing.png",
+        "technical-replay/checks/light-return.png"
+      ],
+      "rect": [
+        670,
+        300,
+        276,
+        248
+      ],
+      "shaRGB": [
+        "4d8e895e7de0fe52e4b83acae8b389de2f2bc801bb444d551d9a7d3e44ac3a99",
+        "daccc157882f9245341cf312ad1dc6ed05ffd6628575ac1a740b1030b8d119c5"
+      ],
+      "rgbMAE": 41.65928393330216,
+      "meanLuma709": [
+        46.55947929230949,
+        29.221023769869095
+      ],
+      "meanLumaDelta": -17.338455522440395,
+      "changedMaxChannelAtLeast8": 52789
+    },
+    "restored": {
+      "files": [
+        "technical-replay/frames/04-crosslight.png",
+        "technical-replay/checks/light-return.png"
+      ],
+      "rect": [
+        670,
+        300,
+        276,
+        248
+      ],
+      "shaRGB": [
+        "daccc157882f9245341cf312ad1dc6ed05ffd6628575ac1a740b1030b8d119c5",
+        "daccc157882f9245341cf312ad1dc6ed05ffd6628575ac1a740b1030b8d119c5"
+      ],
+      "rgbMAE": 0.0,
+      "meanLuma709": [
+        29.221023769869095,
+        29.221023769869095
+      ],
+      "meanLumaDelta": 0.0,
+      "changedMaxChannelAtLeast8": 0
+    },
+    "core": {
+      "files": [
+        "technical-replay/frames/04-crosslight.png",
+        "technical-replay/frames/05-grazing.png"
+      ],
+      "rect": [
+        724,
+        368,
+        151,
+        105
+      ],
+      "shaRGB": [
+        "5adb8c1be3d7a41ca9844dbe7a31ccd8db3ae5061ae9a9c47236414da45240fb",
+        "6361a6671f401ab8c5f73eed86452ad9ce5958963adebfa8cdef504a9ac678b1"
+      ],
+      "rgbMAE": 46.08470514033428,
+      "meanLuma709": [
+        32.48486439608956,
+        49.14713705455692
+      ],
+      "meanLumaDelta": 16.66227265846736,
+      "changedMaxChannelAtLeast8": 13161
+    },
+    "oldVsReplay": [
+      {
+        "files": [
+          "frames/05-crosslight.png",
+          "technical-replay/frames/04-crosslight.png"
+        ],
+        "rect": [
+          670,
+          300,
+          276,
+          248
+        ],
+        "shaRGB": [
+          "daccc157882f9245341cf312ad1dc6ed05ffd6628575ac1a740b1030b8d119c5",
+          "daccc157882f9245341cf312ad1dc6ed05ffd6628575ac1a740b1030b8d119c5"
+        ],
+        "rgbMAE": 0.0,
+        "meanLuma709": [
+          29.221023769869095,
+          29.221023769869095
+        ],
+        "meanLumaDelta": 0.0,
+        "changedMaxChannelAtLeast8": 0
+      },
+      {
+        "files": [
+          "frames/04-grazing.png",
+          "technical-replay/frames/05-grazing.png"
+        ],
+        "rect": [
+          670,
+          300,
+          276,
+          248
+        ],
+        "shaRGB": [
+          "4d8e895e7de0fe52e4b83acae8b389de2f2bc801bb444d551d9a7d3e44ac3a99",
+          "4d8e895e7de0fe52e4b83acae8b389de2f2bc801bb444d551d9a7d3e44ac3a99"
+        ],
+        "rgbMAE": 0.0,
+        "meanLuma709": [
+          46.55947929230949,
+          46.55947929230949
+        ],
+        "meanLumaDelta": 0.0,
+        "changedMaxChannelAtLeast8": 0
+      }
+    ]
+  },
+  "displayedLightDeltaDegrees": -162,
+  "transect": {
+    "samples": [
+      {
+        "line": 50,
+        "readoutPctR": 5.36,
+        "pathRangePctR": 5.357446808510638,
+        "points": 201,
+        "pathSHA256": "b8c22ac9a6cdc55445e4edb173e45b4814aa01ccd63b4bf43486b59d1b2a503d"
+      },
+      {
+        "line": 15,
+        "readoutPctR": 3.5,
+        "pathRangePctR": 3.5042553191489363,
+        "points": 201,
+        "pathSHA256": "d83916b9d47b275aaabd9ea3825940e6d3f2e0727fd7b3f158afb656c0f74df9"
+      },
+      {
+        "line": 85,
+        "readoutPctR": 4.42,
+        "pathRangePctR": 4.423404255319149,
+        "points": 201,
+        "pathSHA256": "0f951ffa6c818f27bb17d63ce88e8369b24d1b7de20b57abeff7c6e14d4eb181"
+      },
+      {
+        "line": 50,
+        "readoutPctR": 5.36,
+        "pathRangePctR": 5.357446808510638,
+        "points": 201,
+        "pathSHA256": "b8c22ac9a6cdc55445e4edb173e45b4814aa01ccd63b4bf43486b59d1b2a503d"
+      }
+    ],
+    "delta50to85_pctR": -0.94,
+    "graph": [
+      {
+        "files": [
+          "technical-replay/frames/10-scan-centre.png",
+          "technical-replay/frames/11-scan-home.png"
+        ],
+        "rect": [
+          72,
+          270,
+          295,
+          39
+        ],
+        "shaRGB": [
+          "312e27086a4fe2e41a0f0db9b3036927e1b62ba47637dbe75f914359731f303f",
+          "44103e7fa9e373ed38b92485159e4b4b34a0e4b12bde413cec5037441183597b"
+        ],
+        "rgbMAE": 9.591134289439374,
+        "meanLuma709": [
+          24.977855958279008,
+          25.067167840069533
+        ],
+        "meanLumaDelta": 0.0893118817905254,
+        "changedMaxChannelAtLeast8": 1134
+      },
+      {
+        "files": [
+          "technical-replay/frames/11-scan-home.png",
+          "technical-replay/frames/12-scan-end.png"
+        ],
+        "rect": [
+          72,
+          270,
+          295,
+          39
+        ],
+        "shaRGB": [
+          "44103e7fa9e373ed38b92485159e4b4b34a0e4b12bde413cec5037441183597b",
+          "6ed7a5c686ed4439ea52d1d27223944baf1f89c3069053303e315df4438cc387"
+        ],
+        "rgbMAE": 10.791192235260032,
+        "meanLuma709": [
+          25.067167840069533,
+          24.961618600608432
+        ],
+        "meanLumaDelta": -0.10554923946110151,
+        "changedMaxChannelAtLeast8": 1236
+      },
+      {
+        "files": [
+          "technical-replay/frames/12-scan-end.png",
+          "technical-replay/checks/scan-return.png"
+        ],
+        "rect": [
+          72,
+          270,
+          295,
+          39
+        ],
+        "shaRGB": [
+          "6ed7a5c686ed4439ea52d1d27223944baf1f89c3069053303e315df4438cc387",
+          "312e27086a4fe2e41a0f0db9b3036927e1b62ba47637dbe75f914359731f303f"
+        ],
+        "rgbMAE": 10.304215558452846,
+        "meanLuma709": [
+          24.961618600608432,
+          24.977855958279008
+        ],
+        "meanLumaDelta": 0.016237357670576102,
+        "changedMaxChannelAtLeast8": 1181
+      }
+    ],
+    "restored": {
+      "files": [
+        "technical-replay/frames/10-scan-centre.png",
+        "technical-replay/checks/scan-return.png"
+      ],
+      "rect": [
+        72,
+        270,
+        295,
+        39
+      ],
+      "shaRGB": [
+        "312e27086a4fe2e41a0f0db9b3036927e1b62ba47637dbe75f914359731f303f",
+        "312e27086a4fe2e41a0f0db9b3036927e1b62ba47637dbe75f914359731f303f"
+      ],
+      "rgbMAE": 0.0,
+      "meanLuma709": [
+        24.977855958279008,
+        24.977855958279008
+      ],
+      "meanLumaDelta": 0.0,
+      "changedMaxChannelAtLeast8": 0
+    },
+    "files": [
+      "technical-replay/frames/10-scan-centre.png",
+      "technical-replay/frames/11-scan-home.png",
+      "technical-replay/frames/12-scan-end.png",
+      "technical-replay/checks/scan-return.png"
+    ]
+  },
+  "provenance": {
+    "originalTechnicalResultSha256": "9e0ec722ed56d01d5843ed3ac4a9be5decd9efba874757bd1be76a0cd16896f6",
+    "originalFirstManifestSha256": "ca23b8eba21a3bd30115835d241aae0b0b6d9b768b9d660fa87930953a954997",
+    "originalReplayManifestSha256": "8eb8c77f23c7c2e7b518c36516e064489bb8a70523c73cf53c2267e8dd90d716",
+    "originalReplayReportSha256": "dc382b8b1846d56cadb0a648cb5b227a80c6a499274feb13a9cda6063680eede",
+    "notes": "Paths now relative to the package; manifest and report digests reflect the redactions. Numeric measurements unchanged."
+  }
+}

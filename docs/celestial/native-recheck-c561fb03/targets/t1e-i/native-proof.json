@@ -1,0 +1,252 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "t1e-i",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "routes": {
+    "atlas-orbit:t1e-i": {
+      "kind": "native-instrument",
+      "entry": "首页 → 主图谱 → 航行搜索 t1g-i → 4 近轨 → G 点选 t1e-i → 点击「Eos · 盆地观测 · 虚构」",
+      "exit": "Esc 回近轨；G 往返重开后点「返回近轨」；X 返回系统图，选中 t1e-i，抵近第一视角 · Eos〔虚构〕",
+      "reset": "G → t1g-i → 开合相邻仪器 → G → t1e-i，重开后与初始完全一致：{\"view\":\"image\",\"title\":\"晨昏双环\",\"engine\":\"mesh\",\"longitude\":\"13°\",\"zoom\":\"1.30×\",\"light\":\"-73°\",\"percent\":\"34%\"}",
+      "neighbor": "t1g-i 近轨可见入口 t1g-i；打开对应仪器「Glacies · 裂隙观测 · 虚构」，未遗留 t1e-i 对话框。",
+      "focus": "初开 CANVAS#.，重开 CANVAS#.，Esc 和返回按钮均将焦点归还 t1e-i 入口。",
+      "report": {
+        "file": "report.json",
+        "sha256": "8683694b42b406b90cd9e0e56bc5df0454a0b44a76f888cab4c9170ac45dafae"
+      },
+      "change": {
+        "action": "目视：点击光向滑杆，按 End；保持经度与倍率，比较相同星面的光向读数与阴影。",
+        "channel": "instrument-renderer",
+        "before": "-73°",
+        "after": "145°"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-image.png",
+      "sha256": "f2e8767e1512602b1a48d1e03f76bbf5f59a06ebc42bf0d8df5ff6b08f868ac5",
+      "caption": "目视 · 光向 -73°",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "image",
+      "reading": {
+        "view": "image",
+        "title": "晨昏双环",
+        "engine": "mesh",
+        "longitude": "13°",
+        "zoom": "1.30×",
+        "light": "-73°",
+        "percent": "34%"
+      }
+    },
+    {
+      "file": "frames/02-light.png",
+      "sha256": "192df70d27e1fb917a4d9bcab37161e131a4dfeaef53309d345184321dfd6060",
+      "caption": "同机位 · 光向 145°",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "light",
+      "reading": {
+        "view": "image",
+        "title": "晨昏双环",
+        "engine": "mesh",
+        "longitude": "13°",
+        "zoom": "1.30×",
+        "light": "145°",
+        "percent": "34%"
+      }
+    },
+    {
+      "file": "frames/03-flyby.png",
+      "sha256": "c660c90bf41f95b669b8e832e7aede7fb9e8b0634e23a9517769402ac2e839cb",
+      "caption": "越过鞍部 · 1°",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "flyby",
+      "reading": {
+        "view": "flyby",
+        "title": "越过鞍部",
+        "engine": "mesh",
+        "longitude": "1°",
+        "zoom": "2.05×",
+        "light": "-78°",
+        "percent": "34%"
+      }
+    },
+    {
+      "file": "frames/04-relief.png",
+      "sha256": "a7d2e6f796ec39478514bbfb0f162c39f1100e64781b8809e8173a4c7674b2ef",
+      "caption": "盆地高程 · 1°",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "relief",
+      "reading": {
+        "view": "relief",
+        "title": "盆地高程",
+        "engine": "mesh",
+        "longitude": "1°",
+        "zoom": "2.05×",
+        "light": "-78°",
+        "percent": "34%"
+      }
+    },
+    {
+      "file": "frames/05-sun.png",
+      "sha256": "8e993448bb6749f9d215668390dc6aa01b0c97e967add5aed8955ed1a85e9bd3",
+      "caption": "岩壁与背光坡 · 1°",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "sun",
+      "reading": {
+        "view": "sun",
+        "title": "岩壁与背光坡",
+        "engine": "mesh",
+        "longitude": "1°",
+        "zoom": "2.05×",
+        "light": "-78°",
+        "percent": "34%"
+      }
+    },
+    {
+      "file": "frames/06-map.png",
+      "sha256": "1641e0394436c0b113f18938c65de6865e0c34ebeb0cf279c62d72541be4c005",
+      "caption": "南部双沟 · 1°",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "map",
+      "reading": {
+        "view": "map",
+        "title": "南部双沟",
+        "engine": "map",
+        "longitude": "1°",
+        "zoom": "2.05×",
+        "light": "-78°",
+        "percent": "34%"
+      }
+    },
+    {
+      "file": "frames/07-orbit.png",
+      "sha256": "97611eb8223bd77db1c95d4d2cb3e1239d6c2ac832306778ccde6c4d41e68fb9",
+      "caption": "试算半径 · 34% 希尔半径",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "orbit",
+      "reading": {
+        "view": "orbit",
+        "title": "引力的边界",
+        "engine": "diagram",
+        "longitude": "1°",
+        "zoom": "2.05×",
+        "light": "-78°",
+        "percent": "34%",
+        "stats": "29,376 km · 16.7 h · 参考外缘以内"
+      }
+    },
+    {
+      "file": "frames/08-orbit-end.png",
+      "sha256": "57046dca27e666b828b80e1e311237b04202173c987a0e3349407fbb77d480aa",
+      "caption": "试算半径 · 65% 希尔半径",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "orbit-end",
+      "reading": {
+        "view": "orbit",
+        "title": "引力的边界",
+        "engine": "diagram",
+        "longitude": "1°",
+        "zoom": "2.05×",
+        "light": "-78°",
+        "percent": "65%",
+        "stats": "56,159 km · 44.2 h · 超出参考外缘"
+      }
+    },
+    {
+      "file": "frames/09-orbit-home.png",
+      "sha256": "66f8e5275fbae588f777ae3e768b89c767b021f0f69a2f3eb67bfaf0732ca11a",
+      "caption": "试算半径 · 25% 希尔半径",
+      "route": "atlas-orbit:t1e-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "orbit-home",
+      "reading": {
+        "view": "orbit",
+        "title": "引力的边界",
+        "engine": "diagram",
+        "longitude": "1°",
+        "zoom": "2.05×",
+        "light": "-78°",
+        "percent": "25%",
+        "stats": "21,600 km · 10.5 h · 参考外缘以内"
+      }
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "e1a35f012970dcf2881250bc8748f7d5658e15f4d1885c7fa493dff3ec8d7f55"
+  }
+}

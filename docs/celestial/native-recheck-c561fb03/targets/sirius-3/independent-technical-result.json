@@ -1,0 +1,246 @@
+{
+  "source": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "viewport": [
+    1536,
+    864
+  ],
+  "type": "Cloud independent technical re-run; not remote coordinator signoff",
+  "route": "atlas-orbit:sirius-3",
+  "channel": "instrument-renderer",
+  "n_frames": 9,
+  "n_inputs": 65,
+  "all_trusted": true,
+  "errors": [],
+  "warnings": [],
+  "tests": {
+    "ring_side_17_to_neg17": {
+      "roi_xywh": [
+        1160,
+        270,
+        140,
+        307
+      ],
+      "mae_8bit": 56.04735535908174,
+      "changed_rgb_at_least8": 38767,
+      "mean_Y709": [
+        62.449553987901346,
+        7.523764550953931
+      ],
+      "delta_Y709": -54.92578943694741,
+      "before_rgb_sha": "e53411365f88f89b3382de3ad6d40db4c6c4fbc1c4b1ec2991843a2ec723d5e8",
+      "after_rgb_sha": "14c913645a15f1f5c3a86fef4c54a3e80e9f05954e4c9e94922e519ab94d048a",
+      "before_file_sha": "7d1aefd6b4657459a4cbf4d57c2257ba87c11721b846cf30c27db48f0f86a0a0",
+      "after_file_sha": "cd8d4b3ca2022d25e6f73f3bc0f0ecb24c2c1b1db0f9ac353d92d816506d59c5"
+    },
+    "ring_side_neg17_to_17": {
+      "roi_xywh": [
+        1160,
+        270,
+        140,
+        307
+      ],
+      "mae_8bit": 56.04735535908174,
+      "changed_rgb_at_least8": 38767,
+      "mean_Y709": [
+        7.523764550953931,
+        62.449553987901346
+      ],
+      "delta_Y709": 54.92578943694741,
+      "before_rgb_sha": "14c913645a15f1f5c3a86fef4c54a3e80e9f05954e4c9e94922e519ab94d048a",
+      "after_rgb_sha": "e53411365f88f89b3382de3ad6d40db4c6c4fbc1c4b1ec2991843a2ec723d5e8",
+      "before_file_sha": "cd8d4b3ca2022d25e6f73f3bc0f0ecb24c2c1b1db0f9ac353d92d816506d59c5",
+      "after_file_sha": "d66f99503550c2152f68554b15d4f32a536f82755713863a5434986a5f86d38e"
+    },
+    "ring_side_north_recovery": {
+      "roi_xywh": [
+        1160,
+        270,
+        140,
+        307
+      ],
+      "mae_8bit": 0.0,
+      "changed_rgb_at_least8": 0,
+      "mean_Y709": [
+        62.449553987901346,
+        62.449553987901346
+      ],
+      "delta_Y709": 0.0,
+      "before_rgb_sha": "e53411365f88f89b3382de3ad6d40db4c6c4fbc1c4b1ec2991843a2ec723d5e8",
+      "after_rgb_sha": "e53411365f88f89b3382de3ad6d40db4c6c4fbc1c4b1ec2991843a2ec723d5e8",
+      "before_file_sha": "7d1aefd6b4657459a4cbf4d57c2257ba87c11721b846cf30c27db48f0f86a0a0",
+      "after_file_sha": "d66f99503550c2152f68554b15d4f32a536f82755713863a5434986a5f86d38e"
+    },
+    "ring_side_original_north_to_replay": {
+      "roi_xywh": [
+        1160,
+        270,
+        140,
+        307
+      ],
+      "mae_8bit": 0.0,
+      "changed_rgb_at_least8": 0,
+      "mean_Y709": [
+        62.449553987901346,
+        62.449553987901346
+      ],
+      "delta_Y709": 0.0,
+      "before_rgb_sha": "e53411365f88f89b3382de3ad6d40db4c6c4fbc1c4b1ec2991843a2ec723d5e8",
+      "after_rgb_sha": "e53411365f88f89b3382de3ad6d40db4c6c4fbc1c4b1ec2991843a2ec723d5e8",
+      "before_file_sha": "7d1aefd6b4657459a4cbf4d57c2257ba87c11721b846cf30c27db48f0f86a0a0",
+      "after_file_sha": "7d1aefd6b4657459a4cbf4d57c2257ba87c11721b846cf30c27db48f0f86a0a0"
+    },
+    "ring_side_original_south_to_replay": {
+      "roi_xywh": [
+        1160,
+        270,
+        140,
+        307
+      ],
+      "mae_8bit": 0.0,
+      "changed_rgb_at_least8": 0,
+      "mean_Y709": [
+        7.523764550953931,
+        7.523764550953931
+      ],
+      "delta_Y709": 0.0,
+      "before_rgb_sha": "14c913645a15f1f5c3a86fef4c54a3e80e9f05954e4c9e94922e519ab94d048a",
+      "after_rgb_sha": "14c913645a15f1f5c3a86fef4c54a3e80e9f05954e4c9e94922e519ab94d048a",
+      "before_file_sha": "cd8d4b3ca2022d25e6f73f3bc0f0ecb24c2c1b1db0f9ac353d92d816506d59c5",
+      "after_file_sha": "cd8d4b3ca2022d25e6f73f3bc0f0ecb24c2c1b1db0f9ac353d92d816506d59c5"
+    },
+    "ring_side_g_reopen_reset": {
+      "roi_xywh": [
+        1160,
+        270,
+        140,
+        307
+      ],
+      "mae_8bit": 0.0,
+      "changed_rgb_at_least8": 0,
+      "mean_Y709": [
+        62.449553987901346,
+        62.449553987901346
+      ],
+      "delta_Y709": 0.0,
+      "before_rgb_sha": "e53411365f88f89b3382de3ad6d40db4c6c4fbc1c4b1ec2991843a2ec723d5e8",
+      "after_rgb_sha": "e53411365f88f89b3382de3ad6d40db4c6c4fbc1c4b1ec2991843a2ec723d5e8",
+      "before_file_sha": "7d1aefd6b4657459a4cbf4d57c2257ba87c11721b846cf30c27db48f0f86a0a0",
+      "after_file_sha": "7d1aefd6b4657459a4cbf4d57c2257ba87c11721b846cf30c27db48f0f86a0a0"
+    },
+    "original_field_17_to_neg17": {
+      "roi_xywh": [
+        1020,
+        225,
+        320,
+        418
+      ],
+      "mae_8bit": 41.85371561004785,
+      "changed_rgb_at_least8": 118557,
+      "mean_Y709": [
+        45.23176791417463,
+        13.204812067882774
+      ],
+      "delta_Y709": -32.026955846291855,
+      "before_rgb_sha": "8aa05f50a8592053dba4083b5b3b4f1de404ec0e8707a31be5b851d07f803582",
+      "after_rgb_sha": "639f76ae5ec84b3964de6955671ff63ccc3bb83fee5d8f718c24e54c09636b41",
+      "before_file_sha": "7d1aefd6b4657459a4cbf4d57c2257ba87c11721b846cf30c27db48f0f86a0a0",
+      "after_file_sha": "cd8d4b3ca2022d25e6f73f3bc0f0ecb24c2c1b1db0f9ac353d92d816506d59c5"
+    },
+    "original_field_neg17_to_17": {
+      "roi_xywh": [
+        1020,
+        225,
+        320,
+        418
+      ],
+      "mae_8bit": 41.85371561004785,
+      "changed_rgb_at_least8": 118557,
+      "mean_Y709": [
+        13.204812067882774,
+        45.23176791417463
+      ],
+      "delta_Y709": 32.026955846291855,
+      "before_rgb_sha": "639f76ae5ec84b3964de6955671ff63ccc3bb83fee5d8f718c24e54c09636b41",
+      "after_rgb_sha": "8aa05f50a8592053dba4083b5b3b4f1de404ec0e8707a31be5b851d07f803582",
+      "before_file_sha": "cd8d4b3ca2022d25e6f73f3bc0f0ecb24c2c1b1db0f9ac353d92d816506d59c5",
+      "after_file_sha": "d66f99503550c2152f68554b15d4f32a536f82755713863a5434986a5f86d38e"
+    },
+    "original_field_north_recovery": {
+      "roi_xywh": [
+        1020,
+        225,
+        320,
+        418
+      ],
+      "mae_8bit": 0.0,
+      "changed_rgb_at_least8": 0,
+      "mean_Y709": [
+        45.23176791417463,
+        45.23176791417463
+      ],
+      "delta_Y709": 0.0,
+      "before_rgb_sha": "8aa05f50a8592053dba4083b5b3b4f1de404ec0e8707a31be5b851d07f803582",
+      "after_rgb_sha": "8aa05f50a8592053dba4083b5b3b4f1de404ec0e8707a31be5b851d07f803582",
+      "before_file_sha": "7d1aefd6b4657459a4cbf4d57c2257ba87c11721b846cf30c27db48f0f86a0a0",
+      "after_file_sha": "d66f99503550c2152f68554b15d4f32a536f82755713863a5434986a5f86d38e"
+    },
+    "original_field_original_north_to_replay": {
+      "roi_xywh": [
+        1020,
+        225,
+        320,
+        418
+      ],
+      "mae_8bit": 0.0,
+      "changed_rgb_at_least8": 0,
+      "mean_Y709": [
+        45.23176791417463,
+        45.23176791417463
+      ],
+      "delta_Y709": 0.0,
+      "before_rgb_sha": "8aa05f50a8592053dba4083b5b3b4f1de404ec0e8707a31be5b851d07f803582",
+      "after_rgb_sha": "8aa05f50a8592053dba4083b5b3b4f1de404ec0e8707a31be5b851d07f803582",
+      "before_file_sha": "7d1aefd6b4657459a4cbf4d57c2257ba87c11721b846cf30c27db48f0f86a0a0",
+      "after_file_sha": "7d1aefd6b4657459a4cbf4d57c2257ba87c11721b846cf30c27db48f0f86a0a0"
+    },
+    "original_field_original_south_to_replay": {
+      "roi_xywh": [
+        1020,
+        225,
+        320,
+        418
+      ],
+      "mae_8bit": 0.0,
+      "changed_rgb_at_least8": 0,
+      "mean_Y709": [
+        13.204812067882774,
+        13.204812067882774
+      ],
+      "delta_Y709": 0.0,
+      "before_rgb_sha": "639f76ae5ec84b3964de6955671ff63ccc3bb83fee5d8f718c24e54c09636b41",
+      "after_rgb_sha": "639f76ae5ec84b3964de6955671ff63ccc3bb83fee5d8f718c24e54c09636b41",
+      "before_file_sha": "cd8d4b3ca2022d25e6f73f3bc0f0ecb24c2c1b1db0f9ac353d92d816506d59c5",
+      "after_file_sha": "cd8d4b3ca2022d25e6f73f3bc0f0ecb24c2c1b1db0f9ac353d92d816506d59c5"
+    },
+    "original_field_g_reopen_reset": {
+      "roi_xywh": [
+        1020,
+        225,
+        320,
+        418
+      ],
+      "mae_8bit": 0.0,
+      "changed_rgb_at_least8": 0,
+      "mean_Y709": [
+        45.23176791417463,
+        45.23176791417463
+      ],
+      "delta_Y709": 0.0,
+      "before_rgb_sha": "8aa05f50a8592053dba4083b5b3b4f1de404ec0e8707a31be5b851d07f803582",
+      "after_rgb_sha": "8aa05f50a8592053dba4083b5b3b4f1de404ec0e8707a31be5b851d07f803582",
+      "before_file_sha": "7d1aefd6b4657459a4cbf4d57c2257ba87c11721b846cf30c27db48f0f86a0a0",
+      "after_file_sha": "7d1aefd6b4657459a4cbf4d57c2257ba87c11721b846cf30c27db48f0f86a0a0"
+    }
+  }
+}

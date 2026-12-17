@@ -1,0 +1,252 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "sirius-2",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "routes": {
+    "atlas-orbit:sirius-2": {
+      "kind": "native-instrument",
+      "entry": "首页 → 主图谱 → 航行搜索 sirius-3 → 4 近轨 → G 点选 sirius-2 → 点击「Sirius II · 风成峡谷 · 虚构」",
+      "exit": "Esc 回近轨；G 往返重开后点「返回近轨」；X 返回系统图，选中 sirius-2，抵近第一视角 · Sirius II · 虚构炽漠岩星",
+      "reset": "G → sirius-3 → 开合相邻仪器 → G → sirius-2，重开后与初始完全一致：{\"camera\":\"LON -1° · LAT 6°\",\"zoom\":\"1.00×\",\"angle\":\"71°\",\"band\":\"可见光艺术模拟\",\"view\":\"disk\"}",
+      "neighbor": "sirius-3 近轨可见入口 sirius-3；打开对应仪器「Sirius III · 星芒与环影 · 虚构」，未遗留 sirius-2 对话框。",
+      "focus": "初开 CANVAS#.，重开 CANVAS#.，Esc 和返回按钮均将焦点归还 sirius-2 入口。",
+      "report": {
+        "file": "report.json",
+        "sha256": "b40a8f53daa71d786890a2ac9fbcc7abfbe71343f1e22f4aeb7e4ab6e3598e65"
+      },
+      "change": {
+        "action": "点击光向角滑杆并按 Home，光向角从初始显示 71° 调到 0°，量取同一星面区域。",
+        "channel": "instrument-renderer",
+        "before": "71°",
+        "after": "0°"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-default.png",
+      "sha256": "52de56848fb5db53ca59c8dfa09ce38c6ea34148f9c306021a5ec04d7ce31eaa",
+      "caption": "初入近轨仪 · 光向角 71°",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "default",
+      "reading": {
+        "camera": "LON -1° · LAT 6°",
+        "zoom": "1.00×",
+        "angle": "71°",
+        "band": "可见光艺术模拟",
+        "view": "disk"
+      }
+    },
+    {
+      "file": "frames/02-home.png",
+      "sha256": "417842d02807956f24cff69aefb7676cf47b916da91a5b183fdd35db7bd3de22",
+      "caption": "同机位 · Home 调至 0°",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "home",
+      "reading": {
+        "camera": "LON -1° · LAT 6°",
+        "zoom": "1.00×",
+        "angle": "0°",
+        "band": "可见光艺术模拟",
+        "view": "disk"
+      }
+    },
+    {
+      "file": "frames/03-end.png",
+      "sha256": "278526aaac1ec1082380048b2534104ef542c25c30dabbf77bfd9fd513b66ecf",
+      "caption": "同机位 · End 调至 180°",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "end",
+      "reading": {
+        "camera": "LON -1° · LAT 6°",
+        "zoom": "1.00×",
+        "angle": "180°",
+        "band": "可见光艺术模拟",
+        "view": "disk"
+      }
+    },
+    {
+      "file": "frames/04-relief.png",
+      "sha256": "1c1714cd35692b8ad2385b1276f099df0d84b5b52d9420e4251c0297bf5eb657",
+      "caption": "同机位 · 相对高程假色 · 1.00×",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "relief",
+      "reading": {
+        "camera": "LON -1° · LAT 6°",
+        "zoom": "1.00×",
+        "angle": "71°",
+        "band": "相对高程 · 假色",
+        "view": "relief"
+      }
+    },
+    {
+      "file": "frames/05-night.png",
+      "sha256": "cb2e8d3c09c3815753c2874064f2761bfe4cb17cb65afcff55a0238f14225bee",
+      "caption": "残月弧 · 0.84×",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "night",
+      "reading": {
+        "camera": "LON 21° · LAT 10°",
+        "zoom": "0.84×",
+        "angle": "160°",
+        "band": "可见光艺术模拟",
+        "view": "night"
+      }
+    },
+    {
+      "file": "frames/06-dawn.png",
+      "sha256": "ff5124c1775869e60eefa01eccae030ed6579c17e86680829d478912e2ad9ff9",
+      "caption": "晨光掠境 · 3.32×",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "dawn",
+      "reading": {
+        "camera": "LON -45° · LAT -26°",
+        "zoom": "3.32×",
+        "angle": "142°",
+        "band": "可见光艺术模拟",
+        "view": "dawn"
+      }
+    },
+    {
+      "file": "frames/07-pole.png",
+      "sha256": "2229b4a3788f94390c6e762b666112148267d6cc680803bcd7fb96eaa2c15545",
+      "caption": "北境环山 · 3.60×",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "pole",
+      "reading": {
+        "camera": "LON -129° · LAT 61°",
+        "zoom": "3.60×",
+        "angle": "74°",
+        "band": "可见光艺术模拟",
+        "view": "pole"
+      }
+    },
+    {
+      "file": "frames/08-storm.png",
+      "sha256": "5438c99e4f9bfc04d2fa090b23a768b5bccefd24f2a304fafa0141169936d596",
+      "caption": "硅尘涡 · 2.56×",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "storm",
+      "reading": {
+        "camera": "LON -23° · LAT -6°",
+        "zoom": "2.56×",
+        "angle": "60°",
+        "band": "可见光艺术模拟",
+        "view": "storm"
+      }
+    },
+    {
+      "file": "frames/09-rift.png",
+      "sha256": "f1f759a17dc4e6b5f689495f941e0fa0ca2178b5cb257186c5df015e6ccca547",
+      "caption": "赤焰断层 · 3.21×",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "rift",
+      "reading": {
+        "camera": "LON 11° · LAT 5°",
+        "zoom": "3.21×",
+        "angle": "87°",
+        "band": "可见光艺术模拟",
+        "view": "rift"
+      }
+    },
+    {
+      "file": "frames/10-thermal.png",
+      "sha256": "871d493f3a8ba06bb049f439b603203d0bf3e13f5fdd6d95376c5a8050a468bb",
+      "caption": "入射光 · 假色 · 1.24×",
+      "route": "atlas-orbit:sirius-2",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "thermal",
+      "reading": {
+        "camera": "LON 25° · LAT 8°",
+        "zoom": "1.24×",
+        "angle": "56°",
+        "band": "入射光代理 · 假色",
+        "view": "thermal"
+      }
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "5fea04db50f6adf7f2a5a5fa559909ba41fba6ecdf15bb08b00bc31b6c3f891e"
+  }
+}

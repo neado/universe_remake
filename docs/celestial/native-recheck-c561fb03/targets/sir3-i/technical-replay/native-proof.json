@@ -1,0 +1,272 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "sir3-i",
+  "sourceCommit": "c561fb03a2886f83068e2b7984e56d2ae677c04df57c18d162f5aae9d69eee4b",
+  "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "c6e30fb5ddee50c96c25ab7737447d098b29c52d5e9190d9a7c37a30358bb295"
+    }
+  },
+  "routes": {
+    "atlas-orbit:sir3-i": {
+      "kind": "native-instrument",
+      "entry": "首页 → 主图谱 → 航行搜索 sir3-ii → 4 近轨 → G 点选 sir3-i → 点击「Canis I · 冰盆地 · 虚构」",
+      "exit": "Esc 回近轨；G 往返重开后点「返回近轨」；X 返回系统图，选中 sir3-i，抵近第一视角 · Canis I",
+      "reset": "G → sir3-ii → 开合相邻仪器 → G → sir3-i，重开后与初始完全一致：{\"title\":\"蓝环升起\",\"view\":\"0\",\"angle\":\"视轴　010° E　56° S\",\"zoom\":\"1.00 倍\",\"mode\":\"反射光\",\"label\":\"蓝环升起，虚构冰月视图。拖动旋转，按 H 切换净图。\",\"renderKey\":\"0:1536:828:0:0:1:false:false\"}",
+      "neighbor": "sir3-ii 近轨可见入口 sir3-ii；打开对应仪器「Canis II · 冰脊扫描 · 虚构」，未遗留 sir3-i 对话框。",
+      "focus": "初开 BUTTON#.start，重开 BUTTON#.start，Esc 和返回按钮均将焦点归还 sir3-i 入口。",
+      "report": {
+        "file": "report.json",
+        "sha256": "f74ad233b387fe6443de19748bf6b6d3242897ae33c68b8a5796666ba3b0531f"
+      },
+      "change": {
+        "action": "进入近轨观测后点等高线，保持视轴与倍率并复点恢复；取下方冰脊，不含图例和按钮。",
+        "channel": "instrument-renderer",
+        "before": "反射光",
+        "after": "等高线"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-normal.png",
+      "sha256": "044b06225cd9f1515b7c4c001b403426ce9aa2bc7c156c72e3729326624ba74e",
+      "caption": "蓝环升起 · 反射光",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "normal",
+      "reading": {
+        "title": "蓝环升起",
+        "view": "0",
+        "angle": "视轴　010° E　56° S",
+        "zoom": "1.00 倍",
+        "mode": "反射光",
+        "label": "蓝环升起，虚构冰月视图。拖动旋转，按 H 切换净图。",
+        "renderKey": "0:1536:828:0:0:1:false:false"
+      }
+    },
+    {
+      "file": "frames/02-isolines.png",
+      "sha256": "e98f62ef01dc75bdd1c6a2eec0826127fa8e640e92474b2210f1239b2e35f7b4",
+      "caption": "同机位 · 等高线",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "isolines",
+      "reading": {
+        "title": "蓝环升起",
+        "view": "0",
+        "angle": "视轴　010° E　56° S",
+        "zoom": "1.00 倍",
+        "mode": "等高线",
+        "label": "蓝环升起，相对高度假色示意。拖动旋转，按 H 切换净图。",
+        "renderKey": "0:1536:828:0:0:1:true:false"
+      }
+    },
+    {
+      "file": "frames/03-reverse-7.png",
+      "sha256": "eff33ef79861e9df9d32d7f2626580a96a894712cdb92c8aa1847996577dc75a",
+      "caption": "远离冰月 · 反射光",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "reverse-7",
+      "reading": {
+        "title": "远离冰月",
+        "view": "7",
+        "angle": "视轴　019° E　6° N",
+        "zoom": "1.00 倍",
+        "mode": "反射光",
+        "label": "远离冰月，虚构冰月视图。拖动旋转，按 H 切换净图。",
+        "renderKey": "7:1536:828:0:0:1:false:false"
+      }
+    },
+    {
+      "file": "frames/04-reverse-6.png",
+      "sha256": "d58e09235bcec45863969fdfbcb2764499db1c679b1fea7e194d7c649967b686",
+      "caption": "夜面伴照 · 反射光",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "reverse-6",
+      "reading": {
+        "title": "夜面伴照",
+        "view": "6",
+        "angle": "视轴　281° E　5° S",
+        "zoom": "1.00 倍",
+        "mode": "反射光",
+        "label": "夜面伴照，虚构冰月视图。拖动旋转，按 H 切换净图。",
+        "renderKey": "6:1536:828:0:0:1:false:false"
+      }
+    },
+    {
+      "file": "frames/05-reverse-5.png",
+      "sha256": "ec2baad82ee7fd9a94370eae79d61b045f2c911291d52ee4c4020ebd54abce11",
+      "caption": "极区裂隙 · 反射光",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "reverse-5",
+      "reading": {
+        "title": "极区裂隙",
+        "view": "5",
+        "angle": "视轴　322° E　41° N",
+        "zoom": "1.00 倍",
+        "mode": "反射光",
+        "label": "极区裂隙，虚构冰月视图。拖动旋转，按 H 切换净图。",
+        "renderKey": "5:1536:828:0:0:1:false:false"
+      }
+    },
+    {
+      "file": "frames/06-reverse-4.png",
+      "sha256": "bb351433d051bda971c02eacb299ec14f4ff25e721e3d645413ec31f4b0f654f",
+      "caption": "冰面高差 · 等高线",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "reverse-4",
+      "reading": {
+        "title": "冰面高差",
+        "view": "4",
+        "angle": "视轴　005° E　14° N",
+        "zoom": "1.00 倍",
+        "mode": "等高线",
+        "label": "冰面高差，相对高度假色示意。拖动旋转，按 H 切换净图。",
+        "renderKey": "4:1536:828:0:0:1:true:false"
+      }
+    },
+    {
+      "file": "frames/07-basin-lit.png",
+      "sha256": "735164d4e00d0177ce618022eba749b4ce8547e9feaa2ee9eca893ba5872fe68",
+      "caption": "同机位 · 移除等高线",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "basin-lit",
+      "reading": {
+        "title": "冰面高差",
+        "view": "4",
+        "angle": "视轴　005° E　14° N",
+        "zoom": "1.00 倍",
+        "mode": "反射光",
+        "label": "冰面高差，虚构冰月视图。拖动旋转，按 H 切换净图。",
+        "renderKey": "4:1536:828:0:0:1:false:false"
+      }
+    },
+    {
+      "file": "frames/08-reverse-3.png",
+      "sha256": "1cf4ffd01d8812ecbd671df32a5fc358df5c6e065126698ab6aeb32ad58a1ebe",
+      "caption": "掠过星环 · 反射光",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "reverse-3",
+      "reading": {
+        "title": "掠过星环",
+        "view": "3",
+        "angle": "视轴　033° E　12° S",
+        "zoom": "1.00 倍",
+        "mode": "反射光",
+        "label": "掠过星环，虚构冰月视图。拖动旋转，按 H 切换净图。",
+        "renderKey": "3:1536:828:0:0:1:false:false"
+      }
+    },
+    {
+      "file": "frames/09-reverse-2.png",
+      "sha256": "2e8e72cc5b8ec95c935607ba4ff7c0f601021f297ca28dd1fa49dd9714e63942",
+      "caption": "冰质弦月 · 反射光",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "reverse-2",
+      "reading": {
+        "title": "冰质弦月",
+        "view": "2",
+        "angle": "视轴　052° E　11° S",
+        "zoom": "1.00 倍",
+        "mode": "反射光",
+        "label": "冰质弦月，虚构冰月视图。拖动旋转，按 H 切换净图。",
+        "renderKey": "2:1536:828:0:0:1:false:false"
+      }
+    },
+    {
+      "file": "frames/10-reverse-1.png",
+      "sha256": "9993e8f537280dc51b1c96b17177bdc0c34ba531e2d99ca68b907f451e059654",
+      "caption": "断环盆地 · 反射光",
+      "route": "atlas-orbit:sir3-i",
+      "build": "553bb6be6f93fd46b4ffd0e2230a30c9eca87881a8565700d962ca5e3f3d876d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1536,
+        864
+      ],
+      "slug": "reverse-1",
+      "reading": {
+        "title": "断环盆地",
+        "view": "1",
+        "angle": "视轴　011° E　5° N",
+        "zoom": "1.00 倍",
+        "mode": "反射光",
+        "label": "断环盆地，虚构冰月视图。拖动旋转，按 H 切换净图。",
+        "renderKey": "1:1536:828:0:0:1:false:false"
+      }
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "a449cdc87eceeac0cd5d9bc9a8dd0ce5f220551a377a82f5a542a9726e2a198a"
+  }
+}
