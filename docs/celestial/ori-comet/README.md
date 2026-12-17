@@ -5,3 +5,5 @@
 **观测依据。** [NASA/Hubble 对 Hale–Bopp 喷出物的观测](https://science.nasa.gov/missions/hubble/hubble-sees-material-ejected-from-comet-hale-bopp/)提供旋转活动源的现实类比；[Samarasinha 的原始论文](https://doi.org/10.1086/312469)讨论宽活动区与彗发形态。此处并非复原 Hale–Bopp，更不是对虚构星门系统的观测。
 
 **虚构模型。** 方向随彗核旋转的一股尘埃，周期 6 小时；比较 24 与 42 m/s。模型径向间距 = 速度 × 周期，518.4 / 907.2 km。尘壳、彗核及原游戏双尾各自有意压缩显示；飞行空间与物理单位不一一对应。切换会重算实际 THREE.BufferGeometry 和对应尘粒坐标，而不只是改变 HUD 文本。此提交是源码检查点，不声称原生验收完成。
+
+**巡飞视角。** 首次两种喷速确实改写了几何，但原通用追尾镜头掠向星门，不能作为尘壳画面证据（这一版图不计数）。额外的目标模块 `camera.mjs:cometFlight(spec,u,ctx)` 指向实时彗核，在向阳半空间作弧形巡飞。建议协调员在 `cinematic-dives.js:sampleBodyShowcase` 仅对 `ancient-gate/ori-comet` 转入这个函数；其他目标、退出、按键、焦点、变焦控制仍为已有游戏逻辑。隔离构建用内存打包钩子演练这一建议，不改公共文件、不推开发线。
