@@ -1,4 +1,6 @@
+import {exact as isDarkDeposit, pose as darkDepositPose} from '../celestial-observers/dys-ice/model.js';
 import {exact as isCryoVeil, pose as cryoVeilPose, PARENT as CRYO_VEIL_PARENT} from '../celestial-observers/dys-gas-moon/model.js';
+import { exact as isDustFan, pose as sampleDustFan } from '../celestial-observers/dys-belt/model.js';
 import { exact as isTwinTransit, pose as sampleTwinTransit } from '../celestial-observers/bin-belt/model.js';
 import {exact as isMesaLights,META as MESA_META,pose as sampleMesa} from '../celestial-observers/bin-desert/model.js';
 import {exact as isOuterShape, pose as sampleOuterShape} from '../celestial-observers/bh-outer-belt/model.js';
@@ -11,6 +13,9 @@ import {exact as isAshIsland, pose as sampleAshIsland, axes as ashAxes} from '..
 import {exact as isHephaistos, META as HEPHAISTOS_META, pose as sampleHephaistos} from '../celestial-observers/imp-inner-lava/model.js';
 import {exact as isRedSand,pose as sampleRedSand} from '../celestial-observers/imp-desert/model.mjs';
 import { exact as isPaleMoon, pose as paleMoonPose } from '../celestial-observers/imp-moon/model.js';
+import { exact as isFrostRebound, pose as frostReboundPose, PARENT as FROST_REBOUND_PARENT } from '../celestial-observers/dys-moon/model.js';
+import { exact as isHeliosSpokes, pose as heliosSpokesPose } from '../celestial-observers/dys-gas/model.js';
+import { exact as isSlideRunout, pose as slideRunoutPose } from '../celestial-observers/dys-desert/model.js';
 import { exact as isMareBreach, pose as mareBreachPose, PARENT as MARE_BREACH_PARENT } from '../celestial-observers/bin-moon/model.js';
 import { exact as isTidalOffset, pose as tidalOffsetPose, PARENT as TIDAL_OFFSET_PARENT } from '../celestial-observers/bh-moon/model.js';
 import { exact as isCassiniAsh, pose as cassiniAshPose, PARENT as CASSINI_PARENT } from '../celestial-observers/car-rock-moon/model.js';
@@ -22,6 +27,7 @@ import {exact as isPilgrimComet, pose as samplePilgrimComet} from '../celestial-
 import {exact as isOuterAzure, pose as sampleOuterAzure} from '../celestial-observers/imp-icegiant/model.js';
 import {exact as isBinaryFront, pose as binaryFrontPose} from '../celestial-observers/bin-toxic/model.js';
 import {exact as isAmberClouds,pose as amberPose} from '../celestial-observers/bh-toxic-far/model.js';
+import {exact as isCloudRelief, pose as sampleCloudRelief} from '../celestial-observers/dys-icegiant/model.js';
 import {exact as isCarinaPolar, pose as sampleCarinaPolar} from '../celestial-observers/car-icegiant/model.js';
 /**
  * 全星系电影级导演俯冲 & 全天体「环式探索视角」样条引擎（C2 连续向心 Catmull-Rom 样条）
@@ -605,6 +611,10 @@ export function getBodyShowcaseMeta(spec) {
  */
 export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
   if (!spec) return null;
+  if (ctx.THREE && isDustFan(ctx.systemId,spec)) {
+    const m = ctx.wonders?.find(x=>x.id===spec.id)?.mesh;
+    if (m?.userData.dustFan) return sampleDustFan(ctx.THREE,m,uRaw,ctx.aspect);
+  }
   if (ctx.THREE && isTwinTransit(ctx.systemId,spec)) {
     const m = ctx.wonders?.find(x=>x.id===spec.id)?.mesh;
     if (m?.userData.twinTransit) return sampleTwinTransit(ctx.THREE,m,uRaw,ctx.aspect);
@@ -644,6 +654,10 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
   const u = clamp(Number(uRaw) || 0, 0, 1);
   const THREE = ctx?.THREE;
 
+  if (THREE && isHeliosSpokes(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    return heliosSpokesPose(THREE,live?.clone() ?? new THREE.Vector3(...spec.pos),spec,u,ctx.aspect);
+  }
   if (THREE && isIronBasin(ctx.systemId,spec)) {
     const live=ctx.wonders?.find(item=>item.id===spec.id)?.mesh?.position;
     const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
@@ -656,6 +670,12 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
     const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
     return {...sampleRedSand(THREE,center,sun,u,ctx.aspect),redSand:true};
   }
+  if (THREE && isDarkDeposit(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
+    return darkDepositPose(THREE,center,sun,spec.radius,u,ctx.aspect);
+  }
   if (THREE && isCryoVeil(ctx.systemId,spec)) {
     const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
     const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
@@ -663,6 +683,19 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
     const source=parent?.mesh?.position ?? (parent?.pos ? new THREE.Vector3(...parent.pos) : null);
     const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
     return cryoVeilPose(THREE,center,sun,source?.clone().sub(center),spec.radius,u,ctx.aspect);
+  }
+  if (THREE && isFrostRebound(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    const parent=ctx.wonders?.find(w=>w.id===FROST_REBOUND_PARENT);
+    const source=parent?.mesh?.position ?? (parent?.pos ? new THREE.Vector3(...parent.pos) : null);
+    const sun=new THREE.Vector3(...(ctx.starPos ?? [0,16,-260])).sub(center);
+    return frostReboundPose(THREE,center,sun,source?.clone().sub(center),spec.radius,u,ctx.aspect);
+  }
+  if (THREE && isSlideRunout(ctx.systemId,spec)) {
+    const body=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;
+    const center=body?.position ?? new THREE.Vector3(...spec.pos);
+    return slideRunoutPose(THREE,center,spec.radius,u,ctx.aspect);
   }
   if (THREE && isMareBreach(ctx.systemId,spec)) {
     const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
@@ -739,6 +772,11 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
     const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
     const light=new THREE.Vector3(...(ctx.starPos ?? [0,12,-260])).sub(center);
     return {...amberPose(THREE,center,light,spec.radius,u,ctx.aspect),amberClouds:true};
+  }
+  if (THREE && isCloudRelief(ctx.systemId,spec)) {
+    const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
+    const center=live?.clone() ?? new THREE.Vector3(...spec.pos);
+    return {...sampleCloudRelief(THREE,center,spec,u,ctx.aspect),cloudRelief:true};
   }
   if (THREE && isCarinaPolar(ctx.systemId,spec)) {
     const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
