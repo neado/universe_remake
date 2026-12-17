@@ -8,7 +8,7 @@ const { chromium }=require('playwright');
 const [buildRoot,dest,variant='new']=process.argv.slice(2);if(!buildRoot||!dest)throw Error('PRODUCTS OUTPUT [old|new]');
 const out=resolve(dest),id='ori-icegiant',system='ancient-gate',r='deep-approach:'+id;
 await mkdir(out,{recursive:true});
-const b=await chromium.launch({headless:true,executablePath:process.env.ATLAS_CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-background-timer-throttling']});
+const b=await chromium.launch({headless:true,executablePath:process.env.ATLAS_CHROMIUM,args:['--js-flags=--random-seed=7815','--no-sandbox','--disable-dev-shm-usage','--disable-gpu-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-background-timer-throttling']});
 const p=await b.newPage({viewport:{width:1600,height:900},deviceScaleFactor:1,locale:'zh-CN'});
 const cdp=await p.context().newCDPSession(p);
 const errors=[];p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>{if(m.type()==='error'&&!/ERR_FILE_NOT_FOUND/.test(m.text()))errors.push(m.text())});
@@ -40,7 +40,7 @@ try{
  await p.clock.install({time:epoch});await p.clock.pauseAt(new Date(+epoch+2000));
  const url=pathToFileURL(resolve(buildRoot,'explore/atlas-explore.html'));url.searchParams.set('system',system);
  await p.goto(url.href,{waitUntil:'domcontentloaded',timeout:120000});
- await wait(()=>p.evaluate(()=>!!window.__ATLAS_EXPLORE__&&document.querySelector('#atlas-boot-veil')?.classList.contains('is-done')),250);
+ await step(36,64);assert(await p.evaluate(()=>!!window.__ATLAS_EXPLORE__&&document.querySelector('#atlas-boot-veil')?.classList.contains('is-done')),'fixed boot interval 2304ms');
  console.log('BOOT',variant);
  await choose(id);await wait(()=>action('launch').isVisible());await press('g');await wait(()=>action('compare').isVisible());
  const entry=await read();assert.equal(entry.route,r);assert.equal(entry.active,'compare');assert.equal(entry.measured.shearDeg,0);
@@ -48,7 +48,7 @@ try{
  for(const phase of [8,15,25,37]){
    const before=await setPhase(phase);await shot(phase+'-a');
    console.log(variant,phase,'A',before.camera);
-   if(variant==='old'){frames.push({phase,before});continue;}
+   if(variant==='old'){await step(4);frames.push({phase,before});continue;}
    await click(action('compare'));const after=await read();assert.deepEqual(after.camera,before.camera);assert.equal(after.measured.shearDeg,33.6);await shot(phase+'-b');
    await click(action('compare'));const restored=await read();assert.equal(restored.measured.shearDeg,0);assert.deepEqual(restored.camera,before.camera);await shot(phase+'-restored');
    frames.push({phase,before,after,restored});

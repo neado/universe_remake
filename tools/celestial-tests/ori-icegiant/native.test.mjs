@@ -42,9 +42,10 @@ test('sparse upper atmosphere replaces generic shell, not planet or ring geometr
  const auraMat=aurora.material,geo=ring.geometry,pose=ring.quaternion.clone(),s=ringMat.fragmentShader;
  const effect=createNativeEffect(ctx);assert.equal(cloud.visible,false);assert.notEqual(ring.material,ringMat);assert.notEqual(aurora.material,auraMat);
  assert.equal(aurora.material.uniforms.uTime,auraMat.uniforms.uTime);assert(aurora.material.uniforms.uPrimaryColor.value.g<.25*auraMat.uniforms.uPrimaryColor.value.g);
+ const cirrus=mesh.getObjectByName('OrionGateUpperCirrus');assert(cirrus.isMesh && cirrus.scale.x>1);assert.equal(cirrus.geometry,mesh.geometry);assert.equal(cirrus.material.uniforms.shifts,mesh.material.uniforms.shifts);
  const before=Array.from(ring.geometry.attributes.position.array);effect.toggle();effect.update();
  assert.equal(ring.material.uniforms.uSunDir,ku.uSunDir);assert.equal(ring.geometry,geo);assert.deepEqual(Array.from(geo.attributes.position.array),before);assert(ring.quaternion.equals(pose));assert.equal(ringMat.fragmentShader,s);
- effect.dispose();assert.equal(ring.material,ringMat);assert.equal(aurora.material,auraMat);assert.equal(cloud.visible,true);
+ effect.dispose();assert.equal(mesh.getObjectByName('OrionGateUpperCirrus'),undefined);assert.equal(ring.material,ringMat);assert.equal(aurora.material,auraMat);assert.equal(cloud.visible,true);
 });
 
 test('remove stock near-body volume only during a mounted native observation; manual sky passes retain it',()=>{

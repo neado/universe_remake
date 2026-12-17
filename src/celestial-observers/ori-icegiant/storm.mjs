@@ -81,3 +81,26 @@ void main(){
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`;
+
+// Separate, concentric high-cloud shell. Wisps can occult the deep surface and
+// are still visible just beyond the solid limb, where a single globe shader cannot draw.
+export const cirrusShader=stormShader.slice(0,stormShader.indexOf('void main()'))+`
+void main(){
+ vec3 p=normalize(localP),n=normalize(worldN),v=normalize(cameraPosition-worldP);
+ float lon=atan(p.z,p.x),lat=asin(clamp(p.y,-1.,1.)),a=lon-shifts.x;
+ float x=wrapA(a+2.14);
+ float down=smoothstep(-.10,.42,x)*(1.-smoothstep(1.94,2.46,x));
+ float gap=fleck(a+.12*sin(4.*lat),lat,12.,76.);
+ float top=lat-jetLatitude.x+.112+.152*sin(1.52*x+.46)+.056*sin(3.15*x-.39)+.054*(gap-.5);
+ float crest=(exp(-sq(top/.016))+.44*exp(-sq((top+.056+.011*sin(x*18.))/.012)))*down;
+ float s=lon-shifts.y,sy=lat-jetLatitude.y-.068*sin(2.*s+.50)-.031*sin(5.*s-1.8);
+ float south=exp(-sq((sy-.068*sin(4.*s-9.*sy)-.035+.051*(gap-.5))/.014));
+ float strands=(crest+.44*south)*smoothstep(.33,.70,gap+.12*sin(7.*a+.6));if(strands<.025)discard;
+ float ndl=dot(n,star),rim=pow(1.-max(0.,dot(n,v)),2.2);
+ float light=.08+1.02*pow(max(0.,ndl+.105),.70);
+ vec3 col=mix(vec3(.24,.56,.70),vec3(.74,.77,.66),clamp(crest,0.,1.))*light;
+ col+=vec3(.05,.17,.21)*rim*smoothstep(-.34,.32,ndl);
+ gl_FragColor=vec4(col,min(.83,strands*(.61+.34*rim)));
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+}`;

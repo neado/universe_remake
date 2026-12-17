@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {stormShader as fragmentShader} from './storm.mjs';
+import {stormShader as fragmentShader,cirrusShader} from './storm.mjs';
 export const id='ori-icegiant',systemId='ancient-gate',route='deep-approach:'+id;
 export const latitudes=Object.freeze([35,-15]), rates=Object.freeze([1.25,-.85]);
 export function jetPhases(hours){
@@ -54,6 +54,8 @@ export function createNativeEffect(ctx={}){
  star:{value:new T.Vector3()},localStar:{value:new T.Vector3()}};
  const orig=mesh.material,q=new T.Quaternion(),restoreLayers=atmosphere(body,mesh);
  const mat=new T.ShaderMaterial({name:'OrionGate: tracked cloud trains',vertexShader,fragmentShader,uniforms});
+ const highMat=new T.ShaderMaterial({name:'OrionGate: broken high cirrus',vertexShader,fragmentShader:cirrusShader,uniforms,transparent:true,depthWrite:false});
+ const cirrus=new T.Mesh(mesh.geometry,highMat);cirrus.name='OrionGateUpperCirrus';cirrus.scale.setScalar(1.017);mesh.add(cirrus);
  let mode=0,closed=false;
  function update(){if(closed)return;uniforms.star.value.copy(source).normalize();mesh.getWorldQuaternion(q);
    uniforms.localStar.value.copy(uniforms.star.value).applyQuaternion(q.invert());}
@@ -62,6 +64,6 @@ export function createNativeEffect(ctx={}){
    return {mode,hours:mode*16,northEastDeg:n,southEastDeg:s,shearDeg:shear,
      label:'虚构云迹 · '+(mode?'+16 h':'基准 0 h')+'　北纬35° '+(n>0?'+':'')+n+'° / 南纬15° '+s+'°　相对漂移 '+shear+'°'};}
  function setMode(m){if(closed||(m!==0&&m!==1))return null;mode=m;uniforms.shifts.value.set(...jetPhases(m*16));return getReadout();}
- function dispose(){if(closed)return;closed=true;if(mesh.material===mat)mesh.material=orig;restoreLayers();mat.dispose();owners.delete(body);}
+ function dispose(){if(closed)return;closed=true;if(mesh.material===mat)mesh.material=orig;cirrus.removeFromParent();highMat.dispose();restoreLayers();mat.dispose();owners.delete(body);}
  mesh.material=mat;owners.add(body);update();return {update,dispose,setMode,toggle:()=>setMode(1-mode),getReadout};
 }
