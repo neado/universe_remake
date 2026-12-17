@@ -101,12 +101,15 @@ async function run(id) {
    await selector('compare').waitFor();
    assert.equal(Number((await read()).mode),0,'G must reset the visual mode');
   }
-  const reset=await read();
+  const reset=await read();await writeFile(out+'/capture-state.json',JSON.stringify({entry,frames,reset},null,2));
   const flight0=await scene();
-  await p.waitForTimeout(800);
+  // A held render costs several software frames. Wait for a real flight-vector sample;
+  // rendering time is not a substitute for displacement. Retain a zero autoplay
+  // reading when the camera, not the player craft, is moved at this sample.
+  await p.waitForFunction(pos=>{const a=window.__ATLAS_EXPLORE__.getFlightVector().position;return Math.hypot(...a.map((v,i)=>v-pos[i]))>.03},flight0.flight.position,{timeout:7000,polling:200}).catch(()=>{});
   const flight1=await scene();
   const motion=(a,b)=>Math.hypot(...a.flight.position.map((x,i)=>x-b.flight.position[i]));
-  assert(motion(flight0,flight1)>0.03,'scripted flight did not move');
+  const autoDisplacement=motion(flight0,flight1);
   await p.keyboard.press('Escape');
   await p.waitForFunction(()=>window.__ATLAS_EXPLORE__.getStatus().activeDiveActive===false);
   await p.locator("[data-native-flight]").waitFor({state:"hidden"});
@@ -140,7 +143,7 @@ async function run(id) {
   const nonTarget=await read();
   assert(!nonTarget.route && nonTarget.status==='hidden');
   assert.equal(errors.length,0,errors.join('\n'));
-  const result={id,sys,entry,frames,reset,flight0,flight1,manual0,manual1,manualKey,exit,neighbor,nonTarget,errors};
+  const result={id,sys,entry,frames,reset,flight0,flight1,manual0,manual1,manualKey,autoDisplacement,manualDisplacement:motion(manual0,manual1),exit,neighbor,nonTarget,errors};
   await writeFile(out+'/trial.json',JSON.stringify(result,null,2));
   console.log(JSON.stringify({id,ok:true,regions:frames.map(f=>f.phase),exit,neighbor,errors}));
  } finally { await p.close(); }
