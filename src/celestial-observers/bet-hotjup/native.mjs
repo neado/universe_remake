@@ -26,19 +26,36 @@ function geometry(tip,layer,r){
 const vs=`varying vec2 vuv; varying vec3 n,v;
 void main(){vuv=uv;vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}`;
 const fs=`varying vec2 vuv;varying vec3 n,v;uniform float layer;
+float hashP(vec3 p){
+ p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);
+}
+float valueNoise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(mix(hashP(i),hashP(i+vec3(1,0,0)),f.x),mix(hashP(i+vec3(0,1,0)),hashP(i+vec3(1,1,0)),f.x),f.y),
+ mix(mix(hashP(i+vec3(0,0,1)),hashP(i+vec3(1,0,1)),f.x),mix(hashP(i+vec3(0,1,1)),hashP(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fog(vec3 p){return .55*valueNoise(p)+.29*valueNoise(2.07*p+6.3)+.16*valueNoise(4.11*p-5.1);}
 void main(){
  float s=vuv.y,a=6.2831853*vuv.x,b=clamp((s-.28)/.72,0.,1.);
  float limb=pow(1.-abs(dot(normalize(n),normalize(v))),1.7);
  float swirl=a+1.6*b+.5*sin(7.*b+2.*a)*b;
  float t=swirl*5.-7.*b+1.2*sin(3.*a+8.*s)+.6*sin(3.*swirl-6.*b)+1.2*layer;
+ // Periodic noise coordinates follow the sheared flow instead of a flat decal.
+ vec3 p=vec3(cos(swirl),sin(swirl),s*2.3)+vec3(.2,-.13,.1)*layer;
+ float rolls=fog(p*5.2+vec3(0.,0.,1.7*sin(2.*a+9.*s)));
+ float wisps=fog(vec3(p.xy*14.,s*8.)+vec3(1.2,2.1,.65)*rolls*3.);
+ t+=4.8*(rolls-.5)+1.8*(wisps-.5);
  float sheath=pow(.5+.5*cos(t),4.);
  float knots=.62+.38*sin(18.*s+2.*sin(4.*a)+layer);
  float threads=pow(.5+.5*cos(3.*t+.8*sin(7.*a+26.*s)),9.);
  float density=(.025+.52*limb+.30*sheath+.15*threads)*knots;
+ // Concentrate the column into broken knots and let it disperse; no solid
+ // silhouette beyond the terminator. This is a diagnostic false-colour field.
+ float fill=smoothstep(.29,.76,rolls*.59+wisps*.41);
+ density*=.11+1.81*fill;
+ density*=1.-.76*smoothstep(.62,.96,s);
  density*=smoothstep(.01,.21,s)*(1.-smoothstep(.80,1.,s))*(.62+.38*smoothstep(.13,.34,s));
- vec3 c=mix(vec3(.11,.018,.075),vec3(.53,.15,.16),sheath*.67+limb*.33);
+ vec3 c=mix(vec3(.11,.018,.075),vec3(.54,.14,.095),sheath*.67+limb*.33);
  c=mix(c,vec3(.92,.51,.29),clamp(.65*limb+.42*threads*sheath,0.,1.));
- c=mix(c,vec3(.22,.19,.47),.48*b);
+ c=mix(c,vec3(.20,.13,.39),.48*b);
  gl_FragColor=vec4(c,min(.84,density*(layer==0.?1.18:.64)));
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
