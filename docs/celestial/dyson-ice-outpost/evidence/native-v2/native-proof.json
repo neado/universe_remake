@@ -1,0 +1,185 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "dyson-ice-outpost",
+  "sourceCommit": "3ee1b584fd063388efa0a27a7839c9c2bba30a2d5dd90596d19f67c203a279f4",
+  "build": "d5dce35e5d4469de0bbd55178cb3a9e177c2a023fa88d82e9c175e49a6712540",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "699642fd302bc57219d89dc02c94e3c696291b81615a98e8654b814802925fa4"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "d587a06e3e99d8032743d777038e370ddcfb83ae0cda8ba88d6ba1e0aab559d5"
+    }
+  },
+  "routes": {
+    "atlas-orbit:dyson-ice-outpost": {
+      "kind": "native-instrument",
+      "entry": "Atlas 导航查询 dyson-ice-outpost → 戴森阵列行星 → 轨道 → 寒冰中继星 · 脉冲测距仪",
+      "exit": "Esc 与退出按钮均回到 戴森外轨 · 寒冰中继星 超级近轨，V 切追尾，X 返回 卡尔达肖夫 II · 戴森阵列 · 戴森外轨 · 寒冰中继星",
+      "reset": "G 两次重开原生跃迁菜单；仪器经正式按钮重开，视点 1、18°、等待测距均恢复。",
+      "neighbor": "同系外环牧羊巨星近轨无寒冰中继星按钮和窗口，X 返回正确目标。",
+      "focus": "窗口初始焦点在测距仪，Esc 和退出按钮均还给近轨测距入口；V/G/X 在仪器内不外泄。",
+      "report": {
+        "file": "trial.json",
+        "sha256": "b8bb9b6b3c846b3c55005eb0b6d2ca92f87910b568e23ed293ecb2af5df8f99c"
+      },
+      "change": {
+        "action": "冰冠视点 103° 发射 → 信标滑杆右键一次（104°）→ 再次发射",
+        "channel": "instrument-renderer",
+        "before": "411.42 ms",
+        "after": "回波丢失"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-orbit.png",
+      "sha256": "ff0c5a7f4bca2773761a0957b8faa0c7b3335c9768dd19a2f8b88b59cab3fe15",
+      "caption": "正式入口 · 近轨打开脉冲测距仪",
+      "route": "atlas-orbit:dyson-ice-outpost",
+      "build": "d5dce35e5d4469de0bbd55178cb3a9e177c2a023fa88d82e9c175e49a6712540",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1366,
+        840
+      ]
+    },
+    {
+      "file": "02-double-arc.png",
+      "sha256": "448263679f3eaf8f33b5a1d492fb29014c57ce50c372f8f54997622ad7b805b8",
+      "caption": "冰巨星与中继站的双弧",
+      "route": "atlas-orbit:dyson-ice-outpost",
+      "build": "d5dce35e5d4469de0bbd55178cb3a9e177c2a023fa88d82e9c175e49a6712540",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1366,
+        840
+      ]
+    },
+    {
+      "file": "03-shadow.png",
+      "sha256": "10a98812aed1f4299b4d2c8d193c182a08c8c6206dad271a37c921e2adb0bd75",
+      "caption": "环影投射到南半球云顶",
+      "route": "atlas-orbit:dyson-ice-outpost",
+      "build": "d5dce35e5d4469de0bbd55178cb3a9e177c2a023fa88d82e9c175e49a6712540",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1366,
+        840
+      ]
+    },
+    {
+      "file": "04-aurora.png",
+      "sha256": "ea6f119e53b415bfe8b218c50bf387eb92adc5a649d836e530e0af1a0b076bf8",
+      "caption": "北极夜侧的发光帘",
+      "route": "atlas-orbit:dyson-ice-outpost",
+      "build": "d5dce35e5d4469de0bbd55178cb3a9e177c2a023fa88d82e9c175e49a6712540",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1366,
+        840
+      ]
+    },
+    {
+      "file": "05-occultation.png",
+      "sha256": "cef69870f42ae7237b4344770713ac57b1dc11a3bbb13a3cbbe9e542605c4c9e",
+      "caption": "背光侧与被截断的脉冲",
+      "route": "atlas-orbit:dyson-ice-outpost",
+      "build": "d5dce35e5d4469de0bbd55178cb3a9e177c2a023fa88d82e9c175e49a6712540",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1366,
+        840
+      ]
+    },
+    {
+      "file": "06-grazing.png",
+      "sha256": "5b23deed77fed94d057ed6a03408fec246362f2f741b869d8a347faca9ccc2dc",
+      "caption": "沿环平面看冰粒分带",
+      "route": "atlas-orbit:dyson-ice-outpost",
+      "build": "d5dce35e5d4469de0bbd55178cb3a9e177c2a023fa88d82e9c175e49a6712540",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1366,
+        840
+      ]
+    },
+    {
+      "file": "07-storm.png",
+      "sha256": "2c0d7fe360acbc38919db4e8d6a7bf73e9c75ec461a0b3a77929ce4ea387798b",
+      "caption": "放大云带中的风眼",
+      "route": "atlas-orbit:dyson-ice-outpost",
+      "build": "d5dce35e5d4469de0bbd55178cb3a9e177c2a023fa88d82e9c175e49a6712540",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1366,
+        840
+      ]
+    },
+    {
+      "file": "08-relay.png",
+      "sha256": "8fcde9e11c1dcb10f728c4abc98cf5aa94dc3aef94f6a54cdb8ea474f5b220e4",
+      "caption": "跟踪双弧中继站",
+      "route": "atlas-orbit:dyson-ice-outpost",
+      "build": "d5dce35e5d4469de0bbd55178cb3a9e177c2a023fa88d82e9c175e49a6712540",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1366,
+        840
+      ]
+    },
+    {
+      "file": "09-polar.png",
+      "sha256": "1f61203fc32412e7c7b1d68b25747f084a80046c04b587d2581fb2bfe4b1e2bd",
+      "caption": "北极冰冠 · 103° 掠过球面",
+      "route": "atlas-orbit:dyson-ice-outpost",
+      "build": "d5dce35e5d4469de0bbd55178cb3a9e177c2a023fa88d82e9c175e49a6712540",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1366,
+        840
+      ]
+    },
+    {
+      "file": "10-intercept.png",
+      "sha256": "cfb527bdad482e2bc865f240d52893de3d625a69fad0613855b74aa3e9828870",
+      "caption": "同机位 · 104° 脉冲首次撞入球面",
+      "route": "atlas-orbit:dyson-ice-outpost",
+      "build": "d5dce35e5d4469de0bbd55178cb3a9e177c2a023fa88d82e9c175e49a6712540",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1366,
+        840
+      ]
+    },
+    {
+      "file": "11-return.png",
+      "sha256": "65ed93743640404946cf292cf9d63abdc8bf9e4a93abd56b357a8c7ccf8678d7",
+      "caption": "退出后 V 恢复近轨追尾",
+      "route": "atlas-orbit:dyson-ice-outpost",
+      "build": "d5dce35e5d4469de0bbd55178cb3a9e177c2a023fa88d82e9c175e49a6712540",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1366,
+        840
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "9d6c69ddca4fc8088ad588976707abd239a9402b6ecf46b6248d90702845795a"
+  }
+}

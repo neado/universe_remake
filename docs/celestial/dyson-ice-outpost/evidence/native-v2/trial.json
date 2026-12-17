@@ -1,0 +1,300 @@
+{
+  "id": "dyson-ice-outpost",
+  "route": "atlas-orbit:dyson-ice-outpost",
+  "build": "d5dce35e5d4469de0bbd55178cb3a9e177c2a023fa88d82e9c175e49a6712540",
+  "sourceCommit": "3ee1b584fd063388efa0a27a7839c9c2bba30a2d5dd90596d19f67c203a279f4",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "699642fd302bc57219d89dc02c94e3c696291b81615a98e8654b814802925fa4"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "d587a06e3e99d8032743d777038e370ddcfb83ae0cda8ba88d6ba1e0aab559d5"
+    }
+  },
+  "application": "atlas-drift.html",
+  "instrumentOnly": true,
+  "events": [
+    {
+      "action": "01-orbit.png",
+      "caption": "正式入口 · 近轨打开脉冲测距仪",
+      "location": "戴森外轨 · 寒冰中继星 超级近轨",
+      "button": "寒冰中继星 · 脉冲测距仪"
+    },
+    {
+      "action": "open",
+      "phase": 18,
+      "reading": "41,074 km",
+      "view": "0/12/21/0.352",
+      "focus": {
+        "tag": "DIV",
+        "observation": null,
+        "inner": "寒冰中继星测距仪"
+      }
+    },
+    {
+      "action": "no V G X leakage",
+      "location": "戴森外轨 · 寒冰中继星 超级近轨",
+      "mode": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)"
+    },
+    {
+      "action": "02-double-arc.png",
+      "caption": "冰巨星与中继站的双弧",
+      "phase": 18,
+      "reading": "274.01 ms",
+      "status": "往返 · 净空 +3448 km",
+      "view": "0/12/21/0.352"
+    },
+    {
+      "action": "03-shadow.png",
+      "caption": "环影投射到南半球云顶",
+      "phase": 61,
+      "reading": "335.30 ms",
+      "status": "往返 · 净空 +3355 km",
+      "view": "1/-43/-14/0.738"
+    },
+    {
+      "action": "04-aurora.png",
+      "caption": "北极夜侧的发光帘",
+      "phase": 94,
+      "reading": "396.03 ms",
+      "status": "往返 · 净空 +1109 km",
+      "view": "2/112/51/0.624"
+    },
+    {
+      "action": "05-occultation.png",
+      "caption": "背光侧与被截断的脉冲",
+      "phase": 180,
+      "reading": "回波丢失",
+      "status": "遮挡 · 净空 -7908 km",
+      "view": "3/133/-19/0.408"
+    },
+    {
+      "action": "06-grazing.png",
+      "caption": "沿环平面看冰粒分带",
+      "phase": 257,
+      "reading": "411.42 ms",
+      "status": "往返 · 净空 +84 km",
+      "view": "4/-75/4.2/0.24"
+    },
+    {
+      "action": "07-storm.png",
+      "caption": "放大云带中的风眼",
+      "phase": 290,
+      "reading": "351.94 ms",
+      "status": "往返 · 净空 +3025 km",
+      "view": "5/-28/16/1.39"
+    },
+    {
+      "action": "08-relay.png",
+      "caption": "跟踪双弧中继站",
+      "phase": 330,
+      "reading": "286.17 ms",
+      "status": "往返 · 净空 +3448 km",
+      "view": "6/28/9/1.05"
+    },
+    {
+      "action": "09-polar.png",
+      "caption": "北极冰冠 · 103° 掠过球面",
+      "phase": 103,
+      "reading": "411.42 ms",
+      "status": "往返 · 净空 +84 km",
+      "view": "7/-132/79/0.369"
+    },
+    {
+      "action": "10-intercept.png",
+      "caption": "同机位 · 104° 脉冲首次撞入球面",
+      "phase": 104,
+      "reading": "回波丢失",
+      "status": "遮挡 · 净空 -38 km",
+      "view": "7/-132/79/0.369"
+    },
+    {
+      "action": "registered field difference",
+      "frames": [
+        "09-polar.png",
+        "10-intercept.png"
+      ],
+      "roiXYWH": [
+        845,
+        144,
+        235,
+        312
+      ],
+      "threshold": "max(R,G,B) absolute difference >= 8/255",
+      "changed": 4280,
+      "pixels": 73320,
+      "meanAbsoluteChannelDelta": 2.1230087288597925,
+      "maxChannelDelta": 233,
+      "hashBefore": "f97363d5692aa42840345759db545e36a359c05871e6e5de6764827fc1786510",
+      "hashAfter": "cb07c6c18cee2ccd3b50628ffa6ca20ea8cde009b6175453ca32f444f1088537"
+    },
+    {
+      "action": "reverse",
+      "phase": 103,
+      "reading": "411.42 ms",
+      "status": "往返 · 净空 +84 km",
+      "view": "7/-132/79/0.369",
+      "roiXYWH": [
+        845,
+        144,
+        235,
+        312
+      ],
+      "rgbaBefore": "a284727e3b0ce9e76a9e607c0b8b616ae38e658a7978df055106fd0aa4f41797",
+      "rgbaRestored": "a284727e3b0ce9e76a9e607c0b8b616ae38e658a7978df055106fd0aa4f41797",
+      "fullViewportIdentical": false
+    },
+    {
+      "action": "camera only",
+      "dragged": "7/-163.74/83.94/0.369",
+      "zoomed": "7/-163.74/83.94/0.44177320699194794",
+      "reading": "411.42 ms"
+    },
+    {
+      "action": "Esc close",
+      "focus": {
+        "tag": "BUTTON",
+        "observation": "dyson-ice-outpost",
+        "inner": null
+      },
+      "location": "戴森外轨 · 寒冰中继星 超级近轨",
+      "mode": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)"
+    },
+    {
+      "action": "G warp menu reopen (not instrument shortcut)",
+      "tab": "intra",
+      "location": "戴森外轨 · 寒冰中继星 超级近轨"
+    },
+    {
+      "action": "button reopen defaults",
+      "phase": 18,
+      "reading": "41,074 km",
+      "view": "0/12/21/0.352",
+      "focus": {
+        "tag": "DIV",
+        "observation": null,
+        "inner": "寒冰中继星测距仪"
+      }
+    },
+    {
+      "action": "exit button",
+      "focus": {
+        "tag": "BUTTON",
+        "observation": "dyson-ice-outpost",
+        "inner": null
+      },
+      "location": "戴森外轨 · 寒冰中继星 超级近轨",
+      "mode": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 第一视角 (V切追尾)"
+    },
+    {
+      "action": "11-return.png",
+      "caption": "退出后 V 恢复近轨追尾",
+      "location": "戴森外轨 · 寒冰中继星 超级近轨",
+      "mode": "超级巨无霸近轨 · 高度 132 km · 油门 0% · 速度 0 · 霜珠星舰追尾 (V切第一视角)"
+    },
+    {
+      "action": "X return",
+      "location": "卡尔达肖夫 II · 戴森阵列 · 戴森外轨 · 寒冰中继星"
+    },
+    {
+      "action": "neighbor",
+      "location": "外环牧羊巨星 超级近轨",
+      "launcherCount": 0
+    },
+    {
+      "action": "neighbor X return",
+      "location": "卡尔达肖夫 II · 戴森阵列 · 外环牧羊巨星"
+    }
+  ],
+  "previousComponent": [
+    {
+      "name": "01-double-arc.png",
+      "sha256": "6338fdb0de067129070ea44995339ae5f0cbc5322fa3ca9c7b0f2c84a75b38d6",
+      "view": "0/12/21/0.352",
+      "phase": 18,
+      "reading": "274.01 ms"
+    },
+    {
+      "name": "02-ring-shadow.png",
+      "sha256": "72b1b2699c564cb0a3fa5fad481bc35135a9a92c0db87f24aff410e95c0fce6b",
+      "view": "1/-43/-14/0.738",
+      "phase": 61,
+      "reading": "335.30 ms"
+    },
+    {
+      "name": "03-aurora.png",
+      "sha256": "9659b14e621bf7b5fb997eb00be360019560967ec84d3bb2c55d40b3cca1e507",
+      "view": "2/112/51/0.624",
+      "phase": 94,
+      "reading": "396.03 ms"
+    },
+    {
+      "name": "04-occlusion.png",
+      "sha256": "cc4053505fac789f96f4e9fdd481c2b2f365ea1bca82ffb246392a5a8a18d892",
+      "view": "3/133/-19/0.408",
+      "phase": 180,
+      "reading": "回波丢失"
+    },
+    {
+      "name": "05-grazing.png",
+      "sha256": "b712f37494bd5de6477397ff2492b313d05e2e92b381188f4dcb2674b300b5ab",
+      "view": "4/-75/4.2/0.24",
+      "phase": 257,
+      "reading": "411.42 ms"
+    },
+    {
+      "name": "06-vortex.png",
+      "sha256": "e15922937fac84b73ee4afa5a8fb8853973ce1f26082b32cfd7790f04c4c94ac",
+      "view": "5/-28/16/1.39",
+      "phase": 290,
+      "reading": "351.94 ms"
+    },
+    {
+      "name": "07-relay.png",
+      "sha256": "5c4aefa6c106332f733362a5576343f18024be20bdf0d5e2380bc8c77e640382",
+      "view": "6/28/9/1.05",
+      "phase": 330,
+      "reading": "286.17 ms"
+    },
+    {
+      "name": "08-ice-cap.png",
+      "sha256": "4917edfe418536f9ba35b13457ea8d403411fcc74a039830874b40d38883dd5e",
+      "view": "7/-132/79/0.369",
+      "phase": 103,
+      "reading": "411.42 ms"
+    }
+  ],
+  "browser": "133.0.6943.0",
+  "reducedMotion": true,
+  "catalog": "卡尔达肖夫 II · 戴森阵列 · 戴森外轨 · 寒冰中继星",
+  "orbit": "戴森外轨 · 寒冰中继星 超级近轨",
+  "entry": "寒冰中继星 · 脉冲测距仪",
+  "roi": {
+    "frames": [
+      "09-polar.png",
+      "10-intercept.png"
+    ],
+    "roiXYWH": [
+      845,
+      144,
+      235,
+      312
+    ],
+    "threshold": "max(R,G,B) absolute difference >= 8/255",
+    "changed": 4280,
+    "pixels": 73320,
+    "meanAbsoluteChannelDelta": 2.1230087288597925,
+    "maxChannelDelta": 233,
+    "hashBefore": "f97363d5692aa42840345759db545e36a359c05871e6e5de6764827fc1786510",
+    "hashAfter": "cb07c6c18cee2ccd3b50628ffa6ca20ea8cde009b6175453ca32f444f1088537"
+  },
+  "errors": [],
+  "change": {
+    "action": "冰冠视点 103° 发射 → 信标滑杆右键一次（104°）→ 再次发射",
+    "channel": "instrument-renderer",
+    "before": "411.42 ms",
+    "after": "回波丢失"
+  }
+}
