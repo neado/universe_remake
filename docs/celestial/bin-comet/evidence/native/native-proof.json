@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "bin-comet",
+  "sourceCommit": "471fe9859124cc744349a20b6ea34f99f9a379b573f45100fffc3a7f10f9c4af",
+  "build": "f439f07d451d4950bf16916bb3b9234e570efb22a4215e6687fb13e092bb3d75",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "f922b5623bceb5a81445d0293c31f22ac42d856bdf1de37323b15708393ec479"
+    }
+  },
+  "routes": {
+    "deep-approach:bin-comet": {
+      "kind": "flight-scene",
+      "entry": "Explore → Cygnus → G 目录 → 双星掠日长尾彗星 → G 观测对照，默认双源合照。",
+      "exit": "Esc 后 activeDiveActive=false，返回可驾驶游戏画布；实测手动接管键 W 后船位移动。",
+      "focus": "G 打开时焦点在 compare；Esc 返回 explore-canvas。",
+      "reset": "四个机位用 G 关闭并重开，模式复位 0；每组再用 A→B→A 排除无关光照与动画漂移。",
+      "neighbor": "bin-station 同星系选中，无本体 HUD/本体路线。",
+      "change": {
+        "action": "巡飞 25% 等相机、等曝光、等粒子位置时切换双源→隔离蓝光；固定矩形 [500, 220, 770, 420] 屏幕亮度均值（8 位显示码值，非物理光度）",
+        "channel": "main-renderer",
+        "before": 79.25335,
+        "after": 74.936
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "d467c3d3181b8d41a4f4417f401ee9383b3482282290e5a45722d7e408a34246"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-dual.png",
+      "sha256": "3f852b54748dd048d3b214772b871346f41db08b39b9f3b15498f135f1f6a691",
+      "caption": "巡飞 25% · 双坑喷尘模型 · 双源合照",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:bin-comet",
+      "build": "f439f07d451d4950bf16916bb3b9234e570efb22a4215e6687fb13e092bb3d75"
+    },
+    {
+      "file": "01-blue.png",
+      "sha256": "3b3da9604925ba19a80ec0ba307c484f50b2d9ea631a4345b220008176b7f532",
+      "caption": "巡飞 25% · 双坑喷尘模型 · 只保留蓝星照明",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:bin-comet",
+      "build": "f439f07d451d4950bf16916bb3b9234e570efb22a4215e6687fb13e092bb3d75"
+    },
+    {
+      "file": "02-dual.png",
+      "sha256": "6a2403b6dc52b8c7253434480adf1e7b196831cf01759fc11e03de9c44d1f76e",
+      "caption": "巡飞 44% · 双坑喷尘模型 · 双源合照",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:bin-comet",
+      "build": "f439f07d451d4950bf16916bb3b9234e570efb22a4215e6687fb13e092bb3d75"
+    },
+    {
+      "file": "02-blue.png",
+      "sha256": "b05e76684ae4122175336c9d5c76b0b9ae78068e16c771f99649c3f29921ddd6",
+      "caption": "巡飞 44% · 双坑喷尘模型 · 只保留蓝星照明",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:bin-comet",
+      "build": "f439f07d451d4950bf16916bb3b9234e570efb22a4215e6687fb13e092bb3d75"
+    },
+    {
+      "file": "03-dual.png",
+      "sha256": "82c0ca2ca9127f2378f59583bbd3498dcabe610cf382632bfda8c72951a98a29",
+      "caption": "巡飞 58% · 双坑喷尘模型 · 双源合照",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:bin-comet",
+      "build": "f439f07d451d4950bf16916bb3b9234e570efb22a4215e6687fb13e092bb3d75"
+    },
+    {
+      "file": "03-blue.png",
+      "sha256": "bc75e44ea35bfb2403ebf5de699ebab64ced73c3f404f538312ad05b75019aa3",
+      "caption": "巡飞 58% · 双坑喷尘模型 · 只保留蓝星照明",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:bin-comet",
+      "build": "f439f07d451d4950bf16916bb3b9234e570efb22a4215e6687fb13e092bb3d75"
+    },
+    {
+      "file": "04-dual.png",
+      "sha256": "6ecd55a9750d3de5566ace6f9a81d534c098492173377117ff5ae3ecb4cbdf1d",
+      "caption": "巡飞 76% · 双坑喷尘模型 · 双源合照",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:bin-comet",
+      "build": "f439f07d451d4950bf16916bb3b9234e570efb22a4215e6687fb13e092bb3d75"
+    },
+    {
+      "file": "04-blue.png",
+      "sha256": "a1c804d8760583e2208be9b8a915192e2821cc2b0a062d968e90023cca4d573b",
+      "caption": "巡飞 76% · 双坑喷尘模型 · 只保留蓝星照明",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:bin-comet",
+      "build": "f439f07d451d4950bf16916bb3b9234e570efb22a4215e6687fb13e092bb3d75"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "f7f5feb75a26ef3e812c060def80374b9c396c35f53d5cf4ce2e679953be80d3"
+  }
+}
