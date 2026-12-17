@@ -1,0 +1,35 @@
+diff --git a/src/explore/explore-scene.js b/src/explore/explore-scene.js
+index 19e27f4..548ff9e 100644
+--- a/src/explore/explore-scene.js
++++ b/src/explore/explore-scene.js
+@@ -1,3 +1,4 @@
++import {drawHeldCloudFrame} from '../celestial-observers/ori-icegiant/hold.mjs';
+ import { drawHeldWakeFrame } from '../celestial-observers/bet-hotjup/hold.mjs';
+ import {drawHeldCometFrame} from '../celestial-observers/bin-comet/hold.mjs';
+ import {drawHeldArrMoonFrame} from '../celestial-observers/arr-moon/hold.mjs';
+@@ -9123,7 +9124,7 @@ export class ExploreScene {
+   }
+ 
+   update(input = {}) {
+-    if (this._webglContextLost || drawHeldArcFrame(this) || drawHeldWakeFrame(this) || drawHeldCometFrame(this) || drawHeldArrMoonFrame(this)) return;
++    if (this._webglContextLost || drawHeldCloudFrame(this) || drawHeldArcFrame(this) || drawHeldWakeFrame(this) || drawHeldCometFrame(this) || drawHeldArrMoonFrame(this)) return;
+     if (this.skyPass && (!this.canSteerShip() || this.lockedWonderId !== this.skyPass.id ||
+       this.flightController.autopilot.active || !['chase','bridge'].includes(this.cameraMode))) endPass(this);
+     const rawDt = this.clock.getDelta();
+diff --git a/src/explore/native-six-flight.js b/src/explore/native-six-flight.js
+index 18e5c0a..034e4fb 100644
+--- a/src/explore/native-six-flight.js
++++ b/src/explore/native-six-flight.js
+@@ -1,3 +1,4 @@
++import {createNativeEffect as orionShear} from '../celestial-observers/ori-icegiant/native.mjs';
+ import { createNativeEffect as escapeWake } from '../celestial-observers/bet-hotjup/native.mjs';
+ import { createNativeEffect as orionJet } from '../celestial-observers/ori-gas/native.mjs';
+ import {createNativeEffect as binaryComet} from '../celestial-observers/bin-comet/native.mjs';
+@@ -17,6 +18,7 @@ import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-ca
+ import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
+ 
+ const targets = new Map([
++  ['ori-icegiant', ['ancient-gate', orionShear, '双纬云迹 · 十六小时风切变', null]],
+   ['bet-hotjup', ['betelgeuse-supergiant', escapeWake, '大气逃逸包层对照', null]],
+   ['ori-gas', ['ancient-gate', orionJet, '云带测风 · 双历元漂移', null]],
+   ['bin-comet',['cygnus-binary',binaryComet,'双星尘帘分光',null]],
