@@ -11,7 +11,7 @@ async function launch() {
   return chromium.launch({headless:true,executablePath:await sp.executablePath(),args:[...args,'--enable-unsafe-swiftshader']});
 }
 
-const cases = {'arr-moon':['arrakis-dune','arr-desert',[8,32,59,86]]};
+const cases = {'arr-moon':['arrakis-dune','arr-desert',[5,13,22,30]]};
 const buildRoot=resolve(process.argv[2] || process.cwd());
 const saveRoot=resolve(process.argv[3] || 'native-flight-captures');
 
