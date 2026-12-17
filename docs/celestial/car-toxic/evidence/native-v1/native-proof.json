@@ -1,0 +1,198 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "car-toxic",
+  "sourceCommit": "18e4c8b6f023eab02dcb5313b6f80dd28ffeb4283df464aa920ee3d0af3a0619",
+  "build": "d4f322f53db2c335327c7c35ce94c6de85b74260cefb2d2df49b516974c9d6d2",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "55f5478b2aa36ec910a86a6ee2a443f7bba040b88494ce956a4292a4795e753d"
+    }
+  },
+  "routes": {
+    "deep-approach:car-toxic": {
+      "kind": "native-instrument",
+      "entry": "Explore ?system=carina-pillars → G → 琥珀毒雾外行星 → Shift+G 收起导览 → 琥珀毒雾 · 云迹测风；另测 G 导览目标行下同名按钮。",
+      "exit": "Esc 回到同一滑翔，Esc 终止滑翔，2 返回星系；导览仪器的退出观测按钮回原导览。",
+      "reset": "切至南极、模拟紫外、南风带、12 h 后退出，G 关闭再 G 重开，观测恢复全景、琥珀光、琥珀眼、6 h、标记打开。",
+      "neighbor": "点同星系 car-icegiant，检查锁定和滑翔 ID、无串入的测风按钮或仪器，再 Esc、2 返回。",
+      "focus": "检查打开后焦点在退出按钮，关闭后原发起按钮持焦；复测 G、Shift+J、2 不触发宿主。",
+      "report": {
+        "file": "replay.json",
+        "sha256": "316537586d8efce6eecdafef9bb911063c76758882ce8406f90e140c1516de44"
+      },
+      "change": {
+        "action": "全景、琥珀光、琥珀眼、标记关闭：起点 → 12 小时后，同区域无标记云纹及沿纬圈东移读数",
+        "channel": "instrument-renderer",
+        "before": "0 km",
+        "after": "3362 km"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-guide.png",
+      "sha256": "1748acfa678a8870b9c101e57f8e534846ca2f2724eb1f265e33b22589734095",
+      "caption": "G 导览 · 目标行与独立观测按钮",
+      "route": "deep-approach:car-toxic",
+      "build": "d4f322f53db2c335327c7c35ce94c6de85b74260cefb2d2df49b516974c9d6d2",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        920
+      ]
+    },
+    {
+      "file": "02-approach.png",
+      "sha256": "a830835f229fad4ae755f7b67f1cc7f707317f5973b850d476423f346c748336",
+      "caption": "原滑翔 · 琥珀毒雾专属入口",
+      "route": "deep-approach:car-toxic",
+      "build": "d4f322f53db2c335327c7c35ce94c6de85b74260cefb2d2df49b516974c9d6d2",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        920
+      ]
+    },
+    {
+      "file": "03-amber.png",
+      "sha256": "06cfd4ad3419c3b01730526869bd5e7e271324897162694767cd9bc766290b90",
+      "caption": "琥珀眼 · 6 h 默认观测",
+      "route": "deep-approach:car-toxic",
+      "build": "d4f322f53db2c335327c7c35ce94c6de85b74260cefb2d2df49b516974c9d6d2",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        920
+      ]
+    },
+    {
+      "file": "04-start.png",
+      "sha256": "23d948facf7712ec06e754344133f4e378f73b543cf350e8f6e10b3d922a84bc",
+      "caption": "同机位 · 隐藏标记，起点 0 h",
+      "route": "deep-approach:car-toxic",
+      "build": "d4f322f53db2c335327c7c35ce94c6de85b74260cefb2d2df49b516974c9d6d2",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        920
+      ]
+    },
+    {
+      "file": "05-end.png",
+      "sha256": "18b4705db0174cbde81859610202b8530bf03486c94a62f2c986001f5dc44566",
+      "caption": "同机位 · 隐藏标记，12 h 后",
+      "route": "deep-approach:car-toxic",
+      "build": "d4f322f53db2c335327c7c35ce94c6de85b74260cefb2d2df49b516974c9d6d2",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        920
+      ]
+    },
+    {
+      "file": "06-core.png",
+      "sha256": "65305c65f4e2feb99c410d78c65123df8deed157bd2411b6c7da8cf401681f5d",
+      "caption": "风眼近观 · 起点不报告速度",
+      "route": "deep-approach:car-toxic",
+      "build": "d4f322f53db2c335327c7c35ce94c6de85b74260cefb2d2df49b516974c9d6d2",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        920
+      ]
+    },
+    {
+      "file": "07-north.png",
+      "sha256": "1c1c702853b0f82ae6566b519dac3b600b7bdccdcaef02ca5775232b5c7a7fa4",
+      "caption": "模拟紫外 · 北极冠 12 h",
+      "route": "deep-approach:car-toxic",
+      "build": "d4f322f53db2c335327c7c35ce94c6de85b74260cefb2d2df49b516974c9d6d2",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        920
+      ]
+    },
+    {
+      "file": "08-limb.png",
+      "sha256": "4850768c9eb2b832b080fa3790ee9b397b67f31fb439ec29477a229bd7fa76b0",
+      "caption": "暮弧 · 云层与晨昏交界",
+      "route": "deep-approach:car-toxic",
+      "build": "d4f322f53db2c335327c7c35ce94c6de85b74260cefb2d2df49b516974c9d6d2",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        920
+      ]
+    },
+    {
+      "file": "09-delta.png",
+      "sha256": "a9f10d119b036eac2166469bf0941573f6b1894263e37dd2436fd935a0613ce1",
+      "caption": "展开 · 自由取点与时差图",
+      "route": "deep-approach:car-toxic",
+      "build": "d4f322f53db2c335327c7c35ce94c6de85b74260cefb2d2df49b516974c9d6d2",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        920
+      ]
+    },
+    {
+      "file": "10-pair.png",
+      "sha256": "2df18a5036d2b52d53b86948660ecfdb036837a820eb77a535369ab771947d23",
+      "caption": "南风带 · 双时相对照",
+      "route": "deep-approach:car-toxic",
+      "build": "d4f322f53db2c335327c7c35ce94c6de85b74260cefb2d2df49b516974c9d6d2",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        920
+      ]
+    },
+    {
+      "file": "11-shear.png",
+      "sha256": "b8aafa17fc836460a97f6406e741b58c9aeba45bda6e1f6f7b39e7f212af7fb7",
+      "caption": "近观时差 · 方向键调至 3.5 h",
+      "route": "deep-approach:car-toxic",
+      "build": "d4f322f53db2c335327c7c35ce94c6de85b74260cefb2d2df49b516974c9d6d2",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        920
+      ]
+    },
+    {
+      "file": "12-south.png",
+      "sha256": "9735f811cdf5a2ee7eccd51e43d1b8c70cf66c4c33db321014fffd8b5d1092c1",
+      "caption": "模拟紫外 · 南极 12 h",
+      "route": "deep-approach:car-toxic",
+      "build": "d4f322f53db2c335327c7c35ce94c6de85b74260cefb2d2df49b516974c9d6d2",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        920
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact.png",
+    "sha256": "d7c069d2a0feddd59032a55c892943e2439a0db5e6487ff784dcee0871f645be"
+  }
+}

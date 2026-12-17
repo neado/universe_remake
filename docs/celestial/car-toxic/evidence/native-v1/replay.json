@@ -1,0 +1,335 @@
+{
+  "id": "car-toxic",
+  "route": "deep-approach:car-toxic",
+  "sourceCommit": "18e4c8b6f023eab02dcb5313b6f80dd28ffeb4283df464aa920ee3d0af3a0619",
+  "build": "d4f322f53db2c335327c7c35ce94c6de85b74260cefb2d2df49b516974c9d6d2",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "55f5478b2aa36ec910a86a6ee2a443f7bba040b88494ce956a4292a4795e753d"
+    }
+  },
+  "states": [
+    {
+      "label": "Explore launch",
+      "systemId": "carina-pillars",
+      "cameraMode": "system",
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "lockedWonderId": null,
+      "wonderDiveName": "",
+      "orbitalState": "FREE"
+    },
+    {
+      "label": "Target approach",
+      "systemId": "carina-pillars",
+      "cameraMode": "cruise",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "car-toxic",
+      "lockedWonderId": "car-toxic",
+      "wonderDiveName": "琥珀毒雾外行星 · 泰坦琥珀霾海云顶滑翔",
+      "orbitalState": "FREE"
+    },
+    {
+      "label": "Instrument isolates G, Shift+J, 2",
+      "systemId": "carina-pillars",
+      "cameraMode": "cruise",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "car-toxic",
+      "lockedWonderId": "car-toxic",
+      "wonderDiveName": "琥珀毒雾外行星 · 泰坦琥珀霾海云顶滑翔",
+      "orbitalState": "FREE"
+    },
+    {
+      "label": "Esc restores approach action",
+      "focused": true,
+      "entry": "琥珀毒雾 · 云迹测风"
+    },
+    {
+      "label": "Resume approach",
+      "systemId": "carina-pillars",
+      "cameraMode": "cruise",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "car-toxic",
+      "lockedWonderId": "car-toxic",
+      "wonderDiveName": "琥珀毒雾外行星 · 泰坦琥珀霾海云顶滑翔",
+      "orbitalState": "FREE"
+    },
+    {
+      "label": "Cancel approach",
+      "systemId": "carina-pillars",
+      "cameraMode": "chase",
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "lockedWonderId": "car-toxic",
+      "wonderDiveName": "琥珀毒雾外行星 · 泰坦琥珀霾海云顶滑翔",
+      "orbitalState": "FREE"
+    },
+    {
+      "label": "Return to system",
+      "systemId": "carina-pillars",
+      "cameraMode": "system",
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "lockedWonderId": "car-toxic",
+      "wonderDiveName": "琥珀毒雾外行星 · 泰坦琥珀霾海云顶滑翔",
+      "orbitalState": "FREE"
+    },
+    {
+      "label": "Exit button restores guide action",
+      "focused": true,
+      "entry": "琥珀毒雾 · 云迹测风"
+    },
+    {
+      "label": "After exit",
+      "systemId": "carina-pillars",
+      "cameraMode": "system",
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "lockedWonderId": "car-toxic",
+      "wonderDiveName": "琥珀毒雾外行星 · 泰坦琥珀霾海云顶滑翔",
+      "orbitalState": "FREE"
+    },
+    {
+      "label": "G reopen, reset to disk/amber/6/0/true",
+      "lat": "琥珀眼 · 16.0°N",
+      "arc": "1681 km",
+      "lon": "29.0°W → 12.8°W",
+      "value": "77.8",
+      "time": "+ 6.0 h"
+    },
+    {
+      "label": "Esc restores guide action on reopen",
+      "focused": true,
+      "entry": "琥珀毒雾 · 云迹测风"
+    },
+    {
+      "label": "After G reopen and Esc",
+      "systemId": "carina-pillars",
+      "cameraMode": "system",
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "lockedWonderId": "car-toxic",
+      "wonderDiveName": "琥珀毒雾外行星 · 泰坦琥珀霾海云顶滑翔",
+      "orbitalState": "FREE"
+    },
+    {
+      "label": "Adjacent car-icegiant",
+      "systemId": "carina-pillars",
+      "cameraMode": "cruise",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "car-icegiant",
+      "lockedWonderId": "car-icegiant",
+      "wonderDiveName": "湛蓝远轨冰巨星",
+      "orbitalState": "FREE"
+    },
+    {
+      "label": "Neighbor exit and return",
+      "systemId": "carina-pillars",
+      "cameraMode": "system",
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "lockedWonderId": "car-icegiant",
+      "wonderDiveName": "湛蓝远轨冰巨星",
+      "orbitalState": "FREE"
+    }
+  ],
+  "readings": [
+    {
+      "file": "03-amber.png",
+      "expected": "disk/amber/6/0/true",
+      "lat": "琥珀眼 · 16.0°N",
+      "arc": "1681 km",
+      "lon": "29.0°W → 12.8°W",
+      "value": "77.8",
+      "time": "+ 6.0 h"
+    },
+    {
+      "file": "04-start.png",
+      "expected": "disk/amber/0/0/false",
+      "lat": "琥珀眼 · 16.0°N",
+      "arc": "0 km",
+      "lon": "29.0°W → 29.0°W",
+      "value": "待比较",
+      "time": "+ 0.0 h"
+    },
+    {
+      "file": "05-end.png",
+      "expected": "disk/amber/12/0/false",
+      "lat": "琥珀眼 · 16.0°N",
+      "arc": "3362 km",
+      "lon": "29.0°W → 3.3°E",
+      "value": "77.8",
+      "time": "+ 12.0 h"
+    },
+    {
+      "file": "06-core.png",
+      "expected": "eye/amber/0/0/true",
+      "lat": "琥珀眼 · 16.0°N",
+      "arc": "0 km",
+      "lon": "29.0°W → 29.0°W",
+      "value": "待比较",
+      "time": "+ 0.0 h"
+    },
+    {
+      "file": "07-north.png",
+      "expected": "pole/uv/12/1/true",
+      "lat": "北极冠 · 65.0°N",
+      "arc": "370 km",
+      "lon": "23.0°E → 31.1°E",
+      "value": "8.6",
+      "time": "+ 12.0 h"
+    },
+    {
+      "file": "08-limb.png",
+      "expected": "night/amber/6/0/false",
+      "lat": "琥珀眼 · 16.0°N",
+      "arc": "1681 km",
+      "lon": "29.0°W → 12.8°W",
+      "value": "77.8",
+      "time": "+ 6.0 h"
+    },
+    {
+      "file": "09-delta.png",
+      "expected": "chart/diff/6/-1/true",
+      "lat": "自由取点 · 0.0°N",
+      "arc": "1656 km",
+      "lon": "15.3°W → 0.0°E",
+      "value": "76.6",
+      "time": "+ 6.0 h"
+    },
+    {
+      "file": "10-pair.png",
+      "expected": "pair/amber/12/2/true",
+      "lat": "南风带 · 37.0°S",
+      "arc": "1755 km",
+      "lon": "11.0°E → 31.3°E",
+      "value": "40.6",
+      "time": "+ 12.0 h"
+    },
+    {
+      "file": "11-shear.png",
+      "expected": "eye/diff/3.5/2/true",
+      "lat": "南风带 · 37.0°S",
+      "arc": "512 km",
+      "lon": "11.0°E → 16.9°E",
+      "value": "40.6",
+      "time": "+ 3.5 h"
+    },
+    {
+      "file": "12-south.png",
+      "expected": "south/uv/12/2/true",
+      "lat": "南风带 · 37.0°S",
+      "arc": "1755 km",
+      "lon": "11.0°E → 31.3°E",
+      "value": "40.6",
+      "time": "+ 12.0 h"
+    }
+  ],
+  "viewport": [
+    1440,
+    920
+  ],
+  "chromium": "133.0.6943.0",
+  "control": {
+    "action": "全景、琥珀光、琥珀眼、标记关闭：起点 → 12 小时后",
+    "camera": {
+      "x": 409.671875,
+      "y": 112,
+      "width": 984.25,
+      "height": 706
+    },
+    "roi": {
+      "x": 774,
+      "y": 337,
+      "width": 256,
+      "height": 256
+    },
+    "before": {
+      "lat": "琥珀眼 · 16.0°N",
+      "arc": "0 km",
+      "lon": "29.0°W → 29.0°W",
+      "value": "待比较",
+      "time": "+ 0.0 h"
+    },
+    "after": {
+      "lat": "琥珀眼 · 16.0°N",
+      "arc": "3362 km",
+      "lon": "29.0°W → 3.3°E",
+      "value": "77.8",
+      "time": "+ 12.0 h"
+    },
+    "beforeFrame": "04-start.png",
+    "afterFrame": "05-end.png",
+    "encoding": "RGB8 row-major, no alpha",
+    "comparison": {
+      "before": "6a3b36e09a165efb65764dd3e2249f1525cb84d0cf69a539d088c93d0b192dba",
+      "after": "3c414fbaa5eb18b035e4c292d559b0c889dcfdf8949e9db8523cc79db1801c93",
+      "pixels": 65536,
+      "changed": 65516,
+      "meanAbsRGB": 47.42259724934896
+    },
+    "oldPreviewDiagnostics": {
+      "03-amber.png": {
+        "before": "37b61f6782df59d714eb18fca97139a1df3cf42be7cd59877f02b1caea1b23ba",
+        "after": "37b61f6782df59d714eb18fca97139a1df3cf42be7cd59877f02b1caea1b23ba",
+        "pixels": 65536,
+        "changed": 0,
+        "meanAbsRGB": 0
+      },
+      "06-core.png": {
+        "before": "28e0b8acb7afdb90c58d644cba4d06b7be987082fec8f66bb52b3b66200d9577",
+        "after": "28e0b8acb7afdb90c58d644cba4d06b7be987082fec8f66bb52b3b66200d9577",
+        "pixels": 65536,
+        "changed": 0,
+        "meanAbsRGB": 0
+      },
+      "07-north.png": {
+        "before": "15edecd21fae7fed3dde5a8af5ed11e3cb0b7faab9efb91c07b33a05400777a1",
+        "after": "15edecd21fae7fed3dde5a8af5ed11e3cb0b7faab9efb91c07b33a05400777a1",
+        "pixels": 65536,
+        "changed": 0,
+        "meanAbsRGB": 0
+      },
+      "08-limb.png": {
+        "before": "41ef67223ba9ff10bd3155ff7f2d1e0ef145b495f8db37b4b7098efff233a9d2",
+        "after": "41ef67223ba9ff10bd3155ff7f2d1e0ef145b495f8db37b4b7098efff233a9d2",
+        "pixels": 65536,
+        "changed": 0,
+        "meanAbsRGB": 0
+      },
+      "09-delta.png": {
+        "before": "5675a18a488aaf29bb1d7f5b17afbe6a45cf7d5620781a49f5addf42a421853d",
+        "after": "5675a18a488aaf29bb1d7f5b17afbe6a45cf7d5620781a49f5addf42a421853d",
+        "pixels": 65536,
+        "changed": 0,
+        "meanAbsRGB": 0
+      },
+      "10-pair.png": {
+        "before": "77a31eb6366e84ef206435cd71a66017878dfd93e8e781b2d471fc28aac8bb43",
+        "after": "77a31eb6366e84ef206435cd71a66017878dfd93e8e781b2d471fc28aac8bb43",
+        "pixels": 65536,
+        "changed": 0,
+        "meanAbsRGB": 0
+      },
+      "11-shear.png": {
+        "before": "6f03f33ca2d7794221b605290cc5daaa9b2acb92f56e63ccbcea813ec75002f3",
+        "after": "6f03f33ca2d7794221b605290cc5daaa9b2acb92f56e63ccbcea813ec75002f3",
+        "pixels": 65536,
+        "changed": 0,
+        "meanAbsRGB": 0
+      },
+      "12-south.png": {
+        "before": "9f534dc48507c17883d07e995815c6ba9f18c62ae5fa7ccb67aed8fb48268f04",
+        "after": "9f534dc48507c17883d07e995815c6ba9f18c62ae5fa7ccb67aed8fb48268f04",
+        "pixels": 65536,
+        "changed": 0,
+        "meanAbsRGB": 0
+      }
+    }
+  }
+}
