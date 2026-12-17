@@ -1,0 +1,211 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "car-comet",
+  "sourceCommit": "6df32a5cda694d532bd03cf959db8ea101b3f68ed571ed86cd68d3dc75c069c2",
+  "build": "0231bfbe64efa238b2e74335109af74ccec817c316a10a8d300ccb1842cfff25",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "5bb7488736d06859c7e4833bb7c8f0f0e53eb86e5850ec7ff875e73e9b98e445"
+    }
+  },
+  "routes": {
+    "deep-approach:car-comet": {
+      "kind": "native-instrument",
+      "entry": "Explore ?system=carina-pillars → G → 天文现象 → 船底座长尾冰彗星下的「抵近并观测 · 双尾测角仪」；追尾锁定 car-comet 后冻结飞行，打开原生仪器。",
+      "exit": "科学说明中 Esc 只关说明；再按 Esc 或点击「返回驾驶」关闭仪器，解除自动驾驶，返回 chase 并保持 car-comet 锁定。",
+      "reset": "G 重开，入口按 Enter：双尾 18.0°，倾角 63°、剖面 64%、扰动 60%、光源 28°，标尺关闭。",
+      "neighbor": "G 目录分别点 car-belt 和 car-comet 标题：进入各自原有巡礼，均不打开仪器，G 收起目录、Esc 回 chase。",
+      "focus": "进入与重开均聚焦仪器 MAIN；说明页聚焦 back，Esc 回 guide；两种退出后焦点均为 btn-colony。",
+      "report": {
+        "file": "replay.json",
+        "sha256": "4919d41153e33fa6fcb2d723f778baa1864446ecbffd1de34187300a2070a59f"
+      },
+      "change": {
+        "action": "彗核 5 → 光源仰角滑条 Home → End，读取同机位可见核面受直射投影像素比例",
+        "channel": "instrument-renderer",
+        "before": "可见核面直射占比 7.7%",
+        "after": "可见核面直射占比 92.3%"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-entry.png",
+      "sha256": "73cd7428834bb9690ca2c093184866ee0a7643dd8761c8f2bd3133dd064717a8",
+      "caption": "原生导览 · 长尾冰彗星下方的观测入口",
+      "route": "deep-approach:car-comet",
+      "build": "0231bfbe64efa238b2e74335109af74ccec817c316a10a8d300ccb1842cfff25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/02-fan.png",
+      "sha256": "28a56981a690c3723a7ebea6e95345979b98aebb3346447ef3e125035fa3a030",
+      "caption": "倾角 63° · 双尾张角 18.0°",
+      "route": "deep-approach:car-comet",
+      "build": "0231bfbe64efa238b2e74335109af74ccec817c316a10a8d300ccb1842cfff25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/03-edge.png",
+      "sha256": "954663259b3574dffabfccb27825ca64ac8b246bcdf75f9e0e3b5699dffb132f",
+      "caption": "侧视 · 两条标尺重合于 0.0°",
+      "route": "deep-approach:car-comet",
+      "build": "0231bfbe64efa238b2e74335109af74ccec817c316a10a8d300ccb1842cfff25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/04-reverse.png",
+      "sha256": "4781fbcea17e36b572c33afd704f06fe74bab230da2ead271c7250e066e2729b",
+      "caption": "反向 90° · 剖面 78% · 24.0°",
+      "route": "deep-approach:car-comet",
+      "build": "0231bfbe64efa238b2e74335109af74ccec817c316a10a8d300ccb1842cfff25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/05-smooth.png",
+      "sha256": "d1b95934b1802511da8463d2ef0921acdac9d6d1f0ff24aff6069ee29050508a",
+      "caption": "离子流丝 · 扰动 0%",
+      "route": "deep-approach:car-comet",
+      "build": "0231bfbe64efa238b2e74335109af74ccec817c316a10a8d300ccb1842cfff25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/06-ripple.png",
+      "sha256": "b3e76280bf08485de1946631d2744d6ef5902201576c4929357ef452fabafe0e",
+      "caption": "同机位 · 扰动 100%",
+      "route": "deep-approach:car-comet",
+      "build": "0231bfbe64efa238b2e74335109af74ccec817c316a10a8d300ccb1842cfff25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/07-dust.png",
+      "sha256": "b84a6e4fb75584c4e3522ec92309bdea1caacfd79ea91ab59d0100148b8b75ac",
+      "caption": "倾角 63° · 单独观察尘埃扇",
+      "route": "deep-approach:car-comet",
+      "build": "0231bfbe64efa238b2e74335109af74ccec817c316a10a8d300ccb1842cfff25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/08-coma.png",
+      "sha256": "25adece5539d462ce84e33690f05040cf097958fcac18a0b12effc4c8c3e7ccf",
+      "caption": "内彗发 · 迎光侧气尘束",
+      "route": "deep-approach:car-comet",
+      "build": "0231bfbe64efa238b2e74335109af74ccec817c316a10a8d300ccb1842cfff25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/09-core.png",
+      "sha256": "20eab4b75166b017ee96a3653873503465a6bb3a7e0f500ee78cc247d6c267e1",
+      "caption": "彗核 +28° · 可见核面直射占比 39.1%",
+      "route": "deep-approach:car-comet",
+      "build": "0231bfbe64efa238b2e74335109af74ccec817c316a10a8d300ccb1842cfff25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/10-low.png",
+      "sha256": "ee7782560eaf5493920066643144e395e6524c12c121ce58876588972b8c9f6e",
+      "caption": "同机位 −30° · 可见核面直射占比 7.7%",
+      "route": "deep-approach:car-comet",
+      "build": "0231bfbe64efa238b2e74335109af74ccec817c316a10a8d300ccb1842cfff25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/11-high.png",
+      "sha256": "25aed1745b02e00d277c0bc39a0b97751908ef411ba2ca86b55363cc335af07b",
+      "caption": "同机位 +75° · 可见核面直射占比 92.3%",
+      "route": "deep-approach:car-comet",
+      "build": "0231bfbe64efa238b2e74335109af74ccec817c316a10a8d300ccb1842cfff25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/12-vent.png",
+      "sha256": "2a1e5d417357a42c728d1028d13fb9edb8e5d08218d2832373509db54d849384",
+      "caption": "喷口 · 放大迎光亮脊与射流",
+      "route": "deep-approach:car-comet",
+      "build": "0231bfbe64efa238b2e74335109af74ccec817c316a10a8d300ccb1842cfff25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/13-return.png",
+      "sha256": "19db48f6b5d474c22873de1d238211f3af552e44079c5d098fcc0904d94a73cb",
+      "caption": "退出观测仪 · 恢复手动追尾相机",
+      "route": "deep-approach:car-comet",
+      "build": "0231bfbe64efa238b2e74335109af74ccec817c316a10a8d300ccb1842cfff25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "ae5554503833f2f59008314f6913ebe315f2c783ee8a89a34b016eaf4222cb66"
+  }
+}

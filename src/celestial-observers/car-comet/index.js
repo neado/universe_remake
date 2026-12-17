@@ -14,13 +14,13 @@ const icon=i=>'<svg viewBox="0 0 32 24" aria-hidden="true" stroke-linecap="round
 function range(key,title,min,max) {
   return `<label>${title}<output class="number" for="${key}"></output><input id="${key}" type="range" aria-label="${title}" min="${min}" max="${max}"></label>`;
 }
-function layout() {
+function layout(native) {
   return `<style>${style}</style><main tabindex="-1" aria-label="${NAME}">
   <canvas role="img" aria-label="彗星模型渲染，横向拖动调整视角或光照"></canvas><div class="veil"></div>
   <svg class="scope" aria-hidden="true"></svg>
   <header>
-    <div class="brand">${icon(0)}<div><div class="mono">CARINA &nbsp;/&nbsp; CAR-COMET<span class="small"> · 虚构模型</span></div><div class="title">${NAME}</div></div></div>
-    <div class="nav"><span class="mark">虚构天体 · 模型推演</span><button id="guide">科学说明</button><button id="exit">退出</button></div>
+    <div class="brand">${icon(0)}<div><div class="mono">${native?'EXPLORE &nbsp;/&nbsp; 双尾观测仪':'CARINA &nbsp;/&nbsp; CAR-COMET'}<span class="small"> · 虚构模型</span></div><div class="title">${NAME}</div></div></div>
+    <div class="nav"><span class="mark">虚构天体 · 模型推演</span><button id="guide">科学说明</button><button id="exit">${native?'返回驾驶':'退出'}</button></div>
   </header>
   <section class="field">
     <div><div class="mono" id="code"></div><h2></h2><div class="hint"></div></div>
@@ -42,19 +42,19 @@ function layout() {
 }
 const initial=()=>({sight:0,inclination:63,station:64,phase:28,ripple:60,measure:false});
 const fmt=(n,d=0)=>n.toFixed(d)+'°';
-export function mountCarComet(host,{id=ID,route=ROUTE,onExit=()=>{}}={}) {
+export function mountCarComet(host,{id=ID,route=ROUTE,onExit=()=>{},native=false}={}) {
   if(id!==ID||route!==ROUTE) throw new Error('Wrong route for car-comet');
   const previous=document.activeElement;
   const el=document.createElement('div');
   const root=el.attachShadow({mode:'open'});
-  root.innerHTML=layout();
+  root.innerHTML=layout(native);
   host.append(el);
   const $=q=>root.querySelector(q);
   const canvas=$('canvas'), main=$('main'), dialog=$('aside'), chart=$('.scope');
   const render=createRenderer(canvas);
   const keys=['inclination','station','phase','ripple'];
   const state=initial(), choices=Array.from(root.querySelectorAll('[data-sight]'));
-  let disposed=false, drag=null, frame=0, full=0, last='';
+  let disposed=false, drag=null, frame=0, full=0, last='', illuminated=null;
   function draw(preview=false) {
     if(disposed) return;
     const w=el.clientWidth,h=el.clientHeight;
@@ -90,7 +90,8 @@ export function mountCarComet(host,{id=ID,route=ROUTE,onExit=()=>{}}={}) {
     const ratio=preview?Math.min(1,470/w,380/h):Math.min(window.devicePixelRatio||1,1800/w,1250/h);
     const rw=Math.max(1,Math.round(w*ratio)),rh=Math.max(1,Math.round(h*ratio));
     const signature=[sight,near?phase:sight===1?state.ripple:inclination,rw,rh].join('/');
-    if(signature!==last) {render(rw,rh,state);last=signature;}
+    if(signature!==last) {illuminated=render(rw,rh,state);last=signature;}
+    if(near && illuminated!==null) $('.note').textContent='可见核面直射占比 '+(illuminated*100).toFixed(1)+'%';
     el.dataset.view=key;
     el.dataset.ready=preview?'preview':'full';
   }
@@ -139,7 +140,7 @@ export function mountCarComet(host,{id=ID,route=ROUTE,onExit=()=>{}}={}) {
   canvas.onlostpointercapture=()=>{drag=null;update();};
   root.addEventListener('keydown',e=>{
     e.stopPropagation();
-    if(e.key==='Escape') dialog.hidden?exit():explain(false);
+    if(e.key==='Escape') { e.preventDefault(); dialog.hidden?exit():explain(false); }
     if(!dialog.hidden && e.key==='Tab') {e.preventDefault();$('#back').focus();}
     if(dialog.hidden&&/^[1-6]$/.test(e.key)) choose(+e.key-1);
   });

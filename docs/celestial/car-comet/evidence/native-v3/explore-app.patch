@@ -1,0 +1,34 @@
+diff --git a/src/explore/explore-app.js b/src/explore/explore-app.js
+index 217a51df759e202cce173e8fd8507fcf6a01c2f32954fe18d30fc6d70ff8cd6e..e7563de896f9e0767b5d6da7c0e16cb7eaaf881c9404aec50d42929d823995fe 100644
+--- a/src/explore/explore-app.js
++++ b/src/explore/explore-app.js
+@@ -1,3 +1,4 @@
++import { createCarCometAction, suspendCarCometFrame } from '../celestial-observers/car-comet/native.js';
+ import {syncDarkDeposit} from '../celestial-observers/dys-ice/index.js';
+ import {syncCryoVeil} from '../celestial-observers/dys-gas-moon/index.js';
+ import {syncMesaLights} from '../celestial-observers/bin-desert/index.js';
+@@ -707,6 +708,12 @@ function syncColonyPanel(st) {
+         if (trappistObservation) listEl.appendChild(trappistObservation);
+         const velaObservation = createVelaObservation(item.id, resetFlightInput);
+         if (velaObservation) listEl.appendChild(velaObservation);
++        const cometAction = createCarCometAction(scene, item, resetFlightInput, () => {
++          autoTourScheduler.stop();
++          colonyPanelOpen = false;
++          syncColonyPanel(scene.getStatus());
++        });
++        if (cometAction) listEl.appendChild(cometAction);
+         const carinaObservation = createCarinaObservation(item.id, resetFlightInput);
+         if (carinaObservation) listEl.appendChild(carinaObservation);
+         const carinaLavaObservation = createCarinaLavaObservation(item.id, resetFlightInput);
+@@ -2406,6 +2413,11 @@ const session = bindAtlasSession({
+   stopTour: () => { autoTourScheduler.stop(); setSettingsPopoverOpen(false); },
+ });
+ function loop() {
++  if (suspendCarCometFrame(scene)) {
++    lastLoopPerfMs = performance.now();
++    requestAnimationFrame(loop);
++    return;
++  }
+   if (session.frame(input)) {
+     skyPanel.hide();
+     lastLoopPerfMs = performance.now();

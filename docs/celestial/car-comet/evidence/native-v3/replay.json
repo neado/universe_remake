@@ -1,0 +1,556 @@
+{
+  "sourceCommit": "6df32a5cda694d532bd03cf959db8ea101b3f68ed571ed86cd68d3dc75c069c2",
+  "build": "0231bfbe64efa238b2e74335109af74ccec817c316a10a8d300ccb1842cfff25",
+  "sha256": "5bb7488736d06859c7e4833bb7c8f0f0e53eb86e5850ec7ff875e73e9b98e445",
+  "chromium": "138.0.7204.0",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "entry": "?system=carina-pillars",
+  "checks": [
+    {
+      "label": "01-entry",
+      "system": "carina-pillars",
+      "camera": "system",
+      "lock": null,
+      "autopilot": false,
+      "target": null,
+      "distance": null,
+      "dive": false,
+      "diveId": null,
+      "focus": "BODY",
+      "instrument": null
+    },
+    {
+      "label": "02-fan",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": true,
+      "target": "car-comet",
+      "distance": 1155.2,
+      "dive": false,
+      "diveId": null,
+      "focus": "MAIN",
+      "instrument": "deep-approach:car-comet",
+      "sight": "fan",
+      "stage": "full",
+      "canvas": [
+        1280,
+        800
+      ],
+      "title": "双尾",
+      "reading": "18.0°",
+      "detail": "模型张角 · 64% 处",
+      "measure": "false",
+      "values": {
+        "inclination": 63,
+        "station": 64,
+        "ripple": 60,
+        "phase": 28
+      }
+    },
+    {
+      "label": "03-edge",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": true,
+      "target": "car-comet",
+      "distance": 1155.2,
+      "dive": false,
+      "diveId": null,
+      "focus": "inclination",
+      "instrument": "deep-approach:car-comet",
+      "sight": "fan",
+      "stage": "full",
+      "canvas": [
+        1280,
+        800
+      ],
+      "title": "双尾",
+      "reading": "0.0°",
+      "detail": "模型张角 · 64% 处",
+      "measure": "true",
+      "values": {
+        "inclination": 0,
+        "station": 64,
+        "ripple": 60,
+        "phase": 28
+      }
+    },
+    {
+      "label": "04-reverse",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": true,
+      "target": "car-comet",
+      "distance": 1155.2,
+      "dive": false,
+      "diveId": null,
+      "focus": "station",
+      "instrument": "deep-approach:car-comet",
+      "sight": "fan",
+      "stage": "full",
+      "canvas": [
+        1280,
+        800
+      ],
+      "title": "双尾",
+      "reading": "24.0°",
+      "detail": "模型张角 · 78% 处",
+      "measure": "true",
+      "values": {
+        "inclination": -90,
+        "station": 78,
+        "ripple": 60,
+        "phase": 28
+      }
+    },
+    {
+      "label": "05-smooth",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": true,
+      "target": "car-comet",
+      "distance": 1155.2,
+      "dive": false,
+      "diveId": null,
+      "focus": "ripple",
+      "instrument": "deep-approach:car-comet",
+      "sight": "plasma",
+      "stage": "full",
+      "canvas": [
+        1280,
+        800
+      ],
+      "title": "离子尾",
+      "reading": "0%",
+      "detail": "模型分层 · 非光谱",
+      "measure": "true",
+      "values": {
+        "inclination": -90,
+        "station": 78,
+        "ripple": 0,
+        "phase": 28
+      }
+    },
+    {
+      "label": "06-ripple",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": true,
+      "target": "car-comet",
+      "distance": 1155.2,
+      "dive": false,
+      "diveId": null,
+      "focus": "ripple",
+      "instrument": "deep-approach:car-comet",
+      "sight": "plasma",
+      "stage": "full",
+      "canvas": [
+        1280,
+        800
+      ],
+      "title": "离子尾",
+      "reading": "100%",
+      "detail": "模型分层 · 非光谱",
+      "measure": "true",
+      "values": {
+        "inclination": -90,
+        "station": 78,
+        "ripple": 100,
+        "phase": 28
+      }
+    },
+    {
+      "label": "07-dust",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": true,
+      "target": "car-comet",
+      "distance": 1155.2,
+      "dive": false,
+      "diveId": null,
+      "focus": "reset",
+      "instrument": "deep-approach:car-comet",
+      "sight": "dust",
+      "stage": "full",
+      "canvas": [
+        1280,
+        800
+      ],
+      "title": "尘埃尾",
+      "reading": "63°",
+      "detail": "模型分层 · 非光谱",
+      "measure": "false",
+      "values": {
+        "inclination": 63,
+        "station": 64,
+        "ripple": 60,
+        "phase": 28
+      }
+    },
+    {
+      "label": "08-coma",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": true,
+      "target": "car-comet",
+      "distance": 1155.2,
+      "dive": false,
+      "diveId": null,
+      "focus": "reset",
+      "instrument": "deep-approach:car-comet",
+      "sight": "coma",
+      "stage": "full",
+      "canvas": [
+        1280,
+        800
+      ],
+      "title": "彗发",
+      "reading": "28°",
+      "detail": "可见核面直射占比 44.6%",
+      "measure": "false",
+      "values": {
+        "inclination": 63,
+        "station": 64,
+        "ripple": 60,
+        "phase": 28
+      }
+    },
+    {
+      "label": "09-core",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": true,
+      "target": "car-comet",
+      "distance": 1155.2,
+      "dive": false,
+      "diveId": null,
+      "focus": "reset",
+      "instrument": "deep-approach:car-comet",
+      "sight": "nucleus",
+      "stage": "full",
+      "canvas": [
+        1280,
+        800
+      ],
+      "title": "彗核",
+      "reading": "28°",
+      "detail": "可见核面直射占比 39.1%",
+      "measure": "false",
+      "values": {
+        "inclination": 63,
+        "station": 64,
+        "ripple": 60,
+        "phase": 28
+      }
+    },
+    {
+      "label": "10-low",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": true,
+      "target": "car-comet",
+      "distance": 1155.2,
+      "dive": false,
+      "diveId": null,
+      "focus": "phase",
+      "instrument": "deep-approach:car-comet",
+      "sight": "nucleus",
+      "stage": "full",
+      "canvas": [
+        1280,
+        800
+      ],
+      "title": "彗核",
+      "reading": "-30°",
+      "detail": "可见核面直射占比 7.7%",
+      "measure": "false",
+      "values": {
+        "inclination": 63,
+        "station": 64,
+        "ripple": 60,
+        "phase": -30
+      }
+    },
+    {
+      "label": "11-high",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": true,
+      "target": "car-comet",
+      "distance": 1155.2,
+      "dive": false,
+      "diveId": null,
+      "focus": "phase",
+      "instrument": "deep-approach:car-comet",
+      "sight": "nucleus",
+      "stage": "full",
+      "canvas": [
+        1280,
+        800
+      ],
+      "title": "彗核",
+      "reading": "75°",
+      "detail": "可见核面直射占比 92.3%",
+      "measure": "false",
+      "values": {
+        "inclination": 63,
+        "station": 64,
+        "ripple": 60,
+        "phase": 75
+      }
+    },
+    {
+      "label": "12-vent",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": true,
+      "target": "car-comet",
+      "distance": 1155.2,
+      "dive": false,
+      "diveId": null,
+      "focus": "phase",
+      "instrument": "deep-approach:car-comet",
+      "sight": "vent",
+      "stage": "full",
+      "canvas": [
+        1280,
+        800
+      ],
+      "title": "喷口",
+      "reading": "75°",
+      "detail": "可见核面直射占比 94.5%",
+      "measure": "false",
+      "values": {
+        "inclination": 63,
+        "station": 64,
+        "ripple": 60,
+        "phase": 75
+      }
+    },
+    {
+      "label": "science",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": true,
+      "target": "car-comet",
+      "distance": 1155.2,
+      "dive": false,
+      "diveId": null,
+      "focus": "back",
+      "instrument": "deep-approach:car-comet",
+      "sight": "vent",
+      "stage": "full",
+      "canvas": [
+        1280,
+        800
+      ],
+      "title": "喷口",
+      "reading": "75°",
+      "detail": "可见核面直射占比 94.5%",
+      "measure": "false",
+      "values": {
+        "inclination": 63,
+        "station": 64,
+        "ripple": 60,
+        "phase": 75
+      }
+    },
+    {
+      "label": "dismiss-science",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": true,
+      "target": "car-comet",
+      "distance": 1155.2,
+      "dive": false,
+      "diveId": null,
+      "focus": "guide",
+      "instrument": "deep-approach:car-comet",
+      "sight": "vent",
+      "stage": "full",
+      "canvas": [
+        1280,
+        800
+      ],
+      "title": "喷口",
+      "reading": "75°",
+      "detail": "可见核面直射占比 94.5%",
+      "measure": "false",
+      "values": {
+        "inclination": 63,
+        "station": 64,
+        "ripple": 60,
+        "phase": 75
+      }
+    },
+    {
+      "label": "13-return",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": false,
+      "target": null,
+      "distance": null,
+      "dive": false,
+      "diveId": null,
+      "focus": "btn-colony",
+      "instrument": null
+    },
+    {
+      "label": "reopen",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": true,
+      "target": "car-comet",
+      "distance": 1155.9,
+      "dive": false,
+      "diveId": null,
+      "focus": "MAIN",
+      "instrument": "deep-approach:car-comet",
+      "sight": "fan",
+      "stage": "full",
+      "canvas": [
+        1280,
+        800
+      ],
+      "title": "双尾",
+      "reading": "18.0°",
+      "detail": "模型张角 · 64% 处",
+      "measure": "false",
+      "values": {
+        "inclination": 63,
+        "station": 64,
+        "ripple": 60,
+        "phase": 28
+      }
+    },
+    {
+      "label": "button-exit",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": false,
+      "target": null,
+      "distance": null,
+      "dive": false,
+      "diveId": null,
+      "focus": "btn-colony",
+      "instrument": null
+    },
+    {
+      "label": "car-belt-guide",
+      "system": "carina-pillars",
+      "camera": "cruise",
+      "lock": "car-belt",
+      "autopilot": false,
+      "target": null,
+      "distance": null,
+      "dive": true,
+      "diveId": "car-belt",
+      "focus": "BUTTON",
+      "instrument": null
+    },
+    {
+      "label": "car-belt-end",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-belt",
+      "autopilot": false,
+      "target": null,
+      "distance": null,
+      "dive": false,
+      "diveId": null,
+      "focus": "BUTTON",
+      "instrument": null
+    },
+    {
+      "label": "car-comet-guide",
+      "system": "carina-pillars",
+      "camera": "cruise",
+      "lock": "car-comet",
+      "autopilot": false,
+      "target": null,
+      "distance": null,
+      "dive": true,
+      "diveId": "car-comet",
+      "focus": "BUTTON",
+      "instrument": null
+    },
+    {
+      "label": "car-comet-end",
+      "system": "carina-pillars",
+      "camera": "chase",
+      "lock": "car-comet",
+      "autopilot": false,
+      "target": null,
+      "distance": null,
+      "dive": false,
+      "diveId": null,
+      "focus": "BUTTON",
+      "instrument": null
+    }
+  ],
+  "shots": {
+    "01-entry": "73cd7428834bb9690ca2c093184866ee0a7643dd8761c8f2bd3133dd064717a8",
+    "02-fan": "28a56981a690c3723a7ebea6e95345979b98aebb3346447ef3e125035fa3a030",
+    "03-edge": "954663259b3574dffabfccb27825ca64ac8b246bcdf75f9e0e3b5699dffb132f",
+    "04-reverse": "4781fbcea17e36b572c33afd704f06fe74bab230da2ead271c7250e066e2729b",
+    "05-smooth": "d1b95934b1802511da8463d2ef0921acdac9d6d1f0ff24aff6069ee29050508a",
+    "06-ripple": "b3e76280bf08485de1946631d2744d6ef5902201576c4929357ef452fabafe0e",
+    "07-dust": "b84a6e4fb75584c4e3522ec92309bdea1caacfd79ea91ab59d0100148b8b75ac",
+    "08-coma": "25adece5539d462ce84e33690f05040cf097958fcac18a0b12effc4c8c3e7ccf",
+    "09-core": "20eab4b75166b017ee96a3653873503465a6bb3a7e0f500ee78cc247d6c267e1",
+    "10-low": "ee7782560eaf5493920066643144e395e6524c12c121ce58876588972b8c9f6e",
+    "11-high": "25aed1745b02e00d277c0bc39a0b97751908ef411ba2ca86b55363cc335af07b",
+    "12-vent": "2a1e5d417357a42c728d1028d13fb9edb8e5d08218d2832373509db54d849384",
+    "13-return": "19db48f6b5d474c22873de1d238211f3af552e44079c5d098fcc0904d94a73cb"
+  },
+  "errors": [],
+  "comparisons": {
+    "core": {
+      "before": "10-low",
+      "after": "11-high",
+      "regionXYWH": [
+        475,
+        246,
+        380,
+        274
+      ],
+      "meanAbsRGB": 68.642,
+      "changedMaxChannelGt8": 81187,
+      "totalPixels": 104120,
+      "percentChanged": 77.97
+    },
+    "plasma": {
+      "before": "05-smooth",
+      "after": "06-ripple",
+      "regionXYWH": [
+        280,
+        235,
+        700,
+        200
+      ],
+      "meanAbsRGB": 12.992,
+      "changedMaxChannelGt8": 74990,
+      "totalPixels": 140000,
+      "percentChanged": 53.56
+    }
+  }
+}

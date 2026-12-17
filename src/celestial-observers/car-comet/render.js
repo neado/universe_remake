@@ -90,6 +90,7 @@ function rock(pixels,w,h,cam,phase) {
   const alt=radians(phase), slope=Math.tan(alt);
   const x0=max(0,Math.floor(px-1.42*r)), x1=Math.min(w,Math.ceil(px+1.42*r));
   const y0=max(0,Math.floor(py-1.42*r)), y1=Math.min(h,Math.ceil(py+1.42*r));
+  let direct=0,visible=0;
   const z=new Float32Array(w*h).fill(-2);
   for(let y=y0;y<y1;y++) for(let x=x0;x<x1;x++) {
     const a=(x-px)/r, b=(y-py)/r;
@@ -98,7 +99,8 @@ function rock(pixels,w,h,cam,phase) {
   for(let y=y0;y<y1;y++) for(let x=x0;x<x1;x++) {
     const i=y*w+x,h0=z[i];
     if(h0<0)continue;
-    const dx=(z[i+1]??h0)-h0,dy=(z[i+w]??h0)-h0;
+    visible++;
+    const dx=x+1<w?z[i+1]-h0:0, dy=y+1<h?z[i+w]-h0:0;
     const nx=dx*r,ny=dy*r;
     const lambert=max(0,((nx*c+ny*d)*cos(alt)+sin(alt))/sqrt(1+nx*nx+ny*ny));
     let light=lambert;
@@ -107,6 +109,7 @@ function rock(pixels,w,h,cam,phase) {
       if(xx<0||yy<0||xx>=w||yy>=h) break;
       if(z[yy*w+xx]>h0+slope*a/r+.002) { light*=.045;break; }
     }
+    if(light>0 && light===lambert) direct++;
     const u=((x-px)*c+(y-py)*d)/r, v=((y-py)*c-(x-px)*d)/r;
     const flecks=cloud(u*56,v*56,4);
     const frost=clip((noise(u*6,v*6)+.96*flecks-1.27)*4);
@@ -116,6 +119,7 @@ function rock(pixels,w,h,cam,phase) {
     pixels[4*i+1]=7+ambience*17+(186+20*frost)*luminance;
     pixels[4*i+2]=13+ambience*29+(167+65*frost)*luminance;
   }
+  return visible?direct/visible:null;
 }
 
 function gas(g,w,h,cam,state) {
@@ -172,8 +176,9 @@ function gas(g,w,h,cam,state) {
     p[i+1]=curve(p[i+1]+ions*140+neutral*.79+halo*205+ice*1.34);
     p[i+2]=curve(p[i+2]+ions*375+neutral*.53+halo*271+ice*1.60);
   }
-  if(near) rock(p,w,h,cam,state.phase);
+  const direct=near?rock(p,w,h,cam,state.phase):null;
   g.putImageData(block,0,0);
+  return direct;
 }
 
 function grains(g,w,h,cam,sight) {
@@ -221,7 +226,8 @@ export function createRenderer(canvas) {
     if(canvas.width!==w||canvas.height!==h) {canvas.width=w;canvas.height=h;}
     g.drawImage(background,0,0);
     const cam=camera(w,h,state);
-    gas(g,w,h,cam,state);
+    const direct=gas(g,w,h,cam,state);
     grains(g,w,h,cam,state.sight);
+    return direct;
   };
 }
