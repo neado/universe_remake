@@ -1,6 +1,9 @@
 // Strictly registered Atlas orbits. Neither catalog aliases nor
 // deep-approach or generated bodies are dispatch keys.
 const entries = new Map([
+  ['vegad-i', ['vega','vega-d']], ['vegad-ii', ['vega','vega-d']],
+  ['carc-i', ['carina','carina-c']], ['card-i', ['carina','carina-d']],
+  ['card-ii', ['carina','carina-d']], ['card-iii', ['carina','carina-d']],
   ['sir3-iii', ['sirius','sirius-3']], ['sir4-i', ['sirius','sirius-4']],
   ['vegab-i', ['vega','vega-b']], ['vegac-i', ['vega','vega-c']],
   ['vegac-ii', ['vega','vega-c']], ['vega-d', ['vega',null]],
