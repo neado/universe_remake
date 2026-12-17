@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 import numpy as np
 root=Path(sys.argv[1])
-boxes={8:(680,305,940,488),32:(620,320,940,488),59:(630,280,970,475),86:(650,280,925,482)}
+boxes={8:(680,305,940,488),32:(1000,50,1200,195),59:(1130,415,1490,700),86:(1050,460,1420,700)}
 result={}
 for phase,box in boxes.items():
  def read(k):
