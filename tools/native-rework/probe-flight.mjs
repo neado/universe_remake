@@ -89,7 +89,7 @@ async function run(id) {
    const pathB=await shot(`${phase}-b`);
    assert.notEqual(before.mode,after.mode);
    assert.equal(before.phase,after.phase);
-   assert(before.camera?.length===7 && after.camera?.length===7,'record actual held camera');
+   assert(before.camera?.length===8 && after.camera?.length===8,'record actual held camera');
    assert.deepEqual(before.camera,after.camera,'same real camera transform before/after');
    const diff=JSON.parse(execFileSync('python',[comparePixels,pathA,pathB],{encoding:'utf8'}));
    frames.push({phase,before,after,diff,pathA,pathB,flightA:poseA.flight,flightB:poseB.flight});

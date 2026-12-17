@@ -43,7 +43,7 @@ large=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
 draw.text((24,13),id+' · Explore 原生飞行主景 · '+build[:12],font=large,fill='#e3f1ff')
 for i,pair in enumerate(report['frames']):
     assert pair['before']['phase']==pair['after']['phase']
-    assert len(pair['before']['camera'])==7 and pair['before']['camera']==pair['after']['camera']
+    assert len(pair['before']['camera'])==8 and pair['before']['camera']==pair['after']['camera']
     assert pair['before']['measured'] != pair['after']['measured'] and pair['before']['mode'] != pair['after']['mode']
     assert pair['diff']['pixelsOver16']>250, f'insufficient visual difference, {id} phase {pair["phase"]}'
     for j,key in enumerate(('before','after')):

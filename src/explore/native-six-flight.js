@@ -196,7 +196,7 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
       hud.dataset.phase = u.toFixed(5);
       hud.dataset.held = String(Boolean(hold));
       if (hold) {
-        const pose = [...scene.camera.position.toArray(), ...scene.camera.quaternion.toArray()];
+        const pose = [...scene.camera.position.toArray(), ...scene.camera.quaternion.toArray(), scene.camera.fov];
         hud.dataset.heldCamera = JSON.stringify(pose.map(x => Number(x.toFixed(6))));
       } else delete hud.dataset.heldCamera;
     }

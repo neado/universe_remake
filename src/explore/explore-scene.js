@@ -10733,7 +10733,7 @@ export class ExploreScene {
       }
       this.camera.position.lerp(desiredCamPos, camLerp);
       this._camLookTarget.lerp(desiredLook, camLerp);
-      this.camera.up.lerp(targetUp, snapOrbitCam || this.homeportArrival ? 1 : (1 - Math.exp(-dt * 6.8))).normalize();
+      this.camera.up.lerp(targetUp, snapOrbitCam || this.homeportArrival || nativeFrameHold ? 1 : (1 - Math.exp(-dt * 6.8))).normalize();
     }
     const camToShipDist = this.camera.position.distanceTo(this.shipPos);
     const isNearShipMode = this.shipCloseInspect || this.cameraMode === 'chase' || this.cameraMode === 'cruise' || this.cameraMode === 'scenic';
@@ -10742,6 +10742,10 @@ export class ExploreScene {
       : 0.35;
     if (Math.abs(this.camera.near - wantNear) > 0.005) {
       this.camera.near = wantNear;
+      this.camera.updateProjectionMatrix();
+    }
+    if (nativeFrameHold && this.camera.fov !== targetFov) {
+      this.camera.fov = targetFov;
       this.camera.updateProjectionMatrix();
     }
     this.camera.lookAt(this._camLookTarget);
