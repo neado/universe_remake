@@ -1,0 +1,172 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "ori-desert",
+  "sourceCommit": "582107b98727f2881ca0b493a4f427a15a38019389d7e672cd76ae06bde80d8d",
+  "build": "bf6fd85fd6d50e124d1cde498e8445e9e1be0c092627628f224e97a06cf18dbd",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "4a65f0fa500c49eabf943c6bc1382a7556e9f5c9fc7c69c5dc46a282811b3ae3"
+    }
+  },
+  "routes": {
+    "deep-approach:ori-desert": {
+      "kind": "flight-scene",
+      "entry": "Explore → 古代星门 → G → 古沙遗迹内星 → 开始实景观测 [G]",
+      "exit": "返回飞行并接管 / Esc，原生追尾切回并实测 W 位移",
+      "focus": "G 打开落在切换实景对照；两种退出均还给原生 canvas",
+      "reset": "关闭后 G 重开和离开后从目录重新进入，均回到覆沙默认",
+      "neighbor": "同星系 ori-moon 能进入和离开，不显示古沙主景读值",
+      "change": {
+        "action": "同一机位切换风蚀前后；平均覆沙厚度（行星模型半径的百分比）",
+        "channel": "main-renderer",
+        "before": 0.18046,
+        "after": 0.01444
+      },
+      "report": {
+        "file": "replay-report.json",
+        "sha256": "46c4830aaf98306ad8cac4951da170b634e4cca611663041938c28e631aefdea"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-guide.png",
+      "sha256": "043a446814556e4ef68ab80960bcf3bfaf8ec2015f94bb6ec10de88a8dcf70c3",
+      "caption": "G 打开古代星门目录，选中目标名称进入",
+      "route": "deep-approach:ori-desert",
+      "build": "bf6fd85fd6d50e124d1cde498e8445e9e1be0c092627628f224e97a06cf18dbd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/02-entry-covered.png",
+      "sha256": "51c0254347b1334272bc3c1afc7d84564786c9902013346d5b4e6ac18af6a830",
+      "caption": "入口远景：首次打开就看见破口盆地与成列岩脊",
+      "route": "deep-approach:ori-desert",
+      "build": "bf6fd85fd6d50e124d1cde498e8445e9e1be0c092627628f224e97a06cf18dbd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/03-middle-covered.png",
+      "sha256": "c67cfdceab98e9a08dca4c8503effc84881e57f00dcedeabb0a7c75ae78dc7c0",
+      "caption": "中景：覆沙集中在受遮蔽的背风侧",
+      "route": "deep-approach:ori-desert",
+      "build": "bf6fd85fd6d50e124d1cde498e8445e9e1be0c092627628f224e97a06cf18dbd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/03b-middle-transition.png",
+      "sha256": "0885999a3dd8b57416296588c0c688300d78a1c5d1f0a86d9bcabba77637a44b",
+      "caption": "同岩脊：玩家切换后约 0.37 秒，积沙正逐渐退去",
+      "route": "deep-approach:ori-desert",
+      "build": "bf6fd85fd6d50e124d1cde498e8445e9e1be0c092627628f224e97a06cf18dbd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/04-middle-exposed.png",
+      "sha256": "d7a247604230f3f22b8e3af11c720d17bc6c59d89d13eac79f6b48a2b0700e4f",
+      "caption": "同一机位切换：沙退后露出断开的岩脊",
+      "route": "deep-approach:ori-desert",
+      "build": "bf6fd85fd6d50e124d1cde498e8445e9e1be0c092627628f224e97a06cf18dbd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/05-near-covered.png",
+      "sha256": "bfa133fc5119e6fa634953c9e913bc2c547aed14a6a50aa75cac229bf311ac69",
+      "caption": "近掠：沿盆缘看雅丹陡头与长尾",
+      "route": "deep-approach:ori-desert",
+      "build": "bf6fd85fd6d50e124d1cde498e8445e9e1be0c092627628f224e97a06cf18dbd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/06-near-exposed.png",
+      "sha256": "ab389ccfdb9a06829b61b9653fa667addf53b3e086b5cb6f82ab06bb22cb85b6",
+      "caption": "近掠同机位：薄覆沙与基岩投影",
+      "route": "deep-approach:ori-desert",
+      "build": "bf6fd85fd6d50e124d1cde498e8445e9e1be0c092627628f224e97a06cf18dbd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/07-departure.png",
+      "sha256": "22bb4b1a7c7d974decdc9ca05e30d3cea9dc545327255bbffb24976065328aee",
+      "caption": "后段巡飞：离开盆地，过向背光半球",
+      "route": "deep-approach:ori-desert",
+      "build": "bf6fd85fd6d50e124d1cde498e8445e9e1be0c092627628f224e97a06cf18dbd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/08-manual.png",
+      "sha256": "05fe159e901422e8780321132838f221b246dd1b05270d1184c7c028bed4615e",
+      "caption": "退出主景后手动 W 推进，原生追尾",
+      "route": "deep-approach:ori-desert",
+      "build": "bf6fd85fd6d50e124d1cde498e8445e9e1be0c092627628f224e97a06cf18dbd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    },
+    {
+      "file": "frames/09-neighbor.png",
+      "sha256": "a5f219b52da6507314ed98ef0705a854bb2ac8605e9a82be0edcb99136dcb1e2",
+      "caption": "同星域负例：霜晶伴行卫星未挂古沙效果",
+      "route": "deep-approach:ori-desert",
+      "build": "bf6fd85fd6d50e124d1cde498e8445e9e1be0c092627628f224e97a06cf18dbd",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "b7ac8fd3233e9c50566b8ce689af3f13d45d9827aeb060b58ad7d242fd58d106"
+  }
+}
