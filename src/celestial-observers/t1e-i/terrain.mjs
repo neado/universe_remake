@@ -176,7 +176,10 @@ function pose(lon,roll,pitch,a,b,c){
 
 export function createTerrain(field) {
   const layer=document.createElement('canvas');
-  const gl=layer.getContext('webgl2',{antialias:false,alpha:true,depth:true,preserveDrawingBuffer:false});
+  // This detached WebGL canvas is composited into the live instrument's 2D
+  // canvas. Keep the buffer until that copy; a browser may discard a
+  // transient drawing buffer after presentation even for an offscreen layer.
+  const gl=layer.getContext('webgl2',{antialias:false,alpha:true,depth:true,preserveDrawingBuffer:true});
   if(!gl||gl.getParameter(gl.MAX_TEXTURE_SIZE)<RES)return null;
   const {vertices,indices,map}=body(field);
   const mesh=gl.createBuffer(),faces=gl.createBuffer();
@@ -204,6 +207,7 @@ export function createTerrain(field) {
   gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
   gl.clearColor(0,0,0,0);
   const count=indices.length;
+  let readback=null;
   return {
     draw(ctx,{x,y,r,longitude,light,channel,flyby}){
       if(gl.isContextLost())return false;
@@ -234,7 +238,32 @@ export function createTerrain(field) {
         }
         gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0);
       }
-      ctx.save();ctx.resetTransform();ctx.drawImage(layer,0,0);ctx.restore();
+      // Copy the actual depth-tested GPU draw, not a potentially stale
+      // compositor snapshot of the detached WebGL canvas. Chromium may
+      // present a black or previous frame when that canvas is drawn into
+      // a separate 2D context, including after the first successful draw.
+      if(gl.getError()!==gl.NO_ERROR || gl.isContextLost())return false;
+      if(!readback || readback.length!==w*h*4)readback=new Uint8Array(w*h*4);
+      gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,readback);
+      if(gl.getError()!==gl.NO_ERROR || gl.isContextLost())return false;
+      const composed=ctx.getImageData(0,0,w,h), pixels=composed.data;
+      let shaded=0;
+      for(let row=0;row<h;row++){
+        let src=(h-1-row)*w*4, dst=row*w*4;
+        for(let col=0;col<w;col++,src+=4,dst+=4){
+          const a=readback[src+3];
+          if(!a)continue;
+          shaded++;
+          if(a===255){
+            pixels[dst]=readback[src];pixels[dst+1]=readback[src+1];pixels[dst+2]=readback[src+2];
+          }else{
+            const cover=a/255, sky=1-cover;
+            for(let k=0;k<3;k++)pixels[dst+k]=readback[src+k]*cover+pixels[dst+k]*sky;
+          }
+        }
+      }
+      if(!shaded)return false;
+      ctx.putImageData(composed,0,0);
       return true;
     },
     dispose(){

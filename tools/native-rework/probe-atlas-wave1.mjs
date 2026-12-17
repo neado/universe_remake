@@ -80,6 +80,8 @@ try {
      reader=async()=>{
       const longitude=Number(await panel.locator('[data-key=longitude]').inputValue());
       const light=Number(await panel.locator('[data-key=light]').inputValue());
+      const engine = await panel.locator('canvas').getAttribute('data-engine');
+      assert.equal(engine,'mesh','require live Eos relief mesh, not the image fallback');
       return panel.locator('[data-rendered^="{"]').evaluate(async(el,want)=>{
         const until=performance.now()+24000;
         do {

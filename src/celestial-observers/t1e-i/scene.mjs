@@ -74,8 +74,13 @@ export function paint(canvas,field,state) {
   const w=rect.width,h=rect.height;
   if (!w||!h) return;
   const {width,height,density}=pixelSize(rect);
-  canvas.width=width;canvas.height=height;
+  // Reassigning the same width/height discards the visible 2D backing
+  // store. On some compositors repeated slider redraws then become black.
+  if (canvas.width!==width || canvas.height!==height) {
+    canvas.width=width; canvas.height=height;
+  }
   const ctx=canvas.getContext('2d',{willReadFrequently:true,alpha:false});
+  ctx.resetTransform();
   const phone=w<700, chart=state.view==='orbit', map=state.view==='map';
   const x=phone?w*.51:w*.673, y=phone?h*.365:h*.484;
   const flyby=state.view==='flyby';
