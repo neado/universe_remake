@@ -1,6 +1,24 @@
 /** Shared lifetime and keyboard behavior; targets own every observation and graphic. */
+const observationRegistry = [];
+
+/** Lookup whether an authored celestial body exposes a dedicated observation dialog. */
+export function findObservationFor(systemId, targetId) {
+  if (!targetId) return null;
+  for (const entry of observationRegistry) {
+    try {
+      if (entry.matches(systemId, targetId)) {
+        return { id: entry.id, label: entry.label };
+      }
+    } catch {
+      // Ignore malformed matchers from isolated targets.
+    }
+  }
+  return null;
+}
+
 export function createObservationShell({ id, label, matches, render }) {
   if (!/^[a-z0-9-]+$/.test(id)) throw new TypeError('Invalid observation ID');
+  observationRegistry.push({ id, label, matches });
   const roots = new WeakMap();
   return function sync(app, systemId, targetId, resetInput) {
     if (!app) return;
@@ -19,7 +37,9 @@ export function createObservationShell({ id, label, matches, render }) {
     const launch = doc.createElement('button');
     const style = doc.createElement('style');
     style.textContent = `
-      .atlas-observation-launch{position:absolute;bottom:max(98px,env(safe-area-inset-bottom));left:16px;z-index:7;min-height:44px;padding:7px 14px;background:#132731;color:#f0fcff;border:1px solid #83b9c9;border-radius:9px;pointer-events:auto}
+      .atlas-observation-launch{position:absolute;bottom:max(98px,env(safe-area-inset-bottom));left:16px;z-index:7;min-height:44px;padding:7px 14px;background:linear-gradient(135deg,rgba(16,44,58,.94),rgba(13,31,46,.94));color:#f3fdff;border:1px solid rgba(132,226,238,.86);border-radius:10px;box-shadow:0 0 0 1px rgba(255,212,121,.22),0 6px 18px rgba(4,12,24,.52),0 0 14px rgba(102,220,235,.22);font-weight:600;letter-spacing:.02em;cursor:pointer;pointer-events:auto;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,background .16s ease}
+      .atlas-observation-launch::before{content:'✦ ';color:#ffd479}
+      .atlas-observation-launch:hover{transform:translateY(-1px);border-color:#ffd479;background:linear-gradient(135deg,rgba(22,60,78,.97),rgba(16,40,58,.97));box-shadow:0 0 0 1px rgba(255,212,121,.45),0 8px 22px rgba(4,12,24,.6),0 0 18px rgba(255,212,121,.25)}
       #app:is(.hud-hidden,.clean-view,.warp-active) .atlas-observation-launch{display:none}
       .atlas-observation-shell{box-sizing:border-box;width:min(var(--observation-width,830px),calc(100vw - 18px));max-height:calc(100dvh - 18px);overflow:auto;color:#eef7ff;background:var(--observation-bg,#111d30);border:1px solid var(--observation-accent,#87bbc9);border-radius:14px;padding:clamp(9px,2.1vw,20px);font:14px/1.45 system-ui,sans-serif;color-scheme:dark}
       .atlas-observation-shell::backdrop{background:#070a17d6}

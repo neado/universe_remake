@@ -3,6 +3,7 @@ import { syncCygnusM1Orbit } from './celestial-observers/cygd-i/bridge.mjs';
 import { syncAureliaDOrbit, getAureliaDCanvasSampler } from './celestial-observers/dgarden-i/bridge.mjs';
 import { activeAtlas6, syncAtlas6 } from './celestial-observers/_coordinatorAtlas6/sync.mjs';
 import { atlas6MoonHost } from './celestial-observers/_coordinatorAtlas6/identity.mjs';
+import { findObservationFor } from './celestial-observers/_shared/shell.js';
 import { syncShepherdObservation } from './celestial-observers/dyson-shepherd/index.mjs';
 import './celestial-observers/dyson-shepherd/style.css';
 import { syncEmberObservation } from './celestial-observers/sanctum-ember/index.js';
@@ -743,6 +744,14 @@ function selectMoon(id) {
   updateInterface();
 }
 
+function resolveAuthoredObservation(targetId) {
+  if (!targetId) return null;
+  if (state.systemSpec && !state.systemSpec.isCatalogPreset) return null;
+  return findObservationFor(state.systemSpec?.id ?? 'sol', targetId);
+}
+
+let pendingObservationAutoOpen = null;
+
 function renderPlanetList() {
   const host = $('#planet-list');
   if (!host) return;
@@ -762,7 +771,9 @@ function renderPlanetList() {
       : state.orbitMode === 'au'
         ? `${(body.semiMajorAxisKm / AU_KM).toFixed(2)} AU`
         : `${body.orbit.toFixed(1)} u · 展示`;
-    button.innerHTML = `<i style="--planet-color:#${color}"></i><span>${catalogName(body)}</span><small>${orbitLabel}</small>`;
+    const bodyObs = resolveAuthoredObservation(body.id);
+    const bodyBadge = bodyObs ? `<em class="planet-obs-badge" title="含专属观测器：${bodyObs.label}">✦ 观测</em>` : '';
+    button.innerHTML = `<i style="--planet-color:#${color}"></i><span>${catalogName(body)}</span>${bodyBadge}<small>${orbitLabel}</small>`;
     const selectedParentId = selectedMoon?.parentId ?? (generated ? state.selectedSystemPlanet : state.selectedPlanet);
     button.setAttribute('aria-pressed', String(body.id === selectedParentId));
     host.append(button);
@@ -771,7 +782,9 @@ function renderPlanetList() {
       button.type = 'button';
       button.dataset.moon = moon.id;
       button.className = 'planet-row moon-row';
-      button.innerHTML = `<i style="--planet-color:#${moon.color.toString(16).padStart(6, '0')}"></i><span>↳ ${catalogName(moon)}</span><small>${chartName(body)}</small>`;
+      const moonObs = resolveAuthoredObservation(moon.id);
+      const moonBadge = moonObs ? `<em class="planet-obs-badge" title="含专属观测器：${moonObs.label}">✦ 观测</em>` : '';
+      button.innerHTML = `<i style="--planet-color:#${moon.color.toString(16).padStart(6, '0')}"></i><span>↳ ${catalogName(moon)}</span>${moonBadge}<small>${chartName(body)}</small>`;
       button.setAttribute('aria-pressed', String(state.selectedMoon === moon.id));
       host.append(button);
     }
@@ -1866,6 +1879,16 @@ function updateInterface() {
     grandOrbitBtn.textContent = '抵近' + cameraName + ' · ' + (orbitTarget?.name ?? '跃迁');
     grandOrbitBtn.title = '系内跃迁 · 按 V 切换第一视角与星舰追尾';
   }
+  const obsBtn = byId('enter-observation-btn');
+  if (obsBtn) {
+    const orbitTarget = resolveCurrentOrbitWarpTarget();
+    const obs = state.view === 'solar' && orbitTarget ? resolveAuthoredObservation(orbitTarget.id) : null;
+    obsBtn.hidden = !obs;
+    if (obs) {
+      obsBtn.textContent = `✦ 专属观测 · ${obs.label}`;
+      obsBtn.title = `跃迁至 ${orbitTarget.name} 近轨并自动打开「${obs.label}」观测器`;
+    }
+  }
   renderWarpPopover();
   updateWarpBanner(state.atlasWarpFrame);
 }
@@ -2719,6 +2742,17 @@ function updateOrbitWonderHUD(dt) {
   syncMillerClockObservation(app, observationPrimary ? state.systemSpec?.id : null, observationPrimary ? state.orbitBody?.id : null, resetNavigationInput);
   syncSolarCoronagraph(app, observationPrimary, requestAppFrame);
   syncEnceladusObservation(app, observationPrimary, requestAppFrame);
+  if (pendingObservationAutoOpen) {
+    if (performance.now() > pendingObservationAutoOpen.expiresAt || (state.view !== 'orbit' && !atlasWarpDrive.isActive())) {
+      pendingObservationAutoOpen = null;
+    } else if (observationPrimary && state.orbitBody?.id === pendingObservationAutoOpen.targetId) {
+      const launchBtn = app.querySelector(`button.atlas-observation-launch[data-atlas-observation="${pendingObservationAutoOpen.id}"]`);
+      if (launchBtn && !launchBtn.hidden) {
+        pendingObservationAutoOpen = null;
+        launchBtn.click();
+      }
+    }
+  }
   const sanderSlot=byId('orbit-mercury-sander-slot');
   const sanderAllowed=mayOpenMercurySanderSurvey();
   if(sanderSlot && sanderSlot.hidden===sanderAllowed) sanderSlot.hidden=!sanderAllowed;
@@ -3073,8 +3107,20 @@ function performAction(action) {
       break;
     }
     case 'enter-grand-orbit': {
+      pendingObservationAutoOpen = null;
       const target = resolveCurrentOrbitWarpTarget();
       startIntraWarpToTarget(target);
+      break;
+    }
+    case 'enter-observation': {
+      const target = resolveCurrentOrbitWarpTarget();
+      const obs = target ? resolveAuthoredObservation(target.id) : null;
+      if (target && obs) {
+        pendingObservationAutoOpen = { id: obs.id, targetId: target.id, expiresAt: performance.now() + 25000 };
+        startIntraWarpToTarget(target);
+      } else if (target) {
+        startIntraWarpToTarget(target);
+      }
       break;
     }
     case 'toggle-warp-menu': {
@@ -3091,6 +3137,7 @@ function performAction(action) {
       break;
     }
     case 'warp-cancel': {
+      pendingObservationAutoOpen = null;
       atlasWarpDrive.cancel();
       break;
     }
