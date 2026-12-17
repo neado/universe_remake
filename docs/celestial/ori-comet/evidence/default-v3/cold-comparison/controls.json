@@ -294,7 +294,18 @@
           "viewport": [
             1060,
             696
-          ]
+          ],
+          "coldDeltaVsV2": {
+            "fixedROI": [
+              280,
+              215,
+              700,
+              490
+            ],
+            "pixels": 115500,
+            "meanAbsRGB8bit": 4.25364,
+            "changedOver8": 11242
+          }
         },
         {
           "file": "cold-comparison/v3-tick-46.png",
@@ -378,7 +389,18 @@
           "viewport": [
             1060,
             696
-          ]
+          ],
+          "coldDeltaVsV2": {
+            "fixedROI": [
+              280,
+              215,
+              700,
+              490
+            ],
+            "pixels": 115500,
+            "meanAbsRGB8bit": 15.56087,
+            "changedOver8": 40273
+          }
         },
         {
           "file": "cold-comparison/v3-tick-80.png",
@@ -462,7 +484,18 @@
           "viewport": [
             1060,
             696
-          ]
+          ],
+          "coldDeltaVsV2": {
+            "fixedROI": [
+              280,
+              215,
+              700,
+              490
+            ],
+            "pixels": 115500,
+            "meanAbsRGB8bit": 20.04464,
+            "changedOver8": 52659
+          }
         }
       ]
     }

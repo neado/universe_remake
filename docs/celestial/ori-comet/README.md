@@ -1,5 +1,9 @@
 # 星门掠空冰彗星 · 旋喷尘壳
 
+**当前交接：普通抵近即显示局部喷口和不规则彗核，无需第二次 G。** [默认入场原生验收（十张图、连续飞行、冷入场对照、双哈希）](evidence/default-v3/README.md) · [协调员接线补丁](evidence/default-v3/coordination-entry.patch)。仅在精确系统和路线采用可选 `{defaultOnEntry:true}`；用 G 关对照时回到 24 m/s 并保留主景，离开时卸载。隔离源码接线已实测，尚未正式合入。下面保留早期候选说明与原实验记录；旧版的按 G 初始化方式不是本次建议。
+
+## 历史交付说明
+
 唯一登记路线 `deep-approach:ori-comet`，星门系统 `ancient-gate`。这是 Explore 飞行主景候选，不是仪器或叠在画面上的合成图。协调员接线建议：在 `src/explore/native-six-flight.js` 导入目标的 `createNativeEffect` 并将 `['ori-comet', ['ancient-gate', orionComet,'旋喷尘壳间距对照',null]]` 加入主景注册表。正式入口尚待协调员接线，本分支不会修改或提交任何共享入口文件。隔离构建工具只在内存里模拟这两行，在单独的证据输出中生成测试游戏，不改官方产物。
 
 **观测依据。** [NASA/Hubble 对 Hale–Bopp 喷出物的观测](https://science.nasa.gov/missions/hubble/hubble-sees-material-ejected-from-comet-hale-bopp/)提供旋转活动源的现实类比；[Samarasinha 的原始论文](https://doi.org/10.1086/312469)讨论宽活动区与彗发形态。此处并非复原 Hale–Bopp，更不是对虚构星门系统的观测。

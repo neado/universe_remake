@@ -22,6 +22,10 @@ if (p/'pair/cold-controls.json').exists():
   for j,key in enumerate(['v2','v3']):
    rec=paired['views'][key]['shots'][k];dest=f/rec['file'];shutil.copyfile(p/'pair'/rec['file'],dest);rec.update(entry(dest),viewport=[1060,696])
    im=Image.open(dest);assert im.size==(1060,696);im.thumbnail((580,381),Image.Resampling.LANCZOS);x=12+j*600;y=54+k*435;board.paste(im,(x,y));draw.text((x,y+383),key.upper()+' '+labels[k],font=font,fill='white')
+ import numpy as np
+ for num in range(3):
+  a,b=[np.asarray(Image.open(o/paired['views'][k]['shots'][num]['file']).convert('RGB')).astype(np.int16) for k in ['v2','v3']]
+  roi=np.abs(a[215:490,280:700]-b[215:490,280:700]);paired['views']['v3']['shots'][num]['coldDeltaVsV2']={'fixedROI':[280,215,700,490],'pixels':420*275,'meanAbsRGB8bit':round(float(roi.mean()),5),'changedOver8':int((roi.max(axis=2)>8).sum())}
  board.save(f/'paired.jpg',quality=92);save(f/'controls.json',paired);met.update(coldMatchedViews=entry(f/'controls.json'));comp='- [三组 V2/V3 不按第二次 G 的同机位对照](cold-comparison/paired.jpg)（[全视口与相机矩阵](cold-comparison/controls.json)）。辅助对照，在十张新版原图之外。\n'
 save(o/'report/measurements.json',met);man['routes'][route]['report']=entry(o/'report/measurements.json');save(o/'native-proof.json',man)
 frames='\n'.join(str(i+1)+'. ['+f['caption']+']('+f['file']+')' for i,f in enumerate(man['frames']))

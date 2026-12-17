@@ -331,6 +331,6 @@
   "targetCommit": "87c7f26f11695a58682f99643cef5f3b75110c9bd537627ada244a082bc7fbad",
   "coldMatchedViews": {
     "file": "cold-comparison/controls.json",
-    "sha256": "4cc47256635cb471ae6d4a0dd10aa6914ba38c5dd80192b721c86dab95388854"
+    "sha256": "95fdbb756b41eab6aff191a5bdf4147f23476771461b5cc28c83414a66d145a3"
   }
 }
