@@ -1,0 +1,13 @@
+diff --git a/src/explore/native-six-flight.js b/src/explore/native-six-flight.js
+--- a/src/explore/native-six-flight.js
++++ b/src/explore/native-six-flight.js
+@@ -1,3 +1,4 @@
++import { createNativeEffect as arrHaze } from '../celestial-observers/arr-toxic/native.mjs';
+ import { createNativeEffect as oceanicaArc } from '../celestial-observers/kep-icegiant/native.mjs';
+ import { openNativeStudy as iceGiantStudy } from '../celestial-observers/bin-icegiant/index.js';
+ import { openNativeStudy as beltStudy } from '../celestial-observers/ori-belt/index.js';
+@@ -15,3 +16,4 @@
+ const targets = new Map([
++  ['arr-toxic', ['arrakis-dune', arrHaze, '云顶吸收带对照', null]],
+   ['kep-icegiant', ['kepler-oceanica', oceanicaArc, '窄环弧掩光对照', null]],
+   ['bin-icegiant', ['cygnus-binary', iceGiant, '双星照明对照', iceGiantStudy]],
