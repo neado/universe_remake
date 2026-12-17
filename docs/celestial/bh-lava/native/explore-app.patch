@@ -1,0 +1,41 @@
+diff --git a/src/explore/explore-app.js b/src/explore/explore-app.js
+index 217a51d..dfec808 100644
+--- a/src/explore/explore-app.js
++++ b/src/explore/explore-app.js
+@@ -40,6 +40,7 @@ import { syncFrostRebound } from '../celestial-observers/dys-moon/index.js';
+ import { syncHeliosSpokes } from '../celestial-observers/dys-gas/index.js';
+ import { syncSlideRunout } from '../celestial-observers/dys-desert/index.js';
+ import { syncMareBreach } from '../celestial-observers/bin-moon/index.js';
++import { lavaShortcut, syncLavaTour } from '../celestial-observers/bh-lava/explore.mjs';
+ import { syncTidalOffset } from '../celestial-observers/bh-moon/index.js';
+ import { syncCassiniAsh } from '../celestial-observers/car-rock-moon/index.js';
+ import { syncOuterAzure } from '../celestial-observers/imp-icegiant/index.js';
+@@ -655,7 +656,7 @@ function syncColonyPanel(st) {
+             colonyPanelOpen = false;
+             syncColonyPanel(scene.getStatus());
+           }
+-          if (res?.id === 'bh-moon' && st.systemId === 'gargantua-bh') {
++          if ((res?.id === 'bh-moon' || res?.id === 'bh-lava') && st.systemId === 'gargantua-bh') {
+             colonyPanelOpen = false;
+             syncColonyPanel(scene.getStatus());
+           }
+@@ -700,6 +701,11 @@ function syncColonyPanel(st) {
+           }
+         });
+         listEl.appendChild(btn);
++        const lava = lavaShortcut(document, st.systemId, item.id, scene, resetFlightInput, () => {
++          colonyPanelOpen = false;
++          syncColonyPanel(scene.getStatus());
++        });
++        if (lava) listEl.appendChild(lava);
+         if (item.id === 'kep-star' || (item.id === 'kep-22b' && activeCat === 'planets')) {
+           listEl.appendChild(item.id === 'kep-star' ? createKeplerObservation(resetFlightInput, 'kep-star') : createKeplerObservation(resetFlightInput));
+         }
+@@ -2441,6 +2447,7 @@ function loop() {
+   syncSlideRunout(document,scene,resetFlightInput);
+   syncMareBreach(document,scene,resetFlightInput);
+   syncTidalOffset(document,scene,resetFlightInput);
++  syncLavaTour(document,scene,resetFlightInput);
+   syncCassiniAsh(document,scene,resetFlightInput);
+   syncOlympus(document,scene,resetFlightInput);
+   syncOlympusTerraces(document,scene,resetFlightInput);
