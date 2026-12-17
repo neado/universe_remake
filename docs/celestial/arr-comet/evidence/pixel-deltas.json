@@ -1,0 +1,82 @@
+[
+  {
+    "phasePercent": 26,
+    "roiXYWH": [
+      445,
+      242,
+      102,
+      99
+    ],
+    "rgbMeanA": 107.411501,
+    "rgbMeanB": 94.032152,
+    "signedBMinusA": -13.379349,
+    "rgbMAE": 30.326269,
+    "pixelsWithMaxChannelDeltaAtLeast8": 9628,
+    "pixelCount": 10098,
+    "restoredMAE": 0.047699
+  },
+  {
+    "phasePercent": 39,
+    "roiXYWH": [
+      175,
+      228,
+      170,
+      96
+    ],
+    "rgbMeanA": 122.716013,
+    "rgbMeanB": 87.549285,
+    "signedBMinusA": -35.166728,
+    "rgbMAE": 35.437071,
+    "pixelsWithMaxChannelDeltaAtLeast8": 14935,
+    "pixelCount": 16320,
+    "restoredMAE": 0.249101
+  },
+  {
+    "phasePercent": 52,
+    "roiXYWH": [
+      115,
+      155,
+      105,
+      120
+    ],
+    "rgbMeanA": 131.312857,
+    "rgbMeanB": 28.72291,
+    "signedBMinusA": -102.589947,
+    "rgbMAE": 102.591323,
+    "pixelsWithMaxChannelDeltaAtLeast8": 12600,
+    "pixelCount": 12600,
+    "restoredMAE": 0.0
+  },
+  {
+    "phasePercent": 65,
+    "roiXYWH": [
+      115,
+      155,
+      105,
+      120
+    ],
+    "rgbMeanA": 0.476481,
+    "rgbMeanB": 42.690529,
+    "signedBMinusA": 42.214048,
+    "rgbMAE": 42.214048,
+    "pixelsWithMaxChannelDeltaAtLeast8": 12600,
+    "pixelCount": 12600,
+    "restoredMAE": 0.0
+  },
+  {
+    "phasePercent": 78,
+    "roiXYWH": [
+      76,
+      136,
+      101,
+      95
+    ],
+    "rgbMeanA": 2.765433,
+    "rgbMeanB": 49.181831,
+    "signedBMinusA": 46.416397,
+    "rgbMAE": 46.434532,
+    "pixelsWithMaxChannelDeltaAtLeast8": 9594,
+    "pixelCount": 9595,
+    "restoredMAE": 0.026889
+  }
+]

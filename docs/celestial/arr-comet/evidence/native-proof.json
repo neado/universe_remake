@@ -1,0 +1,173 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-comet",
+  "sourceCommit": "6f6b76b9476881e4eeb03d11a448e9a902e3f7bc1ea4fb9ebcccd2cc9f311a25",
+  "build": "11689aea75bc07ba9686893cef1bc5716e5dcb48183d376e86085633d85fac5f",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "5f95273f31367a3bf311a8a52ecddd5a97f8144be716c3c3e8e2b58f47fd12a1"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "227d24b6cc88479243708c97bc8a8b7a779f008acc8b8a023e75e59ea8c97964"
+    }
+  },
+  "routes": {
+    "deep-approach:arr-comet": {
+      "kind": "flight-scene",
+      "entry": "Explore → Arrakis system → G guide → 沙海掠空冰彗星/arr-comet → G or flight launch control; focus enters comparison.",
+      "exit": "Escape stops the approach and returns to explore-canvas; the on-screen return button reaches the same chase-flight canvas in a second session.",
+      "reset": "In an independent second native session B was active before closing with G. Opening again with G restored A, 11.825 world units, 1.21 column factor and compare-button focus.",
+      "neighbor": "After exit, guide selected arr-gas in arrakis-dune: no comet route, shader control or readout. Returning to arr-comet starts the correct default mode.",
+      "focus": "Explicit launch → comparison → keyboard G close → launch button regains focus → G reopen → compare; both exit mechanisms return to explore-canvas.",
+      "movement": "Autoflight traveled 5.952811 world units. After settling in chase flight, W raised the measured speed from 0.000000 to 37.538381.",
+      "change": {
+        "channel": "main-renderer",
+        "action": "Hold the native camera, click 切换实景对照 (B), then click again (A). Actual comet mesh scales, dust-column shader uniform and grains change, not just HUD labels.",
+        "before": "At 52%: outer shell scale 11.825, column 1.210000, ROI mean RGB 131.312857.",
+        "after": "At 52%: outer shell scale 20.339, column 0.409005, ROI mean RGB 28.722910 (MAE 102.591323/255, A-restored MAE 0)."
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "5a8ca6b1359b59591cb3aa86db462f82ba4d5643202bd33875eb66b316566134"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/26-a.png",
+      "sha256": "2195764609a3856563dd7c90de097217e82af0436e17fd8f643e3578a91436f2",
+      "caption": "26% Approach: compact double shell; A early / dense dust, nominal outer scale 11.825 world units.",
+      "route": "deep-approach:arr-comet",
+      "build": "11689aea75bc07ba9686893cef1bc5716e5dcb48183d376e86085633d85fac5f",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/26-b.png",
+      "sha256": "51e3d0fe6c9809831b2bd1a6a02772de41b399d01e7811ba5e5e3917a69fecd2",
+      "caption": "26% Approach: compact double shell; B late / diluted dust, nominal outer scale 20.339 world units.",
+      "route": "deep-approach:arr-comet",
+      "build": "11689aea75bc07ba9686893cef1bc5716e5dcb48183d376e86085633d85fac5f",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/39-a.png",
+      "sha256": "52cd9008e40aad1236894741849b120d5d97f6d1bdc7239c90863495c56aab8f",
+      "caption": "39% Near face: split dust fronts; A early / dense dust, nominal outer scale 11.825 world units.",
+      "route": "deep-approach:arr-comet",
+      "build": "11689aea75bc07ba9686893cef1bc5716e5dcb48183d376e86085633d85fac5f",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/39-b.png",
+      "sha256": "5c51697a3f1bde7a8b2b27f023ade1ccf10fad05a11ed63047778d630bff37b0",
+      "caption": "39% Near face: split dust fronts; B late / diluted dust, nominal outer scale 20.339 world units.",
+      "route": "deep-approach:arr-comet",
+      "build": "11689aea75bc07ba9686893cef1bc5716e5dcb48183d376e86085633d85fac5f",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/52-a.png",
+      "sha256": "6c0f4403c0285dba788ed352a29977004525d2be41f7d3b629d14d5b5a5d67e8",
+      "caption": "52% Grazing view along the rim; A early / dense dust, nominal outer scale 11.825 world units.",
+      "route": "deep-approach:arr-comet",
+      "build": "11689aea75bc07ba9686893cef1bc5716e5dcb48183d376e86085633d85fac5f",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/52-b.png",
+      "sha256": "1497ec5b0a55d5283fa9487dd516ba23b10d7e65765d4ffeb6d03d84197247bb",
+      "caption": "52% Grazing view along the rim; B late / diluted dust, nominal outer scale 20.339 world units.",
+      "route": "deep-approach:arr-comet",
+      "build": "11689aea75bc07ba9686893cef1bc5716e5dcb48183d376e86085633d85fac5f",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/65-a.png",
+      "sha256": "d4d3e687a902fbd68f1342d8a2b9680e7ed8a2220b569fe69553feca3515aabb",
+      "caption": "65% Expanded layer against dark sky; A early / dense dust, nominal outer scale 11.825 world units.",
+      "route": "deep-approach:arr-comet",
+      "build": "11689aea75bc07ba9686893cef1bc5716e5dcb48183d376e86085633d85fac5f",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/65-b.png",
+      "sha256": "389828c45e6f35f1769f3c3c8928b3deea8e31ddada14a4bd4437a7f61c27728",
+      "caption": "65% Expanded layer against dark sky; B late / diluted dust, nominal outer scale 20.339 world units.",
+      "route": "deep-approach:arr-comet",
+      "build": "11689aea75bc07ba9686893cef1bc5716e5dcb48183d376e86085633d85fac5f",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/78-a.png",
+      "sha256": "d33f0abfeca89af950dfc8b299d8833de81adcbd7c235dc3945ad858b55d9008",
+      "caption": "78% Departure: rim crossing on the left; A early / dense dust, nominal outer scale 11.825 world units.",
+      "route": "deep-approach:arr-comet",
+      "build": "11689aea75bc07ba9686893cef1bc5716e5dcb48183d376e86085633d85fac5f",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/78-b.png",
+      "sha256": "d3402b68016dcf842ef3089e4f59d799b51e884162a5231e7d7753fbbfdc45ad",
+      "caption": "78% Departure: rim crossing on the left; B late / diluted dust, nominal outer scale 20.339 world units.",
+      "route": "deep-approach:arr-comet",
+      "build": "11689aea75bc07ba9686893cef1bc5716e5dcb48183d376e86085633d85fac5f",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.png",
+    "sha256": "08a310324544a4bd9146c92eda544a4a386648707d718408cba8ad54e9c872f5"
+  }
+}

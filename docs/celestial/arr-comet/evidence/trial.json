@@ -1,0 +1,917 @@
+{
+  "id": "arr-comet",
+  "sys": "arrakis-dune",
+  "viewport": {
+    "width": 1200,
+    "height": 760
+  },
+  "browser": "138.0.7204.0",
+  "fonts": [
+    {
+      "familyName": "DejaVu Math TeX Gyre (Fontations)",
+      "postScriptName": "DejaVuMathTeXGyre-Regular",
+      "isCustomFont": false,
+      "glyphCount": 21
+    },
+    {
+      "familyName": "Noto Sans CJK SC (Fontations)",
+      "postScriptName": "NotoSansCJKsc-Regular",
+      "isCustomFont": false,
+      "glyphCount": 16
+    }
+  ],
+  "entry": {
+    "route": "deep-approach:arr-comet",
+    "mode": "0",
+    "phase": "0.02759",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "id": "arr-comet",
+      "age": 1,
+      "outerFront": 11.825,
+      "innerFront": 7.425000000000001,
+      "outerColumn": 1.21,
+      "grains": 7200,
+      "label": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+    },
+    "status": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+  },
+  "frames": [
+    {
+      "phase": 26,
+      "before": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.26000",
+        "active": "scrub",
+        "camera": [
+          898.735977,
+          25.527184,
+          1253.348737,
+          -0.046484,
+          0.328053,
+          0.014562,
+          0.943403,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "label": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+        },
+        "status": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+      },
+      "after": {
+        "route": "deep-approach:arr-comet",
+        "mode": "1",
+        "phase": "0.26000",
+        "active": "compare",
+        "camera": [
+          898.735977,
+          25.527184,
+          1253.348737,
+          -0.046484,
+          0.328053,
+          0.014562,
+          0.943403,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "id": "arr-comet",
+          "age": 1.72,
+          "outerFront": 20.339,
+          "innerFront": 12.771,
+          "outerColumn": 0.4090048674959438,
+          "grains": 7200,
+          "label": "沙海冰彗 · 尘爆时相 B / 扩展稀释 · 外锋 3.70 R · 模型"
+        },
+        "status": "沙海冰彗 · 尘爆时相 B / 扩展稀释 · 外锋 3.70 R · 模型"
+      },
+      "restore": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.26000",
+        "active": "compare",
+        "camera": [
+          898.735977,
+          25.527184,
+          1253.348737,
+          -0.046484,
+          0.328053,
+          0.014562,
+          0.943403,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "label": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+        },
+        "status": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+      },
+      "pathA": "frames/26-a.png",
+      "pathB": "frames/26-b.png",
+      "flightA": {
+        "position": [
+          892.4256140200397,
+          23.24549162059403,
+          1247.2476550475615
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          892.4256140200397,
+          23.24549162059403,
+          1247.2476550475615
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 39,
+      "before": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.39000",
+        "active": "scrub",
+        "camera": [
+          868.545798,
+          23.548145,
+          1219.490524,
+          -0.048356,
+          0.298897,
+          0.011544,
+          0.95299,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "label": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+        },
+        "status": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+      },
+      "after": {
+        "route": "deep-approach:arr-comet",
+        "mode": "1",
+        "phase": "0.39000",
+        "active": "compare",
+        "camera": [
+          868.545798,
+          23.548145,
+          1219.490524,
+          -0.048356,
+          0.298897,
+          0.011544,
+          0.95299,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "id": "arr-comet",
+          "age": 1.72,
+          "outerFront": 20.339,
+          "innerFront": 12.771,
+          "outerColumn": 0.4090048674959438,
+          "grains": 7200,
+          "label": "沙海冰彗 · 尘爆时相 B / 扩展稀释 · 外锋 3.70 R · 模型"
+        },
+        "status": "沙海冰彗 · 尘爆时相 B / 扩展稀释 · 外锋 3.70 R · 模型"
+      },
+      "restore": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.39000",
+        "active": "compare",
+        "camera": [
+          868.545798,
+          23.548145,
+          1219.490524,
+          -0.048356,
+          0.298897,
+          0.011544,
+          0.95299,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "label": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+        },
+        "status": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+      },
+      "pathA": "frames/39-a.png",
+      "pathB": "frames/39-b.png",
+      "flightA": {
+        "position": [
+          863.7335949130056,
+          21.649138393500426,
+          1212.041599679767
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          863.7335949130056,
+          21.649138393500426,
+          1212.041599679767
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 52,
+      "before": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.52000",
+        "active": "scrub",
+        "camera": [
+          851.086886,
+          23.12511,
+          1186.650048,
+          0.067722,
+          0.530797,
+          0.013224,
+          0.844686,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "label": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+        },
+        "status": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+      },
+      "after": {
+        "route": "deep-approach:arr-comet",
+        "mode": "1",
+        "phase": "0.52000",
+        "active": "compare",
+        "camera": [
+          851.086886,
+          23.12511,
+          1186.650048,
+          0.067722,
+          0.530797,
+          0.013224,
+          0.844686,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "id": "arr-comet",
+          "age": 1.72,
+          "outerFront": 20.339,
+          "innerFront": 12.771,
+          "outerColumn": 0.4090048674959438,
+          "grains": 7200,
+          "label": "沙海冰彗 · 尘爆时相 B / 扩展稀释 · 外锋 3.70 R · 模型"
+        },
+        "status": "沙海冰彗 · 尘爆时相 B / 扩展稀释 · 外锋 3.70 R · 模型"
+      },
+      "restore": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.52000",
+        "active": "compare",
+        "camera": [
+          851.086886,
+          23.12511,
+          1186.650048,
+          0.067722,
+          0.530797,
+          0.013224,
+          0.844686,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "label": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+        },
+        "status": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+      },
+      "pathA": "frames/52-a.png",
+      "pathB": "frames/52-b.png",
+      "flightA": {
+        "position": [
+          843.9759638222642,
+          23.752793452338604,
+          1181.0562305341773
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          843.9759638222642,
+          23.752793452338604,
+          1181.0562305341773
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 65,
+      "before": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.65000",
+        "active": "scrub",
+        "camera": [
+          834.006726,
+          28.850707,
+          1176.379322,
+          0.157192,
+          0.87216,
+          0.023353,
+          0.462691,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "label": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+        },
+        "status": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+      },
+      "after": {
+        "route": "deep-approach:arr-comet",
+        "mode": "1",
+        "phase": "0.65000",
+        "active": "compare",
+        "camera": [
+          834.006726,
+          28.850707,
+          1176.379322,
+          0.157192,
+          0.87216,
+          0.023353,
+          0.462691,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "id": "arr-comet",
+          "age": 1.72,
+          "outerFront": 20.339,
+          "innerFront": 12.771,
+          "outerColumn": 0.4090048674959438,
+          "grains": 7200,
+          "label": "沙海冰彗 · 尘爆时相 B / 扩展稀释 · 外锋 3.70 R · 模型"
+        },
+        "status": "沙海冰彗 · 尘爆时相 B / 扩展稀释 · 外锋 3.70 R · 模型"
+      },
+      "restore": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.65000",
+        "active": "compare",
+        "camera": [
+          834.006726,
+          28.850707,
+          1176.379322,
+          0.157192,
+          0.87216,
+          0.023353,
+          0.462691,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "label": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+        },
+        "status": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+      },
+      "pathA": "frames/65-a.png",
+      "pathB": "frames/65-b.png",
+      "flightA": {
+        "position": [
+          825.1896006742452,
+          30.66535040809832,
+          1175.2768869090053
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          825.1896006742452,
+          30.66535040809832,
+          1175.2768869090053
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 78,
+      "before": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.78000",
+        "active": "scrub",
+        "camera": [
+          802.646256,
+          37.66972,
+          1175.200455,
+          0.137142,
+          0.987747,
+          0.052388,
+          -0.052955,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "label": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+        },
+        "status": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+      },
+      "after": {
+        "route": "deep-approach:arr-comet",
+        "mode": "1",
+        "phase": "0.78000",
+        "active": "compare",
+        "camera": [
+          802.646256,
+          37.66972,
+          1175.200455,
+          0.137142,
+          0.987747,
+          0.052388,
+          -0.052955,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "id": "arr-comet",
+          "age": 1.72,
+          "outerFront": 20.339,
+          "innerFront": 12.771,
+          "outerColumn": 0.4090048674959438,
+          "grains": 7200,
+          "label": "沙海冰彗 · 尘爆时相 B / 扩展稀释 · 外锋 3.70 R · 模型"
+        },
+        "status": "沙海冰彗 · 尘爆时相 B / 扩展稀释 · 外锋 3.70 R · 模型"
+      },
+      "restore": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.78000",
+        "active": "compare",
+        "camera": [
+          802.646256,
+          37.66972,
+          1175.200455,
+          0.137142,
+          0.987747,
+          0.052388,
+          -0.052955,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "label": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+        },
+        "status": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+      },
+      "pathA": "frames/78-a.png",
+      "pathB": "frames/78-b.png",
+      "flightA": {
+        "position": [
+          794.5977929769898,
+          38.49986489269236,
+          1179.2971731813454
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          794.5977929769898,
+          38.49986489269236,
+          1179.2971731813454
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:arr-comet",
+    "mode": "0",
+    "phase": "0.78000",
+    "active": "compare",
+    "camera": [
+      802.646256,
+      37.66972,
+      1175.200455,
+      0.137142,
+      0.987747,
+      0.052388,
+      -0.052955,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "id": "arr-comet",
+      "age": 1,
+      "outerFront": 11.825,
+      "innerFront": 7.425000000000001,
+      "outerColumn": 1.21,
+      "grains": 7200,
+      "label": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+    },
+    "status": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+  },
+  "flight0": {
+    "sys": "arrakis-dune",
+    "id": "arr-comet",
+    "active": true,
+    "flight": {
+      "position": [
+        794.5977929769898,
+        38.49986489269236,
+        1179.2971731813454
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "arrakis-dune",
+    "id": "arr-comet",
+    "active": true,
+    "flight": {
+      "position": [
+        789.3165333225921,
+        39.602321206447634,
+        1181.8128929541383
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "arrakis-dune",
+    "id": "arr-comet",
+    "active": false,
+    "flight": {
+      "position": [
+        787.9896684811412,
+        39.75914644266736,
+        1182.5707616089385
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "arrakis-dune",
+    "id": "arr-comet",
+    "active": false,
+    "flight": {
+      "position": [
+        783.905067640001,
+        40.241522250125435,
+        1184.8963205898986
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.79529",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "arr-gas",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.79529",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": [],
+  "build": "11689aea75bc07ba9686893cef1bc5716e5dcb48183d376e86085633d85fac5f",
+  "sourceCommit": "6f6b76b9476881e4eeb03d11a448e9a902e3f7bc1ea4fb9ebcccd2cc9f311a25",
+  "developmentBaseline": "29821064365e7c0d31f222cbea56c541025b853e1ba8b355d2861c7cc6c01adb",
+  "extraNativeReplay": {
+    "later": {
+      "route": "deep-approach:arr-comet",
+      "mode": "1",
+      "hidden": false,
+      "focus": "compare",
+      "state": {
+        "mode": 1,
+        "id": "arr-comet",
+        "age": 1.72,
+        "outerFront": 20.339,
+        "innerFront": 12.771,
+        "outerColumn": 0.4090048674959438,
+        "grains": 7200,
+        "label": "沙海冰彗 · 尘爆时相 B / 扩展稀释 · 外锋 3.70 R · 模型"
+      }
+    },
+    "closed": {
+      "route": "deep-approach:arr-comet",
+      "mode": "",
+      "hidden": false,
+      "focus": "launch",
+      "state": null
+    },
+    "reset": {
+      "route": "deep-approach:arr-comet",
+      "mode": "0",
+      "hidden": false,
+      "focus": "compare",
+      "state": {
+        "mode": 0,
+        "id": "arr-comet",
+        "age": 1,
+        "outerFront": 11.825,
+        "innerFront": 7.425000000000001,
+        "outerColumn": 1.21,
+        "grains": 7200,
+        "label": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+      }
+    },
+    "buttonExit": {
+      "route": "",
+      "mode": "",
+      "hidden": true,
+      "focus": "explore-canvas",
+      "state": null
+    },
+    "manualIdle": {
+      "vector": {
+        "position": [
+          796.2359306272289,
+          55.83037785018418,
+          1403.1925586771652
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "active": false
+    },
+    "manualHeld": {
+      "vector": {
+        "position": [
+          793.0274918543644,
+          54.886706213288406,
+          1399.6839907773242
+        ],
+        "velocity": [
+          -24.84762352557856,
+          -7.3082265940883016,
+          -27.17196133723952
+        ]
+      },
+      "active": false
+    },
+    "neighbor": {
+      "route": "",
+      "mode": "",
+      "hidden": true,
+      "focus": "",
+      "state": null
+    },
+    "back": {
+      "route": "deep-approach:arr-comet",
+      "mode": "0",
+      "hidden": false,
+      "focus": "compare",
+      "state": {
+        "mode": 0,
+        "id": "arr-comet",
+        "age": 1,
+        "outerFront": 11.825,
+        "innerFront": 7.425000000000001,
+        "outerColumn": 1.21,
+        "grains": 7200,
+        "label": "沙海冰彗 · 尘爆时相 A / 初始密壳 · 外锋 2.15 R · 模型"
+      }
+    }
+  },
+  "pixelDeltas": [
+    {
+      "phasePercent": 26,
+      "roiXYWH": [
+        445,
+        242,
+        102,
+        99
+      ],
+      "rgbMeanA": 107.411501,
+      "rgbMeanB": 94.032152,
+      "signedBMinusA": -13.379349,
+      "rgbMAE": 30.326269,
+      "pixelsWithMaxChannelDeltaAtLeast8": 9628,
+      "pixelCount": 10098,
+      "restoredMAE": 0.047699
+    },
+    {
+      "phasePercent": 39,
+      "roiXYWH": [
+        175,
+        228,
+        170,
+        96
+      ],
+      "rgbMeanA": 122.716013,
+      "rgbMeanB": 87.549285,
+      "signedBMinusA": -35.166728,
+      "rgbMAE": 35.437071,
+      "pixelsWithMaxChannelDeltaAtLeast8": 14935,
+      "pixelCount": 16320,
+      "restoredMAE": 0.249101
+    },
+    {
+      "phasePercent": 52,
+      "roiXYWH": [
+        115,
+        155,
+        105,
+        120
+      ],
+      "rgbMeanA": 131.312857,
+      "rgbMeanB": 28.72291,
+      "signedBMinusA": -102.589947,
+      "rgbMAE": 102.591323,
+      "pixelsWithMaxChannelDeltaAtLeast8": 12600,
+      "pixelCount": 12600,
+      "restoredMAE": 0.0
+    },
+    {
+      "phasePercent": 65,
+      "roiXYWH": [
+        115,
+        155,
+        105,
+        120
+      ],
+      "rgbMeanA": 0.476481,
+      "rgbMeanB": 42.690529,
+      "signedBMinusA": 42.214048,
+      "rgbMAE": 42.214048,
+      "pixelsWithMaxChannelDeltaAtLeast8": 12600,
+      "pixelCount": 12600,
+      "restoredMAE": 0.0
+    },
+    {
+      "phasePercent": 78,
+      "roiXYWH": [
+        76,
+        136,
+        101,
+        95
+      ],
+      "rgbMeanA": 2.765433,
+      "rgbMeanB": 49.181831,
+      "signedBMinusA": 46.416397,
+      "rgbMAE": 46.434532,
+      "pixelsWithMaxChannelDeltaAtLeast8": 9594,
+      "pixelCount": 9595,
+      "restoredMAE": 0.026889
+    }
+  ],
+  "method": "Native production Explore three.js canvas. Each pair uses identical camera XYZ, quaternion, FoV and route time (telemetry), and identical HUD-free original pixel region. RGB = display-encoded unweighted arithmetic mean, not photometry. RGB MAE = mean absolute per-channel difference. The independently recaptured A restoration is an experimental control, not a primary evidence frame. No UI crops, synthetic or instrument frames are counted.",
+  "coordinatorRecipe": {
+    "patchFile": "../coordinator.patch",
+    "patchSha256": "5394f1d7a9174401fb1871b1e8f5e60e745b3ec9587bb1a6add7c63e777020d5",
+    "sourceIncludesSharedWiring": false,
+    "wiredNativeSixFlightJsSha256": "ec3a6a63939a937ff3d39be34f208cb1861f9fcc4f0be9c15890587496a3c07b",
+    "dependencies": {
+      "node": "24.24.0",
+      "three": "0.160.1",
+      "esbuild": "0.24.2"
+    }
+  },
+  "limitations": [
+    "Isolated checkout with coordinator patch. No changes to main/development.",
+    "Same-build independent coordinator replay not yet performed.",
+    "No touch/mobile or hardware GPU/performance validation.",
+    "The Atlas sibling product is hash-frozen; the sole registered native route here belongs to Explore."
+  ]
+}
