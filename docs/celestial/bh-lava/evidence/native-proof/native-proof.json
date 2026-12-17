@@ -1,0 +1,198 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "bh-lava",
+  "sourceCommit": "346323ad22d3c24ea6bb4a0105fdb728a2ee3823d75236bf338e61c3fc72085e",
+  "build": "928e5394d52466a7018116b812e9b6cbc7353363a1c169b0421a304b874af740",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "133e3ef6f113803ced066976d111f09218c38288f61a3f534c6e1a61a35456b5"
+    }
+  },
+  "routes": {
+    "deep-approach:bh-lava": {
+      "kind": "native-instrument",
+      "entry": "Explore / gargantua-bh / G → 穆斯塔法裂壳星 → 抵近并观测；另测原巡礼 → 双波段热测",
+      "exit": "Esc 先关科学说明；Esc 或退出按钮回同一巡礼；Esc 返回 chase",
+      "reset": "G 重开恢复星影、地貌合成、23 px、未固定、分隔线 50%，探针归位",
+      "neighbor": "G → bh-moon 进入该卫星巡礼，未出现熔岩仪器或仪器按钮",
+      "focus": "进入聚焦可键盘取样的画布，退出回巡礼热测按钮，结束巡礼回 btn-colony",
+      "report": {
+        "file": "telemetry.json",
+        "sha256": "824f3ce12e02f3355d7eb7fe2e58b2a1af2641e5ce81b4e04b6b8726d4b111b7"
+      },
+      "change": {
+        "action": "04 环湖保持原位，固定 5 px 后扩大至 80 px；4.8 µm 亮温 (K)",
+        "channel": "instrument-renderer",
+        "before": 1368.1,
+        "after": 882.9
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-eclipse.png",
+      "sha256": "353925331f94f072527adc64176ea16ba94a777ea7fd2cdb2f195f5efd253c18",
+      "caption": "星影 · 热壳与夜侧",
+      "route": "deep-approach:bh-lava",
+      "build": "928e5394d52466a7018116b812e9b6cbc7353363a1c169b0421a304b874af740",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "02-rim.png",
+      "sha256": "1dca9e2bb5c21b33ec4151c348fe8dfdea8ff5b3271161c52ca22020f5027451",
+      "caption": "北缘 · 从星缘向内看",
+      "route": "deep-approach:bh-lava",
+      "build": "928e5394d52466a7018116b812e9b6cbc7353363a1c169b0421a304b874af740",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "03-fault.png",
+      "sha256": "e1f4405c360014aa811cbb2a6f9111f7fba87f429c2e466bfb1a50356b2dd658",
+      "caption": "断谷 · 5 px 窄光圈",
+      "route": "deep-approach:bh-lava",
+      "build": "928e5394d52466a7018116b812e9b6cbc7353363a1c169b0421a304b874af740",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "04-pin.png",
+      "sha256": "00f93bf562d2bc1e15538085b876451ae235b98d1f84a0283c5fecc5c8571474",
+      "caption": "环湖 · 固定 5 px 对照",
+      "route": "deep-approach:bh-lava",
+      "build": "928e5394d52466a7018116b812e9b6cbc7353363a1c169b0421a304b874af740",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "05-expand.png",
+      "sha256": "b27ee3d08913a87e211d9b9304a822abae121dc1d2475ef86912b5921134cdbb",
+      "caption": "环湖 · 同心扩大至 80 px",
+      "route": "deep-approach:bh-lava",
+      "build": "928e5394d52466a7018116b812e9b6cbc7353363a1c169b0421a304b874af740",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "06-short.png",
+      "sha256": "8dbe2253c50d1ff6f74172239016da60ee31582bdce8f15223247eb6d5c86da1",
+      "caption": "环湖 · 1.6 µm 热图",
+      "route": "deep-approach:bh-lava",
+      "build": "928e5394d52466a7018116b812e9b6cbc7353363a1c169b0421a304b874af740",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "07-long.png",
+      "sha256": "ddcb54ae5b62c4732b176bd811aab31aee27bae85a6cdaf6062d4358d1ea9aa1",
+      "caption": "环湖 · 4.8 µm 热图",
+      "route": "deep-approach:bh-lava",
+      "build": "928e5394d52466a7018116b812e9b6cbc7353363a1c169b0421a304b874af740",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "08-twin.png",
+      "sha256": "ca5b03e873bff55190c5d8d0622fb5d2b9d9afe5d0686d84e5533fe9b89d8b29",
+      "caption": "叠陷 · 长波冷壳",
+      "route": "deep-approach:bh-lava",
+      "build": "928e5394d52466a7018116b812e9b6cbc7353363a1c169b0421a304b874af740",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "09-edge.png",
+      "sha256": "988829ea8f3f66d2dd9ab43fbd2bdebc30fe212ce0a2f725450f83a781b42707",
+      "caption": "裂口 · 短波热边",
+      "route": "deep-approach:bh-lava",
+      "build": "928e5394d52466a7018116b812e9b6cbc7353363a1c169b0421a304b874af740",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "10-curtain.png",
+      "sha256": "059501a1ce5ab19428c33342d4371a7708c879e0ccec9f96966726fed3f75d6f",
+      "caption": "西盾 · 交互划屏对照",
+      "route": "deep-approach:bh-lava",
+      "build": "928e5394d52466a7018116b812e9b6cbc7353363a1c169b0421a304b874af740",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "11-east.png",
+      "sha256": "aab75175eb454773f38abb739af442c54abc125c9b8af87b6fcc161f736c2524",
+      "caption": "东弧 · 重开后转向东侧",
+      "route": "deep-approach:bh-lava",
+      "build": "928e5394d52466a7018116b812e9b6cbc7353363a1c169b0421a304b874af740",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "12-disc.png",
+      "sha256": "914f5814a9e4b3105120562e98ee11b393b97e51afeaa123ab4b6aebbfb44d36",
+      "caption": "巡礼入口 · 全盘双波段拼接",
+      "route": "deep-approach:bh-lava",
+      "build": "928e5394d52466a7018116b812e9b6cbc7353363a1c169b0421a304b874af740",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1440,
+        900
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact.png",
+    "sha256": "b9fdef3d41b54bb8ced52440b68773efa1e077e49e121f02b782529639eae3ae"
+  }
+}

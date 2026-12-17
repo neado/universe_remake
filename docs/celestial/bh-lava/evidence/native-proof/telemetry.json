@@ -1,0 +1,575 @@
+{
+  "id": "bh-lava",
+  "sourceCommit": "346323ad22d3c24ea6bb4a0105fdb728a2ee3823d75236bf338e61c3fc72085e",
+  "build": "928e5394d52466a7018116b812e9b6cbc7353363a1c169b0421a304b874af740",
+  "products": {
+    "atlas-drift.html": {
+      "file": "atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "explore/atlas-explore.html",
+      "sha256": "133e3ef6f113803ced066976d111f09218c38288f61a3f534c6e1a61a35456b5"
+    }
+  },
+  "route": "deep-approach:bh-lava",
+  "scope": "native-instrument",
+  "entryPoint": "src/explore/explore-app.js + src/celestial-observers/bh-lava/explore.mjs",
+  "flightSceneChange": false,
+  "viewport": [
+    1440,
+    900
+  ],
+  "steps": [
+    {
+      "action": "load Explore",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": null,
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "cameraMode": "system",
+      "openingActive": false,
+      "focus": "BODY",
+      "instrument": false
+    },
+    {
+      "action": "instrument opened",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "CANVAS",
+      "instrument": true
+    },
+    {
+      "action": "capture 01-eclipse",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "CANVAS",
+      "instrument": true
+    },
+    {
+      "action": "capture 02-rim",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "BUTTON",
+      "instrument": true
+    },
+    {
+      "action": "capture 03-fault",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "radius",
+      "instrument": true
+    },
+    {
+      "action": "capture 04-pin",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "pin",
+      "instrument": true
+    },
+    {
+      "action": "capture 05-expand",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "radius",
+      "instrument": true
+    },
+    {
+      "action": "capture 06-short",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "BUTTON",
+      "instrument": true
+    },
+    {
+      "action": "capture 07-long",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "BUTTON",
+      "instrument": true
+    },
+    {
+      "action": "capture 08-twin",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "BUTTON",
+      "instrument": true
+    },
+    {
+      "action": "capture 09-edge",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "BUTTON",
+      "instrument": true
+    },
+    {
+      "action": "capture 10-curtain",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "curtain",
+      "instrument": true
+    },
+    {
+      "action": "Escape → resume tour",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "bh-lava",
+      "instrument": false
+    },
+    {
+      "action": "Escape → chase",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "cameraMode": "chase",
+      "openingActive": false,
+      "focus": "btn-colony",
+      "instrument": false
+    },
+    {
+      "action": "instrument opened",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "CANVAS",
+      "instrument": true
+    },
+    {
+      "action": "capture 11-east",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "BUTTON",
+      "instrument": true
+    },
+    {
+      "action": "button → resume tour",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "bh-lava",
+      "instrument": false
+    },
+    {
+      "action": "Escape → chase",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "cameraMode": "chase",
+      "openingActive": false,
+      "focus": "btn-colony",
+      "instrument": false
+    },
+    {
+      "action": "G → original bh-lava showcase",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "BODY",
+      "instrument": false
+    },
+    {
+      "action": "instrument opened",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "CANVAS",
+      "instrument": true
+    },
+    {
+      "action": "capture 12-disc",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "curtain",
+      "instrument": true
+    },
+    {
+      "action": "button → resume tour",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-lava",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "bh-lava",
+      "instrument": false
+    },
+    {
+      "action": "Escape → chase",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-lava",
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "cameraMode": "chase",
+      "openingActive": false,
+      "focus": "btn-colony",
+      "instrument": false
+    },
+    {
+      "action": "G → bh-moon",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-moon",
+      "wonderDiveActive": true,
+      "wonderDiveBodyId": "bh-moon",
+      "cameraMode": "cruise",
+      "openingActive": false,
+      "focus": "BUTTON",
+      "instrument": false
+    },
+    {
+      "action": "leave neighbor",
+      "systemId": "gargantua-bh",
+      "lockedWonderId": "bh-moon",
+      "wonderDiveActive": false,
+      "wonderDiveBodyId": null,
+      "cameraMode": "chase",
+      "openingActive": false,
+      "focus": "BODY",
+      "instrument": false
+    }
+  ],
+  "observations": {
+    "01-eclipse": {
+      "site": 0,
+      "mode": 0,
+      "point": [
+        741.484375,
+        411.21875
+      ],
+      "name": "01 / ECLIPSE",
+      "zoom": "1.00×",
+      "radiusPx": 23,
+      "hotPct": 3.48,
+      "shortK": 949.3,
+      "longK": 574.3,
+      "pinned": "false",
+      "delta": "",
+      "curtainPct": 50,
+      "help": "false"
+    },
+    "02-rim": {
+      "site": 1,
+      "mode": 0,
+      "point": [
+        862.53125,
+        405.234375
+      ],
+      "name": "02 / NORTH RIM",
+      "zoom": "2.65×",
+      "radiusPx": 23,
+      "hotPct": 8.99,
+      "shortK": 1054.9,
+      "longK": 696.1,
+      "pinned": "false",
+      "delta": "",
+      "curtainPct": 50,
+      "help": "false"
+    },
+    "03-fault": {
+      "site": 2,
+      "mode": 0,
+      "point": [
+        796.5,
+        348.265625
+      ],
+      "name": "03 / SHEAR ZONE",
+      "zoom": "3.80×",
+      "radiusPx": 5,
+      "hotPct": 51.58,
+      "shortK": 1326.6,
+      "longK": 1137.7,
+      "pinned": "false",
+      "delta": "",
+      "curtainPct": 50,
+      "help": "false"
+    },
+    "04-pin": {
+      "site": 3,
+      "mode": 0,
+      "point": [
+        935.546875,
+        360.265625
+      ],
+      "name": "04 / PATERA",
+      "zoom": "5.90×",
+      "radiusPx": 5,
+      "hotPct": 84.11,
+      "shortK": 1429.6,
+      "longK": 1368.1,
+      "pinned": "true",
+      "delta": "Δ 1.6 / 4.8 µm：0 / 0 K",
+      "curtainPct": 50,
+      "help": "false"
+    },
+    "05-expand": {
+      "site": 3,
+      "mode": 0,
+      "point": [
+        935.546875,
+        360.265625
+      ],
+      "name": "04 / PATERA",
+      "zoom": "5.90×",
+      "radiusPx": 80,
+      "hotPct": 23.07,
+      "shortK": 1186,
+      "longK": 882.9,
+      "pinned": "true",
+      "delta": "Δ 1.6 / 4.8 µm：-244 / -485 K",
+      "curtainPct": 50,
+      "help": "false"
+    },
+    "06-short": {
+      "site": 3,
+      "mode": 1,
+      "point": [
+        935.546875,
+        360.265625
+      ],
+      "name": "04 / PATERA",
+      "zoom": "5.90×",
+      "radiusPx": 80,
+      "hotPct": 23.07,
+      "shortK": 1186,
+      "longK": 882.9,
+      "pinned": "true",
+      "delta": "Δ 1.6 / 4.8 µm：-244 / -485 K",
+      "curtainPct": 50,
+      "help": "false"
+    },
+    "07-long": {
+      "site": 3,
+      "mode": 2,
+      "point": [
+        935.546875,
+        360.265625
+      ],
+      "name": "04 / PATERA",
+      "zoom": "5.90×",
+      "radiusPx": 80,
+      "hotPct": 23.07,
+      "shortK": 1186,
+      "longK": 882.9,
+      "pinned": "true",
+      "delta": "Δ 1.6 / 4.8 µm：-244 / -485 K",
+      "curtainPct": 50,
+      "help": "false"
+    },
+    "08-twin": {
+      "site": 4,
+      "mode": 2,
+      "point": [
+        770.5,
+        436.203125
+      ],
+      "name": "05 / TWIN VENTS",
+      "zoom": "6.20×",
+      "radiusPx": 13,
+      "hotPct": 57.64,
+      "shortK": 1348.7,
+      "longK": 1183.7,
+      "pinned": "false",
+      "delta": "",
+      "curtainPct": 50,
+      "help": "false"
+    },
+    "09-edge": {
+      "site": 5,
+      "mode": 1,
+      "point": [
+        890.53125,
+        346.265625
+      ],
+      "name": "06 / BREACH",
+      "zoom": "15.00×",
+      "radiusPx": 13,
+      "hotPct": 66.85,
+      "shortK": 1379.4,
+      "longK": 1250.5,
+      "pinned": "false",
+      "delta": "",
+      "curtainPct": 50,
+      "help": "false"
+    },
+    "10-curtain": {
+      "site": 6,
+      "mode": 3,
+      "point": [
+        692.484375,
+        419.21875
+      ],
+      "name": "07 / WEST FLANK",
+      "zoom": "4.20×",
+      "radiusPx": 13,
+      "hotPct": 25.16,
+      "shortK": 1199.7,
+      "longK": 905,
+      "pinned": "false",
+      "delta": "",
+      "curtainPct": 59,
+      "help": "false"
+    },
+    "11-east": {
+      "site": 7,
+      "mode": 0,
+      "point": [
+        626.453125,
+        391.234375
+      ],
+      "name": "08 / EAST ARC",
+      "zoom": "2.85×",
+      "radiusPx": 23,
+      "hotPct": 11.49,
+      "shortK": 1086.2,
+      "longK": 736.8,
+      "pinned": "false",
+      "delta": "",
+      "curtainPct": 50,
+      "help": "false"
+    },
+    "12-disc": {
+      "site": 0,
+      "mode": 3,
+      "point": [
+        741.484375,
+        411.21875
+      ],
+      "name": "01 / ECLIPSE",
+      "zoom": "1.00×",
+      "radiusPx": 23,
+      "hotPct": 3.48,
+      "shortK": 949.3,
+      "longK": 574.3,
+      "pinned": "false",
+      "delta": "",
+      "curtainPct": 41,
+      "help": "false"
+    }
+  },
+  "browser": "141.0.7390.0",
+  "query": "?system=gargantua-bh&quality=perf",
+  "aperture": {
+    "before": {
+      "site": 3,
+      "mode": 0,
+      "point": [
+        935.546875,
+        360.265625
+      ],
+      "name": "04 / PATERA",
+      "zoom": "5.90×",
+      "radiusPx": 5,
+      "hotPct": 84.11,
+      "shortK": 1429.6,
+      "longK": 1368.1,
+      "pinned": "true",
+      "delta": "Δ 1.6 / 4.8 µm：0 / 0 K",
+      "curtainPct": 50,
+      "help": "false"
+    },
+    "after": {
+      "site": 3,
+      "mode": 0,
+      "point": [
+        935.546875,
+        360.265625
+      ],
+      "name": "04 / PATERA",
+      "zoom": "5.90×",
+      "radiusPx": 80,
+      "hotPct": 23.07,
+      "shortK": 1186,
+      "longK": 882.9,
+      "pinned": "true",
+      "delta": "Δ 1.6 / 4.8 µm：-244 / -485 K",
+      "curtainPct": 50,
+      "help": "false"
+    },
+    "deltaShortK": -243.6,
+    "deltaLongK": -485.2
+  },
+  "colourDelta": {
+    "before": "06-short.png",
+    "after": "07-long.png",
+    "roiXYWH": [
+      440,
+      260,
+      240,
+      220
+    ],
+    "beforeRGB": "31b4a0446c9c02789ef92f51d222f096b9148d41e915ae3b8329876645b7b5d4",
+    "afterRGB": "def1aff3ab628bf525223cc398081f60ee60ea3eae445ee103158fe31cabc2a3",
+    "changedPixels": 51181,
+    "totalPixels": 52800,
+    "meanAbsoluteRGB": 18.0263
+  }
+}

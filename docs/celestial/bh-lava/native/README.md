@@ -1,6 +1,6 @@
-# 穆斯塔法裂壳星 · 原生观测仪待验收
+# 穆斯塔法裂壳星 · 原生观测仪待独立复验
 
-**仅候选，未发布，不是飞行主景改造。** 单路由 `deep-approach:bh-lava`，开发基线 `80f86a62501af65fc75e7d0429319ec6cad476d93fd64c392a7c88041ae7e088`。旧候选 `8327abb` 的热场、两波段绘制与采样均为代码实现，旧组件截图及原版飞行基线不列入原生验收。该基线缺少调用，不能从旧截图推断游戏已有热测效果。此处保留所有旧证据。
+**独立试验已实测，仍是候选，未发布，不是飞行主景改造。** [完整实拍、冻结文件和操作差值](../evidence/native-proof/README.md)。 单路由 `deep-approach:bh-lava`，开发基线 `80f86a62501af65fc75e7d0429319ec6cad476d93fd64c392a7c88041ae7e088`。旧候选 `8327abb` 的热场、两波段绘制与采样均为代码实现，旧组件截图及原版飞行基线不列入原生验收。该基线缺少调用，不能从旧截图推断游戏已有热测效果。此处保留所有旧证据。
 
 在独立集成试验副本中将本候选的 `src/celestial-observers/bh-lava`、`tools/celestial-tests/bh-lava`、`docs/celestial/bh-lava` 叠加到上述开发基线。仅由协调员采纳 [Explore 接线建议](explore-app.patch)。共享入口不属于候选分支的直接改动。
 
@@ -23,3 +23,6 @@ node tools/celestial-native-proof.mjs /tmp/bh-lava-native-trial/native-proof.jso
 ```
 
 仅通过结构检查不代表原生验收通过。仍需协调员在同一冻结构建独立复跑，核实正式接线与可见变化。
+
+
+本轮精确源码可从上面的开发基线，恢复候选 `9fcba420d1d21ac68149df43537075a4daf3c937ffdfd01ee7cd4f67e3c405d0` 的三个目标目录并应用接线补丁后得到。执行 `git add` 暂存上述三个目录及 Explore 接线，`git write-tree` 应与 [trial-commit.txt](../evidence/native-proof/trial-commit.txt) 首行一致。该对象也可用 `git hash-object -t commit` 核对，不需向共享分支写入。保留记录的构建制品用于协调员原样独立复跑。

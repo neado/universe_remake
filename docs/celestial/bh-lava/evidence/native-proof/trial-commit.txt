@@ -1,0 +1,6 @@
+tree e35d7bbe9f60ac493b009020620b82bba4fec1329af499324f9d56365af4025d
+parent 80f86a62501af65fc75e7d0429319ec6cad476d93fd64c392a7c88041ae7e088
+author Codex <codex@openai.com> 1797487033 -0800
+committer Codex <codex@openai.com> 1797487033 -0800
+
+Trial: exercise bh-lava thermometry in the Explore guide and tour
