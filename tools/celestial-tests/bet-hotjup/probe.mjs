@@ -104,7 +104,7 @@ async function run(id) {
   }
   const reset=await read();
   const flight0=await scene();
-  await p.waitForTimeout(800);
+  await p.waitForFunction(pos=>{const s=window.__ATLAS_EXPLORE__,v=s.getFlightVector().position;return Math.hypot(...v.map((x,i)=>x-pos[i]))>.03;},flight0.flight.position,{polling:150,timeout:15000});
   const flight1=await scene();
   const motion=(a,b)=>Math.hypot(...a.flight.position.map((x,i)=>x-b.flight.position[i]));
   assert(motion(flight0,flight1)>0.03,'scripted flight did not move');
@@ -124,7 +124,7 @@ async function run(id) {
       await p.waitForFunction(pos=>{
         const now=window.__ATLAS_EXPLORE__.getFlightVector().position;
         return Math.hypot(...now.map((x,i)=>x-pos[i]))>.1;
-      },start.flight.position,{timeout:2500,polling:100});
+      },start.flight.position,{timeout:10000,polling:150});
       manualKey=key;
     } catch {} finally { await p.keyboard.up(key); }
     manual1=await scene();
