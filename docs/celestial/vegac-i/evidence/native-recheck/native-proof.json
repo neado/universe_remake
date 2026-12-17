@@ -1,0 +1,159 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "vegac-i",
+  "sourceCommit": "e8743bf3792831f774fcdc4dfb47d89fc4b5d8112b0cf9a893f680befa91547f",
+  "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "d70f2bf55e896ad7fee202cce20ac10a1630adbc2e222f6bfc37ce96b5e07c6a"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "255986568707e6eb8cb5ea0be8e7b855b3cb2527a1500f6ac8061b18868f85fc"
+    }
+  },
+  "routes": {
+    "atlas-orbit:vegac-i": {
+      "kind": "native-instrument",
+      "entry": "星图导航搜 vegac-i → Vega-M1 → 轨道 → 专属观察按钮",
+      "exit": "Esc 和组件退出键均回到近轨",
+      "reset": "G 打开原跃迁菜单，关闭后重开仪器恢复默认：visual",
+      "focus": "两种退出均恢复到原发起按钮",
+      "neighbor": "Vega-M2 近轨只显示邻居入口，原目标按钮及原 dialog 均不可见",
+      "report": {
+        "file": "replay.json",
+        "sha256": "e19782032f1e4808e503d3903ab569267bc0c8b9d23a27a7ba6fec44b0f20747"
+      },
+      "change": {
+        "action": "同机位反照率",
+        "channel": "instrument-renderer",
+        "before": "操作前原图是比较基线；撤销该操作后相对基线变化 0/173900 像素",
+        "after": "操作后相对基线变化 173800/173900 像素（任一 RGB 通道绝对变化 > 8）"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01.png",
+      "sha256": "5dc4ed1b529a2f100870c89a8304d6ad0617b5523e98be12ccb82bf7b9567bb0",
+      "caption": "真实近轨： Vega-M1 · 射纹",
+      "route": "atlas-orbit:vegac-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "02.png",
+      "sha256": "6f74b7987da46f372bd6a9396b7540096ab7980a7776d4997654a05c5df2d5f7",
+      "caption": "默认可见光",
+      "route": "atlas-orbit:vegac-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "03.png",
+      "sha256": "fb129a41c9be69b957e91d7b1e74eb54a8cce2bb0e1beeb2ef9272b2f1368477",
+      "caption": "同机位反照率",
+      "route": "atlas-orbit:vegac-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "04.png",
+      "sha256": "f3a9fa7cb1016f02c4d45bb725b841e4d8ebbb5a8ef4affaa8a5e37bb0a546e9",
+      "caption": "Vega-M1 · 远轨热平衡",
+      "route": "atlas-orbit:vegac-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "05.png",
+      "sha256": "6e77204ee1389e6739e8a4557cb2d3cd4480d9a600489583c01ceb0218275602",
+      "caption": "Vega-M1 · 霜冠坑热平衡",
+      "route": "atlas-orbit:vegac-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "06.png",
+      "sha256": "f847a78b17e7a5ccf1cb03dbb949724038b9d7b342947229d9e8171039a49976",
+      "caption": "Vega-M1 · 霜冠坑可见光",
+      "route": "atlas-orbit:vegac-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "07.png",
+      "sha256": "50e16bd856ca2e16bd85091ad063cd3858614e97031998c2513cd281e848c39e",
+      "caption": "Vega-M1 · 暗原盆地",
+      "route": "atlas-orbit:vegac-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "08.png",
+      "sha256": "9b37abb57240ef283ab0e09d9b8faf78910773ab6840374d0ab93d6ff8c1fd32",
+      "caption": "Vega-M1 · 西缘高地",
+      "route": "atlas-orbit:vegac-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    },
+    {
+      "file": "09.png",
+      "sha256": "63236f96d41cfedbb84193384ada5505ab406e438a379cb7293603828c132eed",
+      "caption": "Vega-M1 · 西缘改变光向",
+      "route": "atlas-orbit:vegac-i",
+      "build": "2ab67a1fec154c20ef459abff2264d895211dc0a1bd18b6cbb46588588fc3190",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1510,
+        926
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "7014434c8d839f23352310a17f7c773df95ce2494cc95a3f44f5bc16c1588d32"
+  }
+}
