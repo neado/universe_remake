@@ -1,0 +1,48 @@
+diff --git a/src/explore/explore-scene.js b/src/explore/explore-scene.js
+index 19e27f4..fbf4a62 100644
+--- a/src/explore/explore-scene.js
++++ b/src/explore/explore-scene.js
+@@ -10797,11 +10797,12 @@ export class ExploreScene {
+     updateSkyLayer(this, STAR_SYSTEMS.find(s=>s.id===this.currentSystemId)?.starPos,
+       this.systemGroup.visible && !isMacroView && this.warpState==='idle' && !this.intraWarp?.active && !outerAzureObserving && !cloudReliefObserving && !carinaPolarObserving && !amberObserving && !heliosObserving && !umbraRingObserving && !darkDepositObserving && !ashIslandObserving && !binaryFrontObserving && !cryoVeilObserving && !frostReboundObserving && !dustFanObserving && !slideRunoutObserving && !mareBreachObserving && !mesaObserving);
+ 
+-    if (this.qualityMode === 'perf') {
+-      this.renderer.render(this.scene, this.camera);
+-    } else {
+-      this.composer.render();
+-    }
++    // Optional scoped optics change only this render; never alter flight simulation or the return pose.
++    const restoreFlightView = this.nativeFlightView?.();
++    try {
++      if (this.qualityMode === 'perf') this.renderer.render(this.scene, this.camera);
++      else this.composer.render();
++    } finally { restoreFlightView?.(); }
+     // The metre-scale foreground shares the real city camera; only depth is cleared.
+     this.homeportArrival?.visit?.draw(this.renderer);
+   }
+diff --git a/src/explore/native-six-flight.js b/src/explore/native-six-flight.js
+index 18e5c0a..e847e01 100644
+--- a/src/explore/native-six-flight.js
++++ b/src/explore/native-six-flight.js
+@@ -1,3 +1,4 @@
++import { createNativeEffect as oriMoon } from '../celestial-observers/ori-moon/native.mjs';
+ import { createNativeEffect as escapeWake } from '../celestial-observers/bet-hotjup/native.mjs';
+ import { createNativeEffect as orionJet } from '../celestial-observers/ori-gas/native.mjs';
+ import {createNativeEffect as binaryComet} from '../celestial-observers/bin-comet/native.mjs';
+@@ -17,6 +18,7 @@ import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-ca
+ import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
+ 
+ const targets = new Map([
++  ['ori-moon', ['ancient-gate', oriMoon, '双向斜照陨坑', null]],
+   ['bet-hotjup', ['betelgeuse-supergiant', escapeWake, '大气逃逸包层对照', null]],
+   ['ori-gas', ['ancient-gate', orionJet, '云带测风 · 双历元漂移', null]],
+   ['bin-comet',['cygnus-binary',binaryComet,'双星尘帘分光',null]],
+@@ -215,7 +217,7 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
+     const { id, systemId, item, config } = scope;
+     try {
+       const radius = item.spec.radius ?? (item.spec.innerR + item.spec.outerR) / 2;
+-      const effect = config[1]({body: item.mesh, id, radius,
++      const effect = config[1]({body: item.mesh, id, radius, flightScene: scene,
+         systemId, route: 'deep-approach:' + id});
+       if (!effect) { failed = true; refresh(); return true; }
+       mounted = effect;
