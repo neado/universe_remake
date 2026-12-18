@@ -1,0 +1,192 @@
+{
+  "roi": [
+    505,
+    313,
+    756,
+    477
+  ],
+  "grid_step_px": 6,
+  "geometry": "v2 original #12 and v3 replacement, depth ordered in front of unchanged sample #17 outward shell",
+  "rows": [
+    {
+      "phase": 8,
+      "old": {
+        "fragmentCentrePx": [
+          939.82,
+          442.99
+        ],
+        "centreWithinViewport": true,
+        "sampleRays": 1134,
+        "raysOnHero": 1134,
+        "blockedByFragment12": 0,
+        "fraction": 0
+      },
+      "new": {
+        "fragmentCentrePx": [
+          913.73,
+          778.1
+        ],
+        "centreWithinViewport": true,
+        "sampleRays": 1134,
+        "raysOnHero": 1134,
+        "blockedByFragment12": 0,
+        "fraction": 0
+      },
+      "old_at_v3_rotation": {
+        "fragmentCentrePx": [
+          939.4,
+          442.34
+        ],
+        "centreWithinViewport": true,
+        "sampleRays": 1134,
+        "raysOnHero": 1134,
+        "blockedByFragment12": 0,
+        "fraction": 0
+      }
+    },
+    {
+      "phase": 35,
+      "old": {
+        "fragmentCentrePx": [
+          681.26,
+          440.23
+        ],
+        "centreWithinViewport": true,
+        "sampleRays": 1134,
+        "raysOnHero": 1134,
+        "blockedByFragment12": 1134,
+        "fraction": 1
+      },
+      "new": {
+        "fragmentCentrePx": [
+          733.1,
+          1480.65
+        ],
+        "centreWithinViewport": false,
+        "sampleRays": 1134,
+        "raysOnHero": 1134,
+        "blockedByFragment12": 0,
+        "fraction": 0
+      },
+      "old_at_v3_rotation": {
+        "fragmentCentrePx": [
+          683.3,
+          438.23
+        ],
+        "centreWithinViewport": true,
+        "sampleRays": 1134,
+        "raysOnHero": 1134,
+        "blockedByFragment12": 1134,
+        "fraction": 1
+      }
+    },
+    {
+      "phase": 37,
+      "old": {
+        "fragmentCentrePx": [
+          543.8,
+          424.93
+        ],
+        "centreWithinViewport": true,
+        "sampleRays": 1134,
+        "raysOnHero": 1134,
+        "blockedByFragment12": 1134,
+        "fraction": 1
+      },
+      "new": {
+        "fragmentCentrePx": [
+          656.98,
+          1671.22
+        ],
+        "centreWithinViewport": false,
+        "sampleRays": 1134,
+        "raysOnHero": 1134,
+        "blockedByFragment12": 0,
+        "fraction": 0
+      },
+      "old_at_v3_rotation": {
+        "fragmentCentrePx": [
+          547.56,
+          422.57
+        ],
+        "centreWithinViewport": true,
+        "sampleRays": 1134,
+        "raysOnHero": 1134,
+        "blockedByFragment12": 1134,
+        "fraction": 1
+      }
+    },
+    {
+      "phase": 56,
+      "old": {
+        "fragmentCentrePx": [
+          6075,
+          1414.09
+        ],
+        "centreWithinViewport": false,
+        "sampleRays": 1134,
+        "raysOnHero": 1134,
+        "blockedByFragment12": 0,
+        "fraction": 0
+      },
+      "new": {
+        "fragmentCentrePx": [
+          -18392.55,
+          22960.84
+        ],
+        "centreWithinViewport": false,
+        "sampleRays": 1134,
+        "raysOnHero": 1134,
+        "blockedByFragment12": 0,
+        "fraction": 0
+      },
+      "old_at_v3_rotation": {
+        "fragmentCentrePx": [
+          6149.98,
+          1436.96
+        ],
+        "centreWithinViewport": false,
+        "sampleRays": 1134,
+        "raysOnHero": 1134,
+        "blockedByFragment12": 0,
+        "fraction": 0
+      }
+    },
+    {
+      "phase": 83,
+      "old": {
+        "fragmentCentrePx": [
+          -850.5,
+          87.58
+        ],
+        "centreWithinViewport": false,
+        "sampleRays": 1134,
+        "raysOnHero": 1134,
+        "blockedByFragment12": 0,
+        "fraction": 0
+      },
+      "new": {
+        "fragmentCentrePx": [
+          -655.48,
+          1008.61
+        ],
+        "centreWithinViewport": false,
+        "sampleRays": 1134,
+        "raysOnHero": 1134,
+        "blockedByFragment12": 0,
+        "fraction": 0
+      },
+      "old_at_v3_rotation": {
+        "fragmentCentrePx": [
+          -845.28,
+          87.51
+        ],
+        "centreWithinViewport": false,
+        "sampleRays": 1134,
+        "raysOnHero": 1134,
+        "blockedByFragment12": 0,
+        "fraction": 0
+      }
+    }
+  ]
+}

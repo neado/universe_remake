@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
-import { mkdir, writeFile, copyFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import {existsSync,mkdirSync,rmdirSync} from 'node:fs';
+import {existsSync} from 'node:fs';
 import { createRequire } from 'node:module';
 // Production-player replay adapted from the repo's Kepler ice-giant probe.
 const require=createRequire(import.meta.url);
@@ -85,6 +84,17 @@ async function run(id) {
   await selector('launch').waitFor();
   assert.equal((await scene()).active,true);
   const arrival=await read();assert.equal(arrival.measured.exposedFaces,0);
+  if(process.env.BELT_PASS==='drive'){
+    await p.keyboard.press('Escape');await p.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().activeDiveActive);
+    await p.locator('[data-native-flight]').waitFor({state:'hidden'});
+    const raf=n=>p.evaluate(async n=>{for(let i=0;i<n;i++)await new Promise(requestAnimationFrame)},n);
+    const dist=(a,b)=>Math.hypot(...a.flight.position.map((x,i)=>x-b.flight.position[i]));
+    await raf(110);const before=await scene();await raf(12);const atDown=await scene();await p.keyboard.down('w');
+    let onKey;try{await raf(12);onKey=await scene();}finally{await p.keyboard.up('w');}
+    const zeroDelta=dist(before,atDown),keyDelta=dist(atDown,onKey);assert(keyDelta>zeroDelta+.1);
+    assert.equal((await read()).active,'explore-canvas');assert(!errors.length);
+    await writeFile(out+'/takeover.json',JSON.stringify({before,atDown,onKey,zeroDelta,keyDelta,epochs:'12 native RAF intervals idle vs 12 with W held',focus:(await read()).active,errors}));console.log('W takeover idle→pressed',zeroDelta,keyDelta);return;
+  }
   if(process.env.BELT_PASS==='default'){
     const rawDir=out+'/continuous';await mkdir(rawDir,{recursive:true});const stamps=[],writes=[],cdp=await p.context().newCDPSession(p);
     cdp.on('Page.screencastFrame',e=>{const i=stamps.length;stamps.push(e.metadata.timestamp);

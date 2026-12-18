@@ -1,4 +1,4 @@
-// Usage from candidate root: node .../build-v2.mjs STAGE [v2-control]
+// Usage from candidate root: node .../build-v3.mjs STAGE [v2-control]
 // Pinned dev bytes, never a dirty or shared checkout. Candidate-only camera and registry wiring.
 // v2-control restores v2 renderer; same production host and same camera.
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import{execFileSync as exec}from'node:child_process';

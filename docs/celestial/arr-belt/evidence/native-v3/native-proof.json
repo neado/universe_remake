@@ -1,0 +1,177 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-belt",
+  "sourceCommit": "bc2fe0104b5a40d12faf88684743412c205aea9c0ebd7da3972de69715a59b53",
+  "build": "1035707ed27eec39096f5823ec0c84d8d4c14c014964306b6217dd05ac848975",
+  "products": {
+    "atlas-drift.html": {
+      "file": "frozen/atlas-drift.html",
+      "sha256": "19a4583e0c28695c36a349dfa0a8b21c0158510a61c2947c5c98869b82be7d82"
+    },
+    "explore/atlas-explore.html": {
+      "file": "frozen/explore/atlas-explore.html",
+      "sha256": "9d2f0fbda4e6428344174e6a4f5071475066100deb948dae0345bb88781e3b9a"
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/08-rind.png",
+      "sha256": "69d1338b418a30e9db8035efb2246443badb4372a00cbe97e4574911faacb1a1",
+      "caption": "8% native survey: weathered exterior of fixed sample 17",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "1035707ed27eec39096f5823ec0c84d8d4c14c014964306b6217dd05ac848975",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/08-cut.png",
+      "sha256": "8e26c990584d3eee138d1a8b2f8d0ac1b3164b7d56f959e9d8eb0547df709f7d",
+      "caption": "8% native survey: same camera, real shell lifted and breccia exposed",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "1035707ed27eec39096f5823ec0c84d8d4c14c014964306b6217dd05ac848975",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/35-rind.png",
+      "sha256": "01d7d8f9a24b2c8ecac2c711f18a3db7b6279c92bd36c45a7c9379ec51fcaa7c",
+      "caption": "35% native survey: weathered exterior of fixed sample 17",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "1035707ed27eec39096f5823ec0c84d8d4c14c014964306b6217dd05ac848975",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/35-cut.png",
+      "sha256": "6954f6e413fe958c3c6ba445ca20560da6608be43659e2a0bf163363d06bd033",
+      "caption": "35% native survey: same camera, real shell lifted and breccia exposed",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "1035707ed27eec39096f5823ec0c84d8d4c14c014964306b6217dd05ac848975",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/37-rind.png",
+      "sha256": "41869c854c5c5d5a72caa7455efc914c4cab35c7d9ae8471b81e443d8576ad4c",
+      "caption": "37% native survey: weathered exterior of fixed sample 17",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "1035707ed27eec39096f5823ec0c84d8d4c14c014964306b6217dd05ac848975",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/37-cut.png",
+      "sha256": "7a8b0366997b670b22c0739e71b44cdac2fd21574143015848282d16d5bc9e46",
+      "caption": "37% native survey: same camera, real shell lifted and breccia exposed",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "1035707ed27eec39096f5823ec0c84d8d4c14c014964306b6217dd05ac848975",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/56-rind.png",
+      "sha256": "dbe336e6caa90522c47d19b13d258ec5f4bf16a2ffd7d43279456d8e4b7d28cf",
+      "caption": "56% native survey: weathered exterior of fixed sample 17",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "1035707ed27eec39096f5823ec0c84d8d4c14c014964306b6217dd05ac848975",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/56-cut.png",
+      "sha256": "5780a163c5072151d52ae0b8995792eb57c588de9e00e01b2a7a77e62a726854",
+      "caption": "56% native survey: same camera, real shell lifted and breccia exposed",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "1035707ed27eec39096f5823ec0c84d8d4c14c014964306b6217dd05ac848975",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/83-rind.png",
+      "sha256": "77b180b595aefdc76d9bfb783a19e125d2ff04cdc93f62ff2da9bcdf6abeeaf3",
+      "caption": "83% native survey: weathered exterior of fixed sample 17",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "1035707ed27eec39096f5823ec0c84d8d4c14c014964306b6217dd05ac848975",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/83-cut.png",
+      "sha256": "4c83df9345847f5b97a9ac48ebc021bd92265e38b6d347ef61f7f7ea8090b459",
+      "caption": "83% native survey: same camera, real shell lifted and breccia exposed",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "1035707ed27eec39096f5823ec0c84d8d4c14c014964306b6217dd05ac848975",
+      "viewport": [
+        1280,
+        800
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "comparison.jpg",
+    "sha256": "fb5dae82401c40f0c0460021fa6e67220277b21a2528a427c36641bfb8d6658c"
+  },
+  "metrics": {
+    "file": "measurements.json",
+    "sha256": "5f3f9fd0a2eb240e893a5485fddfda7eea2beaa0c431e4392ed00ff098505c94"
+  },
+  "routes": {
+    "deep-approach:arr-belt": {
+      "kind": "flight-scene",
+      "entry": "Explore → Arrakis → G catalog → arr-belt → G for comparison",
+      "exit": "Esc and return-button restore flight/canvas",
+      "reset": "G close/reopen restores 0 displayed cut faces",
+      "neighbor": "arr-desert suppresses target HUD, physical return restores arr-belt",
+      "focus": "compare on panel reopen and canvas on exit",
+      "change": {
+        "channel": "main-renderer",
+        "action": "player switches physical rind and exposed section geometry",
+        "before": 0,
+        "after": 10,
+        "unit": "exposed caps"
+      },
+      "report": {
+        "file": "README.md",
+        "sha256": "9ba20cc649468083638e3cd176550782954d4f32e824d95a46e3dbb9871bc3e9"
+      }
+    }
+  }
+}
