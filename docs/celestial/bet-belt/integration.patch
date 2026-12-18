@@ -1,0 +1,68 @@
+--- a/src/explore/cinematic-dives.js
++++ b/src/explore/cinematic-dives.js
+@@ -551,6 +551,7 @@
+   if (!spec) return null;
+   if (isOlympusTerraces('imperial-core',spec)) return {...OLYMPUS_META};
+   if (isCarinaWedge('carina-pillars',spec)) return {...CARINA_WEDGE_META};
++  if(spec.id==='bet-belt')return {id:'body:bet-belt',bodyId:'bet-belt',name:spec.name+' · 尘岩碎裂族',subtitle:'巨砾剖面 · 粒径分选尘幕',dur:24,fovRange:[49,53],isBodyShowcase:true};
+   const name = spec.name || '深空天体';
+ 
+   if (spec.id === 'bh-core' || spec.isBlackHole) {
+@@ -613,7 +614,9 @@
+  * @param {number} uRaw 归一化进度 [0, 1]
+  * @param {object} ctx 上下文 { wonders, starPos, systemId, THREE }
+  */
++import {familyPass} from '../celestial-observers/bet-belt/model.mjs';
+ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
++  const betPass=familyPass(spec,uRaw,ctx);if(betPass)return betPass;
+   if (ctx.systemId === 'ancient-gate' && spec?.id === 'ori-comet') return orionCometFlight(spec,uRaw,ctx);
+   if (ctx.systemId === 'ancient-gate' && spec?.id === 'ori-moon') {
+     const pass=basinPass(spec,uRaw,ctx); if(pass)return pass;
+--- a/src/explore/explore-scene.js
++++ b/src/explore/explore-scene.js
+@@ -1,5 +1,6 @@
+ import {replacesAutomaticSky as orionStormIsActive} from '../celestial-observers/ori-icegiant/native.mjs';
+ import {drawHeldCloudFrame} from '../celestial-observers/ori-icegiant/hold.mjs';
++import {held as renderHeldBetFamily} from '../celestial-observers/bet-belt/model.mjs';
+ import {renderHeldVela} from '../celestial-observers/vela-belt/hold.mjs';
+ import {drawHeldPackFrame} from '../celestial-observers/ori-ice/hold.mjs';
+ import { drawHeldWakeFrame } from '../celestial-observers/bet-hotjup/hold.mjs';
+@@ -9127,7 +9128,7 @@
+   }
+ 
+   update(input = {}) {
+-    if (this._webglContextLost || drawHeldCloudFrame(this) || drawHeldPackFrame(this) || drawHeldArcFrame(this) || drawHeldWakeFrame(this) || drawHeldCometFrame(this) || drawHeldArrMoonFrame(this) || renderHeldVela(this)) return;
++    if (this._webglContextLost || drawHeldCloudFrame(this) || drawHeldPackFrame(this) || drawHeldArcFrame(this) || drawHeldWakeFrame(this) || drawHeldCometFrame(this) || drawHeldArrMoonFrame(this) || renderHeldVela(this) || renderHeldBetFamily(this)) return;
+     if (this.skyPass && (!this.canSteerShip() || this.lockedWonderId !== this.skyPass.id ||
+       this.flightController.autopilot.active || !['chase','bridge'].includes(this.cameraMode))) endPass(this);
+     const rawDt = this.clock.getDelta();
+@@ -10382,7 +10383,7 @@
+           ringDiveUp = pose.camUpWorld;
+           // Lock the last remaining roll lag only for paired, parked seasonal exposures.
+           if (pose.cloudRelief || pose.oceanica) this.camera.up.copy(pose.camUpWorld);
+-          if (pose.packLead || pose.heliosSpokes) this.camera.up.copy(pose.camUpWorld);
++          if (pose.packLead || pose.heliosSpokes || pose.betFamily) this.camera.up.copy(pose.camUpWorld);
+           if (pose.umbraRing && this.wonderDive.paused) this.camera.up.copy(pose.camUpWorld);
+           if (pose.ashIsland) this.camera.up.copy(pose.camUpWorld);
+           if (pose.binaryFront && this.wonderDive.paused) this.camera.up.copy(pose.camUpWorld);
+@@ -10394,7 +10395,7 @@
+           if (pose.mesaLights && this.wonderDive.paused) this.camera.up.copy(pose.camUpWorld);
+           if (pose.dustFan) this.camera.up.copy(pose.camUpWorld);
+           if (pose.twinTransit) this.camera.up.copy(pose.camUpWorld);
+-          snapDive = pose.oceanica === true || this.wonderDive.mode === 'dyson-weave' || Boolean(this.wonderDive.paused) || pose.pilgrimComet === true || pose.hephaistos === true || pose.redSand === true || pose.olympusFlow === true || pose.outerAzure === true || pose.beltSurvey === true || pose.ironBasin === true || pose.cassiniAsh === true || pose.cloudRelief === true || pose.carinaPolar === true || pose.outerShape === true || pose.amberClouds === true || pose.dysonComet === true || pose.heliosSpokes === true || pose.umbraRing === true || pose.riftLake === true || pose.tidalOffset === true || pose.ashIsland === true || pose.binaryFront === true || pose.darkDeposit === true || pose.cryoVeil === true || pose.frostRebound === true || pose.slideRunout === true || pose.mareBreach === true || pose.mesaLights === true || pose.dustFan === true || pose.twinTransit === true;
++          snapDive = pose.betFamily === true || pose.oceanica === true || this.wonderDive.mode === 'dyson-weave' || Boolean(this.wonderDive.paused) || pose.pilgrimComet === true || pose.hephaistos === true || pose.redSand === true || pose.olympusFlow === true || pose.outerAzure === true || pose.beltSurvey === true || pose.ironBasin === true || pose.cassiniAsh === true || pose.cloudRelief === true || pose.carinaPolar === true || pose.outerShape === true || pose.amberClouds === true || pose.dysonComet === true || pose.heliosSpokes === true || pose.umbraRing === true || pose.riftLake === true || pose.tidalOffset === true || pose.ashIsland === true || pose.binaryFront === true || pose.darkDeposit === true || pose.cryoVeil === true || pose.frostRebound === true || pose.slideRunout === true || pose.mareBreach === true || pose.mesaLights === true || pose.dustFan === true || pose.twinTransit === true;
+         }
+         if (!this.wonderDive.paused && this.wonderDive.u >= 1.0) {
+           // 场景跟随结束后彻底同步物理状态并平稳悬停在安全轨道，切回干净追尾视角，彻底根除卡住与闪烁
+--- a/src/explore/native-six-flight.js
++++ b/src/explore/native-six-flight.js
+@@ -22,7 +22,9 @@
+ import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-carbon/native.mjs';
+ import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
+ 
++import {createNativeEffect as betFamily} from '../celestial-observers/bet-belt/native.mjs';
+ const targets = new Map([
++  ['bet-belt',['betelgeuse-supergiant',betFamily,'碎裂岩族 · 粒径分选',null,{defaultOnEntry:true}]],
+   ['ori-desert', ['ancient-gate', orionDesert, '古沙遗迹地层风蚀对照', null, { defaultOnEntry: true }]],
+   ['ori-icegiant', ['ancient-gate', orionShear, '双纬云迹 · 十六小时风切变', null, { defaultOnEntry: true }]],
+   ['ori-moon', ['ancient-gate', orionMoon, '双向斜照陨坑', null, { defaultOnEntry: true }]],
