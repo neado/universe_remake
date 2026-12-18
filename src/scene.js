@@ -2689,25 +2689,34 @@ export class AtlasScene {
       spinPivot.add(model);
       object.add(spinPivot, marker);
       if (body.id === 'saturn' || (procedural && body.hasRing && body.kind === 'gas-giant')) {
-        if (!isMainSaturn(body)) model.material.uniforms?.uRingSpan?.value.set(1.38 / 1.10, 1.17 / 1.10);
-        framingRadius = body.radius * 2.55;
+        const innerRatio = !isMainSaturn(body) && Number.isFinite(body?.ringInnerRatio) ? body.ringInnerRatio : 1.38 / 1.10;
+        const outerRatio = !isMainSaturn(body) && Number.isFinite(body?.ringOuterRatio) ? body.ringOuterRatio : 2.55 / 1.10;
+        const planetR = body.radius * 1.10;
+        if (!isMainSaturn(body)) model.material.uniforms?.uRingSpan?.value.set(innerRatio, outerRatio - innerRatio);
+        framingRadius = planetR * outerRatio;
         const saturnSys = createSaturnRingSystem({
           saturnOptics: isMainSaturn(body),
-          dustTint: procedural ? body.color : undefined,
-          innerRadius: body.radius * 1.38,
-          outerRadius: body.radius * 2.55,
-          planetRadius: body.radius * 1.10,
+          dustTint: procedural ? (body.ringColor ?? body.color) : undefined,
+          innerRadius: planetR * innerRatio,
+          outerRadius: planetR * outerRatio,
+          planetRadius: planetR,
           particleCount: 600,
           quality: this.qualityTier ?? 'high',
         });
         spinPivot.add(saturnSys.group);
         model.userData.saturnRingShowcase = saturnSys;
       } else if (body.id === 'uranus' || (procedural && body.hasRing)) {
-        model.material.uniforms?.uRingSpan?.value.set(1.32 / 1.10, .46 / 1.10);
-        const minimum = body.radius * 1.32;
-        const maximum = body.radius * 1.78;
+        const innerRatio = Number.isFinite(body?.ringInnerRatio) ? body.ringInnerRatio : 1.32 / 1.10;
+        const outerRatio = Number.isFinite(body?.ringOuterRatio) ? body.ringOuterRatio : 1.78 / 1.10;
+        const planetR = body.radius * 1.10;
+        model.material.uniforms?.uRingSpan?.value.set(innerRatio, outerRatio - innerRatio);
+        const minimum = planetR * innerRatio;
+        const maximum = planetR * outerRatio;
         framingRadius = maximum;
-        const uranusRings = createUranusRingMesh(minimum, maximum, body.radius * 1.10, model.material.uniforms?.uLight?.value);
+        const uranusRings = createUranusRingMesh(minimum, maximum, planetR, model.material.uniforms?.uLight?.value);
+        if (body?.ringColor && uranusRings?.material?.uniforms?.uColor) {
+          uranusRings.material.uniforms.uColor.value.set(body.ringColor);
+        }
         // 天王星自转轴倾角 ~97.77° 已由 spinPivot 提供
         spinPivot.add(uranusRings);
       }
