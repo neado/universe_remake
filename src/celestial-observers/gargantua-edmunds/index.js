@@ -1,4 +1,6 @@
-import { THEMIS_CREDIT, THEMIS_JPEG, THEMIS_POLICY, THEMIS_SOURCE } from './themis.js';
+const THEMIS_CREDIT='NASA/JPL/Arizona State University';
+const THEMIS_POLICY='https://www.jpl.nasa.gov/jpl-image-use-policy/';
+const THEMIS_SOURCE='https://www.jpl.nasa.gov/images/pia06446-noctus-labyrinthus-by-day-and-night/';
 
 const ID='gargantua-edmunds', SYSTEM='gargantua', W=604,H=314,GW=330,GH=171;
 const RESEARCH='https://doi.org/10.1029/2020JE006713';
@@ -276,7 +278,7 @@ function open(slot,reset) {
     $('[data-edm-model]').hidden=mode==='mars';$('[data-edm-observed]').hidden=mode!=='mars';
     if(rendering){win.cancelAnimationFrame(rendering);rendering=0;}
     if(mode==='mars'){
-      const photo=$('img');if(!photo.hasAttribute('src'))photo.src=THEMIS_JPEG;
+      const photo=$('img');if(!photo.hasAttribute('src'))import('./themis.js').then(({THEMIS_JPEG})=>{if(photo.isConnected&&!photo.hasAttribute('src'))photo.src=THEMIS_JPEG;}).catch(()=>{});
       return;
     }
     $('[data-edm-note]').textContent=help[mode];

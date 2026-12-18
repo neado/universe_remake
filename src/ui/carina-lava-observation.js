@@ -1,4 +1,6 @@
-import { CHORS_PATERA_CREDIT, CHORS_PATERA_JPEG, CHORS_PATERA_LICENSE, CHORS_PATERA_SOURCE } from './carina-lava-observation-image.js';
+const CHORS_PATERA_CREDIT='Mura et al. (2024), Fig. 5 B/C · Juno/JIRAM (NASA/ASI)';
+const CHORS_PATERA_LICENSE='https://creativecommons.org/licenses/by/4.0/';
+const CHORS_PATERA_SOURCE='https://doi.org/10.1038/s43247-024-01486-5';
 
 const NASA='https://science.nasa.gov/photojournal/juno-captures-lava-lake-chors-patera-on-io/';
 const IO='https://science.nasa.gov/jupiter/jupiter-moons/io/facts/';
@@ -254,7 +256,7 @@ function openPanel(slot,reset){
     detectorButton.setAttribute('aria-pressed',String(coarse));
     if(frame){win.cancelAnimationFrame(frame);frame=0;}
     if(mode==='io'){
-      const image=$('img');if(!image.hasAttribute('src'))image.src=CHORS_PATERA_JPEG;
+      const image=$('img');if(!image.hasAttribute('src'))import('./carina-lava-observation-image.js').then(({CHORS_PATERA_JPEG})=>{if(image.isConnected&&!image.hasAttribute('src'))image.src=CHORS_PATERA_JPEG;}).catch(()=>{});
       return;
     }
     frame=win.requestAnimationFrame(paint);
