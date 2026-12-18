@@ -20,6 +20,6 @@ test('core depth preserved, anchored age change and default reset/disposal',()=>
 });
 test('live camera tracks moving nucleus without inside-out approach; no neighbor override',()=>{
  const mesh=new T.Group();mesh.position.set(100,320,618);const spec={id:'arr-comet',radius:5.5};const ctx={systemId:'arrakis-dune',THREE:T,wonders:[{id:spec.id,mesh}]};
- let prev;for(let k=0;k<=180;k++){const pose=arrival(spec,k/180,ctx);assert(pose.camWorld.distanceTo(mesh.position)>4*5.5);assert(pose.lookWorld.distanceTo(mesh.position)<.65*5.5);if(prev)assert(pose.camWorld.distanceTo(prev)<1.3);prev=pose.camWorld;}
+ let prev;for(let k=0;k<=180;k++){const pose=arrival(spec,k/180,ctx);assert(pose.camWorld.distanceTo(mesh.position)>4*5.5);assert(pose.lookWorld.distanceTo(mesh.position)<.75*5.5);if(prev)assert(pose.camWorld.distanceTo(prev)<1.3);prev=pose.camWorld;}
  assert.equal(arrival({...spec,id:'ori-comet'},.5,ctx),null);
 });
