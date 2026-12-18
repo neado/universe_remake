@@ -1,4 +1,3 @@
-import { EMBER_COLOR, EMBER_RELIEF } from './terrain-map.mjs';
 import { ID, SITES, LIGHTS } from './model.mjs';
 
 const base= /* glsl */`
@@ -101,15 +100,19 @@ export function createEmberGlobe(THREE,radius){
   const dust=makeLimb(THREE,radius);
   model.add(dust);model.userData.emberOrbit=ID;model.userData.emberDust=dust;
   if(typeof globalThis.Image==='function'){
-    let dead=false,ready=0;
+    let dead=false,ready=0,color=null,relief=null;
     const mark=()=>{if(!dead&&++ready===2)mat.uniforms.uEmberReady.value=1;};
-    const tl=new THREE.TextureLoader();
-    const color=tl.load(EMBER_COLOR,mark),relief=tl.load(EMBER_RELIEF,mark);
-    for(const tex of [color,relief])tex.wrapS=THREE.RepeatWrapping;
-    color.colorSpace=THREE.SRGBColorSpace;
-    relief.minFilter=THREE.LinearFilter;relief.magFilter=THREE.LinearFilter;relief.generateMipmaps=false;
-    mat.uniforms.uEmberColor.value=color;mat.uniforms.uEmberRelief.value=relief;
-    mat.addEventListener('dispose',()=>{dead=true;color.dispose();relief.dispose();});
+    mat.addEventListener('dispose',()=>{dead=true;color?.dispose();relief?.dispose();});
+    import('./terrain-map.mjs').then(({EMBER_COLOR,EMBER_RELIEF})=>{
+      if(dead)return;
+      const tl=new THREE.TextureLoader();
+      color=tl.load(EMBER_COLOR,mark);
+      relief=tl.load(EMBER_RELIEF,mark);
+      for(const tex of [color,relief])tex.wrapS=THREE.RepeatWrapping;
+      color.colorSpace=THREE.SRGBColorSpace;
+      relief.minFilter=THREE.LinearFilter;relief.magFilter=THREE.LinearFilter;relief.generateMipmaps=false;
+      mat.uniforms.uEmberColor.value=color;mat.uniforms.uEmberRelief.value=relief;
+    }).catch(()=>{});
   }
   return model;
 }
