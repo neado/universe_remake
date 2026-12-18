@@ -42,7 +42,7 @@ const build=sha(names.map(n=>n+' '+products[n].sha256+'\n').join('')), frames=[]
   try{
     await page.goto(pathToFileURL(path.resolve(out,'products/explore/atlas-explore.html')).href+'?system='+sys,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>window.__ATLAS_EXPLORE__?.getStatus()?.systemId==='arrakis-dune');await page.evaluate(()=>document.fonts.ready);console.log('loaded');
-    await choose(target);await hud.waitFor({state:'visible'});await waitMode(0);let defaultEntry=await state();assert.equal(defaultEntry.active,true);assert.ok(await action('compare').isHidden());if(!legacy){
+    await choose(target);await hud.waitFor({state:'visible'});await waitMode(0);let defaultEntry=await state();assert.equal(defaultEntry.active,true);assert.ok(await action('compare').isHidden());if(!legacy||process.env.ARR_TOXIC_VARIANT==='old-native'){
      await snap('00-default-entry.png','导览抵近：未按 G 的原生默认云层');
      await page.evaluate(()=>{const cn=document.querySelector('#explore-canvas'),stream=cn.captureStream(16);
        const rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp8',videoBitsPerSecond:1500000}),chunks=[];
@@ -50,7 +50,7 @@ const build=sha(names.map(n=>n+' '+products[n].sha256+'\n').join('')), frames=[]
        rec.start();const flight={samples:[],start:performance.now(),done:false};window.q4Flight=flight;
        const track=()=>{const api=window.__ATLAS_EXPLORE__,p=api.getStatus();if(!p.wonderDiveActive||p.wonderDiveBodyId!=='arr-toxic'){flight.end=performance.now();flight.done=true;rec.stop();return;}
        flight.samples.push({ms:performance.now()-flight.start,observation:window.q4Read(),ship:api.getFlightVector().position});requestAnimationFrame(track);};track();});
-     await page.waitForFunction(()=>window.q4Flight.samples.at(-1)?.observation?.eyeIncidenceDeg>49&&!window.q4Flight.done,undefined,{timeout:170000});
+     await page.waitForFunction(old=>(old?window.q4Flight.samples.length>=53:window.q4Flight.samples.at(-1)?.observation?.eyeIncidenceDeg>49)&&!window.q4Flight.done,legacy,{timeout:170000});
      await snap('09-oblique-default.png','中段真实斜掠：未按 G，露出低层与高云侧壁');const mid=await state();
      await page.waitForFunction(()=>window.q4Flight.done,undefined,{timeout:250000});
      const movie=await page.evaluate(async()=>({data:await window.q4Movie,log:window.q4Flight}));fs.writeFileSync(path.join(out,'continuous-flight.webm'),Buffer.from(movie.data,'base64'));json('continuous.json',{...movie.log,mid,method:'native guide selection, no G, drag or seek, natural exit; canvas only video'});

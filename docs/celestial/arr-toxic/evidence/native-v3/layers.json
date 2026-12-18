@@ -1,0 +1,43 @@
+{
+  "method": "Read displaced vertices and nearest actual mip-0 field texels of production meshes; angular sectors at modeled ellipse in the eye tangent frame (not equal-area pixels); upper opacity additionally varies with grain, illumination and filtering. Not an astronomical measurement.",
+  "lowerRadiusR": 1.024,
+  "minimumUpperMeshRadiusR": 1.0409999447115714,
+  "maximumUpperMeshRadiusR": 1.0820000081235384,
+  "heightSpanR": 0.041000063411966936,
+  "fieldDimensions": [
+    768,
+    384
+  ],
+  "annuli": [
+    {
+      "localEllipticalRadius": 0.23,
+      "sectors": 360,
+      "clearSectorsBelow0035": 225,
+      "thickSectorsAbove065": 72,
+      "exposedLowDeckTracerRange": [
+        0.21568627450980393,
+        0.7372549019607844
+      ]
+    },
+    {
+      "localEllipticalRadius": 0.28,
+      "sectors": 360,
+      "clearSectorsBelow0035": 206,
+      "thickSectorsAbove065": 63,
+      "exposedLowDeckTracerRange": [
+        0.26666666666666666,
+        0.6784313725490196
+      ]
+    },
+    {
+      "localEllipticalRadius": 0.35,
+      "sectors": 360,
+      "clearSectorsBelow0035": 207,
+      "thickSectorsAbove065": 46,
+      "exposedLowDeckTracerRange": [
+        0.20392156862745098,
+        0.6470588235294118
+      ]
+    }
+  ]
+}

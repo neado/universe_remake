@@ -1,0 +1,172 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-toxic",
+  "sourceCommit": "c996240c3bfdd0e729118feb63f1eb797c89994c2c90c636e791520010b18b0b",
+  "build": "2a47c01f2ffd8d4043e757d66a13a11ae5bd001a90ad28765b8f46c197c3752a",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "12a3d2a7f7b58a77a0922abb55866035a8ffa83d60458d5ef752ed9aa847d986"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "c5ca69647fbf9f0f2ab12f8d58bba64b9139784d6d48a5bad429f55c3deb265d"
+    }
+  },
+  "routes": {
+    "deep-approach:arr-toxic": {
+      "kind": "flight-scene",
+      "entry": "Explore 星系直达 → 天体导览 → 翡翠毒雾外巨星 → G",
+      "exit": "返回飞行并接管按钮退出本路线，1 转追尾后 W 向前，位移见 trial",
+      "reset": "G 关闭并重开校验 550 nm 弱吸收及真实绘制",
+      "focus": "比较键获焦，退出时原生游戏画布获焦",
+      "neighbor": "同星系 arr-desert 行星导览不显示 arr-toxic HUD 或材质读数",
+      "change": {
+        "action": "固定 8% 机位，通过切换实景对照将同一区域从 550 nm 切至 365 nm；两幅未裁切 PNG 的区域亮度码值均值",
+        "channel": "main-renderer",
+        "before": 155.69835191721003,
+        "after": 93.59112337690529
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "ce30847cc8b76bacb555eebf6d16014ed11ab545ea29bf45fe0d6da15b7de004"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "00-default-entry.png",
+      "caption": "导览抵近：未按 G 的原生默认云层",
+      "sha256": "6fd043e6bf96d3f32671582ff7f10a8a8984be6077e3fcb89339d933d4d06c87",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "2a47c01f2ffd8d4043e757d66a13a11ae5bd001a90ad28765b8f46c197c3752a"
+    },
+    {
+      "file": "09-oblique-default.png",
+      "caption": "中段真实斜掠：未按 G，露出低层与高云侧壁",
+      "sha256": "9c6db0dfd2ecc61adec8948220f3172bb46ec2c297e4e0272d7c52d6ff66e569",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "2a47c01f2ffd8d4043e757d66a13a11ae5bd001a90ad28765b8f46c197c3752a"
+    },
+    {
+      "file": "01-visible.png",
+      "caption": "远景断云与下层流带 · 8% 巡飞机位，550 nm 可见云顶",
+      "sha256": "64e7b94c6ebe80c90ed36df2f1bd2054ea670403fa6385e2ae9869200aca329e",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "2a47c01f2ffd8d4043e757d66a13a11ae5bd001a90ad28765b8f46c197c3752a"
+    },
+    {
+      "file": "02-absorption.png",
+      "caption": "远景断云与下层流带 · 同机位 365 nm 模拟吸收带",
+      "sha256": "4052b0a37e0db0d0a60d1f44aa2bc6a1f1cedc6f5624614fc4299cc88fb72ea7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "2a47c01f2ffd8d4043e757d66a13a11ae5bd001a90ad28765b8f46c197c3752a"
+    },
+    {
+      "file": "03-visible.png",
+      "caption": "中段：云弧渗漏区 · 28% 巡飞机位，550 nm 可见云顶",
+      "sha256": "852b9e8fdcbcb6f132b66865590f43ede1e1221fbf41e2ef97232c7b857c7ee9",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "2a47c01f2ffd8d4043e757d66a13a11ae5bd001a90ad28765b8f46c197c3752a"
+    },
+    {
+      "file": "04-absorption.png",
+      "caption": "中段：云弧渗漏区 · 同机位 365 nm 模拟吸收带",
+      "sha256": "df73bc1d59a3c5a5965394a1e2ec04a34fcc1ab390ced3ffd07ad7ce4f468941",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "2a47c01f2ffd8d4043e757d66a13a11ae5bd001a90ad28765b8f46c197c3752a"
+    },
+    {
+      "file": "05-visible.png",
+      "caption": "侧掠云壁与透空裂口 · 53% 巡飞机位，550 nm 可见云顶",
+      "sha256": "436f6f60ec84b2d963ba092a31494519a1d9d934b245a4645b6540b70eff64d4",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "2a47c01f2ffd8d4043e757d66a13a11ae5bd001a90ad28765b8f46c197c3752a"
+    },
+    {
+      "file": "06-absorption.png",
+      "caption": "侧掠云壁与透空裂口 · 同机位 365 nm 模拟吸收带",
+      "sha256": "e0b384f85cd6ffccb7132793f5067d4e741eb01afb12f32cf77b5c9e1f6f5e36",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "2a47c01f2ffd8d4043e757d66a13a11ae5bd001a90ad28765b8f46c197c3752a"
+    },
+    {
+      "file": "07-visible.png",
+      "caption": "出场：高低云分离 · 76% 巡飞机位，550 nm 可见云顶",
+      "sha256": "7da3126c25e2dd74c2378913401b129a194d28492882cf8b10cba807972f87ca",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "2a47c01f2ffd8d4043e757d66a13a11ae5bd001a90ad28765b8f46c197c3752a"
+    },
+    {
+      "file": "08-absorption.png",
+      "caption": "出场：高低云分离 · 同机位 365 nm 模拟吸收带",
+      "sha256": "28bcdb252ff6a420bdbd8a0d2a98f241ef05e1a4bc4125abfc43d8e718875a98",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "2a47c01f2ffd8d4043e757d66a13a11ae5bd001a90ad28765b8f46c197c3752a"
+    }
+  ],
+  "sheet": {
+    "file": "sheet.png",
+    "sha256": "95e80b029c9e706df55cc249103885f541e3df7a17a96bc37d2d985a70a748e3"
+  }
+}
