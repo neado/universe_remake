@@ -18,6 +18,12 @@ import { isLyraIOrbit, createLyraIOrbitGlobe } from './celestial-observers/vegab
 import { isVegaM1Orbit, createVegaM1OrbitGlobe } from './celestial-observers/vegac-i/orbit-globe.mjs';
 import { isVegaM2Orbit, createVegaM2OrbitGlobe } from './celestial-observers/vegac-ii/orbit-globe.mjs';
 import { isVegaD1Orbit, createVegaD1OrbitGlobe } from './celestial-observers/vegad-i/orbit-globe.mjs';
+import { isCarinaDOrbit, createCarinaDOrbitGlobe } from './celestial-observers/carina-d/orbit-globe.mjs';
+import { isKeelIOrbit, createKeelIOrbitGlobe } from './celestial-observers/carc-i/orbit-globe.mjs';
+import { isArgosIOrbit, createArgosIOrbitGlobe } from './celestial-observers/card-i/orbit-globe.mjs';
+import { isArgosIIOrbit, createArgosIIOrbitGlobe } from './celestial-observers/card-ii/orbit-globe.mjs';
+import { isArgosIIIOrbit, createArgosIIIOrbitGlobe } from './celestial-observers/card-iii/orbit-globe.mjs';
+import { isKeelIceOrbit, createKeelIceOrbitGlobe } from './celestial-observers/care-i/orbit-globe.mjs';
 import { makeShepherdGlobe, frameShepherdOrbit, shepherdFov } from './celestial-observers/dyson-shepherd/globe.mjs';
 import { createEmberGlobe, frameEmberOrbit } from './celestial-observers/sanctum-ember/globe.mjs';
 import { emberTarget } from './celestial-observers/sanctum-ember/model.mjs';
@@ -2613,9 +2619,11 @@ export class AtlasScene {
       const sirius3System = procedural && isSirius3Orbit({ id: body.id, isMoon: false, isStar: false, systemId: systemSpec?.id }, { systemSpec });
       const sirius2System = procedural && isSirius2Orbit({ id: body.id, isMoon: false, isStar: false, systemId: systemSpec?.id }, { systemSpec });
       const vegaDSystem = procedural && isVegaDOrbit({ id: body.id, isMoon: false, isStar: false, systemId: systemSpec?.id }, { systemSpec });
+      const carinaDSystem = procedural && isCarinaDOrbit({ id: body.id, isMoon: false, isStar: false, systemId: systemSpec?.id }, { systemSpec });
       const model = sirius3System ? createSirius3OrbitGlobe(THREE, body.radius * 1.10)
         : sirius2System ? createSirius2OrbitGlobe(THREE, body.radius * 1.10)
         : vegaDSystem ? createVegaDOrbitGlobe(THREE, body.radius * 1.10)
+        : carinaDSystem ? createCarinaDOrbitGlobe(THREE, body.radius * 1.10)
         : planetMesh(body, body.radius * 1.10);
       if (!procedural && body.id === 'jupiter') {
         const jupShowcase = createJupiterAtmosphereMaterial({ radius: body.radius * 1.10 });
@@ -2666,6 +2674,11 @@ export class AtlasScene {
           const vegaM1System = procedural && isVegaM1Orbit(moonSpec, { systemSpec });
           const vegaM2System = procedural && isVegaM2Orbit(moonSpec, { systemSpec });
           const vegaD1System = procedural && isVegaD1Orbit(moonSpec, { systemSpec });
+          const keelISystem = procedural && isKeelIOrbit(moonSpec, { systemSpec });
+          const argosISystem = procedural && isArgosIOrbit(moonSpec, { systemSpec });
+          const argosIISystem = procedural && isArgosIIOrbit(moonSpec, { systemSpec });
+          const argosIIISystem = procedural && isArgosIIIOrbit(moonSpec, { systemSpec });
+          const keelIceSystem = procedural && isKeelIceOrbit(moonSpec, { systemSpec });
           const moonMesh = eosSystem ? createEosOrbitGlobe(THREE, moon.radius)
             : canisISystem ? createCanisIOrbitGlobe(THREE, moon.radius)
             : canisIISystem ? createCanisIIOrbitGlobe(THREE, moon.radius)
@@ -2676,6 +2689,11 @@ export class AtlasScene {
             : vegaM1System ? createVegaM1OrbitGlobe(THREE, moon.radius)
             : vegaM2System ? createVegaM2OrbitGlobe(THREE, moon.radius)
             : vegaD1System ? createVegaD1OrbitGlobe(THREE, moon.radius)
+            : keelISystem ? createKeelIOrbitGlobe(THREE, moon.radius)
+            : argosISystem ? createArgosIOrbitGlobe(THREE, moon.radius)
+            : argosIISystem ? createArgosIIOrbitGlobe(THREE, moon.radius)
+            : argosIIISystem ? createArgosIIIOrbitGlobe(THREE, moon.radius)
+            : keelIceSystem ? createKeelIceOrbitGlobe(THREE, moon.radius)
             : satelliteMesh(moon, moon.radius, trueIo);
           moonMesh.userData.hit = { type: 'moon', id: moon.id };
           moonLayer.add(moonMesh);
@@ -3017,6 +3035,12 @@ export class AtlasScene {
     const vegaM1Native = isMoon && isVegaM1Orbit(rawBody, this.state);
     const vegaM2Native = isMoon && isVegaM2Orbit(rawBody, this.state);
     const vegaD1Native = isMoon && isVegaD1Orbit(rawBody, this.state);
+    const carinaDNative = !isMoon && !isStar && isCarinaDOrbit(rawBody, this.state);
+    const keelINative = isMoon && isKeelIOrbit(rawBody, this.state);
+    const argosINative = isMoon && isArgosIOrbit(rawBody, this.state);
+    const argosIINative = isMoon && isArgosIIOrbit(rawBody, this.state);
+    const argosIIINative = isMoon && isArgosIIIOrbit(rawBody, this.state);
+    const keelIceNative = isMoon && isKeelIceOrbit(rawBody, this.state);
     const makeCandidate = !candidateIdentity ? null
       : isCenMoon(candidateIdentity) ? radius => createCenMoonGlobe(THREE,radius)
       : resolveRigilI(candidateIdentity) ? radius => createRigilOrbitGlobe(THREE,radius).mesh
@@ -3028,7 +3052,7 @@ export class AtlasScene {
     const hasRichAtmo = new Set(['earth', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'titan', 'triton']).has(bodyId);
     // Triton retains its physical tenuous atmosphere; the bespoke terrain
     // avoids rendering the generic, many-pixel turquoise Rayleigh shell.
-    const airless = remnant || cygnusM1 || aureliaD || shepherd || ember || sanctumI || crownFrost || relay || helios || heliosM2 || nebulaI || nebulaM2 || echoMoon || eosNative || sirius3Native || sirius2Native || canisINative || canisIINative || canisIIINative || frostbiteNative || glaciesNative || vegaDNative || lyraINative || vegaM1Native || vegaM2Native || vegaD1Native || Boolean(makeCandidate) || (isMoon && Boolean(naturalEnceladus || (iceMoon && !iceMoon.preserveAir))) || !isStar && !hasRichAtmo && Boolean(getExpeditionBiome(`${this.state.seed}:${bodyId}`).airless);
+    const airless = remnant || cygnusM1 || aureliaD || shepherd || ember || sanctumI || crownFrost || relay || helios || heliosM2 || nebulaI || nebulaM2 || echoMoon || eosNative || sirius3Native || sirius2Native || canisINative || canisIINative || canisIIINative || frostbiteNative || glaciesNative || vegaDNative || lyraINative || vegaM1Native || vegaM2Native || vegaD1Native || carinaDNative || keelINative || argosINative || argosIINative || argosIIINative || keelIceNative || Boolean(makeCandidate) || (isMoon && Boolean(naturalEnceladus || (iceMoon && !iceMoon.preserveAir))) || !isStar && !hasRichAtmo && Boolean(getExpeditionBiome(`${this.state.seed}:${bodyId}`).airless);
     const wonderSysId = String(rawBody?.systemId || this.state.systemSpec?.id || 'sol').toLowerCase();
     const wonderSpec = COSMIC_WONDERS_CATALOG.find((w) => (
       w.systemId === wonderSysId && (isStar ? w.isStar : w.targetId.toLowerCase() === bodyId)
@@ -3045,11 +3069,12 @@ export class AtlasScene {
       originX,
       originZ,
       airless,
-      skipBuiltinRings: shepherd || sirius3Native || vegaDNative,
+      skipBuiltinRings: shepherd || sirius3Native || vegaDNative || carinaDNative,
       sunDirection: aureliaD ? new THREE.Vector3(-.7,.4,.72)
         : eosNative ? new THREE.Vector3(-.74,.32,.59)
         : sirius3Native ? new THREE.Vector3(-.76,.28,.58)
         : vegaDNative ? new THREE.Vector3(-.74,.30,.60)
+        : carinaDNative ? new THREE.Vector3(-.74,.29,.60)
         : ember ? new THREE.Vector3(-.56,.48,.69)
         : crown ? new THREE.Vector3(-.80,.36,.51)
         : crownFrost ? new THREE.Vector3(...CROWN_FROST_SUN)
@@ -3065,6 +3090,9 @@ export class AtlasScene {
             }
             if ((vegaDNative && p === body) || (isMoon && parentBody && p === parentBody && isVegaDOrbit({ id: parentBody.id, isMoon: false, isStar: false, systemId: this.state.systemSpec?.id }, this.state))) {
               return createVegaDOrbitGlobe(THREE, radius);
+            }
+            if ((carinaDNative && p === body) || (isMoon && parentBody && p === parentBody && isCarinaDOrbit({ id: parentBody.id, isMoon: false, isStar: false, systemId: this.state.systemSpec?.id }, this.state))) {
+              return createCarinaDOrbitGlobe(THREE, radius);
             }
             if (sirius2Native && p === body) return createSirius2OrbitGlobe(THREE, radius);
             if (ember && p === body) return createEmberGlobe(THREE, radius);
@@ -3093,6 +3121,11 @@ export class AtlasScene {
         : vegaM1Native && moon === body ? createVegaM1OrbitGlobe(THREE, radius)
         : vegaM2Native && moon === body ? createVegaM2OrbitGlobe(THREE, radius)
         : vegaD1Native && moon === body ? createVegaD1OrbitGlobe(THREE, radius)
+        : keelINative && moon === body ? createKeelIOrbitGlobe(THREE, radius)
+        : argosINative && moon === body ? createArgosIOrbitGlobe(THREE, radius)
+        : argosIINative && moon === body ? createArgosIIOrbitGlobe(THREE, radius)
+        : argosIIINative && moon === body ? createArgosIIIOrbitGlobe(THREE, radius)
+        : keelIceNative && moon === body ? createKeelIceOrbitGlobe(THREE, radius)
         : sanctumI && moon === body ? createSanctumIGlobe(radius)
         : makeCandidate && moon === body ? makeCandidate(radius)
         : iceMoon && moon === body ? iceMoon.makeGlobe(radius)
@@ -3106,6 +3139,7 @@ export class AtlasScene {
     if (eosNative && stage?.primary) stage.primary.rotation.set(-0.85, 0.22, -0.08);
     if (sirius3Native && stage?.primary) stage.primary.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0.34, 0.22, -0.22)));
     if (vegaDNative && stage?.primary) stage.primary.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0.32, 0.24, -0.20)));
+    if (carinaDNative && stage?.primary) stage.primary.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0.32, 0.22, -0.21)));
     if (crown) frameCrownOrbit(THREE,stage,originX,originZ);
     if (sanctumI) frameSanctumI(stage, { originX, originZ, aspect: this.camera.aspect });
     if (crownFrost) frameCrownFrost(THREE, stage, {originX,originZ,aspect:this.camera.aspect});
