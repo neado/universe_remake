@@ -21,7 +21,7 @@ try{
  await page.goto(pathToFileURL(product).href+'?system=betelgeuse-supergiant',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.__ATLAS_EXPLORE__?.getStatus().systemId==='betelgeuse-supergiant');
  await page.waitForFunction(()=>{const b=document.querySelector('#atlas-boot-veil');return !b||b.classList.contains('is-done')||getComputedStyle(b).display==='none';});report.start=await read();await go('bet-belt');await button('launch').waitFor();report.entry=await read();
- assert(report.entry.reading?.geometryMounted && report.entry.reading.rockCount===101);assert.equal(report.entry.reading.mode,0);assert(!report.entry.comparisonOpen);
+ assert(report.entry.reading?.geometryMounted && report.entry.reading.rockCount===101 && report.entry.reading.refinedStock>0);assert.equal(report.entry.reading.mode,0);assert(!report.entry.comparisonOpen);
  await page.waitForTimeout(1450);
  async function freeShot(file,caption){const o=await read();assert(o.active&&o.reading?.geometryMounted&&!o.comparisonOpen);await page.screenshot({path:join(out,file)});report.frames.push({file,caption,...o});}
  await freeShot('00-default.png','未开对照：近景断裂岩体、剥落碎砾与局部尘幕');

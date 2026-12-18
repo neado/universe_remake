@@ -1,0 +1,1012 @@
+{
+  "productSha": "f93fb339c6bddc328f6a24d06552e38ac9cc282c8916c924d657fb55e30888c4",
+  "route": "deep-approach:bet-belt",
+  "frames": [
+    {
+      "file": "00-default.png",
+      "caption": "未开对照：近景断裂岩体、剥落碎砾与局部尘幕",
+      "system": "betelgeuse-supergiant",
+      "id": "bet-belt",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          1609.2309557651895,
+          139.7338908681623,
+          -184.3190510932388
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:bet-belt",
+      "hidden": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "camera": null,
+      "comparisonOpen": false,
+      "focus": "CANVAS"
+    },
+    {
+      "file": "01-inbound.png",
+      "caption": "迎光侧：粗粒尘脊与宏观断裂面",
+      "system": "betelgeuse-supergiant",
+      "id": "bet-belt",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          1598.1871498296794,
+          131.9080729718224,
+          -157.98750323291088
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:bet-belt",
+      "hidden": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "phase": "0.16000",
+      "held": "true",
+      "camera": [
+        1595.712229,
+        135.54544,
+        -155.627577,
+        -0.126391,
+        -0.402843,
+        -0.074273,
+        0.903452,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    {
+      "file": "02-folds.png",
+      "caption": "碎片簇前缘：裸露富硅断面、外侧剥落砾",
+      "system": "betelgeuse-supergiant",
+      "id": "bet-belt",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          1594.8160851318082,
+          118.19634589175212,
+          -111.97888697317974
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:bet-belt",
+      "hidden": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "phase": "0.32000",
+      "held": "true",
+      "camera": [
+        1592.705462,
+        121.365719,
+        -109.143855,
+        -0.067377,
+        -0.318954,
+        -0.029898,
+        0.944899,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    {
+      "file": "03-narrow.png",
+      "caption": "同机位 A：40 μm 匀龄粒子，辐射漂移 18 u",
+      "system": "betelgeuse-supergiant",
+      "id": "bet-belt",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          1605.4005436297966,
+          104.03223203634833,
+          -64.98585946212943
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:bet-belt",
+      "hidden": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "phase": "0.49000",
+      "held": "true",
+      "camera": [
+        1603.75155,
+        106.882269,
+        -61.821906,
+        -0.024613,
+        -0.236282,
+        -0.003844,
+        0.971365,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    {
+      "file": "04-wide.png",
+      "caption": "同机位 B：10 μm 匀龄粒子，辐射漂移 72 u",
+      "system": "betelgeuse-supergiant",
+      "id": "bet-belt",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          1605.4005436297966,
+          104.03223203634833,
+          -64.98585946212943
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:bet-belt",
+      "hidden": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 1,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 10,
+        "modelDrift": 72,
+        "fanTipX": 108.63,
+        "label": "碎裂面 · 辐射压分选 | 10 μm · 尘幕漂移 72 u（模型）"
+      },
+      "phase": "0.49000",
+      "held": "true",
+      "camera": [
+        1603.75155,
+        106.882269,
+        -61.821906,
+        -0.024613,
+        -0.236282,
+        -0.003844,
+        0.971365,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "compare"
+    },
+    {
+      "file": "05-nucleus.png",
+      "caption": "视线越过主岩：碎屑粒径分布与重叠界线",
+      "system": "betelgeuse-supergiant",
+      "id": "bet-belt",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          1617.7417241997668,
+          97.47672059924756,
+          -39.84603661673703
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:bet-belt",
+      "hidden": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "phase": "0.59000",
+      "held": "true",
+      "camera": [
+        1616.376039,
+        100.210477,
+        -36.548127,
+        -0.008373,
+        -0.189917,
+        0.005383,
+        0.98175,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    {
+      "file": "06-sunward.png",
+      "caption": "尘幕侧视：细粒被推离破裂源",
+      "system": "betelgeuse-supergiant",
+      "id": "bet-belt",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          1635.879577186171,
+          92.78687481395296,
+          -15.577727336932472
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:bet-belt",
+      "hidden": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 1,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 10,
+        "modelDrift": 72,
+        "fanTipX": 108.63,
+        "label": "碎裂面 · 辐射压分选 | 10 μm · 尘幕漂移 72 u（模型）"
+      },
+      "phase": "0.70000",
+      "held": "true",
+      "camera": [
+        1634.827328,
+        95.446241,
+        -12.17151,
+        0.002368,
+        -0.140438,
+        0.012312,
+        0.99001,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "compare"
+    },
+    {
+      "file": "07-oblique.png",
+      "caption": "掠过主岩侧缘：三级碎砾及尘纹透视",
+      "system": "betelgeuse-supergiant",
+      "id": "bet-belt",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          1662.42881821211,
+          91.36821405481042,
+          7.002468775276838
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:bet-belt",
+      "hidden": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 1,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 10,
+        "modelDrift": 72,
+        "fanTipX": 108.63,
+        "label": "碎裂面 · 辐射压分选 | 10 μm · 尘幕漂移 72 u（模型）"
+      },
+      "phase": "0.83000",
+      "held": "true",
+      "camera": [
+        1661.745166,
+        94.002581,
+        10.492519,
+        0.006381,
+        -0.08358,
+        0.017987,
+        0.996318,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    {
+      "file": "08-outbound.png",
+      "caption": "离场侧逆光：粗粒流束更靠近源头",
+      "system": "betelgeuse-supergiant",
+      "id": "bet-belt",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          1690.5085149904824,
+          94.12584157501271,
+          20.494051338861492
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:bet-belt",
+      "hidden": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "phase": "0.95000",
+      "held": "true",
+      "camera": [
+        1690.161549,
+        96.787058,
+        24.023554,
+        0.003076,
+        -0.032238,
+        0.022291,
+        0.999227,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "compare"
+    },
+    {
+      "file": "09-closed.png",
+      "caption": "关闭对照后继续飞行：默认粗尘扇和砾岩保留",
+      "system": "betelgeuse-supergiant",
+      "id": "bet-belt",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          1596.9663769714048,
+          112.94692753329215,
+          -94.97311155890804
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:bet-belt",
+      "hidden": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "phase": "0.38000",
+      "held": "true",
+      "camera": [
+        1595.013792,
+        115.984759,
+        -92.005005,
+        -0.050038,
+        -0.289145,
+        -0.018828,
+        0.955791,
+        40
+      ],
+      "comparisonOpen": false,
+      "focus": "CANVAS"
+    }
+  ],
+  "errors": [],
+  "start": {
+    "system": "betelgeuse-supergiant",
+    "id": null,
+    "active": false,
+    "cameraMode": "system",
+    "flight": {
+      "position": [
+        -4.8,
+        -1.35,
+        25.5
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hidden": true,
+    "reading": null,
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "BODY"
+  },
+  "entry": {
+    "system": "betelgeuse-supergiant",
+    "id": "bet-belt",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        1612.636868396418,
+        140.72749485586976,
+        -184.57631151194892
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:bet-belt",
+    "hidden": false,
+    "reading": {
+      "id": "bet-belt",
+      "mode": 0,
+      "geometryMounted": true,
+      "rockCount": 101,
+      "refinedStock": 28,
+      "grainMicron": 40,
+      "modelDrift": 18,
+      "fanTipX": 54.63,
+      "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+    },
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "open": {
+    "system": "betelgeuse-supergiant",
+    "id": "bet-belt",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        1606.0506554037343,
+        138.41363953141885,
+        -182.83958084762392
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:bet-belt",
+    "hidden": false,
+    "reading": {
+      "id": "bet-belt",
+      "mode": 0,
+      "geometryMounted": true,
+      "rockCount": 101,
+      "refinedStock": 28,
+      "grainMicron": 40,
+      "modelDrift": 18,
+      "fanTipX": 54.63,
+      "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+    },
+    "camera": null,
+    "comparisonOpen": true,
+    "focus": "compare"
+  },
+  "matched": {
+    "before": {
+      "system": "betelgeuse-supergiant",
+      "id": "bet-belt",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          1605.4005436297966,
+          104.03223203634833,
+          -64.98585946212943
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:bet-belt",
+      "hidden": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "phase": "0.49000",
+      "held": "true",
+      "camera": [
+        1603.75155,
+        106.882269,
+        -61.821906,
+        -0.024613,
+        -0.236282,
+        -0.003844,
+        0.971365,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    "after": {
+      "system": "betelgeuse-supergiant",
+      "id": "bet-belt",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          1605.4005436297966,
+          104.03223203634833,
+          -64.98585946212943
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:bet-belt",
+      "hidden": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 1,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 10,
+        "modelDrift": 72,
+        "fanTipX": 108.63,
+        "label": "碎裂面 · 辐射压分选 | 10 μm · 尘幕漂移 72 u（模型）"
+      },
+      "phase": "0.49000",
+      "held": "true",
+      "camera": [
+        1603.75155,
+        106.882269,
+        -61.821906,
+        -0.024613,
+        -0.236282,
+        -0.003844,
+        0.971365,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "compare"
+    },
+    "restored": {
+      "system": "betelgeuse-supergiant",
+      "id": "bet-belt",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          1605.4005436297966,
+          104.03223203634833,
+          -64.98585946212943
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:bet-belt",
+      "hidden": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "phase": "0.49000",
+      "held": "true",
+      "camera": [
+        1603.75155,
+        106.882269,
+        -61.821906,
+        -0.024613,
+        -0.236282,
+        -0.003844,
+        0.971365,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "compare"
+    }
+  },
+  "closed": {
+    "system": "betelgeuse-supergiant",
+    "id": "bet-belt",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        1596.9663769714048,
+        112.94692753329215,
+        -94.97311155890804
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:bet-belt",
+    "hidden": false,
+    "reading": {
+      "id": "bet-belt",
+      "mode": 0,
+      "geometryMounted": true,
+      "rockCount": 101,
+      "refinedStock": 28,
+      "grainMicron": 40,
+      "modelDrift": 18,
+      "fanTipX": 54.63,
+      "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+    },
+    "phase": "0.38000",
+    "held": "true",
+    "camera": [
+      1595.013792,
+      115.984759,
+      -92.005005,
+      -0.050038,
+      -0.289145,
+      -0.018828,
+      0.955791,
+      40
+    ],
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "reopen": {
+    "system": "betelgeuse-supergiant",
+    "id": "bet-belt",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        1599.701133736624,
+        110.98004373216466,
+        -93.43453605782719
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:bet-belt",
+    "hidden": false,
+    "reading": {
+      "id": "bet-belt",
+      "mode": 0,
+      "geometryMounted": true,
+      "rockCount": 101,
+      "refinedStock": 28,
+      "grainMicron": 40,
+      "modelDrift": 18,
+      "fanTipX": 54.63,
+      "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+    },
+    "phase": "0.38000",
+    "held": "true",
+    "camera": [
+      1595.013792,
+      115.984759,
+      -92.005005,
+      -0.050038,
+      -0.289145,
+      -0.018828,
+      0.955791,
+      40
+    ],
+    "comparisonOpen": true,
+    "focus": "compare"
+  },
+  "exit": {
+    "system": "betelgeuse-supergiant",
+    "id": null,
+    "active": false,
+    "cameraMode": "chase",
+    "flight": {
+      "position": [
+        1600.696833578212,
+        110.34774294117838,
+        -92.90959681160564
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "",
+    "hidden": true,
+    "reading": null,
+    "phase": "0.42051",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "moved": {
+    "system": "betelgeuse-supergiant",
+    "id": null,
+    "active": false,
+    "cameraMode": "chase",
+    "flight": {
+      "position": [
+        1609.0025764520947,
+        109.00327786065958,
+        -106.75791812090957
+      ],
+      "velocity": [
+        35.23440637688681,
+        -5.703454793368624,
+        -58.74698844627289
+      ]
+    },
+    "route": "",
+    "hidden": true,
+    "reading": null,
+    "phase": "0.42051",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "neighbor": {
+    "system": "betelgeuse-supergiant",
+    "id": "bet-carbon",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        1164.7181811240548,
+        41.01999547337688,
+        -624.1805018652735
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:bet-carbon",
+    "hidden": false,
+    "reading": null,
+    "phase": "0.42051",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "neighborExit": {
+    "system": "betelgeuse-supergiant",
+    "id": null,
+    "active": false,
+    "cameraMode": "chase",
+    "flight": {
+      "position": [
+        1165.4076540805352,
+        40.98917988220296,
+        -621.9946145986403
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "",
+    "hidden": true,
+    "reading": null,
+    "phase": "0.42051",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "reenterDefault": {
+    "system": "betelgeuse-supergiant",
+    "id": "bet-belt",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        1615.4637008536235,
+        144.6037927835751,
+        -227.21729784808645
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:bet-belt",
+    "hidden": false,
+    "reading": {
+      "id": "bet-belt",
+      "mode": 0,
+      "geometryMounted": true,
+      "rockCount": 101,
+      "refinedStock": 28,
+      "grainMicron": 40,
+      "modelDrift": 18,
+      "fanTipX": 54.63,
+      "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+    },
+    "phase": "0.42051",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "reenter": {
+    "system": "betelgeuse-supergiant",
+    "id": "bet-belt",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        1615.3460140681534,
+        144.59617234791094,
+        -227.4930425730488
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:bet-belt",
+    "hidden": false,
+    "reading": {
+      "id": "bet-belt",
+      "mode": 0,
+      "geometryMounted": true,
+      "rockCount": 101,
+      "refinedStock": 28,
+      "grainMicron": 40,
+      "modelDrift": 18,
+      "fanTipX": 54.63,
+      "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+    },
+    "phase": "0.42051",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": true,
+    "focus": "compare"
+  },
+  "keyboardExit": {
+    "system": "betelgeuse-supergiant",
+    "id": null,
+    "active": false,
+    "cameraMode": "chase",
+    "flight": {
+      "position": [
+        1615.3460140681534,
+        144.59617234791094,
+        -227.4930425730488
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "",
+    "hidden": true,
+    "reading": null,
+    "phase": "0.42051",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "closedPanelRouteExit": {
+    "system": "betelgeuse-supergiant",
+    "id": null,
+    "active": false,
+    "cameraMode": "chase",
+    "flight": {
+      "position": [
+        1616.9475980971163,
+        145.69751958703205,
+        -236.6209755011889
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "",
+    "hidden": true,
+    "reading": null,
+    "phase": "0.42051",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  }
+}
