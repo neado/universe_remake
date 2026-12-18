@@ -2,6 +2,21 @@ import {SphereGeometry,Mesh,ShaderMaterial,Float32BufferAttribute,Vector3} from 
 import {ages,coolingScale,target,system,route as key} from './model.mjs';
 import {relief} from './terrain.mjs';
 const active=new WeakMap();
+// Only the verified, centered opaque stock sphere is completely behind the
+// displaced survey mesh. Leave the stock Object3D and all children alive for
+// picking, non-geologic effects and the normal restoration path. This native
+// host creates a distinct material for each stock body.
+function hideCoveredStock(anchor,body,radius){
+ const m=anchor.material,g=anchor.geometry;
+ if(!m?.isMaterial||m.transparent||!m.depthWrite||m.opacity!==1||m.visible!==true||
+    g?.type!=='SphereGeometry'||g.parameters?.radius!==radius||anchor.position.lengthSq()!==0||
+    anchor.scale.x!==1||anchor.scale.y!==1||anchor.scale.z!==1)return null;
+ let shared=false;
+ body.traverse(obj=>{if(obj!==anchor&&(obj.material===m||Array.isArray(obj.material)&&obj.material.includes(m))) shared=true;});
+ if(shared)return null;
+ m.visible=false;
+ return ()=>{m.visible=true;};
+}
 const vert=`
 attribute vec4 plate;
 attribute vec3 geologicNormalFresh,geologicNormalCold;
@@ -99,11 +114,12 @@ export function createNativeEffect({body,id,radius,systemId,route}={}) {
  ge.setAttribute('plate',new Float32BufferAttribute(att,4));ge.computeBoundingSphere();ge.boundingSphere.radius*=1.09;
  const mat=new ShaderMaterial({uniforms:{sun:{value:body.userData.sunDir||new Vector3(1,1,1).normalize()},ageMode:{value:0}},vertexShader:vert,fragmentShader:frag});
  mat.name='Vela: quench-front basalt terraces';const surface=new Mesh(ge,mat);surface.name='Vela: exposed melt and insulating lid';body.add(surface);
+ const restoreStock=hideCoveredStock(anchor,body,radius);
  let disposed=false,draws=0,drawnMode=null;
  surface.onAfterRender=(_r,_s,_c,_g,m)=>{if(!disposed&&m===mat){draws++;drawnMode=mat.uniforms.ageMode.value;}};
- const read=()=>{if(disposed)return null;const mode=mat.uniforms.ageMode.value;return {id,mode,channel:'main-renderer',coolingHours:ages[mode],diffusionScaleM:Number(coolingScale(ages[mode]).toFixed(4)),apertureFactor:mode ? .21 : 1,benchVertex:bench,benchRadiusUnits:radius*(1+att[bench*4+2]+mode*att[bench*4+3]),vertices:pos.count,draws,drawnMode,label:'裂壳回凝 · '+(mode?'冷却盖层':'新鲜熔流')+' / 模型 '+ages[mode]+' h；扩散尺度 '+coolingScale(ages[mode]).toFixed(2)+' m'};};
+ const read=()=>{if(disposed)return null;const mode=mat.uniforms.ageMode.value;return {id,mode,channel:'main-renderer',coolingHours:ages[mode],diffusionScaleM:Number(coolingScale(ages[mode]).toFixed(4)),apertureFactor:mode ? .21 : 1,stockDrawSuppressed:!!restoreStock&&!anchor.material.visible,benchVertex:bench,benchRadiusUnits:radius*(1+att[bench*4+2]+mode*att[bench*4+3]),vertices:pos.count,draws,drawnMode,label:'裂壳回凝 · '+(mode?'冷却盖层':'新鲜熔流')+' / 模型 '+ages[mode]+' h；扩散尺度 '+coolingScale(ages[mode]).toFixed(2)+' m'};};
  const setMode=m=>{if(disposed||!(m===0||m===1))return false;mat.uniforms.ageMode.value=m;return true;};
  const api={getReadout:read,resetDefault:()=>setMode(0),setMode,toggle:()=>setMode(1-mat.uniforms.ageMode.value),update(){},dispose(){
- if(disposed)return;disposed=true;surface.removeFromParent();ge.dispose();mat.dispose();active.delete(anchor);
+ if(disposed)return;disposed=true;surface.removeFromParent();restoreStock?.();ge.dispose();mat.dispose();active.delete(anchor);
  }};active.set(anchor,api);return api;
 }

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {Group,Mesh,SphereGeometry,Vector3,MeshBasicMaterial} from 'three';
+import {Group,Mesh,SphereGeometry,Vector3,MeshBasicMaterial,Raycaster} from 'three';
 import {plateAt,ages,coolingScale,opening} from '../../../src/celestial-observers/vela-lava/model.mjs';
 import {createNativeEffect} from '../../../src/celestial-observers/vela-lava/native.mjs';
 import {drawHeldVela} from '../../../src/celestial-observers/vela-lava/hold.mjs';
@@ -30,4 +30,43 @@ test('only hold the expressly targeted dwell; advance when scrub or exit',()=>{
 import {relief,spine} from '../../../src/celestial-observers/vela-lava/terrain.mjs';
 test('local eruptive provinces leave cold plains, lift a bed at the reversible lip',()=>{
 let hot=0,total=0;for(let lat=-1.45;lat<1.46;lat+=.052)for(let lon=-3.1;lon<3.13;lon+=.041){const f=relief(lon,lat);hot+=f.dist<.96?1:0; total++;assert(f.bed>0 && f.bed+f.lid<.1)}assert(hot/total>.007 && hot/total<.08);const f=relief(.5,spine(.5)); assert(f.lid>.01 && f.dist<.30); assert.equal(relief(2.2,0).lid,0);
+});
+
+test('stock draw suppression is target-scoped and reversible without breaking raycast or children',()=>{
+ const body=new Group(),stock=new MeshBasicMaterial(),planetBody=new Mesh(new SphereGeometry(12.8),stock);
+ const child=new Group();planetBody.add(child);body.add(planetBody);body.userData.planetBody=planetBody;
+ const cfg={body,id:'vela-lava',systemId:'vela-pulsar',route:'deep-approach:vela-lava',radius:12.8};
+ const r=new Raycaster(new Vector3(.1,.12,23),new Vector3(0,0,-1));
+ const hits=()=>r.intersectObject(planetBody,false).length;
+ const before=hits();assert(before>0);
+ const a=createNativeEffect(cfg);
+ assert.equal(stock.visible,false);assert.equal(a.getReadout().stockDrawSuppressed,true);
+ assert.equal(planetBody.visible,true);assert.equal(child.parent,planetBody);assert.equal(hits(),before);
+ a.resetDefault();a.toggle();assert.equal(stock.visible,false);
+ a.dispose();a.dispose();assert.equal(stock.visible,true);assert.equal(hits(),before);
+ stock.visible=false;const b=createNativeEffect(cfg);assert.equal(b.getReadout().stockDrawSuppressed,false);
+ b.dispose();assert.equal(stock.visible,false,'restores an independently hidden stock material unchanged');
+ stock.visible=true;const duplicate=new Mesh(new SphereGeometry(1),stock);body.add(duplicate);
+ const c=createNativeEffect(cfg);assert.equal(c.getReadout().stockDrawSuppressed,false);assert.equal(stock.visible,true);
+ c.dispose();duplicate.removeFromParent();
+ planetBody.scale.setScalar(1.01);
+ const d=createNativeEffect(cfg);assert.equal(d.getReadout().stockDrawSuppressed,false);assert.equal(stock.visible,true);d.dispose();
+});
+test('actual displaced tessellation, in either mode, covers centered stock sphere',()=>{
+ const body=new Group(),planetBody=new Mesh(new SphereGeometry(12.8),new MeshBasicMaterial());
+ body.add(planetBody);body.userData.planetBody=planetBody;
+ const a=createNativeEffect({body,id:'vela-lava',systemId:'vela-pulsar',route:'deep-approach:vela-lava',radius:12.8});
+ const g=body.children[1].geometry,{position:p,plate:f}=g.attributes,q=g.index;
+ const v=[new Vector3(),new Vector3(),new Vector3()],basis=new Vector3();
+ // For each face, if every vertex projects beyond the stock sphere along one
+ // common unit axis, so does its entire convex triangle by linearity.
+ for(let t=0;t<q.count;t+=3){
+   const i=[q.getX(t),q.getX(t+1),q.getX(t+2)];
+   for(const mode of [0,1]){
+     for(let k=0;k<3;k++)v[k].fromBufferAttribute(p,i[k]).multiplyScalar(1+f.getZ(i[k])+mode*f.getW(i[k]));
+     basis.copy(v[0]).add(v[1]).add(v[2]).normalize();
+     for(const point of v)assert(point.dot(basis)>12.8,'all triangles cover stock sphere');
+   }
+ }
+ a.dispose();
 });
