@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import {resolve} from 'node:path';
+import assert from 'node:assert/strict';
+const root=resolve(process.argv[2]||'.'),old=process.argv.includes('--stock-reference');
+function edit(file,edits){const p=resolve(root,'src/explore',file);let s=fs.readFileSync(p,'utf8');for(const [from,to] of edits){assert.equal(s.split(from).length,2,'expected one stable anchor '+from);s=s.replace(from,to)}fs.writeFileSync(p,s);}
+const imp=(f)=>"../celestial-observers/kep-lava/"+f+".mjs";
+const hook=old?"const lava=()=>{let m=0;const rd=()=>({mode:m,stock:true,label:'库存原始地表'});return {getReadout:rd,resetDefault(){m=0;return rd()},setMode(i){m=i;return rd()},toggle(){m=1-m;return rd()},dispose(){},update(){}}};\n":"import {createNativeEffect as lava} from '"+imp('native')+"';\n";
+edit('native-six-flight.js',[['const targets = new Map([',hook+"const targets = new Map([\n  ['kep-lava',['kepler-oceanica',lava,'熔管天窗 · 岸阶水位',null,{defaultOnEntry:true}]],"]]);
+edit('cinematic-dives.js',[["import {fractureTrack}", "import {skylightTrack} from '"+imp('trajectory')+"';\nimport {fractureTrack}"],["  if(THREE && ctx.systemId==='ancient-gate' && spec.id==='ori-ice')","  if(THREE && ctx.systemId==='kepler-oceanica' && spec.id==='kep-lava'){const m=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(m)return skylightTrack(THREE,m,spec.radius,u);}\n  if(THREE && ctx.systemId==='ancient-gate' && spec.id==='ori-ice')"]]);
+edit('explore-scene.js',[["import {drawHeldPackFrame}","import {drawHeldLavaFrame} from '"+imp('hold')+"';\nimport {drawHeldPackFrame}"],['|| drawHeldPackFrame(this)','|| drawHeldLavaFrame(this) || drawHeldPackFrame(this)'],['if (pose.packLead ||','if (pose.skylightSurvey || pose.packLead ||'],['snapDive = pose.oceanica === true','snapDive = pose.skylightSurvey === true || pose.oceanica === true']]);
+
+edit('explore-scene.js',[["import {drawHeldLavaFrame}","import {skylightMeta} from '"+imp('trajectory')+"';\nimport {drawHeldLavaFrame}"],["      const meta = isHomeportRing","      const meta = this.currentSystemId==='kepler-oceanica' && w.id==='kep-lava' ? skylightMeta : isHomeportRing"],["    const meta = isIronBasin(this.currentSystemId,spec)","    const meta = this.currentSystemId==='kepler-oceanica' && spec.id==='kep-lava' ? skylightMeta : isIronBasin(this.currentSystemId,spec)"],["phenomenonTag: isHomeportRing ?", "phenomenonTag: this.currentSystemId==='kepler-oceanica' && w.id==='kep-lava' ? '熔管塌陷天窗 · 熔面与岸阶' : isHomeportRing ?"]]);

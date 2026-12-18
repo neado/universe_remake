@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';
+import {at,pits,spine,stratigraphy} from '../../../src/celestial-observers/kep-lava/terrain.mjs';
+import {createNativeEffect,levels} from '../../../src/celestial-observers/kep-lava/native.mjs';
+import {skylightTrack} from '../../../src/celestial-observers/kep-lava/trajectory.mjs';
+import {drawHeldLavaFrame} from '../../../src/celestial-observers/kep-lava/hold.mjs';
+function body(){const b=new T.Group(),m=new T.Mesh();b.add(m);b.userData.planetBody=m;b.userData.sunDir=new T.Vector3(1,0,0);return b;}
+const args=b=>({id:'kep-lava',systemId:'kepler-oceanica',route:'deep-approach:kep-lava',radius:11.4,body:b});
+test('shoreline retreats on a fixed surveyed crust; both permanent roofs and persistent liquid exist',()=>{let wet=0,dry=0,wall=0;for(let i=0;i<400;i++){let a=-1+i*.008;for(let j=0;j<45;j++){let h=1+stratigraphy(a,spine(a)-.2+.009*j);if(h<levels[1])wet++;else if(h<levels[0])wall++;else dry++;}}assert(wet>400&&dry>3000&&wall>750);assert(pits.length>=5);});
+test('one scoped owner, real liquid mesh radius, default reset & idempotent restoration',()=>{const b=body();assert.equal(createNativeEffect({...args(b),id:'kep-desert'}),null);const api=createNativeEffect(args(b));assert.equal(createNativeEffect(args(b)),null);assert.equal(b.userData.planetBody.visible,false);const pool=b.children[1].children[1];assert.equal(pool.scale.x,levels[0]);api.toggle();assert.equal(pool.scale.x,levels[1]);assert.equal(api.resetDefault().mode,0);api.dispose();api.dispose();assert.equal(b.children.length,1);assert.equal(b.userData.planetBody.visible,true);assert.equal(api.getReadout(),null)});
+test('near/limb passes have real motion at constant safe radius',()=>{const b=body();b.position.set(-680,-8,-420);let last,s=0;for(let i=0;i<=100;i++){let v=skylightTrack(T,b,11.4,i/100);assert(v.camWorld.distanceTo(b.position)>11.4*1.45);assert(v.shipWorld.distanceTo(b.position)>11.4*1.07);if(last)s+=v.camWorld.distanceTo(last);last=v.camWorld;}assert(s>44);assert(Math.abs(at(.5,-.3).length()-1)<1e-12)});
+test('neighbor never enters held rendering path',()=>{assert.equal(drawHeldLavaFrame({wonderDive:{active:true,bodyId:'kep-desert'}}),false)});
