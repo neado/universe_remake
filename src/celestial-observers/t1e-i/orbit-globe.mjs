@@ -217,6 +217,7 @@ export function createEosOrbitGlobe(THREE, radius) {
   geometry.setAttribute('position', new THREE.BufferAttribute(scaledPos, 3));
   geometry.setAttribute('uv', new THREE.BufferAttribute(assets.uvs.slice(), 2));
   geometry.setIndex(new THREE.BufferAttribute(assets.indices.slice(), 1));
+  geometry.computeVertexNormals();
   geometry.computeBoundingSphere();
   if (geometry.boundingSphere) {
     geometry.boundingSphere.radius = radius * 1.08;
