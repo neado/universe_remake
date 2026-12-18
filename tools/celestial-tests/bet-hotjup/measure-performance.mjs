@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto';import {readFileSync} from 'node:fs';
+const fileSha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 import fs from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
@@ -6,7 +8,7 @@ const require=createRequire(resolve(process.env.ATLAS_BROWSER_DEPS,'package.json
 const [dist,out]=process.argv.slice(2); await fs.mkdir(out,{recursive:true}); const errors=[];
 const opts={headless:true,executablePath:await sp.executablePath(),args:[...sp.args.filter(x=>!['--single-process','--disable-web-security','--hide-scrollbars'].includes(x)),'--enable-unsafe-swiftshader']};
 const file=pathToFileURL(resolve(dist,'explore/atlas-explore.html')).href+'?system=betelgeuse-supergiant';
-const result={viewport:[1280,800],sample:'Two browser starts; both use a second visit to the same target without replacing the page. CPU/download cache state not controlled. Software GL.',runs:[],errors};
+const result={exploreSHA256:fileSha(resolve(dist,'explore/atlas-explore.html')),viewport:[1280,800],sample:'Two browser starts; both use a second visit to the same target without replacing the page. CPU/download cache state not controlled. Software GL.',runs:[],errors};
 for(let cycle=0;cycle<2;cycle++){const browser=await pw.chromium.launch(opts);const p=await browser.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1});
 p.setDefaultTimeout(45000); p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>{if(m.type()==='error'&&!m.text().includes('ERR_FILE_NOT_FOUND'))errors.push(m.text())});
 await p.addInitScript(()=>{let n=0,t=0;window.sensor={d:[],last:{},loss:0};const m=window.sensor;const step=s=>{if(t)m.d.push(s-t);t=s;n++;requestAnimationFrame(step)};requestAnimationFrame(step);document.addEventListener('webglcontextlost',()=>m.loss++,true);const mark=(k)=>{const s=performance.now();m.last[k]=[s];requestAnimationFrame(()=>requestAnimationFrame(()=>m.last[k].push(performance.now()-s)))};document.addEventListener('click',e=>{if(e.target.closest('button[data-body-id="bet-hotjup"]'))mark('entry');if(e.target.closest('[data-native-flight-action="compare"]'))mark('compare')},true);document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='g')mark('g')},true);});

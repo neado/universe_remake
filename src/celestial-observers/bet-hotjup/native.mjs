@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {vertices,indices} from './packed-wind.mjs';
 export const ID='bet-hotjup',SYS='betelgeuse-supergiant',ROUTE='deep-approach:'+ID;
 export const EXTENT=Object.freeze([1.8,5.4]); // axial reach, centre to last visible filament in model radii
 const TAU=2*Math.PI, z=new T.Vector3(0,0,1), owned=new WeakSet();
@@ -63,15 +64,35 @@ export function geometry(r){
  for(const [name,array,size] of [['position',p,3],['longPosition',lp,3],['dye',dye,4],['fades',fades,2]])g.setAttribute(name,new T.Float32BufferAttribute(array,size));
  g.setIndex(ix);g.boundingSphere=new T.Sphere(new T.Vector3(0,0,2.5*r),4.7*r);return g;
 }
+
+// The authoring stream curves above are evaluated OFFLINE. On first target
+// entry use one prepacked interleaved array and one index buffer, not thousands
+// of trig calls and short-lived JS arrays. No GPU resource lives past exit.
+let packed,ixPacked;
+let lookup;
+function decode(s){
+ if(Uint8Array.fromBase64)return Uint8Array.fromBase64(s);
+ if(!lookup){lookup=new Uint8Array(128);const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';for(let i=0;i<64;i++)lookup[alphabet.charCodeAt(i)]=i;}
+ const n=(s.length>>>2)*3-(s.endsWith('==')?2:s.endsWith('=')?1:0),out=new Uint8Array(n);
+ for(let i=0,j=0;i<s.length;i+=4){const v=lookup[s.charCodeAt(i)]<<18|lookup[s.charCodeAt(i+1)]<<12|lookup[s.charCodeAt(i+2)]<<6|lookup[s.charCodeAt(i+3)];
+ out[j++]=v>>>16;if(j<n)out[j++]=v>>>8;if(j<n)out[j++]=v;}
+ return out;
+}
+export function preparedGeometry(){
+ const v=packed??=new Int16Array(decode(vertices).buffer),ix=ixPacked??=new Uint16Array(decode(indices).buffer);
+ const b=new T.InterleavedBuffer(v,12),g=new T.BufferGeometry();
+ for(const [name,size,offset] of [['position',3,0],['longPosition',3,3],['dye',4,6],['fades',2,10]])g.setAttribute(name,new T.InterleavedBufferAttribute(b,size,offset,true));
+ g.setIndex(new T.BufferAttribute(ix,1));g.boundingSphere=new T.Sphere(new T.Vector3(0,0,2.5/6),4.7/6);return g;
+}
 export function createNativeEffect({body,id,radius,systemId,route}={}){
  const light=body?.userData?.sunDir;
  if(id!==ID||systemId!==SYS||route!==ROUTE||!body?.userData?.planetBody?.isMesh||!light?.isVector3||light.lengthSq()<1e-9||!Number.isFinite(radius)||radius<=0||owned.has(body))return null;
- const g=geometry(radius),u={extension:{value:0}},m=new T.ShaderMaterial({vertexShader:vs,fragmentShader:fs,uniforms:u,side:T.DoubleSide,transparent:true,depthTest:true,depthWrite:false,blending:T.AdditiveBlending});m.forceSinglePass=true;
- const plume=new T.Mesh(g,m),axis=new T.Vector3(),q=new T.Quaternion();plume.renderOrder=3;plume.name='Terminator and open helium-wind streams';body.add(plume);owned.add(body);
- let mode=0,dead=false;
+ const g=preparedGeometry(),u={extension:{value:0}},m=new T.ShaderMaterial({vertexShader:vs,fragmentShader:fs,uniforms:u,side:T.DoubleSide,transparent:true,depthTest:true,depthWrite:false,blending:T.AdditiveBlending});m.forceSinglePass=true;
+ const plume=new T.Mesh(g,m),axis=new T.Vector3(),q=new T.Quaternion();plume.scale.setScalar(radius*6);plume.renderOrder=3;plume.name='Terminator and open helium-wind streams';body.add(plume);owned.add(body);
+ let mode=0,dead=false;body.userData.escapeWakeDrawRevision=1;
  function update(){if(!dead){body.getWorldQuaternion(q);axis.copy(light).normalize().negate().applyQuaternion(q.invert());plume.quaternion.setFromUnitVectors(z,axis);}}
  const getReadout=()=>dead?null:{mode,tipRp:EXTENT[mode],axis:axis.toArray(),label:'虚构 · 晨昏边缘 / 下风逸流 · '+(mode?'延展':'紧致')+' '+EXTENT[mode].toFixed(1)+' Rₚ（模型）'};
- function setMode(k){if(dead||!(k===0||k===1))return null;u.extension.value=mode=k;return getReadout();}
- function dispose(){if(dead)return;dead=true;plume.removeFromParent();g.dispose();m.dispose();owned.delete(body);}
+ function setMode(k){if(dead||!(k===0||k===1))return null;if(mode!==k){u.extension.value=mode=k;body.userData.escapeWakeDrawRevision++;}return getReadout();}
+ function dispose(){if(dead)return;dead=true;delete body.userData.escapeWakeDrawRevision;plume.removeFromParent();g.dispose();m.dispose();owned.delete(body);}
  update();return {update,getReadout,setMode,toggle:()=>setMode(1-mode),resetDefault:()=>setMode(0),dispose};
 }

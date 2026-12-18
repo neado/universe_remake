@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto';import {readFileSync} from 'node:fs';
+const fileSha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -71,7 +73,7 @@ async function run(id) {
   await select(id);
   await selector('launch').waitFor();
   assert.equal((await scene()).active,true);
-  const clipStart=await scene();
+  const exploreSHA256=fileSha(resolve(buildRoot,'dist/explore/atlas-explore.html'));const clipStart=await scene();
   const clip= await p.evaluate(async()=>{
    const canvas=document.querySelector('#explore-canvas'),stream=canvas.captureStream(15);
    if(!MediaRecorder.isTypeSupported('video/webm;codecs=vp8'))throw Error('VP8 capture unavailable');
@@ -82,7 +84,7 @@ async function run(id) {
    const data=new Blob(chunks,{type:'video/webm'});return await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=reject;r.readAsDataURL(data);});
   });
   await writeFile(out+'/uninterrupted.webm',Buffer.from(clip,'base64'));const clipEnd=await scene();
-  assert.equal(errors.length,0); await writeFile(out+'/clip.json',JSON.stringify({clipStart,clipEnd,viewport:[896,504],errors},null,2));
+  assert.equal(errors.length,0); await writeFile(out+'/clip.json',JSON.stringify({exploreSHA256,clipStart,clipEnd,viewport:[896,504],errors},null,2));
  } finally { await p.close(); }
 }
 try { for(const id of process.argv.slice(4).length?process.argv.slice(4):Object.keys(cases)) {

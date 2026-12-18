@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto';import {readFileSync} from 'node:fs';
+const fileSha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -72,7 +74,7 @@ async function run(id) {
   await select(id);
   await selector('launch').waitFor();
   assert.equal((await scene()).active,true);
-  const firstView=await read();if(candidate){assert.equal(firstView.measured?.tipRp,1.8);assert(await selector("compare").isHidden());}
+  const exploreSHA256=fileSha(resolve(buildRoot,'dist/explore/atlas-explore.html'));const firstView=await read();if(candidate){assert.equal(firstView.measured?.tipRp,1.8);assert(await selector("compare").isHidden());}
   await shot("stock-entry");
   await p.keyboard.press('g');
   await selector('compare').waitFor();
@@ -148,7 +150,7 @@ async function run(id) {
   await select(id);await selector('launch').waitFor(); const reentry=await read();
   if(candidate){assert.equal(reentry.measured?.tipRp,1.8);assert(await selector('compare').isHidden());}
   await p.keyboard.press('Escape');
-  const result={id,sys,firstView,reentry,entry,frames,reset,flight0,flight1,manual0,manual1,manualKey,exit,neighbor,nonTarget,errors};
+  const result={id,sys,exploreSHA256,firstView,reentry,entry,frames,reset,flight0,flight1,manual0,manual1,manualKey,exit,neighbor,nonTarget,errors};
   await writeFile(out+'/trial.json',JSON.stringify(result,null,2));
   console.log(JSON.stringify({id,ok:true,regions:frames.map(f=>f.phase),exit,neighbor,errors}));
  } finally { await p.close(); }
