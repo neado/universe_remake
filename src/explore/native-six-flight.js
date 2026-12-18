@@ -1,3 +1,9 @@
+import {createNativeEffect as orionDesert} from '../celestial-observers/ori-desert/native.mjs';
+import {createNativeEffect as orionShear} from '../celestial-observers/ori-icegiant/native.mjs';
+import {createNativeEffect as orionMoon} from '../celestial-observers/ori-moon/native.mjs';
+import {createNativeEffect as orionComet} from '../celestial-observers/ori-comet/native.mjs';
+import {createNativeEffect as velaFilaments} from '../celestial-observers/vela-belt/native.mjs';
+import {createNativeEffect as packIce} from '../celestial-observers/ori-ice/native.mjs';
 import { createNativeEffect as escapeWake } from '../celestial-observers/bet-hotjup/native.mjs';
 import { createNativeEffect as orionJet } from '../celestial-observers/ori-gas/native.mjs';
 import {createNativeEffect as binaryComet} from '../celestial-observers/bin-comet/native.mjs';
@@ -17,6 +23,12 @@ import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-ca
 import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
 
 const targets = new Map([
+  ['ori-desert', ['ancient-gate', orionDesert, '古沙遗迹地层风蚀对照', null, { defaultOnEntry: true }]],
+  ['ori-icegiant', ['ancient-gate', orionShear, '双纬云迹 · 十六小时风切变', null, { defaultOnEntry: true }]],
+  ['ori-moon', ['ancient-gate', orionMoon, '双向斜照陨坑', null, { defaultOnEntry: true }]],
+  ['ori-comet', ['ancient-gate', orionComet, '局部旋喷尘幕速度对照', null, { defaultOnEntry: true }]],
+  ['vela-belt',['vela-pulsar',velaFilaments,'激波冷却前缘',null]],
+  ['ori-ice',['ancient-gate',packIce,'浮冰张裂带',null]],
   ['bet-hotjup', ['betelgeuse-supergiant', escapeWake, '大气逃逸包层对照', null]],
   ['ori-gas', ['ancient-gate', orionJet, '云带测风 · 双历元漂移', null]],
   ['bin-comet',['cygnus-binary',binaryComet,'双星尘帘分光',null]],
@@ -48,6 +60,7 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
   hud.append(status, controls);
   doc.body.append(hud);
   let mounted = null;
+  let velaArrival = null;
   let scope = null;
   let previousFocus = null;
   let open = false;
@@ -104,12 +117,19 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
   }
 
   function close({leaving = false} = {}) {
-    if (!open) return;
+    const wasOpen = open;
+    if (!wasOpen && !mounted) return;
     unhold();
-    mounted?.dispose();
-    mounted = null;
+    if (!leaving && scope?.config[4]?.defaultOnEntry && mounted) {
+      mounted.resetDefault();
+    } else if (!leaving && scope?.id === 'ori-ice') {
+      mounted?.setMode(0);
+    } else {
+      mounted?.dispose();
+      mounted = null;
+    }
     open = false;
-    restoreFocus(leaving);
+    if (wasOpen) restoreFocus(leaving);
   }
 
   const launch = button('launch', '开始实景观测 [G]', () => { flip(launch); });
@@ -209,30 +229,35 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
     }
   }
 
-  function flip(trigger) {
-    if (!scope) return false;
-    if (open) { close(); refresh(); return true; }
+  function ensureEffect() {
+    if (mounted) return true;
     const { id, systemId, item, config } = scope;
     try {
       const radius = item.spec.radius ?? (item.spec.innerR + item.spec.outerR) / 2;
-      const effect = config[1]({body: item.mesh, id, radius,
-        systemId, route: 'deep-approach:' + id});
-      if (!effect) { failed = true; refresh(); return true; }
-      mounted = effect;
-      open = true;
-      failed = false;
-      previousFocus = trigger ?? doc.activeElement;
-      resetInput();
-      refresh();
-      toggle.focus({preventScroll:true});
+      mounted = (id === 'vela-belt' && velaArrival) || config[1]({
+        body: item.mesh, id, radius, systemId, route: 'deep-approach:' + id,
+        ...(id === 'ori-moon' ? {flightScene: scene} : {}),
+        ...(id === 'vela-belt' ? {pulsar: scene.wonderMeshes.find(x => x.spec.id === 'vela-ns')?.mesh} : {}),
+      });
+      if (id === 'vela-belt' && mounted) velaArrival = null;
+      failed = !mounted;
     } catch (error) {
-      mounted?.dispose();
       mounted = null;
-      open = false;
       failed = true;
-      refresh();
       console.error('Native flight effect failed:', id, error);
     }
+    return !!mounted;
+  }
+
+  function flip(trigger) {
+    if (!scope) return false;
+    if (open) { close(); refresh(); return true; }
+    if (!ensureEffect()) { refresh(); return true; }
+    open = true;
+    previousFocus = trigger ?? doc.activeElement;
+    resetInput();
+    refresh();
+    toggle.focus({preventScroll:true});
     return true;
   }
 
@@ -247,15 +272,19 @@ export function createNativeSixFlight(doc, scene, canvas, resetInput) {
     if ((scope?.item ?? null) !== item || (item && scope?.dive !== dive)) {
       dismissStudy(true);
       const ownedFocus = hud.contains(doc.activeElement);
+      velaArrival?.dispose();
+      velaArrival = null;
       const wasOpen = open;
       close({leaving:true});
       if (!wasOpen && ownedFocus) restoreFocus(true);
       failed = false;
       scope = item ? { dive, item, id, systemId, config } : null;
       hud.dataset.route = scope ? 'deep-approach:' + id : '';
+      if (scope?.config[4]?.defaultOnEntry || scope?.id === 'ori-ice') ensureEffect();
       if (scope) refresh();
       else { hud.dataset.rendererState = ''; hud.dataset.mode = ''; }
     }
+    if(scope?.id==='vela-belt' && !open && !velaArrival) velaArrival = velaFilaments({body:scope.item.mesh,id:scope.id,radius:(scope.item.spec.innerR+scope.item.spec.outerR)/2,systemId:scope.systemId,route:'deep-approach:vela-belt',pulsar:scene.wonderMeshes.find(x=>x.spec.id==='vela-ns')?.mesh});
     study?.api?.sync?.();
     hud.hidden = !scope || suppressed;
     if (open && scope) {
