@@ -1,0 +1,366 @@
+{
+  "method": "Mean absolute per-channel byte delta and count of pixels with any channel strictly >8/255. No UI, ship or stars in the measurement rectangle. Controls A/A and A/B/A from untouched full-frame PNGs. XYZ/quaternion/FOV from the held native camera.",
+  "sameCamera35": {
+    "source": [
+      {
+        "file": "frames/05-front-at-zero.png",
+        "sha256": "36459521f97306b3116c416d4dc5e6c131732acdec6a37d734a85054032c79a2"
+      },
+      {
+        "file": "frames/06-front-at-three.png",
+        "sha256": "857155822acaa576b941180e8c658d80743e7a8b856d3871c596429d82a9eeeb"
+      },
+      {
+        "file": "controls/noise.png",
+        "sha256": "f18e06a66a96dd42a3bba6ff5f55fd9f0eb016c1dcb51820f33b7322c5ab17dc"
+      },
+      {
+        "file": "controls/undo.png",
+        "sha256": "eadd876b4141abda46856ba4512893f15732d779534ffd5e36f3f58732f4f242"
+      }
+    ],
+    "A/B": {
+      "xywh": [
+        680,
+        330,
+        400,
+        275
+      ],
+      "pixels": 110000,
+      "meanAbsChannelDeltaOf255": 23.505942,
+      "maxChannelOver8Pixels": 87160,
+      "maxAbs": 136
+    },
+    "A/A noise": {
+      "xywh": [
+        680,
+        330,
+        400,
+        275
+      ],
+      "pixels": 110000,
+      "meanAbsChannelDeltaOf255": 0.0,
+      "maxChannelOver8Pixels": 0,
+      "maxAbs": 0
+    },
+    "A/B/A return": {
+      "xywh": [
+        680,
+        330,
+        400,
+        275
+      ],
+      "pixels": 110000,
+      "meanAbsChannelDeltaOf255": 0.0,
+      "maxChannelOver8Pixels": 0,
+      "maxAbs": 0
+    },
+    "pose": [
+      1604.599866,
+      21.485007,
+      195.699333,
+      -0.030955,
+      -0.853731,
+      -0.057912,
+      0.516557,
+      40
+    ],
+    "before": {
+      "mode": 0,
+      "modelHours": 0,
+      "crestVertex": 12235,
+      "actualProbeR": 1.0128047987531406,
+      "vertices": 28861,
+      "geometryId": "ee05aed0-f2c3-4680-9ff7-db9f7846c723",
+      "deck": true,
+      "layer": "breaking cloud front",
+      "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+    },
+    "after": {
+      "mode": 1,
+      "modelHours": 3,
+      "crestVertex": 12235,
+      "actualProbeR": 1.0200715984751854,
+      "vertices": 28861,
+      "geometryId": "487068eb-3833-4d28-ae49-f65460ae174c",
+      "deck": true,
+      "layer": "breaking cloud front",
+      "label": "云墙卷波 · 3 模型时 · 固定柱云顶 2.01% R（虚构模型）"
+    },
+    "returned": {
+      "mode": 0,
+      "modelHours": 0,
+      "crestVertex": 12235,
+      "actualProbeR": 1.0128047987531406,
+      "vertices": 28861,
+      "geometryId": "ee05aed0-f2c3-4680-9ff7-db9f7846c723",
+      "deck": true,
+      "layer": "breaking cloud front",
+      "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+    }
+  },
+  "sameCamera54": {
+    "A/B": {
+      "xywh": [
+        780,
+        390,
+        280,
+        245
+      ],
+      "pixels": 68600,
+      "meanAbsChannelDeltaOf255": 0.032682,
+      "maxChannelOver8Pixels": 180,
+      "maxAbs": 21
+    },
+    "pose": [
+      1634.349387,
+      22.978722,
+      191.867544,
+      -0.115499,
+      0.99196,
+      0.008196,
+      -0.051075,
+      40
+    ]
+  },
+  "coldControl": {
+    "base": "dcb5dcc1a09c877e7a99dbc87c5e9c363a5ecdc26911e2c6ac5568464b6643c0",
+    "baseExplore": "279046b5abddb0489e300e8238d56c9758e4293b5743b6db01aec3d48471fba5",
+    "frames": [
+      {
+        "frame": "02-cold",
+        "positionErrorWorldUnits": 0.0,
+        "fovErrorDegrees": 0.0,
+        "region": {
+          "xywh": [
+            480,
+            246,
+            218,
+            150
+          ],
+          "pixels": 32700,
+          "meanAbsChannelDeltaOf255": 61.761427,
+          "maxChannelOver8Pixels": 32145,
+          "maxAbs": 212
+        }
+      },
+      {
+        "frame": "03-mid",
+        "positionErrorWorldUnits": 0.015536792800510546,
+        "fovErrorDegrees": 0.0011263577991513785
+      },
+      {
+        "frame": "04-pass",
+        "positionErrorWorldUnits": 0.016640988211048466,
+        "fovErrorDegrees": 0.0025788182832471307
+      }
+    ]
+  },
+  "Wtakeover": {
+    "from": [
+      1655.1263857797749,
+      35.31598931082512,
+      221.3186944250856
+    ],
+    "to": [
+      1655.2585213686718,
+      37.36581485207236,
+      225.75358690124872
+    ],
+    "distanceWorldUnits": 4.88748563563424
+  },
+  "coldMovie": {
+    "duration": "72.153000",
+    "frames": "141",
+    "routeSamples": 44,
+    "sampledPathWorldUnits": 261.72103830300097,
+    "exitCamera": "chase"
+  },
+  "neighbor": {
+    "label": "neighbor",
+    "system": "vela-pulsar",
+    "id": "vela-moon",
+    "dive": true,
+    "camera": "cruise",
+    "quality": "high",
+    "position": [
+      1614.88901780894,
+      24.618514071901494,
+      311.41112104392346
+    ],
+    "probe": {
+      "ship": {
+        "x": 438.7,
+        "y": 572.6
+      },
+      "station": {
+        "x": 1483.1,
+        "y": -17.2
+      },
+      "planetLimb": null,
+      "depth": 7.354691276278174,
+      "fov": 46.50721711278844,
+      "shipVisible": true
+    },
+    "compareVisible": true,
+    "orbitRate": 0,
+    "route": "",
+    "readout": null,
+    "held": "true",
+    "phase": "0.72000",
+    "pose": [
+      1656.451847,
+      32.995805,
+      212.08047,
+      -0.190544,
+      0.889149,
+      -0.010633,
+      0.415925,
+      40
+    ],
+    "focus": "BODY"
+  },
+  "reopen": {
+    "label": "reopen",
+    "system": "vela-pulsar",
+    "id": "vela-toxic",
+    "dive": true,
+    "camera": "cruise",
+    "quality": "high",
+    "position": [
+      1641.9789793186144,
+      24.263641386899202,
+      198.82311269967911
+    ],
+    "probe": {
+      "ship": {
+        "x": 28.8,
+        "y": 385.8
+      },
+      "station": {
+        "x": 2056.2,
+        "y": 5.2
+      },
+      "planetLimb": null,
+      "depth": 7.484832809525301,
+      "fov": 62.86839810138703,
+      "shipVisible": true
+    },
+    "compareVisible": true,
+    "orbitRate": 0,
+    "route": "deep-approach:vela-toxic",
+    "readout": {
+      "mode": 0,
+      "modelHours": 0,
+      "crestVertex": 12235,
+      "actualProbeR": 1.0128047987531406,
+      "vertices": 28861,
+      "geometryId": "ee05aed0-f2c3-4680-9ff7-db9f7846c723",
+      "deck": true,
+      "layer": "breaking cloud front",
+      "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+    },
+    "held": "false",
+    "phase": "0.54500",
+    "pose": null,
+    "focus": "compare"
+  },
+  "reentry": {
+    "label": "fresh-visit",
+    "system": "vela-pulsar",
+    "id": "vela-toxic",
+    "dive": true,
+    "camera": "cruise",
+    "quality": "high",
+    "position": [
+      1551.921987117364,
+      37.69612901099058,
+      232.5101041139282
+    ],
+    "probe": {
+      "ship": {
+        "x": 581.5,
+        "y": 592.6
+      },
+      "station": {
+        "x": 347.3,
+        "y": -0.2
+      },
+      "planetLimb": null,
+      "depth": 9.248066982029286,
+      "fov": 48.30802709541224,
+      "shipVisible": true
+    },
+    "compareVisible": false,
+    "orbitRate": 0,
+    "route": "deep-approach:vela-toxic",
+    "readout": {
+      "mode": 0,
+      "modelHours": 0,
+      "crestVertex": 12235,
+      "actualProbeR": 1.0128047987531406,
+      "vertices": 28861,
+      "geometryId": "d74901bb-5141-45b5-be91-10426c02d83b",
+      "deck": true,
+      "layer": "breaking cloud front",
+      "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+    },
+    "held": "true",
+    "phase": "0.72000",
+    "pose": [
+      1656.451847,
+      32.995805,
+      212.08047,
+      -0.190544,
+      0.889149,
+      -0.010633,
+      0.415925,
+      40
+    ],
+    "focus": "CANVAS"
+  },
+  "escape": {
+    "label": "escape-from-closed",
+    "system": "vela-pulsar",
+    "id": null,
+    "dive": false,
+    "camera": "chase",
+    "quality": "high",
+    "position": [
+      1551.921987117364,
+      37.69612901099058,
+      232.5101041139282
+    ],
+    "probe": {
+      "ship": {
+        "x": 581,
+        "y": 592.3
+      },
+      "station": {
+        "x": 347.6,
+        "y": -0.6
+      },
+      "planetLimb": null,
+      "depth": 9.277940619761692,
+      "fov": 48.300233714323326,
+      "shipVisible": true
+    },
+    "compareVisible": false,
+    "orbitRate": 0,
+    "route": "",
+    "readout": null,
+    "held": "true",
+    "phase": "0.72000",
+    "pose": [
+      1656.451847,
+      32.995805,
+      212.08047,
+      -0.190544,
+      0.889149,
+      -0.010633,
+      0.415925,
+      40
+    ],
+    "focus": "CANVAS"
+  }
+}

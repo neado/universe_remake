@@ -1,0 +1,133 @@
+{
+  "notes": [
+    {
+      "label": "stock-system",
+      "system": "vela-pulsar",
+      "id": null,
+      "dive": false,
+      "camera": "system",
+      "quality": "high",
+      "position": [
+        -4.8,
+        -1.35,
+        25.5
+      ],
+      "probe": {
+        "ship": {
+          "x": 589.9,
+          "y": 385.5
+        },
+        "station": {
+          "x": 657.8,
+          "y": 554
+        },
+        "planetLimb": null,
+        "depth": 4671.145439929813,
+        "fov": 41.838983192741466,
+        "shipVisible": false
+      },
+      "compareVisible": true,
+      "orbitRate": 0,
+      "readout": null,
+      "pose": null,
+      "focus": "BODY"
+    },
+    {
+      "label": "cold-entry",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1551.921987117364,
+        37.69612901099058,
+        232.5101041139282
+      ],
+      "probe": {
+        "ship": {
+          "x": 581.5,
+          "y": 592.6
+        },
+        "station": {
+          "x": 347.3,
+          "y": -0.2
+        },
+        "planetLimb": null,
+        "depth": 9.248066982029286,
+        "fov": 48.30802709541224,
+        "shipVisible": true
+      },
+      "compareVisible": true,
+      "orbitRate": 0,
+      "readout": null,
+      "pose": null,
+      "focus": "BODY"
+    },
+    {
+      "label": "cold-17",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1565.7884941730333,
+        30.2522626152397,
+        226.977932002316
+      ],
+      "probe": {
+        "ship": {
+          "x": 520.3,
+          "y": 550.7
+        },
+        "station": {
+          "x": 352,
+          "y": 41.8
+        },
+        "planetLimb": null,
+        "depth": 10.049619388569909,
+        "fov": 49.382443741567165,
+        "shipVisible": true
+      },
+      "compareVisible": true,
+      "orbitRate": 0,
+      "readout": null,
+      "pose": null,
+      "focus": "BODY"
+    },
+    {
+      "label": "cold-35",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1585.6345659933631,
+        22.82097628478313,
+        215.308666778591
+      ],
+      "probe": {
+        "ship": {
+          "x": 333.5,
+          "y": 431.3
+        },
+        "station": {
+          "x": 393.1,
+          "y": 160.4
+        },
+        "planetLimb": null,
+        "depth": 9.89853745458777,
+        "fov": 52.33278775754988,
+        "shipVisible": true
+      },
+      "compareVisible": true,
+      "orbitRate": 0,
+      "readout": null,
+      "pose": null,
+      "focus": "BODY"
+    }
+  ],
+  "errors": []
+}

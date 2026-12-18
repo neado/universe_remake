@@ -1,0 +1,1962 @@
+{
+  "notes": [
+    {
+      "label": "stock-system",
+      "system": "vela-pulsar",
+      "id": null,
+      "dive": false,
+      "camera": "system",
+      "quality": "high",
+      "position": [
+        -4.8,
+        -1.35,
+        25.5
+      ],
+      "probe": {
+        "ship": {
+          "x": 592,
+          "y": 384.6
+        },
+        "station": {
+          "x": 681.4,
+          "y": 553.6
+        },
+        "planetLimb": null,
+        "depth": 4508.918003855988,
+        "fov": 44.8525300569049,
+        "shipVisible": false
+      },
+      "compareVisible": true,
+      "orbitRate": 1,
+      "readout": null,
+      "pose": null,
+      "focus": "BODY"
+    },
+    {
+      "label": "cold-entry",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1546.3981956433856,
+        36.97186163402627,
+        251.40785491816152
+      ],
+      "probe": {
+        "ship": {
+          "x": 573.9,
+          "y": 586.7
+        },
+        "station": {
+          "x": 349.7,
+          "y": 3.1
+        },
+        "planetLimb": null,
+        "depth": 9.398072610892767,
+        "fov": 48.40522259135674,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1552.7329355142556,
+        31.112571230359546,
+        259.89460041018776
+      ],
+      "probe": {
+        "ship": {
+          "x": 537,
+          "y": 564.5
+        },
+        "station": {
+          "x": 352.2,
+          "y": 34.1
+        },
+        "planetLimb": null,
+        "depth": 9.489349253558428,
+        "fov": 49.15114657855193,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1555.0008466243078,
+        29.51089675477008,
+        261.1268438129083
+      ],
+      "probe": {
+        "ship": {
+          "x": 523.8,
+          "y": 556.5
+        },
+        "station": {
+          "x": 352.5,
+          "y": 44.3
+        },
+        "planetLimb": null,
+        "depth": 9.51257252289929,
+        "fov": 49.40444004496538,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1557.3308067352252,
+        27.945311816902482,
+        262.28174167064753
+      ],
+      "probe": {
+        "ship": {
+          "x": 508.4,
+          "y": 546.1
+        },
+        "station": {
+          "x": 353.4,
+          "y": 56.4
+        },
+        "planetLimb": null,
+        "depth": 9.530291520745779,
+        "fov": 49.700132836573665,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1559.6139412154662,
+        26.488631181348605,
+        263.38674000379166
+      ],
+      "probe": {
+        "ship": {
+          "x": 490.3,
+          "y": 532.3
+        },
+        "station": {
+          "x": 355.6,
+          "y": 71.2
+        },
+        "planetLimb": null,
+        "depth": 9.542343570606363,
+        "fov": 50.04206509134199,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1561.7412096774235,
+        25.2136800215594,
+        264.46859252735925
+      ],
+      "probe": {
+        "ship": {
+          "x": 468.6,
+          "y": 513.4
+        },
+        "station": {
+          "x": 360.1,
+          "y": 90.3
+        },
+        "planetLimb": null,
+        "depth": 9.5472721195124,
+        "fov": 50.43367948587232,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1564.622319644349,
+        23.721223967403795,
+        265.9641716606156
+      ],
+      "probe": {
+        "ship": {
+          "x": 419.3,
+          "y": 474.1
+        },
+        "station": {
+          "x": 379.6,
+          "y": 128.8
+        },
+        "planetLimb": null,
+        "depth": 9.530016099777185,
+        "fov": 51.12027122407718,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1566.7690885223199,
+        22.828718430937776,
+        266.4756054327278
+      ],
+      "probe": {
+        "ship": {
+          "x": 376.8,
+          "y": 454.3
+        },
+        "station": {
+          "x": 393.4,
+          "y": 146.6
+        },
+        "planetLimb": null,
+        "depth": 9.463430514633501,
+        "fov": 51.646731865436514,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1568.980171301423,
+        22.025619611383824,
+        266.6874391952858
+      ],
+      "probe": {
+        "ship": {
+          "x": 340.7,
+          "y": 438.4
+        },
+        "station": {
+          "x": 394.3,
+          "y": 160.2
+        },
+        "planetLimb": null,
+        "depth": 9.370773348856801,
+        "fov": 52.228851086901535,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1572.3903311908769,
+        20.984202295782453,
+        266.641679897902
+      ],
+      "probe": {
+        "ship": {
+          "x": 293.8,
+          "y": 420.4
+        },
+        "station": {
+          "x": 374.6,
+          "y": 175.4
+        },
+        "planetLimb": null,
+        "depth": 9.200297722353525,
+        "fov": 53.20401449239774,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1574.7071474807308,
+        20.39580411128492,
+        266.5008561535144
+      ],
+      "probe": {
+        "ship": {
+          "x": 265.1,
+          "y": 411.5
+        },
+        "station": {
+          "x": 348.4,
+          "y": 183.3
+        },
+        "planetLimb": null,
+        "depth": 9.066137658156094,
+        "fov": 53.917997040166654,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1578.2130982277956,
+        19.666980548283583,
+        266.35019759601056
+      ],
+      "probe": {
+        "ship": {
+          "x": 224.1,
+          "y": 402
+        },
+        "station": {
+          "x": 289.2,
+          "y": 193.4
+        },
+        "planetLimb": null,
+        "depth": 8.836099322348673,
+        "fov": 55.07240915179954,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1579.3827507804265,
+        19.464035460888443,
+        266.36129248033416
+      ],
+      "probe": {
+        "ship": {
+          "x": 211.2,
+          "y": 399.9
+        },
+        "station": {
+          "x": 263.5,
+          "y": 196.8
+        },
+        "planetLimb": null,
+        "depth": 8.753886456915327,
+        "fov": 55.47598565290006,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1582.9067692009482,
+        18.960398264310196,
+        266.8714830026006
+      ],
+      "probe": {
+        "ship": {
+          "x": 176.6,
+          "y": 396.4
+        },
+        "station": {
+          "x": 161.4,
+          "y": 208.7
+        },
+        "planetLimb": null,
+        "depth": 8.506781204633626,
+        "fov": 56.756021356228885,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1586.3137326195374,
+        18.641099219980603,
+        268.0164518678792
+      ],
+      "probe": {
+        "ship": {
+          "x": 159.8,
+          "y": 397
+        },
+        "station": {
+          "x": 9.1,
+          "y": 225.5
+        },
+        "planetLimb": null,
+        "depth": 8.335351780838664,
+        "fov": 58.03956323557475,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1588.514587886348,
+        18.5188587497876,
+        269.3497837489755
+      ],
+      "probe": {
+        "ship": {
+          "x": 167,
+          "y": 398.5
+        },
+        "station": {
+          "x": -148.1,
+          "y": 241.9
+        },
+        "planetLimb": null,
+        "depth": 8.322546498710153,
+        "fov": 58.89128194168162,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1590.8237516282245,
+        18.451458371368094,
+        272.2700513210614
+      ],
+      "probe": {
+        "ship": {
+          "x": 164.8,
+          "y": 399.8
+        },
+        "station": {
+          "x": -330,
+          "y": 270.2
+        },
+        "planetLimb": null,
+        "depth": 8.214570203525454,
+        "fov": 60.12728368847931,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1592.3198770727013,
+        18.4607511244131,
+        274.42055376092117
+      ],
+      "probe": {
+        "ship": {
+          "x": 157.6,
+          "y": 399.8
+        },
+        "station": {
+          "x": -466.6,
+          "y": 291.9
+        },
+        "planetLimb": null,
+        "depth": 8.13328916988439,
+        "fov": 60.901654397189176,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1594.5646161532813,
+        18.55722630961168,
+        277.9151621633235
+      ],
+      "probe": {
+        "ship": {
+          "x": 144.1,
+          "y": 399.7
+        },
+        "station": {
+          "x": -749.5,
+          "y": 333.8
+        },
+        "planetLimb": null,
+        "depth": 7.996441641511636,
+        "fov": 61.9510363129688,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1596.7648150222265,
+        18.755819416818085,
+        281.7281817955562
+      ],
+      "probe": {
+        "ship": {
+          "x": 128,
+          "y": 399.6
+        },
+        "station": {
+          "x": -1220.3,
+          "y": 399.7
+        },
+        "planetLimb": null,
+        "depth": 7.847564714915736,
+        "fov": 62.82290931067278,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1598.181776954315,
+        18.946658326362126,
+        284.4445533189027
+      ],
+      "probe": {
+        "ship": {
+          "x": 116.2,
+          "y": 399.5
+        },
+        "station": {
+          "x": -1772.8,
+          "y": 474.6
+        },
+        "planetLimb": null,
+        "depth": 7.746400877503447,
+        "fov": 63.284231817814074,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1599.546374418208,
+        19.194360884879842,
+        287.58801555108096
+      ],
+      "probe": {
+        "ship": {
+          "x": 102.9,
+          "y": 398.9
+        },
+        "station": {
+          "x": -2841.1,
+          "y": 620.8
+        },
+        "planetLimb": null,
+        "depth": 7.699384288734336,
+        "fov": 63.65034777012386,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1600.829596878918,
+        19.48434465489595,
+        290.5839361982159
+      ],
+      "probe": {
+        "ship": {
+          "x": 91.8,
+          "y": 399.1
+        },
+        "station": {
+          "x": -5925.5,
+          "y": 1024.8
+        },
+        "planetLimb": null,
+        "depth": 7.5543740898866645,
+        "fov": 63.8817018208866,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1602.5778817423247,
+        20.02908025761273,
+        295.6532038150273
+      ],
+      "probe": {
+        "ship": {
+          "x": 75.8,
+          "y": 397.5
+        },
+        "station": {
+          "x": 16958.7,
+          "y": -1963.3
+        },
+        "planetLimb": null,
+        "depth": 7.443446252211743,
+        "fov": 63.99821151489674,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1604.0991113949103,
+        20.684205956736278,
+        300.71469106359484
+      ],
+      "probe": {
+        "ship": {
+          "x": 66.1,
+          "y": 393.8
+        },
+        "station": {
+          "x": 4092.3,
+          "y": -268.1
+        },
+        "planetLimb": null,
+        "depth": 7.392946428890468,
+        "fov": 63.82681180141998,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1606.0591228157832,
+        21.847154312659125,
+        308.50432660214415
+      ],
+      "probe": {
+        "ship": {
+          "x": 44.4,
+          "y": 387.8
+        },
+        "station": {
+          "x": 2245.5,
+          "y": -12.5
+        },
+        "planetLimb": null,
+        "depth": 7.310668124016447,
+        "fov": 63.1597122881991,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1606.9684173050925,
+        22.544033375389333,
+        312.8409188718675
+      ],
+      "probe": {
+        "ship": {
+          "x": 22.8,
+          "y": 383.5
+        },
+        "station": {
+          "x": 1901.3,
+          "y": 35.6
+        },
+        "planetLimb": null,
+        "depth": 7.2773476894019495,
+        "fov": 62.64430437410209,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1608.2034319012168,
+        23.64952510559929,
+        319.1125291815373
+      ],
+      "probe": {
+        "ship": {
+          "x": -14,
+          "y": 378.4
+        },
+        "station": {
+          "x": 1570.5,
+          "y": 82
+        },
+        "planetLimb": null,
+        "depth": 7.060396430846895,
+        "fov": 61.72846482522607,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1609.4377617619725,
+        25.26597077835474,
+        327.8548483832746
+      ],
+      "probe": {
+        "ship": {
+          "x": -71.9,
+          "y": 369
+        },
+        "station": {
+          "x": 1297.3,
+          "y": 118.4
+        },
+        "planetLimb": null,
+        "depth": 6.833513053748305,
+        "fov": 60.256064564621724,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1610.015565655259,
+        26.987025759674683,
+        336.861093855796
+      ],
+      "probe": {
+        "ship": {
+          "x": -120.6,
+          "y": 354.7
+        },
+        "station": {
+          "x": 1103.8,
+          "y": 145.8
+        },
+        "planetLimb": null,
+        "depth": 6.686791584982359,
+        "fov": 58.60494455864202,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1609.8977229223547,
+        28.30830278908214,
+        343.67571005838687
+      ],
+      "probe": {
+        "ship": {
+          "x": -133.3,
+          "y": 337.1
+        },
+        "station": {
+          "x": 983.6,
+          "y": 167
+        },
+        "planetLimb": null,
+        "depth": 6.708407206485278,
+        "fov": 57.32116067629952,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1608.9642462103016,
+        30.23768474647369,
+        353.1069096194213
+      ],
+      "probe": {
+        "ship": {
+          "x": -128.3,
+          "y": 306.5
+        },
+        "station": {
+          "x": 844.7,
+          "y": 189.4
+        },
+        "planetLimb": null,
+        "depth": 6.858842431549647,
+        "fov": 55.63619266123293,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1607.2137921785513,
+        32.4568434884915,
+        363.21947032588946
+      ],
+      "probe": {
+        "ship": {
+          "x": -162.8,
+          "y": 276.1
+        },
+        "station": {
+          "x": 729.6,
+          "y": 196
+        },
+        "planetLimb": null,
+        "depth": 6.802120823269886,
+        "fov": 54.063341891725884,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1604.6324117322902,
+        34.80623867070253,
+        373.62370175148124
+      ],
+      "probe": {
+        "ship": {
+          "x": -219.9,
+          "y": 246.3
+        },
+        "station": {
+          "x": 617.9,
+          "y": 196
+        },
+        "planetLimb": null,
+        "depth": 6.631931691563977,
+        "fov": 52.66633092878462,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1601.2269574515224,
+        37.156089218000105,
+        383.9812192423387
+      ],
+      "probe": {
+        "ship": {
+          "x": -276.3,
+          "y": 216.5
+        },
+        "station": {
+          "x": 500.3,
+          "y": 195.8
+        },
+        "planetLimb": null,
+        "depth": 6.460020056942994,
+        "fov": 51.480705745631184,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1597.8934975004365,
+        38.90909163328893,
+        392.08410036162735
+      ],
+      "probe": {
+        "ship": {
+          "x": -303.6,
+          "y": 187.8
+        },
+        "station": {
+          "x": 404.2,
+          "y": 197.7
+        },
+        "planetLimb": null,
+        "depth": 6.474523660980367,
+        "fov": 50.70665514204031,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1594.332915489017,
+        40.4592804603507,
+        399.23893067829664
+      ],
+      "probe": {
+        "ship": {
+          "x": -282.4,
+          "y": 163.9
+        },
+        "station": {
+          "x": 295.5,
+          "y": 203.5
+        },
+        "planetLimb": null,
+        "depth": 6.497137957328276,
+        "fov": 50.08963209982935,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1589.8567757693754,
+        41.995499238438555,
+        406.2075558441447
+      ],
+      "probe": {
+        "ship": {
+          "x": -158,
+          "y": 135.4
+        },
+        "station": {
+          "x": 139.3,
+          "y": 212.4
+        },
+        "planetLimb": null,
+        "depth": 7.049203379533765,
+        "fov": 49.5851583548391,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1583.301876892958,
+        43.69867197073268,
+        413.2610909592873
+      ],
+      "probe": {
+        "ship": {
+          "x": -113.7,
+          "y": 95.9
+        },
+        "station": {
+          "x": -39.3,
+          "y": 187.6
+        },
+        "planetLimb": null,
+        "depth": 7.2527143362810875,
+        "fov": 49.181520862133205,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1575.3898396796396,
+        45.39404797987956,
+        420.0998900296411
+      ],
+      "probe": {
+        "ship": {
+          "x": -180.2,
+          "y": 56.6
+        },
+        "station": {
+          "x": -240.5,
+          "y": 153.6
+        },
+        "planetLimb": null,
+        "depth": 6.957466500874489,
+        "fov": 48.86531862599846,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1566.9079618703481,
+        46.98163633158061,
+        426.5974155636061
+      ],
+      "probe": {
+        "ship": {
+          "x": -327.3,
+          "y": 27.4
+        },
+        "station": {
+          "x": -510.5,
+          "y": 135.9
+        },
+        "planetLimb": null,
+        "depth": 6.36663357058319,
+        "fov": 48.622696790018324,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1558.6446793862597,
+        48.36133564423598,
+        432.6346359869803
+      ],
+      "probe": {
+        "ship": {
+          "x": -547.4,
+          "y": 18.7
+        },
+        "station": {
+          "x": -891.5,
+          "y": 154.9
+        },
+        "planetLimb": null,
+        "depth": 5.6083603890210725,
+        "fov": 48.440294356810156,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1549.3317769745108,
+        49.70433039636756,
+        439.7765659565098
+      ],
+      "probe": {
+        "ship": {
+          "x": -901.7,
+          "y": 46.6
+        },
+        "station": {
+          "x": -1599.1,
+          "y": 257.1
+        },
+        "planetLimb": null,
+        "depth": 4.637264520533562,
+        "fov": 48.26987119728163,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-toxic",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1543.5853430819973,
+        50.26090638000988,
+        445.8527066612006
+      ],
+      "probe": {
+        "ship": {
+          "x": -1108.9,
+          "y": 77
+        },
+        "station": {
+          "x": -2221.2,
+          "y": 363.6
+        },
+        "planetLimb": null,
+        "depth": 4.154655634083156,
+        "fov": 48.158949692251724,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-toxic",
+      "readout": {
+        "mode": 0,
+        "modelHours": 0,
+        "crestVertex": 12235,
+        "actualProbeR": 1.0128047987531406,
+        "vertices": 28861,
+        "geometryId": "7eabb258-ea93-4cab-a361-a862b86ead95",
+        "deck": true,
+        "layer": "breaking cloud front",
+        "label": "云墙卷波 · 0 模型时 · 固定柱云顶 1.28% R（虚构模型）"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": null,
+      "dive": false,
+      "camera": "chase",
+      "quality": "high",
+      "position": [
+        1542.1587716886404,
+        50.215463286147916,
+        448.9890307123627
+      ],
+      "probe": {
+        "ship": {
+          "x": -960.4,
+          "y": 67.9
+        },
+        "station": {
+          "x": -1152.6,
+          "y": 104.9
+        },
+        "planetLimb": null,
+        "depth": 5.278333660836778,
+        "fov": 48.00399449961908,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "",
+      "readout": null,
+      "pose": null,
+      "focus": "CANVAS"
+    }
+  ],
+  "errors": []
+}

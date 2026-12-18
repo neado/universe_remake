@@ -34,12 +34,12 @@ try{
   await cdp.send('Page.startScreencast',{format:'jpeg',quality:84,maxWidth:1120,maxHeight:720,everyNthFrame:1});
  }
  await click(item('vela-toxic'));await frames(3); // no second G or camera setter
- const cold=await state('cold-entry');assert.equal(cold.route,route);assert.ok(cold.dive);assert.equal(cold.readout?.deck,true);assert.ok(cold.readout.vertices>28000);assert.equal(cold.compareVisible,false);assert.equal(cold.focus,'CANVAS');assert.equal(cold.readout?.mode??null,which==='old'?null:0);await image('02-cold');
+ const cold=await state('cold-entry');assert.equal(cold.id,'vela-toxic');assert.ok(cold.dive);if(which!=='old'){assert.equal(cold.route,route);assert.equal(cold.readout?.deck,true);assert.ok(cold.readout.vertices>28000);assert.equal(cold.compareVisible,false);assert.equal(cold.focus,'CANVAS');}assert.equal(cold.readout?.mode??null,which==='old'?null:0);await image('02-cold');
  if(which==='movie'){
   const start=Date.now();for(;;){await pg.waitForTimeout(1400);const q=await state('continuous-no-G');if(!q.dive)break;assert.equal(q.compareVisible,false);assert.equal(q.readout.mode,0);if(Date.now()-start>500000)throw Error('flight did not automatically conclude');}
   await cdp.send('Page.stopScreencast');writeFileSync(join(out,'movie-times.json'),JSON.stringify(stamps));assert.ok(stamps.length>12);
  }else{
-  for(let i=0;i<36;i++){await pg.clock.fastForward(90);if(i===17||i===35){const q=await state('cold-'+i);assert.ok(q.dive);assert.equal(q.compareVisible,false);await image(i===17?'03-mid':'04-pass');}}
+  for(let i=0;i<36;i++){await pg.clock.fastForward(90);if(i===17||i===35){const q=await state('cold-'+i);assert.ok(q.dive);if(which!=='old')assert.equal(q.compareVisible,false);await image(i===17?'03-mid':'04-pass');}}
   if(which==='new'){
    await pg.keyboard.press('g');await frames(3);let q=await state('open');assert.equal(q.readout.mode,0);assert.equal(q.focus,'compare');
    for (const [p,stem] of [[35,'05'],[54,'07']]){

@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "vela-toxic",
+  "sourceCommit": "cea43a566efb8bbf0032f125574911465de50a00c20769ab225cf9332179647d",
+  "build": "6b85e11b69d47f92a8098abc223d371b9d50c940892be87e05f81750cae0c1dc",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "c0849fec36c1f53c91038babba1dd397d4448b3df1f4749df35d6c6b926b6ab3"
+    }
+  },
+  "routes": {
+    "deep-approach:vela-toxic": {
+      "kind": "flight-scene",
+      "entry": "Explore → Vela pulsar → G 目标菜单 → 全部 → 泰坦翡翠浓雾星；普通巡飞自动挂接默认云层；不再按 G 也可看见。",
+      "exit": "返回飞行并接管 或 Escape 退出；回到 chase/CANVAS，真实 W 推进。",
+      "reset": "G 打开对照、切换模型、关闭 G：读值回到 0 时，保留原生云层；重新开 G 和从菜单重访都为 0 时。",
+      "neighbor": "同星系选择 vela-moon：没有 breaking cloud front，也没有本天体路由；Escape 退出后复访本目标。",
+      "focus": "冷入场 CANVAS；打开 G 聚焦 compare；关闭/接管及 Escape 回 CANVAS。",
+      "change": {
+        "channel": "main-renderer",
+        "action": "35% 原生巡飞机位，鼠标点击 切换实景对照；几何与纹理由 0 模型时切换到 +3 模型时；再次点击复位。",
+        "before": 1.0128047987531406,
+        "after": 1.0200715984751854
+      },
+      "report": {
+        "file": "metrics.json",
+        "sha256": "7460da7681348b1492479bbd708043bd6fd74ad744dffd31f3bd15a54d18889b"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/02-cold.png",
+      "sha256": "299da1b06a512cc7a91b54d6ca518b83b4fc146746f7d8559979ed9b3ee07b1e",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ],
+      "caption": "01｜普通入口：无需二次 G，云墙随天体直接出现",
+      "route": "deep-approach:vela-toxic",
+      "build": "6b85e11b69d47f92a8098abc223d371b9d50c940892be87e05f81750cae0c1dc"
+    },
+    {
+      "file": "frames/03-mid.png",
+      "sha256": "15e7aaeb321812d0b57c785d49440e81a75c698c3d2db0ec8c588c0e3811ec70",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ],
+      "caption": "02｜迎面飞近：星面斜向破卷波包与翡翠下层",
+      "route": "deep-approach:vela-toxic",
+      "build": "6b85e11b69d47f92a8098abc223d371b9d50c940892be87e05f81750cae0c1dc"
+    },
+    {
+      "file": "frames/04-pass.png",
+      "sha256": "28da72b5738d8ecc045a7ae2b56f0e9e27f91b943e5291d63e3b1fe0e6321232",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ],
+      "caption": "03｜自然继续巡飞：贴近外沿、云带摄影距离缩短",
+      "route": "deep-approach:vela-toxic",
+      "build": "6b85e11b69d47f92a8098abc223d371b9d50c940892be87e05f81750cae0c1dc"
+    },
+    {
+      "file": "frames/05-front-at-zero.png",
+      "sha256": "36459521f97306b3116c416d4dc5e6c131732acdec6a37d734a85054032c79a2",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ],
+      "caption": "04｜机位 35%：冻结模型 0 时，亮脊与背风槽",
+      "route": "deep-approach:vela-toxic",
+      "build": "6b85e11b69d47f92a8098abc223d371b9d50c940892be87e05f81750cae0c1dc"
+    },
+    {
+      "file": "frames/06-front-at-three.png",
+      "sha256": "857155822acaa576b941180e8c658d80743e7a8b856d3871c596429d82a9eeeb",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ],
+      "caption": "05｜同机位 +3 模型时：云墙前移且卷折",
+      "route": "deep-approach:vela-toxic",
+      "build": "6b85e11b69d47f92a8098abc223d371b9d50c940892be87e05f81750cae0c1dc"
+    },
+    {
+      "file": "frames/07-front-at-zero.png",
+      "sha256": "984eebbc491825d19b36745f17ccaa2f49c993e7b1d0cd55e395f2556e351963",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ],
+      "caption": "06｜机位 54%：在背光侧重看较暗的云顶",
+      "route": "deep-approach:vela-toxic",
+      "build": "6b85e11b69d47f92a8098abc223d371b9d50c940892be87e05f81750cae0c1dc"
+    },
+    {
+      "file": "frames/09-default-again.png",
+      "sha256": "eb81de53c74547cb3d5ecc32633aaad7d3ff1464b2cb673a322030f63a6ef340",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ],
+      "caption": "07｜关闭对照：恢复本体默认云层，继续巡飞",
+      "route": "deep-approach:vela-toxic",
+      "build": "6b85e11b69d47f92a8098abc223d371b9d50c940892be87e05f81750cae0c1dc"
+    },
+    {
+      "file": "frames/10-depart.png",
+      "sha256": "9501502370e250c1b857d3284ad2bd7e205f413b9e042de8b84ce4241c40fbec",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1120,
+        720
+      ],
+      "caption": "08｜机位 72%：出境至返航方向",
+      "route": "deep-approach:vela-toxic",
+      "build": "6b85e11b69d47f92a8098abc223d371b9d50c940892be87e05f81750cae0c1dc"
+    }
+  ],
+  "sheet": {
+    "file": "contact.jpg",
+    "sha256": "b92a7e5836f625e9c63af61734ebf5b75feefe3a7d3d11225ed552af647341e7"
+  }
+}
