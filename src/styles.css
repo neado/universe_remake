@@ -116,7 +116,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outl
 #app.clean-view .topbar { display: none !important; }
 #app.clean-view .clean-view-toggle { top: max(18px, env(safe-area-inset-top)); left: max(18px, env(safe-area-inset-left)); opacity: .68; }
 #app.clean-view .clean-view-toggle:hover { opacity: 1; }
-.mission-panel { right: max(20px, env(safe-area-inset-right)); border-left-color: var(--amber); }
+.mission-panel { right: max(20px, env(safe-area-inset-right)); border-left-color: var(--amber); overflow-x: hidden; }
 .gravity-panel { position: absolute; z-index: 2; top: 88px; right: max(20px, env(safe-area-inset-right)); width: min(300px, calc(50vw - 30px)); padding: 15px; border-left: 1px solid var(--cyan); background: linear-gradient(90deg,rgba(5,18,22,.86),rgba(5,18,22,.58)); backdrop-filter: blur(14px); }
 .gravity-panel small { color: var(--quiet); font: 9px/1.4 var(--mono); }
 .gravity-panel h2 { margin: 7px 0; font-size: 15px; }

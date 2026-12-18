@@ -1,7 +1,6 @@
-import {
-  MYSTIC_MOUNTAIN_IMAGE_CREDIT, MYSTIC_MOUNTAIN_IMAGE_LICENSE, MYSTIC_MOUNTAIN_IMAGE_SOURCE,
-  MYSTIC_MOUNTAIN_INFRARED_JPEG, MYSTIC_MOUNTAIN_VISIBLE_JPEG,
-} from './carina-observation-images.js';
+const MYSTIC_MOUNTAIN_IMAGE_CREDIT = 'NASA, ESA, M. Livio and the Hubble 20th Anniversary Team (STScI)';
+const MYSTIC_MOUNTAIN_IMAGE_LICENSE = 'https://creativecommons.org/licenses/by/4.0/';
+const MYSTIC_MOUNTAIN_IMAGE_SOURCE = 'https://esahubble.org/images/heic1007b/';
 
 export const CARINA_DESIGN_K = 21500;
 export const CARINA_CONTROL_K = 5800;
@@ -268,8 +267,12 @@ function bindPanel(slot,reset) {
     for(const s of panel.querySelectorAll('[data-carina-section]'))s.hidden=s.dataset.carinaSection!==mode;
     if(frame){win.cancelAnimationFrame(frame);frame=0;}
     if(mode==='hubble'){
-      if(!visiblePhoto.hasAttribute('src'))visiblePhoto.src=MYSTIC_MOUNTAIN_VISIBLE_JPEG;
-      if(!irPhoto.hasAttribute('src'))irPhoto.src=MYSTIC_MOUNTAIN_INFRARED_JPEG;
+      if(!visiblePhoto.hasAttribute('src')||!irPhoto.hasAttribute('src')){
+        import('./carina-observation-images.js').then(({MYSTIC_MOUNTAIN_VISIBLE_JPEG,MYSTIC_MOUNTAIN_INFRARED_JPEG})=>{
+          if(visiblePhoto.isConnected&&!visiblePhoto.hasAttribute('src'))visiblePhoto.src=MYSTIC_MOUNTAIN_VISIBLE_JPEG;
+          if(irPhoto.isConnected&&!irPhoto.hasAttribute('src'))irPhoto.src=MYSTIC_MOUNTAIN_INFRARED_JPEG;
+        }).catch(()=>{});
+      }
       updateSplit();
     }
     if(mode!=='model')return;

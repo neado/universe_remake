@@ -1,5 +1,6 @@
 import { createObservationShell } from '../_shared/shell.js';
-import { IRWIN_FIGURE_CREDIT, IRWIN_FIGURE_PNG, IRWIN_SOURCE } from './reference-spectra.js';
+const IRWIN_FIGURE_CREDIT='Irwin et al. (2022), Fig. 1 · HST/STIS + NASA IRTF/SpeX';
+const IRWIN_SOURCE='https://doi.org/10.1029/2022JE007189';
 
 const ID='carina-e', SYSTEM='carina';
 const LAB='https://doi.org/10.1016/j.jqsrt.2019.106649';
@@ -191,7 +192,7 @@ export const syncCarinaESpectrum=createObservationShell({
       $('[data-ce-model]').hidden=mode==='reference';$('[data-ce-reference]').hidden=mode!=='reference';
       if(mode==='reference'){
         const img=$('.ce-paper-figure');
-        if(!img.hasAttribute('src'))img.src=IRWIN_FIGURE_PNG;
+        if(!img.hasAttribute('src'))import('./reference-spectra.js').then(({IRWIN_FIGURE_PNG})=>{if(img.isConnected&&!img.hasAttribute('src'))img.src=IRWIN_FIGURE_PNG;}).catch(()=>{});
         return;
       }
       const p=Object.fromEntries(Object.entries(controls).map(([k,e])=>[k,Number(e.value)]));

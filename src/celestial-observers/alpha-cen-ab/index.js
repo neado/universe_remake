@@ -1,4 +1,6 @@
-import { GALILEO_CREDIT, GALILEO_JPEG, GALILEO_POLICY, GALILEO_SOURCE } from './galileo-jupiter.js';
+const GALILEO_CREDIT='NASA/JPL-Caltech';
+const GALILEO_POLICY='https://www.jpl.nasa.gov/jpl-image-use-policy/';
+const GALILEO_SOURCE='https://www.jpl.nasa.gov/images/pia01114-using-methane-absorption-to-probe-jupiters-atmosphere/';
 
 const ID='alpha-cen-ab', SYSTEM='alpha-centauri';
 const NASA='https://science.nasa.gov/asset/hubble/jupiters-great-red-spot/';
@@ -244,7 +246,7 @@ function openPanel(slot,reset) {
     $('[data-acen-split-wrap]').hidden=mode!=='compare';
     if(pending){win.cancelAnimationFrame(pending);pending=0;}
     if(mode==='actual'){
-      const img=$('.acen-photo');if(!img.hasAttribute('src'))img.src=GALILEO_JPEG;
+      const img=$('.acen-photo');if(!img.hasAttribute('src'))import('./galileo-jupiter.js').then(({GALILEO_JPEG})=>{if(img.isConnected&&!img.hasAttribute('src'))img.src=GALILEO_JPEG;}).catch(()=>{});
       return;
     }
     $('[data-acen-notice]').textContent=info[mode]+' 取样读数以垂直视线计算。';

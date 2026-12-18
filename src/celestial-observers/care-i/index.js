@@ -1,6 +1,5 @@
 import { createObservationShell } from '../_shared/shell.js';
 import { CHANNELS, SITES, geology, measure } from './model.js';
-import { EUROPA_FRAME } from './europa-reference.js';
 
 export const CARE_ID = 'care-i';
 export const CARE_SYSTEM = 'carina';
@@ -138,7 +137,7 @@ function render({doc,dialog,body,heading,eyebrow}) {
     mode=button.dataset.careTab;
     for(const t of els('[data-care-tab]'))t.setAttribute('aria-pressed',String(t===button));
     for(const panel of els('[data-care-view]'))panel.hidden=panel.dataset.careView!==mode;
-    if(mode==='ref' && !el('img').src) el('img').src=EUROPA_FRAME;
+    if(mode==='ref' && !el('img').src) import('./europa-reference.js').then(({EUROPA_FRAME})=>{const img=el('img');if(img?.isConnected&&!img.src)img.src=EUROPA_FRAME;}).catch(()=>{});
   });
   for(const button of els('[data-care-channel]'))button.addEventListener('click',()=>{channel=button.dataset.careChannel;draw();});
   for(const button of els('[data-care-site]'))button.addEventListener('click',()=>{site=SITES.find(s=>s.id===button.dataset.careSite);draw();});
