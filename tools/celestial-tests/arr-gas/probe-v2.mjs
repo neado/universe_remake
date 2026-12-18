@@ -134,6 +134,11 @@ async function run(id) {
   }));
   recording=false;await cdp.send('Page.stopScreencast');await Promise.all(pending);await writeFile(movie+'/timing.json',JSON.stringify(stream));
   assert(travel.length>35 && stream.length>=10);await writeFile(out+'/travel.json',JSON.stringify(travel));
+  if(reference){
+    assert.equal(errors.length,0,errors.join('\n'));
+    await writeFile(out+'/trial.json',JSON.stringify({id,sys,reference:true,first,entry,frames,travelFrames:travel.length,streamFrames:stream.length,browser:b.version(),viewport:[1320,820],errors},null,2));
+    return;
+  }
   const reset=await read();
   const flight0=await scene();
   await p.waitForTimeout(800);
