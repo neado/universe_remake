@@ -1,0 +1,26 @@
+{
+  "origin": "Four labeled reduced copies of original continuous compositor frames. Supplemental, never counted as native PNGs.",
+  "videoSHA256": "ef486ac715beabf817e2729af2ea93755a7a29b25cf6748ab0b867b0b12ea5b1",
+  "samples": [
+    {
+      "frame": 22,
+      "timeSeconds": 42.62,
+      "rawCompositorJpegSHA256": "6ded7d117ef4e36a32bae807ec7e78eecee2cc687ff8a91e298a44f1e9211b99"
+    },
+    {
+      "frame": 51,
+      "timeSeconds": 93.053,
+      "rawCompositorJpegSHA256": "ea4eafd157dc69f20bbd91c443e470e4db7d79bb393caaeec1851ec414946522"
+    },
+    {
+      "frame": 78,
+      "timeSeconds": 130.938,
+      "rawCompositorJpegSHA256": "a80060cd02b1bc907abd3ac102ea154e70d7b13f69e88582418a2b41d4cd13d3"
+    },
+    {
+      "frame": 101,
+      "timeSeconds": 167.996,
+      "rawCompositorJpegSHA256": "b04cfcb30974781de63a3a2eebf1ec2426a6f6d5c12d847efbfe56dbbb82cf88"
+    }
+  ]
+}

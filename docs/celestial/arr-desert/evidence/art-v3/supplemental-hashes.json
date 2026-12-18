@@ -1,0 +1,50 @@
+[
+  {
+    "file": "control-return.png",
+    "sha256": "514a219dcd452a9c5adbc0bd2f4d6fa23a2905df5854750c82eff50982f1f474"
+  },
+  {
+    "file": "neighbor.png",
+    "sha256": "c46588090abf9fdf1e0c1ad84e6a8a70dd23bdc42419c781b518c1c3c351b4c7"
+  },
+  {
+    "file": "neighbor-ice.png",
+    "sha256": "1bb3d7f5702848d44716a60141fa860fc7d7a62ff7fb15409e464933dc5d3fe5"
+  },
+  {
+    "file": "frames/cold-00.png",
+    "sha256": "e4cb14a28bc6d5bd88049d96db5659b83132419de1eb3fcc748744930f9ec2d2"
+  },
+  {
+    "file": "frames/cold-04.png",
+    "sha256": "d5ce57cfe6e1e6cc2e6f7ae1bd999e2431eefacee688299f96cefcc4f3a0a80b"
+  },
+  {
+    "file": "frames/cold-10.png",
+    "sha256": "4d23291754dc7a0c69245ea4a433f8e5f31beb20f39936a3b877103414d3778e"
+  },
+  {
+    "file": "default-flight-strip.jpg",
+    "sha256": "d75e21dc0b6621e494e65418551ec9bf707bd740012f778e9ecf8dde734e3384"
+  },
+  {
+    "file": "cold-flight.mp4",
+    "sha256": "ef486ac715beabf817e2729af2ea93755a7a29b25cf6748ab0b867b0b12ea5b1"
+  },
+  {
+    "file": "matched/old-new.jpg",
+    "sha256": "4fd395f0be1f1394d87e793774677462605ae406512a373dfe43a249223742c8"
+  },
+  {
+    "file": "matched-v2-control.patch",
+    "sha256": "ecf650dbd74b03847e0878fdfdcea9b3229cdd1042cd07275e13beac6d887f57"
+  },
+  {
+    "file": "integration.patch",
+    "sha256": "dff5b75873737634bc4a93f51828354ef96e34da9d7519b03676374d2ff83085"
+  },
+  {
+    "file": "source.bundle",
+    "sha256": "88160c877a090177810d9991a7f8a91ffd70a179e7f86a1cb5b09eaf4cfd6a8b"
+  }
+]

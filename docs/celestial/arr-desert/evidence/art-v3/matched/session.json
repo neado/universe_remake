@@ -1,0 +1,590 @@
+{
+  "steps": {
+    "entered": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1015.5964176927513,
+        21.37104954914778,
+        386.0762834275674
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "phase": null,
+      "pose": null,
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "V3 天然色",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 1,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "explore-canvas"
+    },
+    "opened": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1015.364999142204,
+        21.35776663983671,
+        386.4898384795736
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "phase": null,
+      "pose": null,
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "V3 天然色",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 4,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "compare"
+    },
+    "far": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1015.3137831629399,
+        21.351454144584466,
+        386.5947110450766
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.02,
+      "pose": [
+        1015.81611,
+        21.690183,
+        378.923187,
+        -0.11292,
+        -0.102408,
+        0.468656,
+        0.870128,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "V3 天然色",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 4,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "scrub"
+    },
+    "old-far": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1015.3137831629399,
+        21.351454144584466,
+        386.5947110450766
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.02,
+      "pose": [
+        1015.81611,
+        21.690183,
+        378.923187,
+        -0.11292,
+        -0.102408,
+        0.468656,
+        0.870128,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 1,
+        "label": "V2 天然色",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 1,
+        "drawnMode": 1,
+        "vertexCount": 56817,
+        "lowKm": -4.3835,
+        "highKm": 1.8939,
+        "contourStepKm": 0,
+        "verticalExaggeration": 18
+      },
+      "focus": "compare"
+    },
+    "return-far": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1015.3137831629399,
+        21.351454144584466,
+        386.5947110450766
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.02,
+      "pose": [
+        1015.81611,
+        21.690183,
+        378.923187,
+        -0.11292,
+        -0.102408,
+        0.468656,
+        0.870128,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "V3 天然色",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 1,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "compare"
+    },
+    "fork": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1030.3131215713174,
+        20.982565097901208,
+        363.5482955328336
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.34,
+      "pose": [
+        1025.438863,
+        23.097613,
+        354.091103,
+        -0.05009,
+        0.033404,
+        0.467147,
+        0.882127,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "V3 天然色",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 3,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "scrub"
+    },
+    "old-fork": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1030.3131215713174,
+        20.982565097901208,
+        363.5482955328336
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.34,
+      "pose": [
+        1025.438863,
+        23.097613,
+        354.091103,
+        -0.05009,
+        0.033404,
+        0.467147,
+        0.882127,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 1,
+        "label": "V2 天然色",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 4,
+        "drawnMode": 1,
+        "vertexCount": 56817,
+        "lowKm": -4.3835,
+        "highKm": 1.8939,
+        "contourStepKm": 0,
+        "verticalExaggeration": 18
+      },
+      "focus": "compare"
+    },
+    "return-fork": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1030.3131215713174,
+        20.982565097901208,
+        363.5482955328336
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.34,
+      "pose": [
+        1025.438863,
+        23.097613,
+        354.091103,
+        -0.05009,
+        0.033404,
+        0.467147,
+        0.882127,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "V3 天然色",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 1,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "compare"
+    },
+    "scree": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1025.3123308678391,
+        19.96811775570523,
+        355.9595961166953
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.73,
+      "pose": [
+        1022.662135,
+        25.921198,
+        343.489517,
+        -0.040461,
+        -0.086581,
+        0.329772,
+        0.939211,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "V3 天然色",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 3,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "scrub"
+    },
+    "newPerformanceMs": [
+      1133.300000000003,
+      1216.6000000000058,
+      1383.199999999997,
+      2116.699999999997,
+      1416.5,
+      1166.699999999997,
+      1183.300000000003,
+      1216.5,
+      1166.699999999997,
+      1116.6000000000058,
+      1383.2999999999884,
+      1599.9000000000233,
+      1266.5999999999767,
+      1383.3000000000175,
+      1516.6000000000058,
+      1133.2999999999884,
+      1183.2999999999884,
+      1183.3000000000175
+    ],
+    "old-scree": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1025.3123308678391,
+        19.96811775570523,
+        355.9595961166953
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.73,
+      "pose": [
+        1022.662135,
+        25.921198,
+        343.489517,
+        -0.040461,
+        -0.086581,
+        0.329772,
+        0.939211,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 1,
+        "label": "V2 天然色",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 1,
+        "drawnMode": 1,
+        "vertexCount": 56817,
+        "lowKm": -4.3835,
+        "highKm": 1.8939,
+        "contourStepKm": 0,
+        "verticalExaggeration": 18
+      },
+      "focus": "compare"
+    },
+    "oldPerformanceMs": [
+      1166.7000000000116,
+      1333.2999999999884,
+      1349.9000000000233,
+      1466.5999999999767,
+      1833.3000000000175,
+      1266.6000000000058,
+      1099.8999999999942,
+      1266.6999999999825,
+      1800,
+      1599.8000000000175,
+      1333.2999999999884,
+      1400,
+      1216.6000000000058,
+      1083.2999999999884,
+      1549.9000000000233,
+      1283.2999999999884,
+      1149.8999999999942,
+      1283.3999999999942
+    ],
+    "return-scree": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1025.3123308678391,
+        19.96811775570523,
+        355.9595961166953
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.73,
+      "pose": [
+        1022.662135,
+        25.921198,
+        343.489517,
+        -0.040461,
+        -0.086581,
+        0.329772,
+        0.939211,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "V3 天然色",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 1,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "compare"
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/far.png",
+      "caption": "轨道首景：同一谷口与星环轮廓，地形已随抵近自动装载。"
+    },
+    {
+      "file": "frames/old-far.png",
+      "caption": "同一时刻与相机，原版天然色。轨道首景：同一谷口与星环轮廓，地形已随抵近自动装载。"
+    },
+    {
+      "file": "frames/fork.png",
+      "caption": "中距：主谷与支沟交汇，开阔台地和凹陷层次。"
+    },
+    {
+      "file": "frames/old-fork.png",
+      "caption": "同一时刻与相机，原版天然色。中距：主谷与支沟交汇，开阔台地和凹陷层次。"
+    },
+    {
+      "file": "frames/scree.png",
+      "caption": "近掠：阳面阶壁和背光崩塌堆落入同一谷底。"
+    },
+    {
+      "file": "frames/old-scree.png",
+      "caption": "同一时刻与相机，原版天然色。近掠：阳面阶壁和背光崩塌堆落入同一谷底。"
+    }
+  ],
+  "issues": []
+}
