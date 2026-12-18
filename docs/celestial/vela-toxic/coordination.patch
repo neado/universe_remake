@@ -1,0 +1,35 @@
+diff --git a/src/explore/explore-scene.js b/src/explore/explore-scene.js
+index 24e00cc..66186bf 100644
+--- a/src/explore/explore-scene.js
++++ b/src/explore/explore-scene.js
+@@ -1,3 +1,4 @@
++import {replacesAutomaticSky as velaFrontActive} from '../celestial-observers/vela-toxic/native.mjs';
+ import {replacesAutomaticSky as orionStormIsActive} from '../celestial-observers/ori-icegiant/native.mjs';
+ import {drawHeldCloudFrame} from '../celestial-observers/ori-icegiant/hold.mjs';
+ import {renderHeldVela} from '../celestial-observers/vela-belt/hold.mjs';
+@@ -10799,7 +10800,7 @@ export class ExploreScene {
+     // cloud shells, not the automatic nearest-body ice blocks, aurora, or
+     // stock storm. Manual sky-pass and every other visual route are unchanged.
+     updateSkyLayer(this, STAR_SYSTEMS.find(s=>s.id===this.currentSystemId)?.starPos,
+-      this.systemGroup.visible && !isMacroView && this.warpState==='idle' && !this.intraWarp?.active && !orionStormIsActive(this) && !outerAzureObserving && !cloudReliefObserving && !carinaPolarObserving && !amberObserving && !heliosObserving && !umbraRingObserving && !darkDepositObserving && !ashIslandObserving && !binaryFrontObserving && !cryoVeilObserving && !frostReboundObserving && !dustFanObserving && !slideRunoutObserving && !mareBreachObserving && !mesaObserving);
++      this.systemGroup.visible && !isMacroView && this.warpState==='idle' && !this.intraWarp?.active && !velaFrontActive(this) && !orionStormIsActive(this) && !outerAzureObserving && !cloudReliefObserving && !carinaPolarObserving && !amberObserving && !heliosObserving && !umbraRingObserving && !darkDepositObserving && !ashIslandObserving && !binaryFrontObserving && !cryoVeilObserving && !frostReboundObserving && !dustFanObserving && !slideRunoutObserving && !mareBreachObserving && !mesaObserving);
+ 
+     // Optional scoped optics change only this render; never alter flight simulation or the return pose.
+     const restoreFlightView = this.nativeFlightView?.();
+diff --git a/src/explore/native-six-flight.js b/src/explore/native-six-flight.js
+index 74cd623..772aa36 100644
+--- a/src/explore/native-six-flight.js
++++ b/src/explore/native-six-flight.js
+@@ -1,3 +1,4 @@
++import {createNativeEffect as velaHazeFront} from '../celestial-observers/vela-toxic/native.mjs';
+ import {createNativeEffect as orionDesert} from '../celestial-observers/ori-desert/native.mjs';
+ import {createNativeEffect as orionShear} from '../celestial-observers/ori-icegiant/native.mjs';
+ import {createNativeEffect as orionMoon} from '../celestial-observers/ori-moon/native.mjs';
+@@ -23,6 +24,7 @@ import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-ca
+ import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
+ 
+ const targets = new Map([
++  ['vela-toxic',['vela-pulsar',velaHazeFront,'翡翠浓雾 · 云墙卷波',null,{defaultOnEntry:true}]],
+   ['ori-desert', ['ancient-gate', orionDesert, '古沙遗迹地层风蚀对照', null, { defaultOnEntry: true }]],
+   ['ori-icegiant', ['ancient-gate', orionShear, '双纬云迹 · 十六小时风切变', null, { defaultOnEntry: true }]],
+   ['ori-moon', ['ancient-gate', orionMoon, '双向斜照陨坑', null, { defaultOnEntry: true }]],
