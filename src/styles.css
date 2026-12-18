@@ -1810,7 +1810,7 @@ button:active:not(:disabled) { filter: brightness(1.16); }
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 8px;
+  gap: 6px;
   flex: 1 1 auto;
   min-width: 0;
   overflow-x: auto;
@@ -1818,7 +1818,21 @@ button:active:not(:disabled) { filter: brightness(1.16); }
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-x;
-  padding-bottom: 6px;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.topbar-scroll::-webkit-scrollbar {
+  height: 3px;
+}
+.topbar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.topbar-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 99px;
+}
+.topbar-scroll:hover::-webkit-scrollbar-thumb {
+  background: rgba(120, 228, 216, 0.45);
 }
 .topbar-scroll > * {
   flex: 0 0 auto;
@@ -1827,7 +1841,6 @@ button:active:not(:disabled) { filter: brightness(1.16); }
   margin-left: auto;
 }
 @supports not selector(::-webkit-scrollbar) {
-  .topbar-scroll,
   .scale-ladder,
   .catalog-panel,
   .mission-panel,
@@ -1839,7 +1852,6 @@ button:active:not(:disabled) { filter: brightness(1.16); }
     scrollbar-color: rgba(120, 228, 216, 0.7) rgba(6, 18, 25, 0.55);
   }
 }
-.topbar-scroll::-webkit-scrollbar,
 .scale-ladder::-webkit-scrollbar,
 .catalog-panel::-webkit-scrollbar,
 .mission-panel::-webkit-scrollbar,
@@ -1850,7 +1862,6 @@ button:active:not(:disabled) { filter: brightness(1.16); }
   width: 8px;
   height: 8px;
 }
-.topbar-scroll::-webkit-scrollbar-track,
 .scale-ladder::-webkit-scrollbar-track,
 .catalog-panel::-webkit-scrollbar-track,
 .mission-panel::-webkit-scrollbar-track,
@@ -1861,7 +1872,6 @@ button:active:not(:disabled) { filter: brightness(1.16); }
   background: rgba(6, 18, 25, 0.72);
   border-radius: 99px;
 }
-.topbar-scroll::-webkit-scrollbar-thumb,
 .scale-ladder::-webkit-scrollbar-thumb,
 .catalog-panel::-webkit-scrollbar-thumb,
 .mission-panel::-webkit-scrollbar-thumb,
@@ -1874,7 +1884,6 @@ button:active:not(:disabled) { filter: brightness(1.16); }
   border-radius: 99px;
   cursor: pointer;
 }
-.topbar-scroll::-webkit-scrollbar-thumb:hover,
 .scale-ladder::-webkit-scrollbar-thumb:hover,
 .catalog-panel::-webkit-scrollbar-thumb:hover {
   background: rgba(120, 228, 216, 0.96);
@@ -2526,12 +2535,16 @@ body {
 }
 
 .controls-hint {
+  max-width: min(64vw, 620px);
   padding: 6px 14px;
   border-radius: 999px;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* 显式过渡属性（禁止 transition: all） */
