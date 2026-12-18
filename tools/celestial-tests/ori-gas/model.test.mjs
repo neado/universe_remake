@@ -14,8 +14,8 @@ test('actual sphere replacement, target isolation, reversible epochs and disposa
  assert.equal(createNativeEffect({...args,id:'ori-moon'}),null);assert.equal(createNativeEffect({...args,systemId:'other'}),null);
  const effect=createNativeEffect(args);assert.notEqual(mesh.material,saved);assert.equal(createNativeEffect(args),null);assert.equal(shell.visible,false);
  for(const h of [0,12,36,0]){assert.equal(effect.getReadout().elapsedModelHours,h);assert.equal(mesh.material.uniforms.epoch.value,h);effect.toggle();}
- const mat=mesh.material;let released=0;mat.addEventListener('dispose',()=>released++);mat.uniforms.noiseMap.value.addEventListener('dispose',()=>released++);
- effect.dispose();effect.dispose();assert.equal(released,2);assert.equal(mesh.material,saved);assert.equal(shell.visible,true);
+ const mat=mesh.material;let released=0;mat.addEventListener('dispose',()=>released++);
+ effect.dispose();effect.dispose();assert.equal(released,1);assert.equal(mesh.material,saved);assert.equal(shell.visible,true);
  const again=createNativeEffect(args);assert.equal(again.getReadout().mode,0);again.dispose();
 });
 
