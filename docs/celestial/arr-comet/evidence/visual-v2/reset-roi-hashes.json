@@ -1,0 +1,62 @@
+[
+  {
+    "phasePercent": 10,
+    "ROI_XYWH": [
+      400,
+      190,
+      190,
+      308
+    ],
+    "order": "RGB8, row-major",
+    "initialROIsha256": "f9a9d4effc12a0df6a82994284e347e7029767a5221d802374b79c6105036cf1",
+    "recapturedROIsha256": "f9a9d4effc12a0df6a82994284e347e7029767a5221d802374b79c6105036cf1"
+  },
+  {
+    "phasePercent": 31,
+    "ROI_XYWH": [
+      400,
+      190,
+      190,
+      308
+    ],
+    "order": "RGB8, row-major",
+    "initialROIsha256": "70951cf50387e3e3fcb54a07a420d0b0322d2ff206b2b79e26a83cb096f7b939",
+    "recapturedROIsha256": "70951cf50387e3e3fcb54a07a420d0b0322d2ff206b2b79e26a83cb096f7b939"
+  },
+  {
+    "phasePercent": 52,
+    "ROI_XYWH": [
+      400,
+      190,
+      190,
+      308
+    ],
+    "order": "RGB8, row-major",
+    "initialROIsha256": "6049fbcaa3adf525552e697576e2b98fafbb2c9fe2554590c37eadb946c25101",
+    "recapturedROIsha256": "6049fbcaa3adf525552e697576e2b98fafbb2c9fe2554590c37eadb946c25101"
+  },
+  {
+    "phasePercent": 72,
+    "ROI_XYWH": [
+      400,
+      190,
+      190,
+      308
+    ],
+    "order": "RGB8, row-major",
+    "initialROIsha256": "6927777d33407b86e3fec9c5cc8dd41b6123c7bd84b383d826c2d0ba9298c1f1",
+    "recapturedROIsha256": "6927777d33407b86e3fec9c5cc8dd41b6123c7bd84b383d826c2d0ba9298c1f1"
+  },
+  {
+    "phasePercent": 88,
+    "ROI_XYWH": [
+      400,
+      190,
+      190,
+      308
+    ],
+    "order": "RGB8, row-major",
+    "initialROIsha256": "fe2f575422f5cc2d486757bbd5471bfe0830857794eb96be839b492155d58fdb",
+    "recapturedROIsha256": "fe2f575422f5cc2d486757bbd5471bfe0830857794eb96be839b492155d58fdb"
+  }
+]

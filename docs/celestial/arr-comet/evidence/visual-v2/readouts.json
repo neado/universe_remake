@@ -1,0 +1,524 @@
+{
+  "frames": [
+    {
+      "phase": 10,
+      "before": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.10000",
+        "active": "scrub",
+        "camera": [
+          903.056094,
+          47.758073,
+          1113.224445,
+          -0.045976,
+          0.952689,
+          0.185039,
+          0.236709,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "openStrips": 8,
+          "label": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+        },
+        "status": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+      },
+      "after": {
+        "route": "deep-approach:arr-comet",
+        "mode": "1",
+        "phase": "0.10000",
+        "active": "compare",
+        "camera": [
+          903.056094,
+          47.758073,
+          1113.224445,
+          -0.045976,
+          0.952689,
+          0.185039,
+          0.236709,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "id": "arr-comet",
+          "age": 1.72,
+          "outerFront": 20.339,
+          "innerFront": 12.771,
+          "outerColumn": 0.4090048674959438,
+          "grains": 7200,
+          "openStrips": 8,
+          "label": "沙海冰彗 · B 晚期扩展 · 外锋尺度 3.70 R · 虚构模型"
+        },
+        "status": "沙海冰彗 · B 晚期扩展 · 外锋尺度 3.70 R · 虚构模型"
+      },
+      "restored": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.10000",
+        "active": "compare",
+        "camera": [
+          903.056094,
+          47.758073,
+          1113.224445,
+          -0.045976,
+          0.952689,
+          0.185039,
+          0.236709,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "openStrips": 8,
+          "label": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+        },
+        "status": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+      }
+    },
+    {
+      "phase": 31,
+      "before": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.31000",
+        "active": "scrub",
+        "camera": [
+          879.798717,
+          47.071718,
+          1128.357924,
+          -0.030285,
+          0.960941,
+          0.249036,
+          0.11686,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "openStrips": 8,
+          "label": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+        },
+        "status": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+      },
+      "after": {
+        "route": "deep-approach:arr-comet",
+        "mode": "1",
+        "phase": "0.31000",
+        "active": "compare",
+        "camera": [
+          879.798717,
+          47.071718,
+          1128.357924,
+          -0.030285,
+          0.960941,
+          0.249036,
+          0.11686,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "id": "arr-comet",
+          "age": 1.72,
+          "outerFront": 20.339,
+          "innerFront": 12.771,
+          "outerColumn": 0.4090048674959438,
+          "grains": 7200,
+          "openStrips": 8,
+          "label": "沙海冰彗 · B 晚期扩展 · 外锋尺度 3.70 R · 虚构模型"
+        },
+        "status": "沙海冰彗 · B 晚期扩展 · 外锋尺度 3.70 R · 虚构模型"
+      },
+      "restored": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.31000",
+        "active": "compare",
+        "camera": [
+          879.798717,
+          47.071718,
+          1128.357924,
+          -0.030285,
+          0.960941,
+          0.249036,
+          0.11686,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "openStrips": 8,
+          "label": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+        },
+        "status": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+      }
+    },
+    {
+      "phase": 52,
+      "before": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.52000",
+        "active": "scrub",
+        "camera": [
+          861.464997,
+          37.774991,
+          1132.445882,
+          0.010143,
+          0.978178,
+          0.201602,
+          -0.049215,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "openStrips": 8,
+          "label": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+        },
+        "status": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+      },
+      "after": {
+        "route": "deep-approach:arr-comet",
+        "mode": "1",
+        "phase": "0.52000",
+        "active": "compare",
+        "camera": [
+          861.464997,
+          37.774991,
+          1132.445882,
+          0.010143,
+          0.978178,
+          0.201602,
+          -0.049215,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "id": "arr-comet",
+          "age": 1.72,
+          "outerFront": 20.339,
+          "innerFront": 12.771,
+          "outerColumn": 0.4090048674959438,
+          "grains": 7200,
+          "openStrips": 8,
+          "label": "沙海冰彗 · B 晚期扩展 · 外锋尺度 3.70 R · 虚构模型"
+        },
+        "status": "沙海冰彗 · B 晚期扩展 · 外锋尺度 3.70 R · 虚构模型"
+      },
+      "restored": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.52000",
+        "active": "compare",
+        "camera": [
+          861.464997,
+          37.774991,
+          1132.445882,
+          0.010143,
+          0.978178,
+          0.201602,
+          -0.049215,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "openStrips": 8,
+          "label": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+        },
+        "status": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+      }
+    },
+    {
+      "phase": 72,
+      "before": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.72000",
+        "active": "scrub",
+        "camera": [
+          839.870364,
+          30.103243,
+          1115.669471,
+          0.018042,
+          0.977493,
+          0.093741,
+          -0.188132,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "openStrips": 8,
+          "label": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+        },
+        "status": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+      },
+      "after": {
+        "route": "deep-approach:arr-comet",
+        "mode": "1",
+        "phase": "0.72000",
+        "active": "compare",
+        "camera": [
+          839.870364,
+          30.103243,
+          1115.669471,
+          0.018042,
+          0.977493,
+          0.093741,
+          -0.188132,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "id": "arr-comet",
+          "age": 1.72,
+          "outerFront": 20.339,
+          "innerFront": 12.771,
+          "outerColumn": 0.4090048674959438,
+          "grains": 7200,
+          "openStrips": 8,
+          "label": "沙海冰彗 · B 晚期扩展 · 外锋尺度 3.70 R · 虚构模型"
+        },
+        "status": "沙海冰彗 · B 晚期扩展 · 外锋尺度 3.70 R · 虚构模型"
+      },
+      "restored": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.72000",
+        "active": "compare",
+        "camera": [
+          839.870364,
+          30.103243,
+          1115.669471,
+          0.018042,
+          0.977493,
+          0.093741,
+          -0.188132,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "openStrips": 8,
+          "label": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+        },
+        "status": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+      }
+    },
+    {
+      "phase": 88,
+      "before": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.88000",
+        "active": "scrub",
+        "camera": [
+          819.764251,
+          24.373179,
+          1102.983074,
+          0.011623,
+          0.963814,
+          0.042611,
+          -0.262893,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "openStrips": 8,
+          "label": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+        },
+        "status": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+      },
+      "after": {
+        "route": "deep-approach:arr-comet",
+        "mode": "1",
+        "phase": "0.88000",
+        "active": "compare",
+        "camera": [
+          819.764251,
+          24.373179,
+          1102.983074,
+          0.011623,
+          0.963814,
+          0.042611,
+          -0.262893,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "id": "arr-comet",
+          "age": 1.72,
+          "outerFront": 20.339,
+          "innerFront": 12.771,
+          "outerColumn": 0.4090048674959438,
+          "grains": 7200,
+          "openStrips": 8,
+          "label": "沙海冰彗 · B 晚期扩展 · 外锋尺度 3.70 R · 虚构模型"
+        },
+        "status": "沙海冰彗 · B 晚期扩展 · 外锋尺度 3.70 R · 虚构模型"
+      },
+      "restored": {
+        "route": "deep-approach:arr-comet",
+        "mode": "0",
+        "phase": "0.88000",
+        "active": "compare",
+        "camera": [
+          819.764251,
+          24.373179,
+          1102.983074,
+          0.011623,
+          0.963814,
+          0.042611,
+          -0.262893,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "arr-comet",
+          "age": 1,
+          "outerFront": 11.825,
+          "innerFront": 7.425000000000001,
+          "outerColumn": 1.21,
+          "grains": 7200,
+          "openStrips": 8,
+          "label": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+        },
+        "status": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+      }
+    }
+  ],
+  "perf": [
+    316.6000000000058,
+    333.3000000000029,
+    383.29999999998836,
+    366.70000000001164,
+    400,
+    383.29999999998836,
+    366.6000000000058,
+    366.6999999999971,
+    399.90000000000873,
+    416.6999999999971,
+    433.3999999999942,
+    366.6000000000058,
+    400,
+    400,
+    433.1999999999971,
+    500.1000000000058,
+    416.6999999999971,
+    399.8999999999942,
+    366.6999999999971,
+    499.90000000000873,
+    566.6999999999971,
+    416.6000000000058,
+    333.29999999998836,
+    450,
+    400,
+    366.70000000001164,
+    433.29999999998836,
+    383.3000000000029,
+    350
+  ],
+  "errors": [],
+  "entry": {
+    "route": "deep-approach:arr-comet",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "id": "arr-comet",
+      "age": 1,
+      "outerFront": 11.825,
+      "innerFront": 7.425000000000001,
+      "outerColumn": 1.21,
+      "grains": 7200,
+      "openStrips": 8,
+      "label": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+    },
+    "status": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+  },
+  "fonts": [
+    {
+      "familyName": "DejaVu Math TeX Gyre (Fontations)",
+      "postScriptName": "DejaVuMathTeXGyre-Regular",
+      "isCustomFont": false,
+      "glyphCount": 18
+    },
+    {
+      "familyName": "Noto Sans CJK SC (Fontations)",
+      "postScriptName": "NotoSansCJKsc-Regular",
+      "isCustomFont": false,
+      "glyphCount": 16
+    }
+  ],
+  "defaultFrame": {
+    "route": "deep-approach:arr-comet",
+    "mode": "0",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "id": "arr-comet",
+      "age": 1,
+      "outerFront": 11.825,
+      "innerFront": 7.425000000000001,
+      "outerColumn": 1.21,
+      "grains": 7200,
+      "openStrips": 8,
+      "label": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+    },
+    "status": "沙海冰彗 · A 初期喷发 · 外锋尺度 2.15 R · 虚构模型"
+  },
+  "quality": "perf",
+  "exposure": 1,
+  "defaultModeMounted": true
+}
