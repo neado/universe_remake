@@ -1,0 +1,9 @@
+{
+  "id": "tr1-comet",
+  "build": "bae2c00de1ecf74136339ba1e6201d1b3f319701fdc918cbe3e369aec82ea17a",
+  "frames": 10,
+  "routes": [
+    "deep-approach:tr1-comet"
+  ],
+  "verified": "files-and-structure-only; independent live replay still required"
+}

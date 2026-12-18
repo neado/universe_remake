@@ -1,0 +1,172 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "tr1-comet",
+  "sourceCommit": "ec2e6afccb9f86708110dc7c48bb6037e48bb50dbe27925f5a7d88044460e373",
+  "build": "bae2c00de1ecf74136339ba1e6201d1b3f319701fdc918cbe3e369aec82ea17a",
+  "products": {
+    "atlas-drift.html": {
+      "file": "frozen/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "frozen/explore/atlas-explore.html",
+      "sha256": "0928e73018a59d35a416e2569c65bdf6d28b5f5691b886379022a90843dc2daa"
+    }
+  },
+  "routes": {
+    "deep-approach:tr1-comet": {
+      "entry": "G star-system guide > 全部 > 水瓶座外缘冰彗星; enhanced nucleus/dust/plasma drawn immediately, no second G.",
+      "exit": "Exit and resume flight button and Escape (both open and closed panel) terminate the approach, detach mounted effect and restore CANVAS. W travels 3.38797 game units.",
+      "reset": "Compare 0→1→0 at frozen pose. Close G from mode 1 restores mode 0 on the same live comet; G reopens with mode 0 and intact geometry. Re-entry also begins with mode 0.",
+      "neighbor": "Navigate to tr1-h in the same TRAPPIST system. Its native flight is active without this target route, control or renderer state. Escape returns.",
+      "focus": "G focuses compare. Button exit and Escape return focus to the flight canvas.",
+      "kind": "flight-scene",
+      "report": {
+        "file": "replay.json",
+        "sha256": "a565ee27412a1a06c07a1320fb8ba03d6a587212001d390a50271b315983e4db"
+      },
+      "change": {
+        "action": "Use the compare button at 49% frozen pose; it moves downstream plasma vertices, leaving the dust fixed. First detached particle anti-stellar coordinate, in nucleus radii (R).",
+        "channel": "main-renderer",
+        "before": 3.35004,
+        "after": 6.15004
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/00-default.png",
+      "sha256": "924ea0d5b6766df4a84ab8f81596b6d569e11d33688b94ede4b06e2201d4b27c",
+      "caption": "普通导览首次入场：未开面板，等离子尾与尘扇已在主景",
+      "route": "deep-approach:tr1-comet",
+      "build": "bae2c00de1ecf74136339ba1e6201d1b3f319701fdc918cbe3e369aec82ea17a",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1060,
+        696
+      ]
+    },
+    {
+      "file": "frames/01-inbound.png",
+      "sha256": "f33f8e7ef14ac309a1f5c16312d4c9fd3c21f89468a60b28f2c106ed53a3b44d",
+      "caption": "入场：红色彗核、蓝绿色离子尾和暖色尘扇",
+      "route": "deep-approach:tr1-comet",
+      "build": "bae2c00de1ecf74136339ba1e6201d1b3f319701fdc918cbe3e369aec82ea17a",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1060,
+        696
+      ]
+    },
+    {
+      "file": "frames/02-folds.png",
+      "sha256": "cb546cdca66af536ab9e72b75ddb26b21e29fb35ab782ace011209432492f517",
+      "caption": "绕向侧面：离子束与弯曲尘扇分叉",
+      "route": "deep-approach:tr1-comet",
+      "build": "bae2c00de1ecf74136339ba1e6201d1b3f319701fdc918cbe3e369aec82ea17a",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1060,
+        696
+      ]
+    },
+    {
+      "file": "frames/03-narrow.png",
+      "sha256": "5e3cedb3112a191ce65205c7fcdc340f3f57bcd2ac28e0fa45c510352f6cedb7",
+      "caption": "同机位 A：连续等离子尾；暖尘扇作参照",
+      "route": "deep-approach:tr1-comet",
+      "build": "bae2c00de1ecf74136339ba1e6201d1b3f319701fdc918cbe3e369aec82ea17a",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1060,
+        696
+      ]
+    },
+    {
+      "file": "frames/04-wide.png",
+      "sha256": "f19561987a0f2ad18a481ee8f2323a65a7e38a5aff79dbb56c9c1b27113ad989",
+      "caption": "同机位 B：离子尾断口与偏折的远端；尘扇保持",
+      "route": "deep-approach:tr1-comet",
+      "build": "bae2c00de1ecf74136339ba1e6201d1b3f319701fdc918cbe3e369aec82ea17a",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1060,
+        696
+      ]
+    },
+    {
+      "file": "frames/05-nucleus.png",
+      "sha256": "bc2960313be138a4afab8afb3c6e17fb3c8604eb106cd36ea067df2d243e89ee",
+      "caption": "掠过彗核：暖色尘扇在上浮等离子体后分开",
+      "route": "deep-approach:tr1-comet",
+      "build": "bae2c00de1ecf74136339ba1e6201d1b3f319701fdc918cbe3e369aec82ea17a",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1060,
+        696
+      ]
+    },
+    {
+      "file": "frames/06-sunward.png",
+      "sha256": "1ac84801b974021e7e9852b890cb0f34fa71acd109046ae43b5e8f8c089b33fe",
+      "caption": "断尾侧视：行星际风暴后的两段尾束",
+      "route": "deep-approach:tr1-comet",
+      "build": "bae2c00de1ecf74136339ba1e6201d1b3f319701fdc918cbe3e369aec82ea17a",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1060,
+        696
+      ]
+    },
+    {
+      "file": "frames/07-oblique.png",
+      "sha256": "7a6caf21abec61b144509fc19296bb1cca5e786d8a14bd5014a5f00adeb5a8d6",
+      "caption": "斜视：断开的等离子包向下游偏移",
+      "route": "deep-approach:tr1-comet",
+      "build": "bae2c00de1ecf74136339ba1e6201d1b3f319701fdc918cbe3e369aec82ea17a",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1060,
+        696
+      ]
+    },
+    {
+      "file": "frames/08-outbound.png",
+      "sha256": "66bccabb8c60c8ba56250c711452a2b7c6c74931270e36016c69243907be9324",
+      "caption": "离场远景：恢复连续离子尾与较宽的尘扇",
+      "route": "deep-approach:tr1-comet",
+      "build": "bae2c00de1ecf74136339ba1e6201d1b3f319701fdc918cbe3e369aec82ea17a",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1060,
+        696
+      ]
+    },
+    {
+      "file": "frames/09-closed.png",
+      "sha256": "f2b6a9fc3e456c61cf1960a1f97447c8171b551214afd2ada2948e5a66045a64",
+      "caption": "关闭对照后继续飞行：默认主景保留，离子尾恢复连续",
+      "route": "deep-approach:tr1-comet",
+      "build": "bae2c00de1ecf74136339ba1e6201d1b3f319701fdc918cbe3e369aec82ea17a",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1060,
+        696
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "95080a934c083fa5b6cc9f0e43e712797cf27db418303a33622da578ec944f9a"
+  }
+}

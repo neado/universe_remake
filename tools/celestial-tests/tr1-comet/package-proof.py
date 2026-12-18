@@ -24,7 +24,12 @@ for i,f in enumerate(data['frames']):
  fname='frames/'+f['file'];shutil.copyfile(r/f['file'],e/fname)
  with Image.open(e/fname) as im:
   assert im.size==(1060,696);vp=list(im.size); mini=im.convert('RGB').resize((494,324),Image.Resampling.LANCZOS)
- x,y=16+(i%2)*514,97+(i//2)*375;canvas.paste(mini,(x,y)); draw.text((x,y+330),str(i+1).zfill(2)+'  '+f['caption'],font=font,fill='#e6e9e3')
+ x,y=16+(i%2)*514,97+(i//2)*375;canvas.paste(mini,(x,y));line='';rows=[]
+ for char in str(i+1).zfill(2)+'  '+f['caption']:
+  if line and draw.textlength(line+char,font=font)>490: rows.append(line);line=''
+  line+=char
+ rows.append(line)
+ for n,part in enumerate(rows):draw.text((x,y+325+n*22),part,font=font,fill='#e6e9e3')
  frames.append({**entry(fname),'caption':f['caption'],'route':route,'build':build,'origin':'game-capture','captureScope':'viewport','viewport':vp})
 canvas.save(e/'contact-sheet.jpg',quality=91)
 shutil.copyfile(r/'replay.json',e/'replay.json')

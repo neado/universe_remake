@@ -1,0 +1,39 @@
+{
+  "boxXYXYExclusive": [
+    620,
+    260,
+    1045,
+    352
+  ],
+  "reason": "Main canvas center-right downstream plume, below controls and above caption. Same frozen 49% pose/time; excludes the HUD. Control is the same region after toggling back.",
+  "pixelRule": "max |R,G,B difference| > 8 on 8-bit game pixels",
+  "AB": {
+    "meanAbsRGB": 65.037514,
+    "changedPixelsGt8": 32315,
+    "area": 39100
+  },
+  "AArestored": {
+    "meanAbsRGB": 0.864314,
+    "changedPixelsGt8": 1423,
+    "area": 39100
+  },
+  "edgeR": [
+    3.35004,
+    6.15004,
+    3.35004
+  ],
+  "phase": "0.49000",
+  "camera": [
+    -1128.698592,
+    37.646482,
+    854.786434,
+    0.069939,
+    0.930227,
+    0.234818,
+    -0.273214,
+    40
+  ],
+  "WtravelUnits": 3.3879666495533365,
+  "freeFlightPathLengthUnits": 258.5398697153254,
+  "freezeBuild": "bae2c00de1ecf74136339ba1e6201d1b3f319701fdc918cbe3e369aec82ea17a"
+}

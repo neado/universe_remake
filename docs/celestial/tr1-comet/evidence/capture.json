@@ -1,0 +1,3338 @@
+{
+  "route": "deep-approach:tr1-comet",
+  "source": "CDP Page.screencastFrame (Chrome compositor), original presentation timestamps, uninterrupted, audio absent",
+  "action": "Cold selection from real guide. One click on comet name; no second G, scrub, pause or further input until the route ends naturally.",
+  "travelUnits": 258.5398697153254,
+  "dimensions": [
+    1060,
+    696
+  ],
+  "productSha": "0928e73018a59d35a416e2569c65bdf6d28b5f5691b886379022a90843dc2daa",
+  "videoSha": "309269e60daae94c5196c963a4a63f8a85a144071e22651d52b973a5e2821daf",
+  "firstFrameTimestamp": 1797561885.609396,
+  "lastFrameTimestamp": 1797561972.851617,
+  "frameCount": 138,
+  "baseline": {
+    "open": false,
+    "reading": null,
+    "active": false,
+    "ship": [
+      -4.8,
+      -1.35,
+      25.5
+    ]
+  },
+  "naturalExit": {
+    "route": "",
+    "open": false,
+    "reading": null,
+    "active": false,
+    "ship": [
+      -1341.1881764350235,
+      -11.662464789808894,
+      740.0237186663406
+    ]
+  },
+  "telemetry": [
+    {
+      "ms": 576,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1127.7190491757026,
+        -26.316477858003637,
+        810.3970541564632
+      ]
+    },
+    {
+      "ms": 1185,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1128.214915944693,
+        -25.23358027452612,
+        811.1413829179575
+      ]
+    },
+    {
+      "ms": 1790,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1128.752904766939,
+        -24.138591304195728,
+        811.8576148919316
+      ]
+    },
+    {
+      "ms": 2452,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1129.9451362579325,
+        -21.917416632581734,
+        813.20404916855
+      ]
+    },
+    {
+      "ms": 3033,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1130.5946229804372,
+        -20.793406920962482,
+        813.8334047366363
+      ]
+    },
+    {
+      "ms": 3620,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1131.2767172524293,
+        -19.661705938735373,
+        814.4329765512913
+      ]
+    },
+    {
+      "ms": 4213,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1131.9893354410983,
+        -18.523143860288172,
+        815.0023785667764
+      ]
+    },
+    {
+      "ms": 4800,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1133.4983842173185,
+        -16.228441588464108,
+        816.0492337676318
+      ]
+    },
+    {
+      "ms": 5374,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1134.2912182148207,
+        -15.073696485115184,
+        816.5260283048788
+      ]
+    },
+    {
+      "ms": 5941,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1135.1073796222431,
+        -13.914909766350936,
+        816.9713414859098
+      ]
+    },
+    {
+      "ms": 6511,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1136.8036991904335,
+        -11.587825816585,
+        817.7665371801495
+      ]
+    },
+    {
+      "ms": 7078,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1137.6811284912103,
+        -10.420851063028316,
+        818.1160162475642
+      ]
+    },
+    {
+      "ms": 7662,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1138.5764225312546,
+        -9.25249594600507,
+        818.4332129064996
+      ]
+    },
+    {
+      "ms": 8236,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1139.4884691755715,
+        -8.08347122920468,
+        818.7180284379335
+      ]
+    },
+    {
+      "ms": 8812,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1140.4162518405476,
+        -6.914517410303635,
+        818.9704105636366
+      ]
+    },
+    {
+      "ms": 9431,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1142.3154158781886,
+        -4.5799540642100744,
+        819.3779145068963
+      ]
+    },
+    {
+      "ms": 10049,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1143.2852096713293,
+        -3.4160021262013878,
+        819.5331886721469
+      ]
+    },
+    {
+      "ms": 10623,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1144.2675560725804,
+        -2.255438912342971,
+        819.6563388247025
+      ]
+    },
+    {
+      "ms": 12268,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1147.284303137926,
+        1.1964736391206294,
+        819.8355302480526
+      ]
+    },
+    {
+      "ms": 12846,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1148.4133715316343,
+        2.3874301422487605,
+        819.768011648659
+      ]
+    },
+    {
+      "ms": 13419,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1149.4513009683187,
+        3.516059088957263,
+        819.7337696233847
+      ]
+    },
+    {
+      "ms": 14931,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1151.5567000417107,
+        5.743552962951263,
+        819.576183909673
+      ]
+    },
+    {
+      "ms": 15512,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1152.9382147834342,
+        6.997815110101406,
+        819.2413208040829
+      ]
+    },
+    {
+      "ms": 16085,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1154.015678162513,
+        8.07967796293799,
+        819.0876478758006
+      ]
+    },
+    {
+      "ms": 16657,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1155.1022935047422,
+        9.147138357695631,
+        818.9067509512772
+      ]
+    },
+    {
+      "ms": 17251,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1156.1979531670754,
+        10.198961382738709,
+        818.6993770090974
+      ]
+    },
+    {
+      "ms": 17815,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1157.3025730667252,
+        11.233898192724904,
+        818.4662969027794
+      ]
+    },
+    {
+      "ms": 18427,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1158.4160900314753,
+        12.250690761762623,
+        818.2082967241045
+      ]
+    },
+    {
+      "ms": 19022,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1159.5384598150338,
+        13.248077219926312,
+        817.9261687557513
+      ]
+    },
+    {
+      "ms": 19625,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1160.6696557995463,
+        14.224797780229334,
+        817.6207022817143
+      ]
+    },
+    {
+      "ms": 20226,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1161.8096683791296,
+        15.179601229481715,
+        817.2926745490495
+      ]
+    },
+    {
+      "ms": 20820,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1162.958504988447,
+        16.111251917545058,
+        816.9428421851445
+      ]
+    },
+    {
+      "ms": 21410,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1164.1161907109442,
+        17.018537138396145,
+        816.5719333692679
+      ]
+    },
+    {
+      "ms": 22000,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1165.2827693742324,
+        17.90027475663181,
+        816.1806410352274
+      ]
+    },
+    {
+      "ms": 22673,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1166.4583050171861,
+        18.755320898211256,
+        815.7696173444859
+      ]
+    },
+    {
+      "ms": 23247,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1167.6428835961942,
+        19.582577497686653,
+        815.3394696182729
+      ]
+    },
+    {
+      "ms": 25117,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1170.3160254587985,
+        21.247169336099347,
+        814.2098698538324
+      ]
+    },
+    {
+      "ms": 25700,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1171.5294300878315,
+        21.981863563316526,
+        813.723617768089
+      ]
+    },
+    {
+      "ms": 26275,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1171.5294300878315,
+        21.981863563316526,
+        813.723617768089
+      ]
+    },
+    {
+      "ms": 26910,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1172.7524939565249,
+        22.68488511047981,
+        813.2202367031812
+      ]
+    },
+    {
+      "ms": 28631,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1175.3548922395273,
+        24.030863333457688,
+        812.0636215308564
+      ]
+    },
+    {
+      "ms": 29205,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1175.3548922395273,
+        24.030863333457688,
+        812.0636215308564
+      ]
+    },
+    {
+      "ms": 29773,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1177.8735485239945,
+        25.20083487377441,
+        810.9409099175817
+      ]
+    },
+    {
+      "ms": 30337,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1179.1493199918514,
+        25.733896032866863,
+        810.3561153164227
+      ]
+    },
+    {
+      "ms": 30919,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1180.4365265918752,
+        26.231799733850483,
+        809.7560500328433
+      ]
+    },
+    {
+      "ms": 31491,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1181.7355502497549,
+        26.694226389013675,
+        809.1409794503164
+      ]
+    },
+    {
+      "ms": 32060,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1181.7355502497549,
+        26.694226389013675,
+        809.1409794503164
+      ]
+    },
+    {
+      "ms": 32626,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1183.0467907512034,
+        27.120919882423514,
+        808.5111771091256
+      ]
+    },
+    {
+      "ms": 33205,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1184.3706619337531,
+        27.511682271782142,
+        807.8669316777716
+      ]
+    },
+    {
+      "ms": 33787,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1184.3706619337531,
+        27.511682271782142,
+        807.8669316777716
+      ]
+    },
+    {
+      "ms": 34357,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1185.707587520834,
+        27.866368137451687,
+        807.2085532944925
+      ]
+    },
+    {
+      "ms": 34978,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1187.05799669523,
+        28.184878822914882,
+        806.5363791315125
+      ]
+    },
+    {
+      "ms": 35561,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1188.4223195155005,
+        28.467156808530007,
+        805.8507780646455
+      ]
+    },
+    {
+      "ms": 37209,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1191.378305609297,
+        28.948254322872504,
+        804.2908072369759
+      ]
+    },
+    {
+      "ms": 37773,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1192.7878232637918,
+        29.119537707201317,
+        803.566656436145
+      ]
+    },
+    {
+      "ms": 38337,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1192.7878232637918,
+        29.119537707201317,
+        803.566656436145
+      ]
+    },
+    {
+      "ms": 38945,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1194.2129155774028,
+        29.254678752415437,
+        802.8309623533431
+      ]
+    },
+    {
+      "ms": 39512,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1195.6539489428721,
+        29.35376206655335,
+        802.0842887880716
+      ]
+    },
+    {
+      "ms": 40078,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1197.1112656903874,
+        29.41689353588684,
+        801.3272371374478
+      ]
+    },
+    {
+      "ms": 40641,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1198.5851814334483,
+        29.444200590240126,
+        800.5604436081957
+      ]
+    },
+    {
+      "ms": 41215,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1200.0759830797379,
+        29.435833562271526,
+        799.7845754547068
+      ]
+    },
+    {
+      "ms": 41810,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1200.0759830797379,
+        29.435833562271526,
+        799.7845754547068
+      ]
+    },
+    {
+      "ms": 42378,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1201.5839275829358,
+        29.391968075800712,
+        799.0003263104411
+      ]
+    },
+    {
+      "ms": 42951,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1203.1092414995182,
+        29.312808356086492,
+        798.2084106934515
+      ]
+    },
+    {
+      "ms": 43536,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1204.652121400268,
+        29.19859131596259,
+        797.40955778039
+      ]
+    },
+    {
+      "ms": 44124,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1206.2127351689442,
+        29.049591237268125,
+        796.6045045571972
+      ]
+    },
+    {
+      "ms": 44705,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1207.7912242002903,
+        28.866124838396942,
+        795.7939884687438
+      ]
+    },
+    {
+      "ms": 45273,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1207.7912242002903,
+        28.866124838396942,
+        795.7939884687438
+      ]
+    },
+    {
+      "ms": 45867,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1209.3877064861429,
+        28.64855649732862,
+        794.9787397037209
+      ]
+    },
+    {
+      "ms": 46443,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1211.0022805520614,
+        28.39730338639016,
+        794.1594732645954
+      ]
+    },
+    {
+      "ms": 47026,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1211.0022805520614,
+        28.39730338639016,
+        794.1594732645954
+      ]
+    },
+    {
+      "ms": 47633,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1212.6350301780965,
+        28.11284027126434,
+        793.3368809846424
+      ]
+    },
+    {
+      "ms": 48203,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1214.2860298068317,
+        27.79570373317957,
+        792.5116236640413
+      ]
+    },
+    {
+      "ms": 48766,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1214.2860298068317,
+        27.79570373317957,
+        792.5116236640413
+      ]
+    },
+    {
+      "ms": 49337,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1215.9553505108488,
+        27.4464955901973,
+        791.6843235035346
+      ]
+    },
+    {
+      "ms": 49920,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1217.6430663618262,
+        27.065885320994177,
+        790.8555570160589
+      ]
+    },
+    {
+      "ms": 50492,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1219.3492610163632,
+        26.654611331883558,
+        790.0258485927513
+      ]
+    },
+    {
+      "ms": 51054,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1219.3492610163632,
+        26.654611331883558,
+        790.0258485927513
+      ]
+    },
+    {
+      "ms": 51655,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1221.0740343114253,
+        26.213480953750416,
+        789.1956648888055
+      ]
+    },
+    {
+      "ms": 52230,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1222.8175086470878,
+        25.743369108131095,
+        788.3654101760366
+      ]
+    },
+    {
+      "ms": 52839,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1224.579834928014,
+        25.24521563825717,
+        787.5354227823962
+      ]
+    },
+    {
+      "ms": 53421,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1224.579834928014,
+        25.24521563825717,
+        787.5354227823962
+      ]
+    },
+    {
+      "ms": 54021,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1226.3611978393867,
+        24.7200213583671,
+        786.7059727043795
+      ]
+    },
+    {
+      "ms": 54583,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1228.161820248942,
+        24.168842929506628,
+        785.8772604372782
+      ]
+    },
+    {
+      "ms": 55148,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1229.9819665544262,
+        23.59278671883618,
+        785.0494170221817
+      ]
+    },
+    {
+      "ms": 55723,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1229.9819665544262,
+        23.59278671883618,
+        785.0494170221817
+      ]
+    },
+    {
+      "ms": 56309,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1231.8219448346167,
+        22.993001838840055,
+        784.2225052599367
+      ]
+    },
+    {
+      "ms": 56869,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1233.6821077102572,
+        22.37067259005476,
+        783.3965219936684
+      ]
+    },
+    {
+      "ms": 57428,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1233.6821077102572,
+        22.37067259005476,
+        783.3965219936684
+      ]
+    },
+    {
+      "ms": 58006,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1235.562851876253,
+        21.727010544162233,
+        782.571401316105
+      ]
+    },
+    {
+      "ms": 58599,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1237.464616324873,
+        21.063246502807992,
+        781.747018518888
+      ]
+    },
+    {
+      "ms": 59183,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1239.3878793376816,
+        20.3806225518359,
+        780.9231945710401
+      ]
+    },
+    {
+      "ms": 59776,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1239.3878793376816,
+        20.3806225518359,
+        780.9231945710401
+      ]
+    },
+    {
+      "ms": 60365,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1241.3331543775253,
+        19.68038440254697,
+        780.0997008948981
+      ]
+    },
+    {
+      "ms": 60982,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1243.3009850574629,
+        18.963774173920452,
+        779.2762642014198
+      ]
+    },
+    {
+      "ms": 61557,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1245.2919393981222,
+        18.232023726091445,
+        778.4525711529926
+      ]
+    },
+    {
+      "ms": 62131,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1247.3066036064738,
+        17.4863486097509,
+        777.6282726400309
+      ]
+    },
+    {
+      "ms": 62709,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1247.3066036064738,
+        17.4863486097509,
+        777.6282726400309
+      ]
+    },
+    {
+      "ms": 63308,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1249.3455756166486,
+        16.727942652473338,
+        776.8029874859423
+      ]
+    },
+    {
+      "ms": 63900,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1251.4094586273693,
+        15.95797316478506,
+        775.9763054311044
+      ]
+    },
+    {
+      "ms": 64464,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1253.4988548523124,
+        15.177576718789272,
+        775.1477892873335
+      ]
+    },
+    {
+      "ms": 65025,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1253.4988548523124,
+        15.177576718789272,
+        775.1477892873335
+      ]
+    },
+    {
+      "ms": 65641,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1255.6143596714032,
+        14.387855432092863,
+        774.3169761969774
+      ]
+    },
+    {
+      "ms": 66281,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1257.7565563355815,
+        13.589873680296662,
+        773.483377972264
+      ]
+    },
+    {
+      "ms": 66848,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1259.9260113380112,
+        12.784655162055248,
+        772.6464805284102
+      ]
+    },
+    {
+      "ms": 67406,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1262.1232705240948,
+        11.973180250468424,
+        771.8057424563103
+      ]
+    },
+    {
+      "ms": 67978,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1264.3488559736688,
+        11.156383581494634,
+        770.9605928061375
+      ]
+    },
+    {
+      "ms": 68564,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1266.6032636536595,
+        10.335151851984193,
+        770.1104281713125
+      ]
+    },
+    {
+      "ms": 69129,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1266.6032636536595,
+        10.335151851984193,
+        770.1104281713125
+      ]
+    },
+    {
+      "ms": 69715,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1268.8869618097901,
+        9.510321824539378,
+        769.2546091730818
+      ]
+    },
+    {
+      "ms": 70275,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1271.2003900426025,
+        8.68267856157198,
+        768.3924564499246
+      ]
+    },
+    {
+      "ms": 70835,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1273.5439589964565,
+        7.8529539348209845,
+        767.5232462541113
+      ]
+    },
+    {
+      "ms": 71431,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1275.9180505800268,
+        7.021825477796657,
+        766.6462057510593
+      ]
+    },
+    {
+      "ms": 72021,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1278.3230186326198,
+        6.189915666182227,
+        765.760508106908
+      ]
+    },
+    {
+      "ms": 72621,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1280.7591899514796,
+        5.357791724652124,
+        764.8652674371469
+      ]
+    },
+    {
+      "ms": 73213,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1283.226865600114,
+        4.525966067761043,
+        763.959533675201
+      ]
+    },
+    {
+      "ms": 73799,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1285.7263224255519,
+        3.694897487749948,
+        763.0422874055907
+      ]
+    },
+    {
+      "ms": 74362,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1288.257814722234,
+        2.864993203777523,
+        762.1124346922415
+      ]
+    },
+    {
+      "ms": 74950,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1290.8215759910872,
+        2.036611885833551,
+        761.1688019193247
+      ]
+    },
+    {
+      "ms": 75533,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1293.4178207533828,
+        1.2100677631202323,
+        760.2101306499262
+      ]
+    },
+    {
+      "ms": 76117,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1293.4178207533828,
+        1.2100677631202323,
+        760.2101306499262
+      ]
+    },
+    {
+      "ms": 76683,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1296.0467463896136,
+        0.3856359216838712,
+        759.235072497064
+      ]
+    },
+    {
+      "ms": 77269,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1298.7085349833262,
+        -0.43644110981518125,
+        758.2421839920964
+      ]
+    },
+    {
+      "ms": 77847,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1301.403355158261,
+        -1.2559453935476697,
+        757.2299214273941
+      ]
+    },
+    {
+      "ms": 78421,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1304.1313639040322,
+        -2.072674148682136,
+        756.1966356430089
+      ]
+    },
+    {
+      "ms": 79006,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1306.892708390802,
+        -2.8864287695413466,
+        755.1405667209315
+      ]
+    },
+    {
+      "ms": 79575,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1309.6875277769236,
+        -3.697002220214891,
+        754.0598385450494
+      ]
+    },
+    {
+      "ms": 80160,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1312.515955015344,
+        -4.50416473468065,
+        752.9524531799494
+      ]
+    },
+    {
+      "ms": 80765,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1315.3781186647238,
+        -5.307647755541051,
+        751.8162850170249
+      ]
+    },
+    {
+      "ms": 81364,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1318.2741447098717,
+        -6.107126048184334,
+        750.6490746317704
+      ]
+    },
+    {
+      "ms": 81936,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1321.204158393214,
+        -6.902197930823402,
+        749.448422291502
+      ]
+    },
+    {
+      "ms": 82521,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1324.1682860548187,
+        -7.692363564824255,
+        748.2117810479342
+      ]
+    },
+    {
+      "ms": 83104,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1327.166656972927,
+        -8.477001254467606,
+        746.9364493439411
+      ]
+    },
+    {
+      "ms": 83664,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1330.1994051901197,
+        -9.255341711326004,
+        745.6195630584467
+      ]
+    },
+    {
+      "ms": 84240,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1333.2666713021397,
+        -10.026440246380023,
+        744.25808690767
+      ]
+    },
+    {
+      "ms": 84813,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1336.3686041769106,
+        -10.78914686350344,
+        742.8488051150018
+      ]
+    },
+    {
+      "ms": 85377,
+      "route": "deep-approach:tr1-comet",
+      "open": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "active": true,
+      "ship": [
+        -1339.5053625603102,
+        -11.542074241731996,
+        741.3883112556941
+      ]
+    },
+    {
+      "ms": 85941,
+      "route": "",
+      "open": false,
+      "reading": null,
+      "active": false,
+      "ship": [
+        -1341.1881764350235,
+        -11.662464789808894,
+        740.0237186663406
+      ]
+    }
+  ]
+}
