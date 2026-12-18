@@ -71,7 +71,9 @@ export function thrust(R,material,onBed){
    // Bedrock takes over at the join. Emerging faces gradually recover their
    // own relief normal; an irregular horizontal fracture edge remains crisp.
    const exposure=S((h+.00015)/.019);
-   const relief=(id===3?.25:face===0?.54:.78)*exposure;
+   // Small broken ice scatters need their own facet immediately above the bed.
+   // Unlike the large joined rafts, their full relief is only a small fraction of one game unit.
+   const relief=id===3?.45+.15*exposure:(face===0?.54:.78)*exposure;
    const n=bed.lerp(actual,relief).normalize();norm.setXYZ(i,n.x,n.y,n.z);
    fields.push(s.g[0]*(1-.14*exposure),s.g[1]*(1-.33*exposure),s.g[2],face===0?0:.052*exposure);
    deposits.push(...s.d);
