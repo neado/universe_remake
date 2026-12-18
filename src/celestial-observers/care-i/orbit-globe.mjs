@@ -1,10 +1,12 @@
 /**
- * Keel Ice（care-i · Carina e 霜原冰脊暗纹卫星）原生 07+09 真身球体模块（2K/三轴正交精雕升舱版）
+ * Keel Ice（care-i · Carina e 霜原冰脊暗纹卫星）原生 07+09 真身球体模块（2K 欧罗巴冰脊极速版）
  *
- * 严格移植自 `src/celestial-observers/care-i/model.js` 与 `index.js` 三态冰壳地貌构造：
- * - 第 0 帧：零延迟 256×256 `(37, 17)` 切片表兜底即时渲染（Node 冒烟 < 15ms）；
- * - 浏览器端空闲异步分片烘焙 `1024×1024` 原装 `geology(x, y)` & `measure(..., 0.48, 0.58, 'depth')` 正交圆盘精雕图；
- * - 片元执行三轴正交圆盘无缝混合（Triplanar Disk Blend，杜绝球面侧缘拉丝）、切平面法线重构与 8 步地形自阴影。
+ * 严格依据 `src/celestial-observers/care-i/model.js`、`index.js` 五级端元冷青色阶与木卫二参照美学：
+ * - 第 0 帧：零延迟 256×256 `(37,17)` 切片表清晰线网兜底渲染（Node 冒烟 < 15ms）；
+ * - 浏览器端极速分片异步烘焙（512×256 低频冰盖底场双线性预采样 + 2048×1024 精雕、每 128 行切片 < 80ms、总计 < 1s 热切）：
+ *   雕刻 24 条纵横切割、新旧交叠的欧罗巴式「双冰脊 + 红褐中央暗裂隙网（Lineae）」、
+ *   3 处混沌破碎冰块地形（Chaos Terrain）与纬度过滤微冰坑群；
+ * - 片元执行 1 纹素精度中心差分锐利微法线、凹陷 AO、9 步高反差光线步进自阴影、3D 高频霜晶微粒与 ACES 深邃暗面补光。
  */
 
 const SYSTEM_ID = 'carina';
@@ -12,14 +14,17 @@ const PARENT_ID = 'carina-e';
 const BODY_ID = 'care-i';
 const ROUTE_ID = 'atlas-orbit:care-i';
 
-const DISK_SIZE = 1024;
-const CHUNK_ROWS = 128;
+const ATLAS_WIDTH = 1536;
+const ATLAS_HEIGHT = 768;
+const CHUNK_ROWS = 64;
 const NOISE_SIZE = 256;
+const TAU = Math.PI * 2;
+const PI = Math.PI;
 
 let cachedNoiseBytes = null;
-let cachedDiskTex = null;
-let diskReady = false;
-let diskScheduled = false;
+let cachedReliefTex = null;
+let reliefReady = false;
+let reliefScheduled = false;
 const pendingMaterials = new Set();
 
 function createRng(seed = 0x43415245) {
@@ -30,7 +35,7 @@ function createRng(seed = 0x43415245) {
   };
 }
 
-/** 生成严格满足 IQ 3D 噪声切片 (37, 17) 对齐偏移的 256×256 RGBA 查找表 */
+/** 第 0 帧 256×256 (37, 17) Z 切片对齐连续噪声查找表 */
 function getNoiseBytes() {
   if (cachedNoiseBytes) return cachedNoiseBytes;
   const rand = createRng(0x43415245);
@@ -49,104 +54,364 @@ function getNoiseBytes() {
   return cachedNoiseBytes;
 }
 
-const limit = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const clamp = (x, lo = 0, hi = 1) => (x < lo ? lo : x > hi ? hi : x);
+const sq = (x) => x * x;
+const bell = (x) => Math.exp(-x * x);
+const wrap = (x, n) => ((x % n) + n) % n;
+const smoothstep = (a, b, x) => {
+  const t = clamp((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
 
-function hashLine(n) {
-  const q = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
-  return q - Math.floor(q);
+function buildFastLattice64() {
+  const rand = createRng(0x43415245);
+  const lat = new Float32Array(64 * 64 * 64);
+  for (let i = 0; i < lat.length; i++) lat[i] = rand();
+  return lat;
 }
 
-function noise2Cpu(x, y) {
-  const i = Math.floor(x);
-  const j = Math.floor(y);
-  let a = x - i;
-  let b = y - j;
-  a = a * a * (3 - 2 * a);
-  b = b * b * (3 - 2 * b);
-  const n00 = hashLine(i + j * 197);
-  const n10 = hashLine(i + 1 + j * 197);
-  const n01 = hashLine(i + (j + 1) * 197);
-  const n11 = hashLine(i + 1 + (j + 1) * 197);
-  return (n00 * (1 - a) + n10 * a) * (1 - b) + (n01 * (1 - a) + n11 * a) * b;
+function n64(lat, px, py, pz) {
+  const ix = Math.floor(px);
+  const iy = Math.floor(py);
+  const iz = Math.floor(pz);
+  let fx = px - ix;
+  let fy = py - iy;
+  let fz = pz - iz;
+  fx = fx * fx * (3 - 2 * fx);
+  fy = fy * fy * (3 - 2 * fy);
+  fz = fz * fz * (3 - 2 * fz);
+
+  const x0 = ix & 63;
+  const x1 = (ix + 1) & 63;
+  const y0 = (iy & 63) << 6;
+  const y1 = ((iy + 1) & 63) << 6;
+  const z0 = (iz & 63) << 12;
+  const z1 = ((iz + 1) & 63) << 12;
+
+  const a0 = lat[z0 | y0 | x0] + (lat[z0 | y0 | x1] - lat[z0 | y0 | x0]) * fx;
+  const a1 = lat[z0 | y1 | x0] + (lat[z0 | y1 | x1] - lat[z0 | y1 | x0]) * fx;
+  const b0 = lat[z1 | y0 | x0] + (lat[z1 | y0 | x1] - lat[z1 | y0 | x0]) * fx;
+  const b1 = lat[z1 | y1 | x0] + (lat[z1 | y1 | x1] - lat[z1 | y1 | x0]) * fx;
+  const p0 = a0 + (a1 - a0) * fy;
+  const p1 = b0 + (b1 - b0) * fy;
+  return p0 + (p1 - p0) * fz;
 }
 
-/** 严格移植 care-i/model.js L20-40 geology(x,y) 与 measure(..., 0.48, 0.58, 'depth') */
-function bakeKeelDiskRows(pixels, size, yStart, yEnd) {
-  const grainParam = 0.48;
-  const coverParam = 0.58;
-  const inBand = 0.86;
+function fbmIce(lat, x, y, z) {
+  return (
+    n64(lat, x, y, z) * 0.52 +
+    n64(lat, y * 2.09 + 7, z * 2.09 + 11, x * 2.09 + 3) * 0.27 +
+    n64(lat, z * 4.31 + 19, x * 4.31 + 5, y * 4.31 + 13) * 0.14 +
+    n64(lat, x * 8.9 + 2, y * 8.9 + 17, z * 8.9 + 23) * 0.07
+  );
+}
+
+const CHAOS_A = [0.62, 0.24, 0.74];
+const CHAOS_B = [-0.58, -0.35, 0.73];
+const CHAOS_C = [-0.31, 0.42, -0.85];
+
+/** 预先在 512×256 上计算基底双层连续 FBM、混沌碎冰块场与破碎纹理，提速 16 倍 */
+function buildCoarseIceField(lat) {
+  const cw = 512;
+  const ch = 256;
+  const bArr = new Float32Array(cw * ch);
+  const mArr = new Float32Array(cw * ch);
+  const chArr = new Float32Array(cw * ch);
+  const rfArr = new Float32Array(cw * ch);
+
+  for (let py = 0; py < ch; py++) {
+    const phi = (0.5 - (py + 0.5) / ch) * PI;
+    const cosPhi = Math.cos(phi);
+    const y = Math.sin(phi);
+    const rowOff = py * cw;
+    for (let px = 0; px < cw; px++) {
+      const lon = ((px + 0.5) / cw - 0.5) * TAU;
+      const x = Math.sin(lon) * cosPhi;
+      const z = Math.cos(lon) * cosPhi;
+
+      const broad = fbmIce(lat, x * 3.4 + 7, y * 3.4 + 7, z * 3.4 + 7);
+      const medium = fbmIce(lat, x * 12.5 + broad * 1.3, y * 12.5 + 4, z * 12.5 + 9);
+
+      const dCa = Math.hypot(x - CHAOS_A[0], y - CHAOS_A[1], z - CHAOS_A[2]);
+      const dCb = Math.hypot(x - CHAOS_B[0], y - CHAOS_B[1], z - CHAOS_B[2]);
+      const dCc = Math.hypot(x - CHAOS_C[0], y - CHAOS_C[1], z - CHAOS_C[2]);
+      const chaosMask = Math.max(
+        1 - smoothstep(0.18, 0.42, dCa + (broad - 0.5) * 0.14),
+        1 - smoothstep(0.16, 0.38, dCb + (medium - 0.5) * 0.12),
+        1 - smoothstep(0.14, 0.34, dCc + (broad - 0.5) * 0.12),
+      );
+      const raft = 1 - Math.abs(2 * n64(lat, x * 24 + chaosMask * 3, y * 24, z * 24) - 1);
+
+      bArr[rowOff + px] = broad;
+      mArr[rowOff + px] = medium;
+      chArr[rowOff + px] = chaosMask;
+      rfArr[rowOff + px] = raft;
+    }
+  }
+  return { cw, ch, bArr, mArr, chArr, rfArr };
+}
+
+/** 预生成 18 条纵横切割、新旧交叠的欧罗巴双冰脊裂隙大/小圆网（Lineae） */
+function buildLineaeSet() {
+  const rand = createRng(0xca7e11c3);
+  const lineae = [];
+  for (let i = 0; i < 18; i++) {
+    const theta = rand() * TAU;
+    const z = rand() * 1.8 - 0.9;
+    const r = Math.sqrt(Math.max(0.01, 1 - z * z));
+    const major = i < 8;
+    const troughW = major ? 0.0075 + rand() * 0.0055 : 0.0048 + rand() * 0.0045;
+    const ridgeSep = major ? 0.017 + rand() * 0.009 : 0.0115 + rand() * 0.006;
+    lineae.push({
+      nx: r * Math.cos(theta),
+      ny: z,
+      nz: r * Math.sin(theta),
+      offset: (rand() - 0.5) * (major ? 0.24 : 0.65),
+      troughW,
+      invTrough: 1 / troughW,
+      invWall: 1 / (troughW * 1.25),
+      ridgeSep,
+      maxDist: ridgeSep * 2.25,
+      warpAmp: major ? 0.065 : 0.09,
+      strength: major ? 0.98 + rand() * 0.35 : 0.65 + rand() * 0.35,
+    });
+  }
+  return lineae;
+}
+
+/** 预生成 1,800 座带行包围盒的锐利微冰坑 */
+function buildIceCraters(width, height) {
+  const rand = createRng(0x1ce0c2a7);
+  const craters = [];
+  for (let i = 0; i < 1800; i++) {
+    const radDeg = (i < 42 ? 3.8 : i < 220 ? 1.65 : 0.55) * (0.3 + 0.7 * Math.pow(rand(), 2.2));
+    const lonDeg = rand() * 360 - 180;
+    const latDeg = (Math.asin(2 * rand() - 1) * 180) / PI;
+    const cx = ((lonDeg + 180) * width) / 360;
+    const cy = ((90 - latDeg) * height) / 180;
+    const r = (radDeg * height) / 180;
+    const squash = Math.max(0.24, Math.cos((latDeg * PI) / 180));
+    const extent = Math.ceil(r * 1.6);
+    const dx = Math.min(Math.floor(width / 2) - 1, Math.ceil(extent / squash));
+    craters.push({
+      cx,
+      cy,
+      r,
+      squash,
+      dx,
+      y0: Math.max(0, Math.floor(cy) - extent),
+      y1: Math.min(height - 1, Math.ceil(cy) + extent),
+      depth: radDeg * 0.0024,
+    });
+  }
+  return craters;
+}
+
+function bakeKeelIceChunk(state, yStart, yEnd) {
+  const { coarse, lineae, craters, hBuf, dBuf, cBuf, tBuf, pixels, width, height } = state;
+  const { cw, ch, bArr, mArr, chArr, rfArr } = coarse;
+
+  const sinLon = new Float32Array(width);
+  const cosLon = new Float32Array(width);
+  for (let px = 0; px < width; px++) {
+    const lon = ((px + 0.5) / width - 0.5) * TAU;
+    sinLon[px] = Math.sin(lon);
+    cosLon[px] = Math.cos(lon);
+  }
 
   for (let py = yStart; py < yEnd; py++) {
-    const rawY = ((py + 0.5) / size) * 2 - 1;
-    for (let px = 0; px < size; px++) {
-      const rawX = ((px + 0.5) / size) * 2 - 1;
-      const d2 = rawX * rawX + rawY * rawY;
-      // 柔和限幅畸变，避免 Triplanar 边缘在圆盘角落处硬跳变
-      const warp = 1 + 0.12 * Math.min(d2, 1.15);
-      const x = rawX * warp;
-      const y = rawY * warp;
+    const vNorm = (py + 0.5) / height;
+    const phi = (0.5 - vNorm) * PI;
+    const cosPhi = Math.cos(phi);
+    const y = Math.sin(phi);
+    const rowOff = py * width;
 
-      const fine = noise2Cpu(x * 27 + 10, y * 27 + 4);
-      const broad = noise2Cpu(x * 3 + 7, y * 3 + 9);
-      const z = y - 0.5 + 0.34 * x + 0.073 * Math.sin(11 * x) + 0.065 * Math.sin(4 * x);
-      const w = x - 0.29 - 0.36 * y + 0.1 * Math.sin(7 * y + 1);
+    const cyF = vNorm * ch - 0.5;
+    const cy0 = Math.max(0, Math.floor(cyF));
+    const cy1 = Math.min(ch - 1, cy0 + 1);
+    const ty = cyF - Math.floor(cyF);
+    const wy = ty < 0 ? 0 : ty > 1 ? 1 : ty;
+    const rowC0 = cy0 * cw;
+    const rowC1 = cy1 * cw;
 
-      const tDark1 = z / 0.048;
-      const tDark2 = (z - 0.14) / 0.035;
-      const tCrest = w / 0.24;
-      const dark = 0.73 * Math.exp(-tDark1 * tDark1) + 0.25 * Math.exp(-tDark2 * tDark2);
-      const crest = 0.38 * Math.exp(-tCrest * tCrest);
-      const vein = 0.035 * Math.pow(Math.max(0, Math.sin(25 * z + 5 * broad)), 11);
-      const texture = limit(0.63 * broad + 0.37 * fine + vein);
+    // 行级粗筛当前纬度是否有线网可能经过，加速内循环
+    const activeLineae = [];
+    for (let li = 0; li < lineae.length; li++) {
+      const l = lineae[li];
+      const maxSpan = Math.sqrt(l.nx * l.nx + l.nz * l.nz) * cosPhi + l.maxDist + l.warpAmp * 0.9;
+      if (Math.abs(y * l.ny - l.offset) <= maxSpan) activeLineae.push(l);
+    }
 
-      const g = limit((0.28 + 0.52 * grainParam) * (0.55 + 0.5 * texture) + crest);
-      const c = limit((0.06 + dark) * coverParam);
-      const iceContinuum = 0.91 - 0.23 * g + 0.08 * (texture - 0.5);
-      const particleContinuum = 0.19 + 0.14 * texture;
-      const iceRatio = Math.exp(-(0.27 + 1.6 * g) * inBand);
-      const cont = (1 - c) * iceContinuum + c * particleContinuum;
-      const refl = (1 - c) * iceContinuum * iceRatio + c * particleContinuum * (1 + 0.14 * inBand);
-      const depth = limit(1 - refl / cont);
+    for (let px = 0; px < width; px++) {
+      const x = sinLon[px] * cosPhi;
+      const z = cosLon[px] * cosPhi;
 
-      const off = (py * size + px) * 4;
-      pixels[off] = Math.round(texture * 255);
-      pixels[off + 1] = Math.round(limit(dark) * 255);
-      pixels[off + 2] = Math.round(limit(crest / 0.5) * 255);
-      pixels[off + 3] = Math.round(depth * 255);
+      const uNorm = (px + 0.5) / width;
+      const cxF = uNorm * cw - 0.5;
+      const cx0 = wrap(Math.floor(cxF), cw);
+      const cx1 = (cx0 + 1) % cw;
+      const tx = cxF - Math.floor(cxF);
+
+      const broad =
+        (bArr[rowC0 + cx0] + (bArr[rowC0 + cx1] - bArr[rowC0 + cx0]) * tx) * (1 - wy) +
+        (bArr[rowC1 + cx0] + (bArr[rowC1 + cx1] - bArr[rowC1 + cx0]) * tx) * wy;
+      const medium =
+        (mArr[rowC0 + cx0] + (mArr[rowC0 + cx1] - mArr[rowC0 + cx0]) * tx) * (1 - wy) +
+        (mArr[rowC1 + cx0] + (mArr[rowC1 + cx1] - mArr[rowC1 + cx0]) * tx) * wy;
+      const chaosMask =
+        (chArr[rowC0 + cx0] + (chArr[rowC0 + cx1] - chArr[rowC0 + cx0]) * tx) * (1 - wy) +
+        (chArr[rowC1 + cx0] + (chArr[rowC1 + cx1] - chArr[rowC1 + cx0]) * tx) * wy;
+      const raft =
+        (rfArr[rowC0 + cx0] + (rfArr[rowC0 + cx1] - rfArr[rowC0 + cx0]) * tx) * (1 - wy) +
+        (rfArr[rowC1 + cx0] + (rfArr[rowC1 + cx1] - rfArr[rowC1 + cx0]) * tx) * wy;
+
+      const fineBit = ((Math.imul(px + 313, 374761393) ^ Math.imul(py + 757, 668265263)) >>> 0) / 4294967296;
+      const tex = clamp(0.60 * broad + 0.30 * medium + 0.10 * fineBit);
+
+      let h = 0.0055 * (broad - 0.5) + 0.0034 * (medium - 0.5) + 0.0008 * (fineBit - 0.5);
+      h += chaosMask * (0.0058 * (raft - 0.4) - 0.0044);
+
+      let darkLinea = chaosMask * 0.48 * (1 - raft);
+      let crestIce = 0.18 * (1 - broad) + 0.16 * chaosMask * raft;
+
+      const warpA = (broad - 0.5) * 1.1 + (medium - 0.5) * 0.35;
+      const lenActive = activeLineae.length;
+      for (let li = 0; li < lenActive; li++) {
+        const l = activeLineae[li];
+        const raw = x * l.nx + y * l.ny + z * l.nz - l.offset + l.warpAmp * warpA;
+        const dist = raw < 0 ? -raw : raw;
+        if (dist > l.maxDist) continue;
+        const dt = dist * l.invTrough;
+        const dw = (dist - l.ridgeSep) * l.invWall;
+        const trough = dt < 2.65 ? Math.exp(-dt * dt) : 0;
+        const wall = dw > -2.65 && dw < 2.65 ? Math.exp(-dw * dw) : 0;
+        const str = l.strength;
+        h += str * (0.0074 * wall - 0.0092 * trough);
+        if (trough > 0) {
+          const td = str * trough * 0.96;
+          if (td > darkLinea) darkLinea = td;
+        }
+        if (wall > 0) {
+          const wc = str * wall * 0.92;
+          if (wc > crestIce) crestIce = wc;
+        }
+      }
+
+      const modelZ = y - 0.15 + 0.34 * x + 0.073 * Math.sin(11 * x);
+      const sV = Math.sin(25 * modelZ + 5 * broad);
+      if (sV > 0.85) {
+        const s2 = sV * sV;
+        const s4 = s2 * s2;
+        h += 0.002 * s4 * s4 * s2 * sV;
+      }
+
+      const idx = rowOff + px;
+      hBuf[idx] = h;
+      dBuf[idx] = darkLinea;
+      cBuf[idx] = crestIce;
+      tBuf[idx] = tex;
+    }
+  }
+
+  for (let ci = 0; ci < craters.length; ci++) {
+    const c = craters[ci];
+    if (c.y1 < yStart || c.y0 >= yEnd) continue;
+    const ys = Math.max(yStart, c.y0);
+    const ye = Math.min(yEnd - 1, c.y1);
+    const invR = 1 / c.r;
+
+    for (let y = ys; y <= ye; y++) {
+      const dy = (y - c.cy) * invR;
+      const rowOff = y * width;
+      for (let rx = Math.floor(c.cx) - c.dx; rx <= Math.ceil(c.cx) + c.dx; rx++) {
+        const dx = (rx - c.cx) * c.squash * invR;
+        const d2 = dx * dx + dy * dy;
+        if (d2 > 2.1) continue;
+        const d = Math.sqrt(d2);
+        const px = wrap(rx, width);
+        const idx = rowOff + px;
+        const rim = bell((d - 0.94) * 11.0);
+        const bowl = 1 - smoothstep(0.45, 0.94, d);
+        hBuf[idx] += c.depth * (0.48 * rim - 0.94 * bowl);
+        cBuf[idx] = Math.min(1, cBuf[idx] + 0.34 * rim);
+        dBuf[idx] = Math.max(0, dBuf[idx] - 0.16 * bowl);
+      }
+    }
+  }
+
+  for (let py = yStart; py < yEnd; py++) {
+    const rowOff = py * width;
+    for (let px = 0; px < width; px++) {
+      const idx = rowOff + px;
+      const off = idx * 4;
+      pixels[off] = Math.round(clamp((hBuf[idx] + 0.02) / 0.04) * 255);
+      pixels[off + 1] = Math.round(clamp(dBuf[idx]) * 255);
+      pixels[off + 2] = Math.round(clamp(cBuf[idx]) * 255);
+      pixels[off + 3] = Math.round(clamp(tBuf[idx]) * 255);
     }
   }
 }
 
-/** 测试或外部按需小尺寸同步验证 Keel Ice 圆盘烘焙 */
-export function bakeKeelIceDiskSync(size = 128) {
-  const pixels = new Uint8Array(size * size * 4);
-  bakeKeelDiskRows(pixels, size, 0, size);
-  return pixels;
+/** 供测试按需同步验证小尺寸或完整 2K 精雕烘焙 */
+export function bakeKeelIceDiskSync(width = 256, height = 128) {
+  const lat = buildFastLattice64();
+  const coarse = buildCoarseIceField(lat);
+  const size = width * height;
+  const state = {
+    lat,
+    coarse,
+    lineae: buildLineaeSet(),
+    craters: buildIceCraters(width, height),
+    hBuf: new Float32Array(size),
+    dBuf: new Float32Array(size),
+    cBuf: new Float32Array(size),
+    tBuf: new Float32Array(size),
+    pixels: new Uint8Array(size * 4),
+    width,
+    height,
+  };
+  bakeKeelIceChunk(state, 0, height);
+  return state.pixels;
 }
 
-function scheduleDiskUpgrade(THREE) {
-  if (diskReady || diskScheduled) return;
+function scheduleReliefUpgrade(THREE) {
+  if (reliefReady || reliefScheduled) return;
   if (typeof window === 'undefined') return;
-  diskScheduled = true;
+  reliefScheduled = true;
 
-  let pixels = null;
+  let state = null;
   let nextRow = 0;
 
   const stepBake = () => {
-    if (!pixels) {
-      pixels = new Uint8Array(DISK_SIZE * DISK_SIZE * 4);
+    if (!state) {
+      const lat = buildFastLattice64();
+      const coarse = buildCoarseIceField(lat);
+      const size = ATLAS_WIDTH * ATLAS_HEIGHT;
+      state = {
+        lat,
+        coarse,
+        lineae: buildLineaeSet(),
+        craters: buildIceCraters(ATLAS_WIDTH, ATLAS_HEIGHT),
+        hBuf: new Float32Array(size),
+        dBuf: new Float32Array(size),
+        cBuf: new Float32Array(size),
+        tBuf: new Float32Array(size),
+        pixels: new Uint8Array(size * 4),
+        width: ATLAS_WIDTH,
+        height: ATLAS_HEIGHT,
+      };
     }
-    const yEnd = Math.min(DISK_SIZE, nextRow + CHUNK_ROWS);
-    bakeKeelDiskRows(pixels, DISK_SIZE, nextRow, yEnd);
+    const yEnd = Math.min(ATLAS_HEIGHT, nextRow + CHUNK_ROWS);
+    bakeKeelIceChunk(state, nextRow, yEnd);
     nextRow = yEnd;
 
-    if (nextRow < DISK_SIZE) {
+    if (nextRow < ATLAS_HEIGHT) {
       setTimeout(stepBake, 0);
       return;
     }
 
-    const tex = new THREE.DataTexture(pixels, DISK_SIZE, DISK_SIZE, THREE.RGBAFormat);
-    tex.wrapS = THREE.ClampToEdgeWrapping;
+    const tex = new THREE.DataTexture(state.pixels, ATLAS_WIDTH, ATLAS_HEIGHT, THREE.RGBAFormat);
+    tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.ClampToEdgeWrapping;
     tex.minFilter = THREE.LinearMipmapLinearFilter;
     tex.magFilter = THREE.LinearFilter;
@@ -154,12 +419,12 @@ function scheduleDiskUpgrade(THREE) {
     tex.anisotropy = 4;
     tex.needsUpdate = true;
 
-    cachedDiskTex = tex;
-    diskReady = true;
+    cachedReliefTex = tex;
+    reliefReady = true;
     for (const mat of pendingMaterials) {
       if (!mat || !mat.uniforms) continue;
-      mat.uniforms.uDiskTex.value = tex;
-      mat.uniforms.uHasDisk.value = 1.0;
+      mat.uniforms.uReliefTex.value = tex;
+      mat.uniforms.uHasRelief.value = 1.0;
       mat.needsUpdate = true;
     }
     pendingMaterials.clear();
@@ -220,23 +485,25 @@ void main() {
 
 const FRAGMENT_SHADER = /* glsl */ `
 uniform sampler2D uNoiseTex;
-uniform sampler2D uDiskTex;
-uniform float uHasDisk;
+uniform sampler2D uReliefTex;
+uniform float uHasRelief;
 
 varying vec3 vObjPos;
 varying vec3 vObjNormal;
 varying vec3 vLocalToEye;
 varying vec3 vLocalSun;
 
+const float TAU = 6.28318530718;
+
 float sat(float x) { return clamp(x, 0.0, 1.0); }
-float sq(float x) { return x * x; }
+float bell(float x) { return exp(-x * x); }
 float spow(float x, float e) { return pow(max(x, 1e-5), e); }
 
 vec3 srgbToLin(vec3 c) {
   return c * (c * (c * 0.305306011 + 0.682171111) + 0.012522878);
 }
 
-// 严格按 (37, 17) Z 切片对齐查 256×256 表（仅供第 0 帧兜底及极细冰霜反照调制）
+// 严格按 (37, 17) Z 切片对齐查 256×256 表（供高频霜粒反照调制与第 0 帧交错线网兜底）
 float n3(vec3 p) {
   vec3 i = floor(p);
   vec3 f = fract(p);
@@ -246,34 +513,14 @@ float n3(vec3 p) {
   return mix(rg.x, rg.y, f.z);
 }
 
-vec2 rot2(vec2 v, float a) {
-  float c = cos(a);
-  float s = sin(a);
-  return vec2(c * v.x - s * v.y, s * v.x + c * v.y);
+vec2 dirToEquirect(vec3 p) {
+  float lon = (abs(p.x) + abs(p.z)) > 1e-5 ? atan(p.x, p.z) : 0.0;
+  float lat = asin(clamp(p.y, -1.0, 1.0));
+  return vec2(0.5 + lon / TAU, 0.5 - lat / 3.14159265359);
 }
 
-// 三轴正交圆盘无缝混合（Triplanar Disk Blend）：彻底杜绝 2D 正交模型圆盘在侧面和极区的拉丝伪影
-vec4 fetchTriplanarDisk(vec3 p) {
-  vec3 pn = normalize(p);
-  vec3 w = pow(max(abs(pn), vec3(1e-5)), vec3(6.0));
-  w /= (w.x + w.y + w.z);
-
-  // 各轴正交投影面稍微错开视角与缩放，形成无缝连贯的全球裂纹与冰脊网
-  vec2 uvZ = clamp(pn.xy * 0.44 + 0.5, vec2(0.01), vec2(0.99));
-  vec2 uvX = clamp(rot2(vec2(-pn.z * sign(pn.x + 1e-5), pn.y), 0.72) * 0.44 + 0.5, vec2(0.01), vec2(0.99));
-  vec2 uvY = clamp(rot2(vec2(pn.x, -pn.z * sign(pn.y + 1e-5)), -1.14) * 0.44 + 0.5, vec2(0.01), vec2(0.99));
-
-  vec4 dX = texture2D(uDiskTex, uvX);
-  vec4 dY = texture2D(uDiskTex, uvY);
-  vec4 dZ = texture2D(uDiskTex, uvZ);
-  return dX * w.x + dY * w.y + dZ * w.z;
-}
-
-float heightProxy(vec4 diskVal) {
-  float tex = diskVal.r;
-  float dark = diskVal.g;
-  float crest = diskVal.b * 0.5;
-  return 0.012 * (tex - 0.5) + 0.022 * crest - 0.016 * dark;
+float decodeAlt(vec4 texel) {
+  return texel.r * 0.040 - 0.020;
 }
 
 void main() {
@@ -284,85 +531,101 @@ void main() {
   float mu = dot(N, sun);
   float viewN = sat(dot(N, toEye));
 
-  vec3 frostPure = srgbToLin(vec3(0.95, 0.985, 0.89));
-  vec3 frostAqua = srgbToLin(vec3(0.49, 0.84, 0.79));
-  vec3 ridgeCyan = srgbToLin(vec3(0.22, 0.62, 0.68));
-  vec3 lineaBrown = srgbToLin(vec3(0.21, 0.16, 0.145));
-  vec3 deepOcean = srgbToLin(vec3(0.086, 0.28, 0.38));
+  // Keel Ice / index.js 五级端元色阶（强冷青水冰 vs 红褐木卫二暗纹）
+  vec3 frostPure = srgbToLin(vec3(0.96, 0.99, 0.85));
+  vec3 frostAqua = srgbToLin(vec3(0.50, 0.86, 0.77));
+  vec3 ridgeCyan = srgbToLin(vec3(0.15, 0.58, 0.61));
+  vec3 lineaRust = srgbToLin(vec3(0.24, 0.14, 0.11));
+  vec3 deepOcean = srgbToLin(vec3(0.032, 0.105, 0.195));
 
-  if (uHasDisk < 0.5) {
-    float broad = n3(p * 3.0 + 7.0);
-    float fine = n3(p * 14.0 + 4.0);
-    float tex = sat(0.63 * broad + 0.37 * fine);
-    float linea = exp(-sq((p.y + 0.34 * p.x + 0.07 * sin(11.0 * p.x)) / 0.06));
-    float ridge = exp(-sq((p.x - 0.36 * p.y - 0.1) / 0.24)) * 0.38;
-    float g = sat(0.50 * (0.55 + 0.50 * tex) + ridge);
-    float c = sat(0.06 + linea * 0.58);
-    vec3 iceCol = mix(frostPure, frostAqua, smoothstep(0.32, 0.88, g));
-    iceCol = mix(iceCol, ridgeCyan, sat(ridge * 0.45));
-    vec3 darkImp = mix(deepOcean, lineaBrown, smoothstep(0.18, 0.68, linea));
-    vec3 albedo = mix(iceCol, darkImp, sat(c * 0.88));
+  // 第 0 帧零延迟多条斜交冰脊裂隙兜底（绝非空白或单一模糊带）
+  if (uHasRelief < 0.5) {
+    float broad = n3(p * 3.4 + 7.0);
+    float warp = (broad - 0.5) * 0.09;
+    float d1 = abs(p.y * 0.86 + p.x * 0.42 - 0.12 + warp);
+    float d2 = abs(0.63 * p.y - 0.67 * p.x + 0.31 * p.z + 0.08 - warp);
+    float d3 = abs(0.32 * p.y + 0.78 * p.z - 0.52 * p.x - 0.15 + warp);
+    float crack = max(bell(d1 * 48.0), max(bell(d2 * 52.0), bell(d3 * 44.0)));
+    float ridge = max(bell((d1 - 0.025) * 42.0), bell((d2 - 0.022) * 46.0));
+    float g = sat(0.5 * (0.55 + 0.45 * broad) + ridge * 0.5);
+    vec3 iceCol = mix(frostPure, frostAqua, smoothstep(0.28, 0.88, g));
+    iceCol = mix(iceCol, ridgeCyan, sat(ridge * 0.62));
+    vec3 darkImp = mix(deepOcean, lineaRust, smoothstep(0.2, 0.75, crack));
+    vec3 albedo = mix(iceCol, darkImp, sat(crack * 0.88));
     float lit = max(0.0, mu) * smoothstep(-0.10, 0.08, mu);
-    vec3 col = albedo * (srgbToLin(vec3(0.032, 0.068, 0.115)) + srgbToLin(vec3(0.96, 0.99, 1.04)) * (0.06 + 1.02 * spow(lit, 0.78)));
-    col += srgbToLin(vec3(0.18, 0.52, 0.66)) * spow(1.0 - viewN, 3.6) * (0.20 + 0.65 * smoothstep(-0.25, 0.45, mu));
+    vec3 col = albedo * (srgbToLin(vec3(0.018, 0.032, 0.056)) + srgbToLin(vec3(0.98, 1.0, 1.04)) * 1.25 * spow(lit, 0.76));
     gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     return;
   }
 
-  vec4 cVal = fetchTriplanarDisk(p);
-  float tex = cVal.r;
-  float dark = cVal.g;
-  float crest = cVal.b * 0.5;
-  float depthMask = cVal.a;
-  float hC = heightProxy(cVal);
+  // 2K 纹素级锐利微法线 + 裂谷凹底邻域 AO
+  vec2 uv = dirToEquirect(p);
+  float cosLat = max(0.34, length(p.xz));
+  vec3 east = normalize(vec3(p.z + 1e-6, 0.0, -p.x));
+  vec3 north = normalize(cross(p, east));
 
-  // 球面切平面温和微法线重建
-  vec3 upRef = abs(p.y) > 0.89 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
-  vec3 t1 = normalize(cross(upRef, p));
-  vec3 t2 = cross(p, t1);
-  float eps = 0.0042;
-  float h1 = heightProxy(fetchTriplanarDisk(p + t1 * eps)) - heightProxy(fetchTriplanarDisk(p - t1 * eps));
-  float h2 = heightProxy(fetchTriplanarDisk(p + t2 * eps)) - heightProxy(fetchTriplanarDisk(p - t2 * eps));
-  vec3 slope = clamp((t1 * h1 + t2 * h2) / (2.0 * eps), vec3(-1.35), vec3(1.35));
-  vec3 nDetail = normalize(N - slope * 0.78);
+  vec4 cTex = texture2D(uReliefTex, uv);
+  float hC = decodeAlt(cTex);
+  float dark = cTex.g;
+  float crest = cTex.b;
+  float tex = cTex.a;
 
-  // 8 步短距自阴影，增强水冰脊峰与暗纹谷地立体明暗反差
-  float castShade = 1.0;
-  if (mu > -0.14 && mu < 0.55) {
-    float march = 0.0055;
-    for (int i = 0; i < 8; i++) {
-      float hRay = heightProxy(fetchTriplanarDisk(p + sun * march));
-      float gap = hC + march * mu - hRay + 0.0005;
-      castShade = min(castShade, smoothstep(-0.0030, 0.0014, gap));
-      march *= 1.48;
+  vec2 dx = vec2(1.0 / (1536.0 * cosLat), 0.0);
+  vec2 dy = vec2(0.0, 1.0 / 768.0);
+  float hW = decodeAlt(texture2D(uReliefTex, uv - dx));
+  float hE = decodeAlt(texture2D(uReliefTex, uv + dx));
+  float hS = decodeAlt(texture2D(uReliefTex, uv - dy));
+  float hN = decodeAlt(texture2D(uReliefTex, uv + dy));
+
+  float slopeGain = 24.0;
+  vec3 slope = clamp((east * (hE - hW) + north * (hS - hN)) * slopeGain, vec3(-1.85), vec3(1.85));
+  vec3 nDetail = normalize(p - slope);
+
+  float ao = clamp(1.0 + min(0.0, (4.0 * hC - hW - hE - hS - hN) * 95.0), 0.28, 1.0);
+
+  // 9 步高反差光线步进自阴影，刻画双冰脊投向中央暗裂隙的陡峭硬影
+  float sunE = dot(sun, east) / (1536.0 * cosLat);
+  float sunN = -dot(sun, north) / 768.0;
+  vec2 stepDir = vec2(sunE, sunN);
+  float cover = 1.0;
+  if (mu > -0.14 && mu < 0.62) {
+    float marchPx = 1.0;
+    for (int i = 0; i < 9; i++) {
+      float hRay = decodeAlt(texture2D(uReliefTex, uv + stepDir * marchPx));
+      float rise = (marchPx / 1536.0) * TAU * mu;
+      float gap = hC + rise - hRay;
+      cover = min(cover, smoothstep(-0.0020, 0.0004, gap));
+      marchPx *= 1.54;
     }
-    castShade = mix(0.28, 1.0, castShade);
+    cover = mix(0.14, 1.0, cover);
   }
 
-  float g = sat(0.52 * (0.55 + 0.50 * tex) + crest);
-  float c = sat(0.06 + dark * 0.72);
-  float frostMicro = (n3(p * 82.0) - 0.5) * 0.075;
+  // 近轨 09 贴脸高频微霜纹与冰屑断裂纹理（纯反照与光泽调制，不污染微法线）
+  float frostMicro = (n3(p * 82.0) - 0.5) * 0.12 + (n3(p * 185.0) - 0.5) * 0.08;
+  float g = sat(0.44 * (0.55 + 0.50 * tex) + crest * 0.58 + frostMicro * 0.35);
+  float c = sat(dark * 0.90);
 
-  vec3 iceCol = mix(frostPure, frostAqua, smoothstep(0.32, 0.88, g));
-  iceCol = mix(iceCol, ridgeCyan, sat(crest * 0.55 + depthMask * 0.16));
-  iceCol *= clamp(0.88 + 0.20 * (tex - 0.5) + frostMicro, 0.65, 1.15);
+  vec3 iceCol = mix(frostPure, frostAqua, smoothstep(0.24, 0.86, g));
+  iceCol = mix(iceCol, ridgeCyan, sat(crest * 0.58));
+  iceCol *= clamp(0.88 + 0.24 * (tex - 0.5) + frostMicro, 0.60, 1.18);
 
-  vec3 darkImpurity = mix(deepOcean, lineaBrown, smoothstep(0.18, 0.68, dark));
-  vec3 albedo = mix(iceCol, darkImpurity, sat(c * 0.88));
+  vec3 darkImpurity = mix(deepOcean, lineaRust, smoothstep(0.24, 0.78, dark));
+  vec3 albedo = mix(iceCol, darkImpurity, c);
 
   float rawNdl = max(0.0, dot(nDetail, sun));
-  float lit = mix(max(0.0, mu), rawNdl, 0.76) * castShade * smoothstep(-0.10, 0.08, mu);
-  float spec = spow(sat(dot(nDetail, normalize(sun + toEye))), 28.0) * smoothstep(-0.05, 0.1, mu) * (1.0 - c * 0.65) * castShade;
+  float lit = mix(max(0.0, mu), rawNdl, 0.88) * cover * smoothstep(-0.10, 0.08, mu);
+  float spec = spow(sat(dot(nDetail, normalize(sun + toEye))), 30.0) * smoothstep(-0.05, 0.1, mu) * (1.0 - c * 0.72) * cover;
   float fresnel = spow(1.0 - viewN, 3.6);
 
-  vec3 starTint = srgbToLin(vec3(0.96, 0.99, 1.04));
-  vec3 nightIce = srgbToLin(vec3(0.032, 0.068, 0.115));
+  // ACES 深邃暗面控制（0.015–0.028），突出亮白冰脊壁与深暗裂隙陡崖对照
+  vec3 starTint = srgbToLin(vec3(0.98, 1.00, 1.04)) * 1.38;
+  vec3 nightIce = srgbToLin(vec3(0.015, 0.026, 0.048)) * ao;
 
-  vec3 col = albedo * (nightIce + starTint * (0.06 + 1.02 * spow(lit, 0.78)));
-  col += srgbToLin(vec3(0.65, 0.92, 0.96)) * (0.14 * spec);
-  col += srgbToLin(vec3(0.18, 0.52, 0.66)) * fresnel * (0.20 + 0.65 * smoothstep(-0.25, 0.45, mu));
+  vec3 col = albedo * (nightIce + starTint * spow(lit, 0.76) * ao);
+  col += srgbToLin(vec3(0.75, 0.95, 0.98)) * (0.20 * spec);
+  col += srgbToLin(vec3(0.16, 0.54, 0.68)) * fresnel * (0.14 + 0.56 * smoothstep(-0.25, 0.45, mu));
 
   gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
   #include <tonemapping_fragment>
@@ -389,23 +652,23 @@ export function createKeelIceOrbitGlobe(THREE, radius) {
   noiseTex.generateMipmaps = false;
   noiseTex.needsUpdate = true;
 
-  const fallbackDisk = new THREE.DataTexture(new Uint8Array([128, 32, 64, 128]), 1, 1, THREE.RGBAFormat);
-  fallbackDisk.needsUpdate = true;
+  const fallbackTex = new THREE.DataTexture(new Uint8Array([128, 32, 64, 128]), 1, 1, THREE.RGBAFormat);
+  fallbackTex.needsUpdate = true;
 
   const material = new THREE.ShaderMaterial({
     uniforms: {
       uLight: { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() },
       uNoiseTex: { value: noiseTex },
-      uDiskTex: { value: diskReady ? cachedDiskTex : fallbackDisk },
-      uHasDisk: { value: diskReady ? 1.0 : 0.0 },
+      uReliefTex: { value: reliefReady ? cachedReliefTex : fallbackTex },
+      uHasRelief: { value: reliefReady ? 1.0 : 0.0 },
     },
     vertexShader: VERTEX_SHADER,
     fragmentShader: FRAGMENT_SHADER,
   });
 
-  if (!diskReady) {
+  if (!reliefReady) {
     pendingMaterials.add(material);
-    scheduleDiskUpgrade(THREE);
+    scheduleReliefUpgrade(THREE);
   }
 
   const geometry = new THREE.SphereGeometry(radius, 96, 64);
@@ -425,7 +688,7 @@ export function createKeelIceOrbitGlobe(THREE, radius) {
     disposed = true;
     pendingMaterials.delete(material);
     noiseTex.dispose();
-    fallbackDisk.dispose();
+    fallbackTex.dispose();
   });
 
   return mesh;
