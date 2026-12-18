@@ -1,0 +1,63 @@
+diff --git a/src/explore/native-six-flight.js b/src/explore/native-six-flight.js
+--- a/src/explore/native-six-flight.js
++++ b/src/explore/native-six-flight.js
+@@ -3,6 +3,7 @@
+ import {createNativeEffect as orionMoon} from '../celestial-observers/ori-moon/native.mjs';
+ import {createNativeEffect as orionComet} from '../celestial-observers/ori-comet/native.mjs';
+ import {createNativeEffect as velaFilaments} from '../celestial-observers/vela-belt/native.mjs';
++import {createNativeEffect as keplerFragments} from '../celestial-observers/kep-belt/native.mjs';
+ import {createNativeEffect as packIce} from '../celestial-observers/ori-ice/native.mjs';
+ import { createNativeEffect as escapeWake } from '../celestial-observers/bet-hotjup/native.mjs';
+ import { createNativeEffect as orionJet } from '../celestial-observers/ori-gas/native.mjs';
+@@ -34,6 +35,7 @@
+   ['bin-comet',['cygnus-binary',binaryComet,'双星尘帘分光',null]],
+   ['arr-moon',['arrakis-dune',arrMoonRelief,'新鲜抛射纹 / 风化表面',null]],
+   ['kep-icegiant', ['kepler-oceanica', oceanicaArc, '窄环弧掩光对照', null]],
++  ['kep-belt', ['kepler-oceanica', keplerFragments, '碰撞碎片扇 · 岩块与细屑', null, {defaultOnEntry: true}]],
+   ['bin-icegiant', ['cygnus-binary', iceGiant, '双星照明对照', iceGiantStudy]],
+   ['ori-belt', ['ancient-gate', orionBelt, '冰岩反照率对照', beltStudy]],
+   ['arr-lava', ['arrakis-dune', lavaWorld, '短波热辐射对照', lavaStudy]],
+diff --git a/src/explore/cinematic-dives.js b/src/explore/cinematic-dives.js
+--- a/src/explore/cinematic-dives.js
++++ b/src/explore/cinematic-dives.js
+@@ -2,6 +2,7 @@
+ import {cometFlight as orionCometFlight} from '../celestial-observers/ori-comet/camera.mjs';
+ import {fractureTrack} from '../celestial-observers/ori-ice/trajectory.mjs';
+ import { sampleOceanicaPose } from '../celestial-observers/kep-gas-moon/native.mjs';
++import { flightPose as sampleKeplerFragments } from '../celestial-observers/kep-belt/native.mjs';
+ import {exact as isDarkDeposit, pose as darkDepositPose} from '../celestial-observers/dys-ice/model.js';
+ import {exact as isCryoVeil, pose as cryoVeilPose, PARENT as CRYO_VEIL_PARENT} from '../celestial-observers/dys-gas-moon/model.js';
+ import { exact as isDustFan, pose as sampleDustFan } from '../celestial-observers/dys-belt/model.js';
+@@ -614,6 +615,10 @@
+  * @param {object} ctx 上下文 { wonders, starPos, systemId, THREE }
+  */
+ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
++  if (ctx.systemId === 'kepler-oceanica' && spec?.id === 'kep-belt') {
++    const pose = sampleKeplerFragments(spec, uRaw, ctx);
++    if (pose) return pose;
++  }
+   if (ctx.systemId === 'ancient-gate' && spec?.id === 'ori-comet') return orionCometFlight(spec,uRaw,ctx);
+   if (ctx.systemId === 'ancient-gate' && spec?.id === 'ori-moon') {
+     const pass=basinPass(spec,uRaw,ctx); if(pass)return pass;
+diff --git a/src/explore/explore-scene.js b/src/explore/explore-scene.js
+--- a/src/explore/explore-scene.js
++++ b/src/explore/explore-scene.js
+@@ -131,6 +131,7 @@
+ import { attachTwinTransit } from '../celestial-observers/bin-belt/art.js';
+ import { attachOuterShape } from '../celestial-observers/bh-outer-belt/art.js';
+ import { attachBeltSurvey } from '../celestial-observers/imp-belt/art.js';
++import { attachFamily as attachKeplerFragments } from '../celestial-observers/kep-belt/native.mjs';
+ import { exact as isAshIsland, META as ASH_ISLAND_META, TAG as ASH_ISLAND_TAG } from '../celestial-observers/bin-lava/model.js';
+ import { buildAshIsland } from '../celestial-observers/bin-lava/globe.js';
+ import { exact as isHephaistos } from '../celestial-observers/imp-inner-lava/model.js';
+@@ -4536,6 +4537,10 @@
+     beltDustRing.visible = false;
+     group.add(beltDustRing);
+     group.userData.rockInst = inst;
++    if (this.currentSystemId === 'kepler-oceanica' && w.id === 'kep-belt') {
++      const field = attachKeplerFragments(this.currentSystemId, w, group);
++      if (field) this.planetAtmoDisposables.push(field);
++    }
+     if (isDustFan(this.currentSystemId,w)) this.planetAtmoDisposables.push(...attachDustFan(THREE,group,inst));
+     if (isTwinTransit(this.currentSystemId,w)) this.planetAtmoDisposables.push(...attachTwinTransit(THREE,group,inst));
+     if(isOuterShape(this.currentSystemId,w))this.planetAtmoDisposables.push(...attachOuterShape(THREE,group,inst,w));
