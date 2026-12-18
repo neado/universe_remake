@@ -1,0 +1,7 @@
+// Coordinator-owned files: use ONLY in a clean, isolated pinned replay checkout.
+import {readFileSync,writeFileSync} from 'node:fs';import {createHash} from 'node:crypto';
+const edits=[
+ ['native-six-flight.js','ba936e7807e7f0aa024730659e8da6a1029e6fb00fca2388a027f23b7a8f6577',"import {createNativeEffect as redStriae} from '../celestial-observers/bet-comet/native.mjs';", 'const targets = new Map([',"\n  ['bet-comet',['betelgeuse-supergiant',redStriae,'红冕彗星尘纹粒径分选',null,{defaultOnEntry:true}]],"],
+ ['explore-scene.js','87e81b712b7d96bdd63e1acdefcc57cc9451d298eb9263976bdc31f27cf3896a',"import {drawHeldStriae} from '../celestial-observers/bet-comet/hold.mjs';",'if (this._webglContextLost ||',' drawHeldStriae(this) ||'],
+ ['cinematic-dives.js','927296ebb7c010dfa45725080673044c22a986ade2ca2ac0c69a4c3a61c6bc79',"import {cometFlight as redCometFlight} from '../celestial-observers/bet-comet/camera.mjs';","  if (ctx.systemId === 'ancient-gate' && spec?.id === 'ori-comet') return orionCometFlight(spec,uRaw,ctx);","\n  if(ctx.systemId==='betelgeuse-supergiant'&&spec?.id==='bet-comet')return redCometFlight(spec,uRaw,ctx);"]];
+const writes=edits.map(([p,sha,imp,needle,add])=>{const f='src/explore/'+p,s=readFileSync(f,'utf8');if(createHash('sha256').update(s).digest('hex')!==sha||s.split(needle).length!==2)throw Error('Refuse to patch another baseline: '+p);return [f,imp+'\n'+s.replace(needle,needle+add)];});for(const [p,s] of writes)writeFileSync(p,s);
