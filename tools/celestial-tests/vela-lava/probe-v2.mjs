@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
+import {existsSync} from 'node:fs';
 // Player controls drive navigation, the scene status API and HUD telemetry are read-only.
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve,basename } from 'node:path';
@@ -16,6 +17,9 @@ const buildRoot=resolve(process.argv[2] || process.cwd());
 const saveRoot=resolve(process.argv[3] || 'native-flight-captures');
 
 const issues=[];
+// Cooperative cancellation for queued captures of this output only, before Chromium
+// starts. Never affects another user's process, lock, browser or output.
+if(existsSync(resolve(saveRoot,'.cancel-pending'))){console.log('Cancelled queued capture for this output');process.exit(0)}
 const b = await launch();
 async function run(id) {
  const [sys, suggestedNeighbor, phases]=cases[id];

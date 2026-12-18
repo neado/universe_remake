@@ -4,35 +4,53 @@ import {relief} from './terrain.mjs';
 const active=new WeakMap();
 const vert=`
 attribute vec4 plate;
+attribute vec3 geologicNormalFresh,geologicNormalCold;
+varying vec3 litNormal;
 varying vec4 field;
 varying vec3 axis,worldN,eye;
 uniform float ageMode;
 void main(){
  field=plate;axis=normalize(position);
  vec4 wp=modelMatrix*vec4(position*(1.+plate.z+ageMode*plate.w),1.);
+ litNormal=mat3(modelMatrix)*mix(geologicNormalFresh,geologicNormalCold,ageMode);
  worldN=wp.xyz-(modelMatrix*vec4(0.,0.,0.,1.)).xyz; eye=cameraPosition-wp.xyz;
  gl_Position=projectionMatrix*viewMatrix*wp;
 }`;
 const frag=`
 varying vec4 field;
-varying vec3 axis,worldN,eye;
+varying vec3 axis,worldN,eye,litNormal;
 uniform float ageMode;
 uniform vec3 sun;
 float hash(vec3 p){ p=fract(p*.1031);p+=dot(p,p.zyx+33.33);return fract((p.x+p.y)*p.z); }
 float noise3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+// Continuous fragment shoreline. Mesh vertices still carry *actual* valley relief
+// and quenched lid displacement; the optical edge is not tessellation-limited.
+float windowed(float l,float a,float b){return smoothstep(a,a+.16,l)*(1.-smoothstep(b-.18,b,l));}
+float reach(float d,float w){return w>.0005?abs(d)/w:12.;}
+float coast(vec3 p) {
+ float l=atan(p.z,p.x),a=asin(clamp(p.y,-1.,1.));
+ float spine=.21*l+.11*sin(3.*l+.4)+.045*sin(10.*l-.6)+.014*sin(26.*l);
+ float v=a-spine;
+ float w=(.031+.046*exp(-(l-.08)*(l-.08)/.036)+.027*exp(-(l+.54)*(l+.54)/.075)+.009*sin(21.*l+.4))*windowed(l,-1.44,1.17);
+ float b=a-(.19-.31*l+.059*sin(6.4*l));
+ float c=a-(spine-.39*(l+.57)-.042*sin((l+.57)*13.));
+ float d=min(reach(v,w),min(reach(b,.018*windowed(l,-.79,.46)*(.74+.26*sin(13.*l))),reach(c,.014*windowed(l,-.65,-.03))));
+ float ey=(v-.014);return d+1.634*max(0.,1.-(l-.08)*(l-.08)/.0095-ey*ey/.00035);
+}
 void main(){
  vec3 p=normalize(axis),L=normalize(sun);
  float local=noise3(p*29.),coarse=noise3(p*8.2),fine=noise3(p*109.);
  float pits=noise3(p*230.);
- float d=field.x+(.5-local)*.45+(.5-fine)*.17;
+ float deep=field.x<7. ? coast(p) : field.x;
+ float d=deep+(.5-local)*.52+(.5-fine)*.21+(.5-pits)*.07;
  float threshold=(.96*mix(1.,.21,ageMode));
  float width=clamp(fwidth(d),.025,.35);
  float lava=1.-smoothstep(threshold-width,threshold+width,d);
  float shelf=exp(-2.8*abs(d-1.45));
- vec3 N=normalize(cross(dFdx(worldN),dFdy(worldN)));
+ vec3 N=normalize(litNormal);
  float ridge=noise3(p*55.+vec3(0.,0.,coarse*4.))*.7+.3*fine;
  vec3 perturb=dFdx(ridge)*normalize(dFdx(worldN)+vec3(.00001))+dFdy(ridge)*normalize(dFdy(worldN)+vec3(.00001));
- N=normalize(N-2.1*perturb);
+ N=normalize(N-.35*perturb);
  float light=max(.0,dot(N,L)),glint=pow(max(0.,dot(N,normalize(L+normalize(eye)))),21.);
  float facies=smoothstep(.27,.75,coarse+.19*(local-.5));
  vec3 rock=mix(vec3(.052,.044,.054),vec3(.218,.136,.099),facies);
@@ -44,8 +62,8 @@ void main(){
  float depth=clamp((threshold-d)/max(.12,threshold),0.,1.);
  float braid=noise3(vec3(23.*p.z,81.*p.y,71.*p.x)+2.4*local);
  vec3 melt=mix(vec3(.55,.035,.007),vec3(2.85,.72,.064),smoothstep(.17,.9,.49*depth+.51*braid));
- float rubble=smoothstep(.58,.82,.66*local+.34*fine);
- melt=mix(melt,vec3(.22,.028,.012),.84*rubble);
+ float rubble=smoothstep(.52,.68,.44*local+.19*fine+.37*braid);
+ melt=mix(melt,vec3(.13,.023,.009),.92*rubble);
  rock+=vec3(.35,.031,.004)*exp(-6.*max(.0,d-threshold))*(.5+.5*local);
  gl_FragColor=vec4(mix(rock,melt,lava),1.);
  #include <tonemapping_fragment>
@@ -63,6 +81,21 @@ export function createNativeEffect({body,id,radius,systemId,route}={}) {
  // actual attribute passed to the vertex shader, not a separate physical model.
  let bench=0;const axis=new Vector3(.866,.17,.47).normalize();let score=-1e9;
  for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).normalize();const t=v.dot(axis)-.2*att[i*4];if(t>score){score=t;bench=i}}
+ // Build the two lifted physical surfaces and their smooth area-weighted
+ // normals once. Interpolating those normals avoids visible triangle lighting
+ // seams at grazing angles without flattening the scarps or changing exposure.
+ for (const [mode,name] of [[0,'geologicNormalFresh'],[1,'geologicNormalCold']]){
+   const tmp=ge.clone(),coords=tmp.attributes.position;
+   for(let i=0;i<coords.count;i++){v.fromBufferAttribute(pos,i).multiplyScalar(1+att[4*i+2]+mode*att[4*i+3]);coords.setXYZ(i,v.x,v.y,v.z);}
+   tmp.computeVertexNormals();
+   const normals=tmp.attributes.normal;const stride=257, vv=new Vector3(),other=new Vector3();
+   for(let row=0;row<=144;row++){const i=row*stride;
+     if(row===0||row===144){for(let k=0;k<stride;k++)normals.setXYZ(i+k,0,row===0?1:-1,0)}
+     else {vv.fromBufferAttribute(normals,i).add(other.fromBufferAttribute(normals,i+stride-1)).normalize();
+       normals.setXYZ(i,vv.x,vv.y,vv.z);normals.setXYZ(i+stride-1,vv.x,vv.y,vv.z);}
+   }
+   ge.setAttribute(name,normals.clone());tmp.dispose();
+ }
  ge.setAttribute('plate',new Float32BufferAttribute(att,4));ge.computeBoundingSphere();ge.boundingSphere.radius*=1.09;
  const mat=new ShaderMaterial({uniforms:{sun:{value:body.userData.sunDir||new Vector3(1,1,1).normalize()},ageMode:{value:0}},vertexShader:vert,fragmentShader:frag});
  mat.name='Vela: quench-front basalt terraces';const surface=new Mesh(ge,mat);surface.name='Vela: exposed melt and insulating lid';body.add(surface);
