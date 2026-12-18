@@ -55,6 +55,8 @@ void main(){
   float ambientOcclusion=1.-(.28*depth+.12*g.z)*(1.-.72*fill);
   vec3 lit=ice*(vec3(.074,.095,.106)*ambientOcclusion+max(0.,l)*vec3(1.12,1.04,.90));
   lit+=vec3(.18,.24,.24)*pow(max(dot(N,normalize(L+V)),0.),44.)*(.18+.48*ridge)*(1.-.75*fill);
+  // Bounded contact attenuation; zero away from protruding overhangs.
+  lit*=1.-g.w*(1.-fill*.75);
   gl_FragColor=vec4(lit,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -81,7 +83,7 @@ export function createNativeEffect({body,id,radius,systemId,route:entry}={}) {
   for(let i=0;i<positions.count;i++){
     const x=positions.getX(i), y=positions.getY(i), z=positions.getZ(i);
     const s=surface(x,y,z);
-    field.set([s.crest,s.floor,s.apron,s.stria],i*4);deposits.set([s.fan,s.old],i*2);
+    field.set([s.crest,s.floor,s.apron,0],i*4);deposits.set([s.fan,s.old],i*2);
     for(let m=0;m<2;m++){
       const r=radius*(1+s.exposed+m*s.snow);
       states[m].set([r*x,r*y,r*z],i*3);
@@ -103,7 +105,32 @@ export function createNativeEffect({body,id,radius,systemId,route:entry}={}) {
     normalStates[m]=n.array.slice();
   }
   const mat=new ShaderMaterial({name:'Argent paired ridges',uniforms:{sun:{value:light},covered:{value:0}},vertexShader:vs,fragmentShader:fs});
-  const shell=new Mesh(geom,mat);const plates=thrust(radius,light);shell.add(plates);
+  // Query the same triangles actually drawn by the bed. Keep strata, weathering
+  // coordinates and normals in phase at the contact instead of painting the
+  // added geometry with a second palette. The original survey is unchanged.
+  const inverse=(v,knots)=>warp(v,knots.map(([t,x])=>[x,t]));
+  function onBed(u,latitude){
+    const a=(1-inverse(u,lonKnots))*W;
+    // Near this one junction lat+spine(u)*cos(lat)^4 is monotone.
+    let v=latitude-spine(u);for(let k=0;k<4;k++)v=latitude-spine(u)*Math.cos(v)**4;
+    const b=(1-inverse(v,latKnots))*H,col=Math.floor(a),row=Math.floor(b),x=a-col,y=b-row;
+    const tl=col+row*(W+1),tr=tl+1,bl=tl+W+1,br=bl+1;
+    const corners=x>=y?[[tl,1-x],[tr,x-y],[br,y]]:[[tl,1-y],[bl,y-x],[br,x]];
+    const sample=(values,n)=>Array.from({length:n},(_,j)=>corners.reduce((s,[i,w])=>s+values[i*n+j]*w,0));
+    return {n:sample(normalStates[0],3),g:sample(field,4),d:sample(deposits,2)};
+  }
+  const shell=new Mesh(geom,mat);const plates=thrust(radius,mat,onBed);shell.add(plates);
+  // Soft finite contact belts on the host underneath the lowest exposed lips.
+  // Measured anchors follow the real contour; not a screen-aligned dark halo.
+  const anchors=plates.userData.contactAnchors, ca=geom.getAttribute('geology');
+  for(let row=0;row<=H;row++)for(let col=0;col<=W;col++){
+    const i=row*(W+1)+col,u=warp(1-col/W,lonKnots);if(u<.70||u>.95)continue;
+    const lat=warp(1-row/H,latKnots),v=lat+spine(u)*Math.cos(lat)**4;if(v<-.08||v>.21)continue;
+    let ao=0;for(const [au,av,weight] of anchors){const d2=(u-au)**2+(v-av)**2;
+      if(d2<.00015)ao=Math.max(ao,weight*Math.exp(-d2/.000022));}
+    ca.setW(i,ao);
+  }
+  ca.needsUpdate=true;
   shell.name='arr-ice:double-ridge-sheet';let disposed=false,mode=0,draws=0,drawnMode=null;
   function setMode(m){
     if(disposed||!(m===0||m===1))return false;
@@ -129,6 +156,6 @@ export function createNativeEffect({body,id,radius,systemId,route:entry}={}) {
         sampleVertex:i,sampleRadius:Number(Math.hypot(positions.getX(i),positions.getY(i),positions.getZ(i)).toFixed(6)),
         frostUniform:mat.uniforms.covered.value};
     },
-    dispose(){if(!disposed){disposed=true;owners.delete(planet);for(const [o,visible] of overlays)o.visible=visible;plates.removeFromParent();plates.geometry.dispose();plates.material.dispose();shell.removeFromParent();geom.dispose();mat.dispose();}}
+    dispose(){if(!disposed){disposed=true;owners.delete(planet);for(const [o,visible] of overlays)o.visible=visible;plates.removeFromParent();plates.geometry.dispose();shell.removeFromParent();geom.dispose();mat.dispose();}}
   };
 }

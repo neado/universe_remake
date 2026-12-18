@@ -51,3 +51,16 @@ test('three bonded plates and localized debris stay at their original terminal; 
  assert(u>.70&&u<.93&&lat>-.07&&lat<.20&&v.length()>14&&v.length()<15.5);}
  const arr=attr.array.slice();fx.toggle();assert.deepEqual(attr.array,arr);fx.dispose();assert(!mesh.parent);
 });
+test('bed and bonded roots share the lighting/frost material; contact shade is local',()=>{
+ const h=host(),fx=createNativeEffect(h),p=h.body.getObjectByName('arr-ice:imbricated-toe'),bed=p.parent;
+ assert.equal(p.material,bed.material);assert.notEqual(bed.material,h.body.userData.planetBody.material);
+ const geo=bed.geometry.attributes.geology,gt=p.geometry.attributes.geology,ns=p.geometry.attributes.normal;
+ let count=0,peak=0;for(let i=0;i<geo.count;i++){const x=geo.getW(i);count+=x>.001;peak=Math.max(x,peak);}
+ assert(count>10&&count<geo.count*.01);assert(peak>.07&&peak<=.131);
+ for(let i=0;i<ns.count;i+=17){
+   assert(Math.abs(Math.hypot(ns.getX(i),ns.getY(i),ns.getZ(i))-1)<.001);
+   assert(gt.getW(i)>=0&&gt.getW(i)<.06);
+ }
+ fx.toggle();assert.equal(p.material.uniforms.covered.value,1);
+ let disposed=0;p.material.addEventListener('dispose',()=>disposed++);fx.dispose();assert.equal(disposed,1);
+});
