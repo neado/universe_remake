@@ -123,6 +123,32 @@ for j in range(0,H,32):
             opacity=bright*np.exp(-e*e*1.6)*envelope**1.1
             small[near]+=opacity*(1-small[near])
         veil[mask]+=wall[mask]*small
+    # Local wall entrainment in the same atlas coordinates as the weather.
+    # Irregular circulation knots roll the veil; gaps expose the lower deck
+    # and some thin lee wisps descend into that deck.
+    wx,wy=vdx.copy(),vdy.copy()
+    for cx,cy,sx,sy,spin in [(-.80,.65,.34,.42,-1.32),(-.21,1.16,.28,.28,1.61),
+        (.28,1.55,.30,.34,1.24),(.73,1.24,.36,.26,-1.47),
+        (1.29,.68,.28,.33,1.3),(-.55,-.88,.42,.30,-1.13),
+        (1.19,-.43,.34,.30,.83),(-1.42,.31,.36,.28,1.51)]:
+        u=(wx-cx)/sx;v=(wy-cy)/sy;ang=spin*np.exp(-(u*u+v*v)*.84)
+        cs,sn=np.cos(ang),np.sin(ang)
+        wx+=sx*(cs*u-sn*v-u);wy+=sy*(sn*u+cs*v-v)
+    roll=noise(wx*5.6+19,wy*6.7+37,0)
+    mass=noise(wx*5.8+2.8*roll,wy*8.3+.71*roll+27,3)
+    whorl=noise(wx*11.4+2.4*mass+3.3*roll,wy*15.1+2*mass+12,2)
+    wisps=noise(wx*13.2+5*mass,wy*23.+5*mass+3.6*roll,4)
+    breath=.68*mass+.61*roll+.29*whorl
+    breaks=sig(-.195,.205,breath+.09*wisps)
+    shade=.30+.70*sig(-.32,.19,whorl+.43*roll)
+    extent=sig(.38,.72,rad)*(1-sig(1.93,2.48,rad))
+    # Preserve the receiving (baked) jet deck with minor lee-side entrainment.
+    daughter=sig(-.35,.22,mass+.57*roll-.41*whorl)*sig(-.16,.27,wisps-.29*whorl)
+    leak=veil*(1-breaks)*shade
+    low+=extent*(.076*daughter*leak+.029*whorl*sig(.12,.62,veil))
+    high=veil*(.022+.978*breaks)
+    extra=.243*daughter*sig(.09,.40,veil)*sig(.0,.33,whorl+.81*roll)*breaks
+    veil=mix(veil,np.clip(high+extra,0,1),extent)
     # A transverse (Cartesian tangent-plane) cap chart: both coordinates
     # converge smoothly at the pole. Several offset circulation pockets
     # interact; no longitude is involved anywhere inside the cap.
