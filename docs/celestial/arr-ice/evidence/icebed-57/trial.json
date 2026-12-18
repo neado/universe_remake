@@ -1,0 +1,751 @@
+{
+  "sourceCommit": "924b0d1de1a81a6f6a467593b2e3a0e91a40d68500b8485120fdcc0fcb54a5b0",
+  "build": "0169ee0b850c3cb3d3d910d7d021998a22f31979f3552aa7922795502f7c4438",
+  "products": {
+    "atlas-drift.html": {
+      "file": "frozen/atlas-drift.html",
+      "sha256": "9256d02afaa2ab55af771c818f38d0cb86b005c7db849fb64b37556a494fc8bc"
+    },
+    "explore/atlas-explore.html": {
+      "file": "frozen/explore/atlas-explore.html",
+      "sha256": "ea3db54b2ef7713383d6d880258e1f5d548ad61c483a62d4f39987bd585c13d0"
+    }
+  },
+  "scope": "isolated native game with exact registry overlay",
+  "trial": {
+    "browser": "138.0.7204.0",
+    "fonts": [
+      {
+        "familyName": "DejaVu Math TeX Gyre (Fontations)",
+        "postScriptName": "DejaVuMathTeXGyre-Regular",
+        "isCustomFont": false,
+        "glyphCount": 20
+      },
+      {
+        "familyName": "Noto Sans CJK SC (Fontations)",
+        "postScriptName": "NotoSansCJKsc-Regular",
+        "isCustomFont": false,
+        "glyphCount": 8
+      }
+    ],
+    "id": "arr-ice",
+    "sys": "arrakis-dune",
+    "entry": {
+      "route": "deep-approach:arr-ice",
+      "mode": "0",
+      "active": "compare",
+      "camera": null,
+      "measured": {
+        "id": "arr-ice",
+        "mode": 0,
+        "label": "远轨冰原 · 裸露双脊 / Exposed ridges",
+        "channel": "main-renderer",
+        "vertexCount": 86299,
+        "draws": 10,
+        "drawnMode": 0,
+        "sampleVertex": 45700,
+        "sampleRadius": 14.121361,
+        "frostUniform": 0
+      },
+      "status": "远轨冰原 · 裸露双脊 / Exposed ridges"
+    },
+    "plainEntry": {
+      "route": "deep-approach:arr-ice",
+      "mode": "0",
+      "active": "explore-canvas",
+      "camera": null,
+      "measured": {
+        "id": "arr-ice",
+        "mode": 0,
+        "label": "远轨冰原 · 裸露双脊 / Exposed ridges",
+        "channel": "main-renderer",
+        "vertexCount": 86299,
+        "draws": 1,
+        "drawnMode": 0,
+        "sampleVertex": 45700,
+        "sampleRadius": 14.121361,
+        "frostUniform": 0
+      },
+      "status": "远轨冰原 · 裸露双脊 / Exposed ridges"
+    },
+    "buttonExit": {
+      "route": "",
+      "mode": "",
+      "phase": "0.08946",
+      "active": "explore-canvas",
+      "camera": null,
+      "measured": null,
+      "status": "hidden"
+    },
+    "frames": [
+      {
+        "phase": 8,
+        "before": {
+          "route": "deep-approach:arr-ice",
+          "mode": "0",
+          "phase": "0.08000",
+          "active": "scrub",
+          "camera": [
+            -1056.255509,
+            30.75779,
+            2704.794355,
+            -0.054747,
+            0.907869,
+            0.130464,
+            0.394659,
+            40
+          ],
+          "measured": {
+            "id": "arr-ice",
+            "mode": 0,
+            "label": "远轨冰原 · 裸露双脊 / Exposed ridges",
+            "channel": "main-renderer",
+            "vertexCount": 86299,
+            "draws": 19,
+            "drawnMode": 0,
+            "sampleVertex": 45700,
+            "sampleRadius": 14.121361,
+            "frostUniform": 0
+          },
+          "status": "远轨冰原 · 裸露双脊 / Exposed ridges"
+        },
+        "after": {
+          "route": "deep-approach:arr-ice",
+          "mode": "1",
+          "phase": "0.08000",
+          "active": "compare",
+          "camera": [
+            -1056.255509,
+            30.75779,
+            2704.794355,
+            -0.054747,
+            0.907869,
+            0.130464,
+            0.394659,
+            40
+          ],
+          "measured": {
+            "id": "arr-ice",
+            "mode": 1,
+            "label": "远轨冰原 · 霜层填沟 / Frost infill",
+            "channel": "main-renderer",
+            "vertexCount": 86299,
+            "draws": 30,
+            "drawnMode": 1,
+            "sampleVertex": 45700,
+            "sampleRadius": 14.453906,
+            "frostUniform": 1
+          },
+          "status": "远轨冰原 · 霜层填沟 / Frost infill"
+        },
+        "restore": {
+          "route": "deep-approach:arr-ice",
+          "mode": "0",
+          "phase": "0.08000",
+          "active": "compare",
+          "camera": [
+            -1056.255509,
+            30.75779,
+            2704.794355,
+            -0.054747,
+            0.907869,
+            0.130464,
+            0.394659,
+            40
+          ],
+          "measured": {
+            "id": "arr-ice",
+            "mode": 0,
+            "label": "远轨冰原 · 裸露双脊 / Exposed ridges",
+            "channel": "main-renderer",
+            "vertexCount": 86299,
+            "draws": 40,
+            "drawnMode": 0,
+            "sampleVertex": 45700,
+            "sampleRadius": 14.121361,
+            "frostUniform": 0
+          },
+          "status": "远轨冰原 · 裸露双脊 / Exposed ridges"
+        },
+        "flightA": {
+          "position": [
+            -1066.383749205228,
+            23.117669034524862,
+            2719.6875523869307
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "flightB": {
+          "position": [
+            -1066.383749205228,
+            23.117669034524862,
+            2719.6875523869307
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "phase": 32,
+        "before": {
+          "route": "deep-approach:arr-ice",
+          "mode": "0",
+          "phase": "0.32000",
+          "active": "scrub",
+          "camera": [
+            -1071.925495,
+            24.902808,
+            2718.28255,
+            -0.042184,
+            0.910937,
+            0.146285,
+            0.383424,
+            40
+          ],
+          "measured": {
+            "id": "arr-ice",
+            "mode": 0,
+            "label": "远轨冰原 · 裸露双脊 / Exposed ridges",
+            "channel": "main-renderer",
+            "vertexCount": 86299,
+            "draws": 60,
+            "drawnMode": 0,
+            "sampleVertex": 45700,
+            "sampleRadius": 14.121361,
+            "frostUniform": 0
+          },
+          "status": "远轨冰原 · 裸露双脊 / Exposed ridges"
+        },
+        "after": {
+          "route": "deep-approach:arr-ice",
+          "mode": "1",
+          "phase": "0.32000",
+          "active": "compare",
+          "camera": [
+            -1071.925495,
+            24.902808,
+            2718.28255,
+            -0.042184,
+            0.910937,
+            0.146285,
+            0.383424,
+            40
+          ],
+          "measured": {
+            "id": "arr-ice",
+            "mode": 1,
+            "label": "远轨冰原 · 霜层填沟 / Frost infill",
+            "channel": "main-renderer",
+            "vertexCount": 86299,
+            "draws": 70,
+            "drawnMode": 1,
+            "sampleVertex": 45700,
+            "sampleRadius": 14.453906,
+            "frostUniform": 1
+          },
+          "status": "远轨冰原 · 霜层填沟 / Frost infill"
+        },
+        "restore": {
+          "route": "deep-approach:arr-ice",
+          "mode": "0",
+          "phase": "0.32000",
+          "active": "compare",
+          "camera": [
+            -1071.925495,
+            24.902808,
+            2718.28255,
+            -0.042184,
+            0.910937,
+            0.146285,
+            0.383424,
+            40
+          ],
+          "measured": {
+            "id": "arr-ice",
+            "mode": 0,
+            "label": "远轨冰原 · 裸露双脊 / Exposed ridges",
+            "channel": "main-renderer",
+            "vertexCount": 86299,
+            "draws": 81,
+            "drawnMode": 0,
+            "sampleVertex": 45700,
+            "sampleRadius": 14.121361,
+            "frostUniform": 0
+          },
+          "status": "远轨冰原 · 裸露双脊 / Exposed ridges"
+        },
+        "flightA": {
+          "position": [
+            -1079.3138394339946,
+            17.833696704897235,
+            2730.858221867286
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "flightB": {
+          "position": [
+            -1079.3138394339946,
+            17.833696704897235,
+            2730.858221867286
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "phase": 59,
+        "before": {
+          "route": "deep-approach:arr-ice",
+          "mode": "0",
+          "phase": "0.59000",
+          "active": "scrub",
+          "camera": [
+            -1084.890877,
+            20.476032,
+            2728.464245,
+            0.321616,
+            0.901799,
+            0.270321,
+            0.101236,
+            40
+          ],
+          "measured": {
+            "id": "arr-ice",
+            "mode": 0,
+            "label": "远轨冰原 · 裸露双脊 / Exposed ridges",
+            "channel": "main-renderer",
+            "vertexCount": 86299,
+            "draws": 98,
+            "drawnMode": 0,
+            "sampleVertex": 45700,
+            "sampleRadius": 14.121361,
+            "frostUniform": 0
+          },
+          "status": "远轨冰原 · 裸露双脊 / Exposed ridges"
+        },
+        "after": {
+          "route": "deep-approach:arr-ice",
+          "mode": "1",
+          "phase": "0.59000",
+          "active": "compare",
+          "camera": [
+            -1084.890877,
+            20.476032,
+            2728.464245,
+            0.321616,
+            0.901799,
+            0.270321,
+            0.101236,
+            40
+          ],
+          "measured": {
+            "id": "arr-ice",
+            "mode": 1,
+            "label": "远轨冰原 · 霜层填沟 / Frost infill",
+            "channel": "main-renderer",
+            "vertexCount": 86299,
+            "draws": 109,
+            "drawnMode": 1,
+            "sampleVertex": 45700,
+            "sampleRadius": 14.453906,
+            "frostUniform": 1
+          },
+          "status": "远轨冰原 · 霜层填沟 / Frost infill"
+        },
+        "restore": {
+          "route": "deep-approach:arr-ice",
+          "mode": "0",
+          "phase": "0.59000",
+          "active": "compare",
+          "camera": [
+            -1084.890877,
+            20.476032,
+            2728.464245,
+            0.321616,
+            0.901799,
+            0.270321,
+            0.101236,
+            40
+          ],
+          "measured": {
+            "id": "arr-ice",
+            "mode": 0,
+            "label": "远轨冰原 · 裸露双脊 / Exposed ridges",
+            "channel": "main-renderer",
+            "vertexCount": 86299,
+            "draws": 119,
+            "drawnMode": 0,
+            "sampleVertex": 45700,
+            "sampleRadius": 14.121361,
+            "frostUniform": 0
+          },
+          "status": "远轨冰原 · 裸露双脊 / Exposed ridges"
+        },
+        "flightA": {
+          "position": [
+            -1084.4233629794776,
+            11.798924979715633,
+            2734.518576957964
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "flightB": {
+          "position": [
+            -1084.4233629794776,
+            11.798924979715633,
+            2734.518576957964
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "phase": 86,
+        "before": {
+          "route": "deep-approach:arr-ice",
+          "mode": "0",
+          "phase": "0.86000",
+          "active": "scrub",
+          "camera": [
+            -1086.261434,
+            20.449239,
+            2728.602333,
+            0.561898,
+            0.779988,
+            0.275155,
+            0.013395,
+            40
+          ],
+          "measured": {
+            "id": "arr-ice",
+            "mode": 0,
+            "label": "远轨冰原 · 裸露双脊 / Exposed ridges",
+            "channel": "main-renderer",
+            "vertexCount": 86299,
+            "draws": 137,
+            "drawnMode": 0,
+            "sampleVertex": 45700,
+            "sampleRadius": 14.121361,
+            "frostUniform": 0
+          },
+          "status": "远轨冰原 · 裸露双脊 / Exposed ridges"
+        },
+        "after": {
+          "route": "deep-approach:arr-ice",
+          "mode": "1",
+          "phase": "0.86000",
+          "active": "compare",
+          "camera": [
+            -1086.261434,
+            20.449239,
+            2728.602333,
+            0.561898,
+            0.779988,
+            0.275155,
+            0.013395,
+            40
+          ],
+          "measured": {
+            "id": "arr-ice",
+            "mode": 1,
+            "label": "远轨冰原 · 霜层填沟 / Frost infill",
+            "channel": "main-renderer",
+            "vertexCount": 86299,
+            "draws": 151,
+            "drawnMode": 1,
+            "sampleVertex": 45700,
+            "sampleRadius": 14.453906,
+            "frostUniform": 1
+          },
+          "status": "远轨冰原 · 霜层填沟 / Frost infill"
+        },
+        "restore": {
+          "route": "deep-approach:arr-ice",
+          "mode": "0",
+          "phase": "0.86000",
+          "active": "compare",
+          "camera": [
+            -1086.261434,
+            20.449239,
+            2728.602333,
+            0.561898,
+            0.779988,
+            0.275155,
+            0.013395,
+            40
+          ],
+          "measured": {
+            "id": "arr-ice",
+            "mode": 0,
+            "label": "远轨冰原 · 裸露双脊 / Exposed ridges",
+            "channel": "main-renderer",
+            "vertexCount": 86299,
+            "draws": 162,
+            "drawnMode": 0,
+            "sampleVertex": 45700,
+            "sampleRadius": 14.121361,
+            "frostUniform": 0
+          },
+          "status": "远轨冰原 · 裸露双脊 / Exposed ridges"
+        },
+        "flightA": {
+          "position": [
+            -1086.5574247223428,
+            11.42277421194067,
+            2733.246301950945
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "flightB": {
+          "position": [
+            -1086.5574247223428,
+            11.42277421194067,
+            2733.246301950945
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "reset": {
+      "route": "deep-approach:arr-ice",
+      "mode": "0",
+      "phase": "0.86000",
+      "active": "compare",
+      "camera": [
+        -1086.261434,
+        20.449239,
+        2728.602333,
+        0.561898,
+        0.779988,
+        0.275155,
+        0.013395,
+        40
+      ],
+      "measured": {
+        "id": "arr-ice",
+        "mode": 0,
+        "label": "远轨冰原 · 裸露双脊 / Exposed ridges",
+        "channel": "main-renderer",
+        "vertexCount": 86299,
+        "draws": 176,
+        "drawnMode": 0,
+        "sampleVertex": 45700,
+        "sampleRadius": 14.121361,
+        "frostUniform": 0
+      },
+      "status": "远轨冰原 · 裸露双脊 / Exposed ridges"
+    },
+    "flight0": {
+      "sys": "arrakis-dune",
+      "id": "arr-ice",
+      "active": true,
+      "flight": {
+        "position": [
+          -1183.4705727537305,
+          10.297908361741353,
+          2695.969431366548
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cam": "cruise"
+    },
+    "flight1": {
+      "sys": "arrakis-dune",
+      "id": "arr-ice",
+      "active": true,
+      "flight": {
+        "position": [
+          -1184.3853330722175,
+          10.322335259673839,
+          2695.554395301547
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cam": "cruise"
+    },
+    "manual0": {
+      "sys": "arrakis-dune",
+      "id": "arr-ice",
+      "active": false,
+      "flight": {
+        "position": [
+          -1185.2924409955176,
+          10.311721995458264,
+          2695.1888031421463
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cam": "chase"
+    },
+    "manual1": {
+      "sys": "arrakis-dune",
+      "id": null,
+      "active": false,
+      "flight": {
+        "position": [
+          -1187.3209036255084,
+          10.028862161487558,
+          2694.9930343779183
+        ],
+        "velocity": [
+          -1.5713592246838837,
+          -1.9160301926469894,
+          3.9268435603927117
+        ]
+      },
+      "cam": "chase"
+    },
+    "manualKey": "w",
+    "exit": {
+      "route": "",
+      "mode": "",
+      "phase": "0.86803",
+      "active": "explore-canvas",
+      "camera": null,
+      "measured": null,
+      "status": "hidden"
+    },
+    "neighbor": "arr-toxic",
+    "nonTarget": {
+      "route": "",
+      "mode": "",
+      "phase": "0.86803",
+      "active": "",
+      "camera": null,
+      "measured": null,
+      "status": "hidden"
+    },
+    "errors": []
+  },
+  "measurements": {
+    "8": {
+      "roi": [
+        560,
+        330,
+        872,
+        490
+      ],
+      "area": 49920,
+      "exposedY": 172.2669,
+      "coveredY": 186.2494,
+      "deltaY": 13.9825,
+      "rgbMae": 14.3167,
+      "restoredMae": 0.0,
+      "pixelDeltaOver8": 15520,
+      "maxRestored": 0,
+      "exposedRgbSHA256": "c97e1de118212620a99ae1ff30a479c410b108736777bd0ffaabad79ff213716",
+      "frostRgbSHA256": "f63df588bbf96de1dba61410e2fce67324f435b96e317948827e8cecd94c67ed"
+    },
+    "32": {
+      "roi": [
+        560,
+        330,
+        872,
+        490
+      ],
+      "area": 49920,
+      "exposedY": 158.6088,
+      "coveredY": 182.5948,
+      "deltaY": 23.9859,
+      "rgbMae": 24.3619,
+      "restoredMae": 0.0,
+      "pixelDeltaOver8": 20678,
+      "maxRestored": 0,
+      "exposedRgbSHA256": "0e2777f9dd5f9a6e53cf9ca20dce612b88916e7f3c239f8fd101c7839e3b6030",
+      "frostRgbSHA256": "aa71e2b041c788672ff1e66d6257abed76e2ffe8680260023e9d8c028bfb640b"
+    },
+    "59": {
+      "roi": [
+        560,
+        330,
+        872,
+        490
+      ],
+      "area": 49920,
+      "exposedY": 143.3775,
+      "coveredY": 182.1411,
+      "deltaY": 38.7636,
+      "rgbMae": 39.7087,
+      "restoredMae": 0.0,
+      "pixelDeltaOver8": 46995,
+      "maxRestored": 0,
+      "exposedRgbSHA256": "903890b2e9ac722c67a7ab0cbeb1e4ea85d3929967b5a3bfb2993f2245c67652",
+      "frostRgbSHA256": "49b88f42649751a3e1dd5ae65987a3c0212aa20243c6bf8cba745a9205f32a8f"
+    },
+    "86": {
+      "roi": [
+        560,
+        330,
+        872,
+        490
+      ],
+      "area": 49920,
+      "exposedY": 149.503,
+      "coveredY": 167.6408,
+      "deltaY": 18.1378,
+      "rgbMae": 18.9012,
+      "restoredMae": 0.0,
+      "pixelDeltaOver8": 33921,
+      "maxRestored": 0,
+      "exposedRgbSHA256": "6e535a45ed43e8881334a77387b0ace9ef2d4da27fba710aa6bd333182fb3cb3",
+      "frostRgbSHA256": "4b69c0e14685dae3ea40e6d5112309cff449680a3676e6ea2b0430b4d2c83291"
+    }
+  },
+  "restoreControls": {
+    "file": "restore-controls.zip",
+    "sha256": "37d14e8998f9e6f8c56a690d7ac4a0198ae322bfdefbee662f7d1520ae297955"
+  },
+  "realMeshDepth": {
+    "file": "depth.json",
+    "sha256": "7c7b73b22e965c6c12b2e59933382100ee5a654c114aa8aab9af3809ff00f5be"
+  },
+  "commonCameraComparison": {
+    "file": "comparison.json",
+    "sha256": "07f4277f3c4708dd9843107702d7ab97a2750efe125b3afa90112e704dbe85f4"
+  },
+  "handsOff": {
+    "file": "flight/sequence.json",
+    "sha256": "40a8e164a4ac24d97670d72bbcf71708c152bcd952e8613b2af628c9a3578195"
+  }
+}

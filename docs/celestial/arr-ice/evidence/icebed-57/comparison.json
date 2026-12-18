@@ -1,0 +1,218 @@
+{
+  "v4": "e9e7955fd0a5c9c13ff9b3da93719eba955109d4499fed7b97678c2ce00b3fa0",
+  "host": "08f7e4d6abbb940791de9918ec9b167d4281fa9134572dcd223a593295a1f98f",
+  "v4Products": {
+    "atlas-drift.html": "9256d02afaa2ab55af771c818f38d0cb86b005c7db849fb64b37556a494fc8bc",
+    "explore/atlas-explore.html": "a9d550f361a0922b0c3c7d45479c02e7866d57f1ef31ac6319127a786fedd28c"
+  },
+  "pairs": [
+    {
+      "phase": 8,
+      "old": {
+        "file": "comparison/08-v4.png",
+        "sha256": "fe0c1f499fbd5d42e2be801cc5181966a92a0c0c73dceaa0d8b28112f21f71a4"
+      },
+      "new": {
+        "file": "08-a.png",
+        "sha256": "7f41293d9d126b86a912a97845bd220e8248eea17b0b0a4980df4d6d517a1c7b"
+      },
+      "oldCamera": [
+        -1057.106257,
+        30.747954,
+        2704.483771,
+        -0.054747,
+        0.907869,
+        0.130464,
+        0.394659,
+        40
+      ],
+      "newCamera": [
+        -1056.255509,
+        30.75779,
+        2704.794355,
+        -0.054747,
+        0.907869,
+        0.130464,
+        0.394659,
+        40
+      ],
+      "worldShift": 0.9057214403201597,
+      "capROI": [
+        497,
+        439,
+        531,
+        473
+      ],
+      "capRgbMae": 20.241926182237602,
+      "pixelsOver12": 742
+    },
+    {
+      "phase": 32,
+      "old": {
+        "file": "comparison/32-v4.png",
+        "sha256": "075a87d0fced71108624cd866641855f775bca280985332d5c85b55f0519adce"
+      },
+      "new": {
+        "file": "32-a.png",
+        "sha256": "a65a3d3711be35b4a268309ce72fd55e8016a61dce47309466a4bdcc59364427"
+      },
+      "oldCamera": [
+        -1070.93888,
+        24.914216,
+        2718.643062,
+        -0.042184,
+        0.910937,
+        0.146285,
+        0.383424,
+        40
+      ],
+      "newCamera": [
+        -1071.925495,
+        24.902808,
+        2718.28255,
+        -0.042184,
+        0.910937,
+        0.146285,
+        0.383424,
+        40
+      ],
+      "worldShift": 1.0504799868789507,
+      "capROI": [
+        425,
+        446,
+        491,
+        512
+      ],
+      "capRgbMae": 19.54981634527089,
+      "pixelsOver12": 2799
+    },
+    {
+      "phase": 59,
+      "old": {
+        "file": "comparison/59-v4.png",
+        "sha256": "1e070c08d747610125159f2eaee51267c15f62106002779dadc65c0af19b5f08"
+      },
+      "new": {
+        "file": "59-a.png",
+        "sha256": "7ab067cf1c22bce0b27641891a366dd2c68d567bb5c59cfd8fdac518981b7254"
+      },
+      "oldCamera": [
+        -1082.067291,
+        20.508682,
+        2729.496928,
+        0.321616,
+        0.901799,
+        0.270321,
+        0.101236,
+        40
+      ],
+      "newCamera": [
+        -1084.890877,
+        20.476032,
+        2728.464245,
+        0.321616,
+        0.901799,
+        0.270321,
+        0.101236,
+        40
+      ],
+      "worldShift": 3.0066822413392273,
+      "capROI": [
+        248,
+        275,
+        388,
+        415
+      ],
+      "capRgbMae": 18.715663265306123,
+      "pixelsOver12": 16205,
+      "contactPairs": {
+        "file": "comparison/contact-59.json",
+        "sha256": "16f1ae7bd9e4afb6556657f4719d15ecb7101040a475c3e1a39dec603d852c72"
+      },
+      "count": 1640,
+      "v4Jump": {
+        "meanRGBJump": 86.84247967479675,
+        "medianRGBJump": 86.0,
+        "p90": 138.33333333333334
+      },
+      "v5Jump": {
+        "meanRGBJump": 6.480487804878049,
+        "medianRGBJump": 4.333333333333333,
+        "p90": 12.700000000000045
+      }
+    },
+    {
+      "phase": 86,
+      "old": {
+        "file": "comparison/86-v4.png",
+        "sha256": "2a38c2d35eb46f3b7a87172b9dd6266da45dc1169f9fff59b67080a2f08d021c"
+      },
+      "new": {
+        "file": "86-a.png",
+        "sha256": "a81c5cddac865e41250ae2a8779852a657548bc2423069726d76b60a9ff14ceb"
+      },
+      "oldCamera": [
+        -1081.601271,
+        20.503131,
+        2730.308259,
+        0.561898,
+        0.779988,
+        0.275155,
+        0.013395,
+        40
+      ],
+      "newCamera": [
+        -1086.261434,
+        20.449239,
+        2728.602333,
+        0.561898,
+        0.779988,
+        0.275155,
+        0.013395,
+        40
+      ],
+      "worldShift": 4.962882937538363,
+      "capROI": [
+        292,
+        280,
+        432,
+        420
+      ],
+      "capRgbMae": 20.22294217687075,
+      "pixelsOver12": 17570,
+      "contactPairs": {
+        "file": "comparison/contact-86.json",
+        "sha256": "4625ef785678c0bf5a0c89baf01e595f773400b922ad8c99553b9bc8b5f0071f"
+      },
+      "count": 1862,
+      "v4Jump": {
+        "meanRGBJump": 84.28714643752238,
+        "medianRGBJump": 85.0,
+        "p90": 139.0
+      },
+      "v5Jump": {
+        "meanRGBJump": 6.639634801288937,
+        "medianRGBJump": 4.333333333333333,
+        "p90": 13.333333333333334
+      }
+    }
+  ],
+  "film": {
+    "seconds": 59.3973388671875,
+    "frames": 134,
+    "autoExit": true,
+    "noHUD": true
+  },
+  "v4Timing": {
+    "preset": "high",
+    "intervals": 105,
+    "medianMs": 383.3000000000029,
+    "p95Ms": 450.0
+  },
+  "v5Timing": {
+    "preset": "high",
+    "intervals": 104,
+    "medianMs": 400.0,
+    "p95Ms": 480.81000000000193
+  }
+}
