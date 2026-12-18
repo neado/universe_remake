@@ -19,3 +19,7 @@
 10. [Reopened control: departure-side surface](frames/10-depart.png)
 11. [W returns to piloted flight](frames/11-manual.png)
 12. [Neighbor route: moon surface hook absent](frames/12-neighbor.png)
+
+**连续飞越**：从指南选中开始一直录到自动结束，不开 G。按收到的顺序封装 132 帧，全程 71.26 秒；原始时间戳有一次逆序，故用逐帧接收时间；同一毫秒到达的连续帧在容器中相隔 1 毫秒，原顺序、帧数与总时长不变。详细记录见时间清单。不剪接、不插帧，软件绘制帧率不代表玩家显卡性能。[逐帧原始校验和／时间](flyby-timing.json)与[路线状态](flyby-states.json)。原图核视显示 `断带霜盐·辐照下的盐冰微光`、`开始实景观测 [G]`、`返回飞行并接管 [Esc]`；中英与按键均可读，Fontconfig 使用 Noto Sans CJK Regular。
+
+[证据文件 SHA-256 总表](SHA256SUMS)

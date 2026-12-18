@@ -1,0 +1,2094 @@
+{
+  "notes": [
+    {
+      "label": "stock-system",
+      "system": "vela-pulsar",
+      "id": null,
+      "dive": false,
+      "camera": "system",
+      "quality": "high",
+      "position": [
+        -4.8,
+        -1.35,
+        25.5
+      ],
+      "probe": {
+        "ship": {
+          "x": 592,
+          "y": 384.6
+        },
+        "station": {
+          "x": 681.1,
+          "y": 553.7
+        },
+        "planetLimb": null,
+        "depth": 4510.795274617273,
+        "fov": 44.82536264111019,
+        "shipVisible": false
+      },
+      "compareVisible": true,
+      "orbitRate": 1,
+      "readout": null,
+      "pose": null,
+      "focus": "BODY"
+    },
+    {
+      "label": "cold-entry",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1592.742179742507,
+        18.50155568081407,
+        313.24957662887493
+      ],
+      "probe": {
+        "ship": {
+          "x": 1157.5,
+          "y": 371.4
+        },
+        "station": {
+          "x": 768.3,
+          "y": 104.1
+        },
+        "planetLimb": null,
+        "depth": -1.7781837486918448,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1582.8477859976863,
+        16.476405032566856,
+        324.6110407142154
+      ],
+      "probe": {
+        "ship": {
+          "x": 1112.6,
+          "y": 343.4
+        },
+        "station": {
+          "x": 874.8,
+          "y": 115.9
+        },
+        "planetLimb": null,
+        "depth": -1.8780021090506125,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1580.815535015551,
+        16.051496779577676,
+        326.78019613737797
+      ],
+      "probe": {
+        "ship": {
+          "x": 1109.1,
+          "y": 342.1
+        },
+        "station": {
+          "x": 901.4,
+          "y": 120.1
+        },
+        "planetLimb": null,
+        "depth": -1.881538380228903,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1578.789781516127,
+        15.63166883757482,
+        328.8757056411991
+      ],
+      "probe": {
+        "ship": {
+          "x": 1105.2,
+          "y": 341
+        },
+        "station": {
+          "x": 928.2,
+          "y": 124.5
+        },
+        "planetLimb": null,
+        "depth": -1.8856286560588842,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1575.7602507468416,
+        15.013276272454403,
+        331.88615161797304
+      ],
+      "probe": {
+        "ship": {
+          "x": 1098.4,
+          "y": 339.4
+        },
+        "station": {
+          "x": 968.8,
+          "y": 130.9
+        },
+        "planetLimb": null,
+        "depth": -1.892836813328131,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1574.7522976282598,
+        14.810533821788075,
+        332.8554684147856
+      ],
+      "probe": {
+        "ship": {
+          "x": 1095.9,
+          "y": 338.9
+        },
+        "station": {
+          "x": 982.4,
+          "y": 133
+        },
+        "planetLimb": null,
+        "depth": -1.8955379697487156,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1571.7328050641588,
+        14.213563713305247,
+        335.66551855829783
+      ],
+      "probe": {
+        "ship": {
+          "x": 1087.4,
+          "y": 337.1
+        },
+        "station": {
+          "x": 1023.4,
+          "y": 139.3
+        },
+        "planetLimb": null,
+        "depth": -1.9045929424212322,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1569.722887105555,
+        13.82563848605396,
+        337.460729360512
+      ],
+      "probe": {
+        "ship": {
+          "x": 1081.1,
+          "y": 335.8
+        },
+        "station": {
+          "x": 1050.8,
+          "y": 143.4
+        },
+        "planetLimb": null,
+        "depth": -1.911469284925829,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1568.7187639088738,
+        13.634872330380972,
+        338.33594715065175
+      ],
+      "probe": {
+        "ship": {
+          "x": 1077.6,
+          "y": 335.2
+        },
+        "station": {
+          "x": 1064.5,
+          "y": 145.4
+        },
+        "planetLimb": null,
+        "depth": -1.915174449499204,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1566.7121923957095,
+        13.259993959133986,
+        340.0434244040664
+      ],
+      "probe": {
+        "ship": {
+          "x": 1070.2,
+          "y": 333.7
+        },
+        "station": {
+          "x": 1091.9,
+          "y": 149.3
+        },
+        "planetLimb": null,
+        "depth": -1.9231449445444468,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1564.7080264511387,
+        12.894293181163755,
+        341.6960955070331
+      ],
+      "probe": {
+        "ship": {
+          "x": 1062,
+          "y": 332.1
+        },
+        "station": {
+          "x": 1119.2,
+          "y": 153.2
+        },
+        "planetLimb": null,
+        "depth": -1.9318968530317302,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1562.7066694342197,
+        12.538088555811852,
+        343.2969719387397
+      ],
+      "probe": {
+        "ship": {
+          "x": 1053.1,
+          "y": 330.4
+        },
+        "station": {
+          "x": 1146.3,
+          "y": 156.9
+        },
+        "planetLimb": null,
+        "depth": -1.9414688267246443,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1559.7113206644558,
+        12.022154583034633,
+        345.60784271562176
+      ],
+      "probe": {
+        "ship": {
+          "x": 1038,
+          "y": 327.7
+        },
+        "station": {
+          "x": 1186.5,
+          "y": 162.3
+        },
+        "planetLimb": null,
+        "depth": -1.957431210927723,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1556.7267342291448,
+        11.528859903293903,
+        347.8193724140045
+      ],
+      "probe": {
+        "ship": {
+          "x": 1020.8,
+          "y": 324.6
+        },
+        "station": {
+          "x": 1225.7,
+          "y": 167.3
+        },
+        "planetLimb": null,
+        "depth": -1.9753584829543915,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1553.756925905611,
+        11.058650790865212,
+        349.9418384719607
+      ],
+      "probe": {
+        "ship": {
+          "x": 1001.5,
+          "y": 321.2
+        },
+        "station": {
+          "x": 1263.5,
+          "y": 172.1
+        },
+        "planetLimb": null,
+        "depth": -1.9951848732594608,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1550.8068717464678,
+        10.611746906563752,
+        351.9853139750696
+      ],
+      "probe": {
+        "ship": {
+          "x": 980.2,
+          "y": 317.6
+        },
+        "station": {
+          "x": 1299.7,
+          "y": 176.6
+        },
+        "planetLimb": null,
+        "depth": -2.0166551158862376,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1547.8824315813652,
+        10.188154656851882,
+        353.9595261916781
+      ],
+      "probe": {
+        "ship": {
+          "x": 957.2,
+          "y": 313.8
+        },
+        "station": {
+          "x": 1334.6,
+          "y": 180.8
+        },
+        "planetLimb": null,
+        "depth": -2.0392414412042967,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1545.9502908228742,
+        9.918623096348242,
+        355.2417781196845
+      ],
+      "probe": {
+        "ship": {
+          "x": 941.4,
+          "y": 311.3
+        },
+        "station": {
+          "x": 1357.4,
+          "y": 183.5
+        },
+        "planetLimb": null,
+        "depth": -2.054505357539711,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1543.0836713090214,
+        9.533361964435143,
+        357.12080678511325
+      ],
+      "probe": {
+        "ship": {
+          "x": 917.6,
+          "y": 307.7
+        },
+        "station": {
+          "x": 1392.2,
+          "y": 187.6
+        },
+        "planetLimb": null,
+        "depth": -2.0768492281839603,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1540.2618840024554,
+        9.170492442300693,
+        358.95383160732615
+      ],
+      "probe": {
+        "ship": {
+          "x": 895.2,
+          "y": 304.5
+        },
+        "station": {
+          "x": 1430.4,
+          "y": 191.9
+        },
+        "planetLimb": null,
+        "depth": -2.0972685475098274,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1536.583514959842,
+        8.720346428369956,
+        361.3389575157203
+      ],
+      "probe": {
+        "ship": {
+          "x": 871.1,
+          "y": 301.3
+        },
+        "station": {
+          "x": 1494.2,
+          "y": 198.2
+        },
+        "planetLimb": null,
+        "depth": -2.1189124374230346,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1534.5064181147472,
+        8.48273029190813,
+        362.680359075949
+      ],
+      "probe": {
+        "ship": {
+          "x": 859.3,
+          "y": 299.7
+        },
+        "station": {
+          "x": 1536.6,
+          "y": 201.9
+        },
+        "planetLimb": null,
+        "depth": -2.1237956307688246,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1532.74521590231,
+        8.281420323849234,
+        363.83704298999805
+      ],
+      "probe": {
+        "ship": {
+          "x": 857.6,
+          "y": 300
+        },
+        "station": {
+          "x": 1589.6,
+          "y": 206.2
+        },
+        "planetLimb": null,
+        "depth": -2.1316388080419415,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1529.3278776660452,
+        7.904230033874013,
+        366.1210917109837
+      ],
+      "probe": {
+        "ship": {
+          "x": 858.7,
+          "y": 301.1
+        },
+        "station": {
+          "x": 1728.6,
+          "y": 216
+        },
+        "planetLimb": null,
+        "depth": -2.1331358690014217,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1526.8670260961196,
+        7.642281949330629,
+        367.81269927352486
+      ],
+      "probe": {
+        "ship": {
+          "x": 868.6,
+          "y": 303.4
+        },
+        "station": {
+          "x": 1875.9,
+          "y": 224.8
+        },
+        "planetLimb": null,
+        "depth": -2.127224779981532,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1522.9852272288292,
+        7.242041229437798,
+        370.5983966033375
+      ],
+      "probe": {
+        "ship": {
+          "x": 897.8,
+          "y": 309.4
+        },
+        "station": {
+          "x": 2240.5,
+          "y": 241.8
+        },
+        "planetLimb": null,
+        "depth": -2.106256856710672,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1520.0984018348738,
+        6.951192941087153,
+        372.79951993929774
+      ],
+      "probe": {
+        "ship": {
+          "x": 927.3,
+          "y": 315.2
+        },
+        "station": {
+          "x": 2698.4,
+          "y": 257.3
+        },
+        "planetLimb": null,
+        "depth": -2.0829145724442246,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1518.4387406521726,
+        6.791260676669748,
+        374.08402736000664
+      ],
+      "probe": {
+        "ship": {
+          "x": 934.4,
+          "y": 317.3
+        },
+        "station": {
+          "x": 3027.7,
+          "y": 266
+        },
+        "planetLimb": null,
+        "depth": -2.080437382917467,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1516.5089533332603,
+        6.597645495490274,
+        375.70482798850867
+      ],
+      "probe": {
+        "ship": {
+          "x": 966.2,
+          "y": 322.8
+        },
+        "station": {
+          "x": 3729,
+          "y": 280.1
+        },
+        "planetLimb": null,
+        "depth": -2.049961077112812,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1514.7084616619704,
+        6.414657658342208,
+        377.3091807369422
+      ],
+      "probe": {
+        "ship": {
+          "x": 987.1,
+          "y": 326.9
+        },
+        "station": {
+          "x": 4828.6,
+          "y": 295.9
+        },
+        "planetLimb": null,
+        "depth": -2.031352581503939,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1513.041527530334,
+        6.24107070160261,
+        378.89445467009966
+      ],
+      "probe": {
+        "ship": {
+          "x": 1006.1,
+          "y": 330.5
+        },
+        "station": {
+          "x": 6910.5,
+          "y": 317
+        },
+        "planetLimb": null,
+        "depth": -2.0139924095974497,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1511.5112661302499,
+        6.075716538763869,
+        380.4574033528507
+      ],
+      "probe": {
+        "ship": {
+          "x": 1023,
+          "y": 333.7
+        },
+        "station": {
+          "x": 12405.8,
+          "y": 357
+        },
+        "planetLimb": null,
+        "depth": -1.9981776884422966,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1510.5680017604996,
+        5.969511260010938,
+        381.4851341722754
+      ],
+      "probe": {
+        "ship": {
+          "x": 1033.2,
+          "y": 335.6
+        },
+        "station": {
+          "x": 27281.7,
+          "y": 446.7
+        },
+        "planetLimb": null,
+        "depth": -1.988545277578396,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1509.4414081278644,
+        5.8488256330695325,
+        382.6971140321502
+      ],
+      "probe": {
+        "ship": {
+          "x": 1041.9,
+          "y": 337.4
+        },
+        "station": {
+          "x": -78226.3,
+          "y": -142.3
+        },
+        "planetLimb": null,
+        "depth": -1.9809677378134438,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1508.2517259249164,
+        5.70002812318954,
+        384.1892331164748
+      ],
+      "probe": {
+        "ship": {
+          "x": 1055.6,
+          "y": 339.7
+        },
+        "station": {
+          "x": -11929.6,
+          "y": 240.2
+        },
+        "planetLimb": null,
+        "depth": -1.9668555471557738,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1507.1996285395505,
+        5.55616192069394,
+        385.6453962708167
+      ],
+      "probe": {
+        "ship": {
+          "x": 1066.3,
+          "y": 341.6
+        },
+        "station": {
+          "x": -6295.9,
+          "y": 280.2
+        },
+        "planetLimb": null,
+        "depth": -1.956268914998418,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1506.5733153233916,
+        5.462633753093576,
+        386.5939809821703
+      ],
+      "probe": {
+        "ship": {
+          "x": 1072.6,
+          "y": 342.7
+        },
+        "station": {
+          "x": -4723.2,
+          "y": 294.3
+        },
+        "planetLimb": null,
+        "depth": -1.9499089311730136,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1505.7434170090078,
+        5.325479840785595,
+        387.98027369320664
+      ],
+      "probe": {
+        "ship": {
+          "x": 1081,
+          "y": 344.2
+        },
+        "station": {
+          "x": -3374.6,
+          "y": 309.7
+        },
+        "planetLimb": null,
+        "depth": -1.9412833011479051,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1505.2608465974765,
+        5.235940675576931,
+        388.87819916889504
+      ],
+      "probe": {
+        "ship": {
+          "x": 1086,
+          "y": 345
+        },
+        "station": {
+          "x": -2801.8,
+          "y": 318.1
+        },
+        "planetLimb": null,
+        "depth": -1.9360678653990817,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1504.637961253948,
+        5.104254114010597,
+        390.182569944568
+      ],
+      "probe": {
+        "ship": {
+          "x": 1092.6,
+          "y": 346.1
+        },
+        "station": {
+          "x": -2195.9,
+          "y": 329
+        },
+        "planetLimb": null,
+        "depth": -1.9289243011162398,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1504.2863955489563,
+        5.018154493600788,
+        391.0220559401662
+      ],
+      "probe": {
+        "ship": {
+          "x": 1096.5,
+          "y": 346.7
+        },
+        "station": {
+          "x": -1897.3,
+          "y": 335.6
+        },
+        "planetLimb": null,
+        "depth": -1.9245459837406993,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1503.8470382642815,
+        4.891592409378712,
+        392.2332006449448
+      ],
+      "probe": {
+        "ship": {
+          "x": 1101.7,
+          "y": 347.5
+        },
+        "station": {
+          "x": -1548.9,
+          "y": 344.9
+        },
+        "planetLimb": null,
+        "depth": -1.9184368613907732,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1503.6073986897939,
+        4.809077189002684,
+        393.0067915071775
+      ],
+      "probe": {
+        "ship": {
+          "x": 1104.8,
+          "y": 347.9
+        },
+        "station": {
+          "x": -1363.3,
+          "y": 350.8
+        },
+        "planetLimb": null,
+        "depth": -1.9145955986607532,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1503.4050121203675,
+        4.72825874937,
+        393.75165580937215
+      ],
+      "probe": {
+        "ship": {
+          "x": 1107.6,
+          "y": 348.3
+        },
+        "station": {
+          "x": -1204.9,
+          "y": 356.4
+        },
+        "planetLimb": null,
+        "depth": -1.9108662323160388,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1503.1572122491445,
+        4.610945203733923,
+        394.81036656683966
+      ],
+      "probe": {
+        "ship": {
+          "x": 1111.5,
+          "y": 348.8
+        },
+        "station": {
+          "x": -1006,
+          "y": 364.6
+        },
+        "planetLimb": null,
+        "depth": -1.9052444353881128,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": "vela-moon",
+      "dive": true,
+      "camera": "cruise",
+      "quality": "high",
+      "position": [
+        1503.0134492166117,
+        4.536288465090508,
+        395.47036556204154
+      ],
+      "probe": {
+        "ship": {
+          "x": 1113.9,
+          "y": 349
+        },
+        "station": {
+          "x": -893.5,
+          "y": 369.9
+        },
+        "planetLimb": null,
+        "depth": -1.9010549358058593,
+        "fov": 46,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "deep-approach:vela-moon",
+      "readout": {
+        "mode": 0,
+        "mesh": true,
+        "vertices": 65341,
+        "geometryId": "d30cd550-ad84-4ad3-afed-8c1477811f7b",
+        "materialId": "20e4187f-4b9e-4521-b723-f2e2a7f3ac10",
+        "excitation": 1,
+        "peakEmissionWeight": 1,
+        "emissiveVertexWeight": 498.209,
+        "deepestR": -0.10078,
+        "label": "断带霜盐 · 辐照下的盐冰微光 · 虚构实验类比"
+      },
+      "pose": null,
+      "focus": "CANVAS"
+    },
+    {
+      "label": "continuous-no-G",
+      "system": "vela-pulsar",
+      "id": null,
+      "dive": false,
+      "camera": "chase",
+      "quality": "high",
+      "position": [
+        1502.453817346759,
+        4.497425941737363,
+        396.5241747678511
+      ],
+      "probe": {
+        "ship": {
+          "x": 434.4,
+          "y": 223.7
+        },
+        "station": {
+          "x": -3608.4,
+          "y": 345.9
+        },
+        "planetLimb": null,
+        "depth": -1.8334717835932675,
+        "fov": 46.034304,
+        "shipVisible": true
+      },
+      "compareVisible": false,
+      "orbitRate": 1,
+      "route": "",
+      "readout": null,
+      "pose": null,
+      "focus": "CANVAS"
+    }
+  ],
+  "errors": []
+}
