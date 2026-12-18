@@ -15,3 +15,9 @@
 以 `dcb5dcc1a09c877e7a99dbc87c5e9c363a5ecdc26911e2c6ac5568464b6643c0` 为试接父提交；本目录的 [source.bundle](source.bundle) 保存精确试接提交，编号见 [trial-source.txt](trial-source.txt)。把本目录留在原位置以外的独立检出执行：在现有 SHA-256 仓库中 `git fetch /absolute/path/to/source.bundle refs/heads/freeze-canyon7`，然后在隔离工作区 checkout 提交，安装锁定依赖，运行 `node build-html.mjs` 和 `node tools/build-explore.mjs`。当前门禁保留 READY、旧队列和旧候选。`integration.patch` 只供协调员移植 3 个共享文件的显式分支：渲染器注册默认装载、目标巡飞路径选取与该路径的相机上方向/跟随。
 
 旧/新三机位比较不是把两个不同航线的图硬配成一组：在同一游戏、同一新版航路上换回原提交的未改着色器和旧网格（仅补旧版未有的 resetDefault 接口）；旧版对照改动即 [old-pass-control.patch](old-pass-control.patch)。此前版本的历史路线和旧录像/截图与新交付分开保存。
+
+实拍固定为 1280 × 800、DPR 1、桌面原生预设 high、原游戏曝光 1.0；实际相机 FOV 从主渲染器记录为 40°（脚本走的是原生渲染，并非固定 47° 的独立相机预览）。相同依赖的本地第二次源码重建已经逐字节核对两个产物。此项不替代协调员在独立机器重跑。
+
+- Atlas：`09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625`
+- Explore：`7d9e5f7b9a3b1555ef6ffc82ee15ec4724f274b5fbd637448ab55a960d7f40dd`
+- 目标单测：`node --test tools/celestial-tests/arr-desert/topography.test.mjs`。同时检查两条谷底之间确有抬高的台地，退出时归还原环和原材质色，普通 G 复位不擅自卸载地形。

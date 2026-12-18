@@ -26,3 +26,15 @@ test('exact route; stable depth-tested mesh; same elevations; idempotent lifecyc
  assert.equal(skin.children[0].count,162);f.resetDefault();assert.equal(f.getReadout().mode,0);assert(skin.children[0].visible);f.dispose();f.dispose();assert.equal(planet.children.length,0);assert.equal(f.getReadout().visible,false);assert.equal(f.setMode(0),false);
  const newRun=createNativeEffect(args);assert.equal(newRun.getReadout().mode,0);newRun.dispose();
 });
+test('resolved separating plateau between two branches, physical elevation differences and reversible native ring state',async()=>{
+ const {axes,trunk,HERO_LON,HERO_LAT}=await import('../../../src/celestial-observers/arr-desert/topography.mjs');
+ const {RingGeometry,ShaderMaterial,Color}=await import('three');
+ const level=(x,y)=>landscape(...axes(HERO_LON+x,HERO_LAT+trunk(x)+y))[0];
+ assert(level(.13,0)<-3.6 && level(.13,.294)<-3.6 && level(.13,.168)>.4);
+ assert(level(.44,-.21)<-3.8 && level(.44,0)<-3.4 && level(.44,-.084)>-1);
+ const group=new Object3D(),planet=new Mesh();group.add(planet);group.userData.planetBody=planet;
+ const tint=new Color(.64,.25,.13),orig=tint.clone(),ring=new Mesh(new RingGeometry(19,25),new ShaderMaterial({uniforms:{uRingTint:{value:tint}}}));group.add(ring);
+ const a=createNativeEffect({id:'arr-desert',systemId:'arrakis-dune',route:'deep-approach:arr-desert',body:group,radius:15});
+ assert.equal(tint.r,orig.r*.34);a.toggle();a.resetDefault();assert.equal(tint.r,orig.r*.34);a.dispose();assert(tint.equals(orig));assert.equal(ring.parent,group);
+ ring.geometry.dispose();ring.material.dispose();
+});
