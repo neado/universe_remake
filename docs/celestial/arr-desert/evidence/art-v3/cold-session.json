@@ -1,0 +1,108 @@
+{
+  "steps": {
+    "guide": {
+      "system": "arrakis-dune",
+      "dive": false,
+      "body": null,
+      "camera": "system",
+      "position": [
+        -4.8,
+        -1.35,
+        25.5
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": null,
+      "warp": null,
+      "route": "",
+      "hudVisible": false,
+      "phase": null,
+      "pose": null,
+      "readout": null,
+      "focus": "BODY"
+    },
+    "coldEntry": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1014.7809690157296,
+        21.321681509644907,
+        387.54208809262457
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "phase": null,
+      "pose": null,
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "阿拉基斯大峡谷 · 阶壁与风蚀台地",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 1,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "explore-canvas"
+    },
+    "coldEnd": {
+      "system": "arrakis-dune",
+      "dive": false,
+      "body": null,
+      "camera": "chase",
+      "position": [
+        900.3882976937839,
+        18.38139178325043,
+        526.407706160541
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "",
+      "hudVisible": false,
+      "phase": null,
+      "pose": null,
+      "readout": null,
+      "focus": "explore-canvas"
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/cold-00.png",
+      "caption": "无第二次 G 的连续默认巡飞取帧 0"
+    },
+    {
+      "file": "frames/cold-04.png",
+      "caption": "无第二次 G 的连续默认巡飞取帧 4"
+    },
+    {
+      "file": "frames/cold-10.png",
+      "caption": "无第二次 G 的连续默认巡飞取帧 10"
+    }
+  ],
+  "issues": []
+}
