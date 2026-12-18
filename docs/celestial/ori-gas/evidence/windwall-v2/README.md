@@ -1,0 +1,27 @@
+# 星门守望气态巨星 · 暗眼风墙（#58，槽 4）
+
+**原生飞行主景候选，不是观测仪或开发线签收。** 开发线已有 #56 原版，本版从可玩版增量修订，保留原认领与旧验收。画质和原生功能须协调员分别复评。
+
+[游戏全视口原图](frames/) · [带图注总览](overview.jpg) · [同机位旧/新三组](matched/matched.jpg) · [未剪切/未插帧的默认进场录像](no-g-flight.mp4) · [机器清单与逐图摘要](native-proof.json) · [主景 ROI 数值](measured.json) · [逐操作、位姿和焦点](replay.json) · [性能时间线](performance/) · [源码 bundle](source.bundle)
+
+**路线**：Explore → ancient-gate → 天体导览 → 星门守望气态巨星。**不按第二次 G** 就在飞行主景看到风墙。G 打开测风，点“切换实景对照”切换 0 / 12 / 36 h；“定格机位”及巡飞滑块用于固定曝光与相机。关闭对照回 0 h 但保留主景；Esc 或返回飞行可接管。
+
+## 实现与科学边界
+
+不是把证据贴回球面。[bake-deck.py](../../../../../src/celestial-observers/ori-gas/bake-deck.py) 用可重复的坐标扭曲、离轴涡心、纬向流线和不连续丝带，生成 2048×1024 三通道**系数**（深云颜料、卷云厚薄、高层薄云覆盖），不包含天空、相机、照明或成品画面。[实时材质](../../../../../src/celestial-observers/ori-gas/shaders.mjs) 按各纬度分别平流，逐片元计算方向光、环影与高层视差。固定镜头时只改历元 uniform；环面几何、经度、照明与摄像机都不依赖历元。环反光在整个航线上以同一系数衰减，不在 A/B 间改色、挪环或隐藏环。暗眼、断续高云、纬度带及两个方向的漂移是**本虚构天体的示意模型**，不是实测大气。
+
+**观察参考**：[NASA/JunoCam PIA25729](https://science.nasa.gov/photojournal/nasas-juno-mission-captures-the-colorful-and-chaotic-clouds-of-jupiter/) 是 Juno 于 2024-05-12 拍摄的木星北半球增强色图。本项借鉴不同尺度的折叠云带，不使用该图的像素，也不从木星图直接推断本目标的风速、颜色、云高或环。
+
+## 冻结与复现
+
+- 开发基线 dcb5dcc1a09c877e7a99dbc87c5e9c363a5ecdc26911e2c6ac5568464b6643c0，从 #56 合并后的可玩版增量修订；历史起点 87d32f470f36d56995c298415da923c91d8e7f78ff31198df64232270c10a38f 仅作参考。
+- 官方账本保留原 worker/slot 4；不另认领。隔离试用源码 93fde24fff848a184ec9996ae05b8d154a0e636990436fbef608dd695633f48c。已有该基线的 SHA-256 全历史克隆中执行 git fetch <source.bundle的绝对路径> refs/heads/private-ori-gas-v2-source，再在独立工作树检出该 SHA。Node 24、仓库依赖，运行 node build-html.mjs 与 node tools/build-explore.mjs；或直接读取[冻结 Atlas](products/atlas-drift.html) 与[冻结 Explore](products/explore/atlas-explore.html)。
+- Atlas SHA-256：09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625；Explore SHA-256：bafeb07980f2b34a946df93e98be6a334c6241486e9ff1912a48e579baf82bf9。
+- 只提交目标目录内的源码、证据与测试。协调员参照 [integration.patch](integration.patch) 对照最新共享文件逐项接线：默认开主景、按需定格重绘、模板云层隔离、巡飞时追踪同一云界。补丁只相对上述基线，**请勿覆盖共享文件**。
+- [旧/新摄影机位](matched/camera.json)：旧渲染器用原 #56 material 与 shader，搭配新机位/曝光/冻结控制以隔离材质差异，不冒充 #56 原版路线。可从基线应用 [optical-control.patch](optical-control.patch) 复建，Explore 摘要 4e4e202d7683be1ed8c0032e6192e6bf717c643ff61d43c476644a121cc73a51。未经该摄影补丁的开发基线另单独实测，未修改的 Explore SHA 为 279046b5abddb0489e300e8238d56c9758e4293b5743b6db01aec3d48471fba5。摄影对照图不计入新版证据张数。
+
+## 本轮原生实测（不是协调员签收）
+
+10 张完整 1280×800 PNG 同构建。另存的 A 回图不重复计数。窗中测风只提供操作和数值，云的外观与相位在主场景 Three.js 球面上真正变化。机位、曝光与几何均锁定：560×300 云面对照 0→12 h 平均 Δ51.189/255；160965/168000 像素的最大色差大于 8；36 h Δ55.182；回到 0 h 的 168000 像素全部恢复。北纬 18°、南纬 28° 在 +12 h 模型角位移分别为 +20.54°、−19.07°。全窗口录屏 56.95 秒/140 个真实浏览器输出帧；软件渲染录像，不是实时高帧率宣称。G 重开复位、Esc/按钮退出、焦点、W 实测位移 65.810 世界单位、相邻 ori-icegiant 均见逐操作记录；观察期间未收到页面或 GL 错误。
+
+本轮功能证据可独立复验；性能重复冷启动、精确绝对机位光学复拍及协调员双门禁尚未签收。暂不宣称画质或流畅度整体通过。

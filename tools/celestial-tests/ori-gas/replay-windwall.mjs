@@ -26,7 +26,9 @@ try{
   if((await state()).active){await page.keyboard.press('Escape');await raf(4);}await enter('ori-gas');
  }
  await a('launch').click();await mode(0);r.open=await state();assert.equal(r.open.focus,'compare');await a('hold').click();
- await scrub(12);await snap('05-fixed-far');await scrub(33);await snap('06-fixed-medium');await scrub(50);await snap('07-fixed-close');
+ await scrub(12);await snap('05-fixed-far');
+ if(nextProof||kind==='rings'){await a('compare').click();await mode(1);await snap('12-ring-trace-t12');await a('compare').click();await mode(2);await a('compare').click();await mode(0);await snap('13-ring-calibration');assert.deepEqual(reports['05-fixed-far'].pose,reports['12-ring-trace-t12'].pose);}
+ await scrub(33);await snap('06-fixed-medium');await scrub(50);await snap('07-fixed-close');
  if(nextProof){
  await a('compare').click();await mode(1);await snap('08-fixed-t12');await a('compare').click();await mode(2);await snap('09-fixed-t36');
  await a('compare').click();await mode(0);await snap('10-fixed-return');for(const k of ['08-fixed-t12','09-fixed-t36','10-fixed-return'])assert.deepEqual(reports[k].pose,reports['07-fixed-close'].pose);

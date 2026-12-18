@@ -1,0 +1,172 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "ori-gas",
+  "sourceCommit": "93fde24fff848a184ec9996ae05b8d154a0e636990436fbef608dd695633f48c",
+  "build": "3d2b34ec0aa148ae669f7e3607893aeec7a0dc2f01ad3ad84952a2256fd83354",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "bafeb07980f2b34a946df93e98be6a334c6241486e9ff1912a48e579baf82bf9"
+    }
+  },
+  "routes": {
+    "deep-approach:ori-gas": {
+      "kind": "flight-scene",
+      "entry": "Explore → ancient-gate → 天体导览 → 星门守望气态巨星。未打开 G 时在正式 Three.js 场景渲染云体；G 仅打开测风操作。",
+      "exit": "点击返回飞行恢复 CANVAS；W 实测移动 65.8101 世界单位；重新进入后 Esc 退出。",
+      "reset": "关闭观测保留本体云层并回到 0 h。重开 G 后焦点为 compare；离开后重进也从 0 h 开始。",
+      "neighbor": "从目录切到 ori-icegiant，路由与实际渲染读值均属于它自己的系统，不继承本目标的风场。",
+      "focus": "开始实景观测 → compare；关闭返回 launch；返回飞行或 Esc 还原 CANVAS。",
+      "change": {
+        "channel": "main-renderer",
+        "action": "同机位点比较，云层两向纬度平流 0 → 12 → 36 → 0 h。环影和相机不读取历元。",
+        "before": "0 h: 0° / 0°",
+        "after": "12 h: +20.54° / −19.07°; ROI 160965/168000 pixels >8; mean Δ 51.189/255"
+      },
+      "report": {
+        "file": "replay.json",
+        "sha256": "b48e57a3a49b550db5183aa491121d4fefe102f2fc30e270cbb981f8ec9dab46"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/01-default-no-g.png",
+      "sha256": "ae3fc04590227e086082404913977fb324d1990220199d8adfc26249e6256fb8",
+      "caption": "默认进场｜未打开 G，原生云带已在球体上",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "3d2b34ec0aa148ae669f7e3607893aeec7a0dc2f01ad3ad84952a2256fd83354",
+      "route": "deep-approach:ori-gas",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/02-day-side.png",
+      "sha256": "7880ea69e730be61d5f12f597a562e3c9acc1c55f5104937a8a623a1ceef6d24",
+      "caption": "巡飞｜日侧半球和环前缘",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "3d2b34ec0aa148ae669f7e3607893aeec7a0dc2f01ad3ad84952a2256fd83354",
+      "route": "deep-approach:ori-gas",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/03-follow-front.png",
+      "sha256": "2cb9202f9f4538ec2abe237660046bc5a4b7820924ca93cf4f01ff0df89f5d34",
+      "caption": "追迹｜沿同一云界接近",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "3d2b34ec0aa148ae669f7e3607893aeec7a0dc2f01ad3ad84952a2256fd83354",
+      "route": "deep-approach:ori-gas",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/04-wall-approach.png",
+      "sha256": "ff9d0867879fbbb192a05f2bbaf10b00f9588c14d2e35d197d685697d72a4691",
+      "caption": "日侧回望｜掠过暗眼墙后从另一侧拉远",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "3d2b34ec0aa148ae669f7e3607893aeec7a0dc2f01ad3ad84952a2256fd83354",
+      "route": "deep-approach:ori-gas",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/05-fixed-far.png",
+      "sha256": "4e40ba1fd19c4f96a249fe1d02122f4881191729c3283737ebed54f62cade374",
+      "caption": "固定远景｜同主景，目标和环为独立几何",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "3d2b34ec0aa148ae669f7e3607893aeec7a0dc2f01ad3ad84952a2256fd83354",
+      "route": "deep-approach:ori-gas",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/06-fixed-medium.png",
+      "sha256": "afd87383362be0587efeb5c7f0e8d3055f28278ff6a7867ff83f68b71be21feb",
+      "caption": "固定中景｜明暗剪切带与断续高云",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "3d2b34ec0aa148ae669f7e3607893aeec7a0dc2f01ad3ad84952a2256fd83354",
+      "route": "deep-approach:ori-gas",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/07-fixed-close.png",
+      "sha256": "6c6a3642b57f1cde94df1d1875ffb73a9a4d9c8e43fc65004362bde86c4e3902",
+      "caption": "固定近景 A｜0 h，深色涡心与纬向分界",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "3d2b34ec0aa148ae669f7e3607893aeec7a0dc2f01ad3ad84952a2256fd83354",
+      "route": "deep-approach:ori-gas",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/08-fixed-t12.png",
+      "sha256": "721280f2ebdd711a808e8aabb742bc0b14f1a21da69f3d9cdee23ef3545ae9d0",
+      "caption": "固定近景 B｜12 h，南北云迹逆向",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "3d2b34ec0aa148ae669f7e3607893aeec7a0dc2f01ad3ad84952a2256fd83354",
+      "route": "deep-approach:ori-gas",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/09-fixed-t36.png",
+      "sha256": "51d5738d921fbd241b9cb7a4ad25cbcbe271c866bc98f2d602f489b606c1d852",
+      "caption": "固定近景 C｜36 h，剪切累积",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "3d2b34ec0aa148ae669f7e3607893aeec7a0dc2f01ad3ad84952a2256fd83354",
+      "route": "deep-approach:ori-gas",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/11-egress.png",
+      "sha256": "8fd763ee37726206640c38405797e5ad1e22362d60b94ea3f17e6c0c793d0158",
+      "caption": "回飞｜离开前沿后的行星与环",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "3d2b34ec0aa148ae669f7e3607893aeec7a0dc2f01ad3ad84952a2256fd83354",
+      "route": "deep-approach:ori-gas",
+      "viewport": [
+        1280,
+        800
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "overview.jpg",
+    "sha256": "e0bffcd7901250c35a0a25ce19a7c9e1e071e19b558b68a683ae5e74f72a35d1"
+  }
+}
