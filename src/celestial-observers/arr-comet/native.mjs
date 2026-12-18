@@ -23,9 +23,10 @@ function ribbon(j){
  float wind=.18+.82*smoothstep(.15,.85,.49*broad+.35*grain+.16*fine);
  float ends=smoothstep(0.,.15,p.z)*smoothstep(0.,.16,1.-p.z);
  float edge=smoothstep(0.,.16,y)*smoothstep(0.,.2,1.-y);
- float od=column*2.1*limb*wind*edge*ends;
+ float strands=.40+.60*pow(.5+.5*cos(30.*y+7.*N(vec2(a*4.,layer+3.)) +3.*grain),2.);
+ float od=column*1.8*limb*wind*strands*edge*ends;
  if(od<.007)discard;
- vec3 color=mix(vec3(.34,.24,.18),vec3(.91,.82,.68),.28+.55*grain+.14*fine);gl_FragColor=vec4(color,1.-exp(-od));
+ vec3 color=mix(mix(vec3(.32,.17,.08),vec3(.77,.56,.34),grain),mix(vec3(.17,.21,.23),vec3(.77,.75,.64),grain),layer);gl_FragColor=vec4(color,1.-exp(-od));
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`});const m=new T.Mesh(g,mat);m.renderOrder=5+j;return m;
@@ -37,12 +38,12 @@ function particulate(){
   const j=rand()<.63?0:1,t=(rand()-.5)*2.83,s=(rand()+rand()+rand()-1.5)*.81,z=point(j,t,s);
   // Mixed-speed particles join the vent to its lifted, torn wavefront.
   const k=rand()<.63?.27+.73*rand()**.84:.92+.12*rand(),front=fronts[j];
-  p.push(front*(z[0]*k+.048*(rand()-.5)),front*z[1]*k,front*(z[2]*k+.17*(rand()-.5)));sizes.push(.024+.075*rand()**2);hues.push(rand());
+  p.push(front*(z[0]*k+.048*(rand()-.5)),front*z[1]*k,front*(z[2]*k+.17*(rand()-.5)));sizes.push(.009+.036*rand()**2);hues.push(rand());
  }
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('width',new T.Float32BufferAttribute(sizes,1));g.setAttribute('tint',new T.Float32BufferAttribute(hues,1));
  return new T.Points(g,new T.ShaderMaterial({transparent:true,depthTest:true,depthWrite:false,uniforms:{brightness:{value:1}},
  vertexShader:`attribute float width,tint;varying float v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=clamp(width*700.*length(modelViewMatrix[0].xyz)/max(.01,-p.z),1.,22.);v=tint;}`,
- fragmentShader:`varying float v;uniform float brightness;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>=1.)discard;gl_FragColor=vec4(mix(vec3(.55,.40,.31),vec3(.87,.79,.66),v),brightness*(.095+.25*v)*exp(-4.*d*d)*(1.-smoothstep(.6,1.,d)));
+ fragmentShader:`varying float v;uniform float brightness;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>=1.)discard;gl_FragColor=vec4(mix(vec3(.55,.40,.31),vec3(.87,.79,.66),v),brightness*(.06+.15*v)*exp(-4.*d*d)*(1.-smoothstep(.6,1.,d)));
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`}));

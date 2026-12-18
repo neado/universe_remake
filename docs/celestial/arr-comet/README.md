@@ -6,4 +6,4 @@ Explore / Arrakis（游戏虚构星系）→ G 导览 → 沙海掠空冰彗星�
 
 **观测与模型分开。** [NASA/Hubble 17P/Holmes 多期彗发影像](https://science.nasa.gov/asset/hubble/comet-17pholmes-hubble-image-series/)是突发后的形态与亮度演化类比；图中不是本虚构目标。A、B 并非本目标两次实拍：这里是瞬发、自相似自由膨胀、忽略后续粒子生成的玩具模型。B 的空间尺度为 A 的 1.72 倍，单位面积柱量按 1/1.72² 缩放。实际网格外层倍率为 2.15→3.698 个目录半径，这只是名义前锋尺度，不是非球形表面的最大半径。扇向、活跃区域、颜色、相位、厚度均为设计选择；不反演真实 17P 的喷发速度、矿物或光度。
 
-**协调接线。** 从冻结开发线基线复制一个独立构建目录，覆盖本目标源码，用 `tools/celestial-tests/arr-comet/wire-v2.mjs` 注册默认效果及目标镜头；共享源码不在本候选变更中。原版说明、旧截图与旧产品均保留。见[返工证据](evidence-v2/README.md)。
+**协调接线。** 从冻结开发线基线复制一个独立构建目录，覆盖本目标源码，用 `tools/celestial-tests/arr-comet/wire-v2.mjs` 注册默认效果及目标镜头；共享源码不在本候选变更中。原版说明、旧截图与旧产品均保留。见[返工证据](evidence/visual-v2/README.md)。
