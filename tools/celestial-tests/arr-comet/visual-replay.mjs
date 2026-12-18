@@ -45,6 +45,8 @@ async function run(id) {
  }
  async function setPhase(value) {
    const slider=selector('scrub');
+   if ((await p.locator('[data-native-flight]').getAttribute('data-held'))!=='true') { await selector('hold').click(); await p.waitForFunction(()=>document.querySelector('[data-native-flight]')?.dataset.held==='true'); }
+   await slider.press('Home');await slider.press('ArrowRight');await slider.press('Home');
    const box=await slider.boundingBox();
    assert(box&&box.width>35);
    await slider.click({position:{x:8+(box.width-16)*value/98,y:box.height/2}});
