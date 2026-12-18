@@ -1,0 +1,44 @@
+{
+  "note": "额外的 3 个默认进场取样；不用于凑正式清单 10 张。",
+  "frames": [
+    {
+      "file": "frames/cold-00.png",
+      "sha256": "e5749711b277d69fc66bfde9689145b2da7ebcb9825a1488e501a32d8a6cd2df",
+      "route": "deep-approach:arr-desert",
+      "build": "d6996d5b9365b9e901b14b5a25f2355c5996eed03bed698c7bfa6e3912d2fac6",
+      "viewport": [
+        1280,
+        800
+      ],
+      "caption": "无第二次 G、未接管的默认进场；连续录制中的取样 00。",
+      "captureScope": "viewport",
+      "origin": "game-capture"
+    },
+    {
+      "file": "frames/cold-04.png",
+      "sha256": "2e53fef7b793c9e55ed937f20974952783b67444568fbd1411332d81b8b4387e",
+      "route": "deep-approach:arr-desert",
+      "build": "d6996d5b9365b9e901b14b5a25f2355c5996eed03bed698c7bfa6e3912d2fac6",
+      "viewport": [
+        1280,
+        800
+      ],
+      "caption": "无第二次 G、未接管的默认进场；连续录制中的取样 04。",
+      "captureScope": "viewport",
+      "origin": "game-capture"
+    },
+    {
+      "file": "frames/cold-10.png",
+      "sha256": "572a414cb320ed6e1ac82472a6210f4d2e35fe3f42b5a689215603d31d7a76e0",
+      "route": "deep-approach:arr-desert",
+      "build": "d6996d5b9365b9e901b14b5a25f2355c5996eed03bed698c7bfa6e3912d2fac6",
+      "viewport": [
+        1280,
+        800
+      ],
+      "caption": "无第二次 G、未接管的默认进场；连续录制中的取样 10。",
+      "captureScope": "viewport",
+      "origin": "game-capture"
+    }
+  ]
+}
