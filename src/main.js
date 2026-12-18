@@ -664,10 +664,11 @@ function ensureGravityView() {
 }
 
 function ensureEncounterModel(arena = 'surface') {
+  if (arena === 'orbit' && isPeacefulGrandOrbit()) return Promise.resolve(null);
   const requestToken = surfaceRequestToken;
   const seed = state.surfaceTarget?.seed ?? state.seed;
   if (encounters) {
-    if (arena === 'orbit') {
+    if (arena === 'orbit' && !isPeacefulGrandOrbit()) {
       const origin = { x: state.player.x, y: state.player.orbitY, z: state.player.z };
       const targets = encounters.createOrbitTargets(origin, 4);
       encounters.replaceTargets('orbit', targets);
@@ -683,7 +684,7 @@ function ensureEncounterModel(arena = 'surface') {
   pending.promise = import('./encounter-model.js').then(({ EncounterModel }) => {
     if (requestToken !== surfaceRequestToken || (state.view !== 'surface' && state.view !== 'orbit')) return null;
     encounters = new EncounterModel(seed, []);
-    if (state.view === 'orbit') {
+    if (state.view === 'orbit' && !isPeacefulGrandOrbit()) {
       const origin = { x: state.player.x, y: state.player.orbitY, z: state.player.z };
       const targets = encounters.createOrbitTargets(origin, 4);
       encounters.replaceTargets('orbit', targets);
@@ -2906,7 +2907,7 @@ function pulseCrosshair(cls) {
 }
 
 function shoot({ touch = false, quick = false } = {}) {
-  if (state.view !== 'orbit') return;
+  if (state.view !== 'orbit' || isPeacefulGrandOrbit()) return;
   if (state.paused) return;
   const isOrbit = state.view === 'orbit';
   if (!isOrbit && state.reloading > 0) return;

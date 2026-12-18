@@ -1,5 +1,6 @@
 import './voyage.css';
 import { createDestinations, destinationSubtitle, searchDestinations } from '../atlas-destinations.js';
+import { findObservationFor } from '../celestial-observers/_shared/shell.js';
 import { approachLabel, ORBIT_LEVEL } from '../scene/planet-approach.js';
 import { formatCosmicScaleReadout } from '../scene/scale-warp-tunnel.js';
 
@@ -11,6 +12,12 @@ const stages = [
 ];
 const byId = id => document.getElementById(id);
 const entryId = entry => entry.moonId ?? entry.bodyId ?? entry.landmarkId ?? entry.systemId;
+const observationForEntry = entry => {
+  if (!entry || entry.procedural) return null;
+  const targetId = entry.moonId ?? entry.bodyId;
+  if (!targetId) return null;
+  return findObservationFor(entry.systemId ?? 'sol', targetId);
+};
 
 export function installVoyage({ state, scene, galaxy, ledger, navigate, resetInput, refresh, wake, notify }) {
   const app = byId('app'), dialog = byId('atlas-voyage'), deck = byId('voyage-deck');
@@ -37,8 +44,21 @@ export function installVoyage({ state, scene, galaxy, ledger, navigate, resetInp
       const entry = fromRecord(item);
       if (entry && !recent.has(entryId(entry))) recent.set(entryId(entry), entry);
     }
+    const observerEntries = [];
+    const seenObserver = new Set();
+    for (const entry of all) {
+      const id = entryId(entry);
+      if (!id || seenObserver.has(id)) continue;
+      if (observationForEntry(entry)) {
+        seenObserver.add(id);
+        observerEntries.push(entry);
+      }
+    }
+    const obsTab = tabs.find(t => t.dataset.shelf === 'observers');
+    if (obsTab) obsTab.textContent = observerEntries.length ? `✦ 专属观测 (${observerEntries.length})` : '✦ 专属观测';
     const q = query.value.trim();
     const rows = q ? searchDestinations(all, q, names, 48)
+      : shelf === 'observers' ? observerEntries
       : shelf === 'scales' ? [0, 1, 2, 3, 4, 5, 10, 6, 7, 8, 9].map(scale => all.find(e => e.key === 'scale:' + scale))
       : shelf === 'recent' ? [...recent.values()]
       : ['earth','moon','mars','saturn','trappist-1e','jupiter'].map(id =>
@@ -50,13 +70,22 @@ export function installVoyage({ state, scene, galaxy, ledger, navigate, resetInp
       const button = document.createElement('button'), text = document.createElement('span');
       const name = document.createElement('b'), sub = document.createElement('small');
       const id = entryId(entry), custom = names[id];
+      const obs = observationForEntry(entry);
       name.textContent = custom ? custom + ' · ' + entry.name : entry.name;
       const subtitle = destinationSubtitle(entry);
       sub.textContent = entry.key === 'scale:9' ? '开始地球降落 · 模拟航段'
         : entry.key === 'scale:7' ? '前往半人马座 α 星系'
+        : (shelf === 'observers' && obs) ? [obs.label, subtitle].filter(Boolean).join(' · ')
         : subtitle || entry.detail || '返回观测位置';
       text.append(name, sub);
       button.append(text);
+      if (obs) {
+        const obsBadge = document.createElement('em');
+        obsBadge.className = 'voyage-obs-badge';
+        obsBadge.textContent = '✦ 观测';
+        obsBadge.title = `含专属观测器：${obs.label}`;
+        button.append(obsBadge);
+      }
       if (recent.has(id)) {
         const badge = document.createElement('em');
         badge.textContent = '已观测';
