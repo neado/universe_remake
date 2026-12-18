@@ -16,7 +16,15 @@ const build=sha(names.map(n=>n+' '+products[n].sha256+'\n').join('')), frames=[]
   const state=()=>hud.evaluate(h=>({route:h.dataset.route,held:h.dataset.held,pose:JSON.parse(h.dataset.heldCamera||'null'),phase:Number(h.dataset.phase),read:JSON.parse(h.dataset.rendererState||'null'),focus:document.activeElement?.dataset?.nativeFlightAction||document.activeElement?.id||document.activeElement?.tagName,system:window.__ATLAS_EXPLORE__.getStatus().systemId,mode:window.__ATLAS_EXPLORE__.getStatus().cameraMode,dive:window.__ATLAS_EXPLORE__.getStatus().wonderDiveBodyId,active:window.__ATLAS_EXPLORE__.getStatus().wonderDiveActive,focusTag:document.activeElement?.tagName}));
   const waitMode=k=>page.waitForFunction(k=>{const d=document.querySelector('[data-native-flight]')?.dataset;const r=JSON.parse(d?.rendererState||'null');return r?.mode===k&&r.drawnMode===k&&r.draws>0;},k);
   const snap=async(n,caption)=>{await raf();const b=await page.screenshot({path:path.join(out,n),animations:'disabled',timeout:60000});frames.push({file:n,caption,sha256:sha(b),origin:'game-capture',captureScope:'viewport',viewport:[viewport.width,viewport.height],route,build});return b;};
-  const choose=async id=>{if(!await page.locator('[data-body-id="'+id+'"]').isVisible())await guide.click();await page.locator('[data-body-id="'+id+'"] strong').click();};
+  const choose=async id=>{
+    const link=page.locator('[data-body-id="'+id+'"] strong');
+    for(let retry=0;retry<5;retry++){
+      if(await link.isVisible()) {try{await link.click({timeout:2500});return;}catch{}}
+      if(await guide.isVisible()){await guide.click();await page.waitForTimeout(270);}
+      else {await page.keyboard.press('Escape');await page.waitForTimeout(350);}
+    }
+    throw Error('visible guide navigation unavailable for '+id);
+  };
   page.on('pageerror',e=>errors.push(e.message));page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text().slice(0,350));});
   try{
     await page.goto(pathToFileURL(path.resolve(out,'products/explore/atlas-explore.html')).href+'?system='+sys,{waitUntil:'domcontentloaded'});
@@ -67,7 +75,7 @@ const build=sha(names.map(n=>n+' '+products[n].sha256+'\n').join('')), frames=[]
     const preClose=await state();assert.equal(preClose.read.mode,1);await page.keyboard.press('g');await action('compare').waitFor({state:'hidden'});const closed=await state();assert.equal(closed.read.mode,0);assert.equal(closed.focusTag,'CANVAS');await page.keyboard.press('g');await waitMode(0);let reopened=await state();assert.equal(reopened.read.mode,0);assert.equal(reopened.focus,'compare');
     await action('exit').click();await hud.waitFor({state:'hidden'});await raf();const exited=await state();assert.equal(exited.route,'');assert.equal(exited.focusTag,'CANVAS');assert.equal(exited.active,false);
     await page.keyboard.press('1');await raf();const pos=()=>page.evaluate(()=>window.__ATLAS_EXPLORE__.getFlightVector());const before=await pos();await page.waitForTimeout(2500);await page.keyboard.down('w');await page.waitForTimeout(1300);await page.keyboard.up('w');await raf();const after=await pos();const distance=Math.hypot(...after.position.map((x,i)=>x-before.position[i]));assert.ok(distance>.0001);
-    await choose('arr-desert');await page.waitForFunction(()=>window.__ATLAS_EXPLORE__.getStatus().wonderDiveBodyId==='arr-desert'&&window.__ATLAS_EXPLORE__.getStatus().wonderDiveActive);await raf();const neighbor=await state();assert.notEqual(neighbor.route,route);assert.equal(neighbor.dive,'arr-desert');assert.equal(neighbor.active,true);assert.notEqual(neighbor.read?.id,target);await page.keyboard.press('Escape');await choose(target);await waitMode(0);const returned=await state();assert.equal(returned.route,route);
+    await choose('arr-desert');await page.waitForFunction(()=>window.__ATLAS_EXPLORE__.getStatus().wonderDiveBodyId==='arr-desert'&&window.__ATLAS_EXPLORE__.getStatus().wonderDiveActive);await raf();const neighbor=await state();assert.notEqual(neighbor.route,route);assert.equal(neighbor.dive,'arr-desert');assert.equal(neighbor.active,true);assert.notEqual(neighbor.read?.id,target);await page.keyboard.press('Escape');await page.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().wonderDiveActive);await page.waitForTimeout(1200);await choose(target);await waitMode(0);const returned=await state();assert.equal(returned.route,route);
     assert.ok(pairs.every(p=>p.maxChannelOver8>=500&&p.rgbMAE>1),'insufficient physical target change in fixed viewport region');
     assert.deepEqual(errors.filter(s=>!/favicon/i.test(s)),[]);
     const font=execFileSync('fc-match',['Noto Sans CJK SC:lang=zh-cn','--format','%{family}'],{encoding:'utf8'});assert.match(font,/Noto Sans CJK/);

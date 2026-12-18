@@ -1,0 +1,216 @@
+{
+  "comparison": "same locked phase, viewport, production camera, default exposure and graphics preset, moving body-relative frame; old control is rebuilt prior shader, not historical freeze",
+  "oldSource": "2db28254de4e7532300e5eb2416b36289291858295b2bf67684ed4971d02fb20",
+  "oldExploreSha256": "178092bd13f084ca711ec9f95e67dabecb9c5947085fd2eb3c0ae009ba039143",
+  "newExploreSha256": "5ea89847f5fd4eeef815f1ac6dcc3c018e413ed32bfff732bc6a60a1118b05f2",
+  "rows": [
+    {
+      "phasePct": 8,
+      "oldCamera": [
+        -2041.767694,
+        37.135339,
+        -1323.65671,
+        -0.162359,
+        0.11234,
+        0.018609,
+        0.980139,
+        40
+      ],
+      "newCamera": [
+        -1993.662902,
+        37.374296,
+        -1407.866846,
+        -0.162359,
+        0.11234,
+        0.018609,
+        0.980139,
+        40
+      ],
+      "maxQuaternionAndFovDifference": 0.0,
+      "old": {
+        "visible": "01-visible.png",
+        "visibleSha256": "6b1d3062613c444cf0df59ed8469c7441db42c56dbb68ef6ade2bf3398b39875",
+        "absorption": "02-absorption.png",
+        "absorptionSha256": "e065936cd7a77f2bdb49394dff337cba2c988ff268b51bec9710a8aa884b0d2c",
+        "roi": {
+          "left": 535,
+          "top": 342,
+          "width": 90,
+          "height": 102
+        },
+        "visibleYrange5_95": [
+          161.63920000000002,
+          197.3744
+        ],
+        "u365Yrange5_95": [
+          63.539,
+          181.55019999999996
+        ],
+        "spatialCorrelationVisibleVs365": -0.6977240894434148
+      },
+      "new": {
+        "visible": "01-visible.png",
+        "visibleSha256": "460b0a11c2b4ef7f442ab552b931f7e477ff37c2c638c1861c29ec8df658b5f5",
+        "absorption": "02-absorption.png",
+        "absorptionSha256": "e898cf4d178dedc840909df69a0082202a563e52c1286029f0b6e055d8b7f1d0",
+        "roi": {
+          "left": 535,
+          "top": 342,
+          "width": 90,
+          "height": 102
+        },
+        "visibleYrange5_95": [
+          118.42859000000001,
+          194.8918
+        ],
+        "u365Yrange5_95": [
+          62.663,
+          136.0988
+        ],
+        "spatialCorrelationVisibleVs365": 0.9074933796907331
+      }
+    },
+    {
+      "phasePct": 28,
+      "oldCamera": [
+        -2038.789208,
+        30.650359,
+        -1341.721683,
+        -0.162187,
+        0.168151,
+        0.02806,
+        0.971922,
+        40
+      ],
+      "newCamera": [
+        -1990.684416,
+        30.889316,
+        -1425.931819,
+        -0.162187,
+        0.168151,
+        0.02806,
+        0.971922,
+        40
+      ],
+      "maxQuaternionAndFovDifference": 0.0,
+      "old": {
+        "visible": "03-visible.png",
+        "visibleSha256": "93351c828864bcd098e2558501dcfe0d10f002f7111b7beb6277521cc02f59b0",
+        "absorption": "04-absorption.png",
+        "absorptionSha256": "810de36943cfb5a5ade8e0b71e040482e8944bf58b821f9de09a28246dbfaf92",
+        "roi": {
+          "left": 535,
+          "top": 342,
+          "width": 90,
+          "height": 102
+        },
+        "visibleYrange5_95": [
+          178.43059999999997,
+          201.3062
+        ],
+        "u365Yrange5_95": [
+          70.829,
+          182.7628
+        ],
+        "spatialCorrelationVisibleVs365": -0.7790551482161697
+      },
+      "new": {
+        "visible": "03-visible.png",
+        "visibleSha256": "8720ed8cc77f4946779aa8f62e767b14ece3d7b3a187ed5e76b6f45fd314fd3f",
+        "absorption": "04-absorption.png",
+        "absorptionSha256": "db5a9a9f8df568f652a56fd42d190f4127f7cb8a076891c69cab660c13f758d8",
+        "roi": {
+          "left": 535,
+          "top": 342,
+          "width": 90,
+          "height": 102
+        },
+        "visibleYrange5_95": [
+          71.7858,
+          206.5428
+        ],
+        "u365Yrange5_95": [
+          49.8756,
+          189.37539999999998
+        ],
+        "spatialCorrelationVisibleVs365": 0.9078771666268091
+      }
+    },
+    {
+      "phasePct": 53,
+      "oldCamera": [
+        -2032.714857,
+        25.601154,
+        -1357.082203,
+        -0.133308,
+        0.388176,
+        0.056857,
+        0.910119,
+        40
+      ],
+      "newCamera": [
+        -1984.610066,
+        25.840111,
+        -1441.292339,
+        -0.133308,
+        0.388176,
+        0.056857,
+        0.910119,
+        40
+      ],
+      "maxQuaternionAndFovDifference": 0.0,
+      "old": {
+        "visible": "05-visible.png",
+        "visibleSha256": "0b39251b10de54b60583c4b78afa35903fa0c0ebf53b208d1e6a985c1183efca",
+        "absorption": "06-absorption.png",
+        "absorptionSha256": "9460f90f8b52177a5c7cd6cfe6ababe8abc66fd2ab6bd904151b646fcc60c989",
+        "roi": {
+          "left": 535,
+          "top": 342,
+          "width": 90,
+          "height": 102
+        },
+        "visibleYrange5_95": [
+          184.4346,
+          203.3062
+        ],
+        "u365Yrange5_95": [
+          72.829,
+          183.6906
+        ],
+        "spatialCorrelationVisibleVs365": -0.6836297618727426
+      },
+      "new": {
+        "visible": "05-visible.png",
+        "visibleSha256": "58b23443cafdc167e6dc77ebbd7efd5e158266bc3cdbe709b5dd20cc5936c6d5",
+        "absorption": "06-absorption.png",
+        "absorptionSha256": "5890914a76ed92aa72ace718bc3b9b4b3c22ac504f9c34ca0876d014fc086d2e",
+        "roi": {
+          "left": 535,
+          "top": 342,
+          "width": 90,
+          "height": 102
+        },
+        "visibleYrange5_95": [
+          53.80005,
+          199.1004
+        ],
+        "u365Yrange5_95": [
+          44.803399999999996,
+          157.67739999999998
+        ],
+        "spatialCorrelationVisibleVs365": 0.9332395184300525
+      }
+    }
+  ],
+  "softwareRendererFrameIntervalsMs": {
+    "old": {
+      "medianMs": 297.8000000002794,
+      "p90Ms": 376.10000000009313
+    },
+    "new": {
+      "medianMs": 271.5999999998603,
+      "p90Ms": 338.60000000009313
+    }
+  }
+}
