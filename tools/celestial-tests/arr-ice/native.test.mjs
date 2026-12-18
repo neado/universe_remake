@@ -20,11 +20,17 @@ test('frost control changes the actual vertex and normal buffers and optical res
  const re=createNativeEffect(s);assert.deepEqual(re.getReadout(),v0);re.dispose();
 });
 test('hierarchy leaves substantial plate interiors with near-zero frost and joins intermittently, not globally',async()=>{
- const {surface,dir,spine}=await import('../../../src/celestial-observers/arr-ice/terrain.mjs');
+ const {surface,dir,trace,rafts}=await import('../../../src/celestial-observers/arr-ice/terrain.mjs');
  const cells=[];for(let i=0;i<140;i++)for(let j=0;j<75;j++)cells.push(surface(...dir(-2+4*i/139,-.95+1.9*j/74)));
  assert.ok(cells.filter(c=>c.snow<.0004).length/cells.length>.70);
- const trough=surface(...dir(.6,spine(.6))),crest=surface(...dir(.6,spine(.6)+.03));
- assert.ok(trough.snow>crest.snow*3);assert.ok(crest.exposed>trough.exposed+.004);
+ for(const r of rafts){const u=r[0]+.49*(r[1]-r[0]),q=trace(r,u);
+   const crest=surface(...dir(u,q.zc)),toe=surface(...dir(u,q.zc-.77*q.turn*q.w));
+   assert(crest.exposed>toe.exposed+.015);assert(toe.snow>crest.snow+.008);
+   assert(trace(r,r[0]).h===0 && trace(r,r[1]).h===0);
+ }
+ const left=trace(rafts[3],.792),right=trace(rafts[4],.792);
+ assert(Math.abs(left.zc-right.zc)>.045 && left.h>0 && right.h>0);
+ assert(cells.filter(c=>c.fan>.16).length>4 && cells.filter(c=>c.old>.45&&c.crest<.1).length>8);
 });
 test('survey tracks younger ridge through its junction, always outside bedrock and with bounded pose increments',async()=>{
  const T=await import('three'),{survey}=await import('../../../src/celestial-observers/arr-ice/survey.mjs');

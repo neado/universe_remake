@@ -5,18 +5,18 @@ import {surface,dir,spine} from './terrain.mjs';
 export {surface} from './terrain.mjs';
 const owners=new WeakSet();
 const vs=`
-attribute vec4 geology;
+attribute vec4 geology; attribute vec2 deposits; varying vec2 sediment;
 varying vec4 g;
 varying vec3 norm,axis,eye;
 void main(){
-  g=geology; axis=normalize(position);
+  g=geology; sediment=deposits; axis=normalize(position);
   vec4 p=modelMatrix*vec4(position,1.);
   norm=normalize(mat3(modelMatrix)*normal); eye=cameraPosition-p.xyz;
   gl_Position=projectionMatrix*viewMatrix*p;
 }`;
 const fs=`
 uniform vec3 sun;
-uniform float covered;
+uniform float covered; varying vec2 sediment;
 varying vec4 g; varying vec3 norm,axis,eye;
 float h3(vec3 a){a=fract(a*.3183+vec3(.19,.63,.31));a+=dot(a,a.yzx+19.19);return fract((a.x+a.y)*a.z);}
 float n3(vec3 p){vec3 a=floor(p),u=fract(p);u=u*u*(3.-2.*u);return mix(mix(mix(h3(a),h3(a+vec3(1,0,0)),u.x),mix(h3(a+vec3(0,1,0)),h3(a+vec3(1,1,0)),u.x),u.y),mix(mix(h3(a+vec3(0,0,1)),h3(a+vec3(1,0,1)),u.x),mix(h3(a+vec3(0,1,1)),h3(a+vec3(1)),u.x),u.y),u.z);}
@@ -34,9 +34,12 @@ void main(){
   vec3 weather=mix(plate,vec3(.21,.105,.044),.78*silt);
   weather*=1.-.29*hairline;
   weather*=.89+.15*fine+.06*gravel;
-  vec3 wall=mix(weather,vec3(.43,.51,.46),ridge*.64);
+  weather=mix(weather,vec3(.115,.165,.172),sediment.y*.76);
+  float spall=clamp(.48*middle+.52*gravel,0.,1.);
+  vec3 wall=mix(weather,mix(vec3(.46,.54,.50),vec3(.76,.76,.66),spall),ridge*.79);
+  wall=mix(wall,vec3(.52,.61,.61),.33*sediment.x*(.65+.35*fine));
   vec3 ice=mix(wall,vec3(.042,.11,.13)*( .74+.45*coarse),depth*.95);
-  float fill=covered*clamp(.99*depth+.18*g.z*(1.-ridge),0.,1.);
+  float fill=covered*clamp(.76*depth+.98*sediment.x,0.,1.);
   ice=mix(ice,mix(vec3(.55,.69,.67),vec3(.88,.89,.80),fine),fill);
   // Unresolved debris roughness comes from the surface, not screen-space stripes.
   float veins=abs(n3(47.*p+vec3(.25*fine,.95*middle,.5*coarse))-.52);
@@ -72,18 +75,19 @@ export function createNativeEffect({body,id,radius,systemId,route:entry}={}) {
     const xyz=dir(u,v+offset);positions.setXYZ(row*(W+1)+col,...xyz);
   }
   const states=[new Float32Array(positions.count*3), new Float32Array(positions.count*3)];
-  const field=new Float32Array(positions.count*4);
+  const field=new Float32Array(positions.count*4), deposits=new Float32Array(positions.count*2);
   let maxFill=0,maxIndex=-1;
   for(let i=0;i<positions.count;i++){
     const x=positions.getX(i), y=positions.getY(i), z=positions.getZ(i);
     const s=surface(x,y,z);
-    field.set([s.crest,s.floor,s.apron,s.stria],i*4);
+    field.set([s.crest,s.floor,s.apron,s.stria],i*4);deposits.set([s.fan,s.old],i*2);
     for(let m=0;m<2;m++){
       const r=radius*(1+s.exposed+m*s.snow);
       states[m].set([r*x,r*y,r*z],i*3);
     }
     if(s.snow>maxFill){maxFill=s.snow;maxIndex=i;}
   }
+  geom.setAttribute('deposits',new Float32BufferAttribute(deposits,2));
   geom.setAttribute('geology',new Float32BufferAttribute(field,4));
   const normalStates=[];
   for(let m=0;m<2;m++){
@@ -107,7 +111,7 @@ export function createNativeEffect({body,id,radius,systemId,route:entry}={}) {
     mat.uniforms.covered.value=m;mode=m;return true;
   }
   // Slight conservative bound valid for both filled and exposed solutions.
-  geom.computeBoundingSphere(); geom.boundingSphere.radius=radius*1.05;
+  geom.computeBoundingSphere(); geom.boundingSphere.radius=radius*1.085;
   shell.onAfterRender=(_r,_s,_c,_g,drawMat)=>{if(!disposed&&drawMat===mat){draws++;drawnMode=mode;}};
   // This native geological pass resolves the ground. Stock animated ice cloud
   // and coloured limb layers mask trenches; park just those identified shells,

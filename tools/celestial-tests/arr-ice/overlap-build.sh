@@ -1,0 +1,29 @@
+#!/bin/bash
+# Rebuild from pinned development + one target, no edits to coordinator files.
+set -euo pipefail
+src=$(cd "$(dirname "$0")/../../.." && pwd); out=$(realpath -m "${1:?empty scratch directory}"); mode=${2:-new}
+base=2a57622e44af4f0651d9b9985ea1ce34b2e61c95b7277794539fa43895d2b566
+[[ ! -e "$out/src" ]] || { echo "use empty build directory";exit 1; }
+mkdir -p "$out"
+git -C "$src" archive "$base" -- src tools/build-explore.mjs tools/bundle-observation-workers.mjs build-html.mjs assets index.html explore.html package.json|tar -x -C "$out"
+ln -s "$src/node_modules" "$out/node_modules"
+cp -r "$src/src/celestial-observers/arr-ice" "$out/src/celestial-observers/"
+if [[ "$mode" = old ]];then
+ for file in terrain.mjs native.mjs;do
+   git -C "$src" show eb581a1c13d2a912f12f36b891e13d03a6ac0af91385ddf5b159afdc55f95470:src/celestial-observers/arr-ice/"$file" > "$out/src/celestial-observers/arr-ice/$file"
+ done
+fi
+python - "$out" <<'PY'
+import sys
+from pathlib import Path
+e=Path(sys.argv[1])/'src/explore'
+def put(file,imp,*pairs):
+ p=e/file;s=imp+'\n'+p.read_text()
+ for a,b in pairs:
+  assert s.count(a)==1,(file,a);s=s.replace(a,b)
+ p.write_text(s)
+put('native-six-flight.js',"import {createNativeEffect as argent} from '../celestial-observers/arr-ice/native.mjs';",('const targets = new Map([',"const targets = new Map([\n  ['arr-ice',['arrakis-dune',argent,'冰原双脊霜盖对照',null,{defaultOnEntry:true}]],"))
+put('cinematic-dives.js',"import {survey as argentSurvey} from '../celestial-observers/arr-ice/survey.mjs';",("  if(THREE && ctx.systemId==='ancient-gate' && spec.id==='ori-ice')","  if(THREE && ctx.systemId==='arrakis-dune' && spec.id==='arr-ice'){const m=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(m)return argentSurvey(THREE,m,spec.radius,u);}\n  if(THREE && ctx.systemId==='ancient-gate' && spec.id==='ori-ice')"))
+put('explore-scene.js',"import {drawHeldArgent} from '../celestial-observers/arr-ice/hold.mjs';",('|| drawHeldCloudFrame(this) ||','|| drawHeldArgent(this) || drawHeldCloudFrame(this) ||'),('if (pose.packLead || pose.heliosSpokes)','if (pose.argentSurvey || pose.packLead || pose.heliosSpokes)'),('snapDive = pose.oceanica === true','snapDive = pose.argentSurvey === true || pose.oceanica === true'))
+PY
+cd "$out"; node build-html.mjs;node tools/build-explore.mjs;sha256sum dist/atlas-drift.html dist/explore/atlas-explore.html

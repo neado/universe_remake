@@ -3,8 +3,8 @@ export function survey(T,group,r,input){
  const u=Math.min(1,Math.max(0,input)),s=u*u*(3-2*u),v=(a,b)=>new T.Vector3(...dir(a,b));
  const c=group.getWorldPosition(new T.Vector3()), longitude=.60+.36*s; // follows the main ridge past the crosscut at ~0.81
  const lat=spine(longitude), ground=v(longitude,lat);
- const height=2.62*(1-s)**2.4+.48+.28*s**7;
- const eye=v(longitude-.14-.095*s,lat+.11+.065*s);
+ const height=2.94*(1-s)**2.9+.165+.24*s**7;
+ const eye=v(longitude-.14-.195*s,lat+.10+.044*s);
  const camWorld=c.clone().addScaledVector(eye,r*(1+height));
  const lookWorld=c.clone().addScaledVector(ground,r*(1-.62*Math.min(height/2.8,1)));
  const fwdWorld=lookWorld.clone().sub(camWorld).normalize(),up=eye.clone().lerp(new T.Vector3(0,1,0),.65*(1-s)+.17).normalize();
