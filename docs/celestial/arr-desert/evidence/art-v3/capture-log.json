@@ -1,0 +1,813 @@
+{
+  "steps": {
+    "entered": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1015.0559420480586,
+        21.340102659668954,
+        387.0412941785636
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "phase": null,
+      "pose": null,
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "阿拉基斯大峡谷 · 阶壁与风蚀台地",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 1,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "explore-canvas"
+    },
+    "opened": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1015.0559420480586,
+        21.340102659668954,
+        387.0412941785636
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "phase": null,
+      "pose": null,
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "阿拉基斯大峡谷 · 阶壁与风蚀台地",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 5,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "compare"
+    },
+    "far": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1014.9874332121472,
+        21.331637683249987,
+        387.1815705166924
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.02,
+      "pose": [
+        1015.488626,
+        21.670902,
+        379.509996,
+        -0.112855,
+        -0.102363,
+        0.468683,
+        0.870127,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "阿拉基斯大峡谷 · 阶壁与风蚀台地",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 5,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "scrub"
+    },
+    "fork": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1029.9834358025303,
+        20.965048038598248,
+        364.1329476050646
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.34,
+      "pose": [
+        1025.107693,
+        23.080474,
+        354.676605,
+        -0.050027,
+        0.033451,
+        0.467175,
+        0.882115,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "阿拉基斯大峡谷 · 阶壁与风蚀台地",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 14,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "scrub"
+    },
+    "scree": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1024.9815925652424,
+        19.950848366124053,
+        356.54490878383183
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.73,
+      "pose": [
+        1022.329276,
+        25.904621,
+        344.075611,
+        -0.040404,
+        -0.086524,
+        0.329796,
+        0.93921,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "阿拉基斯大峡谷 · 阶壁与风蚀台地",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 22,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "scrub"
+    },
+    "performanceMs": [
+      1483.300000000003,
+      1866.5,
+      2266.699999999997,
+      2399.9000000000087,
+      1866.5999999999913,
+      2399.800000000003,
+      2333.300000000003,
+      2333.199999999997,
+      2833.199999999997,
+      3049.9000000000087,
+      3016.5999999999913,
+      3399.800000000003,
+      3266.5,
+      3133.199999999997,
+      3200,
+      3516.4000000000087,
+      3183.199999999997,
+      3566.5999999999913
+    ],
+    "optical": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1031.0591529236972,
+        18.91976436278602,
+        359.40768023149883
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.52,
+      "pose": [
+        1024.667685,
+        24.105258,
+        348.471399,
+        0.009421,
+        0.034086,
+        0.395876,
+        0.917623,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "阿拉基斯大峡谷 · 阶壁与风蚀台地",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 49,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "scrub"
+    },
+    "contours": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1031.0591529236972,
+        18.91976436278602,
+        359.40768023149883
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.52,
+      "pose": [
+        1024.667685,
+        24.105258,
+        348.471399,
+        0.009421,
+        0.034086,
+        0.395876,
+        0.917623,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 1,
+        "label": "峡谷测高 · 每线 500 m · 模型高差 6.83 km",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 61,
+        "drawnMode": 1,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0.5,
+        "verticalExaggeration": 31
+      },
+      "focus": "compare"
+    },
+    "opticalReturn": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1031.0591529236972,
+        18.91976436278602,
+        359.40768023149883
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.52,
+      "pose": [
+        1024.667685,
+        24.105258,
+        348.471399,
+        0.009421,
+        0.034086,
+        0.395876,
+        0.917623,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "阿拉基斯大峡谷 · 阶壁与风蚀台地",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 71,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "compare"
+    },
+    "other": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1018.9929032183153,
+        23.469163712824574,
+        353.5612604037247
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.91,
+      "pose": [
+        1020.435058,
+        27.284609,
+        341.766567,
+        -0.150615,
+        -0.199145,
+        0.284982,
+        0.925441,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "阿拉基斯大峡谷 · 阶壁与风蚀台地",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 78,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "scrub"
+    },
+    "closedToNatural": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1021.369861773075,
+        22.176029734461167,
+        376.00403271750685
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.18,
+      "pose": [
+        1020.723311,
+        22.594699,
+        367.067516,
+        -0.112912,
+        -0.054564,
+        0.491675,
+        0.861701,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "阿拉基斯大峡谷 · 阶壁与风蚀台地",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 101,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "explore-canvas"
+    },
+    "reset": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        1021.0469785181508,
+        22.164789565197864,
+        376.7172415010432
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "false",
+      "phase": 0.195,
+      "pose": null,
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "阿拉基斯大峡谷 · 阶壁与风蚀台地",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 101,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "compare"
+    },
+    "takeover": {
+      "system": "arrakis-dune",
+      "dive": false,
+      "body": null,
+      "camera": "chase",
+      "position": [
+        1018.5601069540792,
+        22.4790540347543,
+        357.1915643007277
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "",
+      "hudVisible": false,
+      "held": "true",
+      "phase": 0.85,
+      "pose": [
+        1019.100535,
+        26.772155,
+        345.12886,
+        -0.126031,
+        -0.174887,
+        0.301433,
+        0.9288,
+        40
+      ],
+      "readout": null,
+      "focus": "explore-canvas"
+    },
+    "afterFlight": {
+      "system": "arrakis-dune",
+      "dive": false,
+      "body": null,
+      "camera": "chase",
+      "position": [
+        1019.5143940440461,
+        22.172709826088802,
+        355.032161230669
+      ],
+      "velocity": [
+        6.584215123407116,
+        -2.1136576119182315,
+        -14.899053440938545
+      ],
+      "speed": 16.4,
+      "locked": null,
+      "warp": null,
+      "route": "",
+      "hudVisible": false,
+      "held": "true",
+      "phase": 0.85,
+      "pose": [
+        1019.100535,
+        26.772155,
+        345.12886,
+        -0.126031,
+        -0.174887,
+        0.301433,
+        0.9288,
+        40
+      ],
+      "readout": null,
+      "focus": "explore-canvas"
+    },
+    "reentered": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-desert",
+      "camera": "cruise",
+      "position": [
+        995.7805514207549,
+        20.33995234610914,
+        419.90067335679953
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "deep-approach:arr-desert",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.85,
+      "pose": [
+        1019.100535,
+        26.772155,
+        345.12886,
+        -0.126031,
+        -0.174887,
+        0.301433,
+        0.9288,
+        40
+      ],
+      "readout": {
+        "id": "arr-desert",
+        "mode": 0,
+        "label": "阿拉基斯大峡谷 · 阶壁与风蚀台地",
+        "channel": "main-renderer",
+        "talusBlocks": 162,
+        "visible": true,
+        "draws": 12,
+        "drawnMode": 0,
+        "vertexCount": 95493,
+        "lowKm": -4.5473,
+        "highKm": 2.2821,
+        "contourStepKm": 0,
+        "verticalExaggeration": 31
+      },
+      "focus": "compare"
+    },
+    "escape": {
+      "system": "arrakis-dune",
+      "dive": false,
+      "body": null,
+      "camera": "chase",
+      "position": [
+        994.9379297259261,
+        20.30369699932584,
+        421.2625819830199
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-desert",
+      "warp": null,
+      "route": "",
+      "hudVisible": false,
+      "held": "true",
+      "phase": 0.85,
+      "pose": [
+        1019.100535,
+        26.772155,
+        345.12886,
+        -0.126031,
+        -0.174887,
+        0.301433,
+        0.9288,
+        40
+      ],
+      "readout": null,
+      "focus": "explore-canvas"
+    },
+    "neighborIce": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-ice",
+      "camera": "cruise",
+      "position": [
+        -1123.247966857066,
+        34.23375943175161,
+        2667.707547263736
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-ice",
+      "warp": null,
+      "route": "",
+      "hudVisible": false,
+      "held": "true",
+      "phase": 0.85,
+      "pose": [
+        1019.100535,
+        26.772155,
+        345.12886,
+        -0.126031,
+        -0.174887,
+        0.301433,
+        0.9288,
+        40
+      ],
+      "readout": null,
+      "focus": "BODY"
+    },
+    "neighbor": {
+      "system": "arrakis-dune",
+      "dive": true,
+      "body": "arr-lava",
+      "camera": "cruise",
+      "position": [
+        -619.858785517966,
+        28.73832814969687,
+        15.547090485894904
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "locked": "arr-lava",
+      "warp": null,
+      "route": "deep-approach:arr-lava",
+      "hudVisible": true,
+      "held": "true",
+      "phase": 0.85,
+      "pose": [
+        1019.100535,
+        26.772155,
+        345.12886,
+        -0.126031,
+        -0.174887,
+        0.301433,
+        0.9288,
+        40
+      ],
+      "readout": {
+        "id": "arr-lava",
+        "mode": 0,
+        "label": "炽沙 · 凝壳与熔池",
+        "channel": "main-renderer",
+        "visible": true,
+        "draws": 0,
+        "drawnMode": null,
+        "vertexCount": 32625,
+        "heatGain": 1,
+        "peakK": 2445,
+        "hotFraction": 0.0927
+      },
+      "focus": "compare"
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/far.png",
+      "caption": "轨道首景：同一谷口与星环轮廓，地形已随抵近自动装载。"
+    },
+    {
+      "file": "frames/fork.png",
+      "caption": "中距：主谷与支沟交汇，开阔台地和凹陷层次。"
+    },
+    {
+      "file": "frames/scree.png",
+      "caption": "近掠：阳面阶壁和背光崩塌堆落入同一谷底。"
+    },
+    {
+      "file": "frames/03-canyon.png",
+      "caption": "固定机位 A：阳照阶壁、崩落体和遮蔽的谷底。"
+    },
+    {
+      "file": "frames/04-contours.png",
+      "caption": "固定机位 B：同一真实网格的 500 m 等高线。"
+    },
+    {
+      "file": "frames/05-headwall.png",
+      "caption": "沿主谷的反向侧壁与阶地，上方天空可作深度对照。"
+    },
+    {
+      "file": "frames/06-map.png",
+      "caption": "高轨测高：分支峡谷地形并非整球深色条纹。"
+    },
+    {
+      "file": "frames/07-reopen.png",
+      "caption": "重开仍为天然色；末段掠过上游崩塌地。"
+    },
+    {
+      "file": "frames/08-flight.png",
+      "caption": "退出巡飞后 W 推进：原生飞船和普通场景接管。"
+    },
+    {
+      "file": "frames/09-auto.png",
+      "caption": "普通路线重入，无需先开启观测，天然色已开始绘制。"
+    }
+  ],
+  "issues": []
+}

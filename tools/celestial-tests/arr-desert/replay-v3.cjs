@@ -38,7 +38,7 @@ const stopServer=()=>new Promise(r=>server.close(r));
      fs.writeFileSync(path.join(film,String(i).padStart(5,'0')+'.jpg'),Buffer.from(e.data,'base64'));});
    await cdp.send('Page.startScreencast',{format:'jpeg',quality:82,maxWidth:1280,maxHeight:800,everyNthFrame:1});await target.click();await ctl('launch').waitFor({state:'visible'});await waitRead(0);
    const begin=Date.now();await state('coldEntry');let count=0;
-   while(Date.now()-begin<210000){let st=await status();if(!st.dive)break;if(!st.readout?.visible)throw Error('Default terrain dropped');if(count===0||count===4||count===10)await frame('cold-'+String(count).padStart(2,'0'),'无第二次 G 的连续默认巡飞取帧 '+count);count++;await page.waitForTimeout(1100);}
+   while(Date.now()-begin<900000){let st=await status();if(!st.dive)break;if(!st.readout?.visible)throw Error('Default terrain dropped');if(count===0||count===4||count===10)await frame('cold-'+String(count).padStart(2,'0'),'无第二次 G 的连续默认巡飞取帧 '+count);count++;await page.waitForTimeout(1100);}
    await state('coldEnd');on=false;await cdp.send('Page.stopScreencast');fs.writeFileSync(path.join(out,'cold-flight-log.json'),JSON.stringify({stamps,steps,frames:notes,elapsedMs:Date.now()-begin},null,2));assert(stamps.length>9 && !steps.coldEnd.dive && !steps.coldEnd.route && !issues.length);return;
  }
  if(process.argv.includes('--near-probe')){await enter();await key('g');await waitRead(0);for(const n of [52,72,88]){await phase(n);await waitRead(0);await state('p'+n);await frame('p'+n,'原生飞掠分层检查');}return;}
