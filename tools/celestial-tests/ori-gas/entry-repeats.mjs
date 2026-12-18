@@ -1,0 +1,15 @@
+// Fresh Chromium profile for each cold repetition; immediate unmodified reload for warm. Calls only native controls.
+import {chromium} from 'playwright';import {resolve} from 'node:path';import {writeFileSync,readFileSync} from 'node:fs';import {pathToFileURL} from 'node:url';import {performance} from 'node:perf_hooks';import {createHash} from 'node:crypto';
+const [out,...variants]=process.argv.slice(2),jobs=variants.map(a=>{const [tag,file]=a.split('=');return {tag,html:resolve(file),sha:createHash('sha256').update(readFileSync(resolve(file))).digest('hex')}});
+const runs=[],errors=[],save=()=>writeFileSync(out,JSON.stringify({method:'Order rotated each repetition. Cold profile is a new Chromium process; OS caches not forcibly flushed. Warm is reload on same page/browser. fs SHA256 captured before running. No screenshots, no changed presets or scene injection.',jobs,runs,errors},null,2));
+for(let rep=0;rep<3;rep++)for(let k=0;k<jobs.length;k++){
+ const {tag,html}=jobs[(k+rep)%jobs.length],b=await chromium.launch({executablePath:process.env.CHROMIUM,args:['--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
+ try{const p=await b.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1,locale:'zh-CN'});p.setDefaultTimeout(100000);p.on('pageerror',e=>errors.push({tag,rep,e:e.message}));
+ await p.addInitScript(()=>{let c=null;document.addEventListener('click',e=>{if(e.target.closest?.('[data-body-id="ori-gas"]')){c=window.__windMetrics={click:performance.now()};const check=()=>{const h=document.querySelector('[data-native-flight]');if(h?.dataset.route==='deep-approach:ori-gas'&&!h.hidden){c.route=performance.now();c.atRoute=h.dataset.mode;c.r1=null;requestAnimationFrame(()=>{c.r1=performance.now();requestAnimationFrame(()=>{c.r2=performance.now()})})}else requestAnimationFrame(check)};requestAnimationFrame(check)}},true)});
+ for(const cycle of ['cold','warm']){
+ const start=performance.now(),r={tag,rep:rep+1,cycle};await p.goto(pathToFileURL(html).href+'?system=ancient-gate',{waitUntil:'domcontentloaded',timeout:240000});await p.waitForFunction(()=>window.__ATLAS_EXPLORE__?.getStatus()?.systemId==='ancient-gate',null,{timeout:240000});r.bootstrap=performance.now()-start;
+ const row=p.locator('.colony-item[data-body-id="ori-gas"] strong');if(!await row.isVisible())await p.locator('#btn-colony').click();const t=performance.now();await row.click();await p.waitForFunction(()=>Number.isFinite(window.__windMetrics?.r2));
+ r.selectToVisibleTwoRAF=performance.now()-t;r.endToEnd=performance.now()-start;Object.assign(r,await p.evaluate(()=>{const m=window.__windMetrics,s=window.__ATLAS_EXPLORE__.getStatus(),h=document.querySelector('[data-native-flight]');return {browserClickToRoute:m.route-m.click,browserClickToTwoRAF:m.r2-m.click,modeAtRoute:m.atRoute,reading:JSON.parse(h.dataset.rendererState||'null'),quality:s.qualityMode,focus:document.activeElement.tagName}}));runs.push(r);save();console.log(tag,rep+1,cycle,Math.round(r.selectToVisibleTwoRAF),Math.round(r.browserClickToTwoRAF),Math.round(r.endToEnd));
+ }
+ }finally{await b.close();save()}
+}

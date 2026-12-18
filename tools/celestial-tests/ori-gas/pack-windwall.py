@@ -11,7 +11,7 @@ def hashf(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def meta(p):return {'file':str(p.relative_to(EV)),'sha256':hashf(p)}
 r=load(raw/'replay.json');old=load(ctrl/'replay.json');assert r.get('finished') and old.get('finished')
 frames=mkdir('frames');matches=mkdir('matched');perf=mkdir('performance')
-captions={'01-default-no-g':'默认进场｜未打开 G，原生云带已在球体上','02-day-side':'巡飞｜日侧半球和环前缘','03-follow-front':'追迹｜沿同一云界接近','04-wall-approach':'近飞｜暗眼墙迎风侧及锐利卷带','05-fixed-far':'固定远景｜同主景，目标和环为独立几何','06-fixed-medium':'固定中景｜明暗剪切带与断续高云','07-fixed-close':'固定近景 A｜0 h，深色涡心与纬向分界','08-fixed-t12':'固定近景 B｜12 h，南北云迹逆向','09-fixed-t36':'固定近景 C｜36 h，剪切累积','11-egress':'回飞｜离开前沿后的行星与环'}
+captions={'01-default-no-g':'默认进场｜未打开 G，原生云带已在球体上','02-day-side':'巡飞｜日侧半球和环前缘','03-follow-front':'追迹｜沿同一云界接近','04-wall-approach':'日侧回望｜掠过暗眼墙后从另一侧拉远','05-fixed-far':'固定远景｜同主景，目标和环为独立几何','06-fixed-medium':'固定中景｜明暗剪切带与断续高云','07-fixed-close':'固定近景 A｜0 h，深色涡心与纬向分界','08-fixed-t12':'固定近景 B｜12 h，南北云迹逆向','09-fixed-t36':'固定近景 C｜36 h，剪切累积','11-egress':'回飞｜离开前沿后的行星与环'}
 for key in captions:shutil.copyfile(raw/(key+'.png'),frames/(key+'.png'))
 for key in ['05-fixed-far','06-fixed-medium','07-fixed-close']:shutil.copyfile(ctrl/(key+'.png'),matches/('old-'+key+'.png'))
 # A-return is retained separately; do not count a deliberately repeated view.

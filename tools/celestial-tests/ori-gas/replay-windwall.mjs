@@ -9,7 +9,7 @@ const snap=async key=>{await raf(3);reports[key]=await state();await page.screen
 const enter=async id=>{const row=page.locator('.colony-item[data-body-id="'+id+'"] strong');if(!await row.isVisible())await page.locator('#btn-colony').click();await row.click();await page.waitForFunction(x=>document.querySelector('[data-native-flight]').dataset.route==='deep-approach:'+x,id);await raf(3);};
 const mode=async n=>{await page.waitForFunction(n=>document.querySelector('[data-native-flight]').dataset.mode===String(n),n);await raf(3)};
 const scrub=async pct=>{const b=await a('scrub').boundingBox();await page.mouse.click(b.x+8+(b.width-16)*pct/98,b.y+b.height/2);await raf(6);};
-let video=null;
+const nextProof=kind==='new'||kind==='recover';let video=null;
 try{
  await page.goto(pathToFileURL(html).href+'?system=ancient-gate',{waitUntil:'domcontentloaded',timeout:240000});await page.waitForFunction(()=>window.__ATLAS_EXPLORE__?.getStatus()?.systemId==='ancient-gate',null,{timeout:240000});r.browser=browser.version();
  if(kind==='new'){
@@ -18,14 +18,16 @@ try{
  await cdp.send('Page.startScreencast',{format:'jpeg',quality:84,maxWidth:1280,maxHeight:800,everyNthFrame:1});
  video=async()=>{await cdp.send('Page.stopScreencast');writeFileSync(join(clips,'timeline.json'),JSON.stringify(times));r.clip={frames:times.length,seconds:times.at(-1).t-times[0].t};};
  }
+ if(kind==='recover'){const old=JSON.parse(readFileSync(out+'/replay.json','utf8'));Object.assign(reports,old.reports);r.clip=old.clip;r.kind='new';}
  await enter('ori-gas');assert.equal((await state()).reading.mode,0);
  if(kind==='new'){
   await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-native-flight]').dataset.rendererState).cloudDeckReady);await snap('01-default-no-g');assert.equal(await a('compare').isVisible(),false);
   await raf(30);await snap('02-day-side');await raf(36);await snap('03-follow-front');await raf(28);await snap('04-wall-approach');await video();video=null;
+  if((await state()).active){await page.keyboard.press('Escape');await raf(4);}await enter('ori-gas');
  }
  await a('launch').click();await mode(0);r.open=await state();assert.equal(r.open.focus,'compare');await a('hold').click();
  await scrub(12);await snap('05-fixed-far');await scrub(33);await snap('06-fixed-medium');await scrub(50);await snap('07-fixed-close');
- if(kind==='new'){
+ if(nextProof){
  await a('compare').click();await mode(1);await snap('08-fixed-t12');await a('compare').click();await mode(2);await snap('09-fixed-t36');
  await a('compare').click();await mode(0);await snap('10-fixed-return');for(const k of ['08-fixed-t12','09-fixed-t36','10-fixed-return'])assert.deepEqual(reports[k].pose,reports['07-fixed-close'].pose);
  await scrub(78);await snap('11-egress');await a('launch').click();await raf(3);r.close=await state();assert.equal(r.close.reading.mode,0);assert.equal(r.close.focus,'launch');
