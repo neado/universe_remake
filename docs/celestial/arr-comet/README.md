@@ -1,8 +1,9 @@
-# Arrakis 沙海掠空冰彗星 · 尘爆时相
-唯一 ID `arr-comet`，星系 `arrakis-dune`，原生 Explore 路线 `deep-approach:arr-comet`。交付类型：**飞行主景**。保留通用彗核和双尾：观测时仅用真实 Three.js 空心尘壳与颗粒群替换通用彗发，关闭后恢复；不是仪器或贴片。
+# 沙海掠空冰彗星 · 从彗核追踪局部尘锋
 
-两层不同速度的示意尘埃前锋，用同一粒子释放的早/晚模型时相 A/B 对照。外锋半径由 2.15 个目录半径增至 3.698 个，内锋由 1.35 增至 2.322；等质量自由膨胀中，面柱密度按时相比 1.72 的平方反比变暗。着色器以空壳弦长近似视线柱深、模拟近边缘增亮，叠加方向不均匀的尘量；不是光谱、流体模拟或真实天体实测。目标、参数、时间单位与色彩是虚构；双前锋、各向异性及视线近似为推演。
+Explore / Arrakis（游戏虚构星系）→ G 导览 → 沙海掠空冰彗星（`deep-approach:arr-comet`）。无需打开观测 UI，默认的真实飞行主景已显示核、原有双尾及朝向一侧的两组尘锋。G 打开对照，定格后点击对照开关把 A（早）切到 B（晚）；G 关闭面板时恢复 A，退出路线才清理渲染器。
 
-**观测类比：**[NASA/Hubble 17P/Holmes 突发后彗发渐暗的多期照片](https://science.nasa.gov/asset/hubble/comet-17pholmes-hubble-image-series/)；[ESA/Rosetta 对 67P 瞬态尘喷发宽扇与窄羽的区分](https://www.esa.int/media/guide-to-comet-activity)。引文不表明实测到本游戏中的事件。
+**为什么返工。** [旧版原始证据](evidence/README.md)内 26% 和 39% 的尘锋呈全球封闭气泡，52% 后多数镜头未能同时看到彗核及两层尘。不能靠裁图或调全局曝光修复。新模型每层只有四段有间隙的有限宽度曲面，几何并不闭合；每条带按角度出现起伏和深度弯折，羽化边缘和不均匀柱密度产生局部透光，稀薄三维颗粒把可见结构连到核侧的喷出区。场景深度测试保留实体核遮挡尘带的能力。巡飞镜头绕真实运动的核，而非飞入尘壳内。原生光照、双尾、天空和曝光并未通过全屏改色替代。
 
-**正式接线：**协调员将 `src/celestial-observers/arr-comet/native.mjs` 的 `createNativeEffect` 注册进 Explore 飞行 HUD 的 `arrakis-dune/arr-comet` 条目。精确改动见 `tools/celestial-tests/arr-comet/wire-local.mjs`。候选分支不直接改共享入口。独立复现：在干净候选源码副本执行该脚本、`node build-html.mjs` 与 `node tools/build-explore.mjs`。从 Arrakis 导览图选沙海掠空冰彗星，G 开关观测，定格机位后点击“切换实景对照”，滑杆可改变巡游机位，Esc 返回飞船。源码测验：`node --test tools/celestial-tests/arr-comet/model.test.mjs`。
+**观测与模型分开。** [NASA/Hubble 17P/Holmes 多期彗发影像](https://science.nasa.gov/asset/hubble/comet-17pholmes-hubble-image-series/)是突发后的形态与亮度演化类比；图中不是本虚构目标。A、B 并非本目标两次实拍：这里是瞬发、自相似自由膨胀、忽略后续粒子生成的玩具模型。B 的空间尺度为 A 的 1.72 倍，单位面积柱量按 1/1.72² 缩放。实际网格外层倍率为 2.15→3.698 个目录半径，这只是名义前锋尺度，不是非球形表面的最大半径。扇向、活跃区域、颜色、相位、厚度均为设计选择；不反演真实 17P 的喷发速度、矿物或光度。
+
+**协调接线。** 从冻结开发线基线复制一个独立构建目录，覆盖本目标源码，用 `tools/celestial-tests/arr-comet/wire-v2.mjs` 注册默认效果及目标镜头；共享源码不在本候选变更中。原版说明、旧截图与旧产品均保留。见[返工证据](evidence-v2/README.md)。
