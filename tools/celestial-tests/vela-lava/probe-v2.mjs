@@ -39,18 +39,18 @@ async function run(id) {
  const selector=act=>p.locator('[data-native-flight-action="'+act+'"]');
  const settled=()=>p.waitForTimeout(550);
  async function select(target) {
-   await p.keyboard.press('g');
-   await p.locator('button.colony-item[data-body-id="'+target+'"] strong').click();
+   const row=p.locator('button.colony-item[data-body-id="'+target+'"] strong');
+   if(!await row.isVisible())await p.keyboard.press('Shift+g');
+   await row.click();
    await p.waitForFunction(t=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId===t,target);
  }
  async function setPhase(value) {
    const slider=selector('scrub');
-   const box=await slider.boundingBox();
-   assert(box&&box.width>35);
-   await slider.click({position:{x:8+(box.width-16)*value/98,y:box.height/2}});
-   const got=Number(await slider.inputValue());
-   const delta=value-got;
-   for(let i=0;i<Math.abs(delta);i++) await slider.press(delta<0?'ArrowLeft':'ArrowRight');
+   const hud=p.locator('[data-native-flight]');
+   if(await hud.getAttribute('data-held')!=='true'){await selector('hold').click();await p.waitForFunction(()=>document.querySelector('[data-native-flight]').dataset.held==='true')}
+   await slider.focus();await slider.press('Home');
+   for(let i=0;i<value;i++)await slider.press('ArrowRight');
+   console.log('scrub',value,await slider.inputValue(),await hud.getAttribute('data-phase'),await hud.getAttribute('data-held'));
    await p.waitForFunction(v=>{
      const e=document.querySelector('[data-native-flight]');
      return e?.dataset.held === 'true' && Math.abs(Number(e.dataset.phase)-v/100)<0.00001;
@@ -107,6 +107,7 @@ async function run(id) {
    const restore=await read();assert.equal(restore.measured.drawnMode,0);assert.deepEqual(before.camera,restore.camera);
    const control=out+'/'+phase+'-restored.png'; await p.screenshot({path:control,animations:'disabled'});
    frames.push({phase,before,after,restore,pathA:basename(pathA),pathB:basename(pathB),control:basename(control),flightA:poseA.flight,flightB:poseB.flight});
+   await writeFile(out+'/frames-checkpoint.json',JSON.stringify({id,sys,defaultEntry,frames}));
    console.log(JSON.stringify({id,phase,mode:after.mode,openingFactor:after.measured.apertureFactor}));
    await p.keyboard.press('g');
    await p.keyboard.press('g');
@@ -147,6 +148,10 @@ async function run(id) {
   for(const f of trace){assert(f.u>=.04);if(samples.length)assert(f.u>=samples.at(-1).u);samples.push(f)}
   const intervals=trace.slice(1).map((x,i)=>x.t-trace[i].t).sort((a,b)=>a-b);
   const perf={samples:trace.length,elapsedMS:trace.at(-1).t,medianRAF:intervals[Math.floor(intervals.length*.5)],p95RAF:intervals[Math.floor(intervals.length*.95)],fps:1000*(trace.length-1)/trace.at(-1).t};
+  await writeFile(out+'/flight-checkpoint.json',JSON.stringify({trace,perf}));
+  if(process.env.ATLAS_LEGACY_CONTROL==='1'){
+    await writeFile(out+'/trial.json',JSON.stringify({id,sys,defaultEntry,entry,frames,trace,perf,errors},null,2));return;
+  }
   // verify closing while cooled resets visible geology *without* leaving the celestial route.
   await setPhase(30);await selector('compare').click(); await rendered(1);
   await selector('launch').click();await rendered(0);assert(await selector('compare').isHidden());
