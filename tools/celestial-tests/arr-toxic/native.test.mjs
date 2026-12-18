@@ -25,3 +25,23 @@ test('continuous eye-wall flyby, clear surface and 0 jumps across 101 phase mark
  let prev=null;for(let i=0;i<=100;i++){const p=cloudWallPass(s,i/100,ctx);assert.ok(p.camWorld.distanceTo(c)>1.6*s.radius);assert.equal(p.fov,43);assert.ok(Math.abs(p.camUpWorld.dot(p.fwdWorld))<1e-6);if(prev)assert.ok(p.camWorld.distanceTo(prev.camWorld)<2);prev=p;}
  assert.equal(cloudWallPass({...s,id:'arr-gas'},.4,ctx),null);
 });
+import {eyeAxis} from '../../../src/celestial-observers/arr-toxic/cloud.mjs';
+const axis=new T.Vector3(...eyeAxis).normalize(),east=axis.clone().cross(new T.Vector3(0,1,0)).normalize(),north=east.clone().cross(axis);
+test('half-radius survey crosses a real oblique wall with ship and deck clearance, not a zoom',()=>{
+ const sp={id,radius:16,pos:[0,0,0]},ctx={systemId,THREE:T},eye=axis.clone().multiplyScalar(sp.radius*1.024);
+ const angle=t=>cloudWallPass(sp,t,ctx).camWorld.sub(eye).angleTo(axis)*180/Math.PI;
+ assert.ok(angle(.53)>58&&angle(.53)<70&&angle(.53)-angle(.28)>35);
+ for(let i=0;i<=100;i++){const p=cloudWallPass(sp,i/100,ctx);assert.ok(p.shipWorld.length()>2.15*sp.radius);assert.equal(p.fov,43);}
+});
+test('eyewall has transparent azimuthal sectors, variable crest height, exposed but textured lower deck',()=>{
+ for(const r of [.23,.28,.35]){let gaps=[],caps=[];
+  for(let i=0;i<360;i++){let a=i*Math.PI/180,x=r*Math.cos(a)/1.02,y=r*Math.sin(a)/1.54;
+   const v=axis.clone().multiplyScalar(Math.sqrt(1-x*x-y*y)).addScaledVector(east,x).addScaledVector(north,y),f=sampleCloud(...v.toArray());
+   if(f[2]<.035)gaps.push(f[1]);if(f[2]>.65)caps.push(f[2]);}
+  assert.ok(gaps.length>150 && caps.length>18);assert.ok(Math.max(...gaps)-Math.min(...gaps)>.13);
+ }
+ const body=new Group(),globe=new Mesh(new SphereGeometry(16),new MeshBasicMaterial());body.add(globe);body.userData={planetBody:globe,sunDir:axis};
+ const effect=createNativeEffect({id,route,systemId,body,radius:16});const pos=body.children[2].geometry.attributes.position,v=new T.Vector3(),r=[];
+ for(let i=0;i<pos.count;i++)r.push(v.fromBufferAttribute(pos,i).length()/16);
+ assert.ok(Math.max(...r)>1.079);assert.ok(Math.abs(Math.min(...r)-1.041)<.00001);effect.dispose();
+});

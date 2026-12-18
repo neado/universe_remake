@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {id,systemId,route,bands,bake,transmission} from './cloud.mjs';
+import {id,systemId,route,bands,bake,transmission,sampleCloud} from './cloud.mjs';
 const owners=new WeakSet();
 export const replacesAutomaticSky=s=>!!(s?.wonderDive?.active && !s.skyPass && s.warpState==='idle' && s.currentSystemId===systemId && s.wonderDive.systemId===systemId && s.wonderDive.bodyId===id && s.wonderMeshes?.some(w=>w.spec?.id===id&&owners.has(w.mesh)));
 const vert=`varying vec3 localN; varying vec2 st; varying vec3 wn,world;
@@ -14,10 +14,33 @@ void main(){
  // give puffed boundaries; narrow, uneven filaments are strongest on sheared walls.
  vec3 d=normalize(localN);
  float A=dot(d,vec3(-.757678,0.,.652630)),B=dot(d,vec3(-.12730,.98078,-.14780)),front=dot(d,vec3(.640217,.195066,.743252));
- float r=length(vec2(A*1.02,B*1.54)),rot=3.93*exp(-5.2*r*r)*(1.-smoothstep(.60,.95,r))*smoothstep(.10,.34,front);
+ float r=length(vec2(A*1.02,B*1.54)),rot=1.82*exp(-5.2*r*r)*(1.-smoothstep(.60,.95,r))*smoothstep(.10,.34,front);
  float sn=sin(rot),cs=cos(rot),a=A*cs-B*1.54*sn,b=B*cs+A*sn/1.54;
  vec2 flow=vec2(a+.13*sin(8.*b),b+.07*sin(5.*a));
  vec2 warp=texture2D(grain,flow*vec2(.94,1.8)).rg-.5;
+ // Displaced upper shell is masked before the lower-deck shading path.
+ // Long gaps are genuinely transparent down to the illuminated deck.
+ vec2 stepUV=vec2(1./768.,1./384.);
+ vec3 te=normalize(cross(vec3(0.,1.,0.),n)+vec3(1e-6,0.,0.)),tn=normalize(cross(n,te));
+ if(upper>.5){
+   float cloud=m.b;
+   float tu=texture2D(field,st+vec2(stepUV.x,0.)).b-texture2D(field,st-vec2(stepUV.x,0.)).b;
+   float tv=texture2D(field,st+vec2(0.,stepUV.y)).b-texture2D(field,st-vec2(0.,stepUV.y)).b;
+   float scallop=texture2D(grain,flow*vec2(2.7,3.8)+.27*warp).r-.5;
+   float fleck=texture2D(grain,flow*vec2(6.2,8.7)+.4*scallop).g-.5;
+   float cover=smoothstep(.055,.82,cloud*(1.+.70*scallop+.35*fleck));
+   if(cover<.012)discard;
+   vec3 slope=normalize(n+3.8*tu*te-3.25*tv*tn);
+   float lit=max(0.,dot(slope,l)), day=smoothstep(-.13,.30,inc);
+   float sh=.055+.14*day+.82*lit;
+   vec3 streak=mix(vec3(.50,.38,.20),vec3(.85,.80,.64),clamp(.38+.45*cloud+.55*scallop+.30*fleck,0.,1.));
+   float ot=exp(-coef*(.16+.44*cloud)/mu);
+   vec3 col=mix(streak,vec3(.48,.65,.74),band)*sh*(.29+.71*ot);
+   gl_FragColor=vec4(col,cover*(.45+.48*day));
+   #include <tonemapping_fragment>
+   #include <colorspace_fragment>
+   return;
+ }
  vec2 mesos=flow*vec2(3.65,12.3)+.185*warp;
  float puffs=texture2D(grain,mesos).r-.5,threads=texture2D(grain,mesos*vec2(2.1,3.3)+.05*warp+.056*puffs).g-.5;
  float crestlet=texture2D(grain,mesos*vec2(1.01,.74)+.17*warp).b-.5;
@@ -25,17 +48,16 @@ void main(){
  m.g=clamp(.018+.97*m.g+tex,0.,1.);m.r=clamp(m.r-.52*tex,0.,1.);
  m.b=clamp(m.b+(.20*threads+.24*crestlet)*smoothstep(.05,.46,m.b),0.,1.);
 
- vec2 stepUV=vec2(1./768.,1./384.);
  float du=texture2D(field,st+vec2(stepUV.x,0.)).g-texture2D(field,st-vec2(stepUV.x,0.)).g;
  float dv=texture2D(field,st+vec2(0.,stepUV.y)).g-texture2D(field,st-vec2(0.,stepUV.y)).g;
- vec3 tanE=normalize(cross(vec3(0.,1.,0.),n)+vec3(1e-6,0.,0.)),tanN=normalize(cross(n,tanE));
+ vec3 tanE=te,tanN=tn;
  vec3 crest=normalize(n+.94*du*tanE-1.2*dv*tanN);
  float direct=max(0.,dot(crest,l)),day=smoothstep(-.12,.38,inc), twilight=smoothstep(-.15,.15,inc);
  float deck=.11+1.68*m.r*m.r+.37*(1.-m.g);
  float tr=exp(-coef*deck/mu);
  // Shadows fall down-light from the raised veil onto the underlying deck.
- vec2 offset=vec2(dot(l,tanE),dot(l,tanN))*.012/max(.28,inc);
- float shade=1.-.39*texture2D(field,st+offset).b*day;
+ vec2 offset=vec2(dot(l,tanE)*.013,dot(l,tanN)*.026)/max(.34,inc);
+ float shade=1.-.58*smoothstep(.07,.80,texture2D(field,st+offset).b)*day;
  vec3 deep=vec3(.048,.084,.081),warm=vec3(.55,.352,.121),light=vec3(.83,.715,.434);
  vec3 albedo=mix(deep,warm,smoothstep(.09,.66,m.g));albedo=mix(albedo,light,smoothstep(.45,.92,m.g));
  vec3 amber=albedo*(.024+.16*twilight+.86*direct)*shade*(.58+.42*tr);
@@ -44,14 +66,7 @@ void main(){
  // Simulated UV intensity is luminance first; hue is a continuous display convention.
  vec3 uv=vec3(.005,.008,.015)+signal*mix(vec3(.58,.63,.80),vec3(.77,.91,.95),smoothstep(.02,.38,signal));
  vec3 col=mix(amber,uv,band);
- float alpha=1.;
- if(upper>.5){
-   float thin=smoothstep(.12,.73,m.b);
-   alpha=thin*(.14+.38*day)*(1.-.47*band);
-   if(alpha<.008)discard;
-   col=mix(vec3(.70,.68,.47),vec3(.37,.53,.67),band)*(.065+.94*sqrt(max(0.,inc)));
- }
- gl_FragColor=vec4(col,alpha);
+ gl_FragColor=vec4(col,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`;
@@ -75,7 +90,14 @@ export function createNativeEffect({body,id:given,systemId:sys,route:path,radius
  const uniforms={grain:{value:grain},field:{value:field},sun:{value:sun},band:{value:0},coef:{value:bands[0].coefficient}};
  const layers=[0,1].map(i=>{
   const mat=new T.ShaderMaterial({name:i?'arr-toxic:broken-cirrus':'arr-toxic:absorber-layer',uniforms:{...uniforms,upper:{value:i}},vertexShader:vert,fragmentShader:frag,transparent:!!i,depthWrite:!i});
-  const mesh=new T.Mesh(new T.SphereGeometry(radius*(i?1.041:1.024),96,56),mat);mesh.name=i?'高层流丝':'云顶剪切边界';body.add(mesh);return mesh;
+  const geo=new T.SphereGeometry(radius*(i?1.041:1.024),i?128:96,i?80:56);
+  if(i){
+    const pos=geo.attributes.position,v=new T.Vector3();
+    for(let k=0;k<pos.count;k++){v.fromBufferAttribute(pos,k).normalize();
+      const top=sampleCloud(v.x,v.y,v.z)[2];v.multiplyScalar(radius*(1.041+.041*top));pos.setXYZ(k,v.x,v.y,v.z);}
+    pos.needsUpdate=true;geo.computeBoundingSphere();
+  }
+  const mesh=new T.Mesh(geo,mat);mesh.name=i?'高层流丝':'云顶剪切边界';body.add(mesh);return mesh;
  });
  const hidden=body.children.filter(o=>o.name==='PlanetaryDynamicCloudShell').map(o=>[o,o.visible]);for(const [o] of hidden)o.visible=false;
  owners.add(body);let disposed=false,draws=0,drawn=null;

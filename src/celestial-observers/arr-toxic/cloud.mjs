@@ -21,6 +21,28 @@ function fb(x,y,z){return .58*noise(x,y,z)+.27*noise(2*z+4,2*x+7,2*y+1)+.15*nois
 // Twist on the unit sphere, so the survey vortex crosses no equirectangular texture seam.
 export const eyeAxis=Object.freeze([.64,.195,.743]);
 const satStep=(a,b,t)=>{let v=sat((t-a)/(b-a));return v*v*(3-2*v)};
+// Detached anvils are local streamlines, not concentric rings. Radius, pitch,
+// radial cross section and position vary separately along each ridge.
+const anvils=[
+  [-2.50,1.80,.220,.143,.073,.64], [.05,.99,.296,-.106,.096,2.8],
+  [1.87,.69,.280,.092,.055,4.9], [-.72,1.19,.530,-.115,.067,1.8]
+];
+function foldedArc(theta,r,rough,crimp){
+ let top=0;
+ for(const [center,span,r0,pitch,depth,phase] of anvils){
+   const a=theta-center,da=a>Math.PI?a-2*Math.PI:a < -Math.PI?a+2*Math.PI:a;
+   const u=da/span;if(Math.abs(u)>=1)continue;
+   const taper=1-satStep(.55,1,Math.abs(u));
+   const ridge=r0+pitch*u+.030*Math.sin(3.6*u+phase)+.042*rough;
+   const breadth=depth*(.39+.62*taper)*(.86+.32*Math.sin(4.2*u+phase)+.58*crimp);
+   const q=(r-ridge)/Math.max(.008,breadth);
+   // Upwind face is steep; the leeward side detaches into puffs.
+   const flank=q<0?1.45:.78;
+   const core=1-satStep(.14,1.0,Math.abs(q)*flank);
+   top=Math.max(top,core*taper*sat(.85+rough+crimp*.73));
+ }
+ return top;
+}
 export function sampleCloud(x,y,z){
   const ex=.640217,ey=.195066,ez=.743252;
   const eastX=-.757678,eastZ=.652630;
@@ -30,7 +52,7 @@ export function sampleCloud(x,y,z){
   const dis=fb(x*7,y*7,z*7)-.5;
   const r=radial+.021*dis;
   // Curved, unevenly wound inflow converges onto a bounded eye. No pasted eye sprite.
-  const curl=front>.1?3.93*Math.exp(-5.2*r*r)*(1-satStep(.60,.95,r)):0;
+  const curl=front>.1?1.82*Math.exp(-5.2*r*r)*(1-satStep(.60,.95,r)):0;
   const cc=Math.cos(curl),ss=Math.sin(curl);
   let yy=y+(b*(cc-1)+a*ss/1.54)*.92;
   let xx=x+(a*(cc-1)-b*1.54*ss)*eastX,zz=z+(a*(cc-1)-b*1.54*ss)*eastZ;
@@ -41,11 +63,16 @@ export function sampleCloud(x,y,z){
   const thread=fb(20*xx-q,133*shear+4.4*e,22*zz+q);
   const feather=1-satStep(.022,.21,Math.abs(e-.49+.13*(thread-.48)));
   const jet=.52+.22*Math.sin(17.7*shear+3.1*sw)+.11*Math.sin(32*shear-2.2*ripple)+.23*(sw-.50);
-  const ring=front>0?Math.exp(-Math.pow((r-.161)/.042,2)):0;
-  const clear=front>0?1-satStep(.060,.135,r):0;
-  const plume=sat(.11+.68*jet+.75*(e-.46)+.34*(thread-.46)+.30*ring-.56*clear);
-  const haze=sat(.22+.49*(1-jet)+.44*(sw-.48)+.33*(1-plume)+.27*clear-.28*ring);
-  const cirri=sat(satStep(.39,.76,.4*ripple+.6*thread)*feather*(.38+.77*jet)+.22*ring*(.5+thread));
+  const clear=front>0?1-satStep(.062,.123,r):0;
+  const storm=satStep(.15,.58,front)*(1-satStep(.54,.85,r));
+  const eddy=fb(a*13.5+4*ripple,2*b*8.5+3.8*sw,z*6);
+  const localDeck=.43+.35*(sw-.5)+.33*(eddy-.48)+.30*(e-.5)+.18*(thread-.46)
+       +.085*Math.sin(15*shear+5*sw)-.40*clear;
+  const plume=sat(lerp(.11+.68*jet+.75*(e-.46)+.34*(thread-.46),localDeck,storm));
+  const haze=sat(.22+.49*(1-jet)+.44*(sw-.48)+.33*(1-plume)+.23*clear);
+  const fray=fb(a*32+2.4*sw,b*37+1.7*ripple,z*11)-.48;
+  const top=foldedArc(Math.atan2(1.54*b,1.02*a),r,dis,fray);
+  const cirri=sat(lerp(satStep(.39,.76,.4*ripple+.6*thread)*feather*(.38+.77*jet),top,storm));
   return [haze,plume,cirri];
 }
 export function bake(w=768,h=384){
