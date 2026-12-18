@@ -1,0 +1,291 @@
+{
+  "meshVertexCount": 86299,
+  "viewport": [
+    1280,
+    800
+  ],
+  "fovFromActualNativeHold": 40,
+  "method": "Depth test on exposed native mesh with body-local survey camera. Different raft or floor behind an opaque nearer raft, gap >0.17 world units, interior viewport, excludes areas covered by HUD; sightline clears a sphere enclosing the unrafted background and older groove lips (radius 1.021R). Supplemental analysis, not gameplay.",
+  "stats": [
+    {
+      "phase": 0.32,
+      "registeredLiveCamera": true,
+      "visibleLandmarks": {
+        "olderGroove": {
+          "score": 0.9435361728923405,
+          "weight": 0.9994035363197327,
+          "pixel": [
+            571,
+            519
+          ],
+          "meshVertex": 55024
+        },
+        "frostFan": {
+          "score": 0.9892746554148918,
+          "weight": 1,
+          "pixel": [
+            627,
+            383
+          ],
+          "meshVertex": 36220
+        },
+        "youngRidge": {
+          "score": 0.9555703598542227,
+          "weight": 0.9742119312286377,
+          "pixel": [
+            687,
+            417
+          ],
+          "meshVertex": 41549
+        }
+      },
+      "qualifyingOccludedVertices": 29,
+      "distinctRaftToRaft": 0,
+      "example": {
+        "meshVertex": 52853,
+        "referenceSphereClearance": 0.3216902771088108,
+        "target": {
+          "raft": null,
+          "lon": 1.6462237331284015,
+          "lat": -0.05042045985121411,
+          "relief": 0.023464338975722088
+        },
+        "occluder": {
+          "raft": 5,
+          "lon": 1.4069543023488993,
+          "lat": 0.027322384474669517,
+          "relief": 0.047563870780330975
+        },
+        "gap": 3.65196,
+        "pixel": [
+          236,
+          416
+        ]
+      }
+    },
+    {
+      "phase": 0.59,
+      "registeredLiveCamera": true,
+      "visibleLandmarks": {
+        "frostFan": {
+          "score": 0.9089504464686792,
+          "weight": 1,
+          "pixel": [
+            862,
+            483
+          ],
+          "meshVertex": 35804
+        },
+        "olderGroove": {
+          "score": 0.5371877902231917,
+          "weight": 0.6551510691642761,
+          "pixel": [
+            441,
+            614
+          ],
+          "meshVertex": 51746
+        },
+        "youngRidge": {
+          "score": 0.8753833232390714,
+          "weight": 1,
+          "pixel": [
+            360,
+            256
+          ],
+          "meshVertex": 44774
+        }
+      },
+      "qualifyingOccludedVertices": 293,
+      "distinctRaftToRaft": 192,
+      "example": {
+        "meshVertex": 51234,
+        "referenceSphereClearance": 0.29991362056677495,
+        "target": {
+          "raft": 5,
+          "lon": 1.4706593493192628,
+          "lat": 0.009936342944733733,
+          "relief": 0.04872622911773994
+        },
+        "occluder": {
+          "raft": 4,
+          "lon": 1.0680373638796894,
+          "lat": 0.13466783265748808,
+          "relief": 0.04050715961743534
+        },
+        "gap": 6.1016,
+        "pixel": [
+          433,
+          22
+        ]
+      }
+    },
+    {
+      "phase": 0.7,
+      "registeredLiveCamera": false,
+      "visibleLandmarks": {
+        "olderGroove": {
+          "score": 0.7640252367475807,
+          "weight": 0.8820856809616089,
+          "pixel": [
+            831,
+            190
+          ],
+          "meshVertex": 30867
+        },
+        "frostFan": {
+          "score": 0.5392672463309929,
+          "weight": 0.6609815955162048,
+          "pixel": [
+            854,
+            614
+          ],
+          "meshVertex": 34982
+        },
+        "youngRidge": {
+          "score": 0.8869159683344134,
+          "weight": 1,
+          "pixel": [
+            390,
+            264
+          ],
+          "meshVertex": 46004
+        }
+      },
+      "qualifyingOccludedVertices": 265,
+      "distinctRaftToRaft": 262,
+      "example": {
+        "meshVertex": 50017,
+        "referenceSphereClearance": 0.3042978885509946,
+        "target": {
+          "raft": 5,
+          "lon": 1.3990522823660685,
+          "lat": 0.03198801385683576,
+          "relief": 0.047741309144793576
+        },
+        "occluder": {
+          "raft": 4,
+          "lon": 1.0307174151200824,
+          "lat": 0.14673243375766862,
+          "relief": 0.03521745159551193
+        },
+        "gap": 5.56986,
+        "pixel": [
+          651,
+          60
+        ]
+      }
+    },
+    {
+      "phase": 0.78,
+      "registeredLiveCamera": false,
+      "visibleLandmarks": {
+        "olderGroove": {
+          "score": 0.8746485134232965,
+          "weight": 0.995724618434906,
+          "pixel": [
+            889,
+            231
+          ],
+          "meshVertex": 28819
+        },
+        "youngRidge": {
+          "score": 0.8973636136602414,
+          "weight": 1,
+          "pixel": [
+            441,
+            245
+          ],
+          "meshVertex": 44774
+        },
+        "frostFan": {
+          "score": 0.8868893298459964,
+          "weight": 1,
+          "pixel": [
+            400,
+            251
+          ],
+          "meshVertex": 55796
+        }
+      },
+      "qualifyingOccludedVertices": 394,
+      "distinctRaftToRaft": 327,
+      "example": {
+        "meshVertex": 51238,
+        "referenceSphereClearance": 0.29438024184383593,
+        "target": {
+          "raft": 5,
+          "lon": 1.4420165310317876,
+          "lat": 0.014500571227281435,
+          "relief": 0.048098856566779036
+        },
+        "occluder": {
+          "raft": 4,
+          "lon": 1.0525256347804801,
+          "lat": 0.1406720397131325,
+          "relief": 0.037892298425846516
+        },
+        "gap": 5.91855,
+        "pixel": [
+          671,
+          78
+        ]
+      }
+    },
+    {
+      "phase": 0.86,
+      "registeredLiveCamera": true,
+      "visibleLandmarks": {
+        "olderGroove": {
+          "score": 0.8965198263129064,
+          "weight": 0.995724618434906,
+          "pixel": [
+            864,
+            288
+          ],
+          "meshVertex": 28819
+        },
+        "youngRidge": {
+          "score": 0.9117051345171213,
+          "weight": 1,
+          "pixel": [
+            455,
+            282
+          ],
+          "meshVertex": 44774
+        },
+        "frostFan": {
+          "score": 0.8893782577826226,
+          "weight": 0.9998773336410522,
+          "pixel": [
+            433,
+            226
+          ],
+          "meshVertex": 53750
+        }
+      },
+      "qualifyingOccludedVertices": 494,
+      "distinctRaftToRaft": 344,
+      "example": {
+        "meshVertex": 51638,
+        "referenceSphereClearance": 0.2992283390003845,
+        "target": {
+          "raft": 5,
+          "lon": 1.5064629029467154,
+          "lat": -0.0009528006547758392,
+          "relief": 0.04711469414406233
+        },
+        "occluder": {
+          "raft": 4,
+          "lon": 1.1037413942835024,
+          "lat": 0.13037050649088486,
+          "relief": 0.04211539182791513
+        },
+        "gap": 6.13344,
+        "pixel": [
+          667,
+          65
+        ]
+      }
+    }
+  ]
+}

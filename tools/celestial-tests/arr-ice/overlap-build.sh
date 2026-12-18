@@ -9,6 +9,10 @@ git -C "$src" archive "$base" -- src tools/build-explore.mjs tools/bundle-observ
 ln -s "$src/node_modules" "$out/node_modules"
 cp -r "$src/src/celestial-observers/arr-ice" "$out/src/celestial-observers/"
 if [[ "$mode" = old ]];then
+ # Preserve the revised camera even when its terrain dependency is old.
+ # Otherwise two different spine() paths shift the eye and mimic a visual change.
+ f="$out/src/celestial-observers/arr-ice"; cp "$f/terrain.mjs" "$f/common-survey-shape.mjs"
+ sed -i "s|./terrain.mjs|./common-survey-shape.mjs|" "$f/survey.mjs"
  for file in terrain.mjs native.mjs;do
    git -C "$src" show eb581a1c13d2a912f12f36b891e13d03a6ac0af91385ddf5b159afdc55f95470:src/celestial-observers/arr-ice/"$file" > "$out/src/celestial-observers/arr-ice/$file"
  done

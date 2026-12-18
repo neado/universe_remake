@@ -1,0 +1,198 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-ice",
+  "sourceCommit": "917e9cf8baabd832f0fa64d150b9d22d1e2323cd2f237c1bf41791dab45060b7",
+  "build": "aec8529048a81346fe3620b8a68add05006e4c9ca9df888c33f132d522b07546",
+  "products": {
+    "atlas-drift.html": {
+      "file": "frozen/atlas-drift.html",
+      "sha256": "371a9308e61925110f52750d16d6de0165fd919f2f64d4c64272ec325f82e7a6"
+    },
+    "explore/atlas-explore.html": {
+      "file": "frozen/explore/atlas-explore.html",
+      "sha256": "340c4962aa341f136e1102754e9bb95e9dba6ab19050d474cd851b17d86c3583"
+    }
+  },
+  "routes": {
+    "deep-approach:arr-ice": {
+      "kind": "flight-scene",
+      "entry": "Explore 星图选择远轨冰原后，默认即挂载新巡飞地形；无需 G。G 仅打开对照控件。",
+      "exit": "Esc 离开近轨巡飞；角色仍在同星系，画布重新接收飞行输入。",
+      "reset": "各次 G 关闭/再开后回到裸露双脊模式 0；见逐组实测。",
+      "neighbor": "arr-desert 没有本目标专属 HUD；再经星图返回 arr-ice，默认裸露。",
+      "focus": "实景观测打开聚焦比较键；Esc 或返回飞行按钮均使 explore-canvas 恢复焦点。",
+      "report": {
+        "file": "trial.json",
+        "sha256": "c61b37460d95ac76d88acc2061b0b689124dccb72b91a7c29a7395ed4c3f7437"
+      },
+      "change": {
+        "channel": "main-renderer",
+        "action": "机位 8% 点击切换实景对照；冻结地表 ROI [560, 330, 872, 490] 的平均 Rec.709 编码亮度（0–255）",
+        "before": 172.2746,
+        "after": 186.2567
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "default-entry.png",
+      "sha256": "34d7c7715f250ea68fa65e9c6ce05df48fb345514babc037f3fb7663fe2eeefa",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "aec8529048a81346fe3620b8a68add05006e4c9ca9df888c33f132d522b07546",
+      "caption": "正常星图进场，未按 G 已绘制新默认裸露断裂地表"
+    },
+    {
+      "file": "08-a.png",
+      "sha256": "ef5377508cedf1386d87d8fcb54847ef1f2e77545a2e1c52ff765078630f09f9",
+      "caption": "进近起段（8%）· 裸露双脊，同区亮度 172.27/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "aec8529048a81346fe3620b8a68add05006e4c9ca9df888c33f132d522b07546"
+    },
+    {
+      "file": "08-b.png",
+      "sha256": "e3d2c1489a59b53509941cea6c59efdfebf3b8248984368cabdf3ad2cae07cc6",
+      "caption": "进近起段（8%）· 浅霜填沟，同区亮度 186.26/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "aec8529048a81346fe3620b8a68add05006e4c9ca9df888c33f132d522b07546"
+    },
+    {
+      "file": "32-a.png",
+      "sha256": "c402248a205b1ac227675381bd4e8156b8c74cc4a0047cd17e8fe86d4f578ca9",
+      "caption": "巡飞前段（32%）· 裸露双脊，同区亮度 158.64/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "aec8529048a81346fe3620b8a68add05006e4c9ca9df888c33f132d522b07546"
+    },
+    {
+      "file": "32-b.png",
+      "sha256": "df9b7cfced9a670a5c6d4e7ffcae17bea4f123836fe896c763a909a8f4d0e6a0",
+      "caption": "巡飞前段（32%）· 浅霜填沟，同区亮度 182.63/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "aec8529048a81346fe3620b8a68add05006e4c9ca9df888c33f132d522b07546"
+    },
+    {
+      "file": "59-a.png",
+      "sha256": "f6129ca6b554cd3c058518c36d7c4c488d3480b27c73f63466dfff4c2a05a788",
+      "caption": "巡飞中段（59%）· 裸露双脊，同区亮度 143.47/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "aec8529048a81346fe3620b8a68add05006e4c9ca9df888c33f132d522b07546"
+    },
+    {
+      "file": "59-b.png",
+      "sha256": "b2ba64409183b780e1ac0855fea06ae7d7f39e76698439ba41c8b675da9d374e",
+      "caption": "巡飞中段（59%）· 浅霜填沟，同区亮度 182.24/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "aec8529048a81346fe3620b8a68add05006e4c9ca9df888c33f132d522b07546"
+    },
+    {
+      "file": "86-a.png",
+      "sha256": "55f7b091d9c89583c6508dfb75582ada83927b10d2431d0d852d09187cf95b37",
+      "caption": "巡飞后段（86%）· 裸露双脊，同区亮度 149.60/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "aec8529048a81346fe3620b8a68add05006e4c9ca9df888c33f132d522b07546"
+    },
+    {
+      "file": "86-b.png",
+      "sha256": "6df033816c58fe620764d534e40a4f4a9b80e30b5b153e82414ea147205c2f23",
+      "caption": "巡飞后段（86%）· 浅霜填沟，同区亮度 167.72/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "aec8529048a81346fe3620b8a68add05006e4c9ca9df888c33f132d522b07546"
+    },
+    {
+      "file": "default-draw-39.png",
+      "sha256": "38d26c6760cc84fa6cb73fbe775bed54ef3a3353218f343df5d1a719b3310967",
+      "route": "deep-approach:arr-ice",
+      "build": "aec8529048a81346fe3620b8a68add05006e4c9ca9df888c33f132d522b07546",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "caption": "正常连续巡飞 · draw ≥39，未开 G，裸露短脊和视角随真实飞船移动"
+    },
+    {
+      "file": "default-draw-66.png",
+      "sha256": "5a6ff85f0041ed1ccfc1170b0f90ea8415eba4ebd53c9460d6868e8aaa42ac20",
+      "route": "deep-approach:arr-ice",
+      "build": "aec8529048a81346fe3620b8a68add05006e4c9ca9df888c33f132d522b07546",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "caption": "正常连续巡飞 · draw ≥66，未开 G，裸露短脊和视角随真实飞船移动"
+    },
+    {
+      "file": "default-draw-88.png",
+      "sha256": "015e22eaa631da26e636525fb3d2dae3cdd5cdee310fb188e7f805ac0967bd79",
+      "route": "deep-approach:arr-ice",
+      "build": "aec8529048a81346fe3620b8a68add05006e4c9ca9df888c33f132d522b07546",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "caption": "正常连续巡飞 · draw ≥88，未开 G，裸露短脊和视角随真实飞船移动"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "eb4dd6ccd292acfef3155749b78801f9eb91dc713d1463cacda8dc0e34201314"
+  }
+}

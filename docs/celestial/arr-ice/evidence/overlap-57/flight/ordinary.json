@@ -1,0 +1,71 @@
+[
+  {
+    "file": "default-draw-39.png",
+    "readout": {
+      "id": "arr-ice",
+      "mode": 0,
+      "label": "远轨冰原 · 裸露双脊 / Exposed ridges",
+      "channel": "main-renderer",
+      "vertexCount": 86299,
+      "draws": 39,
+      "drawnMode": 0,
+      "sampleVertex": 45700,
+      "sampleRadius": 14.121361,
+      "frostUniform": 0
+    },
+    "active": true,
+    "position": [
+      -1099.3834044351079,
+      18.231108353146688,
+      2721.7034946966482
+    ],
+    "route": "deep-approach:arr-ice",
+    "compareVisible": false
+  },
+  {
+    "file": "default-draw-66.png",
+    "readout": {
+      "id": "arr-ice",
+      "mode": 0,
+      "label": "远轨冰原 · 裸露双脊 / Exposed ridges",
+      "channel": "main-renderer",
+      "vertexCount": 86299,
+      "draws": 66,
+      "drawnMode": 0,
+      "sampleVertex": 45700,
+      "sampleRadius": 14.121361,
+      "frostUniform": 0
+    },
+    "active": true,
+    "position": [
+      -1127.4909313438413,
+      13.737010675748502,
+      2718.274771339286
+    ],
+    "route": "deep-approach:arr-ice",
+    "compareVisible": false
+  },
+  {
+    "file": "default-draw-88.png",
+    "readout": {
+      "id": "arr-ice",
+      "mode": 0,
+      "label": "远轨冰原 · 裸露双脊 / Exposed ridges",
+      "channel": "main-renderer",
+      "vertexCount": 86299,
+      "draws": 88,
+      "drawnMode": 0,
+      "sampleVertex": 45700,
+      "sampleRadius": 14.121361,
+      "frostUniform": 0
+    },
+    "active": true,
+    "position": [
+      -1145.966001287243,
+      10.642876054523853,
+      2711.2714272188173
+    ],
+    "route": "deep-approach:arr-ice",
+    "compareVisible": false
+  }
+]

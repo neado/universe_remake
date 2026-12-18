@@ -1,0 +1,2630 @@
+{
+ "format": "CDP composited viewport; timestamp seconds; default from selection through automatic exit; public API read-only status and ship position, no input after selecting arr-ice",
+ "rows": [
+  {
+   "i": 0,
+   "t": 1797581212.528977
+  },
+  {
+   "i": 1,
+   "t": 1797581212.835333
+  },
+  {
+   "i": 2,
+   "t": 1797581213.645187
+  },
+  {
+   "i": 3,
+   "t": 1797581213.816691
+  },
+  {
+   "i": 4,
+   "t": 1797581213.884295
+  },
+  {
+   "i": 5,
+   "t": 1797581214.669738
+  },
+  {
+   "i": 6,
+   "t": 1797581215.438746
+  },
+  {
+   "i": 7,
+   "t": 1797581215.472517
+  },
+  {
+   "i": 8,
+   "t": 1797581215.855687
+  },
+  {
+   "i": 9,
+   "t": 1797581216.177796
+  },
+  {
+   "i": 10,
+   "t": 1797581216.806296
+  },
+  {
+   "i": 11,
+   "t": 1797581217.146257
+  },
+  {
+   "i": 12,
+   "t": 1797581217.531383
+  },
+  {
+   "i": 13,
+   "t": 1797581217.541526
+  },
+  {
+   "i": 14,
+   "t": 1797581218.12564
+  },
+  {
+   "i": 15,
+   "t": 1797581218.187671
+  },
+  {
+   "i": 16,
+   "t": 1797581218.960929
+  },
+  {
+   "i": 17,
+   "t": 1797581219.260824
+  },
+  {
+   "i": 18,
+   "t": 1797581219.624236
+  },
+  {
+   "i": 19,
+   "t": 1797581219.970252
+  },
+  {
+   "i": 20,
+   "t": 1797581220.325819
+  },
+  {
+   "i": 21,
+   "t": 1797581220.396802
+  },
+  {
+   "i": 22,
+   "t": 1797581220.987061
+  },
+  {
+   "i": 23,
+   "t": 1797581221.322742
+  },
+  {
+   "i": 24,
+   "t": 1797581221.602844
+  },
+  {
+   "i": 25,
+   "t": 1797581221.981081
+  },
+  {
+   "i": 26,
+   "t": 1797581222.325441
+  },
+  {
+   "i": 27,
+   "t": 1797581222.385929
+  },
+  {
+   "i": 28,
+   "t": 1797581223.022868
+  },
+  {
+   "i": 29,
+   "t": 1797581223.42165
+  },
+  {
+   "i": 30,
+   "t": 1797581223.775017
+  },
+  {
+   "i": 31,
+   "t": 1797581224.105388
+  },
+  {
+   "i": 32,
+   "t": 1797581224.448332
+  },
+  {
+   "i": 33,
+   "t": 1797581224.791761
+  },
+  {
+   "i": 34,
+   "t": 1797581225.148127
+  },
+  {
+   "i": 35,
+   "t": 1797581225.531087
+  },
+  {
+   "i": 36,
+   "t": 1797581225.910004
+  },
+  {
+   "i": 37,
+   "t": 1797581226.345708
+  },
+  {
+   "i": 38,
+   "t": 1797581226.77671
+  },
+  {
+   "i": 39,
+   "t": 1797581227.223879
+  },
+  {
+   "i": 40,
+   "t": 1797581227.723959
+  },
+  {
+   "i": 41,
+   "t": 1797581228.126387
+  },
+  {
+   "i": 42,
+   "t": 1797581228.561711
+  },
+  {
+   "i": 43,
+   "t": 1797581229.405978
+  },
+  {
+   "i": 44,
+   "t": 1797581229.863467
+  },
+  {
+   "i": 45,
+   "t": 1797581230.290003
+  },
+  {
+   "i": 46,
+   "t": 1797581230.718671
+  },
+  {
+   "i": 47,
+   "t": 1797581231.19996
+  },
+  {
+   "i": 48,
+   "t": 1797581231.644927
+  },
+  {
+   "i": 49,
+   "t": 1797581232.152104
+  },
+  {
+   "i": 50,
+   "t": 1797581232.641869
+  },
+  {
+   "i": 51,
+   "t": 1797581233.126775
+  },
+  {
+   "i": 52,
+   "t": 1797581233.612603
+  },
+  {
+   "i": 53,
+   "t": 1797581234.139782
+  },
+  {
+   "i": 54,
+   "t": 1797581234.662266
+  },
+  {
+   "i": 55,
+   "t": 1797581235.06963
+  },
+  {
+   "i": 56,
+   "t": 1797581235.506069
+  },
+  {
+   "i": 57,
+   "t": 1797581235.947306
+  },
+  {
+   "i": 58,
+   "t": 1797581236.006038
+  },
+  {
+   "i": 59,
+   "t": 1797581236.880684
+  },
+  {
+   "i": 60,
+   "t": 1797581237.334191
+  },
+  {
+   "i": 61,
+   "t": 1797581237.791526
+  },
+  {
+   "i": 62,
+   "t": 1797581238.214288
+  },
+  {
+   "i": 63,
+   "t": 1797581238.662386
+  },
+  {
+   "i": 64,
+   "t": 1797581239.164211
+  },
+  {
+   "i": 65,
+   "t": 1797581239.586144
+  },
+  {
+   "i": 66,
+   "t": 1797581240.034641
+  },
+  {
+   "i": 67,
+   "t": 1797581240.470041
+  },
+  {
+   "i": 68,
+   "t": 1797581240.939616
+  },
+  {
+   "i": 69,
+   "t": 1797581241.829407
+  },
+  {
+   "i": 70,
+   "t": 1797581242.788889
+  },
+  {
+   "i": 71,
+   "t": 1797581243.76928
+  },
+  {
+   "i": 72,
+   "t": 1797581243.767236
+  },
+  {
+   "i": 73,
+   "t": 1797581244.167726
+  },
+  {
+   "i": 74,
+   "t": 1797581244.228868
+  },
+  {
+   "i": 75,
+   "t": 1797581245.093465
+  },
+  {
+   "i": 76,
+   "t": 1797581245.148538
+  },
+  {
+   "i": 77,
+   "t": 1797581245.924844
+  },
+  {
+   "i": 78,
+   "t": 1797581246.329936
+  },
+  {
+   "i": 79,
+   "t": 1797581246.764105
+  },
+  {
+   "i": 80,
+   "t": 1797581247.215339
+  },
+  {
+   "i": 81,
+   "t": 1797581247.679394
+  },
+  {
+   "i": 82,
+   "t": 1797581248.085501
+  },
+  {
+   "i": 83,
+   "t": 1797581248.519004
+  },
+  {
+   "i": 84,
+   "t": 1797581248.943918
+  },
+  {
+   "i": 85,
+   "t": 1797581249.361648
+  },
+  {
+   "i": 86,
+   "t": 1797581249.771179
+  },
+  {
+   "i": 87,
+   "t": 1797581250.128508
+  },
+  {
+   "i": 88,
+   "t": 1797581250.546395
+  },
+  {
+   "i": 89,
+   "t": 1797581250.980693
+  },
+  {
+   "i": 90,
+   "t": 1797581251.413232
+  },
+  {
+   "i": 91,
+   "t": 1797581251.810215
+  },
+  {
+   "i": 92,
+   "t": 1797581252.30036
+  },
+  {
+   "i": 93,
+   "t": 1797581252.703962
+  },
+  {
+   "i": 94,
+   "t": 1797581253.097818
+  },
+  {
+   "i": 95,
+   "t": 1797581253.464663
+  },
+  {
+   "i": 96,
+   "t": 1797581253.893092
+  },
+  {
+   "i": 97,
+   "t": 1797581254.328178
+  },
+  {
+   "i": 98,
+   "t": 1797581254.842865
+  },
+  {
+   "i": 99,
+   "t": 1797581255.312204
+  },
+  {
+   "i": 100,
+   "t": 1797581255.728304
+  },
+  {
+   "i": 101,
+   "t": 1797581256.132921
+  },
+  {
+   "i": 102,
+   "t": 1797581256.553666
+  },
+  {
+   "i": 103,
+   "t": 1797581256.967189
+  },
+  {
+   "i": 104,
+   "t": 1797581257.382067
+  },
+  {
+   "i": 105,
+   "t": 1797581257.793151
+  },
+  {
+   "i": 106,
+   "t": 1797581258.19521
+  },
+  {
+   "i": 107,
+   "t": 1797581258.591029
+  },
+  {
+   "i": 108,
+   "t": 1797581258.975939
+  },
+  {
+   "i": 109,
+   "t": 1797581259.377585
+  },
+  {
+   "i": 110,
+   "t": 1797581259.76679
+  },
+  {
+   "i": 111,
+   "t": 1797581260.179824
+  },
+  {
+   "i": 112,
+   "t": 1797581260.582751
+  },
+  {
+   "i": 113,
+   "t": 1797581260.98105
+  },
+  {
+   "i": 114,
+   "t": 1797581261.374052
+  },
+  {
+   "i": 115,
+   "t": 1797581261.74268
+  },
+  {
+   "i": 116,
+   "t": 1797581262.143333
+  },
+  {
+   "i": 117,
+   "t": 1797581262.572348
+  },
+  {
+   "i": 118,
+   "t": 1797581263.015684
+  },
+  {
+   "i": 119,
+   "t": 1797581263.528242
+  },
+  {
+   "i": 120,
+   "t": 1797581263.904281
+  },
+  {
+   "i": 121,
+   "t": 1797581264.29337
+  },
+  {
+   "i": 122,
+   "t": 1797581264.677787
+  },
+  {
+   "i": 123,
+   "t": 1797581265.053221
+  },
+  {
+   "i": 124,
+   "t": 1797581265.47001
+  },
+  {
+   "i": 125,
+   "t": 1797581265.892085
+  },
+  {
+   "i": 126,
+   "t": 1797581266.255668
+  },
+  {
+   "i": 127,
+   "t": 1797581266.693347
+  },
+  {
+   "i": 128,
+   "t": 1797581267.078684
+  },
+  {
+   "i": 129,
+   "t": 1797581267.467614
+  },
+  {
+   "i": 130,
+   "t": 1797581267.895561
+  },
+  {
+   "i": 131,
+   "t": 1797581268.29462
+  },
+  {
+   "i": 132,
+   "t": 1797581268.705877
+  },
+  {
+   "i": 133,
+   "t": 1797581269.113751
+  },
+  {
+   "i": 134,
+   "t": 1797581269.497144
+  }
+ ],
+ "trace": [
+  {
+   "t": 6457.400000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 0,
+   "position": [
+    -1053.1395829281805,
+    23.858813718306802,
+    2722.518485497889
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 6495.699999999953,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 1,
+   "position": [
+    -1054.0996863444782,
+    23.83110813075399,
+    2722.227777655824
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 6500.800000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 1,
+   "position": [
+    -1054.7546004612714,
+    23.816710303165372,
+    2722.014204961824
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 6515.199999999953,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 1,
+   "position": [
+    -1055.0326854775935,
+    23.810331238886686,
+    2721.9243650448957
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 6805.300000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 1,
+   "position": [
+    -1056.0293979052706,
+    23.76696127470125,
+    2721.670934722663
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 6952.5,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 5,
+   "position": [
+    -1057.0514481617258,
+    23.71277322729374,
+    2721.443335502674
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 7394,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 5,
+   "position": [
+    -1058.0982652737932,
+    23.648019122782415,
+    2721.2409437412507
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 7741.800000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 7,
+   "position": [
+    -1059.1692417783354,
+    23.57296837427865,
+    2721.0630906606207
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 8133.599999999977,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 7,
+   "position": [
+    -1060.2637360110828,
+    23.487906606405463,
+    2720.909065508191
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 8460.5,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 9,
+   "position": [
+    -1061.3810743778065,
+    23.393134476849188,
+    2720.778118729777
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 8831.800000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 9,
+   "position": [
+    -1062.5205536054832,
+    23.288966497072924,
+    2720.6694651466496
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 9151.300000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 11,
+   "position": [
+    -1063.6814429712363,
+    23.175729854187185,
+    2720.58228712674
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 9476.599999999977,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 11,
+   "position": [
+    -1064.8629865069863,
+    23.053763235865944,
+    2720.5157377407645
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 9816.199999999953,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 13,
+   "position": [
+    -1066.0644051778631,
+    22.923415660120195,
+    2720.4689438944833
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 10123,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 13,
+   "position": [
+    -1067.2848990325488,
+    22.785045311687558,
+    2720.4410094287623
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 10459.900000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 15,
+   "position": [
+    -1068.5236493238278,
+    22.639018386766036,
+    2720.4310181795568
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 10816.900000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 15,
+   "position": [
+    -1069.7798205977392,
+    22.485707947805597,
+    2720.438036990376
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 11271.199999999953,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 17,
+   "position": [
+    -1071.0451368824126,
+    22.320474243705245,
+    2720.46361493171
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 11619,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 17,
+   "position": [
+    -1072.3254008484212,
+    22.14822358433262,
+    2720.5045658921367
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 11950.800000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 19,
+   "position": [
+    -1073.6198131584933,
+    21.969396053578127,
+    2720.559900148734
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 12250.300000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 19,
+   "position": [
+    -1074.9274516457915,
+    21.784357000734165,
+    2720.628660605299
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 12614,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 21,
+   "position": [
+    -1076.2473839491392,
+    21.59347092005794,
+    2720.7098882933296
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 12956,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 21,
+   "position": [
+    -1077.5786691829692,
+    21.397100257809967,
+    2720.8026249801133
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 13276.199999999953,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 23,
+   "position": [
+    -1078.920359546889,
+    21.195604227302617,
+    2720.9059156864514
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 13629.400000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 23,
+   "position": [
+    -1080.271501873056,
+    20.989337633044155,
+    2721.01881110862
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 13942,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 25,
+   "position": [
+    -1081.6311391096406,
+    20.778649705038628,
+    2721.1403699392904
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 14271.400000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 25,
+   "position": [
+    -1082.9983117387162,
+    20.56388294428256,
+    2721.269661082188
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 14609.199999999953,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 27,
+   "position": [
+    -1084.3720591270846,
+    20.345371980486583,
+    2721.4057657553235
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 14969.300000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 27,
+   "position": [
+    -1085.7514208087007,
+    20.123442443048624,
+    2721.5477794775056
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 15306.900000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 29,
+   "position": [
+    -1087.1354376976335,
+    19.898409846317485,
+    2721.6948139327696
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 15713.800000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 29,
+   "position": [
+    -1088.5231532308055,
+    19.67057849022343,
+    2721.8459987070514
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 16058.300000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 31,
+   "position": [
+    -1089.7627534480039,
+    19.501837636922826,
+    2721.8597726196695
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 16412.900000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 31,
+   "position": [
+    -1090.967579875276,
+    19.346251681666175,
+    2721.8414849407313
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 16728.300000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 33,
+   "position": [
+    -1092.1728608667813,
+    19.189428479793857,
+    2721.823916907219
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 17111.599999999977,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 33,
+   "position": [
+    -1093.3780395800156,
+    19.031535780060832,
+    2721.8065161089353
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 17432.199999999953,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 35,
+   "position": [
+    -1094.582565714044,
+    18.87273058579751,
+    2721.788741542885
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 17811.900000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 35,
+   "position": [
+    -1095.7858961728332,
+    18.71315842993038,
+    2721.7700638578135
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 18194.800000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 37,
+   "position": [
+    -1096.9874957219934,
+    18.55295265366501,
+    2721.749965465698
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 18625.900000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 37,
+   "position": [
+    -1098.1868376484708,
+    18.39223368990342,
+    2721.7279405120908
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 19081.900000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 39,
+   "position": [
+    -1099.3834044351079,
+    18.231108353146688,
+    2721.7034946966482
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 19533.5,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 39,
+   "position": [
+    -1100.5766884648044,
+    18.06966913858191,
+    2721.6761449345067
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 19553.099999999977,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 39,
+   "position": [
+    -1100.9663127349415,
+    18.041877310132843,
+    2721.5960521304373
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 20411.099999999977,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 42,
+   "position": [
+    -1102.155155073536,
+    17.880170528626582,
+    2721.564692873665
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 20853.300000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 42,
+   "position": [
+    -1103.3396568204018,
+    17.718297433964374,
+    2721.5294229821193
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 21251.300000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 44,
+   "position": [
+    -1104.5193469206997,
+    17.55630089461318,
+    2721.489790593343
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 21709.400000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 44,
+   "position": [
+    -1105.693767940483,
+    17.394206767194405,
+    2721.4453517279803
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 22147.199999999953,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 46,
+   "position": [
+    -1106.8624773151398,
+    17.232023356482813,
+    2721.3956689750366
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 22576,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 46,
+   "position": [
+    -1108.0250488220915,
+    17.069740953174303,
+    2721.340309963565
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 23026.800000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 48,
+   "position": [
+    -1109.181074334902,
+    16.907331478003243,
+    2721.278845619525
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 23503.5,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 48,
+   "position": [
+    -1110.3301659257554,
+    16.744748269884017,
+    2721.210848213069
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 23956.400000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 50,
+   "position": [
+    -1111.4719583938095,
+    16.581926067314765,
+    2721.135889210995
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 24435.300000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 50,
+   "position": [
+    -1112.6061123077636,
+    16.418781246831326,
+    2721.053536962906
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 24930.599999999977,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 52,
+   "position": [
+    -1113.73231766134,
+    16.25521240042628,
+    2720.9633542688152
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 25413.400000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 52,
+   "position": [
+    -1114.8502982489154,
+    16.091101356099124,
+    2720.8648959024426
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 25918.900000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 54,
+   "position": [
+    -1115.959816873318,
+    15.926314772544204,
+    2720.757706200171
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 26485.300000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 54,
+   "position": [
+    -1117.0606814957819,
+    15.76070647058596,
+    2720.6413168729064
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 26973.800000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 56,
+   "position": [
+    -1118.152752424919,
+    15.594120699955049,
+    2720.5152452594216
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 27371.599999999977,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 56,
+   "position": [
+    -1119.2359506112857,
+    15.426396578983542,
+    2720.378993317364
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 27809.599999999977,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 58,
+   "position": [
+    -1120.3102670585915,
+    15.25737398375449,
+    2720.2320477434964
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 28235.900000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 58,
+   "position": [
+    -1121.2394301810946,
+    15.084666969635869,
+    2720.0268959198243
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 28685.199999999953,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 60,
+   "position": [
+    -1122.1170988474241,
+    14.906245697716649,
+    2719.7979067345013
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 29166.199999999953,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 60,
+   "position": [
+    -1122.9993145390974,
+    14.722592056413369,
+    2719.563684650592
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 29639.800000000047,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 62,
+   "position": [
+    -1123.8864611289698,
+    14.533935102390343,
+    2719.323113469584
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 30099.599999999977,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 62,
+   "position": [
+    -1124.7788977448179,
+    14.340586544493418,
+    2719.0750499514575
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 30524.099999999977,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 64,
+   "position": [
+    -1125.6769480886132,
+    14.142953121778572,
+    2718.818354582709
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 30988.099999999977,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 64,
+   "position": [
+    -1126.5808880387608,
+    13.941549464855495,
+    2718.5519305945913
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 31466.400000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 66,
+   "position": [
+    -1127.4909313438413,
+    13.737010675748502,
+    2718.274771339286
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 31903.400000000023,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 66,
+   "position": [
+    -1128.4072133238433,
+    13.530103411153501,
+    2717.9860152845204
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 31918,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 66,
+   "position": [
+    -1128.6802198275495,
+    13.502444402778611,
+    2717.8885814873365
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 32770.5,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 69,
+   "position": [
+    -1129.6035380870603,
+    13.293963408099856,
+    2717.5859719626264
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 32781.5,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 69,
+   "position": [
+    -1129.7965128257538,
+    13.27439094727722,
+    2717.5160531194324
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 34623.80000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 69,
+   "position": [
+    -1130.726532241356,
+    13.065666322755543,
+    2717.1996305714597
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 34629.59999999998,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 69,
+   "position": [
+    -1131.6624756117515,
+    12.857977402120842,
+    2716.8705435015504
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 34632.40000000002,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 69,
+   "position": [
+    -1131.7363854009388,
+    12.850591918129686,
+    2716.843012794361
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 35092.80000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 74,
+   "position": [
+    -1132.6780246133667,
+    12.645366206755988,
+    2716.501254159442
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 35574.09999999998,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 74,
+   "position": [
+    -1133.6246027682282,
+    12.443955669419857,
+    2716.1480807830635
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 36062,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 76,
+   "position": [
+    -1134.575383119542,
+    12.247803278998378,
+    2715.784726034477
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 36452.19999999995,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 76,
+   "position": [
+    -1135.5294751120005,
+    12.058328472155704,
+    2715.412790166901
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 36916.19999999995,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 78,
+   "position": [
+    -1136.4858626945204,
+    11.876862469705916,
+    2715.0341641507534
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 37402.80000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 78,
+   "position": [
+    -1137.4434482611605,
+    11.704583445852272,
+    2714.650921097497
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 37772.69999999995,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 80,
+   "position": [
+    -1138.4011092862338,
+    11.542459419717781,
+    2714.2651856193324
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 38216.30000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 80,
+   "position": [
+    -1139.3577617590836,
+    11.391206182657173,
+    2713.8789962677083
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 38620.19999999995,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 82,
+   "position": [
+    -1140.3124225365425,
+    11.25126531924683,
+    2713.4941781062207
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 39067.90000000002,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 82,
+   "position": [
+    -1141.2642624486853,
+    11.122803994842567,
+    2713.1122407778516
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 39500.30000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 84,
+   "position": [
+    -1142.2126435922933,
+    11.005734630427801,
+    2712.734312559135
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 39960.09999999998,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 84,
+   "position": [
+    -1143.1571372497824,
+    10.899749824620354,
+    2712.3611142835744
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 40387.19999999995,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 86,
+   "position": [
+    -1144.097522363667,
+    10.804366494772527,
+    2711.992970486231
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 40800.59999999998,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 86,
+   "position": [
+    -1145.0337675187416,
+    10.71897324522074,
+    2711.6298501926212
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 41226.19999999995,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 88,
+   "position": [
+    -1145.966001287243,
+    10.642876054523853,
+    2711.2714272188173
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 41641.69999999995,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 88,
+   "position": [
+    -1146.894476390677,
+    10.575338949630943,
+    2710.917149628002
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 42051.80000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 90,
+   "position": [
+    -1147.8195326381021,
+    10.5156179068677,
+    2710.5663094990487
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 42449.19999999995,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 90,
+   "position": [
+    -1148.7415624368512,
+    10.462987479661555,
+    2710.21810659167
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 42834,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 92,
+   "position": [
+    -1149.6609812777444,
+    10.416760493963075,
+    2709.871702103627
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 43283.40000000002,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 92,
+   "position": [
+    -1150.578204305516,
+    10.376301608842919,
+    2709.526261001985
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 43715.90000000002,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 94,
+   "position": [
+    -1151.4936290810374,
+    10.341035712360252,
+    2709.180983120345
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 44102.80000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 94,
+   "position": [
+    -1152.4076239793922,
+    10.310452120295981,
+    2708.8351242989124
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 44526.90000000002,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 96,
+   "position": [
+    -1153.3205213154072,
+    10.284105454556574,
+    2708.4880093827837
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 44987.80000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 96,
+   "position": [
+    -1154.2326141730646,
+    10.26161395586768,
+    2708.1390390208876
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 45379.90000000002,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 98,
+   "position": [
+    -1155.1441559565533,
+    10.242655862789077,
+    2707.7876920664025
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 45743.80000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 98,
+   "position": [
+    -1156.0553618084587,
+    10.226964379784672,
+    2707.433525091795
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 46207.09999999998,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 100,
+   "position": [
+    -1156.9664112028354,
+    10.21432166474596,
+    2707.076170189696
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 46640.40000000002,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 100,
+   "position": [
+    -1157.8774511840522,
+    10.204552190297044,
+    2706.715331895564
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 47152.40000000002,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 102,
+   "position": [
+    -1158.7885998677605,
+    10.197515770997764,
+    2706.3507837743614
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 47613.90000000002,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 102,
+   "position": [
+    -1159.6999499402737,
+    10.193100497738396,
+    2705.9823649771765
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 48032.30000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 104,
+   "position": [
+    -1160.6115719859704,
+    10.191215778910221,
+    2705.6099768979257
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 48418.5,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 104,
+   "position": [
+    -1161.5235175416385,
+    10.19178565335444,
+    2705.2335799406283
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 48834.19999999995,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 106,
+   "position": [
+    -1162.4358218262096,
+    10.194742510956369,
+    2704.853190336015
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 49250.19999999995,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 106,
+   "position": [
+    -1163.348506128488,
+    10.200021331542441,
+    2704.468876912896
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 49667.5,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 108,
+   "position": [
+    -1164.2615798583233,
+    10.207554530109999,
+    2704.080757725127
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 50074.80000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 108,
+   "position": [
+    -1165.1750422814564,
+    10.21726747539995,
+    2703.688996450579
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 50474.5,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 110,
+   "position": [
+    -1166.0888839674155,
+    10.22907472859782,
+    2703.2937985065196
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 50875.80000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 110,
+   "position": [
+    -1167.003087985121,
+    10.242877029169373,
+    2702.8954068598946
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 51260.40000000002,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 112,
+   "position": [
+    -1167.9176308833755,
+    10.258559035393036,
+    2702.494097546177
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 51682.30000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 112,
+   "position": [
+    -1168.8324834939222,
+    10.27598780829392,
+    2702.090174942626
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 52050,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 114,
+   "position": [
+    -1169.7476115936947,
+    10.295012009861654,
+    2701.6839668683833
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 52500,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 114,
+   "position": [
+    -1170.6629764605802,
+    10.31546177020451,
+    2701.275819602944
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 52861.80000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 116,
+   "position": [
+    -1171.578535353723,
+    10.337149164331777,
+    2700.8660929255907
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 53267.09999999998,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 116,
+   "position": [
+    -1172.494241945348,
+    10.359869228050263,
+    2700.4551552811904
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 53657.69999999995,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 118,
+   "position": [
+    -1173.4100467265482,
+    10.383401434509894,
+    2700.0433791732526
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 54035,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 118,
+   "position": [
+    -1174.3258974047676,
+    10.407511548396748,
+    2699.63113687436
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 54426.59999999998,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 120,
+   "position": [
+    -1175.2417393059673,
+    10.431953773716975,
+    2699.2187965286093
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 54856.5,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 120,
+   "position": [
+    -1176.1575157901186,
+    10.456473113306767,
+    2698.8067187021065
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 55308.40000000002,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 122,
+   "position": [
+    -1177.07316868473,
+    10.480807863289666,
+    2698.3952534174614
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 55821.80000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 122,
+   "position": [
+    -1177.9886387378572,
+    10.504692173134213,
+    2697.984737688124
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 56201.59999999998,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 124,
+   "position": [
+    -1178.903866089471,
+    10.527858611146492,
+    2697.575493549353
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 56577.30000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 124,
+   "position": [
+    -1179.818790758219,
+    10.550040685524817,
+    2697.167826565686
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 56960.30000000005,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 126,
+   "position": [
+    -1180.7333531394327,
+    10.570975281864943,
+    2696.7620247804552
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 57349.19999999995,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 126,
+   "position": [
+    -1181.647494509645,
+    10.5904049887021,
+    2696.358358061516
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 57756.69999999995,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 128,
+   "position": [
+    -1182.5611575327755,
+    10.608080292797986,
+    2695.95707778894
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 58172,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 128,
+   "position": [
+    -1183.474286763398,
+    10.62376163508465,
+    2695.5584168248574
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 58541,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 130,
+   "position": [
+    -1184.386829142959,
+    10.637221326186872,
+    2695.1625897024937
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 58977.40000000002,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 130,
+   "position": [
+    -1185.2987344854532,
+    10.648245327095998,
+    2694.769792970447
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 59358.09999999998,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 132,
+   "position": [
+    -1186.2099559496737,
+    10.656634905789137,
+    2694.3802056288396
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 59785.59999999998,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 132,
+   "position": [
+    -1187.1204504957498,
+    10.662208184403045,
+    2693.993989595742
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 60183.69999999995,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 134,
+   "position": [
+    -1188.0301793241824,
+    10.664801593994392,
+    2693.61129014479
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 60600.69999999995,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 134,
+   "position": [
+    -1188.939108295965,
+    10.664271255102552,
+    2693.2322362577447
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 60987,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 136,
+   "position": [
+    -1189.8472083326117,
+    10.660494302386255,
+    2692.856940838622
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 61409.69999999995,
+   "active": true,
+   "id": "arr-ice",
+   "route": "deep-approach:arr-ice",
+   "open": false,
+   "mode": 0,
+   "draws": 136,
+   "position": [
+    -1190.75445579507,
+    10.653370170768873,
+    2692.485500738542
+   ],
+   "preset": "high"
+  },
+  {
+   "t": 61783.59999999998,
+   "active": false,
+   "id": null,
+   "route": "",
+   "open": false,
+   "position": [
+    -1191.660922045777,
+    10.643222358920038,
+    2692.117505579731
+   ],
+   "preset": "high"
+  }
+ ]
+}
