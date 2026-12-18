@@ -1,9 +1,9 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';
 import {ID,SYSTEM,ROUTE,shell,OUTCROPS,createNativeEffect} from '../../../src/celestial-observers/arr-belt/native.mjs';
 const seed=17;
-test('shell, removable nose and enclosed cut share exactly twenty boundary vertices',()=>{
+test('shell, removable nose and enclosed cut share exactly twenty-eight boundary vertices',()=>{
  const [body,nose,cut]=shell(seed); const xyz=(g)=>{const a=g.attributes.position;return Array.from({length:a.count},(_,i)=>[a.getX(i),a.getY(i),a.getZ(i)].join(','));};
- const b=new Set(xyz(body)),n=new Set(xyz(nose)),c=xyz(cut); assert.equal(c.length,60);for(let i=0;i<c.length;i+=3){for(const v of [c[i+1],c[i+2]])assert(b.has(v)&&n.has(v));}
+ const b=new Set(xyz(body)),n=new Set(xyz(nose)),c=xyz(cut); assert.equal(c.length,84);for(let i=0;i<c.length;i+=3){for(const v of [c[i+1],c[i+2]])assert(b.has(v)&&n.has(v));}
  [body,nose,cut].forEach(g=>g.dispose());
 });
 test('wrong route/neighbor refused; toggle replaces mesh in body; close restores and reopen resets',()=>{
@@ -13,4 +13,21 @@ test('wrong route/neighbor refused; toggle replaces mesh in body; close restores
  assert.equal(study.getReadout().exposedFaces,0);assert.equal(rock.children[1].visible,true);assert.equal(study.toggle().exposedFaces,OUTCROPS.length);
  assert.equal(rock.children[1].visible,false);assert.equal(rock.children[2].visible,true);study.dispose();study.dispose();assert.deepEqual(body.children,[stock]);assert.equal(study.toggle(),null);
  const resumed=createNativeEffect(args);assert.equal(resumed.getReadout().mode,0);resumed.dispose();
+});
+import {breccia} from '../../../src/celestial-observers/arr-belt/native.mjs';
+import {quarryPass} from '../../../src/celestial-observers/arr-belt/camera.mjs';
+test('embedded angular fragments have relieved geometry, repeatable sparse palettes and varied areas',()=>{
+ const g=breccia(17),h=breccia(17),v=g.attributes.position,c=g.attributes.color;
+ assert.deepEqual(v.array,h.attributes.position.array);assert(g.userData.clasts>20);g.computeBoundingBox();
+ assert(g.boundingBox.max.z-g.boundingBox.min.z>.10);
+ const colors=new Set();for(let i=0;i<c.count;i++)colors.add(c.getX(i));
+ assert(colors.size>22);g.dispose();h.dispose();
+});
+test('survey watches one inertial site continuously, retains actual stock craft trajectory',()=>{
+ const spec={id:ID,pos:[0,14,-260]},ctx={systemId:SYSTEM,THREE:T},orig={shipWorld:new T.Vector3(3,1,7),fwdWorld:new T.Vector3(0,0,1)};
+ let prev,dist=[];for(let i=0;i<=120;i++){const pose=quarryPass(spec,i/120,ctx,orig);
+ assert.equal(pose.shipWorld,orig.shipWorld);assert.equal(pose.fwdWorld,orig.fwdWorld);
+ if(prev)assert(pose.camWorld.distanceTo(prev.camWorld)<4.0);
+ dist.push(pose.camWorld.distanceTo(pose.lookWorld));prev=pose;}
+ assert(Math.max(...dist)/Math.min(...dist)>2.4);assert.equal(quarryPass({id:'arr-desert'},.3,ctx,orig),null);
 });

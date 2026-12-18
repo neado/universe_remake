@@ -18,44 +18,46 @@ const fs=`varying vec3 local,normalModel;
 uniform float seed,cut;
 float hash(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7))+seed)*43758.5453);}
 float noise2(vec2 q){vec2 i=floor(q), f=fract(q); f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
-void main(){vec2 p=local.xy+.23*local.z*vec2(.65,.31);float grain=noise2(p*100.);
-float mottled=noise2(p*3.)+.38*noise2(p*11.)+.12*noise2(p*31.);
-vec3 c;
-if(cut<.5){
-  float lam=abs(fract(p.y*4.1+p.x*.58+.52*noise2(p*2.)+.18*noise2(p*9.))-.5);
-  float seam=(1.-smoothstep(.003,.045,lam))*.60;
-  vec3 rust=mix(vec3(.125,.047,.022),vec3(.64,.297,.122),clamp((mottled-.2)*1.45,0.,1.));
-  c=mix(rust,vec3(.10,.040,.019),seam)*(.76+.35*grain);
-}else{
-  // Mineral clasts on a closed cut cap. A jittered Voronoi mosaic with a
-  // dark matrix, 3-D mesh perimeter, and sporadic pale veinlets.
-  vec2 q=p*vec2(5.7,6.2)+.19*vec2(noise2(p*13.),noise2(p.yx*12.)), b=floor(q), f=fract(q);
-  float d1=9.,d2=9.,sel=0.;vec2 dc=vec2(0.);
-  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 k=vec2(float(x),float(y)),n=b+k;
-    vec2 a=k+.15+.7*vec2(hash(n),hash(n+vec2(79,19)))-f;
-    float d=abs(a.x)*.42+abs(a.y)*.36+length(a)*.52;
-    if(d<d1){d2=d1;d1=d;sel=hash(n+vec2(18,52));dc=a;}
-    else if(d<d2)d2=d;
-  }
-  vec3 dark=vec3(.12,.117,.107);
-  vec3 lith=mix(vec3(.23,.27,.245),vec3(.68,.71,.615),sel);
-  if(sel>.72)lith=mix(vec3(.51,.30,.17),vec3(.88,.67,.37),sel);
-  c=mix(dark,lith,smoothstep(.035,.19,d2-d1))*(.79+.28*grain+.12*dc.y);
-  float vein=abs(p.y+.34*p.x+.16*sin(7.*p.x+seed)+.11*noise2(p*8.)-.02);
-  c=mix(c,vec3(.96,.80,.57),.87*(1.-smoothstep(.009,.021,vein)));
-}
-float lit=.52+.48*max(dot(normalize(normalModel),normalize(vec3(-.6,.63,.8))),0.);
-gl_FragColor=vec4(c*lit,1.);
+void main(){
+ vec2 p=local.xy+.26*local.z*vec2(.36,.72);
+ float big=noise2(p*2.8)+.48*noise2(p*5.7+.45*local.z);
+ float medium=noise2(p*16.),chip=noise2(p*35.+local.z),grain=noise2(p*115.);
+ float pits=smoothstep(.68,.84,medium*.60+chip*.40);
+ vec3 c;
+ if(cut<.5){
+   // Local irregular pockets, stepped fracture scars and uncorrelated grain; never a periodic band.
+   float patches=smoothstep(.42,1.08,big+.17*medium);
+   float scar=abs(noise2(p*4.8+local.z*.4)+.19*noise2(p*11.)-.58);
+   float fissure=(1.-smoothstep(.004,.028,scar))*smoothstep(.46,.69,medium);
+   c=mix(vec3(.042,.027,.019),vec3(.285,.145,.069),patches);
+   c=mix(c,vec3(.045,.042,.038),pits*.68);
+   c*=1.-.55*fissure;
+   c+=vec3(.11,.09,.065)*smoothstep(.75,.90,chip)*smoothstep(.52,.82,noise2(p*7.));
+ }else{
+   // Compact carbon-dark fine matrix with sparse dust and discontinuous mineral veinlets;
+   // large breccia clasts are modeled fragments above this actual cut face.
+   c=mix(vec3(.019,.021,.022),vec3(.129,.098,.068),clamp(big*.74+medium*.18,0.,1.));
+   float v=abs(noise2(p*4.7+.16*noise2(p*10.))-.51);
+   float vein=(1.-smoothstep(.003,.022,v))*smoothstep(.55,.77,noise2(p*5.+3.4));
+   c=mix(c,vec3(.48,.42,.32),vein*.73);
+   c+=vec3(.13,.12,.11)*smoothstep(.70,.87,grain)*smoothstep(.58,.85,medium);
+ }
+ vec3 N=normalize(normalModel);
+ float lit=.23+.78*max(dot(N,normalize(vec3(-.71,.72,.45))),0.);
+ gl_FragColor=vec4(c*lit*(.80+.16*medium+.13*grain),1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`;
 // Make two touching surface pieces and exactly the same closed cap boundary.
 export function shell(seed){
- const rings=12,sides=20,k=8;
+ const rings=12,sides=28,k=8;
  function pt(j,i){i=(i+sides)%sides;const t=(j/rings-.5)*Math.PI,a=i/sides*2*Math.PI;
   const dir=[Math.cos(t)*Math.cos(a),Math.cos(t)*Math.sin(a),Math.sin(t)];
   const [x,y,z]=dir,n=1+.11*Math.sin(4*x+2*y+seed)*Math.cos(3*z-2*x)+.07*Math.sin(5*y+3*z-seed);
-  return [x*n*(1.06+.09*y),y*n*.79,z*.83+(j===0||j===rings?0:.037*Math.cos(a*3+seed)*Math.cos(t))];
+  // Broad joint planes truncate the rounded stock sample into chipped faces.
+  const f=Math.min(1.12, .91/Math.max(.01,x*.80+y*.35-z*.34),
+   .83/Math.max(.01,-x*.68+y*.61+z*.25),.89/Math.max(.01,-y*.91+z*.21));
+  return [x*n*f*(1.06+.09*y),y*n*f*.79,z*.83+(j===0||j===rings?0:.037*Math.cos(a*3+seed)*Math.cos(t))];
  }
  const back=[],lid=[],cap=[];
  function tri(arr,a,b,c){arr.push(...a,...b,...c);}
@@ -63,10 +65,35 @@ export function shell(seed){
    const a=pt(j,i),b=pt(j,i+1),c=pt(j+1,i),d=pt(j+1,i+1), dst=j<k?back:lid;
    if(j!==0)tri(dst,a,b,c);if(j!==rings-1)tri(dst,b,d,c);
  }
- const c=[0,0,pt(k,0)[2]-.01];
+ const c=[.08,-.10,pt(k,0)[2]-.06];
  for(let i=0;i<sides;i++)tri(cap,c,pt(k,i),pt(k,i+1));
  return [back,lid,cap].map(arr=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(arr,3));g.computeVertexNormals();return g;});
 }
+// Non-tiling, partly buried polygonal clasts. Every shard has its own chipped
+// perimeter, ragged bevel and crown; triangles generate real limb/overlap and facet normals.
+export function breccia(seed){
+ const rng=rand(137*seed+139),points=[],colors=[],rocks=[];
+ function tri(a,b,c,tint,shade=1){points.push(...a,...b,...c);for(let i=0;i<3;i++)colors.push(...tint.map(ch=>ch*shade));}
+ for(let n=0;n<190;n++){
+   const x=(rng()*2-1)*.84,y=(rng()*2-1)*.61,rx=n<9?.16+.14*rng():n<36?.062+.095*rng():.019+.039*rng();
+   const ry=rx*(.37+.63*rng()),angle=(rng()-.5)*3.0;
+   if(Math.hypot(x/.82,y/.57)+rx*.78>1.06||rocks.some(([a,b,r])=>Math.hypot(x-a,y-b)<.74*(r+rx)))continue;
+   rocks.push([x,y,rx]); const v=rng(), tint=v>.88?[.52,.49,.385]:v>.59?[.205,.140,.090]:v>.27?[.124,.142,.141]:[.229,.221,.187],
+    count=4+Math.floor(4*rng()),low=[],high=[],ridge=[];let z=.395+.035*rng();
+   for(let j=0;j<count;j++){let a=2*Math.PI*(j+.32*rng())/count,k=.65+.40*rng(),xx=k*rx*Math.cos(a),yy=k*ry*Math.sin(a),dx=xx*Math.cos(angle)-yy*Math.sin(angle),dy=xx*Math.sin(angle)+yy*Math.cos(angle),lip=.68+.21*rng();
+    low.push([x+dx,y+dy,z-.032]);high.push([x+dx*lip,y+dy*lip,z+rx*(.11+.30*rng())]);}
+   const apex=[x+.11*rx,y-.08*ry,z+rx*.50];
+   for(let j=0;j<count;j++){let k=(j+1)%count;tri(low[j],low[k],high[j],tint,.60);tri(low[k],high[k],high[j],tint,.71);tri(high[j],high[k],apex,tint,.78+.22*rng());}
+ }
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(points,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals();geo.userData.clasts=rocks.length;return geo;
+}
+function shardMaterial(){return new T.ShaderMaterial({vertexShader:`varying vec3 ink,P,N;void main(){ink=color;P=position;N=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,vertexColors:true,fragmentShader:`varying vec3 ink,P,N;void main(){
+ float grain=fract(sin(dot(floor(P.xy*140.),vec2(13.41,78.23)))*4375.13),stray=smoothstep(.78,1.,grain)*.09;
+ float lit=.23+.79*max(0.,dot(normalize(N),normalize(vec3(-.71,.72,.45))));
+ gl_FragColor=vec4((ink*(.83+.21*grain)+vec3(stray)*.33)*lit,1.);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`});}
 class Unspun extends T.Group{updateMatrix(){if(this.parent)this.quaternion.copy(this.parent.quaternion).invert(); super.updateMatrix();}}
 function surface(seed,cut){return new T.ShaderMaterial({name:cut?'Ochre · breccia face':'Ochre · weathered rind',uniforms:{seed:{value:seed},cut:{value:cut}},vertexShader:vs,fragmentShader:fs});}
 export function createNativeEffect({body,id,systemId,route,radius}={}){
@@ -79,6 +106,8 @@ export function createNativeEffect({body,id,systemId,route,radius}={}){
   const [back,lid,cap]=g.map((geo,j)=>new T.Mesh(geo,j===2?cut:rind));cap.visible=false;
   block.position.set(x,y,z);block.scale.setScalar(r);block.rotation.order='YXZ';
   block.rotation.set(-.11*Math.sin(seed),Math.atan2(x,z)+.17*Math.sin(seed),.43*Math.sin(seed*.2),'YXZ');
+  if(seed===17)block.rotation.set(-.10,.45,-.19,'YXZ');
+  const clasts=new T.Mesh(breccia(seed),shardMaterial());cap.add(clasts);
   block.add(back,lid,cap);layer.add(block);caps.push(cap);lids.push(lid);models.push(block);
   const record={site:seed,projected:null};
   const report=(_rend,_scene,camera)=>{draws++;const c=new T.Vector3(0,0,.425).applyMatrix4(block.matrixWorld).project(camera); record.projected=[c.x,c.y,c.z].map(v=>+v.toFixed(6));};
@@ -96,5 +125,5 @@ export function createNativeEffect({body,id,systemId,route,radius}={}){
  function getReadout(){return dead?null:{id,mode,draws,exposedFaces:caps.filter(m=>m.visible).length,sections:sections.map(s=>({...s})),label:mode?'虚构采矿带 · 数字剖面：10 处角砾与浅色细脉（模型）':'虚构采矿带 · 表面：赭色风化壳 / 10 处岩样'};}
  function setMode(value){if(dead||(value!==0&&value!==1))return null;mode=value;lids.forEach(m=>m.visible=!mode);caps.forEach(m=>m.visible=!!mode);return getReadout();}
  function dispose(){if(dead)return;dead=true;owners.delete(body);layer.removeFromParent();const resources=new Set();layer.traverse(o=>{if(o.geometry)resources.add(o.geometry);if(o.material)resources.add(o.material);if(o.isInstancedMesh)resources.add(o);});resources.forEach(r=>r.dispose());layer.clear();}
- return {getReadout,setMode,toggle:()=>setMode(1-mode),update(){},dispose};
+ return {getReadout,setMode,resetDefault:()=>setMode(0),toggle:()=>setMode(1-mode),update(){},dispose};
 }
