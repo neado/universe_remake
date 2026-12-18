@@ -41,10 +41,10 @@ async function run(id) {
  const selector=act=>p.locator('[data-native-flight-action="'+act+'"]');
  const settled=()=>p.waitForTimeout(550);
  async function select(target) {
-   const row=p.locator('button.colony-item[data-body-id="'+target+'"] strong');
-   if(!await row.isVisible())await p.keyboard.press('Shift+g');
-   if(!await row.isVisible()){await p.mouse.move(320,12);const nav=p.locator('#btn-colony');if(await nav.isVisible())await nav.click();}
-   await row.click();
+   const row=p.locator('button.colony-item[data-body-id="'+target+'"] strong'),nav=p.locator('#btn-colony');
+   await nav.waitFor({state:'visible',timeout:18000});
+   if(!await nav.evaluate(n=>n.classList.contains('btn-colony-on'))) await nav.click();
+   await row.click({timeout:18000});
    await p.waitForFunction(t=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId===t,target);
  }
  async function setPhase(value) {
