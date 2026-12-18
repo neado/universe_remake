@@ -1,44 +1,65 @@
-/**
- * Keel I（carc-i · Carina c 中央峰放射坑链岩月）原生 07+09 真身球体模块
- *
- * 严格移植自 `src/celestial-observers/carc-i/terrain.mjs` 与 `optics.mjs`：
- * - 6 座标志性撞击盆地：含 (-6°,10°) 高耸中央峰主坑、(122°,18°) 亮放射纹坑与 (-91°,-23°) 古盆地
- * - 8 连珠斜向撞击坑链（lon 15°+5.3i, lat -20°-3.2i）及全 3D 无接缝多尺度陨石坑群
- * - 暖赭棕到银白石高地反照，配浅蓝微光月缘散射及微弱 Carina c 暖橙红补光
- */
+// Keel I (carc-i · Carina c 中央峰放射坑链岩月) 原生 07 沙盘与 09 超级近轨「两级 LOD 真身」模块
+// - 第 0 帧：零延迟返回，立即可渲染不阻塞主线程；
+// - 异步热升级：直连同目录原装 `terrain.mjs` 的 2048×1024 `makeTerrain(2048)` 精雕地形/斜率贴图
+//   （6 座标志大坑、8 连珠撞击坑链、19,097 座多尺度陨石坑与坡度表）
+//   + 逐行移植 `optics.mjs` 的 15 步球面自阴影射线步进、AO 遮蔽、Carina c 橙红补光与月缘散射，与专属观测器 100% 同源！
+
+import { makeTerrain } from './terrain.mjs';
 
 const SYSTEM_ID = 'carina';
 const PARENT_ID = 'carina-c';
 const BODY_ID = 'carc-i';
 const ROUTE_ID = 'atlas-orbit:carc-i';
-const NOISE_SIZE = 256;
 
-function createRng(seed = 0x4b45454c) {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
+let cachedTerrainTex = null;
+let terrainReady = false;
+let terrainScheduled = false;
+const pendingMaterials = new Set();
+
+function createFallbackTex(THREE) {
+  const data = new Uint8Array([128, 132, 128, 128]);
+  const tex = new THREE.DataTexture(data, 1, 1, THREE.RGBAFormat);
+  tex.needsUpdate = true;
+  return tex;
 }
 
-let cachedNoiseBytes = null;
-/** 生成满足 IQ 3D 噪声切片 (37, 17) 对齐偏移的 256×256 RGBA 查找表 */
-function getNoiseBytes() {
-  if (cachedNoiseBytes) return cachedNoiseBytes;
-  const rand = createRng(0x4b45454c);
-  const bytes = new Uint8Array(NOISE_SIZE * NOISE_SIZE * 4);
-  for (let i = 0; i < bytes.length; i += 4) {
-    bytes[i] = Math.floor(rand() * 256);
-    bytes[i + 2] = Math.floor(rand() * 256);
-    bytes[i + 3] = 255;
+function scheduleTerrainUpgrade(THREE, material) {
+  if (terrainReady && cachedTerrainTex) {
+    material.uniforms.uTerrainTex.value = cachedTerrainTex;
+    material.uniforms.uHasTerrain.value = 1.0;
+    return;
   }
-  for (let i = 0; i < NOISE_SIZE * NOISE_SIZE; i += 1) {
-    const x = (i + 37) & 255;
-    const y = ((i >> 8) + 17) & 255;
-    bytes[4 * i + 1] = bytes[4 * (x + 256 * y)];
+  pendingMaterials.add(material);
+  if (terrainScheduled) return;
+  terrainScheduled = true;
+
+  const run = () => {
+    try {
+      const { pixels, width, height } = makeTerrain(2048);
+      const tex = new THREE.DataTexture(pixels, width, height, THREE.RGBAFormat);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = false;
+      tex.needsUpdate = true;
+      cachedTerrainTex = tex;
+      terrainReady = true;
+      for (const mat of pendingMaterials) {
+        if (mat?.uniforms?.uTerrainTex) {
+          mat.uniforms.uTerrainTex.value = tex;
+          mat.uniforms.uHasTerrain.value = 1.0;
+        }
+      }
+      pendingMaterials.clear();
+    } catch {
+      terrainScheduled = false;
+    }
+  };
+
+  if (typeof window !== 'undefined') {
+    setTimeout(run, 16);
   }
-  cachedNoiseBytes = bytes;
-  return cachedNoiseBytes;
 }
 
 /**
@@ -66,14 +87,12 @@ export function isKeelIOrbit(target, state) {
 
 const VERTEX_SHADER = /* glsl */ `
 uniform vec3 uLight;
-varying vec3 vObjPos;
-varying vec3 vObjNormal;
-varying vec3 vLocalToEye;
+varying vec3 vObjDir;
 varying vec3 vLocalSun;
+varying vec3 vLocalToEye;
 
 void main() {
-  vObjPos = normalize(position);
-  vObjNormal = normalize(normal);
+  vObjDir = normalize(position);
 
   vec3 axisX = normalize(modelMatrix[0].xyz);
   vec3 axisY = normalize(modelMatrix[1].xyz);
@@ -81,7 +100,7 @@ void main() {
 
   vec4 worldPos = modelMatrix * vec4(position, 1.0);
   vec3 toEye = cameraPosition - worldPos.xyz;
-  vLocalToEye = vec3(dot(toEye, axisX), dot(toEye, axisY), dot(toEye, axisZ));
+  vLocalToEye = normalize(vec3(dot(toEye, axisX), dot(toEye, axisY), dot(toEye, axisZ)));
 
   float lLen = length(uLight);
   vec3 lightW = lLen > 1e-6 ? uLight / lLen : normalize(vec3(-0.68, 0.48, 0.55));
@@ -92,188 +111,83 @@ void main() {
 `;
 
 const FRAGMENT_SHADER = /* glsl */ `
-uniform sampler2D uNoiseTex;
+uniform sampler2D uTerrainTex;
+uniform float uHasTerrain;
 
-varying vec3 vObjPos;
-varying vec3 vObjNormal;
-varying vec3 vLocalToEye;
+varying vec3 vObjDir;
 varying vec3 vLocalSun;
+varying vec3 vLocalToEye;
+
+const float PI = 3.14159265359;
 
 float sat(float x) { return clamp(x, 0.0, 1.0); }
-float sq(float x) { return x * x; }
 float spow(float x, float e) { return pow(max(x, 1e-5), e); }
 
 vec3 srgbToLin(vec3 c) {
   return c * (c * (c * 0.305306011 + 0.682171111) + 0.012522878);
 }
 
-float n3(vec3 p) {
-  vec3 i = floor(p);
-  vec3 f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  vec2 uv = i.xy + f.xy + vec2(37.0, 17.0) * i.z;
-  vec2 rg = texture2D(uNoiseTex, (uv + 0.5) / 256.0).rg;
-  return mix(rg.x, rg.y, f.z);
-}
-
-float fbm4(vec3 p) {
-  float s = 0.0;
-  float a = 0.5;
-  for (int i = 0; i < 4; i++) {
-    s += a * (n3(p) - 0.5);
-    p = p * 2.05 + vec3(7.1, 13.3, 5.9);
-    a *= 0.54;
-  }
-  return s;
-}
-
-vec3 dirFromLonLatDeg(float lonDeg, float latDeg) {
-  float lon = radians(lonDeg);
-  float lat = radians(latDeg);
-  float cl = cos(lat);
-  return vec3(cl * cos(lon), sin(lat), cl * sin(lon));
-}
-
-// 评估单一撞击结构 (deltaH, deltaAlbedo)，严格对应 terrain.mjs impact()
-vec2 evalImpact(vec3 p, float lonDeg, float latDeg, float rad, float depth, float ray, float roll) {
-  vec3 center = dirFromLonLatDeg(lonDeg, latDeg);
-  float cosA = clamp(dot(p, center), -1.0, 1.0);
-  float reach = rad * (ray > 0.01 ? 3.7 : 1.45);
-  if (cosA < cos(min(3.14159, reach))) return vec2(0.0);
-
-  vec3 up = abs(center.y) < 0.92 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
-  vec3 t1 = normalize(cross(up, center));
-  vec3 t2 = cross(center, t1);
-  vec3 rel = p - center * cosA;
-  float phi = atan(dot(rel, t2), dot(rel, t1)) + roll;
-
-  float planar = acos(cosA) / rad;
-  float d = planar * (1.0 + 0.021 * sin(5.0 * phi) + 0.013 * sin(13.0 * phi) + 0.012 * cos(27.0 * phi));
-  float dh = 0.0;
-  float da = 0.0;
-
-  if (d < 1.45) {
-    float floorMask = sat((0.983 - d) * 2.3);
-    float lip = max(0.0, 1.0 - abs(d - 1.0) * 4.7);
-    float peak = rad > 0.097 ? max(0.0, 1.0 - d * 3.9) : 0.0;
-    float terraces = rad > 0.07 ? 0.042 * sin(49.0 * d) * floorMask * (1.0 - floorMask) * 4.0 : 0.0;
-    dh += depth * (sq(lip) * 0.31 - floorMask * (0.87 + 0.13 * floorMask) + peak * 0.81 + terraces);
-    da += 0.18 * lip - 0.071 * floorMask + 0.23 * peak;
-  }
-
-  if (ray > 0.01 && d > 0.92 && d < 3.7) {
-    float streak = max(0.0, 0.54 * cos(phi * 27.0 + sin(phi * 43.0) * 0.8) + 0.5 * sin(phi * 45.0) + 0.41 * cos(phi * 112.0));
-    da += ray * sq((3.7 - d) / 2.78) * (0.15 + streak);
-  }
-
-  return vec2(dh, da);
-}
-
-// 采样用于计算微法线的中低频高程与反照率 (height, albedo)；不混入 >50 沙砾噪点
-vec2 sampleTerrain(vec3 p) {
-  float nMacro = fbm4(p * 3.4);
-  float nMid = fbm4(p * 11.0 + vec3(4.2));
-  float h = 0.014 * nMacro + 0.006 * nMid;
-  float alb = 0.50 + 0.28 * nMacro + 0.11 * nMid;
-
-  vec2 acc = vec2(0.0);
-  // terrain.mjs L66-71 6 座标志性撞击盆地
-  acc += evalImpact(p, -6.0, 10.0, 0.242, 0.024, 0.24, 0.4);
-  acc += evalImpact(p, 122.0, 18.0, 0.138, 0.017, 0.68, 1.9);
-  acc += evalImpact(p, -91.0, -23.0, 0.281, 0.025, 0.04, 3.1);
-  acc += evalImpact(p, -75.0, -33.0, 0.202, 0.021, 0.0, 4.7);
-  acc += evalImpact(p, 143.0, -38.0, 0.193, 0.016, 0.22, 2.3);
-  acc += evalImpact(p, -146.0, 58.0, 0.140, 0.019, 0.17, 5.2);
-
-  // 8 连珠撞击坑链 (lon 15 + 5.3i, lat -20 - 3.2i)
-  vec3 chainAnchor = dirFromLonLatDeg(33.5, -31.2);
-  if (dot(p, chainAnchor) > 0.72) {
-    for (int i = 0; i < 8; i++) {
-      float fi = float(i);
-      acc += evalImpact(
-        p,
-        15.0 + fi * 5.3,
-        -20.0 - fi * 3.2 + 0.55 * sin(fi * 1.9),
-        0.038 + 0.016 * fract(sin(fi * 7.3) * 4375.5),
-        0.0085, 0.0, fi
-      );
-    }
-  }
-
-  // 3D 多尺度中小型陨坑场
-  for (int oct = 0; oct < 2; oct++) {
-    float sc = oct == 0 ? 8.5 : 22.0;
-    float dp = oct == 0 ? 0.007 : 0.003;
-    vec3 gp = p * sc;
-    vec3 cell = floor(gp);
-    vec3 cf = fract(gp);
-    float rv = fract(sin(dot(cell, vec3(127.1, 311.7, 74.7))) * 43758.5453);
-    if (rv > 0.40) {
-      vec3 cOff = vec3(fract(rv * 17.3), fract(rv * 41.7), fract(rv * 89.1)) * 0.46 + 0.27;
-      float d = length(cf - cOff) / (0.14 + 0.12 * fract(rv * 23.1));
-      if (d < 1.38) {
-        float fl = sat((0.97 - d) * 2.3);
-        float lip = max(0.0, 1.0 - abs(d - 1.0) * 4.7);
-        acc.x += dp * (sq(lip) * 0.31 - fl * 0.87);
-        acc.y += 0.14 * lip - 0.05 * fl;
-      }
-    }
-  }
-
-  return vec2(h + acc.x, sat(alb + acc.y));
+vec2 equirectUV(vec3 n) {
+  float lon = (abs(n.x) + abs(n.z)) > 1e-5 ? atan(n.x, n.z) : 0.0;
+  return vec2(0.5 + lon / (2.0 * PI), 0.5 + asin(clamp(n.y, -1.0, 1.0)) / PI);
 }
 
 void main() {
-  vec3 p = normalize(vObjPos);
-  vec3 N = normalize(vObjNormal);
-  vec3 sun = normalize(vLocalSun);
+  vec3 n = normalize(vObjDir);
+  vec3 l = normalize(vLocalSun);
   vec3 toEye = normalize(vLocalToEye);
 
-  vec2 ter = sampleTerrain(p);
-  float hC = ter.x;
-  float alb = ter.y;
+  if (uHasTerrain < 0.5) {
+    float ndl = max(0.0, dot(n, l));
+    vec3 baseCol = srgbToLin(vec3(0.76, 0.68, 0.62));
+    vec3 col = baseCol * (spow(ndl, 0.65) * 1.02 + vec3(0.06, 0.08, 0.12));
+    gl_FragColor = vec4(col, 1.0);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+    return;
+  }
 
-  // 柔和限幅切线梯度法线
-  vec3 upRef = abs(p.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
-  vec3 t1 = normalize(cross(upRef, p));
-  vec3 t2 = cross(p, t1);
-  float eps = 0.004;
-  float h1 = sampleTerrain(normalize(p + t1 * eps)).x;
-  float h2 = sampleTerrain(normalize(p + t2 * eps)).x;
-  vec3 rawGrad = (t1 * (h1 - hC) + t2 * (h2 - hC)) / eps;
-  float gLen = length(rawGrad);
-  vec3 clampedGrad = gLen > 1e-6 ? rawGrad * min(gLen, 1.35) / gLen : vec3(0.0);
-  vec3 nDetail = normalize(N - clampedGrad * 0.65);
+  // 100% 逐行移植原装 carc-i/optics.mjs 的 2048×1024 精雕斜率法线 + 15 步球面自阴影
+  vec4 data = texture2D(uTerrainTex, equirectUV(n));
+  vec3 east = normalize(vec3(n.z, 0.0, -n.x) + vec3(1e-6, 0.0, 0.0));
+  vec3 north = cross(n, east);
+  vec2 slope = (data.ba * 255.0 - 128.0) / 95.0;
+  vec3 normal = normalize(n - 1.28 * (east * slope.x + north * slope.y));
+  float altitude = data.r * 0.10 - 0.05;
+  float cosSun = dot(l, n);
+  float incidence = dot(l, normal);
 
-  // 高频岩屑纹理仅参与反照率
-  float fineGrit = (n3(p * 82.0) - 0.5) * 0.06;
-  alb = sat(alb + fineGrit);
+  float sunlight = smoothstep(-0.012, 0.015, incidence);
+  if (cosSun < 0.55 && sunlight > 0.001) {
+    float rayDist = 0.0036;
+    for (int i = 0; i < 15; i++) {
+      vec3 pt = n * (1.0 + altitude) + rayDist * l;
+      float radial = length(pt);
+      float obstruction = texture2D(uTerrainTex, equirectUV(pt / radial)).r * 0.10 + 0.95;
+      sunlight = min(sunlight, smoothstep(-0.0004, 0.0002, radial - obstruction));
+      if (sunlight < 0.001 || radial > 1.05) break;
+      rayDist *= 1.37;
+    }
+  }
 
-  float cosSun = dot(N, sun);
-  float rawInc = max(0.0, dot(nDetail, sun));
-  float smoothInc = max(0.0, cosSun);
-  float mixedInc = mix(smoothInc, rawInc, 0.72);
-  float sunlight = smoothstep(-0.08, 0.06, cosSun);
-  float direct = sunlight * spow(mixedInc, 0.56);
+  float direct = sunlight * spow(max(incidence, 0.0), 0.56);
+  float occ = 0.79 + 0.21 * smoothstep(-0.027, 0.004, altitude);
+  float rho = 0.47 + data.g * 0.91;
 
-  float occ = 0.79 + 0.21 * smoothstep(-0.027, 0.004, hC);
-  float rho = 0.47 + alb * 0.91;
-
-  // 严格对应 optics.mjs L104-120 光照色调
-  vec3 scatter = srgbToLin(vec3(0.078, 0.098, 0.146)) * (0.24 + 0.76 * max(0.0, cosSun + 0.72));
+  vec3 scatter = vec3(0.078, 0.098, 0.146) * (0.24 + 0.76 * max(0.0, cosSun + 0.72));
   vec3 fillDir = normalize(vec3(-1.0, 0.28, 0.02));
-  vec3 fill = srgbToLin(vec3(0.25, 0.092, 0.047)) * spow(max(0.0, dot(nDetail, fillDir)), 1.8);
-  vec3 rock = mix(srgbToLin(vec3(0.75, 0.62, 0.52)), srgbToLin(vec3(0.99, 0.96, 0.92)), smoothstep(0.22, 0.94, alb));
-  vec3 sunTint = srgbToLin(vec3(0.96, 0.98, 1.03));
+  vec3 fill = vec3(0.25, 0.092, 0.047) * spow(max(0.0, dot(normal, fillDir)), 1.8);
+  vec3 rock = mix(vec3(0.75, 0.62, 0.52), vec3(0.99, 0.96, 0.92), smoothstep(0.22, 0.94, data.g));
 
-  vec3 col = rho * occ * (rock * sunTint * direct + scatter + fill);
-  col = col / (1.0 + 0.30 * col);
+  vec3 colorSrgb = rho * occ * (rock * vec3(0.96, 0.98, 1.03) * direct + scatter + fill);
+  colorSrgb = colorSrgb / (1.0 + 0.30 * colorSrgb);
 
-  float viewN = sat(dot(N, toEye));
+  float viewN = sat(dot(n, toEye));
   float limb = spow(1.0 - viewN, 4.0) * (0.11 + 0.36 * max(0.0, cosSun));
-  col += limb * srgbToLin(vec3(0.35, 0.64, 0.91));
+  colorSrgb += limb * vec3(0.35, 0.64, 0.91);
 
-  gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
+  vec3 finalCol = srgbToLin(max(vec3(0.0), colorSrgb)) * 1.12;
+  gl_FragColor = vec4(finalCol, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
@@ -285,30 +199,29 @@ export function createKeelIOrbitGlobe(THREE, radius) {
     throw new RangeError(`createKeelIOrbitGlobe: invalid radius ${radius}`);
   }
 
-  const noiseTex = new THREE.DataTexture(
-    getNoiseBytes().slice(),
-    NOISE_SIZE,
-    NOISE_SIZE,
-    THREE.RGBAFormat,
-  );
-  noiseTex.wrapS = THREE.RepeatWrapping;
-  noiseTex.wrapT = THREE.RepeatWrapping;
-  noiseTex.minFilter = THREE.LinearFilter;
-  noiseTex.magFilter = THREE.LinearFilter;
-  noiseTex.generateMipmaps = false;
-  noiseTex.needsUpdate = true;
+  const geometry = new THREE.SphereGeometry(radius, 96, 64);
+  geometry.computeBoundingSphere();
 
+  const fallbackTex = createFallbackTex(THREE);
   const material = new THREE.ShaderMaterial({
     uniforms: {
       uLight: { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() },
-      uNoiseTex: { value: noiseTex },
+      uTerrainTex: { value: terrainReady && cachedTerrainTex ? cachedTerrainTex : fallbackTex },
+      uHasTerrain: { value: terrainReady && cachedTerrainTex ? 1.0 : 0.0 },
     },
     vertexShader: VERTEX_SHADER,
     fragmentShader: FRAGMENT_SHADER,
   });
 
-  const geometry = new THREE.SphereGeometry(radius, 96, 64);
-  geometry.computeBoundingSphere();
+  scheduleTerrainUpgrade(THREE, material);
+
+  let disposed = false;
+  material.addEventListener('dispose', () => {
+    if (disposed) return;
+    disposed = true;
+    pendingMaterials.delete(material);
+    fallbackTex.dispose();
+  });
 
   const mesh = new THREE.Mesh(geometry, material);
   mesh.name = 'carc-i-native-globe';
@@ -317,13 +230,5 @@ export function createKeelIOrbitGlobe(THREE, radius) {
     nativeTrueFormGlobe: true,
     airless: true,
   };
-
-  let disposed = false;
-  material.addEventListener('dispose', () => {
-    if (disposed) return;
-    disposed = true;
-    noiseTex.dispose();
-  });
-
   return mesh;
 }

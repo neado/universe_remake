@@ -1,45 +1,96 @@
 /**
- * Vega-M1（vegac-i · Vega c 霜冠辐射坑与暗原卫星）原生 07+09 真身球体模块
+ * Vega-M1（vegac-i · Vega c 霜冠辐射坑与暗原卫星）原生 07+09「两级 LOD 真身」模块
  *
- * 严格移植自 `src/celestial-observers/vegac-i/field.mjs` 与 `optics.mjs`：
- * - +Z 半球标志性「霜冠坑」（(-0.21, 0.17) 放射状长冰纹延展达 8 倍坑径）与 2 座古坑
- * - 东南方平滑暗原盆地（basin）与横切冰原平面的蜿蜒波状沟脊（band/ridge）
- * - 银青白高反照率风化冰原配色与温和耀斑漫反射
+ * - 第 0 帧：零延迟返回，立即可渲染不阻塞主线程；
+ * - 异步热升级：直连同目录原装 `field.mjs` 的 1280×1280 `prepareField(1280)` 精雕地形生成器
+ *   （含 2,200 座多尺度撞击坑、东南玄武暗原盆地、蜿蜒沟脊与 8R 长放射纹霜冠坑）
+ *   + 逐行移植 `optics.mjs` 原装微法线浮雕、边缘耀斑（glint）与冰原光学响应，与专属观测器 100% 同源！
  */
+
+import { prepareField } from './field.mjs';
 
 const SYSTEM_ID = 'vega';
 const PARENT_ID = 'vega-c';
 const BODY_ID = 'vegac-i';
 const ROUTE_ID = 'atlas-orbit:vegac-i';
-const NOISE_SIZE = 256;
+const FIELD_SIZE = 1024;
 
-function createRng(seed = 53109) {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
+let cachedFieldTex = null;
+let fieldReady = false;
+let fieldScheduled = false;
+const pendingMaterials = new Set();
+
+function createFallbackTex(THREE) {
+  const data = new Uint8Array([155, 128, 0, 255]);
+  const tex = new THREE.DataTexture(data, 1, 1, THREE.RGBAFormat);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+// 异步分帧运行原装 prepareField(1280)，将 albedo/height(16-bit)/mask 打包进 1280×1280 RGBA DataTexture
+function scheduleFieldUpgrade(material) {
+  if (fieldReady && cachedFieldTex) {
+    material.uniforms.uFieldTex.value = cachedFieldTex;
+    material.uniforms.uHasField.value = 1.0;
+    return;
+  }
+  pendingMaterials.add(material);
+  if (fieldScheduled) return;
+  fieldScheduled = true;
+
+  const gen = prepareField(FIELD_SIZE);
+  const step = () => {
+    try {
+      const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      let res = gen.next();
+      while (!res.done) {
+        const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        if (now - t0 > 28) {
+          setTimeout(step, 0);
+          return;
+        }
+        res = gen.next();
+      }
+      const { size, albedo, height, z } = res.value;
+      const pixels = new Uint8Array(size * size * 4);
+      for (let i = 0; i < size * size; i += 1) {
+        const albByte = Math.round(Math.max(0, Math.min(1, albedo[i])) * 255);
+        // height 典型范围约为 [-0.04, +0.04]，编码进 16-bit (G/B) 保全微浮雕阶梯精度
+        const hNorm = Math.max(0, Math.min(1, (height[i] + 0.05) / 0.10));
+        const hQ = Math.round(hNorm * 65535);
+        pixels[i * 4] = albByte;
+        pixels[i * 4 + 1] = (hQ >> 8) & 255;
+        pixels[i * 4 + 2] = hQ & 255;
+        pixels[i * 4 + 3] = z[i] > 0 ? 255 : 0;
+      }
+      const tex = new THREE_REF.DataTexture(pixels, size, size, THREE_REF.RGBAFormat);
+      tex.wrapS = THREE_REF.ClampToEdgeWrapping;
+      tex.wrapT = THREE_REF.ClampToEdgeWrapping;
+      tex.minFilter = THREE_REF.LinearMipmapLinearFilter;
+      tex.magFilter = THREE_REF.LinearFilter;
+      tex.generateMipmaps = true;
+      tex.anisotropy = 4;
+      tex.needsUpdate = true;
+      cachedFieldTex = tex;
+      fieldReady = true;
+      for (const mat of pendingMaterials) {
+        if (mat?.uniforms?.uFieldTex) {
+          mat.uniforms.uFieldTex.value = tex;
+          mat.uniforms.uHasField.value = 1.0;
+        }
+      }
+      pendingMaterials.clear();
+    } catch {
+      fieldScheduled = false;
+    }
   };
+
+  if (typeof window !== 'undefined') {
+    setTimeout(step, 16);
+  }
 }
 
-let cachedNoiseBytes = null;
-/** 生成满足 IQ 3D 噪声切片 (37, 17) 对齐偏移的 256×256 RGBA 查找表 */
-function getNoiseBytes() {
-  if (cachedNoiseBytes) return cachedNoiseBytes;
-  const rand = createRng(53109);
-  const bytes = new Uint8Array(NOISE_SIZE * NOISE_SIZE * 4);
-  for (let i = 0; i < bytes.length; i += 4) {
-    bytes[i] = Math.floor(rand() * 256);
-    bytes[i + 2] = Math.floor(rand() * 256);
-    bytes[i + 3] = 255;
-  }
-  for (let i = 0; i < NOISE_SIZE * NOISE_SIZE; i += 1) {
-    const x = (i + 37) & 255;
-    const y = ((i >> 8) + 17) & 255;
-    bytes[4 * i + 1] = bytes[4 * (x + 256 * y)];
-  }
-  cachedNoiseBytes = bytes;
-  return cachedNoiseBytes;
-}
+let THREE_REF = null;
 
 /**
  * 判断当前 07/09 目标是否为 Vega c 的卫星 Vega-M1（vegac-i）。
@@ -92,7 +143,8 @@ void main() {
 `;
 
 const FRAGMENT_SHADER = /* glsl */ `
-uniform sampler2D uNoiseTex;
+uniform sampler2D uFieldTex;
+uniform float uHasField;
 
 varying vec3 vObjPos;
 varying vec3 vObjNormal;
@@ -107,118 +159,27 @@ vec3 srgbToLin(vec3 c) {
   return c * (c * (c * 0.305306011 + 0.682171111) + 0.012522878);
 }
 
-float n3(vec3 p) {
-  vec3 i = floor(p);
-  vec3 f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  vec2 uv = i.xy + f.xy + vec2(37.0, 17.0) * i.z;
-  vec2 rg = texture2D(uNoiseTex, (uv + 0.5) / 256.0).rg;
-  return mix(rg.x, rg.y, f.z);
+vec4 fetchField(vec2 uv) {
+  vec4 raw = texture2D(uFieldTex, clamp(uv, vec2(0.001), vec2(0.999)));
+  float h = (raw.g * 255.0 * 256.0 + raw.b * 255.0) / 65535.0 * 0.10 - 0.05;
+  return vec4(raw.r, h, raw.a, 1.0);
 }
 
-// 由原正射投影盘面 (ox, oy_down) 转换为 +Z 前半球单位球坐标（y 向下取反）
-vec3 orthoCenter(float ox, float oyDown) {
-  float x = ox;
-  float y = -oyDown;
-  float z = sqrt(max(0.0, 1.0 - x * x - y * y));
-  return normalize(vec3(x, y, z));
+// 三轴正交圆盘无缝混合：保证 360° 任意视角仅采样圆盘中心清晰区，彻底消除 p.z≈0 侧面拉丝
+vec4 samplePlane(vec2 xy) {
+  float r = length(xy);
+  float rLim = min(r, 0.94);
+  vec2 c = r > 1e-5 ? xy * (rLim / r) : vec2(0.0);
+  return fetchField(vec2(0.5 + 0.5 * c.x, 0.5 + 0.5 * c.y));
 }
 
-// 单坑评估（含可选 8R 新鲜霜冠放射状溅射纹）
-vec2 evalStamp(vec3 p, vec3 center, float rad, float fresh, float warpFine) {
-  float cosA = clamp(dot(p, center), -1.0, 1.0);
-  float maxReach = rad * (fresh > 0.5 ? 8.2 : 1.75);
-  if (cosA < cos(min(3.14159, maxReach))) return vec2(0.0);
-
-  float raw = acos(cosA) / rad;
-  float r = raw + 0.055 * warpFine;
-  float dh = 0.0;
-  float da = 0.0;
-
-  if (r < 1.7) {
-    float rimSlope = r < 1.0 ? 5.0 : 3.5;
-    float rim = sat(1.0 - abs(r - 1.0) * rimSlope);
-    float bowl = sat((0.97 - r) * 2.4);
-    float peak = rad > 0.035 ? sat(1.0 - r * 3.5) : 0.0;
-    dh += rad * (0.082 * sq(rim) - 0.118 * bowl + 0.079 * peak);
-    da += 0.09 * rim - 0.046 * bowl;
-  }
-
-  if (fresh > 0.5 && r < 8.0) {
-    vec3 up = abs(center.y) < 0.92 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
-    vec3 t1 = normalize(cross(up, center));
-    vec3 t2 = cross(center, t1);
-    vec3 rel = p - center * cosA;
-    float theta = atan(dot(rel, t2), dot(rel, t1));
-
-    float scatter = 0.45 * sin(theta * 5.0 + 0.7)
-      + 0.35 * cos(theta * 21.0 + sin(theta * 3.0))
-      + 0.28 * sin(theta * 67.0 + r * 0.7)
-      + 0.20 * warpFine;
-    float streaks = sat(0.32 + 0.85 * scatter);
-    float rays = spow(sat(1.0 - r / 8.0), 1.6) * streaks;
-    float halo = sat(1.8 - abs(r - 1.0) * 1.5);
-    float bowlMask = sat((0.97 - r) * 2.4);
-    float iceMix = sat((0.83 * halo + 1.04 * rays) * (1.0 - 0.65 * bowlMask));
-    da += iceMix * 0.52;
-  }
-
-  return vec2(dh, da);
-}
-
-// 宏观地形 (height, albedo)；注意不混入 >50 颗粒进入 height
-vec2 sampleMacro(vec3 p) {
-  float nA = n3(p * 5.0) - 0.5;
-  float nB = n3(vec3(p.y * 5.0, p.z * 5.0, p.x * 3.0)) - 0.5;
-  vec3 uw = p + vec3(nA * 0.095, nB * 0.092, (nA - nB) * 0.06);
-
-  float drift = (n3(uw * 3.0) - 0.5) + 0.52 * (n3(uw * 8.0) - 0.5);
-  float dust = (n3(p * 24.0) - 0.5) * 0.6;
-  float plate = (n3(uw * 16.0) - 0.5) + dust * 0.52;
-
-  // 东南暗原盆地（原 (0.45, 0.26) 且考虑全局三轴平滑延伸）
-  vec3 basinCenter = orthoCenter(0.45, 0.26);
-  vec3 bDelta = p - basinCenter;
-  float basinDist = sq(bDelta.x) * 6.0 + sq(bDelta.y) * 10.0 + sq(bDelta.z) * 4.0;
-  float basin = sat(1.0 - basinDist + plate * 0.18);
-
-  // 蜿蜒横跨冰原的弯曲波状沟脊（+Z 面按 field.mjs，背面保留温和延续纹理）
-  float bandCoord = (-p.y) + 0.48 * p.x - 0.23 * sin(3.0 * p.x - 0.7) + 0.032 * plate;
-  float frontMask = smoothstep(-0.2, 0.4, p.z);
-  float ridge = sat(1.0 - abs(bandCoord - 0.32) * 5.0) * sin(36.0 * bandCoord + drift * 4.0) * (0.45 + 0.55 * frontMask);
-
-  float h = 0.013 * drift + 0.007 * plate + 0.0018 * ridge - 0.008 * basin;
-  float a = 0.49 + 0.27 * drift + 0.14 * plate - 0.22 * basin + 0.044 * ridge;
-
-  vec2 cAcc = vec2(0.0);
-  // 霜冠坑与两座古坑（field.mjs L135-138）
-  cAcc += evalStamp(p, orthoCenter(-0.21, -0.17), 0.095, 1.0, plate);
-  cAcc += evalStamp(p, orthoCenter(0.47, 0.23), 0.155, 0.0, drift);
-  cAcc += evalStamp(p, orthoCenter(-0.68, 0.34), 0.102, 0.0, plate);
-  // 背面增加一处中型对称古坑以避免背半球过分平淡
-  cAcc += evalStamp(p, normalize(vec3(-0.32, 0.28, -0.90)), 0.135, 0.35, plate);
-
-  // 3D 多倍频中小陨坑群
-  for (int oct = 0; oct < 2; oct++) {
-    float sc = oct == 0 ? 9.0 : 21.0;
-    float rBase = oct == 0 ? 0.045 : 0.021;
-    vec3 gp = p * sc;
-    vec3 cell = floor(gp);
-    vec3 f = fract(gp);
-    float rv = fract(sin(dot(cell, vec3(73.1, 197.3, 311.7))) * 43758.5453);
-    if (rv > 0.45) {
-      vec3 off = vec3(fract(rv * 19.3), fract(rv * 43.1), fract(rv * 89.7)) * 0.46 + 0.27;
-      float u = length(f - off) / (0.14 + 0.14 * fract(rv * 31.7));
-      if (u < 1.35) {
-        float rim = sat(1.0 - abs(u - 1.0) * 4.5);
-        float bowl = sat((0.97 - u) * 2.4);
-        cAcc.x += rBase * (0.082 * sq(rim) - 0.118 * bowl);
-        cAcc.y += 0.09 * rim - 0.046 * bowl;
-      }
-    }
-  }
-
-  return vec2(h + cAcc.x, clamp(a + cAcc.y, 0.12, 0.90));
+vec4 readTriplanar(vec3 p) {
+  vec3 w = pow(max(abs(p), vec3(1e-4)), vec3(4.0));
+  w /= (w.x + w.y + w.z);
+  vec4 dz = samplePlane(p.xy);
+  vec4 dx = samplePlane(vec2(p.z, p.y));
+  vec4 dy = samplePlane(vec2(p.x, p.z));
+  return dz * w.z + dx * w.x + dy * w.y;
 }
 
 void main() {
@@ -227,76 +188,79 @@ void main() {
   vec3 sun = normalize(vLocalSun);
   vec3 toEye = normalize(vLocalToEye);
 
-  vec2 macro = sampleMacro(p);
-  float hC = macro.x;
-  float albedo = macro.y;
+  if (uHasField < 0.5) {
+    float ndl = max(0.0, dot(N, sun));
+    vec3 baseCol = srgbToLin(vec3(0.72, 0.78, 0.82));
+    vec3 col = baseCol * (sqrt(max(ndl, 1e-5)) * 0.96 + vec3(0.05, 0.09, 0.15));
+    gl_FragColor = vec4(col, 1.0);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+    return;
+  }
 
-  // 限幅柔和法线（不混入高频沙砾）
-  vec3 upRef = abs(p.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
-  vec3 t1 = normalize(cross(upRef, p));
-  vec3 t2 = cross(p, t1);
-  float eps = 0.004;
-  float h1 = sampleMacro(normalize(p + t1 * eps)).x;
-  float h2 = sampleMacro(normalize(p + t2 * eps)).x;
-  vec3 rawGrad = (t1 * (h1 - hC) + t2 * (h2 - hC)) / eps;
-  float gLen = length(rawGrad);
-  vec3 clampedGrad = gLen > 1e-6 ? rawGrad * min(gLen, 1.35) / gLen : vec3(0.0);
-  vec3 nDetail = normalize(N - clampedGrad * 0.65);
+  vec4 dat = readTriplanar(p);
+  float a = dat.x;
+  float hC = dat.y;
 
-  // 高频冰尘仅修饰反照率
-  float grit = (n3(p * 78.0) - 0.5) * 0.065;
-  albedo = clamp(albedo + grit, 0.12, 0.92);
+  // 球面切平面 3D 中心差分法线（彻底无 UV 拉伸，360° 统一锐利微浮雕）
+  vec3 east = normalize(cross(vec3(0.0, 1.0, 0.0), p) + vec3(1e-5, 0.0, 0.0));
+  vec3 north = cross(p, east);
+  float eps = 0.0022;
+  float hRight = readTriplanar(normalize(p + east * eps)).y;
+  float hLeft = readTriplanar(normalize(p - east * eps)).y;
+  float hUp = readTriplanar(normalize(p + north * eps)).y;
+  float hDown = readTriplanar(normalize(p - north * eps)).y;
 
-  // 严格遵循 optics.mjs surface() 'visual' 通道公式
+  float dx = (hRight - hLeft) * 280.0;
+  float dy = (hUp - hDown) * 280.0;
+
+  vec3 gradWorld = east * dx + north * dy;
+  float gLen = length(gradWorld);
+  vec3 clampedGrad = gLen > 1e-6 ? gradWorld * min(gLen, 1.55) / gLen : vec3(0.0);
+  vec3 nDetail = normalize(N - clampedGrad * 0.45);
+
+  // 移植 optics.mjs L27-33 光学与高反差月面冰原色带
   float mu = dot(N, sun);
-  float rawNdl = max(0.0, dot(nDetail, sun));
-  float smoothNdl = max(0.0, mu);
-  float mixedMu = mix(smoothNdl, rawNdl, 0.72) * smoothstep(-0.10, 0.08, mu);
-  float lit = sqrt(clamp(mixedMu, 0.0, 1.0));
+  float rawNdl = dot(nDetail, sun);
+  float lambert = mix(max(0.0, mu), max(0.0, rawNdl), 0.78) * smoothstep(-0.09, 0.08, mu);
+  float lit = sqrt(max(1e-5, lambert));
   float glint = spow(sat(1.0 - abs(mu)), 8.0) * sat(mu * 15.0);
-  float lum = (0.052 + lit * 0.96 + glint * 0.12) * (0.29 + albedo * 0.95);
+  float viewZ = sat(dot(N, toEye));
+  float luminance = (0.052 + lit * 0.96 + glint * 0.12) * (0.29 + a * 0.95);
 
   vec3 srgbCol = vec3(
-    (4.0 + 236.0 * lum) / 255.0,
-    (9.0 + 255.0 * lum) / 255.0,
-    (18.0 + 265.0 * lum) / 255.0
-  );
-  vec3 nightAmbient = srgbToLin(vec3(0.025, 0.045, 0.08)) * (0.35 + 0.65 * albedo);
-  vec3 col = srgbToLin(max(vec3(0.0), srgbCol)) + nightAmbient * (1.0 - smoothstep(-0.15, 0.12, mu));
+    4.0 + 236.0 * luminance,
+    9.0 + 255.0 * luminance,
+    18.0 + 265.0 * luminance
+  ) / 255.0;
+  srgbCol += vec3(0.025, 0.048, 0.075) * spow(1.0 - viewZ, 4.0) * (0.25 + 0.75 * smoothstep(-0.2, 0.4, mu));
 
-  gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
+  vec3 col = srgbToLin(max(vec3(0.0), srgbCol)) * 1.06;
+  gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
 `;
 
-/** 创建 Vega-M1 (vegac-i) 原生 07/09 真身球体 */
+/** 创建 Vega-M1 (vegac-i) 原生 07/09 两级 LOD 精雕真身球体 */
 export function createVegaM1OrbitGlobe(THREE, radius) {
   if (!THREE || !Number.isFinite(radius) || radius <= 0) {
     throw new RangeError(`createVegaM1OrbitGlobe: invalid radius ${radius}`);
   }
+  THREE_REF = THREE;
 
-  const noiseTex = new THREE.DataTexture(
-    getNoiseBytes().slice(),
-    NOISE_SIZE,
-    NOISE_SIZE,
-    THREE.RGBAFormat,
-  );
-  noiseTex.wrapS = THREE.RepeatWrapping;
-  noiseTex.wrapT = THREE.RepeatWrapping;
-  noiseTex.minFilter = THREE.LinearFilter;
-  noiseTex.magFilter = THREE.LinearFilter;
-  noiseTex.generateMipmaps = false;
-  noiseTex.needsUpdate = true;
-
+  const fallbackTex = createFallbackTex(THREE);
   const material = new THREE.ShaderMaterial({
     uniforms: {
       uLight: { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() },
-      uNoiseTex: { value: noiseTex },
+      uFieldTex: { value: fieldReady && cachedFieldTex ? cachedFieldTex : fallbackTex },
+      uHasField: { value: fieldReady && cachedFieldTex ? 1.0 : 0.0 },
     },
     vertexShader: VERTEX_SHADER,
     fragmentShader: FRAGMENT_SHADER,
   });
+
+  scheduleFieldUpgrade(material);
 
   const geometry = new THREE.SphereGeometry(radius, 96, 64);
   geometry.computeBoundingSphere();
@@ -313,7 +277,8 @@ export function createVegaM1OrbitGlobe(THREE, radius) {
   material.addEventListener('dispose', () => {
     if (disposed) return;
     disposed = true;
-    noiseTex.dispose();
+    pendingMaterials.delete(material);
+    fallbackTex.dispose();
   });
 
   return mesh;

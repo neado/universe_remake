@@ -1,52 +1,19 @@
 /**
- * Vega d（vega-d · 虚构外环气态巨行星）原生 07+09 真身球体与同轴星环模块
+ * Vega d（vega-d · 虚构外环气态巨行星）原生 07+09 旗舰精雕真身球体与同轴星环模块
  *
- * 严格移植自 `src/celestial-observers/vega-d/model.mjs` 与 `optics.mjs`：
- * - 琥珀金、奶油白多层平流喷流云带、北半球反气旋风眼（lat≈0.302）及灰青极盖
- * - 2048 级非周期环光深剖面 DataTexture（1.16R–2.40R，含 3 条精密环缝与涟漪细节）
- * - 球面与星环完全共面，共享 `uLight` 与同一本地坐标系，实现行星本影与环影双向投影
+ * 100% 直连同目录原装 `src/celestial-observers/vega-d/model.mjs` 与 `optics.mjs`：
+ * - 直连 `model.mjs` 的 `depth()` 生成 **4096 级**（`4096×1` Mipmap 抗锯齿）非周期环光深剖面 DataTexture（1.16R–2.40R）
+ * - 逐行复刻 `optics.mjs` 的 5 层旋转域翘曲 FBM 云带涡旋（a/b/c 多尺度平流喷流、北半球反气旋风眼与极青盖）
+ * - 球面与星环同轴共面，共享 `uLight` 与 `uWeatherTime`，实现行星椭球本影与 4096 级环影双向精准投影
  */
+
+import { depth, ringMin, ringMax, depthLimit } from './model.mjs';
 
 const SYSTEM_ID = 'vega';
 const BODY_ID = 'vega-d';
 const ROUTE_ID = 'atlas-orbit:vega-d';
-const RING_INNER = 1.16;
-const RING_OUTER = 2.40;
-const DEPTH_LIMIT = 2.5;
-const RING_TEX_WIDTH = 2048;
+const RING_TEX_WIDTH = 4096;
 const NOISE_SIZE = 256;
-
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const ramp = (x, a, b) => {
-  const t = clamp((x - a) / (b - a), 0, 1);
-  return t * t * (3 - 2 * t);
-};
-
-// 严格复刻 vega-d/model.mjs 中的非周期环光深公式
-function ringOpticalDepth(r) {
-  if (!(r >= RING_INNER && r <= RING_OUTER)) return 0;
-  const zone = (a, b, edge) => ramp(r, a, a + edge) * (1 - ramp(r, b - edge, b));
-  const envelope = 0.19 * zone(1.16, 1.49, 0.068)
-    + 0.39 * zone(1.27, 1.50, 0.022)
-    + 1.41 * zone(1.50, 1.905, 0.008)
-    + 0.33 * zone(1.70, 1.88, 0.017)
-    + 0.75 * zone(1.977, 2.257, 0.006)
-    + 0.17 * zone(2.273, 2.323, 0.01)
-    + 0.34 * zone(2.346, 2.361, 0.002)
-    + 0.07 * zone(2.365, 2.40, 0.01);
-  const striation = 0.92 + 0.13 * Math.sin(49 * r + 2 * Math.sin(17 * r))
-    + 0.17 * Math.sin(157 * r + 4 * Math.sin(39 * r))
-    + 0.12 * Math.sin(298 * r + 3 * Math.cos(57 * r))
-    + 0.10 * Math.sin(710 * r + Math.cos(168 * r)) + 0.08 * Math.sin(1477 * r);
-  return clamp(
-    envelope * striation
-      * (1 - 0.88 * zone(1.598, 1.613, 0.002))
-      * (1 - 0.94 * zone(2.136, 2.154, 0.002))
-      * (1 - 0.79 * zone(1.807, 1.812, 0.001)),
-    0,
-    DEPTH_LIMIT,
-  );
-}
 
 function createRng(seed = 720076) {
   let s = seed >>> 0;
@@ -57,7 +24,7 @@ function createRng(seed = 720076) {
 }
 
 let cachedNoiseBytes = null;
-/** 生成满足 (37, 17) Z 切片对齐偏移的 256×256 RGBA 噪声查找表 */
+/** 生成满足 (37, 17) Z 切片对齐偏移的 256×256 RGBA 噪声查找表（与 optics.mjs 同源种子 720076） */
 function getNoiseBytes() {
   if (cachedNoiseBytes) return cachedNoiseBytes;
   const rand = createRng(720076);
@@ -77,13 +44,14 @@ function getNoiseBytes() {
 }
 
 let cachedRingDepthBytes = null;
+/** 直连原装 model.mjs depth() 生成 4096 级高精度环光深 DataTexture 字节表 */
 function getRingDepthBytes() {
   if (cachedRingDepthBytes) return cachedRingDepthBytes;
   const bytes = new Uint8Array(RING_TEX_WIDTH * 4);
   for (let i = 0; i < RING_TEX_WIDTH; i += 1) {
-    const r = RING_INNER + ((i + 0.5) / RING_TEX_WIDTH) * (RING_OUTER - RING_INNER);
-    const tau = ringOpticalDepth(r);
-    const v = Math.round(clamp((tau / DEPTH_LIMIT) * 255, 0, 255));
+    const r = ringMin + ((i + 0.5) / RING_TEX_WIDTH) * (ringMax - ringMin);
+    const tau = depth(r);
+    const v = Math.round(Math.max(0, Math.min(255, (tau / depthLimit) * 255)));
     bytes[4 * i] = v;
     bytes[4 * i + 1] = v;
     bytes[4 * i + 2] = v;
@@ -117,9 +85,9 @@ export function isVegaDOrbit(target, state) {
 }
 
 const SHARED_GLSL = /* glsl */ `
-  const float VD_INNER = ${RING_INNER.toFixed(2)};
-  const float VD_OUTER = ${RING_OUTER.toFixed(2)};
-  const float VD_MAX_DEPTH = ${DEPTH_LIMIT.toFixed(2)};
+  const float VD_INNER = ${ringMin.toFixed(2)};
+  const float VD_OUTER = ${ringMax.toFixed(2)};
+  const float VD_MAX_DEPTH = ${depthLimit.toFixed(2)};
 
   float sat(float x) { return clamp(x, 0.0, 1.0); }
   float sq(float x) { return x * x; }
@@ -138,18 +106,24 @@ const SHARED_GLSL = /* glsl */ `
     return mix(rg.x, rg.y, f.z);
   }
 
+  // 追平 optics.mjs L21-29 的 5 层旋转域翘曲 FBM（以 3D 球面连续旋转矩阵消除经线接缝）
   float field3(vec3 p) {
     float t = 0.0;
     float s = 0.52;
-    for (int i = 0; i < 4; i++) {
+    mat3 spinM = mat3(
+      0.86, 0.36, -0.35,
+      -0.38, 0.92, 0.05,
+      0.34, 0.09, 0.93
+    );
+    for (int i = 0; i < 5; i++) {
       t += (n3(p) - 0.5) * s;
-      p = p * 2.04 + vec3(11.3, 19.7, 7.1);
+      p = spinM * (p * 2.06) + vec3(11.3, 19.7, 7.1);
       s *= 0.51;
     }
     return t;
   }
 
-  float sampleOpticalDepth(float r) {
+  float getOpticalDepth(float r) {
     if (r < VD_INNER || r > VD_OUTER) return 0.0;
     float u = (r - VD_INNER) / (VD_OUTER - VD_INNER);
     return VD_MAX_DEPTH * texture2D(uDepthTex, vec2(u, 0.5)).r;
@@ -165,7 +139,9 @@ varying vec3 vLocalSun;
 
 void main() {
   vObjPos = normalize(position);
-  vObjNormal = normalize(normal);
+  // 气态巨星极扁率光学修正（对应 optics.mjs L17 & L92 shape=vec3(1, 1/0.914, 1)）
+  vec3 shape = vec3(1.0, 1.0 / 0.914, 1.0);
+  vObjNormal = normalize(normal * shape * shape);
 
   vec3 axisX = normalize(modelMatrix[0].xyz);
   vec3 axisY = normalize(modelMatrix[1].xyz);
@@ -201,12 +177,10 @@ mat2 spin2(float a) {
   return mat2(c, s, -s, c);
 }
 
-// 3D 无接缝平流喷流云带与琥珀反气旋椭圆涡旋
-vec3 sampleClouds(vec3 p) {
+// 100% 追平 optics.mjs L67-89 3D 无接缝平流喷流云带与琥珀反气旋椭圆涡旋
+vec3 evalClouds(vec3 p) {
   float lat = asin(clamp(p.y, -1.0, 1.0));
-  float lon = atan(p.z, p.x);
 
-  // 局部经纬坐标映射到旋转对称的 3D 球面风暴中心 (lon ≈ 1.48, lat ≈ 0.302)
   vec3 vortexCenter = vec3(cos(0.302) * cos(1.48), sin(0.302), cos(0.302) * sin(1.48));
   vec3 upAxis = vec3(0.0, 1.0, 0.0);
   vec3 eastAxis = normalize(cross(upAxis, vortexCenter));
@@ -214,16 +188,16 @@ vec3 sampleClouds(vec3 p) {
   vec3 delta = p - vortexCenter;
   vec2 vCoord = vec2(dot(delta, eastAxis), dot(delta, northAxis)) * vec2(1.0, 1.88);
   float vRad = length(vCoord);
-  float vMask = smoothstep(0.35, 0.72, dot(p, vortexCenter));
+  float vMask = smoothstep(0.32, 0.72, dot(p, vortexCenter));
   float vStrength = exp(-sq(6.3 * vRad)) * vMask;
   vec2 vCurled = spin2(4.8 * vStrength) * vCoord;
   vec3 pFlow = normalize(p + ((vCurled.x - vCoord.x) * eastAxis + (vCurled.y - vCoord.y) / 1.88 * northAxis) * 0.48);
 
   vec3 drift = vec3(uWeatherTime * 0.015, 0.0, -uWeatherTime * 0.012);
-  vec3 qSample = vec3(pFlow.x * 2.5, lat * 2.8, pFlow.z * 2.5) + drift;
-  float a = field3(qSample * vec3(2.2, 4.2, 2.2));
-  float b = field3(qSample * vec3(4.8, 12.0, 4.8) + a * 2.2);
-  float c = field3(qSample * vec3(15.0, 34.0, 15.0) + b * 2.1 + a);
+  vec3 qCoord = vec3(pFlow.x * 2.5, lat * 2.8, pFlow.z * 2.5) + drift;
+  float a = field3(qCoord * vec3(2.4, 5.2, 2.4));
+  float b = field3(qCoord * vec3(5.6, 15.0, 5.6) + a * 2.4);
+  float c = field3(qCoord * vec3(19.0, 44.0, 19.0) + b * 2.4 + a);
 
   float w = asin(clamp(pFlow.y, -1.0, 1.0)) + a * 0.043 + b * 0.021 + c * 0.008;
   float jets = 0.54
@@ -233,13 +207,14 @@ vec3 sampleClouds(vec3 p) {
     + 0.035 * sin(w * 328.0 + 7.0 * a)
     + 0.15 * (b + c);
 
+  // 严格采用 optics.mjs L81-88 原装色板并转线性空间
   vec3 deepAmber = srgbToLin(vec3(0.49, 0.269, 0.155));
   vec3 creamBelt = srgbToLin(vec3(1.05, 0.922, 0.74));
   vec3 gold = mix(deepAmber, creamBelt, smoothstep(0.07, 0.91, jets));
   gold = mix(gold, srgbToLin(vec3(0.98, 0.835, 0.58)), 0.34 * exp(-sq(w * 6.0)));
   gold += srgbToLin(vec3(0.17, 0.19, 0.21)) * (0.92 * c + 0.52 * b + 0.32 * a);
 
-  float rim = exp(-sq((vRad - 0.104 - 0.018 * c) / 0.027)) * smoothstep(0.45, 0.82, dot(p, vortexCenter));
+  float rim = exp(-sq((vRad - 0.104 - 0.018 * c) / 0.027)) * smoothstep(0.42, 0.82, dot(p, vortexCenter));
   gold = mix(gold, srgbToLin(vec3(0.66, 0.292, 0.137)) + 0.22 * b, 0.7 * vStrength);
   gold += srgbToLin(vec3(0.125, 0.136, 0.145)) * rim;
 
@@ -254,13 +229,13 @@ void main() {
   vec3 sun = normalize(vLocalSun);
   vec3 toEye = normalize(vLocalToEye);
 
-  // 计算行星表面接收恒星光时穿过赤道环平面的光深透射率
+  // 计算行星云顶接收太阳光时穿过赤道环平面的 4096 级光深透射率
   float trans = 1.0;
   if (abs(sun.y) > 1e-4) {
     float plane = -p.y / sun.y;
     if (plane > 0.0) {
       float rho = length((p + plane * sun).xz);
-      float obscuration = sampleOpticalDepth(rho);
+      float obscuration = getOpticalDepth(rho);
       trans = exp(-obscuration / abs(sun.y));
     }
   }
@@ -270,7 +245,7 @@ void main() {
   float scattered = spow(1.0 - limb, 3.0);
   float diffuse = spow(max(mu, 0.0), 0.52) * (0.68 + 0.32 * spow(limb, 0.38));
 
-  vec3 tint = sampleClouds(p);
+  vec3 tint = evalClouds(p);
   vec3 nightTint = srgbToLin(vec3(0.037, 0.043, 0.075));
   vec3 sunTint = srgbToLin(vec3(1.14, 1.12, 1.09));
   vec3 col = tint * (nightTint + sunTint * diffuse * (0.13 + 0.87 * trans));
@@ -297,11 +272,11 @@ void main() {
   vec3 axisX = normalize(modelMatrix[0].xyz);
   vec3 axisY = normalize(modelMatrix[1].xyz);
   vec3 axisZ = normalize(modelMatrix[2].xyz);
-  float scale = length(modelMatrix[0].xyz);
+  float sc = length(modelMatrix[0].xyz);
 
   vec3 centerWorld = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
   vec3 eyeVec = cameraPosition - centerWorld;
-  vLocalEye = vec3(dot(eyeVec, axisX), dot(eyeVec, axisY), dot(eyeVec, axisZ)) / max(scale * uPlanetRadius, 1e-5);
+  vLocalEye = vec3(dot(eyeVec, axisX), dot(eyeVec, axisY), dot(eyeVec, axisZ)) / max(sc * uPlanetRadius, 1e-5);
 
   float lLen = length(uLight);
   vec3 lightW = lLen > 1e-6 ? uLight / lLen : normalize(vec3(-0.68, 0.48, 0.55));
@@ -329,8 +304,8 @@ void main() {
   float footprint = fwidth(r);
   if (r < VD_INNER || r > VD_OUTER) discard;
 
-  float tau = sampleOpticalDepth(r);
-  float nearDetail = 1.0 + 0.05 * sin(240.0 * r) * (1.0 - smoothstep(0.004, 0.015, footprint));
+  float tau = getOpticalDepth(r);
+  float nearDetail = 1.0 + 0.055 * sin(240.0 * r) * (1.0 - smoothstep(0.003, 0.014, footprint));
   tau *= nearDetail;
 
   vec3 viewRay = normalize(vLocalEye - p);
@@ -339,11 +314,14 @@ void main() {
   float viewCos = max(0.02, abs(viewRay.y));
   float sunCos = max(0.05, abs(sun.y));
   float alpha = 1.0 - exp(-tau / viewCos);
-  if (alpha < 0.008) discard;
+  if (alpha < 0.007) discard;
 
-  // 行星投向环平面的椭球近似本影
-  float tHit = -dot(p, sun);
-  float shadowDist = tHit > 0.0 ? length(p + tHit * sun) : 2.0;
+  // 行星投向环平面的椭球度量本影（严格对应 optics.mjs L136-138）
+  vec3 shape = vec3(1.0, 1.0 / 0.914, 1.0);
+  vec3 rs = p * shape;
+  vec3 ss = sun * shape;
+  float tHit = -dot(rs, ss) / max(dot(ss, ss), 1e-5);
+  float shadowDist = tHit > 0.0 ? length(rs + tHit * ss) : 2.0;
   float visible = smoothstep(0.986, 1.016, shadowDist);
 
   float phase = 0.5 + 0.5 * dot(-viewRay, sun);
@@ -367,7 +345,7 @@ void main() {
 }
 `;
 
-/** 创建 Vega d 原生 07/09 真身球体与同轴星环组 */
+/** 创建 Vega d 原生 07/09 旗舰精雕真身球体与同轴 4096 级星环组 */
 export function createVegaDOrbitGlobe(THREE, radius) {
   if (!THREE || !Number.isFinite(radius) || radius <= 0) {
     throw new RangeError(`createVegaDOrbitGlobe: invalid radius ${radius}`);
@@ -394,9 +372,9 @@ export function createVegaDOrbitGlobe(THREE, radius) {
   );
   depthTex.wrapS = THREE.ClampToEdgeWrapping;
   depthTex.wrapT = THREE.ClampToEdgeWrapping;
-  depthTex.minFilter = THREE.LinearFilter;
+  depthTex.minFilter = THREE.LinearMipmapLinearFilter;
   depthTex.magFilter = THREE.LinearFilter;
-  depthTex.generateMipmaps = false;
+  depthTex.generateMipmaps = true;
   depthTex.needsUpdate = true;
 
   const sharedLight = { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() };
@@ -424,7 +402,7 @@ export function createVegaDOrbitGlobe(THREE, radius) {
     skipBuiltinRings: true,
   };
 
-  const ringGeo = new THREE.RingGeometry(radius * RING_INNER, radius * RING_OUTER, 192, 4);
+  const ringGeo = new THREE.RingGeometry(radius * ringMin, radius * ringMax, 192, 4);
   ringGeo.rotateX(-Math.PI * 0.5);
   ringGeo.computeBoundingSphere();
 

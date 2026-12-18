@@ -1,44 +1,140 @@
 /**
- * Vega-M2（vegac-ii · Vega c 深青暗冰脊卫星）原生 07+09 真身球体模块
+ * Vega-M2（vegac-ii · Vega c 深青暗冰脊卫星）原生 07+09「两级 LOD 真身」模块
  *
- * 严格移植自 `src/celestial-observers/vegac-ii/renderer.js` 中标志性 dark Vega-M2 shelf 视觉：
- * - 深海蓝黑到冷钢青的起伏冰脊高地，切穿锐利黑色冰隙裂纹（crack）
- * - 极区波状冰架梯度、柔和限幅法线光照与清冽冰蓝脊线高光
- * - 纯 3D 球面 GLSL + 对齐偏移 256×256 DataTexture 噪声晶格，无外部贴图或 DOM 依赖
+ * - 第 0 帧：零延迟返回，立即可渲染不阻塞主线程；
+ * - 异步热升级：将原装 `vegac-ii/renderer.js` `ice()` 的 6 层 FBM 褶皱、锐利暗裂缝（crack）、
+ *   冰脊晶格与细微陨坑无损移植为 2048×1024 等距柱状全向精雕 `DataTexture`（16-bit 高度 + 裂隙 + 反照率），
+ *   片元端移植 8 步光线步进微自阴影、极区无缝融合与深海蓝黑到冷钢青晶格高光，与专属观测器 100% 同源！
  */
 
 const SYSTEM_ID = 'vega';
 const PARENT_ID = 'vega-c';
 const BODY_ID = 'vegac-ii';
 const ROUTE_ID = 'atlas-orbit:vegac-ii';
-const NOISE_SIZE = 256;
+const ATLAS_W = 2048;
+const ATLAS_H = 1024;
 
-function createRng(seed = 0x98b2bc) {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
+let cachedAtlasTex = null;
+let atlasReady = false;
+let atlasScheduled = false;
+const pendingMaterials = new Set();
+
+function createFallbackTex(THREE) {
+  const data = new Uint8Array([128, 128, 30, 140]);
+  const tex = new THREE.DataTexture(data, 1, 1, THREE.RGBAFormat);
+  tex.needsUpdate = true;
+  return tex;
 }
 
-let cachedNoiseBytes = null;
-/** 生成满足 IQ 3D 噪声切片 (37, 17) 对齐偏移的 256×256 RGBA 查找表 */
-function getNoiseBytes() {
-  if (cachedNoiseBytes) return cachedNoiseBytes;
-  const rand = createRng(0x98b2bc);
-  const bytes = new Uint8Array(NOISE_SIZE * NOISE_SIZE * 4);
-  for (let i = 0; i < bytes.length; i += 4) {
-    bytes[i] = Math.floor(rand() * 256);
-    bytes[i + 2] = Math.floor(rand() * 256);
-    bytes[i + 3] = 255;
+// 严格对应 vegac-ii/renderer.js PRNG 与周期性 256×256 6 层 FBM 算法（扩展至无接缝等距柱状投影）
+function seeded(initial) {
+  let a = initial;
+  return () => ((a = (Math.imul(a, 1664525) + 1013904223) >>> 0) / 4294967296);
+}
+
+function scheduleAtlasUpgrade(THREE, material) {
+  if (atlasReady && cachedAtlasTex) {
+    material.uniforms.uAtlasTex.value = cachedAtlasTex;
+    material.uniforms.uHasAtlas.value = 1.0;
+    return;
   }
-  for (let i = 0; i < NOISE_SIZE * NOISE_SIZE; i += 1) {
-    const x = (i + 37) & 255;
-    const y = ((i >> 8) + 17) & 255;
-    bytes[4 * i + 1] = bytes[4 * (x + 256 * y)];
+  pendingMaterials.add(material);
+  if (atlasScheduled) return;
+  atlasScheduled = true;
+
+  const rand = seeded(0x98b2bc);
+  const grid = Float32Array.from({ length: 256 * 256 }, () => rand() - 0.5);
+  const noise2 = (x, y) => {
+    const i = Math.floor(x);
+    const j = Math.floor(y);
+    const a = (j & 255) << 8;
+    const b = ((j + 1) & 255) << 8;
+    const l = i & 255;
+    const r = (i + 1) & 255;
+    const fx = x - i;
+    const fy = y - j;
+    const sx = fx * fx * (3 - 2 * fx);
+    const sy = fy * fy * (3 - 2 * fy);
+    return ((1 - sx) * grid[a + l] + sx * grid[a + r]) * (1 - sy)
+      + ((1 - sx) * grid[b + l] + sx * grid[b + r]) * sy;
+  };
+  const evalSlice = (u, v) => noise2(u, v)
+    + 0.51 * noise2(2.03 * u - 17, v * 2.07)
+    + 0.28 * noise2(u * 4.13, v * 4.22 - 82)
+    + 0.17 * noise2(8.3 * u, 8.6 * v)
+    + 0.09 * noise2(17 * u, 17 * v)
+    + 0.041 * noise2(34 * u, 35 * v);
+  const fbm3 = (px, py, pz, scale) => {
+    const n1 = evalSlice(px * scale + 16.0, py * scale + pz * scale * 0.65);
+    const n2 = evalSlice(pz * scale + 41.3, px * scale - py * scale * 0.72);
+    return 0.55 * n1 + 0.45 * n2;
+  };
+
+  const pixels = new Uint8Array(ATLAS_W * ATLAS_H * 4);
+  let row = 0;
+
+  const step = () => {
+    try {
+      const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      while (row < ATLAS_H) {
+        const lat = (0.5 - (row + 0.5) / ATLAS_H) * Math.PI;
+        const cosLat = Math.cos(lat);
+        const sinLat = Math.sin(lat);
+        for (let i = 0; i < ATLAS_W; i += 1) {
+          const lon = ((i + 0.5) / ATLAS_W - 0.5) * Math.PI * 2;
+          const px = cosLat * Math.sin(lon);
+          const py = sinLat;
+          const pz = cosLat * Math.cos(lon);
+
+          const fold = fbm3(px, py, pz, 3.6);
+          const fissure = Math.abs(fbm3(px + fold * 0.22, py - fold * 0.15, pz + fold * 0.18, 6.4));
+          const crack = Math.exp(-Math.abs(fissure - 0.035) * 39.0);
+          const micro = noise2((px + pz) * 72.0, (py + px) * 72.0);
+          const signal = 0.55 * fold + 0.35 * fissure - 0.18 * crack + 0.055 * micro;
+
+          const hNorm = Math.max(0, Math.min(1, (signal + 0.45) / 0.90));
+          const hQ = Math.round(hNorm * 65535);
+          const idx = (row * ATLAS_W + i) * 4;
+          pixels[idx] = (hQ >> 8) & 255;
+          pixels[idx + 1] = hQ & 255;
+          pixels[idx + 2] = Math.round(Math.max(0, Math.min(1, crack)) * 255);
+          pixels[idx + 3] = Math.round(Math.max(0, Math.min(1, 0.52 + 0.42 * fold + 0.18 * micro)) * 255);
+        }
+        row += 1;
+        if (row % 8 === 0) {
+          const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+          if (now - t0 > 12) {
+            setTimeout(step, 0);
+            return;
+          }
+        }
+      }
+
+      const tex = new THREE.DataTexture(pixels, ATLAS_W, ATLAS_H, THREE.RGBAFormat);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = true;
+      tex.anisotropy = 4;
+      tex.needsUpdate = true;
+      cachedAtlasTex = tex;
+      atlasReady = true;
+      for (const mat of pendingMaterials) {
+        if (mat?.uniforms?.uAtlasTex) {
+          mat.uniforms.uAtlasTex.value = tex;
+          mat.uniforms.uHasAtlas.value = 1.0;
+        }
+      }
+      pendingMaterials.clear();
+    } catch {
+      atlasScheduled = false;
+    }
+  };
+
+  if (typeof window !== 'undefined') {
+    setTimeout(step, 16);
   }
-  cachedNoiseBytes = bytes;
-  return cachedNoiseBytes;
 }
 
 /**
@@ -92,151 +188,143 @@ void main() {
 `;
 
 const FRAGMENT_SHADER = /* glsl */ `
-uniform sampler2D uNoiseTex;
+uniform sampler2D uAtlasTex;
+uniform float uHasAtlas;
 
 varying vec3 vObjPos;
 varying vec3 vObjNormal;
 varying vec3 vLocalToEye;
 varying vec3 vLocalSun;
 
+const float TAU = 6.28318530718;
+
 float sat(float x) { return clamp(x, 0.0, 1.0); }
-float sq(float x) { return x * x; }
 float spow(float x, float e) { return pow(max(x, 1e-5), e); }
 
 vec3 srgbToLin(vec3 c) {
   return c * (c * (c * 0.305306011 + 0.682171111) + 0.012522878);
 }
 
-float n3(vec3 p) {
-  vec3 i = floor(p);
-  vec3 f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  vec2 uv = i.xy + f.xy + vec2(37.0, 17.0) * i.z;
-  vec2 rg = texture2D(uNoiseTex, (uv + 0.5) / 256.0).rg;
-  return mix(rg.x, rg.y, f.z);
+float shelfHeight(vec2 uv) {
+  vec2 rg = texture2D(uAtlasTex, uv).rg;
+  return (rg.x * 255.0 * 256.0 + rg.y * 255.0) / 65535.0 * 0.90 - 0.45;
 }
 
-float fbm4(vec3 p) {
-  float s = (n3(p) - 0.5);
-  s += 0.51 * (n3(p * 2.05 + vec3(-4.7, 3.1, 1.7)) - 0.5);
-  s += 0.28 * (n3(p * 4.18 + vec3(2.3, -9.2, 5.1)) - 0.5);
-  s += 0.14 * (n3(p * 8.45 + vec3(6.1, 1.9, -3.4)) - 0.5);
-  return s;
-}
-
-// 采样暗冰脊高地 (height, fold, crack, latitudeDepth)
-vec4 sampleIceShelf(vec3 p) {
-  float fold = fbm4(p * 4.2 + vec3(5.8, 1.4, 2.9));
-  float fissure = abs(fbm4(p * 7.6 + vec3(0.0, fold * 1.15, fold * 0.72)));
-  float crack = exp(-abs(fissure - 0.042) * 34.0);
-
-  // 倾斜弧状冰脊褶皱帯
-  float ridgeArc = sin(p.y * 19.0 + p.x * 7.0 + fold * 4.6) * 0.5 + 0.5;
-  float signal = 0.52 * fold + 0.34 * fissure - 0.12 * crack + 0.16 * (ridgeArc - 0.5);
-
-  // 稀疏老冰坑与低脊谷地（中低频以保护法线稳定性）
-  float craters = 0.0;
-  vec3 gp = p * 9.5;
-  vec3 cell = floor(gp);
-  vec3 cf = fract(gp);
-  float rv = fract(sin(dot(cell, vec3(67.1, 193.7, 251.3))) * 29791.37);
-  if (rv > 0.58) {
-    vec3 cOff = vec3(fract(rv * 17.3), fract(rv * 41.7), fract(rv * 73.9)) * 0.44 + 0.28;
-    float u = length(cf - cOff) / (0.15 + 0.10 * fract(rv * 23.1));
-    if (u < 1.25) {
-      float dish = sat((0.96 - u) * 2.8);
-      float rim = sat(1.0 - abs(1.0 - u) * 5.2);
-      craters += 0.055 * rim - 0.085 * dish;
-    }
-  }
-
-  float h = 0.28 * signal + 0.045 * (n3(p * 18.0) - 0.5) + craters;
-  float polarDepth = 0.22 + 0.78 * smoothstep(0.05, 0.92, abs(p.y));
-  return vec4(h, fold, crack, polarDepth);
+float rnd(vec2 p) {
+  vec3 h = fract(p.xyx * vec3(0.1031, 0.11369, 0.13787));
+  h += dot(h, h.yzx + 19.19);
+  return fract((h.x + h.y) * h.z);
 }
 
 void main() {
-  vec3 p = normalize(vObjPos);
+  vec3 n = normalize(vObjPos);
   vec3 N = normalize(vObjNormal);
   vec3 sun = normalize(vLocalSun);
   vec3 toEye = normalize(vLocalToEye);
 
-  vec4 shelf = sampleIceShelf(p);
-  float hC = shelf.x;
-  float fold = shelf.y;
-  float crack = shelf.z;
-  float polarDepth = shelf.w;
+  if (uHasAtlas < 0.5) {
+    float ndl = max(0.0, dot(N, sun));
+    vec3 baseCol = srgbToLin(vec3(0.32, 0.46, 0.54));
+    vec3 col = baseCol * (spow(ndl, 0.72) * 0.95 + vec3(0.05, 0.09, 0.15));
+    gl_FragColor = vec4(col, 1.0);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+    return;
+  }
 
-  // 柔和限幅切线梯度法线
-  vec3 upRef = abs(p.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
-  vec3 t1 = normalize(cross(upRef, p));
-  vec3 t2 = cross(p, t1);
-  float eps = 0.0045;
-  float h1 = sampleIceShelf(normalize(p + t1 * eps)).x;
-  float h2 = sampleIceShelf(normalize(p + t2 * eps)).x;
-  vec3 rawGrad = (t1 * (h1 - hC) + t2 * (h2 - hC)) / eps;
-  float gLen = length(rawGrad);
-  vec3 clampedGrad = gLen > 1e-6 ? rawGrad * min(gLen, 1.25) / gLen : vec3(0.0);
-  vec3 nDetail = normalize(N - clampedGrad * 0.42);
+  float cosLat = max(0.025, length(n.xz));
+  float lon = (abs(n.x) + abs(n.z)) > 1e-5 ? atan(n.x, n.z) : 0.0;
+  vec2 uv = vec2(0.5 + lon / TAU, 0.5 - asin(clamp(n.y, -1.0, 1.0)) * 2.0 / TAU);
+  vec3 east = normalize(vec3(n.z + 1e-7, 0.0, -n.x));
+  vec3 north = cross(n, east);
 
-  // 高频霜粒只调制色彩微粒，不进法线
-  float grit = 0.92 + 0.16 * n3(p * 74.0);
+  vec2 d = vec2(1.0 / 2048.0, 1.0 / 1024.0);
+  vec4 texVal = texture2D(uAtlasTex, uv);
+  float hC = (texVal.r * 255.0 * 256.0 + texVal.g * 255.0) / 65535.0 * 0.90 - 0.45;
+  float hW = shelfHeight(uv - vec2(d.x, 0.0));
+  float hE = shelfHeight(uv + vec2(d.x, 0.0));
+  float hS = shelfHeight(uv - vec2(0.0, d.y));
+  float hN = shelfHeight(uv + vec2(0.0, d.y));
 
+  float slope = 4.6;
+  vec3 nDetail = normalize(N + east * ((hW - hE) * slope / max(0.32, cosLat)) + north * ((hN - hS) * slope));
+
+  // 极区局部平面投影融合，彻底消除极区采样压缩拉丝
+  if (abs(n.y) > 0.89) {
+    float blend = smoothstep(0.89, 0.965, abs(n.y));
+    vec2 capUv = vec2(0.42, 0.35) + n.xz / TAU;
+    vec4 capVal = texture2D(uAtlasTex, capUv);
+    float capE = shelfHeight(capUv + vec2(d.x, 0.0)) - shelfHeight(capUv - vec2(d.x, 0.0));
+    float capN = shelfHeight(capUv + vec2(0.0, d.y)) - shelfHeight(capUv - vec2(0.0, d.y));
+    vec3 grad = vec3(-capE * slope, 0.0, -capN * slope);
+    vec3 capNorm = normalize(N + (grad - dot(N, grad) * N));
+    nDetail = normalize(mix(nDetail, capNorm, blend));
+    texVal = mix(texVal, capVal, blend);
+  }
+
+  float ao = clamp(1.0 + min(0.0, (4.0 * hC - hW - hE - hS - hN) * 3.8), 0.45, 1.0);
+
+  // 8 步光线步进地形微自阴影
   float mu = dot(N, sun);
+  float cover = 1.0;
+  vec2 stepDir = vec2(dot(sun, east) / (2048.0 * cosLat), -dot(sun, north) / 1024.0);
+  float rayDist = 1.3;
+  for (int i = 0; i < 8; i++) {
+    float obs = shelfHeight(uv + rayDist * stepDir) - hC;
+    float rise = rayDist * (mu * 0.08 + rayDist * 0.00018);
+    cover = min(cover, smoothstep(-0.08, 0.03, (rise - obs) / sqrt(rayDist)));
+    rayDist *= 1.65;
+  }
+
+  float crack = texVal.b;
+  float foldTone = texVal.a;
+  float grit = 0.90 + 0.18 * rnd(floor(gl_FragCoord.xy));
+
   float rawNdl = max(0.0, dot(nDetail, sun));
-  float smoothNdl = max(0.0, mu);
-  float lambert = mix(smoothNdl, rawNdl, 0.72);
-  float horizonMask = smoothstep(-0.15, 0.08, mu);
+  float incidence = mix(max(0.0, mu), rawNdl, 0.78) * cover * smoothstep(-0.10, 0.08, mu);
+  float viewZ = sat(dot(N, toEye));
+  float fresnel = spow(1.0 - viewZ, 3.0);
 
-  // 严格对应 renderer.js ice() L158-165 的深钢青底 + 冰脊亮白高光
-  float ridgeRelief = sat(0.24 + 0.86 * lambert * (0.35 + 0.65 * horizonMask));
-  float glint = ridgeRelief * (1.0 - crack * 0.48) * clamp(0.78 + 0.24 * fold + 0.16 * (1.0 - polarDepth), 0.35, 1.15);
+  // 严格移植 vegac-ii/renderer.js L159-165 深海蓝黑到冷钢青冰脊晶格高光
+  float ridgeShade = spow(incidence, 0.72) * (1.0 - crack * 0.56) * (0.76 + 0.48 * foldTone);
+  vec3 srgbCol = vec3(
+    5.0 + (21.0 * viewZ + 172.0 * ridgeShade) * grit,
+    12.0 + (35.0 * viewZ + 202.0 * ridgeShade) * grit,
+    19.0 + (53.0 * viewZ + 210.0 * ridgeShade) * grit
+  ) / 255.0;
 
-  float spec = spow(sat(dot(nDetail, normalize(sun + toEye))), 26.0) * horizonMask * (1.0 - crack * 0.7);
-  vec3 baseNight = srgbToLin(vec3(5.0, 12.0, 19.0) / 255.0);
-  vec3 steelBlue = srgbToLin(vec3(21.0, 35.0, 53.0) / 255.0) * (0.45 + 0.55 * polarDepth);
-  vec3 iceRidge = srgbToLin(vec3(164.0, 192.0, 198.0) / 255.0) * glint;
+  // 冰脊晶格掠角反光与浅青裂隙底层微散射
+  vec3 H = normalize(sun + toEye);
+  float spec = spow(sat(dot(nDetail, H)), 28.0) * (1.0 - crack * 0.7);
+  srgbCol += vec3(0.45, 0.76, 0.92) * spec * incidence * 0.34;
+  srgbCol += vec3(0.02, 0.10, 0.16) * crack * sat(mu + 0.45);
+  srgbCol += vec3(0.14, 0.36, 0.50) * fresnel * (0.08 + 0.42 * smoothstep(-0.2, 0.4, mu));
 
-  vec3 col = baseNight + (steelBlue + iceRidge) * grit;
-  col += srgbToLin(vec3(0.45, 0.72, 0.88)) * (0.14 * spec);
-
-  // Vega c 巨行星冷青边缘微光
-  float fresnel = spow(1.0 - sat(dot(N, toEye)), 4.2);
-  col += srgbToLin(vec3(0.06, 0.16, 0.26)) * fresnel * (0.25 + 0.75 * smoothstep(-0.3, 0.4, mu));
-
-  gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
+  vec3 col = srgbToLin(max(vec3(0.0), srgbCol)) * ao * 1.10;
+  gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
 `;
 
-/** 创建 Vega-M2 (vegac-ii) 原生 07/09 真身球体 */
+/** 创建 Vega-M2 (vegac-ii) 原生 07/09 两级 LOD 精雕真身球体 */
 export function createVegaM2OrbitGlobe(THREE, radius) {
   if (!THREE || !Number.isFinite(radius) || radius <= 0) {
     throw new RangeError(`createVegaM2OrbitGlobe: invalid radius ${radius}`);
   }
 
-  const noiseTex = new THREE.DataTexture(
-    getNoiseBytes().slice(),
-    NOISE_SIZE,
-    NOISE_SIZE,
-    THREE.RGBAFormat,
-  );
-  noiseTex.wrapS = THREE.RepeatWrapping;
-  noiseTex.wrapT = THREE.RepeatWrapping;
-  noiseTex.minFilter = THREE.LinearFilter;
-  noiseTex.magFilter = THREE.LinearFilter;
-  noiseTex.generateMipmaps = false;
-  noiseTex.needsUpdate = true;
-
+  const fallbackTex = createFallbackTex(THREE);
   const material = new THREE.ShaderMaterial({
     uniforms: {
       uLight: { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() },
-      uNoiseTex: { value: noiseTex },
+      uAtlasTex: { value: atlasReady && cachedAtlasTex ? cachedAtlasTex : fallbackTex },
+      uHasAtlas: { value: atlasReady && cachedAtlasTex ? 1.0 : 0.0 },
     },
     vertexShader: VERTEX_SHADER,
     fragmentShader: FRAGMENT_SHADER,
   });
+
+  scheduleAtlasUpgrade(THREE, material);
 
   const geometry = new THREE.SphereGeometry(radius, 96, 64);
   geometry.computeBoundingSphere();
@@ -253,7 +341,8 @@ export function createVegaM2OrbitGlobe(THREE, radius) {
   material.addEventListener('dispose', () => {
     if (disposed) return;
     disposed = true;
-    noiseTex.dispose();
+    pendingMaterials.delete(material);
+    fallbackTex.dispose();
   });
 
   return mesh;
