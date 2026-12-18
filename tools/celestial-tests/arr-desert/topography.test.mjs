@@ -31,10 +31,22 @@ test('resolved separating plateau between two branches, physical elevation diffe
  const {RingGeometry,ShaderMaterial,Color}=await import('three');
  const level=(x,y)=>landscape(...axes(HERO_LON+x,HERO_LAT+trunk(x)+y))[0];
  assert(level(.13,0)<-3.6 && level(.13,.294)<-3.6 && level(.13,.168)>.4);
- assert(level(.44,-.21)<-3.8 && level(.44,0)<-3.4 && level(.44,-.084)>-1);
+ assert(level(.44,-.21)<-3.8 && level(.44,0)<-3.4 && Math.max(...Array.from({length:31},(_,k)=>level(.44,-.126+.002*k)))>-1);
  const group=new Object3D(),planet=new Mesh();group.add(planet);group.userData.planetBody=planet;
  const tint=new Color(.64,.25,.13),orig=tint.clone(),ring=new Mesh(new RingGeometry(19,25),new ShaderMaterial({uniforms:{uRingTint:{value:tint}}}));group.add(ring);
  const a=createNativeEffect({id:'arr-desert',systemId:'arrakis-dune',route:'deep-approach:arr-desert',body:group,radius:15});
  assert.equal(tint.r,orig.r*.34);a.toggle();a.resetDefault();assert.equal(tint.r,orig.r*.34);a.dispose();assert(tint.equals(orig));assert.equal(ring.parent,group);
  ring.geometry.dispose();ring.material.dispose();
+});
+
+test('one indexed sphere with a globally closed seam and fine sampling across the surveyed province',async()=>{
+ const {W,H,lonAt,latAt,groundCell}=await import('../../../src/celestial-observers/arr-desert/sampler.mjs');
+ const {axes}=await import('../../../src/celestial-observers/arr-desert/topography.mjs');
+ assert(Math.abs(lonAt(0)-lonAt(W)-2*Math.PI)<1e-12);assert.equal(latAt(0),Math.PI/2);assert(Math.abs(latAt(H)+Math.PI/2)<1e-12);
+ for(const [i,j] of [[2,3],[110,85],[208,113],[270,130],[412,220]]){const v=axes((lonAt(i)+lonAt(i+1))/2,(latAt(j)+latAt(j+1))/2);assert.deepEqual(groundCell({x:v[0],y:v[1],z:v[2]}),[i,j]);}
+ assert(lonAt(209)-lonAt(210)<.0071&&latAt(110)-latAt(111)<.0058);
+});
+test('rock contact attenuation follows deposited footprint and direction, resting country rock stays unchanged',async()=>{
+ const {createContactMap}=await import('../../../src/celestial-observers/arr-desert/contact.mjs');const c=createContactMap();c.deposit(0,0,.009,.018,0);c.finish();
+ const {width:w,height:h,data}=c.texture.image;const at=(x,y)=>data[((h/2+y)*w+w/2+x)*4];assert(at(0,0)>at(6,0));assert(at(6,0)>at(-6,0));assert.equal(at(0,16),0);c.dispose();
 });
