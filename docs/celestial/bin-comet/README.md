@@ -1,9 +1,9 @@
-# 双星掠日长尾彗星：双坑尘帘的双源分光
+# 双星掠日长尾彗星 · 核颈巡飞（#58 修订）
 
-**飞行主景候选**。在 Explore 的天鹅座游戏双星系按 G，目录选择「双星掠日长尾彗星」。巡飞时再按 G 进入主景对照：站在同一处先看双星合照，再点击「切换实景对照」，去掉红色伴星的模型照明。核上的层状脊、暗颈及两处尘扇随机位呈现遮挡和透视，长尾沿用游戏原有几何。拖「巡飞机位」可沿航线选点并锁住时间；同一次操作不改变尘粒位置、相机、曝光或蓝星贡献。G 重开恢复合照，Esc 离开后可接管飞船。
+Explore → 天鹅座双星 → G 目录 → 双星掠日长尾彗星。默认看见双瓣核和三处模型活动区，不必先按 G。手动开 G，可定格同一巡飞机位，把双星合照切到隔离蓝光：改变照到核和尘粒的红源贡献，不动星体、相机或任何粒子。G 收起后保留主景并复位双光照；Esc 退出后可用 W 驾驶。本轮没有改任何其他天体、场景预设、全局曝光或恒星的亮度。
 
-- **观测类比**：[ESA / Rosetta 的 67P 活动坑观测](https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Comet_sinkholes_generate_jets)在部分坑壁定位到尘喷流。它不证明双星下存在本目标或这些尘帘。
-- **模型**：两处圆滑凹坑周围散布 30,720 个确定性三维粒子；由有限弯曲束近似多股喷流、随程展宽与稀释。对每个粒子独立估算来自两个真实场景恒星方向的单次散射；核对直射光的遮挡采用球形软阴影近似。表面材质则以局部起伏法线分别计算红、蓝贡献。切换隔离的是红源的**照明贡献**，不是实际熄灭恒星、改变喷流活动、或模拟物质消失。
-- **虚构**：几何、坑的位置和尺寸、星光强度和颜色、双源尘帘全属游戏假设。“Cygnus X-1”场景标签不表示这是真实双亮星、真实周期彗星或天文数据。读数来自场景坐标，屏幕像素不是测光观测。
-- **复跑**：既有认领以 2e547cb0 为公共祖先，候选分支仅持本 ID 文件。为精确重建，先在干净的临时开发基线 `29821064365e7c0d31f222cbea56c541025b853e1ba8b355d2861c7cc6c01adb` 还原本候选的三个目标目录。运行 `npm ci`，`node tools/celestial-tests/bin-comet/wire-local.mjs .`（两处输入哈希不符即停），再运行 `node build.mjs && node build-html.mjs && node tools/build-explore.mjs`。接线文件只在隔离构建生成，不包含在候选的公共源文件中；开发线采用须协调者操作。
-- **自测**：`node --test tools/celestial-tests/bin-comet/native.test.mjs`。用独立 Playwright/Sparticuz 环境指定 `ATLAS_BROWSER_DEPS`（含 node_modules 的目录），执行 `node tools/celestial-tests/bin-comet/probe.mjs . /tmp/bin-comet-replay`。参见 [冻结测量和证据](evidence/native/README.md)。未测硬件 GPU、真机触控、上下文恢复或性能门限，非协调员独立验收。
+**观测、模型、虚构。** [ESA/Rosetta：活动坑与尘喷流](https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Comet_sinkholes_generate_jets)是离散尘源的形态类比，不是本目标的测量。模型有三个局部喷口、间歇分支、渐淡外彗发、非对称双瓣核及凹坑，24,200 个位置固定的三维散射粒子。改变红源权重后形状不变。两颗场景恒星的方向从实时世界坐标取得；软影近似、粒度、形状及材质均为虚构；非 67P 拟合，不代表天鹅座 X-1 确有这颗彗星。退出目标才释放本次效果，恢复目标原本的两根圆锥、原核与彗发。
+
+**隔离接线。** 原槽 6，不另领。以开发线 `dcb5dcc1a09c877e7a99dbc87c5e9c363a5ecdc26911e2c6ac5568464b6643c0` 在独立目录覆盖本目标三个目录，安装锁定依赖后运行 `node tools/celestial-tests/bin-comet/wire-r2.mjs`。脚本严格校验两个共享输入 SHA-256；开发线的真实接线只由协调方操作。原候选 `a937d870…` 和 [第一版取证](evidence/native/README.md)保留，不能用第一版图冒充新版。旧新对照使用 R1 已接线游戏的材质和几何；为只比较外观，在独立旧版供图复制本目标 camera.mjs，应用同一脚本的 `--matched-old`（仅照相航线），默认挂载时机、尘幕、性能代码绝不套用给旧版。未改开发线的原版双 SHA 及两种测量在新版报告列出。
+
+**重建、测试。** `node build.mjs && node build-html.mjs && node tools/build-explore.mjs`；`node --test tools/celestial-tests/bin-comet/native.test.mjs`。原始游戏功能证据、同机位旧新、飞行录像和独占性能的说明见 [R2 证据](evidence/nucleus-r2/README.md)。GPU 复验：占用一个独立锁运行功能，性能则依次独占 /tmp 下 atlas-native-gpu-1.lock、-2.lock；两个完整客户端不与一次性能测试并跑。录制脚本依赖 Playwright Core、Sparticuz Chromium 及运行环境中的 ATLAS_BROWSER_DEPS，所有输出来自本身的游戏渲染器。
