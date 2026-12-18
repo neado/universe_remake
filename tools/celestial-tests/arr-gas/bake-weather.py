@@ -36,6 +36,14 @@ for j in range(0,H,32):
         C,S=np.cos(angle),np.sin(angle)
         qx=qx+wx*(C*dx-S*dy-dx)
         qy=qy+wy*(S*dx+C*dy-dy)
+    # Break the otherwise smooth eye/wall with a rolling chain of compact secondary eddies.
+    # These are part of the tracer source before advection, not noise pasted onto a screen.
+    preX,preY=qx.copy(),qy.copy()
+    for cx,cy,rx,ry,direction in [(.20,.32,.076,.052,1.9),(.34,.29,.11,.038,-2.5),(.50,.28,.085,.046,2.8),(.62,.305,.11,.039,-2.2),(.37,.36,.102,.033,2.1),(.25,.23,.07,.034,-2.7),(.80,.30,.08,.028,2.4)]:
+        dx=np.arctan2(np.sin(qx-cx),np.cos(qx-cx))/rx;dy=(qy-cy)/ry
+        ang=direction*np.exp(-.62*(dx*dx+dy*dy))
+        co,si=np.cos(ang),np.sin(ang)
+        qx=qx+rx*(co*dx-si*dy-dx);qy=qy+ry*(si*dx+co*dy-dy)
     # Cascade of nested elongated flow displacements: irregular folds, not pure sine stripes.
     a=qx/(2*np.pi)*N;b=qy*9.
     w0=noise(a,b*1.4)+.45*noise(2*a,b*2.8,1)
@@ -52,12 +60,26 @@ for j in range(0,H,32):
     low-=.11*np.exp(-((z+.21+.045*np.sin(3*qx))/.064)**2)
     almond=np.exp(-2.8*hero)
     low=mix(low,.39+.11*w0+.10*f0,np.clip(.91*almond,0,1))
+    # Distorted high-frequency parcels vary on both axes (soft/fragmented along streamer).
+    hx=qx/(2*np.pi)*N;hy=qy*32.
+    cross=noise(3*hx+1.3*w0,hy*2+1.3*w1,1)
+    curl=noise(8*hx+4.4*cross,hy*4.6+3.5*w0+2.7*cross,3)
+    fold=noise(8*hx+4.7*curl+1.8*w1,hy*9+6.4*cross+3.6*curl,2)
+    cap=noise(16*hx+2.6*cross,hy*11+3.*curl,4)
+    pocket=.40+.60*sig(-.39,.28,cross+.7*w1)
+    turbulence=(.31*cross+.265*curl+.155*fold+.075*cap)*pocket
+    low+=turbulence*(.68+.52*np.exp(-.48*hero))
+    # Broad leading flank opens into a cooler deep window; it is not a bright whole-ellipse rim.
+    gap=np.exp(-((X-.445)/.21)**2-((Y-.313+.02*np.sin(X*12))/.054)**2)
+    low-=.105*gap*sig(-.33,.24,cross+.58*fold)
+    relief=sig(.08,.34,fold+.52*cap)*sig(-.20,.21,curl+.48*cross)
+    low-=.043*relief
     veil=sig(.06,.35,f0+.31*fine+.21*w1)*sig(-.03,.28,w0+.32*w2)
     veil*=.66+.34*np.sin(7*qy+.45*np.sin(2*qx))**2
     # Broken bright downstream bank, deep offset shadow; avoid a uniform circular halo.
     bank=np.exp(-((hero-1.12)/.30)**2)*sig(-.22,.33,np.sin(4*X-9*Y)+.95*w2)
     low+=.075*bank
-    veil=np.clip(.86*veil+.47*bank*sig(-.28,.21,f0),0,1)
+    veil=np.clip(.62*veil*(.54+.46*pocket)+.27*bank*sig(-.28,.21,f0)+.63*relief*pocket,0,1)
     out[j:j+32,:,0]=np.uint8(np.clip(low,0,1)*255+.5)
     out[j:j+32,:,1]=np.uint8(veil*255+.5)
 dest=Path(__file__).resolve().parents[3]/'src/celestial-observers/arr-gas/weather-map.mjs'

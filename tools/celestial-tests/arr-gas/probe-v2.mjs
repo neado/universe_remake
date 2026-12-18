@@ -42,7 +42,8 @@ async function run(id) {
  const settled=()=>p.waitForTimeout(550);
  async function select(target) {
    const row=p.locator('button.colony-item[data-body-id="'+target+'"] strong');
-   if(!await row.isVisible())await p.locator('#btn-colony').click();
+   if(!await row.isVisible())await p.keyboard.press('Shift+g');
+   if(!await row.isVisible()){await p.mouse.move(320,12);const nav=p.locator('#btn-colony');if(await nav.isVisible())await nav.click();}
    await row.click();
    await p.waitForFunction(t=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId===t,target);
  }
@@ -173,13 +174,13 @@ async function run(id) {
   assert(!nonTarget.route && nonTarget.status==='hidden');
   await p.keyboard.press('Escape');await p.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().activeDiveActive);
   console.log('neighbor released');await select(id);await selector('launch').waitFor();const back=await read();assert.equal(back.mode,'0');assert(await selector('compare').isHidden());
-  await p.keyboard.press('g');await selector('exit').click();await p.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().activeDiveActive);
+  await selector('launch').click();await selector('exit').click();await p.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().activeDiveActive);
   const buttonExit=await read();assert.equal(buttonExit.active,'explore-canvas');
   assert.equal(errors.length,0,errors.join('\n'));
   const result={first,back,buttonExit,travelFrames:travel.length,streamFrames:stream.length,id,sys,browser:b.version(),viewport:[1320,820],entry,frames,reset,flight0,flight1,manual0,manual1,manualKey,exit,neighbor,nonTarget,errors};
   await writeFile(out+'/trial.json',JSON.stringify(result,null,2));
   console.log(JSON.stringify({id,ok:true,regions:frames.map(f=>f.phase),exit,neighbor,errors}));
- } finally { await p.close(); }
+ } catch(err){console.error('failure-state',await scene(),await read(),await p.locator('.colony-panel').getAttribute('hidden').catch(()=>null));await shot('diagnostic-failure');throw err;} finally { await p.close(); }
 }
 try { for(const id of process.argv.slice(4).length?process.argv.slice(4):Object.keys(cases)) {
   try { await run(id); } catch(e){ issues.push({id,error:String(e)});console.error(id,e); }

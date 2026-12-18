@@ -35,12 +35,12 @@ void main(){
  float rr=length(n+t*sun);
  float ring=t>0.?smoothstep(1.31,1.36,rr)*(1.-smoothstep(2.34,2.43,rr)):0.;
  float light=(.095+.96*pow(mu,.71))*(1.-.25*ring);
- vec3 deep=vec3(.037,.058,.071),ochre=vec3(.208,.094,.042),sand=vec3(.51,.329,.165),ivory=vec3(.78,.65,.47);
- vec3 c=mix(deep,ochre,smoothstep(.12,.44,f.x));c=mix(c,sand,smoothstep(.36,.62,f.x));
- c=mix(c,ivory,smoothstep(.55,.84,f.x));
+ vec3 deep=vec3(.032,.052,.067),ochre=vec3(.154,.085,.058),sand=vec3(.376,.232,.124),ivory=vec3(.65,.535,.387);
+ vec3 c=mix(deep,ochre,smoothstep(.19,.47,f.x));c=mix(c,sand,smoothstep(.40,.66,f.x));
+ c=mix(c,ivory,smoothstep(.59,.88,f.x));
  // Lateral offset approximates shadow cast by a detached high layer on the receiving lower deck.
  float veilShade=texture2D(weather,uv+vec2(.0028*dot(sun,east),.007*dot(sun,pole))/max(.32,mu)).g;
- c*=1.-.25*veilShade;
+ c*=1.-.36*veilShade;
  float alpha=1.;
  if(highShell>.5){alpha=smoothstep(.08,.88,f.y)*.73;if(alpha<.016)discard;
    c=mix(vec3(.44,.365,.267),vec3(.77,.7,.56),.55*f.x+.45*f.y);}
