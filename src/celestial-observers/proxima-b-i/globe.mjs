@@ -1,5 +1,4 @@
 import { CEN_MOON_MAP_GLSL, CEN_MOON_GLSL, CEN_MOON_ID, CEN_MOON_PARENT, CEN_MOON_MODES, CEN_MOON_SUN, CEN_MOON_MAX_PARENT_LIGHT, isCenMoon } from './model.mjs';
-import { TERRAIN_MAP } from './terrain-map.mjs';
 export { isCenMoon };
 
 const vectorSource = /* glsl */ `
@@ -92,15 +91,18 @@ export function createCenMoonGlobe(THREE,radius,{lightingDirection}={}) {
   globe.userData.airless=true;
   globe.userData.cenMoonNaturalLight=natural;
   if(typeof globalThis.Image==='function'&&THREE.TextureLoader){
-    let dead=false;
-    const tex=new THREE.TextureLoader().load(TERRAIN_MAP,()=>{
-      if(!dead)theta.uniforms.uCenReady.value=1;
-    });
-    tex.wrapS=THREE.RepeatWrapping;
-    tex.minFilter=THREE.LinearMipmapLinearFilter;
-    tex.colorSpace=THREE.NoColorSpace;
-    theta.uniforms.uCenTerrain.value=tex;
-    theta.addEventListener('dispose',()=>{dead=true;tex.dispose();});
+    let dead=false,tex=null;
+    theta.addEventListener('dispose',()=>{dead=true;tex?.dispose();});
+    import('./terrain-map.mjs').then(({TERRAIN_MAP})=>{
+      if(dead)return;
+      tex=new THREE.TextureLoader().load(TERRAIN_MAP,()=>{
+        if(!dead)theta.uniforms.uCenReady.value=1;
+      });
+      tex.wrapS=THREE.RepeatWrapping;
+      tex.minFilter=THREE.LinearMipmapLinearFilter;
+      tex.colorSpace=THREE.NoColorSpace;
+      theta.uniforms.uCenTerrain.value=tex;
+    }).catch(()=>{});
   }
   return globe;
 }

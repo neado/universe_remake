@@ -1,27 +1,5 @@
-import {mountIceOutpost} from '../dyson-ice-outpost/index.js';
-import {mountObserver as mountVegaD1} from '../vegad-i/index.js';
-import {mountVegaD2} from '../vegad-ii/station.js';
-import {mountObserver as mountKeelI} from '../carc-i/index.mjs';
-import {mountArgosI} from '../card-i/index.js';
-import {mountObserver as mountArgosII} from '../card-ii/index.js';
-import {mountObserver as mountArgosIII} from '../card-iii/index.mjs';
-import {mountEosAtlas} from '../t1e-i/atlas-bridge.mjs';
-import {mountGlaciesAtlas} from '../t1g-i/atlas-bridge.mjs';
-import {mountSiriusII} from '../sirius-2/index.mjs';
-import {mountObserver as mountSiriusIII} from '../sirius-3/index.mjs';
-import {mountCanisObserver} from '../sir3-i/observer.js';
-import {mountCanisII} from '../sir3-ii/index.mjs';
 import {createObservationShell} from '../_shared/shell.js';
 import {atlas6Orbit} from './identity.mjs';
-import {mountCanisIII} from '../sir3-iii/index.js';
-import {mountFrostbite} from '../sir4-i/index.mjs';
-import {mountLyraI} from '../vegab-i/index.mjs';
-import {mountVegaM1} from '../vegac-i/index.mjs';
-import {mountVegaM2} from '../vegac-ii/index.js';
-import {mountObserver as mountVegaD} from '../vega-d/index.mjs';
-import {mountCygnusM2} from '../cygd-ii/index.mjs';
-import {mountGhaloIiObserver} from '../ghalo-ii/observer.mjs';
-import {mountDysonRelay} from '../dyson-relay-inner/mount.mjs';
 
 // Hold Esc must not become a second command when focus returns to the HUD.
 function fenceRepeat(win) {
@@ -34,29 +12,30 @@ function fenceRepeat(win) {
     e.preventDefault();e.stopImmediatePropagation();
   },opts);
 }
+// Lazy-load each heavy observation module on demand so initial app.js stays lean.
 const flights = [
-  ['dyson-ice-outpost','寒冰中继星 · 脉冲测距仪',mountIceOutpost,'双程测距','https://science.nasa.gov/learn/basics-of-space-flight/chapter13-1/'],
-  ['vegad-i','Vega-D1 · 相角与陨坑', mountVegaD1,'月面撞击坑','https://science.nasa.gov/moon/lunar-craters/'],
-  ['vegad-ii','Vega-D2 · 双弦断带', mountVegaD2,'木卫三沟槽','https://science.nasa.gov/photojournal/ganymede-groove-lanes/'],
-  ['carc-i','Keel I · 撞击环阴影', mountKeelI,'月面撞击坑','https://science.nasa.gov/moon/lunar-craters/'],
-  ['card-i','Argos I · 赤道脊与掠照', mountArgosI,'土卫十八赤道脊','https://science.nasa.gov/saturn/moons/pan/'],
-  ['card-ii','Argos II · 环影透射', mountArgosII,'卡西尼环影','https://science.nasa.gov/resource/me-and-my-shadow/'],
-  ['card-iii','Argos III · 晨昏线与射纹', mountArgosIII,'月面撞击坑','https://science.nasa.gov/moon/lunar-craters/'],
-  ['sir3-iii','Canis III · 放射纹', mountCanisIII,'月面撞击坑','https://science.nasa.gov/moon/lunar-craters/'],
-  ['sir4-i','Frostbite · 冰脊', mountFrostbite,'木卫二冰脊','https://science.nasa.gov/missions/spacecraft/europas-crisscrossed-ridges-and-fractures/'],
-  ['vegab-i','Lyra I · 熔岩湖', mountLyraI,'木卫一热像','https://www.jpl.nasa.gov/images/pia26371-juno-captures-lava-lake-chors-patera-on-io/'],
-  ['vegac-i','Vega-M1 · 射纹',mountVegaM1,'木卫三射纹','https://www.jpl.nasa.gov/images/pia00334-crater-rays-on-ganymede/'],
-  ['vegac-ii','Vega-M2 · 冰环测光',mountVegaM2,'土星环掩星','https://science.nasa.gov/resource/a-helpful-star/'],
-  ['vega-d','Vega d · 环影', mountVegaD,'土星环影','https://science.nasa.gov/resource/crescent-at-equinox/'],
-  ['cygd-ii','Cygnus M2 · 外环掩星台', mountCygnusM2,'卡西尼恒星掩星','https://science.nasa.gov/resource/flickering-aldebaran-1/'],
-  ['ghalo-ii','Horizon II · 外环掠影', mountGhaloIiObserver,'吸积盘可视化','https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/'],
-  ['dyson-relay-inner','Inner Relay · 热像图示', mountDysonRelay,'技术迹象概念','https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/'],
-  ['t1e-i','Eos · 盆地观测', mountEosAtlas,'月面撞击盆地','https://science.nasa.gov/moon/facts/'],
-  ['t1g-i','Glacies · 裂隙观测', mountGlaciesAtlas,'木卫二交叉冰脊','https://science.nasa.gov/missions/europa-clipper/europa-clipper-resources/europas-crisscrossed-ridges-and-fractures/'],
-  ['sirius-2','Sirius II · 风成峡谷', mountSiriusII,'火星风成地形','https://science.nasa.gov/photojournal/wind-at-work/'],
-  ['sirius-3','Sirius III · 星芒与环影', mountSiriusIII,'卡西尼环影','https://science.nasa.gov/resource/me-and-my-shadow/'],
-  ['sir3-i','Canis I · 冰盆地', mountCanisObserver,'土卫四撞击盆地','https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/'],
-  ['sir3-ii','Canis II · 冰脊扫描', mountCanisII,'卡西尼土卫四断崖','https://science.nasa.gov/resource/chasms-on-dione/'],
+  ['dyson-ice-outpost','寒冰中继星 · 脉冲测距仪',()=>import('../dyson-ice-outpost/index.js').then(m=>m.mountIceOutpost),'双程测距','https://science.nasa.gov/learn/basics-of-space-flight/chapter13-1/'],
+  ['vegad-i','Vega-D1 · 相角与陨坑',()=>import('../vegad-i/index.js').then(m=>m.mountObserver),'月面撞击坑','https://science.nasa.gov/moon/lunar-craters/'],
+  ['vegad-ii','Vega-D2 · 双弦断带',()=>import('../vegad-ii/station.js').then(m=>m.mountVegaD2),'木卫三沟槽','https://science.nasa.gov/photojournal/ganymede-groove-lanes/'],
+  ['carc-i','Keel I · 撞击环阴影',()=>import('../carc-i/index.mjs').then(m=>m.mountObserver),'月面撞击坑','https://science.nasa.gov/moon/lunar-craters/'],
+  ['card-i','Argos I · 赤道脊与掠照',()=>import('../card-i/index.js').then(m=>m.mountArgosI),'土卫十八赤道脊','https://science.nasa.gov/saturn/moons/pan/'],
+  ['card-ii','Argos II · 环影透射',()=>import('../card-ii/index.js').then(m=>m.mountObserver),'卡西尼环影','https://science.nasa.gov/resource/me-and-my-shadow/'],
+  ['card-iii','Argos III · 晨昏线与射纹',()=>import('../card-iii/index.mjs').then(m=>m.mountObserver),'月面撞击坑','https://science.nasa.gov/moon/lunar-craters/'],
+  ['sir3-iii','Canis III · 放射纹',()=>import('../sir3-iii/index.js').then(m=>m.mountCanisIII),'月面撞击坑','https://science.nasa.gov/moon/lunar-craters/'],
+  ['sir4-i','Frostbite · 冰脊',()=>import('../sir4-i/index.mjs').then(m=>m.mountFrostbite),'木卫二冰脊','https://science.nasa.gov/missions/spacecraft/europas-crisscrossed-ridges-and-fractures/'],
+  ['vegab-i','Lyra I · 熔岩湖',()=>import('../vegab-i/index.mjs').then(m=>m.mountLyraI),'木卫一热像','https://www.jpl.nasa.gov/images/pia26371-juno-captures-lava-lake-chors-patera-on-io/'],
+  ['vegac-i','Vega-M1 · 射纹',()=>import('../vegac-i/index.mjs').then(m=>m.mountVegaM1),'木卫三射纹','https://www.jpl.nasa.gov/images/pia00334-crater-rays-on-ganymede/'],
+  ['vegac-ii','Vega-M2 · 冰环测光',()=>import('../vegac-ii/index.js').then(m=>m.mountVegaM2),'土星环掩星','https://science.nasa.gov/resource/a-helpful-star/'],
+  ['vega-d','Vega d · 环影',()=>import('../vega-d/index.mjs').then(m=>m.mountObserver),'土星环影','https://science.nasa.gov/resource/crescent-at-equinox/'],
+  ['cygd-ii','Cygnus M2 · 外环掩星台',()=>import('../cygd-ii/index.mjs').then(m=>m.mountCygnusM2),'卡西尼恒星掩星','https://science.nasa.gov/resource/flickering-aldebaran-1/'],
+  ['ghalo-ii','Horizon II · 外环掠影',()=>import('../ghalo-ii/observer.mjs').then(m=>m.mountGhaloIiObserver),'吸积盘可视化','https://science.nasa.gov/svs/black-hole-with-accretion-disk-visualization/'],
+  ['dyson-relay-inner','Inner Relay · 热像图示',()=>import('../dyson-relay-inner/mount.mjs').then(m=>m.mountDysonRelay),'技术迹象概念','https://science.nasa.gov/universe/search-for-life/searching-for-signs-of-intelligent-life-technosignatures/'],
+  ['t1e-i','Eos · 盆地观测',()=>import('../t1e-i/atlas-bridge.mjs').then(m=>m.mountEosAtlas),'月面撞击盆地','https://science.nasa.gov/moon/facts/'],
+  ['t1g-i','Glacies · 裂隙观测',()=>import('../t1g-i/atlas-bridge.mjs').then(m=>m.mountGlaciesAtlas),'木卫二交叉冰脊','https://science.nasa.gov/missions/europa-clipper/europa-clipper-resources/europas-crisscrossed-ridges-and-fractures/'],
+  ['sirius-2','Sirius II · 风成峡谷',()=>import('../sirius-2/index.mjs').then(m=>m.mountSiriusII),'火星风成地形','https://science.nasa.gov/photojournal/wind-at-work/'],
+  ['sirius-3','Sirius III · 星芒与环影',()=>import('../sirius-3/index.mjs').then(m=>m.mountObserver),'卡西尼环影','https://science.nasa.gov/resource/me-and-my-shadow/'],
+  ['sir3-i','Canis I · 冰盆地',()=>import('../sir3-i/observer.js').then(m=>m.mountCanisObserver),'土卫四撞击盆地','https://science.nasa.gov/resource/odysseus-crater-on-tethys-moon-of-saturn/'],
+  ['sir3-ii','Canis II · 冰脊扫描',()=>import('../sir3-ii/index.mjs').then(m=>m.mountCanisII),'卡西尼土卫四断崖','https://science.nasa.gov/resource/chasms-on-dione/'],
 ];
 let session=null;
 export function activeAtlas6() {
@@ -69,7 +48,7 @@ export function activeAtlas6() {
 // Only one native Atlas document exists. Every modal session owns and
 // aborts its capture hooks. The shell still owns launch, focus and dialog.
 let context=null;
-const shells=flights.map(([id,label,mount,reference,url]) => createObservationShell({
+const shells=flights.map(([id,label,loadMount,reference,url]) => createObservationShell({
   id,label,matches:(_systemId,key)=>key===id,
   render({doc, dialog, body, heading, eyebrow, close}) {
     const ctx=context, win=doc.defaultView, listeners=new win.AbortController();
@@ -124,9 +103,15 @@ const shells=flights.map(([id,label,mount,reference,url]) => createObservationSh
           if(e.key==='Escape'){e.preventDefault();finish();}
         }
       },{capture:true,signal:listeners.signal});
-      try{
+      const loading = doc.createElement('div');
+      loading.textContent = `正在载入 ${label}…`;
+      loading.style.cssText = 'display:grid;place-items:center;height:100%;color:#bfe8f5;font:13px/1.4 system-ui,sans-serif;letter-spacing:.04em';
+      host.append(loading);
+      Promise.resolve().then(() => loadMount()).then(mount => {
+        if (closed) return;
+        loading.remove();
         // Native observation mounts dispose before reporting a user exit.
-        view=mount(host,{id,route:'atlas-orbit:'+id,onExit:()=>{view=null;finish();}});
+        view = mount(host, {id, route:'atlas-orbit:'+id, onExit:()=>{view=null;finish();}});
         if(view?.ready && typeof view.ready.then==='function'){
           view.ready.then(ready=>{
             if(!closed && ready===false){finish();ctx.fail?.();}
@@ -134,9 +119,9 @@ const shells=flights.map(([id,label,mount,reference,url]) => createObservationSh
             if(!closed){finish();ctx.fail?.(error);}
           });
         }
-      }catch(error){
-        finish();ctx.fail?.(error);
-      }
+      }, error => {
+        if (!closed) { finish(); ctx.fail?.(error); }
+      });
     };
   },
 }));
