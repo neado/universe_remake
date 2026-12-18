@@ -31,13 +31,13 @@ function clouds(ion=false){
  const gauss=()=>random()+random()+random()-1.5;
  const epochs=Array.from({length:14},(_,i)=>({t:(i+.09+.78*random())/14,g:.15+.70*random(),w:.0022+.009*random(),depth:gauss()*.7,branch:gauss()*.95,lum:.43+.66*random()}));
  for(let i=0;i<n;i++){
-  const cl=epochs[Math.floor(random()*epochs.length)],k=random(),dust=i%10!==0, t=dust&&!ion?Math.max(.002,Math.min(.99,cl.t+gauss()*cl.w)):random()**1.32;
-  const g=Math.max(.012,Math.min(.99,(dust?.48:cl.g)+gauss()*(dust?.66:.75))),side=gauss(),disp=gauss(),r=dust?cl.branch+.15*gauss():gauss()*.93;
+  const cl=epochs[Math.floor(random()*epochs.length)],k=random(),dust=i%4!==0, t=dust&&!ion?Math.max(.002,Math.min(.99,cl.t+gauss()*cl.w)):random()**1.32;
+  const g=.50+.485*Math.tanh(((dust?.48:cl.g)-.5+gauss()*(dust?.65:.75))*2.5),side=gauss(),disp=gauss(),r=dust?cl.branch*.75+(.20+.22*(1-t))*gauss():gauss()*.93;
   rows.push([t,g,r,side*(dust?.21:1)+(dust?cl.depth*.34:0),disp]);
   const macro=random()<.72;
   const size=ion?(.065+t*.24)*(.45+random()):macro?(.06+.33*t)*(.44+random()):(.020+.11*t)*(.4+random());
-  d.push(size);
-  a.push((ion?.058:macro?.077:.14)*(.3+.8*(1-t)**.59)*cl.lum*(dust?1:.48)*(.48+random()));
+  d.push(size);const edge=Math.sin(g*Math.PI)**.74;
+  a.push((ion?.058:macro?.077:.14)*(.3+.8*(1-t)**.59)*cl.lum*(dust?.30+.70*edge:.69)*(.48+random()));
   h.push(Math.max(0,Math.min(1,.14+.52*g+.2*random()+.1*side)));
  }
  pts.setAttribute('position',new T.Float32BufferAttribute(new Float32Array(3*n),3));
