@@ -1,50 +1,51 @@
-// Local coordinates, in the game's length units. No catalog or physics state is mutated.
-// Deterministic fictional collision family, not an astronomical measurement.
+// Geometry in the rotating native belt frame. No change to the orbital catalog or physics.
 export const ID = 'kep-belt';
 export const SYSTEM = 'kepler-oceanica';
 export const ROUTE = 'deep-approach:' + ID;
 export const ANCHOR = Object.freeze([Math.cos(.41)*1710, 56, Math.sin(.41)*1710]);
-export const YAW = -.41;
+// See the broken face with the real Kepler key light grazing across it, not behind it.
+export const YAW = -2.53;
 export const matches = (system, id, route) =>
   system === SYSTEM && id === ID && (route === undefined || route === ROUTE);
-
 const step = seed => () => {
   seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
   return seed / 4294967296;
 };
 
-// Both lobes have different opening angle, curvature AND depth. The broadening
-// empty wedge is geometric: no grain with radius r intrudes into its centre.
+// Distinct ejecta knots in three depth sheets, not two curves with evenly spaced instances.
+// Each record is [x,y,z, horizontal/vertical/depth dispersion, relative mass].
+const knots = [
+  [-7,11,  5,  6,4,5,13], [ 8,15, 13,  8,6,7,23],
+  [29,12, -4,  6,5,5,13], [47,21,-17, 10,8,8,14],
+  [56,13,-26,  6,5,6, 5], [ 4,-10, 4,  7,5,7,15],
+  [23,-15,-13, 9,7,6,12], [43,-11, 9,  4,5,4, 5]
+];
 export function makeFamily() {
-  const rand = step(0x4b455042);
-  const out = {coarse:[],fine:[],tracers:[]};
-  for (const [type, count] of [['coarse',30],['fine',190],['tracers',36]]) {
-    for (let i=0;i<count;i++) {
-      const lobe = i%5<3 ? 1 : -1;
-      const t = .035+.965*((i+rand()*.8)/count);
-      const x = -15 + 78*t;
-      const width = 1.1 + t*4;
-      const y = 1.9 + lobe*(4.5+15*t+4*Math.sin(Math.PI*t)+(rand()-.5)*width);
-      const z = lobe*(3+10*t) + 4.6*Math.sin(t*Math.PI*(lobe>0?1.2:1.8)) + (rand()-.5)*(2.5+6*t);
-      const size = type==='coarse' ? 1.45+2.6*(1-t)*rand() :
-        (type==='fine' ? .42+.62*rand()*(1.2-.45*t) : .34+.56*rand());
-      out[type].push({p:[x,y,z],s:[size*(1+1.05*rand()),size*(.51+.32*rand()),size*(.53+.45*rand())],
-        a:[(rand()-.5)*1.25,(rand()-.5)*2.0,lobe*(.16+.38*t)+(rand()-.5)*.55],
-        mineral:rand(),lobe,t});
+  const rand=step(0x5ce14b17), out={coarse:[],fine:[],tracers:[]};
+  const roll=()=>rand()+rand()-1;
+  for (const [type,count] of [['coarse',30],['fine',190],['tracers',36]]) {
+    for(let i=0;i<count;i++) {
+      let k=0,b=rand()*100;
+      for(;k<knots.length-1&&b>=knots[k][6];k++)b-=knots[k][6];
+      const [cx,cy,cz,dx,dy,dz]=knots[k], lobe=cy>0?1:-1, v=roll();
+      const x=cx+dx*roll(),y=cy+dy*v,z=cz+dz*roll()+1.8*v;
+      const size=type==='coarse'?1.22+2.15*rand()**1.4:
+        type==='fine'?.54+1.03*rand()**1.35:.30+.62*rand();
+      const s=[size*(.87+.88*rand()),size*(.56+.45*rand()),size*(.52+.54*rand())];
+      // Uneven open channel remains visible between strands even in the coarse sample.
+      const keepOut=Math.max(s[1],s[2])+.45*s[0]+1.05;
+      out[type].push({p:[x,1.9+lobe*Math.max(keepOut,Math.abs(y-1.9)),z],s,
+        a:[roll()*1.85,roll()*2.65,roll()*2.30+lobe*.11],mineral:rand(),lobe,knot:k,
+        t:Math.min(1,Math.max(0,(x+15)/81))});
     }
   }
   return out;
 }
-
-// Length-based trial across the same deposits, not a simulation of instantaneous fragmentation.
-// Rock family is static in the rotating belt frame; live travel supplies relative motion.
-export function sampleTrack(u, aspect=16/9) {
-  u = Math.min(1,Math.max(0,Number(u)||0));
-  aspect = Math.max(.25, Math.min(4, Number(aspect)||16/9));
-  // Quintic endpoint easing keeps handover endpoints from overshooting.
-  const t=u*u*u*(u*(u*6-15)+10);
-  const sway = Math.sin(t*Math.PI);
-  const extra = Math.max(0, (1.68/aspect)-1)*78;
-  return { eye:[-43+76*t,29-12*sway+extra*.20,112-40*sway+extra],
-    look:[3+11*t,1.5+1.6*sway,0], fov:48+3*(1-sway) };
+export function sampleTrack(u,aspect=16/9) {
+  u=Math.min(1,Math.max(0,Number(u)||0));
+  aspect=Math.max(.25,Math.min(4,Number(aspect)||16/9));
+  const t=u*u*u*(u*(u*6-15)+10),sway=Math.sin(t*Math.PI);
+  const extra=Math.max(0,(1.69/aspect)-1)*82;
+  return {eye:[-30+66*t,31-10*sway+extra*.20,123-26*sway+extra],
+    look:[3+6*t,3.6+1.5*sway,0],fov:40};
 }

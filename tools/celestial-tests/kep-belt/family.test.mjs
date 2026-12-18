@@ -62,18 +62,27 @@ test('mode A→B→A changes actual scene drawables; telemetry counts actual mat
  owner.dispose();owner.dispose();assert.deepEqual([nd,md,id],[3,1,3]);assert.deepEqual(g.children,[original]);
  assert.equal(createNativeEffect(args(g)),null);
 });
-test('each shard is closed, lit by the existing scene and has outward-facing caps/facets',()=>{
- const g=belt(), effect=attachFamily(SYSTEM,spec,g), hero=g.getObjectByName('kep:parent-keel');
- assert.ok(hero.material.isMeshStandardMaterial);assert.equal(hero.material.emissive.getHex(),0);assert.equal(hero.material.transparent,false);
- const p=hero.geometry.attributes.position,n=hero.geometry.attributes.normal;let positive=0;
- const edges=new Map(), key=(pt)=>pt.toArray().map(v=>v.toFixed(5)).join(',');
- for(let i=0;i<p.count;i+=3){
- const pts=[0,1,2].map(j=>new T.Vector3().fromBufferAttribute(p,i+j));
- const centroid=pts[0].clone().add(pts[1]).add(pts[2]).divideScalar(3);
- if(centroid.dot(new T.Vector3().fromBufferAttribute(n,i))>0)positive++;
- for(let j=0;j<3;j++){const k=[key(pts[j]),key(pts[(j+1)%3])].sort().join('/');edges.set(k,(edges.get(k)||0)+1);}
- }
- assert.ok([...edges.values()].every(x=>x===2));assert.equal(positive,p.count/3);effect.dispose();
+test('every fractured surface is closed, consistently outward wound, and lit by the scene',()=>{
+ const body=belt(), effect=attachFamily(SYSTEM,spec,body);
+ for(const name of ['kep:parent-keel','kep:spalled-cap','kep:permanent-wake']){
+   const mesh=body.getObjectByName(name);assert.ok(mesh.material.isMeshStandardMaterial);
+   assert.equal(mesh.material.emissive.getHex(),0);assert.equal(mesh.material.transparent,false);
+   const p=mesh.geometry.attributes.position,edges=new Map();
+   const key=pt=>pt.toArray().map(v=>v.toFixed(5)).join(',');let volume=0;
+   for(let i=0;i<p.count;i+=3){
+     const [a,b,c]=[0,1,2].map(j=>new T.Vector3().fromBufferAttribute(p,i+j));
+     assert.ok(b.clone().sub(a).cross(c.clone().sub(a)).lengthSq()>1e-13,'nondegenerate face');
+     volume+=a.dot(b.clone().cross(c))/6;
+     for(const [u,v] of [[a,b],[b,c],[c,a]]){
+       const k=key(u),l=key(v),e=k<l?k+'/'+l:l+'/'+k,entry=edges.get(e)??[0,0];
+       entry[k<l?0:1]++;edges.set(e,entry);
+     }
+   }
+   // A concave ledge need not point away from the origin; the winding of both
+   // incident faces around every edge, plus signed volume, tests outwardness.
+   assert.ok([...edges.values()].every(([a,b])=>a===1&&b===1));
+   assert.ok(volume>1,'positive oriented volume '+volume);
+ } effect.dispose();
 });
 test('rail follows its rotating local frame; fixed ROI sees depth-dependent parallax',tc=>{
  const g=belt(),aspect=16/9,near=[10,12,11],far=[10,12,-11];
@@ -101,10 +110,12 @@ test('camera and ship clear canonical rocks and the added fragments across the f
  solids.push([ctr,geo.boundingSphere.radius*Math.max(s.x,s.y,s.z)*(obj===g.userData.rockInst?1.14:1)]);
  }}
  g.traverse(o=>{if(o.isMesh)capture(o);});
- let gap=Infinity;for(const a of [16/9,390/844])for(let i=0;i<=400;i++){
+ let gap=Infinity,hullGap=Infinity;for(const a of [21/9,16/9,4/3,1,390/844])for(let i=0;i<=400;i++){
  const p=flightPose(spec,i/400,ctx(g,a));
- for(const [c,r] of solids)gap=Math.min(gap,c.distanceTo(p.camWorld)-r,c.distanceTo(p.shipWorld)-r);
+ for(const [c,r] of solids){gap=Math.min(gap,c.distanceTo(p.camWorld)-r,c.distanceTo(p.shipWorld)-r);
+   hullGap=Math.min(hullGap,c.distanceTo(p.shipWorld)-r-8); // extra conservative 8-unit ship envelope
  }
- tc.diagnostic('CPU minimum conservative clearance: '+gap.toFixed(3)+' game units; 802 poses, '+solids.length+' solids');
- assert.ok(gap>10,'minimum bounding-sphere clearance '+gap);e.dispose();
+ }
+ tc.diagnostic('CPU minimum conservative clearance: '+gap.toFixed(3)+' units, ship clearance incl. 8-unit envelope: '+hullGap.toFixed(3)+'; 2005 poses, '+solids.length+' solids');
+ assert.ok(gap>10&&hullGap>9,'minimum signed clearance '+gap+'/'+hullGap);e.dispose();
 });
