@@ -40,8 +40,11 @@ async function run(id) {
  const selector=act=>p.locator('[data-native-flight-action="'+act+'"]');
  const settled=()=>p.waitForTimeout(550);
  async function select(target) {
-   await p.keyboard.press('g');
-   await p.locator('button.colony-item[data-body-id="'+target+'"] strong').click();
+   const item=p.locator('button.colony-item[data-body-id="'+target+'"] strong');
+   // An unregistered neighboring showcase leaves the catalog open. Do not
+   // blindly toggle it closed on re-entry.
+   if(!await item.isVisible()){await p.keyboard.press('g');await item.waitFor({state:'visible',timeout:2500}).catch(async()=>{await p.locator('#btn-colony').click();});}
+   await item.click();
    await p.waitForFunction(t=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId===t,target);
  }
  async function setPhase(value) {
