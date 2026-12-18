@@ -1,10 +1,10 @@
-# 远轨冰原结晶星 · 双脊冻裂带
-**飞行主景候选**，只用于 `arrakis-dune / deep-approach:arr-ice`。点击原生探索航图中的「远轨冰原结晶星」，在巡飞中按 G，再按「切换实景对照」。裸露暗沟和浅色双脊保持同一地貌；对照模式让低洼处积霜、填高谷底并改变散射与高光。不是交替两幅图片，也不是弹窗。
+# 远轨冰原结晶星 · 主断裂与错断冰脊
 
-- [真实天体观察](https://science.nasa.gov/science-research/3d-view-of-double-ridges-on-europa/)：NASA/JPL Galileo 拍摄的木卫二地表可见平行脊及其间凹槽，脊坡和沟底亮度不同。纯冰和夹杂盐类等成分是解释，不是由可见光图像直接测得的化学组成。
-- **设计模型：** 三组弯折裂隙沿球面相交，两侧高程峰和低谷共用同一连续场，霜优先填低处。积霜为两种假设情景，不是模拟实时气象，也不代表木卫二的形成机制。颜色与地形垂直比例为游戏夸张；读出单位为游戏距离，不是米。
-- **虚构：** 这颗行星、星系、现场调查和具体参数均为虚构。无参考图被用作游戏截图或贴图。
-- **代码：** [主世界网格与着色](../../../src/celestial-observers/arr-ice/native.mjs)，绑定真实母网格和恒星光向；切换重写顶点、法线缓冲和材质参数。退回后移除该网格并释放 GPU 资源。错目标、错星系、错入口均拒绝安装。
-- **待接线：** 在正式 Explore 的 `src/explore/native-six-flight.js` 导入该模块的 `createNativeEffect`，登记 `['arr-ice',['arrakis-dune',factory,'冰原双脊霜盖对照',null]]`。既有 HUD 和返回逻辑无需更改。[精确注册补丁逻辑](../../../tools/celestial-tests/arr-ice/wire-local.mjs)。本候选不写共享文件；[独立冻结脚本](../../../tools/celestial-tests/arr-ice/build-candidate.mjs) 对官方构建使用同一注册注入，只生成独立、真实可玩的 Atlas 与 Explore 正式产物。开发线正式接入及协调员独立同构建复跑未完成；不能认定已上线。
+**#57 返工候选，原生 Explore 飞行主景。** 正常在阿拉基斯星图选择「远轨冰原结晶星」后即可看到新地表；G 仅打开控制，切换在同一处给沟底填霜。退出或换星还原原有状态。不是观测仪、组件或换整球贴图。
 
-[原生 Explore 全视口实拍、差值与同构建复验步骤](evidence/native/README.md)（开发线接线与独立复跑仍待协调员）。
+- [新版原生图、三段以上旧新对照、连续巡飞和性能记录](evidence/rework-57/README.md)。原观测与画质分开验收，协调员需独立复验。
+- **参考观察：** [NASA/JPL/ASU：木卫二多组交错的脊与断裂](https://science.nasa.gov/missions/europa-clipper/europa-clipper-resources/europas-crisscrossed-ridges-and-fractures/)。只借用可见的形态层次，未复制照片、确认为同一物质或主张观测过这颗游戏行星。
+- **推演 / 虚构：** 不同长度的断裂、侧向错移和后期主断裂造成的中断均为程序设计，积霜是可逆假设情景；没有把虚构世界的年代、冰成分、亮度或霜深解释为物理实测。
+- [地形函数](../../../src/celestial-observers/arr-ice/terrain.mjs) / [实际网格和材质](../../../src/celestial-observers/arr-ice/native.mjs) / [巡飞机位](../../../src/celestial-observers/arr-ice/survey.mjs)。形体不同导致迎光、背光侧亮度不同，并使用沟底近似环境遮蔽；不是实测光度，也不声称做了完整投影阴影追踪。
+- **交协调员的精确接线**见[独立冷构建脚本](../../../tools/celestial-tests/arr-ice/rework-build.sh)。在最新基线的现有注册表设 `defaultOnEntry:true`，为该 ID 选择新的巡飞机位，并仅对该 ID 的定格用真实场景重绘、设置机位朝上与立即定位。开发 / main 和共享源码均未改，这里的安装发生在私有临时构建副本内。
+- [上一版原生证据和冻结产物](evidence/native/README.md) 完整保留；上一版功能通过不等于本轮画质通过。

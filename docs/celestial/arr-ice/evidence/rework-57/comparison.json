@@ -1,0 +1,303 @@
+{
+  "legacySource": "4d76194e780638417d24f89450a3d2c64052af69cb68995ba34694a6ffd3caf4",
+  "sourceCommit": "19eba06260938c2a1429c4706102d6961da3b15a39cb87b8f5b681b19b18dee6",
+  "devBase": "f56f4c9ea2e4ed24efc65b20301e4bd3273e0c70f4c3a0f94a9d8304749a6d47",
+  "purpose": "Side-by-side renders of the old and revised geology on the same camera path and exposure. Legacy comparison is rebuilt on the common host; the historical unmodified freeze remains in ../native.",
+  "legacyBuild": {
+    "atlas-drift.html": "9a2ee433727c85827a4875fa0baa0cd29639fd4b4be6f368c726c84dfd75418e",
+    "explore/atlas-explore.html": "c4e2c669a7035640ee7fd7ca6949493135b2815d496ec331d099c1dee8b9758c"
+  },
+  "newProducts": {
+    "atlas-drift.html": {
+      "file": "frozen/atlas-drift.html",
+      "sha256": "9a2ee433727c85827a4875fa0baa0cd29639fd4b4be6f368c726c84dfd75418e"
+    },
+    "explore/atlas-explore.html": {
+      "file": "frozen/explore/atlas-explore.html",
+      "sha256": "3544f6f268cd9c1d8dfdda8443b7786f6c340373c270a5b52024bc6f2ecde3ad"
+    }
+  },
+  "newBuild": "f4e6635dcf38fcc391e65163084d0d88e278d31a3fddc86d9e6c4169ea7b71d1",
+  "oldNew": [
+    {
+      "phase": 8,
+      "old": {
+        "file": "comparison/08-legacy.png",
+        "sha256": "65538ca0cee208d6036bfcef7a8e5f4510cb4edad7c909ba54763905350e8f6a"
+      },
+      "revised": {
+        "file": "08-a.png",
+        "sha256": "54a8f06272fc441615a60a817d057911fea8345b8e12b70bea4d407f5dbc2688"
+      },
+      "viewport": [
+        1280,
+        800
+      ],
+      "oldCamera": [
+        -1057.149525,
+        33.990213,
+        2704.992339,
+        -0.066612,
+        0.903249,
+        0.157234,
+        0.393676,
+        40
+      ],
+      "newCamera": [
+        -1057.675016,
+        33.984137,
+        2704.800418,
+        -0.066612,
+        0.903249,
+        0.157234,
+        0.393676,
+        40
+      ],
+      "matchedBodyRelativePoseFromSharedTrajectory": {
+        "worldOffsetFromPlanet": [
+          39.22967204040876,
+          18.188005306224433,
+          -35.30054341826772
+        ],
+        "lookDirection": [
+          -0.6902274345363887,
+          -0.3364904246004419,
+          0.6405936955399497
+        ],
+        "radius": 14
+      },
+      "worldCameraDistanceDelta": 0.5594741987776592,
+      "orientationAndFovMaxDelta": 0.0,
+      "exposure": 1.0,
+      "roi": [
+        560,
+        330,
+        872,
+        490
+      ],
+      "rgbMAE": 37.49668803418803
+    },
+    {
+      "phase": 32,
+      "old": {
+        "file": "comparison/32-legacy.png",
+        "sha256": "8baee0fa89be67b0a437ed83e3209889d00bf07c7160469a80c039da38108e0a"
+      },
+      "revised": {
+        "file": "32-a.png",
+        "sha256": "60127c1ba741569130b75da03e4f13c4512a684d800fdba21e980d1221b04501"
+      },
+      "viewport": [
+        1280,
+        800
+      ],
+      "oldCamera": [
+        -1066.824268,
+        27.583638,
+        2716.708834,
+        -0.058216,
+        0.898593,
+        0.156068,
+        0.405936,
+        40
+      ],
+      "newCamera": [
+        -1071.023618,
+        27.535078,
+        2715.172351,
+        -0.058216,
+        0.898593,
+        0.156068,
+        0.405936,
+        40
+      ],
+      "matchedBodyRelativePoseFromSharedTrajectory": {
+        "worldOffsetFromPlanet": [
+          29.554929570388158,
+          11.781430769718177,
+          -23.584048271444555
+        ],
+        "lookDirection": [
+          -0.7113718257209461,
+          -0.3277471845841036,
+          0.6217169038779958
+        ],
+        "radius": 14
+      },
+      "worldCameraDistanceDelta": 4.471876396479162,
+      "orientationAndFovMaxDelta": 0.0,
+      "exposure": 1.0,
+      "roi": [
+        560,
+        330,
+        872,
+        490
+      ],
+      "rgbMAE": 42.649532585470084
+    },
+    {
+      "phase": 59,
+      "old": {
+        "file": "comparison/59-legacy.png",
+        "sha256": "ee7b4b16b83abb046d942fb28462d7e437ab577c48e1d3a482fac590686378dc"
+      },
+      "revised": {
+        "file": "59-a.png",
+        "sha256": "7d228007c71a78973cca178ec55aa34d1abe5dd1e8e8b376279f652f77fa8afd"
+      },
+      "viewport": [
+        1280,
+        800
+      ],
+      "oldCamera": [
+        -1076.768718,
+        22.299501,
+        2727.732688,
+        0.077336,
+        0.901371,
+        0.2449,
+        0.348675,
+        40
+      ],
+      "newCamera": [
+        -1084.640353,
+        22.208456,
+        2724.84735,
+        0.077336,
+        0.901371,
+        0.2449,
+        0.348675,
+        40
+      ],
+      "matchedBodyRelativePoseFromSharedTrajectory": {
+        "worldOffsetFromPlanet": [
+          19.610479384003806,
+          6.497293505385179,
+          -12.56019429485235
+        ],
+        "lookDirection": [
+          -0.6664502382514154,
+          -0.387560139724481,
+          0.6368996922839361
+        ],
+        "radius": 14
+      },
+      "worldCameraDistanceDelta": 8.384277079122194,
+      "orientationAndFovMaxDelta": 0.0,
+      "exposure": 1.0,
+      "roi": [
+        560,
+        330,
+        872,
+        490
+      ],
+      "rgbMAE": 54.697522702991456
+    },
+    {
+      "phase": 86,
+      "old": {
+        "file": "comparison/86-legacy.png",
+        "sha256": "925a8fd977129349a5b08d7216624a5fd9efa79846ad6a2e97945d28656eeee8"
+      },
+      "revised": {
+        "file": "86-a.png",
+        "sha256": "40054ca5680adc737641c03db410178a7bda71adcdcf75c130ff3accf9b6a9c2"
+      },
+      "viewport": [
+        1280,
+        800
+      ],
+      "oldCamera": [
+        -1076.486832,
+        22.296437,
+        2729.7674,
+        0.420893,
+        0.790623,
+        0.383723,
+        0.224771,
+        40
+      ],
+      "newCamera": [
+        -1088.029171,
+        22.162908,
+        2725.528918,
+        0.420893,
+        0.790623,
+        0.383723,
+        0.224771,
+        40
+      ],
+      "matchedBodyRelativePoseFromSharedTrajectory": {
+        "worldOffsetFromPlanet": [
+          19.89236510118611,
+          6.4942298630013875,
+          -10.525482061373735
+        ],
+        "lookDirection": [
+          -0.6784302256040746,
+          -0.41755095875496245,
+          0.6044697062960357
+        ],
+        "radius": 14
+      },
+      "worldCameraDistanceDelta": 12.296672283552343,
+      "orientationAndFovMaxDelta": 0.0,
+      "exposure": 1.0,
+      "roi": [
+        560,
+        330,
+        872,
+        490
+      ],
+      "rgbMAE": 38.39972622863248
+    }
+  ],
+  "comparisonSheet": {
+    "file": "comparison/old-new.jpg",
+    "sha256": "fde5dcb11f432d172101ab0d2e02bac4c54be29e1076259d1c34baedc6b13ea6"
+  },
+  "oldTiming": {
+    "preset": "high",
+    "samples": 105,
+    "startPhase": 0.0875,
+    "endPhase": 0.86081,
+    "timeSeconds": 72.08040000000001,
+    "medianFrameMs": 683.4,
+    "p95FrameMs": 883.38,
+    "observedFPS": 1.443,
+    "pathUnits": 113.6192,
+    "maxStepUnits": 1.3124,
+    "raw": {
+      "file": "flight/old-track.json",
+      "sha256": "015667c220f36ebc54d5a3c76ef8220d4474fc552a5bd1a8ea41371dd300050f"
+    }
+  },
+  "newTiming": {
+    "preset": "high",
+    "samples": 104,
+    "startPhase": 0.0875,
+    "endPhase": 0.86,
+    "timeSeconds": 72.5304,
+    "medianFrameMs": 683.4,
+    "p95FrameMs": 866.69,
+    "observedFPS": 1.42,
+    "pathUnits": 113.3289,
+    "maxStepUnits": 1.3115,
+    "raw": {
+      "file": "flight/new-track.json",
+      "sha256": "d5cc6233360cfd78f721c33c808f3296943d16bdb7417245eb1d0d97d1b5229a"
+    }
+  },
+  "continuousFlight": {
+    "frames": 102,
+    "durationSeconds": 70.93813705444336,
+    "clip": {
+      "file": "flight/flight.mp4",
+      "sha256": "c3d7b154b6ebfa4d5dbd05749f05eea7906d3e011eb9bd6d455cdf3b8eaae246"
+    },
+    "frameLog": {
+      "file": "flight/sequence.json",
+      "sha256": "9a0d12c04a201ee36c70cf3f8419ecafef79fe9644dad923fd6d1eeafa929422"
+    }
+  }
+}

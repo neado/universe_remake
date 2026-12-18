@@ -47,12 +47,25 @@ async function run(id) {
  const selector=act=>p.locator('[data-native-flight-action="'+act+'"]');
  const settled=()=>p.waitForTimeout(550);
  async function select(target) {
-   await p.keyboard.press('g');
-   await p.locator('button.colony-item[data-body-id="'+target+'"] strong').click();
+   const row=p.locator('button.colony-item[data-body-id="'+target+'"] strong');
+   if(!await row.isVisible()){
+      const guide=p.locator('#btn-colony');if(await guide.isVisible())await guide.click();else await p.keyboard.press('g');
+   }
+   await row.click({timeout:12000});
    await p.waitForFunction(t=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId===t,target);
  }
  async function setPhase(value) {
    const slider=selector('scrub');
+   // Freeze with the explicit public hold button before reading transient slider state.
+   const hud=p.locator('[data-native-flight]');
+   if(await hud.getAttribute('data-held')!=='true'){
+     await selector('hold').click();
+     await p.waitForFunction(()=>document.querySelector('[data-native-flight]')?.dataset.held==='true',undefined,{timeout:8000});
+   }
+   if(process.argv.includes('--comparison-only')){
+     await slider.press('Home');await slider.press('ArrowRight');await slider.press('Home');
+     await p.waitForFunction(()=>Number(document.querySelector('[data-native-flight]').dataset.phase)===0,undefined,{timeout:8000});
+   }
    const box=await slider.boundingBox();
    assert(box&&box.width>35);
    await slider.click({position:{x:8+(box.width-16)*value/98,y:box.height/2}});
@@ -80,6 +93,7 @@ async function run(id) {
   await selector('launch').waitFor();
   assert.equal((await scene()).active,true);
   await waitDraw(0);const plainEntry=await read();assert(plainEntry.measured.draws>0 && await selector('compare').isHidden());
+  await shot('default-entry');
   await p.keyboard.press('g');
   await selector('compare').waitFor();
   const entry=await read();
@@ -141,8 +155,27 @@ return framesMotion;
   }
   const reset=await read();
   // Identical preset and flight/exposure on both sides. No telemetry call changes gameplay.
-  await setPhase(8);await selector('hold').click();
-  await track();
+  await setPhase(8);
+  const film=out+'/film',filmRows=[],filmWrites=[];
+  const recording=process.argv.includes('--film');
+  if(recording){
+    await mkdir(film,{recursive:true});
+    cdp.on('Page.screencastFrame',({data,metadata,sessionId})=>{
+      const i=filmRows.length;filmRows.push({i,t:metadata.timestamp});
+      filmWrites.push(writeFile(film+'/img'+i+'.jpg',Buffer.from(data,'base64')));
+      void cdp.send('Page.screencastFrameAck',{sessionId}).catch(()=>{});
+    });
+    await cdp.send('Page.startScreencast',{format:'jpeg',quality:74,maxWidth:800,maxHeight:500,everyNthFrame:1});
+  }
+  await selector('hold').click();
+  const movement=await track();
+  if(recording){
+    await cdp.send('Page.stopScreencast');await Promise.all(filmWrites);
+    assert(filmRows.length>14);
+    await writeFile(film+'/sequence.json',JSON.stringify({rows:filmRows,trace:movement.rows},null,1));
+    await writeFile(film+'/frames.txt',filmRows.flatMap((r,i)=>["file 'img"+i+".jpg'",'duration '+Math.max(.001,(filmRows[i+1]?.t??(r.t+.08))-r.t)]).join('\n')+'\n');
+  }
+
   const flight0=await scene();
   await p.waitForFunction(pos=>Math.hypot(...window.__ATLAS_EXPLORE__.getFlightVector().position.map((x,i)=>x-pos[i]))>.04,flight0.flight.position,{timeout:18000,polling:250});
   const flight1=await scene();
@@ -180,7 +213,8 @@ return framesMotion;
   await p.waitForTimeout(400);
   const nonTarget=await read();
   assert(!nonTarget.route && nonTarget.status==='hidden');
-  await p.keyboard.press('Escape');await p.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().activeDiveActive);
+  await writeFile(out+'/pre-return.json',JSON.stringify({plainEntry,entry,frames,reset,flight0,flight1,manual0,manual1,manualKey,exit,nonTarget,neighbor}));
+  if((await scene()).active){await p.keyboard.press('Escape');await p.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().activeDiveActive);}
   await select(id);await selector('launch').waitFor();await waitDraw(0);
   await selector('launch').click();await selector('compare').click();await waitDraw(1);
   await selector('exit').click();await p.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().activeDiveActive);

@@ -1,0 +1,159 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-ice",
+  "sourceCommit": "19eba06260938c2a1429c4706102d6961da3b15a39cb87b8f5b681b19b18dee6",
+  "build": "f4e6635dcf38fcc391e65163084d0d88e278d31a3fddc86d9e6c4169ea7b71d1",
+  "products": {
+    "atlas-drift.html": {
+      "file": "frozen/atlas-drift.html",
+      "sha256": "9a2ee433727c85827a4875fa0baa0cd29639fd4b4be6f368c726c84dfd75418e"
+    },
+    "explore/atlas-explore.html": {
+      "file": "frozen/explore/atlas-explore.html",
+      "sha256": "3544f6f268cd9c1d8dfdda8443b7786f6c340373c270a5b52024bc6f2ecde3ad"
+    }
+  },
+  "routes": {
+    "deep-approach:arr-ice": {
+      "kind": "flight-scene",
+      "entry": "Explore 星图选择远轨冰原后，默认即挂载新巡飞地形；无需 G。G 仅打开对照控件。",
+      "exit": "Esc 离开近轨巡飞；角色仍在同星系，画布重新接收飞行输入。",
+      "reset": "各次 G 关闭/再开后回到裸露双脊模式 0；见逐组实测。",
+      "neighbor": "arr-desert 没有本目标专属 HUD；再经星图返回 arr-ice，默认裸露。",
+      "focus": "实景观测打开聚焦比较键；Esc 或返回飞行按钮均使 explore-canvas 恢复焦点。",
+      "report": {
+        "file": "trial.json",
+        "sha256": "b6a7537a32f9a01ae36db639a257ffcc4d3c4548a164768ed9c2556b825fb72e"
+      },
+      "change": {
+        "channel": "main-renderer",
+        "action": "机位 8% 点击切换实景对照；冻结地表 ROI [560, 330, 872, 490] 的平均 Rec.709 编码亮度（0–255）",
+        "before": 167.7565,
+        "after": 185.0951
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "default-entry.png",
+      "sha256": "61b8be687c7f98fe6118cf39345654915bcfe2b0466a2cc8e40ce1348a48eed3",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "f4e6635dcf38fcc391e65163084d0d88e278d31a3fddc86d9e6c4169ea7b71d1",
+      "caption": "正常星图进场，未按 G 已绘制新默认裸露断裂地表"
+    },
+    {
+      "file": "08-a.png",
+      "sha256": "54a8f06272fc441615a60a817d057911fea8345b8e12b70bea4d407f5dbc2688",
+      "caption": "进近起段（8%）· 裸露双脊，同区亮度 167.76/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "f4e6635dcf38fcc391e65163084d0d88e278d31a3fddc86d9e6c4169ea7b71d1"
+    },
+    {
+      "file": "08-b.png",
+      "sha256": "113b6818ebcc83f101b08bed3afe4e839f8affedf3f82e4ad714f673c4117f56",
+      "caption": "进近起段（8%）· 浅霜填沟，同区亮度 185.10/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "f4e6635dcf38fcc391e65163084d0d88e278d31a3fddc86d9e6c4169ea7b71d1"
+    },
+    {
+      "file": "32-a.png",
+      "sha256": "60127c1ba741569130b75da03e4f13c4512a684d800fdba21e980d1221b04501",
+      "caption": "巡飞前段（32%）· 裸露双脊，同区亮度 159.62/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "f4e6635dcf38fcc391e65163084d0d88e278d31a3fddc86d9e6c4169ea7b71d1"
+    },
+    {
+      "file": "32-b.png",
+      "sha256": "5f2c3880239f06cae55ee988dcc66c513a2246375b62be322b170ba0b9c11bb3",
+      "caption": "巡飞前段（32%）· 浅霜填沟，同区亮度 183.14/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "f4e6635dcf38fcc391e65163084d0d88e278d31a3fddc86d9e6c4169ea7b71d1"
+    },
+    {
+      "file": "59-a.png",
+      "sha256": "7d228007c71a78973cca178ec55aa34d1abe5dd1e8e8b376279f652f77fa8afd",
+      "caption": "巡飞中段（59%）· 裸露双脊，同区亮度 130.18/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "f4e6635dcf38fcc391e65163084d0d88e278d31a3fddc86d9e6c4169ea7b71d1"
+    },
+    {
+      "file": "59-b.png",
+      "sha256": "639852821fb4302cc4dc1b2e5ec6f54d98757af23c21105290b6edb1026f8c5d",
+      "caption": "巡飞中段（59%）· 浅霜填沟，同区亮度 171.34/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "f4e6635dcf38fcc391e65163084d0d88e278d31a3fddc86d9e6c4169ea7b71d1"
+    },
+    {
+      "file": "86-a.png",
+      "sha256": "40054ca5680adc737641c03db410178a7bda71adcdcf75c130ff3accf9b6a9c2",
+      "caption": "巡飞后段（86%）· 裸露双脊，同区亮度 141.71/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "f4e6635dcf38fcc391e65163084d0d88e278d31a3fddc86d9e6c4169ea7b71d1"
+    },
+    {
+      "file": "86-b.png",
+      "sha256": "ca821125d98dd654449a83e47a27d00465626542fca624f951d7cb0abe3de711",
+      "caption": "巡飞后段（86%）· 浅霜填沟，同区亮度 170.37/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "f4e6635dcf38fcc391e65163084d0d88e278d31a3fddc86d9e6c4169ea7b71d1"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "433d0241099ba9e84c8630130994f8b8a801535524c56673f9d7e7a542068c9d"
+  }
+}
