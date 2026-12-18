@@ -46,7 +46,7 @@ export function attachFamily(systemId,spec,body) {
   const fragment=(label,geo,p,s,a)=>{const m=new T.Mesh(geo,mat);m.name=label;m.position.fromArray(p);
     m.scale.fromArray(s);m.rotation.set(...a);root.add(m);return m;};
   // The split nose and offset companion leave a real lens-shaped void with a lit broken rim.
-  fragment('kep:parent-keel',geometries[0],[-22,6,0],[17.4,11.2,8.6],[-.08,.23,-.16]);
+  fragment('kep:parent-keel',geometries[0],[-22,6,0],[17.4,11.2,8.6],[-.08,.035,-.16]);
   fragment('kep:spalled-cap',geometries[1],[-18,-7.3,-1.5],[7.8,3.4,4.3],[-.37,.48,.31]);
   const tracer=instanceField(family.tracers,geometries[2],mat,'kep:permanent-wake');
   const coarse=instanceField(family.coarse,geometries[1],mat,'kep:resolved-blocks');

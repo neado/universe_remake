@@ -46,6 +46,7 @@ export function sampleTrack(u,aspect=16/9) {
   aspect=Math.max(.25,Math.min(4,Number(aspect)||16/9));
   const t=u*u*u*(u*(u*6-15)+10),sway=Math.sin(t*Math.PI);
   const extra=Math.max(0,(1.69/aspect)-1)*82;
-  return {eye:[-30+66*t,31-10*sway+extra*.20,123-26*sway+extra],
-    look:[3+6*t,3.6+1.5*sway,0],fov:40};
+  const oblique=sway*sway;
+  return {eye:[-30+66*t+65*oblique,31-8*sway+extra*.20,123-45*sway+extra],
+    look:[3+6*t-5*oblique,3.6+1.5*sway,0],fov:40};
 }

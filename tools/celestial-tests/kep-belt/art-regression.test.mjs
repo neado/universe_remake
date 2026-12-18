@@ -26,7 +26,7 @@ test('asymmetric eight-knot fan, physical depth planes and mineral albedos are p
   for(let i=0;i<color.count;i+=3)lum.push(.2126*color.getX(i)+.7152*color.getY(i)+.0722*color.getZ(i));
   lum.sort((a,b)=>a-b);const ratio=lum[Math.floor(.94*lum.length)]/lum[Math.floor(.10*lum.length)];
   assert.ok(ratio>3,'true mineral contrast on the mesh');
-  const t=hero.material.map;assert.equal(t,hero.material.bumpMap);assert.equal(t.image.width,128);assert.equal(t.image.height,128);
+  const t=hero.material.map;assert.equal(t,hero.material.bumpMap);assert.equal(t.image.width,256);assert.equal(t.image.height,256);
   assert.ok(new Set(t.image.data.filter((v,i)=>i%4===0)).size>45);assert.ok(hero.material.bumpScale>0);
   let dispose=0;t.addEventListener('dispose',()=>dispose++);o.dispose();o.dispose();assert.equal(dispose,1);
   tc.diagnostic('fine knot populations '+pop.join('/')+'; '+sheets.size+' depth bins; facet albedo P94:P10 '+ratio.toFixed(2));
