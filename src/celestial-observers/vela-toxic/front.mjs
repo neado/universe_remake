@@ -14,7 +14,9 @@ export function field(x,y,mode=0){
  const t=phase-tau*Math.round(phase/tau);
  const px=t/anchorCount,py=v-.013*s(2*a);
  const radius=(px/.222)**2+(py/.172)**2;
- const rot=-(1.52+.28*s(3*a)+breaking)*exp(-radius);
+ // A C² compact support makes both sides of adjacent packets meet without a vertical splice.
+ const q=cap(1-(Math.abs(t)/Math.PI)**2);
+ const rot=-(1.52+.28*s(3*a)+breaking)*exp(-radius)*q*q*q;
  const bx=px*c(rot)-py*s(rot),by=px*s(rot)+py*c(rot);
  const ttl=.70+.17*s(2*a+.7)+.12*s(5*a-.9);
  const und=.013*s(30*a+6*y)+.004*s(83*a-10*y);
@@ -25,7 +27,7 @@ export function field(x,y,mode=0){
  const lip=exp(-1*((d+.063)/.024)**2);
  const b1=exp(-1*((d-.158)/(.023+.006*c(3*a)))**2)*(.49+.31*s(2*a+.52));
  const b2=exp(-1*((d-.24)/.014)**2)*(.32+.18*s(4*a-.17));
- const saw=(.5+.5*c(151*d+7*bx+1.2*s(21*a)))*(.5+.5*s(4*a+.6));
+ const saw=(.5+.5*c(151*d+7*bx*q*q*q+1.2*s(21*a)))*(.5+.5*s(4*a+.6));
  const skirt=exp(-1*((d+.16)/.14)**2)*saw*.36;
  // Braided secondary deck: largely horizontal fine streaks and interrupted dark windows.
  const under=y+.052*s(3*x+.61)+.027*s(8*x-3*y)+.014*s(19*x+12*y);

@@ -4,11 +4,20 @@ export const id='vela-toxic',systemId='vela-pulsar',route='deep-approach:'+id;
 const mounted=new WeakSet();
 export function replacesAutomaticSky(scene){const d=scene?.wonderDive;return !!(d?.active&&!scene.skyPass&&scene.warpState==='idle'&&scene.currentSystemId===systemId&&d.systemId===systemId&&d.bodyId===id&&scene.wonderMeshes?.some(o=>o.spec.id===id&&mounted.has(o.mesh)));}
 const vert=`
-varying vec2 vU;varying vec3 vN,vP;
-void main(){vU=uv;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
+varying vec2 vU;varying vec3 vN,vP,vCloud;
+void main(){vCloud=normalize(position);vU=uv;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
 const frag=`
-varying vec2 vU;varying vec3 vN,vP;uniform sampler2D deck;uniform vec3 star;
+varying vec2 vU;varying vec3 vN,vP,vCloud;uniform sampler2D deck;uniform vec3 star;
 void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vP),col=texture2D(deck,vU).rgb;
+// Seam-free, body-fixed eddies. Radial map + local shearing follows the closed
+// sphere rather than adding screen-space noise or a starfield to the viewport.
+vec3 b=normalize(vCloud);vec3 a=b*23.;a+=.9*sin(a.zxy*1.17+.66*sin(a.yzx*1.2));a+=.6*sin(a.yzx*2.1);
+float ed=mix(.5,.5+.5*sin(a.x*2.3+a.z+.8*sin(a.y*3.)),.8);
+vec3 q=b*94.+2.6*sin(a.yzx*.8)+1.5*sin(a.zxy*1.6);
+float f=.54*sin(q.x+1.6*sin(q.z+1.15*sin(q.y)))+.27*sin(1.94*q.y+.78*q.z+1.7*sin(q.x*1.7))+.15*sin(4.1*q.z+2.25*q.x+1.5*sin(q.y*3.3));
+float drift=clamp(.44+.52*f+.35*(ed-.5),0.,1.);
+float shadow=smoothstep(.38,.84,drift);float lightlip=smoothstep(.38,.64,drift)-smoothstep(.62,.83,drift);
+col=col*mix(.73,1.16,drift)*(1.-.09*shadow)+vec3(.024,.020,.011)*lightlip;
 float sun=dot(n,star),mu=max(dot(n,v),0.),day=smoothstep(-.19,.58,sun);
 vec3 light=mix(vec3(.105,.125,.17),vec3(1.19,1.06,.83),day)*(.72+.39*max(sun,0.));
 vec3 rim=vec3(.18,.32,.205)*pow(1.-mu,3.2)*(.21+.88*smoothstep(-.45,.5,sun));
@@ -26,7 +35,7 @@ function makeDeck(m,r){
   const d=(u-sampleU)**2+(v-sampleV)**2;if(d<near){near=d;probeId=i;probe=Math.hypot(p.getX(i),p.getY(i),p.getZ(i))/r;}
  }
  g.computeVertexNormals();g.computeBoundingSphere();
- const width=768,height=384,rgba=new Uint8Array(width*height*4);
+ const width=1280,height=640,rgba=new Uint8Array(width*height*4);
  for(let j=0;j<height;j++)for(let i=0;i<width;i++){
    const k=4*(j*width+i),f=field(2*Math.PI*(i+.5)/width,Math.PI*((j+.5)/height-.5),m);
    for(let h=0;h<3;h++)rgba[k+h]=Math.round(255*f.rgb[h]);rgba[k+3]=255;

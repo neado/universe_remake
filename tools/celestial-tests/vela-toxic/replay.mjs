@@ -46,10 +46,10 @@ try{
     await seek(p);const a=await state('A'+p);assert.equal(a.readout.mode,0);await image(stem+'-front-at-zero');
     if(p===35){await frames(2);await image('noise',true);}
     await click(action('compare'));await settle();const b=await state('B'+p);assert.equal(b.readout.mode,1);assert.deepEqual(b.pose,a.pose);assert.notEqual(a.readout.actualProbeR,b.readout.actualProbeR);assert.notEqual(a.readout.geometryId,b.readout.geometryId);await image((p===35?'06':'08')+'-front-at-three');
-    if(p===35){await click(action('compare'));await settle();await image('undo',true);}
+    if(p===35){await click(action('compare'));await settle();const restored=await state('Restored35');assert.equal(restored.readout.actualProbeR,a.readout.actualProbeR);assert.equal(restored.readout.geometryId,a.readout.geometryId);assert.deepEqual(restored.pose,a.pose);await image('undo',true);}
    }
    await pg.keyboard.press('g');await frames(2);q=await state('G-close');assert.equal(q.readout.mode,0);assert.ok(q.dive&&!q.compareVisible);assert.equal(q.focus,'CANVAS');await image('09-default-again');
-   await pg.keyboard.press('g');await frames(3);q=await state('reopen');assert.equal(q.readout.mode,0);assert.equal(q.focus,'compare');await seek(72);await state('depart');await image('10-depart');
+   await pg.keyboard.press('g');await frames(3);q=await state('reopen');assert.equal(q.readout.mode,0);assert.equal(q.focus,'compare');await seek(65);await state('leeward');await image('10a-leeward');await seek(72);await state('depart');await image('10-depart');
    await click(action('exit'));await frames(3);const ex=await state('exit');assert.ok(!ex.dive&&ex.readout===null);assert.equal(ex.focus,'CANVAS');assert.equal(ex.camera,'chase');
    await pg.keyboard.down('w');await frames(26);await pg.keyboard.up('w');const flown=await state('manual');assert.ok(Math.hypot(...flown.position.map((x,i)=>x-ex.position[i]))>.4);await image('11-manual');
    await guide('vela-moon');await target('vela-moon');q=await state('neighbor');assert.equal(q.id,'vela-moon');assert.notEqual(q.route,route);assert.equal(q.readout?.layer==='breaking cloud front',false);await image('12-neighbor');await pg.keyboard.press('Escape');await frames(3);assert.equal((await state('neighbor-exit')).dive,false);
