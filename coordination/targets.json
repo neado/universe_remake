@@ -1999,9 +1999,12 @@
       "id": "ori-desert",
       "lane": "fictional-zones",
       "system": "ancient-gate",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:ori-desert"
+      ],
+      "local_evidence_builds": [
+        "e81b8a58c96ad1192333d5c9bb9d3443b155e68ec89fe8617029836953545884"
       ]
     },
     {
@@ -2020,18 +2023,24 @@
       "id": "ori-ice",
       "lane": "fictional-zones",
       "system": "ancient-gate",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:ori-ice"
+      ],
+      "local_evidence_builds": [
+        "e81b8a58c96ad1192333d5c9bb9d3443b155e68ec89fe8617029836953545884"
       ]
     },
     {
       "id": "ori-moon",
       "lane": "fictional-zones",
       "system": "ancient-gate",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:ori-moon"
+      ],
+      "local_evidence_builds": [
+        "e81b8a58c96ad1192333d5c9bb9d3443b155e68ec89fe8617029836953545884"
       ]
     },
     {
@@ -2047,18 +2056,24 @@
       "id": "ori-icegiant",
       "lane": "fictional-zones",
       "system": "ancient-gate",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:ori-icegiant"
+      ],
+      "local_evidence_builds": [
+        "e81b8a58c96ad1192333d5c9bb9d3443b155e68ec89fe8617029836953545884"
       ]
     },
     {
       "id": "ori-comet",
       "lane": "fictional-zones",
       "system": "ancient-gate",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:ori-comet"
+      ],
+      "local_evidence_builds": [
+        "e81b8a58c96ad1192333d5c9bb9d3443b155e68ec89fe8617029836953545884"
       ]
     },
     {
@@ -2359,9 +2374,12 @@
       "id": "kep-icegiant",
       "lane": "heat-light",
       "system": "kepler-oceanica",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:kep-icegiant"
+      ],
+      "local_evidence_builds": [
+        "e81b8a58c96ad1192333d5c9bb9d3443b155e68ec89fe8617029836953545884"
       ]
     },
     {
