@@ -41,8 +41,12 @@ async function run(id) {
  const selector=act=>p.locator('[data-native-flight-action="'+act+'"]');
  const settled=()=>p.waitForTimeout(550);
  async function select(target) {
-   await p.keyboard.press('g');
-   await p.locator('button.colony-item[data-body-id="'+target+'"] strong').click();
+   const choice=p.locator('button.colony-item[data-body-id="'+target+'"] strong');
+   // Esc from a plain neighboring showcase can itself reopen the catalog.
+   // Pressing G unconditionally would close that already-open player menu.
+   await p.waitForTimeout(350);
+   if(!await choice.isVisible()) await p.keyboard.press('g');
+   await choice.waitFor({state:'visible'});await choice.click();
    await p.waitForFunction(t=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId===t,target);
  }
  async function setPhase(value) {
