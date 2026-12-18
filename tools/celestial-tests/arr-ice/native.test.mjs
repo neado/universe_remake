@@ -44,3 +44,10 @@ test('survey tracks younger ridge through its junction, always outside bedrock a
  }
  assert(closest<1.75);assert(maxAngle<.03);
 });
+test('three bonded plates and localized debris stay at their original terminal; isolated cleanup',()=>{
+ const h=host(),fx=createNativeEffect(h),mesh=h.body.getObjectByName('arr-ice:imbricated-toe'),g=mesh.geometry;
+ const attr=g.attributes.position,part=mesh.userData.groupAtTriangle;assert.equal(attr.count,part.length*3);assert.equal(new Set(part).size,4);
+ const v=new Vector3();for(let i=0;i<attr.count;i++){v.fromBufferAttribute(attr,i);const u=Math.atan2(v.z,v.x)-Math.atan2(-2860,1120),lat=Math.asin(v.y/v.length());
+ assert(u>.70&&u<.93&&lat>-.07&&lat<.20&&v.length()>14&&v.length()<15.5);}
+ const arr=attr.array.slice();fx.toggle();assert.deepEqual(attr.array,arr);fx.dispose();assert(!mesh.parent);
+});

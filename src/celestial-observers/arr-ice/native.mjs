@@ -2,6 +2,7 @@ import {SphereGeometry, ShaderMaterial, Mesh, Float32BufferAttribute} from 'thre
 
 export const route='deep-approach:arr-ice', system='arrakis-dune';
 import {surface,dir,spine} from './terrain.mjs';
+import {thrust} from './thrust.mjs';
 export {surface} from './terrain.mjs';
 const owners=new WeakSet();
 const vs=`
@@ -102,7 +103,7 @@ export function createNativeEffect({body,id,radius,systemId,route:entry}={}) {
     normalStates[m]=n.array.slice();
   }
   const mat=new ShaderMaterial({name:'Argent paired ridges',uniforms:{sun:{value:light},covered:{value:0}},vertexShader:vs,fragmentShader:fs});
-  const shell=new Mesh(geom,mat);
+  const shell=new Mesh(geom,mat);const plates=thrust(radius,light);shell.add(plates);
   shell.name='arr-ice:double-ridge-sheet';let disposed=false,mode=0,draws=0,drawnMode=null;
   function setMode(m){
     if(disposed||!(m===0||m===1))return false;
@@ -128,6 +129,6 @@ export function createNativeEffect({body,id,radius,systemId,route:entry}={}) {
         sampleVertex:i,sampleRadius:Number(Math.hypot(positions.getX(i),positions.getY(i),positions.getZ(i)).toFixed(6)),
         frostUniform:mat.uniforms.covered.value};
     },
-    dispose(){if(!disposed){disposed=true;owners.delete(planet);for(const [o,visible] of overlays)o.visible=visible;shell.removeFromParent();geom.dispose();mat.dispose();}}
+    dispose(){if(!disposed){disposed=true;owners.delete(planet);for(const [o,visible] of overlays)o.visible=visible;plates.removeFromParent();plates.geometry.dispose();plates.material.dispose();shell.removeFromParent();geom.dispose();mat.dispose();}}
   };
 }

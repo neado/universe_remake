@@ -13,7 +13,7 @@ async function launch() {
  return chromium.launch({headless:true,executablePath:process.env.ARR_ICE_CHROMIUM,
   args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-zygote','--ignore-gpu-blocklist','--enable-webgl','--disable-dev-shm-usage','--lang=zh-CN','--font-render-hinting=none']});
 }
-const cases={'arr-ice':['arrakis-dune','arr-desert',[8,32,59,86]]};
+const cases={'arr-ice':['arrakis-dune',process.argv.includes('--terraces')?'arr-toxic':'arr-desert',[8,32,59,86]]};
 const buildRoot=resolve(process.argv[2] || process.cwd());
 const saveRoot=resolve(process.argv[3] || 'native-flight-captures');
 
@@ -62,7 +62,7 @@ async function run(id) {
      await selector('hold').click();
      await p.waitForFunction(()=>document.querySelector('[data-native-flight]')?.dataset.held==='true',undefined,{timeout:8000});
    }
-   if(process.argv.includes('--comparison-only')){
+   if(process.argv.includes('--comparison-only')||process.argv.includes('--terraces')){
      await slider.press('Home');await slider.press('ArrowRight');await slider.press('Home');
      await p.waitForFunction(()=>Number(document.querySelector('[data-native-flight]').dataset.phase)===0,undefined,{timeout:8000});
    }
