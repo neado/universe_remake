@@ -421,7 +421,9 @@ export function createGrandOrbitStage({
     lightGlobe(parentMesh, parentBody.id);
     const pCustomInner = !isMainSaturn(parentBody) && Number.isFinite(parentBody?.ringInnerRatio) ? parentBody.ringInnerRatio : null;
     const pCustomOuter = !isMainSaturn(parentBody) && Number.isFinite(parentBody?.ringOuterRatio) ? parentBody.ringOuterRatio : null;
-    if (parentTier.hasRing && parentTier.tier !== 'gas-giant') {
+    if (parentMesh.userData?.skipBuiltinRings) {
+      parentMesh.rotation.set(.38, .22, -.28);
+    } else if (parentTier.hasRing && parentTier.tier !== 'gas-giant') {
       const pInner = pCustomInner ?? 1.38;
       const pOuter = pCustomOuter ?? 1.92;
       parentMesh.rotation.set(.48, .45, -.25);

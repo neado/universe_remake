@@ -2599,7 +2599,8 @@ export class AtlasScene {
       const body = bodies[index];
       maxOrbit = Math.max(maxOrbit, body.orbit);
       const object = new THREE.Group();
-      const model = planetMesh(body, body.radius * 1.10);
+      const sirius3System = procedural && isSirius3Orbit({ id: body.id, isMoon: false, isStar: false, systemId: systemSpec?.id }, { systemSpec });
+      const model = sirius3System ? createSirius3OrbitGlobe(THREE, body.radius * 1.10) : planetMesh(body, body.radius * 1.10);
       if (!procedural && body.id === 'jupiter') {
         const jupShowcase = createJupiterAtmosphereMaterial({ radius: body.radius * 1.10 });
         jupShowcase.group.children[0]?.geometry?.dispose?.();
@@ -2638,7 +2639,8 @@ export class AtlasScene {
             system:systemSpec, parent:body, procedural,
             canonical:!procedural && body === SOLAR_IO_PARENT && moon === SOLAR_IO,
           });
-          const moonMesh = satelliteMesh(moon, moon.radius, trueIo);
+          const eosSystem = procedural && isEosOrbit({ id: moon.id, isMoon: true, parentId: body.id, systemId: systemSpec?.id }, { systemSpec });
+          const moonMesh = eosSystem ? createEosOrbitGlobe(THREE, moon.radius) : satelliteMesh(moon, moon.radius, trueIo);
           moonMesh.userData.hit = { type: 'moon', id: moon.id };
           moonLayer.add(moonMesh);
           picks.push(moonMesh);
@@ -2680,7 +2682,7 @@ export class AtlasScene {
           model.add(cloudEnv);
           model.userData.cloudEnvelope = cloudEnv;
         }
-      } else if (procedural && (this.qualityConfig?.atmosphereShellsEnabled ?? true)) {
+      } else if (procedural && !model.userData.sirius3NativeOrbit && (this.qualityConfig?.atmosphereShellsEnabled ?? true)) {
         const aInt = body.kind === 'gas-giant' ? 0.24 : body.kind === 'ice-giant' ? 0.42 : 0.34;
         model.add(createRayleighAtmosphere(body.radius * 1.10 * 1.025, body.color ?? starColor, aInt, 3.6));
       }
@@ -2690,7 +2692,10 @@ export class AtlasScene {
       spinPivot.rotation.z = obliquityRad;
       spinPivot.add(model);
       object.add(spinPivot, marker);
-      if (body.id === 'saturn' || (procedural && body.hasRing && body.kind === 'gas-giant')) {
+      if (model.userData.skipBuiltinRings) {
+        const outerRatio = Number.isFinite(body?.ringOuterRatio) ? body.ringOuterRatio : 2.55;
+        framingRadius = body.radius * 1.10 * outerRatio;
+      } else if (body.id === 'saturn' || (procedural && body.hasRing && body.kind === 'gas-giant')) {
         const innerRatio = !isMainSaturn(body) && Number.isFinite(body?.ringInnerRatio) ? body.ringInnerRatio : 1.38 / 1.10;
         const outerRatio = !isMainSaturn(body) && Number.isFinite(body?.ringOuterRatio) ? body.ringOuterRatio : 2.55 / 1.10;
         const planetR = body.radius * 1.10;
@@ -3006,13 +3011,16 @@ export class AtlasScene {
         : nebulaM2 ? new THREE.Vector3(-.89,.33,.30) : null,
       wonderSpec,
       createPlanetMesh: shepherd ? (_planet, radius) => makeShepherdGlobe(THREE, radius)
-        : sirius3Native ? (p, radius) => p === body ? createSirius3OrbitGlobe(THREE, radius) : planetMesh(p, radius)
-        : ember ? (_planet,radius) => createEmberGlobe(THREE,radius)
-        : crown ? (p,radius) => p === body ? makeCrownGlobe(THREE,radius) : planetMesh(p,radius)
-        : usesMercuryRelief(rawBody, this.state)
-        ? (_planet, radius) => makeMercuryGlobe(radius, reliefNormalGLSL)
-        : usesVenusClouds(rawBody, this.state)
-        ? (_planet, radius) => makeVenusCloudGlobe(radius) : planetMesh,
+        : (p, radius) => {
+            if ((sirius3Native && p === body) || (isMoon && parentBody && p === parentBody && isSirius3Orbit({ id: parentBody.id, isMoon: false, isStar: false, systemId: this.state.systemSpec?.id }, this.state))) {
+              return createSirius3OrbitGlobe(THREE, radius);
+            }
+            if (ember && p === body) return createEmberGlobe(THREE, radius);
+            if (crown && p === body) return makeCrownGlobe(THREE, radius);
+            if (p === body && usesMercuryRelief(rawBody, this.state)) return makeMercuryGlobe(radius, reliefNormalGLSL);
+            if (p === body && usesVenusClouds(rawBody, this.state)) return makeVenusCloudGlobe(radius);
+            return planetMesh(p, radius);
+          },
       createSatelliteMesh: (moon, radius) => remnant && moon === body ? makeRemnantGlobe(THREE,radius,this.qualityMode)
         : cygnusM1 && moon === body ? makeCygnusM1Globe(THREE,radius,this.qualityMode)
         : aureliaD && moon === body ? makeAureliaDNativeGlobe(THREE,radius,this.qualityMode)
