@@ -98,14 +98,14 @@ async function run(id) {
     await writeFile(out+'/matched-old.json',JSON.stringify(comp,null,2));return;
   }
   if(process.env.BIN_CONTINUOUS){
-    await setPhase(35);
+    await setPhase(Number(process.env.BIN_FILM_FROM??5));
     const client=await p.context().newCDPSession(p);const samples=[];
     await mkdir(out+'/sequence',{recursive:true});
     const writes=[];
     client.on('Page.screencastFrame',e=>{const k=samples.length;samples.push({file:'f'+k+'.jpg',t:e.metadata.timestamp});writes.push(writeFile(out+'/sequence/f'+k+'.jpg',Buffer.from(e.data,'base64')));void client.send('Page.screencastFrameAck',{sessionId:e.sessionId}).catch(()=>{});});
     await client.send('Page.startScreencast',{format:'jpeg',quality:75,maxWidth:896,maxHeight:504,everyNthFrame:1});
     await selector('hold').click();const v0=await scene();const first=await read();
-    await p.waitForFunction(()=>Number(document.querySelector('[data-native-flight]').dataset.phase)>.55,null,{polling:150,timeout:140000});
+    await p.waitForFunction(end=>Number(document.querySelector('[data-native-flight]').dataset.phase)>end,Number(process.env.BIN_FILM_TO??.89),{polling:150,timeout:140000});
     const v1=await scene(),last=await read();await client.send('Page.stopScreencast');await Promise.all(writes);
     const abs=out+'/sequence/';const concat=samples.map((z,i)=>"file '"+abs+z.file+"'\n"+"duration "+(i+1<samples.length?Math.max(.001,samples[i+1].t-z.t):.04)).join('\n');
     await writeFile(out+'/concat.txt',concat+"\n");
