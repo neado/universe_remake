@@ -30,7 +30,10 @@ function cloud(kind){
   const fine=i%5===0;
   tags.push([t,s,h,lane]); dia.push(fine?.020+.021*r():(plasma?.14+.19*t:.22+.42*t)*(.8+.5*r()));
   const stripes=plasma?.58+.42*Math.sin(8.5*t+lane*3)**2:.37+.63*Math.cos(8.6*t-lane*2.6)**2;
-  alpha.push((fine?.49:(plasma?.105:.087))*stripes*(.98-.7*t)*(.55+.45*r()));
+  const edge=Math.min(1,Math.max(0,(1-t)/.48));
+  const taper=(.04+.96*edge*edge*(3-2*edge))*(1-t**12);
+  const knots=plasma?.39+.61*(.5+.5*Math.sin(18.4*t+lane*6+.6*Math.sin(12*t)))**2:.48+.52*Math.cos(5.8*t+lane*4.3)**2;
+  alpha.push(taper*knots*(fine?.49:(plasma?.092:.066))*stripes*(.98-.7*t)*(.55+.45*r()));
   hue.push(plasma?.19+.67*r()+.12*lane:.13+.76*r());
   const x=.43+LENGTH*t;if(x>=CUT&&x<nearest){nearest=x;minDetached=i;}
  }
@@ -38,7 +41,7 @@ function cloud(kind){
  for(const [name,vals] of Object.entries({dia,alpha,hue}))g.setAttribute(name,new T.Float32BufferAttribute(vals,1));
  const mat=new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:true,uniforms:{plasma:{value:Number(plasma)}},
  vertexShader:`attribute float dia,alpha,hue;varying float a,k;void main(){vec4 q=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*q;gl_PointSize=clamp(720.*projectionMatrix[1][1]*length(modelViewMatrix[0].xyz)*dia/max(.01,-q.z),1.,168.);a=alpha;k=hue;}`,
- fragmentShader:`varying float a,k;uniform float plasma;void main(){vec2 q=2.*gl_PointCoord-1.;float d=dot(q,q);if(d>1.)discard;float f=a*exp(-3.6*d)*(1.-smoothstep(.55,1.,d));vec3 c=plasma>.5?mix(vec3(.29,.26,.88),vec3(.24,.99,1.35),k):mix(vec3(.53,.25,.18),vec3(1.08,.85,.59),k);gl_FragColor=vec4(c,f);
+ fragmentShader:`varying float a,k;uniform float plasma;void main(){vec2 q=2.*gl_PointCoord-1.;float d=dot(q,q);if(d>1.)discard;float f=a*exp(-3.6*d)*(1.-smoothstep(.55,1.,d));vec3 c=plasma>.5?mix(vec3(.073,.094,.52),vec3(.10,.71,1.13),k):mix(vec3(.28,.11,.075),vec3(.80,.48,.29),k);gl_FragColor=vec4(c,f);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`});
