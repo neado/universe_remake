@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "vela-icegiant",
+  "sourceCommit": "b8081d42a09f3424fea02bb970bc9c527f103c7e109a312db0a9e8bec0b8972d",
+  "build": "a6784dbca8d1e35c1135fa89ebe2e34008ae9c66143773b9f70a59fa0c9a1db1",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "a5c4b70b007c4f4eaa90330fdc66a3bba5a3d059e5cae3c39ba74ccc292c26b8"
+    }
+  },
+  "frames": [
+    {
+      "file": "01-high.png",
+      "sha256": "f5443e61f301145650eb6c6a33c07b66650e51f0e2aad2794cc98859ee432ee9",
+      "caption": "8% · Establishing ring and planet · 高凝结云冠，同机位完整游戏视口",
+      "route": "deep-approach:vela-icegiant",
+      "build": "a6784dbca8d1e35c1135fa89ebe2e34008ae9c66143773b9f70a59fa0c9a1db1",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "01-low.png",
+      "sha256": "d97e583ea79fcb459391d8f5ed174d58bc2426596580486af30a627726cd3ec5",
+      "caption": "8% · Establishing ring and planet · 下沉伴云，同机位完整游戏视口",
+      "route": "deep-approach:vela-icegiant",
+      "build": "a6784dbca8d1e35c1135fa89ebe2e34008ae9c66143773b9f70a59fa0c9a1db1",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "02-high.png",
+      "sha256": "e94602505908fab26b61af845ed13182391e796e2f3b643d38da7a06d6e7631c",
+      "caption": "32% · Approaching the bank · 高凝结云冠，同机位完整游戏视口",
+      "route": "deep-approach:vela-icegiant",
+      "build": "a6784dbca8d1e35c1135fa89ebe2e34008ae9c66143773b9f70a59fa0c9a1db1",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "02-low.png",
+      "sha256": "fa216d28d7928d595b925e775d71735b36377b8b0f9de3f589e42522c978214e",
+      "caption": "32% · Approaching the bank · 下沉伴云，同机位完整游戏视口",
+      "route": "deep-approach:vela-icegiant",
+      "build": "a6784dbca8d1e35c1135fa89ebe2e34008ae9c66143773b9f70a59fa0c9a1db1",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "03-high.png",
+      "sha256": "a7a06c80d41b15b1786bce62f53e7212c65cf6c1b8cd9e0c285f0a83c46f0c69",
+      "caption": "59% · Skimming companion clouds · 高凝结云冠，同机位完整游戏视口",
+      "route": "deep-approach:vela-icegiant",
+      "build": "a6784dbca8d1e35c1135fa89ebe2e34008ae9c66143773b9f70a59fa0c9a1db1",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "03-low.png",
+      "sha256": "ed8f9548dc2fea98ae0d1bb9daa5f146122869a6797547a3d0cc485dcde00bcd",
+      "caption": "59% · Skimming companion clouds · 下沉伴云，同机位完整游戏视口",
+      "route": "deep-approach:vela-icegiant",
+      "build": "a6784dbca8d1e35c1135fa89ebe2e34008ae9c66143773b9f70a59fa0c9a1db1",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "04-high.png",
+      "sha256": "9481e07142518dad9634d5bef4307c1df21f28115916a46d006fdf03a264e79d",
+      "caption": "86% · Departing anticyclone · 高凝结云冠，同机位完整游戏视口",
+      "route": "deep-approach:vela-icegiant",
+      "build": "a6784dbca8d1e35c1135fa89ebe2e34008ae9c66143773b9f70a59fa0c9a1db1",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "04-low.png",
+      "sha256": "0df894a3baa494229dae797aecebb5a513933329edce5a26e31b770c282c4211",
+      "caption": "86% · Departing anticyclone · 下沉伴云，同机位完整游戏视口",
+      "route": "deep-approach:vela-icegiant",
+      "build": "a6784dbca8d1e35c1135fa89ebe2e34008ae9c66143773b9f70a59fa0c9a1db1",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "84d036a3251e46909a88aa15b3ec9382ab3c5134b47fb654ba973bd556e4b31f"
+  },
+  "routes": {
+    "deep-approach:vela-icegiant": {
+      "kind": "flight-scene",
+      "entry": "船帆座系统 G 目录选择深渊海王冰巨星，G 打开已显示的三维云脊对照。",
+      "exit": "Esc 离开巡飞，驾驶输入后记录主船实际位移。",
+      "reset": "四机位高→低→高且关闭/重开 G 恢复高凝结；退出后重新进入。",
+      "focus": "G 后焦点在 compare，Esc 后为 explore-canvas。",
+      "neighbor": "选择 vela-toxic 后原路由清除，天体独有读取及面板隐藏。",
+      "change": {
+        "action": "59% 固定机位，物理隆起云冠切换为低凝结态；HUD 外矩形 Rec.709 编码值均值",
+        "channel": "main-renderer",
+        "before": 110.9585,
+        "after": 94.0606
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "e81cd622880d0d86fb5467852a869f5a5cef251860a15b0da7c1910a68069893"
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "first": {
+    "route": "deep-approach:vela-icegiant",
+    "mode": "0",
+    "phase": "0.26000",
+    "active": "hold",
+    "camera": [
+      1048.345676,
+      46.166721,
+      -2537.066327,
+      -0.208857,
+      -0.40139,
+      -0.096786,
+      0.886509,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "ridges": 8,
+      "vertices": 10088,
+      "cloudReliefRatio": 0.03496,
+      "strength": 1,
+      "physicalLayer": true,
+      "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+    },
+    "status": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+  },
+  "last": {
+    "route": "deep-approach:vela-icegiant",
+    "mode": "0",
+    "phase": "0.67455",
+    "active": "hold",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "ridges": 8,
+      "vertices": 10088,
+      "cloudReliefRatio": 0.03496,
+      "strength": 1,
+      "physicalLayer": true,
+      "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+    },
+    "status": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+  },
+  "v0": {
+    "sys": "vela-pulsar",
+    "id": "vela-icegiant",
+    "active": true,
+    "flight": {
+      "position": [
+        1056.7016003093413,
+        36.175684385024624,
+        -2549.3601748473557
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "v1": {
+    "sys": "vela-pulsar",
+    "id": "vela-icegiant",
+    "active": true,
+    "flight": {
+      "position": [
+        1131.6432329090565,
+        28.837789802216903,
+        -2526.504275476116
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "errors": [],
+  "defaultOnArrival": {
+    "route": "deep-approach:vela-icegiant",
+    "mode": "0",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "ridges": 8,
+      "vertices": 10088,
+      "cloudReliefRatio": 0.03496,
+      "strength": 1,
+      "physicalLayer": true,
+      "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+    },
+    "status": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+  },
+  "productSHA": "a5c4b70b007c4f4eaa90330fdc66a3bba5a3d059e5cae3c39ba74ccc292c26b8",
+  "frameSeconds": [
+    0.0,
+    0.071221,
+    0.772808,
+    1.098919,
+    1.37117,
+    1.670476,
+    1.94086,
+    2.375868,
+    2.777006,
+    3.012798,
+    3.55281,
+    3.869512,
+    4.346236,
+    4.603953,
+    4.721327,
+    5.293485,
+    5.556911,
+    5.720802,
+    5.98732,
+    6.413631,
+    6.762181,
+    6.889491,
+    7.198792,
+    7.757758,
+    8.04656,
+    8.210287,
+    8.670129,
+    8.842281,
+    9.009167,
+    9.443087,
+    9.943679,
+    10.0119,
+    10.444669,
+    10.792359,
+    11.266893,
+    11.323883,
+    11.785121,
+    12.095698,
+    12.370799,
+    12.675063,
+    12.763958,
+    13.366399,
+    13.447374,
+    13.879384,
+    14.080429,
+    14.701077,
+    14.75876,
+    15.241904,
+    15.931057,
+    16.26866,
+    16.47531,
+    16.680529,
+    17.517133,
+    17.727804,
+    17.964113,
+    18.11642
+  ],
+  "displacementU": 78.69234479723751,
+  "video": {
+    "file": "survey.webm",
+    "sha256": "6a563bccc17e8836ca2790968fdb8e5e9d2b326cae2d5f1614a1bb8408e303a0",
+    "sourceFrames": 56,
+    "viewport": [
+      896,
+      504
+    ],
+    "startPhase": 0.26,
+    "endThreshold": 0.67,
+    "duration": 18.16,
+    "encoded": "native uninterrupted browser compositor samples; wall time; no interpolation or cuts"
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "phase": 8,
+    "camera": [
+      1010.80999,
+      50.779563,
+      -2530.437075,
+      -0.160046,
+      -0.428616,
+      -0.079911,
+      0.8856,
+      40
+    ],
+    "old": {
+      "file": "stock-8.png",
+      "sha256": "e1c5aa01d04e10c2d6743a985ec1cdb01a0454179f7044efe9134a277f5cdba9"
+    },
+    "new": {
+      "file": "01-high.png",
+      "sha256": "f5443e61f301145650eb6c6a33c07b66650e51f0e2aad2794cc98859ee432ee9"
+    },
+    "stockExplore": "ce10b4315f177e741de08c1e115b8aadd39af9d51bb410603124e4543d0c7d65",
+    "newExplore": "a5c4b70b007c4f4eaa90330fdc66a3bba5a3d059e5cae3c39ba74ccc292c26b8",
+    "epoch": "orbital simulation frozen and system reloaded before real catalog selection"
+  },
+  {
+    "phase": 32,
+    "camera": [
+      1045.7457,
+      44.397967,
+      -2544.389989,
+      -0.227316,
+      -0.393683,
+      -0.103322,
+      0.884684,
+      40
+    ],
+    "old": {
+      "file": "stock-32.png",
+      "sha256": "ee1b4c70d2346350dbe03122d009a08da65740ed1c0231ab71615a4c72a3d862"
+    },
+    "new": {
+      "file": "02-high.png",
+      "sha256": "e94602505908fab26b61af845ed13182391e796e2f3b643d38da7a06d6e7631c"
+    },
+    "stockExplore": "ce10b4315f177e741de08c1e115b8aadd39af9d51bb410603124e4543d0c7d65",
+    "newExplore": "a5c4b70b007c4f4eaa90330fdc66a3bba5a3d059e5cae3c39ba74ccc292c26b8",
+    "epoch": "orbital simulation frozen and system reloaded before real catalog selection"
+  },
+  {
+    "phase": 59,
+    "camera": [
+      1063.831735,
+      37.901885,
+      -2551.188292,
+      -0.316206,
+      -0.296593,
+      -0.106014,
+      0.894878,
+      40
+    ],
+    "old": {
+      "file": "stock-59.png",
+      "sha256": "ba3cc94da2cc3785b3d4b8c8b338e6e6c6c3fa2fb23fa9fe018a5ccab2b6e3ae"
+    },
+    "new": {
+      "file": "03-high.png",
+      "sha256": "a7a06c80d41b15b1786bce62f53e7212c65cf6c1b8cd9e0c285f0a83c46f0c69"
+    },
+    "stockExplore": "ce10b4315f177e741de08c1e115b8aadd39af9d51bb410603124e4543d0c7d65",
+    "newExplore": "a5c4b70b007c4f4eaa90330fdc66a3bba5a3d059e5cae3c39ba74ccc292c26b8",
+    "epoch": "orbital simulation frozen and system reloaded before real catalog selection"
+  }
+]
