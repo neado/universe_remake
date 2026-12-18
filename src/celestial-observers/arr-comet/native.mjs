@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {nucleus,emission} from './sources.mjs';
 import {fragments,point} from './flow.mjs';
 export const target=Object.freeze({id:'arr-comet',system:'arrakis-dune',route:'deep-approach:arr-comet'});
 export const ages=Object.freeze([1,1.72]);
@@ -53,11 +54,13 @@ export function createNativeEffect({body,id,systemId,route,radius}={}){
  const [core,coma,ion,dust]=body.children;
  if(core?.geometry?.type!=='IcosahedronGeometry'||coma?.geometry?.type!=='PlaneGeometry'||ion?.geometry?.type!=='CylinderGeometry'||dust?.geometry?.type!=='CylinderGeometry')return null;
  const old=coma.visible,scale=core.scale.clone();core.scale.multiplyScalar(1.67);
- const group=new T.Group(),shells=[ribbon(0),ribbon(1)],cloud=particulate();group.add(...shells,cloud);body.add(group);coma.visible=false;
+ const oldGeo=core.geometry,oldMat=core.material,oldTails=[ion.visible,dust.visible],stone=nucleus(core,radius);
+ core.geometry=stone.g;core.material=stone.mat;ion.visible=dust.visible=false;const feed=emission(core,ion,dust,radius);
+ const group=new T.Group(),shells=[ribbon(0),ribbon(1)],cloud=particulate();group.add(...shells,cloud,feed.obj);body.add(group);coma.visible=false;
  cloud.renderOrder=7;group.name='Arrakis: vent lobe and open fronts';let mode=0,closed=false;
  function getReadout(){if(closed)return null;return {mode,id,age:ages[mode],outerFront:shells[1].scale.x,innerFront:shells[0].scale.x,outerColumn:shells[1].material.uniforms.column.value,grains:cloud.geometry.attributes.position.count,openStrips:2*fragments.length,label:'沙海冰彗 · '+(mode?'B 晚期扩展':'A 初期喷发')+' · 外锋尺度 '+(shells[1].scale.x/radius).toFixed(2)+' R · 虚构模型'};}
- function setMode(i){if(closed||!Number.isInteger(i)||i<0||i>=ages.length)return null;mode=i;const t=ages[i];shells.forEach((m,j)=>{m.scale.setScalar(fronts[j]*radius*t);m.material.uniforms.column.value=[.93,1.21][j]/(t*t);});cloud.scale.setScalar(radius*t);cloud.material.uniforms.brightness.value=.95/(t*t);return getReadout();}
- function dispose(){if(closed)return;closed=true;group.removeFromParent();if(coma.parent===body)coma.visible=old;if(core.parent===body)core.scale.copy(scale);
+ function setMode(i){if(closed||!Number.isInteger(i)||i<0||i>=ages.length)return null;mode=i;const t=ages[i];feed.uniforms.age.value=t;feed.sync();shells.forEach((m,j)=>{m.scale.setScalar(fronts[j]*radius*t);m.material.uniforms.column.value=[.93,1.21][j]/(t*t);});cloud.scale.setScalar(radius*t);cloud.material.uniforms.brightness.value=.95/(t*t);return getReadout();}
+ function dispose(){if(closed)return;closed=true;group.removeFromParent();if(coma.parent===body)coma.visible=old;if(core.parent===body){core.scale.copy(scale);core.geometry=oldGeo;core.material=oldMat;}stone.g.dispose();stone.mat.dispose();ion.visible=oldTails[0];dust.visible=oldTails[1];
  for(const o of group.children){o.geometry.dispose();o.material.dispose();}live.delete(body);}
- const api={toggle:()=>setMode(1-mode),resetDefault:()=>setMode(0),setComparison:on=>setMode(on?1:0),setMode,getReadout,update(){},dispose};live.set(body,api);setMode(0);return api;
+ const api={toggle:()=>setMode(1-mode),resetDefault:()=>setMode(0),setComparison:on=>setMode(on?1:0),setMode,getReadout,update:feed.sync,dispose};live.set(body,api);setMode(0);return api;
 }

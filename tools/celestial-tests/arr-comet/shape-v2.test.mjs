@@ -23,3 +23,9 @@ test('live camera tracks moving nucleus without inside-out approach; no neighbor
  let prev;for(let k=0;k<=180;k++){const pose=arrival(spec,k/180,ctx);assert(pose.camWorld.distanceTo(mesh.position)>4*5.5);assert(pose.lookWorld.distanceTo(mesh.position)<.75*5.5);if(prev)assert(pose.camWorld.distanceTo(prev)<1.3);prev=pose.camWorld;}
  assert.equal(arrival({...spec,id:'ori-comet'},.5,ctx),null);
 });
+test('vent roots track core surface rotation while anti-solar tails and front targets remain body-local',()=>{
+ const b=new T.Group();for(const g of [new T.IcosahedronGeometry(2,3),new T.PlaneGeometry(),new T.CylinderGeometry(),new T.CylinderGeometry()])b.add(new T.Mesh(g));const core=b.children[0],geo=core.geometry,mat=core.material;
+ const fx=createNativeEffect({body:b,id:target.id,systemId:target.system,route:target.route,radius:5.5});
+ const stars=b.children[4].children[3],u=stars.material.uniforms,roots=u.roots.value.map(p=>p.clone()),ends=u.ends.value.map(p=>p.clone());assert.equal(roots.length,3);assert(roots.every(p=>p.length()>2.7&&p.length()<3.9));
+ core.rotation.y=.8;fx.update();for(let i=0;i<3;i++){assert(roots[i].clone().applyQuaternion(core.quaternion).distanceTo(u.roots.value[i])<1e-5);assert(ends[i].equals(u.ends.value[i]));}fx.toggle();assert.equal(u.age.value,1.72);fx.dispose();assert.equal(core.geometry,geo);assert.equal(core.material,mat);assert(b.children[2].visible&&b.children[3].visible);
+});
