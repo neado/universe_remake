@@ -293,7 +293,7 @@
     "durationSeconds": 70.93813705444336,
     "clip": {
       "file": "flight/flight.mp4",
-      "sha256": "c3d7b154b6ebfa4d5dbd05749f05eea7906d3e011eb9bd6d455cdf3b8eaae246"
+      "sha256": "18261ac614dcf0f55fcc4f1d31d244c3c63b9c05bc1b9629eeeff79b8acd2d7f"
     },
     "frameLog": {
       "file": "flight/sequence.json",

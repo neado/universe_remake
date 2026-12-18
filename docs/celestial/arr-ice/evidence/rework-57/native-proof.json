@@ -23,7 +23,7 @@
       "focus": "实景观测打开聚焦比较键；Esc 或返回飞行按钮均使 explore-canvas 恢复焦点。",
       "report": {
         "file": "trial.json",
-        "sha256": "b6a7537a32f9a01ae36db639a257ffcc4d3c4548a164768ed9c2556b825fb72e"
+        "sha256": "afb04b5cc4251cfec2ab238a5708df3bd2b00dabae7df0b308fbd611e64f28d3"
       },
       "change": {
         "channel": "main-renderer",

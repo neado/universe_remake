@@ -49,6 +49,7 @@ dump(fn,dict(legacySource='4d76194e780638417d24f89450a3d2c64052af69cb68995ba3469
 report['artReview']=ref(fn);dump(out/'trial.json',report)
 route=next(iter(m['routes']));mr=m['routes'][route]
 mr['entry']='Explore 星图选择远轨冰原后，默认即挂载新巡飞地形；无需 G。G 仅打开对照控件。';mr['neighbor']='arr-desert 没有本目标专属 HUD；再经星图返回 arr-ice，默认裸露。';mr['focus']='实景观测打开聚焦比较键；Esc 或返回飞行按钮均使 explore-canvas 恢复焦点。';mr['report']=ref(out/'trial.json')
+m['frames']=[f for f in m['frames'] if f['file']!='default-entry.png']
 m['frames'].insert(0,dict(**ref(out/'default-entry.png'),origin='game-capture',captureScope='viewport',viewport=[1280,800],route=route,build=m['build'],caption='正常星图进场，未按 G 已绘制新默认裸露断裂地表'))
 dump(out/'native-proof.json',m)
 print('Old/new cameras and ROIs:',[(v['phase'],v['orientationAndFovMaxDelta'],v['rgbMAE']) for v in pairs]);print('Performance:',legacy,revised)

@@ -25,6 +25,6 @@ try {
  await cdp.send('Page.stopScreencast');await Promise.all(writes);assert(rows.length>=15);assert(Number(trace.at(-1)[1])>.89);
  const f=rows.flatMap((row,i)=>["file 'img"+i+".jpg'",'duration '+(i+1<rows.length?Math.max(.001,rows[i+1].t-row.t):.1)]);
  await writeFile(folder+'/frames.txt',f.join('\n')+'\n');await writeFile(folder+'/sequence.json',JSON.stringify({format:'CDP composited viewport; timestamp seconds, monotone game phase, actual ship world position',rows,trace},null,1));
- const enc=spawnSync('ffmpeg',['-loglevel','error','-y','-f','concat','-safe','0','-i','frames.txt','-vf','scale=trunc(iw/2)*2:trunc(ih/2)*2','-c:v','libx264','-threads','1','-crf','24','-pix_fmt','yuv420p','-movflags','+faststart','flight.mp4'],{cwd:folder,stdio:'inherit'});assert.equal(enc.status,0);
+ const enc=spawnSync('ffmpeg',['-loglevel','error','-y','-f','concat','-safe','0','-i','frames.txt','-vf','scale=trunc(iw/2)*2:trunc(ih/2)*2','-c:v','libx264','-threads','1','-bf','0','-fps_mode','vfr','-crf','24','-pix_fmt','yuv420p','-movflags','+faststart','flight.mp4'],{cwd:folder,stdio:'inherit'});assert.equal(enc.status,0);
  console.log(JSON.stringify({frames:rows.length,elapsed:rows.at(-1).t-rows[0].t,from:trace[0][1],to:trace.at(-1)[1]}));
 } finally {await browser.close();}
