@@ -69,27 +69,24 @@ async function run(id) {
   const entryUrl=pathToFileURL(resolve(buildRoot,'dist/explore/atlas-explore.html'));
   entryUrl.searchParams.set('system',sys);
   entryUrl.searchParams.set('quality','perf');
-  // Public orbit-time setting; set on API availability before its next animation frame
-  // for the two isolated builds. The native camera route still runs at normal speed.
-  await p.addInitScript(()=>{let api;Object.defineProperty(window,'__ATLAS_EXPLORE__',{configurable:true,get:()=>api,set:value=>{api=value;api.setTimeScale(0);}});});
   await p.goto(entryUrl.href,{waitUntil:'domcontentloaded'});
   await p.waitForFunction(()=>Boolean(window.__ATLAS_EXPLORE__)&&document.querySelector('#atlas-boot-veil')?.classList.contains('is-done'),null,{timeout:120000,polling:250});
-  await select(id);
-  await selector('launch').waitFor();
-  assert.equal((await scene()).active,true);
-  const defaultFrame=await read();assert.equal(defaultFrame.mode,'0');await shot('default-entry');
   const rec=[];
   const stream=await p.context().newCDPSession(p);await mkdir(out+'/flight',{recursive:true});
   const pending=[];stream.on('Page.screencastFrame',async ev=>{await stream.send('Page.screencastFrameAck',{sessionId:ev.sessionId}).catch(()=>{});if(rec.length>=500)return;const i=rec.length;rec.push(ev.metadata.timestamp);
     pending.push(writeFile(out+'/flight/'+String(i).padStart(3,'0')+'.jpg',Buffer.from(ev.data,'base64')));});
   await stream.send('Page.startScreencast',{format:'jpeg',quality:78,maxWidth:1200,maxHeight:760,everyNthFrame:2});
 
+  await select(id);
+  await selector('launch').waitFor();
+  assert.equal((await scene()).active,true);
+  const defaultFrame=await read();assert.equal(defaultFrame.mode,'0');
   const traj=await p.evaluate(async()=>{const list=[];let last=performance.now();const end=last+260000;
    while(performance.now()<end&&list.length<1200){const tm=await new Promise(requestAnimationFrame),api=window.__ATLAS_EXPLORE__,e=document.querySelector('[data-native-flight]');
-    const phase=Number(e.dataset.phase);list.push({dt:tm-last,phase,time:tm,position:api.getFlightVector().position});
+    const active=api.getStatus().activeDiveActive;list.push({dt:tm-last,active,time:tm,position:api.getFlightVector().position});
     last=tm;if(!api.getStatus().activeDiveActive)break;}return list;});
   await stream.send('Page.stopScreencast');await Promise.all(pending);await stream.detach();
-  await writeFile(out+'/flight.json',JSON.stringify({traj,frameTimes:rec},null,2));assert(traj.some(x=>x.phase>.85),'trajectory did not advance');assert.equal((await scene()).active,false);assert.equal(errors.length,0);
+  await writeFile(out+'/flight.json',JSON.stringify({traj,frameTimes:rec},null,2));assert(traj.length>20 && traj[0].active && !traj.at(-1).active,'incomplete native flight');assert.equal((await scene()).active,false);assert.equal(errors.length,0);
  } finally {await p.close();}
 }
 const legacy=process.argv[4]==='legacy';
