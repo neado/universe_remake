@@ -1,0 +1,13 @@
+✔ registered identity only; ownership, real depth-tested transfer, re-entry and cleanup (689.286718ms)
+✔ transfer and density: unit-column reference, longer paths, deterministic bounded heterogeneous sphere (2.599868ms)
+✔ continuous eye-wall flyby, clear surface and 0 jumps across 101 phase marks (1.126875ms)
+✔ half-radius survey crosses a real oblique wall with ship and deck clearance, not a zoom (0.92271ms)
+✔ eyewall has transparent azimuthal sectors, variable crest height, exposed but textured lower deck (133.23164ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 943.296427

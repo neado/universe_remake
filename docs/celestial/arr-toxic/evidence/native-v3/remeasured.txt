@@ -1,0 +1,4 @@
+8%: Y' 155.698 → 93.591; RGB MAE 53.545; 9180/9180 pixels exceed 8
+28%: Y' 125.573 → 80.683; RGB MAE 38.767; 9177/9180 pixels exceed 8
+53%: Y' 130.650 → 70.460; RGB MAE 51.428; 9176/9180 pixels exceed 8
+76%: Y' 147.093 → 85.240; RGB MAE 52.476; 9180/9180 pixels exceed 8

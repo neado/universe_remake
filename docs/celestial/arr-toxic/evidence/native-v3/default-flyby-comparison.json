@@ -1,0 +1,71 @@
+{
+  "method": "Nearest recorded native video frame, not interpolated. Phase fitted from measured camera in body radii to its corresponding V2/V3 route. Frame-to-telemetry time uncertainty limited by recorder sampling and its start latency; see offsets. Exact comparisons use held PNGs.",
+  "rows": [
+    {
+      "version": 2,
+      "targetPhase": 0.28,
+      "nearestRoutePhase": 0.278,
+      "cameraFitDistanceInRadii": 0.0015250321675242047,
+      "eyeAngleDeg": 26.798960647792473,
+      "actualRecordedFrameIndex": 26,
+      "framePresentationSec": 8.018,
+      "telemetrySec": 8.111699999999953,
+      "frameOffsetSec": -0.09369999999995215
+    },
+    {
+      "version": 2,
+      "targetPhase": 0.53,
+      "nearestRoutePhase": 0.532,
+      "cameraFitDistanceInRadii": 0.0015219631692040838,
+      "eyeAngleDeg": 5.844835237669686,
+      "actualRecordedFrameIndex": 61,
+      "framePresentationSec": 24.122,
+      "telemetrySec": 24.21429999999993,
+      "frameOffsetSec": -0.09229999999993055
+    },
+    {
+      "version": 2,
+      "targetPhase": 0.76,
+      "nearestRoutePhase": 0.757,
+      "cameraFitDistanceInRadii": 0.003054382362855954,
+      "eyeAngleDeg": 23.829560237217574,
+      "actualRecordedFrameIndex": 91,
+      "framePresentationSec": 35.09,
+      "telemetrySec": 35.183,
+      "frameOffsetSec": -0.09299999999999642
+    },
+    {
+      "version": 3,
+      "targetPhase": 0.28,
+      "nearestRoutePhase": 0.28,
+      "cameraFitDistanceInRadii": 0.0009403066043357264,
+      "eyeAngleDeg": 20.85600819939966,
+      "actualRecordedFrameIndex": 25,
+      "framePresentationSec": 12.562,
+      "telemetrySec": 12.4355,
+      "frameOffsetSec": 0.12650000000000006
+    },
+    {
+      "version": 3,
+      "targetPhase": 0.53,
+      "nearestRoutePhase": 0.53,
+      "cameraFitDistanceInRadii": 0.00041342351650355255,
+      "eyeAngleDeg": 62.34039149288257,
+      "actualRecordedFrameIndex": 59,
+      "framePresentationSec": 26.606,
+      "telemetrySec": 26.444600000000033,
+      "frameOffsetSec": 0.16139999999996846
+    },
+    {
+      "version": 3,
+      "targetPhase": 0.76,
+      "nearestRoutePhase": 0.762,
+      "cameraFitDistanceInRadii": 0.0022509628408133478,
+      "eyeAngleDeg": 44.9872587634895,
+      "actualRecordedFrameIndex": 90,
+      "framePresentationSec": 38.34,
+      "telemetrySec": 38.12020000000001,
+      "frameOffsetSec": 0.21979999999999222
+    }
+  ]
+}

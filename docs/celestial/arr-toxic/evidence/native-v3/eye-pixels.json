@@ -1,0 +1,97 @@
+{
+  "method": "Recorded local camera and model-view rotation, actual FOV, actual full viewport; project same physical points on 1.024R sphere into both actual band captures. On two local elliptical rings (.025 and .23) take 36 projected 5x5 pixel medians, then median across angles; mask invisible and HUD. Not atmospheric measurements.",
+  "rows": [
+    {
+      "phase": 8,
+      "eyePixelXY": [
+        678.6062297316649,
+        413.77112597382177
+      ],
+      "frames": [
+        {
+          "file": "01-visible.png",
+          "eyeMedianY": 60.7532,
+          "comparisonWallMedianY": 160.35399999999998,
+          "eyeSamples": 36,
+          "comparisonWallSamples": 36
+        },
+        {
+          "file": "02-absorption.png",
+          "eyeMedianY": 44.5908,
+          "comparisonWallMedianY": 87.8441,
+          "eyeSamples": 36,
+          "comparisonWallSamples": 36
+        }
+      ]
+    },
+    {
+      "phase": 28,
+      "eyePixelXY": [
+        527.7962941583784,
+        420.8537495272195
+      ],
+      "frames": [
+        {
+          "file": "03-visible.png",
+          "eyeMedianY": 61.038,
+          "comparisonWallMedianY": 164.5511,
+          "eyeSamples": 36,
+          "comparisonWallSamples": 36
+        },
+        {
+          "file": "04-absorption.png",
+          "eyeMedianY": 44.803399999999996,
+          "comparisonWallMedianY": 94.8441,
+          "eyeSamples": 36,
+          "comparisonWallSamples": 36
+        }
+      ]
+    },
+    {
+      "phase": 53,
+      "eyePixelXY": [
+        531.8243646450603,
+        364.3191016131951
+      ],
+      "frames": [
+        {
+          "file": "05-visible.png",
+          "eyeMedianY": 55.2506,
+          "comparisonWallMedianY": 156.3004,
+          "eyeSamples": 36,
+          "comparisonWallSamples": 36
+        },
+        {
+          "file": "06-absorption.png",
+          "eyeMedianY": 43.803399999999996,
+          "comparisonWallMedianY": 58.4865,
+          "eyeSamples": 36,
+          "comparisonWallSamples": 36
+        }
+      ]
+    },
+    {
+      "phase": 76,
+      "eyePixelXY": [
+        451.2290804098742,
+        385.81275854912144
+      ],
+      "frames": [
+        {
+          "file": "07-visible.png",
+          "eyeMedianY": 59.038,
+          "comparisonWallMedianY": 164.79840000000002,
+          "eyeSamples": 36,
+          "comparisonWallSamples": 36
+        },
+        {
+          "file": "08-absorption.png",
+          "eyeMedianY": 43.803399999999996,
+          "comparisonWallMedianY": 74.1289,
+          "eyeSamples": 36,
+          "comparisonWallSamples": 36
+        }
+      ]
+    }
+  ]
+}

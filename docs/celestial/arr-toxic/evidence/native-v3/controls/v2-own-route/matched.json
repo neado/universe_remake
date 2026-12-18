@@ -1,0 +1,972 @@
+{
+  "method": "Control variant old-native on the same host. old-material uses V3 camera; old-native uses V2 camera.",
+  "pairs": [
+    {
+      "phase": 8,
+      "roi": {
+        "left": 535,
+        "top": 342,
+        "width": 90,
+        "height": 102
+      },
+      "totalPixels": 9180,
+      "maxChannelOver8": 9177,
+      "rgbMAE": 57.029883805374,
+      "Yvisible": 160.65953211329017,
+      "Yabsorption": 92.85171583877991,
+      "A": {
+        "geometry": {
+          "localCameraInRadii": [
+            0.9624206841221177,
+            1.31303739821899,
+            3.807243002009912
+          ],
+          "eyeIncidenceDeg": 34.73224907619129,
+          "exposure": 1,
+          "toneMapping": 4,
+          "renderQuaternion": [
+            0.16235886570880317,
+            -0.11234040385041721,
+            -0.018609050370165237,
+            0.980139242981729
+          ]
+        },
+        "route": "deep-approach:arr-toxic",
+        "held": "true",
+        "pose": [
+          -1959.205755,
+          37.535862,
+          -1463.801933,
+          -0.162359,
+          0.11234,
+          0.018609,
+          0.980139,
+          40
+        ],
+        "phase": 0.08,
+        "read": {
+          "id": "arr-toxic",
+          "mode": 0,
+          "channel": "main-renderer",
+          "wavelengthNm": 550,
+          "coefficient": 0.18,
+          "unitTransmission": 0.835270211411272,
+          "draws": 48,
+          "drawnMode": 0,
+          "label": "模拟 · 琥珀云顶 · 可见光 550 nm ｜ 单位柱透射 83.5%"
+        },
+        "focus": "scrub",
+        "system": "arrakis-dune",
+        "mode": "cruise",
+        "dive": "arr-toxic",
+        "active": true,
+        "focusTag": "INPUT"
+      },
+      "B": {
+        "geometry": {
+          "localCameraInRadii": [
+            0.9624206841221177,
+            1.31303739821899,
+            3.807243002009912
+          ],
+          "eyeIncidenceDeg": 34.73224907619129,
+          "exposure": 1,
+          "toneMapping": 4,
+          "renderQuaternion": [
+            0.16235886570880317,
+            -0.11234040385041721,
+            -0.018609050370165237,
+            0.980139242981729
+          ]
+        },
+        "route": "deep-approach:arr-toxic",
+        "held": "true",
+        "pose": [
+          -1959.205755,
+          37.535862,
+          -1463.801933,
+          -0.162359,
+          0.11234,
+          0.018609,
+          0.980139,
+          40
+        ],
+        "phase": 0.08,
+        "read": {
+          "id": "arr-toxic",
+          "mode": 1,
+          "channel": "main-renderer",
+          "wavelengthNm": 365,
+          "coefficient": 1.72,
+          "unitTransmission": 0.17906614791149322,
+          "draws": 64,
+          "drawnMode": 1,
+          "label": "模拟 · 云顶吸收带 · 365 nm 假彩 ｜ 单位柱透射 17.9% · 暗处低信号"
+        },
+        "focus": "compare",
+        "system": "arrakis-dune",
+        "mode": "cruise",
+        "dive": "arr-toxic",
+        "active": true,
+        "focusTag": "BUTTON"
+      },
+      "frames": [
+        "01-visible.png",
+        "02-absorption.png"
+      ],
+      "restoreMAE": 0
+    },
+    {
+      "phase": 28,
+      "roi": {
+        "left": 535,
+        "top": 342,
+        "width": 90,
+        "height": 102
+      },
+      "totalPixels": 9180,
+      "maxChannelOver8": 9176,
+      "rgbMAE": 40.39651416122005,
+      "Yvisible": 158.3656301089326,
+      "Yabsorption": 111.07425714596928,
+      "A": {
+        "geometry": {
+          "localCameraInRadii": [
+            1.1485760773940468,
+            0.9077261748749608,
+            2.6781821424070458
+          ],
+          "eyeIncidenceDeg": 26.68723853933684,
+          "exposure": 1,
+          "toneMapping": 4,
+          "renderQuaternion": [
+            0.16218652923551108,
+            -0.1681514795929985,
+            -0.028059753843077385,
+            0.9719224556822885
+          ]
+        },
+        "route": "deep-approach:arr-toxic",
+        "held": "true",
+        "pose": [
+          -1956.227269,
+          31.050882,
+          -1481.866907,
+          -0.162187,
+          0.168151,
+          0.02806,
+          0.971922,
+          40
+        ],
+        "phase": 0.28,
+        "read": {
+          "id": "arr-toxic",
+          "mode": 0,
+          "channel": "main-renderer",
+          "wavelengthNm": 550,
+          "coefficient": 0.18,
+          "unitTransmission": 0.835270211411272,
+          "draws": 91,
+          "drawnMode": 0,
+          "label": "模拟 · 琥珀云顶 · 可见光 550 nm ｜ 单位柱透射 83.5%"
+        },
+        "focus": "scrub",
+        "system": "arrakis-dune",
+        "mode": "cruise",
+        "dive": "arr-toxic",
+        "active": true,
+        "focusTag": "INPUT"
+      },
+      "B": {
+        "geometry": {
+          "localCameraInRadii": [
+            1.1485760773940468,
+            0.9077261748749608,
+            2.6781821424070458
+          ],
+          "eyeIncidenceDeg": 26.68723853933684,
+          "exposure": 1,
+          "toneMapping": 4,
+          "renderQuaternion": [
+            0.16218652923551108,
+            -0.1681514795929985,
+            -0.028059753843077385,
+            0.9719224556822885
+          ]
+        },
+        "route": "deep-approach:arr-toxic",
+        "held": "true",
+        "pose": [
+          -1956.227269,
+          31.050882,
+          -1481.866907,
+          -0.162187,
+          0.168151,
+          0.02806,
+          0.971922,
+          40
+        ],
+        "phase": 0.28,
+        "read": {
+          "id": "arr-toxic",
+          "mode": 1,
+          "channel": "main-renderer",
+          "wavelengthNm": 365,
+          "coefficient": 1.72,
+          "unitTransmission": 0.17906614791149322,
+          "draws": 105,
+          "drawnMode": 1,
+          "label": "模拟 · 云顶吸收带 · 365 nm 假彩 ｜ 单位柱透射 17.9% · 暗处低信号"
+        },
+        "focus": "compare",
+        "system": "arrakis-dune",
+        "mode": "cruise",
+        "dive": "arr-toxic",
+        "active": true,
+        "focusTag": "BUTTON"
+      },
+      "frames": [
+        "03-visible.png",
+        "04-absorption.png"
+      ],
+      "restoreMAE": 0
+    },
+    {
+      "phase": 53,
+      "roi": {
+        "left": 535,
+        "top": 342,
+        "width": 90,
+        "height": 102
+      },
+      "totalPixels": 9180,
+      "maxChannelOver8": 9133,
+      "rgbMAE": 32.343827160493824,
+      "Yvisible": 122.90854372548932,
+      "Yabsorption": 83.41339712418403,
+      "A": {
+        "geometry": {
+          "localCameraInRadii": [
+            1.5282229684236042,
+            0.5921508443040391,
+            1.7181496919012949
+          ],
+          "eyeIncidenceDeg": 5.823283958826887,
+          "exposure": 1,
+          "toneMapping": 4,
+          "renderQuaternion": [
+            0.13330799763044038,
+            -0.3881755547804869,
+            -0.05685731831735017,
+            0.9101186525900804
+          ]
+        },
+        "route": "deep-approach:arr-toxic",
+        "held": "true",
+        "pose": [
+          -1950.152919,
+          26.001677,
+          -1497.227426,
+          -0.133308,
+          0.388176,
+          0.056857,
+          0.910119,
+          40
+        ],
+        "phase": 0.53,
+        "read": {
+          "id": "arr-toxic",
+          "mode": 0,
+          "channel": "main-renderer",
+          "wavelengthNm": 550,
+          "coefficient": 0.18,
+          "unitTransmission": 0.835270211411272,
+          "draws": 131,
+          "drawnMode": 0,
+          "label": "模拟 · 琥珀云顶 · 可见光 550 nm ｜ 单位柱透射 83.5%"
+        },
+        "focus": "scrub",
+        "system": "arrakis-dune",
+        "mode": "cruise",
+        "dive": "arr-toxic",
+        "active": true,
+        "focusTag": "INPUT"
+      },
+      "B": {
+        "geometry": {
+          "localCameraInRadii": [
+            1.5282229684236042,
+            0.5921508443040391,
+            1.7181496919012949
+          ],
+          "eyeIncidenceDeg": 5.823283958826887,
+          "exposure": 1,
+          "toneMapping": 4,
+          "renderQuaternion": [
+            0.13330799763044038,
+            -0.3881755547804869,
+            -0.05685731831735017,
+            0.9101186525900804
+          ]
+        },
+        "route": "deep-approach:arr-toxic",
+        "held": "true",
+        "pose": [
+          -1950.152919,
+          26.001677,
+          -1497.227426,
+          -0.133308,
+          0.388176,
+          0.056857,
+          0.910119,
+          40
+        ],
+        "phase": 0.53,
+        "read": {
+          "id": "arr-toxic",
+          "mode": 1,
+          "channel": "main-renderer",
+          "wavelengthNm": 365,
+          "coefficient": 1.72,
+          "unitTransmission": 0.17906614791149322,
+          "draws": 146,
+          "drawnMode": 1,
+          "label": "模拟 · 云顶吸收带 · 365 nm 假彩 ｜ 单位柱透射 17.9% · 暗处低信号"
+        },
+        "focus": "compare",
+        "system": "arrakis-dune",
+        "mode": "cruise",
+        "dive": "arr-toxic",
+        "active": true,
+        "focusTag": "BUTTON"
+      },
+      "frames": [
+        "05-visible.png",
+        "06-absorption.png"
+      ],
+      "restoreMAE": 0
+    },
+    {
+      "phase": 76,
+      "roi": {
+        "left": 535,
+        "top": 342,
+        "width": 90,
+        "height": 102
+      },
+      "totalPixels": 9180,
+      "maxChannelOver8": 9180,
+      "rgbMAE": 39.924110384894696,
+      "Yvisible": 158.70756220043526,
+      "Yabsorption": 111.20543771241697,
+      "A": {
+        "geometry": {
+          "localCameraInRadii": [
+            2.721175080749053,
+            0.6503533656145943,
+            1.712965627014368
+          ],
+          "eyeIncidenceDeg": 24.039870735307577,
+          "exposure": 1,
+          "toneMapping": 4,
+          "renderQuaternion": [
+            0.08360251786813419,
+            -0.5187011502087364,
+            -0.051057870621752696,
+            0.8493249258239244
+          ]
+        },
+        "route": "deep-approach:arr-toxic",
+        "held": "true",
+        "pose": [
+          -1931.065685,
+          26.932918,
+          -1497.310371,
+          -0.083603,
+          0.518701,
+          0.051058,
+          0.849325,
+          40
+        ],
+        "phase": 0.76,
+        "read": {
+          "id": "arr-toxic",
+          "mode": 0,
+          "channel": "main-renderer",
+          "wavelengthNm": 550,
+          "coefficient": 0.18,
+          "unitTransmission": 0.835270211411272,
+          "draws": 176,
+          "drawnMode": 0,
+          "label": "模拟 · 琥珀云顶 · 可见光 550 nm ｜ 单位柱透射 83.5%"
+        },
+        "focus": "scrub",
+        "system": "arrakis-dune",
+        "mode": "cruise",
+        "dive": "arr-toxic",
+        "active": true,
+        "focusTag": "INPUT"
+      },
+      "B": {
+        "geometry": {
+          "localCameraInRadii": [
+            2.721175080749053,
+            0.6503533656145943,
+            1.712965627014368
+          ],
+          "eyeIncidenceDeg": 24.039870735307577,
+          "exposure": 1,
+          "toneMapping": 4,
+          "renderQuaternion": [
+            0.08360251786813419,
+            -0.5187011502087364,
+            -0.051057870621752696,
+            0.8493249258239244
+          ]
+        },
+        "route": "deep-approach:arr-toxic",
+        "held": "true",
+        "pose": [
+          -1931.065685,
+          26.932918,
+          -1497.310371,
+          -0.083603,
+          0.518701,
+          0.051058,
+          0.849325,
+          40
+        ],
+        "phase": 0.76,
+        "read": {
+          "id": "arr-toxic",
+          "mode": 1,
+          "channel": "main-renderer",
+          "wavelengthNm": 365,
+          "coefficient": 1.72,
+          "unitTransmission": 0.17906614791149322,
+          "draws": 191,
+          "drawnMode": 1,
+          "label": "模拟 · 云顶吸收带 · 365 nm 假彩 ｜ 单位柱透射 17.9% · 暗处低信号"
+        },
+        "focus": "compare",
+        "system": "arrakis-dune",
+        "mode": "cruise",
+        "dive": "arr-toxic",
+        "active": true,
+        "focusTag": "BUTTON"
+      },
+      "frames": [
+        "07-visible.png",
+        "08-absorption.png"
+      ],
+      "restoreMAE": 0
+    }
+  ],
+  "frames": [
+    {
+      "file": "00-default-entry.png",
+      "caption": "导览抵近：未按 G 的原生默认云层",
+      "sha256": "bad224a1d031fb4e6399b5cd7ace033a837ccc81b39f36ca08b5f1a849b1dbb5",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "5403088898a3caa748dd451b4a9d7a54ecba7ed26ae5d32a26e4df8d53ca3eda"
+    },
+    {
+      "file": "09-oblique-default.png",
+      "caption": "中段真实斜掠：未按 G，露出低层与高云侧壁",
+      "sha256": "7d5867b921063c6edb6c7278a62d94448dae376e8e0f4b6633cf4a93bbed2a24",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "5403088898a3caa748dd451b4a9d7a54ecba7ed26ae5d32a26e4df8d53ca3eda"
+    },
+    {
+      "file": "01-visible.png",
+      "caption": "远景断云与下层流带 · 8% 巡飞机位，550 nm 可见云顶",
+      "sha256": "46da01a7a68b74de3398b4156cd1e3af979715b7f3b52ef386918c5a934e1ca7",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "5403088898a3caa748dd451b4a9d7a54ecba7ed26ae5d32a26e4df8d53ca3eda"
+    },
+    {
+      "file": "02-absorption.png",
+      "caption": "远景断云与下层流带 · 同机位 365 nm 模拟吸收带",
+      "sha256": "b81bd3a9cf6d4427f987ad35ff6e45be7b128ff8529f369a65401106ea570d34",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "5403088898a3caa748dd451b4a9d7a54ecba7ed26ae5d32a26e4df8d53ca3eda"
+    },
+    {
+      "file": "03-visible.png",
+      "caption": "中段：云弧渗漏区 · 28% 巡飞机位，550 nm 可见云顶",
+      "sha256": "6f6d80a41606cd779be1cdc6ee76e39d629215e1d849dfadf96dbd54d690097e",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "5403088898a3caa748dd451b4a9d7a54ecba7ed26ae5d32a26e4df8d53ca3eda"
+    },
+    {
+      "file": "04-absorption.png",
+      "caption": "中段：云弧渗漏区 · 同机位 365 nm 模拟吸收带",
+      "sha256": "5e0cb30d6ba92b90f0ab9604cf4e421d1b937259de5e55a15f61634062392594",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "5403088898a3caa748dd451b4a9d7a54ecba7ed26ae5d32a26e4df8d53ca3eda"
+    },
+    {
+      "file": "05-visible.png",
+      "caption": "侧掠云壁与透空裂口 · 53% 巡飞机位，550 nm 可见云顶",
+      "sha256": "ec405a7bef1631978fab8a17b41e99eccf8ffd621c80a5babaf2e9eaeeedde18",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "5403088898a3caa748dd451b4a9d7a54ecba7ed26ae5d32a26e4df8d53ca3eda"
+    },
+    {
+      "file": "06-absorption.png",
+      "caption": "侧掠云壁与透空裂口 · 同机位 365 nm 模拟吸收带",
+      "sha256": "8c4ae5e34306ab274d0c5b9d68fbaa6d0db074854f7ff4b885a8c4dcda163833",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "5403088898a3caa748dd451b4a9d7a54ecba7ed26ae5d32a26e4df8d53ca3eda"
+    },
+    {
+      "file": "07-visible.png",
+      "caption": "出场：高低云分离 · 76% 巡飞机位，550 nm 可见云顶",
+      "sha256": "c376c7f07ccea66316c73b235dc95e212825ee97704e20e8bb29de86ca4cda8b",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "5403088898a3caa748dd451b4a9d7a54ecba7ed26ae5d32a26e4df8d53ca3eda"
+    },
+    {
+      "file": "08-absorption.png",
+      "caption": "出场：高低云分离 · 同机位 365 nm 模拟吸收带",
+      "sha256": "bcd2e4714d0460e45815b8ae33bdfdc5752ec845053f7ce98001196ddd8db34d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1152,
+        760
+      ],
+      "route": "deep-approach:arr-toxic",
+      "build": "5403088898a3caa748dd451b4a9d7a54ecba7ed26ae5d32a26e4df8d53ca3eda"
+    }
+  ],
+  "defaultEntry": {
+    "geometry": {
+      "localCameraInRadii": [
+        0.9417851188012054,
+        1.3779286855782897,
+        3.9866262608896577
+      ],
+      "eyeIncidenceDeg": 35.366335262890544,
+      "exposure": 1,
+      "toneMapping": 4,
+      "renderQuaternion": [
+        0.16202540314846844,
+        -0.10760460730718195,
+        -0.01777704726493689,
+        0.9807410431971243
+      ]
+    },
+    "route": "deep-approach:arr-toxic",
+    "pose": null,
+    "phase": null,
+    "read": {
+      "id": "arr-toxic",
+      "mode": 0,
+      "channel": "main-renderer",
+      "wavelengthNm": 550,
+      "coefficient": 0.18,
+      "unitTransmission": 0.835270211411272,
+      "draws": 1,
+      "drawnMode": 0,
+      "label": "模拟 · 琥珀云顶 · 可见光 550 nm ｜ 单位柱透射 83.5%"
+    },
+    "focus": "explore-canvas",
+    "system": "arrakis-dune",
+    "mode": "cruise",
+    "dive": "arr-toxic",
+    "active": true,
+    "focusTag": "CANVAS"
+  },
+  "flight": {
+    "samples": [
+      {
+        "phase": 0.0675,
+        "pos": [
+          -1988.393448987115,
+          29.95250897305042,
+          -1430.838868671009
+        ]
+      },
+      {
+        "phase": 0.075,
+        "pos": [
+          -1987.73532442681,
+          29.7914727648826,
+          -1432.2487915793845
+        ]
+      },
+      {
+        "phase": 0.0825,
+        "pos": [
+          -1987.069642169658,
+          29.620066661327325,
+          -1433.6853461394041
+        ]
+      },
+      {
+        "phase": 0.09,
+        "pos": [
+          -1986.3968599641296,
+          29.43891799082096,
+          -1435.1468773182946
+        ]
+      },
+      {
+        "phase": 0.0975,
+        "pos": [
+          -1985.717463405075,
+          29.248630502787936,
+          -1436.6318076991631
+        ]
+      },
+      {
+        "phase": 0.105,
+        "pos": [
+          -1985.0319574494958,
+          29.049790255844954,
+          -1438.138618069743
+        ]
+      },
+      {
+        "phase": 0.1125,
+        "pos": [
+          -1984.3408592125445,
+          28.842969778030795,
+          -1439.6658331331478
+        ]
+      },
+      {
+        "phase": 0.12,
+        "pos": [
+          -1983.644691693004,
+          28.62873101746325,
+          -1441.2120108249262
+        ]
+      },
+      {
+        "phase": 0.1275,
+        "pos": [
+          -1982.9439781997232,
+          28.407627423524207,
+          -1442.7757342454163
+        ]
+      },
+      {
+        "phase": 0.135,
+        "pos": [
+          -1982.2392373261487,
+          28.180205389035006,
+          -1444.3556055388694
+        ]
+      },
+      {
+        "phase": 0.1425,
+        "pos": [
+          -1981.5309783686412,
+          27.947005214071062,
+          -1445.9502412559577
+        ]
+      },
+      {
+        "phase": 0.15,
+        "pos": [
+          -1980.8196971163122,
+          27.708561706256635,
+          -1447.5582688707398
+        ]
+      },
+      {
+        "phase": 0.1575,
+        "pos": [
+          -1980.1058719617472,
+          27.46540450152829,
+          -1449.178324213582
+        ]
+      },
+      {
+        "phase": 0.165,
+        "pos": [
+          -1979.389960296995,
+          27.21805816809432,
+          -1450.8090496437478
+        ]
+      },
+      {
+        "phase": 0.1725,
+        "pos": [
+          -1978.6723951696565,
+          26.96704214136883,
+          -1452.4490928290584
+        ]
+      },
+      {
+        "phase": 0.18,
+        "pos": [
+          -1977.9535821813768,
+          26.71287052695444,
+          -1454.0971060312759
+        ]
+      },
+      {
+        "phase": 0.1875,
+        "pos": [
+          -1977.2338966163593,
+          26.45605180095965,
+          -1455.751745818654
+        ]
+      },
+      {
+        "phase": 0.195,
+        "pos": [
+          -1976.5136807913213,
+          26.19708843118544,
+          -1457.411673143995
+        ]
+      },
+      {
+        "phase": 0.2025,
+        "pos": [
+          -1975.7932416210283,
+          25.93647643841047,
+          -1459.0755537393575
+        ]
+      },
+      {
+        "phase": 0.21,
+        "pos": [
+          -1975.0728483954617,
+          25.674704913739586,
+          -1460.742058788468
+        ]
+      },
+      {
+        "phase": 0.2175,
+        "pos": [
+          -1974.3527307659583,
+          25.41225550547203,
+          -1462.4098658457774
+        ]
+      },
+      {
+        "phase": 0.225,
+        "pos": [
+          -1973.6330769385668,
+          25.14960188699223,
+          -1464.0776599775809
+        ]
+      },
+      {
+        "phase": 0.2325,
+        "pos": [
+          -1972.914032073399,
+          24.887209215639302,
+          -1465.7441351061418
+        ]
+      },
+      {
+        "phase": 0.24,
+        "pos": [
+          -1972.195696889112,
+          24.62553359126246,
+          -1467.407995542657
+        ]
+      },
+      {
+        "phase": 0.2475,
+        "pos": [
+          -1971.4781264718715,
+          24.365021522134064,
+          -1469.0679576994244
+        ]
+      },
+      {
+        "phase": 0.255,
+        "pos": [
+          -1970.7613292883284,
+          24.106109405002663,
+          -1470.722751975918
+        ]
+      },
+      {
+        "phase": 0.2625,
+        "pos": [
+          -1970.045266402363,
+          23.849223025271897,
+          -1472.3711248177074
+        ]
+      },
+      {
+        "phase": 0.27,
+        "pos": [
+          -1969.3298508957155,
+          23.59477708253649,
+          -1474.011840951448
+        ]
+      },
+      {
+        "phase": 0.2775,
+        "pos": [
+          -1968.6149474932163,
+          23.34317474595393,
+          -1475.6436858034199
+        ]
+      },
+      {
+        "phase": 0.285,
+        "pos": [
+          -1967.9003723942405,
+          23.09480724313561,
+          -1477.2654681133552
+        ]
+      },
+      {
+        "phase": 0.2925,
+        "pos": [
+          -1967.1858933133947,
+          22.850053485366466,
+          -1478.8760227593916
+        ]
+      },
+      {
+        "phase": 0.3,
+        "pos": [
+          -1966.4712297353142,
+          22.60927973096667,
+          -1480.4742138137462
+        ]
+      },
+      {
+        "phase": 0.3075,
+        "pos": [
+          -1965.756053391048,
+          22.37283928745473,
+          -1482.0589378518625
+        ]
+      },
+      {
+        "phase": 0.315,
+        "pos": [
+          -1965.0399889667294,
+          22.14107225182338,
+          -1483.629127539851
+        ]
+      },
+      {
+        "phase": 0.3225,
+        "pos": [
+          -1964.3226150592977,
+          21.91430528666441,
+          -1485.1837555255993
+        ]
+      },
+      {
+        "phase": 0.33,
+        "pos": [
+          -1963.603465398763,
+          21.692851428058173,
+          -1486.7218386572213
+        ]
+      }
+    ],
+    "intervalsMs": [
+      287.5,
+      269.4000000000233,
+      312.19999999995343,
+      269.0999999999767,
+      263.80000000004657,
+      259.80000000004657,
+      270.89999999990687,
+      273.20000000006985,
+      271.19999999995343,
+      285.5999999999767,
+      260.10000000009313,
+      270.79999999993015,
+      262.4000000000233,
+      266.4000000000233,
+      267.5,
+      279.19999999995343,
+      243.20000000006985,
+      278.19999999995343,
+      283.0999999999767,
+      270.0999999999767,
+      281.5,
+      360.60000000009313,
+      302.79999999993015,
+      286.20000000006985,
+      330,
+      324,
+      300.39999999990687,
+      308.60000000009313,
+      299,
+      304.19999999995343,
+      355.0999999999767,
+      317.5,
+      323.9000000000233,
+      329.9000000000233,
+      311.69999999995343
+    ],
+    "medianMs": 283.0999999999767,
+    "p90Ms": 329.9000000000233,
+    "renderer": "ANGLE SwiftShader",
+    "viewport": [
+      1152,
+      760
+    ],
+    "dpr": 1
+  }
+}

@@ -1,0 +1,475 @@
+{
+  "rows": [
+    {
+      "phase": 8,
+      "matchedCameraMaxCoordErrorInRadii": 2.5979218776228663e-14,
+      "matchedRenderQuaternionMaxError": 2.7755575615628914e-17,
+      "matchedFovError": 0,
+      "roi": {
+        "left": 535,
+        "top": 342,
+        "width": 90,
+        "height": 102
+      },
+      "matchedMaterialChangeRGBmae": 35.8202614379085,
+      "variants": {
+        "V2 default route": {
+          "nativePose": [
+            -1959.205755,
+            37.535862,
+            -1463.801933,
+            -0.162359,
+            0.11234,
+            0.018609,
+            0.980139,
+            40
+          ],
+          "drawMeasure": {
+            "localCameraInRadii": [
+              0.9624206841221177,
+              1.31303739821899,
+              3.807243002009912
+            ],
+            "eyeIncidenceDeg": 34.73224907619129,
+            "exposure": 1,
+            "toneMapping": 4,
+            "renderQuaternion": [
+              0.16235886570880317,
+              -0.11234040385041721,
+              -0.018609050370165237,
+              0.980139242981729
+            ]
+          },
+          "files": {
+            "01-visible.png": "46da01a7a68b74de3398b4156cd1e3af979715b7f3b52ef386918c5a934e1ca7",
+            "02-absorption.png": "b81bd3a9cf6d4427f987ad35ff6e45be7b128ff8529f369a65401106ea570d34"
+          },
+          "bandLuminanceCorrelation": 0.9070030955731312
+        },
+        "V2 cloud, V3 camera": {
+          "nativePose": [
+            -2037.077915,
+            38.638925,
+            -1325.859024,
+            -0.173016,
+            0.14691,
+            0.026108,
+            0.973551,
+            40
+          ],
+          "drawMeasure": {
+            "localCameraInRadii": [
+              1.2344812849587377,
+              1.4069031528396203,
+              3.708184775562453
+            ],
+            "eyeIncidenceDeg": 30.253211736216887,
+            "exposure": 1,
+            "toneMapping": 4,
+            "renderQuaternion": [
+              0.1730155207209258,
+              -0.14690993568792474,
+              -0.026108236978751788,
+              0.9735509541609508
+            ]
+          },
+          "files": {
+            "01-visible.png": "19df55314bff716e7fa94cc71d6275f4bf24c2f29840a74b90c42afcb3a3b361",
+            "02-absorption.png": "9338e6a8619c72afc2a758a8a8fc6a207a2c421e59e289ee7e044a7f8b2b73b0"
+          },
+          "bandLuminanceCorrelation": 0.9072732849977815
+        },
+        "V3 cloud + route": {
+          "nativePose": [
+            -1953.833172,
+            39.042386,
+            -1466.992149,
+            -0.173016,
+            0.14691,
+            0.026108,
+            0.973551,
+            40
+          ],
+          "drawMeasure": {
+            "localCameraInRadii": [
+              1.2344812849587636,
+              1.4069031528396267,
+              3.708184775562442
+            ],
+            "eyeIncidenceDeg": 30.253211736216475,
+            "exposure": 1,
+            "toneMapping": 4,
+            "renderQuaternion": [
+              0.17301552072092583,
+              -0.14690993568792474,
+              -0.02610823697875179,
+              0.9735509541609508
+            ]
+          },
+          "files": {
+            "01-visible.png": "64e7b94c6ebe80c90ed36df2f1bd2054ea670403fa6385e2ae9869200aca329e",
+            "02-absorption.png": "4052b0a37e0db0d0a60d1f44aa2bc6a1f1cedc6f5624614fc4299cc88fb72ea7"
+          },
+          "bandLuminanceCorrelation": 0.809685450477093
+        }
+      }
+    },
+    {
+      "phase": 28,
+      "matchedCameraMaxCoordErrorInRadii": 1.4210854715202004e-14,
+      "matchedRenderQuaternionMaxError": 2.220446049250313e-16,
+      "matchedFovError": 0,
+      "roi": {
+        "left": 535,
+        "top": 342,
+        "width": 90,
+        "height": 102
+      },
+      "matchedMaterialChangeRGBmae": 46.05283224400871,
+      "variants": {
+        "V2 default route": {
+          "nativePose": [
+            -1956.227269,
+            31.050882,
+            -1481.866907,
+            -0.162187,
+            0.168151,
+            0.02806,
+            0.971922,
+            40
+          ],
+          "drawMeasure": {
+            "localCameraInRadii": [
+              1.1485760773940468,
+              0.9077261748749608,
+              2.6781821424070458
+            ],
+            "eyeIncidenceDeg": 26.68723853933684,
+            "exposure": 1,
+            "toneMapping": 4,
+            "renderQuaternion": [
+              0.16218652923551108,
+              -0.1681514795929985,
+              -0.028059753843077385,
+              0.9719224556822885
+            ]
+          },
+          "files": {
+            "03-visible.png": "6f6d80a41606cd779be1cdc6ee76e39d629215e1d849dfadf96dbd54d690097e",
+            "04-absorption.png": "5e0cb30d6ba92b90f0ab9604cf4e421d1b937259de5e55a15f61634062392594"
+          },
+          "bandLuminanceCorrelation": 0.908384436115391
+        },
+        "V2 cloud, V3 camera": {
+          "nativePose": [
+            -2022.041889,
+            35.81441,
+            -1354.840354,
+            -0.206122,
+            0.413067,
+            0.096555,
+            0.881797,
+            40
+          ],
+          "drawMeasure": {
+            "localCameraInRadii": [
+              2.174232927538657,
+              1.2303709964500664,
+              1.8968516536381594
+            ],
+            "eyeIncidenceDeg": 20.840531949756404,
+            "exposure": 1,
+            "toneMapping": 4,
+            "renderQuaternion": [
+              0.20612236596937136,
+              -0.41306684917024045,
+              -0.09655543368913584,
+              0.8817972536750505
+            ]
+          },
+          "files": {
+            "03-visible.png": "ffda5d61557c224415fffda6e97b0f076ae51ff2185ebf77e89e84c0cbfd6929",
+            "04-absorption.png": "3300c05b52dac4e430d8b7da15868ee492270e6d781230e59636543c61e5072e"
+          },
+          "bandLuminanceCorrelation": 0.9029270798957147
+        },
+        "V3 cloud + route": {
+          "nativePose": [
+            -1938.797146,
+            36.217871,
+            -1495.973479,
+            -0.206122,
+            0.413067,
+            0.096555,
+            0.881797,
+            40
+          ],
+          "drawMeasure": {
+            "localCameraInRadii": [
+              2.174232927538671,
+              1.230370996450054,
+              1.896851653638152
+            ],
+            "eyeIncidenceDeg": 20.8405319497563,
+            "exposure": 1,
+            "toneMapping": 4,
+            "renderQuaternion": [
+              0.20612236596937142,
+              -0.41306684917024067,
+              -0.09655543368913588,
+              0.8817972536750502
+            ]
+          },
+          "files": {
+            "03-visible.png": "852b9e8fdcbcb6f132b66865590f43ede1e1221fbf41e2ef97232c7b857c7ee9",
+            "04-absorption.png": "df73bc1d59a3c5a5965394a1e2ec04a34fcc1ab390ced3ffd07ad7ce4f468941"
+          },
+          "bandLuminanceCorrelation": 0.8662250835141152
+        }
+      }
+    },
+    {
+      "phase": 53,
+      "matchedCameraMaxCoordErrorInRadii": 1.27675647831893e-14,
+      "matchedRenderQuaternionMaxError": 2.220446049250313e-16,
+      "matchedFovError": 0,
+      "roi": {
+        "left": 535,
+        "top": 342,
+        "width": 90,
+        "height": 102
+      },
+      "matchedMaterialChangeRGBmae": 45.07356572258533,
+      "variants": {
+        "V2 default route": {
+          "nativePose": [
+            -1950.152919,
+            26.001677,
+            -1497.227426,
+            -0.133308,
+            0.388176,
+            0.056857,
+            0.910119,
+            40
+          ],
+          "drawMeasure": {
+            "localCameraInRadii": [
+              1.5282229684236042,
+              0.5921508443040391,
+              1.7181496919012949
+            ],
+            "eyeIncidenceDeg": 5.823283958826887,
+            "exposure": 1,
+            "toneMapping": 4,
+            "renderQuaternion": [
+              0.13330799763044038,
+              -0.3881755547804869,
+              -0.05685731831735017,
+              0.9101186525900804
+            ]
+          },
+          "files": {
+            "05-visible.png": "ec405a7bef1631978fab8a17b41e99eccf8ffd621c80a5babaf2e9eaeeedde18",
+            "06-absorption.png": "8c4ae5e34306ab274d0c5b9d68fbaa6d0db074854f7ff4b885a8c4dcda163833"
+          },
+          "bandLuminanceCorrelation": 0.9331300938416368
+        },
+        "V2 cloud, V3 camera": {
+          "nativePose": [
+            -2020.569688,
+            32.361146,
+            -1380.067825,
+            -0.145383,
+            0.759086,
+            0.181499,
+            0.608038,
+            40
+          ],
+          "drawMeasure": {
+            "localCameraInRadii": [
+              2.266245469632913,
+              1.0145419872730597,
+              0.32013471624192913
+            ],
+            "eyeIncidenceDeg": 62.34754255180726,
+            "exposure": 1,
+            "toneMapping": 4,
+            "renderQuaternion": [
+              0.1453830220292926,
+              -0.7590859935399851,
+              -0.18149883141855636,
+              0.6080381612289993
+            ]
+          },
+          "files": {
+            "05-visible.png": "0c051cdc04d2607ba979a08e8126ebc238f87c65e4eece649b987331f967548f",
+            "06-absorption.png": "3967435faafe2eae5fa80d155ff67f1e16c8e59cd3207ca2f3574442f3ba657c"
+          },
+          "bandLuminanceCorrelation": 0.7858803240536005
+        },
+        "V3 cloud + route": {
+          "nativePose": [
+            -1937.324946,
+            32.764607,
+            -1521.20095,
+            -0.145383,
+            0.759086,
+            0.181499,
+            0.608038,
+            40
+          ],
+          "drawMeasure": {
+            "localCameraInRadii": [
+              2.2662454696329077,
+              1.0145419872730654,
+              0.32013471624191636
+            ],
+            "eyeIncidenceDeg": 62.34754255180768,
+            "exposure": 1,
+            "toneMapping": 4,
+            "renderQuaternion": [
+              0.1453830220292925,
+              -0.7590859935399848,
+              -0.18149883141855622,
+              0.6080381612289995
+            ]
+          },
+          "files": {
+            "05-visible.png": "436f6f60ec84b2d963ba092a31494519a1d9d934b245a4645b6540b70eff64d4",
+            "06-absorption.png": "e0b384f85cd6ffccb7132793f5067d4e741eb01afb12f32cf77b5c9e1f6f5e36"
+          },
+          "bandLuminanceCorrelation": 0.7260472225269896
+        }
+      }
+    },
+    {
+      "phase": 76,
+      "matchedCameraMaxCoordErrorInRadii": 1.1102230246251565e-14,
+      "matchedRenderQuaternionMaxError": 2.220446049250313e-16,
+      "matchedFovError": 0,
+      "roi": {
+        "left": 535,
+        "top": 342,
+        "width": 90,
+        "height": 102
+      },
+      "matchedMaterialChangeRGBmae": 36.64048656499637,
+      "variants": {
+        "V2 default route": {
+          "nativePose": [
+            -1931.065685,
+            26.932918,
+            -1497.310371,
+            -0.083603,
+            0.518701,
+            0.051058,
+            0.849325,
+            40
+          ],
+          "drawMeasure": {
+            "localCameraInRadii": [
+              2.721175080749053,
+              0.6503533656145943,
+              1.712965627014368
+            ],
+            "eyeIncidenceDeg": 24.039870735307577,
+            "exposure": 1,
+            "toneMapping": 4,
+            "renderQuaternion": [
+              0.08360251786813419,
+              -0.5187011502087364,
+              -0.051057870621752696,
+              0.8493249258239244
+            ]
+          },
+          "files": {
+            "07-visible.png": "c376c7f07ccea66316c73b235dc95e212825ee97704e20e8bb29de86ca4cda8b",
+            "08-absorption.png": "bcd2e4714d0460e45815b8ae33bdfdc5752ec845053f7ce98001196ddd8db34d"
+          },
+          "bandLuminanceCorrelation": 0.902133523234807
+        },
+        "V2 cloud, V3 camera": {
+          "nativePose": [
+            -2007.597444,
+            31.949086,
+            -1371.081508,
+            -0.118809,
+            0.634848,
+            0.099649,
+            0.756916,
+            40
+          ],
+          "drawMeasure": {
+            "localCameraInRadii": [
+              3.077010739046788,
+              0.9887882131233667,
+              0.8817795682463555
+            ],
+            "eyeIncidenceDeg": 45.29187897197509,
+            "exposure": 1,
+            "toneMapping": 4,
+            "renderQuaternion": [
+              0.11880944264309089,
+              -0.6348479877566932,
+              -0.09964896500336429,
+              0.7569163973345233
+            ]
+          },
+          "files": {
+            "07-visible.png": "ff005c8f6649381d280a0429dc2bcf57eb66e44db4da2d9d1616d4302af50258",
+            "08-absorption.png": "2597f2c0dcff02b05231b12cb8855cc65ae23a284075df9c42ec1538c00f6e21"
+          },
+          "bandLuminanceCorrelation": 0.9119307681716683
+        },
+        "V3 cloud + route": {
+          "nativePose": [
+            -1924.352701,
+            32.352547,
+            -1512.214632,
+            -0.118809,
+            0.634848,
+            0.099649,
+            0.756916,
+            40
+          ],
+          "drawMeasure": {
+            "localCameraInRadii": [
+              3.0770107390467767,
+              0.9887882131233626,
+              0.8817795682463528
+            ],
+            "eyeIncidenceDeg": 45.29187897197515,
+            "exposure": 1,
+            "toneMapping": 4,
+            "renderQuaternion": [
+              0.11880944264309087,
+              -0.6348479877566934,
+              -0.0996489650033643,
+              0.7569163973345232
+            ]
+          },
+          "files": {
+            "07-visible.png": "7da3126c25e2dd74c2378913401b129a194d28492882cf8b10cba807972f87ca",
+            "08-absorption.png": "28bcdb252ff6a420bdbd8a0d2a98f241ef05e1a4bc4125abfc43d8e718875a98"
+          },
+          "bandLuminanceCorrelation": 0.8019142603211306
+        }
+      }
+    }
+  ],
+  "controls": "V2 = ccb8ed2d cloud/native; two V2 builds use existing V2 path vs V3 path. All on 7d226dbd host. Frame pairs held using real production slider. Same exposure and renderer preset. Per-camera comparison uses body-local draw matrix.",
+  "timings": {
+    "V2 material/V3 route": {
+      "medianMs": 297.8999999999651,
+      "p90Ms": 432.70000000001164
+    },
+    "V2 native": {
+      "medianMs": 283.0999999999767,
+      "p90Ms": 329.9000000000233
+    },
+    "V3 native": {
+      "medianMs": 304.6000000000349,
+      "p90Ms": 351.29999999998836
+    }
+  }
+}

@@ -1,0 +1,15 @@
+Source: c996240c3bfdd0e729118feb63f1eb797c89994c2c90c636e791520010b18b0b
+Pinned isolated integration: 7d226dbd0af30df4e2f8589aaeac608a4638f258d30f7d74ab76d270cacfe2ae
+variant: new
+12a3d2a7f7b58a77a0922abb55866035a8ffa83d60458d5ef752ed9aa847d986  dist/atlas-drift.html
+c5ca69647fbf9f0f2ab12f8d58bba64b9139784d6d48a5bad429f55c3deb265d  dist/explore/atlas-explore.html
+variant: new-cold2
+12a3d2a7f7b58a77a0922abb55866035a8ffa83d60458d5ef752ed9aa847d986  dist/atlas-drift.html
+c5ca69647fbf9f0f2ab12f8d58bba64b9139784d6d48a5bad429f55c3deb265d  dist/explore/atlas-explore.html
+variant: old-material
+12a3d2a7f7b58a77a0922abb55866035a8ffa83d60458d5ef752ed9aa847d986  dist/atlas-drift.html
+5d8fcd9be3c522675be240e623b8a3a4e875ade4ca0f6d5291551cb29ec6196b  dist/explore/atlas-explore.html
+variant: old-native
+12a3d2a7f7b58a77a0922abb55866035a8ffa83d60458d5ef752ed9aa847d986  dist/atlas-drift.html
+7a2ae441599a4fbd80abee0b5bbc4c8f4990d9d717a969540df1400c299a72fc  dist/explore/atlas-explore.html
+Independent empty-directory V3 cold rebuilds: both byte-identical.
