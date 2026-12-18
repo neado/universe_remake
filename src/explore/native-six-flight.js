@@ -3,6 +3,7 @@ import {createNativeEffect as orionShear} from '../celestial-observers/ori-icegi
 import {createNativeEffect as orionMoon} from '../celestial-observers/ori-moon/native.mjs';
 import {createNativeEffect as orionComet} from '../celestial-observers/ori-comet/native.mjs';
 import {createNativeEffect as velaFilaments} from '../celestial-observers/vela-belt/native.mjs';
+import {createNativeEffect as keplerFragments} from '../celestial-observers/kep-belt/native.mjs';
 import {createNativeEffect as packIce} from '../celestial-observers/ori-ice/native.mjs';
 import { createNativeEffect as escapeWake } from '../celestial-observers/bet-hotjup/native.mjs';
 import { createNativeEffect as orionJet } from '../celestial-observers/ori-gas/native.mjs';
@@ -34,6 +35,7 @@ const targets = new Map([
   ['bin-comet',['cygnus-binary',binaryComet,'双星尘帘分光',null]],
   ['arr-moon',['arrakis-dune',arrMoonRelief,'新鲜抛射纹 / 风化表面',null]],
   ['kep-icegiant', ['kepler-oceanica', oceanicaArc, '窄环弧掩光对照', null]],
+  ['kep-belt', ['kepler-oceanica', keplerFragments, '碰撞碎片扇 · 岩块与细屑', null, {defaultOnEntry: true}]],
   ['bin-icegiant', ['cygnus-binary', iceGiant, '双星照明对照', iceGiantStudy]],
   ['ori-belt', ['ancient-gate', orionBelt, '冰岩反照率对照', beltStudy]],
   ['arr-lava', ['arrakis-dune', lavaWorld, '短波热辐射对照', lavaStudy]],
