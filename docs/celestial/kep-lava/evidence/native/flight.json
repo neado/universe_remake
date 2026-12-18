@@ -1,0 +1,171 @@
+{
+  "first": {
+    "route": "deep-approach:kep-lava",
+    "mode": "0",
+    "phase": "0.24000",
+    "active": "hold",
+    "camera": [
+      -629.916647,
+      26.34418,
+      -422.901723,
+      -0.174383,
+      0.55131,
+      0.201013,
+      0.790722,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "vents": 10,
+      "reservoirRadiusR": 0.979,
+      "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+    },
+    "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+  },
+  "last": {
+    "route": "deep-approach:kep-lava",
+    "mode": "0",
+    "phase": "0.69089",
+    "active": "hold",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "vents": 10,
+      "reservoirRadiusR": 0.979,
+      "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+    },
+    "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+  },
+  "v0": {
+    "sys": "kepler-oceanica",
+    "id": "kep-lava",
+    "active": true,
+    "flight": {
+      "position": [
+        -639.2527622532346,
+        17.722146049339475,
+        -422.6781411586979
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "v1": {
+    "sys": "kepler-oceanica",
+    "id": "kep-lava",
+    "active": true,
+    "flight": {
+      "position": [
+        -610.061891790014,
+        7.053270345365207,
+        -543.0995898699381
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "errors": [],
+  "defaultOnArrival": {
+    "route": "deep-approach:kep-lava",
+    "mode": "0",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "vents": 10,
+      "reservoirRadiusR": 0.979,
+      "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+    },
+    "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+  },
+  "productSHA": "408443c754e27cab7a1d30635e91e00c4dbbf7e7d6837ea6e76ac6f104f86ab8",
+  "frameWallSeconds": [
+    0.0,
+    0.739438,
+    1.31368,
+    1.602131,
+    1.948125,
+    2.391937,
+    2.463098,
+    2.891876,
+    3.356481,
+    3.999523,
+    4.04451,
+    4.37221,
+    4.901,
+    5.645327,
+    5.709041,
+    6.01689,
+    6.215044,
+    6.593102,
+    6.855652,
+    7.078816,
+    7.128057,
+    7.615389,
+    7.688937,
+    8.021972,
+    8.348995,
+    9.200687,
+    9.556127,
+    9.929001,
+    9.984425,
+    10.584858,
+    10.68927,
+    10.932279,
+    11.332731,
+    11.672954,
+    11.918863,
+    11.996476,
+    12.356859,
+    12.945007,
+    13.02379,
+    13.540679,
+    13.667677,
+    14.241773,
+    14.775003,
+    14.923076,
+    15.2945,
+    15.668599,
+    15.915869,
+    15.977371,
+    16.360824,
+    16.455631,
+    16.80306,
+    17.184416,
+    17.479105,
+    17.762487,
+    18.212519,
+    18.436299,
+    18.969221,
+    19.36699,
+    19.456792,
+    20.081119
+  ],
+  "displacement": 124.3674279580519,
+  "movie": {
+    "file": "skylight-flight.webm",
+    "sha256": "23d5604ad7574cdf12ae6fdd8d60a8257d7bdfd3c64928cb2acf20aad56b4f5f",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "vp9",
+        "width": 896,
+        "height": 504
+      }
+    ],
+    "format": {
+      "duration": "20.120000"
+    },
+    "framesCaptured": 60,
+    "timebase": "Native browser compositor timestamps, no interpolation, no splice"
+  }
+}

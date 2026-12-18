@@ -1,0 +1,88 @@
+{
+  "base": "dcb5dcc1a09c877e7a99dbc87c5e9c363a5ecdc26911e2c6ac5568464b6643c0",
+  "source": "68e25256b1d032bb52d9125efaffb2a32f0ba804916cf12b4c3ebeace4ea5c28",
+  "stockExplore": "6f60addffb8957a59df533e6056dcde5f7ca07c7c953ede8d9f0167c9e6b11ce",
+  "candidateExplore": "408443c754e27cab7a1d30635e91e00c4dbbf7e7d6837ea6e76ac6f104f86ab8",
+  "timeScale": 0,
+  "method": "Common native survey route and diagnostics. Only the stock-reference build leaves the stock mesh and plumes undisturbed. The old photos are not the historical catalog camera.",
+  "comparisons": [
+    {
+      "phase": 8,
+      "camera": [
+        -621.650802,
+        29.906456,
+        -406.157051,
+        -0.152467,
+        0.613947,
+        0.142236,
+        0.761309,
+        40
+      ],
+      "route": "deep-approach:kep-lava",
+      "viewport": [
+        1600,
+        900
+      ],
+      "stock": {
+        "file": "stock/8.png",
+        "sha256": "993661943dc08255164b6f51a6965fc6169727e168cf739c803e9c6fbdb75c84"
+      },
+      "candidate": {
+        "file": "01-high.png",
+        "sha256": "13f6052e4d9879c541c266cf0ac431bbe788b199a7304076558af24bc1730268"
+      }
+    },
+    {
+      "phase": 32,
+      "camera": [
+        -639.329077,
+        27.53156,
+        -402.552085,
+        -0.211765,
+        0.538501,
+        0.292303,
+        0.761401,
+        40
+      ],
+      "route": "deep-approach:kep-lava",
+      "viewport": [
+        1600,
+        900
+      ],
+      "stock": {
+        "file": "stock/32.png",
+        "sha256": "fca867aa4bb8160050a51095fbf2b19b3f2052e5b048e41eed6195a9381f4fee"
+      },
+      "candidate": {
+        "file": "02-high.png",
+        "sha256": "1191592f3a5bdbc9198b8d1ba96136b44d872d29a668b9231f1b759c5e804442"
+      }
+    },
+    {
+      "phase": 59,
+      "camera": [
+        -647.943196,
+        24.968149,
+        -399.925858,
+        -0.187405,
+        0.517754,
+        0.514937,
+        0.657001,
+        40
+      ],
+      "route": "deep-approach:kep-lava",
+      "viewport": [
+        1600,
+        900
+      ],
+      "stock": {
+        "file": "stock/59.png",
+        "sha256": "46959757a3d570f12e4bb7f0edaa3ade7a17f0602b2eed319124766689abbd38"
+      },
+      "candidate": {
+        "file": "03-high.png",
+        "sha256": "c8be20400e10a55b3c013f7e1c6a9f2a816ed66e1ac22ae041c31411e80359a8"
+      }
+    }
+  ]
+}

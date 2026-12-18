@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "kep-lava",
+  "sourceCommit": "68e25256b1d032bb52d9125efaffb2a32f0ba804916cf12b4c3ebeace4ea5c28",
+  "build": "14de13637858251f584a32e22e406b3a1c424e2349593992af1f35913f26faec",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "408443c754e27cab7a1d30635e91e00c4dbbf7e7d6837ea6e76ac6f104f86ab8"
+    }
+  },
+  "routes": {
+    "deep-approach:kep-lava": {
+      "kind": "flight-scene",
+      "entry": "Kepler Oceanica 目录选择灼壳超级水星，按 G 前已加载三维地壳与熔池。",
+      "exit": "Esc 结束巡飞回驾驶，实际键入 W 后舰船位移。",
+      "reset": "各定格位 A/B/A；再次切到 B 后关闭 G 恢复默认高位仍有 10 个天窗。从邻居返回目录重入仍高位。",
+      "focus": "G 开面板后焦点在 compare；Esc 离开后焦点回 explore-canvas。",
+      "neighbor": "转向 kep-desert，原路线与控件隐藏；返回目标重新装载。",
+      "change": {
+        "action": "8% 机位固定：对照高位与低位同一个 HUD 外主景测区，8-bit 显示亮度均值",
+        "channel": "main-renderer",
+        "before": 83.1602,
+        "after": 74.8617
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "63c7706b3ead18ebdb9414560c41b9c876471f816a0a44f513f8917bc12d8fe0"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "01-high.png",
+      "sha256": "13f6052e4d9879c541c266cf0ac431bbe788b199a7304076558af24bc1730268",
+      "caption": "8% · 远距离全貌，熔管链横跨半球 · 高熔位",
+      "route": "deep-approach:kep-lava",
+      "build": "14de13637858251f584a32e22e406b3a1c424e2349593992af1f35913f26faec",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "01-low.png",
+      "sha256": "1f813f1df49510cdf8b3186cd1db59e5abf06f1220225be79fa937705cf7fd95",
+      "caption": "8% · 远距离全貌，熔管链横跨半球 · 回落熔位",
+      "route": "deep-approach:kep-lava",
+      "build": "14de13637858251f584a32e22e406b3a1c424e2349593992af1f35913f26faec",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "02-high.png",
+      "sha256": "1191592f3a5bdbc9198b8d1ba96136b44d872d29a668b9231f1b759c5e804442",
+      "caption": "32% · 越过第一段完整岩桥与分离的天窗 · 高熔位",
+      "route": "deep-approach:kep-lava",
+      "build": "14de13637858251f584a32e22e406b3a1c424e2349593992af1f35913f26faec",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "02-low.png",
+      "sha256": "30cdf72b804224c633afb6781420309a3cb8d95d811e930edccf2e5f30121ffb",
+      "caption": "32% · 越过第一段完整岩桥与分离的天窗 · 回落熔位",
+      "route": "deep-approach:kep-lava",
+      "build": "14de13637858251f584a32e22e406b3a1c424e2349593992af1f35913f26faec",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "03-high.png",
+      "sha256": "c8be20400e10a55b3c013f7e1c6a9f2a816ed66e1ac22ae041c31411e80359a8",
+      "caption": "59% · 掠过中央坑壁，边缘遮挡熔面 · 高熔位",
+      "route": "deep-approach:kep-lava",
+      "build": "14de13637858251f584a32e22e406b3a1c424e2349593992af1f35913f26faec",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "03-low.png",
+      "sha256": "58792c956aacfebaa0e81fe0a947be5d35e24c935cc6be107b1d6074e4604233",
+      "caption": "59% · 掠过中央坑壁，边缘遮挡熔面 · 回落熔位",
+      "route": "deep-approach:kep-lava",
+      "build": "14de13637858251f584a32e22e406b3a1c424e2349593992af1f35913f26faec",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "04-high.png",
+      "sha256": "4466d5c2248c904e4f873940c8a807f19c62c139ffba4c026df68bc5e67fc5e2",
+      "caption": "86% · 退出时沿弧形塌陷链回望岸阶 · 高熔位",
+      "route": "deep-approach:kep-lava",
+      "build": "14de13637858251f584a32e22e406b3a1c424e2349593992af1f35913f26faec",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "04-low.png",
+      "sha256": "24e012a5d8893110df07e9645f1dae01c0f20d434cc173b4df701166385a9625",
+      "caption": "86% · 退出时沿弧形塌陷链回望岸阶 · 回落熔位",
+      "route": "deep-approach:kep-lava",
+      "build": "14de13637858251f584a32e22e406b3a1c424e2349593992af1f35913f26faec",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "59e428f78e1f75858718a6bd2218bb4fdeb375817ee5937960063d6fa6714dfb"
+  }
+}
