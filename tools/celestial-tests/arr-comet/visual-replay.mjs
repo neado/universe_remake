@@ -121,7 +121,7 @@ async function run(id) {
   await stream.send('Page.stopScreencast');await Promise.all(pending);await stream.detach();
   await writeFile(out+'/flight.json',JSON.stringify({traj,frameTimes:rec},null,2));assert(traj.at(-1).phase>.82,'flight did not advance');
   await p.keyboard.press('Escape');await p.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().activeDiveActive);
-  const exit=await read();assert.equal(exit.active,'explore-canvas');
+  await p.locator('[data-native-flight]').waitFor({state:'hidden'});await p.waitForFunction(()=>document.activeElement?.id==='explore-canvas',null,{timeout:12000});const exit=await read();assert.equal(exit.active,'explore-canvas');
   await writeFile(out+'/esc.json',JSON.stringify(exit));assert.equal(errors.length,0,errors.join(';'));
  } finally {await p.close();}
 }
