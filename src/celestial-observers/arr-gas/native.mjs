@@ -30,7 +30,11 @@ void main(){
  float lat=asin(clamp(dot(n,pole),-1.,1.)),lon=atan(dot(n,east),dot(n,front));
  float offset=radians(lead*(1.05*cos(6.*lat)+.22*cos(2.*lat))*cos(lat));
  vec2 uv=vec2((lon-offset)/(2.*PI)+.5,lat/PI+.5);
- vec2 f=texture2D(weather,uv).rg;
+ // Upper veil is sheared relative to the lower deck, instead of being
+ // an identically transported copy. The receiving shadow follows that same field.
+ float upperOffset=offset*.81+radians(lead*.17)*cos(lat);
+ vec2 highUV=vec2((lon-upperOffset)/(2.*PI)+.5,uv.y);
+ vec2 f=vec2(texture2D(weather,uv).r,texture2D(weather,highUV).g);
  float mu=max(0.,dot(n,sun)),nd=dot(sun,pole),t=abs(nd)>.0001?-dot(n,pole)/nd:-1.;
  float rr=length(n+t*sun);
  float ring=t>0.?smoothstep(1.31,1.36,rr)*(1.-smoothstep(2.34,2.43,rr)):0.;
@@ -39,7 +43,7 @@ void main(){
  vec3 c=mix(deep,ochre,smoothstep(.19,.47,f.x));c=mix(c,sand,smoothstep(.40,.66,f.x));
  c=mix(c,ivory,smoothstep(.59,.88,f.x));
  // Lateral offset approximates shadow cast by a detached high layer on the receiving lower deck.
- float veilShade=texture2D(weather,uv+vec2(.0028*dot(sun,east),.007*dot(sun,pole))/max(.32,mu)).g;
+ float veilShade=texture2D(weather,highUV+vec2(.0028*dot(sun,east),.007*dot(sun,pole))/max(.32,mu)).g;
  c*=1.-.36*veilShade;
  float alpha=1.;
  if(highShell>.5){alpha=smoothstep(.08,.88,f.y)*.73;if(alpha<.016)discard;
@@ -80,7 +84,7 @@ export function createNativeEffect({id,route:given,systemId,body,radius}={}){
  function getReadout(){
    if(closed)return null;
    const h=uniforms.lead.value;
-   return {upperLayerRadius:cirrus.scale.x,deck:material.name,mode:h===0?0:1,forecastHours:h,equatorialDriftDeg:driftDegrees(0,h),latitude30DriftDeg:driftDegrees(30,h),
+   return {upperLayerRadius:cirrus.scale.x,upperEquatorDriftDeg:.81*driftDegrees(0,h)+h*.17,deck:material.name,mode:h===0?0:1,forecastHours:h,equatorialDriftDeg:driftDegrees(0,h),latitude30DriftDeg:driftDegrees(30,h),
      label:'沙暴巨星 · 云迹平流推演  T+'+h+' h ｜ 赤道 '+driftDegrees(0,h).toFixed(1)+'° · 北纬30° '+driftDegrees(30,h).toFixed(1)+'°'};
  }
  function dispose(){if(closed)return;closed=true;globe.material=original;for(const [o,visible] of clouds)o.visible=visible;cirrus.removeFromParent();thin.dispose();for(const f of undo)f();tex.dispose();material.dispose();claimed.delete(body);}

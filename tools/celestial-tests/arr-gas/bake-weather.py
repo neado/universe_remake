@@ -15,6 +15,17 @@ def sig(a,b,x):
     return t*t*(3-2*t)
 W,H=2048,1024
 out=np.empty((H,W,2),np.uint8)
+# A sparse population of sheared arcs on the main vortex wall. Longitudinal
+# extent, radial rise, thickness and azimuthal start are independent draws.
+# Each arc has a real end; no periodic dashes or equal angular cell spacing.
+fib=np.random.default_rng(15937)
+arcs=[]
+for i in range(192):
+    rad=fib.uniform(.34,2.05)
+    mid=fib.uniform(-np.pi,np.pi)
+    span=fib.uniform(.12,.68) if i%4 else fib.uniform(.75,1.65)
+    arcs.append((rad,mid,span,fib.uniform(.015,.065),fib.uniform(-.27,.27),
+                 fib.uniform(.12,.68),fib.uniform(-3.,3.)))
 for j in range(0,H,32):
     X=((np.arange(W)[None,:]+.5)/W-.5)*2*np.pi
     Y=((np.arange(j,j+32)[:,None]+.5)/H-.5)*np.pi
@@ -80,6 +91,53 @@ for j in range(0,H,32):
     bank=np.exp(-((hero-1.12)/.30)**2)*sig(-.22,.33,np.sin(4*X-9*Y)+.95*w2)
     low+=.075*bank
     veil=np.clip(.62*veil*(.54+.46*pocket)+.27*bank*sig(-.28,.21,f0)+.63*relief*pocket,0,1)
+    # Long high filaments with intermittent clear lanes. The bent coordinate
+    # follows the dark storm's shear rather than stamping parcels at grid cells.
+    vdx=np.arctan2(np.sin(X-.42),np.cos(X-.42))/.48
+    vdy=(Y-.29-.023*np.sin(2*(X-.42)))/.128
+    vdx+=.11*vdy*vdy*np.exp(-.17*vdx*vdx)
+    rad=np.sqrt(vdx*vdx+vdy*vdy);theta=np.arctan2(vdy,vdx)
+    radial=rad+.078*np.sin(2*theta+1.25*rad)*sig(.2,.65,rad)+.038*np.sin(5*theta-.8*rad)*sig(.3,.8,rad)
+    phase=theta+3.1*np.exp(-.61*rad*rad)
+    # Grazing light on a low broad folded storm shoulder, with fraying ends.
+    wall=1-sig(1.63,2.2,rad)
+    smooth=.46+.13*np.sin(6.8*radial+.75*np.sin(phase+2*rad))+.09*f0+.075*w1
+    smooth-=.12*np.exp(-((radial-.64-.09*np.sin(phase))/.15)**2)
+    low=mix(low,smooth,.87*wall)
+    # Outside the local storm use advected winding anisotropic noise: its
+    # long dimension follows jet divergence, its thickness has a broad range.
+    stretch=noise(hx,hy*2.2+2.3*w0+w1,2)
+    mid=noise(hx+.75*w0,hy*4.1+4.5*stretch+2*w1,3)
+    fade=sig(-.13,.34,noise(hx,hy*.41,1)+.36*w0)
+    outside=sig(-.02,.37,mid+.56*stretch)*fade
+    veil=outside*(1-wall)
+    if np.any(rad<2.5):
+        mask=rad<2.49; rv=radial[mask]; ph=phase[mask]; small=np.zeros_like(rv)
+        for radius,angle,halfwidth,sigma,slope,bright,jit in arcs:
+            near=np.abs(rv-radius)<sigma*3+abs(slope)*halfwidth+.13
+            if not np.any(near):continue
+            delta=(ph[near]-angle+np.pi)%(2*np.pi)-np.pi
+            t=delta/halfwidth; envelope=np.maximum(0.,1-t*t)
+            bend=radius+slope*delta+.053*np.sin(jit+2.7*delta)+.023*np.sin(6*delta+jit)
+            e=(rv[near]-bend)/(sigma*(.35+.65*envelope))
+            opacity=bright*np.exp(-e*e*1.6)*envelope**1.1
+            small[near]+=opacity*(1-small[near])
+        veil[mask]+=wall[mask]*small
+    # A transverse (Cartesian tangent-plane) cap chart: both coordinates
+    # converge smoothly at the pole. Several offset circulation pockets
+    # interact; no longitude is involved anywhere inside the cap.
+    px=np.cos(Y)*np.cos(X);py=np.cos(Y)*np.sin(X)
+    xx=px.copy();yy=py.copy()
+    for cx,cy,rr,spin in [(.13,.16,.23,2.8),(-.22,.11,.25,-2.2),(.06,-.28,.19,2.0),(.34,-.08,.14,-1.9)]:
+        dx=xx-cx;dy=yy-cy;ang=spin*np.exp(-(dx*dx+dy*dy)/rr**2)
+        co=np.cos(ang);si=np.sin(ang);xx=cx+co*dx-si*dy;yy=cy+si*dx+co*dy
+    h=noise(xx*10+7,yy*9+18)+.4*noise(xx*21+10,yy*19+6,4)
+    k=noise(xx*14+2*h,yy*31+2.5*h,1)
+    band=np.sin(22*yy+7.5*xx+2.5*h+.62*k)
+    caplow=.47+.123*band+.15*h+.115*k
+    capveil=sig(.12,.63,.58*band+k+.33*h)*sig(-.22,.25,noise(xx*7,yy*8,3))
+    polar=sig(.91,1.23,np.abs(Y))
+    low=mix(low,caplow,polar);veil=mix(veil,capveil,polar)
     out[j:j+32,:,0]=np.uint8(np.clip(low,0,1)*255+.5)
     out[j:j+32,:,1]=np.uint8(veil*255+.5)
 dest=Path(__file__).resolve().parents[3]/'src/celestial-observers/arr-gas/weather-map.mjs'

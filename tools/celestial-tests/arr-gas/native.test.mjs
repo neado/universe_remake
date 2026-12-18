@@ -37,3 +37,16 @@ test('continuous storm survey stays exterior, approaches and releases without tu
  const distances=poses.map(p=>p.camWorld.length()/33);assert(distances[0]>4 && Math.min(...distances)>1.4 && distances.at(-1)<2.2);
  for(let i=1;i<poses.length;i++){const a=poses[i-1],b=poses[i];assert(a.camWorld.distanceTo(b.camWorld)/33<.065);assert(a.fwdWorld.angleTo(b.fwdWorld)<.03);assert(a.camUpWorld.angleTo(b.camUpWorld)<.03);assert.equal(b.fov,43);}
 });
+import {width,height,fields} from '../../../src/celestial-observers/arr-gas/weather-map.mjs';
+test('spherical polar cap approaches a common value across meridians without erasing its interior weather',()=>{
+ const b=Buffer.from(fields,'base64');
+ function range(y,k){let lo=255,hi=0;for(let x=0;x<width;x++){const v=b[2*(y*width+x)+k];lo=Math.min(lo,v);hi=Math.max(hi,v);}return hi-lo;}
+ for(const y of [0,height-1])for(const k of [0,1])assert(range(y,k)<15);
+ // Off-axis circulation remains resolved instead of a flat uniform cap.
+ for(const y of [100,height-101])assert(range(y,0)>65);
+});
+test('detached shell moves at a different speed from lower deck, returns at same input',()=>{
+ const m=createNativeEffect(setup());assert.equal(m.getReadout().upperEquatorDriftDeg,0);
+ const r=m.toggle();assert(Math.abs(r.upperEquatorDriftDeg-(.81*45.72+36*.17))<1e-6);assert(r.upperEquatorDriftDeg!==r.equatorialDriftDeg);
+ assert.equal(m.toggle().upperEquatorDriftDeg,0);m.dispose();
+});
