@@ -1,0 +1,172 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "bet-belt",
+  "sourceCommit": "fa5984dbf84733c90bbb64bd45df6d0d600111449361effe6cf59840fd1173e1",
+  "build": "178d1c56ca854400d9bb628f1022bd152634a40d3280b8fdfe1497b9510d9772",
+  "products": {
+    "atlas-drift.html": {
+      "file": "build/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "build/explore/atlas-explore.html",
+      "sha256": "f93fb339c6bddc328f6a24d06552e38ac9cc282c8916c924d657fb55e30888c4"
+    }
+  },
+  "routes": {
+    "deep-approach:bet-belt": {
+      "kind": "flight-scene",
+      "entry": "从参宿四 Explore 按 G 进入普通天体导览，全部 → 红巨星抛射尘岩带；不用再按 G 即挂载 101 个局部岩块和 57 股尘带。",
+      "exit": "返回飞行按钮与 Esc 都从实景回到自由飞行；W 位移 16.204 展示单位。",
+      "reset": "G 重开时 40 μm；关闭细尘模式恢复默认并保留岩族，重新进入亦复位。",
+      "neighbor": "同星系 bet-carbon 进入自己的登记航线，无 bet-belt 粒径读值。",
+      "focus": "实景对照打开时焦点在切换按钮；两种离场路径后在游戏画布。",
+      "change": {
+        "channel": "main-renderer",
+        "action": "保持飞行机位，在 G 对照面板中切换粒径，尘带顶点移动，岩面不换图。",
+        "before": 54.63,
+        "after": 108.63
+      },
+      "report": {
+        "file": "report/measurements.json",
+        "sha256": "5226977e783960f77100f05ef1a1c5a38b0f4c91726417e4c4fd040aa5b3d6c8"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/00-default.png",
+      "sha256": "cd9e750b5eb7d73ec8a30daea3ff406e1bd56ca5b0f6e21ea7ee16566f863e41",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:bet-belt",
+      "build": "178d1c56ca854400d9bb628f1022bd152634a40d3280b8fdfe1497b9510d9772",
+      "viewport": [
+        1060,
+        696
+      ],
+      "caption": "未开对照：近景断裂岩体、剥落碎砾与局部尘幕"
+    },
+    {
+      "file": "frames/01-inbound.png",
+      "sha256": "347ee3472c476c3da8f52337ec8dc7ebc01eeb4acc60a8e2a7cfa22bcf7bb1d0",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:bet-belt",
+      "build": "178d1c56ca854400d9bb628f1022bd152634a40d3280b8fdfe1497b9510d9772",
+      "viewport": [
+        1060,
+        696
+      ],
+      "caption": "迎光侧：粗粒尘脊与宏观断裂面"
+    },
+    {
+      "file": "frames/02-folds.png",
+      "sha256": "0794d36950b2ec42d6b9a84fd99d260c4a59d0bff0a2c6ecd8d03edf4304a1ad",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:bet-belt",
+      "build": "178d1c56ca854400d9bb628f1022bd152634a40d3280b8fdfe1497b9510d9772",
+      "viewport": [
+        1060,
+        696
+      ],
+      "caption": "碎片簇前缘：裸露富硅断面、外侧剥落砾"
+    },
+    {
+      "file": "frames/03-narrow.png",
+      "sha256": "60c4885dd8dbd8173d32d283af01a552c9c51eff3e8936f58338a3f12b55b743",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:bet-belt",
+      "build": "178d1c56ca854400d9bb628f1022bd152634a40d3280b8fdfe1497b9510d9772",
+      "viewport": [
+        1060,
+        696
+      ],
+      "caption": "同机位 A：40 μm 匀龄粒子，辐射漂移 18 u"
+    },
+    {
+      "file": "frames/04-wide.png",
+      "sha256": "f97a952324a04ad4f33e5476bc1deb9717424292ca253453f95b9ca3f5020003",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:bet-belt",
+      "build": "178d1c56ca854400d9bb628f1022bd152634a40d3280b8fdfe1497b9510d9772",
+      "viewport": [
+        1060,
+        696
+      ],
+      "caption": "同机位 B：10 μm 匀龄粒子，辐射漂移 72 u"
+    },
+    {
+      "file": "frames/05-nucleus.png",
+      "sha256": "aa801aedc5eaa581ce29ba93891c30234cf1f48e8a22196a006d1462112af433",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:bet-belt",
+      "build": "178d1c56ca854400d9bb628f1022bd152634a40d3280b8fdfe1497b9510d9772",
+      "viewport": [
+        1060,
+        696
+      ],
+      "caption": "视线越过主岩：碎屑粒径分布与重叠界线"
+    },
+    {
+      "file": "frames/06-sunward.png",
+      "sha256": "ac7d5c0ca7a0ef2fa59a0efe2c97f2a41ca72def976e180409f2bf19a318a54d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:bet-belt",
+      "build": "178d1c56ca854400d9bb628f1022bd152634a40d3280b8fdfe1497b9510d9772",
+      "viewport": [
+        1060,
+        696
+      ],
+      "caption": "尘幕侧视：细粒被推离破裂源"
+    },
+    {
+      "file": "frames/07-oblique.png",
+      "sha256": "6e9e94f5eaa9930528af2a86ba5c034884411525284b44b35bf8287f953aff1c",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:bet-belt",
+      "build": "178d1c56ca854400d9bb628f1022bd152634a40d3280b8fdfe1497b9510d9772",
+      "viewport": [
+        1060,
+        696
+      ],
+      "caption": "掠过主岩侧缘：三级碎砾及尘纹透视"
+    },
+    {
+      "file": "frames/08-outbound.png",
+      "sha256": "4643d550df24a6c9af481768aed7e48fabd54bff11db7704162b8646c091ae82",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:bet-belt",
+      "build": "178d1c56ca854400d9bb628f1022bd152634a40d3280b8fdfe1497b9510d9772",
+      "viewport": [
+        1060,
+        696
+      ],
+      "caption": "离场侧逆光：粗粒流束更靠近源头"
+    },
+    {
+      "file": "frames/09-closed.png",
+      "sha256": "dbf3e3bb3710c89c00bc995f7eb5ce63a159d0c7c7d2232f40ddd14411d63849",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:bet-belt",
+      "build": "178d1c56ca854400d9bb628f1022bd152634a40d3280b8fdfe1497b9510d9772",
+      "viewport": [
+        1060,
+        696
+      ],
+      "caption": "关闭对照后继续飞行：默认粗尘扇和砾岩保留"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "1df461bdddd568ac98532bf1db2d83bf5aa2e9714f3c469d896e6adf033385c6"
+  }
+}

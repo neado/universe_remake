@@ -1,0 +1,1821 @@
+{
+  "route": "deep-approach:bet-belt",
+  "source": "CDP Page.screencastFrame (Chrome compositor), original presentation timestamps, uninterrupted, audio absent",
+  "action": "Cold selection from real guide. One click on the Betelgeuse belt name; no second G, scrub, pause or further input until the route ends naturally.",
+  "travelUnits": 178.52222595056938,
+  "dimensions": [
+    1060,
+    696
+  ],
+  "productSha": "f93fb339c6bddc328f6a24d06552e38ac9cc282c8916c924d657fb55e30888c4",
+  "videoSha": "0f86757c4fffe8d930fb3b6bcd389accccf97fb185c3024aa4220f592bba9eb5",
+  "firstFrameTimestamp": 1797562388.571451,
+  "lastFrameTimestamp": 1797562437.804332,
+  "frameCount": 210,
+  "baseline": {
+    "open": false,
+    "reading": null,
+    "active": false,
+    "ship": [
+      -4.8,
+      -1.35,
+      25.5
+    ]
+  },
+  "telemetry": [
+    {
+      "ms": 578,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1611.4755229805742,
+        140.4263089954728,
+        -184.58343092237132
+      ]
+    },
+    {
+      "ms": 1147,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1610.4356736975913,
+        140.1271955399399,
+        -184.54226128740117
+      ]
+    },
+    {
+      "ms": 1732,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1609.248324954693,
+        139.7249510861549,
+        -184.0917193233932
+      ]
+    },
+    {
+      "ms": 2322,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1608.1236417175337,
+        139.30373859305845,
+        -183.61941202358094
+      ]
+    },
+    {
+      "ms": 2905,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1607.0615416867824,
+        138.86406162103987,
+        -183.1266150927741
+      ]
+    },
+    {
+      "ms": 3487,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1605.585506157991,
+        138.17108632433587,
+        -182.3517505062661
+      ]
+    },
+    {
+      "ms": 4051,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1604.6793759610669,
+        137.68760799419255,
+        -181.8132004036233
+      ]
+    },
+    {
+      "ms": 4632,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1603.8353918916114,
+        137.18761197398413,
+        -181.25849532151398
+      ]
+    },
+    {
+      "ms": 5202,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1602.6855805154496,
+        136.40797567001775,
+        -180.398776198407
+      ]
+    },
+    {
+      "ms": 5768,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1601.6746198392627,
+        135.59466424736127,
+        -179.5094159217256
+      ]
+    },
+    {
+      "ms": 6332,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1601.0774534263635,
+        135.03484032456035,
+        -178.90198766035257
+      ]
+    },
+    {
+      "ms": 6927,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1600.5348445904815,
+        134.45377340039357,
+        -178.35099983660473
+      ]
+    },
+    {
+      "ms": 7492,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1600.0614985160928,
+        133.86771185318597,
+        -177.7239107767075
+      ]
+    },
+    {
+      "ms": 8055,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1599.4652549824496,
+        132.96658217910013,
+        -176.76867505601612
+      ]
+    },
+    {
+      "ms": 8616,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1599.14324091047,
+        132.3522046752798,
+        -176.12374151229258
+      ]
+    },
+    {
+      "ms": 9179,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1598.7727784855124,
+        131.41207572213924,
+        -175.14693245188076
+      ]
+    },
+    {
+      "ms": 10091,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1598.5472966175087,
+        130.4264383613837,
+        -174.33444172254758
+      ]
+    },
+    {
+      "ms": 10656,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1598.4681338661144,
+        129.7760705055416,
+        -173.6751272986423
+      ]
+    },
+    {
+      "ms": 11215,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1598.447869941166,
+        129.11885757142667,
+        -173.01502097753263
+      ]
+    },
+    {
+      "ms": 11781,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1598.5272231499973,
+        128.12197751651243,
+        -172.0257001352176
+      ]
+    },
+    {
+      "ms": 12343,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1598.6528195145843,
+        127.45121496647995,
+        -171.368251075436
+      ]
+    },
+    {
+      "ms": 12902,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1598.9494193627922,
+        126.43788718981087,
+        -170.387846146545
+      ]
+    },
+    {
+      "ms": 13461,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1599.2187859580429,
+        125.75877279990539,
+        -169.73960888483825
+      ]
+    },
+    {
+      "ms": 14029,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1599.7293955386226,
+        124.73688028846556,
+        -168.77789469158486
+      ]
+    },
+    {
+      "ms": 14598,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1600.1403063462265,
+        124.05471943362107,
+        -168.14535178885956
+      ]
+    },
+    {
+      "ms": 15156,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1600.6071807385388,
+        123.37284340518018,
+        -167.52088874138389
+      ]
+    },
+    {
+      "ms": 15717,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1601.4115744767078,
+        122.35245525363453,
+        -166.60158580419463
+      ]
+    },
+    {
+      "ms": 16280,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1602.0166436127665,
+        121.67507866652379,
+        -166.00180207377807
+      ]
+    },
+    {
+      "ms": 16854,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1603.0264311687347,
+        120.66550919921865,
+        -165.12430219099986
+      ]
+    },
+    {
+      "ms": 17414,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1603.767129358113,
+        119.99806044632565,
+        -164.5555693158505
+      ]
+    },
+    {
+      "ms": 17975,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1604.9783493691532,
+        119.00745279130861,
+        -163.72940860286977
+      ]
+    },
+    {
+      "ms": 18547,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1605.8519586226773,
+        118.35535270285384,
+        -163.19807213725056
+      ]
+    },
+    {
+      "ms": 19109,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1606.7779355315292,
+        117.71090140259027,
+        -162.68346685497957
+      ]
+    },
+    {
+      "ms": 19670,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1607.7558088505905,
+        117.07495526933508,
+        -162.18660438283672
+      ]
+    },
+    {
+      "ms": 20226,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1609.3188666471954,
+        116.1388431735349,
+        -161.476789751032
+      ]
+    },
+    {
+      "ms": 20789,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1610.4243465342083,
+        115.52786913429826,
+        -161.02870602332868
+      ]
+    },
+    {
+      "ms": 21364,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1612.1764511180936,
+        114.6331425887629,
+        -160.39679371994447
+      ]
+    },
+    {
+      "ms": 21929,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1613.4063437508617,
+        114.0523472379607,
+        -160.00379945566496
+      ]
+    },
+    {
+      "ms": 22492,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1615.3425637141802,
+        113.20671236367353,
+        -159.45925075868553
+      ]
+    },
+    {
+      "ms": 23052,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1616.6934850760015,
+        112.66115517735221,
+        -159.1276503983338
+      ]
+    },
+    {
+      "ms": 23609,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1618.8085952195163,
+        111.87206924950767,
+        -158.6799170603463
+      ]
+    },
+    {
+      "ms": 24169,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1620.2769597212848,
+        111.36662501948288,
+        -158.4160080378697
+      ]
+    },
+    {
+      "ms": 24732,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1622.5654238940615,
+        110.64124014388351,
+        -158.07452931339526
+      ]
+    },
+    {
+      "ms": 25295,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1624.1474329310588,
+        110.18056150719406,
+        -157.88459881950885
+      ]
+    },
+    {
+      "ms": 25860,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1626.6033869606606,
+        109.52566864344801,
+        -157.65879472879678
+      ]
+    },
+    {
+      "ms": 26427,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1628.2950176528814,
+        109.1141489851124,
+        -157.54911396863008
+      ]
+    },
+    {
+      "ms": 26987,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1630.912252731605,
+        108.53612275322115,
+        -157.4483748145605
+      ]
+    },
+    {
+      "ms": 27547,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1632.7092470862435,
+        108.17785978595391,
+        -157.42519077905035
+      ]
+    },
+    {
+      "ms": 28110,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1635.4811939637557,
+        107.68260452972602,
+        -157.45886295900027
+      ]
+    },
+    {
+      "ms": 28674,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1637.379048688379,
+        107.38136487757244,
+        -157.52838774652986
+      ]
+    },
+    {
+      "ms": 29234,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1640.2987630059026,
+        106.97426249107414,
+        -157.70575592702102
+      ]
+    },
+    {
+      "ms": 29800,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1642.2927201905486,
+        106.73344762415225,
+        -157.8741536693117
+      ]
+    },
+    {
+      "ms": 30371,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1645.3528692759805,
+        106.41930767504041,
+        -158.20441941775002
+      ]
+    },
+    {
+      "ms": 30931,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1647.43790815166,
+        106.24192155903525,
+        -158.4777908817938
+      ]
+    },
+    {
+      "ms": 31552,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1650.6307595783987,
+        106.02493426408388,
+        -158.97004787640896
+      ]
+    },
+    {
+      "ms": 32113,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1652.8015895480548,
+        105.91355310015135,
+        -159.35441283214513
+      ]
+    },
+    {
+      "ms": 32676,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1656.1190017426197,
+        105.79724572260386,
+        -160.01761879812744
+      ]
+    },
+    {
+      "ms": 33367,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1658.4447898950466,
+        105.76166480170761,
+        -160.62866252541968
+      ]
+    },
+    {
+      "ms": 33933,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1659.582227960985,
+        105.75083458835569,
+        -160.89816608411883
+      ]
+    },
+    {
+      "ms": 34503,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1663.0390096801118,
+        105.76025116109132,
+        -161.78046223297676
+      ]
+    },
+    {
+      "ms": 35069,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1666.5599417148435,
+        105.83304732310505,
+        -162.77582257975862
+      ]
+    },
+    {
+      "ms": 35689,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1670.141668156721,
+        105.9697513750392,
+        -163.88727140850736
+      ]
+    },
+    {
+      "ms": 36259,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1672.5615619169414,
+        106.09657616164588,
+        -164.69419896285967
+      ]
+    },
+    {
+      "ms": 36825,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1676.2369071888413,
+        106.3405064176738,
+        -166.00569350744595
+      ]
+    },
+    {
+      "ms": 37393,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1678.7159189549006,
+        106.53895267582946,
+        -166.94866214890232
+      ]
+    },
+    {
+      "ms": 37962,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1682.474888080097,
+        106.89030544567298,
+        -168.4681503651518
+      ]
+    },
+    {
+      "ms": 38526,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1685.0062158766855,
+        107.16023335365522,
+        -169.55235057860986
+      ]
+    },
+    {
+      "ms": 39097,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1688.8383998897111,
+        107.61838965398155,
+        -171.2874444977547
+      ]
+    },
+    {
+      "ms": 39656,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1691.414968493839,
+        107.95911238975897,
+        -172.5178283565592
+      ]
+    },
+    {
+      "ms": 40223,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1695.3095535921277,
+        108.52262940430604,
+        -174.475760286304
+      ]
+    },
+    {
+      "ms": 40793,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1697.9240217893475,
+        108.93290982520806,
+        -175.85701176222915
+      ]
+    },
+    {
+      "ms": 41359,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1701.8698019779931,
+        109.5995195793664,
+        -178.0445891065001
+      ]
+    },
+    {
+      "ms": 41924,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1704.5145721799495,
+        110.07757182572921,
+        -179.58109357396148
+      ]
+    },
+    {
+      "ms": 42494,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1708.4999655001168,
+        110.84418739985597,
+        -182.00465262176954
+      ]
+    },
+    {
+      "ms": 43052,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1711.1671957747137,
+        111.38768361471799,
+        -183.70046579614103
+      ]
+    },
+    {
+      "ms": 43628,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1715.1802641789354,
+        112.25041314582748,
+        -186.3658248482926
+      ]
+    },
+    {
+      "ms": 44212,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1717.8618827260973,
+        112.85649545017984,
+        -188.22464140981864
+      ]
+    },
+    {
+      "ms": 44800,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1721.8903556359912,
+        113.81066408881166,
+        -191.13705362871795
+      ]
+    },
+    {
+      "ms": 45366,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1724.5780777233658,
+        114.4759618941694,
+        -193.16217579388697
+      ]
+    },
+    {
+      "ms": 45930,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1728.6093792772906,
+        115.5161417931348,
+        -196.32628217624335
+      ]
+    },
+    {
+      "ms": 46493,
+      "route": "deep-approach:bet-belt",
+      "open": false,
+      "reading": {
+        "id": "bet-belt",
+        "mode": 0,
+        "geometryMounted": true,
+        "rockCount": 101,
+        "refinedStock": 28,
+        "grainMicron": 40,
+        "modelDrift": 18,
+        "fanTipX": 54.63,
+        "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+      },
+      "active": true,
+      "ship": [
+        1731.294726631533,
+        116.23679447097457,
+        -198.52058848751497
+      ]
+    },
+    {
+      "ms": 47953,
+      "route": "",
+      "open": false,
+      "reading": null,
+      "active": false,
+      "ship": [
+        1731.9623597641942,
+        116.46610289764928,
+        -199.68639321563307
+      ]
+    }
+  ]
+}

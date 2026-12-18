@@ -1,0 +1,98 @@
+{
+  "unaffectedRockFace": {
+    "xyxy": [
+      354,
+      329,
+      504,
+      407
+    ],
+    "averageRGB": 0.0,
+    "changedOver8": 0,
+    "totalPixels": 11700,
+    "maxChannel": 0
+  },
+  "route": "deep-approach:bet-belt",
+  "source": "fa5984dbf84733c90bbb64bd45df6d0d600111449361effe6cf59840fd1173e1",
+  "build": "178d1c56ca854400d9bb628f1022bd152634a40d3280b8fdfe1497b9510d9772",
+  "displayUnitsNotPhysical": true,
+  "regionXYXY": [
+    585,
+    248,
+    854,
+    383
+  ],
+  "pairedCamera": [
+    1603.75155,
+    106.882269,
+    -61.821906,
+    -0.024613,
+    -0.236282,
+    -0.003844,
+    0.971365,
+    40
+  ],
+  "phase": "0.49000",
+  "baseline": {
+    "id": "bet-belt",
+    "mode": 0,
+    "geometryMounted": true,
+    "rockCount": 101,
+    "refinedStock": 28,
+    "grainMicron": 40,
+    "modelDrift": 18,
+    "fanTipX": 54.63,
+    "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+  },
+  "fine": {
+    "id": "bet-belt",
+    "mode": 1,
+    "geometryMounted": true,
+    "rockCount": 101,
+    "refinedStock": 28,
+    "grainMicron": 10,
+    "modelDrift": 72,
+    "fanTipX": 108.63,
+    "label": "碎裂面 · 辐射压分选 | 10 μm · 尘幕漂移 72 u（模型）"
+  },
+  "restored": {
+    "id": "bet-belt",
+    "mode": 0,
+    "geometryMounted": true,
+    "rockCount": 101,
+    "refinedStock": 28,
+    "grainMicron": 40,
+    "modelDrift": 18,
+    "fanTipX": 54.63,
+    "label": "碎裂面 · 辐射压分选 | 40 μm · 尘幕漂移 18 u（模型）"
+  },
+  "A/B": {
+    "averageRGB": 13.05757,
+    "changedOver8": 9594,
+    "totalPixels": 36315,
+    "maxChannel": 167
+  },
+  "A/A-restored": {
+    "averageRGB": 0.0,
+    "changedOver8": 0,
+    "totalPixels": 36315,
+    "maxChannel": 0
+  },
+  "WDisplacement": 16.20397957680489,
+  "replay": {
+    "file": "report/replay.json",
+    "sha256": "be367ddbe4deedd50002fe8bcce78ad1c48c7582804fe1585520b180e6a18e8f"
+  },
+  "restoredControl": {
+    "file": "control/restored.png",
+    "sha256": "b0bf3efd32d08dee3a3811965a825a73b1c9e790a4d46ec886ba2126b7390006"
+  },
+  "coldVideo": {
+    "file": "cold-flythrough.mp4",
+    "sha256": "0f86757c4fffe8d930fb3b6bcd389accccf97fb185c3024aa4220f592bba9eb5"
+  },
+  "coldLog": {
+    "file": "report/continuous.json",
+    "sha256": "352f7845c901f44f0031c615f76b110bb1b7e7d6c623b124358b41ca2b92c03e"
+  },
+  "productionState": "candidate integration only; independent coordinator rerun pending"
+}

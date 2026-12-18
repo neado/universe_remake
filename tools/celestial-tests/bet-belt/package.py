@@ -22,7 +22,11 @@ ab=delta(np.abs(a-b));aa=delta(np.abs(a-c));assert ab['changedOver8']>=100 and a
 frames=[];font=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',19);board=Image.new('RGB',(1120,72+len(r['frames'][::2])*425),'#101922');draw=ImageDraw.Draw(board);draw.text((14,13),'参宿四 · 红巨星抛射尘岩带　|　原生飞行全视口　|　相机盘旋经过同一族碎岩',font=font,fill='white')
 for i,f in enumerate(r['frames']):
  rec=cp(raw/f['file'],'frames/'+f['file']);pic=Image.open(raw/f['file']);rec.update(origin='game-capture',captureScope='viewport',route=route,build=build,viewport=list(pic.size),caption=f['caption']);frames.append(rec)
- pic.thumbnail((540,355));x=12+560*(i%2);y=65+425*(i//2);board.paste(pic,(x,y));draw.text((x,y+360),str(i+1)+'. '+f['caption'],fill='#d2dbe2',font=font)
+ pic.thumbnail((540,355));x=12+560*(i%2);y=65+425*(i//2);board.paste(pic,(x,y));caption=str(i+1)+'. '+f['caption'];lines=['']
+ for char in caption:
+  if draw.textlength(lines[-1]+char,font=font)>535:lines.append('')
+  lines[-1]+=char
+ draw.multiline_text((x,y+356),'\n'.join(lines),fill='#d2dbe2',font=font,spacing=0)
 board.save(out/'contact-sheet.jpg',quality=92);re=cp(raw/'replay.json','report/replay.json');restored=cp(raw/'control-restored.png','control/restored.png');vc=read(video/'capture.json');vid=cp(video/'flythrough.mp4','cold-flythrough.mp4');assert vc['productSha']==ps['explore/atlas-explore.html']['sha256'] and vid['sha256']==vc['videoSha'];vr=cp(video/'capture.json','report/continuous.json')
 assert vc['frameCount']>=25 and vc['travelUnits']>3 and all(not x['open'] for x in vc['telemetry'])
 # Control on the stationary rock face; same exposure and camera as the dust ROI.
