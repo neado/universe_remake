@@ -1,0 +1,3 @@
+Source checkout: ec2e6afccb9f86708110dc7c48bb6037e48bb50dbe27925f5a7d88044460e373 (the source checkpoint, including exact two-file coordination.patch).
+Parent development base: dcb5dcc1a09c877e7a99dbc87c5e9c363a5ecdc26911e2c6ac5568464b6643c0
+From a clean independent archive of that commit, apply docs/celestial/tr1-comet/evidence/coordination.patch; use lockfile dependencies and run node build-html.mjs then node tools/build-explore.mjs. The unchanged Atlas HTML and modified Explore HTML are both frozen. No shared source files are changed on this branch.
