@@ -1,0 +1,186 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-comet",
+  "sourceCommit": "5319b12188d6f7bcc3e78f5b1cede196cbf1a975916dc28602662e6f026ad567",
+  "build": "4358bbbd37561b6e80d0bc946b1c2e8a89a509e77bd39dd1ccff66f0c2e9b4e3",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "ce8fd0af02b90ae76863873f0c8320c3556f781e67b5a43bb7cfe7a4df1ee9ea"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "1fddfbbb11c68b9570ee1f405977d6b16258b4ad86060b5b989bcf8dcc7c3e44"
+    }
+  },
+  "routes": {
+    "deep-approach:arr-comet": {
+      "kind": "flight-scene",
+      "entry": "Arrakis G guide > 沙海掠空冰彗星: default A is mounted before observation. G opens comparison.",
+      "exit": "Esc and the in-game exit button returned to the flight canvas.",
+      "focus": "G close restored launch-button focus, reopen focussed compare; both exits returned focus to explore-canvas.",
+      "reset": "B then G close restores default A while the effect stays mounted; G reopen reports A again.",
+      "neighbor": "G guide to arr-gas returned no comet route/state, returning to arr-comet yields default A.",
+      "movement": "Active flyby moved across the nucleus and pilot W accelerated after exit (see trace).",
+      "change": {
+        "channel": "main-renderer",
+        "action": "Compare on real held flight: actual physical vertex positions scale outwards and dust opacity falls.",
+        "before": "52% A: scale 11.825; ROI 55.689",
+        "after": "52% B: scale 20.339; ROI 43.437; RGB MAE 41.411"
+      },
+      "report": {
+        "file": "report.json",
+        "sha256": "9a9d845567b3ca45105edd5ca7383373725cfbdf5da31f9fc51bd7f1f1bfd916"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/default-entry.png",
+      "sha256": "ae5c2315bc7af810607a42f5fd5d3fe93978f333351f719e5d2b71119d7818d8",
+      "route": "deep-approach:arr-comet",
+      "build": "4358bbbd37561b6e80d0bc946b1c2e8a89a509e77bd39dd1ccff66f0c2e9b4e3",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "Default approach with no G comparison panel",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/10-a.png",
+      "sha256": "b4f511b4265d07674fd9c0db69313b96b44e2eac657e1bc266ebe77c348e80b2",
+      "route": "deep-approach:arr-comet",
+      "build": "4358bbbd37561b6e80d0bc946b1c2e8a89a509e77bd39dd1ccff66f0c2e9b4e3",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "10% of native flyby: A compact torn fan",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/10-b.png",
+      "sha256": "2f8e7b166572bc342a28b12db1fb3860ef44a83b76db4ea8bdbdea5eee08e61d",
+      "route": "deep-approach:arr-comet",
+      "build": "4358bbbd37561b6e80d0bc946b1c2e8a89a509e77bd39dd1ccff66f0c2e9b4e3",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "10% of native flyby: B lifted and diluted fronts",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/31-a.png",
+      "sha256": "d580c15537a342028e8e669868e113ef2d229e1d2274a31e5f5032e987f9b57c",
+      "route": "deep-approach:arr-comet",
+      "build": "4358bbbd37561b6e80d0bc946b1c2e8a89a509e77bd39dd1ccff66f0c2e9b4e3",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "31% of native flyby: A compact torn fan",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/31-b.png",
+      "sha256": "ca80eb8cb0f447d659c8c3e6b455a20481823192a6f70235843f037cba984cc0",
+      "route": "deep-approach:arr-comet",
+      "build": "4358bbbd37561b6e80d0bc946b1c2e8a89a509e77bd39dd1ccff66f0c2e9b4e3",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "31% of native flyby: B lifted and diluted fronts",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/52-a.png",
+      "sha256": "f09e43847b165d7f6af41df629bdb51e5968dbf3224210c07ef2087e9245b556",
+      "route": "deep-approach:arr-comet",
+      "build": "4358bbbd37561b6e80d0bc946b1c2e8a89a509e77bd39dd1ccff66f0c2e9b4e3",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "52% of native flyby: A compact torn fan",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/52-b.png",
+      "sha256": "55325b85a57a211a35a2615e476a2f51d07fea5a3678a0ac201c1ae932d01ded",
+      "route": "deep-approach:arr-comet",
+      "build": "4358bbbd37561b6e80d0bc946b1c2e8a89a509e77bd39dd1ccff66f0c2e9b4e3",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "52% of native flyby: B lifted and diluted fronts",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/72-a.png",
+      "sha256": "8323ab4fcf5a00f88a6bf81c695077a6c7cea812801be52d35df79540192d999",
+      "route": "deep-approach:arr-comet",
+      "build": "4358bbbd37561b6e80d0bc946b1c2e8a89a509e77bd39dd1ccff66f0c2e9b4e3",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "72% of native flyby: A compact torn fan",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/72-b.png",
+      "sha256": "0e88a643ec2629c3fb64aee5f90e170f93359c298259c2d02ff74f6fea5b4abf",
+      "route": "deep-approach:arr-comet",
+      "build": "4358bbbd37561b6e80d0bc946b1c2e8a89a509e77bd39dd1ccff66f0c2e9b4e3",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "72% of native flyby: B lifted and diluted fronts",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/88-a.png",
+      "sha256": "a4966915543f6018b8c4b1a385ef55d076f4f7b351040652b06eec298c1aad7f",
+      "route": "deep-approach:arr-comet",
+      "build": "4358bbbd37561b6e80d0bc946b1c2e8a89a509e77bd39dd1ccff66f0c2e9b4e3",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "88% of native flyby: A compact torn fan",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/88-b.png",
+      "sha256": "8885f09e21314dcce5125933638c1d254ba88da6de12d65b5d76ffdfd19043e3",
+      "route": "deep-approach:arr-comet",
+      "build": "4358bbbd37561b6e80d0bc946b1c2e8a89a509e77bd39dd1ccff66f0c2e9b4e3",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "88% of native flyby: B lifted and diluted fronts",
+      "viewport": [
+        1200,
+        760
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.png",
+    "sha256": "e542a468d5ebb0f5320bc0df33a999da9c827255b4ecac448c9ff71ecf5fcb46"
+  }
+}
