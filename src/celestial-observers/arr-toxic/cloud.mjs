@@ -17,21 +17,38 @@ function noise(x,y,z){
   return lerp(lerp(row(j,k),row(j+1,k),t),lerp(row(j,k+1),row(j+1,k+1),t),u);
 }
 function fb(x,y,z){return .58*noise(x,y,z)+.27*noise(2*z+4,2*x+7,2*y+1)+.15*noise(4*y-8,4*z,4*x+2);}
+// The low deck and lofted streaks both originate in the SAME distorted flow domain.
+// Twist on the unit sphere, so the survey vortex crosses no equirectangular texture seam.
+export const eyeAxis=Object.freeze([.64,.195,.743]);
+const satStep=(a,b,t)=>{let v=sat((t-a)/(b-a));return v*v*(3-2*v)};
 export function sampleCloud(x,y,z){
-  const drift=2.7*y+.43*Math.sin(9*y)+.85*(fb(2.6*x,2.6*y,2.6*z)-.5);
-  const c=Math.cos(drift),s=Math.sin(drift);
-  const a=x*c-z*s,b=x*s+z*c;
-  const swell=fb(3*a+.8*y,5*y,3*b-1.7);
-  const curl=fb(7*a,13*y+3*swell,7*b+1.9*swell);
-  const eye=.65*fb(8*a+2*curl,6*y,8*b)+.35*fb(17*a,19*y,17*b);
-  const phase=17*y+9*swell+3.3*curl;
-  const filaments=.5+.5*Math.sin(3.4*phase+6*eye);
-  const plume=sat(.52+.32*Math.sin(phase)+.27*(curl-.5)+.12*filaments);
-  const absorber=sat(.10+.78*plume*plume+.33*(eye-.38));
-  const fine=.52*filaments+.48*fb(33*a+curl,48*y,33*b);
-  return [absorber,plume,fine];
+  const ex=.640217,ey=.195066,ez=.743252;
+  const eastX=-.757678,eastZ=.652630;
+  const a=x*eastX+z*eastZ,b=-.12730*x+.98078*y-.14780*z;
+  const front=x*ex+y*ey+z*ez;
+  const radial=Math.hypot(a*1.02,b*1.54);
+  const dis=fb(x*7,y*7,z*7)-.5;
+  const r=radial+.021*dis;
+  // Curved, unevenly wound inflow converges onto a bounded eye. No pasted eye sprite.
+  const curl=front>.1?3.93*Math.exp(-5.2*r*r)*(1-satStep(.60,.95,r)):0;
+  const cc=Math.cos(curl),ss=Math.sin(curl);
+  let yy=y+(b*(cc-1)+a*ss/1.54)*.92;
+  let xx=x+(a*(cc-1)-b*1.54*ss)*eastX,zz=z+(a*(cc-1)-b*1.54*ss)*eastZ;
+  const sw=fb(4*xx,6*yy,4*zz), ripple=fb(11*xx+4*sw,20*yy+1.7*sw,11*zz);
+  const shear=yy+.09*(sw-.49)+.027*(ripple-.47)+.042*Math.sin(3.2*xx-4.4*zz);
+  const q=2.45*xx+.85*Math.sin(3*zz+9*shear)+1.32*ripple;
+  const e=fb(9*xx+q,58*shear+1.8*q,9*zz-q);
+  const thread=fb(20*xx-q,133*shear+4.4*e,22*zz+q);
+  const feather=1-satStep(.022,.21,Math.abs(e-.49+.13*(thread-.48)));
+  const jet=.52+.22*Math.sin(17.7*shear+3.1*sw)+.11*Math.sin(32*shear-2.2*ripple)+.23*(sw-.50);
+  const ring=front>0?Math.exp(-Math.pow((r-.161)/.042,2)):0;
+  const clear=front>0?1-satStep(.060,.135,r):0;
+  const plume=sat(.11+.68*jet+.75*(e-.46)+.34*(thread-.46)+.30*ring-.56*clear);
+  const haze=sat(.22+.49*(1-jet)+.44*(sw-.48)+.33*(1-plume)+.27*clear-.28*ring);
+  const cirri=sat(satStep(.39,.76,.4*ripple+.6*thread)*feather*(.38+.77*jet)+.22*ring*(.5+thread));
+  return [haze,plume,cirri];
 }
-export function bake(w=640,h=320){
+export function bake(w=768,h=384){
   const data=new Uint8Array(w*h*4);
   for(let j=0;j<h;j++){
     const lat=(j+.5)/h*Math.PI-Math.PI/2, y=Math.sin(lat), r=Math.cos(lat);
