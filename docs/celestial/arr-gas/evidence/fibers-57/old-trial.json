@@ -1,0 +1,479 @@
+{
+  "id": "arr-gas",
+  "sys": "arrakis-dune",
+  "reference": true,
+  "first": {
+    "route": "deep-approach:arr-gas",
+    "mode": "0",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "upperLayerRadius": 1.012,
+      "deck": "Arrakis • folded jet deck",
+      "mode": 0,
+      "forecastHours": 0,
+      "equatorialDriftDeg": 0,
+      "latitude30DriftDeg": 0,
+      "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+    },
+    "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+  },
+  "entry": {
+    "route": "deep-approach:arr-gas",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "upperLayerRadius": 1.012,
+      "deck": "Arrakis • folded jet deck",
+      "mode": 0,
+      "forecastHours": 0,
+      "equatorialDriftDeg": 0,
+      "latitude30DriftDeg": 0,
+      "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+    },
+    "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+  },
+  "frames": [
+    {
+      "phase": 12,
+      "before": {
+        "route": "deep-approach:arr-gas",
+        "mode": "0",
+        "phase": "0.12000",
+        "active": "scrub",
+        "camera": [
+          2074.00986,
+          53.934934,
+          -1576.17717,
+          -0.101066,
+          -0.595672,
+          -0.161178,
+          0.780373,
+          40
+        ],
+        "measured": {
+          "upperLayerRadius": 1.012,
+          "deck": "Arrakis • folded jet deck",
+          "mode": 0,
+          "forecastHours": 0,
+          "equatorialDriftDeg": 0,
+          "latitude30DriftDeg": 0,
+          "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "after": {
+        "route": "deep-approach:arr-gas",
+        "mode": "1",
+        "phase": "0.12000",
+        "active": "compare",
+        "camera": [
+          2074.00986,
+          53.934934,
+          -1576.17717,
+          -0.101066,
+          -0.595672,
+          -0.161178,
+          0.780373,
+          40
+        ],
+        "measured": {
+          "upperLayerRadius": 1.012,
+          "deck": "Arrakis • folded jet deck",
+          "mode": 1,
+          "forecastHours": 36,
+          "equatorialDriftDeg": 45.72,
+          "latitude30DriftDeg": -29.30629966406541,
+          "label": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+      },
+      "restore": {
+        "route": "deep-approach:arr-gas",
+        "mode": "0",
+        "phase": "0.12000",
+        "active": "compare",
+        "camera": [
+          2074.00986,
+          53.934934,
+          -1576.17717,
+          -0.101066,
+          -0.595672,
+          -0.161178,
+          0.780373,
+          40
+        ],
+        "measured": {
+          "upperLayerRadius": 1.012,
+          "deck": "Arrakis • folded jet deck",
+          "mode": 0,
+          "forecastHours": 0,
+          "equatorialDriftDeg": 0,
+          "latitude30DriftDeg": 0,
+          "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "pathA": "12-a.png",
+      "pathB": "12-b.png",
+      "control": "12-restored.png",
+      "flightA": {
+        "position": [
+          2089.6784156137433,
+          46.178675380152804,
+          -1584.441509389002
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          2089.6784156137433,
+          46.178675380152804,
+          -1584.441509389002
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 35,
+      "before": {
+        "route": "deep-approach:arr-gas",
+        "mode": "0",
+        "phase": "0.35000",
+        "active": "scrub",
+        "camera": [
+          2123.460834,
+          32.047816,
+          -1588.277734,
+          -0.088167,
+          -0.598351,
+          -0.151441,
+          0.781837,
+          40
+        ],
+        "measured": {
+          "upperLayerRadius": 1.012,
+          "deck": "Arrakis • folded jet deck",
+          "mode": 0,
+          "forecastHours": 0,
+          "equatorialDriftDeg": 0,
+          "latitude30DriftDeg": 0,
+          "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "after": {
+        "route": "deep-approach:arr-gas",
+        "mode": "1",
+        "phase": "0.35000",
+        "active": "compare",
+        "camera": [
+          2123.460834,
+          32.047816,
+          -1588.277734,
+          -0.088167,
+          -0.598351,
+          -0.151441,
+          0.781837,
+          40
+        ],
+        "measured": {
+          "upperLayerRadius": 1.012,
+          "deck": "Arrakis • folded jet deck",
+          "mode": 1,
+          "forecastHours": 36,
+          "equatorialDriftDeg": 45.72,
+          "latitude30DriftDeg": -29.30629966406541,
+          "label": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+      },
+      "restore": {
+        "route": "deep-approach:arr-gas",
+        "mode": "0",
+        "phase": "0.35000",
+        "active": "compare",
+        "camera": [
+          2123.460834,
+          32.047816,
+          -1588.277734,
+          -0.088167,
+          -0.598351,
+          -0.151441,
+          0.781837,
+          40
+        ],
+        "measured": {
+          "upperLayerRadius": 1.012,
+          "deck": "Arrakis • folded jet deck",
+          "mode": 0,
+          "forecastHours": 0,
+          "equatorialDriftDeg": 0,
+          "latitude30DriftDeg": 0,
+          "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "pathA": "35-a.png",
+      "pathB": "35-b.png",
+      "control": "35-restored.png",
+      "flightA": {
+        "position": [
+          2138.7339771767324,
+          25.091620228460368,
+          -1596.330693058115
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          2138.7339771767324,
+          25.091620228460368,
+          -1596.330693058115
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 62,
+      "before": {
+        "route": "deep-approach:arr-gas",
+        "mode": "0",
+        "phase": "0.62000",
+        "active": "scrub",
+        "camera": [
+          2150.347803,
+          20.189209,
+          -1594.565527,
+          -0.052512,
+          -0.621064,
+          -0.142541,
+          0.768898,
+          40
+        ],
+        "measured": {
+          "upperLayerRadius": 1.012,
+          "deck": "Arrakis • folded jet deck",
+          "mode": 0,
+          "forecastHours": 0,
+          "equatorialDriftDeg": 0,
+          "latitude30DriftDeg": 0,
+          "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "after": {
+        "route": "deep-approach:arr-gas",
+        "mode": "1",
+        "phase": "0.62000",
+        "active": "compare",
+        "camera": [
+          2150.347803,
+          20.189209,
+          -1594.565527,
+          -0.052512,
+          -0.621064,
+          -0.142541,
+          0.768898,
+          40
+        ],
+        "measured": {
+          "upperLayerRadius": 1.012,
+          "deck": "Arrakis • folded jet deck",
+          "mode": 1,
+          "forecastHours": 36,
+          "equatorialDriftDeg": 45.72,
+          "latitude30DriftDeg": -29.30629966406541,
+          "label": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+      },
+      "restore": {
+        "route": "deep-approach:arr-gas",
+        "mode": "0",
+        "phase": "0.62000",
+        "active": "compare",
+        "camera": [
+          2150.347803,
+          20.189209,
+          -1594.565527,
+          -0.052512,
+          -0.621064,
+          -0.142541,
+          0.768898,
+          40
+        ],
+        "measured": {
+          "upperLayerRadius": 1.012,
+          "deck": "Arrakis • folded jet deck",
+          "mode": 0,
+          "forecastHours": 0,
+          "equatorialDriftDeg": 0,
+          "latitude30DriftDeg": 0,
+          "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "pathA": "62-a.png",
+      "pathB": "62-b.png",
+      "control": "62-restored.png",
+      "flightA": {
+        "position": [
+          2157.3895558891645,
+          16.883363311240593,
+          -1599.7532704432854
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          2157.3895558891645,
+          16.883363311240593,
+          -1599.7532704432854
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 85,
+      "before": {
+        "route": "deep-approach:arr-gas",
+        "mode": "0",
+        "phase": "0.85000",
+        "active": "scrub",
+        "camera": [
+          2155.147591,
+          15.430001,
+          -1589.658194,
+          -0.032006,
+          -0.54616,
+          -0.053169,
+          0.835379,
+          40
+        ],
+        "measured": {
+          "upperLayerRadius": 1.012,
+          "deck": "Arrakis • folded jet deck",
+          "mode": 0,
+          "forecastHours": 0,
+          "equatorialDriftDeg": 0,
+          "latitude30DriftDeg": 0,
+          "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "after": {
+        "route": "deep-approach:arr-gas",
+        "mode": "1",
+        "phase": "0.85000",
+        "active": "compare",
+        "camera": [
+          2155.147591,
+          15.430001,
+          -1589.658194,
+          -0.032006,
+          -0.54616,
+          -0.053169,
+          0.835379,
+          40
+        ],
+        "measured": {
+          "upperLayerRadius": 1.012,
+          "deck": "Arrakis • folded jet deck",
+          "mode": 1,
+          "forecastHours": 36,
+          "equatorialDriftDeg": 45.72,
+          "latitude30DriftDeg": -29.30629966406541,
+          "label": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+      },
+      "restore": {
+        "route": "deep-approach:arr-gas",
+        "mode": "0",
+        "phase": "0.85000",
+        "active": "compare",
+        "camera": [
+          2155.147591,
+          15.430001,
+          -1589.658194,
+          -0.032006,
+          -0.54616,
+          -0.053169,
+          0.835379,
+          40
+        ],
+        "measured": {
+          "upperLayerRadius": 1.012,
+          "deck": "Arrakis • folded jet deck",
+          "mode": 0,
+          "forecastHours": 0,
+          "equatorialDriftDeg": 0,
+          "latitude30DriftDeg": 0,
+          "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "pathA": "85-a.png",
+      "pathB": "85-b.png",
+      "control": "85-restored.png",
+      "flightA": {
+        "position": [
+          2161.2749273652425,
+          13.031992726132257,
+          -1595.9540664149613
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          2161.2749273652425,
+          13.031992726132257,
+          -1595.9540664149613
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "travelFrames": 0,
+  "streamFrames": 0,
+  "browser": "138.0.7204.0",
+  "viewport": [
+    1320,
+    820
+  ],
+  "errors": []
+}

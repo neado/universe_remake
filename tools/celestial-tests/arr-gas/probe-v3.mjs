@@ -70,9 +70,55 @@ async function run(id) {
  try {
   const entryUrl=pathToFileURL(resolve(buildRoot,'dist/explore/atlas-explore.html'));
   entryUrl.searchParams.set('system',sys);
-  if(!process.env.ARR_GAS_DEFAULT)await p.addInitScript(()=>{let api;Object.defineProperty(window,'__ATLAS_EXPLORE__',{configurable:true,get:()=>api,set:value=>{api=value;api.setTimeScale(0);}});});
+  if(process.env.ARR_GAS_TAKEOVER)await p.addInitScript(()=>{
+   // Match the concrete production shader, not a button or route name. No
+   // uniforms, draws, camera, program or material are modified in this probe.
+   window.__gasDrawUse=0;
+   for(const proto of [globalThis.WebGLRenderingContext?.prototype,globalThis.WebGL2RenderingContext?.prototype].filter(Boolean)){
+    const current=new WeakMap(),known=new WeakMap(),use=proto.useProgram;
+    proto.useProgram=function(pg){const res=use.call(this,pg);
+     if(pg && !known.has(pg))known.set(pg,!!(this.getUniformLocation(pg,'highShell')&&this.getUniformLocation(pg,'lead')&&this.getUniformLocation(pg,'weather')));
+     current.set(this,pg?known.get(pg):false);return res;};
+    for(const k of ['drawElements','drawArrays']){const op=proto[k];proto[k]=function(...args){if(current.get(this))window.__gasDrawUse++;return op.apply(this,args);};}
+   }
+  });
+  if(process.env.ARR_GAS_LAYER_DIAGNOSTIC)await p.addInitScript(()=>{
+    window.__arrGasDiag={off:false,counts:[0,0],last:[]};
+    for(const proto of [globalThis.WebGLRenderingContext?.prototype,globalThis.WebGL2RenderingContext?.prototype].filter(Boolean)){
+     for(const op of ['drawElements','drawArrays']){
+      const orig=proto[op], lookup=new WeakMap();
+      proto[op]=function(...args){
+        const d=window.__arrGasDiag,pg=this.getParameter(this.CURRENT_PROGRAM);
+        if(pg){
+         if(!lookup.has(pg))lookup.set(pg,this.getUniformLocation(pg,'highShell'));
+         const loc=lookup.get(pg);
+         if(loc){const k=Math.round(this.getUniform(pg,loc));d.counts[k]++;const ul=this.getUniformLocation(pg,'lead');d.last[k]=this.getUniform(pg,ul);
+          if(d.off && k===1)return;}
+        }
+        return orig.apply(this,args);
+      };
+     }
+    }
+  });
+  if(!process.env.ARR_GAS_DEFAULT && !process.env.ARR_GAS_DEFAULT_STILLS)await p.addInitScript(()=>{let api;Object.defineProperty(window,'__ATLAS_EXPLORE__',{configurable:true,get:()=>api,set:value=>{api=value;api.setTimeScale(0);}});});
   await p.goto(entryUrl.href,{waitUntil:'domcontentloaded'});
   await p.waitForFunction(()=>Boolean(window.__ATLAS_EXPLORE__)&&document.querySelector('#atlas-boot-veil')?.classList.contains('is-done'),null,{timeout:150000,polling:250});
+  if(process.env.ARR_GAS_DEFAULT_STILLS){
+   // Native closed panel exposes no scrub value. Distances below come from
+   // the independently recorded no-input 244-unit 3D survey.
+   await select(id);const info=[];await p.evaluate(()=>{let last=null;window.__flightCoverage={arc:0};
+    function obs(){const s=window.__ATLAS_EXPLORE__.getStatus(),pos=window.__ATLAS_EXPLORE__.getFlightVector().position;
+     if(last)window.__flightCoverage.arc+=Math.hypot(...pos.map((v,i)=>v-last[i]));
+     last=pos;Object.assign(window.__flightCoverage,{active:s.activeDiveActive,pos,time:performance.now()});
+     if(s.activeDiveActive)requestAnimationFrame(obs);}requestAnimationFrame(obs);});
+   for(const arc of [25,96,169]){
+    await p.waitForFunction(k=>window.__flightCoverage.arc>=k,arc,{timeout:150000,polling:100});
+    assert(await selector('compare').isHidden());assert((await scene()).active);const before=await p.evaluate(()=>({...window.__flightCoverage}));
+    await shot('default-'+arc);const after=await p.evaluate(()=>({...window.__flightCoverage}));info.push({arc,before,after});
+   }
+   await p.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().activeDiveActive,null,{timeout:160000,polling:200});
+   await writeFile(out+'/stills.json',JSON.stringify({info,last:await scene(),errors},null,2));assert(!errors.length);return;
+  }
   if(process.env.ARR_GAS_DEFAULT){
   const cdp=await p.context().newCDPSession(p),movie=out+'/stream';await mkdir(movie,{recursive:true});
   const stream=[],pending=[];let recording=true;
@@ -109,6 +155,56 @@ async function run(id) {
   assert.equal(entry.active,'compare');
   assert(await selector('instrument').isHidden());
   assert.equal(Number(entry.mode),0);
+  if(process.env.ARR_GAS_HOLD_PERF){
+   await setPhase(62);const view=(await read()).camera;
+   const records=await p.evaluate(()=>new Promise(resolve=>{const times=[];function frame(t){times.push(t);if(times.length>=39)resolve(times);else requestAnimationFrame(frame);}requestAnimationFrame(frame);}));
+   await writeFile(out+'/frame-times.json',JSON.stringify({records:records.slice(6),warmup:6,pose:view,phase:.62,errors},null,2));
+   assert(!errors.length);return;
+  }
+  if(process.env.ARR_GAS_TAKEOVER){
+   const mode=process.env.ARR_GAS_TAKEOVER;assert(['control','w'].includes(mode));
+   await setPhase(55);const exitStart=await p.evaluate(()=>performance.now());await p.keyboard.press('Escape');await p.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().activeDiveActive);
+   await p.locator('[data-native-flight]').waitFor({state:'hidden',timeout:7500});
+   const focusDelay=await p.evaluate(t=>performance.now()-t,exitStart);assert.equal((await read()).active,'explore-canvas');
+   await p.evaluate(()=>new Promise(resolve=>{let i=0;function frame(){if(++i>=18)resolve();else requestAnimationFrame(frame);}requestAnimationFrame(frame);}));
+   await p.evaluate(()=>{const pts=[],read=()=>window.__ATLAS_EXPLORE__.getFlightVector().position;window.__takeSamples=pts;
+    function tick(t){pts.push({t,pos:read()});if(pts.length<13)requestAnimationFrame(tick);}
+    // Both trials start the same sampling window from an actual trusted keydown.
+    addEventListener('keydown',e=>{if(e.isTrusted&&['KeyW','F16'].includes(e.code))requestAnimationFrame(tick);},{once:true,capture:true});
+   });
+   const key=mode==='w'?'w':'F16',client=await p.context().newCDPSession(p);
+   const inert=type=>client.send('Input.dispatchKeyEvent',{type,key:'F16',code:'F16',windowsVirtualKeyCode:127});
+   if(mode==='w')await p.keyboard.down(key);else await inert('rawKeyDown');
+   try{await p.waitForFunction(()=>window.__takeSamples.length===13,null,{polling:50});}finally{if(mode==='w')await p.keyboard.up(key);else await inert('keyUp');}
+   const samples=await p.evaluate(()=>window.__takeSamples);const displacement=Math.hypot(...samples[0].pos.map((v,i)=>v-samples.at(-1).pos[i]));
+   let neighborDraws;
+   if(mode==='control'){
+    const count=()=>p.evaluate(()=>new Promise(resolve=>{const b=window.__gasDrawUse;let i=0;function frame(){if(++i>=9)resolve(window.__gasDrawUse-b);else requestAnimationFrame(frame);}requestAnimationFrame(frame);}));
+    const leave=async()=>{await p.keyboard.press('Escape');await p.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().activeDiveActive);await p.locator('[data-native-flight]').waitFor({state:'hidden',timeout:7500});};
+    await select(id);await selector('launch').waitFor();const target=await count();await leave();
+    await select(suggestedNeighbor);await p.waitForFunction(()=>window.__ATLAS_EXPLORE__.getStatus().activeDiveActive);const adjacent=await count();await leave();
+    await select(id);await selector('launch').waitFor();const returned=await count();
+    neighborDraws={target:id,adjacentId:suggestedNeighbor,intervals:8,targetDraws:target,adjacentDraws:adjacent,returnedDraws:returned};
+    assert(target>0 && adjacent===0 && returned>0,JSON.stringify(neighborDraws));
+   }
+   await writeFile(out+'/takeover.json',JSON.stringify({mode,key,phase:.55,exitFocusMS:focusDelay,postExitWaitFrames:18,intervals:12,samples,displacement,neighborDraws,errors},null,2));return;
+  }
+  if(process.env.ARR_GAS_LAYER_DIAGNOSTIC){
+   const diagnostics=[];
+   for(const ph of [12,62,85]){
+    await setPhase(ph);
+    for(const mode of ['a','b']){
+     if(mode==='b'){await selector('compare').click();await settled();}
+     const before=await read();await shot(ph+'-'+mode);
+     await p.evaluate(()=>window.__arrGasDiag.off=true);await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r)))));await shot(ph+'-'+mode+'-deck');
+     await p.evaluate(()=>window.__arrGasDiag.off=false);await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r)))));await shot(ph+'-'+mode+'-on');
+     const after=await read();assert.deepEqual(before.camera,after.camera);
+     const draw=await p.evaluate(()=>window.__arrGasDiag);assert(draw.counts[1]>0 && draw.counts[0]>0);diagnostics.push({ph,mode,camera:before.camera,draw});
+    }
+    await selector('compare').click();await settled();
+   }
+   await writeFile(out+'/draw.json',JSON.stringify(diagnostics,null,2));assert.equal(errors.length,0);return;
+  }
   const frames=[];
   for (const phase of phases) {
    await setPhase(phase);

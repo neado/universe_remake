@@ -1,0 +1,198 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-gas",
+  "sourceCommit": "2cfaa9dc06a988a216e384b812b7a414fb795b8c888a0d30f3a6c6d8a06f581b",
+  "build": "bf33f3454987ea2a35dc9cd99b0cd66bd1433f3ccf2bd84fab0d3cd62194af25",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "12a3d2a7f7b58a77a0922abb55866035a8ffa83d60458d5ef752ed9aa847d986"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "de2442dca7217f25ab58d3627140d8d2fd3fb87d3807f526025c0e7342699a46"
+    }
+  },
+  "routes": {
+    "deep-approach:arr-gas": {
+      "kind": "flight-scene",
+      "entry": "Arrakis navigation selected arr-gas; both decks visible before G; G then opened comparison.",
+      "exit": "Escape and visible return button each left actual dive; W moved ship after release.",
+      "reset": "Closing G at +36 returned to 0, reopening showed 0.",
+      "neighbor": "Selected adjacent arr-toxic, verified no arr-gas HUD; reentered arr-gas at 0.",
+      "focus": "Compare control focused on G; both returns focused explore-canvas.",
+      "change": {
+        "channel": "main-renderer",
+        "action": "35% held camera, click real compare: signed 36 model hour differential advection of two physical decks.",
+        "before": "T+0 equatorial displacement 0°, ROI Y 108.23567",
+        "after": "T+36 lower +45.72°, upper +43.1532°; ROI Y 108.32016, RGB8 MAE 31.72953"
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "bbec23b613f37e339bd8c7c5ab266ad62568e44612618e5dd473e205eb66c1cf"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/arrival.png",
+      "sha256": "b238b88ae59dfa7751450be01086a360c92bd93a9e038c3e7494eebc74b9ae5f",
+      "caption": "默认入场 · G 前的独立高层云和极冠",
+      "route": "deep-approach:arr-gas",
+      "build": "bf33f3454987ea2a35dc9cd99b0cd66bd1433f3ccf2bd84fab0d3cd62194af25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/12-a.png",
+      "sha256": "603c93266267b10bd642134128eae3263b83415cb99384a397ee651cdd83fd84",
+      "caption": "12% 远景 · T+0",
+      "route": "deep-approach:arr-gas",
+      "build": "bf33f3454987ea2a35dc9cd99b0cd66bd1433f3ccf2bd84fab0d3cd62194af25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/12-b.png",
+      "sha256": "8008968e24d499a1f0d526a40212a48a36b8248f3c86ea5b8587cf7c400ff3e2",
+      "caption": "12% 远景 · T+36",
+      "route": "deep-approach:arr-gas",
+      "build": "bf33f3454987ea2a35dc9cd99b0cd66bd1433f3ccf2bd84fab0d3cd62194af25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/35-a.png",
+      "sha256": "64db7484d0e1b8764cabe0a80ee264a4f9b5b6cf4722d96274796b0783d1f906",
+      "caption": "35% 中景 · T+0",
+      "route": "deep-approach:arr-gas",
+      "build": "bf33f3454987ea2a35dc9cd99b0cd66bd1433f3ccf2bd84fab0d3cd62194af25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/35-b.png",
+      "sha256": "ffb3c16b3a177d8c8266cdc464a57b8e064e1807ca94f9850afe39678d4da707",
+      "caption": "35% 中景 · T+36",
+      "route": "deep-approach:arr-gas",
+      "build": "bf33f3454987ea2a35dc9cd99b0cd66bd1433f3ccf2bd84fab0d3cd62194af25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/62-a.png",
+      "sha256": "25f4d5b006c21d660a1e3a3b4b82386cc755eb915501498ec7f32b730c831c1d",
+      "caption": "62% 近掠 · T+0",
+      "route": "deep-approach:arr-gas",
+      "build": "bf33f3454987ea2a35dc9cd99b0cd66bd1433f3ccf2bd84fab0d3cd62194af25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/62-b.png",
+      "sha256": "699beecff6352716dfd7814edb415894d5a213b4d62473d5c5569c17443f172c",
+      "caption": "62% 近掠 · T+36",
+      "route": "deep-approach:arr-gas",
+      "build": "bf33f3454987ea2a35dc9cd99b0cd66bd1433f3ccf2bd84fab0d3cd62194af25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/85-a.png",
+      "sha256": "2ebc2684b9e8c381a221289c5c4107cd50de1427e8ff2fb83a04bac4fc40f7eb",
+      "caption": "85% 下游 · T+0",
+      "route": "deep-approach:arr-gas",
+      "build": "bf33f3454987ea2a35dc9cd99b0cd66bd1433f3ccf2bd84fab0d3cd62194af25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/85-b.png",
+      "sha256": "40a2eb4bf461b8adc69671e12bea6023d4e71ce235879e7bd00810e84e6607da",
+      "caption": "85% 下游 · T+36",
+      "route": "deep-approach:arr-gas",
+      "build": "bf33f3454987ea2a35dc9cd99b0cd66bd1433f3ccf2bd84fab0d3cd62194af25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/default-25.png",
+      "sha256": "652f2ea85c9451ddb3dcd253ecef46eb93b04615015f9a5cd5845fc17126be34",
+      "caption": "默认无 G 实飞 · 航程 25 游戏单位 · 云层及风暴随镜头靠近",
+      "route": "deep-approach:arr-gas",
+      "build": "bf33f3454987ea2a35dc9cd99b0cd66bd1433f3ccf2bd84fab0d3cd62194af25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/default-96.png",
+      "sha256": "0820aa8ea168ab312e6fe97bbbd568ce305eebd683b00f8dfd04fb67a04511e2",
+      "caption": "默认无 G 实飞 · 航程 96 游戏单位 · 云层及风暴随镜头靠近",
+      "route": "deep-approach:arr-gas",
+      "build": "bf33f3454987ea2a35dc9cd99b0cd66bd1433f3ccf2bd84fab0d3cd62194af25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/default-169.png",
+      "sha256": "d6f4841abf2276c18c607157a6671c9e08d2d37762dac1e887725f0aad0f8e17",
+      "caption": "默认无 G 实飞 · 航程 169 游戏单位 · 云层及风暴随镜头靠近",
+      "route": "deep-approach:arr-gas",
+      "build": "bf33f3454987ea2a35dc9cd99b0cd66bd1433f3ccf2bd84fab0d3cd62194af25",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "sheet.jpg",
+    "sha256": "191b587152631db1a67e2c3bbac530f677df9f02d1f3da0a74b68ba00f4d0243"
+  }
+}
