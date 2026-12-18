@@ -1,3 +1,6 @@
+import {flyby as velaCapFlyby} from '../celestial-observers/vela-icegiant/geometry.mjs';
+import {canyonPass} from '../celestial-observers/arr-desert/passage.mjs';
+import {quarryPass} from '../celestial-observers/arr-belt/camera.mjs';
 import {basinPass} from '../celestial-observers/ori-moon/navigation.mjs';
 import {cometFlight as orionCometFlight} from '../celestial-observers/ori-comet/camera.mjs';
 import {fractureTrack} from '../celestial-observers/ori-ice/trajectory.mjs';
@@ -613,7 +616,10 @@ export function getBodyShowcaseMeta(spec) {
  * @param {number} uRaw 归一化进度 [0, 1]
  * @param {object} ctx 上下文 { wonders, starPos, systemId, THREE }
  */
+import {riftPass} from '../celestial-observers/vela-lava/flight.mjs';
 export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
+  if(spec?.id==='vela-lava'&&ctx.systemId==='vela-pulsar'&&ctx.THREE){const m=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(m)return riftPass(ctx.THREE,m,spec.radius,uRaw)}
+  if(ctx.systemId==='arrakis-dune' && spec?.id==='arr-desert'){const pose=canyonPass(spec,uRaw,ctx); if(pose)return pose;}
   if (ctx.systemId === 'ancient-gate' && spec?.id === 'ori-comet') return orionCometFlight(spec,uRaw,ctx);
   if (ctx.systemId === 'ancient-gate' && spec?.id === 'ori-moon') {
     const pass=basinPass(spec,uRaw,ctx); if(pass)return pass;
@@ -666,6 +672,7 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
   const u = clamp(Number(uRaw) || 0, 0, 1);
   const THREE = ctx?.THREE;
 
+  if(THREE && ctx.systemId==='vela-pulsar' && spec.id==='vela-icegiant'){const m=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(m)return velaCapFlyby(THREE,m,spec.radius,u);}
   if(THREE && ctx.systemId==='ancient-gate' && spec.id==='ori-ice'){const m=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(m)return fractureTrack(THREE,m,spec.radius,u); }
   if (THREE && isHeliosSpokes(ctx.systemId,spec)) {
     const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
@@ -1084,6 +1091,8 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
     lookAheadDist: Math.max(70, r * 4.5),
   }, THREE);
 
+  // Keep the stock belt path for the ship; track one inertial sample with the exterior camera.
+  if (ctx.systemId==='arrakis-dune' && spec.id==='arr-belt') return quarryPass(spec,u,ctx,pose);
   // 恒星 / 蓝超巨星安全球面净空钳制（保证 shipWorld 与 camWorld 永不低于 radius * 1.85，杜绝扎入日冕白屏与黑块）
   if (spec.isStarAnchor || spec.isDysonAnchor || spec.isPulsar || spec.isBlackHole || r > 100) {
     const minSafeDist = r * 1.92;

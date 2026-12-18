@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';
+import {id,route,systemId,ridges,cloudSample,ray,flyby} from '../../../src/celestial-observers/vela-icegiant/geometry.mjs';
+import {createNativeEffect,hold,active} from '../../../src/celestial-observers/vela-icegiant/native.mjs';
+const context=()=>{let body=new T.Group(),mesh=new T.Mesh(new T.SphereGeometry(31),new T.MeshBasicMaterial());body.userData.planetBody=mesh;body.userData.sunDir=new T.Vector3(-.4,.18,.9);body.add(mesh);return {body,radius:31,id,route,systemId};};
+test('refuse sibling, invalid/duplicate ownership, preserve stock on exit',()=>{const c=context(),m=c.body.userData.planetBody,stock=m.material;
+ for(const e of [{id:'vela-toxic'},{route:'atlas-orbit:'+id},{systemId:'sol'},{radius:0}])assert.equal(createNativeEffect({...c,...e}),null);
+ const effect=createNativeEffect(c);assert.notEqual(m.material,stock);assert.equal(createNativeEffect(c),null);effect.dispose();effect.dispose();assert.equal(m.material,stock);assert.equal(c.body.getObjectByName('VelaCompanionCloudBanks'),undefined);assert(createNativeEffect(c));});
+test('cloud banks rise above sphere, feather at their margins and lower 85% on comparison',()=>{for(const r of ridges){assert.equal(cloudSample(r,.1,-1)[2],0);assert.equal(cloudSample(r,1,0)[2],0);assert(cloudSample(r,0,0)[2]>.003);}
+ const c=context(),e=createNativeEffect(c),A=e.getReadout();assert.equal(A.vertices,8*97*13);assert(A.cloudReliefRatio>.03);
+ let C=c.body.getObjectByName('VelaCompanionCloudBanks');assert.equal(C.geometry.index.count,8*96*12*6);
+ const B=e.toggle();assert(Math.abs(B.cloudReliefRatio/A.cloudReliefRatio-.15)<.001);assert.equal(C.material.uniforms.strength.value,.15);
+ assert.deepEqual(e.resetDefault(),A);e.dispose();});
+test('gliding track keeps craft and eye above cloud deck and look vector smooth',()=>{const c=context();let last,min=10;for(let i=0;i<=160;i++){const p=flyby(T,c.body,c.radius,i/160);assert(p.camWorld.length()/31>1.31);assert(p.shipWorld.length()/31>1.075);assert(Math.abs(p.camUpWorld.dot(p.fwdWorld))<1e-6);if(last)assert(last.dot(p.fwdWorld)>.996);last=p.fwdWorld;min=Math.min(min,p.camWorld.length()/31);}assert(min<1.75);assert(Math.abs(ray(T,.2,.12).length()-1)<1e-8);});
+test('automatic near-volume and frame hold are limited to matching live scene and owner',()=>{const c=context(),e=createNativeEffect(c),d={active:true,bodyId:id,systemId,u:.2,paused:true},s={wonderDive:d,nativeObservationHold:{dive:d},currentSystemId:systemId,warpState:'idle',wonderMeshes:[{spec:{id},mesh:c.body}],clock:{elapsedTime:7,getDelta(){this.elapsedTime+=.1;}},renderSnapshotFrame:()=>true};assert(active(s));assert.equal(hold(s),false);assert.equal(hold(s),true);assert.equal(s.clock.elapsedTime,7);d.bodyId='vela-toxic';assert.equal(hold(s),false);d.bodyId=id;e.dispose();assert.equal(active(s),false);});

@@ -1,3 +1,6 @@
+import {createNativeEffect as velaBanks} from '../celestial-observers/vela-icegiant/native.mjs';
+import {createNativeEffect as arrCanyon} from '../celestial-observers/arr-desert/native.mjs';
+import {createNativeEffect as ochreSection} from '../celestial-observers/arr-belt/native.mjs';
 import {createNativeEffect as orionDesert} from '../celestial-observers/ori-desert/native.mjs';
 import {createNativeEffect as orionShear} from '../celestial-observers/ori-icegiant/native.mjs';
 import {createNativeEffect as orionMoon} from '../celestial-observers/ori-moon/native.mjs';
@@ -22,11 +25,16 @@ import { createNativeEffect as velaComet } from '../celestial-observers/vela-com
 import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-carbon/native.mjs';
 import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
 
+import {createNativeEffect as rift} from '../celestial-observers/vela-lava/native.mjs';
 const targets = new Map([
+  ['vela-lava',['vela-pulsar',rift,'裂壳回凝对照',null,{defaultOnEntry:true}]],
+  ['arr-desert',['arrakis-dune',arrCanyon,'大峡谷光照地形 · 等高线',null,{defaultOnEntry:true}]],
+  ['arr-belt',['arrakis-dune',ochreSection,'角砾剖面对照',null,{defaultOnEntry:true}]],
   ['ori-desert', ['ancient-gate', orionDesert, '古沙遗迹地层风蚀对照', null, { defaultOnEntry: true }]],
   ['ori-icegiant', ['ancient-gate', orionShear, '双纬云迹 · 十六小时风切变', null, { defaultOnEntry: true }]],
   ['ori-moon', ['ancient-gate', orionMoon, '双向斜照陨坑', null, { defaultOnEntry: true }]],
   ['ori-comet', ['ancient-gate', orionComet, '局部旋喷尘幕速度对照', null, { defaultOnEntry: true }]],
+  ['vela-icegiant',['vela-pulsar',velaBanks,'暗涡甲烷伴云高度对照',null,{defaultOnEntry:true}]],
   ['vela-belt',['vela-pulsar',velaFilaments,'激波冷却前缘',null,{defaultOnEntry:true}]],
   ['ori-ice',['ancient-gate',packIce,'浮冰张裂带',null]],
   ['bet-hotjup', ['betelgeuse-supergiant', escapeWake, '大气逃逸包层对照', null]],
