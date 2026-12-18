@@ -1,0 +1,198 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-ice",
+  "sourceCommit": "62bb6b1b9e53e8ba2e9818188726479336d321ef92002fa9cab645b49d3811d6",
+  "build": "e1a7d2828513e247bfc9006c8867893faa458a14b7ffed3c424846c4d44c6124",
+  "products": {
+    "atlas-drift.html": {
+      "file": "frozen/atlas-drift.html",
+      "sha256": "3b7be0d70a60242f9f6acad089c577ceb268475a17e9f9dd6188b8ece1dc8fe4"
+    },
+    "explore/atlas-explore.html": {
+      "file": "frozen/explore/atlas-explore.html",
+      "sha256": "442303876d6089ca656250823c10c276826d98668a1ca07ae85269bda5275418"
+    }
+  },
+  "routes": {
+    "deep-approach:arr-ice": {
+      "kind": "flight-scene",
+      "entry": "阿拉基斯星图选择 arr-ice，默认绘制飞行主景，无需 G。G 打开裸露与填霜的对照控件。",
+      "exit": "Esc 离开近轨巡飞；角色仍在同星系，画布重新接收飞行输入。",
+      "reset": "各次 G 关闭/再开后回到裸露双脊模式 0；见逐组实测。",
+      "neighbor": "同星系 G 星图选择 arr-toxic，本目标 HUD/route 不再出现。",
+      "focus": "G 打开后 compare 获焦；Esc 退出后 explore-canvas 获焦。",
+      "report": {
+        "file": "trial.json",
+        "sha256": "ec7f5f551d2812785a332596152d75049b0c6444a8342a78d2845866a6944201"
+      },
+      "change": {
+        "channel": "main-renderer",
+        "action": "机位 8% 点击切换实景对照；冻结地表 ROI [560, 330, 872, 490] 的平均 Rec.709 编码亮度（0–255）",
+        "before": 172.2659,
+        "after": 186.244
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "08-a.png",
+      "sha256": "d9f743a71f00c74b9d3abc335c546e026c19447da6660209ec21c58dbb6d60be",
+      "caption": "进近起段（8%）· 裸露双脊，同区亮度 172.27/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "e1a7d2828513e247bfc9006c8867893faa458a14b7ffed3c424846c4d44c6124"
+    },
+    {
+      "file": "08-b.png",
+      "sha256": "91c5af6b5501cc8e7c50cbcbc1f6e7392c51b717a228d3193d114d5d23b5cc90",
+      "caption": "进近起段（8%）· 浅霜填沟，同区亮度 186.24/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "e1a7d2828513e247bfc9006c8867893faa458a14b7ffed3c424846c4d44c6124"
+    },
+    {
+      "file": "32-a.png",
+      "sha256": "aa4a74ca3091db3bdfe30f8feaae5fda54d03947fa7affa162065a3ffed0ca54",
+      "caption": "巡飞前段（32%）· 裸露双脊，同区亮度 158.61/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "e1a7d2828513e247bfc9006c8867893faa458a14b7ffed3c424846c4d44c6124"
+    },
+    {
+      "file": "32-b.png",
+      "sha256": "c9d5deaf7fa018fc723553fa21a8edfaca18cfb0997427584c1a81e069b6844d",
+      "caption": "巡飞前段（32%）· 浅霜填沟，同区亮度 182.60/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "e1a7d2828513e247bfc9006c8867893faa458a14b7ffed3c424846c4d44c6124"
+    },
+    {
+      "file": "59-a.png",
+      "sha256": "86a2a9fb09b5116e7150fe181a5360650885db79f0b87b2345191d0b702e913a",
+      "caption": "巡飞中段（59%）· 裸露双脊，同区亮度 143.39/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "e1a7d2828513e247bfc9006c8867893faa458a14b7ffed3c424846c4d44c6124"
+    },
+    {
+      "file": "59-b.png",
+      "sha256": "24e517f2dcecef6072ec243bca37d494e0a71ea0547c1187c054033959387748",
+      "caption": "巡飞中段（59%）· 浅霜填沟，同区亮度 182.15/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "e1a7d2828513e247bfc9006c8867893faa458a14b7ffed3c424846c4d44c6124"
+    },
+    {
+      "file": "86-a.png",
+      "sha256": "9303cfd6b11f2ed319c077dba39886e95412c26d42e9509cb2ee2b019ab0abfe",
+      "caption": "巡飞后段（86%）· 裸露双脊，同区亮度 148.98/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "e1a7d2828513e247bfc9006c8867893faa458a14b7ffed3c424846c4d44c6124"
+    },
+    {
+      "file": "86-b.png",
+      "sha256": "add8ec20da4dda731e8aa85fe5e0c1dcbc89663a7a636df244565f0751ab9a81",
+      "caption": "巡飞后段（86%）· 浅霜填沟，同区亮度 167.32/255",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "route": "deep-approach:arr-ice",
+      "build": "e1a7d2828513e247bfc9006c8867893faa458a14b7ffed3c424846c4d44c6124"
+    },
+    {
+      "file": "default-entry.png",
+      "sha256": "a43139d0712df1d976519e74bd8ab0a781cd4a2f19ff49fc9f77c645f57117c6",
+      "origin": "game-capture",
+      "route": "deep-approach:arr-ice",
+      "build": "e1a7d2828513e247bfc9006c8867893faa458a14b7ffed3c424846c4d44c6124",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "caption": "选中目标后直接入场，未开 G"
+    },
+    {
+      "file": "default-draw-39.png",
+      "sha256": "157e4030af43800ba61488f4676d4fd636e87fcb38f0b2fce4e36e72888d6ea2",
+      "origin": "game-capture",
+      "route": "deep-approach:arr-ice",
+      "build": "e1a7d2828513e247bfc9006c8867893faa458a14b7ffed3c424846c4d44c6124",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "caption": "无操作默认巡飞，原生绘制帧 39"
+    },
+    {
+      "file": "default-draw-66.png",
+      "sha256": "123090677040627c916ebacf9a43cc3ce6e3df99d62244df9bebdc4d76947217",
+      "origin": "game-capture",
+      "route": "deep-approach:arr-ice",
+      "build": "e1a7d2828513e247bfc9006c8867893faa458a14b7ffed3c424846c4d44c6124",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "caption": "无操作默认巡飞，原生绘制帧 66"
+    },
+    {
+      "file": "default-draw-88.png",
+      "sha256": "628a0654c72af1ae16ae5a1aac97efc7a2a4dfb2d45f8d5b2372765961656b66",
+      "origin": "game-capture",
+      "route": "deep-approach:arr-ice",
+      "build": "e1a7d2828513e247bfc9006c8867893faa458a14b7ffed3c424846c4d44c6124",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ],
+      "caption": "无操作默认巡飞，原生绘制帧 89"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "288ce461f6af8eb3fea8b928c84dde45dde86f9feec7234889b544154ce8ad70"
+  }
+}
