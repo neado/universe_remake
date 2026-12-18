@@ -46,9 +46,9 @@ export function thrust(R,material,onBed){
  let seed=5971164;const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223|0)>>>0)/4294967296;
  for(let n=0;n<100;n++){const t=rnd(),s=rnd()-.5,branch=n%4===0?-1:1,originalU=.867-.040*t+s*(.007+.031*t)+.008*branch*t,
   originalV=trace(rafts[3],Math.min(.871,originalU)).zc-.009+.037*t+.013*s+.003*branch,// Keep V4 deposit, plus two short, tapering scatters at lip contacts.
-  edge=n%2?1:-1,u=n<82?originalU:(edge===1?.771:.878)+.016*t+.0018*s,
-  v=n<82?originalV:trace(rafts[4],u).zc+(edge===1?-.020:.0365)+.004*Math.sin(3*t)+.004*s,
-  du=(n<82?1:.58)*(.0015+.0033*rnd())*(1.2-.55*t),dv=du*(.35+.5*rnd()),yaw=rnd()*3.14,
+  edge=n%2?1:-1,u=n<82?originalU:(edge===1?.764:.878)+.016*t+.0018*s,
+  v=n<82?originalV:trace(rafts[4],u).zc+(edge===1?.039:.0365)+.004*Math.sin(3*t)+.004*s,
+  du=(n<82?1:.72)*(.0015+.0033*rnd())*(1.2-.55*t),dv=du*(.35+.5*rnd()),yaw=rnd()*3.14,
   lo=[],hi=[];rnd(); // Retain the V4 fragment outlines.
   for(let j=0;j<5;j++){const a=(j+.20*rnd())*2*Math.PI/5,x=du*Math.cos(a),y=dv*Math.sin(a),xx=x*Math.cos(yaw)-y*Math.sin(yaw),yy=x*Math.sin(yaw)+y*Math.cos(yaw);
    lo.push(vertex(u+xx,v+yy,-.0006,2));hi.push(vertex(u+.82*xx,v+.82*yy,du*(.18+.25*rnd()),0));}
