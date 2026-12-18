@@ -23,7 +23,7 @@ async function run(id) {
  const [sys, suggestedNeighbor, phases]=cases[id];
  const out=saveRoot+'/'+id;
  await mkdir(out,{recursive:true});
- const p=await b.newPage({viewport:{width:1600,height:900},deviceScaleFactor:1});
+ const p=await b.newPage({viewport:process.env.LAVA_CONTINUOUS?{width:896,height:504}:{width:1600,height:900},deviceScaleFactor:1});
  p.setDefaultTimeout(25000);
  const errors=[];
  p.on('pageerror',e=>{errors.push(String(e));console.error(id,'pageerror',String(e));});
@@ -100,14 +100,14 @@ async function run(id) {
     await writeFile(out+'/matched-old.json',JSON.stringify(comp,null,2));return;
   }
   if(process.env.LAVA_CONTINUOUS){
-    await setPhase(35);
+    await setPhase(24);
     const client=await p.context().newCDPSession(p);const samples=[];
     await mkdir(out+'/sequence',{recursive:true});
     const writes=[];
     client.on('Page.screencastFrame',e=>{const k=samples.length;samples.push({file:'f'+k+'.jpg',t:e.metadata.timestamp});writes.push(writeFile(out+'/sequence/f'+k+'.jpg',Buffer.from(e.data,'base64')));void client.send('Page.screencastFrameAck',{sessionId:e.sessionId}).catch(()=>{});});
-    await client.send('Page.startScreencast',{format:'jpeg',quality:84,maxWidth:1120,maxHeight:630,everyNthFrame:1});
+    await client.send('Page.startScreencast',{format:'jpeg',quality:84,maxWidth:896,maxHeight:504,everyNthFrame:1});
     await selector('hold').click();const v0=await scene();const first=await read();
-    await p.waitForFunction(()=>Number(document.querySelector('[data-native-flight]').dataset.phase)>.49,null,{polling:150,timeout:140000});
+    await p.waitForFunction(()=>Number(document.querySelector('[data-native-flight]').dataset.phase)>.69,null,{polling:150,timeout:240000});
     const v1=await scene(),last=await read();await client.send('Page.stopScreencast');await Promise.all(writes);
     const abs=out+'/sequence/';const concat=samples.map((z,i)=>"file '"+abs+z.file+"'\n"+"duration "+(i+1<samples.length?Math.max(.001,samples[i+1].t-z.t):.04)).join('\n');
     await writeFile(out+'/concat.txt',concat+"\n");
