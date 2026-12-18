@@ -31,3 +31,14 @@ test('survey watches one inertial site continuously, retains actual stock craft 
  dist.push(pose.camWorld.distanceTo(pose.lookWorld));prev=pose;}
  assert(Math.max(...dist)/Math.min(...dist)>2.4);assert.equal(quarryPass({id:'arr-desert'},.3,ctx,orig),null);
 });
+import {fitClosePass, CLOSE_INDEX} from '../../../src/celestial-observers/arr-belt/close-pass.mjs';
+test('index 12 keeps its parent orbit; 459 untouched stock transforms; disposal restores exact bytes',()=>{
+ const stock=new T.InstancedMesh(new T.DodecahedronGeometry(1,1),new T.MeshStandardMaterial(),460);
+ assert.equal(fitClosePass(stock),null);
+ stock.setMatrixAt(CLOSE_INDEX,new T.Matrix4().compose(new T.Vector3(1636.57675,26.84067,440.28317),new T.Quaternion(),new T.Vector3(9,8,8)));
+ const saved=stock.instanceMatrix.array.slice(),v=fitClosePass(stock);assert(v);
+ assert.equal(v.chip.parent,stock);assert.equal(v.chip.position.y,Math.fround(26.84067)-46);assert(v.chip.material.uniforms.key.value.length()>.99);
+ for(let i=0;i<460;i++)if(i!==CLOSE_INDEX)assert.deepEqual(stock.instanceMatrix.array.slice(i*16,(i+1)*16),saved.slice(i*16,(i+1)*16));
+ v.dispose();assert.equal(stock.children.length,0);assert.deepEqual(stock.instanceMatrix.array,saved);
+ stock.material.dispose();stock.geometry.dispose();stock.dispose();
+});

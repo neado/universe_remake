@@ -1,6 +1,7 @@
 // Ochre Quarry: physical meshes in the native flight scene. Comparing removes
 // a modeled surface wedge to expose a fictional breccia section, not real ore data.
 import * as T from 'three';
+import {fitClosePass,surveySpalls} from './close-pass.mjs';
 
 export const ID='arr-belt', SYSTEM='arrakis-dune', ROUTE='deep-approach:arr-belt';
 const owners=new WeakSet();
@@ -100,6 +101,7 @@ export function createNativeEffect({body,id,systemId,route,radius}={}){
  if(id!==ID||systemId!==SYSTEM||route!==ROUTE||radius!==1700||owners.has(body)||!body?.isObject3D)return null;
  const stock=body.userData?.rockInst;if(!stock?.isInstancedMesh||stock.parent!==body||stock.count!==460)return null;
  const layer=new Unspun();layer.name='arr-belt:quarry-transect';body.add(layer);owners.add(body);
+ const closePass=fitClosePass(stock);
  let mode=0,dead=false,draws=0;const sections=[],caps=[],lids=[],models=[];
  for(const [x,y,z,r,seed] of OUTCROPS){
   const block=new T.Group(),g=shell(seed),rind=surface(seed,0),cut=surface(seed,1);
@@ -113,17 +115,15 @@ export function createNativeEffect({body,id,systemId,route,radius}={}){
   const report=(_rend,_scene,camera)=>{draws++;const c=new T.Vector3(0,0,.425).applyMatrix4(block.matrixWorld).project(camera); record.projected=[c.x,c.y,c.z].map(v=>+v.toFixed(6));};
   lid.onAfterRender=report;cap.onAfterRender=report;sections.push(record);
  }
- // Fine spalls surrounding the major bodies use one draw call, and cannot
- // enter the ship's flight lane. No geometry, camera, or lighting is changed
- // on the original stock mesh.
+ // The thirteen chips near sample 17 retain their transforms but share its lighting.
  const random=rand(93061),shells=new T.IcosahedronGeometry(1,0),mat=new T.MeshStandardMaterial({color:0x9b7557,roughness:.91});
- const spalls=new T.InstancedMesh(shells,mat,125);const d=new T.Object3D();
+ const spalls=new T.InstancedMesh(shells,mat,112),near=surveySpalls(13);let ni=0,fi=0;const d=new T.Object3D();
  for(let j=0;j<125;j++){let [x,y,z,r]=OUTCROPS[j%OUTCROPS.length];const a=random()*Math.PI*2,dist=r*(1.2+random()*1.6);
   d.position.set(x-dist*.32,y+Math.sin(a)*dist*.69,z+Math.cos(a)*dist);d.rotation.set(random()*5,random()*5,random()*5);
-  const size=1+random()**3*5;d.scale.set(size*1.25,size*.66,size);d.updateMatrix();spalls.setMatrixAt(j,d.matrix);}
- spalls.instanceMatrix.needsUpdate=true;layer.add(spalls);
+  const size=1+random()**3*5;d.scale.set(size*1.25,size*.66,size);d.updateMatrix();if(j%OUTCROPS.length===0)near.setMatrixAt(ni++,d.matrix);else spalls.setMatrixAt(fi++,d.matrix);}
+ spalls.instanceMatrix.needsUpdate=true;near.instanceMatrix.needsUpdate=true;layer.add(spalls,near);
  function getReadout(){return dead?null:{id,mode,draws,exposedFaces:caps.filter(m=>m.visible).length,sections:sections.map(s=>({...s})),label:mode?'虚构采矿带 · 数字剖面：10 处角砾与浅色细脉（模型）':'虚构采矿带 · 表面：赭色风化壳 / 10 处岩样'};}
  function setMode(value){if(dead||(value!==0&&value!==1))return null;mode=value;lids.forEach(m=>m.visible=!mode);caps.forEach(m=>m.visible=!!mode);return getReadout();}
- function dispose(){if(dead)return;dead=true;owners.delete(body);layer.removeFromParent();const resources=new Set();layer.traverse(o=>{if(o.geometry)resources.add(o.geometry);if(o.material)resources.add(o.material);if(o.isInstancedMesh)resources.add(o);});resources.forEach(r=>r.dispose());layer.clear();}
+ function dispose(){if(dead)return;dead=true;closePass?.dispose();owners.delete(body);layer.removeFromParent();const resources=new Set();layer.traverse(o=>{if(o.geometry)resources.add(o.geometry);if(o.material)resources.add(o.material);if(o.isInstancedMesh)resources.add(o);});resources.forEach(r=>r.dispose());layer.clear();}
  return {getReadout,setMode,resetDefault:()=>setMode(0),toggle:()=>setMode(1-mode),update(){},dispose};
 }
