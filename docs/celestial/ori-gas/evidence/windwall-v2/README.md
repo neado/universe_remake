@@ -18,10 +18,12 @@
 - 官方账本保留原 worker/slot 4；不另认领。隔离试用源码 93fde24fff848a184ec9996ae05b8d154a0e636990436fbef608dd695633f48c。已有该基线的 SHA-256 全历史克隆中执行 git fetch <source.bundle的绝对路径> refs/heads/private-ori-gas-v2-source，再在独立工作树检出该 SHA。Node 24、仓库依赖，运行 node build-html.mjs 与 node tools/build-explore.mjs；或直接读取[冻结 Atlas](products/atlas-drift.html) 与[冻结 Explore](products/explore/atlas-explore.html)。
 - Atlas SHA-256：09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625；Explore SHA-256：bafeb07980f2b34a946df93e98be6a334c6241486e9ff1912a48e579baf82bf9。
 - 只提交目标目录内的源码、证据与测试。协调员参照 [integration.patch](integration.patch) 对照最新共享文件逐项接线：默认开主景、按需定格重绘、模板云层隔离、巡飞时追踪同一云界。补丁只相对上述基线，**请勿覆盖共享文件**。
-- [旧/新摄影机位](matched/camera.json)：旧渲染器用原 #56 material 与 shader，搭配新机位/曝光/冻结控制以隔离材质差异，不冒充 #56 原版路线。可从基线应用 [optical-control.patch](optical-control.patch) 复建，Explore 摘要 4e4e202d7683be1ed8c0032e6192e6bf717c643ff61d43c476644a121cc73a51。未经该摄影补丁的开发基线另单独实测，未修改的 Explore SHA 为 279046b5abddb0489e300e8238d56c9758e4293b5743b6db01aec3d48471fba5。摄影对照图不计入新版证据张数。
+- [旧/新摄影机位](matched/camera.json)：旧渲染器用原 #56 material 与 shader，搭配新机位/曝光/冻结控制以隔离材质差异，不冒充 #56 原版路线。三组旧材质复拍采用新版真实控件定格时记下的绝对相机眼位、四元数和 FOV；小数后六位逐项相等，相同渲染曝光 1.0。航迹外不可输入这些对照照片，只在旧材质诊断冻结构建的 12/33/50% 三个玩家可选刻度锁定机位；不改旧 shader、几何或新候选游戏。可从基线应用 [optical-strict-control.patch](optical-strict-control.patch) 复建，Explore 摘要 2ee5f5c8ebd511a52bb926e5490fdbd046d95c487b73ede6a16a51d05b033a5b。性能诊断另用[相对航迹补丁](optical-control.patch)，Explore 摘要 4e4e202d7683be1ed8c0032e6192e6bf717c643ff61d43c476644a121cc73a51。未经该摄影补丁的开发基线另单独实测，未修改的 Explore SHA 为 279046b5abddb0489e300e8238d56c9758e4293b5743b6db01aec3d48471fba5。摄影对照图不计入新版证据张数。
 
 ## 本轮原生实测（不是协调员签收）
 
 10 张完整 1280×800 PNG 同构建。另存的 A 回图不重复计数。窗中测风只提供操作和数值，云的外观与相位在主场景 Three.js 球面上真正变化。机位、曝光与几何均锁定：560×300 云面对照 0→12 h 平均 Δ51.189/255；160965/168000 像素的最大色差大于 8；36 h Δ55.182；回到 0 h 的 168000 像素全部恢复。北纬 18°、南纬 28° 在 +12 h 模型角位移分别为 +20.54°、−19.07°。全窗口录屏 56.95 秒/140 个真实浏览器输出帧；软件渲染录像，不是实时高帧率宣称。G 重开复位、Esc/按钮退出、焦点、W 实测位移 65.810 世界单位、相邻 ori-icegiant 均见逐操作记录；观察期间未收到页面或 GL 错误。
 
-本轮功能证据可独立复验；性能重复冷启动、精确绝对机位光学复拍及协调员双门禁尚未签收。暂不宣称画质或流畅度整体通过。
+本轮功能证据可独立复验；精确绝对机位光学复拍已完成；重复冷启动与协调员双门禁尚未签收。暂不宣称画质或流畅度整体通过。
+
+[远景独立环/云 A/B/A 原图及探针](ring-invariance/)：同一锁定机位，裸环 210×60 区域逐通道最大差 0；同画面北部风墙平均 Δ50.635/255，向南云带 Δ31.650。两处云 ROI 回 0 h 均精确复原。裸环样本证明环面本身未随按钮变化；云面投影阴影的恒定另由同一光向、环半径和不读取历元的遮挡公式及单元测试保证，不把裸环探针误报为直接测得整个环影。

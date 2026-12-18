@@ -1,0 +1,44 @@
+diff --git a/src/celestial-observers/ori-gas/native.mjs b/src/celestial-observers/ori-gas/native.mjs
+index ff1bf45..4442f69 100644
+--- a/src/celestial-observers/ori-gas/native.mjs
++++ b/src/celestial-observers/ori-gas/native.mjs
+@@ -3,16 +3,18 @@ import {epochs,flow,displacement} from './model.mjs';
+ import {vertexShader,fragmentShader} from './shaders.mjs';
+ import {packedDeck} from './coefficients.mjs';
+ const active=new WeakSet(),shells=new Set(['PlanetaryDynamicCloudShell','PlanetaryPolarAuroraShell']);
+-let map=null,loaded=false;
++let map=null,loaded=false;const awaitingUpload=new Set(),primed=new WeakSet();
+ function coefficients(){
+  if(!map){
+   if(typeof document!=='undefined'){
+-   map=new T.TextureLoader().load(packedDeck,()=>{loaded=true;});map.wrapS=T.RepeatWrapping;map.generateMipmaps=true;
++   map=new T.TextureLoader().load(packedDeck,()=>{loaded=true;for(const r of awaitingUpload){try{r.initTexture(map);primed.add(r)}catch{/* normal upload on first material draw */}}awaitingUpload.clear();});map.wrapS=T.RepeatWrapping;map.generateMipmaps=true;
+    map.minFilter=T.LinearMipmapLinearFilter;map.magFilter=T.LinearFilter;map.colorSpace=T.NoColorSpace;
+   }else map=new T.DataTexture(new Uint8Array([100,124,0,255]),1,1);
+  }
+  return map;
+ }
++// Prepare only when constructing this actual planet in its own star system. No lower resolution, no blanket precompile.
++export function primeWindCoefficients(r){if(!r?.initTexture||primed.has(r))return;const tex=coefficients();if(loaded){try{r.initTexture(tex);primed.add(r)}catch{}}else awaitingUpload.add(r);}
+ export function replacesStockFlyby(s){const d=s?.wonderDive;return d?.active&&d.bodyId==='ori-gas'&&d.systemId==='ancient-gate'&&s.currentSystemId===d.systemId&&!s.skyPass&&s.warpState==='idle'&&s.wonderMeshes.some(i=>i.spec.id===d.bodyId&&active.has(i.mesh));}
+ export function createNativeEffect({body,id,radius,systemId,route}={}){
+  if(id!=='ori-gas'||systemId!=='ancient-gate'||route!=='deep-approach:ori-gas'||!body?.isObject3D||active.has(body)||!(radius>0&&Number.isFinite(radius)))return null;
+diff --git a/src/explore/explore-scene.js b/src/explore/explore-scene.js
+index e499c06..47d9b7b 100644
+--- a/src/explore/explore-scene.js
++++ b/src/explore/explore-scene.js
+@@ -1,5 +1,5 @@
+ import {heldFront} from '../celestial-observers/ori-gas/flight.mjs';
+-import {replacesStockFlyby} from '../celestial-observers/ori-gas/native.mjs';
++import {replacesStockFlyby,primeWindCoefficients} from '../celestial-observers/ori-gas/native.mjs';
+ import {replacesAutomaticSky as orionStormIsActive} from '../celestial-observers/ori-icegiant/native.mjs';
+ import {drawHeldCloudFrame} from '../celestial-observers/ori-icegiant/hold.mjs';
+ import {renderHeldVela} from '../celestial-observers/vela-belt/hold.mjs';
+@@ -4281,6 +4281,7 @@ export class ExploreScene {
+     }
+     equator.add(body);
+     group.userData.planetBody = body;
++    if (w.id==='ori-gas' && this.currentSystemId==='ancient-gate') primeWindCoefficients(this.renderer);
+     if (olympus) group.userData.olympusFlow=material.userData.olympus;
+     else this.animatedObjects.push({ obj: body, rotY: 0.008 });
+ 

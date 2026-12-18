@@ -1,0 +1,9 @@
+{
+  "newContinuousFramesChecked": 140,
+  "originalDimensions": [
+    1280,
+    800
+  ],
+  "method": "Downsample each uncut game screencast frame to 160x100; report minimum fraction where any RGB channel >28. Detect fully black sustained frames only, no claim about unsampled intervals or Windows.",
+  "minimumNonblackFraction": 0.1515
+}

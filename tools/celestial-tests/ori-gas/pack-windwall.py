@@ -3,7 +3,7 @@ from PIL import Image,ImageDraw,ImageFont
 from pathlib import Path
 import hashlib,json,shutil,sys,subprocess,numpy as np,statistics as st
 ROOT=Path(sys.argv[1]).resolve();EV=Path(sys.argv[2]).resolve()
-raw=ROOT/'captures';ctrl=ROOT/'controls';EV.mkdir(exist_ok=True,parents=True)
+raw=ROOT/'captures';ctrl=ROOT/'strict-control';EV.mkdir(exist_ok=True,parents=True)
 def mkdir(name):x=EV/name;x.mkdir(exist_ok=True,parents=True);return x
 def load(f):return json.loads(Path(f).read_text())
 def save(f,data):Path(f).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
@@ -29,7 +29,7 @@ grid([(frames/(k+'.png'),v) for k,v in captions.items()],EV/'overview.jpg',2,540
 pairs=[];alignment={}
 for k,i in [('05-fixed-far','远景'),('06-fixed-medium','中景'),('07-fixed-close','近景')]:
  a=old['reports'][k]['pose'];b=r['reports'][k]['pose'];alignment[k]={'old':a,'new':b,'maxAbs':max(abs(x-y) for x,y in zip(a,b))};pairs.extend([(matches/('old-'+k+'.png'),'旧材质 · '+i+'（相同新航迹）'),(frames/(k+'.png'),'新版 · '+i+'（相同机位与曝光）')])
-grid(pairs,matches/'matched.jpg',2,590);save(matches/'camera.json',alignment)
+assert all(v['maxAbs']<=.000001 for v in alignment.values()),'absolute camera matching failed';grid(pairs,matches/'matched.jpg',2,590);save(matches/'camera.json',alignment)
 for f in [raw/'replay.json',ctrl/'replay.json']:
  shutil.copyfile(f,EV/('replay.json' if f.parent==raw else 'matched/control-replay.json'))
 for data in ['oldrun','newrun']:

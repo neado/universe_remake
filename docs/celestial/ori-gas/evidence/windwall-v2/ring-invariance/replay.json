@@ -1,0 +1,220 @@
+{
+  "explore": "bafeb07980f2b34a946df93e98be6a334c6241486e9ff1912a48e579baf82bf9",
+  "kind": "rings",
+  "viewport": [
+    1280,
+    800
+  ],
+  "reports": {
+    "05-fixed-far": {
+      "system": "ancient-gate",
+      "body": "ori-gas",
+      "active": true,
+      "camera": "cruise",
+      "ship": [
+        -1963.1256273459321,
+        -4.368585748273335,
+        -1560.8871283214896
+      ],
+      "focus": "scrub",
+      "hidden": false,
+      "route": "deep-approach:ori-gas",
+      "held": "true",
+      "pose": [
+        -2017.709343,
+        0.434606,
+        -1550.209591,
+        0.131702,
+        0.704345,
+        0.057852,
+        0.695131,
+        40
+      ],
+      "phase": "0.12000",
+      "reading": {
+        "mode": 0,
+        "elapsedModelHours": 0,
+        "northDegrees": 0,
+        "southDegrees": 0,
+        "material": "Stargate | split eyewall and high filaments",
+        "cloudDeckReady": true,
+        "ringShadowEpochIndependent": true,
+        "label": "云带测风 · T+0 h ｜ 北纬18° 0.0° / 南纬28° 0.0° · 模型"
+      }
+    },
+    "12-ring-trace-t12": {
+      "system": "ancient-gate",
+      "body": "ori-gas",
+      "active": true,
+      "camera": "cruise",
+      "ship": [
+        -1963.1256273459321,
+        -4.368585748273335,
+        -1560.8871283214896
+      ],
+      "focus": "compare",
+      "hidden": false,
+      "route": "deep-approach:ori-gas",
+      "held": "true",
+      "pose": [
+        -2017.709343,
+        0.434606,
+        -1550.209591,
+        0.131702,
+        0.704345,
+        0.057852,
+        0.695131,
+        40
+      ],
+      "phase": "0.12000",
+      "reading": {
+        "mode": 1,
+        "elapsedModelHours": 12,
+        "northDegrees": 20.54,
+        "southDegrees": -19.07,
+        "material": "Stargate | split eyewall and high filaments",
+        "cloudDeckReady": true,
+        "ringShadowEpochIndependent": true,
+        "label": "云带测风 · T+12 h ｜ 北纬18° +20.5° / 南纬28° -19.1° · 模型"
+      }
+    },
+    "13-ring-calibration": {
+      "system": "ancient-gate",
+      "body": "ori-gas",
+      "active": true,
+      "camera": "cruise",
+      "ship": [
+        -1963.1256273459321,
+        -4.368585748273335,
+        -1560.8871283214896
+      ],
+      "focus": "compare",
+      "hidden": false,
+      "route": "deep-approach:ori-gas",
+      "held": "true",
+      "pose": [
+        -2017.709343,
+        0.434606,
+        -1550.209591,
+        0.131702,
+        0.704345,
+        0.057852,
+        0.695131,
+        40
+      ],
+      "phase": "0.12000",
+      "reading": {
+        "mode": 0,
+        "elapsedModelHours": 0,
+        "northDegrees": 0,
+        "southDegrees": 0,
+        "material": "Stargate | split eyewall and high filaments",
+        "cloudDeckReady": true,
+        "ringShadowEpochIndependent": true,
+        "label": "云带测风 · T+0 h ｜ 北纬18° 0.0° / 南纬28° 0.0° · 模型"
+      }
+    },
+    "06-fixed-medium": {
+      "system": "ancient-gate",
+      "body": "ori-gas",
+      "active": true,
+      "camera": "cruise",
+      "ship": [
+        -2024.7450836399378,
+        7.010565275855816,
+        -1540.499379411671
+      ],
+      "focus": "scrub",
+      "hidden": false,
+      "route": "deep-approach:ori-gas",
+      "held": "true",
+      "pose": [
+        -2079.24137,
+        9.551221,
+        -1536.426921,
+        0.093904,
+        0.661544,
+        0.063122,
+        0.741322,
+        40
+      ],
+      "phase": "0.33000",
+      "reading": {
+        "mode": 0,
+        "elapsedModelHours": 0,
+        "northDegrees": 0,
+        "southDegrees": 0,
+        "material": "Stargate | split eyewall and high filaments",
+        "cloudDeckReady": true,
+        "ringShadowEpochIndependent": true,
+        "label": "云带测风 · T+0 h ｜ 北纬18° 0.0° / 南纬28° 0.0° · 模型"
+      }
+    },
+    "07-fixed-close": {
+      "system": "ancient-gate",
+      "body": "ori-gas",
+      "active": true,
+      "camera": "cruise",
+      "ship": [
+        -2053.2240754225854,
+        9.701537444827506,
+        -1530.1611018470378
+      ],
+      "focus": "scrub",
+      "hidden": false,
+      "route": "deep-approach:ori-gas",
+      "held": "true",
+      "pose": [
+        -2106.478628,
+        11.353813,
+        -1533.136567,
+        0.062688,
+        0.609137,
+        0.050258,
+        0.788984,
+        40
+      ],
+      "phase": "0.50000",
+      "reading": {
+        "mode": 0,
+        "elapsedModelHours": 0,
+        "northDegrees": 0,
+        "southDegrees": 0,
+        "material": "Stargate | split eyewall and high filaments",
+        "cloudDeckReady": true,
+        "ringShadowEpochIndependent": true,
+        "label": "云带测风 · T+0 h ｜ 北纬18° 0.0° / 南纬28° 0.0° · 模型"
+      }
+    }
+  },
+  "errors": [],
+  "browser": "138.0.7204.0",
+  "open": {
+    "system": "ancient-gate",
+    "body": "ori-gas",
+    "active": true,
+    "camera": "cruise",
+    "ship": [
+      -1954.5977842505276,
+      -8.07596680086688,
+      -1568.6673133082745
+    ],
+    "focus": "compare",
+    "hidden": false,
+    "route": "deep-approach:ori-gas",
+    "held": "false",
+    "pose": null,
+    "phase": "0.05824",
+    "reading": {
+      "mode": 0,
+      "elapsedModelHours": 0,
+      "northDegrees": 0,
+      "southDegrees": 0,
+      "material": "Stargate | split eyewall and high filaments",
+      "cloudDeckReady": true,
+      "ringShadowEpochIndependent": true,
+      "label": "云带测风 · T+0 h ｜ 北纬18° 0.0° / 南纬28° 0.0° · 模型"
+    }
+  },
+  "finished": true
+}

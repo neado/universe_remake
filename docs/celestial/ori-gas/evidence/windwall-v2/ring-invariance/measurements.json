@@ -1,0 +1,44 @@
+{
+  "bare-ring-west": {
+    "ROI": [
+      130,
+      470,
+      340,
+      530
+    ],
+    "pixels": 12600,
+    "meanRGB8": 0.0,
+    "above8": 0,
+    "max": 0,
+    "returnMean": 0.0,
+    "returnMax": 0
+  },
+  "north-eyewall": {
+    "ROI": [
+      470,
+      290,
+      745,
+      390
+    ],
+    "pixels": 27500,
+    "meanRGB8": 50.63481212121212,
+    "above8": 25976,
+    "max": 195,
+    "returnMean": 0.0,
+    "returnMax": 0
+  },
+  "equator-to-south": {
+    "ROI": [
+      455,
+      440,
+      810,
+      545
+    ],
+    "pixels": 37275,
+    "meanRGB8": 31.64989939637827,
+    "above8": 30470,
+    "max": 187,
+    "returnMean": 0.0,
+    "returnMax": 0
+  }
+}

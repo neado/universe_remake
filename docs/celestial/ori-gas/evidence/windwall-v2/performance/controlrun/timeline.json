@@ -1,0 +1,274 @@
+{
+  "browser": "138.0.7204.0",
+  "viewport": [
+    1280,
+    800
+  ],
+  "DPR": 1,
+  "device": "Chromium ANGLE/SwiftShader (not hardware)",
+  "errors": [],
+  "runs": [
+    {
+      "cycle": "cold",
+      "startToSystem": 6354.3,
+      "selectToReady": 6306.6,
+      "closedState": {
+        "focus": "CANVAS",
+        "hidden": false,
+        "mode": "0",
+        "route": "deep-approach:ori-gas",
+        "viewport": true
+      },
+      "defaultFlight": {
+        "ms": [
+          733.2,
+          550,
+          716.7,
+          599.9,
+          816.7,
+          866.6,
+          450,
+          1300,
+          16.6,
+          16.7,
+          799.9,
+          966.7,
+          933.3,
+          500,
+          433.3,
+          433.3,
+          799.9,
+          583.3,
+          533.4,
+          683.3,
+          599.9,
+          683.3
+        ],
+        "n": 22,
+        "p50": 599.9,
+        "p95": 966.7,
+        "max": 1300,
+        "gt100": 20,
+        "gt250": 20
+      },
+      "gToFocus": 44.7,
+      "firstDrawAfterG": 806,
+      "openState": {
+        "focus": "compare",
+        "hidden": false,
+        "mode": "0",
+        "route": "deep-approach:ori-gas",
+        "viewport": true
+      },
+      "activeFlight": {
+        "ms": [
+          483.3,
+          566.7,
+          499.9,
+          616.7,
+          433.3,
+          466.6,
+          583.3,
+          483.3,
+          633.4,
+          583.2,
+          600,
+          516.7,
+          666.7,
+          533.2,
+          750,
+          666.7,
+          916.6,
+          550,
+          416.6,
+          366.7,
+          383.3,
+          516.6
+        ],
+        "n": 22,
+        "p50": 533.2,
+        "p95": 750,
+        "max": 916.6,
+        "gt100": 22,
+        "gt250": 22
+      },
+      "heldState": {
+        "focus": "scrub",
+        "hidden": false,
+        "mode": "0",
+        "route": "deep-approach:ori-gas",
+        "viewport": true
+      },
+      "heldFlight": {
+        "ms": [
+          433.3,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          33.3,
+          16.6,
+          16.8,
+          33.3,
+          16.7
+        ],
+        "n": 14,
+        "p50": 16.7,
+        "p95": 433.3,
+        "max": 433.3,
+        "gt100": 1,
+        "gt250": 1
+      },
+      "compareClicks": [
+        259.8,
+        388.2,
+        429.1,
+        405.5,
+        83.6,
+        335.6
+      ],
+      "exit": {
+        "focus": "CANVAS",
+        "hidden": true,
+        "mode": "",
+        "route": "",
+        "viewport": true
+      }
+    },
+    {
+      "cycle": "warm",
+      "startToSystem": 5139.4,
+      "selectToReady": 3293.3,
+      "closedState": {
+        "focus": "CANVAS",
+        "hidden": false,
+        "mode": "0",
+        "route": "deep-approach:ori-gas",
+        "viewport": true
+      },
+      "defaultFlight": {
+        "ms": [
+          750,
+          466.6,
+          466.7,
+          550,
+          549.9,
+          533.3,
+          533.4,
+          816.6,
+          16.7,
+          516.6,
+          616.7,
+          483.3,
+          749.9,
+          716.7,
+          550,
+          650,
+          1016.6,
+          566.7,
+          549.9,
+          716.6,
+          683.4,
+          399.9
+        ],
+        "n": 22,
+        "p50": 550,
+        "p95": 816.6,
+        "max": 1016.6,
+        "gt100": 21,
+        "gt250": 21
+      },
+      "gToFocus": 13,
+      "firstDrawAfterG": 780.3,
+      "openState": {
+        "focus": "compare",
+        "hidden": false,
+        "mode": "0",
+        "route": "deep-approach:ori-gas",
+        "viewport": true
+      },
+      "activeFlight": {
+        "ms": [
+          366.7,
+          450,
+          483.3,
+          466.6,
+          450,
+          533.3,
+          583.4,
+          599.9,
+          549.9,
+          583.4,
+          650,
+          433.3,
+          449.9,
+          500,
+          600,
+          383.4,
+          449.9,
+          566.7,
+          416.6,
+          650,
+          616.7,
+          599.9
+        ],
+        "n": 22,
+        "p50": 500,
+        "p95": 650,
+        "max": 650,
+        "gt100": 22,
+        "gt250": 22
+      },
+      "heldState": {
+        "focus": "scrub",
+        "hidden": false,
+        "mode": "0",
+        "route": "deep-approach:ori-gas",
+        "viewport": true
+      },
+      "heldFlight": {
+        "ms": [
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.6,
+          16.8,
+          16.5,
+          16.8,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7
+        ],
+        "n": 14,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8,
+        "gt100": 0,
+        "gt250": 0
+      },
+      "compareClicks": [
+        365,
+        546.6,
+        86.3,
+        865.8,
+        672,
+        595
+      ],
+      "exit": {
+        "focus": "CANVAS",
+        "hidden": true,
+        "mode": "",
+        "route": "",
+        "viewport": true
+      }
+    }
+  ]
+}
