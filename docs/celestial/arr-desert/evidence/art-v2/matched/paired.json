@@ -1,0 +1,172 @@
+{
+  "controls": "Supplemental real-game run: player compare button swaps original e2f25f22 and new production terrain/shader implementations at the same instant in a held native scene. Exactly identical camera XYZ/quaternion, FOV, light and target object transform; only the compared extent of the target changes. This comparison-only build is not counted in the production acceptance gallery. Not old stock route or true-device GPU profiling.",
+  "regionUnits": "Unweighted per-channel RGB screen digital numbers, 0–255; fixed ROI excludes markup.",
+  "poses": [
+    {
+      "name": "far",
+      "phase": 0.02,
+      "oldPose": [
+        1013.687355,
+        26.128034,
+        385.023487,
+        -0.046413,
+        -0.141176,
+        -0.259954,
+        0.954117,
+        40
+      ],
+      "newPose": [
+        1013.687355,
+        26.128034,
+        385.023487,
+        -0.046413,
+        -0.141176,
+        -0.259954,
+        0.954117,
+        40
+      ],
+      "maxPoseDifference": 0.0,
+      "oldFile": "matched/old-far.png",
+      "newFile": "matched/new-far.png",
+      "oldSha": "5070fdec054d056fd9a9cbe8890338b51d03d85b00a10348b50527dd8f5c6552",
+      "newSha": "2233ba02e43442ffa7ddfddc8a437a1ed11c26a1f8f364c19a27c0c91ec97f22",
+      "xyxy": [
+        430,
+        300,
+        810,
+        560
+      ],
+      "averageRGBDelta": 31.8959
+    },
+    {
+      "name": "fork",
+      "phase": 0.34,
+      "oldPose": [
+        1023.467883,
+        26.647634,
+        357.814391,
+        -0.118362,
+        -0.020835,
+        -0.201062,
+        0.972178,
+        40
+      ],
+      "newPose": [
+        1023.467883,
+        26.647634,
+        357.814391,
+        -0.118362,
+        -0.020835,
+        -0.201062,
+        0.972178,
+        40
+      ],
+      "maxPoseDifference": 0.0,
+      "oldFile": "matched/old-fork.png",
+      "newFile": "matched/new-fork.png",
+      "oldSha": "61e9bf0d2a2dd09aef63224d6ddc6a024621ab76211ee0c6b1f70e644bd4cbda",
+      "newSha": "280cdf059392e52e0f6c5ae409036c6c6875b57e8190f972de83924a80043ac9",
+      "xyxy": [
+        430,
+        300,
+        810,
+        560
+      ],
+      "averageRGBDelta": 28.6176
+    },
+    {
+      "name": "scree",
+      "phase": 0.73,
+      "oldPose": [
+        1021.248351,
+        28.357905,
+        343.137536,
+        -0.135644,
+        -0.077344,
+        0.066234,
+        0.985511,
+        40
+      ],
+      "newPose": [
+        1021.248351,
+        28.357905,
+        343.137536,
+        -0.135644,
+        -0.077344,
+        0.066234,
+        0.985511,
+        40
+      ],
+      "maxPoseDifference": 0.0,
+      "oldFile": "matched/old-scree.png",
+      "newFile": "matched/new-scree.png",
+      "oldSha": "d534e7ad01a24f8802ded8d9bcd0fd976ea97867c1258ea6b35b1caba027efce",
+      "newSha": "a9dbef6f3cc57a1700109271975fec0606098b5aa15a5c7884f991388314fc62",
+      "xyxy": [
+        430,
+        300,
+        810,
+        560
+      ],
+      "averageRGBDelta": 42.3743
+    }
+  ],
+  "performance": {
+    "old": {
+      "rafSamples": 18,
+      "medianRAF_ms": 833.25,
+      "meanRAF_ms": 839.7833333333336,
+      "raw_ms": [
+        833.3000000000029,
+        766.6999999999971,
+        733.3000000000029,
+        1000,
+        1033.300000000003,
+        833.3000000000029,
+        650,
+        749.8999999999942,
+        866.6999999999971,
+        716.6000000000058,
+        816.5999999999913,
+        733.3000000000029,
+        1150,
+        833.1999999999971,
+        950,
+        916.7000000000116,
+        899.8999999999942,
+        633.3000000000029
+      ]
+    },
+    "new": {
+      "rafSamples": 18,
+      "medianRAF_ms": 833.3000000000029,
+      "meanRAF_ms": 832.377777777778,
+      "raw_ms": [
+        783.3000000000029,
+        766.6999999999971,
+        833.3000000000029,
+        583.1999999999971,
+        600.1000000000058,
+        799.8999999999942,
+        833.3000000000029,
+        1150,
+        683.3000000000029,
+        899.8999999999942,
+        933.3000000000029,
+        933.3999999999942,
+        866.6000000000058,
+        766.5,
+        883.3999999999942,
+        900,
+        733.3000000000029,
+        1033.300000000003
+      ]
+    },
+    "viewport": [
+      1280,
+      800
+    ],
+    "renderer": "Chromium 138 ANGLE SwiftShader; static close camera, 18 consecutive RAF intervals; shared VM, not GPU frame time."
+  },
+  "controlExploreSHA256": "3961a07384c26aa6675a5ae850b094ffa8cc6e160663b2c416af7107f83926dc"
+}
