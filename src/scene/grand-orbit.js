@@ -309,13 +309,17 @@ export function createGrandOrbitStage({
 
   // 4) 巨型星环（土星多层解析本影 + 粒子环；天王星或系外带环巨星冰环）
   if (scale.hasRing && !skipBuiltinRings) {
+    const customInner = !isMainSaturn(body) && Number.isFinite(body?.ringInnerRatio) ? body.ringInnerRatio : null;
+    const customOuter = !isMainSaturn(body) && Number.isFinite(body?.ringOuterRatio) ? body.ringOuterRatio : null;
     if (id === 'saturn' || scale.tier === 'gas-giant') {
       try {
+        const innerRatio = customInner ?? 1.24;
+        const outerRatio = customOuter ?? 2.32;
         const saturnRings = createSaturnRingSystem({
           saturnOptics: isMainSaturn(body),
-          dustTint: id === 'saturn' ? undefined : body.color,
-          innerRadius: R * 1.24,
-          outerRadius: R * 2.32,
+          dustTint: id === 'saturn' ? undefined : (body?.ringColor ?? body?.color),
+          innerRadius: R * innerRatio,
+          outerRadius: R * outerRatio,
           planetRadius: R,
           sunDir,
           particleCount: 520,
@@ -325,8 +329,8 @@ export function createGrandOrbitStage({
         // Tilt the whole planet. The rings, zonal winds and the analytical
         // ring shadow must share one equatorial plane, even during spin.
         primary.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(.42,.22,-.18)));
-        const innerR = isMainSaturn(body) ? SATURN_RING_INNER_RATIO : 1.24;
-        const deltaR = isMainSaturn(body) ? SATURN_RING_OUTER_RATIO - SATURN_RING_INNER_RATIO : 1.08;
+        const innerR = isMainSaturn(body) ? SATURN_RING_INNER_RATIO : innerRatio;
+        const deltaR = isMainSaturn(body) ? SATURN_RING_OUTER_RATIO - SATURN_RING_INNER_RATIO : (outerRatio - innerRatio);
         primary.material.uniforms?.uRingSpan?.value.set(innerR, deltaR);
         primary.add(saturnRings.group);
         installCygnusDRingObservation(body, primary, saturnRings.group);
@@ -340,12 +344,17 @@ export function createGrandOrbitStage({
       } catch { /* fallback */ }
     } else {
       try {
-        const uRing = createUranusRingMesh(R * 1.38, R * 1.92, R, sunDir);
+        const innerRatio = customInner ?? 1.38;
+        const outerRatio = customOuter ?? 1.92;
+        const uRing = createUranusRingMesh(R * innerRatio, R * outerRatio, R, sunDir);
         uRing.name = 'grand-orbit-uranus-rings';
+        if (body?.ringColor && uRing?.material?.uniforms?.uColor) {
+          uRing.material.uniforms.uColor.value.set(body.ringColor);
+        }
         if (id === 'uranus') uRing.rotation.set(1.38, 0.12, 0.15);
         else {
           primary.rotation.set(.48, .45, -.25);
-          primary.material.uniforms?.uRingSpan?.value.set(1.38, .54);
+          primary.material.uniforms?.uRingSpan?.value.set(innerRatio, outerRatio - innerRatio);
         }
         primary.add(uRing);
       } catch { /* fallback */ }
@@ -410,25 +419,35 @@ export function createGrandOrbitStage({
     };
     frameParent(aspect);
     lightGlobe(parentMesh, parentBody.id);
+    const pCustomInner = !isMainSaturn(parentBody) && Number.isFinite(parentBody?.ringInnerRatio) ? parentBody.ringInnerRatio : null;
+    const pCustomOuter = !isMainSaturn(parentBody) && Number.isFinite(parentBody?.ringOuterRatio) ? parentBody.ringOuterRatio : null;
     if (parentTier.hasRing && parentTier.tier !== 'gas-giant') {
+      const pInner = pCustomInner ?? 1.38;
+      const pOuter = pCustomOuter ?? 1.92;
       parentMesh.rotation.set(.48, .45, -.25);
-      parentMesh.material.uniforms?.uRingSpan?.value.set(1.38,.54);
-      parentMesh.add(createUranusRingMesh(parentR * 1.38, parentR * 1.92, parentR, sunDir));
+      parentMesh.material.uniforms?.uRingSpan?.value.set(pInner, pOuter - pInner);
+      const puRing = createUranusRingMesh(parentR * pInner, parentR * pOuter, parentR, sunDir);
+      if (parentBody?.ringColor && puRing?.material?.uniforms?.uColor) {
+        puRing.material.uniforms.uColor.value.set(parentBody.ringColor);
+      }
+      parentMesh.add(puRing);
     } else if (parentTier.hasRing) {
       try {
+        const pInner = pCustomInner ?? 1.24;
+        const pOuter = pCustomOuter ?? 2.28;
         const pr = createSaturnRingSystem({
           saturnOptics: isMainSaturn(parentBody),
-          dustTint: isMainSaturn(parentBody) ? undefined : parentBody.hasRing ? parentBody.color : undefined,
-          innerRadius: parentR * 1.24,
-          outerRadius: parentR * 2.28,
+          dustTint: isMainSaturn(parentBody) ? undefined : parentBody.hasRing ? (parentBody.ringColor ?? parentBody.color) : undefined,
+          innerRadius: parentR * pInner,
+          outerRadius: parentR * pOuter,
           planetRadius: parentR,
           sunDir,
           particleCount: 160,
           chunkScale: .22,
         });
         parentMesh.rotation.set(.42, .18, -.39);
-        const innerR = isMainSaturn(parentBody) ? SATURN_RING_INNER_RATIO : 1.24;
-        const deltaR = isMainSaturn(parentBody) ? SATURN_RING_OUTER_RATIO - SATURN_RING_INNER_RATIO : 1.04;
+        const innerR = isMainSaturn(parentBody) ? SATURN_RING_INNER_RATIO : pInner;
+        const deltaR = isMainSaturn(parentBody) ? SATURN_RING_OUTER_RATIO - SATURN_RING_INNER_RATIO : (pOuter - pInner);
         parentMesh.material.uniforms?.uRingSpan?.value.set(innerR, deltaR);
         parentMesh.add(pr.group);
         const context = { sunDir, cameraPos: null };
