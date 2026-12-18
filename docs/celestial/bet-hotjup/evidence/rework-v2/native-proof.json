@@ -1,0 +1,159 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "bet-hotjup",
+  "sourceCommit": "7a552a2b51af099897978fc05d84dcc2534014e9acb6ab45001b215e14c33081",
+  "build": "d51fe63dabce2bdd5c028185545861e66645ad3a7f237eb15b57550a64fd1163",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "8ace41a5d7ac95a2e01aed5a6006e22c3dc8d469743a4277cdadfaa2f6ea3531"
+    }
+  },
+  "routes": {
+    "deep-approach:bet-hotjup": {
+      "kind": "flight-scene",
+      "entry": "G 目录选择赤焰热木星，未打开控件即可见紧致逸流；G 打开对照。",
+      "exit": "Esc 退出，观测控件隐藏。",
+      "reset": "四个固定机位 A/B/A，关闭 G 复位但保留默认渲染，再进入亦为紧致。",
+      "neighbor": "切换相邻 bet-icegiant，目标控件不串线。",
+      "focus": "对照打开时焦点 compare，Esc 后为 explore-canvas，手动接管有位移。",
+      "change": {
+        "channel": "main-renderer",
+        "action": "机位 59% 同无 HUD 区域 [180, 270, 1470, 720]，A/B 的平均屏幕亮度（0–255）。",
+        "before": 31.199,
+        "after": 43.2968
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "2a10224007e8b66b31a6674c830aac35c5ff9462c610e33dcc5d32b17d25de4f"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "00-entry.png",
+      "sha256": "d372fbf1f230a5f1eec063ed1216fe4235fe83b2398bebea6ad1e28d4dc4e207",
+      "route": "deep-approach:bet-hotjup",
+      "build": "d51fe63dabce2bdd5c028185545861e66645ad3a7f237eb15b57550a64fd1163",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "目录原生进入，尚未按 G；默认紧致逸流随行星出现。"
+    },
+    {
+      "file": "08-compact.png",
+      "sha256": "7165928b6a5f375a1cf570b4e69f13a49e2b6ca8ccba6499c2dd872e79591d37",
+      "route": "deep-approach:bet-hotjup",
+      "build": "d51fe63dabce2bdd5c028185545861e66645ad3a7f237eb15b57550a64fd1163",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞机位 8% · 紧致，行星晨昏亮边与背星侧开放尾迹。"
+    },
+    {
+      "file": "08-extended.png",
+      "sha256": "808b7ee332d3a03f6d1ca35131ffce10e15740c0b1fbb6b80631a395c4627498",
+      "route": "deep-approach:bet-hotjup",
+      "build": "d51fe63dabce2bdd5c028185545861e66645ad3a7f237eb15b57550a64fd1163",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞机位 8% · 延展，行星晨昏亮边与背星侧开放尾迹。"
+    },
+    {
+      "file": "32-compact.png",
+      "sha256": "5566fcecc99c371c20c246c1b2ef20caaabbf83b36a53cea8e0e08da538f5278",
+      "route": "deep-approach:bet-hotjup",
+      "build": "d51fe63dabce2bdd5c028185545861e66645ad3a7f237eb15b57550a64fd1163",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞机位 32% · 紧致，行星晨昏亮边与背星侧开放尾迹。"
+    },
+    {
+      "file": "32-extended.png",
+      "sha256": "70fa394c7eec10629cf6ac921367c279bd2a926338e11eb63f7f51bedd2e20a1",
+      "route": "deep-approach:bet-hotjup",
+      "build": "d51fe63dabce2bdd5c028185545861e66645ad3a7f237eb15b57550a64fd1163",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞机位 32% · 延展，行星晨昏亮边与背星侧开放尾迹。"
+    },
+    {
+      "file": "59-compact.png",
+      "sha256": "415b7d9ea7b44e1c09ede8b4f0f22d71dcc4dac24688e76a5ec69ab4c545e15c",
+      "route": "deep-approach:bet-hotjup",
+      "build": "d51fe63dabce2bdd5c028185545861e66645ad3a7f237eb15b57550a64fd1163",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞机位 59% · 紧致，行星晨昏亮边与背星侧开放尾迹。"
+    },
+    {
+      "file": "59-extended.png",
+      "sha256": "6e4b331d7e2e70d2ac42b508723aacbebd532eca32e4606c74f5c56b9d35d0df",
+      "route": "deep-approach:bet-hotjup",
+      "build": "d51fe63dabce2bdd5c028185545861e66645ad3a7f237eb15b57550a64fd1163",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞机位 59% · 延展，行星晨昏亮边与背星侧开放尾迹。"
+    },
+    {
+      "file": "86-compact.png",
+      "sha256": "2cc2c7ef1344e36ecdb26699471f73b9d0d8b478e1cf4b1446391babb8d79d7d",
+      "route": "deep-approach:bet-hotjup",
+      "build": "d51fe63dabce2bdd5c028185545861e66645ad3a7f237eb15b57550a64fd1163",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞机位 86% · 紧致，行星晨昏亮边与背星侧开放尾迹。"
+    },
+    {
+      "file": "86-extended.png",
+      "sha256": "ac3d47a5bec9a9fc9ae1321cb2afa70e9d4280d0741c22bb4473d1670ea82046",
+      "route": "deep-approach:bet-hotjup",
+      "build": "d51fe63dabce2bdd5c028185545861e66645ad3a7f237eb15b57550a64fd1163",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "caption": "巡飞机位 86% · 延展，行星晨昏亮边与背星侧开放尾迹。"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "a96742474e68b5c005b50ac5600ff3171d84d0b4b8a142d6cb679fafa6b6067e"
+  }
+}

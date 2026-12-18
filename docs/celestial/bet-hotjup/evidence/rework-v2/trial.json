@@ -1,0 +1,1388 @@
+{
+  "id": "bet-hotjup",
+  "sys": "betelgeuse-supergiant",
+  "exploreSHA256": "8ace41a5d7ac95a2e01aed5a6006e22c3dc8d469743a4277cdadfaa2f6ea3531",
+  "firstView": {
+    "route": "deep-approach:bet-hotjup",
+    "mode": "0",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "tipRp": 1.8,
+      "axis": [
+        -0.8763622842397487,
+        -0.00033982413424499204,
+        0.4816523967361191
+      ],
+      "label": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+    },
+    "status": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+  },
+  "reentry": {
+    "route": "deep-approach:bet-hotjup",
+    "mode": "0",
+    "phase": "0.87070",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "tipRp": 1.8,
+      "axis": [
+        -0.9029757390589453,
+        -0.0023525799002388245,
+        0.42968509403837235
+      ],
+      "label": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+    },
+    "status": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+  },
+  "entry": {
+    "route": "deep-approach:bet-hotjup",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "tipRp": 1.8,
+      "axis": [
+        -0.8833623524008276,
+        -0.0008479949036426411,
+        0.4686899137655081
+      ],
+      "label": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+    },
+    "status": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+  },
+  "frames": [
+    {
+      "phase": 8,
+      "glCounters": {
+        "AtoB": {
+          "bufferData": 0,
+          "bufferSubData": 0,
+          "createProgram": 0,
+          "linkProgram": 0,
+          "extensionUniform": 1
+        },
+        "BtoA": {
+          "bufferData": 0,
+          "bufferSubData": 0,
+          "createProgram": 0,
+          "linkProgram": 0,
+          "extensionUniform": 1
+        }
+      },
+      "before": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "scrub",
+        "camera": [
+          -966.375583,
+          66.811584,
+          -41.813998,
+          0.017408,
+          0.99457,
+          0.094909,
+          0.03898,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "tipRp": 1.8,
+          "axis": [
+            -0.8848542072917674,
+            -0.0009581092406862604,
+            0.4658670559985335
+          ],
+          "label": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+        },
+        "status": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+      },
+      "after": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "1",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          -966.375583,
+          66.811584,
+          -41.813998,
+          0.017408,
+          0.99457,
+          0.094909,
+          0.03898,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "tipRp": 5.4,
+          "axis": [
+            -0.8848542072917674,
+            -0.0009581092406862604,
+            0.4658670559985335
+          ],
+          "label": "虚构 · 晨昏边缘 / 下风逸流 · 延展 5.4 Rₚ（模型）"
+        },
+        "status": "虚构 · 晨昏边缘 / 下风逸流 · 延展 5.4 Rₚ（模型）"
+      },
+      "restore": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          -966.375583,
+          66.811584,
+          -41.813998,
+          0.017408,
+          0.99457,
+          0.094909,
+          0.03898,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "tipRp": 1.8,
+          "axis": [
+            -0.8848542072917674,
+            -0.0009581092406862604,
+            0.4658670559985335
+          ],
+          "label": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+        },
+        "status": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+      },
+      "pathA": "08-compact.png",
+      "pathB": "08-extended.png",
+      "control": "重新运行 probe-v2 可取得恢复帧 8-restored.png",
+      "flightA": {
+        "position": [
+          -967.8498997351196,
+          60.3273082467244,
+          -31.42840485281214
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -967.8498997351196,
+          60.3273082467244,
+          -31.42840485281214
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 32,
+      "glCounters": {
+        "AtoB": {
+          "bufferData": 0,
+          "bufferSubData": 0,
+          "createProgram": 0,
+          "linkProgram": 0,
+          "extensionUniform": 1
+        },
+        "BtoA": {
+          "bufferData": 0,
+          "bufferSubData": 0,
+          "createProgram": 0,
+          "linkProgram": 0,
+          "extensionUniform": 1
+        }
+      },
+      "before": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "scrub",
+        "camera": [
+          -968.620044,
+          32.521867,
+          39.594279,
+          -0.069972,
+          0.996181,
+          0.037861,
+          0.035973,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "tipRp": 1.8,
+          "axis": [
+            -0.8872311956168432,
+            -0.0011349300108171225,
+            0.4613236580299971
+          ],
+          "label": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+        },
+        "status": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+      },
+      "after": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "1",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          -968.620044,
+          32.521867,
+          39.594279,
+          -0.069972,
+          0.996181,
+          0.037861,
+          0.035973,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "tipRp": 5.4,
+          "axis": [
+            -0.8872311956168432,
+            -0.0011349300108171225,
+            0.4613236580299971
+          ],
+          "label": "虚构 · 晨昏边缘 / 下风逸流 · 延展 5.4 Rₚ（模型）"
+        },
+        "status": "虚构 · 晨昏边缘 / 下风逸流 · 延展 5.4 Rₚ（模型）"
+      },
+      "restore": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          -968.620044,
+          32.521867,
+          39.594279,
+          -0.069972,
+          0.996181,
+          0.037861,
+          0.035973,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "tipRp": 1.8,
+          "axis": [
+            -0.8872311956168432,
+            -0.0011349300108171225,
+            0.4613236580299971
+          ],
+          "label": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+        },
+        "status": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+      },
+      "pathA": "32-compact.png",
+      "pathB": "32-extended.png",
+      "control": "重新运行 probe-v2 可取得恢复帧 32-restored.png",
+      "flightA": {
+        "position": [
+          -977.5454371950098,
+          27.757710616061836,
+          46.645532229844456
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -977.5454371950098,
+          27.757710616061836,
+          46.645532229844456
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 59,
+      "glCounters": {
+        "AtoB": {
+          "bufferData": 0,
+          "bufferSubData": 0,
+          "createProgram": 0,
+          "linkProgram": 0,
+          "extensionUniform": 1
+        },
+        "BtoA": {
+          "bufferData": 0,
+          "bufferSubData": 0,
+          "createProgram": 0,
+          "linkProgram": 0,
+          "extensionUniform": 1
+        }
+      },
+      "before": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "scrub",
+        "camera": [
+          -1054.727788,
+          49.489341,
+          42.932676,
+          0.202944,
+          0.943302,
+          0.030764,
+          -0.260861,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "tipRp": 1.8,
+          "axis": [
+            -0.889434548953885,
+            -0.0013003810280755237,
+            0.4570607094647067
+          ],
+          "label": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+        },
+        "status": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+      },
+      "after": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "1",
+        "phase": "0.59000",
+        "active": "compare",
+        "camera": [
+          -1054.727788,
+          49.489341,
+          42.932676,
+          0.202944,
+          0.943302,
+          0.030764,
+          -0.260861,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "tipRp": 5.4,
+          "axis": [
+            -0.889434548953885,
+            -0.0013003810280755237,
+            0.4570607094647067
+          ],
+          "label": "虚构 · 晨昏边缘 / 下风逸流 · 延展 5.4 Rₚ（模型）"
+        },
+        "status": "虚构 · 晨昏边缘 / 下风逸流 · 延展 5.4 Rₚ（模型）"
+      },
+      "restore": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "compare",
+        "camera": [
+          -1054.727788,
+          49.489341,
+          42.932676,
+          0.202944,
+          0.943302,
+          0.030764,
+          -0.260861,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "tipRp": 1.8,
+          "axis": [
+            -0.889434548953885,
+            -0.0013003810280755237,
+            0.4570607094647067
+          ],
+          "label": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+        },
+        "status": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+      },
+      "pathA": "59-compact.png",
+      "pathB": "59-extended.png",
+      "control": "重新运行 probe-v2 可取得恢复帧 59-restored.png",
+      "flightA": {
+        "position": [
+          -1066.7272951219163,
+          52.065864832776754,
+          44.13822590667161
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -1066.7272951219163,
+          52.065864832776754,
+          44.13822590667161
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": 86,
+      "glCounters": {
+        "AtoB": {
+          "bufferData": 0,
+          "bufferSubData": 0,
+          "createProgram": 0,
+          "linkProgram": 0,
+          "extensionUniform": 1
+        },
+        "BtoA": {
+          "bufferData": 0,
+          "bufferSubData": 0,
+          "createProgram": 0,
+          "linkProgram": 0,
+          "extensionUniform": 1
+        }
+      },
+      "before": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "scrub",
+        "camera": [
+          -1142.840784,
+          113.481852,
+          121.974579,
+          -0.516843,
+          -0.634795,
+          0.090905,
+          0.567137,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "tipRp": 1.8,
+          "axis": [
+            -0.8917575269330694,
+            -0.0014764737971296477,
+            0.4525111415018888
+          ],
+          "label": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+        },
+        "status": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+      },
+      "after": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "1",
+        "phase": "0.86000",
+        "active": "compare",
+        "camera": [
+          -1142.840784,
+          113.481852,
+          121.974579,
+          -0.516843,
+          -0.634795,
+          0.090905,
+          0.567137,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "tipRp": 5.4,
+          "axis": [
+            -0.8917575269330694,
+            -0.0014764737971296477,
+            0.4525111415018888
+          ],
+          "label": "虚构 · 晨昏边缘 / 下风逸流 · 延展 5.4 Rₚ（模型）"
+        },
+        "status": "虚构 · 晨昏边缘 / 下风逸流 · 延展 5.4 Rₚ（模型）"
+      },
+      "restore": {
+        "route": "deep-approach:bet-hotjup",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "compare",
+        "camera": [
+          -1142.840784,
+          113.481852,
+          121.974579,
+          -0.516843,
+          -0.634795,
+          0.090905,
+          0.567137,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "tipRp": 1.8,
+          "axis": [
+            -0.8917575269330694,
+            -0.0014764737971296477,
+            0.4525111415018888
+          ],
+          "label": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+        },
+        "status": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+      },
+      "pathA": "86-compact.png",
+      "pathB": "86-extended.png",
+      "control": "重新运行 probe-v2 可取得恢复帧 86-restored.png",
+      "flightA": {
+        "position": [
+          -1138.5207023704818,
+          121.53478617657011,
+          130.25510705139214
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -1138.5207023704818,
+          121.53478617657011,
+          130.25510705139214
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:bet-hotjup",
+    "mode": "0",
+    "phase": "0.86296",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "tipRp": 1.8,
+      "axis": [
+        -0.8922438301448056,
+        -0.001513558137018381,
+        0.4515513887812696
+      ],
+      "label": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+    },
+    "status": "虚构 · 晨昏边缘 / 下风逸流 · 紧致 1.8 Rₚ（模型）"
+  },
+  "flight0": {
+    "sys": "betelgeuse-supergiant",
+    "id": "bet-hotjup",
+    "active": true,
+    "flight": {
+      "position": [
+        -1138.2220037369136,
+        123.50435147805575,
+        129.6685892043975
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "betelgeuse-supergiant",
+    "id": "bet-hotjup",
+    "active": true,
+    "flight": {
+      "position": [
+        -1136.0718124401499,
+        129.021001682814,
+        130.67032411919195
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "betelgeuse-supergiant",
+    "id": "bet-hotjup",
+    "active": false,
+    "flight": {
+      "position": [
+        -1136.8355247914574,
+        128.96257391979015,
+        129.15680480308194
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "betelgeuse-supergiant",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        -1131.7581982944098,
+        140.45024792947143,
+        132.605395204765
+      ],
+      "velocity": [
+        22.701174181870424,
+        39.92778939916296,
+        22.292709276856858
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.87070",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "bet-icegiant",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.87070",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": [],
+  "frozenSource": "7a552a2b51af099897978fc05d84dcc2534014e9acb6ab45001b215e14c33081",
+  "development": "dcb5dcc1a09c877e7a99dbc87c5e9c363a5ecdc26911e2c6ac5568464b6643c0",
+  "build": "d51fe63dabce2bdd5c028185545861e66645ad3a7f237eb15b57550a64fd1163",
+  "coldBuild2": {
+    "atlas-drift.html": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625",
+    "explore/atlas-explore.html": "8ace41a5d7ac95a2e01aed5a6006e22c3dc8d469743a4277cdadfaa2f6ea3531"
+  },
+  "oldBuildSHA256": {
+    "atlas-drift.html": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625",
+    "explore/atlas-explore.html": "8fb8203d3f68cee1d4e516e37e55f41915c05385dc37902cf1ce415601651ca8"
+  },
+  "testSource": "four fixed stations, actual catalogue, default preset, no custom exposure; identical unchanged camera path",
+  "normalFlightMotion": 6.005016647258847,
+  "manualMotion": 13.024541230650268,
+  "unit": "game world unit",
+  "matchedOldNew": {
+    "8": {
+      "camera": [
+        -958.22338,
+        67.756564,
+        -15.114371,
+        0.018666,
+        0.995039,
+        0.094405,
+        0.025249,
+        40
+      ],
+      "oldNew": {
+        "roiLTRB": [
+          180,
+          270,
+          1470,
+          720
+        ],
+        "pixels": 580500,
+        "over12": 195665,
+        "max": 231,
+        "AmeanY": 43.3179,
+        "BmeanY": 34.8952,
+        "nonblackA": 281508,
+        "nonblackB": 222035
+      },
+      "oldRawSHA256": "4473a7e1c99a4c0e8ae27c6be917e1fd1f2de93c4e2bcd49aa3ddef9fb8163a7",
+      "newRawSHA256": "3d3f61ac4eacda3ee0205b5dd73bd1c8417a9ae1581f529c8d9c22c6dfefafd9",
+      "oldEpochRecord": {
+        "phase": 8,
+        "camera": [
+          -958.22338,
+          67.756564,
+          -15.114371,
+          0.018666,
+          0.995039,
+          0.094405,
+          0.025249,
+          40
+        ],
+        "mode": "1",
+        "quality": "high",
+        "epoch": 0,
+        "route": "deep-approach:bet-hotjup",
+        "exploreSHA256": "8fb8203d3f68cee1d4e516e37e55f41915c05385dc37902cf1ce415601651ca8"
+      },
+      "newEpochRecord": {
+        "phase": 8,
+        "camera": [
+          -958.22338,
+          67.756564,
+          -15.114371,
+          0.018666,
+          0.995039,
+          0.094405,
+          0.025249,
+          40
+        ],
+        "mode": "1",
+        "quality": "high",
+        "epoch": 0,
+        "route": "deep-approach:bet-hotjup",
+        "exploreSHA256": "8ace41a5d7ac95a2e01aed5a6006e22c3dc8d469743a4277cdadfaa2f6ea3531"
+      }
+    },
+    "32": {
+      "camera": [
+        -956.231159,
+        33.686177,
+        71.243363,
+        -0.069007,
+        0.996672,
+        0.03872,
+        0.019584,
+        40
+      ],
+      "oldNew": {
+        "roiLTRB": [
+          180,
+          270,
+          1470,
+          720
+        ],
+        "pixels": 580500,
+        "over12": 325124,
+        "max": 229,
+        "AmeanY": 78.6248,
+        "BmeanY": 69.4046,
+        "nonblackA": 468264,
+        "nonblackB": 402264
+      },
+      "oldRawSHA256": "1892d993460602c7074b5363274f2481dbe6a54da2c68920ac142e3a2f7fe4cf",
+      "newRawSHA256": "bb80aa5a7b3f5d6ef1952264ed37152228a22898de6853d0b640c89cf57221dc",
+      "oldEpochRecord": {
+        "phase": 32,
+        "camera": [
+          -956.231159,
+          33.686177,
+          71.243363,
+          -0.069007,
+          0.996672,
+          0.03872,
+          0.019584,
+          40
+        ],
+        "mode": "1",
+        "quality": "high",
+        "epoch": 0,
+        "route": "deep-approach:bet-hotjup",
+        "exploreSHA256": "8fb8203d3f68cee1d4e516e37e55f41915c05385dc37902cf1ce415601651ca8"
+      },
+      "newEpochRecord": {
+        "phase": 32,
+        "camera": [
+          -956.231159,
+          33.686177,
+          71.243363,
+          -0.069007,
+          0.996672,
+          0.03872,
+          0.019584,
+          40
+        ],
+        "mode": "1",
+        "quality": "high",
+        "epoch": 0,
+        "route": "deep-approach:bet-hotjup",
+        "exploreSHA256": "8ace41a5d7ac95a2e01aed5a6006e22c3dc8d469743a4277cdadfaa2f6ea3531"
+      }
+    },
+    "59": {
+      "camera": [
+        -1040.234105,
+        50.924408,
+        82.394477,
+        0.204064,
+        0.93812,
+        0.026804,
+        -0.278515,
+        40
+      ],
+      "oldNew": {
+        "roiLTRB": [
+          180,
+          270,
+          1470,
+          720
+        ],
+        "pixels": 580500,
+        "over12": 365881,
+        "max": 212,
+        "AmeanY": 48.1069,
+        "BmeanY": 44.0723,
+        "nonblackA": 468903,
+        "nonblackB": 386086
+      },
+      "oldRawSHA256": "51976527890648e48a16bede423b95ddcaf30f625de93165aa4e565eb4c770a2",
+      "newRawSHA256": "2882b61d694911f44930eb4e21c60b58a6463081c155b2c33e236044bedd037a",
+      "oldEpochRecord": {
+        "phase": 59,
+        "camera": [
+          -1040.234105,
+          50.924408,
+          82.394477,
+          0.204064,
+          0.93812,
+          0.026804,
+          -0.278515,
+          40
+        ],
+        "mode": "1",
+        "quality": "high",
+        "epoch": 0,
+        "route": "deep-approach:bet-hotjup",
+        "exploreSHA256": "8fb8203d3f68cee1d4e516e37e55f41915c05385dc37902cf1ce415601651ca8"
+      },
+      "newEpochRecord": {
+        "phase": 59,
+        "camera": [
+          -1040.234105,
+          50.924408,
+          82.394477,
+          0.204064,
+          0.93812,
+          0.026804,
+          -0.278515,
+          40
+        ],
+        "mode": "1",
+        "quality": "high",
+        "epoch": 0,
+        "route": "deep-approach:bet-hotjup",
+        "exploreSHA256": "8ace41a5d7ac95a2e01aed5a6006e22c3dc8d469743a4277cdadfaa2f6ea3531"
+      }
+    },
+    "86": {
+      "camera": [
+        -1122.724415,
+        115.284379,
+        170.389998,
+        -0.51497,
+        -0.622484,
+        0.101412,
+        0.580547,
+        40
+      ],
+      "oldNew": {
+        "roiLTRB": [
+          180,
+          270,
+          1470,
+          720
+        ],
+        "pixels": 580500,
+        "over12": 186428,
+        "max": 218,
+        "AmeanY": 36.916,
+        "BmeanY": 37.9718,
+        "nonblackA": 533890,
+        "nonblackB": 530265
+      },
+      "oldRawSHA256": "c802e536e250a6010bd8fe061dd28b66c7aefa3e4c32ae3496635928e1007432",
+      "newRawSHA256": "8d19a903562576f4c5c879873f86b8a89b04c2efbf8cd4ae8331e085db0c841c",
+      "oldEpochRecord": {
+        "phase": 86,
+        "camera": [
+          -1122.724415,
+          115.284379,
+          170.389998,
+          -0.51497,
+          -0.622484,
+          0.101412,
+          0.580547,
+          40
+        ],
+        "mode": "1",
+        "quality": "high",
+        "epoch": 0,
+        "route": "deep-approach:bet-hotjup",
+        "exploreSHA256": "8fb8203d3f68cee1d4e516e37e55f41915c05385dc37902cf1ce415601651ca8"
+      },
+      "newEpochRecord": {
+        "phase": 86,
+        "camera": [
+          -1122.724415,
+          115.284379,
+          170.389998,
+          -0.51497,
+          -0.622484,
+          0.101412,
+          0.580547,
+          40
+        ],
+        "mode": "1",
+        "quality": "high",
+        "epoch": 0,
+        "route": "deep-approach:bet-hotjup",
+        "exploreSHA256": "8ace41a5d7ac95a2e01aed5a6006e22c3dc8d469743a4277cdadfaa2f6ea3531"
+      }
+    }
+  },
+  "ABA": {
+    "8": {
+      "AB": {
+        "roiLTRB": [
+          180,
+          270,
+          1470,
+          720
+        ],
+        "pixels": 580500,
+        "over12": 62976,
+        "max": 181,
+        "AmeanY": 30.6133,
+        "BmeanY": 34.7211,
+        "nonblackA": 167801,
+        "nonblackB": 222179
+      },
+      "restored": {
+        "roiLTRB": [
+          180,
+          270,
+          1470,
+          720
+        ],
+        "pixels": 580500,
+        "over12": 0,
+        "max": 0,
+        "AmeanY": 30.6133,
+        "BmeanY": 30.6133,
+        "nonblackA": 167801,
+        "nonblackB": 167801
+      }
+    },
+    "32": {
+      "AB": {
+        "roiLTRB": [
+          180,
+          270,
+          1470,
+          720
+        ],
+        "pixels": 580500,
+        "over12": 125850,
+        "max": 188,
+        "AmeanY": 60.004,
+        "BmeanY": 68.3071,
+        "nonblackA": 292087,
+        "nonblackB": 400432
+      },
+      "restored": {
+        "roiLTRB": [
+          180,
+          270,
+          1470,
+          720
+        ],
+        "pixels": 580500,
+        "over12": 0,
+        "max": 0,
+        "AmeanY": 60.004,
+        "BmeanY": 60.004,
+        "nonblackA": 292087,
+        "nonblackB": 292087
+      }
+    },
+    "59": {
+      "AB": {
+        "roiLTRB": [
+          180,
+          270,
+          1470,
+          720
+        ],
+        "pixels": 580500,
+        "over12": 199368,
+        "max": 184,
+        "AmeanY": 31.199,
+        "BmeanY": 43.2968,
+        "nonblackA": 268206,
+        "nonblackB": 390619
+      },
+      "restored": {
+        "roiLTRB": [
+          180,
+          270,
+          1470,
+          720
+        ],
+        "pixels": 580500,
+        "over12": 0,
+        "max": 0,
+        "AmeanY": 31.199,
+        "BmeanY": 31.199,
+        "nonblackA": 268206,
+        "nonblackB": 268206
+      }
+    },
+    "86": {
+      "AB": {
+        "roiLTRB": [
+          180,
+          270,
+          1470,
+          720
+        ],
+        "pixels": 580500,
+        "over12": 138522,
+        "max": 165,
+        "AmeanY": 30.1131,
+        "BmeanY": 37.2574,
+        "nonblackA": 505404,
+        "nonblackB": 515573
+      },
+      "restored": {
+        "roiLTRB": [
+          180,
+          270,
+          1470,
+          720
+        ],
+        "pixels": 580500,
+        "over12": 0,
+        "max": 0,
+        "AmeanY": 30.1131,
+        "BmeanY": 30.1131,
+        "nonblackA": 505404,
+        "nonblackB": 505404
+      }
+    }
+  },
+  "continuous": {
+    "exploreSHA256": "8ace41a5d7ac95a2e01aed5a6006e22c3dc8d469743a4277cdadfaa2f6ea3531",
+    "clipStart": {
+      "sys": "betelgeuse-supergiant",
+      "id": "bet-hotjup",
+      "active": true,
+      "flight": {
+        "position": [
+          -965.1472486758372,
+          68.89769329697452,
+          -39.45572135852532
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cam": "cruise"
+    },
+    "clipEnd": {
+      "sys": "betelgeuse-supergiant",
+      "id": "bet-hotjup",
+      "active": true,
+      "flight": {
+        "position": [
+          -1021.115778525443,
+          26.297883479449908,
+          -27.161097476481686
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cam": "cruise"
+    },
+    "viewport": [
+      896,
+      504
+    ],
+    "errors": [],
+    "artifact": {
+      "file": "flight.webm",
+      "sha256": "86528a74af32dc3f3406595ca83370b2fd3b4f5220983393a13ade97ceb156f9"
+    },
+    "distance": 71.40292645554804,
+    "media": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "vp8",
+          "width": 896,
+          "height": 504,
+          "nb_read_frames": "54"
+        }
+      ],
+      "format": {}
+    },
+    "pixelAudit": {
+      "decodedFrames": 54,
+      "sampleSize": [
+        112,
+        63
+      ],
+      "threshold": "maxChannel>12 RGB8 downsampled",
+      "minimumNonblackPixels": 683,
+      "maximumNonblackPixels": 2299,
+      "entirelyBlackSamples": 0,
+      "firstPTS": 0.0,
+      "lastPTS": 19.345
+    }
+  },
+  "precomputeComparison": {
+    "description": "Node, direct JS object setup only (not GPU/display latency); all times in ms",
+    "measurements": [
+      {
+        "root": "stock",
+        "rows": [
+          {
+            "mountMs": 42.279,
+            "toggleMs": 0.106
+          },
+          {
+            "mountMs": 64.661,
+            "toggleMs": 0.039
+          },
+          {
+            "mountMs": 47.733,
+            "toggleMs": 0.023
+          },
+          {
+            "mountMs": 42.834,
+            "toggleMs": 0.025
+          },
+          {
+            "mountMs": 34.592,
+            "toggleMs": 0.025
+          },
+          {
+            "mountMs": 42.794,
+            "toggleMs": 0.027
+          }
+        ]
+      },
+      {
+        "root": "first",
+        "rows": [
+          {
+            "mountMs": 21.567,
+            "toggleMs": 0.101
+          },
+          {
+            "mountMs": 19.358,
+            "toggleMs": 0.014
+          },
+          {
+            "mountMs": 31.426,
+            "toggleMs": 0.027
+          },
+          {
+            "mountMs": 14.61,
+            "toggleMs": 0.011
+          },
+          {
+            "mountMs": 12.167,
+            "toggleMs": 0.01
+          },
+          {
+            "mountMs": 14.098,
+            "toggleMs": 0.011
+          }
+        ]
+      },
+      {
+        "root": "work",
+        "rows": [
+          {
+            "mountMs": 5.37,
+            "toggleMs": 0.126
+          },
+          {
+            "mountMs": 0.275,
+            "toggleMs": 0.016
+          },
+          {
+            "mountMs": 0.28,
+            "toggleMs": 0.011
+          },
+          {
+            "mountMs": 0.153,
+            "toggleMs": 0.006
+          },
+          {
+            "mountMs": 0.125,
+            "toggleMs": 0.008
+          },
+          {
+            "mountMs": 2.176,
+            "toggleMs": 0.031
+          }
+        ]
+      }
+    ]
+  },
+  "GPUmodeSwitch": [
+    {
+      "AtoB": {
+        "bufferData": 0,
+        "bufferSubData": 0,
+        "createProgram": 0,
+        "linkProgram": 0,
+        "extensionUniform": 1
+      },
+      "BtoA": {
+        "bufferData": 0,
+        "bufferSubData": 0,
+        "createProgram": 0,
+        "linkProgram": 0,
+        "extensionUniform": 1
+      }
+    },
+    {
+      "AtoB": {
+        "bufferData": 0,
+        "bufferSubData": 0,
+        "createProgram": 0,
+        "linkProgram": 0,
+        "extensionUniform": 1
+      },
+      "BtoA": {
+        "bufferData": 0,
+        "bufferSubData": 0,
+        "createProgram": 0,
+        "linkProgram": 0,
+        "extensionUniform": 1
+      }
+    },
+    {
+      "AtoB": {
+        "bufferData": 0,
+        "bufferSubData": 0,
+        "createProgram": 0,
+        "linkProgram": 0,
+        "extensionUniform": 1
+      },
+      "BtoA": {
+        "bufferData": 0,
+        "bufferSubData": 0,
+        "createProgram": 0,
+        "linkProgram": 0,
+        "extensionUniform": 1
+      }
+    },
+    {
+      "AtoB": {
+        "bufferData": 0,
+        "bufferSubData": 0,
+        "createProgram": 0,
+        "linkProgram": 0,
+        "extensionUniform": 1
+      },
+      "BtoA": {
+        "bufferData": 0,
+        "bufferSubData": 0,
+        "createProgram": 0,
+        "linkProgram": 0,
+        "extensionUniform": 1
+      }
+    }
+  ],
+  "geometry": {
+    "triangles": [
+      40960,
+      15632
+    ],
+    "buffersBytesCurrentMode": [
+      914496,
+      388488
+    ],
+    "changedMeshBuffersOnFirstToggle": [
+      2,
+      0
+    ],
+    "coordinateQuantizationMaxRp": 9.5e-05
+  },
+  "performance": {
+    "file": "performance.json",
+    "sha256": "1c81bfba4e95178c7519123a8d890ef23c7c3f9817e45f319f9327b7cc378488"
+  },
+  "oldNormalReplay": {
+    "firstView": {
+      "route": "deep-approach:bet-hotjup",
+      "mode": "",
+      "active": "explore-canvas",
+      "camera": null,
+      "measured": null,
+      "status": "大气逃逸包层对照 · 飞行主景"
+    },
+    "entry": {
+      "route": "deep-approach:bet-hotjup",
+      "mode": "0",
+      "active": "compare",
+      "camera": null,
+      "measured": {
+        "mode": 0,
+        "tipRp": 1.8,
+        "axis": [
+          -0.8833773156594856,
+          -0.0008490960958389302,
+          0.46866170871329116
+        ],
+        "label": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+      },
+      "status": "虚构 · 大气逃逸包层 | 紧致  · 下风端 1.8 Rₚ（模型）"
+    },
+    "neighbor": "bet-icegiant",
+    "reentry": {
+      "route": "deep-approach:bet-hotjup",
+      "mode": "",
+      "phase": "0.87412",
+      "active": "explore-canvas",
+      "camera": null,
+      "measured": null,
+      "status": "大气逃逸包层对照 · 飞行主景"
+    },
+    "errors": []
+  },
+  "stock": {
+    "unmodifiedExploreSHA256": "279046b5abddb0489e300e8238d56c9758e4293b5743b6db01aec3d48471fba5",
+    "matchedOldShapeExploreSHA256": "8fb8203d3f68cee1d4e516e37e55f41915c05385dc37902cf1ce415601651ca8",
+    "genericCatalogueView": {
+      "file": "stock-default.png",
+      "sha256": "ec9b5f75059e2d5a88bc035a8bee10120af3852ffe9bd88c6b5f9b430aec42f2"
+    },
+    "timing": {
+      "file": "stock-performance.json",
+      "sha256": "609d2c27b83e2d2acfa122df877ae49203c69035f703d9147ba87629ca651c73"
+    }
+  },
+  "scope": "Only sampled screenshots checked for visible scene pixels; not a full per-frame blackout detector. No context loss or page error in timing rounds."
+}
