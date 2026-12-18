@@ -1,0 +1,9 @@
+{
+  "id": "ori-gas",
+  "build": "3d2b34ec0aa148ae669f7e3607893aeec7a0dc2f01ad3ad84952a2256fd83354",
+  "frames": 10,
+  "routes": [
+    "deep-approach:ori-gas"
+  ],
+  "verified": "files-and-structure-only; independent live replay still required"
+}

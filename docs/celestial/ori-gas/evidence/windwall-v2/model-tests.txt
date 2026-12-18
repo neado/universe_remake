@@ -1,0 +1,13 @@
+✔ zonal flow, polarity, poles and bad input (2.175639ms)
+✔ actual sphere replacement, target isolation, reversible epochs and disposal (6.96259ms)
+✔ survey path follows one front from entry to close; never enters globe (11.925956ms)
+✔ uniform-only epochs keep ring UV/geometry, host lighting and coefficients stable (2.830123ms)
+✔ held renderer invalidates once per epoch/phase/resize and never fogs a neighboring route (0.779296ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 347.145378
