@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "bet-comet",
+  "sourceCommit": "4f15179b8d0dfe40f2521ef7b5589407dbf920b5c05432bf98bde4f0f8379c5a",
+  "build": "13a99490c0ac9ed3f15800354529434968a95eaaa18ca17ce82b708e9b586595",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "3fe32183f313e8c5ed519668f833499cd1f0d6e23bc92a22795ecdeb74456fcc"
+    }
+  },
+  "routes": {
+    "deep-approach:bet-comet": {
+      "kind": "flight-scene",
+      "entry": "Explore → 参宿四 → G目录 → 红冕掠星彗星；打开模式控制前即有 28,500 枚尘粒。",
+      "exit": "Esc退出专属航线后由 W 驾驶，真实移动 5.63 U。",
+      "reset": "每一组 A/B/A 均保持真实相机；切换到弱分选后关 G，模式 0 且升级网格仍挂载，再开仍为 0。",
+      "neighbor": "bet-outpost 没有红冕彗星路线或粒径面板。",
+      "focus": "开 G 后焦点为 compare；Esc退出后焦点回到 explore-canvas。",
+      "change": {
+        "channel": "main-renderer",
+        "action": "33% 固定相机局部粒径强分选切换至弱分选；以不含 HUD 的矩形中平均显示亮度为指标，粒子位置在主渲染器内改变。",
+        "before": 52.36,
+        "after": 49.4886
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "4ef0180f1fe72133d67b9d7766e3473ad66f7d4179f467666378c1eaac37cd8e"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "09-strong.png",
+      "sha256": "c1d387e278db1e0850e088d52796cd8bf24ec8be3ad2fa70c207acedf4751e63",
+      "caption": "巡飞 9%：细粒优先的展开尘纹，同机位对照。",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:bet-comet",
+      "build": "13a99490c0ac9ed3f15800354529434968a95eaaa18ca17ce82b708e9b586595"
+    },
+    {
+      "file": "09-weak.png",
+      "sha256": "54536781989f2d04e647f6e0b64e73fdb93f2eaf4f73751496d1190b37f6a08d",
+      "caption": "巡飞 9%：粗粒优先的内收尘纹，同机位对照。",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:bet-comet",
+      "build": "13a99490c0ac9ed3f15800354529434968a95eaaa18ca17ce82b708e9b586595"
+    },
+    {
+      "file": "33-strong.png",
+      "sha256": "e32471971974078bed950185e8f92c40312087719fefca90be2bbb7b5f874844",
+      "caption": "巡飞 33%：细粒优先的展开尘纹，同机位对照。",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:bet-comet",
+      "build": "13a99490c0ac9ed3f15800354529434968a95eaaa18ca17ce82b708e9b586595"
+    },
+    {
+      "file": "33-weak.png",
+      "sha256": "40d860599698ebc57e367748d2701446c4372702d95eb597206fdbff3e274606",
+      "caption": "巡飞 33%：粗粒优先的内收尘纹，同机位对照。",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:bet-comet",
+      "build": "13a99490c0ac9ed3f15800354529434968a95eaaa18ca17ce82b708e9b586595"
+    },
+    {
+      "file": "55-strong.png",
+      "sha256": "a15a68d21571ed4ff7d7f8baa6ab0a7d198bea5de4a89f297ce4bdffed22b250",
+      "caption": "巡飞 55%：细粒优先的展开尘纹，同机位对照。",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:bet-comet",
+      "build": "13a99490c0ac9ed3f15800354529434968a95eaaa18ca17ce82b708e9b586595"
+    },
+    {
+      "file": "55-weak.png",
+      "sha256": "63a34d6ba38a0e60ee0ab49346f49e579052d601a529e2561736a03d0921caae",
+      "caption": "巡飞 55%：粗粒优先的内收尘纹，同机位对照。",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:bet-comet",
+      "build": "13a99490c0ac9ed3f15800354529434968a95eaaa18ca17ce82b708e9b586595"
+    },
+    {
+      "file": "85-strong.png",
+      "sha256": "70170e3d1e0bc74b66feebcb4848e26d4c1ed33d670933a214d66c2d621f707a",
+      "caption": "巡飞 85%：细粒优先的展开尘纹，同机位对照。",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:bet-comet",
+      "build": "13a99490c0ac9ed3f15800354529434968a95eaaa18ca17ce82b708e9b586595"
+    },
+    {
+      "file": "85-weak.png",
+      "sha256": "128ff861a316eb8cbbdf38c7e2749d92917ef9577accd2b5eb91740065957a69",
+      "caption": "巡飞 85%：粗粒优先的内收尘纹，同机位对照。",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ],
+      "route": "deep-approach:bet-comet",
+      "build": "13a99490c0ac9ed3f15800354529434968a95eaaa18ca17ce82b708e9b586595"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "399848313df357133da8ad407c2d973bfc2606069057e0cd45fa6b0d6d8e3188"
+  }
+}

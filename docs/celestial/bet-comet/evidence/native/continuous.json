@@ -1,0 +1,202 @@
+{
+  "samples": [
+    {
+      "file": "f0.jpg",
+      "t": 1797562894.135861
+    },
+    {
+      "file": "f1.jpg",
+      "t": 1797562895.680757
+    },
+    {
+      "file": "f2.jpg",
+      "t": 1797562896.649595
+    },
+    {
+      "file": "f3.jpg",
+      "t": 1797562896.829262
+    },
+    {
+      "file": "f4.jpg",
+      "t": 1797562897.974511
+    },
+    {
+      "file": "f5.jpg",
+      "t": 1797562899.246564
+    },
+    {
+      "file": "f6.jpg",
+      "t": 1797562900.079058
+    },
+    {
+      "file": "f7.jpg",
+      "t": 1797562901.210639
+    },
+    {
+      "file": "f8.jpg",
+      "t": 1797562901.955925
+    },
+    {
+      "file": "f9.jpg",
+      "t": 1797562902.711852
+    },
+    {
+      "file": "f10.jpg",
+      "t": 1797562903.631348
+    },
+    {
+      "file": "f11.jpg",
+      "t": 1797562904.49404
+    },
+    {
+      "file": "f12.jpg",
+      "t": 1797562904.734322
+    },
+    {
+      "file": "f13.jpg",
+      "t": 1797562906.373797
+    },
+    {
+      "file": "f14.jpg",
+      "t": 1797562907.301531
+    },
+    {
+      "file": "f15.jpg",
+      "t": 1797562907.432709
+    },
+    {
+      "file": "f16.jpg",
+      "t": 1797562909.04457
+    },
+    {
+      "file": "f17.jpg",
+      "t": 1797562909.760935
+    },
+    {
+      "file": "f18.jpg",
+      "t": 1797562910.719307
+    }
+  ],
+  "first": {
+    "route": "deep-approach:bet-comet",
+    "mode": "0",
+    "phase": "0.35000",
+    "active": "hold",
+    "camera": [
+      -1293.286544,
+      54.828605,
+      758.512271,
+      -0.241478,
+      0.471931,
+      0.135692,
+      0.836993,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "id": "bet-comet",
+      "channel": "main-renderer",
+      "grains": 28500,
+      "ions": 5600,
+      "geometryMounted": true,
+      "relativeBeta": 1,
+      "positionSample": [
+        11.88025,
+        0.0091,
+        7.23928
+      ],
+      "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+    },
+    "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+  },
+  "last": {
+    "route": "deep-approach:bet-comet",
+    "mode": "0",
+    "phase": "0.49329",
+    "active": "hold",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "id": "bet-comet",
+      "channel": "main-renderer",
+      "grains": 28500,
+      "ions": 5600,
+      "geometryMounted": true,
+      "relativeBeta": 1,
+      "positionSample": [
+        11.88025,
+        0.0091,
+        7.23928
+      ],
+      "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+    },
+    "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+  },
+  "v0": {
+    "sys": "betelgeuse-supergiant",
+    "id": "bet-comet",
+    "active": true,
+    "flight": {
+      "position": [
+        -1314.1153663837974,
+        34.900589211628024,
+        756.7230468172999
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "v1": {
+    "sys": "betelgeuse-supergiant",
+    "id": "bet-comet",
+    "active": true,
+    "flight": {
+      "position": [
+        -1347.0314298458902,
+        35.63005213332324,
+        732.1772362021736
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "errors": [],
+  "defaultOnArrival": {
+    "route": "deep-approach:bet-comet",
+    "mode": "0",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "id": "bet-comet",
+      "channel": "main-renderer",
+      "grains": 28500,
+      "ions": 5600,
+      "geometryMounted": true,
+      "relativeBeta": 1,
+      "positionSample": [
+        11.88025,
+        0.0091,
+        7.23928
+      ],
+      "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+    },
+    "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+  },
+  "productSHA": "3fe32183f313e8c5ed519668f833499cd1f0d6e23bc92a22795ecdeb74456fcc",
+  "displacement": 41.066971750401706,
+  "spanSeconds": 16.58344602584839,
+  "video": {
+    "file": "striae-flight.webm",
+    "sha256": "4ce63e532e7a8fc64735919f404f43c1ee27b75a387b2b065641efd4c6c63dca"
+  },
+  "recording": "CDP native screencast frames acknowledged in order, original timestamps converted to variable-frame-rate VP9; no interpolation or cuts."
+}

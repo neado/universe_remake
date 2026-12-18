@@ -1,0 +1,242 @@
+{
+  "samples": [
+    {
+      "file": "f0.jpg",
+      "t": 1797563257.536587
+    },
+    {
+      "file": "f1.jpg",
+      "t": 1797563257.575244
+    },
+    {
+      "file": "f2.jpg",
+      "t": 1797563258.297082
+    },
+    {
+      "file": "f3.jpg",
+      "t": 1797563258.415127
+    },
+    {
+      "file": "f4.jpg",
+      "t": 1797563259.077978
+    },
+    {
+      "file": "f5.jpg",
+      "t": 1797563259.437246
+    },
+    {
+      "file": "f6.jpg",
+      "t": 1797563259.498169
+    },
+    {
+      "file": "f7.jpg",
+      "t": 1797563260.833196
+    },
+    {
+      "file": "f8.jpg",
+      "t": 1797563260.831838
+    },
+    {
+      "file": "f9.jpg",
+      "t": 1797563260.974319
+    },
+    {
+      "file": "f10.jpg",
+      "t": 1797563261.701291
+    },
+    {
+      "file": "f11.jpg",
+      "t": 1797563261.832384
+    },
+    {
+      "file": "f12.jpg",
+      "t": 1797563262.415371
+    },
+    {
+      "file": "f13.jpg",
+      "t": 1797563262.59309
+    },
+    {
+      "file": "f14.jpg",
+      "t": 1797563263.372452
+    },
+    {
+      "file": "f15.jpg",
+      "t": 1797563263.732444
+    },
+    {
+      "file": "f16.jpg",
+      "t": 1797563264.167927
+    },
+    {
+      "file": "f17.jpg",
+      "t": 1797563264.275332
+    },
+    {
+      "file": "f18.jpg",
+      "t": 1797563265.037872
+    },
+    {
+      "file": "f19.jpg",
+      "t": 1797563265.197876
+    },
+    {
+      "file": "f20.jpg",
+      "t": 1797563266.061846
+    },
+    {
+      "file": "f21.jpg",
+      "t": 1797563266.634587
+    },
+    {
+      "file": "f22.jpg",
+      "t": 1797563267.142355
+    },
+    {
+      "file": "f23.jpg",
+      "t": 1797563267.497897
+    },
+    {
+      "file": "f24.jpg",
+      "t": 1797563267.593026
+    },
+    {
+      "file": "f25.jpg",
+      "t": 1797563268.294141
+    },
+    {
+      "file": "f26.jpg",
+      "t": 1797563268.617554
+    },
+    {
+      "file": "f27.jpg",
+      "t": 1797563268.687887
+    },
+    {
+      "file": "f28.jpg",
+      "t": 1797563268.998127
+    }
+  ],
+  "first": {
+    "route": "deep-approach:bet-comet",
+    "mode": "0",
+    "phase": "0.35000",
+    "active": "hold",
+    "camera": [
+      -1293.231881,
+      54.820754,
+      758.577751,
+      -0.241475,
+      0.471952,
+      0.1357,
+      0.836981,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "id": "bet-comet",
+      "channel": "main-renderer",
+      "grains": 28500,
+      "ions": 5600,
+      "geometryMounted": true,
+      "relativeBeta": 1,
+      "positionSample": [
+        11.88025,
+        0.0091,
+        7.23928
+      ],
+      "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+    },
+    "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+  },
+  "last": {
+    "route": "deep-approach:bet-comet",
+    "mode": "0",
+    "phase": "0.56184",
+    "active": "hold",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "id": "bet-comet",
+      "channel": "main-renderer",
+      "grains": 28500,
+      "ions": 5600,
+      "geometryMounted": true,
+      "relativeBeta": 1,
+      "positionSample": [
+        11.88025,
+        0.0091,
+        7.23928
+      ],
+      "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+    },
+    "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+  },
+  "v0": {
+    "sys": "betelgeuse-supergiant",
+    "id": "bet-comet",
+    "active": true,
+    "flight": {
+      "position": [
+        -1314.0607204293433,
+        34.89266760025391,
+        756.789524258905
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "v1": {
+    "sys": "betelgeuse-supergiant",
+    "id": "bet-comet",
+    "active": true,
+    "flight": {
+      "position": [
+        -1361.669879834987,
+        36.60743762455532,
+        723.069112714449
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "errors": [],
+  "defaultOnArrival": {
+    "route": "deep-approach:bet-comet",
+    "mode": "0",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "id": "bet-comet",
+      "channel": "main-renderer",
+      "grains": 28500,
+      "ions": 5600,
+      "geometryMounted": true,
+      "relativeBeta": 1,
+      "positionSample": [
+        11.88025,
+        0.0091,
+        7.23928
+      ],
+      "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+    },
+    "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+  },
+  "productSHA": "3fe32183f313e8c5ed519668f833499cd1f0d6e23bc92a22795ecdeb74456fcc",
+  "displacement": 58.36641714441364,
+  "spanSeconds": 11.46153998374939,
+  "video": {
+    "file": "striae-flight-896.webm",
+    "sha256": "2a383c554c3a8f1269c13502b9537eb966f7827efb8d7df16b9f592cfba4d47e"
+  },
+  "method": "Same replay with native input viewport and screencast both 896×504, JPEG quality 75, resume 35%, stop after 55%. Variable frame timestamps, no interpolation."
+}

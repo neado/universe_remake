@@ -1,0 +1,82 @@
+{
+  "method": "Stock 4-mesh comet, no-op comparison adapter on pinned base, same physical trajectory/epoch/FOV and viewport; comparison is of visuals, not old route timing.",
+  "base": "dcb5dcc1a09c877e7a99dbc87c5e9c363a5ecdc26911e2c6ac5568464b6643c0",
+  "newSource": "4f15179b8d0dfe40f2521ef7b5589407dbf920b5c05432bf98bde4f0f8379c5a",
+  "pairs": [
+    {
+      "phase": 9,
+      "epoch": "catalog epoch, timeScale=0",
+      "cameraXYZQuaternionFOV": [
+        -1221.848967,
+        75.658466,
+        788.952825,
+        -0.167918,
+        0.563501,
+        0.118251,
+        0.800179,
+        40
+      ],
+      "qualityReference": "high",
+      "old": {
+        "file": "matched/stock-09.png",
+        "sha256": "11f2e2fcf7abd66a2472a7e0ccf40cd21d79d19741dce1232c137c571b6528bc"
+      },
+      "new": {
+        "file": "09-strong.png",
+        "sha256": "c1d387e278db1e0850e088d52796cd8bf24ec8be3ad2fa70c207acedf4751e63"
+      },
+      "oldExploreSHA256": "d99425a4a62f5d4a0fdcb38720cfe16f212df66b953bc3ba7c116a3af648fa2b",
+      "newExploreSHA256": "3fe32183f313e8c5ed519668f833499cd1f0d6e23bc92a22795ecdeb74456fcc"
+    },
+    {
+      "phase": 33,
+      "epoch": "catalog epoch, timeScale=0",
+      "cameraXYZQuaternionFOV": [
+        -1279.821599,
+        54.849622,
+        770.285191,
+        -0.233246,
+        0.492257,
+        0.138828,
+        0.827046,
+        40
+      ],
+      "qualityReference": "high",
+      "old": {
+        "file": "matched/stock-33.png",
+        "sha256": "392e5d95d09d5c7bdf66d450557028c5ab54dcc6b741d64cb800aba5329e27ce"
+      },
+      "new": {
+        "file": "33-strong.png",
+        "sha256": "e32471971974078bed950185e8f92c40312087719fefca90be2bbb7b5f874844"
+      },
+      "oldExploreSHA256": "d99425a4a62f5d4a0fdcb38720cfe16f212df66b953bc3ba7c116a3af648fa2b",
+      "newExploreSHA256": "3fe32183f313e8c5ed519668f833499cd1f0d6e23bc92a22795ecdeb74456fcc"
+    },
+    {
+      "phase": 55,
+      "epoch": "catalog epoch, timeScale=0",
+      "cameraXYZQuaternionFOV": [
+        -1312.084445,
+        46.750659,
+        779.062823,
+        -0.286307,
+        0.181446,
+        0.055314,
+        0.939173,
+        40
+      ],
+      "qualityReference": "high",
+      "old": {
+        "file": "matched/stock-55.png",
+        "sha256": "db49c77375fca4c82d7d98ccf1ffb6c19b5510ebc91fcc853fe1f7f94cc24823"
+      },
+      "new": {
+        "file": "55-strong.png",
+        "sha256": "a15a68d21571ed4ff7d7f8baa6ab0a7d198bea5de4a89f297ce4bdffed22b250"
+      },
+      "oldExploreSHA256": "d99425a4a62f5d4a0fdcb38720cfe16f212df66b953bc3ba7c116a3af648fa2b",
+      "newExploreSHA256": "3fe32183f313e8c5ed519668f833499cd1f0d6e23bc92a22795ecdeb74456fcc"
+    }
+  ]
+}

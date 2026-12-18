@@ -17,13 +17,14 @@ const saveRoot=resolve(process.argv[3] || 'native-flight-captures');
 
 const {createHash}=await import('node:crypto');
 const productSHA=createHash('sha256').update(await readFile(resolve(buildRoot,'dist/explore/atlas-explore.html'))).digest('hex');
+const lowFilm=Boolean(process.env.BET_CONTINUOUS&&process.env.BET_FILM_LOW);
 const issues=[];
 const b = await launch();
 async function run(id) {
  const [sys, suggestedNeighbor, phases]=cases[id];
  const out=saveRoot+'/'+id;
  await mkdir(out,{recursive:true});
- const p=await b.newPage({viewport:{width:1600,height:900},deviceScaleFactor:1});
+ const p=await b.newPage({viewport:lowFilm?{width:896,height:504}:{width:1600,height:900},deviceScaleFactor:1});
  p.setDefaultTimeout(25000);
  const errors=[];
  p.on('pageerror',e=>{errors.push(String(e));console.error(id,'pageerror',String(e));});
@@ -41,7 +42,8 @@ async function run(id) {
  const selector=act=>p.locator('[data-native-flight-action="'+act+'"]');
  const settled=()=>p.waitForTimeout(550);
  async function select(target) {
-   await p.keyboard.press('g');
+   const item=p.locator('button.colony-item[data-body-id="'+target+'"] strong');
+   if(!await item.isVisible())await p.keyboard.press('g');
    await p.locator('button.colony-item[data-body-id="'+target+'"] strong').click();
    await p.waitForFunction(t=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId===t,target);
  }
@@ -101,16 +103,16 @@ async function run(id) {
     await mkdir(out+'/sequence',{recursive:true});
     const writes=[];
     client.on('Page.screencastFrame',e=>{const k=samples.length;samples.push({file:'f'+k+'.jpg',t:e.metadata.timestamp});writes.push(writeFile(out+'/sequence/f'+k+'.jpg',Buffer.from(e.data,'base64')));void client.send('Page.screencastFrameAck',{sessionId:e.sessionId}).catch(()=>{});});
-    await client.send('Page.startScreencast',{format:'jpeg',quality:84,maxWidth:1120,maxHeight:630,everyNthFrame:1});
+    await client.send('Page.startScreencast',{format:'jpeg',quality:lowFilm?75:84,maxWidth:lowFilm?896:1120,maxHeight:lowFilm?504:630,everyNthFrame:1});
     await selector('hold').click();const v0=await scene();const first=await read();
-    await p.waitForFunction(()=>Number(document.querySelector('[data-native-flight]').dataset.phase)>.49,null,{polling:150,timeout:140000});
+    await p.waitForFunction(stop=>Number(document.querySelector('[data-native-flight]').dataset.phase)>stop,lowFilm?.55:.49,{polling:150,timeout:140000});
     const v1=await scene(),last=await read();await client.send('Page.stopScreencast');await Promise.all(writes);
     const abs=out+'/sequence/';const concat=samples.map((z,i)=>"file '"+abs+z.file+"'\n"+"duration "+(i+1<samples.length?Math.max(.001,samples[i+1].t-z.t):.04)).join('\n');
     await writeFile(out+'/concat.txt',concat+"\n");
     assert(samples.length>=8&&v0.active&&v1.active);
     await writeFile(out+'/continuous.json',JSON.stringify({samples,first,last,v0,v1,errors,defaultOnArrival,productSHA},null,2));return;
   }
-  for (const phase of phases) {
+  for (const phase of process.env.BET_LIFECYCLE_ONLY?[]:phases) {
    await setPhase(phase);
    const poseA=await scene(), before=await read();
    const pathA=await shot(`${phase}-a`);
@@ -133,7 +135,8 @@ async function run(id) {
    await selector('compare').waitFor();
    assert.equal(Number((await read()).mode),0,'G must reset the visual mode');
   }
-  const reset=await read();await writeFile(out+'/capture-state.json',JSON.stringify({entry,frames,reset},null,2));
+  const reset=await read();if(frames.length)await writeFile(out+'/capture-state.json',JSON.stringify({productSHA,entry,frames,reset},null,2));
+  if(process.env.BET_LIFECYCLE_ONLY){await selector('compare').click();await p.keyboard.press('g');const z=await read();assert.equal(Number(z.mode),0);assert(z.measured?.geometryMounted);await p.keyboard.press('g');await selector('compare').waitFor();}
   const flight0=await scene();
   // A held render costs several software frames. Wait for a real flight-vector sample;
   // rendering time is not a substitute for displacement. Retain a zero autoplay
