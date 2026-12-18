@@ -1,3 +1,7 @@
+import {replacesAutomaticSky as orionStormIsActive} from '../celestial-observers/ori-icegiant/native.mjs';
+import {drawHeldCloudFrame} from '../celestial-observers/ori-icegiant/hold.mjs';
+import {renderHeldVela} from '../celestial-observers/vela-belt/hold.mjs';
+import {drawHeldPackFrame} from '../celestial-observers/ori-ice/hold.mjs';
 import { drawHeldWakeFrame } from '../celestial-observers/bet-hotjup/hold.mjs';
 import {drawHeldCometFrame} from '../celestial-observers/bin-comet/hold.mjs';
 import {drawHeldArrMoonFrame} from '../celestial-observers/arr-moon/hold.mjs';
@@ -9123,7 +9127,7 @@ export class ExploreScene {
   }
 
   update(input = {}) {
-    if (this._webglContextLost || drawHeldArcFrame(this) || drawHeldWakeFrame(this) || drawHeldCometFrame(this) || drawHeldArrMoonFrame(this)) return;
+    if (this._webglContextLost || drawHeldCloudFrame(this) || drawHeldPackFrame(this) || drawHeldArcFrame(this) || drawHeldWakeFrame(this) || drawHeldCometFrame(this) || drawHeldArrMoonFrame(this) || renderHeldVela(this)) return;
     if (this.skyPass && (!this.canSteerShip() || this.lockedWonderId !== this.skyPass.id ||
       this.flightController.autopilot.active || !['chase','bridge'].includes(this.cameraMode))) endPass(this);
     const rawDt = this.clock.getDelta();
@@ -10378,7 +10382,7 @@ export class ExploreScene {
           ringDiveUp = pose.camUpWorld;
           // Lock the last remaining roll lag only for paired, parked seasonal exposures.
           if (pose.cloudRelief || pose.oceanica) this.camera.up.copy(pose.camUpWorld);
-          if (pose.heliosSpokes) this.camera.up.copy(pose.camUpWorld);
+          if (pose.packLead || pose.heliosSpokes) this.camera.up.copy(pose.camUpWorld);
           if (pose.umbraRing && this.wonderDive.paused) this.camera.up.copy(pose.camUpWorld);
           if (pose.ashIsland) this.camera.up.copy(pose.camUpWorld);
           if (pose.binaryFront && this.wonderDive.paused) this.camera.up.copy(pose.camUpWorld);
@@ -10795,13 +10799,14 @@ export class ExploreScene {
     // cloud shells, not the automatic nearest-body ice blocks, aurora, or
     // stock storm. Manual sky-pass and every other visual route are unchanged.
     updateSkyLayer(this, STAR_SYSTEMS.find(s=>s.id===this.currentSystemId)?.starPos,
-      this.systemGroup.visible && !isMacroView && this.warpState==='idle' && !this.intraWarp?.active && !outerAzureObserving && !cloudReliefObserving && !carinaPolarObserving && !amberObserving && !heliosObserving && !umbraRingObserving && !darkDepositObserving && !ashIslandObserving && !binaryFrontObserving && !cryoVeilObserving && !frostReboundObserving && !dustFanObserving && !slideRunoutObserving && !mareBreachObserving && !mesaObserving);
+      this.systemGroup.visible && !isMacroView && this.warpState==='idle' && !this.intraWarp?.active && !orionStormIsActive(this) && !outerAzureObserving && !cloudReliefObserving && !carinaPolarObserving && !amberObserving && !heliosObserving && !umbraRingObserving && !darkDepositObserving && !ashIslandObserving && !binaryFrontObserving && !cryoVeilObserving && !frostReboundObserving && !dustFanObserving && !slideRunoutObserving && !mareBreachObserving && !mesaObserving);
 
-    if (this.qualityMode === 'perf') {
-      this.renderer.render(this.scene, this.camera);
-    } else {
-      this.composer.render();
-    }
+    // Optional scoped optics change only this render; never alter flight simulation or the return pose.
+    const restoreFlightView = this.nativeFlightView?.();
+    try {
+      if (this.qualityMode === 'perf') this.renderer.render(this.scene, this.camera);
+      else this.composer.render();
+    } finally { restoreFlightView?.(); }
     // The metre-scale foreground shares the real city camera; only depth is cleared.
     this.homeportArrival?.visit?.draw(this.renderer);
   }

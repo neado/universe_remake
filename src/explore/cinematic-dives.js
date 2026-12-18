@@ -1,3 +1,6 @@
+import {basinPass} from '../celestial-observers/ori-moon/navigation.mjs';
+import {cometFlight as orionCometFlight} from '../celestial-observers/ori-comet/camera.mjs';
+import {fractureTrack} from '../celestial-observers/ori-ice/trajectory.mjs';
 import { sampleOceanicaPose } from '../celestial-observers/kep-gas-moon/native.mjs';
 import {exact as isDarkDeposit, pose as darkDepositPose} from '../celestial-observers/dys-ice/model.js';
 import {exact as isCryoVeil, pose as cryoVeilPose, PARENT as CRYO_VEIL_PARENT} from '../celestial-observers/dys-gas-moon/model.js';
@@ -611,6 +614,10 @@ export function getBodyShowcaseMeta(spec) {
  * @param {object} ctx 上下文 { wonders, starPos, systemId, THREE }
  */
 export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
+  if (ctx.systemId === 'ancient-gate' && spec?.id === 'ori-comet') return orionCometFlight(spec,uRaw,ctx);
+  if (ctx.systemId === 'ancient-gate' && spec?.id === 'ori-moon') {
+    const pass=basinPass(spec,uRaw,ctx); if(pass)return pass;
+  }
   if (!spec) return null;
   if (ctx.systemId === 'kepler-oceanica' && spec.id === 'kep-gas-moon') {
     const pose = sampleOceanicaPose(spec, uRaw, ctx);
@@ -659,6 +666,7 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
   const u = clamp(Number(uRaw) || 0, 0, 1);
   const THREE = ctx?.THREE;
 
+  if(THREE && ctx.systemId==='ancient-gate' && spec.id==='ori-ice'){const m=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(m)return fractureTrack(THREE,m,spec.radius,u); }
   if (THREE && isHeliosSpokes(ctx.systemId,spec)) {
     const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;
     return heliosSpokesPose(THREE,live?.clone() ?? new THREE.Vector3(...spec.pos),spec,u,ctx.aspect);
