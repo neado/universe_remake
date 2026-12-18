@@ -44,7 +44,12 @@ const stopServer=()=>new Promise(r=>server.close(r));
  await enter();let s=await state('entered');assert(s.dive && s.body==='arr-desert' && s.route===route && s.readout.mode===0);assert(s.readout.draws>0);assert.equal(s.focus,'explore-canvas');
  await key('g');await waitRead(0);s=await state('opened');assert.equal(s.focus,'compare');
  for(const [n,code,cap] of [[2,'far','轨道首景：同一谷口与星环轮廓，地形已随抵近自动装载。'],[34,'fork','中距：主谷与支沟交汇，开阔台地和凹陷层次。'],[73,'scree','近掠：阳面阶壁和背光崩塌堆落入同一谷底。']]){
-  await phase(n);await waitRead(0);await state(code);await frame(code,cap);if(code==='scree'){steps.performanceMs=await perf();console.log('PERFORMANCE',steps.performanceMs);}
+  await phase(n);await waitRead(0);await state(code);await frame(code,cap);if(old){
+    if(code==='scree')steps.newPerformanceMs=await perf();
+    await ctl('compare').click();await waitRead(1);await state('old-'+code);await frame('old-'+code,'同一时刻与相机，原版天然色。'+cap);
+    if(code==='scree')steps.oldPerformanceMs=await perf();
+    await ctl('compare').click();await waitRead(0);await state('return-'+code);
+  }if(!old&&code==='scree'){steps.performanceMs=await perf();console.log('PERFORMANCE',steps.performanceMs);}
  }
  if(old)return;
  await phase(52);await waitRead(0);await state('optical');await frame('03-canyon','固定机位 A：阳照阶壁、崩落体和遮蔽的谷底。');
