@@ -1,0 +1,89 @@
+{
+  "environment": "Node Three.js, no GPU, same-process alternating order, no explicit GC. First R2 mount builds shared grain buffer. Timing does not measure native rendering.",
+  "times": {
+    "R1": [
+      {
+        "cycle": 0,
+        "mountMs": 75.781377,
+        "toggleMs": 0.003001735999999994
+      },
+      {
+        "cycle": 1,
+        "mountMs": 64.044937,
+        "toggleMs": 0.0012065079999999853
+      },
+      {
+        "cycle": 2,
+        "mountMs": 54.15361100000001,
+        "toggleMs": 0.0003318679999999858
+      },
+      {
+        "cycle": 3,
+        "mountMs": 46.50271500000002,
+        "toggleMs": 0.0007914719999998852
+      },
+      {
+        "cycle": 4,
+        "mountMs": 57.3011009999999,
+        "toggleMs": 0.000957585999999992
+      },
+      {
+        "cycle": 5,
+        "mountMs": 80.369504,
+        "toggleMs": 0.0010720200000000658
+      },
+      {
+        "cycle": 6,
+        "mountMs": 47.18926699999997,
+        "toggleMs": 0.0003343519999998534
+      },
+      {
+        "cycle": 7,
+        "mountMs": 42.71610799999996,
+        "toggleMs": 0.0003380979999999454
+      }
+    ],
+    "R2": [
+      {
+        "cycle": 0,
+        "mountMs": 84.99286299999997,
+        "toggleMs": 0.0013115080000000035
+      },
+      {
+        "cycle": 1,
+        "mountMs": 56.81852700000002,
+        "toggleMs": 0.0003086120000000392
+      },
+      {
+        "cycle": 2,
+        "mountMs": 25.151162,
+        "toggleMs": 0.0002206380000000081
+      },
+      {
+        "cycle": 3,
+        "mountMs": 23.832322999999974,
+        "toggleMs": 0.00015039000000001578
+      },
+      {
+        "cycle": 4,
+        "mountMs": 27.80229099999997,
+        "toggleMs": 0.0001496479999998428
+      },
+      {
+        "cycle": 5,
+        "mountMs": 27.952360999999996,
+        "toggleMs": 0.00014974800000004508
+      },
+      {
+        "cycle": 6,
+        "mountMs": 16.925196000000028,
+        "toggleMs": 0.00009213999999997213
+      },
+      {
+        "cycle": 7,
+        "mountMs": 16.384546999999998,
+        "toggleMs": 0.000407664000000068
+      }
+    ]
+  }
+}

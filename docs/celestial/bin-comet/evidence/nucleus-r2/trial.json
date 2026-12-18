@@ -1,0 +1,853 @@
+{
+  "id": "bin-comet",
+  "sys": "cygnus-binary",
+  "defaultOnArrival": {
+    "route": "deep-approach:bin-comet",
+    "mode": "0",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "redFlux": 1,
+      "blueFlux": 1,
+      "grainCount": 24200,
+      "vents": 3,
+      "starSeparationDeg": 13.105777801152573,
+      "label": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+    },
+    "status": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+  },
+  "productSHA": "dd13f849366dee5c79467bde10c1bb6eeaf0c45e5ec5819b51bd77681376876c",
+  "entry": {
+    "route": "deep-approach:bin-comet",
+    "mode": "0",
+    "phase": "0.09084",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "redFlux": 1,
+      "blueFlux": 1,
+      "grainCount": 24200,
+      "vents": 3,
+      "starSeparationDeg": 13.066609527679265,
+      "label": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+    },
+    "status": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+  },
+  "frames": [
+    {
+      "phase": 5,
+      "before": {
+        "route": "deep-approach:bin-comet",
+        "mode": "0",
+        "phase": "0.05000",
+        "active": "scrub",
+        "camera": [
+          799.613102,
+          32.442215,
+          -1444.057272,
+          -0.15857,
+          0.027444,
+          0.004409,
+          0.986956,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "redFlux": 1,
+          "blueFlux": 1,
+          "grainCount": 24200,
+          "vents": 3,
+          "starSeparationDeg": 13.13174925787098,
+          "label": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+        },
+        "status": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+      },
+      "after": {
+        "route": "deep-approach:bin-comet",
+        "mode": "1",
+        "phase": "0.05000",
+        "active": "compare",
+        "camera": [
+          799.613102,
+          32.442215,
+          -1444.057272,
+          -0.15857,
+          0.027444,
+          0.004409,
+          0.986956,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "redFlux": 0,
+          "blueFlux": 1,
+          "grainCount": 24200,
+          "vents": 3,
+          "starSeparationDeg": 13.13174925787098,
+          "label": "虚构 · 核颈与三处活动区 · 隔离蓝星光 · 尘粒位置固定"
+        },
+        "status": "虚构 · 核颈与三处活动区 · 隔离蓝星光 · 尘粒位置固定"
+      },
+      "restore": {
+        "route": "deep-approach:bin-comet",
+        "mode": "0",
+        "phase": "0.05000",
+        "active": "compare",
+        "camera": [
+          799.613102,
+          32.442215,
+          -1444.057272,
+          -0.15857,
+          0.027444,
+          0.004409,
+          0.986956,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "redFlux": 1,
+          "blueFlux": 1,
+          "grainCount": 24200,
+          "vents": 3,
+          "starSeparationDeg": 13.13174925787098,
+          "label": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+        },
+        "status": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+      },
+      "pathA": "05-dual.png",
+      "pathB": "05-blue.png",
+      "control": {
+        "file": "controls/05-restore.png",
+        "sha256": "c6cb99c12fd18fedc001c8a495b827e646e6458a5eaf6ed13ba2218babb1f967"
+      },
+      "flightA": {
+        "position": [
+          787.2351058566019,
+          16.05561544442828,
+          -1468.5047797210414
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          787.2351058566019,
+          16.05561544442828,
+          -1468.5047797210414
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "afterClosingG": {
+        "route": "deep-approach:bin-comet",
+        "mode": "0",
+        "phase": "0.05000",
+        "active": "explore-canvas",
+        "camera": [
+          799.613102,
+          32.442215,
+          -1444.057272,
+          -0.15857,
+          0.027444,
+          0.004409,
+          0.986956,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "redFlux": 1,
+          "blueFlux": 1,
+          "grainCount": 24200,
+          "vents": 3,
+          "starSeparationDeg": 13.13174925787098,
+          "label": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+        },
+        "status": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+      }
+    },
+    {
+      "phase": 31,
+      "before": {
+        "route": "deep-approach:bin-comet",
+        "mode": "0",
+        "phase": "0.31000",
+        "active": "scrub",
+        "camera": [
+          800.398304,
+          29.588163,
+          -1454.876066,
+          -0.176431,
+          0.070912,
+          0.012745,
+          0.981673,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "redFlux": 1,
+          "blueFlux": 1,
+          "grainCount": 24200,
+          "vents": 3,
+          "starSeparationDeg": 13.13174925787098,
+          "label": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+        },
+        "status": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+      },
+      "after": {
+        "route": "deep-approach:bin-comet",
+        "mode": "1",
+        "phase": "0.31000",
+        "active": "compare",
+        "camera": [
+          800.398304,
+          29.588163,
+          -1454.876066,
+          -0.176431,
+          0.070912,
+          0.012745,
+          0.981673,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "redFlux": 0,
+          "blueFlux": 1,
+          "grainCount": 24200,
+          "vents": 3,
+          "starSeparationDeg": 13.13174925787098,
+          "label": "虚构 · 核颈与三处活动区 · 隔离蓝星光 · 尘粒位置固定"
+        },
+        "status": "虚构 · 核颈与三处活动区 · 隔离蓝星光 · 尘粒位置固定"
+      },
+      "restore": {
+        "route": "deep-approach:bin-comet",
+        "mode": "0",
+        "phase": "0.31000",
+        "active": "compare",
+        "camera": [
+          800.398304,
+          29.588163,
+          -1454.876066,
+          -0.176431,
+          0.070912,
+          0.012745,
+          0.981673,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "redFlux": 1,
+          "blueFlux": 1,
+          "grainCount": 24200,
+          "vents": 3,
+          "starSeparationDeg": 13.13174925787098,
+          "label": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+        },
+        "status": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+      },
+      "pathA": "31-dual.png",
+      "pathB": "31-blue.png",
+      "control": {
+        "file": "controls/31-restore.png",
+        "sha256": "9049b7a6a3ece9f7518e02d8c39d4f80dcf84986f99f37a6819ab0998ef01624"
+      },
+      "flightA": {
+        "position": [
+          790.2572782385281,
+          17.404323989054117,
+          -1470.8150479979113
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          790.2572782385281,
+          17.404323989054117,
+          -1470.8150479979113
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "afterClosingG": {
+        "route": "deep-approach:bin-comet",
+        "mode": "0",
+        "phase": "0.31000",
+        "active": "explore-canvas",
+        "camera": [
+          800.398304,
+          29.588163,
+          -1454.876066,
+          -0.176431,
+          0.070912,
+          0.012745,
+          0.981673,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "redFlux": 1,
+          "blueFlux": 1,
+          "grainCount": 24200,
+          "vents": 3,
+          "starSeparationDeg": 13.13174925787098,
+          "label": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+        },
+        "status": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+      }
+    },
+    {
+      "phase": 57,
+      "before": {
+        "route": "deep-approach:bin-comet",
+        "mode": "0",
+        "phase": "0.57000",
+        "active": "scrub",
+        "camera": [
+          801.306591,
+          28.795371,
+          -1460.280908,
+          -0.205709,
+          0.131947,
+          0.028003,
+          0.969273,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "redFlux": 1,
+          "blueFlux": 1,
+          "grainCount": 24200,
+          "vents": 3,
+          "starSeparationDeg": 13.13174925787098,
+          "label": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+        },
+        "status": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+      },
+      "after": {
+        "route": "deep-approach:bin-comet",
+        "mode": "1",
+        "phase": "0.57000",
+        "active": "compare",
+        "camera": [
+          801.306591,
+          28.795371,
+          -1460.280908,
+          -0.205709,
+          0.131947,
+          0.028003,
+          0.969273,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "redFlux": 0,
+          "blueFlux": 1,
+          "grainCount": 24200,
+          "vents": 3,
+          "starSeparationDeg": 13.13174925787098,
+          "label": "虚构 · 核颈与三处活动区 · 隔离蓝星光 · 尘粒位置固定"
+        },
+        "status": "虚构 · 核颈与三处活动区 · 隔离蓝星光 · 尘粒位置固定"
+      },
+      "restore": {
+        "route": "deep-approach:bin-comet",
+        "mode": "0",
+        "phase": "0.57000",
+        "active": "compare",
+        "camera": [
+          801.306591,
+          28.795371,
+          -1460.280908,
+          -0.205709,
+          0.131947,
+          0.028003,
+          0.969273,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "redFlux": 1,
+          "blueFlux": 1,
+          "grainCount": 24200,
+          "vents": 3,
+          "starSeparationDeg": 13.13174925787098,
+          "label": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+        },
+        "status": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+      },
+      "pathA": "57-dual.png",
+      "pathB": "57-blue.png",
+      "control": {
+        "file": "controls/57-restore.png",
+        "sha256": "e56086ca2619d9001e63eff2766b591d7eaa468ae3cfdd7e5e783e72884d11ea"
+      },
+      "flightA": {
+        "position": [
+          791.6344380682948,
+          17.9961274449638,
+          -1471.511464245416
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          791.6344380682948,
+          17.9961274449638,
+          -1471.511464245416
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "afterClosingG": {
+        "route": "deep-approach:bin-comet",
+        "mode": "0",
+        "phase": "0.57000",
+        "active": "explore-canvas",
+        "camera": [
+          801.306591,
+          28.795371,
+          -1460.280908,
+          -0.205709,
+          0.131947,
+          0.028003,
+          0.969273,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "redFlux": 1,
+          "blueFlux": 1,
+          "grainCount": 24200,
+          "vents": 3,
+          "starSeparationDeg": 13.13174925787098,
+          "label": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+        },
+        "status": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+      }
+    },
+    {
+      "phase": 81,
+      "before": {
+        "route": "deep-approach:bin-comet",
+        "mode": "0",
+        "phase": "0.81000",
+        "active": "scrub",
+        "camera": [
+          804.04876,
+          29.893083,
+          -1463.248872,
+          -0.244942,
+          0.241127,
+          0.063036,
+          0.936956,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "redFlux": 1,
+          "blueFlux": 1,
+          "grainCount": 24200,
+          "vents": 3,
+          "starSeparationDeg": 13.13174925787098,
+          "label": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+        },
+        "status": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+      },
+      "after": {
+        "route": "deep-approach:bin-comet",
+        "mode": "1",
+        "phase": "0.81000",
+        "active": "compare",
+        "camera": [
+          804.04876,
+          29.893083,
+          -1463.248872,
+          -0.244942,
+          0.241127,
+          0.063036,
+          0.936956,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "redFlux": 0,
+          "blueFlux": 1,
+          "grainCount": 24200,
+          "vents": 3,
+          "starSeparationDeg": 13.13174925787098,
+          "label": "虚构 · 核颈与三处活动区 · 隔离蓝星光 · 尘粒位置固定"
+        },
+        "status": "虚构 · 核颈与三处活动区 · 隔离蓝星光 · 尘粒位置固定"
+      },
+      "restore": {
+        "route": "deep-approach:bin-comet",
+        "mode": "0",
+        "phase": "0.81000",
+        "active": "compare",
+        "camera": [
+          804.04876,
+          29.893083,
+          -1463.248872,
+          -0.244942,
+          0.241127,
+          0.063036,
+          0.936956,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "redFlux": 1,
+          "blueFlux": 1,
+          "grainCount": 24200,
+          "vents": 3,
+          "starSeparationDeg": 13.13174925787098,
+          "label": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+        },
+        "status": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+      },
+      "pathA": "81-dual.png",
+      "pathB": "81-blue.png",
+      "control": {
+        "file": "controls/81-restore.png",
+        "sha256": "8409f356f39eb021b17e172842302b737f27d77d6b6211399c87ea5184a97e75"
+      },
+      "flightA": {
+        "position": [
+          792.9189369556696,
+          18.27225556445694,
+          -1470.7651119067957
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          792.9189369556696,
+          18.27225556445694,
+          -1470.7651119067957
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "afterClosingG": {
+        "route": "deep-approach:bin-comet",
+        "mode": "0",
+        "phase": "0.81000",
+        "active": "explore-canvas",
+        "camera": [
+          804.04876,
+          29.893083,
+          -1463.248872,
+          -0.244942,
+          0.241127,
+          0.063036,
+          0.936956,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "redFlux": 1,
+          "blueFlux": 1,
+          "grainCount": 24200,
+          "vents": 3,
+          "starSeparationDeg": 13.13174925787098,
+          "label": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+        },
+        "status": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:bin-comet",
+    "mode": "0",
+    "phase": "0.31439",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "redFlux": 1,
+      "blueFlux": 1,
+      "grainCount": 24200,
+      "vents": 3,
+      "starSeparationDeg": 13.052128342882856,
+      "label": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+    },
+    "status": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+  },
+  "flight0": {
+    "sys": "cygnus-binary",
+    "id": "bin-comet",
+    "active": true,
+    "flight": {
+      "position": [
+        817.6509317802565,
+        21.610385924912688,
+        -1452.6948179646322
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "cygnus-binary",
+    "id": "bin-comet",
+    "active": true,
+    "flight": {
+      "position": [
+        819.0627276371782,
+        21.84502999226651,
+        -1451.8214182470858
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "cygnus-binary",
+    "id": "bin-comet",
+    "active": false,
+    "flight": {
+      "position": [
+        820.4184753406468,
+        22.054011126361804,
+        -1450.903201314747
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "cygnus-binary",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        824.4474502462829,
+        22.596065083626737,
+        -1448.3661578997203
+      ],
+      "velocity": [
+        -0.4330919866248003,
+        -1.094323562651453,
+        -2.8938498130011316
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "reentry": {
+    "route": "deep-approach:bin-comet",
+    "mode": "0",
+    "phase": "0.32189",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "redFlux": 1,
+      "blueFlux": 1,
+      "grainCount": 24200,
+      "vents": 3,
+      "starSeparationDeg": 12.98256486501072,
+      "label": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+    },
+    "status": "虚构 · 核颈与三处活动区 · 双星合照 · 尘粒位置固定"
+  },
+  "autoDisplacement": 1.6766193505311955,
+  "manualDisplacement": 4.791977730808335,
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.32189",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "bin-station",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.32189",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": [],
+  "sameCameraHUDfree": {
+    "5": {
+      "box": [
+        793,
+        304,
+        1140,
+        422
+      ],
+      "pixels": 40946,
+      "meanDual": 21.886,
+      "meanBlue": 13.753,
+      "changedOver8": 12764,
+      "changedOver12": 11945,
+      "restoreOver8": 0,
+      "restoreMax": 0
+    },
+    "31": {
+      "box": [
+        865,
+        280,
+        1160,
+        404
+      ],
+      "pixels": 36580,
+      "meanDual": 31.06,
+      "meanBlue": 19.849,
+      "changedOver8": 14153,
+      "changedOver12": 13472,
+      "restoreOver8": 0,
+      "restoreMax": 0
+    },
+    "57": {
+      "box": [
+        804,
+        299,
+        1150,
+        428
+      ],
+      "pixels": 44634,
+      "meanDual": 36.082,
+      "meanBlue": 25.132,
+      "changedOver8": 18283,
+      "changedOver12": 16585,
+      "restoreOver8": 0,
+      "restoreMax": 0
+    },
+    "81": {
+      "box": [
+        778,
+        330,
+        1146,
+        448
+      ],
+      "pixels": 43424,
+      "meanDual": 33.39,
+      "meanBlue": 24.704,
+      "changedOver8": 17828,
+      "changedOver12": 14984,
+      "restoreOver8": 0,
+      "restoreMax": 0
+    }
+  },
+  "sameCameraOldNew": [
+    {
+      "phase": 5,
+      "camera": [
+        799.613102,
+        32.442215,
+        -1444.057272,
+        -0.15857,
+        0.027444,
+        0.004409,
+        0.986956,
+        40
+      ],
+      "quality": "high",
+      "timeScale": 0,
+      "old": {
+        "file": "comparisons/05-r1.png",
+        "sha256": "829336430c7681099a71e40ddc88838601c3d67d3dae1f71b14047ad1317d592"
+      },
+      "new": {
+        "file": "05-dual.png",
+        "sha256": "214fe1ade0a5bbba076331c83961f643c9106ca68c38974f721de1d3e89ed791"
+      }
+    },
+    {
+      "phase": 31,
+      "camera": [
+        800.398304,
+        29.588163,
+        -1454.876066,
+        -0.176431,
+        0.070912,
+        0.012745,
+        0.981673,
+        40
+      ],
+      "quality": "high",
+      "timeScale": 0,
+      "old": {
+        "file": "comparisons/31-r1.png",
+        "sha256": "0239248fbd5ca6be7f71290eac4b3e0b13a58fd0cb21c596dbe58fd02d78df4b"
+      },
+      "new": {
+        "file": "31-dual.png",
+        "sha256": "122c64972575943bfea224724da3fce28f975d8482018a0501f59c5fc9bcdc0e"
+      }
+    },
+    {
+      "phase": 57,
+      "camera": [
+        801.306591,
+        28.795371,
+        -1460.280908,
+        -0.205709,
+        0.131947,
+        0.028003,
+        0.969273,
+        40
+      ],
+      "quality": "high",
+      "timeScale": 0,
+      "old": {
+        "file": "comparisons/57-r1.png",
+        "sha256": "bf53c951a38181b08759ee025cf7acae47690e9c89788d90479ba5671329e362"
+      },
+      "new": {
+        "file": "57-dual.png",
+        "sha256": "136264ae6c4a565cd35b9086e634db768dfd997a4d36cad68b51badef56b7e9c"
+      }
+    }
+  ],
+  "frozenBuild": "ca0f389b94249c2aada294f6b93590d298af5205672c038d4cd4c2fd7dabe0fc",
+  "sourceCommit": "ff8c4511a3c4a68462b685e447d9512a77a85dfb46043f97eefd2359214e00f4",
+  "controls": "完整冻结帧来自停驻公转纪元；独立正常公转生命周期 flight/manual 经同构建实跑。"
+}

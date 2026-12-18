@@ -1,0 +1,9 @@
+{
+  "id": "bin-comet",
+  "build": "ca0f389b94249c2aada294f6b93590d298af5205672c038d4cd4c2fd7dabe0fc",
+  "frames": 9,
+  "routes": [
+    "deep-approach:bin-comet"
+  ],
+  "verified": "files-and-structure-only; independent live replay still required"
+}

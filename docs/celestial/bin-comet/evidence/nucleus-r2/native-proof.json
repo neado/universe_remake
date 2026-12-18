@@ -1,0 +1,159 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "bin-comet",
+  "sourceCommit": "ff8c4511a3c4a68462b685e447d9512a77a85dfb46043f97eefd2359214e00f4",
+  "build": "ca0f389b94249c2aada294f6b93590d298af5205672c038d4cd4c2fd7dabe0fc",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "dd13f849366dee5c79467bde10c1bb6eeaf0c45e5ec5819b51bd77681376876c"
+    }
+  },
+  "routes": {
+    "deep-approach:bin-comet": {
+      "kind": "flight-scene",
+      "entry": "Explore→天鹅座→G 目录→双星彗星；面板关闭已挂载三喷区和固定24,200粒，再按 G 打开双源照明对照。",
+      "exit": "Esc 结束巡飞并返回可驾驶画布，实测手动运动见 trial.json。",
+      "reset": "G 收起切回双源；场景仍显示并继续飞行。退出选邻体后重入也归双源，重复四个机位 A/B/A。",
+      "neighbor": "同星系 bin-station 无本体控件或 rendererState；再进本体从默认开始。",
+      "focus": "G 显示后焦点在 compare；Esc 后 explore-canvas 收到焦点并接受 W。",
+      "change": {
+        "action": "固定巡飞31%真实渲染器镜头，HUD外矩形[865, 280, 1160, 404]双源合照→隔离蓝光的平均显示亮度（0–255）",
+        "channel": "main-renderer",
+        "before": 31.06,
+        "after": 19.849
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "9da0e5329da504226dbe17ed1a5b11fd38f4210c325af3bfe19dc7a8059430d9"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "05-dual.png",
+      "sha256": "214fe1ade0a5bbba076331c83961f643c9106ca68c38974f721de1d3e89ed791",
+      "build": "ca0f389b94249c2aada294f6b93590d298af5205672c038d4cd4c2fd7dabe0fc",
+      "route": "deep-approach:bin-comet",
+      "viewport": [
+        1280,
+        800
+      ],
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "巡飞 5% · 双源合照：核颈及尘丝全景"
+    },
+    {
+      "file": "05-blue.png",
+      "sha256": "7af9409b9bed94d00979f0eddb6611d3c1566f9ae8c631e83e0d5b7179c5e7ea",
+      "build": "ca0f389b94249c2aada294f6b93590d298af5205672c038d4cd4c2fd7dabe0fc",
+      "route": "deep-approach:bin-comet",
+      "viewport": [
+        1280,
+        800
+      ],
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "巡飞 5% · 隔离蓝光：同尘丝与表面红光贡献消失"
+    },
+    {
+      "file": "31-dual.png",
+      "sha256": "122c64972575943bfea224724da3fce28f975d8482018a0501f59c5fc9bcdc0e",
+      "build": "ca0f389b94249c2aada294f6b93590d298af5205672c038d4cd4c2fd7dabe0fc",
+      "route": "deep-approach:bin-comet",
+      "viewport": [
+        1280,
+        800
+      ],
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "巡飞 31% · 双源合照：核颈及尘丝全景"
+    },
+    {
+      "file": "31-blue.png",
+      "sha256": "536e093f9c3a3c9d0d6fc0486198b1c36396043844f72f7eeb44211bfe1735cf",
+      "build": "ca0f389b94249c2aada294f6b93590d298af5205672c038d4cd4c2fd7dabe0fc",
+      "route": "deep-approach:bin-comet",
+      "viewport": [
+        1280,
+        800
+      ],
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "巡飞 31% · 隔离蓝光：同尘丝与表面红光贡献消失"
+    },
+    {
+      "file": "57-dual.png",
+      "sha256": "136264ae6c4a565cd35b9086e634db768dfd997a4d36cad68b51badef56b7e9c",
+      "build": "ca0f389b94249c2aada294f6b93590d298af5205672c038d4cd4c2fd7dabe0fc",
+      "route": "deep-approach:bin-comet",
+      "viewport": [
+        1280,
+        800
+      ],
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "巡飞 57% · 双源合照：核颈及尘丝全景"
+    },
+    {
+      "file": "57-blue.png",
+      "sha256": "64c1d570c009629fa01e50cb68e46a0c63a9a155227a5332b147973f1a9091da",
+      "build": "ca0f389b94249c2aada294f6b93590d298af5205672c038d4cd4c2fd7dabe0fc",
+      "route": "deep-approach:bin-comet",
+      "viewport": [
+        1280,
+        800
+      ],
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "巡飞 57% · 隔离蓝光：同尘丝与表面红光贡献消失"
+    },
+    {
+      "file": "81-dual.png",
+      "sha256": "ca463bc724ee88e15f5d6685738a2b48676fb95c02d655f44ec5a9a63fe92a66",
+      "build": "ca0f389b94249c2aada294f6b93590d298af5205672c038d4cd4c2fd7dabe0fc",
+      "route": "deep-approach:bin-comet",
+      "viewport": [
+        1280,
+        800
+      ],
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "巡飞 81% · 双源合照：核颈及尘丝全景"
+    },
+    {
+      "file": "81-blue.png",
+      "sha256": "136804bd96d06cb22582f919c7f06ac2da9bf01340c741d477dd145a4e80d9f1",
+      "build": "ca0f389b94249c2aada294f6b93590d298af5205672c038d4cd4c2fd7dabe0fc",
+      "route": "deep-approach:bin-comet",
+      "viewport": [
+        1280,
+        800
+      ],
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "巡飞 81% · 隔离蓝光：同尘丝与表面红光贡献消失"
+    },
+    {
+      "file": "entry.png",
+      "sha256": "d5640abfa91c660d91542dc1dc402ca01a5c22900b49f709876b46d3b5b8c502",
+      "build": "ca0f389b94249c2aada294f6b93590d298af5205672c038d4cd4c2fd7dabe0fc",
+      "route": "deep-approach:bin-comet",
+      "viewport": [
+        1280,
+        800
+      ],
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "caption": "目录正常首入，G 对照面板尚未打开，双瓣核及活动尘丝已经可见。"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "e78dc8d0018fe649c7960106272b691578a71ddd10166ee470eb2141a00e1a17"
+  }
+}
