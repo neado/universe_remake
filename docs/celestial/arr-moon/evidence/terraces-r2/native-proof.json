@@ -1,0 +1,185 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-moon",
+  "sourceCommit": "7c467bd68dc27bae3d2a3102747f5256496978f0685d60239d7c120fddd73fd9",
+  "build": "7b312baa9ad44a735f0d06e22b3bcb6c79d9a26e3fc417184b0a0ad0a80d6d8d",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "829a8c776f49589d58b695f8e52e6122ddb8efdbba517bf291e442488db6d81b"
+    }
+  },
+  "routes": {
+    "deep-approach:arr-moon": {
+      "kind": "flight-scene",
+      "entry": "阿拉基斯星系目录点赤岩陨坑卫星，默认主景立即挂载；G 开对照。",
+      "exit": "Esc 停止巡飞并手动 W 移动。",
+      "reset": "风化模式按 G 关闭即恢复新鲜模式而保留地形，G 再开和离开后重入均回默认。",
+      "neighbor": "相邻 arr-desert 玩家入口没有本目标渲染和面板。",
+      "focus": "观测起始焦点 compare；Esc 返回 explore-canvas。",
+      "report": {
+        "file": "native-trial.json",
+        "sha256": "b4af38b442b7f3f16e9ddae806a69192b86820f85154462fa98d999fc4213416"
+      },
+      "change": {
+        "action": "13% 固定 HUD 外框按对照键：平均 8 位加权亮度码值。",
+        "channel": "main-renderer",
+        "before": 96.5504,
+        "after": 93.6047
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "00-default-arrival.png",
+      "sha256": "ac1e1197beb4aadcdd653384c0e8fb1ae4790ebb09d6f9007333ac5a1dd144ad",
+      "caption": "默认进入：G 对照还没打开，主坑地形及新鲜射纹已挂载。",
+      "route": "deep-approach:arr-moon",
+      "build": "7b312baa9ad44a735f0d06e22b3bcb6c79d9a26e3fc417184b0a0ad0a80d6d8d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "05-fresh.png",
+      "sha256": "9e6e551a78e01eb5bc3df92750047a6705bcfbebd59d71257d189db5bc76fbe5",
+      "caption": "巡飞 5%：新鲜纹跨越坡面",
+      "route": "deep-approach:arr-moon",
+      "build": "7b312baa9ad44a735f0d06e22b3bcb6c79d9a26e3fc417184b0a0ad0a80d6d8d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "05-weathered.png",
+      "sha256": "b47230666a34cf05da03c9ae86a98300819f74b4f4cabcefd9772777729e5a54",
+      "caption": "巡飞 5%：风化后碎屑反照降低，坑形保留",
+      "route": "deep-approach:arr-moon",
+      "build": "7b312baa9ad44a735f0d06e22b3bcb6c79d9a26e3fc417184b0a0ad0a80d6d8d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "13-fresh.png",
+      "sha256": "bc3845ca7e7985c1556ff57651b7078ffd8a47d11a74e9261103a469c00431dc",
+      "caption": "巡飞 13%：新鲜纹跨越坡面",
+      "route": "deep-approach:arr-moon",
+      "build": "7b312baa9ad44a735f0d06e22b3bcb6c79d9a26e3fc417184b0a0ad0a80d6d8d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "13-weathered.png",
+      "sha256": "b47671c6f8282b51fd5262b21987f72d94a8f9aed3dd87764fae67a548ad51d8",
+      "caption": "巡飞 13%：风化后碎屑反照降低，坑形保留",
+      "route": "deep-approach:arr-moon",
+      "build": "7b312baa9ad44a735f0d06e22b3bcb6c79d9a26e3fc417184b0a0ad0a80d6d8d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "22-fresh.png",
+      "sha256": "109a5391a9ae9855333a1d90438292ff153e7eaf8031d2e301ce16a9e3c3a080",
+      "caption": "巡飞 22%：新鲜纹跨越坡面",
+      "route": "deep-approach:arr-moon",
+      "build": "7b312baa9ad44a735f0d06e22b3bcb6c79d9a26e3fc417184b0a0ad0a80d6d8d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "22-weathered.png",
+      "sha256": "c0f00de2d357a3a94d2d39ccb1f98ffcd2e786928d8eda1953b57f160adcd560",
+      "caption": "巡飞 22%：风化后碎屑反照降低，坑形保留",
+      "route": "deep-approach:arr-moon",
+      "build": "7b312baa9ad44a735f0d06e22b3bcb6c79d9a26e3fc417184b0a0ad0a80d6d8d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "30-fresh.png",
+      "sha256": "9e0802970bfd7369d79cba4600090b57b94ad388e8d241ff9caa20e4790afa0b",
+      "caption": "巡飞 30%：新鲜纹跨越坡面",
+      "route": "deep-approach:arr-moon",
+      "build": "7b312baa9ad44a735f0d06e22b3bcb6c79d9a26e3fc417184b0a0ad0a80d6d8d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "30-weathered.png",
+      "sha256": "d86f0e4771723ddb3b62ed2475fb8973c3efea55a3de2b2168c8ec3218f56597",
+      "caption": "巡飞 30%：风化后碎屑反照降低，坑形保留",
+      "route": "deep-approach:arr-moon",
+      "build": "7b312baa9ad44a735f0d06e22b3bcb6c79d9a26e3fc417184b0a0ad0a80d6d8d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "66-fresh.png",
+      "sha256": "22d09b7b38d95c8213ec08f250e11b94049c8bfa257f82faa9ed2554c7bb059a",
+      "caption": "巡飞 66%：新鲜纹跨越坡面",
+      "route": "deep-approach:arr-moon",
+      "build": "7b312baa9ad44a735f0d06e22b3bcb6c79d9a26e3fc417184b0a0ad0a80d6d8d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "66-weathered.png",
+      "sha256": "75b19950bb19cf14330a4d270a21256ab8bc24cc4d9dab88894c0d0394997902",
+      "caption": "巡飞 66%：风化后碎屑反照降低，坑形保留",
+      "route": "deep-approach:arr-moon",
+      "build": "7b312baa9ad44a735f0d06e22b3bcb6c79d9a26e3fc417184b0a0ad0a80d6d8d",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "8e35d818cd74f78690988a73b022e951c0b423d5df56bf0183462ecdd63bd856"
+  }
+}

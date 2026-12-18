@@ -1,0 +1,145 @@
+{
+  "note": "Same camera and high setting, same paused orbital epoch. Comparisons use moon-only world rectangles and are descriptive. Live host particles can differ between runs; within-build causal ray checks are the separate fixed A/B/A trial.",
+  "pairs": [
+    {
+      "phase": 5,
+      "inputs": [
+        {
+          "file": "matching/old-5.png",
+          "sha256": "0c75cd54943488c0efac4805707c670d21d00e7d2603ebcee68bd0f2c8fc8d32",
+          "viewport": [
+            1600,
+            900
+          ],
+          "productSHA": "279046b5abddb0489e300e8238d56c9758e4293b5743b6db01aec3d48471fba5"
+        },
+        {
+          "file": "matching/new-5.png",
+          "sha256": "264d312aa0a044bf66a296bb478235b9f38a7953abaf73c66d812c64c031b159",
+          "viewport": [
+            1600,
+            900
+          ],
+          "productSHA": "829a8c776f49589d58b695f8e52e6122ddb8efdbba517bf291e442488db6d81b"
+        }
+      ],
+      "region": [
+        699,
+        350,
+        818,
+        455
+      ],
+      "pixels": 12495,
+      "above12": 11374,
+      "oldNewMeanY": [
+        123.639,
+        89.898
+      ]
+    },
+    {
+      "phase": 13,
+      "inputs": [
+        {
+          "file": "matching/old-13.png",
+          "sha256": "6ee43792848af02aa5078b12ebf3d01d6c2b5115c52b1f00fad006255e17b278",
+          "viewport": [
+            1600,
+            900
+          ],
+          "productSHA": "279046b5abddb0489e300e8238d56c9758e4293b5743b6db01aec3d48471fba5"
+        },
+        {
+          "file": "matching/new-13.png",
+          "sha256": "493dd82a5f4eb709284f24e040ac54cce9472902551bd86d42c63dd5d14fb9b9",
+          "viewport": [
+            1600,
+            900
+          ],
+          "productSHA": "829a8c776f49589d58b695f8e52e6122ddb8efdbba517bf291e442488db6d81b"
+        }
+      ],
+      "region": [
+        630,
+        340,
+        745,
+        480
+      ],
+      "pixels": 16100,
+      "above12": 14999,
+      "oldNewMeanY": [
+        121.926,
+        89.4
+      ]
+    },
+    {
+      "phase": 22,
+      "inputs": [
+        {
+          "file": "matching/old-22.png",
+          "sha256": "eaa3e32571d0c5195e25bb1aea42d7525b3cdd50ee541f03a48ab1812f4d8042",
+          "viewport": [
+            1600,
+            900
+          ],
+          "productSHA": "279046b5abddb0489e300e8238d56c9758e4293b5743b6db01aec3d48471fba5"
+        },
+        {
+          "file": "matching/new-22.png",
+          "sha256": "a54574939fd063abae7ced2188d0db4638c2b98a08a62f36fb36eaeb5237c8be",
+          "viewport": [
+            1600,
+            900
+          ],
+          "productSHA": "829a8c776f49589d58b695f8e52e6122ddb8efdbba517bf291e442488db6d81b"
+        }
+      ],
+      "region": [
+        355,
+        414,
+        500,
+        570
+      ],
+      "pixels": 22620,
+      "above12": 20971,
+      "oldNewMeanY": [
+        121.373,
+        89.099
+      ]
+    },
+    {
+      "phase": 30,
+      "inputs": [
+        {
+          "file": "matching/old-30.png",
+          "sha256": "519b49578ed12dda302853a3cba80cec4c8ee0bff34dcea7be96bc7e52ddc68c",
+          "viewport": [
+            1600,
+            900
+          ],
+          "productSHA": "279046b5abddb0489e300e8238d56c9758e4293b5743b6db01aec3d48471fba5"
+        },
+        {
+          "file": "matching/new-30.png",
+          "sha256": "509dd85b528cce428e38e867e6dbd698cd100bafd4c1957932b500aec7c5799c",
+          "viewport": [
+            1600,
+            900
+          ],
+          "productSHA": "829a8c776f49589d58b695f8e52e6122ddb8efdbba517bf291e442488db6d81b"
+        }
+      ],
+      "region": [
+        62,
+        438,
+        238,
+        612
+      ],
+      "pixels": 30624,
+      "above12": 23945,
+      "oldNewMeanY": [
+        75.917,
+        61.181
+      ]
+    }
+  ]
+}

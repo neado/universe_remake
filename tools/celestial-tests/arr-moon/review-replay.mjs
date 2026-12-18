@@ -51,6 +51,7 @@ async function run(id) {
  }
  async function setPhase(value) {
    const slider=selector('scrub');
+   if(process.env.ARR_MATCH_EPOCH){await slider.focus();await slider.press('End');await slider.press('Home');}
    const box=await slider.boundingBox();
    assert(box&&box.width>35);
    await slider.click({position:{x:8+(box.width-16)*value/98,y:box.height/2}});
@@ -60,7 +61,7 @@ async function run(id) {
    await p.waitForFunction(v=>{
      const e=document.querySelector('[data-native-flight]');
      return e?.dataset.held === 'true' && Math.abs(Number(e.dataset.phase)-v/100)<0.00001;
-   },value,{polling:100,timeout:30000});
+   },value,{polling:100,timeout:30000}).catch(async e=>{console.error('scrub diagnostics',value,await slider.inputValue(),await read(),await scene());throw e;});
    assert.equal(Number(await slider.inputValue()),value);
    await settled();
  }
@@ -95,7 +96,7 @@ async function run(id) {
   assert.equal(Number(entry.mode),0);
   const frames=[];
   // Old comparison is a separate frozen product: same HUD, trajectory,
-  // viewport, and preset, with the original stock globe restored.
+  // viewport and preset, with the already integrated 103-crater v1 model active.
   if(process.env.ARR_OLD_REFERENCE||process.env.ARR_PREVIEW){
     const comp=[];for(const phase of (process.env.ARR_NEAR_PREVIEW?[50,66,78]:phases)){await setPhase(phase);const state=await read();await shot('old-'+phase);const status=await p.evaluate(()=>window.__ATLAS_EXPLORE__.getStatus());comp.push({phase,camera:state.camera,mode:state.mode,route:state.route,quality:status.qualityMode,timeScale:status.timeScale,productSHA});}
     await writeFile(out+'/matched-old.json',JSON.stringify(comp,null,2));return;

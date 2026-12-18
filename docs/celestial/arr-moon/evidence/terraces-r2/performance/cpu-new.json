@@ -1,0 +1,45 @@
+{
+  "note": "Node CPU-only, no GL, 10000 toggles per round; cold first, sequential 7 warm. Does not measure gameplay FPS.",
+  "rounds": [
+    {
+      "mountMs": 59.63,
+      "modeChangeMicroseconds": 0.0561,
+      "vertices": 24321
+    },
+    {
+      "mountMs": 2.518,
+      "modeChangeMicroseconds": 0.0516,
+      "vertices": 24321
+    },
+    {
+      "mountMs": 3.049,
+      "modeChangeMicroseconds": 0.031,
+      "vertices": 24321
+    },
+    {
+      "mountMs": 3.243,
+      "modeChangeMicroseconds": 0.0269,
+      "vertices": 24321
+    },
+    {
+      "mountMs": 1.687,
+      "modeChangeMicroseconds": 0.0149,
+      "vertices": 24321
+    },
+    {
+      "mountMs": 1.676,
+      "modeChangeMicroseconds": 0.0119,
+      "vertices": 24321
+    },
+    {
+      "mountMs": 2.586,
+      "modeChangeMicroseconds": 0.012,
+      "vertices": 24321
+    },
+    {
+      "mountMs": 2.581,
+      "modeChangeMicroseconds": 0.0178,
+      "vertices": 24321
+    }
+  ]
+}

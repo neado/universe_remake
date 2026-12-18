@@ -1,0 +1,42 @@
+{
+  "phase": 13,
+  "sourceFrames": [
+    "13-fresh.png",
+    "13-weathered.png"
+  ],
+  "ROISelection": "Additional diagnostic ROIs selected after viewing the material difference field; full original paired frames and main pre-existing rectangles retained.",
+  "ROIs": {
+    "south-ejecta-rays": {
+      "box": [
+        664,
+        474,
+        713,
+        529
+      ],
+      "pixels": 2695,
+      "above10": 2346,
+      "meanY": [
+        144.369,
+        118.569,
+        144.369
+      ],
+      "restoredMaxError": 0
+    },
+    "interior-negative-control": {
+      "box": [
+        642,
+        384,
+        666,
+        404
+      ],
+      "pixels": 480,
+      "above10": 0,
+      "meanY": [
+        59.64,
+        59.64,
+        59.64
+      ],
+      "restoredMaxError": 0
+    }
+  }
+}

@@ -1,0 +1,912 @@
+{
+  "id": "arr-moon",
+  "sys": "arrakis-dune",
+  "defaultOnArrival": {
+    "route": "deep-approach:arr-moon",
+    "mode": "0",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "ejectaContrast": 0.96,
+      "vertices": 24321,
+      "basins": 15,
+      "primaryRadius": 0.43,
+      "buildMs": 48,
+      "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+    },
+    "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+  },
+  "productSHA": "829a8c776f49589d58b695f8e52e6122ddb8efdbba517bf291e442488db6d81b",
+  "entry": {
+    "route": "deep-approach:arr-moon",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "ejectaContrast": 0.96,
+      "vertices": 24321,
+      "basins": 15,
+      "primaryRadius": 0.43,
+      "buildMs": 48,
+      "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+    },
+    "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+  },
+  "frames": [
+    {
+      "phase": 5,
+      "before": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.05000",
+        "active": "scrub",
+        "camera": [
+          965.298207,
+          25.298896,
+          428.361756,
+          -0.160469,
+          -0.458746,
+          -0.096968,
+          0.868561,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+      },
+      "after": {
+        "route": "deep-approach:arr-moon",
+        "mode": "1",
+        "phase": "0.05000",
+        "active": "compare",
+        "camera": [
+          965.298207,
+          25.298896,
+          428.361756,
+          -0.160469,
+          -0.458746,
+          -0.096968,
+          0.868561,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "ejectaContrast": 0.09,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 风化射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 风化射纹 · 模型"
+      },
+      "restore": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.05000",
+        "active": "compare",
+        "camera": [
+          965.298207,
+          25.298896,
+          428.361756,
+          -0.160469,
+          -0.458746,
+          -0.096968,
+          0.868561,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+      },
+      "pathA": "5-a.png",
+      "pathB": "5-b.png",
+      "control": "5-restored.png",
+      "flightA": {
+        "position": [
+          969.8424548364356,
+          20.89420750998387,
+          424.06047371819494
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          969.8424548364356,
+          20.89420750998387,
+          424.06047371819494
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "closed": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.05000",
+        "active": "explore-canvas",
+        "camera": [
+          965.298207,
+          25.298896,
+          428.361756,
+          -0.160469,
+          -0.458746,
+          -0.096968,
+          0.868561,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+      }
+    },
+    {
+      "phase": 13,
+      "before": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.13000",
+        "active": "scrub",
+        "camera": [
+          966.560949,
+          21.883925,
+          426.366879,
+          -0.134516,
+          -0.498817,
+          -0.107109,
+          0.849479,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+      },
+      "after": {
+        "route": "deep-approach:arr-moon",
+        "mode": "1",
+        "phase": "0.13000",
+        "active": "compare",
+        "camera": [
+          966.560949,
+          21.883925,
+          426.366879,
+          -0.134516,
+          -0.498817,
+          -0.107109,
+          0.849479,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "ejectaContrast": 0.09,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 风化射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 风化射纹 · 模型"
+      },
+      "restore": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.13000",
+        "active": "compare",
+        "camera": [
+          966.560949,
+          21.883925,
+          426.366879,
+          -0.134516,
+          -0.498817,
+          -0.107109,
+          0.849479,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+      },
+      "pathA": "13-a.png",
+      "pathB": "13-b.png",
+      "control": "13-restored.png",
+      "flightA": {
+        "position": [
+          971.9699168152126,
+          17.806109282683583,
+          422.8078072314265
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          971.9699168152126,
+          17.806109282683583,
+          422.8078072314265
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "closed": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.13000",
+        "active": "explore-canvas",
+        "camera": [
+          966.560949,
+          21.883925,
+          426.366879,
+          -0.134516,
+          -0.498817,
+          -0.107109,
+          0.849479,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+      }
+    },
+    {
+      "phase": 22,
+      "before": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.22000",
+        "active": "scrub",
+        "camera": [
+          968.392722,
+          18.380412,
+          424.44377,
+          -0.077936,
+          -0.596976,
+          -0.099235,
+          0.792274,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+      },
+      "after": {
+        "route": "deep-approach:arr-moon",
+        "mode": "1",
+        "phase": "0.22000",
+        "active": "compare",
+        "camera": [
+          968.392722,
+          18.380412,
+          424.44377,
+          -0.077936,
+          -0.596976,
+          -0.099235,
+          0.792274,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "ejectaContrast": 0.09,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 风化射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 风化射纹 · 模型"
+      },
+      "restore": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.22000",
+        "active": "compare",
+        "camera": [
+          968.392722,
+          18.380412,
+          424.44377,
+          -0.077936,
+          -0.596976,
+          -0.099235,
+          0.792274,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+      },
+      "pathA": "22-a.png",
+      "pathB": "22-b.png",
+      "control": "22-restored.png",
+      "flightA": {
+        "position": [
+          975.4118956781855,
+          15.484650187686258,
+          423.4960019433494
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          975.4118956781855,
+          15.484650187686258,
+          423.4960019433494
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "closed": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.22000",
+        "active": "explore-canvas",
+        "camera": [
+          968.392722,
+          18.380412,
+          424.44377,
+          -0.077936,
+          -0.596976,
+          -0.099235,
+          0.792274,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+      }
+    },
+    {
+      "phase": 30,
+      "before": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.30000",
+        "active": "scrub",
+        "camera": [
+          969.11056,
+          16.167163,
+          426.991275,
+          -0.057628,
+          -0.622321,
+          -0.072551,
+          0.777259,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+      },
+      "after": {
+        "route": "deep-approach:arr-moon",
+        "mode": "1",
+        "phase": "0.30000",
+        "active": "compare",
+        "camera": [
+          969.11056,
+          16.167163,
+          426.991275,
+          -0.057628,
+          -0.622321,
+          -0.072551,
+          0.777259,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "ejectaContrast": 0.09,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 风化射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 风化射纹 · 模型"
+      },
+      "restore": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.30000",
+        "active": "compare",
+        "camera": [
+          969.11056,
+          16.167163,
+          426.991275,
+          -0.057628,
+          -0.622321,
+          -0.072551,
+          0.777259,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+      },
+      "pathA": "30-a.png",
+      "pathB": "30-b.png",
+      "control": "30-restored.png",
+      "flightA": {
+        "position": [
+          976.4447718093953,
+          14.003341828772557,
+          427.2736193242644
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          976.4447718093953,
+          14.003341828772557,
+          427.2736193242644
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "closed": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.30000",
+        "active": "explore-canvas",
+        "camera": [
+          969.11056,
+          16.167163,
+          426.991275,
+          -0.057628,
+          -0.622321,
+          -0.072551,
+          0.777259,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+      }
+    },
+    {
+      "phase": 66,
+      "before": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.66000",
+        "active": "scrub",
+        "camera": [
+          971.889574,
+          14.845969,
+          421.215975,
+          -0.117388,
+          -0.490016,
+          -0.102042,
+          0.857725,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+      },
+      "after": {
+        "route": "deep-approach:arr-moon",
+        "mode": "1",
+        "phase": "0.66000",
+        "active": "compare",
+        "camera": [
+          971.889574,
+          14.845969,
+          421.215975,
+          -0.117388,
+          -0.490016,
+          -0.102042,
+          0.857725,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "ejectaContrast": 0.09,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 风化射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 风化射纹 · 模型"
+      },
+      "restore": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.66000",
+        "active": "compare",
+        "camera": [
+          971.889574,
+          14.845969,
+          421.215975,
+          -0.117388,
+          -0.490016,
+          -0.102042,
+          0.857725,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+      },
+      "pathA": "66-a.png",
+      "pathB": "66-b.png",
+      "control": "66-restored.png",
+      "flightA": {
+        "position": [
+          966.7864282223959,
+          16.59569033398952,
+          422.305516536787
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          966.7864282223959,
+          16.59569033398952,
+          422.305516536787
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "closed": {
+        "route": "deep-approach:arr-moon",
+        "mode": "0",
+        "phase": "0.66000",
+        "active": "explore-canvas",
+        "camera": [
+          971.889574,
+          14.845969,
+          421.215975,
+          -0.117388,
+          -0.490016,
+          -0.102042,
+          0.857725,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "ejectaContrast": 0.96,
+          "vertices": 24321,
+          "basins": 15,
+          "primaryRadius": 0.43,
+          "buildMs": 48,
+          "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+        },
+        "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:arr-moon",
+    "mode": "0",
+    "phase": "0.66339",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "ejectaContrast": 0.96,
+      "vertices": 24321,
+      "basins": 15,
+      "primaryRadius": 0.43,
+      "buildMs": 48,
+      "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+    },
+    "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+  },
+  "flight0": {
+    "sys": "arrakis-dune",
+    "id": "arr-moon",
+    "active": true,
+    "flight": {
+      "position": [
+        965.244940502595,
+        16.419679531054033,
+        423.4092423172707
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "arrakis-dune",
+    "id": "arr-moon",
+    "active": true,
+    "flight": {
+      "position": [
+        963.6135571666472,
+        16.189523535499397,
+        424.76864802235673
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "arrakis-dune",
+    "id": "arr-moon",
+    "active": false,
+    "flight": {
+      "position": [
+        957.0887265879037,
+        15.594612805800432,
+        428.6941532740758
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "arrakis-dune",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        952.979251363959,
+        15.156051887685868,
+        431.9054200300877
+      ],
+      "velocity": [
+        2.519753514581546,
+        -0.26881584001646003,
+        4.683839832348831
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "autoDisplacement": 2.135969859833801,
+  "manualDisplacement": 5.233770770045295,
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.67158",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "arr-desert",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.67158",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "reentered": {
+    "route": "deep-approach:arr-moon",
+    "mode": "0",
+    "phase": "0.67158",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "ejectaContrast": 0.96,
+      "vertices": 24321,
+      "basins": 15,
+      "primaryRadius": 0.43,
+      "buildMs": 7.7,
+      "label": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+    },
+    "status": "赤岩卫星 · 塌阶主盆地 / 新鲜射纹 · 模型"
+  },
+  "errors": [],
+  "roiStats": {
+    "5": {
+      "roi": [
+        690,
+        340,
+        820,
+        460
+      ],
+      "pixels": 15600,
+      "maxChannelAbove10": 2786,
+      "beforeMeanY": 100.1213,
+      "afterMeanY": 94.7901,
+      "restorationMaxError": 0,
+      "restorationAbove10": 0
+    },
+    "13": {
+      "roi": [
+        630,
+        340,
+        745,
+        480
+      ],
+      "pixels": 16100,
+      "maxChannelAbove10": 1441,
+      "beforeMeanY": 96.5504,
+      "afterMeanY": 93.6047,
+      "restorationMaxError": 0,
+      "restorationAbove10": 0
+    },
+    "22": {
+      "roi": [
+        355,
+        414,
+        500,
+        570
+      ],
+      "pixels": 22620,
+      "maxChannelAbove10": 342,
+      "beforeMeanY": 95.9467,
+      "afterMeanY": 94.874,
+      "restorationMaxError": 0,
+      "restorationAbove10": 0
+    },
+    "30": {
+      "roi": [
+        62,
+        438,
+        238,
+        612
+      ],
+      "pixels": 30624,
+      "maxChannelAbove10": 9630,
+      "beforeMeanY": 91.6647,
+      "afterMeanY": 83.7337,
+      "restorationMaxError": 0,
+      "restorationAbove10": 0
+    },
+    "66": {
+      "roi": [
+        435,
+        214,
+        1090,
+        698
+      ],
+      "pixels": 317020,
+      "maxChannelAbove10": 14052,
+      "beforeMeanY": 97.9264,
+      "afterMeanY": 95.8326,
+      "restorationMaxError": 0,
+      "restorationAbove10": 0
+    }
+  },
+  "sourceCommit": "7c467bd68dc27bae3d2a3102747f5256496978f0685d60239d7c120fddd73fd9",
+  "build": "7b312baa9ad44a735f0d06e22b3bcb6c79d9a26e3fc417184b0a0ad0a80d6d8d"
+}

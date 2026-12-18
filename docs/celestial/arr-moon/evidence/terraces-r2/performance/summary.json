@@ -1,0 +1,423 @@
+{
+  "conditions": "1280×800, DPR 1, same two locks, Chromium SwiftShader; phase 13% fixed. Normal flight samples are short wall-clock windows, not identical counts. Two browser boots with two entries per boot. First old closed mode shows stock; new closed mode already mounts the upgraded moon. Held RAF spacing includes intentional unchanged-frame reuse and is not render FPS. WebGL API counters are host-inclusive, not GPU timer queries. Black check is sampled outside HUD, not proof no transient drop occurred.",
+  "old": {
+    "sessions": [
+      [
+        0,
+        "cold-entry"
+      ],
+      [
+        0,
+        "warm-reentry"
+      ],
+      [
+        1,
+        "cold-entry"
+      ],
+      [
+        1,
+        "warm-reentry"
+      ]
+    ],
+    "entryToTwoRafMs": [
+      1777.2,
+      1184.2,
+      1436.8,
+      841.5
+    ],
+    "gToTwoRafMs": [
+      671.9,
+      632.1,
+      802.7,
+      863.4
+    ],
+    "closedNormal": {
+      "n": 68,
+      "p50": 283.3,
+      "p95": 433.3,
+      "max": 583.4,
+      "over100": 68,
+      "over250": 62
+    },
+    "openNormal": {
+      "n": 70,
+      "p50": 283.4,
+      "p95": 566.7,
+      "max": 1083.3,
+      "over100": 54,
+      "over250": 44
+    },
+    "heldCallbackSpacing": {
+      "n": 71,
+      "p50": 300,
+      "p95": 466.6,
+      "max": 566.7,
+      "over100": 67,
+      "over250": 59
+    },
+    "switchToTwoRafMs": {
+      "n": 12,
+      "p50": 713.8,
+      "p95": 981.1,
+      "max": 981.1,
+      "over100": 12,
+      "over250": 12
+    },
+    "normalPerRun": [
+      {
+        "n": 17,
+        "p50": 316.6,
+        "p95": 566.7,
+        "max": 566.7,
+        "over100": 13,
+        "over250": 11
+      },
+      {
+        "n": 20,
+        "p50": 266.6,
+        "p95": 483.3,
+        "max": 483.3,
+        "over100": 16,
+        "over250": 12
+      },
+      {
+        "n": 14,
+        "p50": 333.3,
+        "p95": 1083.3,
+        "max": 1083.3,
+        "over100": 10,
+        "over250": 10
+      },
+      {
+        "n": 19,
+        "p50": 266.7,
+        "p95": 616.6,
+        "max": 616.6,
+        "over100": 15,
+        "over250": 11
+      }
+    ],
+    "fixedPerRun": [
+      {
+        "n": 19,
+        "p50": 300,
+        "p95": 350,
+        "max": 350,
+        "over100": 18,
+        "over250": 16
+      },
+      {
+        "n": 19,
+        "p50": 283.2,
+        "p95": 350.1,
+        "max": 350.1,
+        "over100": 18,
+        "over250": 16
+      },
+      {
+        "n": 18,
+        "p50": 283.3,
+        "p95": 566.6,
+        "max": 566.6,
+        "over100": 16,
+        "over250": 15
+      },
+      {
+        "n": 15,
+        "p50": 350,
+        "p95": 566.7,
+        "max": 566.7,
+        "over100": 15,
+        "over250": 12
+      }
+    ],
+    "entryCPUOnlyColdWarmMedianMs": [
+      206.959,
+      116.278
+    ],
+    "glAPIInputWindows": {
+      "targetUsableMs": 1674.6000000089407,
+      "target": {
+        "ms": 1681.4000000059605,
+        "counts": {
+          "createProgram": 3,
+          "compileShader": 6,
+          "linkProgram": 3,
+          "createBuffer": 154,
+          "bufferData": 154,
+          "texImage2D": 0,
+          "drawElements": 72,
+          "drawArrays": 52
+        }
+      },
+      "gUsableMs": 882.3000000119209,
+      "g": {
+        "ms": 894,
+        "counts": {
+          "createProgram": 1,
+          "compileShader": 2,
+          "linkProgram": 1,
+          "createBuffer": 5,
+          "bufferData": 5,
+          "texImage2D": 0,
+          "drawElements": 72,
+          "drawArrays": 50
+        }
+      },
+      "comparison": {
+        "ms": 410.5,
+        "counts": {
+          "createProgram": 0,
+          "compileShader": 0,
+          "linkProgram": 0,
+          "createBuffer": 0,
+          "bufferData": 0,
+          "texImage2D": 0,
+          "drawElements": 70,
+          "drawArrays": 50
+        }
+      }
+    },
+    "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "outputChecked": {
+      "entry": {
+        "worldMeanY": 19.757,
+        "worldLumaAbove20Fraction": 0.1711
+      },
+      "comparison": {
+        "worldMeanY": 28.013,
+        "worldLumaAbove20Fraction": 0.2561
+      }
+    },
+    "errorAndFocus": {
+      "js": [],
+      "glLosses": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "glErrors": [
+        0,
+        0,
+        0
+      ],
+      "returnedFocus": [
+        "explore-canvas",
+        "explore-canvas",
+        "explore-canvas",
+        "explore-canvas"
+      ]
+    }
+  },
+  "new": {
+    "sessions": [
+      [
+        0,
+        "cold-entry"
+      ],
+      [
+        0,
+        "warm-reentry"
+      ],
+      [
+        1,
+        "cold-entry"
+      ],
+      [
+        1,
+        "warm-reentry"
+      ]
+    ],
+    "entryToTwoRafMs": [
+      2367.6,
+      1426.6,
+      2417.8,
+      1505.2
+    ],
+    "gToTwoRafMs": [
+      1506.2,
+      622.1,
+      478.2,
+      585.2
+    ],
+    "closedNormal": {
+      "n": 76,
+      "p50": 283.3,
+      "p95": 350,
+      "max": 416.7,
+      "over100": 72,
+      "over250": 57
+    },
+    "openNormal": {
+      "n": 75,
+      "p50": 266.6,
+      "p95": 583.3,
+      "max": 883.3,
+      "over100": 60,
+      "over250": 45
+    },
+    "heldCallbackSpacing": {
+      "n": 958,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 450,
+      "over100": 15,
+      "over250": 10
+    },
+    "switchToTwoRafMs": {
+      "n": 12,
+      "p50": 37.5,
+      "p95": 377.4,
+      "max": 377.4,
+      "over100": 4,
+      "over250": 4
+    },
+    "normalPerRun": [
+      {
+        "n": 20,
+        "p50": 250.1,
+        "p95": 583.3,
+        "max": 883.3,
+        "over100": 15,
+        "over250": 11
+      },
+      {
+        "n": 19,
+        "p50": 266.7,
+        "p95": 500,
+        "max": 500,
+        "over100": 16,
+        "over250": 12
+      },
+      {
+        "n": 18,
+        "p50": 266.6,
+        "p95": 600,
+        "max": 600,
+        "over100": 15,
+        "over250": 11
+      },
+      {
+        "n": 18,
+        "p50": 266.8,
+        "p95": 566.6,
+        "max": 566.6,
+        "over100": 14,
+        "over250": 11
+      }
+    ],
+    "fixedPerRun": [
+      {
+        "n": 245,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 349.9,
+        "over100": 3,
+        "over250": 3
+      },
+      {
+        "n": 240,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 450,
+        "over100": 3,
+        "over250": 3
+      },
+      {
+        "n": 247,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 316.7,
+        "over100": 4,
+        "over250": 1
+      },
+      {
+        "n": 226,
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 333.3,
+        "over100": 5,
+        "over250": 3
+      }
+    ],
+    "entryCPUOnlyColdWarmMedianMs": [
+      59.63,
+      2.581
+    ],
+    "glAPIInputWindows": {
+      "targetUsableMs": 1861.7999999970198,
+      "target": {
+        "ms": 2423.5999999940395,
+        "counts": {
+          "createProgram": 4,
+          "compileShader": 8,
+          "linkProgram": 4,
+          "createBuffer": 160,
+          "bufferData": 160,
+          "texImage2D": 0,
+          "drawElements": 72,
+          "drawArrays": 52
+        }
+      },
+      "gUsableMs": 248.8999999910593,
+      "g": {
+        "ms": 527,
+        "counts": {
+          "createProgram": 0,
+          "compileShader": 0,
+          "linkProgram": 0,
+          "createBuffer": 0,
+          "bufferData": 0,
+          "texImage2D": 0,
+          "drawElements": 72,
+          "drawArrays": 50
+        }
+      },
+      "comparison": {
+        "ms": 264.5,
+        "counts": {
+          "createProgram": 0,
+          "compileShader": 0,
+          "linkProgram": 0,
+          "createBuffer": 0,
+          "bufferData": 0,
+          "texImage2D": 0,
+          "drawElements": 35,
+          "drawArrays": 25
+        }
+      }
+    },
+    "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "outputChecked": {
+      "entry": {
+        "worldMeanY": 22.244,
+        "worldLumaAbove20Fraction": 0.1944
+      },
+      "comparison": {
+        "worldMeanY": 27.272,
+        "worldLumaAbove20Fraction": 0.2528
+      }
+    },
+    "errorAndFocus": {
+      "js": [],
+      "glLosses": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "glErrors": [
+        0,
+        0,
+        0
+      ],
+      "returnedFocus": [
+        "explore-canvas",
+        "explore-canvas",
+        "explore-canvas",
+        "explore-canvas"
+      ]
+    }
+  }
+}

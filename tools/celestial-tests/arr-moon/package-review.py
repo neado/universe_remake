@@ -44,7 +44,7 @@ save(dest/'native-trial.json',trial)
 sheet(dest/'contact-sheet.jpg',pairs,'ARRAKIS / A sparse crater basin and its ejecta rays','10 matched native views.  Eleventh original is the uncued default arrival.  All 1600 x 900; left fresh / right weathered.')
 matched=[];mates={}
 for version in ('old','new'):
-    folder=run/('old-art' if version=='old' else 'final-matched')/'arr-moon'; states=read(folder/'matched-old.json');mates[version]={s['phase']:s for s in states};assert len(states)==4
+    folder=run/('old-fixed' if version=='old' else 'new-fixed')/'arr-moon'; states=read(folder/'matched-old.json');mates[version]={s['phase']:s for s in states};assert len(states)==4
     for k in (5,13,22,30):cp(folder/f'old-{k}.png',dest/'matching'/f'{version}-{k}.png')
 for k in (5,13,22,30):
     old,new=[mates[v][k] for v in ('old','new')]; assert old['camera']==new['camera'] and old['quality']==new['quality'] and old['timeScale']==new['timeScale']==0,(k,old,new)

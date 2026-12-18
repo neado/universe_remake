@@ -1,0 +1,94 @@
+{
+  "entry": {
+    "render": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "contextLost": false,
+    "webglError": 0,
+    "counts": {
+      "texImage2D": 23,
+      "createProgram": 69,
+      "compileShader": 138,
+      "linkProgram": 69,
+      "createBuffer": 350,
+      "bufferData": 350,
+      "drawElements": 620,
+      "drawArrays": 519
+    },
+    "focus": "explore-canvas"
+  },
+  "rendering": {
+    "render": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "contextLost": false,
+    "webglError": 0,
+    "counts": {
+      "texImage2D": 23,
+      "createProgram": 69,
+      "compileShader": 138,
+      "linkProgram": 69,
+      "createBuffer": 350,
+      "bufferData": 350,
+      "drawElements": 904,
+      "drawArrays": 719
+    },
+    "focus": "compare"
+  },
+  "windows": {
+    "targetUsableMs": 1861.7999999970198,
+    "target": {
+      "ms": 2423.5999999940395,
+      "counts": {
+        "createProgram": 4,
+        "compileShader": 8,
+        "linkProgram": 4,
+        "createBuffer": 160,
+        "bufferData": 160,
+        "texImage2D": 0,
+        "drawElements": 72,
+        "drawArrays": 52
+      }
+    },
+    "gUsableMs": 248.8999999910593,
+    "g": {
+      "ms": 527,
+      "counts": {
+        "createProgram": 0,
+        "compileShader": 0,
+        "linkProgram": 0,
+        "createBuffer": 0,
+        "bufferData": 0,
+        "texImage2D": 0,
+        "drawElements": 72,
+        "drawArrays": 50
+      }
+    },
+    "comparison": {
+      "ms": 264.5,
+      "counts": {
+        "createProgram": 0,
+        "compileShader": 0,
+        "linkProgram": 0,
+        "createBuffer": 0,
+        "bufferData": 0,
+        "texImage2D": 0,
+        "drawElements": 35,
+        "drawArrays": 25
+      }
+    }
+  },
+  "exit": {
+    "render": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "contextLost": false,
+    "webglError": 0,
+    "counts": {
+      "texImage2D": 23,
+      "createProgram": 69,
+      "compileShader": 138,
+      "linkProgram": 69,
+      "createBuffer": 350,
+      "bufferData": 350,
+      "drawElements": 966,
+      "drawArrays": 769
+    },
+    "focus": "explore-canvas"
+  },
+  "note": "Whole host scene calls during two RAF callbacks: not a GPU timer or allocation bytes. Resizing/context recovery not forced."
+}

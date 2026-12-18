@@ -1,0 +1,150 @@
+{
+  "old": {
+    "5": {
+      "phase": 5,
+      "camera": [
+        995.30412,
+        28.330319,
+        414.593999,
+        -0.176303,
+        -0.377841,
+        -0.085669,
+        0.904884,
+        40
+      ],
+      "mode": "0",
+      "route": "deep-approach:arr-moon",
+      "quality": "high",
+      "timeScale": 0,
+      "productSHA": "279046b5abddb0489e300e8238d56c9758e4293b5743b6db01aec3d48471fba5"
+    },
+    "13": {
+      "phase": 13,
+      "camera": [
+        999.373684,
+        25.146415,
+        410.221155,
+        -0.152766,
+        -0.409658,
+        -0.09781,
+        0.894023,
+        40
+      ],
+      "mode": "0",
+      "route": "deep-approach:arr-moon",
+      "quality": "high",
+      "timeScale": 0,
+      "productSHA": "279046b5abddb0489e300e8238d56c9758e4293b5743b6db01aec3d48471fba5"
+    },
+    "22": {
+      "phase": 22,
+      "camera": [
+        1003.659539,
+        21.832303,
+        405.788326,
+        -0.095571,
+        -0.503989,
+        -0.096353,
+        0.852981,
+        40
+      ],
+      "mode": "0",
+      "route": "deep-approach:arr-moon",
+      "quality": "high",
+      "timeScale": 0,
+      "productSHA": "279046b5abddb0489e300e8238d56c9758e4293b5743b6db01aec3d48471fba5"
+    },
+    "30": {
+      "phase": 30,
+      "camera": [
+        1009.508563,
+        20.043522,
+        404.279983,
+        -0.074389,
+        -0.515976,
+        -0.072012,
+        0.850323,
+        40
+      ],
+      "mode": "0",
+      "route": "deep-approach:arr-moon",
+      "quality": "high",
+      "timeScale": 0,
+      "productSHA": "279046b5abddb0489e300e8238d56c9758e4293b5743b6db01aec3d48471fba5"
+    }
+  },
+  "new": {
+    "5": {
+      "phase": 5,
+      "camera": [
+        995.30412,
+        28.330319,
+        414.593999,
+        -0.176303,
+        -0.377841,
+        -0.085669,
+        0.904884,
+        40
+      ],
+      "mode": "0",
+      "route": "deep-approach:arr-moon",
+      "quality": "high",
+      "timeScale": 0,
+      "productSHA": "829a8c776f49589d58b695f8e52e6122ddb8efdbba517bf291e442488db6d81b"
+    },
+    "13": {
+      "phase": 13,
+      "camera": [
+        999.373684,
+        25.146415,
+        410.221155,
+        -0.152766,
+        -0.409658,
+        -0.09781,
+        0.894023,
+        40
+      ],
+      "mode": "0",
+      "route": "deep-approach:arr-moon",
+      "quality": "high",
+      "timeScale": 0,
+      "productSHA": "829a8c776f49589d58b695f8e52e6122ddb8efdbba517bf291e442488db6d81b"
+    },
+    "22": {
+      "phase": 22,
+      "camera": [
+        1003.659539,
+        21.832303,
+        405.788326,
+        -0.095571,
+        -0.503989,
+        -0.096353,
+        0.852981,
+        40
+      ],
+      "mode": "0",
+      "route": "deep-approach:arr-moon",
+      "quality": "high",
+      "timeScale": 0,
+      "productSHA": "829a8c776f49589d58b695f8e52e6122ddb8efdbba517bf291e442488db6d81b"
+    },
+    "30": {
+      "phase": 30,
+      "camera": [
+        1009.508563,
+        20.043522,
+        404.279983,
+        -0.074389,
+        -0.515976,
+        -0.072012,
+        0.850323,
+        40
+      ],
+      "mode": "0",
+      "route": "deep-approach:arr-moon",
+      "quality": "high",
+      "timeScale": 0,
+      "productSHA": "829a8c776f49589d58b695f8e52e6122ddb8efdbba517bf291e442488db6d81b"
+    }
+  }
+}

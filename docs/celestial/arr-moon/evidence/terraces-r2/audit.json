@@ -1,0 +1,28 @@
+{
+  "development": "dcb5dcc1a09c877e7a99dbc87c5e9c363a5ecdc26911e2c6ac5568464b6643c0",
+  "scope": "arr-moon",
+  "claimCommit": "3963615e10344484bd12951dca2dd49e285fa13fe158e1695bbbe4b794bb2389",
+  "claimBase": "2e547cb0ded4c62e3f8d8b279d63ca4b4b1a574896ff8a886acbca0d76716c41",
+  "slot": 3,
+  "oldCandidate": "570b4c4cb195ba52c3be3df280da637717e0161c74131173b657be6dd936a246",
+  "oldBuild": {
+    "atlas": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625",
+    "explore": "279046b5abddb0489e300e8238d56c9758e4293b5743b6db01aec3d48471fba5"
+  },
+  "twoColdCandidateBuilds": true,
+  "replay": {
+    "id": "arr-moon",
+    "build": "7b312baa9ad44a735f0d06e22b3bcb6c79d9a26e3fc417184b0a0ad0a80d6d8d",
+    "frames": 11,
+    "routes": [
+      "deep-approach:arr-moon"
+    ],
+    "verified": "files-and-structure-only; independent live replay still required"
+  },
+  "targetTests": 9,
+  "guard": {
+    "passed": false,
+    "stderr": "git rev-parse: fatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set)."
+  },
+  "limitation": "No authenticated complete Git working tree. Independent coordinator art/performance replay outstanding."
+}
