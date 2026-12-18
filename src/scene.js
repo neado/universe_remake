@@ -2766,6 +2766,8 @@ export class AtlasScene {
         : sysId07 === 'dyson-horizon' && body.id === 'dyson-shepherd' ? markTrueForm07(makeShepherdGlobe(THREE, body.radius * 1.10), true)
         : sysId07 === 'elysian-sanctum' && body.id === 'sanctum-ember' ? markTrueForm07(createEmberGlobe(THREE, body.radius * 1.10))
         : sysId07 === 'elysian-sanctum' && body.id === 'sanctum-crown' ? markTrueForm07(makeCrownGlobe(THREE, body.radius * 1.10))
+        : !procedural && body.id === 'mercury' ? markTrueForm07(makeMercuryGlobe(body.radius * 1.10, reliefNormalGLSL))
+        : !procedural && body.id === 'venus' ? markTrueForm07(makeVenusCloudGlobe(body.radius * 1.10))
         : planetMesh(body, body.radius * 1.10);
       if (!procedural && body.id === 'jupiter') {
         const jupShowcase = createJupiterAtmosphereMaterial({ radius: body.radius * 1.10 });
@@ -2881,6 +2883,18 @@ export class AtlasScene {
             : !procedural && moon.id === 'phobos' ? createSolarPhobosGlobe(THREE, moon.radius)
             : !procedural && moon.id === 'deimos' ? createSolarDeimosGlobe(THREE, moon.radius)
             : !procedural && moon.id === 'proteus' ? createSolarProteusGlobe(THREE, moon.radius)
+            : !procedural && moon.id === 'titan' ? markTrueForm07(makeNaturalTitanGlobe(moon.radius))
+            : !procedural && moon.id === 'enceladus' ? markTrueForm07(makeNaturalEnceladus(moon.radius))
+            : !procedural && moon.id === 'tethys' ? markTrueForm07(makeNaturalTethysGlobe(moon.radius))
+            : !procedural && moon.id === 'dione' ? markTrueForm07(makeNaturalDioneGlobe(moon.radius))
+            : !procedural && moon.id === 'rhea' ? markTrueForm07(makeNaturalRheaGlobe(moon.radius, reliefNormalGLSL))
+            : !procedural && moon.id === 'miranda' ? markTrueForm07(makeNaturalMirandaGlobe(moon.radius, reliefNormalGLSL))
+            : !procedural && moon.id === 'ariel' ? markTrueForm07(makeNaturalArielGlobe(moon.radius, reliefNormalGLSL))
+            : !procedural && moon.id === 'umbriel' ? markTrueForm07(makeNaturalUmbrielGlobe(moon.radius, reliefNormalGLSL))
+            : !procedural && moon.id === 'titania' ? markTrueForm07(makeNaturalTitaniaGlobe(moon.radius, reliefNormalGLSL))
+            : !procedural && moon.id === 'oberon' ? markTrueForm07(makeNaturalOberonGlobe(moon.radius, reliefNormalGLSL))
+            : !procedural && moon.id === 'triton' ? markTrueForm07(makeNaturalTritonGlobe(moon.radius))
+            : !procedural && moon.id === 'nereid' ? markTrueForm07(makeNaturalNereidGlobe(moon.radius))
             : satelliteMesh(moon, moon.radius, trueIo);
           moonMesh.userData.hit = { type: 'moon', id: moon.id };
           moonLayer.add(moonMesh);
