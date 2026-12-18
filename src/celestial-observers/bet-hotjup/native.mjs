@@ -34,7 +34,7 @@ export function geometry(r){
  const ang=k*TAU/12+.04*rnd(),len=(.25+.22*rnd()),h=.025+rnd()*.011;
  strip(18,(t,e)=>{const a=ang+len*t,rad=1.023+.004*Math.sin(t*10+k)+h*e;
  const pos=[rad*Math.cos(a),rad*Math.sin(a),.012*Math.sin(9*t+k)+.022*e];
- return [pos,pos,[1,.57,.27],.88,(.44+.56*Math.sin(Math.PI*t))*(.67+.33*Math.cos(3*a-.4)**2)];});
+ return [pos,pos,[1,.55,.25],.72,Math.sin(Math.PI*t)**.61*(.65+.35*Math.cos(3*a-.4)**2)];});
  }
  // Individual detached strata immediately downwind. Varying interval and
  // azimuth leave large windows through to the star field / underlying globe.
@@ -47,10 +47,18 @@ export function geometry(r){
  // Three open stream families originate on different sides of the limb,
  // shear downwind and lose definition. Broad wisps contain fine neighbouring
  // strands; alternating empty spaces prevent a closed or tubular silhouette.
+ // Diffuse downwind knots: short, soft feathers, not full sheets around the body.
+ for(let k=0;k<47;k++){
+ const fam=k%3,ang=[.27,2.5,4.7][fam]+(rnd()-.5)*1.5,seed=rnd()*5,start=.015+.68*rnd(),end=Math.min(.99,start+.11+.27*rnd()),base=.69+.36*rnd(),w=.09+.19*rnd(),slant=(rnd()-.5)*3.3;
+ const c=fam===0?[.82,.32,.15]:fam===1?[.65,.28,.24]:[.43,.22,.35];
+ strip(16,(u,e)=>{const t=start+(end-start)*u,env=Math.sin(Math.PI*u),w2=w*(.57+.60*t)*(.36+.64*env),ang2=ang+.18*Math.sin(8*t+seed);
+ const pos=tip=>streamPoint(t,ang2+e*w2*slant,e*w2,tip,seed,base);
+ return [pos(EXTENT[0]),pos(EXTENT[1]),c,.20*(1-.58*t),env**1.3*(.64+.36*Math.sin(9*u+seed)**2)];});
+ }
  for(let k=0;k<102;k++){
  const family=k%3,band=k%11===0,seed=rnd()*5,ang=[.23,2.55,4.55][family]+(rnd()-.5)*1.62;
  const start=k<9?0:rnd()**1.5*.60,end=k===0?1:Math.min(.994,start+.12+.65*rnd()),rad=.8+.26*rnd();
- const w=band?.055+.040*rnd():.006+.033*rnd(),strength=band?.15+.12*rnd():.2+.35*rnd();
+ const w=band?.055+.040*rnd():.006+.033*rnd(),strength=band?.13+.1*rnd():.14+.25*rnd();
  const c=family===0?[.93,.43,.20]:family===1?[.68,.30,.27]:[.51,.31,.49];
  // Give the feathers appreciable projected thickness at arbitrary camera angles
  // by moving their edges in both radius and azimuth.

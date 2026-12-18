@@ -42,8 +42,17 @@ async function run(id) {
  const selector=act=>p.locator('[data-native-flight-action="'+act+'"]');
  const settled=()=>p.waitForTimeout(550);
  async function select(target) {
-   await p.keyboard.press('g');
-   await p.locator('button.colony-item[data-body-id="'+target+'"] strong').click();
+   const item=p.locator('button.colony-item[data-body-id="'+target+'"] strong');
+   // Some neighbouring catalogue rows lock the object without starting a dive.
+   // Read the actual catalogue state rather than toggling an already-open list closed.
+   for(let attempt=0;attempt<4 && !(await item.isVisible());attempt++){
+     const status=await scene();
+     if(status.active){await p.keyboard.press('Escape');await p.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().activeDiveActive);}
+     if(!(await item.isVisible()))await p.keyboard.press('g');
+     await p.waitForTimeout(250);
+   }
+   if(!(await item.isVisible())){await p.screenshot({path:out+'/catalog-diagnostic.png'});throw Error('Catalogue did not open for '+target+' '+JSON.stringify(await scene()));}
+   await item.click();
    await p.waitForFunction(t=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId===t,target);
  }
  async function setPhase(value) {
@@ -146,7 +155,8 @@ async function run(id) {
   const nonTarget=await read();
   assert(!nonTarget.route && nonTarget.status==='hidden');
   assert.equal(errors.length,0,errors.join('\n'));
-  await p.keyboard.press('Escape');
+  await writeFile(out+'/checkpoint.json',JSON.stringify({id,sys,exploreSHA256,firstView,entry,frames,reset,flight0,flight1,manual0,manual1,manualKey,exit,neighbor,nonTarget,errors},null,2));
+  if((await scene()).active){await p.keyboard.press('Escape');await p.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().activeDiveActive);}
   await select(id);await selector('launch').waitFor(); const reentry=await read();
   if(candidate){assert.equal(reentry.measured?.tipRp,1.8);assert(await selector('compare').isHidden());}
   await p.keyboard.press('Escape');
