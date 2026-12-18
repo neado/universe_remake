@@ -1,0 +1,1050 @@
+{
+  "productSha": "0928e73018a59d35a416e2569c65bdf6d28b5f5691b886379022a90843dc2daa",
+  "route": "deep-approach:tr1-comet",
+  "frames": [
+    {
+      "file": "00-default.png",
+      "caption": "普通导览首次入场：未开面板，等离子尾与尘扇已在主景",
+      "system": "trappist-seven",
+      "id": "tr1-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1129.073002585401,
+          -23.69756543782079,
+          812.0204857297153
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:tr1-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "camera": null,
+      "comparisonOpen": false,
+      "focus": "CANVAS"
+    },
+    {
+      "file": "01-inbound.png",
+      "caption": "入场：红色彗核、蓝绿色离子尾和暖色尘扇",
+      "system": "trappist-seven",
+      "id": "tr1-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1132.1919704072784,
+          -7.325802882416447,
+          828.4496307897316
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:tr1-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "phase": "0.16000",
+      "held": "true",
+      "camera": [
+        -1111.768559,
+        17.63481,
+        805.305777,
+        0.001175,
+        0.999499,
+        0.020964,
+        -0.023667,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    {
+      "file": "02-folds.png",
+      "caption": "绕向侧面：离子束与弯曲尘扇分叉",
+      "system": "trappist-seven",
+      "id": "tr1-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1131.4181454801364,
+          12.471624790265027,
+          850.7644533250549
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:tr1-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "phase": "0.32000",
+      "held": "true",
+      "camera": [
+        -1120.52758,
+        31.777499,
+        837.832908,
+        0.020956,
+        0.979646,
+        0.150748,
+        -0.130883,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    {
+      "file": "03-narrow.png",
+      "caption": "同机位 A：连续等离子尾；暖尘扇作参照",
+      "system": "trappist-seven",
+      "id": "tr1-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1135.4404618631847,
+          21.287606582990815,
+          864.5605893471029
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:tr1-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "phase": "0.49000",
+      "held": "true",
+      "camera": [
+        -1128.698592,
+        37.646482,
+        854.786434,
+        0.069939,
+        0.930227,
+        0.234818,
+        -0.273214,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    {
+      "file": "04-wide.png",
+      "caption": "同机位 B：离子尾断口与偏折的远端；尘扇保持",
+      "system": "trappist-seven",
+      "id": "tr1-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1135.4404618631847,
+          21.287606582990815,
+          864.5605893471029
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:tr1-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 1,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 6.15004,
+        "gapR": 2.8,
+        "label": "风暴后 · 离子尾断口 2.8 核半径 · 尘扇仍连续〔虚构〕"
+      },
+      "phase": "0.49000",
+      "held": "true",
+      "camera": [
+        -1128.698592,
+        37.646482,
+        854.786434,
+        0.069939,
+        0.930227,
+        0.234818,
+        -0.273214,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "compare"
+    },
+    {
+      "file": "05-nucleus.png",
+      "caption": "掠过彗核：暖色尘扇在上浮等离子体后分开",
+      "system": "trappist-seven",
+      "id": "tr1-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1141.3079085676068,
+          17.9966015229006,
+          870.2479915916699
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:tr1-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "phase": "0.59000",
+      "held": "true",
+      "camera": [
+        -1136.892551,
+        35.069686,
+        857.838753,
+        0.07831,
+        0.909506,
+        0.196424,
+        -0.357888,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    {
+      "file": "06-sunward.png",
+      "caption": "断尾侧视：行星际风暴后的两段尾束",
+      "system": "trappist-seven",
+      "id": "tr1-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1151.5305456874203,
+          7.964613563575778,
+          876.5724841325952
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:tr1-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 1,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 6.15004,
+        "gapR": 2.8,
+        "label": "风暴后 · 离子尾断口 2.8 核半径 · 尘扇仍连续〔虚构〕"
+      },
+      "phase": "0.70000",
+      "held": "true",
+      "camera": [
+        -1152.009497,
+        27.407862,
+        857.925352,
+        0.051953,
+        0.889089,
+        0.102157,
+        -0.443154,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "compare"
+    },
+    {
+      "file": "07-oblique.png",
+      "caption": "斜视：断开的等离子包向下游偏移",
+      "system": "trappist-seven",
+      "id": "tr1-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1169.9408182862958,
+          -8.501242450618982,
+          885.0013507682602
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:tr1-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 1,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 6.15004,
+        "gapR": 2.8,
+        "label": "风暴后 · 离子尾断口 2.8 核半径 · 尘扇仍连续〔虚构〕"
+      },
+      "phase": "0.83000",
+      "held": "true",
+      "camera": [
+        -1179.786029,
+        15.165545,
+        856.186539,
+        -0.004808,
+        -0.856286,
+        -0.00625,
+        0.516442,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    {
+      "file": "08-outbound.png",
+      "caption": "离场远景：恢复连续离子尾与较宽的尘扇",
+      "system": "trappist-seven",
+      "id": "tr1-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1195.2220669554856,
+          -24.28582852906325,
+          891.7596955205804
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:tr1-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "phase": "0.95000",
+      "held": "true",
+      "camera": [
+        -1214.644277,
+        6.44945,
+        851.355366,
+        0.017125,
+        -0.834755,
+        0.027582,
+        0.549663,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "compare"
+    },
+    {
+      "file": "09-closed.png",
+      "caption": "关闭对照后继续飞行：默认主景保留，离子尾恢复连续",
+      "system": "trappist-seven",
+      "id": "tr1-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1132.1819361824764,
+          17.55421375594864,
+          856.477264628677
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:tr1-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "phase": "0.38000",
+      "held": "true",
+      "camera": [
+        -1123.167114,
+        35.350721,
+        845.802491,
+        0.038032,
+        0.962631,
+        0.198868,
+        -0.179853,
+        40
+      ],
+      "comparisonOpen": false,
+      "focus": "CANVAS"
+    }
+  ],
+  "errors": [],
+  "start": {
+    "system": "trappist-seven",
+    "id": null,
+    "active": false,
+    "cameraMode": "system",
+    "flight": {
+      "position": [
+        -4.8,
+        -1.35,
+        25.5
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "hidden": true,
+    "reading": null,
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "BODY"
+  },
+  "entry": {
+    "system": "trappist-seven",
+    "id": "tr1-comet",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        -1127.031283226621,
+        -27.292576960220853,
+        810.0319556971232
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:tr1-comet",
+    "hidden": false,
+    "reading": {
+      "mode": 0,
+      "id": "tr1-comet",
+      "channel": "main-renderer",
+      "geometryMounted": true,
+      "stockCoreHidden": true,
+      "nucleusVertices": 57660,
+      "plasmaParcels": 12200,
+      "dustParcels": 12700,
+      "detachedEdgeR": 3.35004,
+      "gapR": 0,
+      "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+    },
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "open": {
+    "system": "trappist-seven",
+    "id": "tr1-comet",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        -1133.9041297584495,
+        -15.767687238865976,
+        816.130380741046
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:tr1-comet",
+    "hidden": false,
+    "reading": {
+      "mode": 0,
+      "id": "tr1-comet",
+      "channel": "main-renderer",
+      "geometryMounted": true,
+      "stockCoreHidden": true,
+      "nucleusVertices": 57660,
+      "plasmaParcels": 12200,
+      "dustParcels": 12700,
+      "detachedEdgeR": 3.35004,
+      "gapR": 0,
+      "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+    },
+    "camera": null,
+    "comparisonOpen": true,
+    "focus": "compare"
+  },
+  "matched": {
+    "before": {
+      "system": "trappist-seven",
+      "id": "tr1-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1135.4404618631847,
+          21.287606582990815,
+          864.5605893471029
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:tr1-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "phase": "0.49000",
+      "held": "true",
+      "camera": [
+        -1128.698592,
+        37.646482,
+        854.786434,
+        0.069939,
+        0.930227,
+        0.234818,
+        -0.273214,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "scrub"
+    },
+    "after": {
+      "system": "trappist-seven",
+      "id": "tr1-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1135.4404618631847,
+          21.287606582990815,
+          864.5605893471029
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:tr1-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 1,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 6.15004,
+        "gapR": 2.8,
+        "label": "风暴后 · 离子尾断口 2.8 核半径 · 尘扇仍连续〔虚构〕"
+      },
+      "phase": "0.49000",
+      "held": "true",
+      "camera": [
+        -1128.698592,
+        37.646482,
+        854.786434,
+        0.069939,
+        0.930227,
+        0.234818,
+        -0.273214,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "compare"
+    },
+    "restored": {
+      "system": "trappist-seven",
+      "id": "tr1-comet",
+      "active": true,
+      "cameraMode": "cruise",
+      "flight": {
+        "position": [
+          -1135.4404618631847,
+          21.287606582990815,
+          864.5605893471029
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "route": "deep-approach:tr1-comet",
+      "hidden": false,
+      "reading": {
+        "mode": 0,
+        "id": "tr1-comet",
+        "channel": "main-renderer",
+        "geometryMounted": true,
+        "stockCoreHidden": true,
+        "nucleusVertices": 57660,
+        "plasmaParcels": 12200,
+        "dustParcels": 12700,
+        "detachedEdgeR": 3.35004,
+        "gapR": 0,
+        "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+      },
+      "phase": "0.49000",
+      "held": "true",
+      "camera": [
+        -1128.698592,
+        37.646482,
+        854.786434,
+        0.069939,
+        0.930227,
+        0.234818,
+        -0.273214,
+        40
+      ],
+      "comparisonOpen": true,
+      "focus": "compare"
+    }
+  },
+  "closed": {
+    "system": "trappist-seven",
+    "id": "tr1-comet",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        -1132.1819361824764,
+        17.55421375594864,
+        856.477264628677
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:tr1-comet",
+    "hidden": false,
+    "reading": {
+      "mode": 0,
+      "id": "tr1-comet",
+      "channel": "main-renderer",
+      "geometryMounted": true,
+      "stockCoreHidden": true,
+      "nucleusVertices": 57660,
+      "plasmaParcels": 12200,
+      "dustParcels": 12700,
+      "detachedEdgeR": 3.35004,
+      "gapR": 0,
+      "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+    },
+    "phase": "0.38000",
+    "held": "true",
+    "camera": [
+      -1123.167114,
+      35.350721,
+      845.802491,
+      0.038032,
+      0.962631,
+      0.198868,
+      -0.179853,
+      40
+    ],
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "reopen": {
+    "system": "trappist-seven",
+    "id": "tr1-comet",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        -1141.1761318712865,
+        21.340131981500328,
+        852.6890770366759
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:tr1-comet",
+    "hidden": false,
+    "reading": {
+      "mode": 0,
+      "id": "tr1-comet",
+      "channel": "main-renderer",
+      "geometryMounted": true,
+      "stockCoreHidden": true,
+      "nucleusVertices": 57660,
+      "plasmaParcels": 12200,
+      "dustParcels": 12700,
+      "detachedEdgeR": 3.35004,
+      "gapR": 0,
+      "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+    },
+    "phase": "0.38000",
+    "held": "true",
+    "camera": [
+      -1123.167114,
+      35.350721,
+      845.802491,
+      0.038032,
+      0.962631,
+      0.198868,
+      -0.179853,
+      40
+    ],
+    "comparisonOpen": true,
+    "focus": "compare"
+  },
+  "exit": {
+    "system": "trappist-seven",
+    "id": null,
+    "active": false,
+    "cameraMode": "chase",
+    "flight": {
+      "position": [
+        -1143.85697185496,
+        22.103541466758482,
+        851.47521309966
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "",
+    "hidden": true,
+    "reading": null,
+    "phase": "0.44750",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "moved": {
+    "system": "trappist-seven",
+    "id": null,
+    "active": false,
+    "cameraMode": "chase",
+    "flight": {
+      "position": [
+        -1142.4620564443892,
+        20.537696573078,
+        854.1361638291498
+      ],
+      "velocity": [
+        9.826809803779485,
+        -11.03096276363002,
+        18.74569347916796
+      ]
+    },
+    "route": "",
+    "hidden": true,
+    "reading": null,
+    "phase": "0.44750",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "neighbor": {
+    "system": "trappist-seven",
+    "id": "tr1-h",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        1797.320161600068,
+        26.378957765883474,
+        1206.1718913252
+      ],
+      "velocity": [
+        0.048644380362005045,
+        -0.05460514237558088,
+        0.09279437192317375
+      ]
+    },
+    "route": "",
+    "hidden": true,
+    "reading": null,
+    "phase": "0.44750",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "BUTTON"
+  },
+  "neighborExit": {
+    "system": "trappist-seven",
+    "id": null,
+    "active": false,
+    "cameraMode": "chase",
+    "flight": {
+      "position": [
+        1797.320161600068,
+        26.378957765883474,
+        1206.1718913252
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "",
+    "hidden": true,
+    "reading": null,
+    "phase": "0.44750",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "BUTTON"
+  },
+  "reenterDefault": {
+    "system": "trappist-seven",
+    "id": "tr1-comet",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        -1158.0362631651733,
+        -25.517944702341588,
+        773.1533027423812
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:tr1-comet",
+    "hidden": false,
+    "reading": {
+      "mode": 0,
+      "id": "tr1-comet",
+      "channel": "main-renderer",
+      "geometryMounted": true,
+      "stockCoreHidden": true,
+      "nucleusVertices": 57660,
+      "plasmaParcels": 12200,
+      "dustParcels": 12700,
+      "detachedEdgeR": 3.35004,
+      "gapR": 0,
+      "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+    },
+    "phase": "0.44750",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "reenter": {
+    "system": "trappist-seven",
+    "id": "tr1-comet",
+    "active": true,
+    "cameraMode": "cruise",
+    "flight": {
+      "position": [
+        -1159.0386672589095,
+        -23.287038726253293,
+        774.6941100668803
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "deep-approach:tr1-comet",
+    "hidden": false,
+    "reading": {
+      "mode": 0,
+      "id": "tr1-comet",
+      "channel": "main-renderer",
+      "geometryMounted": true,
+      "stockCoreHidden": true,
+      "nucleusVertices": 57660,
+      "plasmaParcels": 12200,
+      "dustParcels": 12700,
+      "detachedEdgeR": 3.35004,
+      "gapR": 0,
+      "label": "静风 · 连续等离子细丝与弯曲尘扇〔虚构〕"
+    },
+    "phase": "0.44750",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": true,
+    "focus": "compare"
+  },
+  "keyboardExit": {
+    "system": "trappist-seven",
+    "id": null,
+    "active": false,
+    "cameraMode": "chase",
+    "flight": {
+      "position": [
+        -1160.160098994082,
+        -23.138922225940018,
+        773.5774360149372
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "",
+    "hidden": true,
+    "reading": null,
+    "phase": "0.44750",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  },
+  "closedPanelRouteExit": {
+    "system": "trappist-seven",
+    "id": null,
+    "active": false,
+    "cameraMode": "chase",
+    "flight": {
+      "position": [
+        -1168.2271617798938,
+        -23.35673743368606,
+        762.7895298524417
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "route": "",
+    "hidden": true,
+    "reading": null,
+    "phase": "0.44750",
+    "held": "false",
+    "camera": null,
+    "comparisonOpen": false,
+    "focus": "CANVAS"
+  }
+}

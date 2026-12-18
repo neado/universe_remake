@@ -42,6 +42,16 @@ ab,ac=diff(a,b),diff(a,c)
 assert ab['changedPixelsGt8']>1000 and ab['meanAbsRGB']>ac['meanAbsRGB']+1
 m=data['matched']; edge=lambda k:m[k]['reading']['detachedEdgeR']; travel=math.dist(data['exit']['flight']['position'],data['moved']['flight']['position'])
 roi={'boxXYXYExclusive':box,'reason':'Main canvas center-right downstream plume, below controls and above caption. Same frozen 49% pose/time; excludes the HUD. Control is the same region after toggling back.','pixelRule':'max |R,G,B difference| > 8 on 8-bit game pixels','AB':ab,'AArestored':ac,'edgeR':[edge(k) for k in ('before','after','restored')],'phase':m['before']['phase'],'camera':m['before']['camera'],'WtravelUnits':travel,'freeFlightPathLengthUnits':video['travelUnits'],'freezeBuild':build}
+
+# Supplemental matched pair; annotated thumbnails, never counted among originals.
+pair=Image.new('RGB',(1280,481),'#101821'); dd=ImageDraw.Draw(pair)
+for j,(name,legend) in enumerate([('03-narrow.png','A · 连续等离子体'),('04-wide.png','B · 风暴后断离')]):
+ srcim=Image.open(r/name).convert('RGB').resize((632,415),Image.Resampling.LANCZOS)
+ x=4+j*640
+ pair.paste(srcim,(x,5)); x1,y1,x2,y2=box; dd.rectangle((x+x1*632/1060,5+y1*415/696,x+x2*632/1060,5+y2*415/696),outline='#f4dd67',width=2)
+ dd.text((x+9,428),legend+'  |  黄色为同一画面测量区',font=font,fill='#f1edde')
+pair.save(e/'matched-pair.jpg',quality=93)
+
 write(e/'measurements.json',roi)
 report={'entry':'G star-system guide > 全部 > 水瓶座外缘冰彗星; enhanced nucleus/dust/plasma drawn immediately, no second G.', 'exit':'Exit and resume flight button and Escape (both open and closed panel) terminate the approach, detach mounted effect and restore CANVAS. W travels '+str(round(travel,5))+' game units.', 'reset':'Compare 0→1→0 at frozen pose. Close G from mode 1 restores mode 0 on the same live comet; G reopens with mode 0 and intact geometry. Re-entry also begins with mode 0.', 'neighbor':'Navigate to tr1-h in the same TRAPPIST system. Its native flight is active without this target route, control or renderer state. Escape returns.', 'focus':'G focuses compare. Button exit and Escape return focus to the flight canvas.', 'kind':'flight-scene','report':entry('replay.json'),'change':{'action':'Use the compare button at 49% frozen pose; it moves downstream plasma vertices, leaving the dust fixed. First detached particle anti-stellar coordinate, in nucleus radii (R).','channel':'main-renderer','before':edge('before'),'after':edge('after')}}
 write(e/'native-proof.json',{'schema':'ATLAS-NATIVE-PROOF v1','id':'tr1-comet','sourceCommit':src,'build':build,'products':products,'routes':{route:report},'frames':frames,'sheet':entry('contact-sheet.jpg')})
@@ -50,7 +60,7 @@ dur=video['lastFrameTimestamp']-video['firstFrameTimestamp']
 
 **隔离原生飞行主景实拍，不是观测仪或组件帧。** 开发线基准 `dcb5dcc1`。待协调员将 [两处目标接线](coordination.patch) 合入开发线，并用同一冻结版本独立复跑。此候选没有推开发线或 main。
 
-[10 张同构建原图汇总](contact-sheet.jpg) · [持续真实飞行 MP4](flythrough.mp4) · [逐图尺寸、SHA、路线](native-proof.json) · [区域差值](measurements.json) · [原始回放遥测](replay.json) · [连续飞行遥测](capture.json)
+[A/B 同机位与测量区](matched-pair.jpg) · [10 张同构建原图汇总](contact-sheet.jpg) · [持续真实飞行 MP4](flythrough.mp4) · [逐图尺寸、SHA、路线](native-proof.json) · [区域差值](measurements.json) · [原始回放遥测](replay.json) · [连续飞行遥测](capture.json)
 
 ### 玩家怎么复现
 在 [冻结 Explore](frozen/explore/atlas-explore.html) 本地附 `?system=trappist-seven` 打开，按 G → 全部 → 水瓶座外缘冰彗星。普通导览即出现有层理的非球形彗核、冷色等离子细丝和偏向一侧的暖尘扇。无需再次按 G；[不打开对照到自然结束的视频](flythrough.mp4) 连续 {dur:.1f}s，{video['frameCount']} 帧，飞船轨迹 {video['travelUnits']:.2f} 游戏单位。软件渲染录制，非真机帧率证明。
