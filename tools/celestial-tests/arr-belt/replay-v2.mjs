@@ -3,6 +3,7 @@ import {execFileSync} from 'node:child_process';
 import { mkdir, writeFile, copyFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
+import {existsSync,mkdirSync,rmdirSync} from 'node:fs';
 import { createRequire } from 'node:module';
 // Production-player replay adapted from the repo's Kepler ice-giant probe.
 const require=createRequire(import.meta.url);
@@ -14,6 +15,11 @@ const cases={'arr-belt':['arrakis-dune','arr-desert',[8,29,56,83]]};
 const buildRoot=resolve(process.argv[2] || process.cwd());
 const saveRoot=resolve(process.argv[3] || 'native-flight-captures');
 
+// A durable canceled waiting job must not start a browser after another attempt has completed.
+if(existsSync(saveRoot+'.skip-no-launch')){console.error('Canceled capture job; no browser launched.');process.exit(6);}
+const laneMutex=resolve(saveRoot,'..','.arr-belt-replay-live');
+mkdirSync(laneMutex);process.on('exit',()=>{try{rmdirSync(laneMutex)}catch{}});
+if(existsSync(saveRoot+'.skip-no-launch'))process.exit(6);
 const issues=[];
 const b = await launch();
 async function run(id) {
@@ -21,7 +27,7 @@ async function run(id) {
  const out=saveRoot+'/'+id;
  await mkdir(out,{recursive:true});
  const p=await b.newPage({viewport:{width:1280,height:800},deviceScaleFactor:1,locale:"zh-CN",reducedMotion:"reduce"});
- p.setDefaultTimeout(90000);
+ p.setDefaultTimeout(30000);
  const errors=[];
  p.on('pageerror',e=>{errors.push(String(e));console.error(id,'pageerror',String(e));});
  p.on('console',m=>{ if (m.type()==='error' && !/ERR_FILE_NOT_FOUND/.test(m.text())) errors.push(m.text()); });
@@ -47,6 +53,10 @@ async function run(id) {
    if(await p.locator('[data-native-flight]').getAttribute('data-held')!=='true'){
      await selector('hold').click();await p.waitForFunction(()=>document.querySelector('[data-native-flight]').dataset.held==='true');
    }
+   // Pausing at 7.891% displays 8 even though the timeline is not 0.08000.
+   // First generate an actual Home keyboard input before choosing the requested thumb value.
+   await slider.press('End');await slider.press('Home');
+   await p.waitForFunction(()=>document.querySelector('[data-native-flight]').dataset.phase==='0.00000',undefined,{timeout:5000});
    const box=await slider.boundingBox();
    assert(box&&box.width>35);
    await slider.click({position:{x:8+(box.width-16)*value/98,y:box.height/2}});
@@ -148,7 +158,8 @@ async function run(id) {
   const railB=await read();
   const railDelta=Math.hypot(...railA.camera.slice(0,3).map((x,i)=>x-railB.camera[i]));
   assert(railDelta>1&&sweep.length>5,'scripted native camera did not move');
-  const flight0=await scene();
+  await writeFile(out+'/sweep-complete.json',JSON.stringify({arrival,entry,frames,reset,sweep,stamps,railA,railB,railDelta}));
+  console.log('sweep complete',sweep.length,railDelta); const flight0=await scene();
   await p.waitForTimeout(800);
   const flight1=await scene();
   const motion=(a,b)=>Math.hypot(...a.flight.position.map((x,i)=>x-b.flight.position[i]));
@@ -178,6 +189,7 @@ async function run(id) {
     manual1=await scene();
     if (manualKey) break;
   }
+  console.log('free-pilot input',manualKey,motion(manual0,manual1));
   assert(manualKey && motion(manual0,manual1)>0.03,'pilot input did not move ship after takeover');
   await p.keyboard.press('g');
   const allowed=await p.locator('button.colony-item').evaluateAll(els=>els.map(el=>el.dataset.bodyId));
@@ -185,17 +197,20 @@ async function run(id) {
   assert(neighbor);
   await p.locator('button.colony-item[data-body-id="'+neighbor+'"] strong').click();
   await p.waitForFunction(t=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId===t,neighbor);
-  // Stock non-native target keeps the catalog open: unmask the neighbor
-  // before checking that our overlay is really absent, not merely covered.
-  const guide=p.locator('.colony-panel'), guideButton=p.locator('#btn-colony');
-  if(await guide.isVisible()){await guideButton.click();await guide.waitFor({state:'hidden'});}
-  await p.waitForTimeout(400);
-  const nonTarget=await read();
+  // Non-native neighbor hides the entire guide toolbar in cinematic mode.
+  // Check the route itself, then actually leave its dive before using the guide.
+  await p.waitForFunction(t=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId===t && !document.querySelector('[data-native-flight]').dataset.route,neighbor);
+  console.log('entered neighbor',neighbor);const nonTarget=await read();
   assert.equal(neighbor,suggestedNeighbor);
   assert(!nonTarget.route && nonTarget.status==='hidden');
   assert.equal(errors.length,0,errors.join('\n'));
-  await guideButton.click();
-  await guide.waitFor({state:'visible'});
+  await p.keyboard.press('Escape');
+  await p.waitForFunction(()=>window.__ATLAS_EXPLORE__.getStatus().activeDiveActive===false);
+  const guide=p.locator('.colony-panel');
+  const targetLink=p.locator('button.colony-item[data-body-id="arr-belt"] strong');
+  await p.waitForFunction(()=>!document.body.classList.contains('is-cinematic-dive'),undefined,{timeout:12000});
+  if(!(await targetLink.isVisible())) await p.keyboard.press('g');
+  await targetLink.waitFor({state:'visible',timeout:12000});
   await p.locator('button.colony-item[data-body-id="arr-belt"] strong').click();
   await p.waitForFunction(()=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId==='arr-belt');
   await selector('launch').waitFor();

@@ -17,7 +17,7 @@ def img(n):return Image.open(dest/n).convert('RGB')
 def raw(q):return np.array(q,dtype=np.int16)
 def L(r):return round(float((r@np.array([.2126,.7152,.0722])).mean()),3)
 F=ImageFont.truetype('DejaVuSans.ttf',15);H=ImageFont.truetype('DejaVuSans-Bold.ttf',19)
-sheet=Image.new('RGB',(1280,4*245+120),'#11171e');d=ImageDraw.Draw(sheet);d.text((12,6),'OCHRE QUARRY / one fixed sample, four distances',font=H,fill='white')
+sheet=Image.new('RGB',(1280,4*292+120),'#11171e');d=ImageDraw.Draw(sheet);d.text((12,6),'OCHRE QUARRY / one fixed sample, four distances',font=H,fill='white')
 d.text((12,38),'OLD section (matched camera)',font=F,fill='#ffc88f');d.text((432,38),'NEW default weathered rind',font=F,fill='#ffc88f');d.text((854,38),'NEW chipped cut and dark matrix',font=F,fill='#ffc88f')
 frames=[];metrics=[];ctl=[];controlMeta=[];roi=(610,366,674,430)
 def frame(r,caption):return dict(**r,caption=caption,origin='game-capture',captureScope='viewport',route=route,build=build,viewport=[1280,800])
@@ -33,8 +33,8 @@ for i,(row,other) in enumerate(zip(trial['frames'],old['frames'],strict=True)):
     a,b,c=[raw(im.crop(roi)) for im in imgs[1:4]];assert abs(a-b).mean()>7 and abs(a-c).mean()<2
     metrics.append(dict(phase=n,roi_xyxy=roi,cam=cam,rind_Y=L(a),section_Y=L(b),MAE=round(float(abs(a-b).mean()),4),changed_ge8=int((abs(a-b).max(axis=2)>=8).sum()),restore_MAE=round(float(abs(a-c).mean()),4),old_new_section_MAE=round(float(abs(raw(imgs[0].crop(roi))-b).mean()),4),old_new_rind_MAE=round(float(abs(raw(imgs[4].crop(roi))-a).mean()),4)))
     for j,im in enumerate(imgs[:3]):
-        sheet.paste(im.resize((400,210),Image.Resampling.LANCZOS),(j*425+12,64+i*245))
-    d.text((16,276+i*245),f'{n:02}%  /  ROI 64 x 64     rind -> section RGB MAE {metrics[-1]["MAE"]:.2f} / 255',font=F,fill='#f2dcc5')
+        sheet.paste(im.resize((400,250),Image.Resampling.LANCZOS),(j*425+12,64+i*292))
+    d.text((16,318+i*292),f'{n:02}%  /  ROI 64 x 64     rind -> section RGB MAE {metrics[-1]["MAE"]:.2f} / 255',font=F,fill='#f2dcc5')
 sheet.save(dest/'contact-sheet.jpg',quality=94)
 def perf(t):
     dt=[s['dt'] for s in t['sweep'] if s['dt']>0];valid=[s['site'] for s in t['sweep'] if s['site']]

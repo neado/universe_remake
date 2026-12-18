@@ -1,0 +1,168 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-belt",
+  "sourceCommit": "fd2df90cd3a3aa6ab2fd416e95be98f8a8a8fd2f6a6a462dc6c74e2be0f5f591",
+  "build": "e1694db42c15ca8caafd6bf3a9e8f3c85b3fa118276a1dfd2d32f8c5a0f2ba2b",
+  "products": {
+    "atlas-drift.html": {
+      "file": "frozen/atlas-drift.html",
+      "sha256": "9a2ee433727c85827a4875fa0baa0cd29639fd4b4be6f368c726c84dfd75418e"
+    },
+    "explore/atlas-explore.html": {
+      "file": "frozen/explore/atlas-explore.html",
+      "sha256": "19cf618e8352eb6b08afc74fb43fa42ff4d7976f5a90c64d9d65e6aee57bad42"
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/default-entry.png",
+      "sha256": "9d8ca3f468500b0410a4eb06f5e69da0a903b91f36473a5206e4e0570cda6156",
+      "caption": "Default approach before G: sample in the undisturbed native flight",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "e1694db42c15ca8caafd6bf3a9e8f3c85b3fa118276a1dfd2d32f8c5a0f2ba2b",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/08-rind.png",
+      "sha256": "02ceefd66d434ca3e9d3fbe8d53dd27c755c051e6be43e70b57c02facbb008e1",
+      "caption": "8%: native default rind, same tracked site 17",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "e1694db42c15ca8caafd6bf3a9e8f3c85b3fa118276a1dfd2d32f8c5a0f2ba2b",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/08-section.png",
+      "sha256": "1f9f7b90d2ad1008e2254d5800dc549ce2ff0d1c657cb232980f872f3e61b6a5",
+      "caption": "8%: cap withdrawn, raised clasts in exposed matrix",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "e1694db42c15ca8caafd6bf3a9e8f3c85b3fa118276a1dfd2d32f8c5a0f2ba2b",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/29-rind.png",
+      "sha256": "ab3b9aaf38250ae1d96e838fb5f6a0753a17f316d83fb6ab4a711fb8870e6590",
+      "caption": "29%: native default rind, same tracked site 17",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "e1694db42c15ca8caafd6bf3a9e8f3c85b3fa118276a1dfd2d32f8c5a0f2ba2b",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/29-section.png",
+      "sha256": "fb839860c091ba8f969a9ac14592d39fc452899e9fdac5281b1a91fab85d0253",
+      "caption": "29%: cap withdrawn, raised clasts in exposed matrix",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "e1694db42c15ca8caafd6bf3a9e8f3c85b3fa118276a1dfd2d32f8c5a0f2ba2b",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/56-rind.png",
+      "sha256": "8a8eaf30a0b32099fab308df3d3e619b6684f1b138cd685a118cc944c3294640",
+      "caption": "56%: native default rind, same tracked site 17",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "e1694db42c15ca8caafd6bf3a9e8f3c85b3fa118276a1dfd2d32f8c5a0f2ba2b",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/56-section.png",
+      "sha256": "57a3dca9fab59f6ec3d09e1dd3c2cbbc32327f6848e202ddd3788426eb852a4c",
+      "caption": "56%: cap withdrawn, raised clasts in exposed matrix",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "e1694db42c15ca8caafd6bf3a9e8f3c85b3fa118276a1dfd2d32f8c5a0f2ba2b",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/83-rind.png",
+      "sha256": "310f4cefead962a390fd06a718c42d923f7421a53ee08567dc492e9b13added7",
+      "caption": "83%: native default rind, same tracked site 17",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "e1694db42c15ca8caafd6bf3a9e8f3c85b3fa118276a1dfd2d32f8c5a0f2ba2b",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/83-section.png",
+      "sha256": "d56e4012d83cc6d1b58e8e5f932a3c374ee1ff5436ad4488c803b3d95ba2295f",
+      "caption": "83%: cap withdrawn, raised clasts in exposed matrix",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "route": "deep-approach:arr-belt",
+      "build": "e1694db42c15ca8caafd6bf3a9e8f3c85b3fa118276a1dfd2d32f8c5a0f2ba2b",
+      "viewport": [
+        1280,
+        800
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "1b5c02cf27c50db98338baa7d70e9883c58bf46ece3675896631a335365a6718"
+  },
+  "routes": {
+    "deep-approach:arr-belt": {
+      "kind": "flight-scene",
+      "entry": "Native Explore menu → exact Arrakis belt item → default rocks → G to compare",
+      "exit": "Escape and native exit button each ended dive and returned canvas focus",
+      "reset": "G closed and reopened in mode zero, surface lids restored",
+      "neighbor": "Dedicated guide navigated to arr-desert with empty route, then back to arr-belt",
+      "focus": "compare on activation, explore-canvas after exit",
+      "report": {
+        "file": "README.md",
+        "sha256": "c197fc99a2d5e0a243fc8468752c29a999b520216c0099a8210d6fef6c63104f"
+      },
+      "change": {
+        "channel": "main-renderer",
+        "action": "Swap physical rind and section with non-coplanar fragment meshes at the same camera",
+        "before": 0,
+        "after": 10,
+        "unit": "visible cap objects across modeled transect"
+      }
+    }
+  },
+  "metrics": {
+    "file": "measurements.json",
+    "sha256": "75217ae9783492c350fba8c2870fb75fc6a9b03cff2f35b6f38bae2283146d5b"
+  },
+  "video": {
+    "file": "native-flight.mp4",
+    "sha256": "e6090ac779289d16d3c4a93a3cd3c62f88a7e40cb515cfd62d6cda71e617343d"
+  }
+}

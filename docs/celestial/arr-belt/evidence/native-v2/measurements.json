@@ -1,0 +1,258 @@
+{
+  "pairs": [
+    {
+      "phase": 8,
+      "roi_xyxy": [
+        610,
+        366,
+        674,
+        430
+      ],
+      "cam": [
+        1570.651627,
+        131.014038,
+        290.940238,
+        -0.145654,
+        -0.131164,
+        -0.019486,
+        0.980409,
+        40
+      ],
+      "rind_Y": 72.732,
+      "section_Y": 46.172,
+      "MAE": 33.9661,
+      "changed_ge8": 4088,
+      "restore_MAE": 0.0,
+      "old_new_section_MAE": 106.9737,
+      "old_new_rind_MAE": 81.3413
+    },
+    {
+      "phase": 29,
+      "roi_xyxy": [
+        610,
+        366,
+        674,
+        430
+      ],
+      "cam": [
+        1621.263074,
+        107.620713,
+        241.31838,
+        -0.126631,
+        -0.004019,
+        -0.000513,
+        0.991942,
+        40
+      ],
+      "rind_Y": 59.729,
+      "section_Y": 35.363,
+      "MAE": 27.4013,
+      "changed_ge8": 4083,
+      "restore_MAE": 0.0,
+      "old_new_section_MAE": 107.5483,
+      "old_new_rind_MAE": 83.7501
+    },
+    {
+      "phase": 56,
+      "roi_xyxy": [
+        610,
+        366,
+        674,
+        430
+      ],
+      "cam": [
+        1660.452838,
+        83.557429,
+        165.928455,
+        -0.078446,
+        0.261099,
+        0.021294,
+        0.961884,
+        40
+      ],
+      "rind_Y": 78.807,
+      "section_Y": 51.829,
+      "MAE": 39.086,
+      "changed_ge8": 4096,
+      "restore_MAE": 0.0,
+      "old_new_section_MAE": 118.1562,
+      "old_new_rind_MAE": 69.14
+    },
+    {
+      "phase": 83,
+      "roi_xyxy": [
+        610,
+        366,
+        674,
+        430
+      ],
+      "cam": [
+        1714.131413,
+        81.830507,
+        157.419708,
+        -0.042926,
+        0.487317,
+        0.023993,
+        0.871839,
+        40
+      ],
+      "rind_Y": 18.328,
+      "section_Y": 35.588,
+      "MAE": 17.7542,
+      "changed_ge8": 3897,
+      "restore_MAE": 0.0,
+      "old_new_section_MAE": 124.0925,
+      "old_new_rind_MAE": 111.6763
+    }
+  ],
+  "restored": [
+    {
+      "file": "controls/08-restored.png",
+      "sha256": "8fec7e20a339ec1fd43e25805078759bc3d8ca6703c47c2f5e54e5e8f57a27b8"
+    },
+    {
+      "file": "controls/29-restored.png",
+      "sha256": "ab1eeab893eaa976213a7c1192255ebbf1c6f89ba3da565a17788d2a87e2bdef"
+    },
+    {
+      "file": "controls/56-restored.png",
+      "sha256": "b320d778b2a08bca349cc897f8e5eb8bdf87be4a68a633fc40f3a3c0e7af4742"
+    },
+    {
+      "file": "controls/83-restored.png",
+      "sha256": "dae07bf70fed08533afe06168b1baf9eb91546e8e231c96ce9617a1422792392"
+    }
+  ],
+  "matched_old": [
+    {
+      "phase": 8,
+      "camera": [
+        1570.651627,
+        131.014038,
+        290.940238,
+        -0.145654,
+        -0.131164,
+        -0.019486,
+        0.980409,
+        40
+      ],
+      "old_rind": {
+        "file": "matched-old/08-rind.png",
+        "sha256": "481de250c2db3a4ca41f270e7f133a0f24d1fd39eb1a485a461a9cee89a49017"
+      },
+      "old_section": {
+        "file": "matched-old/08-section.png",
+        "sha256": "201025ed4aaa7ccaf360a04231e8cda91bf01b8df4b751a88d4c7aee8e170a1e"
+      }
+    },
+    {
+      "phase": 29,
+      "camera": [
+        1621.263074,
+        107.620713,
+        241.31838,
+        -0.126631,
+        -0.004019,
+        -0.000513,
+        0.991942,
+        40
+      ],
+      "old_rind": {
+        "file": "matched-old/29-rind.png",
+        "sha256": "baaab1fad3a749a32d8c17e4b74c3bebdaf17521c5d09f2af160efa77a9b01fb"
+      },
+      "old_section": {
+        "file": "matched-old/29-section.png",
+        "sha256": "30eed6f4b80f716a23ade27c5244f44b6b34eb7de06fc90bfad00262a82f06dc"
+      }
+    },
+    {
+      "phase": 56,
+      "camera": [
+        1660.452838,
+        83.557429,
+        165.928455,
+        -0.078446,
+        0.261099,
+        0.021294,
+        0.961884,
+        40
+      ],
+      "old_rind": {
+        "file": "matched-old/56-rind.png",
+        "sha256": "9979fd762efbcf8325c331d0405c66e65f9461b02cce44e1b40f1b26c9b99966"
+      },
+      "old_section": {
+        "file": "matched-old/56-section.png",
+        "sha256": "47ac0024ce80599eb1026f2dd7988ff1f6590e124519c7928335e99f1111ca9a"
+      }
+    },
+    {
+      "phase": 83,
+      "camera": [
+        1714.131413,
+        81.830507,
+        157.419708,
+        -0.042926,
+        0.487317,
+        0.023993,
+        0.871839,
+        40
+      ],
+      "old_rind": {
+        "file": "matched-old/83-rind.png",
+        "sha256": "a0df4a3dda91ce86d9d2b3231b2d81ee64e4a4f7b7fa9d6bd9eaa7b60e575d85"
+      },
+      "old_section": {
+        "file": "matched-old/83-section.png",
+        "sha256": "9b36af39a3735d2d9c3cb4058a9005871979362896007a7c692e1f5f86e05b10"
+      }
+    }
+  ],
+  "matched_old_products": {
+    "atlas-drift.html": "9a2ee433727c85827a4875fa0baa0cd29639fd4b4be6f368c726c84dfd75418e",
+    "explore/atlas-explore.html": "77cea2937aba60d004b0919dc6d93623985e88bd2cda78bebb21a2387a1b353a"
+  },
+  "perf": {
+    "reworked": {
+      "samples": 78,
+      "first_phase": 0.08706,
+      "last_phase": 0.63059,
+      "median_raf_ms": 345.5,
+      "p95_raf_ms": 578.76,
+      "range_xy_NDC": [
+        [
+          -0.104441,
+          0.048204
+        ],
+        [
+          -0.103311,
+          -0.046727
+        ]
+      ],
+      "camera_travel": 173.1915468722966
+    },
+    "old": {
+      "samples": 78,
+      "first_phase": 0.08706,
+      "last_phase": 0.63059,
+      "median_raf_ms": 545.1,
+      "p95_raf_ms": 670.99,
+      "range_xy_NDC": [
+        [
+          0.078852,
+          0.14195
+        ],
+        [
+          -0.175539,
+          -0.04693
+        ]
+      ],
+      "camera_travel": 173.1915468722966
+    }
+  },
+  "video": {
+    "file": "native-flight.mp4",
+    "sha256": "e6090ac779289d16d3c4a93a3cd3c62f88a7e40cb515cfd62d6cda71e617343d"
+  }
+}
