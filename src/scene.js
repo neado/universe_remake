@@ -71,6 +71,15 @@ import { isTrappist1dOrbit, createTrappist1dOrbitGlobe } from './celestial-obser
 import { isTrappist1eOrbit, createTrappist1eOrbitGlobe } from './celestial-observers/trappist-1e/orbit-globe.mjs';
 import { isTrappist1fOrbit, createTrappist1fOrbitGlobe } from './celestial-observers/trappist-1f/orbit-globe.mjs';
 import { isTrappist1gOrbit, createTrappist1gOrbitGlobe } from './celestial-observers/trappist-1g/orbit-globe.mjs';
+import { createSolarMoonGlobe } from './celestial-observers/sol-moons/moon-globe.mjs';
+import { createSolarEuropaGlobe } from './celestial-observers/sol-moons/europa-globe.mjs';
+import { createSolarGanymedeGlobe } from './celestial-observers/sol-moons/ganymede-globe.mjs';
+import { createSolarCallistoGlobe } from './celestial-observers/sol-moons/callisto-globe.mjs';
+import { createSolarMimasGlobe } from './celestial-observers/sol-moons/mimas-globe.mjs';
+import { createSolarIapetusGlobe } from './celestial-observers/sol-moons/iapetus-globe.mjs';
+import { createSolarPhobosGlobe } from './celestial-observers/sol-moons/phobos-globe.mjs';
+import { createSolarDeimosGlobe } from './celestial-observers/sol-moons/deimos-globe.mjs';
+import { createSolarProteusGlobe } from './celestial-observers/sol-moons/proteus-globe.mjs';
 import { makeShepherdGlobe, frameShepherdOrbit, shepherdFov } from './celestial-observers/dyson-shepherd/globe.mjs';
 import { createEmberGlobe, frameEmberOrbit } from './celestial-observers/sanctum-ember/globe.mjs';
 import { emberTarget } from './celestial-observers/sanctum-ember/model.mjs';
@@ -2863,6 +2872,15 @@ export class AtlasScene {
             : sysId07 === 'elysian-sanctum' && moon.id === 'smirror-i' ? markTrueForm07(createEchoGlobe(THREE, moon.radius))
             : sysId07 === 'elysian-sanctum' && moon.id === 'scrown-i' ? markTrueForm07(createSanctumIGlobe(moon.radius))
             : sysId07 === 'elysian-sanctum' && moon.id === 'scrown-ii' ? markTrueForm07(createCrownFrostGlobe(THREE, moon.radius))
+            : !procedural && moon.id === 'moon' ? createSolarMoonGlobe(THREE, moon.radius)
+            : !procedural && moon.id === 'europa' ? createSolarEuropaGlobe(THREE, moon.radius)
+            : !procedural && moon.id === 'ganymede' ? createSolarGanymedeGlobe(THREE, moon.radius)
+            : !procedural && moon.id === 'callisto' ? createSolarCallistoGlobe(THREE, moon.radius)
+            : !procedural && moon.id === 'mimas' ? createSolarMimasGlobe(THREE, moon.radius)
+            : !procedural && moon.id === 'iapetus' ? createSolarIapetusGlobe(THREE, moon.radius)
+            : !procedural && moon.id === 'phobos' ? createSolarPhobosGlobe(THREE, moon.radius)
+            : !procedural && moon.id === 'deimos' ? createSolarDeimosGlobe(THREE, moon.radius)
+            : !procedural && moon.id === 'proteus' ? createSolarProteusGlobe(THREE, moon.radius)
             : satelliteMesh(moon, moon.radius, trueIo);
           moonMesh.userData.hit = { type: 'moon', id: moon.id };
           moonLayer.add(moonMesh);
@@ -3444,6 +3462,15 @@ export class AtlasScene {
         : sanctumI && moon === body ? createSanctumIGlobe(radius)
         : makeCandidate && moon === body ? makeCandidate(radius)
         : iceMoon && moon === body ? iceMoon.makeGlobe(radius)
+        : !this.state?.procedural && moon === body && moon.id === 'moon' ? createSolarMoonGlobe(THREE, radius)
+        : !this.state?.procedural && moon === body && moon.id === 'europa' ? createSolarEuropaGlobe(THREE, radius)
+        : !this.state?.procedural && moon === body && moon.id === 'ganymede' ? createSolarGanymedeGlobe(THREE, radius)
+        : !this.state?.procedural && moon === body && moon.id === 'callisto' ? createSolarCallistoGlobe(THREE, radius)
+        : !this.state?.procedural && moon === body && moon.id === 'mimas' ? createSolarMimasGlobe(THREE, radius)
+        : !this.state?.procedural && moon === body && moon.id === 'iapetus' ? createSolarIapetusGlobe(THREE, radius)
+        : !this.state?.procedural && moon === body && moon.id === 'phobos' ? createSolarPhobosGlobe(THREE, radius)
+        : !this.state?.procedural && moon === body && moon.id === 'deimos' ? createSolarDeimosGlobe(THREE, radius)
+        : !this.state?.procedural && moon === body && moon.id === 'proteus' ? createSolarProteusGlobe(THREE, radius)
         : satelliteMesh(moon, radius, moon === naturalIo, moon === naturalTitan, moon === naturalEnceladus),
     });
     if (remnant) frameRemnantOrbit(THREE,stage,{ originX, originZ, aspect:this.camera.aspect });
