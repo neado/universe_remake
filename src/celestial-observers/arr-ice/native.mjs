@@ -1,25 +1,9 @@
 import {SphereGeometry, ShaderMaterial, Mesh, Float32BufferAttribute} from 'three';
 
 export const route='deep-approach:arr-ice', system='arrakis-dune';
-const owners=new WeakSet(), gauss=x=>Math.exp(-x*x);
-
-// Great-circle normal coordinates bend across the poles without a UV seam.
-// Three ridge families with different offsets and kinks cut each other.
-export function surface(x,y,z) {
-  const bend=.32*Math.sin(4*x-2*y+3*z)+.17*Math.sin(8*z+6*y);
-  const a=Math.abs(Math.sin(6.6*(.80*x+.45*y+.39*z)+bend+.3*Math.sin(4*z)-.65));
-  const b=Math.abs(Math.sin(5.1*(-.28*x+.75*y+.60*z)+.55*Math.sin(3*x+2*z)-1.1))*1.25;
-  const c=Math.abs(Math.sin(3.3*(-.45*x-.36*y+.82*z)+.30*Math.sin(5*x-4*z)+.45))*1.6;
-  const d=Math.min(a,b,c);
-  const crest=gauss((d-.23)/.094),floor=gauss(d/.167),apron=gauss(d/.36);
-  const stria=.5+.5*Math.sin(23*x+7*z+2*Math.sin(15*y)+2*Math.sin(17*z));
-  const hummock=(.5+.5*Math.sin(10*x-8*z+2*Math.sin(9*y)))*(.5+.5*Math.sin(11*y+9*z));
-  // All values fractions of catalogue radius; exaggeration for legibility.
-  const exposed=.004+.009*(1-floor)+.010*crest+.0020*hummock;
-  const snow=.0095*floor*(.80+.20*stria)+.0021*apron+.0005*hummock;
-  return {exposed,snow,crest,floor,apron,stria};
-}
-
+import {surface,dir,spine} from './terrain.mjs';
+export {surface} from './terrain.mjs';
+const owners=new WeakSet();
 const vs=`
 attribute vec4 geology;
 varying vec4 g;
@@ -34,21 +18,39 @@ const fs=`
 uniform vec3 sun;
 uniform float covered;
 varying vec4 g; varying vec3 norm,axis,eye;
+float h3(vec3 a){a=fract(a*.3183+vec3(.19,.63,.31));a+=dot(a,a.yzx+19.19);return fract((a.x+a.y)*a.z);}
+float n3(vec3 p){vec3 a=floor(p),u=fract(p);u=u*u*(3.-2.*u);return mix(mix(mix(h3(a),h3(a+vec3(1,0,0)),u.x),mix(h3(a+vec3(0,1,0)),h3(a+vec3(1,1,0)),u.x),u.y),mix(mix(h3(a+vec3(0,0,1)),h3(a+vec3(1,0,1)),u.x),mix(h3(a+vec3(0,1,1)),h3(a+vec3(1)),u.x),u.y),u.z);}
 void main(){
   vec3 p=normalize(axis), N=normalize(norm), L=normalize(sun), V=normalize(eye);
   float l=dot(N,L), sky=.5+.5*N.y;
-  float w=sin(dot(p,vec3(103.,216.,161.))+3.*sin(dot(p,vec3(51.,19.,42.))));
-  float frostgrain=.5+.5*w*(1.-smoothstep(.15,1.8,fwidth(w)));
-  float deposit=clamp(.16+.76*g.z+.08*g.w,0.,1.)*covered;
-  vec3 plates=mix(vec3(.115,.31,.48),vec3(.34,.59,.66),g.w*.63+frostgrain*.37);
-  vec3 trough=mix(vec3(.013,.042,.079),vec3(.13,.17,.19),g.w*frostgrain);
-  vec3 pigment=mix(plates,trough,clamp(g.y*1.15,0.,1.));
-  pigment=mix(pigment,vec3(.56,.75,.81),g.x*.82);
-  pigment=mix(pigment,mix(vec3(.60,.77,.80),vec3(.94,.96,.91),frostgrain),deposit);
-  float direct=max(0.,l);
-  float glint=pow(max(dot(reflect(-L,N),V),0.),38.)*(1.-.87*deposit);
-  vec3 lit=pigment*(vec3(.15,.19,.23)*(.74+.26*sky)+direct*vec3(1.17,.98,.82));
-  lit+=direct*glint*vec3(.29,.38,.43);
+  float coarse=n3(8.*p+vec3(.7,2.,1.));
+  float middle=n3(31.*p+1.4*coarse), fine=n3(96.*p+2.1*middle);
+  float gravel=n3(235.*p+.8*fine);
+  float anast=abs(n3(17.*p+vec3(.64*middle,.25*fine,.32*coarse))-.49);
+  float hairline=(1.-smoothstep(.004,.027+fwidth(anast),anast))*smoothstep(.41,.76,coarse);
+  float depth=clamp(g.y,0.,1.), ridge=clamp(g.x,0.,1.);
+  float silt=g.z*(.20+.58*middle+.22*fine);
+  vec3 plate=mix(vec3(.105,.245,.283),vec3(.49,.55,.49),smoothstep(.08,.93,.60*coarse+.35*middle+.12*fine));
+  vec3 weather=mix(plate,vec3(.21,.105,.044),.78*silt);
+  weather*=1.-.29*hairline;
+  weather*=.89+.15*fine+.06*gravel;
+  vec3 wall=mix(weather,vec3(.43,.51,.46),ridge*.64);
+  vec3 ice=mix(wall,vec3(.042,.11,.13)*( .74+.45*coarse),depth*.95);
+  float fill=covered*clamp(.99*depth+.18*g.z*(1.-ridge),0.,1.);
+  ice=mix(ice,mix(vec3(.55,.69,.67),vec3(.88,.89,.80),fine),fill);
+  // Unresolved debris roughness comes from the surface, not screen-space stripes.
+  float veins=abs(n3(47.*p+vec3(.25*fine,.95*middle,.5*coarse))-.52);
+  float breccia=(1.-smoothstep(.002,.026+fwidth(veins),veins))*smoothstep(.36,.78,middle);
+  ice*=1.-breccia*(.14+.29*g.z)*(1.-.82*fill);
+  float grain=n3(490.*p+.71*gravel);
+  ice*=.88+.15*gravel+.11*grain;
+  vec3 wp=eye,dx=dFdx(-wp),dy=dFdy(-wp),r1=cross(dy,N),r2=cross(N,dx);
+  float det=dot(dx,r1);float bump=.013*(.73*fine+.32*gravel-.38*breccia);
+  if(abs(det)>1.e-8)N=normalize(abs(det)*N-sign(det)*(r1*dFdx(bump)+r2*dFdy(bump)));
+  l=dot(N,L);
+  float ambientOcclusion=1.-(.28*depth+.12*g.z)*(1.-.72*fill);
+  vec3 lit=ice*(vec3(.074,.095,.106)*ambientOcclusion+max(0.,l)*vec3(1.12,1.04,.90));
+  lit+=vec3(.18,.24,.24)*pow(max(dot(N,normalize(L+V)),0.),44.)*(.18+.48*ridge)*(1.-.75*fill);
   gl_FragColor=vec4(lit,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -58,7 +60,17 @@ export function createNativeEffect({body,id,radius,systemId,route:entry}={}) {
   const planet=body?.userData?.planetBody,light=body?.userData?.sunDir;
   if (id!=='arr-ice'||systemId!==system||entry!==route||!Number.isFinite(radius)||radius<=0||
       !planet?.isMesh||planet.parent!==body||!light?.isVector3||light.lengthSq()<1e-8||owners.has(planet)) return null;
-  const geom=new SphereGeometry(1,240,144), positions=geom.attributes.position;
+  const W=408,H=210,geom=new SphereGeometry(1,W,H), positions=geom.attributes.position;
+  // Focus vertices (not pixels) around the surveyed hemisphere, retaining
+  // a closed globe. Along-strike rows resolve each sidewall separately.
+  const warp=(t,knots)=>{for(let j=1;j<knots.length;j++){const [b,v]=knots[j], [a,w]=knots[j-1];if(t<=b)return w+(v-w)*(t-a)/(b-a);}return knots.at(-1)[1];};
+  const lonKnots=[[0,-Math.PI],[.14,-.85],[.25,.06],[.76,1.55],[1,Math.PI]];
+  const latKnots=[[0,-Math.PI/2],[.16,-.52],[.35,-.13],[.69,.15],[.88,.58],[1,Math.PI/2]];
+  for(let row=0;row<=H;row++)for(let col=0;col<=W;col++){
+    const u=warp(1-col/W,lonKnots),v=warp(1-row/H,latKnots);
+    const offset=spine(u)*Math.cos(v)**4*(.99-.99*Math.min(1,Math.max(0,(Math.abs(u)-1.7)/1.0)));
+    const xyz=dir(u,v+offset);positions.setXYZ(row*(W+1)+col,...xyz);
+  }
   const states=[new Float32Array(positions.count*3), new Float32Array(positions.count*3)];
   const field=new Float32Array(positions.count*4);
   let maxFill=0,maxIndex=-1;
@@ -78,10 +90,10 @@ export function createNativeEffect({body,id,radius,systemId,route:entry}={}) {
     positions.array.set(states[m]);geom.computeVertexNormals();
     // Reconcile duplicate longitude/pole normals on Three's UV sphere.
     const n=geom.attributes.normal;
-    for(let row=0;row<=144;row++){
-      const step=row===0||row===144?1:240;let x=0,y=0,z=0;
-      for(let j=0;j<=240;j+=step){const i=row*241+j;x+=n.getX(i);y+=n.getY(i);z+=n.getZ(i);}
-      const len=Math.hypot(x,y,z)||1;for(let j=0;j<=240;j+=step)n.setXYZ(row*241+j,x/len,y/len,z/len);
+    for(let row=0;row<=H;row++){
+      const step=row===0||row===H?1:W;let x=0,y=0,z=0;
+      for(let j=0;j<=W;j+=step){const i=row*(W+1)+j;x+=n.getX(i);y+=n.getY(i);z+=n.getZ(i);}
+      const len=Math.hypot(x,y,z)||1;for(let j=0;j<=W;j+=step)n.setXYZ(row*(W+1)+j,x/len,y/len,z/len);
     }
     normalStates[m]=n.array.slice();
   }
@@ -97,9 +109,13 @@ export function createNativeEffect({body,id,radius,systemId,route:entry}={}) {
   // Slight conservative bound valid for both filled and exposed solutions.
   geom.computeBoundingSphere(); geom.boundingSphere.radius=radius*1.05;
   shell.onAfterRender=(_r,_s,_c,_g,drawMat)=>{if(!disposed&&drawMat===mat){draws++;drawnMode=mode;}};
-  setMode(0);planet.add(shell);owners.add(planet);
+  // This native geological pass resolves the ground. Stock animated ice cloud
+  // and coloured limb layers mask trenches; park just those identified shells,
+  // restoring their exact incoming visibility at route exit.
+  const overlays=body.children.filter(o=>['PlanetaryDynamicCloudShell','PlanetaryAtmosphereLimbShell','PlanetaryPolarAuroraShell'].includes(o.name)).map(o=>[o,o.visible]);for(const [o] of overlays)o.visible=false;
+  setMode(0);body.add(shell);owners.add(planet);
   return {
-    setMode,toggle:()=>setMode(1-mode),update(){},
+    resetDefault:()=>setMode(0),setMode,toggle:()=>setMode(1-mode),update(){},
     getReadout(){
       if(disposed)return null;
       const i=maxIndex;
@@ -108,6 +124,6 @@ export function createNativeEffect({body,id,radius,systemId,route:entry}={}) {
         sampleVertex:i,sampleRadius:Number(Math.hypot(positions.getX(i),positions.getY(i),positions.getZ(i)).toFixed(6)),
         frostUniform:mat.uniforms.covered.value};
     },
-    dispose(){if(!disposed){disposed=true;owners.delete(planet);shell.removeFromParent();geom.dispose();mat.dispose();}}
+    dispose(){if(!disposed){disposed=true;owners.delete(planet);for(const [o,visible] of overlays)o.visible=visible;shell.removeFromParent();geom.dispose();mat.dispose();}}
   };
 }

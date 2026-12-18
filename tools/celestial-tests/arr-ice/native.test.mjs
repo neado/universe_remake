@@ -9,13 +9,32 @@ test('identity and mesh checks do not affect neighbors',()=>{
 });
 test('frost control changes the actual vertex and normal buffers and optical response; resets on reopen',()=>{
  const s=host(), p=s.body.userData.planetBody,stock=p.material;
- const fx=createNativeEffect(s),mesh=p.children[0];assert.equal(createNativeEffect(s),null);
+ const fx=createNativeEffect(s),mesh=s.body.children.find(x=>x.name==='arr-ice:double-ridge-sheet');assert.equal(createNativeEffect(s),null);
  const pos=mesh.geometry.attributes.position,norm=mesh.geometry.attributes.normal;
  const pa=pos.array.slice(),na=norm.array.slice(),v0=fx.getReadout();
  assert.equal(v0.draws,0);assert.ok(v0.vertexCount>30000);assert.equal(fx.setMode(7),false);
  fx.toggle();const v1=fx.getReadout();assert.ok(v1.sampleRadius-v0.sampleRadius>.14);assert.equal(v1.frostUniform,1);
  assert.notDeepEqual(pos.array,pa);assert.notDeepEqual(norm.array,na);assert.equal(p.material,stock);
  fx.toggle();assert.deepEqual(pos.array,pa);assert.deepEqual(norm.array,na);
- fx.dispose();fx.dispose();assert.equal(p.children.length,0);assert.equal(fx.getReadout(),null);assert.equal(fx.setMode(1),false);
+ fx.dispose();fx.dispose();assert.equal(s.body.children.length,1);assert.equal(fx.getReadout(),null);assert.equal(fx.setMode(1),false);
  const re=createNativeEffect(s);assert.deepEqual(re.getReadout(),v0);re.dispose();
+});
+test('hierarchy leaves substantial plate interiors with near-zero frost and joins intermittently, not globally',async()=>{
+ const {surface,dir,spine}=await import('../../../src/celestial-observers/arr-ice/terrain.mjs');
+ const cells=[];for(let i=0;i<140;i++)for(let j=0;j<75;j++)cells.push(surface(...dir(-2+4*i/139,-.95+1.9*j/74)));
+ assert.ok(cells.filter(c=>c.snow<.0004).length/cells.length>.70);
+ const trough=surface(...dir(.6,spine(.6))),crest=surface(...dir(.6,spine(.6)+.03));
+ assert.ok(trough.snow>crest.snow*3);assert.ok(crest.exposed>trough.exposed+.004);
+});
+test('survey tracks younger ridge through its junction, always outside bedrock and with bounded pose increments',async()=>{
+ const T=await import('three'),{survey}=await import('../../../src/celestial-observers/arr-ice/survey.mjs');
+ const g=new T.Group(),R=14;let last,closest=1e9,maxAngle=0;
+ for(let n=0;n<=240;n++){
+  const pose=survey(T,g,R,n/240);closest=Math.min(closest,pose.camWorld.length()/R);
+  assert(pose.camWorld.length()>R*1.05);assert(pose.shipWorld.length()>R*1.04);
+  assert(Math.abs(pose.fwdWorld.dot(pose.camUpWorld))<1e-6);
+  if(last){assert(pose.camWorld.distanceTo(last.camWorld)<R*.07);maxAngle=Math.max(maxAngle,pose.fwdWorld.angleTo(last.fwdWorld));}
+  last=pose;
+ }
+ assert(closest<1.75);assert(maxAngle<.03);
 });
