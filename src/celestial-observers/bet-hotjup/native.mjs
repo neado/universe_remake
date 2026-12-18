@@ -11,8 +11,9 @@ export function streamPoint(t,turn,width,tip,seed,rad=1){
  const bend=smooth(t);const ang=turn+.55*t+.18*Math.sin(6*t+seed)*t+.24*Math.sin(3.4*t+seed*1.7)*t;
  const span=rad*(1.033-.86*smooth(t*.96))+.053*Math.sin(10*t+seed)*Math.sin(t*Math.PI);
  const sway=.38*tip*t*t+.11*tip*Math.sin(t*3.6)*t;
- return [(span+width)*Math.cos(ang)+sway+.085*Math.sin(t*8+seed)*bend,
- (span+width)*Math.sin(ang)-.20*tip*t*t+.09*tip*t*Math.sin(5*t+seed*.2),tip*t];
+ const spread=t*t*Math.sqrt(t)*(.43+.19*tip),dx=spread*(.57*Math.sin(2.31*seed)+.16*Math.sin(7*t+1.32*seed)),dy=spread*(.62*Math.cos(1.8*seed)+.22*Math.sin(9*t+seed));
+ return [(span+width)*Math.cos(ang)+sway+.085*Math.sin(t*8+seed)*bend+dx,
+ (span+width)*Math.sin(ang)-.20*tip*t*t+.09*tip*t*Math.sin(5*t+seed*.2)+dy,tip*t];
 }
 const vs=`attribute vec3 longPosition;attribute vec4 dye;attribute vec2 fades;varying vec4 vDye;varying vec2 vEdge;uniform float extension;
 void main(){vEdge=fades;vDye=dye;gl_Position=projectionMatrix*modelViewMatrix*vec4(mix(position,longPosition,extension),1.);}`;
@@ -31,10 +32,10 @@ export function geometry(r){
  // Localised terminator light, drawn only in broken longitudinal arcs.
  // Thin radial variation brings the light just above the unmodified cloud tops.
  for(let k=0;k<12;k++){
- const ang=k*TAU/12+.04*rnd(),len=(.25+.22*rnd()),h=.025+rnd()*.011;
+ const seg=i=>i*TAU/12+.13*Math.sin(i*TAU/6)+.042*Math.sin(i*TAU/3),ang=seg(k),len=(seg(k+1)-ang)*(.65+.32*rnd()),h=.009+rnd()*.009;
  strip(18,(t,e)=>{const a=ang+len*t,rad=1.023+.004*Math.sin(t*10+k)+h*e;
  const pos=[rad*Math.cos(a),rad*Math.sin(a),.012*Math.sin(9*t+k)+.022*e];
- return [pos,pos,[1,.55,.25],.72,Math.sin(Math.PI*t)**.61*(.65+.35*Math.cos(3*a-.4)**2)];});
+ return [pos,pos,[1,.55,.25],.66,Math.sin(Math.PI*t)**.61*(.65+.35*Math.cos(3*a-.4)**2)];});
  }
  // Individual detached strata immediately downwind. Varying interval and
  // azimuth leave large windows through to the star field / underlying globe.
@@ -53,19 +54,19 @@ export function geometry(r){
  const c=fam===0?[.82,.32,.15]:fam===1?[.65,.28,.24]:[.43,.22,.35];
  strip(16,(u,e)=>{const t=start+(end-start)*u,env=Math.sin(Math.PI*u),w2=w*(.57+.60*t)*(.36+.64*env),ang2=ang+.18*Math.sin(8*t+seed);
  const pos=tip=>streamPoint(t,ang2+e*w2*slant,e*w2,tip,seed,base);
- return [pos(EXTENT[0]),pos(EXTENT[1]),c,.20*(1-.58*t),env**1.3*(.64+.36*Math.sin(9*u+seed)**2)];});
+ return [pos(EXTENT[0]),pos(EXTENT[1]),c,.235*(1-.68*t)*Math.exp(-1.8*t*t),env**1.3*(.44+.56*Math.sin(9*u+seed)**2)];});
  }
  for(let k=0;k<102;k++){
  const family=k%3,band=k%11===0,seed=rnd()*5,ang=[.23,2.55,4.55][family]+(rnd()-.5)*1.62;
  const start=k<9?0:rnd()**1.5*.60,end=k===0?1:Math.min(.994,start+.12+.65*rnd()),rad=.8+.26*rnd();
- const w=band?.055+.040*rnd():.006+.033*rnd(),strength=band?.13+.1*rnd():.14+.25*rnd();
+ const w=band?.075+.045*rnd():.011+.041*rnd(),strength=band?.12+.095*rnd():.12+.21*rnd();
  const c=family===0?[.93,.43,.20]:family===1?[.68,.30,.27]:[.51,.31,.49];
  // Give the feathers appreciable projected thickness at arbitrary camera angles
  // by moving their edges in both radius and azimuth.
  const slant=(rnd()-.5)*3.4;
  strip(band?30:24,(u,e)=>{const t=start+(end-start)*u,mask=Math.sin(Math.PI*u)**.62, w2=w*(.45+1.2*t)*(.45+.55*mask);
  const pos=tip=>streamPoint(t,ang+e*w2*slant,w2*e,tip,seed,rad);
- const broad=.65+.35*Math.sin(17*t+seed+Math.sin(17*t+seed))**2, fade=(1-.72*t)*mask*broad;
+ const broad=.65+.35*Math.sin(17*t+seed+Math.sin(17*t+seed))**2, eddy=.5+.5*Math.sin(11.5*t+2.0*seed+2.4*Math.sin(5*t+seed)),fade=(.23+.77*smooth((eddy-.13)/.66))*(1-.64*t)*Math.exp(-2.25*t*t)*mask*broad;
  return [pos(EXTENT[0]),pos(EXTENT[1]),c,strength,fade];});
  }
  const g=new T.BufferGeometry();

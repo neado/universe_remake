@@ -25,6 +25,15 @@ async function run(id) {
  await mkdir(out,{recursive:true});
  const p=await b.newPage({viewport:{width:1600,height:900},deviceScaleFactor:1});
  p.setDefaultTimeout(25000);
+ await p.addInitScript(()=>{
+  const api=globalThis.WebGL2RenderingContext?.prototype;if(!api)return;
+  const names=new WeakMap(),s=window.__windGL={bufferData:0,bufferSubData:0,createProgram:0,linkProgram:0,extensionUniform:0};
+  for(const fn of ['bufferData','bufferSubData','createProgram','linkProgram']){const f=api[fn];api[fn]=function(...args){s[fn]++;return f.apply(this,args)};}
+  const loc=api.getUniformLocation;api.getUniformLocation=function(prog,name){const u=loc.call(this,prog,name);if(u)names.set(u,name);return u};
+  const one=api.uniform1f;api.uniform1f=function(u,x){if(names.get(u)==='extension')s.extensionUniform++;return one.call(this,u,x)};
+ });
+ const gpu=()=>p.evaluate(()=>Object.assign({},window.__windGL));
+ const delta=(a,b)=>Object.fromEntries(Object.keys(a).map(n=>[n,b[n]-a[n]]));
  const candidate=process.env.EXPECT_NEW==="1"||saveRoot.includes("new-capture");
  const errors=[];
  p.on('pageerror',e=>{errors.push(String(e));console.error(id,'pageerror',String(e));});
@@ -96,11 +105,11 @@ async function run(id) {
   for (const phase of phases) {
    await setPhase(phase);
    const poseA=await scene(), before=await read();
-   const pathA=await shot(`${phase}-a`);
+   const pathA=await shot(`${phase}-a`);const gpuA=await gpu();
    await selector('compare').click();
    await settled();
    const poseB=await scene(), after=await read();
-   const pathB=await shot(`${phase}-b`);
+   const pathB=await shot(`${phase}-b`);const gpuB=await gpu();
    assert.notEqual(before.mode,after.mode);
    assert.equal(before.phase,after.phase);
    assert(before.camera?.length===8 && after.camera?.length===8,'record actual held camera');
@@ -108,7 +117,7 @@ async function run(id) {
    await selector('compare').click();await settled();
    const restore=await read();assert.deepEqual(before.camera,restore.camera);
    const control=out+'/'+phase+'-restored.png'; await p.screenshot({path:control,animations:'disabled'});
-   const diff={}; frames.push({phase,before,after,restore,pathA,pathB,control,flightA:poseA.flight,flightB:poseB.flight});
+   const gpuRestored=await gpu();const glCounters={AtoB:delta(gpuA,gpuB),BtoA:delta(gpuB,gpuRestored)}; frames.push({phase,glCounters,before,after,restore,pathA,pathB,control,flightA:poseA.flight,flightB:poseB.flight});
    console.log(JSON.stringify({id,phase,mode:after.mode,ref:after.measured.tipRp}));
    await p.keyboard.press('g');
    if(candidate){assert(await selector('compare').isHidden());assert.equal((await read()).measured?.tipRp,1.8);}
