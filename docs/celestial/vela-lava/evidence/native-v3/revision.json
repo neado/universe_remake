@@ -1,0 +1,222 @@
+{
+  "replayBase": "f56f4c9ea2e4ed24efc65b20301e4bd3273e0c70f4c3a0f94a9d8304749a6d47",
+  "legacySource": "8d25b8d6caf1b4dc84d23734bbf989105a195788af42c6643c5561d6f7d00bb7",
+  "newBuild": "f4512176cd6ee97f9052f0271329375c7aecca530f5ff152d5ababa03764c126",
+  "controlExploreSHA256": "2a91b6a984cae2eeb6022ee602dec8b593305aff1055677430b694c416c5be7a",
+  "legacyBaselineNote": "Old material on identical current survey path; not the old published frozen product. The orbiting center may translate between runs; same body-relative pose, star/exposure settings and field of view.",
+  "comparison": [
+    {
+      "phase": 9,
+      "legacy": {
+        "file": "legacy-control/09.png",
+        "sha256": "d427a618110767d257d8f8bbec429498cbaa3af5c6862310d15b022709aaf917"
+      },
+      "rework": {
+        "file": "frames/9-a.png",
+        "sha256": "138fdfbe449b1f9c4db892ec8a680e155964f22ac5516ebe47dec3a2e046fe01"
+      },
+      "legacyCamera": [
+        -1123.119812,
+        14.60074,
+        232.84801,
+        -0.001638,
+        0.94566,
+        0.004765,
+        0.325119,
+        40.0
+      ],
+      "reworkCamera": [
+        -1120.180918,
+        14.760308,
+        239.196144,
+        -0.001638,
+        0.94566,
+        0.004765,
+        0.325119,
+        40.0
+      ],
+      "worldCenterTranslationUnits": 6.997239825232201,
+      "absOrientationDot": 1.00000058803,
+      "roiXYWH": [
+        400,
+        310,
+        390,
+        210
+      ],
+      "legacyROI": {
+        "meanRGB": [
+          171.04449328449329,
+          124.78043956043956,
+          93.70990231990233
+        ],
+        "incandescentFraction": 0.09301587301587301
+      },
+      "reworkROI": {
+        "meanRGB": [
+          111.13140415140415,
+          79.97124542124543,
+          63.70960927960928
+        ],
+        "incandescentFraction": 0.0876068376068376
+      }
+    },
+    {
+      "phase": 30,
+      "legacy": {
+        "file": "legacy-control/30.png",
+        "sha256": "b9f140a7e879660ef5dc1addb3a6314ab979fef6c7bde7c559cf48819c0c6f1c"
+      },
+      "rework": {
+        "file": "frames/30-a.png",
+        "sha256": "73da4931fbd089c091b4def6c79cfb413b0427ca7e89bb1add86950450011617"
+      },
+      "legacyCamera": [
+        -1128.894031,
+        19.018237,
+        247.234653,
+        -0.04546,
+        0.89837,
+        0.095813,
+        0.426245,
+        40.0
+      ],
+      "reworkCamera": [
+        -1124.017063,
+        19.284029,
+        257.817769,
+        -0.04546,
+        0.89837,
+        0.095813,
+        0.426245,
+        40.0
+      ],
+      "worldCenterTranslationUnits": 11.655805700583041,
+      "absOrientationDot": 1.000000199494,
+      "roiXYWH": [
+        400,
+        310,
+        390,
+        210
+      ],
+      "legacyROI": {
+        "meanRGB": [
+          173.69147741147742,
+          128.87515262515262,
+          102.9365934065934
+        ],
+        "incandescentFraction": 0.0936996336996337
+      },
+      "reworkROI": {
+        "meanRGB": [
+          120.97078144078144,
+          87.72489621489622,
+          69.72098901098902
+        ],
+        "incandescentFraction": 0.11245421245421246
+      }
+    },
+    {
+      "phase": 56,
+      "legacy": {
+        "file": "legacy-control/56.png",
+        "sha256": "901f219376034636327b382b262c410e00071e386976616e38ee9bce06b22dd8"
+      },
+      "rework": {
+        "file": "frames/56-a.png",
+        "sha256": "b0a7f4c1e6a957b7a8018a4b5750209eb5d38c4329c58f291f0771ba74fd98f4"
+      },
+      "legacyCamera": [
+        -1135.939495,
+        21.794201,
+        256.517946,
+        -0.130916,
+        0.842216,
+        0.23632,
+        0.466569,
+        40.0
+      ],
+      "reworkCamera": [
+        -1129.667366,
+        22.136964,
+        270.174235,
+        -0.130916,
+        0.842216,
+        0.23632,
+        0.466569,
+        40.0
+      ],
+      "worldCenterTranslationUnits": 15.031677149218368,
+      "absOrientationDot": 1.000000563873,
+      "roiXYWH": [
+        400,
+        310,
+        390,
+        210
+      ],
+      "legacyROI": {
+        "meanRGB": [
+          133.62991452991454,
+          100.16040293040292,
+          89.78759462759463
+        ],
+        "incandescentFraction": 0.048608058608058606
+      },
+      "reworkROI": {
+        "meanRGB": [
+          164.84363858363858,
+          107.11727716727717,
+          69.53763125763126
+        ],
+        "incandescentFraction": 0.23746031746031745
+      }
+    }
+  ],
+  "oldPerf": {
+    "method": "encoded-frame-PTS",
+    "count": 105,
+    "elapsedMS": 28889.0,
+    "medianMS": 273.0000000000001,
+    "p95MS": 308.6999999999994,
+    "fps": 3.5999861538994082
+  },
+  "newPerf": {
+    "samples": 106,
+    "elapsedMS": 25182.399999999994,
+    "medianRAF": 233.3000000000029,
+    "p95RAF": 266.6999999999971,
+    "fps": 4.1695787534150845
+  },
+  "oldTrace": {
+    "file": "legacy-control/trial.json",
+    "sha256": "268f05c9be6ddf7ded00d17b8764ca656de2d864eb206231b0fb09751942f349"
+  },
+  "newFlight": {
+    "file": "continuous.webm",
+    "sha256": "654922d50ee91b3317975a7a319d0e571138099d00d4a483f9519d51396223cb"
+  },
+  "sheet": {
+    "file": "legacy-new.jpg",
+    "sha256": "5548f4dfe141207b1ed54089ca17c174d1fd0447ac71a1a998959af3393d3a0f"
+  },
+  "comparablePerformance": {
+    "method": "Same 1200x760 software renderer and VP8 canvas.captureStream(12), same 5→84% production fly-by. Decoded frame delivery, not GPU-only render time or hardware FPS.",
+    "old": {
+      "frames": 105,
+      "intervalMedianMS": 273.0000000000001,
+      "intervalP95MS": 308.6999999999994,
+      "fps": 3.5999861538994082,
+      "elapsedSec": 28.889
+    },
+    "new": {
+      "frames": 105,
+      "intervalMedianMS": 233.9999999999982,
+      "intervalP95MS": 263.85000000000093,
+      "fps": 4.167167528148415,
+      "elapsedSec": 24.957
+    }
+  },
+  "legacyClip": {
+    "file": "legacy-control/continuous.webm",
+    "sha256": "ed2b3f3b30a24e6137963f43b8ec0033d2ed5800db936abc71ba85a7bacf571d"
+  }
+}

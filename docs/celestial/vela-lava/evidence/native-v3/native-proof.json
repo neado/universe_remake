@@ -1,0 +1,159 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "vela-lava",
+  "sourceCommit": "d1151c643eb4790b92a793ab5c0eb2e66a1d383c86313ca10e0c7c24f36f2f21",
+  "build": "f4512176cd6ee97f9052f0271329375c7aecca530f5ff152d5ababa03764c126",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "9a2ee433727c85827a4875fa0baa0cd29639fd4b4be6f368c726c84dfd75418e"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "622ac9fc6947131ccff2210044464d12fcd65b53eb40570a00523025b2e13916"
+    }
+  },
+  "routes": {
+    "deep-approach:vela-lava": {
+      "kind": "flight-scene",
+      "entry": "Production Explore: Vela system, G catalog, select 脉冲炙烤熔岩星 (vela-lava), G open. Visible comparison control receives focus.",
+      "exit": "Esc exits flight approach to canvas. Scripted flight traveled 3.6899 world units; after takeover, W produced total displacement 8.2905 world units.",
+      "reset": "After each fixed-phase pair G closes and G reopens; each new surface reports mode 0 (1 h). A second comparison also restores the original material before close.",
+      "neighbor": "G catalog after takeover, select vela-toxic; current target changed, Vela lava launcher/renderer readout absent.",
+      "focus": "Entry focuses compare, live player clicks compare/scrub, exit focuses explore-canvas; no direct scene writes in the capture.",
+      "report": {
+        "file": "trial.json",
+        "sha256": "01d8eccfe1bfeeff248cbe1f9abf06fdb52145494dc99865822092c5579ae195"
+      },
+      "change": {
+        "action": "Repeated at four fixed flight camera/lighting states: click the real comparison control (1 h to 16 h); click again to restore. The native fragment shader narrows emitting cracks, and the vertex shader raises insulating infill. See same-ROI measurements.",
+        "channel": "main-renderer",
+        "before": 85.42180503785103,
+        "after": 74.62645852503051
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/9-a.png",
+      "sha256": "138fdfbe449b1f9c4db892ec8a680e155964f22ac5516ebe47dec3a2e046fe01",
+      "caption": "09% approach | fresh 1 h | fissure aperture 100%",
+      "route": "deep-approach:vela-lava",
+      "build": "f4512176cd6ee97f9052f0271329375c7aecca530f5ff152d5ababa03764c126",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/9-b.png",
+      "sha256": "b513913c0d483460341944b78ee4f82b7046a1e21095bc538baeb665bc59d0cd",
+      "caption": "09% approach | quenched 16 h | fissure aperture 21%",
+      "route": "deep-approach:vela-lava",
+      "build": "f4512176cd6ee97f9052f0271329375c7aecca530f5ff152d5ababa03764c126",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/30-a.png",
+      "sha256": "73da4931fbd089c091b4def6c79cfb413b0427ca7e89bb1add86950450011617",
+      "caption": "30% approach | fresh 1 h | fissure aperture 100%",
+      "route": "deep-approach:vela-lava",
+      "build": "f4512176cd6ee97f9052f0271329375c7aecca530f5ff152d5ababa03764c126",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/30-b.png",
+      "sha256": "f6208d8b3b03ccc9be7d6e94c3e1197314b333351b0793cd483f1fcfb52f40df",
+      "caption": "30% approach | quenched 16 h | fissure aperture 21%",
+      "route": "deep-approach:vela-lava",
+      "build": "f4512176cd6ee97f9052f0271329375c7aecca530f5ff152d5ababa03764c126",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/56-a.png",
+      "sha256": "b0a7f4c1e6a957b7a8018a4b5750209eb5d38c4329c58f291f0771ba74fd98f4",
+      "caption": "56% approach | fresh 1 h | fissure aperture 100%",
+      "route": "deep-approach:vela-lava",
+      "build": "f4512176cd6ee97f9052f0271329375c7aecca530f5ff152d5ababa03764c126",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/56-b.png",
+      "sha256": "fdbbe1baf9c0167a48fb6b6b81bc35889d90e615719c9cdfceb74a2da4e0c479",
+      "caption": "56% approach | quenched 16 h | fissure aperture 21%",
+      "route": "deep-approach:vela-lava",
+      "build": "f4512176cd6ee97f9052f0271329375c7aecca530f5ff152d5ababa03764c126",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/84-a.png",
+      "sha256": "0fc3baee179ef1681d7b73b6e405d6ff684fd465c196756086dffdf4b30a6355",
+      "caption": "84% approach | fresh 1 h | fissure aperture 100%",
+      "route": "deep-approach:vela-lava",
+      "build": "f4512176cd6ee97f9052f0271329375c7aecca530f5ff152d5ababa03764c126",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/84-b.png",
+      "sha256": "ce4aa4858d23e98f4c2fdee48617f99ac716fa302e5182be3fefd20f48339176",
+      "caption": "84% approach | quenched 16 h | fissure aperture 21%",
+      "route": "deep-approach:vela-lava",
+      "build": "f4512176cd6ee97f9052f0271329375c7aecca530f5ff152d5ababa03764c126",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    },
+    {
+      "file": "frames/default-entry.png",
+      "sha256": "73ce55e0d7d0f2cc79d7822b8a48158717f2bc895795a465ac3a99f3670d1211",
+      "caption": "Normal catalog approach before G; default rift already mounted and drawn",
+      "route": "deep-approach:vela-lava",
+      "build": "f4512176cd6ee97f9052f0271329375c7aecca530f5ff152d5ababa03764c126",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1200,
+        760
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "bfb525f5e8ace02c0d8bd03246fc328ae42b5c0017dba46dfbf7795f79b2ceb1"
+  }
+}
