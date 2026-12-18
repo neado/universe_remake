@@ -2167,9 +2167,12 @@
       "id": "vela-belt",
       "lane": "extreme",
       "system": "vela-pulsar",
-      "state": "open",
+      "state": "local_verified",
       "routes": [
         "deep-approach:vela-belt"
+      ],
+      "local_evidence_builds": [
+        "279046b5abddb0489e300e8238d56c9758e4293b5743b6db01aec3d48471fba5"
       ]
     },
     {
