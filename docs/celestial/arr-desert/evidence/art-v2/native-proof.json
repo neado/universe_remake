@@ -1,0 +1,172 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-desert",
+  "sourceCommit": "d2c8e7f1f0f1698c448dd331affcfdb6d6163964467b21173a7f0cd3f1d9a0bb",
+  "build": "d6996d5b9365b9e901b14b5a25f2355c5996eed03bed698c7bfa6e3912d2fac6",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "09694ed8ec6d996049815a702faf6ca9041812c82fe8c83f02b56660c1771625"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "7d9e5f7b9a3b1555ef6ffc82ee15ec4724f274b5fbd637448ab55a960d7f40dd"
+    }
+  },
+  "routes": {
+    "deep-approach:arr-desert": {
+      "kind": "flight-scene",
+      "entry": "Explore → arrakis-dune → G 导览 → 点击目标名称即在主景看到峡谷；G 打开测高对照。",
+      "exit": "退出按钮和 Escape 均结束巡飞、回到飞行；按 W 后船的位置确实改变。",
+      "reset": "G 关闭对照保留天然色地形；G 重开回到天然色，机位解除定格。退出后重新进入仍为天然色。",
+      "neighbor": "在同星系选择 arr-lava，其主景显示自己的热观测，而非峡谷效果。",
+      "focus": "名称进入后焦点在游戏画布；打开后在切换实景对照；返回飞行后回到画布。",
+      "change": {
+        "action": "在巡飞进度 52% 固定机位点击「切换实景对照」；区域 RGB 平均值（8-bit DN）及回切对照见报告。",
+        "channel": "main-renderer",
+        "before": "[117.1743, 80.2968, 55.1631]",
+        "after": "[16.4568, 75.7702, 110.3819]"
+      },
+      "report": {
+        "file": "measured.json",
+        "sha256": "8b42ca8dca2b5b09f99e4656d8433f3111020ae4a1478510898b4b879696a179"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/far.png",
+      "sha256": "65179d65caca5b879e4cb08c128e10d0913ffb2cba0f8afd7dfb92b9a4df4346",
+      "caption": "轨道首景：同一谷口与星环轮廓，地形已随抵近自动装载。",
+      "route": "deep-approach:arr-desert",
+      "build": "d6996d5b9365b9e901b14b5a25f2355c5996eed03bed698c7bfa6e3912d2fac6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/fork.png",
+      "sha256": "03c69c44e8932e4871ff126544678bd2d430ec422d44dadb5b0dd1558a6ad6b2",
+      "caption": "中距：主谷与支沟交汇，开阔台地和凹陷层次。",
+      "route": "deep-approach:arr-desert",
+      "build": "d6996d5b9365b9e901b14b5a25f2355c5996eed03bed698c7bfa6e3912d2fac6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/scree.png",
+      "sha256": "2e004d09e3e0348e16562be1d54c7720dc4c4b6ae415d6ad22035fe8fa4895a3",
+      "caption": "近掠：阳面阶壁和背光崩塌堆落入同一谷底。",
+      "route": "deep-approach:arr-desert",
+      "build": "d6996d5b9365b9e901b14b5a25f2355c5996eed03bed698c7bfa6e3912d2fac6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/03-canyon.png",
+      "sha256": "b802dec79c18d1fc27e412e76e27b4933da572e2ba4648da2b9108d63b9be66d",
+      "caption": "固定机位 A：阳照阶壁、崩落体和遮蔽的谷底。",
+      "route": "deep-approach:arr-desert",
+      "build": "d6996d5b9365b9e901b14b5a25f2355c5996eed03bed698c7bfa6e3912d2fac6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/04-contours.png",
+      "sha256": "e0e17ba13ae16431c06e5a95c5ce6c0b9f689fb2227e1969c47e082ae87e4a86",
+      "caption": "固定机位 B：同一真实网格的 500 m 等高线。",
+      "route": "deep-approach:arr-desert",
+      "build": "d6996d5b9365b9e901b14b5a25f2355c5996eed03bed698c7bfa6e3912d2fac6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/05-headwall.png",
+      "sha256": "621552dfc18a5bab54e1d517fc4a45847b5a8bd6e8e4aa081816ddec530d6fb1",
+      "caption": "沿主谷的反向侧壁与阶地，上方天空可作深度对照。",
+      "route": "deep-approach:arr-desert",
+      "build": "d6996d5b9365b9e901b14b5a25f2355c5996eed03bed698c7bfa6e3912d2fac6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/06-map.png",
+      "sha256": "9023ddc8821415fc0967f9113ebcee31f9afe5dc1bc703d67bf1ef7f6cb2ecf8",
+      "caption": "高轨测高：分支峡谷地形并非整球深色条纹。",
+      "route": "deep-approach:arr-desert",
+      "build": "d6996d5b9365b9e901b14b5a25f2355c5996eed03bed698c7bfa6e3912d2fac6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/07-reopen.png",
+      "sha256": "30ae5f1988da6e71ad96cc987b82263ec1ff02e46f81797ed9af193ec96b7d4f",
+      "caption": "重开仍为天然色；末段掠过上游崩塌地。",
+      "route": "deep-approach:arr-desert",
+      "build": "d6996d5b9365b9e901b14b5a25f2355c5996eed03bed698c7bfa6e3912d2fac6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/08-flight.png",
+      "sha256": "7de827de033fe47419fcfb3c900187623a0c870f5560576bb6650c81074f57de",
+      "caption": "退出巡飞后 W 推进：原生飞船和普通场景接管。",
+      "route": "deep-approach:arr-desert",
+      "build": "d6996d5b9365b9e901b14b5a25f2355c5996eed03bed698c7bfa6e3912d2fac6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "frames/09-auto.png",
+      "sha256": "0670624fedc2410516c0104c89e6933a9d816b0070929b444194f48a8df2f2dc",
+      "caption": "普通路线重入，无需先开启观测，天然色已开始绘制。",
+      "route": "deep-approach:arr-desert",
+      "build": "d6996d5b9365b9e901b14b5a25f2355c5996eed03bed698c7bfa6e3912d2fac6",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1280,
+        800
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "sheet.jpg",
+    "sha256": "a60d2e34d4834e78379e8ae9bb05e50580328d573ba156917b88698c31fcc380"
+  }
+}

@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require('playwright');const out=path.resolve(process.argv[2]),exe=process.argv[3];const raw=path.join(out,'frames');fs.mkdirSync(raw,{recursive:true});
 const file=path.join(out,'products/explore/atlas-explore.html'),route='deep-approach:arr-desert';
-const old=process.argv.includes('--old'),cold=process.argv.includes('--cold'),steps={},notes=[],issues=[];let page,browser;let cdp;
+const resume=process.argv.includes('--resume-focus'), old=process.argv.includes('--old'),cold=process.argv.includes('--cold'),steps={},notes=[],issues=[];let page,browser;let cdp;
 const server=http.createServer((req,res)=>{if(!req.url.startsWith('/explore/atlas-explore.html')){res.writeHead(404);return res.end();}res.setHeader('Content-Type','text/html; charset=utf-8');fs.createReadStream(file).pipe(res);});
 const stopServer=()=>new Promise(r=>server.close(r));
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));try{
@@ -41,7 +41,14 @@ const stopServer=()=>new Promise(r=>server.close(r));
    while(Date.now()-begin<210000){let st=await status();if(!st.dive)break;if(!st.readout?.visible)throw Error('Default terrain dropped');if(count===0||count===4||count===10)await frame('cold-'+String(count).padStart(2,'0'),'无第二次 G 的连续默认巡飞取帧 '+count);count++;await page.waitForTimeout(1100);}
    await state('coldEnd');on=false;await cdp.send('Page.stopScreencast');fs.writeFileSync(path.join(out,'cold-flight-log.json'),JSON.stringify({stamps,steps,frames:notes,elapsedMs:Date.now()-begin},null,2));assert(stamps.length>9);return;
  }
- await enter();let s=await state('entered');assert(s.dive && s.body==='arr-desert' && s.route===route && s.readout.mode===0);assert(s.readout.draws>0);assert.equal(s.focus,'explore-canvas');
+ let s;
+ if(resume){
+   const prev=JSON.parse(fs.readFileSync(path.join(out,'session-before-focus.json'),'utf8'));assert(prev.steps.afterFlight && prev.steps.reentered && prev.steps.escape && !prev.issues.length);
+   Object.assign(steps,prev.steps);notes.push(...prev.frames.filter(f=>!f.file.endsWith('09-auto.png')));
+   steps.resumeSession='Fresh real browser on same frozen bytes. First session observed immediate Esc before UI sync; this session rechecks full settled exit and neighbour; retakes 09-auto only.';
+   await enter();await ctl('launch').click();await waitRead(0);await exit();
+ }else{
+ await enter();s=await state('entered');assert(s.dive && s.body==='arr-desert' && s.route===route && s.readout.mode===0);assert(s.readout.draws>0);assert.equal(s.focus,'explore-canvas');
  await key('g');await waitRead(0);s=await state('opened');assert.equal(s.focus,'compare');
  for(const [n,code,cap] of [[2,'far','轨道首景：同一谷口与星环轮廓，地形已随抵近自动装载。'],[34,'fork','中距：主谷与支沟交汇，开阔台地和凹陷层次。'],[73,'scree','近掠：阳面阶壁和背光崩塌堆落入同一谷底。']]){
   await phase(n);await waitRead(0);await state(code);await frame(code,cap);if(old){
@@ -62,7 +69,8 @@ const stopServer=()=>new Promise(r=>server.close(r));
  await phase(85);await frame('07-reopen','重开仍为天然色；末段掠过上游崩塌地。');
  await exit();s=await state('takeover');assert.equal(s.focus,'explore-canvas');assert.equal(s.dive,false);
  const start=s.position;await page.keyboard.down('w');await page.waitForTimeout(2850);await page.keyboard.up('w');s=await state('afterFlight');assert(Math.hypot(...s.position.map((v,i)=>v-start[i]))>.03,'W did not move ship');await frame('08-flight','退出巡飞后 W 推进：原生飞船和普通场景接管。');
- await enter();await frame('09-auto','普通路线重入，无需先开启观测，天然色已开始绘制。');await ctl('launch').click();await waitRead(0);s=await state('reentered');assert.equal(s.readout.mode,0);await key('Escape');await page.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().wonderDiveActive);s=await state('escape');assert.equal(s.focus,'explore-canvas');
+ }
+ await enter();await frame('09-auto','普通路线重入，无需先开启观测，天然色已开始绘制。');await ctl('launch').click();await waitRead(0);s=await state('reentered');assert.equal(s.readout.mode,0);await key('Escape');await page.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().wonderDiveActive&&!document.querySelector('[data-native-flight]').dataset.route && document.activeElement.id==='explore-canvas');s=await state('escape');assert.equal(s.focus,'explore-canvas');
  const neighbor=await guide('arr-lava');await neighbor.click();await ctl('launch').waitFor({state:'visible'});await key('g');
  await page.waitForFunction(()=>{const d=document.querySelector('[data-native-flight]')?.dataset.rendererState;return d&&JSON.parse(d).id==='arr-lava';});s=await state('neighbor');assert.equal(s.readout.id,'arr-lava');assert.notEqual(s.route,route);
  await page.screenshot({path:path.join(out,'neighbor.png')});await exit();
