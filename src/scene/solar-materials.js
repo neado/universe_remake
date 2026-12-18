@@ -92,7 +92,7 @@ function ringPreview(mat) {
 function isImmediateLightObject(object, data) {
   if (!object) return true;
   if (object === data.sunGlint || object === data.sunTint || object === data.zodiacalDisk) return true;
-  if (object.userData?.sirius3NativeOrbit || object.userData?.eosNativeOrbit || object.name === 'sirius-3-native-rings') return true;
+  if (object.userData?.nativeTrueFormGlobe || object.userData?.sirius3NativeOrbit || object.userData?.eosNativeOrbit || object.name === 'sirius-3-native-rings') return true;
   if (object.isSprite || object.isLine || object.isLineSegments || object.isPoints) return true;
   return false;
 }
