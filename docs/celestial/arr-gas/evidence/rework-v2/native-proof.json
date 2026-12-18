@@ -1,0 +1,159 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-gas",
+  "sourceCommit": "c343fbe53b0694b52026976aa323a7e1f95117fd4792fddb6728d9556be81197",
+  "build": "37680020e3d05510054d1f1d82c4b1ef14759a527d09100df45e43ded54c57f0",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "9a2ee433727c85827a4875fa0baa0cd29639fd4b4be6f368c726c84dfd75418e"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "3bc5ab7041a1d300b38f819f6290596bfc272fd3c32c6c8cd062a2580434298a"
+    }
+  },
+  "routes": {
+    "deep-approach:arr-gas": {
+      "kind": "flight-scene",
+      "entry": "From Arrakis Explore use G navigation and select arr-gas; default deck reported on original 3D sphere before G. G opens controls without replacing sight.",
+      "exit": "Escape and visible return-to-flight button exit the real dive; W on return moved ship.",
+      "reset": "G while forecast 36 h closed controls and reset to 0 h, original sky still mounted, reopening also read 0 h.",
+      "neighbor": "G selected arr-toxic then returned via nav to arr-gas; HUD cleared on neighbor and default new material remounted on return.",
+      "focus": "Opening selects compare; Esc and return button restored focus to explore-canvas.",
+      "change": {
+        "channel": "main-renderer",
+        "action": "Fixed camera at 35%; switch signed tracer advection in actual globe and high cloud mesh, 0 to 36 simulated hours.",
+        "before": "0 h, equator 0°, ROI Y 90.32939",
+        "after": "36 h, equator +45.72°, ROI Y 89.68849, RGB8 MAE 27.24613"
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "83642640da2bd93167ad77266668bf33950ea217bf31ca4c2f8c748465f19f18"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/arrival.png",
+      "sha256": "33654c8f8fbd06876694ff92da01e769fbddc5e412efc70ab3fb0b53165dad7b",
+      "caption": "默认进场 · 未按 G 的沙暴云迹",
+      "route": "deep-approach:arr-gas",
+      "build": "37680020e3d05510054d1f1d82c4b1ef14759a527d09100df45e43ded54c57f0",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/12-a.png",
+      "sha256": "cfd36448c4cf547de1bddbf61d80f92e6e2a966195a2ccd34ec7423562e40496",
+      "caption": "12% 远景 · 风暴与环 · T+0",
+      "route": "deep-approach:arr-gas",
+      "build": "37680020e3d05510054d1f1d82c4b1ef14759a527d09100df45e43ded54c57f0",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/12-b.png",
+      "sha256": "f67d4605c94603b6ec7e295e1cf491717a211d5f754d4afd8536b024255ca63b",
+      "caption": "12% 远景 · 风暴与环 · T+36",
+      "route": "deep-approach:arr-gas",
+      "build": "37680020e3d05510054d1f1d82c4b1ef14759a527d09100df45e43ded54c57f0",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/35-a.png",
+      "sha256": "060c8cc44f287103f4d6c44ba49787d1eb9c71ef9d97f23f1389c3d775e6dcf7",
+      "caption": "35% 中景 · 涡肩与云带 · T+0",
+      "route": "deep-approach:arr-gas",
+      "build": "37680020e3d05510054d1f1d82c4b1ef14759a527d09100df45e43ded54c57f0",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/35-b.png",
+      "sha256": "7d1a0c6507e610d5b370a1abd981b783812ab83d7751c39232f942da29af2b54",
+      "caption": "35% 中景 · 涡肩与云带 · T+36",
+      "route": "deep-approach:arr-gas",
+      "build": "37680020e3d05510054d1f1d82c4b1ef14759a527d09100df45e43ded54c57f0",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/62-a.png",
+      "sha256": "c544a8f3d2437a94a1c1f67008d7ad566c25d3057ae4e7d2536e8fe3cf38991c",
+      "caption": "62% 近掠 · 分层细丝 · T+0",
+      "route": "deep-approach:arr-gas",
+      "build": "37680020e3d05510054d1f1d82c4b1ef14759a527d09100df45e43ded54c57f0",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/62-b.png",
+      "sha256": "1906916f59513733e24f3f1a0fb1a83f97a5eca317c9dc527c07b0fb7ed9e4d9",
+      "caption": "62% 近掠 · 分层细丝 · T+36",
+      "route": "deep-approach:arr-gas",
+      "build": "37680020e3d05510054d1f1d82c4b1ef14759a527d09100df45e43ded54c57f0",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/85-a.png",
+      "sha256": "eaac416fcf4cdd05a73497d3f0a0485a4e61ccb16961240d6445eb6200d16642",
+      "caption": "85% 出弯 · 下游流带 · T+0",
+      "route": "deep-approach:arr-gas",
+      "build": "37680020e3d05510054d1f1d82c4b1ef14759a527d09100df45e43ded54c57f0",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/85-b.png",
+      "sha256": "755c760b1e0ac5da7d6fafe00a6ef9646b7b3784a89f0866a66de44f44085525",
+      "caption": "85% 出弯 · 下游流带 · T+36",
+      "route": "deep-approach:arr-gas",
+      "build": "37680020e3d05510054d1f1d82c4b1ef14759a527d09100df45e43ded54c57f0",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "sheet.jpg",
+    "sha256": "e92d10cce31177f366f5897e542d50995bc20359b8e84b9f604d9bbfdc6b72ae"
+  }
+}
