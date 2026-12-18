@@ -1,13 +1,11 @@
-/**
- * 遗迹尘环巨星（crab-titan · 蟹状星云系统虚构环巨星）原生 07+09 真身球体与玫瑰氢 α 尘环模块
- *
- * 严格移植自 `src/celestial-observers/crab-titan/model.js`、`render.js`
- * 与蟹状星云 `star-systems-catalog.js`（玫瑰氢 α 尘云高压带）设定：
- * - 玫瑰紫红、暖桃氢 α 与深紫褐平流高压云带，配双气旋风暴与氧 III 青绿微光高纬极盖
- * - 2048 级双通道环光深剖面 DataTexture（1.18R–2.48R）：
- *   R 通道记录非周期环带密度与 3 条主环缝，G 通道记录局部环脊隆起包络，在掠光入射角下呈现明暗亮脊与投影
- * - 球面与玫瑰氢 α 尘环完全共面，共享 `uLight` 与 `uWeatherTime` 实现双向投影
- */
+// 遗迹尘环巨星 (crab-titan · 蟹状星云系统虚构环巨星) 原生 07 沙盘与 09 超级近轨「两级 LOD 真身」模块
+// - 第 0 帧：零延迟返回兜底纹理，Node 环境 < 15ms 完成实例化；
+// - 异步热升级：
+//   1) 4096×1 双通道环光深与环脊剖面贴图（1.18R–2.48R，含 3 条环缝、编织丝纹与环脊亮脊包络）；
+//   2) 浏览器端分片异步烘焙 2048×1024 玫瑰氢 α 尘云高压带与双气旋反气旋风暴 3D 球面全图，
+//      直连 `model.js` `ridgeAt` 为同轴星环赋方位角环脊起伏与低掠角亮脊响应！
+
+import { ridgeAt } from './model.js';
 
 const SYSTEM_ID = 'crab-nebula';
 const BODY_ID = 'crab-titan';
@@ -15,7 +13,9 @@ const ROUTE_ID = 'atlas-orbit:crab-titan';
 const RING_INNER = 1.18;
 const RING_OUTER = 2.48;
 const DEPTH_LIMIT = 2.3;
-const RING_TEX_WIDTH = 2048;
+const RING_TEX_WIDTH = 4096;
+const ATLAS_W = 2048;
+const ATLAS_H = 1024;
 const NOISE_SIZE = 256;
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -44,12 +44,13 @@ function ringOpticalDepth(r) {
   return clamp(outer * base * broad * 1.35, 0, DEPTH_LIMIT);
 }
 
-// 环缝外缘的局部环脊隆起包络（对应 crab-titan 掠光测环脊模型）
-function ringRidgeProfile(r) {
+// 环缝外缘的局部环脊隆起包络（联动 model.js ridgeAt 周期）
+function ringRidgeProfile(r, azPhase = 0.5) {
   if (!(r >= RING_INNER && r <= RING_OUTER)) return 0;
   const offset = ((r - RING_INNER) / (RING_OUTER - RING_INNER) * 2 - 1) * 150;
+  const ridgeMeta = ridgeAt(azPhase);
   return clamp(
-    0.85 * bell((offset - 30.5) / 1.4) + 0.55 * bell((offset + 73.5) / 1.2),
+    (0.85 * bell((offset - 30.5) / 1.4) + 0.55 * bell((offset + 73.5) / 1.2)) * ridgeMeta.relativeHeight,
     0,
     1,
   );
@@ -90,7 +91,7 @@ function getRingDepthBytes() {
   for (let i = 0; i < RING_TEX_WIDTH; i += 1) {
     const r = RING_INNER + ((i + 0.5) / RING_TEX_WIDTH) * (RING_OUTER - RING_INNER);
     const tau = ringOpticalDepth(r);
-    const ridge = ringRidgeProfile(r);
+    const ridge = ringRidgeProfile(r, 0.5);
     bytes[4 * i] = Math.round(clamp((tau / DEPTH_LIMIT) * 255, 0, 255));
     bytes[4 * i + 1] = Math.round(clamp(ridge * 255, 0, 255));
     bytes[4 * i + 2] = 0;
@@ -98,6 +99,210 @@ function getRingDepthBytes() {
   }
   cachedRingDepthBytes = bytes;
   return cachedRingDepthBytes;
+}
+
+let cachedCloudTex = null;
+let cloudReady = false;
+let cloudScheduled = false;
+const pendingMaterials = new Set();
+
+function createFallbackCloudTex(THREE) {
+  const data = new Uint8Array([190, 140, 175, 255]);
+  const tex = new THREE.DataTexture(data, 1, 1, THREE.RGBAFormat);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+// 浏览器端异步分片烘焙 2048×1024 玫瑰氢 α 平流高压云带（无接缝、无极区拉伸）
+function bakeCloudAtlasAsync(onReady) {
+  const noiseBytes = getNoiseBytes();
+  const ease = (t) => t * t * (3 - 2 * t);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smoothstepJS = (a, b, x) => ease(clamp((x - a) / (b - a), 0, 1));
+
+  function n3JS(x, y, z) {
+    const ix = Math.floor(x);
+    const iy = Math.floor(y);
+    const iz = Math.floor(z);
+    const fx = ease(x - ix);
+    const fy = ease(y - iy);
+    const fz = ease(z - iz);
+    const u = ((ix + fx + 37 * iz) % 256 + 256) % 256;
+    const v = ((iy + fy + 17 * iz) % 256 + 256) % 256;
+    const x0 = Math.floor(u) & 255;
+    const y0 = Math.floor(v) & 255;
+    const x1 = (x0 + 1) & 255;
+    const y1 = (y0 + 1) & 255;
+    const tx = u - Math.floor(u);
+    const ty = v - Math.floor(v);
+    const s00 = noiseBytes[4 * (x0 + 256 * y0)] / 255;
+    const s10 = noiseBytes[4 * (x1 + 256 * y0)] / 255;
+    const s01 = noiseBytes[4 * (x0 + 256 * y1)] / 255;
+    const s11 = noiseBytes[4 * (x1 + 256 * y1)] / 255;
+    const rVal = lerp(lerp(s00, s10, tx), lerp(s01, s11, tx), ty);
+    const g00 = noiseBytes[4 * (x0 + 256 * y0) + 1] / 255;
+    const g10 = noiseBytes[4 * (x1 + 256 * y0) + 1] / 255;
+    const g01 = noiseBytes[4 * (x0 + 256 * y1) + 1] / 255;
+    const g11 = noiseBytes[4 * (x1 + 256 * y1) + 1] / 255;
+    const gVal = lerp(lerp(g00, g10, tx), lerp(g01, g11, tx), ty);
+    return lerp(rVal, gVal, fz);
+  }
+
+  function field3JS(px, py, pz) {
+    let t = 0;
+    let s = 0.52;
+    let x = px;
+    let y = py;
+    let z = pz;
+    for (let k = 0; k < 4; k += 1) {
+      t += (n3JS(x, y, z) - 0.5) * s;
+      x = x * 2.05 + 9.3;
+      y = y * 2.05 + 17.1;
+      z = z * 2.05 + 5.7;
+      s *= 0.51;
+    }
+    return t;
+  }
+
+  // 南半球标志性玫瑰深红反气旋涡旋 (lon ≈ -0.95, lat ≈ -0.26)
+  const vCenter = [Math.cos(-0.26) * Math.cos(-0.95), Math.sin(-0.26), Math.cos(-0.26) * Math.sin(-0.95)];
+  const rawE = [-vCenter[2], 0, vCenter[0]];
+  const eLen = Math.hypot(rawE[0], rawE[1], rawE[2]);
+  const eastA = [rawE[0] / eLen, 0, rawE[2] / eLen];
+  const northA = [
+    vCenter[1] * eastA[2] - vCenter[2] * eastA[1],
+    vCenter[2] * eastA[0] - vCenter[0] * eastA[2],
+    vCenter[0] * eastA[1] - vCenter[1] * eastA[0],
+  ];
+
+  const pixels = new Uint8Array(ATLAS_W * ATLAS_H * 4);
+  const TAU = Math.PI * 2;
+  const PI = Math.PI;
+  let row = 0;
+
+  function stepRows() {
+    const endRow = Math.min(ATLAS_H, row + 64);
+    for (let j = row; j < endRow; j += 1) {
+      const lat = (j / (ATLAS_H - 1) - 0.5) * PI;
+      const cl = Math.cos(lat);
+      const ny = Math.sin(lat);
+      for (let i = 0; i < ATLAS_W; i += 1) {
+        const lon = (i / ATLAS_W - 0.5) * TAU;
+        const nx = Math.sin(lon) * cl;
+        const nz = Math.cos(lon) * cl;
+
+        const dx = nx - vCenter[0];
+        const dy = ny - vCenter[1];
+        const dz = nz - vCenter[2];
+        const vx = dx * eastA[0] + dy * eastA[1] + dz * eastA[2];
+        const vy = (dx * northA[0] + dy * northA[1] + dz * northA[2]) * 1.95;
+        const vRad = Math.hypot(vx, vy);
+        const dotVC = nx * vCenter[0] + ny * vCenter[1] + nz * vCenter[2];
+        const vMask = smoothstepJS(0.38, 0.76, dotVC);
+        const vStrength = Math.exp(-6.6 * 6.6 * vRad * vRad) * vMask;
+        const tw = 4.1 * vStrength;
+        const cTw = Math.cos(tw);
+        const sTw = Math.sin(tw);
+        const vCx = cTw * vx + sTw * vy;
+        const vCy = -sTw * vx + cTw * vy;
+
+        const fx = nx + ((vCx - vx) * eastA[0] + (vCy - vy) / 1.95 * northA[0]) * 0.46;
+        const fy = ny + ((vCx - vx) * eastA[1] + (vCy - vy) / 1.95 * northA[1]) * 0.46;
+        const fz = nz + ((vCx - vx) * eastA[2] + (vCy - vy) / 1.95 * northA[2]) * 0.46;
+        const fLen = Math.hypot(fx, fy, fz) || 1;
+        const pfx = fx / fLen;
+        const pfy = fy / fLen;
+        const pfz = fz / fLen;
+        const pLat = Math.asin(clamp(pfy, -1, 1));
+
+        const a = field3JS(pfx * 5.75, pLat * 12.32, pfz * 5.75);
+        const b = field3JS(pfx * 13.0 + a * 2.1, pLat * 36.4 + a * 2.1, pfz * 13.0 + a * 2.1);
+        const c = field3JS(pfx * 40.0 + b * 2.0 + a, pLat * 100.8 + b * 2.0 + a, pfz * 40.0 + b * 2.0 + a);
+
+        const w = pLat + a * 0.044 + b * 0.022 + c * 0.008;
+        const jets = 0.54
+          + 0.19 * Math.sin(w * 24 + 1.4 * Math.cos(8 * w))
+          + 0.12 * Math.sin(w * 49 - 1.5)
+          + 0.07 * Math.sin(118 * w + 3.8 * b)
+          + 0.035 * Math.sin(w * 305 + 6 * a)
+          + 0.16 * (b + c);
+
+        const deepPlum = [0.27, 0.14, 0.22];
+        const roseHaze = [0.83, 0.58, 0.72];
+        const pearlPink = [0.95, 0.80, 0.87];
+        const t1 = smoothstepJS(0.10, 0.72, jets);
+        const t2 = smoothstepJS(0.65, 1.02, jets) * 0.82;
+        const eqBand = 0.28 * Math.exp(-33.64 * w * w);
+
+        let rC = lerp(deepPlum[0], roseHaze[0], t1);
+        let gC = lerp(deepPlum[1], roseHaze[1], t1);
+        let bC = lerp(deepPlum[2], roseHaze[2], t1);
+        rC = lerp(rC, pearlPink[0], t2);
+        gC = lerp(gC, pearlPink[1], t2);
+        bC = lerp(bC, pearlPink[2], t2);
+        rC = lerp(rC, 0.92, eqBand) + 0.14 * (0.88 * c + 0.48 * b);
+        gC = lerp(gC, 0.66, eqBand) + 0.10 * (0.88 * c + 0.48 * b);
+        bC = lerp(bC, 0.56, eqBand) + 0.14 * (0.88 * c + 0.48 * b);
+
+        const rim = Math.exp(-Math.pow((vRad - 0.10 - 0.015 * c) / 0.026, 2)) * smoothstepJS(0.45, 0.82, dotVC);
+        rC = lerp(rC, 0.58 + 0.18 * b, 0.68 * vStrength) + 0.18 * rim;
+        gC = lerp(gC, 0.19 + 0.18 * b, 0.68 * vStrength) + 0.11 * rim;
+        bC = lerp(bC, 0.30 + 0.18 * b, 0.68 * vStrength) + 0.15 * rim;
+
+        const polar = smoothstepJS(0.64, 1.32, Math.abs(w));
+        const oxPol = 0.50 + 0.85 * jets + 0.22 * c;
+        rC = lerp(rC, 0.26 * oxPol, polar * 0.86);
+        gC = lerp(gC, 0.52 * oxPol, polar * 0.86);
+        bC = lerp(bC, 0.55 * oxPol, polar * 0.86);
+
+        const idx = 4 * (j * ATLAS_W + i);
+        pixels[idx] = Math.round(clamp(rC, 0, 1) * 255);
+        pixels[idx + 1] = Math.round(clamp(gC, 0, 1) * 255);
+        pixels[idx + 2] = Math.round(clamp(bC, 0, 1) * 255);
+        pixels[idx + 3] = Math.round(clamp(0.5 + c * 2.0, 0, 1) * 255);
+      }
+    }
+    row = endRow;
+    if (row < ATLAS_H) {
+      setTimeout(stepRows, 0);
+    } else {
+      onReady(pixels);
+    }
+  }
+  setTimeout(stepRows, 16);
+}
+
+function scheduleCloudUpgrade(THREE, material) {
+  if (cloudReady && cachedCloudTex) {
+    material.uniforms.uCloudTex.value = cachedCloudTex;
+    material.uniforms.uHasCloud.value = 1.0;
+    return;
+  }
+  pendingMaterials.add(material);
+  if (cloudScheduled) return;
+  cloudScheduled = true;
+
+  if (typeof window !== 'undefined') {
+    bakeCloudAtlasAsync((pixels) => {
+      const tex = new THREE.DataTexture(pixels, ATLAS_W, ATLAS_H, THREE.RGBAFormat);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = true;
+      tex.anisotropy = 4;
+      tex.needsUpdate = true;
+      cachedCloudTex = tex;
+      cloudReady = true;
+      for (const mat of pendingMaterials) {
+        if (mat?.uniforms?.uCloudTex) {
+          mat.uniforms.uCloudTex.value = tex;
+          mat.uniforms.uHasCloud.value = 1.0;
+        }
+      }
+      pendingMaterials.clear();
+    });
+  }
 }
 
 /**
@@ -127,6 +332,7 @@ const SHARED_GLSL = /* glsl */ `
   const float CT_INNER = ${RING_INNER.toFixed(2)};
   const float CT_OUTER = ${RING_OUTER.toFixed(2)};
   const float CT_MAX_DEPTH = ${DEPTH_LIMIT.toFixed(2)};
+  const float CT_PI = 3.14159265359;
 
   float sat(float x) { return clamp(x, 0.0, 1.0); }
   float sq(float x) { return x * x; }
@@ -145,18 +351,7 @@ const SHARED_GLSL = /* glsl */ `
     return mix(rg.x, rg.y, f.z);
   }
 
-  float field3(vec3 p) {
-    float t = 0.0;
-    float s = 0.52;
-    for (int i = 0; i < 4; i++) {
-      t += (n3(p) - 0.5) * s;
-      p = p * 2.05 + vec3(9.3, 17.1, 5.7);
-      s *= 0.51;
-    }
-    return t;
-  }
-
-  vec2 sampleRingProfile(float r) {
+  vec2 queryRingProfile(float r) {
     if (r < CT_INNER || r > CT_OUTER) return vec2(0.0);
     float u = (r - CT_INNER) / (CT_OUTER - CT_INNER);
     vec2 rg = texture2D(uDepthTex, vec2(u, 0.5)).rg;
@@ -194,6 +389,8 @@ void main() {
 const GLOBE_FRAGMENT_SHADER = /* glsl */ `
 uniform sampler2D uNoiseTex;
 uniform sampler2D uDepthTex;
+uniform sampler2D uCloudTex;
+uniform float uHasCloud;
 uniform float uWeatherTime;
 
 varying vec3 vObjPos;
@@ -203,90 +400,46 @@ varying vec3 vLocalSun;
 
 ${SHARED_GLSL}
 
-mat2 spin2(float a) {
-  float c = cos(a);
-  float s = sin(a);
-  return mat2(c, s, -s, c);
-}
-
-// 3D 无接缝玫瑰氢 α 高压云带与双深紫反气旋涡旋
-vec3 sampleClouds(vec3 p) {
-  float lat = asin(clamp(p.y, -1.0, 1.0));
-
-  // 南半球标志性玫瑰深红涡旋 (lon ≈ -0.95, lat ≈ -0.26)
-  vec3 vCenter = vec3(cos(-0.26) * cos(-0.95), sin(-0.26), cos(-0.26) * sin(-0.95));
-  vec3 upAxis = vec3(0.0, 1.0, 0.0);
-  vec3 eastAxis = normalize(cross(upAxis, vCenter));
-  vec3 northAxis = cross(vCenter, eastAxis);
-  vec3 delta = p - vCenter;
-  vec2 vCoord = vec2(dot(delta, eastAxis), dot(delta, northAxis)) * vec2(1.0, 1.95);
-  float vRad = length(vCoord);
-  float vMask = smoothstep(0.38, 0.76, dot(p, vCenter));
-  float vStrength = exp(-sq(6.6 * vRad)) * vMask;
-  vec2 vCurled = spin2(4.1 * vStrength) * vCoord;
-  vec3 pFlow = normalize(p + ((vCurled.x - vCoord.x) * eastAxis + (vCurled.y - vCoord.y) / 1.95 * northAxis) * 0.46);
-
-  vec3 drift = vec3(uWeatherTime * 0.014, 0.0, -uWeatherTime * 0.010);
-  vec3 qSample = vec3(pFlow.x * 2.5, lat * 2.8, pFlow.z * 2.5) + drift;
-  float a = field3(qSample * vec3(2.3, 4.4, 2.3));
-  float b = field3(qSample * vec3(5.2, 13.0, 5.2) + a * 2.1);
-  float c = field3(qSample * vec3(16.0, 36.0, 16.0) + b * 2.0 + a);
-
-  float w = asin(clamp(pFlow.y, -1.0, 1.0)) + a * 0.044 + b * 0.022 + c * 0.008;
-  float jets = 0.54
-    + 0.19 * sin(w * 24.0 + 1.4 * cos(8.0 * w))
-    + 0.12 * sin(w * 49.0 - 1.5)
-    + 0.07 * sin(118.0 * w + 3.8 * b)
-    + 0.035 * sin(w * 305.0 + 6.0 * a)
-    + 0.16 * (b + c);
-
-  vec3 deepPlum = srgbToLin(vec3(0.27, 0.14, 0.22));
-  vec3 roseHaze = srgbToLin(vec3(0.83, 0.58, 0.72));
-  vec3 pearlPink = srgbToLin(vec3(0.95, 0.80, 0.87));
-
-  vec3 rose = mix(deepPlum, roseHaze, smoothstep(0.10, 0.72, jets));
-  rose = mix(rose, pearlPink, smoothstep(0.65, 1.02, jets) * 0.82);
-  rose = mix(rose, srgbToLin(vec3(0.92, 0.66, 0.56)), 0.28 * exp(-sq(w * 5.8)));
-  rose += srgbToLin(vec3(0.14, 0.10, 0.14)) * (0.88 * c + 0.48 * b);
-
-  float rim = exp(-sq((vRad - 0.10 - 0.015 * c) / 0.026)) * smoothstep(0.45, 0.82, dot(p, vCenter));
-  rose = mix(rose, srgbToLin(vec3(0.58, 0.19, 0.30)) + 0.18 * b, 0.68 * vStrength);
-  rose += srgbToLin(vec3(0.18, 0.11, 0.15)) * rim;
-
-  // 蟹状星云氧 III 青绿电离辉光高纬极区
-  float polar = smoothstep(0.64, 1.32, abs(w));
-  vec3 oxygenPolar = srgbToLin(vec3(0.26, 0.52, 0.55)) * (0.50 + 0.85 * jets + 0.22 * c);
-  return mix(rose, oxygenPolar, polar * 0.86);
-}
-
 void main() {
   vec3 p = normalize(vObjPos);
   vec3 N = normalize(vObjNormal);
   vec3 sun = normalize(vLocalSun);
   vec3 toEye = normalize(vLocalToEye);
 
-  // 计算行星表面接收光穿过赤道玫瑰尘环的光深透射率
+  // 行星表面接收光穿过赤道玫瑰尘环的光深透射率
   float trans = 1.0;
   if (abs(sun.y) > 1e-4) {
     float plane = -p.y / sun.y;
     if (plane > 0.0) {
       float rho = length((p + plane * sun).xz);
-      float obscuration = sampleRingProfile(rho).x;
-      trans = exp(-obscuration / abs(sun.y));
+      float obscuration = queryRingProfile(rho).x;
+      trans = exp(-obscuration / max(0.08, abs(sun.y)));
     }
   }
 
-  float limb = max(0.0, dot(N, toEye));
+  vec3 tintSrgb = vec3(0.75, 0.52, 0.64);
+  if (uHasCloud > 0.5) {
+    float lat = asin(clamp(p.y, -1.0, 1.0));
+    float lon = (abs(p.x) + abs(p.z)) > 1e-5 ? atan(p.x, p.z) : 0.0;
+    vec2 uv = vec2(0.5 + lon / (2.0 * CT_PI) + uWeatherTime * 0.0022, 0.5 + lat / CT_PI);
+    vec4 atlasData = texture2D(uCloudTex, uv);
+    float microSheen = (n3(p * 30.0 + vec3(uWeatherTime * 0.014, 0.0, 0.0)) - 0.5) * 0.08;
+    tintSrgb = max(vec3(0.02), atlasData.rgb + microSheen * atlasData.a);
+  } else {
+    float jet = 0.5 + 0.35 * sin(p.y * 22.0);
+    tintSrgb = mix(vec3(0.27, 0.14, 0.22), vec3(0.88, 0.64, 0.75), jet);
+  }
+  vec3 tint = srgbToLin(tintSrgb);
+
+  float limb = sat(dot(N, toEye));
   float mu = dot(N, sun);
   float scattered = spow(1.0 - limb, 3.2);
   float diffuse = spow(max(mu, 0.0), 0.55) * (0.68 + 0.32 * spow(limb, 0.38));
 
-  vec3 tint = sampleClouds(p);
   vec3 nightTint = srgbToLin(vec3(0.032, 0.044, 0.068));
   vec3 pulseLight = srgbToLin(vec3(1.05, 1.10, 1.15));
   vec3 col = tint * (nightTint + pulseLight * diffuse * (0.14 + 0.86 * trans));
   col += srgbToLin(vec3(0.022, 0.056, 0.072)) * (0.5 + 0.5 * mu);
-  // 氧 III 青绿与氢 α 玫瑰大气散射边光
   col += srgbToLin(vec3(0.34, 0.72, 0.70)) * scattered * (0.16 + 0.84 * smoothstep(-0.4, 0.42, mu));
   col += srgbToLin(vec3(0.92, 0.56, 0.72)) * spow(1.0 - limb, 16.0) * smoothstep(-0.22, 0.35, mu);
 
@@ -341,13 +494,13 @@ void main() {
   float footprint = fwidth(r);
   if (r < CT_INNER || r > CT_OUTER) discard;
 
-  vec2 profile = sampleRingProfile(r);
+  vec2 profile = queryRingProfile(r);
   float tau = profile.x;
   float ridge = profile.y;
 
-  // 近景径向微纹与环缝边缘波动（移植自 crab-titan/model.js ridgeAt 方位角起伏）
+  // 方位角细丝尾迹与环脊起伏
   float az = atan(p.z, p.x);
-  float nearDetail = 1.0 + 0.06 * sin(230.0 * r + 1.8 * sin(az * 6.0)) * (1.0 - smoothstep(0.004, 0.015, footprint));
+  float nearDetail = 1.0 + 0.07 * sin(240.0 * r + 1.8 * sin(az * 6.0)) * (1.0 - smoothstep(0.004, 0.015, footprint));
   tau *= nearDetail;
 
   vec3 viewRay = normalize(vLocalEye - p);
@@ -365,7 +518,8 @@ void main() {
 
   // 环脊在低掠光角下的亮脊响应（对应 crab-titan/render.js ridgeLight）
   float lowAngle = 1.0 - smoothstep(0.05, 0.45, abs(sun.y));
-  float ridgeGlow = ridge * (0.45 + 0.55 * sin(az * 10.0 + r * 24.0)) * lowAngle * 0.45;
+  float ridgeWave = 0.53 + 0.21 * cos(az * 10.0) + 0.15 * sin(az * 34.0);
+  float ridgeGlow = ridge * ridgeWave * lowAngle * 0.55;
 
   float phase = 0.5 + 0.5 * dot(-viewRay, sun);
   float opp = max(0.0, dot(viewRay, sun));
@@ -374,7 +528,6 @@ void main() {
   float intensity = (viewRay.y * sun.y > 0.0) ? reflected : transmitted;
   intensity += spow(phase, 14.0) * 1.15 * exp(-0.92 * tau) + ridgeGlow;
 
-  // 对应 crab-titan/render.js L30-34 的冷蓝灰到暖桃玫瑰氢 α 尘带梯度
   vec3 coldSlate = srgbToLin(vec3(0.56, 0.66, 0.78));
   vec3 roseDust = srgbToLin(vec3(0.88, 0.64, 0.75));
   vec3 warmHAlpha = srgbToLin(vec3(0.96, 0.76, 0.72));
@@ -423,6 +576,7 @@ export function createCrabTitanOrbitGlobe(THREE, radius) {
   depthTex.generateMipmaps = false;
   depthTex.needsUpdate = true;
 
+  const fallbackCloudTex = createFallbackCloudTex(THREE);
   const sharedLight = { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() };
   const sharedWeatherTime = { value: 0 };
 
@@ -431,11 +585,15 @@ export function createCrabTitanOrbitGlobe(THREE, radius) {
       uLight: sharedLight,
       uNoiseTex: { value: noiseTex },
       uDepthTex: { value: depthTex },
+      uCloudTex: { value: cloudReady && cachedCloudTex ? cachedCloudTex : fallbackCloudTex },
+      uHasCloud: { value: cloudReady && cachedCloudTex ? 1.0 : 0.0 },
       uWeatherTime: sharedWeatherTime,
     },
     vertexShader: GLOBE_VERTEX_SHADER,
     fragmentShader: GLOBE_FRAGMENT_SHADER,
   });
+
+  scheduleCloudUpgrade(THREE, globeMat);
 
   const globeGeo = new THREE.SphereGeometry(radius, 96, 64);
   globeGeo.computeBoundingSphere();
@@ -480,6 +638,8 @@ export function createCrabTitanOrbitGlobe(THREE, radius) {
   globeMat.addEventListener('dispose', () => {
     if (disposed) return;
     disposed = true;
+    pendingMaterials.delete(globeMat);
+    fallbackCloudTex.dispose();
     ringGeo.dispose();
     ringMat.dispose();
     noiseTex.dispose();

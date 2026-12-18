@@ -1,49 +1,369 @@
 /**
- * Carina c（carina-c · 船底座峡谷红沙星）原生 07+09 真身球体模块
+ * 船底座 c（Carina c）轨行主星原装精雕球体（Wave 2 2K 旗舰管线）。
  *
- * 严格移植自 `src/celestial-observers/carina-c/model.js`（`sampleCarinaC` 峡谷、台地、岩层与暗沙海）
- * 与 `star-systems-catalog.js`（#c97b52 氧化铁风暴厚大气、240 °C）设定：
- * - 蜿蜒展宽的赤道主大峡谷（含局部分支、崖壁台地及水平沉积岩层露头）
- * - 低反照率黑红玄武暗沙海（Dark Sand Sea）与平行风成沙丘波脊
- * - B2IV 蓝白亚巨星照耀下的赤红氧化铁沙尘大气散射与缓慢流动尘羽
+ * 原生底座：
+ *   - 复用 `carina-c/model.js` 导出的 `sampleCarinaC(x, y)`，生成赤道大峡谷、
+ *     阶梯崖壁、沙尘冲积层与铁锈赤岩纹理；
+ *   - 两级 LOD：首帧零阻塞 1×1 回退 DataTexture；浏览器端异步分片烘焙 2048×1024
+ *     球面三平面混合（Triplanar）图集，彻底消除正交盘面的极区与接缝拉伸；
+ *   - 片元端执行切线空间中心差分法线计算 + 10 步高度场自阴影射线步进 +
+ *     B2IV 蓝白主星照度与低空扬尘微光。
+ *
+ * 对外契约：
+ *   - isCarinaCOrbit(target, state)
+ *   - createCarinaCOrbitGlobe(THREE, radius)
+ *   - mesh.name = 'carina-c-native-globe'
+ *   - mesh.userData = { carinaCNativeOrbit: true, nativeTrueFormGlobe: true }
  */
+
+import { sampleCarinaC } from './model.js';
 
 const SYSTEM_ID = 'carina';
 const BODY_ID = 'carina-c';
 const ROUTE_ID = 'atlas-orbit:carina-c';
+
+const ATLAS_WIDTH = 2048;
+const ATLAS_HEIGHT = 1024;
+const BAKE_ROWS_PER_SLICE = 64;
 const NOISE_SIZE = 256;
 
-function createRng(seed = 0xc97b52) {
+const PI = Math.PI;
+const TAU = PI * 2;
+
+let cachedAtlas = null;
+let atlasBakeStarted = false;
+let cachedNoiseTex = null;
+const pendingMaterials = new Set();
+
+function clamp01(v) {
+  return v < 0 ? 0 : (v > 1 ? 1 : v);
+}
+
+function mirrorFold01(t) {
+  const f = t - Math.floor(t);
+  return 1 - Math.abs(2 * f - 1);
+}
+
+function createHash(seed) {
   let s = seed >>> 0;
   return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
 
-let cachedNoiseBytes = null;
-/** 生成严格满足 IQ 3D 噪声切片 (37, 17) 对齐偏移的 256×256 RGBA 查找表 */
-function getNoiseBytes() {
-  if (cachedNoiseBytes) return cachedNoiseBytes;
-  const rand = createRng(0xc97b52);
-  const bytes = new Uint8Array(NOISE_SIZE * NOISE_SIZE * 4);
-  for (let i = 0; i < bytes.length; i += 4) {
-    bytes[i] = Math.floor(rand() * 256);
-    bytes[i + 2] = Math.floor(rand() * 256);
-    bytes[i + 3] = 255;
+function getAlignedNoiseTexture(THREE) {
+  if (cachedNoiseTex) return cachedNoiseTex;
+  const rng = createHash(0x43617263); // 'Carc'
+  const base = new Uint8Array(NOISE_SIZE * NOISE_SIZE);
+  for (let i = 0; i < base.length; i++) {
+    base[i] = Math.floor(rng() * 256);
   }
-  for (let i = 0; i < NOISE_SIZE * NOISE_SIZE; i += 1) {
-    const x = (i + 37) & 255;
-    const y = ((i >> 8) + 17) & 255;
-    bytes[4 * i + 1] = bytes[4 * (x + 256 * y)];
+  const rgba = new Uint8Array(NOISE_SIZE * NOISE_SIZE * 4);
+  for (let y = 0; y < NOISE_SIZE; y++) {
+    for (let x = 0; x < NOISE_SIZE; x++) {
+      const idx = y * NOISE_SIZE + x;
+      const sx = (x - 37 + NOISE_SIZE) & 255;
+      const sy = (y - 17 + NOISE_SIZE) & 255;
+      const idxG = sy * NOISE_SIZE + sx;
+      const o = idx * 4;
+      rgba[o] = base[idx];
+      rgba[o + 1] = base[idxG];
+      rgba[o + 2] = base[(idx + 97) & 65535];
+      rgba[o + 3] = 255;
+    }
   }
-  cachedNoiseBytes = bytes;
-  return cachedNoiseBytes;
+  const tex = new THREE.DataTexture(rgba, NOISE_SIZE, NOISE_SIZE, THREE.RGBAFormat);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.magFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.generateMipmaps = true;
+  tex.needsUpdate = true;
+  cachedNoiseTex = tex;
+  return tex;
 }
 
 /**
- * 判断当前 07/09 目标是否为船底座蓝巨星系峡谷红沙星 Carina c（carina-c）。
+ * 在单位球面法向量 (nx, ny, nz) 上以三平面无接缝方式采样 `sampleCarinaC`。
+ * 主体赤道通道沿 (lon -> u, lat -> v) 保持大峡谷与阶梯露头的全局叙事，
+ * 在高纬与极区平滑过渡到 X/Z 顶盖三平面投影，避免正交极区拉伸与 0/2PI 接缝。
  */
+function sampleSphericalCarinaC(nx, ny, nz) {
+  const ax = Math.abs(nx);
+  const ay = Math.abs(ny);
+  const az = Math.abs(nz);
+
+  // 赤道带沿经线展开，使用镜像周期消除经线 0/2PI 接缝
+  const lon = Math.atan2(nx, nz);
+  const uLon = mirrorFold01(lon / TAU + 0.5);
+  const vLat = clamp01(0.5 + Math.asin(Math.max(-1, Math.min(1, ny))) / PI);
+  const eq = sampleCarinaC(uLon, vLat);
+
+  // Y 极盖投影（解决南北极点退化拉伸）
+  const px = clamp01(0.5 + nx * 0.42 + (nz >= 0 ? 0.04 : -0.04));
+  const pz = clamp01(0.5 + nz * 0.42);
+  const pole = sampleCarinaC(px, pz);
+
+  // 侧向 X/Z 三平面辅助采样以强化陡崖层理
+  const sideU = mirrorFold01(nx * 0.5 + nz * 0.5 + 0.5);
+  const sideV = clamp01(0.5 + ny * 0.48);
+  const side = sampleCarinaC(sideU, sideV);
+
+  const poleBlend = Math.pow(clamp01((ay - 0.62) / 0.32), 2.0);
+  const sideWeight = 0.28 * (1.0 - poleBlend) * Math.pow(clamp01(Math.max(ax, az)), 1.5);
+  const eqWeight = (1.0 - poleBlend) * (1.0 - sideWeight);
+
+  return {
+    z: eq.z * eqWeight + side.z * sideWeight + pole.z * poleBlend,
+    reflectance: eq.reflectance * eqWeight + side.reflectance * sideWeight + pole.reflectance * poleBlend,
+    sand: eq.sand * eqWeight + side.sand * sideWeight + pole.sand * poleBlend,
+    gorge: eq.gorge * eqWeight + side.gorge * sideWeight + pole.gorge * poleBlend,
+    centre: eq.centre * eqWeight + side.centre * sideWeight + pole.centre * poleBlend,
+  };
+}
+
+function scheduleCarinaCAtlasBake(THREE) {
+  if (cachedAtlas || atlasBakeStarted) return;
+  if (typeof window === 'undefined') return;
+  atlasBakeStarted = true;
+
+  const data = new Uint8Array(ATLAS_WIDTH * ATLAS_HEIGHT * 4);
+  let row = 0;
+
+  const finishBake = () => {
+    const tex = new THREE.DataTexture(data, ATLAS_WIDTH, ATLAS_HEIGHT, THREE.RGBAFormat);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.ClampToEdgeWrapping;
+    tex.magFilter = THREE.LinearFilter;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.generateMipmaps = true;
+    tex.anisotropy = 4;
+    tex.needsUpdate = true;
+    cachedAtlas = tex;
+    for (const mat of pendingMaterials) {
+      if (mat?.uniforms) {
+        mat.uniforms.uAtlas.value = tex;
+        mat.uniforms.uHasAtlas.value = 1.0;
+        mat.needsUpdate = true;
+      }
+    }
+    pendingMaterials.clear();
+  };
+
+  const stepBake = () => {
+    const endRow = Math.min(row + BAKE_ROWS_PER_SLICE, ATLAS_HEIGHT);
+    for (let j = row; j < endRow; j++) {
+      const lat = (j / (ATLAS_HEIGHT - 1) - 0.5) * PI;
+      const cosLat = Math.cos(lat);
+      const sinLat = Math.sin(lat);
+      for (let i = 0; i < ATLAS_WIDTH; i++) {
+        const lon = (i / ATLAS_WIDTH - 0.5) * TAU;
+        const nx = cosLat * Math.sin(lon);
+        const ny = sinLat;
+        const nz = cosLat * Math.cos(lon);
+        const s = sampleSphericalCarinaC(nx, ny, nz);
+
+        const o = (j * ATLAS_WIDTH + i) * 4;
+        // R: 归一化高程 z（[0..1] 映射到 [0..255]，用于切线差分法线与 10 步阴影射线）
+        data[o] = Math.round(clamp01((s.z + 0.35) / 1.45) * 255);
+        // G: 岩石反照率系数 reflectance（原版 22+264*v 色盘输入）
+        data[o + 1] = Math.round(clamp01(s.reflectance / 1.05) * 255);
+        // B: 沙尘沉积 sand
+        data[o + 2] = Math.round(clamp01(s.sand) * 255);
+        // A: 峡谷深度 gorge 与谷底中心标记混合
+        data[o + 3] = Math.round(clamp01(s.gorge * 0.78 + s.centre * 0.22) * 255);
+      }
+    }
+    row = endRow;
+    if (row < ATLAS_HEIGHT) {
+      setTimeout(stepBake, 0);
+    } else {
+      finishBake();
+    }
+  };
+
+  setTimeout(stepBake, 16);
+}
+
+function createFallbackAtlas(THREE) {
+  // 默认铁锈赤岩低频色，首帧立即可渲染
+  const px = new Uint8Array([140, 118, 92, 52]);
+  const tex = new THREE.DataTexture(px, 1, 1, THREE.RGBAFormat);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.magFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearFilter;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+const VERTEX_SHADER = /* glsl */ `
+varying vec3 vLocalPos;
+varying vec3 vLocalNormal;
+varying vec3 vLocalSun;
+varying vec3 vViewDir;
+
+uniform vec3 uLight;
+
+void main() {
+  vLocalPos = position;
+  vLocalNormal = normalize(normal);
+  mat3 invModel = transpose(mat3(modelMatrix));
+  vLocalSun = normalize(invModel * normalize(uLight));
+  vec4 worldPos = modelMatrix * vec4(position, 1.0);
+  vViewDir = normalize(invModel * (cameraPosition - worldPos.xyz));
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}
+`;
+
+const FRAGMENT_SHADER = /* glsl */ `
+#define PI 3.14159265359
+#define TAU 6.28318530718
+
+varying vec3 vLocalPos;
+varying vec3 vLocalNormal;
+varying vec3 vLocalSun;
+varying vec3 vViewDir;
+
+uniform sampler2D uAtlas;
+uniform sampler2D uNoiseTex;
+uniform float uHasAtlas;
+uniform float uWeatherTime;
+
+float sq(float x) {
+  return x * x;
+}
+
+float spow(float x, float e) {
+  return pow(max(x, 1e-5), e);
+}
+
+vec3 srgbToLin(vec3 c) {
+  return vec3(spow(c.x, 2.2), spow(c.y, 2.2), spow(c.z, 2.2));
+}
+
+vec2 dirToEquirect(vec3 n) {
+  float lon = (abs(n.x) + abs(n.z)) > 1e-5 ? atan(n.x, n.z) : 0.0;
+  float lat = asin(clamp(n.y, -1.0, 1.0));
+  return vec2(0.5 + lon / TAU, 0.5 + lat / PI);
+}
+
+float noise3D(vec3 p) {
+  vec3 i = floor(p);
+  vec3 f = p - i;
+  vec3 u = f * f * (3.0 - 2.0 * f);
+  vec2 uv = (i.xy + vec2(37.0, 17.0) * i.z + u.xy + 0.5) / 256.0;
+  vec2 rg = texture2D(uNoiseTex, uv).rg;
+  return mix(rg.y, rg.x, u.z);
+}
+
+vec4 fetchSurface(vec3 dir) {
+  if (uHasAtlas > 0.5) {
+    return texture2D(uAtlas, dirToEquirect(dir));
+  }
+  float warp = noise3D(dir * 3.4) * 0.42;
+  float band = clamp(1.0 - abs(dir.y + warp * 0.35) * 3.2, 0.0, 1.0);
+  float rock = 0.42 + 0.25 * noise3D(dir * 8.0) + 0.14 * noise3D(dir * 20.0);
+  float zVal = clamp(rock - band * 0.38, 0.05, 0.96);
+  float sandVal = clamp(0.28 + 0.45 * band, 0.0, 1.0);
+  return vec4(zVal, clamp(rock, 0.15, 0.95), sandVal, band * 0.85);
+}
+
+void main() {
+  vec3 N = normalize(vLocalNormal);
+  vec3 L = normalize(vLocalSun);
+  vec3 V = normalize(vViewDir);
+
+  // 球面切线基（极区回退到稳定备用轴）
+  vec3 upAxis = abs(N.y) < 0.96 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+  vec3 T = normalize(cross(upAxis, N));
+  vec3 B = normalize(cross(N, T));
+
+  vec4 dataC = fetchSurface(N);
+  float hC = dataC.r;
+
+  // 中心差分法线，严格夹紧防止锯齿
+  float eps = 0.0022;
+  float hE = fetchSurface(normalize(N + T * eps)).r;
+  float hW = fetchSurface(normalize(N - T * eps)).r;
+  float hN = fetchSurface(normalize(N + B * eps)).r;
+  float hS = fetchSurface(normalize(N - B * eps)).r;
+
+  float micro = (noise3D(N * 28.0) - 0.5) * 0.08;
+  float dE = clamp((hE - hW) * 16.0 + micro, -0.85, 0.85);
+  float dN = clamp((hN - hS) * 16.0 - micro * 0.7, -0.85, 0.85);
+  vec3 bumpN = normalize(N - T * dE - B * dN);
+
+  // 10 步高度场自阴影射线步进（沿着局部太阳向量切线投影推进）
+  float cosSun = dot(N, L);
+  float shadowFactor = 1.0;
+  if (cosSun > -0.05) {
+    vec3 rayStepDir = normalize(L - N * min(cosSun, 0.98) + N * 0.0001);
+    float tanSlope = max(cosSun, 0.04) / max(length(L - N * cosSun), 0.18);
+    float marchStep = 0.0032;
+    float occ = 0.0;
+    for (int k = 1; k <= 10; k++) {
+      float fk = float(k);
+      vec3 probeDir = normalize(N + rayStepDir * (fk * marchStep));
+      float hProbe = fetchSurface(probeDir).r;
+      float rayHeight = hC + fk * marchStep * tanSlope * 1.15;
+      float delta = (hProbe - rayHeight) * 5.2;
+      occ = max(occ, clamp(delta, 0.0, 1.0));
+    }
+    shadowFactor = 1.0 - occ * 0.76;
+  }
+
+  // 复刻 carina-c/model.js 原生铁锈赤岩与硅酸盐沙尘色盘
+  float v = clamp(dataC.g * 1.05, 0.04, 1.0);
+  float sand = dataC.b;
+  float gorge = dataC.a;
+
+  float sR = clamp((22.0 + 264.0 * v) / 255.0, 0.0, 1.0);
+  float sG = clamp((18.0 + 163.0 * v + 13.0 * sand) / 255.0, 0.0, 1.0);
+  float sB = clamp((18.0 + 90.0 * v + 13.0 * sand) / 255.0, 0.0, 1.0);
+  vec3 albedo = srgbToLin(vec3(sR, sG, sB));
+
+  // 峡谷深槽偏冷暗铁矿色调，山脊受砂砾增亮
+  vec3 mineralTint = srgbToLin(vec3(0.18, 0.10, 0.09));
+  albedo = mix(albedo, mineralTint, gorge * 0.42);
+  albedo *= 0.92 + 0.16 * noise3D(N * 24.0);
+
+  // B2IV 蓝白主星照度与半阴影散射
+  float ndlMacro = clamp(dot(N, L), 0.0, 1.0);
+  float ndlBump = clamp(dot(bumpN, L), 0.0, 1.0);
+  float diffuse = mix(ndlMacro, ndlBump, 0.78) * shadowFactor;
+
+  vec3 starColor = srgbToLin(vec3(0.76, 0.88, 1.0));
+  vec3 rockShade = albedo * (starColor * diffuse * 1.38 + srgbToLin(vec3(0.035, 0.025, 0.028)));
+
+  // 低空风蚀赤尘缕（随 uWeatherTime 缓慢顺纬向漂移）
+  vec3 windPos = vec3(
+    N.x * cos(uWeatherTime * 0.04) - N.z * sin(uWeatherTime * 0.04),
+    N.y,
+    N.x * sin(uWeatherTime * 0.04) + N.z * cos(uWeatherTime * 0.04)
+  );
+  float dustWisp = noise3D(windPos * vec3(4.5, 9.0, 4.5) + vec3(uWeatherTime * 0.02, 0.0, 0.0));
+  float canyonTrap = clamp(gorge * 0.75 + sand * 0.45, 0.0, 1.0);
+  float dustAlpha = clamp((dustWisp - 0.42) * 0.95 * canyonTrap, 0.0, 0.42);
+  vec3 dustCol = srgbToLin(vec3(0.84, 0.48, 0.30)) * (0.14 + 1.05 * ndlMacro);
+  vec3 col = mix(rockShade, dustCol, dustAlpha);
+
+  // B2IV 微弱稀薄电离层边界散射
+  float ndv = clamp(dot(N, V), 0.0, 1.0);
+  float fresnel = spow(1.0 - ndv, 3.6);
+  float rimLit = clamp(dot(N, L) * 0.68 + 0.36, 0.0, 1.0);
+  vec3 rimCol = srgbToLin(vec3(0.55, 0.74, 0.98)) * fresnel * rimLit * 0.42;
+  col += rimCol;
+
+  gl_FragColor = vec4(col, 1.0);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}
+`;
+
 export function isCarinaCOrbit(target, state) {
   const body = target?.body ?? target;
   const sys = state?.systemSpec;
@@ -64,258 +384,45 @@ export function isCarinaCOrbit(target, state) {
   );
 }
 
-const VERTEX_SHADER = /* glsl */ `
-uniform vec3 uLight;
-varying vec3 vObjPos;
-varying vec3 vObjNormal;
-varying vec3 vLocalToEye;
-varying vec3 vLocalSun;
-
-void main() {
-  vObjPos = normalize(position);
-  vObjNormal = normalize(normal);
-
-  vec3 axisX = normalize(modelMatrix[0].xyz);
-  vec3 axisY = normalize(modelMatrix[1].xyz);
-  vec3 axisZ = normalize(modelMatrix[2].xyz);
-
-  vec4 worldPos = modelMatrix * vec4(position, 1.0);
-  vec3 toEye = cameraPosition - worldPos.xyz;
-  vLocalToEye = vec3(dot(toEye, axisX), dot(toEye, axisY), dot(toEye, axisZ));
-
-  float lLen = length(uLight);
-  vec3 lightW = lLen > 1e-6 ? uLight / lLen : normalize(vec3(-0.68, 0.48, 0.55));
-  vLocalSun = normalize(vec3(dot(lightW, axisX), dot(lightW, axisY), dot(lightW, axisZ)));
-
-  gl_Position = projectionMatrix * viewMatrix * worldPos;
-}
-`;
-
-const FRAGMENT_SHADER = /* glsl */ `
-uniform sampler2D uNoiseTex;
-uniform float uWeatherTime;
-
-varying vec3 vObjPos;
-varying vec3 vObjNormal;
-varying vec3 vLocalToEye;
-varying vec3 vLocalSun;
-
-float sat(float x) { return clamp(x, 0.0, 1.0); }
-float sq(float x) { return x * x; }
-float spow(float x, float e) { return pow(max(x, 1e-5), e); }
-
-vec3 srgbToLin(vec3 c) {
-  return c * (c * (c * 0.305306011 + 0.682171111) + 0.012522878);
-}
-
-float n3(vec3 p) {
-  vec3 i = floor(p);
-  vec3 f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  vec2 uv = i.xy + f.xy + vec2(37.0, 17.0) * i.z;
-  vec2 rg = texture2D(uNoiseTex, (uv + 0.5) / 256.0).rg;
-  return mix(rg.x, rg.y, f.z);
-}
-
-float fbm3(vec3 p) {
-  float s = 0.0;
-  float a = 0.50;
-  for (int i = 0; i < 4; i++) {
-    s += (n3(p) - 0.5) * a;
-    p = p * 2.06 + vec3(11.3, 6.9, 15.7);
-    a *= 0.51;
-  }
-  return s;
-}
-
-vec3 dirFromLonLat(float lon, float lat) {
-  float cl = cos(lat);
-  return vec3(cl * cos(lon), sin(lat), cl * sin(lon));
-}
-
-// 评估大峡谷弧段：沿给定法面展开，局部展宽且含峡壁台地 bench（移植自 carina-c/model.js L33-45）
-vec2 evalCanyonArc(vec3 p, vec3 planeN, vec3 centerDir, float arcSpan, float broad, float rock) {
-  float arcDot = dot(p, centerDir);
-  float spanMask = smoothstep(cos(arcSpan), cos(arcSpan * 0.65), arcDot);
-  if (spanMask <= 0.001) return vec2(0.0);
-
-  vec3 refUp = abs(planeN.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
-  vec3 t1 = normalize(cross(refUp, planeN));
-  vec3 t2 = cross(planeN, t1);
-  float arc = atan(dot(p, t2), dot(p, t1));
-
-  float centre = 0.072 * sin(3.0 * arc + 0.6) + 0.021 * sin(7.0 * arc);
-  float ribs = sin(19.0 * arc + 2.4 * broad);
-  float skew = 0.012 * ribs + 0.018 * rock;
-  float dist = abs(dot(p, planeN) - centre + skew);
-
-  float broadening = smoothstep(-0.3, 0.7, sin(arc * 1.3 + 0.4));
-  float extent = 0.058 + 0.072 * broadening + 0.011 * sin(5.0 * arc);
-  float gorge = (1.0 - smoothstep(0.31, 1.04, dist / extent)) * spanMask;
-
-  // 峡谷旁侧台地阶梯（bench）
-  float bench = (1.0 - smoothstep(0.03, 0.062, abs(dot(p, planeN) - centre + 0.048)))
-    * smoothstep(0.48, 0.86, gorge) * smoothstep(0.1, 0.5, broadening);
-  return vec2(gorge, bench);
-}
-
-// 宏观峡谷、台地、红砂高原与玄武暗沙海（遵循铁律 4：绝不把 freq > 50 细沙噪点入高度场）
-vec4 sampleMacroTerrain(vec3 p) {
-  float broad = fbm3(p * 3.1 + vec3(2.8, 1.4, 0.7));
-  float rock = fbm3(p * 8.6 + vec3(broad * 1.5));
-
-  float plateau = 0.52 + 0.16 * broad + 0.08 * rock;
-  vec2 c1 = evalCanyonArc(p, normalize(vec3(0.22, 0.94, 0.25)), dirFromLonLat(0.55, 0.08), 1.45, broad, rock);
-  vec2 c2 = evalCanyonArc(p, normalize(vec3(-0.48, 0.76, -0.44)), dirFromLonLat(-1.95, -0.18), 1.10, broad, rock);
-  float gorge = max(c1.x, c2.x * 0.85);
-  float bench = max(c1.y, c2.y * 0.85);
-
-  float floorH = 0.08 * rock;
-  float h = plateau - (0.36 - floorH) * gorge + 0.095 * bench;
-
-  // 两处大面积低反照率玄武暗沙海（对应 model.js L46-47 sand）
-  vec3 sandCenterA = dirFromLonLat(0.95, -0.32);
-  vec3 sandCenterB = dirFromLonLat(-1.55, 0.26);
-  float dSandA = length(p - sandCenterA) / 0.42 + 0.24 * rock;
-  float dSandB = length(p - sandCenterB) / 0.34 + 0.22 * rock;
-  float sand = max(1.0 - smoothstep(0.49, 1.14, dSandA), 1.0 - smoothstep(0.49, 1.14, dSandB));
-  sand *= (1.0 - gorge * 0.72);
-
-  // 高原古撞击坑
-  for (int i = 0; i < 2; i++) {
-    float sc = i == 0 ? 6.8 : 15.0;
-    float wt = i == 0 ? 0.095 : 0.045;
-    vec3 gp = p * sc;
-    vec3 cell = floor(gp);
-    vec3 cf = fract(gp);
-    float rv = fract(sin(dot(cell, vec3(127.1, 311.7, 74.7))) * 43758.5453);
-    if (rv > 0.50) {
-      vec3 off = vec3(fract(rv * 13.9), fract(rv * 37.3), fract(rv * 89.7)) * 0.46 + 0.27;
-      float u = length(cf - off) / (0.16 + 0.11 * fract(rv * 21.1));
-      if (u < 1.35) {
-        float bowl = 1.0 - smoothstep(0.55, 0.96, u);
-        float rim = exp(-sq((u - 0.96) * 8.0));
-        h += (1.0 - gorge) * (1.0 - sand * 0.8) * wt * (0.22 * rim - 0.34 * bowl);
-      }
-    }
-  }
-
-  return vec4(h, gorge, sand, rock);
-}
-
-void main() {
-  vec3 p = normalize(vObjPos);
-  vec3 N = normalize(vObjNormal);
-  vec3 sun = normalize(vLocalSun);
-  vec3 toEye = normalize(vLocalToEye);
-
-  vec4 macro = sampleMacroTerrain(p);
-  float hC = macro.x;
-  float gorge = macro.y;
-  float sand = macro.z;
-  float rock = macro.w;
-
-  vec3 upRef = abs(p.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
-  vec3 t1 = normalize(cross(upRef, p));
-  vec3 t2 = cross(p, t1);
-  float eps = 0.0040;
-  float h1 = sampleMacroTerrain(normalize(p + t1 * eps)).x;
-  float h2 = sampleMacroTerrain(normalize(p + t2 * eps)).x;
-  vec3 rawGrad = (t1 * (h1 - hC) + t2 * (h2 - hC)) / eps;
-  float gLen = length(rawGrad);
-  vec3 clampedGrad = gLen > 1e-6 ? rawGrad * min(gLen, 1.35) / gLen : vec3(0.0);
-  vec3 nDetail = normalize(N - clampedGrad * 0.52);
-
-  // 高频砂砾与沙丘波纹仅调制反照率（遵循铁律 4）
-  float grain = n3(p * 84.0) - 0.5;
-  float dunes = sin((p.x * 72.0 + p.z * 26.0) + rock * 8.0) * 0.075 * sand;
-  float strata = 0.5 + 0.5 * sin((hC * 16.0 + rock * 0.28) * 6.28318);
-
-  // 对应 carina-c/model.js L125 & star-systems-catalog.js #c97b52 赤红沙岩与黑红暗沙海配色
-  vec3 rustPlateau = srgbToLin(vec3(0.84, 0.48, 0.29));
-  vec3 ochreStrata = srgbToLin(vec3(0.95, 0.67, 0.44));
-  vec3 darkBasaltSand = srgbToLin(vec3(0.24, 0.14, 0.13));
-
-  float reflectance = sat(0.64 + 0.16 * rock + 0.09 * grain + gorge * 0.18 * (strata - 0.5) - 0.38 * sand + dunes);
-  vec3 groundCol = mix(rustPlateau, ochreStrata, smoothstep(0.55, 0.92, reflectance));
-  groundCol = mix(groundCol, darkBasaltSand, sat(sand * 0.90 - dunes * 1.6));
-  groundCol *= (0.62 + 0.58 * reflectance);
-
-  // 氧化铁尘暴羽流与薄云（随 uWeatherTime 缓慢顺风漂移）
-  vec3 windP = p * 3.8 + vec3(uWeatherTime * 0.015, 0.0, -uWeatherTime * 0.011);
-  float dustWisp = sat((fbm3(windP) + 0.18) * 1.8) * sat(0.45 + 0.55 * abs(p.y));
-  vec3 dustPlume = srgbToLin(vec3(0.94, 0.68, 0.46));
-  groundCol = mix(groundCol, dustPlume, dustWisp * 0.32);
-
-  float mu = dot(N, sun);
-  float rawNdl = max(0.0, dot(nDetail, sun));
-  float smoothNdl = max(0.0, mu);
-  float incidence = mix(smoothNdl, rawNdl, 0.72) * smoothstep(-0.10, 0.10, mu);
-  float viewZ = sat(dot(N, toEye));
-  float fresnel = spow(1.0 - viewZ, 3.0);
-
-  // B2IV 蓝白亚巨星强光照 + 氧化铁厚大气散射
-  vec3 bStarLight = srgbToLin(vec3(0.94, 1.02, 1.14));
-  vec3 aeroFill = srgbToLin(vec3(0.11, 0.06, 0.06)) * (0.45 + 0.55 * sat(mu + 0.42));
-  float ao = clamp(1.0 + min(0.0, (2.0 * hC - h1 - h2) * 0.62), 0.55, 1.0);
-
-  vec3 col = groundCol * (bStarLight * 0.95 * spow(incidence, 0.70) + aeroFill) * ao;
-
-  // 厚重赤橙氧化铁沙尘大气临边 + 高空蓝巨星背散射微青边光
-  vec3 dustRim = mix(srgbToLin(vec3(0.88, 0.44, 0.24)), srgbToLin(vec3(0.56, 0.74, 0.94)), 0.30);
-  col += dustRim * fresnel * (0.14 + 0.86 * smoothstep(-0.28, 0.42, mu)) * 0.52;
-
-  gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
-  #include <tonemapping_fragment>
-  #include <colorspace_fragment>
-}
-`;
-
-/** 创建 Carina c (carina-c) 原生 07/09 真身球体 */
 export function createCarinaCOrbitGlobe(THREE, radius) {
-  if (!THREE || !Number.isFinite(radius) || radius <= 0) {
+  if (!THREE || !(Number.isFinite(radius) && radius > 0)) {
     throw new RangeError(`createCarinaCOrbitGlobe: invalid radius ${radius}`);
   }
 
-  const noiseTex = new THREE.DataTexture(
-    getNoiseBytes().slice(),
-    NOISE_SIZE,
-    NOISE_SIZE,
-    THREE.RGBAFormat,
-  );
-  noiseTex.wrapS = THREE.RepeatWrapping;
-  noiseTex.wrapT = THREE.RepeatWrapping;
-  noiseTex.minFilter = THREE.LinearFilter;
-  noiseTex.magFilter = THREE.LinearFilter;
-  noiseTex.generateMipmaps = false;
-  noiseTex.needsUpdate = true;
+  const fallbackTex = createFallbackAtlas(THREE);
+  const atlasTex = cachedAtlas || fallbackTex;
+  const noiseTex = getAlignedNoiseTexture(THREE);
 
   const material = new THREE.ShaderMaterial({
     uniforms: {
-      uLight: { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() },
+      uLight: { value: new THREE.Vector3(0.6, 0.25, 0.76).normalize() },
+      uAtlas: { value: atlasTex },
       uNoiseTex: { value: noiseTex },
-      uWeatherTime: { value: 0 },
+      uHasAtlas: { value: cachedAtlas ? 1.0 : 0.0 },
+      uWeatherTime: { value: 0.0 },
     },
     vertexShader: VERTEX_SHADER,
     fragmentShader: FRAGMENT_SHADER,
+    lights: false,
+    toneMapped: true,
+  });
+
+  if (!cachedAtlas) {
+    pendingMaterials.add(material);
+    scheduleCarinaCAtlasBake(THREE);
+  }
+
+  material.addEventListener?.('dispose', () => {
+    pendingMaterials.delete(material);
+    fallbackTex.dispose();
   });
 
   const geometry = new THREE.SphereGeometry(radius, 96, 64);
-  geometry.computeBoundingSphere();
-
   const mesh = new THREE.Mesh(geometry, material);
   mesh.name = 'carina-c-native-globe';
   mesh.userData = {
     carinaCNativeOrbit: true,
     nativeTrueFormGlobe: true,
   };
-
-  let disposed = false;
-  material.addEventListener('dispose', () => {
-    if (disposed) return;
-    disposed = true;
-    noiseTex.dispose();
-  });
-
   return mesh;
 }

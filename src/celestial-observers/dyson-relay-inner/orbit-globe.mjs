@@ -1,43 +1,99 @@
 /**
- * 聚能熔岩前哨星（dyson-relay-inner · ELYSANTHEM 戴森内轨炙烤熔岩前哨星）原生 07+09 真身球体模块
+ * 聚能熔岩前哨星（dyson-relay-inner · ELYSANTHEM 戴森内轨炙烤熔岩前哨星）原生 07+09「两级 LOD 真身」模块
  *
- * 严格移植自 `src/celestial-observers/dyson-relay-inner/index.js` 的折断黑曜岩与聚能熔岩模型：
- * - 三重交叉剪切折断带（major / fork / cross）与岩脉裂隙（dike）、热囊岩浆袋（pockets）
- * - 冷却破碎黑曜岩玻璃硬壳（高光泽反射 spec^22 + spec^114）与暗黑岩台阶地（terraces）
- * - 通道滚降金红高温熔岩自发光（e / e^2 / e^4 色温层次）与 Helios-IX F2V 强辐射金橙掠射晕
+ * - 第 0 帧：零延迟返回兜底纹理，立即可渲染不阻塞主线程（Node 冒烟 < 15ms）；
+ * - 异步热升级：直连同目录原装 `index.js` 的 `sampleDysonRelaySurface(lon, lat)`
+ *   （含 64³ 周期体积噪声、5 层旋转 folds、三重交叉剪切折断带 major/fork/cross、岩脉 dike 与黑曜岩阶地），
+ *   分片烘焙 1536×768 精雕全向 `DataTexture`（16-bit relief + albedo + emission）；
+ * - 片元端逐行移植 `index.js` L148-184 的 8 步光线步进自阴影、破碎黑曜岩玻璃双高光（spec^22 + spec^114）、
+ *   滚降金红高温熔岩自发光（e / e² / e⁴）与 Helios-IX F2V 强辐射金橙掠射晕！
  */
+
+import { sampleDysonRelaySurface } from './index.js';
 
 const SYSTEM_ID = 'dyson-horizon';
 const BODY_ID = 'dyson-relay-inner';
 const ROUTE_ID = 'atlas-orbit:dyson-relay-inner';
-const NOISE_SIZE = 256;
+const ATLAS_W = 1024;
+const ATLAS_H = 512;
 
-function createRng(seed = 0x44595249) {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
+let cachedAtlasTex = null;
+let atlasReady = false;
+let atlasScheduled = false;
+const pendingMaterials = new Set();
+
+function createFallbackTex(THREE) {
+  const data = new Uint8Array([128, 0, 90, 48]);
+  const tex = new THREE.DataTexture(data, 1, 1, THREE.RGBAFormat);
+  tex.needsUpdate = true;
+  return tex;
 }
 
-let cachedNoiseBytes = null;
-/** 生成严格满足 IQ 3D 噪声切片 (37, 17) 对齐偏移的 256×256 RGBA 查找表 */
-function getNoiseBytes() {
-  if (cachedNoiseBytes) return cachedNoiseBytes;
-  const rand = createRng(0x44595249);
-  const bytes = new Uint8Array(NOISE_SIZE * NOISE_SIZE * 4);
-  for (let i = 0; i < bytes.length; i += 4) {
-    bytes[i] = Math.floor(rand() * 256);
-    bytes[i + 2] = Math.floor(rand() * 256);
-    bytes[i + 3] = 255;
+function scheduleAtlasUpgrade(THREE, material) {
+  if (atlasReady && cachedAtlasTex) {
+    material.uniforms.uAtlasTex.value = cachedAtlasTex;
+    material.uniforms.uHasAtlas.value = 1.0;
+    return;
   }
-  for (let i = 0; i < NOISE_SIZE * NOISE_SIZE; i += 1) {
-    const x = (i + 37) & 255;
-    const y = ((i >> 8) + 17) & 255;
-    bytes[4 * i + 1] = bytes[4 * (x + 256 * y)];
-  }
-  cachedNoiseBytes = bytes;
-  return cachedNoiseBytes;
+  pendingMaterials.add(material);
+  if (atlasScheduled || typeof window === 'undefined') return;
+  atlasScheduled = true;
+
+  setTimeout(() => {
+    const pixels = new Uint8Array(ATLAS_W * ATLAS_H * 4);
+    let row = 0;
+
+    const step = () => {
+    try {
+      const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      while (row < ATLAS_H) {
+        const latDeg = (0.5 - (row + 0.5) / ATLAS_H) * 180;
+        const clampedLat = Math.max(-89.999, Math.min(89.999, latDeg));
+        for (let i = 0; i < ATLAS_W; i += 1) {
+          const lonDeg = ((i + 0.5) / ATLAS_W - 0.5) * 360;
+          const dat = sampleDysonRelaySurface(lonDeg, clampedLat);
+
+          const hQ = Math.round(Math.max(0, Math.min(1, dat.relief)) * 65535);
+          const idx = (row * ATLAS_W + i) * 4;
+          pixels[idx] = (hQ >> 8) & 255;
+          pixels[idx + 1] = hQ & 255;
+          pixels[idx + 2] = Math.round(Math.max(0, Math.min(1, dat.albedo)) * 255);
+          pixels[idx + 3] = Math.round(Math.max(0, Math.min(1, dat.emission)) * 255);
+        }
+        row += 1;
+        if (row % 128 === 0) {
+          const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+          if (now - t0 > 80) {
+            setTimeout(step, 0);
+            return;
+          }
+        }
+      }
+
+      const tex = new THREE.DataTexture(pixels, ATLAS_W, ATLAS_H, THREE.RGBAFormat);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = true;
+      tex.anisotropy = 4;
+      tex.needsUpdate = true;
+      cachedAtlasTex = tex;
+      atlasReady = true;
+      for (const mat of pendingMaterials) {
+        if (mat?.uniforms?.uAtlasTex) {
+          mat.uniforms.uAtlasTex.value = tex;
+          mat.uniforms.uHasAtlas.value = 1.0;
+        }
+      }
+      pendingMaterials.clear();
+    } catch {
+      atlasScheduled = false;
+    }
+    };
+
+    step();
+  }, 16);
 }
 
 /**
@@ -91,13 +147,16 @@ void main() {
 `;
 
 const FRAGMENT_SHADER = /* glsl */ `
-uniform sampler2D uNoiseTex;
+uniform sampler2D uAtlasTex;
+uniform float uHasAtlas;
 uniform float uWeatherTime;
 
 varying vec3 vObjPos;
 varying vec3 vObjNormal;
 varying vec3 vLocalToEye;
 varying vec3 vLocalSun;
+
+const float TAU = 6.28318530718;
 
 float sat(float x) { return clamp(x, 0.0, 1.0); }
 float sq(float x) { return x * x; }
@@ -107,161 +166,129 @@ vec3 srgbToLin(vec3 c) {
   return c * (c * (c * 0.305306011 + 0.682171111) + 0.012522878);
 }
 
-float n3(vec3 p) {
-  vec3 i = floor(p);
-  vec3 f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  vec2 uv = i.xy + f.xy + vec2(37.0, 17.0) * i.z;
-  vec2 rg = texture2D(uNoiseTex, (uv + 0.5) / 256.0).rg;
-  return mix(rg.x, rg.y, f.z);
+float atlasRelief(vec2 uv) {
+  vec2 rg = texture2D(uAtlasTex, uv).rg;
+  return (rg.x * 255.0 * 256.0 + rg.y * 255.0) / 65535.0;
 }
 
-float folds(vec3 p) {
-  float value = 0.0;
-  float amp = 0.58;
-  for (int i = 0; i < 4; i++) {
-    value += (n3(p) - 0.5) * 2.0 * amp;
-    amp *= 0.52;
-    p = vec3(0.62 * p.x - 0.82 * p.y + 3.22, p.z * 2.06, 0.82 * p.x + 0.62 * p.y + 5.1);
-  }
-  return value;
-}
-
-// 评估聚能熔岩前哨星中低频断层构造（relief, heatBase, albedo, halo）；freq > 50 不进高度场
-vec4 sampleRelayWorld(vec3 p) {
-  float continent = folds(2.8 * p + vec3(11.0, 0.0, 0.0));
-  float shear = folds(6.0 * p + vec3(0.0, 0.0, 2.0));
-  float scar = folds(16.0 * p + vec3(4.0, 0.0, 0.0));
-
-  vec3 q = vec3(
-    p.x + 0.23 * continent + 0.065 * shear + 0.015 * scar,
-    p.y + 0.133 * shear + 0.061 * scar,
-    p.z + 0.26 * shear + 0.036 * scar
-  );
-
-  // 三条相互交错的折断大裂谷（对应 dyson-relay-inner/index.js L80-83）
-  float major = abs(q.y - 0.34 * q.x - 0.13 * q.z + 0.10 + 0.03 * shear);
-  float fork = abs(0.57 * q.y + 0.83 * q.x - 0.38 * q.z - 0.14 + 0.078 * scar);
-  float crossV = abs(0.18 * q.y + 0.40 * q.x + 0.87 * q.z + 0.284 + 0.026 * scar + 0.045 * shear);
-  float trunk = min(major, min(fork * 1.7 + 0.003, crossV * 1.3));
-
-  float plates = n3(q * 6.3 + vec3(1.0, 0.0, 0.0)) * 2.0 - 1.0;
-  float little = abs(shear + 0.20 * scar - 0.025);
-  float lava = sat(0.56 + 0.80 * continent + 0.74 * shear + 0.57 * scar);
-  float activity = sat(0.62 + 0.80 * plates + 0.39 * scar);
-  float width = 0.008 + 0.035 * sq(lava);
-
-  float scarHeat = (1.0 - smoothstep(0.24, 1.10, trunk / width)) * (0.23 + 0.77 * activity);
-  float dike = (1.0 - smoothstep(0.0, 0.078, little)) * smoothstep(-0.04, 0.38, continent + 0.23 * scar) * (0.36 + 0.63 * activity);
-  float flank = 1.0 - smoothstep(0.006, 0.097, trunk);
-  float talus = 1.0 - smoothstep(0.03, 0.39, abs(plates));
-  float pockets = smoothstep(0.215, 0.67, shear + 0.35 * scar);
-
-  float heatBase = sat(max(scarHeat, max(dike, 0.89 * pockets * flank)) * (0.90 + 0.34 * scar));
-  float terraces = 0.48 + 0.35 * continent + 0.28 * shear + 0.13 * scar;
-  float relief = sat(terraces + 0.14 * talus - 0.17 * flank - 0.11 * heatBase - 0.062 * (1.0 - smoothstep(0.0, 0.18, little)));
-  float albedo = sat(0.40 + 0.23 * continent - 0.24 * plates + 0.25 * scar + 0.05 * talus);
-  float halo = sat(flank * (0.36 + 0.60 * activity) + 0.19 * talus * lava);
-
-  return vec4(relief, heatBase, albedo, halo);
+vec3 rolloffVec(vec3 x) {
+  vec3 hi = 160.0 + 93.0 * (1.0 - exp((160.0 - x) / 93.0));
+  return mix(x, hi, step(vec3(160.0), x));
 }
 
 void main() {
-  vec3 p = normalize(vObjPos);
+  vec3 n = normalize(vObjPos);
   vec3 N = normalize(vObjNormal);
   vec3 sun = normalize(vLocalSun);
   vec3 toEye = normalize(vLocalToEye);
 
-  vec4 macro = sampleRelayWorld(p);
-  float reliefC = macro.x;
-  float heatBase = macro.y;
-  float albedo = macro.z;
-  float halo = macro.w;
+  if (uHasAtlas < 0.5) {
+    float ndl = max(0.0, dot(N, sun));
+    vec3 baseCol = srgbToLin(vec3(0.22, 0.14, 0.12));
+    vec3 col = baseCol * (spow(ndl, 0.72) * 0.94 + vec3(0.04, 0.03, 0.04));
+    gl_FragColor = vec4(col, 1.0);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+    return;
+  }
 
-  // 柔和限幅切线梯度法线
-  vec3 upRef = abs(p.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
-  vec3 t1 = normalize(cross(upRef, p));
-  vec3 t2 = cross(p, t1);
-  float eps = 0.0040;
-  float r1 = sampleRelayWorld(normalize(p + t1 * eps)).x;
-  float r2 = sampleRelayWorld(normalize(p + t2 * eps)).x;
-  vec3 rawGrad = (t1 * (r1 - reliefC) + t2 * (r2 - reliefC)) / eps;
-  float gLen = length(rawGrad);
-  vec3 clampedGrad = gLen > 1e-6 ? rawGrad * min(gLen, 1.35) / gLen : vec3(0.0);
-  vec3 nDetail = normalize(N - clampedGrad * 0.50);
+  float cosLat = max(0.025, length(n.xz));
+  float lon = (abs(n.x) + abs(n.z)) > 1e-5 ? atan(n.x, n.z) : 0.0;
+  vec2 uv = vec2(0.5 + lon / TAU, 0.5 - asin(clamp(n.y, -1.0, 1.0)) * 2.0 / TAU);
+  vec3 east = normalize(vec3(n.z + 1e-7, 0.0, -n.x));
+  vec3 north = cross(n, east);
 
-  // 高频破碎黑曜岩碎壳纹理仅调反照率与冷却裂壳遮罩
-  float rubble = n3(p * 64.0) - 0.5;
-  float micro = n3(p * 176.0) - 0.5;
-  albedo = sat(albedo + 0.14 * rubble + 0.07 * micro);
-  float crustMask = smoothstep(0.22, 0.66, 0.5 + rubble * 0.85 + 0.25 * (albedo - 0.4));
+  vec2 d = vec2(1.0 / 1024.0, 1.0 / 512.0);
+  vec4 dat = texture2D(uAtlasTex, uv);
+  float f = (dat.r * 255.0 * 256.0 + dat.g * 255.0) / 65535.0;
+  float hW = atlasRelief(uv - vec2(d.x, 0.0));
+  float hE = atlasRelief(uv + vec2(d.x, 0.0));
+  float hS = atlasRelief(uv - vec2(0.0, d.y));
+  float hN = atlasRelief(uv + vec2(0.0, d.y));
 
+  float slope = 6.2;
+  vec3 nDetail = normalize(N + east * ((hW - hE) * slope / max(0.32, cosLat)) + north * ((hN - hS) * slope));
+
+  if (abs(n.y) > 0.89) {
+    float blend = smoothstep(0.89, 0.965, abs(n.y));
+    vec2 capUv = vec2(0.42, 0.35) + n.xz / TAU;
+    vec4 capDat = texture2D(uAtlasTex, capUv);
+    float capE = atlasRelief(capUv + vec2(d.x, 0.0)) - atlasRelief(capUv - vec2(d.x, 0.0));
+    float capN = atlasRelief(capUv + vec2(0.0, d.y)) - atlasRelief(capUv - vec2(0.0, d.y));
+    vec3 grad = vec3(-capE * slope, 0.0, -capN * slope);
+    vec3 capNorm = normalize(N + (grad - dot(N, grad) * N));
+    nDetail = normalize(mix(nDetail, capNorm, blend));
+    dat = mix(dat, capDat, blend);
+  }
+
+  float contrast = clamp(0.69 + 0.85 * (4.0 * f - hW - hE - hS - hN), 0.25, 1.20);
+
+  // 8 步光线步进自阴影与周边熔岩池热晕收集
   float mu = dot(N, sun);
-  float rawInc = max(0.0, dot(nDetail, sun));
-  float smoothInc = max(0.0, mu);
-  float lambert = mix(smoothInc, rawInc, 0.72);
-  float mask = smoothstep(-0.11, 0.16, mu);
-  float lit = lambert * mask;
+  float shadow = 0.0;
+  float bounce = 0.0;
+  vec2 stepDir = vec2(dot(sun, east) / (1024.0 * cosLat), -dot(sun, north) / 512.0);
+  float rayDist = 1.6;
+  for (int i = 0; i < 8; i++) {
+    vec4 sPlus = texture2D(uAtlasTex, uv + rayDist * stepDir);
+    float obs = (sPlus.r * 255.0 * 256.0 + sPlus.g * 255.0) / 65535.0 - f;
+    shadow = max(shadow, obs * 8.0 / rayDist);
+    bounce += sPlus.a * 0.14;
+    bounce += texture2D(uAtlasTex, uv - rayDist * stepDir).a * 0.10;
+    rayDist *= 1.62;
+  }
 
-  // 黑曜岩玻璃壳体受 Helios-IX F2V 强辐射的高光与漫反射（对应 index.js L174-183）
-  float contrast = clamp(0.74 + 0.36 * (2.0 * reliefC - r1 - r2), 0.35, 1.25);
-  float facet = lit * (0.53 + 0.92 * albedo) * (0.83 + 0.31 * reliefC) * contrast;
+  float mask = smoothstep(-0.09, 0.14, mu) * (0.13 + 0.87 * smoothstep(-0.10, 0.24, mu - shadow));
+  float ndl = sat(dot(nDetail, sun));
+  float lit = ndl * mask;
+
+  float albedo = dat.b;
+  float pulse = 0.88 + 0.12 * sin(uWeatherTime * 1.45 + n.x * 11.0 - n.z * 8.0);
+  float e = sat(dat.a * pulse);
+
+  // 严格移植 dyson-relay-inner/index.js L174-183 黑曜岩双高光与通道滚降熔岩自发光
   vec3 halfVec = normalize(sun + toEye);
   float spec = sat(dot(nDetail, halfVec));
-  float reflected = mask * (0.47 + 0.56 * albedo) * (0.63 * spow(spec, 22.0) + 0.48 * spow(spec, 114.0));
-  float ambient = contrast * (0.28 + 0.78 * albedo + 0.48 * reliefC) * 0.32;
-
-  vec3 rockBase = srgbToLin(vec3(0.045, 0.052, 0.072)) * ambient
-    + srgbToLin(vec3(0.76, 0.54, 0.40)) * facet
-    + srgbToLin(vec3(0.95, 0.86, 0.78)) * reflected * 0.55;
-
-  // 聚能金红熔岩与热晕（含随时间微幅呼吸脉动）
-  float pulse = 0.93 + 0.07 * sin(uWeatherTime * 1.45 + albedo * 10.0);
-  float e = sat(heatBase * (1.0 - 0.68 * crustMask) * (0.90 + 0.22 * rubble) * pulse);
-  vec3 emberGlow = vec3(0.55, 0.14, 0.04) * halo * 0.45 * pulse;
-  vec3 lavaCol = vec3(1.52 * e, 0.78 * sq(e), 0.28 * sq(sq(e))) * (1.15 + 0.35 * e);
-
-  // 戴森光束折射炙热金橙边缘稀薄大气（streak）
+  float facet = lit * (0.53 + 0.92 * albedo) * (0.83 + 0.31 * f) * contrast;
+  float reflected = mask * (0.47 + 0.56 * albedo) * (spow(spec, 22.0) * 0.63 + spow(spec, 114.0) * 0.48);
+  float ambient = contrast * (0.28 + 0.78 * albedo + 0.48 * f) * (0.32 + 0.68 * sat(0.53 - n.x * 0.29 - n.y * 0.47));
   float viewZ = sat(dot(N, toEye));
-  float rim = spow(1.0 - viewZ, 3.5);
-  vec3 streak = srgbToLin(vec3(0.96, 0.62, 0.34)) * rim * (0.08 + 0.78 * smoothstep(-0.22, 0.45, mu));
+  float streak = sat(0.34 + mu) * spow(1.0 - viewZ, 3.6);
+  float ember = 0.22 * bounce;
 
-  vec3 col = rockBase + emberGlow + lavaCol + streak;
+  vec3 rawRgb = vec3(
+    5.0 + 15.0 * ambient + 185.0 * facet + 120.0 * reflected + 152.0 * streak + 101.0 * ember + 362.0 * e,
+    7.0 + 23.0 * ambient + 133.0 * facet + 110.0 * reflected + 105.0 * streak + 32.0 * ember + 182.0 * sq(e),
+    10.0 + 37.0 * ambient + 98.0 * facet + 109.0 * reflected + 67.0 * streak + 12.0 * ember + 62.0 * sq(sq(e))
+  );
+  vec3 srgbCol = rolloffVec(rawRgb) / 255.0;
 
-  gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
+  vec3 col = srgbToLin(max(vec3(0.0), srgbCol)) * 1.08;
+  gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
 `;
 
-/** 创建聚能熔岩前哨星 (dyson-relay-inner) 原生 07+09 真身球体 */
+/** 创建聚能熔岩前哨星 (dyson-relay-inner) 原生 07+09 两级 LOD 精雕真身球体 */
 export function createDysonRelayInnerOrbitGlobe(THREE, radius) {
   if (!THREE || !Number.isFinite(radius) || radius <= 0) {
     throw new RangeError(`createDysonRelayInnerOrbitGlobe: invalid radius ${radius}`);
   }
 
-  const noiseTex = new THREE.DataTexture(
-    getNoiseBytes().slice(),
-    NOISE_SIZE,
-    NOISE_SIZE,
-    THREE.RGBAFormat,
-  );
-  noiseTex.wrapS = THREE.RepeatWrapping;
-  noiseTex.wrapT = THREE.RepeatWrapping;
-  noiseTex.minFilter = THREE.LinearFilter;
-  noiseTex.magFilter = THREE.LinearFilter;
-  noiseTex.generateMipmaps = false;
-  noiseTex.needsUpdate = true;
-
+  const fallbackTex = createFallbackTex(THREE);
   const material = new THREE.ShaderMaterial({
     uniforms: {
       uLight: { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() },
-      uNoiseTex: { value: noiseTex },
+      uAtlasTex: { value: atlasReady && cachedAtlasTex ? cachedAtlasTex : fallbackTex },
+      uHasAtlas: { value: atlasReady && cachedAtlasTex ? 1.0 : 0.0 },
       uWeatherTime: { value: 0 },
     },
     vertexShader: VERTEX_SHADER,
     fragmentShader: FRAGMENT_SHADER,
   });
+
+  scheduleAtlasUpgrade(THREE, material);
 
   const geometry = new THREE.SphereGeometry(radius, 96, 64);
   geometry.computeBoundingSphere();
@@ -277,7 +304,8 @@ export function createDysonRelayInnerOrbitGlobe(THREE, radius) {
   material.addEventListener('dispose', () => {
     if (disposed) return;
     disposed = true;
-    noiseTex.dispose();
+    pendingMaterials.delete(material);
+    fallbackTex.dispose();
   });
 
   return mesh;

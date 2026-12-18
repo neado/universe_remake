@@ -1,25 +1,24 @@
-/**
- * Sirius III（天狼星 III）原生 09 近轨真身球体模块
- *
- * 将专属观测器 `src/celestial-observers/sirius-3/scene.mjs` 的核心程序化视觉
- * 移植到 Three.js 原生 3D 近轨舞台：
- * - 浓郁钴蓝 / 冰白流体卷曲湍流云带与五重涡旋风暴眼
- * - 极区青绿极光、大气临边瑞利散射与晨昏线微光
- * - 多层次暖冰尘宽环（1.08R–2.70R 2048 级非周期环缝光深剖面）
- * - 球面与环面严格共面，并共享同一局部坐标系实现精准双向环影投射
- */
+// Sirius III (sirius-3 · 天狼星 III 宽环气巨星) 原生 07 沙盘与 09 超级近轨「两级 LOD 真身」模块
+// - 第 0 帧：零延迟返回兜底纹理，Node 环境 < 15ms 完成实例化；
+// - 异步热升级：
+//   1) 4096×1 非周期环带与 13 条窄环缝、10 条细亮环、对数涟漪精雕剖面贴图；
+//   2) 浏览器端分片异步烘焙 2048×1024 原装 `scene.mjs` `weather` 流体级联湍流云带贴图
+//      （5 重非对称椭圆涡旋 `eddy` + 5 级剪切平流级联 + 纤维丝缕 + 极区喷流），
+//      与 1.08R–2.70R 宽环共享 `uLight`、`uWeatherTime`，实现精准双向环影与螺旋冰尾迹！
 
 const SYSTEM_ID = 'sirius';
 const BODY_ID = 'sirius-3';
 const ROUTE_ID = 'atlas-orbit:sirius-3';
 const RING_INNER_RATIO = 1.08;
 const RING_OUTER_RATIO = 2.70;
-const RING_PROFILE_WIDTH = 2048;
+const RING_PROFILE_WIDTH = 4096;
+const WEATHER_W = 2048;
+const WEATHER_H = 1024;
 
 function createRng(seed = 94727) {
   let s = seed >>> 0;
   return () => {
-    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
     return s / 4294967296;
   };
 }
@@ -49,7 +48,6 @@ function getRingProfileBytes() {
   const width = RING_PROFILE_WIDTH;
   const map = new Uint8Array(width * 4);
   const rand = createRng(94727);
-  // 复刻 sirius-3/scene.mjs 的非周期环带、缝隙与细亮环剖面（单位：行星赤道半径）
   const radii = [
     [1.12, 1.36, 0.048, 0.18, 0.09],
     [1.27, 1.465, 0.21, 0.33, 0.035],
@@ -109,15 +107,224 @@ function getRingProfileBytes() {
   return cachedRingProfile;
 }
 
+let cachedWeatherTex = null;
+let weatherReady = false;
+let weatherScheduled = false;
+const pendingMaterials = new Set();
+
+function createFallbackWeatherTex(THREE) {
+  const data = new Uint8Array([32, 125, 190, 140]);
+  const tex = new THREE.DataTexture(data, 1, 1, THREE.RGBAFormat);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+// 100% 移植 sirius-3/scene.mjs L33-84 的五重椭圆涡旋 + 5 级级联平流流体云带异步烘焙
+function bakeWeatherAtlasAsync(onReady) {
+  const grain = getNoiseLatticeBytes();
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const ease = (t) => t * t * (3 - 2 * t);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smoothstepJS = (a, b, x) => ease(clamp01((x - a) / (b - a)));
+
+  function n3JS(x, y, z) {
+    const ix = Math.floor(x);
+    const iy = Math.floor(y);
+    const iz = Math.floor(z);
+    const fx = ease(x - ix);
+    const fy = ease(y - iy);
+    const fz = ease(z - iz);
+    const u = ((ix + fx + 37 * iz) % 256 + 256) % 256;
+    const v = ((iy + fy + 17 * iz) % 256 + 256) % 256;
+    const x0 = Math.floor(u) & 255;
+    const y0 = Math.floor(v) & 255;
+    const x1 = (x0 + 1) & 255;
+    const y1 = (y0 + 1) & 255;
+    const tx = u - Math.floor(u);
+    const ty = v - Math.floor(v);
+    const s00 = grain[4 * (x0 + 256 * y0)] / 255;
+    const s10 = grain[4 * (x1 + 256 * y0)] / 255;
+    const s01 = grain[4 * (x0 + 256 * y1)] / 255;
+    const s11 = grain[4 * (x1 + 256 * y1)] / 255;
+    const rVal = lerp(lerp(s00, s10, tx), lerp(s01, s11, tx), ty);
+    const g00 = grain[4 * (x0 + 256 * y0) + 1] / 255;
+    const g10 = grain[4 * (x1 + 256 * y0) + 1] / 255;
+    const g01 = grain[4 * (x0 + 256 * y1) + 1] / 255;
+    const g11 = grain[4 * (x1 + 256 * y1) + 1] / 255;
+    const gVal = lerp(lerp(g00, g10, tx), lerp(g01, g11, tx), ty);
+    return lerp(rVal, gVal, fz) - 0.5;
+  }
+
+  function cloudsJS(px, py, pz) {
+    return n3JS(px, py, pz)
+      + 0.55 * n3JS(2.08 * px + 17, 2.08 * py + 17, 2.08 * pz + 17)
+      + 0.32 * n3JS(4.13 * px - 11, 4.13 * py - 11, 4.13 * pz - 11)
+      + 0.19 * n3JS(8.45 * px, 8.45 * py, 8.45 * pz)
+      + 0.089 * n3JS(16.7 * px - 2, 16.7 * py - 2, 16.7 * pz - 2);
+  }
+
+  const eddies = [
+    [1.86, 0.20, 0.278, 0.128, 5.0],
+    [1.40, 0.46, 0.109, 0.060, -3.8],
+    [2.47, -0.54, 0.175, 0.080, 4.4],
+    [-0.40, -0.19, 0.235, 0.145, -4.7],
+    [-2.23, 0.61, 0.206, 0.086, 4.7],
+  ];
+
+  const pixels = new Uint8Array(WEATHER_W * WEATHER_H * 4);
+  const TAU = Math.PI * 2;
+  const PI = Math.PI;
+  let row = 0;
+
+  function stepRows() {
+    const endRow = Math.min(WEATHER_H, row + 32);
+    for (let j = row; j < endRow; j += 1) {
+      const lat = (j / (WEATHER_H - 1) - 0.5) * PI;
+      const cl = Math.cos(lat);
+      const sy = Math.sin(lat);
+      for (let i = 0; i < WEATHER_W; i += 1) {
+        const lon = (i / WEATHER_W - 0.5) * TAU;
+        const sx = Math.cos(lon) * cl;
+        const sz = Math.sin(lon) * cl;
+
+        let llx = lon + 0.018 * cloudsJS(sx * 11 + 99, sy * 11 + 99, sz * 11 + 99);
+        let lly = lat + 0.018 * cloudsJS(sx * 7, sy * 7, sz * 7);
+
+        let vortex = 0;
+        for (let eIdx = 0; eIdx < eddies.length; eIdx += 1) {
+          const [cx, cy, sxE, syE, spin] = eddies[eIdx];
+          let dx = llx - cx;
+          dx = Math.atan2(Math.sin(dx), Math.cos(dx)) / sxE;
+          const dy = (lly - cy) / syE;
+          const r = Math.hypot(dx, dy);
+          if (r <= 2.35) {
+            const twist = spin * Math.exp(-1.3 * r * r);
+            const cT = Math.cos(twist);
+            const sT = Math.sin(twist);
+            const vx = cT * dx - sT * dy;
+            const vy = sT * dx + cT * dy;
+            llx += (vx - dx) * sxE;
+            lly += (vy - dy) * syE;
+            vortex += 0.32 * Math.exp(-70 * (r - 0.77) * (r - 0.77))
+              - 0.36 * Math.exp(-20 * r * r)
+              + 0.12 * Math.exp(-3 * r * r) * Math.sin(38 * r + vx * 4);
+          }
+        }
+
+        const cLat = Math.cos(lly);
+        let px = Math.cos(llx) * cLat;
+        let py = Math.sin(llx) * cLat;
+        let pz = lly;
+        const shear = 0.105 * Math.sin(lly * 16) + 0.048 * Math.sin(lly * 38 + 0.5) + 0.009 * Math.cos(lly * 71 + 0.9);
+        const cSh = Math.cos(shear);
+        const sSh = Math.sin(shear);
+        const rx = cSh * px - sSh * py;
+        const ry = sSh * px + cSh * py;
+        px = rx;
+        py = ry;
+
+        for (let oct = 0; oct < 5; oct += 1) {
+          const f = 7 * (1 << oct);
+          const wx = n3JS(px * f, py * f, pz * f * 1.85);
+          const wy = n3JS(px * f + 44, py * f + 44, pz * f * 1.85 + 44);
+          const rotA = 1.58 * wx / f;
+          const cR = Math.cos(rotA);
+          const sR = Math.sin(rotA);
+          const nx = cR * px - sR * py;
+          const ny = sR * px + cR * py;
+          px = nx;
+          py = ny;
+          pz += 0.66 * wy / f;
+        }
+
+        const v = pz + 0.012 * n3JS(sx * 6, sy * 6, sz * 6);
+        const fibers = cloudsJS(px * 21, py * 21, pz * 105);
+        const streaks = cloudsJS(px * 53 + 200, py * 53 + 200, pz * 220 + 200);
+        const bands = 0.16 * Math.cos(14 * v - 0.5) + 0.10 * Math.sin(22 * v + 1.4)
+          + 0.085 * Math.cos(42 * v + 0.6) + 0.044 * Math.sin(107 * v) + 0.061 * Math.cos(66 * v - 1.7);
+        let heights = 0.42 + bands + 0.26 * fibers + 0.10 * streaks + vortex;
+
+        const polar = smoothstepJS(1.08, 1.56, Math.abs(lat));
+        let jet = 0;
+        if (polar > 0.001) {
+          jet = 0.085 * cloudsJS(sx * 43, sy * 43, sz * 43) + 0.035 * cloudsJS(sx * 177, sy * 177, sz * 177);
+          heights = lerp(heights, 0.23 + 0.14 * Math.sin(48 * v) + jet, polar);
+        }
+
+        const dark = smoothstepJS(0.38, 0.82, heights);
+        const midT = smoothstepJS(0.10, 0.56, heights);
+        let rC = lerp(0.032, 0.115, midT);
+        let gC = lerp(0.125, 0.490, midT);
+        let bC = lerp(0.275, 0.700, midT);
+        rC = lerp(rC, 0.91, dark);
+        gC = lerp(gC, 0.97, dark);
+        bC = lerp(bC, 0.99, dark);
+        const goldMix = smoothstepJS(0.36, 0.58, fibers + 0.3 * streaks);
+        rC += 0.13 * goldMix + 0.10 * (streaks + jet);
+        gC += 0.075 * goldMix + 0.17 * (streaks + jet);
+        bC += -0.015 * goldMix + 0.21 * (streaks + jet);
+
+        const idx = 4 * (j * WEATHER_W + i);
+        pixels[idx] = Math.round(clamp01(rC) * 255);
+        pixels[idx + 1] = Math.round(clamp01(gC) * 255);
+        pixels[idx + 2] = Math.round(clamp01(bC) * 255);
+        pixels[idx + 3] = Math.round(clamp01(heights) * 255);
+      }
+    }
+    row = endRow;
+    if (row < WEATHER_H) {
+      setTimeout(stepRows, 0);
+    } else {
+      onReady(pixels);
+    }
+  }
+  setTimeout(stepRows, 16);
+}
+
+function scheduleWeatherUpgrade(THREE, material) {
+  if (weatherReady && cachedWeatherTex) {
+    material.uniforms.uWeatherTex.value = cachedWeatherTex;
+    material.uniforms.uHasWeather.value = 1.0;
+    return;
+  }
+  pendingMaterials.add(material);
+  if (weatherScheduled) return;
+  weatherScheduled = true;
+
+  if (typeof window !== 'undefined') {
+    bakeWeatherAtlasAsync((pixels) => {
+      const tex = new THREE.DataTexture(pixels, WEATHER_W, WEATHER_H, THREE.RGBAFormat);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = true;
+      tex.anisotropy = 4;
+      tex.needsUpdate = true;
+      cachedWeatherTex = tex;
+      weatherReady = true;
+      for (const mat of pendingMaterials) {
+        if (mat?.uniforms?.uWeatherTex) {
+          mat.uniforms.uWeatherTex.value = tex;
+          mat.uniforms.uHasWeather.value = 1.0;
+        }
+      }
+      pendingMaterials.clear();
+    });
+  }
+}
+
 const SHARED_NOISE_GLSL = /* glsl */ `
   const float S3_PI = 3.141592654;
   const float S3_TAU = 6.283185307;
   float sat(float x) { return clamp(x, 0.0, 1.0); }
-  mat2 rot2(float t) {
-    float c = cos(t);
-    float s = sin(t);
-    return mat2(c, s, -s, c);
+  float sq(float x) { return x * x; }
+  float spow(float x, float e) { return pow(max(x, 1e-5), e); }
+
+  vec3 srgbToLin(vec3 c) {
+    return c * (c * (c * 0.305306011 + 0.682171111) + 0.012522878);
   }
+
   vec3 grainField(vec2 p) {
     return texture2D(uGrain, (p + 0.5) / 256.0).rgb;
   }
@@ -138,7 +345,7 @@ const SHARED_NOISE_GLSL = /* glsl */ `
   float depthAt(vec3 band) {
     return 4.0 * band.x * band.x;
   }
-  vec3 sampleRingProfile(float r) {
+  vec3 queryRingProfile(float r) {
     return texture2D(uRingProfile, vec2(clamp(r / 3.0, 0.0, 1.0), 0.5)).rgb;
   }
 `;
@@ -156,7 +363,9 @@ const GLOBE_VERTEX_SHADER = /* glsl */ `
     vec4 worldPos = modelMatrix * vec4(position, 1.0);
     vec3 toEye = cameraPosition - worldPos.xyz;
     vLocalToEye = vec3(dot(toEye, axisX), dot(toEye, axisY), dot(toEye, axisZ));
-    vLocalSun = normalize(vec3(dot(uLight, axisX), dot(uLight, axisY), dot(uLight, axisZ)));
+    float lLen = length(uLight);
+    vec3 lightW = lLen > 1e-6 ? uLight / lLen : normalize(vec3(-0.68, 0.48, 0.55));
+    vLocalSun = normalize(vec3(dot(lightW, axisX), dot(lightW, axisY), dot(lightW, axisZ)));
     gl_Position = projectionMatrix * viewMatrix * worldPos;
   }
 `;
@@ -164,6 +373,8 @@ const GLOBE_VERTEX_SHADER = /* glsl */ `
 const GLOBE_FRAGMENT_SHADER = /* glsl */ `
   uniform sampler2D uGrain;
   uniform sampler2D uRingProfile;
+  uniform sampler2D uWeatherTex;
+  uniform float uHasWeather;
   uniform float uWeatherTime;
   varying vec3 vLocalDir;
   varying vec3 vLocalToEye;
@@ -171,76 +382,13 @@ const GLOBE_FRAGMENT_SHADER = /* glsl */ `
 
   ${SHARED_NOISE_GLSL}
 
-  void eddy(inout vec2 ll, vec2 center, vec2 size, float spin, inout float ridges) {
-    vec2 d = ll - center;
-    d.x = atan(sin(d.x), cos(d.x) + 1e-7);
-    d /= size;
-    float r = length(d);
-    if (r > 2.35) return;
-    float twist = spin * exp(-1.3 * r * r);
-    vec2 v = rot2(twist) * d;
-    ll += (v - d) * size;
-    ridges += 0.32 * exp(-70.0 * (r - 0.77) * (r - 0.77))
-      - 0.36 * exp(-20.0 * r * r)
-      + 0.12 * exp(-3.0 * r * r) * sin(38.0 * r + v.x * 4.0);
-  }
-
-  vec3 sampleAtmospherePigment(vec3 sphere, float drift) {
-    float lat = asin(clamp(sphere.y, -1.0, 1.0));
-    float lon = (abs(sphere.x) + abs(sphere.z)) > 1e-5 ? atan(sphere.z, sphere.x) : 0.0;
-    vec2 ll = vec2(lon + drift * 0.008, lat);
-    ll.y += 0.018 * clouds(sphere * 7.0);
-    ll.x += 0.018 * clouds(sphere * 11.0 + 99.0);
-
-    float vortex = 0.0;
-    eddy(ll, vec2(1.86, 0.20), vec2(0.278, 0.128), 5.0, vortex);
-    eddy(ll, vec2(1.40, 0.46), vec2(0.109, 0.06), -3.8, vortex);
-    eddy(ll, vec2(2.47, -0.54), vec2(0.175, 0.08), 4.4, vortex);
-    eddy(ll, vec2(-0.4, -0.19), vec2(0.235, 0.145), -4.7, vortex);
-    eddy(ll, vec2(-2.23, 0.61), vec2(0.206, 0.086), 4.7, vortex);
-
-    vec3 p = vec3(cos(ll.x), sin(ll.x), ll.y);
-    float shear = 0.105 * sin(ll.y * 16.0) + 0.048 * sin(ll.y * 38.0 + 0.5)
-      + 0.009 * cos(ll.y * 71.0 + 0.9);
-    p.xy = rot2(shear) * (p.xy * cos(ll.y));
-
-    for (int i = 0; i < 5; i++) {
-      float f = 7.0 * exp2(float(i));
-      vec3 a = p * vec3(f, f, f * 1.85);
-      vec2 warp = vec2(n3(a), n3(a + 44.0));
-      p.xy = rot2(1.58 * warp.x / f) * p.xy;
-      p.z += 0.66 * warp.y / f;
-    }
-
-    float v = p.z + 0.012 * n3(sphere * 6.0);
-    float fibers = clouds(p * vec3(21.0, 21.0, 105.0));
-    float streaks = clouds(p * vec3(53.0, 53.0, 220.0) + 200.0);
-    float bands = 0.16 * cos(14.0 * v - 0.5) + 0.10 * sin(22.0 * v + 1.4)
-      + 0.085 * cos(42.0 * v + 0.6) + 0.044 * sin(107.0 * v) + 0.061 * cos(66.0 * v - 1.7);
-    float heights = 0.42 + bands + 0.26 * fibers + 0.1 * streaks + vortex;
-
-    float polar = smoothstep(1.08, 1.56, abs(lat));
-    if (polar > 0.001) {
-      float jet = 0.085 * clouds(sphere * 43.0) + 0.035 * clouds(sphere * 177.0);
-      heights = mix(heights, 0.23 + 0.14 * sin(48.0 * v) + jet, polar);
-    }
-
-    // 转换至线性空间下的浓郁钴蓝 -> 青蓝 -> 冰白与暖金云丝点缀
-    float dark = smoothstep(0.38, 0.82, heights);
-    vec3 pigment = mix(vec3(0.010, 0.036, 0.115), vec3(0.022, 0.220, 0.480), smoothstep(0.10, 0.56, heights));
-    pigment = mix(pigment, vec3(0.76, 0.90, 0.96), dark);
-    pigment += vec3(0.045, 0.022, -0.005) * smoothstep(0.36, 0.58, fibers + 0.3 * streaks);
-    pigment += vec3(0.032, 0.062, 0.092) * (streaks + 0.35 * polar);
-    return max(pigment, vec3(0.002));
-  }
-
   float ringTransmittance(vec3 p, vec3 star) {
     if (abs(star.y) < 1e-4) return 1.0;
     float t = -p.y / star.y;
     if (t <= 0.0) return 1.0;
     float radius = length(p.xz + star.xz * t);
     if (radius > 2.72 || radius < 1.09) return 1.0;
-    float opacity = depthAt(sampleRingProfile(radius));
+    float opacity = depthAt(queryRingProfile(radius));
     return exp(-opacity / max(0.08, abs(star.y)));
   }
 
@@ -252,34 +400,45 @@ const GLOBE_FRAGMENT_SHADER = /* glsl */ `
     float nl = dot(n, star);
     float nv = sat(dot(n, toEye));
     float shadow = ringTransmittance(n, star);
-    float lit = pow(sat((nl + 0.075) / 1.075), 0.72);
-    float limb = pow(1.0 - nv, 1.83);
+    float lit = spow(sat((nl + 0.075) / 1.075), 0.72);
+    float limb = spow(1.0 - nv, 1.83);
 
-    vec3 pigment = sampleAtmospherePigment(n, uWeatherTime);
-    vec3 reflected = pigment * vec3(0.74, 0.97, 1.10) * (1.20 - 0.16 * limb);
+    vec3 pigmentSrgb = vec3(0.18, 0.48, 0.74);
+    if (uHasWeather > 0.5) {
+      float lon = (abs(n.x) + abs(n.z)) > 1e-5 ? atan(n.z, n.x) : 0.0;
+      float lat = asin(clamp(n.y, -1.0, 1.0));
+      vec2 point = vec2(lon / S3_TAU + uWeatherTime * 0.0014, lat / S3_PI) + 0.5;
+      vec4 gas = texture2D(uWeatherTex, point);
+      float fineSheen = n3(n * 24.0 + vec3(uWeatherTime * 0.012, 0.0, 0.0)) * 0.07;
+      pigmentSrgb = max(vec3(0.02), gas.rgb + fineSheen);
+    } else {
+      float band = 0.5 + 0.38 * cos(16.0 * n.y) + 0.12 * n3(n * 8.0);
+      pigmentSrgb = mix(vec3(0.032, 0.125, 0.275), vec3(0.75, 0.90, 0.96), sat(band));
+    }
 
-    // 环反照、夜半球暗面散射与晨昏微光
+    vec3 reflected = srgbToLin(pigmentSrgb) * vec3(0.67, 0.97, 1.12) * (1.25 - 0.17 * limb);
+
     float eqGlow = exp(-6.0 * abs(n.y)) * 0.57 + 0.12;
-    vec3 c = reflected * (0.018 + 0.055 * eqGlow + 0.025 * sat(nl));
-    c += reflected * lit * (0.09 + 0.91 * shadow);
+    vec3 c = reflected * (0.025 + 0.072 * eqGlow + 0.03 * sat(nl));
+    c += reflected * lit * (0.10 + 0.90 * shadow);
 
     float terminator = exp(-abs(nl) * 15.0);
-    c += vec3(0.038, 0.105, 0.175) * terminator * 0.24 * shadow;
+    c += srgbToLin(vec3(0.12, 0.255, 0.34)) * terminator * 0.19 * shadow;
 
     float rim = smoothstep(-0.23, 0.42, nl);
-    vec3 iceAtmo = vec3(0.045, 0.21, 0.82);
-    c += iceAtmo * limb * (0.10 + 0.56 * rim) * (0.24 + 0.76 * shadow);
-    c += vec3(0.24, 0.68, 0.98) * pow(1.0 - nv, 6.5) * (0.022 + 0.72 * rim) * (0.2 + 0.8 * shadow);
+    vec3 iceAtmo = srgbToLin(vec3(0.21, 0.48, 0.92));
+    c += iceAtmo * limb * (0.11 + 0.59 * rim) * (0.24 + 0.76 * shadow);
+    c += srgbToLin(vec3(0.46, 0.83, 1.0)) * spow(1.0 - nv, 7.0) * (0.025 + 0.80 * rim) * (0.20 + 0.80 * shadow);
 
     // 极区青绿极光
     float absLat = asin(abs(n.y));
     if (absLat > 0.76 && nl < 0.4) {
-      float lon = (abs(n.x) + abs(n.z)) > 1e-5 ? atan(n.z, n.x) : 0.0;
-      float thin = 1.10 + 0.091 * sin(3.0 * lon + 0.72) + 0.064 * clouds(n * 11.0) + 0.026 * n3(n * 44.0);
+      float lonA = (abs(n.x) + abs(n.z)) > 1e-5 ? atan(n.z, n.x) : 0.0;
+      float thin = 1.10 + 0.091 * sin(3.0 * lonA + 0.72) + 0.064 * clouds(n * 11.0) + 0.026 * n3(n * 44.0);
       float ripple = sat(0.46 + 0.82 * clouds(n * 8.0) + 0.19 * n3(n * 45.0));
       float veil = (1.0 - smoothstep(-0.39, 0.04, nl)) * (0.26 + 0.87 * ripple);
-      c += vec3(0.014, 0.25, 0.18) * exp(-44.0 * abs(absLat - thin)) * veil;
-      c += vec3(0.008, 0.055, 0.15) * exp(-16.0 * abs(absLat - thin - 0.055)) * veil;
+      c += srgbToLin(vec3(0.042, 0.49, 0.39)) * exp(-44.0 * abs(absLat - thin)) * veil;
+      c += srgbToLin(vec3(0.018, 0.15, 0.32)) * exp(-16.0 * abs(absLat - thin - 0.055)) * veil;
     }
 
     gl_FragColor = vec4(max(c, vec3(0.0)), 1.0);
@@ -303,7 +462,9 @@ const RING_VERTEX_SHADER = /* glsl */ `
     vec3 centerWorld = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
     vec3 eyeVec = cameraPosition - centerWorld;
     vLocalEye = vec3(dot(eyeVec, axisX), dot(eyeVec, axisY), dot(eyeVec, axisZ)) / max(scale * uPlanetRadius, 1e-5);
-    vLocalSun = normalize(vec3(dot(uLight, axisX), dot(uLight, axisY), dot(uLight, axisZ)));
+    float lLen = length(uLight);
+    vec3 lightW = lLen > 1e-6 ? uLight / lLen : normalize(vec3(-0.68, 0.48, 0.55));
+    vLocalSun = normalize(vec3(dot(lightW, axisX), dot(lightW, axisY), dot(lightW, axisZ)));
     vec4 worldPos = modelMatrix * vec4(position, 1.0);
     gl_Position = projectionMatrix * viewMatrix * worldPos;
   }
@@ -333,7 +494,7 @@ const RING_FRAGMENT_SHADER = /* glsl */ `
 
     vec3 ray = normalize(p - vLocalEye);
     vec3 star = normalize(vLocalSun);
-    vec3 band = sampleRingProfile(r);
+    vec3 band = queryRingProfile(r);
 
     // 近距螺旋冰尾迹细节，随像素尺度平滑消隐防摩尔纹
     float eyeDist = length(p - vLocalEye);
@@ -352,22 +513,20 @@ const RING_FRAGMENT_SHADER = /* glsl */ `
 
     float spot = planetRingShadow(p, star);
     bool litFace = (ray.y * star.y) < 0.0;
-    float glint = pow(sat(0.5 + 0.5 * dot(ray, star)), 9.0);
+    float glint = spow(sat(0.5 + 0.5 * dot(ray, star)), 9.0);
     float forwardGlow = glint * (1.5 + 3.6 * exp(-2.0 * tau));
     float scatter = mu0 / (mu0 + mu);
     float reflectance = litFace ? (0.32 + 1.24 * scatter) : (0.10 + 1.12 * exp(-1.75 * tau));
 
-    // 线性空间暖冰尘金与冷冰晶双色混成
-    vec3 hue = mix(vec3(0.068, 0.25, 0.78), vec3(0.92, 0.50, 0.20), smoothstep(0.12, 0.97, warmth));
-    vec3 grains = mix(hue, vec3(0.98, 0.88, 0.70), smoothstep(0.75, 1.0, bright) * 0.76);
+    vec3 hue = srgbToLin(mix(vec3(0.27, 0.55, 0.98), vec3(1.13, 0.76, 0.49), smoothstep(0.12, 0.97, warmth)));
+    vec3 grains = mix(hue, srgbToLin(vec3(1.0, 0.94, 0.83)), smoothstep(0.75, 1.0, bright) * 0.76);
     float albedo = bright * (0.68 + 0.39 * smoothstep(0.11, 0.55, tau));
     vec3 flux = grains * albedo * reflectance;
-    flux += mix(vec3(0.36, 0.58, 0.96), vec3(0.96, 0.44, 0.14), warmth) * forwardGlow * (0.24 + 0.52 * bright);
+    flux += srgbToLin(mix(vec3(0.65, 0.82, 1.0), vec3(1.0, 0.67, 0.35), warmth)) * forwardGlow * (0.24 + 0.52 * bright);
 
-    // 本影暗面保留微弱行星反照冷蓝光
-    float shine = pow(sat(1.0 - (r - 1.05) / 1.62), 2.0);
-    vec3 c = flux * (0.018 + 0.982 * spot) + vec3(0.045, 0.20, 0.76) * bright * (0.042 + 0.28 * shine);
-    c += texStrength * vec3(0.14, 0.36, 0.92) * spot * smoothstep(0.28, 0.43, wakes);
+    float shine = sq(sat(1.0 - (r - 1.05) / 1.62));
+    vec3 c = flux * (0.018 + 0.982 * spot) + srgbToLin(vec3(0.21, 0.48, 0.92)) * bright * (0.042 + 0.28 * shine);
+    c += texStrength * srgbToLin(vec3(0.38, 0.62, 1.0)) * spot * smoothstep(0.28, 0.43, wakes);
 
     gl_FragColor = vec4(max(c, vec3(0.0)), clamp(alpha, 0.0, 0.98));
     #include <tonemapping_fragment>
@@ -397,8 +556,7 @@ export function isSirius3Orbit(target, state) {
 }
 
 /**
- * 构造 Sirius III 原生 09 近轨真身球体与同轴暖冰尘宽环。
- * 纯程序化 DataTexture + ShaderMaterial，可在无 WebGL 上下文的 Node 环境构造。
+ * 构造 Sirius III 原生 09/07 真身球体与同轴暖冰尘宽环。
  */
 export function createSirius3OrbitGlobe(THREE, radius) {
   if (!THREE || !Number.isFinite(radius) || radius <= 0) {
@@ -426,6 +584,7 @@ export function createSirius3OrbitGlobe(THREE, radius) {
   ringProfileTex.generateMipmaps = false;
   ringProfileTex.needsUpdate = true;
 
+  const fallbackWeatherTex = createFallbackWeatherTex(THREE);
   const sharedLight = { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() };
   const sharedWeatherTime = { value: 0 };
 
@@ -434,20 +593,28 @@ export function createSirius3OrbitGlobe(THREE, radius) {
       uLight: sharedLight,
       uGrain: { value: grainTex },
       uRingProfile: { value: ringProfileTex },
+      uWeatherTex: { value: weatherReady && cachedWeatherTex ? cachedWeatherTex : fallbackWeatherTex },
+      uHasWeather: { value: weatherReady && cachedWeatherTex ? 1.0 : 0.0 },
       uWeatherTime: sharedWeatherTime,
     },
     vertexShader: GLOBE_VERTEX_SHADER,
     fragmentShader: GLOBE_FRAGMENT_SHADER,
   });
 
+  scheduleWeatherUpgrade(THREE, globeMat);
+
   const globeGeo = new THREE.SphereGeometry(radius, 96, 64);
+  globeGeo.computeBoundingSphere();
+
   const globe = new THREE.Mesh(globeGeo, globeMat);
   globe.name = 'sirius-3-native-globe';
   globe.userData.sirius3NativeOrbit = true;
+  globe.userData.nativeTrueFormGlobe = true;
   globe.userData.skipBuiltinRings = true;
 
   const ringGeo = new THREE.RingGeometry(radius * RING_INNER_RATIO, radius * RING_OUTER_RATIO, 192, 4);
   ringGeo.rotateX(-Math.PI * 0.5);
+  ringGeo.computeBoundingSphere();
 
   const ringMat = new THREE.ShaderMaterial({
     uniforms: {
@@ -467,12 +634,18 @@ export function createSirius3OrbitGlobe(THREE, radius) {
 
   const ringMesh = new THREE.Mesh(ringGeo, ringMat);
   ringMesh.name = 'sirius-3-native-rings';
+  ringMesh.userData = {
+    sirius3NativeRing: true,
+    nativeTrueFormGlobe: true,
+  };
   globe.add(ringMesh);
 
   let disposed = false;
   globeMat.addEventListener('dispose', () => {
     if (disposed) return;
     disposed = true;
+    pendingMaterials.delete(globeMat);
+    fallbackWeatherTex.dispose();
     ringGeo.dispose();
     ringMat.dispose();
     grainTex.dispose();

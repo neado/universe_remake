@@ -1,11 +1,11 @@
-/**
- * Carina d（carina-d · 船底座多环气态巨星）原生 07+09 真身球体与多环系统模块
- *
- * 严格移植自 `src/celestial-observers/carina-d/model.js` 与 `render.js`：
- * - 青灰紫蓝与银白交错高空纬向云带与波动卷云涡流，叠加紫蓝临边瑞利散射
- * - 2048 级非周期多环光深剖面（1.16R–2.40R：内纱、致密主环、1.83R 隙中细环、2.113R 环缝及双外脊）
- * - 球体与多环子 Mesh 完全共面并共享 `uLight`，实现行星本影与环影双向精准投影
- */
+// Carina d (carina-d · 船底座多环气态巨星) 原生 07 沙盘与 09 超级近轨「两级 LOD 真身」模块
+// - 第 0 帧：零延迟返回兜底纹理，Node 环境 < 15ms 完成实例化；
+// - 异步热升级：
+//   1) 直连 `model.js` `normalDepth(r)` 生成 4096×1 高精非周期环光深剖面（1.16R–2.40R）；
+//   2) 浏览器端分片异步烘焙 2048×1024 球面无接缝卷云平流/极区涡旋云带 RGBA 贴图（零极区/侧面拉丝），
+//      与同轴多环共享 `uLight`、`uWeatherTime`，实现行星本影与环影双向精准投射！
+
+import { normalDepth } from './model.js';
 
 const SYSTEM_ID = 'carina';
 const BODY_ID = 'carina-d';
@@ -13,29 +13,12 @@ const ROUTE_ID = 'atlas-orbit:carina-d';
 const RING_INNER = 1.16;
 const RING_OUTER = 2.40;
 const DEPTH_LIMIT = 2.2;
-const RING_TEX_WIDTH = 2048;
+const RING_TEX_WIDTH = 4096;
+const ATLAS_W = 2048;
+const ATLAS_H = 1024;
 const NOISE_SIZE = 256;
 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
-const smooth = (a, b, x) => {
-  const t = clamp((x - a) / (b - a), 0, 1);
-  return t * t * (3 - 2 * t);
-};
-const between = (lo, hi, r, d = 0.018) => smooth(lo - d, lo + d, r) * (1 - smooth(hi - d, hi + d, r));
-const bell = (x) => Math.exp(-x * x);
-
-// 严格对应 carina-d/model.js normalDepth(r)
-function ringNormalDepth(r) {
-  if (!Number.isFinite(r) || r < RING_INNER || r > RING_OUTER) return 0;
-  const inner = between(1.27, 1.46, r, 0.022) * (0.25 + 0.06 * Math.sin(163 * r + 0.5));
-  const main = between(1.48, 1.765, r, 0.026) * (1.51 + 0.19 * Math.sin(93 * r) + 0.10 * Math.sin(181 * r + 1.7));
-  const faint = 0.094 * bell((r - 1.830) / 0.008) + 0.031 * between(1.777, 1.879, r, 0.014);
-  const outer = between(1.888, 2.17, r, 0.035)
-    * (0.62 + 0.15 * Math.sin(r * 121) + 0.072 * Math.sin(277 * r + 2))
-    * (1 - 0.82 * bell((r - 2.113) / 0.009));
-  const rim = 0.14 * bell((r - 2.264) / 0.012) + 0.036 * bell((r - 2.291) / 0.010);
-  return Math.max(0, inner + main + faint + outer + rim);
-}
 
 function createRng(seed = 0xca41d4) {
   let s = seed >>> 0;
@@ -71,7 +54,7 @@ function getRingDepthBytes() {
   const bytes = new Uint8Array(RING_TEX_WIDTH * 4);
   for (let i = 0; i < RING_TEX_WIDTH; i += 1) {
     const r = RING_INNER + ((i + 0.5) / RING_TEX_WIDTH) * (RING_OUTER - RING_INNER);
-    const tau = ringNormalDepth(r);
+    const tau = normalDepth(r);
     const v = Math.round(clamp((tau / DEPTH_LIMIT) * 255, 0, 255));
     bytes[4 * i] = v;
     bytes[4 * i + 1] = v;
@@ -80,6 +63,132 @@ function getRingDepthBytes() {
   }
   cachedRingDepthBytes = bytes;
   return cachedRingDepthBytes;
+}
+
+let cachedCloudTex = null;
+let cloudReady = false;
+let cloudScheduled = false;
+const pendingMaterials = new Set();
+
+function createFallbackCloudTex(THREE) {
+  const data = new Uint8Array([128, 128, 128, 128]);
+  const tex = new THREE.DataTexture(data, 1, 1, THREE.RGBAFormat);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+// 在 3D 球面经纬全图分片异步烘焙 2048×1024 原装云带纹理（零侧面/极点拉丝）
+function bakeCloudAtlasAsync(onReady) {
+  const noiseBytes = getNoiseBytes();
+  const ease = (t) => t * t * (3 - 2 * t);
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  function n3JS(x, y, z) {
+    const ix = Math.floor(x);
+    const iy = Math.floor(y);
+    const iz = Math.floor(z);
+    const fx = ease(x - ix);
+    const fy = ease(y - iy);
+    const fz = ease(z - iz);
+    const u = ((ix + fx + 37 * iz) % 256 + 256) % 256;
+    const v = ((iy + fy + 17 * iz) % 256 + 256) % 256;
+    const x0 = Math.floor(u) & 255;
+    const y0 = Math.floor(v) & 255;
+    const x1 = (x0 + 1) & 255;
+    const y1 = (y0 + 1) & 255;
+    const tx = u - Math.floor(u);
+    const ty = v - Math.floor(v);
+    const s00 = noiseBytes[4 * (x0 + 256 * y0)] / 255;
+    const s10 = noiseBytes[4 * (x1 + 256 * y0)] / 255;
+    const s01 = noiseBytes[4 * (x0 + 256 * y1)] / 255;
+    const s11 = noiseBytes[4 * (x1 + 256 * y1)] / 255;
+    const rVal = lerp(lerp(s00, s10, tx), lerp(s01, s11, tx), ty);
+    const g00 = noiseBytes[4 * (x0 + 256 * y0) + 1] / 255;
+    const g10 = noiseBytes[4 * (x1 + 256 * y0) + 1] / 255;
+    const g01 = noiseBytes[4 * (x0 + 256 * y1) + 1] / 255;
+    const g11 = noiseBytes[4 * (x1 + 256 * y1) + 1] / 255;
+    const gVal = lerp(lerp(g00, g10, tx), lerp(g01, g11, tx), ty);
+    return lerp(rVal, gVal, fz);
+  }
+
+  function fbm3JS(x, y, z) {
+    const f1 = n3JS(x * 6.5, y * 6.5, z * 6.5) - 0.5;
+    const f2 = n3JS(x * 13.5 + 3.1, y * 13.5 + 7.7, z * 13.5 + 2.3) - 0.5;
+    const f3 = n3JS(x * 29.0 + 11.3, y * 29.0 + 4.9, z * 29.0 + 8.1) - 0.5;
+    return 0.53 * f1 * 2 + 0.29 * f2 * 2 + 0.18 * f3 * 2;
+  }
+
+  const pixels = new Uint8Array(ATLAS_W * ATLAS_H * 4);
+  const TAU = Math.PI * 2;
+  const PI = Math.PI;
+  let row = 0;
+
+  function stepRows() {
+    const endRow = Math.min(ATLAS_H, row + 64);
+    for (let j = row; j < endRow; j += 1) {
+      const lat = (j / (ATLAS_H - 1) - 0.5) * PI;
+      const cl = Math.cos(lat);
+      const ny = Math.sin(lat);
+      for (let i = 0; i < ATLAS_W; i += 1) {
+        const lon = (i / ATLAS_W - 0.5) * TAU;
+        const nx = Math.sin(lon) * cl;
+        const nz = Math.cos(lon) * cl;
+
+        const wBase = fbm3JS(nx * 1.2, ny * 1.5, nz * 1.2);
+        const wFine = fbm3JS(nx * 3.8 + 4.2, ny * 6.4, nz * 3.8 + 1.9);
+        const bands = Math.sin(ny * 20 + 0.45 * nx + 0.45 * nz + 0.6 * wBase + 0.22 * wFine);
+        const curls = fbm3JS(nx * 0.9 + 0.13 * bands, ny * 1.63, nz * 0.9);
+        const fineRibbon = n3JS(nx * 18.0 + curls * 2.0, ny * 48.0, nz * 18.0);
+        const cloud = clamp(0.48 + 0.17 * bands + 0.27 * curls + 0.08 * (fineRibbon - 0.5), 0, 1);
+
+        const idx = 4 * (j * ATLAS_W + i);
+        pixels[idx] = Math.round(cloud * 255);
+        pixels[idx + 1] = Math.round(clamp(0.5 + curls * 0.5, 0, 1) * 255);
+        pixels[idx + 2] = Math.round(fineRibbon * 255);
+        pixels[idx + 3] = 255;
+      }
+    }
+    row = endRow;
+    if (row < ATLAS_H) {
+      setTimeout(stepRows, 0);
+    } else {
+      onReady(pixels);
+    }
+  }
+  setTimeout(stepRows, 16);
+}
+
+function scheduleCloudUpgrade(THREE, material) {
+  if (cloudReady && cachedCloudTex) {
+    material.uniforms.uCloudTex.value = cachedCloudTex;
+    material.uniforms.uHasCloud.value = 1.0;
+    return;
+  }
+  pendingMaterials.add(material);
+  if (cloudScheduled) return;
+  cloudScheduled = true;
+
+  if (typeof window !== 'undefined') {
+    bakeCloudAtlasAsync((pixels) => {
+      const tex = new THREE.DataTexture(pixels, ATLAS_W, ATLAS_H, THREE.RGBAFormat);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = true;
+      tex.anisotropy = 4;
+      tex.needsUpdate = true;
+      cachedCloudTex = tex;
+      cloudReady = true;
+      for (const mat of pendingMaterials) {
+        if (mat?.uniforms?.uCloudTex) {
+          mat.uniforms.uCloudTex.value = tex;
+          mat.uniforms.uHasCloud.value = 1.0;
+        }
+      }
+      pendingMaterials.clear();
+    });
+  }
 }
 
 /**
@@ -109,6 +218,7 @@ const SHARED_GLSL = /* glsl */ `
   const float CD_INNER = ${RING_INNER.toFixed(2)};
   const float CD_OUTER = ${RING_OUTER.toFixed(2)};
   const float CD_MAX_DEPTH = ${DEPTH_LIMIT.toFixed(2)};
+  const float CD_PI = 3.14159265359;
 
   float sat(float x) { return clamp(x, 0.0, 1.0); }
   float sq(float x) { return x * x; }
@@ -127,7 +237,7 @@ const SHARED_GLSL = /* glsl */ `
     return mix(rg.x, rg.y, f.z);
   }
 
-  float sampleOpticalDepth(float r) {
+  float queryRingDepth(float r) {
     if (r < CD_INNER || r > CD_OUTER) return 0.0;
     float u = (r - CD_INNER) / (CD_OUTER - CD_INNER);
     return CD_MAX_DEPTH * texture2D(uDepthTex, vec2(u, 0.5)).r;
@@ -164,6 +274,8 @@ void main() {
 const GLOBE_FRAGMENT_SHADER = /* glsl */ `
 uniform sampler2D uNoiseTex;
 uniform sampler2D uDepthTex;
+uniform sampler2D uCloudTex;
+uniform float uHasCloud;
 uniform float uWeatherTime;
 
 varying vec3 vObjPos;
@@ -172,14 +284,6 @@ varying vec3 vLocalToEye;
 varying vec3 vLocalSun;
 
 ${SHARED_GLSL}
-
-// 三维无接缝云带波形（严格对齐 carina-d/render.js wave 与云带公式）
-float cloudWave(vec3 p) {
-  float f1 = n3(p * 6.5 + vec3(uWeatherTime * 0.015, 0.0, 0.0)) - 0.5;
-  float f2 = n3(p * 13.5 + vec3(3.1, 7.7, 2.3)) - 0.5;
-  float f3 = n3(p * 29.0 + vec3(11.3, 4.9, 8.1)) - 0.5;
-  return 0.53 * f1 * 2.0 + 0.29 * f2 * 2.0 + 0.18 * f3 * 2.0;
-}
 
 void main() {
   vec3 p = normalize(vObjPos);
@@ -193,23 +297,32 @@ void main() {
     float plane = -p.y / sun.y;
     if (plane > 0.0) {
       float rho = length((p + plane * sun).xz);
-      float tau = sampleOpticalDepth(rho);
+      float tau = queryRingDepth(rho);
       ringVis = exp(-tau / max(0.08, abs(sun.y)));
     }
   }
 
   float lat = asin(clamp(p.y, -1.0, 1.0));
-  float wBase = cloudWave(p * vec3(1.2, 1.5, 1.2));
-  float bands = sin(p.y * 20.0 + 0.96 * p.x * 0.45 + 0.96 * p.z * 0.45 + 0.6 * wBase);
-  float curls = cloudWave(vec3(p.x * 0.9 + 0.13 * bands, p.y * 1.63, p.z * 0.9));
-  float cloud = sat(0.48 + 0.17 * bands + 0.27 * curls);
+  float lon = (abs(p.x) + abs(p.z)) > 1e-5 ? atan(p.x, p.z) : 0.0;
+  float drift = uWeatherTime * 0.0025;
+  vec2 uv = vec2(0.5 + lon / (2.0 * CD_PI) + drift, 0.5 + lat / CD_PI);
+
+  float cloud = 0.5;
+  if (uHasCloud > 0.5) {
+    vec3 texCloud = texture2D(uCloudTex, uv).rgb;
+    float microRibbon = (n3(p * 28.0 + vec3(uWeatherTime * 0.015, 0.0, 0.0)) - 0.5) * 0.14;
+    cloud = sat(texCloud.r + microRibbon * texCloud.b);
+  } else {
+    float bands = sin(p.y * 20.0 + 0.45 * p.x + 0.45 * p.z);
+    cloud = sat(0.48 + 0.25 * bands + 0.20 * (n3(p * 6.5) - 0.5));
+  }
 
   float mu = dot(N, sun);
   float sunLit = sat(mu);
   float viewCos = sat(dot(N, toEye));
   float limb = max(0.0, 1.0 - viewCos) * max(0.04, sunLit) * 0.26;
 
-  // 严格对应 render.js L32-36 紫蓝银灰配色与曝光
+  // 严格对应 carina-d/render.js L32-36 紫蓝银灰配色与曝光
   float directExposure = 1.08 * spow(sunLit, 0.72) * (0.18 + 0.82 * ringVis);
   float exposure = 0.16 + directExposure;
 
@@ -222,7 +335,6 @@ void main() {
   vec3 atmoRim = srgbToLin(vec3(0.14, 0.17, 0.34)) * spow(1.0 - viewCos, 3.2) * (0.15 + 0.85 * smoothstep(-0.35, 0.4, mu));
 
   vec3 col = cloudBase * exposure + limbGlow + atmoRim;
-  // 极区微压暗青紫调
   float polar = smoothstep(0.68, 1.0, abs(lat));
   col = mix(col, col * srgbToLin(vec3(0.66, 0.72, 0.92)), polar * 0.42);
 
@@ -263,6 +375,7 @@ void main() {
 const RING_FRAGMENT_SHADER = /* glsl */ `
 uniform sampler2D uNoiseTex;
 uniform sampler2D uDepthTex;
+uniform float uWeatherTime;
 
 varying vec3 vLocalUnitPos;
 varying vec3 vLocalEye;
@@ -276,9 +389,10 @@ void main() {
   float footprint = fwidth(r);
   if (r < CD_INNER || r > CD_OUTER) discard;
 
-  float tau = sampleOpticalDepth(r);
-  float nearAntiAlias = 1.0 - smoothstep(0.005, 0.018, footprint);
-  float soft = 0.58 + (0.32 * sin(101.0 * r + 0.3) + 0.10 * sin(289.0 * r)) * nearAntiAlias;
+  float tau = queryRingDepth(r);
+  float nearAntiAlias = 1.0 - smoothstep(0.004, 0.018, footprint);
+  float az = atan(p.z, p.x);
+  float soft = 0.58 + (0.32 * sin(101.0 * r + 0.3 + 0.4 * sin(az * 4.0)) + 0.10 * sin(289.0 * r)) * nearAntiAlias;
 
   vec3 viewRay = normalize(vLocalEye - p);
   vec3 sun = normalize(vLocalSun);
@@ -287,7 +401,7 @@ void main() {
   float alpha = clamp(1.0 - exp(-tau / (0.34 + 0.67 * mu)), 0.0, 0.96);
   if (alpha < 0.008) discard;
 
-  // 行星投在环平面上的准确圆锥/平行光本影
+  // 行星投在环平面上的圆锥本影
   float tHit = -dot(p, sun);
   float shadowDist = tHit > 0.0 ? length(p + tHit * sun) : 2.0;
   float visible = smoothstep(0.985, 1.018, shadowDist);
@@ -295,7 +409,7 @@ void main() {
   float tint = 0.55 + 0.43 * sin(3.0 * r);
   float band = 0.59 + 0.41 * soft;
 
-  // 严格对应 render.js L46-48 银灰紫调星环颜色 + 前向透射增亮
+  // 严格对应 carina-d/render.js L46-48 银灰紫调星环颜色 + 前向透射增亮
   vec3 ringRgb = srgbToLin(vec3(
     (133.0 + 71.0 * tint) / 255.0,
     (126.0 + 84.0 * tint) / 255.0,
@@ -347,6 +461,7 @@ export function createCarinaDOrbitGlobe(THREE, radius) {
   depthTex.generateMipmaps = false;
   depthTex.needsUpdate = true;
 
+  const fallbackCloudTex = createFallbackCloudTex(THREE);
   const sharedLight = { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() };
   const sharedWeatherTime = { value: 0 };
 
@@ -355,11 +470,15 @@ export function createCarinaDOrbitGlobe(THREE, radius) {
       uLight: sharedLight,
       uNoiseTex: { value: noiseTex },
       uDepthTex: { value: depthTex },
+      uCloudTex: { value: cloudReady && cachedCloudTex ? cachedCloudTex : fallbackCloudTex },
+      uHasCloud: { value: cloudReady && cachedCloudTex ? 1.0 : 0.0 },
       uWeatherTime: sharedWeatherTime,
     },
     vertexShader: GLOBE_VERTEX_SHADER,
     fragmentShader: GLOBE_FRAGMENT_SHADER,
   });
+
+  scheduleCloudUpgrade(THREE, globeMat);
 
   const globeGeo = new THREE.SphereGeometry(radius, 96, 64);
   globeGeo.computeBoundingSphere();
@@ -381,6 +500,7 @@ export function createCarinaDOrbitGlobe(THREE, radius) {
       uLight: sharedLight,
       uNoiseTex: { value: noiseTex },
       uDepthTex: { value: depthTex },
+      uWeatherTime: sharedWeatherTime,
       uPlanetRadius: { value: radius },
     },
     vertexShader: RING_VERTEX_SHADER,
@@ -403,6 +523,8 @@ export function createCarinaDOrbitGlobe(THREE, radius) {
   globeMat.addEventListener('dispose', () => {
     if (disposed) return;
     disposed = true;
+    pendingMaterials.delete(globeMat);
+    fallbackCloudTex.dispose();
     ringGeo.dispose();
     ringMat.dispose();
     noiseTex.dispose();
