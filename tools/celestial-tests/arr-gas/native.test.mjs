@@ -50,3 +50,13 @@ test('detached shell moves at a different speed from lower deck, returns at same
  const r=m.toggle();assert(Math.abs(r.upperEquatorDriftDeg-(.81*45.72+36*.17))<1e-6);assert(r.upperEquatorDriftDeg!==r.equatorialDriftDeg);
  assert.equal(m.toggle().upperEquatorDriftDeg,0);m.dispose();
 });
+test('local wall entrainment leaves the V3 exterior bytes and off-axis polar flow unchanged', async()=>{
+ const {createHash}=await import('node:crypto');
+ const data=Buffer.from(fields,'base64');let clear=0,heavy=0;
+ for(let y=502;y<=705;y++)for(let x=780;x<=1536;x++){
+   const i=2*(y*width+x);if(data[i+1]<=21)clear++;if(data[i+1]>=96)heavy++;
+   data[i]=0;data[i+1]=0;
+ }
+ assert(clear>70000 && heavy>12000,'wall must retain both clear ground and thick cloud');
+ assert.equal(createHash('sha256').update(data).digest('hex'),'9e4ccbb78b039e1ca298d613d0dd3941c0d824ac1fa6648debf527ce992d4234');
+});
