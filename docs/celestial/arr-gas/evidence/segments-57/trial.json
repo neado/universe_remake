@@ -1,0 +1,1879 @@
+{
+  "source": "838643feceef2b8fdb6a59d12c8138710422ab89afedaa734f7c2663a7391865",
+  "oldSource": "2cfaa9dc06a988a216e384b812b7a414fb795b8c888a0d30f3a6c6d8a06f581b",
+  "oldFrozen": "bf33f3454987ea2a35dc9cd99b0cd66bd1433f3ccf2bd84fab0d3cd62194af25",
+  "coldHashes": {
+    "atlas-drift.html": "12a3d2a7f7b58a77a0922abb55866035a8ffa83d60458d5ef752ed9aa847d986",
+    "explore/atlas-explore.html": "a2dc6b845e73b2a8bbe13089163aaf21afd51751eca4e13abeafcc2cb207a38c"
+  },
+  "host": "7d226dbd0af30df4e2f8589aaeac608a4638f258d30f7d74ab76d270cacfe2ae",
+  "matchingCamera": {
+    "12": [
+      2074.00986,
+      53.934934,
+      -1576.17717,
+      -0.101066,
+      -0.595672,
+      -0.161178,
+      0.780373,
+      40
+    ],
+    "35": [
+      2123.460834,
+      32.047816,
+      -1588.277734,
+      -0.088167,
+      -0.598351,
+      -0.151441,
+      0.781837,
+      40
+    ],
+    "62": [
+      2150.347803,
+      20.189209,
+      -1594.565527,
+      -0.052512,
+      -0.621064,
+      -0.142541,
+      0.768898,
+      40
+    ],
+    "85": [
+      2155.147591,
+      15.430001,
+      -1589.658194,
+      -0.032006,
+      -0.54616,
+      -0.053169,
+      0.835379,
+      40
+    ]
+  },
+  "oldToNew": {
+    "12": {
+      "roi": [
+        600,
+        320,
+        782,
+        450
+      ],
+      "MAE": 12.166187658495351
+    },
+    "35": {
+      "roi": [
+        590,
+        315,
+        841,
+        475
+      ],
+      "MAE": 14.649028884462151
+    },
+    "62": {
+      "roi": [
+        570,
+        310,
+        850,
+        473
+      ],
+      "MAE": 7.615593047034765
+    },
+    "85": {
+      "roi": [
+        553,
+        320,
+        817,
+        487
+      ],
+      "MAE": 3.2029425996491865
+    }
+  },
+  "trial": {
+    "first": {
+      "route": "deep-approach:arr-gas",
+      "mode": "0",
+      "active": "explore-canvas",
+      "camera": null,
+      "measured": {
+        "upperLayerRadius": 1.012,
+        "upperEquatorDriftDeg": 0,
+        "deck": "Arrakis • folded jet deck",
+        "mode": 0,
+        "forecastHours": 0,
+        "equatorialDriftDeg": 0,
+        "latitude30DriftDeg": 0,
+        "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+    },
+    "back": {
+      "route": "deep-approach:arr-gas",
+      "mode": "0",
+      "phase": "0.57864",
+      "active": "explore-canvas",
+      "camera": null,
+      "measured": {
+        "upperLayerRadius": 1.012,
+        "upperEquatorDriftDeg": 0,
+        "deck": "Arrakis • folded jet deck",
+        "mode": 0,
+        "forecastHours": 0,
+        "equatorialDriftDeg": 0,
+        "latitude30DriftDeg": 0,
+        "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+    },
+    "buttonExit": {
+      "route": "",
+      "mode": "",
+      "phase": "0.04544",
+      "active": "explore-canvas",
+      "camera": null,
+      "measured": null,
+      "status": "hidden"
+    },
+    "travelFrames": 0,
+    "streamFrames": 0,
+    "id": "arr-gas",
+    "sys": "arrakis-dune",
+    "browser": "138.0.7204.0",
+    "viewport": [
+      1320,
+      820
+    ],
+    "entry": {
+      "route": "deep-approach:arr-gas",
+      "mode": "0",
+      "active": "compare",
+      "camera": null,
+      "measured": {
+        "upperLayerRadius": 1.012,
+        "upperEquatorDriftDeg": 0,
+        "deck": "Arrakis • folded jet deck",
+        "mode": 0,
+        "forecastHours": 0,
+        "equatorialDriftDeg": 0,
+        "latitude30DriftDeg": 0,
+        "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+    },
+    "frames": [
+      {
+        "phase": 12,
+        "before": {
+          "route": "deep-approach:arr-gas",
+          "mode": "0",
+          "phase": "0.12000",
+          "active": "scrub",
+          "camera": [
+            2074.00986,
+            53.934934,
+            -1576.17717,
+            -0.101066,
+            -0.595672,
+            -0.161178,
+            0.780373,
+            40
+          ],
+          "measured": {
+            "upperLayerRadius": 1.012,
+            "upperEquatorDriftDeg": 0,
+            "deck": "Arrakis • folded jet deck",
+            "mode": 0,
+            "forecastHours": 0,
+            "equatorialDriftDeg": 0,
+            "latitude30DriftDeg": 0,
+            "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+          },
+          "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "after": {
+          "route": "deep-approach:arr-gas",
+          "mode": "1",
+          "phase": "0.12000",
+          "active": "compare",
+          "camera": [
+            2074.00986,
+            53.934934,
+            -1576.17717,
+            -0.101066,
+            -0.595672,
+            -0.161178,
+            0.780373,
+            40
+          ],
+          "measured": {
+            "upperLayerRadius": 1.012,
+            "upperEquatorDriftDeg": 43.1532,
+            "deck": "Arrakis • folded jet deck",
+            "mode": 1,
+            "forecastHours": 36,
+            "equatorialDriftDeg": 45.72,
+            "latitude30DriftDeg": -29.30629966406541,
+            "label": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+          },
+          "status": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+        },
+        "restore": {
+          "route": "deep-approach:arr-gas",
+          "mode": "0",
+          "phase": "0.12000",
+          "active": "compare",
+          "camera": [
+            2074.00986,
+            53.934934,
+            -1576.17717,
+            -0.101066,
+            -0.595672,
+            -0.161178,
+            0.780373,
+            40
+          ],
+          "measured": {
+            "upperLayerRadius": 1.012,
+            "upperEquatorDriftDeg": 0,
+            "deck": "Arrakis • folded jet deck",
+            "mode": 0,
+            "forecastHours": 0,
+            "equatorialDriftDeg": 0,
+            "latitude30DriftDeg": 0,
+            "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+          },
+          "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "pathA": "12-a.png",
+        "pathB": "12-b.png",
+        "control": "12-restored.png",
+        "flightA": {
+          "position": [
+            2089.6784156137433,
+            46.178675380152804,
+            -1584.441509389002
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "flightB": {
+          "position": [
+            2089.6784156137433,
+            46.178675380152804,
+            -1584.441509389002
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "phase": 35,
+        "before": {
+          "route": "deep-approach:arr-gas",
+          "mode": "0",
+          "phase": "0.35000",
+          "active": "scrub",
+          "camera": [
+            2123.460834,
+            32.047816,
+            -1588.277734,
+            -0.088167,
+            -0.598351,
+            -0.151441,
+            0.781837,
+            40
+          ],
+          "measured": {
+            "upperLayerRadius": 1.012,
+            "upperEquatorDriftDeg": 0,
+            "deck": "Arrakis • folded jet deck",
+            "mode": 0,
+            "forecastHours": 0,
+            "equatorialDriftDeg": 0,
+            "latitude30DriftDeg": 0,
+            "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+          },
+          "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "after": {
+          "route": "deep-approach:arr-gas",
+          "mode": "1",
+          "phase": "0.35000",
+          "active": "compare",
+          "camera": [
+            2123.460834,
+            32.047816,
+            -1588.277734,
+            -0.088167,
+            -0.598351,
+            -0.151441,
+            0.781837,
+            40
+          ],
+          "measured": {
+            "upperLayerRadius": 1.012,
+            "upperEquatorDriftDeg": 43.1532,
+            "deck": "Arrakis • folded jet deck",
+            "mode": 1,
+            "forecastHours": 36,
+            "equatorialDriftDeg": 45.72,
+            "latitude30DriftDeg": -29.30629966406541,
+            "label": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+          },
+          "status": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+        },
+        "restore": {
+          "route": "deep-approach:arr-gas",
+          "mode": "0",
+          "phase": "0.35000",
+          "active": "compare",
+          "camera": [
+            2123.460834,
+            32.047816,
+            -1588.277734,
+            -0.088167,
+            -0.598351,
+            -0.151441,
+            0.781837,
+            40
+          ],
+          "measured": {
+            "upperLayerRadius": 1.012,
+            "upperEquatorDriftDeg": 0,
+            "deck": "Arrakis • folded jet deck",
+            "mode": 0,
+            "forecastHours": 0,
+            "equatorialDriftDeg": 0,
+            "latitude30DriftDeg": 0,
+            "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+          },
+          "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "pathA": "35-a.png",
+        "pathB": "35-b.png",
+        "control": "35-restored.png",
+        "flightA": {
+          "position": [
+            2138.7339771767324,
+            25.091620228460368,
+            -1596.330693058115
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "flightB": {
+          "position": [
+            2138.7339771767324,
+            25.091620228460368,
+            -1596.330693058115
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "phase": 62,
+        "before": {
+          "route": "deep-approach:arr-gas",
+          "mode": "0",
+          "phase": "0.62000",
+          "active": "scrub",
+          "camera": [
+            2150.347803,
+            20.189209,
+            -1594.565527,
+            -0.052512,
+            -0.621064,
+            -0.142541,
+            0.768898,
+            40
+          ],
+          "measured": {
+            "upperLayerRadius": 1.012,
+            "upperEquatorDriftDeg": 0,
+            "deck": "Arrakis • folded jet deck",
+            "mode": 0,
+            "forecastHours": 0,
+            "equatorialDriftDeg": 0,
+            "latitude30DriftDeg": 0,
+            "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+          },
+          "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "after": {
+          "route": "deep-approach:arr-gas",
+          "mode": "1",
+          "phase": "0.62000",
+          "active": "compare",
+          "camera": [
+            2150.347803,
+            20.189209,
+            -1594.565527,
+            -0.052512,
+            -0.621064,
+            -0.142541,
+            0.768898,
+            40
+          ],
+          "measured": {
+            "upperLayerRadius": 1.012,
+            "upperEquatorDriftDeg": 43.1532,
+            "deck": "Arrakis • folded jet deck",
+            "mode": 1,
+            "forecastHours": 36,
+            "equatorialDriftDeg": 45.72,
+            "latitude30DriftDeg": -29.30629966406541,
+            "label": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+          },
+          "status": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+        },
+        "restore": {
+          "route": "deep-approach:arr-gas",
+          "mode": "0",
+          "phase": "0.62000",
+          "active": "compare",
+          "camera": [
+            2150.347803,
+            20.189209,
+            -1594.565527,
+            -0.052512,
+            -0.621064,
+            -0.142541,
+            0.768898,
+            40
+          ],
+          "measured": {
+            "upperLayerRadius": 1.012,
+            "upperEquatorDriftDeg": 0,
+            "deck": "Arrakis • folded jet deck",
+            "mode": 0,
+            "forecastHours": 0,
+            "equatorialDriftDeg": 0,
+            "latitude30DriftDeg": 0,
+            "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+          },
+          "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "pathA": "62-a.png",
+        "pathB": "62-b.png",
+        "control": "62-restored.png",
+        "flightA": {
+          "position": [
+            2157.3895558891645,
+            16.883363311240593,
+            -1599.7532704432854
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "flightB": {
+          "position": [
+            2157.3895558891645,
+            16.883363311240593,
+            -1599.7532704432854
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "phase": 85,
+        "before": {
+          "route": "deep-approach:arr-gas",
+          "mode": "0",
+          "phase": "0.85000",
+          "active": "scrub",
+          "camera": [
+            2155.147591,
+            15.430001,
+            -1589.658194,
+            -0.032006,
+            -0.54616,
+            -0.053169,
+            0.835379,
+            40
+          ],
+          "measured": {
+            "upperLayerRadius": 1.012,
+            "upperEquatorDriftDeg": 0,
+            "deck": "Arrakis • folded jet deck",
+            "mode": 0,
+            "forecastHours": 0,
+            "equatorialDriftDeg": 0,
+            "latitude30DriftDeg": 0,
+            "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+          },
+          "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "after": {
+          "route": "deep-approach:arr-gas",
+          "mode": "1",
+          "phase": "0.85000",
+          "active": "compare",
+          "camera": [
+            2155.147591,
+            15.430001,
+            -1589.658194,
+            -0.032006,
+            -0.54616,
+            -0.053169,
+            0.835379,
+            40
+          ],
+          "measured": {
+            "upperLayerRadius": 1.012,
+            "upperEquatorDriftDeg": 43.1532,
+            "deck": "Arrakis • folded jet deck",
+            "mode": 1,
+            "forecastHours": 36,
+            "equatorialDriftDeg": 45.72,
+            "latitude30DriftDeg": -29.30629966406541,
+            "label": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+          },
+          "status": "沙暴巨星 · 云迹平流推演  T+36 h ｜ 赤道 45.7° · 北纬30° -29.3°"
+        },
+        "restore": {
+          "route": "deep-approach:arr-gas",
+          "mode": "0",
+          "phase": "0.85000",
+          "active": "compare",
+          "camera": [
+            2155.147591,
+            15.430001,
+            -1589.658194,
+            -0.032006,
+            -0.54616,
+            -0.053169,
+            0.835379,
+            40
+          ],
+          "measured": {
+            "upperLayerRadius": 1.012,
+            "upperEquatorDriftDeg": 0,
+            "deck": "Arrakis • folded jet deck",
+            "mode": 0,
+            "forecastHours": 0,
+            "equatorialDriftDeg": 0,
+            "latitude30DriftDeg": 0,
+            "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+          },
+          "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+        },
+        "pathA": "85-a.png",
+        "pathB": "85-b.png",
+        "control": "85-restored.png",
+        "flightA": {
+          "position": [
+            2161.2749273652425,
+            13.031992726132257,
+            -1595.9540664149613
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "flightB": {
+          "position": [
+            2161.2749273652425,
+            13.031992726132257,
+            -1595.9540664149613
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "reset": {
+      "route": "deep-approach:arr-gas",
+      "mode": "0",
+      "phase": "0.56452",
+      "active": "hold",
+      "camera": null,
+      "measured": {
+        "upperLayerRadius": 1.012,
+        "upperEquatorDriftDeg": 0,
+        "deck": "Arrakis • folded jet deck",
+        "mode": 0,
+        "forecastHours": 0,
+        "equatorialDriftDeg": 0,
+        "latitude30DriftDeg": 0,
+        "label": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+      },
+      "status": "沙暴巨星 · 云迹平流推演  T+0 h ｜ 赤道 0.0° · 北纬30° 0.0°"
+    },
+    "flight0": {
+      "sys": "arrakis-dune",
+      "id": "arr-gas",
+      "active": true,
+      "flight": {
+        "position": [
+          2155.0049885481503,
+          18.048300018385785,
+          -1599.5749904845366
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cam": "cruise"
+    },
+    "flight1": {
+      "sys": "arrakis-dune",
+      "id": "arr-gas",
+      "active": true,
+      "flight": {
+        "position": [
+          2155.673611686565,
+          17.736984889835426,
+          -1599.6562142261848
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cam": "cruise"
+    },
+    "manual0": {
+      "sys": "arrakis-dune",
+      "id": "arr-gas",
+      "active": false,
+      "flight": {
+        "position": [
+          2155.673611686565,
+          17.736984889835426,
+          -1599.6562142261848
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cam": "chase"
+    },
+    "manual1": {
+      "sys": "arrakis-dune",
+      "id": null,
+      "active": false,
+      "flight": {
+        "position": [
+          2156.7043194320304,
+          17.433398057880584,
+          -1599.8954121074842
+        ],
+        "velocity": [
+          7.8991318801322725,
+          -2.326626954376607,
+          -1.8331632978821788
+        ]
+      },
+      "cam": "chase"
+    },
+    "manualKey": "w",
+    "exit": {
+      "route": "",
+      "mode": "",
+      "phase": "0.57864",
+      "active": "explore-canvas",
+      "camera": null,
+      "measured": null,
+      "status": "hidden"
+    },
+    "neighbor": "arr-toxic",
+    "nonTarget": {
+      "route": "",
+      "mode": "",
+      "phase": "0.57864",
+      "active": "",
+      "camera": null,
+      "measured": null,
+      "status": "hidden"
+    },
+    "errors": []
+  },
+  "control": {
+    "12": {
+      "roiXYXY": [
+        600,
+        320,
+        782,
+        450
+      ],
+      "meanYA": 106.24327,
+      "meanYB": 108.91399,
+      "MAE": 28.68866,
+      "pixelsMaxDeltaAtLeast8": 20961,
+      "pixels": 23660,
+      "roiA": "f9cb29c8a37a9f24c2ff4b9367b51ea9a5bc063551bfddcf10e0763bdae5fefc",
+      "roiB": "165da633a42d121ac790c102f87d6ce0bfabc13013953f8256effa51e5174b31",
+      "restore": {
+        "meanYA": 106.24327,
+        "meanYB": 106.24327,
+        "MAE": 0.0,
+        "pixelsMaxDeltaAtLeast8": 0,
+        "pixels": 23660,
+        "roiA": "f9cb29c8a37a9f24c2ff4b9367b51ea9a5bc063551bfddcf10e0763bdae5fefc",
+        "roiB": "f9cb29c8a37a9f24c2ff4b9367b51ea9a5bc063551bfddcf10e0763bdae5fefc"
+      }
+    },
+    "35": {
+      "roiXYXY": [
+        590,
+        315,
+        841,
+        475
+      ],
+      "meanYA": 99.51967,
+      "meanYB": 97.33323,
+      "MAE": 27.15398,
+      "pixelsMaxDeltaAtLeast8": 34464,
+      "pixels": 40160,
+      "roiA": "c4237202cc73df673da0b69735533cff38b19fece75d57f279874a4de185885b",
+      "roiB": "1f5cb08f7a9ec593b0dc19cd55e772296c84829657935f99b5c7a194283a668e",
+      "restore": {
+        "meanYA": 99.51967,
+        "meanYB": 99.51967,
+        "MAE": 0.0,
+        "pixelsMaxDeltaAtLeast8": 0,
+        "pixels": 40160,
+        "roiA": "c4237202cc73df673da0b69735533cff38b19fece75d57f279874a4de185885b",
+        "roiB": "c4237202cc73df673da0b69735533cff38b19fece75d57f279874a4de185885b"
+      }
+    },
+    "62": {
+      "roiXYXY": [
+        570,
+        310,
+        850,
+        473
+      ],
+      "meanYA": 103.0657,
+      "meanYB": 101.90926,
+      "MAE": 24.2137,
+      "pixelsMaxDeltaAtLeast8": 38319,
+      "pixels": 45640,
+      "roiA": "18bed5f0819ae0464e4980971625b2fd640ffaebc67277242964daa9b3d47ad9",
+      "roiB": "5a673e621ca31cda1fb11454b4b6230143ba3e7e770af6b654fd71bf9dc83bf4",
+      "restore": {
+        "meanYA": 103.0657,
+        "meanYB": 103.0657,
+        "MAE": 0.0,
+        "pixelsMaxDeltaAtLeast8": 0,
+        "pixels": 45640,
+        "roiA": "18bed5f0819ae0464e4980971625b2fd640ffaebc67277242964daa9b3d47ad9",
+        "roiB": "18bed5f0819ae0464e4980971625b2fd640ffaebc67277242964daa9b3d47ad9"
+      }
+    },
+    "85": {
+      "roiXYXY": [
+        553,
+        320,
+        817,
+        487
+      ],
+      "meanYA": 107.05306,
+      "meanYB": 103.5712,
+      "MAE": 24.56595,
+      "pixelsMaxDeltaAtLeast8": 35809,
+      "pixels": 44088,
+      "roiA": "2a08e9efe6e1d8a1a351c7638180d2af88be9346ceefaa8c1773265ce8d17996",
+      "roiB": "a08368b4c001ef8b139328f7f8ee7e5c2bbed03dca46a4f90d07af3e06949230",
+      "restore": {
+        "meanYA": 107.05306,
+        "meanYB": 107.05306,
+        "MAE": 0.0,
+        "pixelsMaxDeltaAtLeast8": 0,
+        "pixels": 44088,
+        "roiA": "2a08e9efe6e1d8a1a351c7638180d2af88be9346ceefaa8c1773265ce8d17996",
+        "roiB": "2a08e9efe6e1d8a1a351c7638180d2af88be9346ceefaa8c1773265ce8d17996"
+      }
+    }
+  },
+  "draw": {
+    "62": {
+      "roi": [
+        205,
+        118,
+        818,
+        325
+      ],
+      "render": {
+        "V3": {
+          "total": 126891,
+          "componentsAt25": 28,
+          "largest25": 14014,
+          "p95": 92.0,
+          "clear": 48327,
+          "strong": 50924,
+          "clearToHigh": 16656,
+          "highToClear": 31153,
+          "files": {
+            "a-on": {
+              "file": "diagnostics/v3-62-a-on-roi.png",
+              "sha256": "2ec2bf92d175d43af4684e00ecfc2d1937ffb5d1915f3de468847bac1c2a34aa",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                205,
+                118,
+                818,
+                325
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "554e0b00d618331e23e755aa448c7a4e2065306bbe2c2d9a02cd74979e65fd4f"
+            },
+            "a-deck": {
+              "file": "diagnostics/v3-62-a-deck-roi.png",
+              "sha256": "05daf3fefd39ceee8ee59dcc4e11525e9e7bdbecd52726d0f3dcfe910f0ef730",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                205,
+                118,
+                818,
+                325
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "17b1a468b269a23e84d6e5d5729a3779f827e8fe4117ad7e14b0f5690a27d0dc"
+            },
+            "a-restore": {
+              "file": "diagnostics/v3-62-a-restore-roi.png",
+              "sha256": "2ec2bf92d175d43af4684e00ecfc2d1937ffb5d1915f3de468847bac1c2a34aa",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                205,
+                118,
+                818,
+                325
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "554e0b00d618331e23e755aa448c7a4e2065306bbe2c2d9a02cd74979e65fd4f"
+            },
+            "b-on": {
+              "file": "diagnostics/v3-62-b-on-roi.png",
+              "sha256": "18752a85ddaa291f0b4cbcb661cdb96c5cdc811db51e5c9d37e095057cffb369",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                205,
+                118,
+                818,
+                325
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "e4c26e681de138c383aa8b58ef40747ee4d84827aa8b2cfec44bb509de3e95bf"
+            },
+            "b-deck": {
+              "file": "diagnostics/v3-62-b-deck-roi.png",
+              "sha256": "16957b4eb5893c3e0eefea6856903e09d724981df6a1fa9b6ac3744cc2ef3246",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                205,
+                118,
+                818,
+                325
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "b96263b39f3250a8a87a0905340984b978b4a7885c35689c24dc8435cda75d5a"
+            },
+            "b-restore": {
+              "file": "diagnostics/v3-62-b-restore-roi.png",
+              "sha256": "18752a85ddaa291f0b4cbcb661cdb96c5cdc811db51e5c9d37e095057cffb369",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                205,
+                118,
+                818,
+                325
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "e4c26e681de138c383aa8b58ef40747ee4d84827aa8b2cfec44bb509de3e95bf"
+            }
+          }
+        },
+        "V4": {
+          "total": 126891,
+          "componentsAt25": 33,
+          "largest25": 10105,
+          "p95": 66.0,
+          "clear": 87798,
+          "strong": 19427,
+          "clearToHigh": 11519,
+          "highToClear": 27471,
+          "files": {
+            "a-on": {
+              "file": "diagnostics/v4-62-a-on-roi.png",
+              "sha256": "d56f05808b7485a1aa38e4789daa7ba184859a1cda36cad260886c044f9fd3f6",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                205,
+                118,
+                818,
+                325
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "c37c519d2d91132bd0c5330b189d5548cac588a61874e3c32495f9281d377448"
+            },
+            "a-deck": {
+              "file": "diagnostics/v4-62-a-deck-roi.png",
+              "sha256": "dcfa6adfe1065d6d73e797e38ae83cbd1eddbfbc32cd7f3fffab3fb2f32321fd",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                205,
+                118,
+                818,
+                325
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "0a18a189a8573e80825b9e3c01c9e593d25bd3f6368eca738057cc8aa524a8e8"
+            },
+            "a-restore": {
+              "file": "diagnostics/v4-62-a-restore-roi.png",
+              "sha256": "d56f05808b7485a1aa38e4789daa7ba184859a1cda36cad260886c044f9fd3f6",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                205,
+                118,
+                818,
+                325
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "c37c519d2d91132bd0c5330b189d5548cac588a61874e3c32495f9281d377448"
+            },
+            "b-on": {
+              "file": "diagnostics/v4-62-b-on-roi.png",
+              "sha256": "b1dfb7c608accc7be45f64a77fc43277e7ebd9a566949d5dcb24409d636218ef",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                205,
+                118,
+                818,
+                325
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "bf98f6aacf83451d01cadb0abeb1c613080a3554a465766654b1f59d0b0b75d1"
+            },
+            "b-deck": {
+              "file": "diagnostics/v4-62-b-deck-roi.png",
+              "sha256": "5c01f45ab12cfaffef1a6d9fbacca03545924da77075560a84790a7d0f1570c7",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                205,
+                118,
+                818,
+                325
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "c6e8f98c98fd544aa288840e08038327028c422d92295c486ed731c2801bfd1a"
+            },
+            "b-restore": {
+              "file": "diagnostics/v4-62-b-restore-roi.png",
+              "sha256": "b1dfb7c608accc7be45f64a77fc43277e7ebd9a566949d5dcb24409d636218ef",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                205,
+                118,
+                818,
+                325
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "bf98f6aacf83451d01cadb0abeb1c613080a3554a465766654b1f59d0b0b75d1"
+            }
+          }
+        }
+      }
+    },
+    "85": {
+      "roi": [
+        570,
+        66,
+        955,
+        203
+      ],
+      "render": {
+        "V3": {
+          "total": 52745,
+          "componentsAt25": 5,
+          "largest25": 10562,
+          "p95": 87.0,
+          "clear": 17615,
+          "strong": 21016,
+          "clearToHigh": 7906,
+          "highToClear": 12197,
+          "files": {
+            "a-on": {
+              "file": "diagnostics/v3-85-a-on-roi.png",
+              "sha256": "7faf20a1f65e538cf359b6056365a42c6f1607dda6f256fb5b79b46b08411d7e",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                570,
+                66,
+                955,
+                203
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "432c709da8f1015b4049456a97b20abe513eb66903b64b9d87c6502466fdacfe"
+            },
+            "a-deck": {
+              "file": "diagnostics/v3-85-a-deck-roi.png",
+              "sha256": "e8c27b10617dec7958a227b92a64a550323deff011791613bdc31c3a88c4199a",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                570,
+                66,
+                955,
+                203
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "a126b492581c77e026fb975080e2acae80bb096f2123985adfebd96e16b32a93"
+            },
+            "a-restore": {
+              "file": "diagnostics/v3-85-a-restore-roi.png",
+              "sha256": "7faf20a1f65e538cf359b6056365a42c6f1607dda6f256fb5b79b46b08411d7e",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                570,
+                66,
+                955,
+                203
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "432c709da8f1015b4049456a97b20abe513eb66903b64b9d87c6502466fdacfe"
+            },
+            "b-on": {
+              "file": "diagnostics/v3-85-b-on-roi.png",
+              "sha256": "a2fb42ba39749f6800b46fc5091b63412f4dee909d450e2256feaa76f54be748",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                570,
+                66,
+                955,
+                203
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "91f11696b17c8bb8a9b059a56af40d7d958ebd06e545fc21d35565544b1f647b"
+            },
+            "b-deck": {
+              "file": "diagnostics/v3-85-b-deck-roi.png",
+              "sha256": "8d7b8dd825b9167a2e5ff260e0efdb16de47d7030d02676457bd2ef4db1597db",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                570,
+                66,
+                955,
+                203
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "e39aee9dda0e5d491affca66efca1553e213c36093528efd2dfde4f501ab0e2c"
+            },
+            "b-restore": {
+              "file": "diagnostics/v3-85-b-restore-roi.png",
+              "sha256": "a2fb42ba39749f6800b46fc5091b63412f4dee909d450e2256feaa76f54be748",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                570,
+                66,
+                955,
+                203
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "91f11696b17c8bb8a9b059a56af40d7d958ebd06e545fc21d35565544b1f647b"
+            }
+          }
+        },
+        "V4": {
+          "total": 52745,
+          "componentsAt25": 14,
+          "largest25": 556,
+          "p95": 19.0,
+          "clear": 44308,
+          "strong": 2001,
+          "clearToHigh": 8122,
+          "highToClear": 3903,
+          "files": {
+            "a-on": {
+              "file": "diagnostics/v4-85-a-on-roi.png",
+              "sha256": "cb47da1bcbf1f215736ac2c87e8155335c45fcb7028e17739e74462a397c6ba3",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                570,
+                66,
+                955,
+                203
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "c558adf0e8e73bc07fcf955d717b46125666da6313b4f3a75a9ca982350a7aac"
+            },
+            "a-deck": {
+              "file": "diagnostics/v4-85-a-deck-roi.png",
+              "sha256": "a4d61e32b0e0c3a054d652c358f09c07caa49cc58fbb33775cce2dee6ecf8799",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                570,
+                66,
+                955,
+                203
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "720d7673fca4c8fa641bc1bfe045e50fa8f16ffb46b1c09428ba6ab644c96359"
+            },
+            "a-restore": {
+              "file": "diagnostics/v4-85-a-restore-roi.png",
+              "sha256": "cb47da1bcbf1f215736ac2c87e8155335c45fcb7028e17739e74462a397c6ba3",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                570,
+                66,
+                955,
+                203
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "c558adf0e8e73bc07fcf955d717b46125666da6313b4f3a75a9ca982350a7aac"
+            },
+            "b-on": {
+              "file": "diagnostics/v4-85-b-on-roi.png",
+              "sha256": "b8ad58189c5a4bdc7f4a3936f497974f4f7e0973ec9290b1babe9094ffed9d7f",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                570,
+                66,
+                955,
+                203
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "0c5fa837e1e2293370c74454e6827797195d484cf76758792206416dd50123bc"
+            },
+            "b-deck": {
+              "file": "diagnostics/v4-85-b-deck-roi.png",
+              "sha256": "1785464ec51a95c2eae26b17005b7c98bac1abc0ebaec4f0c2b097049432a58e",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                570,
+                66,
+                955,
+                203
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "f78141f6b5c6c609f1c26a8ddb0c68e73cc8e407dad7469004b0237130bd2808"
+            },
+            "b-restore": {
+              "file": "diagnostics/v4-85-b-restore-roi.png",
+              "sha256": "b8ad58189c5a4bdc7f4a3936f497974f4f7e0973ec9290b1babe9094ffed9d7f",
+              "captureOrigin": "diagnostic-only",
+              "bounds": [
+                570,
+                66,
+                955,
+                203
+              ],
+              "originalViewport": [
+                1320,
+                820
+              ],
+              "originalSHA256": "0c5fa837e1e2293370c74454e6827797195d484cf76758792206416dd50123bc"
+            }
+          }
+        }
+      }
+    }
+  },
+  "polarViewport": {
+    "roi": [
+      382,
+      38,
+      682,
+      264
+    ],
+    "MAE": 0.2614650934119961,
+    "count": 67800,
+    "atLeast8": 248
+  },
+  "layerField": {
+    "changed": 91037,
+    "total": 2097152,
+    "bounds": [
+      780,
+      502,
+      1532,
+      705
+    ],
+    "polarExact": true,
+    "vergeToClear": 8182
+  },
+  "defaultFlight": {
+    "clip": {
+      "file": "flight-source.mp4",
+      "sha256": "1bcae7bd8d7d12448cec2c57d0332b12f3d687e0729a1484abb1b6064edcbc98"
+    },
+    "seconds": 51.94397521018982,
+    "frames": 148,
+    "last": {
+      "last": {
+        "sys": "arrakis-dune",
+        "id": "arr-gas",
+        "active": false,
+        "flight": {
+          "position": [
+            2241.9261611241154,
+            11.603969412468349,
+            -1447.85484082561
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "cam": "chase"
+      },
+      "errors": []
+    }
+  },
+  "defaultStills": {
+    "info": [
+      {
+        "arc": 25,
+        "before": {
+          "arc": 27.18043765678909,
+          "active": true,
+          "pos": [
+            2083.5003089327924,
+            53.45520070032638,
+            -1564.8576990314227
+          ],
+          "time": 9031
+        },
+        "after": {
+          "arc": 47.40515133678146,
+          "active": true,
+          "pos": [
+            2102.320688590457,
+            46.86375605850216,
+            -1561.4857343223528
+          ],
+          "time": 11132
+        }
+      },
+      {
+        "arc": 96,
+        "before": {
+          "arc": 96.39458873230106,
+          "active": true,
+          "pos": [
+            2147.790644721327,
+            32.02090477907628,
+            -1550.9843097640041
+          ],
+          "time": 16814.599999999977
+        },
+        "after": {
+          "arc": 110.87699066645408,
+          "active": true,
+          "pos": [
+            2161.1013602810813,
+            28.09807078419974,
+            -1546.844858429008
+          ],
+          "time": 19076.5
+        }
+      },
+      {
+        "arc": 169,
+        "before": {
+          "arc": 170.24266292260634,
+          "active": true,
+          "pos": [
+            2208.119492112979,
+            17.742363662991917,
+            -1513.204117234288
+          ],
+          "time": 32526.599999999977
+        },
+        "after": {
+          "arc": 179.32273447947023,
+          "active": true,
+          "pos": [
+            2213.915593448564,
+            16.781248285030983,
+            -1506.2858565368028
+          ],
+          "time": 35143.30000000005
+        }
+      }
+    ],
+    "last": {
+      "sys": "arrakis-dune",
+      "id": "arr-gas",
+      "active": false,
+      "flight": {
+        "position": [
+          2242.6621628301505,
+          11.609710944831221,
+          -1446.4963854104371
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cam": "chase"
+    },
+    "errors": []
+  },
+  "takeover": {
+    "control": {
+      "mode": "control",
+      "key": "F16",
+      "phase": 0.55,
+      "exitFocusMS": 894.2000000001863,
+      "postExitWaitFrames": 18,
+      "intervals": 12,
+      "samples": [
+        {
+          "t": 21947,
+          "pos": [
+            2154.26440577045,
+            18.384756266125688,
+            -1599.4805967686934
+          ]
+        },
+        {
+          "t": 22713.6,
+          "pos": [
+            2154.26440577045,
+            18.384756266125688,
+            -1599.4805967686934
+          ]
+        },
+        {
+          "t": 23147,
+          "pos": [
+            2154.26440577045,
+            18.384756266125688,
+            -1599.4805967686934
+          ]
+        },
+        {
+          "t": 23380.3,
+          "pos": [
+            2154.26440577045,
+            18.384756266125688,
+            -1599.4805967686934
+          ]
+        },
+        {
+          "t": 23880.2,
+          "pos": [
+            2154.26440577045,
+            18.384756266125688,
+            -1599.4805967686934
+          ]
+        },
+        {
+          "t": 24430.2,
+          "pos": [
+            2154.26440577045,
+            18.384756266125688,
+            -1599.4805967686934
+          ]
+        },
+        {
+          "t": 24963.5,
+          "pos": [
+            2154.26440577045,
+            18.384756266125688,
+            -1599.4805967686934
+          ]
+        },
+        {
+          "t": 25480.2,
+          "pos": [
+            2154.26440577045,
+            18.384756266125688,
+            -1599.4805967686934
+          ]
+        },
+        {
+          "t": 26013.5,
+          "pos": [
+            2154.26440577045,
+            18.384756266125688,
+            -1599.4805967686934
+          ]
+        },
+        {
+          "t": 26530.2,
+          "pos": [
+            2154.26440577045,
+            18.384756266125688,
+            -1599.4805967686934
+          ]
+        },
+        {
+          "t": 27080.1,
+          "pos": [
+            2154.26440577045,
+            18.384756266125688,
+            -1599.4805967686934
+          ]
+        },
+        {
+          "t": 27596.8,
+          "pos": [
+            2154.26440577045,
+            18.384756266125688,
+            -1599.4805967686934
+          ]
+        },
+        {
+          "t": 28130,
+          "pos": [
+            2154.26440577045,
+            18.384756266125688,
+            -1599.4805967686934
+          ]
+        }
+      ],
+      "displacement": 0,
+      "neighborDraws": {
+        "target": "arr-gas",
+        "adjacentId": "arr-toxic",
+        "intervals": 8,
+        "targetDraws": 18,
+        "adjacentDraws": 0,
+        "returnedDraws": 18
+      },
+      "errors": []
+    },
+    "w": {
+      "mode": "w",
+      "key": "w",
+      "phase": 0.55,
+      "exitFocusMS": 1005.5,
+      "postExitWaitFrames": 18,
+      "intervals": 12,
+      "samples": [
+        {
+          "t": 22776.8,
+          "pos": [
+            2155.283373195681,
+            18.072581562379373,
+            -1599.7188299976428
+          ]
+        },
+        {
+          "t": 23060.1,
+          "pos": [
+            2157.0649028975886,
+            17.526785403310146,
+            -1600.1353492727885
+          ]
+        },
+        {
+          "t": 23493.5,
+          "pos": [
+            2158.9593620895503,
+            16.946391739719058,
+            -1600.5782713125304
+          ]
+        },
+        {
+          "t": 24043.5,
+          "pos": [
+            2160.790685136472,
+            16.38534070365993,
+            -1601.0064322055232
+          ]
+        },
+        {
+          "t": 24676.7,
+          "pos": [
+            2162.498971291607,
+            15.861983713840738,
+            -1601.4058272368354
+          ]
+        },
+        {
+          "t": 25260.1,
+          "pos": [
+            2164.064881016439,
+            15.382245704225928,
+            -1601.7719348480819
+          ]
+        },
+        {
+          "t": 26226.7,
+          "pos": [
+            2165.4885953380485,
+            14.946071214676271,
+            -1602.1047973631532
+          ]
+        },
+        {
+          "t": 26760,
+          "pos": [
+            2166.780681924552,
+            14.550222694528612,
+            -1602.4068854888021
+          ]
+        },
+        {
+          "t": 26910,
+          "pos": [
+            2167.624755966892,
+            14.29162898722941,
+            -1602.604228877413
+          ]
+        },
+        {
+          "t": 27526.6,
+          "pos": [
+            2168.7265093767933,
+            13.954091656966371,
+            -1602.8618173594857
+          ]
+        },
+        {
+          "t": 28159.9,
+          "pos": [
+            2169.741333191361,
+            13.643186405411756,
+            -1603.0990818177722
+          ]
+        },
+        {
+          "t": 28793.3,
+          "pos": [
+            2170.6857623995497,
+            13.353847510982758,
+            -1603.3198881107014
+          ]
+        },
+        {
+          "t": 29376.6,
+          "pos": [
+            2171.5733308410886,
+            13.081928695492671,
+            -1603.5274004320036
+          ]
+        }
+      ],
+      "displacement": 17.45779324199993,
+      "errors": []
+    }
+  },
+  "heldFrameTime": [
+    {
+      "version": "V3",
+      "p50": 349.90000000000055,
+      "p95": 400.0,
+      "trace": {
+        "records": [
+          13462.2,
+          13828.8,
+          14162.1,
+          14562.1,
+          14895.4,
+          15245.4,
+          15612.1,
+          15962,
+          16295.4,
+          16645.3,
+          17045.3,
+          17428.7,
+          17778.6,
+          18112,
+          18495.3,
+          18845.2,
+          19195.3,
+          19511.9,
+          19861.9,
+          20211.9,
+          20578.6,
+          20895.2,
+          21228.6,
+          21545.2,
+          21878.5,
+          22195.2,
+          22545.1,
+          22945.1,
+          23295.1,
+          23645.1,
+          23945,
+          24278.4,
+          24645.1
+        ],
+        "warmup": 6,
+        "pose": [
+          2150.347803,
+          20.189209,
+          -1594.565527,
+          -0.052512,
+          -0.621064,
+          -0.142541,
+          0.768898,
+          40
+        ],
+        "phase": 0.62,
+        "errors": []
+      }
+    },
+    {
+      "version": "V4",
+      "p50": 316.7000000000007,
+      "p95": 333.39999999999947,
+      "trace": {
+        "records": [
+          12725,
+          13041.7,
+          13358.3,
+          13674.9,
+          13991.6,
+          14308.3,
+          14608.3,
+          14941.6,
+          15241.6,
+          15574.9,
+          15891.6,
+          16224.8,
+          16574.8,
+          16891.5,
+          17224.8,
+          17541.5,
+          17874.8,
+          18174.8,
+          18491.5,
+          18824.7,
+          19141.4,
+          19458,
+          19791.3,
+          20108,
+          20441.4,
+          20758.1,
+          21091.3,
+          21408,
+          21707.9,
+          22041.3,
+          22374.6,
+          22707.9,
+          23041.3
+        ],
+        "warmup": 6,
+        "pose": [
+          2150.347803,
+          20.189209,
+          -1594.565527,
+          -0.052512,
+          -0.621064,
+          -0.142541,
+          0.768898,
+          40
+        ],
+        "phase": 0.62,
+        "errors": []
+      }
+    },
+    {
+      "version": "V4",
+      "p50": 333.2999999999993,
+      "p95": 374.1700000000017,
+      "trace": {
+        "records": [
+          12954,
+          13270.7,
+          13570.7,
+          13887.3,
+          14220.6,
+          14537.3,
+          14887.3,
+          15220.6,
+          15537.2,
+          15937.3,
+          16270.5,
+          16603.9,
+          16937.2,
+          17253.9,
+          17587.1,
+          17887.1,
+          18203.8,
+          18537.1,
+          18870.5,
+          19170.4,
+          19503.7,
+          19820.4,
+          20153.7,
+          20487.1,
+          20820.3,
+          21187,
+          21503.7,
+          21820.3,
+          22170.3,
+          22503.7,
+          22870.3,
+          23203.6,
+          23586.9
+        ],
+        "warmup": 6,
+        "pose": [
+          2150.347803,
+          20.189209,
+          -1594.565527,
+          -0.052512,
+          -0.621064,
+          -0.142541,
+          0.768898,
+          40
+        ],
+        "phase": 0.62,
+        "errors": []
+      }
+    },
+    {
+      "version": "V3",
+      "p50": 333.3000000000002,
+      "p95": 416.6449999999995,
+      "trace": {
+        "records": [
+          13432,
+          13765.3,
+          14098.6,
+          14431.9,
+          14798.6,
+          15131.9,
+          15431.9,
+          15815.2,
+          16148.5,
+          16498.5,
+          16915.2,
+          17331.8,
+          17765.1,
+          18098.5,
+          18398.4,
+          18731.7,
+          19065.1,
+          19398.4,
+          19715.1,
+          20048.4,
+          20381.7,
+          20698.3,
+          21048.3,
+          21381.6,
+          21698.3,
+          22031.6,
+          22365,
+          22698.3,
+          23048.3,
+          23398.2,
+          23731.5,
+          24081.6,
+          24414.8
+        ],
+        "warmup": 6,
+        "pose": [
+          2150.347803,
+          20.189209,
+          -1594.565527,
+          -0.052512,
+          -0.621064,
+          -0.142541,
+          0.768898,
+          40
+        ],
+        "phase": 0.62,
+        "errors": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "arr-gas",
+  "sourceCommit": "838643feceef2b8fdb6a59d12c8138710422ab89afedaa734f7c2663a7391865",
+  "build": "2bb4d77d15f29503d9d72befafd908bfd1f917e2a5e59ac628f5b6e5d0ca4098",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "12a3d2a7f7b58a77a0922abb55866035a8ffa83d60458d5ef752ed9aa847d986"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "a2dc6b845e73b2a8bbe13089163aaf21afd51751eca4e13abeafcc2cb207a38c"
+    }
+  },
+  "routes": {
+    "deep-approach:arr-gas": {
+      "kind": "flight-scene",
+      "entry": "Arrakis navigation selects and flies into arr-gas; default upper and lower cloud layers render without G.",
+      "exit": "Escape and visible return leave dive; W takes over with measured ship travel.",
+      "reset": "Close G while +36, reopen at 0. Escape/re-entry remounts default mode.",
+      "neighbor": "Tracked actual shader draws on arr-gas -> arr-toxic -> arr-gas.",
+      "focus": "G focuses comparison; after Escape or visible exit, focus returns to the Explore canvas.",
+      "change": {
+        "channel": "main-renderer",
+        "action": "Click native comparison button at held 62% and return to T0.",
+        "before": "T+0, RGB luminance proxy 103.0657",
+        "after": "T+36, lower +45.72°, upper +43.1532°; RGB8 MAE 24.2137"
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "1422e2cc5195a39f0ab6a8d3ceb63307ac10de88ee4eb1abbb13be9c565e7b13"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/arrival.png",
+      "sha256": "39a456b662adb93c02cf23db70e04c64f52dffbb8aab24ae6c4f53c0b12162c2",
+      "caption": "默认进入 · G 前的独立高云和极冠",
+      "route": "deep-approach:arr-gas",
+      "build": "2bb4d77d15f29503d9d72befafd908bfd1f917e2a5e59ac628f5b6e5d0ca4098",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/12-a.png",
+      "sha256": "0e5143581fe53ecd1393fb687e5d64fee9691ebaa24179c6f78f096f89bf593c",
+      "caption": "12% Far / retained offset polar eddies · T+0",
+      "route": "deep-approach:arr-gas",
+      "build": "2bb4d77d15f29503d9d72befafd908bfd1f917e2a5e59ac628f5b6e5d0ca4098",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/12-b.png",
+      "sha256": "5accd87bde3e7475fd8025efdff0a9f39cad91c8de012093b07765fc9e71f768",
+      "caption": "12% Far / retained offset polar eddies · T+36",
+      "route": "deep-approach:arr-gas",
+      "build": "2bb4d77d15f29503d9d72befafd908bfd1f917e2a5e59ac628f5b6e5d0ca4098",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/35-a.png",
+      "sha256": "446f2c1e5a43e00a09eba0aacca525110a71bb06a10d70077948500419d48203",
+      "caption": "35% Middle / separated cloud banks · T+0",
+      "route": "deep-approach:arr-gas",
+      "build": "2bb4d77d15f29503d9d72befafd908bfd1f917e2a5e59ac628f5b6e5d0ca4098",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/35-b.png",
+      "sha256": "db34a85c03217f6e1abd38a8c858967e0d2cb8ffb134c48ad23b6689b61d41d3",
+      "caption": "35% Middle / separated cloud banks · T+36",
+      "route": "deep-approach:arr-gas",
+      "build": "2bb4d77d15f29503d9d72befafd908bfd1f917e2a5e59ac628f5b6e5d0ca4098",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/62-a.png",
+      "sha256": "aa70911717a540e8d058ad9e742cabdbd39040df585a1ed43bdb7e8ff031fe3f",
+      "caption": "62% Close / torn layers and clear slots · T+0",
+      "route": "deep-approach:arr-gas",
+      "build": "2bb4d77d15f29503d9d72befafd908bfd1f917e2a5e59ac628f5b6e5d0ca4098",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/62-b.png",
+      "sha256": "d0bfeecb81862e1c54ca39d274c6f533623b15a5545bb240729da59179657dc9",
+      "caption": "62% Close / torn layers and clear slots · T+36",
+      "route": "deep-approach:arr-gas",
+      "build": "2bb4d77d15f29503d9d72befafd908bfd1f917e2a5e59ac628f5b6e5d0ca4098",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/85-a.png",
+      "sha256": "749d941d3a4c2d55cdc30314791e796e4f912c0037a2029868ab3ed07d2d0c34",
+      "caption": "85% Departure / upper-right arc · T+0",
+      "route": "deep-approach:arr-gas",
+      "build": "2bb4d77d15f29503d9d72befafd908bfd1f917e2a5e59ac628f5b6e5d0ca4098",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/85-b.png",
+      "sha256": "08783a8a6bf3b418a075290ddca3c34dcf6fe62647b80fd3650f75bbf6399e9f",
+      "caption": "85% Departure / upper-right arc · T+36",
+      "route": "deep-approach:arr-gas",
+      "build": "2bb4d77d15f29503d9d72befafd908bfd1f917e2a5e59ac628f5b6e5d0ca4098",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/default-25.png",
+      "sha256": "99d9263e89e8290a9d620aeb3376034b8b58153d3ed1823c1ffa8fffc2647a6b",
+      "caption": "默认 G 未开启 / 航程 25 游戏单位",
+      "route": "deep-approach:arr-gas",
+      "build": "2bb4d77d15f29503d9d72befafd908bfd1f917e2a5e59ac628f5b6e5d0ca4098",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/default-96.png",
+      "sha256": "e63d1a38f6f177ee66478e4281ecc235d43dc223f5b66e6d9fb9b86769e21245",
+      "caption": "默认 G 未开启 / 航程 96 游戏单位",
+      "route": "deep-approach:arr-gas",
+      "build": "2bb4d77d15f29503d9d72befafd908bfd1f917e2a5e59ac628f5b6e5d0ca4098",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    },
+    {
+      "file": "frames/default-169.png",
+      "sha256": "0246ee137b625384cb2f254ad38a23d266364e1547f31577bb65ca1cc68d18b0",
+      "caption": "默认 G 未开启 / 航程 169 游戏单位",
+      "route": "deep-approach:arr-gas",
+      "build": "2bb4d77d15f29503d9d72befafd908bfd1f917e2a5e59ac628f5b6e5d0ca4098",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1320,
+        820
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "sheet.jpg",
+    "sha256": "4b0a049678b691a7a60f00de081fd76f708cc23da1ebbc4f0df5c284a1462f7e"
+  }
+}
