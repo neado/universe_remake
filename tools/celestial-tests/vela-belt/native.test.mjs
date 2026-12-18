@@ -8,3 +8,17 @@ test('broken shock fans have different filament counts/positions and line exposu
  const s=createNativeEffect({...x,pulsar:star}),h=s.getReadout().strands,o=s.toggle().strands;assert(h>o&&o>40);
  assert.notEqual(jet.material,m);assert.match(jet.material.fragmentShader,/0\.088/);s.dispose();assert.equal(jet.material,m);
 });
+test('returning to H-alpha retains the same geometry and beam material until leaving',()=>{
+ const x=args(),star=new T.Group(),base=new T.ShaderMaterial({fragmentShader:'float coreBeam;void main(){gl_FragColor=vec4(col, clamp(a, 0.0, 0.85));}'}),jet=new T.Mesh(new T.ConeGeometry(),base);
+ star.add(jet);const effect=createNativeEffect({...x,pulsar:star});
+ const group=x.body.children[1],geometries=group.children.map(v=>v.geometry),materials=group.children.map(v=>v.material),beam=jet.material;
+ let freed=0;for(const resource of [...geometries,...materials,beam])resource.addEventListener('dispose',()=>freed++);
+ for(let i=0;i<3;++i){
+  assert.equal(effect.toggle().band,'O III');assert.equal(effect.resetDefault().band,'Hα');
+  assert.equal(x.body.children[1],group);assert.equal(jet.material,beam);assert.equal(freed,0);
+  assert.deepEqual(group.children.map(v=>v.geometry),geometries);
+  assert.deepEqual(group.children.map(v=>v.visible),[true,false]);
+ }
+ effect.dispose();effect.dispose();assert.equal(freed,5);assert.equal(jet.material,base);
+ assert.deepEqual(x.body.children,[x.body.userData.rockInst]);const next=createNativeEffect({...x,pulsar:star});assert.equal(next.getReadout().band,'Hα');next.dispose();
+});

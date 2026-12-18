@@ -91,5 +91,5 @@ export function createNativeEffect({body,id,radius,systemId,route,pulsar}={}){
  const layers=[0,1].map(b=>new T.Mesh(fractureGeometry(b),new T.ShaderMaterial({uniforms:{band:{value:b}},vertexShader:vs,fragmentShader:fs,side:T.DoubleSide,transparent:true,depthWrite:false,forceSinglePass:true})));group.add(...layers);layers[1].visible=false;body.add(group);let alive=true,mode=0;
  const getReadout=()=>alive?{mode,band:mode?'O III':'Hα',channel:'main-renderer',strands:layers[mode].geometry.userData.strands,retainedStockRocks:440,label:mode?'[O III] · 断续的冷却前缘':'Hα · 氢丝与结团'}:null;
  const setMode=i=>{if(!alive||!(i===0||i===1))return null;layers[0].visible=!i;layers[1].visible=!!i;mode=i;return getReadout();};
- return{getReadout,setMode,toggle:()=>setMode(1-mode),update(){},dispose(){if(!alive)return;alive=false;undo();group.removeFromParent();layers.forEach(o=>{o.geometry.dispose();o.material.dispose()});group.clear();owners.delete(body);}};
+ return{getReadout,setMode,resetDefault:()=>setMode(0),toggle:()=>setMode(1-mode),update(){},dispose(){if(!alive)return;alive=false;undo();group.removeFromParent();layers.forEach(o=>{o.geometry.dispose();o.material.dispose()});group.clear();owners.delete(body);}};
 }
