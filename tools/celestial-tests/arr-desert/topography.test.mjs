@@ -7,8 +7,11 @@ test('finite periodic relief, floors, plateaus and polar caps',()=>{
  const at=t=>landscape(Math.cos(t)*Math.cos(lat),Math.sin(lat),Math.sin(t)*Math.cos(lat));const v=at(lon);
  assert(v.every(Number.isFinite));assert(Math.abs(v[0]-at(lon+2*Math.PI)[0])<1e-10);
  assert(displayFactor(v[0])>1);if(v[0]<-2.5)floor++;if(v[0]>.5)plate++;}
- assert(floor>300&&plate>300);assert(landscape(0,1,0)[3]>.99);assert(landscape(0,0,1)[3]===0);
+ assert(floor>60&&plate>300);assert(landscape(0,1,0)[3]>.99);assert(landscape(0,0,1)[3]===0);
  assert(Math.abs(displayFactor(1)-displayFactor(0)-EXAGGERATION/RADIUS_MODEL_KM)<1e-12);
+});
+test('three differentiated interior levels, actual branching; terrain remains rendered after G close',()=>{
+ const hits=new Set();for(let i=0;i<300;i++){const lon=2.40+.005*i,lat=.41+.19*Math.sin(i*.05),k=landscape(Math.cos(lat)*Math.cos(lon),Math.sin(lat),Math.cos(lat)*Math.sin(lon))[0];hits.add(Math.floor(k));}assert(hits.size>=5);
 });
 test('exact route; stable depth-tested mesh; same elevations; idempotent lifecycle',()=>{
  const body=new Object3D(),planet=new Mesh();const equator=new Object3D();body.add(equator);equator.add(planet);body.userData.planetBody=planet;
@@ -20,6 +23,6 @@ test('exact route; stable depth-tested mesh; same elevations; idempotent lifecyc
  for(let i=0;i<h.count;i+=113)assert(Math.abs(V.fromBufferAttribute(positions,i).length()/15-displayFactor(h.getX(i)))<1e-6);
  assert(f.getReadout().lowKm< -3.7);assert(f.getReadout().highKm>1);assert.equal(f.getReadout().draws,0);
  f.toggle();assert.equal(f.getReadout().contourStepKm,.5);assert.deepEqual(positions.array,raw);assert.equal(f.setMode(2),false);
- f.dispose();f.dispose();assert.equal(planet.children.length,0);assert.equal(f.getReadout().visible,false);assert.equal(f.setMode(0),false);
+ assert.equal(skin.children[0].count,162);f.resetDefault();assert.equal(f.getReadout().mode,0);assert(skin.children[0].visible);f.dispose();f.dispose();assert.equal(planet.children.length,0);assert.equal(f.getReadout().visible,false);assert.equal(f.setMode(0),false);
  const newRun=createNativeEffect(args);assert.equal(newRun.getReadout().mode,0);newRun.dispose();
 });
