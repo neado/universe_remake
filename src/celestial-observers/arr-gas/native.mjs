@@ -39,8 +39,8 @@ void main(){
  vec3 c=mix(deep,ochre,smoothstep(.12,.44,f.x));c=mix(c,sand,smoothstep(.36,.62,f.x));
  c=mix(c,ivory,smoothstep(.55,.84,f.x));
  // Lateral offset approximates shadow cast by a detached high layer on the receiving lower deck.
- float cast=texture2D(weather,uv+vec2(.0028*dot(sun,east),.007*dot(sun,pole))/max(.32,mu)).g;
- c*=1.-.25*cast;
+ float veilShade=texture2D(weather,uv+vec2(.0028*dot(sun,east),.007*dot(sun,pole))/max(.32,mu)).g;
+ c*=1.-.25*veilShade;
  float alpha=1.;
  if(highShell>.5){alpha=smoothstep(.08,.88,f.y)*.73;if(alpha<.016)discard;
    c=mix(vec3(.44,.365,.267),vec3(.77,.7,.56),.55*f.x+.45*f.y);}

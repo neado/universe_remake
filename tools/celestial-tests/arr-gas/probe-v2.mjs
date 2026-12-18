@@ -27,7 +27,7 @@ async function run(id) {
  p.setDefaultTimeout(90000);
  const errors=[];
  p.on('pageerror',e=>{errors.push(String(e));console.error(id,'pageerror',String(e));});
- p.on('console',m=>{ if (m.type()==='error' && !/ERR_FILE_NOT_FOUND/.test(m.text())) errors.push(m.text()); });
+ p.on('console',m=>{ if (m.type()==='error' && !/ERR_FILE_NOT_FOUND/.test(m.text())) {errors.push(m.text());console.error('console',m.text());} });
  const read=()=>p.locator('[data-native-flight]').evaluate(el=>({
   route:el.dataset.route, mode:el.dataset.mode, phase:el.dataset.phase,
   active:document.activeElement?.dataset.nativeFlightAction || document.activeElement?.id,
@@ -41,8 +41,9 @@ async function run(id) {
  const selector=act=>p.locator('[data-native-flight-action="'+act+'"]');
  const settled=()=>p.waitForTimeout(550);
  async function select(target) {
-   await p.keyboard.press('g');
-   await p.locator('button.colony-item[data-body-id="'+target+'"] strong').click();
+   const row=p.locator('button.colony-item[data-body-id="'+target+'"] strong');
+   if(!await row.isVisible())await p.locator('#btn-colony').click();
+   await row.click();
    await p.waitForFunction(t=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId===t,target);
  }
  async function setPhase(value) {
@@ -143,7 +144,7 @@ async function run(id) {
   await p.locator("[data-native-flight]").waitFor({state:"hidden"});
   const exit=await read();
   assert.equal(exit.active,'explore-canvas');
-  const manual0=await scene();
+  const manual0=await scene();console.log('exit',exit.active);
   // Give the post-dive transition time to release control at low frame rates.
   await p.waitForTimeout(1250);
   let manual1=await scene(), manualKey=null;
@@ -171,7 +172,7 @@ async function run(id) {
   const nonTarget=await read();
   assert(!nonTarget.route && nonTarget.status==='hidden');
   await p.keyboard.press('Escape');await p.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().activeDiveActive);
-  await select(id);await selector('launch').waitFor();const back=await read();assert.equal(back.mode,'0');assert(await selector('compare').isHidden());
+  console.log('neighbor released');await select(id);await selector('launch').waitFor();const back=await read();assert.equal(back.mode,'0');assert(await selector('compare').isHidden());
   await p.keyboard.press('g');await selector('exit').click();await p.waitForFunction(()=>!window.__ATLAS_EXPLORE__.getStatus().activeDiveActive);
   const buttonExit=await read();assert.equal(buttonExit.active,'explore-canvas');
   assert.equal(errors.length,0,errors.join('\n'));
