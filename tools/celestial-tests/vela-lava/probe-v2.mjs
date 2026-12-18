@@ -199,8 +199,21 @@ async function run(id) {
   const nonTarget=await read();
   assert.notEqual(nonTarget.route,'deep-approach:'+id); assert(!nonTarget.measured || nonTarget.measured.id!==id);
   assert.equal(errors.length,0,errors.join('\n'));
-  await select(id);await selector('launch').waitFor();await rendered(0);await p.keyboard.press('g');await selector('compare').waitFor();await selector('exit').click();await p.waitForFunction(()=>window.__ATLAS_EXPLORE__.getStatus().activeDiveActive===false);await p.locator('[data-native-flight]').waitFor({state:'hidden'});assert.equal((await read()).active,'explore-canvas');
+  // The ordinary neighbour does not use this target's comparison HUD. Leave its
+  // tour first, then re-open the guide from the native canvas (not a hidden row).
   const result={id,sys,defaultEntry,trace,perf,entry,frames,reset,flight0,flight1,manual0,manual1,manualKey,exit,neighbor,nonTarget,errors};
+  await writeFile(out+'/lifecycle-checkpoint.json',JSON.stringify(result,null,2));
+  for(let j=0;j<3 && (await scene()).active;j++){await p.keyboard.press('Escape');await p.waitForTimeout(350)}
+  console.log('neighbor return preflight',JSON.stringify(await scene()));
+  const item=p.locator('button.colony-item[data-body-id="'+id+'"] strong');
+  if(!await item.isVisible()){
+    const guide=p.locator('#btn-colony');
+    if(await guide.isVisible()){await guide.click()}else{await p.locator('#explore-canvas').click({position:{x:15,y:320}});await p.keyboard.press('Shift+g')}
+  }
+  await item.waitFor({timeout:7000});await item.click();
+  await p.waitForFunction(t=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId===t,id);
+  await selector('launch').waitFor();await rendered(0);await p.keyboard.press('g');await selector('compare').waitFor();await selector('exit').click();await p.waitForFunction(()=>window.__ATLAS_EXPLORE__.getStatus().activeDiveActive===false);await p.locator('[data-native-flight]').waitFor({state:'hidden'});assert.equal((await read()).active,'explore-canvas');
+  result.reentryButtonExit=await read();
   await writeFile(out+'/trial.json',JSON.stringify(result,null,2));
   console.log(JSON.stringify({id,ok:true,regions:frames.map(f=>f.phase),exit,neighbor,errors}));
  } finally { await p.close(); }
