@@ -66,3 +66,11 @@
    ['ori-desert', ['ancient-gate', orionDesert, '古沙遗迹地层风蚀对照', null, { defaultOnEntry: true }]],
    ['ori-icegiant', ['ancient-gate', orionShear, '双纬云迹 · 十六小时风切变', null, { defaultOnEntry: true }]],
    ['ori-moon', ['ancient-gate', orionMoon, '双向斜照陨坑', null, { defaultOnEntry: true }]],
+--- a/src/explore/explore-scene.js
++++ b/src/explore/explore-scene.js
+@@ -9325,4 +9325,5 @@
+       && this.currentSystemId === 'imperial-core' && this.wonderDive.bodyId === 'imp-inner-lava'
+       && this.wonderDive.hephaistosQuiet === true) this.shipGroup.visible = false;
++    if(this.warpState==='idle' && this.currentSystemId==='betelgeuse-supergiant' && this.wonderDive?.active && this.wonderDive.bodyId==='bet-belt' && this.wonderDive.systemId===this.currentSystemId && !this.skyPass)this.shipGroup.visible=false;
+     const dustFanObserving = this.wonderDive?.active && !this.skyPass && this.currentSystemId === 'dyson-horizon'
+       && this.wonderDive.systemId === 'dyson-horizon' && this.wonderDive.bodyId === 'dys-belt';
