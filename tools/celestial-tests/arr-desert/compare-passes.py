@@ -10,7 +10,7 @@ d=lambda q:hashlib.sha256(q.read_bytes()).hexdigest()
 a=json.loads((p/'capture-log.json').read_text())['steps']
 b=json.loads((o/'capture-log.json').read_text())['steps']
 canvas=Image.new('RGB',(1032,1050),(10,17,25));dr=ImageDraw.Draw(canvas);font=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',19,index=2)
-dr.text((12,4),'左：原版地形（按新版航路重拍）　右：新版地形　｜　同机位、固定曝光、47° FOV',font=font,fill='#edd0a8')
+dr.text((12,4),'左：原版地形（按新版航路重拍）　右：新版地形　｜　同机位、固定曝光、实测 FOV',font=font,fill='#edd0a8')
 rows=[]
 for j,(k,title) in enumerate([('far','远景：谷口与星环'),('fork','中景：分叉与阶地'),('scree','近掠：阶壁与堆积锥')]):
  old=o/'frames'/f'{k}.png';new=p/'frames'/f'{k}.png';dest=sub/f'old-{k}.png';dest.write_bytes(old.read_bytes())

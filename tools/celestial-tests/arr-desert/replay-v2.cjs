@@ -53,7 +53,7 @@ const stopServer=()=>new Promise(r=>server.close(r));
  await phase(91);await state('other');await frame('05-headwall','沿主谷的反向侧壁与阶地，上方天空可作深度对照。');
  await phase(18);await ctl('compare').click();await waitRead(1);await frame('06-map','高轨测高：分支峡谷地形并非整球深色条纹。');
  await ctl('launch').click();await waitRead(0);s=await state('closedToNatural');assert.equal(s.readout.mode,0); // stale HUD telemetry ignored when closed
- await key('g');await waitRead(0);s=await state('reset');assert.equal(s.readout.mode,0);assert.equal(s.focus,'compare');assert.equal(s.held,'false');
+ await key('g');await waitRead(0);await page.waitForFunction(()=>document.querySelector('[data-native-flight]').dataset.held==='false');s=await state('reset');assert.equal(s.readout.mode,0);assert.equal(s.focus,'compare');assert.equal(s.held,'false');
  await phase(85);await frame('07-reopen','重开仍为天然色；末段掠过上游崩塌地。');
  await exit();s=await state('takeover');assert.equal(s.focus,'explore-canvas');assert.equal(s.dive,false);
  const start=s.position;await page.keyboard.down('w');await page.waitForTimeout(2850);await page.keyboard.up('w');s=await state('afterFlight');assert(Math.hypot(...s.position.map((v,i)=>v-start[i]))>.03,'W did not move ship');await frame('08-flight','退出巡飞后 W 推进：原生飞船和普通场景接管。');
