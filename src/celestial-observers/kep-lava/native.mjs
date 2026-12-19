@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {crust,pits,at,spine,stratigraphy} from './terrain.mjs';
+import {crust,pits,F,R,U,at,spine,stratigraphy} from './terrain.mjs';
 export const target='kep-lava',study={system:'kepler-oceanica',route:'deep-approach:kep-lava'},levels=[.979,.896];
 const owners=new WeakSet();
 const noise=`
@@ -23,32 +23,60 @@ if(abs(det)>1.e-10)N=normalize(abs(det)*N-sign(det)*(A*dFdx(micro)+B*dFdy(micro)
 float deep=1.-smoothstep(-.092,-.012,h);float terraces=pow(.5+.5*sin(365.*h+3.6*g),4.);
 basalt=mix(basalt,vec3(.103,.060,.064)*(.65+.48*g+.38*terraces),deep*.82);
 float sunlit=max(dot(N,sun),0.);vec3 col=basalt*(vec3(.19,.23,.30)+vec3(1.05,.98,.90)*sunlit);
-col+=vec3(.15,.028,.004)*deep*(.38+.6*g)+vec3(.095,.060,.039)*ridge*sunlit*.35;gl_FragColor=vec4(col,1.);`+end;
-const melt=`varying vec3 d;`+noise+`
-void main(){vec3 p=normalize(d);float flow=n(p*7.+1.4*n(p*9.));vec3 warped=p*25.+vec3(2.4*flow,1.9*n(p*11.),1.1*flow);
-float slab=n(warped), detail=n(2.7*warped+.85*slab),grain=n(p*158.+3.*detail);
-float boundary=abs(slab-.51+.062*(detail-.48));float lines=1.-smoothstep(.012,.120,boundary);
-float young=smoothstep(.33,.69,n(14.*p+flow))*smoothstep(.28,.66,detail);
-float fracture=(1.-smoothstep(.007,.042,abs(detail-.493)))*(.30+.70*young);
-float glow=max(lines*(.48+.52*detail),fracture);glow=max(glow,.47*young);
-vec3 scum=mix(vec3(.054,.028,.034),vec3(.31,.085,.043),clamp(detail*.64+grain*.50,0.,1.));
-vec3 fire=mix(vec3(.64,.067,.003),vec3(2.9,.73,.076),pow(glow,1.65));
-gl_FragColor=vec4(mix(scum,fire,smoothstep(.07,.89,glow)),1.);`+end;
+col+=vec3(.063,.017,.007)*deep*(.25+.68*g)+vec3(.095,.060,.039)*ridge*sunlit*.35;gl_FragColor=vec4(col,1.);`+end;
+// The mixed liquid has a few broad advecting incandescent tears, not an
+// all-over contour grid. Directions are in body coordinates, as is the crust.
+const melt=`varying vec3 d;uniform vec3 axisF,axisR,axisU;float bell(float x){return exp(-x*x);}`+noise+`
+void main(){vec3 p=normalize(d);float x=atan(dot(p,axisR),dot(p,axisF)),y=asin(clamp(dot(p,axisU),-1.,1.));
+float s=.135*sin(2.8*x+.24)+.071*sin(7.*x-.50)-.04;float crossTube=y-s;
+float broad=n(p*14.), gran=n(p*88.+1.1*broad), fold=n(p*30.+vec3(1.8*gran,broad,.35));
+float band=crossTube+.052*sin(5.6*x-.7)+.025*sin(17.*x+.5)+.030*(fold-.5);
+float head=bell((x-.62)/.31), foot=bell((x+.15)/.22), tail=bell((x-1.39)/.24);
+float feed=clamp(.95*head+.76*foot+.54*tail,0.,1.);
+float core=exp(-abs(band)/(.010+.023*head));
+float lip=exp(-abs(band+.057+.019*sin(16.*x))/.012)*smoothstep(.26,.64,fold)*head;
+float hot=clamp(feed*(.97*core+.48*lip),0.,1.);
+float churn=smoothstep(.40,.70,fold+.16*(gran-.5));
+float fluid=clamp(.08+.33*feed+.24*churn+.68*hot,0.,1.);
+vec3 skin=mix(vec3(.031,.025,.030),vec3(.15,.051,.029),.27+.43*fold+.30*gran);
+vec3 body=mix(skin,vec3(.62,.075,.009),smoothstep(.24,.89,fluid));
+body+=vec3(1.95,.53,.064)*pow(hot,1.50)+vec3(.36,.053,.004)*churn*feed*exp(-abs(band)/.073);
+gl_FragColor=vec4(body,1.);`+end;
 const lavaV=`varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
 export function createNativeEffect({id,systemId,route,body,radius}={}){
  if(id!==target||systemId!==study.system||route!==study.route||!body?.isObject3D||!(radius>0)||!Number.isFinite(radius)||owners.has(body))return null;
  const host=body.userData.planetBody,sun=body.userData.sunDir;if(!host?.isMesh||!sun?.isVector3)return null;
- const group=new T.Group();group.name='Oceanica · collapsed tube skylights';const shell=new T.Mesh(crust(radius),new T.ShaderMaterial({vertexShader:vert,fragmentShader:stone,uniforms:{sun:{value:sun}},side:T.DoubleSide}));const pool=new T.Mesh(new T.SphereGeometry(radius,144,80),new T.ShaderMaterial({vertexShader:lavaV,fragmentShader:melt}));
+ const group=new T.Group();group.name='Oceanica · collapsed tube skylights';const shell=new T.Mesh(crust(radius),new T.ShaderMaterial({vertexShader:vert,fragmentShader:stone,uniforms:{sun:{value:sun}},side:T.DoubleSide}));const pool=new T.Mesh(new T.SphereGeometry(radius,144,80),new T.ShaderMaterial({vertexShader:lavaV,fragmentShader:melt,uniforms:{axisF:{value:F},axisR:{value:R},axisU:{value:U}}}));
  group.add(shell,pool);const count=184,rocks=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),new T.ShaderMaterial({uniforms:{sun:{value:sun}},vertexShader:`varying vec3 N,Q;void main(){N=normalize(mat3(modelMatrix)*mat3(instanceMatrix)*normal);Q=position;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,fragmentShader:`uniform vec3 sun;varying vec3 N,Q;void main(){float l=max(dot(normalize(N),sun),0.);vec3 c=mix(vec3(.029,.026,.032),vec3(.19,.105,.074),clamp(.5+.3*Q.y+.2*Q.x,0.,1.));gl_FragColor=vec4(c*(.24+.91*l),1.);`+end}),count);
  let seed=29;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  const dummy=new T.Object3D(),yp=new T.Vector3(0,1,0);
- for(let i=0;i<count;i++){const [a,w,h]=pits[i%pits.length],ang=rand()*Math.PI*2,rr=.76+.49*rand(),lon=a+w*rr*Math.cos(ang),lat=spine(lon)-.27*(lon-a)+h*rr*Math.sin(ang);
+ for(let i=0;i<count;i++){const [a,w,h,,off,skew]=pits[i%pits.length],ang=rand()*Math.PI*2,rr=.76+.49*rand(),lon=a+w*rr*Math.cos(ang),lat=spine(lon)+off-skew*(lon-a)+h*rr*Math.sin(ang);
  const n=at(lon,lat),y=stratigraphy(lon,lat),z=.0025+.012*rand()**2;
  dummy.position.copy(n).multiplyScalar(radius*(1+y));dummy.quaternion.setFromUnitVectors(yp,n);dummy.rotateY(rand()*6.28);dummy.rotateX((rand()-.5)*.55);dummy.scale.set(z*(1.2+rand()),z*(.45+.48*rand()),z*(.70+rand())).multiplyScalar(radius);dummy.updateMatrix();rocks.setMatrixAt(i,dummy.matrix);}
  rocks.name='Fractured basalt around drained shelves';group.add(rocks);
+ // Low-relief cooling plates travel with the reservoir, unlike the fixed
+ // bank scree. Radial extrusions supply a hard overlap edge and hot underside.
+ const pp=[],cc=[],ix=[];
+ for(const [cx,cw,ch,,off,skew] of pits){
+   for(let j=0;j<(cw>.2?9:3);j++){
+    const lon=cx+(rand()-.5)*cw*1.43,lat=spine(lon)+off-skew*(lon-cx)+(rand()-.5)*1.39*ch;
+    const span=Math.min(.074,cw*(.055+.22*rand()**1.25)),thick=span*(.31+.47*rand()),tilt=(rand()-.5)*1.7, k=5+Math.floor(rand()*3), start=pp.length/3;
+    const tone=.53+.44*rand();const add=(a,b,rad,r,g,v)=>{const q=at(a,b).multiplyScalar(rad*radius);pp.push(q.x,q.y,q.z);cc.push(r*tone,g*tone,v*tone);};
+    add(lon,lat,1.006,.089,.071,.065);
+    for(let n=0;n<k;n++){const ang=(n+.22*rand())*Math.PI*2/k,L=span*Math.cos(ang)*(.81+.34*rand()),H=thick*Math.sin(ang)*(.84+.25*rand()),a=lon+L*Math.cos(tilt)-H*Math.sin(tilt),b=lat+L*Math.sin(tilt)+H*Math.cos(tilt);
+    add(a,b,1.003+.002*rand(),.065,.050,.045);add(a,b,.996,.38,.047,.006);}
+    for(let n=0;n<k;n++){const u=start+1+2*n,v=start+1+2*((n+1)%k);ix.push(start,u,v,u,u+1,v+1,u,v+1,v);}
+   }
+ }
+ const geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(pp,3));geom.setAttribute('color',new T.Float32BufferAttribute(cc,3));geom.setIndex(ix);
+ const plates=new T.Mesh(geom,new T.ShaderMaterial({vertexColors:true,side:T.DoubleSide,uniforms:{sun:{value:sun}},vertexShader:`varying vec3 tint,dir,W;void main(){dir=normalize(position);tint=color;W=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(W,1.);}`,fragmentShader:`uniform vec3 sun;varying vec3 tint,dir,W;`+noise+`
+void main(){vec3 N=normalize(cross(dFdx(W),dFdy(W)));if(dot(N,dir)<0.)N=-N;vec3 p=normalize(dir);float knot=n(p*66.),flake=n(p*212.+1.2*knot);
+float fiss=pow(clamp(1.-4.*abs(knot-.51+.12*(flake-.5)),0.,1.),4.);float rind=smoothstep(.15,.29,tint.r);
+vec3 top=tint*(.52+.49*max(dot(N,sun),0.))*(.70+.48*knot+.42*flake)+fiss*vec3(.028,.014,.007);
+gl_FragColor=vec4(mix(top,tint*(.66+.43*flake),rind),1.);`+end}));plates.name='Basalt rafts on the falling reservoir';pool.add(plates);
  const was=host.visible;host.visible=false;body.add(group);owners.add(body);let mode=0,dead=false;pool.scale.setScalar(levels[0]);
  const read=()=>dead?null:{mode,vents:pits.length,reservoirRadiusR:levels[mode],label:'熔管天窗 · '+(mode?'回落熔面 / 露出岸阶':'高熔面 / 淹没岸阶')};
  function setMode(m){if(dead||!(m===0||m===1))return null;mode=m;pool.scale.setScalar(levels[m]);return read()}
- function dispose(){if(dead)return;dead=true;group.removeFromParent();host.visible=was;for(const o of [shell,pool,rocks]){o.geometry.dispose();o.material.dispose()}owners.delete(body);}
+ function dispose(){if(dead)return;dead=true;group.removeFromParent();host.visible=was;for(const o of [shell,pool,rocks,plates]){o.geometry.dispose();o.material.dispose()}owners.delete(body);}
  return {getReadout:read,setMode,toggle:()=>setMode(1-mode),resetDefault:()=>setMode(0),update(){},dispose};
 }
