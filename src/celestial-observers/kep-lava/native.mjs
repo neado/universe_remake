@@ -6,21 +6,21 @@ const noise=`
 float hash(vec3 p){p=fract(p*.127+vec3(.27,.15,.831));p+=dot(p,p.yxz+18.17);return fract((p.x+p.y)*p.z);}
 float n(vec3 p){vec3 v=floor(p),u=fract(p);u=u*u*(3.-2.*u);return mix(mix(mix(hash(v),hash(v+vec3(1,0,0)),u.x),mix(hash(v+vec3(0,1,0)),hash(v+vec3(1,1,0)),u.x),u.y),mix(mix(hash(v+vec3(0,0,1)),hash(v+vec3(1,0,1)),u.x),mix(hash(v+vec3(0,1,1)),hash(v+vec3(1)),u.x),u.y),u.z);}
 `;
-const vert=`attribute float altitude;varying float h;varying vec3 d,w;void main(){d=normalize(position);h=altitude;w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`;
+const vert=`attribute float altitude;varying float h;varying vec3 d,w,vN;void main(){vN=mat3(modelMatrix)*normal;d=normalize(position);h=altitude;w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`;
 const end=`
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`;
-const stone=`uniform vec3 sun;varying float h;varying vec3 d,w;`+noise+`
+const stone=`uniform vec3 sun;varying float h;varying vec3 d,w,vN;`+noise+`
 void main(){vec3 p=normalize(d);float broad=n(p*5.+1.5*n(p*8.)),g=n(p*24.+1.3*broad)+.37*n(p*63.),grain=n(p*158.)+.36*n(p*334.);
 float broken=n(p*26.+vec3(1.2*g,broad,2.*broad));
 float ridge=pow(clamp(1.-3.8*abs(broken-.53),0.,1.),5.)*smoothstep(.35,.83,g);
 float oxide=smoothstep(.42,.84,broad+.20*(g-.55));vec3 basalt=mix(vec3(.040,.044,.056),vec3(.228,.137,.102),oxide);
 basalt*=.49+.51*g+.38*grain;basalt=mix(basalt,vec3(.15,.113,.105)*(.55+.6*g),ridge*.30);
-vec3 N=normalize(cross(dFdx(w),dFdy(w)));if(dot(N,p)<0.)N=-N;
+vec3 N=normalize(vN);if(dot(N,p)<0.)N=-N;
 vec3 P=dFdx(w),Q=dFdy(w),A=cross(Q,N),B=cross(N,P);float det=dot(P,A);float micro=.015*grain+.037*g+.018*ridge;
 if(abs(det)>1.e-10)N=normalize(abs(det)*N-sign(det)*(A*dFdx(micro)+B*dFdy(micro)));
-float deep=1.-smoothstep(-.092,-.012,h);float terraces=pow(.5+.5*sin(365.*h+3.6*g),4.);
+float deep=1.-smoothstep(-.092,-.012,h);float terraces=pow(.5+.5*sin(253.*h+4.8*g+1.9*broken),4.);
 basalt=mix(basalt,vec3(.103,.060,.064)*(.65+.48*g+.38*terraces),deep*.82);
 float sunlit=max(dot(N,sun),0.);vec3 col=basalt*(vec3(.19,.23,.30)+vec3(1.05,.98,.90)*sunlit);
 col+=vec3(.063,.017,.007)*deep*(.25+.68*g)+vec3(.095,.060,.039)*ridge*sunlit*.35;gl_FragColor=vec4(col,1.);`+end;
@@ -62,17 +62,32 @@ export function createNativeEffect({id,systemId,route,body,radius}={}){
     const lon=cx+(rand()-.5)*cw*1.43,lat=spine(lon)+off-skew*(lon-cx)+(rand()-.5)*1.39*ch;
     const span=Math.min(.074,cw*(.055+.22*rand()**1.25)),thick=span*(.31+.47*rand()),tilt=(rand()-.5)*1.7, k=5+Math.floor(rand()*3), start=pp.length/3;
     const tone=.53+.44*rand();const add=(a,b,rad,r,g,v)=>{const q=at(a,b).multiplyScalar(rad*radius);pp.push(q.x,q.y,q.z);cc.push(r*tone,g*tone,v*tone);};
-    add(lon,lat,1.006,.089,.071,.065);
-    for(let n=0;n<k;n++){const ang=(n+.22*rand())*Math.PI*2/k,L=span*Math.cos(ang)*(.81+.34*rand()),H=thick*Math.sin(ang)*(.84+.25*rand()),a=lon+L*Math.cos(tilt)-H*Math.sin(tilt),b=lat+L*Math.sin(tilt)+H*Math.cos(tilt);
-    add(a,b,1.003+.002*rand(),.065,.050,.045);add(a,b,.996,.38,.047,.006);}
-    for(let n=0;n<k;n++){const u=start+1+2*n,v=start+1+2*((n+1)%k);ix.push(start,u,v,u,u+1,v+1,u,v+1,v);}
+    // Preserve the original drift field and plate anchors. Subfractures use
+    // their own deterministic phase, so they cannot move any later raft.
+    const corner=[];for(let z=0;z<k;z++){const ang=(z+.22*rand())*Math.PI*2/k,L=span*Math.cos(ang)*(.81+.34*rand()),H=thick*Math.sin(ang)*(.84+.25*rand());
+    corner.push([L*Math.cos(tilt)-H*Math.sin(tilt),L*Math.sin(tilt)+H*Math.cos(tilt)]);rand();}
+    const line=[],phase=37*lon+79*lat;
+    for(let z=0;z<k;z++){const [ax,ay]=corner[z],[bx,by]=corner[(z+1)%k];
+     for(const f of [0,.16,.37,.47,.66,.83]){let notch=f===0?1:(.976+.024*Math.sin(z*23+f*23+phase)+.018*Math.cos(z*9-f*36+phase));if(f===.47&&Math.cos(z+phase)>.54)notch-=.095;
+      const step=f===0?0:Math.sin(phase+z*3+Math.floor(f*4))*.032;line.push([(ax+(bx-ax)*f)*notch+step*(by-ay),(ay+(by-ay)*f)*notch-step*(bx-ax)]);}}
+    // Bent inner crown, stepped fracture lip, then a narrow cooled meniscus
+    // meeting the moving pool. No billboard or uniform bright outline.
+    add(lon,lat,1.006+.065*span,.125,.099,.087);
+    for(let z=0;z<line.length;z++){const [x,y]=line[z],p=Math.sin(phase+6.283*z/line.length),v=.5+.5*Math.sin(phase+z*1.29);
+     add(lon+.58*x,lat+.58*y,1.0043+span*(.054+.051*p+.024*v),.112+.016*v,.089+.013*v,.078+.011*v);
+     add(lon+.94*x,lat+.94*y,1.0029+.0015*p+.0006*v,.082,.061,.052);
+     add(lon+x,lat+y,1.0016+.0007*p,.037,.025,.022);
+     add(lon+x*1.035,lat+y*1.035,1.00025,.083,.031,.016);
+    }
+    for(let z=0;z<line.length;z++){const u=start+1+4*z,v=start+1+4*((z+1)%line.length);ix.push(start,u,v);for(let q=0;q<3;q++)ix.push(u+q,u+q+1,v+q+1,u+q,v+q+1,v+q);}
+
    }
  }
- const geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(pp,3));geom.setAttribute('color',new T.Float32BufferAttribute(cc,3));geom.setIndex(ix);
- const plates=new T.Mesh(geom,new T.ShaderMaterial({vertexColors:true,side:T.DoubleSide,uniforms:{sun:{value:sun}},vertexShader:`varying vec3 tint,dir,W;void main(){dir=normalize(position);tint=color;W=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(W,1.);}`,fragmentShader:`uniform vec3 sun;varying vec3 tint,dir,W;`+noise+`
-void main(){vec3 N=normalize(cross(dFdx(W),dFdy(W)));if(dot(N,dir)<0.)N=-N;vec3 p=normalize(dir);float knot=n(p*66.),flake=n(p*212.+1.2*knot);
-float fiss=pow(clamp(1.-4.*abs(knot-.51+.12*(flake-.5)),0.,1.),4.);float rind=smoothstep(.15,.29,tint.r);
-vec3 top=tint*(.52+.49*max(dot(N,sun),0.))*(.70+.48*knot+.42*flake)+fiss*vec3(.028,.014,.007);
+ const geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(pp,3));geom.setAttribute('color',new T.Float32BufferAttribute(cc,3));geom.setIndex(ix);geom.computeVertexNormals();
+ const plates=new T.Mesh(geom,new T.ShaderMaterial({vertexColors:true,side:T.DoubleSide,uniforms:{sun:{value:sun}},vertexShader:`varying vec3 tint,dir,W,vNorm;void main(){vNorm=mat3(modelMatrix)*normal;dir=normalize(position);tint=color;W=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(W,1.);}`,fragmentShader:`uniform vec3 sun;varying vec3 tint,dir,W,vNorm;`+noise+`
+void main(){vec3 N=normalize(vNorm);if(dot(N,dir)<0.)N=-N;vec3 p=normalize(dir);float knot=n(p*66.),flake=n(p*212.+1.2*knot);
+float ash=n(p*345.+1.2*flake),strata=n(p*109.+vec3(1.9*flake,.60*knot,2.*ash));float fiss=pow(clamp(1.-4.*abs(knot-.51+.12*(flake-.5)),0.,1.),4.);float rind=smoothstep(.15,.29,tint.r);
+vec3 A=cross(dFdy(W),N),B=cross(N,dFdx(W));float det=dot(dFdx(W),A),relief=.006*ash+.024*strata; if(abs(det)>1.e-10)N=normalize(abs(det)*N-sign(det)*(A*dFdx(relief)+B*dFdy(relief))); vec3 top=tint*(.36+.79*max(dot(N,sun),0.))*(.48+.52*knot+.44*strata+.28*ash)+fiss*vec3(.012,.007,.004);
 gl_FragColor=vec4(mix(top,tint*(.66+.43*flake),rind),1.);`+end}));plates.name='Basalt rafts on the falling reservoir';pool.add(plates);
  const was=host.visible;host.visible=false;body.add(group);owners.add(body);let mode=0,dead=false;pool.scale.setScalar(levels[0]);
  const read=()=>dead?null:{mode,vents:pits.length,reservoirRadiusR:levels[mode],label:'熔管天窗 · '+(mode?'回落熔面 / 露出岸阶':'高熔面 / 淹没岸阶')};

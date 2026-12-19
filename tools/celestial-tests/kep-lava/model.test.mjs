@@ -22,3 +22,10 @@ test('cooling rafts are relief geometry carried by the pool while the scree stay
  f.setMode(1);b.updateMatrixWorld(true);const p1=raft.localToWorld(v.clone());assert(p1.distanceTo(p0)>.08*11.4);
  assert(scree.matrixWorld.equals(oldBank)&&shell.matrixWorld.equals(oldShell));f.dispose();
 });
+test('fine grid is regional; fractured plate crowns have relief and clipped broken margins',()=>{
+ const b=body(),api=createNativeEffect(args(b)),[crust,pool]=b.children.at(-1).children;
+ const coarse=380*192,cells=crust.geometry.userData.refinedCells;assert(cells>1000 && cells<.09*coarse);
+ const rp=pool.children[0].geometry.getAttribute('position'),q=new T.Vector3();let crown=0,contact=0;
+ for(let i=0;i<rp.count;i++){let r=q.fromBufferAttribute(rp,i).length()/11.4;if(r>1.007)crown++;if(r<1.0004)contact++;}
+ assert(crown>10&&contact>500);api.dispose();
+});

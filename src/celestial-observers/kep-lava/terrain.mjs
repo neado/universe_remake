@@ -19,7 +19,9 @@ export function stratigraphy(l,b){
  for(const [c,w,h,d,off,skew] of pits){
   if(Math.abs(l-c)>1.52*w||Math.abs(ab-off+skew*(l-c))>1.52*h)continue;
   const edge=outline(l,b,c,w,h,off,skew);
-  const inner=1-smooth(.43,.78,edge), ledge=1-smooth(.81,1.01,edge), toe=1-smooth(.20,.49,edge);
+  // Bench runout changes along a fault. Keep the outer crown and drainage basin.
+  const bedding=.043*Math.sin(24*l+15*b)+.023*Math.sin(41*b-13*l);
+  const inner=1-smooth(.43+bedding,.78+.5*bedding,edge), ledge=1-smooth(.81-.5*bedding,1.01+.35*bedding,edge), toe=1-smooth(.20,.49,edge);
   // Leeward ledges persist as high-water benches after the pool withdraws.
   const flank=.90+.11*Math.sin((l-c)/w*1.8+off*5)+.07*wig;
   depth=Math.max(depth,d*flank*(.089*inner+.047*ledge+.035*toe));
@@ -33,8 +35,28 @@ export function stratigraphy(l,b){
  return base+rim+shieldsH+scarf-depth-channel;
 }
 export function crust(r,n=380,m=192){
- const pos=[],val=[],ix=[];
- for(let j=0;j<=m;j++){const b=(j/m-.5)*Math.PI,cb=Math.cos(b);for(let i=0;i<=n;i++){const a=(i/n-.5)*2*Math.PI;let h=stratigraphy(a,b);h*=smooth(.005,.27,cb)*smooth(0,.35,Math.PI-Math.abs(a));const p=at(a,b);pos.push(p.x*r*(1+h),p.y*r*(1+h),p.z*r*(1+h));val.push(h);}}
- for(let j=0;j<m;j++)for(let i=0;i<n;i++){const k=j*(n+1)+i;ix.push(k,k+n+1,k+1,k+1,k+n+1,k+n+2)}
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('altitude',new T.Float32BufferAttribute(val,1));g.setIndex(ix);g.computeVertexNormals();return g;
+ const pos=[],val=[],ix=[], extra=new Map(), cells=new Uint8Array(n*m);
+ // Keep the original grid away from the vent system. Refine ONLY cells on
+ // the surveyed walls, connecting each fine boundary to its coarse neighbor.
+ const vertex=(X,Y)=>{const a=(X/(4*n)-.5)*2*Math.PI,b=(Y/(4*m)-.5)*Math.PI,p=at(a,b);
+ const h=stratigraphy(a,b)*smooth(.005,.27,Math.cos(b))*smooth(0,.35,Math.PI-Math.abs(a));
+ pos.push(p.x*r*(1+h),p.y*r*(1+h),p.z*r*(1+h));val.push(h);return val.length-1;};
+ for(let j=0;j<=m;j++)for(let i=0;i<=n;i++)vertex(4*i,4*j);
+ const point=(x,y)=>{if(!(x%4||y%4))return y/4*(n+1)+x/4;
+ const key=y*(4*n+1)+x;if(!extra.has(key))extra.set(key,vertex(x,y));return extra.get(key);};
+ for(let j=0;j<m;j++){const b=((j+.5)/m-.5)*Math.PI;
+ if(Math.abs(b)>.57)continue;
+ for(let i=0;i<n;i++){const a=((i+.5)/n-.5)*2*Math.PI,ab=b-spine(a);
+ for(const [c,w,h,d,off,skew] of pits){if(Math.abs(a-c)>1.52*w+.018||Math.abs(ab-off+skew*(a-c))>1.52*h+.018)continue;
+ const e=outline(a,b,c,w,h,off,skew);if(e>.12 && e<1.48){cells[j*n+i]=1;break;}}}}
+ const refined=(i,j)=>i>=0&&i<n&&j>=0&&j<m&&cells[j*n+i], quad=(x,y,k)=>{let a=point(x,y),b=point(x,y+k),c=point(x+k,y),d=point(x+k,y+k);ix.push(a,b,c,c,b,d);};
+ for(let j=0;j<m;j++)for(let i=0;i<n;i++){const X=4*i,Y=4*j;
+ if(refined(i,j)){for(let h=0;h<4;h++)for(let w=0;w<4;w++)quad(X+w,Y+h,1);continue;}
+ const steps=[refined(i-1,j),refined(i,j+1),refined(i+1,j),refined(i,j-1)];
+ if(!steps.some(Boolean)){quad(X,Y,4);continue;}
+ const ring=[],cx=point(X+2,Y+2);for(const [k,[dx,dy,ux,uy]] of [[0,0,0,1],[0,4,1,0],[4,4,0,-1],[4,0,-1,0]].entries())
+ for(let h=0;h<4;h+=steps[k]?1:4)ring.push(point(X+dx+ux*h,Y+dy+uy*h));
+ for(let k=0;k<ring.length;k++)ix.push(cx,ring[k],ring[(k+1)%ring.length]);}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('altitude',new T.Float32BufferAttribute(val,1));g.setIndex(ix);g.computeVertexNormals();
+ g.userData.refinedCells=cells.reduce((a,b)=>a+b,0);return g;
 }
