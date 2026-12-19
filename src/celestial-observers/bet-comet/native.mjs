@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import {regimes,position,rng} from './model.mjs';
+import {regimes,rng} from './model.mjs';
+import {surfaceVents,dustSeed,dustPosition,ionSeed,ionPosition} from './plumes.mjs';
 const owned=new WeakMap();
 // Two sun-scorched terraces separated by a slumped scar; position-space relief
 // keeps lighting attached to real facets as the craft crosses the terminator.
@@ -24,45 +25,38 @@ function core(){
  #include <colorspace_fragment>
  }`});return new T.Mesh(geo,material);
 }
-// Striae are fragmented clusters from distinct release epochs. They interleave
-// and partially overlap in depth; they are NOT repeated transparent cones.
-function clouds(ion=false){
- const random=rng(ion?931:3275),n=ion?5600:28500,rows=[],d=[],a=[],h=[],pts=new T.BufferGeometry();
- const gauss=()=>random()+random()+random()-1.5;
- const epochs=Array.from({length:14},(_,i)=>({t:(i+.09+.78*random())/14,g:.15+.70*random(),w:.0022+.009*random(),depth:gauss()*.7,branch:gauss()*.95,lum:.43+.66*random()}));
+// All geometry and scattering are seeded once. Only the size-dependent
+// displacement uniform changes on comparison; no buffer uploads or re-links.
+function clouds(vents,ion=false){
+ const random=rng(ion?931:3275),n=ion?5600:28500,pts=new T.BufferGeometry(),pos=new Float32Array(3*n),delta=new Float32Array(n),d=new Float32Array(n),a=new Float32Array(n),h=new Float32Array(n);
  for(let i=0;i<n;i++){
-  const cl=epochs[Math.floor(random()*epochs.length)],k=random(),dust=i%4!==0, t=dust&&!ion?Math.max(.002,Math.min(.99,cl.t+gauss()*cl.w)):random()**1.32;
-  const g=.50+.485*Math.tanh(((dust?.48:cl.g)-.5+gauss()*(dust?.65:.75))*2.5),side=gauss(),disp=gauss(),r=dust?cl.branch*.75+(.20+.22*(1-t))*gauss():gauss()*.93;
-  rows.push([t,g,r,side*(dust?.21:1)+(dust?cl.depth*.34:0),disp]);
-  const macro=random()<.72;
-  const size=ion?(.065+t*.24)*(.45+random()):macro?(.06+.33*t)*(.44+random()):(.020+.11*t)*(.4+random());
-  d.push(size);const edge=Math.sin(g*Math.PI)**.74;
-  a.push((ion?.058:macro?.077:.14)*(.3+.8*(1-t)**.59)*cl.lum*(dust?.30+.70*edge:.69)*(.48+random()));
-  h.push(Math.max(0,Math.min(1,.14+.52*g+.2*random()+.1*side)));
+  const s=ion?ionSeed(random):dustSeed(random),root=vents[s.v];
+  const p=ion?ionPosition(s,root):dustPosition(s,root,1);pos.set(p,3*i);
+  if(!ion)delta[i]=s.t*s.t*13.6*(.26+1.28*s.g);
+  d[i]=s.diam;a[i]=s.alpha;h[i]=s.shade;
  }
- pts.setAttribute('position',new T.Float32BufferAttribute(new Float32Array(3*n),3));
- for(const [key,val] of Object.entries({diam:d,density:a,grain:h}))pts.setAttribute(key,new T.Float32BufferAttribute(val,1));
- const mat=new T.ShaderMaterial({transparent:true,depthTest:true,depthWrite:false,uniforms:{xt:{value:0}},vertexShader:`attribute float diam,density,grain;varying float v,g;uniform float xt;
- void main(){vec3 p=position;p.y+=.035*sin(.55*p.x+xt*.4+grain*4.)*min(1.,p.x*.33);vec4 mv=modelViewMatrix*vec4(p,1.);
+ for(const [key,val,sz] of [['position',pos,3],['deflection',delta,1],['diam',d,1],['density',a,1],['grain',h,1]])pts.setAttribute(key,new T.BufferAttribute(val,sz));
+ const mat=new T.ShaderMaterial({transparent:true,depthTest:true,depthWrite:false,uniforms:{xt:{value:0},beta:{value:1}},vertexShader:`attribute float diam,density,grain,deflection;varying float v,g;uniform float xt,beta;
+ void main(){vec3 p=position;p.x+=(beta-1.)*deflection;p.y+=.035*sin(.55*p.x+xt*.4+grain*4.)*min(1.,p.x*.33);vec4 mv=modelViewMatrix*vec4(p,1.);
  gl_Position=projectionMatrix*mv;gl_PointSize=clamp(930.*projectionMatrix[1][1]*length(modelViewMatrix[0].xyz)*diam/max(1.,-mv.z),1.,180.);v=density;g=grain;}`,
  fragmentShader:`varying float v,g;void main(){vec2 uv=2.*gl_PointCoord-1.;float q=dot(uv,uv);if(q>1.)discard;vec3 color=${ion?'mix(vec3(.035,.118,.19),vec3(.11,.29,.36),g)':'mix(vec3(.38,.105,.035),vec3(1.16,.73,.36),g)'};float w=exp(-3.6*q)*(1.-smoothstep(.52,1.,q));gl_FragColor=vec4(color,v*w);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`});
  const obj=new T.Points(pts,mat);obj.frustumCulled=false;obj.renderOrder=ion?1:2;
- function write(beta){const p=pts.attributes.position;for(let i=0;i<n;i++){const [t,g,r,c,w]=rows[i];if(ion){p.setXYZ(i,.12+29*t, .13+(c*.28+.13*Math.sin(23*t+3*r))*(.32+1.30*t),-.16+(r*.31-.59*t+.16*Math.sin(17*t))*(.23+1.56*t));}
-   else p.setXYZ(i,...position(t,g,r,c,w,beta));}p.needsUpdate=true;pts.computeBoundingSphere();}
- return {obj,write,n};
+ function write(beta){mat.uniforms.beta.value=beta;}
+ function sample(k){return [pos[3*k]+(mat.uniforms.beta.value-1)*delta[k],pos[3*k+1],pos[3*k+2]].map(a=>+a.toFixed(5));}
+ return {obj,write,sample,n};
 }
 export function createNativeEffect({body,id,systemId,radius,route}={}){
  if(id!=='bet-comet'||systemId!=='betelgeuse-supergiant'||route!=='deep-approach:bet-comet'||!body?.isGroup||!Number.isFinite(radius)||radius<=0)return null;
  if(owned.has(body))return owned.get(body);
  const stock=body.children.slice(0,4); if(stock.map(x=>x.geometry?.type).join()!=='IcosahedronGeometry,PlaneGeometry,CylinderGeometry,CylinderGeometry')return null;
- const orig=stock.map(x=>x.visible);const grp=new T.Group();grp.name='bet-comet/striae';grp.scale.setScalar(radius);const rock=core(),dust=clouds(),ion=clouds(true);
+ const orig=stock.map(x=>x.visible);const grp=new T.Group();grp.name='bet-comet/striae';grp.scale.setScalar(radius);const rock=core(),vents=surfaceVents(rock.geometry.attributes.position),dust=clouds(vents),ion=clouds(vents,true);
  grp.add(rock,ion.obj,dust.obj);body.add(grp);stock.forEach(o=>o.visible=false);
  const x=new T.Vector3(),y=new T.Vector3(),z=new T.Vector3(),basis=new T.Matrix4();function orient(){x.set(0,0,1).applyQuaternion(stock[2].quaternion);z.crossVectors(x,new T.Vector3(0,1,0)).normalize();y.crossVectors(z,x).normalize();grp.quaternion.setFromRotationMatrix(basis.makeBasis(x,y,z));}
  let mode=0,age=0,closed=false;orient();ion.write(1);dust.write(regimes[0].beta);
  function set(i){if(!closed&&i!==mode){mode=i;dust.write(regimes[i].beta);}}
- const api={toggle:()=>set(1-mode),resetDefault:()=>set(0),update(dt){if(!closed){orient();age+=Math.min(.15,Math.max(0,dt||0));for(const e of [ion,dust])e.obj.material.uniforms.xt.value=age;}},getReadout(){if(closed)return null;const p=dust.obj.geometry.attributes.position,k=754;return {mode,id,channel:'main-renderer',grains:dust.n,ions:ion.n,geometryMounted:grp.parent===body,relativeBeta:regimes[mode].beta,positionSample:[p.getX(k),p.getY(k),p.getZ(k)].map(a=>+a.toFixed(5)),label:'粒径偏置：'+regimes[mode].name+' ｜ 相对辐射压 '+regimes[mode].beta.toFixed(2)};},dispose(){if(closed)return;closed=true;body.remove(grp);for(const o of grp.children){o.geometry.dispose();o.material.dispose();}stock.forEach((o,i)=>o.visible=orig[i]);owned.delete(body);}};
+ const api={toggle:()=>set(1-mode),resetDefault:()=>set(0),update(dt){if(!closed){orient();age+=Math.min(.15,Math.max(0,dt||0));for(const e of [ion,dust])e.obj.material.uniforms.xt.value=age;}},getReadout(){if(closed)return null;const k=754;return {mode,id,channel:'main-renderer',grains:dust.n,ions:ion.n,geometryMounted:grp.parent===body,relativeBeta:regimes[mode].beta,positionSample:dust.sample(k),label:'粒径偏置：'+regimes[mode].name+' ｜ 相对辐射压 '+regimes[mode].beta.toFixed(2)};},dispose(){if(closed)return;closed=true;body.remove(grp);for(const o of grp.children){o.geometry.dispose();o.material.dispose();}stock.forEach((o,i)=>o.visible=orig[i]);owned.delete(body);}};
  owned.set(body,api);return api;
 }
