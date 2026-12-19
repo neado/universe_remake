@@ -1,0 +1,3105 @@
+{
+  "productSHA": "becc9e73d964208c2e1578ef041e0502629761df25240481a9d7d76eecbce383",
+  "viewport": [
+    960,
+    540
+  ],
+  "defaultEntry": {
+    "t": 6533.700000000186,
+    "sys": "kepler-oceanica",
+    "active": true,
+    "id": "kep-lava",
+    "mode": "body:kep-lava",
+    "readout": {
+      "mode": 0,
+      "vents": 11,
+      "reservoirRadiusR": 0.979,
+      "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+    },
+    "controls": false,
+    "focus": "explore-canvas",
+    "flight": {
+      "position": [
+        -619.8970524727503,
+        25.28298319473621,
+        -432.38266160012887
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "renderer": "high"
+  },
+  "naturalExit": {
+    "t": 34488.60000000056,
+    "sys": "kepler-oceanica",
+    "active": false,
+    "id": "kep-lava",
+    "mode": "body:kep-lava",
+    "readout": null,
+    "controls": false,
+    "focus": "explore-canvas",
+    "flight": {
+      "position": [
+        -530.0079673452177,
+        3.7528377074470036,
+        -689.4615276124954
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "renderer": "high"
+  },
+  "finalActive": {
+    "t": 34184.300000000745,
+    "sys": "kepler-oceanica",
+    "active": true,
+    "id": "kep-lava",
+    "mode": "body:kep-lava",
+    "readout": {
+      "mode": 0,
+      "vents": 11,
+      "reservoirRadiusR": 0.979,
+      "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+    },
+    "controls": false,
+    "focus": "explore-canvas",
+    "flight": {
+      "position": [
+        -532.4278597910633,
+        3.859090775292706,
+        -686.1411380652715
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "renderer": "high"
+  },
+  "wallSeconds": 27.224842071533203,
+  "realCDPFrames": 97,
+  "pathLength": 274.8867125976821,
+  "firstToLastDisplacement": 269.26419593532364,
+  "preW": {
+    "t": 35193.90000000037,
+    "sys": "kepler-oceanica",
+    "active": true,
+    "id": "kep-lava",
+    "mode": "body:kep-lava",
+    "readout": {
+      "mode": 0,
+      "vents": 11,
+      "reservoirRadiusR": 0.979,
+      "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+    },
+    "controls": false,
+    "focus": "explore-canvas",
+    "flight": {
+      "position": [
+        -487.1106983191031,
+        16.01342900182633,
+        -700.9248176369146
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "renderer": "high"
+  },
+  "takeover": {
+    "t": 35903,
+    "sys": "kepler-oceanica",
+    "active": false,
+    "id": null,
+    "mode": "body:kep-lava",
+    "readout": null,
+    "controls": false,
+    "focus": "explore-canvas",
+    "flight": {
+      "position": [
+        -488.0331403141289,
+        15.574358989477036,
+        -701.0342365244056
+      ],
+      "velocity": [
+        -7.3773810798455886,
+        -3.511534404656829,
+        -0.8750954907811349
+      ]
+    },
+    "renderer": "high"
+  },
+  "manual": {
+    "t": 35915.40000000037,
+    "sys": "kepler-oceanica",
+    "active": false,
+    "id": null,
+    "mode": "body:kep-lava",
+    "readout": null,
+    "controls": false,
+    "focus": "explore-canvas",
+    "flight": {
+      "position": [
+        -489.0715857349306,
+        15.080072902986862,
+        -701.1574155896228
+      ],
+      "velocity": [
+        -8.922151839950589,
+        -4.246824558805966,
+        -1.0583342189731082
+      ]
+    },
+    "renderer": "high"
+  },
+  "manualDisplacement": 1.15665928837732,
+  "positions": [
+    {
+      "t": 6533.700000000186,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -619.8970524727503,
+          25.28298319473621,
+          -432.38266160012887
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 6838.4000000003725,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -620.1077860081356,
+          24.670859447122645,
+          -434.7681295692347
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 7145.4000000003725,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -620.5520739435534,
+          23.583201797102628,
+          -438.4055889838149
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 7449.5,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -620.7795713395562,
+          22.62772307862691,
+          -442.1231763911213
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 7754.5,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -620.8268164451894,
+          21.80642706353677,
+          -445.91347099770684
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 8057.300000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -620.9595948952439,
+          21.345022037202614,
+          -447.78500001776456
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 8365.600000000559,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -621.1781259756496,
+          20.48209564725204,
+          -451.56030579855866
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 8675.200000000186,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -621.3325436133516,
+          19.6985350984495,
+          -455.3758606204319
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 8985.5,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -621.3850481427332,
+          19.33584441525245,
+          -457.297652591247
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 9292.400000000373,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -621.4206731002209,
+          18.99193343430447,
+          -459.22818527481735
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 9596.700000000186,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -621.3546289691039,
+          18.389932652533474,
+          -463.12703448030913
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 9909.700000000186,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -621.3054946631511,
+          17.817828231634536,
+          -467.0391381198864
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 10225,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -621.2531186293999,
+          17.55451467356954,
+          -469.0049540444388
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 10528.400000000373,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -621.090685950119,
+          17.067992337834664,
+          -472.9534573935199
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 10836.200000000186,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -620.9797626310054,
+          16.842448146893307,
+          -474.9350471339591
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 11141.5,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -620.696225071059,
+          16.420646315683733,
+          -478.91007931363777
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 11446.800000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -620.522652964189,
+          16.221865239414353,
+          -480.90236537366025
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 11750.300000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -620.1529776825917,
+          15.98546739263632,
+          -483.62564075400746
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 12055.5,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -619.1865647283809,
+          15.494191179284313,
+          -489.6285662528102
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 12362.800000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -618.9032410909613,
+          15.314875262426584,
+          -491.6253800972011
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 12666.200000000186,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -618.2629263202396,
+          14.95851108790528,
+          -495.61761123204155
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 12969,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -617.5420886904561,
+          14.705855033597514,
+          -498.86931254448484
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 13277.400000000373,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -616.7287695161975,
+          14.341818180300256,
+          -502.84958097065595
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 13581.200000000186,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -616.2815658686777,
+          14.155876256353233,
+          -504.8360463760165
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 13886,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -615.1821041402793,
+          13.834781847733034,
+          -508.80914800102653
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 14193,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -614.1139327171288,
+          13.443076492503039,
+          -512.763152303012
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 14495.800000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -613.5372160259088,
+          13.242148091973009,
+          -514.7363706695211
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 14802.5,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -612.9320973487517,
+          13.038088720340818,
+          -516.7075666623111
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 15108,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -611.6378154446539,
+          12.622035182118351,
+          -520.646276565501
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 15413.800000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -610.9498228867949,
+          12.411034793442894,
+          -522.6153025502034
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 15722.700000000186,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -610.2358516584703,
+          12.198869906711712,
+          -524.5852662409515
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 16029.300000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -608.7357867784463,
+          11.773928629398686,
+          -528.531558783856
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 16335.600000000559,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -607.9535569979814,
+          11.56268913523587,
+          -530.5094285413554
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 16645.400000000373,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -607.1530895994749,
+          11.35329047606721,
+          -532.4911296877557
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 16949.300000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -606.3372535891463,
+          11.146428170809186,
+          -534.4767694046204
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 17253.400000000373,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -604.6722192474881,
+          10.74245854378423,
+          -538.4581254841428
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 17556.5,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -603.8296578881865,
+          10.545960748327161,
+          -540.4517872955026
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 17859.900000000373,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -602.1402648813316,
+          10.16374914123745,
+          -544.4367213889768
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 18163.900000000373,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -601.298850218529,
+          9.977266051813189,
+          -546.4237724070128
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 18467,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -599.6327261328906,
+          9.610297216895464,
+          -550.3760243338897
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 18770,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -598.810624069209,
+          9.428234059529606,
+          -552.3372509711043
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 19072.5,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -597.1917718409576,
+          9.063100019602153,
+          -556.2223461522294
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 19376.60000000056,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -596.3955080727617,
+          8.878756105236295,
+          -558.1443565153061
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 19680,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -594.829346433233,
+          8.50441488655869,
+          -561.9455848099639
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 19989.200000000186,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -593.2977920317368,
+          8.121670108560776,
+          -565.6914251553738
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 20300.5,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -591.8003375877666,
+          7.7317787363588595,
+          -569.3875891036374
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 20603.5,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -590.3367448330222,
+          7.338355697819837,
+          -573.0429523277442
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 20908,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -589.6175071776415,
+          7.141994086628343,
+          -574.8587341062708
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 21219.10000000056,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -588.203244661145,
+          6.754164866176077,
+          -578.4741417167082
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 21525.700000000186,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -586.8184807143809,
+          6.379181210601933,
+          -582.07872803834
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 21828.400000000373,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -586.1354254408355,
+          6.198972234509862,
+          -583.8809448642112
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 22133.60000000056,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -585.4572402462915,
+          6.024910578556717,
+          -585.6850985955435
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 22436.800000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -583.9498704325147,
+          5.740992872623715,
+          -589.33821917142
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 22741.60000000056,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -582.5997654638222,
+          5.440294435671191,
+          -592.9697507071703
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 23046.900000000373,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -581.5674420577051,
+          5.265167608587826,
+          -595.543377373645
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 23351.200000000186,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -579.9344021598968,
+          4.99988933434194,
+          -599.7508168484386
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 23653.60000000056,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -579.2337194094138,
+          4.8959665119798075,
+          -601.5949897774525
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 23957.700000000186,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -577.6086827535556,
+          4.724664829786615,
+          -605.2984300066626
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 24260.10000000056,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -576.1331281523908,
+          4.571738519523025,
+          -609.0085846173793
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 24990.60000000056,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -575.3740025692096,
+          4.50795759068717,
+          -610.8669991070074
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 25297.5,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -573.531729832762,
+          4.3854101169865904,
+          -615.1158081869416
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 25605.300000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -571.895747125479,
+          4.3063454240984544,
+          -618.8237874870733
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 25925.800000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -571.895747125479,
+          4.3063454240984544,
+          -618.8237874870733
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 26228.200000000186,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -570.1942602015572,
+          4.246409327757982,
+          -622.5146241353442
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 26531.200000000186,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -568.4297868462371,
+          4.200723396884154,
+          -626.1808418031949
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 26834.60000000056,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -567.4208224367669,
+          4.156418459384511,
+          -627.9994162534351
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 27148.60000000056,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -565.5788328996526,
+          4.1232876750455585,
+          -631.6238772885544
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 27452.800000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -564.6383937618283,
+          4.109499034539899,
+          -633.4234218155159
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 27757.300000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -562.7228790138047,
+          4.0864502958133,
+          -636.9962639412997
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 28060.10000000056,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -561.7495654543719,
+          4.076954618841781,
+          -638.7695537803305
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 28372.5,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -560.7670562164677,
+          4.068729815108013,
+          -640.5342531799643
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 28676.900000000373,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -557.9109706590742,
+          4.022999655286663,
+          -645.4285948648647
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 28984.900000000373,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -555.8862079810216,
+          4.016221402140992,
+          -648.8944946800777
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 29292.400000000373,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -554.8659371019714,
+          4.01470353452239,
+          -650.6172379353312
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 29599.800000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -552.8126812538219,
+          4.015209322345593,
+          -654.0447323289435
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 29904.300000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -550.7457571457,
+          4.01979181669799,
+          -657.4514757274213
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 30207.10000000056,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -548.5727245900953,
+          3.9884307279019526,
+          -660.8696588644399
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 30514.60000000056,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -547.5288146301785,
+          3.9925079376064123,
+          -662.5587778900281
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 30821.5,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -547.5288146301785,
+          3.9925079376064123,
+          -662.5587778900281
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 31126.800000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -545.4346050853435,
+          4.000518985290796,
+          -665.9269986022156
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 31433.5,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -543.2741051971169,
+          3.9849837398554793,
+          -669.2983148936008
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 31737.700000000186,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -543.2741051971169,
+          3.9849837398554793,
+          -669.2983148936008
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 32042.400000000373,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -542.2188721588522,
+          3.98628877060273,
+          -670.9718005609523
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 32351.900000000373,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -540.9784825803818,
+          3.9796776710201645,
+          -672.9071024260554
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 32655.200000000186,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -539.918275990357,
+          3.97692686229127,
+          -674.5742033248189
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 32969.300000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -537.7908011453973,
+          3.9630177795510146,
+          -677.8988128557756
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 33272.40000000037,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -536.723359695606,
+          3.950969011667213,
+          -679.5558366514011
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 33578.40000000037,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -534.5807736777349,
+          3.91454672313135,
+          -682.8577725988617
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 33881.800000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -533.5055947487416,
+          3.8893793321695687,
+          -684.5019679538719
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 34184.300000000745,
+      "sys": "kepler-oceanica",
+      "active": true,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": {
+        "mode": 0,
+        "vents": 11,
+        "reservoirRadiusR": 0.979,
+        "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -532.4278597910633,
+          3.859090775292706,
+          -686.1411380652715
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 34488.60000000056,
+      "sys": "kepler-oceanica",
+      "active": false,
+      "id": "kep-lava",
+      "mode": "body:kep-lava",
+      "readout": null,
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -530.0079673452177,
+          3.7528377074470036,
+          -689.4615276124954
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    }
+  ],
+  "frames": [
+    {
+      "name": "f0.jpg",
+      "t": 1797692054.770593
+    },
+    {
+      "name": "f1.jpg",
+      "t": 1797692055.009772
+    },
+    {
+      "name": "f2.jpg",
+      "t": 1797692055.077072
+    },
+    {
+      "name": "f3.jpg",
+      "t": 1797692055.36061
+    },
+    {
+      "name": "f4.jpg",
+      "t": 1797692055.489286
+    },
+    {
+      "name": "f5.jpg",
+      "t": 1797692056.209667
+    },
+    {
+      "name": "f6.jpg",
+      "t": 1797692056.704461
+    },
+    {
+      "name": "f7.jpg",
+      "t": 1797692056.971929
+    },
+    {
+      "name": "f8.jpg",
+      "t": 1797692057.214648
+    },
+    {
+      "name": "f9.jpg",
+      "t": 1797692057.400619
+    },
+    {
+      "name": "f10.jpg",
+      "t": 1797692057.579651
+    },
+    {
+      "name": "f11.jpg",
+      "t": 1797692057.770161
+    },
+    {
+      "name": "f12.jpg",
+      "t": 1797692057.973975
+    },
+    {
+      "name": "f13.jpg",
+      "t": 1797692058.169431
+    },
+    {
+      "name": "f14.jpg",
+      "t": 1797692058.387856
+    },
+    {
+      "name": "f15.jpg",
+      "t": 1797692058.991493
+    },
+    {
+      "name": "f16.jpg",
+      "t": 1797692059.368092
+    },
+    {
+      "name": "f17.jpg",
+      "t": 1797692059.544966
+    },
+    {
+      "name": "f18.jpg",
+      "t": 1797692059.737933
+    },
+    {
+      "name": "f19.jpg",
+      "t": 1797692059.931445
+    },
+    {
+      "name": "f20.jpg",
+      "t": 1797692060.139766
+    },
+    {
+      "name": "f21.jpg",
+      "t": 1797692060.342405
+    },
+    {
+      "name": "f22.jpg",
+      "t": 1797692060.551096
+    },
+    {
+      "name": "f23.jpg",
+      "t": 1797692060.931446
+    },
+    {
+      "name": "f24.jpg",
+      "t": 1797692061.112918
+    },
+    {
+      "name": "f25.jpg",
+      "t": 1797692061.489882
+    },
+    {
+      "name": "f26.jpg",
+      "t": 1797692062.074791
+    },
+    {
+      "name": "f27.jpg",
+      "t": 1797692062.293064
+    },
+    {
+      "name": "f28.jpg",
+      "t": 1797692062.499545
+    },
+    {
+      "name": "f29.jpg",
+      "t": 1797692062.689037
+    },
+    {
+      "name": "f30.jpg",
+      "t": 1797692062.874428
+    },
+    {
+      "name": "f31.jpg",
+      "t": 1797692063.073569
+    },
+    {
+      "name": "f32.jpg",
+      "t": 1797692063.456575
+    },
+    {
+      "name": "f33.jpg",
+      "t": 1797692063.8908
+    },
+    {
+      "name": "f34.jpg",
+      "t": 1797692064.076665
+    },
+    {
+      "name": "f35.jpg",
+      "t": 1797692064.477
+    },
+    {
+      "name": "f36.jpg",
+      "t": 1797692065.288586
+    },
+    {
+      "name": "f37.jpg",
+      "t": 1797692065.492351
+    },
+    {
+      "name": "f38.jpg",
+      "t": 1797692065.689123
+    },
+    {
+      "name": "f39.jpg",
+      "t": 1797692065.891807
+    },
+    {
+      "name": "f40.jpg",
+      "t": 1797692066.09863
+    },
+    {
+      "name": "f41.jpg",
+      "t": 1797692066.329005
+    },
+    {
+      "name": "f42.jpg",
+      "t": 1797692066.510206
+    },
+    {
+      "name": "f43.jpg",
+      "t": 1797692066.703393
+    },
+    {
+      "name": "f44.jpg",
+      "t": 1797692066.912064
+    },
+    {
+      "name": "f45.jpg",
+      "t": 1797692067.28111
+    },
+    {
+      "name": "f46.jpg",
+      "t": 1797692068.032726
+    },
+    {
+      "name": "f47.jpg",
+      "t": 1797692068.218756
+    },
+    {
+      "name": "f48.jpg",
+      "t": 1797692068.445779
+    },
+    {
+      "name": "f49.jpg",
+      "t": 1797692068.624025
+    },
+    {
+      "name": "f50.jpg",
+      "t": 1797692068.804866
+    },
+    {
+      "name": "f51.jpg",
+      "t": 1797692068.990436
+    },
+    {
+      "name": "f52.jpg",
+      "t": 1797692069.176161
+    },
+    {
+      "name": "f53.jpg",
+      "t": 1797692069.363022
+    },
+    {
+      "name": "f54.jpg",
+      "t": 1797692069.52903
+    },
+    {
+      "name": "f55.jpg",
+      "t": 1797692069.701926
+    },
+    {
+      "name": "f56.jpg",
+      "t": 1797692070.623878
+    },
+    {
+      "name": "f57.jpg",
+      "t": 1797692070.816455
+    },
+    {
+      "name": "f58.jpg",
+      "t": 1797692070.988957
+    },
+    {
+      "name": "f59.jpg",
+      "t": 1797692071.158408
+    },
+    {
+      "name": "f60.jpg",
+      "t": 1797692071.336815
+    },
+    {
+      "name": "f61.jpg",
+      "t": 1797692071.531678
+    },
+    {
+      "name": "f62.jpg",
+      "t": 1797692071.694384
+    },
+    {
+      "name": "f63.jpg",
+      "t": 1797692071.877326
+    },
+    {
+      "name": "f64.jpg",
+      "t": 1797692072.066404
+    },
+    {
+      "name": "f65.jpg",
+      "t": 1797692072.244343
+    },
+    {
+      "name": "f66.jpg",
+      "t": 1797692073.268672
+    },
+    {
+      "name": "f67.jpg",
+      "t": 1797692073.456063
+    },
+    {
+      "name": "f68.jpg",
+      "t": 1797692073.650013
+    },
+    {
+      "name": "f69.jpg",
+      "t": 1797692074.032903
+    },
+    {
+      "name": "f70.jpg",
+      "t": 1797692074.224792
+    },
+    {
+      "name": "f71.jpg",
+      "t": 1797692074.408742
+    },
+    {
+      "name": "f72.jpg",
+      "t": 1797692074.632149
+    },
+    {
+      "name": "f73.jpg",
+      "t": 1797692074.837976
+    },
+    {
+      "name": "f74.jpg",
+      "t": 1797692075.044059
+    },
+    {
+      "name": "f75.jpg",
+      "t": 1797692075.427648
+    },
+    {
+      "name": "f76.jpg",
+      "t": 1797692076.060646
+    },
+    {
+      "name": "f77.jpg",
+      "t": 1797692076.248078
+    },
+    {
+      "name": "f78.jpg",
+      "t": 1797692076.457885
+    },
+    {
+      "name": "f79.jpg",
+      "t": 1797692076.852077
+    },
+    {
+      "name": "f80.jpg",
+      "t": 1797692077.040465
+    },
+    {
+      "name": "f81.jpg",
+      "t": 1797692077.223073
+    },
+    {
+      "name": "f82.jpg",
+      "t": 1797692077.398091
+    },
+    {
+      "name": "f83.jpg",
+      "t": 1797692077.598488
+    },
+    {
+      "name": "f84.jpg",
+      "t": 1797692077.787492
+    },
+    {
+      "name": "f85.jpg",
+      "t": 1797692077.972387
+    },
+    {
+      "name": "f86.jpg",
+      "t": 1797692078.977811
+    },
+    {
+      "name": "f87.jpg",
+      "t": 1797692079.067178
+    },
+    {
+      "name": "f88.jpg",
+      "t": 1797692079.499557
+    },
+    {
+      "name": "f89.jpg",
+      "t": 1797692079.981489
+    },
+    {
+      "name": "f90.jpg",
+      "t": 1797692080.186457
+    },
+    {
+      "name": "f91.jpg",
+      "t": 1797692080.38908
+    },
+    {
+      "name": "f92.jpg",
+      "t": 1797692080.594134
+    },
+    {
+      "name": "f93.jpg",
+      "t": 1797692080.828603
+    },
+    {
+      "name": "f94.jpg",
+      "t": 1797692081.207503
+    },
+    {
+      "name": "f95.jpg",
+      "t": 1797692081.412372
+    },
+    {
+      "name": "f96.jpg",
+      "t": 1797692081.995435
+    }
+  ],
+  "errors": [],
+  "movie": {
+    "file": "default-flight.webm",
+    "sha256": "a03742133c14efda6b84fa17317f321f7864c5d164428583f601fadaf09df010"
+  }
+}

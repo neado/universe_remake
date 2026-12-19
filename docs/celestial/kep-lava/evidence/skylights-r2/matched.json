@@ -1,0 +1,147 @@
+{
+  "base": "9e32b812964a3b8d38116d8afdf562ca7f028f4cf2fa535bd7a11ce650f96519",
+  "previousCommit": "49134b6ecd601f630292e5fa89ea420088543891e8ae79931563bc2c25db2dd3",
+  "previousExplore": "ab313ab85e934502ec45d6e16d76ead08f775f67238b769800c275d5280c81ac",
+  "source": "22b8a518c9a0663d9104b5d4f07bf814b9e994615269fed5a7b87e3ca7f64c7d",
+  "explore": "becc9e73d964208c2e1578ef041e0502629761df25240481a9d7d76eecbce383",
+  "epoch": 0,
+  "brightWarmThreshold": "R>210 G>140 B<150 descriptive only, not acceptance",
+  "comparisons": [
+    {
+      "phase": 8,
+      "camera": [
+        -621.650802,
+        29.906456,
+        -406.157051,
+        -0.152467,
+        0.613947,
+        0.142236,
+        0.761309,
+        40
+      ],
+      "viewport": [
+        1600,
+        900
+      ],
+      "old": {
+        "file": "previous/08.png",
+        "sha256": "82d3fa73d66711ae1c5c4907f9e5d838dcae078b437c19818cf37eb648fc8de8"
+      },
+      "new": {
+        "file": "08-high.png",
+        "sha256": "b626b818725f2ee5bfe66f76c227915afdec8ff10c349355c84637c69398473e"
+      },
+      "worldROI": [
+        615,
+        488,
+        1128,
+        690
+      ],
+      "changedOver12": 49255,
+      "oldBrightWarm": 7039,
+      "newBrightWarm": 400
+    },
+    {
+      "phase": 32,
+      "camera": [
+        -639.329077,
+        27.53156,
+        -402.552085,
+        -0.211765,
+        0.538501,
+        0.292303,
+        0.761401,
+        40
+      ],
+      "viewport": [
+        1600,
+        900
+      ],
+      "old": {
+        "file": "previous/32.png",
+        "sha256": "5c69c339bd667e5cced49fc0c14e15a36e5cdd7d4ceae53d3cacb4c6673ded54"
+      },
+      "new": {
+        "file": "32-high.png",
+        "sha256": "e36134a23b811fc7079b03a226bc52a7ed275edcca7baf3534d3d5a19772e913"
+      },
+      "worldROI": [
+        560,
+        313,
+        900,
+        675
+      ],
+      "changedOver12": 96141,
+      "oldBrightWarm": 14572,
+      "newBrightWarm": 2515
+    },
+    {
+      "phase": 59,
+      "camera": [
+        -647.943196,
+        24.968149,
+        -399.925858,
+        -0.187405,
+        0.517754,
+        0.514937,
+        0.657001,
+        40
+      ],
+      "viewport": [
+        1600,
+        900
+      ],
+      "old": {
+        "file": "previous/59.png",
+        "sha256": "fb042659439120673f6a9d1ddd6b00ebe56b84b28aa2bc677e4c13557b2560d3"
+      },
+      "new": {
+        "file": "59-high.png",
+        "sha256": "8c606319beaf265667df7c05ad10f1b78f760e090ed49bf9b0940a5dca99d044"
+      },
+      "worldROI": [
+        705,
+        290,
+        981,
+        790
+      ],
+      "changedOver12": 91929,
+      "oldBrightWarm": 15185,
+      "newBrightWarm": 13364
+    },
+    {
+      "phase": 86,
+      "camera": [
+        -655.083005,
+        23.007429,
+        -394.312723,
+        -0.254657,
+        0.170281,
+        0.201818,
+        0.930281,
+        40
+      ],
+      "viewport": [
+        1600,
+        900
+      ],
+      "old": {
+        "file": "previous/86.png",
+        "sha256": "d7ed0cd03814ba53d37219c830fa968f90471f8f151519441fbbc59fd3930875"
+      },
+      "new": {
+        "file": "86-high.png",
+        "sha256": "cf184d483750edb0db0574f2a61f2eede61bb40c6182df677f02a611e2265a21"
+      },
+      "worldROI": [
+        552,
+        294,
+        1136,
+        700
+      ],
+      "changedOver12": 154894,
+      "oldBrightWarm": 26734,
+      "newBrightWarm": 360
+    }
+  ]
+}

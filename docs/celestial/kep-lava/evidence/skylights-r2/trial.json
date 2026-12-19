@@ -1,0 +1,723 @@
+{
+  "id": "kep-lava",
+  "sys": "kepler-oceanica",
+  "defaultOnArrival": {
+    "route": "deep-approach:kep-lava",
+    "mode": "0",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "vents": 11,
+      "reservoirRadiusR": 0.979,
+      "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+    },
+    "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+  },
+  "productSHA": "becc9e73d964208c2e1578ef041e0502629761df25240481a9d7d76eecbce383",
+  "entry": {
+    "route": "deep-approach:kep-lava",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "vents": 11,
+      "reservoirRadiusR": 0.979,
+      "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+    },
+    "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+  },
+  "frames": [
+    {
+      "phase": 8,
+      "before": {
+        "route": "deep-approach:kep-lava",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "scrub",
+        "camera": [
+          -621.650802,
+          29.906456,
+          -406.157051,
+          -0.152467,
+          0.613947,
+          0.142236,
+          0.761309,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "vents": 11,
+          "reservoirRadiusR": 0.979,
+          "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+        },
+        "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "after": {
+        "route": "deep-approach:kep-lava",
+        "mode": "1",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          -621.650802,
+          29.906456,
+          -406.157051,
+          -0.152467,
+          0.613947,
+          0.142236,
+          0.761309,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "vents": 11,
+          "reservoirRadiusR": 0.896,
+          "label": "熔管天窗 · 回落熔面 / 露出岸阶"
+        },
+        "status": "熔管天窗 · 回落熔面 / 露出岸阶"
+      },
+      "restore": {
+        "route": "deep-approach:kep-lava",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          -621.650802,
+          29.906456,
+          -406.157051,
+          -0.152467,
+          0.613947,
+          0.142236,
+          0.761309,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "vents": 11,
+          "reservoirRadiusR": 0.979,
+          "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+        },
+        "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "pathA": "08-high.png",
+      "pathB": "08-withdrawn.png",
+      "control": "8-restored.png (generated during replay; not counted)",
+      "flightA": {
+        "position": [
+          -631.8743997800191,
+          22.6040321145064,
+          -404.2321723527865
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -631.8743997800191,
+          22.6040321145064,
+          -404.2321723527865
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "closed": {
+        "route": "deep-approach:kep-lava",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "explore-canvas",
+        "camera": [
+          -621.650802,
+          29.906456,
+          -406.157051,
+          -0.152467,
+          0.613947,
+          0.142236,
+          0.761309,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "vents": 11,
+          "reservoirRadiusR": 0.979,
+          "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+        },
+        "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+      }
+    },
+    {
+      "phase": 32,
+      "before": {
+        "route": "deep-approach:kep-lava",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "scrub",
+        "camera": [
+          -639.329077,
+          27.53156,
+          -402.552085,
+          -0.211765,
+          0.538501,
+          0.292303,
+          0.761401,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "vents": 11,
+          "reservoirRadiusR": 0.979,
+          "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+        },
+        "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "after": {
+        "route": "deep-approach:kep-lava",
+        "mode": "1",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          -639.329077,
+          27.53156,
+          -402.552085,
+          -0.211765,
+          0.538501,
+          0.292303,
+          0.761401,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "vents": 11,
+          "reservoirRadiusR": 0.896,
+          "label": "熔管天窗 · 回落熔面 / 露出岸阶"
+        },
+        "status": "熔管天窗 · 回落熔面 / 露出岸阶"
+      },
+      "restore": {
+        "route": "deep-approach:kep-lava",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          -639.329077,
+          27.53156,
+          -402.552085,
+          -0.211765,
+          0.538501,
+          0.292303,
+          0.761401,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "vents": 11,
+          "reservoirRadiusR": 0.979,
+          "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+        },
+        "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "pathA": "32-high.png",
+      "pathB": "32-withdrawn.png",
+      "control": "32-restored.png (generated during replay; not counted)",
+      "flightA": {
+        "position": [
+          -646.7374602359843,
+          17.20421237127034,
+          -402.4327250363168
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -646.7374602359843,
+          17.20421237127034,
+          -402.4327250363168
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "closed": {
+        "route": "deep-approach:kep-lava",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "explore-canvas",
+        "camera": [
+          -639.329077,
+          27.53156,
+          -402.552085,
+          -0.211765,
+          0.538501,
+          0.292303,
+          0.761401,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "vents": 11,
+          "reservoirRadiusR": 0.979,
+          "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+        },
+        "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+      }
+    },
+    {
+      "phase": 59,
+      "before": {
+        "route": "deep-approach:kep-lava",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "scrub",
+        "camera": [
+          -647.943196,
+          24.968149,
+          -399.925858,
+          -0.187405,
+          0.517754,
+          0.514937,
+          0.657001,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "vents": 11,
+          "reservoirRadiusR": 0.979,
+          "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+        },
+        "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "after": {
+        "route": "deep-approach:kep-lava",
+        "mode": "1",
+        "phase": "0.59000",
+        "active": "compare",
+        "camera": [
+          -647.943196,
+          24.968149,
+          -399.925858,
+          -0.187405,
+          0.517754,
+          0.514937,
+          0.657001,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "vents": 11,
+          "reservoirRadiusR": 0.896,
+          "label": "熔管天窗 · 回落熔面 / 露出岸阶"
+        },
+        "status": "熔管天窗 · 回落熔面 / 露出岸阶"
+      },
+      "restore": {
+        "route": "deep-approach:kep-lava",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "compare",
+        "camera": [
+          -647.943196,
+          24.968149,
+          -399.925858,
+          -0.187405,
+          0.517754,
+          0.514937,
+          0.657001,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "vents": 11,
+          "reservoirRadiusR": 0.979,
+          "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+        },
+        "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "pathA": "59-high.png",
+      "pathB": "59-withdrawn.png",
+      "control": "59-restored.png (generated during replay; not counted)",
+      "flightA": {
+        "position": [
+          -651.0584613038278,
+          12.763027789095288,
+          -401.6236915654195
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -651.0584613038278,
+          12.763027789095288,
+          -401.6236915654195
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "closed": {
+        "route": "deep-approach:kep-lava",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "explore-canvas",
+        "camera": [
+          -647.943196,
+          24.968149,
+          -399.925858,
+          -0.187405,
+          0.517754,
+          0.514937,
+          0.657001,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "vents": 11,
+          "reservoirRadiusR": 0.979,
+          "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+        },
+        "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+      }
+    },
+    {
+      "phase": 86,
+      "before": {
+        "route": "deep-approach:kep-lava",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "scrub",
+        "camera": [
+          -655.083005,
+          23.007429,
+          -394.312723,
+          -0.254657,
+          0.170281,
+          0.201818,
+          0.930281,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "vents": 11,
+          "reservoirRadiusR": 0.979,
+          "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+        },
+        "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "after": {
+        "route": "deep-approach:kep-lava",
+        "mode": "1",
+        "phase": "0.86000",
+        "active": "compare",
+        "camera": [
+          -655.083005,
+          23.007429,
+          -394.312723,
+          -0.254657,
+          0.170281,
+          0.201818,
+          0.930281,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "vents": 11,
+          "reservoirRadiusR": 0.896,
+          "label": "熔管天窗 · 回落熔面 / 露出岸阶"
+        },
+        "status": "熔管天窗 · 回落熔面 / 露出岸阶"
+      },
+      "restore": {
+        "route": "deep-approach:kep-lava",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "compare",
+        "camera": [
+          -655.083005,
+          23.007429,
+          -394.312723,
+          -0.254657,
+          0.170281,
+          0.201818,
+          0.930281,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "vents": 11,
+          "reservoirRadiusR": 0.979,
+          "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+        },
+        "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+      },
+      "pathA": "86-high.png",
+      "pathB": "86-withdrawn.png",
+      "control": "86-restored.png (generated during replay; not counted)",
+      "flightA": {
+        "position": [
+          -659.9765730179932,
+          13.356497233055375,
+          -400.98093248659245
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -659.9765730179932,
+          13.356497233055375,
+          -400.98093248659245
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "closed": {
+        "route": "deep-approach:kep-lava",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "explore-canvas",
+        "camera": [
+          -655.083005,
+          23.007429,
+          -394.312723,
+          -0.254657,
+          0.170281,
+          0.201818,
+          0.930281,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "vents": 11,
+          "reservoirRadiusR": 0.979,
+          "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+        },
+        "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:kep-lava",
+    "mode": "0",
+    "phase": "0.86000",
+    "active": "compare",
+    "camera": [
+      -655.083005,
+      23.007429,
+      -394.312723,
+      -0.254657,
+      0.170281,
+      0.201818,
+      0.930281,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "vents": 11,
+      "reservoirRadiusR": 0.979,
+      "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+    },
+    "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+  },
+  "flight0": {
+    "sys": "kepler-oceanica",
+    "id": "kep-lava",
+    "active": true,
+    "flight": {
+      "position": [
+        -659.9765730179932,
+        13.356497233055375,
+        -400.98093248659245
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "kepler-oceanica",
+    "id": "kep-lava",
+    "active": true,
+    "flight": {
+      "position": [
+        -660.3166104964615,
+        13.497289356833939,
+        -400.8766500203109
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "kepler-oceanica",
+    "id": "kep-lava",
+    "active": false,
+    "flight": {
+      "position": [
+        -660.3166104964615,
+        13.497289356833939,
+        -400.8766500203109
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "kepler-oceanica",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        -660.7463399065016,
+        12.243619518039257,
+        -402.7828848847214
+      ],
+      "velocity": [
+        -1.1699775441767932,
+        -3.4132305700585683,
+        -5.189898417890758
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "autoDisplacement": 0.3825215571113725,
+  "manualDisplacement": 2.3216560444758105,
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.87500",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "kep-gas-moon",
+  "nonTarget": {
+    "route": "deep-approach:kep-gas-moon",
+    "mode": "",
+    "phase": "0.87500",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "冰羽喷泉对照 · 飞行主景"
+  },
+  "reentered": {
+    "route": "deep-approach:kep-lava",
+    "mode": "0",
+    "phase": "0.87500",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "vents": 11,
+      "reservoirRadiusR": 0.979,
+      "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+    },
+    "status": "熔管天窗 · 高熔面 / 淹没岸阶"
+  },
+  "errors": [],
+  "worldMeasurements": {
+    "8": {
+      "xyxyExclusive": [
+        615,
+        488,
+        1128,
+        690
+      ],
+      "pixels": 103626,
+      "maxChannelDeltaAbove12": 18630,
+      "brightnessDecreasedOver12": 4019,
+      "beforeMeanY": 70.2106,
+      "afterMeanY": 70.4267,
+      "restoredMaxError": 0,
+      "restoredOver12": 0,
+      "highPoolROIsha256": "f6d4be9ca629544c064803be466f1e6b913446dcfe452e3e878daabe25e618df",
+      "lowPoolROIsha256": "e2d7808e14687074bf1b0e212a0c4240e9a3d2a667eba707b4cacbe56e371bf1"
+    },
+    "32": {
+      "xyxyExclusive": [
+        560,
+        313,
+        900,
+        675
+      ],
+      "pixels": 123080,
+      "maxChannelDeltaAbove12": 43015,
+      "brightnessDecreasedOver12": 18729,
+      "beforeMeanY": 69.6754,
+      "afterMeanY": 69.5126,
+      "restoredMaxError": 0,
+      "restoredOver12": 0,
+      "highPoolROIsha256": "6d24bffa2d3863e819ff72e8577ced4507547d58d253899f04d491812ea86c76",
+      "lowPoolROIsha256": "6ba0e64c3bdb7b6ae24d59cad28543c4daa93c3dd4545cfa6c570d9ac28f70aa"
+    },
+    "59": {
+      "xyxyExclusive": [
+        705,
+        290,
+        981,
+        790
+      ],
+      "pixels": 138000,
+      "maxChannelDeltaAbove12": 60570,
+      "brightnessDecreasedOver12": 39067,
+      "beforeMeanY": 67.6891,
+      "afterMeanY": 56.3363,
+      "restoredMaxError": 0,
+      "restoredOver12": 0,
+      "highPoolROIsha256": "c17fa776a323d8034e8f201ba4b37338b4c2714501c8c644b1fc6e2f4a2e5cc0",
+      "lowPoolROIsha256": "c955aa3474e84146fccbeac57997e24b7149deb9a4148db5e9b625d2146e30f9"
+    },
+    "86": {
+      "xyxyExclusive": [
+        552,
+        294,
+        1136,
+        700
+      ],
+      "pixels": 237104,
+      "maxChannelDeltaAbove12": 30805,
+      "brightnessDecreasedOver12": 21249,
+      "beforeMeanY": 31.3997,
+      "afterMeanY": 28.3287,
+      "restoredMaxError": 0,
+      "restoredOver12": 0,
+      "highPoolROIsha256": "b7e9e29cd758f375853d9b4fb71ca9604a27a3a9a91e4df2f6606a14e36aa967",
+      "lowPoolROIsha256": "89c0a8146e55c767864c94599c1232ed4e401baefffb2823f4daeee3fbc83900"
+    }
+  }
+}

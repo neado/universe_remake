@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "kep-lava",
+  "sourceCommit": "22b8a518c9a0663d9104b5d4f07bf814b9e994615269fed5a7b87e3ca7f64c7d",
+  "build": "6ab3362152c9f4f9919e26d0bbedd9b45fac73e24728259a895174e279af1661",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "6280c2c411bfb49ca58f8bf9cf9646511e6a28dbf771deac36421c214cd14bca"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "becc9e73d964208c2e1578ef041e0502629761df25240481a9d7d76eecbce383"
+    }
+  },
+  "routes": {
+    "deep-approach:kep-lava": {
+      "kind": "flight-scene",
+      "entry": "在正式 Kepler Oceanica 目录选目标，无需第二次 G；默认进场就有物理熔面和岩壁。",
+      "exit": "巡飞自然结束；另试 Esc 返回，W 在活动巡飞中接管。",
+      "reset": "A/B/A 四次同相机复位；从邻居重入恢复高位。",
+      "focus": "G 聚焦 compare；Esc 回 explore-canvas。",
+      "neighbor": "kep-gas-moon 不保留本天窗的 rendererState；再进天窗默认为高位。",
+      "change": {
+        "action": "同一 59% HUD 外区域，高液位下降至低液位。8-bit 显示亮度均值",
+        "channel": "main-renderer",
+        "before": 67.6891,
+        "after": 56.3363
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "1d2263b5383e20cc29ce05d1a2143b009c9fd3eb6619a7b6f7f8afb19e77ced6"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "08-high.png",
+      "sha256": "b626b818725f2ee5bfe66f76c227915afdec8ff10c349355c84637c69398473e",
+      "caption": "8% · 高位；前景熔道和浮壳",
+      "route": "deep-approach:kep-lava",
+      "build": "6ab3362152c9f4f9919e26d0bbedd9b45fac73e24728259a895174e279af1661",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "08-withdrawn.png",
+      "sha256": "5605e4a1f37a8e0425953bd86e54083c6301cc402d393d97a396b767e6af1a9f",
+      "caption": "8% · 回落；岸壁、陆桥与台阶",
+      "route": "deep-approach:kep-lava",
+      "build": "6ab3362152c9f4f9919e26d0bbedd9b45fac73e24728259a895174e279af1661",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "32-high.png",
+      "sha256": "e36134a23b811fc7079b03a226bc52a7ed275edcca7baf3534d3d5a19772e913",
+      "caption": "32% · 高位；前景熔道和浮壳",
+      "route": "deep-approach:kep-lava",
+      "build": "6ab3362152c9f4f9919e26d0bbedd9b45fac73e24728259a895174e279af1661",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "32-withdrawn.png",
+      "sha256": "283d6be3ddfaf7ba6287b5867faa8f3fed859f553fd56edf1a8396c28109c97c",
+      "caption": "32% · 回落；岸壁、陆桥与台阶",
+      "route": "deep-approach:kep-lava",
+      "build": "6ab3362152c9f4f9919e26d0bbedd9b45fac73e24728259a895174e279af1661",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "59-high.png",
+      "sha256": "8c606319beaf265667df7c05ad10f1b78f760e090ed49bf9b0940a5dca99d044",
+      "caption": "59% · 高位；前景熔道和浮壳",
+      "route": "deep-approach:kep-lava",
+      "build": "6ab3362152c9f4f9919e26d0bbedd9b45fac73e24728259a895174e279af1661",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "59-withdrawn.png",
+      "sha256": "007c9c52ab293b7b20221d9c1379589e03ec427a79d98b41dc3039e5f3e8201b",
+      "caption": "59% · 回落；岸壁、陆桥与台阶",
+      "route": "deep-approach:kep-lava",
+      "build": "6ab3362152c9f4f9919e26d0bbedd9b45fac73e24728259a895174e279af1661",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "86-high.png",
+      "sha256": "cf184d483750edb0db0574f2a61f2eede61bb40c6182df677f02a611e2265a21",
+      "caption": "86% · 高位；前景熔道和浮壳",
+      "route": "deep-approach:kep-lava",
+      "build": "6ab3362152c9f4f9919e26d0bbedd9b45fac73e24728259a895174e279af1661",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "86-withdrawn.png",
+      "sha256": "acee3cfda24c59b8284f0c71610a651d5ed0d40c6f75c946cfd84a6276211657",
+      "caption": "86% · 回落；岸壁、陆桥与台阶",
+      "route": "deep-approach:kep-lava",
+      "build": "6ab3362152c9f4f9919e26d0bbedd9b45fac73e24728259a895174e279af1661",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "6a3246ef6e2d49afb600a70d96100292f6d384c1f51d958026feea428184367c"
+  }
+}
