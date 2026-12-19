@@ -1,0 +1,246 @@
+{
+  "old": [
+    {
+      "ms": 554.310692,
+      "bytes": 6819256,
+      "triangles": 261662,
+      "vertices": 131404,
+      "meta": {
+        "refinedCells": 3747
+      }
+    },
+    {
+      "ms": 271.290655,
+      "bytes": 6819256,
+      "triangles": 261662,
+      "vertices": 131404,
+      "meta": {
+        "refinedCells": 3747
+      }
+    },
+    {
+      "ms": 295.67905500000006,
+      "bytes": 6819256,
+      "triangles": 261662,
+      "vertices": 131404,
+      "meta": {
+        "refinedCells": 3747
+      }
+    },
+    {
+      "ms": 241.3454260000001,
+      "bytes": 6819256,
+      "triangles": 261662,
+      "vertices": 131404,
+      "meta": {
+        "refinedCells": 3747
+      }
+    },
+    {
+      "ms": 237.46634100000006,
+      "bytes": 6819256,
+      "triangles": 261662,
+      "vertices": 131404,
+      "meta": {
+        "refinedCells": 3747
+      }
+    },
+    {
+      "ms": 334.551551,
+      "bytes": 6819256,
+      "triangles": 261662,
+      "vertices": 131404,
+      "meta": {
+        "refinedCells": 3747
+      }
+    },
+    {
+      "ms": 249.199208,
+      "bytes": 6819256,
+      "triangles": 261662,
+      "vertices": 131404,
+      "meta": {
+        "refinedCells": 3747
+      }
+    },
+    {
+      "ms": 256.11539600000015,
+      "bytes": 6819256,
+      "triangles": 261662,
+      "vertices": 131404,
+      "meta": {
+        "refinedCells": 3747
+      }
+    },
+    {
+      "ms": 248.699705,
+      "bytes": 6819256,
+      "triangles": 261662,
+      "vertices": 131404,
+      "meta": {
+        "refinedCells": 3747
+      }
+    },
+    {
+      "ms": 300.7372339999997,
+      "bytes": 6819256,
+      "triangles": 261662,
+      "vertices": 131404,
+      "meta": {
+        "refinedCells": 3747
+      }
+    },
+    {
+      "ms": 290.0568870000002,
+      "bytes": 6819256,
+      "triangles": 261662,
+      "vertices": 131404,
+      "meta": {
+        "refinedCells": 3747
+      }
+    },
+    {
+      "ms": 452.5119710000008,
+      "bytes": 6819256,
+      "triangles": 261662,
+      "vertices": 131404,
+      "meta": {
+        "refinedCells": 3747
+      }
+    }
+  ],
+  "next": [
+    {
+      "ms": 99.31594199999995,
+      "bytes": 4955490,
+      "triangles": 214908,
+      "vertices": 108027,
+      "meta": {
+        "refinedCells": 3747,
+        "fine": 1604,
+        "medium": 2143
+      }
+    },
+    {
+      "ms": 86.77254900000003,
+      "bytes": 4955490,
+      "triangles": 214908,
+      "vertices": 108027,
+      "meta": {
+        "refinedCells": 3747,
+        "fine": 1604,
+        "medium": 2143
+      }
+    },
+    {
+      "ms": 73.13592399999993,
+      "bytes": 4955490,
+      "triangles": 214908,
+      "vertices": 108027,
+      "meta": {
+        "refinedCells": 3747,
+        "fine": 1604,
+        "medium": 2143
+      }
+    },
+    {
+      "ms": 56.47432499999991,
+      "bytes": 4955490,
+      "triangles": 214908,
+      "vertices": 108027,
+      "meta": {
+        "refinedCells": 3747,
+        "fine": 1604,
+        "medium": 2143
+      }
+    },
+    {
+      "ms": 102.72027899999966,
+      "bytes": 4955490,
+      "triangles": 214908,
+      "vertices": 108027,
+      "meta": {
+        "refinedCells": 3747,
+        "fine": 1604,
+        "medium": 2143
+      }
+    },
+    {
+      "ms": 79.50155200000017,
+      "bytes": 4955490,
+      "triangles": 214908,
+      "vertices": 108027,
+      "meta": {
+        "refinedCells": 3747,
+        "fine": 1604,
+        "medium": 2143
+      }
+    },
+    {
+      "ms": 78.67540800000006,
+      "bytes": 4955490,
+      "triangles": 214908,
+      "vertices": 108027,
+      "meta": {
+        "refinedCells": 3747,
+        "fine": 1604,
+        "medium": 2143
+      }
+    },
+    {
+      "ms": 74.06329599999981,
+      "bytes": 4955490,
+      "triangles": 214908,
+      "vertices": 108027,
+      "meta": {
+        "refinedCells": 3747,
+        "fine": 1604,
+        "medium": 2143
+      }
+    },
+    {
+      "ms": 83.60734500000035,
+      "bytes": 4955490,
+      "triangles": 214908,
+      "vertices": 108027,
+      "meta": {
+        "refinedCells": 3747,
+        "fine": 1604,
+        "medium": 2143
+      }
+    },
+    {
+      "ms": 70.4823620000002,
+      "bytes": 4955490,
+      "triangles": 214908,
+      "vertices": 108027,
+      "meta": {
+        "refinedCells": 3747,
+        "fine": 1604,
+        "medium": 2143
+      }
+    },
+    {
+      "ms": 93.7822559999995,
+      "bytes": 4955490,
+      "triangles": 214908,
+      "vertices": 108027,
+      "meta": {
+        "refinedCells": 3747,
+        "fine": 1604,
+        "medium": 2143
+      }
+    },
+    {
+      "ms": 80.6474790000002,
+      "bytes": 4955490,
+      "triangles": 214908,
+      "vertices": 108027,
+      "meta": {
+        "refinedCells": 3747,
+        "fine": 1604,
+        "medium": 2143
+      }
+    }
+  ]
+}

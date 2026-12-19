@@ -1,0 +1,101 @@
+{
+  "digest": "259cbb3476647e29af9d9ff96bee0f4d8c6ef4a40dbc590de747d197ee99e8be",
+  "before": {
+    "t": 27163.29999999702,
+    "sys": "kepler-oceanica",
+    "active": true,
+    "id": "kep-lava",
+    "mode": "body:kep-lava",
+    "readout": {
+      "mode": 0,
+      "vents": 11,
+      "reservoirRadiusR": 0.979,
+      "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+    },
+    "controls": false,
+    "focus": "explore-canvas",
+    "flight": {
+      "position": [
+        -565.8090881012861,
+        3.939567845701336,
+        -629.1415836236307
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "renderer": "high"
+  },
+  "b2": {
+    "t": 34011.199999999255,
+    "sys": "kepler-oceanica",
+    "active": true,
+    "id": "kep-lava",
+    "mode": "body:kep-lava",
+    "readout": {
+      "mode": 0,
+      "vents": 11,
+      "reservoirRadiusR": 0.979,
+      "label": "熔管天窗 · 高熔面 / 淹没岸阶"
+    },
+    "controls": false,
+    "focus": "explore-canvas",
+    "flight": {
+      "position": [
+        -541.2020961860705,
+        3.7083020846066663,
+        -671.5975888179181
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "renderer": "high"
+  },
+  "after": {
+    "t": 38506.599999997765,
+    "sys": "kepler-oceanica",
+    "active": false,
+    "id": "kep-lava",
+    "mode": "body:kep-lava",
+    "readout": null,
+    "controls": false,
+    "focus": "explore-canvas",
+    "flight": {
+      "position": [
+        -521.009767611573,
+        3.3072200940714254,
+        -700.7699674741365
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "renderer": "high"
+  },
+  "errors": [],
+  "diagnosticFrames": [
+    {
+      "file": "return-before.png",
+      "sha256": "f79661ec158d63ea03a383426c53b79196574ca75158856239dcde0b6706233f",
+      "viewport": [
+        960,
+        540
+      ]
+    },
+    {
+      "file": "return-after.png",
+      "sha256": "1ee8da31774900d2856d09896c17af78891b7a90ea71bfeeb22ac5007b0af7d5",
+      "viewport": [
+        960,
+        540
+      ]
+    }
+  ]
+}
