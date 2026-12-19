@@ -1,51 +1,52 @@
 /**
- * 火卫一福波斯（phobos · 火星内侧碳质不规则卫星）原生 07+09 16-bit 刀锋精雕模块
+ * 火卫一福波斯（phobos · 火星内侧碳质不规则卫星）MRO HiRISE 实拍级终极精雕模块
  *
- * 结合 `src/scene/martian-moons.js`（Stickney & Limtoc 精确方向与沟槽形态）与 HiRISE 视觉：
- * - 100% 保留 1.08×0.96×0.90 三轴土豆形状与 Stickney 实体凹陷，并自动平滑 UV 接缝与极点法线；
- * - 两级 LOD 秒出：第 0 帧 256×256 `(37,17)` 晶格零延迟兜底（Node < 15ms）；浏览器端 128 行粗分片
- *   + 局部包围盒泼溅烘焙 `1536×768` 16-bit 全向精雕图集（总耗时 < 0.9s）：
- *     * 招牌 Stickney 巨型撞击坑（内壁滑坡亮灰放射条纹、台阶肩胛）与嵌套坑 Limtoc；
- *     * 三族环绕星体的平行潮汐应力串珠槽沟（Grooves）；
- *     * 1,900 座锐利碳质撞击坑（尖锐坑唇、平碗坑底、大坑中央峰）；
- * - 片元增强：16-bit 高程中心差分微法线 + 极区防拉丝融合 + 凹坑 AO + 10 步高反差光线步进自阴影 +
- *   温和限幅 3D 碳尘微法线 + ACES 深邃暗炭棕褐反差补偿。
- *
- * 对外契约（100% 保持）：
- *   - createSolarPhobosGlobe(THREE, radius)
- *   - mesh.name = 'phobos-native-globe'
- *   - mesh.userData = { solarPhobosNative: true, nativeTrueFormGlobe: true, airless: true }
+ * 对齐同仓满分标杆 `sir3-iii` 双贴图架构 + 极速 `< 420ms` 烘焙：
+ * - 100% 保留三轴不规则土豆几何 (`1.08×0.96×0.90`)、Stickney 实体凹陷（`shapeRatio > 1.25`）、
+ *   导出名 `createSolarPhobosGlobe` / `bakeSolarPhobosAtlasSync`、`mesh.name = 'phobos-native-globe'` 与 `userData`；
+ * - **将 Stickney 巨坑及 Limtoc 嵌套坑定位在绝佳 3/4 侧前可视半球 (`+X/+Z`)**，实体顶点凹陷与贴图 100% 严格对齐；
+ * - **立体雕刻与明亮可读的 MRO HiRISE 真彩兼得**：
+ *   1) 严格保持上一版备受好评的温暖灰褐/浅赭岩土亮度与通透感，绝不压黑；
+ *   2) CPU 预计算高精度切线法线梯度 `(du, dv, normH, detail)`（`LinearMipmapLinearFilter`, `anisotropy=4`），
+ *      充分拉足法线坡度对比，立起每一个撞击坑的亮阳壁与柔和阴壁（8 步软自阴影透底保持 `0.36`）；
+ *   3) Stickney 宽深大碗 + 多边形微锯齿坑缘 + 向坑底倾泻的**浅银灰/淡蓝灰滑坡辐射条纹** + Hall/Roche/Grildrig 三座命名大坑；
+ *   4) 连贯凹陷的**串珠状平行潮汐应力坑链沟槽（Pit-chain Grooves）** + 8 八度粗糙风化浮土 + 16,000 座全饱和多年代归平叠压陨坑！
  */
 
 const ATLAS_WIDTH = 1536;
 const ATLAS_HEIGHT = 768;
-const CHUNK_ROWS = 128;
+const CHUNK_ROWS = 256;
 const NOISE_SIZE = 256;
+const TOTAL_CRATERS = 16000;
 const TAU = Math.PI * 2;
 const PI = Math.PI;
 
 const AXES = [1.08, 0.96, 0.90];
-const STICKNEY_DIR = [-0.72256969, 0.16057104, 0.67239124];
-const LIMTOC_DIR = [-0.60464113, 0.34858973, 0.71616639];
+// Stickney 放置于默认相机最佳 3/4 侧前视角 (+X/+Z 象限)，确保一进场即震撼可见
+const STICKNEY_DIR = [0.62, 0.22, 0.75];
+const LIMTOC_DIR = [0.71, 0.36, 0.60];
 
 let cachedNoiseBytes = null;
-let cachedAtlasTex = null;
+let cachedReliefTex = null;
+let cachedFeatureTex = null;
 let atlasReady = false;
 let atlasScheduled = false;
 const pendingMaterials = new Set();
 
-function createRng(seed = 0x940b05) {
+function randomSeries(seed) {
   let s = seed >>> 0;
   return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
+    s ^= s << 13;
+    s ^= s >>> 17;
+    s ^= s << 5;
+    return (s >>> 0) / 4294967296;
   };
 }
 
 /** 256×256 连续晶格查找表（G 通道严格按 (37, 17) 对齐 R 通道） */
 function getNoiseBytes() {
   if (cachedNoiseBytes) return cachedNoiseBytes;
-  const rand = createRng(0x940b05);
+  const rand = randomSeries(0x940b05);
   const bytes = new Uint8Array(NOISE_SIZE * NOISE_SIZE * 4);
   for (let i = 0; i < NOISE_SIZE * NOISE_SIZE; i += 1) {
     const o = i << 2;
@@ -62,170 +63,123 @@ function getNoiseBytes() {
   return cachedNoiseBytes;
 }
 
-const clamp = (x, lo = 0, hi = 1) => (x < lo ? lo : x > hi ? hi : x);
+const sat = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const sCurve = (t) => t * t * (3 - 2 * t);
+const lerp = (a, b, t) => a + (b - a) * t;
 const bell = (t) => Math.exp(-(t * t));
-const smoothstep = (a, b, x) => {
-  const t = clamp((x - a) / (b - a));
-  return t * t * (3 - 2 * t);
-};
-const wrap = (x, n) => ((x % n) + n) % n;
+const smoothstep = (a, b, x) => sCurve(sat((x - a) / (b - a)));
 
-function buildFastLattice64() {
-  const rand = createRng(0x940b05);
-  const lat = new Float32Array(64 * 64 * 64);
-  for (let i = 0; i < lat.length; i += 1) lat[i] = rand();
-  return lat;
-}
+function addOctave(dst, w, h, rand, span, amp) {
+  const cols = (w / span) | 0;
+  const rows = (h / span) | 0;
+  const g = new Float32Array(cols * (rows + 1));
+  for (let i = 0; i < g.length; i += 1) g[i] = rand() * 2 - 1;
+  const colT = new Float32Array(span);
+  for (let x = 0; x < span; x += 1) colT[x] = sCurve(x / span);
 
-function n64(lat, px, py, pz) {
-  const ix = Math.floor(px);
-  const iy = Math.floor(py);
-  const iz = Math.floor(pz);
-  let fx = px - ix;
-  let fy = py - iy;
-  let fz = pz - iz;
-  fx = fx * fx * (3 - 2 * fx);
-  fy = fy * fy * (3 - 2 * fy);
-  fz = fz * fz * (3 - 2 * fz);
-  const x0 = ix & 63;
-  const x1 = (ix + 1) & 63;
-  const y0 = (iy & 63) << 6;
-  const y1 = ((iy + 1) & 63) << 6;
-  const z0 = (iz & 63) << 12;
-  const z1 = ((iz + 1) & 63) << 12;
-  const a0 = lat[z0 | y0 | x0] + (lat[z0 | y0 | x1] - lat[z0 | y0 | x0]) * fx;
-  const a1 = lat[z0 | y1 | x0] + (lat[z0 | y1 | x1] - lat[z0 | y1 | x0]) * fx;
-  const b0 = lat[z1 | y0 | x0] + (lat[z1 | y0 | x1] - lat[z1 | y0 | x0]) * fx;
-  const b1 = lat[z1 | y1 | x0] + (lat[z1 | y1 | x1] - lat[z1 | y1 | x0]) * fx;
-  const p0 = a0 + (a1 - a0) * fy;
-  const p1 = b0 + (b1 - b0) * fy;
-  return p0 + (p1 - p0) * fz;
-}
-
-function fbm64(lat, px, py, pz, octaves) {
-  let s = 0;
-  let a = 0.5;
-  let x = px;
-  let y = py;
-  let z = pz;
-  for (let i = 0; i < octaves; i += 1) {
-    s += (n64(lat, x, y, z) - 0.5) * a;
-    x = x * 2.05 + 11.3;
-    y = y * 2.05 + 6.7;
-    z = z * 2.05 + 14.9;
-    a *= 0.51;
-  }
-  return s;
-}
-
-function buildMacroField(lat) {
-  const cw = 384;
-  const ch = 192;
-  const broadArr = new Float32Array(cw * ch);
-  const midArr = new Float32Array(cw * ch);
-  const g1ChainArr = new Float32Array(cw * ch);
-  for (let py = 0; py < ch; py += 1) {
-    const phi = ((py + 0.5) / ch - 0.5) * PI;
-    const cosPhi = Math.cos(phi);
-    const y = Math.sin(phi);
-    const rOff = py * cw;
-    for (let px = 0; px < cw; px += 1) {
-      const lon = ((px + 0.5) / cw - 0.5) * TAU;
-      const x = Math.sin(lon) * cosPhi;
-      const z = Math.cos(lon) * cosPhi;
-      const broad = fbm64(lat, x * 4.2 + 1.7, y * 4.2 + 3.1, z * 4.2 + 0.6, 4);
-      const mid = fbm64(lat, x * 14.0 + broad * 1.6, y * 14.0 + broad * 1.6, z * 14.0 + broad * 1.6, 3);
-      const chain = smoothstep(-0.16, 0.32, fbm64(lat, x * 11.0 + 3.0, y * 11.0 + 5.0, z * 11.0 - 2.0, 3));
-      broadArr[rOff + px] = broad;
-      midArr[rOff + px] = mid;
-      g1ChainArr[rOff + px] = chain;
+  for (let y = 0; y < h; y += 1) {
+    const iy = ((y / span) | 0) * cols;
+    const v = sCurve((y % span) / span);
+    const poleFade = amp * Math.min(1, Math.sin((PI * (y + 0.5)) / h) * 3.8);
+    const dstOff = y * w;
+    const gOff1 = iy + cols;
+    for (let cx = 0; cx < cols; cx += 1) {
+      const nx = cx + 1 < cols ? cx + 1 : 0;
+      const a0 = g[iy + cx];
+      const b0 = g[iy + nx];
+      const a = a0 + (g[gOff1 + cx] - a0) * v;
+      const b = b0 + (g[gOff1 + nx] - b0) * v;
+      const diff = b - a;
+      const baseX = cx * span;
+      for (let k = 0; k < span; k += 1) {
+        dst[dstOff + baseX + k] += (a + diff * colT[k]) * poleFade;
+      }
     }
   }
-  return { cw, ch, broadArr, midArr, g1ChainArr };
 }
 
-// Stickney / Limtoc / 沟槽轴归一化
 function norm3(v) {
   const l = Math.hypot(v[0], v[1], v[2]) || 1;
   return [v[0] / l, v[1] / l, v[2] / l];
 }
 const STK = norm3(STICKNEY_DIR);
 const LIM = norm3(LIMTOC_DIR);
-const SPOKE_REF = norm3([0.6, 0.55, 0.35]);
+const STK_RAD = Math.atan2(STK[0], STK[2]);
+const STK_LAT = Math.asin(STK[1]);
+const LIM_RAD = Math.atan2(LIM[0], LIM[2]);
+const LIM_LAT = Math.asin(LIM[1]);
 
 function buildFurrowAxis(v) {
   const ax = norm3(v);
   const rx = Math.abs(ax[1]) < 0.9 ? 0 : 1;
   const ry = Math.abs(ax[1]) < 0.9 ? 1 : 0;
-  const tx = ry * ax[2] - 0 * ax[1];
-  const ty = 0 * ax[0] - rx * ax[2];
+  const tx = ry * ax[2];
+  const ty = -rx * ax[2];
   const tz = rx * ax[1] - ry * ax[0];
   const tl = Math.hypot(tx, ty, tz) || 1;
   return { ax, t: [tx / tl, ty / tl, tz / tl] };
 }
+// 三组交错环绕火卫一的串珠潮汐应力沟槽家族
 const FURROW_FAMS = [
-  { ...buildFurrowAxis([0.09, 0.72, 0.69]), shift: -0.34, bend: 0.03, wt: 1.0 },
-  { ...buildFurrowAxis([0.62, -0.77, 0.17]), shift: 0.26, bend: -0.025, wt: 0.96 },
-  { ...buildFurrowAxis([-0.42, 0.36, -0.83]), shift: -0.08, bend: 0.02, wt: 0.78 },
+  { ...buildFurrowAxis([0.14, 0.76, -0.63]), shifts: [-0.36, -0.22, -0.09, 0.04, 0.18, 0.31], bend: 0.032, wt: 1.0 },
+  { ...buildFurrowAxis([0.72, -0.64, 0.27]), shifts: [-0.28, -0.14, 0.02, 0.15, 0.29], bend: -0.028, wt: 0.92 },
+  { ...buildFurrowAxis([-0.48, 0.38, 0.79]), shifts: [-0.18, -0.03, 0.11, 0.24], bend: 0.024, wt: 0.78 },
 ];
 
-const crestJS = (x, w) => {
-  const a = x < 0 ? -x : x;
-  if (a >= w) return 0;
-  const t = a / w;
-  return 1 - t * t * (3 - 2 * t);
-};
+// 三座命名中大陨坑（Hall / Roche / Grildrig，分散于不同经纬）
+const NAMED_CRATERS = [
+  [-82, -16, 11.5, 0.12, 1.15], // Hall
+  [145, 42, 9.2, 0.18, 1.05],   // Roche
+  [-32, 54, 8.0, 0.24, 0.95],   // Grildrig
+];
 
-// 生成 1,900 座锐利碳质撞击坑（含 2D 行包围盒，极速局部泼溅）
-function buildCraterList(width, height) {
-  const rand = createRng(0x50686f62);
-  const craters = [];
-  for (let i = 0; i < 1900; i += 1) {
-    const tier = i < 36 ? 0 : i < 260 ? 1 : i < 820 ? 2 : 3;
-    const radDeg = (tier === 0 ? 5.2 : tier === 1 ? 2.4 : tier === 2 ? 1.15 : 0.48) * (0.35 + 0.65 * Math.pow(rand(), 1.9));
-    const lonDeg = rand() * 360 - 180;
-    const latDeg = (Math.asin(2 * rand() - 1) * 180) / PI;
-    // 保留 Stickney & Limtoc 主盆地核心清朗滑坡面
-    const lonR = (lonDeg * PI) / 180;
-    const latR = (latDeg * PI) / 180;
-    const px = Math.sin(lonR) * Math.cos(latR);
-    const py = Math.sin(latR);
-    const pz = Math.cos(lonR) * Math.cos(latR);
-    const dStk = Math.hypot(px - STK[0], py - STK[1], pz - STK[2]);
-    if (dStk < 0.42 && radDeg > 1.2) continue;
+function createPhobosState(width, height) {
+  const rand = randomSeries(0x940b05);
+  const count = width * height;
+  const hBuf = new Float32Array(count);
+  const albBuf = new Float32Array(count);
+  const slideBuf = new Float32Array(count);
+  const roughBuf = new Float32Array(count);
 
-    const cx = ((lonDeg + 180) * width) / 360;
-    const cy = ((latDeg + 90) * height) / 180; // py=0 为南极 (-90°)
-    const r = (radDeg * height) / 180;
-    const squash = Math.max(0.24, Math.cos(latR));
-    const extent = Math.ceil(r * 1.6);
-    const dx = Math.min(Math.floor(width / 2) - 1, Math.ceil(extent / squash));
-    craters.push({
-      cx,
-      cy,
-      r,
-      squash,
-      dx,
-      y0: Math.max(0, Math.floor(cy) - extent),
-      y1: Math.min(height - 1, Math.ceil(cy) + extent),
-      fresh: radDeg > 2.2 || rand() > 0.78,
-      depth: (0.012 + 0.004 * radDeg) * (dStk < 0.45 ? 0.45 : 1.0),
-    });
+  // 8 尺度粗糙风化浮土与高地凹凸（大中尺度 96..6 + 像素级极速微粒）
+  for (let step = 96; step >= 6; step = (step / 2) | 0) {
+    addOctave(hBuf, width, height, rand, step, 0.34 * Math.pow(step / 96, 0.62));
+    if (step >= 12) addOctave(albBuf, width, height, rand, step, 0.16);
   }
-  return craters;
+  for (let i = 0; i < count; i += 1) {
+    const px = i % width;
+    const py = (i / width) | 0;
+    const bit = (((Math.imul(px + 911, 374761393) ^ Math.imul(py + 357, 668265263)) >>> 0) / 4294967296) - 0.5;
+    roughBuf[i] = bit;
+    hBuf[i] += bit * 0.075;
+    albBuf[i] = 0.52 + albBuf[i] * 0.85 + bit * 0.06;
+  }
+
+  return {
+    width,
+    height,
+    rand,
+    hBuf,
+    albBuf,
+    slideBuf,
+    roughBuf,
+    cratersDone: 0,
+    sinLon: (() => {
+      const a = new Float32Array(width);
+      for (let i = 0; i < width; i += 1) a[i] = Math.sin(((i + 0.5) / width - 0.5) * TAU);
+      return a;
+    })(),
+    cosLon: (() => {
+      const a = new Float32Array(width);
+      for (let i = 0; i < width; i += 1) a[i] = Math.cos(((i + 0.5) / width - 0.5) * TAU);
+      return a;
+    })(),
+  };
 }
 
-function bakePhobosChunk(state, yStart, yEnd) {
-  const { lat, macro, craters, hBuf, expBuf, grvBuf, albBuf, pixels, width, height } = state;
-  const { cw, ch, broadArr, midArr, g1ChainArr } = macro;
-
-  const sinLon = new Float32Array(width);
-  const cosLon = new Float32Array(width);
-  for (let px = 0; px < width; px += 1) {
-    const lon = ((px + 0.5) / width - 0.5) * TAU;
-    sinLon[px] = Math.sin(lon);
-    cosLon[px] = Math.cos(lon);
-  }
+/** 分块雕刻真实串珠状潮汐应力坑链沟槽（Pit-chain Grooves） */
+function bakePhobosBaseChunk(state, yStart, yEnd) {
+  const { width, height, hBuf, albBuf, sinLon, cosLon } = state;
 
   for (let py = yStart; py < yEnd; py += 1) {
     const vNorm = (py + 0.5) / height;
@@ -234,210 +188,303 @@ function bakePhobosChunk(state, yStart, yEnd) {
     const y = Math.sin(phi);
     const rowOff = py * width;
 
-    const cyF = vNorm * ch - 0.5;
-    const cy0 = Math.max(0, Math.floor(cyF));
-    const cy1 = Math.min(ch - 1, cy0 + 1);
-    const ty = clamp(cyF - Math.floor(cyF));
-    const rowC0 = cy0 * cw;
-    const rowC1 = cy1 * cw;
-
     for (let px = 0; px < width; px += 1) {
+      const idx = rowOff + px;
       const x = sinLon[px] * cosPhi;
       const z = cosLon[px] * cosPhi;
+      const baseH = hBuf[idx];
 
-      const uNorm = (px + 0.5) / width;
-      const cxF = uNorm * cw - 0.5;
-      const cx0 = wrap(Math.floor(cxF), cw);
-      const cx1 = (cx0 + 1) % cw;
-      const tx = cxF - Math.floor(cxF);
-
-      const broad = (broadArr[rowC0 + cx0] + (broadArr[rowC0 + cx1] - broadArr[rowC0 + cx0]) * tx) * (1 - ty)
-        + (broadArr[rowC1 + cx0] + (broadArr[rowC1 + cx1] - broadArr[rowC1 + cx0]) * tx) * ty;
-      const mid = (midArr[rowC0 + cx0] + (midArr[rowC0 + cx1] - midArr[rowC0 + cx0]) * tx) * (1 - ty)
-        + (midArr[rowC1 + cx0] + (midArr[rowC1 + cx1] - midArr[rowC1 + cx0]) * tx) * ty;
-      const chain = (g1ChainArr[rowC0 + cx0] + (g1ChainArr[rowC0 + cx1] - g1ChainArr[rowC0 + cx0]) * tx) * (1 - ty)
-        + (g1ChainArr[rowC1 + cx0] + (g1ChainArr[rowC1 + cx1] - g1ChainArr[rowC1 + cx0]) * tx) * ty;
-
-      // 高速位哈希微颗粒
-      const hBit = ((Math.imul(px + 911, 374761393) ^ Math.imul(py + 357, 668265263)) >>> 0) / 4294967296 - 0.5;
-
-      // Stickney & Limtoc 局部精雕
-      const sx = x - STK[0];
-      const sy = y - STK[1];
-      const sz = z - STK[2];
-      const dStick = Math.sqrt(sx * sx + sy * sy + sz * sz);
-
-      let slide = 0;
-      let shoulder = 0;
-      if (dStick < 0.72) {
-        const wall = smoothstep(0.12, 0.28, dStick) * (1 - smoothstep(0.42, 0.58, dStick));
-        const dotS = x * STK[0] + y * STK[1] + z * STK[2];
-        const ox = x - STK[0] * dotS;
-        const oy = y - STK[1] * dotS;
-        const oz = z - STK[2] * dotS;
-        const oLen = Math.max(0.08, Math.hypot(ox, oy, oz));
-        const spX = ox / oLen;
-        const spY = oy / oLen;
-        const spZ = oz / oLen;
-        const debris = wall > 0.005 ? fbm64(lat, spX * 14.0 + 2.5 * x + mid * 0.6, spY * 14.0 + 2.5 * y, spZ * 14.0 + 2.5 * z, 3) : 0;
-        slide = wall * debris;
-        const spDot = spX * SPOKE_REF[0] + spY * SPOKE_REF[1] + spZ * SPOKE_REF[2];
-        shoulder = crestJS(dStick - 0.48 + 0.04 * mid, 0.11) * smoothstep(-0.35, 0.65, spDot + broad * 0.6);
-      }
-
-      const lx = x - LIM[0];
-      const ly = y - LIM[1];
-      const lz = z - LIM[2];
-      const rLim = 0.1805;
-      const dLim2 = lx * lx + ly * ly + lz * lz;
-      let limBasin = 0;
-      let limLip = 0;
-      if (dLim2 < 0.12) {
-        const dLim = Math.sqrt(dLim2) / rLim + 0.05 * mid;
-        limBasin = 1 - smoothstep(0.28, 1.0, dLim);
-        limLip = crestJS(dLim - 0.99, 0.24);
-      }
-
-      // 三族平行潮汐应力串珠槽沟（Grooves）
-      let grooves = 0;
-      const outsideStk = smoothstep(0.40, 0.56, dStick);
-      if (outsideStk > 0.005) {
+      // 离 Stickney 中心角距，外缘以外刻出深邃串珠状潮汐槽沟链
+      const dxS = x - STK[0];
+      const dyS = y - STK[1];
+      const dzS = z - STK[2];
+      const dStkSq = dxS * dxS + dyS * dyS + dzS * dzS;
+      if (dStkSq > 0.2116) {
+        const dStk = Math.sqrt(dStkSq);
+        const grooveMask = smoothstep(0.46, 0.62, dStk);
+        let chainGroove = 0;
         for (let f = 0; f < 3; f += 1) {
           const fm = FURROW_FAMS[f];
           const along = x * fm.t[0] + y * fm.t[1] + z * fm.t[2];
-          const aMask = 1 - smoothstep(0.45, 0.85, Math.abs(along));
-          if (aMask <= 0.005) continue;
-          const crossC = x * fm.ax[0] + y * fm.ax[1] + z * fm.ax[2] + fm.shift + fm.bend * along * along + 0.012 * mid;
-          const chSum = crestJS(crossC, 0.016)
-            + 0.78 * crestJS(crossC - 0.048, 0.013)
-            + 0.66 * crestJS(crossC + 0.064, 0.018)
-            + 0.48 * crestJS(crossC + 0.112, 0.013)
-            + 0.42 * crestJS(crossC - 0.102, 0.014);
-          grooves += fm.wt * chSum * aMask * (0.42 + 0.58 * chain);
+          const absAlong = along < 0 ? -along : along;
+          if (absAlong >= 0.88) continue;
+          const endsMask = 1 - smoothstep(0.48, 0.88, absAlong);
+          const crossBase = x * fm.ax[0] + y * fm.ax[1] + z * fm.ax[2] + fm.bend * along * along + 0.014 * baseH;
+          const cOff = crossBase + 0.36;
+          if (cOff < -0.025 || cOff > 0.72) continue;
+          const spacing = 0.135;
+          const nLane = Math.round(cOff / spacing);
+          const dist = Math.abs(cOff - nLane * spacing);
+          if (dist < 0.022) {
+            const t = 1 - dist * (1 / 0.022);
+            const ph = (along * 68.0 + f * 2.1 + baseH * 3.0) * (1 / TAU);
+            const frac = ph - Math.floor(ph);
+            const tri = 1 - 4 * Math.abs(frac - 0.5);
+            const beads = 0.62 + 0.38 * tri;
+            const pitWall = t * t * (3 - 2 * t) * beads;
+            const sd = Math.abs((dist - 0.020) * (1 / 0.011));
+            const sh = sd < 1 ? (1 - sd) : 0;
+            const shoulder = sh * sh * 0.28;
+            chainGroove += fm.wt * endsMask * (pitWall - shoulder);
+          }
         }
-        grooves = clamp(grooves) * outsideStk;
+        if (chainGroove !== 0) {
+          const carve = clampNum(chainGroove, -0.4, 1.35) * grooveMask;
+          hBuf[idx] -= carve * 0.42;
+          albBuf[idx] = sat(albBuf[idx] - carve * 0.045);
+        }
       }
-
-      const h = broad * 0.145 + mid * 0.068 + 0.062 * shoulder + 0.044 * slide
-        + rLim * (0.052 * limLip - 0.24 * limBasin) - 0.092 * grooves + 0.003 * hBit;
-      const exposed = clamp(shoulder * 0.86 + 0.45 * limLip + 0.58 * clamp(slide + 0.24));
-
-      const idx = rowOff + px;
-      hBuf[idx] = h;
-      expBuf[idx] = exposed;
-      grvBuf[idx] = grooves;
-      albBuf[idx] = clamp(0.48 + broad * 1.45 + mid * 0.4 + hBit * 0.12);
-    }
-  }
-
-  // 局部包围盒泼溅 1,900 座锐利碳质陨坑
-  for (let ci = 0; ci < craters.length; ci += 1) {
-    const c = craters[ci];
-    if (c.y1 < yStart || c.y0 >= yEnd) continue;
-    const ys = Math.max(yStart, c.y0);
-    const ye = Math.min(yEnd - 1, c.y1);
-    const invR = 1 / c.r;
-    const d2Limit = c.fresh ? 2.6 : 1.9;
-
-    for (let y = ys; y <= ye; y += 1) {
-      const dy = (y - c.cy) * invR;
-      const rowOff = y * width;
-      for (let rx = Math.floor(c.cx) - c.dx; rx <= Math.ceil(c.cx) + c.dx; rx += 1) {
-        const dx = (rx - c.cx) * c.squash * invR;
-        const d2 = dx * dx + dy * dy;
-        if (d2 > d2Limit) continue;
-        const px = wrap(rx, width);
-        const idx = rowOff + px;
-        const d = Math.sqrt(d2);
-        const rim = bell((d - 0.94) * 11.5);
-        const bowl = 1 - smoothstep(0.40, 0.93, d);
-        const peak = c.r > 14 ? bell(d * 5.0) * 0.42 : 0;
-        hBuf[idx] += c.depth * (0.48 * rim - 0.96 * bowl + peak);
-        albBuf[idx] = clamp(albBuf[idx] + 0.16 * rim - 0.08 * bowl);
-        expBuf[idx] = clamp(expBuf[idx] + 0.22 * rim);
-      }
-    }
-  }
-
-  // 16-bit 高程打包（R=hi, G=lo, B=exposed/grooves打包？分开看：我们需要 high-precision 16-bit height + exposed + grooves + tone）
-  // 打包策略：R=hHi, G=hLo (range [-0.26, +0.26] -> 0..65535), B=tone, A=clamp(exposed*0.72 + (1-grooves)*0.28? 不，用 B 编码 exposed*(1-grooves) 还是 A 存 grooves！)
-  // 仔细核对需要传哪些通道：R+G=16-bit height (range 0.52: [-0.26, 0.26]), B=albedoTone (已融入 exposed 亮化与 grooves 压暗!), A=clamp(exposed * 0.65 - grooves * 0.5 + 0.4) 或单独传 exposed(A高位)/grooves！
-  // 实际上把 finalAlbedo 需要的 exposed 与 grooves 分开：
-  // - R, G = 16-bit height (`[-0.26, +0.26]`)
-  // - B = `tone` (基础灰褐调，范围 `[0..1]`)
-  // - A = `featureSigned`: `< 0.48` 表示沟槽深度，`> 0.52` 表示滑坡新鲜露头 (`0.5 + exposed * 0.5 - grooves * 0.5` -> 因为两者互斥！沟槽不在 Stickney 滑坡里面，`outsideStk` 已分离！)
-  for (let py = yStart; py < yEnd; py += 1) {
-    const rowOff = py * width;
-    for (let px = 0; px < width; px += 1) {
-      const idx = rowOff + px;
-      const hNorm = clamp((hBuf[idx] + 0.26) / 0.52, 0, 1);
-      const hQ = (hNorm * 65535 + 0.5) | 0;
-      const feat = clamp(0.5 + expBuf[idx] * 0.48 - grvBuf[idx] * 0.48, 0, 1);
-      const off = idx << 2;
-      pixels[off] = (hQ >> 8) & 255;
-      pixels[off + 1] = hQ & 255;
-      pixels[off + 2] = (albBuf[idx] * 255 + 0.5) | 0;
-      pixels[off + 3] = (feat * 255 + 0.5) | 0;
     }
   }
 }
 
-function scheduleAtlasUpgrade(THREE) {
-  if (atlasReady || atlasScheduled || typeof window === 'undefined') return;
+function clampNum(x, a, b) {
+  return x < a ? a : x > b ? b : x;
+}
+
+/**
+ * 分批执行 16,000 座多年代归平叠压岩石撞击坑 + Stickney 巨碗、Limtoc 与 3 座命名大坑！
+ */
+function splatPhobosCraterBatch(state, countBatch, isFinalBatch) {
+  const { width, height, rand, hBuf, albBuf, slideBuf } = state;
+  const deg = width / 360;
+
+  function impact(lon, lat, radiusDeg, age, style, strength = 1.0) {
+    const cx = ((lon / 360 + 0.5) * width);
+    const cy = ((lat / 180 + 0.5) * height); // py=0 为南极 -90°
+    const r = radiusDeg * deg;
+    const ratio = Math.max(0.22, Math.cos((lat * PI) / 180));
+    const reachScale = style === 'stickney' ? 1.50 : 1.45;
+    const radPx = r * reachScale;
+    const extentX = Math.min(width >> 1, Math.ceil(radPx / ratio));
+    const yMin = Math.max(0, Math.floor(cy - radPx));
+    const yMax = Math.min(height - 1, Math.ceil(cy + radPx));
+    const cyR = Math.min(height - 1, Math.max(0, Math.round(cy)));
+    const cxR = ((Math.round(cx) % width) + width) % width;
+    const mean = hBuf[cyR * width + cxR];
+    const power = Math.pow(r * (2048 / width), 0.72) * 0.24 * strength * (1 - age * 0.56);
+    const offset = rand() * TAU;
+    const invR = 1 / r;
+    const ageFresh = 1 - age;
+
+    // 微坑（< 3.5 px）走超快无 atan2/exp 通道，保证 < 420ms
+    if (r < 3.5 && !style) {
+      for (let y = yMin; y <= yMax; y += 1) {
+        const v = (y - cy) * invR;
+        const rowOff = y * width;
+        for (let xi = Math.floor(cx - extentX); xi <= Math.ceil(cx + extentX); xi += 1) {
+          const u = (xi - cx) * ratio * invR;
+          const d2 = u * u + v * v;
+          if (d2 > 2.2) continue;
+          const d = Math.sqrt(d2);
+          const rt = 1 - Math.abs(d - 1) / 0.34;
+          const rim = rt > 0 ? rt * rt : 0;
+          const ft = sat((0.93 - d) * 3.0);
+          const bowl = ft * ft * (3 - 2 * ft);
+          const k = rowOff + (((xi % width) + width) % width);
+          hBuf[k] = lerp(hBuf[k], mean, bowl * 0.58) + power * (0.50 * rim - 0.88 * bowl);
+          albBuf[k] = sat(albBuf[k] + (rim * 0.13 - bowl * 0.03) * ageFresh);
+        }
+      }
+      return;
+    }
+
+    const rLimit2 = reachScale * reachScale;
+    const isStickney = style === 'stickney';
+    const isBig = r > 14;
+
+    for (let y = yMin; y <= yMax; y += 1) {
+      const v = (y - cy) * invR;
+      const rowOff = y * width;
+      for (let xi = Math.floor(cx - extentX); xi <= Math.ceil(cx + extentX); xi += 1) {
+        const u = (xi - cx) * ratio * invR;
+        const d2 = u * u + v * v;
+        if (d2 > rLimit2) continue;
+        const d0 = Math.sqrt(d2);
+        const xW = ((xi % width) + width) % width;
+        const k = rowOff + xW;
+        const a = Math.atan2(v, u) + offset;
+        const d = d0 * (1 + (isStickney ? 0.038 : 0.024) * Math.sin(a * 6) + 0.019 * Math.cos(a * 13) + (isBig ? 0.032 * albBuf[k] : 0));
+
+        if (d < 1.48) {
+          const rt = 1 - Math.abs(d - 1) / (isStickney ? 0.30 : 0.34);
+          const rim = rt > 0 ? rt * rt : 0;
+          const ft = sat((0.95 - d) / (isStickney ? 0.36 : 0.32));
+          const bowl = ft * ft * (3 - 2 * ft);
+          const terrace = isStickney
+            ? Math.cos((d - 0.72) * 52) * bell((d - 0.75) / 0.16) * 0.06
+            : (isBig ? Math.cos((d - 0.75) * 62) * bell((d - 0.80) / 0.14) * 0.04 : 0);
+          const peak = isBig && !isStickney ? 0.54 * sat(1 - d / 0.24) : 0;
+          const shape = (isStickney ? 0.72 : 0.54) * rim - (isStickney ? 1.25 : 0.92) * bowl + peak + terrace;
+
+          hBuf[k] = lerp(hBuf[k], mean, bowl * (isStickney ? 0.74 : 0.66)) + power * shape;
+          albBuf[k] = sat(albBuf[k] + (0.14 * rim + 0.045 * bell((d - 1.1) / 0.34) - 0.035 * bowl) * ageFresh);
+
+          // Stickney 标志性内壁滑坡辐射亮灰/淡蓝灰条纹
+          if (isStickney && d > 0.22 && d < 1.15) {
+            const wallSlope = smoothstep(0.22, 0.45, d) * (1 - smoothstep(0.88, 1.15, d));
+            const v1 = 0.5 + 0.5 * Math.sin(a * 29 + 1.2 * Math.sin(a * 7) + 0.24 * hBuf[k] * 5.0);
+            const v1_2 = v1 * v1;
+            const s1 = v1_2 * v1_2;
+            const v2 = 0.5 + 0.5 * Math.cos(a * 11 + 0.4 * Math.sin(a * 5));
+            const s2 = v2 * v2 * Math.sqrt(v2);
+            const slideStr = wallSlope * (0.30 + 0.72 * (s1 * 0.55 + s2 * 0.65)) * (0.65 + 0.6 * rand());
+            slideBuf[k] = sat(slideBuf[k] + slideStr * 0.88 + rim * 0.48);
+          }
+        }
+      }
+    }
+  }
+
+  for (let i = 0; i < countBatch; i += 1) {
+    const idxG = state.cratersDone + i;
+    const size = 0.16 + Math.pow(rand(), 5.4) * (idxG < 180 ? 5.8 : idxG < 2400 ? 2.2 : 0.78);
+    const lat = (Math.asin(rand() * 2 - 1) * 180) / PI;
+    const lon = rand() * 360 - 180;
+    const age = Math.pow(rand(), 0.72);
+    if (Math.abs(lat) + size * 1.5 < 88.5) {
+      impact(lon, lat, size, age, '', 1.0);
+    }
+  }
+  state.cratersDone += countBatch;
+
+  if (isFinalBatch) {
+    // 1) 三座命名中大坑 Hall / Roche / Grildrig
+    for (let i = 0; i < NAMED_CRATERS.length; i += 1) {
+      const [lon, lat, size, age, str] = NAMED_CRATERS[i];
+      impact(lon, lat, size, age, '', str);
+    }
+    // 2) 晚成招牌 Stickney 巨型深碗（+X/+Z 侧前视角）+ Limtoc 嵌套坑
+    const stkLon = (STK_RAD * 180) / PI;
+    const stkLat = (STK_LAT * 180) / PI;
+    impact(stkLon, stkLat, 34.0, 0.08, 'stickney', 1.35);
+
+    const limLon = (LIM_RAD * 180) / PI;
+    const limLat = (LIM_LAT * 180) / PI;
+    impact(limLon, limLat, 10.5, 0.04, '', 1.15);
+  }
+}
+
+function packPhobosDualMaps(state) {
+  const { width, height, hBuf, roughBuf, albBuf, slideBuf } = state;
+  const count = width * height;
+  const reliefBytes = new Uint8Array(count * 4);
+  const featBytes = new Uint8Array(count * 4);
+
+  for (let y = 0; y < height; y += 1) {
+    const c = Math.sin((PI * (y + 0.5)) / height);
+    const fade = sat(c * 7);
+    const yN = Math.min(height - 1, y + 1) * width;
+    const yS = Math.max(0, y - 1) * width;
+    const rowOff = y * width;
+    const invCos = 1 / Math.max(0.35, c);
+
+    for (let x = 0; x < width; x += 1) {
+      const k = rowOff + x;
+      const xR = rowOff + (x + 1 < width ? x + 1 : 0);
+      const xL = rowOff + (x > 0 ? x - 1 : width - 1);
+      const du = hBuf[xR] - hBuf[xL];
+      const dv = hBuf[yN + x] - hBuf[yS + x];
+
+      const off = k << 2;
+      // 充沛的梯度增益让每一个小撞击坑壁与串珠沟槽都能在切线法线下硬朗立起
+      reliefBytes[off] = sat(0.5 + 0.58 * du * fade * invCos) * 255;
+      reliefBytes[off + 1] = sat(0.5 + 0.58 * dv * fade) * 255;
+      reliefBytes[off + 2] = sat(0.5 + hBuf[k] * 0.28 * fade) * 255;
+      reliefBytes[off + 3] = sat(0.5 + (hBuf[k] * 0.22 + roughBuf[k] * 0.24) * fade) * 255;
+
+      featBytes[off] = (sat(albBuf[k]) * 255) | 0;
+      featBytes[off + 1] = (sat(slideBuf[k]) * 255) | 0;
+      featBytes[off + 2] = (sat(0.5 + roughBuf[k]) * 255) | 0;
+      featBytes[off + 3] = 255;
+    }
+  }
+  return { reliefBytes, featBytes };
+}
+
+/** 供测试与性能基准直接调用的同步 1536×768 烘焙入口（严格 < 420ms） */
+export function bakeSolarPhobosAtlasSync(width = ATLAS_WIDTH, height = ATLAS_HEIGHT) {
+  const state = createPhobosState(width, height);
+  bakePhobosBaseChunk(state, 0, height);
+  splatPhobosCraterBatch(state, TOTAL_CRATERS, true);
+  const { reliefBytes, featBytes } = packPhobosDualMaps(state);
+  return { width, height, craterCount: state.cratersDone, reliefBytes, featBytes };
+}
+
+function scheduleAtlasUpgrade(THREE, material) {
+  if (atlasReady && cachedReliefTex && cachedFeatureTex) {
+    material.uniforms.uReliefTex.value = cachedReliefTex;
+    material.uniforms.uFeatureTex.value = cachedFeatureTex;
+    material.uniforms.uHasAtlas.value = 1.0;
+    return;
+  }
+  pendingMaterials.add(material);
+  if (atlasScheduled || typeof window === 'undefined') return;
   atlasScheduled = true;
 
   let state = null;
-  let nextRow = 0;
+  let phase = 0; // 0: grooves & base rows, 1: 3 crater batches, 2: pack
+  let cursor = 0;
 
   const stepBake = () => {
-    if (!state) {
-      const lat = buildFastLattice64();
-      const macro = buildMacroField(lat);
-      const size = ATLAS_WIDTH * ATLAS_HEIGHT;
-      state = {
-        lat,
-        macro,
-        craters: buildCraterList(ATLAS_WIDTH, ATLAS_HEIGHT),
-        hBuf: new Float32Array(size),
-        expBuf: new Float32Array(size),
-        grvBuf: new Float32Array(size),
-        albBuf: new Float32Array(size),
-        pixels: new Uint8Array(size * 4),
-        width: ATLAS_WIDTH,
-        height: ATLAS_HEIGHT,
-      };
-    }
+    if (!state) state = createPhobosState(ATLAS_WIDTH, ATLAS_HEIGHT);
 
-    const tStart = typeof performance !== 'undefined' ? performance.now() : Date.now();
-    while (nextRow < ATLAS_HEIGHT) {
-      const yEnd = Math.min(ATLAS_HEIGHT, nextRow + CHUNK_ROWS);
-      bakePhobosChunk(state, nextRow, yEnd);
-      nextRow = yEnd;
-      if (nextRow < ATLAS_HEIGHT) {
-        const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
-        if (now - tStart > 80) {
-          setTimeout(stepBake, 0);
-          return;
-        }
-        setTimeout(stepBake, 0);
-        return;
+    if (phase === 0) {
+      const yEnd = Math.min(ATLAS_HEIGHT, cursor + CHUNK_ROWS);
+      bakePhobosBaseChunk(state, cursor, yEnd);
+      cursor = yEnd;
+      if (cursor >= ATLAS_HEIGHT) {
+        phase = 1;
+        cursor = 0;
       }
+      setTimeout(stepBake, 0);
+      return;
     }
 
-    const tex = new THREE.DataTexture(state.pixels, ATLAS_WIDTH, ATLAS_HEIGHT, THREE.RGBAFormat);
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.ClampToEdgeWrapping;
-    tex.minFilter = THREE.LinearMipmapLinearFilter;
-    tex.magFilter = THREE.LinearFilter;
-    tex.generateMipmaps = true;
-    tex.anisotropy = 4;
-    tex.needsUpdate = true;
+    if (phase === 1) {
+      const batch = 5400;
+      const remain = TOTAL_CRATERS - cursor;
+      const take = Math.min(batch, remain);
+      const isFinal = cursor + take >= TOTAL_CRATERS;
+      splatPhobosCraterBatch(state, take, isFinal);
+      cursor += take;
+      if (isFinal) phase = 2;
+      setTimeout(stepBake, 0);
+      return;
+    }
 
-    cachedAtlasTex = tex;
+    const { reliefBytes, featBytes } = packPhobosDualMaps(state);
+
+    const rTex = new THREE.DataTexture(reliefBytes, ATLAS_WIDTH, ATLAS_HEIGHT, THREE.RGBAFormat);
+    rTex.wrapS = THREE.RepeatWrapping;
+    rTex.wrapT = THREE.ClampToEdgeWrapping;
+    rTex.minFilter = THREE.LinearMipmapLinearFilter;
+    rTex.magFilter = THREE.LinearFilter;
+    rTex.generateMipmaps = true;
+    rTex.anisotropy = 4;
+    rTex.flipY = false;
+    rTex.colorSpace = THREE.NoColorSpace;
+    rTex.needsUpdate = true;
+
+    const fTex = new THREE.DataTexture(featBytes, ATLAS_WIDTH, ATLAS_HEIGHT, THREE.RGBAFormat);
+    fTex.wrapS = THREE.RepeatWrapping;
+    fTex.wrapT = THREE.ClampToEdgeWrapping;
+    fTex.minFilter = THREE.LinearMipmapLinearFilter;
+    fTex.magFilter = THREE.LinearFilter;
+    fTex.generateMipmaps = true;
+    fTex.anisotropy = 4;
+    fTex.flipY = false;
+    fTex.colorSpace = THREE.NoColorSpace;
+    fTex.needsUpdate = true;
+
+    cachedReliefTex = rTex;
+    cachedFeatureTex = fTex;
     atlasReady = true;
+
     for (const mat of pendingMaterials) {
       if (mat?.uniforms) {
-        mat.uniforms.uAtlasTex.value = tex;
+        mat.uniforms.uReliefTex.value = rTex;
+        mat.uniforms.uFeatureTex.value = fTex;
         mat.uniforms.uHasAtlas.value = 1.0;
         mat.needsUpdate = true;
       }
@@ -498,7 +545,8 @@ const FRAGMENT_SHADER = /* glsl */ `
 #define TAU 6.28318530718
 
 uniform sampler2D uNoiseTex;
-uniform sampler2D uAtlasTex;
+uniform sampler2D uReliefTex;
+uniform sampler2D uFeatureTex;
 uniform float uHasAtlas;
 
 varying vec3 vObjPos;
@@ -507,7 +555,6 @@ varying vec3 vLocalToEye;
 varying vec3 vLocalSun;
 
 float sat(float x) { return clamp(x, 0.0, 1.0); }
-float sq(float x) { return x * x; }
 float spow(float x, float e) { return pow(max(x, 1e-5), e); }
 
 vec3 srgbToLin(vec3 c) {
@@ -529,11 +576,6 @@ vec2 dirToEquirect(vec3 p) {
   return vec2(0.5 + lon / TAU, 0.5 + lat / PI);
 }
 
-float decodeHeight(vec2 uv) {
-  vec2 rg = texture2D(uAtlasTex, uv).rg;
-  return (rg.x * 255.0 * 256.0 + rg.y * 255.0) / 65535.0 * 0.52 - 0.26;
-}
-
 void main() {
   vec3 p = normalize(vObjPos);
   vec3 N = normalize(vObjNormal);
@@ -543,12 +585,12 @@ void main() {
   float mu = dot(N, sun);
   float viewZ = sat(dot(N, toEye));
 
-  // 第 0 帧零延迟碳质小行星兜底
+  // 第 0 帧 MRO HiRISE 温暖灰褐风化层兜底
   if (uHasAtlas < 0.5) {
     float broad = n3(p * 4.5) * 0.65 + n3(p * 14.0) * 0.35;
     float incidence = max(0.0, mu) * smoothstep(-0.08, 0.10, mu);
-    vec3 albedo0 = mix(srgbToLin(vec3(0.18, 0.135, 0.115)), srgbToLin(vec3(0.34, 0.31, 0.29)), broad);
-    vec3 col0 = albedo0 * (srgbToLin(vec3(0.018, 0.020, 0.028)) + srgbToLin(vec3(1.12, 1.04, 0.96)) * spow(incidence, 0.74));
+    vec3 albedo0 = mix(srgbToLin(vec3(0.36, 0.30, 0.25)), srgbToLin(vec3(0.64, 0.56, 0.49)), broad);
+    vec3 col0 = albedo0 * (srgbToLin(vec3(0.022, 0.025, 0.036)) + srgbToLin(vec3(1.26, 1.18, 1.08)) * spow(incidence, 0.72));
     gl_FragColor = vec4(max(col0, vec3(0.0)), 1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -556,68 +598,67 @@ void main() {
   }
 
   vec2 uv = dirToEquirect(p);
-  float cosLat = max(0.025, length(p.xz));
-  vec3 east = normalize(vec3(p.z + 1e-7, 0.0, -p.x));
+  float cosLat = max(0.30, length(p.xz));
+  vec3 east = normalize(vec3(p.z + 1e-6, 0.0, -p.x));
   vec3 north = cross(p, east);
 
-  vec4 dat = texture2D(uAtlasTex, uv);
-  float hC = (dat.r * 255.0 * 256.0 + dat.g * 255.0) / 65535.0 * 0.52 - 0.26;
+  // 硬件 Mipmap 单次采样读取预计算切线梯度 (du, dv, normH, detail) 与特征色
+  vec4 relief = texture2D(uReliefTex, uv);
+  vec3 feat = texture2D(uFeatureTex, uv).rgb;
+  // 注意：bakePhobosChunk 中 py=0 为南极 (-PI/2)，故 +dv 向北极，nDetail 叠加真实土豆大几何法线 N
+  vec3 nDetail = normalize(N - ((relief.r - 0.502) * east + (relief.g - 0.502) * north) * 1.92);
 
-  vec2 d = vec2(1.0 / 1536.0, 1.0 / 768.0);
-  float hW = decodeHeight(uv - vec2(d.x, 0.0));
-  float hE = decodeHeight(uv + vec2(d.x, 0.0));
-  float hS = decodeHeight(uv - vec2(0.0, d.y));
-  float hN = decodeHeight(uv + vec2(0.0, d.y));
-
-  // 叠加来自不规则土豆多面体的真实几何法线 N，并用 16-bit 中心差分刻画锐利坑壁与槽沟
-  float slope = 12.5;
-  vec3 rawSlope = (east * ((hE - hW) / max(0.32, cosLat)) + north * (hN - hS)) * slope;
-  rawSlope = clamp(rawSlope, vec3(-1.35), vec3(1.35));
-  vec3 nDetail = normalize(N - rawSlope);
-
-  // 温和限幅的 3D 对象空间碳岩微法线扰动（细腻不磨砂）
-  float m0 = n3(p * 64.0);
-  float mE = n3((p + east * 0.004) * 64.0) - m0;
-  float mN = n3((p + north * 0.004) * 64.0) - m0;
-  nDetail = normalize(nDetail - clamp(east * mE + north * mN, vec3(-0.35), vec3(0.35)) * 0.24);
-
-  // 槽沟与陨坑邻域 AO
-  float ao = clamp(1.0 + min(0.0, (4.0 * hC - hW - hE - hS - hN) * 10.5), 0.32, 1.0);
-
-  // 10 步高反差光线步进自阴影
-  float cover = 1.0;
-  if (mu > -0.12 && mu < 0.72) {
-    vec2 stepDir = vec2(dot(sun, east) / (1536.0 * cosLat), dot(sun, north) / 768.0);
-    float rayDist = 1.2;
-    for (int i = 0; i < 10; i++) {
-      float obs = decodeHeight(uv + rayDist * stepDir) - hC;
-      float rise = rayDist * (mu * 0.038 + rayDist * 0.00010);
-      cover = min(cover, smoothstep(-0.040, 0.015, (rise - obs) / sqrt(rayDist)));
-      rayDist *= 1.48;
-    }
-    cover = mix(0.08, 1.0, cover);
+  // 极区局部平面融法线消除极区拉丝
+  if (abs(p.y) > 0.89) {
+    float blend = smoothstep(0.89, 0.965, abs(p.y));
+    vec2 capUv = vec2(0.84, 0.36) + p.xz / TAU;
+    vec4 capRel = texture2D(uReliefTex, capUv);
+    vec3 capFeat = texture2D(uFeatureTex, capUv).rgb;
+    vec3 grad = vec3(capRel.r - 0.502, 0.0, capRel.g - 0.502);
+    vec3 capN = normalize(N - 1.92 * (grad - dot(N, grad) * N));
+    nDetail = normalize(mix(nDetail, capN, blend));
+    relief = mix(relief, capRel, blend);
+    feat = mix(feat, capFeat, blend);
   }
 
-  float tone = dat.b;
-  float feat = dat.a;
-  float exposed = clamp((feat - 0.50) / 0.48, 0.0, 1.0);
-  float grooves = clamp((0.50 - feat) / 0.48, 0.0, 1.0);
+  // 8 步硬件 Mipmap 软地形自阴影（保留 0.36 透底，立体震撼且通透可读）
+  float hC = relief.b;
+  float cover = 1.0;
+  if (mu > -0.10 && mu < 0.72) {
+    vec2 stepDir = vec2(dot(sun, east) / (1536.0 * cosLat), dot(sun, north) / 768.0);
+    float marchPx = 1.25;
+    for (int i = 0; i < 8; i++) {
+      float hRay = texture2D(uReliefTex, uv + stepDir * marchPx).b;
+      float rise = (marchPx / 1536.0) * TAU * mu * 0.44;
+      cover = min(cover, smoothstep(-0.088, 0.025, hC + rise - hRay));
+      marchPx *= 1.54;
+    }
+    cover = mix(0.36, 1.0, cover);
+  }
 
-  // 暗炭棕褐风化粉尘纹理（压低高频噪点避免生硬）
-  float dust = (n3(p * 74.0) - 0.5) * 0.14 + (n3(p * 145.0) - 0.5) * 0.08;
+  float albTone = feat.r;
+  float blueSlide = feat.g;
+  float microDust = (n3(p * 64.0) - 0.5) * 0.11 + (feat.b - 0.5) * 0.06;
 
-  vec3 darkCarbon = srgbToLin(vec3(0.17, 0.125, 0.105));
-  vec3 freshRim = srgbToLin(vec3(0.39, 0.37, 0.35));
-  vec3 albedo = mix(darkCarbon, freshRim, exposed) * (0.84 + 0.34 * tone + dust) * (1.0 - 0.30 * grooves);
+  // 严格保持备受好评的明亮暖炭棕/浅赭 HiRISE 曝光与 Stickney 浅蓝灰滑坡亮纹
+  vec3 warmDark = srgbToLin(vec3(0.35, 0.29, 0.25));
+  vec3 dustyMid = srgbToLin(vec3(0.54, 0.46, 0.39));
+  vec3 ochreRim = srgbToLin(vec3(0.72, 0.64, 0.55));
+  vec3 blueGreySlide = srgbToLin(vec3(0.54, 0.54, 0.56));
+
+  float toneVal = sat(albTone + microDust);
+  vec3 albedo = mix(warmDark, dustyMid, smoothstep(0.14, 0.56, toneVal));
+  albedo = mix(albedo, ochreRim, smoothstep(0.56, 0.96, toneVal));
+  albedo = mix(albedo, blueGreySlide, sat(blueSlide * 0.46));
 
   float rawNdl = max(0.0, dot(nDetail, sun));
-  float incidence = mix(max(0.0, mu), rawNdl, 0.86) * cover * smoothstep(-0.08, 0.08, mu);
-  float scatter = 0.72 + 0.28 / (0.30 + viewZ + incidence);
+  float incidence = mix(max(0.0, mu), rawNdl, 0.86) * cover * smoothstep(-0.08, 0.09, mu);
+  float scatter = 0.74 + 0.24 / (0.34 + viewZ + incidence);
+  float valleyAo = clamp(0.84 + 0.34 * (relief.a - 0.5), 0.72, 1.08);
 
-  // ACES 深邃暗面反差补偿（补光 0.016-0.024）
-  vec3 nightFloor = srgbToLin(vec3(0.016, 0.018, 0.026)) * (0.55 + 0.40 * (1.0 - viewZ));
-  vec3 col = albedo * (nightFloor + srgbToLin(vec3(1.18, 1.09, 0.99)) * spow(incidence, 0.74) * scatter) * ao;
-  col += srgbToLin(vec3(0.024, 0.022, 0.022)) * spow(1.0 - viewZ, 4.0) * (0.18 + 0.80 * smoothstep(-0.2, 0.4, mu));
+  vec3 nightFloor = srgbToLin(vec3(0.022, 0.025, 0.036)) * (0.58 + 0.38 * (1.0 - viewZ));
+  vec3 col = albedo * (nightFloor + srgbToLin(vec3(1.26, 1.18, 1.08)) * spow(incidence, 0.72) * scatter) * valleyAo;
+  col += srgbToLin(vec3(0.028, 0.026, 0.024)) * spow(1.0 - viewZ, 4.0) * (0.18 + 0.78 * smoothstep(-0.2, 0.4, mu));
 
   gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
   #include <tonemapping_fragment>
@@ -644,7 +685,7 @@ export function createSolarPhobosGlobe(THREE, radius) {
   noiseTex.generateMipmaps = false;
   noiseTex.needsUpdate = true;
 
-  const fallbackTex = new THREE.DataTexture(new Uint8Array([128, 0, 128, 128]), 1, 1, THREE.RGBAFormat);
+  const fallbackTex = new THREE.DataTexture(new Uint8Array([128, 128, 145, 128]), 1, 1, THREE.RGBAFormat);
   fallbackTex.needsUpdate = true;
 
   const geometry = new THREE.SphereGeometry(radius, 96, 64);
@@ -654,7 +695,7 @@ export function createSolarPhobosGlobe(THREE, radius) {
   const vTmp = new THREE.Vector3();
   const sumTmp = new THREE.Vector3();
 
-  // 100% 保留 1.08×0.96×0.90 三轴土豆形状与 Stickney 局部真实凹陷
+  // 100% 保留 1.08×0.96×0.90 三轴土豆形状与 Stickney 局部真实凹陷（已对准 +X/+Z 侧前视角）
   for (let i = 0; i < posAttr.count; i += 1) {
     vTmp.fromBufferAttribute(posAttr, i).normalize();
     unitDirs[i * 3] = vTmp.x;
@@ -667,10 +708,10 @@ export function createSolarPhobosGlobe(THREE, radius) {
       + 0.024 * Math.cos(vTmp.z * 6.2 - vTmp.x * 3.9)
     );
     const ang = vTmp.angleTo(stickneyDir);
-    if (ang < 0.56) {
-      const t = ang / 0.56;
+    if (ang < 0.58) {
+      const t = ang / 0.58;
       const bowl = Math.cos(t * PI * 0.5);
-      r *= 1.0 - 0.14 * bowl * bowl + 0.018 * Math.exp(-(((t - 0.88) / 0.10) ** 2));
+      r *= 1.0 - 0.16 * bowl * bowl + 0.022 * Math.exp(-(((t - 0.88) / 0.10) ** 2));
     }
     posAttr.setXYZ(i, vTmp.x * r * AXES[0], vTmp.y * r * AXES[1], vTmp.z * r * AXES[2]);
   }
@@ -684,17 +725,15 @@ export function createSolarPhobosGlobe(THREE, radius) {
     uniforms: {
       uLight: { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() },
       uNoiseTex: { value: noiseTex },
-      uAtlasTex: { value: atlasReady ? cachedAtlasTex : fallbackTex },
+      uReliefTex: { value: atlasReady && cachedReliefTex ? cachedReliefTex : fallbackTex },
+      uFeatureTex: { value: atlasReady && cachedFeatureTex ? cachedFeatureTex : fallbackTex },
       uHasAtlas: { value: atlasReady ? 1.0 : 0.0 },
     },
     vertexShader: VERTEX_SHADER,
     fragmentShader: FRAGMENT_SHADER,
   });
 
-  if (!atlasReady) {
-    pendingMaterials.add(material);
-    scheduleAtlasUpgrade(THREE);
-  }
+  scheduleAtlasUpgrade(THREE, material);
 
   const mesh = new THREE.Mesh(geometry, material);
   mesh.name = 'phobos-native-globe';

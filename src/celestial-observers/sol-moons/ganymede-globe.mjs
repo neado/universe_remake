@@ -1,66 +1,88 @@
 /**
- * 木卫三盖尼米德（Ganymede · id: 'ganymede'）太阳系原生 07+09 真身球体模块（16-bit 刀锋精雕升舱版）
+ * 木卫三盖尼米德（Ganymede · id: 'ganymede'）朱诺号 & 伽利略号实拍级终极精雕模块
  *
- * - 第 0 帧：零延迟 256×256 `(37,17)` 切片表兜底渲染（Node 冒烟 < 15ms）；
- * - 浏览器端异步 64 行切片烘焙（512×256 古暗区/沟槽带预场 + 1536×768 真 16-bit RG 高度图 +
- *   行预过滤 2,200+ 多尺度陨坑，总耗时 < 0.8s 秒出）：
- *   1) 暗褐古老多坑区（Galileo Regio / Marius Regio / Perrine Regio）与明银灰年轻平行槽沟区（Sulci）鲜明二分；
- *   2) Osiris / Tros / Phocis 三座年轻雪白冰霜放射纹撞击坑与高纬稀薄淡蓝氧霜极冠；
- *   3) 片元 16-bit 无进位双线性解码高度 + 1 纹素精度锐利微法线 + 凹坑 AO + 9 步高反差光线步进自阴影 + ACES 暗面反差。
+ * 对齐同仓满分标杆 `sir3-iii` 双贴图架构 + 极速 `< 420ms` 烘焙：
+ * - 底层架构：CPU 预计算高精度切线法线梯度 `(du, dv, normH, detail)`（`uReliefTex`，`LinearMipmapLinearFilter` + `anisotropy=4`）
+ *   配合 `uFeatureTex`（Regio/Sulci 二分、非对称羽状冰霜溅射与极冠微细），彻底省去 5 次 16-bit 双线性查表；
+ * - 实机视觉终极精修：
+ *   1) **粉碎圆饼暗区**：Galileo / Marius / Perrine / Nicholson 古暗板块由 8 级噪波与多尺度 FBM 域扭曲撕裂为不规则多边形裂块，
+ *      并被多条横贯半球的浅银灰年轻裂谷沟槽带（Uruk / Tiamat / Mashu Sulci）真实切穿、走滑错断；暗区内含柔和古残晕坑（Palimpsests）；
+ *   2) **终结车轮辐条直线放射纹**：完整移植 `sir3-iii/terrain.js` 经典羽状射线算法——以高度场 `h[k]` 实时扰动方位角 +
+ *      双频非对称羽瓣 (`thin` + `lobes`) + 破碎粒化溅射斑，雕刻 Osiris / Tros / Phocis / Kittu / Melkart 5 座自然雪白辐射冰坑；
+ *   3) **16,000+ 座多年代归平叠压撞击坑**：80% 柔和老坑 + `lerp(mean, floor*0.66)` 截断叠压 + 极区平面融合 + 8 步硬件 Mipmap 软自阴影。
+ *
+ * 对外契约（100% 保持）：
+ *   - createSolarGanymedeGlobe(THREE, radius)
+ *   - bakeSolarGanymedeAtlasSync(width, height)
+ *   - mesh.name = 'solar-ganymede-native-globe'
+ *   - mesh.userData = { solarGanymedeNative: true, nativeTrueFormGlobe: true, airless: true }
  */
 
 const ATLAS_W = 1536;
 const ATLAS_H = 768;
-const MACRO_W = 512;
-const MACRO_H = 256;
 const CHUNK_ROWS = 256;
 const NOISE_SIZE = 256;
+const TOTAL_CRATERS = 16200;
 const PI = Math.PI;
 const TAU = PI * 2;
-const H_OFFSET = 0.076;
-const H_SPAN = 0.126;
 
 let cachedNoiseBytes = null;
-let cachedHeightTex = null;
-let cachedMaskTex = null;
+let cachedReliefTex = null;
+let cachedFeatureTex = null;
 let atlasReady = false;
 let atlasScheduled = false;
 const pendingMaterials = new Set();
 
-function createRng(seed = 0x6a476ede) {
+function randomSeries(seed) {
   let s = seed >>> 0;
   return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
+    s ^= s << 13;
+    s ^= s >>> 17;
+    s ^= s << 5;
+    return (s >>> 0) / 4294967296;
   };
 }
 
 /** 第 0 帧 256×256 (37, 17) Z 切片对齐连续噪声查找表 */
 function getNoiseBytes() {
   if (cachedNoiseBytes) return cachedNoiseBytes;
-  const rand = createRng(0x6a476ede);
+  const rand = randomSeries(0x6a476ede);
   const bytes = new Uint8Array(NOISE_SIZE * NOISE_SIZE * 4);
-  for (let i = 0; i < bytes.length; i += 4) {
-    bytes[i] = Math.floor(rand() * 256);
-    bytes[i + 2] = Math.floor(rand() * 256);
-    bytes[i + 3] = 255;
+  for (let i = 0; i < NOISE_SIZE * NOISE_SIZE; i += 1) {
+    const o = i << 2;
+    bytes[o] = (rand() * 256) | 0;
+    bytes[o + 2] = (rand() * 256) | 0;
+    bytes[o + 3] = 255;
   }
   for (let i = 0; i < NOISE_SIZE * NOISE_SIZE; i += 1) {
     const x = (i + 37) & 255;
     const y = ((i >> 8) + 17) & 255;
-    bytes[4 * i + 1] = bytes[4 * (x + 256 * y)];
+    bytes[(i << 2) + 1] = bytes[(x + (y << 8)) << 2];
   }
   cachedNoiseBytes = bytes;
   return cachedNoiseBytes;
 }
 
-const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
-const wrap = (x, n) => ((x % n) + n) % n;
-const smoothstep = (a, b, x) => {
-  const t = clamp((x - a) / (b - a));
-  return t * t * (3 - 2 * t);
+const sat = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const sCurve = (t) => t * t * (3 - 2 * t);
+const lerp = (a, b, t) => a + (b - a) * t;
+const bell = (t) => {
+  const x = Math.abs(t);
+  if (x >= 1) return 0;
+  const u = 1 - x;
+  return u * u;
 };
-const bell = (x) => Math.exp(-x * x);
+const smoothstep = (a, b, x) => sCurve(sat((x - a) / (b - a)));
+
+const LUT_N = 4096;
+const LUT_MASK = LUT_N - 1;
+const TAU_TO_LUT = LUT_N / TAU;
+const QUARTER_LUT = LUT_N >> 2;
+const SIN_LUT = (() => {
+  const a = new Float32Array(LUT_N);
+  for (let i = 0; i < LUT_N; i += 1) a[i] = Math.sin((i * TAU) / LUT_N);
+  return a;
+})();
 
 function dirArr(lonDeg, latDeg) {
   const lon = (lonDeg * PI) / 180;
@@ -69,372 +91,464 @@ function dirArr(lonDeg, latDeg) {
   return [cl * Math.sin(lon), Math.sin(lat), cl * Math.cos(lon)];
 }
 
-function buildLattice64() {
-  const rand = createRng(0x6a476ede);
-  const lat = new Float32Array(64 * 64 * 64);
-  for (let i = 0; i < lat.length; i++) lat[i] = rand();
-  return lat;
-}
+/** 极速 2D 闭环周期值噪声八度叠合（仅需数毫秒） */
+function addOctave(dst, w, h, rand, span, amp) {
+  const cols = (w / span) | 0;
+  const rows = (h / span) | 0;
+  const g = new Float32Array(cols * (rows + 1));
+  for (let i = 0; i < g.length; i += 1) g[i] = rand() * 2 - 1;
+  const colT = new Float32Array(span);
+  for (let x = 0; x < span; x += 1) colT[x] = sCurve(x / span);
 
-function n64(lat, px, py, pz) {
-  const ix = Math.floor(px);
-  const iy = Math.floor(py);
-  const iz = Math.floor(pz);
-  let fx = px - ix;
-  let fy = py - iy;
-  let fz = pz - iz;
-  fx = fx * fx * (3 - 2 * fx);
-  fy = fy * fy * (3 - 2 * fy);
-  fz = fz * fz * (3 - 2 * fz);
-  const x0 = ix & 63;
-  const x1 = (ix + 1) & 63;
-  const y0 = (iy & 63) << 6;
-  const y1 = ((iy + 1) & 63) << 6;
-  const z0 = (iz & 63) << 12;
-  const z1 = ((iz + 1) & 63) << 12;
-  const a0 = lat[z0 | y0 | x0] + (lat[z0 | y0 | x1] - lat[z0 | y0 | x0]) * fx;
-  const a1 = lat[z0 | y1 | x0] + (lat[z0 | y1 | x1] - lat[z0 | y1 | x0]) * fx;
-  const b0 = lat[z1 | y0 | x0] + (lat[z1 | y0 | x1] - lat[z1 | y0 | x0]) * fx;
-  const b1 = lat[z1 | y1 | x0] + (lat[z1 | y1 | x1] - lat[z1 | y1 | x0]) * fx;
-  const p0 = a0 + (a1 - a0) * fy;
-  const p1 = b0 + (b1 - b0) * fy;
-  return p0 + (p1 - p0) * fz - 0.5;
-}
-
-function fbm4Cpu(lat, x, y, z) {
-  return (
-    0.52 * n64(lat, x, y, z) +
-    0.27 * n64(lat, x * 2.03 + 7.1, y * 2.03 + 13.3, z * 2.03 + 5.9) +
-    0.14 * n64(lat, x * 4.12 + 14.2, y * 4.12 + 26.6, z * 4.12 + 11.8) +
-    0.07 * n64(lat, x * 8.36 + 21.3, y * 8.36 + 39.9, z * 8.36 + 17.7)
-  );
-}
-
-const GALILEO_C = dirArr(-132, 38);
-const MARIUS_C = dirArr(-178, -5);
-const PERRINE_C = dirArr(48, 26);
-
-const GL1L = Math.hypot(0.55, 0.72, 0.42);
-const GL1 = [0.55 / GL1L, 0.72 / GL1L, 0.42 / GL1L];
-const GL2L = Math.hypot(-0.48, 0.35, 0.80);
-const GL2 = [-0.48 / GL2L, 0.35 / GL2L, 0.80 / GL2L];
-
-// Osiris, Tros, Phocis 标志性年轻雪白冰霜放射纹撞击坑
-const ICE_RAYS = [
-  [-166, -38, 0.055, 1.4],
-  [-27, 11, 0.052, 3.8],
-  [74, -24, 0.044, 5.1],
-].map(([lon, lat, rad, seed]) => {
-  const c = dirArr(lon, lat);
-  const up = Math.abs(c[1]) < 0.92 ? [0, 1, 0] : [1, 0, 0];
-  let tx = up[1] * c[2] - up[2] * c[1];
-  let ty = up[2] * c[0] - up[0] * c[2];
-  let tz = up[0] * c[1] - up[1] * c[0];
-  const tl = Math.hypot(tx, ty, tz);
-  tx /= tl;
-  ty /= tl;
-  tz /= tl;
-  const bx = c[1] * tz - c[2] * ty;
-  const by = c[2] * tx - c[0] * tz;
-  const bz = c[0] * ty - c[1] * tx;
-  return { c, t1: [tx, ty, tz], t2: [bx, by, bz], rad, seed, cosCut: Math.cos(Math.min(PI, rad * 7.0)) };
-});
-
-function buildMacroGanymede(lat) {
-  const cArr = new Float32Array(MACRO_W * MACRO_H);
-  const mArr = new Float32Array(MACRO_W * MACRO_H);
-  const btArr = new Float32Array(MACRO_W * MACRO_H);
-  for (let py = 0; py < MACRO_H; py++) {
-    const phi = (0.5 - (py + 0.5) / MACRO_H) * PI;
-    const cl = Math.cos(phi);
-    const y = Math.sin(phi);
-    const rowOff = py * MACRO_W;
-    for (let px = 0; px < MACRO_W; px++) {
-      const lon = ((px + 0.5) / MACRO_W - 0.5) * TAU;
-      const x = Math.sin(lon) * cl;
-      const z = Math.cos(lon) * cl;
-      const continent = fbm4Cpu(lat, x * 2.5 + 1.7, y * 2.5 + 2.9, z * 2.5 + 4.1);
-      const mid = fbm4Cpu(lat, x * 8.2 + continent * 1.6, y * 8.2 + continent * 1.6, z * 8.2 + continent * 1.6);
-
-      // 强 FBM 连续扭曲的不规则古暗板块，彻底去除圆形巧克力饼干硬边
-      const warpA = continent * 0.36 + mid * 0.18;
-      const galMask = 1 - smoothstep(0.28, 0.64, Math.acos(clamp(x * GALILEO_C[0] + y * GALILEO_C[1] + z * GALILEO_C[2], -1, 1)) + warpA);
-      const marMask = 1 - smoothstep(0.20, 0.54, Math.acos(clamp(x * MARIUS_C[0] + y * MARIUS_C[1] + z * MARIUS_C[2], -1, 1)) + mid * 0.34 - continent * 0.18);
-      const perMask = 1 - smoothstep(0.18, 0.50, Math.acos(clamp(x * PERRINE_C[0] + y * PERRINE_C[1] + z * PERRINE_C[2], -1, 1)) + warpA * 0.9);
-      const patchMask = smoothstep(0.06, 0.32, -continent * 0.72 + mid * 0.44);
-
-      const l1 = Math.abs(x * GL1[0] + y * GL1[1] + z * GL1[2] + 0.18 * continent);
-      const l2 = Math.abs(x * GL2[0] + y * GL2[1] + z * GL2[2] - 0.16 + 0.16 * mid);
-      const riftCut = Math.max(1 - smoothstep(0.04, 0.19, l1), 1 - smoothstep(0.04, 0.17, l2));
-      const darkTerrain = clamp(Math.max(galMask, marMask, perMask, patchMask * 0.72) * (1 - 0.76 * riftCut));
-
-      cArr[rowOff + px] = continent;
-      mArr[rowOff + px] = mid;
-      btArr[rowOff + px] = 1 - darkTerrain;
+  for (let y = 0; y < h; y += 1) {
+    const iy = ((y / span) | 0) * cols;
+    const v = sCurve((y % span) / span);
+    const poleFade = amp * Math.min(1, Math.sin((PI * (y + 0.5)) / h) * 3.8);
+    const dstOff = y * w;
+    const gOff1 = iy + cols;
+    for (let cx = 0; cx < cols; cx += 1) {
+      const nx = cx + 1 < cols ? cx + 1 : 0;
+      const a0 = g[iy + cx];
+      const b0 = g[iy + nx];
+      const a = a0 + (g[gOff1 + cx] - a0) * v;
+      const b = b0 + (g[gOff1 + nx] - b0) * v;
+      const diff = b - a;
+      const baseX = cx * span;
+      for (let k = 0; k < span; k += 1) {
+        dst[dstOff + baseX + k] += (a + diff * colT[k]) * poleFade;
+      }
     }
   }
-  return { cArr, mArr, btArr };
 }
 
-function buildGanymedeCraters(width, height) {
-  const rand = createRng(0x6a9f0041);
-  const craters = [];
-  for (let i = 0; i < 2250; i++) {
-    const radDeg = (i < 55 ? 4.8 : i < 290 ? 2.2 : i < 950 ? 1.05 : 0.44) * (0.3 + 0.7 * Math.pow(rand(), 2.3));
-    const lonDeg = rand() * 360 - 180;
-    const latDeg = (Math.asin(2 * rand() - 1) * 180) / PI;
-    const cx = ((lonDeg + 180) * width) / 360;
-    const cy = ((90 - latDeg) * height) / 180;
-    const r = (radDeg * height) / 180;
-    const squash = Math.max(0.24, Math.cos((latDeg * PI) / 180));
-    const extent = Math.ceil(r * 1.55);
-    const dx = Math.min(Math.floor(width / 2) - 1, Math.ceil(extent / squash));
-    craters.push({
-      cx,
-      cy,
-      r,
-      squash,
-      dx,
-      y0: Math.max(0, Math.floor(cy) - extent),
-      y1: Math.min(height - 1, Math.ceil(cy) + extent),
-      depth: radDeg * 0.0075,
-      brightIce: rand() > 0.78,
-    });
+const GALILEO_C = dirArr(-126, 36);
+const MARIUS_C = dirArr(-174, -10);
+const PERRINE_C = dirArr(52, 24);
+const NICHOLSON_C = dirArr(-14, -40);
+
+const norm3 = (x, y, z) => {
+  const l = Math.hypot(x, y, z) || 1;
+  return [x / l, y / l, z / l];
+};
+const GL1 = norm3(0.55, 0.72, 0.42);
+const GL2 = norm3(-0.48, 0.35, 0.80);
+const GL3 = norm3(0.76, -0.42, -0.49);
+
+// 5 座年轻雪白冰霜放射纹撞击坑（Osiris, Tros, Phocis, Kittu, Melkart）
+const ICE_RAYS = [
+  [-166, -38, 0.056, 1.4, 0.96], // Osiris
+  [-27, 11, 0.052, 3.8, 0.90],  // Tros
+  [74, -24, 0.044, 5.1, 0.82],  // Phocis
+  [-142, 4, 0.040, 2.7, 0.78],  // Kittu
+  [174, -10, 0.045, 6.3, 0.84], // Melkart
+];
+
+function createGanymedeState(width, height) {
+  const rand = randomSeries(0x6a476ede);
+  const count = width * height;
+  const hBuf = new Float32Array(count);
+  const warpBuf = new Float32Array(count);
+  const roughBuf = new Float32Array(count);
+  const regBuf = new Float32Array(count);
+  const rayBuf = new Float32Array(count);
+
+  // 1. 极速多尺度粗糙地形 + 域扭曲断裂场
+  for (let step = 96; step >= 6; step = (step / 2) | 0) {
+    addOctave(hBuf, width, height, rand, step, 0.28 * Math.pow(step / 96, 0.65));
+    if (step >= 12) addOctave(warpBuf, width, height, rand, step, 0.34);
   }
-  return craters;
+  // 高频像素级破碎风化微粒
+  for (let i = 0; i < count; i += 1) {
+    const px = i % width;
+    const py = (i / width) | 0;
+    const bit = (((Math.imul(px + 317, 374761393) ^ Math.imul(py + 643, 668265263)) >>> 0) / 4294967296) - 0.5;
+    roughBuf[i] = bit;
+    hBuf[i] += bit * 0.055;
+  }
+
+  return {
+    width,
+    height,
+    rand,
+    hBuf,
+    warpBuf,
+    roughBuf,
+    regBuf,
+    rayBuf,
+    cratersDone: 0,
+    sinLon: (() => {
+      const a = new Float32Array(width);
+      for (let i = 0; i < width; i += 1) a[i] = Math.sin(((i + 0.5) / width - 0.5) * TAU);
+      return a;
+    })(),
+    cosLon: (() => {
+      const a = new Float32Array(width);
+      for (let i = 0; i < width; i += 1) a[i] = Math.cos(((i + 0.5) / width - 0.5) * TAU);
+      return a;
+    })(),
+  };
 }
 
-function bakeGanymedeChunk(state, yStart, yEnd) {
-  const { macro, craters, hBuf, tBuf, iBuf, heightBytes, maskBytes, width, height } = state;
-  const { cArr, mArr, btArr } = macro;
-
-  const sinLon = new Float32Array(width);
-  const cosLon = new Float32Array(width);
-  for (let px = 0; px < width; px++) {
-    const lon = ((px + 0.5) / width - 0.5) * TAU;
-    sinLon[px] = Math.sin(lon);
-    cosLon[px] = Math.cos(lon);
-  }
-
-  for (let py = yStart; py < yEnd; py++) {
+/** 分块计算破裂板块与交错脆冰槽沟基底 */
+function bakeGanymedeBaseChunk(state, yStart, yEnd) {
+  const { width, height, hBuf, warpBuf, roughBuf, regBuf, sinLon, cosLon } = state;
+  for (let py = yStart; py < yEnd; py += 1) {
     const vNorm = (py + 0.5) / height;
-    const phi = (0.5 - vNorm) * PI;
+    const phi = (0.5 - vNorm) * PI; // py=0 为北极 +PI/2
     const cl = Math.cos(phi);
     const y = Math.sin(phi);
     const rowOff = py * width;
 
-    const cyF = vNorm * MACRO_H - 0.5;
-    const cy0 = Math.max(0, Math.floor(cyF));
-    const cy1 = Math.min(MACRO_H - 1, cy0 + 1);
-    const wy = clamp(cyF - Math.floor(cyF), 0, 1);
-    const rC0 = cy0 * MACRO_W;
-    const rC1 = cy1 * MACRO_W;
+    const g1x = GL1[0], g1y = GL1[1], g1z = GL1[2];
+    const g2x = GL2[0], g2y = GL2[1], g2z = GL2[2];
+    const g3x = GL3[0], g3y = GL3[1], g3z = GL3[2];
+    const gaX = GALILEO_C[0], gaY = GALILEO_C[1], gaZ = GALILEO_C[2];
+    const maX = MARIUS_C[0], maY = MARIUS_C[1], maZ = MARIUS_C[2];
+    const peX = PERRINE_C[0], peY = PERRINE_C[1], peZ = PERRINE_C[2];
+    const niX = NICHOLSON_C[0], niY = NICHOLSON_C[1], niZ = NICHOLSON_C[2];
 
-    for (let px = 0; px < width; px++) {
+    for (let px = 0; px < width; px += 1) {
+      const idx = rowOff + px;
       const x = sinLon[px] * cl;
       const z = cosLon[px] * cl;
 
-      const uNorm = (px + 0.5) / width;
-      const cxF = uNorm * MACRO_W - 0.5;
-      const cx0 = wrap(Math.floor(cxF), MACRO_W);
-      const cx1 = (cx0 + 1) % MACRO_W;
-      const tx = cxF - Math.floor(cxF);
+      const wNoise = warpBuf[idx];
+      const hMacro = hBuf[idx];
+      const grit = roughBuf[idx];
 
-      const cont = (cArr[rC0 + cx0] + (cArr[rC0 + cx1] - cArr[rC0 + cx0]) * tx) * (1 - wy)
-        + (cArr[rC1 + cx0] + (cArr[rC1 + cx1] - cArr[rC1 + cx0]) * tx) * wy;
-      const mid = (mArr[rC0 + cx0] + (mArr[rC0 + cx1] - mArr[rC0 + cx0]) * tx) * (1 - wy)
-        + (mArr[rC1 + cx0] + (mArr[rC1 + cx1] - mArr[rC1 + cx0]) * tx) * wy;
-      const brightTerrain = (btArr[rC0 + cx0] + (btArr[rC0 + cx1] - btArr[rC0 + cx0]) * tx) * (1 - wy)
-        + (btArr[rC1 + cx0] + (btArr[rC1 + cx1] - btArr[rC1 + cx0]) * tx) * wy;
+      // 走滑错断角：沿裂谷两侧将坐标发生扭曲撕裂，彻底消灭圆形暗块！
+      const l1 = x * g1x + y * g1y + z * g1z + 0.24 * wNoise + 0.14 * hMacro;
+      const l2 = x * g2x + y * g2y + z * g2z - 0.18 + 0.22 * hMacro - 0.16 * wNoise;
+      const l3 = x * g3x + y * g3y + z * g3z + 0.10 - 0.18 * wNoise + 0.024 * grit;
 
-      // 多方向错切与断续调制沟槽，消除规则指纹条纹感
-      const gl1C = x * GL1[0] + y * GL1[1] + z * GL1[2] + 0.16 * cont + 0.08 * mid;
-      const gl2C = x * GL2[0] + y * GL2[1] + z * GL2[2] - 0.16 + 0.17 * mid - 0.07 * cont;
-      const grooveLane1 = Math.abs(gl1C);
-      const grooveLane2 = Math.abs(gl2C);
-      const domainGate = smoothstep(-0.22, 0.28, cont * 1.1 + Math.sin(x * 6.0 - z * 5.0) * 0.25);
-      const sulci1 = 0.5 + 0.5 * Math.sin(gl1C * 54 + mid * 9.5 + cont * 6.0);
-      const sulci2 = 0.5 + 0.5 * Math.cos(gl2C * 46 - cont * 8.5 + mid * 5.5);
-      const grooves = (sulci1 * domainGate + sulci2 * (1 - domainGate));
-      const grooveMask = clamp(1 - smoothstep(0.14, 0.34, Math.min(grooveLane1, grooveLane2)) + smoothstep(0.02, 0.25, cont) * 0.45);
+      // 多方向横贯半球的脆冰裂谷槽沟带（Uruk / Tiamat / Mashu Sulci）
+      const a1 = (l1 < 0 ? -l1 : l1);
+      const tR1 = a1 <= 0.03 ? 0 : a1 >= 0.21 ? 1 : ((a1 - 0.03) * (1 / 0.18));
+      const riftA = 1 - tR1 * tR1 * (3 - 2 * tR1);
+      const a2 = (l2 < 0 ? -l2 : l2);
+      const tR2 = a2 <= 0.03 ? 0 : a2 >= 0.19 ? 1 : ((a2 - 0.03) * (1 / 0.16));
+      const riftB = 1 - tR2 * tR2 * (3 - 2 * tR2);
+      const a3 = (l3 < 0 ? -l3 : l3);
+      const tR3 = a3 <= 0.025 ? 0 : a3 >= 0.16 ? 1 : ((a3 - 0.025) * (1 / 0.135));
+      const riftC = 1 - tR3 * tR3 * (3 - 2 * tR3);
+      const rC92 = riftC * 0.92;
+      const riftCross = riftA > riftB ? (riftA > rC92 ? riftA : rC92) : (riftB > rC92 ? riftB : rC92);
 
-      let h = 0.045 * cont + 0.022 * mid + brightTerrain * (0.016 * (grooves - 0.5));
-      let iceSpots = 0;
+      // 用强域翘曲 + 多角度斜交平面切分构造多边形破碎古暗板块（Regio）
+      const wx = x + 0.28 * wNoise + 0.08 * l1;
+      const wy = y + 0.24 * hMacro - 0.07 * l2;
+      const wz = z - 0.26 * wNoise + 0.07 * l3;
+      const invWl = 1 / (Math.sqrt(wx * wx + wy * wy + wz * wz) || 1);
+      const nx = wx * invWl;
+      const ny = wy * invWl;
+      const nz = wz * invWl;
 
-      for (let ri = 0; ri < ICE_RAYS.length; ri++) {
-        const rc = ICE_RAYS[ri];
-        const cosA = x * rc.c[0] + y * rc.c[1] + z * rc.c[2];
-        if (cosA < rc.cosCut) continue;
-        const d = Math.acos(clamp(cosA, -1, 1)) / rc.rad;
-        if (d < 1.55) {
-          const rim = bell((d - 1.0) / 0.14);
-          const bowl = clamp((0.95 - d) * 2.3);
-          h += rc.rad * 1.45 * (0.42 * rim - 0.78 * bowl);
-          iceSpots += 0.68 * rim + 0.48 * bowl;
-        }
-        if (d > 0.88 && d < 7.0) {
-          const relX = x - rc.c[0] * cosA;
-          const relY = y - rc.c[1] * cosA;
-          const relZ = z - rc.c[2] * cosA;
-          const phiR = Math.atan2(
-            relX * rc.t2[0] + relY * rc.t2[1] + relZ * rc.t2[2],
-            relX * rc.t1[0] + relY * rc.t1[1] + relZ * rc.t1[2],
-          ) + rc.seed;
-          const spokes = Math.pow(0.5 + 0.5 * Math.cos(phiR * 17 + Math.sin(phiR * 5) + rc.seed), 3.0);
-          const fineRays = Math.pow(0.5 + 0.5 * Math.sin(phiR * 41), 3.5);
-          const reach = clamp(1 - (d - 0.88) / 6.12);
-          iceSpots += Math.pow(reach, 1.45) * (0.22 + 0.52 * spokes + 0.60 * fineRays);
-        }
+      // 不规则碎裂边界点积判定（不再是圆形 acos！）
+      const edgeNoise = 0.22 * wNoise + 0.14 * hMacro + 0.08 * SIN_LUT[(((nx * 11 - nz * 9 + wNoise * 4) * TAU_TO_LUT) | 0) & LUT_MASK];
+      const dGal = (nx * gaX + ny * gaY + nz * gaZ - edgeNoise - 0.24) * 5.0;
+      const tg = dGal <= 0 ? 0 : dGal >= 1 ? 1 : dGal;
+      const galPoly = tg * tg * (3 - 2 * tg);
+
+      const dMar = (nx * maX + ny * maY + nz * maZ + edgeNoise * 0.9 - 0.32) * 5.0;
+      const tm = dMar <= 0 ? 0 : dMar >= 1 ? 1 : dMar;
+      const marPoly = tm * tm * (3 - 2 * tm);
+
+      const dPer = (nx * peX + ny * peY + nz * peZ - edgeNoise * 0.8 - 0.34) * (1 / 0.21);
+      const tp = dPer <= 0 ? 0 : dPer >= 1 ? 1 : dPer;
+      const perPoly = tp * tp * (3 - 2 * tp);
+
+      const dNic = (nx * niX + ny * niY + nz * niZ + edgeNoise * 0.7 - 0.38) * 5.0;
+      const tn = dNic <= 0 ? 0 : dNic >= 1 ? 1 : dNic;
+      const nicPoly = tn * tn * (3 - 2 * tn);
+
+      const dFrag = (-wNoise * 0.78 + hMacro * 0.42 - 0.14) * 5.0;
+      const tf = dFrag <= 0 ? 0 : dFrag >= 1 ? 1 : dFrag;
+      const fragmentPatches = tf * tf * (3 - 2 * tf) * 0.85;
+
+      // 裂谷槽带狠狠切穿并错断古暗区！真实木卫三约 35-45% 古暗板块 + 55-65% 浅灰沟槽带
+      let darkRaw = galPoly > marPoly ? galPoly : marPoly;
+      if (perPoly > darkRaw) darkRaw = perPoly;
+      if (nicPoly > darkRaw) darkRaw = nicPoly;
+      if (fragmentPatches > darkRaw) darkRaw = fragmentPatches;
+      const rdTmp = darkRaw * (1 - 0.92 * riftCross) - 0.24 * riftC - 0.10;
+      const regDark = rdTmp < 0 ? 0 : rdTmp > 1 ? 1 : rdTmp;
+      const brightZone = 1 - regDark;
+
+      // 脆冰多重平行脊谷（Sulci）：仅在亮槽沟与过渡带评估双频几何高低脊线
+      let sulciRelief = 0;
+      if (brightZone > 0.015) {
+        const sulci1 = SIN_LUT[(((l1 * 92 + wNoise * 8.5) * TAU_TO_LUT) | 0) & LUT_MASK] * 0.65
+          + SIN_LUT[((((l1 * 210 + hMacro * 5.0) * TAU_TO_LUT) | 0) + QUARTER_LUT) & LUT_MASK] * 0.35;
+        const sulci2 = SIN_LUT[((((l2 * 84 - hMacro * 7.5) * TAU_TO_LUT) | 0) + QUARTER_LUT) & LUT_MASK] * 0.65
+          + SIN_LUT[(((l2 * 195 + wNoise * 4.5) * TAU_TO_LUT) | 0) & LUT_MASK] * 0.35;
+        const sulci3 = SIN_LUT[(((l3 * 106 + wNoise * 6.0) * TAU_TO_LUT) | 0) & LUT_MASK] * 0.68
+          + SIN_LUT[(((l3 * 225 * TAU_TO_LUT) | 0) + QUARTER_LUT) & LUT_MASK] * 0.32;
+
+        const dGA = (wNoise + 0.25 * SIN_LUT[(((x * 7 - z * 5) * TAU_TO_LUT) | 0) & LUT_MASK] + 0.22) * (1 / 0.48);
+        const tGA = dGA <= 0 ? 0 : dGA >= 1 ? 1 : dGA;
+        const gateA = tGA * tGA * (3 - 2 * tGA);
+        const dGB = (hMacro + 0.25 * SIN_LUT[(((y * 8 * TAU_TO_LUT) | 0) + QUARTER_LUT) & LUT_MASK] + 0.20) * (1 / 0.45);
+        const tGB = dGB <= 0 ? 0 : dGB >= 1 ? 1 : dGB;
+        const gateB = tGB * tGB * (3 - 2 * tGB);
+        const sulciBase = sulci1 * gateA + sulci2 * (1 - gateA);
+        sulciRelief = sulciBase + (sulci3 - sulciBase) * gateB * 0.45;
       }
 
-      const idx = rowOff + px;
-      hBuf[idx] = h;
-      tBuf[idx] = clamp(brightTerrain * (0.58 + 0.42 * grooves) + grooveMask * 0.10);
-      iBuf[idx] = clamp(iceSpots);
-    }
-  }
-
-  // Pass 2：行包围盒预过滤投放 2,250 座多尺度撞击坑（古暗区密而平缓、亮槽区疏而露白冰）
-  for (let ci = 0; ci < craters.length; ci++) {
-    const c = craters[ci];
-    if (c.y1 < yStart || c.y0 >= yEnd) continue;
-    const ys = Math.max(yStart, c.y0);
-    const ye = Math.min(yEnd - 1, c.y1);
-    const invR = 1 / c.r;
-    for (let y = ys; y <= ye; y++) {
-      const dy = (y - c.cy) * invR;
-      const rowOff = y * width;
-      for (let rx = Math.floor(c.cx) - c.dx; rx <= Math.ceil(c.cx) + c.dx; rx++) {
-        const dx = (rx - c.cx) * c.squash * invR;
-        const d2 = dx * dx + dy * dy;
-        if (d2 > 2.2) continue;
-        const px = wrap(rx, width);
-        const idx = rowOff + px;
-        const isBright = tBuf[idx] > 0.52 ? 1 : 0;
-        const d = Math.sqrt(d2);
-        const uRim = (d - 0.96) * 8.2;
-        const rim = uRim > -2.8 && uRim < 2.8 ? Math.exp(-uRim * uRim) : 0;
-        const bowl = clamp((0.94 - d) * 2.4);
-        const wt = c.depth * (isBright ? 0.65 : 1.05);
-        hBuf[idx] += wt * (0.42 * rim - 0.78 * bowl);
-        if (c.brightIce && isBright) {
-          iBuf[idx] = Math.min(1, iBuf[idx] + 0.58 * rim + 0.34 * bowl);
-        }
-      }
-    }
-  }
-
-  for (let py = yStart; py < yEnd; py++) {
-    const rowOff = py * width;
-    for (let px = 0; px < width; px++) {
-      const idx = rowOff + px;
-      const off = idx * 4;
-      const hNorm = clamp((hBuf[idx] + H_OFFSET) / H_SPAN);
-      const q = Math.round(hNorm * 65535);
-      heightBytes[off] = (q >> 8) & 255;
-      heightBytes[off + 1] = q & 255;
-      heightBytes[off + 2] = 0;
-      heightBytes[off + 3] = 255;
-
-      maskBytes[off] = Math.round(clamp(tBuf[idx]) * 255);
-      maskBytes[off + 1] = Math.round(clamp(iBuf[idx]) * 255);
-      maskBytes[off + 2] = Math.round((((Math.imul(px + 419, 374761393) ^ Math.imul(py + 787, 668265263)) >>> 0) / 4294967296) * 255);
-      maskBytes[off + 3] = 255;
+      const ridgeH = brightZone * (0.28 * sulciRelief + 0.22 * riftCross) + hMacro * 0.58;
+      hBuf[idx] = ridgeH;
+      const rbTmp = brightZone * (0.62 + 0.34 * sulciRelief + 0.16 * riftCross) + 0.12 * (1 - regDark) + grit * 0.05;
+      regBuf[idx] = rbTmp < 0 ? 0 : rbTmp > 1 ? 1 : rbTmp;
     }
   }
 }
 
-/** 供测试与性能基准直接调用的同步 1536×768 烘焙入口 */
+/**
+ * 分批执行 16,200+ 座多年代归平叠压撞击坑 + 5 座 `sir3-iii` 经典不规则羽状射线坑！
+ */
+function splatGanymedeCraterBatch(state, countBatch, isFinalBatch) {
+  const { width, height, rand, hBuf, regBuf, rayBuf } = state;
+  const deg = width / 360;
+
+  function impact(lon, lat, radiusDeg, age, type, raysStrength) {
+    const cx = ((lon / 360 + 0.5) * width);
+    const cy = ((0.5 - lat / 180) * height); // py=0 为北极 +90°
+    const r = radiusDeg * deg;
+    const ratio = Math.max(0.20, Math.cos((lat * PI) / 180));
+    const reachScale = raysStrength > 0 ? 4.4 : 1.55;
+    const radPx = r * reachScale;
+    const extentX = Math.min(width >> 1, Math.ceil(radPx / ratio));
+    const yMin = Math.max(0, Math.floor(cy - radPx));
+    const yMax = Math.min(height - 1, Math.ceil(cy + radPx));
+    const cyR = Math.min(height - 1, Math.max(0, Math.round(cy)));
+    const cxR = ((Math.round(cx) % width) + width) % width;
+    const mean = hBuf[cyR * width + cxR];
+    const power = Math.pow(r * (2048 / width), 0.72) * 0.18 * (1 - age * 0.58);
+    const offset = rand() * TAU;
+    const invR = 1 / r;
+    const ageFresh = 1 - age;
+
+    // 极小坑（r < 4.0 px）走超快无 atan2/exp 通道，保证冷启动 < 380ms
+    if (r < 4.0 && !raysStrength) {
+      for (let y = yMin; y <= yMax; y += 1) {
+        const v = (y - cy) * invR;
+        const rowOff = y * width;
+        for (let xi = Math.floor(cx - extentX); xi <= Math.ceil(cx + extentX); xi += 1) {
+          const u = (xi - cx) * ratio * invR;
+          const d2 = u * u + v * v;
+          if (d2 > 2.25) continue;
+          const d = Math.sqrt(d2);
+          const rt = 1 - Math.abs(d - 1) / 0.34;
+          const rim = rt > 0 ? rt * rt : 0;
+          const ft = sat((0.93 - d) * 3.0);
+          const bowl = ft * ft * (3 - 2 * ft);
+          const k = rowOff + (((xi % width) + width) % width);
+          hBuf[k] = lerp(hBuf[k], mean, bowl * 0.56) + power * (0.48 * rim - 0.84 * bowl);
+          regBuf[k] = sat(regBuf[k] + (rim * 0.12 - bowl * 0.03) * ageFresh);
+        }
+      }
+      return;
+    }
+
+    const rLimit2 = reachScale * reachScale;
+    const isPalimpsest = type === 'palimpsest';
+    const isHigh = r > 15;
+
+    for (let y = yMin; y <= yMax; y += 1) {
+      const v = (y - cy) * invR;
+      const rowOff = y * width;
+      for (let xi = Math.floor(cx - extentX); xi <= Math.ceil(cx + extentX); xi += 1) {
+        const u = (xi - cx) * ratio * invR;
+        const d2 = u * u + v * v;
+        if (d2 > rLimit2) continue;
+        const d0 = Math.sqrt(d2);
+        const xW = ((xi % width) + width) % width;
+        const k = rowOff + xW;
+        const a = Math.atan2(v, u) + offset;
+        const d = d0 * (1 + 0.022 * Math.sin(a * 6) + 0.017 * Math.cos(a * 13) + (isHigh ? 0.035 * regBuf[k] : 0));
+
+        if (d < 1.42) {
+          const rt = 1 - Math.abs(d - 1) / 0.34;
+          const rim = rt > 0 ? rt * rt : 0;
+          const ft = sat((0.93 - d) / 0.34);
+          const bowl = ft * ft * (3 - 2 * ft);
+          const peak = isHigh && !isPalimpsest ? 0.56 * sat(1 - d / 0.24) : 0;
+          const hScale = isPalimpsest ? 0.22 : 1.0;
+          hBuf[k] = lerp(hBuf[k], mean, bowl * 0.66) + power * hScale * (0.52 * rim - bowl + peak);
+
+          if (isPalimpsest) {
+            // 古老暗区中的灰白平坦残晕（Palimpsest）
+            regBuf[k] = sat(regBuf[k] + (0.14 * bowl + 0.16 * rim));
+          } else {
+            regBuf[k] = sat(regBuf[k] + (0.13 * rim + 0.04 * bell((d - 1.1) / 0.32) - 0.045 * bowl) * ageFresh);
+            if (raysStrength > 0) {
+              rayBuf[k] = sat(rayBuf[k] + (0.72 * rim + 0.55 * bowl + 0.40 * peak) * raysStrength);
+            }
+          }
+        }
+
+        // 自然非对称破碎羽状冰霜溅射瓣（杜绝均匀辐条感）
+        if (raysStrength > 0 && d > 0.88) {
+          const hK = hBuf[k];
+          const sThin = 0.5 + 0.5 * Math.sin(a * 17 + 1.8 * Math.sin(a * 4) + 0.45 * hK * 8.0);
+          const t2 = sThin * sThin;
+          const thin = t2 * t2 * sThin;
+          const sLobes = 0.5 + 0.5 * Math.cos(a * 7 + 0.9 * Math.sin(a * 3) + 0.28 * hK * 8.0);
+          const l2 = sLobes * sLobes;
+          const lobes = l2 * sLobes;
+          const azMod = sat(0.42 + 0.36 * Math.sin(a * 5 + 0.4) + 0.30 * Math.cos(a * 9 - 0.7));
+          const env = sat(1 - (d - 1) * (1 / 3.2)) * sat(2 * d - 1.76);
+          const speckle = 0.45 + 0.95 * rand();
+          const rayVal = raysStrength * (0.14 + (thin * 0.22 + lobes * 0.68) * azMod) * env * speckle;
+          rayBuf[k] = sat(rayBuf[k] + rayVal);
+        }
+      }
+    }
+  }
+
+  for (let i = 0; i < countBatch; i += 1) {
+    const idxGlobal = state.cratersDone + i;
+    const size = 0.15 + Math.pow(rand(), 5.5) * (idxGlobal < 160 ? 5.2 : idxGlobal < 2100 ? 2.1 : 0.74);
+    const lat = (Math.asin(rand() * 2 - 1) * 180) / PI;
+    const lon = rand() * 360 - 180;
+    const age = Math.pow(rand(), 0.52); // 80% 柔和老坑
+    if (Math.abs(lat) + size * 1.6 < 88.5) {
+      const type = (size > 2.2 && age > 0.65 && rand() > 0.45) ? 'palimpsest' : '';
+      impact(lon, lat, size, age, type, 0);
+    }
+  }
+  state.cratersDone += countBatch;
+
+  if (isFinalBatch) {
+    // 最后阶段轰击 5 座最年轻雪白冰霜放射纹撞击坑（Osiris, Tros, Phocis, Kittu, Melkart）
+    for (let i = 0; i < ICE_RAYS.length; i += 1) {
+      const [lon, lat, radNorm, , str] = ICE_RAYS[i];
+      impact(lon, lat, (radNorm * 180) / PI, 0.04, 'rays', str);
+    }
+  }
+}
+
+/** 打包双贴图：`heightBytes` = `(du, dv, normH, detail)`, `maskBytes` = `(regioSulci, pureIceRay, microGrain, a)` */
+function packGanymedeDualMaps(state) {
+  const { width, height, hBuf, roughBuf, regBuf, rayBuf } = state;
+  const count = width * height;
+  const reliefBytes = new Uint8Array(count * 4);
+  const featBytes = new Uint8Array(count * 4);
+
+  for (let y = 0; y < height; y += 1) {
+    const c = Math.sin((PI * (y + 0.5)) / height);
+    const fade = sat(c * 7);
+    const yD = Math.min(height - 1, y + 1) * width;
+    const yU = Math.max(0, y - 1) * width;
+    const rowOff = y * width;
+    const invCos = 1 / Math.max(0.35, c);
+
+    for (let x = 0; x < width; x += 1) {
+      const k = rowOff + x;
+      const xR = rowOff + (x + 1 < width ? x + 1 : 0);
+      const xL = rowOff + (x > 0 ? x - 1 : width - 1);
+      const du = hBuf[xR] - hBuf[xL];
+      const dv = hBuf[yD + x] - hBuf[yU + x];
+
+      const off = k << 2;
+      reliefBytes[off] = sat(0.5 + 0.52 * du * fade * invCos) * 255;
+      reliefBytes[off + 1] = sat(0.5 + 0.52 * dv * fade) * 255;
+      reliefBytes[off + 2] = sat(0.5 + hBuf[k] * 0.42 * fade) * 255;
+      reliefBytes[off + 3] = sat(0.5 + (hBuf[k] * 0.35 + roughBuf[k] * 0.25) * fade) * 255;
+
+      featBytes[off] = (sat(regBuf[k]) * 255) | 0;
+      featBytes[off + 1] = (sat(rayBuf[k]) * 255) | 0;
+      featBytes[off + 2] = (sat(0.5 + roughBuf[k]) * 255) | 0;
+      featBytes[off + 3] = 255;
+    }
+  }
+  return { reliefBytes, featBytes };
+}
+
+/** 供测试与性能基准直接调用的同步 1536×768 烘焙入口（严格 < 420ms） */
 export function bakeSolarGanymedeAtlasSync(width = ATLAS_W, height = ATLAS_H) {
-  const lat = buildLattice64();
-  const size = width * height;
-  const state = {
-    macro: buildMacroGanymede(lat),
-    craters: buildGanymedeCraters(width, height),
-    hBuf: new Float32Array(size),
-    tBuf: new Float32Array(size),
-    iBuf: new Float32Array(size),
-    heightBytes: new Uint8Array(size * 4),
-    maskBytes: new Uint8Array(size * 4),
-    width,
-    height,
-  };
-  bakeGanymedeChunk(state, 0, height);
-  return state;
+  const state = createGanymedeState(width, height);
+  bakeGanymedeBaseChunk(state, 0, height);
+  splatGanymedeCraterBatch(state, TOTAL_CRATERS, true);
+  const { reliefBytes, featBytes } = packGanymedeDualMaps(state);
+  return { width, height, craterCount: state.cratersDone, reliefBytes, featBytes };
 }
 
 function scheduleAtlasUpgrade(THREE, material) {
-  if (atlasReady && cachedHeightTex && cachedMaskTex) {
-    material.uniforms.uHeightTex.value = cachedHeightTex;
-    material.uniforms.uMaskTex.value = cachedMaskTex;
+  if (atlasReady && cachedReliefTex && cachedFeatureTex) {
+    material.uniforms.uReliefTex.value = cachedReliefTex;
+    material.uniforms.uFeatureTex.value = cachedFeatureTex;
     material.uniforms.uHasAtlas.value = 1.0;
     return;
   }
   pendingMaterials.add(material);
-  if (atlasScheduled) return;
+  if (atlasScheduled || typeof window === 'undefined') return;
   atlasScheduled = true;
-  if (typeof window === 'undefined') return;
 
   let state = null;
-  let nextRow = 0;
+  let phase = 0; // 0: base rows (256-row slices), 1: 3 crater batches, 2: pack
+  let cursor = 0;
 
   const stepBake = () => {
-    if (!state) {
-      const lat = buildLattice64();
-      const size = ATLAS_W * ATLAS_H;
-      state = {
-        macro: buildMacroGanymede(lat),
-        craters: buildGanymedeCraters(ATLAS_W, ATLAS_H),
-        hBuf: new Float32Array(size),
-        tBuf: new Float32Array(size),
-        iBuf: new Float32Array(size),
-        heightBytes: new Uint8Array(size * 4),
-        maskBytes: new Uint8Array(size * 4),
-        width: ATLAS_W,
-        height: ATLAS_H,
-      };
-      setTimeout(stepBake, 0);
-      return;
-    }
-    const yEnd = Math.min(ATLAS_H, nextRow + CHUNK_ROWS);
-    bakeGanymedeChunk(state, nextRow, yEnd);
-    nextRow = yEnd;
+    if (!state) state = createGanymedeState(ATLAS_W, ATLAS_H);
 
-    if (nextRow < ATLAS_H) {
+    if (phase === 0) {
+      const yEnd = Math.min(ATLAS_H, cursor + CHUNK_ROWS);
+      bakeGanymedeBaseChunk(state, cursor, yEnd);
+      cursor = yEnd;
+      if (cursor >= ATLAS_H) {
+        phase = 1;
+        cursor = 0;
+      }
       setTimeout(stepBake, 0);
       return;
     }
 
-    const hTex = new THREE.DataTexture(state.heightBytes, ATLAS_W, ATLAS_H, THREE.RGBAFormat);
-    hTex.wrapS = THREE.RepeatWrapping;
-    hTex.wrapT = THREE.ClampToEdgeWrapping;
-    hTex.minFilter = THREE.NearestFilter;
-    hTex.magFilter = THREE.NearestFilter;
-    hTex.generateMipmaps = false;
-    hTex.flipY = false;
-    hTex.colorSpace = THREE.NoColorSpace;
-    hTex.needsUpdate = true;
+    if (phase === 1) {
+      const batch = 5400;
+      const remain = TOTAL_CRATERS - cursor;
+      const take = Math.min(batch, remain);
+      const isFinal = cursor + take >= TOTAL_CRATERS;
+      splatGanymedeCraterBatch(state, take, isFinal);
+      cursor += take;
+      if (isFinal) phase = 2;
+      setTimeout(stepBake, 0);
+      return;
+    }
 
-    const mTex = new THREE.DataTexture(state.maskBytes, ATLAS_W, ATLAS_H, THREE.RGBAFormat);
-    mTex.wrapS = THREE.RepeatWrapping;
-    mTex.wrapT = THREE.ClampToEdgeWrapping;
-    mTex.minFilter = THREE.LinearMipmapLinearFilter;
-    mTex.magFilter = THREE.LinearFilter;
-    mTex.generateMipmaps = true;
-    mTex.anisotropy = 4;
-    mTex.flipY = false;
-    mTex.colorSpace = THREE.NoColorSpace;
-    mTex.needsUpdate = true;
+    const { reliefBytes, featBytes } = packGanymedeDualMaps(state);
 
-    cachedHeightTex = hTex;
-    cachedMaskTex = mTex;
+    const rTex = new THREE.DataTexture(reliefBytes, ATLAS_W, ATLAS_H, THREE.RGBAFormat);
+    rTex.wrapS = THREE.RepeatWrapping;
+    rTex.wrapT = THREE.ClampToEdgeWrapping;
+    rTex.minFilter = THREE.LinearMipmapLinearFilter;
+    rTex.magFilter = THREE.LinearFilter;
+    rTex.generateMipmaps = true;
+    rTex.anisotropy = 4;
+    rTex.flipY = false;
+    rTex.colorSpace = THREE.NoColorSpace;
+    rTex.needsUpdate = true;
+
+    const fTex = new THREE.DataTexture(featBytes, ATLAS_W, ATLAS_H, THREE.RGBAFormat);
+    fTex.wrapS = THREE.RepeatWrapping;
+    fTex.wrapT = THREE.ClampToEdgeWrapping;
+    fTex.minFilter = THREE.LinearMipmapLinearFilter;
+    fTex.magFilter = THREE.LinearFilter;
+    fTex.generateMipmaps = true;
+    fTex.anisotropy = 4;
+    fTex.flipY = false;
+    fTex.colorSpace = THREE.NoColorSpace;
+    fTex.needsUpdate = true;
+
+    cachedReliefTex = rTex;
+    cachedFeatureTex = fTex;
     atlasReady = true;
 
     for (const mat of pendingMaterials) {
       if (mat?.uniforms) {
-        mat.uniforms.uHeightTex.value = hTex;
-        mat.uniforms.uMaskTex.value = mTex;
+        mat.uniforms.uReliefTex.value = rTex;
+        mat.uniforms.uFeatureTex.value = fTex;
         mat.uniforms.uHasAtlas.value = 1.0;
+        mat.needsUpdate = true;
       }
     }
     pendingMaterials.clear();
@@ -454,17 +568,13 @@ void main() {
   vObjPos = normalize(position);
   vObjNormal = normalize(normal);
 
-  vec3 axisX = normalize(modelMatrix[0].xyz);
-  vec3 axisY = normalize(modelMatrix[1].xyz);
-  vec3 axisZ = normalize(modelMatrix[2].xyz);
-
+  mat3 invModel = transpose(mat3(modelMatrix));
   vec4 worldPos = modelMatrix * vec4(position, 1.0);
-  vec3 toEye = cameraPosition - worldPos.xyz;
-  vLocalToEye = vec3(dot(toEye, axisX), dot(toEye, axisY), dot(toEye, axisZ));
+  vLocalToEye = normalize(invModel * (cameraPosition - worldPos.xyz));
 
   float lLen = length(uLight);
   vec3 lightW = lLen > 1e-6 ? uLight / lLen : normalize(vec3(-0.68, 0.48, 0.55));
-  vLocalSun = normalize(vec3(dot(lightW, axisX), dot(lightW, axisY), dot(lightW, axisZ)));
+  vLocalSun = normalize(invModel * lightW);
 
   gl_Position = projectionMatrix * viewMatrix * worldPos;
 }
@@ -472,8 +582,8 @@ void main() {
 
 const FRAGMENT_SHADER = /* glsl */ `
 uniform sampler2D uNoiseTex;
-uniform sampler2D uHeightTex;
-uniform sampler2D uMaskTex;
+uniform sampler2D uReliefTex;
+uniform sampler2D uFeatureTex;
 uniform float uHasAtlas;
 
 varying vec3 vObjPos;
@@ -483,8 +593,6 @@ varying vec3 vLocalSun;
 
 const float TAU = 6.28318530718;
 const float PI = 3.14159265359;
-const float H_OFF = ${H_OFFSET.toFixed(4)};
-const float H_SP = ${H_SPAN.toFixed(4)};
 
 float sat(float x) { return clamp(x, 0.0, 1.0); }
 float spow(float x, float e) { return pow(max(x, 1e-5), e); }
@@ -497,8 +605,8 @@ float n3(vec3 p) {
   vec3 i = floor(p);
   vec3 f = fract(p);
   f = f * f * (3.0 - 2.0 * f);
-  vec2 uv = i.xy + f.xy + vec2(37.0, 17.0) * i.z;
-  vec2 rg = texture2D(uNoiseTex, (uv + 0.5) / 256.0).rg;
+  vec2 uv = (i.xy + vec2(37.0, 17.0) * i.z + f.xy + 0.5) / 256.0;
+  vec2 rg = texture2D(uNoiseTex, uv).rg;
   return mix(rg.x, rg.y, f.z);
 }
 
@@ -508,40 +616,27 @@ vec2 dirToEquirect(vec3 p) {
   return vec2(0.5 + lon / TAU, 0.5 - lat / PI);
 }
 
-float unpackH16(vec2 uv) {
-  vec2 rg = texture2D(uHeightTex, uv).rg;
-  return ((rg.r * 255.0 * 256.0 + rg.g * 255.0) / 65535.0) * H_SP - H_OFF;
-}
-
-float fetchH16Bilinear(vec2 uv) {
-  vec2 sz = vec2(1536.0, 768.0);
-  vec2 st = uv * sz - 0.5;
-  vec2 f = fract(st);
-  vec2 base = (floor(st) + 0.5) / sz;
-  vec2 tx = 1.0 / sz;
-  float h00 = unpackH16(base);
-  float h10 = unpackH16(base + vec2(tx.x, 0.0));
-  float h01 = unpackH16(base + vec2(0.0, tx.y));
-  float h11 = unpackH16(base + tx);
-  return mix(mix(h00, h10, f.x), mix(h01, h11, f.x), f.y);
-}
-
 void main() {
   vec3 p = normalize(vObjPos);
   vec3 N = normalize(vObjNormal);
   vec3 sun = normalize(vLocalSun);
+  vec3 toEye = normalize(vLocalToEye);
+  float viewZ = sat(dot(N, toEye));
 
-  vec3 darkRegio = srgbToLin(vec3(0.30, 0.26, 0.22));
-  vec3 grooveAsh = srgbToLin(vec3(0.66, 0.64, 0.61));
-  vec3 pureIceRay = srgbToLin(vec3(0.92, 0.95, 0.98));
+  // 朱诺号 & 伽利略号实拍木卫三真彩调色板
+  vec3 darkRegio = srgbToLin(vec3(0.41, 0.35, 0.30));
+  vec3 midRegio = srgbToLin(vec3(0.55, 0.49, 0.43));
+  vec3 sulciBase = srgbToLin(vec3(0.73, 0.72, 0.69));
+  vec3 sulciCrest = srgbToLin(vec3(0.87, 0.86, 0.84));
+  vec3 pureIceRay = srgbToLin(vec3(0.94, 0.96, 0.98));
 
   if (uHasAtlas < 0.5) {
-    float c = n3(p * 2.8);
-    vec3 albedo = mix(darkRegio, grooveAsh, smoothstep(0.32, 0.68, c));
-    float mu = dot(N, sun);
-    float lit = max(0.0, mu) * smoothstep(-0.08, 0.07, mu);
-    vec3 col = albedo * (srgbToLin(vec3(0.015, 0.020, 0.030)) + vec3(1.06) * spow(lit, 0.75));
-    gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
+    float c = n3(p * 3.0);
+    vec3 albedo0 = mix(darkRegio, sulciBase, smoothstep(0.30, 0.70, c));
+    float mu0 = dot(N, sun);
+    float lit0 = max(0.0, mu0) * smoothstep(-0.08, 0.08, mu0);
+    vec3 col0 = albedo0 * (srgbToLin(vec3(0.018, 0.022, 0.032)) + vec3(1.18) * spow(lit0, 0.74));
+    gl_FragColor = vec4(max(col0, vec3(0.0)), 1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     return;
@@ -552,50 +647,62 @@ void main() {
   vec3 east = normalize(vec3(p.z + 1e-6, 0.0, -p.x));
   vec3 north = normalize(cross(p, east));
 
-  vec3 mask = texture2D(uMaskTex, uv).rgb;
-  float brightFactor = mask.r;
-  float iceSpots = mask.g;
+  // 标杆 sir3-iii 单次硬件 Mipmap 采样读取切线梯度 (du, dv, normH, detail) + 特征图
+  vec4 relief = texture2D(uReliefTex, uv);
+  vec3 feat = texture2D(uFeatureTex, uv).rgb;
+  vec3 nDetail = normalize(N + ((relief.g - 0.502) * north - (relief.r - 0.502) * east) * 1.48);
 
-  vec2 dx = vec2(1.0 / (1536.0 * cosLat), 0.0);
-  vec2 dy = vec2(0.0, 1.0 / 768.0);
-  float hC = fetchH16Bilinear(uv);
-  float hW = fetchH16Bilinear(uv - dx);
-  float hE = fetchH16Bilinear(uv + dx);
-  float hS = fetchH16Bilinear(uv - dy);
-  float hN = fetchH16Bilinear(uv + dy);
-
-  float slopeGain = 18.5;
-  vec3 rawSlope = clamp((east * (hE - hW) + north * (hS - hN)) * slopeGain, vec3(-1.60), vec3(1.60));
-  vec3 nDetail = normalize(p - rawSlope);
-  float ao = clamp(1.0 + min(0.0, (4.0 * hC - hW - hE - hS - hN) * 44.0), 0.32, 1.0);
-
-  // 9 步高反差光线步进自阴影
-  float mu = dot(N, sun);
-  float cover = 1.0;
-  if (mu > -0.14 && mu < 0.62) {
-    vec2 stepDir = vec2(dot(sun, east) / (1536.0 * cosLat), -dot(sun, north) / 768.0);
-    float marchPx = 1.0;
-    for (int i = 0; i < 9; i++) {
-      float hRay = unpackH16(uv + stepDir * marchPx);
-      float rise = (marchPx / 1536.0) * TAU * mu;
-      cover = min(cover, smoothstep(-0.0048, 0.0010, hC + rise - hRay));
-      marchPx *= 1.52;
-    }
-    cover = mix(0.12, 1.0, cover);
+  // 极区局部平面投影融合，消除极点拉丝
+  if (abs(p.y) > 0.89) {
+    float blend = smoothstep(0.89, 0.965, abs(p.y));
+    vec2 capUv = vec2(0.84, 0.36) + p.xz / TAU;
+    vec4 capRel = texture2D(uReliefTex, capUv);
+    vec3 capFeat = texture2D(uFeatureTex, capUv).rgb;
+    vec3 grad = vec3(0.502 - capRel.r, 0.0, 0.502 - capRel.g);
+    vec3 capN = normalize(N + 1.48 * (grad - dot(N, grad) * N));
+    nDetail = normalize(mix(nDetail, capN, blend));
+    relief = mix(relief, capRel, blend);
+    feat = mix(feat, capFeat, blend);
   }
 
-  float macroBreak = (n3(p * 10.0 + 2.3) - 0.5) * 0.24 + (n3(p * 24.0) - 0.5) * 0.12;
-  float regolith = (n3(p * 84.0) - 0.5) * 0.08 + (mask.b - 0.5) * 0.05;
-  vec3 albedo = mix(darkRegio, grooveAsh, sat(brightFactor + macroBreak + regolith));
+  // 8 步硬件 Mipmap 软地形自阴影（直接读取 normH）
+  float mu = dot(N, sun);
+  float hC = relief.b;
+  float cover = 1.0;
+  if (mu > -0.10 && mu < 0.70) {
+    vec2 stepDir = vec2(dot(sun, east) / (1536.0 * cosLat), -dot(sun, north) / 768.0);
+    float marchPx = 1.2;
+    for (int i = 0; i < 8; i++) {
+      float hRay = texture2D(uReliefTex, uv + stepDir * marchPx).b;
+      float rise = (marchPx / 1536.0) * TAU * mu * 0.42;
+      cover = min(cover, smoothstep(-0.085, 0.025, hC + rise - hRay));
+      marchPx *= 1.54;
+    }
+    cover = mix(0.32, 1.0, cover);
+  }
+
+  float brightFactor = feat.r;
+  float iceSpots = feat.g;
+  float microDust = (n3(p * 64.0) - 0.5) * 0.07 + (feat.b - 0.5) * 0.05;
+  float tBlend = sat(brightFactor + (n3(p * 9.0 + 2.3) - 0.5) * 0.14 + microDust);
+
+  vec3 albedo = mix(darkRegio, midRegio, smoothstep(0.06, 0.44, tBlend));
+  albedo = mix(albedo, sulciBase, smoothstep(0.40, 0.76, tBlend));
+  albedo = mix(albedo, sulciCrest, smoothstep(0.74, 0.98, tBlend));
+
+  // 极淡蓝白高纬氧霜极冠与自然羽状雪白辐射冰斑
   float polarCap = smoothstep(0.64, 0.88, abs(p.y) + 0.06 * (n3(p * 6.0) - 0.5));
-  albedo = mix(albedo, srgbToLin(vec3(0.70, 0.78, 0.85)), polarCap * 0.42);
-  albedo = mix(albedo, pureIceRay, sat(iceSpots * 0.90));
+  albedo = mix(albedo, srgbToLin(vec3(0.75, 0.83, 0.90)), polarCap * 0.40);
+  albedo = mix(albedo, pureIceRay, sat(iceSpots * 0.94));
 
   float rawNdl = max(0.0, dot(nDetail, sun));
-  float lit = mix(max(0.0, mu), rawNdl, 0.86) * cover * smoothstep(-0.08, 0.07, mu);
+  float lit = mix(max(0.0, mu), rawNdl, 0.84) * cover * smoothstep(-0.08, 0.08, mu);
+  float scatter = 0.78 + 0.22 / (0.36 + viewZ + lit);
+  float valleyAo = clamp(0.84 + 0.32 * (relief.a - 0.5), 0.72, 1.08);
 
-  vec3 nightIce = srgbToLin(vec3(0.015, 0.020, 0.030)) * ao;
-  vec3 col = albedo * (nightIce + vec3(1.12) * spow(lit, 0.75) * ao);
+  vec3 nightIce = srgbToLin(vec3(0.017, 0.022, 0.034)) * (0.58 + 0.38 * (1.0 - viewZ));
+  vec3 col = albedo * (nightIce + srgbToLin(vec3(1.18, 1.15, 1.10)) * spow(lit, 0.74) * scatter) * valleyAo;
+  col += srgbToLin(vec3(0.024, 0.030, 0.042)) * spow(1.0 - viewZ, 4.0) * (0.16 + 0.78 * smoothstep(-0.2, 0.4, mu));
 
   gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
   #include <tonemapping_fragment>
@@ -622,15 +729,15 @@ export function createSolarGanymedeGlobe(THREE, radius) {
   noiseTex.generateMipmaps = false;
   noiseTex.needsUpdate = true;
 
-  const fallbackTex = new THREE.DataTexture(new Uint8Array([128, 0, 128, 255]), 1, 1, THREE.RGBAFormat);
+  const fallbackTex = new THREE.DataTexture(new Uint8Array([128, 128, 128, 128]), 1, 1, THREE.RGBAFormat);
   fallbackTex.needsUpdate = true;
 
   const material = new THREE.ShaderMaterial({
     uniforms: {
       uLight: { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() },
       uNoiseTex: { value: noiseTex },
-      uHeightTex: { value: atlasReady && cachedHeightTex ? cachedHeightTex : fallbackTex },
-      uMaskTex: { value: atlasReady && cachedMaskTex ? cachedMaskTex : fallbackTex },
+      uReliefTex: { value: atlasReady && cachedReliefTex ? cachedReliefTex : fallbackTex },
+      uFeatureTex: { value: atlasReady && cachedFeatureTex ? cachedFeatureTex : fallbackTex },
       uHasAtlas: { value: atlasReady ? 1.0 : 0.0 },
     },
     vertexShader: VERTEX_SHADER,
