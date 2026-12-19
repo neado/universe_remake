@@ -32,13 +32,16 @@ try{
  if(mode==='timing'){
   const entries=[],toggles=[],gOpen=[],intervals=[],counts=[],hardware=await p.evaluate(()=>{const gl=document.querySelector('#explore-canvas').getContext('webgl2');const ext=gl?.getExtension('WEBGL_debug_renderer_info');return ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL);});
   // Measure from the trusted DOM input event through two animation frames.
-  await p.evaluate(()=>{window.btLog=[];const add=(kind)=>{const t=performance.now();requestAnimationFrame(()=>requestAnimationFrame(()=>window.btLog.push({kind,ms:performance.now()-t})));};
+  const watchInput=()=>p.evaluate(()=>{window.btLog=[];const add=(kind)=>{const t=performance.now();requestAnimationFrame(()=>requestAnimationFrame(()=>window.btLog.push({kind,ms:performance.now()-t})));};
    window.addEventListener('click',e=>{if(e.target.closest('button[data-body-id="bet-comet"]'))add('entry');
     if(e.target.closest('[data-native-flight-action="compare"]'))add('toggle');},true);
    window.addEventListener('keydown',e=>{if(e.code==='KeyG'&&window.__ATLAS_EXPLORE__.getStatus().activeDiveActive)add('g')},true);});
   const getMetric=async(kind,fn)=>{const n=await p.evaluate(()=>window.btLog.length);await fn();await p.waitForFunction(({kind,n})=>window.btLog.slice(n).some(x=>x.kind===kind),{kind,n},{timeout:45000,polling:60});return p.evaluate(({kind,n})=>window.btLog.slice(n).find(x=>x.kind===kind).ms,{kind,n});};
   for(let i=0;i<3;i++){
-   const item=await openEntry();entries.push(await getMetric('entry',()=>item.click()));await ui('launch').waitFor();assert((await snap()).readout?.geometryMounted);
+   // Start each entry from a fresh page and the same visible catalog; this
+   // avoids a race between Escape handoff and a recovering HUD on software GL.
+   if(i){await p.reload({waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__ATLAS_EXPLORE__&&document.querySelector('#atlas-boot-veil')?.classList.contains('is-done'),null,{timeout:120000,polling:200});}
+   await watchInput();const item=await openEntry();entries.push(await getMetric('entry',()=>item.click()));await ui('launch').waitFor();assert((await snap()).readout?.geometryMounted);
    const dts=await p.evaluate(async()=>{const vals=[];let prior=await new Promise(requestAnimationFrame);for(let i=0;i<22;i++){const v=await new Promise(requestAnimationFrame);vals.push(v-prior);prior=v;}return vals;});intervals.push(...dts);
    gOpen.push(await getMetric('g',()=>p.keyboard.press('g')));await ui('compare').waitFor();await ui('hold').click();
    for(let j=0;j<4;j++){const b=await snap(),g0=await p.evaluate(()=>({...window.btGL}));toggles.push(await getMetric('toggle',()=>ui('compare').click()));const a=await snap(),g1=await p.evaluate(()=>({...window.btGL}));counts.push(Object.fromEntries(Object.keys(g1).map(k=>[k,g1[k]-g0[k]])));assert.notEqual(b.readout.mode,a.readout.mode);}
