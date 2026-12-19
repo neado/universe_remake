@@ -1,0 +1,705 @@
+{
+  "development": "9e32b812964a3b8d38116d8afdf562ca7f028f4cf2fa535bd7a11ce650f96519",
+  "atlasSha256": "6280c2c411bfb49ca58f8bf9cf9646511e6a28dbf771deac36421c214cd14bca",
+  "exploreSha256": "3a6443d291b10e264fe226fd852ba4d4cf751c3a57427a458913ef36f95f7d9f",
+  "replay": {
+    "id": "vela-icegiant",
+    "sys": "vela-pulsar",
+    "returnVisit": {
+      "route": "deep-approach:vela-icegiant",
+      "mode": "0",
+      "phase": "0.86727",
+      "active": "explore-canvas",
+      "camera": null,
+      "measured": {
+        "mode": 0,
+        "ridges": 8,
+        "vertices": 10088,
+        "cloudReliefRatio": 0.03496,
+        "strength": 1,
+        "physicalLayer": true,
+        "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+      },
+      "status": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+    },
+    "defaultOnArrival": {
+      "route": "deep-approach:vela-icegiant",
+      "mode": "0",
+      "active": "explore-canvas",
+      "camera": null,
+      "measured": {
+        "mode": 0,
+        "ridges": 8,
+        "vertices": 10088,
+        "cloudReliefRatio": 0.03496,
+        "strength": 1,
+        "physicalLayer": true,
+        "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+      },
+      "status": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+    },
+    "productSHA": "3a6443d291b10e264fe226fd852ba4d4cf751c3a57427a458913ef36f95f7d9f",
+    "entry": {
+      "route": "deep-approach:vela-icegiant",
+      "mode": "0",
+      "active": "compare",
+      "camera": null,
+      "measured": {
+        "mode": 0,
+        "ridges": 8,
+        "vertices": 10088,
+        "cloudReliefRatio": 0.03496,
+        "strength": 1,
+        "physicalLayer": true,
+        "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+      },
+      "status": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+    },
+    "frames": [
+      {
+        "phase": 8,
+        "before": {
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "phase": "0.08000",
+          "active": "scrub",
+          "camera": [
+            1028.397214,
+            50.852359,
+            -2522.220433,
+            -0.160046,
+            -0.428616,
+            -0.079911,
+            0.8856,
+            40
+          ],
+          "measured": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "status": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+        },
+        "after": {
+          "route": "deep-approach:vela-icegiant",
+          "mode": "1",
+          "phase": "0.08000",
+          "active": "compare",
+          "camera": [
+            1028.397214,
+            50.852359,
+            -2522.220433,
+            -0.160046,
+            -0.428616,
+            -0.079911,
+            0.8856,
+            40
+          ],
+          "measured": {
+            "mode": 1,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.00524,
+            "strength": 0.15,
+            "physicalLayer": true,
+            "label": "低凝结态 · 伴云下沉，暗涡保留"
+          },
+          "status": "低凝结态 · 伴云下沉，暗涡保留"
+        },
+        "restore": {
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "phase": "0.08000",
+          "active": "compare",
+          "camera": [
+            1028.397214,
+            50.852359,
+            -2522.220433,
+            -0.160046,
+            -0.428616,
+            -0.079911,
+            0.8856,
+            40
+          ],
+          "measured": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "status": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+        },
+        "pathA": "8-a.png",
+        "pathB": "8-b.png",
+        "control": "8-restored.png",
+        "flightA": {
+          "position": [
+            1040.8124057874147,
+            41.136927185084986,
+            -2536.7948424749156
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "flightB": {
+          "position": [
+            1040.8124057874147,
+            41.136927185084986,
+            -2536.7948424749156
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "phase": 32,
+        "before": {
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "phase": "0.32000",
+          "active": "scrub",
+          "camera": [
+            1065.305302,
+            44.478942,
+            -2535.242212,
+            -0.227316,
+            -0.393683,
+            -0.103322,
+            0.884684,
+            40
+          ],
+          "measured": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "status": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+        },
+        "after": {
+          "route": "deep-approach:vela-icegiant",
+          "mode": "1",
+          "phase": "0.32000",
+          "active": "compare",
+          "camera": [
+            1065.305302,
+            44.478942,
+            -2535.242212,
+            -0.227316,
+            -0.393683,
+            -0.103322,
+            0.884684,
+            40
+          ],
+          "measured": {
+            "mode": 1,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.00524,
+            "strength": 0.15,
+            "physicalLayer": true,
+            "label": "低凝结态 · 伴云下沉，暗涡保留"
+          },
+          "status": "低凝结态 · 伴云下沉，暗涡保留"
+        },
+        "restore": {
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "phase": "0.32000",
+          "active": "compare",
+          "camera": [
+            1065.305302,
+            44.478942,
+            -2535.242212,
+            -0.227316,
+            -0.393683,
+            -0.103322,
+            0.884684,
+            40
+          ],
+          "measured": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "status": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+        },
+        "pathA": "32-a.png",
+        "pathB": "32-b.png",
+        "control": "32-restored.png",
+        "flightA": {
+          "position": [
+            1071.840268867083,
+            34.92525131794651,
+            -2546.1445993693765
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "flightB": {
+          "position": [
+            1071.840268867083,
+            34.92525131794651,
+            -2546.1445993693765
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "phase": 59,
+        "before": {
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "phase": "0.59000",
+          "active": "scrub",
+          "camera": [
+            1086.175047,
+            37.994409,
+            -2540.723033,
+            -0.316206,
+            -0.296593,
+            -0.106014,
+            0.894878,
+            40
+          ],
+          "measured": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "status": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+        },
+        "after": {
+          "route": "deep-approach:vela-icegiant",
+          "mode": "1",
+          "phase": "0.59000",
+          "active": "compare",
+          "camera": [
+            1086.175047,
+            37.994409,
+            -2540.723033,
+            -0.316206,
+            -0.296593,
+            -0.106014,
+            0.894878,
+            40
+          ],
+          "measured": {
+            "mode": 1,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.00524,
+            "strength": 0.15,
+            "physicalLayer": true,
+            "label": "低凝结态 · 伴云下沉，暗涡保留"
+          },
+          "status": "低凝结态 · 伴云下沉，暗涡保留"
+        },
+        "restore": {
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "phase": "0.59000",
+          "active": "compare",
+          "camera": [
+            1086.175047,
+            37.994409,
+            -2540.723033,
+            -0.316206,
+            -0.296593,
+            -0.106014,
+            0.894878,
+            40
+          ],
+          "measured": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "status": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+        },
+        "pathA": "59-a.png",
+        "pathB": "59-b.png",
+        "control": "59-restored.png",
+        "flightA": {
+          "position": [
+            1086.974531506724,
+            29.674412481351215,
+            -2548.01373802272
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "flightB": {
+          "position": [
+            1086.974531506724,
+            29.674412481351215,
+            -2548.01373802272
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "phase": 86,
+        "before": {
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "phase": "0.86000",
+          "active": "scrub",
+          "camera": [
+            1098.349067,
+            34.822686,
+            -2533.025379,
+            -0.219146,
+            0.008959,
+            0.003862,
+            0.975643,
+            40
+          ],
+          "measured": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "status": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+        },
+        "after": {
+          "route": "deep-approach:vela-icegiant",
+          "mode": "1",
+          "phase": "0.86000",
+          "active": "compare",
+          "camera": [
+            1098.349067,
+            34.822686,
+            -2533.025379,
+            -0.219146,
+            0.008959,
+            0.003862,
+            0.975643,
+            40
+          ],
+          "measured": {
+            "mode": 1,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.00524,
+            "strength": 0.15,
+            "physicalLayer": true,
+            "label": "低凝结态 · 伴云下沉，暗涡保留"
+          },
+          "status": "低凝结态 · 伴云下沉，暗涡保留"
+        },
+        "restore": {
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "phase": "0.86000",
+          "active": "compare",
+          "camera": [
+            1098.349067,
+            34.822686,
+            -2533.025379,
+            -0.219146,
+            0.008959,
+            0.003862,
+            0.975643,
+            40
+          ],
+          "measured": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "status": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+        },
+        "pathA": "86-a.png",
+        "pathB": "86-b.png",
+        "control": "86-restored.png",
+        "flightA": {
+          "position": [
+            1094.5051369697383,
+            27.855461449029193,
+            -2541.8051138116402
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        },
+        "flightB": {
+          "position": [
+            1094.5051369697383,
+            27.855461449029193,
+            -2541.8051138116402
+          ],
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "reset": {
+      "route": "deep-approach:vela-icegiant",
+      "mode": "0",
+      "phase": "0.86000",
+      "active": "compare",
+      "camera": [
+        1098.349067,
+        34.822686,
+        -2533.025379,
+        -0.219146,
+        0.008959,
+        0.003862,
+        0.975643,
+        40
+      ],
+      "measured": {
+        "mode": 0,
+        "ridges": 8,
+        "vertices": 10088,
+        "cloudReliefRatio": 0.03496,
+        "strength": 1,
+        "physicalLayer": true,
+        "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+      },
+      "status": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+    },
+    "flight0": {
+      "sys": "vela-pulsar",
+      "id": "vela-icegiant",
+      "active": true,
+      "flight": {
+        "position": [
+          1094.5051369697383,
+          27.855461449029193,
+          -2541.8051138116402
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cam": "cruise"
+    },
+    "flight1": {
+      "sys": "vela-pulsar",
+      "id": "vela-icegiant",
+      "active": true,
+      "flight": {
+        "position": [
+          1095.6709117458697,
+          27.852732219638263,
+          -2541.0746454076343
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cam": "cruise"
+    },
+    "manual0": {
+      "sys": "vela-pulsar",
+      "id": "vela-icegiant",
+      "active": false,
+      "flight": {
+        "position": [
+          1098.1049968942134,
+          27.86284131953897,
+          -2539.9158126412044
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "cam": "chase"
+    },
+    "manual1": {
+      "sys": "vela-pulsar",
+      "id": null,
+      "active": false,
+      "flight": {
+        "position": [
+          1101.0373974044162,
+          27.560659143801843,
+          -2539.188353178634
+        ],
+        "velocity": [
+          -0.1531741569019576,
+          -2.405358775276633,
+          -5.2181386199730975
+        ]
+      },
+      "cam": "chase"
+    },
+    "manualKey": "w",
+    "autoDisplacement": 1.3757261234011628,
+    "manualDisplacement": 3.036360335871598,
+    "exit": {
+      "route": "",
+      "mode": "",
+      "phase": "0.86727",
+      "active": "explore-canvas",
+      "camera": null,
+      "measured": null,
+      "status": "hidden"
+    },
+    "neighbor": "vela-toxic",
+    "nonTarget": {
+      "route": "",
+      "mode": "",
+      "phase": "0.86727",
+      "active": "",
+      "camera": null,
+      "measured": null,
+      "status": "hidden"
+    },
+    "errors": []
+  },
+  "roi": {
+    "8": {
+      "roi": [
+        760,
+        335,
+        1160,
+        550
+      ],
+      "pixels": 86000,
+      "diff_gt12": 21512,
+      "restore_max": 0,
+      "restore_gt12": 0,
+      "mean_luma": [
+        115.48226861162792,
+        109.26119575581394
+      ],
+      "sha256": {
+        "8-a.png": "61b22a4e26de22856124c9f9ce1f462d9c7a86515de336501da5a992af45804b",
+        "8-b.png": "f753639962cbdd3d336ebe62a92fa987a5fff373f7bdf9f69a21f8ca2f00a3c9",
+        "8-restored.png": "49da4364542f31a3b6820b50b83883e178965ff982408a6fdd00453162dc102e"
+      }
+    },
+    "32": {
+      "roi": [
+        715,
+        310,
+        1190,
+        635
+      ],
+      "pixels": 154375,
+      "diff_gt12": 59935,
+      "restore_max": 0,
+      "restore_gt12": 0,
+      "mean_luma": [
+        115.48097776842106,
+        103.15742292728746
+      ],
+      "sha256": {
+        "32-a.png": "8d08f60451afd48af219b21aa6ab8e3247bc4d9c6764fd44dbe73dc372704861",
+        "32-b.png": "6a8c4373f4ef8a9a6d8498c174c66b377d1c85c7e33f9699feae27bb5f02ebe5",
+        "32-restored.png": "c21b4ba43803dbf8c80289e7624f504c2c89e54f19c47d759e3e5ab869f9b94f"
+      }
+    },
+    "59": {
+      "roi": [
+        610,
+        245,
+        1190,
+        630
+      ],
+      "pixels": 223300,
+      "diff_gt12": 111184,
+      "restore_max": 0,
+      "restore_gt12": 0,
+      "mean_luma": [
+        110.95929402686967,
+        94.05500223197491
+      ],
+      "sha256": {
+        "59-a.png": "b4b29c86fd3e3fbb00351c29322024c70adb40c8f6f2aa74b8808cf41dc0c4b4",
+        "59-b.png": "d29f1c1d0c753ca997cfd1cbe32c65e0394caa8b63c65f6e747401dc003b3e30",
+        "59-restored.png": "efec400adb63583697cc57349b47b09efc48665c6d7c1a7e75ed637a39de6e5c"
+      }
+    },
+    "86": {
+      "roi": [
+        620,
+        230,
+        1190,
+        590
+      ],
+      "pixels": 205200,
+      "diff_gt12": 119508,
+      "restore_max": 0,
+      "restore_gt12": 0,
+      "mean_luma": [
+        118.06762342300193,
+        101.7396356773879
+      ],
+      "sha256": {
+        "86-a.png": "96e566785aa0daf9120eb22bb6c3e7a535c91388cdc4ae546866bce580a97ff6",
+        "86-b.png": "aaddc603cb604c2ab810349f0bdf2aa6bab65bdf7495b8301a32cc4085f5f3b9",
+        "86-restored.png": "c3d23ae13b7399cb6a50be2cb9f1380ab9151b4e48218768c0873926a76e70c0"
+      }
+    }
+  },
+  "publishedFrames": [
+    "59-a.png",
+    "59-b.png",
+    "59-restored.png"
+  ]
+}
