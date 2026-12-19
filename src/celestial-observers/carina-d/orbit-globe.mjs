@@ -237,6 +237,12 @@ const SHARED_GLSL = /* glsl */ `
     return mix(rg.x, rg.y, f.z);
   }
 
+  mat2 rot2(float a) {
+    float c = cos(a);
+    float s = sin(a);
+    return mat2(c, -s, s, c);
+  }
+
   float queryRingDepth(float r) {
     if (r < CD_INNER || r > CD_OUTER) return 0.0;
     float u = (r - CD_INNER) / (CD_OUTER - CD_INNER);
@@ -285,6 +291,34 @@ varying vec3 vLocalSun;
 
 ${SHARED_GLSL}
 
+// 3D 对象空间实时 4 层旋转域翘曲湍流细丝，彻底消除 09 近轨紫蓝云带发糊感
+vec2 evalCarinaFilaments(vec3 n, float eqBand) {
+  float latShear = 0.10 * sin(n.y * 20.0) + 0.044 * sin(n.y * 46.0 + 0.8) + 0.017 * cos(n.y * 88.0);
+  float drift = uWeatherTime * (0.0040 + 0.0030 * exp(-6.0 * n.y * n.y));
+  vec3 p = n;
+  p.xz = rot2(latShear + drift) * p.xz;
+
+  float amp = 0.54;
+  vec3 q = p * vec3(11.0, 40.0, 11.0);
+  for (int k = 0; k < 4; k++) {
+    vec2 w = vec2(n3(q) - 0.5, n3(q + vec3(23.1, 11.7, 37.9)) - 0.5);
+    q.xz = rot2(w.x * 1.46 * amp) * q.xz;
+    q.y += w.y * 2.25 * amp;
+    q = q * 1.93 + vec3(4.9, -2.8, 7.1);
+    amp *= 0.64;
+  }
+
+  float silkA = n3(q * vec3(0.32, 0.72, 0.32)) - 0.5;
+  float silkB = n3(q * vec3(0.62, 1.42, 0.62) + 17.0) - 0.5;
+  float cirrus = n3(p * vec3(18.0, 72.0, 18.0) + vec3(silkA * 2.1, silkB * 2.3, 0.0)) - 0.5;
+  float microWisp = n3(p * vec3(32.0, 128.0, 32.0) - vec3(cirrus * 1.3, 0.0, silkA * 1.2)) - 0.5;
+
+  float ripple = sin(q.y * 0.36 + silkA * 3.1 + cirrus * 1.8);
+  float filament = (silkA * 0.50 + silkB * 0.32 + cirrus * 0.24 + microWisp * 0.12) * (0.72 + 0.28 * eqBand);
+  float ridge = clamp(ripple * 0.42 + 0.54 + cirrus * 0.36, 0.0, 1.0);
+  return vec2(filament, ridge);
+}
+
 void main() {
   vec3 p = normalize(vObjPos);
   vec3 N = normalize(vObjNormal);
@@ -304,39 +338,47 @@ void main() {
 
   float lat = asin(clamp(p.y, -1.0, 1.0));
   float lon = (abs(p.x) + abs(p.z)) > 1e-5 ? atan(p.x, p.z) : 0.0;
-  float drift = uWeatherTime * 0.0025;
+  float drift = uWeatherTime * 0.0020;
   vec2 uv = vec2(0.5 + lon / (2.0 * CD_PI) + drift, 0.5 + lat / CD_PI);
+  float eqBand = exp(-3.2 * p.y * p.y);
 
-  float cloud = 0.5;
+  float macroCloud = 0.5;
   if (uHasCloud > 0.5) {
-    vec3 texCloud = texture2D(uCloudTex, uv).rgb;
-    float microRibbon = (n3(p * 28.0 + vec3(uWeatherTime * 0.015, 0.0, 0.0)) - 0.5) * 0.14;
-    cloud = sat(texCloud.r + microRibbon * texCloud.b);
+    macroCloud = texture2D(uCloudTex, uv).r;
   } else {
     float bands = sin(p.y * 20.0 + 0.45 * p.x + 0.45 * p.z);
-    cloud = sat(0.48 + 0.25 * bands + 0.20 * (n3(p * 6.5) - 0.5));
+    macroCloud = sat(0.48 + 0.25 * bands + 0.20 * (n3(p * 6.5) - 0.5));
   }
 
   float mu = dot(N, sun);
+  vec2 filC = evalCarinaFilaments(p, eqBand);
+  vec3 tanLight = normalize(sun - N * clamp(mu, -0.95, 0.95) + vec3(1e-5));
+  vec2 filSun = evalCarinaFilaments(normalize(p + tanLight * 0.0045), eqBand);
+  float cloudSlopeShadow = clamp(1.0 - (filSun.x - filC.x) * 1.25, 0.78, 1.12);
+
+  float cloud = sat(macroCloud + filC.x * 0.30);
   float sunLit = sat(mu);
   float viewCos = sat(dot(N, toEye));
-  float limb = max(0.0, 1.0 - viewCos) * max(0.04, sunLit) * 0.26;
+  float limb = max(0.0, 1.0 - viewCos) * max(0.02, sunLit) * 0.28;
 
-  // 严格对应 carina-d/render.js L32-36 紫蓝银灰配色与曝光
-  float directExposure = 1.08 * spow(sunLit, 0.72) * (0.18 + 0.82 * ringVis);
-  float exposure = 0.16 + directExposure;
+  // ACES 深邃暗面与高反差银紫云带/深靛暗带配色
+  float directExposure = 1.22 * spow(sunLit, 0.78) * (0.08 + 0.92 * ringVis);
+  float exposure = 0.028 + directExposure;
 
-  vec3 cloudBase = srgbToLin(vec3(
-    (88.0 + 104.0 * cloud) / 255.0,
-    (79.0 + 110.0 * cloud) / 255.0,
-    (137.0 + 106.0 * cloud) / 255.0
-  ));
-  vec3 limbGlow = srgbToLin(vec3(121.0, 120.0, 180.0) / 255.0) * limb;
-  vec3 atmoRim = srgbToLin(vec3(0.14, 0.17, 0.34)) * spow(1.0 - viewCos, 3.2) * (0.15 + 0.85 * smoothstep(-0.35, 0.4, mu));
+  vec3 deepIndigo = srgbToLin(vec3(0.16, 0.14, 0.34));
+  vec3 violetMid = srgbToLin(vec3(0.46, 0.42, 0.72));
+  vec3 silverCirrus = srgbToLin(vec3(0.86, 0.86, 0.98));
+
+  vec3 cloudBase = mix(deepIndigo, violetMid, smoothstep(0.14, 0.56, cloud));
+  cloudBase = mix(cloudBase, silverCirrus, smoothstep(0.56, 0.92, cloud + (filC.y - 0.5) * 0.22));
+  cloudBase *= (0.84 + 0.30 * filC.y) * cloudSlopeShadow;
+
+  vec3 limbGlow = srgbToLin(vec3(121.0, 120.0, 192.0) / 255.0) * limb;
+  vec3 atmoRim = srgbToLin(vec3(0.20, 0.22, 0.48)) * spow(1.0 - viewCos, 3.4) * (0.08 + 0.92 * smoothstep(-0.28, 0.4, mu)) * (0.25 + 0.75 * ringVis);
 
   vec3 col = cloudBase * exposure + limbGlow + atmoRim;
   float polar = smoothstep(0.68, 1.0, abs(lat));
-  col = mix(col, col * srgbToLin(vec3(0.66, 0.72, 0.92)), polar * 0.42);
+  col = mix(col, col * srgbToLin(vec3(0.58, 0.66, 0.94)), polar * 0.48);
 
   gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
   #include <tonemapping_fragment>
@@ -386,13 +428,14 @@ ${SHARED_GLSL}
 void main() {
   vec3 p = vLocalUnitPos;
   float r = length(p.xz);
-  float footprint = fwidth(r);
   if (r < CD_INNER || r > CD_OUTER) discard;
 
   float tau = queryRingDepth(r);
+  float distEst = length(vLocalEye - p);
+  float footprint = clamp(distEst * 0.0018, 0.0005, 0.04);
   float nearAntiAlias = 1.0 - smoothstep(0.004, 0.018, footprint);
   float az = atan(p.z, p.x);
-  float soft = 0.58 + (0.32 * sin(101.0 * r + 0.3 + 0.4 * sin(az * 4.0)) + 0.10 * sin(289.0 * r)) * nearAntiAlias;
+  float soft = 0.56 + (0.34 * sin(108.0 * r + 0.3 + 0.4 * sin(az * 4.0)) + 0.12 * sin(298.0 * r)) * nearAntiAlias;
 
   vec3 viewRay = normalize(vLocalEye - p);
   vec3 sun = normalize(vLocalSun);
@@ -456,9 +499,9 @@ export function createCarinaDOrbitGlobe(THREE, radius) {
   );
   depthTex.wrapS = THREE.ClampToEdgeWrapping;
   depthTex.wrapT = THREE.ClampToEdgeWrapping;
-  depthTex.minFilter = THREE.LinearFilter;
+  depthTex.minFilter = THREE.LinearMipmapLinearFilter;
   depthTex.magFilter = THREE.LinearFilter;
-  depthTex.generateMipmaps = false;
+  depthTex.generateMipmaps = true;
   depthTex.needsUpdate = true;
 
   const fallbackCloudTex = createFallbackCloudTex(THREE);

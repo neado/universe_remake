@@ -14,7 +14,7 @@ const ROUTE_ID = 'atlas-orbit:dyson-ice-outpost';
 const RING_INNER = 1.28;
 const RING_OUTER = 1.92;
 const DEPTH_LIMIT = 1.4;
-const RING_TEX_WIDTH = 2048;
+const RING_TEX_WIDTH = 4096;
 const NOISE_SIZE = 256;
 const ATLAS_WIDTH = 2048;
 const ATLAS_HEIGHT = 1024;
@@ -359,6 +359,12 @@ const SHARED_GLSL = /* glsl */ `
     return f;
   }
 
+  mat2 rot2(float a) {
+    float c = cos(a);
+    float s = sin(a);
+    return mat2(c, -s, s, c);
+  }
+
   float fetchOpticalDepth(float r) {
     if (r < DI_INNER || r > DI_OUTER) return 0.0;
     float u = (r - DI_INNER) / (DI_OUTER - DI_INNER);
@@ -430,6 +436,34 @@ vec3 auroralCurtain(vec3 p, float mu) {
   return c * rays * ripple * (1.0 - smoothstep(-0.4, 0.37, mu) * 0.88);
 }
 
+// 3D 对象空间实时 4 层域翘曲寒冰急流细丝，消除 09 近轨贴脸软糊感
+vec2 evalIceFilaments(vec3 n, float eqBand) {
+  float latShear = 0.105 * sin(n.y * 22.0) + 0.046 * sin(n.y * 50.0 + 0.4) + 0.018 * cos(n.y * 92.0);
+  float drift = uWeatherTime * (0.0044 + 0.0034 * exp(-6.0 * n.y * n.y));
+  vec3 p = n;
+  p.xz = rot2(latShear + drift) * p.xz;
+
+  float amp = 0.54;
+  vec3 q = p * vec3(11.5, 42.0, 11.5);
+  for (int k = 0; k < 4; k++) {
+    vec2 w = vec2(n3(q) - 0.5, n3(q + vec3(27.9, 11.3, 39.7)) - 0.5);
+    q.xz = rot2(w.x * 1.46 * amp) * q.xz;
+    q.y += w.y * 2.25 * amp;
+    q = q * 1.94 + vec3(5.0, -2.9, 7.3);
+    amp *= 0.64;
+  }
+
+  float silkA = n3(q * vec3(0.30, 0.68, 0.30)) - 0.5;
+  float silkB = n3(q * vec3(0.60, 1.40, 0.60) + 17.0) - 0.5;
+  float cirrus = n3(p * vec3(17.0, 70.0, 17.0) + vec3(silkA * 2.0, silkB * 2.2, 0.0)) - 0.5;
+  float microWisp = n3(p * vec3(32.0, 124.0, 32.0) - vec3(cirrus * 1.2, 0.0, silkA * 1.1)) - 0.5;
+
+  float ripple = sin(q.y * 0.36 + silkA * 3.0 + cirrus * 1.6);
+  float filament = (silkA * 0.48 + silkB * 0.30 + cirrus * 0.22 + microWisp * 0.10) * (0.72 + 0.28 * eqBand);
+  float ridge = clamp(ripple * 0.40 + 0.54 + cirrus * 0.34, 0.0, 1.0);
+  return vec2(filament, ridge);
+}
+
 void main() {
   vec3 p = normalize(vObjPos);
   vec3 N = normalize(vObjNormal);
@@ -447,34 +481,47 @@ void main() {
     }
   }
 
-  vec3 tint;
+  float mu = dot(N, sun);
+  float eqBand = exp(-3.2 * p.y * p.y);
+  vec2 filC = evalIceFilaments(p, eqBand);
+  vec3 tanLight = normalize(sun - N * clamp(mu, -0.95, 0.95) + vec3(1e-5));
+  vec2 filSun = evalIceFilaments(normalize(p + tanLight * 0.0045), eqBand);
+  float cloudSlopeShadow = clamp(1.0 - (filSun.x - filC.x) * 1.15, 0.80, 1.10);
+
+  vec3 tintSrgb;
   if (uHasAtlas > 0.5) {
     vec2 uv = dirToEquirect(p);
-    uv.x = fract(uv.x + uWeatherTime * 0.0022);
-    vec4 atlasData = texture2D(uCloudAtlas, uv);
-    tint = srgbToLin(atlasData.rgb);
-    float shimmer = (n3(p * 36.0 + vec3(uWeatherTime * 0.08, 0.0, 0.0)) - 0.5) * 0.045 * (1.0 - smoothstep(0.84, 0.98, abs(p.y)));
-    tint = max(tint + shimmer, vec3(0.01));
+    uv.x = fract(uv.x + uWeatherTime * 0.0020);
+    tintSrgb = texture2D(uCloudAtlas, uv).rgb;
   } else {
     float lat = p.y + 0.08 * (fbm5(p * 4.5 + vec3(uWeatherTime * 0.012, 0.0, 0.0)) - 0.5);
     float bands = 0.46 + 0.142 * sin(lat * 32.0) + 0.131 * cos(lat * 59.0 + 1.0);
-    tint = mix(srgbToLin(vec3(0.067, 0.186, 0.43)), srgbToLin(vec3(0.31, 0.785, 0.89)), smoothstep(0.12, 0.64, bands));
-    tint = mix(tint, srgbToLin(vec3(0.84, 0.944, 0.983)), smoothstep(0.55, 0.91, bands));
+    tintSrgb = mix(vec3(0.045, 0.14, 0.34), vec3(0.28, 0.76, 0.89), smoothstep(0.12, 0.64, bands));
+    tintSrgb = mix(tintSrgb, vec3(0.86, 0.95, 0.99), smoothstep(0.55, 0.91, bands));
   }
 
-  float mu = dot(N, sun);
-  float day = smoothstep(-0.19, 0.38, mu);
-  float direct = day * (0.24 + 0.95 * sqrt(max(mu, 0.0))) * (0.22 + 0.78 * ringVis);
-  vec3 goldSun = srgbToLin(vec3(1.0, 0.79, 0.53));
-  vec3 nightIce = srgbToLin(vec3(0.035, 0.077, 0.17));
+  vec3 deepAbyss = vec3(0.022, 0.088, 0.24);
+  vec3 frostCyan = vec3(0.20, 0.68, 0.88);
+  vec3 crispWhite = vec3(0.94, 0.985, 1.0);
+  float filVal = clamp(0.5 + filC.x * 1.18, 0.0, 1.0);
+  vec3 filHue = mix(deepAbyss, frostCyan, smoothstep(0.18, 0.56, filVal));
+  filHue = mix(filHue, crispWhite, smoothstep(0.56, 0.90, filVal + filC.y * 0.16));
+  tintSrgb = mix(tintSrgb, filHue, 0.24);
+  tintSrgb = clamp(tintSrgb * (0.89 + 0.20 * filC.y) * cloudSlopeShadow, 0.008, 1.0);
+  vec3 tint = srgbToLin(tintSrgb);
 
-  vec3 col = tint * (nightIce + direct * mix(goldSun, vec3(1.0), smoothstep(0.0, 0.46, mu)));
+  float day = smoothstep(-0.14, 0.36, mu);
+  float direct = day * (0.14 + 1.08 * spow(max(mu, 0.0), 0.66)) * (0.09 + 0.91 * ringVis);
+  vec3 goldSun = srgbToLin(vec3(1.0, 0.80, 0.54));
+  vec3 nightIce = srgbToLin(vec3(0.016, 0.036, 0.088));
+
+  vec3 col = tint * (nightIce + direct * mix(goldSun, vec3(1.04), smoothstep(0.0, 0.46, mu)));
   float viewZ = sat(dot(N, toEye));
-  float scattering = spow(1.0 - viewZ, 2.0);
-  col += srgbToLin(vec3(0.046, 0.14, 0.28)) * day * (1.0 - viewZ);
-  col = mix(col, srgbToLin(vec3(0.35, 0.73, 1.0)) * mix(0.28, 1.15, day), 0.52 * scattering);
-  col += srgbToLin(vec3(0.41, 0.94, 1.0)) * (0.22 + 0.65 * day) * exp(-viewZ * 8.5);
-  col += goldSun * bell(mu * 10.0) * 0.18 * day;
+  float scattering = spow(1.0 - viewZ, 2.6);
+  col += srgbToLin(vec3(0.042, 0.14, 0.28)) * day * (1.0 - viewZ);
+  col = mix(col, srgbToLin(vec3(0.32, 0.72, 1.0)) * mix(0.14, 1.12, day), 0.44 * scattering * (0.35 + 0.65 * ringVis));
+  col += srgbToLin(vec3(0.41, 0.94, 1.0)) * (0.12 + 0.72 * day) * exp(-viewZ * 8.8);
+  col += goldSun * bell(mu * 10.0) * 0.16 * day;
   col += auroralCurtain(p, mu);
 
   gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
@@ -524,13 +571,14 @@ ${SHARED_GLSL}
 void main() {
   vec3 p = vLocalUnitPos;
   float r = length(p.xz);
-  float footprint = fwidth(r);
   if (r < DI_INNER || r > DI_OUTER) discard;
 
   float tau = fetchOpticalDepth(r);
+  float distEst = length(vLocalEye - p);
+  float footprint = clamp(distEst * 0.0018, 0.0005, 0.04);
   float aa = 1.0 - smoothstep(0.005, 0.018, footprint);
-  float fleck = (n3(p * 64.0) - 0.5) * aa;
-  tau *= 1.0 + 0.14 * fleck;
+  float fleck = (n3(p * 68.0) - 0.5) * aa;
+  tau *= 1.0 + 0.16 * fleck;
 
   vec3 viewRay = normalize(vLocalEye - p);
   vec3 sun = normalize(vLocalSun);
@@ -585,9 +633,9 @@ export function createDysonIceOutpostOrbitGlobe(THREE, radius) {
   );
   depthTex.wrapS = THREE.ClampToEdgeWrapping;
   depthTex.wrapT = THREE.ClampToEdgeWrapping;
-  depthTex.minFilter = THREE.LinearFilter;
+  depthTex.minFilter = THREE.LinearMipmapLinearFilter;
   depthTex.magFilter = THREE.LinearFilter;
-  depthTex.generateMipmaps = false;
+  depthTex.generateMipmaps = true;
   depthTex.needsUpdate = true;
 
   const fallbackAtlas = new THREE.DataTexture(new Uint8Array([32, 128, 192, 128]), 1, 1, THREE.RGBAFormat);

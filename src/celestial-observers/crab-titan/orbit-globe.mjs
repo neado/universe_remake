@@ -351,6 +351,12 @@ const SHARED_GLSL = /* glsl */ `
     return mix(rg.x, rg.y, f.z);
   }
 
+  mat2 rot2(float a) {
+    float c = cos(a);
+    float s = sin(a);
+    return mat2(c, -s, s, c);
+  }
+
   vec2 queryRingProfile(float r) {
     if (r < CT_INNER || r > CT_OUTER) return vec2(0.0);
     float u = (r - CT_INNER) / (CT_OUTER - CT_INNER);
@@ -400,6 +406,34 @@ varying vec3 vLocalSun;
 
 ${SHARED_GLSL}
 
+// 3D 对象空间实时 4 层域翘曲玫瑰 Hα 湍流丝带，消除 09 近轨贴脸发糊感
+vec2 evalRoseFilaments(vec3 n, float eqBand) {
+  float latShear = 0.11 * sin(n.y * 18.0) + 0.045 * sin(n.y * 44.0 + 0.5) + 0.018 * cos(n.y * 86.0);
+  float drift = uWeatherTime * (0.0040 + 0.0032 * exp(-6.2 * n.y * n.y));
+  vec3 p = n;
+  p.xz = rot2(latShear + drift) * p.xz;
+
+  float amp = 0.54;
+  vec3 q = p * vec3(11.0, 42.0, 11.0);
+  for (int k = 0; k < 4; k++) {
+    vec2 w = vec2(n3(q) - 0.5, n3(q + vec3(31.7, 15.3, 43.1)) - 0.5);
+    q.xz = rot2(w.x * 1.48 * amp) * q.xz;
+    q.y += w.y * 2.25 * amp;
+    q = q * 1.92 + vec3(5.3, -3.0, 7.5);
+    amp *= 0.64;
+  }
+
+  float silkA = n3(q * vec3(0.32, 0.72, 0.32)) - 0.5;
+  float silkB = n3(q * vec3(0.62, 1.44, 0.62) + 19.0) - 0.5;
+  float cirrus = n3(p * vec3(18.0, 74.0, 18.0) + vec3(silkA * 2.1, silkB * 2.3, 0.0)) - 0.5;
+  float microWisp = n3(p * vec3(34.0, 128.0, 34.0) - vec3(cirrus * 1.3, 0.0, silkA * 1.2)) - 0.5;
+
+  float ripple = sin(q.y * 0.38 + silkA * 3.1 + cirrus * 1.8);
+  float filament = (silkA * 0.50 + silkB * 0.32 + cirrus * 0.24 + microWisp * 0.12) * (0.72 + 0.28 * eqBand);
+  float ridge = clamp(ripple * 0.42 + 0.54 + cirrus * 0.36, 0.0, 1.0);
+  return vec2(filament, ridge);
+}
+
 void main() {
   vec3 p = normalize(vObjPos);
   vec3 N = normalize(vObjNormal);
@@ -417,31 +451,46 @@ void main() {
     }
   }
 
+  float mu = dot(N, sun);
+  float eqBand = exp(-3.4 * p.y * p.y);
+  vec2 filC = evalRoseFilaments(p, eqBand);
+  vec3 tanLight = normalize(sun - N * clamp(mu, -0.95, 0.95) + vec3(1e-5));
+  vec2 filSun = evalRoseFilaments(normalize(p + tanLight * 0.0045), eqBand);
+  float cloudSlopeShadow = clamp(1.0 - (filSun.x - filC.x) * 1.25, 0.78, 1.12);
+
   vec3 tintSrgb = vec3(0.75, 0.52, 0.64);
   if (uHasCloud > 0.5) {
     float lat = asin(clamp(p.y, -1.0, 1.0));
     float lon = (abs(p.x) + abs(p.z)) > 1e-5 ? atan(p.x, p.z) : 0.0;
-    vec2 uv = vec2(0.5 + lon / (2.0 * CT_PI) + uWeatherTime * 0.0022, 0.5 + lat / CT_PI);
+    vec2 uv = vec2(0.5 + lon / (2.0 * CT_PI) + uWeatherTime * 0.0020, 0.5 + lat / CT_PI);
     vec4 atlasData = texture2D(uCloudTex, uv);
-    float microSheen = (n3(p * 30.0 + vec3(uWeatherTime * 0.014, 0.0, 0.0)) - 0.5) * 0.08;
-    tintSrgb = max(vec3(0.02), atlasData.rgb + microSheen * atlasData.a);
+    tintSrgb = atlasData.rgb;
   } else {
     float jet = 0.5 + 0.35 * sin(p.y * 22.0);
-    tintSrgb = mix(vec3(0.27, 0.14, 0.22), vec3(0.88, 0.64, 0.75), jet);
+    tintSrgb = mix(vec3(0.24, 0.11, 0.19), vec3(0.88, 0.64, 0.75), jet);
   }
+
+  // 将宏观玫瑰 Hα 图集与实时 3D 丝带耦合，并强化暗紫/珍珠粉反差
+  vec3 plumDark = vec3(0.14, 0.055, 0.115);
+  vec3 roseBand = vec3(0.84, 0.50, 0.66);
+  vec3 pearlWisp = vec3(0.99, 0.88, 0.93);
+  float filVal = clamp(0.5 + filC.x * 1.15, 0.0, 1.0);
+  vec3 filHue = mix(plumDark, roseBand, smoothstep(0.18, 0.56, filVal));
+  filHue = mix(filHue, pearlWisp, smoothstep(0.56, 0.88, filVal + filC.y * 0.16));
+  tintSrgb = mix(tintSrgb, filHue, 0.28);
+  tintSrgb = clamp(tintSrgb * (0.88 + 0.22 * filC.y) * cloudSlopeShadow, 0.008, 1.0);
   vec3 tint = srgbToLin(tintSrgb);
 
   float limb = sat(dot(N, toEye));
-  float mu = dot(N, sun);
   float scattered = spow(1.0 - limb, 3.2);
-  float diffuse = spow(max(mu, 0.0), 0.55) * (0.68 + 0.32 * spow(limb, 0.38));
+  float diffuse = spow(max(mu, 0.0), 0.68) * (0.72 + 0.28 * spow(limb, 0.38));
 
-  vec3 nightTint = srgbToLin(vec3(0.032, 0.044, 0.068));
-  vec3 pulseLight = srgbToLin(vec3(1.05, 1.10, 1.15));
-  vec3 col = tint * (nightTint + pulseLight * diffuse * (0.14 + 0.86 * trans));
-  col += srgbToLin(vec3(0.022, 0.056, 0.072)) * (0.5 + 0.5 * mu);
-  col += srgbToLin(vec3(0.34, 0.72, 0.70)) * scattered * (0.16 + 0.84 * smoothstep(-0.4, 0.42, mu));
-  col += srgbToLin(vec3(0.92, 0.56, 0.72)) * spow(1.0 - limb, 16.0) * smoothstep(-0.22, 0.35, mu);
+  vec3 nightTint = srgbToLin(vec3(0.015, 0.022, 0.036));
+  vec3 pulseLight = srgbToLin(vec3(1.12, 1.15, 1.20));
+  vec3 col = tint * (nightTint + pulseLight * diffuse * (0.07 + 0.93 * trans));
+  col += srgbToLin(vec3(0.014, 0.036, 0.048)) * (0.5 + 0.5 * mu) * (0.15 + 0.85 * smoothstep(-0.3, 0.4, mu));
+  col += srgbToLin(vec3(0.32, 0.76, 0.74)) * scattered * (0.10 + 0.90 * smoothstep(-0.36, 0.42, mu)) * (0.25 + 0.75 * trans);
+  col += srgbToLin(vec3(0.95, 0.58, 0.76)) * spow(1.0 - limb, 16.0) * smoothstep(-0.22, 0.35, mu);
 
   gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
   #include <tonemapping_fragment>
@@ -491,16 +540,17 @@ ${SHARED_GLSL}
 void main() {
   vec3 p = vLocalUnitPos;
   float r = length(p.xz);
-  float footprint = fwidth(r);
   if (r < CT_INNER || r > CT_OUTER) discard;
 
   vec2 profile = queryRingProfile(r);
   float tau = profile.x;
   float ridge = profile.y;
 
-  // 方位角细丝尾迹与环脊起伏
+  // 方位角细丝尾迹与环脊起伏（解析足迹替代 fwidth）
   float az = atan(p.z, p.x);
-  float nearDetail = 1.0 + 0.07 * sin(240.0 * r + 1.8 * sin(az * 6.0)) * (1.0 - smoothstep(0.004, 0.015, footprint));
+  float distEst = length(vLocalEye - p);
+  float footprint = clamp(distEst * 0.0018, 0.0005, 0.04);
+  float nearDetail = 1.0 + 0.08 * sin(260.0 * r + 1.8 * sin(az * 6.0)) * (1.0 - smoothstep(0.004, 0.016, footprint));
   tau *= nearDetail;
 
   vec3 viewRay = normalize(vLocalEye - p);
@@ -571,9 +621,9 @@ export function createCrabTitanOrbitGlobe(THREE, radius) {
   );
   depthTex.wrapS = THREE.ClampToEdgeWrapping;
   depthTex.wrapT = THREE.ClampToEdgeWrapping;
-  depthTex.minFilter = THREE.LinearFilter;
+  depthTex.minFilter = THREE.LinearMipmapLinearFilter;
   depthTex.magFilter = THREE.LinearFilter;
-  depthTex.generateMipmaps = false;
+  depthTex.generateMipmaps = true;
   depthTex.needsUpdate = true;
 
   const fallbackCloudTex = createFallbackCloudTex(THREE);

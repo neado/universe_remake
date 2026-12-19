@@ -177,9 +177,37 @@ mat2 spin2(float a) {
   return mat2(c, s, -s, c);
 }
 
-// 100% 追平 optics.mjs L67-89 3D 无接缝平流喷流云带与琥珀反气旋椭圆涡旋
-vec3 evalClouds(vec3 p) {
+// 100% 追平 optics.mjs L67-89 3D 无接缝平流喷流云带、琥珀反气旋椭圆涡旋与实时 4 层高频卷云丝带
+vec3 evalTurbulentFilaments(vec3 n, float eqBand) {
+  float latShear = 0.095 * sin(n.y * 19.0) + 0.042 * sin(n.y * 47.0 + 0.5) + 0.016 * cos(n.y * 91.0);
+  float drift = uWeatherTime * (0.0042 + 0.0032 * exp(-6.5 * n.y * n.y));
+  vec3 p = n;
+  p.xz = spin2(latShear + drift) * p.xz;
+
+  float amp = 0.52;
+  vec3 q = p * vec3(10.5, 38.0, 10.5);
+  for (int k = 0; k < 4; k++) {
+    vec2 w = vec2(n3(q) - 0.5, n3(q + vec3(29.3, 13.7, 41.1)) - 0.5);
+    q.xz = spin2(w.x * 1.48 * amp) * q.xz;
+    q.y += w.y * 2.15 * amp;
+    q = q * 1.94 + vec3(5.2, -3.1, 7.7);
+    amp *= 0.64;
+  }
+
+  float silkA = n3(q * vec3(0.32, 0.72, 0.32)) - 0.5;
+  float silkB = n3(q * vec3(0.62, 1.45, 0.62) + 19.0) - 0.5;
+  float cirrus = n3(p * vec3(18.0, 72.0, 18.0) + vec3(silkA * 2.2, silkB * 2.4, 0.0)) - 0.5;
+  float microWisp = n3(p * vec3(34.0, 130.0, 34.0) - vec3(cirrus * 1.4, 0.0, silkA * 1.3)) - 0.5;
+
+  float shearRipple = sin(q.y * 0.38 + silkA * 3.2 + cirrus * 1.8);
+  float filament = (silkA * 0.50 + silkB * 0.32 + cirrus * 0.24 + microWisp * 0.12) * (0.72 + 0.28 * eqBand);
+  float ridge = clamp(shearRipple * 0.42 + 0.54 + cirrus * 0.38, 0.0, 1.0);
+  return vec3(filament, ridge, cirrus);
+}
+
+vec3 evalClouds(vec3 p, vec3 sun, float mu) {
   float lat = asin(clamp(p.y, -1.0, 1.0));
+  float eqBand = exp(-3.6 * p.y * p.y);
 
   vec3 vortexCenter = vec3(cos(0.302) * cos(1.48), sin(0.302), cos(0.302) * sin(1.48));
   vec3 upAxis = vec3(0.0, 1.0, 0.0);
@@ -199,28 +227,39 @@ vec3 evalClouds(vec3 p) {
   float b = field3(qCoord * vec3(5.6, 15.0, 5.6) + a * 2.4);
   float c = field3(qCoord * vec3(19.0, 44.0, 19.0) + b * 2.4 + a);
 
-  float w = asin(clamp(pFlow.y, -1.0, 1.0)) + a * 0.043 + b * 0.021 + c * 0.008;
-  float jets = 0.54
-    + 0.18 * sin(w * 25.0 + 1.6 * cos(9.0 * w))
-    + 0.11 * sin(w * 46.0 - 2.0)
-    + 0.07 * sin(122.0 * w + 4.0 * b)
-    + 0.035 * sin(w * 328.0 + 7.0 * a)
-    + 0.15 * (b + c);
+  // 实时 3D 4 层域翘曲丝滑云丝 + 柔和迎风面云脊微阴影
+  vec3 filC = evalTurbulentFilaments(pFlow, eqBand);
+  vec3 tanLight = normalize(sun - p * clamp(mu, -0.95, 0.95) + vec3(1e-5));
+  vec3 filSun = evalTurbulentFilaments(normalize(pFlow + tanLight * 0.0045), eqBand);
+  float cloudSlopeShadow = clamp(1.0 - (filSun.x - filC.x) * 1.25, 0.78, 1.12);
 
-  // 严格采用 optics.mjs L81-88 原装色板并转线性空间
-  vec3 deepAmber = srgbToLin(vec3(0.49, 0.269, 0.155));
-  vec3 creamBelt = srgbToLin(vec3(1.05, 0.922, 0.74));
-  vec3 gold = mix(deepAmber, creamBelt, smoothstep(0.07, 0.91, jets));
-  gold = mix(gold, srgbToLin(vec3(0.98, 0.835, 0.58)), 0.34 * exp(-sq(w * 6.0)));
-  gold += srgbToLin(vec3(0.17, 0.19, 0.21)) * (0.92 * c + 0.52 * b + 0.32 * a);
+  float w = asin(clamp(pFlow.y, -1.0, 1.0)) + a * 0.043 + b * 0.021 + c * 0.008 + filC.x * 0.009;
+  float jets = 0.52
+    + 0.21 * sin(w * 25.0 + 1.6 * cos(9.0 * w))
+    + 0.13 * sin(w * 46.0 - 2.0)
+    + 0.08 * sin(122.0 * w + 4.0 * b)
+    + 0.045 * sin(w * 328.0 + 7.0 * a)
+    + 0.16 * (b + c)
+    + 0.24 * filC.x;
 
-  float rim = exp(-sq((vRad - 0.104 - 0.018 * c) / 0.027)) * smoothstep(0.42, 0.82, dot(p, vortexCenter));
-  gold = mix(gold, srgbToLin(vec3(0.66, 0.292, 0.137)) + 0.22 * b, 0.7 * vStrength);
-  gold += srgbToLin(vec3(0.125, 0.136, 0.145)) * rim;
+  // 严格采用 optics.mjs L81-88 原装色板并强化 ACES 琥珀/象牙白反差
+  vec3 deepAmber = srgbToLin(vec3(0.32, 0.155, 0.080));
+  vec3 creamBelt = srgbToLin(vec3(1.06, 0.94, 0.76));
+  vec3 gold = mix(deepAmber, creamBelt, smoothstep(0.09, 0.88, jets + (filC.y - 0.5) * 0.22));
+  gold = mix(gold, srgbToLin(vec3(0.96, 0.80, 0.52)), 0.32 * exp(-sq(w * 6.0)));
+  gold += srgbToLin(vec3(0.18, 0.19, 0.20)) * (0.95 * c + 0.50 * b + 0.30 * a + 0.55 * filC.z);
+
+  // 高空冷奶油卷云亮脊细丝
+  float ivoryStreak = smoothstep(0.58, 0.92, filC.y + filC.x * 0.65);
+  gold = mix(gold, srgbToLin(vec3(1.02, 0.96, 0.86)), ivoryStreak * 0.28 * (0.55 + 0.45 * eqBand));
+
+  float rim = exp(-sq((vRad - 0.104 - 0.018 * c) / 0.025)) * smoothstep(0.42, 0.82, dot(p, vortexCenter));
+  gold = mix(gold, srgbToLin(vec3(0.58, 0.22, 0.095)) + 0.20 * b + 0.14 * filC.x, 0.74 * vStrength);
+  gold += srgbToLin(vec3(0.16, 0.15, 0.14)) * rim;
 
   float polar = smoothstep(0.62, 1.34, abs(w));
-  vec3 polarCap = srgbToLin(vec3(0.36, 0.51, 0.57)) * (0.49 + jets + 0.25 * c);
-  return mix(gold, polarCap, polar * 0.93);
+  vec3 polarCap = srgbToLin(vec3(0.28, 0.44, 0.52)) * (0.44 + jets * 1.05 + 0.28 * c + 0.22 * filC.x);
+  return mix(gold, polarCap, polar * 0.93) * cloudSlopeShadow;
 }
 
 void main() {
@@ -243,15 +282,15 @@ void main() {
   float limb = max(0.0, dot(N, toEye));
   float mu = dot(N, sun);
   float scattered = spow(1.0 - limb, 3.0);
-  float diffuse = spow(max(mu, 0.0), 0.52) * (0.68 + 0.32 * spow(limb, 0.38));
+  float diffuse = spow(max(mu, 0.0), 0.66) * (0.72 + 0.28 * spow(limb, 0.38));
 
-  vec3 tint = evalClouds(p);
-  vec3 nightTint = srgbToLin(vec3(0.037, 0.043, 0.075));
-  vec3 sunTint = srgbToLin(vec3(1.14, 1.12, 1.09));
-  vec3 col = tint * (nightTint + sunTint * diffuse * (0.13 + 0.87 * trans));
-  col += srgbToLin(vec3(0.024, 0.045, 0.085)) * (0.5 + 0.5 * mu);
-  col += srgbToLin(vec3(0.28, 0.45, 0.64)) * scattered * (0.14 + 0.86 * smoothstep(-0.42, 0.42, mu));
-  col += srgbToLin(vec3(0.93, 0.75, 0.48)) * spow(1.0 - limb, 18.0) * smoothstep(-0.25, 0.35, mu);
+  vec3 tint = evalClouds(p, sun, mu);
+  vec3 nightTint = srgbToLin(vec3(0.016, 0.020, 0.036));
+  vec3 sunTint = srgbToLin(vec3(1.18, 1.14, 1.09));
+  vec3 col = tint * (nightTint + sunTint * diffuse * (0.07 + 0.93 * trans));
+  col += srgbToLin(vec3(0.012, 0.024, 0.048)) * (0.5 + 0.5 * mu) * (0.18 + 0.82 * smoothstep(-0.3, 0.4, mu));
+  col += srgbToLin(vec3(0.28, 0.45, 0.64)) * scattered * (0.10 + 0.90 * smoothstep(-0.42, 0.42, mu)) * (0.25 + 0.75 * trans);
+  col += srgbToLin(vec3(0.95, 0.77, 0.50)) * spow(1.0 - limb, 16.0) * smoothstep(-0.22, 0.35, mu);
 
   gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
   #include <tonemapping_fragment>
@@ -301,11 +340,12 @@ ${SHARED_GLSL}
 void main() {
   vec3 p = vLocalUnitPos;
   float r = length(p.xz);
-  float footprint = fwidth(r);
   if (r < VD_INNER || r > VD_OUTER) discard;
 
   float tau = getOpticalDepth(r);
-  float nearDetail = 1.0 + 0.055 * sin(240.0 * r) * (1.0 - smoothstep(0.003, 0.014, footprint));
+  float distEst = length(vLocalEye - p);
+  float footprint = clamp(distEst * 0.0018, 0.0005, 0.04);
+  float nearDetail = 1.0 + 0.065 * sin(260.0 * r) * (1.0 - smoothstep(0.003, 0.015, footprint));
   tau *= nearDetail;
 
   vec3 viewRay = normalize(vLocalEye - p);
