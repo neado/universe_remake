@@ -521,15 +521,23 @@ uniform vec3 uLight;
 varying vec3 vObjDir;
 varying vec3 vLocalToEye;
 varying vec3 vLocalSun;
+varying vec3 vAxisX;
+varying vec3 vAxisY;
+varying vec3 vAxisZ;
+varying vec3 vEye;
 
 void main() {
   vObjDir = normalize(position);
   vec3 axisX = normalize(modelMatrix[0].xyz);
   vec3 axisY = normalize(modelMatrix[1].xyz);
   vec3 axisZ = normalize(modelMatrix[2].xyz);
+  vAxisX = axisX;
+  vAxisY = axisY;
+  vAxisZ = axisZ;
 
   vec4 worldPos = modelMatrix * vec4(position, 1.0);
   vec3 toEyeW = normalize(cameraPosition - worldPos.xyz);
+  vEye = toEyeW;
   vLocalToEye = vec3(
     dot(toEyeW, axisX),
     dot(toEyeW, axisY),
@@ -548,6 +556,11 @@ void main() {
 `;
 
 const FRAGMENT_SHADER = /* glsl */ `
+varying vec3 vAxisX;
+varying vec3 vAxisY;
+varying vec3 vAxisZ;
+varying vec3 vEye;
+// @atlas-galilean-shader
 uniform sampler2D uNoiseTex;
 uniform sampler2D uReliefTex;
 uniform float uHasRelief;
@@ -652,7 +665,12 @@ void main() {
   vec3 litSrgb = colorSrgb * (sunColor * (diffuse + oppSurge) + saturnGlow);
 
   vec3 finalCol = srgbToLin(max(vec3(0.0), litSrgb)) * 1.02;
-  gl_FragColor = vec4(finalCol, 1.0);
+  vec3 albedo = srgbToLin(colorSrgb);
+  vec3 baseN = normalize(vAxisX * n.x + vAxisY * n.y + vAxisZ * n.z);
+  vec3 nW = normalize(vAxisX * normal.x + vAxisY * normal.y + vAxisZ * normal.z);
+  vec3 color = finalCol;
+  // @atlas-galilean-finish
+  gl_FragColor = vec4(color, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
@@ -665,7 +683,7 @@ export function createSolarMimasGlobe(THREE, radius) {
 
   ensureReliefBaked(THREE);
 
-  const geometry = new THREE.SphereGeometry(radius, 96, 64);
+  const geometry = new THREE.SphereGeometry(radius, 88, 60);
   const noiseTex = buildContinuous3DNoiseTex(THREE);
   const placeholderTex = new THREE.DataTexture(new Uint8Array([128, 128, 180, 128]), 1, 1, THREE.RGBAFormat);
   placeholderTex.needsUpdate = true;

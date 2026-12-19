@@ -563,18 +563,30 @@ varying vec3 vObjPos;
 varying vec3 vObjNormal;
 varying vec3 vLocalToEye;
 varying vec3 vLocalSun;
+varying vec3 vAxisX;
+varying vec3 vAxisY;
+varying vec3 vAxisZ;
+varying vec3 vEye;
 
 void main() {
   vObjPos = normalize(position);
   vObjNormal = normalize(normal);
 
-  mat3 invModel = transpose(mat3(modelMatrix));
+  vec3 axisX = normalize(modelMatrix[0].xyz);
+  vec3 axisY = normalize(modelMatrix[1].xyz);
+  vec3 axisZ = normalize(modelMatrix[2].xyz);
+  vAxisX = axisX;
+  vAxisY = axisY;
+  vAxisZ = axisZ;
+
   vec4 worldPos = modelMatrix * vec4(position, 1.0);
-  vLocalToEye = normalize(invModel * (cameraPosition - worldPos.xyz));
+  vec3 toEye = cameraPosition - worldPos.xyz;
+  vEye = normalize(toEye);
+  vLocalToEye = normalize(vec3(dot(toEye, axisX), dot(toEye, axisY), dot(toEye, axisZ)));
 
   float lLen = length(uLight);
   vec3 lightW = lLen > 1e-6 ? uLight / lLen : normalize(vec3(-0.68, 0.48, 0.55));
-  vLocalSun = normalize(invModel * lightW);
+  vLocalSun = normalize(vec3(dot(lightW, axisX), dot(lightW, axisY), dot(lightW, axisZ)));
 
   gl_Position = projectionMatrix * viewMatrix * worldPos;
 }
@@ -590,6 +602,12 @@ varying vec3 vObjPos;
 varying vec3 vObjNormal;
 varying vec3 vLocalToEye;
 varying vec3 vLocalSun;
+varying vec3 vAxisX;
+varying vec3 vAxisY;
+varying vec3 vAxisZ;
+varying vec3 vEye;
+
+// @atlas-galilean-shader
 
 const float TAU = 6.28318530718;
 const float PI = 3.14159265359;
@@ -652,31 +670,28 @@ void main() {
   vec3 feat = texture2D(uFeatureTex, uv).rgb;
   vec3 nDetail = normalize(N + ((relief.g - 0.502) * north - (relief.r - 0.502) * east) * 1.48);
 
-  // 极区局部平面投影融合，消除极点拉丝
-  if (abs(p.y) > 0.89) {
-    float blend = smoothstep(0.89, 0.965, abs(p.y));
+  // 极区局部平面投影融合（仅在极点 3° 内平滑法线，绝不把中纬度色彩贴到北极近景）
+  if (abs(p.y) > 0.955) {
+    float blend = smoothstep(0.955, 0.992, abs(p.y));
     vec2 capUv = vec2(0.84, 0.36) + p.xz / TAU;
     vec4 capRel = texture2D(uReliefTex, capUv);
-    vec3 capFeat = texture2D(uFeatureTex, capUv).rgb;
     vec3 grad = vec3(0.502 - capRel.r, 0.0, 0.502 - capRel.g);
-    vec3 capN = normalize(N + 1.48 * (grad - dot(N, grad) * N));
+    vec3 capN = normalize(N + 1.38 * (grad - dot(N, grad) * N));
     nDetail = normalize(mix(nDetail, capN, blend));
-    relief = mix(relief, capRel, blend);
-    feat = mix(feat, capFeat, blend);
   }
 
-  // 8 步硬件 Mipmap 软地形自阴影（直接读取 normH）
+  // 8 步紧密连续硬件 Mipmap 软地形自阴影（避免大步长离散重影阶梯）
   float mu = dot(N, sun);
   float hC = relief.b;
   float cover = 1.0;
   if (mu > -0.10 && mu < 0.70) {
     vec2 stepDir = vec2(dot(sun, east) / (1536.0 * cosLat), -dot(sun, north) / 768.0);
-    float marchPx = 1.2;
+    float marchPx = 0.75;
     for (int i = 0; i < 8; i++) {
       float hRay = texture2D(uReliefTex, uv + stepDir * marchPx).b;
       float rise = (marchPx / 1536.0) * TAU * mu * 0.42;
-      cover = min(cover, smoothstep(-0.085, 0.025, hC + rise - hRay));
-      marchPx *= 1.54;
+      cover = min(cover, smoothstep(-0.11, 0.035, hC + rise - hRay));
+      marchPx *= 1.30;
     }
     cover = mix(0.32, 1.0, cover);
   }
@@ -703,8 +718,16 @@ void main() {
   vec3 nightIce = srgbToLin(vec3(0.017, 0.022, 0.034)) * (0.58 + 0.38 * (1.0 - viewZ));
   vec3 col = albedo * (nightIce + srgbToLin(vec3(1.18, 1.15, 1.10)) * spow(lit, 0.74) * scatter) * valleyAo;
   col += srgbToLin(vec3(0.024, 0.030, 0.042)) * spow(1.0 - viewZ, 4.0) * (0.16 + 0.78 * smoothstep(-0.2, 0.4, mu));
+  float bright = brightFactor;
+  float grooves = sat(feat.b * 1.15);
+  float craters = (relief.a - 0.5) * 0.16;
+  // @atlas-galilean-ganymede
+  vec3 baseN = normalize(vAxisX * N.x + vAxisY * N.y + vAxisZ * N.z);
+  vec3 n = normalize(vAxisX * nDetail.x + vAxisY * nDetail.y + vAxisZ * nDetail.z);
+  vec3 color = max(col, vec3(0.0));
+  // @atlas-galilean-finish
 
-  gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
+  gl_FragColor = vec4(color, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
@@ -746,7 +769,7 @@ export function createSolarGanymedeGlobe(THREE, radius) {
 
   scheduleAtlasUpgrade(THREE, material);
 
-  const geometry = new THREE.SphereGeometry(radius, 96, 64);
+  const geometry = new THREE.SphereGeometry(radius, 88, 60);
   geometry.computeBoundingSphere();
 
   const mesh = new THREE.Mesh(geometry, material);

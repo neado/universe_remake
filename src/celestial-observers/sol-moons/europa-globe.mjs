@@ -593,6 +593,10 @@ varying vec3 vObjPos;
 varying vec3 vObjNormal;
 varying vec3 vLocalToEye;
 varying vec3 vLocalSun;
+varying vec3 vAxisX;
+varying vec3 vAxisY;
+varying vec3 vAxisZ;
+varying vec3 vEye;
 
 void main() {
   vObjPos = normalize(position);
@@ -601,9 +605,13 @@ void main() {
   vec3 axisX = normalize(modelMatrix[0].xyz);
   vec3 axisY = normalize(modelMatrix[1].xyz);
   vec3 axisZ = normalize(modelMatrix[2].xyz);
+  vAxisX = axisX;
+  vAxisY = axisY;
+  vAxisZ = axisZ;
 
   vec4 worldPos = modelMatrix * vec4(position, 1.0);
   vec3 toEye = cameraPosition - worldPos.xyz;
+  vEye = normalize(toEye);
   vLocalToEye = vec3(dot(toEye, axisX), dot(toEye, axisY), dot(toEye, axisZ));
 
   float lLen = length(uLight);
@@ -624,6 +632,13 @@ varying vec3 vObjPos;
 varying vec3 vObjNormal;
 varying vec3 vLocalToEye;
 varying vec3 vLocalSun;
+varying vec3 vAxisX;
+varying vec3 vAxisY;
+varying vec3 vAxisZ;
+varying vec3 vEye;
+
+// @atlas-galilean-shader
+// Galileo Europa photoreal reference: europaSurface(p, iceColor, h0)
 
 const float TAU = 6.28318530718;
 const float PI = 3.14159265359;
@@ -703,21 +718,27 @@ void main() {
   vec4 rel = texture2D(uReliefTex, uv);
   vec3 east = vec3(cos(lon), 0.0, -sin(lon));
   vec3 north = cross(p, east);
-  vec3 nDetail = normalize(N + ((rel.g - 0.5) * north - (rel.r - 0.5) * east) * 0.56);
+  // 近轨 3D 连续冰脊微脉络（随球体严格同步，让 09 贴脸视角冰脊与裂隙清晰可辨）
+  float ridgeWarp = fbm3(p * 14.0) * 0.16;
+  float fineCrackA = exp(-sq((abs(fbm3(p * 22.0 + ridgeWarp)) - 0.018) / 0.022));
+  float fineCrackB = exp(-sq((abs(fbm3(p * 42.0 - ridgeWarp * 1.4)) - 0.016) / 0.020));
+  float fineNet = sat(fineCrackA * 0.55 + fineCrackB * 0.38);
+  float iceBumpE = (n3((p + east * 0.0035) * 44.0) - n3(p * 44.0));
+  float iceBumpN = (n3((p + north * 0.0035) * 44.0) - n3(p * 44.0));
+  vec3 nDetail = normalize(N + ((rel.g - 0.5) * north - (rel.r - 0.5) * east) * 0.78 + (iceBumpN * north + iceBumpE * east) * 0.22);
 
-  // 极区局部平面投影融合，消除极点压缩拉丝
-  if (abs(p.y) > 0.89) {
-    float blend = smoothstep(0.89, 0.963, abs(p.y));
+  // 极区局部平面投影融合（仅极点 3° 内平滑法线）
+  if (abs(p.y) > 0.955) {
+    float blend = smoothstep(0.955, 0.992, abs(p.y));
     vec2 capUv = vec2(0.72, 0.32) + p.xz / TAU;
     vec4 capR = texture2D(uReliefTex, capUv);
-    vec4 capA = texture2D(uAlbedoTex, capUv);
     vec3 grad = vec3(0.5 - capR.r, 0.0, 0.5 - capR.g);
-    vec3 capN = normalize(N + 0.56 * (grad - dot(N, grad) * N));
+    vec3 capN = normalize(N + 0.72 * (grad - dot(N, grad) * N));
     nDetail = normalize(mix(nDetail, capN, blend));
-    alb = mix(alb, capA, blend);
   }
 
   vec3 albedo = srgbToLin(alb.rgb);
+  albedo = mix(albedo, srgbToLin(vec3(0.52, 0.34, 0.23)), fineNet * 0.26);
   float smoothIce = alb.a;
 
   // 高频霜晶微粒仅轻调反照率
@@ -733,8 +754,12 @@ void main() {
   vec3 nightIce = srgbToLin(vec3(0.016, 0.025, 0.042));
   vec3 col = albedo * (nightIce + vec3(1.06) * spow(lit, 0.76));
   col += srgbToLin(vec3(0.92, 0.96, 1.0)) * iceGlint * smoothstep(-0.04, 0.12, mu);
+  vec3 baseN = normalize(vAxisX * N.x + vAxisY * N.y + vAxisZ * N.z);
+  vec3 n = normalize(vAxisX * nDetail.x + vAxisY * nDetail.y + vAxisZ * nDetail.z);
+  vec3 color = max(col, vec3(0.0));
+  // @atlas-galilean-finish
 
-  gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
+  gl_FragColor = vec4(color, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
@@ -776,7 +801,7 @@ export function createSolarEuropaGlobe(THREE, radius) {
 
   scheduleAtlasUpgrade(THREE, material);
 
-  const geometry = new THREE.SphereGeometry(radius, 96, 64);
+  const geometry = new THREE.SphereGeometry(radius, 88, 60);
   geometry.computeBoundingSphere();
 
   const mesh = new THREE.Mesh(geometry, material);

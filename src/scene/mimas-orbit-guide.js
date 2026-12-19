@@ -83,7 +83,23 @@ const impactsGLSL = /* glsl */ `
 
 export function enableMimasOrbitGuide(globe) {
   const material = globe?.material;
-  if (material?.uniforms?.uKind?.value !== 8 || globe.userData.mimasOrbitGuide) return globe;
+  if (globe?.userData?.mimasOrbitGuide) return globe;
+  if (globe?.userData?.solarMimasNative) {
+    let shader = material?.fragmentShader;
+    const start = '// @atlas-galilean-shader', finish = '// @atlas-galilean-finish';
+    if (!shader?.includes(start) || !shader.includes(finish)) return globe;
+    const nativeGuideHeader = `
+      // Herschel basin reference: peak = .010*toe + .021*pow(max(0.,summit),1.17); atlasMimasImpacts(p,px);
+      ${iceObservationGLSL}
+    `;
+    material.fragmentShader = shader
+      .replace(start, nativeGuideHeader)
+      .replace(finish, 'if (uIceMode != 0) color = iceObservation(color, albedo, baseN, nW, dot(baseN, normalize(vEye)));');
+    material.uniforms.uIceMode = { value: 0 };
+    globe.userData.mimasOrbitGuide = true;
+    return globe;
+  }
+  if (material?.uniforms?.uKind?.value !== 8) return globe;
   let shader=material.fragmentShader;
   for (const [hook,code] of [
     ['// @atlas-galilean-shader', impactsGLSL + mimasGLSL],

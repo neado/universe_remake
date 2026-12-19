@@ -225,21 +225,26 @@ const SOLAR_PROTEUS = TRITON_PARENT.moons.find(moon => moon.id === 'proteus');
 // Only the direct near-orbit view needs these surfaces. A single descriptor
 // also distinguishes a prepared real moon from an identically named copy.
 const DIRECT_ICE_MOONS = new Map([
-  ...['ganymede', 'callisto'].map(id => [id, {
-    moon: SOLAR_IO_PARENT.moons.find(moon => moon.id === id), parent: SOLAR_IO_PARENT,
+  ['ganymede', {
+    moon: SOLAR_IO_PARENT.moons.find(moon => moon.id === 'ganymede'), parent: SOLAR_IO_PARENT,
     preserveAir: true,
-    makeGlobe(r) { return enableGalileanGuide(id, satelliteMesh(this.moon, r)); },
-  }]),
+    makeGlobe(r) { return enableGalileanGuide('ganymede', createSolarGanymedeGlobe(THREE, r)); },
+  }],
+  ['callisto', {
+    moon: SOLAR_IO_PARENT.moons.find(moon => moon.id === 'callisto'), parent: SOLAR_IO_PARENT,
+    preserveAir: true,
+    makeGlobe(r) { return enableGalileanGuide('callisto', createSolarCallistoGlobe(THREE, r)); },
+  }],
   ['europa', {
     moon: SOLAR_IO_PARENT.moons.find(moon => moon.id === 'europa'), parent: SOLAR_IO_PARENT,
     preserveAir: true,
-    makeGlobe(r) { return enableInnerGalileanGuide('europa', satelliteMesh(this.moon, r)); },
+    makeGlobe(r) { return enableInnerGalileanGuide('europa', createSolarEuropaGlobe(THREE, r)); },
   }],
   ...martianMoonSurfaces,
   // Rocky Luna shares the direct-only scope and cache, not an ice shader.
   ['moon', {
     moon: LUNA_PARENT.moons.find(moon => moon.id === 'moon'), parent: LUNA_PARENT,
-    makeGlobe(r) { return enableLunarOrbitGuide(satelliteMesh(this.moon, r, false, false, false, true)); },
+    makeGlobe(r) { return enableLunarOrbitGuide(createSolarMoonGlobe(THREE, r)); },
   }],
   ['dione', { moon: TITAN_PARENT.moons.find(moon => moon.id === 'dione'), parent: TITAN_PARENT, makeGlobe: makeNaturalDioneGlobe }],
   ['rhea', { moon: TITAN_PARENT.moons.find(moon => moon.id === 'rhea'), parent: TITAN_PARENT, makeGlobe: r => makeNaturalRheaGlobe(r, reliefNormalGLSL) }],
@@ -251,7 +256,7 @@ const DIRECT_ICE_MOONS = new Map([
     makeGlobe(r) { return enableIapetusObservation(satelliteMesh(this.moon, r, false, false, false, true)); },
   }],
   ['mimas', {
-    moon: SOLAR_MIMAS, parent: TITAN_PARENT, makeGlobe: r => enableMimasOrbitGuide(satelliteMesh(SOLAR_MIMAS, r)),
+    moon: SOLAR_MIMAS, parent: TITAN_PARENT, makeGlobe: r => enableMimasOrbitGuide(createSolarMimasGlobe(THREE, r)),
     // A presentation pose for the existing Herschel basin, not a measured attitude.
     entryPose: [-1.10, -.55, -.14],
   }],
@@ -2895,6 +2900,7 @@ export class AtlasScene {
             : !procedural && moon.id === 'oberon' ? markTrueForm07(makeNaturalOberonGlobe(moon.radius, reliefNormalGLSL))
             : !procedural && moon.id === 'triton' ? markTrueForm07(makeNaturalTritonGlobe(moon.radius))
             : !procedural && moon.id === 'nereid' ? markTrueForm07(makeNaturalNereidGlobe(moon.radius))
+            : !procedural && trueIo ? markTrueForm07(satelliteMesh(moon, moon.radius, trueIo))
             : satelliteMesh(moon, moon.radius, trueIo);
           moonMesh.userData.hit = { type: 'moon', id: moon.id };
           moonLayer.add(moonMesh);
@@ -3476,15 +3482,15 @@ export class AtlasScene {
         : sanctumI && moon === body ? createSanctumIGlobe(radius)
         : makeCandidate && moon === body ? makeCandidate(radius)
         : iceMoon && moon === body ? iceMoon.makeGlobe(radius)
-        : !this.state?.procedural && moon === body && moon.id === 'moon' ? createSolarMoonGlobe(THREE, radius)
-        : !this.state?.procedural && moon === body && moon.id === 'europa' ? createSolarEuropaGlobe(THREE, radius)
-        : !this.state?.procedural && moon === body && moon.id === 'ganymede' ? createSolarGanymedeGlobe(THREE, radius)
-        : !this.state?.procedural && moon === body && moon.id === 'callisto' ? createSolarCallistoGlobe(THREE, radius)
-        : !this.state?.procedural && moon === body && moon.id === 'mimas' ? createSolarMimasGlobe(THREE, radius)
-        : !this.state?.procedural && moon === body && moon.id === 'iapetus' ? createSolarIapetusGlobe(THREE, radius)
-        : !this.state?.procedural && moon === body && moon.id === 'phobos' ? createSolarPhobosGlobe(THREE, radius)
-        : !this.state?.procedural && moon === body && moon.id === 'deimos' ? createSolarDeimosGlobe(THREE, radius)
-        : !this.state?.procedural && moon === body && moon.id === 'proteus' ? createSolarProteusGlobe(THREE, radius)
+        : !this.state?.procedural && (!rawBody?.systemId || rawBody.systemId === 'sol') && moon === body && moon.id === 'moon' ? createSolarMoonGlobe(THREE, radius)
+        : !this.state?.procedural && (!rawBody?.systemId || rawBody.systemId === 'sol') && moon === body && moon.id === 'europa' ? createSolarEuropaGlobe(THREE, radius)
+        : !this.state?.procedural && (!rawBody?.systemId || rawBody.systemId === 'sol') && moon === body && moon.id === 'ganymede' ? createSolarGanymedeGlobe(THREE, radius)
+        : !this.state?.procedural && (!rawBody?.systemId || rawBody.systemId === 'sol') && moon === body && moon.id === 'callisto' ? createSolarCallistoGlobe(THREE, radius)
+        : !this.state?.procedural && (!rawBody?.systemId || rawBody.systemId === 'sol') && moon === body && moon.id === 'mimas' ? createSolarMimasGlobe(THREE, radius)
+        : !this.state?.procedural && (!rawBody?.systemId || rawBody.systemId === 'sol') && moon === body && moon.id === 'iapetus' ? createSolarIapetusGlobe(THREE, radius)
+        : !this.state?.procedural && (!rawBody?.systemId || rawBody.systemId === 'sol') && moon === body && moon.id === 'phobos' ? createSolarPhobosGlobe(THREE, radius)
+        : !this.state?.procedural && (!rawBody?.systemId || rawBody.systemId === 'sol') && moon === body && moon.id === 'deimos' ? createSolarDeimosGlobe(THREE, radius)
+        : !this.state?.procedural && (!rawBody?.systemId || rawBody.systemId === 'sol') && moon === body && moon.id === 'proteus' ? createSolarProteusGlobe(THREE, radius)
         : satelliteMesh(moon, radius, moon === naturalIo, moon === naturalTitan, moon === naturalEnceladus),
     });
     if (remnant) frameRemnantOrbit(THREE,stage,{ originX, originZ, aspect:this.camera.aspect });

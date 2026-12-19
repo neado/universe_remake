@@ -521,6 +521,10 @@ varying vec3 vObjPos;
 varying vec3 vObjNormal;
 varying vec3 vLocalToEye;
 varying vec3 vLocalSun;
+varying vec3 vAxisX;
+varying vec3 vAxisY;
+varying vec3 vAxisZ;
+varying vec3 vEye;
 
 void main() {
   vObjPos = normalize(position);
@@ -529,9 +533,13 @@ void main() {
   vec3 axisX = normalize(modelMatrix[0].xyz);
   vec3 axisY = normalize(modelMatrix[1].xyz);
   vec3 axisZ = normalize(modelMatrix[2].xyz);
+  vAxisX = axisX;
+  vAxisY = axisY;
+  vAxisZ = axisZ;
 
   vec4 worldPos = modelMatrix * vec4(position, 1.0);
   vec3 toEye = cameraPosition - worldPos.xyz;
+  vEye = normalize(toEye);
   vLocalToEye = vec3(dot(toEye, axisX), dot(toEye, axisY), dot(toEye, axisZ));
 
   float lLen = length(uLight);
@@ -552,6 +560,12 @@ varying vec3 vObjPos;
 varying vec3 vObjNormal;
 varying vec3 vLocalToEye;
 varying vec3 vLocalSun;
+varying vec3 vAxisX;
+varying vec3 vAxisY;
+varying vec3 vAxisZ;
+varying vec3 vEye;
+
+// @atlas-galilean-shader
 
 const float TAU = 6.28318530718;
 const float PI = 3.14159265359;
@@ -604,19 +618,21 @@ void main() {
   vec3 feat = texture2D(uFeatureTex, uv).rgb;
   vec3 east = vec3(cos(lon), 0.0, -sin(lon));
   vec3 north = cross(p, east);
-  vec3 nDetail = normalize(N + ((rel.g - 0.5) * north - (rel.r - 0.5) * east) * 1.48);
+  // 叠加极轻微 3D 连续月壤微起伏，让 09 超级近轨 132km 贴脸时也保持锐利坑壁质感
+  float m0 = n3(p * 38.0);
+  float mE = n3((p + east * 0.004) * 38.0) - m0;
+  float mN = n3((p + north * 0.004) * 38.0) - m0;
+  vec3 microPerturb = (mN * north + mE * east) * 0.24;
+  vec3 nDetail = normalize(N + ((rel.g - 0.5) * north - (rel.r - 0.5) * east) * 1.62 + microPerturb);
 
-  // 极区局部平面投影融合，消除极点拉丝
-  if (abs(p.y) > 0.89) {
-    float blend = smoothstep(0.89, 0.963, abs(p.y));
+  // 极区局部平面投影融合（仅极点 3° 内平滑法线，绝不覆盖极区真实月海与撞击坑）
+  if (abs(p.y) > 0.955) {
+    float blend = smoothstep(0.955, 0.992, abs(p.y));
     vec2 capUv = vec2(0.78, 0.34) + p.xz / TAU;
     vec4 capR = texture2D(uReliefTex, capUv);
-    vec3 capF = texture2D(uFeatureTex, capUv).rgb;
     vec3 grad = vec3(0.5 - capR.r, 0.0, 0.5 - capR.g);
-    vec3 capN = normalize(N + 1.48 * (grad - dot(N, grad) * N));
+    vec3 capN = normalize(N + 1.55 * (grad - dot(N, grad) * N));
     nDetail = normalize(mix(nDetail, capN, blend));
-    rel = mix(rel, capR, blend);
-    feat = mix(feat, capF, blend);
   }
 
   float tone = rel.b;
@@ -657,8 +673,12 @@ void main() {
   vec3 sunWhite = srgbToLin(vec3(1.03, 1.01, 0.98));
   vec3 nightSide = srgbToLin(vec3(0.018, 0.024, 0.038));
   vec3 col = albedo * (nightSide + sunWhite * (scatter + 0.16 * opp) * lambert);
+  vec3 baseN = normalize(vAxisX * N.x + vAxisY * N.y + vAxisZ * N.z);
+  vec3 n = normalize(vAxisX * nDetail.x + vAxisY * nDetail.y + vAxisZ * nDetail.z);
+  vec3 color = max(col, vec3(0.0));
+  // @atlas-galilean-finish
 
-  gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
+  gl_FragColor = vec4(color, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
@@ -689,6 +709,7 @@ export function createSolarMoonGlobe(THREE, radius) {
   const material = new THREE.ShaderMaterial({
     uniforms: {
       uLight: { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() },
+      uLunar: { value: true },
       uNoiseTex: { value: noiseTex },
       uReliefTex: { value: atlasReady && cachedReliefTex ? cachedReliefTex : fallbackTex },
       uFeatureTex: { value: atlasReady && cachedFeatureTex ? cachedFeatureTex : fallbackTex },
@@ -700,7 +721,7 @@ export function createSolarMoonGlobe(THREE, radius) {
 
   scheduleAtlasUpgrade(THREE, material);
 
-  const geometry = new THREE.SphereGeometry(radius, 96, 64);
+  const geometry = new THREE.SphereGeometry(radius, 88, 60);
   geometry.computeBoundingSphere();
 
   const mesh = new THREE.Mesh(geometry, material);

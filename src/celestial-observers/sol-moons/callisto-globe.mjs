@@ -434,6 +434,10 @@ varying vec3 vObjPos;
 varying vec3 vObjNormal;
 varying vec3 vLocalToEye;
 varying vec3 vLocalSun;
+varying vec3 vAxisX;
+varying vec3 vAxisY;
+varying vec3 vAxisZ;
+varying vec3 vEye;
 
 void main() {
   vObjPos = normalize(position);
@@ -442,9 +446,13 @@ void main() {
   vec3 axisX = normalize(modelMatrix[0].xyz);
   vec3 axisY = normalize(modelMatrix[1].xyz);
   vec3 axisZ = normalize(modelMatrix[2].xyz);
+  vAxisX = axisX;
+  vAxisY = axisY;
+  vAxisZ = axisZ;
 
   vec4 worldPos = modelMatrix * vec4(position, 1.0);
   vec3 toEye = cameraPosition - worldPos.xyz;
+  vEye = normalize(toEye);
   vLocalToEye = vec3(dot(toEye, axisX), dot(toEye, axisY), dot(toEye, axisZ));
 
   float lLen = length(uLight);
@@ -464,6 +472,12 @@ varying vec3 vObjPos;
 varying vec3 vObjNormal;
 varying vec3 vLocalToEye;
 varying vec3 vLocalSun;
+varying vec3 vAxisX;
+varying vec3 vAxisY;
+varying vec3 vAxisZ;
+varying vec3 vEye;
+
+// @atlas-galilean-shader
 
 const float TAU = 6.28318530718;
 
@@ -583,8 +597,16 @@ void main() {
   // ACES 压深暗面底光（0.015–0.025）
   vec3 col = albedo * (nightDark * (0.95 + 0.4 * sat(mu + 0.35)) + vec3(1.08) * spow(incidence, 0.84)) * ao;
   col += srgbToLin(vec3(0.025, 0.030, 0.042)) * spow(1.0 - viewZ, 4.0) * (0.15 + 0.85 * sat(mu + 0.3));
+  float plain = sat(iceSpot * 0.85);
+  float scarp = max(0.0, length(grad) * 0.18);
+  vec2 scars = vec2(iceSpot, fineIcePin);
+  // @atlas-galilean-callisto
+  vec3 baseN = normalize(vAxisX * N.x + vAxisY * N.y + vAxisZ * N.z);
+  vec3 n = normalize(vAxisX * nDetail.x + vAxisY * nDetail.y + vAxisZ * nDetail.z);
+  vec3 color = max(col, vec3(0.0));
+  // @atlas-galilean-finish
 
-  gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
+  gl_FragColor = vec4(color, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
@@ -623,7 +645,7 @@ export function createSolarCallistoGlobe(THREE, radius) {
 
   scheduleAtlasUpgrade(THREE, material);
 
-  const geometry = new THREE.SphereGeometry(radius, 96, 64);
+  const geometry = new THREE.SphereGeometry(radius, 88, 60);
   geometry.computeBoundingSphere();
 
   const mesh = new THREE.Mesh(geometry, material);
