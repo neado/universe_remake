@@ -1,0 +1,2462 @@
+{
+  "checks": {
+    "atlasLink": "./explore/atlas-explore.html?system=gargantua-bh",
+    "exploreUrl": "explore/atlas-explore.html?system=gargantua-bh#atlas=%5B1%2C5%2Cnull%2Cnull%2Cnull%2Cnull%2C%7B%22zoom%22%3A1%7D%2Cnull%2Cnull%2Cnull%2Cfalse%5D&standalone=1",
+    "defaultArrival": {
+      "sys": "vela-pulsar",
+      "id": "vela-icegiant",
+      "locked": "vela-icegiant",
+      "active": true,
+      "phase": null,
+      "route": "deep-approach:vela-icegiant",
+      "mode": "0",
+      "renderer": {
+        "mode": 0,
+        "ridges": 8,
+        "vertices": 10088,
+        "cloudReliefRatio": 0.03496,
+        "strength": 1,
+        "physicalLayer": true,
+        "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+      },
+      "pos": [
+        1053.6639724595732,
+        42.910296506642375,
+        -2521.2311284971834
+      ],
+      "focus": "explore-canvas"
+    },
+    "uncutDefault": {
+      "mid": {
+        "sys": "vela-pulsar",
+        "id": "vela-icegiant",
+        "locked": "vela-icegiant",
+        "active": true,
+        "phase": null,
+        "route": "deep-approach:vela-icegiant",
+        "mode": "0",
+        "renderer": {
+          "mode": 0,
+          "ridges": 8,
+          "vertices": 10088,
+          "cloudReliefRatio": 0.03496,
+          "strength": 1,
+          "physicalLayer": true,
+          "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+        },
+        "pos": [
+          1147.5151814155383,
+          33.94475629391275,
+          -2512.23306833666
+        ],
+        "focus": "explore-canvas"
+      },
+      "durationAfterArrivalMs": 44692,
+      "exit": {
+        "sys": "vela-pulsar",
+        "id": null,
+        "locked": "vela-icegiant",
+        "active": false,
+        "phase": null,
+        "route": null,
+        "mode": "",
+        "renderer": null,
+        "pos": [
+          1251.2016723659756,
+          28.258616187424742,
+          -2457.216304335431
+        ],
+        "focus": "explore-canvas"
+      },
+      "observations": 97,
+      "samples": [
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1053.6639724595732,
+            42.910296506642375,
+            -2521.2311284971834
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1109.5899175176157,
+            37.52741723868806,
+            -2519.6932349755157
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1111.3058343227492,
+            37.38872705867833,
+            -2519.439112185219
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1114.3338248658288,
+            37.180061382179986,
+            -2518.8094629696134
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1116.0103121471923,
+            37.03685394874833,
+            -2518.5495710994815
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1117.6713996736921,
+            36.892048866375404,
+            -2518.287089123596
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1120.948227884417,
+            36.598133819149716,
+            -2517.753577938116
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1122.564396699123,
+            36.449266838249,
+            -2517.482174774939
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1125.7533175791693,
+            36.14831626870773,
+            -2516.9291814499725
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1128.307359727445,
+            35.94734458252505,
+            -2516.3222219571885
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1129.8619410921237,
+            35.79451487891496,
+            -2516.0349463677544
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1131.4029092659987,
+            35.64108284822101,
+            -2515.7436242846893
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1132.9304776551094,
+            35.48716228504606,
+            -2515.4481068217924
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1135.9462637541285,
+            35.17830203636881,
+            -2514.843916480796
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1135.9462637541285,
+            35.17830203636881,
+            -2514.843916480796
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1137.4349026963384,
+            35.02358088175972,
+            -2514.534971808498
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1138.910983907555,
+            34.868808043731505,
+            -2514.221287959231
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1140.3747139838117,
+            34.71408762100172,
+            -2513.9027413986337
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1141.8262975644357,
+            34.55952149180555,
+            -2513.579213326964
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1143.2659371511331,
+            34.4052092460345,
+            -2513.2505895519103
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1146.110182652476,
+            34.09773299897716,
+            -2512.5776203496835
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1147.5151814155383,
+            33.94475629391275,
+            -2512.23306833666
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1147.5151814155383,
+            33.94475629391275,
+            -2512.23306833666
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1180.7759587654925,
+            30.444336455242947,
+            -2501.0204514616685
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1181.9425634135632,
+            30.333136918428828,
+            -2500.5046172131824
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1183.2533590514183,
+            30.21834897937786,
+            -2499.907634856473
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1183.2533590514183,
+            30.21834897937786,
+            -2499.907634856473
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1184.407109148177,
+            30.11240415259638,
+            -2499.377272483592
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1185.4830616049658,
+            30.051571587360577,
+            -2498.8528860479873
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1186.6275146065263,
+            29.949953667257876,
+            -2498.3111237029575
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1187.7649006696188,
+            29.85287334867522,
+            -2497.764463051304
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1188.8939693107727,
+            29.76251156210144,
+            -2497.215324572707
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1190.0193148959884,
+            29.674752347456806,
+            -2496.658625142978
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1190.0193148959884,
+            29.674752347456806,
+            -2496.658625142978
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1190.0193148959884,
+            29.674752347456806,
+            -2496.658625142978
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1190.0193148959884,
+            29.674752347456806,
+            -2496.658625142978
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1191.2997014247908,
+            29.58464387219244,
+            -2496.0122597278796
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1191.2997014247908,
+            29.58464387219244,
+            -2496.0122597278796
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1192.4181333075212,
+            29.5024166837184,
+            -2495.440148585814
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1193.5336032958494,
+            29.422946794889782,
+            -2494.860715079524
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1195.6788502344696,
+            29.313594337108523,
+            -2493.725539666224
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1196.7879274877448,
+            29.241135710651626,
+            -2493.128224354992
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1196.7879274877448,
+            29.241135710651626,
+            -2493.128224354992
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1198.9189367975664,
+            29.14504899302421,
+            -2491.970501128243
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1200.023071654584,
+            29.07974989396979,
+            -2491.3561293626635
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1201.1255893258012,
+            29.017460570133412,
+            -2490.7349776165793
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1202.223126574663,
+            28.959806291023828,
+            -2490.110179804961
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1202.223126574663,
+            28.959806291023828,
+            -2490.110179804961
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1203.323041054384,
+            28.9035329161541,
+            -2489.475856011824
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1204.4219279030224,
+            28.850329780050863,
+            -2488.8349574479175
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1205.5199732899832,
+            28.80020088700031,
+            -2488.1875297198712
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1207.7142618791277,
+            28.709132866022188,
+            -2486.8731989107846
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1207.7142618791277,
+            28.709132866022188,
+            -2486.8731989107846
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1208.8108581089114,
+            28.668150761170132,
+            -2486.206315199589
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1211.003824253016,
+            28.595098572246222,
+            -2484.8530504864284
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1212.1005413130179,
+            28.562917088115018,
+            -2484.1666044398976
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1213.198943121618,
+            28.537728801710742,
+            -2483.478142086661
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1214.299111056696,
+            28.516956226700064,
+            -2482.7849886088634
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1215.4009052021115,
+            28.498849585948765,
+            -2482.0853275545005
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1216.5045666885096,
+            28.483207023583994,
+            -2481.3790347503723
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1217.6103335739847,
+            28.469817385308243,
+            -2480.6659876701415
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1218.7184402660637,
+            28.45846289326126,
+            -2479.946068555597
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1218.7184402660637,
+            28.45846289326126,
+            -2479.946068555597
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1219.8291168621058,
+            28.44892181470079,
+            -2479.2191671258506
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1219.8291168621058,
+            28.44892181470079,
+            -2479.2191671258506
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1220.9425884670352,
+            28.440971048076328,
+            -2478.485182820962
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1222.0590745413338,
+            28.434388560950932,
+            -2477.7440265585456
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1223.1787883228922,
+            28.428955627186802,
+            -2476.9956220094955
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1224.30193635519,
+            28.424458824735197,
+            -2476.239906420891
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1225.4287181427305,
+            28.42069176923784,
+            -2475.4768310301088
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1226.5593259436832,
+            28.417456571644756,
+            -2474.7063611242866
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1227.693944700159,
+            28.414565019541975,
+            -2473.928475804312
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1227.693944700159,
+            28.414565019541975,
+            -2473.928475804312
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1228.8327520988007,
+            28.411839491495908,
+            -2473.1431675132576
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1229.975918748624,
+            28.409113621267547,
+            -2472.3504413866203
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1231.1236084592676,
+            28.40623273422289,
+            -2471.5503144768554
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1232.2759786007475,
+            28.40305408180179,
+            -2470.742814898425
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1232.2759786007475,
+            28.40305408180179,
+            -2470.742814898425
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1233.4331805252514,
+            28.39944690172259,
+            -2469.927980932505
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1233.4331805252514,
+            28.39944690172259,
+            -2469.927980932505
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1234.5953600321002,
+            28.395292331974918,
+            -2469.1058601234017
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1235.762657858414,
+            28.39048320587979,
+            -2468.2765083918503
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1236.9352101800127,
+            28.38492375386615,
+            -2467.4399891840962
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1238.0977820752548,
+            28.37927311544246,
+            -2466.618352990977
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1238.0977820752548,
+            28.37927311544246,
+            -2466.618352990977
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1239.2808406252277,
+            28.372033670871005,
+            -2465.768166172411
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1240.4695312407846,
+            28.363825123484723,
+            -2464.9110339316735
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1241.6639768237408,
+            28.35459256126034,
+            -2464.0470420986203
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1242.864297965701,
+            28.34429033815983,
+            -2463.176280668885
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1244.070613315161,
+            28.332881614479664,
+            -2462.2988433089704
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1245.2830399077793,
+            28.320337912126547,
+            -2461.414826919793
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1245.2830399077793,
+            28.320337912126547,
+            -2461.414826919793
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1247.72668862464,
+            28.29177095045709,
+            -2459.6274585853375
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1248.9581392164393,
+            28.275728859972702,
+            -2458.7243134162845
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1248.9581392164393,
+            28.275728859972702,
+            -2458.7243134162845
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": "vela-icegiant",
+          "locked": "vela-icegiant",
+          "active": true,
+          "phase": null,
+          "route": "deep-approach:vela-icegiant",
+          "mode": "0",
+          "renderer": {
+            "mode": 0,
+            "ridges": 8,
+            "vertices": 10088,
+            "cloudReliefRatio": 0.03496,
+            "strength": 1,
+            "physicalLayer": true,
+            "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+          },
+          "pos": [
+            1250.1961583987706,
+            28.25851341862791,
+            -2457.8150022339437
+          ],
+          "focus": "explore-canvas"
+        },
+        {
+          "sys": "vela-pulsar",
+          "id": null,
+          "locked": "vela-icegiant",
+          "active": false,
+          "phase": null,
+          "route": null,
+          "mode": "",
+          "renderer": null,
+          "pos": [
+            1251.2016723659756,
+            28.258616187424742,
+            -2457.216304335431
+          ],
+          "focus": "explore-canvas"
+        }
+      ]
+    },
+    "liveW": {
+      "beforeW": {
+        "sys": "vela-pulsar",
+        "id": "vela-icegiant",
+        "locked": "vela-icegiant",
+        "active": true,
+        "phase": null,
+        "route": "deep-approach:vela-icegiant",
+        "mode": "0",
+        "renderer": {
+          "mode": 0,
+          "ridges": 8,
+          "vertices": 10088,
+          "cloudReliefRatio": 0.03496,
+          "strength": 1,
+          "physicalLayer": true,
+          "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+        },
+        "pos": [
+          1193.9714388831535,
+          43.502895147222794,
+          -2448.158831533917
+        ],
+        "focus": "explore-canvas"
+      },
+      "takeover": {
+        "sys": "vela-pulsar",
+        "id": "vela-icegiant",
+        "locked": null,
+        "active": false,
+        "phase": null,
+        "route": null,
+        "mode": "",
+        "renderer": null,
+        "pos": [
+          1195.1496146671102,
+          43.10635208625873,
+          -2448.766312537675
+        ],
+        "focus": "explore-canvas"
+      },
+      "afterW": {
+        "sys": "vela-pulsar",
+        "id": "vela-icegiant",
+        "locked": null,
+        "active": false,
+        "phase": null,
+        "route": null,
+        "mode": "",
+        "renderer": null,
+        "pos": [
+          1197.2252885224527,
+          42.2235071090119,
+          -2450.2970380416104
+        ],
+        "focus": "explore-canvas"
+      },
+      "motion": 2.725978315394578,
+      "interruptedTour": true
+    }
+  },
+  "errors": [],
+  "failure": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button.colony-item[data-body-id=\"vela-toxic\"] strong')\u001b[22m\n\u001b[2m    - locator resolved to <strong>泰坦翡翠浓雾星</strong>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    18 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n",
+  "frames": {
+    "01-default-arrival.png": "30135053bed9c2e567e937b50003033034867a4249782aa65c694ff412402cfd",
+    "02-default-flyby.png": "58805ee0009dc541e730efa9845a6062b5483d625d3595827cc97223caa45e7e"
+  }
+}
