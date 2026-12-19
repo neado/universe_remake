@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "bet-comet",
+  "sourceCommit": "e3ad5a6a9b4da0c5a417fe0288adaf6fed4f6042ff9dc3171b18a6bf01ec9144",
+  "build": "5d1458970003508c25680110e4d0bbec84a7d28b614dd06e68c7b8f3293ed626",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "6280c2c411bfb49ca58f8bf9cf9646511e6a28dbf771deac36421c214cd14bca"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "84adfee27a6d550dece29639be73097a655517a001e5b6b95d9ec51c675aa141"
+    }
+  },
+  "routes": {
+    "deep-approach:bet-comet": {
+      "kind": "flight-scene",
+      "entry": "Explore → Betelgeuse → G catalog → Red Corona Grazer; cold default physically mounted without opening the observation controls.",
+      "exit": "Esc closed the route; automatic default flight also ended naturally in a separate continuous run.",
+      "reset": "Close controls in weak mode and open again: strong sorting resumes with dust mounted. Leave then re-enter: mode zero.",
+      "neighbor": "bet-outpost showed neither this route nor this effect.",
+      "focus": "Esc restored explore-canvas.",
+      "report": {
+        "file": "changes.json",
+        "sha256": "174ef0a123a1d14db8bf53df4012da98eb032764d427738175d49768bed92f6a"
+      },
+      "change": {
+        "action": "Switch the grain bias in the native main scene at held phase 55%. SHA256 of entire HUD-free RGB region before and after.",
+        "channel": "main-renderer",
+        "before": "c699d01be6685cd8167f5d6d354dbba8fd3cab17c95abccd2e10ce31801c9963",
+        "after": "c303b9de198d8e215426a1bfe53ea202615ef5960b24f042cc7e53ec1be9452a"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/9-a.png",
+      "sha256": "3f841b15ab863c7ecdd71fb6fae03db5979372753dbda4e01fc553b0c9fe6e5e",
+      "caption": "9% arrival / outer fan / strong sorting",
+      "route": "deep-approach:bet-comet",
+      "build": "5d1458970003508c25680110e4d0bbec84a7d28b614dd06e68c7b8f3293ed626",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "frames/9-b.png",
+      "sha256": "112cd958a43e7d669d91c25503fcee1dfa0b35f134697aa15e50a0928eeaffa0",
+      "caption": "9% arrival / outer fan / weak sorting",
+      "route": "deep-approach:bet-comet",
+      "build": "5d1458970003508c25680110e4d0bbec84a7d28b614dd06e68c7b8f3293ed626",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "frames/33-a.png",
+      "sha256": "a05393eec61399316cb742d1b78e7cff56705b133fc4120ed8c6fa10a20715b7",
+      "caption": "33% mid-approach / strong sorting",
+      "route": "deep-approach:bet-comet",
+      "build": "5d1458970003508c25680110e4d0bbec84a7d28b614dd06e68c7b8f3293ed626",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "frames/33-b.png",
+      "sha256": "bf14c93ac16a6c839bc0c6095ee7b4c4b2e72e9fad4de4dabac1b2d78bbc8994",
+      "caption": "33% mid-approach / weak sorting",
+      "route": "deep-approach:bet-comet",
+      "build": "5d1458970003508c25680110e4d0bbec84a7d28b614dd06e68c7b8f3293ed626",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "frames/55-a.png",
+      "sha256": "45bede3d269c5fcf805e49994cf5cf6bfdd59800ff55f930fdc4cca0f93c3198",
+      "caption": "55% near-limb flyby / strong sorting",
+      "route": "deep-approach:bet-comet",
+      "build": "5d1458970003508c25680110e4d0bbec84a7d28b614dd06e68c7b8f3293ed626",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "frames/55-b.png",
+      "sha256": "90be7e223d38d9cf0dc9640c83d7ca59052ebb6726ff617aeb3ea4ced1678b05",
+      "caption": "55% near-limb flyby / weak sorting",
+      "route": "deep-approach:bet-comet",
+      "build": "5d1458970003508c25680110e4d0bbec84a7d28b614dd06e68c7b8f3293ed626",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "frames/85-a.png",
+      "sha256": "902b69f9f8d0b4f0e380b4e546c86c7f61cc7dfb7c2511ad05576973feff099d",
+      "caption": "85% receding / downstream / strong sorting",
+      "route": "deep-approach:bet-comet",
+      "build": "5d1458970003508c25680110e4d0bbec84a7d28b614dd06e68c7b8f3293ed626",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    },
+    {
+      "file": "frames/85-b.png",
+      "sha256": "5d951f304cbd5634354eb17920e4cb9cf8fb49683ee6b56953f27b9d1b6ef716",
+      "caption": "85% receding / downstream / weak sorting",
+      "route": "deep-approach:bet-comet",
+      "build": "5d1458970003508c25680110e4d0bbec84a7d28b614dd06e68c7b8f3293ed626",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "viewport": [
+        1600,
+        900
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "15c47997eaec774fe29781aa591ed14ba2bd710dc51b54966ad22f67cc2ceef9"
+  }
+}

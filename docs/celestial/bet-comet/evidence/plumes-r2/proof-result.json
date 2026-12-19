@@ -1,0 +1,9 @@
+{
+  "id": "bet-comet",
+  "build": "5d1458970003508c25680110e4d0bbec84a7d28b614dd06e68c7b8f3293ed626",
+  "frames": 8,
+  "routes": [
+    "deep-approach:bet-comet"
+  ],
+  "verified": "files-and-structure-only; independent live replay still required"
+}

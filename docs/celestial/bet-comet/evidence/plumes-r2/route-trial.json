@@ -1,0 +1,821 @@
+{
+  "id": "bet-comet",
+  "sys": "betelgeuse-supergiant",
+  "defaultOnArrival": {
+    "route": "deep-approach:bet-comet",
+    "mode": "0",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "id": "bet-comet",
+      "channel": "main-renderer",
+      "grains": 28500,
+      "ions": 5600,
+      "geometryMounted": true,
+      "relativeBeta": 1,
+      "positionSample": [
+        31.07504,
+        -0.52808,
+        5.54267
+      ],
+      "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+    },
+    "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+  },
+  "productSHA": "84adfee27a6d550dece29639be73097a655517a001e5b6b95d9ec51c675aa141",
+  "entry": {
+    "route": "deep-approach:bet-comet",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "id": "bet-comet",
+      "channel": "main-renderer",
+      "grains": 28500,
+      "ions": 5600,
+      "geometryMounted": true,
+      "relativeBeta": 1,
+      "positionSample": [
+        31.07504,
+        -0.52808,
+        5.54267
+      ],
+      "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+    },
+    "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+  },
+  "frames": [
+    {
+      "phase": 9,
+      "before": {
+        "route": "deep-approach:bet-comet",
+        "mode": "0",
+        "phase": "0.09000",
+        "active": "scrub",
+        "camera": [
+          -1221.848967,
+          75.658466,
+          788.952825,
+          -0.167918,
+          0.563501,
+          0.118251,
+          0.800179,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "bet-comet",
+          "channel": "main-renderer",
+          "grains": 28500,
+          "ions": 5600,
+          "geometryMounted": true,
+          "relativeBeta": 1,
+          "positionSample": [
+            31.07504,
+            -0.52808,
+            5.54267
+          ],
+          "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+        },
+        "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "after": {
+        "route": "deep-approach:bet-comet",
+        "mode": "1",
+        "phase": "0.09000",
+        "active": "compare",
+        "camera": [
+          -1221.848967,
+          75.658466,
+          788.952825,
+          -0.167918,
+          0.563501,
+          0.118251,
+          0.800179,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "id": "bet-comet",
+          "channel": "main-renderer",
+          "grains": 28500,
+          "ions": 5600,
+          "geometryMounted": true,
+          "relativeBeta": 0.32,
+          "positionSample": [
+            19.46821,
+            -0.52808,
+            5.54267
+          ],
+          "label": "粒径偏置：粗粒优先 · 弱分选 ｜ 相对辐射压 0.32"
+        },
+        "status": "粒径偏置：粗粒优先 · 弱分选 ｜ 相对辐射压 0.32"
+      },
+      "restore": {
+        "route": "deep-approach:bet-comet",
+        "mode": "0",
+        "phase": "0.09000",
+        "active": "compare",
+        "camera": [
+          -1221.848967,
+          75.658466,
+          788.952825,
+          -0.167918,
+          0.563501,
+          0.118251,
+          0.800179,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "bet-comet",
+          "channel": "main-renderer",
+          "grains": 28500,
+          "ions": 5600,
+          "geometryMounted": true,
+          "relativeBeta": 1,
+          "positionSample": [
+            31.07504,
+            -0.52808,
+            5.54267
+          ],
+          "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+        },
+        "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "flightA": {
+        "position": [
+          -1273.7015205125824,
+          37.96370592408012,
+          792.2002225800053
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -1273.7015205125824,
+          37.96370592408012,
+          792.2002225800053
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "afterClosingG": {
+        "route": "deep-approach:bet-comet",
+        "mode": "0",
+        "phase": "0.09000",
+        "active": "explore-canvas",
+        "camera": [
+          -1221.848967,
+          75.658466,
+          788.952825,
+          -0.167918,
+          0.563501,
+          0.118251,
+          0.800179,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "bet-comet",
+          "channel": "main-renderer",
+          "grains": 28500,
+          "ions": 5600,
+          "geometryMounted": true,
+          "relativeBeta": 1,
+          "positionSample": [
+            31.07504,
+            -0.52808,
+            5.54267
+          ],
+          "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+        },
+        "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      }
+    },
+    {
+      "phase": 33,
+      "before": {
+        "route": "deep-approach:bet-comet",
+        "mode": "0",
+        "phase": "0.33000",
+        "active": "scrub",
+        "camera": [
+          -1279.821599,
+          54.849622,
+          770.285191,
+          -0.233246,
+          0.492257,
+          0.138828,
+          0.827046,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "bet-comet",
+          "channel": "main-renderer",
+          "grains": 28500,
+          "ions": 5600,
+          "geometryMounted": true,
+          "relativeBeta": 1,
+          "positionSample": [
+            31.07504,
+            -0.52808,
+            5.54267
+          ],
+          "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+        },
+        "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "after": {
+        "route": "deep-approach:bet-comet",
+        "mode": "1",
+        "phase": "0.33000",
+        "active": "compare",
+        "camera": [
+          -1279.821599,
+          54.849622,
+          770.285191,
+          -0.233246,
+          0.492257,
+          0.138828,
+          0.827046,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "id": "bet-comet",
+          "channel": "main-renderer",
+          "grains": 28500,
+          "ions": 5600,
+          "geometryMounted": true,
+          "relativeBeta": 0.32,
+          "positionSample": [
+            19.46821,
+            -0.52808,
+            5.54267
+          ],
+          "label": "粒径偏置：粗粒优先 · 弱分选 ｜ 相对辐射压 0.32"
+        },
+        "status": "粒径偏置：粗粒优先 · 弱分选 ｜ 相对辐射压 0.32"
+      },
+      "restore": {
+        "route": "deep-approach:bet-comet",
+        "mode": "0",
+        "phase": "0.33000",
+        "active": "compare",
+        "camera": [
+          -1279.821599,
+          54.849622,
+          770.285191,
+          -0.233246,
+          0.492257,
+          0.138828,
+          0.827046,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "bet-comet",
+          "channel": "main-renderer",
+          "grains": 28500,
+          "ions": 5600,
+          "geometryMounted": true,
+          "relativeBeta": 1,
+          "positionSample": [
+            31.07504,
+            -0.52808,
+            5.54267
+          ],
+          "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+        },
+        "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "flightA": {
+        "position": [
+          -1302.2387456765732,
+          33.885686412111475,
+          769.2986369527275
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -1302.2387456765732,
+          33.885686412111475,
+          769.2986369527275
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "afterClosingG": {
+        "route": "deep-approach:bet-comet",
+        "mode": "0",
+        "phase": "0.33000",
+        "active": "explore-canvas",
+        "camera": [
+          -1279.821599,
+          54.849622,
+          770.285191,
+          -0.233246,
+          0.492257,
+          0.138828,
+          0.827046,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "bet-comet",
+          "channel": "main-renderer",
+          "grains": 28500,
+          "ions": 5600,
+          "geometryMounted": true,
+          "relativeBeta": 1,
+          "positionSample": [
+            31.07504,
+            -0.52808,
+            5.54267
+          ],
+          "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+        },
+        "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      }
+    },
+    {
+      "phase": 55,
+      "before": {
+        "route": "deep-approach:bet-comet",
+        "mode": "0",
+        "phase": "0.55000",
+        "active": "scrub",
+        "camera": [
+          -1312.084445,
+          46.750659,
+          779.062823,
+          -0.286307,
+          0.181446,
+          0.055314,
+          0.939173,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "bet-comet",
+          "channel": "main-renderer",
+          "grains": 28500,
+          "ions": 5600,
+          "geometryMounted": true,
+          "relativeBeta": 1,
+          "positionSample": [
+            31.07504,
+            -0.52808,
+            5.54267
+          ],
+          "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+        },
+        "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "after": {
+        "route": "deep-approach:bet-comet",
+        "mode": "1",
+        "phase": "0.55000",
+        "active": "compare",
+        "camera": [
+          -1312.084445,
+          46.750659,
+          779.062823,
+          -0.286307,
+          0.181446,
+          0.055314,
+          0.939173,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "id": "bet-comet",
+          "channel": "main-renderer",
+          "grains": 28500,
+          "ions": 5600,
+          "geometryMounted": true,
+          "relativeBeta": 0.32,
+          "positionSample": [
+            19.46821,
+            -0.52808,
+            5.54267
+          ],
+          "label": "粒径偏置：粗粒优先 · 弱分选 ｜ 相对辐射压 0.32"
+        },
+        "status": "粒径偏置：粗粒优先 · 弱分选 ｜ 相对辐射压 0.32"
+      },
+      "restore": {
+        "route": "deep-approach:bet-comet",
+        "mode": "0",
+        "phase": "0.55000",
+        "active": "compare",
+        "camera": [
+          -1312.084445,
+          46.750659,
+          779.062823,
+          -0.286307,
+          0.181446,
+          0.055314,
+          0.939173,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "bet-comet",
+          "channel": "main-renderer",
+          "grains": 28500,
+          "ions": 5600,
+          "geometryMounted": true,
+          "relativeBeta": 1,
+          "positionSample": [
+            31.07504,
+            -0.52808,
+            5.54267
+          ],
+          "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+        },
+        "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "flightA": {
+        "position": [
+          -1323.7334841835454,
+          31.17119661540377,
+          768.8896986331164
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -1323.7334841835454,
+          31.17119661540377,
+          768.8896986331164
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "afterClosingG": {
+        "route": "deep-approach:bet-comet",
+        "mode": "0",
+        "phase": "0.55000",
+        "active": "explore-canvas",
+        "camera": [
+          -1312.084445,
+          46.750659,
+          779.062823,
+          -0.286307,
+          0.181446,
+          0.055314,
+          0.939173,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "bet-comet",
+          "channel": "main-renderer",
+          "grains": 28500,
+          "ions": 5600,
+          "geometryMounted": true,
+          "relativeBeta": 1,
+          "positionSample": [
+            31.07504,
+            -0.52808,
+            5.54267
+          ],
+          "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+        },
+        "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      }
+    },
+    {
+      "phase": 85,
+      "before": {
+        "route": "deep-approach:bet-comet",
+        "mode": "0",
+        "phase": "0.85000",
+        "active": "scrub",
+        "camera": [
+          -1328.038684,
+          62.07967,
+          825.802605,
+          -0.236447,
+          0.081782,
+          0.019977,
+          0.96799,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "bet-comet",
+          "channel": "main-renderer",
+          "grains": 28500,
+          "ions": 5600,
+          "geometryMounted": true,
+          "relativeBeta": 1,
+          "positionSample": [
+            31.07504,
+            -0.52808,
+            5.54267
+          ],
+          "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+        },
+        "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "after": {
+        "route": "deep-approach:bet-comet",
+        "mode": "1",
+        "phase": "0.85000",
+        "active": "compare",
+        "camera": [
+          -1328.038684,
+          62.07967,
+          825.802605,
+          -0.236447,
+          0.081782,
+          0.019977,
+          0.96799,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "id": "bet-comet",
+          "channel": "main-renderer",
+          "grains": 28500,
+          "ions": 5600,
+          "geometryMounted": true,
+          "relativeBeta": 0.32,
+          "positionSample": [
+            19.46821,
+            -0.52808,
+            5.54267
+          ],
+          "label": "粒径偏置：粗粒优先 · 弱分选 ｜ 相对辐射压 0.32"
+        },
+        "status": "粒径偏置：粗粒优先 · 弱分选 ｜ 相对辐射压 0.32"
+      },
+      "restore": {
+        "route": "deep-approach:bet-comet",
+        "mode": "0",
+        "phase": "0.85000",
+        "active": "compare",
+        "camera": [
+          -1328.038684,
+          62.07967,
+          825.802605,
+          -0.236447,
+          0.081782,
+          0.019977,
+          0.96799,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "bet-comet",
+          "channel": "main-renderer",
+          "grains": 28500,
+          "ions": 5600,
+          "geometryMounted": true,
+          "relativeBeta": 1,
+          "positionSample": [
+            31.07504,
+            -0.52808,
+            5.54267
+          ],
+          "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+        },
+        "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "flightA": {
+        "position": [
+          -1346.3071041988649,
+          35.32577730657097,
+          798.826603626187
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -1346.3071041988649,
+          35.32577730657097,
+          798.826603626187
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "afterClosingG": {
+        "route": "deep-approach:bet-comet",
+        "mode": "0",
+        "phase": "0.85000",
+        "active": "explore-canvas",
+        "camera": [
+          -1328.038684,
+          62.07967,
+          825.802605,
+          -0.236447,
+          0.081782,
+          0.019977,
+          0.96799,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "id": "bet-comet",
+          "channel": "main-renderer",
+          "grains": 28500,
+          "ions": 5600,
+          "geometryMounted": true,
+          "relativeBeta": 1,
+          "positionSample": [
+            31.07504,
+            -0.52808,
+            5.54267
+          ],
+          "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+        },
+        "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:bet-comet",
+    "mode": "0",
+    "phase": "0.85000",
+    "active": "compare",
+    "camera": [
+      -1328.038684,
+      62.07967,
+      825.802605,
+      -0.236447,
+      0.081782,
+      0.019977,
+      0.96799,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "id": "bet-comet",
+      "channel": "main-renderer",
+      "grains": 28500,
+      "ions": 5600,
+      "geometryMounted": true,
+      "relativeBeta": 1,
+      "positionSample": [
+        31.07504,
+        -0.52808,
+        5.54267
+      ],
+      "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+    },
+    "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+  },
+  "flight0": {
+    "sys": "betelgeuse-supergiant",
+    "id": "bet-comet",
+    "active": true,
+    "flight": {
+      "position": [
+        -1346.3071041988649,
+        35.32577730657097,
+        798.826603626187
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "betelgeuse-supergiant",
+    "id": "bet-comet",
+    "active": true,
+    "flight": {
+      "position": [
+        -1346.8046808261506,
+        35.481487595072046,
+        800.0004747207246
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "betelgeuse-supergiant",
+    "id": "bet-comet",
+    "active": false,
+    "flight": {
+      "position": [
+        -1346.8046808261506,
+        35.481487595072046,
+        800.0004747207246
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "betelgeuse-supergiant",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        -1347.575668457185,
+        33.171242319950686,
+        795.5972188902954
+      ],
+      "velocity": [
+        -2.5953248971658027,
+        -7.776826553028837,
+        -14.822390172429385
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "reentry": {
+    "route": "deep-approach:bet-comet",
+    "mode": "0",
+    "phase": "0.85750",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "id": "bet-comet",
+      "channel": "main-renderer",
+      "grains": 28500,
+      "ions": 5600,
+      "geometryMounted": true,
+      "relativeBeta": 1,
+      "positionSample": [
+        31.07504,
+        -0.52808,
+        5.54267
+      ],
+      "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+    },
+    "status": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+  },
+  "autoDisplacement": 1.2844460053101088,
+  "manualDisplacement": 5.031929755733611,
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.85750",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "bet-outpost",
+  "nonTarget": {
+    "route": "",
+    "mode": "",
+    "phase": "0.85750",
+    "active": "",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "errors": []
+}

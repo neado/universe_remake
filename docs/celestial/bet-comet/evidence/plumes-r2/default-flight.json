@@ -1,0 +1,5940 @@
+{
+  "productSHA": "84adfee27a6d550dece29639be73097a655517a001e5b6b95d9ec51c675aa141",
+  "viewport": [
+    960,
+    540
+  ],
+  "defaultEntry": {
+    "t": 10943.5,
+    "sys": "betelgeuse-supergiant",
+    "active": true,
+    "id": "bet-comet",
+    "mode": "body:bet-comet",
+    "readout": {
+      "mode": 0,
+      "id": "bet-comet",
+      "channel": "main-renderer",
+      "grains": 28500,
+      "ions": 5600,
+      "geometryMounted": true,
+      "relativeBeta": 1,
+      "positionSample": [
+        31.07504,
+        -0.52808,
+        5.54267
+      ],
+      "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+    },
+    "controls": false,
+    "focus": "explore-canvas",
+    "flight": {
+      "position": [
+        -1282.2061287386484,
+        40.279772024919794,
+        783.0709642510332
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "renderer": "high"
+  },
+  "naturalExit": {
+    "t": 57339.90000000037,
+    "sys": "betelgeuse-supergiant",
+    "active": false,
+    "id": "bet-comet",
+    "mode": "body:bet-comet",
+    "readout": null,
+    "controls": false,
+    "focus": "explore-canvas",
+    "flight": {
+      "position": [
+        -1503.6628367477708,
+        59.99690473383926,
+        629.6694318026164
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "renderer": "high"
+  },
+  "finalActive": {
+    "t": 57036,
+    "sys": "betelgeuse-supergiant",
+    "active": true,
+    "id": "bet-comet",
+    "mode": "body:bet-comet",
+    "readout": {
+      "mode": 0,
+      "id": "bet-comet",
+      "channel": "main-renderer",
+      "grains": 28500,
+      "ions": 5600,
+      "geometryMounted": true,
+      "relativeBeta": 1,
+      "positionSample": [
+        31.07504,
+        -0.52808,
+        5.54267
+      ],
+      "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+    },
+    "controls": false,
+    "focus": "explore-canvas",
+    "flight": {
+      "position": [
+        -1502.4650350550796,
+        59.82568861321104,
+        630.3217453300446
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "renderer": "high"
+  },
+  "wallSeconds": 45.328633069992065,
+  "realCDPFrames": 98,
+  "pathLength": 279.7695169951322,
+  "firstToLastDisplacement": 268.75333030114984,
+  "preW": {
+    "t": 59699.40000000037,
+    "sys": "betelgeuse-supergiant",
+    "active": true,
+    "id": "bet-comet",
+    "mode": "body:bet-comet",
+    "readout": {
+      "mode": 0,
+      "id": "bet-comet",
+      "channel": "main-renderer",
+      "grains": 28500,
+      "ions": 5600,
+      "geometryMounted": true,
+      "relativeBeta": 1,
+      "positionSample": [
+        31.07504,
+        -0.52808,
+        5.54267
+      ],
+      "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+    },
+    "controls": false,
+    "focus": "explore-canvas",
+    "flight": {
+      "position": [
+        -1415.3912268948307,
+        60.04449864938684,
+        613.6263551031394
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "renderer": "high"
+  },
+  "takeover": {
+    "t": 59923.90000000037,
+    "sys": "betelgeuse-supergiant",
+    "active": false,
+    "id": null,
+    "mode": "body:bet-comet",
+    "readout": null,
+    "controls": false,
+    "focus": "explore-canvas",
+    "flight": {
+      "position": [
+        -1415.3912268948307,
+        60.04449864938684,
+        613.6263551031394
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "renderer": "high"
+  },
+  "manual": {
+    "t": 60657.700000000186,
+    "sys": "betelgeuse-supergiant",
+    "active": false,
+    "id": null,
+    "mode": "body:bet-comet",
+    "readout": null,
+    "controls": false,
+    "focus": "explore-canvas",
+    "flight": {
+      "position": [
+        -1420.6967837021168,
+        57.72540473821814,
+        610.8264463931873
+      ],
+      "velocity": [
+        -17.297079594594557,
+        -7.560667697259634,
+        -9.128211340065763
+      ]
+    },
+    "renderer": "high"
+  },
+  "manualDisplacement": 6.431688610950153,
+  "positions": [
+    {
+      "t": 10943.5,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1282.2061287386484,
+          40.279772024919794,
+          783.0709642510332
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 11252.100000000093,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1283.191464097736,
+          40.3963748537911,
+          781.8827214866396
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 11558,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1285.1919434792717,
+          40.594565420840325,
+          779.4075036154169
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 11868,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1289.168571182633,
+          40.95408757891917,
+          774.5233094344526
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 12187.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1291.1448635366771,
+          41.115943127405096,
+          772.1142854088378
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 12507,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1293.1132339486458,
+          41.26623829430633,
+          769.7272829920793
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 12822.600000000093,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1295.073749206408,
+          41.40527496366992,
+          767.3622852928589
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 13136.100000000093,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1297.0264742768018,
+          41.53336964516333,
+          765.019278078337
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 13441.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1300.908805573616,
+          41.75806759854366,
+          760.3991909545429
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 13752.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1302.8385340834209,
+          41.85537004774952,
+          758.1220950781038
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 14061.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1304.760717320459,
+          41.94312725926595,
+          755.8669575426933
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 14367.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1306.675413645748,
+          42.02171708812635,
+          753.6337759853833
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 14676.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1308.5826806466569,
+          42.09152720461999,
+          751.4225500713369
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 14983.900000000373,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1310.4825753376133,
+          42.15295424555448,
+          749.2332813563737
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 15289.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1310.4825753376133,
+          42.15295424555448,
+          749.2332813563737
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 15598.5,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1314.0479725076293,
+          42.275070040690935,
+          745.1435007675144
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 15903,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1314.0479725076293,
+          42.275070040690935,
+          745.1435007675144
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 16209.900000000373,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1317.7996377443822,
+          42.34898011509332,
+          740.9077966521817
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 16514.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1319.6647963529451,
+          42.376127377004835,
+          738.8229213086321
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 16830.600000000093,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1323.0038701537696,
+          42.465949562508754,
+          735.0730035963435
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 17140,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1323.0038701537696,
+          42.465949562508754,
+          735.0730035963435
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 18151.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1324.8503300441587,
+          42.47859006273505,
+          733.0443339570588
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 18466.900000000373,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1328.5148707573594,
+          42.55864722213377,
+          728.9844185299819
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 18801.900000000373,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1330.3419259030015,
+          42.5590844069329,
+          727.0153672154469
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 19104.600000000093,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1333.9760442211714,
+          42.549457162718625,
+          723.1434386451108
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 19407.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1335.7832491877111,
+          42.54025629952193,
+          721.2405768251552
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 19719.400000000373,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1337.5839843442634,
+          42.5286999238187,
+          719.359790899533
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 20035,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1337.5839843442634,
+          42.5286999238187,
+          719.359790899533
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 20339.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1339.3783287088575,
+          42.51520870655189,
+          717.5010838251245
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 20645.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1341.166365050576,
+          42.50019704263823,
+          715.664455745043
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 20953.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1344.4876176760733,
+          42.512390977775524,
+          712.2230064958
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 21258.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1346.2586053563753,
+          42.495286495048106,
+          710.4458847839443
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 21563,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1346.2586053563753,
+          42.495286495048106,
+          710.4458847839443
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 21879.600000000093,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1348.2009488901685,
+          42.48850073294106,
+          708.4933004438969
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 22192.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1349.9596860891672,
+          42.471692341600296,
+          706.7614048525272
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 22507.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1351.712682870883,
+          42.455581150341736,
+          705.0515025402773
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 22826.900000000373,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1353.4600508899548,
+          42.44051230307646,
+          703.3635559141696
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 23137.100000000093,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1353.4600508899548,
+          42.44051230307646,
+          703.3635559141696
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 23442,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1355.6217200468498,
+          42.45222597385794,
+          701.2364750919434
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 23745.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1357.357217276891,
+          42.440481867672545,
+          699.5950320394243
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 24050.200000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1357.357217276891,
+          42.440481867672545,
+          699.5950320394243
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 24353.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1360.8125750872373,
+          42.42336689033283,
+          696.3773883406275
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 24669.5,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1362.5326806734986,
+          42.41854253558073,
+          694.8010099020626
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 24979.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1362.5326806734986,
+          42.41854253558073,
+          694.8010099020626
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 25284.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1365.9583464847026,
+          42.41759533671429,
+          691.7125883564833
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 25588.600000000093,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1365.9583464847026,
+          42.41759533671429,
+          691.7125883564833
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 25895.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1367.6641342702765,
+          42.42191287649156,
+          690.2002785585008
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 26200.100000000093,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1369.3653640613836,
+          42.42968813392372,
+          688.7090316170735
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 27142.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1371.0621258588917,
+          42.44109673517441,
+          687.2386742385615
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 27460.200000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1372.9487588548066,
+          42.47029141408276,
+          685.5838240272847
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 27763.5,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1374.636418944362,
+          42.48969010899471,
+          684.1558736379878
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 28068.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1377.7774005521142,
+          42.57387312481134,
+          681.4046154137691
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 28371.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1377.7774005521142,
+          42.57387312481134,
+          681.4046154137691
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 28676.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1379.4531488779364,
+          42.60455218014128,
+          680.0306167530385
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 28985.5,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1381.1245578553428,
+          42.63958434561659,
+          678.6762755166095
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 29293.900000000373,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1382.5840107767292,
+          42.70712882700599,
+          677.3674535077683
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 29597.5,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1382.5840107767292,
+          42.70712882700599,
+          677.3674535077683
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 29931.900000000373,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1385.883075624079,
+          42.80010925369613,
+          674.7455081747905
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 30240.900000000373,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1387.5373285031544,
+          42.85195222546982,
+          673.4614275130934
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 30543.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1389.1866414711533,
+          42.90854504882693,
+          672.1960713643336
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 30858.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1390.830811766475,
+          42.96997848461885,
+          670.9493088413577
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 31164.600000000093,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1390.830811766475,
+          42.96997848461885,
+          670.9493088413577
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 31483.600000000093,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1390.830811766475,
+          42.96997848461885,
+          670.9493088413577
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 31795.200000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1393.7347860950472,
+          43.143376602198785,
+          668.491910099295
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 32101.400000000373,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1395.3648053270283,
+          43.21731378603721,
+          667.2904010139052
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 32406,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1396.988921667041,
+          43.29648032510929,
+          666.1073297186675
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 32708.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1398.606931299653,
+          43.38101304921632,
+          664.9427411333519
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 33015.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1400.218653310767,
+          43.471060219879206,
+          663.7967172231278
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 33325.5,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1400.218653310767,
+          43.471060219879206,
+          663.7967172231278
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 33639.60000000009,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1401.823936923277,
+          43.566780419920214,
+          662.6693724349826
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 33948.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1403.4226672917334,
+          43.66834075984703,
+          661.5608477855582
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 34255.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1405.0147695526523,
+          43.77591448416717,
+          660.4713040128482
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 34562.40000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1406.6002109806368,
+          43.88967809281851,
+          659.4009142550801
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 35447.200000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1408.1790012581812,
+          44.00980811464895,
+          658.3498567200419
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 35755.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1411.6214069981309,
+          44.306030489146636,
+          656.0097159850502
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 36074.40000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1413.0744895545633,
+          44.44678547845563,
+          654.9747925650464
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 36388.40000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1416.1748236554683,
+          44.747645652970945,
+          653.0477943963546
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 36692.90000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1416.1748236554683,
+          44.747645652970945,
+          653.0477943963546
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 36995.90000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1417.7160829799352,
+          44.90886988183233,
+          652.1145162383363
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 37311.60000000009,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1419.2516744108482,
+          45.077413374880166,
+          651.2014909926438
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 37625.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1420.781812779756,
+          45.253340393130486,
+          650.308768961124
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 37928.40000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1422.3067170655445,
+          45.4366909629431,
+          649.4363778354734
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 38234.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1425.1049415842767,
+          45.80335936031672,
+          647.5816285678269
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 38540.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1425.1049415842767,
+          45.80335936031672,
+          647.5816285678269
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 38850.40000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1425.1049415842767,
+          45.80335936031672,
+          647.5816285678269
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 39159.200000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1428.1246379145896,
+          46.216252954607484,
+          645.9624101324122
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 39464.90000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1428.1246379145896,
+          46.216252954607484,
+          645.9624101324122
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 39770.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1429.628002415812,
+          46.433652465009835,
+          645.1831371775432
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 40077.60000000009,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1429.628002415812,
+          46.433652465009835,
+          645.1831371775432
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 40387.90000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1431.1272992835238,
+          46.658222488145945,
+          644.4239956764407
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 40699.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1432.6227068758676,
+          46.88983308013156,
+          643.6849000837077
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 41008.5,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1432.6227068758676,
+          46.88983308013156,
+          643.6849000837077
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 41326.200000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1432.6227068758676,
+          46.88983308013156,
+          643.6849000837077
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 41635.5,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1435.1039207355384,
+          47.2880084003449,
+          642.0695394441584
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 41949.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1435.1039207355384,
+          47.2880084003449,
+          642.0695394441584
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 42252.60000000009,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1436.5906147016942,
+          47.535609896494336,
+          641.3767873546157
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 42559.10000000009,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1436.5906147016942,
+          47.535609896494336,
+          641.3767873546157
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 42864.10000000009,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1438.1230912611084,
+          47.792792428620515,
+          640.7393573488987
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 43179.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1439.699116012213,
+          48.05935087644079,
+          640.1550071679637
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 43486.200000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1439.699116012213,
+          48.05935087644079,
+          640.1550071679637
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 43789.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1441.2724496257651,
+          48.332074512586885,
+          639.5898664826349
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 44093.40000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1442.8431649362653,
+          48.6106408525367,
+          639.0437791666691
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 44396.40000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1444.4113297479037,
+          48.89471366355481,
+          638.5165866146273
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 44699.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1444.4113297479037,
+          48.89471366355481,
+          638.5165866146273
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 45004.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1447.5402577654625,
+          49.47797086622244,
+          637.5182398433609
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 45313.5,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1447.5402577654625,
+          49.47797086622244,
+          637.5182398433609
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 45635.90000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1449.1011370728727,
+          49.77642278862042,
+          637.0467572513097
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 45941.90000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1450.6596992294244,
+          50.0789181578803,
+          636.5935129067663
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 46251.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1452.215995965324,
+          50.38506647895025,
+          636.1583377392634
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 46562.200000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1452.215995965324,
+          50.38506647895025,
+          636.1583377392634
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 46864.60000000009,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1453.7700774065113,
+          50.69446924558795,
+          635.7410609238862
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 47168.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1455.3219925400085,
+          51.00672086699075,
+          635.3415099963623
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 47479.5,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1455.3219925400085,
+          51.00672086699075,
+          635.3415099963623
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 47785.40000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1458.4195167160833,
+          51.63811838512572,
+          634.5948884851518
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 48089.90000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1458.4195167160833,
+          51.63811838512572,
+          634.5948884851518
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 48395.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1461.432462792472,
+          52.255140079472085,
+          633.8021199876216
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 48703.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1462.9744925091609,
+          52.57531101344699,
+          633.4864405847218
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 49025.200000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1464.5146439596817,
+          52.89585016169145,
+          633.1874466935494
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 49332.10000000009,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1467.5895190380456,
+          53.53631335182462,
+          632.6387949017256
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 49648.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1467.5895190380456,
+          53.53631335182462,
+          632.6387949017256
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 49954.10000000009,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1470.6575183340453,
+          54.17309445353393,
+          632.1547201288514
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 50258.40000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1472.1890822232735,
+          54.48903705308374,
+          631.936447261574
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 50563.90000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1473.719102644801,
+          54.80278410707856,
+          631.7337768499393
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 50875.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1473.719102644801,
+          54.80278410707856,
+          631.7337768499393
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 51181,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1475.2476427942654,
+          55.1139178673443,
+          631.5465291173743
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 51487.10000000009,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1478.300547457794,
+          55.726699973964514,
+          631.2175866645679
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 51791.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1479.8250509941647,
+          56.02754070486315,
+          631.075537133176
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 52095.60000000009,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1479.8250509941647,
+          56.02754070486315,
+          631.075537133176
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 52398.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1481.3483524138662,
+          56.32415450711207,
+          630.9482011024086
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 52702.60000000009,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1484.2592088323702,
+          56.87354775121237,
+          630.4779894948113
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 53013.90000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1484.2592088323702,
+          56.87354775121237,
+          630.4779894948113
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 53323.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1485.7796090227826,
+          57.15639241356621,
+          630.3905123062299
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 53638.200000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1488.8178055966027,
+          57.70482656868829,
+          630.2575918673923
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 53943.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1490.3357771213546,
+          57.969733137213915,
+          630.2118204234494
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 54259.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1491.8531184998938,
+          58.227997754729955,
+          630.1796274024422
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 54571.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1493.369923600039,
+          58.47931055412248,
+          630.1608560652124
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 54891.60000000009,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1494.8862886656082,
+          58.72337559669243,
+          630.1553529740563
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 55197.200000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1494.8862886656082,
+          58.72337559669243,
+          630.1553529740563
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 55503.80000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1496.4023122183144,
+          58.95991157115275,
+          630.1629681825334
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 55806.30000000028,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1497.9180949485378,
+          59.188652480344054,
+          630.183555418586
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 56109.700000000186,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1497.9180949485378,
+          59.188652480344054,
+          630.183555418586
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 56412,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1499.4337395955858,
+          59.40934831510184,
+          630.2169722605258
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 56725.40000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1500.9493508180822,
+          59.62176571469108,
+          630.2630803054942
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 57036,
+      "sys": "betelgeuse-supergiant",
+      "active": true,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": {
+        "mode": 0,
+        "id": "bet-comet",
+        "channel": "main-renderer",
+        "grains": 28500,
+        "ions": 5600,
+        "geometryMounted": true,
+        "relativeBeta": 1,
+        "positionSample": [
+          31.07504,
+          -0.52808,
+          5.54267
+        ],
+        "label": "粒径偏置：细粒优先 · 强分选 ｜ 相对辐射压 1.00"
+      },
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1502.4650350550796,
+          59.82568861321104,
+          630.3217453300446
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    },
+    {
+      "t": 57339.90000000037,
+      "sys": "betelgeuse-supergiant",
+      "active": false,
+      "id": "bet-comet",
+      "mode": "body:bet-comet",
+      "readout": null,
+      "controls": false,
+      "focus": "explore-canvas",
+      "flight": {
+        "position": [
+          -1503.6628367477708,
+          59.99690473383926,
+          629.6694318026164
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "renderer": "high"
+    }
+  ],
+  "frames": [
+    {
+      "name": "f0.jpg",
+      "t": 1797688430.397007
+    },
+    {
+      "name": "f1.jpg",
+      "t": 1797688430.664298
+    },
+    {
+      "name": "f2.jpg",
+      "t": 1797688431.15803
+    },
+    {
+      "name": "f3.jpg",
+      "t": 1797688431.270182
+    },
+    {
+      "name": "f4.jpg",
+      "t": 1797688432.0508
+    },
+    {
+      "name": "f5.jpg",
+      "t": 1797688432.61341
+    },
+    {
+      "name": "f6.jpg",
+      "t": 1797688433.082828
+    },
+    {
+      "name": "f7.jpg",
+      "t": 1797688433.431112
+    },
+    {
+      "name": "f8.jpg",
+      "t": 1797688433.612766
+    },
+    {
+      "name": "f9.jpg",
+      "t": 1797688433.861789
+    },
+    {
+      "name": "f10.jpg",
+      "t": 1797688434.185566
+    },
+    {
+      "name": "f11.jpg",
+      "t": 1797688434.527595
+    },
+    {
+      "name": "f12.jpg",
+      "t": 1797688434.814909
+    },
+    {
+      "name": "f13.jpg",
+      "t": 1797688435.151936
+    },
+    {
+      "name": "f14.jpg",
+      "t": 1797688435.961069
+    },
+    {
+      "name": "f15.jpg",
+      "t": 1797688436.71644
+    },
+    {
+      "name": "f16.jpg",
+      "t": 1797688436.983681
+    },
+    {
+      "name": "f17.jpg",
+      "t": 1797688437.339821
+    },
+    {
+      "name": "f18.jpg",
+      "t": 1797688437.622077
+    },
+    {
+      "name": "f19.jpg",
+      "t": 1797688437.952898
+    },
+    {
+      "name": "f20.jpg",
+      "t": 1797688438.311089
+    },
+    {
+      "name": "f21.jpg",
+      "t": 1797688438.589907
+    },
+    {
+      "name": "f22.jpg",
+      "t": 1797688439.144137
+    },
+    {
+      "name": "f23.jpg",
+      "t": 1797688439.450181
+    },
+    {
+      "name": "f24.jpg",
+      "t": 1797688440.312553
+    },
+    {
+      "name": "f25.jpg",
+      "t": 1797688440.931222
+    },
+    {
+      "name": "f26.jpg",
+      "t": 1797688441.286935
+    },
+    {
+      "name": "f27.jpg",
+      "t": 1797688441.826988
+    },
+    {
+      "name": "f28.jpg",
+      "t": 1797688442.132909
+    },
+    {
+      "name": "f29.jpg",
+      "t": 1797688442.418377
+    },
+    {
+      "name": "f30.jpg",
+      "t": 1797688442.726971
+    },
+    {
+      "name": "f31.jpg",
+      "t": 1797688442.948042
+    },
+    {
+      "name": "f32.jpg",
+      "t": 1797688443.214607
+    },
+    {
+      "name": "f33.jpg",
+      "t": 1797688443.850202
+    },
+    {
+      "name": "f34.jpg",
+      "t": 1797688444.584143
+    },
+    {
+      "name": "f35.jpg",
+      "t": 1797688445.30143
+    },
+    {
+      "name": "f36.jpg",
+      "t": 1797688445.60376
+    },
+    {
+      "name": "f37.jpg",
+      "t": 1797688446.30552
+    },
+    {
+      "name": "f38.jpg",
+      "t": 1797688446.601131
+    },
+    {
+      "name": "f39.jpg",
+      "t": 1797688446.969973
+    },
+    {
+      "name": "f40.jpg",
+      "t": 1797688447.383571
+    },
+    {
+      "name": "f41.jpg",
+      "t": 1797688447.699571
+    },
+    {
+      "name": "f42.jpg",
+      "t": 1797688448.118086
+    },
+    {
+      "name": "f43.jpg",
+      "t": 1797688448.828954
+    },
+    {
+      "name": "f44.jpg",
+      "t": 1797688449.158141
+    },
+    {
+      "name": "f45.jpg",
+      "t": 1797688450.023599
+    },
+    {
+      "name": "f46.jpg",
+      "t": 1797688450.245671
+    },
+    {
+      "name": "f47.jpg",
+      "t": 1797688451.223872
+    },
+    {
+      "name": "f48.jpg",
+      "t": 1797688451.579285
+    },
+    {
+      "name": "f49.jpg",
+      "t": 1797688451.945723
+    },
+    {
+      "name": "f50.jpg",
+      "t": 1797688452.259316
+    },
+    {
+      "name": "f51.jpg",
+      "t": 1797688452.540706
+    },
+    {
+      "name": "f52.jpg",
+      "t": 1797688452.851787
+    },
+    {
+      "name": "f53.jpg",
+      "t": 1797688453.535305
+    },
+    {
+      "name": "f54.jpg",
+      "t": 1797688453.914719
+    },
+    {
+      "name": "f55.jpg",
+      "t": 1797688454.560799
+    },
+    {
+      "name": "f56.jpg",
+      "t": 1797688454.832066
+    },
+    {
+      "name": "f57.jpg",
+      "t": 1797688455.947536
+    },
+    {
+      "name": "f58.jpg",
+      "t": 1797688456.23897
+    },
+    {
+      "name": "f59.jpg",
+      "t": 1797688456.609339
+    },
+    {
+      "name": "f60.jpg",
+      "t": 1797688456.976597
+    },
+    {
+      "name": "f61.jpg",
+      "t": 1797688457.422644
+    },
+    {
+      "name": "f62.jpg",
+      "t": 1797688458.168938
+    },
+    {
+      "name": "f63.jpg",
+      "t": 1797688458.313807
+    },
+    {
+      "name": "f64.jpg",
+      "t": 1797688458.674781
+    },
+    {
+      "name": "f65.jpg",
+      "t": 1797688460.010119
+    },
+    {
+      "name": "f66.jpg",
+      "t": 1797688460.355371
+    },
+    {
+      "name": "f67.jpg",
+      "t": 1797688461.622927
+    },
+    {
+      "name": "f68.jpg",
+      "t": 1797688462.360035
+    },
+    {
+      "name": "f69.jpg",
+      "t": 1797688462.674415
+    },
+    {
+      "name": "f70.jpg",
+      "t": 1797688463.023295
+    },
+    {
+      "name": "f71.jpg",
+      "t": 1797688463.324079
+    },
+    {
+      "name": "f72.jpg",
+      "t": 1797688463.723854
+    },
+    {
+      "name": "f73.jpg",
+      "t": 1797688464.02247
+    },
+    {
+      "name": "f74.jpg",
+      "t": 1797688464.405231
+    },
+    {
+      "name": "f75.jpg",
+      "t": 1797688465.103388
+    },
+    {
+      "name": "f76.jpg",
+      "t": 1797688465.526547
+    },
+    {
+      "name": "f77.jpg",
+      "t": 1797688466.612706
+    },
+    {
+      "name": "f78.jpg",
+      "t": 1797688466.910575
+    },
+    {
+      "name": "f79.jpg",
+      "t": 1797688467.193906
+    },
+    {
+      "name": "f80.jpg",
+      "t": 1797688467.541252
+    },
+    {
+      "name": "f81.jpg",
+      "t": 1797688467.858212
+    },
+    {
+      "name": "f82.jpg",
+      "t": 1797688468.222782
+    },
+    {
+      "name": "f83.jpg",
+      "t": 1797688468.534191
+    },
+    {
+      "name": "f84.jpg",
+      "t": 1797688468.841117
+    },
+    {
+      "name": "f85.jpg",
+      "t": 1797688469.450724
+    },
+    {
+      "name": "f86.jpg",
+      "t": 1797688469.746175
+    },
+    {
+      "name": "f87.jpg",
+      "t": 1797688470.731576
+    },
+    {
+      "name": "f88.jpg",
+      "t": 1797688471.047513
+    },
+    {
+      "name": "f89.jpg",
+      "t": 1797688471.759638
+    },
+    {
+      "name": "f90.jpg",
+      "t": 1797688472.076602
+    },
+    {
+      "name": "f91.jpg",
+      "t": 1797688472.370575
+    },
+    {
+      "name": "f92.jpg",
+      "t": 1797688472.69234
+    },
+    {
+      "name": "f93.jpg",
+      "t": 1797688473.021312
+    },
+    {
+      "name": "f94.jpg",
+      "t": 1797688473.333292
+    },
+    {
+      "name": "f95.jpg",
+      "t": 1797688474.21894
+    },
+    {
+      "name": "f96.jpg",
+      "t": 1797688474.623524
+    },
+    {
+      "name": "f97.jpg",
+      "t": 1797688475.72564
+    }
+  ],
+  "errors": []
+}
