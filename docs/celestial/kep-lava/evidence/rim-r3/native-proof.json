@@ -1,0 +1,146 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "kep-lava",
+  "sourceCommit": "57765932e195861654acbd716cb34e8e12b08cce4b11039245de4cb0fed6f73b",
+  "build": "c260d4ce3ef4356ea737731e3e6a93b54ac911b332dd5b6155ca7cda16d15024",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "6280c2c411bfb49ca58f8bf9cf9646511e6a28dbf771deac36421c214cd14bca"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "e7082894279afaf066a9b6e73cc7fcb614b8f5318bdef382723185f6300b9197"
+    }
+  },
+  "routes": {
+    "deep-approach:kep-lava": {
+      "kind": "flight-scene",
+      "entry": "常规 Kepler Oceanica 目录进入即见地貌。",
+      "exit": "默认导览自然退出；另测 Esc 与 W。",
+      "reset": "四组 A/B/A 同机位逐像素复原；重访默认高位。",
+      "focus": "Esc 后焦点回画布。",
+      "neighbor": "kep-gas-moon 不串线，其后重访原目标。",
+      "change": {
+        "action": "同机位 59% 高位切至低位，HUD 外平均亮度（8bit）",
+        "channel": "main-renderer",
+        "before": 69.0276,
+        "after": 56.9762
+      },
+      "report": {
+        "file": "trial.json",
+        "sha256": "62f69643f87a3c8cae687ef0cbcbe8fdc2587d9b0f8f4587115128cfdf29368c"
+      }
+    }
+  },
+  "frames": [
+    {
+      "file": "08-high.png",
+      "sha256": "5b6990cdc5aef4036c05604bcdcc80418b0825d3d9c359c1ff3c6ac8d7c194f8",
+      "caption": "8% · 高熔面与浮壳",
+      "route": "deep-approach:kep-lava",
+      "viewport": [
+        1600,
+        900
+      ],
+      "build": "c260d4ce3ef4356ea737731e3e6a93b54ac911b332dd5b6155ca7cda16d15024",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "08-low.png",
+      "sha256": "a7046722b8745020ce5eacffe03cbf7cad5767e5075cdf306b1e68ff9a42fcb1",
+      "caption": "8% · 熔面回落与露出的坑壁",
+      "route": "deep-approach:kep-lava",
+      "viewport": [
+        1600,
+        900
+      ],
+      "build": "c260d4ce3ef4356ea737731e3e6a93b54ac911b332dd5b6155ca7cda16d15024",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "32-high.png",
+      "sha256": "2042716a7545d7beab71a2f90a7fdabaef9a8a48a64a62226e3c7edf96a5b061",
+      "caption": "32% · 高熔面与浮壳",
+      "route": "deep-approach:kep-lava",
+      "viewport": [
+        1600,
+        900
+      ],
+      "build": "c260d4ce3ef4356ea737731e3e6a93b54ac911b332dd5b6155ca7cda16d15024",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "32-low.png",
+      "sha256": "b295092b262f695bc4062b2c324645e075861b838e9c92f48c75a8f8ef84e83e",
+      "caption": "32% · 熔面回落与露出的坑壁",
+      "route": "deep-approach:kep-lava",
+      "viewport": [
+        1600,
+        900
+      ],
+      "build": "c260d4ce3ef4356ea737731e3e6a93b54ac911b332dd5b6155ca7cda16d15024",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "59-high.png",
+      "sha256": "8ace921707ec353ed3efc4dc13408343c436f4749611c7af8078685c747b677d",
+      "caption": "59% · 高熔面与浮壳",
+      "route": "deep-approach:kep-lava",
+      "viewport": [
+        1600,
+        900
+      ],
+      "build": "c260d4ce3ef4356ea737731e3e6a93b54ac911b332dd5b6155ca7cda16d15024",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "59-low.png",
+      "sha256": "6a652d225409c33e45d238cb6d072d5180cbbbdee903bb943147a91647530067",
+      "caption": "59% · 熔面回落与露出的坑壁",
+      "route": "deep-approach:kep-lava",
+      "viewport": [
+        1600,
+        900
+      ],
+      "build": "c260d4ce3ef4356ea737731e3e6a93b54ac911b332dd5b6155ca7cda16d15024",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "86-high.png",
+      "sha256": "55a11488a4034ee56e8e8dbb5a1a1158420b2c5288344e53611ac40c6e33bf70",
+      "caption": "86% · 高熔面与浮壳",
+      "route": "deep-approach:kep-lava",
+      "viewport": [
+        1600,
+        900
+      ],
+      "build": "c260d4ce3ef4356ea737731e3e6a93b54ac911b332dd5b6155ca7cda16d15024",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    },
+    {
+      "file": "86-low.png",
+      "sha256": "31db542305a6e9711182afbebf62c7151807c2aa7169b5fe33529f08c62e2118",
+      "caption": "86% · 熔面回落与露出的坑壁",
+      "route": "deep-approach:kep-lava",
+      "viewport": [
+        1600,
+        900
+      ],
+      "build": "c260d4ce3ef4356ea737731e3e6a93b54ac911b332dd5b6155ca7cda16d15024",
+      "origin": "game-capture",
+      "captureScope": "viewport"
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "913586a48e0c20db26d62ed1c5e0220efc6d28f1451d2e3a2dd435ece8829ad4"
+  }
+}
