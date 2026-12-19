@@ -1,3 +1,4 @@
+import {heightQ} from './shore-height.mjs';
 import * as T from 'three';
 export const F=new T.Vector3(680,8,420).normalize(), R=F.clone().cross(new T.Vector3(0,1,0)).normalize(), U=R.clone().cross(F).normalize();
 export const at=(a,b)=>F.clone().multiplyScalar(Math.cos(a)*Math.cos(b)).addScaledVector(R,Math.sin(a)*Math.cos(b)).addScaledVector(U,Math.sin(b));
@@ -34,29 +35,51 @@ export function stratigraphy(l,b){
  const spur=.35*Math.sin(21*l)+.25*Math.sin(46*l-9*b);const scarf=.015*Math.exp(-(((ab-.21-.021*spur)/.034)**2))*smooth(-1.2,-.5,l)*(1-smooth(1.6,2.1,l));
  return base+rim+shieldsH+scarf-depth-channel;
 }
-export function crust(r,n=380,m=192){
- const pos=[],val=[],ix=[], extra=new Map(), cells=new Uint8Array(n*m);
- // Keep the original grid away from the vent system. Refine ONLY cells on
- // the surveyed walls, connecting each fine boundary to its coarse neighbor.
- const vertex=(X,Y)=>{const a=(X/(4*n)-.5)*2*Math.PI,b=(Y/(4*m)-.5)*Math.PI,p=at(a,b);
- const h=stratigraphy(a,b)*smooth(.005,.27,Math.cos(b))*smooth(0,.35,Math.PI-Math.abs(a));
- pos.push(p.x*r*(1+h),p.y*r*(1+h),p.z*r*(1+h));val.push(h);return val.length-1;};
- for(let j=0;j<=m;j++)for(let i=0;i<=n;i++)vertex(4*i,4*j);
- const point=(x,y)=>{if(!(x%4||y%4))return y/4*(n+1)+x/4;
- const key=y*(4*n+1)+x;if(!extra.has(key))extra.set(key,vertex(x,y));return extra.get(key);};
- for(let j=0;j<m;j++){const b=((j+.5)/m-.5)*Math.PI;
- if(Math.abs(b)>.57)continue;
+
+// Bake only radial offsets, never images. The same topology and full model
+// are used by the offline baker and for noncanonical diagnostic grids.
+export function buildCrust(r,n,m,heights){
+ const cells=new Uint8Array(n*m), pitch=n*4+1;
+ let fine=0,medium=0;
+ for(let j=0;j<m;j++){const b=((j+.5)/m-.5)*Math.PI;if(Math.abs(b)>.57)continue;
  for(let i=0;i<n;i++){const a=((i+.5)/n-.5)*2*Math.PI,ab=b-spine(a);
- for(const [c,w,h,d,off,skew] of pits){if(Math.abs(a-c)>1.52*w+.018||Math.abs(ab-off+skew*(a-c))>1.52*h+.018)continue;
- const e=outline(a,b,c,w,h,off,skew);if(e>.12 && e<1.48){cells[j*n+i]=1;break;}}}}
- const refined=(i,j)=>i>=0&&i<n&&j>=0&&j<m&&cells[j*n+i], quad=(x,y,k)=>{let a=point(x,y),b=point(x,y+k),c=point(x+k,y),d=point(x+k,y+k);ix.push(a,b,c,c,b,d);};
- for(let j=0;j<m;j++)for(let i=0;i<n;i++){const X=4*i,Y=4*j;
- if(refined(i,j)){for(let h=0;h<4;h++)for(let w=0;w<4;w++)quad(X+w,Y+h,1);continue;}
- const steps=[refined(i-1,j),refined(i,j+1),refined(i+1,j),refined(i,j-1)];
- if(!steps.some(Boolean)){quad(X,Y,4);continue;}
- const ring=[],cx=point(X+2,Y+2);for(const [k,[dx,dy,ux,uy]] of [[0,0,0,1],[0,4,1,0],[4,4,0,-1],[4,0,-1,0]].entries())
- for(let h=0;h<4;h+=steps[k]?1:4)ring.push(point(X+dx+ux*h,Y+dy+uy*h));
- for(let k=0;k<ring.length;k++)ix.push(cx,ring[k],ring[(k+1)%ring.length]);}
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('altitude',new T.Float32BufferAttribute(val,1));g.setIndex(ix);g.computeVertexNormals();
- g.userData.refinedCells=cells.reduce((a,b)=>a+b,0);return g;
+ for(let k=0;k<pits.length;k++){const [c,w,h,d,off,skew]=pits[k];
+ if(Math.abs(a-c)>1.52*w+.018||Math.abs(ab-off+skew*(a-c))>1.52*h+.018)continue;
+ const e=outline(a,b,c,w,h,off,skew);if(e<=.12||e>=1.48)continue;
+ // Keep the close pass's overlapping master/choke walls at the R3 resolution;
+ // other sinks retain fine rim crests, with half steps on their shoulders.
+ if((k===5||k===6)&&e>.31&&e<1.32||(e>.83&&e<1.08)){cells[j*n+i]=4;break;}cells[j*n+i]=2;
+ }
+ const d=cells[j*n+i];if(d===4)fine++;else if(d===2)medium++;}}
+ const span=(i,j)=>i>=0&&i<n&&j>=0&&j<m?cells[j*n+i]||1:1;
+ // Integer lattice lookup, no floating keys and no duplicates at T-joints.
+ const slots=new Int32Array(pitch*(m*4+1)), xy=[],indices=[];
+ const point=(x,y)=>{const k=x+y*pitch;let h=slots[k];if(!h){xy.push(k);h=slots[k]=xy.length;}return h-1;};
+ for(let j=0;j<m;j++)for(let i=0;i<n;i++){
+ const d=span(i,j),step=4/d,x0=4*i,y0=4*j;
+ const L=span(i-1,j),T=span(i,j+1),R=span(i+1,j),B=span(i,j-1);
+ for(let sy=0;sy<d;sy++)for(let sx=0;sx<d;sx++){
+ const x=x0+sx*step,y=y0+sy*step;
+ let l=sx===0&&L>d?L/d:1,t=sy===d-1&&T>d?T/d:1,q=sx===d-1&&R>d?R/d:1,b=sy===0&&B>d?B/d:1;
+ if(l+t+q+b===4){let a=point(x,y),b=point(x,y+step),c=point(x+step,y),d=point(x+step,y+step);indices.push(a,b,c,c,b,d);continue;}
+ // A center vertex is integer for d=1 or 2 (d=4 needs no finer neighbor).
+ const mid=point(x+step/2,y+step/2);let first=-1,last=-1;const spoke=(a,h)=>{const v=point(a,h);if(first<0)first=v;else indices.push(mid,last,v);last=v;};
+ for(let k=0;k<l;k++)spoke(x,y+step*k/l);for(let k=0;k<t;k++)spoke(x+step*k/t,y+step);for(let k=0;k<q;k++)spoke(x+step,y+step-step*k/q);for(let k=0;k<b;k++)spoke(x+step-step*k/b,y);indices.push(mid,last,first);
+ }}
+ if(heights&&heights.length!==xy.length)throw new Error('kep-lava height bake/topology mismatch');
+ const lon=Array.from({length:pitch},(_,x)=>(x/(4*n)-.5)*2*Math.PI),lat=Array.from({length:4*m+1},(_,y)=>(y/(4*m)-.5)*Math.PI);
+ const A=lon.map(a=>at(a,0)),cc=lat.map(Math.cos),ss=lat.map(Math.sin),pos=new Float32Array(xy.length*3),alt=new Float32Array(xy.length);
+ for(let i=0;i<xy.length;i++){const k=xy[i],y=Math.floor(k/pitch),x=k-y*pitch;
+ const h=heights?heights[i]/131072:stratigraphy(lon[x],lat[y])*smooth(.005,.27,cc[y])*smooth(0,.35,Math.PI-Math.abs(lon[x]));
+ const v=A[x],cr=cc[y]*(1+h)*r,sr=ss[y]*(1+h)*r,j=i*3;pos[j]=v.x*cr+U.x*sr;pos[j+1]=v.y*cr+U.y*sr;pos[j+2]=v.z*cr+U.z*sr;alt[i]=h;}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('altitude',new T.BufferAttribute(alt,1));g.setIndex(new T.BufferAttribute(new Uint32Array(indices),1));g.computeVertexNormals();
+ // Normalized signed shorts are converted to [-1,1] on vertex fetch.
+ const normal=g.attributes.normal.array,packed=new Int16Array(normal.length);for(let i=0;i<normal.length;i++)packed[i]=Math.round(normal[i]*32767);
+ g.setAttribute('normal',new T.BufferAttribute(packed,3,true));g.userData={refinedCells:fine+medium,fine,medium};return g;
+}
+let cachedH;
+export function crust(r,n=380,m=192){
+ if(n!==380||m!==192)return buildCrust(r,n,m,null);
+ if(!cachedH){const s=atob(heightQ);cachedH=new Int16Array(s.length/2);for(let i=0;i<cachedH.length;i++)cachedH[i]=s.charCodeAt(2*i)|(s.charCodeAt(2*i+1)<<8);}
+ return buildCrust(r,n,m,cachedH);
 }

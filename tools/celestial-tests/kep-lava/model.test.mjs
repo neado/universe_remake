@@ -29,3 +29,9 @@ test('fine grid is regional; fractured plate crowns have relief and clipped brok
  for(let i=0;i<rp.count;i++){let r=q.fromBufferAttribute(rp,i).length()/11.4;if(r>1.007)crown++;if(r<1.0004)contact++;}
  assert(crown>10&&contact>500);api.dispose();
 });
+test('offline radial field tracks the analytic map within one quantization step at every vertex',async()=>{
+ const {buildCrust,crust}=await import('../../../src/celestial-observers/kep-lava/terrain.mjs'),ref=buildCrust(1,380,192,null),g=crust(1);
+ assert.deepEqual(ref.index.array,g.index.array);assert(g.index.count/3<225000);
+ const a=g.attributes.altitude,b=ref.attributes.altitude;for(let i=0;i<a.count;i++)assert(Math.abs(a.getX(i)-b.getX(i))<1/131072);
+ assert(g.attributes.normal.normalized);assert(g.userData.medium>1200);ref.dispose();g.dispose();
+});
