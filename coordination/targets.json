@@ -2143,9 +2143,12 @@
       "id": "arr-gas",
       "lane": "nearby",
       "system": "arrakis-dune",
-      "state": "open",
+      "state": "integrated",
       "routes": [
         "deep-approach:arr-gas"
+      ],
+      "local_evidence_builds": [
+        "0372c7aaf1eb6a38cc8e6a4a8a9969c1ba8e620847842166981a1579100aba01"
       ]
     },
     {
@@ -2161,9 +2164,12 @@
       "id": "arr-comet",
       "lane": "nearby",
       "system": "arrakis-dune",
-      "state": "open",
+      "state": "integrated",
       "routes": [
         "deep-approach:arr-comet"
+      ],
+      "local_evidence_builds": [
+        "0372c7aaf1eb6a38cc8e6a4a8a9969c1ba8e620847842166981a1579100aba01"
       ]
     },
     {
