@@ -1,3 +1,5 @@
+import {arrival as arrakisCometArrival} from '../celestial-observers/arr-comet/camera.mjs';
+import {stormSurvey} from '../celestial-observers/arr-gas/trajectory.mjs';
 import {flyby as velaCapFlyby} from '../celestial-observers/vela-icegiant/geometry.mjs';
 import {canyonPass} from '../celestial-observers/arr-desert/passage.mjs';
 import {quarryPass} from '../celestial-observers/arr-belt/camera.mjs';
@@ -618,6 +620,7 @@ export function getBodyShowcaseMeta(spec) {
  */
 import {riftPass} from '../celestial-observers/vela-lava/flight.mjs';
 export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
+  if(spec?.id==='arr-comet' && ctx.systemId==='arrakis-dune'){const pose=arrakisCometArrival(spec,uRaw,ctx);if(pose)return pose;}
   if(spec?.id==='vela-lava'&&ctx.systemId==='vela-pulsar'&&ctx.THREE){const m=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(m)return riftPass(ctx.THREE,m,spec.radius,uRaw)}
   if(ctx.systemId==='arrakis-dune' && spec?.id==='arr-desert'){const pose=canyonPass(spec,uRaw,ctx); if(pose)return pose;}
   if (ctx.systemId === 'ancient-gate' && spec?.id === 'ori-comet') return orionCometFlight(spec,uRaw,ctx);
@@ -673,6 +676,7 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
   const THREE = ctx?.THREE;
 
   if(THREE && ctx.systemId==='vela-pulsar' && spec.id==='vela-icegiant'){const m=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(m)return velaCapFlyby(THREE,m,spec.radius,u);}
+  if(THREE && ctx.systemId==='arrakis-dune' && spec.id==='arr-gas'){const m=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(m)return stormSurvey(m,spec.radius,u);}
   if(THREE && ctx.systemId==='ancient-gate' && spec.id==='ori-ice'){const m=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(m)return fractureTrack(THREE,m,spec.radius,u); }
   if (THREE && isHeliosSpokes(ctx.systemId,spec)) {
     const live=ctx.wonders?.find(w=>w.id===spec.id)?.mesh?.position;

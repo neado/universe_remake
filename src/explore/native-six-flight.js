@@ -1,3 +1,5 @@
+import {createNativeEffect as arrakisFan} from '../celestial-observers/arr-comet/native.mjs';
+import {createNativeEffect as arrGasWind} from '../celestial-observers/arr-gas/native.mjs';
 import {createNativeEffect as velaBanks} from '../celestial-observers/vela-icegiant/native.mjs';
 import {createNativeEffect as arrCanyon} from '../celestial-observers/arr-desert/native.mjs';
 import {createNativeEffect as ochreSection} from '../celestial-observers/arr-belt/native.mjs';
@@ -27,6 +29,8 @@ import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-m
 
 import {createNativeEffect as rift} from '../celestial-observers/vela-lava/native.mjs';
 const targets = new Map([
+  ['arr-comet',['arrakis-dune',arrakisFan,'断弧尘锋时相',null,{defaultOnEntry:true}]],
+  ['arr-gas',['arrakis-dune',arrGasWind,'风暴细丝差速平流',null,{defaultOnEntry:true}]],
   ['vela-lava',['vela-pulsar',rift,'裂壳回凝对照',null,{defaultOnEntry:true}]],
   ['arr-desert',['arrakis-dune',arrCanyon,'大峡谷光照地形 · 等高线',null,{defaultOnEntry:true}]],
   ['arr-belt',['arrakis-dune',ochreSection,'角砾剖面对照',null,{defaultOnEntry:true}]],
