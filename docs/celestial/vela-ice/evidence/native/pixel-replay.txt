@@ -1,0 +1,4 @@
+8%: same 8 camera values; 14020 changing pixels; restore max 0
+32%: same 8 camera values; 15783 changing pixels; restore max 0
+59%: same 8 camera values; 51136 changing pixels; restore max 0
+86%: same 8 camera values; 8421 changing pixels; restore max 0

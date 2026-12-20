@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "worker": "dot-atlas-6b22368fa88083eaa62bc98d5a22eee7",
+  "slot": 1,
+  "id": "vela-ice",
+  "base": "82a2a8d515d70215fac02d5149e9ba1ec5804cc803b142c2092ef1ae35f17d6b",
+  "lease": "a8b619986cb675b5dbac08e644881bd0974ac97a2c8e0f232a0e0f3e7d2208e9",
+  "changed": [
+    "docs/celestial/vela-ice/README.md",
+    "src/celestial-observers/vela-ice/native.mjs",
+    "src/celestial-observers/vela-ice/terrain.mjs",
+    "tools/celestial-tests/vela-ice/live.mjs",
+    "tools/celestial-tests/vela-ice/replay.mjs",
+    "tools/celestial-tests/vela-ice/terrain.test.mjs",
+    "tools/celestial-tests/vela-ice/timing.mjs",
+    "tools/celestial-tests/vela-ice/verify-images.py"
+  ]
+}

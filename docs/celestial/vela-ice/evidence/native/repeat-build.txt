@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "standalone": "cold5/dist/atlas-drift.html",
+  "bytes": 14980039,
+  "externalAssets": 0
+}
+{"status":"PASS","outFile":"cold5/dist/explore/atlas-explore.html","bytes":28780479}
+6280c2c411bfb49ca58f8bf9cf9646511e6a28dbf771deac36421c214cd14bca  cold5/dist/atlas-drift.html
+f1ef3b646fa3fed20e7b2db5af9657ae1bf8ad594ab2a2ff30e094927cc74984  cold5/dist/explore/atlas-explore.html

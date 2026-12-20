@@ -1,0 +1,25 @@
+{
+  "build": "0560e6ef9271200528d09c2f5d5c29e2807cf424878555c308f55cc36a711686",
+  "productSHA": "f1ef3b646fa3fed20e7b2db5af9657ae1bf8ad594ab2a2ff30e094927cc74984",
+  "realCDPFrames": 101,
+  "wallSeconds": 83.18958711624146,
+  "encoded": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 960,
+        "height": 540,
+        "nb_read_frames": "101"
+      }
+    ],
+    "format": {
+      "duration": "83.240000",
+      "size": "2177072"
+    }
+  },
+  "video": {
+    "file": "default-flight.webm",
+    "sha256": "ea7f1d9eb0b25b27e5999a3c95b30983a3fb42dc6b5aa7daff7f007324f0c95b"
+  }
+}

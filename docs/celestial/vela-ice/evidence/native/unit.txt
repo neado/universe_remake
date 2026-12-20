@@ -1,0 +1,18 @@
+✔ four arcuate joins continuous, not four unrelated stamps (1.31851ms)
+✔ open throat below nonuniform paired summits (4.567816ms)
+✔ profile changes only in mapped arc, not globally (0.902432ms)
+✔ physical geometry includes independently moving wall vertices, distant shell costs less (221.477621ms)
+✔ mode changes only uniform and restores actual original vertex height (212.292186ms)
+✔ free flight post-exit keeps lower-cost shell; neighbor never gets it (369.604658ms)
+✔ scope rejects foreign route and invalid radii (1.083095ms)
+✔ real near pass never intersects ice, retreats, no jump (1.659685ms)
+✔ all shelf vertices belong to one indexed surface, no detached shard triangles (249.002137ms)
+✔ hide original sphere draw only; stock polar plume children keep camera visibility in both modes (312.469687ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1728.749847

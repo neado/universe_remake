@@ -1,0 +1,74 @@
+[
+  {
+    "phase": 8,
+    "camera": [
+      -2165.768577,
+      28.672973,
+      -1442.4362,
+      -0.101073,
+      0.360372,
+      0.158117,
+      0.913737,
+      40
+    ],
+    "mode": "0",
+    "route": "deep-approach:vela-ice",
+    "quality": "high",
+    "timeScale": 0,
+    "productSHA": "4dac821c14b7e105f87de83e7083403e3b491318c7483e68085acbd467dd0154"
+  },
+  {
+    "phase": 32,
+    "camera": [
+      -2172.431032,
+      29.283351,
+      -1464.374511,
+      -0.222181,
+      0.485321,
+      0.225315,
+      0.815066,
+      40
+    ],
+    "mode": "0",
+    "route": "deep-approach:vela-ice",
+    "quality": "high",
+    "timeScale": 0,
+    "productSHA": "4dac821c14b7e105f87de83e7083403e3b491318c7483e68085acbd467dd0154"
+  },
+  {
+    "phase": 59,
+    "camera": [
+      -2178.250784,
+      28.231248,
+      -1476.757774,
+      -0.232076,
+      0.63755,
+      0.254005,
+      0.689313,
+      40
+    ],
+    "mode": "0",
+    "route": "deep-approach:vela-ice",
+    "quality": "high",
+    "timeScale": 0,
+    "productSHA": "4dac821c14b7e105f87de83e7083403e3b491318c7483e68085acbd467dd0154"
+  },
+  {
+    "phase": 86,
+    "camera": [
+      -2175.751615,
+      31.026832,
+      -1490.789611,
+      -0.194605,
+      0.837508,
+      0.239993,
+      0.45068,
+      40
+    ],
+    "mode": "0",
+    "route": "deep-approach:vela-ice",
+    "quality": "high",
+    "timeScale": 0,
+    "productSHA": "4dac821c14b7e105f87de83e7083403e3b491318c7483e68085acbd467dd0154"
+  }
+]

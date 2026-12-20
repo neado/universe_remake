@@ -42,11 +42,12 @@ async function run(id) {
  const settled=()=>p.waitForTimeout(550);
  async function select(target) {
    const choice=p.locator('button.colony-item[data-body-id="'+target+'"] strong');
-   // Esc from a plain neighboring showcase can itself reopen the catalog.
-   // Pressing G unconditionally would close that already-open player menu.
-   await p.waitForTimeout(350);
-   if(!await choice.isVisible()) await p.keyboard.press('g');
-   await choice.waitFor({state:'visible'});await choice.click();
+   for(let j=0;j<3&&!await choice.isVisible();j++){
+    await p.waitForTimeout(450);if(await choice.isVisible())break;
+    const menu=p.locator('#btn-colony');if(j>0||!await menu.isVisible()){await p.keyboard.press('1');await p.waitForTimeout(500)}
+    if(!await choice.isVisible()){if(await menu.isVisible())await menu.click();else await p.keyboard.press('Shift+g');}
+    await p.waitForTimeout(550);
+   }await choice.waitFor({state:'visible',timeout:15000});await choice.click();
    await p.waitForFunction(t=>window.__ATLAS_EXPLORE__.getStatus().lockedWonderId===t,target);
  }
  async function setPhase(value) {
@@ -93,14 +94,15 @@ async function run(id) {
   assert.equal(entry.active,'compare');
   assert(await selector('instrument').isHidden());
   assert.equal(Number(entry.mode),0);
-  const frames=[];
+  let frames=[];
   // Old comparison is a separate frozen product: same HUD, trajectory,
   // viewport, and preset, with the original stock globe restored.
   if(process.env.ICE_OLD_REFERENCE||process.env.ICE_PREVIEW){
     const comp=[];for(const phase of phases){await setPhase(phase);const state=await read();await shot('old-'+phase);const status=await p.evaluate(()=>window.__ATLAS_EXPLORE__.getStatus());comp.push({phase,camera:state.camera,mode:state.mode,route:state.route,quality:status.qualityMode,timeScale:status.timeScale,productSHA});}
     await writeFile(out+'/matched-old.json',JSON.stringify(comp,null,2));return;
   }
-  for (const phase of phases) {
+  if(process.env.ICE_ROUTE_FROM){const data=JSON.parse(await readFile(resolve(process.env.ICE_ROUTE_FROM,'vela-ice/capture-state.json'),'utf8'));assert.equal(data.productSHA,productSHA);assert.equal(data.frames.length,phases.length);frames=data.frames;await setPhase(59);await selector('compare').click();await settled();await p.keyboard.press('g');assert.equal((await read()).measured.mode,0);await p.keyboard.press('g');await selector('compare').waitFor();}
+  else   for (const phase of phases) {
    await setPhase(phase);
    const poseA=await scene(), before=await read();
    const pathA=await shot(`${phase}-a`);
@@ -124,7 +126,7 @@ async function run(id) {
    await selector('compare').waitFor();
    assert.equal(Number((await read()).mode),0,'G must reset the visual mode');
   }
-  const reset=await read();await writeFile(out+'/capture-state.json',JSON.stringify({entry,frames,reset},null,2));
+  const reset=await read();await writeFile(out+'/capture-state.json',JSON.stringify({productSHA,entry,frames,reset},null,2));
   const flight0=await scene();
   // A held render costs several software frames. Wait for a real flight-vector sample;
   // rendering time is not a substitute for displacement. Retain a zero autoplay

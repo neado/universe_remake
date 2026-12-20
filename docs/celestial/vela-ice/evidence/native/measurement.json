@@ -1,0 +1,446 @@
+{
+  "metric": "max per-channel unsigned absolute sRGB delta >12 at HUD-free fixed rectangle; RGB means are arithmetic means, range 0–255; coordinates x0,y0,x1,y1, right/bottom exclusive.",
+  "sourceCommit": "09f84bc882467afa4669a8d1dba429b863b4b4de0c18f954267018ed93e44f8a",
+  "build": "0560e6ef9271200528d09c2f5d5c29e2807cf424878555c308f55cc36a711686",
+  "route": "deep-approach:vela-ice",
+  "rows": [
+    {
+      "phase": 8,
+      "roi": [
+        650,
+        326,
+        854,
+        478
+      ],
+      "matchedEightValues": [
+        -2165.768577,
+        28.672973,
+        -1442.4362,
+        -0.101073,
+        0.360372,
+        0.158117,
+        0.913737,
+        40
+      ],
+      "old": {
+        "phase": 8,
+        "camera": [
+          -2165.768577,
+          28.672973,
+          -1442.4362,
+          -0.101073,
+          0.360372,
+          0.158117,
+          0.913737,
+          40
+        ],
+        "mode": "0",
+        "route": "deep-approach:vela-ice",
+        "quality": "high",
+        "timeScale": 0,
+        "productSHA": "4dac821c14b7e105f87de83e7083403e3b491318c7483e68085acbd467dd0154"
+      },
+      "open": {
+        "mode": 0,
+        "arcs": 4,
+        "stockVents": 3,
+        "vertices": 42255,
+        "triangles": 83616,
+        "probeVertex": 29094,
+        "probeRadiusR": 0.9918600181843352,
+        "opening": 1,
+        "label": "张开参照 · 双脊错接，深色再冻槽露出"
+      },
+      "closed": {
+        "mode": 1,
+        "arcs": 4,
+        "stockVents": 3,
+        "vertices": 42255,
+        "triangles": 83616,
+        "probeVertex": 29094,
+        "probeRadiusR": 1.0895618771753353,
+        "opening": 0,
+        "label": "合拢参照 · 两侧脊靠拢，窄缝冻结"
+      },
+      "restored": {
+        "mode": 0,
+        "arcs": 4,
+        "stockVents": 3,
+        "vertices": 42255,
+        "triangles": 83616,
+        "probeVertex": 29094,
+        "probeRadiusR": 0.9918600181843352,
+        "opening": 1,
+        "label": "张开参照 · 双脊错接，深色再冻槽露出"
+      },
+      "openVsClosed": {
+        "pixels": 31008,
+        "changedOver12": 14020,
+        "meanA": 159.44434769521843,
+        "meanB": 170.28489422084624,
+        "max": 182
+      },
+      "openVsRestored": {
+        "pixels": 31008,
+        "changedOver12": 0,
+        "meanA": 159.44434769521843,
+        "meanB": 159.44434769521843,
+        "max": 0
+      },
+      "stockVsOpen": {
+        "pixels": 31008,
+        "changedOver12": 26971,
+        "meanA": 205.32699088407293,
+        "meanB": 159.44434769521843,
+        "max": 214
+      },
+      "originals": [
+        {
+          "file": "frames/08-open.png",
+          "sha256": "3f50f1012226989aac9c3960072fa4643e6219d8438a8b5d5323b8d34000d2f3"
+        },
+        {
+          "file": "frames/08-closed.png",
+          "sha256": "efba1f089128c6022877b7ac3dd5d0b4973f89fecc080447e838dfab5e36bd82"
+        },
+        {
+          "file": "controls/08-restored.png",
+          "sha256": "3ff92dc2cd9c62a6336ab1060a0a5eb006f2f3f7a8373ef344152d265e616c5d"
+        },
+        {
+          "file": "stock/08-original.png",
+          "sha256": "8225dd1719f12ec674d356f438ede30f95dacac7f02352dfb5a5aad9089701c4"
+        }
+      ]
+    },
+    {
+      "phase": 32,
+      "roi": [
+        650,
+        320,
+        950,
+        526
+      ],
+      "matchedEightValues": [
+        -2172.431032,
+        29.283351,
+        -1464.374511,
+        -0.222181,
+        0.485321,
+        0.225315,
+        0.815066,
+        40
+      ],
+      "old": {
+        "phase": 32,
+        "camera": [
+          -2172.431032,
+          29.283351,
+          -1464.374511,
+          -0.222181,
+          0.485321,
+          0.225315,
+          0.815066,
+          40
+        ],
+        "mode": "0",
+        "route": "deep-approach:vela-ice",
+        "quality": "high",
+        "timeScale": 0,
+        "productSHA": "4dac821c14b7e105f87de83e7083403e3b491318c7483e68085acbd467dd0154"
+      },
+      "open": {
+        "mode": 0,
+        "arcs": 4,
+        "stockVents": 3,
+        "vertices": 42255,
+        "triangles": 83616,
+        "probeVertex": 29094,
+        "probeRadiusR": 0.9918600181843352,
+        "opening": 1,
+        "label": "张开参照 · 双脊错接，深色再冻槽露出"
+      },
+      "closed": {
+        "mode": 1,
+        "arcs": 4,
+        "stockVents": 3,
+        "vertices": 42255,
+        "triangles": 83616,
+        "probeVertex": 29094,
+        "probeRadiusR": 1.0895618771753353,
+        "opening": 0,
+        "label": "合拢参照 · 两侧脊靠拢，窄缝冻结"
+      },
+      "restored": {
+        "mode": 0,
+        "arcs": 4,
+        "stockVents": 3,
+        "vertices": 42255,
+        "triangles": 83616,
+        "probeVertex": 29094,
+        "probeRadiusR": 0.9918600181843352,
+        "opening": 1,
+        "label": "张开参照 · 双脊错接，深色再冻槽露出"
+      },
+      "openVsClosed": {
+        "pixels": 61800,
+        "changedOver12": 15783,
+        "meanA": 173.20868392664508,
+        "meanB": 177.1613160733549,
+        "max": 199
+      },
+      "openVsRestored": {
+        "pixels": 61800,
+        "changedOver12": 0,
+        "meanA": 173.20868392664508,
+        "meanB": 173.20868392664508,
+        "max": 0
+      },
+      "stockVsOpen": {
+        "pixels": 61800,
+        "changedOver12": 42851,
+        "meanA": 187.12288025889967,
+        "meanB": 173.20868392664508,
+        "max": 218
+      },
+      "originals": [
+        {
+          "file": "frames/32-open.png",
+          "sha256": "c0c2deba7d237b3a93fd207ba81a59261583448bf6c2826f9896628d35e24597"
+        },
+        {
+          "file": "frames/32-closed.png",
+          "sha256": "cb833764ce77087af6ea7b2527c6f22f45de0cdeb93583bc6df2832fa3d0877f"
+        },
+        {
+          "file": "controls/32-restored.png",
+          "sha256": "d2ab652b9b86023a1dcdb6872e6beef1bfd79d0ba038a5bf491830778713321c"
+        },
+        {
+          "file": "stock/32-original.png",
+          "sha256": "ef94b6e80fde55e844a39e99f9d95c120fd4082246f6a130d03c626ba736dbf4"
+        }
+      ]
+    },
+    {
+      "phase": 59,
+      "roi": [
+        658,
+        256,
+        922,
+        464
+      ],
+      "matchedEightValues": [
+        -2178.250784,
+        28.231248,
+        -1476.757774,
+        -0.232076,
+        0.63755,
+        0.254005,
+        0.689313,
+        40
+      ],
+      "old": {
+        "phase": 59,
+        "camera": [
+          -2178.250784,
+          28.231248,
+          -1476.757774,
+          -0.232076,
+          0.63755,
+          0.254005,
+          0.689313,
+          40
+        ],
+        "mode": "0",
+        "route": "deep-approach:vela-ice",
+        "quality": "high",
+        "timeScale": 0,
+        "productSHA": "4dac821c14b7e105f87de83e7083403e3b491318c7483e68085acbd467dd0154"
+      },
+      "open": {
+        "mode": 0,
+        "arcs": 4,
+        "stockVents": 3,
+        "vertices": 42255,
+        "triangles": 83616,
+        "probeVertex": 29094,
+        "probeRadiusR": 0.9918600181843352,
+        "opening": 1,
+        "label": "张开参照 · 双脊错接，深色再冻槽露出"
+      },
+      "closed": {
+        "mode": 1,
+        "arcs": 4,
+        "stockVents": 3,
+        "vertices": 42255,
+        "triangles": 83616,
+        "probeVertex": 29094,
+        "probeRadiusR": 1.0895618771753353,
+        "opening": 0,
+        "label": "合拢参照 · 两侧脊靠拢，窄缝冻结"
+      },
+      "restored": {
+        "mode": 0,
+        "arcs": 4,
+        "stockVents": 3,
+        "vertices": 42255,
+        "triangles": 83616,
+        "probeVertex": 29094,
+        "probeRadiusR": 0.9918600181843352,
+        "opening": 1,
+        "label": "张开参照 · 双脊错接，深色再冻槽露出"
+      },
+      "openVsClosed": {
+        "pixels": 54912,
+        "changedOver12": 51136,
+        "meanA": 76.69404380341881,
+        "meanB": 106.29761557886557,
+        "max": 173
+      },
+      "openVsRestored": {
+        "pixels": 54912,
+        "changedOver12": 0,
+        "meanA": 76.69404380341881,
+        "meanB": 76.69404380341881,
+        "max": 0
+      },
+      "stockVsOpen": {
+        "pixels": 54912,
+        "changedOver12": 53037,
+        "meanA": 146.66281808469307,
+        "meanB": 76.69404380341881,
+        "max": 197
+      },
+      "originals": [
+        {
+          "file": "frames/59-open.png",
+          "sha256": "d4bc5cb32dfad1178829d52497e108f8ab829d7334020c53e77523fb68f2aa35"
+        },
+        {
+          "file": "frames/59-closed.png",
+          "sha256": "3cb7b037db2bbc6b28d9c0b25489255fc7ea6e1171b9510bd5f18ffa29e0f4f0"
+        },
+        {
+          "file": "controls/59-restored.png",
+          "sha256": "43780ff32e6bf1033d61e0a2c4f1710df91cdc9ade72015c9f2b638bbefdb497"
+        },
+        {
+          "file": "stock/59-original.png",
+          "sha256": "f500e6fc9a78745bed927916ff0bbdbf3121371ad55488d173b1584b13f9c4ea"
+        }
+      ]
+    },
+    {
+      "phase": 86,
+      "roi": [
+        698,
+        353,
+        887,
+        532
+      ],
+      "matchedEightValues": [
+        -2175.751615,
+        31.026832,
+        -1490.789611,
+        -0.194605,
+        0.837508,
+        0.239993,
+        0.45068,
+        40
+      ],
+      "old": {
+        "phase": 86,
+        "camera": [
+          -2175.751615,
+          31.026832,
+          -1490.789611,
+          -0.194605,
+          0.837508,
+          0.239993,
+          0.45068,
+          40
+        ],
+        "mode": "0",
+        "route": "deep-approach:vela-ice",
+        "quality": "high",
+        "timeScale": 0,
+        "productSHA": "4dac821c14b7e105f87de83e7083403e3b491318c7483e68085acbd467dd0154"
+      },
+      "open": {
+        "mode": 0,
+        "arcs": 4,
+        "stockVents": 3,
+        "vertices": 42255,
+        "triangles": 83616,
+        "probeVertex": 29094,
+        "probeRadiusR": 0.9918600181843352,
+        "opening": 1,
+        "label": "张开参照 · 双脊错接，深色再冻槽露出"
+      },
+      "closed": {
+        "mode": 1,
+        "arcs": 4,
+        "stockVents": 3,
+        "vertices": 42255,
+        "triangles": 83616,
+        "probeVertex": 29094,
+        "probeRadiusR": 1.0895618771753353,
+        "opening": 0,
+        "label": "合拢参照 · 两侧脊靠拢，窄缝冻结"
+      },
+      "restored": {
+        "mode": 0,
+        "arcs": 4,
+        "stockVents": 3,
+        "vertices": 42255,
+        "triangles": 83616,
+        "probeVertex": 29094,
+        "probeRadiusR": 0.9918600181843352,
+        "opening": 1,
+        "label": "张开参照 · 双脊错接，深色再冻槽露出"
+      },
+      "openVsClosed": {
+        "pixels": 33831,
+        "changedOver12": 8421,
+        "meanA": 80.2259860285931,
+        "meanB": 78.7738957366518,
+        "max": 157
+      },
+      "openVsRestored": {
+        "pixels": 33831,
+        "changedOver12": 0,
+        "meanA": 80.2259860285931,
+        "meanB": 80.2259860285931,
+        "max": 0
+      },
+      "stockVsOpen": {
+        "pixels": 33831,
+        "changedOver12": 31208,
+        "meanA": 41.186929147823,
+        "meanB": 80.2259860285931,
+        "max": 160
+      },
+      "originals": [
+        {
+          "file": "frames/86-open.png",
+          "sha256": "eecdddddd78059ecab19c65015d61bcb99040c35227afa46f5f83b3cd6eb258e"
+        },
+        {
+          "file": "frames/86-closed.png",
+          "sha256": "ff84a068b9c97d54d0cfe7591a16d20da290e96b57e4e1b212ff27d08c5a4048"
+        },
+        {
+          "file": "controls/86-restored.png",
+          "sha256": "a4455896ed5d7177ace3523e506bd5959e3b75b5b8b831ab6d861f8e03f436d6"
+        },
+        {
+          "file": "stock/86-original.png",
+          "sha256": "014e9d923a2fdc97c41c12c334d08b6584daf26da66d25bdd78aa7409713016b"
+        }
+      ]
+    }
+  ],
+  "sourceTree": "97907c6aebeba08e29290070b7010b727d7b2ab4cf0472cfa2d37aa217499683",
+  "captureLocalSource": "85d99883e8825dda571f9d9cfe23152e867bd3465ce1304c7f66c4e72e5dd051"
+}

@@ -36,7 +36,7 @@ try{
  });
  await p.goto(url.href,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__ATLAS_EXPLORE__&&document.querySelector('#atlas-boot-veil')?.classList.contains('is-done'),null,{timeout:120000,polling:220});
  if(mode==='timing'){
-  const entries=[],toggles=[],gOpen=[],intervals=[],parked=[],counts=[],hardware=await p.evaluate(()=>{const gl=document.querySelector('#explore-canvas').getContext('webgl2');const ext=gl?.getExtension('WEBGL_debug_renderer_info');return ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL);});
+  const entries=[],toggles=[],gOpen=[],intervals=[],parked=[],counts=[],controlsGL=[],hardware=await p.evaluate(()=>{const gl=document.querySelector('#explore-canvas').getContext('webgl2');const ext=gl?.getExtension('WEBGL_debug_renderer_info');return ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL);});
   // Measure from the trusted DOM input event through two animation frames.
   const watchInput=()=>p.evaluate(()=>{window.btLog=[];const add=(kind)=>{const t=performance.now();requestAnimationFrame(()=>requestAnimationFrame(()=>window.btLog.push({kind,ms:performance.now()-t})));};
    window.addEventListener('click',e=>{if(e.target.closest('button[data-body-id="vela-ice"]'))add('entry');
@@ -47,7 +47,7 @@ try{
    // Start each entry from a fresh page and the same visible catalog; this
    // avoids a race between Escape handoff and a recovering HUD on software GL.
    if(i===1){await p.reload({waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__ATLAS_EXPLORE__&&document.querySelector('#atlas-boot-veil')?.classList.contains('is-done'),null,{timeout:120000,polling:200});}
-   if(i<2)await watchInput();const item=await openEntry();entries.push(await getMetric('entry',()=>item.click()));await ui('launch').waitFor();assert((await snap()).readout);
+   if(i<2)await watchInput();const item=await openEntry();entries.push(await getMetric('entry',()=>item.click()));await ui('launch').waitFor();const e=await snap();assert(e.readout);controlsGL.push({quality:e.renderer,mode:e.readout.mode,counts:await p.evaluate(()=>({...window.btGL})),utc:new Date().toISOString()});
    console.log('entry',i,entries.at(-1));const dts=await p.evaluate(async()=>{const vals=[];let prior=await new Promise(requestAnimationFrame);for(let i=0;i<22;i++){const v=await new Promise(requestAnimationFrame);vals.push(v-prior);prior=v;}return vals;});intervals.push(...dts);
    gOpen.push(await getMetric('g',()=>p.keyboard.press('g')));await ui('compare').waitFor();await ui('hold').click();parked.push(...await p.evaluate(async()=>{let last=await new Promise(requestAnimationFrame);const a=[];for(let i=0;i<15;i++){const now=await new Promise(requestAnimationFrame);a.push(now-last);last=now;}return a;}));
    for(let j=0;j<4;j++){const b=await snap(),g0=await p.evaluate(()=>({...window.btGL}));toggles.push(await getMetric('toggle',()=>ui('compare').click()));const a=await snap(),g1=await p.evaluate(()=>({...window.btGL}));counts.push(Object.fromEntries(Object.keys(g1).map(k=>[k,g1[k]-g0[k]])));assert.notEqual(b.readout.mode,a.readout.mode);}
@@ -55,6 +55,6 @@ try{
    await p.locator('[data-native-flight]').waitFor({state:'hidden'});await p.waitForTimeout(700);await p.keyboard.press('1');await p.waitForTimeout(350);
    await writeFile(root+'/progress.json',JSON.stringify({productSHA:digest,entries,toggles,gOpen,intervals,parked,hardware,counts,errors,completed:i+1}));
   }
-  assert.equal(errors.length,0,errors.join('; '));await writeFile(root+'/timing.json',JSON.stringify({productSHA:digest,hardware,viewport:[960,540],entries,toggles,gOpen,intervals,parked,entryOrder:["fresh page","fresh reload, same browser","same-page reentry","same-page reentry"],comparisonGLCallDeltas:counts,summary:{entry:stats(entries),toggle:stats(toggles),g:stats(gOpen),flight:stats(intervals),hold:stats(parked)},errors},null,2));
+  assert.equal(errors.length,0,errors.join('; '));await writeFile(root+'/timing.json',JSON.stringify({productSHA:digest,hardware,viewport:[960,540],entries,toggles,gOpen,intervals,parked,entryOrder:["fresh page","fresh reload, same browser","same-page reentry","same-page reentry"],comparisonGLCallDeltas:counts,entryGLPositiveControls:controlsGL,summary:{entry:stats(entries),toggle:stats(toggles),g:stats(gOpen),flight:stats(intervals),hold:stats(parked)},errors},null,2));
  }
 }finally{await browser.close();}

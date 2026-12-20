@@ -1,0 +1,761 @@
+{
+  "id": "vela-ice",
+  "sys": "vela-pulsar",
+  "defaultOnArrival": {
+    "route": "deep-approach:vela-ice",
+    "mode": "0",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "arcs": 4,
+      "stockVents": 3,
+      "vertices": 42255,
+      "triangles": 83616,
+      "probeVertex": 29094,
+      "probeRadiusR": 0.9918600181843352,
+      "opening": 1,
+      "label": "张开参照 · 双脊错接，深色再冻槽露出"
+    },
+    "status": "张开参照 · 双脊错接，深色再冻槽露出"
+  },
+  "productSHA": "f1ef3b646fa3fed20e7b2db5af9657ae1bf8ad594ab2a2ff30e094927cc74984",
+  "entry": {
+    "route": "deep-approach:vela-ice",
+    "mode": "0",
+    "active": "compare",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "arcs": 4,
+      "stockVents": 3,
+      "vertices": 42255,
+      "triangles": 83616,
+      "probeVertex": 29094,
+      "probeRadiusR": 0.9918600181843352,
+      "opening": 1,
+      "label": "张开参照 · 双脊错接，深色再冻槽露出"
+    },
+    "status": "张开参照 · 双脊错接，深色再冻槽露出"
+  },
+  "frames": [
+    {
+      "phase": 8,
+      "before": {
+        "route": "deep-approach:vela-ice",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "scrub",
+        "camera": [
+          -2165.768577,
+          28.672973,
+          -1442.4362,
+          -0.101073,
+          0.360372,
+          0.158117,
+          0.913737,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "arcs": 4,
+          "stockVents": 3,
+          "vertices": 42255,
+          "triangles": 83616,
+          "probeVertex": 29094,
+          "probeRadiusR": 0.9918600181843352,
+          "opening": 1,
+          "label": "张开参照 · 双脊错接，深色再冻槽露出"
+        },
+        "status": "张开参照 · 双脊错接，深色再冻槽露出"
+      },
+      "after": {
+        "route": "deep-approach:vela-ice",
+        "mode": "1",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          -2165.768577,
+          28.672973,
+          -1442.4362,
+          -0.101073,
+          0.360372,
+          0.158117,
+          0.913737,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "arcs": 4,
+          "stockVents": 3,
+          "vertices": 42255,
+          "triangles": 83616,
+          "probeVertex": 29094,
+          "probeRadiusR": 1.0895618771753353,
+          "opening": 0,
+          "label": "合拢参照 · 两侧脊靠拢，窄缝冻结"
+        },
+        "status": "合拢参照 · 两侧脊靠拢，窄缝冻结"
+      },
+      "restore": {
+        "route": "deep-approach:vela-ice",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "compare",
+        "camera": [
+          -2165.768577,
+          28.672973,
+          -1442.4362,
+          -0.101073,
+          0.360372,
+          0.158117,
+          0.913737,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "arcs": 4,
+          "stockVents": 3,
+          "vertices": 42255,
+          "triangles": 83616,
+          "probeVertex": 29094,
+          "probeRadiusR": 0.9918600181843352,
+          "opening": 1,
+          "label": "张开参照 · 双脊错接，深色再冻槽露出"
+        },
+        "status": "张开参照 · 双脊错接，深色再冻槽露出"
+      },
+      "pathA": "frames/08-open.png",
+      "pathB": "frames/08-closed.png",
+      "control": "controls/08-restored.png",
+      "flightA": {
+        "position": [
+          -2173.7021486333165,
+          23.920630918976602,
+          -1449.464484554189
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -2173.7021486333165,
+          23.920630918976602,
+          -1449.464484554189
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "closed": {
+        "route": "deep-approach:vela-ice",
+        "mode": "0",
+        "phase": "0.08000",
+        "active": "explore-canvas",
+        "camera": [
+          -2165.768577,
+          28.672973,
+          -1442.4362,
+          -0.101073,
+          0.360372,
+          0.158117,
+          0.913737,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "arcs": 4,
+          "stockVents": 3,
+          "vertices": 42255,
+          "triangles": 83616,
+          "probeVertex": 29094,
+          "probeRadiusR": 0.9918600181843352,
+          "opening": 1,
+          "label": "张开参照 · 双脊错接，深色再冻槽露出"
+        },
+        "status": "张开参照 · 双脊错接，深色再冻槽露出"
+      }
+    },
+    {
+      "phase": 32,
+      "before": {
+        "route": "deep-approach:vela-ice",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "scrub",
+        "camera": [
+          -2172.431032,
+          29.283351,
+          -1464.374511,
+          -0.222181,
+          0.485321,
+          0.225315,
+          0.815066,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "arcs": 4,
+          "stockVents": 3,
+          "vertices": 42255,
+          "triangles": 83616,
+          "probeVertex": 29094,
+          "probeRadiusR": 0.9918600181843352,
+          "opening": 1,
+          "label": "张开参照 · 双脊错接，深色再冻槽露出"
+        },
+        "status": "张开参照 · 双脊错接，深色再冻槽露出"
+      },
+      "after": {
+        "route": "deep-approach:vela-ice",
+        "mode": "1",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          -2172.431032,
+          29.283351,
+          -1464.374511,
+          -0.222181,
+          0.485321,
+          0.225315,
+          0.815066,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "arcs": 4,
+          "stockVents": 3,
+          "vertices": 42255,
+          "triangles": 83616,
+          "probeVertex": 29094,
+          "probeRadiusR": 1.0895618771753353,
+          "opening": 0,
+          "label": "合拢参照 · 两侧脊靠拢，窄缝冻结"
+        },
+        "status": "合拢参照 · 两侧脊靠拢，窄缝冻结"
+      },
+      "restore": {
+        "route": "deep-approach:vela-ice",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "compare",
+        "camera": [
+          -2172.431032,
+          29.283351,
+          -1464.374511,
+          -0.222181,
+          0.485321,
+          0.225315,
+          0.815066,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "arcs": 4,
+          "stockVents": 3,
+          "vertices": 42255,
+          "triangles": 83616,
+          "probeVertex": 29094,
+          "probeRadiusR": 0.9918600181843352,
+          "opening": 1,
+          "label": "张开参照 · 双脊错接，深色再冻槽露出"
+        },
+        "status": "张开参照 · 双脊错接，深色再冻槽露出"
+      },
+      "pathA": "frames/32-open.png",
+      "pathB": "frames/32-closed.png",
+      "control": "controls/32-restored.png",
+      "flightA": {
+        "position": [
+          -2178.592128618228,
+          23.092528269570654,
+          -1466.5309739950665
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -2178.592128618228,
+          23.092528269570654,
+          -1466.5309739950665
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "closed": {
+        "route": "deep-approach:vela-ice",
+        "mode": "0",
+        "phase": "0.32000",
+        "active": "explore-canvas",
+        "camera": [
+          -2172.431032,
+          29.283351,
+          -1464.374511,
+          -0.222181,
+          0.485321,
+          0.225315,
+          0.815066,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "arcs": 4,
+          "stockVents": 3,
+          "vertices": 42255,
+          "triangles": 83616,
+          "probeVertex": 29094,
+          "probeRadiusR": 0.9918600181843352,
+          "opening": 1,
+          "label": "张开参照 · 双脊错接，深色再冻槽露出"
+        },
+        "status": "张开参照 · 双脊错接，深色再冻槽露出"
+      }
+    },
+    {
+      "phase": 59,
+      "before": {
+        "route": "deep-approach:vela-ice",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "scrub",
+        "camera": [
+          -2178.250784,
+          28.231248,
+          -1476.757774,
+          -0.232076,
+          0.63755,
+          0.254005,
+          0.689313,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "arcs": 4,
+          "stockVents": 3,
+          "vertices": 42255,
+          "triangles": 83616,
+          "probeVertex": 29094,
+          "probeRadiusR": 0.9918600181843352,
+          "opening": 1,
+          "label": "张开参照 · 双脊错接，深色再冻槽露出"
+        },
+        "status": "张开参照 · 双脊错接，深色再冻槽露出"
+      },
+      "after": {
+        "route": "deep-approach:vela-ice",
+        "mode": "1",
+        "phase": "0.59000",
+        "active": "compare",
+        "camera": [
+          -2178.250784,
+          28.231248,
+          -1476.757774,
+          -0.232076,
+          0.63755,
+          0.254005,
+          0.689313,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "arcs": 4,
+          "stockVents": 3,
+          "vertices": 42255,
+          "triangles": 83616,
+          "probeVertex": 29094,
+          "probeRadiusR": 1.0895618771753353,
+          "opening": 0,
+          "label": "合拢参照 · 两侧脊靠拢，窄缝冻结"
+        },
+        "status": "合拢参照 · 两侧脊靠拢，窄缝冻结"
+      },
+      "restore": {
+        "route": "deep-approach:vela-ice",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "compare",
+        "camera": [
+          -2178.250784,
+          28.231248,
+          -1476.757774,
+          -0.232076,
+          0.63755,
+          0.254005,
+          0.689313,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "arcs": 4,
+          "stockVents": 3,
+          "vertices": 42255,
+          "triangles": 83616,
+          "probeVertex": 29094,
+          "probeRadiusR": 0.9918600181843352,
+          "opening": 1,
+          "label": "张开参照 · 双脊错接，深色再冻槽露出"
+        },
+        "status": "张开参照 · 双脊错接，深色再冻槽露出"
+      },
+      "pathA": "frames/59-open.png",
+      "pathB": "frames/59-closed.png",
+      "control": "controls/59-restored.png",
+      "flightA": {
+        "position": [
+          -2183.4954352107866,
+          22.41053620023189,
+          -1475.7246421053069
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -2183.4954352107866,
+          22.41053620023189,
+          -1475.7246421053069
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "closed": {
+        "route": "deep-approach:vela-ice",
+        "mode": "0",
+        "phase": "0.59000",
+        "active": "explore-canvas",
+        "camera": [
+          -2178.250784,
+          28.231248,
+          -1476.757774,
+          -0.232076,
+          0.63755,
+          0.254005,
+          0.689313,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "arcs": 4,
+          "stockVents": 3,
+          "vertices": 42255,
+          "triangles": 83616,
+          "probeVertex": 29094,
+          "probeRadiusR": 0.9918600181843352,
+          "opening": 1,
+          "label": "张开参照 · 双脊错接，深色再冻槽露出"
+        },
+        "status": "张开参照 · 双脊错接，深色再冻槽露出"
+      }
+    },
+    {
+      "phase": 86,
+      "before": {
+        "route": "deep-approach:vela-ice",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "scrub",
+        "camera": [
+          -2175.751615,
+          31.026832,
+          -1490.789611,
+          -0.194605,
+          0.837508,
+          0.239993,
+          0.45068,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "arcs": 4,
+          "stockVents": 3,
+          "vertices": 42255,
+          "triangles": 83616,
+          "probeVertex": 29094,
+          "probeRadiusR": 0.9918600181843352,
+          "opening": 1,
+          "label": "张开参照 · 双脊错接，深色再冻槽露出"
+        },
+        "status": "张开参照 · 双脊错接，深色再冻槽露出"
+      },
+      "after": {
+        "route": "deep-approach:vela-ice",
+        "mode": "1",
+        "phase": "0.86000",
+        "active": "compare",
+        "camera": [
+          -2175.751615,
+          31.026832,
+          -1490.789611,
+          -0.194605,
+          0.837508,
+          0.239993,
+          0.45068,
+          40
+        ],
+        "measured": {
+          "mode": 1,
+          "arcs": 4,
+          "stockVents": 3,
+          "vertices": 42255,
+          "triangles": 83616,
+          "probeVertex": 29094,
+          "probeRadiusR": 1.0895618771753353,
+          "opening": 0,
+          "label": "合拢参照 · 两侧脊靠拢，窄缝冻结"
+        },
+        "status": "合拢参照 · 两侧脊靠拢，窄缝冻结"
+      },
+      "restore": {
+        "route": "deep-approach:vela-ice",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "compare",
+        "camera": [
+          -2175.751615,
+          31.026832,
+          -1490.789611,
+          -0.194605,
+          0.837508,
+          0.239993,
+          0.45068,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "arcs": 4,
+          "stockVents": 3,
+          "vertices": 42255,
+          "triangles": 83616,
+          "probeVertex": 29094,
+          "probeRadiusR": 0.9918600181843352,
+          "opening": 1,
+          "label": "张开参照 · 双脊错接，深色再冻槽露出"
+        },
+        "status": "张开参照 · 双脊错接，深色再冻槽露出"
+      },
+      "pathA": "frames/86-open.png",
+      "pathB": "frames/86-closed.png",
+      "control": "controls/86-restored.png",
+      "flightA": {
+        "position": [
+          -2180.2803320922944,
+          25.162076824178037,
+          -1485.3209626707255
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "flightB": {
+        "position": [
+          -2180.2803320922944,
+          25.162076824178037,
+          -1485.3209626707255
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ]
+      },
+      "closed": {
+        "route": "deep-approach:vela-ice",
+        "mode": "0",
+        "phase": "0.86000",
+        "active": "explore-canvas",
+        "camera": [
+          -2175.751615,
+          31.026832,
+          -1490.789611,
+          -0.194605,
+          0.837508,
+          0.239993,
+          0.45068,
+          40
+        ],
+        "measured": {
+          "mode": 0,
+          "arcs": 4,
+          "stockVents": 3,
+          "vertices": 42255,
+          "triangles": 83616,
+          "probeVertex": 29094,
+          "probeRadiusR": 0.9918600181843352,
+          "opening": 1,
+          "label": "张开参照 · 双脊错接，深色再冻槽露出"
+        },
+        "status": "张开参照 · 双脊错接，深色再冻槽露出"
+      }
+    }
+  ],
+  "reset": {
+    "route": "deep-approach:vela-ice",
+    "mode": "0",
+    "phase": "0.86000",
+    "active": "compare",
+    "camera": [
+      -2175.751615,
+      31.026832,
+      -1490.789611,
+      -0.194605,
+      0.837508,
+      0.239993,
+      0.45068,
+      40
+    ],
+    "measured": {
+      "mode": 0,
+      "arcs": 4,
+      "stockVents": 3,
+      "vertices": 42255,
+      "triangles": 83616,
+      "probeVertex": 29094,
+      "probeRadiusR": 0.9918600181843352,
+      "opening": 1,
+      "label": "张开参照 · 双脊错接，深色再冻槽露出"
+    },
+    "status": "张开参照 · 双脊错接，深色再冻槽露出"
+  },
+  "flight0": {
+    "sys": "vela-pulsar",
+    "id": "vela-ice",
+    "active": true,
+    "flight": {
+      "position": [
+        -2180.2803320922944,
+        25.162076824178037,
+        -1485.3209626707255
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "flight1": {
+    "sys": "vela-pulsar",
+    "id": "vela-ice",
+    "active": true,
+    "flight": {
+      "position": [
+        -2180.045904668227,
+        25.14114999800262,
+        -1485.8096033960946
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "cruise"
+  },
+  "manual0": {
+    "sys": "vela-pulsar",
+    "id": "vela-ice",
+    "active": false,
+    "flight": {
+      "position": [
+        -2180.045904668227,
+        25.14114999800262,
+        -1485.8096033960946
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cam": "chase"
+  },
+  "manual1": {
+    "sys": "vela-pulsar",
+    "id": null,
+    "active": false,
+    "flight": {
+      "position": [
+        -2180.4893314107426,
+        24.77900979656072,
+        -1485.4797045518428
+      ],
+      "velocity": [
+        -3.384295931380825,
+        -2.763905495135542,
+        2.51783487399744
+      ]
+    },
+    "cam": "chase"
+  },
+  "manualKey": "w",
+  "autoDisplacement": 0.5423687930715023,
+  "manualDisplacement": 0.6607617187132423,
+  "exit": {
+    "route": "",
+    "mode": "",
+    "phase": "0.86750",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": null,
+    "status": "hidden"
+  },
+  "neighbor": "vela-icegiant",
+  "nonTarget": {
+    "route": "deep-approach:vela-icegiant",
+    "mode": "0",
+    "phase": "0.86750",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "ridges": 8,
+      "vertices": 10088,
+      "cloudReliefRatio": 0.03496,
+      "strength": 1,
+      "physicalLayer": true,
+      "label": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+    },
+    "status": "高凝结态 · 隆起的甲烷伴云，沿暗涡边缘巡飞"
+  },
+  "reentered": {
+    "route": "deep-approach:vela-ice",
+    "mode": "0",
+    "phase": "0.86750",
+    "active": "explore-canvas",
+    "camera": null,
+    "measured": {
+      "mode": 0,
+      "arcs": 4,
+      "stockVents": 3,
+      "vertices": 42255,
+      "triangles": 83616,
+      "probeVertex": 29094,
+      "probeRadiusR": 0.9918600181843352,
+      "opening": 1,
+      "label": "张开参照 · 双脊错接，深色再冻槽露出"
+    },
+    "status": "张开参照 · 双脊错接，深色再冻槽露出"
+  },
+  "errors": []
+}

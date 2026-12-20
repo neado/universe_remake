@@ -1,0 +1,20 @@
+{
+  "note": "Private staging only. No shared files or installers submitted. For exact byte-identification after coordinator-owned wiring, SHA-256 of the three inputs. stock is the unchanged worktree base.",
+  "inputs": {
+    "src/explore/native-six-flight.js": {
+      "stock": "06e5dcb4647a053fec173c46b978119bb928f382bb1113eb1e971112f304ce55",
+      "camera-matched-stock": "6aed616e80c355c873a6e98c94cb49b9a03c7e2c078f595d7923f8476843ef75",
+      "candidate": "6aed616e80c355c873a6e98c94cb49b9a03c7e2c078f595d7923f8476843ef75"
+    },
+    "src/explore/cinematic-dives.js": {
+      "stock": "5fd0466e1919aaedccad88ae0dd7d5e058edd8fa18e0e4f73c9b1783f06ff1f3",
+      "camera-matched-stock": "135c78354651228d9c9e85ac3047cc6ac9ed73dab9cc415642c15e615ec8c6d4",
+      "candidate": "135c78354651228d9c9e85ac3047cc6ac9ed73dab9cc415642c15e615ec8c6d4"
+    },
+    "src/explore/explore-scene.js": {
+      "stock": "f67123a1507798bae386286da258c0aeb2d47434339f41f7069d93f2829ea112",
+      "camera-matched-stock": "9538872bc994c717c6cada5977ba7af410c73fada096f4890c758499a4f19082",
+      "candidate": "d45c17e167f02fb8a04732bc72f7bf03f6df55a369b2626ae958e6239c07dcce"
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "ATLAS-NATIVE-PROOF v1",
+  "id": "vela-ice",
+  "sourceCommit": "09f84bc882467afa4669a8d1dba429b863b4b4de0c18f954267018ed93e44f8a",
+  "build": "0560e6ef9271200528d09c2f5d5c29e2807cf424878555c308f55cc36a711686",
+  "products": {
+    "atlas-drift.html": {
+      "file": "products/atlas-drift.html",
+      "sha256": "6280c2c411bfb49ca58f8bf9cf9646511e6a28dbf771deac36421c214cd14bca"
+    },
+    "explore/atlas-explore.html": {
+      "file": "products/explore/atlas-explore.html",
+      "sha256": "f1ef3b646fa3fed20e7b2db5af9657ae1bf8ad594ab2a2ff30e094927cc74984"
+    }
+  },
+  "frames": [
+    {
+      "file": "frames/08-open.png",
+      "sha256": "3f50f1012226989aac9c3960072fa4643e6219d8438a8b5d5323b8d34000d2f3",
+      "caption": "8% 远航段，辨认弧脊位置；张开模型，露出深槽。",
+      "route": "deep-approach:vela-ice",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "0560e6ef9271200528d09c2f5d5c29e2807cf424878555c308f55cc36a711686",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "frames/08-closed.png",
+      "sha256": "efba1f089128c6022877b7ac3dd5d0b4973f89fecc080447e838dfab5e36bd82",
+      "caption": "8% 远航段，辨认弧脊位置；合拢参照，同一航姿的脊距收窄。",
+      "route": "deep-approach:vela-ice",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "0560e6ef9271200528d09c2f5d5c29e2807cf424878555c308f55cc36a711686",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "frames/32-open.png",
+      "sha256": "c0c2deba7d237b3a93fd207ba81a59261583448bf6c2826f9896628d35e24597",
+      "caption": "32% 进近，观察相连的弧端和脊线；张开模型，露出深槽。",
+      "route": "deep-approach:vela-ice",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "0560e6ef9271200528d09c2f5d5c29e2807cf424878555c308f55cc36a711686",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "frames/32-closed.png",
+      "sha256": "cb833764ce77087af6ea7b2527c6f22f45de0cdeb93583bc6df2832fa3d0877f",
+      "caption": "32% 进近，观察相连的弧端和脊线；合拢参照，同一航姿的脊距收窄。",
+      "route": "deep-approach:vela-ice",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "0560e6ef9271200528d09c2f5d5c29e2807cf424878555c308f55cc36a711686",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "frames/59-open.png",
+      "sha256": "d4bc5cb32dfad1178829d52497e108f8ab829d7334020c53e77523fb68f2aa35",
+      "caption": "59% 近掠，通过脊脚断块和中央槽；张开模型，露出深槽。",
+      "route": "deep-approach:vela-ice",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "0560e6ef9271200528d09c2f5d5c29e2807cf424878555c308f55cc36a711686",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "frames/59-closed.png",
+      "sha256": "3cb7b037db2bbc6b28d9c0b25489255fc7ea6e1171b9510bd5f18ffa29e0f4f0",
+      "caption": "59% 近掠，通过脊脚断块和中央槽；合拢参照，同一航姿的脊距收窄。",
+      "route": "deep-approach:vela-ice",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "0560e6ef9271200528d09c2f5d5c29e2807cf424878555c308f55cc36a711686",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "frames/86-open.png",
+      "sha256": "eecdddddd78059ecab19c65015d61bcb99040c35227afa46f5f83b3cd6eb258e",
+      "caption": "86% 撤出，斜向光线下回看交汇处；张开模型，露出深槽。",
+      "route": "deep-approach:vela-ice",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "0560e6ef9271200528d09c2f5d5c29e2807cf424878555c308f55cc36a711686",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "frames/86-closed.png",
+      "sha256": "ff84a068b9c97d54d0cfe7591a16d20da290e96b57e4e1b212ff27d08c5a4048",
+      "caption": "86% 撤出，斜向光线下回看交汇处；合拢参照，同一航姿的脊距收窄。",
+      "route": "deep-approach:vela-ice",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "0560e6ef9271200528d09c2f5d5c29e2807cf424878555c308f55cc36a711686",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "frames/untouched-entry.png",
+      "sha256": "8de2b02a2bd7c0142eb1f1adc351a96d514a18dc6cd2d60035c8ca13380088d6",
+      "caption": "再次从目录原生进入，无 G 面板、无定格、无快进，W 接管前的默认主景。",
+      "route": "deep-approach:vela-ice",
+      "origin": "game-capture",
+      "captureScope": "viewport",
+      "build": "0560e6ef9271200528d09c2f5d5c29e2807cf424878555c308f55cc36a711686",
+      "viewport": [
+        960,
+        540
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "contact-sheet.jpg",
+    "sha256": "4d7979d82f5ccf8640ce802e4ce33f71de75664acec5bb834bef442d0f81608f"
+  },
+  "routes": {
+    "deep-approach:vela-ice": {
+      "kind": "flight-scene",
+      "entry": "Click the Vela-ice item in the real in-game system catalog; physical ridges, original vents, and the geometry probe present before opening secondary G controls.",
+      "exit": "Escape returns to free flight, separate natural flight reaches destination without transport or manual input.",
+      "reset": "G closed in compare state restores open geometry; G reopens default; second directory entry also restores mode 0.",
+      "neighbor": "Same-system vela-icegiant opened after exit; its data has no Vela ice arcs, then reentered Vela-ice.",
+      "focus": "Opening compare focuses compare; Escape restores explore-canvas.",
+      "report": {
+        "file": "measurement.json",
+        "sha256": "8796814e52ea63476741a6287ba42d1227559a0b15471f26b3b6ff3da2db59a1"
+      },
+      "change": {
+        "channel": "main-renderer",
+        "action": "59% same-pose open vs closed; measured radius of actual GPU position attribute at chosen vertex in units of nominal R.",
+        "before": 0.9918600181843352,
+        "after": 1.0895618771753353
+      }
+    }
+  }
+}

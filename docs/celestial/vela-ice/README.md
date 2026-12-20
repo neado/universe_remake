@@ -12,3 +12,5 @@
 - `cinematic-dives.js`：在有 THREE、相同系统和目标 ID 的分支，取 `ctx.wonders` 当前目标的实际 mesh，调用 `terrain.mjs:flyby(mesh,spec.radius,u)`。将返回的 `pose.velaIce` 加入该路线独有的 up/snap 标记，避免同视角定格时滞后；不改其他路线。
 - `explore-scene.js`：沿用现有 native-frame 门禁，纳入 `native.mjs:hold(scene)` 和 `active(scene)`；后者仅在专属飞行中抑制通用额外覆盖。普通星球构造完成、设置真实 `planetBody` 和 `sunDir` 后，只对该系统该 ID 调用 `createDistantShell({body:group,radius:w.radius,id:w.id,systemId:this.currentSystemId})`，注册其 dispose。自由飞行使用同一地形/色彩的轻网格；进巡飞临时隐藏，退出恢复。不要在离场后保留近景网格。
 - [原生截图、录像、复跑和实测报告](evidence/native/README.md)。此分支不改或推共享接线、队列、构建。请从对应版本配置上述接口并独立复验。原生图须与其冻结产物哈希对应。
+
+冻结样例对应的共享代码锚点（交给协调方，不是要执行的补丁）：在目标表里本项的五个配置值依次为系统 ID `vela-pulsar`、`createNativeEffect`、`冰壳张裂 · 双脊间距`、`null`、`{defaultOnEntry:true}`。独占运动分支在现有 `velaCapFlyby` 目标判断之前，从同一 `ctx.wonders` 里按真实 ID 取 mesh；只为返回的 `pose.velaIce === true` 并入原来处理 `pose.velaCap` 的 up 与 `snapDive` 两个分支。定格渲染门禁在现有 `holdVelaCaps(this)` 旁并联本项 `hold(this)`；`updateSkyLayer` 的现有 `!velaCapsActive(this)` 处以逻辑与追加本项的“非独占观测”条件。轻网格注册位置在星球 group 已设 `fixedSun = Boolean(w.planetStarPos)` 之后，释放对象走已有 `planetAtmoDisposables`。三个隔离输入的字节校验值见[证据](evidence/native/integration-hashes.json)。
