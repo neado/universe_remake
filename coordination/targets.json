@@ -2122,9 +2122,12 @@
       "id": "arr-belt",
       "lane": "nearby",
       "system": "arrakis-dune",
-      "state": "open",
+      "state": "integrated",
       "routes": [
         "deep-approach:arr-belt"
+      ],
+      "local_evidence_builds": [
+        "1e25508c34d0a2e5866aef7f7e943c2d38893441d98596902d2a4a20e9b5f56a"
       ]
     },
     {
