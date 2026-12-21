@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';
+import {parcel,CUT,GAP} from '../../../src/celestial-observers/tr1-comet/tail.mjs';
+import {createNativeEffect} from '../../../src/celestial-observers/tr1-comet/native.mjs';
+import {tailPass} from '../../../src/celestial-observers/tr1-comet/camera.mjs';
+test('stable gravity/dust reference; downstream plasma has gap, upstream has none',()=>{for(let i=0;i<=64;i++){const t=i/64;let a=parcel('plasma',t,.1,-.3,.2,0),b=parcel('plasma',t,.1,-.3,.2,1);assert(Math.abs(b[0]-a[0]-(a[0]>=CUT?GAP:0))<1e-10);assert.deepEqual(parcel('dust',t,.5,0,.1,1),parcel('dust',t,.5,0,.1,0));}});
+const make=()=>{const b=new T.Group();b.add(...[new T.IcosahedronGeometry(),new T.PlaneGeometry(),new T.CylinderGeometry(),new T.CylinderGeometry()].map(g=>new T.Mesh(g)));return b;};
+const args=()=>({body:make(),id:'tr1-comet',systemId:'trappist-seven',route:'deep-approach:tr1-comet',radius:4.8});
+test('exact scope only',()=>{let a=args();assert.equal(createNativeEffect({...a,id:'ori-comet'}),null);assert.equal(createNativeEffect({...a,systemId:'sol'}),null);assert.equal(createNativeEffect({...a,route:'atlas-orbit:tr1-comet'}),null);});
+test('actual vertex displacement and reversible disposal/ownership',()=>{let a=args(),n=a.body.children.length,e=createNativeEffect(a);assert.equal(e,createNativeEffect(a));const q=e.getReadout();assert(q.geometryMounted&&q.stockCoreHidden);assert(q.nucleusVertices>10000);e.toggle();assert(Math.abs(e.getReadout().detachedEdgeR-q.detachedEdgeR-GAP)<.00001);e.resetDefault();assert.deepEqual(q,e.getReadout());e.dispose();e.dispose();assert.equal(a.body.children.length,n);assert(a.body.children.every(o=>o.visible));});
+test('actual ship/camera move and stay aimed towards live target',()=>{const a={id:'tr1-comet',pos:[-1520,220,1380],radius:4.8},ctx={THREE:T,systemId:'trappist-seven'};const p=tailPass(a,0,ctx),q=tailPass(a,.55,ctx);assert(p.shipWorld.distanceTo(q.shipWorld)>25);assert(Math.abs(q.fwdWorld.length()-1)<1e-8);assert.equal(tailPass({...a,id:'tr1-h'},0,ctx),null)});
