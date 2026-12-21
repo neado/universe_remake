@@ -1,3 +1,4 @@
+import {drawHeldArgent} from '../celestial-observers/arr-ice/hold.mjs';
 import {drawHeldArrGas,replacesAutomaticSky as arrGasSurveyActive} from '../celestial-observers/arr-gas/native.mjs';
 import {active as velaCapsActive,hold as holdVelaCaps} from '../celestial-observers/vela-icegiant/native.mjs';
 import {replacesAutomaticSky as orionStormIsActive} from '../celestial-observers/ori-icegiant/native.mjs';
@@ -9130,7 +9131,7 @@ export class ExploreScene {
   }
 
   update(input = {}) {
-    if (this._webglContextLost || holdVelaCaps(this) || drawHeldCloudFrame(this) || drawHeldPackFrame(this) || drawHeldVela(this) || drawHeldArcFrame(this) || drawHeldArrGas(this) || drawHeldWakeFrame(this) || drawHeldCometFrame(this) || drawHeldArrMoonFrame(this) || renderHeldVela(this)) return;
+    if (this._webglContextLost || holdVelaCaps(this) || drawHeldArgent(this) || drawHeldCloudFrame(this) || drawHeldPackFrame(this) || drawHeldVela(this) || drawHeldArcFrame(this) || drawHeldArrGas(this) || drawHeldWakeFrame(this) || drawHeldCometFrame(this) || drawHeldArrMoonFrame(this) || renderHeldVela(this)) return;
     if (this.skyPass && (!this.canSteerShip() || this.lockedWonderId !== this.skyPass.id ||
       this.flightController.autopilot.active || !['chase','bridge'].includes(this.cameraMode))) endPass(this);
     const rawDt = this.clock.getDelta();
@@ -10385,7 +10386,7 @@ export class ExploreScene {
           ringDiveUp = pose.camUpWorld;
           // Lock the last remaining roll lag only for paired, parked seasonal exposures.
           if (pose.cloudRelief || pose.oceanica || pose.canyonPass) this.camera.up.copy(pose.camUpWorld);
-          if (pose.arrGasSurvey || pose.velaCap || pose.velaLavaRift || pose.packLead || pose.heliosSpokes) this.camera.up.copy(pose.camUpWorld);
+          if (pose.argentSurvey || pose.arrGasSurvey || pose.velaCap || pose.velaLavaRift || pose.packLead || pose.heliosSpokes) this.camera.up.copy(pose.camUpWorld);
           if (pose.umbraRing && this.wonderDive.paused) this.camera.up.copy(pose.camUpWorld);
           if (pose.ashIsland) this.camera.up.copy(pose.camUpWorld);
           if (pose.binaryFront && this.wonderDive.paused) this.camera.up.copy(pose.camUpWorld);
@@ -10397,7 +10398,7 @@ export class ExploreScene {
           if (pose.mesaLights && this.wonderDive.paused) this.camera.up.copy(pose.camUpWorld);
           if (pose.dustFan) this.camera.up.copy(pose.camUpWorld);
           if (pose.twinTransit) this.camera.up.copy(pose.camUpWorld);
-          snapDive = pose.arrGasSurvey === true || pose.velaCap === true || pose.velaLavaRift === true || pose.canyonPass === true || pose.oceanica === true || this.wonderDive.mode === 'dyson-weave' || Boolean(this.wonderDive.paused) || pose.pilgrimComet === true || pose.hephaistos === true || pose.redSand === true || pose.olympusFlow === true || pose.outerAzure === true || pose.beltSurvey === true || pose.ironBasin === true || pose.cassiniAsh === true || pose.cloudRelief === true || pose.carinaPolar === true || pose.outerShape === true || pose.amberClouds === true || pose.dysonComet === true || pose.heliosSpokes === true || pose.umbraRing === true || pose.riftLake === true || pose.tidalOffset === true || pose.ashIsland === true || pose.binaryFront === true || pose.darkDeposit === true || pose.cryoVeil === true || pose.frostRebound === true || pose.slideRunout === true || pose.mareBreach === true || pose.mesaLights === true || pose.dustFan === true || pose.twinTransit === true;
+          snapDive = pose.argentSurvey === true || pose.arrGasSurvey === true || pose.velaCap === true || pose.velaLavaRift === true || pose.canyonPass === true || pose.oceanica === true || this.wonderDive.mode === 'dyson-weave' || Boolean(this.wonderDive.paused) || pose.pilgrimComet === true || pose.hephaistos === true || pose.redSand === true || pose.olympusFlow === true || pose.outerAzure === true || pose.beltSurvey === true || pose.ironBasin === true || pose.cassiniAsh === true || pose.cloudRelief === true || pose.carinaPolar === true || pose.outerShape === true || pose.amberClouds === true || pose.dysonComet === true || pose.heliosSpokes === true || pose.umbraRing === true || pose.riftLake === true || pose.tidalOffset === true || pose.ashIsland === true || pose.binaryFront === true || pose.darkDeposit === true || pose.cryoVeil === true || pose.frostRebound === true || pose.slideRunout === true || pose.mareBreach === true || pose.mesaLights === true || pose.dustFan === true || pose.twinTransit === true;
         }
         if (!this.wonderDive.paused && this.wonderDive.u >= 1.0) {
           // 场景跟随结束后彻底同步物理状态并平稳悬停在安全轨道，切回干净追尾视角，彻底根除卡住与闪烁

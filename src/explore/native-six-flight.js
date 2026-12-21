@@ -1,3 +1,4 @@
+import {createNativeEffect as argent} from '../celestial-observers/arr-ice/native.mjs';
 import {createNativeEffect as arrakisFan} from '../celestial-observers/arr-comet/native.mjs';
 import {createNativeEffect as arrGasWind} from '../celestial-observers/arr-gas/native.mjs';
 import {createNativeEffect as velaBanks} from '../celestial-observers/vela-icegiant/native.mjs';
@@ -29,6 +30,7 @@ import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-m
 
 import {createNativeEffect as rift} from '../celestial-observers/vela-lava/native.mjs';
 const targets = new Map([
+  ['arr-ice',['arrakis-dune',argent,'冰原双脊霜盖对照',null,{defaultOnEntry:true}]],
   ['arr-comet',['arrakis-dune',arrakisFan,'断弧尘锋时相',null,{defaultOnEntry:true}]],
   ['arr-gas',['arrakis-dune',arrGasWind,'风暴细丝差速平流',null,{defaultOnEntry:true}]],
   ['vela-lava',['vela-pulsar',rift,'裂壳回凝对照',null,{defaultOnEntry:true}]],
