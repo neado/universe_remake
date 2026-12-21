@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {frostSite} from './model.mjs';
+import {buildFrostSurface} from './surface-mesh.mjs';
 const owners=new WeakSet();export const id='vela-moon',system='vela-pulsar',route='deep-approach:vela-moon';
 const vertexShader=`
 attribute vec4 facies;varying vec3 unitP,nLocal;varying vec4 field;
@@ -23,20 +23,16 @@ void main(){
  // Controlled reference illumination off (0) or unit laboratory analogue (1).
  // UV/electron-excited component only: direct/reflected light and mesh stay fixed.
  vec3 glow=mix(vec3(.045,.42,.43),vec3(.38,.71,.49),clamp(.58*field.w+.42*q,0.,1.));
- radiance+=flux*1.38*crystals*glow*(1.-.38*diff);
+ // The illuminated face is not an emissive stripe: keep mineral glow in shadowed pockets.
+ radiance+=flux*1.38*crystals*glow*(1.-.86*smoothstep(.20,.66,diff));
  gl_FragColor=vec4(radiance,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`;
-function surface(r){
- const g=new T.SphereGeometry(1,360,180),p=g.attributes.position,f=new Float32Array(p.count*4);let sum=0,mx=0,mn=Infinity;
- for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),[e,ice,seam,scar,n]=frostSite(x,y,z),v=r*(1+e);p.setXYZ(i,v*x,v*y,v*z); f.set([ice,seam,scar,n],4*i);sum+=seam;mx=Math.max(mx,seam);mn=Math.min(mn,e);}
- g.setAttribute('facies',new T.BufferAttribute(f,4));g.computeVertexNormals();g.computeBoundingSphere();return {g,sum,peak:mx,minimum:mn};
-}
 export function createNativeEffect({body,id:target,radius,systemId,route:actual}={}){
  const rock=body?.userData?.planetBody;
  if(target!==id||systemId!==system||actual!==route||!rock?.isMesh||!Number.isFinite(radius)||radius<=0||owners.has(body))return null;
- const origG=rock.geometry,origM=rock.material,{g,sum,peak,minimum}=surface(radius),uniforms={flux:{value:1}};
+ const origG=rock.geometry,origM=rock.material,{g,sum,peak,minimum}=buildFrostSurface(radius),uniforms={flux:{value:1}};
  const m=new T.ShaderMaterial({name:'Vela frost · offset twin scarps and mineral emission',vertexShader,fragmentShader,uniforms});
  rock.geometry=g;rock.material=m;owners.add(body);let mode=0,closed=false;
  const getReadout=()=>closed?null:{mode,mesh:rock.geometry===g&&rock.material===m,vertices:g.attributes.position.count,geometryId:g.uuid,materialId:m.uuid,excitation:uniforms.flux.value,peakEmissionWeight:+(peak*uniforms.flux.value).toFixed(5),emissiveVertexWeight:+(sum*uniforms.flux.value).toFixed(3),deepestR:+minimum.toFixed(5),label:'断带霜盐 · '+(mode?'仅反射对照':'辐照下的盐冰微光')+' · 虚构实验类比'};

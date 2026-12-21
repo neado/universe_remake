@@ -86,7 +86,15 @@ test('real controls freeze existing moon foreground at the real hold time and pr
   assert.equal(points.parent,layer.root);
   assert.equal(hood.dataset.route,'deep-approach:vela-moon');
   const read=()=>JSON.parse(hood.dataset.rendererState);
-  assert.equal(read().excitation,1);assert.equal(read().emissiveVertexWeight,498.209);
+  const defaultMaterial=read();
+  // Exact test fixture from the refined combined surface, not pixel brightness:
+  // the vertex-weight sum is unnormalized and depends on tessellation density.
+  // The independent scarp-projection test guards area-weighted emission coverage.
+  assert.equal(defaultMaterial.excitation,1);
+  assert.equal(defaultMaterial.peakEmissionWeight,.99954);
+  assert.equal(defaultMaterial.emissiveVertexWeight,586.618);
+  assert.equal(defaultMaterial.vertices,71467);
+  assert.equal(defaultMaterial.deepestR,-.10375);
   assert.notEqual(moon.rock.geometry,originalG);
   assert.equal(control('compare').hidden,true);
   assert.equal(world(9),9); // Default/no G remains live.
@@ -102,7 +110,7 @@ test('real controls freeze existing moon foreground at the real hold time and pr
   control('compare').events.click();
   assert.equal(read().excitation,0);assert.equal(read().emissiveVertexWeight,0);assert.equal(world(46),10);
   control('compare').events.click();
-  assert.equal(read().excitation,1);assert.equal(read().emissiveVertexWeight,498.209);assert.equal(world(47),10);
+  assert.deepEqual(read(),defaultMaterial);assert.equal(world(47),10);
   assert.equal(moon.rock.geometry,g);assert.equal(moon.rock.material,m);
   assert.equal(scene.skyLayer,layer);assert.equal(scene.skyLayer.root.children.find(x=>x.isPoints),points);
   assert.equal(layer.root.visible,true);assert.equal(hood.hidden,false);
