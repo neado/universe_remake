@@ -6,18 +6,19 @@ import {thrust} from './thrust.mjs';
 export {surface} from './terrain.mjs';
 const owners=new WeakSet();
 const vs=`
-attribute vec4 geology; attribute vec2 deposits; varying vec2 sediment;
+attribute vec4 geology; attribute vec2 deposits; attribute float hostBed;
+varying vec2 sediment; varying float bedSurface;
 varying vec4 g;
 varying vec3 norm,axis,eye;
 void main(){
-  g=geology; sediment=deposits; axis=normalize(position);
+  g=geology; sediment=deposits; bedSurface=hostBed; axis=normalize(position);
   vec4 p=modelMatrix*vec4(position,1.);
   norm=normalize(mat3(modelMatrix)*normal); eye=cameraPosition-p.xyz;
   gl_Position=projectionMatrix*viewMatrix*p;
 }`;
 const fs=`
 uniform vec3 sun;
-uniform float covered; varying vec2 sediment;
+uniform float covered; varying vec2 sediment; varying float bedSurface;
 varying vec4 g; varying vec3 norm,axis,eye;
 float h3(vec3 a){a=fract(a*.3183+vec3(.19,.63,.31));a+=dot(a,a.yzx+19.19);return fract((a.x+a.y)*a.z);}
 float n3(vec3 p){vec3 a=floor(p),u=fract(p);u=u*u*(3.-2.*u);return mix(mix(mix(h3(a),h3(a+vec3(1,0,0)),u.x),mix(h3(a+vec3(0,1,0)),h3(a+vec3(1,1,0)),u.x),u.y),mix(mix(h3(a+vec3(0,0,1)),h3(a+vec3(1,0,1)),u.x),mix(h3(a+vec3(0,1,1)),h3(a+vec3(1)),u.x),u.y),u.z);}
@@ -50,7 +51,20 @@ void main(){
   ice*=.88+.15*gravel+.11*grain;
   vec3 wp=eye,dx=dFdx(-wp),dy=dFdy(-wp),r1=cross(dy,N),r2=cross(N,dx);
   float det=dot(dx,r1);float bump=.013*(.73*fine+.32*gravel-.38*breccia);
-  if(abs(det)>1.e-8)N=normalize(abs(det)*N-sign(det)*(r1*dFdx(bump)+r2*dFdy(bump)));
+  if(abs(det)>1.e-8){
+    vec3 bedNormal=N;
+    N=normalize(abs(det)*N-sign(det)*(r1*dFdx(bump)+r2*dFdy(bump)));
+    if(bedSurface>.5){
+      // Local derivative microrelief can read as terraces in this trough.
+      // Dampen only the added normal perturbation: real slope and frost
+      // remain, and the soft footprint retains microtexture at its borders.
+      float u=atan(p.z,p.x)+1.1975449614470288;
+      float v=asin(clamp(p.y,-1.,1.));
+      float attenuation=.72*smoothstep(.640,.660,u)*(1.-smoothstep(.790,.811,u))
+                         *smoothstep(.072,.086,v)*(1.-smoothstep(.148,.164,v));
+      if(attenuation>0.)N=normalize(mix(N,bedNormal,attenuation));
+    }
+  }
   l=dot(N,L);
   float ambientOcclusion=1.-(.28*depth+.12*g.z)*(1.-.72*fill);
   vec3 lit=ice*(vec3(.074,.095,.106)*ambientOcclusion+max(0.,l)*vec3(1.12,1.04,.90));
@@ -120,6 +134,9 @@ export function createNativeEffect({body,id,radius,systemId,route:entry}={}) {
     return {n:sample(normalStates[0],3),g:sample(field,4),d:sample(deposits,2)};
   }
   const shell=new Mesh(geom,mat);const plates=thrust(radius,mat,onBed);shell.add(plates);
+  // The formations share this material, but keep their original roughness.
+  geom.setAttribute('hostBed',new Float32BufferAttribute(new Float32Array(positions.count).fill(1),1));
+  plates.geometry.setAttribute('hostBed',new Float32BufferAttribute(new Float32Array(plates.geometry.attributes.position.count),1));
   // Soft finite contact belts on the host underneath the lowest exposed lips.
   // Measured anchors follow the real contour; not a screen-aligned dark halo.
   const anchors=plates.userData.contactAnchors, ca=geom.getAttribute('geology');
