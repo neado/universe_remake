@@ -9,6 +9,12 @@ export const LEDGER_VERSION = 2;
 export const LEDGER_LEGACY_KEY = 'atlas-drift-ledger-v1';
 export const LEDGER_DEFAULT_KEY = 'atlas-drift-ledger-v2';
 
+// Preserve the destination of a retired encounter without rewriting old saves.
+export function discoveryForDisplay(item) {
+  if (item.id !== 'encounter:sky-ray:imp-gas') return item;
+  return { ...item, kind:'观测', name:item.context?.world || '奥林匹斯带环巨星' };
+}
+
 export const LEDGER_RESOURCE_KEYS = Object.freeze([
   'carbon', 'ferrite', 'sodium', 'oxygen', 'chromatic', 'gold',
 ]);

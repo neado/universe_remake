@@ -22,7 +22,7 @@ import {exact as isCarinaWedge} from '../celestial-observers/car-ice-moon/model.
 import {buildCarinaWedge} from '../celestial-observers/car-ice-moon/globe.js';
 import {exact as isOlympusTerraces} from '../celestial-observers/imp-gas-moon/model.js';
 import {buildOlympusMoon} from '../celestial-observers/imp-gas-moon/globe.js';
-import { frostBraidGLSL } from '../scene/frost-inlay.js';
+import { frostBraidGLSL, hullLightGLSL } from '../scene/frost-inlay.js';
 import { createOuterMaterial, resolveOuterSurface } from '../scene/outer-worlds.js';
 import { createWorldMaterial, resolveWorldSurface } from '../scene/exoplanet-surfaces.js';
 import { createMilkyWayDisk } from '../scene.js';
@@ -51,7 +51,11 @@ import { createDiamondStarCore } from './diamond-star-core.js';
 import { createFiligreeStarCore } from './filigree-star-core.js';
 import { StarshipInteriorBridge } from './starship-interior-bridge.js';
 import { FlightController } from './flight-controller.js';
-import { advancePass, endPass, passCamera, planPass, pointShip, updateSkyLayer, releaseDormantHomeportAurora } from './sky-navigation.js';
+import { advancePass, endPass, passCamera, passScale, planPass, pointShip, updateSkyLayer, releaseDormantHomeportAurora } from './sky-navigation.js';
+import { updateDrift, driftStatus } from './free-drift.js';
+import { echoHeading } from './echo-bearing.js';
+import { skyFamily } from './sky-pass.js';
+import { resumePass } from './pass-resume.js';
 import { getStoredGpuPowerPreference } from '../utils/gpu-preference.js';
 import {
   DIVE_MODES,
@@ -62,9 +66,22 @@ import {
   getBodyShowcaseMeta,
   sampleBodyShowcase,
 } from './cinematic-dives.js';
+import { createWonderJourney, journeySubject } from './wonder-journey.js';
+import { advanceRibbons } from '../scene/ribbon-drive.js';
 import {
   approachDistance, arrivalDistance, BRAKE_EXPONENT, OPEN_APPROACH, RING_APPROACH, STREAK_SECONDS, WarpFraming,
 } from './warp-framing.js';
+import { advanceWarpDust, createWarpDust, stellarDrive } from '../scene/warp-dust.js';
+import { createRibbonFlow } from '../scene/ribbon-flow.js';
+import { applySignature, createSignatureUniforms, warpSignature } from '../scene/warp-signatures.js';
+import { sectorShot } from '../scene/arrival-shots.js';
+import { ArrivalPilot } from '../scene/arrival-pilot.js';
+import { followLimb, frameLimb, skimArrivalBody } from './arrival-clearance.js';
+import { FlightLens } from '../scene/flight-lens.js';
+import { FlypastField } from '../scene/flypast-field.js';
+import { DESCENT_SECONDS, RING_FLIGHT_SECONDS, lowPass } from './ring-flyby.js';
+import { createWarpExitRing, advanceExitRing } from '../scene/warp-exit-ring.js';
+import { systemView, SYSTEM_REVEAL_SECONDS } from '../scene/system-views.js';
 import { createElysanthemDysonArray } from './dyson-array-elysanthem.js';
 import { applyPearlShellDetail } from './pearl-shell.js';
 import { createInnerWarpBeacon } from './elysanthem-transit.js';
@@ -219,6 +236,8 @@ export class ExploreScene {
     // Camera modes: 'chase' (fixed third-person behind ship), 'cruise' (offset cinematic), 'bridge', 'flyby', 'system', 'galaxy', 'scenic'
     this.cameraMode = 'chase';
     this.chaseDist = 19.5;
+    this.flightLens = new FlightLens();
+    this.lensMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
     this.chaseLookYaw = 0;
     this.chaseLookPitch = 0;
     this._chaseLookIdle = 0;
@@ -268,6 +287,12 @@ export class ExploreScene {
     // 旗舰与轨道殖民地交通体系
     this.shipGroup = new THREE.Group();
     this.shipScale = 0.46;
+    this.hullLight = {
+      ...createSignatureUniforms(),
+      uHullStar: {value:new THREE.Vector3(-.7,.6,.38).normalize()},
+      uHullDrive: {value:0}, uHullTime: {value:0},
+      uRibbonPulse: {value:new THREE.Vector2()},
+    };
     this.shipGroup.scale.setScalar(this.shipScale);
     this.backWasHeld = false;
     this.keyboardYawRate = 0;
@@ -1050,62 +1075,8 @@ export class ExploreScene {
     }));
     this.scene.add(this.starfield);
 
-    // 3. 克制低曝光银灰折射跃迁场：稀疏细银线流束 + 折叠银灰空间折射隧道 + 通透折射清屏出场波纹
-    const boltCount = 160;
-    const boltGeo = new THREE.CylinderGeometry(0.014, 0.042, 16, 6, 1, true);
-    boltGeo.rotateX(Math.PI / 2);
-    this.warpBoltUniforms = { uOpacity: { value: 0 } };
-    const boltMat = new THREE.ShaderMaterial({
-      uniforms: this.warpBoltUniforms,
-      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
-      vertexShader: `
-        varying vec2 vUv; varying vec3 vCol;
-        void main(){
-          vUv = uv;
-          #ifdef USE_INSTANCING_COLOR
-            vCol = instanceColor;
-          #else
-            vCol = vec3(0.55, 0.62, 0.72);
-          #endif
-          gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform float uOpacity; varying vec2 vUv; varying vec3 vCol;
-        void main(){
-          float head = smoothstep(0.0, 0.20, vUv.y) * smoothstep(1.0, 0.28, vUv.y);
-          float core = pow(head, 1.7);
-          vec3 col = mix(vCol * 0.42, vec3(0.78, 0.85, 0.96), pow(head, 2.8));
-          gl_FragColor = vec4(col, clamp(core * uOpacity * 0.52, 0.0, 0.58));
-          #include <tonemapping_fragment>
-          #include <colorspace_fragment>
-        }
-      `,
-    });
-    this.warpBolts = new THREE.InstancedMesh(boltGeo, boltMat, boltCount);
-    this.warpBoltData = [];
-    const boltDummy = new THREE.Object3D();
-    const boltPalette = [
-      new THREE.Color(0.52, 0.58, 0.68),
-      new THREE.Color(0.68, 0.74, 0.82),
-      new THREE.Color(0.45, 0.56, 0.72),
-      new THREE.Color(0.72, 0.68, 0.62),
-    ];
-    for (let i = 0; i < boltCount; i += 1) {
-      const ang = Math.random() * Math.PI * 2;
-      const rad = 5.5 + Math.pow(Math.random(), 0.78) * 34;
-      const z = -150 + Math.random() * 210;
-      const lenScale = 0.7 + Math.random() * 1.6;
-      const speed = 165 + Math.random() * 135;
-      this.warpBoltData.push({ x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, z, lenScale, speed });
-      boltDummy.position.set(Math.cos(ang) * rad, Math.sin(ang) * rad, z);
-      boltDummy.scale.set(1, 1, lenScale);
-      boltDummy.updateMatrix();
-      this.warpBolts.setMatrixAt(i, boltDummy.matrix);
-      this.warpBolts.setColorAt(i, boltPalette[i % boltPalette.length]);
-    }
-    this.warpBolts.instanceMatrix.needsUpdate = true;
-    if (this.warpBolts.instanceColor) this.warpBolts.instanceColor.needsUpdate = true;
+    this.warpBolts = createWarpDust(THREE);
+    this.warpBoltUniforms = this.warpBolts.material.uniforms;
     this.warpBolts.visible = false;
     this.scene.add(this.warpBolts);
 
@@ -1213,37 +1184,7 @@ export class ExploreScene {
     this.scene.add(this.warpRift);
 
     // 跃迁退出：向外扩散的银灰折射波纹面（中央率先通透露出受光巨星边缘与星环，外圈保留克制折射棱）
-    this.warpExitUniforms = { uProgress: { value: 0 }, uTime: { value: 0 } };
-    this.warpExitRing = new THREE.Mesh(
-      new THREE.PlaneGeometry(46, 46),
-      new THREE.ShaderMaterial({
-        uniforms: this.warpExitUniforms,
-        transparent: true, blending: THREE.NormalBlending, depthWrite: false, side: THREE.DoubleSide,
-        vertexShader: `varying vec2 vUv; void main(){ vUv = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-        fragmentShader: `
-          uniform float uProgress; uniform float uTime; varying vec2 vUv;
-          void main(){
-            float r = length(vUv);
-            float ang = atan(vUv.y, vUv.x);
-            float front = 0.08 + smoothstep(0.0, 1.0, uProgress) * 1.15;
-            float rippleWave = sin((r - front) * 48.0 - uTime * 8.0 + sin(ang * 6.0) * 0.45);
-            // 中央随 wave front 扩张瞬间清澈透出目的天体，波纹本身保持纤细低曝光银灰
-            float clearedCenter = smoothstep(front - 0.06, front + 0.02, r);
-            float veil = clearedCenter * smoothstep(1.0, 0.28, r) * (1.0 - smoothstep(0.55, 1.0, uProgress)) * 0.18;
-            float mainRidge = exp(-abs(r - front) * 62.0) * (1.0 - smoothstep(0.68, 1.0, uProgress));
-            float wakeRidge = exp(-abs(r - (front - 0.07)) * 70.0) * (0.65 + 0.35 * rippleWave) * (1.0 - smoothstep(0.55, 1.0, uProgress));
-            vec3 darkVeil = vec3(0.05, 0.065, 0.085);
-            vec3 silverPrism = mix(vec3(0.38, 0.46, 0.56), vec3(0.76, 0.82, 0.88), mainRidge);
-            vec3 col = mix(darkVeil, silverPrism, clamp(mainRidge + wakeRidge * 0.65, 0.0, 1.0));
-            float alpha = clamp(veil + mainRidge * 0.42 + wakeRidge * 0.20, 0.0, 0.52) * smoothstep(1.0, 0.84, r);
-            gl_FragColor = vec4(col, alpha);
-            #include <tonemapping_fragment>
-            #include <colorspace_fragment>
-          }
-        `,
-      }),
-    );
-    this.warpExitRing.visible = false;
+    this.warpExitRing = createWarpExitRing();
     this.scene.add(this.warpExitRing);
 
     // 宏观外界宇宙超高速视差窗景场（高铁窗外大尺度河外星系 / 星云 / 恒星系平稳掠过）
@@ -1536,6 +1477,7 @@ export class ExploreScene {
               mat.emissive = new THREE.Color(0x000000);
               mat.emissiveIntensity = 0.0;
               mat.onBeforeCompile = (shader) => {
+                Object.assign(shader.uniforms,this.hullLight);
                 shader.uniforms.uRibbonPattern = this.ribbonPatternUniform ??= { value: 0 };
                 shader.uniforms.uRibbonAccent = this.ribbonAccentUniform;
                 shader.uniforms.uHyperScifi = this.ribbonHyperScifiUniform ??= { value: 0 };
@@ -1555,11 +1497,19 @@ export class ExploreScene {
                     '#include <common>',
                     `#include <common>
                     ${frostBraidGLSL}
+                    ${hullLightGLSL}
+                    uniform vec3 uHullStar;
+                    uniform float uHullDrive, uHullTime;
                     uniform float uRibbonPattern;
                     uniform vec3 uRibbonAccent;
                     uniform float uHyperScifi;
                     varying vec2 vRibbonUv;`,
                   )
+                  .replace('#include <opaque_fragment>',`
+                    outgoingLight = lightFlightHull(outgoingLight,normal,normalize(vViewPosition),
+                      uHullStar,vRibbonUv,uHullDrive,uHullTime);
+                    #include <opaque_fragment>
+                  `)
                   .replace(
                     '#include <dithering_fragment>',
                     `
@@ -1676,7 +1626,7 @@ export class ExploreScene {
                     `,
                   );
               };
-              mat.customProgramCacheKey = () => 'Starship_PearlInlay_V15';
+              mat.customProgramCacheKey = () => 'Starship_PearlInlay_V16';
               o.material = mat;
               this.starshipRibbonMats.push(mat);
               this.warpGlowMats.push(mat);
@@ -1820,6 +1770,7 @@ export class ExploreScene {
         for (const rib of this.starshipRibbons) {
           ribbonPivot.add(rib);
         }
+        this.ribbonFlow = createRibbonFlow(ribbonPivot, 1, this.hullLight);
 
         // Radiant 8-point golden starflare at the center of the quasicrystal starship (matches reference 7)
         const sfCanv = document.createElement('canvas');
@@ -3428,6 +3379,10 @@ export class ExploreScene {
   }
 
   loadSystem(systemId, { stage = false } = {}) {
+    if (this.wonderDive?.journey) {
+      this.wonderDive.active = false;
+      this.wonderDive.journey = null;
+    }
     const spec = STAR_SYSTEMS.find((s) => s.id === systemId) ?? STAR_SYSTEMS[0];
     const starPos = new THREE.Vector3(...(spec.starPos ?? [-225, 82, -320]));
     this.stagedSystem = stage ? {
@@ -3473,6 +3428,7 @@ export class ExploreScene {
     endPass(this);
     this.skyLayer?.dispose();
     this.skyLayer = null;
+    this.endFlypast();
     // Detach before generic traversal: all eight arcs share their materials.
     if (this.dysonArray) {
       this.dysonArray.group.removeFromParent();
@@ -4744,23 +4700,27 @@ export class ExploreScene {
       uniforms: { uTime },
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
       vertexShader: `
-        varying vec2 vUv; varying vec3 vVN;
+        varying vec2 vUv; varying vec3 vVN; varying vec3 vEye;
         void main(){
           vUv = uv;
           vVN = normalize(normalMatrix * normal);
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          vec4 view = modelViewMatrix * vec4(position, 1.0);
+          vEye = -view.xyz;
+          gl_Position = projectionMatrix * view;
         }
       `,
       fragmentShader: `
-        uniform float uTime; varying vec2 vUv; varying vec3 vVN;
+        uniform float uTime; varying vec2 vUv; varying vec3 vVN; varying vec3 vEye;
         void main(){
           float along = vUv.y;
           float wave = 0.78 + 0.22 * sin(along * 28.0 - uTime * 14.0);
-          float edgeSoft = pow(abs(dot(normalize(vVN), vec3(0.0, 0.0, 1.0))), 2.6);
-          float coreBeam = pow(abs(dot(normalize(vVN), vec3(0.0, 0.0, 1.0))), 6.5);
+          // Close, banked flybys see the beam obliquely at the frame edge.
+          float facing = abs(dot(normalize(vVN),normalize(vEye)));
+          float edgeSoft = pow(facing, 3.4);
+          float coreBeam = pow(facing, 14.0);
           float fade = pow(max(0.0, 1.0 - along), 1.55) * smoothstep(0.0, 0.06, along);
           vec3 col = mix(vec3(0.18, 0.72, 1.25), vec3(0.88, 1.02, 1.38), coreBeam * 0.75 + (1.0 - along) * 0.35);
-          float a = fade * (edgeSoft * 0.52 + coreBeam * 0.65) * wave;
+          float a = fade * (edgeSoft * 0.31 + coreBeam * 0.54) * wave;
           gl_FragColor = vec4(col, clamp(a, 0.0, 0.85));
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
@@ -4793,20 +4753,36 @@ export class ExploreScene {
     return group;
   }
 
-  #startWarpFlight(targetId, color) {
-    if (this.homeportArrival) return false;
+  #advanceWarpBolts(position, dt, drive) {
+    this.warpBolts.position.copy(position);
+    this.warpBolts.rotation.set(this.shipPitch,this.shipYaw,0,'YXZ');
+    advanceWarpDust(this.warpBolts, dt, drive);
+  }
+
+  #startWarpFlight(targetId, color, signalId = null, resumeSeen = 0, free = false) {
+    if (this.homeportArrival || this.intraWarp?.active) return false;
+    this.endFlypast();
     if (this.voyagerTour?.isActive()) this.voyagerTour.stop();
     if (this.ringDive) this.ringDive.active = false;
     if (this.wonderDive) this.wonderDive.active = false;
     if (this.ringRailTour?.active) this.stopRingRailTour?.();
     this.intraWarp = null;
+    endPass(this);
     this.warpFrame.begin(this.camera, this.shipPos);
     this._diveExitTransition = null;
     this.undockState.active = false;
     this.shipCloseInspect = false;
     this.dockedAtPort = false;
     this.warpTargetId = targetId;
+    applySignature(this.warpBoltUniforms,warpSignature(targetId,true));
+    this.warpBoltUniforms.uRelease.value = 0;
+    this.warpBoltUniforms.uTravel.value = 0;
+    this.warpSignalId = signalId;
+    this.warpFree = free;
+    this.warpResumeSeen = resumeSeen;
+    this.warpPass = null;
     this.warpCosmos?.setDestinationProfile(targetId, color, this.camera.aspect);
+    this.warpBoltUniforms.uAccent.value.set(color ?? 0x92ccff);
     this.warpPath = targetId === 'homeport-interior' ? RING_APPROACH : OPEN_APPROACH;
     this.warpApproaching = false;
     const aligning = this.carrierPending || this.#stillCompiling(this.carrierPrograms);
@@ -4921,16 +4897,34 @@ export class ExploreScene {
       return;
     }
     if (this.currentSystemId !== this.warpTargetId) this.loadSystem(this.warpTargetId);
+    // Only resolve the bearing after staging. The anchor can be a moving moon
+    // and its visual radius and orientation belong to the destination scene.
+    if (this.warpSignalId) {
+      const body = this.wonderMeshes.find(w => w.spec.id === this.warpSignalId);
+      const system = STAR_SYSTEMS.find(s => s.id === this.currentSystemId);
+      const pass = body && planPass(body,system.starPos);
+      if (pass) {
+        pass.free = this.warpFree;
+        if (!pass.free) resumePass(pass, this.warpResumeSeen);
+        this.warpPass = pass;
+        this.warpAnchor = body.mesh;
+        this.warpOffset.subVectors(pass.startedAt,body.mesh.position);
+        this.shipPos.copy(pass.startedAt);
+        this.undockState.active = false;
+        this.disengageOrbit();
+        pointShip(this,pass.free ? pass.aim : echoHeading(pass,this.camera.aspect));
+        this.#syncFlightStateAfterScriptedPose();
+        return;
+      }
+    }
     if (this.currentSystemId === 'imperial-core') {
       // Use the outbound traffic axis, without restarting the 11.5 s first launch.
       this.skipOpening();
     } else {
       const spec = STAR_SYSTEMS.find(s => s.id === this.currentSystemId);
       const portraitRange = THREE.MathUtils.clamp(1 / this.camera.aspect, 1, 1.85);
-      const landmark = {
-        'carina-pillars': 'car-gas', 'ancient-gate': 'ori-gate',
-        'arrakis-dune': 'arr-desert', 'kepler-oceanica': 'kep-22b',
-      }[spec.id];
+      const shot = sectorShot(spec.id);
+      const landmark = shot?.subject;
       const body = landmark && this.wonderMeshes.find(w => w.spec.id === landmark);
       this.shipPitch = 0;
       if (body) {
@@ -4938,13 +4932,13 @@ export class ExploreScene {
         this.warpAnchor = body.mesh;
         const sun = this.primaryStarPos;
         const pos = body.mesh.position;
-        this.shipYaw = body.spec.isGate ? 0 : Math.atan2(sun.x - pos.x, sun.z - pos.z) + 1.02;
+        this.shipYaw = body.spec.isGate ? 0 : Math.atan2(sun.x - pos.x, sun.z - pos.z) + shot.bearing;
         const range = body.spec.radius * (body.spec.ring ? 3.65 : 2.6) * portraitRange;
         this.warpOffset.set(Math.sin(this.shipYaw) * range, -body.spec.radius * 0.26, Math.cos(this.shipYaw) * range);
         this.shipPos.copy(pos).add(this.warpOffset);
       } else {
         const range = arrivalDistance(spec) * portraitRange;
-        this.shipYaw = this.#getSystemViewPreset(spec.id).yaw * 0.18;
+        this.shipYaw = shot?.bearing ?? this.#getSystemViewPreset(spec.id).yaw * 0.18;
         this.shipPos.copy(this.primaryStarPos);
         this.shipPos.x += Math.sin(this.shipYaw) * range;
         this.shipPos.y -= range * 0.045;
@@ -4955,20 +4949,33 @@ export class ExploreScene {
   }
 
   #revealSystem() {
+    if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      this.setCameraMode('system',{smoothFromCurrent:false,withIntro:false});
+      return;
+    }
     const anchor = this.warpAnchor?.position ?? (this.currentSystemId === 'imperial-core'
       ? this.undockState.transitHub : this.sysOrbitCenter);
     this.setCameraMode('system', { smoothFromCurrent: true, withIntro: true, reveal: true });
     this.sysIntro.anchor = anchor;
-    this.sysIntro.dur = 2.65;
+    this.sysIntro.shot = sectorShot(this.currentSystemId);
+    const subject = this.wonderMeshes.find(item=>item.spec.id===this.sysIntro.shot?.subject);
+    this.sysIntro.nativeFlight = true;
+    this.sysIntro.bodyRadius = subject?.spec.planetType ? subject.spec.radius*subject.mesh.scale.x : 0;
+    this.arrivalBodyId=null;
+    this.sysIntro.dur = this.sysIntro.shot?.seconds ?? SYSTEM_REVEAL_SECONDS;
+    this.sysIntro.pilot = new ArrivalPilot(this.camera,this.shipGroup);
+    this.sysIntro.pilot.berth.sub(anchor);
+    this.sysIntro.startFov = this.camera.fov;
     this.warpFrame.beginReveal(this.camera, this._camLookTarget, anchor, this.sysOrbitCenter, this.sysIntro);
   }
 
-  startWarp(targetSystemId) {
+  startWarp(targetSystemId, signalId = null, resumeSeen = 0, { free = false } = {}) {
     if (this.homeportArrival || this.carrierAtBerth) return false;
     if (this.warpState !== 'idle' || targetSystemId === this.currentSystemId) return false;
     const target = STAR_SYSTEMS.find((s) => s.id === targetSystemId);
     if (!target) return false;
-    return this.#startWarpFlight(targetSystemId, target.starColor || 0xf5e2bc);
+    if (signalId && !target.wonders.some(w => w.id === signalId && skyFamily(w))) return false;
+    return this.#startWarpFlight(targetSystemId, target.starColor || 0xf5e2bc, signalId, resumeSeen, free);
   }
 
   startVoyagerGrandTour(opts = {}) {
@@ -6065,20 +6072,7 @@ export class ExploreScene {
   }
 
   #getSystemViewPreset(systemId) {
-    const presets = {
-      'imperial-core': { yaw: 0.46, pitch: 0.54, dist: 4650, introYaw: -0.22, introDist: 680 },
-      'carina-pillars': { yaw: -0.52, pitch: 0.50, dist: 4250, introYaw: 0.24, introDist: 640 },
-      'gargantua-bh': { yaw: 0.86, pitch: 0.45, dist: 4350, introYaw: -0.26, introDist: 660 },
-      'dyson-horizon': { yaw: -0.34, pitch: 0.54, dist: 4250, introYaw: 0.22, introDist: 640 },
-      'cygnus-binary': { yaw: 1.14, pitch: 0.50, dist: 4250, introYaw: -0.25, introDist: 640 },
-      'ancient-gate': { yaw: -1.02, pitch: 0.48, dist: 4250, introYaw: 0.24, introDist: 640 },
-      'arrakis-dune': { yaw: 0.64, pitch: 0.52, dist: 4300, introYaw: -0.24, introDist: 650 },
-      'vela-pulsar': { yaw: -0.82, pitch: 0.46, dist: 4250, introYaw: 0.26, introDist: 640 },
-      'betelgeuse-supergiant': { yaw: 0.58, pitch: 0.48, dist: 4450, introYaw: -0.22, introDist: 660 },
-      'trappist-seven': { yaw: -0.44, pitch: 0.52, dist: 4100, introYaw: 0.20, introDist: 620 },
-      'kepler-oceanica': { yaw: 0.72, pitch: 0.50, dist: 4550, introYaw: -0.24, introDist: 680 },
-    };
-    return presets[systemId] ?? presets['dyson-horizon'];
+    return systemView(systemId) ?? systemView('dyson-horizon');
   }
 
   // 全景模式下人造物按尺度微缩、剔除近景高亮细节与噪点碎岩，近景/俯冲时恢复 1:1 宏伟实体
@@ -6140,6 +6134,7 @@ export class ExploreScene {
     for (const mesh of this.ribbonThicknessMeshes ?? []) {
       mesh.morphTargetInfluences[mesh.morphTargetDictionary.ThickerSection] = this.ribbonThicknessWeight;
     }
+    this.ribbonFlow?.resample();
   }
 
   setRibbonProfile(weight) {
@@ -6149,6 +6144,7 @@ export class ExploreScene {
       if (WideRibbon !== undefined) mesh.morphTargetInfluences[WideRibbon] = Number(weight === 1);
       if (SculptedRibbon !== undefined) mesh.morphTargetInfluences[SculptedRibbon] = Number(weight === 2);
     }
+    this.ribbonFlow?.resample();
   }
   setRibbonPattern(pattern) {
     this.ribbonPatternUniform ??= { value: 0 };
@@ -6234,8 +6230,12 @@ export class ExploreScene {
   }
   setCameraMode(mode, opts = {}) {
     if (this.homeportArrival?.visit) return this.cameraMode;
+    if (this.wonderDive?.active && this.wonderDive.journey && ['system','galaxy','scenic'].includes(mode)) {
+      this.stopWonderDive();
+    }
     if (!['chase', 'cruise', 'bridge', 'flyby', 'system', 'galaxy', 'scenic'].includes(mode)) return this.cameraMode;
     this.cameraMode = mode;
+    this.flightLens.reset();
     if (!['chase', 'cruise', 'scenic'].includes(mode)) {
       this.shipCloseInspect = false;
     }
@@ -6382,6 +6382,10 @@ export class ExploreScene {
   }
 
   cycleCameraMode() {
+    if (this.wonderDive?.active && this.wonderDive.journey) {
+      const next = this.cameraMode === 'cruise' ? 'chase' : this.cameraMode === 'chase' ? 'bridge' : 'cruise';
+      return this.setCameraMode(next);
+    }
     const order = ['chase', 'cruise', 'bridge', 'flyby', 'system', 'galaxy', 'scenic'];
     const next = order[(order.indexOf(this.cameraMode) + 1) % order.length];
     return this.setCameraMode(next);
@@ -6390,6 +6394,7 @@ export class ExploreScene {
   // 三尺度统一鼠标拖拽环绕（舰桥内部自由环顾 / 追尾临时环顾自动回正 / 星舰自由环绕 / 星系全景俯瞰 / 河系 360° 旋转）
   handleOrbitDrag(dx, dy) {
     if (this.homeportArrival?.visit) return false;
+    if (this.cameraMode==='chase') this.flightLens.setMode(0);
     if (this.ringRailTour?.active) {
       this.ringRailTour.handleLookDrag(dx, dy);
       return;
@@ -6496,7 +6501,7 @@ export class ExploreScene {
       'high-to-low': {
         id: 'high-to-low',
         name: '天穹俯冲 2.0',
-        dur: 24.0,
+        dur: RING_FLIGHT_SECONDS,
         pts: [
           polar(240, -4.0, -0.44),
           polar(390, -6.2, -0.39),
@@ -6640,12 +6645,16 @@ export class ExploreScene {
   #evalRingDive(mode, uRaw) {
     const u = THREE.MathUtils.clamp(uRaw, 0, 1);
     const spec = this.#getRingDiveSpec(mode);
-    const shipLocal = spec.curve.getPointAt(u);
-    const fwdLocal = spec.curve.getTangentAt(u).normalize();
+    const elapsed = u * spec.dur;
+    const longFlight = spec.id === 'high-to-low';
+    const descent = longFlight ? Math.min(1,elapsed / DESCENT_SECONDS) : u;
+    const flyby = longFlight && elapsed > DESCENT_SECONDS ? lowPass(elapsed-DESCENT_SECONDS,this.camera.aspect) : null;
+    const shipLocal = flyby?.shipLocal ?? spec.curve.getPointAt(descent);
+    const fwdLocal = flyby?.fwdLocal ?? spec.curve.getTangentAt(descent).normalize();
     const theta = Math.atan2(shipLocal.z, shipLocal.x);
     const r = Math.hypot(shipLocal.x, shipLocal.z);
 
-    const camEval = spec.evalCam(u, shipLocal, fwdLocal, r, theta);
+    const camEval = flyby ?? spec.evalCam(descent, shipLocal, fwdLocal, r, theta);
 
     this.colonyStationGroup?.updateMatrixWorld(true);
     this.homeportRingRoot.updateMatrixWorld(true);
@@ -6661,6 +6670,8 @@ export class ExploreScene {
       mode: spec.id,
       name: spec.name,
       u,
+      descent,
+      level: flyby ? THREE.MathUtils.smootherstep(elapsed-DESCENT_SECONDS,0,3) : 0,
       fov: camEval.fov,
       bank: camEval.bank,
       thrustBoost: camEval.thrustBoost,
@@ -6709,7 +6720,7 @@ export class ExploreScene {
     this.shipYaw = Math.atan2(-pose.fwdWorld.x, -pose.fwdWorld.z);
     this.shipPitch = Math.asin(THREE.MathUtils.clamp(pose.fwdWorld.y, -0.85, 0.85));
     // 高空大气层俯冲切入段叠加丝滑 360° 电影级桶滚机动 + 动感压坡
-    const u = pose.u ?? 0;
+    const u = pose.descent ?? pose.u ?? 0;
     const rollEnv = THREE.MathUtils.smoothstep(u, 0.07, 0.34);
     const barrelRoll = (rollEnv > 0 && rollEnv < 1)
       ? (Math.PI * 2 * (rollEnv * rollEnv * (3.0 - 2.0 * rollEnv)))
@@ -6719,6 +6730,19 @@ export class ExploreScene {
     this.flightEuler.set(this.shipPitch, this.shipYaw, this.shipRoll, 'YXZ');
     this.flightAttitude.setFromEuler(this.flightEuler);
     this.shipForward.copy(pose.fwdWorld).normalize();
+    if (pose.level > 0) {
+      // Follow local gravity around the rotating habitat, including the
+      // final handoff to the rail camera. The hull looks down its -Z axis.
+      const basis = new THREE.Matrix4().lookAt(pose.shipWorld,pose.shipWorld.clone().add(pose.fwdWorld),pose.camUpWorld);
+      const flight = new THREE.Quaternion().setFromRotationMatrix(basis);
+      flight.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),pose.bank));
+      this.flightAttitude.slerp(flight,pose.level);
+      this.shipGroup.quaternion.copy(this.flightAttitude);
+      this.flightEuler.setFromQuaternion(this.flightAttitude,'YXZ');
+      this.shipPitch = this.flightEuler.x;
+      this.shipYaw = this.flightEuler.y;
+      this.shipRoll = this.flightEuler.z;
+    }
     // 驱动大气俯冲激波锥与双翼拉烟特效：高空加速点燃 -> 穿云最强 -> 贴地平飞后柔和消散
     if (this.atmoDiveFx) {
       const shockIntensity = Math.sin(THREE.MathUtils.clamp((u - 0.06) / 0.56, 0, 1) * Math.PI);
@@ -6748,6 +6772,7 @@ export class ExploreScene {
     if (this.homeportArrival) return false;
     if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
     if (!this.homeportRingRoot) return false;
+    if (this.ringRailTour?.active) this.stopRingRailTour();
     const spec = this.#getRingDiveSpec(mode);
     this.colonyView = null;
     this.dockedAtPort = false;
@@ -6808,6 +6833,7 @@ export class ExploreScene {
     if (this.homeportArrival) return null;
     if (this.currentSystemId !== 'imperial-core') this.loadSystem('imperial-core');
     if (!this.homeportRingRoot) return null;
+    if (this.ringRailTour?.active) this.stopRingRailTour();
     const spec = this.#getRingDiveSpec(mode);
     this.colonyView = null;
     this.dockedAtPort = false;
@@ -7005,8 +7031,8 @@ export class ExploreScene {
     };
   }
 
-  startWonderDive(mode = null) {
-    if (this.homeportArrival) return false;
+  startWonderDive(mode = null, parkedAt = null) {
+    if (this.homeportArrival || this.intraWarp?.active || this.warpState !== 'idle') return false;
     if (this.currentSystemId === 'imperial-core') {
       return this.startRingDive(mode || 'high-to-low');
     }
@@ -7016,8 +7042,11 @@ export class ExploreScene {
     if (!resolved) return false;
     const meta = DIVE_MODES[resolved];
     const ctx = this.#getWonderDiveContext();
-    const launch = captureWonderDiveLaunch(resolved, ctx);
-    const pose = sampleWonderDive(this.currentSystemId, resolved, 0, launch ?? ctx);
+    const journey = (!mode || mode === 'journey') ? createWonderJourney(ctx) : null;
+    const launch = !journey && captureWonderDiveLaunch(resolved, ctx);
+    const u = THREE.MathUtils.clamp(Number(parkedAt) || 0,0,1);
+    const pose = journey ? journey.sample(u,ctx.aspect,ctx.dysonYaw)
+      : sampleWonderDive(this.currentSystemId, resolved, 0, launch ?? ctx);
     if (!pose) return false;
 
     this.colonyView = null;
@@ -7034,15 +7063,17 @@ export class ExploreScene {
     this.wonderDive = {
       active: true,
       systemId: this.currentSystemId,
-      mode: meta.id,
+      mode: journey ? 'journey' : meta.id,
+      journey,
       bodyId: null,
-      name: meta.name,
-      subtitle: '',
-      u: 0,
-      dur: meta.dur || 17.0,
-      paused: false,
+      name: journey?.name ?? meta.name,
+      subtitle: pose.subtitle ?? '',
+      u,
+      dur: journey?.duration ?? meta.dur ?? 17,
+      paused: parkedAt != null,
       fov: pose.fov || 56,
     };
+    if (journey) this.lockedWonderId = journey.id;
     if (launch) this.wonderDive.launch = launch;
     this.#applyWonderDivePose(pose);
     this.camera.position.copy(pose.camWorld);
@@ -7074,6 +7105,11 @@ export class ExploreScene {
     }
     if (this.currentSystemId !== targetSys) {
       this.loadSystem(targetSys);
+    }
+    if (mode === 'journey') {
+      if (!this.startWonderDive(mode,u)) return null;
+      const {name,fov} = this.wonderDive;
+      return {systemId:targetSys, mode, name, u:this.wonderDive.u, fov};
     }
     const resolved = mode && DIVE_MODES[mode]?.systemId === targetSys
       ? mode
@@ -7158,9 +7194,9 @@ export class ExploreScene {
     return out;
   }
 
-  warpToWonder(wonderId = null, { cycleNext = false, passage = false } = {}) {
+  warpToWonder(wonderId = null, { cycleNext = false, free = false, passage = free, resumeSeen = 0, fromRingChart = false } = {}) {
     if (this.homeportArrival) return false;
-    if (passage && (this.warpState !== 'idle' || this.intraWarp?.active)) return false;
+    if (this.warpState !== 'idle' || this.intraWarp?.active || this.carrierAtBerth) return false;
     const targets = this.getIntraWarpTargets();
     if (!targets.length) return false;
 
@@ -7238,18 +7274,43 @@ export class ExploreScene {
     const anchor = resolved.fixedBeltPoint ? null : this.wonderMeshes.find(w => w.spec.id === resolved.id);
     const pass = passage && anchor ? planPass(anchor, STAR_SYSTEMS.find(s => s.id === this.currentSystemId).starPos) : null;
     if (passage && !pass) return false;
+    if (free && pass) pass.free = true;
+    else if (pass) resumePass(pass, resumeSeen);
     endPass(this);
     const { targetPos, standOff } = resolved;
+    // A radial stop 280 units off the skin shows only a wall. Approach on
+    // the open side of the actual moving habitat, with portrait clearance.
+    let portStop = null;
+    if (resolved.isHomeportRing) {
+      const axis = new THREE.Vector3().setFromMatrixColumn(this.homeportRingRoot.matrixWorld,1).normalize();
+      if (axis.dot(startPos.clone().sub(targetPos))<0) axis.negate();
+      const tangent = new THREE.Vector3().crossVectors(this.worldUp,axis).normalize();
+      const out = axis.addScaledVector(tangent,0.88).normalize();
+      const range = 4450 * Math.max(1,0.94/this.camera.aspect);
+      portStop = targetPos.clone().addScaledVector(out,range);
+      if (fromRingChart) {
+        // The chart has no live ship pose to preserve. Start above the
+        // shipping lane and fly in from a three-quarter view of the rim.
+        startPos.copy(portStop).addScaledVector(out,range*.52).addScaledVector(tangent,range*.24);
+        this.shipPos.copy(startPos);
+        this.shipGroup.position.copy(startPos);
+        const forward = targetPos.clone().sub(startPos).normalize();
+        pointShip(this,forward);
+        this.camera.position.copy(startPos).addScaledVector(forward,-16.5).addScaledVector(this.worldUp,2.8);
+        this.camera.lookAt(targetPos);
+        this._camLookTarget.copy(targetPos);
+      }
+    }
     const toTarget = targetPos.clone().sub(startPos);
     const totalDist = toTarget.length();
-    if (!pass && totalDist < standOff + 6) {
+    if (!pass && !portStop && totalDist < standOff + 6) {
       this.lockedWonderId = resolved.id;
       this.onStateChange?.(this.getStatus());
       return true;
     }
 
     const dir = toTarget.clone().normalize();
-    const endPos = pass ? pass.startedAt : targetPos.clone().addScaledVector(dir, -standOff);
+    const endPos = portStop ?? (pass ? pass.startedAt : targetPos.clone().addScaledVector(dir, -standOff));
     // 构造略带弧度的真实 3D 跃迁曲线（穿越星系并让沿途行星、恒星、巨环从舰体两侧震撼掠过，同时避开直穿中心恒星）
     const midPos = startPos.clone().lerp(endPos, 0.5);
     const side = new THREE.Vector3().crossVectors(dir, this.worldUp);
@@ -7265,6 +7326,7 @@ export class ExploreScene {
       ? [startPos, midPos, endPos.clone().addScaledVector(pass.aim,-pass.radius*.8), endPos]
       : [startPos, midPos, endPos], false, 'centripetal');
     const dur = THREE.MathUtils.clamp(1.85 + Math.log10(Math.max(10, totalDist)) * 0.42, 2.0, 3.2);
+    this.warpFrame.begin(this.camera, this.shipPos);
 
     if (this.ringRailTour?.active) this.stopRingRailTour();
     if (this.ringDive?.active) this.stopRingDive();
@@ -7284,9 +7346,12 @@ export class ExploreScene {
     }
     this.lockedWonderId = resolved.id;
     if (pass) this.disengageOrbit();
-    this.discoveredIds.add(resolved.id);
+    if (!pass) this.discoveredIds.add(resolved.id);
+    this.endFlypast();
     this.intraWarp = {
-      pass, anchor,
+      pass, anchor, port:portStop ? this.homeportRingRoot : null, fromRingChart,
+      aligning: fromRingChart && Boolean(portStop),
+      launchAttitude: this.shipGroup.quaternion.clone(),
       active: true,
       targetId: resolved.id,
       targetName: resolved.name,
@@ -7296,6 +7361,10 @@ export class ExploreScene {
       totalDist,
       targetPos,
     };
+    this.warpBoltUniforms.uTravel.value = 0;
+    this.warpBoltUniforms.uAccent.value.set(resolved.color ?? 0x92ccff);
+    applySignature(this.warpBoltUniforms,warpSignature(this.currentSystemId,true));
+    this.warpBoltUniforms.uRelease.value = 0;
     this.onStateChange?.(this.getStatus());
     return true;
   }
@@ -7403,6 +7472,7 @@ export class ExploreScene {
     }
     if (this.cameraMode === 'chase') {
       if (this.undockState?.active) this.skipOpening();
+      this.flightLens.setMode(0);
       const nextDist = (this.chaseDist || 19.5) * zoomFactor;
       if (zoomOut && nextDist > 140) {
         this.chaseDist = 140;
@@ -7624,7 +7694,7 @@ export class ExploreScene {
   // 返回当前视角下需在屏幕上叠加渲染的 3D 天体/星系交互标牌坐标（含真实锚点与避让优先级）
   getOverlayMarkers() {
     if (this.warpState !== 'idle' || this.diveState?.active) return [];
-    if (this.sysIntro.active && this.sysIntro.anchor && this.sysIntro.t < 1.74) return [];
+    if (this.sysIntro.active && this.sysIntro.anchor && this.sysIntro.t < this.sysIntro.dur*.84) return [];
     const w = window.innerWidth;
     const h = window.innerHeight;
     const out = [];
@@ -8460,8 +8530,15 @@ export class ExploreScene {
       && ['chase', 'cruise', 'bridge', 'flyby'].includes(this.cameraMode);
   }
 
+  canFrameFlight() {
+    return this.cameraMode==='chase' && !this._diveExitTransition?.active && !this.carrierAtBerth
+      && !this.dockedAtPort && !this.focusMode && !this.flightController?.autopilot.active
+      && (!this.skyPass || this.skyPass.free) && this.canSteerShip();
+  }
+
   steerShip(dx, dy, fine = false) {
     if (!this.canSteerShip()) return false;
+    this.helmOverride=.7;
     this.beginManualFlight();
     // Keep pointer displacement independent of the number of pointermove events.
     // Clearing all rates here also erased the bank from the previous event.
@@ -8806,8 +8883,44 @@ export class ExploreScene {
     return this.interiorBridge?.getMetrics() ?? null;
   }
 
+  endFlypast() {
+    this.flypast?.dispose();
+    this.flypast=null;
+    this.manualArrival=false;
+    this.helmOverride=0;
+  }
+
   beginManualFlight() {
     if (this.homeportArrival?.visit) return false;
+    const intro = this.sysIntro;
+    if (intro.active && intro.pilot?.ready && this.cameraMode==='system') {
+      const pilot = intro.pilot;
+      this.shipPos.copy(pilot.position);
+      this.previousFlightPos.copy(this.shipPos);
+      this.flightRenderOffset.set(0,0,0);
+      this.flightRemainder=0;
+      this.flightAttitude.copy(pilot.attitude);
+      this.flightEuler.setFromQuaternion(pilot.attitude,'YXZ');
+      this.shipYaw=this.flightEuler.y;
+      this.shipPitch=this.flightEuler.x;
+      this.shipManualRoll=this.shipRoll=this.flightEuler.z;
+      this.shipForward.set(0,0,-1).applyQuaternion(pilot.attitude);
+      this.flightVelocity.copy(pilot.velocity);
+      this.manualArrival=true;
+      // Match the cut to a forward coast rather than inheriting the orbit
+      // camera's lateral velocity. A brake input still wins on this frame.
+      this.flightVelocity.lerp(this.shipForward.clone().multiplyScalar(13),.72);
+      this.flightSpeed=this.flightVelocity.length();
+      this.arrivalBodyId=this.lockedWonderId=intro.shot?.subject ?? null;
+      intro.active=false;
+      intro.pilot=null;
+      const range=this.camera.position.distanceTo(this.shipPos);
+      this.#beginDiveExitTransition(.58 + .75*THREE.MathUtils.smoothstep(range,28,480));
+      this._diveExitTransition.startUp.set(0,1,0).applyQuaternion(this.camera.quaternion);
+      this._diveExitTransition.followShip=this.shipPos.clone();
+      this.setCameraMode('chase',{dist:Math.min(17,range)});
+    }
+    if (this.wonderDive?.active && this.wonderDive.journey) this.stopWonderDive();
     this.stopHomeportArrival();
     this.dockedAtPort = false;
     if (this.ringDive?.active) this.ringDive.active = false;
@@ -8816,7 +8929,14 @@ export class ExploreScene {
     this.handoffManualOrbit();
     this.diveState = null;
     if (this.skyPass) this.skyPass.assist = false;
-    this.lockedWonderId = this.skyPass?.id ?? null;
+    // Preserve only the local reference frame, never the autopilot. A
+    // moving planet must not slide out from under a pilot taking the helm.
+    const localId = this.arrivalBodyId ?? this.wonderDive?.journey?.id;
+    const nearby = localId && this.lockedWonderId === localId &&
+      this.wonderMeshes.find(w=>w.spec.id===localId);
+    const inRange = nearby && this.shipPos.distanceTo(nearby.mesh.position) < Math.max(320,nearby.spec.radius*7);
+    this.lockedWonderId = this.skyPass?.id ?? (inRange ? localId : null);
+    if (this.lockedWonderId!==this.arrivalBodyId) this.arrivalBodyId=null;
     if (this.telescopeTarget) this.exitTelescope();
     if (!['chase', 'cruise', 'bridge', 'flyby'].includes(this.cameraMode)) this.setCameraMode('chase');
   }
@@ -8925,8 +9045,10 @@ export class ExploreScene {
     return {
       systemId: sys.id,
       systemName: sys.name,
+      arrivalProgress: this.sysIntro.active && this.sysIntro.pilot ? this.sysIntro.t / this.sysIntro.dur : null,
       spectral: sys.spectral,
-      skyPass: this.skyPass?.status(this.shipPos) ?? null,
+      skyPass: this.skyPass?.free ? null : this.skyPass?.status(this.shipPos) ?? null,
+      freeDrift: driftStatus(this),
       skyEffect: this.skyLayer?.guidedDormant ? null : this.skyLayer?.item.spec.id ?? null,
       impulseLevel: this.impulseLevel,
       speed: Math.round(this.flightSpeed * 10) / 10,
@@ -8936,6 +9058,9 @@ export class ExploreScene {
       carrierDistance: this.carrierAtBerth ? Number(this.shipPos.distanceTo(this.carrierAtBerth.position).toFixed(1)) : null,
       attitude: { yaw: this.shipYaw, pitch: this.shipPitch, roll: this.shipRoll },
       warpState: this.warpState,
+      warpProgress: this.warpState === 'charging' ? Math.min(1,this.warpTimer / 0.72)
+        : this.warpState === 'streaking' ? Math.min(1,this.warpTimer / STREAK_SECONDS)
+        : this.warpState === 'exit' ? Math.min(1,this.warpTimer / this.warpPath.brakeSeconds) : 0,
       intraWarp: this.intraWarp?.active ? {
         active: true,
         targetId: this.intraWarp.targetId,
@@ -8981,6 +9106,8 @@ export class ExploreScene {
       canDisembark: this.canDisembark(),
       wonderDiveActive: Boolean(this.wonderDive?.active),
       wonderDiveMode: this.wonderDive?.mode || null,
+      journeySubject: journeySubject(this.currentSystemId) ?? null,
+      journeyProgress: this.wonderDive?.active && this.wonderDive.journey ? this.wonderDive.u : null,
       wonderDiveBodyId: this.wonderDive?.bodyId || null,
       wonderDiveName: this.wonderDive?.name || '',
       wonderDiveSubtitle: this.wonderDive?.subtitle || '',
@@ -9045,6 +9172,11 @@ export class ExploreScene {
       const effScale = item.mesh.scale?.x ?? 1;
       bodies.push({
         name: item.spec?.name || item.spec?.id || null,
+        landmark: !item.spec?.planetType,
+        id: item.spec?.id,
+        // Physics samples before the Kepler step. The lens uses the same
+        // body's live position after the step, including parent motion.
+        position: item.mesh.position,
         x: wp.x,
         y: wp.y,
         z: wp.z,
@@ -9072,6 +9204,7 @@ export class ExploreScene {
         homeportLabel = '28,000 × 2,800 km 巨环端面';
       }
     }
+    this.lensBodies=bodies;
     return { bodies, homeportWallDist, homeportLabel };
   }
 
@@ -9087,6 +9220,18 @@ export class ExploreScene {
     }
 
     const env = this.#sampleFlightEnvironment();
+    env.passage=this.manualArrival && !this.skyPass && !this.flightController.autopilot.active
+      && !this.carrierAtBerth && !this.dockedAtPort;
+    if (env.passage && this.arrivalBodyId) {
+      const ref=env.bodies.find(b=>b.id===this.arrivalBodyId);
+      if (!ref || this.shipPos.distanceTo(ref.position)>Math.max(320,7*ref.radius)) {
+        if(this.lockedWonderId===this.arrivalBodyId)this.lockedWonderId=null;
+        this.arrivalBodyId=null;
+      }
+    }
+    const arrivalBody = this.arrivalBodyId && this.lockedWonderId===this.arrivalBodyId
+      && !this.skyPass && !this.flightController.autopilot.active && !this.carrierAtBerth
+      && env.bodies.find(b=>!b.landmark && b.id===this.arrivalBodyId);
     const state = {
       position: this.shipPos,
       velocity: this.flightVelocity,
@@ -9094,6 +9239,11 @@ export class ExploreScene {
       pitch: this.shipPitch,
       roll: this.shipManualRoll,
     };
+    if(yaw || pitch || roll || right || up || braking || input.fine)this.helmOverride=.7;
+    else this.helmOverride=Math.max(0,(this.helmOverride||0)-elapsed);
+    if (arrivalBody && env.passage && !this.helmOverride && forward>0) {
+      followLimb(state,this.shipForward,arrivalBody,elapsed);
+    }
     const res = this.flightController.step(elapsed, state, {
       yaw,
       pitch,
@@ -9106,6 +9256,7 @@ export class ExploreScene {
       shuttleMode: Boolean(this.carrierAtBerth),
     }, env);
 
+    if (arrivalBody) skimArrivalBody(this.shipPos,this.flightVelocity,arrivalBody,this.shipScale*3.27);
     this.shipYaw = state.yaw;
     this.shipPitch = state.pitch;
     this.shipManualRoll = state.roll;
@@ -9128,8 +9279,12 @@ export class ExploreScene {
 
   update(input = {}) {
     if (this._webglContextLost || drawHeldCloudFrame(this) || drawHeldPackFrame(this) || drawHeldArcFrame(this) || drawHeldWakeFrame(this) || drawHeldCometFrame(this) || drawHeldArrMoonFrame(this) || renderHeldVela(this)) return;
-    if (this.skyPass && (!this.canSteerShip() || this.lockedWonderId !== this.skyPass.id ||
-      this.flightController.autopilot.active || !['chase','bridge'].includes(this.cameraMode))) endPass(this);
+    // Looking at the large-scale map is a pause, not a new flight. Retain
+    // the offset from a moving moon while the pilot is away from the helm.
+    const surveying = this.skyPass && (input.pausePass || ['system','galaxy'].includes(this.cameraMode))
+      && this.warpState === 'idle' && !this.intraWarp && !this.diveState?.active && !this.telescopeTarget;
+    if (this.skyPass && ((!surveying && !this.canSteerShip()) || this.lockedWonderId !== this.skyPass.id ||
+      this.flightController.autopilot.active)) endPass(this);
     const rawDt = this.clock.getDelta();
     this.flightRenderOffset.set(0, 0, 0);
     this.chaseStep.set(0, 0, 0);
@@ -9183,7 +9338,14 @@ export class ExploreScene {
       } else if (this.currentSystemId === 'imperial-core' && this.undockState?.active && (this.cameraMode === 'chase' || this.cameraMode === 'cruise')) {
         this.flightVelocity.set(0, 0, 0);
         undockCam = this.#applyUndockPose(dt, false);
-      } else if (this.diveState?.active || this.dockedAtPort || inScriptedTour) {
+      } else if (surveying && this.skyPass) {
+        const pass = this.skyPass;
+        pass.mapOffset ??= this.shipPos.clone().sub(pass.item.mesh.position);
+        this.shipPos.copy(pass.item.mesh.position).add(pass.mapOffset);
+        this.previousFlightPos.copy(this.shipPos);
+        this.flightRemainder = 0;
+      } else if (this.diveState?.active || this.dockedAtPort || inScriptedTour ||
+                 (this.sysIntro.active && this.sysIntro.pilot)) {
         this.flightVelocity.set(0, 0, 0);
         this.flightSpeed = 0;
         this.flightRenderOffset.set(0, 0, 0);
@@ -9224,7 +9386,10 @@ export class ExploreScene {
         this._orbitalThrustBoost = 0;
         this.chaseStep.copy(this.shipPos);
         if (!this.skyPass?.assist) this.advanceFlight(rawDt, input, { yaw, pitch, roll, forward, right, up, braking });
-        if (this.skyPass) advancePass(this,rawDt,this.chaseStep);
+        if (this.skyPass) {
+          this.skyPass.mapOffset = null;
+          advancePass(this,rawDt,this.chaseStep);
+        }
         this.chaseStep.subVectors(this.shipPos, this.chaseStep);
         this.flightSpeed = this.skyPass?.assist ? this.chaseStep.length()/Math.max(.001,Math.min(.16,rawDt)) : this.flightVelocity.length();
         this.lastOrbitalTelemetry = this.orbitalController.step(dt, {
@@ -9269,7 +9434,7 @@ export class ExploreScene {
       lifeAttr.needsUpdate = true;
     }
 
-    if (this.revealPending && (!this.sysIntro.active || this.sysIntro.t >= 1.45)) {
+    if (this.revealPending && (!this.sysIntro.active || this.sysIntro.t >= this.sysIntro.dur*.89)) {
       this.revealPending = false;
       this.orbitGuideGroup.visible = this.cameraMode === 'system';
       this.#syncSystemScaleVisuals();
@@ -9281,7 +9446,7 @@ export class ExploreScene {
     const carinaWedgeClean = this.warpState === 'idle' && this.wonderDive?.active
       && this.currentSystemId === 'carina-pillars' && this.wonderDive.bodyId === 'car-ice-moon'
       && this.wonderDive.carinaWedgeQuiet === true;
-    if (this.parallaxDust) this.parallaxDust.visible = !isMacroView && !olympusClean && !carinaWedgeClean;
+    if (this.parallaxDust) this.parallaxDust.visible = !isMacroView && !olympusClean && !carinaWedgeClean && !this.flypast?.root.visible;
     if (this.parallaxDust && this.parallaxDust.visible && this.parallaxDustBase) {
       const posAttr = this.parallaxDust.geometry.getAttribute('position');
       const cx = this.camera.position.x;
@@ -9313,7 +9478,7 @@ export class ExploreScene {
     this.shipGroup.visible = (
       this.cameraMode !== 'galaxy'
       && (this.cameraMode !== 'system' || Boolean(this.diveState?.active)
-        || (this.sysIntro.active && this.sysIntro.anchor && this.sysIntro.t < 1.6))
+        || (this.sysIntro.active && this.sysIntro.pilot))
     ) || this.warpState !== 'idle';
     if (this.warpState === 'idle' && this.wonderDive?.active && this.currentSystemId === 'dyson-horizon'
       && this.wonderDive.bodyId === 'dys-comet'
@@ -9460,7 +9625,7 @@ export class ExploreScene {
     })();
     const chaseFov = this.undockState?.active
       ? openingFov
-      : THREE.MathUtils.lerp(46.5, 55.0, chaseSpeedRatio);
+      : THREE.MathUtils.lerp(46.5, this.manualArrival && !this.lensMotion?.matches ? 65 : 55, chaseSpeedRatio);
     const modeFov = this.cameraMode === 'bridge'
       ? 68
       : (this.cameraMode === 'chase'
@@ -9490,7 +9655,7 @@ export class ExploreScene {
       this.shipRoll = this.warpLaunchRoll * level;
       this.shipPitch = this.warpLaunchPitch * level;
       for (const m of this.warpGlowMats) m.emissiveIntensity = 1.45 + chargeP * 2.4;
-      if (this.starshipRingPivot) this.starshipRingPivot.rotation.y += warpDt * (1.4 + chargeP * 4.4);
+      this.warpSpin = chargeP;
 
       // 融合星内跃迁起跳动感：保持出发星系实景可见，沿航向加速前冲 + 舰首激波锥与尾流点亮 + FOV 蓄力拉伸
       const fwdX = -Math.sin(this.shipYaw);
@@ -9522,10 +9687,7 @@ export class ExploreScene {
       this.warpBowUniforms.uOpacity.value = Math.max(0, (chargeP - 0.22) * 0.72);
       this.warpRimLight.intensity = chargeP * 2.2;
 
-      this.warpBolts.visible = chargeP > 0.35;
-      this.warpBoltUniforms.uOpacity.value = Math.max(0, (chargeP - 0.35) * 0.68);
-      this.warpBolts.position.copy(this.shipPos);
-      this.warpBolts.rotation.y = this.shipYaw;
+      this.#advanceWarpBolts(this.shipPos,warpDt,stellarDrive('charging',chargeP));
 
       // 充能阶段开始浮现外界宏观宇宙景深层，随着提速平稳向前流动
       this.warpCosmos?.update(warpDt, this.shipPos, this.shipYaw, 0.16 + chargeP * 0.84, chargeP * 0.90);
@@ -9562,7 +9724,7 @@ export class ExploreScene {
         this.loadSystem(nextSystem, { stage: true });
       }
       for (const m of this.warpGlowMats) m.emissiveIntensity = 2.4 + peakBoost * 2.1;
-      if (this.starshipRingPivot) this.starshipRingPivot.rotation.y += warpDt * (2.8 + peakBoost * 5.2);
+      this.warpSpin = .74 + peakBoost*.26;
       if (this.warpApproaching && this.warpAnchor) {
         this.shipPos.copy(this.warpAnchor.position).add(this.warpOffset);
       }
@@ -9570,7 +9732,8 @@ export class ExploreScene {
       if (this.warpApproaching) {
         flight.addScaledVector(this.shipForward, -approachDistance(this.warpPath, sp));
       }
-      this.camera.fov = this.warpFrame.departure(flight, this.shipYaw, this.camera.aspect, 1, sp);
+      this.camera.fov = this.warpFrame.departure(flight, this.shipYaw, this.camera.aspect, 1, sp,
+        this.warpPass ? this.shipPitch : 0);
       flight.x += (Math.random() - 0.5) * 0.042 * peakBoost;
       flight.y += (Math.random() - 0.5) * 0.032 * peakBoost;
       warpBank = Math.sin(sp * Math.PI * 2.0) * 0.12 * peakBoost;
@@ -9608,21 +9771,7 @@ export class ExploreScene {
         0.9 + 0.1 * peakBoost - 0.28 * THREE.MathUtils.smoothstep(sp, 0.62, 1),
       );
 
-      this.warpBolts.visible = true;
-      this.warpBoltUniforms.uOpacity.value = 0.28 + 0.34 * peakBoost;
-      this.warpBolts.position.copy(flight);
-      this.warpBolts.rotation.y = this.shipYaw;
-      if (!this._boltDummy) this._boltDummy = new THREE.Object3D();
-      for (let i = 0; i < this.warpBoltData.length; i += 1) {
-        const b = this.warpBoltData[i];
-        b.z += b.speed * dt;
-        if (b.z > 60) b.z -= 210;
-        this._boltDummy.position.set(b.x, b.y, b.z);
-        this._boltDummy.scale.set(1, 1, b.lenScale);
-        this._boltDummy.updateMatrix();
-        this.warpBolts.setMatrixAt(i, this._boltDummy.matrix);
-      }
-      this.warpBolts.instanceMatrix.needsUpdate = true;
+      this.#advanceWarpBolts(flight,warpDt,stellarDrive('streaking',sp));
 
       if (sp >= 1) {
         this.hyperspaceTunnel.visible = false;
@@ -9646,10 +9795,12 @@ export class ExploreScene {
       if (this.warpAnchor) this.shipPos.copy(this.warpAnchor.position).add(this.warpOffset);
       this.shipGroup.position.copy(this.shipPos).addScaledVector(this.shipForward, -slide);
       warpBank = Math.sin(ep * Math.PI * 2) * 0.09 * (1 - ep);
-      if (this.starshipRingPivot) this.starshipRingPivot.rotation.y += warpDt * (0.6 + decelEnv * 3.8);
+      this.warpSpin = decelEnv;
       for (const m of this.warpGlowMats) m.emissiveIntensity = 1.45 + decelEnv * 1.8;
       this.warpRimLight.intensity = decelEnv * 1.6;
-      this.camera.fov = this.warpFrame.arrival(this.shipGroup.position, this.shipYaw, this.shipPitch, this.camera.aspect, ep, interior);
+      const scale = this.warpPass ? passScale(this.warpPass,ep) : 1;
+      if (this.warpPass) this.shipGroup.scale.setScalar(this.shipScale * scale);
+      this.camera.fov = this.warpFrame.arrival(this.shipGroup.position, this.shipYaw, this.shipPitch, this.camera.aspect, ep, interior, scale);
 
       // 骤停阶段残余激波与流线平滑收尾
       if (this.atmoDiveFx) {
@@ -9659,12 +9810,7 @@ export class ExploreScene {
         this.atmoDiveFx.shockU.uIntensity.value = decelEnv * 0.42;
         this.atmoDiveFx.trailU.uIntensity.value = decelEnv * 0.72;
       }
-      if (this.warpBolts && this.warpBoltUniforms) {
-        this.warpBolts.visible = decelEnv > 0.08;
-        this.warpBoltUniforms.uOpacity.value = decelEnv * 0.38;
-        this.warpBolts.position.copy(this.shipGroup.position);
-        this.warpBolts.rotation.y = this.shipYaw;
-      }
+      this.#advanceWarpBolts(this.shipGroup.position,warpDt,stellarDrive('exit',ep));
 
       // 减速退出阶段：窗外大尺度深空星幕平滑降速淡出，自然过渡到目标星系实景
       this.warpCosmos?.update(
@@ -9675,12 +9821,7 @@ export class ExploreScene {
         decelEnv * 0.62,
       );
 
-      // 银灰折射退出波纹：放在相机前方景深中段，中心先清出并率先揭示巨星受光边缘与前环
-      this.warpExitRing.visible = true;
-      this.warpExitRing.position.copy(this.warpFrame.eye).addScaledVector(this.warpFrame.back, -34);
-      this.warpExitRing.lookAt(this.warpFrame.eye);
-      this.warpExitUniforms.uProgress.value = ep;
-      this.warpExitUniforms.uTime.value += dt;
+      advanceExitRing(this.warpExitRing,ep,this.camera.aspect,this.warpBoltUniforms);
 
       if (ep >= 1) {
         this.warpExitRing.visible = false;
@@ -9693,7 +9834,16 @@ export class ExploreScene {
         for (const m of this.warpGlowMats) m.emissiveIntensity = 0.72;
         this.shipGroup.position.copy(this.shipPos);
         this.shipGroup.rotation.z = 0;
-        if (interior) {
+        if (this.warpPass) {
+          // Keep the exit heading. Only crossing a sample identifies the echo.
+          this.skyPass = this.warpPass;
+          this.lockedWonderId = this.skyPass.id;
+          this.warpPass = null;
+          this.warpAnchor = null;
+          this.#syncFlightStateAfterScriptedPose();
+          this.setCameraMode('chase', { dist: 16.5 });
+          this.#beginDiveExitTransition(0.8);
+        } else if (interior) {
           this.setCameraMode('cruise', { rig: { yaw: 0, pitch: 0.08, dist: 14.5, side: 1.5 } });
           this.ringEntryBlend = 1.0;
         } else {
@@ -9734,7 +9884,7 @@ export class ExploreScene {
       this.shieldMesh.visible = this.shieldUniforms.uAmbientRim.value > 0.01 || this.shieldUniforms.uPulse.value > 0.01;
     }
 
-    if (this.atmoDiveFx && !this.ringDive?.active) {
+    if (this.atmoDiveFx && this.warpState === 'idle' && !this.ringDive?.active) {
       this.atmoDiveFx.group.visible = false;
     }
     this.#updateWeaponEffects(dt);
@@ -9801,9 +9951,18 @@ export class ExploreScene {
 
     // 驱动三叶准晶星舰：外围三条互锁珍珠白环带优雅动态旋转，中间黄金准晶星核保持静止不动！
     if (this.carrierModel?.visible) {
-      const diveThrust = this.ringDive?.active ? (this._ringDiveThrustBoost ?? 0.65) : 0;
+      const diveThrust = (this.ringDive?.active || this.wonderDive?.active) ? (this._ringDiveThrustBoost ?? 0.65) : 0;
       const thrustNorm = Math.min(1.0, Math.max(diveThrust, this._orbitalThrustBoost || 0, (Math.abs(this.flightSpeed) / 14.0) + (this.impulseLevel || 0) * 0.15));
       const tNow = this.clock.elapsedTime || 0;
+      if (this.primaryStarPos) {
+        const key = this.hullLight.uHullStar.value.subVectors(this.primaryStarPos,this.shipPos);
+        if (key.lengthSq()<1e-6) key.set(-.7,.6,.38);
+        key.transformDirection(this.camera.matrixWorldInverse);
+      }
+      const burn = this.warpState==='streaking' ? 1 : this.intraWarp?.active
+        ? Math.sin(Math.PI*this.intraWarp.t/this.intraWarp.dur) : 0;
+      this.hullLight.uHullDrive.value = Math.max(thrustNorm,burn);
+      this.hullLight.uHullTime.value = tNow;
       if (this.starshipRingPivot) {
         const rotation = this.starshipRingPivot.rotation;
         const motion = this.ribbonMotion ?? 'readable';
@@ -9821,21 +9980,25 @@ export class ExploreScene {
         else if (motion === 'gyro') tilt = 0.23;
         let pitch = Math.sin(phase * 0.85) * tilt;
         let roll = Math.cos(phase * 0.85) * tilt;
+        const torque = this.warpState === 'idle' ? burn : this.warpSpin ?? 0;
+        const motor = advanceRibbons(this.starshipRingPivot,dt,thrustNorm,torque,this.ribbonSpeed ?? 1.5,motion==='readable');
         if (motion === 'readable') {
-          spin = 0.24 + 0.26 * thrustNorm;
           const pivot = this.starshipRingPivot;
           this.ribbonViewDirection ??= new THREE.Vector3();
           const view = pivot.parent.worldToLocal(this.ribbonViewDirection.copy(this.camera.position))
             .sub(pivot.position).normalize();
           const edgeOn = 1 - THREE.MathUtils.smoothstep(Math.abs(view.y), 0.20, 0.62);
-          const faceSign = view.y < 0 ? -1 : 1;
-          pitch = view.z * faceSign * edgeOn * 0.32;
-          roll = -view.x * faceSign * edgeOn * 0.32;
+          if (Math.abs(view.y) > .21 || !this.ribbonFaceSign) this.ribbonFaceSign = view.y < 0 ? -1 : 1;
+          const cant = .068 + motor.drive*.12;
+          pitch = view.z * this.ribbonFaceSign * edgeOn * .47 + Math.sin(motor.phase*.75)*cant;
+          roll = -view.x * this.ribbonFaceSign * edgeOn * .47 + Math.cos(motor.phase*.75)*cant - this.shipRoll*.38;
         }
         const blend = 1 - Math.exp(-dt * 4);
         rotation.y += motionDt * spin;
         rotation.x = THREE.MathUtils.lerp(rotation.x, pitch, blend);
         rotation.z = THREE.MathUtils.lerp(rotation.z, roll, blend);
+        this.ribbonFlow?.update(this.warpState === 'idle' ? burn : this.warpBolts.visible ? torque : 0,
+          this.warpBoltUniforms);
       }
       if (this.quasicrystalCoreParts?.filigreeStar?.visible) {
         this.quasicrystalCoreParts.filigreeStar.rotation.y -= dt * (0.09 + thrustNorm * 0.16);
@@ -9962,6 +10125,11 @@ export class ExploreScene {
     const nativeFrameHold = this.nativeObservationHold?.dive === this.wonderDive
       && this.wonderDive?.active && this.warpState === 'idle'
       ? this.nativeObservationHold : null;
+    if (this.homeportRingRoot) {
+      const dive = this.ringDive;
+      this.homeportRingRoot.userData.flybySeconds = dive?.active && dive.mode === 'high-to-low'
+        ? (dive.u*dive.dur - DESCENT_SECONDS + (dive.paused ? 0 : Math.min(.12,rawDt))) : null;
+    }
     for (const item of nativeFrameHold ? [] : this.animatedObjects) {
       if (item.rotY) item.obj.rotation.y += item.rotY * dt;
       if (item.rotZ) item.obj.rotation.z += item.rotZ * dt;
@@ -10045,6 +10213,8 @@ export class ExploreScene {
           route?.savedView?.aim.add(lockedDelta);
         }
         this.shipPos.add(lockedDelta);
+        this.flightLens.followAnchor(lockedDelta);
+        this.flypast?.followAnchor(lockedDelta);
         this.shipGroup.position.copy(this.shipPos);
         if (!isMacroView) {
           this.camera.position.add(lockedDelta);
@@ -10161,7 +10331,9 @@ export class ExploreScene {
     let desiredCamPos;
     let desiredLook;
     let snapDive = false;
+    let lowPassTracking = 0;
     let ringDiveUp = null;
+    let limbUp = null;
     let railTourFov = null;
     if (this.warpState !== 'idle') {
       desiredCamPos = this.warpFrame.eye;
@@ -10227,7 +10399,16 @@ export class ExploreScene {
       }
     } else if (this.intraWarp?.active && this.warpState === 'idle') {
       const iw = this.intraWarp;
-      iw.t = Math.min(iw.dur, iw.t + Math.min(0.08, rawDt));
+      // On a cold chart entry the GLBs load independently. Render the launch
+      // pose while they link, with a timeout for slow or unavailable assets.
+      if (iw.aligning) {
+        const now = performance.now();
+        iw.alignDeadline ??= now + 2400;
+        const awaitingHull = this.carrierPending || this.carrierModel?.visible === false;
+        const awaitingRing = !this.cityStats && !this.homeportCityFailed;
+        iw.aligning = now < iw.alignDeadline && (awaitingHull || awaitingRing);
+      }
+      if (!iw.aligning) iw.t = Math.min(iw.dur, iw.t + Math.min(0.08, rawDt));
       const u = iw.t / iw.dur;
       // S 型超光速加速度曲线：起步蓄力 -> 中段超高速掠过沿途行星/恒星 -> 末端震撼骤停制动
       const ease = u < 0.5
@@ -10237,6 +10418,12 @@ export class ExploreScene {
 
       const curPos = iw.curve.getPointAt(ease);
       const tan = iw.curve.getTangentAt(Math.min(0.999, ease)).normalize();
+      if (iw.port) {
+        const live = iw.port.getWorldPosition(new THREE.Vector3());
+        curPos.addScaledVector(live.clone().sub(iw.targetPos),ease);
+        const inbound = live.sub(curPos).normalize();
+        tan.lerp(inbound,iw.fromRingChart ? 1 : THREE.MathUtils.smoothstep(u,.46,.96)).normalize();
+      }
       // Moons and planets keep orbiting during the jump. Track their actual
       // arrival position and ease out of the curve looking at the destination.
       if (iw.anchor) {
@@ -10256,17 +10443,16 @@ export class ExploreScene {
       this.flightEuler.set(this.shipPitch, this.shipYaw, this.shipRoll, 'YXZ');
       this.flightAttitude.setFromEuler(this.flightEuler);
       this.shipForward.copy(tan);
+      if (u < .18) {
+        this.shipGroup.quaternion.slerpQuaternions(iw.launchAttitude,this.flightAttitude,
+          THREE.MathUtils.smoothstep(u,0,.18));
+      }
 
       // 保持 systemGroup 100% 可见，让星系内其他行星、卫星、巨环与恒星以真实 3D 透视从飞船两侧呼啸掠过！
       this.systemGroup.visible = true;
       for (const m of this.warpGlowMats) m.emissiveIntensity = 1.5 + speedEnv * 2.2;
-      if (this.starshipRingPivot) this.starshipRingPivot.rotation.y += rawDt * (2.2 + speedEnv * 5.2);
-      if (this.warpBolts && this.warpBoltUniforms) {
-        this.warpBolts.visible = speedEnv > 0.08;
-        this.warpBolts.position.copy(curPos);
-        this.warpBolts.quaternion.copy(this.flightAttitude);
-        this.warpBoltUniforms.uOpacity.value = speedEnv * 0.44;
-      }
+      this.#advanceWarpBolts(curPos,rawDt,speedEnv*speedEnv);
+      advanceExitRing(this.warpExitRing,(u-.72)/.28,this.camera.aspect,this.warpBoltUniforms,true);
       if (this.atmoDiveFx) {
         this.atmoDiveFx.group.visible = speedEnv > 0.12 && this.cameraMode !== 'bridge';
         this.atmoDiveFx.shockU.uTime.value = this.clock.elapsedTime || 0;
@@ -10275,14 +10461,27 @@ export class ExploreScene {
         this.atmoDiveFx.trailU.uIntensity.value = speedEnv * 0.92;
       }
 
-      const warpCamDist = 14.5 + speedEnv * 8.5;
-      const shake = speedEnv * 0.045;
+      const scale = iw.pass ? passScale(iw.pass,(u-.65)/.35) : 1;
+      if (iw.pass) this.shipGroup.scale.setScalar(this.shipScale * scale);
+      const warpCamDist = (iw.port ? 12.8+speedEnv*2.8 : 14.5 + speedEnv * 1.2) * scale;
+      const shake = speedEnv * (iw.port ? 0 : 0.045);
       desiredCamPos = curPos.clone()
         .addScaledVector(tan, -warpCamDist)
-        .addScaledVector(this.worldUp, 2.2 - speedEnv * 0.5)
+        .addScaledVector(this.worldUp, (2.2 - speedEnv * 0.5) * scale)
         .add(new THREE.Vector3((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake, 0));
       desiredLook = curPos.clone().addScaledVector(tan, 85.0);
-      this.camera.fov = THREE.MathUtils.lerp(46.5, 78.0, Math.pow(speedEnv, 0.85));
+      if (iw.port) {
+        // Cut across the ship's quarter on approach, without pitching the
+        // ring out of the vertical field of view. Settle at the chase mount.
+        const arc = speedEnv*speedEnv;
+        const side = new THREE.Vector3().crossVectors(tan,this.worldUp).normalize();
+        desiredCamPos.addScaledVector(side,arc*4.1).addScaledVector(this.worldUp,.48+arc*2.7);
+        desiredLook.addScaledVector(side,-arc*3.2).addScaledVector(this.worldUp,1.4);
+      }
+      const localFov = THREE.MathUtils.lerp(46.5, iw.port ? 56 : 78, Math.pow(speedEnv, 0.85));
+      this.camera.fov = u < 0.24
+        ? this.warpFrame.local(curPos,this.camera.aspect,u/0.24,desiredCamPos,desiredLook,localFov)
+        : localFov;
       this.camera.updateProjectionMatrix();
       snapDive = true;
 
@@ -10298,7 +10497,7 @@ export class ExploreScene {
           pointShip(this,iw.pass.aim);
         }
         this.#syncFlightStateAfterScriptedPose();
-        if (this.cameraMode !== 'bridge') this.setCameraMode('chase', { dist: 16.5 });
+        if (this.cameraMode !== 'bridge') this.setCameraMode('chase', { dist: iw.port ? 12.8 : 16.5 });
         this.#beginDiveExitTransition(0.95);
         this.onStateChange?.(this.getStatus());
       }
@@ -10330,7 +10529,8 @@ export class ExploreScene {
         desiredCamPos = pose.camWorld;
         desiredLook = pose.lookWorld;
         ringDiveUp = pose.camUpWorld;
-        snapDive = Boolean(this.ringDive.paused);
+        snapDive = this.ringDive.paused;
+        lowPassTracking = pose.level;
       }
       if (!this.ringDive.paused && this.ringDive.u >= 1.0) {
         // 天穹俯冲贴地拉平后不再突然停下：无缝衔接环上星舰低空直飞，持续沿着 28,000 km 大地绕环巡航！
@@ -10338,9 +10538,8 @@ export class ExploreScene {
         if (this.ringDive) this.ringDive.active = false;
         this.#syncFlightStateAfterScriptedPose();
         if (this.ringRailTour && this.homeportRingRoot) {
-          this.ringRailTour.start({ routeId: 'equator-express', craftMode: 'ship' });
-          this.ringRailTour.theta = endTheta;
-          this.ringRailTour.viewMode = 'aerial';
+          this.ringRailTour.start({ routeId:'equator-express', craftMode:'ship', theta:endTheta, viewMode:'aerial' });
+          this._lastRailTourFov = pose.fov;
         } else {
           if (this.cameraMode !== 'bridge') this.setCameraMode('chase', { dist: 16.5 });
           this.#beginDiveExitTransition(1.25);
@@ -10351,9 +10550,14 @@ export class ExploreScene {
       if (!this.wonderDive.paused) {
         this.wonderDive.u = Math.min(1.0, this.wonderDive.u + Math.min(0.12, rawDt) / (this.wonderDive.dur || 17.0));
       }
-      const diveCtx = this.wonderDive.launch ?? this.#getWonderDiveContext();
+      const journey = this.wonderDive.journey;
+      const diveCtx = journey ? null : this.wonderDive.launch ?? this.#getWonderDiveContext();
       let pose = null;
-      if (this.wonderDive.bodyId) {
+      if (journey) {
+        pose = journey.sample(this.wonderDive.u, this.camera.aspect, this.dysonArray?.group.rotation.y ?? 0);
+        this.wonderDive.subtitle = pose.subtitle;
+        this.flightRemainder = 0;
+      } else if (this.wonderDive.bodyId) {
         const bodySpec = diveCtx.wonders.find((w) => w.id === this.wonderDive.bodyId);
         if (bodySpec) pose = sampleBodyShowcase(bodySpec, this.wonderDive.u, diveCtx);
       } else {
@@ -10362,7 +10566,31 @@ export class ExploreScene {
       if (pose) {
         this._ringDiveThrustBoost = pose.thrustBoost ?? 0.65;
         this.#applyWonderDivePose(pose);
-        if (this.cameraMode === 'bridge') {
+        if (journey) {
+          this.flightAttitude.copy(this.shipGroup.quaternion);
+          this.previousFlightPos.copy(this.shipPos);
+          this.camera.up.copy(pose.camUpWorld);
+          if (this.atmoDiveFx) {
+            const fx = this.atmoDiveFx;
+            fx.group.visible = this.cameraMode !== 'bridge';
+            fx.shockU.uIntensity.value = 0;
+            fx.trailU.uTime.value = this.clock.elapsedTime;
+            fx.trailU.uIntensity.value = pose.thrustBoost*.61;
+          }
+        }
+        if (journey && this.cameraMode === 'chase') {
+          const range = this.camera.aspect < .8 ? 22 : 14;
+          desiredCamPos = this.shipPos.clone().addScaledVector(pose.fwdWorld,-range);
+          desiredCamPos.y += 2.9;
+          desiredLook = this.shipPos.clone().addScaledVector(pose.fwdWorld,24);
+          this.camera.up.copy(this.worldUp);
+          this.camera.fov = 59;
+          this.camera.updateProjectionMatrix();
+        } else if (this.cameraMode === 'bridge') {
+          if (journey) {
+            this.camera.fov = 74;
+            this.camera.updateProjectionMatrix();
+          }
           this.shipGroup.updateMatrixWorld(true);
           const eyeLocal = (this.interiorBridge?.eyeLocal ?? new THREE.Vector3(0, 0.06, 0)).clone();
           const lookYaw = this.bridgeYawOffset;
@@ -10396,6 +10624,7 @@ export class ExploreScene {
           if (pose.twinTransit) this.camera.up.copy(pose.camUpWorld);
           snapDive = pose.oceanica === true || this.wonderDive.mode === 'dyson-weave' || Boolean(this.wonderDive.paused) || pose.pilgrimComet === true || pose.hephaistos === true || pose.redSand === true || pose.olympusFlow === true || pose.outerAzure === true || pose.beltSurvey === true || pose.ironBasin === true || pose.cassiniAsh === true || pose.cloudRelief === true || pose.carinaPolar === true || pose.outerShape === true || pose.amberClouds === true || pose.dysonComet === true || pose.heliosSpokes === true || pose.umbraRing === true || pose.riftLake === true || pose.tidalOffset === true || pose.ashIsland === true || pose.binaryFront === true || pose.darkDeposit === true || pose.cryoVeil === true || pose.frostRebound === true || pose.slideRunout === true || pose.mareBreach === true || pose.mesaLights === true || pose.dustFan === true || pose.twinTransit === true;
         }
+        if (journey) snapDive = true;
         if (!this.wonderDive.paused && this.wonderDive.u >= 1.0) {
           // 场景跟随结束后彻底同步物理状态并平稳悬停在安全轨道，切回干净追尾视角，彻底根除卡住与闪烁
           this.wonderDive.active = false;
@@ -10491,6 +10720,8 @@ export class ExploreScene {
       if (si.active) si.t = Math.min(si.dur, si.t + dt);
       if (si.active && si.anchor) {
         this.warpFrame.reveal(si.t / si.dur, si.anchor, c);
+        this.camera.fov = THREE.MathUtils.lerp(si.startFov,46,THREE.MathUtils.smootherstep(si.t,0,2)) + this.warpFrame.lens;
+        this.camera.updateProjectionMatrix();
         desiredCamPos = this.warpFrame.eye;
         desiredLook = this.warpFrame.look;
         const orbit = this.warpFrame.orbit;
@@ -10510,7 +10741,27 @@ export class ExploreScene {
         ).add(c);
         desiredLook = c;
       }
-      if (si.active && si.t >= si.dur) si.active = false;
+      if (si.active && si.t >= si.dur) {
+        si.active = false;
+        if (si.pilot) {
+          // The camera has backed out to the system, the ship is still at
+          // the end of its flyby with the same heading and local frame.
+          this.shipPos.copy(si.anchor).add(si.pilot.berth);
+          this.previousFlightPos.copy(this.shipPos);
+          this.flightAttitude.copy(si.pilot.attitude);
+          this.flightEuler.setFromQuaternion(this.flightAttitude,'YXZ');
+          this.shipYaw=this.flightEuler.y;
+          this.shipPitch=this.flightEuler.x;
+          this.shipRoll=this.shipManualRoll=this.flightEuler.z;
+          this.shipForward.set(0,0,-1).applyQuaternion(this.flightAttitude);
+          this.flightVelocity.set(0,0,0);
+          this.flightSpeed=0;
+          this.arrivalBodyId=si.shot?.subject ?? null;
+          this.lockedWonderId=this.arrivalBodyId;
+          this.shipGroup.visible=false;
+          si.pilot=null;
+        }
+      }
     } else if (this.currentSystemId === 'imperial-core' && this.colonyView && this.cameraMode === 'cruise' && this.warpState === 'idle') {
       desiredCamPos = this.colonyView.position;
       desiredLook = this.colonyView.target;
@@ -10567,7 +10818,7 @@ export class ExploreScene {
       }
       lookDir.normalize();
 
-      const speedPull = THREE.MathUtils.clamp(this.flightSpeed / 28, 0, 1) * 3.8;
+      const speedPull = chaseSpeedRatio * (this.manualArrival ? 1.35 : 3.8);
       const effDist = (this.chaseDist || 19.5) + speedPull;
       const ultraClose = THREE.MathUtils.smoothstep(effDist, 0.72, 4.8);
       const closeFactor = THREE.MathUtils.smoothstep(effDist, 2.8, 12.0);
@@ -10582,6 +10833,13 @@ export class ExploreScene {
         .addScaledVector(shipFwd, lookAhead)
         .addScaledVector(orthoUp, lookUp)
         .add(this.flightRenderOffset);
+      if(this.manualArrival && this.arrivalBodyId && this.lockedWonderId===this.arrivalBodyId &&
+          !this.lensMotion?.matches && !this.skyPass && !this.flightController.autopilot.active &&
+          !this.carrierAtBerth && !this.focusMode && effDist>6 &&
+          Math.abs(this.chaseLookYaw||0)+Math.abs(this.chaseLookPitch||0)<.02){
+        const body=this.lensBodies?.find(b=>!b.landmark && b.id===this.arrivalBodyId);
+        if(body)limbUp=frameLimb(desiredCamPos,desiredLook,this.shipPos,body,shipFwd,orthoUp);
+      }
     } else if (this.cameraMode === 'flyby' && !this.flybyManual && this.warpState === 'idle') {
       this.flybyTime += dt;
       if (this.currentSystemId === 'imperial-core') {
@@ -10700,10 +10958,22 @@ export class ExploreScene {
 
     if (this.skyPass && this.cameraMode === 'chase') passCamera(this,desiredCamPos,desiredLook);
     else if (this.skyPass) this.shipGroup.scale.setScalar(this.shipScale);
+    // Only a pilot in ordinary flight owns this lens. Scripted approaches,
+    // observations, visits and the transition after a dive own their poses.
+    const lens = this.flightLens;
+    if (lens.active && !this.canFrameFlight()) lens.reset();
+    const flightShot = lens.active && !snapDive && !nativeFrameHold;
+    if (flightShot) {
+      this.camera.fov=lens.compose(dt,this.shipGroup.position,this.shipGroup.quaternion,
+        this.shipGroup.scale.x*3.27,this.camera.aspect,chaseSpeedRatio,
+        desiredCamPos,desiredLook,chaseFov,this.lensMotion?.matches,this.lensBodies,this.flightVelocity);
+      this.camera.updateProjectionMatrix();
+    }
     const snapOrbitCam = this._snapOrbitCamFrames > 0;
     if (snapOrbitCam) this._snapOrbitCamFrames -= 1;
     const camRate = ringDiveUp ? 11.5 : (this.cameraMode === 'system' ? 4.4 : (input.fine || this.carrierAtBerth ? 12 : 8.5));
-    const camLerp = (snapDive || snapOrbitCam) ? 1 : (1 - Math.exp(-Math.min(0.2, rawDt) * camRate));
+    const tracking = flightShot ? Math.max(lens.mix,lowPassTracking) : lowPassTracking;
+    const camLerp = (snapDive || snapOrbitCam) ? 1 : (1 - (1-tracking)*Math.exp(-Math.min(0.2, rawDt) * camRate));
     if ((this.cameraMode === 'chase' || this.cameraMode === 'cruise') && this.chaseStep.lengthSq() > 0
       && !this.shipCloseInspect && !this.colonyView && !this.telescopeTarget) {
       // Preserve the existing fore/aft camera response. Carry only transverse
@@ -10719,11 +10989,16 @@ export class ExploreScene {
       this._camLookTarget.addScaledVector(shift, follow);
     }
     const overviewUp = ringDiveUp ?? (this.cameraMode === 'cruise' && this.warpState === 'idle' ? this.colonyView?.up : null);
-    const targetUp = overviewUp ?? this.worldUp;
+    const targetUp = overviewUp ?? limbUp ?? this.worldUp;
 
     // 俯冲结束 2.2s 丝滑无感退出接管缓冲（防止 camera.position / lookAt / up / fov 发生一帧瞬移切轨）
     if (this._diveExitTransition?.active && !this.ringDive?.active && !this.wonderDive?.active && !snapDive && !snapOrbitCam) {
       const tr = this._diveExitTransition;
+      if (tr.followShip) {
+        tr.startCamPos.sub(tr.followShip).add(this.shipPos);
+        tr.startLook.sub(tr.followShip).add(this.shipPos);
+        tr.followShip.copy(this.shipPos);
+      }
       tr.elapsed += Math.min(0.1, rawDt);
       const tNorm = Math.min(1.0, tr.elapsed / tr.dur);
       const ease = tNorm * tNorm * (3.0 - 2.0 * tNorm);
@@ -10756,7 +11031,27 @@ export class ExploreScene {
       this.camera.fov = targetFov;
       this.camera.updateProjectionMatrix();
     }
+    if (flightShot) this.camera.up.copy(lens.up);
     this.camera.lookAt(this._camLookTarget);
+    if (flightShot) this.camera.up.copy(this.worldUp);
+
+    if(this.manualArrival && !this.lensMotion?.matches && !this.skyPass &&
+        !this.flightController.autopilot.active && !this.carrierAtBerth && !this.dockedAtPort &&
+        !this.focusMode && this.canSteerShip()) {
+      this.flypast ??= new FlypastField(this.scene,this.currentSystemId,this.shipPos,1);
+      this.flypast.update(dt,this.shipPos,this.flightAttitude,this.flightVelocity,this.camera,this.primaryStarPos);
+    } else if (this.flypast) this.flypast.root.visible=false;
+
+    const arrival=this.sysIntro;
+    if (this.warpState==='idle' && this.cameraMode==='system' && arrival.active && arrival.pilot) {
+      const bank=this.warpFrame.bank;
+      this.camera.rotateZ(bank);
+      const pilot=arrival.pilot;
+      pilot.update(this.camera,this.camera.position.distanceTo(arrival.anchor),arrival.t/arrival.dur,bank,dt,this.warpFrame);
+      this.shipPos.copy(pilot.position);
+      this.shipGroup.position.copy(pilot.position);
+      this.shipGroup.quaternion.copy(pilot.attitude);
+    }
 
     // 治理星系/河系宏观视角光污染：收敛 Bloom 泛光与主星远距日冕过曝白雾
     if (this.bloomPass) {
@@ -10801,6 +11096,7 @@ export class ExploreScene {
     updateSkyLayer(this, STAR_SYSTEMS.find(s=>s.id===this.currentSystemId)?.starPos,
       this.systemGroup.visible && !isMacroView && this.warpState==='idle' && !this.intraWarp?.active && !orionStormIsActive(this) && !outerAzureObserving && !cloudReliefObserving && !carinaPolarObserving && !amberObserving && !heliosObserving && !umbraRingObserving && !darkDepositObserving && !ashIslandObserving && !binaryFrontObserving && !cryoVeilObserving && !frostReboundObserving && !dustFanObserving && !slideRunoutObserving && !mareBreachObserving && !mesaObserving);
 
+    updateDrift(this, surveying ? 0 : Math.min(.1,rawDt), !isMacroView);
     // Optional scoped optics change only this render; never alter flight simulation or the return pose.
     const restoreFlightView = this.nativeFlightView?.();
     try {

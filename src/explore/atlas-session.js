@@ -39,14 +39,14 @@ export function createAtlasHost(canvas) {
   return { atlas, settings };
 }
 
-export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopTour }) {
+export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopTour, drift, openChart }) {
   const { atlas, settings } = host;
   const renderer = atlas.renderer;
   const root = document.getElementById('atlas-session');
   const venusObservation=bindVenusObservation(document.getElementById('session-tools')?.parentElement ?? root,
     { redraw:()=>{atlas.renderDirty=true;} });
   const open = document.getElementById('btn-atlas-session');
-  const ui = Object.fromEntries(['scale','body','route','return','title','detail','source','action',
+  const ui = Object.fromEntries(['scale','body','route','return','title','detail','source','action','sail',
     'pad','rate','sound','volume','lines','tools','rename','naming','name','notice','survey','tune','wing','jump',
     'skip','hold','throttle','camera','weather-panel','weather','mars-gate','mars-chamber',
     'mars-chamber-title','mars-chamber-copy','mars-use','mars-abort','mars-zone'].map(id => [id,entry(id)]));
@@ -65,7 +65,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
   };
   const views = new Map();
   let sectorId, sector, system, target, galaxy, savedRenderer, active=false, opened=false;
-  let last = performance.now(), lastLabel = '', solarFocus=false;
+  let last = performance.now(), lastLabel = '', solarFocus=false, boardedFrom=null;
   let chamber=null, chamberVisual=null;
   const heldInput = {};
   const current = () => STAR_SYSTEMS.find(item => item.id === ship.currentSystemId);
@@ -82,7 +82,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
   choices(ui.scale,scales.map(([id,name])=>[id,(id===10 ? '5B' : String(id).padStart(2,'0'))+' · '+name]));
   const rates = new Set([0,.25,.5,1,2,5,10,20,50,ship.timeScale]);
   choices(ui.rate,[...rates].sort((a,b)=>a-b).map(x=>[x,x ? x+'×' : '暂停公转']));
-  choices(ui.route,[['','星域跃迁'],...STAR_SYSTEMS.map(row=>[row.id,row.name.split(' · ')[0]])]);
+  choices(ui.route,[['','星域跃迁'],['chart','航行星图'],...STAR_SYSTEMS.map(row=>[row.id,row.name.split(' · ')[0]])]);
 
   function syncAudio() {
     ui.sound.textContent = audio.enabled ? '声音开' : '已静音';
@@ -132,6 +132,15 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     }
     if (orbit && !canLand(target.body)) ui.detail.textContent = '仅限轨道飞行 · V 切换视角 · 选择其他尺度离开';
     ui.tools.hidden = !target || Boolean(s.approach);
+    // The header already returns to the ship. At a gas giant, offer a nearby
+    // solid moon directly, including from orbit where the body picker is hidden.
+    const local = s.scaleId===7 && target?.body.expeditionSite;
+    const here = ship.skyPass?.id===selectedId();
+    const moon = local && (orbit || here) && !canLand(target.body) && target.body.moons?.find(canLand);
+    const destination = moon || (local && solar && !here && target.body);
+    ui.sail.hidden = !destination;
+    ui.sail.dataset.body = destination?.id ?? '';
+    if (destination) ui.sail.textContent=moon ? '飞往'+label(moon) : '驾驶星舰飞往这里';
     ui['weather-panel'].hidden = !canPreviewMarsWeather(s,previewMarsWeather,active);
     if (!ui['weather-panel'].hidden) ui.weather.value = s.weatherMode;
     updateOrbitCamera();
@@ -262,6 +271,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
       : toMarsGate && s.marsAirlockSite ? '生态站接驳圈 · '+Math.round(siteDistance(s.player,s.marsAirlockSite))+' m'
       : field.syncing
       ? '依次调谐 ' + field.order.map(i=>GLYPHS[i]).join(' → ') + ' · ' + field.match + '/3'
+      : field.step===0 ? (target.parent ? '母星 · '+label(target.parent) : '距离登陆舰 '+Math.round(siteDistance(s.player,field.sites[0]))+' m')
       : info.title + ' · ' + (field.navigate ? info.site.name+' '+info.distance+' m' : info.hint);
     if (ui.detail.textContent!==line) ui.detail.textContent=line;
     const action=field.syncing?'退出调谐':(toWing || departing) && !info.near && field.step>0 ? '去目标' : info.action;
@@ -427,7 +437,11 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     if (s.view==='surface'||s.view==='orbit') return;
     const hit=atlas.hitTest(x,y,{notify:false});
     if (!hit) return;
-    if (system && members(system).some(t=>t.body.id===hit.id)) {
+    if (hit.type==='homeport' && ship.currentSystemId==='imperial-core') {
+      if (ship.carrierAtBerth) { ui.detail.textContent='回到星舰离港后即可飞往巨环'; return; }
+      close();
+      ship.warpToWonder('homeport-ring');
+    } else if (system && members(system).some(t=>t.body.id===hit.id)) {
       remember();selectBody(hit.id);
     } else if (s.view==='galaxy' && hit.id==='sol') setScale(8);
     else if (s.view==='galaxy') { s.selectedSystemId=hit.id; ui.detail.textContent=hit.name || hit.id; }
@@ -464,7 +478,7 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     ship.resize();ship.clock.getDelta();
     open.focus({preventScroll:true});
   }
-  function toggle() {
+  function toggle(bodyId,fromAtlas=false) {
     if (active) return close();
     if (ship.warpState!=='idle'||ship.intraWarp?.active||ship.undockState?.active||ship.homeportArrival) return;
     stopTour();
@@ -481,13 +495,21 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
       sectorId=ship.currentSystemId;
       sector=sectorSystem(current(),!opened && initial?.scaleId===7 ? initial.selectedSystemId : null);
     }
-    if (!opened && initial) {
+    // In-flight context takes precedence over the atlas view that originally
+    // launched the ship. Reopening at the same body preserves a surface walk.
+    const anchor=typeof bodyId==='string' ? bodyId : ship.skyPass?.id ?? ship.lockedWonderId;
+    const local=!fromAtlas && current().wonders.find(w=>w.id===anchor && w.planetType);
+    if (local && (local.id!==boardedFrom || changed || typeof bodyId==='string')) {
+      if (!members(sector).some(m=>m.body.id===local.id)) sector=sectorSystem(current());
+      setScale(7,local.id);
+    } else if (!opened && initial) {
       setScale(initial.scaleId,initial.selectedMoon ?? initial.selectedPlanet ?? initial.selectedSystemPlanet);
       s.observation={...initial.observation};
       if (s.view==='galaxy') s.selectedSystemId=initial.selectedSystemId;
     } else if (!opened || changed) {
       setScale(7,ship.lockedWonderId);
     }
+    boardedFrom=local?.id ?? null;
     opened=true;
     last=performance.now();
     sync();
@@ -506,20 +528,29 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     ui.weather.blur();
   };
   ui.camera.onclick=()=>{toggleOrbitCamera();ui.camera.blur();};
-  open.onclick=toggle;
+  open.onclick=()=>toggle();
+  ui.sail.onclick=()=>{
+    const id=ui.sail.dataset.body;
+    if (!id || ui.sail.hidden) return;
+    if (ship.carrierAtBerth) { ui.notice.textContent='请先返回星舰并离港'; return; }
+    close();
+    if (ship.skyPass?.id===id) ship.setCameraMode('chase');
+    else if (!drift(id)) { toggle(id); ui.notice.textContent='当前无法跃迁，请返回星舰再试。'; }
+  };
   ui.return.onclick=close;
   ui.scale.onchange=()=>{setScale(Number(ui.scale.value));ui.scale.blur();};
   ui.body.onchange=()=>{remember();selectBody(ui.body.value);ui.body.blur();};
   ui.route.onchange=()=>{
     const id=ui.route.value;
     if (!id) return;
+    if (id==='chart') { close(); openChart(); return; }
     if (id!==ship.currentSystemId && ship.carrierAtBerth) {
       ui.route.value='';
       ui.detail.textContent='请先返回星舰并离港，再进行跃迁';
       return;
     }
     close();
-    if (id!==ship.currentSystemId && ship.startWarp(id)) audio.warp();
+    if (id!==ship.currentSystemId) ship.startWarp(id);
   };
   ui.action.onclick=()=>{act();ui.action.blur();};
   ui.hold.onclick=()=>{
@@ -572,6 +603,10 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
       else if (route.direction<0 && route.level<=0) {
         s.approach=null;
         ledger.visit(s.surfaceTarget.id);
+        if (s.scaleId===7 && current().wonders.some(w=>w.id===s.surfaceTarget.id)) {
+          ledger.discover({id:'landing:'+s.surfaceTarget.id,kind:'着陆',name:label(s.surfaceTarget),
+            context:{driftBody:s.surfaceTarget.id,driftSystem:ship.currentSystemId,world:label(s.surfaceTarget)}});
+        }
         s.player={...pilot(),yaw:route.look,pitch:route.tilt};
         s.station=atlas.getSurfaceStationInfo();
         s.marsAirlockSite=marsAirlockSite(s.surfaceTarget,s.station,s.ground);
@@ -625,9 +660,12 @@ export function bindAtlasSession({ host, ledger, ship, audio, resetFlight, stopT
     if (!atlas.transfer) s.voyage=null;
   }
   return {
+    join:()=>{if (!active && initial) toggle(null,true);},
+    openBody:id=>{if (!active) toggle(id);},
     status:()=>({ active, scale:s.view==='surface'?9:s.scaleId, view:active?s.view:'explore', body:selectedId(),
       sameRenderer:ship.renderer===atlas.renderer, system:ship.currentSystemId, timeScale:ship.timeScale,
       approach:s.approach?.level, camera:s.view==='orbit'?s.player.camera:undefined,
+      biome:s.view==='surface'?atlas.data?.biome?.name:undefined,
       surveyStep:s.survey?.step, player:[s.player.x,s.player.z], frames:atlas.diagnostics.renderCount,
       marsChamber:chamber ? {phase:chamber.phase,pos:[chamber.x,chamber.z],inspected:chamber.inspected} : null,
       surface:s.view==='surface' && !s.approach ? {

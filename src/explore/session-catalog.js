@@ -26,6 +26,13 @@ export const canLand = body => Boolean(body) && body.landable !== false
   && !['jupiter','saturn','uranus','neptune'].includes(body.id);
 export const solarSystem = { id:'sol', name:'太阳系', planets:SOLAR_BODIES, origin:'太阳系目录 · 科学示意' };
 
+const phenomena = {
+  'gargantua-bh':'black-hole', 'dyson-horizon':'dyson-array',
+  'vela-pulsar':'pulsar', 'cygnus-binary':'binary-accretion',
+};
+export function sectorPrimary(sector) {
+  return sector.wonders.find(w => w.isStarAnchor || w.isPulsar || w.isDysonAnchor);
+}
 export function sectorSystem(sector, presetId) {
   const preset = presetId && getStarSystemPreset(presetId);
   if (preset) return { ...preset, origin:'恒星目录 · 行星外观为模拟' };
@@ -39,17 +46,22 @@ export function sectorSystem(sector, presetId) {
     return {
       id:p.id, name:p.name, color:p.color, orbit, period:(orbit/36)**1.5,
       planetType:p.planetType, planetVariant:p.planetVariant, hasRing:Boolean(p.ring),
+      expeditionSite:{type:p.planetType},
       material:ice || p.planetType === 'ice' ? 'ice' : p.planetType === 'ocean' ? 'ocean' : 'rocky',
       kind:gas ? 'gas-giant' : ice ? 'ice-giant' : 'terrestrial',
       radius:gas || ice ? 4.2 : 1.65, landable:!gas && !ice,
       moons:bodies.filter(w => w.parentId === p.id).map((w,j) => ({
         id:w.id, name:w.name, radius:.33, phase:j*2.4, color:w.color,
         planetType:w.planetType, planetVariant:w.planetVariant,
+        expeditionSite:{type:w.planetType,parentColor:p.color,ring:Boolean(p.ring)},
       })),
     };
   });
-  return { id:sector.id, name:sector.name.split(' · ')[0], origin:'科幻星域 · 压缩轨道示意',
-    hazard:sector.isBlackHole ? 60 : 0, star:{color:sector.starColor}, planets };
+  const primary = sectorPrimary(sector);
+  return { id:sector.id, flightSector:sector, name:sector.name.split(' · ')[0], origin:'科幻星域 · 压缩轨道示意',
+    hazard:sector.isBlackHole ? 60 : 0, planets,
+    star:{color:sector.starColor, name:primary.name, starType:primary.kind,
+      spectralClass:sector.spectral.split(' · ')[0], phenomenon:phenomena[sector.id]} };
 }
 
 export function members(spec) {

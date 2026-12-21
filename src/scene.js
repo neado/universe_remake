@@ -143,6 +143,13 @@ import { createRayleighAtmosphere, createSaturnRingMesh, createUranusRingMesh, c
 import { createSolarDeepBackdrop } from './scene/solar-deep-backdrop.js';
 import { prepareSolarMaterials } from './scene/solar-materials.js';
 import { getStarSystemPreset } from './data/star-systems-catalog.js';
+import { getAtlasSystem } from './data/atlas-systems.js';
+import { createFlightLandmarks } from './scene/flight-landmarks.js';
+import { flySystemArrival, updateSystemArrival } from './scene/system-arrival.js';
+import { arrivalHullScale } from './scene/arrival-pilot.js';
+import { FlightLens } from './scene/flight-lens.js';
+import { FlypastField } from './scene/flypast-field.js';
+import { systemView } from './scene/system-views.js';
 import { createObservableExtragalacticBackdrop, createSolarGalacticOrbitSystem, createMilkyWayOrbitalSystems } from './scene/milky-way-extras.js';
 import { createCosmicCruiser } from './scene/cosmic-cruiser.js';
 import { applyIrregularMoonGeometry, createIoPlasmaTorus, createSaturnERingMesh, attachSatellitePhenomena } from './scene/satellite-phenomena.js';
@@ -2104,6 +2111,8 @@ export class AtlasScene {
     this._flightCamLook = new THREE.Vector3();
     this._flightFovBox = { value: 52 };
     this._flightBodies = [];
+    this.flightLens = new FlightLens();
+    this._flightStar = {x:0,y:0,z:0,radius:0};
     this._flightLastHint = '';
     this.warpTunnel = null;
     this.orbitBodyKey = null;
@@ -2217,7 +2226,7 @@ export class AtlasScene {
       return false;
     }
     if (!this.transfer) {
-      const anchor = this.systemAnchor(id);
+      const anchor = this.systemAnchor(state.systemSpec?.flightSector?.id ?? id);
       if (!anchor) return false;
       this.transfer = {
         id, anchor, zoom: state.observation?.zoom, phase: 'depart', progress: 0,
@@ -2244,18 +2253,38 @@ export class AtlasScene {
   }
 
   activateFreeFlight() {
+    this.flypast?.dispose();
+    this.flypast=null;
     if (!this.scene || !this.camera) return false;
+    this.flightLens.reset();
     const scaleId = this.scale ?? 8;
     const pos = this.camera.position;
     const look = this.aim ?? this.target;
-    this.freeFlight.activate({ position: pos, targetPos: look, scaleId });
+    const pilot = this.data.arrival?.pilot;
+    const takeover = pilot?.ready ? pilot : null;
+    this.freeFlight.activate({ position: pos, targetPos: look, scaleId, takeover, camera:this.camera });
+    if (takeover) {
+      const planet = this.data.arrival.planet;
+      if (planet && takeover.position.distanceTo(planet.object.position) <
+          7*planet.framingRadius*(planet.spinPivot?.scale.x ?? 1)) {
+        this._flightAnchor = {planet, last:planet.object.position.clone(), delta:new THREE.Vector3()};
+      }
+      this.data.arrival=null;
+      this.goal.copy(pos);
+      this.freeFlight.computeCameraPose(this.goal,this.target,this._flightFovBox);
+      this.aim.copy(this.target);
+    }
     this._flightLastHint = '';
     this.renderDirty = true;
     return true;
   }
 
   deactivateFreeFlight() {
+    this.flypast?.dispose();
+    this.flypast=null;
     this.freeFlight.deactivate();
+    this.flightLens.reset();
+    this._flightAnchor=null;
     this._flightLastHint = '';
     this.renderDirty = true;
   }
@@ -2267,6 +2296,19 @@ export class AtlasScene {
     }
     const bodies = this._flightBodies;
     bodies.length = 0;
+    const anchor = this._flightAnchor;
+    if (anchor) {
+      const pos = anchor.planet.object.position;
+      anchor.delta.subVectors(pos,anchor.last);
+      this.freeFlight.followAnchor(anchor.delta);
+      this.flightLens.followAnchor(anchor.delta);
+      this.flypast?.followAnchor(anchor.delta);
+      this.camera.position.add(anchor.delta);
+      this.aim.add(anchor.delta);
+      anchor.last.copy(pos);
+      const limit = anchor.planet.framingRadius * (anchor.planet.spinPivot?.scale.x ?? 1) * 7;
+      if (this.freeFlight.state.position.distanceTo(pos)>limit) this._flightAnchor=null;
+    }
     let starRadius = 0;
     if (this.scale === 7 || this.scale === 8) {
       starRadius = this.data.procedural ? 6.8 : 8.2;
@@ -2300,24 +2342,34 @@ export class AtlasScene {
     const event = this.freeFlight.update(dt, {
       bodies,
       starRadius,
+      skimBody: this._flightAnchor?.planet.body.id,
       scaleId: this.scale ?? 8,
     });
     const st = this.freeFlight.state;
     if (this.data.cosmicCruiser?.setManualPose) {
+      this.data.cosmicCruiser.root.scale.setScalar(st.rigScale * (st.fromArrival ? arrivalHullScale(this.camera.aspect) : 1));
       this._flightQuat.copy(st.quaternion).multiply(this._flightFlipY);
       this.data.cosmicCruiser.setManualPose(st.position, this._flightQuat, dt, st.boost);
     }
     const fov = this.freeFlight.computeCameraPose(this._flightCamPos, this._flightCamLook, this._flightFovBox);
     this.goal.copy(this._flightCamPos);
     this.target.copy(this._flightCamLook);
-    this.setFov(fov);
+    const ship=this.data.cosmicCruiser;
+    if (this.flightLens.active && ship && this.view==='solar' && !this.transfer && !this.state.atlasWarpFrame?.active) {
+      this._flightStar.radius=starRadius;
+      bodies.push(this._flightStar);
+      const radius=1.62*ship.shipPivot.scale.x*ship.root.scale.x;
+      this.setFov(this.flightLens.compose(this.state.paused ? 0 : dt,st.position,st.quaternion,radius,
+        this.camera.aspect,st.speed/(24*st.rigScale),this.goal,this.target,fov,
+        this.state.userReducedMotion || this.state.reduceEffects,bodies,st.velocity));
+    } else this.setFov(fov);
     // 高速加力时轻微点亮星尘速度线
     const tunnel = this.ensureWarpTunnel();
     if (tunnel && !this.transfer) {
       tunnel.setIntensity(st.boost > 0.25 ? (st.boost - 0.25) * 0.48 : 0);
     }
     const hint = st.approachCandidate
-      ? `进入 ${st.approachCandidate.name} 进近区 · 继续俯冲或按 [L] 连续降落`
+      ? `进入 ${st.approachCandidate.name} 进近区 · ${st.fromArrival ? '自由掠飞，按 [L] 降落' : '继续俯冲或按 [L] 连续降落'}`
       : st.altitudeHint;
     if (hint !== this._flightLastHint) {
       this._flightLastHint = hint;
@@ -2432,11 +2484,14 @@ export class AtlasScene {
     if (this.vfx) { this.vfx.dispose(); this.vfx = null; }
     if (this.data?.fpsViewModel) this.data.fpsViewModel.dispose();
     if (this.data?.extremeStarFx?.dispose) this.data.extremeStarFx.dispose();
+    this.data?.landmarks?.dispose();
     if (this.data?.grandOrbit?.dispose) this.data.grandOrbit.dispose(this.retireMaterial.bind(this));
     const staged = view === 'solar' ? this.takeSystemPreview(systemSpec, seed) : this.takeSystemPreview();
     if (view !== 'orbit') this.discardOrbitPreview();
     this.solarMaterials?.dispose();
     this.solarMaterials = null;
+    this.flypast?.dispose();
+    this.flypast=null;
     if (this.scene) disposeTree(this.scene, this);
     if (this.view === 'surface' && this.data.renderScale && this.data.renderScale !== 1) {
       this.renderer.setPixelRatio(this.ratio);
@@ -2605,6 +2660,10 @@ export class AtlasScene {
       starClock = { value: 0 };
     } else {
       sunCore = isProtostar ? protostarVisual(starColor) : starSurface(starColor);
+      if (systemSpec?.flightSector && !isProtostar) {
+        // Retain the catalog hue of blue, red and warm stellar primaries.
+        sunCore.material.uniforms.uBright.value.set(starColor).lerp(new THREE.Color('#fff9ee'),0.13);
+      }
       starClock = (isProtostar ? sunCore.children[0] : sunCore).material.uniforms.uTime;
       solarCorona = createSolarCoronaShell(8.4, starColor);
       solarProminence = createEpicSolarProminence(7.6, starColor);
@@ -2895,7 +2954,17 @@ export class AtlasScene {
     }
 
     const belt = new THREE.Group();
-    if (!procedural || systemSpec?.isCatalogPreset) {
+    const sector=systemSpec?.flightSector;
+    const landmarks=sector && createFlightLandmarks(THREE,sector,maxOrbit);
+    if (landmarks) {
+      scene.add(landmarks.group);
+      const port = landmarks.anchors.get('homeport-ring');
+      if (port) {
+        port.userData.hit = {type:'homeport',id:port.name};
+        picks.push(port);
+      }
+    }
+    if (!procedural || (systemSpec?.isCatalogPreset && !sector)) {
       const rng = randomFor(this.seed + ':belt:' + (systemSpec?.id ?? 'sol'));
       const [bMin, bMax] = systemSpec?.beltRange ?? [66, 104];
       const beltCount = systemSpec?.debrisDense ? 2400 : 1400;
@@ -2922,7 +2991,7 @@ export class AtlasScene {
       });
       belt.add(starPoints(kuiperStars, 1.45, systemSpec?.debrisDense ? 0.24 : 0.18, this.ratio));
       if (!procedural) upgradeAsteroidBeltWithBlenderGLB(belt, this.seed);
-    } else {
+    } else if (!sector) {
       belt.add(createExoDebrisDisk(maxOrbit, starColor, phaseRandom, this.ratio));
     }
     const updateHalley = procedural ? null : createHalleyComet(scene, ringMesh);
@@ -2949,7 +3018,7 @@ export class AtlasScene {
     // Include the normally lazy shock and trail materials in solar compile.
     cosmicCruiser.setWarpEnvelope(0, 0);
     scene.add(solarBackdrop, zodiacalDisk, ringMesh, moonOrbitLayer, belt, sunCore, tint, disk, moonLayer);
-    return { planets, sunCore, starClock, solarCorona, solarProminence, solarStreamers, solarWindVeil, solarShowcase, blackHoleShowcase, extremeStarFx, sunGlint, sunTint: tint, solarBackdrop, zodiacalDisk, ringMesh, sciFiGrid, belt, moonLayer, moonOrbitLayer, moonsAll, procedural, maxOrbit, updateHalley, cosmicCruiser };
+    return { landmarks, planets, sunCore, starClock, solarCorona, solarProminence, solarStreamers, solarWindVeil, solarShowcase, blackHoleShowcase, extremeStarFx, sunGlint, sunTint: tint, solarBackdrop, zodiacalDisk, ringMesh, sciFiGrid, belt, moonLayer, moonOrbitLayer, moonsAll, procedural, maxOrbit, updateHalley, cosmicCruiser };
   }
 
   buildSurface(markerSource) {
@@ -2960,7 +3029,7 @@ export class AtlasScene {
     if (envTarget) {
       this.scene.environment = envTarget.texture;
     }
-    const biome = getExpeditionBiome(this.seed, isMars);
+    const biome = getExpeditionBiome(this.seed, isMars, target?.expeditionSite);
     const terrain = createExpeditionTerrain(this.seed, biome, terrainHeight);
     terrain.receiveShadow = true;
     const props = createExpeditionGeology(this.seed, biome, terrainHeight);
@@ -3721,6 +3790,7 @@ export class AtlasScene {
     if (spec === staged.spec && seed === staged.seed && this.qualityMode === staged.quality) return staged;
     staged.materials?.dispose();
     staged.data?.extremeStarFx?.dispose();
+    staged.data?.landmarks?.dispose();
     disposeTree(staged.scene, this);
     return null;
   }
@@ -3728,7 +3798,7 @@ export class AtlasScene {
   prepareSystemPreview(dest) {
     this.takeSystemPreview();
     const isSol = dest?.id === 'sol';
-    const spec = isSol ? null : getStarSystemPreset(dest?.id);
+    const spec = isSol ? null : getAtlasSystem(dest?.id);
     if ((!isSol && !spec) || !this.renderer?.extensions?.has?.('KHR_parallel_shader_compile')) return;
     const scene = new THREE.Scene(), picks = [];
     this.systemPreview = { spec, procedural: !isSol, scene, picks, seed: this.seed, quality: this.qualityMode, fromTransfer: false };
@@ -3833,11 +3903,16 @@ export class AtlasScene {
     }
     const dt = clamp(finite(frameSeconds), 0, 0.10);
     this.time += dt;
+    const frameView=this.view;
     if (this.view === 'surface') this.updateSurface(dt);
     else if (this.view === 'orbit') this.updateOrbit(dt);
     else if (this.scale === 5) this.updateGalaxy(animateGalaxy, clamp(finite(galaxySeconds), 0, .10));
     else if (this.scale === 7 || this.scale === 8) this.updateSolar(dt);
     else this.updateDeepField(dt);
+    // Pilot input can start a landing synchronously inside updateSolar.
+    // The new surface must initialise its camera, feet and course together
+    // before this frame's post-camera work can read them.
+    if (frameView!=='surface' && this.view==='surface') this.updateSurface(0);
     if (this.vfx) this.vfx.update(dt, this.camera);
     const snapCamera = typeof window !== 'undefined' && window.__ATLAS_SNAP_CAMERA__ === true;
     const inspect = Boolean(this.state.portrait);
@@ -3852,9 +3927,19 @@ export class AtlasScene {
     const trackingMoon = this.view === 'solar' && Boolean(this.state.selectedMoon);
     // Track the eye and reticle in the same frame. Third-person follow is
     // also independent of the renderer frame rate during manual movement.
+    const filmFlight = this.state.freeFlight && this.flightLens.active && this.view==='solar'
+      && !this.transfer && !this.state.atlasWarpFrame?.active;
     const direct = surfaceFirstPerson || (this.view === 'surface' && !this.state.approach &&
       (this.state.course || this.state.motion?.speed > .15 || this.state.motion?.airborne || this.state.interactionActive));
-    const blend = first || direct ? 1 : 1 - Math.exp(-dt * (trackingMoon ? 18 : this.view === 'surface' ? 29
+    // Keep the chase's existing lag on the first frame, then lock to the
+    // hull as the camera moves in. A hard switch here produces a jump at speed.
+    const railWeight = filmFlight ? this.flightLens.mix : 0;
+    const keyStar = this.data.cosmicCruiser?.shipPivot.userData.keyStar;
+    if (keyStar) {
+      const p = this.freeFlight.state.position;
+      keyStar.set(-p.x,-p.y,-p.z,railWeight);
+    }
+    const blend = first || direct || (this.view === 'orbit' && this.state.flybyPose) ? 1 : 1 - (1-railWeight) * Math.exp(-dt * (trackingMoon ? 18 : this.view === 'surface' ? 29
       : this.view === 'orbit' ? 11 : this.state.interactionActive ? 14 : 7.5));
     this.camera.position.lerp(this.goal, blend);
     if (surfaceFirstPerson || (trackingMoon && this.camera.position.distanceTo(this.goal) < 8)) this.aim.copy(this.target);
@@ -3864,6 +3949,7 @@ export class AtlasScene {
       this.aim.copy(this.target);
     }
     if (this.transfer) this.advanceTransfer();
+    if (!this.transfer && this.view==='solar') updateSystemArrival(this,dt);
     // 主图谱系内 / 系外三段式跃迁相机演出与星尘流光隧道驱动（0 每帧 GC）
     const atlasWarp = this.state.atlasWarpFrame;
     const intra = atlasWarp?.active && atlasWarp.mode === 'intra' && !this.transfer;
@@ -3874,7 +3960,7 @@ export class AtlasScene {
       this.intraWarp.pose(this.camera, this.data, this.state, atlasWarp, this.goal, this.target, dt);
       this.warpTunnel?.setIntensity(0);
     } else if (inter) {
-      // 系外星系跃迁完全采用深空探索同款星际跃迁（5 星系 + 6 暗尘星云 + 620 多普勒星针 + 追尾白玉旗舰），彻底关闭旧白雾隧道
+      // The shared ship and dust field carry the interstellar transition.
       this.warpTunnel?.setIntensity(0);
       if (atlasWarp.fovBoost > 0.01) {
         const nextFov = clamp(this._nominalFov + atlasWarp.fovBoost * 0.72, 36, 92);
@@ -3942,12 +4028,22 @@ export class AtlasScene {
         }
       }
       this._lastWarpAccent = '';
+      if (filmFlight) this.camera.up.copy(this.flightLens.up);
       this.camera.lookAt(this.aim);
+      if (filmFlight) this.camera.up.set(0,1,0);
+      if (this.view==='solar' && this.data.arrival) flySystemArrival(this,dt);
+      else if (this.state.freeFlight) this.camera.rotateZ(this.freeFlight.state.cameraBank*(1-this.flightLens.mix));
       if (this.warpTunnel && !this.transfer) {
         if (!this.state.freeFlight) this.warpTunnel.setIntensity(0);
         this.warpTunnel.update(dt, this.camera);
       }
     }
+    if(this.state.freeFlight && this.view==='solar' && this.freeFlight.state.fromArrival &&
+        !this.state.reduceEffects && !this.state.userReducedMotion && !this.transfer && !this.state.atlasWarpFrame?.active) {
+      const st=this.freeFlight.state;
+      this.flypast ??= new FlypastField(this.scene,this.state.systemSpec?.id ?? 'sol',st.position,Math.max(.004,st.rigScale*.4),true);
+      this.flypast.update(this.state.paused?0:dt,st.position,st.quaternion,st.velocity,this.camera);
+    }else if(this.flypast)this.flypast.root.visible=false;
     if (this.view === 'surface') {
       const { course, reduceEffects, player } = this.state;
       this.data.fadeDock(this.camera.position,this.data.player.position,
@@ -4465,7 +4561,9 @@ export class AtlasScene {
     const nextFov = (!this.frameReady || fovChanged || snapCamera) ? targetFov : mix(this._nominalFov, targetFov, 1 - Math.exp(-dt * 8.0));
     this.setFov(Math.abs(nextFov - targetFov) < 0.04 ? targetFov : nextFov);
     const intraFlying = Boolean(this.state.atlasWarpFrame?.active && this.state.atlasWarpFrame.mode === 'intra');
-    const showOrbits = this.state.orbitLines !== false && this.state.cleanView !== true && !this.state.voyage && !intraFlying;
+    const arrival = this.data.arrival;
+    const orbitFade = arrival ? THREE.MathUtils.smootherstep(arrival.progress,.62,.97) : 1;
+    const showOrbits = this.state.orbitLines !== false && this.state.cleanView !== true && !this.state.voyage && !intraFlying && orbitFade > 0 && !this.freeFlight.state.fromArrival;
     ringMesh.visible = showOrbits;
     this.data.moonOrbitLayer.visible = showOrbits;
     updateMoonOrbitVisibility(planets, this.camera.position, showOrbits);
@@ -4477,7 +4575,10 @@ export class AtlasScene {
     solarProminence?.userData.update?.(this.solarTime);
     solarWindVeil?.userData.update?.(this.solarTime);
     const fxDt = dt * clamp(timestep, 0.35, 4.0);
-    this.data.solarShowcase?.update(fxDt, { quality: this.qualityTier ?? 'high' });
+    this.data.solarShowcase?.update(fxDt, {
+      quality: this.qualityTier ?? 'high',
+      windExposure: .12 + .88*orbitFade,
+    });
     this.data.blackHoleShowcase?.update(fxDt, { quality: this.qualityTier ?? 'high' });
     this.data.extremeStarFx?.update(this.solarTime, fxDt);
     if (belt?.userData?.epicAsteroidBelt) {
@@ -4485,6 +4586,7 @@ export class AtlasScene {
     }
     sciFiGrid?.userData.update?.(this.solarTime);
     this.data.updateHalley?.(dt * timestep);
+    this.data.landmarks?.update(this.solarTime,dt);
     // 彻底修复跟踪行星隐藏太阳 Bug：始终保持主星、光芒耀斑、小行星带与全部行星真实可见
     sunCore.visible = true;
     this.data.sunTint.visible = !this.data.extremeStarFx;
@@ -4623,7 +4725,7 @@ export class AtlasScene {
           : (!procedural && body.orbit < 60 && camDist > 900)
             ? clamp(1.0 - (camDist - 900) / 1400, 0.45, 1.0)
             : 1.0;
-        item.orbitLine.material.opacity = body.id === selected ? 0.82 : baseOp * distFade;
+        item.orbitLine.material.opacity = orbitFade * (body.id === selected ? 0.82 : baseOp * distFade);
       }
       if (body.id === selected) {
         if (marker.visible) marker.quaternion.copy(this.camera.quaternion);
@@ -4674,8 +4776,8 @@ export class AtlasScene {
         : 0.84;
       const angle = finite(camera.yaw, defaultYaw);
       let defaultPitch = active.body.id === 'jupiter' ? 0.16 : 0.24;
-      if (body.id === 'saturn' && active.spinPivot) {
-        // 避免土星环随公转恰好与默认相机视线平切，保证卡西尼环缝与球体本影始终斜切可见
+      if ((body.id === 'saturn' || (body.expeditionSite && body.hasRing)) && active.spinPivot) {
+        // 初次聚焦时避开环面侧缘，手动旋转仍可自由选择角度。
         const obliq = active.spinPivot.rotation.z;
         const ringDot = -Math.sin(obliq) * Math.sin(angle) * Math.cos(defaultPitch) + Math.cos(obliq) * Math.sin(defaultPitch);
         if (Math.abs(ringDot) < 0.38) defaultPitch = ringDot >= 0 ? 0.76 : -0.45;
@@ -4693,8 +4795,9 @@ export class AtlasScene {
     } else {
       const shownMaxOrbit = Math.max(maxOrbit, ...planets.map((item) => item.displayOrbit ?? item.body.orbit));
       const distance = (procedural ? Math.max(216, 2.32 * maxOrbit) : Math.max(228, shownMaxOrbit * 1.38)) * portrait / zoom;
-      const angle = finite(camera.yaw, 0.56);
-      const pitch = clamp(finite(camera.pitch, procedural ? 0.90 : 0.49), 0.12, 1.49);
+      const view = systemView(this.state.systemSpec?.flightSector?.id);
+      const angle = finite(camera.yaw, view?.yaw ?? 0.56);
+      const pitch = clamp(finite(camera.pitch, view?.pitch ?? (procedural ? 0.90 : 0.49)), 0.12, 1.49);
       this.goal.set(
         Math.sin(angle) * Math.cos(pitch) * distance,
         Math.sin(pitch) * distance,
@@ -4705,6 +4808,7 @@ export class AtlasScene {
     if (this.state.freeFlight) {
       this.stepFreeFlight(dt);
     } else if (this.data.cosmicCruiser) {
+      this.data.cosmicCruiser.root.scale.setScalar(1);
       if (this.state.cruiserTour) {
         const focusPos = selectedMoon
           ? selectedMoon.model.position
@@ -5018,7 +5122,9 @@ export class AtlasScene {
     const boostFov = input.boosting ? 10 : 0;
     const rigil = grandOrbit?.primary.userData.coordinatorCandidate === 'acen-i';
     const relayFov = grandOrbit?.primary.userData.relayPolar === true ? (first ? 101 : 89) : null;
-    this.setFov((shepherdFov(grandOrbit, first, this.camera.aspect) ?? relayFov
+    const film = this.state.flybyPose;
+    const close = film?.brief ? Math.sin(Math.PI*film.u)**2 : 0;
+    this.setFov(film?.fov ?? (shepherdFov(grandOrbit, first, this.camera.aspect) ?? relayFov
       ?? cygnusM1Fov(grandOrbit, first, this.camera.aspect)
       ?? sanctumIFov(grandOrbit, first, this.camera.aspect)
       ?? crownFrostFov(grandOrbit, first, this.camera.aspect)
@@ -5027,7 +5133,7 @@ export class AtlasScene {
       ?? nebulaM2Fov(grandOrbit, first, this.camera.aspect)
       ?? echoFov(grandOrbit, first, this.camera.aspect)
       ?? tolimanIIIFov(grandOrbit, first, this.camera.aspect)
-      ?? (rigil ? (first ? 99 : 84) : (first ? 74 : 58))) + boostFov);
+      ?? (rigil ? (first ? 99 : 84) : (first ? 74 : 58))) + boostFov - 18*close);
     this.angles.set(pitch, yaw, 0);
     this.direction.set(0, 0, -1).applyEuler(this.angles);
 
@@ -5080,7 +5186,12 @@ export class AtlasScene {
       } else {
         this._orbitShipEuler.set(pitch, yaw, bank, 'YXZ');
         this._orbitShipQuat.setFromEuler(this._orbitShipEuler).multiply(this._flightFlipY);
-        grandCruiser.setManualPose(this._orbitShipPos, this._orbitShipQuat, dt, throttleNorm + (input.boosting ? 0.85 : 0));
+        const drive = film && !film.brief ? .4+Math.abs(bank) : throttleNorm;
+        grandCruiser.setManualPose(this._orbitShipPos, this._orbitShipQuat, dt, drive + (input.boosting ? 0.85 : 0));
+        // A sampled world-space line spans hundreds of units at pericentre.
+        // Keep the wash at the engines, even when crossing the night side.
+        grandCruiser.trailLine.visible = false;
+        grandCruiser.setWarpEnvelope(drive > .04 ? drive*.54 : null,this.time);
       }
     }
 
@@ -5099,6 +5210,17 @@ export class AtlasScene {
       this.goal.copy(this._orbitShipPos).add(this.offset);
       this.target.copy(this._orbitShipPos).addScaledVector(this.direction, 32);
       this.target.y += -1.6 + 3.15 * boost;
+    }
+    if (film?.brief) {
+      const side = 6.2*close*Math.cos(film.u*4.8);
+      this.goal.x += side;
+      this.goal.y += 2*close;
+      this.goal.z += 6*close;
+      this.target.x -= side*1.6;
+      this.target.y -= 2*close;
+    } else if (film) {
+      this.goal.copy(film.camWorld);
+      this.target.copy(film.lookWorld);
     }
     if (this.data.orbitEnemyMap?.size) {
       for (const entry of this.data.orbitEnemyMap.values()) {
@@ -5435,6 +5557,8 @@ export class AtlasScene {
   }
 
   dispose() {
+    this.flypast?.dispose();
+    this.flypast=null;
     this.intraWarp?.dispose();
     this.interstellarWarp?.dispose();
     this.takeSystemPreview();
@@ -5686,6 +5810,15 @@ export class AtlasScene {
         }
       }
       const placed = [];
+      const port = this.data.landmarks?.anchors.get('homeport-ring');
+      if (port && !selectedId && !appState.selectedMoon && !appState.freeFlight && !appState.cruiserTour) {
+        const {x,y,z} = port.position;
+        const p = project(x,y+16,z);
+        if (p) {
+          labels.push({...p,id:port.name,label:'母港巨环 ↗',kind:'homeport'});
+          placed.push(p);
+        }
+      }
       for (const item of ordered) {
         if (!item.object.visible) continue;
         const pos = item.object.position;

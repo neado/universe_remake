@@ -266,54 +266,6 @@ export class WarpCosmosField {
       this.passingStars.push({ sprite, speed: 185 + 135 * rnd() });
     }
 
-    const starCount = 620;
-    const starGeo = new THREE.BoxGeometry(0.088, 0.088, 1.0);
-    this.dopplerStarMat = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
-      transparent: true,
-      opacity: 0,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      toneMapped: false,
-    });
-    this.dopplerStars = new THREE.InstancedMesh(starGeo, this.dopplerStarMat, starCount);
-    this.dopplerStars.frustumCulled = false;
-    this.dopplerStarData = [];
-
-    const colBlueShift = new THREE.Color(0xbce4ff);
-    const colPearl = new THREE.Color(0xfff5e0);
-    const colAmberTrail = new THREE.Color(0xffc988);
-    const tmpCol = new THREE.Color();
-
-    for (let i = 0; i < starCount; i += 1) {
-      const tier = i % 3; // 0: near-mid fast, 1: mid, 2: far dense backdrop
-      const ang = rnd() * Math.PI * 2;
-      const rad = tier === 0
-        ? (22 + rnd() * 58)
-        : (tier === 1 ? (68 + rnd() * 145) : (190 + rnd() * 320));
-      const z = -900 + rnd() * 1120;
-      const speed = tier === 0
-        ? (340 + rnd() * 180)
-        : (tier === 1 ? (165 + rnd() * 105) : (58 + rnd() * 42));
-      const baseLen = tier === 0 ? (4.8 + rnd() * 7.0) : (tier === 1 ? (2.6 + rnd() * 3.8) : (1.1 + rnd() * 1.4));
-      const thickness = tier === 2 ? 1.55 : (tier === 1 ? 1.15 : 0.78);
-      this.dopplerStarData.push({
-        x: Math.cos(ang) * rad,
-        y: Math.sin(ang) * rad * 0.82,
-        z,
-        speed,
-        baseLen,
-        thickness,
-        tier,
-      });
-      // Cooler foreground streaks, warmer distant stars.
-      if (tier === 0) tmpCol.copy(colBlueShift).lerp(colPearl, rnd() * 0.55);
-      else if (tier === 1) tmpCol.copy(colPearl).lerp(colBlueShift, rnd() * 0.4);
-      else tmpCol.copy(colPearl).lerp(colAmberTrail, rnd() * 0.45);
-      this.dopplerStars.setColorAt(i, tmpCol);
-    }
-    if (this.dopplerStars.instanceColor) this.dopplerStars.instanceColor.needsUpdate = true;
-    this.group.add(this.dopplerStars);
   }
 
   setDestinationProfile(systemId, colorHex, aspect) {
@@ -392,20 +344,6 @@ export class WarpCosmosField {
     }
 
 
-    // Stretch the nearest stars along the current heading.
-    this.dopplerStarMat.opacity = Math.min(0.92, opacity * 0.65);
-    const stretchEnv = 0.25 + 0.75 * vMul;
-    for (let i = 0; i < this.dopplerStarData.length; i += 1) {
-      const s = this.dopplerStarData[i];
-      s.z += s.speed * vMul * step;
-      if (s.z > 210) s.z -= 1120;
-      this._dummy.position.set(s.x, s.y, s.z);
-      this._dummy.rotation.set(0, 0, 0);
-      this._dummy.scale.set(s.thickness, s.thickness, s.baseLen * stretchEnv);
-      this._dummy.updateMatrix();
-      this.dopplerStars.setMatrixAt(i, this._dummy.matrix);
-    }
-    this.dopplerStars.instanceMatrix.needsUpdate = true;
   }
 
   hide() {
@@ -419,7 +357,5 @@ export class WarpCosmosField {
     for (const g of this.galaxies) g.mesh.material?.dispose?.();
     for (const n of this.nebulae) n.mesh.material?.dispose?.();
     for (const ps of this.passingStars) ps.sprite.material?.dispose?.();
-    this.dopplerStars?.geometry?.dispose?.();
-    this.dopplerStarMat?.dispose?.();
   }
 }

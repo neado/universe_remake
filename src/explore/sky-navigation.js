@@ -6,10 +6,15 @@ const key = id => 'atlas.explore.passage.v1.'+id;
 const up = new Vector3(0,1,0);
 const clamp = MathUtils.clamp;
 
+// Keep the chart and the next flight in sync even if storage is blocked.
+const sessionProgress = new Map();
+export function passageProgress(id) {
+  const mask = sessionProgress.get(id) || 0;
+  try { return mask | (Number(localStorage.getItem(key(id))) & 7); } catch { return mask; }
+}
+
 export function planPass(item,star) {
-  let saved=0;
-  try { saved=Number(localStorage.getItem(key(item.spec.id))); } catch {}
-  return createPass(item,star,saved);
+  return createPass(item,star,passageProgress(item.spec.id));
 }
 
 export function pointShip(scene, direction) {
@@ -24,13 +29,22 @@ export function pointShip(scene, direction) {
 
 export function endPass(scene) {
   if(!scene.skyPass) return;
+  // Restore the hull and chase rig together. A close moon shot can be
+  // only two units deep, so restoring the hull alone fills the entire view.
+  const ratio = scene.shipScale / scene.shipGroup.scale.x;
+  if (scene.cameraMode === 'chase' && Number.isFinite(ratio) && ratio > 1) {
+    for (const v of [scene.camera.position,scene._camLookTarget]) {
+      v.sub(scene.shipPos).multiplyScalar(ratio).add(scene.shipPos);
+    }
+    scene._diveExitTransition = null;
+  }
   scene.shipGroup.scale.setScalar(scene.shipScale);
   scene.skyPass=null;
 }
 
 export function togglePassGuide(scene) {
   const p=scene.skyPass;
-  if (!p || p.done) return;
+  if (!p || p.done || p.free) return;
   scene.setImpulse(0);
   scene.flightVelocity.set(0,0,0);
   scene.clearSteeringRates();
@@ -70,7 +84,10 @@ export function advancePass(scene, dt, previous) {
     scene.flightVelocity.addScaledVector(normal,-Math.min(0,normal.dot(scene.flightVelocity)));
   }
   if(gap>r*7) {endPass(scene);return;}
+  if (p.free) return;
   if(p.sample(ship,dt)) {
+    scene.discoveredIds.add(p.id);
+    sessionProgress.set(p.id, p.mask);
     try { localStorage.setItem(key(p.id),String(p.mask)); } catch {}
     if(p.done && assisted) {
       pointShip(scene,center.clone().sub(ship).normalize());
@@ -80,9 +97,14 @@ export function advancePass(scene, dt, previous) {
   }
 }
 
+export function passScale(pass, progress = 1) {
+  // Match hull and camera distance through braking, including small moons.
+  return MathUtils.lerp(1,Math.min(1,pass.radius*.042),MathUtils.smoothstep(progress,0,1));
+}
+
 export function passCamera(scene,cam,look) {
   const p=scene.skyPass;
-  const scale=Math.min(1,p.radius*.042);
+  const scale=passScale(p);
   scene.shipGroup.scale.setScalar(scene.shipScale*scale);
   const forward=scene.shipForward.clone();
   const right=new Vector3().crossVectors(forward,up).normalize();
@@ -157,16 +179,48 @@ export function updateSkyLayer(scene, star, enabled) {
   scene.skyLayer?.update(scene.clock.elapsedTime, (scene.skyPass?.burst??0)*.52);
 }
 
-export function passCue(scene) {
+export function passCue(scene, viewport) {
   const p=scene.skyPass;
-  if(!p||p.done) return null;
+  if(!p||p.done||p.free) return null;
   const v=p.at(p.index);
   const dir=v.clone().sub(scene.shipPos).normalize();
   const error=Math.acos(clamp(dir.dot(scene.shipForward),-1,1));
   v.applyMatrix4(scene.camera.matrixWorldInverse);
   const behind=v.z>=0;
-  if(behind) v.z=-.01;
+  // Project onto the forward half-space. A point directly astern has no
+  // preferred side, so offer a right turn instead of a false centre lock.
+  if (behind && Math.hypot(v.x,v.y)<1e-6*Math.max(1,v.z)) v.x=1;
+  v.z=-Math.max(.00001,Math.abs(v.z));
   v.applyMatrix4(scene.camera.projectionMatrix);
-  const k=Math.max(1, Math.abs(v.x)/.87,Math.abs(v.y)/.66);
-  return {x:v.x/k, y:v.y/k,offscreen:behind||k>1,angle:Math.round(error*180/Math.PI)};
+  const {width=1280,height=720,panel,touch}=viewport ?? {};
+  const limitX=1-2*Math.min(width*.1,36)/width;
+  const limitY=1-2*Math.min(height*.29,110)/height;
+  const k=Math.max(behind?0:1,Math.abs(v.x)/limitX,Math.abs(v.y)/limitY);
+  let x=v.x/k, y=v.y/k;
+  const clipped=behind || k>1;
+  let arrow=Math.atan2(-v.y,v.x*scene.camera.aspect);
+  let offscreen=clipped;
+  // The upper left flight controls and lower left touch stick can cover
+  // a perfectly valid projection. Keep the pointer just outside either.
+  const left=(1+x)*width/2, top=(1-y)*height/2;
+  const aboveStick=height-195;
+  const clearRight=(panel?.right ?? 0)+92, clearBelow=(panel?.bottom ?? 0)+56;
+  if (panel && left<clearRight && top<clearBelow) {
+    // Don't push a left-hand turn past the centre in phone landscape.
+    // There is room under the panel, just to the right of the stick.
+    if (clearRight<width/2 && (clearBelow+44>height || clearRight-left<clearBelow-top)) {
+      x=2*clearRight/width-1;
+      if (!clipped) arrow=Math.PI;
+    } else {
+      y=1-2*Math.min(height-28,clearBelow)/height;
+      if (!clipped) arrow=-Math.PI/2;
+    }
+    offscreen=true;
+  }
+  if (touch && (1+x)*width/2<145 && (1-y)*height/2>aboveStick) {
+    if (aboveStick<clearBelow) { x=2*153/width-1; if (!clipped) arrow=Math.PI; }
+    else { y=1-2*aboveStick/height; if (!clipped) arrow=Math.PI/2; }
+    offscreen=true;
+  }
+  return {x,y,offscreen,arrow,angle:Math.round(error*180/Math.PI)};
 }

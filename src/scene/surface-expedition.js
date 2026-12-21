@@ -230,7 +230,7 @@ const CARINA_B_CRUST = {
   rockColor: '#442731', basaltColor: '#32232a',
 };
 
-export function getExpeditionBiome(seed, isMars = null) {
+export function getExpeditionBiome(seed, isMars = null, site = null) {
   const text = String(seed ?? '').toLowerCase();
   const parts = text.split(':');
   const local = resolveSiteBiome(text, parts, isMars);
@@ -255,7 +255,23 @@ export function getExpeditionBiome(seed, isMars = null) {
       rockColor: '#272936', basaltColor: '#2e3543',
     };
   }
-  return local;
+  // Only generic flight-sector terrain is inferred from the orbiter. Named
+  // environments above and the atlas's procedural seed sequence take priority.
+  if (!site) return local;
+  const family = {
+    ice:'cryo-basalt', moon:'vacuum-crater', desert:'amber-haze',
+    lava:'volcanic-hell', obsidian:'vacuum-crater', toxic:'amber-haze',
+    ocean:'emerald-xeno', eyeball:'cryo-basalt',
+  }[site.type];
+  const base=EXPEDITION_BIOMES.find(b=>b.name===family);
+  if (!base) return local;
+  const result={...base, skyBody:site.parentColor!=null?'ringed-giant':'none',
+    parentColor:site.parentColor, hideSkyRing:!site.ring};
+  if (site.type==='ice') Object.assign(result,{
+    groundLow:'#254661',groundMid:'#749bb3',groundHigh:'#d4eef6',
+    rockColor:'#47657e',basaltColor:'#5882a1',crystalColor:'#b2f5ff',
+  });
+  return result;
 }
 
 function resolveSiteBiome(text, parts, isMars) {
@@ -500,8 +516,8 @@ export function createExpeditionSky(biome, { observerId = null, lunarObserverSit
       new THREE.SphereGeometry(radius, 36, 24),
       new THREE.ShaderMaterial({
         uniforms: {
-          uColA: { value: new THREE.Color(colA) },
-          uColB: { value: new THREE.Color(colB) },
+          uColA: { value: new THREE.Color(biome.parentColor ?? colA) },
+          uColB: { value: new THREE.Color(biome.parentColor!=null ? '#e0cfbc' : colB) },
         },
         vertexShader: `
           varying vec3 vNormal; varying vec3 vView; varying vec3 vPos;

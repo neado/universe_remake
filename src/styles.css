@@ -2450,6 +2450,22 @@ body {
   font-size: var(--text-ui);
   padding: 5px 8px;
 }
+#flight-systems {
+  flex: none;
+  width: 132px;
+  min-height: 34px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: #0a1e2e;
+  color: #a5ede8;
+  border: 1px solid #79dcc755;
+  font: 600 12px var(--font);
+}
+#flight-systems:focus-visible { outline: 2px solid #a5ede8; }
+#star-system-branches #homeport-ring { color:#ffe0a9; background:#c38c3817; }
+#star-system-branches #homeport-ring b { color:#ffce82; font-size:17px; }
+.celestial-tag.tag-homeport { color:#ffe5b0; border-color:#ffcd7661; }
+.planet-row.flight-object { width:100%; text-decoration:none; color:#a5ede8; }
 
 .catalog-panel,
 .mission-panel,
@@ -3194,6 +3210,12 @@ a:focus-visible {
   overflow-y: auto;
   padding-right: 2px;
 }
+.warp-group {
+  margin: 6px 2px 2px;
+  font-size: 12px;
+  letter-spacing: .07em;
+  color: #9ee2da;
+}
 .warp-target-item {
   display: flex;
   align-items: center;
@@ -3310,6 +3332,33 @@ a:focus-visible {
 .atlas-warp-banner .warp-cancel-btn:hover { background: #ffffff14; color: white; }
 .atlas-warp-banner[hidden] { display: none !important; }
 /* 跃迁纯净影院态：收起左右干扰面板、轨道标尺与浮标，仅留顶部极简进度胶囊与纯净深空视野 */
+#flyby-helm, #arrival-helm {
+  position:absolute; bottom:max(24px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+  z-index:55; padding:10px 18px; border:1px solid #c3ddff35; border-radius:22px;
+  background:#08101fb3; color:#ecf6ff; font-size:12px; letter-spacing:.06em; cursor:pointer;
+  width:max-content; max-width:95vw; backdrop-filter:blur(12px);
+}
+#flyby-helm:hover, #arrival-helm:hover { border-color:#ffda94; color:#ffda94 }
+#arrival-flight:not([hidden]) {
+  position:absolute; z-index:55; bottom:max(20px,env(safe-area-inset-bottom)); left:50%;
+  transform:translateX(-50%); display:flex; align-items:center; gap:6px;
+  padding:4px; border:1px solid #c3ddff35; border-radius:25px;
+  background:#08101fb3; backdrop-filter:blur(12px); width:max-content;
+}
+#arrival-flight button {
+  border:0; padding:10px 15px; border-radius:22px; font-size:12px;
+  color:#e2edff; background:transparent; cursor:pointer; touch-action:none; user-select:none;
+}
+#arrival-flight #arrival-thrust { color:#ffdfaa; background:#ffda941f }
+#flight-lens {
+  border:0; border-radius:18px; padding:9px 6px; color:#b7e6ff; background:#a7e1ff10;
+  font:inherit; font-size:12px; cursor:pointer; color-scheme:dark;
+}
+#flight-lens option { color:#ebf6ff; background:#0a1624 }
+#arrival-flight button:hover, #arrival-flight #arrival-thrust:active { background:#ffda9440 }
+#app.arrival-piloting :is(.topbar,.scale-ladder,.catalog-toggle,.clean-view-toggle,.mission-panel,#expedition-strip,.hud-bottom,.touch-controls,.scale-bar,.controls-hint,.celestial-tag,.toast),
+#app.orbit-film :is(.topbar,.scale-ladder,.catalog-toggle,.clean-view-toggle,.mission-panel,#expedition-strip,.hud-bottom,.touch-controls,.scale-bar,.controls-hint,.celestial-tag,.toast,.orbit-wonder-hud,.orbit-nebula-controls,.compass-strip,.gargantua-orbit-launch),
+#app.system-arriving :is(.topbar,.scale-ladder,.catalog-toggle,.clean-view-toggle,.mission-panel,#expedition-strip,.hud-bottom,.touch-controls,.scale-bar,.controls-hint,.celestial-tag,.toast),
 #app.warp-cinema .topbar,
 #app.warp-cinema .scale-ladder,
 #app.warp-cinema .catalog-panel,

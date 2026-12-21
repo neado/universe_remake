@@ -186,6 +186,15 @@ const cache = noCache ? { schemaVersion: CACHE_SCHEMA_VERSION, entries: {} } : l
 const allProbes = [
   ['probe-flight', 'src/explore/flight-controller.probe.mjs'],
   ['probe-warp', 'src/explore/warp-framing.probe.mjs'],
+  ['check-sky-passes', 'tools/check-sky-passes.mjs'],
+  ['check-echo-routes', 'tools/check-echo-routes.mjs'],
+  ['check-pass-resume', 'tools/check-pass-resume.mjs'],
+  ['check-expeditions', 'tools/check-expeditions.mjs'],
+  ['check-free-drift', 'tools/check-free-drift.mjs'],
+  ['check-flight-systems', 'tools/check-flight-systems.mjs'],
+  ['check-arrival-paths', 'tools/check-arrival-paths.mjs'],
+  ['check-flypast', 'tools/check-flypast.mjs'],
+  ['check-flight-lens', 'tools/check-flight-lens.mjs'],
   ['probe-harbour', 'src/explore/harbour.probe.mjs'],
   ['probe-delivery', 'src/explore/delivery.probe.mjs'],
   ['probe-explore-save', 'src/explore/explore-save.probe.mjs'],
@@ -264,6 +273,9 @@ for (const [id, probePath] of selectedProbes) {
     const inputs = [...collectModuleGraph(probePath)];
     if (id === 'probe-asset-pipeline') {
       inputs.push(...listDirFiles('src/combat', (f) => /\.(m?js)$/.test(f)));
+    }
+    if (id === 'check-expeditions') {
+      inputs.push(...listDirFiles('assets/expeditions', f => f.endsWith('.webp')));
     }
     steps.push({ id, cmd: process.execPath, args: [probePath], inputs });
   }

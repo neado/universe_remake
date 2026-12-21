@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createFrostStarship } from './frost-starship.js';
 import { createShipWarpEffects } from './ship-warp-effects.js';
+import { createRibbonFlow } from './ribbon-flow.js';
 
 // Main chart, free flight and warp previews use the same twelve-point flagship.
 export function createCosmicCruiser(parent) {
@@ -263,10 +264,11 @@ export function createCosmicCruiser(parent) {
     }
   }
 
-  let warpFx;
-  function setWarpEnvelope(amount, time) {
+  let warpFx, ribbonFlow;
+  function setWarpEnvelope(amount, time, ringDrive = 0, field = null) {
     if (amount === null) {
       if (warpFx) warpFx.group.visible = false;
+      ribbonFlow?.update(0);
       return;
     }
     if (!warpFx) {
@@ -275,7 +277,10 @@ export function createCosmicCruiser(parent) {
       warpFx.group.scale.set(.76, .76, .59);
       warpFx.group.position.z = -.59;
       shipPivot.add(warpFx.group);
+      const pivot = shipPivot.getObjectByName('Starship_RibbonPivot');
+      ribbonFlow = createRibbonFlow(pivot, -1, pivot.children[0].material.uniforms);
     }
+    ribbonFlow.update(ringDrive,field);
     warpFx.group.visible = amount > 0.01;
     warpFx.shockU.uTime.value = warpFx.trailU.uTime.value = time;
     // 收轻过厚发灰的舰首圆锥激波，保留通透的陶瓷星舰剪影与干脆利落的双翼拉烟

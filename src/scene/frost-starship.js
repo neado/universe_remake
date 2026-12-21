@@ -1,6 +1,8 @@
 import * as THREE from 'three';
+import { advanceRibbons } from './ribbon-drive.js';
+import { createSignatureUniforms } from './warp-signatures.js';
 import { createFiligreeStarCore } from '../explore/filigree-star-core.js';
-import { FROST_PRESET, frostBraidGLSL } from './frost-inlay.js';
+import { FROST_PRESET, frostBraidGLSL, hullLightGLSL } from './frost-inlay.js';
 
 // Same 180 sections as build_starship_explorer.py, in glTF axes (X,Z,-Y).
 // Bake both relative morphs without parsing a second GLB on each scale change.
@@ -62,7 +64,8 @@ function buildRibbon() {
 // field to a sunlit ice sheet without adding point lights to chart shaders.
 function createPearl() {
   return new THREE.ShaderMaterial({
-    uniforms: { thrust: { value: 0 } },
+    uniforms: { ...createSignatureUniforms(), thrust: { value: 0 }, clock: { value: 0 },
+      uRibbonPulse: { value: new THREE.Vector2() }, uKeyStar: { value: new THREE.Vector4(0,0,0,0) } },
     vertexShader: `
       attribute float wall;
       attribute vec3 across;
@@ -76,7 +79,9 @@ function createPearl() {
         gl_Position = projectionMatrix * p;
       }`,
     fragmentShader: `
-      uniform float thrust;
+      uniform float thrust, clock;
+      uniform vec4 uKeyStar;
+      ${hullLightGLSL}
       varying vec3 panel, N, V, span;
       ${frostBraidGLSL}
       void main() {
@@ -109,7 +114,17 @@ function createPearl() {
         float ink = 1. - smoothstep(.013,.013+max(.01,fwidth(d)),d);
         float vein = abs(abs(panel.y-.5-.025*sin(u*28.)) - .05 - .27*pow(max(0.,1.-abs(u)/.145),1.35));
         ink = max(ink, (1.-smoothstep(.005,.005+aa,vein))*(1.-smoothstep(.065,.15,abs(u))));
-        vec3 plate = frostBraid(pearl, panel.xy);
+        vec3 sun = normalize(vec3(-.76 + thrust*.42*sin(clock*1.8),.64,.32));
+        // In solar flight, the key stays with the system center while the
+        // camera moves. Keep the softer fill so the dark side stays legible.
+        if (uKeyStar.w > 0. && dot(uKeyStar.xyz,uKeyStar.xyz) > .001) {
+          vec3 key = normalize(mat3(viewMatrix) * uKeyStar.xyz);
+          float incidence = smoothstep(-.09,.36,dot(n,key));
+          float sparkle = pow(max(0.,dot(r,key)),64.);
+          vec3 exposure = mix(vec3(.56,.68,.90),vec3(1.22,1.14,1.01),incidence);
+          pearl = mix(pearl,pearl*exposure + vec3(1.4,1.15,.81)*sparkle,uKeyStar.w);
+        }
+        vec3 plate = frostBraid(lightFlightHull(pearl,n,v,sun,panel.xy,thrust,clock),panel.xy);
         plate = mix(plate, mix(vec3(.99,.84,.60),vec3(.30,.21,.15),sky), ink * detail * .86);
         float lip = (1. - smoothstep(.01, .052 + aa, panel.y)) * (1. - smoothstep(.12,.48,aa));
         plate = mix(plate, vec3(.012,.035,.072), lip * .88);
@@ -136,6 +151,8 @@ export function createFrostStarship() {
   ribbons.name = 'Starship_RibbonPivot';
   const geometry = (ribbonTemplate ??= buildRibbon()).clone();
   const material = createPearl();
+  ship.userData.ribbonPulse = material.uniforms.uRibbonPulse.value;
+  ship.userData.keyStar = material.uniforms.uKeyStar.value;
   for (let i = 0; i < 3; i++) {
     const band = new THREE.Mesh(geometry, material);
     band.name = 'Starship_Ribbon_' + i;
@@ -148,16 +165,23 @@ export function createFrostStarship() {
   ribbons.rotation.set(-.39, .16, 0);
   let clock = 0;
   ship.userData.inheritSpin = source => {
-    ribbons.rotation.y = source.getObjectByName('Starship_RibbonPivot').rotation.y;
+    const from = source.getObjectByName('Starship_RibbonPivot');
+    ribbons.rotation.copy(from.rotation);
+    if (from.userData.motor) ribbons.userData.motor = {...from.userData.motor};
     core.rotation.y = source.getObjectByName('FiligreeStarCore').rotation.y;
   };
   ship.userData.advance = (dt, boost, reduced = false) => {
     const thrust = THREE.MathUtils.clamp(boost, 0, 1);
     const step = reduced ? 0 : Math.min(.05, Math.max(0, dt));
     clock += step;
-    ribbons.rotation.y += step * (.24 + .26 * thrust + 1.8 * Math.max(0, boost - 1));
+    if (step) {
+      const motor = advanceRibbons(ribbons,step,thrust,THREE.MathUtils.clamp(boost-1,0,1));
+      ribbons.rotation.x = -.39 + Math.sin(motor.phase*.75)*(.065+.12*motor.drive);
+      ribbons.rotation.z = Math.cos(motor.phase*.75)*(.07+.13*motor.drive);
+    }
     core.rotation.y -= step * (.09 + .16 * thrust);
     material.uniforms.thrust.value = thrust;
+    material.uniforms.clock.value = clock;
     core.userData.updateThrust(thrust, clock);
   };
   return ship;

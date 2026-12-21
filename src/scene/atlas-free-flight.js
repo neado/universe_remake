@@ -20,6 +20,8 @@ const _right = new THREE.Vector3();
 const _up = new THREE.Vector3();
 const _accel = new THREE.Vector3();
 const _toShip = new THREE.Vector3();
+const _skimNormal = new THREE.Vector3();
+const _skimForward = new THREE.Vector3();
 const _lookMat = new THREE.Matrix4();
 const _euler = new THREE.Euler(0, 0, 0, 'YXZ');
 const _camGoalPos = new THREE.Vector3();
@@ -108,6 +110,8 @@ export function createAtlasFreeFlight(options = {}) {
   const camCurrentLook = new THREE.Vector3(0, 10, 30);
   let camCurrentFov = 52;
   let cameraInitialized = false;
+  let rigScale = 1, cameraBank = 0, arrivalFlight = false;
+  let steeringPause = 0;
 
   // 预分配最近天体与捕获候选只读缓冲对象
   let hasNearestBody = false;
@@ -155,6 +159,9 @@ export function createAtlasFreeFlight(options = {}) {
   const state = {};
   Object.defineProperties(state, {
     active: { get: () => active, enumerable: true },
+    fromArrival: { get: () => active && arrivalFlight },
+    rigScale: { get: () => rigScale },
+    cameraBank: { get: () => cameraBank },
     position: { get: () => position, enumerable: true },
     velocity: { get: () => velocity, enumerable: true },
     quaternion: { get: () => quaternion, enumerable: true },
@@ -228,6 +235,25 @@ export function createAtlasFreeFlight(options = {}) {
       .addScaledVector(_up, chaseHeight);
     camCurrentLook.copy(position).addScaledVector(_forward, lookAheadDist);
     camCurrentFov = 52;
+    const pilot = params.takeover;
+    arrivalFlight = Boolean(pilot);
+    steeringPause = 0;
+    rigScale = pilot?.scale ?? 1;
+    cameraBank = pilot?.bank ?? 0;
+    if (pilot) {
+      position.copy(pilot.position);
+      velocity.copy(pilot.velocity);
+      speed = velocity.length();
+      quaternion.copy(pilot.attitude);
+      _euler.setFromQuaternion(quaternion,'YXZ');
+      yaw = _euler.y;
+      pitch = _euler.x;
+      bankAngle = _euler.z;
+      camCurrentPos.copy(params.camera.position);
+      camCurrentLook.subVectors(params.targetPos,camCurrentPos)
+        .setLength((chaseDistance+lookAheadDist)*rigScale).add(camCurrentPos);
+      camCurrentFov = params.camera.fov;
+    }
     cameraInitialized = true;
   }
 
@@ -243,6 +269,12 @@ export function createAtlasFreeFlight(options = {}) {
     hasApproachCandidate = false;
     altitudeHint = '待命';
     clearInputs();
+  }
+
+  function followAnchor(delta) {
+    position.add(delta);
+    camCurrentPos.add(delta);
+    camCurrentLook.add(delta);
   }
 
   function setKey(code, pressed) {
@@ -323,12 +355,16 @@ export function createAtlasFreeFlight(options = {}) {
       currentScaleId = normalizeScaleId(context.scaleId);
     }
     const profile = SCALE_SPEED_PROFILES[currentScaleId] || SCALE_SPEED_PROFILES[8];
-    const cruiseSpeed = profile.cruise * speedMultiplier;
-    const boostSpeed = profile.boost * speedMultiplier;
+    const cruiseSpeed = profile.cruise * speedMultiplier * rigScale;
+    // The normal chart drive uses sqrt(scale). Applied to a tiny arrival rig
+    // that used to skip an entire belt and leave the chase camera far behind.
+    const boostSpeed = profile.boost * speedMultiplier * (arrivalFlight ? rigScale : Math.sqrt(rigScale));
     const dampingRate = profile.damping;
 
     // 1. 姿态与航向积分（鼠标微调 + A/D 偏航与协调压坡滚转）
     const turnDir = (keys.left ? 1 : 0) - (keys.right ? 1 : 0);
+    const steering = turnDir || lookDeltaX || lookDeltaY || keys.up || keys.down || keys.boost;
+    steeringPause = steering ? .72 : Math.max(0, steeringPause-safeDt);
     const targetYawRate = turnDir * 1.45;
     yawRate += (targetYawRate - yawRate) * (1 - Math.exp(-8.5 * safeDt));
     yaw += yawRate * safeDt - lookDeltaX * 0.0032;
@@ -343,6 +379,29 @@ export function createAtlasFreeFlight(options = {}) {
 
     // 2. 局部坐标基与 6-DoF 推力积分
     _forward.set(0, 0, -1).applyQuaternion(quaternion).normalize();
+    // Transport the heading around the local horizon on a shallow W pass.
+    // Retain the pilot's altitude and let a deliberate climb escape the arc.
+    if (arrivalFlight && context?.skimBody && !steeringPause && keys.forward && !keys.backward) {
+      const globe = context.bodies?.find(b=>b.id===context.skimBody);
+      if (globe) {
+        const r = _skimNormal.subVectors(position,globe.position).length();
+        if (r>0 && r<globe.radius*2.25) {
+          _skimNormal.divideScalar(r);
+          const slope = _forward.dot(_skimNormal);
+          if (slope>-.58 && slope<.26) {
+            const tangent = _skimForward.copy(_forward).addScaledVector(_skimNormal,-slope).normalize();
+            const clearance = globe.landable ? 1.085 : 1.46;
+            const descent = clamp((clearance-r/globe.radius)*.68,-.23,.14);
+            const lead = Math.min(.105,.23*speed/r);
+            tangent.addScaledVector(_skimNormal,descent-lead).normalize();
+            _forward.lerp(tangent,1-Math.exp(-safeDt*4.2)).normalize();
+            yaw = Math.atan2(-_forward.x,-_forward.z);
+            pitch = Math.asin(clamp(_forward.y,-1,1));
+            syncOrientationFromAngles();
+          }
+        }
+      }
+    }
     _right.set(1, 0, 0).applyQuaternion(quaternion).normalize();
     _up.set(0, 1, 0).applyQuaternion(quaternion).normalize();
 
@@ -370,7 +429,7 @@ export function createAtlasFreeFlight(options = {}) {
 
     // 空间阻尼（无输入时更快平稳收束，加速中保持推力惯性）
     const hasInput = thrustFwd !== 0 || thrustVert !== 0;
-    const effDamping = hasInput ? dampingRate * 0.45 : dampingRate;
+    const effDamping = hasInput ? dampingRate * 0.45 : (arrivalFlight ? 1.2 : dampingRate);
     velocity.multiplyScalar(Math.exp(-effDamping * safeDt));
 
     const currentLen = velocity.length();
@@ -454,7 +513,9 @@ export function createAtlasFreeFlight(options = {}) {
     if (hasApproachCandidate) {
       const ratio = approachCandidateBuf.altitudeRatio;
       entryProgress = clamp((2.6 - ratio) / (2.6 - 0.48), 0, 1);
-      if (ratio < 0.48 || entryRequested) {
+      // A post-warp skim can touch the thermal shield for several seconds.
+      // Keep the helm until the pilot explicitly requests entry with L.
+      if ((!arrivalFlight && ratio < .48) || entryRequested) {
         shouldTriggerLanding = true;
         entryProgress = 1.0;
         altitudeHint = `大气再入 · ${approachCandidateBuf.name}`;
@@ -479,9 +540,17 @@ export function createAtlasFreeFlight(options = {}) {
 
     // 5. 平滑追尾相机步进（确保独立调用 computeCameraPose 时也与当前状态同步）
     const speedRatio = clamp(speed / Math.max(boostSpeed, 1e-4), 0, 1);
-    const targetFov = 52 + (68 - 52) * speedRatio;
-    const dynDist = chaseDistance * (1.0 + boost * 0.22 + speedRatio * 0.10);
-    const dynHeight = chaseHeight * (1.0 + boost * 0.10);
+    const targetFov = arrivalFlight
+      ? 51 + 9*clamp(speed/Math.max(cruiseSpeed,1e-4),0,1) + 8*boost
+      : 52 + (68 - 52) * speedRatio;
+    if (arrivalFlight) {
+      const distance = hasNearestBody ? nearestBodyBuf.distToSurface + nearestBodyBuf.radius : Infinity;
+      const targetScale = Math.min(1, .013 * Math.min(distance, position.length()));
+      rigScale += (Math.max(.012,targetScale)-rigScale)*(1-Math.exp(-safeDt*2.5));
+      cameraBank *= Math.exp(-safeDt*3.8);
+    }
+    const dynDist = chaseDistance * rigScale * (1.0 + boost * 0.22 + speedRatio * 0.10);
+    const dynHeight = chaseHeight * rigScale * (1.0 + boost * 0.10);
 
     _camGoalPos
       .copy(position)
@@ -489,7 +558,7 @@ export function createAtlasFreeFlight(options = {}) {
       .addScaledVector(_up, dynHeight);
     _camGoalLook
       .copy(position)
-      .addScaledVector(_forward, lookAheadDist * (1.0 + speedRatio * 0.35));
+      .addScaledVector(_forward, lookAheadDist * rigScale * (1.0 + speedRatio * 0.35));
 
     if (!cameraInitialized) {
       camCurrentPos.copy(_camGoalPos);
@@ -536,7 +605,7 @@ export function createAtlasFreeFlight(options = {}) {
 
     posTarget.copy(camCurrentPos);
     lookTarget.copy(camCurrentLook);
-    const fov = clamp(camCurrentFov, 52, 68);
+    const fov = clamp(camCurrentFov, arrivalFlight ? 34 : 52, 68);
     if (outFov && typeof outFov === 'object') {
       outFov.value = fov;
     }
@@ -548,6 +617,7 @@ export function createAtlasFreeFlight(options = {}) {
     activate,
     deactivate,
     setKey,
+    followAnchor,
     addLookDelta,
     clearInputs,
     requestEntry,

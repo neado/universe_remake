@@ -34,6 +34,7 @@ const kepIceWorker = buildSync({
 const bundledJs = buildSync({
   define: { __KEP_NATIVE_ICE_WORKER__: JSON.stringify(kepIceWorker) },
   entryPoints: [resolve(root, 'src/explore/explore-app.js')],
+  loader: { '.webp': 'dataurl' },
   bundle: true,
   minify: true,
   format: 'iife',

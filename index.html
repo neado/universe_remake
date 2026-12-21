@@ -38,25 +38,28 @@
           <button type="button" data-view="orbit" aria-pressed="false">轨道</button>
         </div>
         <div class="topbar-tools">
-          <button class="sound-toggle" id="cruiser-tour-btn" type="button" data-action="cruiser-tour" aria-pressed="false" title="召唤 ELYSANTHEM 星舰在当前宇宙尺度环游伴飞">星舰环游</button>
-        <button class="sound-toggle" id="free-flight-btn" type="button" data-action="free-flight" aria-pressed="false" title="亲自驾驶 ELYSANTHEM 星舰自由飞行，飞近行星可连续扎入大气层着陆">自由驾驶</button>
+          <button class="sound-toggle" id="free-flight-btn" type="button" data-action="free-flight" aria-pressed="false" title="亲自驾驶 ELYSANTHEM 星舰自由飞行，飞近行星可连续扎入大气层着陆">自由驾驶</button>
           <button class="sound-toggle warp-trigger-btn" id="atlas-warp-btn" type="button" data-action="toggle-warp-menu" aria-expanded="false" aria-controls="atlas-warp-popover" title="系内跃迁至天体近轨 / 系外超空间跃迁 (G)">⚡ 跃迁 ▾</button>
           <button class="sound-toggle wonder-trigger-btn" id="wonder-codex-btn" type="button" data-action="toggle-wonders" aria-expanded="false" aria-controls="wonder-codex-panel" title="宇宙奇观探索图鉴、明信片册与星舰改装 (J)">✦ 奇观 0/30</button>
-          <a id="entry-explore-link" class="entry-link" href="./explore/atlas-explore.html" title="打开深空探索独立模块">深空探索</a>
-          <a class="entry-link entry-link--combat" href="./combat/atlas-combat.html" title="打开星际战斗独立模块">星际战斗</a>
           <button class="icon-btn scale-drawer-btn" id="scale-drawer-btn" type="button" data-action="toggle-scales" aria-expanded="false" aria-label="展开宇宙尺度栏">尺度</button>
-          <button class="sound-toggle" type="button" data-action="sound" aria-pressed="false">声音 · 关</button>
-          <button class="sound-toggle" id="gpu-switch-btn" type="button" title="查看当前渲染显卡并切换 GPU 模式">显卡</button>
-          <button class="icon-btn" type="button" data-action="help" aria-label="快捷键说明 (H)" title="快捷键 (H)">?</button>
-          <button class="icon-btn" type="button" data-action="settings" aria-label="系统设置与暂停 (Esc)" title="设置 / 暂停 (Esc)">⚙</button>
         </div>
       </div>
       <div class="voyage-tools">
-        <button type="button" id="chase-open" title="进入追光航线，拍摄天体奇景">追光</button>
-        <button type="button" id="voyage-open" title="搜索天体、自动巡游、摄影 ( / )" aria-haspopup="dialog">导航</button>
+        <a id="entry-explore-link" class="entry-link" href="./explore/atlas-explore.html" title="从母港驾驶星舰出发">深空启航</a>
+        <button type="button" id="voyage-open" title="搜索天体、自动巡游、摄影 (M)" aria-haspopup="dialog">星图</button>
+        <button type="button" id="atlas-menu-btn" popovertarget="atlas-menu">更多</button>
         <button class="icon-btn hud-hide-btn" id="hud-hide-btn" type="button" data-action="toggle-hud" aria-pressed="false" aria-label="隐藏界面 (U)" title="隐藏界面 (U)">隐藏</button>
       </div>
     </header>
+    <div id="atlas-menu" popover aria-label="航行与设置">
+      <button class="sound-toggle" id="cruiser-tour-btn" type="button" data-action="cruiser-tour" aria-pressed="false" title="召唤 ELYSANTHEM 星舰在当前宇宙尺度环游伴飞">星舰环游</button>
+      <button type="button" id="chase-open" title="进入追光航线，拍摄天体奇景">追光</button>
+      <a class="entry-link entry-link--combat" href="./combat/atlas-combat.html" title="打开星际战斗独立模块">星际战斗</a>
+      <button class="sound-toggle" type="button" data-action="sound" aria-pressed="false">声音 · 关</button>
+      <button class="sound-toggle" id="gpu-switch-btn" type="button" title="查看当前渲染显卡并切换 GPU 模式">显卡</button>
+      <button class="icon-btn" type="button" data-action="help" aria-label="快捷键说明 (H)" title="快捷键 (H)">快捷键</button>
+      <button class="icon-btn" type="button" data-action="settings" aria-label="系统设置与暂停 (Esc)" title="设置 / 暂停 (Esc)">设置</button>
+    </div>
 
     <nav class="scale-ladder" aria-label="宇宙尺度导航">
       <button class="ladder-tool" type="button" data-action="gravity" aria-pressed="false">引力波科学视图</button>
@@ -71,6 +74,10 @@
       <button type="button" data-scale="6" aria-pressed="false"><b>06</b><span>太阳邻域</span></button>
       <button type="button" data-scale="7" aria-pressed="false"><b>07</b><span>恒星系</span></button>
       <div class="scale-branches" id="star-system-branches" role="group" aria-label="恒星系分支" hidden>
+        <select id="flight-systems" aria-label="深空探索星域" title="选择星域并跃迁">
+          <option value="" disabled>深空探索</option>
+        </select>
+        <button type="button" id="homeport-ring" title="跃迁到帝国核心的生态母港巨环"><b>◎</b><span>母港巨环</span></button>
         <button type="button" data-system-branch="sol" aria-pressed="false"><b>Sol</b><span>太阳系</span></button>
         <button type="button" data-system-branch="alpha-centauri" aria-pressed="false"><b>α Cen</b><span>半人马座</span></button>
         <button type="button" data-system-branch="trappist-1" aria-pressed="false"><b>T-1</b><span>TRAPPIST-1</span></button>
@@ -273,6 +280,13 @@
       <p class="warp-popover-hint" id="atlas-warp-hint">选择本星系内任意恒星、行星或卫星，以三段式流光直抵超级巨无霸第一视角。</p>
       <div class="warp-target-list" id="atlas-warp-list" role="list"></div>
     </section>
+    <button id="flyby-helm" type="button" hidden title="按 Esc 或方向键接管星舰">接管驾驶</button>
+    <button id="arrival-helm" type="button" hidden>W　接管星舰</button>
+    <div id="arrival-flight" hidden>
+      <button type="button" data-action="free-flight">Esc　返回星图</button>
+      <select id="flight-lens" aria-label="星舰电影机位" title="电影机位 · Shift+C 切换" hidden></select>
+      <button type="button" id="arrival-thrust" title="按住 W 或此处推进，拖动画面转向">按住推进</button>
+    </div>
     <aside class="atlas-warp-banner" id="atlas-warp-banner" hidden aria-label="跃迁航程">
       <svg class="warp-bearing" viewBox="0 0 36 36" aria-hidden="true">
         <path d="M16 3C1 8 1 26 13 31C5 24 5 11 16 3Z"/>
@@ -492,6 +506,7 @@
             <h3>全局与宇宙观星</h3>
             <ul>
               <li><kbd>1–4</kbd> 切换银河 / 太阳系 / 地表 / 轨道</li>
+              <li><kbd>M</kbd> 打开星图，搜索天体与航线</li>
               <li><kbd>双击天体</kbd> 系内跃迁直抵超级巨无霸第一视角</li>
               <li><kbd>G</kbd> 打开系内 / 系外超空间跃迁导航</li>
               <li><kbd>J</kbd> 打开宇宙奇观图鉴与星舰改装</li>
