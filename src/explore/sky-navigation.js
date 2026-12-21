@@ -116,6 +116,39 @@ export function releaseDormantHomeportAurora(scene) {
   scene.skyLayer = null;
 }
 
+// Exact flight-only hold time for Vela's already-existing foreground debris.
+const heldVelaMoonDebris = new WeakMap();
+function skyLayerElapsed(scene, layer, live) {
+  if (scene.currentSystemId !== 'vela-pulsar' ||
+      layer?.item?.spec?.id !== 'vela-moon' ||
+      skyFamily(layer.item.spec) !== 'debris') return live;
+  const dive = scene.wonderDive;
+  const candidate = scene.nativeObservationHold;
+  const hold = dive?.active && dive.bodyId === 'vela-moon' && dive.systemId === 'vela-pulsar' &&
+    dive.mode === 'body:vela-moon' && scene.warpState === 'idle' &&
+    candidate?.dive === dive && Number.isFinite(candidate?.elapsed) ? candidate : null;
+  let state = heldVelaMoonDebris.get(layer);
+  if (hold) {
+    if (!state) {
+      state = { offset: 0, hold: null, phase: 0 };
+      heldVelaMoonDebris.set(layer, state);
+    }
+    if (state.hold !== hold) {
+      // No moving frame separates two holds created between consecutive draws.
+      if (!state.hold) state.phase = hold.elapsed - state.offset;
+      state.hold = hold;
+    }
+    return state.phase;
+  }
+  if (!state) return live;
+  if (state.hold) {
+    // The first resumed frame is continuous. Keep advancing from there.
+    state.offset = live - state.phase;
+    state.hold = null;
+  }
+  return live - state.offset;
+}
+
 // Only one near volume is resident. Ordinary flight, orbit shots and the
 // showcase all resolve the same effect even if a survey was never started.
 export function updateSkyLayer(scene, star, enabled) {
@@ -154,7 +187,7 @@ export function updateSkyLayer(scene, star, enabled) {
     scene.skyLayer.root.visible = true;
   }
   if(scene.skyPass && scene.skyLayer) scene.skyLayer.root.quaternion.copy(scene.skyPass.frame);
-  scene.skyLayer?.update(scene.clock.elapsedTime, (scene.skyPass?.burst??0)*.52);
+  scene.skyLayer?.update(skyLayerElapsed(scene,scene.skyLayer,scene.clock.elapsedTime), (scene.skyPass?.burst??0)*.52);
 }
 
 export function passCue(scene) {
