@@ -1,3 +1,4 @@
+import {cometFlight as redCometFlight} from '../celestial-observers/bet-comet/camera.mjs';
 import {arrival as arrakisCometArrival} from '../celestial-observers/arr-comet/camera.mjs';
 import {stormSurvey} from '../celestial-observers/arr-gas/trajectory.mjs';
 import {flyby as velaCapFlyby} from '../celestial-observers/vela-icegiant/geometry.mjs';
@@ -624,6 +625,7 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
   if(spec?.id==='vela-lava'&&ctx.systemId==='vela-pulsar'&&ctx.THREE){const m=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(m)return riftPass(ctx.THREE,m,spec.radius,uRaw)}
   if(ctx.systemId==='arrakis-dune' && spec?.id==='arr-desert'){const pose=canyonPass(spec,uRaw,ctx); if(pose)return pose;}
   if (ctx.systemId === 'ancient-gate' && spec?.id === 'ori-comet') return orionCometFlight(spec,uRaw,ctx);
+  if (ctx.systemId === 'betelgeuse-supergiant' && spec?.id === 'bet-comet') { const pose = redCometFlight(spec,uRaw,ctx); if (pose) return pose; }
   if (ctx.systemId === 'ancient-gate' && spec?.id === 'ori-moon') {
     const pass=basinPass(spec,uRaw,ctx); if(pass)return pass;
   }

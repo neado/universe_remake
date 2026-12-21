@@ -1,3 +1,4 @@
+import {drawHeldStriae} from '../celestial-observers/bet-comet/hold.mjs';
 import {drawHeldArrGas,replacesAutomaticSky as arrGasSurveyActive} from '../celestial-observers/arr-gas/native.mjs';
 import {active as velaCapsActive,hold as holdVelaCaps} from '../celestial-observers/vela-icegiant/native.mjs';
 import {replacesAutomaticSky as orionStormIsActive} from '../celestial-observers/ori-icegiant/native.mjs';
@@ -9130,7 +9131,7 @@ export class ExploreScene {
   }
 
   update(input = {}) {
-    if (this._webglContextLost || holdVelaCaps(this) || drawHeldCloudFrame(this) || drawHeldPackFrame(this) || drawHeldVela(this) || drawHeldArcFrame(this) || drawHeldArrGas(this) || drawHeldWakeFrame(this) || drawHeldCometFrame(this) || drawHeldArrMoonFrame(this) || renderHeldVela(this)) return;
+    if (this._webglContextLost || drawHeldStriae(this) || holdVelaCaps(this) || drawHeldCloudFrame(this) || drawHeldPackFrame(this) || drawHeldVela(this) || drawHeldArcFrame(this) || drawHeldArrGas(this) || drawHeldWakeFrame(this) || drawHeldCometFrame(this) || drawHeldArrMoonFrame(this) || renderHeldVela(this)) return;
     if (this.skyPass && (!this.canSteerShip() || this.lockedWonderId !== this.skyPass.id ||
       this.flightController.autopilot.active || !['chase','bridge'].includes(this.cameraMode))) endPass(this);
     const rawDt = this.clock.getDelta();

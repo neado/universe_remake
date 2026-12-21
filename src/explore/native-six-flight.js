@@ -1,3 +1,4 @@
+import {createNativeEffect as redStriae} from '../celestial-observers/bet-comet/native.mjs';
 import {createNativeEffect as arrakisFan} from '../celestial-observers/arr-comet/native.mjs';
 import {createNativeEffect as arrGasWind} from '../celestial-observers/arr-gas/native.mjs';
 import {createNativeEffect as velaBanks} from '../celestial-observers/vela-icegiant/native.mjs';
@@ -29,6 +30,7 @@ import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-m
 
 import {createNativeEffect as rift} from '../celestial-observers/vela-lava/native.mjs';
 const targets = new Map([
+  ['bet-comet',['betelgeuse-supergiant',redStriae,'红冕彗星尘纹粒径分选',null,{defaultOnEntry:true}]],
   ['arr-comet',['arrakis-dune',arrakisFan,'断弧尘锋时相',null,{defaultOnEntry:true}]],
   ['arr-gas',['arrakis-dune',arrGasWind,'风暴细丝差速平流',null,{defaultOnEntry:true}]],
   ['vela-lava',['vela-pulsar',rift,'裂壳回凝对照',null,{defaultOnEntry:true}]],
