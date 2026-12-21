@@ -7,6 +7,7 @@ import {basinPass} from '../celestial-observers/ori-moon/navigation.mjs';
 import {cometFlight as orionCometFlight} from '../celestial-observers/ori-comet/camera.mjs';
 import {fractureTrack} from '../celestial-observers/ori-ice/trajectory.mjs';
 import { sampleOceanicaPose } from '../celestial-observers/kep-gas-moon/native.mjs';
+import { flightPose as sampleKeplerFragments } from '../celestial-observers/kep-belt/native.mjs';
 import {exact as isDarkDeposit, pose as darkDepositPose} from '../celestial-observers/dys-ice/model.js';
 import {exact as isCryoVeil, pose as cryoVeilPose, PARENT as CRYO_VEIL_PARENT} from '../celestial-observers/dys-gas-moon/model.js';
 import { exact as isDustFan, pose as sampleDustFan } from '../celestial-observers/dys-belt/model.js';
@@ -623,6 +624,10 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
   if(spec?.id==='arr-comet' && ctx.systemId==='arrakis-dune'){const pose=arrakisCometArrival(spec,uRaw,ctx);if(pose)return pose;}
   if(spec?.id==='vela-lava'&&ctx.systemId==='vela-pulsar'&&ctx.THREE){const m=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(m)return riftPass(ctx.THREE,m,spec.radius,uRaw)}
   if(ctx.systemId==='arrakis-dune' && spec?.id==='arr-desert'){const pose=canyonPass(spec,uRaw,ctx); if(pose)return pose;}
+  if (ctx.systemId === 'kepler-oceanica' && spec?.id === 'kep-belt') {
+    const pose = sampleKeplerFragments(spec, uRaw, ctx);
+    if (pose) return pose;
+  }
   if (ctx.systemId === 'ancient-gate' && spec?.id === 'ori-comet') return orionCometFlight(spec,uRaw,ctx);
   if (ctx.systemId === 'ancient-gate' && spec?.id === 'ori-moon') {
     const pass=basinPass(spec,uRaw,ctx); if(pass)return pass;

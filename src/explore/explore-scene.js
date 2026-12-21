@@ -134,6 +134,7 @@ import { attachDustFan } from '../celestial-observers/dys-belt/art.js';
 import { attachTwinTransit } from '../celestial-observers/bin-belt/art.js';
 import { attachOuterShape } from '../celestial-observers/bh-outer-belt/art.js';
 import { attachBeltSurvey } from '../celestial-observers/imp-belt/art.js';
+import { attachFamily as attachKeplerFragments } from '../celestial-observers/kep-belt/native.mjs';
 import { exact as isAshIsland, META as ASH_ISLAND_META, TAG as ASH_ISLAND_TAG } from '../celestial-observers/bin-lava/model.js';
 import { buildAshIsland } from '../celestial-observers/bin-lava/globe.js';
 import { exact as isHephaistos } from '../celestial-observers/imp-inner-lava/model.js';
@@ -3903,6 +3904,10 @@ export class ExploreScene {
       } else if (w.isAsteroidBelt) {
         mesh = this.#buildAsteroidBelt(w);
         this.systemGroup.add(mesh);
+        if (spec.id === 'kepler-oceanica' && w.id === 'kep-belt') {
+          const field = attachKeplerFragments(spec.id, w, mesh);
+          if (field) this.planetAtmoDisposables.push(field);
+        }
       } else if (w.isComet) {
         mesh = this.#buildComet(w, starPos);
         this.systemGroup.add(mesh);
