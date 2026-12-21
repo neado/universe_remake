@@ -619,7 +619,13 @@ export function getBodyShowcaseMeta(spec) {
  * @param {object} ctx 上下文 { wonders, starPos, systemId, THREE }
  */
 import {riftPass} from '../celestial-observers/vela-lava/flight.mjs';
+import {riftPass as velaMoonRiftPass} from '../celestial-observers/vela-moon/flight.mjs';
 export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
+  if (spec?.id === 'vela-moon' && ctx.systemId === 'vela-pulsar') {
+    const live = ctx.wonders?.find(w => w.id === spec.id);
+    const pose = live?.mesh && velaMoonRiftPass({...spec, mesh:live.mesh},uRaw,ctx);
+    if (pose) return pose;
+  }
   if(spec?.id==='arr-comet' && ctx.systemId==='arrakis-dune'){const pose=arrakisCometArrival(spec,uRaw,ctx);if(pose)return pose;}
   if(spec?.id==='vela-lava'&&ctx.systemId==='vela-pulsar'&&ctx.THREE){const m=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(m)return riftPass(ctx.THREE,m,spec.radius,uRaw)}
   if(ctx.systemId==='arrakis-dune' && spec?.id==='arr-desert'){const pose=canyonPass(spec,uRaw,ctx); if(pose)return pose;}

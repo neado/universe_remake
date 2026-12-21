@@ -28,7 +28,9 @@ import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-ca
 import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
 
 import {createNativeEffect as rift} from '../celestial-observers/vela-lava/native.mjs';
+import {createNativeEffect as velaFrost} from '../celestial-observers/vela-moon/native.mjs';
 const targets = new Map([
+  ['vela-moon', ['vela-pulsar', velaFrost, '辐照霜裂 · 霜盐微光', null, {defaultOnEntry:true}]],
   ['arr-comet',['arrakis-dune',arrakisFan,'断弧尘锋时相',null,{defaultOnEntry:true}]],
   ['arr-gas',['arrakis-dune',arrGasWind,'风暴细丝差速平流',null,{defaultOnEntry:true}]],
   ['vela-lava',['vela-pulsar',rift,'裂壳回凝对照',null,{defaultOnEntry:true}]],
