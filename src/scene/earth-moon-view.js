@@ -207,6 +207,11 @@ vec3 earthSky(vec3 col,vec3 v,float B,float C,float endRay,bool hit,vec2 groundP
       vec4 deck=cloudOver(ice,bank);
       clouds=cloudOver(clouds,deck*orbitalWeight);
     }
+    // Keep the 12 -> 6 km descent readable by easing optical depth with the
+    // camera altitude. The curve is continuous, so lower cloud banks reveal
+    // more terrain without a hard-loaded shell or a white exposure jump.
+    float descentCloudWeight=mix(.80,.98,smoothstep(5000.,15000.,h));
+    clouds*=descentCloudWeight;
     if(uEarthObservation==2) {
       isolated=clouds.a;
       if (!hit && isolated==0.) return col;
@@ -221,7 +226,8 @@ vec3 earthSky(vec3 col,vec3 v,float B,float C,float endRay,bool hit,vec2 groundP
       // sun-facing lobes a warm edge, keeping the shaded cores distinct.
       vec3 milk=mix(vec3(.48,.614,.782),vec3(.75,.84,.929),smoothstep(.58,.88,value));
       milk=mix(milk,vec3(.975,.974,.953),smoothstep(.86,.986,value));
-      float weight=clear*.54*(1.-synoptic)*(1.-upperAir*.62);
+      float descentMilk=mix(.76,1.,smoothstep(5200.,14000.,h));
+      float weight=clear*.54*descentMilk*(1.-synoptic)*(1.-upperAir*.62);
       clouds.rgb=mix(lit,milk,weight)*clouds.a;
     }
     if(night>0. && clouds.a>.001) {

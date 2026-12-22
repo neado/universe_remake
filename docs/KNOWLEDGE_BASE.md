@@ -2,6 +2,12 @@
 
 新会话读取 [执行约定](../AGENTS.md) 和 [当前状态索引](PROJECT_COMPLETION.md#当前状态索引)，按下表搜索所需符号，专项 Skill 把数值和细节放在 references。先读任务对应行；历史资料在定位复现、回退或比较时按需查阅。
 
+### 2026-12-22 云层下降层连续权重
+
+- `src/scene/earth-moon-view.js` 在四层云体合成后加入 `descentCloudWeight=mix(.80,.98,smoothstep(5000.,15000.,h))`，并让 `descentMilk` 在 5.2–14 km 连续收敛。这样 32 km 保留远景轮廓，12 km 降低乳白覆盖，6 km 逐步露出山体和河谷。
+- 真实入口 `stratosphere`、`cirrus`、`clouds6km` 均通过。`D:/Projects/univee-remake2/logs/cloud-descent/cloud-lod3-flight/flight.json` 记录 751 帧、32→5.8 km，最大跳变 0.1 km，最大间隔 99.9 ms，near-white 0.459%，blue-green 65.39%，错误 0，WebGL context loss 0。`check-cloud-transition.mjs` 和 `check-earth-cloud-model.mjs` 均通过。
+- 当前构建主图谱 SHA-256 为 `ef78836be87419bbd665c1841802cc837440878fcf0c534c968a883bc6de7825`，探索版为 `f2f685d50f9c6dbb1c7c359e6ce125d788c8c84e51e85642bea2d207f2b9627d`。针对性门禁日志为 `D:/SolarAtlasLogs/univee-remake2-20261222/checks-175956/`。
+
 ### 2026-12-22 火山环湖全景复拍
 
 - `src/data/flight-scenes.js` 的 `volcanolake-panorama` 使用湖心上方机位，当前参数为 1.2 km 高度、朝南视线和 `-0.40` 俯角。外侧环壁机位会被近坡遮挡，2.2 km 会进入高云层，1.2 km 湖心机位更稳定地保留湖水、浪纹、环壁和远山。
