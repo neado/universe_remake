@@ -2,7 +2,7 @@
   "version": 1,
   "scope": "fixed-natural-v1",
   "snapshot": "2026-12-16T05:51:25.550Z",
-  "state_note": "local_verified 不代表代码已合入。active_external 由协调员交接；不得重复领取。",
+  "state_note": "local_verified 不代表代码已合入。active_external 由协调员交接；不得重复领取。 2026-12-22 所有者直接签收：本轮18项停止自动领单；7项源码已合入（integrated，所有者放行，不代表原生验收），11项未确认源码合入（blocked，所有者签收并延期复核）。旧技术证据未改，详见 OWNER_ACCEPTANCE_2026-12-22.md。",
   "targets": [
     {
       "id": "sol-star",
@@ -1978,10 +1978,18 @@
       "id": "bin-comet",
       "lane": "extreme",
       "system": "cygnus-binary",
-      "state": "open",
+      "state": "integrated",
       "routes": [
         "deep-approach:bin-comet"
-      ]
+      ],
+      "note": "所有者直接签收；源码已合入，尚缺同冻结原生/画质/性能复核，非技术验收通过。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "ori-star",
@@ -2047,10 +2055,18 @@
       "id": "ori-gas",
       "lane": "fictional-zones",
       "system": "ancient-gate",
-      "state": "open",
+      "state": "integrated",
       "routes": [
         "deep-approach:ori-gas"
-      ]
+      ],
+      "note": "所有者直接签收；源码已合入，尚缺同冻结原生/画质/性能复核，非技术验收通过。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "ori-icegiant",
@@ -2104,19 +2120,35 @@
       "id": "arr-desert",
       "lane": "nearby",
       "system": "arrakis-dune",
-      "state": "open",
+      "state": "integrated",
       "routes": [
         "deep-approach:arr-desert"
-      ]
+      ],
+      "note": "所有者直接签收；源码已合入，尚缺同冻结原生/画质/性能复核，非技术验收通过。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "arr-moon",
       "lane": "nearby",
       "system": "arrakis-dune",
-      "state": "open",
+      "state": "integrated",
       "routes": [
         "deep-approach:arr-moon"
-      ]
+      ],
+      "note": "所有者直接签收；源码已合入，尚缺同冻结原生/画质/性能复核，非技术验收通过。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "arr-belt",
@@ -2134,10 +2166,18 @@
       "id": "arr-toxic",
       "lane": "nearby",
       "system": "arrakis-dune",
-      "state": "open",
+      "state": "blocked",
       "routes": [
         "deep-approach:arr-toxic"
-      ]
+      ],
+      "note": "所有者直接签收并延期，不再自动领单；本轮未确认正式候选源码合入或完成技术验收。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "not_confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "arr-gas",
@@ -2155,10 +2195,18 @@
       "id": "arr-ice",
       "lane": "nearby",
       "system": "arrakis-dune",
-      "state": "open",
+      "state": "blocked",
       "routes": [
         "deep-approach:arr-ice"
-      ]
+      ],
+      "note": "所有者直接签收并延期，不再自动领单；本轮未确认正式候选源码合入或完成技术验收。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "not_confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "arr-comet",
@@ -2200,19 +2248,35 @@
       "id": "vela-toxic",
       "lane": "extreme",
       "system": "vela-pulsar",
-      "state": "open",
+      "state": "integrated",
       "routes": [
         "deep-approach:vela-toxic"
-      ]
+      ],
+      "note": "所有者直接签收；源码已合入，尚缺同冻结原生/画质/性能复核，非技术验收通过。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "vela-moon",
       "lane": "extreme",
       "system": "vela-pulsar",
-      "state": "open",
+      "state": "blocked",
       "routes": [
         "deep-approach:vela-moon"
-      ]
+      ],
+      "note": "所有者直接签收并延期，不再自动领单；本轮未确认正式候选源码合入或完成技术验收。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "not_confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "vela-icegiant",
@@ -2230,10 +2294,18 @@
       "id": "vela-ice",
       "lane": "extreme",
       "system": "vela-pulsar",
-      "state": "open",
+      "state": "blocked",
       "routes": [
         "deep-approach:vela-ice"
-      ]
+      ],
+      "note": "所有者直接签收并延期，不再自动领单；本轮未确认正式候选源码合入或完成技术验收。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "not_confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "vela-comet",
@@ -2263,10 +2335,18 @@
       "id": "bet-hotjup",
       "lane": "heat-light",
       "system": "betelgeuse-supergiant",
-      "state": "open",
+      "state": "integrated",
       "routes": [
         "deep-approach:bet-hotjup"
-      ]
+      ],
+      "note": "所有者直接签收；源码已合入，尚缺同冻结原生/画质/性能复核，非技术验收通过。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "bet-carbon",
@@ -2284,37 +2364,69 @@
       "id": "bet-belt",
       "lane": "heat-light",
       "system": "betelgeuse-supergiant",
-      "state": "open",
+      "state": "blocked",
       "routes": [
         "deep-approach:bet-belt"
-      ]
+      ],
+      "note": "所有者直接签收并延期，不再自动领单；本轮未确认正式候选源码合入或完成技术验收。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "not_confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "bet-icegiant",
       "lane": "heat-light",
       "system": "betelgeuse-supergiant",
-      "state": "open",
+      "state": "blocked",
       "routes": [
         "deep-approach:bet-icegiant"
-      ]
+      ],
+      "note": "所有者直接签收并延期，不再自动领单；本轮未确认正式候选源码合入或完成技术验收。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "not_confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "bet-comet",
       "lane": "heat-light",
       "system": "betelgeuse-supergiant",
-      "state": "open",
+      "state": "blocked",
       "routes": [
         "deep-approach:bet-comet"
-      ]
+      ],
+      "note": "所有者直接签收并延期，不再自动领单；本轮未确认正式候选源码合入或完成技术验收。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "not_confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "tr1-comet",
       "lane": "nearby",
       "system": "trappist-seven",
-      "state": "open",
+      "state": "blocked",
       "routes": [
         "deep-approach:tr1-comet"
-      ]
+      ],
+      "note": "所有者直接签收并延期，不再自动领单；本轮未确认正式候选源码合入或完成技术验收。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "not_confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "kep-star",
@@ -2332,10 +2444,18 @@
       "id": "kep-lava",
       "lane": "heat-light",
       "system": "kepler-oceanica",
-      "state": "open",
+      "state": "integrated",
       "routes": [
         "deep-approach:kep-lava"
-      ]
+      ],
+      "note": "所有者直接签收；源码已合入，尚缺同冻结原生/画质/性能复核，非技术验收通过。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "kep-22b",
@@ -2353,28 +2473,52 @@
       "id": "kep-desert",
       "lane": "heat-light",
       "system": "kepler-oceanica",
-      "state": "open",
+      "state": "blocked",
       "routes": [
         "deep-approach:kep-desert"
-      ]
+      ],
+      "note": "所有者直接签收并延期，不再自动领单；本轮未确认正式候选源码合入或完成技术验收。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "not_confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "kep-belt",
       "lane": "heat-light",
       "system": "kepler-oceanica",
-      "state": "open",
+      "state": "blocked",
       "routes": [
         "deep-approach:kep-belt"
-      ]
+      ],
+      "note": "所有者直接签收并延期，不再自动领单；本轮未确认正式候选源码合入或完成技术验收。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "not_confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "kep-gas",
       "lane": "heat-light",
       "system": "kepler-oceanica",
-      "state": "open",
+      "state": "blocked",
       "routes": [
         "deep-approach:kep-gas"
-      ]
+      ],
+      "note": "所有者直接签收并延期，不再自动领单；本轮未确认正式候选源码合入或完成技术验收。",
+      "owner_acceptance": {
+        "decision": "owner_direct_signoff",
+        "date": "2026-12-22",
+        "technical_native": "not_certified",
+        "source_in_development": "not_confirmed",
+        "review_file": "coordination/OWNER_ACCEPTANCE_2026-12-22.md"
+      }
     },
     {
       "id": "kep-gas-moon",
