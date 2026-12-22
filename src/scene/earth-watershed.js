@@ -200,9 +200,16 @@ vec3 alpineLake(vec2 p,vec3 v,float depth,float t){
   // Keep the volcanic lake's wind streaks readable from the panorama camera.
   // The boost is local to the lake basin so ordinary watershed lakes keep
   // their quieter surface response.
-  float volcanicWater=1.-smoothstep(980.,1600.,length(p-vec2(9200.,-5000.)));
-  float waterFocus=1.+.64*volcanicWater;
-  float crestLight=max(foam*.82*waterFocus,.12*ripple*waterFocus);
+  vec2 volcanicCenter=vec2(9200.,-5000.);
+  float volcanicDistance=length(p-volcanicCenter);
+  float volcanicWater=1.-smoothstep(980.,1600.,volcanicDistance);
+  float volcanicGust=textureLod(rock,rot*(p-volcanicCenter)/vec2(96.,54.)+.17,0.).r;
+  // Keep the panorama readable without turning the whole basin into a white
+  // ring. Foam receives a restrained boost, while finer ripples follow a
+  // second wind field so their cadence stays irregular across the lake.
+  float foamFocus=1.+volcanicWater*(.08+.18*volcanicGust);
+  float rippleFocus=1.+volcanicWater*(.16+.32*volcanicGust);
+  float crestLight=max(foam*.82*foamFocus,.12*ripple*rippleFocus);
   return mix(reflected,vec3(.78,.94,.96),crestLight);
 }
 
@@ -286,8 +293,15 @@ vec3 alpineColor(vec2 p,vec3 v,float t,vec3 back) {
   float calderaRim=exp(-sq((length(p-vec2(9200.,-5000.))-2350.)/430.));
   vec3 rimTint=mix(vec3(.055,.075,.10),vec3(.58,.27,.095),calderaRim);
   color=mix(color,rimTint,volcanoArea*calderaRim*.42);
-  float ringTrace=exp(-sq((length(p-vec2(9200.,-5000.))-2350.)/112.));
-  float traceNoise=.5+.5*sin(length(p-vec2(9200.,-5000.))*.006+alt*.018);
+  vec2 volcanoCenter=vec2(9200.,-5000.);
+  vec2 volcanoOffset=p-volcanoCenter;
+  float volcanoRadius=length(volcanoOffset);
+  float volcanoAngle=atan(volcanoOffset.y,volcanoOffset.x);
+  float rimJitter=180.*(texture2D(rock,rot*volcanoOffset/vec2(800.,770.)).r-.5)
+    +75.*sin(volcanoAngle*5.+volcanoRadius/620.);
+  float ringError=volcanoRadius-(2350.+rimJitter);
+  float ringTrace=exp(-sq(ringError/140.));
+  float traceNoise=.5+.5*sin(volcanoRadius*.006+alt*.018+volcanoAngle*1.7);
   vec3 traceTint=mix(vec3(.14,.07,.045),vec3(.72,.30,.085),traceNoise);
   color=mix(color,traceTint,volcanoArea*ringTrace*.22);
   return mix(back,color,edge*(1.-smoothstep(19500.,41500.,h)));
