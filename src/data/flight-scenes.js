@@ -14,7 +14,7 @@ export const FLIGHT_SCENES = [
   {id:'canyon', label:'红砂岩峡谷', height:1450, x:-9000, north:4500, yaw:-1.05, pitch:-.14},
   {id:'volcanolake', label:'火山环湖', height:1950, x:9200, north:-5000, yaw:1.12, pitch:-.22},
   {id:'volcanolake-close', label:'火山环湖 · 湖面近景', height:120, x:9200, north:-5000, yaw:1.12, pitch:-.72},
-  {id:'volcanolake-panorama', label:'火山环湖 · 湖山全景', height:1200, x:9200, north:-5000, yaw:0, pitch:-.30},
+  {id:'volcanolake-panorama', label:'火山环湖 · 湖山全景', height:1200, x:9200, north:-5000, yaw:0, pitch:-.40},
   {id:'citynight', label:'湖畔城市 · 夜景', height:240, x:2256, north:5424, yaw:.28, pitch:-.16, night:true},
   {id:'garden', label:'花园基地', height:32, x:20, north:-78, yaw:.23, pitch:-.28},
   {id:'earth',label:'地球近轨',body:'earth'},
