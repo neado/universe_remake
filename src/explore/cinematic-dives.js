@@ -1,3 +1,4 @@
+import {frontPass} from '../celestial-observers/ori-gas/flight.mjs';
 import {arrival as arrakisCometArrival} from '../celestial-observers/arr-comet/camera.mjs';
 import {stormSurvey} from '../celestial-observers/arr-gas/trajectory.mjs';
 import {flyby as velaCapFlyby} from '../celestial-observers/vela-icegiant/geometry.mjs';
@@ -620,6 +621,7 @@ export function getBodyShowcaseMeta(spec) {
  */
 import {riftPass} from '../celestial-observers/vela-lava/flight.mjs';
 export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
+  if (ctx.systemId==='ancient-gate' && spec?.id==='ori-gas') {const p=frontPass(spec,uRaw,ctx);if(p)return p;}
   if(spec?.id==='arr-comet' && ctx.systemId==='arrakis-dune'){const pose=arrakisCometArrival(spec,uRaw,ctx);if(pose)return pose;}
   if(spec?.id==='vela-lava'&&ctx.systemId==='vela-pulsar'&&ctx.THREE){const m=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(m)return riftPass(ctx.THREE,m,spec.radius,uRaw)}
   if(ctx.systemId==='arrakis-dune' && spec?.id==='arr-desert'){const pose=canyonPass(spec,uRaw,ctx); if(pose)return pose;}

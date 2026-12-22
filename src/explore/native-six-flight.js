@@ -42,7 +42,7 @@ const targets = new Map([
   ['vela-belt',['vela-pulsar',velaFilaments,'激波冷却前缘',null,{defaultOnEntry:true}]],
   ['ori-ice',['ancient-gate',packIce,'浮冰张裂带',null]],
   ['bet-hotjup', ['betelgeuse-supergiant', escapeWake, '大气逃逸包层对照', null]],
-  ['ori-gas', ['ancient-gate', orionJet, '云带测风 · 双历元漂移', null]],
+  ['ori-gas', ['ancient-gate', orionJet, '云带测风 · 双历元漂移', null, {defaultOnEntry:true}]],
   ['bin-comet',['cygnus-binary',binaryComet,'双星尘帘分光',null]],
   ['arr-moon',['arrakis-dune',arrMoonRelief,'新鲜抛射纹 / 风化表面',null]],
   ['kep-icegiant', ['kepler-oceanica', oceanicaArc, '窄环弧掩光对照', null]],
