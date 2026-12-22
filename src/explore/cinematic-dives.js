@@ -1,3 +1,4 @@
+import { wakeTrack } from '../celestial-observers/bet-hotjup/trajectory.mjs';
 import {arrival as arrakisCometArrival} from '../celestial-observers/arr-comet/camera.mjs';
 import {stormSurvey} from '../celestial-observers/arr-gas/trajectory.mjs';
 import {flyby as velaCapFlyby} from '../celestial-observers/vela-icegiant/geometry.mjs';
@@ -1002,6 +1003,8 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
     camElev = 1.45;
     camSide = 1.3;
     targetWeight = 0.80;
+  } else if (ctx.systemId === 'betelgeuse-supergiant' && spec.id === 'bet-hotjup') {
+    const path=wakeTrack(r,u,rel);pts=path.pts;lookTarget=path.aim;fov=51;targetWeight=.97;camDist=12;camElev=2.2;camSide=-1.8;bank=.06*Math.sin(u*6.28);
   } else if (spec.planetType === 'gas' || spec.planetType === 'iceGiant') {
     // 气态巨星 / 冰巨星：阳面高空入场 → 贴近冰晶星环与电离等离子环低掠 → 拉升俯瞰偏心极光冠
     const ringClear = spec.ring ? r * 2.65 : r * 1.85;
