@@ -1,9 +1,13 @@
+import {frontPass} from '../celestial-observers/ori-gas/flight.mjs';
+import { wakeTrack } from '../celestial-observers/bet-hotjup/trajectory.mjs';
+import {basinLeg as arrMoonBasinLeg} from '../celestial-observers/arr-moon/passage.mjs';
 import {arrival as arrakisCometArrival} from '../celestial-observers/arr-comet/camera.mjs';
 import {stormSurvey} from '../celestial-observers/arr-gas/trajectory.mjs';
 import {flyby as velaCapFlyby} from '../celestial-observers/vela-icegiant/geometry.mjs';
 import {canyonPass} from '../celestial-observers/arr-desert/passage.mjs';
 import {quarryPass} from '../celestial-observers/arr-belt/camera.mjs';
 import {basinPass} from '../celestial-observers/ori-moon/navigation.mjs';
+import {cometPass as binaryCometPass} from '../celestial-observers/bin-comet/camera.mjs';
 import {cometFlight as orionCometFlight} from '../celestial-observers/ori-comet/camera.mjs';
 import {fractureTrack} from '../celestial-observers/ori-ice/trajectory.mjs';
 import { sampleOceanicaPose } from '../celestial-observers/kep-gas-moon/native.mjs';
@@ -619,10 +623,16 @@ export function getBodyShowcaseMeta(spec) {
  * @param {object} ctx 上下文 { wonders, starPos, systemId, THREE }
  */
 import {riftPass} from '../celestial-observers/vela-lava/flight.mjs';
+import {skylightTrack} from '../celestial-observers/kep-lava/trajectory.mjs';
 export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
+  if (ctx.systemId==='ancient-gate' && spec?.id==='ori-gas') {const p=frontPass(spec,uRaw,ctx);if(p)return p;}
+  if(spec?.id==='kep-lava' && ctx.systemId==='kepler-oceanica' && ctx.THREE){const body=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(body)return skylightTrack(ctx.THREE,body,spec.radius,uRaw);}
   if(spec?.id==='arr-comet' && ctx.systemId==='arrakis-dune'){const pose=arrakisCometArrival(spec,uRaw,ctx);if(pose)return pose;}
   if(spec?.id==='vela-lava'&&ctx.systemId==='vela-pulsar'&&ctx.THREE){const m=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(m)return riftPass(ctx.THREE,m,spec.radius,uRaw)}
   if(ctx.systemId==='arrakis-dune' && spec?.id==='arr-desert'){const pose=canyonPass(spec,uRaw,ctx); if(pose)return pose;}
+  if (ctx.systemId === 'cygnus-binary' && spec?.id === 'bin-comet') {
+    const pass = binaryCometPass(spec, uRaw, ctx); if (pass) return pass;
+  }
   if (ctx.systemId === 'ancient-gate' && spec?.id === 'ori-comet') return orionCometFlight(spec,uRaw,ctx);
   if (ctx.systemId === 'ancient-gate' && spec?.id === 'ori-moon') {
     const pass=basinPass(spec,uRaw,ctx); if(pass)return pass;
@@ -1002,6 +1012,8 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
     camElev = 1.45;
     camSide = 1.3;
     targetWeight = 0.80;
+  } else if (ctx.systemId === 'betelgeuse-supergiant' && spec.id === 'bet-hotjup') {
+    const path=wakeTrack(r,u,rel);pts=path.pts;lookTarget=path.aim;fov=51;targetWeight=.97;camDist=12;camElev=2.2;camSide=-1.8;bank=.06*Math.sin(u*6.28);
   } else if (spec.planetType === 'gas' || spec.planetType === 'iceGiant') {
     // 气态巨星 / 冰巨星：阳面高空入场 → 贴近冰晶星环与电离等离子环低掠 → 拉升俯瞰偏心极光冠
     const ringClear = spec.ring ? r * 2.65 : r * 1.85;
@@ -1097,6 +1109,7 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
 
   // Keep the stock belt path for the ship; track one inertial sample with the exterior camera.
   if (ctx.systemId==='arrakis-dune' && spec.id==='arr-belt') return quarryPass(spec,u,ctx,pose);
+  if (ctx.systemId==='arrakis-dune' && spec.id==='arr-moon') return arrMoonBasinLeg(spec,u,ctx,pose);
   // 恒星 / 蓝超巨星安全球面净空钳制（保证 shipWorld 与 camWorld 永不低于 radius * 1.85，杜绝扎入日冕白屏与黑块）
   if (spec.isStarAnchor || spec.isDysonAnchor || spec.isPulsar || spec.isBlackHole || r > 100) {
     const minSafeDist = r * 1.92;

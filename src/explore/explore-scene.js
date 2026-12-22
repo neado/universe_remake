@@ -1,9 +1,15 @@
+import {heldFront} from '../celestial-observers/ori-gas/flight.mjs';
+import {replacesStockFlyby} from '../celestial-observers/ori-gas/native.mjs';
+import {replacesAutomaticSky as velaFrontActive} from '../celestial-observers/vela-toxic/native.mjs';
 import {drawHeldArrGas,replacesAutomaticSky as arrGasSurveyActive} from '../celestial-observers/arr-gas/native.mjs';
 import {active as velaCapsActive,hold as holdVelaCaps} from '../celestial-observers/vela-icegiant/native.mjs';
 import {replacesAutomaticSky as orionStormIsActive} from '../celestial-observers/ori-icegiant/native.mjs';
 import {drawHeldVela} from '../celestial-observers/vela-lava/hold.mjs';
 import {drawHeldCloudFrame} from '../celestial-observers/ori-icegiant/hold.mjs';
 import {renderHeldVela} from '../celestial-observers/vela-belt/hold.mjs';
+import {makeSkylightGlobe,isSkylight,skylightTag} from '../celestial-observers/kep-lava/freeflight.mjs';
+import {skylightMeta} from '../celestial-observers/kep-lava/trajectory.mjs';
+import {drawHeldLavaFrame} from '../celestial-observers/kep-lava/hold.mjs';
 import {drawHeldPackFrame} from '../celestial-observers/ori-ice/hold.mjs';
 import { drawHeldWakeFrame } from '../celestial-observers/bet-hotjup/hold.mjs';
 import {drawHeldCometFrame} from '../celestial-observers/bin-comet/hold.mjs';
@@ -3911,7 +3917,15 @@ export class ExploreScene {
         this.systemGroup.add(mesh);
       } else {
         const pStarPos = w.planetStarPos ? new THREE.Vector3(...w.planetStarPos) : starPos;
-        mesh = this.#buildPhysicalPlanet(w, pStarPos);
+        // A staged system is built before currentSystemId switches; use its catalog spec.
+        if (isSkylight(spec.id,w.id)) {
+          mesh=makeSkylightGlobe(spec.id,w,pStarPos);
+          // Keep the stock free-flight sulfur plumes. They remain children of the
+          // low host; the fine survey hides them with that host as before.
+          const p=attachExploreCelestialPhenomena(THREE,mesh,mesh.userData.planetBody,w,mesh.userData.sunDir);
+          if(p.disposables?.length)this.planetAtmoDisposables.push(...p.disposables);
+          if(p.updaters?.length)this.planetAtmoUpdaters.push({group:mesh,starPos:pStarPos.clone(),updaters:p.updaters});
+        } else mesh = this.#buildPhysicalPlanet(w, pStarPos);
         this.systemGroup.add(mesh);
       }
       this.wonderMeshes.push({ spec: w, mesh });
@@ -6870,7 +6884,7 @@ export class ExploreScene {
       const isHomeportRing = this.currentSystemId === 'imperial-core' && w.id === 'imp-station';
       const ironBasin=isIronBasin(this.currentSystemId,w);
       const redSand=isRedSand(this.currentSystemId,w);
-      const meta = isHomeportRing
+      const meta = isSkylight(this.currentSystemId,w.id) ? skylightMeta : isHomeportRing
         ? { name: '阿特拉斯巨环 · 天穹俯冲 2.0', subtitle: '28,000 km 环城天际线 · 立体未来交通网' }
         : isAshIsland(this.currentSystemId,w) ? ASH_ISLAND_META
         : ironBasin ? IRON_BASIN_META
@@ -6897,7 +6911,7 @@ export class ExploreScene {
         name: w.name,
         kind: ironBasin ? IRON_GUIDE_KIND : redSand ? RED_SAND_KIND : w.kind || '',
         category: getExplorationCategory(w),
-        phenomenonTag: isHomeportRing ? '人造巨环城 · 立体交通' : ironBasin ? IRON_GUIDE_PHENOMENON : redSand ? RED_SAND_PHENOMENON : isImperialBelt(this.currentSystemId,w) ? IMPERIAL_BELT_TAG : isHeliosSpokes(this.currentSystemId,w) ? HELIOS_TAG : isUmbraRing(this.currentSystemId,w) ? UMBRA_RING_TAG : isCarinaRing(this.currentSystemId,w) ? CARINA_RING_TAG : isOuterShape(this.currentSystemId,w) ? OUTER_SHAPE_TAG : isAmberClouds(this.currentSystemId,w) ? AMBER_CLOUD_TAG : isAshIsland(this.currentSystemId,w) ? ASH_ISLAND_TAG : isCloudRelief(this.currentSystemId,w) ? CLOUD_RELIEF_TAG : isBinaryFront(this.currentSystemId,w) ? FRONT_TAG : isFrostRebound(this.currentSystemId,w) ? FROST_REBOUND_TAG : isSlideRunout(this.currentSystemId,w) ? RUNOUT_TAG : isCryoVeil(this.currentSystemId,w) ? CRYO_VEIL_TAG : isDustFan(this.currentSystemId,w) ? DUST_FAN_TAG : isTwinTransit(this.currentSystemId,w) ? TWIN_TRANSIT_TAG : getCelestialPhenomenonTag(w),
+        phenomenonTag: isSkylight(this.currentSystemId,w.id) ? skylightTag : isHomeportRing ? '人造巨环城 · 立体交通' : ironBasin ? IRON_GUIDE_PHENOMENON : redSand ? RED_SAND_PHENOMENON : isImperialBelt(this.currentSystemId,w) ? IMPERIAL_BELT_TAG : isHeliosSpokes(this.currentSystemId,w) ? HELIOS_TAG : isUmbraRing(this.currentSystemId,w) ? UMBRA_RING_TAG : isCarinaRing(this.currentSystemId,w) ? CARINA_RING_TAG : isOuterShape(this.currentSystemId,w) ? OUTER_SHAPE_TAG : isAmberClouds(this.currentSystemId,w) ? AMBER_CLOUD_TAG : isAshIsland(this.currentSystemId,w) ? ASH_ISLAND_TAG : isCloudRelief(this.currentSystemId,w) ? CLOUD_RELIEF_TAG : isBinaryFront(this.currentSystemId,w) ? FRONT_TAG : isFrostRebound(this.currentSystemId,w) ? FROST_REBOUND_TAG : isSlideRunout(this.currentSystemId,w) ? RUNOUT_TAG : isCryoVeil(this.currentSystemId,w) ? CRYO_VEIL_TAG : isDustFan(this.currentSystemId,w) ? DUST_FAN_TAG : isTwinTransit(this.currentSystemId,w) ? TWIN_TRANSIT_TAG : getCelestialPhenomenonTag(w),
         showcaseName: meta?.name || `${w.name} · 环式探索视角`,
         subtitle: meta?.subtitle || w.kind || '',
         desc: w.desc || '',
@@ -6940,7 +6954,7 @@ export class ExploreScene {
     if (!spec) return null;
 
     const ctx = this.#getWonderDiveContext();
-    const meta = isIronBasin(this.currentSystemId,spec) ? IRON_BASIN_META
+    const meta = isSkylight(this.currentSystemId,spec.id) ? skylightMeta : isIronBasin(this.currentSystemId,spec) ? IRON_BASIN_META
       : isAshIsland(this.currentSystemId,spec) ? ASH_ISLAND_META
       : isRedSand(this.currentSystemId,spec) ? RED_SAND_META
       : isBinaryFront(this.currentSystemId,spec) ? FRONT_META
@@ -7003,7 +7017,7 @@ export class ExploreScene {
       id: spec.id,
       name: meta.name,
       subtitle: meta.subtitle,
-      phenomenonTag: isIronBasin(this.currentSystemId,spec) ? IRON_GUIDE_PHENOMENON : isRedSand(this.currentSystemId,spec) ? RED_SAND_PHENOMENON : isImperialBelt(this.currentSystemId,spec) ? IMPERIAL_BELT_TAG : isHeliosSpokes(this.currentSystemId,spec) ? HELIOS_TAG : isUmbraRing(this.currentSystemId,spec) ? UMBRA_RING_TAG : isCarinaRing(this.currentSystemId,spec) ? CARINA_RING_TAG : isOuterShape(this.currentSystemId,spec) ? OUTER_SHAPE_TAG : isAmberClouds(this.currentSystemId,spec) ? AMBER_CLOUD_TAG : isAshIsland(this.currentSystemId,spec) ? ASH_ISLAND_TAG : isCloudRelief(this.currentSystemId,spec) ? CLOUD_RELIEF_TAG : isBinaryFront(this.currentSystemId,spec) ? FRONT_TAG : isFrostRebound(this.currentSystemId,spec) ? FROST_REBOUND_TAG : isSlideRunout(this.currentSystemId,spec) ? RUNOUT_TAG : isCryoVeil(this.currentSystemId,spec) ? CRYO_VEIL_TAG : isDustFan(this.currentSystemId,spec) ? DUST_FAN_TAG : isTwinTransit(this.currentSystemId,spec) ? TWIN_TRANSIT_TAG : getCelestialPhenomenonTag(spec),
+      phenomenonTag: isSkylight(this.currentSystemId,spec.id) ? skylightTag : isIronBasin(this.currentSystemId,spec) ? IRON_GUIDE_PHENOMENON : isRedSand(this.currentSystemId,spec) ? RED_SAND_PHENOMENON : isImperialBelt(this.currentSystemId,spec) ? IMPERIAL_BELT_TAG : isHeliosSpokes(this.currentSystemId,spec) ? HELIOS_TAG : isUmbraRing(this.currentSystemId,spec) ? UMBRA_RING_TAG : isCarinaRing(this.currentSystemId,spec) ? CARINA_RING_TAG : isOuterShape(this.currentSystemId,spec) ? OUTER_SHAPE_TAG : isAmberClouds(this.currentSystemId,spec) ? AMBER_CLOUD_TAG : isAshIsland(this.currentSystemId,spec) ? ASH_ISLAND_TAG : isCloudRelief(this.currentSystemId,spec) ? CLOUD_RELIEF_TAG : isBinaryFront(this.currentSystemId,spec) ? FRONT_TAG : isFrostRebound(this.currentSystemId,spec) ? FROST_REBOUND_TAG : isSlideRunout(this.currentSystemId,spec) ? RUNOUT_TAG : isCryoVeil(this.currentSystemId,spec) ? CRYO_VEIL_TAG : isDustFan(this.currentSystemId,spec) ? DUST_FAN_TAG : isTwinTransit(this.currentSystemId,spec) ? TWIN_TRANSIT_TAG : getCelestialPhenomenonTag(spec),
       desc: isIronBasin(this.currentSystemId,spec) ? '飞越虚构的阶壁盆地，固定视角区分凹沟、凸脊与底色。' : isRedSand(this.currentSystemId,spec) ? '在虚构自然行星的深空巡礼中比较风蚀脊与沟槽。' : spec.desc || '',
     };
   }
@@ -9130,7 +9144,7 @@ export class ExploreScene {
   }
 
   update(input = {}) {
-    if (this._webglContextLost || holdVelaCaps(this) || drawHeldCloudFrame(this) || drawHeldPackFrame(this) || drawHeldVela(this) || drawHeldArcFrame(this) || drawHeldArrGas(this) || drawHeldWakeFrame(this) || drawHeldCometFrame(this) || drawHeldArrMoonFrame(this) || renderHeldVela(this)) return;
+    if (this._webglContextLost || heldFront(this) || holdVelaCaps(this) || drawHeldCloudFrame(this) || drawHeldLavaFrame(this) || drawHeldPackFrame(this) || drawHeldVela(this) || drawHeldArcFrame(this) || drawHeldArrGas(this) || drawHeldWakeFrame(this) || drawHeldCometFrame(this) || drawHeldArrMoonFrame(this) || renderHeldVela(this)) return;
     if (this.skyPass && (!this.canSteerShip() || this.lockedWonderId !== this.skyPass.id ||
       this.flightController.autopilot.active || !['chase','bridge'].includes(this.cameraMode))) endPass(this);
     const rawDt = this.clock.getDelta();
@@ -10384,8 +10398,8 @@ export class ExploreScene {
           desiredLook = pose.lookWorld;
           ringDiveUp = pose.camUpWorld;
           // Lock the last remaining roll lag only for paired, parked seasonal exposures.
-          if (pose.cloudRelief || pose.oceanica || pose.canyonPass) this.camera.up.copy(pose.camUpWorld);
-          if (pose.arrGasSurvey || pose.velaCap || pose.velaLavaRift || pose.packLead || pose.heliosSpokes) this.camera.up.copy(pose.camUpWorld);
+          if (pose.oriGasFront || pose.cloudRelief || pose.oceanica || pose.canyonPass) this.camera.up.copy(pose.camUpWorld);
+          if (pose.skylightSurvey || pose.arrGasSurvey || pose.velaCap || pose.velaLavaRift || pose.packLead || pose.heliosSpokes) this.camera.up.copy(pose.camUpWorld);
           if (pose.umbraRing && this.wonderDive.paused) this.camera.up.copy(pose.camUpWorld);
           if (pose.ashIsland) this.camera.up.copy(pose.camUpWorld);
           if (pose.binaryFront && this.wonderDive.paused) this.camera.up.copy(pose.camUpWorld);
@@ -10397,7 +10411,7 @@ export class ExploreScene {
           if (pose.mesaLights && this.wonderDive.paused) this.camera.up.copy(pose.camUpWorld);
           if (pose.dustFan) this.camera.up.copy(pose.camUpWorld);
           if (pose.twinTransit) this.camera.up.copy(pose.camUpWorld);
-          snapDive = pose.arrGasSurvey === true || pose.velaCap === true || pose.velaLavaRift === true || pose.canyonPass === true || pose.oceanica === true || this.wonderDive.mode === 'dyson-weave' || Boolean(this.wonderDive.paused) || pose.pilgrimComet === true || pose.hephaistos === true || pose.redSand === true || pose.olympusFlow === true || pose.outerAzure === true || pose.beltSurvey === true || pose.ironBasin === true || pose.cassiniAsh === true || pose.cloudRelief === true || pose.carinaPolar === true || pose.outerShape === true || pose.amberClouds === true || pose.dysonComet === true || pose.heliosSpokes === true || pose.umbraRing === true || pose.riftLake === true || pose.tidalOffset === true || pose.ashIsland === true || pose.binaryFront === true || pose.darkDeposit === true || pose.cryoVeil === true || pose.frostRebound === true || pose.slideRunout === true || pose.mareBreach === true || pose.mesaLights === true || pose.dustFan === true || pose.twinTransit === true;
+          snapDive = pose.skylightSurvey === true || pose.arrGasSurvey === true || pose.oriGasFront === true || pose.velaCap === true || pose.velaLavaRift === true || pose.canyonPass === true || pose.oceanica === true || this.wonderDive.mode === 'dyson-weave' || Boolean(this.wonderDive.paused) || pose.pilgrimComet === true || pose.hephaistos === true || pose.redSand === true || pose.olympusFlow === true || pose.outerAzure === true || pose.beltSurvey === true || pose.ironBasin === true || pose.cassiniAsh === true || pose.cloudRelief === true || pose.carinaPolar === true || pose.outerShape === true || pose.amberClouds === true || pose.dysonComet === true || pose.heliosSpokes === true || pose.umbraRing === true || pose.riftLake === true || pose.tidalOffset === true || pose.ashIsland === true || pose.binaryFront === true || pose.darkDeposit === true || pose.cryoVeil === true || pose.frostRebound === true || pose.slideRunout === true || pose.mareBreach === true || pose.mesaLights === true || pose.dustFan === true || pose.twinTransit === true;
         }
         if (!this.wonderDive.paused && this.wonderDive.u >= 1.0) {
           // 场景跟随结束后彻底同步物理状态并平稳悬停在安全轨道，切回干净追尾视角，彻底根除卡住与闪烁
@@ -10802,7 +10816,7 @@ export class ExploreScene {
     // cloud shells, not the automatic nearest-body ice blocks, aurora, or
     // stock storm. Manual sky-pass and every other visual route are unchanged.
     updateSkyLayer(this, STAR_SYSTEMS.find(s=>s.id===this.currentSystemId)?.starPos,
-      this.systemGroup.visible && !isMacroView && this.warpState==='idle' && !this.intraWarp?.active && !velaCapsActive(this) && !orionStormIsActive(this) && !arrGasSurveyActive(this) && !outerAzureObserving && !cloudReliefObserving && !carinaPolarObserving && !amberObserving && !heliosObserving && !umbraRingObserving && !darkDepositObserving && !ashIslandObserving && !binaryFrontObserving && !cryoVeilObserving && !frostReboundObserving && !dustFanObserving && !slideRunoutObserving && !mareBreachObserving && !mesaObserving);
+      this.systemGroup.visible && !isMacroView && this.warpState==='idle' && !this.intraWarp?.active && !replacesStockFlyby(this) && !velaFrontActive(this) && !velaCapsActive(this) && !orionStormIsActive(this) && !arrGasSurveyActive(this) && !outerAzureObserving && !cloudReliefObserving && !carinaPolarObserving && !amberObserving && !heliosObserving && !umbraRingObserving && !darkDepositObserving && !ashIslandObserving && !binaryFrontObserving && !cryoVeilObserving && !frostReboundObserving && !dustFanObserving && !slideRunoutObserving && !mareBreachObserving && !mesaObserving);
 
     // Optional scoped optics change only this render; never alter flight simulation or the return pose.
     const restoreFlightView = this.nativeFlightView?.();

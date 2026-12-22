@@ -1,3 +1,4 @@
+import {bakeVelaFront,tagID as velaFrontTag} from './bake-vela-front.mjs';
 import { buildSync } from 'esbuild';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -70,7 +71,7 @@ html = html
   .replace('<link rel="stylesheet" href="./src/explore/explore.css" />', () => `<style>${css}</style>`)
   .replace(
     '<script type="module" src="./src/explore/explore-app.js"></script>',
-    () => `<script id="atlas-inline-assets" type="application/json">${JSON.stringify(inlineAssets)}</script>\n<script>${bootstrapInlineAssets}</script>\n<script defer>${bundledJs}</script>`,
+    () => `<script type="application/octet-stream" id="${velaFrontTag}">${bakeVelaFront()}</script>\n<script id="atlas-inline-assets" type="application/json">${JSON.stringify(inlineAssets)}</script>\n<script>${bootstrapInlineAssets}</script>\n<script defer>${bundledJs}</script>`,
   );
 
 const outFile = resolve(outDir, 'atlas-explore.html');

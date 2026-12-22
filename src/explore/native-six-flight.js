@@ -1,3 +1,4 @@
+import {createNativeEffect as velaHazeFront} from '../celestial-observers/vela-toxic/native.mjs';
 import {createNativeEffect as arrakisFan} from '../celestial-observers/arr-comet/native.mjs';
 import {createNativeEffect as arrGasWind} from '../celestial-observers/arr-gas/native.mjs';
 import {createNativeEffect as velaBanks} from '../celestial-observers/vela-icegiant/native.mjs';
@@ -28,7 +29,10 @@ import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-ca
 import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
 
 import {createNativeEffect as rift} from '../celestial-observers/vela-lava/native.mjs';
+import {createNativeEffect as skylightSurvey} from '../celestial-observers/kep-lava/native.mjs';
 const targets = new Map([
+  ['kep-lava',['kepler-oceanica',skylightSurvey,'熔管天窗 · 岸阶水位',null,{defaultOnEntry:true}]],
+  ['vela-toxic',['vela-pulsar',velaHazeFront,'翡翠浓雾 · 云墙卷波',null,{defaultOnEntry:true}]],
   ['arr-comet',['arrakis-dune',arrakisFan,'断弧尘锋时相',null,{defaultOnEntry:true}]],
   ['arr-gas',['arrakis-dune',arrGasWind,'风暴细丝差速平流',null,{defaultOnEntry:true}]],
   ['vela-lava',['vela-pulsar',rift,'裂壳回凝对照',null,{defaultOnEntry:true}]],
@@ -41,10 +45,10 @@ const targets = new Map([
   ['vela-icegiant',['vela-pulsar',velaBanks,'暗涡甲烷伴云高度对照',null,{defaultOnEntry:true}]],
   ['vela-belt',['vela-pulsar',velaFilaments,'激波冷却前缘',null,{defaultOnEntry:true}]],
   ['ori-ice',['ancient-gate',packIce,'浮冰张裂带',null]],
-  ['bet-hotjup', ['betelgeuse-supergiant', escapeWake, '大气逃逸包层对照', null]],
-  ['ori-gas', ['ancient-gate', orionJet, '云带测风 · 双历元漂移', null]],
-  ['bin-comet',['cygnus-binary',binaryComet,'双星尘帘分光',null]],
-  ['arr-moon',['arrakis-dune',arrMoonRelief,'新鲜抛射纹 / 风化表面',null]],
+  ['bet-hotjup', ['betelgeuse-supergiant', escapeWake, '大气逃逸包层对照', null, {defaultOnEntry:true}]],
+  ['ori-gas', ['ancient-gate', orionJet, '云带测风 · 双历元漂移', null, {defaultOnEntry:true}]],
+  ['bin-comet',['cygnus-binary',binaryComet,'活动核颈 · 双星尘丝',null,{defaultOnEntry:true}]],
+  ['arr-moon',['arrakis-dune',arrMoonRelief,'新鲜抛射纹 / 风化表面',null,{defaultOnEntry:true}]],
   ['kep-icegiant', ['kepler-oceanica', oceanicaArc, '窄环弧掩光对照', null]],
   ['bin-icegiant', ['cygnus-binary', iceGiant, '双星照明对照', iceGiantStudy]],
   ['ori-belt', ['ancient-gate', orionBelt, '冰岩反照率对照', beltStudy]],
