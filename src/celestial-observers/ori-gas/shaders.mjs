@@ -8,6 +8,18 @@ const float PI=3.14159265;
 void main(){
  vec3 n=normalize(p),L=normalize(star);float lat=asin(clamp(n.y,-1.,1.)),lon=atan(n.z,n.x)-origin;
  float shift=radians(epoch*flow.x*cos(PI*(degrees(lat)-flow.y)/flow.z)*cos(lat));
+ // The background jets still obey the reported latitude law. Only this one
+ // broad coherent storm locally resists their differential stretch; its
+ // centre travels with the northern jet, not in a screen-fixed mask.
+ if(epoch>0.){
+  float centreLat=radians(flow.y),centreShift=radians(epoch*flow.x*cos(centreLat));
+  float dx=mod(lon-centreShift+PI,2.*PI)-PI;
+  float rr=length(vec2(dx/.61,(lat-centreLat)/.26));
+  float core=1.-smoothstep(.48,1.32,rr);
+  // Bounded smooth correction avoids a sharp fold across the oval boundary.
+  float d=shift-centreShift;
+  shift-=core*.82*d*inversesqrt(1.+d*d/(.18*.18));
+ }
  vec2 uv=vec2((lon-shift)/(2.*PI)+.5,lat/PI+.5);
  vec3 f=texture2D(deck,uv).rgb;
  // Sample the high layer at the displaced sightline: slight off-nadir parallax, not a cross-faded picture.
