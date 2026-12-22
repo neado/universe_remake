@@ -261,6 +261,11 @@ vec3 alpineColor(vec2 p,vec3 v,float t,vec3 back) {
   color=mix(shadeColor,color*vec3(1.105,1.07,.908),band);
   color+=vec3(.056,.093,.092)*smoothstep(.79,.97,snow);
   color=streets(p,color,day,clamp(t*pixel,1.,24000.));
+  // Distance-based aerial perspective separates the near lake basin from
+  // blue-grey ridges instead of leaving every mountain at the same saturation.
+  float aerialDistance=smoothstep(4200.,16000.,t);
+  vec3 aerialTint=mix(vec3(.25,.39,.56),vec3(.58,.76,.88),day);
+  color=mix(color,mix(color,aerialTint,.28),aerialDistance);
   float lake=smoothstep(.043,.155,land.b);
   if(lake>0.) color=mix(color,alpineLake(p,v,land.b,t),lake);
   color*=mix(vec3(.065,.088,.16),vec3(1.),day);
