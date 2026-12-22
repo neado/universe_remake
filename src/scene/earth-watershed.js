@@ -270,17 +270,17 @@ vec3 alpineColor(vec2 p,vec3 v,float t,vec3 back) {
   float aerialDistance=smoothstep(4200.,16000.,t);
   vec3 aerialTint=mix(vec3(.25,.39,.56),vec3(.58,.76,.88),day);
   color=mix(color,mix(color,aerialTint,.28),aerialDistance);
-  // Keep the caldera rim legible through the distance haze. The accent is
-  // restricted to the volcanic ring so the ordinary alpine valley stays cool.
-  float volcanoArea=(1.-smoothstep(4050.,4900.,length(p-vec2(9200.,-5000.))))
-    *step(3500.,abs(p.x));
-  float calderaRim=exp(-sq((length(p-vec2(9200.,-5000.))-2350.)/430.));
-  vec3 rimTint=mix(vec3(.055,.075,.10),vec3(.58,.27,.095),calderaRim);
-  color=mix(color,rimTint,volcanoArea*calderaRim*.68);
   float lake=smoothstep(.043,.155,land.b);
   if(lake>0.) color=mix(color,alpineLake(p,v,land.b,t),lake);
   float haze=1.-exp(-max(0.,t-950.)*.000081*exp(-h/11000.));
   color=mix(color,vec3(.546,.786,.965)*(.07+.93*day),haze);
+  // Restore the caldera rim after aerial haze. Otherwise the volcanic band
+  // is composited first and the long-distance wash removes its identity.
+  float volcanoArea=(1.-smoothstep(4050.,4900.,length(p-vec2(9200.,-5000.))))
+    *step(3500.,abs(p.x));
+  float calderaRim=exp(-sq((length(p-vec2(9200.,-5000.))-2350.)/430.));
+  vec3 rimTint=mix(vec3(.055,.075,.10),vec3(.58,.27,.095),calderaRim);
+  color=mix(color,rimTint,volcanoArea*calderaRim*.42);
   return mix(back,color,edge*(1.-smoothstep(19500.,41500.,h)));
 }
 `;
