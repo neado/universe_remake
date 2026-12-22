@@ -243,3 +243,5 @@
 - 远景山脊加入基于视距的蓝灰空气透视，近岸湖面保留深蓝绿反射，避免前中后景处于同一饱和度层。
 - 3A 画面复审后收紧 src/scene/entry-view.js 的外拍追踪臂（中高空缩短约 25–30%），并在 src/scene/earth-watershed.js 降低湖水荧光青、增加深水蓝绿和受控 Fresnel。src/scene/elysanthem-skiff.js 增加暗色 ShadowKeelEdge，增强白翼在天空和水面的轮廓分离。重建后的实机低空加力达到 1008 km/h，船体、湖面、山脊和速度参照仍清晰。
 - 本轮 targeted 检查 54 项通过，失败 0，跳过 0。最新构建 SHA-256 为主图谱 3a6f2cb421a6、探索版 a5936a35c3f7。仍有已知边界，山体与水面属于程序化艺术风格，尚未达到商业 3A 的真实材质扫描和全局光照级别，未做线上发布。
+
+- 夜景复审：src/scene/earth-watershed.js 先应用夜侧地表抬升，再叠加城市道路与窗光，避免发光层被二次压暗。src/scene/entry-view.js 的可读月亮使用带晕光和陨石坑的 CanvasTexture。#fly=citynight 在本地 Chrome、GTX 1060、D3D11、1280 × 720 实机通过，报告位于 D:/SolarAtlasLogs/atlas-lowpass-1222/night-refine/final-report.json。

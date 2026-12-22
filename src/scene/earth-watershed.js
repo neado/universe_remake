@@ -260,6 +260,10 @@ vec3 alpineColor(vec2 p,vec3 v,float t,vec3 back) {
   vec3 shadeColor=mix(color*vec3(.45,.687,.861),vec3(.146,.398,.586),.18);
   color=mix(shadeColor,color*vec3(1.105,1.07,.908),band);
   color+=vec3(.056,.093,.092)*smoothstep(.79,.97,snow);
+  // Apply the night-side terrain lift before the city pass. Otherwise the
+  // emissive roads and windows are multiplied down with the dark land and
+  // disappear into thin orange traces.
+  color*=mix(vec3(.065,.088,.16),vec3(1.),day);
   color=streets(p,color,day,clamp(t*pixel,1.,24000.));
   // Distance-based aerial perspective separates the near lake basin from
   // blue-grey ridges instead of leaving every mountain at the same saturation.
@@ -268,7 +272,6 @@ vec3 alpineColor(vec2 p,vec3 v,float t,vec3 back) {
   color=mix(color,mix(color,aerialTint,.28),aerialDistance);
   float lake=smoothstep(.043,.155,land.b);
   if(lake>0.) color=mix(color,alpineLake(p,v,land.b,t),lake);
-  color*=mix(vec3(.065,.088,.16),vec3(1.),day);
   float haze=1.-exp(-max(0.,t-950.)*.000081*exp(-h/11000.));
   color=mix(color,vec3(.546,.786,.965)*(.07+.93*day),haze);
   return mix(back,color,edge*(1.-smoothstep(19500.,41500.,h)));

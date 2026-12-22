@@ -21,6 +21,39 @@ const moonWorldUp = new THREE.Vector3();
 const moonLocalOffset = new THREE.Vector3();
 const moonInverse = new THREE.Quaternion();
 
+function makeReadableMoonTexture() {
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=256;
+  const ctx=canvas.getContext('2d');
+  const glow=ctx.createRadialGradient(128,128,62,128,128,128);
+  glow.addColorStop(0,'rgba(202,226,255,1)');
+  glow.addColorStop(.72,'rgba(138,182,236,.94)');
+  glow.addColorStop(1,'rgba(90,140,210,0)');
+  ctx.fillStyle=glow;
+  ctx.fillRect(0,0,256,256);
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(128,128,79,0,Math.PI*2);
+  ctx.clip();
+  ctx.fillStyle='#b9d2ed';
+  ctx.fillRect(48,48,160,160);
+  const craters=[
+    [86,91,14,.20],[137,79,10,.16],[168,112,18,.13],[103,143,21,.12],
+    [153,157,11,.18],[78,164,8,.16],[126,117,7,.18],[181,145,6,.16],
+  ];
+  for(const [x,y,r,a] of craters){
+    ctx.fillStyle=`rgba(78,112,151,${a})`;
+    ctx.beginPath();ctx.ellipse(x,y,r,r*.72,-.24,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=`rgba(232,244,255,${a*.8})`;ctx.lineWidth=2;
+    ctx.beginPath();ctx.ellipse(x-r*.12,y-r*.10,r*.82,r*.59,-.24,Math.PI*.1,Math.PI*1.45);ctx.stroke();
+  }
+  ctx.restore();
+  const texture=new THREE.CanvasTexture(canvas);
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.needsUpdate=true;
+  return texture;
+}
+
 export function createEntryDome(profile=flightProfile('mars'), site) {
   const material = new THREE.ShaderMaterial({
     uniforms: {
@@ -55,7 +88,8 @@ export function createEntryDome(profile=flightProfile('mars'), site) {
   if (profile.id==='earth') {
     const nightMoon=new THREE.Mesh(
       new THREE.SphereGeometry(14,32,18),
-      new THREE.MeshBasicMaterial({color:0xb8dcff,transparent:true,opacity:.88,toneMapped:false})
+      new THREE.MeshBasicMaterial({map:makeReadableMoonTexture(),transparent:true,opacity:.9,
+        alphaTest:.012,depthWrite:false,toneMapped:false})
     );
     nightMoon.name='Readable night moon';
     nightMoon.renderOrder=40;
