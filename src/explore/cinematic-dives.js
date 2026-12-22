@@ -1,3 +1,4 @@
+import {basinLeg as arrMoonBasinLeg} from '../celestial-observers/arr-moon/passage.mjs';
 import {arrival as arrakisCometArrival} from '../celestial-observers/arr-comet/camera.mjs';
 import {stormSurvey} from '../celestial-observers/arr-gas/trajectory.mjs';
 import {flyby as velaCapFlyby} from '../celestial-observers/vela-icegiant/geometry.mjs';
@@ -1097,6 +1098,7 @@ export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
 
   // Keep the stock belt path for the ship; track one inertial sample with the exterior camera.
   if (ctx.systemId==='arrakis-dune' && spec.id==='arr-belt') return quarryPass(spec,u,ctx,pose);
+  if (ctx.systemId==='arrakis-dune' && spec.id==='arr-moon') return arrMoonBasinLeg(spec,u,ctx,pose);
   // 恒星 / 蓝超巨星安全球面净空钳制（保证 shipWorld 与 camWorld 永不低于 radius * 1.85，杜绝扎入日冕白屏与黑块）
   if (spec.isStarAnchor || spec.isDysonAnchor || spec.isPulsar || spec.isBlackHole || r > 100) {
     const minSafeDist = r * 1.92;
