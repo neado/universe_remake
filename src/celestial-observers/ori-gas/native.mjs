@@ -1,3 +1,4 @@
+import {tips,centreLon,wakeMaps} from './wake.mjs';
 import * as T from 'three';
 import {epochs,flow,displacement} from './model.mjs';
 import {vertexShader,fragmentShader} from './shaders.mjs';
@@ -23,10 +24,11 @@ export function createNativeEffect({body,id,radius,systemId,route}={}){
  body.traverse(o=>{const src=o.material;if(o.geometry?.type==='RingGeometry'&&src?.uniforms?.uRingTint&&src.uniforms.uPlanetR&&src.fragmentShader.includes('#include <tonemapping_fragment>')){
   const m=src.clone();m.uniforms=src.uniforms;m.fragmentShader=src.fragmentShader.replace('#include <tonemapping_fragment>','gl_FragColor.rgb *= vec3(.36,.41,.46);\n#include <tonemapping_fragment>');rings.push([o,src,m]);o.material=m;
  }});
- const uniforms={epoch:{value:0},flow:{value:new T.Vector3(...flow)},star:{value:new T.Vector3()},eyeLocal:{value:new T.Vector3()},deck:{value:coefficients()},origin:{value:0},ready:{value:+loaded}};
+ const [wake0,wake1]=wakeMaps(T);
+ const uniforms={wake0:{value:wake0},wake1:{value:wake1},wakeLon:{value:new T.Vector2(centreLon(tips[0],0),centreLon(tips[1],0))},epoch:{value:0},flow:{value:new T.Vector3(...flow)},star:{value:new T.Vector3()},eyeLocal:{value:new T.Vector3()},deck:{value:coefficients()},origin:{value:0},ready:{value:+loaded}};
  const mat=new T.ShaderMaterial({name:'Stargate | split eyewall and high filaments',uniforms,vertexShader,fragmentShader});
  const inv=new T.Matrix3();let mode=0,closed=false;
- function setMode(n){if(closed||!Number.isInteger(n)||n<0||n>=epochs.length)return false;mode=n;uniforms.epoch.value=epochs[n];return true;}
+ function setMode(n){if(closed||!Number.isInteger(n)||n<0||n>=epochs.length)return false;mode=n;const h=epochs[n];uniforms.epoch.value=h;uniforms.wakeLon.value.set(centreLon(tips[0],h),centreLon(tips[1],h));return true;}
  function update(){if(closed)return;sphere.updateWorldMatrix(true,false);uniforms.star.value.copy(light).applyMatrix3(inv.setFromMatrix4(sphere.matrixWorld).invert()).normalize();uniforms.ready.value=+loaded;}
  function getReadout(){if(closed)return null;const h=uniforms.epoch.value,n=+displacement(18,h).toFixed(2),s=+displacement(-28,h).toFixed(2),fmt=x=>(x>0?'+':'')+x.toFixed(1)+'°';
   return {mode,elapsedModelHours:h,northDegrees:n,southDegrees:s,material:mat.name,cloudDeckReady:loaded,ringShadowEpochIndependent:true,label:'云带测风 · T+'+h+' h ｜ 北纬18° '+fmt(n)+' / 南纬28° '+fmt(s)+' · 模型'};}

@@ -1,3 +1,4 @@
+import {wakeUniformsGLSL,wakeFunctionsGLSL,wakeShadeGLSL} from './wake.mjs';
 export const vertexShader=`
 varying vec3 p,w,nWorld;
 void main(){p=position;w=(modelMatrix*vec4(position,1.)).xyz;nWorld=normalize(mat3(modelMatrix)*normal);
@@ -5,6 +6,8 @@ gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`;
 export const fragmentShader=`
 varying vec3 p,w,nWorld;uniform float epoch,origin,ready;uniform vec3 flow,star,eyeLocal;uniform sampler2D deck;
 const float PI=3.14159265;
+${wakeUniformsGLSL}
+${wakeFunctionsGLSL}
 void main(){
  vec3 n=normalize(p),L=normalize(star);float lat=asin(clamp(n.y,-1.,1.)),lon=atan(n.z,n.x)-origin;
  float shift=radians(epoch*flow.x*cos(PI*(degrees(lat)-flow.y)/flow.z)*cos(lat));
@@ -31,6 +34,7 @@ void main(){
  col=mix(col,vec3(.19,.39,.46),smoothstep(.28,.52,low));
  col=mix(col,vec3(.62,.57,.46),smoothstep(.49,.76,low));
  col*=.61+.80*h;col=mix(col,vec3(.74,.82,.80),.69*veil);
+ ${wakeShadeGLSL}
  float mu=dot(n,L),day=smoothstep(-.08,.23,mu),t=-n.y/(abs(L.y)>.0001?L.y:.0001),r=length((n+t*L).xz);
  float shadow=step(.0001,t)*smoothstep(1.32,1.37,r)*(1.-smoothstep(2.36,2.42,r))*.46*(1.-.52*exp(-700.*(r-1.91)*(r-1.91)));
  float fres=pow(1.-max(0.,dot(normalize(nWorld),normalize(cameraPosition-w))),3.8);
