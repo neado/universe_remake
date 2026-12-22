@@ -28,7 +28,9 @@ import { createNativeEffect as carbonWorld } from '../celestial-observers/bet-ca
 import { createNativeEffect as oceanica } from '../celestial-observers/kep-gas-moon/native.mjs';
 
 import {createNativeEffect as rift} from '../celestial-observers/vela-lava/native.mjs';
+import {createNativeEffect as skylightSurvey} from '../celestial-observers/kep-lava/native.mjs';
 const targets = new Map([
+  ['kep-lava',['kepler-oceanica',skylightSurvey,'熔管天窗 · 岸阶水位',null,{defaultOnEntry:true}]],
   ['arr-comet',['arrakis-dune',arrakisFan,'断弧尘锋时相',null,{defaultOnEntry:true}]],
   ['arr-gas',['arrakis-dune',arrGasWind,'风暴细丝差速平流',null,{defaultOnEntry:true}]],
   ['vela-lava',['vela-pulsar',rift,'裂壳回凝对照',null,{defaultOnEntry:true}]],

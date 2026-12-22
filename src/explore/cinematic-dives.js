@@ -619,7 +619,9 @@ export function getBodyShowcaseMeta(spec) {
  * @param {object} ctx 上下文 { wonders, starPos, systemId, THREE }
  */
 import {riftPass} from '../celestial-observers/vela-lava/flight.mjs';
+import {skylightTrack} from '../celestial-observers/kep-lava/trajectory.mjs';
 export function sampleBodyShowcase(spec, uRaw, ctx = {}) {
+  if(spec?.id==='kep-lava' && ctx.systemId==='kepler-oceanica' && ctx.THREE){const body=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(body)return skylightTrack(ctx.THREE,body,spec.radius,uRaw);}
   if(spec?.id==='arr-comet' && ctx.systemId==='arrakis-dune'){const pose=arrakisCometArrival(spec,uRaw,ctx);if(pose)return pose;}
   if(spec?.id==='vela-lava'&&ctx.systemId==='vela-pulsar'&&ctx.THREE){const m=ctx.wonders?.find(w=>w.id===spec.id)?.mesh;if(m)return riftPass(ctx.THREE,m,spec.radius,uRaw)}
   if(ctx.systemId==='arrakis-dune' && spec?.id==='arr-desert'){const pose=canyonPass(spec,uRaw,ctx); if(pose)return pose;}
