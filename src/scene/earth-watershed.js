@@ -197,7 +197,12 @@ vec3 alpineLake(vec2 p,vec3 v,float depth,float t){
   vec3 reflected=mix(bed,sky,fresnel)
     +vec3(1.,.93,.68)*(.13*pow(shimmer,42.)+.93*pow(shimmer,480.))
     +vec3(.34,.57,.92)*moonlit*(.22+.64*ripple);
-  float crestLight=max(foam*.82,.12*ripple);
+  // Keep the volcanic lake's wind streaks readable from the panorama camera.
+  // The boost is local to the lake basin so ordinary watershed lakes keep
+  // their quieter surface response.
+  float volcanicWater=1.-smoothstep(980.,1600.,length(p-vec2(9200.,-5000.)));
+  float waterFocus=1.+.64*volcanicWater;
+  float crestLight=max(foam*.82*waterFocus,.12*ripple*waterFocus);
   return mix(reflected,vec3(.78,.94,.96),crestLight);
 }
 
@@ -281,6 +286,10 @@ vec3 alpineColor(vec2 p,vec3 v,float t,vec3 back) {
   float calderaRim=exp(-sq((length(p-vec2(9200.,-5000.))-2350.)/430.));
   vec3 rimTint=mix(vec3(.055,.075,.10),vec3(.58,.27,.095),calderaRim);
   color=mix(color,rimTint,volcanoArea*calderaRim*.42);
+  float ringTrace=exp(-sq((length(p-vec2(9200.,-5000.))-2350.)/112.));
+  float traceNoise=.5+.5*sin(length(p-vec2(9200.,-5000.))*.006+alt*.018);
+  vec3 traceTint=mix(vec3(.14,.07,.045),vec3(.72,.30,.085),traceNoise);
+  color=mix(color,traceTint,volcanoArea*ringTrace*.22);
   return mix(back,color,edge*(1.-smoothstep(19500.,41500.,h)));
 }
 `;
