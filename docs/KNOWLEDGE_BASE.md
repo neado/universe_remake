@@ -240,3 +240,5 @@
 - 翼尖尾迹加入短时翼面压力薄雾，高速转弯时出现并随舰体滚转。三舰共同接入 `setFlightLoad(boost, signedTurn)`，Nightwing 使用青蓝后掠承力面，Solaris 使用暖金导能弧，ELYSANTHEM 补充深色机尾承力脊和双弧灯带。原有双喷口、舰体变体、跨度和无尾环轮廓保持不变。
 - 同版真实路线在隔离 Chrome、GTX 1060、D3D11、1280 × 720 完成。`D:/SolarAtlasLogs/atlas-lowpass-1222/lowpass2/flight.json` 共 607 帧，最低实测离地 18 m。加力后速度约 944 km/h，保持在 1235 km/h 左右完成左右压弯，航向从 000° 变化到 214°，再反向到 136°。三舰均实际切换并截图，页面无错误、无 WebGL 上下文丢失。
 - 湖面近景增加短尺度破碎浪花，火山环湖陡壁增加分层岩色和雪线。`logs/cloud-descent/lowpass-descent2/` 同版 32.0→5.8 km 复飞通过六项云层检查。主图谱 SHA-256 为 `6dcea91138a2`，探索版为 `a11dc07afb21`。录像与逐帧图像均为本地验收产物，未线上发布.
+- 3A 画面复审后收紧 src/scene/entry-view.js 的外拍追踪臂（中高空缩短约 25–30%），并在 src/scene/earth-watershed.js 降低湖水荧光青、增加深水蓝绿和受控 Fresnel。src/scene/elysanthem-skiff.js 增加暗色 ShadowKeelEdge，增强白翼在天空和水面的轮廓分离。重建后的实机低空加力达到 1008 km/h，船体、湖面、山脊和速度参照仍清晰。
+- 本轮 targeted 检查 54 项通过，失败 0，跳过 0。最新构建 SHA-256 为主图谱 8100a410aa57、探索版 17d007aabbd2。仍有已知边界，山体与水面属于程序化艺术风格，尚未达到商业 3A 的真实材质扫描和全局光照级别，未做线上发布。

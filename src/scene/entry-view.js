@@ -245,7 +245,10 @@ export function frameEarthSky(scene) {
 // footprint grows, using the same framing across the orbit / entry handoff.
 export function chaseRange(metres, near) {
   const scale=Math.log2(Math.max(1,metres));
-  return near + 58*smoothstep(scale,11,18.6) + 132*smoothstep(scale,18.7,23.5);
+  // Keep the external hull readable at flight scale. The shorter arms bring
+  // the chase framing into the 22–30% width range without changing the
+  // near-pad distance or the cockpit branch.
+  return near + 44*smoothstep(scale,10.8,18.2) + 96*smoothstep(scale,18.3,23.1);
 }
 
 export function frameWorldEntry(scene, route, padHeight, first, p) {

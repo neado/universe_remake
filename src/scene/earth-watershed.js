@@ -149,7 +149,9 @@ vec3 alpineLake(vec2 p,vec3 v,float depth,float t){
            *(1.-smoothstep(2.,7.,pixel*t));
   vec3 N=normalize(vec3(.102*waves.x,1.,.028*waves.y));
   vec3 ray=reflect(v,N);
-  vec3 sky=mix(vec3(.86,.94,1.),vec3(.09,.55,.94),smoothstep(0.,.56,ray.y));
+  // Keep the lake in a deep alpine blue-green range. The old bright cyan bed
+  // flattened the whole basin into one luminous sticker at low altitude.
+  vec3 sky=mix(vec3(.72,.86,.96),vec3(.055,.31,.62),smoothstep(0.,.56,ray.y));
   float dist=58.;
   if(ray.y<.65 && t<15500.) {
     float occlusion=0.;
@@ -171,8 +173,10 @@ vec3 alpineLake(vec2 p,vec3 v,float depth,float t){
     sky=sky*(1.-occlusion)+reflection;
   }
   float shimmer=sat(dot(ray,sun));
-  vec3 bed=mix(vec3(.24,.882,.79),vec3(.018,.512,.698),smoothstep(.12,.64,depth));
-  float fresnel=.085+.54*pow(1.-sat(dot(-v,N)),4.);
+  vec3 bed=mix(vec3(.07,.34,.37),vec3(.012,.19,.34),smoothstep(.12,.64,depth));
+  // A restrained Fresnel edge keeps the far shore readable while retaining
+  // the broad reflected sky band that makes the water feel open and deep.
+  float fresnel=.045+.34*pow(1.-sat(dot(-v,N)),4.);
   float ripple=smoothstep(.36,.58,waves.y+.29*waves.x);
   float crest=smoothstep(.43,.66,chop.x+.38*waves.y+.18*sin(dot(p,vec2(.011,.083))+cloudElapsed*1.6));
   float foam=(1.-smoothstep(.08,.22,depth+waves.y*.073))*.65;
@@ -193,7 +197,8 @@ vec3 alpineLake(vec2 p,vec3 v,float depth,float t){
   vec3 reflected=mix(bed,sky,fresnel)
     +vec3(1.,.93,.68)*(.13*pow(shimmer,42.)+.93*pow(shimmer,480.))
     +vec3(.34,.57,.92)*moonlit*(.22+.64*ripple);
-  return mix(reflected,vec3(.81,1.,.979),max(foam,.27*ripple));
+  float crestLight=max(foam*.82,.12*ripple);
+  return mix(reflected,vec3(.78,.94,.96),crestLight);
 }
 
 // Small, irregular crown highlights on the distant forest. Switch to the

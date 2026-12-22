@@ -520,6 +520,11 @@ export function createElysanthemSkiff(detail = 'full', billboardGlow) {
     addPearlDorsal(root,side,dark,gold,channels);
     piping(root, hullTrim(HULL, side, .045, .94, (t) => .82 - .59 * Math.sin(Math.PI * t)), .020, gold,
       'ChampagneWingFillet');
+    // A narrow shadow keel separates the pearl underside from bright sky and
+    // water reflections, keeping the continuous wing silhouette readable in
+    // chase view without changing the signature gold upper fillet.
+    piping(root, hullTrim(HULL, side, .20, .86, (t) => -.12 - .16 * Math.sin(Math.PI * t)), .028, dark,
+      'ShadowKeelEdge');
     piping(root, hullTrim(HULL, side, .32, .78, (t) => .095 + .12 * Math.sin(Math.PI * t)), .010, goldShadow,
       'WingtipEtch');
     piping(root, hullTrim(CANOPY, side, .045, .96, () => .32), .017, gold,
