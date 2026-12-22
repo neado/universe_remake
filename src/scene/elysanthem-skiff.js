@@ -64,6 +64,62 @@ function airfoilPoint(stations, u, angle, xOrigin = 0) {
     mid + Math.pow(Math.abs(lateral), 2.4) * dihedral + vertical * roundness * (vertical > 0 ? dorsal : keel), z);
 }
 
+// The windward strip follows the actual wingbody stations. Its inner edge
+// intersects the hull and the outer edge rolls back into the slipstream.
+export function createSkiffCompressionLayer(power) {
+  const stepCount=96, sections=12;
+  const vertices=[], uv=[], indices=[];
+  const bow=t=>{
+    const p=airfoilPoint(HULL,Math.abs(t)*8.2/(HULL.length-1),0);
+    p.x*=Math.sign(t);
+    return p;
+  };
+  for(let i=0;i<=stepCount;i++) {
+    const t=2*i/stepCount-1;
+    const p=bow(t);
+    const d=bow(Math.min(1,t+.015)).sub(bow(Math.max(-1,t-.015))).normalize();
+    for(let j=0;j<=sections;j++) {
+      const v=j/sections;
+      const r=-.085+.83*v;
+      vertices.push(p.x+r*d.z,p.y-.095+.125*Math.sin(v*Math.PI)-.21*v*v,
+        p.z-r*d.x+.17*v*v);
+      uv.push(t,v);
+      if(i && j) {
+        const a=i*(sections+1)+j, b=a-sections-1;
+        indices.push(b-1,a-1,b,b,a-1,a);
+      }
+    }
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  geometry.setIndex(indices);
+  const material=new THREE.ShaderMaterial({
+    uniforms:{ power }, side:THREE.DoubleSide, transparent:true, depthWrite:false, toneMapped:false,
+    vertexShader:`varying vec2 edge;
+      void main(){
+        edge=uv;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }`,
+    fragmentShader:`varying vec2 edge;
+      uniform float power;
+      void main(){
+        float t=abs(edge.x);
+        float u=edge.y;
+        float hot=exp(-pow(abs(u-.29)*8.,2.));
+        float flux=(.68+.32*exp(-t*6.))*(1.-smoothstep(.84,1.,t));
+        float a=smoothstep(.02,.26,u)*(1.-smoothstep(.25,.96,u));
+        vec3 col=mix(vec3(.98,.145,.028),vec3(1.,.74,.33),hot);
+        gl_FragColor=vec4(col,min(.97,2.42*power*flux*a));
+        #include <colorspace_fragment>
+      }`,
+  });
+  material.forceSinglePass=true;
+  const layer=new THREE.Mesh(geometry,material);
+  layer.name='Windward shock layer';
+  return layer;
+}
+
 // All rounds advance counterclockwise looking down the path. A single mesh carries
 // both wing tips, upper and lower skin, plus end caps.
 function closedSweep(segments, sides, at, region = () => 0) {
@@ -172,6 +228,23 @@ function addCrown(root, pearl, coldPearl, gold, goldShadow) {
   }
 }
 
+// A quieter, aerospace-grade surface treatment. The former crown petals and
+// tail rings read like jewelry from the chase camera. These flush lines keep
+// the ELYSANTHEM language while preserving the silhouette and the cockpit.
+function addStreamlinedPattern(root, gold, goldShadow) {
+  for (const side of [-1, 1]) {
+    piping(root, [
+      V(side * .16, .255, -2.92), V(side * .22, .278, -2.18),
+      V(side * .34, .302, -.98), V(side * .61, .303, .32),
+      V(side * 1.02, .262, 1.52), V(side * 1.42, .208, 2.42),
+    ], .010, gold, 'FlushStreamlinePattern');
+    piping(root, [
+      V(side * .36, .224, -1.76), V(side * .62, .235, -.62),
+      V(side * 1.18, .214, .63), V(side * 1.70, .162, 1.72),
+    ], .006, goldShadow, 'FlushStreamlineShadow');
+  }
+}
+
 function starGeometry() {
   const positions = [];
   const colors = [];
@@ -215,6 +288,86 @@ const NACELLE = [
   [3.28, .285, -.012, .248, .226],
   [3.40, .224, -.010, .190, .175],
 ];
+
+// Smooth, station-based aircraft hulls used by the two independent flight craft.
+const NIGHT_HULL = [
+  [-3.9,.018,.15,.02,.02,0],[-3.35,.12,.14,.08,.06,0],[-2.5,.24,.12,.14,.11,.01],
+  [-1.5,.36,.1,.20,.16,.02],[-.35,.58,.08,.25,.18,.03],[.55,1.55,.06,.27,.20,.12],
+  [1.1,2.45,.05,.22,.18,.24],[1.65,2.0,.04,.18,.15,.18],[2.35,.9,.06,.15,.12,.08],[2.7,.02,.08,.03,.03,0],
+];
+const SOLAR_HULL = [
+  [-3.0,.02,.18,.02,.02,0],[-2.55,.18,.16,.10,.08,0],[-1.7,.37,.13,.20,.14,.02],
+  [-.6,.61,.11,.28,.19,.06],[.35,1.1,.10,.31,.21,.10],[1.05,1.52,.09,.28,.20,.12],
+  [1.65,1.32,.08,.23,.17,.08],[2.28,.65,.10,.16,.13,.03],[2.62,.02,.12,.03,.03,0],
+];
+
+function makeFlightVariant(id, mats) {
+  const group = new THREE.Group(); group.name = id === 'nightwing' ? 'NightwingInterceptor' : 'SolarisSunGlider';
+  const isNight = id === 'nightwing';
+  const hull = isNight ? NIGHT_HULL : SOLAR_HULL;
+  const bodyMat = isNight ? mats.night : mats.pearl;
+  addMesh(group, closedSweep(64,64,(t,a)=>airfoilPoint(hull,t,a)), bodyMat, `${id}ContinuousHull`);
+  // recessed cockpit, embedded close to the spine
+  const canopy = isNight ? [[-2.72,.01,.27,.02,.04],[-2.34,.16,.30,.09,.08],[-1.76,.24,.32,.14,.12],[-1.1,.22,.30,.12,.1],[-.72,.01,.25,.02,.03]]
+    : [[-2.18,.01,.29,.02,.04],[-1.82,.18,.32,.10,.08],[-1.25,.27,.34,.16,.12],[-.62,.22,.31,.12,.1],[-.3,.01,.26,.02,.03]];
+  addMesh(group, closedSweep(28,32,(t,a)=>airfoilPoint(canopy,t,a)), mats.glass, `${id}InsetCanopy`);
+  const wingTip = [0,0,0];
+  for(const side of [-1,1]) {
+    piping(group,hullTrim(hull,side,.17,.9,t=>1.1-.34*Math.sin(t*Math.PI)),.023,mats.gold,'DorsalSpine');
+    piping(group,hullTrim(hull,side,.39,.88,t=>1.32+.18*t),.017,isNight?mats.cyan:mats.dark,'DriveChannel');
+  }
+  if (isNight) {
+    for (const s of [-1,1]) {
+      // swept triangular wing planform represented by a lofted airfoil, plus canted twin tails
+      const wing = [[-.95,.06,.08,.05,.04,0],[-.5,.38,.06,.08,.05,.03],[.15,1.05,.04,.10,.06,.08],[.9,1.72,.03,.08,.05,.15],[1.18,.04,.04,.02,.02,0]];
+      addMesh(group, closedSweep(28,24,(t,a)=>airfoilPoint(wing,t,a,s*.56)), mats.night, 'NightwingSweptDelta');
+      const fin = [[1.03,.012,.18,.02,.02,0],[1.62,.045,.32,.23,.17,0],[2.24,.055,.52,.38,.39,0],[2.48,.022,.19,.02,.02,0]];
+      addMesh(group, closedSweep(18,20,(t,a)=>{
+        const point=airfoilPoint(fin,t,a,s*.58);
+        point.x+=s*.38*point.y;
+        return point;
+      }), mats.night, 'NightwingCantedTail');
+      piping(group,hullTrim(hull,s,.26,.76,t=>.22+.13*t),.032,mats.cyan,'NightwingChine');
+      const pod=[[.08,.036,.14,.025,.03],[.9,.23,.185,.19,.14],[2.3,.29,.15,.23,.25],[2.7,.205,.11,.195,.19]];
+      addMesh(group,closedSweep(22,24,(t,a)=>airfoilPoint(pod,t,a,s*.56)),mats.dark,'InterceptorDrive');
+      const aft=[[-.15,.16,.12,.06,.05,.02],[.45,.32,.19,.14,.11,.06],[1.2,.46,.26,.21,.16,.12],[2.05,.39,.23,.2,.15,.16],[2.56,.13,.11,.08,.06,.06]];
+      addMesh(group,closedSweep(28,20,(t,a)=>airfoilPoint(aft,t,a,s*.56)),mats.dark,'NightwingAftLoadFairing');
+      driveArc(group,aft,s,.56,mats.channels,'NightwingAftArc');
+      const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(.142,.17,.15,24),mats.cyan);
+      nozzle.rotation.x=Math.PI/2; nozzle.position.set(s*.56,.11,2.693); nozzle.name='NightwingCyanNozzle'; group.add(nozzle);
+    }
+    wingTip.splice(0,3,2.43,.29,1.1);
+  } else {
+    for (const s of [-1,1]) {
+      // broad swept solar sail with segmented dark photovoltaic tiles and gold edge piping
+      const engine = new THREE.Mesh(new THREE.CylinderGeometry(.13,.19,.63,24), mats.dark);
+      engine.rotation.x=Math.PI/2;
+      engine.position.set(s*.47,.08,2.16);
+      group.add(engine);
+      const iris = new THREE.Mesh(new THREE.CylinderGeometry(.115,.115,.04,24), mats.cyan);
+      iris.rotation.x=Math.PI/2;
+      iris.position.set(s*.47,.08,2.48);
+      group.add(iris);
+      const aft=[[-.18,.14,.11,.05,.04,.02],[.4,.32,.19,.14,.11,.06],[1.16,.47,.27,.21,.16,.12],[2.04,.4,.23,.2,.15,.16],[2.56,.13,.1,.08,.06,.06]];
+      addMesh(group,closedSweep(28,20,(t,a)=>airfoilPoint(aft,t,a,s*.49)),mats.dark,'SolarisAftLoadFairing');
+      driveArc(group,aft,s,.49,mats.channels,'SolarisAftArc');
+      const sail = [[-.8,.10,.04,.04,.03,.02],[-.35,.60,.03,.055,.04,.08],[.32,1.20,.02,.06,.04,.14],[1.02,2.04,.01,.05,.035,.2],[1.42,.03,.02,.02,.02,0]];
+      addMesh(group, closedSweep(34,20,(t,a)=>airfoilPoint(sail,t,a,s*.76)), mats.dark, 'SolarisPhotovoltaicSail');
+      for(let k=0;k<5;k++) {
+        const seam=Array.from({length:20},(_,i)=>{
+          const a=.08+k*.11;
+          const p=airfoilPoint(sail,.19+.69*i/19,s>0?a:Math.PI-a,s*.76);
+          p.y+=.008;
+          return p;
+        });
+        piping(group,seam,k===0?.026:.012,mats.gold,'SolarisSailRim');
+      }
+    }
+    wingTip.splice(0,3,2.78,.21,1.02);
+  }
+  group.userData.wingTip=wingTip;
+  return group;
+}
 
 // Geometry references for related surface models. Keep the flight assembly intact.
 export { closedSweep as skiffSweep, starGeometry as skiffStar };
@@ -308,10 +461,55 @@ function addLandingSupports(gear, pearl, coldPearl, gold, dark) {
   }
 }
 
+// Keep the luminous seam on the fairing, even as its section tapers.
+function driveArc(group,stations,side,offset,channels,name) {
+  const path=hullTrim(stations,side,.09,.965,t=>.72+.58*t);
+  for(const point of path)point.x+=side*offset;
+  piping(group,path,.042,channels[side>0?1:0],name);
+}
+
+// A load-bearing spine folds up from each drive pod into a swept rudder.
+// The outer inlays use the same curved surface as the pearl wing.
+function addPearlDorsal(group,side,frame,gold,channels) {
+  const spine=[[-1.46,.035,.37,.04,.055],[-.55,.19,.38,.17,.13],
+    [.54,.31,.38,.26,.21],[1.57,.39,.31,.31,.22],[2.46,.355,.24,.27,.19],
+    [3.15,.252,.112,.164,.12],[3.38,.18,.08,.12,.1]];
+  const point=(t,a)=>{
+    const p=airfoilPoint(spine,t,a);
+    p.x+=side*(.74+.77*THREE.MathUtils.smoothstep(t,0,.82));
+    return p;
+  };
+  addMesh(group,closedSweep(32,18,point),frame,'PearlDriveSpine');
+  const channel=channels[side>0?1:0];
+  piping(group,Array.from({length:29},(_,i)=>point(.08+.9*i/28,side>0?1.02:Math.PI-1.02)),
+    .053,channel,'PearlDriveSeam');
+  const blade=[[.46,.024,.42,.026,.034],[1.12,.085,.5,.17,.17],
+    [2.1,.091,.72,.41,.39],[2.74,.041,.92,.36,.36],[2.94,.013,1.23,.033,.04]];
+  const swept=(t,a)=>{
+    const p=airfoilPoint(blade,t,a);
+    p.x+=side*(1.10+.64*(p.y-.4)+.29*t);
+    return p;
+  };
+  addMesh(group,closedSweep(24,12,swept, j=>j>=2&&j<5?1:0),[frame,gold],'PearlRudder');
+  piping(group,Array.from({length:19},(_,i)=>swept(.26+.72*i/18,Math.PI/2)),
+    .036,channel,'PearlRudderLight');
+  const inlay=(t,a)=>{
+    const u=.35+.44*t;
+    const angle=.99-.76*Math.sin(t*2.18)+Math.cos(a)*(.012+.148*Math.sin(t*Math.PI));
+    const p=airfoilPoint(HULL,u,side>0?angle:Math.PI-angle);
+    p.y+=.012+.035*Math.sin(a);
+    return p;
+  };
+  addMesh(group,closedSweep(40,12,inlay),frame,'SweptWingInlay');
+  piping(group,Array.from({length:28},(_,i)=>inlay(.11+.84*i/27,Math.PI/2)),
+    .028,gold,'WingInlayEdge');
+}
+
 export function createElysanthemSkiff(detail = 'full', billboardGlow) {
   const root = new THREE.Group();
   root.name = 'ElysanthemDescentSkiff';
   const { pearl, coldPearl, gold, goldShadow, dark, glass, cyan, hot } = createSkiffFinishes();
+  const channels=[cyan.clone(),cyan.clone()];
 
   const hull = closedSweep(70, 72, (t, angle) => airfoilPoint(HULL, t, angle),
     (j) => (j >= 40 && j < 68 ? 1 : 0));
@@ -319,6 +517,7 @@ export function createElysanthemSkiff(detail = 'full', billboardGlow) {
   addMesh(root, closedSweep(42, 40, (t, angle) => airfoilPoint(CANOPY, t, angle)), glass, 'InsetPanoramicCanopy');
 
   for (const side of [-1, 1]) {
+    addPearlDorsal(root,side,dark,gold,channels);
     piping(root, hullTrim(HULL, side, .045, .94, (t) => .82 - .59 * Math.sin(Math.PI * t)), .020, gold,
       'ChampagneWingFillet');
     piping(root, hullTrim(HULL, side, .32, .78, (t) => .095 + .12 * Math.sin(Math.PI * t)), .010, goldShadow,
@@ -334,32 +533,31 @@ export function createElysanthemSkiff(detail = 'full', billboardGlow) {
       dark, 'RecessedIonNozzle');
     nozzle.rotation.x = Math.PI / 2;
     nozzle.position.set(x, -.009, 3.423);
-    for (const [radius, section, material, offset] of [
-      [.218, .018, gold, .068], [.151, .013, cyan, .079], [.083, .011, hot, .064],
-    ]) {
-      const ring = addMesh(root, new THREE.TorusGeometry(radius, section, 7, 36), material, 'IonNozzleAnnulus');
-      ring.position.set(x, -.009, 3.423 + offset);
-    }
+    const emitter = addMesh(root, new THREE.CylinderGeometry(.092, .118, .018, 20), cyan, 'IonNozzleEmitter');
+    emitter.rotation.x = Math.PI / 2;
+    emitter.position.set(x, -.009, 3.485);
     piping(root, [
       V(side * 1.76, .19, 2.65), V(side * 1.52, .30, 2.49), V(side * 1.25, .43, 2.29),
       V(side * 1.06, .54, 2.18), V(side * .97, .61, 2.22),
     ], .088, pearl, 'CrownWingRootBrace');
   }
 
-  addCrown(root, pearl, coldPearl, gold, goldShadow);
+  addStreamlinedPattern(root, gold, goldShadow);
+  const baseModel = new THREE.Group(); baseModel.name='ElysanthemPearlDescentCraft';
+  for (const child of [...root.children]) baseModel.add(child);
+  root.add(baseModel);
+  const nightMat = new THREE.MeshPhysicalMaterial({color:'#1d355e', emissive:'#0d2144', emissiveIntensity:.36, roughness:.29, metalness:.36, clearcoat:.8});
+  const nightwing = makeFlightVariant('nightwing',{night:nightMat,pearl,gold,dark,glass,cyan,channels});
+  const solaris = makeFlightVariant('solaris',{night:nightMat,pearl,gold,dark,glass,cyan,channels});
+  root.add(nightwing,solaris);
   const heart = new THREE.Group();
   heart.name = 'SuspendedCyanStarHeart';
-  heart.position.set(0, CORE_Y, CORE_Z);
+  heart.position.set(0, .34, .34);
   root.add(heart);
   const crystal = new THREE.Mesh(starGeometry(), new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }));
+  crystal.scale.setScalar(.34);
   crystal.name = 'MultiAxisCrystalCore';
   heart.add(crystal);
-
-  // Broken orbital rails leave the lobes and the core individually readable.
-  for (const angle of [Math.PI / 6, Math.PI / 6 + TAU / 3, Math.PI / 6 + 2 * TAU / 3]) {
-    const arc = addMesh(heart, new THREE.TorusGeometry(.56, .009, 5, 24, .91), cyan, 'CoreFieldArc');
-    arc.rotation.set(.52, -.22, angle);
-  }
 
   const gear = new THREE.Group();
   gear.name = 'LandingGear';
@@ -377,13 +575,56 @@ export function createElysanthemSkiff(detail = 'full', billboardGlow) {
       engines.push(exhaust);
     }
     coreHalo = billboardGlow('#2ba8ff', 1.38, 1.38, .72);
-    coreHalo.position.set(0, CORE_Y, CORE_Z);
+    coreHalo.position.set(0, .34, .34);
     coreHalo.name = 'CyanStarBloom';
     root.add(coreHalo);
   }
 
   root.userData.engines = engines;
+  root.userData.variant = 'elysanthem';
+  root.userData.shipId = 'elysanthem';
+  root.userData.flightProfile = 'elysanthem';
+  root.userData.setVariant = (variant = 'elysanthem') => {
+    const id = ['elysanthem','nightwing','solaris'].includes(variant) ? variant : 'elysanthem';
+    if (root.userData.wingTip && root.userData.variant===id) return id;
+    const sets = {
+      elysanthem: [ELYSANTHEM_PALETTE.pearlColor,ELYSANTHEM_PALETTE.coldPearlColor,
+        ELYSANTHEM_PALETTE.goldColor,0xc47f34,ELYSANTHEM_PALETTE.subframeColor,ELYSANTHEM_PALETTE.azureGlassColor],
+      nightwing: ['#dceeff','#233c65','#6ce8ff','#2e8db8','#0a162b','#0d6da7'],
+      solaris: ['#fff4dd','#d6a064','#ffd269','#a85232','#193152','#145a77'],
+    };
+    const [pearlColor,coldColor,goldColor,shadowColor,darkColor,glassColor]=sets[id];
+    pearl.color.set(pearlColor); coldPearl.color.set(coldColor); gold.color.set(goldColor);
+    goldShadow.color.set(shadowColor); dark.color.set(darkColor); glass.color.set(glassColor);
+    baseModel.visible = id === 'elysanthem';
+    nightwing.visible = id === 'nightwing';
+    solaris.visible = id === 'solaris';
+    root.userData.flightProfile = id;
+    root.userData.variant=id;
+    root.userData.shipId=id;
+    root.userData.wingTip=(id==='elysanthem' ? [3.92,.43,1.02] : id==='nightwing' ? nightwing.userData.wingTip : solaris.userData.wingTip).slice();
+    const jet=id==='nightwing' ? [.56,.11,2.81] : id==='solaris' ? [.47,.08,2.51] : [1.51,-.009,3.55];
+    for (const engine of engines) engine.position.set(Math.sign(engine.position.x)*jet[0],jet[1],jet[2]);
+    gear.scale.x=baseModel.visible ? 1 : .53;
+    gear.scale.z=baseModel.visible ? 1 : .74;
+    heart.visible=baseModel.visible;
+    if (coreHalo) coreHalo.visible=baseModel.visible;
+    root.userData.setFlightLoad?.(0,0);
+    return id;
+  };
+  root.userData.setVariant('elysanthem');
   root.userData.setDetail = (nextDetail) => { gear.visible = nextDetail === 'full'; };
+  root.userData.setFlightLoad = (boost = 0, signedTurn = 0) => {
+    const power = THREE.MathUtils.clamp(Number.isFinite(boost) ? boost : 0, 0, 1);
+    const turn = THREE.MathUtils.clamp(Number.isFinite(signedTurn) ? signedTurn : 0, -1, 1);
+    const amber=solaris.visible;
+    for(let i=0;i<2;i++){
+      const intensity=.53*power+.45*Math.max(0,i?turn:-turn);
+      channels[i].color.setHex(amber?0xf69b22:0x0baed7)
+        .lerp(amber?hot.color:cyan.color,intensity).multiplyScalar(.72+1.28*intensity);
+    }
+  };
+  root.userData.setFlightLoad(0, 0);
   root.userData.setDetail(detail);
   root.userData.animate = (timeSeconds, throttle01 = 0, reduced = false) => {
     const t = Number.isFinite(timeSeconds) ? timeSeconds : 0;
