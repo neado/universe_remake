@@ -55,13 +55,16 @@ vec3 regionPaint(vec3 color,vec2 p,float alt,float steep,float veins) {
   }
   if(volcano>0.) {
     float ring=exp(-sq((rv-2350.)/530.));
+    float calderaBand=exp(-sq((rv-2350.)/155.));
     // Preserve outcrops on the steep caldera wall. A constant cliff colour
     // erased all sense of scale at lake level.
     float ridge=texture2D(rock,(rot*p+alt*vec2(.42,-.17))/vec2(375.,830.)).r;
     float band=.5+.5*sin(.044*alt+ridge*6.+sin(dot(p,vec2(.012,.005))));
     float stratum=smoothstep(.26,.79,.37*veins+.40*ridge+.23*band);
     vec3 basalt=mix(vec3(.145,.174,.219),vec3(.54,.46,.39),stratum);
-    basalt+=ring*vec3(.102,.042,.012);
+    // A warm inner caldera band gives the ring wall a readable volcanic
+    // identity from the panorama camera while leaving the lake itself cool.
+    basalt+=ring*vec3(.14,.052,.014)+calderaBand*vec3(.16,.045,.008);
     float shelf=(1.-smoothstep(80.,480.,alt))*(1.-smoothstep(.24,.91,steep));
     basalt=mix(basalt,mix(vec3(.066,.246,.171),vec3(.43,.58,.232),ridge),shelf);
     basalt=mix(basalt,vec3(.905,.901,.855),smoothstep(1180.,1490.,alt+190.*stratum)*.87);

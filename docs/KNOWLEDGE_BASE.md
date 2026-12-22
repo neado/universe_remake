@@ -2,6 +2,12 @@
 
 新会话读取 [执行约定](../AGENTS.md) 和 [当前状态索引](PROJECT_COMPLETION.md#当前状态索引)，按下表搜索所需符号，专项 Skill 把数值和细节放在 references。先读任务对应行；历史资料在定位复现、回退或比较时按需查阅。
 
+### 2026-12-22 火山环湖全景复拍
+
+- `src/data/flight-scenes.js` 的 `volcanolake-panorama` 使用湖心上方机位，当前参数为 2.2 km 高度、湖心坐标和朝南视线。外侧环壁机位会被近坡遮挡，湖心机位更稳定地保留湖水、浪纹、环壁和远山。
+- `src/scene/earth-landforms.js` 以窄暖色内环增强火山口边界，`src/scene/earth-watershed.js` 只在火山区域混入受视距衰减的环壁色带，普通山谷不受影响。
+- 证据目录为 `D:/SolarAtlasLogs/atlas-lowpass-1222/volcano-refine/`。`volcano8` 构建主包为 `6f9f41c09689a0a51a096795bec4f0cd1684097abb1cfc32ab42988a0ba389b8`，探索包为 `391e1a83c48f666415d5671b600dcdf0612d1e9807a09d4bd96dfb3e300531b2`。浏览器 DOM 验收确认入口、标题、`2.2 km` 高度读数和无控制台错误，截图服务在部分 IAB 会话中超时，不能替代完整视觉验收。
+
 ## 深空启航与未知信号
 
 ### 2026-12-21 星图 23 条航线接管后近掠

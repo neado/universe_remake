@@ -270,6 +270,13 @@ vec3 alpineColor(vec2 p,vec3 v,float t,vec3 back) {
   float aerialDistance=smoothstep(4200.,16000.,t);
   vec3 aerialTint=mix(vec3(.25,.39,.56),vec3(.58,.76,.88),day);
   color=mix(color,mix(color,aerialTint,.28),aerialDistance);
+  // Keep the caldera rim legible through the distance haze. The accent is
+  // restricted to the volcanic ring so the ordinary alpine valley stays cool.
+  float volcanoArea=(1.-smoothstep(4050.,4900.,length(p-vec2(9200.,-5000.))))
+    *step(3500.,abs(p.x));
+  float calderaRim=exp(-sq((length(p-vec2(9200.,-5000.))-2350.)/260.));
+  vec3 rimTint=mix(vec3(.09,.12,.16),vec3(.38,.20,.09),calderaRim);
+  color=mix(color,rimTint,volcanoArea*calderaRim*.34);
   float lake=smoothstep(.043,.155,land.b);
   if(lake>0.) color=mix(color,alpineLake(p,v,land.b,t),lake);
   float haze=1.-exp(-max(0.,t-950.)*.000081*exp(-h/11000.));
