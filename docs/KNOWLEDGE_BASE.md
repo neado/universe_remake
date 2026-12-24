@@ -1,6 +1,91 @@
 # ATLAS DRIFT 项目知识库
 
-新会话读取 [执行约定](../AGENTS.md) 和 [当前状态索引](PROJECT_COMPLETION.md#当前状态索引)，按下表搜索所需符号，专项 Skill 把数值和细节放在 references。先读任务对应行；历史资料在定位复现、回退或比较时按需查阅。
+新会话读取 [执行约定](../AGENTS.md) 和 [当前状态索引](PROJECT_COMPLETION.md#当前状态索引)，按下表搜索所需符号，专项 Skill 把数值和细节放在 references。建筑设计的当前总览见 [ELYSANTHEM 水晶庭院建筑设计更新](FUTURE_COURTYARD_DESIGN.md)。本次会话的合并边界和日志遗留见 [会话交接记录](SESSION_HANDOFF_20261224.md)。先读任务对应行；历史资料在定位复现、回退或比较时按需查阅。
+
+### 2026-12-24 水晶庭院室内角色、二楼与农业环带
+
+- Blender 几何保持 `crystal39` 的圆润主体。中央和侧翼只保留局部水晶切片，连续曲线镂空环带继续占据原挡光板位置。最终复拍位于 `D:/SolarAtlasLogs/anime-catgirl-blender/facade-v5/crystal39/`，主视图为 `front.png` 和 `terrace.png`。只读审图确认没有回到直线矩形外壳，侧翼环带略抢眼但可集成。
+- `src/scene/future-habitat.js` 将幕墙改为半透明冰蓝材质，保留第 0 层环境画面并启用 `HABITAT_LAYER`，室内可以透过玻璃看到天空和地表。新增二楼夹层、玻璃栏板、窗带和八级楼梯，`floorHeightAt` 为角色移动提供平层、楼梯和二楼高度。
+- `src/scene/future-ground-assets.js` 在房屋外围加入同风格农业环带。六块耕作地、灌溉渠、三座五叶风车和两座水晶温室共用冰蓝玻璃、香槟金丝和青色导光材质，风车按时间旋转，进入室内时随基地外景一起隐藏。角色加载后挂载房屋前的 EVA 资产到既有移动根节点，`Idle/Walk/Run` 动画由移动状态驱动。
+- 运行接线完成后，离线版 `dist/atlas-drift.html` 重新构建，`assets/combat/future-courtyard.glb` 与 `dist/assets/combat/future-courtyard.glb` SHA-256 均为 `1C72B68C1128730BD168B7A111A9F8BAEEC475E73BE2F195B9C391FCDDEDFADC`。隔离 Chrome 已实际进入地表并确认 `cityReady=true`、`crewReady=true`、`controlledBound=true`，受控角色名称为 `House-front crew · controlled traveller`，玻璃材质计数为 32。当前自动化环境的键盘移动在落地后没有稳定接管角色，因此二楼仍需手动在本地页面走楼梯复核。本轮仅生成本地版本，未提交、未推送、未部署。
+
+### 2026-12-23 环带成为建筑外立面骨架 revision 33
+
+- 在 revision 32 的宽型三环基础上，环带改为上层幕墙的外骨骼。环中心沿建筑前后方向做浅包络，侧翼回收至屋面边界，玻璃房体嵌在环带之间，入口和室内视线保持开放。三条环仍保留 32 站镂空、0.82 半宽、香槟金与冰蓝交叉格构。
+- 结构审计为 `revision=33`、下部 `habitatFaces=240`、`FiligreeStar_CrystalShell=240`、`petalPanels=3`，蓝色支架对象为 0。Blender 1080p 复拍位于 `D:/SolarAtlasLogs/anime-catgirl-blender/facade-v5/crystal33/`。
+- 接入后的 GLB 与 `dist/assets/combat/future-courtyard.glb` SHA-256 均为 `691F340070310DDB5ED375C84A13AE7AAC8565DF0BA9AF878CE4B1A99ADE3E5F`。普通与清晰光照 Edge 验收分别在 38.979 秒和 39.902 秒通过，错误数为 0，结构化记录为 `crystal33-edge.json` 和 `crystal33-clear-edge.json`。本轮仍是本地离线构建，没有提交或线上发布。
+
+### 2026-12-23 宽型互锁环带与统一晶体外立面 revision 32
+
+- `tools/blender/build_crystal_courtyard.py` 以参考板的三环数学构图重做外立面。三条 32 站斜向互锁环使用宽型冰蓝 `filigreeGlass`，每四站保留结构性镂空，并在每个保留段加入香槟金与冰蓝交叉格构。环带半宽为 0.82，带浅层深度编织，正面不再读成单一透明穹顶。
+- 星核降到环带中心高度，建筑幕墙、环带和星核共用冰蓝水晶与香槟金语言。结构审计为 `revision=32`、下部 `habitatFaces=240`、`FiligreeStar_CrystalShell=240`、`petalPanels=3`，蓝色支架对象为 0。
+- 最终 Blender 复拍证据位于 `D:/SolarAtlasLogs/anime-catgirl-blender/facade-v5/crystal32/`，包含 `front.png`、`terrace.png`、`above.png`、`crown.png`、`petal.png` 和 `future-courtyard.blend`。接入后的 GLB 与 `dist/assets/combat/future-courtyard.glb` SHA-256 均为 `1CBBC2A3FB4D28B33427724082607BBC55FB71DA24BA33CB2B4919F61141BFDA`。
+- 隔离 Edge 普通与清晰光照验收分别在 34.294 秒和 39.302 秒通过，错误数为 0，均完成进入、退出、转向及 `terrace/front/crown/above` 四个机位截图。结构化记录为 `D:/SolarAtlasLogs/anime-catgirl-blender/facade-v5/crystal32-edge.json` 与 `crystal32-clear-edge.json`。本轮仍是本地离线构建，没有提交或线上发布。
+
+### 2026-12-23 22:18 悬浮水晶核心建筑体量统一
+
+- 当前主模型为 `assets/combat/future-courtyard.blend`，同内容副本为 `assets/combat/future-courtyard-crystal.blend`，网页使用 `assets/combat/future-courtyard.glb`。旧工程保存在 `assets/combat/future-courtyard-legacy.blend`，星核上一版保存在 `assets/combat/future-courtyard-star.blend`。
+- 建筑轮廓继续收窄上层体量，取消蓝色能量翼和支架。下部新增与飞船星核同源的 `Crystal Habitat / 240 facet shell`，真实使用 32 个星尖、240 个晶面，外层以冰蓝晶体，边缘以香槟金花丝和冰蓝细格构成。
+- 屋顶天窗从横向椭圆盖板收束为中央晶体口袋，悬浮星核与建筑之间保留可读的空气间隙。遮阳板孔洞保持四面切晶，外层金边与主体晶面共用同一方向节奏。
+- `src/scene/courtyard-optics.js` 将当前画面复制到帧缓冲纹理，在幕墙切面上按视角偏移采样。侧翼加入冷蓝边缘反射，室内加入书架灯带、暖色局部反弹和地面接触明暗。屋顶星核和下部晶体壳均保留 32 个星尖、240 个晶面、金花丝、中心暖光和缓慢自转。
+- `src/scene/future-ground-assets.js` 在加载 GLB 后替换静态星核并启用幕墙光学材质。玻璃的帧缓冲在 1600×900 实机画面中有效，实测截图字段 `capture=1`。光照预设切换会同步改变幕墙和晶核的亮度。
+- `src/scene.js` 使用 `courtyardTerrain` 让建筑、桥面和角色共享一块平整地基。接近门廊时角色不会沿原始山坡下沉，离开建筑后恢复地形高度。
+- Blender 13 号构建证据位于 `D:/SolarAtlasLogs/anime-catgirl-blender/facade-v5/crystal13/`。结构审计确认 `revision=13`、下部 `habitatFaces=240`、屋顶 `roofFaces=240`、蓝色支架对象为 0。独立 Edge 实机证据位于 `crystal13/result.json` 与 `crystal13-clear/result.json`，普通与晴天均完成进入、退出、转向和四个机位截图，错误数为 0，运行约 35–37 秒。离线单文件已重新构建并将 GLB 哈希同步到 `dist/assets/combat/future-courtyard.glb`。
+
+### 2026-12-23 20:42 地球基地的无柱幕墙与 ELYSANTHEM 屋顶星核
+
+- 本地模型源为 `assets/combat/future-courtyard-star.blend`。旧版 `future-courtyard.blend` 在桌面有未保存的编辑，单独保留。游戏和离线页共用 `assets/combat/future-courtyard.glb`。湖面、山景和摄影灯只用于 Blender 展示。
+- 用 Blender 5.2.1 后台加载基地工程，运行 `blender -b assets/combat/future-courtyard-star.blend --python-exit-code 17 --python tools/blender/build_crystal_courtyard.py -- D:/SolarAtlasLogs/新建独立目录 final`。需要 Node 在 PATH 中，输出目录必须与输入分开。脚本在内存副本中重建模型，导出的工作文件名为 `future-courtyard.blend`。核对后再接入。
+- `ship_core_geometry.mjs` 从飞行用 `createFiligreeStarCore` 提取五组实体网格，按 (x, -z, y) 变换进 Blender。保留静态 GLB 展示能力。网页在 `AD_RoofCore` 下用同一工厂生成动态星核，替换静态子件，避免叠绘。只在室外可见且未开启减少动态时更新自转和内光。实时晶体和幕墙采用着色器近似，Cycles 使用透射、薄膜和补光。
+- 旧底模与占位模型曾因逐节点恢复可见性而重叠。现以组控制室内外和占位切换，用 `AD_Lobby` 的坐标对齐入口，镜头在室内单独渲染第 7 层，退回室外时恢复。实际室内为单独的可步行中庭，外立面后面的楼上书房只作陈设。
+- 本地证据在 `D:/SolarAtlasLogs/anime-catgirl-blender/facade-v3/`。重开工程记录 `star/verified-blend.log`，闭合星核 32 尖、240 面，两片外饰各 64 孔。四个 1080p 机位用时 147.1 秒。构建、语法及内嵌模型比对记录见 `star-final-build*.log` 与 `star/checks.json`。
+- 首轮从草坪仰看时星尖与屋檐相切，实机改为在锚点上方约 0.62 米悬浮，振幅约 0.11 米。独立无头 Edge 直接打开 `dist/atlas-drift.html#fly=entry`，走到入口，按 E 进出两轮并切换视角。复拍 `roof-web02/outside.png` 和 `roof-web02/turn.png`，自转、浮动与光强采样均变化，进出后锚点始终只有一个星核。详见 `roof-web02/result.json`。限本地离线流程，未部署。
+
+### 2026-12-23 11:34 地球航线与共享星图的隔离合并
+
+- 两个版本都从 `9218af8` 开始，12 个同路径文件中有 9 个产生文本冲突。飞行与大气快照为 `43c8aaf`，星系侧为 `e733c36`。保留主工作树。候选使用 `src/data/atlas-systems.js` 和 `src/data/explore-route-registry.js` 映射内部飞行编号和公开目录编号。五个同源目录有两种入口，另六个系统保留不同的观测和飞行世界。行星、卫星和旧收藏按实际系统与天体 ID 恢复，异步切换完成后核对解析出的系统编号。
+- M 打开航程星图，/ 打开主图谱导航。航程对话框已打开时 / 只聚焦当前搜索框。导航抽屉可见时会话输入让出键盘，Esc 只关闭当前抽屉。修复跃迁提示未绑定造成的启动异常。抵达镜头结束后进入共享图谱，在当前恒星系全景按 W 可接管。
+- 快速切离黑洞和星门时，原有特效清理路径会先于图谱的材质队列释放尚在链接的程序。现在由图谱统一处理场景树回收，星门和预览材质也通过 `retireMaterial` 等待，关闭渲染器时清空队列。全星系跟踪中释放 365 个程序，未发现未就绪删除或失效访问。无跟踪的实飞也没有 GL_INVALID_VALUE 或上下文丢失。TRAPPIST-1e 卫星地形的高度采样仍有 X3595 警告。
+- 本地快速门禁按合并路径运行，81 项实际执行通过，含四种构建。`--no-cache` 不写共享缓存。用 `node tools/capture-atlas-navigation.cjs dist/explore/atlas-explore.html <新目录>` 复测 11 个星系、银河切换、抽屉、跃迁与抵达接管。另实测 Kepler-22b 自由飞行、TRAPPIST-1e 观测和返回，以及旧链接 `system:flight-gargantua-bh` 进入后按 W 加速接管。主图谱离线版 `3aa594ba`，探索页 `e9148177`。两个文件按原目录相对路径互跳。
+- 1280×720 独立 Edge 首个真实画面 8.10 秒，8.38 秒实点悬停，8.81 秒确认高度继续下降。近云与地表 26.78 秒均已绘制，高度 84.3 km。首帧 PNG 与合并前相同。独立计时飞行记录 3,360 帧，最后 420 m 的 95 分位为 17 ms，最大 34 ms，2.3 km 处有 84 ms、触地后有 100 ms 间隔。角色环视接管成功。 本次没有重测内置浏览器双开负载，也没有实飞全部星系对。完整日志位于 `D:/SolarAtlasLogs/atlas-merge-1223-1058/`。
+
+### 2026-12-23 10:55 地球飞行首帧与双开负载
+
+- 过去从太空进入地球航线时，首帧等候地表和近云两套大型程序链接。现在 `src/main.js` 和 `src/scene.js` 先启动地球轨道材质编译，与场景生成并行。`src/scene/entry-view.js` 复用已编译的材质与统一参数，先展示真实轨道，三帧后开始准备近云。低于 88 km 才完成时淡入局部细节。无并行编译扩展时保留同步回退。
+- 远景的地貌与多层云在高负载下占用大量像素计算。原先静止后重设全分辨率，且重设和着陆预热会在同一帧执行。`src/scene/earth-sky-resolution.js` 单独调整远景绘制尺寸，每帧在 GPU 上合成，星舰和基地仍走主场景。连续五个重载帧后一次调整主画布，错开两帧预热，负载持续降低后逐档恢复，拍照保持原分辨率。重载时远山和云边会柔化。五个大气与云层源文件哈希未变。
+- 单文件 `a523db5c` 与前版 `69a7a882` 分别以独立 Edge 冷启动。`tools/capture-earth-startup.cjs` 首个太空画面 17.87 → 8.89 秒，首帧 PNG 完全一致。新版 9.16 秒已实点悬停，9.87 秒验证恢复下降，地表与近云在 25.55 秒、约 96.5 km 首次全部绘制。另一次无截图自动下降采样 3,450 帧，最后 1,360 m 至触地前最大 33 ms，角色环视可用。
+- 内置浏览器以 1280×720 双开，一张 32 m 花园基地，一张从太空落地。旧版与新版的 5,000–1,360 m 帧间隔中位数 333 → 100 ms，5 km 至触地前最大 383 → 133 ms，着陆后最大 567 → 267 ms。新版高空仍有 300 ms 间隔，重载近地多为 83–100 ms。内置浏览器有缓存且负载随时间变化，不能据此承诺稳定高帧率。
+- 32、12、5.9 km 实飞复拍的近白平均亮度与前版相差不超过 0.05 级。单独按 Z 键由 32 降至 5.9 km 采样 914 帧，无黑白帧、亮度突变或 WebGL 上下文丢失。12–6 km 局部近白占比 20.215%，仍超过 `check-cloud-transition.mjs` 的 20% 上限，故专项未通过。未降低白云亮度或放宽阈值。分包与单文件构建、目标 43 项、另 8 项专项及飞行渲染状态测试通过。见[本地计时和限制](D:/SolarAtlasLogs/atlas-entry-1223-0948/observations.md)与[十张复拍](D:/SolarAtlasLogs/atlas-entry-1223-0948/flight-check.html)。
+
+### 2026-12-23 09:08 地球接地前的首次绘制
+
+- 单独调用 `renderer.compile` 仍会把几何缓冲区上传、实例绑定、接触阴影和投影深度程序的首次使用留到临近基地时。现在 `src/scene/landing-preflight.js` 等程序就绪后，在高空按帧借用真实灯光、材质和几何，在主画面清屏前以小范围裁剪试绘。每帧最多三项，按 1.8 毫秒预算启动，单项驱动等待可能超过预算。保留正式场景的对象归属，恢复裁剪、绘制范围与阴影设置。`src/scene.js` 把接触阴影与再入外壳列入预热，沿用原来的云层、画质和着陆路径。
+- `tools/capture-earth-touchdown.cjs` 用独立 Edge 实际运行单文件的 `#fly=entry`，把 WebGL 调用记录、无截图计时、十张复拍分开。旧版 `eb47da41` 与新版 `69a7a882` 在 5.5 km 以下的 `bufferData` 数据量为 13,935,944 与 0 字节，程序链接 4 与 0 次。新版 GTX 1060 无绘制探针采样 3,442 帧，最后 1,360 m 最长 34 ms，接地后 17 个间隔最长 33 ms。角色环视可用。单页独显的旧版本也没有复现一秒卡顿。
+- 内置浏览器保留另一游戏标签，1280×720，1,360–420 m 与 420–90 m 的最长间隔本次为 167 / 83 ms，上轮为 1066 / 983 ms。两次整体负载不同。本次 5,000–1,360 m 仍有 283 ms，落地后仍有 250 ms。独立 Edge 的冷启动也仍耗时，不能据此判定全程稳定高帧率。
+- 32 / 12 / 6 km 自动下降复拍的近白像素均值变化小于 0.1 级。`capture-cloud-descent.cjs` 已按飞行仪表从 `#route-mode` 读取模式。另用真实 Z 键从 32 km 降到 5.9 km，共 896 帧，亮度连续性与地表可见度均达标。12–6 km 区域近白占比 20.073%，旧版对照 20.274%，均超过 `check-cloud-transition.mjs` 的 20% 上限，专项整体未通过。按本次要求保持白云亮度和层次，未改阈值。构建和目标 55 项通过，实跑 7 项，复用 48 项，未跳过。详见 [本地对照、帧时间与剩余限制](D:/SolarAtlasLogs/atlas-touchdown-1223-0840/observations.md)。
+
+### 2026-12-23 地球白云、轨道与近地交接
+
+- 白天的云在大气合成后泛灰，薄云与厚云容易一起失去对比。地球轨道云用 `earth-orbital-clouds.js` 的大尺度天气分区。当地云用 `earth-cloud-model.js` 的漫射光和直射光。在 `earth-moon-view.js` 中先还原未乘透明度的颜色，再按日照、亮度和光学厚度提亮云顶，最后重新乘透明度。仅加厚浓云核心，月光与暮光单算。云滴消光已为零的远段和完全挡在低山后的射线提前结束，保留原有采样位置。
+- `celestial-flight-styles.js` 将 acen-i 的三层侵蚀台阶用于火星峡壁，将 gargantua-edmunds 的天气扰动用于地球高云。两处均为程序化美术改编。地球与火星共用 `planet-relief.js`，终段用 `landing-relief.js` 从同一着陆网格取样。`planet-liquid.js` 的流向、波形与浪花可供地球流域、系外水面及指定冰面材质复用。
+- `orbit-bands.js` 控制近、中、远三档的平滑移镜，手动驾驶可接管。沿用可读性压缩尺度。轨道详情默认收起。下降和自由飞行使用 `src/ui/flight-console.js` 与同名 CSS，左下为速度、高度和阶段，右下为操作。摄影视角的轨道接近阶段不填虚构速度。
+- 约 700 米处多种实例程序与树冠、设施原先同时出现。`landing-preflight.js` 分帧准备普通、蒙皮和实例绘制，`planet-approach.js` 按距离错开地物材质，`earth-moon-terrain.js` 按空间分块与视距控制树冠细节。开发参数 `?flightTiming=1#fly=entry` 将帧间隔与场景 JS 提交耗时分别统计。新航线独立统计，默认入口没有诊断框。
+- 本地单文件 `eb47da41` 与 4187 服务逐字节一致，无外部资产。目标检查 55 项通过，其中本轮执行 5 项，哈希复用 50 项，未跳过。实际复拍 32、12、6 公里与湖畔夜景，完整地球自动下降到角色环视。另有交互与火星专项验证。保留另一游戏标签时，1280×720 的最终样本在 553 米和 356 米仍有 1066 和 983 毫秒帧间隔。近地提交三角面减少，整体流畅度仍待单页硬件复测。未执行本版逐帧亮度门禁。详见 [实测条件、原始分段读数与范围](D:/SolarAtlasLogs/atlas-flight-20261223-landing/observations.md) 和同目录专项日志。上轮轨道证据在 `D:/SolarAtlasLogs/atlas-orbit-1223-0205/`。
+
+### 2026-12-22 19:51 地球飞行冷启动与轨道云层
+
+- 低空入口为 `ATLAS-DRIFT-Lowpass-20261222-1951.html`，标准入口为 `ATLAS-DRIFT-Flight-20261222-1951.html`。两者都能离线运行，直达版仅在没有 URL 片段时设置 `#fly=lowpass`。原版仍保留。构建和复拍证据在 `D:/SolarAtlasLogs/atlas-flight-atmos-1222-1839/` 下，`release-20261222-1951.json` 记录文件和输入哈希。
+- 旧版主着色器在 D3D11 首次链接时阻塞约 26 秒。单改循环上限无明显改善。`entry-view.js` 将地表与本地体积云拆为两次绘制，共用地形、城市的射线终点和光照参数。低空首帧先绘制可驾驶的地形、水、天空和低云，后台完成两层编译并渐入。高空入口起飞前同时准备两层，避免下降中途首次绘制卡住。缺少并行编译扩展时直接使用完整效果。
+- 在 GTX 1060、隔离无头 Edge、1440×810、断网文件模式下，`old/summary.json` 和 `directD/summary.json` 的首个有效画面分别为 31.486 和 8.533 秒，新版 DOM 就绪 3.946 秒，W 键引起速度读数变化 8.745 秒。`directD/frames.json` 记录完整效果于 22.860 秒淡入完成，期间最大采样间隔 123 毫秒。较早的 `directC` 曾有 685 毫秒长帧，着色器首次绘制耗时会波动。实飞加速、转弯、换景及夜景图见 `directD/`。
+- 原先天空在命中球面与未命中处采用不同的颜色，云层还会在混合后被统一压低透明度。现在使用相对地平线的连续角度、同色远雾及光学厚度合成。本地云团在 18.5–88 公里保留随距离退化的轮廓，浓云核心和积雨云比薄雾保留得更久。山地按像素覆盖率淡出岩缝和水纹，远端保留分水岭的光照方向。
+- 三种舰体都按实际垂直运动调整俯冲、爬升和拉平速度。高空原地升降曾在按键后第 6–10 帧触发局部亮度反转检查，已按高度和水平飞行速度约束视野与俯仰变化。`logs/cloud-descent/atmos-flight-1951/flight.json` 经原始 `check-cloud-transition.mjs` 验证通过。32→5.8 公里共 826 帧，按键前有一次 300 毫秒间隔，按键后最大 83.7 毫秒。12–6 公里 270 帧，近白像素 3.32%，下方区域蓝绿像素 60.882%，均为图像指标。
+
+### 2026-12-23 探索航点并入主图谱恒星系
+
+- 探索目录与主图谱的 ID、镜头和行星集原先各自维护，同一目标会退回随机生成或定位到太阳系。`src/data/explore-route-registry.js` 统一飞行与图谱 ID，保留参宿四的旧地标。11 个可飞星系中，6 个沿用已有主图模型，`flight-presets.js` 补入帝国核心、远古星门、阿拉基斯、参宿四和 Kepler-22 的固定轨道与天体层级。主图预设共 17 个，含太阳系。05 银河系有 11 个独立飞行航点，5B 猎户臂收录其中 6 个。04 和 06 用定位菜单转入对应星图，避免把远距离天体放进太阳邻域。虚构位置、压缩轨道和艺术推演依界面标注解读。
+- 探索按 2、3 调用同一个 AtlasScene 的 07 与 05 视图。星图导航分开预览和跃迁，选中行星或卫星后按原图谱 ID 打开，跃迁后返回目的地。`warp-scale-cinema.js` 用 2.8 秒拉到恒星系，1.7 秒飞离，再按航程加入远景。宇宙大尺度镜头提供方位背景，航程由游戏距离和示意方位计算。
+- 冷启动时旧材质预览只画纯色球。`solar-materials.js` 先编译焦点天体，沿用原并发上限，等待时用同一噪声种子画陆地、云带与夜灯。`route-landmarks.js` 复用母港和星门模型，给母港白色壳体加分段与行星投影，保留舷窗发光。详情缺少实测环境参数时显示目录描述。
+- 验收依据在 `D:/SolarAtlasLogs/warp-only-01a2892c-1223/navigation/`。构建及源码指纹见 `build-sha256.json` 和 `source-sha256.json`。主图、探索和离线版构建通过。目录映射、返回编码、跃迁取景和尺度检查通过，grand-orbit 16 项、atlas-warp-drive 15 项通过。隔离无头 Edge 的 `verified/qa.jsonl` 记录 11 个星系图谱、上下层切换与 Kepler-22b 直达，随后在跃迁途中中断。相同构建单独跑通 `return-check/qa.jsonl` 的帝国核心到卡冈图雅、W 接管和返回 07，以及 `packaged/qa.jsonl` 的本地文件都市星往返。仍有着色器循环导数警告 X3595。未做全部航线实飞或独显帧率验收，未发布。
 
 ### 2026-12-22 云层下降层连续权重
 
@@ -213,6 +298,14 @@
 - [融合蓝图](MASTER_BLUEPRINT.md) 和 [跨仓库对齐](CROSS_REPO_ALIGNMENT.md) 记录设计与移植边界。接手旧规格时从对应入口核对实现。
 - [本地 Agent Hub](AGENT_HUB.md) 提供适用时的队列接线。主对话选型、分工、升级条件和额度记录见[模型调用规则](MODEL_ROUTING.md)，共享资源归属见[执行约定](../AGENTS.md)。
 
+### 2026-12-22 飞船与深空色彩统一
+
+- 新增 `src/scene/space-palette.js` 作为舰体、引擎、尾迹、星点、星云和银河层的共享色板。主图谱的 `createCosmicCruiser`、`createFrostStarship` 与 `createElysanthemSkiff` 均从同一套冷蓝能量、珍珠白舰壳、香槟金边缘和暖星光取色。
+- Frost 星舰的高光和编织纹理改为读取 `uTonesA/uTonesB`，切换色板不需要重建几何。三种可驾驶舰体继续保持独立剪影、推进布局和飞控参数，变体切换会保留深空统一色调。
+- `tools/check-space-palette.mjs` 通过舰体着色器、变体切换、调色板注入和环游舰接线。隔离 Edge 的银河视图实测无 pageerror 或 WebGL 错误，`D:/SolarAtlasLogs/atlas-flight-atmos-1222-1839/ship-space/report.json` 记录了环游入口和 ELYSANTHEM、NIGHTWING、SOLARIS 三次切换。
+- 当前单文件发布包为 `ATLAS-DRIFT-Flight-20261222-2254.html` 与 `ATLAS-DRIFT-Lowpass-20261222-2254.html`。前者在隔离 Edge 的银河入口无错误并完成舰体按钮切换，后者断网启动进入 `地球 地表`，低空机位报告无错误。证据在 `D:/SolarAtlasLogs/atlas-flight-atmos-1222-1839/ship-space-release-2254/`。
+- 统一改动后的 targeted 门禁为 54 项通过、47 项缓存、7 项实跑、0 失败、0 跳过，日志目录为 `D:/SolarAtlasLogs/univee-remake2-20261222/checks-225616/`。
+- 本轮的统一目标是科幻游戏化视觉，未继续追求真实摄影材质。单文件仍由 `build-html.mjs` 生成，发布前需要以当前构建重新生成文件，不能沿用旧哈希。
 ## 维护方式
 
 功能变化后更新对应任务行和专题，只把影响当前决策的最新证据写进状态索引。专题内按「现象 → 根因 → 处理 → 适用范围 → 证据 → 遗留」维护复用经验。项目引用使用相对链接。外部日志保留运行目录、文件名、哈希与可复核摘要。项目 Skill、专题与引用它们的入口一并进入版本控制，干净检出复核链接和 Skill 发现。
@@ -262,3 +355,26 @@
 - 本轮 targeted 检查 54 项通过，失败 0，跳过 0。最新构建 SHA-256 为主图谱 3a6f2cb421a6、探索版 a5936a35c3f7。仍有已知边界，山体与水面属于程序化艺术风格，尚未达到商业 3A 的真实材质扫描和全局光照级别，未做线上发布。
 
 - 夜景复审：src/scene/earth-watershed.js 先应用夜侧地表抬升，再叠加城市道路与窗光，避免发光层被二次压暗。src/scene/entry-view.js 的可读月亮使用带晕光和陨石坑的 CanvasTexture。#fly=citynight 在本地 Chrome、GTX 1060、D3D11、1280 × 720 实机通过，报告位于 D:/SolarAtlasLogs/atlas-lowpass-1222/night-refine/final-report.json。
+
+### 2026-12-22 地球飞行操控、峡谷与湖岸纵深
+
+- 加力满舵原先几乎保持直飞速度，反打时滚转和航向同时滞后。`earth-free-flight.js` 分开控制发动机和转弯负荷，按飞行状态加快滚转回正与反向转舵。`earth-flight-motion.js` 用侧滑、转向、刹车与离地净空驱动追尾臂，悬停和减少动态效果时清零。`entry-view.js` 以相机下方地面和屋顶限制追尾臂，轨道段提前拉开镜距。
+- 原峡谷陡壁被单一暗色覆盖，湖岸是规则圆弧。`earth-landforms.js` 塑造砾石河床、阶地、岬角、侵蚀沟和火山鞍部。`earth-watershed.js` 依据坡向、距离及视场计算像素覆盖面积，让树冠、岩纹和短浪逐步淡出，山脊与谷底用高度差分光，保留高空大气散射。可从 `#fly=canyon`、`#fly=volcanolake-panorama` 和 `#fly=ridge` 复查。
+- 城市原先只有贴地路网，另绘的月亮跟随镜头。`earth-moon-view.js` 接入现有 waterfront 楼体，改为天空方向上的单一示意月面。水面夜间采样附近城市倒影，驾驶和相机共用 `flightFloor`。夜间月面仍为艺术放大。旧版 CanvasTexture 说明仅适用于上一轮。
+- 证据在 `D:/SolarAtlasLogs/atlas-flight-depth-1222-1808/`。主图谱单文件哈希前缀 `f36fd7519f77`，仅增加默认低空入口的离线版为 `f6b86c5af074`。`local-verified/report.json` 记录 Edge、GTX 1060、1600 × 900 的六个机位，`offline-direct/report.json` 记录断网从文件启动后连续加力、反打、回正、刹车，共 433 个采样帧，未检测到黑帧或上下文丢失。首次打开需要等待着色器准备，采样包含测量开销。未做线上发布。
+- `tools/check-earth-turn-response.mjs` 覆盖 20、60、120 FPS 的双向转弯、损速、恢复、镜头和悬停复位。`tools/check-earth-flight-relief.mjs` 验证 15 个起点、峡谷与火山高度及 558 个楼顶净空。专项数据见 `response2/` 和 `review/`。工程 targeted 共 54 项通过，其中 51 项命中缓存。
+- 双击 `ATLAS-DRIFT-Lowpass.html` 可直接进入 24 米掠湖。Edge 断网菜单从掠湖切换至峡谷、环湖全景、城市夜景，再回掠湖，见 `offline-switch/report.json`。同版主图谱在 Chrome 从 32 公里连续下降到 5.8 公里，共 660 帧，12 至 6 公里采样 232 帧，最大采样间隔 100.1 毫秒，无上下文丢失。见 `depth1222-f36fd-check.log` 与 `logs/cloud-descent/depth1222-f36fd/flight.json`。6 公里远处云带仍有可见水平分界，采样通过不能证明全程无卡顿。
+
+### 2026-12-24 09:50 角色骨骼动作、室内楼梯与农田最终验收
+
+- `tools/crew-motion.mjs` 为房前 ClaudeCode VRoid 骨架生成 `Idle`、`Walk`、`Run`、`Stairs`、`Jump`、`Slide` 六个动作。原始模型没有动画片段，现由 `J_Bip` 骨骼驱动，动作包含髋部、脊柱、腿、手臂、裙摆和长发跟随。
+- `src/scene/future-ground-assets.js` 保留角色原始脚底偏移，外层移动根独占朝向，室外和室内共用同一个受控角色。`src/scene/future-habitat.js` 使用有状态的楼下、楼梯和二楼平台碰撞，18 级楼梯连续升高，避免楼板下误传送。
+- GPU 实测记录在 `D:/SolarAtlasLogs/anime-catgirl-blender/facade-v5/walk40/helm-final/result.json`。NVIDIA D3D11，角色 119 骨骼，完整路线通过。实际走到入口、按 E 进入、沿楼梯到二楼、按 V 透过玻璃观察农田、下楼并离开。`window.png` 可看到 6 块田、灌溉渠、温室和 3 座风车，`climbing.png` 可看到角色在楼梯上。
+- `src/scene/courtyard-farm.js` 以单个 InstancedMesh 批次绘制 360 簇作物。Blender 候选 `D:/SolarAtlasLogs/anime-catgirl-blender/facade-v5/walk40/farm-final/future-courtyard.blend` 重开通过，6 块田、1 个合并作物网格、2 座温室和 3 组旋翼驱动通过。
+- `dist/atlas-drift.html` 已重新构建，30,782,117 bytes，外部资源为 0。尚未提交或线上发布。
+
+### 2026-12-24 10:03 角色贴地与透景构图复核
+
+- 室内端部竖向金色构件改为低透明度，不再压住第一视角的农田视线。受控角色 placement 下移 0.09 m，楼梯踏步视觉悬空明显减弱。
+- 最新路线记录在 `D:/SolarAtlasLogs/anime-catgirl-blender/facade-v5/walk40/route-final-v3/result.json`，NVIDIA D3D11 下从落地到入口、进门、楼梯、二楼、透景、离开和农场行走再次通过，动作采样包含六种动作且错误数为 0。
+- Blender 低三分之四农场复拍位于 `D:/SolarAtlasLogs/anime-catgirl-blender/facade-v5/walk40/farm-final-v2/farm-overview.png`，候选重开报告为 `farm-final-v2/reopen-check.json`。新构图纳入环境草地，仍保留 6 块田、360 簇作物、2 座温室和 3 座旋翼风车。
