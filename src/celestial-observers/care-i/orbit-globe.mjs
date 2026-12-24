@@ -6,39 +6,13 @@
  * - 将 2D 半球端元模型自然延拓到完整 3D 球面，融合浅冰蓝晶散射与温和微法线立体浮雕
  */
 
+import { getSharedNoiseBytes } from '../../scene/celestial-primitives.js';
+
 const SYSTEM_ID = 'carina';
 const PARENT_ID = 'carina-e';
 const BODY_ID = 'care-i';
 const ROUTE_ID = 'atlas-orbit:care-i';
-const NOISE_SIZE = 256;
-
-function createRng(seed = 0x43415245) {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
-
-let cachedNoiseBytes = null;
-/** 生成满足 IQ 3D 噪声切片 (37, 17) 对齐偏移的 256×256 RGBA 查找表 */
-function getNoiseBytes() {
-  if (cachedNoiseBytes) return cachedNoiseBytes;
-  const rand = createRng(0x43415245);
-  const bytes = new Uint8Array(NOISE_SIZE * NOISE_SIZE * 4);
-  for (let i = 0; i < bytes.length; i += 4) {
-    bytes[i] = Math.floor(rand() * 256);
-    bytes[i + 2] = Math.floor(rand() * 256);
-    bytes[i + 3] = 255;
-  }
-  for (let i = 0; i < NOISE_SIZE * NOISE_SIZE; i += 1) {
-    const x = (i + 37) & 255;
-    const y = ((i >> 8) + 17) & 255;
-    bytes[4 * i + 1] = bytes[4 * (x + 256 * y)];
-  }
-  cachedNoiseBytes = bytes;
-  return cachedNoiseBytes;
-}
+const getNoiseBytes = () => getSharedNoiseBytes(0x43415245);
 
 /**
  * 判断当前 07/09 目标是否为 Carina e 的卫星 Keel Ice（care-i）。
@@ -233,8 +207,8 @@ export function createKeelIceOrbitGlobe(THREE, radius) {
 
   const noiseTex = new THREE.DataTexture(
     getNoiseBytes().slice(),
-    NOISE_SIZE,
-    NOISE_SIZE,
+    256,
+    256,
     THREE.RGBAFormat,
   );
   noiseTex.wrapS = THREE.RepeatWrapping;

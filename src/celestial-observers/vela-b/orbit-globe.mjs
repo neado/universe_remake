@@ -7,38 +7,12 @@
  * - 纯 3D 球面 GLSL + 对齐偏移 256×256 DataTexture 噪声晶格，严守 5 条 GLSL 铁律
  */
 
+import { getSharedNoiseBytes } from '../../scene/celestial-primitives.js';
+
 const SYSTEM_ID = 'vela-pulsar';
 const BODY_ID = 'vela-b';
 const ROUTE_ID = 'atlas-orbit:vela-b';
-const NOISE_SIZE = 256;
-
-function createRng(seed = 0x7e1ab2) {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
-
-let cachedNoiseBytes = null;
-/** 生成满足 (37, 17) Z 切片偏移对齐的 256×256 RGBA 查找表 */
-function getNoiseBytes() {
-  if (cachedNoiseBytes) return cachedNoiseBytes;
-  const rand = createRng(0x7e1ab2);
-  const bytes = new Uint8Array(NOISE_SIZE * NOISE_SIZE * 4);
-  for (let i = 0; i < bytes.length; i += 4) {
-    bytes[i] = Math.floor(rand() * 256);
-    bytes[i + 2] = Math.floor(rand() * 256);
-    bytes[i + 3] = 255;
-  }
-  for (let i = 0; i < NOISE_SIZE * NOISE_SIZE; i += 1) {
-    const x = (i + 37) & 255;
-    const y = ((i >> 8) + 17) & 255;
-    bytes[4 * i + 1] = bytes[4 * (x + 256 * y)];
-  }
-  cachedNoiseBytes = bytes;
-  return cachedNoiseBytes;
-}
+const getNoiseBytes = () => getSharedNoiseBytes(0x7e1ab2);
 
 /**
  * 判断当前 07/09 目标是否为船帆脉冲星系 Vela b（vela-b）。
@@ -236,8 +210,8 @@ export function createVelaBOrbitGlobe(THREE, radius) {
 
   const noiseTex = new THREE.DataTexture(
     getNoiseBytes().slice(),
-    NOISE_SIZE,
-    NOISE_SIZE,
+    256,
+    256,
     THREE.RGBAFormat,
   );
   noiseTex.wrapS = THREE.RepeatWrapping;

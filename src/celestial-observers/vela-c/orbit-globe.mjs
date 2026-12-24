@@ -7,6 +7,8 @@
  * - 同轴青蓝冰晶细环（1.26R–1.94R 多重精细亮环与间隙，含行星本影投影并共享 uLight）
  */
 
+import { getSharedNoiseBytes } from '../../scene/celestial-primitives.js';
+
 const SYSTEM_ID = 'vela-pulsar';
 const BODY_ID = 'vela-c';
 const ROUTE_ID = 'atlas-orbit:vela-c';
@@ -14,8 +16,6 @@ const RING_INNER = 1.26;
 const RING_OUTER = 1.94;
 const DEPTH_LIMIT = 1.6;
 const RING_TEX_WIDTH = 1024;
-const NOISE_SIZE = 256;
-
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const bell = (x) => Math.exp(-x * x);
 const between = (lo, hi, r, d = 0.015) => {
@@ -36,33 +36,7 @@ function ringOpticalDepth(r) {
   return clamp(core * fine, 0, DEPTH_LIMIT);
 }
 
-function createRng(seed = 0x7e1ac3) {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
-
-let cachedNoiseBytes = null;
-/** 生成满足 (37, 17) Z 切片偏移对齐的 256×256 RGBA 查找表 */
-function getNoiseBytes() {
-  if (cachedNoiseBytes) return cachedNoiseBytes;
-  const rand = createRng(0x7e1ac3);
-  const bytes = new Uint8Array(NOISE_SIZE * NOISE_SIZE * 4);
-  for (let i = 0; i < bytes.length; i += 4) {
-    bytes[i] = Math.floor(rand() * 256);
-    bytes[i + 2] = Math.floor(rand() * 256);
-    bytes[i + 3] = 255;
-  }
-  for (let i = 0; i < NOISE_SIZE * NOISE_SIZE; i += 1) {
-    const x = (i + 37) & 255;
-    const y = ((i >> 8) + 17) & 255;
-    bytes[4 * i + 1] = bytes[4 * (x + 256 * y)];
-  }
-  cachedNoiseBytes = bytes;
-  return cachedNoiseBytes;
-}
+const getNoiseBytes = () => getSharedNoiseBytes(0x7e1ac3);
 
 let cachedRingDepthBytes = null;
 function getRingDepthBytes() {
@@ -333,8 +307,8 @@ export function createVelaCOrbitGlobe(THREE, radius) {
 
   const noiseTex = new THREE.DataTexture(
     getNoiseBytes().slice(),
-    NOISE_SIZE,
-    NOISE_SIZE,
+    256,
+    256,
     THREE.RGBAFormat,
   );
   noiseTex.wrapS = THREE.RepeatWrapping;

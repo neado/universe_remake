@@ -9,6 +9,8 @@
  * - 球面与玫瑰氢 α 尘环完全共面，共享 `uLight` 与 `uWeatherTime` 实现双向投影
  */
 
+import { getSharedNoiseBytes } from '../../scene/celestial-primitives.js';
+
 const SYSTEM_ID = 'crab-nebula';
 const BODY_ID = 'crab-titan';
 const ROUTE_ID = 'atlas-orbit:crab-titan';
@@ -16,8 +18,6 @@ const RING_INNER = 1.18;
 const RING_OUTER = 2.48;
 const DEPTH_LIMIT = 2.3;
 const RING_TEX_WIDTH = 2048;
-const NOISE_SIZE = 256;
-
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ramp = (x, a, b) => {
   const t = clamp((x - a) / (b - a), 0, 1);
@@ -55,33 +55,7 @@ function ringRidgeProfile(r) {
   );
 }
 
-function createRng(seed = 0xc494b8) {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
-
-let cachedNoiseBytes = null;
-/** 生成严格满足 IQ 3D 噪声切片 (37, 17) 对齐偏移的 256×256 RGBA 查找表 */
-function getNoiseBytes() {
-  if (cachedNoiseBytes) return cachedNoiseBytes;
-  const rand = createRng(0xc494b8);
-  const bytes = new Uint8Array(NOISE_SIZE * NOISE_SIZE * 4);
-  for (let i = 0; i < bytes.length; i += 4) {
-    bytes[i] = Math.floor(rand() * 256);
-    bytes[i + 2] = Math.floor(rand() * 256);
-    bytes[i + 3] = 255;
-  }
-  for (let i = 0; i < NOISE_SIZE * NOISE_SIZE; i += 1) {
-    const x = (i + 37) & 255;
-    const y = ((i >> 8) + 17) & 255;
-    bytes[4 * i + 1] = bytes[4 * (x + 256 * y)];
-  }
-  cachedNoiseBytes = bytes;
-  return cachedNoiseBytes;
-}
+const getNoiseBytes = () => getSharedNoiseBytes(0xc494b8);
 
 let cachedRingDepthBytes = null;
 function getRingDepthBytes() {
@@ -399,8 +373,8 @@ export function createCrabTitanOrbitGlobe(THREE, radius) {
 
   const noiseTex = new THREE.DataTexture(
     getNoiseBytes().slice(),
-    NOISE_SIZE,
-    NOISE_SIZE,
+    256,
+    256,
     THREE.RGBAFormat,
   );
   noiseTex.wrapS = THREE.RepeatWrapping;

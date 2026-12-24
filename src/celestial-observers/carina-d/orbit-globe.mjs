@@ -7,6 +7,8 @@
  * - 球体与多环子 Mesh 完全共面并共享 `uLight`，实现行星本影与环影双向精准投影
  */
 
+import { getSharedNoiseBytes } from '../../scene/celestial-primitives.js';
+
 const SYSTEM_ID = 'carina';
 const BODY_ID = 'carina-d';
 const ROUTE_ID = 'atlas-orbit:carina-d';
@@ -14,8 +16,6 @@ const RING_INNER = 1.16;
 const RING_OUTER = 2.40;
 const DEPTH_LIMIT = 2.2;
 const RING_TEX_WIDTH = 2048;
-const NOISE_SIZE = 256;
-
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const smooth = (a, b, x) => {
   const t = clamp((x - a) / (b - a), 0, 1);
@@ -37,33 +37,7 @@ function ringNormalDepth(r) {
   return Math.max(0, inner + main + faint + outer + rim);
 }
 
-function createRng(seed = 0xca41d4) {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
-
-let cachedNoiseBytes = null;
-/** 生成满足 (37, 17) Z 切片偏移对齐的 256×256 RGBA 查找表 */
-function getNoiseBytes() {
-  if (cachedNoiseBytes) return cachedNoiseBytes;
-  const rand = createRng(0xca41d4);
-  const bytes = new Uint8Array(NOISE_SIZE * NOISE_SIZE * 4);
-  for (let i = 0; i < bytes.length; i += 4) {
-    bytes[i] = Math.floor(rand() * 256);
-    bytes[i + 2] = Math.floor(rand() * 256);
-    bytes[i + 3] = 255;
-  }
-  for (let i = 0; i < NOISE_SIZE * NOISE_SIZE; i += 1) {
-    const x = (i + 37) & 255;
-    const y = ((i >> 8) + 17) & 255;
-    bytes[4 * i + 1] = bytes[4 * (x + 256 * y)];
-  }
-  cachedNoiseBytes = bytes;
-  return cachedNoiseBytes;
-}
+const getNoiseBytes = () => getSharedNoiseBytes(0xca41d4);
 
 let cachedRingDepthBytes = null;
 function getRingDepthBytes() {
@@ -323,8 +297,8 @@ export function createCarinaDOrbitGlobe(THREE, radius) {
 
   const noiseTex = new THREE.DataTexture(
     getNoiseBytes().slice(),
-    NOISE_SIZE,
-    NOISE_SIZE,
+    256,
+    256,
     THREE.RGBAFormat,
   );
   noiseTex.wrapS = THREE.RepeatWrapping;

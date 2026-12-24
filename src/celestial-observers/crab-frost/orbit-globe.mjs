@@ -8,6 +8,8 @@
  * - 高相位前向衍射双色分散微辉（0.45μm 蓝青 #8ddaef + 0.65μm 暖红 #ffc19c），球体与环共享 `uLight`、`uWeatherTime`
  */
 
+import { getSharedNoiseBytes } from '../../scene/celestial-primitives.js';
+
 const SYSTEM_ID = 'crab-nebula';
 const BODY_ID = 'crab-frost';
 const ROUTE_ID = 'atlas-orbit:crab-frost';
@@ -15,8 +17,6 @@ const RING_INNER = 1.24;
 const RING_OUTER = 2.22;
 const DEPTH_LIMIT = 1.35;
 const RING_TEX_WIDTH = 2048;
-const NOISE_SIZE = 256;
-
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ramp = (x, a, b) => {
   const t = clamp((x - a) / (b - a), 0, 1);
@@ -40,33 +40,7 @@ function ringOpticalDepth(r) {
   return clamp((innerDense * ringlets + outerE * (0.94 + 0.08 * Math.sin(42 * r))) * gap, 0, DEPTH_LIMIT);
 }
 
-function createRng(seed = 0x4346524f) {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
-
-let cachedNoiseBytes = null;
-/** 生成严格满足 IQ 3D 噪声切片 (37, 17) 对齐偏移的 256×256 RGBA 查找表 */
-function getNoiseBytes() {
-  if (cachedNoiseBytes) return cachedNoiseBytes;
-  const rand = createRng(0x4346524f);
-  const bytes = new Uint8Array(NOISE_SIZE * NOISE_SIZE * 4);
-  for (let i = 0; i < bytes.length; i += 4) {
-    bytes[i] = Math.floor(rand() * 256);
-    bytes[i + 2] = Math.floor(rand() * 256);
-    bytes[i + 3] = 255;
-  }
-  for (let i = 0; i < NOISE_SIZE * NOISE_SIZE; i += 1) {
-    const x = (i + 37) & 255;
-    const y = ((i >> 8) + 17) & 255;
-    bytes[4 * i + 1] = bytes[4 * (x + 256 * y)];
-  }
-  cachedNoiseBytes = bytes;
-  return cachedNoiseBytes;
-}
+const getNoiseBytes = () => getSharedNoiseBytes(0x4346524f);
 
 let cachedRingDepthBytes = null;
 function getRingDepthBytes() {
@@ -379,8 +353,8 @@ export function createCrabFrostOrbitGlobe(THREE, radius) {
 
   const noiseTex = new THREE.DataTexture(
     getNoiseBytes().slice(),
-    NOISE_SIZE,
-    NOISE_SIZE,
+    256,
+    256,
     THREE.RGBAFormat,
   );
   noiseTex.wrapS = THREE.RepeatWrapping;

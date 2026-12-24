@@ -7,37 +7,14 @@
  * - 标志性青冰蓝白配色（深青海蓝基底 + 青绿冰槽 + 亮白冰晶闪耀与 Lommel-Seeliger 散射）
  */
 
+import { getSharedNoiseBytes } from '../../scene/celestial-primitives.js';
+
 const SYSTEM_ID = 'sirius';
 const PARENT_ID = 'sirius-3';
 const BODY_ID = 'sir3-ii';
 const ROUTE_ID = 'atlas-orbit:sir3-ii';
 
-function createRng(seed = 14022027) {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
-
-let cachedNoiseBytes = null;
-function getNoiseBytes() {
-  if (cachedNoiseBytes) return cachedNoiseBytes;
-  const rand = createRng(14022027);
-  const bytes = new Uint8Array(256 * 256 * 4);
-  for (let i = 0; i < bytes.length; i += 4) {
-    bytes[i] = Math.floor(rand() * 256);
-    bytes[i + 2] = Math.floor(rand() * 256);
-    bytes[i + 3] = 255;
-  }
-  for (let i = 0; i < 65536; i += 1) {
-    const x = (i + 37) & 255;
-    const y = ((i >> 8) + 17) & 255;
-    bytes[4 * i + 1] = bytes[4 * (x + 256 * y)];
-  }
-  cachedNoiseBytes = bytes;
-  return cachedNoiseBytes;
-}
+const getNoiseBytes = () => getSharedNoiseBytes(14022027);
 
 const VERTEX_SHADER = /* glsl */ `
   uniform vec3 uLight;

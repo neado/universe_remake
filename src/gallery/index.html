@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06090f">
+  <title>ATLAS DRIFT · 万象资产展厅</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./gallery.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>ATLAS DRIFT · 万象资产展厅</h1>
+        <p class="subtitle">免进主引擎 · 单品秒开检视 · 直达实机切片</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <label class="search-box" aria-label="搜索资产">
+        <span aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="搜索模型、天体、星系或飞行切片…" autocomplete="off">
+      </label>
+      <button type="button" class="ghost-link is-accent" id="btn-random" title="随机打开一件 3D 模型或专属天体">✦ 随机一件</button>
+      <a class="ghost-link" id="link-atlas" href="../index.html">主星图</a>
+      <a class="ghost-link" id="link-explore" href="../explore/atlas-explore.html">深空探索</a>
+      <a class="ghost-link" id="link-combat" href="../combat/atlas-combat.html">星际战斗</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-bar">
+      <div class="stat-row" id="stat-row" aria-live="polite">
+        <div class="stat-pill"><strong id="stat-artifacts">—</strong><span>造物奇观</span></div>
+        <div class="stat-pill"><strong id="stat-models">—</strong><span>3D 模型</span></div>
+        <div class="stat-pill"><strong id="stat-observers">—</strong><span>专属天体</span></div>
+        <div class="stat-pill"><strong id="stat-flights">—</strong><span>飞行切片</span></div>
+        <div class="stat-pill"><strong id="stat-posters">—</strong><span>深空海报</span></div>
+      </div>
+
+      <nav class="tabs" id="tabs" role="tablist" aria-label="资产分类">
+        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="featured">精选橱窗</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="artifacts">造物奇观</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="models">3D 模型展品</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="observers">专属天体目录</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="flights">飞行切片直达</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="posters">深空海报墙</button>
+        <button type="button" class="tab tab-lab" role="tab" aria-selected="false" data-tab="ship-lab">✨ 星舰眼视光</button>
+        <button type="button" class="tab tab-lab" role="tab" aria-selected="false" data-tab="lab">🧪 天体配方工坊</button>
+      </nav>
+    </section>
+
+    <div class="subfilter-bar" id="subfilter-bar" hidden></div>
+
+    <section class="grid" id="asset-grid" aria-live="polite">
+      <div class="empty-state">正在读取资产清单…</div>
+    </section>
+
+    <section class="lab-shell" id="ship-lab-shell" hidden aria-label="星舰眼视光与环带定制">
+      <div class="lab-stage" id="ship-lab-stage">
+        <div class="lab-badge">复用 explore-scene 19 套官方预设 · advance() 真实旋翼驱动</div>
+      </div>
+      <aside class="lab-panel">
+        <div class="lab-head">
+          <h2>✨ 星舰眼视光</h2>
+          <p>完整搬入深空探索版「环带与特写」光学定制面板</p>
+        </div>
+
+        <div class="lab-group">
+          <label><span>舰体模型</span>
+            <select id="ship-source">
+              <option value="frost">十二芒霜珠主舰 · 实时程序</option>
+              <option value="glb">探索版母型 · starship-explorer.glb</option>
+            </select>
+          </label>
+          <label id="ship-variant-row"><span>舰体变体</span>
+            <select id="ship-variant">
+              <option value="elysanthem">经典均衡 · ELYSANTHEM</option>
+              <option value="nightwing">夜翼高速 · Nightwing</option>
+              <option value="solaris">太阳神宽翼 · Solaris</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="lab-group">
+          <span style="font-size:11.5px;color:var(--muted);">微距靠近 · 鉴赏机位</span>
+          <div class="lab-presets" id="ship-shots">
+            <button type="button" class="chip is-active" data-shot="hull">全景</button>
+            <button type="button" class="chip" data-shot="ribbon">缎带微距</button>
+            <button type="button" class="chip" data-shot="core">星核直视</button>
+          </div>
+        </div>
+
+        <div class="lab-group">
+          <label><span>整体方案</span><select id="ship-preset"></select></label>
+          <label><span>材质光影</span><select id="ship-lighting"></select></label>
+          <label id="ship-profile-row"><span>环带轮廓</span>
+            <select id="ship-profile">
+              <option value="0">原版扭带</option>
+              <option value="1">宽幅柔转 · 图二</option>
+              <option value="2">曲面扭带 · 优化模型</option>
+            </select>
+          </label>
+          <label id="ship-thickness-row"><span>截面厚度</span>
+            <input type="range" id="ship-thickness" min="0" max="3.5" step="0.5" value="1">
+          </label>
+        </div>
+
+        <div class="lab-group">
+          <label><span>推进强度</span><input type="range" id="ship-thrust" min="0" max="1" step="0.02" value="0.36"></label>
+          <label><span>主星反射</span><input type="range" id="ship-keystar" min="0" max="1.6" step="0.05" value="1.0"></label>
+          <label><span>环翼速度</span><input type="range" id="ship-speed" min="0" max="2.5" step="0.05" value="1.0"></label>
+          <label><span>环境曝光</span><input type="range" id="ship-exposure" min="0.8" max="1.8" step="0.04" value="1.28"></label>
+        </div>
+
+        <div class="lab-actions">
+          <button type="button" class="chip is-accent" id="ship-wallpaper">📷 存为壁纸</button>
+          <button type="button" class="chip" id="ship-autorotate">暂停旋转</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="lab-shell" id="lab-shell" hidden aria-label="天体配方工坊">
+      <div class="lab-stage" id="lab-stage">
+        <div class="lab-badge">共享原语 · celestial-primitives.js · Bloom + ACES 1.32</div>
+      </div>
+      <aside class="lab-panel">
+        <div class="lab-head">
+          <h2>🧪 天体配方工坊</h2>
+          <p>实时混搭 125 个专属天体的核心 GLSL 原语</p>
+        </div>
+
+        <div class="lab-presets" id="lab-presets"></div>
+
+        <div class="lab-group">
+          <label><span>基底类型</span>
+            <select id="lab-archetype">
+              <option value="0">气态巨星 · 涡旋云带</option>
+              <option value="1">熔岩裂谷 · 脉动地壳</option>
+              <option value="2">潮汐眼球 · 冻海岛弧</option>
+              <option value="3">翡翠花园 · 抬高云影</option>
+            </select>
+          </label>
+          <div class="lab-colors">
+            <label><span>暗色/基底</span><input type="color" id="lab-colorA"></label>
+            <label><span>亮色/熔岩</span><input type="color" id="lab-colorB"></label>
+            <label><span>大气/极光</span><input type="color" id="lab-atmoColor"></label>
+            <label><span>星环色</span><input type="color" id="lab-ringColor"></label>
+          </div>
+        </div>
+
+        <div class="lab-group">
+          <label><span>涡旋强度</span><input type="range" id="lab-swirl" min="0" max="2.4" step="0.05"></label>
+          <label><span>辉光/极光</span><input type="range" id="lab-emission" min="0" max="2.0" step="0.05"></label>
+          <label><span>云影高度</span><input type="range" id="lab-cloudShadow" min="0" max="1.2" step="0.05"></label>
+          <label><span>大气散射</span><input type="range" id="lab-atmosphere" min="0" max="1.8" step="0.05"></label>
+          <label><span>气象流速</span><input type="range" id="lab-weatherSpeed" min="0" max="2.5" step="0.05"></label>
+        </div>
+
+        <div class="lab-group">
+          <label class="lab-check"><input type="checkbox" id="lab-ringEnabled"><span>启用卡西尼级双向环影星环</span></label>
+          <label><span>星环宽度</span><input type="range" id="lab-ringWidth" min="0.25" max="2.2" step="0.05"></label>
+          <label><span>星环密度</span><input type="range" id="lab-ringDensity" min="0.1" max="1.8" step="0.05"></label>
+          <label><span>星环倾角</span><input type="range" id="lab-ringTilt" min="-45" max="45" step="1"></label>
+        </div>
+
+        <div class="lab-actions">
+          <button type="button" class="chip is-accent" id="lab-wallpaper">📷 存为壁纸</button>
+          <button type="button" class="chip" id="lab-copy">📋 复制配方 JSON</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- 独立单品 3D 展台（仅按需加载当前一个 GLB） -->
+  <div class="stage-overlay" id="stage-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="stage-title">
+    <div class="stage-canvas-wrap" id="stage-canvas-wrap">
+      <div class="stage-loading" id="stage-loading">
+        <div class="spinner"></div>
+        <span id="stage-loading-text">正在载入模型…</span>
+      </div>
+    </div>
+
+    <div class="stage-hud stage-top">
+      <div>
+        <div class="stage-eyebrow" id="stage-tag">GLB 展品</div>
+        <h2 id="stage-title">模型名称</h2>
+      </div>
+      <div class="stage-top-right">
+        <a class="icon-btn" id="stage-jump" href="../index.html" hidden>前往主星图 →</a>
+        <button type="button" class="icon-btn" id="stage-prev" title="上一件 (←)">‹ 上一件</button>
+        <button type="button" class="icon-btn" id="stage-next" title="下一件 (→)">下一件 ›</button>
+        <button type="button" class="icon-btn is-close" id="stage-close" title="关闭展台 (Esc)">关闭 ✕</button>
+      </div>
+    </div>
+
+    <div class="stage-hud stage-bottom">
+      <div class="stage-meta">
+        <p id="stage-desc"></p>
+        <div class="telemetry" id="stage-telemetry"></div>
+      </div>
+
+      <div class="stage-controls">
+        <div class="control-group" role="group" aria-label="光照预设">
+          <button type="button" class="chip is-active" data-light="museum">展厅柔光</button>
+          <button type="button" class="chip" data-light="solar">强日光</button>
+          <button type="button" class="chip" data-light="lunar">冷月侧光</button>
+        </div>
+        <div class="control-group">
+          <button type="button" class="chip is-active" id="ctrl-autorotate">自动旋转</button>
+          <button type="button" class="chip" id="ctrl-wireframe">线框</button>
+          <button type="button" class="chip" id="ctrl-grid">参照网格</button>
+          <button type="button" class="chip" id="ctrl-reset">重置视角</button>
+          <button type="button" class="chip is-accent" id="ctrl-wallpaper" title="将当前角度导出为高清 PNG 壁纸">📷 存为壁纸</button>
+          <button type="button" class="chip" id="ctrl-anim" hidden>暂停动画</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 海报大图灯箱 -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="海报大图预览">
+    <button type="button" class="icon-btn is-close lightbox-close" id="lightbox-close">关闭 ✕</button>
+    <img id="lightbox-img" alt="">
+    <div class="lightbox-caption">
+      <strong id="lightbox-title"></strong>
+      <span id="lightbox-tag"></span>
+    </div>
+  </div>
+
+  <script type="module" src="./gallery.js"></script>
+</body>
+</html>

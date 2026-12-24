@@ -8,37 +8,14 @@
  * - 冰灰蓝底配暖白高地矿物反照率与微弱 Sirius III 冷蓝伴照
  */
 
+import { getSharedNoiseBytes } from '../../scene/celestial-primitives.js';
+
 const SYSTEM_ID = 'sirius';
 const PARENT_ID = 'sirius-3';
 const BODY_ID = 'sir3-i';
 const ROUTE_ID = 'atlas-orbit:sir3-i';
 
-function createRng(seed = 166579) {
-  let s = seed >>> 0;
-  return () => {
-    s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
-
-let cachedNoiseBytes = null;
-function getNoiseBytes() {
-  if (cachedNoiseBytes) return cachedNoiseBytes;
-  const rand = createRng(166579);
-  const bytes = new Uint8Array(256 * 256 * 4);
-  for (let i = 0; i < bytes.length; i += 4) {
-    bytes[i] = Math.floor(rand() * 256);
-    bytes[i + 2] = Math.floor(rand() * 256);
-    bytes[i + 3] = 255;
-  }
-  for (let i = 0; i < 65536; i += 1) {
-    const x = (i + 37) & 255;
-    const y = ((i >> 8) + 17) & 255;
-    bytes[4 * i + 1] = bytes[4 * (x + 256 * y)];
-  }
-  cachedNoiseBytes = bytes;
-  return cachedNoiseBytes;
-}
+const getNoiseBytes = () => getSharedNoiseBytes(166579);
 
 const VERTEX_SHADER = /* glsl */ `
   uniform vec3 uLight;
