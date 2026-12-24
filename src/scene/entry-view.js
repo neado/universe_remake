@@ -1,0 +1,574 @@
+import { watershedMap, watershedHeight } from './earth-watershed.js';
+import * as THREE from 'three';
+import { MARS_ENTRY_SECONDS, MARS_TOUCHDOWN_TIME } from './mars-entry.js';
+import { MARTIAN_MOONS, setMartianMoonTopocentric } from './martian-surface-sky.js';
+import { makeRelief, fragmentShader } from './mars-entry-view.js';
+import { flightProfile, earthRevealHeight } from './earth-moon-flight.js';
+import { surfaceSun, companionOrigin, updateCompanion, worldShader, makeEarthCloudNoise } from './earth-moon-view.js';
+import { cityMap } from './earth-city-lights.js';
+import { createTipVortices } from './earth-wing-wakes.js';
+import { createFlightMotion } from './earth-flight-motion.js';
+
+const { smoothstep, clamp, lerp } = THREE.MathUtils;
+const rad = Math.PI / 180;
+const east = new THREE.Vector3(1,0,0);
+const north = new THREE.Vector3(0,1,0);
+const up = new THREE.Vector3();
+const heading = new THREE.Vector3();
+const turnFrame = new THREE.Quaternion();
+const moonWorldDir = new THREE.Vector3();
+const moonWorldUp = new THREE.Vector3();
+const moonLocalOffset = new THREE.Vector3();
+const moonInverse = new THREE.Quaternion();
+
+function makeReadableMoonTexture() {
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=256;
+  const ctx=canvas.getContext('2d');
+  const glow=ctx.createRadialGradient(128,128,62,128,128,128);
+  glow.addColorStop(0,'rgba(202,226,255,1)');
+  glow.addColorStop(.72,'rgba(138,182,236,.94)');
+  glow.addColorStop(1,'rgba(90,140,210,0)');
+  ctx.fillStyle=glow;
+  ctx.fillRect(0,0,256,256);
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(128,128,79,0,Math.PI*2);
+  ctx.clip();
+  ctx.fillStyle='#b9d2ed';
+  ctx.fillRect(48,48,160,160);
+  const craters=[
+    [86,91,14,.20],[137,79,10,.16],[168,112,18,.13],[103,143,21,.12],
+    [153,157,11,.18],[78,164,8,.16],[126,117,7,.18],[181,145,6,.16],
+  ];
+  for(const [x,y,r,a] of craters){
+    ctx.fillStyle=`rgba(78,112,151,${a})`;
+    ctx.beginPath();ctx.ellipse(x,y,r,r*.72,-.24,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=`rgba(232,244,255,${a*.8})`;ctx.lineWidth=2;
+    ctx.beginPath();ctx.ellipse(x-r*.12,y-r*.10,r*.82,r*.59,-.24,Math.PI*.1,Math.PI*1.45);ctx.stroke();
+  }
+  ctx.restore();
+  const texture=new THREE.CanvasTexture(canvas);
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.needsUpdate=true;
+  return texture;
+}
+
+export function createEntryDome(profile=flightProfile('mars'), site) {
+  const material = new THREE.ShaderMaterial({
+    uniforms: {
+      uEarthObservation:{ value:0 }, uIceMode:{ value:0 },
+      manualFlight:{ value:0 }, cloudElapsed:{ value:0 }, weatherOctaves:{ value:6 },
+      ...(profile.id==='earth' ? {
+        cloudCells3D:{ value:makeEarthCloudNoise() },
+        watershed:{ value:watershedMap() },
+        cityBlocks:{ value:cityMap((x,north)=>watershedHeight(x,north)) },
+      } : {}),
+      companion:{ value:new THREE.Vector3() }, discRadius:{ value:0 }, cloudTime:{ value:0 },
+      rock:{ value:makeRelief() }, alpha:{ value:1 }, uOpacity:{ value:.23 }, h:{ value:0 },
+      longitude:{ value:0 }, crossTrack:{ value:0 }, fas:{ value:0 }, pixel:{ value:.002 },
+      tau0:{ value:.42 }, sun:{ value:new THREE.Vector3() },
+      ph:{ value:new THREE.Vector3() }, de:{ value:new THREE.Vector3() },
+      moonR:{ value:new THREE.Vector2() }, moonLit:{ value:new THREE.Vector2() },
+
+    },
+    side:THREE.BackSide, depthWrite:false, transparent:true, toneMapped:false,
+    vertexShader:`varying vec3 entryDir;
+      void main(){
+        entryDir=position;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }`,
+    fragmentShader:profile.id==='mars' ? fragmentShader : worldShader(profile),
+  });
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(910,40,24),material);
+  dome.name='Approach limb';
+  dome.renderOrder=-6;
+  dome.frustumCulled=false;
+  if (profile.id!=='mars') dome.userData.origin=companionOrigin(profile.id,site);
+  if (profile.id==='earth') {
+    const nightMoon=new THREE.Mesh(
+      new THREE.SphereGeometry(14,32,18),
+      new THREE.MeshBasicMaterial({map:makeReadableMoonTexture(),transparent:true,opacity:.9,
+        alphaTest:.012,depthWrite:false,toneMapped:false})
+    );
+    nightMoon.name='Readable night moon';
+    nightMoon.renderOrder=40;
+    nightMoon.frustumCulled=false;
+    nightMoon.visible=false;
+    dome.add(nightMoon);
+    dome.userData.nightMoon=nightMoon;
+    // At 42 km the valley ray march and local clouds both have zero weight.
+    // Render that smaller program immediately. Keep the second material on
+    // an invisible child mesh so normal tree disposal owns both variants.
+    const orbital=new THREE.ShaderMaterial({
+      defines:{ EARTH_ORBIT:1 }, uniforms:material.uniforms,
+      side:material.side, depthWrite:false, transparent:true, toneMapped:false,
+      vertexShader:material.vertexShader, fragmentShader:material.fragmentShader,
+    });
+    const spare=new THREE.Mesh(dome.geometry,orbital);
+    spare.visible=false;
+    dome.add(spare);
+    let warm=false;
+    dome.userData.selectAltitude=(height,scene)=>{
+      const high=height>=42000;
+      dome.material=high ? orbital : material;
+      spare.material=high ? material : orbital;
+      // Submit the expensive ground shader after the orbital view is visible.
+      // Three's normal scene retirement keeps pending links alive on exit.
+      if(high && !warm && scene?.frameReady && scene.renderer?.extensions.has('KHR_parallel_shader_compile')) {
+        warm=true;
+        scene.renderer.compile(spare,scene.camera,scene.scene);
+      }
+    };
+  }
+  return dome;
+}
+
+function updateReadableMoon(scene,dome,height,night) {
+  const moon=dome?.userData.nightMoon;
+  if(!moon || !scene?.camera) return;
+  const show=height<32000 && night>.28;
+  moon.visible=show;
+  if(!show) return;
+  scene.camera.getWorldDirection(moonWorldDir);
+  moonWorldUp.copy(scene.camera.up).multiplyScalar(140);
+  moonWorldDir.multiplyScalar(860).add(moonWorldUp);
+  moonInverse.copy(dome.quaternion).invert();
+  moonLocalOffset.copy(moonWorldDir).applyQuaternion(moonInverse);
+  moon.position.copy(moonLocalOffset);
+  const size=14*(1.0+1.25*(1.-smoothstep(height,7000,32000)));
+  moon.scale.setScalar(size/14);
+}
+
+// Map the previous camera into the tangent frame. This also handles a player
+// who is looking away from the landing site when engaging approach.
+export function captureEntryView(scene, player) {
+  const stage=scene?.data?.grandOrbit;
+  const profile=flightProfile(stage?.scale.flightWorld);
+  if (!profile || !scene.camera) return null;
+  const camera=scene.camera;
+  up.subVectors(camera.position,stage.primary.position);
+  const height=stage.flightEye?.height ?? clamp((up.length()/stage.scale.radius-1)*profile.radiusKm*1000,500,6000000);
+  if (stage.flightUp) up.copy(stage.flightUp);
+  const fraction=profile.join(Math.max(500,(player.altitude ?? height/1000)*1000));
+  const start=profile.pose(fraction);
+  turnFrame.setFromUnitVectors(up.normalize(), north);
+  camera.getWorldDirection(heading).applyQuaternion(turnFrame);
+  return {
+    ...stage.flightEye, height, fraction, startArc:start.arc, startX:start.x, startYaw:start.yaw,
+    heading:player.yaw ?? 0, trim:(player.pitch ?? -.06)+.06, bank:player.bank ?? 0,
+    fov:camera.fov, yaw:Math.atan2(-heading.x,-heading.z),
+    pitch:Math.asin(clamp(heading.y,-1,1)), first:player.camera==='first'||player.camera==='cockpit',
+  };
+}
+
+// Star-chart distances and velocities are scaled independently. Retain the
+// incoming sightline relative to the velocity, with a smooth capture into
+// the simulated flight. Never label star-chart speed as metres per second.
+export function captureFlyby(camera, flight, planet, world='mars') {
+  const profile=flightProfile(world);
+  if (!profile || !planet || flight?.approachCandidate?.id!==world) return null;
+  const height=clamp(flight.approachCandidate.altitudeRatio*profile.radiusKm*1000,500,6000000);
+  up.subVectors(flight.position,planet).normalize();
+  turnFrame.setFromUnitVectors(up,north);
+  camera.getWorldDirection(heading).applyQuaternion(turnFrame);
+  const velocity=flight.velocity.clone().applyQuaternion(turnFrame);
+  const azimuth=Math.atan2(-heading.x,-heading.z);
+  const bearing=Math.hypot(velocity.x,velocity.z)>.001 ? Math.atan2(-velocity.x,-velocity.z) : azimuth;
+  const delta=azimuth-bearing;
+  return {
+    height, fraction:profile.join(height), fov:camera.fov, first:false,
+    yaw:Math.atan2(Math.sin(delta),Math.cos(delta)), pitch:Math.asin(clamp(heading.y,-1,1)),
+  };
+}
+
+// Shorten the default Earth daylight arc for the guided flight. The route
+// coordinates, companion direction and user-selected solar phases stay independent.
+export function orientFlightSun(sun, path, guidedEarth=false) {
+  const angle=guidedEarth ? .94*Math.tanh(path.rotation/.94) : path.rotation;
+  return sun.applyAxisAngle(east,-angle);
+}
+
+function setMoon(out,moon,path,height,cycle) {
+  const offset=path.rotation+(path.time-MARS_TOUCHDOWN_TIME)*2*Math.PI/(3600*moon.hours);
+  return setMartianMoonTopocentric(out,moon,cycle,height*.001,offset);
+}
+
+function setLandscape(scene, path, altitude, view, align) {
+  const {approach,sky,solarTime,conditions}=scene.data;
+  const dome=approach.entryDome;
+  const u=dome.material.uniforms;
+  const base=sky.userData.skyUniforms;
+  const height=Math.max(0,altitude);
+  // No physical scale change when crossing from the flight camera to the pad.
+  u.h.value=height;
+  dome.userData.selectAltitude?.(height,scene);
+  u.fas.value=-path.rotation;
+  const offsetX=scene.goal.x-scene.data.pilot.position.x;
+  const offsetZ=scene.goal.z-scene.data.pilot.position.z;
+  // The orbital map already contains the offset of the tracking camera.
+  // Cross-fade the residual at the anchor only, keeping the motion of the
+  // eye (including viewpoint changes during capture) in both frames.
+  u.longitude.value=-path.arc-offsetZ;
+  u.crossTrack.value=path.x+offsetX;
+  u.manualFlight.value=path.free ? 1 : 0;
+  u.cloudElapsed.value=scene.state.reduceEffects ? 0 : scene.time;
+  if (path.free) {
+    u.longitude.value=path.longitude-offsetZ;
+    u.crossTrack.value=path.crossTrack+offsetX;
+  }
+  if (align && view?.longitude != null) {
+    u.longitude.value+=align*(view.longitude+view.startArc+(view.offsetZ ?? offsetZ));
+    u.crossTrack.value+=align*(view.crossTrack-view.startX-(view.offsetX ?? offsetX));
+  }
+  u.tau0.value=.37+.55*(conditions?.dim ?? 0)+.09*(conditions?.clouds ?? 0);
+  u.pixel.value=2*Math.tan(scene.camera.fov*rad*.5)/Math.max(320,scene.height ?? 720);
+  u.sun.value.copy(base.uSunDirection.value);
+  updateReadableMoon(scene,dome,height,1.-smoothstep(u.sun.value.y,-.18,.08));
+  if (approach.profile && approach.profile.id!=='mars') {
+    updateCompanion(u,approach.profile,dome.userData.origin,path,height);
+    u.cloudTime.value=path.free ? path.cloudStart+path.time : path.time;
+  } else {
+    const a=setMoon(base.uPhobos.value,MARTIAN_MOONS[0],path,height,solarTime);
+    const b=setMoon(base.uDeimos.value,MARTIAN_MOONS[1],path,height,solarTime);
+    u.ph.value.copy(a);
+    u.de.value.copy(b);
+    u.moonR.value.set(a.w,b.w);
+    u.moonLit.value.set(.5*(1-u.sun.value.dot(u.ph.value)),.5*(1-u.sun.value.dot(u.de.value)));
+  }
+  dome.position.copy(scene.goal);
+  if (approach.profile?.id==='earth') {
+    sky.visible=false;
+    dome.visible=true;
+    u.alpha.value=1;
+    return;
+  }
+  dome.visible=path.height>28;
+  u.alpha.value=smoothstep(path.height,28,180);
+
+  sky.visible=path.height<310;
+}
+
+// Keep clouds, scattering and the Moon on a single sky across touchdown.
+// The ground camera follows the walker and can move independently of the ship.
+export function frameEarthSky(scene) {
+  const {approach,sky,solarTime,conditions}=scene.data;
+  const dome=approach.entryDome, eye=scene.camera.position;
+  const u=dome.material.uniforms;
+  sky.visible=false;
+  dome.visible=true;
+  dome.position.copy(eye);
+  u.alpha.value=1;
+  u.manualFlight.value=0;
+  u.cloudElapsed.value=scene.state.reduceEffects ? 0 : scene.time;
+  u.h.value=Math.max(1.4,eye.y-scene.data.padHeight);
+  dome.userData.selectAltitude?.(u.h.value,scene);
+  u.fas.value=0;
+  u.longitude.value=7-eye.z;
+  u.crossTrack.value=eye.x;
+  u.tau0.value=.37+.55*(conditions?.dim ?? 0)+.09*(conditions?.clouds ?? 0);
+  u.pixel.value=2*Math.tan(scene.camera.fov*rad*.5)/Math.max(320,scene.height ?? 720);
+  u.sun.value.copy(sky.userData.skyUniforms.uSunDirection.value);
+  updateReadableMoon(scene,dome,u.h.value,1.-smoothstep(u.sun.value.y,-.18,.08));
+  const end=approach.touchdown;
+  u.cloudTime.value=end.time+solarTime*8;
+  updateCompanion(u,approach.profile,dome.userData.origin,end,u.h.value);
+}
+
+// Keep the hull in metres. Ease the external camera back as the visible
+// footprint grows, using the same framing across the orbit / entry handoff.
+export function chaseRange(metres, near) {
+  const scale=Math.log2(Math.max(1,metres));
+  // Keep the external hull readable at flight scale. The shorter arms bring
+  // the chase framing into the 22–30% width range without changing the
+  // near-pad distance or the cockpit branch.
+  return near + 44*smoothstep(scale,10.8,18.2) + 96*smoothstep(scale,18.3,23.1);
+}
+
+export function frameWorldEntry(scene, route, padHeight, first, p) {
+  const {pilot,sky,stars,approach}=scene.data;
+  const reduced=scene.state.reduceEffects||scene.state.userReducedMotion;
+  if (p.free) {
+    const yaw=p.yaw;
+    pilot.position.set(p.x,padHeight+.57+p.y,p.z);
+    const thrust=p.cruise;
+    const attitude=lerp(clamp(-p.sink*.002,-.28,.28),p.pitch,thrust);
+    pilot.rotation.set(attitude,yaw,reduced ? 0 : p.bank,'YXZ');
+    pilot.userData.setDetail?.(p.clearance<4 && thrust<.2?'full':'flight');
+    approach.vortices??=createTipVortices(approach.group);
+    const motion=approach.flightMotion??=createFlightMotion(approach.group);
+    motion.update(pilot,p,route.manual,first,reduced);
+    pilot.userData.setFlightLoad?.(reduced || p.held ? 0 : p.boost,motion.turn);
+    for(const jet of pilot.userData.engines) {
+      jet.material.uniforms.uOpacity.value=.12+.86*Math.max(motion.power,.60*route.manual.thrust);
+    }
+    approach.frame(scene.camera,pilot,route,first,reduced);
+    approach.lift?.(pilot,p,0,first || reduced,route.hold);
+    scene.setFov((first?74:58)+motion.fov*(first?.65:1));
+    const pitch=clamp(p.pitch-p.dip+(first?0:motion.pitch),-1.46,1.32);
+    const chaseYaw=yaw-(first?0:motion.yaw);
+    const range=chaseRange(p.height,25-3.4*thrust+motion.pull)*clamp(1.22/scene.camera.aspect,1,2.35);
+    approach.vortices(pilot,p,first || reduced,range);
+    scene.angles.set(pitch,chaseYaw+(first?0:motion.aim),0,'YXZ');
+    scene.direction.set(0,0,-1).applyEuler(scene.angles);
+    scene.goal.copy(pilot.position);
+    if (first) {
+      scene.goal.y+=1.18;
+      scene.goal.addScaledVector(scene.direction,.72);
+    } else {
+      const slope=lerp(clamp(.14-pitch,.14,1.45),.17-pitch,thrust);
+      scene.offset.set(0,Math.sin(slope)*range,Math.cos(slope)*range).applyAxisAngle(north,chaseYaw);
+      scene.offset.y=Math.max(scene.offset.y,2-p.clearance);
+      scene.goal.add(scene.offset);
+    }
+    scene.target.copy(scene.goal).addScaledVector(scene.direction,30);
+    scene.camera.position.copy(scene.goal);
+    scene.aim.copy(scene.target);
+    sky.position.copy(scene.goal);
+    stars.position.copy(scene.goal);
+    stars.scale.setScalar(1);
+    setLandscape(scene,p,p.height+scene.goal.y-pilot.position.y+.72,null,0);
+    return;
+  }
+  approach.vortices?.(pilot,p,true);
+  approach.flightMotion?.reset();
+  pilot.userData.setFlightLoad?.(0,0);
+  const turn=smoothstep(route.turn ?? 0,0,1);
+  const handoff=route.entryView;
+  const sinceCapture=p.s-(approach.profile?.duration ?? MARS_ENTRY_SECONDS)*(1-(handoff?.fraction ?? 1));
+  // Once the orbit frame has been blended out, reversing the playback
+  // must not bring its heading, altitude or ground footprint back.
+  const captureBlend=handoff ? (1-turn)*(1-smoothstep(sinceCapture,0,3)) : 0;
+  const align=Math.min(route.captureBlend ?? 1,captureBlend);
+  if (handoff) route.captureBlend=align;
+  const yaw=p.yaw+Math.PI*turn;
+  const bank=reduced?0:p.bank*(1-2*turn);
+  const climb=clamp(Math.atan2(p.sink,Math.max(p.horizontal,1)),0,.32)*smoothstep(p.height,120,600);
+  const pitch=lerp(p.pitch,climb,turn);
+  pilot.position.set(p.x,padHeight+.57+p.y,p.z);
+  // Keep a manually steered or returning ship pointed along its incoming
+  // heading at capture. Join the guidance path by the shorter turn.
+  // Resolve the wrap against the original tangent once. When approaching
+  // from the opposite direction a change of bank must not flip the turn.
+  const reference=handoff?.startYaw ?? 0;
+  const delta=(handoff?.heading ?? reference)-reference;
+  const heading=lerp(yaw,reference+Math.atan2(Math.sin(delta),Math.cos(delta)),align);
+  const trim=lerp(pitch,handoff?.trim ?? pitch,align);
+  const roll=reduced ? 0 : lerp(bank,handoff?.bank ?? bank,align);
+  pilot.rotation.set(trim,heading,roll,'YXZ');
+  pilot.userData.setDetail?.(p.height<215?'full':'flight');
+  const departure=turn*smoothstep(p.height,120,1400);
+  const thrust=route.hold ? 0 : .86*departure;
+  for(const jet of pilot.userData.engines) jet.material.uniforms.uOpacity.value=thrust;
+  approach.frame(scene.camera,pilot,route,first,reduced);
+  approach.lift?.(pilot,p,turn,first || reduced,route.hold);
+
+  const approachHeight=route.reveal>0 ? earthRevealHeight(route.reveal) : p.height;
+  const near=1-smoothstep(p.height,0,11000);
+  const pad=1-smoothstep(p.height,0,200);
+  // The horizon stays stable at speed. The belly camera gradually reveals
+  // the target on final approach. Roll belongs to the vehicle, not the horizon.
+  const {profile}=approach;
+  const reveal=profile?.lunar && !reduced && !first ? smoothstep(p.s,5,10)*(1-smoothstep(p.s,19,24))*(1-turn) : 0;
+  // On Earth, keep the valley and skyline in frame below the cloud base.
+  // The downward look begins close to the pad, after the horizontal glide.
+  const track=profile?.id==='earth' ? smoothstep(p.height,55,240)
+    : profile?.lunar ? smoothstep(p.height,165,2050) : smoothstep(p.height,320,7000);
+  const tracking=(1-track)*(1-Math.exp(-p.height/(first?8:21)));
+  const close=1-smoothstep(p.height,0,16);
+  // In the cockpit retain a forward sightline. The external camera can
+  // tilt more steeply to show the ship and pad together.
+  const below=p.dip+rad*(5+4*near+5*pad+(first?42:56)*tracking+(first?0:13*close));
+  const discView=smoothstep(Math.log(approachHeight+1),Math.log(400001),Math.log(10000000));
+  const autoPitch=route.reveal>0
+    ? lerp(-Math.acos(6371000/(6371000+approachHeight))-5*rad,-1.561,discView)
+    : lerp(-below+.09*reveal,-p.dip-rad*(5+8*pad+20*close),turn);
+  const fov=first?74:58;
+  const start=handoff && handoff.first===first ? align : 0;
+  scene.setFov(lerp(fov,handoff?.fov ?? fov,start));
+  const finalSide=first || reduced ? 0 : .74*(1-smoothstep(p.height,10,165));
+  const baseYaw=yaw+finalSide-.82*reveal;
+  const offset=(handoff?.yaw ?? reference)-reference;
+  const incoming=reference+Math.atan2(Math.sin(offset),Math.cos(offset));
+  const viewYaw=lerp(baseYaw,incoming,start)+(route.look ?? 0);
+  // Keep part of the limb visible even if landing was requested while looking up.
+  const capturePitch=profile?.id==='earth' ? Math.min(handoff?.pitch ?? autoPitch,-p.dip+.12) : handoff?.pitch ?? autoPitch;
+  const viewPitch=clamp(lerp(autoPitch,capturePitch,start)+(route.tilt ?? 0),route.reveal>0?-1.565:-1.49,1.3);
+  scene.angles.set(viewPitch,viewYaw,0,'YXZ');
+  scene.direction.set(0,0,-1).applyEuler(scene.angles);
+  if(first) {
+    scene.goal.copy(pilot.position);
+    scene.goal.y+=1.18;
+    scene.goal.addScaledVector(scene.direction,.72);
+  } else {
+    // Compose the last descent with the ship above the pad, keeping both
+    // clear of the lower controls. Widen the rig before levelling off.
+    const landing=1-smoothstep(p.height,170,600);
+    // The pose already contains the hull altitude. The captured eye altitude
+    // also includes this arm's vertical component, so never feed it back here.
+    const range=chaseRange(approachHeight,lerp(25-3*near+4*landing-10*close,25,start))*clamp(1.22/scene.camera.aspect,1,2.35);
+    const slope=Math.min(1.53+.17*discView,rad*(8-18*landing*(1-start))-viewPitch);
+    scene.offset.set(0,Math.sin(slope)*range,Math.cos(slope)*range).applyAxisAngle(north,viewYaw);
+    scene.goal.copy(pilot.position).add(scene.offset);
+    scene.goal.y=Math.max(scene.goal.y,padHeight+1.75);
+  }
+  scene.target.copy(scene.goal).addScaledVector(scene.direction,30);
+  scene.camera.position.copy(scene.goal);
+  scene.aim.copy(scene.target);
+  sky.position.copy(scene.goal);
+  stars.position.copy(scene.goal);
+  stars.scale.setScalar(1);
+  const eye=approachHeight+scene.goal.y-pilot.position.y+.72;
+  setLandscape(scene,p,lerp(eye,handoff?.height ?? eye,align),handoff,align);
+}
+
+// The chart's collision radius and the camera-to-hull distance have different
+// units. Integrate motion on the sphere, then frame the craft in local metres.
+const radial=new THREE.Vector3();
+const step=new THREE.Vector3();
+const tangent=new THREE.Quaternion();
+const attitude=new THREE.Euler(0,0,0,'YXZ');
+
+export function moveFlightOrbit(stage, player, forward, lateral, vertical) {
+  const centre=stage.primary.position;
+  radial.set(player.x,player.orbitY,player.z).sub(centre);
+  const radius=radial.length();
+  tangent.setFromUnitVectors(north,radial.normalize());
+  const pitch=player.pitch+.06;
+  const distance=forward*Math.cos(pitch);
+  const c=Math.cos(player.yaw), s=Math.sin(player.yaw);
+  step.set(c*lateral-s*distance,0,-s*lateral-c*distance).applyQuaternion(tangent);
+  const profile=flightProfile(stage.scale.flightWorld);
+  const nextRadius=Math.max(stage.scale.radius*(1+.5/profile.radiusKm),radius+vertical+forward*Math.sin(pitch));
+  radial.multiplyScalar(radius).add(step).setLength(nextRadius).add(centre);
+  player.x=radial.x;
+  player.y=player.orbitY=radial.y;
+  player.z=radial.z;
+}
+
+export function frameOrbitSkiff(scene, player, first, ship, stage) {
+  const normal=stage.flightUp ??= new THREE.Vector3();
+  normal.subVectors(ship.position,stage.primary.position).normalize();
+  stage.flightAnchor=ship.position;
+  tangent.setFromUnitVectors(north,normal);
+  const profile=flightProfile(stage.scale.flightWorld);
+  const dip=Math.acos(profile.radiusKm/(profile.radiusKm+Math.max(0,player.altitude)));
+  const pitch=player.pitch+.06;
+  const view=clamp(pitch-dip-5*rad,-1.49,1.3);
+  ship.rotation.set(pitch,player.yaw,player.bank ?? 0,'YXZ');
+  ship.quaternion.premultiply(tangent);
+  ship.visible=!first;
+  if (!first) {
+    const thrust=clamp(player.throttle/100,0,1);
+    ship.userData.animate(scene.time,thrust,scene.state.reduceEffects);
+    for(const jet of ship.userData.engines) jet.material.uniforms.uOpacity.value=.12+.8*thrust;
+  }
+  attitude.set(view,player.yaw,0,'YXZ');
+  scene.direction.set(0,0,-1).applyEuler(attitude).applyQuaternion(tangent);
+  if(first) {
+    scene.goal.copy(ship.position).addScaledVector(normal,1.18).addScaledVector(scene.direction,.72);
+  } else {
+    const range=chaseRange(player.altitude*1000,25)*clamp(1.22/scene.camera.aspect,1,2.35);
+    const slope=Math.min(1.53,8*rad-view);
+    scene.offset.set(0,Math.sin(slope)*range,Math.cos(slope)*range).applyAxisAngle(north,player.yaw).applyQuaternion(tangent);
+    scene.goal.copy(ship.position).add(scene.offset);
+  }
+  scene.target.copy(scene.goal).addScaledVector(scene.direction,30);
+  scene.camera.position.copy(scene.goal);
+  scene.aim.copy(scene.target);
+}
+
+// Render the same spherical ray trace on both sides of the orbit boundary.
+// Navigation still owns the stage, its scan targets and its collision sphere.
+export function prepareFlightOrbit(scene, stage, stars, sunGroup, originX, originZ, lights, site) {
+  const profile=flightProfile(stage.scale.flightWorld);
+  if (!profile) return null;
+  const dome=createEntryDome(profile,site);
+  dome.name=profile.id[0].toUpperCase()+profile.id.slice(1)+' / orbital horizon';
+  const hidden=[stars,sunGroup,stage.primary];
+  for(const node of stage.group.children) {
+    if(node.name==='grand-orbit-deep-backdrop'||
+      node.name.startsWith('grand-orbit-parent:')||node.name.startsWith('grand-orbit-companion-moon:')) hidden.push(node);
+  }
+  scene.add(dome);
+  const path=profile.pose(1);
+  const u=dome.material.uniforms;
+  // The direct-orbit panel owns the mode. The visible horizon uses its
+  // live uniform, while the approach dome always starts in daylight mode.
+  const controls=stage.primary.material?.uniforms;
+  if (profile.lunar && controls?.uIceMode) u.uIceMode=controls.uIceMode;
+  if (profile.id==='earth' && controls?.uEarthObservation) u.uEarthObservation=controls.uEarthObservation;
+  const satellite=new THREE.Vector4();
+  const localSun=surfaceSun(new THREE.Vector3(),profile.id,.58);
+  u.sun.value.copy(orientFlightSun(localSun,path,profile.id==='earth'));
+  u.tau0.value=.42;
+  u.fas.value=-path.rotation;
+  const worldRadius=stage.scale.radius;
+  const anchor=stage.primary.position.clone().multiplyScalar(-1);
+  anchor.x+=originX;
+  anchor.z+=originZ;
+  const q0=new THREE.Quaternion().setFromUnitVectors(north,anchor.normalize()).invert();
+  const normal=new THREE.Vector3();
+  const toLocal=new THREE.Quaternion();
+  // The transit rig uses world axes. In local flight rotate the solar key
+  // and the hemisphere into the identical tangent frame as the sky.
+  const original=lights && {
+    key:lights.light.position.clone(), color:lights.light.color.clone(),
+    up:lights.ambient.position.clone(), intensity:lights.light.intensity, fill:lights.ambient.intensity,
+  };
+  const eye=stage.flightEye={};
+  return (camera,height,transition,weatherTime=0)=>{
+    dome.visible=!transition;
+    for(const obj of hidden)obj.visible=transition;
+    if(transition) {
+      if (lights) {
+        lights.light.position.copy(original.key);
+        lights.light.color.copy(original.color);
+        lights.ambient.position.copy(original.up);
+        lights.light.intensity=original.intensity;
+        lights.ambient.intensity=original.fill;
+      }
+      return;
+    }
+    dome.position.copy(camera.position);
+    const anchor=stage.flightAnchor ?? camera.position;
+    normal.subVectors(anchor,stage.primary.position);
+    const orbitHeight=(normal.length()/worldRadius-1)*profile.radiusKm*1000;
+    const eyeOffset=step.subVectors(camera.position,anchor).dot(normal.normalize());
+    const h=Math.max(500,orbitHeight+eyeOffset);
+    u.h.value=h;
+    dome.userData.selectAltitude?.(h);
+    u.cloudElapsed.value=weatherTime;
+    dome.quaternion.setFromUnitVectors(north,normal);
+    if (lights) {
+      lights.light.position.copy(u.sun.value).applyQuaternion(dome.quaternion).multiplyScalar(64);
+      lights.light.color.setRGB(1,.95,.87);
+      lights.light.intensity=2.45;
+      lights.ambient.intensity=profile.lunar ? .42 : .96;
+      lights.ambient.position.copy(normal);
+    }
+    step.applyQuaternion(toLocal.copy(dome.quaternion).invert());
+    eye.offsetX=step.x;
+    eye.offsetZ=step.z;
+    normal.applyQuaternion(q0);
+    u.crossTrack.value=path.x+eye.offsetX+Math.asin(clamp(normal.x,-1,1))*profile.radiusKm*1000;
+    u.longitude.value=-path.arc-eye.offsetZ+Math.atan2(-normal.z,normal.y)*profile.radiusKm*1000;
+    u.pixel.value=2*Math.tan(camera.fov*rad*.5)/Math.max(320,height ?? 720);
+    if (profile.id==='mars') {
+      setMoon(satellite,MARTIAN_MOONS[0],path,h,0);
+      u.ph.value.copy(satellite);
+      u.moonR.value.x=satellite.w;
+      setMoon(satellite,MARTIAN_MOONS[1],path,h,0);
+      u.de.value.copy(satellite);
+      u.moonR.value.y=satellite.w;
+      u.moonLit.value.set(.5*(1-u.sun.value.dot(u.ph.value)),.5*(1-u.sun.value.dot(u.de.value)));
+    } else {
+      updateCompanion(u,profile,dome.userData.origin,path,h);
+      u.cloudTime.value=path.time;
+    }
+    // Keep the tangent coordinates for the exact first approach frame.
+    eye.height=h;
+    eye.longitude=u.longitude.value;
+    eye.crossTrack=u.crossTrack.value;
+  };
+}

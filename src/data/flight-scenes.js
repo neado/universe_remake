@@ -1,0 +1,25 @@
+// Launch positions use ground coordinates in metres, north of the landing pad.
+// Each preset enters the same live simulation as a normal chart selection.
+export const FLIGHT_SCENES = [
+  {id:'entry', label:'太空至地表', body:'earth', descent:true},
+  {id:'orbital', label:'蓝色地平线 · 397 km', height:397400, pitch:-.14},
+  {id:'edge', label:'大气边缘 · 100 km', height:100000, pitch:-.16},
+  {id:'stratosphere', label:'平流层 · 32 km', height:32000, pitch:-.18},
+  {id:'cirrus', label:'卷云之上 · 12 km', height:12000, pitch:-.14},
+  {id:'clouds6km', label:'云层中段 · 6 km', height:6000, pitch:-.14},
+  {id:'clouds', label:'云海 · 4 km', height:4030, pitch:-.14},
+  {id:'ridge', label:'雪岭山口', height:2150, x:-2900, north:3800, yaw:-.62, pitch:-.18},
+  {id:'valley', label:'田园河谷', height:385, x:310, north:620, yaw:.24, pitch:-.19},
+  {id:'lowpass', label:'雪岭掠湖 · 24 m', height:24, x:-410, north:3280, yaw:0, pitch:-.018},
+  {id:'canyon', label:'红砂岩峡谷', height:1450, x:-9000, north:4500, yaw:-1.05, pitch:-.14},
+  {id:'volcanolake', label:'火山环湖', height:1950, x:9200, north:-5000, yaw:1.12, pitch:-.22},
+  {id:'volcanolake-close', label:'火山环湖 · 湖面近景', height:120, x:9200, north:-5000, yaw:1.12, pitch:-.72},
+  {id:'volcanolake-panorama', label:'火山环湖 · 湖山全景', height:1200, x:9200, north:-5000, yaw:0, pitch:-.40},
+  {id:'citynight', label:'湖畔城市 · 夜景', height:240, x:2256, north:5424, yaw:.28, pitch:-.16, night:true},
+  {id:'garden', label:'花园基地', height:32, x:20, north:-78, yaw:.23, pitch:-.28},
+  {id:'earth',label:'地球近轨',body:'earth'},
+  {id:'moon',label:'月球近轨',body:'moon'},
+  {id:'mars',label:'火星近轨',body:'mars'},
+  {id:'saturn',label:'土星环',body:'saturn'},
+  {id:'jupiter',label:'木星云顶',body:'jupiter'},
+];

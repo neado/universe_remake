@@ -37,3 +37,23 @@
 3. **防循环熔断**：
    - `--max-rounds` 硬上限默认 3 轮；
    - 发送末尾带 `[NO_WAKE]` 或 `BRIDGE_DONE` 的收口消息不会再次触发 `codex-bridge.mjs`。
+
+---
+
+## 办法 C：轻量交接单与自动降级通道（推荐日常使用）
+
+解决 Hub 未启动、重复手写交接信息、以及翻查数 GB `.jsonl` 会话日志的问题。**在线优先走 `univee-agent-hub`，离线自动降级至 `codex.exe queue`**（不带无效的 `--resume` 噪音警告），并落盘 `< 4 KB` 结构化回执到 `D:/SolarAtlasLogs/univee-agent-hub/handoffs/`：
+
+```powershell
+# 1. 检测通道健康
+node tools/agent-hub/handoff.mjs check
+
+# 2. 发送结构化交接单（自动采集分支、HEAD 与 diffstat）
+node tools/agent-hub/handoff.mjs send --thread <UUID> --title "合并提交" --files "src/gallery,src/scene/celestial-primitives.js" --verify "build OK" --question "确认方案 A/B"
+
+# 3. 接收方完成后的轻量回执（替代翻查 .jsonl）
+node tools/agent-hub/handoff.mjs ack --status done --commits "d71d4d5,ff0ea9c" --note "已按 hunk 拆分提交"
+
+# 4. 发起方查看最新状态与最近 5 笔提交
+node tools/agent-hub/handoff.mjs status
+```
