@@ -22,7 +22,7 @@ export const VIEWS = Object.freeze([
   makeView('plane', '02 · 环面', '环从扁椭圆收成细线', '相对环面为 0° 时，环几乎只剩一条细线。改变夹角看近侧翻转；只演示投影，不是环厚测量。', [.70,-.42,.31,-.13,.04,-.70,.54,.44], '02 / RING PLANE · 侧视'),
   makeView('scarp', '03 · 断崖', '斜光照亮层层冰崖', '亮壁、暗槽和中间台阶属于同一组折脊。卡西尼在土卫四看见的是亮冰崖，并非发光裂纹。', [.29,-.40,1.16,-.10,.04,-.58,.78,.19], '03 / SCARPS · 低角斜光'),
   makeView('basin', '04 · 撞击盆地', '撞击盆地与破碎环壁', '沿破碎的亮环向内，可辨认台阶和盆底；铜棕是美术色，仅类比木卫二 Pwyll 的射纹，不表示探测到铜。', [-.13,-.02,.88,.57,.31,-.79,.33,.55], '04 / BASIN · 撞击地貌'),
-  makeView('eclipse', '05 · 掩光', '前景星环遮住视线', '拖动取样看环缘从月面掠过。此处是环挡住一部分月面视线，不是把月球置于母星本影，也不是实际光度。', [.20,.02,.65,.07,.05,-.66,.51,.58], '05 / OCCULTATION · 前景掩星'),
+  makeView('eclipse', '05 · 掩光', '穿过环缝的光', '拖动路径，观察金圈内的模拟透光率。在低谷处切换无环对照，分辨冰槽和星环。', [.20,.02,.65,.07,.05,-.66,.51,.58], '05 / OCCULTATION · 前景掩星'),
 ]);
 export const NOTUS_RING_LIMIT=18;
 export const NOTUS_RING_DEFAULT=1.2;
@@ -37,7 +37,7 @@ export function isNotusRoute(route) {
 
 export function createObserverState(initialView = 'approach') {
   if (!viewById(initialView)) throw new RangeError('unknown Notus view');
-  return Object.freeze({ id: initialView, longitude: 0, latitude: 0, exposure: 1, guides: true, ringDeg: NOTUS_RING_DEFAULT, transit: NOTUS_TRANSIT_DEFAULT });
+  return Object.freeze({ id: initialView, longitude: 0, latitude: 0, exposure: 1, guides: true, reference: false, ringDeg: NOTUS_RING_DEFAULT, transit: NOTUS_TRANSIT_DEFAULT });
 }
 
 const clamp = (number, lo, hi) => Math.max(lo, Math.min(hi, number));
@@ -46,7 +46,7 @@ const finite = (number) => typeof number === 'number' && Number.isFinite(number)
 export function stepState(state, action) {
   switch (action?.type) {
     case 'view': return viewById(action.id)
-      ? Object.freeze({ ...state, id: action.id, longitude: 0, latitude: 0 }) : state;
+      ? Object.freeze({ ...state, id: action.id, reference: false, longitude: 0, latitude: 0 }) : state;
     case 'pan': {
       if (!finite(action.x) || !finite(action.y)) return state;
       const longitude = clamp(state.longitude + action.x, -1.3, 1.3);
@@ -61,6 +61,8 @@ export function stepState(state, action) {
       ? Object.freeze({ ...state, ringDeg: clamp(action.value,-NOTUS_RING_LIMIT,NOTUS_RING_LIMIT) }) : state;
     case 'transit': return state.id==='eclipse'&&finite(action.value)
       ? Object.freeze({ ...state, transit: clamp(action.value,0,1) }) : state;
+    case 'reference': return state.id === 'eclipse'
+      ? Object.freeze({ ...state, reference: !state.reference }) : state;
     case 'guides': return Object.freeze({ ...state, guides: !state.guides });
     case 'reset': return createObserverState(state.id);
     default: return state;

@@ -8,7 +8,10 @@ uniform float uGain;
 uniform float uMode;
 uniform float uGuide;
 uniform float uRingAngle;
-uniform float uTrace;
+uniform vec3 uParent;
+uniform vec3 uAperture;
+uniform float uReference;
+uniform sampler2D uTransmission;
 
 ${NOTUS_TERRAIN}
 float hs(float n){return fract(sin(n)*43758.5453);}
@@ -34,12 +37,19 @@ vec3 sky(vec2 q){
 }
 vec3 giant(vec3 n) {
  float l=max(dot(n,normalize(vec3(-.78,.58,.60))),0.);
+ // Refract the flow around a sheared vortex, not a circular decal.
+ vec2 eddy=(n.xy-vec2(-.22,.22))*vec2(1.,2.35);
+ float radius=length(eddy);
+ float twist=2.6*exp(-43.*radius*radius);
+ float bend=eddy.x*sin(twist)+eddy.y*(cos(twist)-1.);
+ n.y+=bend/2.35;
  float warp=nf(n*vec3(6.,11.,8.));
  float s=n.y+.056*warp+.021*sin(9.*n.x+10.*n.z)*smoothstep(.16,.77,warp);
  float bands=.45+.09*sin(25.*s)+.046*sin(64.*s+.7)+.32*nf(vec3(n.x*3.5,s*83.,n.z*13.));
  bands+=.16*nn(vec3(n.x*15.,s*154.,n.z*11.))*sin(13.*s+.3);
  vec3 albedo=mix(vec3(.082,.19,.221),vec3(.45,.69,.73),bands);
- float storm=exp(-55.*length(vec2((n.x+.27)*.46,(n.y-.28)*1.3)))*(.2+.7*nf(n*27.));
+ float storm=(.35+.5*warp)*nrim(radius,.112,.080);
+ albedo*=.78+.31*warp+.13*nn(vec3(n.x*45.,s*247.,n.z*29.));
  albedo=mix(albedo,vec3(.70,.74,.66),storm);
  return albedo*(.026+1.38*l)+vec3(.16,.41,.62)*pow(1.-n.z,9.)*(.04+.21*l);
 }
@@ -72,8 +82,8 @@ void main(){
  if(uMode==1.){center=vec2(-.30,.04);pr=.425;}
  if(uMode==2.){center=vec2(-.78,.40);pr=.13;}
  if(uMode==3.){center=vec2(-.81,.39);pr=.13;}
- if(uMode==4.){center=vec2(-.70,-.20)+(uTrace-0.5)*vec2(.29,.43);pr=.56;}
  center.x*=mix(1.,.76,narrow);
+ if(uMode==4.){center=uParent.xy;pr=uParent.z;}
  vec2 p=(q-center)/pr, ru=ringUV(p);
  float ds=length(p), pix=2./(pr*uSize.y);
  float B=uRingAngle;
@@ -81,7 +91,14 @@ void main(){
  float glowed=exp(-2.7*pow(max(0.,ds-1.0),2.))*.007;
  vec3 color=sky(q)+vec3(.060,.113,.148)*glowed;
  bool nearRing=ru.y*B<0.;
- if(!nearRing)color=mix(color,rt.rgb,rt.a);
+ // Project the parent penumbra onto the portions of the ring behind it.
+ if(!nearRing){
+  vec3 point=vec3(p,ru.y*cos(B)/max(.012,abs(sin(B)))*sign(-B));
+  vec3 sun=normalize(vec3(-.78,.58,.60));
+  float along=max(0.,-dot(point,sun));
+  float shade=smoothstep(.96,1.04,length(point+along*sun));
+  color=mix(color,rt.rgb*(.15+.85*shade),rt.a);
+ }
  float giantMask=1.-smoothstep(1.-pix,1.+pix,ds);
  if(giantMask>0.) {
   vec3 n=normalize(vec3(p,sqrt(max(0.,1.-dot(p,p)))));
@@ -105,8 +122,22 @@ void main(){
  // Eclipse station is a LINE-OF-SIGHT ring occultation, not a shadow painted
  // on the moon. Only the nearer part of the annulus is in front of Notus.
  if(uMode==4.&&nearRing){
-  vec3 darkFiber=rt.rgb*mix(.70,.071,disk);
-  color=mix(color,darkFiber,clamp(rt.a*mix(.89,1.58,disk),0.,.985));
+  float rho=length(vec2(ru.x,ru.y/sin(B)));
+  float direct=texture2D(uTransmission,vec2(rho/3.,.5)).r;
+  // In the control view, switch only the foreground medium out of the
+  // line of sight to the moon. The parent and the terrain never move.
+  float transmission=mix(direct,1.,disk*uReference);
+  vec3 fibers=rt.rgb*mix(.70,.062,disk);
+  color=mix(fibers,color,transmission);
+ }
+ if(uMode==4.&&uGuide>.5){
+  vec2 dA=q-uAperture.xy;
+  float px=2./uSize.y;
+  float circle=abs(length(dA)-uAperture.z);
+  float mark=1.-smoothstep(.45*px,1.5*px,circle);
+  float dash=1.-smoothstep(.4*px,1.25*px,min(abs(dA.x),abs(dA.y)));
+  mark=max(mark,dash*(1.-smoothstep(6.*px,8.*px,circle))*step(3.*px,circle));
+  color=mix(color,vec3(1.55,.76,.18)/uGain,mark);
  }
  if(uGuide>.5){
   if(uMode==1.||uMode==4.){

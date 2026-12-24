@@ -1,0 +1,51 @@
+diff --git a/src/celestial-observers/_coordinator73/sync.js b/src/celestial-observers/_coordinator73/sync.js
+index d81324e..6b5025a 100644
+--- a/src/celestial-observers/_coordinator73/sync.js
++++ b/src/celestial-observers/_coordinator73/sync.js
+@@ -3,6 +3,7 @@ import {createObservationShell} from '../_shared/shell.js';
+ import {mountBoreas,isBoreasOrbit} from '../proxima-c-i/index.mjs';
+ import {mountProximaCiiObserver} from '../proxima-c-ii/observer.atlas.mjs';
+ import {ACEN_III_VIEWS,createAcenIIIObserver} from '../acen-iii/index.js';
++import { syncTolimanIIIWeathering } from '../acen-iii/survey.mjs';
+ import {ACEN_II_REGIONS,createTolimanIIObservation} from '../acen-ii/observer.mjs';
+ import {setCenMoonMode,updateCenMoonParentLight} from '../proxima-b-i/globe.mjs';
+ import {coordinatorMoon} from './identity.js';
+@@ -105,7 +106,7 @@ function syncInline(app,match,api,stage,primary,wake,reset){
+  const origin=primary.rotation.clone(), session=id==='acen-ii'?createTolimanIIObservation():null;
+  let current='front',mode='natural',reflect=false,recordNote='',rigilMode='natural',cenMode='natural';
+  const cenNames={natural:'立体日照',grazing:'掠日长影',albedo:'反照率底图'};
+- const say=()=>{info.textContent=turnName[current]+(session?' · '+({natural:'自然色',relief:'斜照',survey:'伪色'}[mode])+' · 本次记录 '+session.snapshot().records.length:'')+(id==='acen-i'?(rigilMode==='survey'?' · 伪彩：青=暗坑底、金=新鲜喷出层':' · 自然光：对比暗底、阶壁与翼状射纹'):'')+(id==='proxima-b-i'?' · '+cenNames[cenMode]+' · 模拟母星反光 '+(reflect?'开':'关'):'')+(recordNote?' · '+recordNote:'');};
++ const say=()=>{info.textContent=(turnName[current]??'地貌定位')+(session?' · '+({natural:'自然色',relief:'斜照',survey:'伪色'}[mode])+' · 本次记录 '+session.snapshot().records.length+' · '+session.guidance():'')+(id==='acen-i'?(rigilMode==='survey'?' · 伪彩：青=暗坑底、金=新鲜喷出层':' · 自然光：对比暗底、阶壁与翼状射纹'):'')+(id==='proxima-b-i'?' · '+cenNames[cenMode]+' · 模拟母星反光 '+(reflect?'开':'关'):'')+(recordNote?' · '+recordNote:'');};
+  const button=(name,key,val,fn)=>{
+   const b=element(doc,'button',name);b.type='button';b.setAttribute(key,val);b.onclick=()=>{reset?.();fn();say();wake?.();};row.append(b);return b;
+  };
+@@ -147,16 +148,15 @@ function syncInline(app,match,api,stage,primary,wake,reset){
+  if(session){
+   for(const [k,name] of Object.entries({natural:'自然色',relief:'斜照',survey:'伪色'})){
+    button(name,'data-acen-ii-mode',k,()=>{
+-    mode=k;session.setMode(k);primary.userData.setTolimanIIMode(k);
++    recordNote='';mode=k;session.setMode(k);primary.userData.setTolimanIIMode(k);
+     row.querySelectorAll('[data-acen-ii-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.acenIiMode===k)));
+-   });
++   }).setAttribute('aria-pressed',String(k===mode));
+   }
+   for(const region of ACEN_II_REGIONS)button(region.label+' 对准','data-acen-ii-region',region.id,()=>{
+-   const cameraWorld=api.camera.getWorldPosition(new Vector3());
+-   const center=primary.getWorldPosition(new Vector3());
+-   const toward=primary.parent.worldToLocal(cameraWorld).sub(primary.parent.worldToLocal(center)).normalize();
+-   primary.quaternion.copy(new Quaternion().setFromUnitVectors(new Vector3(...region.normal),toward));
+-   recordNote='已对准 '+region.label+'，点击月面记录';
++   const hit=primary.userData.alignTolimanIISite(api.camera,api.renderer.domElement,region);
++   if(!hit){recordNote='请将月面转回视野，再对准地貌';return;}
++   current='site';recordNote=hit.note;
++   row.querySelectorAll('[data-candidate-turn]').forEach(b=>b.setAttribute('aria-pressed','false'));
+   });
+   const c=api.renderer.domElement;
+   const sample=(clientX,clientY)=>{
+@@ -207,5 +207,6 @@ export function syncCoordinator73(app, state, api, active, reset, wake){
+  for(const sync of modals)sync(app,m?'alpha-centauri':null,m?.id??null,reset);
+  const stage=api?.data?.grandOrbit;
+  syncBasinLens(app,stage,m?.id==='acen-iii'&&stage?.tolimanIIIComposition,reset,wake);
++ syncTolimanIIIWeathering(app,stage,m?.id==='acen-iii',reset,wake);
+  syncInline(app,m,api,stage,active,wake,reset);
+ }
