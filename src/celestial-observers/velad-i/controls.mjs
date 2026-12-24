@@ -2,7 +2,7 @@ import { REMNANT_BANDS } from './model.mjs';
 
 // An explicit activation boundary. Never binds document/window or global
 // controls. Host owns the original route, suspension and exit action.
-export function bindRemnantIControls({ root, observer }={}){
+export function bindRemnantIControls({ root, observer, labels }={}){
   if(!root?.ownerDocument||!observer||observer.disposed) return ()=>{};
   const group=root.ownerDocument.createElement('div');
   group.className='remnant-i-modes';
@@ -14,7 +14,7 @@ export function bindRemnantIControls({ root, observer }={}){
   const buttons=[];
   for(const band of REMNANT_BANDS){
     const b=root.ownerDocument.createElement('button');
-    b.type='button'; b.textContent=band.title;
+    b.type='button'; b.textContent=labels?.[band.id]?.title??band.title;
     const onClick=()=>observer.setBand(band.id);
     b.addEventListener('click',onClick);group.append(b);
     buttons.push({b,band,onClick});
@@ -22,7 +22,7 @@ export function bindRemnantIControls({ root, observer }={}){
   group.append(status);root.append(group);
   const sync=band=>{
     for(const row of buttons) row.b.setAttribute('aria-pressed',String(row.band.id===band.id));
-    status.textContent=band.description+' · 虚构卫星';
+    status.textContent=(labels?.[band.id]?.description??band.description)+' · 虚构卫星';
   };
   sync(observer.band);
   const off=observer.subscribe(sync);
