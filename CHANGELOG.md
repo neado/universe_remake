@@ -1,5 +1,10 @@
 # ATLAS DRIFT 更新记录
 
+## 2026-12-24 14:53（UTC+8）· 探索场景环带光深原语接线
+
+- `src/explore/explore-scene.js` 仅接入共享 `createRingProfileTexture`，将带环巨行星的径向光深、暖色混合和边缘抗锯齿改为每颗行星独立的 2048×1 剖面纹理。
+- 本次不包含该文件中既有的其他工作区改动，`sanctum-ember/globe.mjs` 也保持未提交。
+
 ## 2026-12-24 12:10（UTC+8）· 共享天体原语与万象资产展厅
 
 - 新增 `src/scene/celestial-primitives.js` 和 `src/scene/dispose-utils.js`，统一噪声查找表、环带光深剖面、程序化星球、极光壳体和资源释放逻辑。

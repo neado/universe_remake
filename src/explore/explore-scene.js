@@ -33,6 +33,7 @@ import { createQuintetTelescopeMaterial } from './quintet-telescope.js';
 import { createStellarSphereMaterial } from '../scene/extreme-wonders.js';
 import { harbourHalfWidth, harbourPoint, harbourScale, pierAngles } from './harbour.js';
 import * as THREE from 'three';
+import { createRingProfileTexture } from '../scene/celestial-primitives.js';
 import { createShipWarpEffects } from '../scene/ship-warp-effects.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
@@ -4338,6 +4339,9 @@ export class ExploreScene {
         : pTypeName === 'desert'
           ? new THREE.Color('#c88254')
           : new THREE.Color('#bfa892').lerp(new THREE.Color(w.color || 0xc8b498), 0.34);
+      const ringSeed = [...String(w.id || w.name || 'saturn')].reduce((acc, ch) => (Math.imul(acc, 31) + ch.charCodeAt(0)) >>> 0, 94727);
+      const ringProfileTex = createRingProfileTexture(THREE, { seed: ringSeed, density: 1.05 });
+      this.planetAtmoDisposables.push(ringProfileTex);
       const ringMat = new THREE.ShaderMaterial({
         uniforms: {
           uInner: { value: w.radius * 1.32 },
@@ -4345,6 +4349,7 @@ export class ExploreScene {
           uPlanetR: { value: w.radius },
           uSunDir: { value: sunDir.clone() },
           uRingTint: { value: ringBaseTint },
+          uRingProfile: { value: ringProfileTex },
         },
         transparent: true, side: THREE.DoubleSide, depthWrite: false,
         vertexShader: `
@@ -4357,32 +4362,26 @@ export class ExploreScene {
         `,
         fragmentShader: `
           uniform float uInner; uniform float uOuter; uniform float uPlanetR; uniform vec3 uSunDir; uniform vec3 uRingTint;
+          uniform sampler2D uRingProfile;
           varying vec3 vLocal; varying vec3 vWorldRel;
-          float hash1(float p){ return fract(sin(p * 127.1) * 43758.5453); }
-          float noise1(float p){ float i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(hash1(i), hash1(i+1.0), f); }
           float hash2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
           float noise2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hash2(i),hash2(i+vec2(1,0)),f.x), mix(hash2(i+vec2(0,1)),hash2(i+vec2(1,1)),f.x), f.y); }
           void main(){
             float r = (length(vLocal.xy) - uInner) / (uOuter - uInner);
+            if (r <= 0.0 || r >= 1.0) discard;
             float ang = atan(vLocal.y, vLocal.x);
-            float dr = max(fwidth(r), 0.0004);
-            // 屏幕空间导数自适应抗闪烁过滤：保留细腻径向环纹与切向碎冰微粒肌理
-            float aaMid = 1.0 - smoothstep(0.003, 0.065, dr * 16.0);
+            float dr = max(fwidth(r), 0.00045);
             float aaFine = 1.0 - smoothstep(0.002, 0.032, dr * 40.0);
-            float macroZones = 0.34 + 0.66 * noise1(r * 22.0 + 0.7);
-            float subZones = 0.5 + 0.5 * noise1(r * 52.0 + 3.1);
-            float midRinglets = (0.5 + 0.5 * sin(r * 135.0 + noise1(r * 15.0) * 2.8)) * aaMid + 0.5 * (1.0 - aaMid);
-            float microGrain = (noise2(vec2(r * 240.0, cos(ang) * 14.0 + sin(ang) * 14.0)) * 0.6 + noise1(r * 320.0) * 0.4) * aaFine + 0.5 * (1.0 - aaFine);
-            float bands = clamp(0.18 + 0.82 * (macroZones * 0.38 + subZones * 0.24 + midRinglets * 0.24 + microGrain * 0.14), 0.0, 1.0);
 
-            // 多层级宽窄间隙（暗淡 C 内纱、B 主环精细暗纹、卡西尼主缝、恩克窄缝）
-            float innerCRing = mix(0.24, 1.0, smoothstep(0.04, 0.22, r));
-            float innerDivision = smoothstep(0.005, 0.014, abs(r - 0.19));
-            float secondaryGap = smoothstep(0.007, 0.017, abs(r - 0.36));
-            float cassiniMain = smoothstep(0.018, 0.042, abs(r - 0.58));
-            float outerDivision = smoothstep(0.004, 0.012, abs(r - 0.73));
-            float enckeGap = smoothstep(0.006, 0.016, abs(r - 0.86));
-            float edge = smoothstep(0.0, 0.06, r) * (1.0 - smoothstep(0.88, 1.0, r));
+            // 每颗行星专属 2048×1 非周期环带光深剖面（源自 celestial-primitives.js）+ fwidth 三点抗锯齿
+            vec2 p0 = texture2D(uRingProfile, vec2(r, 0.5)).rg;
+            vec2 p1 = texture2D(uRingProfile, vec2(clamp(r - dr * 0.72, 0.0, 1.0), 0.5)).rg;
+            vec2 p2 = texture2D(uRingProfile, vec2(clamp(r + dr * 0.72, 0.0, 1.0), 0.5)).rg;
+            float tau = (p0.r * 0.54 + (p1.r + p2.r) * 0.23) * 2.6;
+            float warmMix = p0.g;
+            float edge = smoothstep(0.0, 0.045, r) * (1.0 - smoothstep(0.91, 1.0, r));
+            float bands = clamp(1.0 - exp(-tau * 1.15), 0.0, 1.0);
+            if (bands * edge < 0.008) discard;
 
             // 解析射线-球体本影相交（实时随开普勒公转方向刷新）
             vec3 sunN = normalize(uSunDir);
@@ -4396,17 +4395,13 @@ export class ExploreScene {
             }
 
             vec3 dustShadowTone = uRingTint * 0.16;
-            vec3 ringLitTone = mix(uRingTint * 0.58, uRingTint * 0.96, macroZones);
-            ringLitTone = mix(ringLitTone, vec3(0.56, 0.64, 0.72), smoothstep(0.60, 0.90, r) * 0.28);
+            vec3 ringLitTone = mix(uRingTint * 0.62, uRingTint * 1.08, warmMix);
+            ringLitTone = mix(ringLitTone, vec3(0.58, 0.66, 0.76), smoothstep(0.62, 0.92, r) * 0.28);
             // Solar-Atlas 冰环微粒结晶闪耀（近距离掠过冰环时呈现细腻碎冰高光）
             float iceSparkle = pow(noise2(vec2(r * 420.0, ang * 92.0)), 6.0) * aaFine * 0.55;
             vec3 col = (mix(dustShadowTone, ringLitTone, bands) + vec3(0.88, 0.94, 1.0) * iceSparkle) * shadow;
-            float gaps = innerCRing * innerDivision * secondaryGap * cassiniMain * outerDivision * enckeGap;
-            float ticks = .53 + .19*sin(834.*r + 2.5*sin(70.*r)) + .13*sin(2114.*r) + .14*sin(384.*r);
-            float density = mix(1., .64 + .65*ticks, 1.-smoothstep(.001,.006,fwidth(r)));
-            col *= density * 1.22;
-            float alpha = bands * gaps * edge * density * mix(0.92, 0.80, 1.0 - shadow);
-            gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.88));
+            float alpha = bands * edge * mix(0.92, 0.80, 1.0 - shadow);
+            gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.90));
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
           }
