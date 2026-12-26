@@ -9,57 +9,19 @@
  * - 球面与星环共享 `uLight`、`uWeatherTime` 与本地坐标系，实现行星本影与环影双向投影
  */
 
-import { getSharedNoiseBytes } from '../../scene/celestial-primitives.js';
+import {
+  createSeededNoiseTexture,
+  createRingProfileTexture,
+  createSharedRingMesh,
+} from '../../scene/celestial-primitives.js';
+import { resolveStarSpectrumTint } from '../../scene/planetary-physics-model.js';
 
 const SYSTEM_ID = 'alpha-centauri';
 const BODY_ID = 'proxima-c';
 const ROUTE_ID = 'atlas-orbit:proxima-c';
 const RING_INNER = 1.38;
 const RING_OUTER = 2.02;
-const DEPTH_LIMIT = 1.45;
-const RING_TEX_WIDTH = 2048;
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const ramp = (x, a, b) => {
-  const t = clamp((x - a) / (b - a), 0, 1);
-  return t * t * (3 - 2 * t);
-};
-
-/** 构造 Proxima c 6 组冷蓝冰晶细环的非周期光深剖面 */
-function ringOpticalDepth(r) {
-  if (!(r >= RING_INNER && r <= RING_OUTER)) return 0;
-  const zone = (a, b, edge) => ramp(r, a, a + edge) * (1 - ramp(r, b - edge, b));
-  // 对应 proxima-c-i/index.mjs drawParent 的 6 道冰环结构
-  const bands = 0.24 * zone(1.38, 1.44, 0.008)
-    + 0.42 * zone(1.455, 1.525, 0.006)
-    + 0.86 * zone(1.545, 1.650, 0.005)
-    + 0.68 * zone(1.675, 1.765, 0.005)
-    + 0.52 * zone(1.795, 1.880, 0.005)
-    + 0.31 * zone(1.915, 2.020, 0.008);
-  const ripple = 0.90
-    + 0.14 * Math.sin(74 * r + 1.4 * Math.cos(21 * r))
-    + 0.11 * Math.sin(185 * r + 2.8 * Math.sin(47 * r))
-    + 0.08 * Math.cos(410 * r);
-  return clamp(bands * ripple, 0, DEPTH_LIMIT);
-}
-
-const getNoiseBytes = () => getSharedNoiseBytes(0x50524f43);
-
-let cachedRingDepthBytes = null;
-function getRingDepthBytes() {
-  if (cachedRingDepthBytes) return cachedRingDepthBytes;
-  const bytes = new Uint8Array(RING_TEX_WIDTH * 4);
-  for (let i = 0; i < RING_TEX_WIDTH; i += 1) {
-    const r = RING_INNER + ((i + 0.5) / RING_TEX_WIDTH) * (RING_OUTER - RING_INNER);
-    const tau = ringOpticalDepth(r);
-    const v = Math.round(clamp((tau / DEPTH_LIMIT) * 255, 0, 255));
-    bytes[4 * i] = v;
-    bytes[4 * i + 1] = v;
-    bytes[4 * i + 2] = v;
-    bytes[4 * i + 3] = 255;
-  }
-  cachedRingDepthBytes = bytes;
-  return cachedRingDepthBytes;
-}
+const DEPTH_LIMIT = 2.6;
 
 /**
  * 判断当前 07/09 目标是否为半人马座比邻星系候选冰巨星 Proxima c。
@@ -155,6 +117,7 @@ const GLOBE_FRAGMENT_SHADER = /* glsl */ `
 uniform sampler2D uNoiseTex;
 uniform sampler2D uDepthTex;
 uniform float uWeatherTime;
+uniform vec3 uStarTint;
 
 varying vec3 vObjPos;
 varying vec3 vObjNormal;
@@ -248,8 +211,8 @@ void main() {
 
   vec3 tint = sampleIceGiantBands(p);
   vec3 nightTint = srgbToLin(vec3(0.024, 0.040, 0.078));
-  // 远轨比邻星微暖星辉叠加冷蓝散射
-  vec3 sunTint = srgbToLin(vec3(1.12, 0.93, 0.82));
+  // 远轨比邻星 M 型红矮星光谱微暖星辉叠加冷蓝散射（与全库 uStarTint 统一）
+  vec3 sunTint = mix(srgbToLin(vec3(1.08, 0.94, 0.86)), uStarTint, 0.65);
   vec3 col = tint * (nightTint + sunTint * diffuse * (0.20 + 0.80 * trans));
 
   // 冰晶大气冷青散射与红矮星微暖临边光晕
@@ -263,131 +226,26 @@ void main() {
 }
 `;
 
-const RING_VERTEX_SHADER = /* glsl */ `
-uniform float uPlanetRadius;
-uniform vec3 uLight;
-varying vec3 vLocalUnitPos;
-varying vec3 vLocalEye;
-varying vec3 vLocalSun;
-
-void main() {
-  vLocalUnitPos = position / max(uPlanetRadius, 1e-5);
-
-  vec3 axisX = normalize(modelMatrix[0].xyz);
-  vec3 axisY = normalize(modelMatrix[1].xyz);
-  vec3 axisZ = normalize(modelMatrix[2].xyz);
-  float scale = length(modelMatrix[0].xyz);
-
-  vec3 centerWorld = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
-  vec3 eyeVec = cameraPosition - centerWorld;
-  vLocalEye = vec3(dot(eyeVec, axisX), dot(eyeVec, axisY), dot(eyeVec, axisZ)) / max(scale * uPlanetRadius, 1e-5);
-
-  float lLen = length(uLight);
-  vec3 lightW = lLen > 1e-6 ? uLight / lLen : normalize(vec3(-0.68, 0.48, 0.55));
-  vLocalSun = normalize(vec3(dot(lightW, axisX), dot(lightW, axisY), dot(lightW, axisZ)));
-
-  vec4 worldPos = modelMatrix * vec4(position, 1.0);
-  gl_Position = projectionMatrix * viewMatrix * worldPos;
-}
-`;
-
-const RING_FRAGMENT_SHADER = /* glsl */ `
-uniform sampler2D uNoiseTex;
-uniform sampler2D uDepthTex;
-uniform float uWeatherTime;
-
-varying vec3 vLocalUnitPos;
-varying vec3 vLocalEye;
-varying vec3 vLocalSun;
-
-${SHARED_GLSL}
-
-void main() {
-  vec3 p = vLocalUnitPos;
-  float r = length(p.xz);
-  float footprint = fwidth(r);
-  if (r < PC_INNER || r > PC_OUTER) discard;
-
-  float tau = sampleOpticalDepth(r);
-  float nearDetail = 1.0 + 0.06 * sin(260.0 * r) * (1.0 - smoothstep(0.004, 0.016, footprint));
-  tau *= nearDetail;
-
-  vec3 viewRay = normalize(vLocalEye - p);
-  vec3 sun = normalize(vLocalSun);
-
-  float viewCos = max(0.025, abs(viewRay.y));
-  float sunCos = max(0.06, abs(sun.y));
-  float alpha = 1.0 - exp(-tau / viewCos);
-  if (alpha < 0.008) discard;
-
-  // 行星向冰环投射本影
-  float tHit = -dot(p, sun);
-  float shadowDist = tHit > 0.0 ? length(p + tHit * sun) : 2.5;
-  float visible = smoothstep(0.986, 1.016, shadowDist);
-
-  float phase = 0.5 + 0.5 * dot(-viewRay, sun);
-  float opposition = max(0.0, dot(viewRay, sun));
-  float reflected = 0.88 * spow(sunCos, 0.34) * (0.76 + 0.34 * opposition);
-  float transmitted = 0.82 * spow(sunCos, 0.30) * exp(-0.68 * tau / max(0.10, sunCos));
-  float intensity = (viewRay.y * sun.y > 0.0) ? reflected : transmitted;
-  intensity += spow(phase, 14.0) * 1.18 * exp(-0.90 * tau);
-
-  // 冷蓝灰尘环与青白冰晶亮环
-  vec3 slateIce = srgbToLin(vec3(0.45, 0.56, 0.72));
-  vec3 brightFrost = srgbToLin(vec3(0.84, 0.93, 1.00));
-  vec3 ringTint = mix(slateIce, brightFrost, smoothstep(0.08, 0.85, tau));
-  ringTint += srgbToLin(vec3(0.10, 0.09, 0.08)) * exp(-sq((r - 1.62) / 0.14));
-
-  vec3 col = ringTint * (0.055 + intensity * visible) * (0.85 + 0.25 * smoothstep(0.0, 1.2, tau));
-  col += srgbToLin(vec3(0.012, 0.022, 0.044)) * (1.0 - visible);
-
-  gl_FragColor = vec4(max(col, vec3(0.0)), clamp(alpha, 0.0, 0.94));
-  #include <tonemapping_fragment>
-  #include <colorspace_fragment>
-}
-`;
-
-/** 创建 Proxima c 原生 07+09 真身球体与同轴冰环组 */
+/** 创建 Proxima c 原生 07+09 真身球体与共享 2048 级同轴冰环组 */
 export function createProximaCOrbitGlobe(THREE, radius) {
   if (!THREE || !Number.isFinite(radius) || radius <= 0) {
     throw new RangeError(`createProximaCOrbitGlobe: invalid radius ${radius}`);
   }
 
-  const noiseTex = new THREE.DataTexture(
-    getNoiseBytes().slice(),
-    256,
-    256,
-    THREE.RGBAFormat,
-  );
-  noiseTex.wrapS = THREE.RepeatWrapping;
-  noiseTex.wrapT = THREE.RepeatWrapping;
-  noiseTex.minFilter = THREE.LinearFilter;
-  noiseTex.magFilter = THREE.LinearFilter;
-  noiseTex.generateMipmaps = false;
-  noiseTex.needsUpdate = true;
-
-  const depthTex = new THREE.DataTexture(
-    getRingDepthBytes().slice(),
-    RING_TEX_WIDTH,
-    1,
-    THREE.RGBAFormat,
-  );
-  depthTex.wrapS = THREE.ClampToEdgeWrapping;
-  depthTex.wrapT = THREE.ClampToEdgeWrapping;
-  depthTex.minFilter = THREE.LinearFilter;
-  depthTex.magFilter = THREE.LinearFilter;
-  depthTex.generateMipmaps = false;
-  depthTex.needsUpdate = true;
+  const noiseTex = createSeededNoiseTexture(THREE, 0x50524f43);
+  const depthTex = createRingProfileTexture(THREE, { seed: 0x50524f43, density: 0.90 });
 
   const sharedLight = { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() };
   const sharedWeatherTime = { value: 0 };
 
+  const starTintHex = resolveStarSpectrumTint('M');
   const globeMat = new THREE.ShaderMaterial({
     uniforms: {
       uLight: sharedLight,
       uNoiseTex: { value: noiseTex },
       uDepthTex: { value: depthTex },
       uWeatherTime: sharedWeatherTime,
+      uStarTint: { value: new THREE.Color(starTintHex) },
     },
     vertexShader: GLOBE_VERTEX_SHADER,
     fragmentShader: GLOBE_FRAGMENT_SHADER,
@@ -402,29 +260,22 @@ export function createProximaCOrbitGlobe(THREE, radius) {
     proximaCNativeOrbit: true,
     nativeTrueFormGlobe: true,
     skipBuiltinRings: true,
+    starSpectralClass: 'M',
+    starTint: starTintHex,
   };
 
-  const ringGeo = new THREE.RingGeometry(radius * RING_INNER, radius * RING_OUTER, 192, 4);
-  ringGeo.rotateX(-Math.PI * 0.5);
-  ringGeo.computeBoundingSphere();
-
-  const ringMat = new THREE.ShaderMaterial({
-    uniforms: {
-      uLight: sharedLight,
-      uNoiseTex: { value: noiseTex },
-      uDepthTex: { value: depthTex },
-      uWeatherTime: sharedWeatherTime,
-      uPlanetRadius: { value: radius },
-    },
-    vertexShader: RING_VERTEX_SHADER,
-    fragmentShader: RING_FRAGMENT_SHADER,
-    side: THREE.DoubleSide,
-    transparent: true,
-    depthWrite: false,
-    extensions: { derivatives: true },
+  const ringMesh = createSharedRingMesh(THREE, {
+    planetRadius: radius,
+    innerRatio: RING_INNER,
+    outerRatio: RING_OUTER,
+    colorHex: '#cddcf0',
+    coolHex: '#6c87b0',
+    density: 0.90,
+    seed: 0x50524f43,
+    profileTex: depthTex,
+    light: sharedLight,
+    segments: 192,
   });
-
-  const ringMesh = new THREE.Mesh(ringGeo, ringMat);
   ringMesh.name = 'proxima-c-native-rings';
   ringMesh.userData = {
     proximaCNativeRing: true,
@@ -436,8 +287,8 @@ export function createProximaCOrbitGlobe(THREE, radius) {
   globeMat.addEventListener('dispose', () => {
     if (disposed) return;
     disposed = true;
-    ringGeo.dispose();
-    ringMat.dispose();
+    ringMesh.geometry.dispose();
+    ringMesh.material.dispose();
     noiseTex.dispose();
     depthTex.dispose();
   });

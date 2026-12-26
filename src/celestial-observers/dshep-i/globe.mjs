@@ -1,55 +1,65 @@
 import { ID, PARENT, rimDistance, surfaceRadius } from './model.mjs';
+import { ARTISAN_DETAIL_GLSL } from '../../scene/celestial-primitives.js';
 
 const vertex = /* glsl */`
 attribute float hRim;
-varying vec3 nWorld,pWorld,geo;
+varying vec3 nWorld,pWorld,geo,tWorld,bWorld;
 varying float rim;
 void main(){
   vec4 p=modelMatrix*vec4(position,1.);
   pWorld=p.xyz;
   geo=normalize(position);
-  nWorld=normalize(mat3(modelMatrix)*normal);
+  mat3 nm=mat3(modelMatrix);
+  nWorld=normalize(nm*normal);
+  vec3 tL=normalize(cross(abs(geo.y)<.94?vec3(0.,1.,0.):vec3(1.,0.,0.),geo));
+  tWorld=normalize(nm*tL);
+  bWorld=normalize(cross(nWorld,tWorld));
   rim=hRim;
   gl_Position=projectionMatrix*viewMatrix*p;
 }
 `;
 const fragment = /* glsl */`
-varying vec3 nWorld,pWorld,geo;
+${ARTISAN_DETAIL_GLSL}
+varying vec3 nWorld,pWorld,geo,tWorld,bWorld;
 varying float rim;
 uniform vec3 uLight;
 uniform int uHeliosMode;
-float h(vec3 p){
-  p=fract(p*vec3(.1031,.1030,.0973));
-  p+=dot(p,p.yxz+33.33);
-  return fract((p.x+p.y)*p.z);
-}
-float noise3(vec3 p){
-  vec3 b=floor(p),f=fract(p);
-  f=f*f*(3.-2.*f);
-  return mix(mix(mix(h(b),h(b+vec3(1,0,0)),f.x),mix(h(b+vec3(0,1,0)),h(b+vec3(1,1,0)),f.x),f.y),
-    mix(mix(h(b+vec3(0,0,1)),h(b+vec3(1,0,1)),f.x),mix(h(b+vec3(0,1,1)),h(b+vec3(1,1,1)),f.x),f.y),f.z);
-}
 void main(){
-  vec3 p=geo;
-  float broad=noise3(p*5.3);
-  float detail=noise3(p*23.)*.5+noise3(p*59.)*.31+noise3(p*151.)*.19;
-  float flake=noise3(p*240.);
-  float flecks=noise3(p*342.+vec3(13.,9.,2.));
-  float sediment=(1.-smoothstep(.018,.118,rim + (detail-.5)*.063))*smoothstep(.20,.79,p.z)
-    * smoothstep(.31,.56,noise3(p*13.+5.));
-  float oxide=smoothstep(.39,.73,broad*.68+noise3(p*10.3+6.)*.32)*(1.-sediment*.82);
-  vec3 stone=mix(vec3(.135,.099,.075),vec3(.29,.188,.128),oxide);
-  stone*=.70+detail*.44+flake*.17 + .13*smoothstep(.68,.92,flecks)*sediment;
-  vec3 crest=vec3(.32,.252,.194)*(.60+.48*detail+.19*flake) * (.89+.12*sin(175.*rim+11.*broad));
-  vec3 rock=mix(stone,crest,sediment*.89);
-  vec3 n=normalize(nWorld), L=normalize(uLight), V=normalize(cameraPosition-pWorld);
-  float facing=max(.0,dot(n,L)), view=max(.03,dot(n,V));
-  // Matte lunar-style single scattering; no atmospheric limb, bloom, or metallic sheen.
-  float rough=facing/(.46*view+facing+.08);
-  float k=.062 + (facing*.48 + rough*.55) * (.85+detail*.27);
-  vec3 col=rock*k;
-  if(uHeliosMode==1)col=vec3(dot(rock,vec3(.246,.620,.134)))*k;
-  gl_FragColor=vec4(col,1.);
+  vec3 p=normalize(geo);
+  vec3 tL=normalize(cross(abs(p.y)<.94?vec3(0.,1.,0.):vec3(1.,0.,0.),p)), bL=cross(p,tL);
+  vec3 gL=artMicroGrad(p,tL,bL);
+  vec3 baseN=normalize(nWorld);
+  vec3 n=normalize(baseN - (dot(gL,tL)*normalize(tWorld) + dot(gL,bL)*normalize(bWorld))*.62);
+
+  float broad=artStone(p*5.4+artWarp(p)*1.8);
+  float grit=artN3(p*72.)-.5, micro=artN3(p*185.)-.5;
+  float sediment=(1.-smoothstep(.018,.118,rim + grit*.063))*smoothstep(.16,.79,p.z)
+    * smoothstep(.28,.58,artN3(p*12.+5.));
+  float oxide=smoothstep(.32,.76,broad+.20*grit)*(1.-sediment*.78);
+  // 戴森星域冷铁黑曜基岩 + 暖铜赤铁矿脊 + 亮金砂沉积脊冠
+  vec3 stone=mix(vec3(.078,.062,.064),vec3(.40,.24,.155),oxide);
+  stone=mix(stone,vec3(.20,.25,.31),smoothstep(.60,.92,1.-broad)*.44);
+  vec3 crest=vec3(.66,.54,.40)*(.82+.28*grit)*(.90+.12*sin(155.*rim+9.*broad));
+  vec3 rock=mix(stone,crest,sediment*.88);
+  rock*=.88+.22*grit+.10*micro;
+
+  vec3 L=normalize(uLight), V=normalize(cameraPosition-pWorld);
+  float mu=dot(baseN,L);
+  float facing=mix(max(0.,mu),max(0.,dot(n,L)),.78)*smoothstep(-.12,.16,mu);
+  float view=max(.03,dot(baseN,V));
+  vec3 H=normalize(L+V);
+  float spec=pow(max(0.,dot(n,H)),26.)*smoothstep(.28,.82,broad)*facing*.36;
+  float edgeRim=pow(1.-view,3.1);
+  vec3 keyCol=mix(vec3(1.16,.84,.58),vec3(1.06,1.05,1.08),clamp(mu+.18,0.,1.));
+  vec3 fill=vec3(.042,.072,.12)*(.34+.66*clamp(dot(n,-L),0.,1.));
+  vec3 col=rock*(fill+keyCol*pow(facing,.84)*1.30)+vec3(.96,.84,.68)*spec;
+  col+=vec3(.92,.64,.30)*edgeRim*(.04+.34*facing);
+  col+=vec3(.32,.62,.92)*edgeRim*(.04+.28*smoothstep(-.22,.45,mu));
+  if(uHeliosMode==1){
+    float luma=dot(rock,vec3(.246,.620,.134));
+    col=vec3(luma)*(.05+1.35*pow(facing,.84));
+  }
+  gl_FragColor=vec4(max(col,vec3(0.)),1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }

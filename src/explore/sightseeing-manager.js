@@ -457,11 +457,13 @@ export class SightseeingArchive {
     ctx.textAlign = 'right';
     ctx.fillStyle = '#f3d492';
     ctx.font = `600 ${Math.max(11, Math.round(subSize * 0.92))}px "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif`;
-    ctx.fillText('ATLAS DRIFT // 宇宙观光纪念', metaRightX, barY + Math.round(barH * 0.40));
+    const metaWidth = Math.max(0,metaRightX - textX - w * 0.62 - 8);
+    if (metaWidth >= 82) ctx.fillText(metaWidth < 180 ? 'ATLAS DRIFT' : 'ATLAS DRIFT // 宇宙观光纪念',
+      metaRightX, barY + Math.round(barH * 0.40),metaWidth);
 
     ctx.fillStyle = 'rgba(148, 163, 184, 0.9)';
     ctx.font = `400 ${Math.max(10, Math.round(subSize * 0.85))}px Consolas, "Courier New", monospace`;
-    ctx.fillText(formatTimestamp(now), metaRightX, barY + Math.round(barH * 0.72));
+    if (metaWidth >= 82) ctx.fillText(formatTimestamp(now), metaRightX, barY + Math.round(barH * 0.72),metaWidth);
 
     // 导出 DataURL（优先 JPEG 减小内存占用，失败回退 PNG）
     let dataUrl = '';
@@ -471,6 +473,7 @@ export class SightseeingArchive {
       dataUrl = offscreen.toDataURL('image/png');
     }
 
+    if (!dataUrl.startsWith('data:image/')) return {photo:null,stampResult:null};
     this._photoSeq += 1;
     const photo = {
       id: `postcard-${now}-${this._photoSeq}`,
@@ -499,6 +502,12 @@ export class SightseeingArchive {
 
   getPhotos() {
     return this.photos.slice();
+  }
+
+  restorePhotos(saved) {
+    // A photo taken during the asynchronous read stays at the front.
+    const ids = new Set(this.photos.map(p => p.id));
+    this.photos = this.photos.concat(saved.filter(p => !ids.has(p.id))).slice(0,this.maxPhotos);
   }
 
   deletePhoto(photoId) {

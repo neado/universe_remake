@@ -1,59 +1,23 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { createTwinArcObservatory } from './elysanthem-palette.js';
+import { createFeatheredAtmosphereMesh } from './planetary-physics-engine.js';
 
 function isChunkedWebOrigin() {
   return typeof window !== 'undefined' && /^https?:$/i.test(window.location?.protocol ?? '');
 }
 
-/** 昼半球瑞利散射薄大气 Shader（含晨昏线瑞利红移，背阳面严格归零） */
-export function createRayleighAtmosphere(radius, colorHex, intensity = 0.72, power = 3.4) {
-  const mat = new THREE.ShaderMaterial({
-    uniforms: {
-      uColor: { value: new THREE.Color(colorHex) },
-      uIntensity: { value: intensity },
-      uPower: { value: power },
-      uSunWorldPos: { value: new THREE.Vector3(0, 0, 0) },
-    },
-    vertexShader: `
-      varying vec3 vWorldNormal;
-      varying vec3 vWorldPos;
-      void main() {
-        vec4 worldPos = modelMatrix * vec4(position, 1.0);
-        vWorldPos = worldPos.xyz;
-        vWorldNormal = normalize(mat3(modelMatrix) * normal);
-        gl_Position = projectionMatrix * viewMatrix * worldPos;
-      }
-    `,
-    fragmentShader: `
-      uniform vec3 uColor;
-      uniform float uIntensity;
-      uniform float uPower;
-      uniform vec3 uSunWorldPos;
-      varying vec3 vWorldNormal;
-      varying vec3 vWorldPos;
-      void main() {
-        vec3 N = normalize(vWorldNormal);
-        vec3 viewDir = normalize(cameraPosition - vWorldPos);
-        vec3 sunDir = normalize(uSunWorldPos - vWorldPos);
-        float ndl = dot(N, sunDir);
-        float dayMask = smoothstep(-0.14, 0.38, ndl);
-        float twilight = exp(-pow((ndl + 0.02) / 0.16, 2.0)) * 0.34;
-        float fresnel = pow(1.0 - max(0.0, dot(N, viewDir)), uPower);
-        vec3 twilightCol = mix(uColor, vec3(1.0, 0.42, 0.16), twilight * 0.75);
-        float alpha = clamp(fresnel * dayMask * uIntensity * 0.86, 0.0, 0.78);
-        if (alpha < 0.002) discard;
-        gl_FragColor = vec4(twilightCol, alpha);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }
-    `,
-    transparent: true,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    side: THREE.FrontSide,
+/** 统一委托给唯一 BackSide 指数羽化大气底座（彻底消除 FrontSide 硬边塑料壳） */
+export function createRayleighAtmosphere(radius, colorHex, intensity = 0.72, _power = 3.4, opts = {}) {
+  return createFeatheredAtmosphereMesh(THREE, radius, {
+    color: colorHex,
+    sunsetColor: opts.sunsetColor ?? '#e08652',
+    baseColor: opts.baseColor,
+    starSpectralClass: opts.starSpectralClass,
+    intensity: Math.min(0.68, intensity * 0.76),
+    thicknessRatio: opts.thicknessRatio ?? 1.0,
+    name: opts.name ?? 'solar-feathered-atmosphere',
   });
-  return new THREE.Mesh(new THREE.SphereGeometry(radius, 48, 34), mat);
 }
 
 /** 含卡西尼环缝、恩克环缝、冰晶微差与行星球体解析本影的物理光照土星环 */

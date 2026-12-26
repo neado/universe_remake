@@ -1,9 +1,9 @@
 import {basis,BANDS} from './model.js';
+import {ARTISAN_DETAIL_GLSL} from '../../scene/celestial-primitives.js';
 const noise=`
-float hash(vec3 p){p=fract(p*.3183099+vec3(.51,.21,.87));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-float n3(vec3 p){vec3 a=floor(p),t=fract(p);t=t*t*(3.-2.*t);return mix(
-mix(mix(hash(a),hash(a+vec3(1,0,0)),t.x),mix(hash(a+vec3(0,1,0)),hash(a+vec3(1,1,0)),t.x),t.y),
-mix(mix(hash(a+vec3(0,0,1)),hash(a+vec3(1,0,1)),t.x),mix(hash(a+vec3(0,1,1)),hash(a+vec3(1,1,1)),t.x),t.y),t.z);}
+${ARTISAN_DETAIL_GLSL}
+float hash(vec3 p){return artH3(p);}
+float n3(vec3 p){return artN3(p);}
 float f3(vec3 q){return .53*n3(q)+.29*n3(q*2.14)+.118*n3(q*4.34)+.062*n3(q*8.32);}
 vec2 vortexCoord(vec3 p){
  float lat=asin(clamp(p.y,-.999,.999));
@@ -25,29 +25,33 @@ function materials(THREE){
   varying vec3 P,V;uniform float uGain;${noise}
   void main(){
    vec3 p=normalize(P); vec2 q=vortexCoord(p);
+   vec3 sw=p+artWarp(p*vec3(1.0,2.4,1.0))*.11;
    float lat=asin(clamp(p.y,-.999,.999));
    float shade=max(p.x,0.);
-   float lam=smoothstep(-.135,.56,p.x);
-   float lowerJitter=f3(p*vec3(13.,25.,13.));
-   float macro=f3(p*vec3(5.,13.,5.));
-   float tint=.40*macro+.35*lowerJitter+.25*sin(17.*lat+8.*macro);
-   vec3 base=mix(vec3(.014,.072,.23),vec3(.054,.192,.345),smoothstep(-.04,.79,tint));
-   float sheared=bump(lat+.29+.021*sin(7.*p.x+5.*p.z),.032)*(.4+.6*f3(p*vec3(19.,5.,21.)));
-   base+=vec3(.012,.046,.061)*sheared;
+   float lam=smoothstep(-.15,.54,p.x);
+   float lowerJitter=f3(sw*vec3(12.,26.,12.));
+   float macro=f3(sw*vec3(5.,13.,5.));
+   float silk=artN3(sw*vec3(28.,78.,28.)+lowerJitter*2.2)-.5;
+   float tint=.34*macro+.30*lowerJitter+.24*sin(20.*lat+7.*macro)+.16*sin(46.*lat+lowerJitter*5.)+.18*silk;
+   vec3 base=mix(vec3(.010,.054,.21),vec3(.078,.28,.52),smoothstep(-.08,.76,tint));
+   base=mix(base,vec3(.34,.68,.88),smoothstep(.60,.96,tint+silk*.25)*.62);
+   float sheared=bump(lat+.29+.021*sin(7.*p.x+5.*p.z),.034)*(.4+.6*f3(sw*vec3(19.,6.,21.)));
+   base+=vec3(.042,.12,.18)*sheared;
    vec2 j=q+vec2(.065*(lowerJitter-.5),.035*(macro-.5));
    float edge=length(j/vec2(.427,.182));
    float vortex=1.-smoothstep(.77,1.10,edge);
    float swirl=.5+.5*sin(18.*edge-1.7*atan(j.y,j.x)+3.*lowerJitter);
-   vec3 hollow=mix(vec3(.006,.015,.060),vec3(.018,.048,.128),.26+.50*swirl);
-   base=mix(base,hollow,vortex*.89);
+   vec3 hollow=mix(vec3(.004,.014,.068),vec3(.024,.078,.21),.26+.54*swirl);
+   base=mix(base,hollow,vortex*.90);
    float rimWake=bump(edge-.975,.088)*bump(j.x+.04,.50)*smoothstep(-.13,.10,j.y);
-   base+=rimWake*vec3(.020,.045,.064)*(.30+.70*lowerJitter);
-   float under=bump(q.y+.205+.14*q.x+.058*sin(q.x*9.),.042)*bump(q.x-.10,.49)*smoothstep(.27,.65,lowerJitter);
-   base+=under*vec3(.036,.116,.213);
+   base+=rimWake*vec3(.06,.16,.24)*(.35+.65*lowerJitter);
+   float under=bump(q.y+.205+.14*q.x+.058*sin(q.x*9.),.044)*bump(q.x-.10,.49)*smoothstep(.26,.65,lowerJitter);
+   base+=under*vec3(.085,.24,.38);
+   base*=.88+.24*smoothstep(-.22,.26,silk);
    float view=max(dot(normalize(V),p),0.);
-   float rim=pow(1.-view,3.4);
-   vec3 color=base*uGain*(.11+1.47*pow(shade,.78)+.49*lam)+vec3(.014,.033,.078)*(.05+.61*rim)*lam;
-   gl_FragColor=vec4(color,1.);
+   float rim=pow(1.-view,3.0);
+   vec3 color=base*uGain*(.085+1.45*pow(shade,.76)+.42*lam)+vec3(.18,.52,.94)*(.05+.62*rim)*lam;
+   gl_FragColor=vec4(max(color,vec3(0.)),1.);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
   }`});
@@ -59,7 +63,6 @@ function materials(THREE){
    float filament=0., l=f3(vec3(x*25.,y*48.,1.9));
    float edge=.196+.073*cos(x*4.5)-.125*x;
    float warp=.019*sin(x*28.9+.37)+.025*(l-.5)+.014*sin(x*12.4);
-   // Offshore-looking veils are sparse streaks on one elevated shell, not land.
    float plume=bump(y-edge-warp,.051)*bump(x+.085,.43);
    filament+=plume*mix(.34,1.,l);
    filament+=bump(y-(edge+.047+warp*.55),.023)*bump(x-.19,.32)*(.30+.68*l);
@@ -67,31 +70,32 @@ function materials(THREE){
    float secondary=bump(x+.63,.132)*bump(y+.43+.18*x,.019)*smoothstep(.28,.62,l);
    float strands=bump(y+(.54+.033*sin(x*13.)),.016)*bump(x-.43,.37)*smoothstep(.36,.64,l);
    filament+=secondary*.48+strands*.31;
-   float a=smoothstep(.105,.89,filament)*.94*uGain*smoothstep(-.14,.27,p.x);
+   float a=smoothstep(.095,.86,filament)*.95*uGain*smoothstep(-.16,.26,p.x);
    if(a<.014)discard;
-   vec3 main=mix(vec3(.42,.58,.77),vec3(.97,.93,.84),smoothstep(.10,.80,filament));
-   gl_FragColor=vec4(main*(.89+.41*uGain),a);
+   vec3 main=mix(vec3(.52,.72,.92),vec3(1.0,.97,.92),smoothstep(.10,.78,filament));
+   gl_FragColor=vec4(main*(.94+.42*uGain),a);
    #include <tonemapping_fragment>
    #include <colorspace_fragment>
   }`});
  return {low,cloud};
 }
 function ring(THREE,r){
- const g=new THREE.RingGeometry(1.26*r,2.10*r,208,8);
+ const g=new THREE.RingGeometry(1.26*r,2.10*r,240,8);
  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
  vertexShader:`varying vec2 At;void main(){At=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  uniforms:{radius:{value:r}},
  fragmentShader:`varying vec2 At;uniform float radius;${noise}
  void main(){
   vec2 xy=At/radius; float rho=length(xy), theta=atan(xy.y,xy.x);
-  float arc=.17+.83*pow(max(0.,.5+.5*cos(theta-1.98)),14.);
-  float radiance=.56*bump(rho-1.46,.019)+.38*bump(rho-1.72,.013)+.88*arc*bump(rho-1.93,.018);
-  radiance+=.09*bump(rho-1.67,.118);
-  float scatter=.36+.55*pow(.5+.5*cos(theta+.48),.64);
-  float grain=.78+.22*n3(vec3(xy*31.,2.));
+  float arc=.24+.76*pow(max(0.,.5+.5*cos(theta-1.98)),10.);
+  float radiance=.66*bump(rho-1.46,.022)+.46*bump(rho-1.72,.016)+.92*arc*bump(rho-1.93,.022);
+  radiance+=.14*bump(rho-1.67,.125);
+  float scatter=.48+.52*pow(.5+.5*cos(theta+.48),.64);
+  float grain=.80+.20*cos(rho*160.+sin(theta*4.)*.3)*n3(vec3(xy*31.,2.));
   float a=radiance*scatter*grain;
-  if(a<.007)discard;
-  gl_FragColor=vec4(vec3(.35,.49,.62),min(a*1.00,.80));
+  if(a<.006)discard;
+  vec3 col=mix(vec3(.44,.66,.86),vec3(.82,.92,1.0),smoothstep(1.38,1.96,rho));
+  gl_FragColor=vec4(col,min(a*1.08,.88));
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
  }`});

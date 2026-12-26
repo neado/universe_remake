@@ -1,5 +1,7 @@
 // Offline integration gate. Executes the actual top-level control functions
 // and Three scene methods, with no renderer, DOM automation or live saves.
+import { flightWorld, flightProfile } from '../src/scene/earth-moon-flight.js';
+import { marsReturnPose } from '../src/scene/mars-entry.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
@@ -58,6 +60,7 @@ function journey(hz,reduced) {
     direction:new THREE.Vector3(),angles:new THREE.Euler(0,0,0,'YXZ'),
   });
   const bindings = {
+    flightWorld,flightProfile,marsReturnPose,
     ...movement,...survey,...travel,...instrument,advanceApproach,ORBIT_LEVEL,terrainHeight,SOLAR_BODIES,
     performance:{now:()=>now},document:{pointerLockElement:null},canvas:{},state,scene,byId,
     held:new Set(),systemRequestToken:0,surfaceRequestToken:0,audio:{play:noop},
@@ -79,7 +82,7 @@ function journey(hz,reduced) {
     for(let i=0;i<n*hz && !done();i++) tick();
     assert(done(),'timeout: '+link.phase);
   }
-  until(()=>!state.approach);
+  until(()=>!state.approach,45);
   assert.equal(state.surfaceTarget.id,'moon');
   app.updateSurveyHUD();
   assert.equal(byId('lunar-link').hidden,false);
@@ -123,7 +126,7 @@ function journey(hz,reduced) {
   assert(state.approach?.hold);
   tick();assert.equal(state.approach.level,1.8);
   app.launch();
-  until(()=>state.view==='orbit');
+  until(()=>state.view==='orbit',46);
   assert.equal(state.orbitBody.id,'moon');assert.equal(state.orbitBody.parentId,'earth');
   assert.equal(state.orbitReturnContext.selectedMoon,'moon');
   app.returnToObservation();

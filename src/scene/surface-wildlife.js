@@ -27,6 +27,10 @@ function hashStr(str) {
  */
 export function resolveWildlifeRoster(biome, seedOrTarget = '') {
   const accent = biome?.crystalColor || '#68f2ff';
+  // The Earth landing garden is a quiet human settlement. Keep its sightline
+  // free of the earlier long-legged survey machines. Mars and exoplanets keep
+  // their own ecology rules below.
+  if (biome?.name === 'earth-alpine') return [];
   // 1) 太阳系天体：严格禁止外星生物，仅部署人造勘测物体
   if (isSolarSystemWorld(seedOrTarget)) {
     return [

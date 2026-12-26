@@ -128,6 +128,10 @@ export function installVoyage({ state, scene, galaxy, ledger, navigate, resetInp
     wake();
   });
   byId('voyage-open').onclick = open;
+  const menu = byId('atlas-menu');
+  menu.addEventListener('click', event => {
+    if (event.target.closest('button,a') && menu.matches(':popover-open')) menu.hidePopover();
+  });
   byId('voyage-close').onclick = () => dialog.close();
   byId('voyage-back').onclick = () => { resetPhoto(); results(); };
   query.oninput = results;
@@ -217,7 +221,8 @@ export function installVoyage({ state, scene, galaxy, ledger, navigate, resetInp
   next.onclick = () => { if (!next.disabled && !next.hidden) stage(state.voyage.index + 1); };
   document.addEventListener('keydown', e => {
     if (dialog.open || e.isComposing || e.target.closest('input, textarea, select, [contenteditable]')) return;
-    if ((e.code === 'Slash' && !e.shiftKey) || (e.code === 'KeyK' && (e.ctrlKey || e.metaKey))) {
+    const mapKey = e.code === 'KeyM' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && !state.paused;
+    if (mapKey || (e.code === 'Slash' && !e.shiftKey) || (e.code === 'KeyK' && (e.ctrlKey || e.metaKey))) {
       e.preventDefault();
       e.stopImmediatePropagation();
       open();

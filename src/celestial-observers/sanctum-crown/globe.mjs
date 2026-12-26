@@ -37,6 +37,15 @@ varying vec3 hullPosition;
 varying vec3 bodyLight;
 varying vec3 lookDirection;
 varying vec3 outsideNormal;
+float scHash(vec3 p){
+ p=fract(p*vec3(.1031,.11369,.13787));p+=dot(p,p.yzx+19.19);
+ return fract((p.x+p.y)*p.z);
+}
+float scNoise(vec3 p){
+ vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(mix(scHash(i),scHash(i+vec3(1,0,0)),f.x),mix(scHash(i+vec3(0,1,0)),scHash(i+vec3(1,1,0)),f.x),f.y),
+            mix(mix(scHash(i+vec3(0,0,1)),scHash(i+vec3(1,0,1)),f.x),mix(scHash(i+vec3(0,1,1)),scHash(i+1.),f.x),f.y),f.z);
+}
 float ringShade(vec3 p,vec3 l){
  if(uRingSpan.y<=0. || abs(l.y)<.0004)return 1.;
  float t=-p.y/l.y;
@@ -50,11 +59,23 @@ void main(){
  vec3 p=normalize(hullPosition),l=normalize(bodyLight);
  float sun=dot(p,l), view=max(0.,dot(normalize(outsideNormal),normalize(lookDirection)));
  float lit=smoothstep(-.24,.21,sun);
- vec3 spectrum=texture2D(uCloud,stampUV).rgb;
- float shade=.050 +( .64*sqrt(max(0.,sun))+.235*lit )*ringShade(p,l);
+ // 叠加无接缝 3D 丝绸珠白香槟涡旋云流与翡翠极涡，呼应苍穹白玉星门
+ float shear=scNoise(p*vec3(8.,22.,8.))-.5;
+ float curl=scNoise(p*vec3(22.,58.,22.)+shear*2.6)-.5;
+ float silk=scNoise(p*vec3(54.,132.,54.)+curl*2.2)-.5;
+ vec2 warpedUV=stampUV+vec2(shear*.020+curl*.007,curl*.008);
+ vec3 baseTex=texture2D(uCloud,warpedUV).rgb;
+ float band=sin((p.y+shear*.09+curl*.03)*28.)*.5+.5;
+ vec3 champagne=mix(vec3(.52,.36,.20),vec3(.96,.92,.82),smoothstep(.15,.88,band+curl*.45+silk*.25));
+ vec3 spectrum=mix(baseTex,champagne,.52);
+ float polar=smoothstep(.76,.95,abs(p.y)+shear*.06);
+ spectrum=mix(spectrum,vec3(.24,.48,.52),polar*.62);
+ spectrum*=0.88+0.24*smoothstep(-.22,.28,silk+curl*.5);
+ float shade=.034+( .96*pow(max(0.,sun),.78)+.16*lit )*ringShade(p,l);
  vec3 color=spectrum*shade;
- color+=vec3(.097,.088,.057)*pow(1.-view,3.4)*lit;
- color=color*(.83+.17*view);
+ color+=vec3(.95,.82,.58)*pow(1.-view,3.1)*(.08+.62*lit)*.42;
+ color+=vec3(.38,.74,.86)*pow(1.-view,3.6)*polar*.26;
+ color=color*(.88+.12*view);
  gl_FragColor=vec4(color,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>

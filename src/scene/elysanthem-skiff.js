@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { ELYSANTHEM_PALETTE } from './elysanthem-palette.js';
+import { ATLAS_SPACE_PALETTE } from './space-palette.js';
 
 const TAU = Math.PI * 2;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -571,6 +572,9 @@ export function createElysanthemSkiff(detail = 'full', billboardGlow) {
 
   const engines = [];
   let coreHalo;
+  let activeSpacePalette = ATLAS_SPACE_PALETTE;
+  const flightLoadBase = new THREE.Color();
+  const flightLoadHot = new THREE.Color();
   if (typeof billboardGlow === 'function') {
     for (const side of [-1, 1]) {
       const exhaust = billboardGlow('#63d5ff', .94, .82, .72);
@@ -586,9 +590,29 @@ export function createElysanthemSkiff(detail = 'full', billboardGlow) {
   }
 
   root.userData.engines = engines;
+  root.userData.channels = channels;
   root.userData.variant = 'elysanthem';
   root.userData.shipId = 'elysanthem';
   root.userData.flightProfile = 'elysanthem';
+  root.userData.setSpacePalette = (palette = ATLAS_SPACE_PALETTE) => {
+    const setGlow = (node, color) => {
+      if (node?.material?.color?.set) node.material.color.set(color);
+      else node?.material?.uniforms?.uColor?.value?.set?.(color);
+    };
+    pearl.color.set(palette.hull || ATLAS_SPACE_PALETTE.hull);
+    coldPearl.color.set(palette.hullShadow || ATLAS_SPACE_PALETTE.hullShadow);
+    gold.color.set(palette.edge || ATLAS_SPACE_PALETTE.edge);
+    goldShadow.color.set(palette.edgeShadow || ATLAS_SPACE_PALETTE.edgeShadow);
+    dark.color.set(palette.hullShadow || ATLAS_SPACE_PALETTE.hullShadow);
+    glass.color.set(palette.glass || ATLAS_SPACE_PALETTE.glass);
+    cyan.color.set(palette.energy || ATLAS_SPACE_PALETTE.energy);
+    hot.color.set(palette.energyHot || ATLAS_SPACE_PALETTE.energyHot);
+    activeSpacePalette = palette;
+    for (const engine of engines) setGlow(engine, palette.energy || ATLAS_SPACE_PALETTE.energy);
+    setGlow(coreHalo, palette.energyDeep || palette.energy || ATLAS_SPACE_PALETTE.energyDeep);
+    root.userData.spacePalette = palette;
+    return palette;
+  };
   root.userData.setVariant = (variant = 'elysanthem') => {
     const id = ['elysanthem','nightwing','solaris'].includes(variant) ? variant : 'elysanthem';
     if (root.userData.wingTip && root.userData.variant===id) return id;
@@ -615,18 +639,24 @@ export function createElysanthemSkiff(detail = 'full', billboardGlow) {
     heart.visible=baseModel.visible;
     if (coreHalo) coreHalo.visible=baseModel.visible;
     root.userData.setFlightLoad?.(0,0);
+    // Preserve the shared space palette after the silhouette-specific setup.
+    // Geometry remains the differentiator between the three flight hulls.
+    if (root.userData.spacePalette) root.userData.setSpacePalette(root.userData.spacePalette);
     return id;
   };
   root.userData.setVariant('elysanthem');
+  root.userData.setSpacePalette(ATLAS_SPACE_PALETTE);
   root.userData.setDetail = (nextDetail) => { gear.visible = nextDetail === 'full'; };
   root.userData.setFlightLoad = (boost = 0, signedTurn = 0) => {
     const power = THREE.MathUtils.clamp(Number.isFinite(boost) ? boost : 0, 0, 1);
     const turn = THREE.MathUtils.clamp(Number.isFinite(signedTurn) ? signedTurn : 0, -1, 1);
     const amber=solaris.visible;
+    flightLoadBase.set(amber ? (activeSpacePalette.warmLight || activeSpacePalette.edge) : activeSpacePalette.energy);
+    flightLoadHot.set(activeSpacePalette.energyHot || activeSpacePalette.energy);
     for(let i=0;i<2;i++){
       const intensity=.53*power+.45*Math.max(0,i?turn:-turn);
-      channels[i].color.setHex(amber?0xf69b22:0x0baed7)
-        .lerp(amber?hot.color:cyan.color,intensity).multiplyScalar(.72+1.28*intensity);
+      channels[i].color.copy(flightLoadBase)
+        .lerp(flightLoadHot,intensity).multiplyScalar(.72+1.28*intensity);
     }
   };
   root.userData.setFlightLoad(0, 0);

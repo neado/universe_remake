@@ -617,6 +617,7 @@ export function createSolarProminenceSystem(options = {}) {
   const windGeo = buildSolarWindFilamentsGeometry(windParticleCount);
   const windMat = new THREE.ShaderMaterial({
     uniforms: {
+      uWindExposure: { value: 1 },
       uTime: { value: 0 },
       uBaseRadius: { value: baseRadius },
       uQuality: { value: qInit },
@@ -625,6 +626,7 @@ export function createSolarProminenceSystem(options = {}) {
       attribute vec3 aOriginDir;
       attribute vec4 aParams;
       attribute vec2 aCorner;
+      uniform float uWindExposure;
       uniform float uTime;
       uniform float uBaseRadius;
       uniform float uQuality;
@@ -650,7 +652,8 @@ export function createSolarProminenceSystem(options = {}) {
 
         float rStart = uBaseRadius * 1.04;
         float rSpan = uBaseRadius * (1.25 + lengthScale * 1.35);
-        float streakLen = uBaseRadius * (0.14 + 0.22 * lengthScale) * (0.55 + 0.65 * life);
+        float streakLen = uBaseRadius * (0.14 + 0.22 * lengthScale) * (0.55 + 0.65 * life)
+                         * mix(.15,1.,uWindExposure);
 
         float rHead = rStart + life * rSpan;
         float rTail = max(uBaseRadius * 1.01, rHead - streakLen);
@@ -675,6 +678,7 @@ export function createSolarProminenceSystem(options = {}) {
       }
     `,
     fragmentShader: /* glsl */ `
+      uniform float uWindExposure;
       varying vec2 vCorner;
       varying float vLife;
       varying float vTempSeed;
@@ -693,7 +697,7 @@ export function createSolarProminenceSystem(options = {}) {
         vec3 colIce = vec3(0.76, 0.90, 1.0);
         vec3 colCore = mix(colGold, colIce, smoothstep(0.58, 0.96, vTempSeed) * 0.65);
 
-        float alpha = clamp(tailProfile * crossProfile * lifeEnv * 0.68, 0.0, 1.0);
+        float alpha = clamp(tailProfile * crossProfile * lifeEnv * 0.68, 0.0, 1.0) * uWindExposure;
         if (alpha < 0.003) {
           discard;
         }
@@ -720,6 +724,7 @@ export function createSolarProminenceSystem(options = {}) {
     loopsMat.uniforms.uTime.value = clock;
     chromoMat.uniforms.uTime.value = clock;
     windMat.uniforms.uTime.value = clock;
+    windMat.uniforms.uWindExposure.value = ctx?.windExposure ?? 1;
 
     if (ctx) {
       if (ctx.quality !== undefined) {

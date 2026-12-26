@@ -53,7 +53,8 @@ export function createShipWarpEffects() {
   const shockMesh = new THREE.Mesh(shockGeo, shockMat);
   fxGroup.add(shockMesh);
 
-  // 2. 双翼高速气动凝结拉烟带（俯冲压坡与桶滚时拖出柔和冰白气动流线）
+  // 2. Twin azurite engine wakes. Each plume is a narrow, curved 3D ribbon;
+  // animated transverse phase gives it a restrained corkscrew without noise.
   const trailU = { uTime: { value: 0 }, uIntensity: { value: 0 } };
   const trailMat = new THREE.ShaderMaterial({
     uniforms: trailU,
@@ -61,17 +62,36 @@ export function createShipWarpEffects() {
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     side: THREE.DoubleSide,
-    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    vertexShader: `
+      varying vec2 vUv;
+      uniform float uTime;
+      void main() {
+        vUv = uv;
+        vec3 p = position;
+        float t = uv.y;
+        float phase = t * 15.0 - uTime * 2.6;
+        p.x *= (0.60 + 1.35 * t) * (0.93 + 0.07 * cos(phase));
+        p.x += sin(t * 5.4 + uTime * 0.48) * t * t * 0.34;
+        p.x += cos(phase) * t * 0.075;
+        p.y += sin(phase) * t * 0.11;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      }`,
     fragmentShader: `
       uniform float uTime;
       uniform float uIntensity;
       varying vec2 vUv;
       void main() {
-        float along = smoothstep(0.0, 0.12, vUv.y) * (1.0 - smoothstep(0.08, 1.0, vUv.y));
-        float across = pow(max(0.0, sin(vUv.x * 3.14159265)), 1.8);
-        float streak = 0.68 + 0.32 * sin(vUv.y * 22.0 - uTime * 18.0);
-        vec3 col = mix(vec3(0.84, 0.94, 1.0), vec3(1.0, 0.88, 0.70), vUv.y * 0.45);
-        float alpha = along * across * streak * uIntensity * 0.56;
+        float t = vUv.y;
+        float phase = t * 26.0 - uTime * 6.8;
+        float x = 2.0 * vUv.x - 1.0;
+        float envelope = smoothstep(0.0, 0.045, t) * (1.0 - smoothstep(0.13, 1.0, t));
+        float edge = 1.0 - smoothstep(0.16, 1.0, abs(x));
+        float curl = sin(phase + 0.45*sin(phase*.67 + x*5.)) * t;
+        float filament = exp(-12.0*abs(x-.44*curl))+.58*exp(-18.0*abs(x+.34*curl+.17));
+        float mist = (.64+.36*sin(phase*.73+x*5.+curl))*edge;
+        vec3 col = mix(vec3(.025,.21,.55),vec3(.13,.77,.94),min(1.0,filament));
+        col = mix(vec3(.96,.56,.2),col,smoothstep(0.0,.15,t));
+        float alpha = envelope * edge * (.36*mist + .54*filament) * uIntensity;
         if (alpha < 0.005) discard;
         gl_FragColor = vec4(col, alpha);
         #include <tonemapping_fragment>
@@ -79,13 +99,15 @@ export function createShipWarpEffects() {
       }
     `,
   });
-  const trailGeo = new THREE.PlaneGeometry(0.42, 13.5, 1, 8);
+  const trailGeo = new THREE.PlaneGeometry(0.72, 13.5, 2, 36);
   trailGeo.rotateX(Math.PI * 0.5);
   trailGeo.translate(0, 0, 7.2);
   const trailLeft = new THREE.Mesh(trailGeo, trailMat);
-  trailLeft.position.set(-1.75, 0.06, 0.35);
+  trailLeft.position.set(-0.82, 0.04, 0.2);
+  trailLeft.rotation.z = -.46;
   const trailRight = new THREE.Mesh(trailGeo, trailMat);
-  trailRight.position.set(1.75, 0.06, 0.35);
+  trailRight.position.set(0.82, 0.04, 0.2);
+  trailRight.rotation.z = .46;
   fxGroup.add(trailLeft, trailRight);
 
   return { group: fxGroup, shockU, trailU };

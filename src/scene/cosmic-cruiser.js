@@ -1,15 +1,18 @@
 import * as THREE from 'three';
 import { createFrostStarship } from './frost-starship.js';
 import { createShipWarpEffects } from './ship-warp-effects.js';
+import { createRibbonFlow } from './ribbon-flow.js';
+import { ATLAS_SPACE_PALETTE } from './space-palette.js';
 
-// Main chart, free flight and warp previews use the same twelve-point flagship.
-export function createCosmicCruiser(parent) {
+// The chart tour and warp previews use the twelve-point flagship.
+export function createCosmicCruiser(parent, billboardGlow, palette = ATLAS_SPACE_PALETTE) {
   const root = new THREE.Group();
   root.name = 'AtlasCosmicCruiser';
   root.visible = false;
   parent.add(root);
 
-  const shipPivot = createFrostStarship();
+  const shipPivot = createFrostStarship(palette);
+  shipPivot.userData.setSpacePalette?.(palette);
   root.add(shipPivot);
   const animate = shipPivot.userData.advance;
   // The chart's projected dust layers straddle the chase camera. Draw all
@@ -26,8 +29,8 @@ export function createCosmicCruiser(parent) {
   const TRAIL_SEGS = 48;
   const trailPositions = new Float32Array((TRAIL_SEGS + 1) * 3);
   const trailColors = new Float32Array((TRAIL_SEGS + 1) * 3);
-  const cHead = new THREE.Color('#9beeff');
-  const cMid = new THREE.Color('#4ca8ff');
+  const cHead = new THREE.Color(palette.energyHot);
+  const cMid = new THREE.Color(palette.energyDeep);
   for (let i = 0; i <= TRAIL_SEGS; i += 1) {
     const u = i / TRAIL_SEGS; // 0 = 最尾端，1 = 紧贴舰尾
     const fade = Math.pow(u, 1.9);
@@ -47,9 +50,30 @@ export function createCosmicCruiser(parent) {
     blending: THREE.AdditiveBlending,
   });
   const trailLine = new THREE.Line(trailGeo, trailMat);
+  trailLine.userData.spacePalette = palette;
   trailLine.frustumCulled = false;
   trailLine.visible = false;
   parent.add(trailLine);
+
+  function setSpacePalette(next = ATLAS_SPACE_PALETTE) {
+    const p = next || ATLAS_SPACE_PALETTE;
+    const head = new THREE.Color(p.energyHot || ATLAS_SPACE_PALETTE.energyHot);
+    const mid = new THREE.Color(p.energyDeep || p.energy || ATLAS_SPACE_PALETTE.energyDeep);
+    for (let i = 0; i <= TRAIL_SEGS; i += 1) {
+      const u = i / TRAIL_SEGS;
+      const fade = Math.pow(u, 1.9);
+      const col = mid.clone().lerp(head, u);
+      trailColors[i * 3] = col.r * fade;
+      trailColors[i * 3 + 1] = col.g * fade;
+      trailColors[i * 3 + 2] = col.b * fade;
+    }
+    trailGeo.attributes.color.needsUpdate = true;
+    trailLine.userData.spacePalette = p;
+    root.userData.spacePalette = p;
+    shipPivot.userData.setSpacePalette?.(p);
+    return p;
+  }
+  setSpacePalette(palette);
 
   // 运行态与复用向量（0 GC）
   const position = new THREE.Vector3(38, 6, 36);
@@ -115,6 +139,7 @@ export function createCosmicCruiser(parent) {
     focusPos = null,
     focusLabel = '',
     focusRadius = 0,
+    chartAspect = 0,
     waypoints = null,
     yawOffset = 0,
     pitchOffset = 0.24,
@@ -130,16 +155,21 @@ export function createCosmicCruiser(parent) {
     const stepDt = Math.min(Math.max(dt, 0.001), 0.05);
     clock += stepDt;
 
+    // Automatic tours use the same angular hull span as the manual chase.
+    const focus = chartAspect && focusPos && focusRadius > 0;
+    const boom = focus ? Math.min(shipScale * 8.8, focusRadius * .76) : shipScale * 8.8;
+    shipPivot.scale.setScalar(shipScale);
+
     // 决定目标伴飞点：若有明确选中天体，则伴飞该天体；否则在 waypoints 间巡航环游
     let hasTarget = false;
     let targetLabel = focusLabel;
-    let activeOrbitR = Math.max(orbitOffsetRadius, focusRadius * 2.1 + shipScale * 2.8);
+    const activeOrbitR = focus ? 1.74 * focusRadius : Math.max(orbitOffsetRadius, focusRadius * 2.1 + shipScale * 2.8);
 
     if (focusPos) {
       const orbitAngle = clock * 0.52;
       _desired.set(
         focusPos.x + Math.cos(orbitAngle) * activeOrbitR,
-        focusPos.y + Math.sin(orbitAngle * 1.4) * activeOrbitR * 0.26 + shipScale * 1.1,
+        focusPos.y + Math.sin(orbitAngle * 1.4) * activeOrbitR * 0.26 + (focus ? .12 * focusRadius : shipScale * 1.1),
         focusPos.z + Math.sin(orbitAngle) * activeOrbitR,
       );
       hasTarget = true;
@@ -168,7 +198,10 @@ export function createCosmicCruiser(parent) {
     currentStopLabel = targetLabel;
 
     if (!initialized) {
-      if (hasTarget) {
+      if (focus) {
+        position.copy(_desired);
+        velocity.set(0, 0, activeOrbitR * .52);
+      } else if (hasTarget) {
         position.copy(_desired).add(new THREE.Vector3(activeOrbitR * 0.9, shipScale * 2.4, activeOrbitR * 0.9));
       }
       resetTrail(position);
@@ -181,7 +214,8 @@ export function createCosmicCruiser(parent) {
       if (dist > 1e-4) {
         _toDesired.multiplyScalar(1 / dist);
         // 距离远时自动加速跃迁感巡航，临近时柔和伴飞
-        const targetSpeed = Math.min(cruiseSpeed * 2.6, Math.max(cruiseSpeed * 0.35, dist * 1.15));
+        const targetSpeed = focus ? Math.min(cruiseSpeed, dist * 3.8)
+          : Math.min(cruiseSpeed * 2.6, Math.max(cruiseSpeed * 0.35, dist * 1.15));
         const steerAlpha = 1 - Math.exp(-stepDt * 3.8);
         velocity.lerp(_toDesired.multiplyScalar(targetSpeed), steerAlpha);
         position.addScaledVector(velocity, stepDt);
@@ -204,12 +238,12 @@ export function createCosmicCruiser(parent) {
     trailSampleAcc += stepDt;
     if (trailSampleAcc >= 0.024) {
       trailSampleAcc = 0;
-      _sternPos.set(0, 0, -0.35 * shipScale).applyQuaternion(shipPivot.quaternion).add(position);
+      _sternPos.set(0, 0, -0.35 * shipScale * root.scale.x).applyQuaternion(shipPivot.quaternion).add(position);
       pushTrail(_sternPos);
     }
 
     // 3/4 跟随相机位姿（支持外部叠加 yawOffset / pitchOffset / zoom）
-    const followDist = (shipScale * 8.8) / Math.max(0.35, Math.min(3.5, zoom));
+    const followDist = boom / Math.max(0.35, Math.min(3.5, zoom));
     _right.crossVectors(_up, forward).normalize();
     if (_right.lengthSq() < 1e-4) _right.set(1, 0, 0);
     const cosY = Math.cos(yawOffset);
@@ -218,14 +252,19 @@ export function createCosmicCruiser(parent) {
     _camBack.copy(forward).multiplyScalar(-cosY).addScaledVector(_right, sinY).normalize();
     const cosP = Math.cos(pitchOffset);
     const sinP = Math.sin(pitchOffset);
-    cameraGoal.copy(position)
-      .addScaledVector(_camBack, followDist * cosP)
-      .addScaledVector(_up, followDist * sinP + shipScale * 0.65);
-
-    // 视点落在星舰前上方并轻微偏向被伴飞天体
-    cameraTarget.copy(position).addScaledVector(forward, shipScale * 2.4);
-    if (focusPos) {
-      cameraTarget.lerp(focusPos, 0.28);
+    if (focus) {
+      // Stay on the outside of the orbit with the actual globe behind the ship.
+      _camBack.subVectors(position, focusPos).normalize();
+      _right.crossVectors(_up, _camBack).normalize();
+      _camBack.multiplyScalar(cosY).addScaledVector(_right, sinY).normalize();
+      cameraGoal.copy(position).addScaledVector(_camBack, followDist * cosP)
+        .addScaledVector(_up, followDist * sinP);
+      cameraTarget.copy(position).addScaledVector(_up, followDist * .09);
+    } else {
+      cameraGoal.copy(position).addScaledVector(_camBack, followDist * cosP)
+        .addScaledVector(_up, followDist * sinP + shipScale * .65);
+      cameraTarget.copy(position).addScaledVector(forward, shipScale * 2.4);
+      if (focusPos) cameraTarget.lerp(focusPos, .28);
     }
 
     return {
@@ -237,18 +276,19 @@ export function createCosmicCruiser(parent) {
     };
   }
 
-  function setManualPose(pos, quat, dt = 0.016, boostRatio = 0) {
-    const stepDt = Math.min(0.05, Math.max(0.001, dt || 0.016));
+  function setManualPose(pos, quat, dt = 0.016, boostRatio = 0, piloted = false) {
+    const stepDt = Math.min(.05, Math.max(0, dt));
     clock += stepDt;
     const wasHidden = !root.visible;
     root.visible = true;
-    trailLine.visible = boostRatio > 0.04;
+    trailLine.visible = boostRatio > .04 && !piloted;
 
     position.copy(pos);
     root.position.copy(position);
     shipPivot.quaternion.copy(quat);
     forward.set(0, 0, 1).applyQuaternion(quat).normalize();
 
+    shipPivot.scale.setScalar(shipScale);
     animate(stepDt, boostRatio);
 
     if (wasHidden) {
@@ -263,10 +303,15 @@ export function createCosmicCruiser(parent) {
     }
   }
 
-  let warpFx;
-  function setWarpEnvelope(amount, time) {
+  function setVariant(variant = 'elysanthem') {
+    return shipPivot.userData.setVariant(variant);
+  }
+
+  let warpFx, ribbonFlow;
+  function setWarpEnvelope(amount, time, ringDrive = 0, field = null) {
     if (amount === null) {
       if (warpFx) warpFx.group.visible = false;
+      ribbonFlow?.update(0);
       return;
     }
     if (!warpFx) {
@@ -275,7 +320,10 @@ export function createCosmicCruiser(parent) {
       warpFx.group.scale.set(.76, .76, .59);
       warpFx.group.position.z = -.59;
       shipPivot.add(warpFx.group);
+      const pivot = shipPivot.getObjectByName('Starship_RibbonPivot');
+      ribbonFlow = createRibbonFlow(pivot, -1, pivot.children[0].material.uniforms);
     }
+    ribbonFlow.update(ringDrive,field);
     warpFx.group.visible = amount > 0.01;
     warpFx.shockU.uTime.value = warpFx.trailU.uTime.value = time;
     // 收轻过厚发灰的舰首圆锥激波，保留通透的陶瓷星舰剪影与干脆利落的双翼拉烟
@@ -284,9 +332,11 @@ export function createCosmicCruiser(parent) {
   }
 
   return {
+    setSpacePalette,
     setWarpEnvelope,
     root,
     shipPivot,
+    setVariant,
     trailLine,
     position,
     forward,

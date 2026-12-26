@@ -64,7 +64,10 @@ const rayLight = sky + blackHoleLight + /* glsl */ `
     float d = length(vEye);
     vec3 eye = vEye / max(.0001,d);
     float closest = -dot(vEye,ray);
-    if (closest <= 0.) discard;
+    // Inside the light field a side-looking camera can see both hemispheres.
+    // Fade the apparent lens toward a tangent. A real disk intersection
+    // ahead of the camera still emits even when the center is behind it.
+    float lensWeight = smoothstep(0.,.42,closest/max(.0001,d));
     // Tangent basis: +y is the projected spin axis, x the line of nodes.
     vec3 right = vec3(-eye.y,eye.x,0.);
     float tilt = length(right);
@@ -102,17 +105,19 @@ const rayLight = sky + blackHoleLight + /* glsl */ `
     vec2 hit = vEye.xy + ray.xy*t;
     float radius = length(hit);
     float footprint = fwidth(min(radius,outerEdge+1.));
-    float optical = silhouette + visible*haze*.58;
+    float optical = (silhouette + visible*haze*.58)*lensWeight;
     vec3 direct = vec3(0.);
     if (t > 0. && radius < outerEdge+.16 && radius > 1.11) {
-      bool front = t < closest;
-      float coverage = front ? 1. : visible * smoothstep(1.,1.45,r);
+      bool front = t < closest || closest <= 0.;
+      float coverage = front ? 1. : mix(1.,visible*smoothstep(1.,1.45,r),lensWeight);
       float opacity;
       float approaching = dot(hit, right.xy)/radius * tilt;
       direct = stream(hit,radius,approaching,footprint,opacity) * coverage;
       if (front) {
         bent *= 1.-opacity;
-        depth = min(depth,t);
+        depth = t;
+      } else {
+        depth = mix(t,depth,lensWeight);
       }
       optical += (1.-optical)*coverage*opacity;
     }
@@ -123,13 +128,14 @@ const rayLight = sky + blackHoleLight + /* glsl */ `
     vec3 scatter = emission*veil*(.14+.28*fringe)*visible;
     scatter += emission*exp(-abs(q.y)*36.)*tilt*.22*visible;
     float caustic = exp(-length((q-vec2(-1.46,-inc*.44))*vec2(3.4,10.)));
-    vec3 flux = (bent+direct+scatter + vec3(1.,.72,.39)*caustic*.84*tilt)*ends;
+    vec3 apparent = bent+scatter+vec3(1.,.72,.39)*caustic*.84*tilt;
+    vec3 flux = (direct+apparent*lensWeight)*ends;
     float alpha = sat(optical*ends);
     if (max(max(flux.x,flux.y),flux.z)+alpha < .001) discard;
     // One exposure for the entire line of sight. Alpha attenuates only
     // background light; it does not square low-intensity emitting filaments.
     vec3 color = .993*(1.-exp(-flux*1.18));
-    color += vec3(.002,.003,.009)*silhouette;
+    color += vec3(.002,.003,.009)*silhouette*lensWeight;
     gl_FragColor = vec4(color,alpha);
     gl_FragDepth = .5*(1.-vDepth.x + vDepth.y*(length(vRay)*gl_FragCoord.w)/max(.0001,depth));
   }

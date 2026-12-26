@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { EDMUNDS_HIGH_DESERT } from './edmunds-desert.js';
 import { createLandingGrid } from './landing-grid.js';
+import { inEstate } from './earth-estate.js';
 import {
   MARTIAN_MOONS, martianSurfaceSkyGLSL,
   martianStarlight, setMartianMoonTopocentric,
@@ -52,7 +53,7 @@ const WORLD_BIOME_PRESETS = {
   earth: {
     name: 'earth-alpine', airless: false, skyBody: 'none', floraStyle: 'lush',
     zenith: [0.06, 0.24, 0.62], midSky: [0.24, 0.52, 0.86], horizon: [0.72, 0.88, 0.98],
-    fog: '#78a8d4', groundLow: '#264234', groundMid: '#3d6e48', groundHigh: '#98a6ad',
+    fog: '#80c7ec', groundLow: '#589433', groundMid: '#93c33e', groundHigh: '#77b366',
     rockColor: '#48525c', basaltColor: '#56626e', crystalColor: '#54f0d2',
   },
   moon: {
@@ -230,7 +231,7 @@ const CARINA_B_CRUST = {
   rockColor: '#442731', basaltColor: '#32232a',
 };
 
-export function getExpeditionBiome(seed, isMars = null) {
+export function getExpeditionBiome(seed, isMars = null, site = null) {
   const text = String(seed ?? '').toLowerCase();
   const parts = text.split(':');
   const local = resolveSiteBiome(text, parts, isMars);
@@ -255,7 +256,23 @@ export function getExpeditionBiome(seed, isMars = null) {
       rockColor: '#272936', basaltColor: '#2e3543',
     };
   }
-  return local;
+  // Only generic flight-sector terrain is inferred from the orbiter. Named
+  // environments above and the atlas's procedural seed sequence take priority.
+  if (!site) return local;
+  const family = {
+    ice:'cryo-basalt', moon:'vacuum-crater', desert:'amber-haze',
+    lava:'volcanic-hell', obsidian:'vacuum-crater', toxic:'amber-haze',
+    ocean:'emerald-xeno', eyeball:'cryo-basalt',
+  }[site.type];
+  const base=EXPEDITION_BIOMES.find(b=>b.name===family);
+  if (!base) return local;
+  const result={...base, skyBody:site.parentColor!=null?'ringed-giant':'none',
+    parentColor:site.parentColor, hideSkyRing:!site.ring};
+  if (site.type==='ice') Object.assign(result,{
+    groundLow:'#254661',groundMid:'#749bb3',groundHigh:'#d4eef6',
+    rockColor:'#47657e',basaltColor:'#5882a1',crystalColor:'#b2f5ff',
+  });
+  return result;
 }
 
 function resolveSiteBiome(text, parts, isMars) {
@@ -500,8 +517,8 @@ export function createExpeditionSky(biome, { observerId = null, lunarObserverSit
       new THREE.SphereGeometry(radius, 36, 24),
       new THREE.ShaderMaterial({
         uniforms: {
-          uColA: { value: new THREE.Color(colA) },
-          uColB: { value: new THREE.Color(colB) },
+          uColA: { value: new THREE.Color(biome.parentColor ?? colA) },
+          uColB: { value: new THREE.Color(biome.parentColor!=null ? '#e0cfbc' : colB) },
         },
         vertexShader: `
           varying vec3 vNormal; varying vec3 vView; varying vec3 vPos;
@@ -629,18 +646,19 @@ export function createExpeditionCloudLayer(height, phase, biome) {
 }
 
 /** 写实多岩层沉积岩/风蚀地貌地形 */
-export function createExpeditionTerrain(seed, biome, terrainHeight) {
+export function createExpeditionTerrain(seed, biome, terrainHeight, { futureOnly = false } = {}) {
   const { geometry, update } = createLandingGrid(seed, biome, terrainHeight);
   const alpine = biome.name === 'earth-alpine';
-  const weathered = alpine || biome.iceSeepage;
+  const lunarSoil = biome.name === 'luna-maria';
+  const weathered = alpine || lunarSoil || biome.iceSeepage;
 
   const material = new THREE.MeshStandardMaterial({
     vertexColors: true,
-    roughness: 0.86,
-    metalness: 0.08,
+    roughness: lunarSoil ? .98 : .86,
+    metalness: lunarSoil ? 0 : .08,
   });
   const rifts = biome.surfaceRifts;
-  material.customProgramCacheKey = () => `expedition-terrain:${alpine}:${Boolean(biome.iceSeepage)}:${rifts ?? Boolean(biome.lavaVeins)}`;
+  material.customProgramCacheKey = () => `expedition-terrain:${alpine}:${lunarSoil}:${Boolean(biome.iceSeepage)}:${rifts ?? Boolean(biome.lavaVeins)}`;
   material.onBeforeCompile = (shader) => {
     const detailVaryings = weathered ? 'varying vec3 vExpEast;\nvarying vec3 vExpNorth;\n' : '';
     shader.vertexShader = 'varying vec3 vExpPos;\n' + detailVaryings + shader.vertexShader.replace(
@@ -650,8 +668,10 @@ export function createExpeditionTerrain(seed, biome, terrainHeight) {
       ${weathered ? 'vExpEast = normalMatrix[0]; vExpNorth = normalMatrix[2];' : ''}`,
     );
     if (alpine) {
-      shader.uniforms.uExpSoil = { value: new THREE.Color('#79624c') };
-      shader.uniforms.uExpMoss = { value: new THREE.Color('#64774d') };
+      shader.uniforms.uExpSoil = { value: new THREE.Color('#e1b26b') };
+      shader.uniforms.uExpMoss = { value: new THREE.Color('#8aca37') };
+      // Red channel stores the ambient occlusion of the subalpine stands.
+      shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','');
     }
     shader.fragmentShader = `
       varying vec3 vExpPos;
@@ -718,16 +738,74 @@ export function createExpeditionTerrain(seed, biome, terrainHeight) {
         float chips = smoothstep(0.58, 0.83, grit.x + (sediment.x - 0.5) * 0.30);
         float terrainPatch = macro + (detail - 0.4375) * 0.46 + (sediment.x - 0.5) * 0.17;
         ${alpine ? `
-        float moss = smoothstep(0.36, 0.52, terrainPatch);
-        vec3 groundCover = mix(uExpSoil, uExpMoss, moss);
-        diffuseColor.rgb = mix(diffuseColor.rgb, groundCover, 0.67);
-        diffuseColor.rgb *= 0.88 + sediment.x * 0.19 + (grit.x - 0.5) * 0.22 + chips * 0.23;
+        // The groundskeeper leaves alternating mower passes on the lawn.
+        // All paths use metres in the landing frame, including the apron.
+        float legacyEstate = ${futureOnly ? '0.0' : '1.0'};
+        float bank=tFbm(groundPos*.036,groundFootprint*.036);
+        float apron=length(groundPos-vec2(0.,7.));
+        float campus=1.-smoothstep(31.,53.,length(groundPos*vec2(1.,.82)));
+        float mow=smoothstep(-.20,.20,sin(dot(groundPos,vec2(1.22,.58))))*tFilter(.28*groundFootprint);
+        vec3 lawn=mix(vec3(.086,.356,.077),vec3(.354,.638,.071),smoothstep(.20,.64,bank));
+        lawn*=.955+.061*mow+.039*(detail-.4)+.023*(grit.x-.5);
+        vec3 wild=mix(vec3(.087,.335,.114),uExpMoss,smoothstep(.29,.55,bank*.65+terrainPatch*.35));
+        wild=mix(wild,vec3(.535,.65,.123),smoothstep(.52,.58,bank*.61+.39*macro));
+        vec3 tuft=mix(wild,lawn,campus);
+        vec2 farm=(groundPos-vec2(-22.,-96.))/vec2(45.,48.);
+        float fieldEdge=max(abs(farm.x),abs(farm.y));
+        vec2 cropUV=(groundPos+vec2(67.,143.))/vec2(22.5,24.);
+        vec2 furrow=min(fract(cropUV),1.-fract(cropUV));
+        float crop=smoothstep(.016,.038,min(furrow.x,furrow.y))*(1.-smoothstep(.977,1.,fieldEdge));
+        float parcel=tHash(floor(cropUV)+1.);
+        vec2 furrows=parcel<.23 || parcel>.76 ? groundPos.yx : groundPos;
+        float rows=.5+.5*sin(3.15*furrows.x+.42*sin(furrows.y*.27))*tFilter(groundFootprint*.28);
+        vec3 grain=mix(vec3(.79,.345,.029),vec3(.985,.564,.065),rows);
+        vec3 alfalfa=mix(vec3(.102,.324,.046),vec3(.308,.546,.057),rows);
+        tuft=mix(tuft,mix(grain,alfalfa,step(.47,parcel))*(.91+.15*parcel),crop*legacyEstate);
+        float dapple=tFbm(grainRotation*groundPos*.008+vec2(.7,.14),groundFootprint*.008);
+        tuft*=mix(vec3(.64,.81,.91),vec3(1.05,1.,.93),
+          smoothstep(.24,.395,dapple+.13*(macro-.43))+.22*campus);
+        float aa=clamp(groundFootprint*.74,.006,.34);
+        float beyond=smoothstep(21.,47.,-groundPos.y);
+        float lane=abs(groundPos.x-mix(.5*sin(.18*groundPos.y),-9.5,beyond))-1.12;
+        lane=max(lane,max(groundPos.y-7.,-groundPos.y-104.));
+        // Leave the two beds before turning uphill. Keep both verges clear.
+        float bend=max(groundPos.x-8.,0.);
+        float fork=abs(groundPos.y+15.45+bend*.83-2.5*sin(bend*.128))-1.04;
+        fork=max(fork,max(-groundPos.x,groundPos.x-57.));
+        float drive=max(abs(groundPos.y+64.)-1.04,max(-groundPos.x-49.,groundPos.x+9.5));
+        float yard=min(length(groundPos-vec2(-24.,-74.))-6.6,length(groundPos-vec2(-43.,-72.))-7.3);
+        yard=min(yard,min(length(groundPos-vec2(-13.,-104.))-7.,length(groundPos-vec2(-55.,-107.))-6.4));
+        float spur=max(abs(groundPos.x+24.)-.85,abs(groundPos.y+68.)-4.);
+        spur=min(spur,max(abs(groundPos.x+43.)-.94,abs(groundPos.y+66.)-2.));
+        spur=min(spur,max(abs(groundPos.y+98.)-.89,abs(groundPos.x+32.25)-22.75));
+        spur=min(spur,max(abs(groundPos.x+55.)-.89,abs(groundPos.y+101.)-3.));
+        float walk=min(min(lane,fork),apron-3.24);
+        walk=min(walk,min(min(drive,yard),spur));
+        float joint=abs(fract(groundPos.y*.86)-.5);
+        float stones=(1.-smoothstep(.002,.013+aa,joint))*tFilter(groundFootprint*1.12);
+        vec3 paving=mix(uExpSoil,vec3(.94,.815,.564),.67)*(.95+.09*macro-.21*stones);
+        paving=mix(paving,vec3(.688,.434,.164)*(.93+.125*detail),smoothstep(38.,50.,-groundPos.y));
+        paving=mix(paving,vec3(.998,.893,.655),smoothstep(-.19-aa,-.19+aa,walk));
+        paving*=1.-.17*(1.-smoothstep(0.,.032+aa,abs(walk+.22)));
+        diffuseColor.rgb=mix(tuft,paving,(1.-smoothstep(-aa,aa,walk))*legacyEstate);
+        diffuseColor.rgb*=mix(vec3(.49,.607,.71),vec3(1.),mix(1.,smoothstep(-3.8,.37,yard),legacyEstate));
+        #ifdef USE_MAP
+          float shade=texture2D(map,groundPos/768.+.5).r;
+          diffuseColor.rgb*=mix(vec3(1.),vec3(.23,.45,.65),shade*legacyEstate);
+        #endif
+        ` : `
+        ${lunarSoil ? `
+        float grey=dot(diffuseColor.rgb,vec3(.30,.58,.12));
+        diffuseColor.rgb = vec3(1.035,1.006,.966)*grey;
+        float ash=0.90+.29*(macro-.4)+.26*sediment.x+.39*(grit.x-.5);
+        diffuseColor.rgb *= ash+.28*chips-.18*smoothstep(.49,.75,terrainPatch);
         ` : `
         float dust = smoothstep(0.32, 0.57, terrainPatch);
         vec3 exposedRock = diffuseColor.rgb * vec3(0.66, 0.61, 0.58);
         vec3 oxideDust = diffuseColor.rgb * vec3(1.27, 1.18, 1.09);
         diffuseColor.rgb = mix(exposedRock, oxideDust, dust);
         diffuseColor.rgb *= 0.85 + sediment.x * 0.24 + (grit.x - 0.5) * 0.32 + chips * 0.29;
+        `}
         `}
         ` : `
         float strata = tNoise(vec2(vExpPos.y * 0.85, macro * 2.5));
@@ -760,6 +838,7 @@ export function createExpeditionTerrain(seed, biome, terrainHeight) {
         `#include <normal_fragment_maps>
         ${weathered ? `
         vec2 groundGradient = (sediment.yz * 0.075 + grit.yz * 0.065) * grainRotation;
+        ${alpine?'groundGradient*=1.-.91*campus;':''}
         normal = normalize(normal - vExpEast * groundGradient.x - vExpNorth * groundGradient.y);
         ` : `
         vec2 np = vExpPos.xz * 0.55;
@@ -833,11 +912,13 @@ export function createExpeditionGeology(seed, biome, terrainHeight) {
 
   // 1. 六角柱状玄武岩柱群（火星峡谷强化高密度暗色玄武岩台阶柱阵）
   const floraStyle = biome.floraStyle ?? 'xeno';
+  const mars = biome.martianAtmosphere === true;
+  const basin = biome.name==='earth-alpine' || biome.name==='luna-maria';
   const clusterCount = floraStyle === 'martian-canyon' ? 40 : 24;
   const colsPerCluster = floraStyle === 'martian-canyon' ? 6 : 5;
   // Per-instance colors already include the basalt albedo. Reserve 43 m for the station and approach.
   const colMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.86, metalness: 0.14, flatShading: true });
-  const columns = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.45, 0.54, 1, 6), colMat, clusterCount * colsPerCluster);
+  const columns = new THREE.InstancedMesh(basin ? new THREE.IcosahedronGeometry(.61,0) : new THREE.CylinderGeometry(0.45, 0.54, 1, 6), colMat, clusterCount * colsPerCluster);
   const baseBasalt = new THREE.Color(biome.basaltColor);
 
   let idx = 0;
@@ -846,15 +927,19 @@ export function createExpeditionGeology(seed, biome, terrainHeight) {
     const ang = rng() * TAU;
     const cx = Math.sin(ang) * dist;
     const cz = Math.cos(ang) * dist;
+    if (biome.name==='earth-alpine' && (dist<75 || inEstate(cx,cz))) continue;
     for (let k = 0; k < colsPerCluster; k++) {
       const ox = cx + (rng() - 0.5) * 2.5;
       const oz = cz + (rng() - 0.5) * 2.5;
+      if (biome.name==='earth-alpine' && inEstate(ox,oz)) continue;
       const oy = terrainHeight(ox, oz, seed);
       const h = (floraStyle === 'martian-canyon' ? 2.2 : 1.6) + rng() * 5.8;
       const w = 0.78 + rng() * 1.15;
-      dummy.position.set(ox, oy + h * 0.42, oz);
+      // Keep the same seeded sites but bury most of the basalt on Mars.
+      const rise=basin ? h*(.09+.13*Math.abs(Math.sin(cx*.17+oz*.27))) : mars ? h*(.12+.24*Math.abs(Math.sin(cx*.12+oz*.33))) : h;
+      dummy.position.set(ox, oy + rise * (basin ? -.14 : mars ? .25 : .42), oz);
       dummy.rotation.set((rng() - 0.5) * 0.08, rng() * TAU, (rng() - 0.5) * 0.08);
-      dummy.scale.set(w, h, w);
+      dummy.scale.set(w, rise, mars || basin ? w*1.36 : w);
       dummy.updateMatrix();
       columns.setMatrixAt(idx, dummy.matrix);
       col.copy(baseBasalt).offsetHSL(0, 0, (rng() - 0.4) * 0.08);
@@ -862,6 +947,7 @@ export function createExpeditionGeology(seed, biome, terrainHeight) {
       idx++;
     }
   }
+  columns.count=idx;
   columns.instanceMatrix.needsUpdate = true;
   group.add(columns);
 
@@ -872,7 +958,8 @@ export function createExpeditionGeology(seed, biome, terrainHeight) {
     const mesaGeo = buildErodedMesaGeometry();
     const mesaMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.90, metalness: 0.06 });
     const mesaTiers = new THREE.InstancedMesh(mesaGeo, mesaMat, mesaCount * 3);
-    const tierColors = [new THREE.Color('#743422'), new THREE.Color('#a44c2a'), new THREE.Color('#d27642')];
+    const tierColors = mars ? [new THREE.Color('#663e30'), new THREE.Color('#8a5139'), new THREE.Color('#a76e4c')]
+      : [new THREE.Color('#743422'), new THREE.Color('#a44c2a'), new THREE.Color('#d27642')];
     let mIdx = 0;
     for (let m = 0; m < mesaCount; m++) {
       const dist = 104 + rng() * 150;
@@ -881,13 +968,16 @@ export function createExpeditionGeology(seed, biome, terrainHeight) {
       const mz = Math.cos(ang) * dist;
       const my = terrainHeight(mx, mz, seed);
       const baseW = 8.5 + rng() * 12.0;
-      const totalH = 9.5 + rng() * 14.5;
+      const totalH = (9.5 + rng() * 14.5) * (mars ? .55+.37*Math.abs(Math.sin(mx*.32)) : 1);
       for (let tier = 0; tier < 3; tier++) {
         const w = baseW * (1 - tier * 0.24);
         const h = totalH * (0.42 - tier * 0.08);
-        dummy.position.set(mx, my + totalH * (tier * 0.28 + 0.14), mz);
-        dummy.rotation.set(0, rng() * TAU, 0);
-        dummy.scale.set(w, h, w * (0.72 + rng() * 0.45));
+        const yaw=rng()*TAU;
+        const aspect=.72+rng()*.45;
+        const shift=mars ? tier*baseW*.1 : 0;
+        dummy.position.set(mx+shift*Math.cos(ang), my + totalH * (tier * .28 + .14), mz+shift*Math.sin(ang));
+        dummy.rotation.set(0, mars ? .48+.21*yaw : yaw, 0);
+        dummy.scale.set(mars ? w*1.46 : w, h, w*aspect*(mars ? .71 : 1));
         dummy.updateMatrix();
         mesaTiers.setMatrixAt(mIdx, dummy.matrix);
         mesaTiers.setColorAt(mIdx, tierColors[tier]);
@@ -900,7 +990,7 @@ export function createExpeditionGeology(seed, biome, terrainHeight) {
     // 2b. 近中景簇生风蚀水热矿物石笋/尖塔 (Sculpted Layered Mineral Spires)
     const spireClusters = 18;
     const spiresPerCluster = 4;
-    const spireMat = new THREE.MeshStandardMaterial({ color: '#c4b8ab', roughness: 0.74, metalness: 0.12 });
+    const spireMat = new THREE.MeshStandardMaterial({ color: mars ? '#b2967c' : '#c4b8ab', roughness: 0.74, metalness: 0.12 });
     const spireGeo = buildSculptedSpireGeometry();
     const spires = new THREE.InstancedMesh(spireGeo, spireMat, spireClusters * spiresPerCluster);
     let sIdx = 0;
@@ -917,7 +1007,7 @@ export function createExpeditionGeology(seed, biome, terrainHeight) {
         const w = 0.45 + rng() * 0.55;
         dummy.position.set(px, py - 0.25, pz);
         dummy.rotation.set((rng() - 0.5) * 0.10, rng() * TAU, (rng() - 0.5) * 0.10);
-        dummy.scale.set(w, h, w);
+        dummy.scale.set(w, mars ? h*.34 : h, w);
         dummy.updateMatrix();
         spires.setMatrixAt(sIdx, dummy.matrix);
         sIdx++;
@@ -957,13 +1047,13 @@ export function createExpeditionGeology(seed, biome, terrainHeight) {
   }
 
   const rockCount = floraStyle === 'barren' ? 225 : 156;
-  const rockMat = new THREE.MeshStandardMaterial({ roughness: 0.82, metalness: floraStyle === 'barren' ? 0.24 : 0.10, flatShading: floraStyle === 'barren' });
+  const rockMat = new THREE.MeshStandardMaterial({ roughness: 0.82, metalness: basin ? .015 : floraStyle === 'barren' ? 0.24 : 0.10, flatShading: floraStyle === 'barren' });
   const rocks = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), rockMat, rockCount);
   const baseRock = new THREE.Color(biome.basaltColor);
 
   for (let i = 0; i < rockCount; i++) {
     // Small scree stays beyond the spawn, outpost approach, and vent interaction area.
-    const dist = i < 72
+    const dist = biome.name==='earth-alpine' ? 180+91*rng() : i < 72
       ? 43 + Math.sqrt(rng()) * 34
       : 72 + (rng() ** 1.3) * 204;
     const ang = rng() * TAU;
@@ -972,7 +1062,7 @@ export function createExpeditionGeology(seed, biome, terrainHeight) {
     const s = i < 72
       ? 0.12 + (rng() ** 2.4) * 0.82
       : 0.20 + (rng() ** 3.5) * 2.2;
-    dummy.position.set(x, terrainHeight(x, z, seed) + s * 0.18, z);
+    dummy.position.set(x, terrainHeight(x, z, seed) + s * (basin ? -.09 : .18), z);
     dummy.scale.set(s * (1.2 + rng() * 0.6), s * (0.4 + rng() * 0.6), s * (0.75 + rng() * 0.6));
     dummy.rotation.set(rng() * 0.5, rng() * TAU, rng() * 0.5);
     dummy.updateMatrix();

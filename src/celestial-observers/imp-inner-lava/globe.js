@@ -1,43 +1,70 @@
 import {frame,LAYERS} from './model.js';
 import {raster,sample} from './terrain.js';
+import {ARTISAN_DETAIL_GLSL} from '../../scene/celestial-primitives.js';
 export const SIZE=[1024,512];
 const vertex=`
- varying vec2 uv0; varying vec3 vn; varying vec3 direction;
- void main(){uv0=uv;vn=normal;direction=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
+ varying vec2 uv0; varying vec3 vn; varying vec3 direction; varying vec3 vLocalEye;
+ void main(){
+  uv0=uv;vn=normal;direction=position;
+  vec4 wp=modelMatrix*vec4(position,1.);
+  mat3 b=mat3(normalize(modelMatrix[0].xyz),normalize(modelMatrix[1].xyz),normalize(modelMatrix[2].xyz));
+  vec3 toEye=cameraPosition-wp.xyz;
+  vLocalEye=vec3(dot(toEye,b[0]),dot(toEye,b[1]),dot(toEye,b[2]));
+  gl_Position=projectionMatrix*viewMatrix*wp;
+ }
 `;
 const fragment=`
+ ${ARTISAN_DETAIL_GLSL}
  uniform sampler2D terrain; uniform vec2 texel; uniform vec3 sun;
- uniform int layer; varying vec2 uv0; varying vec3 vn; varying vec3 direction;
- float h3(vec3 p){p=fract(p*.3183099+vec3(.26,.60,.73));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
- float stone(vec3 p){
-  vec3 i=floor(p),s=fract(p);s=s*s*(3.-2.*s);
-  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),s.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),s.x),s.y),
-       mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),s.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),s.x),s.y),s.z);
- }
+ uniform int layer; varying vec2 uv0; varying vec3 vn; varying vec3 direction; varying vec3 vLocalEye;
  void main(){
   vec4 t=texture2D(terrain,uv0);
   float dhx=texture2D(terrain,uv0+vec2(texel.x,0.)).g-texture2D(terrain,uv0-vec2(texel.x,0.)).g;
   float dhy=texture2D(terrain,uv0+vec2(0.,texel.y)).g-texture2D(terrain,uv0-vec2(0.,texel.y)).g;
-  vec3 a=normalize(vn),d=normalize(direction);
-  vec3 tangent=normalize(cross(vec3(.00001,1.,.00007),a));vec3 bitangent=cross(a,tangent);
-  float rock=stone(d*156.+vec3(5.,-7.,3.)),salt=stone(d*287.+13.);
-  float crease=pow(1.-abs(rock*2.-1.),7.);
-  vec3 n=normalize(a-4.0*(tangent*dhx+bitangent*dhy));
-  float lit=max(dot(n,sun),0.),day=max(dot(a,sun),0.);
-  vec3 dark=vec3(.013,.020,.032),light=vec3(.285,.293,.302);
-  float value=clamp(t.r*t.r+.15*(rock-.5)+.088*(salt-.5)+.056*crease,0.,1.);
-  vec3 pigment=mix(dark,light,value);
-  pigment=mix(pigment,pigment*vec3(1.19,.92,.83),.43*smoothstep(.20,.55,t.g));
-  pigment=mix(pigment,pigment*vec3(.61,.69,.80),t.a*.72);
-  float edge=clamp(abs(dhx)+abs(dhy),0.,.21);
-  pigment+=edge*vec3(.11,.093,.070);
-  vec3 reflected=pigment*(.055+.97*pow(lit,.81)+.19*day)*vec3(1.04,.99,.96);
-  if(layer==3)reflected*=.037;
+  vec3 a=normalize(vn), d=normalize(direction), eye=normalize(vLocalEye), L=normalize(sun);
+  vec3 tangent=normalize(cross(abs(a.y)<.94?vec3(0.,1.,0.):vec3(1.,0.,0.),a));
+  vec3 bitangent=cross(a,tangent);
+
+  // 融合 3D 连续域扭曲玄武岩折脊微法线（消除低清灰块）
+  vec3 mGrad=artMicroGrad(d,tangent,bitangent);
+  vec3 n=normalize(a-3.8*(tangent*dhx+bitangent*dhy)-mGrad*.72);
+  vec3 pw=d+artWarp(d)*.19;
+  float fold=artStone(pw*7.4+1.8);
+  float ridge=1.-abs(2.*artStone(pw*19.2+fold*2.2)-1.);
+  float grit=artN3(d*78.)-.5, micro=artN3(d*194.)-.5;
+
+  float mu=dot(a,L);
+  float lit=mix(max(0.,mu),max(0.,dot(n,L)),.78)*smoothstep(-.12,.16,mu);
+  float metal=clamp(.28+.48*ridge+.24*fold,0.,1.);
+  // 赫菲斯托斯黑曜铜铁熔壳 + 冷却流纹蓝灰 + 赤褐火山灰台地
+  vec3 obsidian=vec3(.028,.032,.044);
+  vec3 basaltWarm=vec3(.24,.14,.10);
+  vec3 cooledFlow=vec3(.13,.17,.22);
+  vec3 pigment=mix(obsidian,basaltWarm,clamp(t.r*.75+.35*(1.-metal)+.18*grit,0.,1.));
+  pigment=mix(pigment,cooledFlow,clamp(t.a*.76+smoothstep(.48,.86,metal)*.42,0.,1.));
+  pigment*=.78+.32*metal+.18*grit+.10*micro;
+
+  vec3 H=normalize(L+eye);
+  float spec=pow(max(0.,dot(n,H)),28.)*(.30+.70*metal)*lit*.44;
+  float viewZ=clamp(dot(a,eye),0.,1.);
+  float rim=pow(1.-viewZ,3.0);
+  vec3 keyCol=mix(vec3(1.16,.84,.60),vec3(1.06,1.08,1.12),clamp(mu+.16,0.,1.));
+  vec3 fill=vec3(.036,.054,.078)*(.36+.64*clamp(dot(n,-L),0.,1.));
+  vec3 reflected=pigment*(fill+keyCol*pow(lit,.84)*1.24)+vec3(.74,.86,.96)*spec;
+  if(layer==3)reflected*=.05;
+
   float cut=layer==1?.67:.12;
-  float hot=smoothstep(cut,.96,t.b)*(1.-.32*crease);
-  vec3 exposed=vec3(1.8*hot,.46*pow(hot,1.72),.071*pow(hot,3.4));
+  float branch=(1.-smoothstep(.005,.044,abs(ridge-.50+.16*(fold-.5))))*smoothstep(.34,.82,t.a*.85+fold*.48);
+  float hot=clamp(max(smoothstep(cut,.95,t.b),layer==1?0.:branch*.86),0.,1.);
+  vec3 slag=vec3(.55,.034,.005);
+  vec3 forge=vec3(1.96,.42,.030);
+  vec3 coreGold=vec3(2.70,1.42,.38);
+  vec3 exposed=mix(slag,forge,smoothstep(.15,.68,hot));
+  exposed=mix(exposed,coreGold,smoothstep(.68,.98,hot))*hot;
+  exposed+=vec3(.72,.095,.014)*smoothstep(.02,.38,max(t.b,branch*.6));
   if(layer==2)exposed=vec3(0.);
-  gl_FragColor=vec4(reflected+exposed,1.);
+  vec3 atmoRim=vec3(.96,.40,.14)*rim*(.05+.30*(hot+.22))+vec3(.42,.68,.96)*rim*(.03+.30*smoothstep(-.22,.46,mu));
+  gl_FragColor=vec4(max(reflected+exposed+(layer==3?vec3(0.):atmoRim),vec3(0.)),1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
  }

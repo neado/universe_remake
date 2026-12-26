@@ -1,0 +1,108 @@
+/* Dock all readings to the cockpit sill. Interaction stays on the controls. */
+#app #survey-tools #survey-feedback {
+  grid-area:1/1/2/4; justify-self:start; align-self:center; pointer-events:none;
+  color:#ffe2a4; border-left:2px solid currentColor; padding:2px 6px;
+  font:600 12px/1.5 system-ui; text-shadow:0 1px 4px #051425; background:#081d34e8; border-radius:3px 7px;
+}
+#app #survey-tools #survey-feedback[data-ready=true] { color:#97fff2; }
+@media(max-width:950px), (pointer:coarse) {
+  #app #survey-tools #survey-feedback { position:absolute; right:0; bottom:calc(100% + 32px); }
+}
+#app #survey-tools #survey-charge {
+  position:absolute; right:0; left:auto; bottom:calc(100% + 5px); top:auto;
+  display:flex; gap:6px; align-items:center; font-size:11px; line-height:18px;
+  background:#071929d9; padding:2px 9px; border-radius:6px; width:auto;
+}
+#app #survey-tools #survey-charge progress { width:78px; height:6px; }
+#app #survey-tools #survey-gear[aria-pressed=true] { border-color:#86eaf6; color:#96f6ff; }
+#app.approaching #expedition-strip #helm-cycle[hidden], #helm-vector[hidden], #helm-sight[hidden], #helm-guide[hidden] { display:none!important; }
+#app.earth-manual-flight[data-camera=cockpit] .earth-flight-instruments { display:none; }
+#app.earth-manual-flight.approaching #expedition-strip.in-transit {
+  --signal:#85e9fa; --brass:#f6d692;
+  display:grid; grid-template-columns:1fr minmax(195px,25vw) 1fr; gap:8px;
+  align-items:center; padding:0 3.7vw max(14px,env(safe-area-inset-bottom)); min-height:16.7vh;
+  font:500 13px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+#app.earth-manual-flight[data-camera=cockpit] #expedition-strip.in-transit {
+  background:linear-gradient(0deg,#061729a8,transparent);
+}
+#app.earth-manual-flight #expedition-strip.in-transit.terrain-warning { --signal:#ffae79; }
+#app.earth-manual-flight #expedition-strip.in-transit.holding { --signal:#f9dca2; }
+#app.earth-manual-flight #route-console { grid-area:1/1; margin:0; justify-content:flex-start; gap:.6vw; }
+#app.earth-manual-flight #route-console .flight-dial { width:clamp(76px,7.45vw,112px); }
+#app.earth-manual-flight #route-console .flight-dial span { color:#c0e4fb; }
+#app.earth-manual-flight #route-console .flight-dial strong { font-weight:500; color:#f5fbff; }
+#app.earth-manual-flight #speed-dial svg path+path { stroke:var(--brass); }
+#app.earth-manual-flight #route-console .route-caption { margin:0 0 0 .6vw; width:clamp(123px,11.5vw,190px); }
+#app.earth-manual-flight #route-console .route-caption>div { letter-spacing:.075em; }
+#app.earth-manual-flight #route-commands { grid-area:1/3; align-self:center; }
+#app.earth-manual-flight #expedition-strip.in-transit :is(#route-commands,#earth-helm-touch) button {
+  height:42px; min-width:51px; padding-inline:clamp(8px,1vw,17px); border-radius:18px 5px;
+  border:1px solid #dab77c9c; box-shadow:inset 0 1px #cae7ff32,0 3px 8px #030e2088;
+  background:linear-gradient(130deg,#204268,#0e2138); color:#e1effd; font-size:13px;
+}
+#app.earth-manual-flight #expedition-strip.in-transit #route-commands #route-skip:not(:disabled) {
+  background:linear-gradient(135deg,#ffedc5,#e9b978);color:#182b44;
+}
+#app.earth-manual-flight #expedition-strip.in-transit #route-commands button:is(:hover,:focus-visible),
+#app.earth-manual-flight #expedition-strip.in-transit #earth-helm-touch button:active {
+  border-color:#9ae9ff; background:#2a5786;
+}
+#app.earth-manual-flight #route-commands #helm-cycle { color:var(--brass); }
+#helm-vector {
+  grid-area:1/2; text-align:center; margin-top:1.5vh; color:#e5f8ff; font-size:12px;
+  text-shadow:0 1px 4px #000,0 1px 10px #001428; pointer-events:none;
+}
+.helm-rose { display:flex; align-items:center; justify-content:center; gap:10px; color:var(--brass); }
+.helm-rose i { width:min(58px,4vw); height:6px; border-bottom:1px solid #e8c881ad;
+  background:repeating-linear-gradient(90deg,#f4d496ab 0 1px,transparent 1px 7px); }
+.helm-rose b { font:500 clamp(18px,1.62vw,27px)/1.25 "Segoe UI",sans-serif; letter-spacing:.09em; }
+#helm-clearance { letter-spacing:.06em; color:#c5e0f6; margin-bottom:3px; }
+#helm-nav { color:var(--signal); font-weight:600; }
+#helm-sight {
+  position:fixed; left:50%; top:46%; width:0; height:0; pointer-events:none; color:#f9fcff;
+  filter:drop-shadow(0 1px 2px #002544e6) drop-shadow(0 0 3px #08244185);
+}
+#helm-sight svg { position:absolute; width:clamp(140px,17vw,270px); transform:translate(-50%,-50%); stroke-width:1.4; }
+#helm-guide { position:absolute; width:18px; height:18px; left:-9px; top:-9px; border:2px solid var(--brass); }
+#helm-guide.aligned { border-color:#9cffec; }
+#app.earth-manual-flight #earth-helm-touch:not([hidden]) { display:none; }
+@media (max-width:1150px) {
+  #app.earth-manual-flight #expedition-strip.in-transit #route-commands button svg { display:none; }
+  #app.earth-manual-flight #route-console .route-caption { width:98px; }
+  #app.earth-manual-flight #route-console .route-caption b { font-size:12px; }
+  #app.earth-manual-flight #route-console .flight-dial { width:66px; }
+}
+@media (pointer:coarse), (max-width:850px) {
+  #app.earth-manual-flight.approaching #expedition-strip.in-transit {
+    padding:8px 9px max(10px,env(safe-area-inset-bottom)); min-height:0;
+    grid-template-columns:1fr 1fr; row-gap:7px;
+    background:linear-gradient(0deg,#04132afc,#061c39c9 67%,transparent);
+  }
+  #app.earth-manual-flight #route-console { justify-content:center; gap:0; }
+  #app.earth-manual-flight #route-console .route-caption { display:none; }
+  #app.earth-manual-flight #helm-vector { margin:0; font-size:11px; }
+  #app.earth-manual-flight .helm-rose i { width:24px; }
+  #app.earth-manual-flight #helm-clearance { margin:0; }
+  #app.earth-manual-flight #route-commands { grid-area:2/1/3/3; justify-content:center; }
+  #app.earth-manual-flight #earth-helm-touch:not([hidden]) {
+    position:static; display:grid; grid-area:3/1/4/3; grid-template-columns:repeat(4,1fr);
+    width:100%; gap:5px; margin:0;
+  }
+  #app.earth-manual-flight #expedition-strip.in-transit :is(#route-commands,#earth-helm-touch) button {
+    margin:0; min-width:0; min-height:40px; height:41px; padding:0 10px; font-size:12px; touch-action:none;
+  }
+  #app.earth-manual-flight #route-commands button { flex:1; }
+  #app.earth-manual-flight #helm-sight { top:41%; }
+}
+@media (max-height:545px) and (min-width:590px) {
+  #app.earth-manual-flight.approaching #expedition-strip.in-transit {
+    grid-template-columns:138px 1fr 1.7fr; padding:4px 10px; gap:4px;
+  }
+  #app.earth-manual-flight #route-commands { grid-area:1/3; }
+  #app.earth-manual-flight.approaching #expedition-strip.in-transit { background:linear-gradient(0deg,#04132a,#081b33ed 72%,#0f2743c9 88%,transparent); }
+  #app.earth-manual-flight.approaching #expedition-strip.in-transit #earth-helm-touch:not([hidden]) {
+    position:static; grid-area:2/1/3/4; grid-template-columns:repeat(8,1fr); }
+  #app.earth-manual-flight #expedition-strip.in-transit #route-commands button { padding:0 5px; }
+}

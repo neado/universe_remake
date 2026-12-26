@@ -8,55 +8,19 @@
  * - 球面与极光冰环同轴共面，共享 `uLight` 与 `uWeatherTime`，实现行星本影与环影双向精准投影
  */
 
-import { getSharedNoiseBytes } from '../../scene/celestial-primitives.js';
+import {
+  createSeededNoiseTexture,
+  createRingProfileTexture,
+  createSharedRingMesh,
+} from '../../scene/celestial-primitives.js';
+import { resolveStarSpectrumTint } from '../../scene/planetary-physics-model.js';
 
 const SYSTEM_ID = 'carina';
 const BODY_ID = 'carina-e';
 const ROUTE_ID = 'atlas-orbit:carina-e';
 const RING_INNER = 1.28;
 const RING_OUTER = 2.34;
-const DEPTH_LIMIT = 2.0;
-const RING_TEX_WIDTH = 2048;
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const ramp = (x, a, b) => {
-  const t = clamp((x - a) / (b - a), 0, 1);
-  return t * t * (3 - 2 * t);
-};
-const bell = (x) => Math.exp(-x * x);
-
-// 青蓝极光冰环光深剖面（1.28R–2.34R）
-function ringOpticalDepth(r) {
-  if (!(r >= RING_INNER && r <= RING_OUTER)) return 0;
-  const zone = (a, b, e) => ramp(r, a, a + e) * (1 - ramp(r, b - e, b));
-  const envelope = 0.24 * zone(1.28, 1.48, 0.03)
-    + 1.05 * zone(1.50, 1.88, 0.015)
-    + 0.62 * zone(1.94, 2.18, 0.014)
-    + 0.38 * bell((r - 2.275) / 0.018);
-  const gaps = (1 - 0.88 * bell((r - 1.665) / 0.012))
-    * (1 - 0.92 * bell((r - 1.910) / 0.016))
-    * (1 - 0.76 * bell((r - 2.072) / 0.009));
-  const ripple = 0.88 + 0.08 * Math.sin(145 * r) + 0.05 * Math.cos(410 * r);
-  return clamp(envelope * gaps * ripple, 0, DEPTH_LIMIT);
-}
-
-const getNoiseBytes = () => getSharedNoiseBytes(0x4b89e6);
-
-let cachedRingDepthBytes = null;
-function getRingDepthBytes() {
-  if (cachedRingDepthBytes) return cachedRingDepthBytes;
-  const bytes = new Uint8Array(RING_TEX_WIDTH * 4);
-  for (let i = 0; i < RING_TEX_WIDTH; i += 1) {
-    const r = RING_INNER + ((i + 0.5) / RING_TEX_WIDTH) * (RING_OUTER - RING_INNER);
-    const tau = ringOpticalDepth(r);
-    const v = Math.round(clamp((tau / DEPTH_LIMIT) * 255, 0, 255));
-    bytes[4 * i] = v;
-    bytes[4 * i + 1] = v;
-    bytes[4 * i + 2] = v;
-    bytes[4 * i + 3] = 255;
-  }
-  cachedRingDepthBytes = bytes;
-  return cachedRingDepthBytes;
-}
+const DEPTH_LIMIT = 2.6;
 
 /**
  * 判断当前 07/09 目标是否为船底座蓝巨星系深蓝冰巨星 Carina e（carina-e）。
@@ -152,6 +116,7 @@ const GLOBE_FRAGMENT_SHADER = /* glsl */ `
 uniform sampler2D uNoiseTex;
 uniform sampler2D uDepthTex;
 uniform float uWeatherTime;
+uniform vec3 uStarTint;
 
 varying vec3 vObjPos;
 varying vec3 vObjNormal;
@@ -247,7 +212,7 @@ void main() {
   float aurora = res.a;
 
   vec3 nightTint = srgbToLin(vec3(0.018, 0.038, 0.095));
-  vec3 bStarLight = srgbToLin(vec3(0.95, 1.04, 1.18));
+  vec3 bStarLight = srgbToLin(vec3(0.95, 1.04, 1.18)) * uStarTint;
   vec3 col = tint * (nightTint + bStarLight * diffuse * (0.14 + 0.86 * trans));
 
   // 极光自发光（青碧 + 淡紫红高层电离，暗侧格外鲜明）
@@ -264,130 +229,26 @@ void main() {
 }
 `;
 
-const RING_VERTEX_SHADER = /* glsl */ `
-uniform float uPlanetRadius;
-uniform vec3 uLight;
-varying vec3 vLocalUnitPos;
-varying vec3 vLocalEye;
-varying vec3 vLocalSun;
-
-void main() {
-  vLocalUnitPos = position / max(uPlanetRadius, 1e-5);
-
-  vec3 axisX = normalize(modelMatrix[0].xyz);
-  vec3 axisY = normalize(modelMatrix[1].xyz);
-  vec3 axisZ = normalize(modelMatrix[2].xyz);
-  float scale = length(modelMatrix[0].xyz);
-
-  vec3 centerWorld = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
-  vec3 eyeVec = cameraPosition - centerWorld;
-  vLocalEye = vec3(dot(eyeVec, axisX), dot(eyeVec, axisY), dot(eyeVec, axisZ)) / max(scale * uPlanetRadius, 1e-5);
-
-  float lLen = length(uLight);
-  vec3 lightW = lLen > 1e-6 ? uLight / lLen : normalize(vec3(-0.68, 0.48, 0.55));
-  vLocalSun = normalize(vec3(dot(lightW, axisX), dot(lightW, axisY), dot(lightW, axisZ)));
-
-  vec4 worldPos = modelMatrix * vec4(position, 1.0);
-  gl_Position = projectionMatrix * viewMatrix * worldPos;
-}
-`;
-
-const RING_FRAGMENT_SHADER = /* glsl */ `
-uniform sampler2D uNoiseTex;
-uniform sampler2D uDepthTex;
-uniform float uWeatherTime;
-
-varying vec3 vLocalUnitPos;
-varying vec3 vLocalEye;
-varying vec3 vLocalSun;
-
-${SHARED_GLSL}
-
-void main() {
-  vec3 p = vLocalUnitPos;
-  float r = length(p.xz);
-  float footprint = fwidth(r);
-  if (r < CE_INNER || r > CE_OUTER) discard;
-
-  float tau = sampleOpticalDepth(r);
-  float nearDetail = 1.0 + 0.055 * sin(250.0 * r) * (1.0 - smoothstep(0.004, 0.015, footprint));
-  tau *= nearDetail;
-
-  vec3 viewRay = normalize(vLocalEye - p);
-  vec3 sun = normalize(vLocalSun);
-
-  float viewCos = max(0.025, abs(viewRay.y));
-  float sunCos = max(0.05, abs(sun.y));
-  float alpha = 1.0 - exp(-tau / viewCos);
-  if (alpha < 0.007) discard;
-
-  // 行星本影投射
-  float tHit = -dot(p, sun);
-  float shadowDist = tHit > 0.0 ? length(p + tHit * sun) : 2.0;
-  float visible = smoothstep(0.986, 1.016, shadowDist);
-
-  float phase = 0.5 + 0.5 * dot(-viewRay, sun);
-  float opp = max(0.0, dot(viewRay, sun));
-  float reflected = 0.94 * spow(sunCos, 0.35) * (0.76 + 0.34 * opp);
-  float transmitted = 0.85 * spow(sunCos, 0.32) * exp(-0.72 * tau / max(0.09, sunCos));
-  float intensity = (viewRay.y * sun.y > 0.0) ? reflected : transmitted;
-  intensity += spow(phase, 14.0) * 1.24 * exp(-0.92 * tau);
-
-  // 青蓝极光冰环色带
-  vec3 deepIce = srgbToLin(vec3(0.32, 0.56, 0.88));
-  vec3 auroraCyan = srgbToLin(vec3(0.64, 0.92, 1.0));
-  vec3 ringTint = mix(deepIce, auroraCyan, smoothstep(0.08, 0.96, tau));
-
-  vec3 col = ringTint * (0.050 + intensity * visible) * (0.84 + 0.28 * smoothstep(0.0, 1.5, tau));
-  col += srgbToLin(vec3(0.015, 0.030, 0.062)) * (1.0 - visible);
-
-  gl_FragColor = vec4(max(col, vec3(0.0)), clamp(alpha, 0.0, 0.96));
-  #include <tonemapping_fragment>
-  #include <colorspace_fragment>
-}
-`;
-
-/** 创建 Carina e (carina-e) 原生 07/09 真身球体与青蓝极光冰环组 */
+/** 创建 Carina e (carina-e) 原生 07/09 真身球体与共享 2048 级青蓝极光冰环组 */
 export function createCarinaEOrbitGlobe(THREE, radius) {
   if (!THREE || !Number.isFinite(radius) || radius <= 0) {
     throw new RangeError(`createCarinaEOrbitGlobe: invalid radius ${radius}`);
   }
 
-  const noiseTex = new THREE.DataTexture(
-    getNoiseBytes().slice(),
-    256,
-    256,
-    THREE.RGBAFormat,
-  );
-  noiseTex.wrapS = THREE.RepeatWrapping;
-  noiseTex.wrapT = THREE.RepeatWrapping;
-  noiseTex.minFilter = THREE.LinearFilter;
-  noiseTex.magFilter = THREE.LinearFilter;
-  noiseTex.generateMipmaps = false;
-  noiseTex.needsUpdate = true;
-
-  const depthTex = new THREE.DataTexture(
-    getRingDepthBytes().slice(),
-    RING_TEX_WIDTH,
-    1,
-    THREE.RGBAFormat,
-  );
-  depthTex.wrapS = THREE.ClampToEdgeWrapping;
-  depthTex.wrapT = THREE.ClampToEdgeWrapping;
-  depthTex.minFilter = THREE.LinearFilter;
-  depthTex.magFilter = THREE.LinearFilter;
-  depthTex.generateMipmaps = false;
-  depthTex.needsUpdate = true;
+  const noiseTex = createSeededNoiseTexture(THREE, 0x4b89e6);
+  const depthTex = createRingProfileTexture(THREE, { seed: 0x4b89e6, density: 1.05 });
 
   const sharedLight = { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() };
   const sharedWeatherTime = { value: 0 };
 
+  const starTintHex = resolveStarSpectrumTint('B');
   const globeMat = new THREE.ShaderMaterial({
     uniforms: {
       uLight: sharedLight,
       uNoiseTex: { value: noiseTex },
       uDepthTex: { value: depthTex },
       uWeatherTime: sharedWeatherTime,
+      uStarTint: { value: new THREE.Color(starTintHex) },
     },
     vertexShader: GLOBE_VERTEX_SHADER,
     fragmentShader: GLOBE_FRAGMENT_SHADER,
@@ -401,30 +262,23 @@ export function createCarinaEOrbitGlobe(THREE, radius) {
   globe.userData = {
     carinaENativeOrbit: true,
     nativeTrueFormGlobe: true,
+    starSpectralClass: 'B',
+    starTint: starTintHex,
     skipBuiltinRings: true,
   };
 
-  const ringGeo = new THREE.RingGeometry(radius * RING_INNER, radius * RING_OUTER, 192, 4);
-  ringGeo.rotateX(-Math.PI * 0.5);
-  ringGeo.computeBoundingSphere();
-
-  const ringMat = new THREE.ShaderMaterial({
-    uniforms: {
-      uLight: sharedLight,
-      uNoiseTex: { value: noiseTex },
-      uDepthTex: { value: depthTex },
-      uWeatherTime: sharedWeatherTime,
-      uPlanetRadius: { value: radius },
-    },
-    vertexShader: RING_VERTEX_SHADER,
-    fragmentShader: RING_FRAGMENT_SHADER,
-    side: THREE.DoubleSide,
-    transparent: true,
-    depthWrite: false,
-    extensions: { derivatives: true },
+  const ringMesh = createSharedRingMesh(THREE, {
+    planetRadius: radius,
+    innerRatio: RING_INNER,
+    outerRatio: RING_OUTER,
+    colorHex: '#82d8f8',
+    coolHex: '#4a85d4',
+    density: 1.05,
+    seed: 0x4b89e6,
+    profileTex: depthTex,
+    light: sharedLight,
+    segments: 192,
   });
-
-  const ringMesh = new THREE.Mesh(ringGeo, ringMat);
   ringMesh.name = 'carina-e-native-rings';
   ringMesh.userData = {
     carinaENativeRing: true,
@@ -436,8 +290,8 @@ export function createCarinaEOrbitGlobe(THREE, radius) {
   globeMat.addEventListener('dispose', () => {
     if (disposed) return;
     disposed = true;
-    ringGeo.dispose();
-    ringMat.dispose();
+    ringMesh.geometry.dispose();
+    ringMesh.material.dispose();
     noiseTex.dispose();
     depthTex.dispose();
   });

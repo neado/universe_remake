@@ -3,6 +3,7 @@ import {exact as isMesaLights} from '../celestial-observers/bin-desert/model.js'
 import {exact as isRiftLake,TAG as RIFT_LAKE_TAG} from '../celestial-observers/dys-lava/model.js';
 import {exact as isCarinaWedge, TAG as CARINA_WEDGE_TAG} from '../celestial-observers/car-ice-moon/model.js';
 import {exact as isOlympusTerraces, TAG as OLYMPUS_TAG} from '../celestial-observers/imp-gas-moon/model.js';
+import { createFeatheredAtmosphereMesh } from '../scene/planetary-physics-engine.js';
 /**
  * Solar-Atlas Mathematical Celestial Phenomena & ELYSANTHEM Megastructure Polish for Explore Mode.
  * Pure procedural Three.js geometries & GLSL shaders (zero external textures).
@@ -448,113 +449,47 @@ export function attachExploreCelestialPhenomena(THREE, group, bodyMesh, spec, su
 
   // 4. Ice Giants -> 磁极极光已由 planetary-atmosphere.js 的真球面贴合偏心极光壳统一承担，不再重复挂载悬空平圆片 RingGeometry
 
-  // 5. Desert Canyon Worlds -> Solar-Atlas Rayleigh Twilight Redshift Atmosphere Shell (BackSide 柔边，零硬边塑料壳)
+  // 5. Desert Canyon Worlds -> 统一使用唯一 BackSide 物理羽化大气底座（createFeatheredAtmosphereMesh）
   if (pType === 'desert') {
-    const atmoGeo = new THREE.SphereGeometry(r * 1.062, 48, 32);
-    const atmoMat = new THREE.ShaderMaterial({
-      uniforms: {
-        uSunDir: { value: sunDir.clone() },
-        uColor: { value: new THREE.Color('#e28d56') },
-      },
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      side: THREE.BackSide,
-      vertexShader: `
-        varying vec3 vWorldN;
-        varying vec3 vWorldPos;
-        void main() {
-          vec4 wp = modelMatrix * vec4(position, 1.0);
-          vWorldPos = wp.xyz;
-          vWorldN = normalize(mat3(modelMatrix) * normal);
-          gl_Position = projectionMatrix * viewMatrix * wp;
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 uSunDir;
-        uniform vec3 uColor;
-        varying vec3 vWorldN;
-        varying vec3 vWorldPos;
-        void main() {
-          vec3 N = normalize(vWorldN);
-          vec3 V = normalize(cameraPosition - vWorldPos);
-          float vdn = clamp(abs(dot(N, V)), 0.0, 1.0);
-          float outerSoft = smoothstep(0.0, 0.24, vdn);
-          float rim = pow(1.0 - vdn, 3.2) * outerSoft;
-          float ndl = dot(N, normalize(uSunDir));
-          float dayMask = smoothstep(-0.18, 0.36, ndl);
-          float twilight = exp(-pow((ndl + 0.02) / 0.18, 2.0)) * 0.45;
-          vec3 col = mix(uColor, vec3(1.0, 0.48, 0.22), twilight * 0.65);
-          float alpha = clamp(rim * (0.015 + 0.56 * dayMask + 0.24 * twilight), 0.0, 0.52);
-          if (alpha < 0.003) discard;
-          gl_FragColor = vec4(col * alpha, alpha);
-          #include <tonemapping_fragment>
-          #include <colorspace_fragment>
-        }
-      `,
+    const atmoMesh = createFeatheredAtmosphereMesh(THREE, r, {
+      color: '#e28d56',
+      sunsetColor: '#ff7a38',
+      baseColor: spec.color,
+      starSpectralClass: spec.starSpectralClass,
+      intensity: 0.44,
+      thicknessRatio: 1.062,
+      sunDir,
+      name: 'explore-desert-atmosphere',
     });
-    const atmoMesh = new THREE.Mesh(atmoGeo, atmoMat);
-    atmoMesh.renderOrder = 3;
     group.add(atmoMesh);
-    disposables.push(atmoGeo, atmoMat);
+    disposables.push(atmoMesh.geometry, atmoMesh.material);
     updaters.push((_elapsed, nextSun) => {
-      if (nextSun) atmoMat.uniforms.uSunDir.value.copy(nextSun);
+      if (nextSun) {
+        atmoMesh.material.uniforms.uSunDir.value.copy(nextSun).normalize();
+        atmoMesh.material.uniforms.uLight.value.copy(nextSun).normalize();
+      }
     });
   }
 
-  // 6. Toxic Super-Greenhouse Worlds -> Titan-Style Photochemical Amber-Emerald Haze Shell (BackSide 物理散射外晕，彻底消除硬绿胶皮套)
+  // 6. Toxic Super-Greenhouse Worlds -> 统一使用唯一 BackSide 物理羽化大气底座（消除内联硬胶皮套）
   if (pType === 'toxic') {
-    const hazeGeo = new THREE.SphereGeometry(r * 1.078, 48, 32);
-    const hazeMat = new THREE.ShaderMaterial({
-      uniforms: {
-        uSunDir: { value: sunDir.clone() },
-        uTint: { value: new THREE.Color(spec.color || 0xc2a838) },
-      },
-      transparent: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      side: THREE.BackSide,
-      vertexShader: `
-        varying vec3 vWorldN;
-        varying vec3 vWorldPos;
-        void main() {
-          vec4 wp = modelMatrix * vec4(position, 1.0);
-          vWorldPos = wp.xyz;
-          vWorldN = normalize(mat3(modelMatrix) * normal);
-          gl_Position = projectionMatrix * viewMatrix * wp;
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 uSunDir;
-        uniform vec3 uTint;
-        varying vec3 vWorldN;
-        varying vec3 vWorldPos;
-        void main() {
-          vec3 N = normalize(vWorldN);
-          vec3 V = normalize(cameraPosition - vWorldPos);
-          float vdn = clamp(abs(dot(N, V)), 0.0, 1.0);
-          // 外缘 vdn -> 0 平滑归零，靠近星球本体内侧柔亮起雾，绝无硬卡纸外框
-          float outerSoft = smoothstep(0.0, 0.28, vdn);
-          float limb = pow(1.0 - vdn, 2.8) * outerSoft;
-          float innerMist = pow(vdn, 2.2) * 0.16;
-          float ndl = dot(N, normalize(uSunDir));
-          float day = smoothstep(-0.20, 0.38, ndl);
-          float twilight = smoothstep(-0.18, 0.05, ndl) * (1.0 - smoothstep(0.05, 0.28, ndl));
-          vec3 col = mix(uTint * 1.05, vec3(0.96, 0.78, 0.34), twilight * 0.55 + (1.0 - vdn) * 0.22);
-          float alpha = clamp((limb * 1.05 + innerMist) * (0.015 + 0.52 * day + 0.22 * twilight), 0.0, 0.58);
-          if (alpha < 0.003) discard;
-          gl_FragColor = vec4(col * alpha, alpha);
-          #include <tonemapping_fragment>
-          #include <colorspace_fragment>
-        }
-      `,
+    const hazeMesh = createFeatheredAtmosphereMesh(THREE, r, {
+      color: spec.color || '#c2a838',
+      sunsetColor: '#f5c757',
+      baseColor: spec.color,
+      starSpectralClass: spec.starSpectralClass,
+      intensity: 0.50,
+      thicknessRatio: 1.076,
+      sunDir,
+      name: 'explore-toxic-photochemical-haze',
     });
-    const hazeMesh = new THREE.Mesh(hazeGeo, hazeMat);
-    hazeMesh.renderOrder = 3;
     group.add(hazeMesh);
-    disposables.push(hazeGeo, hazeMat);
+    disposables.push(hazeMesh.geometry, hazeMesh.material);
     updaters.push((_elapsed, nextSun) => {
-      if (nextSun) hazeMat.uniforms.uSunDir.value.copy(nextSun);
+      if (nextSun) {
+        hazeMesh.material.uniforms.uSunDir.value.copy(nextSun).normalize();
+        hazeMesh.material.uniforms.uLight.value.copy(nextSun).normalize();
+      }
     });
   }
 

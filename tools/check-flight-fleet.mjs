@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import { Box3, Group, Quaternion, Vector3 } from 'three';
+import { SHIP_IDS } from '../src/data/ship-catalog.js';
+import { FLIGHT_SCENES } from '../src/data/flight-scenes.js';
+import { createFrostStarship } from '../src/scene/frost-starship.js';
+import { createCosmicCruiser } from '../src/scene/cosmic-cruiser.js';
+import { createEarthFreeFlight, stepEarthFreeFlight } from '../src/scene/earth-free-flight.js';
+import { createAtlasFreeFlight } from '../src/scene/atlas-free-flight.js';
+import { advanceApproach, ORBIT_LEVEL } from '../src/scene/planet-approach.js';
+import { chaseRange } from '../src/scene/entry-view.js';
+import { earthRevealHeight, EARTH_REVEAL_SECONDS } from '../src/scene/earth-moon-flight.js';
+
+const pilot=createFrostStarship();
+const cruiser=createCosmicCruiser(new Group());
+const results=[];
+for(const [i,id] of SHIP_IDS.entries()) {
+  pilot.userData.setVariant(id);
+  pilot.updateMatrixWorld(true);
+  const frame=pilot.userData.filigree;
+  const ribbons=pilot.getObjectByName('Starship_RibbonPivot');
+  const core=pilot.getObjectByName('FiligreeStarCore');
+  assert.equal(pilot.name,'FrostFiligreeStarship');
+  assert(frame && frame.visible && ribbons && ribbons.visible && core && core.visible);
+  assert.equal(pilot.userData.variant,id);
+  const {x:span}=new Box3().setFromObject(ribbons,true).getSize(new Vector3());
+  cruiser.setVariant(id);
+  cruiser.setManualPose(new Vector3(),new Quaternion(),1/60,.6,true);
+  const craft=cruiser.shipPivot;
+  assert.equal(craft.name,'FrostFiligreeStarship');
+  assert(craft.visible && craft.userData.variant===id && craft.userData.filigree.visible);
+  let frostRoots=0;
+  craft.traverse(node=>{if(node.name==='FrostFiligreeStarship') frostRoots++;});
+  assert.equal(frostRoots,1);
+  const source=createFrostStarship();
+  source.userData.setVariant(id);
+  source.userData.advance(.03,.7);
+  source.userData.inheritSpin(craft);
+  const srcCore=craft.getObjectByName('FiligreeStarCore'), dstCore=source.getObjectByName('FiligreeStarCore');
+  const srcRibbons=craft.getObjectByName('Starship_RibbonPivot'), dstRibbons=source.getObjectByName('Starship_RibbonPivot');
+  assert(dstRibbons.rotation.equals(srcRibbons.rotation));
+  assert(dstCore.rotation.equals(srcCore.rotation));
+  const fly=(height,input)=>{
+    const ship=createEarthFreeFlight({height});
+    for(let frame=0;frame<120;frame++) stepEarthFreeFlight(ship,1/60,{...input,ship:id});
+    return ship;
+  };
+  const flight=createAtlasFreeFlight();
+  flight.activate({position:new Vector3(0,0,100),targetPos:new Vector3(),scaleId:8});
+  flight.setKey('KeyE',true);
+  for(let frame=0;frame<30;frame++) flight.update(1/60,{shipId:id,bodies:[]});
+  assert(flight.state.position.x>0 && Math.abs(flight.state.position.y)<1e-5);
+  flight.clearInputs();
+  flight.setKey('KeyW',true);
+  for(let frame=0;frame<120;frame++) flight.update(1/60,{shipId:id,bodies:[]});
+  results.push({id,span,space:flight.state.speed,turn:fly(500,{forward:1,turn:1}).yaw,
+    cruise:-fly(397400,{forward:1}).vz,climb:fly(300,{climb:1}).vy,slide:fly(500,{strafe:1}).vx});
+}
+cruiser.setManualPose(new Vector3(),new Quaternion());
+assert(cruiser.shipPivot.userData.filigree.visible);
+const [balanced,fast,glider]=results;
+for(const key of ['cruise','turn','space']) assert(fast[key]>balanced[key] && balanced[key]>glider[key],key);
+for(const key of ['climb','slide']) assert(glider[key]>balanced[key] && balanced[key]>fast[key],key);
+assert.equal(new Set(results.map(r=>r.span)).size,3);
+assert.equal(new Set(FLIGHT_SCENES.map(s=>s.id)).size,FLIGHT_SCENES.length);
+assert(chaseRange(397400,25)>3*chaseRange(20,25));
+const route={world:'earth',direction:-1,hold:true,level:ORBIT_LEVEL,reveal:EARTH_REVEAL_SECONDS};
+advanceApproach(route,.2);
+assert.equal(route.reveal,EARTH_REVEAL_SECONDS);
+route.hold=false;
+let height=earthRevealHeight(route.reveal);
+while(route.reveal>0) {
+  advanceApproach(route,1/60);
+  const h=earthRevealHeight(route.reveal);
+  assert(h<=height && height/h<1.02 && route.level===ORBIT_LEVEL);
+  height=h;
+}
+assert.equal(height,400000);
+advanceApproach(route,.1);
+assert(route.level<ORBIT_LEVEL);
+console.log(JSON.stringify({status:'PASS',scenes:FLIGHT_SCENES.length,results}));

@@ -361,14 +361,13 @@ export function createSolarGalacticOrbitSystem(galaxyStructure, billboardGlow) {
 }
 
 /**
- * 探索模块全部 11 大特色星系在银河系（05 尺度）中的真实旋臂与差速轨道分布
+ * 太阳系与 11 个探索航点在银河系（05 尺度）中的示意位置与差速轨道。
  * 遵循银河系扁平旋转曲线 ω(R) = ω☉ · (R☉ / R)（内快外慢）+ 轻微偏心率 + 银道垂向波浪振荡。
  */
 export const MILKY_WAY_EXPLORE_SYSTEMS = [
   {
     id: 'sol',
-    exploreId: 'imperial-core',
-    name: '太阳系 · 帝国核心',
+    name: '太阳系',
     shortName: '太阳系',
     arm: '猎户臂内缘',
     rKpc: 8.15,
@@ -382,7 +381,15 @@ export const MILKY_WAY_EXPLORE_SYSTEMS = [
     trailColor: '#f7cf86',
     size: 0.68,
     kind: 'sol',
-    desc: '距银心 ~26,000 ly，携八大行星以 60.2° 黄道倾角螺旋绕银心公转，含 28,000 km 帝国巨环。',
+    desc: '距银心约 26,000 光年，太阳与八大行星一同绕银心公转。',
+  },
+  {
+    id: 'imperial-core', exploreId: 'imperial-core',
+    name: '帝国核心（虚构）', shortName: '帝国核心', arm: '猎户臂 · 虚构航点',
+    rKpc: 7.6, orbitR: 43.5, ecc: 0.024, startTheta: 0.42,
+    vertAmp: 1.8, vertFreq: 3.2, vertPhase: 0.3,
+    color: '#fff2dc', trailColor: '#e8c995', size: 0.78, kind: 'homeport',
+    desc: '虚构母港 · 28,000 km 帝国巨环与都市星。银河位置及轨道均为示意。',
   },
   {
     id: 'gargantua-bh',
@@ -578,11 +585,18 @@ export const MILKY_WAY_EXPLORE_SYSTEMS = [
 
 export const MILKY_WAY_EXPLORE_MAP = new Map(MILKY_WAY_EXPLORE_SYSTEMS.map((s) => [s.id, s]));
 
+export function evalSystemPos(spec, theta = spec.startTheta, out = new THREE.Vector3()) {
+  const r = spec.orbitR * (1 - spec.ecc * spec.ecc) / (1 + spec.ecc * Math.cos(theta - spec.startTheta));
+  const y = Math.sin(theta * spec.vertFreq + spec.vertPhase) * spec.vertAmp;
+  out.set(Math.cos(theta) * r, y, Math.sin(theta) * r);
+  return out;
+}
+
 /**
- * 在银河系（05 尺度）中创建其余 10 大探索星系的差速公转轨道与在轨天体奇观。
+ * 在银河系（05 尺度）中创建11 个探索星系的差速公转轨道与在轨天体奇观。
  * 与 createSolarGalacticOrbitSystem 共享银心坐标系（galaxyStructure 局部空间）。
  */
-export function createMilkyWayOrbitalSystems(parent, billboardGlow) {
+export function createMilkyWayOrbitalSystems(parent, billboardGlow, starSurface) {
   const root = new THREE.Group();
   root.name = 'MilkyWayExploreOrbitalSystems';
   parent.add(root);
@@ -597,12 +611,6 @@ export function createMilkyWayOrbitalSystems(parent, billboardGlow) {
   const byId = new Map();
   const _tmpPos = new THREE.Vector3();
 
-  function evalSystemPos(spec, theta, out) {
-    const r = spec.orbitR * (1 - spec.ecc * spec.ecc) / (1 + spec.ecc * Math.cos(theta - spec.startTheta));
-    const y = Math.sin(theta * spec.vertFreq + spec.vertPhase) * spec.vertAmp;
-    out.set(Math.cos(theta) * r, y, Math.sin(theta) * r);
-    return out;
-  }
 
   for (const spec of MILKY_WAY_EXPLORE_SYSTEMS) {
     if (spec.id === 'sol') continue; // 太阳由 createSolarGalacticOrbitSystem 负责
@@ -633,10 +641,9 @@ export function createMilkyWayOrbitalSystems(parent, billboardGlow) {
 
     // 3. 在轨天体微缩奇观模型
     const holder = new THREE.Group();
-    const core = new THREE.Mesh(
-      sphereGeo,
-      new THREE.MeshBasicMaterial({ color: spec.kind === 'blackhole' ? '#09060c' : spec.color }),
-    );
+    const core = starSurface && spec.kind !== 'blackhole'
+      ? starSurface(spec.color, 1, spec.kind === 'supergiant')
+      : new THREE.Mesh(sphereGeo, new THREE.MeshBasicMaterial({color:spec.kind==='blackhole' ? '#09060c' : spec.color}));
     core.scale.setScalar(spec.size);
     holder.add(core);
 
@@ -650,6 +657,13 @@ export function createMilkyWayOrbitalSystems(parent, billboardGlow) {
         new THREE.MeshBasicMaterial({ color: '#ffae66', transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }),
       );
       accentMesh.rotation.x = Math.PI * 0.42;
+      holder.add(accentMesh);
+    } else if (spec.kind === 'homeport') {
+      accentMesh = new THREE.Mesh(
+        new THREE.TorusGeometry(spec.size * 2.3, spec.size * .10, 8, 64),
+        new THREE.MeshBasicMaterial({ color: '#ffe3a6', blending: THREE.AdditiveBlending, depthWrite: false }),
+      );
+      accentMesh.rotation.x = Math.PI * .32;
       holder.add(accentMesh);
     } else if (spec.kind === 'dyson' || spec.kind === 'gate') {
       accentMesh = new THREE.Group();
@@ -685,6 +699,7 @@ export function createMilkyWayOrbitalSystems(parent, billboardGlow) {
       omega: REF_OMEGA * (REF_R / spec.orbitR),
       arcSpan: Math.min(1.05, Math.max(0.52, 0.78 * (REF_R / spec.orbitR))),
       holder,
+      clock:core.material.uniforms?.uTime,
       glow,
       accentMesh,
       orbitRing,
@@ -701,6 +716,7 @@ export function createMilkyWayOrbitalSystems(parent, billboardGlow) {
     simTime += dt;
     for (const entry of entries) {
       const { spec, omega, arcSpan, holder, orbitRing, trail, currentPos, accentMesh, glow } = entry;
+      if (entry.clock) entry.clock.value = simTime;
       const headTheta = spec.startTheta + simTime * omega;
       evalSystemPos(spec, headTheta, currentPos);
       holder.position.copy(currentPos);

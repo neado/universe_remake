@@ -356,6 +356,39 @@ export function createFiligreeStarCore({ flight = false } = {}) {
   innerHalo.name = 'FiligreeStar_InnerHalo';
   group.add(innerHalo);
 
+  // The tiny crystal has too little screen coverage at chase distance. A
+  // depth-tested diffraction halo keeps it legible through the moving cage.
+  const diffraction = new THREE.Mesh(new THREE.PlaneGeometry(2.32,2.32),
+    new THREE.ShaderMaterial({
+      uniforms:shellUniforms, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+      vertexShader:`
+        varying vec2 coord;
+        void main() {
+          coord = uv*2.-1.;
+          vec4 p = modelViewMatrix[3];
+          p.xy += position.xy*length(modelViewMatrix[0].xyz);
+          gl_Position = projectionMatrix*p;
+        }`,
+      fragmentShader:`
+        uniform float uThrust;
+        varying vec2 coord;
+        void main(){
+          vec2 q = abs(coord);
+          float r = length(q);
+          float lens = exp(-r*5.6);
+          float point = 1.-smoothstep(.025,.102+min(.14,fwidth(r)),r);
+          float streak = exp(-q.y*68.-q.x*3.5)+.55*exp(-q.x*88.-q.y*6.);
+          float light = (.58*lens+.64*point+.45*streak)*(1.-smoothstep(.64,1.,r));
+          vec3 col = mix(vec3(1.,.62,.21),vec3(.46,.84,1.),uThrust*.8);
+          gl_FragColor=vec4(mix(col,vec3(1.,.97,.91),point),light*(.66+uThrust*.34));
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`,
+    }));
+  diffraction.name = 'FiligreeStar_Diffraction';
+  diffraction.renderOrder = 3;
+  group.add(diffraction);
+
   group.userData.updateThrust = (thrustNorm = 0, tNow = 0) => {
     const t = THREE.MathUtils.clamp(thrustNorm, 0, 1);
     shellUniforms.uThrust.value = t;

@@ -88,8 +88,12 @@ function applyTerrain(material,layout,tex,water) {
         if(estateEdge<54.0){
           vec4 m=texture2D(uMarsEcoPlan,ecoXZ/108.0+0.5);
           float varGrain=0.78+0.27*tNoise(ecoXZ*.17+vec2(4.1,-2.3))+0.075*tNoise(ecoXZ*.43);
-          vec3 low=mix(vec3(.118,.201,.052),vec3(.244,.310,.092),smoothstep(44.0,54.,estateEdge))*varGrain;
-          diffuseColor.rgb=mix(diffuseColor.rgb,low,m.r*.93);
+          // The protective field is circular, the planting beds need not be.
+          float edgeNoise=tNoise(ecoXZ*.09+vec2(2.6,7.3));
+          float irrigated=1.-smoothstep(28.+12.*edgeNoise,53.8,estateEdge);
+          float density=mix(.28,.91,uMarsWaterPower)*irrigated;
+          vec3 low=mix(vec3(.13,.177,.061),vec3(.23,.244,.091),edgeNoise)*varGrain;
+          diffuseColor.rgb=mix(diffuseColor.rgb,low,m.r*density);
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.38,.369,.296)*(.88+.18*varGrain),m.g*.96);
           vec3 machineMat=vec3(.204,.222,.196)*(.92+.15*varGrain);
           float wheelAxis=15.1+7.2*sin(clamp((ecoXZ.y+37.0)/85.0,0.,1.)*3.14159265);

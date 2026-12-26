@@ -1,8 +1,9 @@
 import { SOLAR_BODIES } from '../world-data.js';
+import { FLIGHT_PRESETS } from './flight-presets.js';
 import { TRAPPIST_FICTION, TRAPPIST_HOST, TRAPPIST_PLANETS } from './trappist-observation.js';
 
 /**
- * 07 恒星系父节点下的 6 大特色星系分支目录。
+ * 07 恒星系分支目录，包括与深空探索共用的固定航点。
  * 全部基于 08 太阳系同级广域轨道与物理渲染标准定义，供 07 恒星系无缝切换。
  */
 export const STAR_SYSTEMS_CATALOG = Object.freeze([
@@ -650,6 +651,7 @@ export const STAR_SYSTEMS_CATALOG = Object.freeze([
     ]),
     summary: '远古双弧白玉星门圣殿 · 黄金比率谐振量子膜、水镜静止海与金环巨星',
   }),
+  ...FLIGHT_PRESETS,
 ]);
 
 export function getStarSystemPreset(id) {

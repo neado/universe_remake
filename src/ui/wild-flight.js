@@ -21,7 +21,7 @@ const { clamp } = MathUtils;
 export function installWildFlight({hud,renderer,audio,ledger,record,reduced,travel,leave}) {
   const el=selector=>hud.querySelector(selector);
   const btn=id=>el('[data-lc="'+id+'"]');
-  el('.lc-brand').insertAdjacentHTML('afterend','<button data-lc="fly" title="驾驶飞船探索五个航区 (6–0)">'+icon('ship')+'驾驶飞船</button>');
+  el('.lc-brand').insertAdjacentHTML('afterend','<button data-lc="fly" title="驾驶飞船探索五个航区 (6–0)">'+icon('ship')+'近域飞行</button>');
   hud.insertAdjacentHTML('beforeend',`
     <button class="wf-target" data-lc="intercept" title="单点领航"><i></i><span></span></button>
     <div class="wf-message" role="status" hidden></div>
@@ -104,7 +104,7 @@ export function installWildFlight({hud,renderer,audio,ledger,record,reduced,trav
   }
   function exit(){
     hud.classList.remove('wild','in-focus');
-    label(btn('fly'),'ship','驾驶飞船');
+    label(btn('fly'),'ship','近域飞行');
     btn('fly').title='驾驶飞船探索五个航区 (6–0)';
     thrust.hidden=true;
     guide.hidden=reward.hidden=false;

@@ -120,6 +120,26 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outl
 #app.clean-view .clean-view-toggle { top: max(18px, env(safe-area-inset-top)); left: max(18px, env(safe-area-inset-left)); opacity: .68; }
 #app.clean-view .clean-view-toggle:hover { opacity: 1; }
 .mission-panel { right: max(20px, env(safe-area-inset-right)); border-left-color: var(--amber); overflow-x: hidden; }
+.empire-core-loop {
+  position: absolute; z-index: 3; top: 86px; left: max(200px, calc(env(safe-area-inset-left) + 180px));
+  width: min(286px, calc(100vw - 250px)); padding: 14px;
+  border: 1px solid rgba(120, 228, 216, .24); border-left: 2px solid var(--cyan);
+  border-radius: 10px; background: linear-gradient(160deg, rgba(6, 18, 25, .92), rgba(5, 13, 19, .78));
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(190, 242, 238, .08);
+  backdrop-filter: blur(16px); color: var(--ink);
+}
+.empire-core-loop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.empire-core-loop-kicker { color: var(--quiet); font: 9px/1.3 var(--mono); letter-spacing: .12em; }
+.empire-core-loop-stage { margin-left: auto; color: var(--cyan); font: 650 10px/1.3 var(--mono); }
+.empire-core-minimize { min-height: 32px; padding: 0 8px; font-size: 12px; }
+.empire-core-loop h2 { margin: 0 0 7px; font-size: 15px; line-height: 1.3; }
+.empire-core-loop p { margin: 0 0 11px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.empire-core-loop-progress { height: 4px; margin: 0 0 11px; overflow: hidden; border-radius: 99px; background: rgba(255, 255, 255, .10); }
+.empire-core-loop-progress i { display: block; width: 0; height: 100%; transform-origin: left center; background: linear-gradient(90deg, var(--cyan), #b8fff4); box-shadow: 0 0 9px rgba(120, 228, 216, .55); transition: transform .35s ease; }
+.empire-core-loop .primary-action { min-height: 38px; }
+.empire-core-loop.is-scanning { border-left-color: var(--amber); }
+#app:is(.clean-view,.hud-hidden,.flight-mode,.surface-mode,.warp-cinema) .empire-core-loop,
+#empire-core-loop[hidden], #atlas-menu #empire-core-open[hidden] { display: none !important; }
 .gravity-panel { position: absolute; z-index: 2; top: 88px; right: max(20px, env(safe-area-inset-right)); width: min(300px, calc(50vw - 30px)); padding: 15px; border-left: 1px solid var(--cyan); background: linear-gradient(90deg,rgba(5,18,22,.86),rgba(5,18,22,.58)); backdrop-filter: blur(14px); }
 .gravity-panel small { color: var(--quiet); font: 9px/1.4 var(--mono); }
 .gravity-panel h2 { margin: 7px 0; font-size: 15px; }
@@ -505,7 +525,20 @@ button:active:not(:disabled) { filter: brightness(1.16); }
 
 /* Mobile solar layout: keep the top navigation stack distinct and move the
    catalog/mission cards to the lower margins so the selected planet stays clear. */
+@media (max-width: 900px) {
+  .empire-core-loop {
+    left: max(10px, env(safe-area-inset-left));
+    width: min(250px, calc(100vw - 20px));
+  }
+}
 @media (max-width: 700px) {
+  .empire-core-loop {
+    top: max(112px, calc(env(safe-area-inset-top) + 104px)); left: max(8px, env(safe-area-inset-left));
+    width: min(48vw, 190px); padding: 10px; max-height: 30vh; overflow-y: auto;
+  }
+  .empire-core-loop h2 { font-size: 12px; }
+  .empire-core-loop p { font-size: 10px; }
+  .empire-core-loop .primary-action { min-height: 34px; padding: 6px 8px; font-size: 10px; }
   #app.solar-mode .topbar { min-height: 108px; }
   #app.solar-mode .scale-ladder {
     --mobile-scale-top: max(120px, calc(env(safe-area-inset-top) + 108px));
@@ -2440,6 +2473,17 @@ body {
   font-size: var(--text-ui);
 }
 
+#atlas-system-locator {
+  flex: none;
+  max-width: 112px;
+  padding: 6px 4px;
+  color: #cedfde;
+  background: #07151ff0;
+  border: 1px solid var(--glass-border);
+  border-radius: 7px;
+  font: 12px var(--font);
+  cursor: pointer;
+}
 .scale-branches {
   display: flex;
   flex-direction: column;
@@ -2896,7 +2940,11 @@ a:focus-visible {
 #pose-view:focus-visible, #follow-view:focus-visible { outline:2px solid #ffe3a3; }
 @media(max-width:440px) {
   #pose-view, #follow-view { font-size:11px; max-width:114px; padding-inline:4px; }
-  #app.viewing-suit #expedition-strip { max-width:calc(100% - 20px); flex-wrap:wrap; }
+  #app.surface-mode:not(.approaching) #expedition-strip {
+    max-width:calc(100% - 20px); overflow-x:auto; scrollbar-width:none; touch-action:pan-x;
+  }
+  #app.surface-mode:not(.approaching) #expedition-strip > * { flex:none; }
+  #app.surface-mode:not(.approaching) #expedition-earth-helm { order:-1; }
 }
 #expedition-strip button:is(:hover,:focus-visible) { border-color: #9de5ef; color: white; }
 #expedition-strip button:disabled { cursor: default; opacity: .82; }
@@ -2932,6 +2980,26 @@ a:focus-visible {
 /* Reserve the speed and altitude rows even at rest so the controls never jump. */
 #app.earth-manual-flight .route-header { flex-direction: column; align-items: flex-start; }
 #app.earth-manual-flight #earth-helm-hint { display: none; }
+/* Flight readout hugs the edge of the viewport and leaves the sightline open. */
+.earth-flight-instruments {
+  position:absolute; left:16px; top:84px;
+  width:min(31vw,330px,38vh); min-width:238px; z-index:4; pointer-events:none;
+  color:#effcff; opacity:.9; filter:drop-shadow(0 1px 2px #061923cc);
+  padding:10px 12px 8px; border:1px solid #8dddec55; border-radius:12px;
+  background:linear-gradient(135deg,#061520d9,#0b2430b5 68%,#0b1824cc);
+  box-sizing:border-box;
+}
+.flight-instruments-head,.flight-instruments-sub,.flight-instruments-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.flight-instruments-head { font:700 11px/1.2 system-ui,sans-serif; letter-spacing:.18em; color:#bdf8f4; }
+.flight-instruments-head b { color:#ffdc8a; font-size:10px; letter-spacing:.12em; }
+.flight-instruments-sub { margin-top:4px; color:#a3bfca; font:600 9px/1.25 system-ui,sans-serif; letter-spacing:.08em; }
+.flight-instruments-sub i { min-width:35px; color:#fff1ac; font-style:normal; text-align:right; letter-spacing:.12em; }
+.earth-flight-instruments svg { display:block; margin-top:2px; }
+.flight-instruments-meta { color:#83aab8; font:600 9px/1.25 system-ui,sans-serif; letter-spacing:.08em; }
+.flight-instruments-meta b { color:#f5fbfa; font-variant-numeric:tabular-nums; }
+@media(max-width:700px) {
+  .earth-flight-instruments { left:9px; top:126px; width:min(86vw,310px); min-width:0; padding:8px 10px 7px; }
+}
 @media (any-pointer: coarse) {
   #app.earth-manual-flight #expedition-approach.mars-route { width: min(262px, calc(100vw - 32px)); }
   #app.earth-manual-flight #earth-helm-touch button { flex: 1 0 auto; min-height: 40px; padding-inline: 7px; }
@@ -4405,4 +4473,89 @@ a:focus-visible {
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 220px;
+}
+
+/* Keep flight controls at the edge. Only the requested details open
+   above the rail. The mission card in the other modes stays independent. */
+#app.flight-mode {
+  --orbit-inset: max(16px, env(safe-area-inset-bottom));
+  --orbit-edge: max(16px, env(safe-area-inset-right));
+}
+#app.flight-mode :is(#mission-panel.collapsed,.controls-hint,.celestial-tag.tag-wonder),
+#app:is(.hud-hidden,.orbit-film,.warp-cinema,:not(.flight-mode)) #orbit-tools,
+#orbit-tools [hidden], #orbit-tools[hidden] { display:none !important; }
+#orbit-tools {
+  display:flex; align-items:center; gap:3px; padding:4px;
+  position:fixed; bottom:var(--orbit-inset); right:var(--orbit-edge);
+  z-index:26; pointer-events:auto;
+  border:1px solid #badeff35; border-radius:13px;
+  background:#06101dcb; backdrop-filter:blur(14px);
+  box-shadow:0 3px 16px #02071230;
+}
+#orbit-tools :is(#orbit-bands,#orbit-wonder-hud) {
+  position:relative; inset:auto; display:flex; gap:2px; align-items:center;
+  width:auto; flex-wrap:nowrap; justify-content:flex-start;
+  transform:none; padding:0; border:0; background:none; box-shadow:none; backdrop-filter:none;
+}
+#orbit-tools button {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  white-space:nowrap; padding:0 9px; height:32px; min-height:32px; min-width:32px;
+  border:0; border-radius:9px; background:transparent; color:#c3d3e4;
+  font-family:inherit; font-size:12px; font-weight:550; line-height:1.2;
+}
+#orbit-tools button:hover, #orbit-tools button:focus-visible { background:#b2d7ff27; color:white; }
+#orbit-tools button:is([aria-pressed=true],[aria-expanded=true]) { color:#a8f8eb; background:#2c807a63; }
+#orbit-tools :is(#orbit-details,#orbit-wonder-snap-btn) { padding:0; width:32px; }
+#orbit-tools #orbit-wonder-scan-btn { color:#f1d59e; }
+#orbit-tools #orbit-wonder-scan-btn kbd { padding:0; border:0; background:none; font-size:11px; }
+#orbit-tools .orbit-wonder-info, #orbit-tools .orbit-wonder-progress { display:none; }
+#orbit-tools .is-scanning .orbit-wonder-progress {
+  display:block; position:absolute; left:5px; right:37px; bottom:1px; width:auto; height:2px;
+}
+#orbit-tools.show-details .orbit-wonder-info {
+  position:absolute; right:0; bottom:44px; display:grid; gap:4px;
+  padding:10px 13px; border-radius:12px; width:min(240px,80vw);
+  background:#06101dee; border:1px solid #c9e5ff2a;
+}
+#orbit-tools.show-details .orbit-wonder-info strong { max-width:none; white-space:normal; font-size:13px; }
+/* Keep the observing filters reachable without a permanent caption
+   crossing the planet. The info switch reveals the observing notes. */
+#app.flight-mode:has(#orbit-tools:not(.show-details)) .orbit-nebula-controls:is([data-earth-observation],[data-ice-observation]) {
+  width:auto; max-width:calc(100vw - 22px); padding:3px; border-radius:14px;
+  left:auto; right:var(--orbit-edge); transform:none; box-shadow:0 4px 12px #01060c38;
+}
+#app.flight-mode:has(#orbit-tools:not(.show-details)) :is([data-earth-observation],[data-ice-observation]) [role=status] {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+}
+@media (pointer:fine) {
+  #app.flight-mode :is([data-earth-observation],[data-ice-observation]) .orbit-nebula-bands button { min-height:32px; }
+}
+@media (min-width:701px) and (max-width:820px) {
+  #app.flight-mode:not(.approaching) #expedition-strip { left:70px; top:78px; }
+}
+@media (max-width:700px) {
+  #app.approaching:not(.earth-manual-flight) #expedition-strip {
+    box-sizing:border-box; width:min(360px,calc(100vw - 20px)); flex-wrap:wrap; justify-content:center;
+  }
+  #app.approaching #expedition-approach { box-sizing:border-box; max-width:100%; }
+  #app.approaching .route-header { flex-wrap:wrap; }
+}
+#app.flight-mode #mission-panel:not(.collapsed) {
+  top:auto !important; right:var(--orbit-edge) !important;
+  bottom:calc(var(--orbit-inset) + 52px) !important;
+  max-height:min(34dvh,210px) !important; overflow-y:auto;
+  width:min(268px,90vw) !important; max-width:90vw !important;
+  padding:12px 14px; border-radius:13px;
+}
+#app.flight-mode:has(#orbit-wonder-hud:not([hidden])) #mission-panel:not(.collapsed) {
+  bottom:calc(var(--orbit-inset) + 142px) !important;
+}
+@media (max-width:700px), (pointer:coarse) and (max-height:520px) {
+  #app.flight-mode { --orbit-edge:max(8px,env(safe-area-inset-right)); --orbit-inset:calc(114px + env(safe-area-inset-bottom)); }
+  #orbit-tools button { height:42px; min-width:41px; padding-inline:7px; }
+  #orbit-tools.show-details .orbit-wonder-info { bottom:53px; }
+}
+@media(max-width:410px) {
+  #orbit-tools button { padding-inline:5px; }
+  #orbit-tools:has(#orbit-mercury-sander-slot:not([hidden])) button { min-width:30px; padding-inline:3px; }
 }

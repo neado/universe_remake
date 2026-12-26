@@ -1,5 +1,5 @@
 /**
- * 程序化顶级造物与宇宙奇观清单（零外部 GLB 依赖，全部实时生成）
+ * 程序化顶级造物与宇宙奇观清单（零外部 GLB 依赖，全部复用主引擎实时生成）
  */
 export const GALLERY_ARTIFACTS = [
   {
@@ -10,7 +10,7 @@ export const GALLERY_ARTIFACTS = [
     source: 'src/scene/frost-starship.js',
     bloom: true,
     camScale: 1.28,
-    load: async (THREE) => {
+    load: async () => {
       const { createFrostStarship } = await import('../scene/frost-starship.js');
       const ship = createFrostStarship();
       if (ship.userData?.keyStar?.set) {
@@ -125,9 +125,9 @@ export const GALLERY_ARTIFACTS = [
   },
   {
     id: 'relativistic-black-hole',
-    title: '克尔相对论黑洞',
-    tag: '致密奇观 · 引力透镜',
-    desc: '示意性引力透镜视界与多普勒发光吸积盘，展现黑洞周围扭曲星光。',
+    title: '克尔相对论黑洞 · 卡冈图雅',
+    tag: '极端奇观 · 引力透镜',
+    desc: '示意性引力透镜视界、锐利光子环与多普勒红蓝移吸积盘，展现黑洞周围扭曲星光。',
     source: 'src/scene/black-hole.js',
     bloom: true,
     camScale: 1.15,
@@ -139,7 +139,117 @@ export const GALLERY_ARTIFACTS = [
         object: obj,
         update(dt, elapsed) {
           if (typeof bh?.update === 'function') bh.update(elapsed, dt);
+          else if (bh?.clockUniform) bh.clockUniform.value = elapsed;
           else if (bh?.uniforms?.seconds) bh.uniforms.seconds.value = elapsed;
+        },
+      };
+    },
+  },
+  {
+    id: 'vela-pulsar-wonder',
+    title: '船帆座毫秒脉冲星',
+    tag: '极端奇观 · 相对论喷流',
+    desc: '直接复用主图谱极端奇观（createExtremeStarPhenomenon("pulsar")），呈现高速旋转中子星、双极相对论蓝白喷流与赤道磁层电离盘。',
+    source: 'src/scene/extreme-wonders.js',
+    bloom: true,
+    camScale: 1.25,
+    load: async () => {
+      const { createExtremeStarPhenomenon } = await import('../scene/extreme-wonders.js');
+      const fx = createExtremeStarPhenomenon('pulsar', 4.5);
+      return {
+        object: fx.group,
+        update(dt, elapsed) {
+          fx.update(elapsed, dt);
+        },
+      };
+    },
+  },
+  {
+    id: 'cygnus-binary-wonder',
+    title: '天鹅座密近吸积双星',
+    tag: '极端奇观 · 洛希瓣吸积桥',
+    desc: '复用主图谱双星吸积奇观（binary-accretion）：沸腾红巨星、炽热蓝巨星、洛希瓣物质流桥与吸积盘撞击热点。',
+    source: 'src/scene/extreme-wonders.js',
+    bloom: true,
+    camScale: 1.32,
+    load: async () => {
+      const { createExtremeStarPhenomenon } = await import('../scene/extreme-wonders.js');
+      const fx = createExtremeStarPhenomenon('binary-accretion', 4.5);
+      return {
+        object: fx.group,
+        update(dt, elapsed) {
+          fx.update(elapsed, dt);
+        },
+      };
+    },
+  },
+  {
+    id: 'dyson-horizon-wonder',
+    title: '卡尔达肖夫 II 戴森双弧巨阵',
+    tag: '极端奇观 · 恒星采集巨构',
+    desc: '复用主图谱戴森阵列（dyson-array）：四层错落珠白双弧采集翼环绕沸腾对流恒星光球，呈现 II 型文明恒星能源工程。',
+    source: 'src/scene/extreme-wonders.js',
+    bloom: true,
+    camScale: 1.22,
+    load: async () => {
+      const { createExtremeStarPhenomenon } = await import('../scene/extreme-wonders.js');
+      const fx = createExtremeStarPhenomenon('dyson-array', 4.5);
+      return {
+        object: fx.group,
+        update(dt, elapsed) {
+          fx.update(elapsed, dt);
+        },
+      };
+    },
+  },
+  {
+    id: 'crab-nebula-wonder',
+    title: '蟹状星云 M1 超新星丝状遗迹',
+    tag: '极端奇观 · 多波段深潜',
+    desc: '复用主图谱 M1 超新星辐射场（supernova-nebula），支持在光学丝状、近红外、射电同步辐射与钱德拉 X 射线四波段间实时切换。',
+    source: 'src/scene/extreme-wonders.js',
+    bloom: true,
+    camScale: 1.22,
+    load: async () => {
+      const { createExtremeStarPhenomenon } = await import('../scene/extreme-wonders.js');
+      const fx = createExtremeStarPhenomenon('supernova-nebula', 4.5);
+      fx.group.userData.galleryModes = {
+        label: '观测波段',
+        options: [
+          { id: '0', label: '多波段合成' },
+          { id: '1', label: '可见光 Hα 丝状' },
+          { id: '2', label: '红外尘壳' },
+          { id: '3', label: 'X 射线脉冲星风' },
+        ],
+        current: '0',
+        set(id) {
+          fx.setBand?.(Number(id));
+          this.current = id;
+        },
+      };
+      return {
+        object: fx.group,
+        update(dt, elapsed) {
+          fx.update(elapsed, dt);
+        },
+      };
+    },
+  },
+  {
+    id: 'ancient-stargate-portal',
+    title: '苍穹白玉星门圣殿',
+    tag: '极端奇观 · 量子跃迁门',
+    desc: '复用主图谱与深空探索同源星门奇观（ancient-stargate），白玉双环浮雕包裹清透旋转量子跃迁能量膜。',
+    source: 'src/scene/extreme-wonders.js',
+    bloom: true,
+    camScale: 1.32,
+    load: async () => {
+      const { createExtremeStarPhenomenon } = await import('../scene/extreme-wonders.js');
+      const fx = createExtremeStarPhenomenon('ancient-stargate', 4.5);
+      return {
+        object: fx.group,
+        update(dt, elapsed) {
+          fx.update(elapsed, dt);
         },
       };
     },

@@ -94,25 +94,51 @@ void main(){
   float wisps=smoothstep(.03,.30,abs(jet+.10*veil.x));
   float wide=.53-.345*tongue+.17*branch-.14*under+.15*bar+.18*north+.19*coarse+.25*jet;
   float fine=.28*branch+.25*overhang-.20*under-.05+fibre*(.93+.68*branch)+.39*jet+.14*wisps;
-  float shade=clamp(wide+.50*fine+.08*wisps,0.,1.);
-  vec3 c=mix(vec3(.047,.032,.042),vec3(.29,.142,.043),smoothstep(.02,.47,shade));
-  c=mix(c,vec3(.54,.332,.103),smoothstep(.39,.69,shade));
-  c=mix(c,vec3(.77,.654,.43),smoothstep(.62,1.,shade));
-  // This is a synthetic contrast experiment, NOT a radiative transfer
-  // inversion. Keep the transfer, light and camera identical in both views.
+  // NASA 拂晓号 Akatsuki 巨型行星“Y”字暗紫外吸收波（强化正视黄金昼面弧形对比度！）+ 万公里弓形重力驻波 + 双极云领
+  float yFork=exp(-pow((abs(adv.y)-0.13-0.56*smoothstep(-0.58,0.62,adv.x))/0.135,2.0))*smoothstep(-0.74,0.52,adv.x);
+  float yStem=exp(-pow(adv.y/0.145,2.0))*(1.-smoothstep(-0.16,0.34,adv.x));
+  float yAbsorb=clamp((yFork*0.98+yStem*0.90)*(0.68+0.32*smoothstep(-0.25,0.35,coarse)),0.,1.);
+  // 拂晓号 10,000 km 级横跨半球的超级弓形大气驻波（Giant Stationary Bow Wave）+ 细腻平行重力波涟漪
+  float bowArch=adv.x+0.12-0.46*adv.y*adv.y;
+  float giantBow=exp(-pow(bowArch/0.072,2.0))*exp(-pow(adv.y/0.78,2.0));
+  float bowRipples=sin(bowArch*56.0+slow.x*4.5)*exp(-pow(bowArch/0.26,2.0))*exp(-pow(adv.y/0.72,2.0))*0.078;
+  // 极区双极高速亮云领（Polar Collar）与深暗极涡
+  float polarCollar=exp(-pow((abs(p.y)-0.78)/0.075,2.0))*(0.68+0.32*smoothstep(-0.2,0.3,jet));
+  float polarCap=smoothstep(0.84,0.98,abs(p.y));
+
+  float smoothCloud=clamp(0.56+(wide-0.50)*0.66+fine*0.42+wisps*0.20-yAbsorb*0.62+giantBow*0.36+bowRipples*1.25+polarCollar*0.26-polarCap*0.30,0.,1.);
+  // 极具纵深层次的卡西尼土卫六 × 金星紫外焦糖蜜糖琥珀色板（深邃焦糖紫褐 Y-波槽 <-> 璀璨蜜糖金云流 <-> 奶白高空卷云峰）
+  vec3 c=mix(vec3(.13,.06,.025),vec3(.52,.28,.09),smoothstep(.04,.46,smoothCloud));
+  c=mix(c,vec3(.88,.63,.24),smoothstep(.38,.78,smoothCloud));
+  c=mix(c,vec3(.98,.91,.68),smoothstep(.70,1.0,smoothCloud+0.12*wisps+0.10*giantBow));
+  // 强化巨型 Y-吸收波的暗焦糖—紫褐光化学色差，一眼分辨与旧版代差！
+  c=mix(c,vec3(.22,.10,.085),yAbsorb*0.58);
+  c*=.88+.22*smoothstep(-.22,.28,fibre+wisps*.40+giantBow*.30);
   if(uAmberBand>.5){
     float response=uAmberBand<1.5?wide+.17*fine:.50+.38*(wide-.50)+1.14*fine;
     c=vec3(clamp(response,.043,.96));
   }
-  float phase=smoothstep(-.11,.115,p.z);
-  float twilight=pow(max(.001,(p.z+.11)/1.11),.49)*phase;
-  float falloff=.42+.58*sqrt(cosView);
-  vec3 mist=uAmberBand<.5?vec3(.94,.78,.49):vec3(.82);
-  c=mix(c,mist, .23*pow(1.-cosView,2.5));
-  c*=twilight*falloff*1.15;
-  c+=mist*.017*phase*pow(1.-cosView,5.);
-  c+=vec3(.002,.0025,.004)*(1.-phase);
-  gl_FragColor=vec4(c,1.);
+  float phase=smoothstep(-.16,.14,p.z);
+  float twilight=pow(max(.001,(p.z+.16)/1.16),.56)*phase;
+  float falloff=.54+.46*sqrt(cosView);
+  // 卡西尼号土卫六巅峰级冷暖双层大气奇观：温润金琥珀主云盖外缘浮起一圈晶莹空灵的冷冰蓝光化学独立薄霾（Detached Blue Haze）！
+  float limb=pow(1.-cosView,2.4);
+  float detachedHaze=pow(1.-cosView,3.4);
+  vec3 warmMist=uAmberBand<.5?vec3(.96,.76,.44):vec3(.82);
+  vec3 blueDetached=uAmberBand<.5?vec3(.34,.68,.98):vec3(.82);
+  c=mix(c,warmMist,.16*limb+.015);
+  c*=twilight*falloff*1.20;
+  // 外缘独立冷蓝光化学散射光环（昼面边缘呈晶莹天蓝、晨昏过渡带泛青紫、夜缘微光流淌！）
+  float twilightBand=exp(-pow((p.z+0.02)/0.22,2.0));
+  c+=mix(warmMist*0.24,blueDetached*0.66,smoothstep(0.12,0.85,detachedHaze+0.35*twilightBand))*phase*detachedHaze*0.86;
+  c+=blueDetached*0.20*twilightBand*pow(1.-cosView,2.2);
+  // 克制深邃的夜面云隙深层高压热辐射微辉（金星 2.3um 穿透云缝感，微暗琥珀红脉动，不刺眼成亮带）
+  float cloudGap=smoothstep(0.30,0.82,0.58-smoothCloud+0.20*yAbsorb+0.24*abs(fibre));
+  float nightVis=1.-smoothstep(-0.26,0.06,p.z);
+  vec3 deepThermal=mix(vec3(.42,.07,.01),vec3(.78,.24,.035),smoothstep(0.35,0.92,cloudGap));
+  c+=deepThermal*pow(cloudGap,1.75)*nightVis*(0.35+0.65*cosView)*0.26;
+  c+=vec3(.012,.024,.046)*(1.-phase)*(.25+.75*limb);
+  gl_FragColor=vec4(max(c,vec3(0.)),1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;

@@ -9,6 +9,8 @@
  * - 球面与环面严格共面，并共享同一局部坐标系实现精准双向环影投射
  */
 
+import { createSeededNoiseTexture } from '../../scene/celestial-primitives.js';
+
 const SYSTEM_ID = 'sirius';
 const BODY_ID = 'sirius-3';
 const ROUTE_ID = 'atlas-orbit:sirius-3';
@@ -22,25 +24,6 @@ function createRng(seed = 94727) {
     s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
     return s / 4294967296;
   };
-}
-
-let cachedNoiseData = null;
-function getNoiseLatticeBytes() {
-  if (cachedNoiseData) return cachedNoiseData;
-  const image = new Uint8Array(256 * 256 * 4);
-  const rand = createRng(94727);
-  for (let i = 0; i < image.length; i += 4) {
-    image[i] = Math.floor(rand() * 256);
-    image[i + 2] = Math.floor(rand() * 256);
-    image[i + 3] = 255;
-  }
-  for (let i = 0; i < 65536; i += 1) {
-    const x = (i + 37) & 255;
-    const y = ((i >> 8) + 17) & 255;
-    image[4 * i + 1] = image[4 * (x + 256 * y)];
-  }
-  cachedNoiseData = image;
-  return cachedNoiseData;
 }
 
 let cachedRingProfile = null;
@@ -405,13 +388,7 @@ export function createSirius3OrbitGlobe(THREE, radius) {
     throw new RangeError('Sirius III globe requires THREE and a positive finite radius');
   }
 
-  const grainTex = new THREE.DataTexture(getNoiseLatticeBytes().slice(), 256, 256, THREE.RGBAFormat);
-  grainTex.wrapS = THREE.RepeatWrapping;
-  grainTex.wrapT = THREE.RepeatWrapping;
-  grainTex.magFilter = THREE.LinearFilter;
-  grainTex.minFilter = THREE.LinearFilter;
-  grainTex.generateMipmaps = false;
-  grainTex.needsUpdate = true;
+  const grainTex = createSeededNoiseTexture(THREE, 94727);
 
   const ringProfileTex = new THREE.DataTexture(
     getRingProfileBytes().slice(),

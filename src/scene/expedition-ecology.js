@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { addAlpineFlora } from './earth-alpine-flora.js';
 
 const TAU = Math.PI * 2;
 const UP = new THREE.Vector3(0, 1, 0);
@@ -94,12 +95,12 @@ function ribbon(batch, x, y, z, angle, length, width, bend, base, tip, flex) {
   }
 }
 
-function wildflower(batch, x, y, z, yaw, height, stem, petal, gold) {
+function wildflower(batch, x, y, z, yaw, height, stem, petal, gold, scale=1) {
   ribbon(batch, x, y, z, yaw, height, 0.007, 0.07, stem, stem, height * 0.32);
   const baseY = y + height * (1 - 0.07 * 0.32);
   const cx = x + Math.cos(yaw) * 0.07, cz = z + Math.sin(yaw) * 0.07;
   const flex = height * 0.32;
-  const radius = 0.048 + height * 0.074;
+  const radius = (0.048 + height * 0.074)*scale;
   const darker = petal.clone().multiplyScalar(0.60);
   const core = batch.vertex(cx, baseY + 0.014, cz, gold, flex);
   const roots = [];
@@ -319,12 +320,16 @@ function addScree(group, random, ground, clear, detail) {
 }
 
 /** Near and middle distance ecological dressing, deterministic per seed. */
-export function createExpeditionEcology(seed, biome, terrainHeight, markers = []) {
+export function createExpeditionEcology(seed, biome, terrainHeight, markers = [], { suppressEarthFlora = false } = {}) {
   const group = new THREE.Group();
   group.name = 'expedition-ecology';
   group.userData.update = () => {};
   const flora = biome?.floraStyle ?? 'xeno';
   if (biome?.airless || !['lush', 'xeno', 'martian-canyon'].includes(flora)) return group;
+  // Earth uses the composed future courtyard for its foreground garden. The
+  // older procedural flower beds and groves remain available to other biomes,
+  // while this branch keeps the landing view clean and deliberately framed.
+  if (suppressEarthFlora && biome?.name === 'earth-alpine') return group;
 
   const random = seededRandom(seed + ':ecology');
   const ground = (x, z) => terrainHeight(x, z, seed);
@@ -341,7 +346,25 @@ export function createExpeditionEcology(seed, biome, terrainHeight, markers = []
   const wind = { value: new THREE.Vector2() };
   const detail = [];
   if (flora === 'martian-canyon') addScree(group, random, (x, z) => surfaceHeight(ground, x, z), clear, detail);
-  else {
+  else if (biome.name==='earth-alpine') {
+    // Thousands of tufts share the same grid triangles. Cache their vertices
+    // for this construction only, without affecting other surfaces or seeds.
+    const samples=new Map();
+    const atVertex=(x,z)=>{
+      const key=Math.round(x*1000)*1000000+Math.round(z*1000);
+      if(!samples.has(key)) samples.set(key,ground(x,z));
+      return samples.get(key);
+    };
+    addAlpineFlora(group, random, (x,z)=>{
+      const span=Math.max(Math.abs(x),Math.abs(z));
+      const step=span<60?.5:span<100?2:4;
+      const a=Math.floor(x/step)*step,b=Math.floor(z/step)*step;
+      const u=(x-a)/step,v=(z-b)/step;
+      const left=atVertex(a,b+step),right=atVertex(a+step,b);
+      return u+v<1 ? atVertex(a,b)*(1-u-v)+right*u+left*v
+        : atVertex(a+step,b+step)*(u+v-1)+right*(1-v)+left*(1-u);
+    },wind,detail,plantBatch,wildflower);
+  } else {
     addMeadow(group, random, ground, clear, wind, flora === 'xeno', detail);
     addGrove(group, random, ground, clear, wind, flora === 'xeno', detail);
   }

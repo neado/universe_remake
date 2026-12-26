@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { ID, PARENT, HELIOS_M2_PRESETS } from './model.js';
 import { HELIOS_M2_TERRAIN } from './terrain.js';
+import { ARTISAN_DETAIL_GLSL } from '../../scene/celestial-primitives.js';
 
 const geo=HELIOS_M2_TERRAIN.split('vec3 hmShade(')[0];
 const vectors=`
@@ -20,9 +21,28 @@ void main(){
 const fs=`${vectors}
 uniform int uM2Mode;
 ${HELIOS_M2_TERRAIN}
+${ARTISAN_DETAIL_GLSL}
 void main(){
-  vec3 c=hmShade(normalize(hmLocal),normalize(hmLight),normalize(hmEye),uM2Mode);
-  gl_FragColor=vec4(c,1.);
+  vec3 p=normalize(hmLocal), L=normalize(hmLight), V=normalize(hmEye);
+  vec3 baseCol=hmShade(p,L,V,uM2Mode);
+  // 叠加无锯齿 3D 连续域扭曲微法线、冰岩矿脉层次与双色散射（保留全部 hmShade 观测模式）
+  vec3 t1=normalize(cross(abs(p.y)<.94?vec3(0.,1.,0.):vec3(1.,0.,0.),p)), t2=cross(p,t1);
+  vec3 mGrad=artMicroGrad(p,t1,t2);
+  vec3 nDet=normalize(p-mGrad*.72);
+  float fold=artStone(p*6.8+artWarp(p)*1.8);
+  float grit=artN3(p*78.)-.5, micro=artN3(p*192.)-.5;
+  float mu=dot(p,L), day=smoothstep(-.10,.16,mu);
+  float reliefShade=mix(1.,.55+1.05*max(0.,dot(nDet,L))/max(.18,max(0.,mu)+.18),.48*day);
+  vec3 tint=mix(vec3(.78,.88,.98),vec3(1.06,.92,.82),smoothstep(.35,.78,fold));
+  vec3 c=baseCol*tint*reliefShade*(.90+.20*grit+.10*micro);
+  vec3 H=normalize(L+V);
+  float glint=pow(max(0.,dot(nDet,H)),32.)*smoothstep(.25,.82,fold)*day*.38;
+  float viewZ=clamp(dot(p,V),0.,1.);
+  float rim=pow(1.-viewZ,3.1);
+  c+=vec3(.76,.90,1.0)*glint;
+  c+=vec3(.36,.68,.96)*rim*(.04+.38*smoothstep(-.22,.46,mu));
+  c+=vec3(.92,.64,.34)*rim*(.02+.22*day);
+  gl_FragColor=vec4(max(c,vec3(0.)),1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;

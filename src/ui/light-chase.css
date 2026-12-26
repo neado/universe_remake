@@ -34,7 +34,35 @@
 .lc-tools,.lc-actions,.lc-dialog-actions,.lc-zoom,.lc-hint,.lc-mission p,.lc-index { display:flex;align-items:center;gap:10px }
 #light-chase .lc-tools button { padding:0 10px;font-size:14px;letter-spacing:.05em;background:#030b1733;backdrop-filter:blur(10px) }
 #light-chase .lc-tools button:hover { background:#edf6ff28 }
+#light-chase .lc-port { color:#bceaff;background:#08233a91;border-color:#82ceff55;font-size:14px; }
+#light-chase .lc-port:hover { background:#16394a; }
+#light-chase .lc-gallery { color:#f6e2ba;background:rgba(216,185,130,.14);border-color:rgba(216,185,130,.48);font-size:14px;text-decoration:none; }
+#light-chase .lc-gallery:hover { background:rgba(216,185,130,.28); }
+@media (max-width:640px) {
+  #light-chase .lc-port { position:absolute;top:calc(100% + 8px);right:0;font-size:13px;min-height:35px;padding:0 11px; }
+}
+#light-chase .lc-depart {
+  color:var(--gold);border-color:#ffda9666;background:#49331b52;
+  font-size:14px;letter-spacing:.06em;backdrop-filter:blur(10px)
+}
+@media(max-width:930px) {
+  #light-chase .lc-tools {gap:3px}
+  #light-chase .lc-tools [data-lc=album] span {display:none}
+  #light-chase .lc-depart {min-height:36px;padding:0 9px;font-size:13px}
+}
+@media(max-width:480px) {
+  #light-chase .lc-tools [data-lc=album] b,#light-chase .lc-tools [data-lc=map] svg {display:none}
+  #light-chase header [data-lc=fly] {padding:0 7px;gap:4px;font-size:12px}
+}
+@media(max-width:380px) {
+  #light-chase header [data-lc=fly] svg {display:none}
+  #light-chase .lc-tools button:not([data-lc=map]) {padding:0 4px}
+}
 #light-chase .lc-tools [data-lc=map] { padding:0 17px;border-color:#cbdfff52;margin-left:6px }
+#light-chase .lc-tools [data-lc=earth] {color:#acfff2;border-color:#60d4c277;background:#104a4a66}
+@media (max-width: 640px) {
+  #light-chase .lc-tools [data-lc=earth] {position:absolute;top:calc(100% + 8px);right:92px;white-space:nowrap}
+}
 .lc-tools b { color:var(--gold);font:13px/1 var(--mono);letter-spacing:0 }
 .lc-mission { position:absolute;left:var(--pad);bottom:calc(var(--bar) + 7.5vh);pointer-events:none }
 .lc-index { color:var(--gold);font-size:13px;font-weight:500;letter-spacing:.16em;gap:15px;text-transform:uppercase }

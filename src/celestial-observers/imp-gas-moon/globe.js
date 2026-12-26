@@ -1,5 +1,6 @@
 import {ID,FILTERS,olympusBasis} from './model.js';
 import {olympusMap,RELIEF} from './terrain.js';
+import {ARTISAN_DETAIL_GLSL} from '../../scene/celestial-primitives.js';
 const field=/* glsl */`
 uniform sampler2D uOlympus;
 const float reliefAmp=${RELIEF};
@@ -21,30 +22,43 @@ void main(){
 `;
 const fragment=/* glsl */`
 ${field}
+${ARTISAN_DETAIL_GLSL}
 uniform int uInspect;
 void main(){
  vec3 p=normalize(vLocal), s=normalize(vSun), eye=normalize(vEye);
  vec4 t=texture2D(uOlympus,toMap(p));
  vec3 a=normalize(cross(abs(p.y)<.998?vec3(0.,1.,0.):vec3(1.,0.,0.),p)), b=cross(p,a);
+ vec3 mGrad=artMicroGrad(p,a,b);
+ float grit=artN3(p*78.)-.5, micro=artN3(p*192.)-.5;
+ float vein=artStone(p*10.5+artWarp(p)*1.8);
  vec2 slopes=(t.ba-.5)*1.4;
- vec3 n=normalize(p-(slopes.x*a+slopes.y*b)*.97);
+ vec3 n=normalize(p-(slopes.x*a+slopes.y*b)*.96-mGrad*.58);
  float diffuse=max(dot(n,s),0.);
- float horizon=dot(p,s), mu=max(dot(p,eye),.07);
- float day=smoothstep(-.047,.033,horizon);
- float lit=day*(.71*diffuse+.38*diffuse/max(.34,mu+diffuse));
- vec3 darker=vec3(.068,.103,.150);
- vec3 brighter=vec3(.61,.68,.68);
- vec3 albedo=mix(darker,brighter,clamp((t.g-.21)*1.45,0.,1.));
- albedo*=.93+.17*t.r;
- if(uInspect==1) albedo=vec3(.39,.42,.44);
- vec3 col=albedo*(.055+1.13*lit);
- col+= vec3(.004,.009,.017)*(1.-day)*smoothstep(0.,.64,mu);
+ float horizon=dot(p,s), mu=max(dot(p,eye),.05);
+ float day=smoothstep(-.065,.065,horizon);
+ float lit=day*(.74*diffuse+.36*diffuse/max(.30,mu+diffuse));
+ // 帝国核心冷钢蓝冰崖 + 暖琥珀星环反照折湾岩阶
+ vec3 darker=vec3(.048,.082,.138);
+ vec3 midTone=vec3(.30,.42,.52);
+ vec3 brighter=vec3(.78,.86,.90);
+ float shadeT=clamp((t.g-.18)*1.45+.18*(vein-.5),0.,1.);
+ vec3 albedo=mix(darker,midTone,smoothstep(0.,.55,shadeT));
+ albedo=mix(albedo,brighter,smoothstep(.45,1.,shadeT));
+ albedo=mix(albedo,vec3(.52,.40,.32),smoothstep(.60,.92,vein)*.26);
+ albedo*=(.90+.18*t.r)*(.91+.18*grit+.09*micro);
+ if(uInspect==1) albedo=vec3(.42,.45,.48)*(.92+.16*grit);
+ vec3 H=normalize(s+eye);
+ float glint=pow(max(0.,dot(n,H)),32.)*smoothstep(.25,.85,t.g)*day*.44;
+ float rim=pow(1.-mu,3.1);
+ vec3 keyCol=mix(vec3(1.14,.92,.72),vec3(1.04,1.08,1.15),clamp(horizon+.18,0.,1.));
+ vec3 col=albedo*(.040+1.22*lit*keyCol)+vec3(.82,.92,1.0)*glint;
+ col+=albedo*vec3(.042,.084,.16)*(.32+.68*clamp(dot(n,-s),0.,1.));
+ col+=vec3(.42,.74,.98)*rim*(.05+.42*smoothstep(-.20,.46,horizon));
+ col+=vec3(.92,.66,.40)*rim*(.02+.22*day);
  if(uInspect==2){
-  // An explicitly unlit reflectance diagnostic. Normals continue to
-  // determine the actual geometry, not the contrast in this layer.
   col=vec3(.077+t.g*.73);
  }
- gl_FragColor=vec4(col,1.);
+ gl_FragColor=vec4(max(col,vec3(0.)),1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }

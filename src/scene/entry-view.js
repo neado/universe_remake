@@ -1,4 +1,4 @@
-import { watershedMap, watershedHeight } from './earth-watershed.js';
+import { watershedMap, watershedHeight, flightFloor } from './earth-watershed.js';
 import * as THREE from 'three';
 import { MARS_ENTRY_SECONDS, MARS_TOUCHDOWN_TIME } from './mars-entry.js';
 import { MARTIAN_MOONS, setMartianMoonTopocentric } from './martian-surface-sky.js';
@@ -6,8 +6,11 @@ import { makeRelief, fragmentShader } from './mars-entry-view.js';
 import { flightProfile, earthRevealHeight } from './earth-moon-flight.js';
 import { surfaceSun, companionOrigin, updateCompanion, worldShader, makeEarthCloudNoise } from './earth-moon-view.js';
 import { cityMap } from './earth-city-lights.js';
+import { chaseAspect, worldChaseRange } from './flight-framing.js';
+export { chaseRange } from './flight-framing.js';
 import { createTipVortices } from './earth-wing-wakes.js';
 import { createFlightMotion } from './earth-flight-motion.js';
+import { landingRelief } from './landing-relief.js';
 
 const { smoothstep, clamp, lerp } = THREE.MathUtils;
 const rad = Math.PI / 180;
@@ -16,50 +19,34 @@ const north = new THREE.Vector3(0,1,0);
 const up = new THREE.Vector3();
 const heading = new THREE.Vector3();
 const turnFrame = new THREE.Quaternion();
-const moonWorldDir = new THREE.Vector3();
-const moonWorldUp = new THREE.Vector3();
-const moonLocalOffset = new THREE.Vector3();
-const moonInverse = new THREE.Quaternion();
 
-function makeReadableMoonTexture() {
-  const canvas=document.createElement('canvas');
-  canvas.width=canvas.height=256;
-  const ctx=canvas.getContext('2d');
-  const glow=ctx.createRadialGradient(128,128,62,128,128,128);
-  glow.addColorStop(0,'rgba(202,226,255,1)');
-  glow.addColorStop(.72,'rgba(138,182,236,.94)');
-  glow.addColorStop(1,'rgba(90,140,210,0)');
-  ctx.fillStyle=glow;
-  ctx.fillRect(0,0,256,256);
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(128,128,79,0,Math.PI*2);
-  ctx.clip();
-  ctx.fillStyle='#b9d2ed';
-  ctx.fillRect(48,48,160,160);
-  const craters=[
-    [86,91,14,.20],[137,79,10,.16],[168,112,18,.13],[103,143,21,.12],
-    [153,157,11,.18],[78,164,8,.16],[126,117,7,.18],[181,145,6,.16],
-  ];
-  for(const [x,y,r,a] of craters){
-    ctx.fillStyle=`rgba(78,112,151,${a})`;
-    ctx.beginPath();ctx.ellipse(x,y,r,r*.72,-.24,0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle=`rgba(232,244,255,${a*.8})`;ctx.lineWidth=2;
-    ctx.beginPath();ctx.ellipse(x-r*.12,y-r*.10,r*.82,r*.59,-.24,Math.PI*.1,Math.PI*1.45);ctx.stroke();
-  }
-  ctx.restore();
-  const texture=new THREE.CanvasTexture(canvas);
-  texture.colorSpace=THREE.SRGBColorSpace;
-  texture.needsUpdate=true;
-  return texture;
+const entryVertex=`varying vec3 entryDir;
+  void main(){
+    entryDir=position;
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+  }`;
+
+// No terrain generation or texture uploads are needed to start a link.
+// Keep this exact material alive for the first real draw, including its
+// uniform dictionary, which Three caches by reference during compile().
+export function earthOrbitMaterial(source=worldShader(flightProfile('earth'))) {
+  return new THREE.ShaderMaterial({
+    name:'EarthOrbit', defines:{EARTH_ORBIT:1}, side:THREE.BackSide,
+    depthWrite:false, transparent:true, toneMapped:false,
+    vertexShader:entryVertex, fragmentShader:source,
+  });
 }
 
-export function createEntryDome(profile=flightProfile('mars'), site) {
+export function createEntryDome(profile=flightProfile('mars'), site, terrain, preparedOrbit) {
+  const relief=profile.lunar ? null : landingRelief(terrain?.geometry);
   const material = new THREE.ShaderMaterial({
     uniforms: {
       uEarthObservation:{ value:0 }, uIceMode:{ value:0 },
+      padRelief:{ value:relief }, hasPadRelief:{ value:!!relief },
       manualFlight:{ value:0 }, cloudElapsed:{ value:0 }, weatherOctaves:{ value:6 },
       ...(profile.id==='earth' ? {
+        detailBlend:{value:1},
+        lightSamples:{value:2},
         cloudCells3D:{ value:makeEarthCloudNoise() },
         watershed:{ value:watershedMap() },
         cityBlocks:{ value:cityMap((x,north)=>watershedHeight(x,north)) },
@@ -73,11 +60,7 @@ export function createEntryDome(profile=flightProfile('mars'), site) {
 
     },
     side:THREE.BackSide, depthWrite:false, transparent:true, toneMapped:false,
-    vertexShader:`varying vec3 entryDir;
-      void main(){
-        entryDir=position;
-        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-      }`,
+    vertexShader:entryVertex,
     fragmentShader:profile.id==='mars' ? fragmentShader : worldShader(profile),
   });
   const dome = new THREE.Mesh(new THREE.SphereGeometry(910,40,24),material);
@@ -86,58 +69,119 @@ export function createEntryDome(profile=flightProfile('mars'), site) {
   dome.frustumCulled=false;
   if (profile.id!=='mars') dome.userData.origin=companionOrigin(profile.id,site);
   if (profile.id==='earth') {
-    const nightMoon=new THREE.Mesh(
-      new THREE.SphereGeometry(14,32,18),
-      new THREE.MeshBasicMaterial({map:makeReadableMoonTexture(),transparent:true,opacity:.9,
-        alphaTest:.012,depthWrite:false,toneMapped:false})
-    );
-    nightMoon.name='Readable night moon';
-    nightMoon.renderOrder=40;
-    nightMoon.frustumCulled=false;
-    nightMoon.visible=false;
-    dome.add(nightMoon);
-    dome.userData.nightMoon=nightMoon;
-    // At 42 km the valley ray march and local clouds both have zero weight.
-    // Render that smaller program immediately. Keep the second material on
-    // an invisible child mesh so normal tree disposal owns both variants.
-    const orbital=new THREE.ShaderMaterial({
-      defines:{ EARTH_ORBIT:1 }, uniforms:material.uniforms,
+    // Start with the same valley, water, sky and low-cloud density field.
+    // Keep the costlier secondary lighting probes off the first draw.
+    // Split the atmospheric background and the local cloud column so ANGLE
+    // can compile them independently. Both use the same terrain ray limit.
+    material.name='EarthFlight';
+    material.defines.EARTH_BASE=1;
+    const variant=define=>new THREE.ShaderMaterial({
+      defines:{ [define]:1 }, uniforms:material.uniforms,
       side:material.side, depthWrite:false, transparent:true, toneMapped:false,
       vertexShader:material.vertexShader, fragmentShader:material.fragmentShader,
     });
-    const spare=new THREE.Mesh(dome.geometry,orbital);
-    spare.visible=false;
-    dome.add(spare);
-    let warm=false;
+    const orbital=preparedOrbit ?? earthOrbitMaterial(material.fragmentShader);
+    material.uniforms=Object.assign(orbital.uniforms,material.uniforms);
+    const first=variant('EARTH_FIRST');
+    const banks=new THREE.Mesh(dome.geometry,variant('EARTH_BANKS'));
+    banks.material.name='EarthBanks';
+    banks.frustumCulled=false;
+    banks.renderOrder=dome.renderOrder+.02;
+    const spare=new THREE.Mesh(dome.geometry,material);
+    const idle=new THREE.Mesh(dome.geometry,first);
+    spare.visible=idle.visible=banks.visible=false;
+    spare.renderOrder=dome.renderOrder+.01;
+    spare.frustumCulled=false;
+    dome.add(spare,idle,banks);
+    let mode,frames=0,programs,fade=0,last=0;
+    function prepare(scene){
+      // Compile only the active pair. Traversing the entire dome would
+      // also link the idle materials, which the tree owns for disposal.
+      const {renderer,camera}=scene;
+      programs=[new THREE.Mesh(dome.geometry,material),banks].map(mesh=>{
+        renderer.compile(mesh,camera,scene.scene);
+        return renderer.properties.get(mesh.material).currentProgram;
+      });
+    }
+    dome.onAfterRender=()=>{frames++;};
     dome.userData.selectAltitude=(height,scene)=>{
-      const high=height>=42000;
-      dome.material=high ? orbital : material;
-      spare.material=high ? material : orbital;
-      // Submit the expensive ground shader after the orbital view is visible.
-      // Three's normal scene retirement keeps pending links alive on exit.
-      if(high && !warm && scene?.frameReady && scene.renderer?.extensions.has('KHR_parallel_shader_compile')) {
-        warm=true;
-        scene.renderer.compile(spare,scene.camera,scene.scene);
+      const high=height>=88000;
+      // The orbit guide has no flight renderer. Its controls use one
+      // shared set of uniforms across the guide and the horizon.
+      if(!scene && high){
+        dome.material=orbital;
+        spare.material=material;
+        banks.visible=false;
+        return;
       }
+      if(!mode) {
+        const renderer=scene?.renderer;
+        const cached=['EarthFlight','EarthBanks'].every(name=>
+          renderer?.info?.programs?.some(p=>p.name===name && p.isReady()));
+        const parallel=renderer?.extensions?.has('KHR_parallel_shader_compile');
+        // Above 88 km the orbital pass has the same ground, air and cloud
+        // decks as EarthFlight. Show it immediately instead of blocking the
+        // first frame on shaders for the valley and the local cloud column.
+        mode=!cached && parallel ? (high?'orbit':height<3000?'first':'full') : 'full';
+        if(mode==='full' && !cached && parallel)prepare(scene);
+      }
+      const fromOrbit=mode==='orbit';
+      if(fromOrbit) {
+        dome.material=orbital;
+        spare.material=material;
+        banks.visible=false;
+        if(frames<3)return;
+        if(!programs)prepare(scene);
+        if(!programs.every(program=>program?.isReady()))return;
+        // A slow driver can finish below the orbital boundary. Blend in
+        // the missing local detail with the same uniforms and camera.
+        if(!high && fade<1) {
+          const now=performance.now();
+          if(!spare.visible)last=now;
+          fade=Math.min(1,fade+Math.min(.05,(now-last)*.001)/1.15);
+          last=now;
+          material.uniforms.detailBlend.value=smoothstep(fade,0,1);
+          spare.visible=banks.visible=true;
+          if(fade<1)return;
+        }
+      }
+      if(mode==='first' && height<15700) {
+        dome.material=first;
+        idle.material=orbital;
+        if(frames<6)return;
+        if(!programs)prepare(scene);
+        // Prime native draw state on separate frames. No asynchronous
+        // callback retains the dome or its materials after a scene change.
+        if(!programs[0]?.isReady())return;
+        const blend=material.uniforms.detailBlend;
+        if(!spare.visible){
+          spare.visible=true;
+          blend.value=0;
+          return;
+        }
+        if(!programs[1]?.isReady())return;
+        if(!banks.visible){
+          banks.visible=true;
+          last=performance.now();
+          return;
+        }
+        const now=performance.now();
+        fade=Math.min(1,fade+Math.min(.05,(now-last)*.001)/1.15);
+        last=now;
+        blend.value=smoothstep(fade,0,1);
+        if(fade<1)return;
+      }
+      mode='full';
+      dome.userData.fullReady=true;
+      material.uniforms.detailBlend.value=1;
+      spare.visible=false;
+      banks.visible=!high || !frames || fromOrbit;
+      dome.material=material;
+      spare.material=orbital;
+      idle.material=first;
     };
   }
   return dome;
-}
-
-function updateReadableMoon(scene,dome,height,night) {
-  const moon=dome?.userData.nightMoon;
-  if(!moon || !scene?.camera) return;
-  const show=height<32000 && night>.28;
-  moon.visible=show;
-  if(!show) return;
-  scene.camera.getWorldDirection(moonWorldDir);
-  moonWorldUp.copy(scene.camera.up).multiplyScalar(140);
-  moonWorldDir.multiplyScalar(860).add(moonWorldUp);
-  moonInverse.copy(dome.quaternion).invert();
-  moonLocalOffset.copy(moonWorldDir).applyQuaternion(moonInverse);
-  moon.position.copy(moonLocalOffset);
-  const size=14*(1.0+1.25*(1.-smoothstep(height,7000,32000)));
-  moon.scale.setScalar(size/14);
 }
 
 // Map the previous camera into the tangent frame. This also handles a player
@@ -168,8 +212,16 @@ export function captureEntryView(scene, player) {
 export function captureFlyby(camera, flight, planet, world='mars') {
   const profile=flightProfile(world);
   if (!profile || !planet || flight?.approachCandidate?.id!==world) return null;
-  const height=clamp(flight.approachCandidate.altitudeRatio*profile.radiusKm*1000,500,6000000);
-  up.subVectors(flight.position,planet).normalize();
+  const ratio = flight.approachCandidate.altitudeRatio;
+  const shipHeight = clamp(ratio * profile.radiusKm * 1000, 500, 18000000);
+  // Reconstruct the displayed radius, including chart mode and moon scaling.
+  // The dome is sampled from the eye, but the descent starts at hull altitude.
+  const radius = up.subVectors(flight.position, planet).length() / (1 + ratio);
+  const eye = camera.position.clone().sub(planet);
+  const hasEye = radius > 0 && eye.length() >= radius;
+  const height = hasEye ? (eye.length() / radius - 1) * profile.radiusKm * 1000 : shipHeight;
+  if (hasEye) up.copy(eye);
+  up.normalize();
   turnFrame.setFromUnitVectors(up,north);
   camera.getWorldDirection(heading).applyQuaternion(turnFrame);
   const velocity=flight.velocity.clone().applyQuaternion(turnFrame);
@@ -177,7 +229,7 @@ export function captureFlyby(camera, flight, planet, world='mars') {
   const bearing=Math.hypot(velocity.x,velocity.z)>.001 ? Math.atan2(-velocity.x,-velocity.z) : azimuth;
   const delta=azimuth-bearing;
   return {
-    height, fraction:profile.join(height), fov:camera.fov, first:false,
+    height, fraction:profile.join(shipHeight), fov:camera.fov, first:false, fromChart:true,
     yaw:Math.atan2(Math.sin(delta),Math.cos(delta)), pitch:Math.asin(clamp(heading.y,-1,1)),
   };
 }
@@ -222,9 +274,8 @@ function setLandscape(scene, path, altitude, view, align) {
     u.crossTrack.value+=align*(view.crossTrack-view.startX-(view.offsetX ?? offsetX));
   }
   u.tau0.value=.37+.55*(conditions?.dim ?? 0)+.09*(conditions?.clouds ?? 0);
-  u.pixel.value=2*Math.tan(scene.camera.fov*rad*.5)/Math.max(320,scene.height ?? 720);
+  u.pixel.value=2*Math.tan(scene.camera.fov*rad*.5)/Math.max(320,(scene.height ?? 720)*(scene.data?.renderScale ?? 1));
   u.sun.value.copy(base.uSunDirection.value);
-  updateReadableMoon(scene,dome,height,1.-smoothstep(u.sun.value.y,-.18,.08));
   if (approach.profile && approach.profile.id!=='mars') {
     updateCompanion(u,approach.profile,dome.userData.origin,path,height);
     u.cloudTime.value=path.free ? path.cloudStart+path.time : path.time;
@@ -267,22 +318,11 @@ export function frameEarthSky(scene) {
   u.longitude.value=7-eye.z;
   u.crossTrack.value=eye.x;
   u.tau0.value=.37+.55*(conditions?.dim ?? 0)+.09*(conditions?.clouds ?? 0);
-  u.pixel.value=2*Math.tan(scene.camera.fov*rad*.5)/Math.max(320,scene.height ?? 720);
+  u.pixel.value=2*Math.tan(scene.camera.fov*rad*.5)/Math.max(320,(scene.height ?? 720)*(scene.data?.renderScale ?? 1));
   u.sun.value.copy(sky.userData.skyUniforms.uSunDirection.value);
-  updateReadableMoon(scene,dome,u.h.value,1.-smoothstep(u.sun.value.y,-.18,.08));
   const end=approach.touchdown;
   u.cloudTime.value=end.time+solarTime*8;
   updateCompanion(u,approach.profile,dome.userData.origin,end,u.h.value);
-}
-
-// Keep the hull in metres. Ease the external camera back as the visible
-// footprint grows, using the same framing across the orbit / entry handoff.
-export function chaseRange(metres, near) {
-  const scale=Math.log2(Math.max(1,metres));
-  // Keep the external hull readable at flight scale. The shorter arms bring
-  // the chase framing into the 22–30% width range without changing the
-  // near-pad distance or the cockpit branch.
-  return near + 44*smoothstep(scale,10.8,18.2) + 96*smoothstep(scale,18.3,23.1);
 }
 
 export function frameWorldEntry(scene, route, padHeight, first, p) {
@@ -298,7 +338,7 @@ export function frameWorldEntry(scene, route, padHeight, first, p) {
     approach.vortices??=createTipVortices(approach.group);
     const motion=approach.flightMotion??=createFlightMotion(approach.group);
     motion.update(pilot,p,route.manual,first,reduced);
-    pilot.userData.setFlightLoad?.(reduced || p.held ? 0 : p.boost,motion.turn);
+    pilot.userData.setFlightLoad?.(reduced || p.held ? 0 : Math.max(p.boost, motion.power), motion.turn);
     for(const jet of pilot.userData.engines) {
       jet.material.uniforms.uOpacity.value=.12+.86*Math.max(motion.power,.60*route.manual.thrust);
     }
@@ -307,7 +347,7 @@ export function frameWorldEntry(scene, route, padHeight, first, p) {
     scene.setFov((first?74:58)+motion.fov*(first?.65:1));
     const pitch=clamp(p.pitch-p.dip+(first?0:motion.pitch),-1.46,1.32);
     const chaseYaw=yaw-(first?0:motion.yaw);
-    const range=chaseRange(p.height,25-3.4*thrust+motion.pull)*clamp(1.22/scene.camera.aspect,1,2.35);
+    const range=worldChaseRange(p.height,25-3.4*thrust+motion.pull,approach.profile)*chaseAspect(scene.camera.aspect);
     approach.vortices(pilot,p,first || reduced,range);
     scene.angles.set(pitch,chaseYaw+(first?0:motion.aim),0,'YXZ');
     scene.direction.set(0,0,-1).applyEuler(scene.angles);
@@ -317,8 +357,15 @@ export function frameWorldEntry(scene, route, padHeight, first, p) {
       scene.goal.addScaledVector(scene.direction,.72);
     } else {
       const slope=lerp(clamp(.14-pitch,.14,1.45),.17-pitch,thrust);
-      scene.offset.set(0,Math.sin(slope)*range,Math.cos(slope)*range).applyAxisAngle(north,chaseYaw);
+      scene.offset.set(motion.sway,Math.sin(slope)*range+motion.heave,Math.cos(slope)*range)
+        .applyAxisAngle(north,chaseYaw);
       scene.offset.y=Math.max(scene.offset.y,2-p.clearance);
+      // A lateral chase arm can cross the high side of the valley even
+      // while the ship is clear. Use the same map and eye as the ground ray.
+      if(p.height<3600) {
+        const underEye=flightFloor(p.crossTrack+scene.offset.x,p.longitude-scene.offset.z);
+        scene.offset.y=Math.max(scene.offset.y,underEye+2-p.height);
+      }
       scene.goal.add(scene.offset);
     }
     scene.target.copy(scene.goal).addScaledVector(scene.direction,30);
@@ -332,7 +379,7 @@ export function frameWorldEntry(scene, route, padHeight, first, p) {
   }
   approach.vortices?.(pilot,p,true);
   approach.flightMotion?.reset();
-  pilot.userData.setFlightLoad?.(0,0);
+  pilot.userData.setFlightLoad?.(reduced || route.hold ? 0 : .28 + .46 * (p.heat ?? 0), 0);
   const turn=smoothstep(route.turn ?? 0,0,1);
   const handoff=route.entryView;
   const sinceCapture=p.s-(approach.profile?.duration ?? MARS_ENTRY_SECONDS)*(1-(handoff?.fraction ?? 1));
@@ -392,8 +439,9 @@ export function frameWorldEntry(scene, route, padHeight, first, p) {
   const incoming=reference+Math.atan2(Math.sin(offset),Math.cos(offset));
   const viewYaw=lerp(baseYaw,incoming,start)+(route.look ?? 0);
   // Keep part of the limb visible even if landing was requested while looking up.
-  const capturePitch=profile?.id==='earth' ? Math.min(handoff?.pitch ?? autoPitch,-p.dip+.12) : handoff?.pitch ?? autoPitch;
-  const viewPitch=clamp(lerp(autoPitch,capturePitch,start)+(route.tilt ?? 0),route.reveal>0?-1.565:-1.49,1.3);
+  const capturePitch=profile?.id==='earth' && !handoff?.fromChart ? Math.min(handoff?.pitch ?? autoPitch,-p.dip+.12) : handoff?.pitch ?? autoPitch;
+  const viewPitch=clamp(lerp(autoPitch,capturePitch,start)+(route.tilt ?? 0),
+    route.reveal>0 || handoff?.fromChart ? -1.565 : -1.49, 1.3);
   scene.angles.set(viewPitch,viewYaw,0,'YXZ');
   scene.direction.set(0,0,-1).applyEuler(scene.angles);
   if(first) {
@@ -406,8 +454,8 @@ export function frameWorldEntry(scene, route, padHeight, first, p) {
     const landing=1-smoothstep(p.height,170,600);
     // The pose already contains the hull altitude. The captured eye altitude
     // also includes this arm's vertical component, so never feed it back here.
-    const range=chaseRange(approachHeight,lerp(25-3*near+4*landing-10*close,25,start))*clamp(1.22/scene.camera.aspect,1,2.35);
-    const slope=Math.min(1.53+.17*discView,rad*(8-18*landing*(1-start))-viewPitch);
+    const range=worldChaseRange(approachHeight,lerp(25-3*near+4*landing-10*close,25,start),profile)*chaseAspect(scene.camera.aspect);
+    const slope=Math.min(1.53+.17*Math.max(discView,handoff?.fromChart ? start : 0),rad*(8-18*landing*(1-start))-viewPitch);
     scene.offset.set(0,Math.sin(slope)*range,Math.cos(slope)*range).applyAxisAngle(north,viewYaw);
     scene.goal.copy(pilot.position).add(scene.offset);
     scene.goal.y=Math.max(scene.goal.y,padHeight+1.75);
@@ -454,7 +502,8 @@ export function frameOrbitSkiff(scene, player, first, ship, stage) {
   const profile=flightProfile(stage.scale.flightWorld);
   const dip=Math.acos(profile.radiusKm/(profile.radiusKm+Math.max(0,player.altitude)));
   const pitch=player.pitch+.06;
-  const view=clamp(pitch-dip-5*rad,-1.49,1.3);
+  const disc=smoothstep(player.altitude/profile.radiusKm,.18,1.4);
+  const view=clamp(pitch-lerp(dip+5*rad,1.54,disc),-1.54,1.3);
   ship.rotation.set(pitch,player.yaw,player.bank ?? 0,'YXZ');
   ship.quaternion.premultiply(tangent);
   ship.visible=!first;
@@ -468,8 +517,8 @@ export function frameOrbitSkiff(scene, player, first, ship, stage) {
   if(first) {
     scene.goal.copy(ship.position).addScaledVector(normal,1.18).addScaledVector(scene.direction,.72);
   } else {
-    const range=chaseRange(player.altitude*1000,25)*clamp(1.22/scene.camera.aspect,1,2.35);
-    const slope=Math.min(1.53,8*rad-view);
+    const range=worldChaseRange(Math.min(player.altitude,profile.orbitKm)*1000,25,profile)*chaseAspect(scene.camera.aspect);
+    const slope=8*rad-view;
     scene.offset.set(0,Math.sin(slope)*range,Math.cos(slope)*range).applyAxisAngle(north,player.yaw).applyQuaternion(tangent);
     scene.goal.copy(ship.position).add(scene.offset);
   }
@@ -517,8 +566,19 @@ export function prepareFlightOrbit(scene, stage, stars, sunGroup, originX, origi
     up:lights.ambient.position.clone(), intensity:lights.light.intensity, fill:lights.ambient.intensity,
   };
   const eye=stage.flightEye={};
+  // During braking the same orbital sky is seen from the last chart
+  // sightline. At the end its rotation and eye height are exactly those
+  // used for free orbit and captured by captureEntryView.
+  const join=stage.orbitJoin={active:false,ray:new THREE.Vector3(),sine:0,blend:0};
+  const facilities=[stage.group.getObjectByName('grand-orbit-earth-observatory'),stage.wonderBeacon?.group]
+    .filter(Boolean).map(node=>({node,scale:node.scale.clone()}));
+  const inward=new THREE.Vector3(), correction=new THREE.Quaternion();
+  const identity=new THREE.Quaternion();
   return (camera,height,transition,weatherTime=0)=>{
     dome.visible=!transition;
+    if (!join.active || transition) {
+      for (const item of facilities) item.node.scale.copy(item.scale);
+    }
     for(const obj of hidden)obj.visible=transition;
     if(transition) {
       if (lights) {
@@ -540,6 +600,22 @@ export function prepareFlightOrbit(scene, stage, stars, sunGroup, originX, origi
     dome.userData.selectAltitude?.(h);
     u.cloudElapsed.value=weatherTime;
     dome.quaternion.setFromUnitVectors(north,normal);
+    if (join.active) {
+      const radius=1000*profile.radiusKm;
+      const initial=Math.asin(join.sine);
+      const final=Math.asin(radius/(radius+h));
+      // Interpolate apparent radius in projection space. Tilt the disc
+      // down as it grows so the upper limb stays in the picture.
+      const angle=Math.atan(Math.exp(lerp(Math.log(Math.tan(initial)),Math.log(Math.tan(final)),join.blend)));
+      const tilt=Math.abs(final-initial)<1e-6 ? join.blend : clamp((angle-initial)/(final-initial),0,1);
+      u.h.value=radius*(1/Math.sin(angle)-1);
+      // Local structures should only resolve as we reach their orbit.
+      const proximity=Math.max(.0001,smoothstep(tilt,.24,1));
+      for (const item of facilities) item.node.scale.copy(item.scale).multiplyScalar(proximity);
+      inward.copy(normal).negate();
+      correction.setFromUnitVectors(inward,join.ray).slerp(identity,tilt);
+      dome.quaternion.premultiply(correction);
+    }
     if (lights) {
       lights.light.position.copy(u.sun.value).applyQuaternion(dome.quaternion).multiplyScalar(64);
       lights.light.color.setRGB(1,.95,.87);
@@ -547,7 +623,7 @@ export function prepareFlightOrbit(scene, stage, stars, sunGroup, originX, origi
       lights.ambient.intensity=profile.lunar ? .42 : .96;
       lights.ambient.position.copy(normal);
     }
-    step.applyQuaternion(toLocal.copy(dome.quaternion).invert());
+    step.applyQuaternion(toLocal.setFromUnitVectors(normal,north));
     eye.offsetX=step.x;
     eye.offsetZ=step.z;
     normal.applyQuaternion(q0);

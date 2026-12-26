@@ -1,4 +1,5 @@
 import {CROWN_FROST_ID,CROWN_FROST_PARENT,CROWN_FROST_SUN,CROWN_FROST_LATS,CROWN_HEIGHT,crownFloorMap} from './frost.js';
+import {ARTISAN_DETAIL_GLSL} from '../../scene/celestial-primitives.js';
 const field=/* glsl */`
 uniform sampler2D uFloor;
 const float floorHeight=${CROWN_HEIGHT};
@@ -23,6 +24,7 @@ void main(){
 `;
 const fragment=/* glsl */`
 ${field}
+${ARTISAN_DETAIL_GLSL}
 uniform float uFrostLat;
 uniform float uBare;
 void main(){
@@ -31,32 +33,44 @@ void main(){
  vec4 t=texture2D(uFloor,uv);
  vec3 e=normalize(cross(abs(p.y)<.9999?vec3(0.,1.,0.):vec3(1.,0.,0.),p));
  vec3 north=cross(p,e);
+ vec3 mGrad=artMicroGrad(p,e,north);
+ float grit=artN3(p*78.)-.5, micro=artN3(p*192.)-.5;
+ float vein=1.-abs(2.*artStone(p*11.5+artWarp(p)*1.8)-1.);
  float longitude=(uv.x-.5)*6.28318530718, latitude=(uv.y-.5)*180.;
  float margin=uFrostLat+6.8*sin(3.*longitude+.52)+3.8*sin(7.*longitude-1.32)
     +1.64*cos(15.*longitude+.26)+.67*sin(23.*longitude-1.19);
  float marginDist=latitude-margin;
- float edgeDrift=1.16*sin(39.*longitude+.83*latitude)+6.2*(t.g-.47)+3.3*(t.r-.42);
+ float edgeDrift=1.16*sin(39.*longitude+.83*latitude)+6.2*(t.g-.47)+3.3*(t.r-.42)+4.5*(vein-.5);
  float primaryCoat=smoothstep(-2.5,2.45,marginDist+edgeDrift);
  float specks=.32*smoothstep(.49,.64,t.g)*exp(-pow((marginDist+4.4)/5.2,2.));
  float coating=(primaryCoat+specks*(1.-primaryCoat))*(1.-uBare);
- // A thin, mottled veneer softens reflected surface roughness, but never
- // modifies the basin topography in the vertex shader or in any mode.
- float grain=clamp(.63*t.g+.37*t.r,0.,1.);
+ float grain=clamp(.58*t.g+.28*t.r+.14*vein,0.,1.);
  float fringe=exp(-pow((marginDist-2.9+edgeDrift*.65)/5.,2.))*(.29+.71*coating)*(1.-uBare);
- float mottling=smoothstep(.30,.65,t.g);
- vec3 darkFloor=mix(vec3(.035,.069,.098),vec3(.30,.39,.44),pow(t.g,1.45));
- vec3 milky=mix(vec3(.39,.57,.63),vec3(.82,.83,.776),smoothstep(.25,.70,grain));
- milky*=.885+.18*mottling+.075*(t.r-.36);
- vec3 surface=mix(darkFloor,milky,coating*.91);
- surface=mix(surface,vec3(.49,.63,.65)*( .80+.31*mottling ),.25*fringe);
+ float mottling=smoothstep(.26,.68,t.g+.24*(vein-.5));
+ // 深海蓝灰玄武底盘 + 苍穹星门清澈冰霜冠层 + 蓝金矿脉层次
+ vec3 darkFloor=mix(vec3(.026,.056,.092),vec3(.24,.36,.44),pow(clamp(t.g+.18*grit,0.,1.),1.35));
+ darkFloor=mix(darkFloor,vec3(.36,.27,.22),smoothstep(.56,.90,vein)*.32);
+ vec3 milky=mix(vec3(.34,.56,.68),vec3(.88,.93,.96),smoothstep(.20,.74,grain+.16*grit));
+ milky*=.86+.20*mottling+.14*grit+.07*micro;
+ vec3 surface=mix(darkFloor,milky,coating*.93);
+ surface=mix(surface,vec3(.44,.70,.78)*(.82+.32*mottling),.34*fringe);
+ surface*=.90+.18*grit+.08*micro;
+
  vec2 slope=t.ba-.5;
- vec3 n=normalize(p-.91*(slope.x*e+slope.y*north));
- float horizon=dot(p,L),inc=max(0.,dot(n,L)), vis=max(.05,dot(p,eye));
- float day=smoothstep(-.045,.036,horizon);
- float diffuse=inc*(.79+.32/max(.32,inc+vis))*day;
- vec3 col=surface*(.047+.97*diffuse)+vec3(.004,.008,.014)*(.31+.69*vis)*(1.-day);
- col*=1.-.15*(1.-t.g)*coating;
- gl_FragColor=vec4(col,1.);
+ vec3 n=normalize(p-.92*(slope.x*e+slope.y*north)-mGrad*.54);
+ float horizon=dot(p,L),inc=max(0.,dot(n,L)), vis=max(.04,dot(p,eye));
+ float day=smoothstep(-.065,.065,horizon);
+ float diffuse=inc*(.76+.34/max(.30,inc+vis))*day;
+ vec3 H=normalize(L+eye);
+ float iceGlint=pow(max(0.,dot(n,H)),34.)*(.28+.72*coating)*day*.48;
+ float rim=pow(1.-vis,3.1);
+ vec3 keyCol=mix(vec3(1.12,.92,.74),vec3(1.02,1.08,1.15),clamp(horizon+.18,0.,1.));
+ vec3 col=surface*(.036+1.16*diffuse*keyCol)+vec3(.80,.94,1.0)*iceGlint;
+ col+=surface*vec3(.04,.09,.17)*(.30+.70*clamp(dot(n,-L),0.,1.));
+ col+=vec3(.36,.74,.96)*rim*(.05+.46*smoothstep(-.20,.45,horizon));
+ col+=vec3(.92,.76,.54)*rim*(.02+.22*day);
+ col*=1.-.12*(1.-t.g)*coating;
+ gl_FragColor=vec4(max(col,vec3(0.)),1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }

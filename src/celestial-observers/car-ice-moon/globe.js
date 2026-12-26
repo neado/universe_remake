@@ -1,5 +1,6 @@
 import {ID,wedgeBasis} from './model.js';
 import {bakeWedgeFloor,RELIEF} from './terrain.js';
+import {ARTISAN_DETAIL_GLSL} from '../../scene/celestial-primitives.js';
 const shared=/* glsl */`
 uniform sampler2D uWedgeMap;
 uniform float uGap;
@@ -42,6 +43,7 @@ void main(){
 `;
 const fragment=/* glsl */`
 ${shared}
+${ARTISAN_DETAIL_GLSL}
 void main(){
  vec3 p=normalize(wP), L=normalize(wSun), eye=normalize(wEye);
  vec4 a=band(p),t=oldIce(p,a),nativeGrain=texture2D(uWedgeMap,mapUV(p));
@@ -50,22 +52,33 @@ void main(){
  float rubble=clamp(.66*nativeGrain.g+.34*nativeGrain.r,0.,1.);
  float shelf=exp(-pow((rim-.015)/.018,2.))*smoothstep(.004,.023,a.y);
  vec3 tang=normalize(cross(abs(p.y)<.998?vec3(0.,1.,0.):vec3(1.,0.,0.),p)), meridian=cross(p,tang);
+ vec3 mGrad=artMicroGrad(p,tang,meridian);
+ float grit=artN3(p*78.)-.5, micro=artN3(p*192.)-.5;
+ float vein=artStone(p*11.0+artWarp(p)*1.8);
  vec2 slope=t.ba-.5;
  slope.x=mix(slope.x,.065*textureBand,a.z)+shelf*sign(a.x)*.22;
- vec3 n=normalize(p-tang*slope.x-meridian*slope.y);
- vec3 cold=mix(vec3(.13,.21,.29),vec3(.70,.78,.77),clamp((t.g-.22)*1.51,0.,1.));
- vec3 infill=mix(vec3(.124,.105,.096),vec3(.45,.337,.271),clamp(.36+.17*textureBand+1.65*(rubble-.47),0.,1.));
- float variance=smoothstep(.39,.65,t.g);
- // Dull broken material, not glowing cracks or a simulated spectrum.
- infill=mix(infill,vec3(.30,.257,.227)*(1.+.13*textureBand),.23*variance);
- vec3 color=mix(cold,infill,a.z*.85);
- color=mix(color,vec3(.59,.58,.51),shelf*(.09+.12*rubble));
+ vec3 n=normalize(p-tang*slope.x-meridian*slope.y-mGrad*.60);
+ vec3 cold=mix(vec3(.068,.152,.242),vec3(.78,.89,.94),clamp((t.g-.20)*1.50+.18*(vein-.5),0.,1.));
+ vec3 infill=mix(vec3(.11,.086,.078),vec3(.52,.36,.27),clamp(.36+.18*textureBand+1.55*(rubble-.47)+.22*grit,0.,1.));
+ float variance=smoothstep(.36,.68,t.g+.15*(vein-.5));
+ infill=mix(infill,vec3(.36,.28,.24)*(1.+.16*textureBand),.28*variance);
+ vec3 color=mix(cold,infill,a.z*.88);
+ color=mix(color,vec3(.76,.74,.68),shelf*(.14+.16*rubble));
  float irregularEdge=(1.-smoothstep(.004,.039,abs(rim)))*smoothstep(.03,.12,a.y);
- color*=1.-irregularEdge*.12*smoothstep(.43,.68,rubble);
- float incident=max(0.,dot(n,L)), day=smoothstep(-.05,.044,dot(p,L)), facing=max(.06,dot(p,eye));
- float matte=day*(.80*incident+.28*incident/max(.33,facing+incident));
- vec3 lit=color*(.060+1.12*matte) + vec3(.004,.008,.013)*facing*(1.-day);
- gl_FragColor=vec4(lit,1.);
+ color*=1.-irregularEdge*.15*smoothstep(.40,.68,rubble);
+ color*=.90+.18*grit+.09*micro;
+
+ float mu=dot(p,L), incident=max(0.,dot(n,L)), day=smoothstep(-.07,.07,mu), facing=max(.05,dot(p,eye));
+ float matte=day*(.78*incident+.30*incident/max(.30,facing+incident));
+ vec3 H=normalize(L+eye);
+ float glint=pow(max(0.,dot(n,H)),34.)*(1.-a.z*.78)*day*.54;
+ float limb=pow(1.-facing,3.1);
+ vec3 keyCol=mix(vec3(1.12,.90,.74),vec3(.96,1.08,1.18),clamp(mu+.18,0.,1.));
+ vec3 lit=color*(.038+1.22*matte*keyCol)+vec3(.74,.92,1.0)*glint;
+ lit+=color*vec3(.04,.09,.18)*(.32+.68*clamp(dot(n,-L),0.,1.));
+ lit+=vec3(.32,.72,1.0)*limb*(.06+.48*smoothstep(-.20,.46,mu));
+ lit+=vec3(.88,.54,.30)*limb*(.02+.22*day);
+ gl_FragColor=vec4(max(lit,vec3(0.)),1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }

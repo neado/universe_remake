@@ -1,5 +1,6 @@
 import { SOLAR_BODIES } from '../world-data.js';
 import { getStarSystemPreset } from '../data/star-systems-catalog.js';
+import { flightSystemPreset } from '../data/flight-presets.js';
 
 export const scales = [
   [0,'宇宙网'], [1,'巨引源'], [2,'拉尼亚凯亚'], [3,'本超星系团'], [4,'本星系群'],
@@ -26,30 +27,20 @@ export const canLand = body => Boolean(body) && body.landable !== false
   && !['jupiter','saturn','uranus','neptune'].includes(body.id);
 export const solarSystem = { id:'sol', name:'太阳系', planets:SOLAR_BODIES, origin:'太阳系目录 · 科学示意' };
 
+export function sectorPrimary(sector) {
+  return sector.wonders.find(w => w.isStarAnchor || w.isPulsar || w.isDysonAnchor);
+}
+const phenomena = {
+  'gargantua-bh':'black-hole', 'dyson-horizon':'dyson-array',
+  'vela-pulsar':'pulsar', 'cygnus-binary':'binary-accretion',
+};
 export function sectorSystem(sector, presetId) {
   const preset = presetId && getStarSystemPreset(presetId);
-  if (preset) return { ...preset, origin:'恒星目录 · 行星外观为模拟' };
-  // The flight map uses cinematic distances. Only IDs, grouping and appearance
-  // are carried over. These compressed orbits are explicitly labelled in the UI.
-  const bodies = sector.wonders.filter(w => w.planetType);
-  const parents = bodies.filter(w => !w.parentId || !bodies.some(p => p.id === w.parentId));
-  const planets = parents.map((p,i) => {
-    const gas = p.planetType === 'gas', ice = p.planetType === 'iceGiant';
-    const orbit = 21 + 19*i;
-    return {
-      id:p.id, name:p.name, color:p.color, orbit, period:(orbit/36)**1.5,
-      planetType:p.planetType, planetVariant:p.planetVariant, hasRing:Boolean(p.ring),
-      material:ice || p.planetType === 'ice' ? 'ice' : p.planetType === 'ocean' ? 'ocean' : 'rocky',
-      kind:gas ? 'gas-giant' : ice ? 'ice-giant' : 'terrestrial',
-      radius:gas || ice ? 4.2 : 1.65, landable:!gas && !ice,
-      moons:bodies.filter(w => w.parentId === p.id).map((w,j) => ({
-        id:w.id, name:w.name, radius:.33, phase:j*2.4, color:w.color,
-        planetType:w.planetType, planetVariant:w.planetVariant,
-      })),
-    };
-  });
-  return { id:sector.id, name:sector.name.split(' · ')[0], origin:'科幻星域 · 压缩轨道示意',
-    hazard:sector.isBlackHole ? 60 : 0, star:{color:sector.starColor}, planets };
+  if (preset) return preset;
+  const chart=flightSystemPreset(sector);
+  const anchor=sectorPrimary(sector);
+  return {...chart,flightSector:sector,
+    star:{...chart.star,name:anchor.name,starType:anchor.kind,phenomenon:phenomena[sector.id]}};
 }
 
 export function members(spec) {
@@ -58,7 +49,7 @@ export function members(spec) {
 
 export function describeBody(body, parent) {
   if (!body) return '拖动旋转 · 滚轮或双指缩放';
-  return [parent && label(parent) + '的卫星', features[body.id],
+  return [parent && label(parent) + '的卫星', features[body.id] ?? body.classification,
     body.realRadiusKm && '目录半径 ' + body.realRadiusKm.toLocaleString('zh-CN') + ' km',
     !canLand(body) && '仅限轨道观测'].filter(Boolean).join(' · ') || '轨道与外观为模拟';
 }

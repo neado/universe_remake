@@ -3,6 +3,10 @@ import { existsSync } from 'node:fs';
 import { resolve, basename, extname } from 'node:path';
 import { build } from 'esbuild';
 import { FLIGHT_SCENES } from '../src/data/flight-scenes.js';
+import { STAR_SYSTEMS } from '../src/explore/explore-systems-catalog.js';
+import { STAR_SYSTEMS_CATALOG } from '../src/data/star-systems-catalog.js';
+import { SHOWCASE_WORLDS } from '../src/gallery/solar-worlds.js';
+import { classifyObserverScience } from '../src/gallery/science-classification.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const OUT_DIR = resolve(ROOT, 'dist/gallery');
@@ -38,7 +42,7 @@ const GLB_META = {
   'eva-explorer': { title: 'EVA 宇航探索服', category: 'character', tag: '角色资产', desc: '舱外活动与地表科考专用全身宇航服角色。' },
   'fps-viewmodel': { title: '第一人称交互视图', category: 'character', tag: '战斗视角', desc: '战斗与探索模块第一人称手持设备模型。' },
   'ClaudeCode': { title: '特别纪念角色模型', category: 'character', tag: '角色实验', desc: '本地导入的高细节测试角色资产。' },
-  'earth-epic': { title: '地球史诗球体', category: 'cosmos', tag: '行星资产', desc: '高精度地球壳体与地表层次展示球。' },
+  'earth-epic': { title: '地球史诗模型（静态 GLB）', category: 'cosmos', tag: '历史静态模', desc: '早期静态地球网格资产（推荐前往「专属天体 → 太阳系 · Sol」查看实时高精地球）。' },
   'nebula-skybox': { title: '深空星云天穹', category: 'cosmos', tag: '环境穹顶', desc: '用于场景氛围渲染的 3D 星云背景天穹。' },
   'asteroid-pack': { title: '小行星碎岩包', category: 'cosmos', tag: '自然天体', desc: '用于星环与小行星带散落的碎岩基础体。' },
 };
@@ -70,8 +74,42 @@ const POSTER_META = {
   'dys-ring': { title: '卡尔达肖夫 II 戴森环', observer: 'dyson-relay-inner', tag: '巨构奇观' },
   'imp-gas': { title: '帝国核心气态巨星', observer: 'imp-gas', tag: '巨行星' },
   'imp-icegiant': { title: '帝国核心冰巨星', observer: 'imp-icegiant', tag: '冰巨星' },
-  'kep-22b': { title: 'Kepler-22b 海洋行星', observer: 'kep-icegiant', tag: '系外宜居' },
+  'kep-22b': { title: 'Kepler-22b 海洋行星', observer: 'world-kep-22b', tag: '系外宜居' },
   'vela-ns': { title: '船帆座脉冲星遗迹', observer: 'vela-b', tag: '脉冲星' },
+};
+
+// 6 颗原先被正则漏扫的现成高精度 globe.js/mjs 专用接入配置
+const CUSTOM_GLOBE_ADAPTERS = {
+  'bin-desert': {
+    path: '../celestial-observers/bin-desert/globe.js',
+    code: (specExpr) =>
+      `() => import("../celestial-observers/bin-desert/globe.js").then((m) => (THREE, radius) => { const s = { ...${specExpr}, radius, pos: [0, 0, 0] }; const emitters = { redPos: new THREE.Vector3(-18, 9, 12), bluePos: new THREE.Vector3(14, 11, 10) }; return m.makeMesa(THREE, s, emitters); })`,
+  },
+  'bin-lava': {
+    path: '../celestial-observers/bin-lava/globe.js',
+    code: (specExpr) =>
+      `() => import("../celestial-observers/bin-lava/globe.js").then((m) => (THREE, radius) => { const s = { ...${specExpr}, radius, pos: [0, 0, 0] }; const pair = { redPos: new THREE.Vector3(-18, 9, 12), bluePos: new THREE.Vector3(14, 11, 10) }; return m.buildAshIsland(THREE, s, new THREE.Vector3(-12, 8, 10), pair); })`,
+  },
+  'dys-gas-moon': {
+    path: '../celestial-observers/dys-gas-moon/globe.js',
+    code: (specExpr) =>
+      `() => import("../celestial-observers/dys-gas-moon/globe.js").then((m) => (THREE, radius) => m.buildCryoVeil(THREE, { ...${specExpr}, radius, pos: [0, 0, 0] }, new THREE.Vector3(-12, 8, 10)))`,
+  },
+  'imp-gas': {
+    path: '../celestial-observers/imp-gas/globe.js',
+    code: (specExpr) =>
+      `() => Promise.all([import("../celestial-observers/imp-gas/globe.js"), import("../celestial-observers/imp-gas/model.js"), import("../scene/celestial-primitives.js")]).then(([m, mod, prim]) => (THREE, radius) => { const s = { ...${specExpr}, radius, pos: [0, 0, 0] }; const sun = new THREE.Vector3(-0.68, 0.48, 0.55).normalize(); const group = new THREE.Group(); const eq = new THREE.Group(); eq.rotation.set(0.34, 0.16, -0.24); group.add(eq); const mat = m.createOlympusGlobeMaterial(THREE, s, sun); const geo = new THREE.SphereGeometry(radius, 128, 84); geo.scale(1, mod.OBLATE || 0.92, 1); const body = new THREE.Mesh(geo, mat); eq.add(body); const ring = prim.createSharedRingMesh(THREE, { planetRadius: radius, innerRatio: 1.32, outerRatio: 2.38, colorHex: "#d7c9b4", density: 0.92, seed: 80417, light: mat.uniforms.uLight }); eq.add(ring); group.userData.planetBody = body; group.userData.olympus = mat.userData.olympus; return { group, update(elapsed, nextSun) { if (nextSun) mat.uniforms.uLight.value.copy(nextSun).normalize(); mat.uniforms.uWeatherTime.value = elapsed; mat.uniforms.phase.value = elapsed * 0.08; } }; })`,
+  },
+  'proxima-b-i': {
+    path: '../celestial-observers/proxima-b-i/globe.mjs',
+    code: () =>
+      `() => import("../celestial-observers/proxima-b-i/globe.mjs").then((m) => (THREE, radius) => { const globe = m.createCenMoonGlobe(THREE, radius); globe.userData.galleryModes = { label: "照明模式", options: [{ id: "natural", label: "自然光" }, { id: "grazing", label: "低掠阴影" }, { id: "albedo", label: "纯净反照率" }], current: "natural", set(id) { m.setCenMoonMode(globe, id); this.current = id; } }; return globe; })`,
+  },
+  'velad-i': {
+    path: '../celestial-observers/velad-i/globe.mjs',
+    code: () =>
+      `() => import("../celestial-observers/velad-i/globe.mjs").then((m) => (THREE, radius) => { const ctrl = m.createRemnantIObserver(THREE, { scope: { id: "velad-i", parentId: "vela-d", systemId: "vela-pulsar", isMoon: true }, radius, quality: "high" }); const mesh = ctrl.mesh; mesh.userData.galleryModes = { label: "观测模式", options: [{ id: "natural", label: "自然色" }, { id: "relief", label: "低角地形" }, { id: "strata", label: "层理假色" }], current: "natural", set(id) { ctrl.setBand(id); this.current = id; } }; return { group: mesh, update(_t, sunDir) { if (sunDir) ctrl.setKeyLight(sunDir); } }; })`,
+  },
 };
 
 function inferSystem(id) {
@@ -79,6 +117,34 @@ function inferSystem(id) {
     if (rule.match.test(id)) return { systemId: rule.systemId, system: rule.system };
   }
   return { systemId: 'other', system: '深空独立天体' };
+}
+
+function buildExploreSpecMap() {
+  const map = new Map();
+  for (const sys of STAR_SYSTEMS) {
+    for (const w of sys.wonders ?? []) {
+      if (!w?.id) continue;
+      map.set(w.id, {
+        id: w.id,
+        name: w.name,
+        kind: w.kind,
+        desc: w.desc,
+        systemId: sys.id,
+        systemName: sys.name,
+        radius: w.radius,
+        planetType: w.planetType || (w.isComet ? 'comet' : 'rock'),
+        planetVariant: w.planetVariant ?? 0,
+        color: w.color ?? 0x94a3b8,
+        ring: Boolean(w.ring),
+        ringTilt: Array.isArray(w.ringTilt) ? w.ringTilt : [0.36, 0, 0.14],
+        ringShadowStrength: w.ringShadowStrength ?? 0.26,
+        tailLen: w.tailLen ?? null,
+        parentId: w.parentId ?? null,
+        isComet: Boolean(w.isComet),
+      });
+    }
+  }
+  return map;
 }
 
 async function copyIfChanged(src, dest) {
@@ -103,17 +169,203 @@ async function walkGlbs(dir, list = []) {
   return list;
 }
 
-async function extractCatalogLabels() {
+async function extractCatalogMeta() {
   const map = new Map();
-  const catalogPath = resolve(ROOT, 'src/data/star-systems-catalog.js');
-  if (!existsSync(catalogPath)) return map;
-  const text = await readFile(catalogPath, 'utf8');
-  const re = /id:\s*'([^']+)'[^}]{0,220}?(?:name|label):\s*'([^']+)'/g;
-  let m;
-  while ((m = re.exec(text)) !== null) {
-    if (!map.has(m[1])) map.set(m[1], m[2]);
+  for (const sys of STAR_SYSTEMS_CATALOG) {
+    for (const p of sys.planets ?? []) {
+      if (!p?.id) continue;
+      map.set(p.id, {
+        name: p.name ?? null,
+        kind: p.kind ?? null,
+        color: p.color ?? null,
+        hasRing: Boolean(p.hasRing || p.ring),
+        systemId: sys.id,
+        systemName: sys.name,
+        planetId: p.id,
+        moonId: null,
+        isMoon: false,
+        isSol: Boolean(sys.isSol),
+      });
+      for (const m of p.moons ?? []) {
+        if (!m?.id) continue;
+        map.set(m.id, {
+          name: m.name ?? null,
+          kind: 'moon',
+          color: m.color ?? null,
+          hasRing: Boolean(m.hasRing || m.ring),
+          systemId: sys.id,
+          systemName: sys.name,
+          planetId: p.id,
+          moonId: m.id,
+          isMoon: true,
+          isSol: Boolean(sys.isSol),
+        });
+      }
+    }
   }
   return map;
+}
+
+const SHOWCASE_DESTINATIONS = {
+  'sol-sun': [{ label: '✦ 主星图太阳系精观', atlasState: { view: 'solar', scaleId: 8, observation: { zoom: 1 } } }],
+  'sol-mercury': [{ label: '✦ 主星图水星精观', atlasState: { view: 'solar', scaleId: 8, selectedPlanet: 'mercury', observation: { zoom: 1 } } }],
+  'sol-venus': [{ label: '✦ 主星图金星精观', atlasState: { view: 'solar', scaleId: 8, selectedPlanet: 'venus', observation: { zoom: 1 } } }],
+  'sol-earth': [
+    { label: '✦ 主星图地球精观', atlasState: { view: 'solar', scaleId: 8, selectedPlanet: 'earth', observation: { zoom: 1 } } },
+    { label: '✈ 近轨实机飞行', flyId: 'earth' },
+  ],
+  'sol-moon': [
+    { label: '✦ 主星图月球精观', atlasState: { view: 'solar', scaleId: 8, selectedPlanet: 'earth', selectedMoon: 'moon', observation: { zoom: 1 } } },
+    { label: '✈ 月球近轨实机', flyId: 'moon' },
+  ],
+  'sol-mars': [
+    { label: '✦ 主星图火星精观', atlasState: { view: 'solar', scaleId: 8, selectedPlanet: 'mars', observation: { zoom: 1 } } },
+    { label: '✈ 火星近轨实机', flyId: 'mars' },
+  ],
+  'sol-jupiter': [
+    { label: '✦ 主星图木星精观', atlasState: { view: 'solar', scaleId: 8, selectedPlanet: 'jupiter', observation: { zoom: 1 } } },
+    { label: '✈ 木星云顶实机', flyId: 'jupiter' },
+  ],
+  'sol-saturn': [
+    { label: '✦ 主星图土星精观', atlasState: { view: 'solar', scaleId: 8, selectedPlanet: 'saturn', observation: { zoom: 1 } } },
+    { label: '✈ 土星环实机', flyId: 'saturn' },
+  ],
+  'sol-uranus': [{ label: '✦ 主星图天王星精观', atlasState: { view: 'solar', scaleId: 8, selectedPlanet: 'uranus', observation: { zoom: 1 } } }],
+  'sol-neptune': [{ label: '✦ 主星图海王星精观', atlasState: { view: 'solar', scaleId: 8, selectedPlanet: 'neptune', observation: { zoom: 1 } } }],
+  'sol-io': [{ label: '✦ 主星图木卫一精观', atlasState: { view: 'solar', scaleId: 8, selectedPlanet: 'jupiter', selectedMoon: 'io', observation: { zoom: 1 } } }],
+  'sol-europa': [{ label: '✦ 主星图木卫二精观', atlasState: { view: 'solar', scaleId: 8, selectedPlanet: 'jupiter', selectedMoon: 'europa', observation: { zoom: 1 } } }],
+  'sol-enceladus': [{ label: '✦ 主星图土卫二精观', atlasState: { view: 'solar', scaleId: 8, selectedPlanet: 'saturn', selectedMoon: 'enceladus', observation: { zoom: 1 } } }],
+  'sol-titan': [{ label: '✦ 主星图土卫六精观', atlasState: { view: 'solar', scaleId: 8, selectedPlanet: 'saturn', selectedMoon: 'titan', observation: { zoom: 1 } } }],
+  'sol-triton': [{ label: '✦ 主星图海卫一精观', atlasState: { view: 'solar', scaleId: 8, selectedPlanet: 'neptune', selectedMoon: 'triton', observation: { zoom: 1 } } }],
+  'world-imp-ecum': [
+    { label: '✦ 探索版近轨精观', exploreQuery: '?system=imperial-core&approach=imp-ecum' },
+    { label: '主星图星系', atlasState: { view: 'solar', scaleId: 7, selectedSystemId: 'imperial-core', observation: { zoom: 1 } } },
+  ],
+  'world-kep-22b': [
+    { label: '✦ 探索版近轨精观', exploreQuery: '?system=kepler-oceanica&approach=kep-22b' },
+    { label: '主星图星系', atlasState: { view: 'solar', scaleId: 7, selectedSystemId: 'kepler-oceanica', observation: { zoom: 1 } } },
+  ],
+  'world-arr-desert': [
+    { label: '✦ 探索版近轨精观', exploreQuery: '?system=arrakis-dune&approach=arr-desert' },
+    { label: '主星图星系', atlasState: { view: 'solar', scaleId: 7, selectedSystemId: 'arrakis-dune', observation: { zoom: 1 } } },
+  ],
+  'world-tr1-e': [
+    { label: '✦ 探索版近轨精观', exploreQuery: '?system=trappist-seven&approach=tr1-e' },
+    { label: '主星图精细界面', atlasState: { view: 'solar', scaleId: 7, selectedSystemId: 'trappist-1', selectedSystemPlanet: 'trappist-1e', observation: { zoom: 1 } } },
+  ],
+};
+
+const ARTIFACT_DESTINATIONS = {
+  'relativistic-black-hole': [
+    { label: '✦ 主星图黑洞精观', atlasState: { view: 'solar', scaleId: 7, selectedSystemId: 'gargantua', observation: { zoom: 1 } } },
+    { label: '探索版近轨', exploreQuery: '?system=gargantua-bh&approach=bh-core' },
+  ],
+  'vela-pulsar-wonder': [
+    { label: '✦ 主星图脉冲星精观', atlasState: { view: 'solar', scaleId: 7, selectedSystemId: 'vela-pulsar', observation: { zoom: 1 } } },
+    { label: '探索版近轨', exploreQuery: '?system=vela-pulsar&approach=vela-ns' },
+  ],
+  'cygnus-binary-wonder': [
+    { label: '✦ 主星图双星精观', atlasState: { view: 'solar', scaleId: 7, selectedSystemId: 'cygnus-binary', observation: { zoom: 1 } } },
+    { label: '探索版近轨', exploreQuery: '?system=cygnus-binary&approach=bin-stars' },
+  ],
+  'dyson-horizon-wonder': [
+    { label: '✦ 主星图戴森阵列', atlasState: { view: 'solar', scaleId: 7, selectedSystemId: 'dyson-horizon', observation: { zoom: 1 } } },
+    { label: '探索版近轨', exploreQuery: '?system=dyson-horizon&approach=dys-ring' },
+  ],
+  'crab-nebula-wonder': [
+    { label: '✦ 主星图蟹状星云', atlasState: { view: 'solar', scaleId: 7, selectedSystemId: 'crab-nebula', observation: { zoom: 1 } } },
+    { label: '探索版深潜', exploreQuery: '?atlasTarget=system:crab-nebula' },
+  ],
+  'ancient-stargate-portal': [
+    { label: '✦ 主星图白玉星门', atlasState: { view: 'solar', scaleId: 7, selectedSystemId: 'elysian-sanctum', observation: { zoom: 1 } } },
+    { label: '探索版星门', exploreQuery: '?system=ancient-gate&approach=ori-gate' },
+  ],
+  'homeport-miniature': [
+    { label: '✦ 探索版帝国母港', exploreQuery: '?system=imperial-core&approach=imp-elysanthem' },
+  ],
+  'frost-starship': [{ label: '✦ 深空探索实机驾驶', exploreQuery: '?system=imperial-core' }],
+  'elysanthem-skiff': [{ label: '✦ 深空探索实机', exploreQuery: '?system=imperial-core' }],
+  'filigree-star-core': [{ label: '✈ 花园基地实机', flyId: 'garden' }],
+  'diamond-star-core': [{ label: '✦ 深空探索实机', exploreQuery: '?system=imperial-core' }],
+  'refractive-star-core': [{ label: '✦ 深空探索实机', exploreQuery: '?system=imperial-core' }],
+};
+
+const MODEL_DESTINATIONS = {
+  'future-courtyard': [{ label: '✈ 实机花园基地', flyId: 'garden' }],
+  'ancient-stargate': [{ label: '✦ 猎户座星门实机', exploreQuery: '?system=ancient-gate&approach=ori-gate' }],
+  'elysanthem-habitat': [{ label: '✦ 帝国母港实机', exploreQuery: '?system=imperial-core&approach=imp-elysanthem' }],
+  'port-bearing-hub': [{ label: '✦ 帝国母港实机', exploreQuery: '?system=imperial-core&approach=imp-elysanthem' }],
+  'port-dock-arm': [{ label: '✦ 帝国母港实机', exploreQuery: '?system=imperial-core&approach=imp-elysanthem' }],
+  'atlas-station': [{ label: '✦ 帝国轨道站实机', exploreQuery: '?system=imperial-core&approach=imp-station' }],
+  'starship-explorer': [{ label: '✦ 深空探索实机', exploreQuery: '?system=imperial-core' }],
+  'elysanthem-shuttle': [{ label: '✦ 深空探索实机', exploreQuery: '?system=imperial-core' }],
+  'escort-frigate': [{ label: '✦ 深空探索实机', exploreQuery: '?system=imperial-core' }],
+  'colony-fleet': [{ label: '✦ 深空探索实机', exploreQuery: '?system=imperial-core' }],
+  'ex27-orion': [{ label: '✦ 星际战斗实机', combat: true }],
+  'fps-viewmodel': [{ label: '✦ 星际战斗实机', combat: true }],
+  'earth-epic': [{ label: '✦ 主星图实时地球', atlasState: { view: 'solar', scaleId: 8, selectedPlanet: 'earth', observation: { zoom: 1 } } }],
+};
+
+function buildObserverDestinations(id, sys, catMeta, expSpec) {
+  const list = [];
+  if (catMeta && !catMeta.isSol) {
+    const atlasState = {
+      view: 'solar',
+      scaleId: 7,
+      selectedSystemId: catMeta.systemId,
+      selectedSystemPlanet: catMeta.planetId,
+      selectedMoon: catMeta.moonId,
+      observation: { zoom: 1 },
+    };
+    list.push({
+      label: catMeta.isMoon ? '✦ 主星图卫星精观' : '✦ 主星图精细界面',
+      atlasState,
+    });
+  }
+  if (expSpec) {
+    list.push({
+      label: list.length ? '探索版近轨飞掠' : '✦ 探索版近轨精观',
+      exploreQuery: `?system=${encodeURIComponent(expSpec.systemId)}&approach=${encodeURIComponent(expSpec.id)}`,
+    });
+  } else if (catMeta && !catMeta.isSol) {
+    const targetParam = catMeta.isMoon
+      ? `moon:${catMeta.systemId}:${catMeta.planetId}:${catMeta.moonId}`
+      : `body:${catMeta.systemId}:${catMeta.planetId}`;
+    list.push({
+      label: '探索版近轨',
+      exploreQuery: `?atlasTarget=${encodeURIComponent(targetParam)}`,
+    });
+  }
+  if (!list.length && sys?.systemId && sys.systemId !== 'other') {
+    list.push({
+      label: '✦ 前往所属星系',
+      atlasState: { view: 'solar', scaleId: 7, selectedSystemId: sys.systemId, observation: { zoom: 1 } },
+    });
+  }
+  return list;
+}
+
+function serializeRealSpec(id, exploreSpec) {
+  if (!exploreSpec) {
+    return `{ id: ${JSON.stringify(id)}, radius, pos: [0, 0, 0], ringTilt: [0.36, 0, 0.14], planetType: 'rock', ring: false }`;
+  }
+  // 彗星在展厅中按 radius 比例自适应彗尾长度，既避免 NaN 又避免彗核过小
+  const isComet = Boolean(exploreSpec.isComet);
+  const specObj = {
+    id,
+    planetType: exploreSpec.planetType,
+    planetVariant: exploreSpec.planetVariant,
+    color: exploreSpec.color,
+    ring: exploreSpec.ring,
+    ringTilt: exploreSpec.ringTilt,
+    ringShadowStrength: exploreSpec.ringShadowStrength,
+    parentId: exploreSpec.parentId,
+    isComet,
+  };
+  const tailExpr = isComet
+    ? `, tailLen: radius * ${Math.min(16, Math.max(10, Math.round((exploreSpec.tailLen || 180) / Math.max(1, exploreSpec.radius || 5.5) * 0.42)))}`
+    : '';
+  return `{ ...${JSON.stringify(specObj)}, radius, pos: [0, 0, 0]${tailExpr} }`;
 }
 
 async function run() {
@@ -168,10 +420,10 @@ async function run() {
       poster,
       source: relSource,
       sizeBytes: size,
+      destinations: MODEL_DESTINATIONS[id] ?? [],
     });
   }
 
-  // Sort models: architecture -> ship -> cosmos -> character, then by size asc (fast first)
   const order = { architecture: 0, ship: 1, cosmos: 2, character: 3 };
   models.sort((a, b) => (order[a.category] ?? 9) - (order[b.category] ?? 9) || a.sizeBytes - b.sizeBytes);
 
@@ -199,42 +451,97 @@ async function run() {
     }
   }
 
-  // 3. Scan celestial-observers and build dynamic orbit-globe registry
-  const labels = await extractCatalogLabels();
+  // 3. Build showcase worlds (Sol + featured exoplanets) + scan celestial-observers
+  const catalogMeta = await extractCatalogMeta();
+  const exploreSpecs = buildExploreSpecMap();
   const obsRoot = resolve(ROOT, 'src/celestial-observers');
   const obsEntries = await readdir(obsRoot, { withFileTypes: true });
   const observers = [];
-  const globeEntries = [];
+  const globeLines = [];
+
+  // 3a. Register solar & featured showcase worlds first
+  for (const w of SHOWCASE_WORLDS) {
+    const obsPosterSrc = resolve(OBSERVER_POSTERS_SRC, `${w.id}.webp`);
+    let poster = posterByObserver.get(w.id) ?? null;
+    if (existsSync(obsPosterSrc)) {
+      await copyIfChanged(obsPosterSrc, resolve(OBSERVER_POSTERS_OUT, `${w.id}.webp`));
+      poster = `./observer-posters/${w.id}.webp`;
+    }
+    const sci = classifyObserverScience(w.id, w.systemId);
+    observers.push({
+      id: w.id,
+      title: w.title,
+      systemId: w.systemId,
+      system: w.system,
+      desc: w.desc,
+      scienceTier: sci.scienceTier,
+      scienceLabel: sci.scienceLabel,
+      scienceNote: sci.scienceNote,
+      files: ['solar-worlds.js'],
+      fileCount: 1,
+      poster,
+      hasPreview: true,
+      showcase: true,
+      curated: true,
+      isMoon: /^sol-(io|europa|enceladus|titan|triton)$/.test(w.id),
+      planetType: 'showcase',
+      traits: [sci.scienceLabel, ...(w.traits ?? [])],
+      destinations: SHOWCASE_DESTINATIONS[w.id] ?? [],
+    });
+    globeLines.push(
+      `  ${JSON.stringify(w.id)}: () => import("./solar-worlds.js").then((m) => { const item = m.SHOWCASE_WORLDS.find((x) => x.id === ${JSON.stringify(w.id)}); return (THREE, radius) => item.load(THREE, radius); }),`,
+    );
+  }
+
+  // 3b. Scan all celestial-observers directories
+  const scannedGlobes = [];
   for (const entry of obsEntries) {
     if (!entry.isDirectory() || entry.name.startsWith('_')) continue;
     const id = entry.name;
     const dir = resolve(obsRoot, id);
     const files = (await readdir(dir)).sort();
     const sys = inferSystem(id);
-    const orbitFile =
-      files.find((f) => /^orbit-globe\.(m?js)$/.test(f)) ||
-      files.find((f) => /^globe\.(m?js)$/.test(f));
-    let previewExport = null;
-    let previewKind = null;
-    if (orbitFile) {
-      const src = await readFile(resolve(dir, orbitFile), 'utf8');
-      const mTr = src.match(/export\s+function\s+((?:create|make|build)\w+)\s*\(\s*(?:THREE|T)\s*,\s*(?:radius|r)\s*\)/);
-      const mSpec = !mTr && src.match(/export\s+function\s+((?:create|make|build)\w+)\s*\(\s*(?:THREE|T)\s*,\s*(?:spec|w)\s*,\s*(?:star|starPos)\s*\)/);
-      const mRad = !mTr && !mSpec && src.match(/export\s+function\s+((?:create|make|build)\w+)\s*\(\s*radius\s*\)/);
-      if (mTr) {
-        previewExport = mTr[1];
-        previewKind = 'tr';
-      } else if (mSpec) {
-        previewExport = mSpec[1];
-        previewKind = 'spec';
-      } else if (mRad) {
-        previewExport = mRad[1];
-        previewKind = 'r';
-      }
-      if (previewExport) {
-        globeEntries.push({ id, path: `../celestial-observers/${id}/${orbitFile}`, fn: previewExport, kind: previewKind });
+    const expSpec = exploreSpecs.get(id) ?? null;
+    const catMeta = catalogMeta.get(id) ?? null;
+
+    let hasPreview = false;
+    if (CUSTOM_GLOBE_ADAPTERS[id]) {
+      hasPreview = true;
+      const specExpr = serializeRealSpec(id, expSpec);
+      scannedGlobes.push({ id, line: `  ${JSON.stringify(id)}: ${CUSTOM_GLOBE_ADAPTERS[id].code(specExpr)},` });
+    } else {
+      const orbitFile =
+        files.find((f) => /^orbit-globe\.(m?js)$/.test(f)) ||
+        files.find((f) => /^globe\.(m?js)$/.test(f));
+      if (orbitFile) {
+        const src = await readFile(resolve(dir, orbitFile), 'utf8');
+        const mTr = src.match(/export\s+function\s+((?:create|make|build)\w+)\s*\(\s*(?:THREE|T)\s*,\s*(?:radius|r)\s*\)/);
+        const mSpec = !mTr && src.match(/export\s+function\s+((?:create|make|build)\w+)\s*\(\s*(?:THREE|T)\s*,\s*(?:spec|w|s)\s*,\s*(?:star|starPos)\s*\)/);
+        const mRad = !mTr && !mSpec && src.match(/export\s+function\s+((?:create|make|build)\w+)\s*\(\s*radius\s*\)/);
+        const relPath = `../celestial-observers/${id}/${orbitFile}`;
+        if (mTr) {
+          hasPreview = true;
+          scannedGlobes.push({
+            id,
+            line: `  ${JSON.stringify(id)}: () => import(${JSON.stringify(relPath)}).then((m) => m.${mTr[1]}),`,
+          });
+        } else if (mSpec) {
+          hasPreview = true;
+          const specExpr = serializeRealSpec(id, expSpec);
+          scannedGlobes.push({
+            id,
+            line: `  ${JSON.stringify(id)}: () => import(${JSON.stringify(relPath)}).then((m) => (THREE, radius) => m.${mSpec[1]}(THREE, ${specExpr}, new THREE.Vector3(-12, 8, 10))),`,
+          });
+        } else if (mRad) {
+          hasPreview = true;
+          scannedGlobes.push({
+            id,
+            line: `  ${JSON.stringify(id)}: () => import(${JSON.stringify(relPath)}).then((m) => (_THREE, radius) => m.${mRad[1]}(radius)),`,
+          });
+        }
       }
     }
+
     const obsPosterSrc = resolve(OBSERVER_POSTERS_SRC, `${id}.webp`);
     let poster = posterByObserver.get(id) ?? null;
     if (existsSync(obsPosterSrc)) {
@@ -244,44 +551,71 @@ async function run() {
     const hasGlobe = files.some((f) => /globe|orbit-globe/i.test(f));
     const hasNative = files.some((f) => /native/i.test(f));
     const hasTerrain = files.some((f) => /terrain|relief|basin/i.test(f));
+    const title = expSpec?.name ?? catMeta?.name ?? id;
+    const desc = expSpec?.desc ?? null;
+    const planetType = expSpec?.planetType ?? (catMeta?.kind?.includes('气态') ? 'gas' : catMeta?.kind?.includes('冰巨') ? 'iceGiant' : null);
+    const baseColor = expSpec?.color ?? null;
+
+    const isMoon = Boolean(
+      catMeta?.isMoon ||
+      expSpec?.parentId ||
+      /(?:-(?:i|ii|iii)|-moon)$/.test(id),
+    );
+    const FEATURED_MOONS = new Set(['ghalo-ii', 'velad-i', 'ctitan-i', 'scrown-ii']);
+    const curated = Boolean(hasPreview && (!isMoon || FEATURED_MOONS.has(id)));
+
+    const resolvedSystemId = catMeta?.systemId ?? expSpec?.systemId ?? sys.systemId;
+    const sci = classifyObserverScience(id, resolvedSystemId);
     observers.push({
       id,
-      title: labels.get(id) ?? id,
-      systemId: sys.systemId,
+      title,
+      systemId: resolvedSystemId,
       system: sys.system,
+      desc,
+      scienceTier: sci.scienceTier,
+      scienceLabel: sci.scienceLabel,
+      scienceNote: sci.scienceNote,
+      planetType,
+      color: baseColor,
+      hasRing: Boolean(expSpec?.ring || catMeta?.hasRing),
       files,
       fileCount: files.length,
       poster,
-      hasPreview: Boolean(previewExport),
+      hasPreview,
+      showcase: false,
+      isMoon,
+      curated,
+      destinations: buildObserverDestinations(id, sys, catMeta, expSpec),
       traits: [
-        previewExport ? '可交互真身' : null,
+        sci.scienceLabel,
+        hasPreview ? '可交互真身' : null,
+        curated ? '殿堂主力' : (isMoon ? '星系卫星' : null),
         hasGlobe ? '独立球体' : null,
         hasTerrain ? '地貌模型' : null,
         hasNative ? '原生观测' : null,
       ].filter(Boolean),
     });
   }
-  observers.sort(
-    (a, b) =>
-      Number(Boolean(b.hasPreview)) - Number(Boolean(a.hasPreview)) ||
+
+  // Sort: showcase worlds first (Sol -> Featured Exoplanets), then previewable observers, then non-previewable
+  observers.sort((a, b) => {
+    const rank = (x) => (x.systemId === 'sol' ? 0 : x.systemId === 'featured-worlds' ? 1 : x.hasPreview ? 2 : 3);
+    const rd = rank(a) - rank(b);
+    if (rd !== 0) return rd;
+    if (a.showcase && b.showcase) return 0;
+    return (
       Number(Boolean(b.poster)) - Number(Boolean(a.poster)) ||
       a.system.localeCompare(b.system, 'zh-CN') ||
-      a.id.localeCompare(b.id),
-  );
+      a.id.localeCompare(b.id)
+    );
+  });
 
-  globeEntries.sort((a, b) => a.id.localeCompare(b.id));
+  scannedGlobes.sort((a, b) => a.id.localeCompare(b.id));
   const registryLines = [
     '// Auto-generated by tools/build-gallery.mjs — do not edit manually.',
     'export const ORBIT_GLOBE_LOADERS = {',
-    ...globeEntries.map((g) => {
-      if (g.kind === 'spec') {
-        return `  ${JSON.stringify(g.id)}: () => import(${JSON.stringify(g.path)}).then((m) => (THREE, radius) => m.${g.fn}(THREE, { id: ${JSON.stringify(g.id)}, radius, pos: [0, 0, 0], ringTilt: [0.36, 0, 0.14], planetType: 'desert', ring: true }, new THREE.Vector3(-12, 8, 10))),`;
-      }
-      if (g.kind === 'r') {
-        return `  ${JSON.stringify(g.id)}: () => import(${JSON.stringify(g.path)}).then((m) => (_THREE, radius) => m.${g.fn}(radius)),`;
-      }
-      return `  ${JSON.stringify(g.id)}: () => import(${JSON.stringify(g.path)}).then((m) => m.${g.fn}),`;
-    }),
+    ...globeLines,
+    ...scannedGlobes.map((g) => g.line),
     '};',
     '',
   ];
@@ -321,16 +655,25 @@ async function run() {
       await copyIfChanged(posterSrc, resolve(ARTIFACT_POSTERS_OUT, `${a.id}.webp`));
       poster = `./artifact-posters/${a.id}.webp`;
     }
-    artifacts.push({ id: a.id, title: a.title, tag: a.tag, desc: a.desc, source: a.source, poster });
+    artifacts.push({
+      id: a.id,
+      title: a.title,
+      tag: a.tag,
+      desc: a.desc,
+      source: a.source,
+      poster,
+      destinations: ARTIFACT_DESTINATIONS[a.id] ?? [],
+    });
   }
 
+  const previewableCount = globeLines.length + scannedGlobes.length;
   const manifest = {
     generatedAt: new Date().toISOString(),
     counts: {
       models: models.length,
       artifacts: artifacts.length,
       observers: observers.length,
-      previewableObservers: globeEntries.length,
+      previewableObservers: previewableCount,
       flights: flights.length,
       posters: posters.length,
       total: models.length + artifacts.length + observers.length + flights.length + posters.length,
@@ -344,11 +687,11 @@ async function run() {
 
   await writeFile(resolve(OUT_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2), 'utf8');
 
-  // 5. Copy HTML & CSS
+  // 6. Copy HTML & CSS
   await copyFile(resolve(ROOT, 'src/gallery/index.html'), resolve(OUT_DIR, 'index.html'));
   await copyFile(resolve(ROOT, 'src/gallery/gallery.css'), resolve(OUT_DIR, 'gallery.css'));
 
-  // 6. Bundle standalone Three.js viewer with lazy chunks for orbit globes
+  // 7. Bundle standalone Three.js viewer with lazy chunks for orbit globes & solar worlds
   await build({
     entryPoints: [resolve(ROOT, 'src/gallery/gallery.js')],
     bundle: true,
@@ -370,7 +713,7 @@ async function run() {
         counts: manifest.counts,
         skippedGlbs,
         viewerBundleKB: Math.round(jsStat.size / 1024),
-        lazyGlobes: globeEntries.length,
+        lazyGlobes: previewableCount,
       },
       null,
       2,

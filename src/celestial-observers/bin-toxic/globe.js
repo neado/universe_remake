@@ -75,15 +75,17 @@ vec3 upper(vec3 p,float mu){
   float fleck=.36*h.z+.31*j.x+.24*k.w+.16*t.y;
   float density=.49+.22*l.x+.18*l.z+.15*m.x+.39*wisps+.25*fleck;
   density+=.22*crest-.28*trough+.15*polar+.07*gauss(q.y+.73,.17);
-  vec3 cloud=mix(vec3(.087,.045,.038),vec3(.38,.225,.101),smoothstep(-.03,.52,density));
-  cloud=mix(cloud,vec3(.84,.67,.41),smoothstep(.36,.81,density));
-  cloud=mix(cloud,vec3(.90,.79,.60),.30*smoothstep(.095,.32,fleck+.09*wisps));
-  float light=smoothstep(-.125,.14,p.z)*pow(clamp((p.z+.13)/1.13,.001,1.),.51);
-  float haze=pow(1.-mu,2.1);
-  cloud=mix(cloud,vec3(.87,.74,.51),.47*haze);
-  cloud*=light*(.43+.57*sqrt(mu));
-  cloud+=vec3(.045,.031,.019)*smoothstep(-.10,.19,p.z)*pow(1.-mu,5.);
-  return cloud+vec3(.0011,.0013,.0021);
+  vec3 cloud=mix(vec3(.062,.034,.044),vec3(.44,.25,.105),smoothstep(-.04,.48,density));
+  cloud=mix(cloud,vec3(.90,.72,.44),smoothstep(.34,.78,density));
+  cloud=mix(cloud,vec3(.98,.90,.72),.36*smoothstep(.08,.30,fleck+.12*wisps));
+  cloud*=.88+.24*smoothstep(-.25,.35,wisps+fleck*.5);
+  float light=smoothstep(-.18,.15,p.z)*pow(clamp((p.z+.18)/1.18,.001,1.),.50);
+  float haze=pow(1.-mu,2.5);
+  cloud=mix(cloud,vec3(.96,.82,.56),.38*haze);
+  cloud*=light*(.48+.52*sqrt(mu))*1.24;
+  cloud+=vec3(.92,.64,.34)*smoothstep(-.14,.22,p.z)*pow(1.-mu,3.5)*.32;
+  cloud+=vec3(.18,.44,.84)*smoothstep(.15,-.25,p.z)*pow(1.-mu,3.2)*.24;
+  return cloud+vec3(.008,.012,.020)*(1.-light);
 }
 vec3 lower(vec3 p,float mu){
   // Tangent frame at azimuth ~127 degrees. A curved, asymmetric bank spans

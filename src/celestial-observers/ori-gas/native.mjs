@@ -1,13 +1,9 @@
 import * as T from 'three';
 import {epochs,flow,displacement} from './model.mjs';
 import {vertexShader,fragmentShader} from './shaders.mjs';
+import { createSeededNoiseTexture } from '../../scene/celestial-primitives.js';
 const active=new WeakSet(), shells=new Set(['PlanetaryDynamicCloudShell','PlanetaryPolarAuroraShell']);
-function lattice(){
- const data=new Uint8Array(128*128*4);let n=0xfa16d5;
- for(let i=0;i<data.length;i++){n^=n<<13;n^=n>>>17;n^=n<<5;data[i]=n&255;}
- const tex=new T.DataTexture(data,128,128,T.RGBAFormat);tex.wrapS=tex.wrapT=T.RepeatWrapping;
- tex.minFilter=tex.magFilter=T.LinearFilter;tex.needsUpdate=true;return tex;
-}
+const lattice = () => createSeededNoiseTexture(T, 0xfa16d5);
 // Replace the existing sphere's actual flight material; ring geometry, camera and HUD stay native.
 export function createNativeEffect({body,id,radius,systemId,route}={}){
  if(id!=='ori-gas'||systemId!=='ancient-gate'||route!=='deep-approach:ori-gas'||!body?.isObject3D||active.has(body)||!(radius>0&&Number.isFinite(radius)))return null;

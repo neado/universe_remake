@@ -45,7 +45,7 @@ const ease = u => {
 export function samplePose(preview, yaw) {
   const { name } = preview;
   const elapsed = Number.isFinite(preview.elapsed) ? Math.max(0,preview.elapsed) : 0;
-  const pose = { yaw, motionKey:preview, lift:0 };
+  const pose = { yaw, motionKey:preview, lift:0, gait:0, stride:0, forward:0, strafe:0 };
   if (name === 'run' || name === 'jog' || name === 'side') {
     const lateral = name === 'side';
     const sprinting = name === 'run';

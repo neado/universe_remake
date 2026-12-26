@@ -27,7 +27,13 @@ import { createExploreLedger } from './explore-save.js';
 import { buildUnifiedSaveSummary } from '../save-bridge.js';
 import { bindTranslationControls } from './translation-stick.js';
 import { ExploreScene, STAR_SYSTEMS } from './explore-scene.js';
+import { atlasSystemId, resolveExploreRoute } from '../data/explore-route-registry.js';
+import { encodeAtlasReturn } from '../atlas-return.js';
+import { bindStarNavigation } from './star-navigation.js';
 import { bindSkyPanel } from './sky-panel.js';
+import { bindDriftHelm } from './drift-helm.js';
+import { bindFlightLens } from '../scene/flight-lens-control.js';
+import { bindVoyageChart } from './voyage-chart.js';
 import { bindWalkLook, walkCommand, walkHud } from './homeport-walk-hud.js';
 import { HOMEPORT_SYSTEM } from './homeport-approach.js';
 import { syncDustFan } from '../celestial-observers/dys-belt/index.js';
@@ -65,6 +71,7 @@ import { skyLabel } from './sky-pass.js';
 import { endPass } from './sky-navigation.js';
 import { attachGpuSwitchControl } from '../utils/gpu-preference.js';
 import { SightseeingArchive, AutoTourScheduler } from './sightseeing-manager.js';
+import { createPostcardStore } from './postcard-store.js';
 
 const canvas = document.getElementById('explore-canvas');
 // The bundled page lives one directory below the shared web assets. The
@@ -89,7 +96,7 @@ const sysSpecEl = document.getElementById('sys-spec');
 const discoverEl = document.getElementById('discover-count');
 const supplyEl = document.getElementById('supply-status');
 const drawerEl = document.getElementById('starmap-drawer');
-const listEl = document.getElementById('starmap-list');
+const navigationDrawerEl = document.getElementById('atlas-navigation-drawer');
 const scanToastEl = document.getElementById('scan-toast');
 const choicesEl = document.getElementById('encounter-choices');
 const warpBannerEl = document.getElementById('warp-banner');
@@ -237,9 +244,9 @@ const bridgeAudio = {
     // Crystalline azure-gold glass resonance chord on shield crossing
     [440, 712, 1152].forEach((f, i) => this.tone(f, 1.35 - i * 0.18, 'sine', 0.036 - i * 0.008));
   },
-  tone(freq, dur, type = 'sine', gainVal = 0.08, sweepTo = null) {
+  tone(freq, dur, type = 'sine', gainVal = 0.08, sweepTo = null, delay = 0, pan = 0) {
     if (!this.enabled || !this.ctx) return;
-    const now = this.ctx.currentTime;
+    const now = this.ctx.currentTime + delay;
     const osc = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     osc.type = type;
@@ -247,7 +254,12 @@ const bridgeAudio = {
     if (sweepTo) osc.frequency.exponentialRampToValueAtTime(sweepTo, now + dur);
     g.gain.setValueAtTime(gainVal, now);
     g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-    osc.connect(g).connect(this.output);
+    osc.connect(g);
+    if (pan && this.ctx.createStereoPanner) {
+      const channel = this.ctx.createStereoPanner();
+      channel.pan.value = pan;
+      g.connect(channel).connect(this.output);
+    } else g.connect(this.output);
     osc.start(now);
     osc.stop(now + dur);
   },
@@ -262,9 +274,6 @@ const bridgeAudio = {
   intraWarp() {
     this.tone(128, 1.15, 'triangle', 0.095, 520);
     this.tone(256, 0.95, 'sine', 0.045, 760);
-    if (this.enabled && this.ctx) {
-      setTimeout(() => this.tone(320, 0.72, 'sine', 0.05, 92), 950);
-    }
   },
   shield() { this.tone(240, 0.25, 'sine', 0.06, 360); },
   orbitalBurn() {
@@ -608,7 +617,6 @@ function syncColonyPanel(st) {
           }
           if (ev.target?.closest?.('[data-quick-warp]')) {
             ev.stopPropagation();
-            bridgeAudio.warp();
             scene.warpToWonder?.(item.id);
             return;
           }
@@ -826,6 +834,7 @@ function renderStatus(st) {
   const shuttleBtn = document.getElementById('btn-landing-shuttle');
   if (shuttleBtn) {
     shuttleBtn.hidden = st.systemId !== 'imperial-core';
+    shuttleBtn.classList.toggle('is-launched', Boolean(st.shuttleActive));
     shuttleBtn.textContent = st.shuttleActive ? '回收登陆艇 [L]' : '放飞登陆艇 [L]';
   }
   if (sysNameEl) sysNameEl.textContent = st.systemName;
@@ -860,6 +869,8 @@ function renderStatus(st) {
     ringEntryBtn.textContent = st.ringEntryAssist ? '入环视角·开 [J]' : '入环视角·关 [J]';
   }
   if (ringDiveBtn) {
+    ringDiveBtn.classList.toggle('at-homeport', st.lockedWonderId === 'homeport-ring' || st.lockedWonderId === 'imp-station');
+    ringDiveBtn.classList.toggle('has-journey', Boolean(st.journeySubject));
     const canDive = Boolean(st.hasSystemDive) && st.cameraMode !== 'galaxy' && st.cameraMode !== 'scenic';
     ringDiveBtn.hidden = !canDive;
     const diving = Boolean(st.activeDiveActive);
@@ -867,7 +878,7 @@ function renderStatus(st) {
     const idleLabel = st.systemId === 'imperial-core' ? '天穹俯冲' : '奇观俯冲';
     ringDiveBtn.textContent = diving ? '中止俯冲' : idleLabel;
   }
-  if (st.ringEntryInAir && !prevRingEntryInAir && !st.ringRailTour?.active &&
+  if (st.ringEntryInAir && !prevRingEntryInAir && !st.ringDiveActive && !st.ringRailTour?.active &&
       !st.intraWarp && !st.skyPass && st.warpState === 'idle' && scanToastEl) {
     document.getElementById('scan-kind').textContent = '端面防护罩 · 空气腔体';
     document.getElementById('scan-title').textContent = '已进入 28,000 km 环内全空间大气';
@@ -893,8 +904,7 @@ function renderStatus(st) {
     const s = b.dataset.scale;
     const active = (s === 'chase' && (st.cameraMode === 'chase' || st.cameraMode === 'cruise' || st.cameraMode === 'flyby'))
       || (s === 'bridge' && st.cameraMode === 'bridge')
-      || (s === 'system' && st.cameraMode === 'system')
-      || (s === 'galaxy' && st.cameraMode === 'galaxy');
+      || (s === 'system' && st.cameraMode === 'system');
     b.classList.toggle('is-active', active);
   });
   document.querySelectorAll('[data-weapon]').forEach((b) => {
@@ -925,14 +935,7 @@ function renderStatus(st) {
   document.body.classList.toggle('is-cinematic-dive', isCinematicDive);
   if (cinematicDiveHudEl) {
     if (isCinematicDive) {
-      cinematicDiveHudEl.hidden = false;
-      if (st.wonderDiveActive) {
-        const sub = st.wonderDiveSubtitle ? ` · ${st.wonderDiveSubtitle}` : ' · 电影广角掠影';
-        cinematicDiveHudEl.textContent = `✦ ${st.wonderDiveName || '奇观俯冲'}${sub} · [Esc] 随时接管驾驶`;
-      } else {
-        const metricText = st.ringDiveMetricLabel || `离地 ${st.ringDiveAltitudeKm ?? 0} km`;
-        cinematicDiveHudEl.textContent = `${st.ringDiveName || '天穹俯冲 2.0'} · ${metricText} · [Shift+P] 切换航线 · [Esc] 接管驾驶`;
-      }
+      showDiveControls(st);
     } else if (!isScenic && st.portApproach) {
       showPortApproach(st.portApproach);
     } else {
@@ -940,7 +943,7 @@ function renderStatus(st) {
     }
   }
   if (topBarEl) topBarEl.hidden = isScenic;
-  if (controlsEl) controlsEl.hidden = isScenic || st.cameraMode === 'galaxy';
+  if (controlsEl) controlsEl.hidden = isScenic || (st.cameraMode === 'galaxy' && !st.skyPass && !st.freeDrift);
   if (exitScenicBtn) exitScenicBtn.hidden = !isScenic;
   document.querySelectorAll('[data-imp]').forEach((b) => {
     b.classList.toggle('is-active', Number(b.dataset.imp) === st.impulseLevel);
@@ -954,6 +957,10 @@ function renderStatus(st) {
       warpBannerEl.hidden = false;
       warpTitleEl.textContent = '曲速引擎充能';
       warpSubEl.textContent = '正在对齐航道';
+    } else if (st.warpState === 'streaking' && st.warpScaleCinema) {
+      warpBannerEl.hidden = false;
+      warpTitleEl.textContent = st.warpScaleCinema.label;
+      warpSubEl.textContent = st.warpScaleCinema.detail;
     } else if (st.warpState === 'streaking') {
       warpBannerEl.hidden = false;
       warpTitleEl.textContent = 'WARP 8';
@@ -963,11 +970,16 @@ function renderStatus(st) {
       warpBannerEl.hidden = true;
     }
   }
-  renderStarMap(st.systemId);
 }
 
-const requestedSystem = new URLSearchParams(location.search).get('system');
-const initialSystemId = STAR_SYSTEMS.find(s => s.id === requestedSystem)?.id;
+const startParams = new URLSearchParams(location.search);
+const driftId = startParams.get('roam');
+const driftSector = driftId && STAR_SYSTEMS.find(s=>s.wonders.some(w=>w.id===driftId));
+const exactTarget = startParams.get('atlasTarget');
+const requestedSystem = exactTarget?.match(/^(?:body|moon|system):([^:]+)/)?.[1] ?? driftSector?.id ?? startParams.get('system') ?? (startParams.has('expedition') ? HOMEPORT_SYSTEM : null);
+const route = resolveExploreRoute(requestedSystem);
+const initialSystemId = STAR_SYSTEMS.find(s => s.id === requestedSystem)?.id ?? route?.exploreId;
+const chartTarget = exactTarget ?? (!initialSystemId && route?.key);
 const host = createAtlasHost(canvas);
 const { ledger, migration } = createExploreLedger({ initialSystemId: initialSystemId ?? STAR_SYSTEMS[0].id });
 const scene = new ExploreScene(canvas, { renderer: host.atlas.renderer, ledger, initialSystemId, starshipUrl, shuttleUrl, stationUrl, stargateUrl, frigateUrl, colonyFleetUrl, outpostUrl, colonyComplexUrl, elysanthemUrl, onStateChange: renderStatus });
@@ -982,7 +994,8 @@ scene.onResonanceTrigger = (beacon, newlyDiscovered) => {
   // berth. Keep the delivery receipt visible while still logging the beacon.
   if (scene.dockedAtPort) return;
   bridgeAudio.portalCross();
-  if (scanToastEl) {
+  // Keep the chime and archive discovery, but leave the flyover unobstructed.
+  if (scanToastEl && !scene.ringDive?.active) {
     document.getElementById('scan-kind').textContent = newlyDiscovered ? '✦ 准晶共鸣激活 · 已入档案' : '✦ 准晶共鸣回响';
     document.getElementById('scan-title').textContent = beacon.name;
     const sum = scene.archiveStore?.getSummary();
@@ -1009,7 +1022,7 @@ orbitalHudEl.innerHTML = `
   <div class="orbital-hud-head">
     <span id="orb-state-pill" class="orbital-state-pill state-orbit">自由巡航</span>
     <strong id="orb-body-label">开放星域</strong>
-    <small id="orb-grid-label">网格·关 [M]</small>
+    <small id="orb-grid-label">网格·关 [Shift M]</small>
   </div>
   <div class="orbital-telemetry-row">
     <span><small>轨高</small><b id="orb-alt">0 km</b></span>
@@ -1050,7 +1063,7 @@ function syncOrbitalHud() {
   if (!tel) return;
   const st = tel.state || 'FREE';
   const gridMode = scene.spacetimeGrid?.visibilityMode || 'off';
-  const gridTxt = gridMode === 'on' ? '网格·常开 [M]' : (gridMode === 'off' ? '网格·关 [M]' : '网格·自动 [M]');
+  const gridTxt = gridMode === 'on' ? '网格·常开 [Shift M]' : (gridMode === 'off' ? '网格·关 [Shift M]' : '网格·自动 [Shift M]');
   const showHud = st !== 'FREE' || gridMode === 'on';
   orbitalHudEl.hidden = !showHud;
 
@@ -1089,13 +1102,9 @@ function syncOrbitalHud() {
       orbitalToastEl.innerHTML = `
         <span>轨道已锁定 · <b>${tel.hostBody?.name || '行星'}</b></span>
         <button data-orb-act="burn">脱轨点火 [G]</button>
-        <button data-orb-act="grid">时空网格 [M]</button>
+        <button data-orb-act="grid">时空网格 [Shift M]</button>
         <button data-orb-act="free">解除轨道 [F]</button>
       `;
-    } else if (st === 'TRANSFER_CRUISE') {
-      orbitalToastEl.hidden = false;
-      const slingBtn = tel.slingshotReady ? `<button data-orb-act="slingshot">引力弹弓 [V]</button>` : '';
-      const surfBtn = tel.metricSurfReady ? `<button data-orb-act="metric">曲率滑降 [X]</button>` : '';
       orbitalToastEl.innerHTML = `
         <span>星际转移中 · 目标 <b>${tel.targetBody?.name || '天体'}</b></span>
         ${slingBtn}${surfBtn}
@@ -1124,48 +1133,9 @@ orbitalToastEl.addEventListener('click', (e) => {
   else if (act === 'free') scene.disengageOrbit();
 });
 
-let lastStarMapCount = -1;
-function renderStarMap(currentId) {
-  if (!listEl) return;
-  if (lastStarMapCount !== STAR_SYSTEMS.length) {
-    lastStarMapCount = STAR_SYSTEMS.length;
-    listEl.innerHTML = '';
-
-    const innerWarpBtn = document.createElement('button');
-    innerWarpBtn.className = 'sys-card';
-    innerWarpBtn.innerHTML = `
-      <div class="sys-row"><span>✦ 跃迁直达 · 28,000 km 母港环内空域</span><span>0.0 LY</span></div>
-      <small>环内跃迁信标 · 直接空降在 2,800 km 宽满空间空气腔体，仰望 10:1 活体生态环与主地标</small>
-    `;
-    innerWarpBtn.addEventListener('click', () => {
-      drawerEl.hidden = true;
-      bridgeAudio.warp();
-      scene.warpToHomeportInterior();
-    });
-    listEl.appendChild(innerWarpBtn);
-
-    for (const sys of STAR_SYSTEMS) {
-      const btn = document.createElement('button');
-      btn.className = 'sys-card';
-      btn.dataset.sysId = sys.id;
-      btn.innerHTML = `
-        <div class="sys-row"><span>${sys.name}</span><span>${sys.distanceLy}</span></div>
-        <small>${sys.spectral} · ${sys.summary}</small>
-      `;
-      btn.addEventListener('click', () => {
-        drawerEl.hidden = true;
-        bridgeAudio.warp();
-        scene.startWarp(sys.id);
-      });
-      listEl.appendChild(btn);
-    }
-  }
-  listEl.querySelectorAll('[data-sys-id]').forEach((btn) => {
-    btn.classList.toggle('is-current', btn.dataset.sysId === currentId);
-  });
-}
 
 function doScan() {
+  if (document.body.classList.contains('unidentified')) return skyPanel.ping();
   bridgeAudio.scan();
   const res = scene.triggerScan();
   renderStatus(scene.getStatus());
@@ -1206,7 +1176,6 @@ function warpToNextSystem() {
   const cur = scene.getStatus().systemId;
   const idx = STAR_SYSTEMS.findIndex((s) => s.id === cur);
   const next = STAR_SYSTEMS[(idx + 1) % STAR_SYSTEMS.length];
-  bridgeAudio.warp();
   scene.startWarp(next.id);
 }
 
@@ -1215,7 +1184,9 @@ function returnToAtlas() {
   const source = new URLSearchParams(location.hash.slice(1));
   const standalone = location.protocol === 'file:' || source.get('standalone') === '1';
   const destination = new URL(standalone ? '../atlas-drift.html' : '../index.html', location.href);
-  const atlas = source.get('atlas');
+  const original = source.get('atlas');
+  const atlas = original && !scene.warpTargetId && (!initialSystemId || scene.currentSystemId === initialSystemId)
+    ? original : encodeAtlasReturn({view:'solar', scaleId:7, selectedSystemId:atlasSystemId(scene.currentSystemId), observation:{zoom:1}});
   if (atlas && atlas.length <= 2048) destination.hash = new URLSearchParams({ atlas }).toString();
   location.href = destination.href;
 }
@@ -1351,13 +1322,19 @@ enableHorizontalBarScroll(document.querySelector('.ops-group'));
 
 const settingsMenuBtn = document.getElementById('btn-settings-menu');
 const settingsPopoverEl = document.getElementById('bridge-settings-popover');
+for (const shortcut of settingsPopoverEl.querySelectorAll('[data-helm-link]')) {
+  shortcut.onclick = () => {
+    setSettingsPopoverOpen(false);
+    document.getElementById(shortcut.dataset.helmLink).click();
+  };
+}
 function setSettingsPopoverOpen(open) {
   if (!settingsPopoverEl || !settingsMenuBtn) return;
   const next = Boolean(open);
   settingsPopoverEl.hidden = !next;
   settingsMenuBtn.setAttribute('aria-expanded', String(next));
   settingsMenuBtn.classList.toggle('is-open', next);
-  if (next && drawerEl) drawerEl.hidden = true;
+  if (next && drawerEl.open) voyageChart.close();
 }
 settingsMenuBtn?.addEventListener('click', (e) => {
   e.stopPropagation();
@@ -1370,11 +1347,6 @@ document.addEventListener('pointerdown', (e) => {
 });
 
 document.getElementById('btn-quality')?.addEventListener('click', () => scene.toggleQualityMode());
-document.getElementById('btn-starmap')?.addEventListener('click', () => {
-  setSettingsPopoverOpen(false);
-  drawerEl.hidden = !drawerEl.hidden;
-});
-document.getElementById('btn-close-map')?.addEventListener('click', () => { drawerEl.hidden = true; });
 document.getElementById('btn-approach')?.addEventListener('click', () => {
   const tel = scene.getFlightTelemetry();
   if (tel?.autopilotActive) scene.stopApproach();
@@ -1392,10 +1364,6 @@ document.getElementById('btn-voyager-tour')?.addEventListener('click', () => {
   } else {
     scene.startVoyagerGrandTour?.();
   }
-});
-document.getElementById('btn-interactive-starmap')?.addEventListener('click', () => {
-  setSettingsPopoverOpen(false);
-  scene.openInteractiveStarMap?.();
 });
 document.getElementById('btn-shield')?.addEventListener('click', () => { bridgeAudio.shield(); scene.toggleShield(); });
 document.getElementById('btn-phaser')?.addEventListener('click', () => { fireActiveWeapon(); });
@@ -1520,16 +1488,33 @@ function toggleDock() {
   renderStatus(scene.getStatus());
 }
 
+function showDiveControls(st) {
+  const compact = window.innerWidth < 680;
+  const name = st.wonderDiveActive ? (st.wonderDiveName || '奇观俯冲') : (st.ringDiveName || '天穹俯冲');
+  const metric = st.wonderDiveActive ? (st.wonderDiveSubtitle || '电影广角掠影') : st.ringDiveMetricLabel;
+  const controls = st.journeyProgress != null ? ' · [C] 换机位' : st.wonderDiveActive ? '' : ' · [Shift+P] 切换航线';
+  const text = compact
+    ? `${st.wonderDiveActive ? name : metric} · 接管驾驶`
+    : `${name} · ${metric}${controls} · [Esc] 接管驾驶`;
+  if (cinematicDiveHudEl.textContent !== text) cinematicDiveHudEl.textContent = text;
+  if (cinematicDiveHudEl.hidden) cinematicDiveHudEl.hidden = false;
+  if (cinematicDiveHudEl.disabled) cinematicDiveHudEl.disabled = false;
+}
+
 function showPortApproach(pa) {
   const port = pa.port === 'twin-arc' ? '双弧港' : '母港';
   const canDock = pa.docked || (pa.inRange && pa.speedOk);
   const text = pa.docked ? port + ' · 离泊 [H]' : canDock ? port + ' · 对接 [H]'
-    : port + ' · 距泊位 ' + pa.dist + ' u · 需 ≤ ' + pa.radius + ' u，航速 ≤ ' + pa.maxSpeed;
+    : port + ' · ' + (pa.inRange ? '已到泊位' : '距泊位 ' + Math.round(pa.dist * 10) + ' km')
+      + (!pa.speedOk ? '　减速至 ' + pa.maxSpeed * 10 + ' km/s [K]' : '　靠近至 ' + pa.radius * 10 + ' km');
   cinematicDiveHudEl.hidden = false;
   if (cinematicDiveHudEl.textContent !== text) cinematicDiveHudEl.textContent = text;
   cinematicDiveHudEl.disabled = !canDock;
 }
-cinematicDiveHudEl?.addEventListener('click', toggleDock);
+cinematicDiveHudEl?.addEventListener('click', () => {
+  if (scene.ringDive?.active || scene.wonderDive?.active) scene.stopWonderDive();
+  else toggleDock();
+});
 
 document.getElementById('btn-landing-shuttle')?.addEventListener('click', toggleShuttle);
 document.querySelectorAll('[data-imp]').forEach((btn) => {
@@ -1568,26 +1553,28 @@ ringEntryBtn?.addEventListener('click', () => {
     scanHideTimer = setTimeout(() => { scanToastEl.hidden = true; }, 4200);
   }
 });
-ringDiveBtn?.addEventListener('click', (e) => {
+function toggleDive(e) {
   const st = scene.getStatus();
   if (st.activeDiveActive) {
-    scene.stopWonderDive();
+    if (st.ringDiveActive && e.shiftKey) scene.cycleRingDiveMode();
+    else scene.stopWonderDive();
     return;
   }
   if (st.systemId === 'imperial-core') {
     if (e.shiftKey) {
       scene.cycleRingDiveMode();
-    } else if (st.lockedWonderId && st.lockedWonderId !== 'imp-station') {
+    } else if (st.lockedWonderId && !['imp-station', 'homeport-ring'].includes(st.lockedWonderId)) {
       scene.startBodyShowcase(st.lockedWonderId);
     } else {
       scene.startRingDive('high-to-low');
     }
-  } else if (st.lockedWonderId) {
+  } else if (st.lockedWonderId && (e.shiftKey || st.lockedWonderId !== st.journeySubject)) {
     scene.startBodyShowcase(st.lockedWonderId);
   } else {
     scene.startWonderDive();
   }
-});
+}
+ringDiveBtn?.addEventListener('click', toggleDive);
 
 function toggleRingRailTour() {
   const st = scene.getStatus?.();
@@ -1595,7 +1582,7 @@ function toggleRingRailTour() {
     scene.stopRingRailTour?.();
   } else {
     setSettingsPopoverOpen(false);
-    if (drawerEl) drawerEl.hidden = true;
+    if (drawerEl.open) voyageChart.close();
     colonyPanelOpen = false;
     if (colonyPanelEl) colonyPanelEl.hidden = true;
     scene.startRingRailTour?.();
@@ -1647,13 +1634,34 @@ railExitBtn?.addEventListener('click', () => {
 });
 
 const sightseeingArchive = new SightseeingArchive({ ledger });
+const postcards = createPostcardStore(sightseeingArchive.maxPhotos);
+let albumStorage = '正在读取照片';
+postcards.load().then(photos => {
+  sightseeingArchive.restorePhotos(photos);
+  albumStorage = '本机保留最近 ' + sightseeingArchive.maxPhotos + ' 张';
+  renderSightseeingAlbum();
+}, () => {
+  albumStorage = '照片仅本次有效，请下载留存';
+  renderSightseeingAlbum();
+});
 let postcardToastTimer = null;
 let lastCloseInspectUiKey = '';
 let lastLoopPerfMs = performance.now();
 
-function showPostcardToast(msg) {
+function showPostcardToast(msg, link = false) {
   if (!postcardToastEl) return;
   postcardToastEl.textContent = msg;
+  if (link && albumDrawerEl.hidden) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = '查看相册 →';
+    button.onclick = () => {
+      postcardToastEl.hidden = true;
+      tabAlbumPhotosBtn.click();
+      setSightseeingAlbumOpen(true);
+    };
+    postcardToastEl.append(button);
+  }
   postcardToastEl.hidden = false;
   clearTimeout(postcardToastTimer);
   postcardToastTimer = setTimeout(() => {
@@ -1704,7 +1712,7 @@ function renderSightseeingAlbum() {
   const stamps = sightseeingArchive.getStamps();
   if (sightseeingAlbumBtn) sightseeingAlbumBtn.textContent = `观光相册 · ${stats.unlockedCount}/${stats.totalCount}`;
   if (albumStampSummaryEl) albumStampSummaryEl.textContent = `已点亮 ${stats.unlockedCount} / ${stats.totalCount} 枚奇观印章`
-    + (stats.unlockedCount && !sightseeingArchive.persistent ? ' · 印章仅本次会话' : '') + ' · 照片请下载留存';
+    + (stats.unlockedCount && !sightseeingArchive.persistent ? ' · 印章仅本次会话' : '') + ' · ' + albumStorage;
   if (tabAlbumPhotosBtn) tabAlbumPhotosBtn.textContent = `明信片相册 (${photos.length})`;
   if (tabAlbumStampsBtn) tabAlbumStampsBtn.textContent = `奇观印章 (${stats.unlockedCount}/${stats.totalCount})`;
 
@@ -1712,30 +1720,27 @@ function renderSightseeingAlbum() {
     if (photos.length === 0) {
       albumPhotosPaneEl.innerHTML = '<div class="album-empty">尚未拍摄宇宙明信片。<br/>在环轨观光、星系巡礼或自由飞行时点击「打卡拍照」或按 [Shift+K] 留念。</div>';
     } else {
-      albumPhotosPaneEl.innerHTML = photos.map((ph) => `
-        <article class="photo-card">
-          <img src="${ph.dataUrl}" alt="${ph.title}" loading="lazy" />
-          <div class="photo-card-bar">
-            <div>
-              <strong>${ph.title}</strong>
-              <small>${ph.systemName} · ${new Date(ph.createdAt || Date.now()).toLocaleTimeString('zh-CN', { hour12: false })}</small>
-            </div>
-            <div class="photo-card-btns">
-              <button type="button" class="btn-guide-mini" data-photo-dl="${ph.id}">下载</button>
-              <button type="button" class="btn-guide-mini" data-photo-del="${ph.id}">删除</button>
-            </div>
-          </div>
-        </article>
-      `).join('');
-      for (const dlBtn of albumPhotosPaneEl.querySelectorAll('[data-photo-dl]')) {
-        dlBtn.addEventListener('click', () => sightseeingArchive.downloadPhoto(dlBtn.dataset.photoDl));
-      }
-      for (const delBtn of albumPhotosPaneEl.querySelectorAll('[data-photo-del]')) {
-        delBtn.addEventListener('click', () => {
-          sightseeingArchive.deletePhoto(delBtn.dataset.photoDel);
+      albumPhotosPaneEl.replaceChildren(...photos.map(ph => {
+        const card = document.createElement('article');
+        card.className = 'photo-card';
+        card.innerHTML = '<img loading="lazy"><div class="photo-card-bar"><div><strong></strong><small></small></div>'
+          + '<div class="photo-card-btns"><button type="button" class="btn-guide-mini" data-photo-dl>下载</button>'
+          + '<button type="button" class="btn-guide-mini" data-photo-del>删除</button></div></div>';
+        const img = card.querySelector('img');
+        img.alt = ph.title;
+        img.src = ph.dataUrl;
+        card.querySelector('strong').textContent = ph.title;
+        card.querySelector('small').textContent = ph.systemName + ' · ' + new Date(ph.createdAt).toLocaleString('zh-CN',{hour12:false});
+        const save = card.querySelector('[data-photo-dl]'), remove = card.querySelector('[data-photo-del]');
+        save.dataset.photoDl = remove.dataset.photoDel = ph.id;
+        save.onclick = () => sightseeingArchive.downloadPhoto(ph.id);
+        remove.onclick = () => {
+          sightseeingArchive.deletePhoto(ph.id);
+          postcards.remove(ph.id).catch(() => showPostcardToast('仅从当前相册移除，本机存储不可用。'));
           renderSightseeingAlbum();
-        });
-      }
+        };
+        return card;
+      }));
     }
   }
 
@@ -1752,35 +1757,60 @@ function renderSightseeingAlbum() {
 function setSightseeingAlbumOpen(open) {
   if (!albumDrawerEl) return;
   albumDrawerEl.hidden = !open;
-  if (open) renderSightseeingAlbum();
+  if (open) {
+    resetFlightInput();
+    setSettingsPopoverOpen(false);
+    renderSightseeingAlbum();
+  }
 }
 
 function captureSightseeingPostcard() {
   const st = scene.getStatus?.() || {};
   const tour = st.ringRailTour;
   const isRail = Boolean(tour?.active);
-  const title = st.skyPass ? scene.skyPass.item.spec.name+' · '+st.skyPass.title : isRail
-    ? (tour.landmarkTitle || '帝国母港环轨')
-    : (st.activeDiveActive ? st.activeDiveName : (st.shipCloseInspect ? 'ELYSANTHEM 旗舰微距' : (st.systemName || '深空奇观')));
-  const subtitle = st.skyPass ? st.skyPass.names.join(' · ') : isRail
-    ? `${tour.routeName || '环上观光'} · ${tour.timeOfDayName || '正午晴空'}`
-    : (st.spectral || 'ATLAS DRIFT 深空探索');
+  const overview = st.cameraMode === 'galaxy' ? '银河系总览' : st.cameraMode === 'system' ? '恒星系全景' : '';
+  let title = st.systemName || '深空奇观';
+  let subtitle = st.spectral || 'ATLAS DRIFT 深空探索';
+  if (overview) {
+    title = overview;
+    subtitle = '科幻航线示意';
+  } else if (st.freeDrift) {
+    title=st.freeDrift.name;
+    subtitle='深空远征 · 自由探索';
+  } else if (st.skyPass) {
+    title = scene.skyPass.item.spec.name + ' · ' + st.skyPass.title;
+    subtitle = st.skyPass.names.join(' · ');
+  } else if (isRail) {
+    title = tour.landmarkTitle || '帝国母港环轨';
+    subtitle = `${tour.routeName || '环上观光'} · ${tour.timeOfDayName || '正午晴空'}`;
+  } else if (st.activeDiveActive) title = st.activeDiveName;
+  else if (st.shipCloseInspect) title = 'ELYSANTHEM 旗舰微距';
   const stampId = isRail ? (tour.landmarkId || st.systemId) : st.systemId;
-  scene.renderSnapshotFrame?.();
+  let res;
+  try {
+    if (scene.renderSnapshotFrame()) {
+      res = sightseeingArchive.capturePostcard(canvas, {
+        title, subtitle, systemName: st.systemName || 'ATLAS 星域',
+        coordText: overview ? '' : Math.round((st.speed || 0) * 10) + ' km/s', stampId,
+      });
+    }
+  } catch { /* A lost drawing buffer or blocked canvas export can fail here. */ }
+  if (!res?.photo) {
+    showPostcardToast('未能拍摄，等画面恢复后再试。');
+    return null;
+  }
+  postcards.put(res.photo).catch(() => {
+    albumStorage = '有照片仅本次有效，请下载留存';
+    renderSightseeingAlbum();
+    showPostcardToast('照片仅本次有效，请打开相册下载留存。',true);
+  });
   if (shutterFlashEl) {
     shutterFlashEl.classList.add('is-flashing');
     setTimeout(() => shutterFlashEl.classList.remove('is-flashing'), 90);
   }
-  const res = sightseeingArchive.capturePostcard(canvas, {
-    title,
-    subtitle,
-    systemName: st.systemName || 'ATLAS 星域',
-    coordText: `${st.cameraMode || 'chase'} · ${Math.round(st.speed || 0)} u/s`,
-    stampId,
-  });
   renderSightseeingAlbum();
   const stampMsg = res?.stampResult?.newlyUnlocked ? ` · 点亮印章「${res.stampResult.stamp.title}」` : '';
-  showPostcardToast(`✦ 已拍摄明信片「${title}」${stampMsg}（可在观光相册下载）`);
+  showPostcardToast(`已拍摄「${title}」${stampMsg}`,true);
   return res;
 }
 
@@ -1896,7 +1926,6 @@ function renderWarpTargetsPopover() {
     btn.innerHTML = `<span class="wt-main"><strong>${t.name}</strong><small>${t.kind}</small></span><span class="wt-dist">${distLabel}</span>`;
     btn.addEventListener('click', () => {
       setWarpTargetsPopoverOpen(false);
-      bridgeAudio.intraWarp();
       scene.warpToWonder?.(t.id);
     });
     warpTargetsListEl.appendChild(btn);
@@ -1911,7 +1940,6 @@ intraWarpBtnEl?.addEventListener('click', (e) => {
 });
 document.getElementById('btn-intra-cycle')?.addEventListener('click', () => {
   setWarpTargetsPopoverOpen(false);
-  bridgeAudio.intraWarp();
   scene.warpToWonder?.(null, { cycleNext: true });
 });
 document.getElementById('btn-warp-pop-next')?.addEventListener('click', () => {
@@ -1945,6 +1973,10 @@ let lastY = 0;
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 canvas.addEventListener('pointerdown', (e) => {
   if (scene.homeportArrival || flightPointer || (e.button !== 0 && e.button !== 2)) return;
+  if (e.button===0 && !e.altKey && scene.warpState==='idle' && scene.sysIntro.active && scene.sysIntro.pilot?.ready) {
+    scene.beginManualFlight();
+  }
+  if (e.button === 0 && scene.wonderDive?.active && scene.wonderDive.journey) scene.stopWonderDive();
   flightPointer = {
     id: e.pointerId,
     button: e.button,
@@ -1981,6 +2013,7 @@ function releaseFlightPointer(e) {
   if (e.type !== 'pointerup' || pointer.button !== 0) return;
   const releaseDist = Math.hypot(e.clientX - pointer.downX, e.clientY - pointer.downY);
   if (releaseDist >= 6 || pointer.maxMove >= 6) return;
+  if (driftHelm.pick(e.clientX,e.clientY)) return;
   if (scene.cameraMode !== 'system' && scene.cameraMode !== 'galaxy') return;
   const hit = scene.pickAtScreen?.(e.clientX, e.clientY);
   if (!hit) return;
@@ -1990,7 +2023,6 @@ function releaseFlightPointer(e) {
     if (hit.id === scene.currentSystemId) {
       scene.setCameraMode('system');
     } else {
-      bridgeAudio.warp();
       scene.startWarp(hit.id);
     }
   }
@@ -2004,7 +2036,39 @@ canvas.addEventListener('wheel', (e) => {
 }, { passive: false });
 
 const nativeSixFlight = createNativeSixFlight(document, scene, canvas, resetFlightInput);
+const flightLensControl=bindFlightLens(scene.flightLens);
+const arrivalHelm = document.getElementById('arrival-helm');
+arrivalHelm.onclick = () => {
+  arrivalHelm.blur();
+  if (scene.sysIntro.active && scene.sysIntro.pilot?.ready) scene.beginManualFlight();
+};
 window.addEventListener('keydown', (e) => {
+  if (drawerEl.open) {
+    if (e.target instanceof HTMLInputElement || e.isComposing) return;
+    if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) voyageChart.close();
+    if (e.code === 'Slash' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      if (drawerEl.classList.contains('show-expedition')) document.getElementById('exp-back').click();
+      document.getElementById('chart-query').focus();
+    }
+    return;
+  }
+  if (!e.ctrlKey && !e.metaKey && !e.altKey && !e.isComposing &&
+      !e.target.closest?.('input,textarea,select,[contenteditable="true"]')) {
+    if (scene.warpState==='exit' && flightKeys[e.code] && e.code!=='ShiftLeft'
+        && !scene.warpPass && scene.warpTargetId!=='homeport-interior') {
+      e.preventDefault();
+      setFlightKey(flightKeys[e.code],true);
+      return;
+    }
+    if (scene.sysIntro.active && scene.sysIntro.pilot?.ready && scene.warpState==='idle'
+        && (e.code==='Escape' || (flightKeys[e.code] && e.code!=='ShiftLeft'))) {
+      scene.beginManualFlight();
+      if (e.code==='Escape') { e.preventDefault(); return; }
+    }
+  }
+  if ((scene.intraWarp?.active || scene.warpState !== 'idle') && e.code !== 'KeyU') return;
+  if (scene.canFrameFlight() && flightLensControl.key(e)) return;
   if (nativeSixFlight.handleKey(e)) return;
   if (scene.homeportArrival?.visit) {
     if (e.ctrlKey || e.altKey || e.metaKey) return;
@@ -2048,7 +2112,6 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyH') toggleDock();
   if (e.code === 'KeyE') doScan();
   if (e.code === 'KeyN' && e.shiftKey) {
-    bridgeAudio.warp();
     scene.warpToWonder?.();
     return;
   }
@@ -2102,34 +2165,18 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyJ') {
     scene.toggleRingEntryView();
   }
-  if (e.code === 'KeyP') {
-    const st = scene.getStatus();
-    if (st.activeDiveActive) {
-      scene.stopWonderDive();
-    } else if (st.systemId === 'imperial-core') {
-      if (e.shiftKey) {
-        scene.cycleRingDiveMode();
-      } else if (st.lockedWonderId && st.lockedWonderId !== 'imp-station') {
-        scene.startBodyShowcase(st.lockedWonderId);
-      } else {
-        scene.startRingDive('high-to-low');
-      }
-    } else if (st.lockedWonderId) {
-      scene.startBodyShowcase(st.lockedWonderId);
-    } else {
-      scene.startWonderDive();
-    }
-  }
+  if (e.code === 'KeyP') toggleDive(e);
   if (e.code === 'Digit1') scene.setCameraMode('chase');
   if (e.code === 'Digit2') scene.setCameraMode('system');
-  if (e.code === 'Digit3') scene.setCameraMode('galaxy');
+  if (e.code === 'Digit3') scene.openAtlasScale('galaxy');
   if (e.code === 'Escape') {
     if (albumDrawerEl && !albumDrawerEl.hidden) {
       setSightseeingAlbumOpen(false);
       return;
     }
     if (scene.skyPass && !colonyPanelOpen && settingsPopoverEl?.hidden) {
-      endPass(scene);
+      if (scene.cameraMode === 'system' || scene.cameraMode === 'galaxy') scene.setCameraMode('chase');
+      else endPass(scene);
       return;
     }
     if (autoTourScheduler.getState().active) {
@@ -2158,9 +2205,9 @@ window.addEventListener('keydown', (e) => {
       scene.setCameraMode('chase');
     }
   }
-  if (e.code === 'KeyM') {
-    if (e.shiftKey) drawerEl.hidden = !drawerEl.hidden;
-    else scene.cycleSpacetimeGridMode();
+  if (e.code === 'KeyM' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    if (e.shiftKey) scene.cycleSpacetimeGridMode();
+    else voyageChart.open();
   }
 });
 window.addEventListener('keyup', (e) => {
@@ -2327,7 +2374,6 @@ function activateOverlayMarker(el) {
     if (id === scene.currentSystemId) {
       scene.setCameraMode('system');
     } else {
-      bridgeAudio.warp();
       scene.startWarp(id);
     }
   } else if (t === 'system') {
@@ -2421,45 +2467,83 @@ function syncOverlayMarkers() {
 
 let _bootVeilHidden = false;
 const skyPanel = bindSkyPanel(scene,{
+  audio:bridgeAudio,
+  thrust:down=>{ input.touchThrust=down; },
   beforeJump(){
     autoTourScheduler.stop();
     colonyPanelOpen=false;
     if(colonyPanelEl) colonyPanelEl.hidden=true;
-    drawerEl.hidden=true;
     scanToastEl.hidden=true;
-    bridgeAudio.intraWarp();
   },
   photo:captureSightseeingPostcard,
+});
+const voyageChart = bindVoyageChart({
+  scene, systems: STAR_SYSTEMS, launchPass: skyPanel.launch, audio: bridgeAudio,
+  stopTour: () => autoTourScheduler.stop(),
+  prepare() {
+    resetFlightInput();
+    setSettingsPopoverOpen(false);
+    setWarpTargetsPopoverOpen(false);
+    if (!albumDrawerEl.hidden) setSightseeingAlbumOpen(false);
+    colonyPanelOpen = false;
+    syncColonyPanel(scene.getStatus());
+    scanToastEl.hidden = true;
+  },
 });
 const carBeltGuide = bindCarBeltGuide(scene, resetFlightInput);
 const carToxicBridge = createCarToxicBridge(scene, resetFlightInput);
 const tidalInstrument = bindTidalSurvey({ scene, resetFlight: resetFlightInput });
 const session = bindAtlasSession({
+  drift:voyageChart.drift,
+  openChart:()=>voyageChart.open('near'),
   host, ledger, ship: scene, audio: bridgeAudio, resetFlight: resetFlightInput,
   stopTour: () => { autoTourScheduler.stop(); setSettingsPopoverOpen(false); },
 });
+const driftHelm=bindDriftHelm({scene,input,ledger,session});
+const navigation = bindStarNavigation({
+  drawer: document.getElementById('atlas-navigation-drawer'), list: document.getElementById('atlas-navigation-list'), scene, session, ledger, audio: bridgeAudio,
+  resetFlight: resetFlightInput, closeSettings: () => setSettingsPopoverOpen(false),
+});
+scene.openNavigation = () => navigation.open(document.getElementById('btn-atlas-navigation'));
+scene.openAtlasScale = mode => {
+  if (scene.undockState?.active) scene.skipOpening();
+  return session.openDestination(mode === 'galaxy'
+    ? { scale:5, systemId:scene.currentSystemId }
+    : { scale:7, systemId:atlasSystemId(scene.currentSystemId) });
+};
+
 function loop() {
   if (suspendCarCometFrame(scene)) {
     lastLoopPerfMs = performance.now();
     requestAnimationFrame(loop);
     return;
   }
-  if (carToxicBridge.sync(hudHidden) || carBeltGuide.paused() || tidalInstrument.sync() || session.frame(input)) {
+  const pausePass = scene.skyPass && (drawerEl.open || !navigationDrawerEl.hidden || !albumDrawerEl.hidden);
+  const helm = pausePass ? {pausePass:true} : input.driftBrake ? {...input,brake:true,forward:false}
+    : input.touchThrust || input.driftForward ? {...input, forward:true} : input;
+  if (carToxicBridge.sync(hudHidden) || carBeltGuide.paused() || tidalInstrument.sync() || session.frame(helm)) {
     nativeSixFlight.sync(0, true);
     skyPanel.hide();
     lastLoopPerfMs = performance.now();
     requestAnimationFrame(loop);
     return;
   }
-  if (!_bootVeilHidden) {
+  if (!_bootVeilHidden && !scene.intraWarp?.aligning) {
     _bootVeilHidden = true;
     const bv = document.getElementById('atlas-boot-veil');
     if (bv) bv.classList.add('is-done');
   }
   syncOverlayMarkers();
   syncOrbitalHud();
+  const intro = scene.sysIntro;
+  const arriving = Boolean(intro?.active && intro.pilot && scene.warpState==='idle');
+  document.body.classList.toggle('arrival-detail',arriving);
+  arrivalHelm.hidden = !arriving || hudHidden || drawerEl.open;
+  flightLensControl.sync(!hudHidden && !drawerEl.open && navigationDrawerEl.hidden && scene.canFrameFlight());
   translation.show(!hudHidden && orbitalHudEl.hidden && scene.canSteerShip());
   const liveSt = scene.getStatus?.();
+  const concealedSignal = voyageChart.sync(liveSt);
+  driftHelm.sync(liveSt);
   syncDysonComet(document,scene,resetFlightInput);
   syncPilgrimComet(document,scene,resetFlightInput);
   syncRiftLake(document,scene,resetFlightInput);
@@ -2493,12 +2577,12 @@ function loop() {
   syncCloudRelief(document,scene,resetFlightInput);
   syncCarinaPolar(document,scene,resetFlightInput);
   updateHomeportArrivalHud(liveSt?.homeportArrival, liveSt?.canDisembark);
-  skyPanel.sync(liveSt, liveSt?.homeportArrival || hudHidden || colonyPanelOpen || !drawerEl.hidden || !albumDrawerEl.hidden ||
-    autoTourScheduler.getState().active || scene.voyagerTour?.isActive() || scene.diveState?.active);
+  skyPanel.sync(liveSt, liveSt?.homeportArrival || hudHidden || colonyPanelOpen || !drawerEl.hidden || !navigationDrawerEl.hidden || !albumDrawerEl.hidden ||
+    autoTourScheduler.getState().active || scene.voyagerTour?.isActive() || scene.diveState?.active, concealedSignal);
   const nowLoopMs = performance.now();
   const loopDt = Math.min(0.1, Math.max(0, (nowLoopMs - lastLoopPerfMs) / 1000));
   lastLoopPerfMs = nowLoopMs;
-  nativeSixFlight.sync(loopDt, hudHidden || colonyPanelOpen || !drawerEl.hidden || !albumDrawerEl.hidden || settingsPopoverEl?.hidden === false);
+  nativeSixFlight.sync(loopDt, hudHidden || colonyPanelOpen || !drawerEl.hidden || !navigationDrawerEl.hidden || !albumDrawerEl.hidden || settingsPopoverEl?.hidden === false);
   if (autoTourScheduler.getState().active) {
     if (liveSt?.homeportArrival) autoTourScheduler.stop();
     else autoTourScheduler.tick(loopDt);
@@ -2509,10 +2593,6 @@ function loop() {
     syncScaleGateHint(liveSt.scaleGateHint ?? null);
     syncRingRailHud(liveSt);
     syncCloseInspectUi(liveSt);
-    if (liveSt.intraWarp?.active && cinematicDiveHudEl) {
-      cinematicDiveHudEl.hidden = false;
-      cinematicDiveHudEl.textContent = `⚡ 星内超光速跃迁 · 目标：${liveSt.intraWarp.targetName} · 剩余 ${liveSt.intraWarp.remainingKm.toLocaleString()} km`;
-    }
   }
   if (bridgeReticleEl && !bridgeReticleEl.hidden && reticleTargetEl) {
     const aim = scene.getAimTarget();
@@ -2534,7 +2614,8 @@ function loop() {
   if (cinematicDiveHudEl) {
     const cinematic = scene.ringDive?.active || scene.wonderDive?.active || liveSt?.intraWarp?.active;
     const approach = !cinematic && scene.cameraMode !== 'scenic' && liveSt?.portApproach;
-    if (approach) showPortApproach(approach);
+    if (liveSt?.activeDiveActive && scene.cameraMode !== 'scenic') showDiveControls(liveSt);
+    else if (approach) showPortApproach(approach);
     else {
       cinematicDiveHudEl.disabled = true;
       if (!cinematic) cinematicDiveHudEl.hidden = true;
@@ -2544,7 +2625,7 @@ function loop() {
 }
 // A deep link should render its own system on the first frame. No query keeps the opening.
 if (initialSystemId) {
-  const params = new URLSearchParams(location.search);
+  const params = startParams;
   const passId = params.get('pass');
   if (initialSystemId === HOMEPORT_SYSTEM && !passId && params.get('arrival') === 'homeport') {
     // The optional test flight prioritizes cadence, including on software
@@ -2553,9 +2634,29 @@ if (initialSystemId) {
     enterHomeportArrival();
   } else {
     if (initialSystemId === HOMEPORT_SYSTEM) scene.skipOpening();
-    scene.setCameraMode('system', { smoothFromCurrent: false, withIntro: true });
-    if (passId) skyPanel.launch(passId);
+    scene.setCameraMode('system', { reveal: true });
+    if (params.get('join')==='atlas') session.join();
+    else if (passId) skyPanel.launch(passId);
+    else if (driftSector) voyageChart.drift(driftId);
+    else if (initialSystemId===HOMEPORT_SYSTEM && params.get('approach')==='homeport-ring') {
+      const status = document.getElementById('atlas-boot-status');
+      if (status) status.textContent = '正在锁定母港巨环…';
+      scene.setCameraMode('chase', {smoothFromCurrent:false});
+      scene.warpToWonder('homeport-ring',{fromRingChart:true});
+    }
+    else if (params.get('journey') === '1' && initialSystemId !== HOMEPORT_SYSTEM) {
+      scene.startWonderDive('journey');
+    }
+    else if (params.has('approach') && STAR_SYSTEMS.find(s=>s.id===initialSystemId)?.wonders.some(w=>w.id===params.get('approach'))) {
+      scene.warpToWonder(params.get('approach'));
+    }
+    else if (params.has('expedition')) voyageChart.open('routes',params.get('expedition'));
+
   }
+}
+if (chartTarget) navigation.openTarget(chartTarget);
+if (session.status().active) {
+  document.getElementById('atlas-boot-veil')?.classList.add('is-done');
 }
 loop();
 
@@ -2618,7 +2719,9 @@ window.__ATLAS_EXPLORE__ = {
     const plItem = scene.wonderMeshes.find((w) => w.spec.planetType === 'ecumenopolis');
     const station = stItem ? proj(stItem.mesh.position) : null;
     const planetLimb = plItem ? proj(plItem.mesh.position.clone().add(new THREE.Vector3(-(plItem.spec.radius || 0), 0, 0))) : null;
-    return { ship, station, planetLimb, depth, fov: scene.camera.fov, shipVisible: scene.shipGroup.visible };
+    const field=scene.flypast;
+    return { ship, station, planetLimb, depth, fov: scene.camera.fov, shipVisible: scene.shipGroup.visible,
+      passField:field?.root.visible ? { kind:field.kind,objects:field.visible,passes:field.passes,segments:field.segments } : null };
   },
   getTrafficProbe: () => scene.getTrafficProbe?.() ?? null,
   pickAtScreen: (x, y) => scene.pickAtScreen?.(x, y) ?? null,

@@ -336,7 +336,11 @@ export class FlightController {
 
       // 平滑过渡自适应倍率，避免穿越天体边缘速度阶跃
       const scaleRate = fine || shuttleMode ? 12.0 : 3.6;
-      const effTargetScale = shuttleMode ? Math.min(0.7, this.targetAdaptiveScale) : (fine ? Math.min(0.45, this.targetAdaptiveScale) : this.targetAdaptiveScale);
+      // A luminous veil or ring's bounding sphere can enclose the whole
+      // flyby. Preserve the fine controls and the port wall slowdown.
+      const skim = env.passage && !fine && !shuttleMode && !(env.homeportWallDist < 20 && env.homeportWallDist != null);
+      const travelScale = skim ? Math.max(1.04,this.targetAdaptiveScale) : this.targetAdaptiveScale;
+      const effTargetScale = shuttleMode ? Math.min(0.7, travelScale) : (fine ? Math.min(0.45, travelScale) : travelScale);
       this.adaptiveScale = lerp(this.adaptiveScale, effTargetScale, 1 - Math.exp(-dt * scaleRate));
 
       const baseCruise = this.baseImpulseSpeeds[this.impulseLevel] ?? 0;
@@ -476,7 +480,7 @@ export class FlightController {
       const worldCmdZ = basis.right.z * cmdLocalX + basis.up.z * cmdLocalY - basis.forward.z * cmdLocalZ;
 
       const isZeroCmd = Math.hypot(worldCmdX, worldCmdY, worldCmdZ) < 1e-4;
-      const velDamp = braking ? 16.0 : ((fwdIn < 0 && isZeroCmd) ? 13.5 : (isZeroCmd ? 6.5 : 7.8));
+      const velDamp = braking ? 16.0 : ((fwdIn < 0 && isZeroCmd) ? 13.5 : (isZeroCmd ? (skim ? 1.05 : 6.5) : 7.8));
       const velBlend = 1 - Math.exp(-dt * velDamp);
 
       state.velocity.x = lerp(state.velocity.x, worldCmdX, velBlend);

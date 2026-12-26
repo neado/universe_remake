@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createSolarDeepBackdrop } from './solar-deep-backdrop.js';
+import { MILKY_WAY_EXPLORE_MAP } from './milky-way-extras.js';
 
 /**
  * 猎户臂（Orion–Cygnus Arm / 猎户座旋臂，~3,500 × 10,000 ly）三维深空场景：
@@ -8,7 +9,21 @@ import { createSolarDeepBackdrop } from './solar-deep-backdrop.js';
  *   参宿四/参宿七蓝红超巨星、昴星团 M45、北美洲星云 NGC 7000 及本地泡（太阳系）位置
  */
 
+// Schematic positions in the arm view, independent of the 26 ly solar sample.
+// Keep the existing Betelgeuse landmark, and reuse its ID for saved selections.
+const armRoutes = [
+  ['imperial-core', [28, 4, 18], '帝国母港 · 虚构'],
+  ['ancient-gate', [-40, 1, 44], '星门枢纽 · 虚构'],
+  ['trappist-seven', [10, -4, -10], 'TRAPPIST-1 · 位置示意'],
+  ['kepler-oceanica', [18, 10, 56], 'Kepler-22 · 位置示意'],
+  ['cygnus-binary', [-12, 6, 92], '双星吸积 · 航线示意'],
+].map(([id, pos, sub]) => {
+  const pin = MILKY_WAY_EXPLORE_MAP.get(id);
+  return { id, label:pin.shortName, sub, pos, color:pin.color, radius:1.8, kind:pin.kind, route:true };
+});
+
 export const ORION_ARM_LANDMARKS = Object.freeze([
+  ...armRoutes,
   { id: 'local-bubble', label: '太阳系 · 本地泡', sub: '0 ly · 猎户臂内缘', pos: [0, 0, 0], color: '#ffd996', radius: 2.6, kind: 'sol' },
   { id: 'pleiades', label: '昴星团 M45', sub: '~444 ly · 反射星云疏散星团', pos: [-26, -6, 18], color: '#8cc8ff', radius: 2.2, kind: 'cluster' },
   { id: 'betelgeuse', label: '参宿四 Betelgeuse', sub: '~548 ly · M1-2 红超巨星', pos: [-42, -9, -14], color: '#ff7048', radius: 3.1, kind: 'supergiant' },
@@ -201,7 +216,10 @@ export function buildOrionArmScene(scene, seed, pixelRatio, picks = [], helpers 
       haloObj = veil;
       armGroup.add(starPoints(clusterPts, 2.5, 0.95, pixelRatio), veil);
     } else {
-      const starMesh = new THREE.Mesh(sphereGeo, new THREE.MeshBasicMaterial({ color: lm.color }));
+      const starMesh = helpers.starSurface
+        ? helpers.starSurface(lm.color, 1, lm.id==='betelgeuse')
+        : new THREE.Mesh(sphereGeo, new THREE.MeshBasicMaterial({color:lm.color}));
+      if (starMesh.material.uniforms?.uTime) starMesh.material.uniforms.uTime = uTime;
       starMesh.scale.setScalar(lm.radius * 0.55);
       starMesh.position.set(x, y, z);
       const glow = billboardGlow(lm.color, lm.radius * 6.5, lm.radius * 6.5, lm.kind === 'sol' ? 0.65 : 0.48);
@@ -237,7 +255,7 @@ export function buildOrionArmScene(scene, seed, pixelRatio, picks = [], helpers 
 
     const pickMesh = new THREE.Mesh(pickGeo, pickMat);
     pickMesh.position.set(x, y, z);
-    pickMesh.scale.setScalar(Math.max(9.5, lm.radius * 2.6));
+    pickMesh.scale.setScalar(lm.route ? 5.8 : Math.max(9.5, lm.radius * 2.6));
     pickMesh.userData = {
       hit: { type: 'orion-landmark', id: lm.id },
       visualRadius: Math.max(4.5, lm.radius * 2.2),

@@ -1,0 +1,183 @@
+/* Gameplay-only presentation. Keep the scene picker, action handlers and
+   alternate non-surface layouts shared with the rest of the atlas. */
+#field-toolbox { display:contents; }
+.field-tool-title,#field-head,#field-stick,.field-glyph,#field-brief { display:none; }
+#app.surface-mode {
+  --fh-x:max(20px,env(safe-area-inset-left));
+  --fh-r:max(20px,env(safe-area-inset-right));
+  --fh-y:max(18px,env(safe-area-inset-top));
+  --fh-b:max(20px,env(safe-area-inset-bottom));
+  --fh-ink:#f7fbff; --fh-secondary:#d5e2ea;
+  --fh-glass:linear-gradient(140deg,#203541b3,#0c1d2bb8);
+  --fh-edge:inset 0 1px 0 #fff5, inset 0 0 0 1px #e3efff24, 0 3px 14px #07162721;
+  --fh-font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+#app.surface-mode :is(#field-head,#world-nav,#survey-panel,#field-toolbox,#field-stick,#field-metrics) {
+  font-family:var(--fh-font); -webkit-tap-highlight-color:transparent;
+}
+#app.surface-mode :is(#field-head button,#survey-panel button,#field-toolbox button,#world-nav button,#world-nav a) {
+  cursor:pointer; user-select:none; touch-action:manipulation;
+  transition:background-color .15s,color .15s,box-shadow .15s,scale .13s;
+}
+#app.surface-mode :is(#field-head,#field-toolbox,#world-nav,#survey-panel) :focus-visible {
+  outline:3px solid #a3e9ff; outline-offset:3px;
+}
+#app.surface-mode :is(#field-head button,#field-toolbox button,#survey-panel button,#world-nav button):active:not(:disabled){
+  scale:.94; box-shadow:0 0 0 3px #fff8,inset 0 0 16px #ffffff4a;
+}
+#app.surface-mode :is(.field-head-tools,#field-nav,#survey-panel,#field-stick),
+#app.surface-mode[data-field-sheet=tools] #field-toolbox,
+#app.surface-mode[data-field-sheet=nav] #world-nav {
+  color:var(--fh-ink); border:0; background:var(--fh-glass); box-shadow:var(--fh-edge);
+  -webkit-backdrop-filter:blur(21px) saturate(1.25); backdrop-filter:blur(21px) saturate(1.25);
+}
+#app.surface-mode #field-head:not([hidden]){
+  position:absolute; z-index:24; top:var(--fh-y); left:var(--fh-x); right:var(--fh-r);
+  display:flex; align-items:center; justify-content:space-between; pointer-events:none;
+}
+#app.surface-mode #field-head :is(button,.field-head-tools) {
+  display:inline-flex; align-items:center; justify-content:center; pointer-events:auto; border-radius:99px;
+}
+#app.surface-mode #field-head button {
+  box-sizing:border-box; min-width:42px; height:40px; padding:0; border:0;
+  background:transparent; color:var(--fh-ink); font:600 14px/1.2 var(--fh-font);
+}
+#app.surface-mode #field-head #field-nav {
+  padding:0 12px 0 14px; gap:8px; background:var(--fh-glass); max-width:52vw;
+}
+#field-nav span { text-overflow:ellipsis; white-space:nowrap; overflow:hidden; }
+#field-head svg,#field-brief svg,.field-glyph {
+  width:21px; height:21px; flex:none; fill:none; stroke:currentColor; stroke-width:1.75;
+  stroke-linecap:round; stroke-linejoin:round; pointer-events:none;
+}
+#field-head #field-more svg { stroke-width:3.4; }
+#field-head .field-chevron { width:16px; height:16px; opacity:.8; stroke-width:2.3; }
+#field-nav[aria-expanded=true] .field-chevron { transform:rotate(180deg); }
+#app.surface-mode #field-head .field-head-tools { padding:0 3px; }
+#app.surface-mode #field-head button[aria-expanded=true] { background-color:#e4f4ff42; }
+#app.surface-mode:not([data-field-sheet=nav]) #world-nav { display:none!important; }
+#app.surface-mode[data-field-sheet=nav] #world-nav {
+  position:absolute; inset:calc(var(--fh-y) + 50px) auto auto var(--fh-x); transform:none; z-index:25;
+  display:flex; flex-direction:column; align-items:stretch; gap:10px; padding:14px; border-radius:24px;
+  width:min(396px,calc(100vw - var(--fh-x) - var(--fh-r))); box-sizing:border-box;
+  max-height:calc(100dvh - var(--fh-y) - var(--fh-b) - 50px); overflow:auto;
+  background-color:#0b1d308c;
+}
+#app.surface-mode #world-nav :is(.readout,.brand,.topbar-scroll,.topbar-tools,.view-switcher,.voyage-tools) {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start; overflow:visible;
+  height:auto; width:auto; max-width:none; gap:6px; padding:0; margin:0; background:none; border:0; box-shadow:none;
+}
+#app.surface-mode #world-nav :is(.brand,.readout,#atlas-menu-btn,.scale-drawer-btn) { display:none; }
+#app.surface-mode #world-nav :is(button,a,select):not([hidden],.brand,#atlas-menu-btn,.scale-drawer-btn) {
+  flex:auto; min-width:52px; min-height:40px; display:inline-flex; align-items:center;
+  justify-content:center; padding:8px 12px; height:auto; border-radius:15px;
+  background:#ffffff17; color:var(--fh-ink); font:500 13px/1.2 var(--fh-font); border:0; box-shadow:none;
+}
+#app.surface-mode #world-nav button[aria-pressed=true]:not([hidden]) { background:#deecff; color:#122337; }
+#app.surface-mode #world-nav #flight-scene option { background:#1d3045; color:white; }
+#app.surface-mode #world-nav .voyage-tools { padding-top:9px; border-top:1px solid #fff3; }
+#app.surface-mode #world-nav [hidden], #app.surface-mode #field-head [hidden], #app.surface-mode #field-toolbox [hidden],
+#app.surface-mode.hud-hidden :is(#field-head,#field-stick,#field-toolbox,#field-metrics,#world-nav) { display:none!important; }
+
+/* The full keyboard and camera palette is one disclosure away. */
+#app.surface-mode #survey-tools:not([hidden]) { display:contents; }
+#app.surface-mode:not(.approaching):not([data-field-sheet=tools]) #expedition-strip,
+#app.surface-mode:not([data-field-sheet=tools]) #survey-actions { display:none; }
+#app.surface-mode:not(.approaching)[data-field-sheet=tools] #field-toolbox {
+  position:absolute; z-index:25; top:calc(var(--fh-y) + 50px); right:var(--fh-r);
+  box-sizing:border-box; display:flex; flex-direction:column; gap:12px;
+  width:min(334px,calc(100vw - var(--fh-x) - var(--fh-r)));
+  max-height:calc(100dvh - var(--fh-y) - var(--fh-b) - 50px); padding:10px 14px 14px;
+  overflow:auto; overscroll-behavior:contain; border-radius:24px; background-color:#07172ba1;
+}
+#app.surface-mode:not(.approaching)[data-field-sheet=tools] .field-tool-title {
+  display:flex; align-items:center; justify-content:space-between; padding:0 5px;
+  font-size:16px; line-height:1.4;
+}
+#field-done { color:#9ddcff; background:none; border:0; padding:0 4px; min-height:36px; font:600 14px/1.2 var(--fh-font); }
+#app.surface-mode:not(.approaching)[data-field-sheet=tools] :is(#survey-actions,#expedition-strip) {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; position:static;
+  transform:none; width:auto; max-width:none; overflow:visible; padding:0; background:none;
+}
+#app.surface-mode:not(.approaching)[data-field-sheet=tools] #expedition-strip { padding-top:12px; border-top:1px solid #ffffff2e; }
+#app.surface-mode:not(.approaching)[data-field-sheet=tools] #field-toolbox :is(#survey-actions,#expedition-strip) :is(button,select) {
+  grid-column:auto; display:flex; justify-content:flex-start; align-items:center; gap:7px; width:100%;
+  margin:0; padding:7px 11px; min-height:42px; height:auto; max-width:none;
+  background:#ffffff15; color:var(--fh-ink); font:500 13px/1.3 var(--fh-font);
+  border:0; border-radius:14px; box-shadow:none; white-space:normal; text-align:left;
+}
+#app.surface-mode[data-field-sheet=tools] #field-toolbox #survey-actions button[aria-pressed=true] { background:#cef2ff; color:#0b2334; }
+#app.surface-mode #field-toolbox kbd,#app.surface-mode #survey-panel kbd {
+  display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:19px;
+  border-radius:6px; font:600 11px/1 var(--fh-font); padding:0 3px; box-sizing:border-box;
+  background:#f1f7ff24; border:0; opacity:1; box-shadow:0 1px 0 #0003;
+}
+#app.surface-mode #field-toolbox #survey-actions button kbd { margin:0; }
+#app.surface-mode #field-toolbox select option { color:#fff; background:#19293d; }
+#app.surface-mode #field-metrics {
+  position:absolute; z-index:11; bottom:var(--fh-b); right:var(--fh-r);
+  display:flex; flex-wrap:wrap; max-width:290px; justify-content:flex-end; align-items:center; gap:5px; pointer-events:none;
+}
+#app.surface-mode #survey-tools #field-metrics :is(#survey-pace,#survey-charge,#survey-feedback) {
+  position:static; padding:6px 11px; margin:0; border-radius:18px; border:0; font:600 12px/1.4 var(--fh-font);
+  font-variant-numeric:tabular-nums; color:#fff; background:#0b1b2c96; box-shadow:0 1px 3px #0001;
+  display:flex; align-items:center; gap:6px; text-shadow:0 1px 3px #0004;
+}
+#app.surface-mode #field-metrics:not(.in-motion) #survey-pace,
+#app.surface-mode[data-field-sheet=tools] #field-metrics { display:none!important; }
+#app.surface-mode #field-metrics #survey-charge progress { width:49px; height:5px; }
+#app.surface-mode #survey-tools #field-metrics #survey-feedback { color:#ffe3a0; }
+#app.surface-mode #survey-tools #field-metrics #survey-feedback[data-ready=true] { color:#aaffec; }
+
+/* The title and the current verb remain playable even with the journal shut. */
+#app.surface-mode #survey-panel:not([hidden]) {
+  display:flex; align-items:center; gap:10px; position:absolute; inset:auto auto var(--fh-b) var(--fh-x);
+  width:fit-content; max-width:min(490px,calc(100vw - var(--fh-x) - var(--fh-r)));
+  padding:4px 5px 4px 11px; box-sizing:border-box; border-radius:26px; font-size:13px; line-height:1.4;
+}
+#app.surface-mode #survey-panel .survey-goal {
+  display:flex; align-items:center; justify-content:flex-start; gap:7px; min-width:0;
+  font-size:14px; letter-spacing:0; margin:0; position:relative;
+}
+#app.surface-mode #survey-panel #survey-title {
+  font-weight:600; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; max-width:22em;
+}
+#app.surface-mode #survey-panel #field-brief {
+  display:flex; align-items:center; justify-content:flex-start; position:absolute; inset:50% 0 auto -6px; z-index:2;
+  height:40px; min-height:0; width:calc(100% + 10px); transform:translateY(-50%);
+  padding:0; padding-left:4px; background:none; border:0; color:#ffe6a6; box-shadow:none;
+}
+#app.surface-mode #survey-panel .survey-goal::before { content:''; width:18px; flex:none; }
+#app.surface-mode #survey-panel #field-brief svg { width:20px; height:20px; }
+#app.surface-mode #survey-panel #survey-distance { color:#e9f6ff; opacity:.9; white-space:nowrap; font-size:12px; }
+#survey-distance:empty { display:none; }
+#app.surface-mode #survey-panel .survey-options { width:auto; margin:0; gap:6px; display:flex; }
+#app.surface-mode #survey-panel button:not(#field-brief) {
+  display:inline-flex; align-items:center; justify-content:center; min-width:0; min-height:36px;
+  font:600 13px/1.3 var(--fh-font); border:0; box-shadow:none; border-radius:99px;
+  background:#ffffff24; color:#fff; padding:7px 13px; white-space:nowrap;
+}
+#app.surface-mode #survey-panel #survey-next:not([hidden]) { color:#14273d; background:#f4f9ffed; width:auto; }
+#app.surface-mode #survey-panel #survey-next kbd { background:#21395818; }
+#app.surface-mode #survey-panel .survey-head { color:#d6efff; font-size:11px; letter-spacing:.04em; }
+#app.surface-mode #survey-panel #survey-copy { margin:5px 0 12px; color:#eef7ff; font-size:13px; line-height:1.55; }
+#app.surface-mode:not([data-field-sheet=brief]) #survey-panel:not(.field-context):not(:has(#course-track:not([hidden]),#survey-align:not([hidden]),#lunar-link:not([hidden]))) :is(.survey-head,#survey-copy,#wind-open,#survey-companion) { display:none; }
+#app.surface-mode:is([data-field-sheet=brief],:has(#survey-panel.field-context,#course-track:not([hidden]),#survey-align:not([hidden]),#lunar-link:not([hidden]))) #survey-panel:not([hidden]) {
+  display:block; border-radius:22px; padding:14px 16px; width:322px; background-color:#05182758;
+}
+#app.surface-mode #survey-panel:not([hidden]) .survey-head + #course-track + .survey-goal { min-height:25px; }
+#app.surface-mode #survey-panel :is(#wind-keys,.survey-options) button { flex:1 1 auto; }
+#app.surface-mode #survey-panel #wind-keys button { padding-inline:7px; font-size:12px; }
+#app.surface-mode #survey-panel #wind-keys .earned { color:#ccfaed; background:#9ff6e432; }
+#app.surface-mode #survey-panel #wind-keys button.lit { background:#ffdb93; color:#15273e; }
+#app.surface-mode:not([data-field-sheet=brief]) #survey-panel.field-sport.field-context:not([hidden]) {
+  width:fit-content; max-width:min(365px,48vw); background-color:transparent; padding:8px 14px;
+}
+#app.surface-mode:not([data-field-sheet=brief]) #survey-panel.field-sport :is(.survey-options,.survey-head,#survey-distance) { display:none; }
+#app.surface-mode:not([data-field-sheet=brief]) #survey-panel.field-sport #survey-copy { margin:3px 0; font-size:12px; }
+#app.surface-mode:not([data-field-sheet=brief]) #survey-panel.field-sport.field-running #survey-copy { display:none; }
+#app.surface-mode:not([data-field-sheet=brief]) #survey-panel.field-running:not(.field-context,.field-guided):not(:has(#course-track:not([hidden]))) .survey-options { display:none; }
+#app.surface-mode:not([data-field-sheet=brief]) #survey-panel.field-running:not(.field-context,.field-guided):not(:has(#course-track:not([hidden]))) { padding:6px 14px; }
+#app.surface-mode #survey-panel #field-brief:hover { filter:drop-shadow(0 0 4px #ffd580); }
+#app.surface-mode #survey-beacon { font:600 12px/1.4 var(--fh-font); background:#10253e99; border:0; border-radius:18px; padding:6px 10px; }
+#app.surface-mode .toast { top:12%; border:0; background:#0b1a30b8; color:white; font-weight:500; border-radius:22px; padding:8px 15px; }

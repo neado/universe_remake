@@ -45,6 +45,7 @@ export function skyFamily(s) {
   }
 }
 export function skyLabel(spec) { return families[skyFamily(spec)]?.[0]; }
+export function skyStops(spec) { return families[skyFamily(spec)]?.[1].split(' ') ?? []; }
 
 // The same frame drives the actual encounter geometry, the projected cue and
 // the moving approach points. Coordinates are multiples of the body's radius.

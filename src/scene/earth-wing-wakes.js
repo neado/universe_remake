@@ -51,7 +51,7 @@ function createWingMist(group) {
     if(!pair.visible)return;
     pair.position.copy(pilot.position);
     pair.quaternion.copy(pilot.quaternion);
-    u.tip.value.fromArray(pilot.userData.wingTip);
+    u.tip.value.fromArray(pilot.userData.wakeAnchor ?? pilot.userData.wingTip);
     u.bank.value=Math.abs(p.bank);
     u.clock.value=p.time;
     u.force.value=force;
@@ -108,12 +108,12 @@ export function createTipVortices(group) {
   const origin=makePoint(), last=makePoint();
   let wingRef, accumulated=0, head=0, filled=0, active=false;
   return (pilot,p,hide,range=25)=>{
-    const wing=pilot.userData.wingTip;
+    const wing=pilot.userData.wakeAnchor ?? pilot.userData.wingTip;
     const load=Math.min(1,.76*Math.abs(p.bank)+.68*p.boost);
     const power=hide || !wing || p.held ? 0 : smoothstep(p.speed,48,185)*p.cruise*
       (1-smoothstep(p.height,11600,19200))*(.34+.48*load);
     const corner=power>0?smoothstep(Math.abs(p.turnRate)*p.horizontal,55,300):0;
-    mist(pilot,p,power*corner*(.67-.36*smoothstep(p.height,1400,8100)));
+    mist(pilot,p,pilot.userData.wakeAnchor ? 0 : power*corner*(.67-.36*smoothstep(p.height,1400,8100)));
     mesh.visible=power>.002;
     if(!mesh.visible){active=false;return;}
     material.uniforms.power.value=power;

@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { STAR_SYSTEMS_CATALOG } from '../data/star-systems-catalog.js';
 import { sphereNoiseGLSL, worldSeed } from './exoplanet-surfaces.js';
+import { planetLiquidGLSL } from './planet-liquid.js';
 
 const presets = new Map([
   ['proxima-d', 'rock'], ['proxima-c', 'iceGiant'], ['alpha-cen-ab', 'gas'],
@@ -43,6 +44,7 @@ export function resolveOuterSurface(body) {
 }
 
 const outerGLSL = /* glsl */ `
+  ${planetLiquidGLSL}
   uniform int uType;
   uniform vec3 uLight, uTint;
   uniform float uWeatherTime, uWorldSeed, uVariant, uRingDepth;
@@ -153,6 +155,12 @@ const outerGLSL = /* glsl */ `
       float water = uVariant>1.5 ? 1.-smoothstep(.34,.436,height+.13*abs(p.y)) : 0.;
       base = mix(.28*uTint,mix(uTint,vec3(1.),.78),frost);
       base = mix(base,vec3(.006,.054,.12),water);
+      if (water > .001) {
+        vec2 current=liquidFlow(p.xz*6.,uWeatherTime,vec2(.008,-.012),.22);
+        float wave=liquidWave(current,uWeatherTime*.16,.23);
+        float foam=liquidShoreFoam((.436-height)*water,wave,.12);
+        base=liquidTint(base,vec3(.58,.78,.86),wave,foam*water*.34,.14);
+      }
       base *= 1.-.44*cracks-.18*plates+.18*rough+.13*grain;
       relief = (height-.087*cracks-.022*plates)*(1.-.83*water);
     } else if (uType == 3) {

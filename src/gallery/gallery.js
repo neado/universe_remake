@@ -9,7 +9,9 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { ORBIT_GLOBE_LOADERS } from './orbit-globes.generated.js';
 import { createProceduralPlanet, PLANET_RECIPES } from '../scene/celestial-primitives.js';
+import { createFeatheredAtmosphereMesh } from '../scene/planetary-physics-engine.js';
 import { disposeResource } from '../scene/dispose-utils.js';
+import { encodeAtlasReturn } from '../atlas-return.js';
 import { GALLERY_ARTIFACTS } from './artifacts.js';
 import { RIBBON_LIGHTING_STYLES, RIBBON_PRESETS } from './starship-optics.js';
 
@@ -29,22 +31,24 @@ const CATEGORY_GLYPH = {
 };
 
 const FEATURED_ITEMS = [
-  { kind: 'model', id: 'future-courtyard' },
+  { kind: 'observer', id: 'sol-earth' },
+  { kind: 'observer', id: 'sol-saturn' },
   { kind: 'observer', id: 'sirius-3' },
+  { kind: 'artifact', id: 'dyson-horizon-wonder' },
+  { kind: 'observer', id: 'sol-sun' },
+  { kind: 'observer', id: 'crab-anvil' },
+  { kind: 'artifact', id: 'crab-nebula-wonder' },
+  { kind: 'model', id: 'future-courtyard' },
+  { kind: 'observer', id: 'sol-jupiter' },
+  { kind: 'observer', id: 'world-imp-ecum' },
+  { kind: 'artifact', id: 'cygnus-binary-wonder' },
+  { kind: 'observer', id: 'proxima-b' },
+  { kind: 'artifact', id: 'frost-starship' },
+  { kind: 'observer', id: 'dyson-garden' },
+  { kind: 'artifact', id: 'relativistic-black-hole' },
   { kind: 'flight', id: 'lowpass' },
   { kind: 'model', id: 'port-bearing-hub' },
-  { kind: 'observer', id: 'crab-anvil' },
-  { kind: 'flight', id: 'canyon' },
-  { kind: 'observer', id: 'dyson-garden' },
   { kind: 'flight', id: 'volcanolake-panorama' },
-  { kind: 'model', id: 'ancient-stargate' },
-  { kind: 'flight', id: 'citynight' },
-  { kind: 'flight', id: 'stratosphere' },
-  { kind: 'observer', id: 'proxima-b' },
-  { kind: 'model', id: 'starship-explorer' },
-  { kind: 'flight', id: 'garden' },
-  { kind: 'observer', id: 'proxima-c-ii' },
-  { kind: 'model', id: 'earth-epic' },
 ];
 
 const state = {
@@ -57,13 +61,15 @@ const state = {
   activeObserverIndex: -1,
   filteredObservers: [],
   activeArtifactIndex: -1,
-  onlyWithPoster: true,
+  observerScope: 'curated', // 'curated' 殿堂主力 | 'all-3d' 全部 3D 天体与卫星 | 'all' 全部档案
   stageMode: 'model',
   stageItemId: '',
   lightPreset: 'museum',
   autoRotate: true,
   wireframe: false,
   showGrid: false,
+  showAtmo: true,
+  showStars: true,
   animPaused: false,
 };
 
@@ -96,7 +102,11 @@ const dom = {
   stagePrev: document.getElementById('stage-prev'),
   stageNext: document.getElementById('stage-next'),
   stageJump: document.getElementById('stage-jump'),
+  stageJumpAlt: document.getElementById('stage-jump-alt'),
   stageClose: document.getElementById('stage-close'),
+  stageModeGroup: document.getElementById('stage-mode-group'),
+  ctrlAtmo: document.getElementById('ctrl-atmo'),
+  ctrlStars: document.getElementById('ctrl-stars'),
   ctrlAutoRotate: document.getElementById('ctrl-autorotate'),
   ctrlWireframe: document.getElementById('ctrl-wireframe'),
   ctrlGrid: document.getElementById('ctrl-grid'),
@@ -121,6 +131,64 @@ function atlasEntryUrl(hash = '') {
   return hash ? `${base}${hash}` : base;
 }
 
+function resolveDestinationUrl(dest) {
+  if (!dest) return '';
+  if (dest.combat) return '../combat/atlas-combat.html';
+  if (dest.flyId) return atlasEntryUrl(`#fly=${encodeURIComponent(dest.flyId)}`);
+  if (dest.exploreQuery) return `../explore/atlas-explore.html${dest.exploreQuery}`;
+  if (dest.atlasState) {
+    const encoded = encodeAtlasReturn(dest.atlasState);
+    return encoded ? atlasEntryUrl(`#atlas=${encodeURIComponent(encoded)}`) : atlasEntryUrl();
+  }
+  return atlasEntryUrl();
+}
+
+function applyStageDestinations(destinations = []) {
+  const valid = (destinations ?? [])
+    .map((d) => ({ ...d, url: resolveDestinationUrl(d) }))
+    .filter((d) => Boolean(d.url));
+  if (dom.stageJump) {
+    if (valid[0]) {
+      dom.stageJump.hidden = false;
+      dom.stageJump.href = valid[0].url;
+      dom.stageJump.textContent = `${valid[0].label} →`;
+    } else {
+      dom.stageJump.hidden = true;
+    }
+  }
+  if (dom.stageJumpAlt) {
+    if (valid[1]) {
+      dom.stageJumpAlt.hidden = false;
+      dom.stageJumpAlt.href = valid[1].url;
+      dom.stageJumpAlt.textContent = `${valid[1].label} →`;
+    } else {
+      dom.stageJumpAlt.hidden = true;
+    }
+  }
+}
+
+function renderSciencePill(obs, extraClass = '') {
+  if (!obs?.scienceLabel) return '';
+  const tier = obs.scienceTier || 'inferred';
+  const cls = `science-pill is-${escapeHtml(tier)}${extraClass ? ` ${extraClass}` : ''}`;
+  const title = obs.scienceNote ? ` title="${escapeHtml(obs.scienceNote)}"` : '';
+  return `<span class="${cls}"${title}>${escapeHtml(obs.scienceLabel)}</span>`;
+}
+
+function renderCardJumpBadge(destinations = []) {
+  const primary = (destinations ?? [])[0];
+  const url = resolveDestinationUrl(primary);
+  if (!url) return '';
+  const shortLabel = primary.flyId
+    ? '实机飞行 ↗'
+    : primary.exploreQuery
+      ? '进探索界面 ↗'
+      : primary.combat
+        ? '进战斗界面 ↗'
+        : '进精细界面 ↗';
+  return `<a class="card-jump-link" href="${escapeHtml(url)}" data-stop-card="1" title="${escapeHtml(primary.label)}">${shortLabel}</a>`;
+}
+
 function escapeHtml(str) {
   return String(str ?? '')
     .replaceAll('&', '&amp;')
@@ -140,22 +208,30 @@ function renderSubfilters() {
   if (state.tab === 'models') {
     items = Object.entries(CATEGORY_LABELS).map(([id, label]) => ({ id, label }));
   } else if (state.tab === 'observers') {
-    const withPosterCount = state.manifest.observers.filter((o) => Boolean(o.poster)).length;
-    const pool = state.onlyWithPoster
-      ? state.manifest.observers.filter((o) => Boolean(o.poster))
-      : state.manifest.observers;
+    const allObs = state.manifest.observers;
+    const curatedCount = allObs.filter((o) => o.curated).length;
+    const all3dCount = allObs.filter((o) => Boolean(o.hasPreview && o.poster)).length;
+    const pool = state.observerScope === 'curated'
+      ? allObs.filter((o) => o.curated)
+      : state.observerScope === 'all-3d'
+        ? allObs.filter((o) => Boolean(o.hasPreview && o.poster))
+        : allObs;
     const systems = new Map();
     for (const o of pool) {
       systems.set(o.system, (systems.get(o.system) ?? 0) + 1);
     }
-    const modeToggle = `<button type="button" class="filter-chip is-toggle ${state.onlyWithPoster ? 'is-active' : ''}" data-toggle-poster="1">${state.onlyWithPoster ? `仅看高清有图 (${withPosterCount})` : `显示全部档案 (${state.manifest.observers.length})`}</button>`;
+    const scopeBtns = [
+      `<button type="button" class="filter-chip is-toggle ${state.observerScope === 'curated' ? 'is-active' : ''}" data-obs-scope="curated">✦ 殿堂主力天体 (${curatedCount})</button>`,
+      `<button type="button" class="filter-chip is-toggle ${state.observerScope === 'all-3d' ? 'is-active' : ''}" data-obs-scope="all-3d">全部天体与卫星 (${all3dCount})</button>`,
+      `<button type="button" class="filter-chip is-toggle ${state.observerScope === 'all' ? 'is-active' : ''}" data-obs-scope="all">全部档案 (${allObs.length})</button>`,
+    ].join('');
     items = [
       { id: 'all', label: `全部星系 (${pool.length})` },
       ...[...systems.entries()].map(([name, count]) => ({ id: name, label: `${name} (${count})` })),
     ];
     dom.subfilterBar.hidden = false;
     dom.subfilterBar.innerHTML =
-      modeToggle +
+      scopeBtns +
       items
         .map(
           (item) =>
@@ -216,7 +292,7 @@ function renderGrid() {
         const idx = state.manifest.models.indexOf(m);
         state.filteredModels = state.manifest.models;
         cards.push(`
-          <button type="button" class="card" data-open-model="${idx}">
+          <article class="card" role="button" tabindex="0" data-open-model="${idx}">
             <div class="card-visual is-${escapeHtml(m.category)}">
               ${m.poster ? `<img src="${escapeHtml(m.poster)}" alt="${escapeHtml(m.title)}" loading="lazy">` : `<span class="glyph" aria-hidden="true">${CATEGORY_GLYPH[m.category] ?? '◈'}</span>`}
               <span class="badge">3D 模型 · ${escapeHtml(m.tag)}</span>
@@ -225,28 +301,56 @@ function renderGrid() {
             <div class="card-body">
               <h3 class="card-title">${escapeHtml(m.title)}</h3>
               <p class="card-desc">${escapeHtml(m.desc)}</p>
-              <div class="card-foot"><span>${escapeHtml(CATEGORY_LABELS[m.category] ?? m.category)}</span><span>点击 3D 把玩 →</span></div>
+              <div class="card-foot">
+                <span>${escapeHtml(CATEGORY_LABELS[m.category] ?? m.category)}</span>
+                <div class="card-foot-actions">${renderCardJumpBadge(m.destinations)}<span>3D 把玩 →</span></div>
+              </div>
             </div>
-          </button>`);
+          </article>`);
+      } else if (ref.kind === 'artifact') {
+        const list = state.manifest.artifacts ?? [];
+        const a = list.find((x) => x.id === ref.id);
+        if (!a || !matchesQuery(`${a.id} ${a.title} ${a.tag} ${a.desc}`)) continue;
+        const idx = list.indexOf(a);
+        cards.push(`
+          <article class="card" role="button" tabindex="0" data-open-artifact="${idx}">
+            <div class="card-visual is-cosmos">
+              ${a.poster ? `<img src="${escapeHtml(a.poster)}" alt="${escapeHtml(a.title)}" loading="lazy">` : `<span class="glyph" aria-hidden="true">✧</span>`}
+              <span class="badge">${escapeHtml(a.tag)}</span>
+              <span class="size-badge">实时生成</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${escapeHtml(a.title)}</h3>
+              <p class="card-desc">${escapeHtml(a.desc)}</p>
+              <div class="card-foot">
+                <span>${escapeHtml(a.source)}</span>
+                <div class="card-foot-actions">${renderCardJumpBadge(a.destinations)}<span>3D 把玩 →</span></div>
+              </div>
+            </div>
+          </article>`);
       } else if (ref.kind === 'observer') {
         const previewList = state.manifest.observers.filter((x) => x.hasPreview);
         const o = previewList.find((x) => x.id === ref.id);
-        if (!o || !matchesQuery(`${o.id} ${o.title} ${o.system}`)) continue;
+        if (!o || !matchesQuery(`${o.id} ${o.title} ${o.system} ${o.desc ?? ''}`)) continue;
         state.filteredObservers = previewList;
         const idx = previewList.indexOf(o);
         cards.push(`
-          <button type="button" class="card" data-open-observer="${idx}">
+          <article class="card" role="button" tabindex="0" data-open-observer="${idx}">
             <div class="card-visual">
               ${o.poster ? `<img src="${escapeHtml(o.poster)}" alt="${escapeHtml(o.title)}" loading="lazy">` : `<span class="glyph" aria-hidden="true">◉</span>`}
               <span class="badge">天体真身 · ${escapeHtml(o.system)}</span>
+              ${renderSciencePill(o, 'is-card-overlay')}
               <span class="size-badge">3D 真身</span>
             </div>
             <div class="card-body">
               <h3 class="card-title">${escapeHtml(o.title)}</h3>
-              <p class="card-desc">独立按需挂载 <code>${escapeHtml(o.id)}</code> 原生着色器球体，支持气象流动与光照切换。</p>
-              <div class="card-foot"><span>${escapeHtml(o.system)}</span><span>点击 3D 把玩 →</span></div>
+              <p class="card-desc">${escapeHtml(o.desc || `独立按需挂载 ${o.id} 原生着色器球体，支持气象流动与光照切换。`)}</p>
+              <div class="card-foot">
+                <span>${escapeHtml(o.system)}</span>
+                <div class="card-foot-actions">${renderCardJumpBadge(o.destinations)}<span>3D 把玩 →</span></div>
+              </div>
             </div>
-          </button>`);
+          </article>`);
       } else if (ref.kind === 'flight') {
         const f = state.manifest.flights.find((x) => x.id === ref.id);
         if (!f || !matchesQuery(`${f.id} ${f.label} ${f.body}`)) continue;
@@ -280,7 +384,7 @@ function renderGrid() {
       .map((a) => {
         const realIdx = state.manifest.artifacts.findIndex((x) => x.id === a.id);
         return `
-        <button type="button" class="card" data-open-artifact="${realIdx}">
+        <article class="card" role="button" tabindex="0" data-open-artifact="${realIdx}">
           <div class="card-visual is-cosmos">
             ${a.poster ? `<img src="${escapeHtml(a.poster)}" alt="${escapeHtml(a.title)}" loading="lazy">` : `<span class="glyph" aria-hidden="true">✧</span>`}
             <span class="badge">${escapeHtml(a.tag)}</span>
@@ -291,10 +395,10 @@ function renderGrid() {
             <p class="card-desc">${escapeHtml(a.desc)}</p>
             <div class="card-foot">
               <span>${escapeHtml(a.source)}</span>
-              <span>点击 3D 把玩 →</span>
+              <div class="card-foot-actions">${renderCardJumpBadge(a.destinations)}<span>3D 把玩 →</span></div>
             </div>
           </div>
-        </button>`;
+        </article>`;
       })
       .join('');
     return;
@@ -313,7 +417,7 @@ function renderGrid() {
     dom.grid.innerHTML = list
       .map(
         (m, idx) => `
-        <button type="button" class="card" data-open-model="${idx}">
+        <article class="card" role="button" tabindex="0" data-open-model="${idx}">
           <div class="card-visual is-${escapeHtml(m.category)}">
             ${m.poster ? `<img src="${escapeHtml(m.poster)}" alt="${escapeHtml(m.title)}" loading="lazy">` : `<span class="glyph" aria-hidden="true">${CATEGORY_GLYPH[m.category] ?? '◈'}</span>`}
             <span class="badge">${escapeHtml(m.tag)}</span>
@@ -324,10 +428,10 @@ function renderGrid() {
             <p class="card-desc">${escapeHtml(m.desc)}</p>
             <div class="card-foot">
               <span>${escapeHtml(CATEGORY_LABELS[m.category] ?? m.category)}</span>
-              <span>点击 3D 把玩 →</span>
+              <div class="card-foot-actions">${renderCardJumpBadge(m.destinations)}<span>3D 把玩 →</span></div>
             </div>
           </div>
-        </button>`,
+        </article>`,
       )
       .join('');
     return;
@@ -399,11 +503,15 @@ function renderGrid() {
     return;
   }
 
-  // observers directory
+  // observers directory (搜索时自动跨全库检索，不因默认殿堂分级漏搜卫星)
+  const hasSearch = state.query.trim().length > 0;
   const list = state.manifest.observers.filter((o) => {
-    if (state.onlyWithPoster && !o.poster) return false;
+    if (!hasSearch) {
+      if (state.observerScope === 'curated' && !o.curated) return false;
+      if (state.observerScope === 'all-3d' && !(o.hasPreview && o.poster)) return false;
+    }
     if (state.subfilter !== 'all' && o.system !== state.subfilter) return false;
-    return matchesQuery(`${o.id} ${o.title} ${o.system} ${o.traits.join(' ')}`);
+    return matchesQuery(`${o.id} ${o.title} ${o.system} ${o.scienceLabel ?? ''} ${o.scienceNote ?? ''} ${o.traits.join(' ')}`);
   });
   state.filteredObservers = list.filter((o) => o.hasPreview);
   if (!list.length) {
@@ -417,23 +525,25 @@ function renderGrid() {
         <div class="card-visual ${o.poster ? '' : 'is-cosmos'}">
           ${o.poster ? `<img src="${escapeHtml(o.poster)}" alt="${escapeHtml(o.title)}" loading="lazy">` : `<span class="glyph" aria-hidden="true">◉</span>`}
           <span class="badge">${escapeHtml(o.system)}</span>
+          ${renderSciencePill(o, 'is-card-overlay')}
           <span class="size-badge">${o.hasPreview ? '3D 真身' : `${o.fileCount} 模块`}</span>
         </div>
         <div class="card-body">
           <h3 class="card-title">${escapeHtml(o.title)}</h3>
-          <p class="card-desc">ID: <code>${escapeHtml(o.id)}</code></p>
+          <p class="card-desc">ID: <code>${escapeHtml(o.id)}</code>${o.scienceNote ? ` · ${escapeHtml(o.scienceNote)}` : ''}</p>
           <div class="trait-row">
-            ${(o.traits.length ? o.traits : ['天体资产']).map((t) => `<span class="trait">${escapeHtml(t)}</span>`).join('')}
+            ${(o.traits.length ? o.traits : ['天体资产']).map((t) => `<span class="trait${t === o.scienceLabel ? ` is-${escapeHtml(o.scienceTier || 'inferred')}` : ''}">${escapeHtml(t)}</span>`).join('')}
           </div>
           <div class="card-foot">
             <span>${escapeHtml(o.system)}</span>
-            <span>${o.hasPreview ? '点击 3D 把玩 →' : '前往星系 →'}</span>
+            <div class="card-foot-actions">${previewIdx >= 0 ? renderCardJumpBadge(o.destinations) : ''}<span>${o.hasPreview ? '3D 把玩 →' : '进精细界面 →'}</span></div>
           </div>
         </div>`;
       if (previewIdx >= 0) {
-        return `<button type="button" class="card" data-open-observer="${previewIdx}">${inner}</button>`;
+        return `<article class="card" role="button" tabindex="0" data-open-observer="${previewIdx}">${inner}</article>`;
       }
-      return `<a class="card" href="${atlasEntryUrl(`#system=${encodeURIComponent(o.systemId)}`)}">${inner}</a>`;
+      const fallbackUrl = resolveDestinationUrl(o.destinations?.[0]) || atlasEntryUrl();
+      return `<a class="card" href="${escapeHtml(fallbackUrl)}">${inner}</a>`;
     })
     .join('');
 }
@@ -487,12 +597,61 @@ function ensureViewer() {
   }
   scene.add(grid);
 
+  // 克制细腻的深空背景星幕（增强天体悬浮感，且不喧宾夺主）
+  const starCount = 560;
+  const starPos = new Float32Array(starCount * 3);
+  const starCol = new Float32Array(starCount * 3);
+  let starSeed = 0x9e3779b9;
+  const nextRand = () => {
+    starSeed = (Math.imul(1664525, starSeed) + 1013904223) >>> 0;
+    return starSeed / 4294967296;
+  };
+  for (let i = 0; i < starCount; i += 1) {
+    const r = 110 + nextRand() * 140;
+    const theta = nextRand() * Math.PI * 2;
+    const phi = Math.acos(2 * nextRand() - 1);
+    starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+    starPos[i * 3 + 1] = r * Math.cos(phi);
+    starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+    const tint = nextRand();
+    const bright = 0.42 + 0.58 * (nextRand() ** 1.6);
+    if (tint < 0.25) {
+      starCol[i * 3] = 0.72 * bright;
+      starCol[i * 3 + 1] = 0.86 * bright;
+      starCol[i * 3 + 2] = 1.0 * bright;
+    } else if (tint > 0.8) {
+      starCol[i * 3] = 1.0 * bright;
+      starCol[i * 3 + 1] = 0.87 * bright;
+      starCol[i * 3 + 2] = 0.70 * bright;
+    } else {
+      starCol[i * 3] = 0.92 * bright;
+      starCol[i * 3 + 1] = 0.95 * bright;
+      starCol[i * 3 + 2] = 1.0 * bright;
+    }
+  }
+  const starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+  const starfield = new THREE.Points(
+    starGeo,
+    new THREE.PointsMaterial({
+      size: 0.52,
+      sizeAttenuation: true,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.78,
+      depthWrite: false,
+    }),
+  );
+  starfield.visible = false;
+  scene.add(starfield);
+
   const holder = new THREE.Group();
   scene.add(holder);
 
   const composer = new EffectComposer(renderer);
   const renderPass = new RenderPass(scene, camera);
-  const bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.24, 0.42, 0.84);
+  const bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.22, 0.40, 0.86);
   const outputPass = new OutputPass();
   composer.addPass(renderPass);
   composer.addPass(bloomPass);
@@ -521,7 +680,7 @@ function ensureViewer() {
   let elapsed = 0;
   function animate() {
     rafId = requestAnimationFrame(animate);
-    const dt = clock.getDelta();
+    const dt = Math.min(clock.getDelta(), 0.08);
     if (!state.animPaused) elapsed += dt;
     if (viewer?.mixer && !state.animPaused) viewer.mixer.update(dt);
     if (viewer?.weatherUniforms?.length && !state.animPaused) {
@@ -549,14 +708,18 @@ function ensureViewer() {
     key,
     rim,
     grid,
+    starfield,
     holder,
     loader,
     composer,
     bloomPass,
     mixer: null,
     globeUpdate: null,
-    currentSunDir: new THREE.Vector3(-0.68, 0.48, 0.55).normalize(),
+    globeDispose: null,
+    atmoLayers: [],
+    currentSunDir: new THREE.Vector3(-0.56, 0.42, 0.71).normalize(),
     lightUniforms: [],
+    sunPosUniforms: [],
     weatherUniforms: [],
     defaultCamPos: new THREE.Vector3(4, 2.5, 6),
     defaultTarget: new THREE.Vector3(0, 0, 0),
@@ -573,21 +736,537 @@ function ensureViewer() {
   return viewer;
 }
 
+// 仅包含接收世界空间方向向量的标准光照 uniform；物体局部坐标系 uniform（如 uStar / uLamp / uVeilSun / uReliefSun）统一交由 rawGlobe.update(elapsed, sunDir) 转换
+const LIGHT_UNIFORM_KEYS = ['uLight', 'uSunDir', 'uSun', 'uAtmoSunDir'];
+const TIME_UNIFORM_KEYS = ['uWeatherTime', 'uTime', 'seconds', 'uAtmoTime'];
+
 function collectGlobeUniforms(root) {
   const lightSet = new Set();
+  const sunPosSet = new Set();
   const weatherSet = new Set();
+  const atmoLayers = [];
   root.traverse((obj) => {
+    if (obj.userData?.isAtmosphereLayer) atmoLayers.push(obj);
     if (!obj.isMesh) return;
     const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
     for (const m of mats) {
       const u = m?.uniforms;
       if (!u) continue;
-      if (u.uLight?.value?.set) lightSet.add(u.uLight);
-      if (u.uSunDir?.value?.set) lightSet.add(u.uSunDir);
-      if (u.uWeatherTime && typeof u.uWeatherTime.value === 'number') weatherSet.add(u.uWeatherTime);
+      for (const key of LIGHT_UNIFORM_KEYS) {
+        if (u[key]?.value?.isVector3) lightSet.add(u[key]);
+      }
+      if (u.uSunWorldPos?.value?.isVector3) sunPosSet.add(u.uSunWorldPos);
+      for (const key of TIME_UNIFORM_KEYS) {
+        if (u[key] && typeof u[key].value === 'number') weatherSet.add(u[key]);
+      }
     }
   });
-  return { lightUniforms: [...lightSet], weatherUniforms: [...weatherSet] };
+  return {
+    lightUniforms: [...lightSet],
+    sunPosUniforms: [...sunPosSet],
+    weatherUniforms: [...weatherSet],
+    atmoLayers,
+  };
+}
+
+function isGlobeAsyncReady(root) {
+  let pending = false;
+  root.traverse((obj) => {
+    const ud = obj.userData;
+    if (ud?.ironBasin?.ready && !ud.ironBasin.ready()) pending = true;
+    if (ud?.redSand?.ready && !ud.redSand.ready()) pending = true;
+    if (!obj.isMesh) return;
+    const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+    for (const m of mats) {
+      const u = m?.uniforms;
+      if (!u) continue;
+      for (const key of ['uReady', 'uEmberReady', 'uCenReady']) {
+        if (u[key] && typeof u[key].value === 'number' && u[key].value < 0.5) {
+          pending = true;
+        }
+      }
+    }
+  });
+  return !pending;
+}
+
+async function waitForGlobeReady(root, timeoutMs = 4500) {
+  const start = performance.now();
+  while (!isGlobeAsyncReady(root) && performance.now() - start < timeoutMs) {
+    await new Promise((r) => setTimeout(r, 45));
+  }
+  // 留两帧确保异步加载完成的 Texture 完成 WebGL 上传
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+}
+
+function computeAccurateBox(root, { isModel = false, isComet = false, isObserver = false } = {}) {
+  root.updateMatrixWorld(true);
+  if (Number.isFinite(root.userData?.fitRadius) && root.userData.fitRadius > 0) {
+    const r = root.userData.fitRadius;
+    return new THREE.Box3(new THREE.Vector3(-r, -r, -r), new THREE.Vector3(r, r, r));
+  }
+  if (isComet) {
+    // 彗星优先围绕彗核附近构图，兼顾彗核清晰度与双尾舒展
+    const core =
+      root.userData?.pilgrimComet?.core ||
+      root.userData?.dysonComet?.core ||
+      root.children.find((c) => /core|nucleus|rock/i.test(c.name)) ||
+      root.children[0];
+    if (core) {
+      const coreBox = new THREE.Box3().setFromObject(core);
+      if (!coreBox.isEmpty() && Number.isFinite(coreBox.min.x)) {
+        const size = new THREE.Vector3();
+        coreBox.getSize(size);
+        const r = Math.max(size.x, size.y, size.z, 2.0) * 2.1;
+        const center = new THREE.Vector3();
+        coreBox.getCenter(center);
+        return new THREE.Box3(
+          new THREE.Vector3(center.x - r, center.y - r * 0.72, center.z - r),
+          new THREE.Vector3(center.x + r, center.y + r * 0.72, center.z + r),
+        );
+      }
+    }
+  }
+
+  const box = new THREE.Box3();
+  const tmpV = new THREE.Vector3();
+
+  // 天体模式：逐网格采样真实世界坐标顶点求紧密包围盒，彻底消灭旋转球体局部 AABB 角点 √3 膨胀导致的小圆豆 Bug，
+  // 同时跳过喷流粒子与非环超大透明气幕，确保球体本体稳居画面中央饱满占屏。
+  if (isObserver) {
+    const tmpBox = new THREE.Box3();
+    let coreMaxR = 0;
+    const primaryBody = root.userData?.planetBody || (root.isMesh ? root : null);
+    if (primaryBody?.geometry?.attributes?.position) {
+      const p = primaryBody.geometry.attributes.position;
+      const step = Math.max(1, Math.floor(p.count / 240));
+      for (let i = 0; i < p.count; i += step) {
+        tmpV.fromBufferAttribute(p, i).applyMatrix4(primaryBody.matrixWorld);
+        coreMaxR = Math.max(coreMaxR, tmpV.length());
+      }
+    }
+    root.traverse((obj) => {
+      if (!obj.isMesh || !obj.visible || !obj.geometry?.attributes?.position) return;
+      if (obj.userData?.isAtmosphereLayer) return;
+      if (/plume|jet|spray|particle|mist|streamer|veil|curtain/i.test(obj.name || '')) return;
+      const isRing = /ring|division/i.test(obj.name || '') || obj.geometry.type === 'RingGeometry' || obj.geometry.type === 'PlaneGeometry';
+      const isTransparent = Array.isArray(obj.material)
+        ? obj.material.every((m) => m?.transparent)
+        : Boolean(obj.material?.transparent);
+      const pos = obj.geometry.attributes.position;
+      const step = Math.max(1, Math.floor(pos.count / 640));
+      tmpBox.makeEmpty();
+      let maxD = 0;
+      for (let i = 0; i < pos.count; i += step) {
+        tmpV.fromBufferAttribute(pos, i).applyMatrix4(obj.matrixWorld);
+        if (Number.isFinite(tmpV.x) && Number.isFinite(tmpV.y) && Number.isFinite(tmpV.z)) {
+          tmpBox.expandByPoint(tmpV);
+          maxD = Math.max(maxD, tmpV.length());
+        }
+      }
+      if (!isRing && isTransparent && coreMaxR > 0.5 && maxD > coreMaxR * 1.18) return;
+      if (!tmpBox.isEmpty()) box.union(tmpBox);
+    });
+    if (!box.isEmpty() && Number.isFinite(box.min.x)) {
+      return box;
+    }
+  }
+
+  let usedSkinned = false;
+
+  if (isModel) {
+    root.traverse((obj) => {
+      if (!obj.isSkinnedMesh || !obj.geometry?.attributes?.position) return;
+      usedSkinned = true;
+      obj.skeleton?.update?.();
+      const pos = obj.geometry.attributes.position;
+      const step = Math.max(1, Math.floor(pos.count / 1200));
+      for (let i = 0; i < pos.count; i += step) {
+        obj.getVertexPosition(i, tmpV);
+        tmpV.applyMatrix4(obj.matrixWorld);
+        if (Number.isFinite(tmpV.x) && Number.isFinite(tmpV.y) && Number.isFinite(tmpV.z)) {
+          box.expandByPoint(tmpV);
+        }
+      }
+    });
+  }
+
+  if (!usedSkinned || box.isEmpty()) {
+    box.setFromObject(root);
+  }
+  if (box.isEmpty() || !Number.isFinite(box.min.x) || !Number.isFinite(box.max.x)) {
+    box.set(new THREE.Vector3(-3, -3, -3), new THREE.Vector3(3, 3, 3));
+  }
+  return box;
+}
+
+function computeFrustumFitCamera(box, aspect, fovDeg, viewDirNorm, padding = 1.12, { spherical = false } = {}) {
+  const center = new THREE.Vector3();
+  const size = new THREE.Vector3();
+  box.getCenter(center);
+  box.getSize(size);
+
+  const dir = viewDirNorm.clone().normalize();
+  const vFov = THREE.MathUtils.degToRad(fovDeg);
+  const tanV = Math.tan(vFov * 0.5);
+  const tanH = tanV * Math.max(0.5, aspect);
+
+  // 对单球/近似等轴天体直接使用解析外接球公式，避免立方体尖角 √3 虚增导致球体缩水
+  const maxS = Math.max(size.x, size.y, size.z, 0.001);
+  const minS = Math.max(Math.min(size.x, size.y, size.z), 0.001);
+  if (spherical && maxS / minS < 1.32) {
+    const r = maxS * 0.5;
+    const sinHalf = Math.sin(vFov * 0.5);
+    const reqDist = Math.max((r * padding) / sinHalf, (r * padding) / (tanH * 0.92));
+    return {
+      target: center,
+      position: center.clone().addScaledVector(dir, reqDist),
+      distance: reqDist,
+    };
+  }
+
+  // 对带环星/椭球/非对称建筑按椭球内收角点投影，既不切环又饱满占屏
+  const cornerScale = spherical ? 0.84 : 0.96;
+  const half = size.clone().multiplyScalar(0.5 * cornerScale);
+  const corners = [
+    new THREE.Vector3(-half.x, -half.y, -half.z),
+    new THREE.Vector3(-half.x, -half.y, half.z),
+    new THREE.Vector3(-half.x, half.y, -half.z),
+    new THREE.Vector3(-half.x, half.y, half.z),
+    new THREE.Vector3(half.x, -half.y, -half.z),
+    new THREE.Vector3(half.x, -half.y, half.z),
+    new THREE.Vector3(half.x, half.y, -half.z),
+    new THREE.Vector3(half.x, half.y, half.z),
+  ];
+
+  const upRef = Math.abs(dir.y) > 0.95 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 1, 0);
+  const right = new THREE.Vector3().crossVectors(upRef, dir).normalize();
+  const up = new THREE.Vector3().crossVectors(dir, right).normalize();
+
+  let reqDist = 3.8;
+  for (const rel of corners) {
+    const x = Math.abs(rel.dot(right));
+    const y = Math.abs(rel.dot(up));
+    const z = rel.dot(dir);
+    const dY = (y * padding) / tanV + z;
+    const dX = (x * padding) / tanH + z;
+    reqDist = Math.max(reqDist, dY, dX);
+  }
+  return {
+    target: center,
+    position: center.clone().addScaledVector(dir, reqDist),
+    distance: reqDist,
+  };
+}
+
+function detectGlobeModes(root, rawGlobe) {
+  let found = null;
+  root.traverse((obj) => {
+    if (found) return;
+    const ud = obj.userData || {};
+    if (ud.galleryModes?.options?.length) {
+      found = ud.galleryModes;
+    } else if (ud.umbraRing?.setMode) {
+      found = {
+        label: '环影仰角',
+        options: [
+          { id: 'natural', label: '自然光影' },
+          { id: 'north', label: '北半球夏至' },
+          { id: 'equinox', label: '分点平射' },
+          { id: 'south', label: '南半球夏至' },
+        ],
+        current: 'natural',
+        set(id) {
+          if (id === 'natural') ud.umbraRing.reset();
+          else ud.umbraRing.setMode(id);
+          this.current = id;
+        },
+      };
+    } else if (ud.outerAzure?.setBand) {
+      found = {
+        label: '甲烷波段',
+        options: [
+          { id: 'visible', label: '可见光云羽' },
+          { id: 'methane', label: '甲烷强吸收' },
+        ],
+        current: 'visible',
+        set(id) {
+          ud.outerAzure.setBand(id);
+          this.current = id;
+        },
+      };
+    } else if (ud.ironBasin?.setMode) {
+      found = {
+        label: '地貌对照',
+        options: [
+          { id: 'natural', label: '自然光照' },
+          { id: 'ray', label: '低掠自阴影' },
+          { id: 'flat', label: '纯反照率' },
+        ],
+        current: 'natural',
+        set(id) {
+          ud.ironBasin.setMode(id);
+          this.current = id;
+        },
+      };
+    } else if (ud.redSand?.setMode) {
+      found = {
+        label: '地貌对照',
+        options: [
+          { id: 'natural', label: '自然光照' },
+          { id: 'relief', label: '浮雕阴影' },
+          { id: 'albedo', label: '纯反照率' },
+        ],
+        current: 'natural',
+        set(id) {
+          ud.redSand.setMode(id);
+          this.current = id;
+        },
+      };
+    } else if (ud.riftLake?.set) {
+      found = {
+        label: '热红外对照',
+        options: [
+          { id: 'visible', label: '可见光熔岩' },
+          { id: 'rock', label: '纯岩壳地形' },
+          { id: 'fine', label: '高分热红外' },
+          { id: 'coarse', label: '粗采热红外' },
+        ],
+        current: 'visible',
+        set(id) {
+          ud.riftLake.set(id);
+          this.current = id;
+        },
+      };
+    } else if (ud.cryoVeil?.setMode) {
+      found = {
+        label: '冰幕喷流',
+        options: [
+          { id: 'all', label: '完整冰幕+喷流' },
+          { id: 'curtain', label: '仅褶皱冰幕' },
+          { id: 'none', label: '纯冰壳地貌' },
+        ],
+        current: 'all',
+        set(id) {
+          ud.cryoVeil.setMode(id);
+          this.current = id;
+        },
+      };
+    } else if (ud.cassiniAsh?.setMode) {
+      found = {
+        label: '地形对照',
+        options: [
+          { id: 'natural', label: '真实凹凸' },
+          { id: 'grazing', label: '斜光浮雕' },
+          { id: 'smooth', label: '平滑对照' },
+        ],
+        current: 'natural',
+        set(id) {
+          ud.cassiniAsh.setMode(id);
+          this.current = id;
+        },
+      };
+    } else if (ud.mesaLights?.set) {
+      found = {
+        label: '双星彩影',
+        options: [
+          { id: 'both', label: '红蓝双星合光' },
+          { id: 'warm', label: '仅红巨星照明' },
+          { id: 'cool', label: '仅蓝巨星照明' },
+          { id: 'clay', label: '中性灰岩对照' },
+        ],
+        current: 'both',
+        set(id) {
+          ud.mesaLights.set(id);
+          this.current = id;
+        },
+      };
+    } else if (ud.ashIsland?.setTime) {
+      found = {
+        label: '熔岩推进',
+        options: [
+          { id: '0.28', label: '早期前沿' },
+          { id: '0.58', label: '中段包抄' },
+          { id: '0.92', label: '东岸会合' },
+        ],
+        current: '0.58',
+        set(id) {
+          ud.ashIsland.setTime(Number(id));
+          this.current = id;
+        },
+      };
+    } else if (ud.dysonComet?.setMode) {
+      found = {
+        label: '双曝光模式',
+        options: [
+          { id: 'composite', label: '复合双曝光' },
+          { id: 'short', label: '短曝彗核洼地' },
+          { id: 'long', label: '长曝尘流羽幕' },
+        ],
+        current: 'composite',
+        set(id) {
+          ud.dysonComet.setMode(id);
+          this.current = id;
+        },
+      };
+    } else if (ud.pilgrimComet?.setLayer) {
+      found = {
+        label: '双尾分层',
+        options: [
+          { id: 'both', label: '完整双尾' },
+          { id: 'dust', label: '宽弯尘埃尾' },
+          { id: 'ion', label: '冰蓝离子尾' },
+          { id: 'nucleus', label: '仅彗核主体' },
+        ],
+        current: 'both',
+        set(id) {
+          ud.pilgrimComet.setLayer(id);
+          this.current = id;
+        },
+      };
+    } else if (ud.olympus?.set) {
+      found = {
+        label: '风带示踪',
+        options: [
+          { id: 'off', label: '自然多涡旋云' },
+          { id: 'on', label: '叠加急流示踪' },
+        ],
+        current: 'off',
+        set(id) {
+          ud.olympus.set({ guides: id === 'on' });
+          this.current = id;
+        },
+      };
+    } else if (ud.cloudRelief?.setMode) {
+      found = {
+        label: '云影高度',
+        options: [
+          { id: 'natural', label: '自然轨道光' },
+          { id: 'low', label: '低云投影' },
+          { id: 'high', label: '高云投影' },
+          { id: 'noshadow', label: '关闭云影对照' },
+        ],
+        current: 'natural',
+        set(id) {
+          if (id === 'natural') ud.cloudRelief.natural();
+          else if (id === 'noshadow') ud.cloudRelief.setMode('high', false);
+          else ud.cloudRelief.setMode(id, true);
+          this.current = id;
+        },
+      };
+    } else if (ud.hephaistosLava?.setLayer) {
+      found = {
+        label: '熔岩分层',
+        options: [
+          { id: 'natural', label: '自然合成' },
+          { id: 'vents', label: '强热裂口' },
+          { id: 'basalt', label: '纯玄武岩壳' },
+          { id: 'thermal', label: '夜面热辐射' },
+        ],
+        current: 'natural',
+        set(id) {
+          ud.hephaistosLava.setLayer(id);
+          this.current = id;
+        },
+      };
+    }
+  });
+  if (!found && typeof rawGlobe?.setBand === 'function') {
+    found = {
+      label: '观测波段',
+      options: [
+        { id: '0', label: '波段 1' },
+        { id: '1', label: '波段 2' },
+        { id: '2', label: '波段 3' },
+      ],
+      current: '0',
+      set(id) {
+        rawGlobe.setBand(Number(id));
+        this.current = id;
+      },
+    };
+  }
+  return found;
+}
+
+function renderStageModes(modeSpec) {
+  if (!dom.stageModeGroup) return;
+  if (!modeSpec || !modeSpec.options?.length) {
+    dom.stageModeGroup.hidden = true;
+    dom.stageModeGroup.innerHTML = '';
+    return;
+  }
+  dom.stageModeGroup.hidden = false;
+  dom.stageModeGroup.innerHTML = modeSpec.options
+    .map(
+      (opt) =>
+        `<button type="button" class="chip ${opt.id === modeSpec.current ? 'is-active' : ''}" data-obs-mode="${escapeHtml(opt.id)}">${escapeHtml(opt.label)}</button>`,
+    )
+    .join('');
+  dom.stageModeGroup.onclick = (e) => {
+    const btn = e.target.closest('[data-obs-mode]');
+    if (!btn) return;
+    const id = btn.dataset.obsMode;
+    try { modeSpec.set(id); } catch {}
+    dom.stageModeGroup.querySelectorAll('[data-obs-mode]').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.obsMode === id);
+    });
+  };
+}
+
+let cachedRayleighFactory = null;
+async function maybeAttachAtmosphereShell(globe, obs, sunDir) {
+  if (!obs || obs.showcase) return;
+  const pType = obs.planetType;
+  const eligible = ['gas', 'iceGiant', 'ocean', 'eyeball', 'terrestrial', 'toxic', 'desert'].includes(pType);
+  if (!eligible) return;
+
+  // 若球体自身已自带外层大气壳或 BackSide 晕壳则不重复叠加
+  let alreadyHasAtmo = false;
+  globe.traverse((obj) => {
+    if (obj.userData?.isAtmosphereLayer) alreadyHasAtmo = true;
+    if (obj.isMesh && obj.material?.transparent && /atmo|limb|haze|halo|dust-limb/i.test(obj.name || '')) {
+      alreadyHasAtmo = true;
+    }
+  });
+  if (alreadyHasAtmo) return;
+
+  // 使用物理外缘指数羽化 BackSide 瑞利大气（彻底消除硬塑料圆框）
+  const colorMap = {
+    gas: obs.color ? `#${Number(obs.color).toString(16).padStart(6, '0')}` : '#9bc5ff',
+    iceGiant: '#68c8ff',
+    ocean: '#50b8ff',
+    eyeball: '#ff9662',
+    terrestrial: '#62b8ff',
+    toxic: '#d8b44c',
+    desert: '#e4965c',
+  };
+  const intensityMap = { gas: 0.30, iceGiant: 0.38, ocean: 0.48, eyeball: 0.40, terrestrial: 0.44, toxic: 0.28, desert: 0.22 };
+  let bodyRadius = 2.8;
+  const primaryMesh = globe.userData?.planetBody || (globe.isMesh ? globe : null);
+  if (primaryMesh?.geometry) {
+    primaryMesh.geometry.computeBoundingSphere?.();
+    const r = primaryMesh.geometry.boundingSphere?.radius;
+    if (Number.isFinite(r) && r > 0.2) bodyRadius = r * Math.max(primaryMesh.scale.x, primaryMesh.scale.z);
+  }
+  const atmo = createFeatheredAtmosphereMesh(THREE, bodyRadius, {
+    color: colorMap[pType] || '#68b8ff',
+    intensity: intensityMap[pType] ?? 0.34,
+    thicknessRatio: 1.052,
+    name: 'gallery-rayleigh-atmosphere',
+  });
+  atmo.visible = state.showAtmo;
+  if (atmo.material?.uniforms?.uSunWorldPos) {
+    atmo.material.uniforms.uSunWorldPos.value.copy(sunDir).multiplyScalar(120);
+  }
+  globe.add(atmo);
+}
+
+function applyAtmoVisibility() {
+  if (!viewer) return;
+  for (const layer of viewer.atmoLayers ?? []) {
+    layer.visible = state.showAtmo;
+  }
 }
 
 function applyLightPreset(name) {
@@ -598,7 +1277,7 @@ function applyLightPreset(name) {
   if (!viewer) return;
   const isObs = state.stageMode === 'observer';
   if (name === 'museum') {
-    viewer.renderer.toneMappingExposure = isObs ? 1.32 : 1.12;
+    viewer.renderer.toneMappingExposure = isObs ? 1.30 : 1.12;
     viewer.hemi.color.setHex(0xdce8ff);
     viewer.hemi.intensity = 0.9;
     viewer.key.color.setHex(0xfff1d6);
@@ -607,7 +1286,7 @@ function applyLightPreset(name) {
     viewer.rim.color.setHex(0x78b2ff);
     viewer.rim.intensity = 1.2;
   } else if (name === 'solar') {
-    viewer.renderer.toneMappingExposure = isObs ? 1.44 : 1.22;
+    viewer.renderer.toneMappingExposure = isObs ? 1.42 : 1.22;
     viewer.hemi.color.setHex(0xffffff);
     viewer.hemi.intensity = 1.0;
     viewer.key.color.setHex(0xfff6e0);
@@ -626,13 +1305,16 @@ function applyLightPreset(name) {
     viewer.rim.intensity = 1.5;
   }
   const sunDir = viewer.currentSunDir;
-  if (name === 'museum') sunDir.set(-0.68, 0.48, 0.55).normalize();
-  else if (name === 'solar') sunDir.set(0.82, 0.36, 0.44).normalize();
-  else sunDir.set(-0.85, 0.25, -0.45).normalize();
+  if (name === 'museum') sunDir.set(-0.56, 0.42, 0.71).normalize();
+  else if (name === 'solar') sunDir.set(0.76, 0.34, 0.55).normalize();
+  else sunDir.set(-0.84, 0.24, -0.49).normalize();
   for (const u of viewer.lightUniforms ?? []) {
     u.value.copy(sunDir);
   }
-  if (viewer.globeUpdate) {
+  for (const u of viewer.sunPosUniforms ?? []) {
+    u.value.copy(sunDir).multiplyScalar(120);
+  }
+  if (viewer.globeUpdate && state.stageMode === 'observer') {
     try { viewer.globeUpdate(0, sunDir); } catch {}
   }
 }
@@ -655,9 +1337,18 @@ function clearHolder(v) {
     v.mixer.stopAllAction();
     v.mixer = null;
   }
+  if (typeof v.globeDispose === 'function') {
+    try { v.globeDispose(); } catch {}
+    v.globeDispose = null;
+  }
   v.globeUpdate = null;
   v.lightUniforms = [];
+  v.sunPosUniforms = [];
   v.weatherUniforms = [];
+  v.atmoLayers = [];
+  renderStageModes(null);
+  if (dom.ctrlAtmo) dom.ctrlAtmo.hidden = true;
+  if (dom.ctrlStars) dom.ctrlStars.hidden = true;
   while (v.holder.children.length) {
     const child = v.holder.children.pop();
     disposeResource(child);
@@ -688,11 +1379,12 @@ function openModelByIndex(index) {
   dom.stageLoading.hidden = false;
   dom.stageLoadingText.textContent = `正在载入 ${model.title} (${formatBytes(model.sizeBytes)})…`;
   dom.ctrlAnim.hidden = true;
-  if (dom.stageJump) dom.stageJump.hidden = true;
+  applyStageDestinations(model.destinations);
   history.replaceState(null, '', `#model=${encodeURIComponent(model.id)}`);
 
   const v = ensureViewer();
   v.resize();
+  v.starfield.visible = false;
   const token = ++v.loadToken;
   clearHolder(v);
 
@@ -720,8 +1412,7 @@ function openModelByIndex(index) {
         mats.forEach((m) => m && matSet.add(m));
       });
 
-      // Normalize scale and center nicely inside stage
-      const box = new THREE.Box3().setFromObject(root);
+      const box = computeAccurateBox(root, { isModel: true });
       const size = new THREE.Vector3();
       const center = new THREE.Vector3();
       box.getSize(size);
@@ -733,12 +1424,17 @@ function openModelByIndex(index) {
       root.position.sub(center.multiplyScalar(scale));
       v.holder.add(root);
 
-      const scaledSize = size.clone().multiplyScalar(scale);
-      v.grid.position.y = -scaledSize.y / 2;
+      const fittedBox = computeAccurateBox(root, { isModel: true });
+      const fittedSize = new THREE.Vector3();
+      fittedBox.getSize(fittedSize);
+      v.grid.position.y = fittedBox.min.y;
 
-      const dist = Math.max(7.2, maxDim * scale * 1.45);
-      v.defaultTarget.set(0, 0, 0);
-      v.defaultCamPos.set(dist * 0.78, dist * 0.48, dist * 0.88);
+      const viewDir = model.category === 'character'
+        ? new THREE.Vector3(0.32, 0.14, 0.94)
+        : new THREE.Vector3(0.76, 0.44, 0.86);
+      const fit = computeFrustumFitCamera(fittedBox, v.camera.aspect, v.camera.fov, viewDir, 1.32);
+      v.defaultTarget.copy(fit.target);
+      v.defaultCamPos.copy(fit.position);
       resetCamera();
       applyWireframe(state.wireframe);
       applyLightPreset(state.lightPreset);
@@ -789,20 +1485,23 @@ async function openObserverByIndex(index) {
 
   dom.stageOverlay.hidden = false;
   dom.stageTitle.textContent = obs.title;
-  dom.stageTag.textContent = `${obs.system} · 天体真身 ${wrapped + 1} / ${list.length}`;
-  dom.stageDesc.textContent = `独立按需挂载 src/celestial-observers/${obs.id}/ 原生着色器球体，支持实时光照方向切换与气象流动。`;
-  dom.stageTelemetry.innerHTML = `<span>ID ${escapeHtml(obs.id)}</span><span>模块 ${obs.fileCount}</span>`;
+  dom.stageTag.textContent = `${obs.system}${obs.scienceLabel ? ` · ${obs.scienceLabel}` : ''} · 天体真身 ${wrapped + 1} / ${list.length}`;
+  const baseDesc = obs.desc || `独立按需挂载 src/celestial-observers/${obs.id}/ 原生着色器球体，支持实时光照方向切换与气象流动。`;
+  dom.stageDesc.innerHTML = `${escapeHtml(baseDesc)}${obs.scienceNote ? `<span class="stage-science-note">${renderSciencePill(obs)}<span>${escapeHtml(obs.scienceNote)}</span></span>` : ''}`;
+  dom.stageTelemetry.innerHTML = `${renderSciencePill(obs)}<span>ID ${escapeHtml(obs.id)}</span><span>模块 ${obs.fileCount}</span>`;
   dom.stageLoading.hidden = false;
   dom.stageLoadingText.textContent = `正在载入天体 ${obs.title}…`;
   dom.ctrlAnim.hidden = true;
-  if (dom.stageJump) {
-    dom.stageJump.hidden = false;
-    dom.stageJump.href = atlasEntryUrl(`#system=${encodeURIComponent(obs.systemId)}`);
-  }
+  applyStageDestinations(obs.destinations);
   history.replaceState(null, '', `#observer=${encodeURIComponent(obs.id)}`);
 
   const v = ensureViewer();
   v.resize();
+  v.starfield.visible = state.showStars;
+  if (dom.ctrlStars) {
+    dom.ctrlStars.hidden = false;
+    dom.ctrlStars.classList.toggle('is-active', state.showStars);
+  }
   const token = ++v.loadToken;
   clearHolder(v);
 
@@ -811,13 +1510,30 @@ async function openObserverByIndex(index) {
     if (!loadFactory) throw new Error(`No globe loader for ${obs.id}`);
     const factory = await loadFactory();
     if (token !== v.loadToken) return;
-    const rawGlobe = factory(THREE, 2.8);
+    const rawGlobe = await factory(THREE, 2.8);
+    if (token !== v.loadToken) return;
     const globe = rawGlobe?.isObject3D ? rawGlobe : rawGlobe?.group ?? rawGlobe;
     v.holder.add(globe);
     v.globeUpdate = typeof rawGlobe?.update === 'function' ? rawGlobe.update.bind(rawGlobe) : null;
-    const { lightUniforms, weatherUniforms } = collectGlobeUniforms(globe);
+    v.globeDispose = typeof rawGlobe?.dispose === 'function' ? rawGlobe.dispose.bind(rawGlobe) : null;
+
+    await maybeAttachAtmosphereShell(globe, obs, v.currentSunDir);
+    if (token !== v.loadToken) return;
+
+    const { lightUniforms, sunPosUniforms, weatherUniforms, atmoLayers } = collectGlobeUniforms(globe);
     v.lightUniforms = lightUniforms;
+    v.sunPosUniforms = sunPosUniforms;
     v.weatherUniforms = weatherUniforms;
+    v.atmoLayers = atmoLayers;
+    applyAtmoVisibility();
+    if (dom.ctrlAtmo && atmoLayers.length > 0) {
+      dom.ctrlAtmo.hidden = false;
+      dom.ctrlAtmo.classList.toggle('is-active', state.showAtmo);
+    }
+
+    const modeSpec = detectGlobeModes(globe, rawGlobe);
+    renderStageModes(modeSpec);
+
     if (weatherUniforms.length > 0 || v.globeUpdate) {
       state.animPaused = false;
       dom.ctrlAnim.hidden = false;
@@ -825,15 +1541,24 @@ async function openObserverByIndex(index) {
       dom.ctrlAnim.classList.add('is-active');
     }
 
-    // Auto-fit camera distance so wide rings aren't clipped
-    const box = new THREE.Box3().setFromObject(globe);
+    // 等异步地形/反照率贴图完全解码就绪后再隐藏加载遮罩
+    if (!isGlobeAsyncReady(globe)) {
+      dom.stageLoadingText.textContent = `正在解码 ${obs.title} 高清地形贴图…`;
+      await waitForGlobeReady(globe, 4500);
+      if (token !== v.loadToken) return;
+    }
+
+    const isComet = obs.planetType === 'comet' || /comet/i.test(obs.id);
+    const box = computeAccurateBox(globe, { isComet, isObserver: true });
     const size = new THREE.Vector3();
     box.getSize(size);
-    const span = Math.max(size.x, size.y, size.z, 5.6);
-    const fitScale = Math.min(2.2, Math.max(1.0, span / 6.6));
-    v.grid.position.y = -Math.max(3.4, size.y * 0.55);
-    v.defaultTarget.set(0, 0, 0);
-    v.defaultCamPos.set(5.4 * fitScale, 2.2 * fitScale, 6.2 * fitScale);
+    const viewDir = isComet
+      ? new THREE.Vector3(0.68, 0.36, 0.64)
+      : new THREE.Vector3(0.56, 0.28, 0.78);
+    const fit = computeFrustumFitCamera(box, v.camera.aspect, v.camera.fov, viewDir, isComet ? 1.32 : 1.15, { spherical: !isComet });
+    v.grid.position.y = box.min.y - 0.6;
+    v.defaultTarget.copy(fit.target);
+    v.defaultCamPos.copy(fit.position);
     resetCamera();
     applyWireframe(state.wireframe);
     applyLightPreset(state.lightPreset);
@@ -846,12 +1571,16 @@ async function openObserverByIndex(index) {
       verts += p;
       tris += obj.geometry?.index ? obj.geometry.index.count / 3 : p / 3;
     });
+    const specClass = globe.userData?.starSpectralClass || globe.userData?.gasGiantPhysics?.starSpectralClass || null;
     dom.stageTelemetry.innerHTML = [
+      renderSciencePill(obs),
       `<span>ID ${escapeHtml(obs.id)}</span>`,
       `<span>星系 ${escapeHtml(obs.system)}</span>`,
+      specClass ? `<span>主星光谱 ${escapeHtml(specClass)} 型</span>` : '',
       tris ? `<span>三角面 ${Math.round(tris).toLocaleString()}</span>` : '',
-      `<span>Bloom · ACES 1.32</span>`,
-      weatherUniforms.length ? `<span>动态气象 · 已启用</span>` : '',
+      atmoLayers.length ? `<span>网页同源大气 · 已装配</span>` : '',
+      modeSpec ? `<span>${escapeHtml(modeSpec.label)} · ${modeSpec.options.length} 档</span>` : '',
+      weatherUniforms.length ? `<span>动态气候 · 已启用</span>` : '',
     ].filter(Boolean).join('');
 
     dom.stageLoading.hidden = true;
@@ -880,12 +1609,17 @@ async function openArtifactByIndex(index) {
   dom.stageLoading.hidden = false;
   dom.stageLoadingText.textContent = `正在实时构造 ${meta.title}…`;
   dom.ctrlAnim.hidden = true;
-  if (dom.stageJump) dom.stageJump.hidden = true;
+  applyStageDestinations(meta.destinations);
   history.replaceState(null, '', `#artifact=${encodeURIComponent(meta.id)}`);
 
   const v = ensureViewer();
   v.resize();
   v.scene.background = new THREE.Color(0x060a12);
+  v.starfield.visible = state.showStars;
+  if (dom.ctrlStars) {
+    dom.ctrlStars.hidden = false;
+    dom.ctrlStars.classList.toggle('is-active', state.showStars);
+  }
   const token = ++v.loadToken;
   clearHolder(v);
 
@@ -893,7 +1627,7 @@ async function openArtifactByIndex(index) {
     const built = await def.load(THREE);
     if (token !== v.loadToken) return;
     const obj = built.object;
-    const box = new THREE.Box3().setFromObject(obj);
+    const box = computeAccurateBox(obj);
     const size = new THREE.Vector3();
     const center = new THREE.Vector3();
     box.getSize(size);
@@ -911,14 +1645,23 @@ async function openArtifactByIndex(index) {
       dom.ctrlAnim.classList.add('is-active');
     }
 
-    const scaled = size.clone().multiplyScalar(scale);
-    v.grid.position.y = -scaled.y / 2;
-    const dist = Math.max(7.2, maxDim * scale * (def.camScale || 1.38));
-    v.defaultTarget.set(0, 0, 0);
-    v.defaultCamPos.set(dist * 0.78, dist * 0.42, dist * 0.88);
+    const modeSpec = detectGlobeModes(obj, built);
+    renderStageModes(modeSpec);
+
+    const fittedBox = computeAccurateBox(obj);
+    v.grid.position.y = fittedBox.min.y;
+    const fit = computeFrustumFitCamera(
+      fittedBox,
+      v.camera.aspect,
+      v.camera.fov,
+      new THREE.Vector3(0.76, 0.40, 0.86),
+      def.camScale || 1.30,
+    );
+    v.defaultTarget.copy(fit.target);
+    v.defaultCamPos.copy(fit.position);
     resetCamera();
     applyWireframe(state.wireframe);
-    v.renderer.toneMappingExposure = 1.28;
+    v.renderer.toneMappingExposure = 1.26;
 
     let meshes = 0;
     let tris = 0;
@@ -932,8 +1675,9 @@ async function openArtifactByIndex(index) {
       `<span>${escapeHtml(meta.source)}</span>`,
       `<span>网格 ${meshes}</span>`,
       `<span>三角面 ${Math.round(tris).toLocaleString()}</span>`,
+      modeSpec ? `<span>${escapeHtml(modeSpec.label)} · ${modeSpec.options.length} 档</span>` : '',
       `<span>实时程序生成 · Bloom</span>`,
-    ].join('');
+    ].filter(Boolean).join('');
     dom.stageLoading.hidden = true;
   } catch (err) {
     if (token !== v.loadToken) return;
@@ -1005,9 +1749,9 @@ function bindEvents() {
   });
 
   dom.subfilterBar.addEventListener('click', (e) => {
-    const toggleBtn = e.target.closest('[data-toggle-poster]');
-    if (toggleBtn) {
-      state.onlyWithPoster = !state.onlyWithPoster;
+    const scopeBtn = e.target.closest('[data-obs-scope]');
+    if (scopeBtn) {
+      state.observerScope = scopeBtn.dataset.obsScope;
       state.subfilter = 'all';
       renderGrid();
       return;
@@ -1019,6 +1763,7 @@ function bindEvents() {
   });
 
   dom.grid.addEventListener('click', (e) => {
+    if (e.target.closest('[data-stop-card]')) return;
     const modelBtn = e.target.closest('[data-open-model]');
     if (modelBtn) {
       openModelByIndex(Number(modelBtn.dataset.openModel));
@@ -1038,6 +1783,15 @@ function bindEvents() {
     if (posterBtn) {
       openPosterLightbox(Number(posterBtn.dataset.openPoster));
     }
+  });
+
+  dom.grid.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target.closest('a')) return;
+    const card = e.target.closest('article.card');
+    if (!card) return;
+    e.preventDefault();
+    card.click();
   });
 
   dom.stageClose.addEventListener('click', closeStage);
@@ -1068,6 +1822,18 @@ function bindEvents() {
     state.showGrid = !state.showGrid;
     dom.ctrlGrid.classList.toggle('is-active', state.showGrid);
     if (viewer) viewer.grid.visible = state.showGrid;
+  });
+
+  dom.ctrlAtmo?.addEventListener('click', () => {
+    state.showAtmo = !state.showAtmo;
+    dom.ctrlAtmo.classList.toggle('is-active', state.showAtmo);
+    applyAtmoVisibility();
+  });
+
+  dom.ctrlStars?.addEventListener('click', () => {
+    state.showStars = !state.showStars;
+    dom.ctrlStars.classList.toggle('is-active', state.showStars);
+    if (viewer?.starfield) viewer.starfield.visible = state.showStars;
   });
 
   dom.ctrlReset.addEventListener('click', resetCamera);
@@ -1142,34 +1908,44 @@ async function init() {
 
   renderGrid();
 
-  // Support #model=<id>, #observer=<id>, and #artifact=<id> deep links
-  if (location.hash.startsWith('#model=')) {
-    const id = decodeURIComponent(location.hash.slice('#model='.length));
-    const idx = state.filteredModels.findIndex((m) => m.id === id);
-    if (idx >= 0) openModelByIndex(idx);
-  } else if (location.hash.startsWith('#artifact=')) {
-    const id = decodeURIComponent(location.hash.slice('#artifact='.length));
-    state.tab = 'artifacts';
-    dom.tabs.querySelectorAll('.tab').forEach((t) => {
-      const active = t.dataset.tab === 'artifacts';
-      t.classList.toggle('is-active', active);
-      t.setAttribute('aria-selected', String(active));
-    });
-    renderGrid();
-    const idx = (state.manifest.artifacts ?? []).findIndex((a) => a.id === id);
-    if (idx >= 0) openArtifactByIndex(idx);
-  } else if (location.hash.startsWith('#observer=')) {
-    const id = decodeURIComponent(location.hash.slice('#observer='.length));
-    state.tab = 'observers';
-    dom.tabs.querySelectorAll('.tab').forEach((t) => {
-      const active = t.dataset.tab === 'observers';
-      t.classList.toggle('is-active', active);
-      t.setAttribute('aria-selected', String(active));
-    });
-    renderGrid();
-    const idx = state.filteredObservers.findIndex((o) => o.id === id);
-    if (idx >= 0) openObserverByIndex(idx);
+  function openFromHash() {
+    if (!state.manifest) return;
+    if (location.hash.startsWith('#model=')) {
+      const id = decodeURIComponent(location.hash.slice('#model='.length));
+      const models = state.manifest.models ?? [];
+      state.filteredModels = models;
+      const idx = models.findIndex((m) => m.id === id);
+      if (idx >= 0) openModelByIndex(idx);
+    } else if (location.hash.startsWith('#artifact=')) {
+      const id = decodeURIComponent(location.hash.slice('#artifact='.length));
+      state.tab = 'artifacts';
+      dom.tabs.querySelectorAll('.tab').forEach((t) => {
+        const active = t.dataset.tab === 'artifacts';
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      renderGrid();
+      const idx = (state.manifest.artifacts ?? []).findIndex((a) => a.id === id);
+      if (idx >= 0) openArtifactByIndex(idx);
+    } else if (location.hash.startsWith('#observer=')) {
+      const id = decodeURIComponent(location.hash.slice('#observer='.length));
+      const targetObs = (state.manifest.observers ?? []).find((o) => o.id === id);
+      if (targetObs && !targetObs.curated && state.observerScope === 'curated') {
+        state.observerScope = 'all-3d';
+      }
+      state.tab = 'observers';
+      dom.tabs.querySelectorAll('.tab').forEach((t) => {
+        const active = t.dataset.tab === 'observers';
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      renderGrid();
+      const idx = state.filteredObservers.findIndex((o) => o.id === id);
+      if (idx >= 0) openObserverByIndex(idx);
+    }
   }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
 }
 
 init().catch((err) => {
@@ -1599,10 +2375,12 @@ window.__galleryCaptureArtifact = async (artifactId, width = 960, height = 600) 
   const v = ensureViewer();
   const prevAuto = v.controls.autoRotate;
   const prevGrid = v.grid.visible;
+  const prevStars = v.starfield.visible;
   const prevMode = state.stageMode;
   state.stageMode = 'artifact';
   v.controls.autoRotate = false;
   v.grid.visible = false;
+  v.starfield.visible = true;
   clearHolder(v);
 
   const rw = width * 2;
@@ -1614,11 +2392,11 @@ window.__galleryCaptureArtifact = async (artifactId, width = 960, height = 600) 
   v.composer.setPixelRatio(1);
   v.composer.setSize(rw, rh);
   v.bloomPass.resolution.set(rw, rh);
-  v.renderer.toneMappingExposure = 1.28;
+  v.renderer.toneMappingExposure = 1.26;
 
   const built = await def.load(THREE);
   const obj = built.object;
-  const box = new THREE.Box3().setFromObject(obj);
+  const box = computeAccurateBox(obj);
   const size = new THREE.Vector3();
   const center = new THREE.Vector3();
   box.getSize(size);
@@ -1632,12 +2410,19 @@ window.__galleryCaptureArtifact = async (artifactId, width = 960, height = 600) 
     try { built.update(0.8, 2.4); } catch {}
   }
 
-  const dist = Math.max(7.2, maxDim * scale * (def.camScale || 1.38));
-  v.controls.target.set(0, 0, 0);
-  v.camera.position.set(dist * 0.78, dist * 0.42, dist * 0.88);
+  const fittedBox = computeAccurateBox(obj);
+  const fit = computeFrustumFitCamera(
+    fittedBox,
+    width / height,
+    v.camera.fov,
+    new THREE.Vector3(0.74, 0.38, 0.86),
+    def.camScale || 1.28,
+  );
+  v.controls.target.copy(fit.target);
+  v.camera.position.copy(fit.position);
   v.controls.update();
 
-  v.scene.background = new THREE.Color(0x060a12);
+  v.scene.background = new THREE.Color(0x050912);
   v.composer.render();
   v.composer.render();
 
@@ -1650,6 +2435,7 @@ window.__galleryCaptureArtifact = async (artifactId, width = 960, height = 600) 
   ctx.drawImage(v.renderer.domElement, 0, 0, width, height);
 
   v.scene.background = null;
+  v.starfield.visible = prevStars;
   state.stageMode = prevMode;
   const dataUrl = out.toDataURL('image/webp', 0.94);
   v.controls.autoRotate = prevAuto;
@@ -1667,10 +2453,12 @@ window.__galleryCapture = async (modelId, width = 960, height = 600) => {
   const v = ensureViewer();
   const prevAuto = v.controls.autoRotate;
   const prevGrid = v.grid.visible;
+  const prevStars = v.starfield.visible;
   const prevMode = state.stageMode;
   state.stageMode = 'model';
   v.controls.autoRotate = false;
   v.grid.visible = false;
+  v.starfield.visible = false;
   v.scene.background = null;
   clearHolder(v);
   applyLightPreset('museum');
@@ -1687,7 +2475,7 @@ window.__galleryCapture = async (modelId, width = 960, height = 600) => {
   });
 
   const root = gltf.scene;
-  const box = new THREE.Box3().setFromObject(root);
+  const box = computeAccurateBox(root, { isModel: true });
   const size = new THREE.Vector3();
   const center = new THREE.Vector3();
   box.getSize(size);
@@ -1699,9 +2487,13 @@ window.__galleryCapture = async (modelId, width = 960, height = 600) => {
   root.position.sub(center.multiplyScalar(scale));
   v.holder.add(root);
 
-  const dist = Math.max(7.2, maxDim * scale * 1.48);
-  v.controls.target.set(0, 0, 0);
-  v.camera.position.set(dist * 0.78, dist * 0.44, dist * 0.88);
+  const fittedBox = computeAccurateBox(root, { isModel: true });
+  const viewDir = model.category === 'character'
+    ? new THREE.Vector3(0.32, 0.14, 0.94)
+    : new THREE.Vector3(0.76, 0.44, 0.86);
+  const fit = computeFrustumFitCamera(fittedBox, width / height, v.camera.fov, viewDir, 1.32);
+  v.controls.target.copy(fit.target);
+  v.camera.position.copy(fit.position);
   v.controls.update();
 
   // Render two frames at 2x resolution for clean glass/metallic edges
@@ -1736,6 +2528,7 @@ window.__galleryCapture = async (modelId, width = 960, height = 600) => {
 
   const dataUrl = out.toDataURL('image/webp', 0.94);
 
+  v.starfield.visible = prevStars;
   state.stageMode = prevMode;
   v.controls.autoRotate = prevAuto;
   v.grid.visible = prevGrid;
@@ -1743,21 +2536,23 @@ window.__galleryCapture = async (modelId, width = 960, height = 600) => {
   return dataUrl;
 };
 
-// Used by tools/capture-gallery-posters.mjs --only=observers (2x supersampled + Bloom)
+// Used by tools/capture-gallery-posters.mjs --only=observers (2x supersampled + Bloom + async wait + frustum fit)
 window.__galleryCaptureObserver = async (observerId, width = 960, height = 600) => {
   const loadFactory = ORBIT_GLOBE_LOADERS[observerId];
   if (!loadFactory) throw new Error(`No globe loader for ${observerId}`);
+  const obs = state.manifest?.observers?.find((o) => o.id === observerId) ?? null;
 
   const v = ensureViewer();
   const prevAuto = v.controls.autoRotate;
   const prevGrid = v.grid.visible;
+  const prevStars = v.starfield.visible;
   const prevMode = state.stageMode;
   state.stageMode = 'observer';
   v.controls.autoRotate = false;
   v.grid.visible = false;
+  v.starfield.visible = true;
   clearHolder(v);
 
-  // Render at 2x resolution for crisp ring gaps, craters, and cloud filaments
   const rw = width * 2;
   const rh = height * 2;
   v.camera.aspect = width / height;
@@ -1767,33 +2562,44 @@ window.__galleryCaptureObserver = async (observerId, width = 960, height = 600) 
   v.composer.setPixelRatio(1);
   v.composer.setSize(rw, rh);
   v.bloomPass.resolution.set(rw, rh);
-  v.renderer.toneMappingExposure = 1.32;
+  v.renderer.toneMappingExposure = 1.30;
 
   const factory = await loadFactory();
-  const rawGlobe = factory(THREE, 2.8);
+  const rawGlobe = await factory(THREE, 2.8);
   const globe = rawGlobe?.isObject3D ? rawGlobe : rawGlobe?.group ?? rawGlobe;
   v.holder.add(globe);
-  const { lightUniforms, weatherUniforms } = collectGlobeUniforms(globe);
+  v.globeDispose = typeof rawGlobe?.dispose === 'function' ? rawGlobe.dispose.bind(rawGlobe) : null;
+
+  v.currentSunDir.set(-0.56, 0.42, 0.71).normalize();
+  await maybeAttachAtmosphereShell(globe, obs, v.currentSunDir);
+  const { lightUniforms, sunPosUniforms, weatherUniforms } = collectGlobeUniforms(globe);
   v.lightUniforms = lightUniforms;
+  v.sunPosUniforms = sunPosUniforms;
   v.weatherUniforms = weatherUniforms;
-  v.currentSunDir.set(-0.68, 0.48, 0.55).normalize();
   for (const u of lightUniforms) u.value.copy(v.currentSunDir);
+  for (const u of sunPosUniforms) u.value.copy(v.currentSunDir).multiplyScalar(120);
   for (const u of weatherUniforms) u.value = 3.2;
   if (typeof rawGlobe?.update === 'function') {
     try { rawGlobe.update(3.2, v.currentSunDir); } catch {}
   }
 
-  const box = new THREE.Box3().setFromObject(globe);
-  const size = new THREE.Vector3();
-  box.getSize(size);
-  const span = Math.max(size.x, size.y, size.z, 5.6);
-  const fitScale = Math.min(2.2, Math.max(1.0, span / 6.6));
-  v.controls.target.set(0, 0, 0);
-  v.camera.position.set(5.4 * fitScale, 2.0 * fitScale, 6.2 * fitScale);
+  // 等待所有异步高清贴图（sanctum-ember / car-desert-far / imp-desert / proxima-b-i 等）彻底就绪
+  if (!isGlobeAsyncReady(globe)) {
+    await waitForGlobeReady(globe, 4800);
+  }
+
+  const isComet = obs?.planetType === 'comet' || /comet/i.test(observerId);
+  const box = computeAccurateBox(globe, { isComet, isObserver: true });
+  const viewDir = isComet
+    ? new THREE.Vector3(0.68, 0.36, 0.64)
+    : new THREE.Vector3(0.56, 0.28, 0.78);
+  const fit = computeFrustumFitCamera(box, width / height, v.camera.fov, viewDir, isComet ? 1.32 : 1.15, { spherical: !isComet });
+  v.controls.target.copy(fit.target);
+  v.camera.position.copy(fit.position);
   v.controls.update();
 
   // Render directly into deep space background + subtle Bloom
-  v.scene.background = new THREE.Color(0x060b14);
+  v.scene.background = new THREE.Color(0x050912);
   v.composer.render();
   v.composer.render();
 
@@ -1805,8 +2611,8 @@ window.__galleryCaptureObserver = async (observerId, width = 960, height = 600) 
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(v.renderer.domElement, 0, 0, width, height);
 
-  // Reset transparent background for GLB stage
   v.scene.background = null;
+  v.starfield.visible = prevStars;
   state.stageMode = prevMode;
 
   const dataUrl = out.toDataURL('image/webp', 0.94);

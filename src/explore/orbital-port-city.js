@@ -697,6 +697,44 @@ export function* buildPortCityBatches({
     pushArchAtY('Geo_AlpineRidge', axY, wrappedAng, scX, scY, scZ, rnd() * Math.PI * 2, 0.0, { skipWaterCheck: true });
   }
 
+  // The first valley consumes the general landscape budget. Give the
+  // outbound shoreline its own small, deterministic set of settlements.
+  // Reuse the existing instance batches and terrain exclusions. Keep the
+  // central transit lanes and the waterfall at theta 1.03 unobstructed.
+  const coastRandom = createSeededRng(71051);
+  const coast = [
+    // angle, width coordinate, direction away from the channel, tower scale
+    [.362, 22, 1, 2.8], [.432, -16, -1, 3.4],
+    [.51, 37, 1, 3.5], [.546, 33, 1, 5.1], [.564, 49, 1, 3.6],
+    [.596, 34, 1, 4.1], [.638, -37, -1, 3.1],
+    [.725, 13, 1, 2.4], [.802, -48, -1, 3.1],
+    [.921, 14, 1, 4.8], [.947, -42, -1, 2.9],
+    [1.117, 35, 1, 3.1], [1.151, -26, -1, 2.8],
+    [1.176, 19, 1, 4.3], [1.208, -19, -1, 3.7], [1.253, 29, 1, 2.7],
+  ];
+  const towers = ['Arch_CrescentSpire','Arch_TwinBladeTower','Arch_MonolithSpire'];
+  for (const [i,[angle,y,sign,height]] of coast.entries()) {
+    const bearing = sign * (.32 + coastRandom()*.6);
+    const base = height*.71;
+    pushArchAtY(towers[i%3], y, angle, base, height, base, bearing);
+    for (let j=0; j<12; j++) {
+      const a = angle + ((j%4)-1.5)*.0056 + .001*coastRandom();
+      const b = y + sign*(6.5+Math.floor(j/4)*5+coastRandom());
+      const h = 1.1 + coastRandom()*1.2;
+      const block = j<4 ? (i%2 ? 'Arch_CrescentSpire' : 'Arch_BalconyResidence')
+        : (j%2 ? 'Arch_TerracedPavilion' : 'Arch_BotanicalTerrace');
+      pushArchAtY(block,b,a,h*.86,h,h*.86,bearing);
+    }
+    if (i%4===3) yield;
+  }
+  for (let i=0; i<400; i++) {
+    const angle=.365+coastRandom()*.90;
+    const y=(coastRandom()-.5)*126;
+    if (!isClearOfHeroPlazasY(y,angle)) continue;
+    const sc=1.2+coastRandom()*1.25;
+    pushArchAtY('Geo_ForestCluster',y,angle,sc,sc*.87,sc,coastRandom()*6.28);
+  }
+
   // 4. Instantiate All Natural & Minimalist-Monument Archetypes
   const pearlZoneTints = {
     warmIvory: new THREE.Color(0xfdf5e6),

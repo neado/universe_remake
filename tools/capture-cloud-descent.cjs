@@ -15,7 +15,7 @@ const src = path.resolve('dist/atlas-drift.html'),
   sha = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const name = process.argv[2] || String(Date.now());
 assert(/^[a-zA-Z0-9_-]+$/.test(name), 'Choose a new capture directory name');
-const parent = path.resolve('logs/cloud-descent');
+const parent = path.resolve(process.env.ATLAS_CLOUD_LOG_DIR || 'logs/cloud-descent');
 fs.mkdirSync(parent, {
   recursive: true
 });
@@ -200,7 +200,7 @@ function observe() {
   return {
     title: document.title,
     url: location.href,
-    stage: document.querySelector('#route-stage').textContent,
+    stage: document.querySelector('#route-mode').textContent,
     altitude: read(),
     canvas: [canvas.width, canvas.height],
     renderer: gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)
@@ -283,7 +283,7 @@ function observe() {
         ...rest,
         count: shots.length,
         videoFrames: chunks.length,
-        stage: document.querySelector('#route-stage').textContent
+        stage: document.querySelector('#route-mode').textContent
       };
     }));
     log('frames ' + record.frames.length + ' last ' + record.frames.at(-1)?.km + ' error ' + record.error);
