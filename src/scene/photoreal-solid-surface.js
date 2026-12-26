@@ -169,16 +169,16 @@ const LUNAR_MARIA_BLUEPRINT = [
   { lon: -17, lat: -21, rad: 18.4, sx: 1.14, sy: 1.06, rot: 0.24, ti: 0.44, tiVar: 0.38, feoDepth: 0.86, lava: -0.15, rim: 0.09, rimArc: 0.30, lobes: 5, coastJagged: 0.66 },
   { lon: -24, lat: -31, rad: 12.6, sx: 1.12, sy: 0.94, rot: -0.18, ti: 0.58, tiVar: 0.34, feoDepth: 0.84, lava: -0.15, rim: 0.07, rimArc: 0.24, lobes: 4, coastJagged: 0.66 },
   { lon: -38, lat: -24, rad: 10.8, sx: 1.04, sy: 0.98, rot: 0.0, ti: 0.58, tiVar: 0.32, feoDepth: 0.86, lava: -0.16, rim: 0.16, rimArc: 0.68, lobes: 5, coastJagged: 0.38 },
-  // 汽海 / 中央湾（澄海与云海之间的小碎暗湾）
-  { lon: 3.5, lat: 9.0, rad: 9.6, sx: 1.14, sy: 0.78, rot: 0.12, ti: 0.36, tiVar: 0.36, feoDepth: 0.68, lava: -0.12, rim: 0.04, rimArc: 0.12, lobes: 5, coastJagged: 0.72 },
+  // 汽海 / 中央湾（柔化哥白尼东侧过渡暗褐碎丘，不让生硬亮高地截断哥白尼向右的烟羽延伸！）
+  { lon: 2.0, lat: 8.5, rad: 11.4, sx: 1.24, sy: 0.86, rot: 0.08, ti: 0.34, tiVar: 0.36, feoDepth: 0.66, lava: -0.12, rim: 0.03, rimArc: 0.10, lobes: 5, coastJagged: 0.74 },
   // 5. 澄海（Mare Serenitatis：11:45 正中偏上极其独立饱满的深烟熏巧克力灰正圆大盆 + 窄冷青外缘！）
   { lon: 18.8, lat: 26.8, rad: 13.8, sx: 1.03, sy: 0.98, rot: 0.10, ti: 0.34, tiVar: 0.14, feoDepth: 0.97, lava: -0.18, rim: 0.32, rimArc: 0.88, lobes: 5, coastJagged: 0.20, serRimBlue: true },
   // 6. 静海（Mare Tranquillitatis：精准扁长锯齿深邃钴钢蓝黑大海，与危海之间隔开清晰的普罗克洛斯陆桥！）
   { lon: 32.0, lat: 8.5, rad: 13.4, sx: 1.24, sy: 0.78, rot: -0.26, ti: 0.93, tiVar: 0.22, feoDepth: 0.94, lava: -0.17, rim: 0.07, rimArc: 0.18, lobes: 5, coastJagged: 0.76 },
   { lon: 21.8, lat: 9.0, rad: 8.8, sx: 1.12, sy: 0.76, rot: 0.28, ti: 0.88, tiVar: 0.24, feoDepth: 0.90, lava: -0.16, rim: 0.04, rimArc: 0.12, lobes: 4, coastJagged: 0.76 },
-  // 7. 丰富海（南北瘦长深蓝灰海湾）+ 酒海（精致小圆湾，为东南宽阔明亮暖金高地腾出完整舞台！）
-  { lon: 51.5, lat: -6.5, rad: 10.6, sx: 0.80, sy: 1.22, rot: -0.14, ti: 0.62, tiVar: 0.28, feoDepth: 0.84, lava: -0.15, rim: 0.09, rimArc: 0.32, lobes: 5, coastJagged: 0.66 },
-  { lon: 34.5, lat: -15.5, rad: 7.0, sx: 1.02, sy: 0.96, rot: 0.20, ti: 0.52, tiVar: 0.26, feoDepth: 0.82, lava: -0.16, rim: 0.15, rimArc: 0.68, lobes: 5, coastJagged: 0.40 },
+  // 7. 丰富海（南北瘦长深蓝灰海湾）+ 酒海（半蒙溅射薄纱的柔和暗蓝灰圆湾，彻底消除硬黑圆斑！）
+  { lon: 51.5, lat: -6.5, rad: 10.6, sx: 0.80, sy: 1.22, rot: -0.14, ti: 0.62, tiVar: 0.28, feoDepth: 0.82, lava: -0.15, rim: 0.09, rimArc: 0.32, lobes: 5, coastJagged: 0.68 },
+  { lon: 34.5, lat: -15.5, rad: 7.4, sx: 1.04, sy: 0.98, rot: 0.20, ti: 0.56, tiVar: 0.28, feoDepth: 0.72, lava: -0.14, rim: 0.10, rimArc: 0.46, lobes: 5, coastJagged: 0.58 },
   // 8. 危海（Mare Crisium：稳稳高悬右上 2 点钟的独立深邃蓝黑椭圆海，与静海之间清晰隔出温暖玫瑰高地陆桥！）
   { lon: 59.0, lat: 17.5, rad: 10.2, sx: 1.14, sy: 0.86, rot: 0.08, ti: 0.72, tiVar: 0.16, feoDepth: 0.97, lava: -0.18, rim: 0.28, rimArc: 0.94, lobes: 6, coastJagged: 0.22 },
   { lon: -94, lat: -19, rad: 11.2, sx: 1.00, sy: 1.00, rot: 0.0, ti: 0.54, tiVar: 0.28, feoDepth: 0.80, lava: -0.17, rim: 0.30, rimArc: 0.94, lobes: 6, multiRing: true, coastJagged: 0.30, sculpture: true },
@@ -187,23 +187,25 @@ const LUNAR_MARIA_BLUEPRINT = [
 ];
 
 const LUNAR_MINERAL_PROVINCES = [
-  // 中下（静海紧下方笛卡尔高地）：原图极其梦幻的晶莹冷冰青白高地星群！
-  { lon: 16, lat: -12, rad: 13.0, tintShift: +0.68, matBoost: 0.54, feoShift: -0.22 },
-  { lon: 8, lat: -21, rad: 9.5, tintShift: +0.58, matBoost: 0.42, feoShift: -0.16 },
+  // 中下（静海紧下方笛卡尔高地）：3x 特写原图右下最梦幻的晶莹冷冰青白高地星群！
+  { lon: 16, lat: -11, rad: 14.0, tintShift: +0.76, matBoost: 0.62, feoShift: -0.24 },
+  { lon: 8, lat: -20, rad: 10.5, tintShift: +0.66, matBoost: 0.48, feoShift: -0.18 },
+  // 3x 特写原图中下方偏左（哥白尼东南、云海东侧）：极其迷人的淡冷冰青发光斑块！
+  { lon: -3, lat: -14, rad: 9.5, tintShift: +0.72, matBoost: 0.52, feoShift: -0.14 },
   // 南部偏西亮冰青小斑
-  { lon: -4, lat: -48, rad: 10.5, tintShift: +0.58, matBoost: 0.40, feoShift: -0.14 },
+  { lon: -4, lat: -48, rad: 10.5, tintShift: +0.60, matBoost: 0.42, feoShift: -0.14 },
   // 正北 12 点钟淡青冰蓝流脉（流入澄海北侧）
-  { lon: 6, lat: 64, rad: 14.0, tintShift: +0.62, matBoost: 0.38, feoShift: -0.14 },
-  // 西南云海边缘微青斑
-  { lon: -20, lat: -24, rad: 8.5, tintShift: +0.44, matBoost: 0.28, feoShift: -0.06 },
+  { lon: 6, lat: 64, rad: 14.0, tintShift: +0.64, matBoost: 0.40, feoShift: -0.14 },
+  // 哥白尼东侧柔和过渡暗褐碎丘（消除生硬亮高地切边！）
+  { lon: -8, lat: 8, rad: 11.5, tintShift: -0.34, matBoost: -0.14, feoShift: +0.26 },
   // 东北高地（1 点钟危海周边与澄海北东）：原图浓郁温润的赤褐玫瑰暖棕高地！
-  { lon: 42, lat: 36, rad: 22.0, tintShift: -0.50, matBoost: -0.16, feoShift: +0.18 },
+  { lon: 42, lat: 36, rad: 22.0, tintShift: -0.52, matBoost: -0.16, feoShift: +0.18 },
   // 西北高地（11 点钟冷海北西）：温润赤褐暖棕
-  { lon: -24, lat: 58, rad: 19.0, tintShift: -0.48, matBoost: -0.16, feoShift: +0.16 },
+  { lon: -24, lat: 58, rad: 19.0, tintShift: -0.50, matBoost: -0.16, feoShift: +0.16 },
   // 亚平宁-高加索明亮暖古铜山脉分水岭（清晰切开雨海与澄海！）
-  { lon: 2.5, lat: 25, rad: 11.0, tintShift: -0.44, matBoost: -0.06, feoShift: -0.22 },
-  // 东南宽阔明亮古铜暖沙金高地（4–6 点钟主舞台！）
-  { lon: 34, lat: -36, rad: 38.0, tintShift: -0.44, matBoost: -0.12, feoShift: -0.26 },
+  { lon: 2.5, lat: 25, rad: 11.0, tintShift: -0.46, matBoost: -0.06, feoShift: -0.18 },
+  // 东南宽阔温润焦糖蜂蜜暖麦金高地（4–6 点钟主舞台！）
+  { lon: 34, lat: -36, rad: 38.0, tintShift: -0.48, matBoost: -0.14, feoShift: -0.24 },
 ];
 
 // V14 标志性复杂大坑 + 精准可见的物理「弹道喷射物流系统」（Oblique Impact + Bundled Discontinuous Plumes + Secondary Clusters！）
@@ -214,10 +216,10 @@ const LUNAR_HERO_CRATERS = [
     raySeed: 101, rayStrength: 0.68, rayReach: 54, streamCount: 11, avoidAz: -2.2, avoidHalf: 0.55,
     majorAngles: [0.35, 0.82, 1.24, 1.62, 2.08, 2.52, -0.42, -1.10],
   },
-  // 哥白尼（9 点钟偏内灵魂！漫天优雅半透明冷烟灰羽状喷射物流覆罩雨海与云海，清晰灵动不死白！）
+  // 哥白尼（9 点钟偏内灵魂！微浅坑碗柔化硬黑圈影，中央峰清晰，外围浅浅一层多色薄纱与长短深浅多态拉丝！）
   {
-    lon: -20, lat: 10, rad: 1.98, depth: 0.136, rim: 0.122, peak: 0.082, fresh: 0.96, excavTint: 0.86,
-    sculptedEjecta: true, raySeed: 202, rayStrength: 0.84, rayReach: 36, streamCount: 15, avoidAz: -0.85, avoidHalf: 0.45,
+    lon: -20, lat: 10, rad: 1.98, depth: 0.112, rim: 0.106, peak: 0.082, fresh: 0.94, excavTint: 0.84,
+    sculptedEjecta: true, raySeed: 202, rayStrength: 0.86, rayReach: 38, streamCount: 15, avoidAz: -0.85, avoidHalf: 0.45,
     plumeStyle: 'copernicus',
   },
   // 开普勒（哥白尼西侧蓬松冷银羽流坑）
@@ -693,19 +695,19 @@ function stampHummockyEjectaAndSecondaries(buf, trig, gSharp, W, H, hero) {
       // 不规则宽撕裂爪瓣边界（西北/正北/正南/东南伸展更远，边缘碎裂且夹杂未覆暗斑！）
       const lobeMod = 0.72 + 0.24 * Math.cos(3 * az + 0.85) + 0.16 * Math.sin(5 * az - 1.2) + 0.12 * Math.cos(9 * az + 2.1) + (n1 - 0.5) * 0.44;
       const xApron = x / Math.max(0.45, lobeMod);
-      if (xApron < 4.35) {
-        // V19 压薄为「浅浅一层」半透明翻土薄纱（绝不把暗海刷成惨白水泥，完整透出底层多色矿物与乱石微影！）
-        const apronEnv = smoothstep(4.35, 1.15, xApron);
-        const patchy = 0.42 + 0.58 * smoothstep(0.22, 0.86, n1 * 0.56 + n2 * 0.44);
+      if (xApron < 4.45) {
+        // V20 黄金甜蜜点：浅浅一层清晰可辨的穿层多色翻土薄纱（不发白成水泥，又一眼看出比外围深棕月海浅出的丰富多色层次！）
+        const apronEnv = smoothstep(4.45, 1.12, xApron);
+        const patchy = 0.46 + 0.54 * smoothstep(0.20, 0.86, n1 * 0.56 + n2 * 0.44);
         const apronW = clamp(apronEnv * patchy, 0, 1);
-        if (feo[idx] > 0.42) {
-          feo[idx] = feo[idx] * (1 - apronW * 0.18) + 0.48 * (apronW * 0.18);
+        if (feo[idx] > 0.38) {
+          feo[idx] = feo[idx] * (1 - apronW * 0.25) + 0.44 * (apronW * 0.25);
         }
-        freshBuf[idx] = Math.min(0.88, freshBuf[idx] + apronW * 0.10);
-        rayBuf[idx] = Math.max(rayBuf[idx], apronW * 0.16);
-        // 方位与局部微斑混色：西南偏冷青蓝、东北偏暖褐灰、中段偏烟灰
-        const dirTint = 0.52 + 0.26 * Math.sin(az - 0.9) + (n2 - 0.5) * 0.34;
-        tintBuf[idx] = tintBuf[idx] * (1 - apronW * 0.56) + clamp(dirTint, 0.18, 0.94) * (apronW * 0.56);
+        freshBuf[idx] = Math.min(0.92, freshBuf[idx] + apronW * 0.15);
+        rayBuf[idx] = Math.max(rayBuf[idx], apronW * 0.22);
+        // 方位与局部微斑混色：西南偏冷青蓝、东北偏暖褐灰、中段偏橄榄烟灰
+        const dirTint = 0.52 + 0.28 * Math.sin(az - 0.9) + (n2 - 0.5) * 0.36;
+        tintBuf[idx] = tintBuf[idx] * (1 - apronW * 0.62) + clamp(dirTint, 0.18, 0.94) * (apronW * 0.62);
       }
 
       if (x >= 1.04 && x <= 3.15) {
@@ -1216,36 +1218,43 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
           }
         }
 
-        if (s < 1.28) {
+        if (s < 1.38) {
           if (b.subtleBasin) {
             const bc = 1 - smoothstep(0.84, 1.04, s);
             height[idx] -= 0.07 * bc;
             feo[idx] = Math.max(feo[idx], bc * 0.28);
             continue;
           }
-          const basinCore = 1.0 - smoothstep(0.76, 1.03, s + (shoalNoise - 0.5) * 0.24 + sharpCoast * 0.16);
-          const islandCut = smoothstep(0.62, 0.80, shoalNoise + sharpCoast * 0.35) * smoothstep(0.24, 0.94, s) * (jagged > 0.50 ? 0.82 : 0.28);
+          const basinCore = 1.0 - smoothstep(0.74, 1.04, s + (shoalNoise - 0.5) * 0.26 + sharpCoast * 0.16);
+          const islandCut = smoothstep(0.60, 0.82, shoalNoise + sharpCoast * 0.35) * smoothstep(0.24, 0.94, s) * (jagged > 0.50 ? 0.82 : 0.28);
 
-          const excavatedH = hOld - 0.28 * smoothstep(1.06, 0.72, s);
-          const peakProtrude = smoothstep(0.08, 0.22, excavatedH - b.lava) * smoothstep(0.36, 0.96, s);
+          const excavatedH = hOld - 0.28 * smoothstep(1.08, 0.70, s);
+          const peakProtrude = smoothstep(0.08, 0.24, excavatedH - b.lava) * smoothstep(0.36, 0.96, s);
           const flood = clamp(basinCore * (1.0 - peakProtrude * 0.90) * (1.0 - islandCut), 0, 1);
 
-          const marginStain = (1 - smoothstep(0.84, 1.26, s)) * smoothstep(0.28, 0.78, shoalNoise + sharpCoast * 0.3) * (0.48 * feoTarget);
-          if (marginStain > 0.01 && flood < 0.52) {
-            feo[idx] = Math.max(feo[idx], marginStain);
-            ti[idx] = ti[idx] * (1 - marginStain * 0.55) + b.ti * (marginStain * 0.55);
-          }
-
-          if (flood > 0.01) {
-            // 极柔和蜿蜒月海皱脊
+          // V20 彻底拔除全图海岸 1px 黑色锯齿悬崖 Bug！
+          // 高程淹没必须独立在 if (flood > 0.01) 门限之外按严格 C¹ 连续平滑权重过渡（零截断阶梯！）
+          if (s < 1.14) {
             const wAngle = s * 6.5 + (shoalNoise - 0.5) * 4.8 + coastFbm * 3.5;
             const wrinkle = Math.exp(-Math.pow(Math.sin(wAngle) / 0.22, 2)) * smoothstep(0.28, 0.72, s) * (1 - smoothstep(0.80, 0.94, s)) * 0.0055 * (0.35 + 0.65 * shoalNoise);
             const ghostCarry = clamp(excavatedH - b.lava, -0.12, 0.10) * 0.10;
             const targetH = b.lava + ghostCarry + wrinkle;
-            // V17 关键修复：高程淹没过渡采用柔和光滑盆地掩膜（杜绝 1px 阶梯悬崖在亚平宁山脉旁投出黑色锯齿拉链线！），而颜色 feo 保持尖锐碎裂海岸！
-            const softHeightFlood = clamp((1.0 - smoothstep(0.64, 1.06, s)) * (1.0 - peakProtrude * 0.55) * (1.0 - islandCut * 0.55), 0, 1);
-            height[idx] = hOld * (1 - softHeightFlood) + targetH * softHeightFlood;
+            const smoothBase = 1.0 - smoothstep(0.68, 1.12, s + (shoalNoise - 0.5) * 0.12);
+            const smoothProtrude = smoothstep(0.06, 0.28, excavatedH - b.lava) * smoothstep(0.40, 0.98, s);
+            const softHeightFlood = clamp(smoothBase * (1.0 - smoothProtrude * 0.58), 0, 1);
+            if (softHeightFlood > 0.001) {
+              height[idx] = hOld * (1 - softHeightFlood) + targetH * softHeightFlood;
+            }
+          }
 
+          // V20 拓宽柔和暗焦糖过渡丘陵浸染带（告别月海与高地二值贴纸硬边界！）
+          const marginStain = (1 - smoothstep(0.76, 1.38, s)) * smoothstep(0.20, 0.80, shoalNoise + sharpCoast * 0.26) * (0.54 * feoTarget);
+          if (marginStain > 0.01 && flood < 0.58) {
+            feo[idx] = Math.max(feo[idx], marginStain);
+            ti[idx] = ti[idx] * (1 - marginStain * 0.50) + b.ti * (marginStain * 0.50);
+          }
+
+          if (flood > 0.01) {
             const flowDepthJitter = 0.88 + 0.24 * sampleCoarse(gMin, cSh, row, W, H);
             const targetFeo = clamp(feoTarget * flowDepthJitter, 0.42, 0.98);
             feo[idx] = clamp(feo[idx] * (1 - flood) + targetFeo * flood, 0, 1);
@@ -1253,7 +1262,6 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
             cavity[idx] *= 1 - flood * 0.82;
 
             const flowPatch = sampleCoarse(gCoast, col, (row + b.rowShift) % H, W, H);
-            // 澄海标志性外缘冷青暗玄武环带（复现原图 1 澄海独有特征！）
             const serRimBoost = b.serRimBlue ? smoothstep(0.68, 0.96, s) * 0.30 : 0.0;
             const localTi = clamp(b.ti + serRimBoost + (flowPatch - 0.5) * tiVar, 0.03, 0.98);
             const chemBlend = smoothstep(0.10, 0.48, flood);
@@ -1391,10 +1399,17 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
     stampBallisticEjectaStreams(buf, trig, gSharp, W, H, hero);
   }
 
-  // V13 静海南缘笛卡尔冰青高地微星集群（30 颗晶莹冰青微星点！）
-  for (let i = 0; i < 30; i++) {
-    const lon = 14 + (rng() - 0.5) * 18;
-    const lat = -14 + (rng() - 0.5) * 15;
+  // V20 静海南缘笛卡尔冰青高地 & 中下云海东侧冰青亮簇（两片梦幻冷冰青高地微星群！）
+  for (let i = 0; i < 36; i++) {
+    const lon = 15 + (rng() - 0.5) * 18;
+    const lat = -12 + (rng() - 0.5) * 15;
+    const [cx, cy, cz] = lonLatToVec(lon, lat);
+    const radDeg = 0.09 + 0.18 * Math.pow(rng(), 2.0);
+    stampOrganicStarCrater(buf, trig, W, H, rng, cx, cy, cz, (radDeg * Math.PI) / 180, 'cyan');
+  }
+  for (let i = 0; i < 18; i++) {
+    const lon = -3 + (rng() - 0.5) * 11;
+    const lat = -14 + (rng() - 0.5) * 10;
     const [cx, cy, cz] = lonLatToVec(lon, lat);
     const radDeg = 0.085 + 0.16 * Math.pow(rng(), 2.0);
     stampOrganicStarCrater(buf, trig, W, H, rng, cx, cy, cz, (radDeg * Math.PI) / 180, 'cyan');
@@ -1907,44 +1922,44 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
     float localTint = clamp(excavTint + (midColorPatch - 0.5) * 0.30 + (fineHueSpot - 0.5) * 0.28, 0.0, 1.0);
     float pyroxeneTint = smoothstep(0.54, 0.86, n3(p * 8.2 + vec3(14.1, -6.3, 5.2)));
 
-    // --- 5A. 高地底色：更明亮通透的古铜暖麦金（东南 4–6 点钟）× 玫瑰赤褐（1 点/11 点）× 梦幻冷冰青（静海南缘与正北）---
-    vec3 hlWarmGold    = vec3(0.558, 0.440, 0.312); // 原图东南高地同款明亮温润古铜暖麦金！
-    vec3 hlRoseTerra   = vec3(0.422, 0.314, 0.264); // 原图 1 点/11 点钟浓郁玫瑰赤褐高地
-    vec3 hlSilverAsh   = vec3(0.465, 0.452, 0.440); // 干爽中性斜长岩银灰
-    vec3 hlIceCyan     = vec3(0.428, 0.562, 0.655); // 静海南缘/正北晶莹冷冰青浅雾斑
+    // --- 5A. 高地底色：压实惨米白灰为原图同款温润浓郁「焦糖蜂蜜暖麦金」× 玫瑰赤褐 × 晶莹冷冰青星簇！---
+    vec3 hlWarmGold    = vec3(0.512, 0.376, 0.236); // 原图东南高地同款浓郁温润焦糖蜂蜜暖麦金（去冷惨米白！）
+    vec3 hlRoseTerra   = vec3(0.412, 0.292, 0.232); // 原图 1 点/11 点钟浓郁玫瑰赤褐高地
+    vec3 hlSilverAsh   = vec3(0.432, 0.398, 0.368); // 温润中性斜长岩灰
+    vec3 hlIceCyan     = vec3(0.442, 0.596, 0.702); // 静海正下方与中下云海东侧梦幻晶莹冷冰青亮高地！
 
-    vec3 highlandCol = mix(hlWarmGold, hlSilverAsh, smoothstep(0.32, 0.66, localTint));
-    float terraMask = smoothstep(0.46, 0.12, localTint) * (0.45 + 0.55 * midColorPatch);
-    highlandCol = mix(highlandCol, hlRoseTerra, terraMask * 0.72);
-    float cyanSpotMask = smoothstep(0.60, 0.90, localTint) * (0.44 + 0.56 * fineHueSpot);
-    highlandCol = mix(highlandCol, hlIceCyan, clamp(cyanSpotMask * 0.84, 0.0, 0.82));
+    vec3 highlandCol = mix(hlWarmGold, hlSilverAsh, smoothstep(0.36, 0.70, localTint));
+    float terraMask = smoothstep(0.48, 0.12, localTint) * (0.48 + 0.52 * midColorPatch);
+    highlandCol = mix(highlandCol, hlRoseTerra, terraMask * 0.74);
+    float cyanSpotMask = smoothstep(0.58, 0.88, localTint) * (0.48 + 0.52 * fineHueSpot);
+    highlandCol = mix(highlandCol, hlIceCyan, clamp(cyanSpotMask * 0.90, 0.0, 0.88));
 
-    vec3 hlNeutral = vec3(0.448, 0.442, 0.436);
-    highlandCol = mix(hlNeutral, highlandCol, 0.15 + 0.85 * boost);
+    vec3 hlNeutral = vec3(0.432, 0.422, 0.412);
+    highlandCol = mix(hlNeutral, highlandCol, 0.14 + 0.86 * boost);
     float grainContrast = 0.72 + 0.52 * mineralDust + (ultraPowder - 0.5) * 0.14;
     highlandCol *= grainContrast;
 
-    // --- 5B. 宽阔破碎过渡台地（暗古铜褐 / 暖焦糖铁灰 / 橄榄辉石灰 / 暗青石板灰）---
-    vec3 transWarmRust = vec3(0.242, 0.172, 0.132);
-    vec3 transOliveAsh = vec3(0.194, 0.204, 0.184);
-    vec3 transDustGrey = vec3(0.214, 0.204, 0.208);
-    vec3 transSlateBlu = vec3(0.152, 0.192, 0.246);
-    float transTi = clamp(tiRaw * 0.66 + localTint * 0.34 + (fineHueSpot - 0.5) * 0.24, 0.0, 1.0);
-    vec3 transCol = mix(transWarmRust, transDustGrey, smoothstep(0.18, 0.54, transTi));
-    transCol = mix(transCol, transOliveAsh, pyroxeneTint * 0.30);
-    transCol = mix(transCol, transSlateBlu, smoothstep(0.52, 0.86, transTi));
-    transCol = mix(vec3(0.212, 0.210, 0.212), transCol, 0.15 + 0.85 * boost);
-    transCol *= 0.74 + 0.44 * mineralDust;
+    // --- 5B. 宽阔连续暖焦糖暗褐过渡丘陵台地（彻底消除暗海→亮高地的二值贴纸切边！）---
+    vec3 transWarmRust = vec3(0.268, 0.186, 0.128); // 3x 原图正中央标志性暖焦糖暗褐过渡丘陵！
+    vec3 transOliveAsh = vec3(0.212, 0.214, 0.188);
+    vec3 transDustGrey = vec3(0.228, 0.208, 0.202);
+    vec3 transSlateBlu = vec3(0.162, 0.204, 0.262);
+    float transTi = clamp(tiRaw * 0.64 + localTint * 0.36 + (fineHueSpot - 0.5) * 0.24, 0.0, 1.0);
+    vec3 transCol = mix(transWarmRust, transDustGrey, smoothstep(0.20, 0.56, transTi));
+    transCol = mix(transCol, transOliveAsh, pyroxeneTint * 0.32);
+    transCol = mix(transCol, transSlateBlu, smoothstep(0.54, 0.88, transTi));
+    transCol = mix(vec3(0.216, 0.210, 0.208), transCol, 0.14 + 0.86 * boost);
+    transCol *= 0.74 + 0.46 * mineralDust;
 
-    // --- 5C. 深邃沉稳玄武岩月海（拉大与高地的真实深浅对比：深铁锈焦糖风暴洋 × 深烟熏巧克力澄海 × 深钴钢蓝静海/危海！）---
+    // --- 5C. 深邃沉稳玄武岩月海 ---
     float mareDepthVar = n3(p * 9.5 + vec3(6.4, 2.2, 8.7)) * 0.50 + fineSpot * 0.50;
     float mareFlowWave = n3(p * 16.0 - vec3(3.2, 8.5, 1.7));
-    vec3 mareRustCopper = vec3(0.156, 0.094, 0.064); // 原图左半边风暴洋/雨海浓郁铁锈焦糖深棕！
-    vec3 mareSmokeChoc  = vec3(0.106, 0.088, 0.082); // 原图澄海标志深烟熏暖巧克力暗灰！
+    vec3 mareRustCopper = vec3(0.162, 0.098, 0.064);
+    vec3 mareSmokeChoc  = vec3(0.108, 0.090, 0.082);
     vec3 mareOliveBas   = vec3(0.098, 0.108, 0.094);
-    vec3 mareCharcoal   = vec3(0.082, 0.084, 0.096);
-    vec3 mareSlateBlue  = vec3(0.072, 0.098, 0.148); // 原图静海标志深邃钴钢暗蓝灰！
-    vec3 mareDeepIndigo = vec3(0.052, 0.070, 0.118); // 原图危海/静海最深处沉稳暗靛蓝！
+    vec3 mareCharcoal   = vec3(0.084, 0.086, 0.098);
+    vec3 mareSlateBlue  = vec3(0.074, 0.102, 0.154);
+    vec3 mareDeepIndigo = vec3(0.054, 0.072, 0.122);
 
     float effTi = clamp(tiRaw * 0.82 + mareFlowWave * 0.24 - 0.05 + (fineHueSpot - 0.5) * 0.15, 0.0, 1.0);
     vec3 mareMineral = mix(mareRustCopper, mareSmokeChoc, smoothstep(0.08, 0.30, effTi));
@@ -1953,14 +1968,14 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
     mareMineral = mix(mareMineral, mareSlateBlue, smoothstep(0.52, 0.80, effTi));
     mareMineral = mix(mareMineral, mareDeepIndigo, smoothstep(0.80, 0.98, effTi) * (0.4 + 0.6 * (1.0 - mareDepthVar)));
     mareMineral = mix(mareMineral * 0.78, mareMineral * 1.18, smoothstep(0.16, 0.84, mareDepthVar));
-    vec3 mareCol = mix(vec3(0.096, 0.096, 0.100), mareMineral, 0.14 + 0.86 * boost);
+    vec3 mareCol = mix(vec3(0.098, 0.098, 0.102), mareMineral, 0.14 + 0.86 * boost);
     mareCol *= 0.82 + 0.34 * (microMottle * 0.55 + fineSpot * 0.45);
 
-    // --- 5D. 像素级高精碎裂海岸 FeO 混合 ---
-    float sharpFeoJitter = (fineSpot - 0.5) * 0.18 + (microMottle - 0.5) * 0.14;
+    // --- 5D. 柔和宽过渡 + 像素级碎裂海岸 FeO 混合（水墨般自然过渡，彻底消除贴纸二值边界！）---
+    float sharpFeoJitter = (fineSpot - 0.5) * 0.20 + (microMottle - 0.5) * 0.14;
     float feoSharp = clamp(feo + sharpFeoJitter, 0.0, 1.0);
-    float wTrans = smoothstep(0.14, 0.42, feoSharp);
-    float wMare  = smoothstep(0.45, 0.70, feoSharp);
+    float wTrans = smoothstep(0.10, 0.48, feoSharp);
+    float wMare  = smoothstep(0.46, 0.78, feoSharp);
     vec3 albedo = mix(highlandCol, transCol, wTrans);
     albedo = mix(albedo, mareCol, wMare);
 
@@ -2018,22 +2033,22 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
         copHueDir = clamp(0.48 + 0.38 * (-cDir.y * 0.78 - cDir.x * 0.35) + (fineHueSpot - 0.5) * 0.48, 0.0, 1.0);
       }
     }
-    vec3 copWarmTan   = vec3(0.275, 0.232, 0.198); // 东北侧混合的浅暖灰褐
-    vec3 copOliveGrey = vec3(0.235, 0.236, 0.222); // 中间过渡的暗橄榄烟灰
-    vec3 copCoolSlate = vec3(0.208, 0.258, 0.332); // 南/西南侧混合的幽淡烟熏钢蓝
+    vec3 copWarmTan   = vec3(0.328, 0.276, 0.232); // 东北侧混合的浅暖灰褐（提至清晰可读黄金薄纱水位！）
+    vec3 copOliveGrey = vec3(0.280, 0.284, 0.268); // 中间过渡的暗橄榄烟灰
+    vec3 copCoolSlate = vec3(0.242, 0.304, 0.392); // 南/西南侧混合的幽淡烟熏钢蓝
     vec3 copVeilCol = mix(copWarmTan, copOliveGrey, smoothstep(0.18, 0.56, copHueDir));
     copVeilCol = mix(copVeilCol, copCoolSlate, smoothstep(0.52, 0.90, copHueDir) * (0.25 + 0.75 * boost));
-    // 叠加轻微底色透传：只比周围暗棕月海温和浅出浅浅一层！
-    vec3 copBlendedVeil = mix(albedo * 1.42 + vec3(0.035, 0.038, 0.042), copVeilCol, 0.58);
-    albedo = mix(albedo, copBlendedVeil, clamp(copApron * mix(0.18, 0.44, wMare), 0.0, 0.46));
+    // 黄金半透明薄纱：一眼看出比周围暗棕月海浅出浅浅一层，且内部暖褐/烟灰/钢蓝混色与乱石阴影纤毫毕现！
+    vec3 copBlendedVeil = mix(albedo * 1.50 + vec3(0.048, 0.052, 0.058), copVeilCol, 0.62);
+    albedo = mix(albedo, copBlendedVeil, clamp(copApron * mix(0.22, 0.54, wMare), 0.0, 0.56));
 
-    // 哥白尼外延多态拉丝（长短、深浅、样式、冷暖色相全不一！）
-    float copMask = clamp(copPlume.x * 0.16 + copPlume.y * 0.64, 0.0, 0.64);
-    vec3 copRayWarm = vec3(0.44, 0.39, 0.34);
-    vec3 copRayCool = vec3(0.38, 0.46, 0.56);
+    // 哥白尼外延多态拉丝（黄金可见度：宽柔烟羽 + 细弯丝 + 斑驳尘簇，长短深浅冷暖全不一！）
+    float copMask = clamp(copPlume.x * 0.24 + copPlume.y * 0.80, 0.0, 0.78);
+    vec3 copRayWarm = vec3(0.50, 0.44, 0.38);
+    vec3 copRayCool = vec3(0.42, 0.52, 0.64);
     vec3 copRayHue = mix(copRayWarm, copRayCool, smoothstep(0.24, 0.82, copPlume.z) * (0.25 + 0.75 * boost));
-    vec3 copTint = mix(vec3(0.68, 0.66, 0.64), mix(albedo * 1.48 + vec3(0.05, 0.06, 0.075), copRayHue, 0.56), wMare);
-    albedo = mix(albedo, copTint, copMask * mix(0.32, 0.66, wMare));
+    vec3 copTint = mix(vec3(0.72, 0.70, 0.68), mix(albedo * 1.56 + vec3(0.065, 0.075, 0.092), copRayHue, 0.58), wMare);
+    albedo = mix(albedo, copTint, copMask * mix(0.36, 0.74, wMare));
 
     // 2) 东南 4 点钟超级星芒（右下 3 枚红箭头）：璀璨毛糙雪白星核 + 多态长短深浅银白纤丝！
     vec3 sePlume = evalPolarFilaments(
@@ -2165,8 +2180,8 @@ export function makePhotorealMoonGlobe(THREE, radius, options = {}) {
   group.name = options.name || 'sol-moon-photoreal-group';
 
   const { mesh, uniforms } = createPhotorealSolidGlobe(THREE, radius, {
-    preset: 'sol-moon-lro-mineral-v19',
-    seed: options.seed ?? 0x4c554e59,
+    preset: 'sol-moon-lro-mineral-v20',
+    seed: options.seed ?? 0x4c554e5a,
     width: options.width ?? 2048,
     height: options.height ?? 1024,
     mineralBoost: options.mineralBoost ?? 1.0,
