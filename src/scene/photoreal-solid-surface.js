@@ -187,15 +187,16 @@ const LUNAR_MARIA_BLUEPRINT = [
 ];
 
 const LUNAR_MINERAL_PROVINCES = [
-  // 中下（静海紧下方笛卡尔高地）：3x 特写原图右下最梦幻的晶莹冷冰青白高地星群！
-  { lon: 16, lat: -11, rad: 14.0, tintShift: +0.76, matBoost: 0.62, feoShift: -0.24 },
-  { lon: 8, lat: -20, rad: 10.5, tintShift: +0.66, matBoost: 0.48, feoShift: -0.18 },
-  // 3x 特写原图中下方偏左（哥白尼东南、云海东侧）：极其迷人的淡冷冰青发光斑块！
-  { lon: -3, lat: -14, rad: 9.5, tintShift: +0.72, matBoost: 0.52, feoShift: -0.14 },
-  // 南部偏西亮冰青小斑
-  { lon: -4, lat: -48, rad: 10.5, tintShift: +0.60, matBoost: 0.42, feoShift: -0.14 },
+  // V21 拆碎静海正下方与中下云海东侧大圆冰青补丁：改为 5 处小巧锐利毛糙的冷冰青撞击挖掘微斑（绝不再是一块白蓝大圆补丁！）
+  { lon: 17.5, lat: -9.8, rad: 4.8, tintShift: +0.64, matBoost: 0.22, feoShift: -0.14 },
+  { lon: 11.2, lat: -15.5, rad: 4.2, tintShift: +0.58, matBoost: 0.18, feoShift: -0.10 },
+  { lon: 21.8, lat: -14.2, rad: 3.6, tintShift: +0.54, matBoost: 0.16, feoShift: -0.08 },
+  { lon: 6.5, lat: -22.2, rad: 4.6, tintShift: +0.56, matBoost: 0.16, feoShift: -0.10 },
+  { lon: -2.8, lat: -14.8, rad: 5.2, tintShift: +0.62, matBoost: 0.20, feoShift: -0.10 },
+  // 南部偏西小巧亮冰青微斑
+  { lon: -4.5, lat: -48.0, rad: 6.2, tintShift: +0.56, matBoost: 0.22, feoShift: -0.12 },
   // 正北 12 点钟淡青冰蓝流脉（流入澄海北侧）
-  { lon: 6, lat: 64, rad: 14.0, tintShift: +0.64, matBoost: 0.40, feoShift: -0.14 },
+  { lon: 6, lat: 64, rad: 12.5, tintShift: +0.60, matBoost: 0.24, feoShift: -0.14 },
   // 哥白尼东侧柔和过渡暗褐碎丘（消除生硬亮高地切边！）
   { lon: -8, lat: 8, rad: 11.5, tintShift: -0.34, matBoost: -0.14, feoShift: +0.26 },
   // 东北高地（1 点钟危海周边与澄海北东）：原图浓郁温润的赤褐玫瑰暖棕高地！
@@ -216,32 +217,45 @@ const LUNAR_HERO_CRATERS = [
     raySeed: 101, rayStrength: 0.68, rayReach: 54, streamCount: 11, avoidAz: -2.2, avoidHalf: 0.55,
     majorAngles: [0.35, 0.82, 1.24, 1.62, 2.08, 2.52, -0.42, -1.10],
   },
-  // 哥白尼（9 点钟偏内灵魂！微浅坑碗柔化硬黑圈影，中央峰清晰，外围浅浅一层多色薄纱与长短深浅多态拉丝！）
+  // 哥白尼（9 点钟偏内灵魂！真实非对称内陡阶梯壁 + 璀璨精致 3 峰中央山丘 + 清晰多边形岩石亮壁！）
   {
-    lon: -20, lat: 10, rad: 1.98, depth: 0.112, rim: 0.106, peak: 0.082, fresh: 0.94, excavTint: 0.84,
+    lon: -20, lat: 10, rad: 1.92, depth: 0.104, rim: 0.088, peak: 0.102, fresh: 0.80, excavTint: 0.82,
     sculptedEjecta: true, raySeed: 202, rayStrength: 0.86, rayReach: 38, streamCount: 15, avoidAz: -0.85, avoidHalf: 0.45,
-    plumeStyle: 'copernicus',
+    plumeStyle: 'copernicus', protectRadius: 4.4,
   },
   // 开普勒（哥白尼西侧蓬松冷银羽流坑）
   {
-    lon: -38, lat: 8, rad: 1.16, depth: 0.110, rim: 0.095, peak: 0.040, fresh: 0.94, excavTint: 0.88,
-    raySeed: 303, rayStrength: 0.58, rayReach: 18, streamCount: 8, avoidAz: 2.1, avoidHalf: 0.50,
+    lon: -38, lat: 8, rad: 1.12, depth: 0.104, rim: 0.084, peak: 0.036, fresh: 0.82, excavTint: 0.86,
+    raySeed: 303, rayStrength: 0.56, rayReach: 18, streamCount: 8, avoidAz: 2.1, avoidHalf: 0.50,
   },
   // 阿里斯塔克斯（西北极亮冰青小核）
   {
-    lon: -47, lat: 23.5, rad: 1.12, depth: 0.115, rim: 0.098, peak: 0.045, fresh: 1.0, excavTint: 0.98,
-    raySeed: 404, rayStrength: 0.68, rayReach: 16, streamCount: 7, avoidAz: 0.6, avoidHalf: 0.60, brightCoreHalo: true,
+    lon: -47, lat: 23.5, rad: 1.05, depth: 0.108, rim: 0.088, peak: 0.042, fresh: 0.94, excavTint: 0.98,
+    raySeed: 404, rayStrength: 0.66, rayReach: 16, streamCount: 7, avoidAz: 0.6, avoidHalf: 0.60, brightCoreHalo: true,
   },
-  // 4 座标志性暗熔岩平底圆镜大坑（柏拉图、阿基米德、恩底弥翁、格里马尔迪）
-  { lon: -9.3, lat: 51.4, rad: 2.45, depth: 0.100, rim: 0.125, peak: 0.0, fresh: 0.16, excavTint: 0.40, darkFloor: true, raySeed: 505 },
-  { lon: -4.0, lat: 29.7, rad: 2.15, depth: 0.096, rim: 0.118, peak: 0.0, fresh: 0.14, excavTint: 0.34, darkFloor: true, raySeed: 535 },
-  { lon: 57.0, lat: 53.9, rad: 2.65, depth: 0.106, rim: 0.132, peak: 0.0, fresh: 0.14, excavTint: 0.42, darkFloor: true, raySeed: 555 },
-  { lon: -68.0, lat: -5.2, rad: 3.10, depth: 0.114, rim: 0.128, peak: 0.0, fresh: 0.14, excavTint: 0.36, darkFloor: true, raySeed: 575 },
-  // 中左上红箭头：雨海内 4 座标志性清晰独立亮环月海小坑（阿里斯提卢斯、奥托里库斯、蒂莫查里斯、兰伯特，脆刃亮壁 + 淡灰星云微晕！）
-  { lon: -1.8, lat: 34.4, rad: 1.48, depth: 0.118, rim: 0.108, peak: 0.048, fresh: 0.88, excavTint: 0.80, mareBrightHalo: true, haloRadMul: 3.4, raySeed: 581 },
-  { lon: -1.0, lat: 30.2, rad: 1.05, depth: 0.098, rim: 0.088, peak: 0.026, fresh: 0.84, excavTint: 0.78, mareBrightHalo: true, haloRadMul: 2.8, raySeed: 583 },
-  { lon: -13.1, lat: 26.7, rad: 1.12, depth: 0.102, rim: 0.092, peak: 0.032, fresh: 0.86, excavTint: 0.82, mareBrightHalo: true, haloRadMul: 3.0, raySeed: 585 },
-  { lon: -21.0, lat: 25.8, rad: 0.96, depth: 0.094, rim: 0.084, peak: 0.024, fresh: 0.82, excavTint: 0.80, mareBrightHalo: true, haloRadMul: 2.6, raySeed: 587 },
+  // 4 座标志性暗熔岩平底圆镜大坑（柏拉图、阿基米德、恩底弥翁、格里马尔迪：深暗平底 + 克制暖古铜细壁，严禁白漆圈！）
+  { lon: -9.3, lat: 51.4, rad: 2.38, depth: 0.096, rim: 0.105, peak: 0.0, fresh: 0.09, excavTint: 0.36, darkFloor: true, raySeed: 505, protectRadius: 4.2 },
+  { lon: -4.0, lat: 29.7, rad: 2.05, depth: 0.090, rim: 0.098, peak: 0.0, fresh: 0.08, excavTint: 0.30, darkFloor: true, raySeed: 535, protectRadius: 3.6 },
+  { lon: 57.0, lat: 53.9, rad: 2.55, depth: 0.102, rim: 0.112, peak: 0.0, fresh: 0.09, excavTint: 0.38, darkFloor: true, raySeed: 555 },
+  { lon: -68.0, lat: -5.2, rad: 3.00, depth: 0.108, rim: 0.112, peak: 0.0, fresh: 0.08, excavTint: 0.34, darkFloor: true, raySeed: 575 },
+  // 中左上红箭头：雨海内 4 座标志性真实月海复杂坑（阿里斯提卢斯、奥托里库斯、蒂莫查里斯、兰伯特：柔和冷灰锐壁 + 极淡烟雾微晕，绝非惨白圆环！）
+  { lon: -1.8, lat: 34.4, rad: 1.38, depth: 0.104, rim: 0.086, peak: 0.046, fresh: 0.48, excavTint: 0.72, mareBrightHalo: true, haloRadMul: 2.9, raySeed: 581, protectRadius: 2.8 },
+  { lon: -1.0, lat: 30.2, rad: 0.96, depth: 0.088, rim: 0.072, peak: 0.024, fresh: 0.44, excavTint: 0.70, mareBrightHalo: true, haloRadMul: 2.4, raySeed: 583 },
+  { lon: -13.1, lat: 26.7, rad: 1.02, depth: 0.092, rim: 0.076, peak: 0.028, fresh: 0.46, excavTint: 0.74, mareBrightHalo: true, haloRadMul: 2.6, raySeed: 585 },
+  { lon: -21.0, lat: 25.8, rad: 0.88, depth: 0.084, rim: 0.070, peak: 0.022, fresh: 0.42, excavTint: 0.72, mareBrightHalo: true, haloRadMul: 2.2, raySeed: 587 },
+  // V23 正面中南部与西南晨昏带经典古老嵌套大环山链（托勒密/阿尔方索/阿尔扎赫尔/阿尔巴塔尼/沃尔特/马基努斯/隆哥蒙塔努斯/克拉维斯！）
+  { lon: -1.8, lat: -9.2, rad: 3.65, depth: 0.086, rim: 0.074, peak: 0.0, fresh: 0.08, excavTint: 0.42, ancientWall: true, raySeed: 811 },
+  { lon: -2.8, lat: -13.4, rad: 2.85, depth: 0.088, rim: 0.076, peak: 0.036, fresh: 0.09, excavTint: 0.44, ancientWall: true, raySeed: 812 },
+  { lon: -1.9, lat: -18.2, rad: 2.28, depth: 0.094, rim: 0.082, peak: 0.044, fresh: 0.12, excavTint: 0.46, ancientWall: true, raySeed: 813 },
+  { lon: 4.1, lat: -11.2, rad: 3.10, depth: 0.086, rim: 0.076, peak: 0.034, fresh: 0.09, excavTint: 0.44, ancientWall: true, raySeed: 814 },
+  { lon: 1.0, lat: -33.1, rad: 3.25, depth: 0.092, rim: 0.082, peak: 0.030, fresh: 0.08, excavTint: 0.42, ancientWall: true, raySeed: 815 },
+  { lon: -6.2, lat: -50.0, rad: 3.95, depth: 0.104, rim: 0.088, peak: 0.026, fresh: 0.08, excavTint: 0.44, ancientWall: true, raySeed: 816 },
+  { lon: -21.7, lat: -49.5, rad: 3.60, depth: 0.102, rim: 0.088, peak: 0.024, fresh: 0.08, excavTint: 0.42, ancientWall: true, raySeed: 817 },
+  { lon: -24.5, lat: -38.0, rad: 2.80, depth: 0.098, rim: 0.084, peak: 0.032, fresh: 0.10, excavTint: 0.44, ancientWall: true, raySeed: 818 },
+  { lon: -14.2, lat: -27.5, rad: 2.65, depth: 0.092, rim: 0.080, peak: 0.028, fresh: 0.10, excavTint: 0.46, ancientWall: true, raySeed: 819 },
+  { lon: 15.6, lat: -24.8, rad: 2.95, depth: 0.094, rim: 0.082, peak: 0.032, fresh: 0.10, excavTint: 0.45, ancientWall: true, raySeed: 820 },
+  { lon: 22.8, lat: -35.4, rad: 3.45, depth: 0.098, rim: 0.084, peak: 0.028, fresh: 0.09, excavTint: 0.44, ancientWall: true, raySeed: 821 },
+  { lon: 9.2, lat: -42.6, rad: 3.35, depth: 0.098, rim: 0.086, peak: 0.030, fresh: 0.08, excavTint: 0.43, ancientWall: true, raySeed: 822 },
   // 静海 3 枚红箭头：深蓝静海 4 座小巧幽邃淡宝蓝/冰青柔雾星云微晕小坑（彻底告别白色大元宵！）
   { lon: 23.6, lat: 15.4, rad: 0.52, depth: 0.068, rim: 0.056, peak: 0.015, fresh: 0.64, excavTint: 0.98, blueNebulaHalo: true, haloRadMul: 5.2, raySeed: 591 },
   { lon: 17.5, lat: 3.2, rad: 0.44, depth: 0.062, rim: 0.052, peak: 0.012, fresh: 0.62, excavTint: 0.98, blueNebulaHalo: true, haloRadMul: 4.8, raySeed: 593 },
@@ -287,12 +301,12 @@ const LUNAR_HERO_CRATERS = [
 ];
 
 /**
- * V10 真实浅碟/脆刃微蜂窝撞击坑内核
+ * V23 真实 Pike/Croft 非对称内陡外缓中小撞击坑内核（内抛物线锐脊 × 外 r⁻³ 幂律缓坡，绝无奶油甜甜圈与死黑压痕！）
  */
 function stampMicroCraterFast(buf, trig, W, H, cx, cy, cz, radRad, depth, rimH, overwrite, fresh, softness, excavTint, flatRatio = 0.0) {
   const { height, feo, freshBuf, cavity, tintBuf, pinpoint } = buf;
   const { sinLatArr, cosLatArr, sinLonArr, cosLonArr } = trig;
-  const maxAng = radRad * 1.66;
+  const maxAng = radRad * 2.05;
   const latC = Math.asin(clamp(cy, -1, 1));
   const lonC = Math.atan2(cx, cz);
 
@@ -306,6 +320,11 @@ function stampMicroCraterFast(buf, trig, W, H, cx, cy, cz, radRad, depth, rimH, 
   const maxChord2 = maxAng * maxAng;
   const isBrightYoung = fresh > 0.72;
   const youngAmp = isBrightYoung ? (fresh - 0.72) / 0.28 : 0;
+  // 真实岩石脊尖高程（内壁直抵脊尖，脊顶像素级平滑圆角过渡防走样锯齿，外侧严格幂律缓降！）
+  const crestH = rimH * (0.62 - 0.14 * softness);
+  const pxRad = Math.max(1.0, (radRad * H) / Math.PI);
+  // 脊顶平滑过渡半宽：小坑自动放宽至 ≥2.2px，彻底根除一切缝纫机点状锯齿与硬圆圈压痕！
+  const crestRound = clamp(Math.max(0.068, 2.35 / pxRad), 0.068, 0.28);
 
   for (let row = rowMin; row <= rowMax; row++) {
     const py = sinLatArr[row];
@@ -329,56 +348,68 @@ function stampMicroCraterFast(buf, trig, W, H, cx, cy, cz, radRad, depth, rimH, 
       let rimAlbedo = 0;
       let bowlDark = 0;
 
-      if (x < 1.0) {
+      // V24 C¹ 连续平滑拼接：用 smoothstep 在 [1-crestRound, 1+crestRound] 之间无缝混合内陡抛物碗与外 x⁻³ 缓坡！
+      const blendOut = smoothstep(1.0 - crestRound, 1.0 + crestRound, x);
+      let dhIn = 0;
+      let rimIn = 0;
+      if (blendOut < 0.999) {
+        const xc = Math.min(x, 1.0);
         let bowl;
         if (flatRatio > 0.1) {
-          const wallT = smoothstep(0.66, 0.99, x);
+          const wallT = smoothstep(0.54, 1.0, xc);
           bowl = 1.0 - wallT * wallT;
         } else {
-          const x2 = x * x;
-          bowl = 1.0 - x2 * x2 * 0.58 - x2 * 0.42;
+          const x2 = xc * xc;
+          bowl = 1.0 - x2 * (0.66 + 0.34 * x2);
         }
-        const tRim = (x - 0.97) * 9.0;
-        const rimBell = tRim > -1.25 && tRim < 1.25 ? Math.max(0, 1 - tRim * tRim * 0.64) : 0;
-        dh = -depth * bowl + rimH * rimBell;
-        bowlDark = bowl;
-        rimAlbedo = rimBell;
-      } else {
-        const tOut = (x - 1.0) / 0.66;
-        const fall = Math.max(0, 1 - tOut);
-        const f3 = fall * fall * fall;
-        dh = rimH * f3 * 0.64;
-        rimAlbedo = f3 * 0.72;
+        const crestRamp = Math.pow(smoothstep(0.66, 1.0, xc), 1.75);
+        dhIn = -depth * 0.92 * bowl + crestH * crestRamp;
+        bowlDark = bowl * 0.68 * (1.0 - blendOut);
+        rimIn = smoothstep(0.76, 0.99, xc) * 0.62;
       }
+      let dhOut = 0;
+      let rimOut = 0;
+      if (blendOut > 0.001) {
+        const xo = Math.max(x, 1.0);
+        const fall = Math.pow(xo, -3.0) * (1.0 - smoothstep(1.62, 2.05, xo));
+        dhOut = crestH * fall;
+        rimOut = fall * 0.22;
+      }
+      dh = dhIn * (1.0 - blendOut) + dhOut * blendOut;
+      rimAlbedo = rimIn * (1.0 - blendOut) + rimOut * blendOut;
 
-      const innerClear = x < 0.95 ? (1 - x * x * 0.70) * overwrite : 0;
+      const innerClear = x < 0.96 ? (1 - x * x * 0.70) * overwrite : 0;
       height[idx] = height[idx] * (1 - innerClear) + baseH * innerClear + dh;
 
-      if (isBrightYoung && rimAlbedo > 0.05) {
-        const wallBright = rimAlbedo * youngAmp * 0.72;
-        freshBuf[idx] = Math.min(1.15, freshBuf[idx] + wallBright);
-        const tintW = clamp(rimAlbedo * youngAmp * 0.70, 0, 0.76);
+      if (isBrightYoung && rimAlbedo > 0.04) {
+        const wallBright = rimAlbedo * youngAmp * 0.34;
+        freshBuf[idx] = Math.min(0.92, freshBuf[idx] + wallBright);
+        const tintW = clamp(rimAlbedo * youngAmp * 0.48, 0, 0.60);
         tintBuf[idx] = tintBuf[idx] * (1 - tintW) + excavTint * tintW;
-      } else if (x < 1.22) {
-        const subtleW = (1 - x / 1.22) * 0.10;
+      } else if (rimAlbedo > 0.14 && feo[idx] < 0.38) {
+        // V24 成熟高地小坑重力滑坡暴露的极微弱浅岩细壁（让正午亮面暖金高地满布清晰精致小圆环，绝不发白！）
+        freshBuf[idx] = Math.min(0.42, freshBuf[idx] + rimAlbedo * (1 - softness * 0.65) * 0.085);
+      } else if (x < 1.25) {
+        const subtleW = (1 - x / 1.25) * 0.08;
         tintBuf[idx] = tintBuf[idx] * (1 - subtleW) + excavTint * subtleW;
       }
 
-      if (bowlDark > 0.14) {
-        cavity[idx] = Math.min(1, cavity[idx] * (1 - innerClear * 0.35) + bowlDark * (0.09 + 0.13 * softness));
+      if (bowlDark > 0.18) {
+        cavity[idx] = Math.min(0.85, cavity[idx] * (1 - innerClear * 0.35) + bowlDark * (0.04 + 0.08 * softness));
       }
-      if (isBrightYoung && radRad < 0.0085 && x < 1.15) {
-        pinpoint[idx] = Math.min(1, pinpoint[idx] + (1 - x / 1.15) * youngAmp * 0.88);
+      if (isBrightYoung && radRad < 0.0068 && x < 0.92) {
+        pinpoint[idx] = Math.min(0.92, pinpoint[idx] + (1 - x / 0.92) * youngAmp * 0.62);
       }
-      if (isBrightYoung && feo[idx] > 0.16 && x < 1.20) {
-        feo[idx] = Math.max(0.08, feo[idx] - (1 - x / 1.20) * youngAmp * 0.34);
+      if (isBrightYoung && feo[idx] > 0.16 && x < 1.15) {
+        feo[idx] = Math.max(0.10, feo[idx] - (1 - x / 1.15) * youngAmp * 0.22);
       }
     }
   }
 }
 
 /**
- * V10 真实 LRO 浅碟薄刃复杂大中坑内核
+ * V23 真实 Pike/Croft 非对称内陡阶梯壁 + 幂律缓外坡 + 精致多峰中央山丘复杂大中坑内核
+ * 彻底消灭对称高斯“白瓷奶油甜甜圈”，让光影自然勾勒多边形岩石脊线与坍塌台阶！
  */
 function stampComplexCrater(buf, trig, W, H, params) {
   const {
@@ -394,7 +425,7 @@ function stampComplexCrater(buf, trig, W, H, params) {
 
   const { height, feo, ti, freshBuf, cavity, tintBuf, pinpoint } = buf;
   const { sinLatArr, cosLatArr, sinLonArr, cosLonArr } = trig;
-  const maxAng = radRad * (sculptedEjecta ? 3.05 : (isComplex ? 2.05 : 1.78));
+  const maxAng = radRad * (sculptedEjecta ? 3.75 : (isComplex ? 2.75 : 2.55));
   const latC = Math.asin(clamp(cy, -1, 1));
   const lonC = Math.atan2(cx, cz);
 
@@ -407,9 +438,12 @@ function stampComplexCrater(buf, trig, W, H, params) {
   const [ex, ey, ez, nx, ny, nz] = buildTangentBasis(cx, cy, cz);
   const invRad = 1 / radRad;
   const cosMaxAng = Math.cos(maxAng);
-  const rimWidth = 0.042 + 0.048 * softness;
-  const youngFactor = smoothstep(0.50, 0.96, fresh);
-  const polyLut = buildPolyLut(polyA3, polyP3, polyA5, polyP5, polyA6, polyP6, 0.022 + 0.015 * softness, polyP3 * 2.3);
+  const youngFactor = smoothstep(0.42, 0.96, fresh);
+  const crestH = rimH * (0.76 - 0.14 * softness);
+  const pxRad = Math.max(1.5, (radRad * H) / Math.PI);
+  // V24 脊顶 C¹ 圆弧防走样半宽（彻底消灭图②右上大古环山斜穿网格的“缝纫机点状虚线锯齿”！）
+  const crestRound = clamp(Math.max(0.055 + 0.032 * softness, 2.55 / pxRad), 0.055, 0.22);
+  const polyLut = buildPolyLut(polyA3, polyP3, polyA5, polyP5, polyA6, polyP6, 0.026 + 0.016 * softness, polyP3 * 2.3);
   const lutScale = POLY_LUT_N / (Math.PI * 2);
 
   for (let row = rowMin; row <= rowMax; row++) {
@@ -440,7 +474,7 @@ function stampComplexCrater(buf, trig, W, H, params) {
       const lutIdx = Math.floor((az + Math.PI) * lutScale) & (POLY_LUT_N - 1);
       const polyScale = polyLut[lutIdx];
       const x = (ang * invRad) / polyScale;
-      const xLim = sculptedEjecta ? 3.00 : 1.98;
+      const xLim = sculptedEjecta ? 3.00 : 2.18;
       if (x > xLim) continue;
 
       const idx = rowOff + col;
@@ -448,75 +482,92 @@ function stampComplexCrater(buf, trig, W, H, params) {
       let bowlMask = 0;
       let rimMask = 0;
       let ejectaBlanket = 0;
+      let peakBright = 0;
 
-      if (x < 1.0) {
+      // V24 严格 C¹ 光滑脊顶混合：内陡阶梯壁与外 x⁻³ 缓坡在 [1-crestRound, 1+crestRound] 平滑衔接，零像素锯齿珠串！
+      const blendOut = smoothstep(1.0 - crestRound, 1.0 + crestRound, x);
+      let dhIn = 0;
+      let rimIn = 0;
+      if (blendOut < 0.999) {
+        const xc = Math.min(x, 1.0);
         if (isComplex || walledPlain) {
-          const floorStart = walledPlain ? 0.78 : (0.68 - 0.08 * softness);
-          const wallRise = smoothstep(floorStart, 0.99, x);
-          const terrace1 = (1 - softness * 0.6) * Math.exp(-Math.pow((x - 0.86) / 0.032, 2)) * 0.08;
-          const terrace2 = (1 - softness * 0.6) * Math.exp(-Math.pow((x - 0.94) / 0.024, 2)) * 0.055;
-          const rimLift = Math.exp(-Math.pow((x - 1.0) / rimWidth, 2)) * rimH;
+          const floorStart = walledPlain ? 0.68 : (0.56 - 0.06 * softness);
+          const wallRise = smoothstep(floorStart, 1.0, xc);
+          const terrace1 = (1 - softness * 0.55) * Math.exp(-Math.pow((xc - 0.74) / 0.048, 2)) * 0.072;
+          const terrace2 = (1 - softness * 0.55) * Math.exp(-Math.pow((xc - 0.88) / 0.040, 2)) * 0.056;
+          const crestRamp = Math.pow(smoothstep(floorStart + 0.08, 1.0, xc), 1.85);
           let peak = 0;
-          if (peakH > 0 && x < 0.28) {
-            const pMod = 0.72 + 0.28 * polyLut[(lutIdx * 3) & (POLY_LUT_N - 1)];
-            peak = peakH * pMod * Math.exp(-Math.pow(x / 0.11, 2));
+          if (peakH > 0 && xc < 0.30) {
+            const pMod = 0.76 + 0.24 * polyLut[(lutIdx * 3) & (POLY_LUT_N - 1)];
+            const mainPeak = Math.exp(-Math.pow(xc / 0.105, 2));
+            const txN = (tx * invRad) / polyScale;
+            const tyN = (ty * invRad) / polyScale;
+            const sub1 = Math.exp(-((txN - 0.09) * (txN - 0.09) + (tyN - 0.05) * (tyN - 0.05)) / 0.0052) * 0.76;
+            const sub2 = Math.exp(-((txN + 0.08) * (txN + 0.08) + (tyN + 0.06) * (tyN + 0.06)) / 0.0046) * 0.66;
+            peak = peakH * pMod * Math.max(mainPeak, Math.max(sub1, sub2));
+            peakBright = clamp(peak / Math.max(peakH, 0.03), 0, 1);
           }
-          dh = -depth * (1.0 - wallRise * wallRise) + (terrace1 + terrace2) * depth + rimLift + peak;
-          bowlMask = 1.0 - smoothstep(floorStart + 0.04, 0.99, x);
-          rimMask = Math.exp(-Math.pow((x - 0.96) / (0.042 + 0.028 * softness), 2))
-            + (peak > 0.005 ? (peak / Math.max(peakH, 0.03)) * 0.56 : 0);
+          dhIn = -depth * 0.92 * (1.0 - wallRise * wallRise) + (terrace1 + terrace2) * depth + crestH * crestRamp + peak;
+          bowlMask = (1.0 - smoothstep(floorStart + 0.04, 0.96, xc)) * (1.0 - blendOut);
+          const slopeSlip = smoothstep(floorStart + 0.06, 0.97, xc) * (1.0 - smoothstep(0.985, 1.0, xc)) * 0.48;
+          const thinCrest = Math.exp(-Math.pow((xc - 0.985) / (0.048 + 0.026 * softness), 2)) * 0.54;
+          rimIn = thinCrest + slopeSlip + peakBright * 0.92;
         } else {
-          const x2 = x * x;
-          const bowl = 1.0 - x2 * x2 * 0.52 - x2 * 0.48;
-          const rimLift = Math.exp(-Math.pow((x - 1.0) / rimWidth, 2)) * rimH;
-          dh = -depth * bowl + rimLift;
-          bowlMask = bowl;
-          rimMask = Math.exp(-Math.pow((x - 0.97) / (0.050 + 0.036 * softness), 2));
+          const x2 = xc * xc;
+          const bowl = 1.0 - x2 * (0.68 + 0.32 * x2);
+          const crestRamp = Math.pow(smoothstep(0.66, 1.0, xc), 1.80);
+          dhIn = -depth * 0.90 * bowl + crestH * crestRamp;
+          bowlMask = bowl * 0.78 * (1.0 - blendOut);
+          rimIn = Math.exp(-Math.pow((xc - 0.985) / (0.050 + 0.028 * softness), 2)) * 0.58;
         }
-      } else {
-        const fall = Math.pow(x, -3.60) * (1.0 - smoothstep(xLim - 0.42, xLim, x));
-        const rimShoulder = Math.exp(-Math.pow((x - 1.0) / (rimWidth * 1.15), 2));
-        let radialGroove = 0;
-        if (sculptedEjecta && x < 2.45) {
-          const gEnv = smoothstep(1.04, 1.24, x) * (1 - smoothstep(1.75, 2.45, x));
-          const groove = Math.sin(23 * az + polyP3) * 0.45 + Math.cos(37 * az - polyP5) * 0.35 + Math.sin(53 * az + x * 4.5) * 0.20;
-          radialGroove = groove * rimH * 0.065 * gEnv;
-        }
-        dh = rimH * (0.60 * rimShoulder + 0.40 * fall) + radialGroove;
-        rimMask = rimShoulder * 0.70;
-        ejectaBlanket = fall * (0.55 + 0.45 * Math.cos(6 * az + polyP6 * 2.1));
       }
+      let dhOut = 0;
+      let rimOut = 0;
+      if (blendOut > 0.001) {
+        const xo = Math.max(x, 1.0);
+        const fall = Math.pow(xo, -3.05) * (1.0 - smoothstep(xLim - 0.55, xLim, xo));
+        const crestJoin = Math.exp(-Math.pow((xo - 1.0) / 0.070, 2));
+        dhOut = crestH * fall;
+        rimOut = crestJoin * 0.34;
+        ejectaBlanket = fall * (0.50 + 0.50 * Math.cos(6 * az + polyP6 * 2.1)) * 0.46 * blendOut;
+      }
+      dh = dhIn * (1.0 - blendOut) + dhOut * blendOut;
+      rimMask = rimIn * (1.0 - blendOut) + rimOut * blendOut;
 
-      const innerClear = smoothstep(1.02, 0.60, x) * overwrite;
-      const blanketSoften = smoothstep(1.82, 1.02, x) * smoothstep(0.86, 1.04, x) * overwrite * 0.34;
+      const innerClear = smoothstep(1.02, 0.62, x) * overwrite;
+      const blanketSoften = smoothstep(1.78, 1.02, x) * smoothstep(0.86, 1.04, x) * overwrite * 0.32;
       const refH = height[idx] * (1 - innerClear - blanketSoften) + baseH * (innerClear + blanketSoften);
       height[idx] = refH + dh;
 
       if (darkFloor && x < 0.88) {
         const df = smoothstep(0.88, 0.68, x);
-        feo[idx] = Math.max(feo[idx], df * 0.90);
-        ti[idx] = ti[idx] * (1 - df) + 0.42 * df;
-        cavity[idx] = Math.min(1, cavity[idx] + df * 0.50);
+        feo[idx] = Math.max(feo[idx], df * 0.92);
+        ti[idx] = ti[idx] * (1 - df) + 0.36 * df;
+        cavity[idx] = Math.min(0.85, cavity[idx] + df * 0.36);
         height[idx] = height[idx] * (1 - df * 0.84) + (baseH - depth * 0.86) * (df * 0.84);
-      } else if (feo[idx] > 0.16 && youngFactor > 0.15 && x < 1.48) {
-        const pierce = smoothstep(1.48, 0.86, x) * youngFactor * 0.48;
-        feo[idx] = Math.max(0.08, feo[idx] - pierce);
+      } else if (feo[idx] > 0.16 && youngFactor > 0.15 && x < 1.38) {
+        const pierce = smoothstep(1.38, 0.88, x) * youngFactor * 0.28;
+        feo[idx] = Math.max(0.12, feo[idx] - pierce);
       }
 
       if (youngFactor > 0.02) {
-        const bright = (rimMask * 0.64 + ejectaBlanket * 0.62) * youngFactor;
-        freshBuf[idx] = Math.min(1.18, freshBuf[idx] * (1 - innerClear * 0.52) + bright);
-        const tintReach = clamp((rimMask * 0.60 + ejectaBlanket * 0.86 + bowlMask * 0.38) * youngFactor, 0, 0.88);
+        const bright = (rimMask * 0.46 + ejectaBlanket * 0.34) * youngFactor;
+        freshBuf[idx] = Math.min(0.98, freshBuf[idx] * (1 - innerClear * 0.52) + bright);
+        const tintReach = clamp((rimMask * 0.48 + ejectaBlanket * 0.68 + bowlMask * 0.28) * youngFactor, 0, 0.78);
         tintBuf[idx] = tintBuf[idx] * (1 - tintReach) + excavTint * tintReach;
       } else {
         freshBuf[idx] *= 1 - innerClear * 0.48;
+        // V24 成熟高地中大坑重力滑坡暴露的极微浅岩石细壁（复刻原图右下正午高地清晰可辨的千百个浅环山轮廓！）
+        if (feo[idx] < 0.40 && rimMask > 0.12) {
+          freshBuf[idx] = Math.min(0.46, freshBuf[idx] + rimMask * (1 - softness * 0.55) * 0.13);
+        }
       }
 
-      if (bowlMask > 0.05) {
-        cavity[idx] = Math.min(1, cavity[idx] * (1 - innerClear * 0.40) + bowlMask * (0.11 + 0.18 * (1 - youngFactor * 0.7)));
+      if (bowlMask > 0.06) {
+        cavity[idx] = Math.min(0.88, cavity[idx] * (1 - innerClear * 0.40) + bowlMask * (0.07 + 0.12 * (1 - youngFactor * 0.65)));
       }
-      if (youngFactor > 0.45 && radRad < 0.013 && x < 1.25) {
-        pinpoint[idx] = Math.min(1, pinpoint[idx] + (1 - x / 1.25) * youngFactor * 0.84);
+      if (youngFactor > 0.52 && radRad < 0.010 && x < 1.05) {
+        pinpoint[idx] = Math.min(0.92, pinpoint[idx] + (1 - x / 1.05) * youngFactor * 0.62);
       }
     }
   }
@@ -537,8 +588,8 @@ function stampOrganicStarCrater(buf, trig, W, H, rng, cx, cy, cz, radRad, tintMo
     : (0.60 + 0.18 * rng());
   stampMicroCraterFast(buf, trig, W, H, cx, cy, cz, radRad, depth, depth * 0.68, 0.90, 0.96, 0.04, excavTint, 0.0);
 
-  // 用连续 2D 局部球面场画精致锐核 + 丝绒微星晕（彻底无肥大棉球与几何雪花！）
-  const haloMax = radRad * (2.2 + 2.4 * Math.pow(rng(), 1.45));
+  // 用连续 2D 局部球面场画极精致锐核 + 极克制丝绒微星晕（彻底消除静海与高地大白芝麻圆点！）
+  const haloMax = radRad * (1.75 + 1.55 * Math.pow(rng(), 1.65));
   const latC = Math.asin(clamp(cy, -1, 1));
   const lonC = Math.atan2(cx, cz);
   const rowMin = Math.max(0, Math.floor((Math.max(-Math.PI * 0.5, latC - haloMax) / Math.PI + 0.5) * H));
@@ -547,8 +598,8 @@ function stampOrganicStarCrater(buf, trig, W, H, rng, cx, cy, cz, radRad, tintMo
   const p1 = rng() * 6.28;
   const p2 = rng() * 6.28;
   const p3 = rng() * 6.28;
-  const wispCount = 3 + Math.floor(rng() * 3); // 3–5 瓣不对称极柔尘瓣（绝非尖锐直线刺！）
-  const peakAmp = 0.52 + 0.44 * rng();
+  const wispCount = 3 + Math.floor(rng() * 3);
+  const peakAmp = 0.38 + 0.36 * rng();
 
   for (let row = rowMin; row <= rowMax; row++) {
     const py = sinLatArr[row];
@@ -575,23 +626,22 @@ function stampOrganicStarCrater(buf, trig, W, H, rng, cx, cy, cz, radRad, tintMo
       const ty = dx * nx + dy * ny + dz * nz;
       const az = Math.atan2(ty, tx);
 
-      // 不对称柔雾尘瓣 + 高频尘屑碎裂（边缘碎裂成微尘，绝无肥大圆饼！）
       const asym = 0.52 + 0.48 * Math.cos(az + p1);
       const petal = 0.44 + 0.36 * Math.cos(wispCount * az + p2) + 0.20 * Math.sin((wispCount + 2) * az + p3);
       const effU = u / Math.max(0.28, asym * petal);
       if (effU >= 1.0) continue;
 
       const idx = rowOff + col;
-      const dustBreak = 0.45 + 0.55 * valueNoise3(px * 135 + p1, py * 135 - p2, pz * 135 + p3);
-      const grit = 0.52 + 0.48 * hash3(col, row, Math.floor(p1 * 100));
-      const coreGlow = Math.exp(-Math.pow(ang / (radRad * 0.92), 2)) * 0.94;
-      const softHalo = Math.pow(1 - effU, 2.65) * 0.56 * grit * dustBreak;
-      const val = clamp((coreGlow + softHalo) * peakAmp, 0, 0.92);
+      const dustBreak = 0.42 + 0.58 * valueNoise3(px * 145 + p1, py * 145 - p2, pz * 145 + p3);
+      const grit = 0.50 + 0.50 * hash3(col, row, Math.floor(p1 * 100));
+      const coreGlow = Math.exp(-Math.pow(ang / (radRad * 0.68), 2)) * 0.78;
+      const softHalo = Math.pow(1 - effU, 3.1) * 0.36 * grit * dustBreak;
+      const val = clamp((coreGlow + softHalo) * peakAmp, 0, 0.72);
 
-      rayBuf[idx] = 1 - (1 - rayBuf[idx]) * (1 - val * 0.72);
-      pinpoint[idx] = Math.min(1, pinpoint[idx] + coreGlow * peakAmp * 0.95);
-      freshBuf[idx] = Math.min(1.15, freshBuf[idx] + val * 0.36);
-      tintBuf[idx] = tintBuf[idx] * (1 - val * 0.78) + excavTint * (val * 0.78);
+      rayBuf[idx] = 1 - (1 - rayBuf[idx]) * (1 - val * 0.55);
+      pinpoint[idx] = Math.min(0.86, pinpoint[idx] + coreGlow * peakAmp * 0.72);
+      freshBuf[idx] = Math.min(0.92, freshBuf[idx] + val * 0.22);
+      tintBuf[idx] = tintBuf[idx] * (1 - val * 0.72) + excavTint * (val * 0.72);
     }
   }
 }
@@ -654,7 +704,7 @@ function stampHummockyEjectaAndSecondaries(buf, trig, gSharp, W, H, hero) {
   const { height, freshBuf, cavity, tintBuf } = buf;
 
   const radRad = (hero.rad * Math.PI) / 180;
-  const maxAng = radRad * 4.90;
+  const maxAng = radRad * 6.55;
   const latC = Math.asin(clamp(cy, -1, 1));
   const lonC = Math.atan2(cx, cz);
   const r0 = Math.max(0, Math.floor((Math.max(-Math.PI * 0.5, latC - maxAng) / Math.PI + 0.5) * H));
@@ -678,7 +728,7 @@ function stampHummockyEjectaAndSecondaries(buf, trig, gSharp, W, H, hero) {
       if (dot < cosMax) continue;
       const ang = Math.sqrt(Math.max(0, 2 - 2 * dot));
       const x = ang / radRad;
-      if (x < 0.96 || x > 4.85) continue;
+      if (x < 0.96 || x > 6.50) continue;
 
       const dx = px - cx * dot;
       const dy = sl - cy * dot;
@@ -696,41 +746,46 @@ function stampHummockyEjectaAndSecondaries(buf, trig, gSharp, W, H, hero) {
       const lobeMod = 0.72 + 0.24 * Math.cos(3 * az + 0.85) + 0.16 * Math.sin(5 * az - 1.2) + 0.12 * Math.cos(9 * az + 2.1) + (n1 - 0.5) * 0.44;
       const xApron = x / Math.max(0.45, lobeMod);
       if (xApron < 4.45) {
-        // V20 黄金甜蜜点：浅浅一层清晰可辨的穿层多色翻土薄纱（不发白成水泥，又一眼看出比外围深棕月海浅出的丰富多色层次！）
-        const apronEnv = smoothstep(4.45, 1.12, xApron);
-        const patchy = 0.46 + 0.54 * smoothstep(0.20, 0.86, n1 * 0.56 + n2 * 0.44);
-        const apronW = clamp(apronEnv * patchy, 0, 1);
-        if (feo[idx] > 0.38) {
-          feo[idx] = feo[idx] * (1 - apronW * 0.25) + 0.44 * (apronW * 0.25);
+        // V21 硬归零原色土地天窗（Hard-Zero Native Ground Windows）：
+        // 距坑越远天窗阈值越高，低于阈值严格归零（0.0），在微浅翻土区中间自然留出一块块 100% 完全没有浅色的原色深暗土地！
+        const rFrac = clamp((xApron - 1.05) / 3.40, 0, 1);
+        const winThresh = 0.28 + 0.34 * rFrac;
+        const winNoise = n1 * 0.56 + n2 * 0.44;
+        const nativeWindowMask = smoothstep(winThresh, winThresh + 0.22, winNoise);
+        if (nativeWindowMask > 0.005) {
+          const apronEnv = smoothstep(4.45, 1.12, xApron);
+          const apronW = clamp(apronEnv * nativeWindowMask, 0, 1);
+          if (feo[idx] > 0.42) {
+            feo[idx] = feo[idx] * (1 - apronW * 0.16) + 0.46 * (apronW * 0.16);
+          }
+          freshBuf[idx] = Math.min(0.86, freshBuf[idx] + apronW * 0.10);
+          rayBuf[idx] = Math.max(rayBuf[idx], apronW * 0.15);
+          const dirTint = 0.52 + 0.28 * Math.sin(az - 0.9) + (n2 - 0.5) * 0.36;
+          tintBuf[idx] = tintBuf[idx] * (1 - apronW * 0.56) + clamp(dirTint, 0.18, 0.94) * (apronW * 0.56);
         }
-        freshBuf[idx] = Math.min(0.92, freshBuf[idx] + apronW * 0.15);
-        rayBuf[idx] = Math.max(rayBuf[idx], apronW * 0.22);
-        // 方位与局部微斑混色：西南偏冷青蓝、东北偏暖褐灰、中段偏橄榄烟灰
-        const dirTint = 0.52 + 0.28 * Math.sin(az - 0.9) + (n2 - 0.5) * 0.36;
-        tintBuf[idx] = tintBuf[idx] * (1 - apronW * 0.62) + clamp(dirTint, 0.18, 0.94) * (apronW * 0.62);
       }
 
       if (x >= 1.04 && x <= 3.15) {
         const env = smoothstep(1.04, 1.22, x) * Math.pow(1 - smoothstep(1.25, 3.15, x), 1.40);
-        // 崎岖碎岩土丘（高频块状突起 + 细碎阴影坑洼）
+        // 崎岖碎岩土丘（高频细腻块状起伏，克制防黑块）
         const hummock = ((n1 - 0.45) * 0.52 + (n2 - 0.50) * 0.34 + (roughHash - 0.5) * 0.14) * env;
-        height[idx] += hummock * 0.110;
+        height[idx] += hummock * 0.088;
         if (hummock > 0.06) {
-          freshBuf[idx] = Math.min(1.05, freshBuf[idx] + hummock * 0.46);
+          freshBuf[idx] = Math.min(0.95, freshBuf[idx] + hummock * 0.34);
         } else {
-          cavity[idx] = Math.min(1, cavity[idx] + Math.abs(hummock) * 0.38);
+          cavity[idx] = Math.min(1, cavity[idx] + Math.abs(hummock) * 0.28);
         }
       }
     }
   }
 
-  // 2. 在 1.32R -> 4.3R 环带内按径向成簇砸出 175 座真实微型次级撞击坑（斜光下自带真实麻点乱石阴影！）
+  // 2. 收精哥白尼 185 座细碎浅微次级撞击坑（0.045°–0.135° 细腻碎岩麻点，彻底去掉偏大的黑麻子坑洞！）
   const clusterAngles = [];
-  for (let c = 0; c < 26; c++) clusterAngles.push(rng() * Math.PI * 2);
-  for (let i = 0; i < 175; i++) {
+  for (let c = 0; c < 28; c++) clusterAngles.push(rng() * Math.PI * 2);
+  for (let i = 0; i < 185; i++) {
     const baseAz = clusterAngles[Math.floor(rng() * clusterAngles.length)];
-    const az = baseAz + (rng() - 0.5) * 0.24;
-    const distR = radRad * (1.30 + 3.0 * Math.pow(rng(), 1.35));
+    const az = baseAz + (rng() - 0.5) * 0.26;
+    const distR = radRad * (1.28 + 3.1 * Math.pow(rng(), 1.35));
     const dx = Math.cos(az) * ex + Math.sin(az) * nx;
     const dy = Math.cos(az) * ey + Math.sin(az) * ny;
     const dz = Math.cos(az) * ez + Math.sin(az) * nz;
@@ -739,9 +794,141 @@ function stampHummockyEjectaAndSecondaries(buf, trig, gSharp, W, H, hero) {
     let pz = cz * Math.cos(distR) + dz * Math.sin(distR);
     const pl = Math.hypot(px, py, pz) || 1;
     px /= pl; py /= pl; pz /= pl;
-    const srDeg = 0.085 + 0.22 * Math.pow(rng(), 1.85);
-    const sDepth = 0.028 + 0.034 * (srDeg / 0.28);
-    stampMicroCraterFast(buf, trig, W, H, px, py, pz, (srDeg * Math.PI) / 180, sDepth, sDepth * 0.72, 0.84, rng() < 0.35 ? 0.80 : 0.22, 0.08, 0.76, 0.12);
+    const srDeg = 0.045 + 0.095 * Math.pow(rng(), 1.85);
+    const sDepth = 0.015 + 0.018 * (srDeg / 0.14);
+    stampMicroCraterFast(buf, trig, W, H, px, py, pz, (srDeg * Math.PI) / 180, sDepth, sDepth * 0.68, 0.80, rng() < 0.28 ? 0.76 : 0.18, 0.12, 0.72, 0.15);
+  }
+}
+
+/**
+ * V21 全盘通用撞击坑「微浅翻土 × 0% 原色土地天窗 × 短羽碎丝」模块
+ * 让哥白尼之外的全月球 55 座中小型年轻/亚年轻撞击坑（覆盖高地与月海）全部统一呈现同一套真实行星物理学结构！
+ */
+function stampWindowedEjectaHalo(buf, trig, gSharp, W, H, rng, cx, cy, cz, radRad, strength, excavTint, seedTag) {
+  const { sinLatArr, cosLatArr, sinLonArr, cosLonArr } = trig;
+  const { rayBuf, freshBuf, tintBuf, feo } = buf;
+  const [ex, ey, ez, nx, ny, nz] = buildTangentBasis(cx, cy, cz);
+  const haloMax = radRad * (2.8 + 2.4 * strength);
+  const latC = Math.asin(clamp(cy, -1, 1));
+  const lonC = Math.atan2(cx, cz);
+  const r0 = Math.max(0, Math.floor((Math.max(-Math.PI * 0.5, latC - haloMax) / Math.PI + 0.5) * H));
+  const r1 = Math.min(H - 1, Math.ceil((Math.min(Math.PI * 0.5, latC + haloMax) / Math.PI + 0.5) * H));
+  const cosMax = Math.cos(haloMax);
+  const p1 = rng() * 6.28;
+  const p2 = rng() * 6.28;
+  const p3 = rng() * 6.28;
+  const lobeN = 3 + Math.floor(rng() * 4);
+  const avoidAz = rng() * 6.28;
+  const shiftC = (seedTag * 97) % W;
+  const shiftR = (seedTag * 43) % H;
+
+  for (let row = r0; row <= r1; row++) {
+    const sl = sinLatArr[row];
+    const cl = cosLatArr[row];
+    const dLon = cl < 0.06 ? Math.PI : Math.min(Math.PI, haloMax / cl + 0.015);
+    const c0 = Math.floor(((lonC - dLon) / (2 * Math.PI) + 0.5) * W);
+    const c1 = Math.ceil(((lonC + dLon) / (2 * Math.PI) + 0.5) * W);
+    const rowOff = row * W;
+    for (let cRaw = c0; cRaw <= c1; cRaw++) {
+      const col = ((cRaw % W) + W) % W;
+      const px = cl * sinLonArr[col];
+      const pz = cl * cosLonArr[col];
+      const dot = px * cx + sl * cy + pz * cz;
+      if (dot < cosMax) continue;
+      const ang = Math.sqrt(Math.max(0, 2 - 2 * dot));
+      if (ang < radRad * 0.92) continue;
+
+      const dx = px - cx * dot;
+      const dy = sl - cy * dot;
+      const dz = pz - cz * dot;
+      const tx = dx * ex + dy * ey + dz * ez;
+      const ty = dx * nx + dy * ny + dz * nz;
+      const az = Math.atan2(ty, tx);
+
+      const diffAv = Math.abs(Math.atan2(Math.sin(az - avoidAz), Math.cos(az - avoidAz)));
+      const forbid = smoothstep(0.28, 0.95, diffAv);
+      const lobeMod = 0.65 + 0.24 * Math.cos(lobeN * az + p1) + 0.14 * Math.sin((lobeN + 3) * az + p2);
+      const u = (ang - radRad * 0.92) / Math.max(1e-4, (haloMax - radRad * 0.92) * lobeMod);
+      if (u >= 1.0) continue;
+
+      const idx = rowOff + col;
+      const nA = sampleCoarse(gSharp, (col + shiftC) % W, (row + shiftR) % H, W, H);
+      const nB = sampleCoarse(gSharp, (col * 2 + shiftC) % W, (row * 2 + shiftR) % H, W, H);
+      // 硬归零原色土地天窗：越往外天窗越大，在翻土区里零星露出完全没有浅色的原生土地！
+      const winThresh = 0.28 + 0.38 * u;
+      const nativeWin = smoothstep(winThresh, winThresh + 0.22, nA * 0.58 + nB * 0.42);
+      if (nativeWin < 0.005) continue;
+
+      // 短羽碎丝角向调制（不规则小拉丝）
+      const wispy = 0.45 + 0.55 * Math.pow(0.5 + 0.5 * Math.cos(9 * az + p3 + nA * 2.4), 1.8);
+      const val = clamp(Math.pow(1 - u, 1.75) * nativeWin * wispy * strength * (0.20 + 0.80 * forbid) * 0.36, 0, 0.44);
+      if (val > 0.008) {
+        rayBuf[idx] = Math.max(rayBuf[idx], val);
+        freshBuf[idx] = Math.min(0.95, freshBuf[idx] + val * 0.42);
+        tintBuf[idx] = tintBuf[idx] * (1 - val * 1.1) + excavTint * Math.min(1, val * 1.1);
+        if (feo[idx] > 0.40) {
+          feo[idx] = Math.max(0.32, feo[idx] - val * 0.26);
+        }
+      }
+    }
+  }
+}
+
+/**
+ * V21 阶段 3B 后撞穿孔嵌入坑（含暗晕穿孔坑 Dark-Halo Craters）：
+ * 在大坑浅色翻土毯铺完之后真实砸穿薄毯，切出清晰独立圆碗并可选翻出底层深暗原色玄武岩环！
+ */
+function stampPostPunchCrater(buf, trig, gSharp, W, H, rng, cx, cy, cz, radRad, isDarkHalo, seedTag) {
+  const { sinLatArr, cosLatArr, sinLonArr, cosLonArr } = trig;
+  const { rayBuf, freshBuf, cavity, feo, pinpoint } = buf;
+  const radDeg = (radRad * 180) / Math.PI;
+  const depth = 0.036 + 0.056 * Math.min(1.0, radDeg / 0.72);
+  // 砸出清晰干脆的独立小中坑
+  stampMicroCraterFast(buf, trig, W, H, cx, cy, cz, radRad, depth, depth * 0.70, 0.92, isDarkHalo ? 0.14 : 0.62, 0.07, isDarkHalo ? 0.30 : 0.72, radDeg > 0.36 ? 0.32 : 0.08);
+
+  // 清除浅色翻土薄纱（砸穿效应）+ 若为暗晕穿孔坑则翻出底层深暗原色土地环！
+  const punchMax = radRad * (isDarkHalo ? 2.85 : 1.55);
+  const latC = Math.asin(clamp(cy, -1, 1));
+  const lonC = Math.atan2(cx, cz);
+  const r0 = Math.max(0, Math.floor((Math.max(-Math.PI * 0.5, latC - punchMax) / Math.PI + 0.5) * H));
+  const r1 = Math.min(H - 1, Math.ceil((Math.min(Math.PI * 0.5, latC + punchMax) / Math.PI + 0.5) * H));
+  const cosMax = Math.cos(punchMax);
+  const sc = (seedTag * 71) % W;
+  const sr = (seedTag * 37) % H;
+
+  for (let row = r0; row <= r1; row++) {
+    const sl = sinLatArr[row];
+    const cl = cosLatArr[row];
+    const dLon = cl < 0.06 ? Math.PI : Math.min(Math.PI, punchMax / cl + 0.015);
+    const c0 = Math.floor(((lonC - dLon) / (2 * Math.PI) + 0.5) * W);
+    const c1 = Math.ceil(((lonC + dLon) / (2 * Math.PI) + 0.5) * W);
+    const rowOff = row * W;
+    for (let cRaw = c0; cRaw <= c1; cRaw++) {
+      const col = ((cRaw % W) + W) % W;
+      const px = cl * sinLonArr[col];
+      const pz = cl * cosLonArr[col];
+      const dot = px * cx + sl * cy + pz * cz;
+      if (dot < cosMax) continue;
+      const ang = Math.sqrt(Math.max(0, 2 - 2 * dot));
+      const u = ang / punchMax;
+      if (u >= 1.0) continue;
+      const idx = rowOff + col;
+      const nCloud = sampleCoarse(gSharp, (col + sc) % W, (row + sr) % H, W, H);
+      const effU = u / (0.72 + 0.42 * nCloud);
+      if (effU >= 1.0) continue;
+      const punch = smoothstep(1.0, 0.25, effU);
+      // 彻底清除主坑覆盖在上面的浅色射线薄纱，露出独立坑本身与深暗碗底！
+      rayBuf[idx] *= 1 - punch * 0.94;
+      pinpoint[idx] *= 1 - punch * 0.75;
+      if (isDarkHalo) {
+        freshBuf[idx] *= 1 - punch * 0.88;
+        feo[idx] = Math.min(0.95, feo[idx] + punch * 0.34);
+        // 写入 cavity 作为 GPU 穿孔避让信号（让 GPU 翻土薄纱和拉丝绕开这颗暗晕穿孔坑！）
+        cavity[idx] = Math.min(1.0, cavity[idx] + punch * 0.56);
+      } else if (ang < radRad * 1.08) {
+        cavity[idx] = Math.min(1.0, cavity[idx] + (1 - ang / (radRad * 1.08)) * 0.48);
+      }
+    }
   }
 }
 
@@ -792,13 +979,13 @@ function stampMareFeatureHalo(buf, trig, gSharp, W, H, hero) {
           pinpoint[idx] = Math.min(0.55, pinpoint[idx] + (1 - ang / (radRad * 0.85)) * 0.36);
         }
       } else {
-        // 雨海孤立亮环月海小坑（中左上红箭头：清晰脆刃亮环 + 淡淡冷灰尘晕！）
-        const val = clamp(softNebula * 0.38 + rimRing * 0.46, 0, 0.78);
-        rayBuf[idx] = Math.max(rayBuf[idx], val * 0.36);
-        freshBuf[idx] = Math.min(1.05, freshBuf[idx] + rimRing * 0.52 + softNebula * 0.18);
-        tintBuf[idx] = tintBuf[idx] * (1 - val * 0.80) + 0.76 * (val * 0.80);
-        if (feo[idx] > 0.35) {
-          feo[idx] = Math.max(0.28, feo[idx] - rimRing * 0.30 - softNebula * 0.10);
+        // V23 雨海独立复杂坑（阿里斯提卢斯等：极克制冷灰细缘 + 极淡烟雾微晕，彻底告别白粉笔圆环！）
+        const val = clamp(softNebula * 0.24 + rimRing * 0.18, 0, 0.42);
+        rayBuf[idx] = Math.max(rayBuf[idx], val * 0.22);
+        freshBuf[idx] = Math.min(0.68, freshBuf[idx] + rimRing * 0.18 + softNebula * 0.10);
+        tintBuf[idx] = tintBuf[idx] * (1 - val * 0.64) + 0.70 * (val * 0.64);
+        if (feo[idx] > 0.38) {
+          feo[idx] = Math.max(0.36, feo[idx] - rimRing * 0.12 - softNebula * 0.06);
         }
       }
     }
@@ -868,10 +1055,14 @@ function stampBallisticEjectaStreams(buf, trig, gSharp, W, H, hero) {
       const t = (ang - radRad * 0.72) / Math.max(1e-4, (haloMax - radRad * 0.72) * fingerMod);
       if (t >= 1.0) continue;
 
-      const dustCloud = sampleCoarse(gSharp, (col + hero.raySeed * 11) % W, row, W, H) * 0.65
-        + hash3(col, row, hero.raySeed) * 0.35;
-      const coreBoost = hero.brightCoreHalo ? (0.58 + 0.72 * Math.pow(1 - t, 1.3)) : 0.74;
-      const val = clamp(Math.pow(1 - t, 1.95) * smoothstep(0.18, 0.84, dustCloud) * hero.rayStrength * 0.68 * coreBoost * (0.14 + 0.86 * forbidMask), 0, 0.94);
+      const dustCloud = sampleCoarse(gSharp, (col + hero.raySeed * 11) % W, row, W, H) * 0.62
+        + sampleCoarse(gSharp, (col * 2 + hero.raySeed * 5) % W, (row * 2 + 19) % H, W, H) * 0.38;
+      // V21 所有英雄大坑近距羽毯同样带硬归零原色土地天窗（绝不糊成实心单色圆饼！）
+      const winThresh = 0.24 + 0.36 * t;
+      const nativeWin = smoothstep(winThresh, winThresh + 0.24, dustCloud);
+      if (nativeWin < 0.005) continue;
+      const coreBoost = hero.brightCoreHalo ? (0.58 + 0.72 * Math.pow(1 - t, 1.3)) : 0.72;
+      const val = clamp(Math.pow(1 - t, 1.85) * nativeWin * hero.rayStrength * 0.68 * coreBoost * (0.14 + 0.86 * forbidMask), 0, 0.92);
       if (val > 0.008) {
         const idx = rowOff + col;
         rayBuf[idx] = 1 - (1 - rayBuf[idx]) * (1 - val);
@@ -1053,8 +1244,8 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
     }
   };
 
-  // 第 1A 层：远古超大型浅平底巨环山（120 座，82% Walled Plains！）
-  makeComplexBatch(3.2, 8.8, 2.2, 120, [0.46, 0.88], 1.0, 0.02, 0.82, 0.78);
+  // 第 1A 层：远古超大型浅平底巨环山（128 座，78% Walled Plains！）
+  makeComplexBatch(3.2, 8.8, 2.2, 128, [0.46, 0.88], 1.0, 0.02, 0.78, 0.78);
   for (const hero of LUNAR_HERO_CRATERS) {
     if (!hero.ancientWall) continue;
     const [cx, cy, cz] = lonLatToVec(hero.lon, hero.lat);
@@ -1063,23 +1254,62 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
       radRad: (hero.rad * Math.PI) / 180,
       depth: hero.depth,
       rimH: hero.rim,
-      peakH: 0,
+      peakH: hero.peak || 0,
       overwrite: 0.84,
       fresh: hero.fresh,
-      softness: 0.36,
+      softness: 0.34,
       darkFloor: false,
       walledPlain: true,
       excavTint: hero.excavTint,
-      polyA3: 0.06, polyP3: 0.9, polyA5: -0.045, polyP5: 2.4, polyA6: 0.032, polyP6: 1.1,
+      polyA3: 0.062, polyP3: hero.raySeed * 0.43, polyA5: -0.048, polyP5: hero.raySeed * 0.91, polyA6: 0.034, polyP6: hero.raySeed * 1.37,
       isComplex: true,
     });
+    // 古环山内部与缘壁随机叠压 2–4 座精致子坑（复刻托勒密/克拉维斯/马基努斯“坑套坑”地貌！）
+    const [ex, ey, ez, nx, ny, nz] = buildTangentBasis(cx, cy, cz);
+    const hRad = (hero.rad * Math.PI) / 180;
+    for (let sc = 0; sc < 3; sc++) {
+      const sa = rng() * Math.PI * 2;
+      const sd = hRad * (0.28 + 0.72 * rng());
+      let sx = cx + (Math.cos(sa) * ex + Math.sin(sa) * nx) * sd;
+      let sy = cy + (Math.cos(sa) * ey + Math.sin(sa) * ny) * sd;
+      let sz = cz + (Math.cos(sa) * ez + Math.sin(sa) * nz) * sd;
+      const sl = Math.hypot(sx, sy, sz) || 1;
+      sx /= sl; sy /= sl; sz /= sl;
+      const sr = hRad * (0.14 + 0.18 * rng());
+      stampMicroCraterFast(buf, trig, W, H, sx, sy, sz, sr, hero.depth * 0.68, hero.depth * 0.46, 0.86, 0.14, 0.18, 0.48, 0.25);
+    }
   }
-  // 第 1B 层：肩并肩密排的中型浅平底脆刃高地坑（加量至 1320 座，唤醒东南与南部高地满屏细密清晰小环山！）
-  makeComplexBatch(0.92, 3.2, 1.88, 1320, [0.18, 0.76], 1.10, 0.04, 0.66, 0.74);
-  // 第 1C 层：清晰立体脆刃小坑群（加密至 6400 座，混合平底碟坑与锐利针孔碗，彻底告别亮面光滑蛋壳感！）
-  makeFastMicroBatch(0.36, 1.05, 1.62, 6400, [0.10, 0.68], 1.16, 0.03, 0.40, 0.66);
-  // 第 1D 层：极密针孔微蜂窝坑阵（15,000 座！）
-  makeFastMicroBatch(0.13, 0.40, 1.52, 15000, [0.08, 0.66], 1.12, 0.02, 0.16, 0.54);
+  // 第 1B 层：丰富多态的中型高地坑（1550 座，混合抛物线浅碗、阶梯复杂坑与宽缓古环山！）
+  makeComplexBatch(0.88, 3.2, 1.88, 1550, [0.22, 0.80], 1.02, 0.04, 0.36, 0.74);
+  // 第 1B-South 层：南半球高地与西南晨昏带饱和蜂窝叠加群山（复刻原图左下角密密麻麻坑叠坑的震撼立体感！）
+  for (let i = 0; i < 680; i++) {
+    const z = -0.18 - 0.80 * Math.pow(rng(), 0.82); // 集中在南纬 -10°..-80°
+    const phi = rng() * Math.PI * 2;
+    const rr = Math.sqrt(Math.max(0, 1 - z * z));
+    const cx = rr * Math.cos(phi);
+    const cy = z;
+    const cz = rr * Math.sin(phi);
+    const radDeg = 0.65 + 2.45 * Math.pow(rng(), 2.05);
+    const radRad = (radDeg * Math.PI) / 180;
+    const isComplex = radDeg >= 1.35;
+    const softness = 0.16 + 0.56 * rng();
+    const depth = (0.042 + 0.068 * Math.sqrt(radDeg / 3.2)) * (1 - 0.44 * softness) * (0.78 + 0.44 * rng());
+    stampComplexCrater(buf, trig, W, H, {
+      cx, cy, cz,
+      radRad, depth, rimH: depth * (0.64 + 0.22 * rng()),
+      peakH: (isComplex && radDeg > 1.7 && rng() < 0.48) ? depth * 0.34 : 0,
+      overwrite: 0.72, fresh: rng() < 0.04 ? (0.72 + 0.24 * rng()) : (0.05 + 0.14 * rng()),
+      softness, darkFloor: false, walledPlain: radDeg > 1.5 && rng() < 0.44, excavTint: 0.26 + 0.42 * rng(),
+      polyA3: (rng() - 0.5) * 0.09, polyP3: rng() * 6.28,
+      polyA5: (rng() - 0.5) * 0.065, polyP5: rng() * 6.28,
+      polyA6: (rng() - 0.5) * 0.048, polyP6: rng() * 6.28,
+      isComplex,
+    });
+  }
+  // 第 1C 层：温润浅酒窝小坑群（7200 座）
+  makeFastMicroBatch(0.32, 1.02, 1.62, 7200, [0.16, 0.74], 1.04, 0.03, 0.22, 0.66);
+  // 第 1D 层：极密针孔微蜂窝坑阵（16,500 座！）
+  makeFastMicroBatch(0.12, 0.38, 1.52, 16500, [0.08, 0.66], 1.12, 0.02, 0.14, 0.54);
 
   // 第 1E 层：8 条极克制次级连珠坑链（仅放远侧背月，彻底根除正面月海/高地交界的蚂蚁点虚线！）
   for (let ch = 0; ch < 8; ch++) {
@@ -1145,13 +1375,16 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
   for (let bi = 0; bi < preparedBasins.length; bi++) {
     const b = preparedBasins[bi];
     const maxScale = Math.max(b.sx, b.sy);
-    const maxAng = b.radRad * maxScale * (b.sculpture ? 2.08 : (b.multiRing ? 1.85 : 1.62));
+    const jagged = b.coastJagged ?? 0.40;
+    const maxLobe = 1.34 + 0.62 * jagged;
+    const maxS = b.sculpture ? 2.04 : (b.multiRing ? 1.84 : 1.46);
+    // V25 严格无截断包围盒：确保到达 cosMax 边界前 s 必已超过 maxS，彻底根除一切 1px 圆形裁剪缝纫机点状弧线！
+    const maxAng = Math.min(Math.PI * 0.95, b.radRad * maxScale * maxLobe * maxS);
     const latC = Math.asin(clamp(b.cy, -1, 1));
     const lonC = Math.atan2(b.cx, b.cz);
     const rowMin = Math.max(0, Math.floor((Math.max(-Math.PI * 0.5, latC - maxAng) / Math.PI + 0.5) * H));
     const rowMax = Math.min(H - 1, Math.ceil((Math.min(Math.PI * 0.5, latC + maxAng) / Math.PI + 0.5) * H));
     const cosMax = Math.cos(maxAng);
-    const jagged = b.coastJagged ?? 0.40;
     const feoTarget = b.feoDepth ?? 0.85;
     const tiVar = b.tiVar ?? 0.34;
 
@@ -1203,7 +1436,7 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
           height[idx] += groove * 0.032 * scEnv * (0.45 + 0.55 * shoalNoise);
         }
 
-        if (b.rim > 0 && s > 0.86 && s < 1.38) {
+        if (b.rim > 0 && s > 0.70 && s < 1.80) {
           let arcMask = 0.40 + 0.60 * smoothstep(0.15, 0.85, 0.5 + 0.5 * Math.cos(2 * az + b.phaseB));
           if (b.hasRimBias) {
             const align = (dx * b.rbx + dy * b.rby + dz * b.rbz) / Math.max(1e-5, Math.hypot(dx, dy, dz));
@@ -1218,7 +1451,7 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
           }
         }
 
-        if (s < 1.38) {
+        if (s < 1.42) {
           if (b.subtleBasin) {
             const bc = 1 - smoothstep(0.84, 1.04, s);
             height[idx] -= 0.07 * bc;
@@ -1232,9 +1465,9 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
           const peakProtrude = smoothstep(0.08, 0.24, excavatedH - b.lava) * smoothstep(0.36, 0.96, s);
           const flood = clamp(basinCore * (1.0 - peakProtrude * 0.90) * (1.0 - islandCut), 0, 1);
 
-          // V20 彻底拔除全图海岸 1px 黑色锯齿悬崖 Bug！
-          // 高程淹没必须独立在 if (flood > 0.01) 门限之外按严格 C¹ 连续平滑权重过渡（零截断阶梯！）
-          if (s < 1.14) {
+          // V25 彻底根除 s = 1.14 截断阶梯导致的“缝纫机点状黑弧线”Bug！
+          // 放宽判断界至 s < 1.26，确保 smoothBase = 1 - smoothstep(0.68, 1.12, s + (shoalNoise-0.5)*0.12) 在最极端处 s=1.18 也已严格归零！
+          if (s < 1.26) {
             const wAngle = s * 6.5 + (shoalNoise - 0.5) * 4.8 + coastFbm * 3.5;
             const wrinkle = Math.exp(-Math.pow(Math.sin(wAngle) / 0.22, 2)) * smoothstep(0.28, 0.72, s) * (1 - smoothstep(0.80, 0.94, s)) * 0.0055 * (0.35 + 0.65 * shoalNoise);
             const ghostCarry = clamp(excavatedH - b.lava, -0.12, 0.10) * 0.10;
@@ -1242,8 +1475,9 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
             const smoothBase = 1.0 - smoothstep(0.68, 1.12, s + (shoalNoise - 0.5) * 0.12);
             const smoothProtrude = smoothstep(0.06, 0.28, excavatedH - b.lava) * smoothstep(0.40, 0.98, s);
             const softHeightFlood = clamp(smoothBase * (1.0 - smoothProtrude * 0.58), 0, 1);
-            if (softHeightFlood > 0.001) {
-              height[idx] = hOld * (1 - softHeightFlood) + targetH * softHeightFlood;
+            if (softHeightFlood > 0.0005) {
+              // 必须基于含 b.rim / groove 的最新 height[idx] 插值，严禁用旧 hOld 覆盖刚垒起的环山造成 0.27 垂直阶梯悬崖！
+              height[idx] = height[idx] * (1 - softHeightFlood) + targetH * softHeightFlood;
             }
           }
 
@@ -1324,8 +1558,20 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
   }
 
   // ------------------------------------------------------------------
-  // 阶段 3：后月海精致锐坑 + 标志性大坑 + 280 座自然柔和「星点微晕小陨石坑」+ 针尖星尘
+  // 阶段 3：后月海精致锐坑 + 标志性大坑（建立核心地标排斥保护，绝不让随机坑骑在哥白尼/柏拉图唇上变“8字圈”！）
   // ------------------------------------------------------------------
+  const protectedHeroes = LUNAR_HERO_CRATERS.filter((h) => h.protectRadius).map((h) => {
+    const [hx, hy, hz] = lonLatToVec(h.lon, h.lat);
+    return { hx, hy, hz, cosMin: Math.cos((h.protectRadius * Math.PI) / 180) };
+  });
+  const isNearProtectedHero = (x, y, z) => {
+    for (let k = 0; k < protectedHeroes.length; k++) {
+      const ph = protectedHeroes[k];
+      if (x * ph.hx + y * ph.hy + z * ph.hz > ph.cosMin) return true;
+    }
+    return false;
+  };
+
   for (let i = 0; i < 860; i++) {
     const u1 = rng();
     const u2 = rng();
@@ -1335,37 +1581,38 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
     const cx = rr * Math.cos(phi);
     const cy = z;
     const cz = rr * Math.sin(phi);
+    if (isNearProtectedHero(cx, cy, cz)) continue;
 
     const lat = Math.asin(clamp(cy, -1, 1));
     const lon = Math.atan2(cx, cz);
     const row = clamp(Math.floor((lat / Math.PI + 0.5) * H), 0, H - 1);
     const col = ((Math.floor((lon / (2 * Math.PI) + 0.5) * W) % W) + W) % W;
     const inMare = feo[row * W + col] > 0.52;
-    if (inMare && rng() > 0.36) continue;
+    if (inMare && rng() > 0.34) continue;
 
     const radDeg = inMare
-      ? (0.14 + 0.70 * Math.pow(rng(), 2.3))
-      : (0.20 + 1.45 * Math.pow(rng(), 2.1));
+      ? (0.14 + 0.64 * Math.pow(rng(), 2.35))
+      : (0.20 + 1.40 * Math.pow(rng(), 2.1));
     const isComplex = radDeg >= 1.25;
-    const depth = (0.060 + 0.072 * (radDeg / 1.5)) * (0.80 + 0.40 * rng());
-    const isFresh = rng() < (inMare ? 0.24 : 0.14);
-    const freshVal = isFresh ? (0.76 + 0.24 * rng()) : (0.08 + 0.18 * rng());
-    const excavTint = isFresh ? (0.84 + 0.16 * rng()) : (0.34 + 0.30 * rng());
+    const depth = (0.056 + 0.068 * (radDeg / 1.5)) * (0.80 + 0.40 * rng());
+    const isFresh = rng() < (inMare ? 0.16 : 0.12);
+    const freshVal = isFresh ? (0.68 + 0.24 * rng()) : (0.08 + 0.16 * rng());
+    const excavTint = isFresh ? (0.82 + 0.16 * rng()) : (0.34 + 0.30 * rng());
 
     if (radDeg < 0.70) {
-      stampMicroCraterFast(buf, trig, W, H, cx, cy, cz, (radDeg * Math.PI) / 180, depth, depth * 0.68, 0.88, freshVal, 0.06, excavTint, 0.14);
+      stampMicroCraterFast(buf, trig, W, H, cx, cy, cz, (radDeg * Math.PI) / 180, depth, depth * 0.66, 0.88, freshVal, 0.07, excavTint, 0.14);
     } else {
       stampComplexCrater(buf, trig, W, H, {
         cx, cy, cz,
         radRad: (radDeg * Math.PI) / 180,
         depth,
-        rimH: depth * 0.68,
-        peakH: isComplex ? depth * 0.36 : 0,
+        rimH: depth * 0.66,
+        peakH: isComplex ? depth * 0.34 : 0,
         overwrite: 0.90,
         fresh: freshVal,
-        softness: 0.05 + 0.14 * rng(),
+        softness: 0.06 + 0.14 * rng(),
         darkFloor: false,
-        walledPlain: radDeg > 1.40 && rng() < 0.42,
+        walledPlain: radDeg > 1.40 && rng() < 0.38,
         excavTint,
         polyA3: (rng() - 0.5) * 0.055, polyP3: rng() * Math.PI * 2,
         polyA5: (rng() - 0.5) * 0.042, polyP5: rng() * Math.PI * 2,
@@ -1399,33 +1646,93 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
     stampBallisticEjectaStreams(buf, trig, gSharp, W, H, hero);
   }
 
-  // V20 静海南缘笛卡尔冰青高地 & 中下云海东侧冰青亮簇（两片梦幻冷冰青高地微星群！）
-  for (let i = 0; i < 36; i++) {
-    const lon = 15 + (rng() - 0.5) * 18;
-    const lat = -12 + (rng() - 0.5) * 15;
-    const [cx, cy, cz] = lonLatToVec(lon, lat);
-    const radDeg = 0.09 + 0.18 * Math.pow(rng(), 2.0);
-    stampOrganicStarCrater(buf, trig, W, H, rng, cx, cy, cz, (radDeg * Math.PI) / 180, 'cyan');
-  }
-  for (let i = 0; i < 18; i++) {
-    const lon = -3 + (rng() - 0.5) * 11;
-    const lat = -14 + (rng() - 0.5) * 10;
-    const [cx, cy, cz] = lonLatToVec(lon, lat);
-    const radDeg = 0.085 + 0.16 * Math.pow(rng(), 2.0);
-    stampOrganicStarCrater(buf, trig, W, H, rng, cx, cy, cz, (radDeg * Math.PI) / 180, 'cyan');
+  // ------------------------------------------------------------------
+  // 阶段 3B：时间层序后撞穿孔嵌入坑（在主坑翻土毯中嵌入清晰独立的“其他坑”与暗晕穿孔坑！）
+  //          + 全盘 55 座通用年轻/亚年轻撞击坑统一应用「微浅翻土 × 0% 原色土地天窗 × 短羽碎丝」结构！
+  // ------------------------------------------------------------------
+  for (const hero of LUNAR_HERO_CRATERS) {
+    if (!hero.streamCount || !hero.rayStrength) continue;
+    const isCop = hero.plumeStyle === 'copernicus';
+    const embedCount = isCop ? 14 : (hero.brightCoreHalo ? 7 : 4);
+    const [hcx, hcy, hcz] = lonLatToVec(hero.lon, hero.lat);
+    const [hex, hey, hez, hnx, hny, hnz] = buildTangentBasis(hcx, hcy, hcz);
+    const hRad = (hero.rad * Math.PI) / 180;
+    for (let e = 0; e < embedCount; e++) {
+      const eAz = (e / embedCount) * Math.PI * 2 + (rng() - 0.5) * 0.55;
+      // 严格落在主坑 2.15R 外围翻土毯中，绝不骑在主坑坑唇上粘成“8字圈”！
+      const eDist = hRad * (2.15 + (isCop ? 3.8 : 3.0) * Math.pow(rng(), 0.9));
+      const edx = Math.cos(eAz) * hex + Math.sin(eAz) * hnx;
+      const edy = Math.cos(eAz) * hey + Math.sin(eAz) * hny;
+      const edz = Math.cos(eAz) * hez + Math.sin(eAz) * hnz;
+      let px = hcx * Math.cos(eDist) + edx * Math.sin(eDist);
+      let py = hcy * Math.cos(eDist) + edy * Math.sin(eDist);
+      let pz = hcz * Math.cos(eDist) + edz * Math.sin(eDist);
+      const pl = Math.hypot(px, py, pz) || 1;
+      px /= pl; py /= pl; pz /= pl;
+      const eRadDeg = 0.20 + 0.38 * Math.pow(rng(), 1.75);
+      // 约 38% 在月海/哥白尼翻土区内为真实暗晕穿孔坑（砸穿浅翻土露出深暗原色玄武岩环！）
+      const isDarkHalo = rng() < (isCop ? 0.42 : 0.28);
+      stampPostPunchCrater(buf, trig, gSharp, W, H, rng, px, py, pz, (eRadDeg * Math.PI) / 180, isDarkHalo, hero.raySeed + e * 13);
+    }
   }
 
-  // V13 静海内部穿透微星点群（复现原图深蓝静海里星罗棋布的几十颗极细冰青小亮点！）
-  for (let i = 0; i < 36; i++) {
+  // 全盘 55 座中小型年轻/亚年轻通用撞击坑（避开核心保护地标，统一具备「微浅翻土 × 0% 原色天窗 × 短羽丝」真实结构！）
+  for (let u = 0; u < 55; u++) {
+    const u1 = rng();
+    const u2 = rng();
+    const z = 2 * u1 - 1;
+    const phi = u2 * Math.PI * 2;
+    const rr = Math.sqrt(Math.max(0, 1 - z * z));
+    const cx = rr * Math.cos(phi);
+    const cy = z;
+    const cz = rr * Math.sin(phi);
+    if (isNearProtectedHero(cx, cy, cz)) continue;
+    const radDeg = 0.38 + 0.84 * Math.pow(rng(), 1.75);
+    const radRad = (radDeg * Math.PI) / 180;
+    const dp = 0.046 + 0.060 * (radDeg / 1.35);
+    const tintV = 0.56 + 0.34 * rng();
+    stampComplexCrater(buf, trig, W, H, {
+      cx, cy, cz,
+      radRad, depth: dp, rimH: dp * 0.64, peakH: radDeg > 0.92 ? dp * 0.30 : 0,
+      overwrite: 0.90, fresh: 0.52 + 0.24 * rng(), softness: 0.08 + 0.14 * rng(),
+      darkFloor: false, walledPlain: false, excavTint: tintV,
+      polyA3: (rng() - 0.5) * 0.05, polyP3: rng() * 6.28,
+      polyA5: (rng() - 0.5) * 0.04, polyP5: rng() * 6.28,
+      polyA6: (rng() - 0.5) * 0.03, polyP6: rng() * 6.28,
+      isComplex: radDeg > 0.85,
+    });
+    stampWindowedEjectaHalo(buf, trig, gSharp, W, H, rng, cx, cy, cz, radRad, 0.48 + 0.40 * rng(), tintV, 900 + u);
+  }
+
+  // V21 拆碎后的静海南缘与云海东侧精致冷冰青高地微星集群（收精至 0.065°–0.16° 针尖微核，绝无模糊白豆！）
+  const cyanClusters = [
+    { lon: 17.5, lat: -9.8, span: 6.5, count: 12 },
+    { lon: 11.2, lat: -15.5, span: 5.5, count: 9 },
+    { lon: 21.8, lat: -14.2, span: 4.8, count: 7 },
+    { lon: 6.5, lat: -22.2, span: 5.5, count: 7 },
+    { lon: -2.8, lat: -14.8, span: 6.2, count: 10 },
+  ];
+  for (const clu of cyanClusters) {
+    for (let i = 0; i < clu.count; i++) {
+      const lon = clu.lon + (rng() - 0.5) * clu.span;
+      const lat = clu.lat + (rng() - 0.5) * clu.span;
+      const [cx, cy, cz] = lonLatToVec(lon, lat);
+      const radDeg = 0.065 + 0.105 * Math.pow(rng(), 2.1);
+      stampOrganicStarCrater(buf, trig, W, H, rng, cx, cy, cz, (radDeg * Math.PI) / 180, 'cyan');
+    }
+  }
+
+  // V23 静海内部超精致针尖冰青微星点群（彻底收精尺寸与数量，消除模糊大白芝麻斑！）
+  for (let i = 0; i < 20; i++) {
     const lon = 28 + (rng() - 0.5) * 20;
     const lat = 8 + (rng() - 0.5) * 14;
     const [cx, cy, cz] = lonLatToVec(lon, lat);
-    const radDeg = 0.065 + 0.11 * Math.pow(rng(), 2.1);
+    const radDeg = 0.048 + 0.072 * Math.pow(rng(), 2.2);
     stampOrganicStarCrater(buf, trig, W, H, rng, cx, cy, cz, (radDeg * Math.PI) / 180, 'cyan');
   }
 
-  // V12 320 座真实「精致星点柔晕小陨石坑」（零肥大棉球与雪花贴纸，如星空碎钻点缀暗海与高地！）
-  for (let i = 0; i < 320; i++) {
+  // V23 190 座超精致针尖星点柔晕小陨石坑（更细腻清锐、零白芝麻噪斑！）
+  for (let i = 0; i < 190; i++) {
     const u1 = rng();
     const u2 = rng();
     const z = 2 * u1 - 1;
@@ -1439,7 +1746,7 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
     const row = clamp(Math.floor((lat / Math.PI + 0.5) * H), 0, H - 1);
     const col = ((Math.floor((lon / (2 * Math.PI) + 0.5) * W) % W) + W) % W;
     const inMare = feo[row * W + col] > 0.48;
-    const radDeg = 0.095 + 0.225 * Math.pow(rng(), 2.25);
+    const radDeg = 0.065 + 0.145 * Math.pow(rng(), 2.35);
     const tintRoll = rng();
     const tintMode = inMare
       ? (tintRoll < 0.52 ? 'cyan' : (tintRoll < 0.80 ? 'emerald' : 'silver'))
@@ -1447,8 +1754,8 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
     stampOrganicStarCrater(buf, trig, W, H, rng, cx, cy, cz, (radDeg * Math.PI) / 180, tintMode);
   }
 
-  // 全星 ~4200 颗 1–2 px 针尖微坑星尘
-  for (let i = 0; i < 4200; i++) {
+  // 全星 ~2800 颗真正 1 px 单像素锐利针尖星尘（去掉 4 邻域模糊膨胀，杜绝 2.5× 放大成白豆！）
+  for (let i = 0; i < 2800; i++) {
     const u1 = rng();
     const u2 = rng();
     const z = 2 * u1 - 1;
@@ -1460,19 +1767,12 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
     const col = ((Math.floor((lon / (2 * Math.PI) + 0.5) * W) % W) + W) % W;
     const idx = row * W + col;
     const inMare = feo[idx] > 0.55;
-    if (inMare && rng() > 0.14) continue;
-    const amp = (0.28 + 0.72 * Math.pow(rng(), 1.6)) * (inMare ? 0.78 : 1.0);
-    pinpoint[idx] = Math.min(1, pinpoint[idx] + amp);
+    if (inMare && rng() > 0.10) continue;
+    const amp = (0.24 + 0.62 * Math.pow(rng(), 1.75)) * (inMare ? 0.64 : 0.88);
+    pinpoint[idx] = Math.min(0.88, pinpoint[idx] + amp);
     if (rng() < 0.66) {
       tintBuf[idx] = clamp(tintBuf[idx] * 0.35 + 0.65 * (0.84 + 0.16 * rng()), 0, 1);
     }
-    const halo = amp * 0.28;
-    const cL = (col - 1 + W) % W;
-    const cR = (col + 1) % W;
-    pinpoint[row * W + cL] = Math.min(1, pinpoint[row * W + cL] + halo);
-    pinpoint[row * W + cR] = Math.min(1, pinpoint[row * W + cR] + halo);
-    if (row > 0) pinpoint[(row - 1) * W + col] = Math.min(1, pinpoint[(row - 1) * W + col] + halo);
-    if (row < H - 1) pinpoint[(row + 1) * W + col] = Math.min(1, pinpoint[(row + 1) * W + col] + halo);
   }
 
   // ------------------------------------------------------------------
@@ -1615,7 +1915,8 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
     return fract((p.xxy + p.yxx) * p.zyx);
   }
 
-  // V10 真实浅碟薄刃微坑 + 自然柔和星点微晕小坑（彻底消灭几何雪花！）
+  // V24 真实 Pike/Croft 非对称无限分辨率 GPU 球面微坑引擎（C¹ 脊顶防锯齿 + 高地斜坡浅岩微环！）
+  // 返回 vec4(高度hSum, 针尖星核starSum, 碗底微沉darkSum, 细薄微亮岩石环壁rimLight)
   vec4 microCraterLayer(vec3 p, float freq) {
     vec3 q = p * freq;
     vec3 g = floor(q);
@@ -1623,51 +1924,50 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
     float hSum = 0.0;
     float starSum = 0.0;
     float darkSum = 0.0;
-    float cyanSum = 0.0;
+    float rimLightSum = 0.0;
     for (int z = -1; z <= 1; z++) {
       for (int y = -1; y <= 1; y++) {
         for (int x = -1; x <= 1; x++) {
           vec3 o = vec3(float(x), float(y), float(z));
           vec3 cell = g + o;
           vec3 r = h33(cell);
-          if (r.z < 0.24) continue;
-          vec3 diff = o + 0.30 + 0.40 * r - f;
+          if (r.z < 0.16) continue;
+          vec3 diff = o + 0.20 + 0.60 * r - f;
           float d = length(diff);
-          float rad = 0.085 + 0.105 * fract(r.x * 7.3);
+          float rad = 0.10 + 0.145 * fract(r.x * 7.3);
           float ageRand = fract(r.y * 9.3 + r.x * 3.1);
-          float isStarYoung = smoothstep(0.90, 0.99, ageRand);
-          float maxR = rad * (isStarYoung > 0.05 ? 1.42 : 1.26);
-          if (d < min(maxR, 0.285)) {
-            float u = d / rad;
-            float edgeZero = smoothstep(1.26, 1.01, u);
-            float isFlat = step(0.52, fract(r.z * 5.3));
-            if (u < 1.0) {
-              float u2 = u * u;
-              float bowl = mix(1.0 - u2 * u2 * 0.56 - u2 * 0.44, 1.0 - smoothstep(0.62, 0.99, u), isFlat);
-              float rim = exp(-pow((u - 0.96) / 0.080, 2.0));
-              hSum += (-0.78 * bowl + 0.48 * rim) * rad;
-              darkSum = max(darkSum, bowl * 0.18);
-            } else if (u < 1.26) {
-              float rimOut = exp(-pow((u - 1.0) / 0.11, 2.0)) * edgeZero;
-              hSum += 0.30 * rimOut * rad;
-            }
-            // 自然柔和星点微晕（针尖亮核 + 不规则柔和星云晕，彻底告别对称尖刺雪花！）
+          float isStarYoung = smoothstep(0.94, 0.995, ageRand);
+          float maxR = rad * 1.48;
+          if (d < min(maxR, 0.35)) {
+            vec3 dn = diff / max(d, 1e-4);
+            float ang = atan(dn.y + dn.z * 0.37, dn.x - dn.z * 0.41);
+            float poly = 1.0 + 0.055 * cos(ang * 5.0 + r.x * 11.0) + 0.035 * sin(ang * 3.0 - r.y * 9.0);
+            float u = d / (rad * poly);
+            float isFlat = step(0.56, fract(r.z * 5.3));
+            float crestH = 0.34 * rad;
+            float blendOut = smoothstep(0.92, 1.08, u);
+            float uc = min(u, 1.0);
+            float u2 = uc * uc;
+            float bowl = mix(1.0 - u2 * (0.64 + 0.36 * u2), 1.0 - smoothstep(0.54, 1.0, uc), isFlat * 0.65);
+            float hIn = -0.72 * bowl * rad + crestH * pow(smoothstep(0.66, 1.0, uc), 1.75);
+            float uo = max(u, 1.0);
+            float hOut = crestH * pow(uo, -3.0) * smoothstep(1.48, 1.15, uo);
+            hSum += mix(hIn, hOut, blendOut);
+            darkSum = max(darkSum, bowl * (1.0 - blendOut) * (0.12 + 0.10 * fract(r.y * 3.7)));
+            // V25 真实高地环形山斜坡风化微亮细环（收锐脊线，正午强光下依然清晰可辨无数精致中微圆环！）
+            float crispRing = exp(-pow((u - 0.965) / 0.068, 2.0)) * (0.40 + 0.60 * smoothstep(0.20, 0.90, ageRand));
+            rimLightSum = max(rimLightSum, crispRing);
             if (isStarYoung > 0.02) {
-              vec3 dn = diff / max(d, 1e-4);
-              float ang = atan(dn.y + dn.z * 0.37, dn.x - dn.z * 0.41);
-              float softLobe = 0.55 + 0.28 * cos(ang * 3.0 + r.y * 12.0) + 0.17 * sin(ang * 2.0 - r.z * 9.0);
-              float coreDot = exp(-u * u * 3.8);
-              float softGlow = exp(-pow(u / max(0.45, 0.92 * softLobe), 2.0)) * 0.46 * smoothstep(0.285, 0.12, d);
-              float sVal = clamp(coreDot * 0.92 + softGlow, 0.0, 1.0) * isStarYoung;
-              float isCyan = smoothstep(0.32, 0.78, fract(r.z * 7.1));
+              float coreDot = exp(-u * u * 8.0);
+              float softGlow = exp(-u * u * 2.4) * 0.22 * smoothstep(0.35, 0.12, d);
+              float sVal = clamp(coreDot * 0.88 + softGlow, 0.0, 1.0) * isStarYoung;
               starSum = max(starSum, sVal);
-              cyanSum = max(cyanSum, sVal * isCyan);
             }
           }
         }
       }
     }
-    return vec4(hSum, starSum, darkSum, cyanSum);
+    return vec4(hSum, starSum, darkSum, rimLightSum);
   }
 
   void tangentFrame(vec3 p, out vec3 east, out vec3 north) {
@@ -1765,10 +2065,15 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
       + (midRidge * 0.42 + fineRidge * 0.66) * (0.36 + 0.64 * wFine)
       + clumpyTrain * (0.28 + 0.52 * wClumpy);
 
-    float streaks = clamp(combinedStyle * bundleEnv * depthAmp * pulse * radFade * forbidMask, 0.0, 1.0);
+    // V21 硬归零原色土地天窗（Hard-Zero Native Ground Windows）：在喷射区内部自然镂空出 0% 浅色的完全原色土地！
+    float winThresh = mix(0.24, 0.58, u);
+    float winNoise = n3(p * 24.0 + vec3(seed * 1.9, -seed, seed * 0.7)) * 0.56 + n3(p * 58.0 - vec3(seed, seed * 1.4, -seed)) * 0.44;
+    float nativeWindow = smoothstep(winThresh, winThresh + 0.24, winNoise);
 
-    // 近距毛糙星云亮核
-    float coreNoise = 0.55 + 0.45 * n3(p * 65.0 + vec3(seed * 2.1));
+    float streaks = clamp(combinedStyle * bundleEnv * depthAmp * pulse * radFade * forbidMask * (0.20 + 0.80 * nativeWindow), 0.0, 1.0);
+
+    // 近距毛糙星云亮核（同样留出零星原色微窗，绝不成实心白面片！）
+    float coreNoise = smoothstep(0.20, 0.86, n3(p * 58.0 + vec3(seed * 2.1)));
     float coreHalo = exp(-pow(r / max(0.008, coreR), 1.65)) * coreNoise * (0.26 + 0.74 * forbidMask);
 
     // 方位/空间矿物色相因子（让每缕拉丝呈现不同暖灰/冷蓝/褐灰混合色调！）
@@ -1827,17 +2132,18 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
     float ultraPowder = n3(p * 270.0 + vec3(9.3, 5.1, 7.6)) * hiFade + 0.5 * (1.0 - hiFade);
     float mineralDust = broadMottle * 0.15 + fineSpot * 0.28 + microMottle * 0.33 + ultraPowder * 0.24;
 
-    // 2. V12 三频无限分辨率高锐浅碟微坑（48 + 96 + 185 无缝衔接 2K 烘焙坑，彻底消灭 2.4x 放大软模糊边！）
-    vec4 mcMid = microCraterLayer(p + vec3(-3.1, 4.2, -1.5), 48.0);
-    vec4 mcA = microCraterLayer(p, 96.0);
-    vec4 mcBRaw = hiFade > 0.05 ? microCraterLayer(p + vec3(2.7, -1.9, 4.3), 185.0) : vec4(0.0);
+    // 2. V25 四频无限分辨率真实球面环形山引擎（22 + 50 + 115 + 230，全盘与 2.5x 暖金高地清晰浮现千百精致中微环山！）
+    vec4 mcCoarse = microCraterLayer(p + vec3(1.8, -2.5, 3.3), 22.0);
+    vec4 mcMid = microCraterLayer(p + vec3(-3.1, 4.2, -1.5), 50.0);
+    vec4 mcA = microCraterLayer(p, 115.0);
+    vec4 mcBRaw = hiFade > 0.05 ? microCraterLayer(p + vec3(2.7, -1.9, 4.3), 230.0) : vec4(0.0);
     float mareSmooth = smoothstep(0.40, 0.80, feoRaw);
-    float microCraterMask = 1.0 - 0.85 * mareSmooth;
-    float mcStarBright = clamp(mcA.y * 0.52 + mcBRaw.y * hiFade * 0.54, 0.0, 1.0) * (1.0 - 0.58 * mareSmooth);
-    float mcDark = clamp(mcMid.z * 0.72 + mcA.z * 0.78 + mcBRaw.z * hiFade * 0.68, 0.0, 1.0) * microCraterMask;
-    float mcCyan = clamp(mcA.w * 0.78 + mcBRaw.w * hiFade * 0.68, 0.0, 1.0) * (1.0 - 0.48 * mareSmooth);
+    float microCraterMask = 1.0 - 0.84 * mareSmooth;
+    float mcStarBright = clamp(mcA.y * 0.48 + mcBRaw.y * hiFade * 0.52, 0.0, 1.0) * (1.0 - 0.62 * mareSmooth);
+    float mcDark = clamp(mcCoarse.z * 0.82 + mcMid.z * 0.80 + mcA.z * 0.78 + mcBRaw.z * hiFade * 0.62, 0.0, 1.0) * microCraterMask;
+    float mcRimBright = clamp(mcCoarse.w * 0.66 + mcMid.w * 0.58 + mcA.w * 0.46 + mcBRaw.w * hiFade * 0.30, 0.0, 1.0) * microCraterMask;
 
-    // 3. V12 频段分离高通脆壁法线 + 三频无限分辨率锐雕
+    // 3. V25 频段分离高通脆壁法线 + 四频无限分辨率非对称锐雕
     vec3 east, north;
     tangentFrame(p, east, north);
     float eps = max(pxSpan, 0.00085);
@@ -1856,60 +2162,66 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
     vec3 lowGrad = (east * (hEc - hWc) + north * (hNc - hSc)) / (2.0 * epsC);
     vec3 hpCraterGrad = fineGrad - lowGrad * 0.84;
 
-    float mEps0 = 0.0014;
-    float mcE0 = microCraterLayer(normalize(p + east * mEps0) + vec3(-3.1, 4.2, -1.5), 48.0).x;
-    float mcN0 = microCraterLayer(normalize(p + north * mEps0) + vec3(-3.1, 4.2, -1.5), 48.0).x;
-    vec2 mcDiff0 = clamp(vec2(mcE0 - mcMid.x, mcN0 - mcMid.x) / mEps0, vec2(-15.0), vec2(15.0));
+    float mEpsC = 0.0028;
+    float mcEC = microCraterLayer(normalize(p + east * mEpsC) + vec3(1.8, -2.5, 3.3), 22.0).x;
+    float mcNC = microCraterLayer(normalize(p + north * mEpsC) + vec3(1.8, -2.5, 3.3), 22.0).x;
+    vec2 mcDiffC = clamp(vec2(mcEC - mcCoarse.x, mcNC - mcCoarse.x) / mEpsC, vec2(-18.0), vec2(18.0));
 
-    float mEps = 0.00082;
-    float mcE = microCraterLayer(normalize(p + east * mEps), 96.0).x;
-    float mcN = microCraterLayer(normalize(p + north * mEps), 96.0).x;
-    vec2 mcDiff = clamp(vec2(mcE - mcA.x, mcN - mcA.x) / mEps, vec2(-16.0), vec2(16.0));
-    float mEps2 = 0.00046;
+    float mEps0 = 0.0014;
+    float mcE0 = microCraterLayer(normalize(p + east * mEps0) + vec3(-3.1, 4.2, -1.5), 50.0).x;
+    float mcN0 = microCraterLayer(normalize(p + north * mEps0) + vec3(-3.1, 4.2, -1.5), 50.0).x;
+    vec2 mcDiff0 = clamp(vec2(mcE0 - mcMid.x, mcN0 - mcMid.x) / mEps0, vec2(-18.0), vec2(18.0));
+
+    float mEps = 0.00068;
+    float mcE = microCraterLayer(normalize(p + east * mEps), 115.0).x;
+    float mcN = microCraterLayer(normalize(p + north * mEps), 115.0).x;
+    vec2 mcDiff = clamp(vec2(mcE - mcA.x, mcN - mcA.x) / mEps, vec2(-18.0), vec2(18.0));
+    float mEps2 = 0.00040;
     vec2 mcDiff2 = vec2(0.0);
     if (hiFade > 0.1) {
-      float mcE2 = microCraterLayer(normalize(p + east * mEps2) + vec3(2.7, -1.9, 4.3), 185.0).x;
-      float mcN2 = microCraterLayer(normalize(p + north * mEps2) + vec3(2.7, -1.9, 4.3), 185.0).x;
-      mcDiff2 = clamp(vec2(mcE2 - mcBRaw.x, mcN2 - mcBRaw.x) / mEps2, vec2(-14.0), vec2(14.0)) * hiFade;
+      float mcE2 = microCraterLayer(normalize(p + east * mEps2) + vec3(2.7, -1.9, 4.3), 230.0).x;
+      float mcN2 = microCraterLayer(normalize(p + north * mEps2) + vec3(2.7, -1.9, 4.3), 230.0).x;
+      mcDiff2 = clamp(vec2(mcE2 - mcBRaw.x, mcN2 - mcBRaw.x) / mEps2, vec2(-16.0), vec2(16.0)) * hiFade;
     }
     float gritE = (n3((p + east * 0.0016) * 230.0) - n3((p - east * 0.0016) * 230.0));
     float gritN = (n3((p + north * 0.0016) * 230.0) - n3((p - north * 0.0016) * 230.0));
-    vec3 microGrad = (east * (mcDiff0.x * 0.064 + mcDiff.x * 0.082 + mcDiff2.x * 0.062) + north * (mcDiff0.y * 0.064 + mcDiff.y * 0.082 + mcDiff2.y * 0.062)) * microCraterMask
-      + (east * gritE + north * gritN) * (1.0 - 0.72 * mareSmooth) * 2.85 * hiFade;
+    vec3 microGrad = (east * (mcDiffC.x * 0.155 + mcDiff0.x * 0.130 + mcDiff.x * 0.105 + mcDiff2.x * 0.072)
+      + north * (mcDiffC.y * 0.155 + mcDiff0.y * 0.130 + mcDiff.y * 0.105 + mcDiff2.y * 0.072)) * microCraterMask
+      + (east * gritE + north * gritN) * (1.0 - 0.72 * mareSmooth) * 3.15 * hiFade;
 
     float mu = dot(p, L);
     float nv = max(0.025, dot(p, V));
-    // 低频盆地山坡白天压平防泥巴；高频环形山脆刃与三频微坑全昼面保持幸运成像叠加般的清脆锐度！
-    float lowRake = mix(0.18, 1.30, 1.0 - smoothstep(0.02, 0.56, max(0.0, mu)));
-    float hpRake  = mix(0.98, 1.66, 1.0 - smoothstep(0.04, 0.80, max(0.0, mu)));
-    float microRake = mix(1.16, 1.92, 1.0 - smoothstep(0.04, 0.88, max(0.0, mu)));
+    // V23 晨昏立体度 × 昼面精致微坑黄金平衡：低太阳角锐利群山真浮雕，高太阳角柔和清透且满布清晰小环山（零黑描边！）
+    float lowRake = mix(0.18, 1.32, 1.0 - smoothstep(0.02, 0.50, max(0.0, mu)));
+    float hpRake  = mix(0.68, 1.56, 1.0 - smoothstep(0.04, 0.72, max(0.0, mu)));
+    float microRake = mix(1.08, 1.72, 1.0 - smoothstep(0.04, 0.82, max(0.0, mu)));
     vec3 totalGrad = lowGrad * lowRake + hpCraterGrad * hpRake + microGrad * microRake;
     float gradLen = length(totalGrad);
-    vec3 clampedGrad = gradLen > 1e-5 ? totalGrad * min(gradLen, 36.0) / gradLen : vec3(0.0);
-    vec3 nDet = normalize(p - clampedGrad * (uHeightScale * 1.72));
+    vec3 clampedGrad = gradLen > 1e-5 ? totalGrad * min(gradLen, 24.0) / gradLen : vec3(0.0);
+    vec3 nDet = normalize(p - clampedGrad * (uHeightScale * 1.44));
 
-    // 4. 16 步精细短起距球面高度场自投影
+    // 4. V23 物理校准太阳仰角自投影（仅晨昏带 mu < 0.48 投出干净立体岩石影，受光昼面严格零黑描边！）
     float castShadow = 1.0;
-    if (mu > -0.05 && mu < 0.66) {
+    if (mu > -0.05 && mu < 0.48) {
       vec3 sunTangRaw = L - p * mu;
       float sunTangLen = length(sunTangRaw);
       if (sunTangLen > 1e-4) {
         vec3 sunTang = sunTangRaw / sunTangLen;
-        float tanElev = max(-0.030, mu) / max(0.04, sunTangLen);
+        float tanElev = max(-0.028, mu) / max(0.04, sunTangLen);
         float jitter = ign(gl_FragCoord.xy);
         float maxOcc = 0.0;
         for (int k = 1; k <= 16; k++) {
           float fk = (float(k) - 0.55 + jitter * 0.55) / 16.0;
-          float s = 0.00050 + 0.030 * fk * fk;
+          float s = 0.00050 + 0.032 * fk * fk;
           vec3 pStep = normalize(p + sunTang * s);
           float hStep = sampleHeight(pStep);
           float rayH = h0 + (tanElev * s + 0.5 * s * s) / max(0.001, uHeightScale);
-          float penumbra = 0.0085 + s * 0.56;
+          float penumbra = 0.011 + s * 0.58 + max(0.0, mu) * 0.058;
           float occ = (hStep - rayH) / penumbra;
           maxOcc = max(maxOcc, occ);
         }
-        float shadowBandFade = 1.0 - smoothstep(0.40, 0.66, mu);
-        castShadow = 1.0 - smoothstep(0.02, 0.85, maxOcc) * shadowBandFade;
+        float shadowBandFade = 1.0 - smoothstep(0.22, 0.48, mu);
+        castShadow = 1.0 - smoothstep(0.04, 0.88, maxOcc) * shadowBandFade;
       }
     }
 
@@ -1979,8 +2291,11 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
     vec3 albedo = mix(highlandCol, transCol, wTrans);
     albedo = mix(albedo, mareCol, wMare);
 
-    // --- 5E. 轻盈锐利高地坑影 + V13 物理半透明弹道喷射物流光学混合（底色透传 × 绝非死白油漆线！）---
-    albedo *= 1.0 - 0.19 * clamp(cavityDark * 1.05 + mcDark * 0.46, 0.0, 1.0) * (1.0 - 0.52 * wMare);
+    // --- 5E. 轻盈锐利高地坑影 + V25 高地正午可见精细中微环山滑坡微亮壁 + 半透明弹道喷射物流 ---
+    albedo *= 1.0 - 0.23 * clamp(cavityDark * 1.02 + mcDark * 0.78, 0.0, 1.0) * (1.0 - 0.56 * wMare);
+    // V25 高地四频微坑滑坡新鲜岩壁细圈（让正午亮面暖金高地满布清晰精致的千百个小环形山轮廓！）
+    vec3 hlRimCol = mix(albedo * 1.30 + vec3(0.068, 0.058, 0.044), vec3(0.80, 0.74, 0.66), 0.36);
+    albedo = mix(albedo, hlRimCol, clamp(mcRimBright * 0.50 * (1.0 - 0.86 * wMare), 0.0, 0.44));
 
     vec3 freshWarm = vec3(0.76, 0.70, 0.63);
     vec3 freshEmerald = vec3(0.58, 0.78, 0.78);
@@ -1990,7 +2305,7 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
     freshColor = mix(freshColor, freshCyan, smoothstep(0.70, 0.92, localTint) * boost);
     freshColor = mix(freshColor, freshPure, smoothstep(0.76, 1.06, fresh));
 
-    float wallMask = clamp(fresh * (0.36 + 0.26 * microMottle), 0.0, 0.76);
+    float wallMask = clamp(fresh * (0.26 + 0.20 * microMottle), 0.0, 0.56);
     albedo = mix(albedo, freshColor, wallMask);
 
     // V16 CPU 烘焙近距羽毯 + 静海宝蓝星云微晕坑 + 雨海独立亮环坑（不再乘粗噪点打糊！）
@@ -2003,16 +2318,18 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
     albedo = mix(albedo, rayDust, rayAlpha);
 
     // =========================================================================
-    // V19 终极微雕：浅浅一层多色薄纱翻土区 × 长短/深浅/样式全不一的多态喷射物流！
+    // V21 核心跃迁：微浅自适应翻土薄层 × 0% 硬归零原色土地天窗 × 后撞穿孔嵌入坑避让！
     // =========================================================================
-    // 1) 哥白尼（对标 3x 特写原图）：低亮度多色薄纱翻土区（暖灰褐 × 烟熏钢蓝 × 橄榄灰 × 未覆暗缝）+ 长短深浅样式不一的外延拉丝！
+    // 后撞独立坑与暗晕穿孔坑天然穿透 GPU 浅色薄纱膜，露出清晰干脆的独立圆碗与原色深暗底土！
+    float craterPunchGuard = 1.0 - smoothstep(0.18, 0.54, cavityDark * 1.15);
+
+    // 1) 哥白尼（3x 特写标杆）：只比当地暗海稍微浅一层 + 0% 硬归零原色暗土天窗 + 清晰独立穿孔坑 + 多态长短深浅拉丝！
     vec3 copCenter = vec3(-0.33682, 0.17365, 0.92542);
     vec3 copPlume = evalPolarFilaments(
       p, copCenter,
-      0.58, 0.075, 5.4, 15.0, 38.0, 2.3,
+      0.58, 0.072, 5.4, 15.0, 38.0, 2.3,
       normalize(vec2(0.66, -0.75)), 0.72, 0.98, 0.34
     );
-    // 浅浅一层的多色斑驳翻土薄纱（绝不再把暗海刷成惨白水泥，而是透出底色、内部混有暖褐/冷蓝/橄榄灰与暗斑！）
     float copApron = 0.0;
     float copHueDir = 0.5;
     float copCos = dot(p, copCenter);
@@ -2024,84 +2341,87 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
       float cTL = length(cTang);
       vec2 cDir = cTL > 1e-5 ? vec2(dot(cTang, cE), dot(cTang, cN)) / cTL : vec2(1.0, 0.0);
       float lobe = 0.66 + 0.38 * n3(vec3(cDir * 3.2, 4.7)) + 0.24 * n3(vec3(cDir * 7.8, 9.1));
-      float rNorm = copR / max(0.06, 0.25 * lobe);
+      float rNorm = copR / max(0.06, 0.26 * lobe);
       if (rNorm < 1.0) {
-        // 内部留出真实斑驳微暗空洞，像薄薄撒上去的一层风化翻土烟尘！
-        float veilPatch = smoothstep(0.22, 0.88, fineSpot * 0.48 + midColorPatch * 0.32 + microMottle * 0.20);
-        copApron = pow(1.0 - smoothstep(0.12, 1.0, rNorm), 1.55) * (0.28 + 0.72 * veilPatch);
-        // 方位与局部微斑混色：东北/东偏暖沙褐灰，正北/西北偏淡烟灰，南/西南偏幽冷钢蓝！
+        // 硬归零原色土地天窗：低于 winThresh 严格归零（0.0），在翻土大片区里自然镂空出大片完全原色的深暗月海！
+        float winThresh = mix(0.28, 0.62, rNorm);
+        float winField = n3(p * 26.0 + vec3(4.1, -2.7, 7.3)) * 0.56 + fineSpot * 0.30 + microMottle * 0.14;
+        float hardWindow = smoothstep(winThresh, winThresh + 0.22, winField);
+        copApron = pow(1.0 - smoothstep(0.10, 1.0, rNorm), 1.40) * hardWindow;
         copHueDir = clamp(0.48 + 0.38 * (-cDir.y * 0.78 - cDir.x * 0.35) + (fineHueSpot - 0.5) * 0.48, 0.0, 1.0);
       }
     }
-    vec3 copWarmTan   = vec3(0.328, 0.276, 0.232); // 东北侧混合的浅暖灰褐（提至清晰可读黄金薄纱水位！）
-    vec3 copOliveGrey = vec3(0.280, 0.284, 0.268); // 中间过渡的暗橄榄烟灰
-    vec3 copCoolSlate = vec3(0.242, 0.304, 0.392); // 南/西南侧混合的幽淡烟熏钢蓝
-    vec3 copVeilCol = mix(copWarmTan, copOliveGrey, smoothstep(0.18, 0.56, copHueDir));
-    copVeilCol = mix(copVeilCol, copCoolSlate, smoothstep(0.52, 0.90, copHueDir) * (0.25 + 0.75 * boost));
-    // 黄金半透明薄纱：一眼看出比周围暗棕月海浅出浅浅一层，且内部暖褐/烟灰/钢蓝混色与乱石阴影纤毫毕现！
-    vec3 copBlendedVeil = mix(albedo * 1.50 + vec3(0.048, 0.052, 0.058), copVeilCol, 0.62);
-    albedo = mix(albedo, copBlendedVeil, clamp(copApron * mix(0.22, 0.54, wMare), 0.0, 0.56));
+    // 严格遵守“只比当地环境稍微浅色一点 + 内部混有其他颜色”：以当地原生底色 albedo 温和抬亮 + 多色微偏！
+    vec3 copLocalLift = albedo * vec3(1.28, 1.29, 1.32) + vec3(0.036, 0.038, 0.042);
+    vec3 copWarmTan   = vec3(0.275, 0.232, 0.196);
+    vec3 copOliveGrey = vec3(0.238, 0.240, 0.226);
+    vec3 copCoolSlate = vec3(0.206, 0.258, 0.332);
+    vec3 copHueTint = mix(copWarmTan, copOliveGrey, smoothstep(0.18, 0.56, copHueDir));
+    copHueTint = mix(copHueTint, copCoolSlate, smoothstep(0.52, 0.90, copHueDir) * (0.25 + 0.75 * boost));
+    vec3 copBlendedVeil = mix(copLocalLift, copHueTint, 0.42);
+    albedo = mix(albedo, copBlendedVeil, clamp(copApron * craterPunchGuard * mix(0.22, 0.52, wMare), 0.0, 0.54));
 
-    // 哥白尼外延多态拉丝（黄金可见度：宽柔烟羽 + 细弯丝 + 斑驳尘簇，长短深浅冷暖全不一！）
-    float copMask = clamp(copPlume.x * 0.24 + copPlume.y * 0.80, 0.0, 0.78);
-    vec3 copRayWarm = vec3(0.50, 0.44, 0.38);
-    vec3 copRayCool = vec3(0.42, 0.52, 0.64);
+    // 哥白尼外延多态拉丝（同样受原色天窗镂空与穿孔独立坑避让！）
+    float copMask = clamp((copPlume.x * 0.20 + copPlume.y * 0.78) * craterPunchGuard, 0.0, 0.76);
+    vec3 copRayWarm = vec3(0.46, 0.41, 0.36);
+    vec3 copRayCool = vec3(0.40, 0.49, 0.60);
     vec3 copRayHue = mix(copRayWarm, copRayCool, smoothstep(0.24, 0.82, copPlume.z) * (0.25 + 0.75 * boost));
-    vec3 copTint = mix(vec3(0.72, 0.70, 0.68), mix(albedo * 1.56 + vec3(0.065, 0.075, 0.092), copRayHue, 0.58), wMare);
-    albedo = mix(albedo, copTint, copMask * mix(0.36, 0.74, wMare));
+    vec3 copTint = mix(vec3(0.70, 0.68, 0.66), mix(albedo * 1.48 + vec3(0.055, 0.064, 0.078), copRayHue, 0.54), wMare);
+    albedo = mix(albedo, copTint, copMask * mix(0.34, 0.72, wMare));
 
-    // 2) 东南 4 点钟超级星芒（右下 3 枚红箭头）：璀璨毛糙雪白星核 + 多态长短深浅银白纤丝！
+    // 2) 东南 4 点钟超级星芒：亮毯内部镂空原色暖金天窗并强化璀璨核芒（与全盘原图右下 4 点钟 1:1 呼应！）
     vec3 sePlume = evalPolarFilaments(
       p, vec3(0.68917, -0.42262, 0.58860),
-      0.86, 0.072, 5.0, 14.0, 38.0, 7.1,
+      0.88, 0.088, 5.0, 14.0, 38.0, 7.1,
       normalize(vec2(0.94, -0.34)), 0.74, 0.98, 0.28
     );
-    float seSilk = clamp(sePlume.x * 0.84 + sePlume.y * 0.90, 0.0, 0.95);
-    vec3 seCol = mix(vec3(0.91, 0.88, 0.83), vec3(0.97, 0.97, 0.96), smoothstep(0.26, 0.74, sePlume.x + sePlume.y * 0.65));
-    albedo = mix(albedo, seCol, seSilk * mix(0.82, 0.36, wMare));
+    float seSilk = clamp((sePlume.x * 0.94 + sePlume.y * 0.92) * (0.28 + 0.72 * craterPunchGuard), 0.0, 0.96);
+    vec3 seCol = mix(vec3(0.92, 0.89, 0.84), vec3(0.98, 0.98, 0.97), smoothstep(0.22, 0.70, sePlume.x + sePlume.y * 0.65));
+    albedo = mix(albedo, seCol, seSilk * mix(0.84, 0.38, wMare));
 
-    // 3) 普罗克洛斯三翼蝴蝶羽流（右上危海左下角 2 枚红箭头）：向危海 115° 彻底净空，向西北/正西甩出多态细丝彗尾！
+    // 3) 普罗克洛斯三翼蝴蝶羽流（避让穿孔嵌入坑与原色微窗！）
     vec3 proPlume = evalPolarFilaments(
       p, vec3(0.70038, 0.27731, 0.65770),
       0.38, 0.036, 4.4, 15.0, 40.0, 6.4,
       normalize(vec2(0.84, 0.54)), 0.18, 0.74, 0.22
     );
-    float proSilk = clamp(proPlume.x * 0.82 + proPlume.y * 0.90, 0.0, 0.90);
+    float proSilk = clamp((proPlume.x * 0.82 + proPlume.y * 0.90) * (0.26 + 0.74 * craterPunchGuard), 0.0, 0.90);
     vec3 proCol = mix(vec3(0.86, 0.88, 0.92), vec3(0.96, 0.96, 0.94), smoothstep(0.24, 0.72, proPlume.x + proPlume.y * 0.55));
-    albedo = mix(albedo, proCol, proSilk * mix(0.80, 0.48, wMare));
+    albedo = mix(albedo, proCol, proSilk * mix(0.78, 0.46, wMare));
 
-    // 4) 澄海贝塞尔极细冷蓝光丝（中上澄海内红箭头）：1.6px 极细核心 + 柔和羽翼，优雅透明斜穿深巧克力澄海！
+    // 4) 澄海贝塞尔极细冷蓝光丝（中上澄海内红箭头）：柔和透明、微微断续斜穿深巧克力澄海！
     float besselSilk = evalArcSilkRay(
       p,
       vec3(0.26778, 0.28067, 0.92170),
       vec3(0.23349, 0.64546, 0.72723),
-      0.0020, 0.0028, 4.2
-    );
-    vec3 besselCol = mix(albedo * 1.44 + vec3(0.07, 0.10, 0.14), vec3(0.62, 0.72, 0.84), 0.42);
-    albedo = mix(albedo, besselCol, clamp(besselSilk * 0.29, 0.0, 0.34));
+      0.0024, 0.0034, 4.2
+    ) * (0.58 + 0.42 * fineSpot);
+    vec3 besselCol = mix(albedo * 1.38 + vec3(0.06, 0.09, 0.13), vec3(0.58, 0.68, 0.80), 0.36);
+    albedo = mix(albedo, besselCol, clamp(besselSilk * 0.21, 0.0, 0.25));
 
-    // 5) 酒海南侧斜穿暖金高地的平行双细亮丝（右下偏左独立红箭头，第谷东北射流 + 伴生丝！）
+    // 5) 酒海南侧柔淡断续斜尘丝（彻底去除生硬直尺双白杠，化作柔和半透明斑驳第谷东北微尘带！）
+    float tychoDustBreak = smoothstep(0.20, 0.84, n3(p * 34.0 + vec3(3.1, -5.2, 7.4))) * (0.48 + 0.52 * fineSpot);
     float tychoRayA = evalArcSilkRay(
       p,
       vec3(0.188, -0.629, 0.754),
       vec3(0.628, -0.342, 0.699),
-      0.0024, 0.0055, 9.1
+      0.0038, 0.0115, 9.1
     );
     float tychoRayB = evalArcSilkRay(
       p,
       vec3(0.242, -0.642, 0.727),
       vec3(0.665, -0.390, 0.637),
-      0.0020, 0.0048, 13.7
+      0.0032, 0.0098, 13.7
     );
-    float tychoSilk = clamp(tychoRayA * 0.70 + tychoRayB * 0.56, 0.0, 0.82);
-    albedo = mix(albedo, vec3(0.94, 0.92, 0.88), tychoSilk * mix(0.76, 0.38, wMare));
+    float tychoSilk = clamp((tychoRayA * 0.42 + tychoRayB * 0.32) * tychoDustBreak, 0.0, 0.44);
+    albedo = mix(albedo, vec3(0.90, 0.87, 0.82), tychoSilk * mix(0.46, 0.22, wMare));
 
-    // GPU 程序化自然星点微晕小坑（克制晶莹星点点缀暗海与高地，不杂乱不过白！）
-    vec3 gpuStarCol = mix(vec3(0.80, 0.78, 0.76), mix(vec3(0.56, 0.78, 0.82), vec3(0.58, 0.76, 0.92), smoothstep(0.5, 0.9, fineHueSpot)), boost * clamp(mcCyan / max(mcStarBright, 0.01), 0.0, 1.0));
-    albedo = mix(albedo, gpuStarCol, clamp(mcStarBright * 0.48, 0.0, 0.60));
+    // GPU 程序化极细针尖微坑星点（零模糊白豆！）
+    vec3 gpuStarCol = mix(vec3(0.82, 0.80, 0.77), mix(vec3(0.56, 0.78, 0.82), vec3(0.58, 0.76, 0.92), smoothstep(0.5, 0.9, fineHueSpot)), boost * smoothstep(0.42, 0.82, localTint));
+    albedo = mix(albedo, gpuStarCol, clamp(mcStarBright * 0.38, 0.0, 0.48));
 
-    float gpuPinpoint = smoothstep(0.895, 0.968, n3(p * 215.0 + vec3(1.7, 8.2, 3.4))) * hiFade * mix(0.36, 0.12, wMare);
-    float pin = clamp(pinpointBright * 0.66 + gpuPinpoint, 0.0, 0.78);
+    float gpuPinpoint = smoothstep(0.918, 0.976, n3(p * 245.0 + vec3(1.7, 8.2, 3.4))) * hiFade * mix(0.32, 0.10, wMare);
+    float pin = clamp(pinpointBright * 0.52 + gpuPinpoint, 0.0, 0.66);
     vec3 pinCol = mix(vec3(0.84, 0.82, 0.79), vec3(0.68, 0.86, 0.96), smoothstep(0.54, 0.86, localTint) * boost);
     albedo = mix(albedo, pinCol, pin);
 
@@ -2180,13 +2500,13 @@ export function makePhotorealMoonGlobe(THREE, radius, options = {}) {
   group.name = options.name || 'sol-moon-photoreal-group';
 
   const { mesh, uniforms } = createPhotorealSolidGlobe(THREE, radius, {
-    preset: 'sol-moon-lro-mineral-v20',
-    seed: options.seed ?? 0x4c554e5a,
+    preset: 'sol-moon-lro-mineral-v25',
+    seed: options.seed ?? 0x4c554e5f,
     width: options.width ?? 2048,
     height: options.height ?? 1024,
     mineralBoost: options.mineralBoost ?? 1.0,
     earthshine: options.earthshine ?? 0.088,
-    heightScale: options.heightScale ?? 0.0046,
+    heightScale: options.heightScale ?? 0.0049,
     starTint: options.starTint || '#fffbf2',
     name: 'sol-moon-photoreal-mesh',
   });
