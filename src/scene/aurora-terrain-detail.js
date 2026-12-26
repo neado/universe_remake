@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { inEstate } from './earth-estate.js';
 
 const TAU = Math.PI * 2;
 const ORIGIN = new THREE.Object3D();
@@ -60,6 +61,7 @@ function fillChunk(pool, tier, cx, cz, seed, biome, terrainHeight, playerX, play
   const rng = randomFor(`${seed}:${biome?.name ?? 'unknown'}:${tier.name}:${cx}:${cz}`);
   const density = low ? tier.lowDensity : tier.density;
   const rockCount = Math.round(tier.rocks * density);
+  const alpine=biome?.name==='earth-alpine';
   const supportsPlants = ['crystal-blades', 'obsidian-spires'].includes(biome?.floraStyle)
     || (!biome?.airless && ['lush', 'xeno', 'martian-canyon'].includes(biome?.floraStyle));
   const plantCount = Math.round(tier.plants * density * (supportsPlants ? 1 : 0));
@@ -79,6 +81,7 @@ function fillChunk(pool, tier, cx, cz, seed, biome, terrainHeight, playerX, play
     const target = (ri < rockCount && (pi >= plantCount || rng() < 0.68)) ? 'rock' : 'plant';
     const clearance = target === 'rock' ? rockScale * 1.25 : plantScale * 0.28;
     const variation = randomFor(Math.floor(rng() * 0x7fffffff));
+    if (alpine && (target!=='rock' || Math.hypot(x,z)<71 || inEstate(x,z))) continue;
     if (!visible || !clearOfLandmarks(x, z, clearance)) continue;
 
     const ground = terrainHeight(x, z, seed);
@@ -87,7 +90,7 @@ function fillChunk(pool, tier, cx, cz, seed, biome, terrainHeight, playerX, play
       const sx = rockScale * (0.75 + variation() * 0.8);
       const sy = rockScale * (0.34 + variation() * 0.48);
       const sz = rockScale * (0.65 + variation() * 0.7);
-      ORIGIN.position.set(x, ground + sy * 0.53, z);
+      ORIGIN.position.set(x, ground + sy * (alpine || biome?.name==='luna-maria' ? .08 : .53), z);
       ORIGIN.rotation.set((variation() - 0.5) * 0.28, yaw, (variation() - 0.5) * 0.28);
       ORIGIN.scale.set(sx, sy, sz);
       ORIGIN.updateMatrix();

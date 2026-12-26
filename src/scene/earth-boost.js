@@ -76,9 +76,9 @@ export function createBoostView(group) {
         vec3 col=mix(source,smear*.10,.84*edge);
         vec2 curved=dir+.26*sweep*radius*radius;
         float angle=atan(curved.y,curved.x)*.159154943+.5;
-        float lines=rays(angle,radius,167.,.0)+.74*rays(angle,radius,89.,13.4);
+        float lines=rays(angle,radius,107.,.0)+.54*rays(angle,radius,53.,13.4);
         float glow=.5+.5*sin(32.*angle+1.5*travel+sin(59.*angle));
-        float streak=lines*(.78*speed+.46*surge+.51*ground+.35*bend);
+        float streak=lines*(.51*speed+.56*surge+.24*ground+.19*bend)*smoothstep(.54,.99,side);
         vec3 rim=mix(vec3(.12,.54,.94),tint,.70);
         col*=1.-.17*edge*speed;
         col+=rim*edge*(.032+.055*glow)*speed;

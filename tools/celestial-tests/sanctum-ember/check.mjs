@@ -23,6 +23,21 @@ test('scope-specific lens works for normal perspective and restores exact baseli
   assert.ok(setEmberLens(c,.93,'global'));assert.ok(c.projectionMatrix.equals(before));
   assert.ok(!setEmberLens(c,.93,'nonesuch'));
 });
+test('system lighting follows the current orbit on both the ground and the dust, per globe',()=>{
+  const globe=createEmberGlobe(THREE,2);
+  const other=createEmberGlobe(THREE,50);
+  const light=mesh=>mesh.material.uniforms.uLight.value;
+  const dust=globe.userData.emberDust;
+  const initial=light(other).clone();
+  assert.ok(light(dust).equals(light(globe)));
+  // The system view updates the primary directly, without calling setEmberView.
+  for(const position of [new THREE.Vector3(10,2,-31),new THREE.Vector3(-27,-1,4)]){
+    light(globe).copy(position).negate();
+    assert.ok(light(dust).equals(light(globe)));
+    assert.ok(light(other).equals(initial));
+    assert.ok(light(other.userData.emberDust).equals(initial));
+  }
+});
 test('effective native sunrise snaps back and diagnostic views really use opposite rays',()=>{
   const g=createEmberGlobe(THREE,50);
   const native=g.material.uniforms.uLight.value.set(-.614,.458,.68).normalize().clone();
@@ -39,6 +54,7 @@ test('effective native sunrise snaps back and diagnostic views really use opposi
   assert.ok(setEmberView(g,'canyon','reflectance'));assert.equal(g.material.uniforms.uEmberLightMode.value,3);
   assert.ok(setEmberView(g,'canyon','natural'));
   assert.ok(g.material.uniforms.uLight.value.equals(native));assert.ok(g.userData.emberDust.visible);
+  assert.ok(g.userData.emberDust.material.uniforms.uLight.value.equals(native));
 });
 test('site normals actually center the registered longitude/latitude on the face',()=>{
   const g=createEmberGlobe(THREE,50);

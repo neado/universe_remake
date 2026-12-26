@@ -1,0 +1,124 @@
+/* The readings stay on the left horizon and commands at the right edge.
+   Only buttons intercept pointer input. */
+#app.approaching #expedition-strip.in-transit {
+  --signal:#80ffeb;
+  --inset:max(22px,2.25vw);
+  position:absolute; inset:auto 0 0; transform:none; width:100%; max-width:none;
+  box-sizing:border-box; pointer-events:none; z-index:16;
+  display:flex; flex-direction:row; justify-content:flex-end; align-items:flex-end;
+  gap:12px; padding:44px max(var(--inset),env(safe-area-inset-right)) max(23px,env(safe-area-inset-bottom)) max(var(--inset),env(safe-area-inset-left));
+  color:#fff; background:linear-gradient(0deg,#020910d6,#050f1c6b 62%,transparent);
+}
+#app.approaching #expedition-strip.in-transit.holding { --signal:#ffc783; }
+#app.approaching #expedition-strip.in-transit.terrain-warning { --signal:#ff9e72; }
+#app.approaching #expedition-approach:not([hidden]) { display:contents; }
+#app.approaching #route-console {
+  display:flex; align-items:center; gap:8px; order:-1; margin-right:auto;
+  text-shadow:0 1px 5px #000a; font-variant-numeric:tabular-nums;
+}
+.flight-dial {
+  display:flex; align-items:center; justify-content:center; flex-direction:column;
+  position:relative; width:clamp(88px,8.25vw,124px); aspect-ratio:112/92; padding-top:9px;
+  font:500 11px/1.1 "Segoe UI",system-ui,sans-serif; box-sizing:border-box;
+}
+.flight-dial svg {
+  position:absolute; inset:0; fill:none; width:100%; height:100%;
+  stroke:#f3f8ff66; stroke-width:2; stroke-linecap:round; filter:drop-shadow(0 1px 3px #020a1480);
+}
+.flight-dial svg path:first-child { stroke-dasharray:.1 1.9; }
+.flight-dial svg path+path { stroke:var(--signal); stroke-width:2.7; stroke-dasharray:var(--arc,0) 101; }
+#speed-dial svg path+path { stroke:white; }
+.flight-dial span { font-size:11px; color:#e9f3ff; letter-spacing:2px; text-indent:2px; }
+.flight-dial strong { font-weight:600; font-size:clamp(22px,2.12vw,31px); letter-spacing:-.04em; margin:3px 0 1px; }
+.flight-dial small { font-size:12px; line-height:1; color:#dbe6f1; }
+#app.approaching .route-caption {
+  width:clamp(155px,14vw,220px); margin:4px 0 0 15px; line-height:1.4;
+}
+.route-caption>div { display:flex; align-items:center; gap:8px; color:var(--signal); font-size:11px; font-weight:600; letter-spacing:.14em; }
+.route-caption i { width:6px; height:6px; border-radius:50%; background:currentColor; box-shadow:0 0 7px currentColor; }
+.route-caption b { display:block; font-size:14px; font-weight:550; margin-top:5px; overflow-wrap:anywhere; }
+.terrain-warning .route-caption b { color:var(--signal); }
+#app.approaching #route-gauge {
+  appearance:none; display:block; margin:10px 0 0; border-radius:2px; border:0; overflow:hidden;
+  width:100%; height:2px; background:#eefaff44; color:var(--signal);
+}
+#route-gauge::-webkit-progress-bar {background:transparent;}
+#route-gauge::-webkit-progress-value {background:var(--signal);}
+#route-gauge::-moz-progress-bar {background:var(--signal);}
+#app.approaching #route-commands, #app.approaching #earth-helm-touch:not([hidden]) {
+  gap:5px; align-items:center; justify-content:flex-end;
+}
+#app.approaching #route-commands { display:flex; }
+#app.approaching #expedition-strip.in-transit button {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  pointer-events:auto; height:44px; min-width:64px; padding:0 14px;
+  border:1px solid #e3f2ff40; border-radius:7px; background:#07121ed6;
+  font:550 13px/1.15 system-ui,sans-serif; color:#f5f9ff;
+  box-shadow:0 2px 6px #0002; touch-action:manipulation;
+}
+#app.approaching #expedition-strip.in-transit button svg {
+  flex:none; width:17px; height:17px; stroke:currentColor; fill:none;
+  stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round;
+}
+#route-hold .pause { stroke-width:3; }
+#expedition-strip:not(.holding) .resume, #expedition-strip.holding .pause,
+#app.earth-manual-flight .reverse, #app:not(.earth-manual-flight) #route-reverse .sun { display:none; }
+.ascending #route-skip svg { transform:rotate(180deg); }
+#app.approaching #expedition-strip.in-transit #route-skip:not(:disabled) {
+  background:#f0f7fb; color:#081320; border-color:#fff;
+}
+#app.approaching #expedition-strip.in-transit #expedition-earth-helm {
+  color:var(--signal); border-color:#a2f8ec61; background:#09282ee3;
+}
+#app.approaching #expedition-strip.in-transit button:disabled { opacity:.57; }
+#app.approaching #expedition-strip.in-transit button:not(:disabled):is(:hover,:focus-visible) {
+  border-color:var(--signal); box-shadow:0 0 0 2px #88f7ff33; filter:brightness(1.18);
+}
+#app.approaching #expedition-strip.in-transit button:not(:disabled):active { transform:translateY(1px); filter:brightness(.84); }
+#app.earth-manual-flight #earth-helm-touch:not([hidden]) {
+  position:absolute; bottom:calc(49px + max(23px,env(safe-area-inset-bottom))); right:var(--inset);
+}
+#app.earth-manual-flight #expedition-strip.in-transit #earth-helm-touch button { touch-action:none; padding:0 11px; }
+#app.earth-manual-flight #expedition-strip.in-transit #earth-helm-touch [data-touch=boost] { color:var(--signal); border-color:#8efff066; }
+#app.earth-manual-flight #expedition-strip.in-transit #earth-helm-touch [data-touch=boost]:active {
+  color:#001c1e; background:var(--signal);
+}
+@media (max-width:955px) {
+  #app.approaching #expedition-strip.in-transit { --inset:13px; gap:6px; }
+  #app.approaching #expedition-strip.in-transit button { padding:0 10px; font-size:12px; gap:4px; }
+  #app.approaching .route-caption { margin-left:5px; width:136px; }
+  .route-caption b { font-size:12px; }
+  #app.approaching #route-console { gap:2px; }
+}
+@media (max-width:780px) {
+  #app.approaching #expedition-strip.in-transit {
+    --inset:10px; padding-top:25px; padding-bottom:max(10px,env(safe-area-inset-bottom));
+    flex-wrap:wrap; justify-content:center; row-gap:7px;
+  }
+  #app.approaching #route-console { width:100%; justify-content:center; }
+  .flight-dial { width:82px; }
+  #app.approaching #expedition-strip.in-transit button { min-width:54px; padding-inline:8px; }
+  #app.approaching #expedition-strip.in-transit #expedition-earth-helm { padding-inline:7px; }
+  #app.earth-manual-flight #earth-helm-touch:not([hidden]) { position:static; margin:0; }
+  #app.earth-manual-flight #expedition-strip.in-transit #earth-helm-touch button { padding-inline:8px; }
+  #app.approaching .route-caption { width:min(40vw,148px); margin-left:9px; }
+  #app.approaching #route-gauge { margin-top:6px; }
+}
+@media (max-width:410px) {
+  #app.approaching #expedition-strip.in-transit button { font-size:12px; padding-inline:7px; }
+  #app.approaching:not(.earth-manual-flight) #expedition-strip.in-transit #route-commands button svg { display:none; }
+}
+@media (max-height:520px) and (min-width:540px) {
+  #app.approaching #expedition-strip.in-transit { flex-wrap:nowrap; padding-bottom:max(8px,env(safe-area-inset-bottom)); gap:5px; }
+  #app.approaching #route-console { width:auto; }
+  #app.approaching .route-caption { width:112px; margin-left:3px; }
+  #app.approaching #expedition-strip.in-transit button { min-width:41px; height:38px; padding:0 6px; }
+  #app.approaching #expedition-strip.in-transit #route-commands svg { display:none; }
+  #app.earth-manual-flight #earth-helm-touch:not([hidden]) { position:absolute; bottom:51px; }
+  .flight-dial { width:72px; }
+  .flight-dial strong { font-size:19px; }
+  .flight-dial span,.flight-dial small { font-size:10px; }
+}
+@media (max-width:599px) and (max-height:520px) {
+  #app.approaching #route-console .route-caption { max-width:94px; }
+}

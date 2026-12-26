@@ -12,7 +12,7 @@ export function createEarthFreeFlight({height=0,x=0,z=7,yaw=0,pitch=0,seconds=0}
   return {height:clamp(height,0,EARTH_FREE_MAX_HEIGHT),x:clamp(x,-EARTH_FREE_MAX_OFFSET,EARTH_FREE_MAX_OFFSET),
     z:clamp(z,-EARTH_FREE_MAX_OFFSET,EARTH_FREE_MAX_OFFSET),yaw,pitch,time:seconds,
     vx:0,vy:0,vz:0,bank:0,brake:0,braking:false,held:false,turnRate:0,thrust:0,boost:0,cruise:0,
-    boostLaunch:false,boostPressed:false};
+    turnLoad:0,energySpeed:0,boostLaunch:false,boostPressed:false};
 }
 
 // Yaw zero points toward -Z. Without forward thrust the skiff hovers and
@@ -34,7 +34,8 @@ export function stepEarthFreeFlight(state, dt, {forward=0,strafe=0,climb=0,boost
   const steer=clamp(turn,-1,1);
   state.held=Boolean(hold);
   if (hold) {
-    state.vx=state.vy=state.vz=state.bank=state.turnRate=state.thrust=state.boost=state.cruise=0;
+    state.energySpeed=0;
+    state.vx=state.vy=state.vz=state.bank=state.turnRate=state.turnLoad=state.thrust=state.boost=state.cruise=0;
     state.yaw+=look+turn*tuning.turn*dt;
     state.pitch=clamp(state.pitch+tilt+elevator*dt,-1.35,1.35);
     state.brake=1;
@@ -55,9 +56,14 @@ export function stepEarthFreeFlight(state, dt, {forward=0,strafe=0,climb=0,boost
     const bankLimit=(1.12+.085*state.boost)*smooth(agl/13)*flying;
     const bankTarget=bankLimit*clamp(steer+look/Math.max(.01,dt)*.65,-1,1)
       -.22*s*(1-flying);
-    state.bank+=(bankTarget-state.bank)*(1-Math.exp(-h*(6.9+2.4*state.boost)));
+    // Roll through level promptly on reversal, then ease into the new bank.
+    // Leave the hover and orbital thrusters on their original response.
+    const rollResponse=state.bank*bankTarget<0 ? 13.5 : Math.abs(bankTarget)<Math.abs(state.bank) ? 10.5 : 8.2;
+    const rollRate=6.9+2.4*state.boost+flying*(rollResponse-6.9);
+    state.bank+=(bankTarget-state.bank)*(1-Math.exp(-h*rollRate));
     const rate=(.92+.055*state.boost)*Math.sin(state.bank)*flying*tuning.turn;
-    state.turnRate+=(rate-state.turnRate)*(1-Math.exp(-h*(8+3*state.boost)));
+    const rateResponse=8+3*state.boost+flying*(state.turnRate*rate<0?8:3);
+    state.turnRate+=(rate-state.turnRate)*(1-Math.exp(-h*rateResponse));
     state.yaw+=look/count+h*(state.turnRate+turn*tuning.turn*(1-flying));
     state.pitch=clamp(state.pitch+tilt/count+h*clamp(elevator+flying*c,-1,1)
       *(.98-.29*state.boost),-1.35,1.35);
@@ -68,8 +74,24 @@ export function stepEarthFreeFlight(state, dt, {forward=0,strafe=0,climb=0,boost
     const slide=s*(flying?.48:1);
     const norm=Math.max(1,Math.hypot(f,slide));
     const sin=Math.sin(state.yaw), cos=Math.cos(state.yaw);
-    const speed=(162+65*smooth(state.height/3500)+184*state.boost)*state.thrust*tuning.speed;
+    // Load builds under sustained steering. Isolate drag from engine spool
+    // so feathering a turn never chops the exhaust or the commanded thrust.
+    const load=smooth((Math.abs(state.turnRate)/tuning.turn-.20)/.68)*flying;
+    state.turnLoad+=(load-state.turnLoad)*(1-Math.exp(-h*(load>state.turnLoad?3.5:5.2)));
+    const drag=state.turnLoad*(.105-.036*state.boost);
     const pitch=state.pitch*atmosphere;
+    // Preserve a little of the speed gained in a dive through the pull-out.
+    // Only exchange energy on a commanded climb/dive that is actually moving
+    // vertically. A ridge assist or powered hover must not bank free speed.
+    const verticalSpeed=state.pullUp?0:Math.sign(pitch)*Math.max(0,Math.sign(pitch)*state.vy);
+    const baseSpeed=(162+65*smooth(state.height/3500)+184*state.boost)*state.thrust*tuning.speed;
+    const gradient=clamp(verticalSpeed/Math.max(60,baseSpeed),-.85,.85);
+    const active=flying*state.thrust;
+    const exchange=-gradient*(gradient<0?56:65)*active*tuning.speed;
+    const settle=state.braking || !flying ? 6.5 : Math.abs(exchange)>.2 ? 1.45 : .90;
+    const energy=state.energySpeed??0;
+    state.energySpeed=energy+(exchange-energy)*(1-Math.exp(-h*settle));
+    const speed=(baseSpeed+state.energySpeed*active)*(1-drag);
     const along=f*horizontal*tuning.speed*(1-flying)/norm+speed*Math.cos(pitch)*flying;
     const side=slide*horizontal*tuning.strafe/norm;
     const tx=-sin*along+side*cos, tz=-cos*along-side*sin;

@@ -410,6 +410,32 @@ run('a cold departure preserves every ship ring and stops submitting background 
   materials.dispose();
 });
 
+run('selected world gets the next compile slot within the existing budget', () => {
+  const scene = new THREE.Scene();
+  const planets = ['inner','middle','outer'].map(id => {
+    const model = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial());
+    scene.add(model);
+    return {model, body:{id, classification:'轨道都市行星', planetType:'ecumenopolis'}};
+  });
+  const submissions = [];
+  const renderer = {
+    extensions: {has:() => true}, getRenderTarget:() => null, setRenderTarget() {},
+    compile(object) { if (object !== scene) submissions.push(object.material); },
+    properties: {get:() => ({currentProgram:{isReady:() => true}})},
+  };
+  const queue = prepareSolarMaterials(scene,{planets},renderer);
+  const selected = planets[2].model.material;
+  queue.begin(null,null);
+  assert.equal(planets[2].model.material.defines.ROUTE_WORLD,1);
+  queue.end();
+  queue.warm(null,null,{focusId:'outer',departing:true});
+  assert.equal(submissions.length,0);
+  queue.warm(null,null,{focusId:'outer'});
+  assert.deepEqual(submissions,[selected,planets[0].model.material]);
+  assert.equal(queue.remaining,1);
+  queue.dispose();
+});
+
 run('scene transition retains linking materials and releases them after completion or shutdown', () => {
   const atlas = Object.create(AtlasScene.prototype);
   let ready = false, disposed = 0;

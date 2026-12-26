@@ -46,6 +46,10 @@ export function createHud() {
         <button data-lc="sound" title="声音" aria-label="声音"></button>
         <button data-lc="hide" title="净景模式 (H)" aria-label="净景模式">${icon('hide')}</button>
         <button data-lc="album" title="航行相册">${icon('album')}<span>航行相册</span><b></b></button>
+        <a class="lc-port" href="./explore/atlas-explore.html?system=imperial-core&amp;approach=homeport-ring" title="驾驶星舰抵达生态巨环，进入天穹俯冲">母港巨环</a>
+        <a class="lc-depart" href="./explore/atlas-explore.html?roam=imp-gas" title="跃迁至奥林匹斯星环，自由驾驶或进入地表远征">深空探索</a>
+        <a class="lc-gallery" href="./gallery/index.html" title="免进主引擎秒开浏览全部 3D 模型、专属天体、飞行剧照与星舰眼视光">万象展厅</a>
+        <button data-lc="earth" title="从地球全景进入大气层，途中可接管飞船">地球飞行</button>
         <button data-lc="map">${icon('atlas')}<span></span></button>
       </div>
     </header>

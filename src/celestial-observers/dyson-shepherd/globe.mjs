@@ -1,4 +1,5 @@
 import { INNER,OUTER,OBLATE,TAU_MAX,VIEWS,DEFAULT_SETTINGS,solarVector,normalizeSettings,opticalDepth,clamp,smooth } from './model.mjs';
+import { ARTISAN_DETAIL_GLSL } from '../../scene/celestial-primitives.js';
 
 const TAU_SIZE=1024,CW=1024,CH=512;
 const TAU_DATA=new Uint8Array(TAU_SIZE*4);
@@ -74,25 +75,39 @@ float tau(float r){
 }`;
 const SURFACE=`
 ${TAU}
+${ARTISAN_DETAIL_GLSL}
 uniform sampler2D bandMap;
 void main(){
  vec3 n=normalize(vN),L=normalize(localSun),V=normalize(vEye-vP);
  vec3 q=normalize(vec3(vP.x,vP.y/F,vP.z));
  vec2 uv=vec2(atan(q.x,q.z)/(2.*3.14159265359)+.5,asin(clamp(q.y,-1.,1.))/3.14159265359+.5);
- vec3 clouds=texture2D(bandMap,uv).rgb;
- float mu=max(0.,dot(n,L)),v=max(0.,dot(n,V)), shade=1.;
+ vec3 baseClouds=texture2D(bandMap,uv).rgb;
+ // 叠加多频 3D 涡旋丝绸氨云细节，彻底消除低分贴图模糊
+ vec3 sw=q+artWarp(q*vec3(1.0,2.4,1.0))*.09;
+ float meso=artStone(sw*vec3(6.5,18.0,6.5)+2.2)-.5;
+ float curl=artN3(sw*vec3(18.0,46.0,18.0)+meso*2.4)-.5;
+ float silk=artN3(sw*vec3(42.0,112.0,42.0)+curl*2.0)-.5;
+ float bandWave=sin(q.y*34.+meso*3.8)*.5+.5;
+ vec3 cream=vec3(.92,.83,.68), amber=vec3(.56,.31,.15), indigoPole=vec3(.12,.18,.28);
+ vec3 clouds=mix(baseClouds,mix(amber,cream,smoothstep(.16,.84,bandWave+curl*.45+silk*.28)),.42);
+ clouds=mix(clouds,indigoPole,smoothstep(.74,.96,abs(q.y)+meso*.08)*.55);
+ clouds*=.88+.24*smoothstep(-.22,.26,silk+curl*.55);
+
+ float ndl=dot(n,L);
+ float mu=max(0.,ndl),v=max(0.,dot(n,V)), shade=1.;
  if(vP.y*L.y<0.){
   vec2 crossXZ=vP.xz-vP.y*L.xz/L.y;
   float depth=tau(length(crossXZ));
   shade=exp(-depth/max(.18,abs(L.y)));
  }
- float scattering=.038+.065*smoothstep(-.20,.18,dot(n,L));
- float light=scattering+1.22*pow(mu,.75)*mix(.065,1.,shade);
- float limb=pow(1.-v,4.);
- vec3 color=clouds*light*mix(.64,1.,pow(v,.31));
- color+=vec3(.19,.21,.25)*limb*(.09+.72*mu)*(.40+.60*shade);
- color+=vec3(.026,.012,.007)*pow(1.-v,2.)*(1.-mu);
- gl_FragColor=vec4(color,1.);
+ float scattering=.032+.068*smoothstep(-.20,.18,ndl);
+ float light=scattering+1.30*pow(mu,.74)*mix(.06,1.,shade);
+ float limb=pow(1.-v,3.4);
+ vec3 color=clouds*light*mix(.68,1.,pow(v,.28));
+ color+=vec3(.68,.78,.94)*limb*(.08+.68*mu)*(.36+.64*shade)*.65;
+ color+=vec3(.96,.68,.36)*limb*(.04+.32*mu)*(.36+.64*shade)*.45;
+ color+=vec3(.028,.020,.016)*pow(1.-v,2.2)*(1.-mu);
+ gl_FragColor=vec4(max(color,vec3(0.)),1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`;
@@ -104,18 +119,17 @@ void main(){
  if(t<.003)discard;
  vec3 L=normalize(localSun), V=normalize(vEye-vP);
  float path=max(.11,abs(V.y)), intercept=1.-exp(-t/path);
- // Ray from a ring element towards the model Sun. Darkness does not edit tau.
  vec3 q=vec3(vP.x,0.,vP.z), e=vec3(L.x,L.y/F,L.z);
  float travel=-dot(q,e)/dot(e,e);
  float nearPass=length(q+max(0.,travel)*e);
  float illum=smoothstep(.976,1.016,nearPass);
- float phase=.74+.28*pow(max(0.,dot(-L,V)),2.0);
- vec3 band=mix(vec3(.77,.52,.30),vec3(.64,.67,.74),smoothstep(1.59,2.36,r));
- band=mix(band,vec3(.80,.63,.42),.27+.18*cos(61.*r)+.12*cos(163.*r));
- float reflect=phase*(.56+.57*sqrt(min(1.,t)));
- float litFace=(L.y*V.y>0.)?1.:.42;
- vec3 appearance=band*reflect*litFace*(.045+.95*illum)+vec3(.014,.019,.028)*(1.-illum);
- float alpha=.93*intercept;
+ float phase=.82+.32*pow(max(0.,dot(-L,V)),2.0);
+ vec3 band=mix(vec3(.86,.66,.42),vec3(.74,.80,.88),smoothstep(1.56,2.34,r));
+ band=mix(band,vec3(.94,.80,.58),.30+.20*cos(68.*r)+.14*cos(178.*r));
+ float reflect=phase*(.64+.58*sqrt(min(1.,t)));
+ float litFace=(L.y*V.y>0.)?1.:.46;
+ vec3 appearance=band*reflect*litFace*(.048+1.06*illum)+vec3(.016,.022,.034)*(1.-illum);
+ float alpha=.95*intercept;
  if(densityOnly>.5){
   float qd=smoothstep(0.,1.23,t);
   appearance=mix(vec3(.095,.42,.58),vec3(.98,.62,.245),qd);

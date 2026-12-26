@@ -6,7 +6,18 @@
   <meta name="theme-color" content="#080c12">
   <title>ATLAS DRIFT · 深空远征</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./app.css">
+  <script id="web-style">
+    // File URLs cannot load the split ES modules. Use the bundled offline entry.
+    if (location.protocol === 'file:' && /\/index\.html$/i.test(location.pathname)) {
+      const dir = /\/dist\/index\.html$/i.test(location.pathname) ? './' : './dist/';
+      location.replace(dir + 'atlas-drift.html' + location.search + location.hash);
+    } else {
+      const style = document.createElement('link');
+      style.rel = 'stylesheet';
+      style.href = './app.css';
+      document.head.append(style);
+    }
+  </script>
 <style>
   .trappist-orbit-launch {
     position: absolute; z-index: 8; top: 53%; left: max(14px, env(safe-area-inset-left));
@@ -27,7 +38,24 @@
     <canvas id="gravity-scene" class="wave-scene" aria-hidden="true"></canvas>
     <div class="hud-overlay-layer" id="hud-overlay-layer" aria-hidden="true"></div>
     <button class="hud-restore-btn" id="hud-restore-btn" type="button" data-action="toggle-hud" hidden aria-label="显示界面 (U)" title="显示界面 (U)">显示界面</button>
-    <header class="topbar">
+    <nav id="field-head" aria-label="场景与控制" hidden>
+      <button type="button" id="field-nav" aria-expanded="false" aria-controls="world-nav" title="场景与导航">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4.6 10.2C-6 22 8 19 17 13s7-9 1-7"/></svg>
+        <span></span><svg class="field-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+      <div class="field-head-tools">
+        <button type="button" id="field-camera" data-action="field-view" title="切换视角 · V" aria-label="切换视角">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9q0-2 2-2h3l2-2h4l2 2h3q2 0 2 2v9q0 2-2 2H5q-2 0-2-2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </button>
+        <button type="button" id="field-tools" title="动作与视角 · 反引号键" aria-label="动作与视角" aria-expanded="false" aria-controls="field-toolbox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h6q4-.7 5 4l1.5 6q.4 4-3 2L15 15H9l-3.5 3q-3.4 2-3-2L4 10q1-4.7 5-4Z"/><path d="M6.5 10.7h4M8.5 8.7v4M15 11.8h.1M17.7 9.6h.1"/></svg>
+        </button>
+        <button type="button" id="field-more" popovertarget="atlas-menu" title="更多与设置" aria-label="更多与设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true" stroke-width="3.4"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1"/></svg>
+        </button>
+      </div>
+    </nav>
+    <header class="topbar" id="world-nav">
       <a class="brand" href="#galaxy" aria-label="回到银河总览"><i></i><span>ATLAS DRIFT</span><small>深空远征</small></a>
       <div class="readout"><span id="location">银河总览</span><span class="separator">·</span><span id="seed-label">ATLAS-7</span></div>
       <div class="topbar-scroll" aria-label="导航与功能栏">
@@ -36,27 +64,36 @@
           <button type="button" data-view="solar" aria-pressed="false">太阳系</button>
           <button type="button" data-view="surface" aria-pressed="false">火星地表</button>
           <button type="button" data-view="orbit" aria-pressed="false">轨道</button>
+          <select id="flight-scene" aria-label="切换飞行场景" title="切换飞行场景">
+            <option value="" disabled selected>场景</option>
+          </select>
         </div>
         <div class="topbar-tools">
-          <button class="sound-toggle" id="cruiser-tour-btn" type="button" data-action="cruiser-tour" aria-pressed="false" title="召唤 ELYSANTHEM 星舰在当前宇宙尺度环游伴飞">星舰环游</button>
-        <button class="sound-toggle" id="free-flight-btn" type="button" data-action="free-flight" aria-pressed="false" title="亲自驾驶 ELYSANTHEM 星舰自由飞行，飞近行星可连续扎入大气层着陆">自由驾驶</button>
+          <button class="sound-toggle" id="free-flight-btn" type="button" data-action="free-flight" aria-pressed="false" title="亲自驾驶 ELYSANTHEM 星舰自由飞行，飞近行星可连续扎入大气层着陆">自由驾驶</button>
+          <button class="sound-toggle" id="ship-variant-btn" type="button" data-action="ship-variant" hidden>舰体 · ELYSANTHEM</button>
           <button class="sound-toggle warp-trigger-btn" id="atlas-warp-btn" type="button" data-action="toggle-warp-menu" aria-expanded="false" aria-controls="atlas-warp-popover" title="系内跃迁至天体近轨 / 系外超空间跃迁 (G)">⚡ 跃迁 ▾</button>
           <button class="sound-toggle wonder-trigger-btn" id="wonder-codex-btn" type="button" data-action="toggle-wonders" aria-expanded="false" aria-controls="wonder-codex-panel" title="宇宙奇观探索图鉴、明信片册与星舰改装 (J)">✦ 奇观 0/30</button>
-          <a id="entry-explore-link" class="entry-link" href="./explore/atlas-explore.html" title="打开深空探索独立模块">深空探索</a>
-          <a class="entry-link entry-link--combat" href="./combat/atlas-combat.html" title="打开星际战斗独立模块">星际战斗</a>
           <button class="icon-btn scale-drawer-btn" id="scale-drawer-btn" type="button" data-action="toggle-scales" aria-expanded="false" aria-label="展开宇宙尺度栏">尺度</button>
-          <button class="sound-toggle" type="button" data-action="sound" aria-pressed="false">声音 · 关</button>
-          <button class="sound-toggle" id="gpu-switch-btn" type="button" title="查看当前渲染显卡并切换 GPU 模式">显卡</button>
-          <button class="icon-btn" type="button" data-action="help" aria-label="快捷键说明 (H)" title="快捷键 (H)">?</button>
-          <button class="icon-btn" type="button" data-action="settings" aria-label="系统设置与暂停 (Esc)" title="设置 / 暂停 (Esc)">⚙</button>
         </div>
       </div>
       <div class="voyage-tools">
-        <button type="button" id="chase-open" title="进入追光航线，拍摄天体奇景">追光</button>
-        <button type="button" id="voyage-open" title="搜索天体、自动巡游、摄影 ( / )" aria-haspopup="dialog">导航</button>
+        <a id="entry-explore-link" class="entry-link" href="./explore/atlas-explore.html" title="从母港驾驶星舰出发">深空启航</a>
+        <button type="button" id="voyage-open" title="搜索天体、自动巡游、摄影 (M)" aria-haspopup="dialog">星图</button>
+        <button type="button" id="atlas-menu-btn" popovertarget="atlas-menu">更多</button>
         <button class="icon-btn hud-hide-btn" id="hud-hide-btn" type="button" data-action="toggle-hud" aria-pressed="false" aria-label="隐藏界面 (U)" title="隐藏界面 (U)">隐藏</button>
       </div>
     </header>
+    <div id="atlas-menu" popover aria-label="航行与设置">
+      <button id="empire-core-open" type="button" data-action="empire-core-open" aria-controls="empire-core-loop" aria-expanded="false">帝国核心远征</button>
+      <button class="sound-toggle" id="cruiser-tour-btn" type="button" data-action="cruiser-tour" aria-pressed="false" title="召唤 ELYSANTHEM 星舰在当前宇宙尺度环游伴飞">星舰环游</button>
+      <button type="button" id="chase-open" title="进入追光航线，拍摄天体奇景">追光</button>
+      <a class="entry-link entry-link--combat" href="./combat/atlas-combat.html" title="打开星际战斗独立模块">星际战斗</a>
+      <a class="entry-link entry-link--gallery" href="./gallery/index.html" title="免进主引擎秒开浏览全部 3D 模型、专属天体、飞行剧照与星舰眼视光">万象展厅</a>
+      <button class="sound-toggle" type="button" data-action="sound" aria-pressed="false">声音 · 关</button>
+      <button class="sound-toggle" id="gpu-switch-btn" type="button" title="查看当前渲染显卡并切换 GPU 模式">显卡</button>
+      <button class="icon-btn" type="button" data-action="help" aria-label="快捷键说明 (H)" title="快捷键 (H)">快捷键</button>
+      <button class="icon-btn" type="button" data-action="settings" aria-label="系统设置与暂停 (Esc)" title="设置 / 暂停 (Esc)">设置</button>
+    </div>
 
     <nav class="scale-ladder" aria-label="宇宙尺度导航">
       <button class="ladder-tool" type="button" data-action="gravity" aria-pressed="false">引力波科学视图</button>
@@ -71,6 +108,10 @@
       <button type="button" data-scale="6" aria-pressed="false"><b>06</b><span>太阳邻域</span></button>
       <button type="button" data-scale="7" aria-pressed="false"><b>07</b><span>恒星系</span></button>
       <div class="scale-branches" id="star-system-branches" role="group" aria-label="恒星系分支" hidden>
+        <select id="flight-systems" aria-label="深空探索星域" title="选择星域并跃迁">
+          <option value="" disabled>深空探索</option>
+        </select>
+        <button type="button" id="homeport-ring" title="跃迁到帝国核心的生态母港巨环"><b>◎</b><span>母港巨环</span></button>
         <button type="button" data-system-branch="sol" aria-pressed="false"><b>Sol</b><span>太阳系</span></button>
         <button type="button" data-system-branch="alpha-centauri" aria-pressed="false"><b>α Cen</b><span>半人马座</span></button>
         <button type="button" data-system-branch="trappist-1" aria-pressed="false"><b>T-1</b><span>TRAPPIST-1</span></button>
@@ -204,7 +245,16 @@
       <button type="button" class="orbit-nebula-dive-btn" id="orbit-nebula-dive-btn" data-action="orbit-nebula-dive" title="进入星云深潜：驾驶飞船穿行三处发光区并回看超新星爆发演化">✦ 星云深潜</button>
     </aside>
 
-    <aside class="orbit-wonder-hud" id="orbit-wonder-hud" hidden aria-live="polite" aria-label="近轨奇观光谱扫描">
+    <div id="orbit-tools" hidden role="group" aria-label="轨道工具">
+      <div id="orbit-bands" role="group" aria-label="轨道高度">
+        <button type="button" data-action="orbit-band" data-band="0" aria-pressed="true">近轨</button>
+        <button type="button" data-action="orbit-band" data-band="1" aria-pressed="false">中轨</button>
+        <button type="button" data-action="orbit-band" data-band="2" aria-pressed="false">远轨</button>
+      </div>
+      <button type="button" data-action="toggle-mission" id="orbit-details" aria-label="轨道详情" aria-expanded="false" aria-controls="mission-panel" title="轨道详情">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-9v2"/></svg>
+      </button>
+    <aside class="orbit-wonder-hud" id="orbit-wonder-hud" hidden aria-label="奇观扫描">
       <div class="orbit-wonder-info">
         <span class="orbit-wonder-badge" id="orbit-wonder-badge">✦ 奇观信号</span>
         <strong id="orbit-wonder-name">天体奇观</strong>
@@ -213,8 +263,11 @@
       <div class="orbit-wonder-progress" aria-hidden="true"><i id="orbit-wonder-fill"></i></div>
       <button type="button" class="orbit-wonder-scan-btn" id="orbit-wonder-scan-btn" data-action="orbit-wonder-scan"><kbd>Q</kbd> <span>光谱扫描</span></button>
       <span id="orbit-mercury-sander-slot" hidden><button type="button" class="orbit-wonder-scan-btn" id="orbit-mercury-sander-btn" data-action="orbit-mercury-sander" title="低空测绘 · 桑德坑"><span>桑德坑测绘</span></button></span>
-      <button type="button" class="orbit-wonder-snap-btn" id="orbit-wonder-snap-btn" data-action="wonder-capture-postcard" aria-label="拍摄当前奇观明信片" title="拍摄纯净奇观明信片并收入相册">📷</button>
+      <button type="button" class="orbit-wonder-snap-btn" id="orbit-wonder-snap-btn" data-action="wonder-capture-postcard" aria-label="拍摄当前奇观明信片" title="拍摄纯净奇观明信片并收入相册">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M2 6h4l1.5-2.5h5L14 6h4v10H2Z" stroke-linejoin="round"/><circle cx="10" cy="11" r="3"/></svg>
+      </button>
     </aside>
+    </div>
 
     <aside class="wonder-tour-bar" id="wonder-tour-bar" hidden aria-live="polite" aria-label="宇宙奇观星海巡礼">
       <span class="warp-phase-pill" id="wonder-tour-step">巡礼 1/6</span>
@@ -254,6 +307,17 @@
       <button class="primary-action" type="button" id="enter-system" data-action="enter-system" hidden>进入恒星系</button>
       <div class="mission-meta" id="mission-meta">程序生成的宇宙 · 教学示意</div>
     </section>
+    <aside class="empire-core-loop" id="empire-core-loop" hidden aria-label="帝国核心远征">
+      <div class="empire-core-loop-head">
+        <span class="empire-core-loop-kicker">帝国核心远征</span>
+        <span class="empire-core-loop-stage" id="empire-core-loop-phase" aria-live="polite">发现</span>
+        <button type="button" class="empire-core-minimize" data-action="empire-core-minimize" aria-label="收起帝国核心远征" title="收起到「更多」">收起</button>
+      </div>
+      <h2 id="empire-core-loop-title">帝国核心 · 完整主循环</h2>
+      <p id="empire-core-loop-hint">发现生态母港巨环，启动一条从星图到奖励的完整远征线路。</p>
+      <div class="empire-core-loop-progress" aria-hidden="true"><i id="empire-core-loop-fill"></i></div>
+      <button class="primary-action" type="button" id="empire-core-loop-action" data-action="empire-core-start">开始帝国核心远征</button>
+    </aside>
     <div class="scale-bar" id="scale-bar" hidden aria-hidden="true">
       <div class="scale-bar-line"></div>
       <strong></strong>
@@ -273,6 +337,13 @@
       <p class="warp-popover-hint" id="atlas-warp-hint">选择本星系内任意恒星、行星或卫星，以三段式流光直抵超级巨无霸第一视角。</p>
       <div class="warp-target-list" id="atlas-warp-list" role="list"></div>
     </section>
+    <button id="flyby-helm" type="button" hidden title="按 Esc 或方向键接管星舰">接管驾驶</button>
+    <button id="arrival-helm" type="button" hidden>W　接管星舰</button>
+    <div id="arrival-flight" hidden>
+      <button type="button" data-action="free-flight">Esc　返回星图</button>
+      <select id="flight-lens" aria-label="星舰电影机位" title="电影机位 · Shift+C 切换" hidden></select>
+      <button type="button" id="arrival-thrust" title="按住 W 或此处推进，拖动画面转向">按住推进</button>
+    </div>
     <aside class="atlas-warp-banner" id="atlas-warp-banner" hidden aria-label="跃迁航程">
       <svg class="warp-bearing" viewBox="0 0 36 36" aria-hidden="true">
         <path d="M16 3C1 8 1 26 13 31C5 24 5 11 16 3Z"/>
@@ -291,8 +362,20 @@
     <section id="survey-panel" hidden aria-label="光穹计划">
       <div class="survey-head"><span id="survey-sector"></span><span id="survey-count"></span></div>
       <div id="course-track" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="survey-goal"><strong id="survey-title"></strong><span id="survey-distance"></span></div>
+      <div class="survey-goal">
+        <button type="button" id="field-brief" aria-label="任务详情和支线" title="任务详情和支线" aria-controls="survey-copy" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 10-9 10-9-10z"/><path d="m12 8 3.5 4-3.5 4-3.5-4z" fill="currentColor"/></svg>
+        </button><strong id="survey-title"></strong><span id="survey-distance"></span></div>
       <p id="survey-copy"></p>
+      <div id="wind-controls" hidden>
+        <div id="wind-dial" hidden><i></i><b></b></div>
+        <output id="wind-score" hidden></output>
+        <div id="wind-keys">
+          <button type="button" data-action="wind-0"><kbd>1</kbd><span></span></button>
+          <button type="button" data-action="wind-1"><kbd>2</kbd><span></span></button>
+          <button type="button" data-action="wind-2"><kbd>3</kbd><span></span></button>
+        </div>
+      </div>
       <div id="survey-align" hidden>
         <div id="echo-order" aria-live="polite"></div>
         <div class="echo-keys">
@@ -302,22 +385,33 @@
       </div>
       <div class="survey-options">
         <button type="button" data-action="survey-next" id="survey-next"><kbd>E</kbd> <span></span></button>
+        <button type="button" id="wind-open" data-action="wind-open" hidden><kbd>F</kbd><span>风车</span></button>
         <button type="button" id="course-retry" data-action="retry-course" hidden><kbd>F</kbd> 重跑</button>
         <button type="button" id="survey-companion" data-action="companion" hidden>召唤伴飞单位</button>
       </div>
       <button type="button" data-action="lunar-link" id="lunar-link" hidden><kbd>Y</kbd> <span></span></button>
     </section>
+    <div id="field-toolbox">
+    <div class="field-tool-title"><b>动作与视角</b><button type="button" id="field-done" aria-label="收起控制">完成</button></div>
     <nav id="survey-tools" aria-label="地表工具" hidden>
+      <div id="survey-actions">
       <button type="button" data-action="signal" id="survey-signal"><kbd>Q</kbd> <span>扫描</span></button>
       <button type="button" data-action="walk-home" id="survey-ship"><kbd>X</kbd> <span>返舰</span></button>
       <button type="button" data-action="field-view"><kbd>V</kbd> 视角</button>
       <button type="button" id="survey-run" data-action="run" aria-pressed="false" title="点击切换持续疾跑，键盘按住 Shift"><kbd>Shift</kbd> 疾跑</button>
-      <button type="button" id="survey-slide" title="滑铲，途中可接起跳"><kbd>Z</kbd> 滑铲</button>
+      <button type="button" id="survey-slide" title="滑铲，途中可接起跳"><kbd>Z</kbd> <span>滑铲</span></button>
       <button type="button" id="survey-dash" title="按移动方向连续闪移，地面与空中均可使用"><kbd>R</kbd> 闪移</button>
+      <button type="button" id="survey-gear" data-action="sport-gear" title="地面切换滑板，空中开合翼" hidden><kbd>G</kbd> <span>滑板</span></button>
+      <button type="button" id="survey-training" data-action="training" title="引导至西侧训练道，自动朝向起点" hidden><kbd>K</kbd> <span>训练道</span></button>
       <button type="button" id="survey-lift" title="轻点起跳，再按二段跳，长按推进"><kbd>空格</kbd> 跳跃</button>
+      <button type="button" id="field-wind" data-action="wind-open" hidden><kbd>F</kbd> 风车</button>
+      </div>
+      <div id="field-metrics">
+      <output id="survey-feedback" hidden></output>
       <output id="survey-pace" hidden>就绪</output>
+      <div id="survey-charge" hidden><span>能量</span><progress max="100" value="100" aria-label="推进能量"></progress></div>
+      </div>
     </nav>
-    <div id="survey-charge" hidden><span>推进能量</span><progress max="100" value="100" aria-label="推进能量"></progress></div>
     <section id="expedition-strip" aria-label="远征控制" hidden>
       <button type="button" id="expedition-weather" data-action="weather" title="切换自动天气、晴朗或风暴">自动天气</button>
       <button type="button" id="expedition-portrait" data-action="portrait" title="拖动环视角色 · I">角色环视</button>
@@ -328,6 +422,7 @@
         <option value="front">B · 正面</option>
         <option value="orbit">B · 环绕</option>
       </select>
+      <button type="button" id="swap-shoulder" aria-label="切换左右肩 · O" hidden>右肩 · O</button>
       <select id="pose-view" aria-label="环视动作预览" title="拖动环视，选择要预览的动作" hidden>
         <option value="idle">动作 · 自然站立</option>
         <option value="jog">常跑与收步</option>
@@ -345,16 +440,65 @@
       </select>
       <button type="button" id="survey-course" data-action="course" hidden>浮台跑酷 · T</button>
       <button type="button" id="expedition-land" data-action="orbit-land" hidden>进入大气层 · 登陆</button>
+      <button type="button" id="expedition-earth-helm" data-action="earth-helm" hidden>地球自由飞行</button>
       <div id="expedition-approach" hidden>
-        <div class="route-header"><b id="route-stage"></b><span>相对高度 <strong id="route-altitude"></strong></span></div>
-        <progress id="route-gauge" max="100" aria-label="相对高度"></progress>
-        <div class="route-actions">
-          <button type="button" id="route-hold" data-action="hold-approach" title="暂停或继续航线 · P">悬停</button>
-          <button type="button" id="route-reverse" data-action="reverse-approach">返航升空</button>
-          <button type="button" id="route-skip" data-action="finish-approach">立即着陆</button>
+        <div id="route-console" role="group" aria-label="飞行遥测">
+          <div class="flight-dial" id="speed-dial">
+            <svg viewBox="0 0 112 92" aria-hidden="true"><path d="M14 86A50 50 0 1 1 98 86" pathLength="100"/><path d="M14 86A50 50 0 1 1 98 86" pathLength="100"/></svg>
+            <span id="flight-speed-caption">速度</span>
+            <strong id="flight-speed">0</strong><small id="flight-speed-unit">m/s</small>
+          </div>
+          <div class="flight-dial" id="altitude-dial">
+            <svg viewBox="0 0 112 92" aria-hidden="true"><path d="M14 86A50 50 0 1 1 98 86" pathLength="100"/><path d="M14 86A50 50 0 1 1 98 86" pathLength="100"/></svg>
+            <span id="flight-height-caption">高度</span>
+            <strong id="flight-height">0</strong><small id="flight-height-unit">m</small>
+          </div>
+          <div class="route-caption">
+            <div><i></i><span id="route-mode"></span></div>
+            <b id="route-stage"></b>
+            <progress id="route-gauge" max="100" aria-label="相对高度"></progress>
+            <strong id="route-altitude" hidden></strong>
+          </div>
+        </div>
+        <div id="helm-vector" hidden>
+          <div class="helm-rose"><i></i><b id="helm-heading"></b><i></i></div>
+          <div id="helm-clearance"></div>
+          <div id="helm-nav"></div>
+        </div>
+        <div id="helm-sight" aria-hidden="true" hidden>
+          <svg viewBox="-95 -42 190 84" fill="none" stroke="currentColor">
+            <g id="helm-bank"><path d="M-82 -6V0H-35 M35 0H82V-6 M-55 -20H-40 M40 -20H55 M-55 20H-40 M40 20H55"/></g>
+            <path d="M-24 0H-8 M8 0H24 M0 -15V-9"/><circle r="5.5"/><circle r="1.4" fill="currentColor"/>
+          </svg>
+          <b id="helm-guide"></b>
+        </div>
+        <div class="route-actions" id="route-commands" role="group" aria-label="飞行操作">
+          <button type="button" id="helm-cycle" data-action="helm-cycle" title="切换已解锁航线或返航 · K" hidden>换线</button>
+          <button type="button" id="route-hold" data-action="hold-approach" title="暂停或继续航线 · P" aria-keyshortcuts="P">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="resume" d="M7 4l12 8-12 8Z"/></svg><span id="hold-label">悬停</span>
+          </button>
+          <button type="button" id="route-reverse" data-action="reverse-approach" aria-labelledby="reverse-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="reverse" d="M19 20v-8a6 6 0 0 0-12 0v5m-4-4 4 4 4-4"/><path class="sun" d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span id="reverse-label">返航升空</span>
+          </button>
+          <button type="button" id="route-skip" data-action="finish-approach">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg><span id="skip-label">立即着陆</span>
+          </button>
+        </div>
+        <p id="earth-helm-hint" hidden>W 推进 · A/D 转弯 · Q/E 侧移 · Space/Z 升降 · Shift 加力 · V 视角</p>
+        <div id="earth-helm-touch" class="route-actions" hidden>
+          <button type="button" data-touch="turn-left">左转</button>
+          <button type="button" data-touch="throttle-up">推进</button>
+          <button type="button" data-touch="throttle-down">减速</button>
+          <button type="button" data-touch="turn-right">右转</button>
+          <button type="button" data-touch="climb">升高</button>
+          <button type="button" data-touch="descend">降低</button>
+          <button type="button" data-touch="boost">加力</button>
+          <button type="button" data-action="camera">视角</button>
         </div>
       </div>
     </section>
+    </div>
+    <div id="field-stick" aria-hidden="true" hidden><span></span></div>
     <section class="hud-bottom" aria-label="远征状态">
       <div class="status-group" hidden>
         <div class="meter" data-meter="health"><span>生命</span><div><i id="health-bar"></i></div><b id="health-value">100</b></div>
@@ -492,6 +636,7 @@
             <h3>全局与宇宙观星</h3>
             <ul>
               <li><kbd>1–4</kbd> 切换银河 / 太阳系 / 地表 / 轨道</li>
+              <li><kbd>M</kbd> 打开星图，搜索天体与航线</li>
               <li><kbd>双击天体</kbd> 系内跃迁直抵超级巨无霸第一视角</li>
               <li><kbd>G</kbd> 打开系内 / 系外超空间跃迁导航</li>
               <li><kbd>J</kbd> 打开宇宙奇观图鉴与星舰改装</li>
@@ -508,7 +653,8 @@
               <li><kbd>WASD / Shift</kbd> 移动与疾跑，移动可取消引导</li>
               <li><kbd>Q / E</kbd> 扫描 / 自动前往与近距离交互</li>
               <li><kbd>1 / 2 / 3</kbd> 调谐时对应潮、星、岚</li>
-              <li><kbd>B / N</kbd> 切换运动镜头 / 恢复后随。按住 W 可边跑边看</li>
+              <li><kbd>B / N</kbd> 切换运动镜头 / 恢复默认后随距离与右肩</li>
+              <li><kbd>O / 滚轮</kbd> 左右换肩 / 调整跟随距离。触屏可双指缩放</li>
               <li><kbd>V / I</kbd> 切换视角 / 角色环视。选择动作预览，拖动旋转</li>
               <li><kbd>空格</kbd> 起跳，再按二段跳，长按启动推进背包</li>
               <li><kbd>Z / R</kbd> 滑铲 / 定向闪移，可以在空中使用闪移</li>
@@ -531,6 +677,7 @@
       <div class="voyage-actions">
         <button type="button" id="voyage-start"><span aria-hidden="true">▶</span> 宇宙网 → 地球 · 巡游</button>
         <button type="button" id="voyage-photo">拍摄净图</button>
+        <a class="entry-link entry-link--gallery" href="./gallery/index.html" title="免进主引擎秒开浏览全部 3D 模型、专属天体、飞行剧照与星舰眼视光">万象展厅</a>
       </div>
       <nav aria-label="目的地分类"><button type="button" data-shelf="home" aria-pressed="true">推荐</button><button type="button" data-shelf="observers">✦ 专属观测</button><button type="button" data-shelf="scales">各级尺度</button><button type="button" data-shelf="recent">我的发现</button></nav>
       <div id="voyage-results" aria-label="搜索结果"></div>
@@ -546,6 +693,8 @@
     <button type="button" id="voyage-exit">接管</button>
     <i></i>
   </section>
-  <script type="module" src="./app.js"></script>
+  <script type="module" id="web-entry">
+    if (location.protocol !== 'file:') import('./app.js');
+  </script>
 </body>
 </html>

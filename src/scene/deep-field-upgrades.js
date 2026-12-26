@@ -1,21 +1,24 @@
 import * as THREE from 'three';
+import { getSharedNoiseBytes } from './celestial-primitives.js';
 
-function createPlanckCMBTexture(random) {
+function createPlanckCMBTexture(_random) {
   const w = 512, h = 256;
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d');
   const img = ctx.createImageData(w, h);
-  const lattice = Float32Array.from({ length: 64 * 64 }, random);
+  const sharedBytes = getSharedNoiseBytes(0x504c4e4b);
 
   const noise = (x, y) => {
     const ix = Math.floor(x), iy = Math.floor(y);
     const fx = x - ix, fy = y - iy;
     const u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
-    const r0 = (iy & 63) * 64, r1 = ((iy + 1) & 63) * 64;
-    const a = lattice[r0 + (ix & 63)], b = lattice[r0 + ((ix + 1) & 63)];
-    const c = lattice[r1 + (ix & 63)], d = lattice[r1 + ((ix + 1) & 63)];
+    const r0 = (iy & 255) * 256, r1 = ((iy + 1) & 255) * 256;
+    const a = sharedBytes[(r0 + (ix & 255)) * 4] / 255;
+    const b = sharedBytes[(r0 + ((ix + 1) & 255)) * 4] / 255;
+    const c = sharedBytes[(r1 + (ix & 255)) * 4] / 255;
+    const d = sharedBytes[(r1 + ((ix + 1) & 255)) * 4] / 255;
     return (a + (b - a) * u) * (1 - v) + (c + (d - c) * u) * v;
   };
 

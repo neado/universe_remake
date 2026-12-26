@@ -3,7 +3,10 @@ import { hashSeed } from './world-data.js';
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 const TAU = Math.PI * 2;
 export const GLYPHS = ['潮', '星', '岚'];
-export const siteDistance = (player, marker) => Math.hypot(player.x - marker.x, player.z - marker.z);
+export function siteDistance(player, marker) {
+  const point = marker.hatch ?? marker;
+  return Math.hypot(player.x - point.x, player.z - point.z);
+}
 const suffix = ['echo', 'ray', 'warden', 'dawn'];
 
 /** 太阳系已知全部行星、矮行星与卫星 ID：地表严格不生成外星生物，仅部署人造科研设施 */
@@ -144,6 +147,7 @@ export function surveyAction(field, player, action, save) {
   }
   if (action === 'close') { field.syncing = false; return; }
   if (action === 'home') {
+    field.walk = null;
     field.navigate = field.navigate === 'ship' ? false : 'ship';
     field.syncing = false;
     return;
@@ -182,18 +186,21 @@ export function advanceSurvey(field, player, dt, manual, reduced) {
   const sin = Math.sin(player.yaw), cos = Math.cos(player.yaw);
   const aimX = field.companion ? player.x + 3.4 * cos - 6.5 * sin : ray.homeX;
   const aimZ = field.companion ? player.z - 3.4 * sin - 6.5 * cos : ray.homeZ;
-  const dxRay = aimX + Math.sin(t * .51) * 1.15 - ray.x;
-  const dzRay = aimZ + Math.sin(t * .27 + .8) * .88 - ray.z;
+  // Keep the drone within reach throughout the read, including after a cancelled jump.
+  const wander = field.courtyard && !field.companion ? .19 : 1;
+  const dxRay = aimX + Math.sin(t * .51) * 1.15 * wander - ray.x;
+  const dzRay = aimZ + Math.sin(t * .27 + .8) * .88 * wander - ray.z;
   const gain = Math.min(1 - Math.exp(-dt * 3.5), 14 * dt / Math.max(.01, Math.hypot(dxRay, dzRay)));
   ray.x += dxRay * gain;
   ray.z += dzRay * gain;
   ray.yaw = Math.atan2(dxRay, dzRay);
   ray.lift = (ray.lift ?? 0) + ((field.companion ? player.jetpackHeight ?? 0 : 0) - (ray.lift ?? 0)) * gain;
-  warden.x = warden.homeX + Math.cos(t * .35) * .76;
-  warden.z = warden.homeZ + Math.sin(t * .4) * .85;
+  warden.x = warden.homeX + (field.courtyard ? 0 : Math.cos(t * .35) * .76);
+  warden.z = warden.homeZ + (field.courtyard ? 0 : Math.sin(t * .4) * .85);
   if (manual) field.navigate = false;
   if (field.syncing && siteDistance(player, field.sites[3]) > field.sites[3].range) field.syncing = false;
-  if (!field.navigate) return;
+  if (!field.navigate) { field.walk = null; return; }
+  if (field.courtyard) return; // The courtyard controller follows a collision-tested path.
   const site = field.navigate === 'ship' ? field.sites[0] : nextSite(field);
   const dx = site.x - player.x, dz = site.z - player.z;
   const distance = Math.hypot(dx, dz);

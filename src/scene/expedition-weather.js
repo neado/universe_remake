@@ -42,6 +42,9 @@ export function createExpeditionWeather(seed, biome = {}) {
   const streakGeo = kind === 'rain'
     ? new THREE.BoxGeometry(0.018, 0.72, 0.018)
     : new THREE.IcosahedronGeometry(kind === 'snow' ? 0.075 : 0.055, 0);
+  // In the Mars habitat, visibility comes mostly from suspended dust in
+  // the fog pass. Only the near envelope needs individually visible grains.
+  if (biome.martianAtmosphere) streakGeo.scale(.19,.19,.19);
   const particleMaterial = new THREE.MeshBasicMaterial({
     color: dusty ? '#c77c53' : icy ? '#c9f2ff' : '#a9d9ed',
     transparent: true, opacity: 0, depthWrite: false,
@@ -169,7 +172,7 @@ export function createExpeditionWeather(seed, biome = {}) {
     }
     particles.count = visibleCount;
     particles.instanceMatrix.needsUpdate = visibleCount > 0;
-    particleMaterial.opacity = kind === 'rain' ? 0.62 * intensity : kind === 'snow' ? 0.8 * intensity : 0.52 * intensity;
+    particleMaterial.opacity = kind === 'rain' ? 0.62 * intensity : kind === 'snow' ? 0.8 * intensity : (biome.martianAtmosphere ? .31 : .52) * intensity;
     group.visible = visibleCount > 0;
 
     let label = labels(clouds);

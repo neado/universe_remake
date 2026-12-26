@@ -67,6 +67,14 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
     }
     index = i;
     site = stopsWithDive[i];
+    const [target, name] = ({
+      beacon: ['vela-ns', '船帆座脉冲中子星'],
+      lens: ['bh-core', '黑洞吸积盘'],
+      eclipse: ['imp-star', '帝国主序恒星'],
+    })[site.id] ?? ['imp-gas', '奥林匹斯星环'];
+    const depart = el('.lc-depart');
+    depart.href = './explore/atlas-explore.html?roam=' + target;
+    depart.title = '跃迁至' + name + '，自由驾驶星舰';
     action = null;
     refreshStops();
     if (site.free) {
@@ -186,7 +194,7 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
     el('.lc-review p').textContent = signal ? signal.note + '这张明信片单独显示了该区域的发光示意。'
       : aligned || s.free ? s.detail : extra ? '穿过三个发光区，采集信号后就能回看超新星爆发。'
       : '随拍已保留。' + s.prompt + '，再拍一张就能完成这次观测。';
-    const download = el('a');
+    const download = el('a[download]');
     download.href = url;
     download.download = 'Atlas-' + card.wonderId + (full ? '.png' : '.jpg');
     download.textContent = full ? '保存原图' : '保存明信片';
@@ -330,7 +338,7 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
     clean(false);
     setSound(sound(false));
     btn('map').querySelector('span').textContent = resume ? '返回' : '星图';
-    btn('map').title = resume ? '返回原场景 (Esc)' : '打开星图 (Esc)';
+    btn('map').title = resume ? '返回原场景 (Esc)' : '打开星图 (M / Esc)';
     const current = opts?.site ? stopsWithDive.indexOf(opts.site) : stopsWithDive.findIndex(s => s.wonder === activeWonder);
     select(current < 0 ? index : current);
     if (site === REMNANT && opts?.band !== undefined) dive.setBand(opts.band);
@@ -338,6 +346,7 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
   }
 
   const controls = {
+    earth: () => close(null,false,{earthFlight:true}),
     map: () => close(), guide, snap: shoot, album: openAlbum,
     fly: () => go(lastFlight),
     dive: () => { dialog.close(); if (site !== REMNANT) go(diveIndex); },
@@ -375,7 +384,7 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
     if (e.detail && !dialog.open && !hud.hidden) hud.focus();
   });
   hud.onpointerdown = e => {
-    if (flight || dialog.open || e.target.closest('button,input,label,select') || e.button !== 0) return;
+    if (flight || dialog.open || e.target.closest('a,button,input,label,select') || e.button !== 0) return;
     hud.setPointerCapture(e.pointerId);
     touches.set(e.pointerId, e);
   };
@@ -414,6 +423,7 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
     if (e.repeat || code === 'Tab') return;
     if (code === 'Space' && e.target.closest('button')) return;
     if (code === 'Escape') { if (btn('restore').hidden) close(); else clean(false); }
+    else if (code === 'KeyM') close();
     else if (code === 'KeyH') clean(btn('restore').hidden);
     else if (code === 'Space') { e.preventDefault(); shoot(); }
     else if (code === 'KeyG') guide();

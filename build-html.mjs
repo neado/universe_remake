@@ -1,4 +1,5 @@
 import { observationWorkerDefines } from './tools/bundle-observation-workers.mjs';
+import { buildCrewMotion } from './tools/crew-motion.mjs';
 import { build } from 'esbuild';
 import { mkdir, readFile, writeFile, rm, rename } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -31,17 +32,23 @@ const css = await readFile(cssPath, 'utf8');
 // 内联深空探索同源白玉星门 GLB（80.9 KB）与 Draco 解码器至 JSON 数据块，离线单文件保持 0 外部资产依赖
 const toDataUrl = async (absPath, mime) => `data:${mime};base64,${(await readFile(absPath)).toString('base64')}`;
 const inlineAssets = {
+  stationUrl: await toDataUrl(resolve(root, 'assets/combat/atlas-station.glb'), 'model/gltf-binary'),
   stargateUrl: await toDataUrl(resolve(root, 'assets/combat/ancient-stargate.glb'), 'model/gltf-binary'),
+  // Ground assets are authored Blender/rigged exports. They remain inline so
+  // the standalone file keeps working when opened directly from disk.
+  evaGroundUrl: 'data:model/gltf-binary;base64,' + (await buildCrewMotion()).toString('base64'),
+  futureCourtyardUrl: await toDataUrl(resolve(root, 'assets/combat/future-courtyard.glb'), 'model/gltf-binary'),
   dracoDecoder: {
     wrapperUrl: await toDataUrl(resolve(root, 'node_modules/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js'), 'application/javascript'),
     wasmUrl: await toDataUrl(resolve(root, 'node_modules/three/examples/jsm/libs/draco/gltf/draco_decoder.wasm'), 'application/wasm'),
   },
 };
-const bootstrapInlineAssets = `(function(){var e=document.getElementById('atlas-inline-assets');if(!e)return;try{var d=JSON.parse(e.textContent||'{}');if(d.stargateUrl)window.__ATLAS_STARGATE_URL__=d.stargateUrl;if(d.dracoDecoder)window.__ATLAS_DRACO_DECODER__=d.dracoDecoder;e.textContent='';}catch(_){}})();`;
+const bootstrapInlineAssets = `(function(){var e=document.getElementById('atlas-inline-assets');if(!e)return;try{var d=JSON.parse(e.textContent||'{}');if(d.stationUrl)window.__ATLAS_STATION_URL__=d.stationUrl;if(d.stargateUrl)window.__ATLAS_STARGATE_URL__=d.stargateUrl;if(d.evaGroundUrl)window.__ATLAS_EVA_GROUND_URL__=d.evaGroundUrl;if(d.futureCourtyardUrl)window.__ATLAS_FUTURE_COURTYARD_URL__=d.futureCourtyardUrl;if(d.dracoDecoder)window.__ATLAS_DRACO_DECODER__=d.dracoDecoder;e.textContent='';}catch(_){}})();`;
 
-html = html.replace(/\s*<link rel="stylesheet" href="\.\/app\.css">/, () => `\n  <style>\n${css}\n  </style>`);
+if (!html.includes('id="web-style"') || !html.includes('id="web-entry"')) throw new Error('Missing offline entry markers');
+html = html.replace(/<script id="web-style">[\s\S]*?<\/script>/, () => `<style>\n${css}\n  </style>`);
 html = html.replace(
-  /\s*<script type="module" src="\.\/app\.js"><\/script>/,
+  /\s*<script type="module" id="web-entry">[\s\S]*?<\/script>/,
   () => `\n  <script id="atlas-inline-assets" type="application/json">${JSON.stringify(inlineAssets)}</script>\n  <script>${bootstrapInlineAssets}</script>\n  <script type="module">\n${js}\n  </script>`,
 );
 const tmpHtmlPath = resolve(out, 'atlas-drift.html.tmp');

@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict';
+import { advanceMotion, cancelMove, createMotion, queueMove } from '../src/aurora-motion.js';
+import { forecastLanding, toggleGear, trainingCourse } from '../src/traveller-sports.js';
+
+const flat = () => 0;
+const run=(floor=flat,hz=60,x=1,z=25)=>{
+  const p={x,z,yaw:0,jetpackVel:0,jetpackHeight:0};
+  const m=createMotion();
+  const course=m.outdoor=trainingCourse(floor);
+  const step=(keys='',n=1)=>{
+    const held=new Set(keys.split(' '));
+    for(let i=0;i<n;i++)advanceMotion(p,m,held,1/hz,1,false,floor,course.pads,false,null,course.solids,{id:'earth'});
+  };
+  const press=key=>queueMove(m,key);
+  const gear=()=>toggleGear(m,p);
+  return {p,m,step,press,gear,course};
+};
+const speeds=[];
+for (const hz of [30,60,120]) {
+  const ski=run(flat,hz);
+  ski.gear(); ski.step('KeyW',hz);
+  const speed=ski.m.speed;
+  speeds.push(speed);
+  assert(speed>10 && speed<16);
+  ski.step('',Math.floor(.2*hz));
+  assert(ski.m.speed>speed*.92,'preserve momentum');
+  ski.step('KeyD',Math.round(.4*hz));
+  assert(ski.p.yaw<-.25 && ski.m.carve>.3 && ski.m.vx>0);
+  ski.press('Space');ski.step('KeyZ',Math.round(.24*hz));
+  assert(ski.m.trick && ski.m.skating && ski.m.airborne);
+  ski.step('',Math.round(.62*hz));assert.equal(ski.m.note,'腾板抓板');
+  ski.step('KeyS',hz);assert.equal(ski.m.speed,0);
+  ski.gear();assert(!ski.m.skating);
+  ski.step('ControlLeft KeyW',hz);
+  assert(ski.m.crouch>.9 && ski.m.speed<3);
+  const wing=run(flat,hz);
+  wing.press('Space');wing.step('Space',hz);wing.gear();wing.step('KeyD',hz);
+  assert(wing.m.wing && wing.m.energy<90 && wing.p.jetpackVel>-3);
+  wing.gear();
+  for(let i=0;i<hz && !(wing.m.forecast?.time<=.35);i++)wing.step('KeyW');
+  assert(wing.m.forecast?.time<=.35);
+  wing.press('KeyZ');wing.step('KeyW',Math.ceil(hz*.38));
+  assert(wing.m.rollLeft>0 && !wing.m.airborne && wing.m.slideLeft===0);
+  assert.equal(wing.m.note,'受身缓冲');
+  cancelMove(wing.m);
+  assert(!wing.m.wing && !wing.m.rollLeft && !wing.m.forecast && !wing.m.skating);
+}
+assert(Math.max(...speeds)-Math.min(...speeds)<.005,'independent of frame rate');
+const slope=sign=>{
+  const {m,step,gear}=run((x,z)=>sign*z*.32);
+  gear();step('',40);return m.speed;
+};
+assert(slope(1)>6 && slope(-1)<.1,'downhill acceleration and uphill braking');
+const {p,m,step,press,course}=run(flat,60,-17,-7.12);
+step('KeyW');press('Space');step('KeyW',6);
+assert.equal(m.traverse?.kind,'vault');
+step('',34);assert(p.z<-10 && m.traverse===null && !m.airborne);
+step('KeyW',24);press('Space');step('KeyW',6);
+assert.equal(m.traverse?.kind,'grip');
+step('',50);assert.equal(p.jetpackHeight,course.pads[1].y);
+step('KeyW',7);press('Space');step('KeyW',26);
+assert(m.wallLeft>0 && m.wall>0);
+press('Space');step('KeyW',4);
+assert(m.airKick>.6 && m.vx>2 && !m.canKick);
+const cast={x:0,z:0,jetpackHeight:2,jetpackVel:-3};
+const motion={airborne:true,vx:0,vz:-6};
+assert(forecastLanding(cast,motion,flat,[],[],24)?.z<-1.2);
+const pad={x:0,z:-1.25,r:1,y:1};
+assert.equal(forecastLanding(cast,motion,flat,[pad],[],24).pad,pad);
+assert.equal(forecastLanding(cast,motion,flat,[],[{x:0,z:-1,r:.5,yMin:0,yMax:4}],24),null);
+const other=createMotion();
+toggleGear(other,p);assert(!other.skating && !other.wing);
+console.log('TRAVELLER_SPORTS_PASS', {speeds,wallJump:m.vx});

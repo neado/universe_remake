@@ -11,6 +11,9 @@
  * 纯程序化零外部贴图，0 每帧 GC，自带完整 dispose() 防止显存泄漏。
  */
 import * as THREE from 'three';
+import { flightProfile } from './earth-moon-flight.js';
+import { MARS_ENTRY_HEIGHT_KM, MARS_ORBIT_TILT, MARS_TOUCHDOWN_TIME, marsEntry } from './mars-entry.js';
+import { MARS_RADIUS_KM, MARTIAN_MOONS, setMartianMoonTopocentric } from './martian-surface-sky.js';
 import { isMainSaturn, SATURN_RING_INNER_RATIO, SATURN_RING_OUTER_RATIO } from './saturn-main-rings.js';
 import {
   createDeepSpaceObservatory,
@@ -36,6 +39,16 @@ import { createExtremeStarPhenomenon, createOrbitWonderBeacon, createStellarSphe
 
 const GAS_GIANT_IDS = new Set(['jupiter', 'saturn']);
 const ICE_GIANT_IDS = new Set(['uranus', 'neptune']);
+
+// The grand-orbit stage is a readable game-space projection. Preserve the
+// proven Earth reference radius while keeping smaller and larger real bodies
+// in the correct order instead of giving every terrestrial planet one shell.
+function readableRadius(realRadiusKm, referenceKm, base, exponent, min = .56, max = 1.42) {
+  const km = Number(realRadiusKm);
+  if (!Number.isFinite(km) || km <= 0) return base;
+  const ratio = THREE.MathUtils.clamp((km / referenceKm) ** exponent, min, max);
+  return base * ratio;
+}
 
 function normalizeColor(val, fallback = '#5cb4ff') {
   if (typeof val === 'string' && val.trim()) return val.trim();
@@ -87,7 +100,7 @@ export function resolveGrandOrbitScale(body, { isMoon = false, isStar = false } 
     const ringed = id === 'saturn' || Boolean(body?.hasRing || body?.ring || body?.rings);
     return {
       tier: 'gas-giant',
-      radius: 1680,
+      radius: readableRadius(body?.realRadiusKm, 69911, 1680, .30, .78, 1.08),
       orbitRatio: ringed ? 2.38 : 1.76,
       verticalDrop: ringed ? 0.34 : 0.44,
       nearClip: 0.30,
@@ -99,7 +112,7 @@ export function resolveGrandOrbitScale(body, { isMoon = false, isStar = false } 
     const ringed = id === 'uranus' || Boolean(body?.hasRing || body?.ring || body?.rings);
     return {
       tier: 'ice-giant',
-      radius: 1260,
+      radius: readableRadius(body?.realRadiusKm, 25362, 1260, .34, .82, 1.08),
       orbitRatio: ringed ? 2.02 : 1.66,
       verticalDrop: 0.42,
       nearClip: 0.28,
@@ -122,7 +135,7 @@ export function resolveGrandOrbitScale(body, { isMoon = false, isStar = false } 
   }
   return {
     tier: 'terrestrial',
-    radius: 960,
+    radius: readableRadius(body?.realRadiusKm, 6371, 960, .56),
     orbitRatio: 1.42,
     verticalDrop: 0.54,
     nearClip: 0.25,
@@ -158,6 +171,8 @@ export function createGrandOrbitStage({
   airless = false,
   createPlanetMesh = null,
   createSatelliteMesh = null,
+  flightWorld = null,
+  marsOrbit = false,
   skipBuiltinRings = false,
   sunDirection = null,
   wonderSpec = null,
@@ -168,6 +183,13 @@ export function createGrandOrbitStage({
   const id = String(body?.id || 'mars').toLowerCase();
   const scale = resolveGrandOrbitScale(body, { isMoon, isStar });
   const R = scale.radius;
+  const profile = flightProfile(flightWorld ?? (marsOrbit ? 'mars' : null));
+  if (profile) {
+    scale.flightWorld = profile.id;
+    scale.marsOrbit = profile.id === 'mars';
+    scale.orbitRatio = 1 + profile.orbitKm/profile.radiusKm;
+    scale.verticalDrop = scale.orbitRatio * Math.cos(MARS_ORBIT_TILT);
+  }
   const d = R * scale.orbitRatio;
   const dropY = R * scale.verticalDrop;
   const forwardZ = Math.sqrt(Math.max(100, d * d - dropY * dropY));
@@ -466,7 +488,9 @@ export function createGrandOrbitStage({
   } else if (!isMoon && Array.isArray(moons) && moons.length > 0) {
     const visibleMoons = moons.slice(0, 3);
     visibleMoons.forEach((mSpec, idx) => {
-      const mR = Math.max(24, R * (0.045 + idx * 0.012));
+      const moon = marsOrbit && MARTIAN_MOONS[mSpec.id === 'phobos' ? 0 : 1];
+      const mR = moon ? R * moon.radius / MARS_RADIUS_KM
+        : Math.max(24, R * (0.045 + idx * 0.012));
       const mMesh = typeof createSatelliteMesh === 'function'
         ? createSatelliteMesh(mSpec, mR)
         : new THREE.Mesh(
@@ -481,6 +505,13 @@ export function createGrandOrbitStage({
         primary.position.y + R * (0.95 + idx * 0.18),
         primary.position.z - Math.cos(angle) * dist * 0.45,
       );
+      if (moon) {
+        // Use the same phase for the transit meshes and the local orbital sky.
+        const offset = marsEntry(1).rotation - MARS_TOUCHDOWN_TIME * 2*Math.PI / (3600*moon.hours);
+        const v = setMartianMoonTopocentric(new THREE.Vector4(), moon, 0, MARS_ENTRY_HEIGHT_KM, offset);
+        mMesh.position.set(v.x, v.y, v.z).multiplyScalar(mR/v.w)
+          .applyAxisAngle(new THREE.Vector3(1,0,0), MARS_ORBIT_TILT).add(new THREE.Vector3(originX,0,originZ));
+      }
       if (mMesh.material?.uniforms?.uLight) mMesh.material.uniforms.uLight.value.copy(sunDir);
       animateSatellite(mSpec, mMesh, mR);
       group.add(mMesh);

@@ -1,0 +1,157 @@
+/* Small screens and touch controllers. The stick owns its pointer only. */
+#app.surface-mode #field-stick { display:none; }
+#app.surface-mode.approaching #expedition-strip.in-transit #route-commands button,
+#app.surface-mode.approaching #expedition-strip.in-transit #expedition-earth-helm {
+  border:0; border-radius:99px; min-height:40px; height:auto; padding:9px 15px;
+  color:var(--fh-ink); font:600 13px/1.25 var(--fh-font);
+  background:#10273c9c; box-shadow:var(--fh-edge); backdrop-filter:blur(14px);
+}
+#app.surface-mode.approaching #expedition-strip.in-transit #route-commands #route-skip:not(:disabled){
+  background:#f6faffed; color:#102537;
+}
+#app.surface-mode.earth-manual-flight #expedition-strip #route-commands #route-skip:disabled { display:none; }
+#app.surface-mode.earth-manual-flight #expedition-strip #route-commands button { min-width:0; }
+#app.surface-mode.approaching:not(.earth-manual-flight) #expedition-strip.in-transit { padding-bottom:var(--fh-b); }
+#app.surface-mode.earth-manual-flight #helm-sight svg { opacity:.83; width:clamp(128px,13vw,200px); }
+#app.surface-mode #atlas-menu:popover-open {
+  border-radius:22px; padding:10px; background:#102438da; border:1px solid #fff3;
+  color:#fff; backdrop-filter:blur(22px) saturate(1.22); box-shadow:0 18px 50px #00122e29;
+}
+#app.surface-mode #atlas-menu :is(button,a) { border-radius:13px; min-height:40px; }
+#app.surface-mode #atlas-menu :is(button,a):not(:hover) { border-color:transparent; }
+@media (hover:hover){
+  #app.surface-mode #field-head button:hover,
+  #app.surface-mode #world-nav :is(button,a):hover,
+  #app.surface-mode #field-toolbox #survey-actions button:hover,
+  #app.surface-mode #field-toolbox #expedition-strip button:hover { background-color:#ffffff38; }
+  #app.surface-mode #field-brief:hover { filter:drop-shadow(0 0 4px #ffd580); }
+}
+@media (pointer:coarse), (max-width:790px){
+  #app.surface-mode { --fh-x:max(12px,env(safe-area-inset-left)); --fh-r:max(12px,env(safe-area-inset-right));
+    --fh-y:max(12px,env(safe-area-inset-top)); --fh-b:max(16px,env(safe-area-inset-bottom)); }
+  #app.surface-mode #field-head button { width:44px; min-width:44px; height:44px; }
+  #app.surface-mode #field-head #field-nav { width:auto; }
+  #app.surface-mode #field-head .field-head-tools { padding:0; }
+  #app.surface-mode #field-head #field-camera,#app.surface-mode #field-head #field-more { padding:0; }
+  #app.surface-mode .touch-controls { display:none!important; }
+  #app.surface-mode:not(.hud-hidden) #field-stick:not([hidden]) {
+    display:grid; place-items:center; position:absolute; z-index:17; bottom:calc(var(--fh-b) + 4px);
+    left:calc(var(--fh-x) + 6px); width:108px; height:108px; box-sizing:border-box; border-radius:50%;
+    background:radial-gradient(#0d223944 45%,#0018356b); border:1px solid #ffffff4f;
+    box-shadow:inset 0 0 15px #ffffff1c,0 1px 6px #1f354817; backdrop-filter:none;
+    touch-action:none; user-select:none;
+  }
+  #field-stick::before,#field-stick::after {
+    content:''; position:absolute; width:5px; height:5px; border-radius:50%; background:#fff9; pointer-events:none;
+    box-shadow:0 46px #fffb,0 -46px #fffb,46px 0 #fffb,-46px 0 #fffb;
+  }
+  #field-stick::after { width:64px; height:64px; background:none; box-shadow:0 0 0 1px #ffffff40; }
+  #field-stick span { width:47px; height:47px; border-radius:50%; z-index:1; background:#eff8ff9c;
+    box-shadow:inset 0 1px 2px #fffe,0 2px 8px #071e3740; pointer-events:none; transition:transform .14s; }
+  #field-stick.engaged span { background:#fcffffeb; box-shadow:0 0 0 5px #fff4; transition:none; }
+  #app.surface-mode:not([data-field-sheet=tools]) #survey-actions {
+    position:absolute; display:block; z-index:17; bottom:var(--fh-b); right:var(--fh-r);
+    width:151px; height:138px; pointer-events:none;
+  }
+  #app.surface-mode:not([data-field-sheet=tools]) #survey-actions button { display:none; }
+  #app.surface-mode:not([data-field-sheet=tools]) #survey-actions button:is(#survey-lift,#survey-slide,#survey-dash,#survey-gear),
+  #app.surface-mode.earth-manual-flight #expedition-strip.in-transit #earth-helm-touch button:is([data-touch=climb],[data-touch=descend],[data-touch=boost]){
+    position:absolute; display:flex; pointer-events:auto; align-items:center; justify-content:center; box-sizing:border-box;
+    min-width:0; min-height:0; width:48px; height:48px; background:#0c203869; padding:0; margin:0;
+    border-radius:50%; font-size:0; border:1px solid #ffffff65; color:#fff; box-shadow:var(--fh-edge);
+    touch-action:none; backdrop-filter:blur(7px); user-select:none;
+  }
+  #app.surface-mode:not([data-field-sheet=tools]) #survey-actions button :is(kbd,span) {display:none;}
+  #app.surface-mode:not([data-field-sheet=tools]) #survey-actions button .field-glyph,
+  #app.surface-mode #earth-helm-touch .field-glyph { display:block; width:25px; height:25px; }
+  #app.surface-mode:not([data-field-sheet=tools]) #survey-actions button#survey-lift:is(#survey-lift) {
+    right:3px; bottom:7px; width:65px; height:65px; background:#eff9ffb8; color:#092137;
+  }
+  #survey-actions #survey-lift .field-glyph { stroke-width:2.2; }
+  #survey-slide { right:81px; bottom:4px; }
+  #survey-dash { right:64px; bottom:63px; }
+  #survey-gear { right:3px; bottom:84px; }
+  #app.surface-mode:not([data-field-sheet=tools]) #survey-actions #survey-gear[aria-pressed=true] { background:#daf6ffd9; color:#032438; }
+  #app.surface-mode #field-toolbox #survey-actions button:active,
+  #app.surface-mode #expedition-strip.in-transit #earth-helm-touch button:active { scale:.94; box-shadow:0 0 0 5px #ffffff7d; }
+  #app.surface-mode #field-metrics { bottom:calc(var(--fh-b) + 144px); max-width:176px; }
+  #app.surface-mode #survey-tools #field-metrics :is(#survey-pace,#survey-charge,#survey-feedback) { font-size:11px; padding:4px 8px; }
+  #app.surface-mode #survey-panel:not([hidden]) {
+    inset:calc(var(--fh-y) + 56px) auto auto var(--fh-x); max-width:calc(100vw - var(--fh-x) - var(--fh-r));
+  }
+  #app.surface-mode #survey-panel button:not(#field-brief),#app.surface-mode #survey-panel #wind-keys button { min-height:44px; padding:7px 12px; }
+  #app.surface-mode #survey-panel #field-brief { min-height:44px; }
+  #app.surface-mode #survey-panel #survey-next kbd,#app.surface-mode #survey-panel kbd { display:none; }
+  #app.surface-mode #survey-panel .survey-goal { font-size:13px; }
+  #app.surface-mode #survey-panel #survey-title { max-width:39vw; }
+  #app.surface-mode #survey-panel .survey-goal { min-height:36px; }
+  #app.surface-mode #survey-panel:not(.field-context) .survey-options button { min-width:52px; }
+  #app.surface-mode #survey-panel #field-brief { max-width:100%; }
+  #app.surface-mode #survey-panel #survey-next:not([hidden]) { min-height:44px; }
+  #app.surface-mode #survey-panel #survey-copy { font-size:12px; margin-bottom:8px; }
+  #app.surface-mode:not([data-field-sheet=brief]) #survey-panel.field-sport:not([hidden]) { max-width:calc(100vw - 28px); }
+  #app.surface-mode:is([data-field-sheet=nav],[data-field-sheet=tools]) #survey-panel:not([hidden]) { visibility:hidden; }
+  #app.surface-mode:not(.approaching)[data-field-sheet=tools] #field-toolbox :is(#survey-actions,#expedition-strip) :is(button,select) { min-height:44px; }
+  #app.surface-mode[data-field-sheet=tools] #field-done { min-height:44px; }
+  #app.surface-mode .toast { top:auto; bottom:calc(var(--fh-b) + 199px); pointer-events:none; }
+  #app.surface-mode.earth-manual-flight.approaching #expedition-strip.in-transit {
+    position:absolute; inset:auto 0 0; display:flex; justify-content:center; padding:0 0 var(--fh-b);
+    background:none; min-height:0; gap:0; width:100%; flex-direction:column;
+  }
+  #app.surface-mode.earth-manual-flight #expedition-strip.in-transit #route-console {
+    align-items:center; width:fit-content; gap:3px; height:46px; margin:0;
+  }
+  #app.surface-mode #expedition-strip.in-transit #route-console .flight-dial { width:61px; padding-top:4px; }
+  #app.surface-mode #expedition-strip.in-transit #route-console .flight-dial span { font-size:10px; }
+  #app.surface-mode #expedition-strip.in-transit #route-console .flight-dial strong { font-size:17px; }
+  #app.surface-mode #expedition-strip.in-transit #route-console .flight-dial small { font-size:10px; }
+  #app.surface-mode.earth-manual-flight #expedition-strip.in-transit #helm-vector {
+    margin:0; font-size:11px; line-height:1.3; width:128px;
+  }
+  #app.surface-mode.earth-manual-flight #helm-nav {
+    position:fixed; top:calc(var(--fh-y) + 54px); left:var(--fh-x); color:white; background:#081c31a3;
+    padding:7px 12px; border-radius:24px; font-size:12px;
+  }
+  #app.surface-mode.earth-manual-flight #expedition-strip.in-transit #route-commands {
+    position:fixed; top:calc(var(--fh-y) + 94px); left:var(--fh-x); gap:5px; width:auto; justify-content:flex-start;
+  }
+  #app.surface-mode.earth-manual-flight #expedition-strip.in-transit #route-commands button {
+    min-height:44px; padding:8px 14px; flex:none; font-size:12px; min-width:44px;
+  }
+  #app.surface-mode.earth-manual-flight #expedition-strip.in-transit #route-commands #route-reverse { min-width:44px; padding-inline:10px; }
+  #app.surface-mode.earth-manual-flight #expedition-strip.in-transit #route-commands #route-reverse svg { display:block; }
+  #app.surface-mode.earth-manual-flight #expedition-strip.in-transit #route-commands #reverse-label { display:none; }
+  #app.surface-mode.earth-manual-flight.approaching #expedition-strip.in-transit #earth-helm-touch:not([hidden]) {
+    display:block; position:absolute; inset:auto var(--fh-r) var(--fh-b) auto; width:130px; height:128px;
+    margin:0; pointer-events:none;
+  }
+  #app.surface-mode.earth-manual-flight #earth-helm-touch button:is([data-touch^=turn-],[data-touch^=throttle-],[data-action=camera]) { display:none; }
+  #app.surface-mode.earth-manual-flight #earth-helm-touch [data-touch=climb] { right:3px; bottom:65px; }
+  #app.surface-mode.earth-manual-flight #earth-helm-touch [data-touch=descend] { right:3px; bottom:5px; }
+  #app.surface-mode.earth-manual-flight #earth-helm-touch [data-touch=boost] { right:60px; bottom:34px; }
+  #app.surface-mode.approaching:not(.earth-manual-flight) #expedition-strip.in-transit #route-commands button { min-height:44px; padding:8px 12px; }
+}
+@media (max-height:545px) and (min-width:550px) {
+  #app.surface-mode { --fh-b:max(9px,env(safe-area-inset-bottom)); --fh-y:max(9px,env(safe-area-inset-top)); }
+  #app.surface-mode #survey-panel:not([hidden]) { max-height:calc(100dvh - 84px); overflow:auto; max-width:44vw; }
+  #app.surface-mode #survey-panel #survey-title { max-width:23vw; }
+  #app.surface-mode #survey-panel:not(.field-context):not([hidden]) { inset:var(--fh-y) auto auto 50%; transform:translateX(-50%); }
+  #app.surface-mode[data-field-sheet=brief] #survey-panel:not([hidden]) { inset:calc(var(--fh-y) + 52px) auto auto var(--fh-x); transform:none; }
+  #app.surface-mode #survey-panel:has(#wind-controls:not([hidden]),#survey-align:not([hidden])) { max-height:calc(100dvh - 194px); }
+  #app.surface-mode.earth-manual-flight.approaching #expedition-strip.in-transit {
+    flex-direction:row; align-items:center; gap:10px; min-height:60px;
+    padding-bottom:4px; background:linear-gradient(0deg,#04122cdd,transparent);
+  }
+  #app.surface-mode.earth-manual-flight #expedition-strip.in-transit #helm-nav { position:static; padding:0; background:none; }
+  #app.surface-mode.earth-manual-flight #expedition-strip.in-transit #helm-vector { width:184px; }
+  #app.surface-mode.earth-manual-flight #expedition-strip.in-transit #route-commands { position:static; width:auto; }
+  #app.surface-mode.earth-manual-flight #expedition-strip.in-transit #route-commands button { padding:8px 11px; }
+}
+@media(prefers-reduced-motion:reduce){
+  #app.surface-mode :is(#field-head,#field-toolbox,#field-stick,#survey-panel,#world-nav) * { transition:none!important; }
+}
+#app.surface-mode.reduced-motion :is(#field-head,#field-toolbox,#field-stick,#survey-panel,#world-nav) * { transition:none!important; }
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+  #app.surface-mode { --fh-glass:#12283d; }
+  #app.surface-mode :is(#field-stick,#field-head .field-head-tools,#field-toolbox,#survey-panel,#world-nav) { backdrop-filter:none; }
+}

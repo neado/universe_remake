@@ -78,8 +78,8 @@ function createExhaust(group) {
         vec3 axis=modelViewMatrix[2].xyz;
         vec2 projected=axis.xy+origin.xy*axis.z/max(1.,-origin.z);
         vec2 side=vec2(-projected.y,projected.x)/max(.0001,length(projected));
-        float width=(.30+.23*power+.56*boost)*(1.-.73*t);
-        vec3 p=origin+axis*t*(.8+power*4.6+boost*10.7);
+        float width=(.30+.23*power+.41*boost)*(1.-.82*t);
+        vec3 p=origin+axis*t*(.8+power*4.2+boost*8.1);
         p.xy+=side*position.x*width;
         vJet=vec2(position.x,t);
         gl_Position=projectionMatrix*vec4(p,1.);
@@ -93,11 +93,11 @@ function createExhaust(group) {
         float x=abs(vJet.x+.054*sin(t*14.-time*10.)*t);
         float pulse=.94+.06*sin(22.*t-12.*time);
         float diamond=.5+.5*cos(34.*t-1.1*sin(8.*time));
-        float radius=.20+.11*boost*diamond;
-        float core=exp(-x*x/(radius*radius))*(1.-smoothstep(.16,.95,t));
+        float radius=.16+.095*boost*diamond;
+        float core=exp(-x*x/(radius*radius))*(1.-smoothstep(.06,.82,t));
         float halo=(1.-smoothstep(.04,1.,x))*(1.-smoothstep(.24,1.,t));
-        float a=power*(.82*halo*pulse+.70*core);
-        vec3 hot=mix(tint,vec3(.94,1.,1.),min(1.,core*(1.3+.5*boost)));
+        float a=power*(.56*halo*pulse+.72*core);
+        vec3 hot=mix(tint,vec3(.94,1.,1.),core*(.68+.32*diamond));
         gl_FragColor=vec4(hot,min(a,1.));
         #include <colorspace_fragment>
       }`,
@@ -115,10 +115,10 @@ export function createFlightMotion(group) {
   const velocity=new THREE.Vector3();
   let previous, clock, lag=0, spool=0, cornerLag=0;
   const motion={
-    fov:0, pitch:0, yaw:0, pull:0, aim:0, power:0, skim:0, turn:0,
+    fov:0, pitch:0, yaw:0, pull:0, aim:0, power:0, skim:0, turn:0, sway:0, heave:0,
     reset(){
       flow.mesh.visible=exhaust.jets.visible=rush.mesh.visible=false;
-      spool=cornerLag=motion.skim=motion.turn=0;
+      spool=cornerLag=motion.skim=motion.turn=motion.sway=motion.heave=0;
       previous=undefined;
       lag=motion.fov=motion.pitch=motion.yaw=motion.pull=motion.aim=motion.power=0;
     },
@@ -132,14 +132,18 @@ export function createFlightMotion(group) {
       const air=1-smoothstep(p.height,15500,33500);
       const moving=smoothstep(speed,32,310);
       const thrust=manual.thrust;
-      const lift=clamp(-p.sink/390,-1,1)*(1-p.cruise);
+      // Orbital vertical thrusters can exceed the entire low-flight speed
+      // range in a single frame. Keep the high-altitude sightline steady
+      // until air density or actual forward travel warrants a camera cue.
+      const cameraDrive=air+(1-air)*smoothstep(p.horizontal,35,210);
+      const lift=clamp(-p.sink/390,-1,1)*(1-p.cruise)*cameraDrive;
       const load=clamp(Math.abs(p.bank),0,1);
       // Compare the present speed with a damped copy to get a bounded
       // acceleration cue. Do not integrate a lag on world positions.
       const travel=clamp(speed/415,0,1);
       if(fresh) lag=travel;
       lag=damp(lag,travel,3.1,dt);
-      const kick=travel-lag;
+      const kick=(travel-lag)*cameraDrive;
       const follow=(value,target,rate)=>fresh?target:damp(value,target,rate,dt);
       // The nozzle opens quickly, then the camera catches up. A sustained
       // burn produces one impulse. Releasing the key cannot retrigger it.
@@ -159,18 +163,31 @@ export function createFlightMotion(group) {
       cornerLag=follow(cornerLag,corner,3.1);
       const bite=clamp((corner-cornerLag)*2.6,0,1);
       const groundRush=motion.skim*(.43+.57*burn);
+      // A dive stretches the chase arm. As the nose levels out the stored
+      // speed decays more slowly than the vertical velocity. Use that lag
+      // to compress the arm once on recovery, without adding camera shake.
+      const energy=first?0:clamp((manual.energySpeed??0)/32,-1,1)*forward;
+      const recovery=Math.max(0,energy)*(1-smoothstep(p.sink,8,90));
+      // Move the boom in the ship's horizontal frame. Relative crosswind
+      // reverses after the roll, giving the camera a short inertial follow
+      // without ever smoothing world positions across a ridge or a teleport.
+      const slip=(manual.vx*Math.cos(p.yaw)-manual.vz*Math.sin(p.yaw))/Math.max(90,p.horizontal);
+      const drift=clamp(slip*4,-1,1)*forward;
+      const braking=manual.braking?clamp(-kick*3,0,1)*air:0;
+      motion.sway=follow(motion.sway,-1.28*motion.turn-.83*drift,7.8);
+      motion.heave=follow(motion.heave,1.25*corner+.85*bite+1.35*braking-.84*groundRush-.55*onset+.72*energy-1.6*recovery,7);
       velocity.set(manual.vx,manual.vy,manual.vz).normalize();
       rush.update(velocity,burn,Math.min(1,onset+.51*bite),dt,pilot.userData.variant==='solaris',
         groundRush,motion.turn);
       // Vertical thrust needs a gentler release than a forward burn. The
       // player still needs to see the same patch of ground when levelling.
-      motion.fov=follow(motion.fov,Math.min(32,3.4*moving+4.8*thrust+14.5*burn+
-        9*onset+5*kick*thrust+4.6*groundRush+1.6*corner+3.5*bite),2.8+3.2*thrust+9*onset+6*bite);
-      motion.pitch=follow(motion.pitch,.041*lift-.015*kick*thrust-.053*motion.skim-.018*bite,2.5+4*thrust);
+      motion.fov=follow(motion.fov,Math.min(32,3.4*moving*cameraDrive+4.8*thrust+14.5*burn+
+        9*onset+5*kick*thrust+4.6*groundRush+1.6*corner+3.5*bite+3.2*energy+1.1*recovery),2.8+3.2*thrust+9*onset+6*bite);
+      motion.pitch=follow(motion.pitch,.041*lift-.015*kick*thrust-.053*motion.skim-.018*bite-.014*energy+.033*recovery,2.5+4*thrust);
       // Lead into the bend, draw the fighter closer once the initial pull ends.
-      motion.pull=follow(motion.pull,1.8*burn+4.2*kick+5.6*onset+1.7*bite-3.1*groundRush-1.1*corner,6+7*onset);
-      motion.yaw=follow(motion.yaw,p.turnRate*.215+.053*motion.turn,7);
-      motion.aim=follow(motion.aim,p.turnRate*.066+.071*motion.turn,6.2);
+      motion.pull=follow(motion.pull,1.2*burn+4.2*kick+6.4*onset+1.7*bite-3.6*groundRush-1.1*corner-2.4*braking+2.1*energy-3.8*recovery,6+7*onset);
+      motion.yaw=follow(motion.yaw,p.turnRate*.13+.064*drift,8.8);
+      motion.aim=follow(motion.aim,p.turnRate*.10+.086*motion.turn,9.6);
       motion.power=follow(motion.power,Math.min(1,.64*thrust+.36*boost+.46*surge),12);
       const strength=air*moving*(.23+.17*boost+.09*load+.17*groundRush+.09*corner)
         *smoothstep(p.clearance,1,13);

@@ -28,7 +28,7 @@ let _templatePromise = null;
 let _cachedEnvOwner = null;
 let _cachedEnvTarget = null;
 
-function getSharedStargateLoader() {
+export function getSharedStargateLoader() {
   if (_sharedGltfLoader) return _sharedGltfLoader;
   const manager = new THREE.LoadingManager();
   const inlineDraco = typeof window !== 'undefined' ? window.__ATLAS_DRACO_DECODER__ : null;
@@ -217,7 +217,7 @@ function buildPlaceholderRing(radius) {
   return { placeholder, innerGold, outerGold };
 }
 
-function disposeObjectTree(root, { keepSharedGeometries = false } = {}) {
+function disposeObjectTree(root, { keepSharedGeometries = false, retireMaterial } = {}) {
   if (!root) return;
   const disposedMats = new Set();
   const disposedGeos = new Set();
@@ -230,7 +230,8 @@ function disposeObjectTree(root, { keepSharedGeometries = false } = {}) {
     for (const m of ms) {
       if (m?.dispose && !disposedMats.has(m)) {
         disposedMats.add(m);
-        m.dispose();
+        if (retireMaterial) retireMaterial(m);
+        else m.dispose();
       }
     }
   });
@@ -258,6 +259,7 @@ export function createSharedStargateAsset({
   pearlEnv = 1.48,
   includeLight = false,
   onLoaded = null,
+  retireMaterial = null,
 } = {}) {
   const safeR = Math.max(1, Number(radius) || 34);
   const gateScale = safeR / STARGATE_MODEL_RING_RADIUS;
@@ -315,7 +317,7 @@ export function createSharedStargateAsset({
     group.add(cloned);
     if (fallback.placeholder.parent === group) {
       group.remove(fallback.placeholder);
-      disposeObjectTree(fallback.placeholder);
+      disposeObjectTree(fallback.placeholder, { retireMaterial });
     }
     group.userData.stargateAssetReport = {
       loaded: true,
@@ -359,17 +361,22 @@ export function createSharedStargateAsset({
       }
     },
     dispose() {
+      if (disposed) return;
       disposed = true;
+      // The chart may be closed while the asynchronous portal shader is
+      // still linking. Give it to the same queue as ordinary chart meshes.
+      group.remove(portalMesh);
       portalMesh.geometry?.dispose?.();
-      portalFx.dispose();
+      if (retireMaterial) retireMaterial(portalFx.material);
+      else portalFx.dispose();
       if (fallback.placeholder.parent === group) {
         group.remove(fallback.placeholder);
-        disposeObjectTree(fallback.placeholder);
+        disposeObjectTree(fallback.placeholder, { retireMaterial });
       }
       if (glbRoot) {
         // GLB 克隆节点共享模板缓冲几何，仅释放克隆后的材质，保留共享模板供再次进入秒加载
         group.remove(glbRoot);
-        disposeObjectTree(glbRoot, { keepSharedGeometries: true });
+        disposeObjectTree(glbRoot, { keepSharedGeometries: true, retireMaterial });
         glbRoot = null;
       }
       if (localLights) {

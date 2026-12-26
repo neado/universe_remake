@@ -3,9 +3,44 @@ import { Group,Vector3,PerspectiveCamera } from 'three';
 import { STAR_SYSTEMS } from '../src/explore/explore-systems-catalog.js';
 import { skyFamily,createPass } from '../src/explore/sky-pass.js';
 import { updateSkyLayer,passCue } from '../src/explore/sky-navigation.js';
+import { readBearing } from '../src/explore/echo-bearing.js';
+
+// The marker follows the camera, but steering instructions follow the hull.
+// These can point in different directions while a pilot is looking around.
+for (const [width,height] of [[1440,840],[390,844],[844,390]]) {
+  const camera=new PerspectiveCamera(60,width/height,.035,55000);
+  const target=new Vector3();
+  const shipPos=new Vector3(), shipForward=new Vector3(0,0,-1);
+  const skyPass={index:1,radius:1,at:i=>{assert.equal(i,1);return target.clone();}};
+  const scene={camera,skyPass,shipPos,shipForward};
+  const view={width,height,panel:{right:359,bottom:height<500?237:285},touch:width<900};
+  for (const [x,y,z] of [[0,0,1],[1,0,1],[-1,0,1],[0,1,0],[0,-10,-1],[-1,1,-1]]) {
+    target.set(x,y,z);
+    const cue=passCue(scene,view);
+    assert(cue.offscreen && Number.isFinite(cue.arrow));
+    assert(Math.abs(cue.x)<1 && Math.abs(cue.y)<1);
+    assert((cue.x+1)*width/2>view.panel.right || (1-cue.y)*height/2>view.panel.bottom);
+    if (view.touch) assert((cue.x+1)*width/2>=145 || (1-cue.y)*height/2<=height-194);
+    if (!y) assert.equal(Math.sign(cue.x),x<0?-1:1);
+  }
+  target.set(1,0,-1);
+  camera.lookAt(target);
+  camera.updateMatrixWorld();
+  const reading=readBearing(skyPass,shipPos,shipForward);
+  assert.equal(reading.direction,'向右');
+  assert.equal(Math.round(reading.correction),45);
+  assert(Math.abs(passCue(scene).x)<1e-5);
+  shipForward.copy(target).normalize();
+  assert(readBearing(skyPass,shipPos,shipForward).aligned);
+}
 
 const ids = new Set();
 const kinds = new Set();
+// These three routes follow landmarks on the native globes. Adding the
+// generic plume would obscure the terrain and imply volcanic activity.
+const terrainRoutes = new Map([
+  ['imp-gas-moon','terraces'], ['car-ice-moon','wedge-terrain'], ['dys-lava','rift-lake'],
+]);
 let points=0, manual=0, released=0;
 for(const system of STAR_SYSTEMS) {
   let count=0;
@@ -33,7 +68,13 @@ for(const system of STAR_SYSTEMS) {
     updateSkyLayer(scene,system.starPos,true);
     const layer=scene.skyLayer;
     assert.equal(layer.root.parent,item.mesh);
-    assert(layer.root.children.length>0);
+    if (terrainRoutes.has(spec.id)) {
+      assert.equal(p.kind,terrainRoutes.get(spec.id));
+      assert.equal(layer.root.children.length,0,spec.id);
+      terrainRoutes.delete(spec.id);
+    } else {
+      assert(layer.root.children.length>0,spec.id);
+    }
     assert.equal(layer.root.scale.x,p.radius);
     ship.addScaledVector(p.aim,ship.distanceTo(p.at(0)));
     assert(p.sample(ship,.016),spec.id);
@@ -70,6 +111,7 @@ for(const system of STAR_SYSTEMS) {
   }
   assert(count>0,system.id);
 }
+assert.equal(terrainRoutes.size,0);
 assert.equal(ids.size,82);
 assert.equal(STAR_SYSTEMS.length,11);
 console.log(JSON.stringify({status:'PASS',systems:STAR_SYSTEMS.length,targets:ids.size,kinds:kinds.size,manual,points,released}));

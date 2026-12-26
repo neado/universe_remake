@@ -419,8 +419,8 @@ function buildPulsarPhenomenon(radius) {
       rotor.rotation.y += d * 0.82;
       eqDisk.rotation.z -= d * 0.018;
     },
-    dispose() {
-      disposeTreeKeepingSharedTex(group, field);
+    dispose({ sceneOwnsTree = false } = {}) {
+      if (!sceneOwnsTree) disposeTreeKeepingSharedTex(group, field);
     },
   };
 }
@@ -602,8 +602,8 @@ function buildBinaryAccretionPhenomenon(radius) {
       blueFx.uniforms.uTime.value = time;
       orbitPivot.rotation.y += Math.min(0.1, dt || 0.016) * 0.10;
     },
-    dispose() {
-      disposeTreeKeepingSharedTex(group, field);
+    dispose({ sceneOwnsTree = false } = {}) {
+      if (!sceneOwnsTree) disposeTreeKeepingSharedTex(group, field);
     },
   };
 }
@@ -640,9 +640,9 @@ function buildDysonPhenomenon(radius) {
       starFx.uniforms.uTime.value = time;
       dyson.update(dt || 0.016);
     },
-    dispose() {
+    dispose({ sceneOwnsTree = false } = {}) {
       dyson.dispose();
-      disposeTreeKeepingSharedTex(star, field);
+      if (!sceneOwnsTree) disposeTreeKeepingSharedTex(star, field);
     },
   };
 }
@@ -752,7 +752,9 @@ function buildSupernovaNebulaPhenomenon(radius) {
     setBand,
     getBand: () => uniforms.band.value,
     update(time) { seconds.value = time; },
-    dispose() { disposeTreeKeepingSharedTex(group, field); },
+    dispose({ sceneOwnsTree = false } = {}) {
+      if (!sceneOwnsTree) disposeTreeKeepingSharedTex(group, field);
+    },
   };
 }
 
@@ -794,8 +796,8 @@ export function createExtremeStarPhenomenon(phenomenon, radius = 8) {
       update(time) {
         bh.clockUniform.value = time;
       },
-      dispose() {
-        disposeTreeKeepingSharedTex(bh.group, getSharedWonderField());
+      dispose({ sceneOwnsTree = false } = {}) {
+        if (!sceneOwnsTree) disposeTreeKeepingSharedTex(bh.group, getSharedWonderField());
       },
     };
   }

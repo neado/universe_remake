@@ -1,4 +1,5 @@
 import { ECHO_I, PARENT, ECHO_HEIGHT, ECHO_SUN, LIGHT_ANGLE, SECTIONS, echoPixels, sutureCenter } from './terrain.js';
+import { ARTISAN_DETAIL_GLSL } from '../../scene/celestial-primitives.js';
 
 const terrainGLSL = /* glsl */`
 uniform sampler2D uEchoMap;
@@ -31,34 +32,41 @@ void main(){
 const fragment = /* glsl */`
 ${terrainGLSL}
 ${vary}
+${ARTISAN_DETAIL_GLSL}
 void main(){
   vec3 n=normalize(eN), v=normalize(eToEye);
   vec3 g=normalize(cross(abs(n.y)<.98?vec3(0,1,0):vec3(1,0,0),n)), r=cross(n,g);
   const float e=.006;
   float dx=(echoH(normalize(n+e*g))-echoH(normalize(n-e*g)))/(2.*e);
   float dy=(echoH(normalize(n+e*r))-echoH(normalize(n-e*r)))/(2.*e);
-  vec3 N=normalize(n-g*dx-r*dy);
+  vec3 mGrad=artMicroGrad(n,g,r);
+  vec3 N=normalize(n-g*dx-r*dy-mGrad*.56);
   vec4 c=echoTex(n);
-  vec3 ice=mix(vec3(.19,.285,.38),vec3(.78,.86,.89),clamp((c.g-.30)*1.55,0.,1.));
-  vec3 granular=mix(vec3(.29,.285,.29),vec3(.56,.51,.45),c.g);
-  vec3 rock=mix(ice,granular,min(.65,pow(c.b,1.14)*.78));
+  float grit=artN3(n*76.)-.5, micro=artN3(n*188.)-.5;
+  float fold=artStone(n*10.2+artWarp(n)*1.7);
+  vec3 ice=mix(vec3(.075,.155,.245),vec3(.82,.91,.96),clamp((c.g-.26)*1.55+.16*(fold-.5),0.,1.));
+  vec3 granular=mix(vec3(.16,.18,.22),vec3(.62,.52,.44),clamp(c.g+.18*grit,0.,1.));
+  vec3 rock=mix(ice,granular,min(.62,pow(c.b,1.12)*.74));
+  rock*=.90+.18*grit+.09*micro;
   vec3 L=normalize(uEchoMode==0?eSun:eCompare);
   float horizon=dot(n,L), inc=max(0.,dot(N,L)), eye=max(.03,dot(n,v));
   vec3 along=normalize(L-horizon*n+vec3(.0002,0.,0.));
   float nearBlock=(echoH(normalize(n+.022*along))-HI*(c.r-.41))/.022;
-  // A soft local horizon for oblique light. A shallow glacial relief should
-  // not turn into two solid ink stripes in high sunlight.
-  float day=smoothstep(-.035,.048,horizon);
+  float day=smoothstep(-.055,.065,horizon);
   float escapeShadow=1.-.72*smoothstep(.025,.27,nearBlock-horizon)
     * (1.-smoothstep(.14,.63,horizon));
-  float diffuse=mix(max(0.,horizon),inc,uEchoMode==0?.76:.98);
-  float matte=(.71*diffuse + .34*diffuse/max(.29,diffuse+eye))*day*escapeShadow;
-  vec3 lit=rock*(matte*(uEchoMode==0?1.21:1.88)+.065*(.54+.46*day));
+  float diffuse=mix(max(0.,horizon),inc,uEchoMode==0?.82:.98);
+  float matte=(.72*diffuse + .34*diffuse/max(.29,diffuse+eye))*day*escapeShadow;
+  vec3 H=normalize(L+v);
+  float iceSpec=pow(max(0.,dot(N,H)),34.)*(1.-c.b*.7)*day*escapeShadow*.52;
+  float rim=pow(1.-eye,3.1);
+  vec3 keyCol=mix(vec3(1.10,.92,.76),vec3(1.02,1.08,1.16),clamp(horizon+.15,0.,1.));
+  vec3 lit=rock*(matte*(uEchoMode==0?1.24:1.88)*keyCol+.042*(.52+.48*day))+vec3(.78,.92,1.0)*iceSpec;
   lit*=1.-c.a*.22;
-  lit+=vec3(.006,.011,.019)*(1.-day)*smoothstep(0.,.65,eye);
-  // Diagnostic albedo is explicitly texture only, not false-colour terrain.
+  lit+=rock*vec3(.042,.088,.165)*(.30+.70*clamp(dot(N,-L),0.,1.));
+  lit+=vec3(.38,.74,.98)*rim*(.05+.46*smoothstep(-.20,.45,horizon));
   if(uEchoMode==3)lit=vec3(.08+.70*c.g)*(.64+.35*pow(eye,.43));
-  gl_FragColor=vec4(lit,1.);
+  gl_FragColor=vec4(max(lit,vec3(0.)),1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }

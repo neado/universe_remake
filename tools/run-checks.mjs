@@ -180,12 +180,22 @@ function runNodeStep(id, cmd, args, logDir) {
 
 const { profile, noCache, files } = parseArgs(process.argv.slice(2));
 const logDir = createLogDir();
-const cachePath = resolveCachePath();
+// An isolated verification must not replace the shared cache on completion.
+const cachePath = noCache ? null : resolveCachePath();
 const cache = noCache ? { schemaVersion: CACHE_SCHEMA_VERSION, entries: {} } : loadCache(cachePath);
 
 const allProbes = [
   ['probe-flight', 'src/explore/flight-controller.probe.mjs'],
   ['probe-warp', 'src/explore/warp-framing.probe.mjs'],
+  ['check-sky-passes', 'tools/check-sky-passes.mjs'],
+  ['check-echo-routes', 'tools/check-echo-routes.mjs'],
+  ['check-pass-resume', 'tools/check-pass-resume.mjs'],
+  ['check-expeditions', 'tools/check-expeditions.mjs'],
+  ['check-free-drift', 'tools/check-free-drift.mjs'],
+  ['check-flight-systems', 'tools/check-flight-systems.mjs'],
+  ['check-arrival-paths', 'tools/check-arrival-paths.mjs'],
+  ['check-flypast', 'tools/check-flypast.mjs'],
+  ['check-flight-lens', 'tools/check-flight-lens.mjs'],
   ['probe-harbour', 'src/explore/harbour.probe.mjs'],
   ['probe-delivery', 'src/explore/delivery.probe.mjs'],
   ['probe-explore-save', 'src/explore/explore-save.probe.mjs'],
@@ -205,6 +215,7 @@ const allProbes = [
   ['check-aurora-body', 'tools/check-aurora-body.mjs'],
   ['check-atlas-visual', 'tools/check-atlas-visual.mjs'],
   ['check-destinations', 'tools/check-destinations.mjs'],
+  ['check-atlas-flight-catalog', 'tools/check-atlas-flight-catalog.mjs'],
   ['check-landing-grid', 'tools/check-landing-grid.mjs'],
   ['check-terrain-detail', 'tools/check-terrain-detail.mjs'],
   ['test-atlas-return', 'tools/test-atlas-return.mjs'],
@@ -219,8 +230,10 @@ const allProbes = [
   ['check-surface-upgrades', 'tools/check-surface-upgrades.mjs'],
   ['check-grand-orbit', 'tools/check-grand-orbit.mjs'],
   ['check-atlas-warp-drive', 'tools/check-atlas-warp-drive.mjs'],
+  ['check-flight-framing', 'tools/check-flight-framing.mjs'],
   ['check-wonder-expedition', 'tools/check-wonder-expedition.mjs'],
   ['check-explore-celestials', 'tools/check-explore-celestials.mjs'],
+  ['check-warp-scale-cinema', 'tools/check-warp-scale-cinema.mjs'],
 ];
 
 const steps = [];
@@ -264,6 +277,9 @@ for (const [id, probePath] of selectedProbes) {
     const inputs = [...collectModuleGraph(probePath)];
     if (id === 'probe-asset-pipeline') {
       inputs.push(...listDirFiles('src/combat', (f) => /\.(m?js)$/.test(f)));
+    }
+    if (id === 'check-expeditions') {
+      inputs.push(...listDirFiles('assets/expeditions', f => f.endsWith('.webp')));
     }
     steps.push({ id, cmd: process.execPath, args: [probePath], inputs });
   }
@@ -363,7 +379,7 @@ for (const step of steps) {
 }
 
 try {
-  writeFileSync(cachePath, JSON.stringify(cache, null, 2) + '\n', 'utf8');
+  if (cachePath) writeFileSync(cachePath, JSON.stringify(cache, null, 2) + '\n', 'utf8');
 } catch { /* Non-fatal cache write error */ }
 
 const summary = {

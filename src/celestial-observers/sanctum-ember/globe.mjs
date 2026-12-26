@@ -78,12 +78,12 @@ void main(){
   #include <colorspace_fragment>
 }
 `;
-function makeLimb(THREE,radius){
+function makeLimb(THREE,radius,uLight){
   const limb=new THREE.Mesh(new THREE.SphereGeometry(radius*1.0175,72,46),new THREE.ShaderMaterial({
     vertexShader:`varying vec3 p,n;void main(){p=(modelMatrix*vec4(position,1.)).xyz;n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
     fragmentShader:`uniform vec3 uLight;varying vec3 p,n;void main(){vec3 N=normalize(n);float mu=abs(dot(N,normalize(cameraPosition-p)));float c=1.-mu;float daylight=.22+.78*smoothstep(-.22,.48,dot(N,normalize(uLight)));float veil=pow(clamp(c,0.,1.),5.3)*smoothstep(.005,.16,mu);gl_FragColor=vec4(.88,.48,.22,veil*daylight*.27);}`,
     side:THREE.BackSide,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,
-    uniforms:{uLight:{value:new THREE.Vector3(-.6,.4,.6).normalize()}},
+    uniforms:{uLight},
   }));
   limb.name='sanctum-ember-dust-limb';
   return limb;
@@ -97,7 +97,8 @@ export function createEmberGlobe(THREE,radius){
   const model=new THREE.Mesh(new THREE.SphereGeometry(radius,168,112),mat);
   model.geometry.computeBoundingSphere();
   model.geometry.boundingSphere.radius=radius*1.018;
-  const dust=makeLimb(THREE,radius);
+  // The system view updates only the primary. Share its light within this globe.
+  const dust=makeLimb(THREE,radius,mat.uniforms.uLight);
   model.add(dust);model.userData.emberOrbit=ID;model.userData.emberDust=dust;
   if(typeof globalThis.Image==='function'){
     let dead=false,ready=0,color=null,relief=null;
@@ -125,7 +126,6 @@ export function setEmberView(globe,site,light){
   else if(light==='right')uniforms.uLight.value.set(.978,.117,.163).normalize();
   else uniforms.uLight.value.copy(globe.userData.emberNatural);
   globe.userData.emberDust.visible=light==='natural';
-  globe.userData.emberDust.material.uniforms.uLight.value.copy(uniforms.uLight.value);
   return true;
 }
 export function frameEmberOrbit(stage,{originX,originZ}){

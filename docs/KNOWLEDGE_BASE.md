@@ -1,6 +1,12 @@
 # ATLAS DRIFT 项目知识库
 
-新会话读取 [执行约定](../AGENTS.md) 和 [当前状态索引](PROJECT_COMPLETION.md#当前状态索引)，按下表搜索所需符号，专项 Skill 把数值和细节放在 references。建筑设计的当前总览见 [ELYSANTHEM 水晶庭院建筑设计更新](FUTURE_COURTYARD_DESIGN.md)。本次会话的合并边界和日志遗留见 [会话交接记录](SESSION_HANDOFF_20261224.md)。先读任务对应行；历史资料在定位复现、回退或比较时按需查阅。
+新会话读取 [执行约定](../AGENTS.md) 和 [当前状态索引](PROJECT_COMPLETION.md#当前状态索引)，按下表搜索所需符号，专项 Skill 把数值和细节放在 references。建筑设计的当前总览见 [ELYSANTHEM 水晶庭院建筑设计更新](FUTURE_COURTYARD_DESIGN.md)。本次会话的合并边界和日志遗留见 [会话交接记录](SESSION_HANDOFF_20261224.md)。
+
+### 2026-12-26 地表运动、探索和机内驾驶
+
+[玩法与验收](TRAVELLER_GAMEPLAY.md) 收录庭院直达入口、输入映射、风车双路线、驾驶舱、触屏遮挡修复和隔离验证记录。
+
+先读任务对应行；历史资料在定位复现、回退或比较时按需查阅。
 
 ### 2026-12-24 水晶庭院室内角色、二楼与农业环带
 

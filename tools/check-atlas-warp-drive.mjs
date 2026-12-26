@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { createIntraWarp, createInterstellarWarp, orbitArrivalScale } from '../src/scene/atlas-warp-fx.js';
 import { createCosmicCruiser } from '../src/scene/cosmic-cruiser.js';
+import { advanceWarpDust, createWarpDust, stellarDrive } from '../src/scene/warp-dust.js';
+import { createWarpExitRing } from '../src/scene/warp-exit-ring.js';
 import {
   buildInterstellarWarpTargets,
   buildIntraSystemWarpTargets,
@@ -18,6 +20,55 @@ function run(name, fn) {
   fn();
   passed.push(name);
 }
+
+run('warp particles accelerate through ignition, step independently of FPS and share the exit crest', () => {
+  assert.equal(stellarDrive('charging',0),0);
+  assert.ok(Math.abs(stellarDrive('charging',1)-stellarDrive('streaking',0))<.009);
+  assert.ok(stellarDrive('streaking',.135)>stellarDrive('streaking',.5));
+  assert.ok(Math.abs(stellarDrive('streaking',1)-stellarDrive('exit',0))<1e-6);
+  assert.equal(stellarDrive('exit',1),0);
+  const field = createWarpDust(THREE);
+  const {uTravel,uOpacity} = field.material.uniforms;
+  const seed = field.instanceMatrix.version;
+  for (let i=0;i<30;i++) advanceWarpDust(field,1/30,1);
+  const oneSecond = uTravel.value;
+  uTravel.value=0;
+  for (let i=0;i<120;i++) advanceWarpDust(field,1/120,1);
+  assert.ok(Math.abs(oneSecond-uTravel.value)<1e-6);
+  assert.equal(seed,field.instanceMatrix.version);
+  advanceWarpDust(field,1/60,0);
+  assert.equal(field.visible,false);
+  assert.equal(uOpacity.value,0);
+  const ring = createWarpExitRing();
+  const flecks = ring.getObjectByName('WarpWaveSparks');
+  assert.equal(flecks.material.uniforms.uProgress,ring.material.uniforms.uProgress);
+  assert.equal(flecks.material.uniforms.uTime,ring.material.uniforms.uTime);
+});
+
+run('ribbon streams follow the sculpted lips and discharge along the hull axis', () => {
+  const ship = createCosmicCruiser(new THREE.Scene());
+  const pivot = ship.root.getObjectByName('Starship_RibbonPivot');
+  const pulse = ship.shipPivot.userData.ribbonPulse;
+  ship.setWarpEnvelope(.9,0,1);
+  const streams = pivot.children.map(b=>b.getObjectByName('RibbonIonStream'));
+  for (let step=0;step<60;step++) {
+    ship.shipPivot.userData.advance(1/60,1.7);
+    ship.setWarpEnvelope(.9,step/60,1);
+    for (const stream of streams) {
+      assert.ok(stream.visible);
+      const {uRail,uAft,uAngle} = stream.material.uniforms;
+      assert.ok(uRail.value.every(v=>v.length()>.6 && v.length()<3.1));
+      const axis=uAft.value.clone().applyQuaternion(stream.parent.quaternion).applyQuaternion(pivot.quaternion);
+      assert.ok(axis.distanceTo(new THREE.Vector3(0,0,-1))<1e-6);
+      assert.ok(Math.abs(pulse.x-(uAngle.value-.165*.14))<1e-6);
+    }
+  }
+  assert.ok(pulse.x>0 && pulse.y===1);
+  ship.setWarpEnvelope(null);
+  assert.ok(streams.every(s=>!s.visible) && pulse.y===0);
+  ship.setWarpEnvelope(.8,1,1);
+  assert.ok(streams.every(s=>s.visible && s.parent.children.length===1));
+});
 
 run('filigree flagship keeps sculpted sections closed and stages independent', () => {
   const live = createCosmicCruiser(new THREE.Scene());
@@ -218,22 +269,37 @@ run('interstellar warp mirrors Explore WarpCosmosField with cruiser and zero whi
   assert.equal(inter.hasWhiteFogShell, false);
   assert.equal(inter.cosmosField.galaxies.length, 5);
   assert.equal(inter.cosmosField.nebulae.length, 6);
-  assert.equal(inter.cosmosField.dopplerStarData.length, 620);
+  let dust;
+  inter.warm({compile(scene) {
+    scene.traverse(obj => {
+      if (obj.isInstancedMesh && obj.material.uniforms?.uTravel && obj.material.uniforms?.uStretch) dust=obj;
+    });
+  }});
+  assert(dust && dust.count>0 && dust.geometry.type==='PlaneGeometry');
+  assert(!inter.cosmosField.group.children.some(o=>o.isInstancedMesh && o.geometry.type==='BoxGeometry'));
+  const version = dust.instanceMatrix.version;
 
   drive.start(dest, { mode: 'interstellar' });
   inter.begin(camera, dest);
   let sawStreakingCruiser = false;
   let sawCosmosVisible = false;
+  let sawDust = false;
   for (let i = 0; i < 210; i += 1) {
     const f = drive.step(1 / 60);
     inter.step(camera, f, 1 / 60);
     if (f.phase === 'streaking') {
       if (inter.cruiser.root.visible) sawStreakingCruiser = true;
       if (inter.cosmosField.group.visible) sawCosmosVisible = true;
+      const { uTravel, uOpacity, uAccent } = dust.material.uniforms;
+      if (dust.visible && uTravel.value > 0 && uOpacity.value > .1) {
+        assert(uAccent.value.equals(new THREE.Color(dest.accentHex)));
+        sawDust = true;
+      }
     }
     if (!f.active) break;
   }
   assert.ok(sawStreakingCruiser, '系外跃迁巡航期应展示追尾白玉探索星舰');
+  assert(sawDust && !dust.visible && dust.instanceMatrix.version === version);
   assert.ok(sawCosmosVisible, '系外跃迁巡航期应展示探索版同款 WarpCosmosField 星系群与星云');
   assert.equal(inter.isActive, false, '跃迁结束后应自动清理隐藏');
   assert.equal(inter.cruiser.root.visible, false, '跃迁结束后星舰应隐藏');

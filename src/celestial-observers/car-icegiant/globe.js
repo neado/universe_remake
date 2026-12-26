@@ -1,9 +1,9 @@
 import {frame,MODES,TILT} from './model.js';
+import {ARTISAN_DETAIL_GLSL} from '../../scene/celestial-primitives.js';
 const glNoise=`
-float hash3(vec3 p){p=fract(p*.3183099+vec3(.51,.27,.92));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-float ni(vec3 p){vec3 a=floor(p),t=fract(p);t=t*t*(3.-2.*t);return mix(
-mix(mix(hash3(a),hash3(a+vec3(1,0,0)),t.x),mix(hash3(a+vec3(0,1,0)),hash3(a+vec3(1,1,0)),t.x),t.y),
-mix(mix(hash3(a+vec3(0,0,1)),hash3(a+vec3(1,0,1)),t.x),mix(hash3(a+vec3(0,1,1)),hash3(a+vec3(1,1,1)),t.x),t.y),t.z);}
+${ARTISAN_DETAIL_GLSL}
+float hash3(vec3 p){return artH3(p);}
+float ni(vec3 p){return artN3(p);}
 float ft(vec3 p){return .56*ni(p)+.29*ni(p*2.13)+.15*ni(p*4.32);}
 float curve(float q,float width){return exp(-(q*q)/(width*width));}
 `;
@@ -22,53 +22,66 @@ function globeMat(T,r){
  uniform vec3 uSunLocal;${glNoise}
  void main(){
   vec3 p=normalize(Body);
+  vec3 sw=p+artWarp(p*vec3(1.0,2.2,1.0))*.11;
   float lat=p.y;
   float longitude=atan(p.x,p.z);
-  float streaks=ft(p*vec3(9.9,32.1,9.9)+.12);
-  float billows=ft(p*vec3(25.,12.,25.)+vec3(1.,2.7,5.2));
-  float eased=smoothstep(.21,.85,streaks);
-  float broad=(.51+.12*cos(lat*18.+.7*sin(longitude*3.)))*.66+.34*eased;
-  vec3 marine=mix(vec3(.010,.062,.184),vec3(.041,.160,.287),broad);
-  float navyShade=.018*curve(lat-.22,.116);
-  marine-=vec3(.005,.040,.062)*navyShade*6.;
+  float macro=artStone(sw*vec3(3.4,9.5,3.4)+2.1)-.5;
+  float meso=artStone(sw*vec3(9.5,28.0,9.5)+macro*2.4)-.5;
+  float silk=artN3(sw*vec3(28.,78.,28.)+meso*2.2)-.5;
+  float billows=ft(sw*vec3(24.,12.,24.)+vec3(1.,2.7,5.2));
+  float yB=lat+macro*.13+meso*.052;
+  float broad=clamp(.50+.26*cos(yB*24.+.85*sin(longitude*3.+macro*4.))+.14*sin(yB*56.+meso*5.)+silk*.24,0.,1.);
+  // 深海蓝宝石到清澈青瓷冰蓝丝绸对流云带
+  vec3 deepOcean=vec3(.009,.042,.158);
+  vec3 azure=vec3(.048,.22,.42);
+  vec3 frostCirrus=vec3(.44,.78,.94);
+  vec3 marine=mix(deepOcean,azure,smoothstep(.10,.62,broad));
+  marine=mix(marine,frostCirrus,smoothstep(.58,.94,broad+silk*.28)*.72);
+  float navyShade=.024*curve(lat-.20,.11);
+  marine-=vec3(.005,.040,.065)*navyShade*5.;
   float south=1.-smoothstep(-.92,-.73,lat);
   float darkBorder=curve(lat+.842+.017*sin(longitude*3.+.6),.038);
-  vec3 hood=mix(vec3(.012,.040,.100),vec3(.045,.124,.194),.33+.44*billows);
-  marine=mix(marine,hood,south*.94)*(1.-darkBorder*.23);
-  // A geographically anchored Southern latitude collar, not the limb.
-  // Integer azimuthal harmonics avoid a texture seam at +/- pi.
+  vec3 hood=mix(vec3(.014,.052,.145),vec3(.085,.22,.34),.32+.48*billows);
+  marine=mix(marine,hood,south*.92)*(1.-darkBorder*.26);
+  // 南极高纬亮云带环领（保留原生构造并强化丝绸云羽层次）
   float displacement=.022*sin(2.*longitude+.65)+.010*cos(5.*longitude-.92)+.008*sin(8.*longitude+2.5*billows);
   float latitudeCollar=-.735+displacement+.014*(billows-.5);
-  float filaments=curve(lat-latitudeCollar,.019+.011*billows);
-  float veil=curve(lat-latitudeCollar+.034+.017*sin(3.*longitude),.021)*.20;
-  float tuft=smoothstep(.32,.71,ft(p*vec3(38.,122.,38.)));
+  float filaments=curve(lat-latitudeCollar,.021+.012*billows);
+  float veil=curve(lat-latitudeCollar+.034+.017*sin(3.*longitude),.024)*.28;
+  float tuft=smoothstep(.28,.74,ft(sw*vec3(38.,118.,38.)));
   float weather=.50+.27*sin(longitude*2.+1.15)+.23*sin(longitude*5.-1.54);
-  float amount=filaments*(.48+.34*weather+.22*tuft)+veil;
-  vec3 pale=mix(vec3(.34,.65,.82),vec3(.82,.89,.93),smoothstep(.3,.8,tuft+.19*weather));
-  marine=mix(marine,pale,clamp(amount*.90,0.,.92));
-  float mu0=dot(p,uSunLocal),mu=max(.075,dot(p,normalize(Observer-Body)));
-  float geo=pow(mu,.52);
-  float day=pow(max(mu0,0.),.61);
+  float amount=filaments*(.52+.34*weather+.24*tuft)+veil;
+  vec3 pale=mix(vec3(.42,.74,.92),vec3(.92,.96,1.0),smoothstep(.25,.80,tuft+.20*weather));
+  marine=mix(marine,pale,clamp(amount*.94,0.,.95));
+  marine*=.88+.24*smoothstep(-.22,.26,silk+meso*.4);
+
+  float mu0=dot(p,uSunLocal),mu=max(.06,dot(p,normalize(Observer-Body)));
+  float geo=pow(mu,.50);
+  float day=pow(max(mu0,0.),.64);
   float lf=mix(geo,1.,uCarinaViewing);
-  float narrowHaze=pow(1.-mu,7.0)*smoothstep(-.10,.40,mu0)*.034;
-  vec3 color=marine*(.073+day*1.31*lf)+vec3(.030,.201,.34)*narrowHaze;
-  gl_FragColor=vec4(color,1.);
+  float rim=pow(1.-mu,3.0);
+  vec3 color=marine*(.048+day*1.36*lf);
+  color+=vec3(.24,.66,1.0)*rim*(.07+.58*smoothstep(-.18,.48,mu0));
+  color+=vec3(.65,.88,1.0)*pow(1.-mu,6.0)*smoothstep(-.10,.45,mu0)*.26;
+  gl_FragColor=vec4(max(color,vec3(0.)),1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
  }`});
 }
 function gauzyRings(T,r){
- const geo=new T.RingGeometry(1.24*r,1.98*r,224,10);
+ const geo=new T.RingGeometry(1.24*r,2.04*r,240,10);
  const mat=new T.ShaderMaterial({transparent:true,side:T.DoubleSide,depthWrite:false,uniforms:{rad:{value:r}},
  vertexShader:`varying vec2 q;uniform float rad;void main(){q=position.xy/rad;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  fragmentShader:`varying vec2 q;${glNoise}
  void main(){
   float radius=length(q),b=atan(q.y,q.x);
-  float phaseCurve=.43+.32*sin(b+.61)+.19*cos(2.*b-1.4);
-  float density=.58*curve(radius-1.664,.026)+.19*curve(radius-1.464,.011)+.095*curve(radius-1.592,.126);
-  float a=density*phaseCurve*(.8+.2*ni(vec3(q*27.,.53)));
+  float phaseCurve=.55+.28*sin(b+.61)+.17*cos(2.*b-1.4);
+  float density=.68*curve(radius-1.664,.032)+.34*curve(radius-1.464,.016)+.42*curve(radius-1.84,.020)+.14*curve(radius-1.592,.14);
+  float ripple=.80+.20*cos(radius*140.+sin(b*3.)*.4);
+  float a=density*phaseCurve*ripple*(.82+.18*ni(vec3(q*28.,.53)));
   if(a<.005)discard;
-  gl_FragColor=vec4(vec3(.26,.40,.56),a*.71);
+  vec3 col=mix(vec3(.38,.62,.84),vec3(.78,.90,1.0),smoothstep(1.38,1.92,radius));
+  gl_FragColor=vec4(col,min(a*.88,.88));
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
  }`});

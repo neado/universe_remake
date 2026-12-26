@@ -1,6 +1,7 @@
 // Illustrative climates, not measurements. Keep the same geography when a
 // visitor crosses between the atlas catalogue and the fictional flight chart.
 import * as THREE from 'three';
+import { planetLiquidGLSL } from './planet-liquid.js';
 
 const aliases = new Map([
   ['tr1-b', 'trappist-1b'], ['tr1-d', 'trappist-1d'], ['tr1-e', 'trappist-1e'],
@@ -58,6 +59,7 @@ export const sphereNoiseGLSL = /* glsl */ `
 `;
 const worldGLSL = /* glsl */ `
   ${sphereNoiseGLSL}
+  ${planetLiquidGLSL}
   // An explicit output keeps ANGLE's HLSL backend from treating the early
   // returns for different climates as an uninitialized function result.
   void worldSurface(out vec3 color, vec3 p, vec3 n, vec3 l, vec3 eye, int kind, float seed, float variant, float time) {
@@ -153,6 +155,12 @@ const worldGLSL = /* glsl */ `
     }
     vec3 sea = mix(vec3(.003,.016,.061),vec3(.008,.097,.21),smoothstep(.26,.66,mass));
     sea = mix(sea,vec3(.01,.39,.41),shelf*(.53+.41*ridge));
+    if(water>.001) {
+      vec2 flow=liquidFlow(p.xz+vec2(.31,.57)*p.y,time,vec2(.00032,-.00019),.041);
+      float wave=liquidWave(flow,time*.14,.016);
+      float foam=liquidShoreFoam(1.-shelf,wave,.37);
+      sea=liquidTint(sea,vec3(.47,.76,.84),wave,foam*.24,.085);
+    }
     vec3 rock = mix(vec3(.024,.065,.036),vec3(.33,.196,.093),smoothstep(.55,.73,mass+.09*(ridge-.5)));
     float crags = abs(grit-.52+.22*grain+.075*strata);
     rock *= .71+.55*smoothstep(.026,.23,crags)+.45*grain+.58*reliefDetail;

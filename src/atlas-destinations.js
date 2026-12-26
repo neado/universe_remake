@@ -1,6 +1,6 @@
 import { companionLabel } from './data/companion-label.js';
 import { NEARBY_STARS_26LY } from './data/observational-catalog.js';
-import { STAR_SYSTEMS_CATALOG } from './data/star-systems-catalog.js';
+import { ATLAS_SYSTEMS, destinationSystemId } from './data/atlas-systems.js';
 import { ORION_ARM_LANDMARKS } from './scene/orion-arm.js';
 import { MILKY_WAY_EXPLORE_SYSTEMS } from './scene/milky-way-extras.js';
 
@@ -50,7 +50,7 @@ export function destinationSubtitle(entry) {
 }
 
 function systemEntries(system) {
-  const systemId = system.id;
+  const systemId = destinationSystemId(system);
   const scale = system.isSol ? 8 : 7;
   const baseAliases = unique([system.shortName, system.name, system.star?.name, system.badge, system.region]);
   const entries = [item(
@@ -106,7 +106,7 @@ export function createDestinations(galaxy = []) {
       { systemId: landmark.id, landmarkId: landmark.id }, [landmark.id, landmark.label, landmark.sub, landmark.kind]));
   }
 
-  for (const system of STAR_SYSTEMS_CATALOG) entries.push(...systemEntries(system));
+  for (const system of ATLAS_SYSTEMS) entries.push(...systemEntries(system));
 
   // Surface entry is a separate scale destination; the body target remains Earth by default.
   entries.push(item('surface:earth', '地球地表', '地球 · 行星地表', 9,

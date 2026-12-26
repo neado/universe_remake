@@ -1,40 +1,56 @@
 import {axes,MODES} from './model.js';
 import {sampleSurface} from './terrain.js';
+import {ARTISAN_DETAIL_GLSL} from '../../scene/celestial-primitives.js';
 const vertex=`
 attribute vec3 bulkPos, bulkNormal;
 attribute float bowl;
-varying vec3 vN,vP;
+varying vec3 vN,vP,vEye;
 varying float vBowl;
 uniform float uRelief;
 void main(){
  vec3 p=mix(bulkPos,position,uRelief);
  vec3 n=normalize(mix(bulkNormal,normal,uRelief));
+ vec4 wp=modelMatrix*vec4(p,1.);
+ mat3 basis=mat3(normalize(modelMatrix[0].xyz),normalize(modelMatrix[1].xyz),normalize(modelMatrix[2].xyz));
+ vec3 toEye=cameraPosition-wp.xyz;
+ vEye=vec3(dot(toEye,basis[0]),dot(toEye,basis[1]),dot(toEye,basis[2]));
  vN=n;vP=normalize(bulkPos);vBowl=bowl;
- gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
+ gl_Position=projectionMatrix*viewMatrix*wp;
 }`;
 const fragment=`
-varying vec3 vN,vP;
+${ARTISAN_DETAIL_GLSL}
+varying vec3 vN,vP,vEye;
 varying float vBowl;
 uniform vec3 uLamp;
 uniform float uRelief;
-float h(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
-float m(vec3 q){
- vec3 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);
- return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
- mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);
-}
 void main(){
- vec3 p=normalize(vP),n=normalize(vN);
- float low=m(9.0*p+8.0), chip=m(47.*p-5.), micro=m(139.*p+1.);
- // Keep reflectance spatially registered. Only the model geometry changes.
- float gray=.55*low+.29*chip+.16*micro;
- vec3 c=mix(vec3(.129,.116,.101),vec3(.378,.356,.325),gray);
- float pitTone=0.92 + 0.08*smoothstep(.005,.070,vBowl);
- float lit=max(dot(n,uLamp),0.);
- float diffuse=.020+.97*pow(lit,.88);
- float fine=mix(.929,1.069,chip+.25*(micro-.5));
- vec3 tint=mix(vec3(.71,.76,.83),vec3(1.07,1.022,.96),sqrt(lit));
- gl_FragColor=vec4(c*tint*diffuse*fine*pitTone,1.);
+ vec3 p=normalize(vP), baseN=normalize(vN), eye=normalize(vEye), L=normalize(uLamp);
+ vec3 t1=normalize(cross(abs(p.y)<.94?vec3(0.,1.,0.):vec3(1.,0.,0.),p)), t2=cross(p,t1);
+ vec3 mGrad=artMicroGrad(p,t1,t2);
+ vec3 n=normalize(baseN-mGrad*(.62*uRelief));
+
+ float fold=artStone(p*6.2+artWarp(p)*1.8);
+ float chip=artN3(p*52.)-.5, micro=artN3(p*158.)-.5;
+ // 火山灰玄武岩 + 暖铜赤铁矿带 + 亮银硅酸盐溅射层（呼应船底座强蓝星光）
+ vec3 basalt=vec3(.062,.058,.068);
+ vec3 ochre=vec3(.34,.22,.16);
+ vec3 silver=vec3(.64,.62,.60);
+ vec3 c=mix(basalt,ochre,smoothstep(.20,.78,fold+.22*chip));
+ c=mix(c,silver,smoothstep(.54,.92,fold+vBowl*4.5)*.62);
+ c*=.88+.22*chip+.12*micro;
+
+ float mu=dot(baseN,L);
+ float lit=mix(max(0.,mu),max(0.,dot(n,L)),.78)*smoothstep(-.12,.16,mu);
+ vec3 H=normalize(L+eye);
+ float spec=pow(max(0.,dot(n,H)),26.)*smoothstep(.35,.85,fold)*lit*.34;
+ float viewZ=clamp(dot(baseN,eye),0.,1.);
+ float rim=pow(1.-viewZ,3.1);
+ vec3 tint=mix(vec3(1.12,.86,.68),vec3(.96,1.06,1.18),clamp(mu+.18,0.,1.));
+ vec3 fill=vec3(.042,.075,.135)*(.34+.66*clamp(dot(n,-L),0.,1.));
+ vec3 col=c*(fill+tint*pow(lit,.84)*1.28)+vec3(.76,.88,1.0)*spec;
+ col+=vec3(.36,.72,1.0)*rim*(.05+.42*smoothstep(-.22,.46,mu));
+ col+=vec3(.90,.54,.28)*rim*(.02+.22*lit);
+ gl_FragColor=vec4(max(col,vec3(0.)),1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`;

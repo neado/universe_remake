@@ -1,7 +1,8 @@
 // One owner per gesture. No DOM key simulation, including gamepad input.
-export function connectSessionInput({ root, active, toggle, turn, zoom, pick, act, resetFlight, move }) {
+export function connectSessionInput({ root, active, toggle, turn, zoom, pick, act, resetFlight, move, takeOver }) {
   const keys = new Set(), touch = new Map(), pointers = new Map();
   const sky = root.querySelector('.session-sky');
+  const navigation = document.getElementById('atlas-navigation-drawer');
   let drag = false, pinch = 0, previous = 0, suspended = document.hidden;
   let canPoll = typeof navigator.getGamepads === 'function';
   function readPad() {
@@ -19,6 +20,10 @@ export function connectSessionInput({ root, active, toggle, turn, zoom, pick, ac
   };
   const editing = () => document.activeElement?.matches('select, input, textarea, [contenteditable="true"]');
   window.addEventListener('keydown', e => {
+    // The navigation listener is registered after this capture listener.
+    // Esc, Enter and typing belong to the drawer until it closes.
+    if (navigation && !navigation.hidden) return;
+    if (e.target?.closest?.('#starmap-drawer') || e.code === 'Slash' || (e.shiftKey && e.code === 'KeyM')) return;
     if (e.altKey || e.ctrlKey || e.metaKey || editing()) {
       if (active()) e.stopImmediatePropagation();
       return;
@@ -28,7 +33,7 @@ export function connectSessionInput({ root, active, toggle, turn, zoom, pick, ac
       if (!e.repeat) toggle();
       return;
     }
-    if (!active()) return;
+    if (!active() || (!e.repeat && takeOver?.(e.code))) return;
     e.stopImmediatePropagation();
     if (e.code === 'Tab' || (e.target.closest?.('button') && ['Space', 'Enter'].includes(e.code))) return;
     e.preventDefault();

@@ -80,4 +80,37 @@
   #voyage-open {padding:0 7px;font-size:12px}
 }
 @media(max-width:360px){.voyage-tools {gap:2px}#voyage-open::before{display:none}}
+
+.voyage-tools #entry-explore-link {
+  display:inline-flex;align-items:center;justify-content:center;min-height:34px;
+  max-width:14em;padding:0 14px;border:1px solid #ffe1a46b;border-radius:18px;
+  color:#ffe4af;background:#ffce7815;white-space:nowrap;font-weight:600;
+}
+.voyage-tools #entry-explore-link:hover {background:#ffce7829;color:#fff}
+#atlas-menu-btn,#atlas-menu :is(button,a) {
+  padding:0 11px;width:auto;height:34px;border:1px solid #a0d6ff2b;
+  font:inherit;font-size:13px;white-space:nowrap;color:#dce8fa;background:#96c9ea09;border-radius:10px;
+}
+#atlas-menu:popover-open {
+  position:fixed;inset:64px 14px auto auto;margin:0;display:grid;gap:7px;
+  grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;
+  width:min(300px,calc(100vw - 28px));max-height:calc(100dvh - 76px);
+  border:1px solid #88d5ff40;border-radius:16px;box-shadow:0 14px 50px #0007;
+  color:#dce8fa;background:#061021f2;backdrop-filter:blur(18px);
+}
+#atlas-menu :is(button,a) { display:flex;align-items:center;justify-content:center;height:40px }
+#atlas-menu :is(button,a):hover,#atlas-menu-btn:hover,#atlas-menu [aria-pressed=true] {background:#8bddff22;color:#fff}
+@media(max-width:680px) {
+  .topbar .brand small,.voyage-tools #hud-hide-btn {display:none}
+  .topbar .brand {min-width:0;overflow:hidden}
+  .topbar .brand span {font-size:11px;letter-spacing:.08em}
+  .voyage-tools #entry-explore-link {max-width:calc(100vw - 230px);overflow:hidden}
+  .voyage-tools #entry-explore-link {padding:0 9px;font-size:12px}
+  #atlas-menu-btn {padding:0 8px;font-size:12px}
+}
+@media(max-width:370px) {
+  .topbar .brand span {font-size:0}
+  .topbar .brand span::before {content:"ATLAS";font-size:11px}
+  .voyage-tools #entry-explore-link {max-width:calc(100vw - 195px)}
+}
 @media(max-height:520px){#atlas-voyage header{margin:0 0 5px}#atlas-voyage .voyage-actions{margin:5px 0}#voyage-results{height:140px}}

@@ -1,3 +1,5 @@
+import { resetSport, coast, startTraverse, stepTraverse, stepWall, forecastLanding, sportContact } from './traveller-sports.js';
+
 // Camera-relative movement, SI scene units. Terrain is sampled at both ends
 // of a step so jumping preserves world height on slopes.
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -40,21 +42,25 @@ export function surfaceGravity(target, isMoon = false) {
 
 // One full left/right gait cycle in metres. Keep the phase locked to travel
 // so that supporting feet advance backwards at the ground velocity.
-export const cycleLength = sprint => 3.36 + 1.20 * sprint;
+export const cycleLength = (sprint, indoor = false) => indoor ? 1.6 + .48 * sprint : 3.36 + 1.20 * sprint;
 export function createMotion() {
-  return {
+  const m = {
     vx: 0, vz: 0, speed: 0, forward: 0, strafe: 0, sprint: 0, slide: 0, dash: 0, landing: 0, impactPeak: 0,
     dashLeft: 0, slideLeft: 0, requestDash: false, slideQueue: 0, jumpQueue: 0,
     grace: .095, canKick: true, liftHeld: 0, momentum: 0,
     energy: 100, airborne: false, mode: '就绪', distance: 0, stride: 0, runToggle: false,
-    blocked: false, slope: 0,
+    blocked: false, slope: 0, outdoor:null,
   };
+  resetSport(m);
+  return m;
 }
 
 export function queueMove(m, code) {
   if (code === 'Space') m.jumpQueue = .14;
   if (code === 'KeyZ' || code === 'ControlLeft' || code === 'ControlRight') {
-    m.slideQueue = .22;
+    if (m.outdoor && m.airborne && m.skating) m.grab = Math.max(.53,m.grab);
+    else if (m.outdoor && m.airborne) m.rollQueue = .42;
+    else if (!m.outdoor || code === 'KeyZ' || m.speed > 4) m.slideQueue = .22;
     m.requestDash = false;
   }
   if (code === 'KeyR') {
@@ -65,6 +71,7 @@ export function queueMove(m, code) {
 
 export function cancelMove(m) {
   if (!m) return;
+  resetSport(m);
   m.vx = m.vz = m.speed = m.dashLeft = m.slideLeft = m.momentum = 0;
   m.jumpQueue = m.slideQueue = m.liftHeld = m.dash = m.slide = m.sprint = 0;
   m.requestDash = false;
@@ -91,7 +98,7 @@ export function padBelow(x, z, feet, floor, pads) {
   return hit;
 }
 
-const PLAYER_COLLISION_RADIUS = 0.44;
+export const PLAYER_COLLISION_RADIUS = 0.44;
 const PLAYER_COLLISION_HEIGHT = 1.78;
 const MAX_WALKABLE_SLOPE = 0.82; // 约 39.4° 陡崖门槛
 
@@ -179,7 +186,7 @@ export function resolveHorizontalObstacles(player, m, feetY, obstacles, radius =
   return hitAny;
 }
 
-export function advanceMotion(player, m, held, seconds, gravity, companion, ground, pads, guided = false, onStep = null, obstacles = null, surface = null) {
+export function advanceMotion(player, m, held, seconds, gravity, companion, ground, pads, guided = false, onStep = null, obstacles = null, surface = null, indoor = false) {
   m.impactPeak = 0;
   m.blocked = false;
   if (seconds <= 0) return;
@@ -201,13 +208,43 @@ export function advanceMotion(player, m, held, seconds, gravity, companion, grou
   const roaming = local && !pads?.length && !guided;
   const trialG = local === 'lunar' ? .28 : gravity;
   const g = roaming ? 9.81 * gravity : 24 * clamp(.74 + trialG * .26, .76, 1.16);
-  const pace = !roaming ? 1 : local === 'lunar' ? .64 : .54;
+  const pace = indoor ? .32 : !roaming ? 1 : local === 'lunar' ? .64 : .54;
   let terrain = ground(player.x, player.z);
   let y = terrain + player.jetpackHeight;
   if (guided) cancelMove(m);
   for (let i = 0; i < count; i++) {
     if (!m.airborne) m.grace = .095;
     const onFoot = !m.airborne;
+    const sport = m.outdoor && !guided;
+    m.noteTime = decay(m.noteTime,dt);
+    const grabbing = m.airborne && m.skating && (held.has('KeyZ') || held.has('ControlLeft') || held.has('ControlRight'));
+    m.grab = damp(m.grab,grabbing ? 1 : 0,18,dt);
+    if (grabbing && m.grab>.72) m.trick=true;
+    if (m.airborne && sport) m.hang+=dt;
+    m.airKick = decay(m.airKick, dt * 3.8);
+    m.pushOff = decay(m.pushOff, dt * 5);
+    m.rollQueue = decay(m.rollQueue, dt);
+    m.rollLeft = decay(m.rollLeft, dt);
+    m.roll = m.rollLeft > 0 ? 1 - m.rollLeft/.51 : 0;
+    m.duck = !!sport && onFoot && !m.skating && (held.has('ControlLeft') || held.has('ControlRight'));
+    m.crouch = damp(m.crouch, m.duck && !m.slideLeft ? 1 : 0, 16, dt);
+    m.ski = damp(m.ski,m.skating ? 1 : 0,15,dt);
+    m.glide = damp(m.glide,m.wing ? 1 : 0,13,dt);
+    m.braking = false;
+    if (sport && len && m.jumpQueue > 0) startTraverse(player,m,y,ground,dx,dz,pads,obstacles);
+    if (m.traverse) {
+      y = stepTraverse(player,m,dt,ground);
+      terrain = ground(player.x,player.z);
+      m.jumpQueue = m.slideQueue = 0;
+      m.requestDash = false;
+      continue;
+    }
+    if (sport) stepWall(player,m,m.outdoor.wall,y,dt,held);
+    if (!m.wallLeft) m.wall = damp(m.wall,0,12,dt);
+    if (m.requestDash || m.slideQueue > 0) {
+      m.skating = m.wing = false;
+      m.wallLeft = m.rollLeft = 0;
+    }
     if (m.slideQueue > 0 && onFoot) {
       m.slideQueue = 0;
       m.slideLeft = .56;
@@ -217,6 +254,9 @@ export function advanceMotion(player, m, held, seconds, gravity, companion, grou
     }
     if (m.jumpQueue > 0 && (m.grace > 0 || m.canKick)) {
       const double = m.grace <= 0;
+      m.wing = false;
+      m.pushOff = 1;
+      m.rollLeft = 0;
       if (m.slideLeft > 0 || m.dashLeft > 0) m.momentum = .38;
       player.jetpackVel = roaming ? (double ? 1.92 : m.slideLeft > 0 ? 2.23 : 2.10)
         : double ? 8.6 : m.slideLeft > 0 ? 9.3 : 8.9;
@@ -239,13 +279,20 @@ export function advanceMotion(player, m, held, seconds, gravity, companion, grou
     }
     const sliding = m.slideLeft > 0;
     const dashing = m.dashLeft > 0;
-    if (sliding && !dashing) {
+    const coasting = m.skating || m.wing;
+    if (!coasting) m.carve = damp(m.carve,0,12,dt);
+    if (coasting) {
+      if (onFoot || m.wing) coast(player,m,held,dt,ground,m.wing);
+    } else if (m.rollLeft || m.wallLeft) {
+      // Preserve the launch tangent. The wall solver owns horizontal speed.
+      if (m.rollLeft) { m.vx *= Math.exp(-dt*1.18); m.vz *= Math.exp(-dt*1.18); }
+    } else if (sliding && !dashing) {
       if (len) steer(m, dx, dz, 2.6 * dt);
       const traction = Math.exp(-dt * 1.48);
       m.vx *= traction;
       m.vz *= traction;
     } else if (!dashing && !guided) {
-      const speed = len ? (run ? 10.6 : 6.4) * pace * (f < 0 ? .86 : 1) : 0;
+      const speed = len ? (m.duck ? 2.45 : run ? 10.6 : 6.4) * pace * (f < 0 ? .86 : 1) : 0;
       if (!m.airborne) {
         // No acceleration, braking, sprint warm-up or turn delay on foot.
         m.vx = dx * speed;
@@ -300,12 +347,12 @@ export function advanceMotion(player, m, held, seconds, gravity, companion, grou
     const pad = padBelow(player.x, player.z, y, floor, pads);
     const supportY = pad?.y ?? floor;
     m.liftHeld = jumpHeld ? m.liftHeld + dt : 0;
-    const jet = m.airborne && m.liftHeld > .22 && m.energy > .5;
+    const jet = m.airborne && !m.wallLeft && !m.wing && !m.skating && m.liftHeld > .22 && m.energy > .5;
     player.jetpacking = jet;
     if (jet) {
       player.jetpackVel = Math.min(roaming ? 4.4 : 11, player.jetpackVel + (roaming ? 8 : 33) * dt);
       m.energy = Math.max(0, m.energy - dt * (companion ? 6.5 : 13));
-    } else if (m.airborne) {
+    } else if (m.airborne && !m.wing) {
       player.jetpackVel = Math.max(-33, player.jetpackVel - g * dt);
     }
     y += player.jetpackVel * dt;
@@ -316,7 +363,18 @@ export function advanceMotion(player, m, held, seconds, gravity, companion, grou
     }
     if ((!m.airborne && y - supportY < .13) || (y <= supportY && player.jetpackVel <= 0)) {
       if (m.airborne) {
-        m.landing = clamp(-player.jetpackVel * .09, .1, 1);
+        m.wing = false;
+        m.touchdown = -player.jetpackVel;
+        m.landing = clamp(m.touchdown * .09, .1, 1);
+        if (sport && m.rollQueue > 0 && !m.skating && m.touchdown > 3) {
+          const speed = Math.hypot(m.vx,m.vz);
+          m.vx = (speed > 1 ? m.vx/speed : dx) * clamp(speed,6,13);
+          m.vz = (speed > 1 ? m.vz/speed : dz) * clamp(speed,6,13);
+          m.rollLeft = .51;
+          m.landing *= .35;
+        }
+        if (sport) sportContact(m,pad);
+        m.rollQueue = m.wallLeft = 0;
         m.impactPeak = Math.max(m.impactPeak, m.landing);
       }
       m.airborne = false;
@@ -327,13 +385,15 @@ export function advanceMotion(player, m, held, seconds, gravity, companion, grou
       m.energy = Math.min(100, m.energy + 21 * dt);
     } else m.airborne = true;
     terrain = floor;
+    const prior = m.speed;
     m.speed = Math.hypot(m.vx, m.vz);
+    m.brake = Math.max(decay(m.brake,dt*4),m.braking ? .8 : clamp((prior-m.speed)/7,0,1));
     // A single slow frame can include touchdown and running off the far lip.
     onStep?.(dt, m.airborne ? null : pad, m.airborne || m.speed > .12);
     m.distance += m.speed * dt;
     m.sprint = clamp((m.speed / pace - 6.4) / 4.2, 0, 1);
-    if (!m.airborne && !sliding && !dashing) {
-      m.stride += 2 * Math.PI * m.speed * dt / cycleLength(m.sprint);
+    if (!m.airborne && !sliding && !dashing && !m.skating && !m.rollLeft) {
+      m.stride += 2 * Math.PI * m.speed * dt / cycleLength(m.sprint, indoor);
     }
     const denom = Math.max(1, m.speed);
     m.forward = -(m.vx * sin + m.vz * cos) / denom;
@@ -349,7 +409,11 @@ export function advanceMotion(player, m, held, seconds, gravity, companion, grou
     m.momentum = decay(m.momentum, dt);
   }
   player.jetpackHeight = Math.max(0, y - terrain);
-  m.mode = guided ? '引导' : m.dashLeft > 0 || m.dash > .22 ? '闪移' : m.slideLeft > 0 ? '滑铲' :
+  m.forecast = m.outdoor && !guided ? forecastLanding(player,m,ground,pads,obstacles,g) : null;
+  m.mode = guided ? '引导' : m.traverse ? (m.traverse.kind === 'vault' ? '撑越' : '攀上')
+    : m.wallLeft ? '蹬墙跑' : m.airKick > .4 ? '蹬离' : m.rollLeft ? '受身翻滚' : m.wing ? '滑翔'
+    : m.skating ? (m.airborne ? m.grab>.35 ? '抓板' : '腾板' : m.braking ? '刹滑' : Math.abs(m.carve)>.22 ? '刻滑' : '滑行')
+    : m.duck && !m.slideLeft ? '蹲行' : m.dashLeft > 0 || m.dash > .22 ? '闪移' : m.slideLeft > 0 ? '滑铲' :
     player.jetpacking ? '推进' : m.airborne ? (!m.canKick ? '二段跳' : player.jetpackVel > 0 ? '跃起' : '下落')
     : m.landing > .35 ? '落地' : m.speed > 7.2 * pace ? '疾跑' : m.speed > .2 ? '移动' : '就绪';
 }

@@ -242,6 +242,39 @@ export class ExpeditionAudio {
     }
   }
 
+  // Filtered transients share the short noise buffer and the normal audio
+  // unlock, volume, concurrent-voice cap and disposal lifecycle.
+  motion(kind, surface, intensity) {
+    const ctx = this.#context;
+    if (!this.#enabled || this.#disposed || ctx?.state !== 'running' || !ctx.createBufferSource ||
+        !ctx.createBiquadFilter || !this.#volume || this.#nodes.size >= MAX_ACTIVE_CUES) return;
+    const tone = { grass:1150, glass:2550, metal:3420 }[surface] ?? 1200;
+    const [hz,duration,level] = ({
+      step:[tone,.084,.049], push:[tone*.7,.14,.068], land:[tone*.43,.21,.15],
+      carve:[2150,.24,.042], wind:[610,.32,.063], jet:[970,.28,.067],
+      catch:[tone*1.2,.135,.064], brake:[1800,.22,.068],
+    })[kind] ?? [];
+    if (!hz || !(intensity > 0)) return;
+    const source=ctx.createBufferSource(), filter=ctx.createBiquadFilter(), gain=ctx.createGain();
+    source.buffer=this.#ensureNoiseBuffer(ctx);
+    const t=ctx.currentTime;
+    filter.type='bandpass';
+    filter.frequency.setValueAtTime(hz,t);
+    filter.frequency.linearRampToValueAtTime(hz*.45,t+duration);
+    gain.gain.setValueAtTime(.0001,t);
+    gain.gain.exponentialRampToValueAtTime(Math.max(.0002,level*this.#volume*intensity),t+duration*.18);
+    gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+    source.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+    const voice={oscillator:source,gain,kind};
+    this.#nodes.add(voice);
+    source.onended=()=>{
+      this.#nodes.delete(voice);
+      source.disconnect(); filter.disconnect(); gain.disconnect();
+    };
+    source.start(t,Math.random()*.15);
+    source.stop(t+duration);
+  }
+
   /** Silences and releases all audio nodes and the AudioContext. */
   dispose() {
     if (this.#disposed) return;

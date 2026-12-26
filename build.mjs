@@ -1,6 +1,7 @@
 import { observationWorkerDefines } from './tools/bundle-observation-workers.mjs';
 import { build } from 'esbuild';
-import { mkdir, copyFile, stat, readdir, rm } from 'node:fs/promises';
+import { mkdir, copyFile, stat, readdir, rm, writeFile } from 'node:fs/promises';
+import { buildCrewMotion } from './tools/crew-motion.mjs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname || new URL('.', import.meta.url).pathname);
@@ -27,11 +28,13 @@ const result = await build({
   metafile: true
 });
 await copyFile(resolve(root, 'index.html'), resolve(out, 'index.html'));
+await mkdir(resolve(out, 'assets/combat'), {recursive:true});
+await writeFile(resolve(out, 'assets/combat/ClaudeCode.glb'), await buildCrewMotion());
 // Copy lightweight Blender GLBs & Draco decoder for chunked Web enhancement (standalone HTML inlines ancient-stargate.glb directly)
 try {
   const combatOutDir = resolve(out, 'assets/combat');
   await mkdir(combatOutDir, { recursive: true });
-  for (const name of ['fps-viewmodel.glb', 'ancient-stargate.glb']) {
+  for (const name of ['fps-viewmodel.glb', 'ancient-stargate.glb', 'atlas-station.glb', 'eva-explorer.glb', 'future-courtyard.glb', 'colony-complex.glb']) {
     try {
       await copyFile(resolve(root, 'assets/combat', name), resolve(combatOutDir, name));
     } catch { /* Optional GLB asset */ }

@@ -191,7 +191,8 @@
         <h2 id="stage-title">模型名称</h2>
       </div>
       <div class="stage-top-right">
-        <a class="icon-btn" id="stage-jump" href="../index.html" hidden>前往主星图 →</a>
+        <a class="icon-btn is-jump-primary" id="stage-jump" href="../index.html" hidden>✦ 跳转精细界面 →</a>
+        <a class="icon-btn" id="stage-jump-alt" href="../explore/atlas-explore.html" hidden>探索版近轨 →</a>
         <button type="button" class="icon-btn" id="stage-prev" title="上一件 (←)">‹ 上一件</button>
         <button type="button" class="icon-btn" id="stage-next" title="下一件 (→)">下一件 ›</button>
         <button type="button" class="icon-btn is-close" id="stage-close" title="关闭展台 (Esc)">关闭 ✕</button>
@@ -205,12 +206,15 @@
       </div>
 
       <div class="stage-controls">
+        <div class="control-group" id="stage-mode-group" role="group" aria-label="专属观测波段与模式" hidden></div>
         <div class="control-group" role="group" aria-label="光照预设">
           <button type="button" class="chip is-active" data-light="museum">展厅柔光</button>
           <button type="button" class="chip" data-light="solar">强日光</button>
           <button type="button" class="chip" data-light="lunar">冷月侧光</button>
         </div>
         <div class="control-group">
+          <button type="button" class="chip is-active" id="ctrl-atmo" hidden title="切换与主网页同源的瑞利大气外层">网页大气层</button>
+          <button type="button" class="chip is-active" id="ctrl-stars" hidden title="切换深空星空背景">深空星幕</button>
           <button type="button" class="chip is-active" id="ctrl-autorotate">自动旋转</button>
           <button type="button" class="chip" id="ctrl-wireframe">线框</button>
           <button type="button" class="chip" id="ctrl-grid">参照网格</button>

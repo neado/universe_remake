@@ -17,6 +17,7 @@
  */
 
 import { portColor } from './elysanthem-design.js';
+import { crossingFlights, trafficPose } from './ring-flyby.js';
 import { mergeBufferGeos } from './ring-architecture.js';
 import { evalSineRibbonY, RING_BIOSPHERE_SPEC, sampleTerrainAt } from './ring-biosphere-layout.js';
 
@@ -340,8 +341,11 @@ export function createRingTrafficSystem({
     vertexColors: true, metalness: .18, roughness: .28, emissive: 0x142031,
   });
   const aeroGeos = createPortCraft(THREE, false);
-  const aeroHullInst = new THREE.InstancedMesh(aeroGeos.hull, craftFinish, aeroCount);
-  const aeroGlowInst = new THREE.InstancedMesh(aeroGeos.glow, glowMat, aeroCount);
+  const capacity = aeroCount + crossingFlights.length;
+  const aeroHullInst = new THREE.InstancedMesh(aeroGeos.hull, craftFinish, capacity);
+  const aeroGlowInst = new THREE.InstancedMesh(aeroGeos.glow, glowMat, capacity);
+  aeroHullInst.name = 'Ring_Air_Traffic';
+  crossingFlights.forEach((flight,i)=>aeroGlowInst.setColorAt(aeroCount+i, flight.brightness ? colChampagne : colIceSapphire));
   aeroHullInst.frustumCulled = false;
   aeroGlowInst.frustumCulled = false;
 
@@ -713,6 +717,18 @@ export function createRingTrafficSystem({
       }
       aeroHullInst.setMatrixAt(i, _mat4);
       aeroGlowInst.setMatrixAt(i, _mat4);
+    }
+    const flyby = ringRoot.userData.flybySeconds;
+    aeroHullInst.count = aeroGlowInst.count = flyby == null ? aeroCount : capacity;
+    if (flyby != null) {
+      for (let i = 0; i < crossingFlights.length; i++) {
+        const flight = crossingFlights[i];
+        const scale = Math.max(.0001,trafficPose(flight,flyby,_pos,_fwd,_up));
+        const bank = .32*Math.sign(flight.lane)*Math.sin((flyby-flight.time)*.85);
+        composeVehicleMatrix(_pos,_fwd,_up,bank,scale,scale,scale,_mat4);
+        aeroHullInst.setMatrixAt(aeroCount+i,_mat4);
+        aeroGlowInst.setMatrixAt(aeroCount+i,_mat4);
+      }
     }
     aeroHullInst.instanceMatrix.needsUpdate = true;
     aeroGlowInst.instanceMatrix.needsUpdate = true;

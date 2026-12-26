@@ -2,13 +2,16 @@ import * as THREE from 'three';
 import { isSolarSystemWorld, nextSite } from '../aurora-survey.js';
 import { createAuroraFauna } from './aurora-fauna.js';
 import { createMarsStationSurveyor } from './mars-post.js';
+import { createCourtyardDock } from './courtyard-dock.js';
 import { createAuroraDock } from './aurora-dock.js';
 import { createMarsEcosphere } from './mars-ecosphere.js';
 
 const TAU = Math.PI * 2;
 
 // Ground assets are constructed in the same local frame as the approach path.
-export function createAuroraField(seed, height, sites, ship, groundContact, scene, { mars = false, terrain = null, station = null } = {}) {
+export function createAuroraField(seed, height, sites, ship, groundContact, scene, {
+  mars = false, markedPad = false, terrain = null, station = null, courtyard = false,
+} = {}) {
   const group = new THREE.Group();
   const [pad, ray, warden, relay] = sites;
   const solarOnly = isSolarSystemWorld(seed);
@@ -34,7 +37,7 @@ export function createAuroraField(seed, height, sites, ship, groundContact, scen
     part.rotation.x = Math.PI / 2;
     return part;
   };
-  const dock = createAuroraDock(ship);
+  const dock = courtyard ? createCourtyardDock(ship, pad) : createAuroraDock(ship, mars || markedPad);
   dock.root.position.set(pad.x, height(pad.x, pad.z, seed), pad.z);
   group.add(dock.root);
   const terminal = dock.terminal;
@@ -46,7 +49,7 @@ export function createAuroraField(seed, height, sites, ship, groundContact, scen
   const field = new THREE.Group();
   field.position.copy(terminal.position);
   group.add(field);
-  const veil = ecosphere ? null : make(field, new THREE.SphereGeometry(54,64,32,0,TAU,0,Math.PI*.52),
+  const veil = ecosphere || courtyard ? null : make(field, new THREE.SphereGeometry(54,64,32,0,TAU,0,Math.PI*.52),
     new THREE.ShaderMaterial({
       transparent:true, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending,
       uniforms:{ uTime:{value:0} },
@@ -78,7 +81,7 @@ export function createAuroraField(seed, height, sites, ship, groundContact, scen
   const temp = new THREE.Object3D();
   const fieldClock = { power: 0 };
   return { group, ecosphere, update(f, player, time, dt, reduced) {
-    const low = player.altitude < 78;
+    const low = player.altitude < 78 && !(courtyard && f.training);
     group.visible = low;
     ship.visible = !player.flying;
     if (ship.visible) ship.userData.animate(time, 0, reduced);
@@ -101,24 +104,26 @@ export function createAuroraField(seed, height, sites, ship, groundContact, scen
     }
     const powered = f.step >= 4;
     if (!powered) fieldClock.power = 0;
-    dock.update(powered ? 1 : 0, time, reduced);
-    beams.visible = powered;
+    dock.update(powered ? 1 : 0, time, reduced, f, player, dt);
+    beams.visible = powered && !courtyard;
     if (ecosphere) ecosphere.update(powered ? (reduced ? 1 : fieldClock.power) : 0,time,reduced,player.altitude);
-    else {
+    else if (veil) {
       field.visible=powered;
       field.scale.setScalar(reduced ? 1 : Math.max(.01,fieldClock.power));
       veil.material.uniforms.uTime.value = time;
     }
-    waypoint.visible = dots.visible = !f.training && (f.step > 0 || Boolean(f.navigate)) && !player.flying && !f.syncing;
+    waypoint.visible = dots.visible = !f.indoors && !f.training && (f.step > 0 || Boolean(f.navigate)) && !player.flying && !f.syncing;
     if (!waypoint.visible) return;
-    waypoint.position.set(target.x,height(target.x,target.z,seed),target.z);
+    const aim = target.hatch ?? target;
+    waypoint.position.set(aim.x,height(aim.x,aim.z,seed),aim.z);
     arrow.position.y = (target === ray ? 5 : target === pad ? 3.2 : 3.65) + .14 * Math.sin(time*3);
     halo.scale.setScalar(1.3 + .14 * Math.sin(time*2.3));
-    const dx=target.x-player.x, dz=target.z-player.z;
+    const leg = f.walk?.path[f.walk.cursor] ?? aim;
+    const dx=leg.x-player.x, dz=leg.z-player.z;
     const distance = Math.hypot(dx,dz);
     dots.count = Math.min(24, Math.max(0,Math.floor((distance - 2) / .8)));
     for(let j=0; j<dots.count; j++) {
-      const ratio=(j+1+(time*1.8)%1)/(dots.count+2);
+      const ratio=(j+1+(reduced ? 0 : time*1.8)%1)/(dots.count+2);
       const x=player.x+dx*ratio, z=player.z+dz*ratio;
       temp.position.set(x,height(x,z,seed)+.18,z);
       temp.rotation.set(0,0,0);

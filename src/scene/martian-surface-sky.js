@@ -15,11 +15,11 @@ const smooth = (edge0, edge1, x) => {
 
 // Into a reused Vector4: local east, zenith, south, sin(angular radius).
 // Leave the centre below the horizon when it sets; GLSL clips the visible limb.
-export function setMartianMoonTopocentric(out, moon, seconds) {
-  const angle = moon.phase + (Number.isFinite(seconds) ? seconds : 0) / MARS_SKY_SOL_SECONDS
+export function setMartianMoonTopocentric(out, moon, seconds, heightKm = 0, offset = 0) {
+  const angle = moon.phase + offset + (Number.isFinite(seconds) ? seconds : 0) / MARS_SKY_SOL_SECONDS
     * TAU * (24.6229 / moon.hours - 1);
   const x = moon.orbit * Math.sin(angle);
-  const y = moon.orbit * Math.cos(angle) - MARS_RADIUS_KM;
+  const y = moon.orbit * Math.cos(angle) - MARS_RADIUS_KM - heightKm;
   const z = moon.orbit * moon.tilt * Math.cos(angle + .36);
   const d = Math.sqrt(SQ(x)+SQ(y)+SQ(z));
   // Game-map north is illustrative; keep an explicitly fixed yaw, not a

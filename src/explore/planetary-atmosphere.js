@@ -243,6 +243,8 @@ export function createDynamicCloudShell(THREE, {
 
       float alpha = clamp(density * mix(0.88, 0.96, dayFactor), 0.0, 0.94);
       gl_FragColor = vec4(finalCol, alpha);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
     }
   `;
 
@@ -381,12 +383,16 @@ export function createAtmosphereLimbShell(THREE, {
       if (uIceSeaGround > 0.0) {
         // SRC_ALPHA, ONE applies the envelope once. No light on the deep night side.
         gl_FragColor = vec4(col, scatter * sunlight);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
         return;
       }
       // Preserve the existing exposure of all other climates.
       float alpha = scatter * (0.012 + sunlight);
       if (alpha < 0.003) discard;
       gl_FragColor = vec4(col * alpha, alpha);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
     }
   `;
 
@@ -485,6 +491,8 @@ export function createPolarAuroraShell(THREE, {
       if (intensity < 0.008) discard;
 
       gl_FragColor = vec4(col * intensity, intensity);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
     }
   `;
 
