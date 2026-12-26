@@ -35,9 +35,13 @@
 - `dys-lava`：冷钢蓝灰玄武高原 + 冷却绳状熔岩平原 + 双湾熔岩湖。
 - `imp-inner-lava`：赤铁/暗赭老火山盾地 + 古老幽灵坑 + 少量年轻黑火山口。
 - `proxima-d`：烤红铁锈玄武岩 + 晨昏带暗灰凝结霜 + 焦黑熔岩盆地。
-## 4. 按建模规范单颗精修进展（新标杆闭环）
+## 4. 按建模规范单颗精修进展与 V25 太空摄影级引擎突破
 
-- **`ghalo-ii`（已定型验收）**：回退前期同模板改动后，严格依据其“吸积尘环巨星外侧冰岩卫”设定，对标 NASA 新视野号冥王星/冥卫一 × LRO 重铸——明亮清冷冰青平滑多边形冰原 × 暖赤褐/古铜托林沉积高原 × 浅米金过渡台地 × 单条 34° 斜向蜿蜒大裂谷（取消交叉黑缝与纯灰死球）× 4 代高锐度重叠撞击坑，零 Bloom 起雾，已与 `ghalo-i` / `sol-mars` / `sol-europa` 同台对比定型。
-- **`dyson-relay-inner`（已重铸待终审）**：按官方设定（Helios-IX F2V、6200 km、1.08 g、340 °C 可着陆岩质星、Obsidian provinces + old rift + Night currents）重铸——双层域扭曲有机暗青黑曜玄武海 × 深赤铁/暖赤铜/淡琥珀热蚀古陆 × 斜向阶梯古裂谷与短支岔 × 3 代锐利热风化陨坑 × 昼面内敛/夜面锐利星火热流 × 稀薄热气羽化外晕，彻底消除旧版揉皱大肉疙瘩与廉价荧光橙沟。
-- **下一颗**：`cygnus-b`（按官方设定与同台标杆标准逐颗精修）。
+- **月球 `sol-moon`（V8–V25 殿堂级标杆定型 · 已推送 `09f18c61`）**：
+  - 建立独立引擎 [photoreal-solid-surface.js](../src/scene/photoreal-solid-surface.js)（2048×1024 `HalfFloat` 演化高度场与 4 维矿物烘焙 + 16 步物理太阳仰角自投影 + Hapke / Lommel-Seeliger 平盘光学 + 四频 GPU 无限分辨率非对称环形山 + 闭合单位圆 `dir2` 多态极坐标喷射物流）。
+  - 逐轮攻克 11 项实拍级差距：Pike/Croft 非对称内陡阶梯壁与 $x^{-3}$ 缓外坡（去白瓷甜甜圈）、紧凑 3 峰中央山丘、0% 硬归零原色土地天窗与阶段 3B 后撞暗晕穿孔坑、南极嵌套蜂窝群山、$C^1$ 自适应脊顶与无截断包围盒、修复 `hOld` 覆写 `b.rim` 导致的 1 px 垂直阶梯锯齿弧。全套 12 条红线已沉淀至 [CELESTIAL_MODELING_STANDARD.md](CELESTIAL_MODELING_STANDARD.md#九太空摄影级固态天体进阶标准月球-v8v25--3-特写与-nasa-pia00405-验证沉淀)。
+- **全库 32 颗固态天体 V25/V26 太空摄影级升舱（已高清直审定型）**：
+  - 建立通用多态引擎 [photoreal-solid-worlds.js](../src/scene/photoreal-solid-worlds.js)（支持 `scorched-obsidian`、`cryo-tholin`、`io-sulfur-volcanic`、`exo-regolith`、`arid-canyon` 五大物理地质原型，1024×512 秒烘 `470–820 ms`，旗舰星 1536×768 `~1.1 s`）。
+  - **3 颗旗舰重铸（1536×768）**：`dyson-relay-inner`（彻底消除 V4 揉皱牛皮纸塑料感与石膏球暗边，呈现暗青黑曜盾高原 × 古铜造山链 × 阶梯熔岩古裂谷 × 16 步刀锋真影）、`ghalo-ii`（彻底粉碎 V5“两头喷漆 + 人工 X 疤”彩蛋感，呈现犬牙碎裂冷冰原 × 非对称托林高原与断块冰山 × Serenity Chasma 级单主干大裂谷 × 蓝白水冰射线大坑）、`cygnus-b`（蓝主星 + 橙伴星双恒星曝光守恒双色 16 步真投影 × 破碎黑曜地壳 × 炽橙张裂熔岩湖）。
+  - **29 颗共享 NASA 固态底座升舱（1024×512）**：在 [planetary-surfaces-nasa.js](../src/scene/planetary-surfaces-nasa.js) 中将 `nasa-volcanic-atmosphere`（`crab-anvil`, `vegab-i`, `vela-b`, `bh-lava`, `proxima-d`，仅 `vegab-i` 走正统木卫一硫磺原型）、`nasa-icy-cryotectonics`（11 颗冰卫自动分化为欧罗巴赤赭摆线双脊型与冥卫一双色托林裂谷型）、`nasa-lunar-regolith`（11 颗系外岩月独立演化不克隆月球）与 `nasa-mars-arid`（`carina-c`, `gargantua-edmunds`）全部无缝切入 V26 引擎，并同步刷新 32 张展厅实机海报。
 

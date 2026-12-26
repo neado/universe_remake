@@ -12,6 +12,7 @@
 import { getSharedNoiseBytes } from './celestial-primitives.js';
 import { resolveSolidPlanetPhysics } from './planetary-physics-model.js';
 import { createFeatheredAtmosphereMesh } from './planetary-physics-engine.js';
+import { createPhotorealSolidWorld } from './photoreal-solid-worlds.js';
 
 function createSurfaceNoiseTex(THREE, seed) {
   const bytes = getSharedNoiseBytes(seed);
@@ -1133,6 +1134,91 @@ export function createNasaSurfaceMaterial(THREE, config = {}) {
 }
 
 export function createNasaSurfaceGlobe(THREE, radius, config = {}) {
+  const std = config.standard || 'nasa-living-earth';
+
+  // V25 全库固态天体升舱：四大固态标准（岩月/冰卫/火山/荒漠）全面接入通用多态太空摄影级引擎
+  // （1024×512 HalfFloat 演化高度场 + 16步真投影 + Pike/Croft非对称坑 + 四频GPU锐坑 + 多态射线与原色天窗），
+  // 完整透传每颗星的独立 seed、physics、专属 palette 与大气壳，严守“复用法则、绝不撞脸”！
+  if (
+    config.useLegacyNasaShader !== true
+    && (
+      std === 'nasa-lunar-regolith'
+      || std === 'nasa-icy-cryotectonics'
+      || std === 'nasa-volcanic-atmosphere'
+      || std === 'nasa-mars-arid'
+    )
+  ) {
+    const rawPhys = config.physics || {};
+    const pal = config.palette || {};
+    const nameStr = String(config.name || '');
+    const seedVal = (config.seed ?? 0x44594741) >>> 0;
+
+    let archetype = 'exo-regolith';
+    let subType = 'default';
+    let mappedPal = { ...pal };
+
+    if (std === 'nasa-volcanic-atmosphere') {
+      const isSulfurIo = (rawPhys.tidalHeating ?? 0) >= 0.70 || /vegab-i|sol-io|sulfur/i.test(nameStr);
+      archetype = isSulfurIo ? 'io-sulfur-volcanic' : 'scorched-obsidian';
+      mappedPal = {
+        ...pal,
+        highlandA: pal.highlandBright ?? (isSulfurIo ? '#d6bc68' : '#9a958b'),
+        highlandB: pal.mineralTint ?? (isSulfurIo ? '#c88430' : '#b47448'),
+        transitionCol: pal.rockBare ?? (isSulfurIo ? '#786840' : '#565963'),
+        darkA: pal.mareDark ?? (isSulfurIo ? '#282218' : '#1c2432'),
+        darkB: pal.rockBare ?? '#2b2328',
+        excavCol: isSulfurIo ? '#eee6b8' : (pal.highlandBright ?? '#c8c4bc'),
+        lavaCol: pal.lavaCore ?? '#ff8220',
+      };
+    } else if (std === 'nasa-icy-cryotectonics') {
+      archetype = 'cryo-tholin';
+      // 欧罗巴冰壳型 vs 冥卫一/天卫三双色托林裂谷型自动分化，彻底消灭冰卫撞脸！
+      const isEuropa = /care-i|vegac-i|europa|ctitan-ii/i.test(nameStr) || ((seedVal % 3) === 0 && !/cfrost|mann|sir4|t1g/i.test(nameStr));
+      subType = isEuropa ? 'europa-chaos' : 'charon-tholin';
+      mappedPal = {
+        ...pal,
+        highlandA: pal.iceClean ?? pal.highlandBright ?? '#d8e8f4',
+        highlandB: pal.mineralTint ?? '#a8b8c8',
+        transitionCol: pal.iceSalt ?? pal.rockBare ?? '#8e7464',
+        darkA: pal.mareDark ?? '#483834',
+        darkB: pal.iceSalt ?? '#384658',
+        excavCol: pal.iceClean ?? '#eaf6ff',
+      };
+    } else if (std === 'nasa-mars-arid') {
+      archetype = 'arid-canyon';
+      mappedPal = {
+        ...pal,
+        highlandA: pal.sandBright ?? '#d88e58',
+        highlandB: pal.sandDark ?? '#9e4828',
+        transitionCol: pal.mineralTint ?? pal.sandDark ?? '#7c4c38',
+        darkA: pal.mareDark ?? '#282d3f',
+        darkB: '#44343c',
+        excavCol: pal.sandBright ?? '#ebb88a',
+      };
+    } else {
+      // nasa-lunar-regolith：系外岩月群（严禁克隆月球地标，按各自 seed 与 palette 独立演化）
+      archetype = 'exo-regolith';
+      mappedPal = {
+        ...pal,
+        highlandA: pal.highlandBright ?? '#c2b298',
+        highlandB: pal.mineralTint ?? '#9e7d62',
+        transitionCol: pal.rockBare ?? '#68615b',
+        darkA: pal.mareDark ?? '#2e3440',
+        darkB: pal.mineralTint ?? '#263246',
+        excavCol: pal.highlandBright ?? '#e2e0da',
+      };
+    }
+
+    return createPhotorealSolidWorld(THREE, radius, {
+      ...config,
+      archetype,
+      subType,
+      palette: mappedPal,
+      width: config.width || 1024,
+      height: config.height || 512,
+    });
+  }
+
   const mat = createNasaSurfaceMaterial(THREE, config);
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 128, 92), mat);
   mesh.name = config.name || 'nasa-surface-globe';

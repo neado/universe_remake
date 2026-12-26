@@ -2466,6 +2466,26 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
   }
 `;
 
+export const PHOTOREAL_KERNELS = {
+  createPrng,
+  clamp,
+  smoothstep,
+  hash3,
+  valueNoise3,
+  fbm2Fast,
+  buildCoarseNoiseGrid,
+  sampleCoarse,
+  lonLatToVec,
+  buildTangentBasis,
+  buildPolyLut,
+  stampMicroCraterFast,
+  stampComplexCrater,
+  stampOrganicStarCrater,
+  stampContinuousLunarValley,
+  stampWindowedEjectaHalo,
+  stampPostPunchCrater,
+};
+
 export function createPhotorealSolidGlobe(THREE, radius, config = {}) {
   const baked = bakeLunarEvolutionMaps(THREE, config);
   const sunInit = new THREE.Vector3(-0.56, 0.42, 0.71).normalize();
