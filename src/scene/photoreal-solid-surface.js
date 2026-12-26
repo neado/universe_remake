@@ -652,14 +652,15 @@ function stampHummockyEjectaAndSecondaries(buf, trig, gSharp, W, H, hero) {
   const { height, freshBuf, cavity, tintBuf } = buf;
 
   const radRad = (hero.rad * Math.PI) / 180;
-  const maxAng = radRad * 3.15;
+  const maxAng = radRad * 4.90;
   const latC = Math.asin(clamp(cy, -1, 1));
   const lonC = Math.atan2(cx, cz);
   const r0 = Math.max(0, Math.floor((Math.max(-Math.PI * 0.5, latC - maxAng) / Math.PI + 0.5) * H));
   const r1 = Math.min(H - 1, Math.ceil((Math.min(Math.PI * 0.5, latC + maxAng) / Math.PI + 0.5) * H));
   const cosMax = Math.cos(maxAng);
+  const { feo, rayBuf } = buf;
 
-  // 1. 不规则 3D 碎岩丘陵与径向乱石土埂（1.06R -> 3.05R）
+  // 1. 不规则 3D 碎岩丘陵（1.05R -> 3.2R）+ 广阔浅冷灰青连续翻土溅射大片区（1.0R -> 4.8R，精准复刻最左长红箭头明显偏浅区域！）
   for (let row = r0; row <= r1; row++) {
     const sl = sinLatArr[row];
     const cl = cosLatArr[row];
@@ -675,22 +676,48 @@ function stampHummockyEjectaAndSecondaries(buf, trig, gSharp, W, H, hero) {
       if (dot < cosMax) continue;
       const ang = Math.sqrt(Math.max(0, 2 - 2 * dot));
       const x = ang / radRad;
-      if (x < 1.05 || x > 3.05) continue;
+      if (x < 0.96 || x > 4.85) continue;
+
+      const dx = px - cx * dot;
+      const dy = sl - cy * dot;
+      const dz = pz - cz * dot;
+      const tx = dx * ex + dy * ey + dz * ez;
+      const ty = dx * nx + dy * ny + dz * nz;
+      const az = Math.atan2(ty, tx);
 
       const idx = rowOff + col;
       const n1 = sampleCoarse(gSharp, col, row, W, H);
       const n2 = sampleCoarse(gSharp, (col * 2 + 137) % W, (row * 2 + 73) % H, W, H);
       const roughHash = hash3(col, row, hero.raySeed + 19);
-      const env = smoothstep(1.05, 1.24, x) * Math.pow(1 - smoothstep(1.25, 3.05, x), 1.45);
-      // 崎岖碎岩土丘（高频块状突起 + 细碎阴影坑洼）
-      const hummock = ((n1 - 0.45) * 0.52 + (n2 - 0.50) * 0.34 + (roughHash - 0.5) * 0.14) * env;
-      height[idx] += hummock * 0.105;
-      if (hummock > 0.08) {
-        freshBuf[idx] = Math.min(1.0, freshBuf[idx] + hummock * 0.38);
-      } else {
-        cavity[idx] = Math.min(1, cavity[idx] + Math.abs(hummock) * 0.42);
+
+      // 不规则宽撕裂爪瓣边界（西北/正北/正南/东南伸展更远，边缘碎裂绝非圆饼！）
+      const lobeMod = 0.72 + 0.24 * Math.cos(3 * az + 0.85) + 0.16 * Math.sin(5 * az - 1.2) + 0.12 * Math.cos(9 * az + 2.1) + (n1 - 0.5) * 0.44;
+      const xApron = x / Math.max(0.45, lobeMod);
+      if (xApron < 4.35) {
+        // 连续翻土浅冷灰蓝大片区：真实掀浅底层暗铁锈玄武岩 feo，形成明显比外围暗月海浅一大截的冷灰翻土毯！
+        const apronEnv = smoothstep(4.35, 1.15, xApron);
+        const patchy = 0.62 + 0.38 * smoothstep(0.18, 0.85, n1 * 0.58 + n2 * 0.42);
+        const apronW = clamp(apronEnv * patchy, 0, 1);
+        // 物理掘出浅色斜长岩碎屑压低暗海 FeO（明显提亮成浅冷烟灰/浅灰蓝片区，同时保留暗影与碎石层次！）
+        if (feo[idx] > 0.36) {
+          feo[idx] = feo[idx] * (1 - apronW * 0.46) + 0.38 * (apronW * 0.46);
+        }
+        freshBuf[idx] = Math.min(1.02, freshBuf[idx] + apronW * 0.28);
+        rayBuf[idx] = Math.max(rayBuf[idx], apronW * 0.36);
+        tintBuf[idx] = tintBuf[idx] * (1 - apronW * 0.74) + 0.78 * (apronW * 0.74);
       }
-      tintBuf[idx] = tintBuf[idx] * (1 - env * 0.25) + 0.72 * (env * 0.25);
+
+      if (x >= 1.04 && x <= 3.15) {
+        const env = smoothstep(1.04, 1.22, x) * Math.pow(1 - smoothstep(1.25, 3.15, x), 1.40);
+        // 崎岖碎岩土丘（高频块状突起 + 细碎阴影坑洼）
+        const hummock = ((n1 - 0.45) * 0.52 + (n2 - 0.50) * 0.34 + (roughHash - 0.5) * 0.14) * env;
+        height[idx] += hummock * 0.110;
+        if (hummock > 0.06) {
+          freshBuf[idx] = Math.min(1.05, freshBuf[idx] + hummock * 0.46);
+        } else {
+          cavity[idx] = Math.min(1, cavity[idx] + Math.abs(hummock) * 0.38);
+        }
+      }
     }
   }
 
@@ -1941,15 +1968,36 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
     // =========================================================================
     // V17 终极突破：GPU 无限分辨率 Ridged 解析极坐标喷射物流（逐一精准命中全部 11 枚红箭头！）
     // =========================================================================
-    // 1) 哥白尼（左上方斜向红箭头）：长短不一、1.5-3px 极细半透明冷烟灰拉丝喷射网！
+    // 1) 哥白尼（最左 2 枚长红箭头）：广阔浅冷灰蓝连续翻土大片区（明显浅于外围暗棕月海！）+ 长短不一极细冷灰拉丝网！
+    vec3 copCenter = vec3(-0.33682, 0.17365, 0.92542);
     vec2 copPlume = evalPolarFilaments(
-      p, vec3(-0.33682, 0.17365, 0.92542),
-      0.58, 0.052, 6.2, 16.5, 42.0, 2.3,
+      p, copCenter,
+      0.58, 0.088, 6.2, 16.5, 42.0, 2.3,
       normalize(vec2(0.66, -0.75)), 0.72, 0.98, 0.30
     );
-    float copMask = clamp(copPlume.x * 0.24 + copPlume.y * 0.62, 0.0, 0.62);
-    vec3 copTint = mix(vec3(0.76, 0.76, 0.78), mix(albedo * 1.62 + vec3(0.10, 0.115, 0.14), vec3(0.56, 0.60, 0.66), 0.46), wMare);
-    albedo = mix(albedo, copTint, copMask * mix(0.44, 0.72, wMare));
+    // 专门的广阔撕裂状浅冷灰蓝翻土大片区（r: 0.03..0.28，精准对齐最左长红箭头所指的明显偏浅周边区域！）
+    float copApron = 0.0;
+    float copCos = dot(p, copCenter);
+    if (copCos > 0.92) {
+      float copR = acos(clamp(copCos, -1.0, 1.0));
+      vec3 cE, cN;
+      tangentFrame(copCenter, cE, cN);
+      vec3 cTang = p - copCenter * copCos;
+      float cTL = length(cTang);
+      vec2 cDir = cTL > 1e-5 ? vec2(dot(cTang, cE), dot(cTang, cN)) / cTL : vec2(1.0, 0.0);
+      float lobe = 0.68 + 0.38 * n3(vec3(cDir * 3.4, 4.7)) + 0.22 * n3(vec3(cDir * 8.2, 9.1));
+      float rNorm = copR / max(0.06, 0.24 * lobe);
+      if (rNorm < 1.0) {
+        float edgeBreak = 0.58 + 0.42 * smoothstep(0.18, 0.84, fineSpot * 0.55 + microMottle * 0.45);
+        copApron = pow(1.0 - smoothstep(0.16, 1.0, rNorm), 1.45) * edgeBreak;
+      }
+    }
+    vec3 copApronCol = mix(vec3(0.42, 0.43, 0.46), vec3(0.36, 0.42, 0.48), smoothstep(0.35, 0.85, midColorPatch) * boost);
+    albedo = mix(albedo, copApronCol, clamp(copApron * mix(0.24, 0.64, wMare), 0.0, 0.66));
+
+    float copMask = clamp(copPlume.x * 0.34 + copPlume.y * 0.64, 0.0, 0.68);
+    vec3 copTint = mix(vec3(0.76, 0.76, 0.78), mix(albedo * 1.54 + vec3(0.09, 0.11, 0.135), vec3(0.56, 0.61, 0.68), 0.46), wMare);
+    albedo = mix(albedo, copTint, copMask * mix(0.44, 0.70, wMare));
 
     // 2) 东南 4 点钟超级星芒（右下 3 枚红箭头）：璀璨毛糙雪白星核 + 长短不一极锐利银白纤丝（扫过暗酒海时更轻柔半透明！）
     vec2 sePlume = evalPolarFilaments(
@@ -2081,8 +2129,8 @@ export function makePhotorealMoonGlobe(THREE, radius, options = {}) {
   group.name = options.name || 'sol-moon-photoreal-group';
 
   const { mesh, uniforms } = createPhotorealSolidGlobe(THREE, radius, {
-    preset: 'sol-moon-lro-mineral-v17',
-    seed: options.seed ?? 0x4c554e57,
+    preset: 'sol-moon-lro-mineral-v18',
+    seed: options.seed ?? 0x4c554e58,
     width: options.width ?? 2048,
     height: options.height ?? 1024,
     mineralBoost: options.mineralBoost ?? 1.0,
