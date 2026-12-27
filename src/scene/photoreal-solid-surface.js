@@ -175,10 +175,12 @@ const LUNAR_MARIA_BLUEPRINT = [
   { lon: 2.0, lat: 8.2, rad: 11.0, sx: 1.24, sy: 0.84, rot: 0.08, ti: 0.36, tiVar: 0.36, feoDepth: 0.64, lava: -0.11, rim: 0.03, rimArc: 0.10, lobes: 5, coastJagged: 0.82 },
   // 5. 澄海（Mare Serenitatis：11:45 精收饱满的深烟熏炭巧克力多边形大盆 + 微冷青外缘！）
   { lon: 18.6, lat: 26.8, rad: 13.0, sx: 1.02, sy: 0.96, rot: 0.10, ti: 0.36, tiVar: 0.16, feoDepth: 0.96, lava: -0.18, rim: 0.32, rimArc: 0.88, lobes: 5, coastJagged: 0.24, serRimBlue: true },
-  // 6. 静海（Mare Tranquillitatis：V29 碎裂锯齿海岸 + 东侧细碎海湾自然连通丰富海，打破规则蓝块！）
-  { lon: 31.8, lat: 8.6, rad: 13.4, sx: 1.28, sy: 0.78, rot: -0.26, ti: 0.92, tiVar: 0.26, feoDepth: 0.92, lava: -0.17, rim: 0.06, rimArc: 0.16, lobes: 5, coastJagged: 0.88 },
-  { lon: 21.6, lat: 9.2, rad: 8.8, sx: 1.14, sy: 0.76, rot: 0.28, ti: 0.86, tiVar: 0.28, feoDepth: 0.86, lava: -0.16, rim: 0.04, rimArc: 0.12, lobes: 4, coastJagged: 0.88 },
-  { lon: 41.5, lat: 1.5, rad: 7.4, sx: 1.18, sy: 0.82, rot: -0.35, ti: 0.78, tiVar: 0.28, feoDepth: 0.78, lava: -0.15, rim: 0.0, rimArc: 0.0, lobes: 5, coastJagged: 0.86 },
+  // 6. 静海（Mare Tranquillitatis：V35 碎裂锯齿海岸 + 南缘两处极浅碎裂过渡暗滩打破平滑圆弧！）
+  { lon: 31.8, lat: 8.6, rad: 13.4, sx: 1.28, sy: 0.78, rot: -0.26, ti: 0.92, tiVar: 0.26, feoDepth: 0.92, lava: -0.17, rim: 0.06, rimArc: 0.16, lobes: 5, coastJagged: 0.92 },
+  { lon: 21.6, lat: 9.2, rad: 8.8, sx: 1.14, sy: 0.76, rot: 0.28, ti: 0.86, tiVar: 0.28, feoDepth: 0.86, lava: -0.16, rim: 0.04, rimArc: 0.12, lobes: 4, coastJagged: 0.92 },
+  { lon: 26.5, lat: -0.5, rad: 5.4, sx: 1.26, sy: 0.74, rot: -0.22, ti: 0.74, tiVar: 0.28, feoDepth: 0.56, lava: -0.10, rim: 0.0, rimArc: 0.0, lobes: 5, coastJagged: 0.94 },
+  { lon: 36.2, lat: -3.2, rad: 5.8, sx: 1.18, sy: 0.80, rot: 0.34, ti: 0.72, tiVar: 0.28, feoDepth: 0.58, lava: -0.10, rim: 0.0, rimArc: 0.0, lobes: 5, coastJagged: 0.94 },
+  { lon: 41.5, lat: 1.5, rad: 7.4, sx: 1.18, sy: 0.82, rot: -0.35, ti: 0.78, tiVar: 0.28, feoDepth: 0.78, lava: -0.15, rim: 0.0, rimArc: 0.0, lobes: 5, coastJagged: 0.88 },
   // 7. 丰富海 + 酒海（柔和破碎暗蓝灰海湾）
   { lon: 51.5, lat: -6.5, rad: 10.4, sx: 0.80, sy: 1.20, rot: -0.14, ti: 0.62, tiVar: 0.30, feoDepth: 0.80, lava: -0.15, rim: 0.09, rimArc: 0.32, lobes: 5, coastJagged: 0.76 },
   { lon: 34.5, lat: -15.5, rad: 7.2, sx: 1.04, sy: 0.98, rot: 0.20, ti: 0.56, tiVar: 0.28, feoDepth: 0.70, lava: -0.14, rim: 0.10, rimArc: 0.46, lobes: 5, coastJagged: 0.66 },
@@ -190,26 +192,27 @@ const LUNAR_MARIA_BLUEPRINT = [
 ];
 
 const LUNAR_MINERAL_PROVINCES = [
-  // V32 彻底取消大块泛白雾斑（matBoost 压至 0.02–0.05 仅作矿脉冷色底偏，亮区全部由密集复合小亮坑群自然聚沙成塔！）
-  { lon: 17.5, lat: -9.8, rad: 4.8, tintShift: +0.52, matBoost: 0.04, feoShift: -0.08 },
-  { lon: 11.2, lat: -15.5, rad: 4.4, tintShift: +0.46, matBoost: 0.03, feoShift: -0.06 },
-  { lon: 21.8, lat: -14.2, rad: 4.0, tintShift: +0.44, matBoost: 0.03, feoShift: -0.05 },
-  { lon: 6.5, lat: -22.2, rad: 4.6, tintShift: +0.46, matBoost: 0.02, feoShift: -0.06 },
-  { lon: -2.8, lat: -14.8, rad: 5.0, tintShift: +0.48, matBoost: 0.03, feoShift: -0.06 },
+  // V34 静海南缘与中南部标志性通透发光冷冰青亮域（柔和冰蓝微底 + 上层 90 处密集针尖复合小亮坑群交相辉映！）
+  { lon: 17.5, lat: -9.8, rad: 5.2, tintShift: +0.62, matBoost: 0.12, feoShift: -0.10 },
+  { lon: 11.2, lat: -15.5, rad: 4.8, tintShift: +0.58, matBoost: 0.11, feoShift: -0.08 },
+  { lon: 21.8, lat: -14.2, rad: 4.4, tintShift: +0.54, matBoost: 0.10, feoShift: -0.07 },
+  { lon: 6.5, lat: -22.2, rad: 5.0, tintShift: +0.54, matBoost: 0.09, feoShift: -0.08 },
+  { lon: -2.8, lat: -14.8, rad: 5.4, tintShift: +0.56, matBoost: 0.10, feoShift: -0.08 },
   // 南部偏西小巧亮冰青微斑
-  { lon: -4.5, lat: -48.0, rad: 5.5, tintShift: +0.48, matBoost: 0.05, feoShift: -0.08 },
+  { lon: -4.5, lat: -48.0, rad: 6.0, tintShift: +0.56, matBoost: 0.12, feoShift: -0.10 },
   // 正北 12 点钟淡青冰蓝流脉（流入澄海北侧）
-  { lon: 6, lat: 64, rad: 12.0, tintShift: +0.52, matBoost: 0.09, feoShift: -0.10 },
-  // 哥白尼东侧柔和过渡暗褐碎丘（消除生硬亮高地切边！）
-  { lon: -8, lat: 8, rad: 11.5, tintShift: -0.34, matBoost: -0.14, feoShift: +0.26 },
-  // 东北高地（1 点钟危海周边与澄海北东）：原图浓郁温润的赤褐玫瑰暖棕高地！
-  { lon: 42, lat: 36, rad: 22.0, tintShift: -0.52, matBoost: -0.16, feoShift: +0.18 },
-  // 西北高地（11 点钟冷海北西）：温润赤褐暖棕
-  { lon: -24, lat: 58, rad: 19.0, tintShift: -0.50, matBoost: -0.16, feoShift: +0.16 },
-  // 亚平宁-高加索明亮暖古铜山脉分水岭（清晰切开雨海与澄海！）
-  { lon: 2.5, lat: 25, rad: 11.0, tintShift: -0.46, matBoost: -0.06, feoShift: -0.18 },
-  // 东南宽阔温润香槟麦金高地（4–6 点钟主舞台！）
-  { lon: 34, lat: -36, rad: 38.0, tintShift: -0.44, matBoost: -0.12, feoShift: -0.22 },
+  { lon: 6, lat: 64, rad: 12.5, tintShift: +0.60, matBoost: 0.14, feoShift: -0.10 },
+  // 哥白尼东侧与中央湾宽阔暗褐过渡碎丘（消除生硬亮高地走廊切边！）
+  { lon: -6, lat: 6, rad: 15.0, tintShift: -0.38, matBoost: -0.16, feoShift: +0.34 },
+  { lon: 10, lat: 14, rad: 11.0, tintShift: -0.34, matBoost: -0.12, feoShift: +0.26 },
+  // 东北高地（1 点钟危海周边与澄海北东）：原图浓郁醇厚的玫瑰赤褐暖棕高地！
+  { lon: 42, lat: 36, rad: 24.0, tintShift: -0.58, matBoost: -0.18, feoShift: +0.20 },
+  // 西北高地（11 点钟冷海北西）：醇厚玫瑰赤褐暖棕
+  { lon: -24, lat: 58, rad: 20.0, tintShift: -0.56, matBoost: -0.18, feoShift: +0.18 },
+  // 亚平宁-高加索明亮暖古铜断块山脉分水岭（清晰切开雨海与澄海！）
+  { lon: 2.5, lat: 25, rad: 11.5, tintShift: -0.50, matBoost: -0.04, feoShift: -0.16 },
+  // 东南宽阔浓郁焦糖蜂蜜暖麦金高地（4–6 点钟主舞台！）
+  { lon: 34, lat: -36, rad: 40.0, tintShift: -0.50, matBoost: -0.12, feoShift: -0.22 },
 ];
 
 // V14 标志性复杂大坑 + 精准可见的物理「弹道喷射物流系统」（Oblique Impact + Bundled Discontinuous Plumes + Secondary Clusters！）
@@ -704,6 +707,111 @@ function stampCompositeBrightCluster(buf, trig, W, H, rng, lonDeg, latDeg, spanD
       ? (rng() < 0.55 ? 'cyan' : 'silver')
       : tintMode;
     stampOrganicStarCrater(buf, trig, W, H, rng, px, py, pz, (radDeg * Math.PI) / 180, localTint);
+  }
+}
+
+/**
+ * V35 精细版盆地边缘「PCB 贴片式倾斜地垒断块山脉阵列」（Tilted Fault-Block / Massif SMD Array）
+ * 升级点：收细长宽比（2.6:1 ~ 4.2:1）+ 叠入高频岩裂锯齿扰动，消除大号规整麻将块感，
+ * 呈现原图亚平宁/高加索/阿尔卑斯那种细密、犀利、成排斜切镶嵌的棱角岩石贴片山脊，同时收紧包围盒提速 5×！
+ */
+function stampMassifBlockBelt(buf, trig, gSharp, W, H, rng, opts) {
+  const { height, feo, freshBuf, cavity, tintBuf } = buf;
+  const { sinLatArr, cosLatArr, sinLonArr, cosLonArr } = trig;
+  const {
+    startLon, startLat, endLon, endLat,
+    widthDeg = 3.2,
+    count = 36,
+    strikeDeg = 35,
+    lenRange = [0.28, 0.96],
+    widRange = [0.10, 0.28],
+    heightRange = [0.065, 0.155],
+    curveBulgeDeg = 0.0,
+    warmTint = 0.24,
+  } = opts;
+
+  const dLonTot = endLon - startLon;
+  const dLatTot = endLat - startLat;
+  const segLen = Math.hypot(dLonTot, dLatTot) || 1;
+  const nLon = -dLatTot / segLen;
+  const nLat = dLonTot / segLen;
+
+  for (let i = 0; i < count; i++) {
+    const t = (i + 0.15 + 0.7 * rng()) / count;
+    const bulge = Math.sin(t * Math.PI) * curveBulgeDeg;
+    const cross = (rng() - 0.5) * widthDeg;
+    const lonDeg = startLon + dLonTot * t + nLon * (bulge + cross);
+    const latDeg = clamp(startLat + dLatTot * t + nLat * (bulge + cross), -82, 82);
+    const [cx, cy, cz] = lonLatToVec(lonDeg, latDeg);
+    const [ex, ey, ez, nx, ny, nz] = buildTangentBasis(cx, cy, cz);
+
+    const isMajor = rng() < 0.36;
+    const halfL = ((lenRange[0] + (lenRange[1] - lenRange[0]) * (isMajor ? (0.45 + 0.55 * rng()) : Math.pow(rng(), 1.65))) * 0.5 * Math.PI) / 180;
+    const halfW = ((widRange[0] + (widRange[1] - widRange[0]) * (isMajor ? (0.42 + 0.58 * rng()) : Math.pow(rng(), 1.55))) * 0.5 * Math.PI) / 180;
+    const blkH = heightRange[0] + (heightRange[1] - heightRange[0]) * (isMajor ? (0.48 + 0.52 * rng()) : (0.25 + 0.50 * rng()));
+    const strikeRad = ((strikeDeg + (rng() - 0.5) * 32.0) * Math.PI) / 180;
+    const cosS = Math.cos(strikeRad);
+    const sinS = Math.sin(strikeRad);
+    const tiltDir = rng() < 0.65 ? 1 : -1;
+    const skew = (rng() - 0.5) * 0.36;
+    const sc = (i * 53) % W;
+    const sr = (i * 29) % H;
+
+    const maxAng = Math.hypot(halfL, halfW) * 1.48;
+    const latC = Math.asin(clamp(cy, -1, 1));
+    const lonC = Math.atan2(cx, cz);
+    const r0 = Math.max(0, Math.floor((Math.max(-Math.PI * 0.5, latC - maxAng) / Math.PI + 0.5) * H));
+    const r1 = Math.min(H - 1, Math.ceil((Math.min(Math.PI * 0.5, latC + maxAng) / Math.PI + 0.5) * H));
+    const cosMax = Math.cos(maxAng);
+
+    for (let row = r0; row <= r1; row++) {
+      const py = sinLatArr[row];
+      const cl = cosLatArr[row];
+      const dLon = cl < 0.08 ? Math.PI : Math.min(Math.PI, maxAng / cl + 0.008);
+      const c0 = Math.floor(((lonC - dLon) / (2 * Math.PI) + 0.5) * W);
+      const c1 = Math.ceil(((lonC + dLon) / (2 * Math.PI) + 0.5) * W);
+      const rowOff = row * W;
+
+      for (let cRaw = c0; cRaw <= c1; cRaw++) {
+        const col = ((cRaw % W) + W) % W;
+        const px = cl * sinLonArr[col];
+        const pz = cl * cosLonArr[col];
+        const dot = px * cx + py * cy + pz * cz;
+        if (dot < cosMax) continue;
+
+        const dx = px - cx * dot;
+        const dy = py - cy * dot;
+        const dz = pz - cz * dot;
+        const tx = dx * ex + dy * ey + dz * ez;
+        const ty = dx * nx + dy * ny + dz * nz;
+        const lu = (tx * cosS + ty * sinS) / halfL;
+        const lv = (-tx * sinS + ty * cosS) / halfW + lu * skew;
+
+        // 高频自然岩裂锯齿扰动，打破人工规整方块，呈锋利碎裂倾斜断块脊！
+        const rockJag = (sampleCoarse(gSharp, (col + sc) % W, (row + sr) % H, W, H) - 0.5) * 0.30;
+        const boxD = Math.max(Math.abs(lu), Math.abs(lv)) + rockJag;
+        if (boxD > 1.45) continue;
+
+        const idx = rowOff + col;
+        const plateau = 1.0 - smoothstep(0.56, 1.04, boxD);
+        if (plateau > 0.002) {
+          const tiltSlope = 0.52 + 0.48 * clamp(lv * tiltDir, -1, 1);
+          const ridgeFacet = 0.84 + 0.16 * Math.cos(lu * 3.8 + i) + rockJag * 0.35;
+          height[idx] += blkH * plateau * tiltSlope * ridgeFacet;
+          feo[idx] = Math.max(0.08, feo[idx] - plateau * 0.38);
+          tintBuf[idx] = tintBuf[idx] * (1 - plateau * 0.42) + warmTint * (plateau * 0.42);
+          const scarpEdge = smoothstep(0.52, 0.90, lv * tiltDir) * smoothstep(1.02, 0.72, boxD);
+          if (scarpEdge > 0.05) {
+            freshBuf[idx] = Math.min(0.32, freshBuf[idx] + scarpEdge * 0.09);
+          }
+        }
+        if (Math.abs(lu) < 1.08 && lv * tiltDir > 0.88 && lv * tiltDir < 1.42) {
+          const trench = Math.exp(-Math.pow((lv * tiltDir - 1.14) / 0.16, 2)) * (1.0 - smoothstep(0.82, 1.08, Math.abs(lu)));
+          height[idx] -= blkH * 0.22 * trench;
+          cavity[idx] = Math.min(0.75, cavity[idx] + trench * 0.24);
+        }
+      }
+    }
   }
 }
 
@@ -1262,10 +1370,10 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
         isComplex,
       });
 
-      // V32 真实“多个小坑啃蚀并拼成大古坑轮廓”：给绝大多数高地大中坑沿坑壁/内坡砸入 3–7 颗后撞小坑，彻底打破平滑圆圈！
-      if ((isWalledPlain || radDeg > 2.2) && rng() < 0.76) {
+      // V35 真实“多个小坑啃蚀并拼成大古坑轮廓”（高效精准：仅大环山触发 3–5 颗，省去冗余小坑烘焙开销！）
+      if ((isWalledPlain || radDeg > 2.5) && rng() < 0.65) {
         const [ex, ey, ez, nx, ny, nz] = buildTangentBasis(cx, cy, cz);
-        const subCount = 3 + Math.floor(rng() * 5);
+        const subCount = 3 + Math.floor(rng() * 3);
         for (let s = 0; s < subCount; s++) {
           const sa = rng() * Math.PI * 2;
           const onRim = rng() < 0.68;
@@ -1389,9 +1497,9 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
       isComplex,
     });
   }
-  // 第 1C / 1D 层：V32 精简 2K 烘焙小微坑密度与深度（防 2K 双线性滤波把密集小坑揉成“橘皮/皮革软包”！微观高清由 GPU 解析！）
-  makeFastMicroBatch(0.32, 0.92, 1.82, 3400, [0.12, 0.56], 0.68, 0.03, 0.22, 0.64);
-  makeFastMicroBatch(0.13, 0.34, 1.65, 7200, [0.08, 0.50], 0.60, 0.025, 0.14, 0.50);
+  // 第 1C / 1D 层：V35 干脆素描级中小环山骨架（兼顾 ~7s 极速烘焙与满屏精细石雕感！）
+  makeFastMicroBatch(0.30, 0.92, 1.78, 4200, [0.10, 0.54], 0.86, 0.03, 0.22, 0.68);
+  makeFastMicroBatch(0.14, 0.34, 1.65, 6400, [0.08, 0.48], 0.64, 0.025, 0.14, 0.52);
 
   // 第 1E 层：8 条极克制次级连珠坑链（仅放远侧背月，彻底根除正面月海/高地交界的蚂蚁点虚线！）
   for (let ch = 0; ch < 8; ch++) {
@@ -1563,11 +1671,11 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
             }
           }
 
-          // V20 拓宽柔和暗焦糖过渡丘陵浸染带（告别月海与高地二值贴纸硬边界！）
-          const marginStain = (1 - smoothstep(0.76, 1.38, s)) * smoothstep(0.20, 0.80, shoalNoise + sharpCoast * 0.26) * (0.54 * feoTarget);
-          if (marginStain > 0.01 && flood < 0.58) {
+          // V34 大幅拓宽水墨暗焦糖/青灰过渡浅滩带（彻底消灭月海与高地“剪刀拼图硬切边”，丝滑融入高地！）
+          const marginStain = (1 - smoothstep(0.68, 1.56, s)) * smoothstep(0.16, 0.82, shoalNoise + sharpCoast * 0.24) * (0.64 * feoTarget);
+          if (marginStain > 0.01 && flood < 0.62) {
             feo[idx] = Math.max(feo[idx], marginStain);
-            ti[idx] = ti[idx] * (1 - marginStain * 0.50) + b.ti * (marginStain * 0.50);
+            ti[idx] = ti[idx] * (1 - marginStain * 0.54) + b.ti * (marginStain * 0.54);
           }
 
           if (flood > 0.01) {
@@ -1588,6 +1696,36 @@ function bakeLunarEvolutionMaps(THREE, config = {}) {
       }
     }
   }
+
+  // V35 精细版盆地边缘「PCB 贴片式倾斜地垒断块山脉阵列」（细长犀利碎裂断块脊，告别大号麻将块！）
+  stampMassifBlockBelt(buf, trig, gSharp, W, H, rng, {
+    startLon: -6.5, startLat: 14.5, endLon: 4.2, endLat: 28.5,
+    widthDeg: 4.0, count: 68, strikeDeg: 42, lenRange: [0.30, 1.02], widRange: [0.11, 0.30], heightRange: [0.082, 0.185], curveBulgeDeg: 2.2, warmTint: 0.22,
+  });
+  stampMassifBlockBelt(buf, trig, gSharp, W, H, rng, {
+    startLon: 5.5, startLat: 30.5, endLon: 12.2, endLat: 41.2,
+    widthDeg: 3.4, count: 42, strikeDeg: 58, lenRange: [0.28, 0.92], widRange: [0.10, 0.28], heightRange: [0.076, 0.168], curveBulgeDeg: 1.0, warmTint: 0.24,
+  });
+  stampMassifBlockBelt(buf, trig, gSharp, W, H, rng, {
+    startLon: -4.2, startLat: 43.2, endLon: 8.5, endLat: 51.8,
+    widthDeg: 3.8, count: 44, strikeDeg: 28, lenRange: [0.28, 0.90], widRange: [0.10, 0.26], heightRange: [0.074, 0.160], curveBulgeDeg: -1.2, warmTint: 0.28,
+  });
+  stampMassifBlockBelt(buf, trig, gSharp, W, H, rng, {
+    startLon: -28.5, startLat: 14.5, endLon: -14.2, endLat: 16.5,
+    widthDeg: 2.6, count: 28, strikeDeg: 12, lenRange: [0.26, 0.78], widRange: [0.09, 0.24], heightRange: [0.064, 0.138], curveBulgeDeg: 0.8, warmTint: 0.26,
+  });
+  stampMassifBlockBelt(buf, trig, gSharp, W, H, rng, {
+    startLon: 7.5, startLat: 14.8, endLon: 22.5, endLat: 19.6,
+    widthDeg: 2.8, count: 32, strikeDeg: -22, lenRange: [0.26, 0.84], widRange: [0.09, 0.24], heightRange: [0.064, 0.140], curveBulgeDeg: -1.0, warmTint: 0.26,
+  });
+  stampMassifBlockBelt(buf, trig, gSharp, W, H, rng, {
+    startLon: 19.5, startLat: -25.8, endLon: 29.8, endLat: -16.8,
+    widthDeg: 3.0, count: 30, strikeDeg: 38, lenRange: [0.28, 0.88], widRange: [0.10, 0.25], heightRange: [0.068, 0.145], curveBulgeDeg: 1.4, warmTint: 0.28,
+  });
+  stampMassifBlockBelt(buf, trig, gSharp, W, H, rng, {
+    startLon: 47.0, startLat: 10.5, endLon: 54.5, endLat: 24.5,
+    widthDeg: 3.0, count: 28, strikeDeg: 66, lenRange: [0.26, 0.82], widRange: [0.09, 0.24], heightRange: [0.064, 0.138], curveBulgeDeg: -1.4, warmTint: 0.20,
+  });
 
   // 解析连续峭壁阿尔卑斯月谷（纤细克制、零圆刷锯齿！）
   stampContinuousLunarValley(buf, trig, W, H, -1.5, 47.0, 5.5, 50.8, 0.36, 0.052);
@@ -2322,21 +2460,19 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
 
     float mu = dot(p, L);
     float nv = max(0.025, dot(p, V));
-    // V32 真实月球太阳高度角物理光学：
-    // 晨昏低角（mu -> 0）地形锋利如刀；正午高角（mu -> 1）浮雕自然隐退，彻底终结蓝框正午“压花牛皮皮革感”！
-    float lowRake = mix(0.14, 1.42, 1.0 - smoothstep(0.02, 0.48, max(0.0, mu)));
-    float hpRake  = mix(0.36, 1.84, 1.0 - smoothstep(0.02, 0.72, max(0.0, mu)));
-    float microRake = mix(0.22, 1.66, 1.0 - smoothstep(0.02, 0.76, max(0.0, mu)));
+    // V35 黄金双相位平衡：盈凸月受光高地满屏清脆素描小环山 + 正午蓝框（mu > 0.84）彻底隐退零浅环纹！
+    float lowRake = mix(0.15, 1.44, 1.0 - smoothstep(0.02, 0.50, max(0.0, mu)));
+    float hpRake  = mix(0.46, 1.88, 1.0 - smoothstep(0.02, 0.76, max(0.0, mu)));
+    float microRake = mix(0.24, 1.66, 1.0 - smoothstep(0.02, 0.76, max(0.0, mu)));
     vec3 totalGrad = lowGrad * lowRake + hpCraterGrad * hpRake + microGrad * microRake;
     float gradLen = length(totalGrad);
-    vec3 clampedGrad = gradLen > 1e-5 ? totalGrad * min(gradLen, 28.0) / gradLen : vec3(0.0);
-    vec3 nDet = normalize(p - clampedGrad * (uHeightScale * 1.56));
+    vec3 clampedGrad = gradLen > 1e-5 ? totalGrad * min(gradLen, 30.0) / gradLen : vec3(0.0);
+    vec3 nDet = normalize(p - clampedGrad * (uHeightScale * 1.58));
 
-    // V32 定向微浮雕仅在中低太阳角钟形带生效（正午高太阳角平滑归零，绝不伪造斜光压花橘皮！）
     vec3 sunTangC = normalize(L - p * mu + vec3(1e-5, 0.0, 0.0));
-    float dirSlope = dot(hpCraterGrad * 0.78 + microGrad * 0.22, sunTangC);
-    float midSunBand = smoothstep(0.04, 0.22, mu) * (1.0 - smoothstep(0.38, 0.74, mu));
-    float crispRelief = clamp(dirSlope * (uHeightScale * 6.0), -0.22, 0.24) * midSunBand * (1.0 - 0.54 * smoothstep(0.45, 0.82, feoRaw));
+    float dirSlope = dot(hpCraterGrad * 0.88 + microGrad * 0.12, sunTangC);
+    float midSunBand = smoothstep(0.03, 0.16, mu) * (1.0 - smoothstep(0.56, 0.84, mu));
+    float crispRelief = clamp(dirSlope * (uHeightScale * 6.2), -0.23, 0.25) * midSunBand * (1.0 - 0.52 * smoothstep(0.45, 0.84, feoRaw));
 
     // 4. V23 物理校准太阳仰角自投影（仅晨昏带 mu < 0.48 投出干净立体岩石影，受光昼面严格零黑描边！）
     float castShadow = 1.0;
@@ -2372,71 +2508,74 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
     float localTint = clamp(excavTint + (midColorPatch - 0.5) * 0.30 + (fineHueSpot - 0.5) * 0.28, 0.0, 1.0);
     float pyroxeneTint = smoothstep(0.54, 0.86, n3(p * 8.2 + vec3(14.1, -6.3, 5.2)));
 
-    // --- 5A. V28 清雅干爽高地底色（对标图 2 超清锐化原图：去闷黄，呈银白香槟麦金 × 清冷斜长岩银灰 × 玫瑰古铜 × 晶莹冷冰青！）---
-    vec3 hlWarmGold    = vec3(0.495, 0.404, 0.308); // 清雅淡香槟麦金（降低橘黄沉闷感，通透硬朗！）
-    vec3 hlRoseTerra   = vec3(0.418, 0.314, 0.258); // 东北/西北清雅玫瑰赤褐古高地
-    vec3 hlSilverAsh   = vec3(0.468, 0.462, 0.456); // 干爽斜长岩银灰（赋予图 1/图 2 高级岩石硬质感！）
-    vec3 hlIceCyan     = vec3(0.455, 0.614, 0.728); // 中南部与北极晶莹碎裂冷冰青亮斑
+    // --- 5A. V34 1:1 复刻顶级暖麦金×深钴蓝实拍原图油画级浓郁矿物色盘 ---
+    vec3 hlWarmGold    = vec3(0.548, 0.402, 0.268); // 东南 4–6 点浓郁焦糖蜂蜜暖麦金！
+    vec3 hlRoseTerra   = vec3(0.448, 0.296, 0.218); // 东北 1–2 点 & 西北 11 点醇厚玫瑰赤褐古铜！
+    vec3 hlSilverAsh   = vec3(0.446, 0.426, 0.408); // 沉稳干硬斜长岩暖岩灰（告别偏白素淡纸感！）
+    vec3 hlIceCyan     = vec3(0.415, 0.628, 0.785); // 静海南缘与正北 12 点通透发光冷冰蓝青！
 
-    vec3 highlandCol = mix(hlWarmGold, hlSilverAsh, smoothstep(0.32, 0.68, localTint));
-    float terraMask = smoothstep(0.46, 0.12, localTint) * (0.48 + 0.52 * midColorPatch);
-    highlandCol = mix(highlandCol, hlRoseTerra, terraMask * 0.72);
-    float cyanSpotMask = smoothstep(0.58, 0.88, localTint) * (0.48 + 0.52 * fineHueSpot);
-    highlandCol = mix(highlandCol, hlIceCyan, clamp(cyanSpotMask * 0.90, 0.0, 0.88));
+    vec3 highlandCol = mix(hlWarmGold, hlSilverAsh, smoothstep(0.34, 0.70, localTint));
+    float terraMask = smoothstep(0.48, 0.10, localTint) * (0.50 + 0.50 * midColorPatch);
+    highlandCol = mix(highlandCol, hlRoseTerra, terraMask * 0.78);
+    float cyanSpotMask = smoothstep(0.56, 0.86, localTint) * (0.50 + 0.50 * fineHueSpot);
+    highlandCol = mix(highlandCol, hlIceCyan, clamp(cyanSpotMask * 0.94, 0.0, 0.92));
 
-    vec3 hlNeutral = vec3(0.448, 0.442, 0.436);
+    vec3 hlNeutral = vec3(0.436, 0.428, 0.420);
     highlandCol = mix(hlNeutral, highlandCol, 0.14 + 0.86 * boost);
-    // V32 无机碎岩矿物斑驳（引入多尺度干硬暗灰/浅灰/淡褐碎砾微反照率，让正午高地靠真实岩石颗粒取胜而非假浮雕皮革！）
+    // 无机碎岩矿物斑驳（干硬暗灰/浅灰/淡褐碎砾微反照率，绝不回退光滑皮革！）
     float rockBreccia = n3(p * 68.0 + vec3(5.3, -8.1, 2.9));
     float rockFineGrit = n3(p * 175.0 - vec3(4.2, 7.6, -3.1)) * hiFade + 0.5 * (1.0 - hiFade);
     float brecciaDark = smoothstep(0.62, 0.90, 1.0 - rockBreccia * 0.65 - rockFineGrit * 0.35);
     float brecciaPale = smoothstep(0.68, 0.93, rockBreccia * 0.60 + rockFineGrit * 0.40);
-    highlandCol = mix(highlandCol, highlandCol * vec3(0.76, 0.74, 0.72), brecciaDark * 0.40);
-    highlandCol = mix(highlandCol, vec3(0.66, 0.65, 0.64), brecciaPale * 0.28);
-    float grainContrast = 0.60 + 0.72 * mineralDust + (midColorPatch - 0.5) * 0.26 + (ultraPowder - 0.5) * 0.26;
+    highlandCol = mix(highlandCol, highlandCol * vec3(0.75, 0.72, 0.70), brecciaDark * 0.40);
+    highlandCol = mix(highlandCol, vec3(0.65, 0.62, 0.59), brecciaPale * 0.26);
+    float grainContrast = 0.62 + 0.70 * mineralDust + (midColorPatch - 0.5) * 0.24 + (ultraPowder - 0.5) * 0.24;
     highlandCol *= grainContrast;
 
-    // --- 5B. 宽阔连续暖焦糖暗褐过渡丘陵台地（彻底消除暗海→亮高地的二值贴纸切边！）---
-    vec3 transWarmRust = vec3(0.268, 0.186, 0.128); // 3x 原图正中央标志性暖焦糖暗褐过渡丘陵！
-    vec3 transOliveAsh = vec3(0.212, 0.214, 0.188);
-    vec3 transDustGrey = vec3(0.228, 0.208, 0.202);
-    vec3 transSlateBlu = vec3(0.162, 0.204, 0.262);
-    float transTi = clamp(tiRaw * 0.64 + localTint * 0.36 + (fineHueSpot - 0.5) * 0.24, 0.0, 1.0);
+    // --- 5B. 宽阔浓郁水墨暗焦糖褐×烟灰×幽蓝过渡丘陵（彻底消除“月海拼图硬切边”！）---
+    vec3 transWarmRust = vec3(0.245, 0.158, 0.102); // 浓郁焦糖暗褐过渡丘陵
+    vec3 transOliveAsh = vec3(0.188, 0.186, 0.162);
+    vec3 transDustGrey = vec3(0.198, 0.182, 0.176);
+    vec3 transSlateBlu = vec3(0.132, 0.176, 0.244); // 静海/酒海缘幽蓝烟灰过渡带
+    float transTi = clamp(tiRaw * 0.66 + localTint * 0.34 + (fineHueSpot - 0.5) * 0.24, 0.0, 1.0);
     vec3 transCol = mix(transWarmRust, transDustGrey, smoothstep(0.20, 0.56, transTi));
     transCol = mix(transCol, transOliveAsh, pyroxeneTint * 0.32);
-    transCol = mix(transCol, transSlateBlu, smoothstep(0.54, 0.88, transTi));
-    transCol = mix(vec3(0.216, 0.210, 0.208), transCol, 0.14 + 0.86 * boost);
+    transCol = mix(transCol, transSlateBlu, smoothstep(0.52, 0.86, transTi));
+    transCol = mix(vec3(0.192, 0.186, 0.184), transCol, 0.14 + 0.86 * boost);
     transCol *= 0.74 + 0.46 * mineralDust;
 
-    // --- 5C. 深邃沉稳玄武岩月海 ---
+    // --- 5C. 深邃浓郁丝绒玄武岩月海（深赤铜褐风暴洋 × 烟熏黑褐澄海 × 深钴靛蓝静海！）---
     float mareDepthVar = n3(p * 9.5 + vec3(6.4, 2.2, 8.7)) * 0.50 + fineSpot * 0.50;
     float mareFlowWave = n3(p * 16.0 - vec3(3.2, 8.5, 1.7));
-    vec3 mareRustCopper = vec3(0.162, 0.098, 0.064);
-    vec3 mareSmokeChoc  = vec3(0.108, 0.090, 0.082);
-    vec3 mareOliveBas   = vec3(0.098, 0.108, 0.094);
-    vec3 mareCharcoal   = vec3(0.084, 0.086, 0.098);
-    vec3 mareSlateBlue  = vec3(0.074, 0.102, 0.154);
-    vec3 mareDeepIndigo = vec3(0.054, 0.072, 0.122);
+    vec3 mareRustCopper = vec3(0.152, 0.080, 0.046);
+    vec3 mareSmokeChoc  = vec3(0.094, 0.076, 0.068);
+    vec3 mareOliveBas   = vec3(0.084, 0.092, 0.078);
+    vec3 mareCharcoal   = vec3(0.068, 0.070, 0.082);
+    vec3 mareSlateBlue  = vec3(0.064, 0.096, 0.162);
+    vec3 mareDeepIndigo = vec3(0.044, 0.064, 0.126);
 
-    float effTi = clamp(tiRaw * 0.82 + mareFlowWave * 0.24 - 0.05 + (fineHueSpot - 0.5) * 0.15, 0.0, 1.0);
+    float effTi = clamp(tiRaw * 0.84 + mareFlowWave * 0.24 - 0.05 + (fineHueSpot - 0.5) * 0.15, 0.0, 1.0);
     vec3 mareMineral = mix(mareRustCopper, mareSmokeChoc, smoothstep(0.08, 0.30, effTi));
     mareMineral = mix(mareMineral, mareCharcoal, smoothstep(0.28, 0.54, effTi));
     mareMineral = mix(mareMineral, mareOliveBas, pyroxeneTint * 0.28 * (1.0 - smoothstep(0.60, 0.86, effTi)));
-    mareMineral = mix(mareMineral, mareSlateBlue, smoothstep(0.52, 0.80, effTi));
-    mareMineral = mix(mareMineral, mareDeepIndigo, smoothstep(0.80, 0.98, effTi) * (0.4 + 0.6 * (1.0 - mareDepthVar)));
-    mareMineral = mix(mareMineral * 0.78, mareMineral * 1.18, smoothstep(0.16, 0.84, mareDepthVar));
-    vec3 mareCol = mix(vec3(0.098, 0.098, 0.102), mareMineral, 0.14 + 0.86 * boost);
+    mareMineral = mix(mareMineral, mareSlateBlue, smoothstep(0.50, 0.78, effTi));
+    mareMineral = mix(mareMineral, mareDeepIndigo, smoothstep(0.78, 0.98, effTi) * (0.4 + 0.6 * (1.0 - mareDepthVar)));
+    mareMineral = mix(mareMineral * 0.76, mareMineral * 1.18, smoothstep(0.16, 0.84, mareDepthVar));
+    vec3 mareCol = mix(vec3(0.086, 0.086, 0.092), mareMineral, 0.14 + 0.86 * boost);
     mareCol *= 0.82 + 0.34 * (microMottle * 0.55 + fineSpot * 0.45);
 
-    // --- 5D. V31 GPU 高频分形锯齿海岸线 + 宽焦糖过渡丘陵（2.5×微距下刀刻级碎裂海湾与岩礁孤岛，告别 2K 晕边！）---
-    float coastZone = smoothstep(0.16, 0.42, feoRaw) * (1.0 - smoothstep(0.64, 0.90, feoRaw));
-    float coastFrac = ((n3(p * 28.0 + vec3(3.7, -6.1, 4.4)) - 0.5) * 0.24
-      + (n3(p * 68.0 - vec3(8.2, 2.5, -5.3)) - 0.5) * 0.17
-      + (n3(p * 155.0 + vec3(1.9, 9.4, -2.8)) - 0.5) * 0.11 * hiFade) * coastZone;
-    float sharpFeoJitter = (fineSpot - 0.5) * 0.16 + (microMottle - 0.5) * 0.12 + coastFrac;
-    float feoSharp = clamp(feo + sharpFeoJitter, 0.0, 1.0);
-    float wTrans = smoothstep(0.12, 0.46, feoSharp);
-    float wMare  = smoothstep(0.47, 0.66, feoSharp);
+    // --- 5D. V34 宽阔水墨半透明过渡 × 高频分形碎礁（告别“剪刀贴纸拼图感”，海陆自然水墨交融！）---
+    float coastZone = smoothstep(0.12, 0.42, feoRaw) * (1.0 - smoothstep(0.68, 0.94, feoRaw));
+    float broadInk = (broadMottle - 0.5) * 0.18 + (midColorPatch - 0.5) * 0.14;
+    float coastFrac = ((n3(p * 28.0 + vec3(3.7, -6.1, 4.4)) - 0.5) * 0.22
+      + (n3(p * 68.0 - vec3(8.2, 2.5, -5.3)) - 0.5) * 0.15
+      + (n3(p * 155.0 + vec3(1.9, 9.4, -2.8)) - 0.5) * 0.10 * hiFade) * coastZone;
+    float feoInk = clamp(feo + broadInk * 0.72 + (fineSpot - 0.5) * 0.14 + (microMottle - 0.5) * 0.10 + coastFrac, 0.0, 1.0);
+    // 高钛静海/危海保留稍清晰的分形海湾，低中钛的汽海/云海/雨海/风暴洋呈现原图般宽阔水墨烟熏过渡！
+    float mareLo = mix(0.40, 0.47, smoothstep(0.62, 0.92, tiRaw));
+    float mareHi = mix(0.80, 0.70, smoothstep(0.62, 0.92, tiRaw));
+    float wTrans = smoothstep(0.08, 0.52, feoInk);
+    float wMare  = smoothstep(mareLo, mareHi, feoInk);
     vec3 albedo = mix(highlandCol, transCol, wTrans);
     albedo = mix(albedo, mareCol, wMare);
 
@@ -2503,24 +2642,24 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
         copHueDir = clamp(0.48 + 0.38 * (-cDir.y * 0.78 - cDir.x * 0.35) + (fineHueSpot - 0.5) * 0.48, 0.0, 1.0);
       }
     }
-    vec3 copLocalLift = albedo * vec3(1.36, 1.38, 1.42) + vec3(0.044, 0.046, 0.052);
-    vec3 copWarmTan   = vec3(0.315, 0.268, 0.232);
-    vec3 copOliveGrey = vec3(0.268, 0.274, 0.258);
-    vec3 copCoolSlate = vec3(0.238, 0.298, 0.378);
+    vec3 copLocalLift = albedo * vec3(1.24, 1.26, 1.30) + vec3(0.026, 0.028, 0.032);
+    vec3 copWarmTan   = vec3(0.285, 0.240, 0.205);
+    vec3 copOliveGrey = vec3(0.242, 0.248, 0.236);
+    vec3 copCoolSlate = vec3(0.214, 0.268, 0.342);
     vec3 copHueTint = mix(copWarmTan, copOliveGrey, smoothstep(0.18, 0.56, copHueDir));
     copHueTint = mix(copHueTint, copCoolSlate, smoothstep(0.52, 0.90, copHueDir) * (0.25 + 0.75 * boost));
-    vec3 copBlendedVeil = mix(copLocalLift, copHueTint, 0.48);
-    albedo = mix(albedo, copBlendedVeil, clamp(copApron * craterPunchGuard * mix(0.20, 0.46, wMare), 0.0, 0.48));
+    vec3 copBlendedVeil = mix(copLocalLift, copHueTint, 0.52);
+    albedo = mix(albedo, copBlendedVeil, clamp(copApron * craterPunchGuard * mix(0.14, 0.34, wMare), 0.0, 0.36));
 
-    // 先铺哥白尼 8 亿年风化暗褐/烟灰老沉积底尘，再叠经花园化筛选幸存的非共心弯曲亮碎屑流！
-    vec3 copOldDust = mix(albedo * 1.24 + vec3(0.042, 0.038, 0.034), vec3(0.32, 0.30, 0.28), 0.34);
-    albedo = mix(albedo, copOldDust, clamp(copPlume.z * craterPunchGuard * mix(0.22, 0.48, wMare), 0.0, 0.48));
-    float copMask = clamp((copPlume.x * 0.28 + copPlume.y * 1.18) * craterPunchGuard, 0.0, 0.80);
-    vec3 copRayWarm = vec3(0.58, 0.52, 0.46);
-    vec3 copRayCool = vec3(0.48, 0.59, 0.72);
+    // 先铺哥白尼 8 亿年风化暗褐/烟灰老沉积底尘，再叠经花园化筛选幸存的非共心弯曲烟青细丝（深沉干枯如实拍！）
+    vec3 copOldDust = mix(albedo * 1.18 + vec3(0.032, 0.028, 0.024), vec3(0.28, 0.26, 0.24), 0.34);
+    albedo = mix(albedo, copOldDust, clamp(copPlume.z * craterPunchGuard * mix(0.18, 0.42, wMare), 0.0, 0.42));
+    float copMask = clamp((copPlume.x * 0.20 + copPlume.y * 1.05) * craterPunchGuard, 0.0, 0.72);
+    vec3 copRayWarm = vec3(0.52, 0.46, 0.40);
+    vec3 copRayCool = vec3(0.42, 0.53, 0.66);
     vec3 copRayHue = mix(copRayWarm, copRayCool, smoothstep(0.24, 0.82, copPlume.w) * (0.25 + 0.75 * boost));
-    vec3 copTint = mix(vec3(0.78, 0.75, 0.71), mix(albedo * 1.66 + vec3(0.088, 0.095, 0.110), copRayHue, 0.58), wMare);
-    albedo = mix(albedo, copTint, copMask * mix(0.42, 0.76, wMare));
+    vec3 copTint = mix(vec3(0.72, 0.69, 0.65), mix(albedo * 1.54 + vec3(0.068, 0.075, 0.088), copRayHue, 0.58), wMare);
+    albedo = mix(albedo, copTint, copMask * mix(0.36, 0.68, wMare));
 
     // 1B) 开普勒（0.90 Ga）+ 阿里斯塔克斯（0.18 Ga）+ 北极阿那克萨哥拉（0.45 Ga）
     vec4 kepPlume = evalWeatheredEjectaFlow(
@@ -2548,45 +2687,53 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
     float northMask = clamp((northPlume.x * 0.50 + northPlume.y * 0.94) * craterPunchGuard, 0.0, 0.78);
     albedo = mix(albedo, mix(vec3(0.76, 0.84, 0.90), vec3(0.50, 0.62, 0.74), wMare), northMask * mix(0.52, 0.42, wMare));
 
-    // 2) 东南 4 点钟年轻复合星芒（0.20 Ga：高曲率毛羽弯曲编织网 + 复合多核亮斑！）
+    // 2) 东南 4 点钟年轻复合星芒（0.11 Ga：原图全盘最璀璨的高光锚点！雪白碎裂星核 + 密织舒展微弯干粉丝网扫过暖麦金高地！）
     vec4 sePlume = evalWeatheredEjectaFlow(
       p, vec3(0.68917, -0.42262, 0.58860), fineGrad, sharedFlowN, globalFlowCurl, fineHueSpot,
-      1.12, 0.092, 5.4, 14.5, 32.0, 7.1,
-      normalize(vec2(0.94, -0.34)), 0.76, 0.98, 0.56, 0.20
+      1.22, 0.106, 6.0, 17.0, 38.0, 7.1,
+      normalize(vec2(0.94, -0.34)), 0.76, 0.98, 0.46, 0.11
     );
-    float seSilk = clamp((sePlume.x * 0.98 + sePlume.y * 1.48) * (0.40 + 0.60 * craterPunchGuard), 0.0, 0.96);
-    vec3 seCol = mix(vec3(0.92, 0.90, 0.86), vec3(0.98, 0.98, 0.98), smoothstep(0.18, 0.64, sePlume.x + sePlume.y * 0.68));
-    albedo = mix(albedo, seCol, seSilk * mix(0.90, 0.48, wMare));
+    float seSilk = clamp((sePlume.x * 1.24 + sePlume.y * 2.02) * (0.46 + 0.54 * craterPunchGuard), 0.0, 0.98);
+    vec3 seCol = mix(vec3(0.95, 0.92, 0.86), vec3(0.99, 0.99, 0.98), smoothstep(0.14, 0.58, sePlume.x + sePlume.y * 0.76));
+    albedo = mix(albedo, seCol, seSilk * mix(0.95, 0.54, wMare));
 
-    // 2B) 第谷（0.11 Ga 最年轻大型辐射系统：清晰弯曲交织干粉碎屑网！）
+    // 2B) 第谷（0.09 Ga 最年轻大型辐射系统：清晰弯曲交织干粉碎屑网！）
     vec4 tycPlume = evalWeatheredEjectaFlow(
       p, vec3(-0.13954, -0.68200, 0.71792), fineGrad, sharedFlowN, globalFlowCurl, fineHueSpot,
-      0.94, 0.046, 5.2, 15.0, 34.0, 5.3,
-      normalize(vec2(-0.60, -0.80)), 0.68, 0.96, 0.52, 0.11
+      0.98, 0.050, 5.4, 16.0, 36.0, 5.3,
+      normalize(vec2(-0.60, -0.80)), 0.68, 0.96, 0.46, 0.09
     );
-    float tycSilk = clamp((tycPlume.x * 0.54 + tycPlume.y * 1.32) * (0.36 + 0.64 * craterPunchGuard), 0.0, 0.88);
-    albedo = mix(albedo, vec3(0.92, 0.90, 0.87), tycSilk * mix(0.70, 0.36, wMare));
+    float tycSilk = clamp((tycPlume.x * 0.62 + tycPlume.y * 1.54) * (0.38 + 0.62 * craterPunchGuard), 0.0, 0.92);
+    albedo = mix(albedo, vec3(0.94, 0.91, 0.86), tycSilk * mix(0.76, 0.40, wMare));
 
-    // 3) 普罗克洛斯三翼蝴蝶羽流（0.32 Ga）
+    // 3) 普罗克洛斯三翼蝴蝶羽流（0.18 Ga：精准避开危海的雪白三翼！）
     vec4 proPlume = evalWeatheredEjectaFlow(
       p, vec3(0.70038, 0.27731, 0.65770), fineGrad, sharedFlowN, globalFlowCurl, fineHueSpot,
-      0.48, 0.046, 4.4, 13.0, 30.0, 6.4,
-      normalize(vec2(0.84, 0.54)), 0.18, 0.72, 0.46, 0.32
+      0.52, 0.052, 4.6, 14.0, 32.0, 6.4,
+      normalize(vec2(0.84, 0.54)), 0.18, 0.72, 0.42, 0.18
     );
-    float proSilk = clamp((proPlume.x * 0.92 + proPlume.y * 1.12) * (0.32 + 0.68 * craterPunchGuard), 0.0, 0.92);
-    vec3 proCol = mix(vec3(0.88, 0.90, 0.94), vec3(0.97, 0.97, 0.95), smoothstep(0.22, 0.68, proPlume.x + proPlume.y * 0.55));
-    albedo = mix(albedo, proCol, proSilk * mix(0.82, 0.52, wMare));
+    float proSilk = clamp((proPlume.x * 1.06 + proPlume.y * 1.32) * (0.34 + 0.66 * craterPunchGuard), 0.0, 0.95);
+    vec3 proCol = mix(vec3(0.90, 0.91, 0.94), vec3(0.98, 0.98, 0.96), smoothstep(0.18, 0.62, proPlume.x + proPlume.y * 0.62));
+    albedo = mix(albedo, proCol, proSilk * mix(0.88, 0.58, wMare));
 
-    // 4) 澄海贝塞尔古老半埋弯曲微纹（1.65 Ga：强弯曲 + 多段被暗土翻搅切断 + 若隐若现，彻底告别白粉笔直杠！）
+    // 3B) 3 点钟右缘朗伦柔和暖白亮晕（精准复刻实拍图 3 点钟右边缘圆润柔亮地标！）
+    float lanCos = dot(p, vec3(0.84655, -0.15643, 0.50880));
+    if (lanCos > 0.985) {
+      float lanR = acos(clamp(lanCos, -1.0, 1.0));
+      float lanGlow = exp(-pow(lanR / 0.055, 1.7)) * (0.58 + 0.42 * fineSpot);
+      albedo = mix(albedo, vec3(0.94, 0.88, 0.80), clamp(lanGlow * 0.58, 0.0, 0.62));
+    }
+
+    // 4) 澄海贝塞尔优雅弯曲冷蓝微丝（精准对标实拍原图：纤细、微弯、断续幽蓝，清雅可见绝非白粉笔杠！）
     float besselSilk = evalArcSilkRay(
       p,
       vec3(0.26778, 0.28067, 0.92170),
       vec3(0.23349, 0.64546, 0.72723),
       fineGrad,
-      0.0036, 0.0240, 4.2, 1.65
-    ) * (0.58 + 0.42 * fineSpot);
-    vec3 besselCol = mix(albedo * 1.32 + vec3(0.048, 0.056, 0.072), vec3(0.46, 0.52, 0.60), 0.32);
-    albedo = mix(albedo, besselCol, clamp(besselSilk * 0.13, 0.0, 0.15));
+      0.0032, 0.0200, 4.2, 1.25
+    ) * (0.62 + 0.38 * fineSpot);
+    vec3 besselCol = mix(albedo * 1.40 + vec3(0.060, 0.074, 0.098), vec3(0.54, 0.64, 0.78), 0.38);
+    albedo = mix(albedo, besselCol, clamp(besselSilk * 0.20, 0.0, 0.23));
 
     // 5) 酒海南侧与东南高地 3 缕弯曲断续放射曲线带（大曲率自然摆动 + 花园化断续掩埋！）
     float tychoDustBreak = smoothstep(0.16, 0.82, n3(p * 30.0 + vec3(3.1, -5.2, 7.4))) * (0.58 + 0.42 * fineSpot);
@@ -2595,24 +2742,24 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
       vec3(0.140, -0.640, 0.755),
       vec3(0.628, -0.342, 0.699),
       fineGrad,
-      0.0052, 0.0320, 9.1, 0.35
+      0.0052, 0.0320, 9.1, 0.22
     );
     float tychoRayB = evalArcSilkRay(
       p,
       vec3(0.215, -0.650, 0.728),
       vec3(0.665, -0.390, 0.637),
       fineGrad,
-      0.0042, 0.0280, 13.7, 0.40
+      0.0042, 0.0280, 13.7, 0.26
     );
     float tychoRayC = evalArcSilkRay(
       p,
       vec3(-0.080, -0.665, 0.742),
       vec3(0.395, -0.185, 0.899),
       fineGrad,
-      0.0056, 0.0350, 17.3, 0.45
+      0.0056, 0.0350, 17.3, 0.30
     );
-    float tychoSilk = clamp((tychoRayA * 0.64 + tychoRayB * 0.48 + tychoRayC * 0.52) * (0.42 + 0.58 * tychoDustBreak), 0.0, 0.64);
-    albedo = mix(albedo, vec3(0.92, 0.89, 0.84), tychoSilk * mix(0.58, 0.28, wMare));
+    float tychoSilk = clamp((tychoRayA * 0.74 + tychoRayB * 0.56 + tychoRayC * 0.62) * (0.44 + 0.56 * tychoDustBreak), 0.0, 0.74);
+    albedo = mix(albedo, vec3(0.95, 0.91, 0.84), tychoSilk * mix(0.68, 0.32, wMare));
 
     // V33 成簇聚合型极细针尖微坑星群（在空间集群包络 clusterGate 内自然扎堆爆出多个极细小白点聚成一片亮域！）
     float clusterGate = smoothstep(0.42, 0.82, midColorPatch * 0.55 + fineSpot * 0.45);
@@ -2633,12 +2780,12 @@ const PHOTOREAL_SOLID_FRAGMENT = /* glsl */ `
     float oppSurge = 1.0 + 0.14 * pow(phaseCos, 5.0);
 
     float termCut = smoothstep(-0.020, 0.034, mu);
-    // V32 晨昏清晰锋利、正午平亮无假浮雕（crispRelief 已乘 midSunBand 在正午平滑归零！）
-    float microPop = mix(0.38, 0.94, smoothstep(0.96, 0.06, mu)) * clamp(nl - nlMacro, -0.48, 0.60);
+    // V34 盈凸电影级大光影梯度（右亮暖麦金 → 中冰蓝 → 左深沉丝绒黑褐，干硬岩石绝不发灰！）
+    float microPop = mix(0.46, 0.96, smoothstep(0.96, 0.06, mu)) * clamp(nl - nlMacro, -0.50, 0.62);
     float clarityBoost = crispRelief * castShadow;
 
-    float direct = max(0.0, (0.74 * ls + 0.24 * nl + 0.04 * lsMacro + microPop + clarityBoost)) * oppSurge * castShadow * termCut;
-    vec3 litCol = albedo * uStarTint * (direct * 1.62);
+    float direct = max(0.0, (0.62 * ls + 0.36 * nl + 0.04 * lsMacro + microPop + clarityBoost)) * oppSurge * castShadow * termCut;
+    vec3 litCol = albedo * uStarTint * (direct * 1.72);
 
     // 7. V28 清晰多彩母星地照夜面（复刻图 1 半月暗面：地照下深蓝静海、深褐澄海与危海依然优雅可辨！）
     float nightMask = 1.0 - smoothstep(-0.05, 0.14, mu);
@@ -2720,8 +2867,8 @@ export function makePhotorealMoonGlobe(THREE, radius, options = {}) {
   group.name = options.name || 'sol-moon-photoreal-group';
 
   const { mesh, uniforms } = createPhotorealSolidGlobe(THREE, radius, {
-    preset: 'sol-moon-lro-mineral-v33',
-    seed: options.seed ?? 0x4c554e67,
+    preset: 'sol-moon-lro-mineral-v35',
+    seed: options.seed ?? 0x4c554e69,
     width: options.width ?? 2048,
     height: options.height ?? 1024,
     mineralBoost: options.mineralBoost ?? 1.0,
