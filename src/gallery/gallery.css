@@ -910,3 +910,11 @@ button.ghost-link {
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   }
 }
+
+/* Leave the whole globe unobstructed when inspecting Mars at high magnification. */
+#stage-overlay.hud-hidden .stage-hud { visibility:hidden; opacity:0; pointer-events:none; }
+@media(max-width:720px), (max-height:520px) {
+  #stage-overlay .stage-hud { max-height:32dvh; overflow:auto; flex-shrink:0; box-sizing:border-box; gap:6px; }
+  #stage-overlay .stage-controls { max-width:100%; overflow:auto; }
+  #stage-overlay .stage-hud .control-group { flex:none; white-space:nowrap; }
+}

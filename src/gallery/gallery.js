@@ -667,7 +667,10 @@ function ensureViewer() {
     const w = dom.stageCanvasWrap.clientWidth || window.innerWidth;
     const h = dom.stageCanvasWrap.clientHeight || window.innerHeight;
     camera.aspect = w / h;
+    if (viewer?.observerView) camera.fov = observerFov(viewer.observerView, camera.aspect);
+    if (viewer?.observerView?.zoomForAspect) camera.zoom = viewer.observerView.zoomForAspect(camera.aspect);
     camera.updateProjectionMatrix();
+    viewer?.refreshSample?.();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
@@ -692,6 +695,11 @@ function ensureViewer() {
       } catch {}
     }
     controls.update();
+    if (viewer?.observerView && starfield.visible) {
+      // A telescope field is much narrower than the standard gallery lens.
+      starfield.scale.setScalar(.04);
+      starfield.position.copy(camera.position).normalize().multiplyScalar(-14);
+    }
     if (state.stageMode === 'observer' || state.stageMode === 'artifact') {
       composer.render();
     } else {
@@ -1193,6 +1201,7 @@ function renderStageModes(modeSpec) {
   if (!dom.stageModeGroup) return;
   if (!modeSpec || !modeSpec.options?.length) {
     dom.stageModeGroup.hidden = true;
+    dom.stageModeGroup.onclick = null;
     dom.stageModeGroup.innerHTML = '';
     return;
   }
@@ -1269,8 +1278,48 @@ function applyAtmoVisibility() {
   }
 }
 
+function setObserverSun(sunDir, name, view) {
+  const custom = view?.sun?.[name];
+  if (custom) sunDir.fromArray(custom).normalize();
+  else if (name === 'museum') sunDir.set(-0.56, 0.42, 0.71).normalize();
+  else if (name === 'solar') sunDir.set(0.76, 0.34, 0.55).normalize();
+  else sunDir.set(-0.84, 0.24, -0.49).normalize();
+}
+
+function observerFov(view, aspect) {
+  const half = THREE.MathUtils.degToRad(view.fov * .5);
+  return THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(half) / Math.min(1, aspect)));
+}
+
+// The interactive globe and its catalogue capture must use the same projection.
+function fitObserver(v, globe, obs) {
+  const view = globe.userData.galleryView;
+  const isComet = obs?.planetType === 'comet' || /comet/i.test(obs?.id);
+  const box = computeAccurateBox(globe, { isComet, isObserver: true });
+  const dir = new THREE.Vector3(...(view?.direction ?? (isComet ? [0.68, 0.36, 0.64] : [0.56, 0.28, 0.78])));
+  if (view) {
+    v.previousFov = v.camera.fov;
+    v.camera.fov = observerFov(view, v.camera.aspect);
+    v.camera.updateProjectionMatrix();
+  }
+  // The telescope lens above already fits the short side, including in portrait.
+  const fit = view
+    ? { target: box.getCenter(new THREE.Vector3()), position: dir.normalize().multiplyScalar(
+        globe.userData.fitRadius * view.padding / Math.sin(THREE.MathUtils.degToRad(view.fov * .5))
+      ) }
+    : computeFrustumFitCamera(box, v.camera.aspect, v.camera.fov, dir, isComet ? 1.32 : 1.15, { spherical: !isComet });
+  return { box, fit };
+}
+
+function restoreProjection(v) {
+  if (v.previousFov == null) return;
+  v.camera.fov = v.previousFov;
+  v.previousFov = null;
+  v.camera.updateProjectionMatrix();
+}
+
 function applyLightPreset(name) {
-  state.lightPreset = name;
+  if (!viewer?.observerView) state.lightPreset = name;
   document.querySelectorAll('[data-light]').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.light === name);
   });
@@ -1304,10 +1353,11 @@ function applyLightPreset(name) {
     viewer.rim.color.setHex(0xd8b982);
     viewer.rim.intensity = 1.5;
   }
+  if (viewer.observerView?.exposure != null) {
+    viewer.renderer.toneMappingExposure = viewer.observerView.exposure;
+  }
   const sunDir = viewer.currentSunDir;
-  if (name === 'museum') sunDir.set(-0.56, 0.42, 0.71).normalize();
-  else if (name === 'solar') sunDir.set(0.76, 0.34, 0.55).normalize();
-  else sunDir.set(-0.84, 0.24, -0.49).normalize();
+  setObserverSun(sunDir, name, viewer.observerView);
   for (const u of viewer.lightUniforms ?? []) {
     u.value.copy(sunDir);
   }
@@ -1333,6 +1383,18 @@ function applyWireframe(enabled) {
 }
 
 function clearHolder(v) {
+  v.removeSiteControls?.();
+  v.removeSiteControls = null;
+  restoreProjection(v);
+  if (v.observerView) {
+    v.observerView = null;
+    v.starfield.scale.setScalar(1);
+    v.starfield.position.set(0, 0, 0);
+    v.controls.autoRotate = state.autoRotate;
+    dom.ctrlAutoRotate.classList.toggle('is-active', state.autoRotate);
+    if (v.scene.background === v.observerBackground) v.scene.background = null;
+    v.observerBackground = null;
+  }
   if (v.mixer) {
     v.mixer.stopAllAction();
     v.mixer = null;
@@ -1355,11 +1417,81 @@ function clearHolder(v) {
   }
 }
 
-function resetCamera() {
+// Disable damping for one update before replacing the pose. OrbitControls
+// otherwise keeps applying the previous exhibit's angular momentum.
+function clearOrbitDrift(controls) {
+  const { autoRotate, enableDamping } = controls;
+  controls.autoRotate = false;
+  controls.enableDamping = false;
+  controls.update();
+  controls.enableDamping = enableDamping;
+  controls.autoRotate = autoRotate;
+}
+
+function installSiteControls(v, globe) {
+  const view = v.observerView;
+  if (!view?.sites?.length) return;
+  const select = document.createElement('select');
+  select.className = 'chip';
+  select.style.colorScheme = 'dark';
+  select.setAttribute('aria-label', '跳转地标');
+  select.add(new Option('跳转地标 ▾', ''));
+  view.sites.forEach((label, i) => select.add(new Option(label, String(i))));
+  select.onchange = () => {
+    if (select.value === '') return;
+    resetCamera(Number(select.value));
+    select.value = '';
+    select.blur();
+  };
+  dom.stageModeGroup.prepend(select);
+  const sample = document.createElement('span');
+  dom.stageTelemetry.prepend(sample);
+  const detail = document.createElement('span');
+  sample.after(detail);
+  detail.hidden = true;
+  view.onDetailChange = state => {
+    detail.dataset.marsLoading = String(state === 'loading');
+    detail.textContent = { loading: '载入 Viking 分幅…', ready: 'Viking 分幅 · 程序微地形',
+      fallback: '部分分幅不可用 · 沿用全球底图', procedural: '全球底图 · 程序微地形' }[state] ?? '';
+    detail.hidden = !state;
+  };
+  const update = () => {
+    const text = view.readout(v.camera);
+    if (sample.textContent !== text) sample.textContent = text;
+  };
+  const { minDistance } = v.controls;
+  v.controls.minDistance = globe.userData.fitRadius * 1.05;
+  v.controls.addEventListener('change', update);
+  v.refreshSample = update;
+  view.refresh = update;
+  update();
+  v.removeSiteControls = () => {
+    v.controls.removeEventListener('change', update);
+    v.controls.minDistance = minDistance;
+    v.refreshSample = null;
+    view.onDetailChange = view.refresh = null;
+    detail.remove();
+    v.camera.zoom = 1;
+    v.camera.updateProjectionMatrix();
+    sample.remove();
+    select.remove();
+  };
+}
+
+function resetCamera(site = 0) {
   if (!viewer) return;
+  if (viewer.observerView) clearOrbitDrift(viewer.controls);
+  if (viewer.observerView?.focus) {
+    viewer.controls.autoRotate = false;
+    dom.ctrlAutoRotate.classList.remove('is-active');
+    viewer.observerView.focus(site);
+    viewer.camera.zoom = viewer.observerView.zoomForAspect(viewer.camera.aspect);
+    viewer.camera.updateProjectionMatrix();
+  }
   viewer.camera.position.copy(viewer.defaultCamPos);
   viewer.controls.target.copy(viewer.defaultTarget);
   viewer.controls.update();
+  viewer.refreshSample?.();
 }
 
 function openModelByIndex(index) {
@@ -1498,10 +1630,6 @@ async function openObserverByIndex(index) {
   const v = ensureViewer();
   v.resize();
   v.starfield.visible = state.showStars;
-  if (dom.ctrlStars) {
-    dom.ctrlStars.hidden = false;
-    dom.ctrlStars.classList.toggle('is-active', state.showStars);
-  }
   const token = ++v.loadToken;
   clearHolder(v);
 
@@ -1510,8 +1638,12 @@ async function openObserverByIndex(index) {
     if (!loadFactory) throw new Error(`No globe loader for ${obs.id}`);
     const factory = await loadFactory();
     if (token !== v.loadToken) return;
-    const rawGlobe = await factory(THREE, 2.8);
-    if (token !== v.loadToken) return;
+    const rawGlobe = await factory(THREE, 2.8, v.renderer.capabilities);
+    if (token !== v.loadToken) {
+      rawGlobe?.dispose?.();
+      disposeResource(rawGlobe?.group ?? rawGlobe);
+      return;
+    }
     const globe = rawGlobe?.isObject3D ? rawGlobe : rawGlobe?.group ?? rawGlobe;
     v.holder.add(globe);
     v.globeUpdate = typeof rawGlobe?.update === 'function' ? rawGlobe.update.bind(rawGlobe) : null;
@@ -1548,20 +1680,25 @@ async function openObserverByIndex(index) {
       if (token !== v.loadToken) return;
     }
 
-    const isComet = obs.planetType === 'comet' || /comet/i.test(obs.id);
-    const box = computeAccurateBox(globe, { isComet, isObserver: true });
-    const size = new THREE.Vector3();
-    box.getSize(size);
-    const viewDir = isComet
-      ? new THREE.Vector3(0.68, 0.36, 0.64)
-      : new THREE.Vector3(0.56, 0.28, 0.78);
-    const fit = computeFrustumFitCamera(box, v.camera.aspect, v.camera.fov, viewDir, isComet ? 1.32 : 1.15, { spherical: !isComet });
+    const { box, fit } = fitObserver(v, globe, obs);
+    v.observerView = globe.userData.galleryView ?? null;
+    if (v.observerView) {
+      v.controls.autoRotate = false;
+      dom.ctrlAutoRotate.classList.remove('is-active');
+      v.starfield.visible = false;
+      v.observerBackground = new THREE.Color(0x000000);
+      v.scene.background = v.observerBackground;
+    }
+    if (dom.ctrlStars) {
+      dom.ctrlStars.hidden = false;
+      dom.ctrlStars.classList.toggle('is-active', v.starfield.visible);
+    }
     v.grid.position.y = box.min.y - 0.6;
     v.defaultTarget.copy(fit.target);
     v.defaultCamPos.copy(fit.position);
     resetCamera();
     applyWireframe(state.wireframe);
-    applyLightPreset(state.lightPreset);
+    applyLightPreset(v.observerView ? 'museum' : state.lightPreset);
 
     let verts = 0;
     let tris = 0;
@@ -1582,6 +1719,7 @@ async function openObserverByIndex(index) {
       modeSpec ? `<span>${escapeHtml(modeSpec.label)} · ${modeSpec.options.length} 档</span>` : '',
       weatherUniforms.length ? `<span>动态气候 · 已启用</span>` : '',
     ].filter(Boolean).join('');
+    installSiteControls(v, globe);
 
     dom.stageLoading.hidden = true;
   } catch (err) {
@@ -1687,6 +1825,7 @@ async function openArtifactByIndex(index) {
 
 function closeStage() {
   dom.stageOverlay.hidden = true;
+  dom.stageOverlay.classList.remove('hud-hidden');
   if (viewer) {
     viewer.loadToken += 1;
     viewer.scene.background = null;
@@ -1811,9 +1950,10 @@ function bindEvents() {
   });
 
   dom.ctrlAutoRotate.addEventListener('click', () => {
-    state.autoRotate = !state.autoRotate;
-    dom.ctrlAutoRotate.classList.toggle('is-active', state.autoRotate);
-    if (viewer) viewer.controls.autoRotate = state.autoRotate;
+    const enabled = !(viewer?.controls.autoRotate ?? state.autoRotate);
+    if (!viewer?.observerView) state.autoRotate = enabled;
+    dom.ctrlAutoRotate.classList.toggle('is-active', enabled);
+    if (viewer) viewer.controls.autoRotate = enabled;
   });
 
   dom.ctrlWireframe.addEventListener('click', () => applyWireframe(!state.wireframe));
@@ -1831,12 +1971,13 @@ function bindEvents() {
   });
 
   dom.ctrlStars?.addEventListener('click', () => {
-    state.showStars = !state.showStars;
-    dom.ctrlStars.classList.toggle('is-active', state.showStars);
-    if (viewer?.starfield) viewer.starfield.visible = state.showStars;
+    const enabled = !(viewer?.starfield.visible ?? state.showStars);
+    if (!viewer?.observerView) state.showStars = enabled;
+    dom.ctrlStars.classList.toggle('is-active', enabled);
+    if (viewer?.starfield) viewer.starfield.visible = enabled;
   });
 
-  dom.ctrlReset.addEventListener('click', resetCamera);
+  dom.ctrlReset.addEventListener('click', () => resetCamera());
 
   if (dom.ctrlWallpaper) {
     dom.ctrlWallpaper.addEventListener('click', () => {
@@ -1879,6 +2020,10 @@ function bindEvents() {
       return;
     }
     if (dom.stageOverlay.hidden) return;
+    if (e.target.matches('select') && e.key !== 'Escape') return;
+    if (e.code === 'KeyU' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey && !e.target.matches('input,textarea,select')) {
+      dom.stageOverlay.classList.toggle('hud-hidden');
+    }
     if (e.key === 'Escape') closeStage();
     if (e.key === 'ArrowLeft') {
       if (state.stageMode === 'observer') openObserverByIndex(state.activeObserverIndex - 1);
@@ -2565,12 +2710,13 @@ window.__galleryCaptureObserver = async (observerId, width = 960, height = 600) 
   v.renderer.toneMappingExposure = 1.30;
 
   const factory = await loadFactory();
-  const rawGlobe = await factory(THREE, 2.8);
+  const rawGlobe = await factory(THREE, 2.8, v.renderer.capabilities);
   const globe = rawGlobe?.isObject3D ? rawGlobe : rawGlobe?.group ?? rawGlobe;
+  v.renderer.toneMappingExposure = globe.userData.galleryView?.exposure ?? 1.30;
   v.holder.add(globe);
   v.globeDispose = typeof rawGlobe?.dispose === 'function' ? rawGlobe.dispose.bind(rawGlobe) : null;
 
-  v.currentSunDir.set(-0.56, 0.42, 0.71).normalize();
+  setObserverSun(v.currentSunDir, 'museum', globe.userData.galleryView);
   await maybeAttachAtmosphereShell(globe, obs, v.currentSunDir);
   const { lightUniforms, sunPosUniforms, weatherUniforms } = collectGlobeUniforms(globe);
   v.lightUniforms = lightUniforms;
@@ -2588,20 +2734,18 @@ window.__galleryCaptureObserver = async (observerId, width = 960, height = 600) 
     await waitForGlobeReady(globe, 4800);
   }
 
-  const isComet = obs?.planetType === 'comet' || /comet/i.test(observerId);
-  const box = computeAccurateBox(globe, { isComet, isObserver: true });
-  const viewDir = isComet
-    ? new THREE.Vector3(0.68, 0.36, 0.64)
-    : new THREE.Vector3(0.56, 0.28, 0.78);
-  const fit = computeFrustumFitCamera(box, width / height, v.camera.fov, viewDir, isComet ? 1.32 : 1.15, { spherical: !isComet });
+  const { fit } = fitObserver(v, globe, obs);
+  if (globe.userData.galleryView) clearOrbitDrift(v.controls);
   v.controls.target.copy(fit.target);
   v.camera.position.copy(fit.position);
   v.controls.update();
 
   // Render directly into deep space background + subtle Bloom
-  v.scene.background = new THREE.Color(0x050912);
+  if (globe.userData.galleryView) v.starfield.visible = false;
+  v.scene.background = new THREE.Color(globe.userData.galleryView ? 0x000000 : 0x050912);
   v.composer.render();
   v.composer.render();
+  restoreProjection(v);
 
   const out = document.createElement('canvas');
   out.width = width;
