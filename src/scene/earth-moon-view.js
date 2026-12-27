@@ -3,11 +3,9 @@ import { iceObservationGLSL } from './ice-observation.js';
 import { watershedGLSL } from './earth-watershed.js';
 import { earthGroundGLSL } from './earth-flight-ground.js';
 import { landingReliefGLSL } from './landing-relief.js';
-import { earthCloudGLSL } from './earth-cloud-model.js';
-import { earthMiddleCloudGLSL } from './earth-middle-clouds.js';
-import { earthConvectiveCloudGLSL } from './earth-convective-clouds.js';
+import { cloudShader } from './clouds/index.js';
+import { transferGroundGLSL } from './earth-transfer-sky.js';
 export { makeEarthCloudNoise } from './earth-cloud-model.js';
-import { orbitalCloudGLSL } from './earth-orbital-clouds.js';
 import { nightSkyGLSL } from './earth-night-sky.js';
 import { moonGroundGLSL } from './moon-flight-ground.js';
 import { cityGLSL } from './earth-city-lights.js';
@@ -46,27 +44,9 @@ export function updateCompanion(u,profile,origin,path,height) {
 }
 
 const earthAir = /* glsl */ `
-${earthCloudGLSL}
-${earthMiddleCloudGLSL}
-${earthConvectiveCloudGLSL}
-${orbitalCloudGLSL}
 #ifdef EARTH_BANKS
 float bankAlpha=0.;
 #endif
-vec4 cloudOver(vec4 a,vec4 b) { return a+b*(1.-a.a); }
-// Scale optical depth instead of fading the already-integrated colour.
-// Thin edges stay soft while the opaque part of a bank hides the ground.
-vec4 cloudColumn(vec4 c,float weight){
-  if(c.a<.0001)return vec4(0.);
-  float cover=1.-pow(max(.0001,1.-c.a),weight);
-  return vec4(c.rgb*(cover/c.a),cover);
-}
-void cloudSwap(inout vec4 a,inout vec4 fa,inout float da,inout vec4 b,inout vec4 fb,inout float db) {
-  if(da>db) {
-    vec4 c=a; a=b; b=c; c=fa; fa=fb; fb=c;
-    float d=da; da=db; db=d;
-  }
-}
 vec3 earthSky(vec3 col,vec3 v,float B,float C,float endRay,bool hit,vec2 groundPos) {
   // Separate the same land and cloud fields for the orbit guide, retaining
   // the current tangent frame and the station above the limb.
@@ -75,6 +55,16 @@ vec3 earthSky(vec3 col,vec3 v,float B,float C,float endRay,bool hit,vec2 groundP
   if (uEarthObservation==3 && hit) col=vec3(.008,.013,.022)*limb;
   float isolated=0.;
   float hSun=dot(v,sun);
+  // Grazing light through the oxygen layer. The tangent height is valid
+  // only on rays looking down toward the limb and missing the planet.
+  if (!hit && B < 0. && h > 82000. && uEarthObservation == 0) {
+    float tangentHeight=(C-B*B)/(sqrt(max(0.,R*R+C-B*B))+R);
+    float gain=smoothstep(82000.,149000.,h)*(1.-.77*smoothstep(-.13,.38,sun.y));
+    float green=exp(-sq((tangentHeight-93000.)/7300.));
+    float red=exp(-sq((tangentHeight-208000.)/35500.));
+    float ripple=.82+.12*sin(v.x*43.+fas)+.06*sin(v.z*89.-fas);
+    col+=gain*ripple*(vec3(.068,.255,.174)*green+vec3(.084,.021,.019)*red);
+  }
   float d=B*B-C+115000.*(2.*R+115000.);
   if (d<0.) return col;
   float start=max(0.,-B-sqrt(d));
@@ -108,16 +98,17 @@ vec3 earthSky(vec3 col,vec3 v,float B,float C,float endRay,bool hit,vec2 groundP
   // the stratosphere. Retire the small cells according to their slant range.
   #ifdef EARTH_ORBIT
   float upperAir=1.,synoptic=1.;
+  vec2 baseRange=vec2(0.);
   #else
   // Keep the lower deck visible while climbing through the lower stratosphere.
   float upperAir=smoothstep(9000.,18000.,h);
-  vec2 baseRange=cloudInterval(B,1550.,3250.,finish);
+  vec2 baseRange=cloudInterval(B,640.,2260.,finish);
   float remote=baseRange.y>baseRange.x ? smoothstep(15000.,63000.,baseRange.x) : 1.;
   float synoptic=max(smoothstep(9200.,26500.,h),upperAir*remote);
-  #if !defined(EARTH_FIRST) && !defined(EARTH_BANKS)
+  #if !defined(EARTH_BANKS)
   if (synoptic<1. && hit && sun.y>.035 && uEarthObservation==0) {
-    float shade=max(cloudShadow(groundPos),convectiveShadow(groundPos));
-    col*=mix(vec3(1.),vec3(.60,.71,.84),shade*(1.-synoptic));
+    float shade=max(cloudMix.x*cloudShadow(groundPos),cloudMix.w*convectiveShadow(groundPos));
+    col*=mix(vec3(1.),vec3(.43,.54,.71),shade*(1.-synoptic));
   }
   #endif
   #endif
@@ -128,9 +119,17 @@ vec3 earthSky(vec3 col,vec3 v,float B,float C,float endRay,bool hit,vec2 groundP
   // Its short sightline already includes haze through transmittance.
   float above=hit?0.:smoothstep(0.,.23,v.y)*(1.-smoothstep(0.,24000.,h));
   vec3 scatter=mix(vec3(.55,.72,.94),vec3(.86,.90,.98),forward*.56);
+  scatter=mix(scatter,vec3(.97,.72,.46),sunHalo*.24*dawn);
   scatter=mix(scatter,vec3(.97,.48,.19),dawn*.93);
-  vec3 haze=(1.-trans)*scatter*(.026+day*.91);
+  vec3 haze=(1.-trans)*scatter*(.026+day*(.88+.03*descentPhase))*(1.+.14*sunHalo);
   vec3 color=col*trans+haze;
+  // A long oblique view through the blue column separates distant ridges
+  // from the water. Apply this before compositing the bright cloud tops.
+  if(hit && uEarthObservation==0) {
+    float aerial=day*(1.-dawn)*smoothstep(1800.,8800.,h)*(1.-smoothstep(16500.,47000.,h));
+    float slant=1.-exp(-max(0.,finish-2700.)*.000023);
+    color=mix(color,vec3(.114,.394,.772),aerial*(.17+.32*slant)*(1.-.28*terrainResolve));
+  }
   float night=1.-smoothstep(-.19,.02,sun.y);
   float moonAngle=length(v-visibleMoonDir());
   if(!hit) {
@@ -138,6 +137,16 @@ vec3 earthSky(vec3 col,vec3 v,float B,float C,float endRay,bool hit,vec2 groundP
     // behind the cloud column while the mountains occult both.
     color+=night*(1.-trans)*vec3(.121,.209,.322)*(1.-smoothstep(6500.,45000.,h));
     color+=moonGlow(v)*sqrt(trans);
+    // Prismatic ice-crystal halo at 22 degrees. Gate it to the cirrus
+    // layer above the camera, with a red inner edge and a short blue tail.
+    if (hSun>.84 && hSun<.982 && v.y>.015 && h<11500. && sun.y>0. && uEarthObservation==0) {
+      float scatterAngle=acos(clamp(hSun,-1.,1.));
+      float column=1.-smoothstep(5600.,11500.,h);
+      vec2 highIce=vec2(crossTrack,longitude)+v.xz*(11200.-h)/max(.035,v.y);
+      float veil=smoothstep(.35,.79,textureLod(rock,highIce/53000.,1.).g);
+      vec3 fringe=vec3(.19,.17,.14)*exp(-pow(abs(scatterAngle-vec3(.379,.386,.393))/.014,vec3(2.)));
+      color+=cloudMix.z*day*column*smoothstep(.02,.16,v.y)*(.16+.84*veil)*fringe;
+    }
   }
   // Fade blue skylight into the actual atmospheric column. Never add a
   // constant sky term to the sunlit planet or to clouds below the camera.
@@ -151,14 +160,15 @@ vec3 earthSky(vec3 col,vec3 v,float B,float C,float endRay,bool hit,vec2 groundP
   // the orbital limb, the solar disc and the Moon in the ray integration.
   float clear=day*(1.-dawn)*(1.-smoothstep(6200.,30000.,h));
   vec3 distantAir=mix(scatter*(.026+day*.91),vec3(.67,.814,.94),clear);
+  distantAir*=mix(.94,1.08,cloudContrast);
   if(uEarthObservation==0 && clear>.001) {
     // Use signed elevation relative to the tangent ray on *both* sides.
     // A nearby peak may project above that ray and must keep its contrast.
     float elevation=v.y+sqrt(max(0.,C))/(R+h);
     float u=max(0.,elevation);
     float depth=1.-exp(-u*4.8);
-    vec3 azure=mix(vec3(.67,.814,.94),vec3(.028,.528,.937),depth);
-    azure=mix(azure,vec3(.015,.175,.56),smoothstep(0.,16400.,h)*depth);
+    vec3 azure=mix(vec3(.645,.823,.988),vec3(.038,.496,.909),depth);
+    azure=mix(azure,vec3(.012,.197,.515),smoothstep(0.,16400.,h)*depth);
     azure+=vec3(.43,.30,.135)*pow(sat(hSun),7.);
     // The visible Moon can be offset from its orbital direction. Leave a
     // little of its lit surface in daylight, never punch a second dark disk.
@@ -172,71 +182,7 @@ vec3 earthSky(vec3 col,vec3 v,float B,float C,float endRay,bool hit,vec2 groundP
     distantAir=mix(distantAir,azure,clear*mask*fade);
   }
   if(uEarthObservation!=3) {
-    vec4 clouds=vec4(0.);
-    #ifdef EARTH_FIRST
-    vec4 front;
-    clouds=cloudColumn(lowCloudVolume(v,B,finish,distantAir,1.e9,front),.75);
-    #elif !defined(EARTH_ORBIT) && !defined(EARTH_BASE)
-    // Keep the same 3-D storm silhouettes above the terrain LOD boundary.
-    // Retire the fine banks before the largest, optically thick updrafts.
-    float detailWeight=1.-smoothstep(18500.,88000.,h);
-    if(detailWeight>.0005 && h<88000.) {
-      vec3 air=distantAir;
-      float ds;
-      vec4 storm=vec4(0.);
-      // The lower deck remains visible from high altitude. All three shells
-      // are evaluated with the same fixed loops and faded by detailWeight.
-      // This avoids a shader branch that makes the layer pop in on descent.
-      storm=convectiveCloud(v,B,finish,air,ds);
-      vec4 lf=vec4(0.),mf=vec4(0.),hf=vec4(0.);
-      vec4 low=lowCloudVolume(v,B,finish,air,ds,lf);
-      vec4 middle=middleCloud(v,B,finish,air,ds,mf);
-      vec4 high=cirrus(v,B,finish,air,ds,hf);
-      vec2 li=baseRange;
-      if(upperAir>0. && li.y>li.x) {
-        // Open irregular clear sectors between banks. Fade the premultiplied
-        // radiance and its foreground column together, including in tower views.
-        vec2 local=mapPoint(normalize(cloudPoint(v,li.x)))+lowWind();
-        float bank=province(local/28000.+.36)*.7+province(rot*local/9100.)*.3;
-        // Clear sectors never erase the entire lower deck before descent.
-        float drySector=mix(.22,.028,smoothstep(23000.,54000.,h));
-        float gaps=mix(1.,mix(drySector,1.,smoothstep(.30,.69,bank)),upperAir);
-        low=cloudColumn(low,gaps);
-        lf=cloudColumn(lf,gaps);
-        middle=cloudColumn(middle,mix(1.,gaps,.85));
-        mf=cloudColumn(mf,mix(1.,gaps,.85));
-      }
-      vec2 mi=cloudInterval(B,4500.,7500.,finish);
-      vec2 hi=cloudInterval(B,9280.,10020.,finish);
-      float dl=low.a>.0001 && li.y>li.x ? li.x : 1.e9;
-      float dm=middle.a>.0001 && mi.y>mi.x ? mi.x : 1.e9;
-      float dh=high.a>.0001 && hi.y>hi.x ? hi.x : 1.e9;
-      cloudSwap(low,lf,dl,middle,mf,dm);
-      cloudSwap(middle,mf,dm,high,hf,dh);
-      cloudSwap(low,lf,dl,middle,mf,dm);
-      // An entire shell can straddle the tower. Only its foreground optical
-      // column occludes the tower, avoiding a hard cut at the shell boundary.
-      clouds=cloudOver(low,cloudOver(middle,high));
-      vec4 foreground=cloudOver(lf,cloudOver(mf,hf));
-      clouds=mix(clouds,foreground,storm.a)+(1.-foreground.a)*storm;
-      // Preserve opaque heads seen from above, without whitening the
-      // broken veil between them or thickening the 6–12 km corridor.
-      float core=smoothstep(.43,.90,clouds.a)*smoothstep(16000.,42000.,h);
-      float resolved=mix(1.,.30,smoothstep(22500.,65000.,h));
-      float mass=max(resolved,max(core*.96,storm.a));
-      clouds=cloudColumn(clouds,detailWeight*mass*mix(.75,1.24,smoothstep(6800.,20500.,h)));
-    }
-    #endif
-    #if !defined(EARTH_FIRST) && !defined(EARTH_BANKS)
-    float orbitalWeight=smoothstep(15700.,34700.,h);
-    if(orbitalWeight>.001) {
-      vec4 deck=vec4(0.);
-      for(int layer=0;layer<lightSamples;layer++){
-        deck=cloudOver(deck,orbitalDeck(v,B,finish,day,dawn,layer==0));
-      }
-      clouds=cloudOver(clouds,cloudColumn(deck,orbitalWeight*1.16));
-    }
-    #endif
+    vec4 clouds=flightCloudColumn(v,B,finish,day,dawn,distantAir,baseRange,upperAir);
     if(uEarthObservation==2) {
       isolated=clouds.a;
       if (!hit && isolated==0.) return col;
@@ -254,12 +200,14 @@ vec3 earthSky(vec3 col,vec3 v,float B,float C,float endRay,bool hit,vec2 groundP
       vec3 milk=mix(vec3(.67,.759,.866),vec3(1.,.999,.996),crown);
       float top=smoothstep(3300.,14500.,h);
       // Light the slopes independently of coverage and optical thickness.
-      float strength=sunlit*mix(.64,.78,top)*smoothstep(.28,.66,value);
+      float strength=sunlit*mix(.095,.12,top)*smoothstep(.36,.83,value);
       vec3 white=mix(lit,milk,strength);
-      white+=(1.-white)*sunlit*smoothstep(.46,.81,value)*(.18+.14*solid);
+      white+=(1.-white)*sunlit*smoothstep(.66,.95,value)*(.05+.04*solid);
       // Deepen only the dense column. Leave the edge of each sunlit
       // cell, open sky and the thin cirrus between decks translucent.
-      float thick=sunlit*solid*mix(.12,.62,top)*(.6+.4*crown);
+      float thick=sunlit*solid*mix(.09,.18,top)*(.6+.4*crown);
+      float slopeShade=(1.-crown)*smoothstep(.36,.85,clouds.a)*cloudContrast;
+      white*=vec3(1.)-slopeShade*vec3(.11,.075,.035);
       clouds.a=1.-pow(max(.00001,1.-clouds.a),1.+thick);
       clouds.rgb=white*clouds.a;
     }
@@ -293,11 +241,19 @@ vec3 earthSky(vec3 col,vec3 v,float B,float C,float endRay,bool hit,vec2 groundP
     }
     #endif
   }
+  #ifndef EARTH_BANKS
+  // Integrate the distant tangent across neighbouring pixels. The air
+  // column doubles across a hit/miss boundary, causing staircase edges.
+  float tangent=v.y+sqrt(max(0.,C))/(R+h);
+  float rim=1.-smoothstep(0.,max(3.*pixel,.008),abs(tangent));
+  float veil=rim*day*(1.-dawn)*smoothstep(11000.,23500.,h)*(1.-smoothstep(57000.,110000.,h));
+  if(uEarthObservation==0)color=mix(color,vec3(.50,.716,.947),veil*.92);
+  #endif
   return color;
 }
 `;
 
-export function worldShader(profile) {
+export function worldShader(profile,{transfer=false}={}) {
   const luna=profile.lunar;
   return /* glsl */ `
 varying vec3 entryDir;
@@ -305,6 +261,7 @@ uniform sampler2D rock;
 ${luna?iceObservationGLSL:'uniform int uEarthObservation,lightSamples; uniform float cloudElapsed,detailBlend;'}
 uniform vec3 sun,companion;
 uniform float pixel,h,longitude,crossTrack,alpha,discRadius,tau0,cloudTime,fas;
+uniform float descentPhase,sunHalo,cloudContrast,terrainResolve;
 const float R=${(profile.radiusKm*1000).toFixed(1)};
 const mat2 rot=mat2(.8,.6,-.6,.8);
 float sat(float x){return clamp(x,0.,1.);}
@@ -317,7 +274,8 @@ float hash(vec2 p){
 vec2 mapPoint(vec3 n) {
   return vec2(crossTrack+R*atan(n.x,max(.00001,length(n.yz))),longitude+R*atan(-n.z,n.y));
 }
-${luna?moonGroundGLSL:nightSkyGLSL+cityGLSL+landingReliefGLSL+watershedGLSL+earthGroundGLSL+earthAir}
+${luna?moonGroundGLSL:nightSkyGLSL+cloudShader(transfer?'orbit':'flight')+
+  (transfer?transferGroundGLSL:cityGLSL+landingReliefGLSL+watershedGLSL+earthGroundGLSL)+earthAir}
 vec3 spaceView(vec3 v){
   ${luna?`
   vec2 star=vec2(atan(-v.z,v.y)+fas,asin(clamp(v.x,-1.,1.)))*79.;
@@ -345,7 +303,7 @@ vec3 spaceView(vec3 v){
   }
   float g=length(v-sun);
   float disc=1.-smoothstep(.00465-pixel*.45,.00465+pixel*.45,g);
-  return bg+vec3(1.,.96,.9)*(disc*2.2${luna?'':'+.23*exp(-g*48.)+.42*exp(-g*155.)'});
+  return bg+vec3(1.,.96,.9)*(disc*2.2${luna?'':'+(.23+.08*sunHalo)*exp(-g*48.)+(.42+.34*sunHalo)*exp(-g*155.)'});
 }
 void main(){
   vec3 v=normalize(entryDir);
@@ -355,7 +313,7 @@ void main(){
   #ifdef EARTH_BANKS
   // Nothing between the camera and the ground can reach the lowest
   // cloud base on these rays. Avoid a second valley march over the water.
-  if(h>=88000. || (hit && h<1550.) || detailBlend<=0.)discard;
+  if(h>=88000. || (hit && h<640.) || detailBlend<=0.)discard;
   #endif
   vec3 n=normalize(vec3(v.x*t,R+h+v.y*t,v.z*t));
   vec2 p=mapPoint(n);
@@ -365,10 +323,8 @@ void main(){
   #ifdef EARTH_BANKS
   // An uphill ray can hit a valley wall below every cloud. The entire
   // chord stays inside the sphere through its higher endpoint.
-  if(hit && h<1550. && C+t*(2.*B+t)<1550.*(2.*R+1550.))discard;
+  if(hit && h<640. && C+t*(2.*B+t)<640.*(2.*R+640.))discard;
   vec3 color=vec3(0.);
-  #elif defined(EARTH_FIRST)
-  vec3 color=hit?mix(vec3(.05,.218,.36),vec3(.21,.36,.20),1.-smoothstep(28000.,49000.,length(p)))*smoothstep(-.12,.16,sun.y):spaceView(v);
   #else
   vec3 color=vec3(0.);
   // The inner basin replaces 100% of the orbital ground on these rays.
@@ -413,7 +369,7 @@ void main(){
   #ifdef EARTH_BANKS
   gl_FragColor.a*=bankAlpha;
   #endif
-  #if !defined(EARTH_FIRST) && !defined(EARTH_ORBIT)
+  #if !defined(EARTH_ORBIT)
   ${luna?'':'gl_FragColor.a*=detailBlend;'}
   #endif
   #include <colorspace_fragment>

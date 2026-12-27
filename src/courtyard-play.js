@@ -2,11 +2,11 @@ import { nextSite, siteDistance } from './aurora-survey.js';
 import { planCourtyardWalk } from './courtyard-guide.js';
 
 // The pilot, touchdown solver and hull collision stay on the pad centre.
-// Feet and interaction prompts use the walkable spot below the forward hatch.
+// Embark on the fixed walkway, outside the rotating rings and the lift.
 export function prepareCourtyard(field) {
   const [pad, drone, rover, relay] = field.sites;
   field.courtyard = true;
-  pad.hatch = { x: pad.x, z: pad.z - 3.15 };
+  pad.hatch = { x: pad.x, z: pad.z - 5.05 };
   pad.range = 1.75;
   drone.range = 4.4;
   Object.assign(rover, { x: 5.35, homeX: 5.35, range: 4.2 });

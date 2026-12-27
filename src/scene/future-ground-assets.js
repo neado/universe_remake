@@ -4,6 +4,8 @@ import { trainingCourse } from '../traveller-sports.js';
 import { createJournalView } from './traveller-view.js';
 import { createTravellerPose } from './traveller-pose.js';
 import { mountSurveyLeaf, createMeadowContact, createSurveyTrace } from './traveller-details.js';
+import { createMeadowLandscape } from './meadow-landscape.js';
+import { lightTraveller } from './traveller-light.js';
 import { createFutureFarm } from './courtyard-farm.js';
 import { createFiligreeStarCore } from '../explore/filigree-star-core.js';
 import { installCourtyardOptics } from './courtyard-optics.js';
@@ -12,13 +14,9 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-// This layer is deliberately independent from the expedition terrain. It is a
-// small, low-occupancy foreground city that can be replaced by authored
-// Blender/VRoid assets without changing the flight scene or its collision map.
-// The procedural kit is visible immediately, while the GLBs arrive in the
-// background. That keeps the first frame responsive on a local file.
+// Keep the courtyard empty until the actual meshes have decoded. Movement,
+// collision and survey state live independently of either asset.
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 function assetUrl(kind = 'eva') {
@@ -65,71 +63,6 @@ function setShadows(root, { emissive = false } = {}) {
     const materials = Array.isArray(node.material) ? node.material : [node.material];
     materials.forEach(material => finishMaterial(material, emissive));
   });
-}
-
-function futurePalette() {
-  return {
-    pearl: new THREE.MeshStandardMaterial({ color: '#b8cdd0', roughness: .29, metalness: .34 }),
-    shell: new THREE.MeshStandardMaterial({ color: '#7196aa', roughness: .32, metalness: .46 }),
-    glass: new THREE.MeshPhysicalMaterial({ color: '#85e6f2', emissive: '#12576a', emissiveIntensity: .7,
-      roughness: .13, metalness: .12, transmission: .18, transparent: true, opacity: .86 }),
-    cyan: new THREE.MeshBasicMaterial({ color: '#65fff2', transparent: true, opacity: .92 }),
-    dark: new THREE.MeshStandardMaterial({ color: '#0d2030', roughness: .48, metalness: .55 }),
-  };
-}
-
-// Match the two low decks during decode. The placeholder and authored shell
-// share one visibility gate, so neither can reappear behind the other.
-function fallbackCity(ground, x, z) {
-  const root = new THREE.Group();
-  root.name = 'Crystal terrace · proxy';
-  root.position.set(x, ground(x, z), z);
-  const p = futurePalette();
-  const body = new THREE.MeshStandardMaterial({ color: '#286d8e', roughness: .19, metalness: .24 });
-  for (const [y, width, height, depth, material] of [
-    [.14, 34, .28, 19.5, p.shell], [2.27, 28.7, 3.98, 12.9, body],
-    [4.31, 31.2, .36, 14.76, p.pearl], [6.32, 28.4, 3.7, 12.8, body],
-    [8.21, 30.2, .38, 14.4, p.pearl],
-  ]) {
-    const deck = new THREE.Mesh(new RoundedBoxGeometry(width, height, depth, 3, 1.7), material);
-    deck.position.y = y;
-    root.add(deck);
-  }
-  return root;
-}
-
-function fallbackCrew(ground, x, z) {
-  const root = new THREE.Group();
-  root.name = 'Future crew procedural fallback';
-  const p = futurePalette();
-  const positions = [[4.2, 1.8], [-3.6, 4.4]];
-  for (const [dx, dz] of positions) {
-    const person = new THREE.Group();
-    person.position.set(x + dx, ground(x + dx, z + dz), z + dz);
-    person.userData.baseY = person.position.y;
-    const body = new THREE.Mesh(new THREE.CapsuleGeometry(.27, .75, 5, 10), p.pearl);
-    body.position.y = .78;
-    person.add(body);
-    const visor = new THREE.Mesh(new THREE.SphereGeometry(.24, 16, 10), p.glass);
-    visor.scale.set(1, .72, .82);
-    visor.position.set(0, 1.52, -.06);
-    person.add(visor);
-    const pack = new THREE.Mesh(new THREE.BoxGeometry(.42, .48, .18), p.dark);
-    pack.position.set(0, .84, .27);
-    person.add(pack);
-    for (const side of [-1, 1]) {
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(.075, .09, .54, 8), p.shell);
-      leg.position.set(side * .12, .25, 0);
-      person.add(leg);
-    }
-    const trim = new THREE.Mesh(new THREE.TorusGeometry(.25, .025, 5, 16), p.cyan);
-    trim.rotation.x = Math.PI / 2;
-    trim.position.y = 1.26;
-    person.add(trim);
-    root.add(person);
-  }
-  setShadows(root, { emissive: true });
-  return root;
 }
 
 function normalizeModel(model, width, height = 18) {
@@ -194,16 +127,16 @@ function crewInstance(source) {
   return placement;
 }
 
+const linked=program=>!program?.program || program.isReady();
+
 function mountControlledCharacter(model, player, state) {
   if (!model || !player || state.disposed) return;
-  // The landing avatar keeps the same movement root and camera contract as
-  // Aurora, while its visible body becomes the authored house-front crew.
-  for (const child of [...player.children]) child.visible = false;
+  // This transform is shared with navigation and stays empty while loading.
   model.traverse(node => node.layers.enable(HABITAT_LAYER));
   model.name = 'House-front crew · controlled traveller';
   player.add(model);
   player.userData.controlledCharacter = model;
-  state.controlledBound = true;
+  state.controlledBound = !state.programs?.length;
 }
 
 function setControlledAction(state, action) {
@@ -231,7 +164,7 @@ function activateRoofCore(model) {
   return core;
 }
 
-function loadCity(root, fallback, ground, x, z, state) {
+function loadCity(root, ground, x, z, state) {
   const url = assetUrl('city');
   if (!url) return;
   try {
@@ -258,68 +191,123 @@ function loadCity(root, fallback, ground, x, z, state) {
       shell.position.set(x, ground(x, z), z);
       shell.add(model);
       root.add(shell);
-      fallback.visible = false;
       state.city = shell;
-      state.cityReady = true;
-    }, undefined, () => { /* procedural fallback remains the first-frame path */ });
-  } catch { /* keep the procedural fallback */ }
+      // Own assets immediately for teardown, but wait for the driver before
+      // the first draw. Leave the simulation ticking while links are pending.
+      state.cityPrograms=state.warm?.(shell);
+      state.cityReady=!state.cityPrograms?.length;
+    }, undefined, () => { state.cityFailed = true; });
+  } catch { state.cityFailed = true; }
 }
 
-function loadCrew(root, fallback, ground, x, z, state) {
-  const url = assetUrl();
-  if (!url) return;
-  try {
-    loader().load(url, gltf => {
-      if (state.disposed) return;
-      const clips = gltf.animations ?? [];
-      const source = prepareCrew(gltf.scene);
-      const labels = ['Idle', 'Walk', 'Run', 'Stairs', 'Jump', 'Slide'];
-      const chosen = clips.find(clip => labels.includes(clip.name)) ?? clips[0];
-      const offsets = [[4.2, 2.25], [-3.9, 2.95]];
-      const rootGroup = new THREE.Group();
-      rootGroup.name = 'ClaudeCode v21 · Blender rigged crew';
-      state.mixers = [];
-      offsets.forEach(([dx, dz], index) => {
-        const model = crewInstance(source);
-        model.position.set(x + dx, ground(x + dx, z + dz), z + dz);
-        model.rotation.y = index ? .48 : -.54;
+const withGemini = typeof __HAS_GEMINI__ !== 'undefined' && __HAS_GEMINI__;
+const preference = 'atlas.traveller.v1';
+
+function loadCrew(root, ground, x, z, state) {
+  const wardrobe = new THREE.Group();
+  wardrobe.visible = false;
+  root.add(wardrobe);
+  const rigs = new Map(), pending = new Map();
+  state.night = {value:0};
+  state.character = null;
+  state.expression = 'auto';
+  state.withGemini = withGemini;
+  let desired = 'claude';
+  try { if (withGemini && localStorage.getItem(preference)==='gemini') desired='gemini'; } catch {}
+  const prepare = (key, gltf) => {
+    if (state.disposed) return;
+    const source = prepareCrew(gltf.scene);
+    lightTraveller(source, state.night);
+    const clips = gltf.animations ?? [];
+    if (key==='claude') {
+      const visitors = new THREE.Group();
+      visitors.name = 'House-front crew';
+      for (const [index, [dx,dz]] of [[4.2,2.25],[-3.9,2.95]].entries()) {
+        const model=crewInstance(source);
+        model.position.set(x+dx,ground(x+dx,z+dz),z+dz);
+        model.rotation.y=index ? .48 : -.54;
         setShadows(model);
-        rootGroup.add(model);
-        if (chosen) {
-          const mixer = new THREE.AnimationMixer(model);
-          const action = mixer.clipAction(chosen);
-          action.time = index * chosen.duration * .43;
+        visitors.add(model);
+        const mixer=new THREE.AnimationMixer(model);
+        const idle=clips.find(clip=>clip.name==='Idle');
+        if (idle) {
+          const action=mixer.clipAction(idle);
+          action.time=index*idle.duration*.43;
           action.play();
           state.mixers.push(mixer);
         }
-      });
-      const controlled = crewInstance(source);
-      setShadows(controlled);
-      const controlledMixer = clips.length ? new THREE.AnimationMixer(controlled) : null;
-      const controlledActions = {};
-      for (const label of labels) {
-        const clip = clips.find(item => item.name === label);
-        if (clip && controlledMixer) controlledActions[label.toLowerCase()] = controlledMixer.clipAction(clip);
       }
-      if (controlledMixer) {
-        const initial = controlledActions.idle ?? controlledActions.walk ?? controlledActions.run;
-        initial?.play();
-        state.controlledAction = initial ?? null;
-        state.controlledMixer = controlledMixer;
-      }
-      root.add(rootGroup);
-      fallback.visible = false;
-      state.crew = rootGroup;
-      state.crewReady = true;
-      state.makeJournal = () => createJournalView(crewInstance(source));
-      state.controlledPose = createTravellerPose(controlled);
-      state.showChart = mountSurveyLeaf(controlled);
-      state.gear = mountGear(controlled);
-      state.controlledModel = controlled;
-      state.controlledActions = controlledActions;
-      mountControlledCharacter(controlled, state.player, state);
-    }, undefined, () => { /* the procedural crew is an intentional fallback */ });
-  } catch { /* keep the first-frame fallback */ }
+      state.visitorPrograms=state.warm?.(visitors);
+      root.add(visitors);
+      state.crew = visitors;
+    }
+    const controlledModel=crewInstance(source);
+    setShadows(controlledModel);
+    const controlledMixer=new THREE.AnimationMixer(controlledModel);
+    const controlledActions=Object.fromEntries(clips.map(clip=>[clip.name.toLowerCase(),controlledMixer.clipAction(clip)]));
+    const controlledPose=createTravellerPose(controlledModel);
+    if (!controlledActions.idle) throw Error('No idle clip for '+key);
+    const rig={character:key,controlledModel,controlledActions,controlledMixer,controlledPose,
+      gear:mountGear(controlledModel), showChart:key==='claude' ? mountSurveyLeaf(controlledModel) : null};
+    rigs.set(key,rig);
+    rig.programs=state.warm?.(controlledModel);
+    wardrobe.add(controlledModel);
+    // Reading is a separate first-person prop. Keep its book and glove rig.
+    if (key==='claude') state.makeJournal=()=>createJournalView(crewInstance(source));
+  };
+  function fetchRig(key) {
+    if (rigs.has(key)) return Promise.resolve();
+    if (!pending.has(key)) {
+      const url=key==='gemini' ? globalThis.__ATLAS_GEMINI_URL__ || './assets/combat/Gemini.glb' : assetUrl();
+      pending.set(key,loader().loadAsync(url).then(gltf=>prepare(key,gltf)).finally(()=>pending.delete(key)));
+    }
+    return pending.get(key);
+  }
+  function wear(key) {
+    if (state.disposed || key!==desired || state.character===key) return;
+    if (state.controlledModel) {
+      state.controlledPose.before();
+      state.controlledMixer.stopAllAction();
+      wardrobe.add(state.controlledModel);
+    }
+    Object.assign(state,rigs.get(key));
+    state.controlledAction=null;
+    // A new cast enters a neutral, breathing idle. Do not carry an angry or
+    // dance morph from the previous traveller into the freshly fitted rig.
+    state.expression='auto';
+    state.crewReady=true;
+    state.crewFailed=false;
+    setControlledAction(state,state.controlledActions.idle);
+    state.controlledMixer.update(0);
+    mountControlledCharacter(state.controlledModel,state.player,state);
+  }
+  state.choose=async key=>{
+    if (key!=='claude' && (key!=='gemini'||!withGemini)) return false;
+    desired=key;
+    try {
+      await fetchRig(key);
+      if (state.disposed || desired!==key) return false;
+      wear(key);
+      try { localStorage.setItem(preference,key); } catch {}
+      return true;
+    } catch (error) {
+      if (state.disposed || desired!==key) return false;
+      desired=state.character ?? 'claude';
+      if (!state.character && key==='gemini') await state.choose('claude');
+      else if (!state.character) state.crewFailed=true;
+      console.warn('Traveller could not be fitted',key,error);
+      return false;
+    }
+  };
+  state.releaseRigs=()=>{
+    for(const rig of rigs.values()){
+      rig.controlledPose.dispose();
+      rig.controlledMixer.stopAllAction();
+    }
+    rigs.clear();
+  };
+  state.choose(desired);
+  if(desired==='gemini') fetchRig('claude').catch(()=>{});
 }
 
 function courtyardCentre(anchor) {
@@ -331,16 +319,21 @@ function courtyardCentre(anchor) {
 export function courtyardTerrain(heightAt, seed, anchor) {
   const centre = courtyardCentre(anchor);
   const level = heightAt(centre.x, centre.z, seed);
+  const berth = heightAt(0, 7, seed);
   return (x, z, key = seed) => {
     const distance = Math.max(Math.abs(x-centre.x)-17.4, z-centre.z-11.2, centre.z-z-39);
     if (distance <= 0) return level;
-    const y = heightAt(x, z, key);
+    // The terrain grid samples beyond the edge of the platform. Extend its
+    // level foundation by one grid cell to keep turf out of the metalwork.
+    const margin = Math.max(Math.abs(x)-6.2,Math.abs(z-5.3)-7.4);
+    const y = margin <= 0 ? berth : THREE.MathUtils.lerp(berth,heightAt(x,z,key),
+      THREE.MathUtils.smoothstep(margin,0,5));
     if (distance >= 9) return y;
     return THREE.MathUtils.lerp(level,y,THREE.MathUtils.smoothstep(distance,0,9));
   };
 }
 
-export function createFutureGroundAssets({ seed = 'ATLAS-7', terrainHeight, anchor = null } = {}) {
+export function createFutureGroundAssets({ seed = 'ATLAS-7', terrainHeight, dockHeight, anchor = null, warm = null } = {}) {
   const root = new THREE.Group();
   root.name = 'Future ground assets';
   const ground = typeof terrainHeight === 'function' ? (x, z) => terrainHeight(x, z, seed) : () => 0;
@@ -350,26 +343,36 @@ export function createFutureGroundAssets({ seed = 'ATLAS-7', terrainHeight, anch
   const { x, z } = courtyardCentre(anchor);
   const crewX = x;
   const crewZ = z + 8.45;
-  const cityFallback = fallbackCity(ground, x, z);
   const farm = createFutureFarm(ground, x, z);
   const training = trainingCourse(ground);
   const lane = makeTrainingLane(training,ground);
   root.add(lane);
-  const crewFallback = fallbackCrew(ground, crewX, crewZ);
   const interior = createFutureBaseInterior(ground, x, z);
   const cityRoot = new THREE.Group();
   cityRoot.name = 'Future city assets';
-  cityRoot.add(cityFallback);
   const crewRoot = new THREE.Group();
   crewRoot.name = 'Future crew assets';
-  crewRoot.add(crewFallback);
-  root.add(cityRoot, crewRoot, interior, farm);
-  const state = { entry: interior.userData.entry, city: cityFallback, farm, crew: null, cityReady: false, crewReady: false, mixers: [], disposed: false, interiorOpen: false, player: null, controlledModel: null, controlledBound: false, controlledActions: {}, controlledAction: null };
-  loadCity(cityRoot, cityFallback, ground, x, z, state);
-  loadCrew(crewRoot, crewFallback, ground, crewX, crewZ, state);
-  root.userData.update = ({ time = 0, dt = .016, altitude = 0, quality = 1, reduced = false, night = 0, windmill } = {}) => {
-    const cityVisible = !state.interiorOpen && altitude < 420 && quality > .18;
-    const crewVisible = !state.interiorOpen && altitude < 6 && quality > .34;
+  const landscape=createMeadowLandscape({ground,x,z,entry:interior.userData.entry});
+  root.add(cityRoot, crewRoot, interior, farm, landscape);
+  const state = { entry: interior.userData.entry, city: null, farm, crew: null, cityReady: false, crewReady: false, mixers: [], disposed: false, interiorOpen: false, player: null, controlledModel: null, controlledBound: false, controlledActions: {}, controlledAction: null };
+  state.warm=warm;
+  loadCity(cityRoot, ground, x, z, state);
+  loadCrew(crewRoot, ground, crewX, crewZ, state);
+  root.userData.update = ({ time = 0, dt = .016, altitude = 0, quality = 1, reduced = false, night = 0, wind = 0, windmill } = {}) => {
+    state.night.value = night;
+    if (state.interiorOpen) interior.userData.updateRoom(time, reduced);
+    landscape.userData.update({time,dt,wind,quality,reduced,altitude,inside:state.interiorOpen,night,player:state.player});
+    if(state.programs && state.player && !state.controlledBound && state.programs.every(linked)) {
+      state.programs=null;
+      state.controlledBound=true;
+    }
+    if(state.cityPrograms && !state.cityReady && state.cityPrograms.every(linked)){
+      state.cityPrograms=null;
+      state.cityReady=true;
+    }
+    if(state.visitorPrograms?.every(linked)) state.visitorPrograms=null;
+    const cityVisible = state.cityReady && !state.interiorOpen && altitude < 420 && quality > .18;
+    const crewVisible = !state.visitorPrograms && !state.interiorOpen && altitude < 6 && quality > .34;
     cityRoot.visible = cityVisible;
     crewRoot.visible = crewVisible;
     if (state.daylight) state.daylight.value = 1 - night;
@@ -383,20 +386,14 @@ export function createFutureGroundAssets({ seed = 'ATLAS-7', terrainHeight, anch
       state.roofCore.userData.updateThrust(.18 + .09 * pulse, time * .5);
     }
     if (crewVisible) for (const mixer of state.mixers) mixer.update(clamp(dt, 0, .25));
-    if (!state.crewReady && !reduced) {
-      crewFallback.children.forEach((person, index) => {
-        person.position.y = person.userData.baseY + Math.sin(time * 1.6 + index * 1.8) * .018;
-        person.rotation.y += dt * (.08 + index * .015);
-      });
-    }
   };
   const meadow = createMeadowContact(root, ground);
   root.userData.dispose = () => {
     state.disposed = true;
+    state.warm=null;
     state.journal?.dispose();
     state.makeJournal = null;
-    state.controlledPose?.dispose();
-    state.controlledMixer?.stopAllAction();
+    state.releaseRigs?.();
     for (const mixer of state.mixers) mixer.stopAllAction();
     state.mixers.length = 0;
     const instances = globalThis.__ATLAS_FUTURE_GROUND_INSTANCES__;
@@ -416,6 +413,8 @@ export function createFutureGroundAssets({ seed = 'ATLAS-7', terrainHeight, anch
     },
     entry: interior.userData.entry,
     walkHeight(px, pz, terrain) {
+      const deck = dockHeight?.(px, pz);
+      if (deck != null) return deck;
       if (!state.cityReady) return terrain;
       const dx = Math.abs(px - x), dz = pz - z;
       if (dx > 4.7 || dz < 6.7 || dz > 11.3) return terrain;
@@ -479,6 +478,8 @@ export function createFutureGroundAssets({ seed = 'ATLAS-7', terrainHeight, anch
         current.time = (phase - Math.floor(phase)) * current.getClip().duration;
       }
       state.controlledMixer.update(clamp(dt, 0, .25));
+      movement.character=state.character;
+      movement.expression=state.expression;
       state.performancePose = state.controlledPose.after(movement);
       state.showChart?.(state.performancePose, movement.step, movement.reduced, movement.windmill);
     },

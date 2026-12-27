@@ -1,11 +1,14 @@
+import { flightMapBootstrap } from './tools/bundle-flight-maps.mjs';
 import { observationWorkerDefines } from './tools/bundle-observation-workers.mjs';
 import { build } from 'esbuild';
-import { mkdir, copyFile, stat, readdir, rm, writeFile } from 'node:fs/promises';
-import { buildCrewMotion } from './tools/crew-motion.mjs';
+import { mkdir, copyFile, stat, readdir, rm, writeFile, readFile } from 'node:fs/promises';
+import { showcaseWorkerDefines } from './tools/bundle-showcase-worker.mjs';
+import { buildCrewMotion, buildGeminiMotion } from './tools/crew-motion.mjs';
 import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname || new URL('.', import.meta.url).pathname);
 const out = resolve(root, 'dist');
+const gemini = await buildGeminiMotion();
 await mkdir(out, { recursive: true });
 for (const name of await readdir(out)) {
   if (name.endsWith('.js') || name.endsWith('.css')) {
@@ -14,7 +17,7 @@ for (const name of await readdir(out)) {
 }
 const result = await build({
   entryPoints: [resolve(root, 'src/main.js')],
-  define: await observationWorkerDefines(root),
+  define: { ...await observationWorkerDefines(root), ...await showcaseWorkerDefines(root, out), __HAS_GEMINI__: String(Boolean(gemini)) },
   bundle: true,
   splitting: true,
   minify: true,
@@ -27,9 +30,12 @@ const result = await build({
   logLevel: 'warning',
   metafile: true
 });
-await copyFile(resolve(root, 'index.html'), resolve(out, 'index.html'));
+const html=await readFile(resolve(root, 'index.html'),'utf8');
+const prefetch=await flightMapBootstrap(out);
+await writeFile(resolve(out,'index.html'),html.replace('</head>',()=>prefetch+'\n</head>'));
 await mkdir(resolve(out, 'assets/combat'), {recursive:true});
 await writeFile(resolve(out, 'assets/combat/ClaudeCode.glb'), await buildCrewMotion());
+if (gemini) await writeFile(resolve(out, 'assets/combat/Gemini.glb'), gemini);
 // Copy lightweight Blender GLBs & Draco decoder for chunked Web enhancement (standalone HTML inlines ancient-stargate.glb directly)
 try {
   const combatOutDir = resolve(out, 'assets/combat');

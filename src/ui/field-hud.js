@@ -125,7 +125,8 @@ export function createFieldHUD(state,held,invalidate) {
     sync(){
       const surface=state.view==='surface', route=surface && state.approach;
       const mode=!surface || state.hudHidden || state.paused ? 'off' : route?.manual ? 'helm' :
-        route ? 'route' : state.portrait ? 'portrait' : 'ground';
+        // Leaving a close-up on the first movement keeps the same touch capture.
+        route ? 'route' : 'ground';
       if(mode!==last){
         if(opened)switchPanel();
         release();

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { isSolarSystemWorld, nextSite } from '../aurora-survey.js';
 import { createAuroraFauna } from './aurora-fauna.js';
-import { createMarsStationSurveyor } from './mars-post.js';
+import { createBerthAirflow } from './berth-airflow.js';
 import { createCourtyardDock } from './courtyard-dock.js';
 import { createAuroraDock } from './aurora-dock.js';
 import { createMarsEcosphere } from './mars-ecosphere.js';
@@ -15,12 +15,8 @@ export function createAuroraField(seed, height, sites, ship, groundContact, scen
   const group = new THREE.Group();
   const [pad, ray, warden, relay] = sites;
   const solarOnly = isSolarSystemWorld(seed);
-  const animals = [ray, warden].map((site) => {
-    const resolvedKind = site.visualKind
-      || (solarOnly ? (site.type === 'ray' ? 'solar-drone' : 'solar-rover') : site.type);
-    const node = mars && site===warden && resolvedKind==='solar-rover'
-      ? createMarsStationSurveyor((x,z)=>height(x,z,seed))
-      : createAuroraFauna(resolvedKind);
+  const animals = solarOnly ? [] : [ray, warden].map((site) => {
+    const node = createAuroraFauna(site.visualKind || site.type);
     group.add(node);
     return { node, site, shade: groundContact(scene, seed) };
   });
@@ -37,9 +33,26 @@ export function createAuroraField(seed, height, sites, ship, groundContact, scen
     part.rotation.x = Math.PI / 2;
     return part;
   };
+  const observationSites = solarOnly ? [ray, warden].map((site, index) => {
+    const marker = new THREE.Group();
+    marker.name = index === 0 ? 'Wind-field observation marker' : 'Ground-sample observation marker';
+    const ceramic = new THREE.MeshStandardMaterial({ color: '#f4f3e8', roughness: .8, metalness: .02 });
+    const gold = new THREE.MeshStandardMaterial({ color: '#cda45d', roughness: .64, metalness: .13 });
+    const cyan = new THREE.MeshBasicMaterial({ color: '#8fe9e8' });
+    const foot = make(marker, new THREE.CylinderGeometry(.56,.62,.08,32), ceramic, .07);
+    foot.name = 'Grounded ceramic survey plate';
+    const trim = ring(marker,.59,.026,gold,.045);
+    trim.name = 'Pale gold edge';
+    const lamp = make(marker, new THREE.SphereGeometry(.055,12,8), cyan, .14);
+    lamp.name = 'Restrained cyan status light';
+    marker.position.set(site.x,height(site.x,site.z,seed),site.z);
+    group.add(marker);
+    return marker;
+  }) : [];
   const dock = courtyard ? createCourtyardDock(ship, pad) : createAuroraDock(ship, mars || markedPad);
   dock.root.position.set(pad.x, height(pad.x, pad.z, seed), pad.z);
   group.add(dock.root);
+  const airflow = courtyard && createBerthAirflow(dock);
   const terminal = dock.terminal;
   terminal.position.set(relay.x, height(relay.x, relay.z, seed), relay.z);
   group.add(terminal);
@@ -80,7 +93,14 @@ export function createAuroraField(seed, height, sites, ship, groundContact, scen
   make(beams,new THREE.CylinderGeometry(.036,.025,43,6),ice,22);
   const temp = new THREE.Object3D();
   const fieldClock = { power: 0 };
-  return { group, ecosphere, update(f, player, time, dt, reduced) {
+  function dockHeight(x, z) {
+    if (!dock.sampleFootY) return null;
+    const base = dock.root.position;
+    const y = dock.sampleFootY(x - base.x, z - base.z);
+    return y == null ? null : y + base.y;
+  }
+  const liftHeight = () => dock.lift?.position.y ?? 0;
+  return { group, ecosphere, observationSites, dockHeight, liftHeight, update(f, player, time, dt, reduced, approachHeight = 0, speed = 0) {
     const low = player.altitude < 78 && !(courtyard && f.training);
     group.visible = low;
     ship.visible = !player.flying;
@@ -104,7 +124,8 @@ export function createAuroraField(seed, height, sites, ship, groundContact, scen
     }
     const powered = f.step >= 4;
     if (!powered) fieldClock.power = 0;
-    dock.update(powered ? 1 : 0, time, reduced, f, player, dt);
+    dock.update(powered ? 1 : 0, time, reduced, f, player, dt, approachHeight, speed);
+    if (airflow) airflow(approachHeight, speed, player.flying, dt, reduced);
     beams.visible = powered && !courtyard;
     if (ecosphere) ecosphere.update(powered ? (reduced ? 1 : fieldClock.power) : 0,time,reduced,player.altitude);
     else if (veil) {

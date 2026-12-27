@@ -1,3 +1,4 @@
+import { groundOrbit, shipOrbit, turnLens } from './scene/free-look.js';
 import { syncRemnantOrbit } from './celestial-observers/velad-i/bridge.mjs';
 import { syncCygnusM1Orbit } from './celestial-observers/cygd-i/bridge.mjs';
 import { syncAureliaDOrbit, getAureliaDCanvasSampler } from './celestial-observers/dgarden-i/bridge.mjs';
@@ -35,6 +36,7 @@ import './ui/ice-observation.css';
 import { orbitOnly, orbitControlHint, canSoundJupiter, instrumentBand, channelLabels, channelNotes } from './orbit-instrument.js';
 import { linkPrompt, occupied, tickLunarLink, useLunarLink } from './lunar-link.js';
 import { installVoyage } from './ui/voyage.js';
+import { installAtlasControls } from './ui/atlas-controls.js';
 import { installLightChase } from './ui/light-chase.js';
 import { REMNANT } from './remnant-flight.js';
 import { entryFor } from './wild-flight.js';
@@ -235,6 +237,7 @@ let encounters = null;
 let encounterModulePromise = null;
 const held = new Set();
 const fieldHUD = createFieldHUD(state,held,requestAppFrame);
+let atlasControls;
 let scene;
 let previousFrame = 0;
 let rafHandle = null;
@@ -351,7 +354,11 @@ const atlasWarpDrive = createAtlasWarpDrive({
         state.selectedSystemPlanet = null;
         state.currentPlanetSpec = null;
       }
-      const nextCam = state.view === 'orbit' ? state.player.camera : state.warpCamera;
+      // Finish local flight jumps with a clear observation view. The V
+      // control can restore chase and a landing gets its own exterior shot.
+      const localArrival = !dest.procedural && (!dest.systemId || dest.systemId === 'sol')
+        && ['earth', 'moon', 'mars'].includes(dest.id);
+      const nextCam = localArrival ? 'first' : state.view === 'orbit' ? state.player.camera : state.warpCamera;
       enterOrbitMode({ direct: true, preferCamera: nextCam, targetSpec: dest });
     } else {
       if (dest.id === 'sol') showSolarSystem();
@@ -485,7 +492,9 @@ function startIntraWarpToTarget(target) {
     }
     // 继承玩家当前近轨视角（第一视角或霜珠星舰追尾）
     state.warpCamera = state.player.camera === 'third' ? 'third' : 'first';
-    if (!reduced) {
+    if (!reduced && !flightWorld(departOrigin, departOrigin?.isMoon, state.systemSpec?.id)) {
+      // Local tangent orbits already have a departure camera. Keep those
+      // live through ignition instead of rebuilding an entire solar chart.
       // 第 2..N 颗天体跃迁时切回所属恒星系 3D 实景，从出发天体近旁起飞、转向新目标并绕飞沿途太阳与行星
       const originInfo = departOrigin
         ? {
@@ -865,7 +874,7 @@ scene = new AtlasScene(canvas, {
 // Build the galaxy only when it will actually be visible.
 const flightPreset=location.hash==='#courtyard' ? { descent:true, landed:true }
   : FLIGHT_SCENES.find(item=>location.hash==='#fly='+item.id);
-if (flightPreset?.descent || flightPreset?.height>=88000) scene.prepareEarthEntry();
+if ((flightPreset?.descent && !flightPreset.landed) || flightPreset?.height>=88000) scene.prepareEarthEntry();
 const flightEntry = entryFor(location.hash) ?? routeEntry(location.hash);
 const startInLightChase = !location.hash || location.hash === '#chase' || location.hash === '#m1' || Boolean(flightEntry);
 if (!startInLightChase && !flightPreset) scene.setState({ ...state, galaxy });
@@ -1732,6 +1741,8 @@ function reduceFlightMotion() {
 }
 
 function setApproach(direction, level, hold = false, entryView = null) {
+  state.shipLens = null;
+  state.groundLens.orbit = null;
   if (state.futureBaseInterior) {
     scene?.getFutureGroundInfo?.()?.setInteriorOpen?.(false);
     state.futureBaseInterior = false;
@@ -1782,21 +1793,33 @@ function openEarthHelm() {
   if (state.view !== 'surface' || state.surfaceTarget?.id !== 'earth') return;
   if (!state.approach && !boardShip()) return;
   if (takeEarthHelm(state.approach)) {
-    state.player.camera = 'cockpit';
-    state.message = '地球自由飞行 · 驾驶位已接管 · W 推进，A / D 转弯，Q / E 侧移，Space / Z 拉起或俯冲';
+    state.player.camera = 'third';
+    state.shipLens = null;
+    state.message = '自由飞行 · 第三人称 · 拖动环视，N 追尾，V 切换，W 推进，A / D 转弯';
     updateInterface();
   }
 }
 
 const flightMenu=byId('flight-scene');
+async function openCloudLab(startId) {
+  const {installCloudLab}=await import('./scene/clouds/lab.js');
+  installCloudLab(requestAppFrame,launchFlightScene,startId,()=>scene.data?.approach?.entryDome);
+}
+if (new URLSearchParams(location.search).get('cloudLab') === '1') openCloudLab(flightPreset?.id);
+flightMenu.add(new Option('云层组件库 · 地球','cloud-lab'));
 for (const preset of FLIGHT_SCENES) {
   flightMenu.add(new Option(preset.label,preset.id));
 }
 flightMenu.addEventListener('change',()=>{
+  const lab=flightMenu.value==='cloud-lab';
   const preset=FLIGHT_SCENES.find(item=>item.id===flightMenu.value);
   flightMenu.selectedIndex=0;
   flightMenu.blur();
-  if (preset) launchFlightScene(preset);
+  if (lab) {
+    const start=FLIGHT_SCENES.find(item=>item.id==='cirrus');
+    launchFlightScene(start);
+    openCloudLab(start.id);
+  } else if (preset) launchFlightScene(preset);
 });
 
 function launchFlightScene(preset) {
@@ -1824,6 +1847,7 @@ function launchFlightScene(preset) {
     state.sunPreset = preset.night ? 'night' : 'day';
     const route=state.approach;
     route.manual=createEarthFreeFlight({...preset,z:7-(preset.north ?? 0)});
+    if (preset.polarLatitude) route.manual.polarSite=preset.polarLatitude*Math.PI/180;
     route.manual.anchor={x:0,z:7,longitude:0,crossTrack:0,rotation:0,time:0};
     route.level=ORBIT_LEVEL*flightProfile('earth').join(preset.height);
     state.player.altitude=route.level;
@@ -1994,7 +2018,11 @@ function canFramePlayer() {
 
 function framePlayer(delta) {
   if (!canFramePlayer()) return;
-  if (delta == null) {
+  if (delta != null && state.groundLens.orbit) {
+    const orbit=state.groundLens.orbit;
+    orbit.zoom=clamp(orbit.zoom*Math.exp(delta),.4,2.3);
+  } else if (delta == null) {
+    state.groundLens.orbit = null;
     state.groundLens.side *= -1;
     if (state.followMode !== 'rear') changeFollow('rear');
   } else {
@@ -2012,7 +2040,9 @@ function changeFollow(mode) {
   if (select.hidden || state.view !== 'surface' || state.paused || state.approach || state.portrait) return;
   if (mode) select.value = mode;
   else select.selectedIndex = (select.selectedIndex + 1) % select.options.length;
+  state.groundLens.orbit = null;
   state.followMode = select.value;
+  atlasControls?.sync();
   select.blur();
   requestAppFrame();
 }
@@ -2025,15 +2055,25 @@ byId('pose-view').addEventListener('change', event => {
   requestAppFrame();
 });
 
+// Leaving a pose preview on movement keeps its lens, never its sampled pose.
+function followLiveMotion() {
+  state.groundLens.orbit = groundOrbit(state.player, state.portrait);
+  state.portrait = null;
+  updateInterface();
+}
 function togglePortrait() {
-  if (ridingLunarLink()) return;
+  if (ridingLunarLink() || state.approach) return;
   if (state.view !== 'surface' || state.player.flying || state.paused) return;
+  const crew = scene.getFutureGroundInfo()?.crew;
+  if (!state.portrait && crew && !crew.controlledBound) {
+    toast(crew.crewFailed ? '角色载入失败，暂时使用第一人称' : '角色载入中，稍后可查看近景', 'info');
+    return;
+  }
   state.player.camera = 'third';
   state.survey.navigate = false;
-  cancelReading(state.motion);
-  cancelMove(state.motion);
+  state.groundLens.orbit = null;
   state.portrait = state.portrait ? null : {
-    yaw:state.player.yaw + Math.PI - .37, pitch:.13, preview:{name:'idle',elapsed:0},
+    angle:'portrait', zoom:1, yaw:state.player.yaw + Math.PI, pitch:.08, preview:{name:'idle',elapsed:0},
   };
   byId('pose-view').value = 'idle';
   state.aiming = false;
@@ -2098,9 +2138,15 @@ function enterSurface(target = null, arrival = null, manualEarth = false) {
   surfaceRequestToken += 1;
   const entryView = state.view === 'orbit' && !procedural
     ? captureEntryView(scene, state.player) : arrival;
+  // The arrival panorama intentionally hides the ship. Carry its bearing,
+  // pitch and field of view into guidance, then ease out to exterior chase.
+  // Manual helm and explicit camera changes during entry remain independent.
+  if (!manualEarth && state.view === 'orbit' && entryView?.first &&
+      flightWorld(target, isMoon, state.systemSpec?.id) === 'earth') entryView.first = false;
   if (target.id==='earth' && !isMoon && !procedural && !manualEarth && !reduceFlightMotion()) {
     scene.prepareEarthEntry();
   }
+  if (manualEarth && entryView) entryView.first = false;
   const resume = state.view === 'orbit' && state.surfaceTarget?.id === target.id && state.surfaceReturnContext;
   if (resume) {
     state.view = 'surface';
@@ -2220,6 +2266,7 @@ function isPeacefulGrandOrbit() {
 }
 
 function enterOrbitMode({ direct = false, fromPad = false, preferCamera = 'first', targetSpec = null } = {}) {
+  state.shipLens = null;
   if (state.view === 'surface' && !fromPad) {
     changeFlight(1);
     return true;
@@ -2352,6 +2399,8 @@ function updateInterface() {
   if (hudHideBtn) hudHideBtn.setAttribute('aria-pressed', String(Boolean(state.hudHidden)));
   const hudRestoreBtn = byId('hud-restore-btn');
   if (hudRestoreBtn) hudRestoreBtn.hidden = !state.hudHidden;
+  atlasControls?.sync();
+  byId('map-scales').setAttribute('aria-expanded',String(state.scalesOpen));
   const scaleDrawerBtn = byId('scale-drawer-btn');
   if (scaleDrawerBtn) scaleDrawerBtn.setAttribute('aria-expanded', String(Boolean(state.scalesOpen)));
   const missionPanel = byId('mission-panel');
@@ -2815,9 +2864,24 @@ function fieldBoard() {
   else fieldInput('home');
 }
 
+function updateHabitatViews(visible) {
+  const nav = byId('habitat-scenes');
+  const room = visible && state.futureBaseInterior && scene.getFutureGroundInfo()?.interior.userData;
+  const level = room && room.level();
+  const key = room ? level + '/' + room.vista : 'off';
+  if (nav.dataset.active === key) return;
+  nav.dataset.active = key;
+  nav.hidden = !room || level === 'stairs';
+  if (nav.hidden) return;
+  for (const row of nav.children) row.hidden = row.dataset.floor !== level;
+  for (const btn of nav.querySelectorAll('button')) btn.setAttribute('aria-pressed', String(btn.dataset.vista === room.vista));
+  nav.querySelector('small').hidden = room.vista === 'valley';
+}
+
 function updateSurveyHUD() {
   const field = state.survey;
   const visible = state.view === 'surface' && field && !state.portrait && !state.approach;
+  updateHabitatViews(visible);
   const panel = byId('survey-panel');
   const tools = byId('survey-tools');
   const charge = byId('survey-charge');
@@ -2915,8 +2979,8 @@ function updateSurveyHUD() {
   text(byId('survey-signal').querySelector('span'), promptFarm?.signal ?? (indoor ? '查验' : '扫描'));
   byId('survey-course').hidden = indoor;
   const summon = byId('survey-companion');
-  summon.hidden = field.step < 4 || indoor || !!promptFarm;
-  if (!summon.hidden) text(summon, field.companion ? '结束伴飞' : (field.solarOnly ? '召唤勘测艇' : '召唤星纱鳐'));
+  summon.hidden = field.solarOnly || field.step < 4 || indoor || !!promptFarm;
+  if (!summon.hidden) text(summon, field.companion ? '结束伴飞' : '召唤星纱鳐');
   byId('survey-align').hidden = !field.syncing;
   if (field.syncing) text(byId('echo-order'), field.order.map((k, i) => (i < field.match ? '✓' : GLYPHS[k])).join('  →  '));
 }
@@ -3846,7 +3910,19 @@ function shoot({ touch = false, quick = false } = {}) {
   updateInterface();
 }
 
+function flyingCamera() {
+  return state.freeFlight || state.view === 'orbit' || !!state.approach?.manual;
+}
 function toggleCamera() {
+  state.shipLens = null;
+  state.groundLens.orbit = null;
+  if (state.freeFlight) {
+    scene.flightLens.reset();
+    state.flightFirst = !state.flightFirst;
+    toast(state.flightFirst ? '自由驾驶 · 第一人称' : '自由驾驶 · 第三人称，拖动环视', 'info');
+    requestAppFrame();
+    return;
+  }
   if (state.view === 'solar' && !state.freeFlight && !state.cruiserTour) {
     state.warpCamera = state.warpCamera === 'first' ? 'third' : 'first';
     toast(state.warpCamera === 'third' ? '跃迁镜头 · 星舰追尾' : '跃迁镜头 · 第一视角', 'info');
@@ -4144,11 +4220,13 @@ function performAction(action) {
           state.scaleId = 8;
           state.systemSpec = null;
         }
+        state.shipLens=null;
+        state.flightFirst=false;
         scene.activateFreeFlight();
         state.message = scene.freeFlight.state.fromArrival
           ? '已接管星舰 · W 推进 / A·D 转向 / Q·E 侧移 / Space·Z 升降 / Shift 加力 / 靠近可着陆行星后按 L 降落'
           : '星舰自由驾驶已启动 · W 推进 / A·D 转向 / Q·E 侧移 / Space·Z 升降 / Shift 加力，飞近行星可连续降落。';
-        toast('ELYSANTHEM 自由驾驶启动', 'info');
+        toast('第三人称自由驾驶 · 拖动环视，右键拖动转向，V 切换，N 追尾', 'info');
       } else {
         scene.deactivateFreeFlight();
         state.message = '已退出自由驾驶，恢复星图观测视角。';
@@ -4185,6 +4263,7 @@ function performAction(action) {
 }
 
 function resetGroundMotion() {
+  state.groundLens.orbit = null;
   state.motion = createMotion();
   state.oxygen = 100;
   Object.assign(state.player, { jetpackHeight: 0, jetpackVel: 0, jetpacking: false });
@@ -4311,7 +4390,7 @@ function guideTraining() {
 function movementAction(code) {
   if (ridingLunarLink()) return;
   if (state.view !== 'surface' || state.approach || state.paused || !state.motion) return;
-  if (state.portrait) togglePortrait();
+  if (state.portrait) followLiveMotion();
   if (state.survey.syncing) state.survey.syncing = false;
   state.survey.navigate = false;
   if (state.survey.courtyard) cancelReading(state.motion);
@@ -4403,8 +4482,20 @@ function soundFootwork(m,p,dt) {
 
 function runGround() {
   const p = state.player, m = state.motion;
-  const manual = fieldHUD.moving || ['KeyW','KeyS','KeyD','KeyA','Space'].some(k => held.has(k));
-  if (state.portrait && manual) togglePortrait();
+  const movementFuture = scene?.getFutureGroundInfo?.();
+  const assets = movementFuture?.crew;
+  if (assets?.crewFailed && p.camera !== 'first' && !p.flying) {
+    p.camera='first';
+    state.portrait=null;
+    toast('角色载入失败，暂时使用第一人称', 'warning');
+    updateInterface();
+  }
+  if (assets?.cityFailed && !assets.cityWarningShown) {
+    assets.cityWarningShown=true;
+    toast('庭院建筑载入失败，仍可在户外活动', 'warning');
+  }
+  const manual = fieldHUD.moving || ['KeyW','KeyS','KeyD','KeyA','Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k => held.has(k));
+  if (state.portrait && (manual || state.motion.airborne || state.motion.speed > .25)) followLiveMotion();
   if (state.portrait) return;
   const dt = state.surfaceDelta;
   const link = activeLunarLink();
@@ -4416,7 +4507,6 @@ function runGround() {
   const c = state.course;
   const previousPad = c?.index;
   const surfaceObstacles = state.futureBaseInterior ? null : scene?.getSurfaceObstacles?.() ?? null;
-  const movementFuture = scene?.getFutureGroundInfo?.();
   if (guided && dt > 0 && movementFuture && !state.futureBaseInterior) {
     guideCourtyard(state.survey, p, Math.min(dt,.12), reduceFlightMotion(), surfaceObstacles, movementFuture.anchor);
   }
@@ -5102,10 +5192,25 @@ document.addEventListener('keydown', event => {
     if (!event.repeat) fieldInput(Number(event.code.at(-1)) - 1);
     return;
   }
+  if (event.code === 'KeyN' && flyingCamera() && !state.paused && !atlasWarpDrive.isActive()) {
+    state.shipLens=null;
+    if (state.freeFlight) { state.flightFirst=false; scene.flightLens.reset(); }
+    else state.player.camera='third';
+    updateInterface();
+    requestAppFrame();
+    return;
+  }
   if (state.view === 'surface' && !state.approach && !event.repeat) {
     if (event.code === 'KeyO') { framePlayer(); return; }
     if (event.code === 'KeyB' || event.code === 'KeyN') {
-      if (event.code === 'KeyN' && canFramePlayer()) state.groundLens = { side:1, zoom:1 };
+      if (event.code === 'KeyN') {
+        if (state.portrait) togglePortrait();
+        if (state.futureBaseInterior) {
+          const room = scene.getFutureGroundInfo()?.interior.userData;
+          room?.setVista(room.level()==='gallery'?'valley':'atrium');
+        }
+        if (canFramePlayer()) state.groundLens = { side:1, zoom:1 };
+      }
       changeFollow(event.code === 'KeyN' ? 'rear' : null);
       return;
     }
@@ -5196,7 +5301,7 @@ document.addEventListener('keydown', event => {
       break;
     case 'KeyC':
       if (state.view === 'solar') { state.cleanView = !state.cleanView; updateInterface(); }
-      else if (state.view === 'surface') fieldInput('companion');
+      else if (state.view === 'surface' && !state.survey?.solarOnly) fieldInput('companion');
       break;
     case 'KeyU': state.hudHidden = !state.hudHidden; updateInterface(); break;
     case 'KeyH': state.helpOpen = true; setPaused(true); break;
@@ -5264,7 +5369,7 @@ canvas.addEventListener('pointerdown', event => {
       request?.catch?.(() => {});
     } catch (_) { /* Drag-to-look remains available when pointer lock is unavailable. */ }
   }
-  if (event.pointerType === 'touch' && (state.view === 'galaxy' || state.view === 'solar' || canFramePlayer())) {
+  if (event.pointerType === 'touch' && (state.view === 'galaxy' || state.view === 'solar' || canFramePlayer() || (flyingCamera() && state.player.camera==='third'))) {
     canvas.setPointerCapture?.(event.pointerId);
     touchPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (touchPointers.size === 2) {
@@ -5443,7 +5548,10 @@ canvas.addEventListener('pointermove', event => {
       const distance = Math.hypot(a.x - b.x, a.y - b.y);
       if (pointer.lastDistance > 0 && distance > 0) {
         const zoom = Math.log(distance / pointer.lastDistance);
-        if (state.view === 'surface') framePlayer(-zoom);
+        if (flyingCamera() && (state.freeFlight ? !state.flightFirst : state.player.camera==='third')) {
+          const lens=shipOrbit(state);
+          lens.zoom=clamp(lens.zoom*Math.exp(-zoom),.48,2.1);
+        } else if (state.view === 'surface') framePlayer(-zoom);
         else zoomObservationBy(zoom, (a.x + b.x) / 2, (a.y + b.y) / 2);
       }
       pointer.lastDistance = distance;
@@ -5455,6 +5563,21 @@ canvas.addEventListener('pointermove', event => {
   pointer.x = event.clientX; pointer.y = event.clientY;
   if (pointer.observationSample && Math.hypot(pointer.x - pointer.startX, pointer.y - pointer.startY) >= 7) {
     pointer.dragging = true; // Crossing the threshold cancels sampling even if the drag comes back.
+  }
+  // Primary drag observes. Secondary drag retains the original steering.
+  if (pointer.button === 0 && !atlasWarpDrive.isActive() && !state.paused && !pointer.observationSample) {
+    const surface = state.view === 'surface' && !state.approach && !state.portrait && canFramePlayer();
+    const external = flyingCamera() && (state.freeFlight ? !state.flightFirst : state.player.camera === 'third');
+    if (surface || external) {
+      if (!pointer.dragging && Math.hypot(pointer.x-pointer.startX,pointer.y-pointer.startY)<4) return;
+      pointer.dragging = true;
+      if (state.freeFlight && scene.flightLens.active) scene.flightLens.reset();
+      const lens = external ? shipOrbit(state) : (state.groundLens.orbit ??= groundOrbit(state.player));
+      turnLens(lens, dx, dy, state.sensitivity ?? 1, canvas.clientWidth);
+      if(surface) atlasControls?.sync();
+      requestAppFrame();
+      return;
+    }
   }
   if (state.view === 'galaxy' || state.view === 'solar') {
     if (!pointer.dragging && Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY) >= 5) pointer.dragging = true;
@@ -5474,11 +5597,14 @@ canvas.addEventListener('pointermove', event => {
   } else {
     const sens = state.sensitivity ?? 1.0;
     if (state.portrait || state.approach) {
-      const orbit = state.portrait ?? state.approach;
-      const horizontal = state.portrait ? 'yaw' : 'look';
-      const vertical = state.portrait ? 'pitch' : 'tilt';
-      orbit[horizontal] -= dx * .006 * sens;
-      orbit[vertical] = clamp(orbit[vertical] + dy * .004 * sens, -.55, .75);
+      const orbit = state.approach;
+      if (state.portrait) {
+        turnLens(state.portrait,dx,dy,sens,canvas.clientWidth);
+        requestAppFrame();
+        return;
+      }
+      orbit.look -= dx * .006 * sens;
+      orbit.tilt = clamp(orbit.tilt + dy * .004 * sens, -.55, .75);
       requestAppFrame();
       return;
     }
@@ -5494,8 +5620,16 @@ canvas.addEventListener('wheel', event => {
   event.preventDefault();
   const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
     : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? 100 : 1;
-  if (state.view === 'surface') {
-    framePlayer(event.deltaY * unit * .0015);
+  if (flyingCamera() && (state.freeFlight ? !state.flightFirst : state.player.camera==='third')) {
+    if(state.freeFlight && scene.flightLens.active) scene.flightLens.reset();
+    const lens=shipOrbit(state);
+    lens.zoom=clamp(lens.zoom*Math.exp(event.deltaY*unit*.0014),.48,2.1);
+  } else if (state.view === 'surface') {
+    if (state.portrait) {
+      const v=state.portrait;
+      v.zoom=clamp(v.zoom*Math.exp(event.deltaY * unit * .0015),.34,1.55);
+      requestAppFrame();
+    } else framePlayer(event.deltaY * unit * .0015);
   } else if (state.view === 'galaxy' || state.view === 'solar') {
     zoomObservationBy(-event.deltaY * unit * .00135, event.clientX, event.clientY);
   } else {
@@ -5683,6 +5817,18 @@ byId('chase-open').onclick = () => {
     : state.view === 'galaxy' && state.selectedSystemId ? flybyFor(state.selectedSystemId) : undefined;
   openAtlasFlight(site);
 };
+byId('habitat-scenes').addEventListener('click', event => {
+  const btn = event.target.closest('button[data-vista]');
+  if (!btn || !state.futureBaseInterior) return;
+  const room = scene.getFutureGroundInfo()?.interior.userData;
+  if (room?.level() !== btn.parentElement.dataset.floor) return;
+  room.setVista(btn.dataset.vista);
+  if (event.detail) btn.blur();
+  updateHabitatViews(true);
+  requestAppFrame();
+});
+atlasControls=installAtlasControls({state,chase:lightChase,refresh:updateInterface,changeCamera:toggleCamera,
+  inspect:togglePortrait,redraw:requestAppFrame, ground:()=>scene.getFutureGroundInfo(), notify:toast});
 const returnView = decodeAtlasReturn(new URLSearchParams(location.hash.slice(1)).get('atlas'));
 if (flightPreset) launchFlightScene(flightPreset);
 else if (returnView) {

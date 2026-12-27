@@ -39,10 +39,7 @@ const record = {
   notes: [],
   captures: []
 };
-for (const file of ['tools/capture-cloud-descent.cjs', 'src/scene/earth-cloud-model.js', 'src/scene/earth-middle-clouds.js',
-  'src/scene/earth-moon-view.js','src/scene/earth-convective-clouds.js','src/scene/entry-view.js',
-  'src/scene/earth-flight-motion.js','src/scene/earth-wing-wakes.js','src/scene/earth-boost.js',
-  'src/scene/planet-approach.js','src/scene/earth-free-flight.js','src/data/flight-scenes.js']) record.inputs[file] = sha(file);
+for (const file of require('./cloud-capture-inputs.cjs')) record.inputs[file] = sha(file);
 function save() {
   write('flight.json', JSON.stringify(record, null, 2));
 }
@@ -252,6 +249,21 @@ function observe() {
     await page.waitForFunction(() => document.querySelector('#route-altitude')?.textContent?.startsWith('32.0 km'), null, {
       timeout: 60000
     });
+    record.controlsMs = Date.now()-begin;
+    // A fast descent can finish while the driver is still linking the local
+    // banks. Do not count an orbital preview as a volume continuity test.
+    const ready = await page.waitForFunction(() => {
+      let root = window.__ATLAS_FUTURE_GROUND_INSTANCES__?.at(-1);
+      while (root?.parent) root = root.parent;
+      const dome = root?.getObjectByName('Approach limb');
+      const banks = dome?.children.find(m => m.visible && m.material?.defines?.EARTH_BANKS);
+      if (!dome?.userData.fullReady || !banks || dome.material.uniforms.detailBlend.value !== 1) return false;
+      return { pass: banks.material.name, cloudMix: banks.material.uniforms.cloudMix.value.toArray() };
+    }, null, { timeout: 95000 });
+    record.detail = await ready.jsonValue();
+    record.detailMs = Date.now()-begin;
+    log('Local clouds visible ' + JSON.stringify(record.detail));
+    save();
     await page.evaluate(v => window.testVideo = v, process.argv.includes('video'));
     record.start = await page.evaluate(observe);
     log(JSON.stringify(record.start));

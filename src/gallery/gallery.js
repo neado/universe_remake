@@ -12,6 +12,7 @@ import { createProceduralPlanet, PLANET_RECIPES } from '../scene/celestial-primi
 import { createFeatheredAtmosphereMesh } from '../scene/planetary-physics-engine.js';
 import { disposeResource } from '../scene/dispose-utils.js';
 import { encodeAtlasReturn } from '../atlas-return.js';
+import { installHudPreference } from '../ui/hud-preference.js';
 import { GALLERY_ARTIFACTS } from './artifacts.js';
 import { RIBBON_LIGHTING_STYLES, RIBBON_PRESETS } from './starship-optics.js';
 
@@ -119,6 +120,12 @@ const dom = {
   lightboxTag: document.getElementById('lightbox-tag'),
   lightboxClose: document.getElementById('lightbox-close'),
 };
+
+const stageHud = installHudPreference({
+  host: dom.stageOverlay,
+  isHidden: () => dom.stageOverlay.classList.contains('hud-hidden'),
+  setHidden: hidden => dom.stageOverlay.classList.toggle('hud-hidden', hidden),
+});
 
 function formatBytes(bytes) {
   if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
@@ -1372,6 +1379,7 @@ function openModelByIndex(index) {
   state.stageItemId = model.id;
 
   dom.stageOverlay.hidden = false;
+  stageHud.wake();
   dom.stageTitle.textContent = model.title;
   dom.stageTag.textContent = `${model.tag} · ${wrapped + 1} / ${list.length}`;
   dom.stageDesc.textContent = model.desc;
@@ -1484,6 +1492,7 @@ async function openObserverByIndex(index) {
   state.stageItemId = obs.id;
 
   dom.stageOverlay.hidden = false;
+  stageHud.wake();
   dom.stageTitle.textContent = obs.title;
   dom.stageTag.textContent = `${obs.system}${obs.scienceLabel ? ` · ${obs.scienceLabel}` : ''} · 天体真身 ${wrapped + 1} / ${list.length}`;
   const baseDesc = obs.desc || `独立按需挂载 src/celestial-observers/${obs.id}/ 原生着色器球体，支持实时光照方向切换与气象流动。`;
@@ -1602,6 +1611,7 @@ async function openArtifactByIndex(index) {
   state.stageItemId = meta.id;
 
   dom.stageOverlay.hidden = false;
+  stageHud.wake();
   dom.stageTitle.textContent = meta.title;
   dom.stageTag.textContent = `${meta.tag} · ${wrapped + 1} / ${list.length}`;
   dom.stageDesc.textContent = meta.desc;
@@ -1687,6 +1697,8 @@ async function openArtifactByIndex(index) {
 
 function closeStage() {
   dom.stageOverlay.hidden = true;
+  dom.stageOverlay.classList.remove('hud-hidden');
+  stageHud.close();
   if (viewer) {
     viewer.loadToken += 1;
     viewer.scene.background = null;
@@ -1879,6 +1891,9 @@ function bindEvents() {
       return;
     }
     if (dom.stageOverlay.hidden) return;
+    if (e.code === 'KeyU' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey && !e.target.matches('input,textarea,select')) {
+      dom.stageOverlay.classList.toggle('hud-hidden');
+    }
     if (e.key === 'Escape') closeStage();
     if (e.key === 'ArrowLeft') {
       if (state.stageMode === 'observer') openObserverByIndex(state.activeObserverIndex - 1);

@@ -26,7 +26,7 @@ for (const body of [atlas, flight]) {
   assert.equal(approachMedium(local), main ? 'air' : 'vacuum');
   assert.equal(resolveStationArchetype(local), main ? 'cryo' : 'vacuum');
   assert.deepEqual(resolveWildlifeRoster(local, 'ATLAS-7:' + id).map(o => o.kind),
-    main ? ['glider', 'glider', 'strider'] : ['solar-drone', 'solar-drone']);
+    main ? ['glider', 'glider', 'strider'] : []);
 
   // Preserve the ringed neighbour and its tint; only the crust is shared.
   const sky = createExpeditionSky(local);

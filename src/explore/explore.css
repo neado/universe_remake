@@ -3392,3 +3392,63 @@ dialog.show-expedition.starmap-drawer {
 @media(max-height:520px){
   #drift-note {bottom:65px;font-size:11px;padding:6px 12px;}
 }
+
+/* Compact, touch-first glass HUD. Shared HUD preference state is set by hud-preference.js. */
+:root {
+  --surface: rgba(7, 18, 34, .76);
+  --surface-elevated: rgba(8, 22, 40, .92);
+  --border: rgba(241, 247, 255, .18);
+  --border-strong: rgba(75, 221, 235, .58);
+  --divider: rgba(241, 247, 255, .16);
+  --accent: #63e1ec;
+  --accent-ink: #06131a;
+  --accent-azure: #86ddff;
+  --radius-bar: 18px;
+  --radius-panel: 18px;
+  --radius-control: 13px;
+  --hud-top: calc(50dvh - 22px);
+  --hud-right: max(12px, env(safe-area-inset-right));
+}
+button, a[role="button"], [role="button"] { min-height: 44px; }
+button[aria-pressed="true"], [role="button"][aria-pressed="true"] {
+  color: #9af2f4;
+  border-color: rgba(93, 229, 239, .56);
+  background: rgba(38, 177, 195, .15);
+}
+.bridge-topbar, .bridge-controls, .orbital-hud-panel, .starmap-drawer,
+#atlas-navigation-drawer, .bridge-settings-popover, .colony-panel, .deep-space-panel {
+  border-color: rgba(241, 247, 255, .18);
+  background: rgba(6, 17, 33, .76);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+}
+:root[data-hud="auto"][data-hud-quiet="true"] body:not(.hud-hidden):not(.is-scenic):not(.is-warping) .bridge-topbar,
+:root[data-hud="auto"][data-hud-quiet="true"] body:not(.hud-hidden) :is(.orbital-hud-panel,.overview-mode-chip,#drift-note) {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+:root[data-hud="auto"][data-hud-quiet="true"] body:not(.hud-hidden):not(.is-scenic):not(.is-warping) .bridge-controls {
+  opacity: .76;
+  transition: opacity 180ms ease;
+}
+:root[data-hud="full"] body .bridge-topbar,
+:root[data-hud="full"] body .bridge-controls { opacity: 1; pointer-events: auto; }
+@media (max-width: 760px) {
+  .bridge-topbar { top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); }
+  .bridge-controls { bottom: max(8px, env(safe-area-inset-bottom)); left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); }
+  .starmap-drawer, #atlas-navigation-drawer, .colony-panel, .deep-space-panel {
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+    overflow: auto;
+  }
+}
+
+/* Keep the voyage chart a working, touch-sized modal while the ambient HUD is quiet. */
+dialog.starmap-drawer[open] { display:flex; flex-direction:column; overscroll-behavior:contain; }
+dialog.starmap-drawer :is(#btn-close-map,.map-switch button,#route-pin,#plot-pass,#plot-course) { min-height:44px; }
+dialog.starmap-drawer :is(button,input):focus-visible { outline:2px solid #74e4dc; outline-offset:2px; }
+dialog.starmap-drawer #starmap-list { overscroll-behavior:contain; scrollbar-width:thin; }
+
+:root[data-hud] body :is(#btn-toggle-hud,#btn-show-hud) {display:none}
+body.hud-hidden #hud-preference:not(:hover,:focus-within) #hud-switch {opacity:.12}
+#bridge-settings-popover .btn-option {min-height:44px}

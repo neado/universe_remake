@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import { createElysanthemSkiff } from '../src/scene/elysanthem-skiff.js';
+import { createSkiffFinishes } from '../src/scene/elysanthem-skiff.js';
 import { createAuroraTraveller } from '../src/scene/aurora-traveller.js';
 import { advanceMotion, createMotion, cycleLength } from '../src/aurora-motion.js';
 
@@ -36,9 +36,10 @@ for (const {coreX,coreY,headX,headY,twist,roll} of results) {
   assert(coreX<.085 && headX<.060 && coreY<.060 && headY<.060);
   assert(twist>.08 && twist<.22 && roll>.015 && roll<.05);
 }
-const skiff=createElysanthemSkiff(),hero=createAuroraTraveller();
-const [pearl,cold]=skiff.getObjectByName('ContinuousPearlWingbody').material;
-const glass=skiff.getObjectByName('InsetPanoramicCanopy').material;
+// Compare the suit with the source finish. A displayed ship applies its
+// player-selected space palette after the ceramic and glass are created.
+const hero=createAuroraTraveller();
+const {pearl,coldPearl:cold,glass}=createSkiffFinishes();
 const pack=hero.getObjectByName('Twin flight cells');
 assert(pack?.isGroup,'Twin flight cells');
 assert.equal(hero.getObjectByName('Suspended three-lobe reactor crest'),undefined,'legacy floating reactor crest must be removed');

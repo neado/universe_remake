@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { flightMapBytes } from './flight-map-bytes.js';
 import { shapeRegion, regionGLSL } from './earth-landforms.js';
 import { cityRoof, waterfrontHeight } from './earth-city-lights.js';
 import { planetLiquidGLSL } from './planet-liquid.js';
@@ -10,6 +11,7 @@ let pixels;
 const mix=(x,y,t)=>x+(y-x)*t;
 const fade=(x,a,b)=>THREE.MathUtils.smoothstep(x,a,b);
 function heights() {
+  pixels ??= flightMapBytes(0,N*N*4);
   if(pixels) return pixels;
   const data=new Uint8Array(N*N*4);
   // Local seed, independent of the rest of the expedition.

@@ -107,7 +107,9 @@ export function advanceExitRing(ring, progress, aspect, field, local=false) {
   u.uTonesB.value.copy(field.uTonesB.value);
   u.uLobes.value = field.uLobes.value;
   u.uAspect.value = aspect;
-  u.uStrength.value = local ? .68 : 1;
+  // A short exposure bloom falls away as the target comes into focus.
+  // Keep the optical front faint and omit the second bright debris burst.
+  u.uStrength.value = (local ? .17 : .29) * (1 - progress) ** 1.6;
   u.uProgress.value = progress;
   u.uTime.value = field.uTravel.value;
   const {y:curl,z:axis} = field.uFlow.value;

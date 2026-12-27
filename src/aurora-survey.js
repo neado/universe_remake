@@ -61,16 +61,16 @@ export function createSurvey(target, discoveries) {
     { type: 'ship', visualKind: 'ship', name: '登陆舰', x: 0, z: 7, range: 10 },
     {
       type: 'ray',
-      visualKind: solarOnly ? 'solar-drone' : 'ray',
-      name: solarOnly ? '勘测浮游艇' : '星纱鳐',
+      visualKind: solarOnly ? 'ground-observation-site' : 'ray',
+      name: solarOnly ? '风场观测基点' : '星纱鳐',
       x: -5.3,
       z: -11.8,
       range: 5.3,
     },
     {
       type: 'warden',
-      visualKind: solarOnly ? 'solar-rover' : 'warden',
-      name: solarOnly ? '地质勘测机' : '曜甲兽',
+      visualKind: solarOnly ? 'ground-observation-site' : 'warden',
+      name: solarOnly ? '地表取样盘' : '曜甲兽',
       x: 6.6,
       z: -13,
       range: 5.8,
@@ -94,16 +94,16 @@ export function surveyText(field, player) {
   const near = d <= site.range;
   const solar = Boolean(field.solarOnly);
   const title = solar
-    ? ['唤醒失联前哨', '校准勘测浮游艇', '同步地质勘测机', '点亮光穹中枢', '前哨已重启'][field.step]
+    ? ['唤醒失联前哨', '读取风场观测基点', '记录地表取样盘', '点亮光穹中枢', '前哨已重启'][field.step]
     : ['唤醒失联前哨', '追踪星纱鳐', '接触曜甲兽', '点亮光穹中枢', '前哨已重启'][field.step];
   let hint = field.step === 0
-    ? (solar ? '扫描周围，定位两台自主科研单元信号' : '扫描周围，寻找两道生命信号')
+    ? (solar ? '扫描周围，标出地表观测位置' : '扫描周围，寻找两道生命信号')
     : field.step === 4 ? '双生回路已接通，返回登陆舰可升空'
-    : near ? (field.step === 3 ? '连接中枢，按回声顺序调谐' : (solar ? '在近距离读取设备遥测数据' : '在近距离记录它的生命频谱'))
+    : near ? (field.step === 3 ? '连接中枢，按回声顺序调谐' : (solar ? '在近距离读取地表观测数据' : '在近距离记录它的生命频谱'))
     : '跟随地面光标，接近' + site.name;
   if (field.timer > 0) hint = field.message;
   const action = field.step === 0 ? '扫描' : !near ? (field.navigate ? '停止引导' : '自动前往')
-    : (solar ? ['扫描', '读取遥测', '同步地壳谱', '连接中枢', '登舰'] : ['扫描', '采集回声', '建立共鸣', '连接中枢', '登舰'])[field.step];
+    : (solar ? ['扫描', '读取风场', '记录样本', '连接中枢', '登舰'] : ['扫描', '采集回声', '建立共鸣', '连接中枢', '登舰'])[field.step];
   return { title, hint, action, near, distance: Math.round(d), site };
 }
 
@@ -115,10 +115,10 @@ function feedback(field, message) {
 function complete(field, save) {
   const solar = Boolean(field.solarOnly);
   const names = solar
-    ? ['双生遥测信标', '勘测浮游艇 · 大气地形谱', '地质勘测机 · 岩层频谱', '光穹前哨复苏']
+    ? ['双生观测坐标', '风场基点 · 近地风谱', '取样盘 · 表层岩谱', '光穹前哨复苏']
     : ['双生信号', '星纱鳐 · 翼膜频谱', '曜甲兽 · 晶壳频谱', '光穹前哨复苏'];
   const notes = solar
-    ? ['两台自主科研单元信标已标出', '已读取空中遥测谱，前往另一台科研单元', '双频遥测已配对，连接前方中枢', '光穹上线，新勘测记录已写入档案']
+    ? ['两处地表观测点已标出', '已记录近地风谱，前往另一处观测点', '地表样本数据已配对，连接前方中枢', '光穹上线，新勘测记录已写入档案']
     : ['两道生命信号已标出', '已采集翼膜频谱，寻找另一道回声', '双频已配对，连接前方中枢', '光穹上线，新的回声已写入档案'];
   if (field.step >= suffix.length) return;
   const index = field.step;
@@ -133,6 +133,7 @@ function complete(field, save) {
 
 export function surveyAction(field, player, action, save) {
   if (action === 'companion') {
+    if (field.solarOnly) return;
     if (field.step !== 4) return;
     field.companion = !field.companion;
     const label = field.solarOnly ? '勘测浮游艇' : '星纱鳐';
@@ -182,21 +183,30 @@ export function advanceSurvey(field, player, dt, manual, reduced) {
   field.flash = Math.max(0, field.flash - dt * .65);
   const t = reduced ? 0 : field.elapsed;
   const [, ray, warden] = field.sites;
-  // Fly ahead of the explorer's right shoulder, clear of the chase camera.
-  const sin = Math.sin(player.yaw), cos = Math.cos(player.yaw);
-  const aimX = field.companion ? player.x + 3.4 * cos - 6.5 * sin : ray.homeX;
-  const aimZ = field.companion ? player.z - 3.4 * sin - 6.5 * cos : ray.homeZ;
-  // Keep the drone within reach throughout the read, including after a cancelled jump.
-  const wander = field.courtyard && !field.companion ? .19 : 1;
-  const dxRay = aimX + Math.sin(t * .51) * 1.15 * wander - ray.x;
-  const dzRay = aimZ + Math.sin(t * .27 + .8) * .88 * wander - ray.z;
-  const gain = Math.min(1 - Math.exp(-dt * 3.5), 14 * dt / Math.max(.01, Math.hypot(dxRay, dzRay)));
-  ray.x += dxRay * gain;
-  ray.z += dzRay * gain;
-  ray.yaw = Math.atan2(dxRay, dzRay);
-  ray.lift = (ray.lift ?? 0) + ((field.companion ? player.jetpackHeight ?? 0 : 0) - (ray.lift ?? 0)) * gain;
-  warden.x = warden.homeX + (field.courtyard ? 0 : Math.cos(t * .35) * .76);
-  warden.z = warden.homeZ + (field.courtyard ? 0 : Math.sin(t * .4) * .85);
+  if (field.solarOnly) {
+    // Solar-System targets are fixed, terrain-level observation sites.
+    ray.x = ray.homeX;
+    ray.z = ray.homeZ;
+    ray.lift = 0;
+    warden.x = warden.homeX;
+    warden.z = warden.homeZ;
+    field.companion = false;
+  } else {
+    // Keep native exoplanet fauna close enough for a biological survey.
+    const sin = Math.sin(player.yaw), cos = Math.cos(player.yaw);
+    const aimX = field.companion ? player.x + 3.4 * cos - 6.5 * sin : ray.homeX;
+    const aimZ = field.companion ? player.z - 3.4 * sin - 6.5 * cos : ray.homeZ;
+    const wander = field.courtyard && !field.companion ? .19 : 1;
+    const dxRay = aimX + Math.sin(t * .51) * 1.15 * wander - ray.x;
+    const dzRay = aimZ + Math.sin(t * .27 + .8) * .88 * wander - ray.z;
+    const gain = Math.min(1 - Math.exp(-dt * 3.5), 14 * dt / Math.max(.01, Math.hypot(dxRay, dzRay)));
+    ray.x += dxRay * gain;
+    ray.z += dzRay * gain;
+    ray.yaw = Math.atan2(dxRay, dzRay);
+    ray.lift = (ray.lift ?? 0) + ((field.companion ? player.jetpackHeight ?? 0 : 0) - (ray.lift ?? 0)) * gain;
+    warden.x = warden.homeX + (field.courtyard ? 0 : Math.cos(t * .35) * .76);
+    warden.z = warden.homeZ + (field.courtyard ? 0 : Math.sin(t * .4) * .85);
+  }
   if (manual) field.navigate = false;
   if (field.syncing && siteDistance(player, field.sites[3]) > field.sites[3].range) field.syncing = false;
   if (!field.navigate) { field.walk = null; return; }

@@ -13,7 +13,7 @@ export function createFollowShot() {
 export function stepFollowShot(shot, mode, speed, dt, reduced) {
   if (mode === 'orbit') {
     if (shot.mode !== mode) shot.orbit = shot.angle;
-    if (!reduced) shot.orbit = arc(shot.orbit + dt * .53 * smoothstep(speed, .2, 4));
+    if (!reduced && speed > .02) shot.orbit = arc(shot.orbit + dt * (.25 + .28 * smoothstep(speed, .2, 4)));
   }
   shot.mode = mode;
   const target = mode === 'orbit' ? (reduced ? angles.side : shot.orbit) : angles[mode] ?? 0;
@@ -62,7 +62,7 @@ export function frameFollowShot(shot, goal, aim, player, feet, motion, narrow) {
     lerp(goal.y, height + .64 + .28*c - clamp(player.pitch,-.65,.65)*2, t),
     z + lerp(c*dz-s*dx, Math.cos(view)*radius, t));
 }
-// Cache a sparse sample of the parked hull, canopy and crown in world space.
+// Cache hull samples relative to the moving lift. Refresh the origin after each lift step.
 // A single bounding box would also hide the ship in clear side-by-side shots.
 export function createDockFade(ship) {
   const points=[], skins=new Set(), glows=new Set();
@@ -75,26 +75,27 @@ export function createDockFade(ship) {
       if (mat.uniforms?.uOpacity) glows.add(mat.uniforms.uOpacity);
       else if (!mat.transparent) skins.add(mat);
     }
-    if (!part.isMesh || !/^(ContinuousPearlWingbody|InsetPanoramicCanopy|IntegratedDriveNacelle|ElysanthemPetal)/.test(part.name)) return;
+    if (!part.isMesh || !/^(Starship_Ribbon_|ContinuousPearlWingbody|InsetPanoramicCanopy|IntegratedDriveNacelle|ElysanthemPetal)/.test(part.name)) return;
     const pos=part.geometry.attributes.position;
     for (let i=0;i<pos.count;i+=7) {
-      point.fromBufferAttribute(pos,i).applyMatrix4(part.matrixWorld);
+      point.fromBufferAttribute(pos,i).applyMatrix4(part.matrixWorld).sub(origin);
       points.push(point.x,point.y,point.z);
     }
   });
   let visibility=1;
   return (camera,feet,enabled,dt,reduced)=>{
     let target=1;
+    if (enabled) ship.getWorldPosition(origin);
     if (enabled && camera.distanceToSquared(origin)<196) {
       // The sight line expands into the height of the avatar at its far end.
       const dx=feet.x-camera.x, dz=feet.z-camera.z, dy=feet.y+1-camera.y;
       const inverse=1/Math.max(.001, dx*dx+dz*dz);
       let clearance=1;
       for (let i=0;i<points.length;i+=3) {
-        const x=points[i]-camera.x, z=points[i+2]-camera.z;
+        const x=origin.x+points[i]-camera.x, z=origin.z+points[i+2]-camera.z;
         const t=(dx*x+dz*z)*inverse;
         if (t<-.04 || t>1) continue;
-        const y=Math.max(0,Math.abs(points[i+1]-camera.y-t*dy)-.84*t);
+        const y=Math.max(0,Math.abs(origin.y+points[i+1]-camera.y-t*dy)-.84*t);
         clearance=Math.min(clearance,(x-t*dx)**2+(z-t*dz)**2+y*y);
       }
       target=smoothstep(clearance,.12,.53);

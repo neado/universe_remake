@@ -4,6 +4,7 @@ import { ExpeditionAudio } from '../audio-feedback.js';
 import { CombatSimulation } from './combat-sim.js';
 import { CombatScene } from './combat-scene.js';
 import { CombatHUD } from './combat-hud.js';
+import { installHudPreference } from '../ui/hud-preference.js';
 import {
   createCombatLedgerBridge,
   resolveCombatNavigationLinks,
@@ -59,6 +60,7 @@ function setHudHidden(next) {
   if (hideBtn) hideBtn.setAttribute('aria-pressed', String(hudHidden));
   if (restoreBtn) restoreBtn.hidden = !hudHidden;
 }
+installHudPreference({ isHidden: () => hudHidden, setHidden: setHudHidden });
 let pointer = null;
 let pointerLocked = false;
 let firingHeld = false;

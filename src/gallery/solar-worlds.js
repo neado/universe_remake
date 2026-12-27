@@ -312,30 +312,8 @@ export const SHOWCASE_WORLDS = [
     traits: ['太阳系王牌', 'NASA 地表规范', '螺旋极帽与薄冰云'],
     featured: true,
     load: async (THREE, radius) => {
-      const { createNasaSurfaceGlobe } = await import('../scene/planetary-surfaces-nasa.js');
-      const globe = createNasaSurfaceGlobe(THREE, radius, {
-        standard: 'nasa-mars-arid',
-        seed: 0x4d415253,
-        name: 'sol-mars-nasa-globe',
-        physics: {
-          radiusKm: 3390,
-          gravityG: 0.38,
-          ageGyr: 4.5,
-          atmospherePressure: 0.008,
-          tectonicActivity: 0.08,
-          volcanism: 0.18,
-          windErosion: 0.62,
-          starSpectralClass: 'G',
-          reliefMultiplier: 1.12,
-        },
-        palette: {
-          sandBright: '#f0ac6e',
-          sandDark: '#ba6438',
-          mareDark: '#2c3144',
-          atmoTint: '#df9d72',
-          sunsetTint: '#8ab8ea',
-        },
-      });
+      const { createMarsShowcase } = await import('../scene/mars-showcase.js');
+      const globe = createMarsShowcase(THREE, radius);
       return {
         group: globe,
         update(elapsed, sunDir) {

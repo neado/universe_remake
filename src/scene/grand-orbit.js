@@ -36,6 +36,7 @@ import {
 import { createSolarDeepBackdrop } from './solar-deep-backdrop.js';
 import { installCygnusDRingObservation } from './cygnus-d-ring-observation.js';
 import { createExtremeStarPhenomenon, createOrbitWonderBeacon, createStellarSphereMaterial } from './extreme-wonders.js';
+import { installShowcaseOrbitSurface } from './showcase-orbit.js';
 
 const GAS_GIANT_IDS = new Set(['jupiter', 'saturn']);
 const ICE_GIANT_IDS = new Set(['uranus', 'neptune']);
@@ -171,6 +172,7 @@ export function createGrandOrbitStage({
   airless = false,
   createPlanetMesh = null,
   createSatelliteMesh = null,
+  surfaceOwner = null,
   flightWorld = null,
   marsOrbit = false,
   skipBuiltinRings = false,
@@ -199,6 +201,9 @@ export function createGrandOrbitStage({
 
   const updaters = [];
   const disposers = [];
+  const solarMoonShowcase = isMoon && id === 'moon' && parentBody?.id === 'earth'
+    && (!body?.systemId || body.systemId === 'sol');
+  const solarMarsShowcase = !isMoon && id === 'mars' && (!body?.systemId || body.systemId === 'sol');
 
   // 1) JWST 丝状深空星云背景穹顶
   let orbitBackdrop;
@@ -247,6 +252,13 @@ export function createGrandOrbitStage({
         primary.add(streamers);
       } catch { /* fallback */ }
     }
+  } else if (solarMoonShowcase || solarMarsShowcase) {
+    // The native asset arrives asynchronously. Avoid generating a second,
+    // short-lived legacy planet and its textures on the flight thread.
+    primary = new THREE.Mesh(
+      new THREE.SphereGeometry(R, 56, 40),
+      new THREE.MeshStandardMaterial({ color: body?.color || '#888b91', roughness: 0.92 }),
+    );
   } else if (isMoon && typeof createSatelliteMesh === 'function') {
     primary = createSatelliteMesh(body, R);
   } else if (typeof createPlanetMesh === 'function') {
@@ -265,6 +277,22 @@ export function createGrandOrbitStage({
   else if (scale.phenomenon === 'supernova-nebula') primary.rotation.set(0.10, 0.18, -0.08);
   else primary.rotation.set(0.18, 0.45, -0.14);
   group.add(primary);
+  if (solarMoonShowcase || solarMarsShowcase) {
+    if (profile) {
+      // Orient the near-side longitudes toward the entry corridor instead of
+      // hovering above a pole. The trajectory itself remains in flight space.
+      primary.rotation.set(MARS_ORBIT_TILT - Math.PI / 2, solarMoonShowcase ? .36 : .049, 0);
+      sunDir.set(-.88,.395,.18).normalize();
+    }
+    installShowcaseOrbitSurface(THREE, primary, {
+      id: solarMoonShowcase ? 'moon' : 'mars',
+      owner: surfaceOwner,
+      radius: R,
+      sunDir,
+      updaters,
+      disposers,
+    });
+  }
   // WebGLRenderer.compile follows traversal order. The main body must be
   // ready for the hand-off, while the sky can finish behind it.
   if (orbitBackdrop) group.add(orbitBackdrop);
@@ -299,7 +327,8 @@ export function createGrandOrbitStage({
   }
 
   // 3) 瑞利大气层与高空动态云层
-  if (scale.tier !== 'star' && !airless && !primary.userData.venusCloudDeck && !(isMoon && primary.userData.hasLimbHaze)) {
+  if (scale.tier !== 'star' && !airless && !primary.userData.venusCloudDeck && !(isMoon && primary.userData.hasLimbHaze)
+      && !(solarMarsShowcase && id === 'mars')) {
     const atmoColor = id === 'mars' ? '#e88d5a'
       : id === 'venus' ? '#f2c87d'
       : id === 'titan' ? '#e0a24b'
@@ -399,7 +428,7 @@ export function createGrandOrbitStage({
       enceladusJets?.(t, reduceEffects, sunDir);
     });
   }
-  if (isMoon) animateSatellite(body, primary, R);
+  if (isMoon && !solarMoonShowcase) animateSatellite(body, primary, R);
 
   // 6) 地球近轨专属 ELYSANTHEM 双弧深空观测阵（增强巨构与行星的宏大尺度对照）
   if (!isMoon && id === 'earth') {
@@ -544,6 +573,10 @@ export function createGrandOrbitStage({
         pos.x += originX;
         pos.z += originZ;
       }
+      // The beacon is a scan aid, not part of the orbital arrival composition.
+      // Keep its world position API for optional tools, while removing the
+      // repeated floating ring that appeared after every intra-system jump.
+      wonderBeacon.group.visible = false;
       group.add(wonderBeacon.group);
       updaters.push((t, _pos, dt) => wonderBeacon.update(t, dt));
       disposers.push(() => wonderBeacon.dispose?.());

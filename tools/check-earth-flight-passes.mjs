@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { mock } from 'node:test';
 import { DirectionalLight, HemisphereLight, Scene, Vector4 } from 'three';
 import { createEntryDome, earthOrbitMaterial } from '../src/scene/entry-view.js';
 import { earthSkyResolution, updateSkyBudget } from '../src/scene/earth-sky-resolution.js';
@@ -17,7 +18,7 @@ function rig(parallel=true){
   function draw(height){
     dome.userData.selectAltitude(height,scene);
     const meshes=[dome,...dome.children];
-    assert.equal(new Set(meshes.map(m=>m.material)).size,4);
+    assert.equal(new Set(meshes.map(m=>m.material)).size,3);
     assert(meshes.every(m=>m.material.uniforms===u));
     dome.onAfterRender();
     return meshes.filter(m=>m.visible).map(m=>Object.keys(m.material.defines)[0]);
@@ -29,6 +30,7 @@ const entry=rig();
 for(let i=0;i<3;i++)assert.deepEqual(entry.draw(397400),['EARTH_ORBIT']);
 assert.deepEqual(entry.seen,[]);
 assert.deepEqual(entry.draw(300000),['EARTH_ORBIT']);
+assert.deepEqual(entry.seen,['EarthFlight']);
 entry.ready.add('EarthFlight');
 assert.deepEqual(entry.draw(200000),['EARTH_ORBIT']);
 entry.ready.add('EarthBanks');
@@ -47,19 +49,44 @@ assert.deepEqual(slow.draw(69000),['EARTH_ORBIT','EARTH_BASE','EARTH_BANKS']);
 assert.equal(slow.u.detailBlend.value,0);
 assert.deepEqual(slow.draw(90000),['EARTH_BASE','EARTH_BANKS']);
 assert.equal(slow.u.detailBlend.value,1);
+const jump=rig();
+for(let i=0;i<5;i++)jump.draw(106000);
+// Earth keeps the world-locked orbital cloud field through low altitude.
+// There is no visual downgrade to the old template pass during descent.
+assert.deepEqual(jump.draw(12000),['EARTH_ORBIT']);
+assert.deepEqual(jump.draw(6000),['EARTH_ORBIT']);
+jump.ready.add('EarthFlight');
+assert.deepEqual(jump.draw(4030),['EARTH_ORBIT']);
+jump.ready.add('EarthBanks');
+assert.deepEqual(jump.draw(9300),['EARTH_ORBIT','EARTH_BASE','EARTH_BANKS']);
+assert.deepEqual(jump.seen,entry.seen);
+// A cold start at ground level must eventually leave the preview, too.
 const low=rig();
-for(let i=0;i<6;i++)assert.deepEqual(low.draw(24),['EARTH_FIRST']);
-assert.deepEqual(low.seen,[]);
-assert.deepEqual(low.draw(24),['EARTH_FIRST']);
-low.ready.add('EarthFlight');
-assert.deepEqual(low.draw(24),['EARTH_FIRST','EARTH_BASE']);
-assert.equal(low.u.detailBlend.value,0);
-low.ready.add('EarthBanks');
-assert.deepEqual(low.draw(24),['EARTH_FIRST','EARTH_BASE','EARTH_BANKS']);
-assert.equal(low.u.detailBlend.value,0);
-assert.deepEqual(low.draw(16000),['EARTH_BASE','EARTH_BANKS']);
-assert.equal(low.u.detailBlend.value,1);
+for(let i=0;i<6;i++)assert.deepEqual(low.draw(24),['EARTH_ORBIT']);
 assert.deepEqual(low.seen,entry.seen);
+assert.deepEqual(low.draw(24),['EARTH_ORBIT']);
+low.ready.add('EarthFlight');
+assert.deepEqual(low.draw(24),['EARTH_ORBIT']);
+assert.equal(low.u.detailBlend.value,1);
+low.ready.add('EarthBanks');
+let time=1000;
+const clock=mock.method(performance,'now',()=>time);
+assert.deepEqual(low.draw(24),['EARTH_ORBIT','EARTH_BASE','EARTH_BANKS']);
+assert.equal(low.u.detailBlend.value,0);
+for(let i=0;i<24;i++) {
+  const previous=low.u.detailBlend.value;
+  time+=i===0 ? 600 : 50;
+  low.draw(24);
+  const current=low.u.detailBlend.value;
+  assert.ok(current>=previous && current-previous<.07);
+}
+assert.equal(low.u.detailBlend.value,1);
+assert.deepEqual(low.draw(24),['EARTH_BASE','EARTH_BANKS']);
+clock.mock.restore();
+assert.deepEqual(low.seen,entry.seen);
+assert.deepEqual(low.draw(95000),['EARTH_BASE']);
+assert.deepEqual(low.draw(600),['EARTH_BASE','EARTH_BANKS']);
+assert.equal(low.u.detailBlend.value,1);
 assert.deepEqual(rig(false).draw(24),['EARTH_BASE','EARTH_BANKS']);
 
 // Pre-linking must not replace the uniform dictionary cached by Three.
@@ -138,8 +165,15 @@ assert.equal(dome.material,prepared);
 assert.equal(dome.material.uniforms,dictionary);
 assert.equal(dictionary.lightSamples.value,2);
 assert.equal(dictionary.weatherOctaves.value,6);
+// Tier 1 (.72) exceeds the reduced world buffer (.64). Skip the copy
+// until sustained overload selects tier 2 (.56).
+assert.equal(render(renderer,null,.64),false);
+tick(9,.07);
+assert.equal(budget.level,2);
+const originalPixel=dictionary.pixel.value;
 assert.equal(render(renderer,null,.64),true);
-assert.deepEqual([budget.width,budget.height,count,renderer.info.render.calls],[800,450,2,10]);
+assert.equal(dictionary.pixel.value,originalPixel);
+assert.deepEqual([budget.width,budget.height,count,renderer.info.render.calls],[896,504,2,10]);
 const texture=copy;
 assert.equal(render(renderer,null,.64),true);
 assert.equal(copy,texture);

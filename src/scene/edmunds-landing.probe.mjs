@@ -31,9 +31,9 @@ assert.equal(sky.userData.skyUniforms.uAirless.value, 0);
 sky.children[0].geometry.dispose();
 sky.children[0].material.dispose();
 
-// The former airless landing's interferometer discovery and survey fleet persist.
+// The airless landing keeps its interferometer discovery without patrol craft.
 assert.equal(resolveStationArchetype(desert), 'vacuum');
-assert.deepEqual(resolveWildlifeRoster(desert, seed).map(v => v.kind), ['solar-drone', 'solar-drone']);
+assert.deepEqual(resolveWildlifeRoster(desert, seed), []);
 const weather = createExpeditionWeather(seed, desert);
 assert.equal(weather.children[0].name, 'dust-volume-particles');
 assert.equal(weather.userData.update({ time: 27.5, dt: .1 }).label, '沙尘暴');
@@ -42,7 +42,7 @@ weather.children[0].geometry.dispose();
 weather.children[0].material.dispose();
 weather.children[0].dispose();
 
-// A generated lookalike must not inherit the outpost, drones or weather.
+// A generated lookalike must not inherit the outpost or weather.
 const copy = { ...desert };
 assert.equal(resolveStationArchetype(copy), 'biosphere');
 assert.ok(resolveWildlifeRoster(copy, seed).every(unit => !unit.artificial));
@@ -65,15 +65,17 @@ function atmosphere(body, isMoon = false) {
   const stage = createGrandOrbitStage({ body, isMoon });
   try {
     const shell = stage.primary.getObjectByName('grand-orbit-atmosphere');
-    const { uColor, uIntensity, uPower } = shell.material.uniforms;
-    return [shell.geometry.parameters.radius / stage.scale.radius, uColor.value.getHex(), uIntensity.value, uPower.value];
+    // createRayleighAtmosphere now maps intensity into a feathered BackSide shell.
+    const { uColor, uIntensity } = shell.material.uniforms;
+    assert.equal(shell.userData.isAtmosphereLayer, true);
+    return [shell.geometry.parameters.radius / stage.scale.radius, uColor.value.getHex(), uIntensity.value];
   } finally {
     stage.dispose();
   }
 }
-assert.deepEqual(atmosphere(world), [1.004, world.color, .20, 4.2]);
+assert.deepEqual(atmosphere(world), [1.004, world.color, .20 * .76]);
 for (const id of [world.id + '-copy', world.id.toUpperCase(), 'edmunds-i']) {
-  assert.deepEqual(atmosphere({ ...world, id }), [1.028, world.color, .72, 3.2]);
+  assert.deepEqual(atmosphere({ ...world, id }), [1.028, world.color, .72 * .76]);
 }
-assert.deepEqual(atmosphere(world, true), [1.028, world.color, .72, 3.2]);
+assert.deepEqual(atmosphere(world, true), [1.028, world.color, .72 * .76]);
 console.log(JSON.stringify({ landing: world.id, medium: approachMedium(desert), weather: 'dust' }));

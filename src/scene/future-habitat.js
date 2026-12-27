@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { createGalleryVistas } from './gallery-vistas.js';
+import { installBaseInteriorDecor } from './base-interior-decor.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 export const HABITAT_LAYER = 7;
@@ -222,28 +224,50 @@ function createFutureBaseInterior(ground, x, z) {
     room.add(foliage);
   }
 
+  // The base is a lived-in first floor. Keep the decor in its own group so
+  // collision, stairs and the existing habitat shell remain unchanged.
+  const interiorDecor = installBaseInteriorDecor(root, room, m);
+
   const sky = new THREE.HemisphereLight('#e5f5ff', '#c5cedc', 1.85);
   const key = new THREE.DirectionalLight('#fff2dd', 1.6);
   key.position.set(3, 6, 3);
   key.target = room;
   root.add(sky, key);
+  const views = createGalleryVistas();
+  room.add(views.root);
   root.traverse(node => {
     node.layers.set(HABITAT_LAYER);
     if (node.material?.transparent) node.castShadow = false;
   });
   root.userData.entry = { x, z: z + 7.25, insideX: x, insideZ: z + 2.72, exitX: x, exitZ: z + 8.4 };
+  root.userData.decor = interiorDecor;
   // Store the occupied level, never choose it from XZ alone. Someone
   // walking underneath the gallery must stay downstairs until using the stair.
   let lane = 'lobby';
   const {clamp} = THREE.MathUtils;
   root.userData.level = () => lane;
+  root.userData.vista = 'atrium';
+  root.userData.setVista = id => {
+    if (lane === 'gallery') {
+      if (!['valley','crab','aurora','lagoon'].includes(id)) return;
+      views.setView(id);
+    } else {
+      views.setView('valley');
+      id = interiorDecor.setView(lane === 'lobby' ? id : 'atrium');
+    }
+    root.userData.vista = id;
+  };
+  root.userData.updateRoom = (time, reduced) => {
+    interiorDecor.update(reduced ? 0 : time);
+    if (views.root.visible) views.update(time, reduced);
+  };
   root.userData.onStairs = () => lane === 'stairs';
   root.userData.floorHeightAt = (_, zz, base) => base + rise * (lane === 'stairs'
     ? clamp((foot - zz) / (foot - top), 0, 1) : Number(lane === 'gallery'));
   root.userData.constrainWalk = (player, lastX, lastZ) => {
     let px = clamp(player.x - x, -6.45, right - .24);
     let pz = clamp(player.z - z, -4.57, 3.75);
-    const prevZ = lastZ - z;
+    const prevZ = lastZ - z, previous = lane;
     if (lane === 'stairs') {
       if (pz >= foot) lane = 'lobby';
       else if (pz <= top) lane = 'gallery';
@@ -253,6 +277,10 @@ function createFutureBaseInterior(ground, x, z) {
         if (prevZ >= foot && px >= edge + .23) lane = 'stairs';
         else if (prevZ >= foot) pz = foot;
         else px = edge - .23;
+      }
+      if (px < -2.9 && Math.abs(pz + 1.35) < .91) {
+        if (lastX - x >= -2.9) px = -2.9;
+        else pz = prevZ;
       }
       if (Math.abs(px) < 1.72 && Math.abs(pz - .25) < .8) {
         if (Math.abs(lastX - x) >= 1.72) px = lastX - x;
@@ -270,12 +298,17 @@ function createFutureBaseInterior(ground, x, z) {
         else px = edge - .23;
       }
     }
+    if (previous !== lane || Math.hypot(px + x - lastX, pz - prevZ) > .004) {
+      const normal = lane === 'gallery' ? 'valley' : 'atrium';
+      if (root.userData.vista !== normal) root.userData.setVista(normal);
+    }
     player.x = x + px;
     player.z = z + pz;
   };
   root.userData.setOpen = open => {
     root.visible = Boolean(open);
     lane = 'lobby';
+    root.userData.setVista('atrium');
   };
   root.visible = false;
   return root;

@@ -4,7 +4,7 @@ import { Group, Scene, Vector4 } from 'three';
 // VAOs or the light's depth programs. Exercise one primitive before the
 // regular full-frame clear. A render target would select the wrong output
 // colour space and tone mapping. Never parent a live mesh to the scratch scene.
-function primeSurface(renderer,camera,scene) {
+export function primeSurface(renderer,camera,scene) {
   const stage=new Scene(), rect=new Vector4(), depthVariants=new Set();
   stage.matrixWorldAutoUpdate=false;
   const noop=()=>{};

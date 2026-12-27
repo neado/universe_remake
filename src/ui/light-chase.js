@@ -424,7 +424,7 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
     if (code === 'Space' && e.target.closest('button')) return;
     if (code === 'Escape') { if (btn('restore').hidden) close(); else clean(false); }
     else if (code === 'KeyM') close();
-    else if (code === 'KeyH') clean(btn('restore').hidden);
+    else if (code === 'KeyH' || code === 'KeyU') clean(btn('restore').hidden);
     else if (code === 'Space') { e.preventDefault(); shoot(); }
     else if (code === 'KeyG') guide();
     else if (site.free && !flight && ['KeyP','KeyV','KeyR','KeyF'].includes(code)) {
@@ -446,5 +446,5 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
   }, true);
   window.addEventListener('blur', clearInput);
   document.addEventListener('visibilitychange', clearInput);
-  return { get active() { return !hud.hidden; }, open, frame };
+  return { get active() { return !hud.hidden; }, get clean() { return !btn('restore').hidden; }, setClean:clean, open, frame };
 }

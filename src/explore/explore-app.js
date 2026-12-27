@@ -72,6 +72,7 @@ import { endPass } from './sky-navigation.js';
 import { attachGpuSwitchControl } from '../utils/gpu-preference.js';
 import { SightseeingArchive, AutoTourScheduler } from './sightseeing-manager.js';
 import { createPostcardStore } from './postcard-store.js';
+import { installHudPreference } from '../ui/hud-preference.js';
 
 const canvas = document.getElementById('explore-canvas');
 // The bundled page lives one directory below the shared web assets. The
@@ -131,6 +132,7 @@ function setHudHidden(next) {
   if (toggleHudBtn) toggleHudBtn.setAttribute('aria-pressed', String(hudHidden));
   if (showHudBtn) showHudBtn.hidden = !hudHidden;
 }
+installHudPreference({ isHidden: () => hudHidden, setHidden: setHudHidden });
 
 const CAM_LABELS = {
   chase: '机位·追尾 [C]',
@@ -1946,10 +1948,13 @@ document.getElementById('btn-warp-pop-next')?.addEventListener('click', () => {
   setWarpTargetsPopoverOpen(false);
   warpToNextSystem();
 });
-document.getElementById('btn-warp-pop-map')?.addEventListener('click', () => {
+function openStarMapFromMenu() {
+  setSettingsPopoverOpen(false);
   setWarpTargetsPopoverOpen(false);
-  scene.openInteractiveStarMap?.();
-});
+  scene.openInteractiveStarMap();
+}
+document.getElementById('btn-warp-pop-map')?.addEventListener('click', openStarMapFromMenu);
+document.getElementById('btn-interactive-starmap')?.addEventListener('click', openStarMapFromMenu);
 document.addEventListener('pointerdown', (e) => {
   if (!warpTargetsPopoverEl || warpTargetsPopoverEl.hidden) return;
   if (warpTargetsPopoverEl.contains(e.target) || intraWarpBtnEl?.contains(e.target)) return;

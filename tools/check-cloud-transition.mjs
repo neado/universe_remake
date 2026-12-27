@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import inputs from './cloud-capture-inputs.cjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sha = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
@@ -20,15 +21,16 @@ const reportPath = process.argv[2] ?? latestReport();
 const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));
 assert.equal(report.status, 'CAPTURED', report.failure);
 assert.equal(report.bundle, sha(path.join(root, 'dist/atlas-drift.html')), 'Stale flight build');
-const scenes = ['earth-cloud-model', 'earth-middle-clouds', 'earth-convective-clouds', 'earth-moon-view',
-  'entry-view', 'earth-flight-motion', 'earth-wing-wakes', 'earth-boost', 'planet-approach', 'earth-free-flight'];
-for (const src of [...scenes.map(s => 'src/scene/' + s + '.js'), 'src/data/flight-scenes.js', 'tools/capture-cloud-descent.cjs']) {
+for (const src of inputs) {
   assert.equal(report.inputs[src], sha(path.join(root, src)), 'Changed since capture: ' + src);
 }
 assert.match(report.start.title, /ATLAS DRIFT/);
 assert.match(report.start.url, /atlas-drift\.html#fly=stratosphere$/);
 assert.deepEqual(report.navigations, [report.start.url]);
 assert.equal(report.start.stage, '自由飞行');
+assert.equal(report.detail?.pass,'EarthBanks','Missing local cloud pass');
+assert.deepEqual(report.detail.cloudMix,[1,1,1,1]);
+assert(report.detailMs >= report.controlsMs);
 assert.equal(report.stage, report.start.stage);
 assert.deepEqual(report.keys.map(e => [e.type, e.trusted]), [['keydown', true], ['keyup', true]]);
 assert.deepEqual(report.errors, []);

@@ -43,7 +43,7 @@ assert(earth.includes('if(visibility<=.05) break;'));
 assert(!earth.includes('clouds*=descentCloudWeight'));
 assert(earth.includes('float elevation=v.y+sqrt(max(0.,C))/(R+h);'));
 assert(earth.includes('distantAir=mix(distantAir,azure,clear*mask*fade);'));
-assert(earth.includes('float orbitalWeight=smoothstep(15700.,34700.,h);'));
+assert(earth.includes('float orbitalWeight=smoothstep(9200.,29400.,h);'));
 const optical=(alpha,weight)=>1-Math.max(.0001,1-alpha)**weight;
 assert(optical(.99,.75)>.96 && optical(.08,.75)<.07);
 for(const a of [.07,.5,.985]){

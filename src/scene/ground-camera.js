@@ -75,5 +75,39 @@ export function createGroundCamera() {
     else goal.y = Math.max(goal.y, ground(goal.x,goal.z)+.24);
     return length;
   }
-  return { step, frame, fit, get length() { return length; }, reset() { length = null; } };
+  // Inspection needs a complete shot even when the player's back is
+  // against a wall. Find the nearest clear arc about the feet. Rotate
+  // only the preview pose with the camera, never the simulation heading.
+  function portrait(goal, target, yaw, elevation, distance, ground, room, anchor, solids) {
+    const height=Math.sin(elevation), horizontal=Math.cos(elevation);
+    let best=0, turn=0;
+    for(let k=0;k<32;k++){
+      const offset=Math.ceil(k/2)*(k%2?-1:1)*Math.PI/16;
+      const xDir=Math.sin(yaw+offset)*horizontal,zDir=Math.cos(yaw+offset)*horizontal;
+      let clearance=distance;
+      for(let i=1;i<=24;i++){
+        const s=distance*i/24, x=target.x+xDir*s,y=target.y+height*s,z=target.z+zDir*s;
+        if (collides(x,y,z,room,anchor,solids) || (!room && y<ground(x,z)+.22)) {
+          clearance=Math.max(0,s-distance/24-.08);
+          break;
+        }
+      }
+      if(clearance>best){best=clearance;turn=offset;}
+      if(best>=distance-.01)break;
+    }
+    // The collision hull includes a safety margin around doors. In this
+    // margin the first ray sample can already be inside it on every side.
+    // Use the courtyard-facing half-space in that case.
+    if(best<.9 && anchor && !room) {
+      const outside=Math.atan2((target.x-anchor.x)*.42,target.z-anchor.z);
+      turn=outside-yaw;
+      best=distance;
+    }
+    const radius=Math.max(Math.min(distance,1.1),best);
+    goal.set(Math.sin(yaw+turn)*horizontal,height,Math.cos(yaw+turn)*horizontal)
+      .multiplyScalar(radius).add(target);
+    goal.y=room ? clamp(goal.y,room.position.y+.3,room.position.y+6.48) : Math.max(goal.y,ground(goal.x,goal.z)+.25);
+    return {turn,radius};
+  }
+  return { step, frame, fit, portrait, get length() { return length; }, reset() { length = null; } };
 }

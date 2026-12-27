@@ -3,14 +3,6 @@ import { planetReliefGLSL } from './planet-relief.js';
 // Synthetic alpine basin with a protected inland footprint around the pad.
 export const earthGroundGLSL = /* glsl */ `
 ${planetReliefGLSL}
-// World-coordinate noise for orbital scales. Mip filters alone cannot hide
-// repetition when a single tile covers only a few kilometres of a continent.
-float province(vec2 p) {
-  vec2 i=floor(p),u=fract(p);
-  u=u*u*(3.-2.*u);
-  return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),
-             mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);
-}
 vec3 flightGround(vec3 n, vec3 v, float t, vec2 p) {
   float egFootprint = clamp(t * pixel, 0.7, 24000.0);
   vec2 climate=p/12600000.;
@@ -92,7 +84,16 @@ vec3 flightGround(vec3 n, vec3 v, float t, vec2 p) {
   egMountain *= smoothstep(5200., 16500., length(p));
   egCoast *= 1.0 - egLocalLand;
 
-  vec3 egOcean = mix(vec3(0.009, 0.14, 0.29), vec3(0.015, 0.29, 0.46), smoothstep(0.30, 0.76, egMacro));
+  // A sheltered coastal shelf east of the basin. The coastline and the
+  // ocean remain fixed in map coordinates when the flight turns or climbs.
+  float gulf = length((p-vec2(65500.,34300.))/vec2(51400.,75000.));
+  gulf += .08*(egMidB.g-.5)+.045*(egRange.r-.5);
+  float sea = (1.-smoothstep(.82,1.,gulf))*smoothstep(15600.,21200.,p.x);
+  egLand *= 1.-sea;
+  egMountain *= 1.-sea;
+  egCoast = max(egCoast*(1.-sea),sea*(1.-sea)*.48);
+  vec3 egOcean = mix(vec3(.018,.153,.382), vec3(.032,.358,.641), smoothstep(.23,.79,egMacro+.15*(egMidA.r-.5)));
+  egOcean += vec3(.006,.026,.043)*(egMidB.b-.5);
   vec3 egShallow = vec3(0.10, 0.39, 0.43);
   vec3 egCoastColor = mix(egShallow, vec3(0.63, 0.58, 0.39), smoothstep(0.06, 0.94, egBasin));
   vec3 egForest = mix(vec3(0.10, 0.25, 0.12), vec3(0.24, 0.36, 0.16), egValleyGreen);
@@ -145,7 +146,7 @@ vec3 flightGround(vec3 n, vec3 v, float t, vec2 p) {
   float egShade = 0.20 + 0.9 * sqrt(egDiffuse);
   egColor *= mix(0.30, 1.0, egDay) * egShade;
   egColor += vec3(0.018, 0.024, 0.029) * (1.0 - egDay);
-  egColor=streets(p,egColor,egDay,egFootprint);
+  egColor=mix(egColor,streets(p,egColor,egDay,egFootprint),1.-sea);
   float egGlint=pow(max(0.,dot(reflect(v,n),sun)),88.);
   egColor+=vec3(.49,.45,.39)*egGlint*(1.-egLand)*egDay;
   // Sparse artificial light: coarse city clusters gate a broken road grid.

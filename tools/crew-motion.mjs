@@ -3,12 +3,20 @@ import { Euler, Quaternion, Vector3 } from 'three';
 
 // Bake local channels onto the original VRoid skin without re-exporting its
 // materials, morph targets or inverse bind matrices. Model space faces +Z.
-export async function buildCrewMotion() {
-  const src = await readFile(new URL('../assets/combat/ClaudeCode.glb', import.meta.url));
+// The second rig is a user-local VRM. Public builds do not require a copy.
+export async function buildGeminiMotion() {
+  const src = await readFile(new URL('../assets/characters/Gemini.vrm.local', import.meta.url))
+    .catch(error => { if (error.code !== 'ENOENT') throw error; });
+  return src ? buildCrewMotion(src) : null;
+}
+
+export async function buildCrewMotion(geminiSource = null) {
+  const gemini = Boolean(geminiSource);
+  const src = geminiSource ?? await readFile(new URL('../assets/combat/ClaudeCode.glb', import.meta.url));
   const end = 20 + src.readUInt32LE(12);
   const doc = JSON.parse(src.subarray(20, end));
   if (doc.buffers.length !== 1 || src.toString('ascii', end + 4, end + 7) !== 'BIN'
-      || doc.animations?.length) throw new Error('Expected original single-buffer ClaudeCode rig');
+      || doc.animations?.length) throw new Error('Expected original single-buffer traveller rig');
   const parts = [src.subarray(end + 8)];
   let size = parts[0].length;
   const index = new Map(doc.nodes.map((node, i) => [node.name, i]));
@@ -77,9 +85,20 @@ export async function buildCrewMotion() {
         rotate(prefix + 'LowerLeg', knee);
         rotate(prefix + 'Foot', air ? .18 : low ? .21 : -thigh - knee + .24 * recover);
         rotate(prefix + 'ToeBase', -.12 * recover);
-        const sleeve = moving ? (run ? .72 : .43) * swing + (sign < 0 ? .51 : .09) : air ? -.43 * sign : low ? .45 : .027 * breath;
-        rotate(prefix + 'UpperArm', sleeve, 0, sign * (air ? .49 : moving ? -.13 : .018 * breath));
-        rotate(prefix + 'LowerArm', (moving || air || low) ? (sign < 0 ? .63 : .23) - (run || air ? .96 : .32) : 0);
+        // Gemini is exported in a T pose. Rotate both arms down first,
+        // then swing the relaxed elbows about the model-space lateral axis.
+        // Claude's right hand already encloses a book in bind pose.
+        if (gemini) {
+          const swingAngle = moving ? (run ? .52 : .33) * swing : .019 * breath;
+          rotate(prefix + 'UpperArm', swingAngle + .065, sign * .04, -sign * (air ? .86 : 1.38));
+          const elbow = run || air ? -.73 : low ? -.49 : -.21;
+          rotate(prefix + 'LowerArm', 0, -sign * elbow, sign * .065);
+          rotate(prefix + 'Hand', .03, .03 * swing, sign * .035);
+          continue;
+        }
+        const sleeve = moving ? (sign < 0 ? (run ? .13 : .095) * swing + .12 : (run ? .59 : .36) * swing + .065) : air ? (sign < 0 ? .16 : -.38) : low ? .23 : .027 * breath;
+        rotate(prefix + 'UpperArm', sleeve, 0, sign * (sign < 0 ? (moving ? .035 : .012 * breath) : air ? .46 : moving ? -.055 : .018 * breath));
+        rotate(prefix + 'LowerArm', sign < 0 ? (moving ? -.14 - .055 * swing : -.01 * breath) : (moving || air || low) ? (run || air ? -.68 : -.12) : 0);
         // Delayed follow-through on the five hair locks per side. Keep
         // the shorter front strands away from the shoulders and book.
         for (let lock = 0; lock < 5; lock++) {
@@ -93,7 +112,7 @@ export async function buildCrewMotion() {
       }
       // The dress has a separate weighted radial rig. Lift the panels on
       // the advancing side and let the trailing hem follow with a phase lag.
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; !gemini && i < 12; i++) {
         const a = i * Math.PI / 6;
         const leg = (moving ? Math.cos(phase - .32) : air ? .8 : 0) * Math.sin(a);
         const spread = low ? .54 : (run ? .57 : .39) * Math.max(0, leg * Math.cos(a)) + .012 * breath;

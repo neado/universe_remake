@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { flightMapBytes } from './flight-map-bytes.js';
 import { planetReliefGLSL } from './planet-relief.js';
 import { landingReliefGLSL } from './landing-relief.js';
 import { rigilStrataGLSL } from './celestial-flight-styles.js';
@@ -31,7 +32,7 @@ function generateRelief(n) {
 export function makeRelief() {
  // Reuse immutable CPU pixels across scene changes. Each stage owns its GPU texture.
  const n=512;
- reliefPixels ??= generateRelief(n);
+ reliefPixels ??= flightMapBytes(768*768*4,n*n*4) ?? generateRelief(n);
  const tex=new THREE.DataTexture(reliefPixels,n,n,THREE.RGBAFormat);
  tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.magFilter=THREE.LinearFilter;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;tex.needsUpdate=true;
  return tex;

@@ -15,7 +15,7 @@ const realMars={...target('mars')};
 const canonical=t=>!t.procedural&&!t.isMoon&&t.id==='mars'&&t.systemId==='sol';
 const sceneSrc=readFileSync(new URL('../scene.js',import.meta.url),'utf8');
 assert.match(sceneSrc,/const isMars = !target\?\.procedural && !target\?\.isMoon.*=== 'mars'[\s\S]{0,140}=== 'sol'/);
-assert.match(sceneSrc,/createAuroraField\(this.seed,[^\n]+\{\s*mars:\s*isMars, terrain:genuineMars\?terrain:null, station:colonyBase.userData,\s*\}\)/);
+assert.match(sceneSrc,/createAuroraField\(this.seed,[^\n]+\{\s*mars:isMars, markedPad:Boolean\(world\), terrain:genuineMars\?terrain:null, station:colonyBase.userData,/);
 assert.match(sceneSrc,/createExpeditionStation\(this.seed,[^\n]+\{ mars: isMars \}\)/);
 const setup=(t, enabled)=>{
  const survey=createSurvey(t,new Set()), sc=new THREE.Scene(), ship=new THREE.Group();
@@ -34,7 +34,7 @@ const setup=(t, enabled)=>{
  pose(0,true);
  return {base,field, wildlife,survey,sc,pose,terrain};
 };
-const shape=(n)=>JSON.stringify(n?.toJSON().object.children.map(k=>[k.name,k.type,k.matrix])??[]);
+const shape=(n)=>JSON.stringify(n?.toJSON().object.children?.map(k=>[k.name,k.type,k.matrix])??[]);
 const obs=e=>createSurfaceObstacles(e.terrain,{stationObstacles:e.base.userData.obstacles,sites:e.survey.sites});
 const tally=(root)=>{let part=0,tri=0;root.traverse(n=>{if(!n.isMesh)return;part++;const g=n.geometry;
  tri+=(g.index?.count??g.attributes.position.count)/3*(n.isInstancedMesh?n.count:1);});
@@ -115,34 +115,14 @@ throat.traverse(n=>{
    }
  }
 });
-const r=b.field.group.getObjectByName('aurora-solar-rover');
-assert.ok(r.userData.model.startsWith('MARS station'));
-const o=a.field.group.getObjectByName('aurora-solar-rover');
-assert.ok(o.position.distanceTo(r.position)<1e-10);
-assert.ok(r.getObjectByName('Recessed survey camera')&&r.getObjectByName('Rimmed removable sample drawer'));
-const shellMat=r.getObjectByName('Ceramic hull').material;
-const drawerMat=r.getObjectByName('Rimmed removable sample drawer').material;
-const lensMat=r.getObjectByName('Recessed survey camera').material;
-assert.ok(shellMat.color.b>shellMat.color.g&&shellMat.color.g>shellMat.color.r&&shellMat.roughness>.72);
-assert.ok(drawerMat.color.r>drawerMat.color.g&&drawerMat.color.g>drawerMat.color.b&&drawerMat.roughness>.8);
-assert.ok(lensMat.roughness>.6&&lensMat.metalness<.25);
-const absBounds=new THREE.Box3().setFromObject(r);
-assert.ok(absBounds.max.y-r.position.y<1.03);
-let rp;
-for(const reduce of [false,true]){
- for(const t of [0,1,2,4,10]){
-   b.pose(t,reduce);
-   const feet=r.getObjectByName('Grounded four support legs').children.filter(q=>q.name==='Survey ground shoe');
-   assert.equal(feet.length,4);
-   const record=feet.map(f=>{
-     const p=f.getWorldPosition(new THREE.Vector3());
-     assert.ok(Math.abs(p.y-b.terrain(p.x,p.z))<.007);
-     return f.position.toArray();
-   });
-   assert.equal(r.userData.lastDelta,.016);
-   if(rp&&reduce)assert.deepEqual(record,rp);
-   if(reduce)rp=record;
- }
+assert.equal(a.field.group.getObjectByName('aurora-solar-rover'),undefined,'legacy field rover removed');
+assert.equal(b.field.group.getObjectByName('aurora-solar-rover'),undefined,'legacy field rover removed');
+assert.equal(a.field.observationSites.length,2,'Mars survey uses two fixed observation plates');
+for(const [i,marker] of a.field.observationSites.entries()){
+ const site=a.survey.sites[i+1];
+ assert.equal(marker.position.x,site.x);
+ assert.equal(marker.position.z,site.z);
+ assert.ok(Math.abs(marker.position.y-a.terrain(site.x,site.z))<1e-8,'survey plate rests on terrain');
 }
 for(const t of [target('earth'),target('moon','sol',false,true),target('mars','proc-orion',true),target('mars','sol',true)]){
  assert.ok(!canonical(t));
@@ -152,8 +132,8 @@ for(const t of [target('earth'),target('moon','sol',false,true),target('mars','p
  assert.ok(group.base.getObjectByName('Observatory span upper'));
 }
 console.log({oldStation:tally(a.base.getObjectByName('Twin arc observatory')),
- newStation:tally(b.base.getObjectByName('Twin arc observatory')),oldRover:tally(o),newRover:tally(r)});
-console.log('PASS · Mars daylight collectors and civilian field within sealed station; exact collision and quest anchors, unchanged robot stance and surrounding worlds');
+ newStation:tally(b.base.getObjectByName('Twin arc observatory')),fieldRover:'removed'});
+ console.log('PASS · Mars daylight collectors and civilian field within sealed station; exact collision and quest anchors, fixed survey plates and surrounding worlds');
 
 // The service capsule consumes only its original east pier collision
 // envelope. All vegetation stays inside the closed geometry.
@@ -164,8 +144,9 @@ const pier=b.base.userData.obstacles.find(o=>o.kind==='station-pier'&&Math.hypot
 assert.ok(pier && pier.r===.96);
 assert.ok(center.x-pier.r>10.9,'the structure is outside the closed airlock route on the opposite side');
 const forward=new THREE.Vector3(0,0,1).applyQuaternion(nursery.getWorldQuaternion(new THREE.Quaternion()));
-const roverDirection=new THREE.Vector3(r.position.x-center.x,0,r.position.z-center.z).normalize();
-assert.ok(forward.dot(roverDirection)>.999);
+const sampleSite=b.survey.sites.find(site=>site.type==='warden');
+const sampleDirection=new THREE.Vector3(sampleSite.x-center.x,0,sampleSite.z-center.z).normalize();
+assert.ok(forward.dot(sampleDirection)>.999,'nursery still faces the sample site');
 const fieldCourt=nursery.getObjectByName('Civilian forming edge / closed crop court');
 assert.ok(fieldCourt.material.transparent&&fieldCourt.material.depthTest&&!fieldCourt.material.depthWrite&&fieldCourt.material.forceSinglePass);
 const falloff=fieldCourt.geometry.getAttribute('color');
@@ -229,48 +210,7 @@ for(const name of ['Reclaimed-water sealed side reserve','Water return / physica
  'Material replenishment slot','Flush survey pickup / charging berth','Flush sheltered equipment run'])
  assert.ok(nursery.getObjectByName(name),name);
 
-// The native task robot is still stationary, and its actual scan-state
-// reaches, folds and surveys against the same terrain, without time-motion
-// in reduced effects. It cannot translate the station or replace Beta units.
-const sampler=r.getObjectByName('Articulated regolith sample linkage');
-const scoop=r.getObjectByName('Flat ceramic sample scoop');
-const yoke=r.getObjectByName('Low swept sensor yoke');
-const capture=()=>[scoop.position.toArray(),yoke.rotation.toArray(),r.position.toArray()];
-const far={x:r.position.x+20,z:r.position.z,altitude:0,flying:false};
-const near={x:r.position.x+.5,z:r.position.z+2.7,altitude:0,flying:false};
-const animate=(scan,who,t,reduce=true)=>b.field.update({...b.survey,navigate:null,scan,step:2},who,t,.016,reduce);
-animate(0,near,0);
-const parked=capture();
-animate(.96,near,5);
-const collecting=capture();
-assert.ok(collecting[0][2]-parked[0][2]>.65);
-assert.ok(parked[0][1]-collecting[0][1]>.09);
-assert.ok(collecting[1][0]-parked[1][0]>.22);
-assert.deepEqual(collecting[2],parked[2]);
-animate(.96,near,61);
-assert.deepEqual(capture(),collecting,'same scan pose under reduced effects, independent of time');
-animate(.96,far,61);
-assert.deepEqual(scoop.position.toArray(),parked[0],'no extended tool when only a distant scan animates');
-const point=new THREE.Vector3();
-for(const heading of Array.from({length:24},(_,i)=>i/24*Math.PI*2)){
- const player={...near,x:r.position.x+4*Math.sin(heading),z:r.position.z+4*Math.cos(heading)};
- for(const scan of [0,.11,.37,.63,.96]){
-  animate(scan,player,24);
-  r.updateWorldMatrix(true,true);
-  for(const foot of r.getObjectByName('Grounded four support legs').children.filter(q=>q.name==='Survey ground shoe')){
-   foot.getWorldPosition(point);assert.ok(Math.abs(point.y-b.terrain(point.x,point.z))<.007);
-  }
-  for(const m of scoop.children){
-   const geo=m.geometry.attributes.position;
-   for(let j=0;j<geo.count;j++){
-    m.localToWorld(point.fromBufferAttribute(geo,j));
-    assert.ok(point.y>b.terrain(point.x,point.z)-.012,'sampling tool clears native terrain');
-   }
-  }
- }
-}
-assert.ok(sampler.children.length>=5);
 for(const t of [target('earth'),target('moon','sol',false,true),target('mars','proc-orion',true),target('mars','sol',true)]){
  assert.ok(!setup(t,false).base.getObjectByName(nursery.name));
 }
-console.log('PASS · exact east-pier envelope, four terraces/192 protected leaves, terrain-conforming service court and utility fixtures, true canon rover scan pose & 120 terrain envelopes; no behavior or route changes');
+console.log('PASS · exact east-pier envelope, four terraces/192 protected leaves, terrain-conforming service court and utility fixtures; no field rover, fixed survey plates and no route changes');

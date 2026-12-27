@@ -358,7 +358,7 @@ run('warp preview transfers once, cancels cleanly and never moves a surface laun
   assert.equal(compiled, 5);
 });
 
-run('first view and the frost ship skip PMREM while reflective hardware still gets it', () => {
+run('only the visible keel or station hardware requires PMREM', () => {
   const atlas = Object.create(AtlasScene.prototype);
   atlas.envTargetCache = new Map();
   atlas.scene = new THREE.Scene();
@@ -370,7 +370,11 @@ run('first view and the frost ship skip PMREM while reflective hardware still ge
   const env = { texture: new THREE.Texture() };
   atlas.getCachedEnvMap = () => { draws++; return env; };
   const { shipPivot } = createCosmicCruiser(atlas.scene);
-  body.add(shipPivot);
+  // The ship is a scene sibling of the orbit group. It now has a physical
+  // keel as well as procedural ribbons. Never reparent it to the planet.
+  const keel = shipPivot.getObjectByName('Starship_Central_Keel');
+  assert(keel.children.some(m => m.material?.isMeshStandardMaterial));
+  assert.equal(shipPivot.getObjectByName('Starship_RibbonPivot').children.length,3);
   atlas.attachOrbitEnvironment(body, 'first', true);
   assert.equal(draws, 0);
   atlas.attachOrbitEnvironment(body, 'third', false);
@@ -381,6 +385,11 @@ run('first view and the frost ship skip PMREM while reflective hardware still ge
   facility.visible = true;
   atlas.attachOrbitEnvironment(body, 'first');
   assert.equal(draws, 2);
+  facility.visible = false;
+  atlas.attachOrbitEnvironment(body, 'cockpit', true);
+  assert.equal(draws, 2);
+  atlas.attachOrbitEnvironment(shipPivot, 'first', false);
+  assert.equal(draws, 3, 'the visible keel also needs reflection lighting as scenery');
   for (const m of [body, facility]) { m.geometry.dispose(); m.material.dispose(); }
   env.texture.dispose();
 });

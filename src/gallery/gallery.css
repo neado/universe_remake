@@ -910,3 +910,24 @@ button.ghost-link {
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   }
 }
+
+/* Keep the library readable. Only the live turntable has a retractable HUD. */
+#stage-overlay { --hud-top:max(16px,env(safe-area-inset-top)); --hud-right:max(14px,env(safe-area-inset-right)); }
+#stage-overlay .stage-top { padding-right:calc(var(--hud-right) + 56px); padding-top:var(--hud-top); }
+#stage-overlay .stage-bottom { padding-bottom:max(16px, env(safe-area-inset-bottom)); }
+#stage-overlay .stage-hud :is(button,a) { min-height:44px; box-sizing:border-box; }
+#stage-overlay .stage-hud :focus-visible { outline:2px solid #99ede7; outline-offset:2px; }
+#stage-overlay.hud-hidden .stage-hud,
+:root[data-hud-quiet=true] #stage-overlay .stage-hud:not(:hover,:focus-within) {
+  visibility:hidden; opacity:0; pointer-events:none;
+}
+#stage-overlay.hud-hidden #hud-preference:not(:hover,:focus-within) #hud-switch { opacity:.16; }
+@media(max-width:720px), (max-height:520px) {
+  #stage-overlay .stage-hud { max-height:32dvh; overflow:auto; flex-shrink:0; box-sizing:border-box; gap:6px; }
+  #stage-overlay .stage-top-right, #stage-overlay .stage-controls { flex-wrap:nowrap; max-width:100%; overflow:auto; }
+  #stage-overlay .stage-hud :is(.icon-btn,.control-group) { flex:none; white-space:nowrap; }
+  #stage-overlay .stage-hud .stage-meta { max-width:100%; background:#071425dd; padding:10px; border-radius:15px; }
+  #stage-overlay #stage-close { position:fixed; right:var(--hud-right); top:calc(var(--hud-top) + 50px);
+    justify-content:center; width:44px; padding:0; font-size:0; }
+  #stage-overlay #stage-close::before { content:'×'; font-size:22px; }
+}

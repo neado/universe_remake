@@ -80,10 +80,20 @@ for (const planet of ['mars', 'earth', 'moon', 'procedural-a']) {
     assert.equal(field.step, 4);
     assert.equal(createSurvey(target, records).step, 4);
     go('companion');
-    assert(field.companion);
+    const solar = planet !== 'procedural-a';
+    assert.equal(field.solarOnly, solar);
+    assert.equal(field.companion, !solar);
     player.jetpackHeight = 4;
     for (let i = 0; i < 150; i++) advance(false);
-    assert(field.sites[1].lift > 3.9 && siteDistance(player,field.sites[1]) < 10);
+    if (solar) {
+      assert.equal(field.companion, false);
+      for (const site of field.sites.slice(1, 3)) {
+        assert.equal(site.visualKind, 'ground-observation-site');
+        assert.deepEqual([site.x, site.z, site.lift ?? 0], [site.homeX, site.homeZ, 0]);
+      }
+    } else {
+      assert(field.sites[1].lift > 3.9 && siteDistance(player, field.sites[1]) < 10);
+    }
     go('companion');
     assert(!field.companion);
     go('home');

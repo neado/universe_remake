@@ -44,10 +44,10 @@
         <span></span><svg class="field-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
       </button>
       <div class="field-head-tools">
-        <button type="button" id="field-camera" data-action="field-view" title="切换视角 · V" aria-label="切换视角">
+        <button type="button" id="field-camera" aria-controls="camera-choices" aria-expanded="false" title="选择镜头" aria-label="选择镜头">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9q0-2 2-2h3l2-2h4l2 2h3q2 0 2 2v9q0 2-2 2H5q-2 0-2-2z"/><circle cx="12" cy="13" r="4"/></svg>
         </button>
-        <button type="button" id="field-tools" title="动作与视角 · 反引号键" aria-label="动作与视角" aria-expanded="false" aria-controls="field-toolbox">
+        <button type="button" id="field-tools" title="角色 / 镜头 / 动作 · 反引号键" aria-label="角色、镜头与动作" aria-expanded="false" aria-controls="field-toolbox">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h6q4-.7 5 4l1.5 6q.4 4-3 2L15 15H9l-3.5 3q-3.4 2-3-2L4 10q1-4.7 5-4Z"/><path d="M6.5 10.7h4M8.5 8.7v4M15 11.8h.1M17.7 9.6h.1"/></svg>
         </button>
         <button type="button" id="field-more" popovertarget="atlas-menu" title="更多与设置" aria-label="更多与设置">
@@ -55,10 +55,51 @@
         </button>
       </div>
     </nav>
+    <nav id="camera-choices" popover aria-label="选择人物镜头">
+      <label for="traveller-cast" class="casting">角色
+        <select id="traveller-cast"><option value="claude">ClaudeCode</option><option value="gemini">Gemini</option></select>
+      </label>
+      <label for="traveller-mood" class="casting">神态与动作
+        <select id="traveller-mood">
+          <option value="auto">自然待机</option><option value="blink">眨眼</option><option value="smile">微笑</option>
+          <option value="talk">说话</option><option value="dance">跳舞</option><option value="wave">挥手</option>
+          <option value="excited">兴奋</option><option value="angry">生气</option><option value="sad">难过</option>
+        </select>
+      </label>
+      <strong>角色特写</strong>
+      <button type="button" data-angle="portrait">正面全身</button>
+      <button type="button" data-angle="face">面部近景</button>
+      <button type="button" data-angle="profile">侧面全身</button>
+      <button type="button" data-angle="arc">自动环绕</button>
+      <strong>移动镜头</strong>
+      <button type="button" data-angle="free" title="拖动看四周，滚轮调远近，N 回到后方">自由跟拍</button>
+      <button type="button" data-angle="rear">背后跟随</button>
+      <button type="button" data-angle="first">第一人称</button>
+      <button type="button" data-angle="front">迎面跟拍</button>
+      <button type="button" data-angle="side">侧面跟拍</button>
+      <button type="button" data-angle="quarter">斜后跟随</button>
+      <button type="button" data-angle="orbit">环绕跟拍</button>
+    </nav>
+    <nav id="habitat-scenes" aria-label="室内取景" hidden>
+      <div data-floor="lobby" hidden>
+        <button data-vista="atrium">自由走动</button><button data-vista="lounge">阅读角</button><button data-vista="mural">星云画廊</button><button data-vista="garden">绿植</button>
+      </div>
+      <div data-floor="gallery" hidden>
+        <button data-vista="valley">山谷实景</button><button data-vista="crab">蟹状星云</button><button data-vista="aurora">极光之弧</button><button data-vista="lagoon">恒星摇篮</button>
+        <small>模拟观景</small>
+      </div>
+    </nav>
+    <div id="portrait-adjust" role="group" aria-label="角色取景" hidden>
+      <span id="camera-status"></span>
+      <button type="button" data-step="1.22" aria-label="拉远">−</button>
+      <button type="button" data-step=".82" aria-label="拉近">＋</button>
+      <button type="button" data-step="exit" aria-label="退出角色取景">返回</button>
+    </div>
     <header class="topbar" id="world-nav">
+      <button type="button" id="map-scenes" aria-expanded="false" aria-controls="map-options"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5m-18 4 9 5 9-5"/></svg>场景</button>
       <a class="brand" href="#galaxy" aria-label="回到银河总览"><i></i><span>ATLAS DRIFT</span><small>深空远征</small></a>
       <div class="readout"><span id="location">银河总览</span><span class="separator">·</span><span id="seed-label">ATLAS-7</span></div>
-      <div class="topbar-scroll" aria-label="导航与功能栏">
+      <div class="topbar-scroll" id="map-options" aria-label="导航与功能栏">
         <div class="view-switcher" role="group" aria-label="场景导航">
           <button type="button" data-view="galaxy" aria-pressed="true">银河</button>
           <button type="button" data-view="solar" aria-pressed="false">太阳系</button>
@@ -68,6 +109,7 @@
             <option value="" disabled selected>场景</option>
           </select>
         </div>
+        <a class="nav-explore" href="./explore/atlas-explore.html">深空探索</a>
         <div class="topbar-tools">
           <button class="sound-toggle" id="free-flight-btn" type="button" data-action="free-flight" aria-pressed="false" title="亲自驾驶 ELYSANTHEM 星舰自由飞行，飞近行星可连续扎入大气层着陆">自由驾驶</button>
           <button class="sound-toggle" id="ship-variant-btn" type="button" data-action="ship-variant" hidden>舰体 · ELYSANTHEM</button>
@@ -78,6 +120,7 @@
       </div>
       <div class="voyage-tools">
         <a id="entry-explore-link" class="entry-link" href="./explore/atlas-explore.html" title="从母港驾驶星舰出发">深空启航</a>
+        <button type="button" id="map-scales" data-action="toggle-scales" aria-expanded="false">尺度</button>
         <button type="button" id="voyage-open" title="搜索天体、自动巡游、摄影 (M)" aria-haspopup="dialog">星图</button>
         <button type="button" id="atlas-menu-btn" popovertarget="atlas-menu">更多</button>
         <button class="icon-btn hud-hide-btn" id="hud-hide-btn" type="button" data-action="toggle-hud" aria-pressed="false" aria-label="隐藏界面 (U)" title="隐藏界面 (U)">隐藏</button>

@@ -658,7 +658,7 @@ export function createExpeditionTerrain(seed, biome, terrainHeight, { futureOnly
     metalness: lunarSoil ? 0 : .08,
   });
   const rifts = biome.surfaceRifts;
-  material.customProgramCacheKey = () => `expedition-terrain:${alpine}:${lunarSoil}:${Boolean(biome.iceSeepage)}:${rifts ?? Boolean(biome.lavaVeins)}`;
+  material.customProgramCacheKey = () => `expedition-terrain:${futureOnly}:${alpine}:${lunarSoil}:${Boolean(biome.iceSeepage)}:${rifts ?? Boolean(biome.lavaVeins)}`;
   material.onBeforeCompile = (shader) => {
     const detailVaryings = weathered ? 'varying vec3 vExpEast;\nvarying vec3 vExpNorth;\n' : '';
     shader.vertexShader = 'varying vec3 vExpPos;\n' + detailVaryings + shader.vertexShader.replace(
@@ -787,6 +787,43 @@ export function createExpeditionTerrain(seed, biome, terrainHeight, { futureOnly
         paving=mix(paving,vec3(.688,.434,.164)*(.93+.125*detail),smoothstep(38.,50.,-groundPos.y));
         paving=mix(paving,vec3(.998,.893,.655),smoothstep(-.19-aa,-.19+aa,walk));
         paving*=1.-.17*(1.-smoothstep(0.,.032+aa,abs(walk+.22)));
+        ${futureOnly ? `
+        // The path follows the actual exit-to-lobby axis in local metres.
+        // Filter gravel and joints by footprint so they stay stable in descent.
+        vec2 axis=normalize(vec2(8.2,-22.45));
+        vec2 station=vec2(dot(groundPos,vec2(-axis.y,axis.x)),dot(groundPos,axis));
+        float lateral=abs(station.x);
+        float stop=max(-station.y-.8,station.y-23.);
+        float edge=max(stop,lateral-1.34);
+        float wash=length(groundPos-vec2(0.,7.));
+        float traffic=min(edge,abs(wash-4.96)-.54);
+        float gritWeight=tFilter(groundFootprint*6.1);
+        float flecks=tNoise(grainPos*19.)*tFilter(groundFootprint*16.);
+        float swale=smoothstep(.24,.67,bank*.38+terrainPatch*.62+.16*(detail-.35));
+        vec3 turf=mix(vec3(.052,.161,.064),vec3(.255,.377,.093),swale);
+        turf=mix(turf,vec3(.388,.371,.139),smoothstep(.46,.72,detail)*.41);
+        turf*=.78+.29*sediment.x+.15*grit.x+.23*flecks+.24*(mow-.5);
+        turf*=mix(vec3(.75,.80,.94),vec3(1.08,1.03,.92),smoothstep(.27,.57,dapple));
+        vec2 sod=grainPos*vec2(42.,8.);
+        turf*=1.+.40*(tNoise(sod)-.5)*tFilter(groundFootprint*26.);
+        vec3 scree=mix(vec3(.094,.113,.096),vec3(.49,.411,.266),
+          .44*sediment.x+.34*grit.x+.16*flecks);
+        float border=1.-smoothstep(.05,.95,traffic+.51*(detail-.47)+.23*(sediment.x-.5));
+        turf=mix(turf,scree,border);
+        tuft=mix(tuft,turf,1.-smoothstep(25.,73.,length(groundPos)));
+        float ribbon=1.-smoothstep(-aa,.025+aa,edge);
+        vec2 panel=vec2(station.x/.90,station.y/1.58);
+        panel.y+=.3*step(.45,lateral);
+        vec2 groove=abs(fract(panel+vec2(.5,0.))-.5)*vec2(.90,1.58);
+        float seam=(1.-smoothstep(.008,.023+aa,min(groove.x,groove.y)))*tFilter(groundFootprint*1.35);
+        float brass=1.-smoothstep(.012,.027+aa,abs(lateral-1.213));
+        vec3 slab=mix(vec3(.35,.39,.385),vec3(.59,.565,.48),
+          .55*macro+.33*tHash(floor(panel+vec2(.5,0.))))*(.83+.25*grit.x+.08*flecks);
+        slab*=1.-.57*seam-.17*smoothstep(1.22,1.31,lateral);
+        slab=mix(slab,vec3(.642,.405,.146),brass*.86);
+        tuft=mix(tuft,slab,ribbon);
+        tuft*=1.-.36*(1.-smoothstep(4.58,5.18,wash));
+        ` : ''}
         diffuseColor.rgb=mix(tuft,paving,(1.-smoothstep(-aa,aa,walk))*legacyEstate);
         diffuseColor.rgb*=mix(vec3(.49,.607,.71),vec3(1.),mix(1.,smoothstep(-3.8,.37,yard),legacyEstate));
         #ifdef USE_MAP
@@ -838,7 +875,7 @@ export function createExpeditionTerrain(seed, biome, terrainHeight, { futureOnly
         `#include <normal_fragment_maps>
         ${weathered ? `
         vec2 groundGradient = (sediment.yz * 0.075 + grit.yz * 0.065) * grainRotation;
-        ${alpine?'groundGradient*=1.-.91*campus;':''}
+        ${alpine ? futureOnly ? 'groundGradient*=1.35-.9*ribbon;' : 'groundGradient*=1.-.91*campus;' : ''}
         normal = normalize(normal - vExpEast * groundGradient.x - vExpNorth * groundGradient.y);
         ` : `
         vec2 np = vExpPos.xz * 0.55;

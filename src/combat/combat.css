@@ -1701,3 +1701,60 @@ select:focus-visible,
     scroll-behavior: auto !important;
   }
 }
+
+/* Compact, touch-first tactical glass HUD. Shared HUD preference state is set by hud-preference.js. */
+:root {
+  --surface: rgba(7, 18, 34, .76);
+  --surface-elevated: rgba(8, 22, 40, .92);
+  --border: rgba(241, 247, 255, .18);
+  --border-strong: rgba(75, 221, 235, .58);
+  --divider: rgba(241, 247, 255, .16);
+  --accent: #63e1ec;
+  --accent-ink: #06131a;
+  --radius-bar: 18px;
+  --radius-panel: 18px;
+  --radius-control: 13px;
+  --hud-top: calc(50dvh - 22px);
+  --hud-right: max(12px, env(safe-area-inset-right));
+}
+button, a[role="button"], [role="button"] { min-height: 44px; }
+button[aria-pressed="true"], [role="button"][aria-pressed="true"] {
+  color: #9af2f4;
+  border-color: rgba(93, 229, 239, .56);
+  background: rgba(38, 177, 195, .15);
+}
+.combat-topbar, .combat-status-banner, .hangar-drawer, .inspector-bar {
+  border-color: rgba(241, 247, 255, .18);
+  background-color: rgba(6, 17, 33, .76);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+}
+:root[data-hud="auto"][data-hud-quiet="true"] #combat-app:not(.hud-hidden) .combat-topbar {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+:root[data-hud="auto"][data-hud-quiet="true"] #combat-app:not(.hud-hidden) .dock-abilities {
+  opacity: .68;
+  transition: opacity 180ms ease;
+}
+:root[data-hud="auto"][data-hud-quiet="true"] #combat-app:not(.hud-hidden) .combat-touch-controls {
+  opacity: .62;
+  transition: opacity 180ms ease;
+}
+:root[data-hud="full"] #combat-app .dock-abilities { opacity: 1; }
+:root[data-hud="full"] #combat-app:not(.hud-hidden) :is(.combat-topbar,.combat-touch-controls) {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (max-width: 768px), (pointer: coarse) {
+  .combat-topbar { top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); }
+  .combat-dock { left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom)); }
+  .touch-dpad button, .touch-pad-actions button { min-width: 44px; min-height: 44px; }
+}
+
+:root[data-hud] #combat-app :is(#combat-hud-hide,#combat-hud-restore) { display:none; }
+#combat-app.hud-hidden ~ #hud-preference:not(:hover,:focus-within) #hud-switch { opacity:.12; }
+@media(pointer:fine) and (min-width:769px) {
+  :root[data-hud=auto][data-hud-quiet=true] #combat-app .dock-abilities:not(:hover,:focus-within) .ability-btn:not(.on-cd) .cd { display:none; }
+}

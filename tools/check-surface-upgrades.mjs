@@ -102,7 +102,7 @@ run('four planetary worlds generate four distinct station archetypes with valid 
   assert.equal(seenKinds.size, 4);
 });
 
-run('solar system worlds strictly spawn artificial survey units (0 alien monsters); exoplanets spawn wildlife', () => {
+run('solar worlds use fixed survey markers without patrol units; exoplanets retain native wildlife', () => {
   for (const kind of ['ray', 'warden', 'glider', 'strider', 'solar-drone', 'solar-rover']) {
     const unit = createAuroraFauna(kind, { accentColor: '#68f2ff' });
     unit.userData.animate({ time: 1.2, dt: 0.016, near: true, alert: true, scanning: 0.7 });
@@ -115,20 +115,22 @@ run('solar system worlds strictly spawn artificial survey units (0 alien monster
     assert(meshCount >= 4, `unit ${kind} meshCount=${meshCount}`);
   }
 
-  // 1) 太阳系全部 7 颗代表天体：严格 0 外星生物，全部人造勘测物体
+  // 1) 太阳系代表天体：严格 0 外星生物与巡航机械，任务保留两处地面观测盘。
   for (const world of ['mars', 'earth', 'moon', 'europa', 'titan', 'mercury', 'venus']) {
     const seed = `ATLAS-7:${world}`;
     assert.equal(isSolarSystemWorld(seed), true, `${world} must be Solar System`);
     const biome = getExpeditionBiome(seed, world === 'mars');
     const roster = resolveWildlifeRoster(biome, seed);
-    assert(roster.length >= 2);
-    assert(roster.every((r) => r.artificial === true && (r.kind === 'solar-drone' || r.kind === 'solar-rover')),
-      `Solar world ${world} spawned non-artificial unit: ${JSON.stringify(roster)}`);
+    assert.deepEqual(roster, [], `Solar world ${world} must not spawn patrol craft`);
 
     const survey = createSurvey({ id: world, seed }, new Set());
     assert.equal(survey.solarOnly, true);
-    assert.equal(survey.sites[1].visualKind, 'solar-drone');
-    assert.equal(survey.sites[2].visualKind, 'solar-rover');
+    assert.equal(survey.sites[1].visualKind, 'ground-observation-site');
+    assert.equal(survey.sites[2].visualKind, 'ground-observation-site');
+    assert.equal(survey.sites[1].x, survey.sites[1].homeX);
+    assert.equal(survey.sites[1].z, survey.sites[1].homeZ);
+    assert.equal(survey.sites[2].x, survey.sites[2].homeX);
+    assert.equal(survey.sites[2].z, survey.sites[2].homeZ);
     assert.doesNotMatch(surveyText(survey, { x: 0, z: 0 }).hint, /生命信号/);
   }
 

@@ -1,0 +1,230 @@
+/* Shared flight, chart and ground controls. The outside edge remains a
+   touch-safe place to bring the display back even on a narrow screen. */
+:root {
+  --hud-top:max(14px,env(safe-area-inset-top));
+  --hud-right:max(16px,env(safe-area-inset-right));
+  --atlas-left:max(16px,env(safe-area-inset-left));
+  --atlas-glass:linear-gradient(144deg,#183146de,#08182ad9);
+  --atlas-edge:inset 0 0 0 1px #d8edff33,0 6px 24px #020e192b;
+}
+#camera-choices, #portrait-adjust, #map-scenes,#map-scales,.nav-explore { display:none; }
+#app.surface-mode #field-head:not([hidden]) { right:calc(var(--hud-right) + 52px)!important; top:var(--hud-top)!important; left:var(--atlas-left)!important; }
+#app.surface-mode #field-head:not([hidden]) button { min-width:44px; height:44px; }
+#app.surface-mode #field-head:not([hidden]) #field-nav { max-width:calc(100vw - var(--hud-right) - var(--atlas-left) - 202px); }
+#app.surface-mode #world-nav :is(#map-scenes,#map-scales,#hud-hide-btn) { display:none!important; }
+#app.surface-mode #field-head #field-camera { color:#e6faff; }
+#app.surface-mode #field-head:not([hidden]) #field-camera {
+  width:auto; flex:none; gap:6px; padding-inline:10px;
+}
+#app.surface-mode:not(.approaching) #field-head #field-camera::after {
+  content:"角色与镜头"; font-size:12px; white-space:nowrap;
+}
+#camera-choices:popover-open,#portrait-adjust:not([hidden]) {
+  position:fixed; box-sizing:border-box; margin:0; inset:auto; color:#f3faff;
+  background:var(--atlas-glass); backdrop-filter:blur(24px) saturate(125%);
+  border:0; box-shadow:var(--atlas-edge); font:550 14px/1.4 system-ui,"Microsoft YaHei",sans-serif;
+}
+#camera-choices:popover-open {
+  display:grid; top:66px; right:16px; grid-template-columns:repeat(2,minmax(0,1fr));
+  width:min(276px,calc(100vw - 24px)); max-height:calc(100dvh - 24px);
+  overflow:auto; border-radius:23px; padding:10px; gap:3px;
+}
+#camera-choices strong { grid-column:1/-1; font-size:12px; font-weight:500; color:#acbfce; padding:8px 11px 5px; }
+#portrait-adjust:not([hidden]) {
+  z-index:23; left:50%; bottom:max(18px,env(safe-area-inset-bottom)); transform:translateX(-50%);
+  display:flex; align-items:center; padding:2px 7px 2px 16px; border-radius:28px; white-space:nowrap;
+}
+#camera-status {font-size:13px; color:#b7f4ea; margin-right:8px}
+#camera-choices button,#portrait-adjust button {
+  min-width:44px; min-height:44px; padding:0 10px; cursor:pointer; font:inherit;
+  border:none; border-radius:14px; color:inherit; background:#f1faff0b; touch-action:manipulation;
+}
+#portrait-adjust button { background:none; }
+#portrait-adjust button:not(:last-child) {font-size:20px}
+#camera-choices button:is(:hover,[aria-pressed=true]),#portrait-adjust button:hover {background:#a5f7ed34;color:#bcfff4}
+#camera-choices button[aria-pressed=true] {box-shadow:inset 0 0 0 1px #90f7e872}
+#app.hud-hidden :is(#portrait-adjust,#camera-choices,#hud-overlay-layer,#hud-bottom,#field-head),
+#hud-restore-btn, #light-chase [data-lc=restore],#light-chase [data-lc=hide] {display:none!important}
+body:has(#app.hud-hidden,#light-chase.clean:not([hidden])) #hud-preference:not(:hover,:focus-within) #hud-switch {opacity:.12}
+#app.surface-mode #field-head .field-head-tools {padding-inline:0}
+#app #world-nav :is(button,a,select):focus-visible,#atlas-voyage :focus-visible,#camera-choices :focus-visible {
+  outline:2px solid #aff6ec; outline-offset:1px;
+}
+#app:not(.surface-mode,.chasing,.hud-hidden,.clean-view,.warp-cinema,.orbit-film) #world-nav {
+  position:absolute; inset:var(--hud-top) calc(var(--hud-right) + 52px) auto var(--atlas-left);
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  width:auto; min-height:44px; height:44px; max-width:none; padding:0; border:none;
+  background:none; box-shadow:none; backdrop-filter:none; overflow:visible; pointer-events:none;
+}
+#app:not(.surface-mode) #world-nav :is(.brand,.readout,#hud-hide-btn,#scale-drawer-btn) { display:none!important; }
+#app:not(.surface-mode) #world-nav :is(#map-scenes,.voyage-tools),
+#app:not(.surface-mode).nav-open #world-nav #map-options {
+  display:flex; pointer-events:auto; background:var(--atlas-glass); backdrop-filter:blur(20px);
+  box-shadow:var(--atlas-edge); border:none; color:#eff8ff; border-radius:25px;
+  min-height:44px; align-items:center; gap:1px; margin:0; padding:0 4px;
+}
+#app:not(.surface-mode) #world-nav #map-scenes { padding:0 16px; gap:8px; flex:none; cursor:pointer; }
+#app:not(.surface-mode,.nav-open) #world-nav #map-options { display:none!important; }
+#app:not(.surface-mode) #world-nav .voyage-tools {margin-left:auto}
+#app:not(.surface-mode) #world-nav .voyage-tools :is(button,a):not([hidden],#hud-hide-btn),
+#app:not(.surface-mode) #world-nav #map-options :is(button,select):not([hidden],#scale-drawer-btn) {
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px; height:auto;
+  color:#e7f2ff; padding:0 14px; cursor:pointer; font:550 14px/1.3 system-ui,"Microsoft YaHei",sans-serif;
+  border:none; border-radius:22px; background:none; box-shadow:none; touch-action:manipulation;
+}
+#app:not(.surface-mode) #world-nav #map-options option {background:#10283e;color:white}
+#app:not(.surface-mode) #world-nav .voyage-tools #voyage-open { color:#a7fff0; }
+#app:not(.surface-mode) #world-nav .voyage-tools :is(button,a):hover,
+#app:not(.surface-mode) #world-nav #map-options :is(button,select):hover,
+#app:not(.surface-mode) #world-nav :is(button[aria-expanded=true],button[aria-pressed=true]):not([hidden]) {background-color:#abf6e921!important;color:#bffdf0!important}
+#app:not(.surface-mode).nav-open #world-nav #map-options {
+  position:absolute; left:0; top:54px; z-index:25; padding:12px; align-items:stretch; flex-direction:column;
+  width:min(386px,calc(100vw - var(--atlas-left) - var(--hud-right))); box-sizing:border-box;
+  max-height:calc(100dvh - var(--hud-top) - 72px); overflow:auto; border-radius:22px;
+}
+#app:not(.surface-mode) #map-options :is(.view-switcher,.topbar-tools) {
+  display:flex; gap:3px; flex-wrap:wrap; overflow:visible; height:auto; padding:0;
+  max-width:100%; background:none; box-shadow:none; border:0;
+}
+#app:not(.surface-mode) #map-options :is(.view-switcher,.topbar-tools)>* {flex:auto}
+#app:not(.surface-mode) #map-options .topbar-tools {margin-top:8px;border-top:1px solid #d7ecff29;padding-top:8px}
+#app:not(.surface-mode) #map-options #flight-scene {width:100%;max-width:none}
+#app.flight-mode #world-nav #map-scales {display:none!important}
+:root[data-hud=auto] #app:not(.scales-open) .scale-ladder {display:none!important}
+#app.nav-open :is(.mission-panel,.scale-ladder) {visibility:hidden}
+#app.scales-open:not(.flight-mode,.surface-mode,.hud-hidden,.chasing) .scale-ladder {
+  display:flex;flex-direction:column;align-items:stretch;position:absolute;top:calc(var(--hud-top) + 54px);
+  left:var(--atlas-left);right:auto;bottom:auto;max-height:calc(100dvh - 94px);width:210px;
+  overflow:auto;background:var(--atlas-glass);border-radius:21px;backdrop-filter:blur(20px);
+}
+#app.scales-open .scale-ladder :is(button,select) {min-height:44px;flex:none}
+:root[data-hud=auto] #app:not(.flight-mode,.surface-mode) .controls-hint {display:none}
+:root[data-hud=auto] #app:not(.flight-mode,.surface-mode) .celestial-tag:not(.selected) small {display:none}
+#app:not(.flight-mode,.surface-mode,.solar-mode) #mission-panel,
+:root[data-hud=auto] #app:not(.flight-mode,.surface-mode) #mission-panel {
+  top:auto!important;left:auto!important;right:var(--hud-right)!important;bottom:max(18px,env(safe-area-inset-bottom))!important;
+  transform:none!important; height:auto!important; width:min(310px,70vw);
+  max-height:36dvh;overflow:auto;border-radius:19px;background:var(--atlas-glass);box-shadow:var(--atlas-edge);
+}
+:root[data-hud=auto] #app:not(.flight-mode,.surface-mode) .galaxy-settings {bottom:auto;top:calc(var(--hud-top) + 54px);right:var(--hud-right)}
+#app #mission-panel [data-action=toggle-mission] {min-width:44px;min-height:44px;border-radius:50%}
+#app #atlas-menu :is(a,button),#atlas-voyage :is(button,a,input) {min-height:44px;box-sizing:border-box}
+#atlas-voyage[open] {width:min(595px,calc(100vw - 24px)); padding:18px; border-radius:26px; border:0;
+  background:linear-gradient(150deg,#18314af7,#091724fa);box-shadow:var(--atlas-edge),0 24px 88px #0006;backdrop-filter:blur(30px)}
+#atlas-voyage #voyage-query {border-radius:17px;background:#030d1977;border-color:#b5e7ff38;padding:10px 16px;min-height:48px;font-size:16px}
+#atlas-voyage #voyage-close {min-width:44px;border-radius:50%}
+#atlas-voyage nav {display:flex;overflow:auto;gap:2px;scrollbar-width:thin}
+#atlas-voyage nav button {min-height:44px;border-radius:15px}
+#atlas-voyage nav [aria-pressed=true] {background:#72e7d423}
+#atlas-voyage #voyage-results button {min-height:58px;padding:8px 12px;border-radius:14px}
+#atlas-voyage #voyage-results button:hover {background:#c9f3ff13}
+#atlas-voyage #voyage-results small {color:#b0c3d4}
+#atlas-voyage .voyage-actions {gap:6px;flex-wrap:wrap}
+#atlas-voyage .voyage-actions :is(a,button){display:inline-flex;align-items:center;justify-content:center;flex:1;border-radius:16px}
+#light-chase:not([hidden]) header {right:calc(var(--hud-right) + 54px)}
+#light-chase:not([hidden]) header .lc-tools button {min-height:44px;min-width:44px}
+@media(max-width:1100px) { #light-chase header .lc-brand { display:none } }
+@media(max-width:760px) {
+  #light-chase:not([hidden]) header {
+    top:var(--hud-top);left:var(--atlas-left);right:var(--hud-right);
+    display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;
+  }
+  #light-chase header .lc-tools {display:contents}
+  #light-chase header [data-lc=fly] {grid-area:1/1/2/5;margin:0;min-height:44px;padding:0 4px}
+  #light-chase header .lc-tools [data-lc=sound] {grid-area:1/5/2/7}
+  #light-chase header .lc-tools [data-lc=album] {grid-area:1/7/2/9}
+  #light-chase header .lc-tools [data-lc=album] :is(b,span),
+  #light-chase header .lc-tools [data-lc=map] svg {display:none}
+  #light-chase header .lc-tools [data-lc=map] {grid-area:1/9/2/11;padding:0;margin:0}
+  #light-chase header .lc-tools :is(a,[data-lc=earth]) {
+    position:static;grid-row:2;grid-column:span 3;padding:0 2px;min-height:44px;font-size:13px;
+  }
+}
+#light-chase .lc-tools :is(button,a) {border-radius:22px;min-height:44px;background-color:#0b1d318f}
+#light-chase .lc-tools [data-lc=map] {background:#daf7ffed;color:#112838;text-shadow:none;}
+#light-chase .lc-tools :is(button,a):hover {background:#376379;color:#fff}
+#light-chase .lc-tools {overflow-x:auto;scrollbar-width:none}
+#light-chase .lc-actions button {border-radius:24px}
+:root[data-hud-quiet=true] #light-chase:not(.clean) :is(header,footer,.lc-camera,.lc-mission):not(:focus-within,:hover),
+:root[data-hud-quiet=true] #app:not(.nav-open,.scales-open,.flight-mode,.surface-mode) :is(#world-nav,.mission-panel,#scale-bar,.galaxy-settings:not([open]),.catalog-toggle,.clean-view-toggle):not(:hover,:focus-within),
+:root[data-hud-quiet=true] #app:not([data-field-sheet]) #field-head:not(:hover,:focus-within),
+:root[data-hud-quiet=true] #app:not(.flight-mode) .celestial-tag:not(.selected),
+:root[data-hud-quiet=true] #app.surface-mode:not(.approaching,[data-field-sheet]) #survey-panel:not(:hover,:focus-within,.field-running) {
+  opacity:0; pointer-events:none; visibility:hidden; transition:opacity .25s,visibility .25s;
+}
+:root[data-hud-quiet=true] #app.approaching:not(.earth-manual-flight) #route-commands:not(:focus-within,:hover) { opacity:.18; }
+:root[data-hud-quiet=true] #app.approaching #route-console {opacity:.72}
+:root[data-hud-quiet=true] #app.flight-mode:not(.nav-open) #world-nav:not(:hover,:focus-within) {opacity:.38}
+:root[data-hud-quiet=true] #app:not(.hud-hidden) #field-stick:not(.engaged) {opacity:.62}
+
+/* Keep the ground camera and role entry discoverable. The quiet HUD has no
+   hover gesture on touch screens, so hiding this bar makes role switching
+   unreachable. The explicit HUD-hide control remains the global escape. */
+:root[data-hud-quiet=true] #app.surface-mode:not(.hud-hidden) #field-head:not([hidden]) {
+  opacity:1; visibility:visible; pointer-events:none;
+}
+@media(max-width:680px) {
+  :root[data-hud] #app:not(.flight-mode,.surface-mode,.solar-mode) #mission-panel {bottom:calc(max(12px,env(safe-area-inset-bottom)) + 36px)!important}
+  :root {--atlas-left:max(9px,env(safe-area-inset-left));--hud-top:max(9px,env(safe-area-inset-top));--hud-right:max(9px,env(safe-area-inset-right))}
+  #app:not(.surface-mode) #world-nav .voyage-tools #entry-explore-link {display:none}
+  #app:not(.surface-mode) #world-nav .voyage-tools :is(button,a):not([hidden],#hud-hide-btn) {padding-inline:10px;font-size:13px}
+  #app:not(.surface-mode) #world-nav #map-scenes {padding-inline:12px}
+  #app:not(.surface-mode) #world-nav #map-options #entry-explore-link {display:flex}
+  #atlas-voyage[open] {padding:12px}
+  #atlas-voyage .voyage-actions :is(button,a) {font-size:12px;padding:6px 9px}
+  #atlas-voyage nav button {font-size:13px;padding:5px 8px}
+  #app.surface-mode #field-head #field-nav {padding-inline:11px;gap:4px}
+}
+@media(max-width:355px) {
+  #app:not(.surface-mode) #world-nav #map-scenes svg,#app.surface-mode #field-nav .field-chevron {display:none}
+  #app:not(.surface-mode) #world-nav .voyage-tools :is(button,a):not([hidden],#hud-hide-btn) {padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce) { :root[data-hud-quiet=true] #app *,#light-chase * {transition:none!important} }
+
+
+:root[data-hud-quiet=true] #app.viewing-suit #portrait-adjust:not(:hover,:focus-within) {opacity:.34}
+#app.viewing-suit #portrait-adjust:not([hidden]) {bottom:max(10px,env(safe-area-inset-bottom))}
+#app.surface-mode #field-head:not([hidden]) .field-head-tools {padding-inline:0}
+#app.surface-mode #field-head #field-more {display:inline-flex}
+#app:not(.surface-mode) #world-nav #map-options .nav-explore {display:none}
+@media(max-width:680px){
+  #app:not(.surface-mode) #world-nav #map-options .nav-explore {display:inline-flex;min-height:44px;align-items:center;justify-content:center;color:#99fae4}
+  #app:not(.surface-mode) #world-nav .voyage-tools #entry-explore-link:not([hidden]) {display:none!important}
+}
+
+#app.surface-mode #world-nav .nav-explore {display:none!important}
+
+#app.surface-mode.viewing-suit #toast { display:none }
+
+#camera-choices .casting:not([hidden]) { display:grid; gap:6px; color:#c7dde8; font-size:12px; padding:4px; }
+#camera-choices .casting select { min-height:44px; width:100%; min-width:0; font:600 14px system-ui; color:#e0fbff;
+  background:#143447; border:1px solid #a9deed52; border-radius:12px; padding:0 7px; }
+#camera-choices .casting select:focus-visible {outline:2px solid #a2ffed}
+
+#habitat-scenes { position:absolute; z-index:14; top:calc(env(safe-area-inset-top,0px) + 72px); left:50%; transform:translateX(-50%); pointer-events:auto; }
+#habitat-scenes [data-floor]:not([hidden]) { display:flex; gap:2px; background:rgba(9,22,35,.84); padding:4px; border:1px solid #e4faff36; border-radius:26px; box-shadow:0 6px 28px #06101f28; }
+#habitat-scenes button { min-height:44px; min-width:44px; padding:0 clamp(6px,2vw,17px); font:600 clamp(12px,2.9vw,14px) system-ui; color:#e5f5ff; border:0; background:transparent; border-radius:22px; white-space:nowrap; cursor:pointer; }
+#habitat-scenes button:is(:hover,:focus-visible) { background:#ffffff22; }
+#habitat-scenes button[aria-pressed=true] { color:#102d3d; background:#c5f3ed; }
+#habitat-scenes small { position:absolute; top:calc(100% + 6px); left:50%; transform:translateX(-50%); color:#e9fbff; background:#091721a8; padding:3px 10px; border-radius:14px; white-space:nowrap; }
+#app:is(.hud-hidden,.clean-view) #habitat-scenes, #habitat-scenes [hidden], #habitat-scenes[hidden] { display:none; }
+
+#app.earth-manual-flight #field-head #field-camera[data-flight-lens] {
+  display:inline-flex; width:auto; align-items:center; gap:6px; padding-inline:10px;
+}
+#app.earth-manual-flight #field-camera[data-flight-lens]::after {
+  content:attr(data-flight-lens); font-size:12px; white-space:nowrap;
+}
+@media(max-width:430px) {
+  #app.surface-mode #field-head:not([hidden]) #field-camera { gap:5px; padding-inline:10px; }
+  #app.surface-mode:not(.approaching) #field-head #field-camera::after { content:"角色"; font-size:13px; }
+  #app.earth-manual-flight #field-head #field-camera[data-flight-lens] { padding-inline:6px; gap:3px }
+  #app.earth-manual-flight #field-camera[data-flight-lens]::after { font-size:11px }
+}
+
+@media (pointer:coarse), (max-width:790px) {
+  #app.surface-mode.viewing-suit #field-head #field-camera::after { content:"角色"; }
+  #app.surface-mode.viewing-suit #portrait-adjust:not([hidden]) {
+    bottom:calc(max(16px,env(safe-area-inset-bottom)) + 120px);
+  }
+}

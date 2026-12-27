@@ -3,7 +3,7 @@
  *
  * 严格区分太阳系与系外星系科学设定：
  * - 太阳系内所有行星与卫星（水星/金星/地球/月球/火星/木星系/土星系/天王星系/海王星系等）：
- *   严格 0 外星怪，仅部署 ELYSANTHEM 双弧风格人造科研单位（自主勘测浮游艇 + 自动地质勘测机）；
+ *   严格 0 外星生物与巡航机械；勘测任务由固定地面观测盘和原生基地设施承载；
  * - 系外恒星系天体（比邻星 / TRAPPIST-1 / 天狼星 / 织女星 / 船底座及程序生成系外行星）：
  *   大气/冰封/火山/宜居世界部署原生外星生物（极光浮伞水母 Glider + 晶簇三足行者 Strider），
  *   系外纯真空死星则仍保持科学理性，仅部署人造自主勘测浮游艇。
@@ -21,8 +21,8 @@ function hashStr(str) {
 }
 
 /**
- * 按「太阳系 vs 系外星系」与行星生态生成确定性巡航单位清单：
- * - 太阳系世界一律仅含人造种类（'solar-drone' / 'solar-rover'）；
+ * 按「太阳系 vs 系外星系」与行星生态生成确定性原生生态清单：
+ * - 太阳系世界没有巡航单位；
  * - 系外星系有大气/冰壳世界含外星原生生物（'glider' / 'strider'）。
  */
 export function resolveWildlifeRoster(biome, seedOrTarget = '') {
@@ -31,20 +31,11 @@ export function resolveWildlifeRoster(biome, seedOrTarget = '') {
   // free of the earlier long-legged survey machines. Mars and exoplanets keep
   // their own ecology rules below.
   if (biome?.name === 'earth-alpine') return [];
-  // 1) 太阳系天体：严格禁止外星生物，仅部署人造勘测物体
-  if (isSolarSystemWorld(seedOrTarget)) {
-    return [
-      { kind: 'solar-drone', artificial: true, label: '自主勘测浮游艇 Alpha', homeX: 15.8, homeZ: -4.0, orbitR: 4.8, speed: 0.25, accent },
-      { kind: 'solar-rover', artificial: true, label: '自动地质勘测机 Beta', homeX: -14.2, homeZ: -18.2, orbitR: 4.6, speed: -0.18, accent },
-      { kind: 'solar-drone', artificial: true, label: '高空气象遥测艇 Gamma', homeX: 3.2, homeZ: -31.2, orbitR: 5.0, speed: 0.21, accent },
-    ];
-  }
-  // 2) 系外无大气死星和埃德蒙兹荒漠前哨保留两艘自主勘测艇。
+  // Solar System survey units are represented by fixed observation plates.
+  if (isSolarSystemWorld(seedOrTarget)) return [];
+  // Airless exoplanets keep their sparse native terrain without artificial patrol craft.
   if (biome === EDMUNDS_HIGH_DESERT || (biome?.airless && biome?.floraStyle !== 'crystal-blades')) {
-    return [
-      { kind: 'solar-drone', artificial: true, label: '深空自主勘测艇 Alpha', homeX: 16, homeZ: -3.5, orbitR: 4.5, speed: 0.28, accent },
-      { kind: 'solar-drone', artificial: true, label: '深空自主勘测艇 Beta', homeX: -15, homeZ: -17, orbitR: 5.2, speed: -0.24, accent },
-    ];
+    return [];
   }
   // 3) 系外火山/峡谷岩质世界：偏重晶簇三足行者 + 热流浮伞水母
   if (biome?.lavaVeins || biome?.floraStyle === 'obsidian-spires' || biome?.floraStyle === 'martian-canyon') {
@@ -108,8 +99,8 @@ export function createSurfaceWildlife(seed, biome, terrainHeight) {
       e.near = distP < 14;
       e.alert = false;
 
-      if (e.kind === 'glider' || e.kind === 'solar-drone') {
-        // 好奇趋近 / 自主遥测伴近：玩家走近 15m 内时温柔靠近至安全观测距离
+      if (e.kind === 'glider') {
+        // Native fauna approach gently when the player enters the observation range.
         if (distP > 5.5 && distP < 15.5) {
           e.curiousBias = Math.min(1, e.curiousBias + safeDt * 1.4);
           targetX = e.x + (dxP / distP) * Math.min(2.6, distP - 5.2);
@@ -117,8 +108,8 @@ export function createSurfaceWildlife(seed, biome, terrainHeight) {
         } else {
           e.curiousBias = Math.max(0, e.curiousBias - safeDt * 0.9);
         }
-      } else if (e.kind === 'strider' || e.kind === 'solar-rover') {
-        // 系外三足行者警觉回避 / 太阳系地质勘测机遇高速接近平稳礼让侧避
+      } else if (e.kind === 'strider') {
+        // Native walking fauna yields when the player approaches quickly.
         if (distP < 9.2 && playerSpeed > 5.2 && distP > 0.01) {
           e.alert = true;
           const awayX = -dxP / distP;

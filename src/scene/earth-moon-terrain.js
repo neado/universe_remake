@@ -1,6 +1,7 @@
 import { watershedHeight } from './earth-watershed.js';
 import { addEstate, inEstate, estateFootprints } from './earth-estate.js';
 import * as THREE from 'three';
+import { addAlpineGrove } from './alpine-grove.js';
 
 const { smoothstep, lerp } = THREE.MathUtils;
 const tau=2*Math.PI;
@@ -83,9 +84,18 @@ function skyline(lunar, seed, heightAt, rng) {
         `+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
         vec2 wall=vTerrain.xz+vTerrain.y*vec2(.43,.38);
         float facets=rough(wall*.033)+.56*rough(wall*.14)+.26*rough(wall*.35);
-        diffuseColor.rgb=mix(vec3(.042,.167,.058),vec3(.258,.511,.073),
-          smoothstep(.42,1.26,facets+rough(wall*.01)*.45));
-        diffuseColor.rgb*=.78+.29*facets;
+        float altitude=vTerrain.y+26.*(facets-.72);
+        float scree=smoothstep(118.,265.,altitude)*(1.-smoothstep(710.,970.,altitude));
+        float snow=smoothstep(1030.,1435.,altitude+92.*(facets-.75));
+        float meadow=smoothstep(56.,205.,altitude);
+        vec3 turf=mix(vec3(.105,.205,.091),vec3(.265,.344,.136),
+          smoothstep(.42,1.18,facets+rough(wall*.01)*.45));
+        vec3 stone=mix(vec3(.235,.254,.246),vec3(.405,.425,.418),
+          smoothstep(.43,1.25,facets));
+        vec3 alpine=mix(turf,stone,scree);
+        alpine=mix(alpine,vec3(.82,.856,.868),snow);
+        alpine*=.83+.22*facets;
+        diffuseColor.rgb=mix(vec3(.068,.118,.064),alpine,meadow);
         // Blend the skirt into the ray-cast valley well before its last ring.
         diffuseColor.a*=1.-smoothstep(384.,701.,max(abs(vTerrain.x),abs(vTerrain.z)));
         `);
@@ -137,7 +147,7 @@ function forestCells(source) {
 }
 
 // A tapered trunk and uneven whorls of boughs share an instanced mesh.
-function conifers(seed,heightAt,rng,terrain) {
+function conifers(seed,heightAt,rng,terrain,grove) {
   const positions=[],colors=[];
   const bark=new THREE.Color('#493628'), leaf=new THREE.Color('#297548');
   function point(a,y,r,tint,gain) {
@@ -219,6 +229,12 @@ function conifers(seed,heightAt,rng,terrain) {
     // The farm is outside the moving high-resolution shadow camera.
     // Ground its structures in the same contact mask as the distant forest.
     for(const [x,z,r] of estateFootprints())shadow(x,z,r*1.46+1.35);
+    const pose=new THREE.Matrix4();
+    for(const trees of grove.children) for(let i=0;i<trees.count;i++) {
+      trees.getMatrixAt(i,pose);
+      const e=pose.elements;
+      shadow(e[12],e[14],.68+Math.abs(e[5])*.3);
+    }
     const tex=new THREE.DataTexture(shade,size,size,THREE.RedFormat);
     tex.minFilter=tex.magFilter=THREE.LinearFilter;
     tex.needsUpdate=true;
@@ -232,8 +248,9 @@ export function addLandingLandscape(group,world,seed,heightAt,rng,terrain,{futur
   const distant=skyline(lunar,seed,heightAt,rng);
   group.add(distant);
   if (!lunar) {
-    const forest=conifers(seed,heightAt,rng,terrain);
-    group.add(forest);
+    const grove=addAlpineGrove(seed,heightAt);
+    const forest=conifers(seed,heightAt,rng,terrain,grove);
+    group.add(forest,grove);
     distant.userData.forest=forest;
     if (!futureOnly) distant.userData.rotor=addEstate(group,(x,z)=>heightAt(x,z,seed));
   }
