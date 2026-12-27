@@ -1,5 +1,6 @@
 import { readdir, readFile, writeFile, mkdir, stat, copyFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { resolve, basename, extname } from 'node:path';
 import { build } from 'esbuild';
 import { FLIGHT_SCENES } from '../src/data/flight-scenes.js';
@@ -376,6 +377,29 @@ async function run() {
   await mkdir(ARTIFACT_POSTERS_OUT, { recursive: true });
   await mkdir(POSTERS_OUT, { recursive: true });
   await mkdir(DRACO_OUT, { recursive: true });
+  // Mars Lab C uses only the two global rasters. Keep the regional HiRISE photo in the lab.
+  const marsSrc = resolve(ROOT, 'assets/gallery-mars');
+  const marsOut = resolve(OUT_DIR, 'mars');
+  const { files } = JSON.parse(await readFile(resolve(marsSrc, 'sources.json'), 'utf8'));
+  await mkdir(marsOut, { recursive: true });
+  for (const name of ['mars-viking-4096.jpg', 'mars-mola-5760.bin.gz']) {
+    const src = resolve(marsSrc, name);
+    if (createHash('sha256').update(await readFile(src)).digest('hex') !== files[name].sha256) {
+      throw new Error(`Invalid Mars raster: ${name}`);
+    }
+    await copyIfChanged(src, resolve(marsOut, name));
+  }
+  const detail = JSON.parse(await readFile(resolve(marsSrc, 'detail/detail.json'), 'utf8'));
+  const detailOut = resolve(marsOut, 'detail');
+  await mkdir(detailOut, { recursive: true });
+  for (let y = 0; y < 4; ++y) for (let x = 0; x < 8; ++x) {
+    const name = `viking-${x}-${y}.webp`;
+    const src = resolve(marsSrc, 'detail', name);
+    if (createHash('sha256').update(await readFile(src)).digest('hex') !== detail.files[name]?.sha256) {
+      throw new Error(`Invalid Viking detail tile: ${name}`);
+    }
+    await copyIfChanged(src, resolve(detailOut, name));
+  }
 
   // 0. Sync local Draco decoders for compressed GLBs (zero CDN dependency)
   for (const name of ['draco_decoder.js', 'draco_decoder.wasm', 'draco_wasm_wrapper.js']) {
@@ -489,7 +513,7 @@ async function run() {
       destinations: SHOWCASE_DESTINATIONS[w.id] ?? [],
     });
     globeLines.push(
-      `  ${JSON.stringify(w.id)}: () => import("./solar-worlds.js").then((m) => { const item = m.SHOWCASE_WORLDS.find((x) => x.id === ${JSON.stringify(w.id)}); return (THREE, radius) => item.load(THREE, radius); }),`,
+      `  ${JSON.stringify(w.id)}: () => import("./solar-worlds.js").then((m) => { const item = m.SHOWCASE_WORLDS.find((x) => x.id === ${JSON.stringify(w.id)}); return item.load.bind(item); }),`,
     );
   }
 

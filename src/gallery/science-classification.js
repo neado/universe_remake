@@ -37,7 +37,7 @@ const OBSERVED_NOTES = {
   'sol-venus': '金星实测浓密硫酸云行星级 Y 字形暗紫外吸收波与 4 天超自转（Akatsuki / Pioneer 锚定）。',
   'sol-earth': '地球实测海陆反照率、气旋锋面云带与瑞利大气散射（MODIS / Blue Marble 锚定）。',
   'sol-moon': '月球高钛冷蓝/低钛暖褐玄武月海矿物分带、饱和撞击高地、第谷/哥白尼放射溅射纹与晨昏自投影光学（LRO / 嫦娥号实测原理锚定）。',
-  'sol-mars': '火星实测氧化铁高原、大瑟提斯暗玄武岩区、螺旋极帽与全球沙尘锋面（MRO / Viking 锚定）。',
+  'sol-mars': 'Viking MDIM 全球影像与 MOLA 测高。近景岩层、细小起伏和风纹由程序模拟，光照与薄霾经过渲染处理。中心读数仅取自 MOLA。',
   'sol-jupiter': '木星实测多带急流、大红斑反气旋与朱诺号极区气旋结构（Juno / Cassini 锚定）。',
   'sol-saturn': '土星实测柔绒氨云带、北极六边形急流与卡西尼环缝光深剖面（Cassini 锚定）。',
   'sol-uranus': '天王星实测高倾角冰巨星甲烷大气与浅青极帽雾霾（Voyager 2 / JWST 锚定）。',

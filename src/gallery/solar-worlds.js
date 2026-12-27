@@ -305,30 +305,15 @@ export const SHOWCASE_WORLDS = [
   },
   {
     id: 'sol-mars',
-    title: '火星 · Mars（NASA MRO 级水手谷、风尾条纹与螺旋极帽）',
+    title: '火星 · Mars（Viking 影像与 MOLA 高程）',
     systemId: 'sol',
     system: '太阳系 · Sol',
-    desc: '采用 NASA MRO/Viking 级火星地表规范模型（nasa-mars-arid），呈现南北半球二分性、高清晰玄武暗沙海与风蚀风尾条纹、水手谷层理裂谷、干涸古河道、螺旋暗槽极帽与火山背风冰云。',
-    traits: ['太阳系王牌', 'NASA 地表规范', '螺旋极帽与薄冰云'],
+    desc: '跳转到盖尔坑，放大查看 Viking 分幅和模拟岩面。切换「实测基准」可对比原始展厅地表。高程图从低到高依次为蓝、青、橙红和白。',
+    traits: ['Viking 全球拼图', 'MOLA 激光测高', '水手谷'],
     featured: true,
-    load: async (THREE, radius) => {
-      const { createMarsShowcase } = await import('../scene/mars-showcase.js');
-      const globe = createMarsShowcase(THREE, radius);
-      return {
-        group: globe,
-        update(elapsed, sunDir) {
-          if (globe.material?.uniforms?.uWeatherTime) {
-            globe.material.uniforms.uWeatherTime.value = elapsed;
-          }
-          if (sunDir) {
-            globe.material?.uniforms?.uLight?.value?.copy(sunDir).normalize();
-            const atmo = globe.children.find((c) => c.userData?.isAtmosphereLayer);
-            if (atmo?.material?.uniforms?.uSunWorldPos) {
-              atmo.material.uniforms.uSunWorldPos.value.copy(sunDir).multiplyScalar(120);
-            }
-          }
-        },
-      };
+    load: async (THREE, radius, capabilities) => {
+      const { createGalleryMars } = await import('./mars.js');
+      return createGalleryMars(THREE, radius, capabilities);
     },
   },
   {
