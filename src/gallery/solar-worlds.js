@@ -602,44 +602,27 @@ export const SHOWCASE_WORLDS = [
     desc: '直接复用主图谱木卫二冰壳地貌着色器（europaSurface），呈现交错的双脊冰断层弧、混沌地形与水冰晶面光泽。',
     traits: ['太阳系卫星', '冰脊断层弧', '地下海洋冰壳'],
     load: async (THREE, radius) => {
-      const { europaSurface } = await import('../scene/planet-surfaces.js');
-      const sunUniform = { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() };
-      const mat = new THREE.ShaderMaterial({
-        uniforms: { uLight: sunUniform },
-        vertexShader: /* glsl */ `
-          varying vec3 vDir, vNormal, vWorldPos;
-          void main() {
-            vDir = normalize(position);
-            vec4 wp = modelMatrix * vec4(position, 1.0);
-            vWorldPos = wp.xyz;
-            vNormal = normalize(mat3(modelMatrix) * normal);
-            gl_Position = projectionMatrix * viewMatrix * wp;
-          }`,
-        fragmentShader: /* glsl */ `
-          uniform vec3 uLight;
-          varying vec3 vDir, vNormal, vWorldPos;
-          ${SIMPLE_NOISE3_GLSL}
-          ${RELIEF_NORMAL_GLSL}
-          ${europaSurface}
-          void main() {
-            vec3 p = normalize(vDir);
-            vec3 N = normalize(vNormal);
-            vec3 L = normalize(uLight);
-            vec3 V = normalize(cameraPosition - vWorldPos);
-            vec3 albedo;
-            float relief;
-            europaSurface(p, albedo, relief);
-            vec3 n = reliefNormal(N, relief, 0.022);
-            float ndl = max(0.0, dot(n, L));
-            float day = smoothstep(-0.08, 0.20, dot(N, L));
-            float spec = pow(max(0.0, dot(n, normalize(L + V))), 36.0) * 0.18 * day;
-            vec3 col = albedo * (0.03 + 1.20 * ndl * day) + vec3(0.86, 0.94, 1.0) * spec;
-            gl_FragColor = vec4(col, 1.0);
-            #include <tonemapping_fragment>
-            #include <colorspace_fragment>
-          }`,
+      const { createPhotorealSolidWorld } = await import('../scene/photoreal-solid-worlds.js');
+      const sunDir = new THREE.Vector3(-0.68, 0.48, 0.55).normalize();
+      return createPhotorealSolidWorld(THREE, radius, {
+        name: 'gallery-europa-cryo-tholin',
+        archetype: 'cryo-tholin',
+        subType: 'europa-chaos',
+        seed: 0xE110BA42,
+        lightVec: sunDir,
+        airless: true,
+        attachAtmosphere: false,
+        width: 768,
+        height: 384,
+        physics: { atmoPressure: 0.0001, volcanism: 0.02, starSpectralClass: 'G' },
+        heightScale: 0.0038,
+        microDensity: 0.34,
+        iceGlint: 0.08,
+        palette: {
+          highlandA: '#d7e8ef', highlandB: '#9ab4bf', transitionCol: '#627b87',
+          darkA: '#6a3c36', darkB: '#3e2d32', excavCol: '#edf8ff', atmoCol: '#a7d8ec',
+        },
       });
-      return new THREE.Mesh(new THREE.SphereGeometry(radius, 112, 80), mat);
     },
   },
   {

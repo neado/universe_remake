@@ -2,6 +2,12 @@
 
 新会话读取 [执行约定](../AGENTS.md) 和 [当前状态索引](PROJECT_COMPLETION.md#当前状态索引)，按下表搜索所需符号，专项 Skill 把数值和细节放在 references。建筑设计的当前总览见 [ELYSANTHEM 水晶庭院建筑设计更新](FUTURE_COURTYARD_DESIGN.md)。本次会话的合并边界和日志遗留见 [会话交接记录](SESSION_HANDOFF_20261224.md)。
 
+### 2026-12-28 欧罗巴复用高质量冰壳地貌
+
+欧罗巴展厅 `/gallery/#observer=sol-europa` 现接入 `createPhotorealSolidWorld` 的 `cryo-tholin` 与 `europa-chaos` 原型。固定种子为 `0xE110BA42`，生成交错冰脊、混沌地形、撞击细节、连续法线和按屏幕像素淡入的近景结构。高度场使用 768 × 384，保留冷色冰壳、无大气设定和原入口。该模型用于观测风格的程序演绎，不宣称恢复真实欧罗巴高程。
+
+源文件语法、模块导入和 `node tools/build-gallery.mjs` 已通过。浏览器扩展拒绝本地页面观察权限，本轮没有完成海报与完整交互复验。
+
 ### 2026-12-28 万象资产跨天体复用
 
 本轮把火星程序地貌的固定种子、连续球面高度场、同源法线、分层细节和离线对照流程写入[天体建模规范](CELESTIAL_MODELING_STANDARD.md#10-跨天体复用)。展厅中质量较低的原创干旱天体优先复用成熟的固态星球引擎，保留原有环、轨道方向和入口。
