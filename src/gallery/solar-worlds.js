@@ -786,8 +786,8 @@ export const SHOWCASE_WORLDS = [
     traits: ['系外王牌', '大峡谷沙海', '2048 级双向影尘环'],
     featured: true,
     load: async (THREE, radius) => {
-      const [{ createOuterMaterial, resolveOuterSurface }, { createSharedRingMesh }, { createRayleighAtmosphere }] = await Promise.all([
-        import('../scene/outer-worlds.js'),
+      const [{ createPhotorealSolidWorld }, { createSharedRingMesh }, { createRayleighAtmosphere }] = await Promise.all([
+        import('../scene/photoreal-solid-worlds.js'),
         import('../scene/celestial-primitives.js'),
         import('../scene/solar-upgrades.js'),
       ]);
@@ -796,12 +796,22 @@ export const SHOWCASE_WORLDS = [
       eq.rotation.set(0.32, 0.16, -0.24);
       group.add(eq);
       const sunDir = new THREE.Vector3(-0.68, 0.48, 0.55).normalize();
-      const surf = resolveOuterSurface({ id: 'arr-desert', planetType: 'desert', ring: true, color: 0xd96b38 });
-      const mat = createOuterMaterial(surf);
-      mat.uniforms.uLight.value.copy(sunDir);
-      mat.uniforms.uRingSpan.value.set(1.30, 0.92);
-      mat.uniforms.uRingDepth.value = 0.38;
-      eq.add(new THREE.Mesh(new THREE.SphereGeometry(radius, 112, 80), mat));
+      const globe = createPhotorealSolidWorld(THREE, radius, {
+        name: 'gallery-arrakis-arid-canyon',
+        archetype: 'arid-canyon',
+        seed: 0xA77A1515,
+        lightVec: sunDir,
+        attachAtmosphere: false,
+        physics: { atmoPressure: 0.18, volcanism: 0.08, starSpectralClass: 'K' },
+        heightScale: 0.0054,
+        microDensity: 0.76,
+        palette: {
+          highlandA: '#d88b54', highlandB: '#a95132', transitionCol: '#6f4034',
+          darkA: '#302c38', darkB: '#4b3433', excavCol: '#efbd91', atmoCol: '#e8a066',
+        },
+      });
+      const mat = globe.material;
+      eq.add(globe);
       const ring = createSharedRingMesh(THREE, {
         planetRadius: radius,
         innerRatio: 1.30,
