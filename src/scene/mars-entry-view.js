@@ -3,6 +3,8 @@ import { flightMapBytes } from './flight-map-bytes.js';
 import { planetReliefGLSL } from './planet-relief.js';
 import { landingReliefGLSL } from './landing-relief.js';
 import { rigilStrataGLSL } from './celestial-flight-styles.js';
+import { marsMapGLSL } from './mars-flight-soil.js';
+import { marsRockGLSL } from '../gallery/mars-detail.js';
 
 // Periodic multiscale elevation and gradients. Each level is sampled through GPU mip maps.
 
@@ -50,6 +52,9 @@ float sq(float x){return x*x;}
 ${planetReliefGLSL}
 ${rigilStrataGLSL}
 ${landingReliefGLSL}
+${marsMapGLSL}
+const float radius=R;
+${marsRockGLSL}
 float hash(vec2 p){
  vec3 p3=fract(p.xyx*vec3(.1031,.1030,.0973));
  p3+=dot(p3,p3.yzx+33.33);
@@ -97,9 +102,7 @@ vec4 marsDistricts(vec2 p) {
  float relief=15200.*cone+2300.*shelf-4600.*caldera-5900.*rift-1350.*floorMask-2460.*north-1870.*local;
  return vec4(relief,rift*.72+floorMask*.28+local*.91,lava*(1.-.45*cone)+.35*caldera,north);
 }
-vec3 ground(vec3 n,vec3 v,float t,float lat,float lon){
- vec2 p=vec2(lat+crossTrack,lon);
- float stepm=clamp(t*pixel,.25,42000.);
+vec3 fallbackGround(vec3 n,vec2 p,float stepm){
  // Each band is warped by longer wavelengths. Suppress detail once its
  // dominant length drops below a few pixels to avoid grids in orbital views.
  vec2 warp=vec2(texture2D(rock,p/915000.).r,texture2D(rock,rot*p/615000.+.34).r)-.5;
@@ -157,7 +160,80 @@ vec3 ground(vec3 n,vec3 v,float t,float lat,float lon){
  float brightness=.024+.13*smoothstep(-.2,.12,sunH)+day*(.18+.76*sqrt(accent));
  col*=brightness;
  col+=vec3(.013,.020,.039)*(1.-day);
- return landingSoil(col,p,stepm,sun);
+ return col;
+}
+// Measured relief and geographic albedo remain fixed under the camera.
+// Only add synthetic structure below the native raster footprint.
+vec3 mappedGround(vec3 n,vec3 v,vec2 p,float stepm){
+ vec2 course;
+ vec2 uv=marsUV(p,course);
+ float mu=clamp(dot(n,-v),0.,1.);
+ float stride=max(marsPi*R/max(1.,float(textureSize(marsDEM,0).y)),stepm*.75);
+ vec2 du=vec2(stride/(2.*marsPi*R*max(.025,cos((uv.y-.5)*marsPi))),0.);
+ vec2 dv=vec2(0.,stride/(marsPi*R));
+ float height=marsMetres(uv);
+ float west=marsMetres(uv-du),east=marsMetres(uv+du);
+ float south=marsMetres(uv-dv),north=marsMetres(uv+dv);
+ vec2 slope=vec2(east-west,north-south)/max(1.,2.*stride);
+ vec2 grad=vec2(dot(slope,vec2(course.y,-course.x)),dot(slope,course));
+ grad*=marsDEMMix;
+ float hollow=clamp((4.*height-east-west-north-south)/stride,-.34,.27)*marsDEMMix;
+ vec3 rgb=marsAlbedo(uv);
+ float fine=1.-smoothstep(550.,3400.,stepm);
+ if(fine>0.){
+   // Evaluate the gallery's fractured rock in a stationary planet frame,
+   // then project its derivative back into the vehicle tangent frame.
+   vec2 c=cos(p/R),s=sin(p/R);
+   vec3 radial=vec3(c.x*c.y,c.x*s.y,s.x);
+   vec3 eastward=vec3(-s.y,c.y,0.),rightward=cross(radial,eastward);
+   float variation;
+   vec3 micro=reliefNormal(radial,stepm/R,rightward*grad.x+eastward*grad.y,
+      height*marsDEMMix,fine,variation);
+   grad=grad*2.3+vec2(dot(rightward,micro),dot(eastward,micro))*1.26;
+   rgb*=1.+variation;
+ }else{
+   grad*=2.3;
+ }
+ if(stepm<95.){
+   vec3 a=texture2D(rock,p/4900.).rgb;
+   vec3 b=texture2D(rock,rot*p/640.+.63*a.r).rgb;
+   vec3 c=texture2D(rock,p/85.+.51*b.r).rgb;
+   vec3 band=1.-smoothstep(vec3(17.,2.,.28),vec3(95.,15.,2.),vec3(stepm));
+   float ridge=dot(vec3(a.r,b.r,c.r)-.5,band*vec3(.87,.73,.62));
+   rgb*=clamp(1.+ridge,.55,1.52);
+   grad+=((a.gb-.5)*band.x+((b.gb-.5)*rot)*band.y+(c.gb-.5)*band.z)*.34;
+ }
+ vec3 along=normalize(vec3(0.,n.z,-n.y));
+ vec3 across=normalize(cross(along,n));
+ vec3 face=normalize(n-across*grad.x-along*grad.y);
+ float incidence=dot(n,sun),lit=max(0.,dot(face,sun));
+ float day=smoothstep(-.045,.058,incidence);
+ float reflectance=.63*lit+.58*lit/(lit+mu+.13)+.084*max(0.,incidence);
+ rgb*=(.014+day*(reflectance+.065))*(1.+.72*hollow);
+ return pow(max(rgb,vec3(0.)),vec3(1./2.2));
+}
+vec3 ground(vec3 n,vec3 v,float t,float lat,float lon){
+ vec2 p=vec2(lat+crossTrack,lon);
+ float stepm=clamp(t*pixel,.25,42000.);
+ // One bounded correction to the ray hit. A grazing ray must converge
+ // back to the analytic limb, and the pad keeps its own collision datum.
+ float incidence=max(0.,-dot(n,v));
+ float displace=marsDEMMix*smoothstep(.12,.42,incidence)*smoothstep(4500.,24000.,h);
+ if(displace>0.){
+   vec2 course;
+   float rise=marsMetres(marsUV(p,course));
+   vec3 forward=normalize(vec3(0.,n.z,-n.y));
+   vec2 dir=vec2(dot(v,cross(forward,n)),dot(v,forward));
+   p-=dir*(clamp(rise,-.17*h,.17*h)*displace/incidence);
+ }
+ vec3 col=vec3(0.);
+ if(marsColorMix<1.)col=fallbackGround(n,p,stepm);
+ if(marsColorMix>0.)col=mix(col,mappedGround(n,v,p,stepm),marsColorMix);
+ // The welded grid is only 760 metres across. Do not paint its high
+ // contrast square outline onto distant photographs of the landing site.
+ float footprint=length(p-vec2(0.,7.));
+ float nearPad=(1.-smoothstep(60.,325.,footprint))*(1.-smoothstep(1.,5.,stepm));
+ return mix(col,landingSoil(col,p,stepm,sun),mix(1.,.48*nearPad,marsColorMix));
 }
 float stars1(vec2 p,float seed,float width){
  vec2 cell=floor(p),q=fract(p);
@@ -227,6 +303,7 @@ void main(){
  }
  float sh=on/max(.00001,tau),twilight=red/max(.00001,on);
  float dustPath=tau*(hit?mix(.73,1.,smoothstep(.87,.996,1.-abs(dot(v,n)))):1.);
+ if(hit) dustPath*=1.-.48*marsColorMix*smoothstep(.035,.31,abs(dot(v,n)));
  float tr=exp(-dustPath), haze=1.-exp(-dustPath*.83);
  vec3 skyCol=mix(vec3(.905,.578,.375),vec3(.873,.365,.153),twilight*.69);
  float atGround=exp(-h/HD);

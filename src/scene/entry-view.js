@@ -5,6 +5,8 @@ import * as THREE from 'three';
 import { MARS_ENTRY_SECONDS, MARS_TOUCHDOWN_TIME } from './mars-entry.js';
 import { MARTIAN_MOONS, setMartianMoonTopocentric } from './martian-surface-sky.js';
 import { makeRelief, fragmentShader } from './mars-entry-view.js';
+import { attachMarsMaps, hasMarsFlightMaps } from './mars-flight-maps.js';
+import { installMarsSoil } from './mars-flight-soil.js';
 import { flightProfile, earthRevealHeight } from './earth-moon-flight.js';
 import { surfaceSun, companionOrigin, updateCompanion, worldShader } from './earth-moon-view.js';
 import { cityMap } from './earth-city-lights.js';
@@ -81,6 +83,10 @@ export function createEntryDome(profile=flightProfile('mars'), site, terrain, pr
   if(profile.lunar) material.name='MoonHorizon';
   dome.renderOrder=-6;
   dome.frustumCulled=false;
+  if (profile.id==='mars') {
+    const maps=attachMarsMaps(dome,terrain);
+    if (terrain && hasMarsFlightMaps) installMarsSoil(terrain.material,maps);
+  }
   if (profile.id!=='mars') dome.userData.origin=companionOrigin(profile.id,site);
   if (profile.id==='earth') {
     // Start with the shared watershed and spherical transfer sky.
@@ -650,6 +656,7 @@ export function prepareFlightOrbit(scene, stage, stars, sunGroup, originX, origi
   const profile=flightProfile(stage.scale.flightWorld);
   if (!profile) return null;
   const dome=preparedHorizon ?? createEntryDome(profile,site);
+  if (profile.id==='mars') stage.marsHorizon=dome;
   dome.name=profile.id[0].toUpperCase()+profile.id.slice(1)+' / orbital horizon';
   const hidden=[stars,sunGroup,stage.primary];
   for(const node of stage.group.children) {
@@ -694,7 +701,8 @@ export function prepareFlightOrbit(scene, stage, stars, sunGroup, originX, origi
   return (camera,height,transition,weatherTime=0)=>{
     // The native sphere and local horizon use the same navigation anchor.
     // Special observation modes still need the comparison shader.
-    const showcase = stage.primary.userData.showcaseMaterialReady &&
+    const mapped = profile.id==='mars' && hasMarsFlightMaps;
+    const showcase = !mapped && stage.primary.userData.showcaseMaterialReady &&
       stage.primary.userData.showcaseMaterialCompiled !== false && !join.active &&
       !transition && !(u.uIceMode?.value > 0);
     dome.userData.finishOrbitLink?.();
@@ -703,7 +711,8 @@ export function prepareFlightOrbit(scene, stage, stars, sunGroup, originX, origi
       for (const item of facilities) item.node.scale.copy(item.scale);
     }
     for (const obj of hidden) obj.visible = transition || Boolean(showcase && (obj === stage.primary || obj === stars));
-    stage.primary.userData.showcaseInView = Boolean(showcase);
+    stage.primary.userData.showcaseInView = Boolean(showcase ||
+      (mapped && dome.visible && !dome.userData.finishOrbitLink && u.marsColorMix.value===1 && u.marsDEMMix.value===1));
     if (stage.wonderBeacon) stage.wonderBeacon.group.visible=false;
     if(transition) {
       if (lights) {

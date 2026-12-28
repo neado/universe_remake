@@ -1,5 +1,6 @@
 import { observationWorkerDefines } from './tools/bundle-observation-workers.mjs';
 import { showcaseWorkerDefines } from './tools/bundle-showcase-worker.mjs';
+import { marsFlightDefines } from './tools/bundle-mars-flight.mjs';
 import { buildCrewMotion, buildGeminiMotion } from './tools/crew-motion.mjs';
 import { build } from 'esbuild';
 import { mkdir, readFile, writeFile, rm, rename } from 'node:fs/promises';
@@ -15,7 +16,8 @@ await mkdir(out, { recursive: true });
 
 await build({
   entryPoints: [resolve(root, 'src/main.js')],
-  define: { ...await observationWorkerDefines(root), ...await showcaseWorkerDefines(root), __HAS_GEMINI__: String(Boolean(gemini)) },
+  define: { ...await observationWorkerDefines(root), ...await showcaseWorkerDefines(root),
+    ...await marsFlightDefines(root), __HAS_GEMINI__: String(Boolean(gemini)) },
   bundle: true,
   splitting: false,
   minify: true,

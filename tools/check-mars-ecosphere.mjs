@@ -4,6 +4,7 @@ import {AtlasScene} from '../src/scene.js';
 import {terrainHeight,SOLAR_BODIES} from '../src/world-data.js';
 import {createMotion} from '../src/aurora-motion.js';
 import {createSurvey} from '../src/aurora-survey.js';
+import {prepareCourtyard} from '../src/courtyard-play.js';
 import {marsEcoCover,MARS_ECOSPHERE_RADIUS,MARS_ECOSPHERE_RISE} from '../src/scene/mars-ecosphere.js';
 import {MARS_POND,marsPondLevel,wetlandMasks} from '../src/scene/mars-eco-landscape.js';
 import {MARS_FARM_NAME} from '../src/scene/mars-eco-farm.js';
@@ -13,10 +14,13 @@ function native(id,systemId,procedural=false,isMoon=false,legacy=false) {
   const surfaceTarget={id,seed,procedural,isMoon,systemId,name:id,
     visualBody:isMoon?body.moons[0]:{...body,id}};
   const survey=createSurvey(surfaceTarget,new Set()),ground=(x,z)=>terrainHeight(x,z,seed);
+  // Match enterSurface: the Earth exclusion case uses the dock's real hatch.
+  if(id==='earth' && !procedural && !isMoon) prepareCourtyard(survey);
   const state={surfaceTarget,survey,surfaceDelta:.035,motion:createMotion(),ground,
     player:{x:0,z:0,yaw:0,pitch:0,jetpackHeight:0,altitude:0,camera:'first'},
     sunPreset:'day',weatherMode:'auto',reduceEffects:false,seed:'ATLAS-7',selectedPlanet:legacy?id:null};
   const world=Object.assign(Object.create(AtlasScene.prototype),{
+    renderer:{extensions:{has:()=>false}},
     scene:new T.Scene(),state,seed,ratio:1,view:'surface',getCachedEnvMap(){return null;},
     balanceSurfaceResolution(){},camera:new T.PerspectiveCamera(50,1,.05,2500),
     goal:new T.Vector3(),offset:new T.Vector3(),target:new T.Vector3(),aim:new T.Vector3(),

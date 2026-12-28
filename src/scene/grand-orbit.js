@@ -37,6 +37,7 @@ import { createSolarDeepBackdrop } from './solar-deep-backdrop.js';
 import { installCygnusDRingObservation } from './cygnus-d-ring-observation.js';
 import { createExtremeStarPhenomenon, createOrbitWonderBeacon, createStellarSphereMaterial } from './extreme-wonders.js';
 import { installShowcaseOrbitSurface } from './showcase-orbit.js';
+import { hasMarsFlightMaps } from './mars-flight-maps.js';
 
 const GAS_GIANT_IDS = new Set(['jupiter', 'saturn']);
 const ICE_GIANT_IDS = new Set(['uranus', 'neptune']);
@@ -284,7 +285,9 @@ export function createGrandOrbitStage({
       primary.rotation.set(MARS_ORBIT_TILT - Math.PI / 2, solarMoonShowcase ? .36 : .049, 0);
       sunDir.set(-.88,.395,.18).normalize();
     }
-    installShowcaseOrbitSurface(THREE, primary, {
+    // Guided Mars keeps the same analytic horizon on both sides of L. Do
+    // not load or compile the old procedural globe behind that horizon.
+    if (!(solarMarsShowcase && profile?.id==='mars' && hasMarsFlightMaps)) installShowcaseOrbitSurface(THREE, primary, {
       id: solarMoonShowcase ? 'moon' : 'mars',
       owner: surfaceOwner,
       radius: R,

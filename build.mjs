@@ -1,4 +1,5 @@
 import { flightMapBootstrap } from './tools/bundle-flight-maps.mjs';
+import { marsFlightDefines } from './tools/bundle-mars-flight.mjs';
 import { observationWorkerDefines } from './tools/bundle-observation-workers.mjs';
 import { build } from 'esbuild';
 import { mkdir, copyFile, stat, readdir, rm, writeFile, readFile } from 'node:fs/promises';
@@ -17,7 +18,8 @@ for (const name of await readdir(out)) {
 }
 const result = await build({
   entryPoints: [resolve(root, 'src/main.js')],
-  define: { ...await observationWorkerDefines(root), ...await showcaseWorkerDefines(root, out), __HAS_GEMINI__: String(Boolean(gemini)) },
+  define: { ...await observationWorkerDefines(root), ...await showcaseWorkerDefines(root, out),
+    ...await marsFlightDefines(root, out), __HAS_GEMINI__: String(Boolean(gemini)) },
   bundle: true,
   splitting: true,
   minify: true,

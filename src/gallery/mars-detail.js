@@ -110,14 +110,12 @@ export function createMarsDetail(THREE, mesh, radius) {
   return update;
 }
 
-export const closeSurface = /* glsl */ `
+export const marsTilesGLSL = /* glsl */ `
   uniform sampler2D uTile0, uTile1, uTile2, uTile3;
   uniform vec3 uTileCoords[4];
-  uniform float uCloseness;
-  uniform bool uEnhanced;
 
   // The raster is north-first, with its origin on the prime meridian.
-  float nativeDust(float base, float blend) {
+  float nativeDust(float base, float blend, vec2 mapUV) {
     vec2 st = vec2(mapUV.x * 8., (1. - mapUV.y) * 4.);
     vec2 dx = dFdx(st), dy = dFdy(st);
     vec2 tile = floor(vec2(mod(st.x, 8.), st.y));
@@ -138,7 +136,9 @@ export const closeSurface = /* glsl */ `
     }
     return base;
   }
+`;
 
+export const marsRockGLSL = /* glsl */ `
   // Continuous 3D coordinates avoid a longitude seam and texture swimming.
   float hashRock(vec3 v) {
     v = fract(v * vec3(.1031, .1030, .0973));
@@ -188,5 +188,13 @@ export const closeSurface = /* glsl */ `
     grad -= p * dot(p,grad);
     variation = amount * ((.14 + .12*cliff)*stone + .038*sin(phase)*ledge);
     return (grad * (.069+.074*cliff) + slope * .34*cos(phase)*ledge) * amount;
+  }
+`;
+
+export const closeSurface = marsTilesGLSL + marsRockGLSL + /* glsl */ `
+  uniform float uCloseness;
+  uniform bool uEnhanced;
+  float nativeDust(float base, float blend) {
+    return nativeDust(base,blend,mapUV);
   }
 `;

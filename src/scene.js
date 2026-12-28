@@ -2006,7 +2006,8 @@ function disposeTree(scene, owner) {
     else material.dispose();
   }
   geometries.forEach((geometry) => geometry.dispose());
-  textures.forEach((texture) => texture.dispose());
+  // Shared flight rasters outlive a scene switch and have their own owner.
+  textures.forEach((texture) => { if (!texture.userData?.shared) texture.dispose(); });
   if (scene.userData?.envTarget) {
     scene.userData.envTarget.dispose();
     scene.userData.envTarget = null;
@@ -3239,6 +3240,28 @@ export class AtlasScene {
     return { routeLandmark, landmarks, planets, sunCore, starClock, solarCorona, solarProminence, solarStreamers, solarWindVeil, solarShowcase, blackHoleShowcase, extremeStarFx, sunGlint, sunTint: tint, solarBackdrop, zodiacalDisk, ringMesh, sciFiGrid, belt, moonLayer, moonOrbitLayer, moonsAll, procedural, maxOrbit, updateHalley, cosmicCruiser };
   }
 
+  warmMarsEntry(horizon) {
+    if (!this.renderer.extensions.has('KHR_parallel_shader_compile')) return;
+    // The surface shadow and fog flags change Three's program key, even
+    // for an unlit sky. Link that variant in orbit, retaining no textures.
+    const {vertexShader,fragmentShader}=horizon.material;
+    this.marsHorizonLink??=new THREE.ShaderMaterial({
+      vertexShader,fragmentShader,side:THREE.BackSide,
+      depthWrite:false,transparent:true,toneMapped:false,
+    });
+    const mesh=new THREE.Mesh(horizon.geometry,this.marsHorizonLink);
+    const stage=new THREE.Scene();
+    lights(stage,2.45,[-48,46,-86],true);
+    stage.fog=new THREE.FogExp2();
+    this.renderer.compile(mesh,this.camera,this.scene);
+    this.renderer.compile(mesh,this.camera,stage);
+    // The skiff gains shadow receivers and an environment in descent.
+    // Prepare the actual pilot here, then transfer it once to buildSurface.
+    stage.environment=this.scene.environment;
+    this.preparedMarsPilot=craft();
+    this.renderer.compile(this.preparedMarsPilot,this.camera,stage);
+  }
+
   prepareEarthEntry() {
     if (this.preparedEarthOrbit || !this.renderer.extensions.has('KHR_parallel_shader_compile')) return;
     if (this.renderer.info.programs.some(p=>p.name==='EarthOrbit')) return;
@@ -3319,7 +3342,8 @@ export class AtlasScene {
       shadow.normalBias=.018;
       shadow.bias=-.00018;
     }
-    const pilot = craft();
+    const pilot = (isMars && this.preparedMarsPilot) || craft();
+    if (isMars) this.preparedMarsPilot=null;
     const course = createParkourCourse();
     this.scene.add(course.group);
     const cabin = cockpit();
@@ -4537,6 +4561,13 @@ export class AtlasScene {
       const surface = orbit.scale.flightWorld + (orbit.primary.userData.showcaseInView ? '-gallery' : '-flight');
       if (this.canvas.dataset.orbitSurface !== surface) this.canvas.dataset.orbitSurface = surface;
     } else if (this.canvas.dataset.orbitSurface) delete this.canvas.dataset.orbitSurface;
+    const marsHorizon=this.data.grandOrbit?.marsHorizon ?? this.data.approach?.entryDome;
+    const maps=marsHorizon?.material.uniforms;
+    if (maps?.marsColorMix) {
+      const level=maps.marsColorMix.value<1 ? 'fallback' : maps.marsDEMMix.value<1 ? 'viking'
+        : 'viking-mola-' + maps.uTileCoords.value.filter(t=>t.z===1).length;
+      if(this.canvas.dataset.marsSurface!==level)this.canvas.dataset.marsSurface=level;
+    } else if(this.canvas.dataset.marsSurface) delete this.canvas.dataset.marsSurface;
     if (this.data.cabin?.visible) {
       this.data.cabin.position.copy(this.camera.position);
       this.data.cabin.quaternion.copy(this.camera.quaternion);
@@ -4612,6 +4643,10 @@ export class AtlasScene {
         if (this.view === 'surface') this.data.nearView?.render(this.renderer,this.camera.aspect);
       } finally { this.camera.layers.mask = mask; }
       if (probe) probe.draw=Math.max(probe.draw,performance.now()-start);
+    }
+    if (this.view==='orbit' && !this.preparedMarsPilot && marsHorizon?.visible &&
+        !marsHorizon.userData.finishOrbitLink && !this.renderer.getRenderTarget()) {
+      this.warmMarsEntry(marsHorizon);
     }
     if (fly) {
       this.intraWarp.draw(this.renderer, atlasWarp);
@@ -6332,6 +6367,10 @@ export class AtlasScene {
     }
     this.nearbyHorizon?.dispose();
     this.nearbyHorizon=null;
+    this.marsHorizonLink?.dispose();
+    this.marsHorizonLink=null;
+    if (this.preparedMarsPilot) disposeTree(this.preparedMarsPilot);
+    this.preparedMarsPilot=null;
     this.preparedEarthOrbit?.dispose();
     this.preparedEarthOrbit=null;
     if (this.nextSolarSky) disposeTree(this.nextSolarSky);
