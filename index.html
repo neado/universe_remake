@@ -113,7 +113,6 @@
         <div class="topbar-tools">
           <button class="sound-toggle" id="free-flight-btn" type="button" data-action="free-flight" aria-pressed="false" title="亲自驾驶 ELYSANTHEM 星舰自由飞行，飞近行星可连续扎入大气层着陆">自由驾驶</button>
           <button class="sound-toggle" id="ship-variant-btn" type="button" data-action="ship-variant" hidden>舰体 · ELYSANTHEM</button>
-          <button class="sound-toggle warp-trigger-btn" id="atlas-warp-btn" type="button" data-action="toggle-warp-menu" aria-expanded="false" aria-controls="atlas-warp-popover" title="系内跃迁至天体近轨 / 系外超空间跃迁 (G)">⚡ 跃迁 ▾</button>
           <button class="sound-toggle wonder-trigger-btn" id="wonder-codex-btn" type="button" data-action="toggle-wonders" aria-expanded="false" aria-controls="wonder-codex-panel" title="宇宙奇观探索图鉴、明信片册与星舰改装 (J)">✦ 奇观 0/30</button>
           <button class="icon-btn scale-drawer-btn" id="scale-drawer-btn" type="button" data-action="toggle-scales" aria-expanded="false" aria-label="展开宇宙尺度栏">尺度</button>
         </div>
@@ -121,6 +120,7 @@
       <div class="voyage-tools">
         <a id="entry-explore-link" class="entry-link" href="./explore/atlas-explore.html" title="从母港驾驶星舰出发">深空启航</a>
         <button type="button" id="map-scales" data-action="toggle-scales" aria-expanded="false">尺度</button>
+        <button type="button" id="atlas-warp-btn" class="warp-trigger-btn" data-action="toggle-warp-menu" aria-expanded="false" aria-controls="atlas-warp-popover" aria-keyshortcuts="G" title="系内与系外跃迁 (G)" hidden>跃迁</button>
         <button type="button" id="voyage-open" title="搜索天体、自动巡游、摄影 (M)" aria-haspopup="dialog">星图</button>
         <button type="button" id="atlas-menu-btn" popovertarget="atlas-menu">更多</button>
         <button class="icon-btn hud-hide-btn" id="hud-hide-btn" type="button" data-action="toggle-hud" aria-pressed="false" aria-label="隐藏界面 (U)" title="隐藏界面 (U)">隐藏</button>
@@ -714,7 +714,11 @@
     </div>
   </main>
   <dialog id="atlas-voyage" aria-labelledby="voyage-heading">
-    <header><h2 id="voyage-heading">星图导航</h2><button type="button" id="voyage-close" aria-label="关闭导航">×</button></header>
+    <header>
+      <h2 id="voyage-heading">星图导航</h2>
+      <button type="button" id="voyage-warp" data-action="toggle-warp-menu" aria-controls="atlas-warp-popover" hidden>跃迁导航</button>
+      <button type="button" id="voyage-close" aria-label="关闭导航">×</button>
+    </header>
     <div id="voyage-browser">
       <input type="search" id="voyage-query" autocomplete="off" spellcheck="false" placeholder="搜索地球、TRAPPIST-1e、星系或自定义名" aria-label="搜索天体和尺度">
       <div class="voyage-actions">

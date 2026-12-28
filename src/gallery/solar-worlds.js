@@ -553,29 +553,44 @@ export const SHOWCASE_WORLDS = [
     title: '木卫一 · Io（佩莱硫磺火山与暗瓣喷口）',
     systemId: 'sol',
     system: '太阳系 · Sol',
-    desc: '直接复用主图谱木卫一自然地貌着色器（ioNaturalSurface），呈现佩莱环状硫磺沉降带、皮兰暗熔岩瓣与炽热火山口。',
+    desc: '转动木卫一，寻找佩莱的红色沉积环和皮兰的暗色熔岩。火山位置参考观测资料，霜层、熔岩与热光由程序模拟。',
     traits: ['太阳系卫星', '活跃硫磺火山', '真实地标坐标'],
     load: async (THREE, radius) => {
-      const { createPhotorealSolidWorld } = await import('../scene/photoreal-solid-worlds.js');
-      const sunDir = new THREE.Vector3(-0.68, 0.48, 0.55).normalize();
-      const mesh = createPhotorealSolidWorld(THREE, radius, {
-        name: 'gallery-io-sulfur-volcanic',
-        archetype: 'io-sulfur-volcanic',
-        seed: 0x10B0A441,
-        lightVec: sunDir,
-        airless: true,
-        attachAtmosphere: false,
-        width: 768,
-        height: 384,
-        physics: { atmoPressure: 0.0001, volcanism: 0.92, starSpectralClass: 'G' },
-        heightScale: 0.0042,
-        microDensity: 0.22,
-        lavaGlow: 0.72,
-        palette: {
-          highlandA: '#e2c77b', highlandB: '#bc7932', transitionCol: '#765d38',
-          darkA: '#2a2119', darkB: '#4a321e', excavCol: '#f1e6b7', lavaCol: '#ff8d25',
-        },
+      const { ioNaturalSurface } = await import('../scene/io-natural-surface.js');
+      const sunUniform = { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() };
+      const mat = new THREE.ShaderMaterial({
+        uniforms: { uLight: sunUniform },
+        vertexShader: /* glsl */ `
+          varying vec3 vDir, vNormal;
+          void main() {
+            vDir = normalize(position);
+            vNormal = normalize(mat3(modelMatrix) * normal);
+            gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0);
+          }`,
+        fragmentShader: /* glsl */ `
+          uniform vec3 uLight;
+          varying vec3 vDir, vNormal;
+          ${SIMPLE_NOISE3_GLSL}
+          ${RELIEF_NORMAL_GLSL}
+          ${ioNaturalSurface}
+          void main() {
+            vec3 p = normalize(vDir);
+            vec3 N = normalize(vNormal);
+            vec3 L = normalize(uLight);
+            vec3 albedo;
+            float height, lava;
+            ioSurface(p, albedo, height, lava);
+            vec3 n = reliefNormal(N, height, 0.022);
+            float ndl = max(0.0, dot(n, L));
+            float day = smoothstep(-0.08, 0.18, dot(N, L));
+            vec3 col = albedo * (0.025 + 1.24 * ndl * day) + vec3(2.4, 0.65, 0.12) * lava * 1.4;
+            gl_FragColor = vec4(col, 1.0);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }`,
       });
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 112, 80), mat);
+      mesh.userData.galleryOrbitRadius = radius;
       mesh.rotation.y = 2.4;
       return mesh;
     },
@@ -585,30 +600,49 @@ export const SHOWCASE_WORLDS = [
     title: '木卫二 · Europa（赤褐冰脊与交叉断层弧）',
     systemId: 'sol',
     system: '太阳系 · Sol',
-    desc: '直接复用主图谱木卫二冰壳地貌着色器（europaSurface），呈现交错的双脊冰断层弧、混沌地形与水冰晶面光泽。',
+    desc: '放大赤褐色裂纹，观察交错的双脊与破碎冰原。冰面纹理与光泽依据观测特征模拟。',
     traits: ['太阳系卫星', '冰脊断层弧', '地下海洋冰壳'],
     load: async (THREE, radius) => {
-      const { createPhotorealSolidWorld } = await import('../scene/photoreal-solid-worlds.js');
-      const sunDir = new THREE.Vector3(-0.68, 0.48, 0.55).normalize();
-      return createPhotorealSolidWorld(THREE, radius, {
-        name: 'gallery-europa-cryo-tholin',
-        archetype: 'cryo-tholin',
-        subType: 'europa-chaos',
-        seed: 0xE110BA42,
-        lightVec: sunDir,
-        airless: true,
-        attachAtmosphere: false,
-        width: 768,
-        height: 384,
-        physics: { atmoPressure: 0.0001, volcanism: 0.02, starSpectralClass: 'G' },
-        heightScale: 0.0038,
-        microDensity: 0.34,
-        iceGlint: 0.08,
-        palette: {
-          highlandA: '#d7e8ef', highlandB: '#9ab4bf', transitionCol: '#627b87',
-          darkA: '#6a3c36', darkB: '#3e2d32', excavCol: '#edf8ff', atmoCol: '#a7d8ec',
-        },
+      const { europaSurface } = await import('../scene/planet-surfaces.js');
+      const sunUniform = { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() };
+      const mat = new THREE.ShaderMaterial({
+        uniforms: { uLight: sunUniform },
+        vertexShader: /* glsl */ `
+          varying vec3 vDir, vNormal, vWorldPos;
+          void main() {
+            vDir = normalize(position);
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorldPos = wp.xyz;
+            vNormal = normalize(mat3(modelMatrix) * normal);
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }`,
+        fragmentShader: /* glsl */ `
+          uniform vec3 uLight;
+          varying vec3 vDir, vNormal, vWorldPos;
+          ${SIMPLE_NOISE3_GLSL}
+          ${RELIEF_NORMAL_GLSL}
+          ${europaSurface}
+          void main() {
+            vec3 p = normalize(vDir);
+            vec3 N = normalize(vNormal);
+            vec3 L = normalize(uLight);
+            vec3 V = normalize(cameraPosition - vWorldPos);
+            vec3 albedo;
+            float relief;
+            europaSurface(p, albedo, relief);
+            vec3 n = reliefNormal(N, relief, 0.022);
+            float ndl = max(0.0, dot(n, L));
+            float day = smoothstep(-0.08, 0.20, dot(N, L));
+            float spec = pow(max(0.0, dot(n, normalize(L + V))), 36.0) * 0.18 * day;
+            vec3 col = albedo * (0.03 + 1.20 * ndl * day) + vec3(0.86, 0.94, 1.0) * spec;
+            gl_FragColor = vec4(col, 1.0);
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+          }`,
       });
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 112, 80), mat);
+      mesh.userData.galleryOrbitRadius = radius;
+      return mesh;
     },
   },
   {
@@ -751,7 +785,7 @@ export const SHOWCASE_WORLDS = [
     title: '阿拉基斯 · Arrakis 带环沙丘星',
     systemId: 'featured-worlds',
     system: '明星系外世界',
-    desc: '复用探索版沙丘荒漠主角星（createOuterMaterial + 2048 级双向本影尘环 + 暖橙大气），呈现赭红沙海、大裂谷与赤铁岩尘环。',
+    desc: '转动视角，从尘环上方俯瞰赭红沙海和峡谷。地形、暖色大气与环影均为科幻演绎。',
     traits: ['系外王牌', '大峡谷沙海', '2048 级双向影尘环'],
     featured: true,
     load: async (THREE, radius) => {
@@ -761,6 +795,8 @@ export const SHOWCASE_WORLDS = [
         import('../scene/solar-upgrades.js'),
       ]);
       const group = new THREE.Group();
+      // The dust rings affect framing, but zoom stops at the solid surface.
+      group.userData.galleryOrbitRadius = radius;
       const eq = new THREE.Group();
       eq.rotation.set(0.32, 0.16, -0.24);
       group.add(eq);

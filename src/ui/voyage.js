@@ -115,6 +115,11 @@ export function installVoyage({ state, scene, galaxy, ledger, navigate, resetInp
   function open() {
     if (dialog.open) return;
     resetInput();
+    if (state.warpMenuOpen) {
+      state.warpMenuOpen = false;
+      refresh();
+    }
+    byId('voyage-warp').hidden = byId('atlas-warp-btn').hidden;
     query.value = '';
     shelf = 'home';
     results();
@@ -133,6 +138,7 @@ export function installVoyage({ state, scene, galaxy, ledger, navigate, resetInp
     if (event.target.closest('button,a') && menu.matches(':popover-open')) menu.hidePopover();
   });
   byId('voyage-close').onclick = () => dialog.close();
+  byId('voyage-warp').onclick = () => dialog.close();
   byId('voyage-back').onclick = () => { resetPhoto(); results(); };
   query.oninput = results;
   dialog.addEventListener('keydown', e => {

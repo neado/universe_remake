@@ -6,31 +6,41 @@ export function installHudPreference({isHidden, setHidden, host = document.body}
   try { if (localStorage.getItem(key) === 'full') mode = 'full'; } catch {}
   const style = document.createElement('style');
   style.textContent = `
+    /* The four entry points share this HUD, including both offline builds. */
+    :root {
+      --core-ink:#edf3f3; --core-muted:#acbec9; --core-gold:#dcc398; --core-ice:#8fe8ed;
+      --core-panel:rgba(9,20,33,.93); --core-line:rgba(191,216,225,.23);
+      --core-edge:rgba(220,195,152,.5); --core-pearl:#f1eee4; --core-on-pearl:#132636;
+      --core-glass:linear-gradient(116deg,rgba(24,40,54,.94),rgba(7,17,29,.88) 78%);
+      --core-shell:linear-gradient(148deg,#fffdf4,var(--core-pearl) 50%,#c4d3d8);
+      --core-rim:inset 0 0 0 1px var(--core-line),inset 0 1px #fff3,0 5px 16px #03091140;
+    }
     #hud-preference {
       position:fixed; z-index:130; top:var(--hud-top,max(12px,env(safe-area-inset-top)));
       right:var(--hud-right,max(12px,env(safe-area-inset-right)));
       bottom:var(--hud-bottom,auto); left:var(--hud-left,auto);
-      color:#f5f9ff; font:550 14px/1.45 system-ui,"Microsoft YaHei",sans-serif;
+      color:var(--core-ink); font:550 14px/1.45 system-ui,"Microsoft YaHei",sans-serif;
       -webkit-tap-highlight-color:transparent; pointer-events:auto;
     }
     #hud-preference button { cursor:pointer; font:inherit; color:inherit; box-sizing:border-box;
       border:0; padding:0; margin:0; min-height:44px; touch-action:manipulation; text-align:left; }
     #hud-preference :focus-visible { outline:3px solid #85e9ff; outline-offset:2px; }
     #hud-preference #hud-switch { width:44px; height:44px; display:grid; place-items:center;
-      border-radius:50%; background:#0a2035b5; backdrop-filter:blur(18px); box-shadow:inset 0 0 0 1px #e7f6ff40;
+      border-radius:5px 13px; background:var(--core-glass); backdrop-filter:blur(18px); box-shadow:var(--core-rim);
       transition:opacity .18s,background .18s; }
     #hud-switch svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; }
     html[data-hud-quiet=true] #hud-preference:not(:hover,:focus-within) #hud-switch { opacity:.46; }
-    #hud-preference #hud-switch:hover,#hud-preference #hud-switch[aria-expanded=true] {background:#193952ed; color:#a1faec}
+    #hud-switch circle { fill:var(--core-ice); stroke:none; }
+    #hud-preference #hud-switch:hover,#hud-preference #hud-switch[aria-expanded=true] {background:#193344; color:var(--core-gold)}
     #hud-preference [hidden] { display:none!important; }
     #hud-preference #hud-options { position:fixed; width:min(225px,calc(100vw - 24px)); box-sizing:border-box;
-      overflow:auto; max-height:calc(100dvh - 24px); background:#0d2035f5; padding:8px; margin:0; border:1px solid #d5efff36;
-      border-radius:20px; box-shadow:0 14px 55px #0006; backdrop-filter:blur(24px); }
-    #hud-options strong { display:block; padding:7px 11px 5px; color:#a7bcd0; font-size:12px; }
-    #hud-options button { display:flex; align-items:center; width:100%; background:none; border-radius:12px; padding:0 12px; gap:8px; }
+      overflow:auto; max-height:calc(100dvh - 24px); background:var(--core-panel); padding:8px; margin:0; border:1px solid var(--core-line);
+      border-top-color:var(--core-edge); border-radius:5px 14px; box-shadow:0 14px 55px #0006; backdrop-filter:blur(24px); }
+    #hud-options strong { display:block; padding:7px 11px 5px; color:var(--core-gold); font-size:12px; letter-spacing:.12em; }
+    #hud-options button { display:flex; align-items:center; width:100%; background:none; border-radius:3px; padding:0 12px; gap:8px; }
     #hud-options button:hover { background:#ffffff10; }
-    #hud-options button[aria-pressed=true] { background:#63edda18; color:#9ef5e5; }
-    #hud-options button[aria-pressed=true]::after { content:'✓'; margin-left:auto; }
+    #hud-options button[aria-pressed=true] { background:#8fe8ed15; color:var(--core-ice); box-shadow:inset 2px 0 var(--core-ice); }
+    #hud-options button[aria-pressed=true]::after { content:''; margin-left:auto; width:6px; height:6px; transform:rotate(45deg); background:currentColor; }
     #hud-options kbd { margin-left:auto; font:12px system-ui; color:#bfd0e0; }
     @media(prefers-reduced-motion:reduce){#hud-preference #hud-switch{transition:none}}
   `;

@@ -159,6 +159,8 @@ import { steerWindRoute } from './scene/earth-wind-route.js';
 import { showHelm } from './ui/garden-helm.js';
 import { syncFlightConsole } from './ui/flight-console.js';
 import './ui/flight-console.css';
+import { installScreenPad } from './ui/screen-pad.js';
+import './ui/star-core.css';
 import { createFieldHUD } from './ui/field-hud.js';
 import { createEarthFreeFlight } from './scene/earth-free-flight.js';
 import { FLIGHT_SCENES } from './data/flight-scenes.js';
@@ -237,7 +239,7 @@ let encounters = null;
 let encounterModulePromise = null;
 const held = new Set();
 const fieldHUD = createFieldHUD(state,held,requestAppFrame);
-let atlasControls;
+let atlasControls, screenPad;
 let scene;
 let previousFrame = 0;
 let rafHandle = null;
@@ -567,7 +569,10 @@ function updateWarpBanner(wf) {
   if (appRoot) appRoot.classList.toggle('warp-cinema', active);
   if (!banner) return;
   if (!active) {
-    if (!banner.hidden) banner.hidden = true;
+    if (!banner.hidden) {
+      banner.hidden = true;
+      atlasControls?.wake();
+    }
     return;
   }
   const accent = wf.accentHex || '#78d8ff';
@@ -1252,7 +1257,7 @@ function releaseFlyby() {
 function moveFlyby(dt) {
   if (!flyby) return false;
   if (scene.data?.grandOrbit !== flyby.stage || state.view !== 'orbit' || reduceFlightMotion()
-    || state.warpMenuOpen || state.catalogOpen || state.player.camera !== 'third' ||
+    || screenPad?.keys.size || state.warpMenuOpen || state.catalogOpen || state.player.camera !== 'third' ||
     ['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ShiftLeft','ShiftRight'].some(k=>held.has(k))) {
     releaseFlyby();
     return false;
@@ -1332,7 +1337,7 @@ canvas.addEventListener('pointerdown',event=>{
 },{capture:true});
 canvas.addEventListener('wheel',releaseArrival,{capture:true,passive:true});
 window.addEventListener('keydown',e=>{
-  if (e.code==='Escape' && app.classList.contains('system-arriving')) {
+  if (e.code==='Escape' && !state.warpMenuOpen && !voyage.modal && app.classList.contains('system-arriving')) {
     releaseArrival();
     e.stopImmediatePropagation();
     e.preventDefault();
@@ -1440,6 +1445,16 @@ function syncObservation() {
   }
   state.observation = state.voyage?.camera ?? observations.get(key);
   state.observationFocused = Boolean(target);
+}
+
+function turnObservation(dx, dy) {
+  const observation = state.observation;
+  const orbit = state.view === 'solar' && state.observationFocused
+    && (!Number.isFinite(observation.yaw) || !Number.isFinite(observation.pitch)) ? scene.orbitAngles() : null;
+  const fallbackYaw = orbit?.yaw ?? (state.view === 'galaxy' ? 0.68 : 0.62);
+  const fallbackPitch = orbit?.pitch ?? (state.view === 'galaxy' ? 1.02 : 0.47);
+  observation.yaw = (Number.isFinite(observation.yaw) ? observation.yaw : fallbackYaw) - dx * 0.003;
+  observation.pitch = clamp((Number.isFinite(observation.pitch) ? observation.pitch : fallbackPitch) + dy * 0.0025, -1.35, 1.4);
 }
 
 function zoomObservationBy(logDelta, clientX, clientY) {
@@ -4481,6 +4496,7 @@ function soundFootwork(m,p,dt) {
 }
 
 function runGround() {
+  const keys = fieldHUD.keys(screenPad?.keys);
   const p = state.player, m = state.motion;
   const movementFuture = scene?.getFutureGroundInfo?.();
   const assets = movementFuture?.crew;
@@ -4494,7 +4510,7 @@ function runGround() {
     assets.cityWarningShown=true;
     toast('庭院建筑载入失败，仍可在户外活动', 'warning');
   }
-  const manual = fieldHUD.moving || ['KeyW','KeyS','KeyD','KeyA','Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k => held.has(k));
+  const manual = fieldHUD.moving || screenPad?.keys.size || ['KeyW','KeyS','KeyD','KeyA','Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(k => held.has(k));
   if (state.portrait && (manual || state.motion.airborne || state.motion.speed > .25)) followLiveMotion();
   if (state.portrait) return;
   const dt = state.surfaceDelta;
@@ -4516,7 +4532,7 @@ function runGround() {
   const arena = !c && !state.futureBaseInterior && movementFuture?.training;
   if (!arena && m.outdoor) resetSport(m);
   m.outdoor = arena || null;
-  advanceMotion(p, m, fieldHUD.keys(), dt, state.surfaceTarget.gravityG, state.survey.companion,
+  advanceMotion(p, m, keys, dt, state.surfaceTarget.gravityG, state.survey.companion,
     movementGround, c?.pads ?? (arena ? state.survey.windmill?.supports : null) ?? [], guided, c?.step, surfaceObstacles, state.surfaceTarget, state.futureBaseInterior);
   if (!c && movementFuture) {
     const attempted = Math.hypot(p.x - x, p.z - z);
@@ -4584,11 +4600,19 @@ function runGround() {
 
 function updatePlayer(dt) {
   if (state.paused) return;
+  const pad = screenPad?.keys;
+  const keys = pad?.size ? new Set([...held, ...pad]) : held;
+  if (pad?.size && screenPad.mode === 'chart') {
+    const axis = (a,b) => Number(pad.has(a)) - Number(pad.has(b));
+    const dx = axis('KeyD','KeyA'), dy = axis('ArrowDown','ArrowUp');
+    if (dx || dy) turnObservation(dx * dt * 365, dy * dt * 365);
+    zoomObservationBy(axis('KeyW','KeyS') * dt * 1.4, innerWidth / 2, innerHeight / 2);
+  }
   if (state.view === 'surface') {
     if (state.approach) {
       const route = state.approach;
       if (route.manual) {
-        stepEarthHelm(route,state.player,dt,fieldHUD.keys(),state.ground,state.shipVariant);
+        stepEarthHelm(route,state.player,dt,fieldHUD.keys(screenPad?.keys),state.ground,state.shipVariant);
         // Touchdown leaves the pilot in the seat. X or the landing control
         // is the deliberate action that opens the hatch and returns to foot.
         route.manual.contact = earthHelmStatus(route).contact;
@@ -4598,9 +4622,9 @@ function updatePlayer(dt) {
       const now = performance.now();
       const elapsed = (now - (route.last ?? now)) / 1000;
       route.last = now;
-      const throttle = Number(held.has('KeyW')) - Number(held.has('KeyS'));
+      const throttle = Number(keys.has('KeyW')) - Number(keys.has('KeyS'));
       state.player.throttle = clamp(state.player.throttle + throttle * dt * 45, 0, 100);
-      route.look += (Number(held.has('KeyA')) - Number(held.has('KeyD'))) * dt;
+      route.look += (Number(keys.has('KeyA')) - Number(keys.has('KeyD'))) * dt;
       advanceApproach(route, elapsed, .6 + state.player.throttle / 100);
       state.player.altitude = route.level;
       if (route.level >= ORBIT_LEVEL && route.direction > 0 || route.level <= 0 && route.direction < 0) finishApproach();
@@ -4610,7 +4634,7 @@ function updatePlayer(dt) {
   } else if (state.view === 'orbit') {
     const stage=scene.data?.grandOrbit;
     if (stage?.transferBand) {
-      if (['KeyW','KeyS','KeyA','KeyD','Space','KeyZ','ArrowUp','ArrowDown','KeyE'].some(k=>held.has(k))) {
+      if (['KeyW','KeyS','KeyA','KeyD','Space','KeyZ','ArrowUp','ArrowDown','KeyE'].some(k=>keys.has(k))) {
         stage.transferBand=null;
         stage.band=nearestBand(stage,state.player);
         syncOrbitTools();
@@ -4620,23 +4644,23 @@ function updatePlayer(dt) {
       }
     }
     const shipTuning = shipProfile(state.shipVariant);
-    const throttle = (held.has('KeyW') ? 1 : 0) - (held.has('KeyS') ? 1 : 0);
-    const boosting = held.has('ShiftLeft') || held.has('ShiftRight');
+    const throttle = (keys.has('KeyW') ? 1 : 0) - (keys.has('KeyS') ? 1 : 0);
+    const boosting = keys.has('ShiftLeft') || keys.has('ShiftRight');
     state.player.boosting = boosting;
     const engineMult = wonderExpedition.getShipUpgrades().effects.engineSpeedMult || 1;
     const maxSpeed = (boosting ? 245 : 180) * engineMult;
     state.player.throttle = clamp(state.player.throttle + throttle * dt * 40 + (boosting ? dt * 32 : 0), 0, 100);
     state.player.flightSpeed = clamp(state.player.flightSpeed + throttle * dt * 9 * shipTuning.speed
       + (boosting ? dt * 38 * shipTuning.speed : 0), -180 * shipTuning.speed, maxSpeed * shipTuning.speed);
-    const turnInput = (held.has('KeyA') ? 1 : 0) - (held.has('KeyD') ? 1 : 0);
-    const lateralInput = (held.has('KeyE') ? 1 : 0) - (held.has('KeyQ') ? 1 : 0);
-    const verticalInput = (held.has('Space') ? 1 : 0) - (held.has('KeyZ') ? 1 : 0);
+    const turnInput = (keys.has('KeyA') ? 1 : 0) - (keys.has('KeyD') ? 1 : 0);
+    const lateralInput = (keys.has('KeyE') ? 1 : 0) - (keys.has('KeyQ') ? 1 : 0);
+    const verticalInput = (keys.has('Space') ? 1 : 0) - (keys.has('KeyZ') ? 1 : 0);
     state.player.yaw+=turnInput*dt*1.24*shipTuning.turn;
     const lateral=lateralInput*(boosting?45:16)*dt*shipTuning.strafe;
     const vertical=verticalInput*(boosting?36:13)*dt*shipTuning.climb;
     state.player.bank = clamp((state.player.bank ?? 0) * (1 - Math.min(1, dt * 6)) + turnInput * dt * 2.2, -0.42, 0.42);
-    if (held.has('ArrowUp')) state.player.pitch = clamp(state.player.pitch + dt * 0.45, -1, 1);
-    if (held.has('ArrowDown')) state.player.pitch = clamp(state.player.pitch - dt * 0.45, -1, 1);
+    if (keys.has('ArrowUp')) state.player.pitch = clamp(state.player.pitch + dt * 0.45, -1, 1);
+    if (keys.has('ArrowDown')) state.player.pitch = clamp(state.player.pitch - dt * 0.45, -1, 1);
     if (stage?.scale.flightWorld && !state.atlasWarpFrame?.active && !state.flybyPose) {
       moveFlightOrbit(stage,state.player,state.player.flightSpeed*dt,
         lateral,vertical);
@@ -4797,12 +4821,13 @@ function updateTransitFocus(sceneCanvas, transition, dt) {
 const flightTiming=createFlightTiming();
 function frame(now) {
   rafHandle = null;
+  screenPad?.sync();
   if (activeAtlas6()) return;
   // Some embedded WebViews continue issuing rAF to background surfaces.
   // visibilitychange restarts the loop and resets both flight clocks.
   if (document.hidden && state.view==='surface') return;
   if (lightChase.active) {
-    lightChase.frame(now);
+    lightChase.frame(now, screenPad?.keys);
     if (!bootSplashDismissed) {
       bootSplashDismissed = true;
       byId('boot-splash')?.classList.add('ready');
@@ -4967,7 +4992,7 @@ function frame(now) {
     byId('objective').textContent = state.message;
   } finally {
     if (!frameFault && !state.paused && (state.view !== 'galaxy' || state.scaleId !== 5 || cameraSettling || transitFocusBlur > 0
-      || state.voyage || state.cruiserTour || state.freeFlight || atlasWarpDrive.isActive() || wonderScan.active || wonderTour.active || Boolean(pendingPostcardCapture) || state.gravityEnabled || held.size > 0 || state.reloading > 0)) requestAppFrame();
+      || state.voyage || state.cruiserTour || state.freeFlight || atlasWarpDrive.isActive() || wonderScan.active || wonderTour.active || Boolean(pendingPostcardCapture) || state.gravityEnabled || held.size > 0 || screenPad?.keys.size || state.reloading > 0)) requestAppFrame();
     else if (!frameFault && animateGalaxy && !galaxyMotionTimer) {
       galaxyMotionTimer = window.setTimeout(() => {
         galaxyMotionTimer = 0;
@@ -5318,7 +5343,7 @@ document.addEventListener('keydown', event => {
 });
 document.addEventListener('keyup', event => {
   held.delete(event.code);
-  if (state.freeFlight) scene.freeFlight.setKey(event.code, false);
+  if (state.freeFlight && !screenPad?.keys.has(event.code)) scene.freeFlight.setKey(event.code, false);
   requestAppFrame();
 });
 window.addEventListener('blur', () => { held.clear(); scene.freeFlight?.clearInputs?.(); cancelMove(state.motion); pointer = null; touchPointers.clear(); firingPointer = false; if (state.aiming) { state.aiming = false; updateInterface(); } requestAppFrame(); });
@@ -5587,13 +5612,7 @@ canvas.addEventListener('pointermove', event => {
       requestAppFrame();
       return;
     }
-    const observation = state.observation;
-    const orbit = state.view === 'solar' && state.observationFocused
-      && (!Number.isFinite(observation.yaw) || !Number.isFinite(observation.pitch)) ? scene.orbitAngles() : null;
-    const fallbackYaw = orbit?.yaw ?? (state.view === 'galaxy' ? 0.68 : 0.62);
-    const fallbackPitch = orbit?.pitch ?? (state.view === 'galaxy' ? 1.02 : 0.47);
-    observation.yaw = (Number.isFinite(observation.yaw) ? observation.yaw : fallbackYaw) - dx * 0.003;
-    observation.pitch = clamp((Number.isFinite(observation.pitch) ? observation.pitch : fallbackPitch) + dy * 0.0025, -1.35, 1.4);
+    turnObservation(dx, dy);
   } else {
     const sens = state.sensitivity ?? 1.0;
     if (state.portrait || state.approach) {
@@ -5829,6 +5848,30 @@ byId('habitat-scenes').addEventListener('click', event => {
 });
 atlasControls=installAtlasControls({state,chase:lightChase,refresh:updateInterface,changeCamera:toggleCamera,
   inspect:togglePortrait,redraw:requestAppFrame, ground:()=>scene.getFutureGroundInfo(), notify:toast});
+screenPad = installScreenPad({
+  redraw: requestAppFrame,
+  getMode() {
+    if (activeAtlas6() || pointerLocked || byId('atlas-menu').matches(':popover-open') ||
+        byId('camera-choices').matches(':popover-open')) return '';
+    if (lightChase.active) return lightChase.padMode;
+    if (state.paused || state.hudHidden || state.warpMenuOpen || state.catalogOpen || state.archiveOpen ||
+        state.helpOpen || state.scalesOpen || state.wonderChoiceOpen || state.wonderCodexOpen ||
+        state.voyage || voyage.modal || atlasWarpDrive.isActive() || wonderTour.active ||
+        scene.transfer || app.dataset.fieldSheet || app.classList.contains('nav-open') ||
+        !byId('wonder-postcard-overlay').hidden) return '';
+    if (state.view === 'surface') return state.approach ? (state.approach.manual ? 'orbit' : '') : 'walk';
+    if (state.view === 'orbit') return 'orbit';
+    if (state.freeFlight) return 'pilot';
+    if (scene.data?.arrival) return scene.data.arrival.pilot.ready ? 'pilot' : '';
+    return state.view === 'galaxy' || state.view === 'solar' ? 'chart' : '';
+  },
+  change(mode, code, down) {
+    if (mode === 'wild' && down && code === 'KeyS') lightChase.brake();
+    if (mode !== 'pilot') return;
+    if (down && !state.freeFlight) takeArrivalHelm();
+    if (state.freeFlight) scene.freeFlight.setKey(code, down || held.has(code));
+  },
+});
 const returnView = decodeAtlasReturn(new URLSearchParams(location.hash.slice(1)).get('atlas'));
 if (flightPreset) launchFlightScene(flightPreset);
 else if (returnView) {

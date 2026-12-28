@@ -50,7 +50,7 @@ body:has(#app.hud-hidden,#light-chase.clean:not([hidden])) #hud-preference:not(:
 #app #world-nav :is(button,a,select):focus-visible,#atlas-voyage :focus-visible,#camera-choices :focus-visible {
   outline:2px solid #aff6ec; outline-offset:1px;
 }
-#app:not(.surface-mode,.chasing,.hud-hidden,.clean-view,.warp-cinema,.orbit-film) #world-nav {
+#app:not(.surface-mode,.chasing,.hud-hidden,.clean-view,.warp-cinema) #world-nav {
   position:absolute; inset:var(--hud-top) calc(var(--hud-right) + 52px) auto var(--atlas-left);
   display:flex; align-items:center; justify-content:space-between; gap:8px;
   width:auto; min-height:44px; height:44px; max-width:none; padding:0; border:none;
@@ -66,6 +66,14 @@ body:has(#app.hud-hidden,#light-chase.clean:not([hidden])) #hud-preference:not(:
 #app:not(.surface-mode) #world-nav #map-scenes { padding:0 16px; gap:8px; flex:none; cursor:pointer; }
 #app:not(.surface-mode,.nav-open) #world-nav #map-options { display:none!important; }
 #app:not(.surface-mode) #world-nav .voyage-tools {margin-left:auto}
+/* Keep just the next jump available while the camera flies past the destination. */
+#app:is(.system-arriving,.arrival-piloting,.orbit-film):not(.chasing,.hud-hidden,.clean-view,.warp-cinema,.surface-mode) #world-nav {
+  display:flex!important; justify-content:flex-end;
+}
+#app:is(.system-arriving,.arrival-piloting,.orbit-film) #world-nav > :not(.voyage-tools),
+#app:is(.system-arriving,.arrival-piloting,.orbit-film) #world-nav .voyage-tools > :not(#atlas-warp-btn) {
+  display:none!important;
+}
 #app:not(.surface-mode) #world-nav .voyage-tools :is(button,a):not([hidden],#hud-hide-btn),
 #app:not(.surface-mode) #world-nav #map-options :is(button,select):not([hidden],#scale-drawer-btn) {
   display:inline-flex; align-items:center; justify-content:center; min-height:44px; height:auto;
@@ -74,6 +82,10 @@ body:has(#app.hud-hidden,#light-chase.clean:not([hidden])) #hud-preference:not(:
 }
 #app:not(.surface-mode) #world-nav #map-options option {background:#10283e;color:white}
 #app:not(.surface-mode) #world-nav .voyage-tools #voyage-open { color:#a7fff0; }
+#atlas-voyage #voyage-warp { margin-left:auto; min-height:44px; color:#a7fff0; }
+#atlas-voyage:has(#voyage-browser[hidden]) #voyage-warp { display:none; }
+/* Orbit observation prompts share the screen with the destination list. */
+#atlas-warp-popover { z-index:56; }
 #app:not(.surface-mode) #world-nav .voyage-tools :is(button,a):hover,
 #app:not(.surface-mode) #world-nav #map-options :is(button,select):hover,
 #app:not(.surface-mode) #world-nav :is(button[aria-expanded=true],button[aria-pressed=true]):not([hidden]) {background-color:#abf6e921!important;color:#bffdf0!important}
@@ -155,6 +167,9 @@ body:has(#app.hud-hidden,#light-chase.clean:not([hidden])) #hud-preference:not(:
 :root[data-hud-quiet=true] #app.approaching:not(.earth-manual-flight) #route-commands:not(:focus-within,:hover) { opacity:.18; }
 :root[data-hud-quiet=true] #app.approaching #route-console {opacity:.72}
 :root[data-hud-quiet=true] #app.flight-mode:not(.nav-open) #world-nav:not(:hover,:focus-within) {opacity:.38}
+:root[data-hud-quiet=true] #app:not(.hud-hidden,.clean-view,.chasing,.warp-cinema,.nav-open,.surface-mode) #world-nav:has(#atlas-warp-btn:not([hidden])):not(:hover,:focus-within) {
+  opacity:.5; visibility:visible;
+}
 :root[data-hud-quiet=true] #app:not(.hud-hidden) #field-stick:not(.engaged) {opacity:.62}
 
 /* Keep the ground camera and role entry discoverable. The quiet HUD has no
@@ -175,7 +190,7 @@ body:has(#app.hud-hidden,#light-chase.clean:not([hidden])) #hud-preference:not(:
   #atlas-voyage nav button {font-size:13px;padding:5px 8px}
   #app.surface-mode #field-head #field-nav {padding-inline:11px;gap:4px}
 }
-@media(max-width:355px) {
+@media(max-width:390px) {
   #app:not(.surface-mode) #world-nav #map-scenes svg,#app.surface-mode #field-nav .field-chevron {display:none}
   #app:not(.surface-mode) #world-nav .voyage-tools :is(button,a):not([hidden],#hud-hide-btn) {padding-inline:7px}
 }

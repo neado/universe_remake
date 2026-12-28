@@ -2,7 +2,9 @@ import { SITES } from '../light-chase.js';
 import './light-chase.css';
 
 const marks = {
-  emblem: '<path d="M2 21 12 2l10 19-10-5Z" stroke-width="1.65"/><path d="m7 18 5-9 3 6M1 14l22-6"/>',
+  emblem: '<g stroke-width=".85">' + [0,120,240].map(angle =>
+    `<path transform="rotate(${angle} 12 12)" d="M9 8 12 1l3 7-3-2Z M6 8Q5 4 9 3 M15 3q4 1 3 5"/>`
+  ).join('') + '</g><circle cx="12" cy="12" r="4.5" stroke-width=".7"/><path d="m12 8 2.5 4-2.5 4-2.5-4Z" fill="var(--core-ice)" stroke="none"/>',
   sound: '<path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/>',
   mute: '<path d="M3 10v4m4-6v8m5-6v4m5-6v8m4-6v4M3 3l18 18"/>',
   hide: '<path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="2"/>',

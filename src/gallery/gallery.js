@@ -572,6 +572,11 @@ function ensureViewer() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
   dom.stageCanvasWrap.appendChild(renderer.domElement);
+  // OrbitControls owns this canvas. A native fling can otherwise consume the
+  // very next tap on Reset or Close even after the pointer has been released.
+  renderer.domElement.addEventListener('touchstart', e => {
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -674,6 +679,7 @@ function ensureViewer() {
     const w = dom.stageCanvasWrap.clientWidth || window.innerWidth;
     const h = dom.stageCanvasWrap.clientHeight || window.innerHeight;
     camera.aspect = w / h;
+    viewer?.resizeOrbit?.();
     if (viewer?.observerView) camera.fov = observerFov(viewer.observerView, camera.aspect);
     if (viewer?.observerView?.zoomForAspect) camera.zoom = viewer.observerView.zoomForAspect(camera.aspect);
     camera.updateProjectionMatrix();
@@ -1390,6 +1396,12 @@ function applyWireframe(enabled) {
 }
 
 function clearHolder(v) {
+  if (v.resizeOrbit) {
+    v.resizeOrbit = null;
+    v.controls.minDistance = 0;
+    v.controls.maxDistance = Infinity;
+    v.controls.enablePan = true;
+  }
   v.removeSiteControls?.();
   v.removeSiteControls = null;
   restoreProjection(v);
@@ -1433,6 +1445,26 @@ function clearOrbitDrift(controls) {
   controls.update();
   controls.enableDamping = enableDamping;
   controls.autoRotate = autoRotate;
+}
+
+// Keep the orbit centred during a two-finger dolly. The frame may include
+// rings, so the nearest safe distance must come from the body itself.
+function installGlobeOrbit(v, globe, box, fit) {
+  const radius = globe.userData.galleryOrbitRadius;
+  if (!(radius > 0)) return;
+  const { controls, camera, defaultCamPos, defaultTarget } = v;
+  controls.enablePan = false;
+  controls.minDistance = radius * 1.05;
+  controls.maxDistance = fit.distance * 3;
+  const direction = fit.position.clone().sub(fit.target).normalize();
+  v.resizeOrbit = () => {
+    const next = computeFrustumFitCamera(box, camera.aspect, camera.fov, direction, 1.15, { spherical: true });
+    const scale = next.distance / defaultCamPos.distanceTo(defaultTarget);
+    camera.position.sub(controls.target).multiplyScalar(scale).add(controls.target);
+    defaultCamPos.copy(next.position);
+    controls.maxDistance = next.distance * 3;
+    controls.update();
+  };
 }
 
 function installSiteControls(v, globe) {
@@ -1487,7 +1519,7 @@ function installSiteControls(v, globe) {
 
 function resetCamera(site = 0) {
   if (!viewer) return;
-  if (viewer.observerView) clearOrbitDrift(viewer.controls);
+  clearOrbitDrift(viewer.controls);
   if (viewer.observerView?.focus) {
     viewer.controls.autoRotate = false;
     dom.ctrlAutoRotate.classList.remove('is-active');
@@ -1705,6 +1737,7 @@ async function openObserverByIndex(index) {
     v.grid.position.y = box.min.y - 0.6;
     v.defaultTarget.copy(fit.target);
     v.defaultCamPos.copy(fit.position);
+    installGlobeOrbit(v, globe, box, fit);
     resetCamera();
     applyWireframe(state.wireframe);
     applyLightPreset(v.observerView ? 'museum' : state.lightPreset);
@@ -2746,7 +2779,7 @@ window.__galleryCaptureObserver = async (observerId, width = 960, height = 600) 
   }
 
   const { fit } = fitObserver(v, globe, obs);
-  if (globe.userData.galleryView) clearOrbitDrift(v.controls);
+  clearOrbitDrift(v.controls);
   v.controls.target.copy(fit.target);
   v.camera.position.copy(fit.position);
   v.controls.update();

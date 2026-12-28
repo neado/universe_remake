@@ -2,6 +2,14 @@
 
 新会话读取 [执行约定](../AGENTS.md) 和 [当前状态索引](PROJECT_COMPLETION.md#当前状态索引)，按下表搜索所需符号，专项 Skill 把数值和细节放在 references。建筑设计的当前总览见 [ELYSANTHEM 水晶庭院建筑设计更新](FUTURE_COURTYARD_DESIGN.md)。本次会话的合并边界和日志遗留见 [会话交接记录](SESSION_HANDOFF_20261224.md)。
 
+### 2026-12-28 17:53 星核舱界面、星图跃迁与展厅三体交互
+
+- 旧入口把跃迁收进场景菜单，到达运镜又隐藏整条导航。星图和顶栏现在共用原有跃迁动作，到达时保留单个入口，弹层高于观测提示，退出键先关闭导航。实测银河系 → 太阳系 → 土星近轨 → 再次选目的地，见 `warp6/result.json`。
+- 四个入口都安装 `src/ui/hud-preference.js`，由它提供星核舱色板。主游戏的 `src/ui/star-core.css` 和三个子入口的样式表分别处理控制台和操作反馈。仅在主游戏添加「透明操作键」，偏好键为 `atlas.screenKeys.v1`。指针单独计数，与键盘输入合并，松开、取消、失焦、切场景及打开弹窗时释放。见 `pad6/results.json`、`other-ui/result.json` 和 `other-ui/resultexplore.json`。
+- 9a97a645 和 730bbed7 的通用地形弱化了木卫一的硫霜、火山口和欧罗巴的断层。展厅重接 `ioNaturalSurface` 和 `europaSurface`，地标与纹理为参考观测的程序模拟。阿拉基斯保留虚构沙海峡谷和尘环。三者按球体半径限制最近距离，按完整构图限制最远距离，横竖屏重算取景，清除拖动惯性并阻止画布甩动吞掉紧接的触控点击。
+- 复测时使用 `node tools/test-gallery-orbits.cjs <D盘独立输出目录>`，默认本地端口 4320，可通过 `GALLERY_PORT`、`PLAYWRIGHT_PATH` 指定服务和现有 Playwright。隔离 Edge 在渲染时读取实际相机，六组累计旋转绝对值 359.89°–359.93°，重置后最大漂移为 3.97 × 10⁻¹⁵，低于 10⁻⁵ 阈值。见 `orbitFinal/result.json` 和 54 张全视口截图。
+- 本地证据目录 `D:/SolarAtlasLogs/drift-traveller-01a2b1e6/gallery-three-20261228-1654/`。`实测截图.html` 汇总对比与原图。分块版、离线主程序及三个子入口均已本地构建。旧版跃迁光波恒亮断言已按 5c5694cf 的实际衰减曲线更新，见 `checks.json`、`warp-signatures2.log`。未做实体手机、整套发布门禁或线上部署。
+
 ### 2026-12-28 木卫一与冰壳天体复用回归
 
 木卫一展厅 `/gallery/#observer=sol-io` 已接入 `createPhotorealSolidWorld` 的 `io-sulfur-volcanic` 原型。固定种子为 `0x10B0A441`，使用 768 × 384 高度场，保留硫磺火山、暗熔岩和无大气设定，增加多层高度、火山地标、撞击细节和近景微地形。原入口和木卫一朝向继续保留。
@@ -222,7 +230,7 @@
 - 跃迁星尘曾从 620 条方柱改成 416 个光点。深空追尾镜头在星舰后方约 23 个场景单位，靠近船头的光点会提前消失。现由 `src/scene/warp-dust.js` 通过视线投影和到画面边缘的距离控制 448 个远景、320 个中景、96 个近景实例。三层共用一次绘制。系间两入口共用 `stellarDrive` 的突破和制动曲线，系内沿用各自的加速时序。粒子拖尾按解析快门时间计算。
 - `src/scene/ribbon-flow.js` 按 UV 采样三条实体环带的外缘，两股粒子随环面相向掠过，再沿舰尾方向释放。星图船尾为局部 −Z，深空 GLB 为 +Z。两套船体通过 `uRibbonPulse` 同步环面反光。深空船体修改环宽和厚度后重新采样。吸附、释放和以下航线光效均为游戏视觉模拟。
 - 原先不同航线共用径向粒子，仅略微混入目标色。`warp-signatures.js` 对应 12 个远征星图系统和 11 个深空星域。`warpSignature(id,true)` 优先取深空同名版本，`homeport-interior` 走母港配置。系间读取目的地，系内读取所在星系。每次启动重置上次的光带角度。`warp-currents.js` 按 13 种运动沿弯曲尾迹采样，色彩和节奏同步到环带。星图直接绘制到屏幕，低亮度尾迹做部分显示色彩转换，深空合成器保留线性空间。
-- `warp-exit-ring.js` 和 `warp-wave-sparks.js` 共享波前，沿高速末段的舰环光斑方位展开主波、回波和 512 颗碎光，系内强度为系间的 0.68。波面使用半屏高度为单位。脉冲星两极辉光曾在着色器剔除边界形成硬弧，现提前衰减。
+- `warp-exit-ring.js` 和 `warp-wave-sparks.js` 共享波前，沿高速末段的舰环光斑方位展开主波、回波和 512 颗碎光，系内、系间初始强度分别为 0.17 和 0.29，均乘以 `(1 - progress) ** 1.6` 衰减。波面使用半屏高度为单位。脉冲星两极辉光曾在着色器剔除边界形成硬弧，现提前衰减。
 - 验证目录 `D:/SolarAtlasLogs/warp-signatures-01a2892c-1220/`。隔离 Edge 的 `all-result.json` 与 `native-result.json` 覆盖星图 23 次系间、深空 11 次系间和各 1 次系内跃迁，比对三个绘制阶段的参数。最后仅调整脉冲星辉光边界，以 `polar-build.json` 和 `polar-result.json` 复测受影响的三个入口，`narrow-result.json` 覆盖窄屏切换、取消、再跳及清除。`polar-warp-signatures.log` 检查映射、连续切换、环带与波面联动，`warp-gallery.html` 含 68 张截图，`ATLAS-DRIFT-Warp-Signatures.mp4` 含 7 段无声实录。未做硬件帧率和全量发布验收。
 - 本地复测见 `D:/SolarAtlasLogs/warp-flux-01a2892c-1220/`。对照 `final-build.json` 与 `final-result.json` 的构建哈希。1440×840 隔离 Edge 四航线均检出星尘和环带绘制，系间另检出退出波粒子。高速各抽一帧，左右各 10% 画面内的星尘绘制增量均可测，深空按浮点帧缓冲读取。该读数在后处理之前，不用于推算最终亮度或帧率。`reel-result.json` 和同名截图覆盖 480×854 主图谱切换视角、中止及再跃迁。跃迁、恒星系、近飞与回声路线检查见 `final-*.log`。未做全量发布验收。
 - 原俯冲按弧长计时，直接加长曲线会改掉最初拉平的速度、桶滚和激波时点。`src/explore/ring-flyby.js` 从原 24 秒末端接续 32 秒，按环心重力转向、两侧交会、滨岸侧拍、升高俯瞰再掠过水幕，最后匹配赤道巡航的局部半径 1378.9、角速度 0.011 rad/s、52° 视角与相机偏移。原生交通按距离暂停，不能依靠随机交通在固定秒数相遇。沿用穿梭艇实例批次，增加按飞行时钟计算的 8 架次交会。滨岸区复用建筑与林带实例和水面避让，不改玩家档案和任务进度。

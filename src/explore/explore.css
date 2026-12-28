@@ -3452,3 +3452,372 @@ dialog.starmap-drawer #starmap-list { overscroll-behavior:contain; scrollbar-wid
 :root[data-hud] body :is(#btn-toggle-hud,#btn-show-hud) {display:none}
 body.hud-hidden #hud-preference:not(:hover,:focus-within) #hud-switch {opacity:.12}
 #bridge-settings-popover .btn-option {min-height:44px}
+body:has(#bridge-settings-popover:not([hidden]), #atlas-navigation-drawer:not([hidden])) #hud-preference {
+  visibility:hidden;
+}
+
+/* ELYSANTHEM bridge finish. Surface and color only, with the existing layout retained. */
+:root {
+  --bg: #050b13;
+  --surface: var(--core-panel, rgba(9, 20, 33, .93));
+  --surface-elevated: rgba(13, 28, 43, .97);
+  --surface-subtle: rgba(143, 232, 237, .055);
+  --surface-hover: rgba(143, 232, 237, .11);
+  --border: var(--core-line, rgba(191, 216, 225, .23));
+  --border-strong: var(--core-edge, rgba(220, 195, 152, .5));
+  --divider: rgba(191, 216, 225, .17);
+  --text: var(--core-ink, #edf3f3);
+  --muted: var(--core-muted, #acbec9);
+  --accent: var(--core-gold, #dcc398);
+  --accent-ink: var(--core-on-pearl, #132636);
+  --accent-azure: var(--core-ice, #8fe8ed);
+  --accent-warm: var(--core-gold, #dcc398);
+  --radius-bar: 8px;
+  --radius-panel: 7px;
+  --radius-control: 5px;
+  --radius-pill: 5px;
+  --shadow-glass: 0 14px 34px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(220, 195, 152, .09);
+}
+
+html, body { color: var(--core-ink, #edf3f3); }
+
+button {
+  color: var(--core-ink, #edf3f3);
+  border-color: var(--core-line, rgba(191, 216, 225, .23));
+  border-radius: 5px;
+  background-color: rgba(18, 37, 53, .56);
+  box-shadow: inset 0 1px 0 rgba(220, 195, 152, .055);
+}
+button:hover {
+  color: var(--core-ink, #edf3f3);
+  border-color: rgba(143, 232, 237, .42);
+  background-color: rgba(26, 57, 72, .72);
+  box-shadow: inset 0 1px 0 rgba(220, 195, 152, .08);
+}
+button:focus-visible,
+dialog.starmap-drawer :is(button, input):focus-visible,
+.space-marker:focus-visible {
+  outline: 2px solid var(--core-ice, #8fe8ed);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 1px rgba(8, 20, 32, .9);
+}
+
+.btn-subtle { background: transparent; border-color: transparent; box-shadow: none; }
+.btn-subtle:hover { background: rgba(143, 232, 237, .08); }
+.btn-ghost,
+.btn-option,
+.popover-grid > button,
+.encounter-choices button,
+.deep-panel-list button,
+.map-switch button,
+.ops-group button,
+.ring-rail-actions button,
+.close-inspect-box button,
+.colony-filter-pill {
+  background-color: rgba(18, 37, 53, .48);
+  border-color: var(--core-line, rgba(191, 216, 225, .23));
+  box-shadow: inset 0 1px 0 rgba(220, 195, 152, .045);
+}
+.btn-primary,
+.btn-warp,
+.btn-mini-gold,
+.btn-rail-exit {
+  color: var(--core-on-pearl, #132636);
+  background: var(--core-pearl, #f1eee4);
+  border: 1px solid rgba(241, 238, 228, .82);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .45);
+  font-weight: 650;
+}
+.btn-primary:hover,
+.btn-warp:hover,
+.btn-mini-gold:hover,
+.btn-rail-exit:hover {
+  color: var(--core-on-pearl, #132636);
+  background: #fffdf6;
+  border-color: #fffdf6;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .28);
+}
+.btn-phaser,
+.btn-repair,
+#btn-scan,
+#btn-approach,
+.btn-rail-photo,
+.btn-guide-mini {
+  color: var(--core-ice, #8fe8ed);
+  background: rgba(22, 86, 96, .22);
+  border-color: rgba(143, 232, 237, .34);
+}
+.btn-phaser:hover,
+.btn-repair:hover,
+#btn-scan:hover,
+#btn-approach:hover,
+.btn-rail-photo:hover,
+.btn-guide-mini:hover {
+  color: #c6f6f4;
+  background: rgba(25, 104, 113, .34);
+  border-color: rgba(143, 232, 237, .58);
+}
+.btn-shield-on,
+.btn-colony-on,
+.btn-deepspace-on,
+.btn-subtle.is-open,
+.btn-close-pill[aria-pressed="true"],
+.btn-rail-ctrl.is-active,
+.colony-filter-pill.is-active,
+.deep-panel-list button.is-active,
+.album-tab.is-active,
+.map-switch button[aria-pressed="true"],
+.starmap-tabs [aria-pressed="true"],
+.scale-switch button.is-active,
+.impulse-bar button.is-active,
+.time-bar button.is-active,
+.weapon-switch button.is-active {
+  color: var(--core-ice, #8fe8ed);
+  background: rgba(39, 132, 143, .19);
+  border-color: rgba(143, 232, 237, .48);
+  box-shadow: inset 0 0 0 1px rgba(143, 232, 237, .08);
+}
+.btn-rail-exit { color: var(--core-on-pearl, #132636); }
+
+.bridge-topbar,
+.bridge-controls,
+.orbital-hud-panel,
+.overview-mode-chip,
+.cinematic-dive-hud,
+.colony-panel,
+.deep-space-panel,
+.starmap-drawer,
+#atlas-navigation-drawer,
+.bridge-settings-popover,
+#ribbon-settings,
+.ribbon-settings-panel,
+.sightseeing-album-drawer,
+.warp-targets-popover,
+.close-inspect-box,
+.rail-guide-card,
+.auto-tour-hud,
+.homeport-arrival-hud,
+.scan-toast,
+.orbital-action-toast,
+.ring-rail-hud,
+#sky-pass,
+#sky-cue {
+  color: var(--core-ink, #edf3f3);
+  background-color: var(--core-panel, rgba(9, 20, 33, .93));
+  border-color: var(--core-line, rgba(191, 216, 225, .23));
+  box-shadow: var(--shadow-glass);
+}
+.bridge-topbar,
+.bridge-controls,
+.orbital-hud-panel,
+.overview-mode-chip,
+.cinematic-dive-hud,
+.colony-panel,
+.deep-space-panel,
+.starmap-drawer,
+#atlas-navigation-drawer,
+.bridge-settings-popover,
+#ribbon-settings,
+.sightseeing-album-drawer,
+.warp-targets-popover {
+  backdrop-filter: blur(18px) saturate(118%);
+  -webkit-backdrop-filter: blur(18px) saturate(118%);
+}
+
+.bridge-topbar::before,
+.bridge-controls::before,
+.orbital-hud-panel::before,
+.deep-panel-head,
+.popover-head,
+.warp-pop-head,
+.album-stamp-summary,
+.drawer-head {
+  border-color: rgba(220, 195, 152, .28);
+}
+.brand-wordmark,
+.bridge-brand strong,
+.deep-panel-head strong,
+.popover-head strong,
+.rail-landmark-title,
+.arrival-copy strong,
+.scan-title,
+.photo-card-bar strong,
+.album-stamp-summary strong {
+  color: var(--core-pearl, #f1eee4);
+}
+.bridge-brand small,
+.deep-panel-head small,
+.popover-label,
+.arrival-copy small,
+.arrival-distance,
+.scan-meta small,
+.scan-toast p,
+.photo-card-bar small,
+.rail-landmark-meta,
+.archive-stat,
+.colony-item .colony-tag,
+.warp-target-item small,
+.warp-pop-foot,
+.bridge-reticle .reticle-readout small {
+  color: var(--core-muted, #acbec9);
+}
+.brand-sep,
+.topbar-sep,
+.dock-sep,
+.ring-rail-sep { background-color: rgba(191, 216, 225, .2); }
+
+.scale-switch,
+.impulse-bar,
+.time-bar,
+.weapon-switch,
+.thruster-pad {
+  background: rgba(5, 13, 23, .78);
+  border-color: rgba(191, 216, 225, .2);
+}
+.scale-switch button,
+.impulse-bar button,
+.time-bar button,
+.weapon-switch button,
+.thruster-pad button {
+  color: var(--core-muted, #acbec9);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.scale-switch button:hover,
+.impulse-bar button:hover,
+.time-bar button:hover,
+.weapon-switch button:hover,
+.thruster-pad button:hover { color: var(--core-ink, #edf3f3); background: rgba(143, 232, 237, .09); }
+.bridge-brand .atlas-home,
+.voyage .bridge-topbar #btn-atlas-session {
+  color: var(--core-gold, #dcc398);
+  background: rgba(23, 38, 51, .72);
+  border-color: rgba(220, 195, 152, .38);
+}
+.bridge-brand .atlas-home:is(:hover, :focus-visible),
+.voyage .bridge-topbar #btn-atlas-session:hover {
+  color: var(--core-pearl, #f1eee4);
+  background: rgba(34, 54, 67, .84);
+  border-color: var(--core-edge, rgba(220, 195, 152, .5));
+}
+.voyage .bridge-topbar :is(.scale-switch, #btn-starmap, #btn-atlas-session, #btn-atlas-navigation),
+.voyage .ops-group, .show-expedition .map-head button, .exp-actions button {
+  border-radius: 4px 12px;
+}
+.voyage .scale-switch { background: var(--core-glass); border-color: var(--core-line); }
+.voyage .scale-switch button, .voyage .ops-group button,
+.voyage .bridge-topbar .scale-switch button.is-active { border-radius: 3px 8px; }
+.voyage .bridge-topbar .scale-switch button.is-active {
+  background: #8fe8ed19; color: var(--core-ice); box-shadow: inset 0 -1px var(--core-ice);
+}
+.voyage .bridge-topbar #btn-starmap {
+  background: var(--core-shell); color: var(--core-on-pearl); box-shadow: inset 0 -2px #957c5266;
+}
+
+input:not([type="range"]):not([type="checkbox"]),
+select,
+textarea,
+#atlas-navigation-query,
+#chart-query,
+#session-name {
+  color: var(--core-ink, #edf3f3);
+  background-color: rgba(5, 13, 23, .78);
+  border-color: var(--core-line, rgba(191, 216, 225, .23));
+  caret-color: var(--core-ice, #8fe8ed);
+}
+input::placeholder,
+textarea::placeholder { color: rgba(172, 190, 201, .68); }
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+#atlas-navigation-query:focus,
+#chart-query:focus {
+  outline: 1px solid var(--core-ice, #8fe8ed);
+  outline-offset: 1px;
+  border-color: rgba(143, 232, 237, .58);
+}
+input[type="range"],
+input[type="checkbox"],
+#session-volume { accent-color: var(--core-ice, #8fe8ed); }
+select option,
+#flight-lens option,
+#sky-pick option,
+#atlas-session option {
+  color: var(--core-ink, #edf3f3);
+  background: #091421;
+}
+
+.orbital-state-pill,
+.orbital-state-pill.state-burn,
+.orbital-state-pill.state-transfer,
+.orbital-state-pill.state-warp-dip,
+.colony-item .colony-tag,
+.ring-rail-dot,
+.rail-guide-badge,
+.overview-mode-chip {
+  color: var(--core-ice, #8fe8ed);
+  border-color: rgba(143, 232, 237, .3);
+  background-color: rgba(24, 72, 83, .44);
+  box-shadow: none;
+}
+.orbital-state-pill.state-transfer,
+.ring-rail-dot { color: var(--core-gold, #dcc398); border-color: rgba(220, 195, 152, .34); background: rgba(82, 65, 38, .26); }
+.orbital-burn-bar,
+.ring-rail-progress,
+.opening-progress-track,
+.scale-gate-track { background: rgba(191, 216, 225, .13); }
+.orbital-burn-fill,
+.ring-rail-progress-fill,
+.opening-progress-fill,
+.scale-gate-fill { background: linear-gradient(90deg, #5baab3, var(--core-ice, #8fe8ed)); box-shadow: none; }
+.space-marker.is-current .dot,
+.space-marker.is-beacon .dot,
+.bridge-reticle.is-locked .reticle-ring { border-color: var(--core-ice, #8fe8ed); box-shadow: 0 0 0 1px rgba(143, 232, 237, .16); }
+.space-marker small,
+.bridge-reticle .reticle-readout,
+.map-chart,
+#sky-info,
+#drift-note { color: var(--core-muted, #acbec9); text-shadow: none; }
+.deep-panel-list button:hover,
+.warp-target-item:hover,
+.photo-card:hover,
+.stamp-item.is-unlocked,
+.colony-filter-pill:hover {
+  border-color: rgba(143, 232, 237, .4);
+  background-color: rgba(24, 57, 72, .62);
+}
+.deep-panel-list button.is-active,
+.warp-target-item.is-locked { border-color: rgba(220, 195, 152, .42); }
+.warp-target-item .wt-dist,
+.sys-card .sys-row > span:last-child,
+.scan-kind,
+.orbital-telemetry-row > span,
+.opening-stage-kicker,
+.opening-caption { color: var(--core-gold, #dcc398); }
+.btn-hud-toggle,
+.btn-hud-restore { color: var(--core-muted, #acbec9); }
+.btn-hud-toggle:hover,
+.btn-hud-restore:hover { color: var(--core-pearl, #f1eee4); }
+.translation-stick {
+  border-color: rgba(220, 195, 152, .34);
+  background: radial-gradient(circle, rgba(5, 13, 23, .62) 35%, rgba(9, 20, 33, .9) 100%);
+  box-shadow: inset 0 0 0 4px rgba(5, 13, 23, .5), 0 5px 16px rgba(0, 0, 0, .24);
+  color: var(--core-pearl, #f1eee4);
+}
+.translation-stick.engaged { border-color: var(--core-ice, #8fe8ed); }
+.stick-thumb { background: rgba(143, 232, 237, .18); border-color: rgba(143, 232, 237, .5); box-shadow: none; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .bridge-topbar,
+  .bridge-controls,
+  .orbital-hud-panel,
+  .colony-panel,
+  .deep-space-panel,
+  .starmap-drawer,
+  #atlas-navigation-drawer,
+  .bridge-settings-popover,
+  #ribbon-settings,
+  .sightseeing-album-drawer,
+  .warp-targets-popover { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

@@ -94,11 +94,12 @@ export function createFieldHUD(state,held,invalidate) {
   document.addEventListener('visibilitychange',()=>{if(document.hidden)release();});
   return {
     get moving(){return !!touchKeys.size;},
-    keys(){
-      if (!touchKeys.size) return held;
+    keys(extra){
+      if (!touchKeys.size && !extra?.size) return held;
       combined.clear();
       for (const k of held) combined.add(k);
       for (const k of touchKeys) combined.add(k);
+      if (extra) for (const k of extra) combined.add(k);
       return combined;
     },
     key(event) {

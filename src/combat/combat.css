@@ -1704,16 +1704,20 @@ select:focus-visible,
 
 /* Compact, touch-first tactical glass HUD. Shared HUD preference state is set by hud-preference.js. */
 :root {
-  --surface: rgba(7, 18, 34, .76);
-  --surface-elevated: rgba(8, 22, 40, .92);
-  --border: rgba(241, 247, 255, .18);
-  --border-strong: rgba(75, 221, 235, .58);
-  --divider: rgba(241, 247, 255, .16);
-  --accent: #63e1ec;
-  --accent-ink: #06131a;
-  --radius-bar: 18px;
-  --radius-panel: 18px;
-  --radius-control: 13px;
+  --surface: var(--core-panel);
+  --surface-elevated: rgba(11, 25, 40, .97);
+  --border: var(--core-line);
+  --border-strong: var(--core-edge);
+  --divider: rgba(191, 216, 225, .16);
+  --text: var(--core-ink);
+  --muted: var(--core-muted);
+  --accent: var(--core-ice);
+  --accent-ink: var(--core-on-pearl);
+  --radius-bar: 10px;
+  --radius-panel: 10px;
+  --radius-control: 6px;
+  --radius-pill: 4px;
+  --shadow-glass: 0 14px 34px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(220, 195, 152, .10);
   --hud-top: calc(50dvh - 22px);
   --hud-right: max(12px, env(safe-area-inset-right));
 }
@@ -1724,10 +1728,152 @@ button[aria-pressed="true"], [role="button"][aria-pressed="true"] {
   background: rgba(38, 177, 195, .15);
 }
 .combat-topbar, .combat-status-banner, .hangar-drawer, .inspector-bar {
-  border-color: rgba(241, 247, 255, .18);
-  background-color: rgba(6, 17, 33, .76);
-  backdrop-filter: blur(20px) saturate(145%);
-  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border-color: var(--core-edge);
+  background-color: var(--core-panel);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  box-shadow: var(--shadow-glass);
+}
+
+/* ELYSANTHEM bridgework, restrained metal edges and pearl controls. */
+.combat-topbar,
+.combat-dock > :is(.dock-survival, .dock-abilities, .dock-weapon),
+.hangar-drawer,
+.inspector-bar,
+.combat-modal,
+.combat-status-banner,
+.combat-toast {
+  border-color: var(--core-line);
+  background-color: var(--core-panel);
+}
+
+.combat-topbar,
+.combat-dock > :is(.dock-survival, .dock-abilities, .dock-weapon),
+.hangar-drawer,
+.inspector-bar,
+.combat-modal {
+  border-radius: 10px;
+  box-shadow: var(--shadow-glass), inset 0 0 0 1px rgba(220, 195, 152, .08);
+}
+
+.accent-btn,
+.file-btn,
+.touch-pad-actions .touch-fire {
+  border-radius: 5px;
+  border-color: rgba(255, 255, 255, .72);
+  background: var(--core-pearl);
+  color: var(--core-on-pearl);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .78), 0 3px 8px rgba(0, 0, 0, .2);
+}
+
+.accent-btn:hover,
+.file-btn:hover,
+.touch-pad-actions .touch-fire:hover {
+  background: #fffdf6;
+  color: var(--core-on-pearl);
+  box-shadow: inset 0 1px 0 #fff, 0 4px 10px rgba(0, 0, 0, .25);
+}
+
+.theater-switcher button[aria-pressed="true"],
+.inspector-presets button.active,
+.yaw-group button.active {
+  background: rgba(143, 232, 237, .13);
+  color: var(--core-ice);
+  box-shadow: inset 0 -1px 0 var(--core-ice);
+}
+
+.tool-btn[aria-pressed="true"],
+button[aria-pressed="true"],
+[role="button"][aria-pressed="true"] {
+  color: var(--core-ice);
+  border-color: rgba(143, 232, 237, .42);
+  background: rgba(143, 232, 237, .10);
+}
+
+.ability-btn.accent,
+.slot-card.active {
+  background: rgba(143, 232, 237, .075);
+  border-color: rgba(143, 232, 237, .32);
+  color: var(--core-ink);
+  box-shadow: inset 0 -1px 0 rgba(143, 232, 237, .5);
+}
+
+.ability-btn.accent kbd,
+.weapon-readout strong,
+#combat-score,
+.brand-wordmark,
+.help-grid h3,
+.settings-stack b,
+.wave-reward-tag,
+.ledger-sync-pill,
+.ledger-sync-reward strong,
+.ledger-sync-reward.has-reward {
+  color: var(--core-gold);
+}
+
+.ability-btn.accent:hover,
+.tool-btn:hover,
+.icon-btn:hover,
+.back-link:hover,
+.slot-actions .tool-btn:hover,
+.modal-btns .tool-btn:hover {
+  background-color: rgba(143, 232, 237, .08);
+  border-color: rgba(143, 232, 237, .32);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.file-btn:focus-within {
+  outline-color: var(--core-ice);
+  outline-offset: 3px;
+}
+
+.hangar-drawer select,
+.slot-tuning select,
+.settings-stack input:not([type="range"]),
+.combat-modal input:not([type="range"]),
+.combat-modal textarea {
+  border-color: var(--core-line);
+  border-radius: 5px;
+  background-color: rgba(5, 13, 23, .72);
+  color: var(--core-ink);
+  caret-color: var(--core-ice);
+}
+
+.hangar-drawer select:focus-visible,
+.slot-tuning select:focus-visible,
+.settings-stack input:focus-visible,
+.combat-modal input:focus-visible,
+.combat-modal textarea:focus-visible {
+  border-color: var(--core-ice);
+  background-color: rgba(10, 25, 39, .96);
+}
+
+.cartridge-pip.active {
+  border-color: rgba(143, 232, 237, .6);
+  background: var(--core-ice);
+  box-shadow: 0 0 5px rgba(143, 232, 237, .22);
+}
+
+.combat-hud-restore {
+  border-radius: 6px;
+  border-color: var(--core-edge);
+  background: var(--core-panel);
+  color: var(--core-gold);
+  box-shadow: var(--shadow-glass);
+}
+
+.combat-hud-restore:hover {
+  background: rgba(14, 29, 44, .97);
+  color: var(--core-ink);
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .combat-topbar { border-radius: 8px; }
+  .touch-dpad button,
+  .touch-pad-actions button { border-radius: 6px; }
 }
 :root[data-hud="auto"][data-hud-quiet="true"] #combat-app:not(.hud-hidden) .combat-topbar {
   opacity: 0;
@@ -1755,6 +1901,7 @@ button[aria-pressed="true"], [role="button"][aria-pressed="true"] {
 
 :root[data-hud] #combat-app :is(#combat-hud-hide,#combat-hud-restore) { display:none; }
 #combat-app.hud-hidden ~ #hud-preference:not(:hover,:focus-within) #hud-switch { opacity:.12; }
+body:has(.combat-overlay:not([hidden])) #hud-preference { visibility:hidden; }
 @media(pointer:fine) and (min-width:769px) {
   :root[data-hud=auto][data-hud-quiet=true] #combat-app .dock-abilities:not(:hover,:focus-within) .ability-btn:not(.on-cd) .cd { display:none; }
 }

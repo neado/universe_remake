@@ -1,0 +1,196 @@
+/* ELYSANTHEM — pearl ceramic, champagne inlay and a recessed blue instrument bed. */
+:root {
+  --ink:var(--core-ink); --muted:var(--core-muted); --line:var(--core-line);
+  --cyan:var(--core-ice); --amber:var(--core-gold); --glass-strong:var(--core-panel);
+  --glass:rgba(10,22,35,.84); --atlas-glass:var(--core-glass); --atlas-edge:var(--core-rim);
+  --instrument:linear-gradient(110deg,#34485875,#162b3a54);
+  --engraving:inset 0 0 0 1px var(--core-line),inset 0 1px #fff1;
+  --lit:linear-gradient(100deg,#84e8f127,#73dfeb0d);
+}
+
+/* The launch bar is one rail. Keep the camera dial and route glyphs circular. */
+#light-chase { --gold:var(--core-gold); --text:var(--core-ink); --line:var(--core-line); }
+#light-chase .lc-brand { color:var(--core-pearl); font-weight:550; letter-spacing:.24em; }
+#light-chase .lc-brand svg { width:40px; height:40px; }
+#light-chase .lc-tools {
+  gap:0; padding:3px; border-radius:5px 16px;
+  background:var(--core-glass); box-shadow:var(--core-rim); backdrop-filter:blur(18px);
+}
+#light-chase header .lc-tools :is(a,button), #light-chase header [data-lc=fly] {
+  background:transparent; border:0; border-radius:3px; backdrop-filter:none;
+  color:var(--core-ink); font-weight:500; letter-spacing:.04em; box-shadow:none;
+  text-shadow:none; transition:background-color .15s,color .15s;
+}
+#light-chase header .lc-tools :is(.lc-port,.lc-depart,.lc-gallery,[data-lc=earth]) {
+  color:var(--core-ink); background-color:transparent;
+  background-image:linear-gradient(var(--core-line),var(--core-line));
+  background-position:left center; background-size:1px 36%; background-repeat:no-repeat;
+}
+#light-chase header [data-lc=fly] {
+  border-radius:4px 12px; background:var(--core-glass); color:var(--core-pearl);
+  box-shadow:var(--core-rim); min-height:44px;
+}
+#light-chase header [data-lc=fly] svg, #light-chase header [data-lc=album] svg { color:var(--core-gold); }
+#light-chase header .lc-tools :is(button,a):hover, #light-chase header [data-lc=fly]:hover {
+  color:var(--core-ice); background-color:#82dce418;
+}
+#light-chase .lc-mission h1 { color:var(--core-pearl); letter-spacing:.08em; font-weight:550; }
+#light-chase .lc-index i {
+  background:linear-gradient(90deg,var(--core-gold),#fff1); position:relative;
+}
+#light-chase .lc-index i::before {
+  content:""; position:absolute; width:5px; height:5px; left:0; top:-2px;
+  transform:rotate(45deg); background:var(--core-gold);
+}
+#light-chase :is(.lc-actions,.lc-dialog-actions) :is(button,a) {
+  background:var(--core-glass); color:var(--core-ink); border-color:var(--core-line);
+  box-shadow:inset 0 1px #ffffff14; border-radius:4px 12px;
+}
+#light-chase header .lc-tools [data-lc=map],
+#light-chase :is(.lc-actions,.lc-dialog-actions) :is([data-lc=guide],[data-lc=next]),
+#atlas-voyage :is(#voyage-start,#voyage-save), #app .modal :is(.primary,.primary-action) {
+  background:var(--core-shell); color:var(--core-on-pearl); text-shadow:none;
+  border-radius:4px 12px; border-color:#fff9; font-weight:650;
+  box-shadow:inset 0 -2px #957c5266,inset 0 1px #fff,0 2px 9px #040e1929;
+}
+#light-chase header .lc-tools [data-lc=map]:hover,
+#light-chase :is(.lc-actions,.lc-dialog-actions) :is([data-lc=guide],[data-lc=next]):hover,
+#atlas-voyage #voyage-start:hover, #app .modal .primary-action:hover { background:#fffdf6; color:#102537; }
+#light-chase [data-lc=snap] {
+  color:var(--core-pearl); background:radial-gradient(circle,#142433c9 52%,#0c1721cc 53%);
+  outline-color:var(--core-edge); box-shadow:inset 0 0 0 6px #11233388,inset 0 0 0 7px #e1cd995c;
+}
+#light-chase [data-lc=snap] svg:first-child { stroke:var(--core-ice); }
+#light-chase footer { border-color:#d6c09954; }
+#light-chase footer nav button { color:#c7d1d8; }
+#light-chase footer nav button svg { color:var(--core-muted); }
+#light-chase footer nav button[aria-current=true] { color:var(--core-pearl); background:linear-gradient(#8dede714,transparent); }
+#light-chase footer nav button[aria-current=true] svg { color:var(--core-ice); }
+#light-chase footer nav button[aria-current=true]::before {
+  height:1px; top:-1px; box-shadow:none; background:var(--core-ice);
+}
+#light-chase footer nav button[aria-current=true]::after {
+  content:""; position:absolute; width:6px; height:6px; top:-3.5px;
+  left:calc(50% - 3px); transform:rotate(45deg); background:var(--core-ice);
+}
+#light-chase:is(.wild,.m1) .lc-actions [data-lc=cruise] {
+  background:var(--core-shell); color:var(--core-on-pearl); border-color:var(--core-pearl);
+}
+#light-chase:is(.wild,.m1) :is(.m1-bands,.wf-leg,.wf-select) {
+  border-radius:4px 11px; background:var(--core-glass); box-shadow:var(--core-rim);
+}
+#light-chase:is(.wild,.m1) :is(.m1-bands,.wf-leg) button { border-radius:3px 8px; }
+@media(min-width:761px) and (min-height:521px) {
+  body:has(#light-chase:not([hidden])) #hud-preference {
+    --hud-top:calc(max(22px,env(safe-area-inset-top),3.6vh) + 3px);
+  }
+}
+@media(max-width:760px) {
+  #light-chase header .lc-tools :is(a,button) {
+    background:var(--core-glass); box-shadow:var(--core-rim); border-radius:4px 10px;
+  }
+  #light-chase header .lc-tools :is(.lc-port,.lc-depart,.lc-gallery,[data-lc=earth]) {
+    background:var(--core-glass); font-size:clamp(12px,3.3vw,14px);
+  }
+  #light-chase .m1-bands, #light-chase .wf-leg { top:calc(var(--hud-top) + 102px); }
+  #light-chase .wf-select { top:calc(var(--hud-top) + 148px); }
+  #light-chase .m1-notice, #light-chase .wf-message { top:calc(var(--hud-top) + 194px); }
+}
+
+/* Chart, flight console, field instruments and navigation dialogs. */
+#app:not(.surface-mode) #world-nav :is(#map-scenes,.voyage-tools),
+#app:not(.surface-mode).nav-open #world-nav #map-options,
+#app.scales-open:not(.flight-mode,.surface-mode,.hud-hidden,.chasing) .scale-ladder,
+#app:not(.surface-mode) #mission-panel, :root[data-hud] #app #mission-panel,
+#app :is(#atlas-menu,#atlas-warp-popover,#galaxy-settings,#archive-panel,#gravity-panel,#wonder-codex-panel),
+#app.surface-mode :is(#field-toolbox,#camera-choices,#portrait-adjust),
+#app :is(.modal,.wonder-choice-modal,.wonder-postcard-modal),
+#light-chase dialog, #atlas-voyage {
+  background:var(--core-glass); color:var(--core-ink); border-radius:5px 16px;
+  border-color:var(--core-line); border-top-color:var(--core-edge); box-shadow:var(--core-rim);
+}
+#app:not(.surface-mode) #world-nav .voyage-tools :is(button,a):not([hidden],#hud-hide-btn),
+#app:not(.surface-mode) #world-nav #map-options :is(button,select):not([hidden],#scale-drawer-btn) {
+  color:var(--core-ink); border-radius:3px 9px;
+}
+#app:not(.surface-mode) #world-nav .voyage-tools #voyage-open { color:var(--core-pearl); }
+#app:not(.surface-mode) #world-nav .voyage-tools #atlas-warp-btn:not([hidden]) {
+  color:var(--core-gold); background:linear-gradient(90deg,#e1be7b15,#e1be7b09);
+  box-shadow:inset 0 -1px var(--core-edge);
+}
+#app:not(.surface-mode) #world-nav .voyage-tools #atlas-warp-btn:not([hidden])::before {
+  content:""; width:6px; height:6px; border:1px solid currentColor; transform:rotate(45deg); margin-right:8px;
+}
+#app:not(.surface-mode) #world-nav .voyage-tools :is(button,a):hover,
+#app:not(.surface-mode) #world-nav #map-options :is(button,select):hover,
+#app:not(.surface-mode) #world-nav :is(button[aria-expanded=true],button[aria-pressed=true]):not([hidden]) {
+  color:var(--core-ice)!important; background-color:#76d7df1e!important;
+}
+#app :is(.modal,#atlas-menu,.scale-ladder,.touch-controls,#orbit-tools,#mission-panel,#wonder-codex-panel,
+  #survey-actions,#field-toolbox,#route-commands,#field-head,#camera-choices,#portrait-adjust,.galaxy-settings) :is(button,select),
+#atlas-voyage :is(nav button,.voyage-actions button,#voyage-close,#voyage-photo),
+#light-chase dialog :is(button,a), #app #atlas-warp-popover button {
+  color:var(--core-ink); border-color:var(--core-line); border-radius:4px 9px;
+  background:var(--instrument); box-shadow:var(--engraving); text-shadow:none;
+}
+#app.surface-mode #field-head:not([hidden]) :is(button,#field-camera),
+#app :is(#orbit-tools,#survey-actions,#route-commands,.touch-controls) button {
+  background:var(--core-glass); box-shadow:var(--core-rim); color:var(--core-ink);
+}
+#app #atlas-warp-popover .warp-target-item, #atlas-voyage #voyage-results button {
+  border:none; background:none; border-radius:3px; box-shadow:inset 0 -1px #d9e6ed17;
+}
+#atlas-voyage #voyage-query, #app .modal :is(input:not([type=range],[type=checkbox]),select),
+#app .galaxy-settings select {
+  background:#091420; color:var(--core-ink); border:1px solid var(--core-line); border-radius:4px 8px;
+  box-shadow:inset 0 2px 6px #01081280;
+}
+#app :is(input,select), #atlas-voyage input { accent-color:var(--core-ice); }
+#app :is(.modal-subtitle,.warp-target-badge,.warp-phase,.wonder-rank-card strong),
+#atlas-voyage #voyage-warp, #app #atlas-warp-popover .warp-close-btn { color:var(--core-gold); }
+#app :is(#archive-panel,#wonder-codex-panel,.modal) :is(article,.wonder-rank-card,.wonder-upgrade-card,.wonder-signal-card) {
+  background:#142333a1; border-color:var(--core-line); border-radius:5px 11px;
+}
+#app :is(#atlas-menu,#camera-choices,#survey-actions,#field-head,#field-toolbox,#orbit-tools,#atlas-warp-popover,.modal,.scale-ladder,#wonder-codex-panel)
+  button:is(:hover,[aria-pressed=true],[aria-selected=true],[aria-expanded=true]):not(:disabled,.primary,.primary-action),
+#atlas-voyage :is(#voyage-results,nav) button:is(:hover,[aria-pressed=true],[aria-selected=true]),
+#app #atlas-warp-popover .warp-target-item:hover {
+  color:var(--core-ice); background:var(--lit); box-shadow:inset 2px 0 var(--core-ice); border-color:transparent;
+}
+#app #atlas-warp-popover .warp-target-item.is-current { color:var(--core-gold); box-shadow:inset 2px 0 var(--core-gold); }
+#app :is(#route-console,#helm-sight,#expedition-strip.in-transit) { --signal:var(--core-ice); }
+#app.surface-mode {
+  --fh-glass:var(--core-glass); --fh-edge:var(--core-rim);
+  --fh-ink:var(--core-ink); --fh-secondary:var(--core-muted);
+}
+#app.surface-mode #field-head:not([hidden]) :is(.field-head-tools,button),
+#app.surface-mode #survey-panel:not([hidden]), #app.surface-mode[data-field-sheet=nav] #world-nav {
+  border-radius:4px 12px;
+}
+#app.surface-mode #field-head:not([hidden]) .field-head-tools button {
+  background:transparent; box-shadow:none; border-radius:4px 10px;
+}
+#app.surface-mode #field-head:not([hidden]) .field-head-tools button:not(:first-child) {
+  background-image:linear-gradient(var(--core-line),var(--core-line));
+  background-position:left center; background-size:1px 40%; background-repeat:no-repeat;
+}
+#app.surface-mode #field-head:not([hidden]) .field-head-tools button:is(:hover,[aria-expanded=true]) {
+  background-color:#aaf9ff1c; color:var(--core-ice);
+}
+#app.surface-mode #survey-panel:not([hidden]) button:not(#field-brief),
+#app.surface-mode #field-toolbox button, #app.surface-mode #world-nav :is(button,select,a) {
+  border-radius:3px 8px;
+}
+#app.surface-mode #survey-panel:not([hidden]) #survey-next {
+  background:var(--core-shell); color:var(--core-on-pearl);
+}
+#app :is(.warp-progress-track,.gauge) i { background:var(--core-ice); }
+#app :is(.modal,#world-nav,#atlas-menu,#atlas-warp-popover,#field-head,#survey-actions) button:disabled {
+  opacity:.5; cursor:default;
+}
+:is(#app,#light-chase,#atlas-voyage) :is(button,a,input,select,summary):focus-visible {
+  outline:2px solid var(--core-ice); outline-offset:2px;
+}
+@media(max-width:430px) {
+  #app:not(.surface-mode) #world-nav .voyage-tools #atlas-warp-btn:not([hidden])::before { display:none; }
+}

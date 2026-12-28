@@ -86,7 +86,9 @@ for (const [id,profile] of chartProfiles) {
       const u = wave.material.uniforms;
       assert.ok(wave.visible && u.uFront.value>previous);
       assert.equal(u.uTurn.value,profile.tilt+release+t*profile.bend);
-      assert.equal(u.uStrength.value,aspect < 1 ? .68 : 1);
+      // The exit bloom is now a short, fading exposure, dimmer for local jumps.
+      assert.equal(u.uStrength.value, (aspect < 1 ? .17 : .29) * (1 - t) ** 1.6,
+        `${id}: exit strength at progress ${t}, aspect ${aspect}`);
       assert.equal(u.uTonesB.value.getHex(),profile.b,id);
       assert.strictEqual(u.uFront,sparks.material.uniforms.uFront);
       previous=u.uFront.value;

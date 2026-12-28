@@ -269,7 +269,8 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
     update();
   }
 
-  function frame(now) {
+  function frame(now, virtual) {
+    const input = virtual?.size ? new Set([...held, ...virtual]) : held;
     const dt = last === null ? 0 : clamp((now - last) / 1000, 0, .16);
     last = now;
     if (dialog.open || document.hidden) return;
@@ -288,8 +289,8 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
         audio.play('warp_exit');
       } else warp = Math.sin(flight.age * Math.PI);
     } else if (site !== REMNANT && !site.free) {
-      const diff = (a, b) => Number(held.has(a)) - Number(held.has(b));
-      if (held.size) step((diff('KeyD','KeyA') + diff('ArrowRight','ArrowLeft')) * dt * .57,
+      const diff = (a, b) => Number(input.has(a)) - Number(input.has(b));
+      if (input.size) step((diff('KeyD','KeyA') + diff('ArrowRight','ArrowLeft')) * dt * .57,
         diff('ArrowUp','ArrowDown') * dt * .48, diff('KeyW','KeyS') * dt * .59);
       if (pilot && !pilot.armed) {
         pilot.age = reduced() ? 1 : Math.min(1, pilot.age + dt / 2.7);
@@ -299,7 +300,7 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
       }
     }
     if (site === REMNANT || site.free) {
-      (site.free ? wild : dive).frame(dt,held,warp,Boolean(flight));
+      (site.free ? wild : dive).frame(dt,input,warp,Boolean(flight));
       wake();
       return;
     }
@@ -446,5 +447,11 @@ export function installLightChase({ renderer, ledger, album, audio, record, soun
   }, true);
   window.addEventListener('blur', clearInput);
   document.addEventListener('visibilitychange', clearInput);
-  return { get active() { return !hud.hidden; }, get clean() { return !btn('restore').hidden; }, setClean:clean, open, frame };
+  return {
+    get padMode() {
+      if (flight || dialog.open || !btn('restore').hidden) return '';
+      return site.free ? 'wild' : site === REMNANT ? 'dive' : 'chase';
+    },
+    brake() { wild.action('brake'); },
+    get active() { return !hud.hidden; }, get clean() { return !btn('restore').hidden; }, setClean:clean, open, frame };
 }
