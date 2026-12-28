@@ -2,6 +2,12 @@
 
 新会话读取 [执行约定](../AGENTS.md) 和 [当前状态索引](PROJECT_COMPLETION.md#当前状态索引)，按下表搜索所需符号，专项 Skill 把数值和细节放在 references。建筑设计的当前总览见 [ELYSANTHEM 水晶庭院建筑设计更新](FUTURE_COURTYARD_DESIGN.md)。本次会话的合并边界和日志遗留见 [会话交接记录](SESSION_HANDOFF_20261224.md)。
 
+### 2026-12-28 木卫一与冰壳天体复用回归
+
+木卫一展厅 `/gallery/#observer=sol-io` 已接入 `createPhotorealSolidWorld` 的 `io-sulfur-volcanic` 原型。固定种子为 `0x10B0A441`，使用 768 × 384 高度场，保留硫磺火山、暗熔岩和无大气设定，增加多层高度、火山地标、撞击细节和近景微地形。原入口和木卫一朝向继续保留。
+
+当前构建在隔离 Edge 中重新生成阿拉基斯、欧罗巴和木卫一海报，三个入口均通过。生成耗时约 8.6 秒、29.4 秒和 17.5 秒，控制台错误数为 0。证据文件为 `assets/observer-posters/world-arr-desert.webp`、`sol-europa.webp` 和 `sol-io.webp`。静态海报证明首帧与构图，尚未覆盖完整旋转、缩放和触屏流程。
+
 ### 2026-12-28 欧罗巴复用高质量冰壳地貌
 
 欧罗巴展厅 `/gallery/#observer=sol-europa` 现接入 `createPhotorealSolidWorld` 的 `cryo-tholin` 与 `europa-chaos` 原型。固定种子为 `0xE110BA42`，生成交错冰脊、混沌地形、撞击细节、连续法线和按屏幕像素淡入的近景结构。高度场使用 768 × 384，保留冷色冰壳、无大气设定和原入口。该模型用于观测风格的程序演绎，不宣称恢复真实欧罗巴高程。

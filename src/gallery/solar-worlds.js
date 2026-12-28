@@ -556,40 +556,26 @@ export const SHOWCASE_WORLDS = [
     desc: '直接复用主图谱木卫一自然地貌着色器（ioNaturalSurface），呈现佩莱环状硫磺沉降带、皮兰暗熔岩瓣与炽热火山口。',
     traits: ['太阳系卫星', '活跃硫磺火山', '真实地标坐标'],
     load: async (THREE, radius) => {
-      const { ioNaturalSurface } = await import('../scene/io-natural-surface.js');
-      const sunUniform = { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() };
-      const mat = new THREE.ShaderMaterial({
-        uniforms: { uLight: sunUniform },
-        vertexShader: /* glsl */ `
-          varying vec3 vDir, vNormal;
-          void main() {
-            vDir = normalize(position);
-            vNormal = normalize(mat3(modelMatrix) * normal);
-            gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0);
-          }`,
-        fragmentShader: /* glsl */ `
-          uniform vec3 uLight;
-          varying vec3 vDir, vNormal;
-          ${SIMPLE_NOISE3_GLSL}
-          ${RELIEF_NORMAL_GLSL}
-          ${ioNaturalSurface}
-          void main() {
-            vec3 p = normalize(vDir);
-            vec3 N = normalize(vNormal);
-            vec3 L = normalize(uLight);
-            vec3 albedo;
-            float height, lava;
-            ioSurface(p, albedo, height, lava);
-            vec3 n = reliefNormal(N, height, 0.022);
-            float ndl = max(0.0, dot(n, L));
-            float day = smoothstep(-0.08, 0.18, dot(N, L));
-            vec3 col = albedo * (0.025 + 1.24 * ndl * day) + vec3(2.4, 0.65, 0.12) * lava * 1.4;
-            gl_FragColor = vec4(col, 1.0);
-            #include <tonemapping_fragment>
-            #include <colorspace_fragment>
-          }`,
+      const { createPhotorealSolidWorld } = await import('../scene/photoreal-solid-worlds.js');
+      const sunDir = new THREE.Vector3(-0.68, 0.48, 0.55).normalize();
+      const mesh = createPhotorealSolidWorld(THREE, radius, {
+        name: 'gallery-io-sulfur-volcanic',
+        archetype: 'io-sulfur-volcanic',
+        seed: 0x10B0A441,
+        lightVec: sunDir,
+        airless: true,
+        attachAtmosphere: false,
+        width: 768,
+        height: 384,
+        physics: { atmoPressure: 0.0001, volcanism: 0.92, starSpectralClass: 'G' },
+        heightScale: 0.0042,
+        microDensity: 0.22,
+        lavaGlow: 0.72,
+        palette: {
+          highlandA: '#e2c77b', highlandB: '#bc7932', transitionCol: '#765d38',
+          darkA: '#2a2119', darkB: '#4a321e', excavCol: '#f1e6b7', lavaCol: '#ff8d25',
+        },
       });
-      const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 112, 80), mat);
       mesh.rotation.y = 2.4;
       return mesh;
     },
