@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>火星地貌对照室 · ATLAS DRIFT</title>
+<style>
+:root{color-scheme:dark;--rust:#ffb889;--fg:#f6eee8;--sub:#b4afae;--rule:#ffffff1c;--panel:#16191e}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);background:#090b10;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+body{min-height:100dvh;display:flex;flex-direction:column}
+header,nav,footer,.bar,.group,.row,.pair{display:flex;align-items:center}
+header,footer,.bar{justify-content:space-between;gap:14px}
+header{padding:18px 2.3vw;border-bottom:1px solid var(--rule)}
+.brand,.group{display:flex;align-items:center;gap:10px}h1{font-size:19px;letter-spacing:.07em;margin:0;font-weight:570}
+.brand svg{height:40px;width:40px}small,.tag,#readout,output,.key,footer{font:12px/1.5 Consolas,monospace;letter-spacing:.05em}
+small{font-size:10px;color:var(--rust);letter-spacing:.19em}nav{gap:3px;padding:4px;background:#ffffff08;border-radius:10px}
+button,select{appearance:none;background:transparent;cursor:pointer;color:var(--sub);font:inherit;white-space:nowrap;border:1px solid transparent;border-radius:7px;padding:8px 14px}
+button[aria-pressed=true]{background:#55382b;color:#ffcfad;border-color:#d5895345}
+button:hover,select:hover{background:#ffffff14;color:#fff}button:focus-visible,select:focus-visible{outline:1px solid var(--rust)}
+.outline,select{color:var(--fg);border-color:var(--rule)} select{padding-right:28px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23d6af96'/%3E%3C/svg%3E") no-repeat right 10px center}
+.bar{padding:12px 2.3vw;background:#101217}#sites{gap:4px;flex-wrap:wrap}#sites button{padding:6px 10px;font-size:13px}
+#readout{color:#e1c5b1;white-space:pre;text-align:right}#stage{flex:1;position:relative;min-height:340px;isolation:isolate;background:radial-gradient(ellipse at 50% 55%,#14151b,#080a0e 62%,#06070b);overflow:hidden;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}canvas,#labels,#photo,#divider{position:absolute;inset:0;width:100%;height:100%}#labels{display:flex;pointer-events:none}
+.label{flex:1;position:relative;min-width:0;border-left:1px solid #ffffff12}
+.label:first-child{border:0}.tag{position:absolute;left:18px;top:16px;display:flex;gap:9px;align-items:center;padding:7px 11px;background:#0d0e12c7;border-radius:6px;color:#eee;font-family:inherit;font-size:13px;letter-spacing:.02em}
+.key{color:var(--rust);font-weight:bold;border-right:1px solid #ffffff30;padding-right:10px}.label:last-child:not(:only-child) .tag{left:auto;right:18px}
+#photo{overflow:hidden;left:50%;width:50%;pointer-events:none;background:#08090c}
+#photo img{width:100%;height:100%;object-fit:contain;transform-origin:center;display:block}
+#photo p{position:absolute;bottom:0;left:0;margin:0;width:100%;text-align:center;background:#0c0e12cf;color:#ddd;font-size:12px;padding:8px}
+#scrollRail{display:none}
+#divider{width:2px;height:100%;background:#ffe1c6;pointer-events:none}
+#divider::after{content:"‹  ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ffe1c6;color:black;width:30px;line-height:30px;text-align:center;border-radius:50%}
+#split{position:absolute;top:50%;margin:0;width:100%;height:34px;transform:translateY(-50%);opacity:0;cursor:ew-resize}
+#loading{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);padding:9px 16px;border-radius:6px;background:#171b20;color:var(--rust)}
+#controls{border-top:1px solid var(--rule);padding:16px 2.3vw 12px;background:#101217}
+.row{justify-content:center;gap:clamp(16px,2vw,44px);flex-wrap:wrap}
+label{display:flex;align-items:center;gap:10px;color:var(--sub);white-space:nowrap;font-size:13px}
+input{accent-color:var(--rust);width:100px;margin:0}output{width:42px;color:var(--rust)}
+#note{margin:12px auto 0;text-align:center;color:#c4bab4;font-size:13px;max-width:90em}
+footer{padding:9px 2.3vw;border-top:1px solid var(--rule);color:#9399a4;font-size:11px}footer a{color:inherit;text-decoration:none}a:hover{color:var(--rust)}
+[hidden]{display:none!important}label:has(:disabled){opacity:.45}
+@media(max-width:1120px){header{flex-wrap:wrap;gap:10px}button,select{padding:7px 9px}select{padding-right:25px}.row{gap:12px 18px}input{width:76px}#sites{gap:0}#sites button{padding:6px}#readout{font-size:11px}.bar{flex-wrap:wrap;gap:5px}.tag{font-size:12px}}
+@media(max-width:800px){header{padding:10px 12px}h1{font-size:16px}.brand svg{height:32px;width:32px}.brand{gap:6px}nav{order:3;width:100%;justify-content:space-between;overflow-x:auto;gap:0}
+button,select{font-size:13px}nav button{padding:8px 7px}#sites{overflow:auto;flex-wrap:nowrap;width:100%}.bar{padding:5px 10px 8px}#readout{text-align:center;width:100%}
+#stage{min-height:319px}.tag{left:7px;top:8px;padding:6px;font-size:11px;gap:5px}.key{padding-right:5px}.label:last-child:not(:only-child) .tag{right:7px}
+#controls{padding:10px}.row{justify-content:space-between;gap:10px 6px}label{gap:6px;font-size:12px}input{width:16vw}#note{font-size:12px;margin-top:9px}footer{flex-wrap:wrap;font-size:10px;justify-content:center;gap:3px}
+#stage[data-view=hi]{min-height:585px}#stage[data-view=hi] #labels,#stage[data-view=all] #labels{flex-direction:column}#stage[data-view=all]{min-height:905px}
+#photo{top:50%;left:0;width:100%;height:50%}#photo p{font-size:10px;padding:4px}
+#stage[data-view=all] .label,#stage[data-view=hi] .label{border-top:1px solid var(--rule);border-left:0}
+#stage[data-view=all],#stage[data-view=hi]{touch-action:pan-y}
+#stage canvas{touch-action:none}
+#stage:is([data-view=all],[data-view=hi]) #scrollRail{display:block;position:absolute;inset:0 0 0 auto;width:32px;touch-action:pan-y}
+#scrollRail::after{content:"";position:absolute;top:41%;right:5px;width:3px;height:56px;border-radius:3px;background:#ffffff47}
+}
+.provenance{font-size:13px;color:var(--rust);letter-spacing:.09em}
+@media(max-width:800px){.provenance{order:3;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="sun" x2=".9" y2=".45"><stop stop-color="#ffce9d"/><stop offset="1" stop-color="#b24f32"/></linearGradient></defs><circle cx="22" cy="22" r="16" fill="url(#sun)"/><path d="M15 8C34 8 34 34 16 37A16 16 0 1 0 15 8" fill="#742d23"/><ellipse cx="22" cy="22" rx="22" ry="6" transform="rotate(-31 22 22)" fill="none" stroke="#ffcea1"/></svg>
+    <div><small>ATLAS DRIFT　/　04</small><h1>火星地貌对照室</h1></div>
+  </div>
+  <nav aria-label="视图">
+    <button data-view="all">三联</button><button data-view="a">原版 A</button><button data-view="b">实验 B</button><button data-view="c">实测 C</button><button data-view="bc">滑动对照</button><button data-view="hi">MRO 近景</button>
+  </nav>
+  <div class="group"><button class="outline" id="spin">自转</button><button class="outline" id="reset">复位</button><button class="outline" id="save">导图</button></div>
+</header>
+<div class="bar">
+ <div class="group" id="sites" aria-label="定位"></div>
+ <div id="readout"></div>
+</div>
+<main id="stage">
+ <canvas aria-label="拖动旋转火星，滚轮或双指缩放"></canvas>
+ <div id="photo" hidden><img alt="MRO HiRISE 拍摄的埃律西昂平原放射纹撞击坑"><p>ESP_018352_1805 · 2010-06-26 · 0.512°N　163.138°E<br>NASA / JPL-Caltech / UArizona</p></div>
+ <div id="labels"></div>
+ <div id="scrollRail" aria-hidden="true"></div>
+ <div id="divider" hidden></div><input id="split" type="range" min="0" max="100" value="50" aria-label="左右分界线" hidden>
+ <div id="loading" role="status">正在解码火星地貌…</div>
+</main>
+<section id="controls">
+ <div class="row">
+  <label>B 地形<select id="source"><option value="1">程序地形 + Viking</option><option value="2">纯程序</option><option value="0">MOLA + Viking</option></select></label>
+  <label>图层<select id="mode"><option value="0">地表</option><option value="1">无光照色图</option><option value="2">高程</option></select></label>
+  <label>光向<select id="light"><option value="0">右侧斜光</option><option value="1">正面日照</option><option value="2">左侧掠光</option><option value="3">左上斜光</option></select></label>
+  <label>喷出物<select id="ejecta"><option value="0">亮色</option><option value="1">暗色</option></select></label>
+  <label>模拟撞击<input type="range" id="strength" min="0" max="150" value="100"><output id="level"></output></label>
+  <label>倍率<input type="range" id="zoom" min="0" max="100" value="0" step=".1"><output id="scale"></output></label>
+ </div>
+ <p id="note"></p>
+</section>
+<footer><span>拖动旋转　滚轮 / 双指缩放　R 复位</span>
+<span><a href="https://www.mars.asu.edu/data/mdim_color/" target="_blank" rel="noopener">VIKING / ASU</a>　·　<a href="https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/megt90n000eb.lbl" target="_blank" rel="noopener">MGS / MOLA</a>　·　<a href="https://www.uahirise.org/ESP_018352_1805" target="_blank" rel="noopener">MRO / HiRISE</a></span></footer>
+<!-- MARS_LAB_APP -->
+</body>
+</html>
