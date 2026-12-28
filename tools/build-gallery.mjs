@@ -377,6 +377,12 @@ async function run() {
   await mkdir(ARTIFACT_POSTERS_OUT, { recursive: true });
   await mkdir(POSTERS_OUT, { recursive: true });
   await mkdir(DRACO_OUT, { recursive: true });
+  const moonOut = resolve(OUT_DIR, 'moon');
+  await mkdir(moonOut, { recursive: true });
+  for (const name of ['lroc-4096.webp', 'lola-5760.webp']) {
+    await copyIfChanged(resolve(ROOT, 'assets/gallery-moon', name), resolve(moonOut, name));
+  }
+
   // Mars Lab C uses only the two global rasters. Keep the regional HiRISE photo in the lab.
   const marsSrc = resolve(ROOT, 'assets/gallery-mars');
   const marsOut = resolve(OUT_DIR, 'mars');
@@ -507,7 +513,7 @@ async function run() {
       hasPreview: true,
       showcase: true,
       curated: true,
-      isMoon: /^sol-(io|europa|enceladus|titan|triton)$/.test(w.id),
+      isMoon: /^sol-(moon|io|europa|enceladus|titan|triton)$/.test(w.id),
       planetType: 'showcase',
       traits: [sci.scienceLabel, ...(w.traits ?? [])],
       destinations: SHOWCASE_DESTINATIONS[w.id] ?? [],

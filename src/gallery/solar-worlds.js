@@ -290,17 +290,15 @@ export const SHOWCASE_WORLDS = [
   },
   {
     id: 'sol-moon',
-    title: '月球 · Moon（LRO 矿物增强 × 晨昏刀锋真阴影）',
+    title: '月球 · Moon（LRO 月面与地形）',
     systemId: 'sol',
     system: '太阳系 · Sol',
-    desc: '全新太空摄影级演化烘焙与实时 14 步高度场自投影底座：按地质年代叠压 3800+ 饱和蜂窝坑、多期高钛冷钢靛蓝/低钛暖古铜玄武月海、亚平宁弧形山墙、第谷/哥白尼跨半球蛛丝粉尘射线与 Hapke 平盘光学。',
-    traits: ['太阳系王牌', '14步真投影', '冷蓝暖褐矿物增强'],
+    desc: '从澄海与静海的冷暖交界，沿第谷坑的放射纹看向南部高地。切换光照观察坑壁投影，或对照自然色、反照率与高程。',
+    traits: ['LROC 月面', 'LOLA 激光高程', '矿物色增强'],
     featured: true,
     load: async (THREE, radius) => {
-      const { makePhotorealMoonGlobe } = await import('../scene/photoreal-solid-surface.js');
-      return makePhotorealMoonGlobe(THREE, radius, {
-        mineralBoost: 1.0,
-      });
+      const { createGalleryMoon } = await import('./moon.js');
+      return createGalleryMoon(THREE, radius);
     },
   },
   {
