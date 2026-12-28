@@ -61,12 +61,14 @@ export function installMarsSoil(material, maps) {
         vec3 regolith=marsAlbedo(atlasUV);
         float basin=marsDEMMix*(1.-smoothstep(-4500.,2100.,marsMetres(atlasUV)));
         vec2 wind=mat2(.91,.415,-.415,.91)*groundPos;
-        float seam=tFbm(wind*vec2(.28,.048),groundFootprint*.28);
+        // Keep the prevailing wind direction while avoiding long, evenly
+        // spaced bands as the mapped ground grows across the low-altitude view.
+        float seam=tFbm(wind*vec2(.24,.08),groundFootprint*.28);
         float sand=smoothstep(.34,.62,seam+.09*basin+.14*(macro-.5));
-        float crest=sin(wind.x*23.+seam*17.+5.*detail)*tFilter(groundFootprint*3.66);
+        float crest=sin(wind.x*19.+seam*11.+4.*detail)*tFilter(groundFootprint*3.66);
         float fleck=tNoise(wind*19.)-.5;
         float gritMask=tFilter(groundFootprint*19.);
-        float seams=1.-smoothstep(.015,.095,abs(seam-.42));
+        float seams=1.-smoothstep(.012,.13,abs(seam-.42));
         float rock=1.-sand;
         vec3 tone=regolith*mix(vec3(.56,.61,.69),vec3(1.03,.96,.86),sand);
         tone*=.78+.39*detail+.36*(macro-.42)+.09*crest*sand
