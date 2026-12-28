@@ -2,6 +2,14 @@
 
 新会话读取 [执行约定](../AGENTS.md) 和 [当前状态索引](PROJECT_COMPLETION.md#当前状态索引)，按下表搜索所需符号，专项 Skill 把数值和细节放在 references。建筑设计的当前总览见 [ELYSANTHEM 水晶庭院建筑设计更新](FUTURE_COURTYARD_DESIGN.md)。本次会话的合并边界和日志遗留见 [会话交接记录](SESSION_HANDOFF_20261224.md)。
 
+### 2026-12-29 月球、木卫一与木卫二展厅重做
+
+- 按[天体建模规范](CELESTIAL_MODELING_STANDARD.md#太阳系展厅的观测锚点与程序补全)重新分清观测底图、命名地标、程序高度和展示光照。月球展厅沿用随包 LROC WAC 色图及 LOLA 派生高程，近景射纹和坑壁过滤随像素覆盖变化。固定 1440×1000 机位下，右下亮纹中心 RGB 中位数为 (226, 236, 227)，参考为 (227, 236, 225)。南部边缘取样 P99 从改前 78.38 降到 42.41，参考为 40.00，仍有少量高频边缘残差。
+- `src/scene/photoreal-solid-surface.js` 的 V43 程序月面与独立 `tools/moon-lab/` 对照页保留为单独版本链。Moon Lab 输出记录源修订 `07ab2ba8d792`，A 是 V43 程序原版，B 是同色图校准并保留程序位移，C 是展厅 LROC 色图与 LOLA 高程。隔离 Edge、GTX 1060 / D3D11 下三联和 A/B/C 单月视图均加载，控制台错误为 0。实拍在 `D:/CodexData/.codex/visualizations/2026/12/27/01a2b6df-d62f-7ce2-8af1-4ba01e3e3b46/gallery-standard-redev-20261229/moon-lab-v43/`。
+- 木卫一 `ioNaturalSurface` 更新为固定种子的自然硫沉积和不对称熔岩流带，热光与太阳反射分别输出。木卫二展厅调用新的 `europaGallerySurface`，由同一连续高度场生成断层、混沌冰区与法线，并以像素覆盖过滤近景。主场景仍使用旧 `europaSurface`，没有宣称两颗卫星有全球测量 DEM。
+- 修复展厅月球缩放半径下限和自定义焦距随视口重排。主构建、展厅构建、Moon Lab V43 构建、Io 近轨阶段检查和卫星专项检查均通过。隔离 Edge 全量覆盖月球、木卫一、木卫二和阿拉基斯的桌面/触控模拟，8/8 通过，72 张截图，控制台错误 0；整圈旋转为 −359.889° 到 −359.956°。回归 JSON 与截图见 `D:/CodexData/.codex/visualizations/2026/12/27/01a2b6df-d62f-7ce2-8af1-4ba01e3e3b46/gallery-standard-redev-20261229/ship-regression/`。触控是 Edge 模拟，没有实体手机结论。
+- 本轮只重新实现展厅卫星与其镜头/分类接线，没有改火星近轨和地表入口。Io/Europa 高度细节均为程序补全，不能作为真实高程测量。
+
 ### 2026-12-28 17:53 星核舱界面、星图跃迁与展厅三体交互
 
 - 旧入口把跃迁收进场景菜单，到达运镜又隐藏整条导航。星图和顶栏现在共用原有跃迁动作，到达时保留单个入口，弹层高于观测提示，退出键先关闭导航。实测银河系 → 太阳系 → 土星近轨 → 再次选目的地，见 `warp6/result.json`。
@@ -15,10 +23,6 @@
 木卫一展厅 `/gallery/#observer=sol-io` 已接入 `createPhotorealSolidWorld` 的 `io-sulfur-volcanic` 原型。固定种子为 `0x10B0A441`，使用 768 × 384 高度场，保留硫磺火山、暗熔岩和无大气设定，增加多层高度、火山地标、撞击细节和近景微地形。原入口和木卫一朝向继续保留。
 
 当前构建在隔离 Edge 中重新生成阿拉基斯、欧罗巴和木卫一海报，三个入口均通过。生成耗时约 8.6 秒、29.4 秒和 17.5 秒，控制台错误数为 0。证据文件为 `assets/observer-posters/world-arr-desert.webp`、`sol-europa.webp` 和 `sol-io.webp`。静态海报证明首帧与构图，尚未覆盖完整旋转、缩放和触屏流程。
-
-欧罗巴展厅 `/gallery/#observer=sol-europa` 现接入 `createPhotorealSolidWorld` 的 `cryo-tholin` 与 `europa-chaos` 原型。固定种子为 `0xE110BA42`，生成交错冰脊、混沌地形、撞击细节、连续法线和按屏幕像素淡入的近景结构。高度场使用 768 × 384，保留冷色冰壳、无大气设定和原入口。该模型用于观测风格的程序演绎，不宣称恢复真实欧罗巴高程。
-
-欧罗巴展厅 `/gallery/#observer=sol-europa` 现接入 `createPhotorealSolidWorld` 的 `cryo-tholin` 与 `europa-chaos` 原型。固定种子为 `0xE110BA42`，生成交错冰脊、混沌地形、撞击细节、连续法线和按屏幕像素淡入的近景结构。高度场使用 768 × 384，保留冷色冰壳、无大气设定和原入口。该模型用于观测风格的程序演绎，不宣称恢复真实欧罗巴高程。
 
 源文件语法、模块导入和 `node tools/build-gallery.mjs` 已通过。浏览器扩展拒绝本地页面观察权限，本轮没有完成海报与完整交互复验。
 

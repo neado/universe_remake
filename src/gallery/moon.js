@@ -89,12 +89,33 @@ const fragmentShader = terrain + /* glsl */ `
     // and magnified features keep their original contrast.
     float relief = light - diffuse;
     float sharp = smoothstep(.10, .52, abs(relief));
-    light = diffuse + relief * (.28 + .58 * resolved) * (1. - filterWeight * (.035 + .44 * sharp));
+    // At grazing incidence even a fully shadowed slope can have modest
+    // absolute contrast. Average these slopes only beyond three DEM posts
+    // per pixel, so a closer view recovers their original relief.
+    float grazingSpan = smoothstep(3., 3.8, span / pitch) * (1. - smoothstep(.12, .25, mu));
+    float damping = .035 + .44 * sharp + .085 * grazingSpan * smoothstep(.07, .26, abs(relief));
+    light = diffuse + relief * (.28 + .58 * resolved) * (1. - filterWeight * damping);
     light *= (.63 + .37 * smoothstep(.07, .98, mu)) * (.74 + .26 * grazing);
 
-    // Resolve fine ejecta in the mineral view without tinting the raw maps.
+    // Only the mineral view sharpens WAC detail in the SE highlands.
     float southeast = smoothstep(.22, .62, p.x) * smoothstep(.18, .47, -p.y);
-    vec3 sampleColor = texture2D(uColor, vUv, .22 - (uMode == 0 ? .48 * southeast : 0.)).rgb;
+    float colorBias = .22;
+    if (uMode == 0) {
+      // The bright ray near 55° E, 32° S anchors the contrast adjustment in
+      // lunar space. Keep its core intact and feather out across the flanks.
+      const vec3 rayCenter = vec3(.69468, -.52992, .48642);
+      float chord = length(p - rayCenter);
+      float flanks = smoothstep(.14, .215, chord) * (1. - smoothstep(.375, .50, chord));
+      // Project onto the ray's southwest tangent. The tail needs a slightly
+      // wider filter than the eastern flank at the same angular distance.
+      float alongTail = dot(p - rayCenter, vec3(-.61, -.79, 0.));
+      float tail = smoothstep(.0, .14, alongTail);
+      // One WAC row spans PI / 2048 radians. As multiple rows fall into
+      // a pixel, soften the mip bias before applying the band-ratio gains.
+      float footprint = span * (2048. / PI);
+      colorBias += southeast * mix(-.48, .24 + .22 * tail, flanks * smoothstep(1., 1.85, footprint));
+    }
+    vec3 sampleColor = texture2D(uColor, vUv, colorBias).rgb;
     float g = max(.08, sampleColor.g);
     // Enhance local differences between the WAC bands. Avoid drawing
     // artificial boundaries around maria or painting in crater rays.
@@ -172,6 +193,7 @@ export async function createGalleryMoon(THREE, radius) {
     new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader })
   );
   mesh.name = 'gallery-lro-moon';
+  mesh.userData.galleryOrbitRadius = radius;
   // Fit the reference disc using Plato, Copernicus, Tycho and Langrenus.
   mesh.rotation.set(.05502, -.02077, .32743, 'ZXY');
   mesh.userData.fitRadius = radius;

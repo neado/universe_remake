@@ -1455,9 +1455,26 @@ function installGlobeOrbit(v, globe, box, fit) {
   const { controls, camera, defaultCamPos, defaultTarget } = v;
   controls.enablePan = false;
   controls.minDistance = radius * 1.05;
-  controls.maxDistance = fit.distance * 3;
+  // Telescope-fit views supply explicit position and target instead of the
+  // generic fit.distance field. Derive the same distance before clamping.
+  const fitDistance = fit.distance ?? fit.position.distanceTo(fit.target);
+  controls.maxDistance = fitDistance * 3;
   const direction = fit.position.clone().sub(fit.target).normalize();
   v.resizeOrbit = () => {
+    const view = globe.userData.galleryView;
+    if (view) {
+      camera.fov = observerFov(view, camera.aspect);
+      camera.updateProjectionMatrix();
+      const distance = globe.userData.fitRadius * view.padding
+        / Math.sin(THREE.MathUtils.degToRad(view.fov * .5));
+      const nextPosition = direction.clone().multiplyScalar(distance).add(defaultTarget);
+      const scale = nextPosition.distanceTo(defaultTarget) / defaultCamPos.distanceTo(defaultTarget);
+      camera.position.sub(controls.target).multiplyScalar(scale).add(controls.target);
+      defaultCamPos.copy(nextPosition);
+      controls.maxDistance = distance * 3;
+      controls.update();
+      return;
+    }
     const next = computeFrustumFitCamera(box, camera.aspect, camera.fov, direction, 1.15, { spherical: true });
     const scale = next.distance / defaultCamPos.distanceTo(defaultTarget);
     camera.position.sub(controls.target).multiplyScalar(scale).add(controls.target);

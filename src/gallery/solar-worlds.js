@@ -551,8 +551,8 @@ export const SHOWCASE_WORLDS = [
     title: '木卫一 · Io（佩莱硫磺火山与暗瓣喷口）',
     systemId: 'sol',
     system: '太阳系 · Sol',
-    desc: '转动木卫一，寻找佩莱的红色沉积环和皮兰的暗色熔岩。火山位置参考观测资料，霜层、熔岩与热光由程序模拟。',
-    traits: ['太阳系卫星', '活跃硫磺火山', '真实地标坐标'],
+    desc: '转动木卫一，寻找佩莱的红色沉积环和皮兰的暗色熔岩。观测地标锚定位置，硫霜、沉积、熔岩起伏与热辐射由程序表现。',
+    traits: ['观测地标锚定', '程序硫霜与熔岩', '热光独立层'],
     load: async (THREE, radius) => {
       const { ioNaturalSurface } = await import('../scene/io-natural-surface.js');
       const sunUniform = { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() };
@@ -598,10 +598,10 @@ export const SHOWCASE_WORLDS = [
     title: '木卫二 · Europa（赤褐冰脊与交叉断层弧）',
     systemId: 'sol',
     system: '太阳系 · Sol',
-    desc: '放大赤褐色裂纹，观察交错的双脊与破碎冰原。冰面纹理与光泽依据观测特征模拟。',
-    traits: ['太阳系卫星', '冰脊断层弧', '地下海洋冰壳'],
+    desc: '沿观测断层线索观察交错冰脊与混沌冰原。全球高程未按测绘资料复原，地表起伏、冰色与反照率由程序演绎。',
+    traits: ['观测断层线索', '程序脊谷起伏', '冰壳外观演绎'],
     load: async (THREE, radius) => {
-      const { europaSurface } = await import('../scene/planet-surfaces.js');
+      const { europaGallerySurface: europaSurface } = await import('../scene/planet-surfaces.js');
       const sunUniform = { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() };
       const mat = new THREE.ShaderMaterial({
         uniforms: { uLight: sunUniform },

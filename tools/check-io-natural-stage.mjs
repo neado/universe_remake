@@ -140,7 +140,7 @@ fakePreview.discardOrbitPreview();
 // operations are stubbed; this rebuilds the actual stage when the key flips.
 let rebuilds=0;
 const realScene={camera:scene.camera,sceneRevision:0,renderer:{renderLists:{dispose(){}}},
-  deferSystemEntry:()=>false,takeSystemPreview:()=>null,applyQualityUniforms(){},
+  deferSystemEntry:()=>false,takeSystemPreview:()=>null,applyQualityUniforms(){},setShipVariant(){},
   buildOrbit(){
     rebuilds++;this.testStage?.dispose();
     this.testStage=AtlasScene.prototype.createOrbitStage.call(this,this.state.orbitBody,0,0);
@@ -173,7 +173,7 @@ try {
       state:{view:'solar',observation:{zoom:1}},ratio:1,qualityTier:'eco',
       qualityConfig:{atmosphereShellsEnabled:false},camera:new THREE.PerspectiveCamera(48,1.77),
       target:new THREE.Vector3(),offset:new THREE.Vector3(),goal:new THREE.Vector3(),
-      solarTime:0,setFov(){}};
+      solarTime:0,freeFlight:{state:{fromArrival:false}},setFov(){},retireMaterial(){}};
     ctx.camera.position.set(0,0,79);
     ctx.data=AtlasScene.prototype.buildSolar.call(ctx,procedural,systemSpec);
     return ctx;

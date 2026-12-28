@@ -1,8 +1,8 @@
 /**
- * ATLAS DRIFT 科学边界三档分级模块（实测观测 / 物理推演 / 科幻演绎）
+ * ATLAS DRIFT 科学边界三档分级模块（观测锚定 / 物理推演 / 科幻演绎）
  *
  * 用于万象展厅与观测面板统一明示天体数据来源：
- * - observed（实测观测）：太阳系实测探测器影像与物理参数锚定；
+ * - observed（观测锚定）：太阳系探测器影像与物理参数可追溯；每个图层仍须标出测量和程序补全边界；
  * - inferred（物理推演）：真实已确认/候选恒星与系外行星锚点，地表地貌/气候/卫星系由天体物理模型推演；
  * - fictional（科幻演绎）：原创架空或经典科幻致敬星系与巨构世界。
  */
@@ -10,10 +10,10 @@
 export const SCIENCE_TIERS = Object.freeze({
   observed: Object.freeze({
     id: 'observed',
-    label: '实测观测',
-    shortLabel: '实测观测',
+    label: '观测锚定',
+    shortLabel: '观测锚定',
     badgeClass: 'is-observed',
-    summary: '基于 NASA / ESA 探测器实测影像与轨道物理参数，着色器为程序化实时近似还原。',
+    summary: '存在可追溯的探测器影像或物理参数依据。具体图层分别说明实测地图、程序补全、增强色和展示光照，不暗示整颗表面均已测绘。',
   }),
   inferred: Object.freeze({
     id: 'inferred',
@@ -36,14 +36,14 @@ const OBSERVED_NOTES = {
   'sol-mercury': '水星实测重陨击玄武岩壳与卡洛里斯级盆地反照率（MESSENGER 信使号锚定）。',
   'sol-venus': '金星实测浓密硫酸云行星级 Y 字形暗紫外吸收波与 4 天超自转（Akatsuki / Pioneer 锚定）。',
   'sol-earth': '地球实测海陆反照率、气旋锋面云带与瑞利大气散射（MODIS / Blue Marble 锚定）。',
-  'sol-moon': '月面与高程来自 NASA/GSFC、Arizona State University、MIT 的 LRO 数据。矿物色差经增强，光照和阴影为模拟，仅供观赏。',
+  'sol-moon': '展厅全球色彩图与高程来自 NASA CGI Moon Kit 的 LROC WAC 和 LOLA 派生数据。增强色不是矿物丰度图，光照与掠射阴影由程序模拟，仅供观赏。',
   'sol-mars': 'Viking MDIM 全球影像与 MOLA 测高。近景岩层、细小起伏和风纹由程序模拟，光照与薄霾经过渲染处理。中心读数仅取自 MOLA。',
   'sol-jupiter': '木星实测多带急流、大红斑反气旋与朱诺号极区气旋结构（Juno / Cassini 锚定）。',
   'sol-saturn': '土星实测柔绒氨云带、北极六边形急流与卡西尼环缝光深剖面（Cassini 锚定）。',
   'sol-uranus': '天王星实测高倾角冰巨星甲烷大气与浅青极帽雾霾（Voyager 2 / JWST 锚定）。',
   'sol-neptune': '海王星实测深钴蓝甲烷对流、大暗斑伴生冰晶卷云与高速急流（Voyager 2 / Hubble 锚定）。',
-  'sol-io': '木卫一实测硫磺火山羽流、炽热熔岩破火山口与稀薄 SO₂ 大气（Galileo / Juno 锚定）。',
-  'sol-europa': '木卫二实测年轻水冰壳、赤褐卤水双脊裂纹与混沌破碎冰原（Galileo / Voyager 锚定）。',
+  'sol-io': '佩莱、皮兰等木卫一火山地标位置以 Galileo / Juno 观测为锚点。硫霜、沉积、熔岩起伏和热辐射由程序模拟，不表示定量高程测绘。',
+  'sol-europa': '断层与混沌区线索以 Galileo / Voyager 观测为锚点。当前冰脊高度、内部坡度、冰色与反照率由程序推演，不代表定量测绘。',
   'sol-enceladus': '土卫二实测高反照率新雪冰壳与南极虎皮条纹冰羽喷流（Cassini 锚定）。',
   'sol-titan': '土卫六实测浓厚氮-甲烷有机托林橙金大气霾层（Cassini-Huygens 锚定）。',
   'sol-triton': '海卫一实测逆行轨道、哈密瓜状冰火山地貌与暗色氮冰羽纹（Voyager 2 锚定）。',
@@ -58,7 +58,7 @@ export function classifyObserverScience(id, systemId = '') {
   const key = String(id || '').toLowerCase();
   const sys = String(systemId || '').toLowerCase();
 
-  // 1. 太阳系全系 -> 实测观测
+  // 1. 太阳系全系 -> 观测锚定，具体图层由备注说明
   if (sys === 'sol' || key.startsWith('sol-')) {
     const tier = SCIENCE_TIERS.observed;
     return {

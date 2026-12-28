@@ -7,7 +7,7 @@ const { join } = require('node:path');
 const assert = require('node:assert/strict');
 const [, , out, deviceFilter, idFilter] = process.argv;
 const base = 'http://127.0.0.1:' + (process.env.GALLERY_PORT || 4320) + '/gallery/';
-const ids = ['sol-io', 'sol-europa', 'world-arr-desert'];
+const ids = ['sol-moon', 'sol-io', 'sol-europa', 'world-arr-desert'];
 const devices = ['desktop', 'touch'];
 assert(out && (!deviceFilter || devices.includes(deviceFilter)) && (!idFilter || ids.includes(idFilter)));
 mkdirSync(out, { recursive: true });
@@ -49,7 +49,8 @@ function observe() {
 }
 
 async function exercise(browser, id, device) {
-  const touch = device === 'touch', width = touch ? 412 : 1440, height = touch ? 892 : 960;
+  const touch = device === 'touch', width = touch ? 412 : 1440;
+  const height = touch ? 892 : Number(process.env.GALLERY_DESKTOP_HEIGHT || 960);
   const p = await browser.newPage({ viewport:{width, height}, isMobile:touch, hasTouch:touch, deviceScaleFactor:1 });
   const cdp = touch && await p.context().newCDPSession(p);
   const dir = join(out, id, device);
@@ -136,11 +137,15 @@ async function exercise(browser, id, device) {
     });
     const auto = await sample('auto');
     await frames(14);
-    assert(Math.abs(delta(auto,await read()))>.08,'no auto rotation');
+    const autoTravel=Math.abs(delta(auto,await read()));
+    test.autoRotationDegrees=autoTravel;
+    if(id==='sol-moon') assert(autoTravel<.08,'moon reference pose should remain stable');
+    else assert(autoTravel>.08,'no auto rotation');
     await hit('#hud-switch');await hit('[data-level="full"]');
     test.controls = await controls();
     assert(test.controls.every(b=>b.ok),JSON.stringify(test.controls));
-    await hit('#ctrl-autorotate.is-active');
+    if(await p.locator('#ctrl-autorotate').evaluate(el=>el.classList.contains('is-active')))
+      await hit('#ctrl-autorotate');
     await hit('#ctrl-reset');await frames(3);
     const home=await sample('home',true);
     await hit('#hud-switch');await hit('[data-level="off"]');
@@ -186,7 +191,8 @@ async function exercise(browser, id, device) {
       test.landscape = await controls();
       assert(test.landscape.every(b=>b.ok),JSON.stringify(test.landscape));
       const wide=await sample('landscape',true);
-      assert(wide.distance<home.distance*.86,'landscape refit');
+      if(id==='sol-moon') assert(Math.abs(wide.distance/home.distance-1)<1e-5,'moon telescope fit changed distance');
+      else assert(wide.distance<home.distance*.86,'landscape refit');
       await p.setViewportSize({width,height});await frames(6);await hit('#ctrl-reset');await frames(4);
       await sample('portrait',true);
       assert(diff((await read()).p,home.p)<1e-5,'portrait refit');
