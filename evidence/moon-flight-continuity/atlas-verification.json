@@ -1,0 +1,9 @@
+{
+  "name": "atlas-verification",
+  "cmd": "python",
+  "args": [
+    "tools/check-moon-flight-atlas.py"
+  ],
+  "status": 0,
+  "ms": 1798
+}

@@ -1,7 +1,9 @@
+import { attachMoonFlightMap, moonMapGLSL } from '../../scene/moon-flight-map.js';
+
 /**
  * 月球（Moon · id: 'moon'）太阳系原生 07+09 真身球体模块（终极精修 · sir3-iii 切线梯度管线）
  *
- * - 第 0 帧：零延迟 256×256 `(37,17)` 切片表兜底渲染（Node 实例化 < 15ms）；
+ * - 第 0 帧起以随包 LROC 灰度和 LOLA 坡度约束大结构，程序层补足小尺度纹理；
  * - 极速异步烘焙 `1024×512`（`CHUNK_ROWS = 256`，单颗同步耗时严格 `< 380ms`）：
  *   1) 对齐 `sir3-iii/terrain.js` 架构：CPU 预计算平滑切线梯度 `uReliefTex` `(du, dv, tone, normH)` +
  *      `uFeatureTex` `(mare, ejecta, basaltTint, 1)`，全开 `LinearMipmapLinearFilter` (`anisotropy=4`)；
@@ -551,6 +553,7 @@ void main() {
 `;
 
 const FRAGMENT_SHADER = /* glsl */ `
+${moonMapGLSL}
 uniform sampler2D uNoiseTex;
 uniform sampler2D uReliefTex;
 uniform sampler2D uFeatureTex;
@@ -591,6 +594,11 @@ void main() {
   vec3 N = normalize(vObjNormal);
   vec3 sun = normalize(vLocalSun);
   vec3 toEye = normalize(vLocalToEye);
+  vec3 gradient;
+  float grey = moonBase(p, max(length(dFdx(p)),length(dFdy(p))), gradient);
+  vec3 baseColour = srgbToLin(grey * vec3(.86,.85,.83));
+  // Emphasise the broad slopes only in shading, leaving the pick sphere intact.
+  vec3 mappedN = normalize(N - 3. * gradient);
 
   vec3 highTitanium = srgbToLin(vec3(0.66, 0.69, 0.74));
   vec3 lowTitanium = srgbToLin(vec3(0.73, 0.70, 0.66));
@@ -599,9 +607,8 @@ void main() {
 
   if (uHasAtlas < 0.5) {
     float f = n3(p * 3.1) * 0.55 + n3(p * 7.8) * 0.30 + n3(p * 18.0) * 0.15;
-    float m = smoothstep(0.47, 0.68, f + 0.16 * (n3(p * 4.2 + 3.1) - 0.5));
-    vec3 albedo = mix(highlandTint * (0.68 + 0.28 * f), mix(highTitanium, lowTitanium, n3(p * 5.0)) * 0.66, m);
-    float mu = dot(N, sun);
+    vec3 albedo = baseColour * (.95 + .10 * f);
+    float mu = dot(mappedN, sun);
     float lit = max(0.0, mu) * smoothstep(-0.08, 0.07, mu);
     vec3 col = albedo * (srgbToLin(vec3(0.018, 0.024, 0.036)) + srgbToLin(vec3(1.02, 1.00, 0.96)) * spow(lit, 0.72));
     gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
@@ -623,17 +630,9 @@ void main() {
   float mE = n3((p + east * 0.004) * 38.0) - m0;
   float mN = n3((p + north * 0.004) * 38.0) - m0;
   vec3 microPerturb = (mN * north + mE * east) * 0.24;
-  vec3 nDetail = normalize(N + ((rel.g - 0.5) * north - (rel.r - 0.5) * east) * 1.62 + microPerturb);
-
-  // 极区局部平面投影融合（仅极点 3° 内平滑法线，绝不覆盖极区真实月海与撞击坑）
-  if (abs(p.y) > 0.955) {
-    float blend = smoothstep(0.955, 0.992, abs(p.y));
-    vec2 capUv = vec2(0.78, 0.34) + p.xz / TAU;
-    vec4 capR = texture2D(uReliefTex, capUv);
-    vec3 grad = vec3(0.5 - capR.r, 0.0, 0.5 - capR.g);
-    vec3 capN = normalize(N + 1.55 * (grad - dot(N, grad) * N));
-    nDetail = normalize(mix(nDetail, capN, blend));
-  }
+  float localWeight = smoothstep(0., PI / 512., length(p.xz));
+  vec3 nDetail = normalize(mappedN + localWeight *
+    (((rel.g - 0.5) * north - (rel.r - 0.5) * east) * 1.12 + microPerturb));
 
   float tone = rel.b;
   float hNorm = rel.a;
@@ -660,8 +659,12 @@ void main() {
   float regolith = (n3(p * 115.0) - 0.5) * 0.05 + (n3(p * 240.0) - 0.5) * 0.03;
   vec3 mareColor = mix(highTitanium, lowTitanium, basaltTint);
   vec3 tint = mix(highlandTint, mareColor, sat(mare));
-  vec3 albedo = tint * spow(clamp(tone + regolith, 0.18, 1.05), 1.18);
-  albedo = mix(albedo, ejectaColor, sat(ejecta * 0.62));
+  // Remove the procedural maria's original broad tone before applying the
+  // crater residue. WAC, rather than a second noise field, locates the seas.
+  float residue = tone - mix(.76,.62,mare);
+  vec3 albedo = baseColour * (1. + localWeight * clamp(1.35 * residue + regolith,-.35,.35));
+  albedo *= mix(vec3(1.),tint / max(.01,tint.g),.36 * localWeight);
+  albedo = mix(albedo, ejectaColor, sat(ejecta * 0.44) * localWeight);
 
   // 柔和 Lommel-Seeliger/Hapke 月面光学响应
   float viewZ = sat(dot(N, toEye));
@@ -719,6 +722,7 @@ export function createSolarMoonGlobe(THREE, radius) {
     fragmentShader: FRAGMENT_SHADER,
   });
 
+  attachMoonFlightMap(THREE, material);
   scheduleAtlasUpgrade(THREE, material);
 
   const geometry = new THREE.SphereGeometry(radius, 88, 60);

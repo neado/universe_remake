@@ -1,0 +1,9 @@
+{
+  "name": "lunar-link",
+  "cmd": "D:\\nodejs24\\node.exe",
+  "args": [
+    "tools/check-lunar-link.mjs"
+  ],
+  "status": 1,
+  "ms": 1026
+}

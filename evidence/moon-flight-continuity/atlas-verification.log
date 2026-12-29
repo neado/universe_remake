@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "width": 256,
+  "height": 128,
+  "bytes": 65536,
+  "heightRangeMetres": [
+    -7738.299259259259,
+    8633.54074074074
+  ],
+  "maxHeightErrorMetres": 40.0,
+  "maxGreyErrorCodes": 0.49999138771690355,
+  "sources": {
+    "lola-5760.webp": "1b9443793547e5f7aa5b1a5a46d448cc5d8b4f97248cd5bc7b5bfb5e3d0af973",
+    "lroc-4096.webp": "caa5c3c7575fd00381cd3dc9e3ea4a52408f76ff8d40b5be6a8eb3516009bbbb"
+  },
+  "rg8Sha256": "fc939d0e0155bdbc5ee702f4b85706795d6329b164b013888ea8cbce3e351f40",
+  "moduleSha256LF": "575c7da6d868ef735e4458d69b7e8644daa43be672f6ecd8275c7eb797340692"
+}

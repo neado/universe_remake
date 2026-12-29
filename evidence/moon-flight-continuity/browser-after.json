@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "label": "final",
+  "title": "ATLAS DRIFT · 深空远征",
+  "build": {
+    "indexSha256": "17e0044f675a5fb5afa4b79ca4eb7e001ead1206ac17b9a1c9b20b180a861d43",
+    "appSha256": "c926f3f520ab57e203452ccc832a2e62e5ac301f857c8bf8be2b1c456c117b1d"
+  },
+  "server": {
+    "pid": 24608,
+    "host": "127.0.0.1",
+    "port": 11909,
+    "distRoot": "D:\\Projects\\univee-remake2\\dist"
+  },
+  "browser": "Microsoft Edge headless, ANGLE SwiftShader",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "shots": [
+    {
+      "name": "moon-near-orbit",
+      "file": "D:\\Projects\\univee-remake2\\.cache\\moon-flight-continuity-final-20261229\\moon-near-orbit.png",
+      "location": "月球 · 近轨",
+      "appClass": "flight-mode",
+      "routeStage": "",
+      "height": "0",
+      "unit": "m",
+      "canvas": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "moon-descent-start",
+      "file": "D:\\Projects\\univee-remake2\\.cache\\moon-flight-continuity-final-20261229\\moon-descent-start.png",
+      "location": "月球 地表",
+      "appClass": "approaching surface-mode",
+      "routeStage": "悬停 · 降轨滑行",
+      "height": "91.4",
+      "unit": "km",
+      "canvas": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "moon-ground",
+      "file": "D:\\Projects\\univee-remake2\\.cache\\moon-flight-continuity-final-20261229\\moon-ground.png",
+      "location": "月球 地表",
+      "appClass": "surface-mode",
+      "routeStage": "悬停 · 降轨滑行",
+      "height": "91.4",
+      "unit": "km",
+      "canvas": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "moon-ascent-start",
+      "file": "D:\\Projects\\univee-remake2\\.cache\\moon-flight-continuity-final-20261229\\moon-ascent-start.png",
+      "location": "月球 地表",
+      "appClass": "surface-mode approaching",
+      "routeStage": "悬停 · 垂直起飞",
+      "height": "2",
+      "unit": "m",
+      "canvas": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "name": "moon-returned-to-orbit",
+      "file": "D:\\Projects\\univee-remake2\\.cache\\moon-flight-continuity-final-20261229\\moon-returned-to-orbit.png",
+      "location": "月球 · 近轨",
+      "appClass": "flight-mode",
+      "routeStage": "悬停 · 垂直起飞",
+      "height": "2",
+      "unit": "m",
+      "canvas": {
+        "width": 1440,
+        "height": 900
+      }
+    }
+  ],
+  "errors": {
+    "page": [],
+    "console": [],
+    "failedRequests": []
+  }
+}

@@ -1,0 +1,1 @@
+{"status":"PASS","runs":[{"hz":30,"reduced":false,"length_m":17.17,"orbited":"moon"},{"hz":60,"reduced":true,"length_m":17.17,"orbited":"moon"},{"hz":120,"reduced":false,"length_m":17.17,"orbited":"moon"}],"emptyRecall":true,"scope":"Node / Three scene and controls, not GPU or device QA"}

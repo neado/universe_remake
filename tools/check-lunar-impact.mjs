@@ -4,6 +4,8 @@ import { MathUtils, PerspectiveCamera } from 'three';
 import { AtlasScene } from '../src/scene.js';
 import { buildIntraSystemWarpTargets } from '../src/scene/atlas-warp-drive.js';
 import { SOLAR_BODIES } from '../src/world-data.js';
+import { createEntryDome } from '../src/scene/entry-view.js';
+import { flightProfile } from '../src/scene/earth-moon-flight.js';
 
 const api = AtlasScene.prototype;
 const targets = buildIntraSystemWarpTargets(null, SOLAR_BODIES);
@@ -18,15 +20,21 @@ assert.equal(mesh.children.length, 0);
 assert.equal(mesh.geometry.index.count / 3, 10384);
 assert(stage.group.getObjectByName('grand-orbit-parent:earth'));
 
-// Run the scalar portion of the emitted GLSL with known per-pixel footprints.
-// This is a profile test; only the browser can check the actual derivatives.
-const profile = shader.match(/float impact\([^{}]+\{[^{}]*?float d = [^;]+;([^{}]+)\}/)?.[1];
-assert(profile?.includes('dFdx(cell)') && profile.includes('dFdy(cell)'));
+// Guided flight renders the tangent dome, not satelliteMesh's former
+// impact(cell) function. Exercise the scalar profile actually used there.
+assert(mesh.userData.lunarOrbitGuide && mesh.material.uniforms.uMoonMap);
+const dome = createEntryDome(flightProfile(stage.scale.flightWorld));
+const horizon = dome.material.fragmentShader;
+const profile = horizon.match(/float lgPitProfile\([^{}]+\{([^{}]+)\}/)?.[1];
+assert(profile);
+assert.match(horizon,/R\*max\(length\(dFdx\(site\)\),length\(dFdy\(site\)\)\)/);
+assert.match(horizon,/lgPitProfile\(d,lod\/\(pitch\*radius\),rim\)/);
+assert.match(shader,/moonBase\(p, max\(length\(dFdx\(p\)\),length\(dFdy\(p\)\)\)/);
 const impact = compileFunction(profile.replace(/\bfloat\b/g, 'const'),
-  ['max', 'abs', 'length', 'smoothstep', 'dFdx', 'dFdy', 'r', 'd', 'cell']).bind(
-    null, Math.max, Math.abs, Math.abs, (a, b, x) => MathUtils.smoothstep(x, a, b), p => p.x, p => p.y);
+  ['abs', 'smoothstep', 'd', 'span', 'rim']).bind(
+    null, Math.abs, (a, b, x) => MathUtils.smoothstep(x, a, b));
 for (const r of [.10, .19, .32]) {
-  const sample = (d, x, y) => impact(r, d, { x: x*r, y: y*r }) / r;
+  const sample = (d, x, y) => impact(d, Math.max(Math.abs(x*r),Math.abs(y*r)) / r, .32);
   assert.equal(sample(0, .03, .03), -1);
   assert(Math.abs(sample(.9, .03, .03) - .32) < 1e-8);
   assert(sample(.9, .12, .03) < .20 && sample(0, .12, .03) < -.90);
@@ -41,6 +49,9 @@ for (const r of [.10, .19, .32]) {
     }
   }
 }
+dome.material.uniforms.rock.value.dispose();
+dome.material.dispose();
+dome.geometry.dispose();
 
 const earth = open(find('earth'));
 const companion = earth.group.getObjectByName('grand-orbit-companion-moon:moon');
@@ -48,6 +59,8 @@ const entry = api.createApproachGlobe.call({ state: { seed } }, { ...target, vis
 const generic = companion.material.fragmentShader;
 assert(!generic.includes(profile));
 assert.equal(entry.material.fragmentShader, generic);
+assert(!companion.material.uniforms.uIceMode && !entry.material.uniforms.uIceMode);
+assert(!companion.material.uniforms.uMoonMap && !entry.material.uniforms.uMoonMap);
 for (const [accepted, raw, state] of [
   [true, { ...target, body: { ...moon, parentId: 'earth' } }],
   [true, { ...moon, isMoon: true, parentId: 'earth' }, { selectedMoon: 'moon' }],
@@ -59,7 +72,11 @@ for (const [accepted, raw, state] of [
   [false, target, { systemSpec: { id: 'sol', planets: [{ ...find('earth').body }] } }],
 ]) {
   const s = open(raw, state);
-  assert.equal(s.primary.material.fragmentShader, accepted ? shader : generic);
+  // The chart's natural globe can also be the unlabelled fallback. Only
+  // the canonical selection may claim direct-orbit observation controls.
+  assert.equal(!!s.primary.userData.lunarOrbitGuide, accepted);
+  assert.equal(!!s.primary.material.uniforms?.uIceMode, accepted);
+  assert.equal(s.primary.material.fragmentShader === shader, accepted);
   s.dispose();
 }
 for (const id of ['ganymede', 'iapetus']) {

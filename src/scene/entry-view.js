@@ -15,6 +15,8 @@ export { chaseRange } from './flight-framing.js';
 import { createTipVortices } from './earth-wing-wakes.js';
 import { createFlightMotion } from './earth-flight-motion.js';
 import { landingRelief } from './landing-relief.js';
+import { attachMoonFlightMap } from './moon-flight-map.js';
+import { createMoonFlightFrame } from './moon-flight-frame.js';
 
 const { smoothstep, clamp, lerp } = THREE.MathUtils;
 const rad = Math.PI / 180;
@@ -53,7 +55,7 @@ export function earthDescentPhase(height) {
 }
 
 export function createEntryDome(profile=flightProfile('mars'), site, terrain, preparedOrbit) {
-  const relief=profile.lunar ? null : landingRelief(terrain?.geometry);
+  const relief=landingRelief(terrain?.geometry);
   const material = new THREE.ShaderMaterial({
     uniforms: {
       uEarthObservation:{ value:0 }, uIceMode:{ value:0 },
@@ -80,7 +82,11 @@ export function createEntryDome(profile=flightProfile('mars'), site, terrain, pr
   });
   const dome = new THREE.Mesh(new THREE.SphereGeometry(910,40,24),material);
   dome.name='Approach limb';
-  if(profile.lunar) material.name='MoonHorizon';
+  if(profile.lunar) {
+    material.name='MoonHorizon';
+    attachMoonFlightMap(THREE,material);
+    dome.userData.moonFrame=createMoonFlightFrame(site,material.uniforms);
+  }
   dome.renderOrder=-6;
   dome.frustumCulled=false;
   if (profile.id==='mars') {
@@ -219,6 +225,7 @@ export function captureEntryView(scene, player) {
   camera.getWorldDirection(heading).applyQuaternion(turnFrame);
   return {
     ...stage.flightEye, height, fraction, startArc:start.arc, startX:start.x, startYaw:start.yaw,
+    ...(stage.moonTrack ? { moonTrack:stage.moonTrack.toArray() } : {}),
     heading:player.yaw ?? 0, trim:(player.pitch ?? -.06)+.06, bank:player.bank ?? 0,
     fov:camera.fov, yaw:Math.atan2(-heading.x,-heading.z),
     pitch:Math.asin(clamp(heading.y,-1,1)), first:player.camera==='first'||player.camera==='cockpit',
@@ -233,6 +240,7 @@ export function captureFlyby(camera, flight, planet, world='mars') {
   if (!profile || !planet || flight?.approachCandidate?.id!==world) return null;
   const ratio = flight.approachCandidate.altitudeRatio;
   const shipHeight = clamp(ratio * profile.radiusKm * 1000, 500, 18000000);
+  const fraction=profile.join(shipHeight);
   // Reconstruct the displayed radius, including chart mode and moon scaling.
   // The dome is sampled from the eye, but the descent starts at hull altitude.
   const radius = up.subVectors(flight.position, planet).length() / (1 + ratio);
@@ -248,7 +256,11 @@ export function captureFlyby(camera, flight, planet, world='mars') {
   const bearing=Math.hypot(velocity.x,velocity.z)>.001 ? Math.atan2(-velocity.x,-velocity.z) : azimuth;
   const delta=azimuth-bearing;
   return {
-    height, fraction:profile.join(shipHeight), fov:camera.fov, first:false, fromChart:true,
+    height, fraction, fov:camera.fov, first:false, fromChart:true,
+    ...(profile.lunar ? {
+      startArc:profile.pose(fraction).arc,
+      moonTrack:turnFrame.invert().multiply(new THREE.Quaternion().setFromAxisAngle(north,bearing)).toArray(),
+    } : {}),
     yaw:Math.atan2(Math.sin(delta),Math.cos(delta)), pitch:Math.asin(clamp(heading.y,-1,1)),
   };
 }
@@ -309,7 +321,10 @@ function setLandscape(scene, path, altitude, view, align) {
     if (latitude) u.sun.value.set(.59,latitude>0?-.115:-.047,-.81).normalize();
   }
   if (approach.profile && approach.profile.id!=='mars') {
-    updateCompanion(u,approach.profile,dome.userData.origin,path,height);
+    if (approach.profile.lunar) {
+      const arm=view?.fromChart ? 1-align : 1;
+      dome.userData.moonFrame.approach(dome,path.arc,view,align,offsetX*arm,offsetZ*arm);
+    } else updateCompanion(u,approach.profile,dome.userData.origin,path,height);
     u.cloudTime.value=path.free ? path.cloudStart+path.time : path.time;
   } else {
     const a=setMoon(base.uPhobos.value,MARTIAN_MOONS[0],path,height,solarTime);
@@ -681,6 +696,14 @@ export function prepareFlightOrbit(scene, stage, stars, sunGroup, originX, origi
   anchor.x+=originX;
   anchor.z+=originZ;
   const q0=new THREE.Quaternion().setFromUnitVectors(north,anchor.normalize()).invert();
+  const lunarFrame=dome.userData.moonFrame;
+  if (lunarFrame) {
+    stage.moonTrack=lunarFrame.route;
+    if (stage.primary.userData.solarMoonNative) {
+      lunarFrame.alignGlobe(stage.primary,q0,path.arc);
+      stage.primary.material.uniforms.uLight.value.copy(localSun).applyQuaternion(q0.clone().invert());
+    }
+  }
   const normal=new THREE.Vector3();
   const toLocal=new THREE.Quaternion();
   // The transit rig uses world axes. In local flight rotate the solar key
@@ -702,7 +725,7 @@ export function prepareFlightOrbit(scene, stage, stars, sunGroup, originX, origi
     // The native sphere and local horizon use the same navigation anchor.
     // Special observation modes still need the comparison shader.
     const mapped = profile.id==='mars' && hasMarsFlightMaps;
-    const showcase = !mapped && stage.primary.userData.showcaseMaterialReady &&
+    const showcase = !lunarFrame && !mapped && stage.primary.userData.showcaseMaterialReady &&
       stage.primary.userData.showcaseMaterialCompiled !== false && !join.active &&
       !transition && !(u.uIceMode?.value > 0);
     dome.userData.finishOrbitLink?.();
@@ -735,6 +758,7 @@ export function prepareFlightOrbit(scene, stage, stars, sunGroup, originX, origi
     dome.userData.selectAltitude?.(h);
     u.cloudElapsed.value=weatherTime;
     dome.quaternion.setFromUnitVectors(north,normal);
+    if (lunarFrame) tangent.copy(dome.quaternion);
     if (join.active) {
       const radius=1000*profile.radiusKm;
       const initial=Math.asin(join.sine);
@@ -751,6 +775,14 @@ export function prepareFlightOrbit(scene, stage, stars, sunGroup, originX, origi
       correction.setFromUnitVectors(inward,join.ray).slerp(identity,tilt);
       dome.quaternion.premultiply(correction);
     }
+    step.applyQuaternion(toLocal.setFromUnitVectors(normal,north));
+    eye.offsetX=step.x;
+    eye.offsetZ=step.z;
+    if (lunarFrame) {
+      u.sun.value.copy(localSun);
+      const arm=join.active ? join.blend : 1;
+      lunarFrame.orbit(dome,path.arc,q0,tangent,join,step.x*arm,step.z*arm);
+    }
     if (lights) {
       lights.light.position.copy(u.sun.value).applyQuaternion(dome.quaternion).multiplyScalar(64);
       lights.light.color.setRGB(1,.95,.87);
@@ -758,9 +790,6 @@ export function prepareFlightOrbit(scene, stage, stars, sunGroup, originX, origi
       lights.ambient.intensity=profile.lunar ? .42 : .96;
       lights.ambient.position.copy(normal);
     }
-    step.applyQuaternion(toLocal.setFromUnitVectors(normal,north));
-    eye.offsetX=step.x;
-    eye.offsetZ=step.z;
     normal.applyQuaternion(q0);
     u.crossTrack.value=path.x+eye.offsetX+Math.asin(clamp(normal.x,-1,1))*profile.radiusKm*1000;
     u.longitude.value=-path.arc-eye.offsetZ+Math.atan2(-normal.z,normal.y)*profile.radiusKm*1000;
@@ -774,7 +803,7 @@ export function prepareFlightOrbit(scene, stage, stars, sunGroup, originX, origi
       u.moonR.value.y=satellite.w;
       u.moonLit.value.set(.5*(1-u.sun.value.dot(u.ph.value)),.5*(1-u.sun.value.dot(u.de.value)));
     } else {
-      updateCompanion(u,profile,dome.userData.origin,path,h);
+      if (!lunarFrame) updateCompanion(u,profile,dome.userData.origin,path,h);
       u.cloudTime.value=path.time;
     }
     // Keep the tangent coordinates for the exact first approach frame.

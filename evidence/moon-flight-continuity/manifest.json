@@ -1,0 +1,132 @@
+[
+  {
+    "file": "CHANGELOG.md",
+    "bytes": 28638,
+    "sha256": "53199fbb77e2cfa2e41ac6fb08834245f6228611b57f904189055bceb1356f59"
+  },
+  {
+    "file": "docs/CELESTIAL_MODELING_STANDARD.md",
+    "bytes": 29347,
+    "sha256": "2a9d1ee68a03e9972cebdcdf42c251a02044c421922f9bff9d46ffd7961ecbed"
+  },
+  {
+    "file": "docs/KNOWLEDGE_BASE.md",
+    "bytes": 125370,
+    "sha256": "e491c2b3c525f18f4dfad871296cbf676a3ce097095f000f4f4a9e83615e555c"
+  },
+  {
+    "file": "docs/MOON_FLIGHT_CONTINUITY.md",
+    "bytes": 11832,
+    "sha256": "89413ebb9500819ed38085b30a2dc4f6e4c039c7b6d9dd5bf573704a26f8d161"
+  },
+  {
+    "file": "evidence/moon-flight-continuity/atlas-verification.json",
+    "bytes": 146,
+    "sha256": "c699721794002724f8c6b56fbca2ddabfb47ae7043c366caf35bb9686ae64e65"
+  },
+  {
+    "file": "evidence/moon-flight-continuity/atlas-verification.log",
+    "bytes": 613,
+    "sha256": "3d6887c585e4ee54f956a6edafa661220982f6e67469d3ec3a5ed47460b1ef80"
+  },
+  {
+    "file": "evidence/moon-flight-continuity/browser-after.json",
+    "bytes": 2581,
+    "sha256": "ab7b6bea952346fb89bcd80c5e7929e5359c96d2808b0325e495fb2a57f1c1f5"
+  },
+  {
+    "file": "evidence/moon-flight-continuity/browser-comparison.png",
+    "bytes": 1696261,
+    "sha256": "bfc4e85355841d9a40f4ed0c3a4731e38e089a58412bd072aa32f84a1e428c20"
+  },
+  {
+    "file": "evidence/moon-flight-continuity/continuity.json",
+    "bytes": 160,
+    "sha256": "e8ffa243667422a176e80196761280a903d27e0ac1f9b6e7efb46762a508d194"
+  },
+  {
+    "file": "evidence/moon-flight-continuity/continuity.log",
+    "bytes": 3136,
+    "sha256": "f529556c6f251f5012600367cab35ca8dc640291940c8523e74055bc74b9c8c0"
+  },
+  {
+    "file": "evidence/moon-flight-continuity/lunar-link-stale-fixture.json",
+    "bytes": 148,
+    "sha256": "bb4369ee9000deebff60ac12bfa4e677e82f26dd94709aa4057c9642616031c6"
+  },
+  {
+    "file": "evidence/moon-flight-continuity/lunar-link-stale-fixture.log",
+    "bytes": 730,
+    "sha256": "960b94c340ea2f7881c717c21dac3fff14759261cd386a08ec082be74dd3452f"
+  },
+  {
+    "file": "evidence/moon-flight-continuity/lunar-link.json",
+    "bytes": 126,
+    "sha256": "27bce20a2c9d69d781688872c1d313460ec36a2f30493bb54d2df6348e27a609"
+  },
+  {
+    "file": "evidence/moon-flight-continuity/lunar-link.log",
+    "bytes": 291,
+    "sha256": "29429d9ed1fd15a7c452a8f9f3ac7d950b6271d739e41f8f829f282e394836f5"
+  },
+  {
+    "file": "src/celestial-observers/sol-moons/moon-globe.mjs",
+    "bytes": 28968,
+    "sha256": "e4740101ca43d17cabd2bf58ae5e4d7108e12d39d5a5b7e073b373d0d1dd74b2"
+  },
+  {
+    "file": "src/scene/entry-view.js",
+    "bytes": 40829,
+    "sha256": "e384e2689fdcc3bb8d72880cd16e8504fbf0cdf9d905e1e9ba5678a11bda677d"
+  },
+  {
+    "file": "src/scene/grand-orbit.js",
+    "bytes": 29820,
+    "sha256": "d6238991ac079540abdada62d8dadbc59b29d36f73899928458124133ef7e74a"
+  },
+  {
+    "file": "src/scene/moon-flight-atlas.generated.js",
+    "bytes": 93494,
+    "sha256": "5aa13cf722b55c2a6f499b7bdcfe2da8766e267e80f4c9fa3d5faa941144775d"
+  },
+  {
+    "file": "src/scene/moon-flight-frame.js",
+    "bytes": 3903,
+    "sha256": "0a9fab0796c7e6054c1f2e5a59b3fdf467319a399a08b9da30433ead5d3417c2"
+  },
+  {
+    "file": "src/scene/moon-flight-ground.js",
+    "bytes": 4902,
+    "sha256": "08d074f06cfd76a7d25ae27f8fb73736696a2c3805a1938215c54057be7ab488"
+  },
+  {
+    "file": "src/scene/moon-flight-map.js",
+    "bytes": 2821,
+    "sha256": "a6bfd5e8a9817824896935c9ccb21e8745ffbb37f529529e457ef4300f590d59"
+  },
+  {
+    "file": "tools/check-lunar-impact.mjs",
+    "bytes": 4649,
+    "sha256": "3f147f185a22783b876f207e671f3f52ddc7ee2524b0cc1cf71f88867bc36ac0"
+  },
+  {
+    "file": "tools/check-lunar-link.mjs",
+    "bytes": 8824,
+    "sha256": "f4489c01d0faed8a4e20191a10e53a0a94c7d91d8092946402a06ba55d702fe3"
+  },
+  {
+    "file": "tools/check-moon-flight-atlas.py",
+    "bytes": 3872,
+    "sha256": "8ddc9f5bd593c6ba7dc3748f884cc6d3d9b8c4aaeb4ec6931960919382c3ee17"
+  },
+  {
+    "file": "tools/check-moon-flight-continuity.mjs",
+    "bytes": 11072,
+    "sha256": "016ae473299902e2ea2f5c9753b81d60ccb2b333bd92988a127be9abfa605fca"
+  },
+  {
+    "file": "tools/test-moon-flight-continuity-browser.mjs",
+    "bytes": 7574,
+    "sha256": "f5ede8d15a2389cfaea5a749388dca3fe365e8c773eaa8c92ec3664aea25b1b6"
+  }
+]

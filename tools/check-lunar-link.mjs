@@ -14,6 +14,8 @@ import { AtlasScene } from '../src/scene.js';
 import { advanceApproach, ORBIT_LEVEL } from '../src/scene/planet-approach.js';
 import { ExpeditionLedger } from '../src/expedition-ledger.js';
 import { SOLAR_BODIES, terrainHeight } from '../src/world-data.js';
+import { leaveWindmill } from '../src/windmill-task.js';
+import { ROOM_COPY } from '../src/courtyard-play.js';
 
 const source = readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
 const html = readFileSync(new URL('../index.html',import.meta.url),'utf8');
@@ -23,8 +25,8 @@ assert.match(source,/case 'KeyX'.*fieldBoard\(\)/);
 assert.match(source,/case 'Space'.*launch\(\)/);
 const functions = [
   'captureSolarContext','currentMoonEntries','selectedMoonEntry','resolveLandingTarget',
-  'resetGroundMotion','enterSurface','toggleCourse','togglePortrait','movementAction',
-  'recordDiscovery','activeLunarLink','ridingLunarLink','lunarShuttle','fieldInput',
+  'resetGroundMotion','enterSurface','toggleCourse','togglePortrait','movementAction','atHatch',
+  'recordDiscovery','activeLunarLink','ridingLunarLink','lunarShuttle','fieldInput','commitSurveyInput',
   'updateSurveyHUD','updateMovementHUD','performAction','runGround','updatePlayer',
   'fieldBoard','boardShip','findMarker','setApproach','finishApproach','changeFlight',
   'launch','enterOrbitMode','returnToObservation',
@@ -43,11 +45,15 @@ function journey(hz,reduced) {
   const state = {
     seed:'ATLAS-7',view:'solar',selectedPlanet:'earth',selectedMoon:'moon',selectedSystemId:'sol',
     player:{},shield:100,discoveredIds:new Set(),surfaceDelta:1/hz,reduceEffects:reduced,
+    // Match the current main.js state shape used by resetGroundMotion.
+    groundLens:{side:1,zoom:1},
   };
   const elements = new Map();
   function byId(id) {
     if (!elements.has(id)) elements.set(id,{
-      hidden:true,querySelector:s=>byId(id+' '+s),getAttribute:noop,setAttribute:noop,
+      hidden:true,textContent:'',disabled:false,value:0,dataset:{},style:{},
+      lastElementChild:{textContent:''},classList:{add:noop,remove:noop,toggle:noop},
+      querySelector:s=>byId(id+' '+s),getAttribute:noop,setAttribute:noop,
     });
     return elements.get(id);
   }
@@ -60,12 +66,15 @@ function journey(hz,reduced) {
     direction:new THREE.Vector3(),angles:new THREE.Euler(0,0,0,'YXZ'),
   });
   const bindings = {
-    flightWorld,flightProfile,marsReturnPose,
+    flightWorld,flightProfile,marsReturnPose,leaveWindmill,ROOM_COPY,
+    drawWindControls:noop,windContext:()=>null,windPrompt:()=>null,
     ...movement,...survey,...travel,...instrument,advanceApproach,ORBIT_LEVEL,terrainHeight,SOLAR_BODIES,
-    performance:{now:()=>now},document:{pointerLockElement:null},canvas:{},state,scene,byId,
-    held:new Set(),systemRequestToken:0,surfaceRequestToken:0,audio:{play:noop},
+    performance:{now:()=>now},document:{pointerLockElement:null,querySelector:s=>byId(s)},canvas:{},state,scene,byId,
+    held:new Set(),screenPad:{keys:new Set(),mode:'chart'},systemRequestToken:0,surfaceRequestToken:0,audio:{play:noop},
     ledger:new ExpeditionLedger({storage}),reduceFlightMotion:()=>reduced,
-    toast:noop,updateInterface:noop,requestAppFrame:noop,worldDisplayName:body=>body.name,
+    toast:noop,updateInterface:noop,updateHabitatViews:noop,requestAppFrame:noop,
+    fieldHUD:{motion:noop,keys:()=>new Set()},
+    worldDisplayName:body=>body.name,
     clamp:(x,min,max)=>Math.min(max,Math.max(min,x)),renderPlanetList:noop,
     atlasWarpDrive:{isActive:()=>false},
   };

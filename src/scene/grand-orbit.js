@@ -202,7 +202,10 @@ export function createGrandOrbitStage({
 
   const updaters = [];
   const disposers = [];
-  const solarMoonShowcase = isMoon && id === 'moon' && parentBody?.id === 'earth'
+  // A guided lunar orbit owns the same native controls and map as the chart.
+  // Replacing its material asynchronously would detach the live uIceMode.
+  // Standalone showcase stages retain the V43 worker and its existing payload.
+  const solarMoonShowcase = !profile?.lunar && isMoon && id === 'moon' && parentBody?.id === 'earth'
     && (!body?.systemId || body.systemId === 'sol');
   const solarMarsShowcase = !isMoon && id === 'mars' && (!body?.systemId || body.systemId === 'sol');
 

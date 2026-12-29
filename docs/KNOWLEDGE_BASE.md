@@ -2,6 +2,13 @@
 
 新会话读取 [执行约定](../AGENTS.md) 和 [当前状态索引](PROJECT_COMPLETION.md#当前状态索引)，按下表搜索所需符号，专项 Skill 把数值和细节放在 references。建筑设计的当前总览见 [ELYSANTHEM 水晶庭院建筑设计更新](FUTURE_COURTYARD_DESIGN.md)。本次会话的合并边界和日志遗留见 [会话交接记录](SESSION_HANDOFF_20261224.md)。
 
+### 2026-12-29 月球全景、引导近轨与地表接续
+
+- `src/scene/moon-flight-atlas.generated.js` 从随包 LROC WAC 和 LOLA 栅格生成 256×128 RG8。主月球、引导近轨、下降穹幕及返航共用同一灰度与大尺度坡度；每赤道格约 42.64 km，高程量化误差不超过 40 m。细坑、月壤与落区之外地形不是本图集的实测几何。
+- `src/scene/moon-flight-frame.js` 保留月固位置和观测方向，近轨/进近切换、离开、返航和图谱直接切入均按航迹弧长推进。局部着陆穹幕复用 `landingRelief`，不改动地面顶点、法线、颜色或索引；非引导预览保持 V43 工作线程。
+- `node tools/check-moon-flight-atlas.py`、`node tools/check-moon-flight-continuity.mjs`、`check-lunar-orbit-guide`、`check-lunar-impact`、`check-earth-moon-flight` 和 `check-grand-orbit` 通过。CPU 方向映射最大误差小于 `7.3e-16`，2521 帧最大角步长 `0.54233°`，36,481 个网格点高程编码差不超过 `0.125 m`。这不等于屏幕逐像素无缝。
+- 同路线主集成 Edge / SwiftShader 实测覆盖近轨、91.4 km 下降悬停、地面、起飞和返近轨，浏览器运行时错误 0。并排图与结构化结果在 `evidence/moon-flight-continuity/`，全分辨率最终截图位于主会话 `.cache/moon-flight-continuity-final-20261229/`，改前截图位于 `.cache/moon-flight-continuity-baseline-20261229/`。补齐旧 VM 夹具后，`check-lunar-link` 的 30 / 60 / 120 Hz 月球地表往返通过；实体 GPU 尚未复验。详细数据、来源、尺度与限制见[月球飞行连续性记录](MOON_FLIGHT_CONTINUITY.md)。
+
 ### 2026-12-29 木卫二与木卫三近轨极区法线
 
 - `src/celestial-observers/sol-moons/europa-globe.mjs` 取消与主纹理经纬无关的固定极区采样，局部坡度沿与冰面一致的 `uv` 求值，并在最后一个纬向纹素淡出经度歧义。`tools/check-europa-polar-normal.mjs` 用模块实际图集做 168 个 CPU 样点和 17 对对称样本，坡度误差最大 `4.34e-17`，单位向量误差最大 `2.22e-16`，接缝差 `8.72e-8`，极区过渡差 `3.26e-6`；非极区与旧法差小于 `1e-12`。

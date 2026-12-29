@@ -1,0 +1,14 @@
+:38
+  state.groundLens.orbit = null;
+                         ^
+
+TypeError: Cannot set properties of undefined (setting 'orbit')
+    at resetGroundMotion (<anonymous>:38:26)
+    at Object.enterSurface (<anonymous>:129:3)
+    at journey (file:///D:/Projects/univee-remake2/.cache/moon-flight-continuity-20261229/tools/check-lunar-link.mjs:76:14)
+    at file:///D:/Projects/univee-remake2/.cache/moon-flight-continuity-20261229/tools/check-lunar-link.mjs:136:13
+    at ModuleJob.run (node:internal/modules/esm/module_job:377:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:671:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.11.1
