@@ -9,7 +9,7 @@
  *      并被多条横贯半球的浅银灰年轻裂谷沟槽带（Uruk / Tiamat / Mashu Sulci）真实切穿、走滑错断；暗区内含柔和古残晕坑（Palimpsests）；
  *   2) **终结车轮辐条直线放射纹**：完整移植 `sir3-iii/terrain.js` 经典羽状射线算法——以高度场 `h[k]` 实时扰动方位角 +
  *      双频非对称羽瓣 (`thin` + `lobes`) + 破碎粒化溅射斑，雕刻 Osiris / Tros / Phocis / Kittu / Melkart 5 座自然雪白辐射冰坑；
- *   3) **16,000+ 座多年代归平叠压撞击坑**：80% 柔和老坑 + `lerp(mean, floor*0.66)` 截断叠压 + 极区平面融合 + 8 步硬件 Mipmap 软自阴影。
+ *   3) **16,000+ 座多年代归平叠压撞击坑**：80% 柔和老坑 + `lerp(mean, floor*0.66)` 截断叠压 + 极区局部法线融合 + 8 步硬件 Mipmap 软自阴影。
  *
  * 对外契约（100% 保持）：
  *   - createSolarGanymedeGlobe(THREE, radius)
@@ -662,22 +662,24 @@ void main() {
 
   vec2 uv = dirToEquirect(p);
   float cosLat = max(0.32, length(p.xz));
-  vec3 east = normalize(vec3(p.z + 1e-6, 0.0, -p.x));
+  // 保留中低纬原切线，在极区渐消偏移，极点与 dirToEquirect 同取零经线。
+  float capBlend = smoothstep(0.955, 0.992, abs(p.y));
+  vec3 east = (abs(p.x) + abs(p.z)) > 1e-5
+    ? normalize(vec3(p.z + (1.0 - capBlend) * 1e-6, 0.0, -p.x))
+    : vec3(1.0, 0.0, 0.0);
   vec3 north = normalize(cross(p, east));
 
   // 标杆 sir3-iii 单次硬件 Mipmap 采样读取切线梯度 (du, dv, normH, detail) + 特征图
   vec4 relief = texture2D(uReliefTex, uv);
   vec3 feat = texture2D(uFeatureTex, uv).rgb;
-  vec3 nDetail = normalize(N + ((relief.g - 0.502) * north - (relief.r - 0.502) * east) * 1.48);
+  vec3 reliefSlope = (relief.g - 0.502) * north - (relief.r - 0.502) * east;
+  vec3 nDetail = normalize(N + reliefSlope * 1.48);
 
-  // 极区局部平面投影融合（仅在极点 3° 内平滑法线，绝不把中纬度色彩贴到北极近景）
+  // 同一经纬的 RG 分别记录向东、向南高差。最后一行纹素内平滑消除经度歧义。
   if (abs(p.y) > 0.955) {
-    float blend = smoothstep(0.955, 0.992, abs(p.y));
-    vec2 capUv = vec2(0.84, 0.36) + p.xz / TAU;
-    vec4 capRel = texture2D(uReliefTex, capUv);
-    vec3 grad = vec3(0.502 - capRel.r, 0.0, 0.502 - capRel.g);
-    vec3 capN = normalize(N + 1.38 * (grad - dot(N, grad) * N));
-    nDetail = normalize(mix(nDetail, capN, blend));
+    float poleFade = smoothstep(0.0, PI / ${ATLAS_H}.0, length(p.xz));
+    vec3 capN = normalize(N + reliefSlope * (1.38 * poleFade));
+    nDetail = normalize(mix(nDetail, capN, capBlend));
   }
 
   // 8 步紧密连续硬件 Mipmap 软地形自阴影（避免大步长离散重影阶梯）

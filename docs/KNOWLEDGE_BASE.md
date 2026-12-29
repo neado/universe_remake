@@ -2,6 +2,25 @@
 
 新会话读取 [执行约定](../AGENTS.md) 和 [当前状态索引](PROJECT_COMPLETION.md#当前状态索引)，按下表搜索所需符号，专项 Skill 把数值和细节放在 references。建筑设计的当前总览见 [ELYSANTHEM 水晶庭院建筑设计更新](FUTURE_COURTYARD_DESIGN.md)。本次会话的合并边界和日志遗留见 [会话交接记录](SESSION_HANDOFF_20261224.md)。
 
+### 2026-12-29 木卫二与木卫三近轨极区法线
+
+- `src/celestial-observers/sol-moons/europa-globe.mjs` 取消与主纹理经纬无关的固定极区采样，局部坡度沿与冰面一致的 `uv` 求值，并在最后一个纬向纹素淡出经度歧义。`tools/check-europa-polar-normal.mjs` 用模块实际图集做 168 个 CPU 样点和 17 对对称样本，坡度误差最大 `4.34e-17`，单位向量误差最大 `2.22e-16`，接缝差 `8.72e-8`，极区过渡差 `3.26e-6`；非极区与旧法差小于 `1e-12`。
+- `src/celestial-observers/sol-moons/ganymede-globe.mjs` 将极区坡度改为沿当前贴图坐标读取，并消除极点附近东西切线的退化。`tools/check-ganymede-polar-normal.mjs` 检查 1536×768 图集的 188 个样点和 48 对极区样本，坡度误差最大 `9.55e-15`，单位向量误差最大 `2.22e-16`，非极区差 `2.24e-16`，接缝差 `1.225e-6`，极区过渡差 `7.13e-6`。图集为程序表现，不代表全球测量高程。
+- `node build.mjs` 后用独立 Edge / SwiftShader 实际从木星目录分别进入木卫二和木卫三近轨，1440×900 各捕获一张全视口截图；两次入口均到达对应天体，页面异常、console error 和请求失败为 0。截图与结果 JSON 在候选工作树 `evidence/main-galilean-browser/`。这是主图谱集成与当次渲染证据，不是实体 GPU 或逐帧无闪烁验收。
+
+### 2026-12-29 土星两极与环影投影
+
+- `src/gallery/solar-worlds.js` 保留土星北极六次谐波，把南极替换为圆形极冠渐变，避免 `abs(latitude)` 将北极六边形复制到南极。环影在压扁球面的世界空间偏移中先按赤道半径归一，再与倾斜环盘求交。
+- `node tools/check-gallery-saturn.mjs` 取得正式展厅工厂，检查 48 条 D/C/B/Cassini/A/F/Encke/Keeler 投影，跨 0.4、1、3 倍父缩放、相反入射方向与分点。最大 CPU 计算误差 `8.8e-11 km`；旧球面归一法在同一有限样本中最大偏差约 `1953.71 km`，不代表真实成像定位精度。源着色器检查同时覆盖北极六重周期、南极圆形蒙版、两极点和赤道。
+- 当前集成展厅构建在隔离 Edge（SwiftShader）里完成土星进入、两次上下拖动、太阳光预设、重置，5 张原生全视口截图，页面异常与 console error 为 0。证据在候选工作树 `evidence/saturn-browser/`。现有 520 个碎冰实例仍由 LOD 管理；当前展厅工厂未提供相机位置，本轮不宣称远景截图中已显示粒子，也未刷新土星海报。
+
+### 2026-12-29 水星实测材质就绪与展厅回退
+
+- `src/scene/mercury-natural-surface.js` 为每个水星实例提供 pending、measured、fallback 状态。两张 MESSENGER PDS 纹理分帧上传，只在两者就绪后原子切换；上传错误、失败或超时清理当前实例的暂存纹理，迟到任务不能覆盖状态。共享解码不受单实例超时影响。
+- `src/gallery/gallery.js` 在隐藏加载遮罩前等水星纹理就绪，显示实测数据与程序光照的分工；回退路径明确标成程序地貌。测绘纹理未就绪时不允许导出壁纸。海报捕获先固定机位，再等到 measured 并实绘；失败时保留旧海报并恢复展台。
+- `node tools/check-mercury-natural-stage.mjs` 通过：5 个正例、33 个反例，上传回退、超时隔离、取消清理均有覆盖。`node tools/build-gallery.mjs` 生成 19 模型、12 展品、166 观测项、132 个可预览天体。隔离 Edge 首访和关闭重进实测态、壁纸按钮与错误数通过；定向让两份水星 PDS 分包返回 503 后，程序回退标签、说明和重进也通过，意外错误为 0。仅本地展厅构建，未线上发布。
+- 依条件构建的水星海报已重新捕获 1/1，完成路径只接受 measured。实测与程序回退浏览器原图、结构化结果和旧海报并排图位于候选工作树 `evidence/mercury-browser/`、`evidence/mercury-browser-fallback/` 和 `evidence/mercury-poster-comparison.png`。PDS DEM 与灰度影像的来源、采样范围和真实/程序边界见[水星实测展厅](MERCURY_NATURAL_STAGE.md)；共通规范的水星锚点已加入[天体建模标准](CELESTIAL_MODELING_STANDARD.md#太阳系展厅的观测锚点与程序补全)。
+
 ### 2026-12-29 月球、木卫一与木卫二展厅重做
 
 - 按[天体建模规范](CELESTIAL_MODELING_STANDARD.md#太阳系展厅的观测锚点与程序补全)重新分清观测底图、命名地标、程序高度和展示光照。月球展厅沿用随包 LROC WAC 色图及 LOLA 派生高程，近景射纹和坑壁过滤随像素覆盖变化。固定 1440×1000 机位下，右下亮纹中心 RGB 中位数为 (226, 236, 227)，参考为 (227, 236, 225)。南部边缘取样 P99 从改前 78.38 降到 42.41，参考为 40.00，仍有少量高频边缘残差。

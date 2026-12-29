@@ -725,15 +725,15 @@ void main() {
   float fineNet = sat(fineCrackA * 0.55 + fineCrackB * 0.38);
   float iceBumpE = (n3((p + east * 0.0035) * 44.0) - n3(p * 44.0));
   float iceBumpN = (n3((p + north * 0.0035) * 44.0) - n3(p * 44.0));
-  vec3 nDetail = normalize(N + ((rel.g - 0.5) * north - (rel.r - 0.5) * east) * 0.78 + (iceBumpN * north + iceBumpE * east) * 0.22);
+  // 图谱的 u 向东、v 向南。两极也沿用与底色同一经纬度的坡度。
+  vec3 reliefSlope = (rel.g - 0.5) * north - (rel.r - 0.5) * east;
+  vec3 nDetail = normalize(N + reliefSlope * 0.78 + (iceBumpN * north + iceBumpE * east) * 0.22);
 
-  // 极区局部平面投影融合（仅极点 3° 内平滑法线）
+  // 保留极区微脉络的渐隐，在最后一个纬向纹素内消除量化残差和极点经度歧义。
   if (abs(p.y) > 0.955) {
     float blend = smoothstep(0.955, 0.992, abs(p.y));
-    vec2 capUv = vec2(0.72, 0.32) + p.xz / TAU;
-    vec4 capR = texture2D(uReliefTex, capUv);
-    vec3 grad = vec3(0.5 - capR.r, 0.0, 0.5 - capR.g);
-    vec3 capN = normalize(N + 0.72 * (grad - dot(N, grad) * N));
+    float poleFade = smoothstep(0.0, PI / ${ATLAS_H}.0, length(p.xz));
+    vec3 capN = normalize(N + reliefSlope * (0.72 * poleFade));
     nDetail = normalize(mix(nDetail, capN, blend));
   }
 

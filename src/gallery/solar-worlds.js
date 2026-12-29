@@ -375,16 +375,19 @@ export const SHOWCASE_WORLDS = [
         uniforms: {
           uLight: sunUniform,
           uWeatherTime: timeUniform,
-          uRingSpan: { value: new THREE.Vector2(SATURN_RING_INNER_RATIO, SATURN_RING_OUTER_RATIO - SATURN_RING_INNER_RATIO) },
+          uEquatorialRadius: { value: radius },
         },
         vertexShader: /* glsl */ `
-          varying vec3 vLocal, vWorldN, vWorldOffset, vRingNormal, vWorldPos;
+          uniform float uEquatorialRadius;
+          varying vec3 vLocal, vWorldN, vRingOffset, vRingNormal, vWorldPos;
           void main() {
             vLocal = normalize(position);
             vec4 wp = modelMatrix * vec4(position, 1.0);
-            vec3 center = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
             vWorldPos = wp.xyz;
-            vWorldOffset = wp.xyz - center;
+            // Keep the oblate surface offset in the disk's equatorial-radius
+            // units. The tilted body and disk share the same parent scale.
+            float worldRadius = uEquatorialRadius * length(modelMatrix[0].xyz);
+            vRingOffset = mat3(modelMatrix) * position / worldRadius;
             vWorldN = normalize(mat3(modelMatrix) * normal);
             vRingNormal = normalize(mat3(modelMatrix) * vec3(0.0, 1.0, 0.0));
             gl_Position = projectionMatrix * viewMatrix * wp;
@@ -392,8 +395,7 @@ export const SHOWCASE_WORLDS = [
         fragmentShader: /* glsl */ `
           uniform vec3 uLight;
           uniform float uWeatherTime;
-          uniform vec2 uRingSpan;
-          varying vec3 vLocal, vWorldN, vWorldOffset, vRingNormal, vWorldPos;
+          varying vec3 vLocal, vWorldN, vRingOffset, vRingNormal, vWorldPos;
           ${SIMPLE_NOISE3_GLSL}
           ${saturnMainRingsGLSL}
           void main() {
@@ -402,7 +404,7 @@ export const SHOWCASE_WORLDS = [
             vec3 L = normalize(uLight);
             vec3 V = normalize(cameraPosition - vWorldPos);
             float lat = asin(clamp(p.y, -1.0, 1.0));
-            float lon = atan(p.z, p.x);
+            float lon = dot(p.xz, p.xz) > 1e-10 ? atan(p.z, p.x) : 0.0;
             float drift = uWeatherTime * 0.015;
             float n1 = fbm4(vec3(cos(lon + drift) * cos(lat) * 4.5, p.y * 12.0, sin(lon + drift) * cos(lat) * 4.5));
             float n2 = fbm4(vec3(cos(lon - drift * 0.6) * cos(lat) * 11.0, p.y * 28.0, sin(lon - drift * 0.6) * cos(lat) * 11.0));
@@ -412,23 +414,26 @@ export const SHOWCASE_WORLDS = [
             vec3 cream = vec3(0.86, 0.78, 0.61);
             vec3 ochre = vec3(0.68, 0.56, 0.39);
             vec3 bandDark = vec3(0.47, 0.39, 0.28);
-            vec3 polarHex = vec3(0.36, 0.44, 0.49);
+            vec3 polarCloud = vec3(0.36, 0.44, 0.49);
             vec3 albedo = mix(ochre, cream, smoothstep(0.18, 0.85, b1 * 0.68 + b2 * 0.32));
             albedo = mix(albedo, bandDark, smoothstep(0.62, 0.92, n2) * 0.28);
-            // 北极六边形极涡
-            float hexLat = smoothstep(0.82, 0.95, abs(p.y) + 0.018 * cos(6.0 * lon));
-            albedo = mix(albedo, polarHex, hexLat * 0.55);
+            // Only the northern jet carries the sixfold wave.
+            float northHex = smoothstep(0.82, 0.95, p.y + 0.018 * cos(6.0 * lon));
+            float southCap = smoothstep(0.82, 0.95, -p.y);
+            albedo = mix(albedo, polarCloud, max(northHex, southCap) * 0.55);
 
             // 解析土星主环投球影（直接调用 saturnMainRingsGLSL 中的 saturnOpticalDepth）
             float rShad = 1.0;
-            float ln = dot(L, vRingNormal);
-            float hn = dot(vWorldOffset, vRingNormal);
-            if (abs(ln) > 0.01 && hn * ln < 0.0) {
-              float t = -hn / ln;
-              vec3 hit = vWorldOffset + L * t;
-              float ratio = length(hit) / max(0.001, length(vWorldOffset));
-              float tau = saturnOpticalDepth(ratio, max(0.004, fwidth(ratio)));
-              rShad = 1.0 - 0.85 * (1.0 - exp(-tau / max(0.14, abs(ln))));
+            vec3 pole = normalize(vRingNormal);
+            float mu = dot(L, pole);
+            float safeMu = max(abs(mu), 0.001);
+            float t = -dot(vRingOffset, pole) / (mu < 0.0 ? -safeMu : safeMu);
+            float ratio = length(vRingOffset + L * t);
+            // Evaluate derivatives before the hemisphere/terminator branch.
+            float width = min(0.021, fwidth(ratio) * 0.55);
+            if (abs(mu) > 0.001 && t > 0.0 && dot(N, L) > 0.0) {
+              float tau = saturnOpticalDepth(ratio, width);
+              rShad = 1.0 - 0.85 * (1.0 - exp(-tau / max(0.14, abs(mu))));
             }
 
             float ndl = max(0.0, dot(N, L));

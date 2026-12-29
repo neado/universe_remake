@@ -794,6 +794,7 @@ function isGlobeAsyncReady(root) {
   let pending = false;
   root.traverse((obj) => {
     const ud = obj.userData;
+    if (ud?.mercuryTerrain?.state === 'pending') pending = true;
     if (ud?.ironBasin?.ready && !ud.ironBasin.ready()) pending = true;
     if (ud?.redSand?.ready && !ud.redSand.ready()) pending = true;
     if (!obj.isMesh) return;
@@ -811,10 +812,22 @@ function isGlobeAsyncReady(root) {
   return !pending;
 }
 
-async function waitForGlobeReady(root, timeoutMs = 4500) {
+async function waitForGlobeReady(v, root, timeoutMs = 4500) {
   const start = performance.now();
+  const token = v.loadToken;
+  const terrain = root.userData.mercuryTerrain;
+  let frame = v.renderer.info.render.frame;
   while (!isGlobeAsyncReady(root) && performance.now() - start < timeoutMs) {
     await new Promise((r) => setTimeout(r, 45));
+    if (token !== v.loadToken) return;
+    // Hidden poster tabs may have no animation frames. Advance at most one
+    // upload per render, and only when the normal viewer loop has stalled.
+    if (terrain?.needsRender && frame === v.renderer.info.render.frame) v.composer.render();
+    frame = v.renderer.info.render.frame;
+  }
+  if (terrain) {
+    if (terrain.state === 'pending') terrain.useFallback();
+    return;
   }
   // 留两帧确保异步加载完成的 Texture 完成 WebGL 上传
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -1396,6 +1409,8 @@ function applyWireframe(enabled) {
 }
 
 function clearHolder(v) {
+  if (dom.ctrlWallpaper) dom.ctrlWallpaper.disabled = false;
+  delete dom.stageOverlay.dataset.mercuryTerrain;
   if (v.resizeOrbit) {
     v.resizeOrbit = null;
     v.controls.minDistance = 0;
@@ -1661,6 +1676,14 @@ function openModelByIndex(index) {
   );
 }
 
+function showObserverDetails(obs, wrapped, count) {
+  dom.stageTitle.textContent = obs.title;
+  dom.stageTag.textContent = `${obs.system}${obs.scienceLabel ? ` · ${obs.scienceLabel}` : ''} · 天体真身 ${wrapped + 1} / ${count}`;
+  const baseDesc = obs.desc || `独立按需挂载 src/celestial-observers/${obs.id}/ 原生着色器球体，支持实时光照方向切换与气象流动。`;
+  dom.stageDesc.innerHTML = `${escapeHtml(baseDesc)}${obs.scienceNote ? `<span class="stage-science-note">${renderSciencePill(obs)}<span>${escapeHtml(obs.scienceNote)}</span></span>` : ''}`;
+  dom.stageTelemetry.innerHTML = `${renderSciencePill(obs)}<span>ID ${escapeHtml(obs.id)}</span><span>模块 ${obs.fileCount}</span>`;
+}
+
 async function openObserverByIndex(index) {
   const list = state.filteredObservers.length
     ? state.filteredObservers
@@ -1674,13 +1697,13 @@ async function openObserverByIndex(index) {
 
   dom.stageOverlay.hidden = false;
   stageHud.wake();
-  dom.stageTitle.textContent = obs.title;
-  dom.stageTag.textContent = `${obs.system}${obs.scienceLabel ? ` · ${obs.scienceLabel}` : ''} · 天体真身 ${wrapped + 1} / ${list.length}`;
-  const baseDesc = obs.desc || `独立按需挂载 src/celestial-observers/${obs.id}/ 原生着色器球体，支持实时光照方向切换与气象流动。`;
-  dom.stageDesc.innerHTML = `${escapeHtml(baseDesc)}${obs.scienceNote ? `<span class="stage-science-note">${renderSciencePill(obs)}<span>${escapeHtml(obs.scienceNote)}</span></span>` : ''}`;
-  dom.stageTelemetry.innerHTML = `${renderSciencePill(obs)}<span>ID ${escapeHtml(obs.id)}</span><span>模块 ${obs.fileCount}</span>`;
+  const mercury = obs.id === 'sol-mercury';
+  const loadingTitle = mercury ? '水星 · Mercury' : obs.title;
+  showObserverDetails(mercury ? {
+    ...obs, title: loadingTitle, scienceLabel: '', scienceNote: '', desc: '正在载入信使号全球地形与卡洛里斯盆地数据…',
+  } : obs, wrapped, list.length);
   dom.stageLoading.hidden = false;
-  dom.stageLoadingText.textContent = `正在载入天体 ${obs.title}…`;
+  dom.stageLoadingText.textContent = `正在载入天体 ${loadingTitle}…`;
   dom.ctrlAnim.hidden = true;
   applyStageDestinations(obs.destinations);
   history.replaceState(null, '', `#observer=${encodeURIComponent(obs.id)}`);
@@ -1690,6 +1713,10 @@ async function openObserverByIndex(index) {
   v.starfield.visible = state.showStars;
   const token = ++v.loadToken;
   clearHolder(v);
+  if (mercury) {
+    dom.stageOverlay.dataset.mercuryTerrain = 'pending';
+    if (dom.ctrlWallpaper) dom.ctrlWallpaper.disabled = true;
+  }
 
   try {
     const loadFactory = ORBIT_GLOBE_LOADERS[obs.id];
@@ -1732,9 +1759,9 @@ async function openObserverByIndex(index) {
     }
 
     // 等异步地形/反照率贴图完全解码就绪后再隐藏加载遮罩
-    if (!isGlobeAsyncReady(globe)) {
+    if (!mercury && !isGlobeAsyncReady(globe)) {
       dom.stageLoadingText.textContent = `正在解码 ${obs.title} 高清地形贴图…`;
-      await waitForGlobeReady(globe, 4500);
+      await waitForGlobeReady(v, globe, 4500);
       if (token !== v.loadToken) return;
     }
 
@@ -1759,6 +1786,28 @@ async function openObserverByIndex(index) {
     applyWireframe(state.wireframe);
     applyLightPreset(v.observerView ? 'museum' : state.lightPreset);
 
+    // Upload is driven by the visible mesh, so fit Mercury before waiting.
+    let displayed = obs;
+    if (mercury) {
+      const terrain = globe.userData.mercuryTerrain;
+      if (!terrain) throw new Error('无法确认水星地形来源');
+      dom.stageLoadingText.textContent = '正在载入信使号测绘地形…';
+      await waitForGlobeReady(v, globe);
+      if (token !== v.loadToken) return;
+      v.composer.render();
+      if (v.renderer.getContext().isContextLost()) throw new Error('图形设备连接已中断');
+      dom.stageOverlay.dataset.mercuryTerrain = terrain.state;
+      displayed = terrain.state === 'measured' ? {
+        ...obs, desc: '信使号测绘地形已载入。放大观察卡洛里斯盆地的山脊与撞击坑。',
+        scienceNote: '地形来自信使号高程与灰度影像，表面色调和日照由程序模拟。',
+      } : {
+        ...obs, title: '水星 · Mercury（程序地貌）', scienceTier: 'inferred', scienceLabel: '程序模拟',
+        desc: '未能载入信使号测绘数据，当前显示程序模拟地貌。可继续观赏，或刷新页面重试。', scienceNote: '',
+      };
+      showObserverDetails(displayed, wrapped, list.length);
+      if (dom.ctrlWallpaper) dom.ctrlWallpaper.disabled = false;
+    }
+
     let verts = 0;
     let tris = 0;
     globe.traverse((obj) => {
@@ -1769,7 +1818,7 @@ async function openObserverByIndex(index) {
     });
     const specClass = globe.userData?.starSpectralClass || globe.userData?.gasGiantPhysics?.starSpectralClass || null;
     dom.stageTelemetry.innerHTML = [
-      renderSciencePill(obs),
+      renderSciencePill(displayed),
       `<span>ID ${escapeHtml(obs.id)}</span>`,
       `<span>星系 ${escapeHtml(obs.system)}</span>`,
       specClass ? `<span>主星光谱 ${escapeHtml(specClass)} 型</span>` : '',
@@ -1783,6 +1832,18 @@ async function openObserverByIndex(index) {
     dom.stageLoading.hidden = true;
   } catch (err) {
     if (token !== v.loadToken) return;
+    if (mercury) {
+      delete dom.stageOverlay.dataset.mercuryTerrain;
+      if (dom.ctrlWallpaper) dom.ctrlWallpaper.disabled = false;
+      showObserverDetails({
+        ...obs,
+        title: '水星 · Mercury（加载失败）',
+        scienceTier: 'inferred',
+        scienceLabel: '数据不可用',
+        desc: '信使号测绘数据未能载入，当前无法确认水星表面显示状态。可关闭后重试。',
+        scienceNote: err?.message ?? '未知错误',
+      }, wrapped, list.length);
+    }
     dom.stageLoadingText.textContent = `天体载入失败：${err?.message ?? '未知错误'}`;
   }
 }
@@ -2057,7 +2118,8 @@ function bindEvents() {
       else viewer.renderer.render(viewer.scene, viewer.camera);
       ctx.drawImage(src, 0, 0, out.width, out.height);
       const a = document.createElement('a');
-      a.download = `atlas-drift-${state.stageItemId || 'wallpaper'}.png`;
+      const suffix = dom.stageOverlay.dataset.mercuryTerrain === 'fallback' ? '-procedural' : '';
+      a.download = `atlas-drift-${state.stageItemId || 'wallpaper'}${suffix}.png`;
       a.href = out.toDataURL('image/png');
       a.click();
     });
@@ -2753,6 +2815,9 @@ window.__galleryCaptureObserver = async (observerId, width = 960, height = 600) 
   const prevGrid = v.grid.visible;
   const prevStars = v.starfield.visible;
   const prevMode = state.stageMode;
+  const prevBackground = v.scene.background;
+  const prevExposure = v.renderer.toneMappingExposure;
+  const token = ++v.loadToken;
   state.stageMode = 'observer';
   v.controls.autoRotate = false;
   v.grid.visible = false;
@@ -2770,59 +2835,81 @@ window.__galleryCaptureObserver = async (observerId, width = 960, height = 600) 
   v.bloomPass.resolution.set(rw, rh);
   v.renderer.toneMappingExposure = 1.30;
 
-  const factory = await loadFactory();
-  const rawGlobe = await factory(THREE, 2.8, v.renderer.capabilities);
-  const globe = rawGlobe?.isObject3D ? rawGlobe : rawGlobe?.group ?? rawGlobe;
-  v.renderer.toneMappingExposure = globe.userData.galleryView?.exposure ?? 1.30;
-  v.holder.add(globe);
-  v.globeDispose = typeof rawGlobe?.dispose === 'function' ? rawGlobe.dispose.bind(rawGlobe) : null;
+  try {
+    const factory = await loadFactory();
+    if (token !== v.loadToken) throw new Error('Observer capture was superseded');
+    const rawGlobe = await factory(THREE, 2.8, v.renderer.capabilities);
+    if (token !== v.loadToken) {
+      try { rawGlobe?.dispose?.(); } catch {}
+      throw new Error('Observer capture was superseded');
+    }
+    const globe = rawGlobe?.isObject3D ? rawGlobe : rawGlobe?.group ?? rawGlobe;
+    v.renderer.toneMappingExposure = globe.userData.galleryView?.exposure ?? 1.30;
+    v.holder.add(globe);
+    v.globeDispose = typeof rawGlobe?.dispose === 'function' ? rawGlobe.dispose.bind(rawGlobe) : null;
 
-  setObserverSun(v.currentSunDir, 'museum', globe.userData.galleryView);
-  await maybeAttachAtmosphereShell(globe, obs, v.currentSunDir);
-  const { lightUniforms, sunPosUniforms, weatherUniforms } = collectGlobeUniforms(globe);
-  v.lightUniforms = lightUniforms;
-  v.sunPosUniforms = sunPosUniforms;
-  v.weatherUniforms = weatherUniforms;
-  for (const u of lightUniforms) u.value.copy(v.currentSunDir);
-  for (const u of sunPosUniforms) u.value.copy(v.currentSunDir).multiplyScalar(120);
-  for (const u of weatherUniforms) u.value = 3.2;
-  if (typeof rawGlobe?.update === 'function') {
-    try { rawGlobe.update(3.2, v.currentSunDir); } catch {}
+    setObserverSun(v.currentSunDir, 'museum', globe.userData.galleryView);
+    await maybeAttachAtmosphereShell(globe, obs, v.currentSunDir);
+    if (token !== v.loadToken) throw new Error('Observer capture was superseded');
+    const { lightUniforms, sunPosUniforms, weatherUniforms } = collectGlobeUniforms(globe);
+    v.lightUniforms = lightUniforms;
+    v.sunPosUniforms = sunPosUniforms;
+    v.weatherUniforms = weatherUniforms;
+    for (const u of lightUniforms) u.value.copy(v.currentSunDir);
+    for (const u of sunPosUniforms) u.value.copy(v.currentSunDir).multiplyScalar(120);
+    for (const u of weatherUniforms) u.value = 3.2;
+    if (typeof rawGlobe?.update === 'function') {
+      try { rawGlobe.update(3.2, v.currentSunDir); } catch {}
+    }
+
+    const { fit } = fitObserver(v, globe, obs);
+    clearOrbitDrift(v.controls);
+    v.controls.target.copy(fit.target);
+    v.camera.position.copy(fit.position);
+    v.controls.update();
+
+    // Fit first so Mercury's visible mesh can stage its two PDS textures. The
+    // wait helper advances uploads if a hidden capture page has no live RAF.
+    if (!isGlobeAsyncReady(globe) || observerId === 'sol-mercury') {
+      await waitForGlobeReady(v, globe, observerId === 'sol-mercury' ? 4500 : 4800);
+    }
+    if (token !== v.loadToken) throw new Error('Observer capture was superseded');
+    if (observerId === 'sol-mercury') {
+      const terrain = globe.userData.mercuryTerrain;
+      if (terrain?.state !== 'measured') {
+        throw new Error(`Mercury PDS terrain is ${terrain?.state ?? 'unavailable'}; preserving the previous poster`);
+      }
+    }
+
+    // Render directly into deep space background + subtle Bloom
+    if (globe.userData.galleryView) v.starfield.visible = false;
+    v.scene.background = new THREE.Color(globe.userData.galleryView ? 0x000000 : 0x050912);
+    v.composer.render();
+    v.composer.render();
+    if (observerId === 'sol-mercury'
+        && (globe.userData.mercuryTerrain?.state !== 'measured' || v.renderer.getContext().isContextLost())) {
+      throw new Error('Mercury PDS terrain was not present in the captured render; preserving the previous poster');
+    }
+
+    const out = document.createElement('canvas');
+    out.width = width;
+    out.height = height;
+    const ctx = out.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(v.renderer.domElement, 0, 0, width, height);
+
+    return out.toDataURL('image/webp', 0.94);
+  } finally {
+    if (token === v.loadToken) {
+      state.stageMode = prevMode;
+      v.starfield.visible = prevStars;
+      v.grid.visible = prevGrid;
+      v.controls.autoRotate = prevAuto;
+      try { clearHolder(v); } catch {}
+      v.scene.background = prevBackground;
+      v.renderer.toneMappingExposure = prevExposure;
+      try { v.resize(); } catch {}
+    }
   }
-
-  // 等待所有异步高清贴图（sanctum-ember / car-desert-far / imp-desert / proxima-b-i 等）彻底就绪
-  if (!isGlobeAsyncReady(globe)) {
-    await waitForGlobeReady(globe, 4800);
-  }
-
-  const { fit } = fitObserver(v, globe, obs);
-  clearOrbitDrift(v.controls);
-  v.controls.target.copy(fit.target);
-  v.camera.position.copy(fit.position);
-  v.controls.update();
-
-  // Render directly into deep space background + subtle Bloom
-  if (globe.userData.galleryView) v.starfield.visible = false;
-  v.scene.background = new THREE.Color(globe.userData.galleryView ? 0x000000 : 0x050912);
-  v.composer.render();
-  v.composer.render();
-  restoreProjection(v);
-
-  const out = document.createElement('canvas');
-  out.width = width;
-  out.height = height;
-  const ctx = out.getContext('2d');
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(v.renderer.domElement, 0, 0, width, height);
-
-  v.scene.background = null;
-  v.starfield.visible = prevStars;
-  state.stageMode = prevMode;
-
-  const dataUrl = out.toDataURL('image/webp', 0.94);
-  v.controls.autoRotate = prevAuto;
-  v.grid.visible = prevGrid;
-  v.resize();
-  return dataUrl;
 };

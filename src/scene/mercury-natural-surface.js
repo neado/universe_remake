@@ -146,16 +146,38 @@ function attachMercuryTerrain(globe) {
     alive=false;
     ticket.release();
     pending?.forEach(tex=>tex.dispose());
+    pending=null;
+    globe.onBeforeRender=()=>{};
     uniforms.uMercuryTerrain.value=null;
     uniforms.uMercuryCaloris.value=null;
-    uniforms.uPdsReady.value=-1;
   };
-  globe.geometry.addEventListener('dispose',stop);
-  globe.material.addEventListener('dispose',stop);
+  // -1 waits for both uploads (also reset on disposal), 0 keeps the legacy
+  // surface for this instance, and 1 switches both samplers together.
+  const dispose=()=>{ stop(); uniforms.uPdsReady.value=-1; };
+  const fallback=()=>{
+    if (!alive) return;
+    stop();
+    uniforms.uPdsReady.value=0;
+  };
+  // The gallery can give up on one slow instance without poisoning the shared
+  // decoder or switching this frame to measured relief after announcing fallback.
+  globe.userData.mercuryTerrain={
+    get state() {
+      if (uniforms.uPdsReady.value===0) return 'fallback';
+      if (!alive) return 'disposed';
+      return uniforms.uPdsReady.value===1 && uniforms.uMercuryTerrain.value?.isDataTexture &&
+        uniforms.uMercuryCaloris.value?.isDataTexture ? 'measured' : 'pending';
+    },
+    get needsRender() { return !!pending && uniforms.uPdsReady.value<0; },
+    useFallback() { if (this.state==='pending') fallback(); },
+  };
+  globe.geometry.addEventListener('dispose',dispose);
+  globe.material.addEventListener('dispose',dispose);
   void ticket.promise.then(sources=>{
     ticket.release();
     if (!alive) return;
-    pending=sources.map(stageTexture);
+    pending=[];
+    sources.forEach((source,index)=>pending.push(stageTexture(source,index)));
     let step=0, lastFrame=-1;
     globe.onBeforeRender=renderer=>{
       if (!alive) return;
@@ -166,7 +188,7 @@ function attachMercuryTerrain(globe) {
         // At most one GPU upload/mip chain per frame on a cold renderer.
         // The V1 branch continues to draw until both planes are ready.
         try { renderer.initTexture(pending[step++]); }
-        catch { stop(); }
+        catch { fallback(); }
         return;
       }
       uniforms.uMercuryTerrain.value=pending[0];
@@ -174,7 +196,7 @@ function attachMercuryTerrain(globe) {
       uniforms.uPdsReady.value=1;
       globe.onBeforeRender=()=>{};
     };
-  }).catch(()=>ticket.release());
+  }).catch(fallback);
 }
 
 export function makeMercuryGlobe(radius, reliefNormalGLSL) {

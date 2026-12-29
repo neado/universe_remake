@@ -28,14 +28,35 @@ await assert.rejects(runMercuryAssetWorker(async ()=>{
   importedOnCspFailure=true;return [];
 }).promise,{name:'SecurityError'});
 assert(!importedOnCspFailure,'Worker denial must not start the data requests or synchronous fallback');
+
+// A separate module instance models a page where the worker fails. A second
+// visit on that page must settle too, without corrupting the successful page.
+const deniedPage=await import('../src/scene/mercury-natural-surface.js?denied');
+for (let i=0;i<2;i++) {
+  const globe=deniedPage.makeMercuryGlobe(1,'');
+  const terrain=globe.userData.mercuryTerrain;
+  assert.equal(terrain.state,'pending');
+  assert.equal(terrain.needsRender,false);
+  await assert.rejects(deniedPage.prepareMercuryTerrain(),{name:'SecurityError'});
+  assert.equal(terrain.state,'fallback');
+  assert.equal(globe.material.uniforms.uPdsReady.value,0);
+  assert.equal(globe.material.uniforms.uMercuryTerrain.value,null);
+  assert.equal(globe.material.uniforms.uMercuryCaloris.value,null);
+  globe.geometry.dispose();
+  globe.material.dispose();
+  assert.equal(terrain.state,'disposed');
+}
 globalThis.Worker=MercuryThreadWorker;
 MercuryThreadWorker.block=true;
 const aborted=original(warp);
 const blocked=aborted.primary.material.uniforms;
+const unownedTerrain=aborted.primary.userData.mercuryTerrain;
+assert.equal(unownedTerrain.state,'pending');
 aborted.dispose();
 await delay(210);
 assert.equal(MercuryThreadWorker.terminated,1,'an unowned job was aborted and released');
 assert.equal(blocked.uMercuryTerrain.value,null);
+assert.equal(unownedTerrain.state,'disposed','late abort cannot replace a cancelled globe with fallback');
 MercuryThreadWorker.block=false;
 
 const start=performance.now(), gaps=[];
@@ -89,10 +110,20 @@ for (const [body,prefs] of invalid) {
 }
 // Cached CPU arrays do not cause a second worker or duplicate GPU mip
 // uploads in one rendering opportunity, even if this mesh is rendered twice.
-const stale=original(warp), arriving=original(warp);
+const stale=original(warp), slow=original(warp), arriving=original(warp);
 const staleUniforms=stale.primary.material.uniforms;
+const terrain=arriving.primary.userData.mercuryTerrain;
+const timeout=slow.primary.userData.mercuryTerrain;
+assert.equal(terrain.state,'pending');
+assert.equal(terrain.needsRender,false);
+timeout.useFallback();
 stale.dispose();
 await Promise.resolve();
+assert.equal(timeout.state,'fallback','a late decode cannot change the timeout result');
+assert.equal(slow.primary.material.uniforms.uPdsReady.value,0);
+assert.equal(terrain.needsRender,true,'re-entry can still upload the shared source');
+slow.dispose();
+assert.equal(timeout.state,'disposed');
 assert.equal(staleUniforms.uMercuryTerrain.value,null);
 assert.equal(staleUniforms.uPdsReady.value,-1);
 const current=arriving.primary.material.uniforms;
@@ -102,13 +133,21 @@ arriving.primary.onBeforeRender(renderer);
 arriving.primary.onBeforeRender(renderer);
 assert.equal(uploads.length,1);
 assert.equal(current.uPdsReady.value,-1);
+assert.equal(terrain.state,'pending');
 renderer.info.render.frame++;
 arriving.primary.onBeforeRender(renderer);
 assert.equal(uploads.length,2);
 assert.equal(current.uPdsReady.value,-1);
+assert.equal(current.uMercuryTerrain.value,null);
+assert.equal(current.uMercuryCaloris.value,null);
+assert.equal(terrain.state,'pending');
 renderer.info.render.frame++;
 arriving.primary.onBeforeRender(renderer);
 assert.equal(current.uPdsReady.value,1);
+assert.equal(terrain.state,'measured');
+assert.equal(terrain.needsRender,false);
+terrain.useFallback();
+assert.equal(terrain.state,'measured','a stale timeout cannot downgrade a ready globe');
 assert(current.uMercuryTerrain.value.isDataTexture);
 assert.deepEqual([current.uMercuryTerrain.value.image.width,current.uMercuryTerrain.value.image.height],[1024,512]);
 assert.deepEqual([current.uMercuryCaloris.value.image.width,current.uMercuryCaloris.value.image.height],[1024,768]);
@@ -133,6 +172,34 @@ for (const name of ['uMercuryTerrain','uMercuryCaloris']) {
 assert.deepEqual(uploads.slice(0,2).map(x=>x.source.version),retained,'stage wrappers do not cause source re-uploads');
 arriving.dispose();warmed.dispose();
 assert.equal(disposed.length,2);
+assert.equal(terrain.state,'disposed');
+
+// An upload exception or cancellation after the first upload must free all
+// staged wrappers exactly once and must never bind a partially uploaded pair.
+for (const reason of ['upload','timeout','dispose']) {
+  const test=original(warp);
+  const globe=test.primary, status=globe.userData.mercuryTerrain;
+  await Promise.resolve();
+  const staged=[], released=[];
+  const gpu={info:{render:{frame:1}},initTexture(tex) {
+    staged.push(tex);
+    tex.addEventListener('dispose',()=>released.push(tex));
+    if (staged.length===2) throw new Error('second upload failed');
+  }};
+  globe.onBeforeRender(gpu);
+  if (reason==='timeout') status.useFallback();
+  if (reason==='dispose') test.dispose();
+  for(let i=0;i<3;i++){gpu.info.render.frame++;globe.onBeforeRender(gpu);}
+  assert.equal(status.state,reason==='dispose'?'disposed':'fallback');
+  assert.equal(status.needsRender,false);
+  assert.equal(globe.material.uniforms.uPdsReady.value,reason==='dispose'?-1:0);
+  assert.equal(globe.material.uniforms.uMercuryTerrain.value,null);
+  assert.equal(globe.material.uniforms.uMercuryCaloris.value,null);
+  assert.equal(staged.length,reason==='upload'?2:1);
+  if (reason!=='dispose') test.dispose();
+  assert.equal(status.state,'disposed');
+  assert.deepEqual(released,staged);
+}
 assert.equal(MercuryThreadWorker.created,2,'warm re-entry kept decoded data');
 assert(mercuryMapUv(CALORIS).distanceTo(new THREE.Vector2(.9519444444444445,.675))<1e-10);
 assert(mercuryMapUv({east:-180,latitude:0}).equals(mercuryMapUv({east:180,latitude:0})));
@@ -201,6 +268,7 @@ assert(!has(rt.orbitPreview.stage));
 rt.discardOrbitPreview();
 let count=0;
 const transitions={camera,sceneRevision:0,renderer:{renderLists:{dispose(){}}},
+  setShipVariant:proto.setShipVariant,
   deferSystemEntry:()=>false,takeSystemPreview:()=>null,applyQualityUniforms(){},
   buildOrbit(){count++;this.testStage?.dispose();this.testStage=proto.createOrbitStage.call(this,this.state.orbitBody,0,0);}};
 for (const [procedural, expected] of [[false,1],[false,1],[true,2],[false,3]]) {
@@ -211,4 +279,5 @@ for (const [procedural, expected] of [[false,1],[false,1],[true,2],[false,3]]) {
 }
 transitions.testStage.dispose();
 console.log(JSON.stringify({status:'PASS',positive:valid.length,negative:invalid.length,
+  pdsStateSequence:['pending','pending','measured'],workerFallback:true,uploadFallback:true,timeoutIsolation:true,stagedTextureCleanup:true,
   warpPadAndCamera:true,projected,mutableStageKeys:true,unchangedApproach:true,qualifiedPdsOnly:true,cancelledPdsScope:true,trilinearMercury:true,workerTransfer:true,gpuUploadFrames:2,atomicShader:true,cspNoDownload:true,workerWallMs:Math.round(wallMs),heartbeatMaxMs:heartbeatMs}));
