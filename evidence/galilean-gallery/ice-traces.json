@@ -1,0 +1,71 @@
+{
+  "baseline": {
+    "siteRight": {
+      "n": 511,
+      "median": 109.0,
+      "above45": 511,
+      "longest45": 511
+    },
+    "disk": {
+      "n": 204,
+      "median": 84.0,
+      "above45": 204,
+      "longest45": 204
+    },
+    "global-natural": {
+      "median": 191.0,
+      "percent_over_30_per_3px": 4.495,
+      "contrast_90_10": 96.0
+    },
+    "site-1": {
+      "median": 193.0,
+      "percent_over_30_per_3px": 3.02,
+      "contrast_90_10": 58.0
+    },
+    "site-2": {
+      "median": 198.0,
+      "percent_over_30_per_3px": 3.06,
+      "contrast_90_10": 56.0
+    },
+    "site-3": {
+      "median": 189.0,
+      "percent_over_30_per_3px": 5.114,
+      "contrast_90_10": 57.0
+    }
+  },
+  "current": {
+    "siteRight": {
+      "n": 511,
+      "median": 10.0,
+      "above45": 11,
+      "longest45": 4
+    },
+    "disk": {
+      "n": 204,
+      "median": 10.0,
+      "above45": 1,
+      "longest45": 1
+    },
+    "global-natural": {
+      "median": 193.0,
+      "percent_over_30_per_3px": 0.598,
+      "contrast_90_10": 93.0
+    },
+    "site-1": {
+      "median": 196.0,
+      "percent_over_30_per_3px": 0.519,
+      "contrast_90_10": 53.0
+    },
+    "site-2": {
+      "median": 198.0,
+      "percent_over_30_per_3px": 0.594,
+      "contrast_90_10": 53.0
+    },
+    "site-3": {
+      "median": 194.0,
+      "percent_over_30_per_3px": 0.66,
+      "contrast_90_10": 48.0
+    }
+  },
+  "measurement": "Edge NVIDIA GTX 1060. PIL L at each row +/-12 pixels around the old right side channel. Global uses columns +/-12px. Only a diagnostic for these model views."
+}

@@ -1,3 +1,5 @@
+import { europaCloseIce } from './europa-ice-detail.js';
+
 // Illustrative terrain in body-local coordinates. Colour and relief use the
 // same features so that a dawn view reveals the same landmarks as noon.
 export const marsSurface = /* glsl */ `
@@ -64,7 +66,9 @@ const europaFaultArcs = /* glsl */ `
     float along = dot(p, axis.zxy) * 8. + id * 5.7;
     float arc = lane - id + .127 * sin(along) + .26 * (bias - .5);
     float d = abs(arc) / count;
-    float extent = smoothstep(-.79,.49,sin(along * .7 + phase) + .42 * cos(along * 1.93));
+    float seam = dot(p, axis.yzx) * 16. - along * .67 + phase;
+    float extent = smoothstep(-.52,.51,sin(along * .7 + phase) + .42 * cos(along * 1.93))
+      * smoothstep(-.62,.45,cos(seam) + .41 * sin(2.31 * seam + along));
     // Suppress near-tangent intersections where the projected arc widens
     // into an ink blot. Other tilted families cross each polar region.
     extent *= 1. - smoothstep(.64,.89,abs(latitude));
@@ -85,71 +89,117 @@ export const europaSurface = /* glsl */ `${europaFaultArcs}
     vec3 q = p + .021 * (field-.5) + .004 * (shards-.5);
     vec3 faults = faultArcs(q,vec3(.34,.91,.22),4.6,.31,.0057,pixel);
     faults = max(faults, faultArcs(q,vec3(-.81,.36,.45),6.3,.92,.0035,pixel));
-    faults = max(faults, faultArcs(q,vec3(.48,-.62,.62),11.4,.16,.0019,pixel)*.89);
-    faults = max(faults, faultArcs(q,vec3(.15,.55,-.82),16.1,.72,.0014,pixel)*.72);
+    faults = max(faults, faultArcs(q,vec3(.48,-.62,.62),10.1,.16,.0023,pixel)*.56);
     float chaos = smoothstep(.46,.81, .45*plate+.30*field+.25*shards + frost*.17);
+    faults *= 1. - .82 * chaos;
     vec3 ice = mix(vec3(.39,.49,.55),vec3(.85,.84,.75),.19 + field*.56 + shards*.18);
     color = mix(ice,vec3(.37,.202,.119),.78*chaos);
-    color = mix(color,vec3(.42,.208,.105),faults.z*.53);
-    color = mix(color,vec3(.11,.043,.026),faults.x*(.71+.20*field));
+    color = mix(color,vec3(.42,.254,.166),faults.z*.38);
+    color = mix(color,vec3(.22,.15,.11),faults.x*(.34+.12*field));
     color += vec3(.19,.175,.145) * faults.y + frost*.079 + .105*(shards-.5);
-    relief = .054*field + .022*shards + .006*frost + .012*faults.y - .026*faults.x;
+    relief = .054*field + .022*shards + .006*frost + .007*faults.y - .003*faults.x;
   }
 `;
 
-// Europa gallery v2.1. The local directions below are illustrative landmarks.
+// The local directions below are illustrative landmarks.
 // Set a component of EUROPA_GALLERY_LAYERS to zero in ShaderMaterial.defines
 // to isolate the contribution of the plains, chaos, fault arcs or frost.
-export const europaGallerySurface = /* glsl */ `${europaFaultArcs}
+export const europaGalleryPatches = Object.freeze({
+  west: [-.41, -.21, .89],
+  east: [.32, .43, .85],
+  farSide: [.28, -.33, -.91],
+});
+export const europaGallerySurface = /* glsl */ `
   #ifndef EUROPA_GALLERY_LAYERS
     #define EUROPA_GALLERY_LAYERS vec4(1.)
   #endif
   const float EUROPA_SEED = 8.2; // Preserve the original plate noise offset.
 
-  vec3 europaFaultBand(vec3 p, vec3 axis, float count, float phase, float width, float span) {
-    // Shift adjacent arcs by different fractions of their spacing. Apply
-    // slip before selecting a lane so the displaced centre never gets cut.
-    float along = dot(p, axis.yzx);
-    float slip = .21 * sin(2.26 * count * dot(p, axis) + 5.1 * along + 11. * phase);
-    p += axis * (slip / count);
-    float lane = floor(dot(p, axis) * count + phase + .5);
-    float age = hash3(vec3(lane, phase, EUROPA_SEED));
-    float breaks = sin((6. + 9. * age) * along + 8. * age)
-      + .38 * cos(23. * dot(p, axis.zxy) + 6.2 * phase);
-    float intact = smoothstep(-1.15, -.04, breaks + .32 * age);
-    width *= .58 + .16 * age + .26 * intact;
-    // Cap broadening inside each arc's lane. At the tightest spacing the
-    // halo has at least .243 / 16.1 - 5.8 * 1.38 * .0014 of clearance.
-    vec3 band = faultArcs(p, axis, count, phase, width, min(.0036, .5 * span));
-    // Keep the diffuse stain after the narrower paired crests disappear.
-    vec3 coverage = vec3(1.) - smoothstep(vec3(1., .65, 2.), vec3(4., 3., 7.), vec3(span / width));
-    return band * coverage * mix(.24 * age, 1., intact);
+  // Track a fracture along the local tangent, independently of its width.
+  // A stained strip of refrozen ice can survive where both lips are buried.
+  vec4 europaIceTrace(vec3 p, vec3 axis, float count, float phase, float width, float span) {
+    axis = normalize(axis);
+    float latitude = dot(p, axis);
+    float u = latitude * count + phase;
+    float lane = floor(u + .5);
+    float age = fract(lane * .618034 + phase * 2.7);
+    vec3 tangent = normalize(cross(axis, vec3(.38, -.31, .87)));
+    float s = dot(p, tangent);
+    float t = dot(p, cross(axis, tangent));
+    float shift = lane * 3.71 + 8.9 * phase;
+    float along = 7.1 * s + 4.2 * t + shift;
+    float arc = .103 * sin(along) + .035 * sin(1.87 * along + 3.1 * t)
+      + .023 * sin(16. * t + 3.5 * s + shift) + .009 * sin(33. * s + 19. * t);
+    float offset = (u - lane + .19 * (age - .5) + arc) / count;
+    float d = abs(offset);
+    // Keep all support inside the current lane. No polar singularity or
+    // wraparound when the visible limb changes with the camera.
+    if (d > .24 / count) return vec4(0.);
+    float exposure = sin(13. * s - 9. * t + shift) + .51 * sin(24. * t + 17. * s - shift)
+      + .27 * sin(36. * s + 11. * t + 3. * shift);
+    float open = smoothstep(-.18, .70, exposure);
+    float extent = smoothstep(-.68, .38, cos(4.3 * s + 6.2 * t - shift) + .46 * sin(along));
+    extent *= (1. - smoothstep(.60, .87, abs(latitude))) * (1. - smoothstep(.19, .24, d * count));
+    float w = width * (.48 + .47 * age + .21 * sin(along + 4. * t)) * (.56 + .62 * open);
+    float px = min(.004, span);
+    float shoulder = 1. - smoothstep(.0, w * .88 + px, abs(d - 1.32 * w));
+    float seam = 1. - smoothstep(0., w * .68 + px, d);
+    float tint = 1. - smoothstep(0., 4.7 * w + px, d);
+    float side = smoothstep(-w - px, w + px, offset * (age > .5 ? -1. : 1.));
+    // Recrystallized ice picks out one lip of some old ridges.
+    float resolved = w / (w + .70 * span);
+    float lip = shoulder * (.32 + .68 * side);
+    float mark = extent * open * resolved;
+    float broad = 1. - smoothstep(0., 1.45 * w + 2.6 * px, abs(d - 1.48 * w));
+    float slope = (.0072 * broad * (.48 + .52 * side) - .0031 * seam)
+      * mark * smoothstep(.22, .85, resolved);
+    return vec4(seam * mark, lip * mark, tint * extent * (.26 + .60 * open)
+      * (.67 + .33 * (1. - side)) * sqrt(resolved), slope);
   }
+  uniform sampler2D uEuropaRafts;
+  ${europaCloseIce}
 
-  // In the three broken ice patches, narrow troughs separate polygonal
-  // rafts. Their edges follow the gap between the nearest two cell sites.
-  float europaRaftTroughs(vec2 cell, float span) {
-    vec2 base = floor(cell), f = fract(cell);
-    float nearest = 8., second = 8.;
-    for (int y = -1; y <= 1; y++) {
-      for (int x = -1; x <= 1; x++) {
-        vec2 offset = vec2(float(x), float(y));
-        float seed = hash3(vec3(base + offset, EUROPA_SEED));
-        // For distance t to the nearest cell edge, two sites are at most
-        // length(vec2(.75 + t, .75)) away. Sites outside this 3x3 are at
-        // least 1.25 + t away, so neither nearest site jumps at the edge.
-        vec2 site = .25 + .5 * fract(seed * vec2(19., 53.));
-        vec2 delta = offset + site - f;
-        float d = dot(delta, delta);
-        second = min(second, max(nearest, d));
-        nearest = min(nearest, d);
+  // A local tangent plane for each patch preserves the aspect ratio of the
+  // fractures. Compute the footprint before selecting a patch at the limb.
+  vec4 europaRafts(vec3 p, vec3 centre, float index, float diameter,
+                   vec3 dx, vec3 dy, vec2 chip, out vec4 frame) {
+    vec3 east = normalize(vec3(centre.z, 0., -centre.x));
+    vec3 north = cross(centre, east);
+    vec2 tangent = vec2(dot(p, east), dot(p, north));
+    vec2 local = (tangent + chip) / diameter;
+    float edge = max(abs(local.x), abs(local.y));
+    float fade = 1. - smoothstep(.39, .47, edge);
+    vec2 uv = (clamp(local, -.47, .47) + vec2(index + .5, .5)) / vec2(3., 1.);
+    frame = vec4(tangent + .17 * chip, 0., 0.);
+    #if __VERSION__ >= 300
+      float pixel = max(length(dx), length(dy));
+      float closeUp = 1. - smoothstep(.00018, .00090, pixel);
+      if (pixel < .00132) {
+        vec2 bearing = textureLod(uEuropaBearing, uv, 0.).rg;
+        frame.zw = vec2(bearing.r * 6.2831853, bearing.g);
       }
-    }
-    float gap = sqrt(second) - sqrt(nearest);
-    float width = .14 + .5 * span;
-    return (1. - smoothstep(0., width, gap)) * (.14 / width) * (1. - smoothstep(.12, .42, span));
+      vec2 scale = vec2(1./3., 1.) / diameter;
+      vec2 du = vec2(dot(dx,east), dot(dx,north)) * scale;
+      vec2 dv = vec2(dot(dy,east), dot(dy,north)) * scale;
+      vec4 sampleIce = vec4(0.);
+      if (closeUp < 1.) {
+        sampleIce = textureGrad(uEuropaRafts, uv, du, dv);
+        vec2 r = vec2(.85) / vec2(textureSize(uEuropaRafts, 0));
+        float neighbours = textureGrad(uEuropaRafts, uv + r, du, dv).y
+          + textureGrad(uEuropaRafts, uv - r, du, dv).y
+          + textureGrad(uEuropaRafts, uv + vec2(r.x, -r.y), du, dv).y
+          + textureGrad(uEuropaRafts, uv + vec2(-r.x, r.y), du, dv).y;
+        sampleIce.y = .22 * sampleIce.y + .195 * neighbours;
+      }
+      if (closeUp > 0.) sampleIce = mix(sampleIce, iceBicubic(uv), closeUp);
+      float coverage = mix(sampleIce.x, smoothstep(.245, .755, sampleIce.x), .87 * closeUp);
+      sampleIce.zw *= coverage / max(.001, sampleIce.x);
+      sampleIce.x = coverage;
+      return sampleIce * fade;
+    #else
+      return texture2D(uEuropaRafts, uv) * fade;
+    #endif
   }
-
   void europaSurface(vec3 p, out vec3 color, out float relief) {
     // A pixel's span along its less resolved axis, in unit-sphere chords.
     // Compute derivatives before the local raft branch, including at the limb.
@@ -165,42 +215,99 @@ export const europaGallerySurface = /* glsl */ `${europaFaultArcs}
 
     // Two near-side depressions and a far-side one. Chord distance keeps the
     // boundaries continuous. All three fade out well before p.xy folds at z=0.
-    float rim = .12 * (field - .5) + .044 * shards;
-    float west = 1. - smoothstep(.12, .25, length(p - normalize(vec3(-.41,-.21,.89))) + rim);
-    float east = 1. - smoothstep(.07, .17, length(p - normalize(vec3(.32,.43,.85))) + rim);
-    float farSide = 1. - smoothstep(.16, .29, length(p - normalize(vec3(.28,-.33,-.91))) + rim);
+    float rim = .19 * (field - .5) + .071 * shards + .07 * (plate - .5);
+    vec3 dw = p - normalize(vec3(${europaGalleryPatches.west}));
+    vec3 de = p - normalize(vec3(${europaGalleryPatches.east}));
+    vec3 df = p - normalize(vec3(${europaGalleryPatches.farSide}));
+    // Elongate each patch differently, with uneven margins along the shear.
+    float west = 1. - smoothstep(.09, .27, length(vec3(.74*dw.x, 1.31*dw.y + .47*dw.x, dw.z)) + rim);
+    float east = 1. - smoothstep(.06, .19, length(vec3(1.34*de.x - .52*de.y, .76*de.y, de.z)) + rim);
+    float farSide = 1. - smoothstep(.10, .31, length(vec3(.83*df.x, 1.18*df.y - .42*df.x, df.z)) + rim);
     float broken = layers.y * max(west, max(east, farSide));
-    float troughs = 0.;
-    if (broken > 0. && span * 32. < .42) {
-      vec2 cell = mat2(.8, .6, -.6, .8) * p.xy * 32. + vec2(.82 * field, .26 * shards + 3. * p.z);
-      troughs = broken * europaRaftTroughs(cell, 32. * span);
-    }
-    float chaos = layers.y * smoothstep(.46, .81, .45 * plate + .30 * field + .25 * (shards + .5));
-    color = mix(color, vec3(.37,.202,.119), .78 * max(chaos, .55 * broken));
-    color = mix(color, vec3(.24,.16,.11), .58 * troughs);
-    float basins = -.018 * chaos - .027 * broken - .014 * troughs;
-
-    // Use the same four tilted families as the flight view. The darkest
-    // material fills the depressed centre between two raised icy shoulders.
-    // Independent directions prevent scalar displacement cancelling out
-    // on a tilted family and leaving ruler-straight minor fractures.
-    vec3 q = p + vec3(.049,-.032,.023) * (plate - .5)
-      + vec3(-.009,.022,.006) * (field - .5) + vec3(.0035,.0022,-.003) * shards;
-    vec3 faults = europaFaultBand(q, vec3(.34,.91,.22), 4.6, .31, .0057, span);
-    faults = max(faults, europaFaultBand(q, vec3(-.81,.36,.45), 6.3, .92, .0035, span));
-    faults = max(faults, europaFaultBand(q, vec3(.48,-.62,.62), 11.4, .16, .0019, span) * .89);
-    faults = max(faults, europaFaultBand(q, vec3(.15,.55,-.82), 16.1, .72, .0014, span) * .72);
-    faults *= layers.z;
-    color = mix(color, vec3(.42,.208,.105), faults.z * .53);
-    color = mix(color, vec3(.11,.043,.026), faults.x * (.71 + .20 * field));
-    color += vec3(.19,.175,.145) * faults.y;
-    float ridges = .012 * faults.y - .026 * faults.x;
-
     float frost = (noise3(p * 177. + (shards + .5) * 1.9) - .5) * (1. - smoothstep(.30, 1., 177. * span));
     float grains = (noise3(p * 510. + EUROPA_SEED) - .5) * (1. - smoothstep(.25, .86, 510. * span));
+    vec4 rafts = vec4(0.);
+    vec4 frame = vec4(0.);
+    vec3 dx = dFdx(p), dy = dFdy(p);
+    float rubble = 0.;
+    float detail = 1. - smoothstep(.004, .014, span);
+    if (broken > 0. && detail > 0.) {
+      float slip = noise3(p * 31. + 4.6) - .5;
+      float chips = (noise3(p * 92. + 3.1 * slip) - .5) * (1. - smoothstep(.25, .80, 92. * span));
+      rubble = (.67 * shards + .63 * chips + .32 * frost + .18 * grains) * detail;
+      // Separate large-scale displacement from finer crumbling. Keep the
+      // chip offsets small relative to the size of surviving slabs.
+      float curl = noise3(p.yzx * 28. + 26.7) - .5;
+      vec2 chip = vec2(.029 * slip + .0072 * chips + .0011 * grains,
+                       .021 * curl + .012 * shards + .0034 * frost);
+      if (west >= max(east, farSide))
+        rafts = europaRafts(p, normalize(p-dw), 0., .86, dx, dy, chip, frame);
+      else if (east >= farSide)
+        rafts = europaRafts(p, normalize(p-de), 1., .67, dx, dy, chip, frame);
+      else
+        rafts = europaRafts(p, normalize(p-df), 2., .97, dx, dy, chip, frame);
+      rafts *= detail;
+    }
+    float chaos = layers.y * smoothstep(.46, .81, .45 * plate + .30 * field + .25 * (shards + .5));
+    color = mix(color, vec3(.34,.173,.103), .83 * chaos);
+    // A weathered matrix separates surviving fragments. Small rubble is
+    // most visible on the debris floor rather than stamped on every plate.
+    float chips = smoothstep(-.25, .31, rubble + .09 * frost + .1 * grains);
+    vec3 debris = mix(vec3(.255,.222,.201), vec3(.371,.439,.495), chips);
+    vec3 ice = mix(debris, vec3(.167,.219,.268), rafts.x)
+      + vec3(.313,.371,.4) * rafts.z + vec3(.156,.177,.195) * rafts.y
+      + vec3(.102,.122,.135) * rafts.w;
+    // Patchy refreezing picks out a few exposed edges on the cold side.
+    float rimIce = rafts.x * (1. - rafts.x) * smoothstep(-.23, .27, shards + .48 * frost);
+    ice += vec3(.32,.41,.46) * rimIce * (.34 + .66 * smoothstep(.00012, .00063, span));
+    color = mix(color, ice + (.054 + .086 * rafts.x) * rubble, broken * .94);
+    float basins = -.018 * chaos + broken * (-.040 + .056 * rafts.y + .0045 * rafts.w
+      + (.013 - .008 * rafts.x) * rubble + .004 * chips * (1. - rafts.x));
+    // Most of the shell is smooth. Each patch favours one strain direction.
+    // Older tracks end at a younger ridge or a patch of overturned ice.
+    vec3 q = p + vec3(.053,-.036,.029) * (plate - .5)
+      + vec3(-.014,.026,.009) * (field - .5) + vec3(.0042,.0037,-.0035) * shards;
+    float region = noise3(p.zxy * 3.4 + vec3(.9, 7.1, 2.7));
+    float drift = smoothstep(.24, .72, region + .22 * (plate - .5));
+    vec4 a = europaIceTrace(q, vec3(.34,.91,.22), 4.6, .31, .0056, span) * (.51 + .49 * drift);
+    vec4 b = europaIceTrace(q, vec3(-.81,.36,.45), 6.3, .92, .0037, span) * (1. - .73 * drift);
+    vec4 c = europaIceTrace(q, vec3(.48,-.62,.62), 10.1, .16, .0023, span);
+    b *= 1. - smoothstep(.008, .14, a.z);
+    c *= .65 * smoothstep(.33, .68, field + .26 * shards)
+      * (1. - smoothstep(.015, .19, max(a.z, b.z)));
+    float buried = 1. - broken * (.98 - .20 * rafts.x);
+    float weather = smoothstep(.19, .73, field + .28 * shards + .16 * frost);
+    vec4 trace = (a + b + c) * (layers.z * buried * (.63 + .37 * weather));
+
+    // Curving, refrozen bands. The broad colour wash and the finer streaks
+    // share a tangent. They do not cut a second trench in the height field.
+    float s = p.x - .23 * p.y;
+    float arc = p.y + .26 * p.x + .091 * sin(5.6 * s + 2.1 * p.z)
+      + .032 * sin(10.7 * s - 1.8 * p.z) + .094 * (plate - .5) + .013 * (field - .5);
+    float crossBand = arc + .0045 * shards;
+    float width = .033 + .064 * region + .016 * sin(9.2 * s + 3.1 * p.z);
+    float south = (crossBand + .29) / width;
+    float north = (crossBand - .24 - .12 * sin(3.4 * s + p.z)) / (.74 * width);
+    bool northern = abs(north) < abs(south);
+    float dist = northern ? north : south;
+    float envelope = 1. - smoothstep(.12, 1.55, abs(dist));
+    float thaw = smoothstep(-.92, .38, sin(5.4 * s + 1.46 * p.z + (northern ? 1.8 : 0.))
+      + .73 * (field - .5) + .33 * shards);
+    float band = layers.z * envelope * thaw * (1. - .83 * broken);
+    float strand = 10.4 * dist + 1.4 * sin(7. * s + 3. * dist) + .26 * frost;
+    float fine = (1. - smoothstep(.028, .11, span / width));
+    float streak = .5 + .5 * cos(strand) + .22 * fine * cos(2.36 * strand + 6. * s);
+    vec3 veil = mix(vec3(.31,.185,.132), vec3(.235,.452,.623), smoothstep(-1.05, .36, dist + .34 * shards));
+    color = mix(color, veil, band * (.28 + .31 * streak + .096 * frost));
+    color += vec3(.068,.084,.095) * band * fine * smoothstep(.71, 1.13, streak);
+    color = mix(color, vec3(.34,.206,.152), min(.68, trace.z * 1.22));
+    color = mix(color, vec3(.24,.16,.12), min(.45, trace.x * .42));
+    color = mix(color, vec3(.84,.91,.94), min(.74, trace.y * .78));
+    float ridges = trace.w;
     color += layers.w * (.079 * frost + .047 * grains);
     // Dimensionless height. The gallery computes reliefNormal from this sum.
     relief = plains + basins + ridges + layers.w * (.006 * frost + .0018 * grains);
+    if (layers.w > 0.) europaIceDetail(p, frame, rafts, broken, span, frost, grains, color, relief);
   }
 `;
 

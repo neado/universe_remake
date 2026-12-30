@@ -587,6 +587,14 @@ function ensureViewer() {
   camera.position.set(4, 2.5, 6);
 
   const controls = new OrbitControls(camera, renderer.domElement);
+  // Static atlases can keep the last frame after orbit damping settles.
+  // Camera changes include wheel, pinch, drag and automatic rotation.
+  let dirty = true;
+  const invalidate = () => { dirty = true; };
+  controls.addEventListener('change', invalidate);
+  dom.stageOverlay.addEventListener('click', invalidate);
+  dom.stageModeGroup.addEventListener('change', invalidate);
+  renderer.domElement.addEventListener('webglcontextrestored', invalidate);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
   controls.autoRotate = state.autoRotate;
@@ -676,6 +684,7 @@ function ensureViewer() {
   const clock = new THREE.Clock();
 
   function resize() {
+    invalidate();
     const w = dom.stageCanvasWrap.clientWidth || window.innerWidth;
     const h = dom.stageCanvasWrap.clientHeight || window.innerHeight;
     camera.aspect = w / h;
@@ -697,6 +706,9 @@ function ensureViewer() {
   function animate() {
     rafId = requestAnimationFrame(animate);
     const dt = Math.min(clock.getDelta(), 0.08);
+    // A closed, empty stage needs no WebGL passes. Offscreen poster
+    // captures still mount their own mesh and can advance texture uploads.
+    if (dom.stageOverlay.hidden && holder.children.length === 0) return;
     if (!state.animPaused) elapsed += dt;
     if (viewer?.mixer && !state.animPaused) viewer.mixer.update(dt);
     if (viewer?.weatherUniforms?.length && !state.animPaused) {
@@ -708,6 +720,8 @@ function ensureViewer() {
       } catch {}
     }
     controls.update();
+    if (viewer.renderOnDemand && !dirty) return;
+    dirty = false;
     if (viewer?.observerView && starfield.visible) {
       // A telescope field is much narrower than the standard gallery lens.
       starfield.scale.setScalar(.04);
@@ -715,6 +729,7 @@ function ensureViewer() {
     }
     if (state.stageMode === 'observer' || state.stageMode === 'artifact') {
       composer.render();
+      viewer?.checkAtlasAfterRender?.();
     } else {
       renderer.render(scene, camera);
     }
@@ -745,6 +760,7 @@ function ensureViewer() {
     defaultCamPos: new THREE.Vector3(4, 2.5, 6),
     defaultTarget: new THREE.Vector3(0, 0, 0),
     loadToken: 0,
+    renderOnDemand: false,
     resize,
     stop() {
       cancelAnimationFrame(rafId);
@@ -797,6 +813,7 @@ function isGlobeAsyncReady(root) {
     if (ud?.mercuryTerrain?.state === 'pending') pending = true;
     if (ud?.ironBasin?.ready && !ud.ironBasin.ready()) pending = true;
     if (ud?.redSand?.ready && !ud.redSand.ready()) pending = true;
+    if (typeof ud?.galleryAtlas?.ready === 'function' && !ud.galleryAtlas.ready()) pending = true;
     if (!obj.isMesh) return;
     const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
     for (const m of mats) {
@@ -1235,7 +1252,7 @@ function renderStageModes(modeSpec) {
   dom.stageModeGroup.innerHTML = modeSpec.options
     .map(
       (opt) =>
-        `<button type="button" class="chip ${opt.id === modeSpec.current ? 'is-active' : ''}" data-obs-mode="${escapeHtml(opt.id)}">${escapeHtml(opt.label)}</button>`,
+        `<button type="button" class="chip ${opt.id === modeSpec.current ? 'is-active' : ''}" aria-pressed="${opt.id === modeSpec.current}" data-obs-mode="${escapeHtml(opt.id)}">${escapeHtml(opt.label)}</button>`,
     )
     .join('');
   dom.stageModeGroup.onclick = (e) => {
@@ -1245,6 +1262,7 @@ function renderStageModes(modeSpec) {
     try { modeSpec.set(id); } catch {}
     dom.stageModeGroup.querySelectorAll('[data-obs-mode]').forEach((b) => {
       b.classList.toggle('is-active', b.dataset.obsMode === id);
+      b.setAttribute('aria-pressed', String(b.dataset.obsMode === id));
     });
   };
 }
@@ -1409,6 +1427,9 @@ function applyWireframe(enabled) {
 }
 
 function clearHolder(v) {
+  v.renderOnDemand = false;
+  v.checkAtlasAfterRender = null;
+  delete dom.stageOverlay.dataset.galileanView;
   if (dom.ctrlWallpaper) dom.ctrlWallpaper.disabled = false;
   delete dom.stageOverlay.dataset.mercuryTerrain;
   if (v.resizeOrbit) {
@@ -1680,7 +1701,7 @@ function showObserverDetails(obs, wrapped, count) {
   dom.stageTitle.textContent = obs.title;
   dom.stageTag.textContent = `${obs.system}${obs.scienceLabel ? ` · ${obs.scienceLabel}` : ''} · 天体真身 ${wrapped + 1} / ${count}`;
   const baseDesc = obs.desc || `独立按需挂载 src/celestial-observers/${obs.id}/ 原生着色器球体，支持实时光照方向切换与气象流动。`;
-  dom.stageDesc.innerHTML = `${escapeHtml(baseDesc)}${obs.scienceNote ? `<span class="stage-science-note">${renderSciencePill(obs)}<span>${escapeHtml(obs.scienceNote)}</span></span>` : ''}`;
+  dom.stageDesc.innerHTML = `<span class="stage-instruction">${escapeHtml(baseDesc)}</span>${obs.scienceNote ? `<span class="stage-science-note">${renderSciencePill(obs)}<span>${escapeHtml(obs.scienceNote)}</span></span>` : ''}`;
   dom.stageTelemetry.innerHTML = `${renderSciencePill(obs)}<span>ID ${escapeHtml(obs.id)}</span><span>模块 ${obs.fileCount}</span>`;
 }
 
@@ -1713,9 +1734,9 @@ async function openObserverByIndex(index) {
   v.starfield.visible = state.showStars;
   const token = ++v.loadToken;
   clearHolder(v);
+  if (dom.ctrlWallpaper) dom.ctrlWallpaper.disabled = true;
   if (mercury) {
     dom.stageOverlay.dataset.mercuryTerrain = 'pending';
-    if (dom.ctrlWallpaper) dom.ctrlWallpaper.disabled = true;
   }
 
   try {
@@ -1748,8 +1769,10 @@ async function openObserverByIndex(index) {
       dom.ctrlAtmo.classList.toggle('is-active', state.showAtmo);
     }
 
+    const galleryAtlas = globe.userData.galleryAtlas;
+    const galilean = globe.userData.galleryView?.galilean;
     const modeSpec = detectGlobeModes(globe, rawGlobe);
-    renderStageModes(modeSpec);
+    if (!galilean) renderStageModes(modeSpec);
 
     if (weatherUniforms.length > 0 || v.globeUpdate) {
       state.animPaused = false;
@@ -1760,7 +1783,9 @@ async function openObserverByIndex(index) {
 
     // 等异步地形/反照率贴图完全解码就绪后再隐藏加载遮罩
     if (!mercury && !isGlobeAsyncReady(globe)) {
-      dom.stageLoadingText.textContent = `正在解码 ${obs.title} 高清地形贴图…`;
+      dom.stageLoadingText.textContent = galleryAtlas
+        ? `正在生成 ${obs.title} 的地貌…`
+        : `正在解码 ${obs.title} 高清地形贴图…`;
       await waitForGlobeReady(v, globe, 4500);
       if (token !== v.loadToken) return;
     }
@@ -1788,6 +1813,38 @@ async function openObserverByIndex(index) {
 
     // Upload is driven by the visible mesh, so fit Mercury before waiting.
     let displayed = obs;
+    if (galilean) {
+      const context = v.renderer.getContext();
+      if (context.isContextLost()) throw new Error('图形设备连接已中断');
+      // The texture can arrive after the initial wait on slow devices.
+      // Enable the controls only after the current mesh has drawn it.
+      const finishView = () => {
+        if (context.isContextLost() || (galleryAtlas && !galleryAtlas.ready())) return;
+        v.checkAtlasAfterRender = null;
+        v.renderOnDemand = !v.globeUpdate && !weatherUniforms.length;
+        dom.stageOverlay.dataset.galileanView = 'ready';
+        stageHud.wake();
+        showObserverDetails(obs, wrapped, list.length);
+        dom.stageTelemetry.replaceChildren();
+        renderStageModes(modeSpec);
+        installSiteControls(v, globe);
+        if (dom.ctrlWallpaper) dom.ctrlWallpaper.disabled = false;
+      };
+      v.composer.render();
+      if (context.isContextLost()) throw new Error('图形设备连接已中断');
+      if (!galleryAtlas || galleryAtlas.ready()) {
+        finishView();
+      } else {
+        dom.stageOverlay.dataset.galileanView = 'preview';
+        showObserverDetails({
+          ...obs, title: `${obs.title}（程序预览）`,
+          desc: '地貌载入完成后将自动开放地标和光照对照。长时间停留在预览时，请关闭后重新打开。',
+        }, wrapped, list.length);
+        v.checkAtlasAfterRender = finishView;
+      }
+      dom.stageLoading.hidden = true;
+      return;
+    }
     if (mercury) {
       const terrain = globe.userData.mercuryTerrain;
       if (!terrain) throw new Error('无法确认水星地形来源');
@@ -1828,7 +1885,7 @@ async function openObserverByIndex(index) {
       weatherUniforms.length ? `<span>动态气候 · 已启用</span>` : '',
     ].filter(Boolean).join('');
     installSiteControls(v, globe);
-
+    if (dom.ctrlWallpaper) dom.ctrlWallpaper.disabled = false;
     dom.stageLoading.hidden = true;
   } catch (err) {
     if (token !== v.loadToken) return;
@@ -2841,6 +2898,7 @@ window.__galleryCaptureObserver = async (observerId, width = 960, height = 600) 
     const rawGlobe = await factory(THREE, 2.8, v.renderer.capabilities);
     if (token !== v.loadToken) {
       try { rawGlobe?.dispose?.(); } catch {}
+      disposeResource(rawGlobe?.group ?? rawGlobe);
       throw new Error('Observer capture was superseded');
     }
     const globe = rawGlobe?.isObject3D ? rawGlobe : rawGlobe?.group ?? rawGlobe;
@@ -2889,6 +2947,10 @@ window.__galleryCaptureObserver = async (observerId, width = 960, height = 600) 
     if (observerId === 'sol-mercury'
         && (globe.userData.mercuryTerrain?.state !== 'measured' || v.renderer.getContext().isContextLost())) {
       throw new Error('Mercury PDS terrain was not present in the captured render; preserving the previous poster');
+    }
+    if (globe.userData.galleryAtlas
+        && (!globe.userData.galleryAtlas.ready() || v.renderer.getContext().isContextLost())) {
+      throw new Error(`${observerId} procedural atlas missing from rendered poster`);
     }
 
     const out = document.createElement('canvas');

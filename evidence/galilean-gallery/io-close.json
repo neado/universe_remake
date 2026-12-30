@@ -1,0 +1,914 @@
+{
+  "pass": true,
+  "root": "D:/SolarAtlasLogs/io-close-20261230-1839",
+  "browser": "159.0.4402.78",
+  "checks": {
+    "posterWidth": 960,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 (0x00001C20) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "idleDrawsIn16Frames": 0,
+    "surfaceZoom": [
+      {
+        "name": "close-1",
+        "delta": -1900,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "deep-1",
+        "delta": -1650,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "deepest-1",
+        "delta": -1600,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "limit-1",
+        "delta": -900,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "limit-repeat-1",
+        "delta": -400,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "close-2",
+        "delta": -1900,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "deep-2",
+        "delta": -1650,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "deepest-2",
+        "delta": -1600,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "limit-2",
+        "delta": -900,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "limit-repeat-2",
+        "delta": -400,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "close-3",
+        "delta": -1900,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "deep-3",
+        "delta": -1650,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "deepest-3",
+        "delta": -1600,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "limit-3",
+        "delta": -900,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "limit-repeat-3",
+        "delta": -400,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "close-repeat",
+        "delta": -1900,
+        "pixels": [
+          1399,
+          860
+        ]
+      }
+    ],
+    "neighbour": "europa",
+    "phone": [
+      {
+        "width": 360,
+        "controls": 14,
+        "clipped": []
+      },
+      {
+        "width": 430,
+        "controls": 14,
+        "clipped": []
+      }
+    ],
+    "closedDrawsIn16Frames": 0,
+    "atlas": "太阳系 · 木卫一",
+    "returnedToSolar": true
+  },
+  "softwareRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "verifiedPNGs": {
+    "before": 48,
+    "after": 55,
+    "software": 48,
+    "europaMatched": 46
+  },
+  "unchanged": [
+    "global-natural",
+    "site-1",
+    "site-2",
+    "site-3",
+    "pele-albedo",
+    "pele-left",
+    "pele-right",
+    "close-1",
+    "close-3",
+    "close-repeat"
+  ],
+  "verifiedBuildFiles": 20,
+  "pairs": [
+    "deepest-1",
+    "deepest-2",
+    "deepest-3",
+    "global-natural",
+    "limit-1",
+    "limit-2",
+    "limit-3",
+    "limit-albedo-1",
+    "limit-albedo-2",
+    "limit-albedo-3",
+    "limit-left-1",
+    "limit-left-2",
+    "limit-left-3",
+    "limit-right-1",
+    "limit-right-2",
+    "limit-right-3",
+    "macro-albedo-1",
+    "macro-albedo-2",
+    "macro-albedo-3",
+    "macro-left-1",
+    "macro-left-2",
+    "macro-left-3",
+    "macro-right-1",
+    "macro-right-2",
+    "macro-right-3",
+    "site-1",
+    "site-2",
+    "site-3"
+  ],
+  "cropXYWH": [
+    115,
+    125,
+    1169,
+    546
+  ],
+  "resetRGBMAE": 0,
+  "method": "RGB mean 0..255. contrast95 is P95 minus P5. high and over25 count pixels deviating from four-neighbour mean by more than 14 or 25 and include edges. warmPixels counts R > 228 and R - B > 48, a display check only.",
+  "metrics": {
+    "global-natural": {
+      "before": "9f601c13aaafedbf95c4455607784625adc314b77bc42d462f54a22edbfe913c",
+      "after": "9f601c13aaafedbf95c4455607784625adc314b77bc42d462f54a22edbfe913c",
+      "rgbMAE": 0.0,
+      "gpuToSoftwareMAE": 0.06664
+    },
+    "site-1": {
+      "before": "0c9e54dfc47bd30f16ac9f9566b4e62646a2db1521b2d7cfd06696f378a3194b",
+      "after": "0c9e54dfc47bd30f16ac9f9566b4e62646a2db1521b2d7cfd06696f378a3194b",
+      "rgbMAE": 0.0,
+      "gpuToSoftwareMAE": 0.09251
+    },
+    "site-2": {
+      "before": "8c477b892455bb437a36f7063b2727b27c0228e7824efb4b9421c6c390e4418b",
+      "after": "8c477b892455bb437a36f7063b2727b27c0228e7824efb4b9421c6c390e4418b",
+      "rgbMAE": 0.0,
+      "gpuToSoftwareMAE": 0.08181
+    },
+    "site-3": {
+      "before": "4257be6f251b93b72fe9f31daafe84ad2c8256491e31b52d85ed9aa315375f42",
+      "after": "4257be6f251b93b72fe9f31daafe84ad2c8256491e31b52d85ed9aa315375f42",
+      "rgbMAE": 0.0,
+      "gpuToSoftwareMAE": 0.06305
+    },
+    "pele-albedo": {
+      "before": "0adc7977f1bdc76fdb8527d157eb3554db96af6ea1185c65a89d7072dc42994c",
+      "after": "0adc7977f1bdc76fdb8527d157eb3554db96af6ea1185c65a89d7072dc42994c",
+      "rgbMAE": 0.0,
+      "gpuToSoftwareMAE": 0.09264
+    },
+    "pele-left": {
+      "before": "14a6f165790b4a629205fe3cbdb06b3aad75e172c149423d35b479fd1a2e0518",
+      "after": "14a6f165790b4a629205fe3cbdb06b3aad75e172c149423d35b479fd1a2e0518",
+      "rgbMAE": 0.0,
+      "gpuToSoftwareMAE": 0.07502
+    },
+    "pele-right": {
+      "before": "92142b8dd26137da55ec952f415962ece8f2ee22beb64f51ebdaf352e153efba",
+      "after": "92142b8dd26137da55ec952f415962ece8f2ee22beb64f51ebdaf352e153efba",
+      "rgbMAE": 0.0,
+      "gpuToSoftwareMAE": 0.07601
+    },
+    "close-1": {
+      "before": "6e4a6ebcecbd59e4269e87c9289e1dec8148192d06581956e416c9019931fc14",
+      "after": "6e4a6ebcecbd59e4269e87c9289e1dec8148192d06581956e416c9019931fc14",
+      "rgbMAE": 0.0,
+      "gpuToSoftwareMAE": 0.08149
+    },
+    "deep-1": {
+      "before": "50e217d2762114820e49942e2a60db7e1ea5330055609011bb10b8bf45b8c0c0",
+      "after": "f3f3b5a3c5303c4b25a7dfe23e18f575794572429ae28e5775417bc920e69269",
+      "rgbMAE": 26.43998,
+      "gpuToSoftwareMAE": 0.13032
+    },
+    "deep-left": {
+      "before": "f974e867d8a7a1241324efcafc6b3a60bb77a5407db8793d5eb80141771c8af9",
+      "after": "a33ffc933cce8bf1835f6caef8604f4e93d0c1e8df993428f82fef2f805f38f2",
+      "rgbMAE": 2.5213,
+      "gpuToSoftwareMAE": 0.0729
+    },
+    "deep-albedo": {
+      "before": "9fdbbe989615c0650e191fc56b2f1c5f8b8e18889b2dd751af1778b70a5deb8b",
+      "after": "46672d7a494dfe1f20a1bd48f4af96653fe07231ee4898dbd8fd9e9150088a65",
+      "rgbMAE": 26.0101,
+      "gpuToSoftwareMAE": 0.13104
+    },
+    "deep-right-1": {
+      "before": "8c7de4dcedc887b99abd9fbcb9237807ec57a8756dfb588ae377b025dddae685",
+      "after": "77dbc47a2efa367530b4911c9beca765bd5355b1c5f232130242204ca434cdf4",
+      "rgbMAE": 2.55508,
+      "gpuToSoftwareMAE": 0.07298
+    },
+    "deepest-1": {
+      "before": "6e7ffd49c97f9ac50cfda24ca6c743f152d365b8e3d21f2817f69153b8d3b1cb",
+      "after": "5a675846d22a9b9e2923843d855b82f023e663045fc3d1a6548f195fb7efc193",
+      "rgbMAE": 37.92275,
+      "gpuToSoftwareMAE": 0.07917,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 36.3673,
+        "contrast95": 113.6667,
+        "gradient": 0.3884,
+        "lap": 0.1377,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 18.9081,
+        "contrast95": 45.6667,
+        "gradient": 3.0394,
+        "lap": 1.2261,
+        "high": 3976.0,
+        "over25": 1058.0,
+        "shadow": 22947.0
+      },
+      "warmPixels": {
+        "sun": 5298,
+        "albedo": 0
+      }
+    },
+    "macro-left-1": {
+      "before": "08ecda5a5dfc0de5c655d85e0db6b59c0abb7134e0f25cb2664259e17747237b",
+      "after": "8fea1ba9ad07761bd77885e32d6f6c99aa98a92364aaef31c0283549bfb629d2",
+      "rgbMAE": 9.36004,
+      "gpuToSoftwareMAE": 0.07675
+    },
+    "macro-right-1": {
+      "before": "6b6f4cce62a65fc7cea8752ba96810a37fd40171fa4426c49b630890e23d51ca",
+      "after": "6d1510b6d8b5dfebbed0b90c068344db988f7cb9d98792e5d5475f823126caf1",
+      "rgbMAE": 7.39746,
+      "gpuToSoftwareMAE": 0.07476
+    },
+    "macro-albedo-1": {
+      "before": "4b139aa03486f298dbd43f8bdeee330cf35dd87fe41204defc95a7395e160e1e",
+      "after": "fcc3e9ffff6806d264879798d169b203647d5ce9a383dd4e940f1d292e34f9cf",
+      "rgbMAE": 27.14844,
+      "gpuToSoftwareMAE": 0.06927,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 26.9165,
+        "contrast95": 102.6667,
+        "gradient": 0.1808,
+        "lap": 0.1054,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 12.6219,
+        "contrast95": 41.3333,
+        "gradient": 2.6202,
+        "lap": 0.9963,
+        "high": 513.0,
+        "over25": 5.0,
+        "shadow": 50336.0
+      }
+    },
+    "limit-1": {
+      "before": "81116426a480cb220c9a4a1164e39496b14dc3b20e91085a5123c0e90869bf5c",
+      "after": "6570d33d672749923363c907b0eeebc7d31b5ddb1e714b45dc8fe93470ff4699",
+      "rgbMAE": 84.68648,
+      "gpuToSoftwareMAE": 0.19341,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 38.3011,
+        "contrast95": 102.6667,
+        "gradient": 0.2135,
+        "lap": 0.0718,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 48.7417,
+        "contrast95": 158.6667,
+        "gradient": 4.0073,
+        "lap": 1.445,
+        "high": 5793.0,
+        "over25": 553.0,
+        "shadow": 0.0
+      },
+      "warmPixels": {
+        "sun": 125707,
+        "albedo": 0
+      }
+    },
+    "limit-left-1": {
+      "before": "be1c2b5da66bb3752984bd08149838680155ffaf0c396fe4ffb361a0f08d810c",
+      "after": "dfe3ad1ed67e8e82edad4578750137e6c5961bc86b8d97fa94fc5ace97a0ea3c",
+      "rgbMAE": 9.18854,
+      "gpuToSoftwareMAE": 0.21379,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 0.7892,
+        "contrast95": 2.0,
+        "gradient": 0.0106,
+        "lap": 0.0106,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 10.2019,
+        "contrast95": 31.0,
+        "gradient": 0.7633,
+        "lap": 0.6148,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      }
+    },
+    "limit-right-1": {
+      "before": "3a2826e3d49b20cd3d847c03346687206e2b6c7e58cd8c6efdb2200309800c59",
+      "after": "664efa38ac3198265fddd100ce97e4f3228c853ce6841e4f01608990a4297dab",
+      "rgbMAE": 12.60014,
+      "gpuToSoftwareMAE": 0.31133,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 0.6746,
+        "contrast95": 2.0,
+        "gradient": 0.0073,
+        "lap": 0.0073,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 13.2448,
+        "contrast95": 42.0,
+        "gradient": 1.0739,
+        "lap": 0.8554,
+        "high": 6.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      }
+    },
+    "limit-albedo-1": {
+      "before": "5eb94d05842c6d67fc83f7f2a30f3b7659ad3128594b07b09136b4f51e82b5a1",
+      "after": "2ffbae9ba17a50e72769228b5a34060832ea453432b583bfd27c5210543db480",
+      "rgbMAE": 25.71379,
+      "gpuToSoftwareMAE": 0.06836,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 4.6215,
+        "contrast95": 14.6667,
+        "gradient": 0.0149,
+        "lap": 0.0145,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 14.1426,
+        "contrast95": 46.6667,
+        "gradient": 1.4118,
+        "lap": 0.415,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 53750.0
+      }
+    },
+    "limit-repeat-1": {
+      "before": "81116426a480cb220c9a4a1164e39496b14dc3b20e91085a5123c0e90869bf5c",
+      "after": "6570d33d672749923363c907b0eeebc7d31b5ddb1e714b45dc8fe93470ff4699",
+      "rgbMAE": 84.68648,
+      "gpuToSoftwareMAE": 0.19341
+    },
+    "close-2": {
+      "before": "0cd2d776249c23809c048147b25b18b8041b3ce4a39eacb1c2317c293e6bf68b",
+      "after": "ee256cabfa98ba90dd286ed3023787c322351e3991e0bd4f93a7e50983491069",
+      "rgbMAE": 4.64848,
+      "gpuToSoftwareMAE": 0.07428
+    },
+    "deep-2": {
+      "before": "ef9e232351cd731835bf9fb479f84471386cba897b7078496db1308973597455",
+      "after": "256fd5ed2d7c9af78200be1cfc32367591a22e65c73db2fa0a8d3295021dcdc6",
+      "rgbMAE": 23.14338,
+      "gpuToSoftwareMAE": 0.07883
+    },
+    "deep-left-2": {
+      "before": "3f33fdb0d6ab605f5f93cb00d50dfe857194b7500185d61a1056452366afe7ce",
+      "after": "011fca7c0c9cfc733f75768346a4a9e96dbbae3030a9dc52323adccc2d169985",
+      "rgbMAE": 4.63176,
+      "gpuToSoftwareMAE": 0.19283
+    },
+    "deep-right-2": {
+      "before": "74f666a69b46ad00e69f38cd121e0bd05bb86b5109154b49476c87f639250800",
+      "after": "b0cf043be1dcc431086bcd8ed7b24afbef74199d6d1923f12ca6bb5f17bd3219",
+      "rgbMAE": 4.41525,
+      "gpuToSoftwareMAE": 0.17122
+    },
+    "deepest-2": {
+      "before": "e9c2de2a9ee9f6e8f5f760892b96faba2b49c11a584fdbe4e7d389d69078ed80",
+      "after": "135c135a5fac0f2a9be231b85f0931256c593379bfd57300626ee01bd1ab5673",
+      "rgbMAE": 35.27344,
+      "gpuToSoftwareMAE": 0.4128,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 28.9305,
+        "contrast95": 105.0,
+        "gradient": 0.2411,
+        "lap": 0.0757,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 20.508,
+        "contrast95": 47.6667,
+        "gradient": 3.0683,
+        "lap": 1.4238,
+        "high": 3425.0,
+        "over25": 480.0,
+        "shadow": 17402.0
+      },
+      "warmPixels": {
+        "sun": 7522,
+        "albedo": 0
+      }
+    },
+    "macro-left-2": {
+      "before": "288fe84d4a2f6719601fb7c43fc13f9847c3ef534ff65d61ebe89b488a5a1feb",
+      "after": "abf709c6545e704b33ecbd4abbcc1e2efd1ae322e45f3c6ccaa3cb82db7ac499",
+      "rgbMAE": 5.60592,
+      "gpuToSoftwareMAE": 2.1853
+    },
+    "macro-right-2": {
+      "before": "4435d07a91437da2dab4dbb9fd98cf91e5773466a131344dd53c4b6ee6fc6ea5",
+      "after": "6268b9a9b2161aa3bd90727682e21ecd7283358db1f81e71b61e1f2519ecddfd",
+      "rgbMAE": 5.54715,
+      "gpuToSoftwareMAE": 1.89517
+    },
+    "macro-albedo-2": {
+      "before": "55106fa34ea989542cc23b32fb45b45d7cf7856af5a48819fbfcc240d4afc365",
+      "after": "2ce18cae32bd4dde9b8aaf3c36e06f3428e097eef9f4259fd1dbfae79f85d85d",
+      "rgbMAE": 23.87615,
+      "gpuToSoftwareMAE": 0.17246,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 12.1677,
+        "contrast95": 33.3333,
+        "gradient": 0.0466,
+        "lap": 0.037,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 12.6913,
+        "contrast95": 42.0,
+        "gradient": 2.5776,
+        "lap": 1.1748,
+        "high": 117.0,
+        "over25": 0.0,
+        "shadow": 54264.0
+      }
+    },
+    "limit-2": {
+      "before": "9dcf64649f565c3550bacd0a8b77da03beb9aeab6f7dfdda8b4f22b5d055d3ee",
+      "after": "19f92b4aa124cb30f5894ea5ec5bb8ca66d2b92e6fbcc62f27f234816ecd5da3",
+      "rgbMAE": 74.9645,
+      "gpuToSoftwareMAE": 0.86825,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 43.86,
+        "contrast95": 108.3333,
+        "gradient": 0.138,
+        "lap": 0.0727,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 41.1929,
+        "contrast95": 133.0,
+        "gradient": 1.9394,
+        "lap": 0.4829,
+        "high": 215.0,
+        "over25": 8.0,
+        "shadow": 984.0
+      },
+      "warmPixels": {
+        "sun": 57801,
+        "albedo": 0
+      }
+    },
+    "limit-left-2": {
+      "before": "fba330407eefd7942198d770ba9da152537824a7bd45225b71ec5ac7f284903d",
+      "after": "0c6f8140fc8094652efd3f95df762e9a48e975b0c501d080437becdb21e57cd0",
+      "rgbMAE": 11.68609,
+      "gpuToSoftwareMAE": 4.48452,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 0.0,
+        "contrast95": 0.0,
+        "gradient": 0.0,
+        "lap": 0.0,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 8.6256,
+        "contrast95": 27.0,
+        "gradient": 0.6539,
+        "lap": 0.5197,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      }
+    },
+    "limit-right-2": {
+      "before": "716f55843be26d96fbd04ab2d45cc08633d69f9869c2914f6c902edb5aa97da9",
+      "after": "812d73270b29f830285ed2ab5a0dc3c35f6a9356890199a376e5b63c75bc7aed",
+      "rgbMAE": 8.18293,
+      "gpuToSoftwareMAE": 2.53359,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 0.0,
+        "contrast95": 0.0,
+        "gradient": 0.0,
+        "lap": 0.0,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 5.1422,
+        "contrast95": 16.0,
+        "gradient": 0.4053,
+        "lap": 0.3342,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      }
+    },
+    "limit-albedo-2": {
+      "before": "c912038c650cbe1866fecd972565632c67d7ce637a49cfde583e5f5dfd877f15",
+      "after": "f1108e4bdae8b8bfa7c8a143a1ab3b691730398b9fbc819936805919408be756",
+      "rgbMAE": 32.12709,
+      "gpuToSoftwareMAE": 0.10633,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 0.4715,
+        "contrast95": 1.3333,
+        "gradient": 0.0012,
+        "lap": 0.0012,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 11.7884,
+        "contrast95": 39.3333,
+        "gradient": 0.764,
+        "lap": 0.1948,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 48997.0
+      }
+    },
+    "limit-repeat-2": {
+      "before": "9dcf64649f565c3550bacd0a8b77da03beb9aeab6f7dfdda8b4f22b5d055d3ee",
+      "after": "19f92b4aa124cb30f5894ea5ec5bb8ca66d2b92e6fbcc62f27f234816ecd5da3",
+      "rgbMAE": 74.9645,
+      "gpuToSoftwareMAE": 0.86825
+    },
+    "close-3": {
+      "before": "a4749de3236fd3f41174322461e45da77df0570b4135148a8a5583ee99e01df9",
+      "after": "a4749de3236fd3f41174322461e45da77df0570b4135148a8a5583ee99e01df9",
+      "rgbMAE": 0.0,
+      "gpuToSoftwareMAE": 0.06805
+    },
+    "deep-3": {
+      "before": "defc6f06510a05791292800000388a7317544eb47d2e45863e91be61ab019209",
+      "after": "4fccd7ff8cefaccf96e61ffb73e560d590fbfb7b9e1105554fe6b7bf1993f6c5",
+      "rgbMAE": 1.05544,
+      "gpuToSoftwareMAE": 0.05652
+    },
+    "deep-left-3": {
+      "before": "81313c9fa9b827ab40c6677a9a6475b1064727780e5c431c4d1fb6f577c41181",
+      "after": "2268b927a5671ef34b147b58376c516ccef0fc45c35e27d4fb61acd53957198b",
+      "rgbMAE": 0.20033,
+      "gpuToSoftwareMAE": 0.06306
+    },
+    "deep-right-3": {
+      "before": "7e1685f95e034dd59463c30bbccfbd84c46246fb7aeb8a6dd37d7d9a0d51ceb3",
+      "after": "2f86186a01518d716914e952b2f178ca7a937fc7dc772e5b21284865b041e8c2",
+      "rgbMAE": 0.19436,
+      "gpuToSoftwareMAE": 0.0636
+    },
+    "deepest-3": {
+      "before": "5c2b5dd0ffc7ad4255d64a7d3d5490c1eace52808e4c29110ec8c2e36ffa80b9",
+      "after": "00cbe4877f0c09d5655223ed929320a6d4db4e665da4f1acc8353181951ec519",
+      "rgbMAE": 7.76537,
+      "gpuToSoftwareMAE": 0.06454,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 8.1453,
+        "contrast95": 29.6667,
+        "gradient": 0.0848,
+        "lap": 0.0595,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 12.073,
+        "contrast95": 39.0,
+        "gradient": 1.4418,
+        "lap": 0.5479,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "warmPixels": {
+        "sun": 586,
+        "albedo": 0
+      }
+    },
+    "macro-left-3": {
+      "before": "5b9efd80ce18e6768c2a24bfb435fb9ce580296d80c1d0b4182bb92844c85eed",
+      "after": "10abc888b19a9261fdbdd56eb60c7a480973103054789de9ec11cec20a7fbd52",
+      "rgbMAE": 3.2803,
+      "gpuToSoftwareMAE": 0.06967
+    },
+    "macro-right-3": {
+      "before": "ec7b2c4c6f1603beb83b016c077c38f3f48a82cae22b5af59d5de3e6e0977125",
+      "after": "793afb31c8aa7ee487629b6c8088d1d52273521e2f0c1f6417c88089b77e9142",
+      "rgbMAE": 3.56734,
+      "gpuToSoftwareMAE": 0.07137
+    },
+    "macro-albedo-3": {
+      "before": "48604b710d3e874068c0c44d28d9b6e3e88621049119fb1a35c96d5e9e038775",
+      "after": "f187135cf8018f1f347ae69950825245bbf6469707fc4b90da9ff86e96cfe75b",
+      "rgbMAE": 7.95964,
+      "gpuToSoftwareMAE": 0.0659,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 8.5833,
+        "contrast95": 31.3333,
+        "gradient": 0.0827,
+        "lap": 0.0569,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 12.5576,
+        "contrast95": 40.6667,
+        "gradient": 1.4359,
+        "lap": 0.5189,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      }
+    },
+    "limit-3": {
+      "before": "9e7457f519fb3d0c4ea875bfc8b735bf8de50ad5445c6a1fe46df6dbbd556715",
+      "after": "26225498fab6702a09849b7420b60be3b88d3cc18add25356c40dbe356a02feb",
+      "rgbMAE": 8.00689,
+      "gpuToSoftwareMAE": 0.06576,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 1.4349,
+        "contrast95": 4.3333,
+        "gradient": 0.008,
+        "lap": 0.0079,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 8.2445,
+        "contrast95": 28.0,
+        "gradient": 0.301,
+        "lap": 0.1445,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "warmPixels": {
+        "sun": 0,
+        "albedo": 0
+      }
+    },
+    "limit-left-3": {
+      "before": "d71f29cdb84e60b6e5b0cd6e855a47c80f2ce0d054f9a38dd80b606c5a688e09",
+      "after": "564b06370fc2845963eb0454bb29dda3e9bc04ac82cc59e519630f73f258cbbe",
+      "rgbMAE": 4.44793,
+      "gpuToSoftwareMAE": 0.17932,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 0.8007,
+        "contrast95": 3.0,
+        "gradient": 0.0112,
+        "lap": 0.0112,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 6.43,
+        "contrast95": 20.0,
+        "gradient": 0.3451,
+        "lap": 0.2788,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      }
+    },
+    "limit-right-3": {
+      "before": "2f5a7804ba2977ee42a2fa41d748c1e24785ee50dd86dc50b1d56379756b56e9",
+      "after": "2ffe2121e605599c578a857d009e21f0363310384bf1b29d90ac15ac28f24e00",
+      "rgbMAE": 4.52072,
+      "gpuToSoftwareMAE": 0.1589,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 0.7681,
+        "contrast95": 2.0,
+        "gradient": 0.0132,
+        "lap": 0.0132,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 6.519,
+        "contrast95": 21.0,
+        "gradient": 0.3296,
+        "lap": 0.2678,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      }
+    },
+    "limit-albedo-3": {
+      "before": "ba4e767fb348985c6cd02c3b90d815354180e2dffd11b21b0fcde4b0df6308d7",
+      "after": "04e2149113e0074670b6d686edef013576ed5bb3758fb3f8b1da5e74bb79adb0",
+      "rgbMAE": 7.85128,
+      "gpuToSoftwareMAE": 0.06382,
+      "oldStats": {
+        "samples": 634848.0,
+        "std": 1.3418,
+        "contrast95": 4.6667,
+        "gradient": 0.0081,
+        "lap": 0.0081,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      },
+      "newStats": {
+        "samples": 634848.0,
+        "std": 8.0682,
+        "contrast95": 27.3333,
+        "gradient": 0.2863,
+        "lap": 0.1301,
+        "high": 0.0,
+        "over25": 0.0,
+        "shadow": 0.0
+      }
+    },
+    "limit-repeat-3": {
+      "before": "9e7457f519fb3d0c4ea875bfc8b735bf8de50ad5445c6a1fe46df6dbbd556715",
+      "after": "26225498fab6702a09849b7420b60be3b88d3cc18add25356c40dbe356a02feb",
+      "rgbMAE": 8.00689,
+      "gpuToSoftwareMAE": 0.06576
+    },
+    "close-repeat": {
+      "before": "6e4a6ebcecbd59e4269e87c9289e1dec8148192d06581956e416c9019931fc14",
+      "after": "6e4a6ebcecbd59e4269e87c9289e1dec8148192d06581956e416c9019931fc14",
+      "rgbMAE": 0.0,
+      "gpuToSoftwareMAE": 0.08149
+    }
+  },
+  "touch": {
+    "viewport": [
+      430,
+      900
+    ],
+    "XYWH": [
+      40,
+      260,
+      350,
+      315
+    ],
+    "renderedFrames": 5,
+    "checks": {
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 (0x00001C20) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "drag": 1830,
+      "pinch": 330,
+      "closedTwice": true
+    },
+    "meanAbsRGB": {
+      "entryToDrag": 31.5681,
+      "dragToPinch": 41.2469,
+      "entryToReset": 0.0,
+      "entryToReopen": 0.0
+    }
+  },
+  "maxGpuToSoftwareMAE": 4.48452
+}

@@ -240,6 +240,7 @@ function bakeEuropaRows(state, yStart, yEnd) {
   const pIw = new Float32Array(pCap);
   const pAl = new Float32Array(pCap);
   const pRa = new Float32Array(pCap);
+  const pPhase = new Float32Array(pCap);
 
   const sCap = SECONDARY_LINEAE.length;
   const sUx = new Float32Array(sCap);
@@ -270,6 +271,9 @@ function bakeEuropaRows(state, yStart, yEnd) {
         pIw[pn] = l.invW;
         pAl[pn] = l.alpha;
         pRa[pn] = l.ridgeAmp;
+        // Keep phase tied to the original trace even when latitude culls
+        // other entries from the compact row arrays.
+        pPhase[pn] = i * 2.39996;
         pn++;
       }
     }
@@ -315,7 +319,7 @@ function bakeEuropaRows(state, yStart, yEnd) {
       let smoothIce = 0.86 - 0.22 * saltWash;
       let h = w1 * 0.35 + w2 * 0.18;
 
-      const fadeBase = smoothstep(-0.34, 0.32, fadeArr[k]);
+      const fadeBase = smoothstep(-0.10, 0.35, fadeArr[k]);
 
       // 45 条次级极细淡红褐交错冰裂丝网（平铺 Float32Array 零对象解引用！）
       for (let i = 0; i < sn; i++) {
@@ -325,24 +329,33 @@ function bakeEuropaRows(state, yStart, yEnd) {
         const t = 1 - d * sIw[i] * 0.465;
         if (t <= 0) continue;
         const soft = t * t;
-        const a = soft * sAl[i] * fadeBase;
+        const a = soft * sAl[i] * fadeBase * .69;
         if (a > 0.008) {
           cr += (0.64 - cr) * a;
           cg += (0.44 - cg) * a;
           cb += (0.32 - cb) * a;
-          h += 0.09 * soft * fadeBase;
+          h += 0.041 * soft * fadeBase;
           smoothIce -= a * 0.18;
         }
       }
 
-      // 14 条主干宽柔暖褐双脊冰脉（扩散 halo + 温和红褐芯 [0.55,0.36,0.25] + 微凸乳白双脊）
+      // A faint discoloured band survives between distinct segments of
+      // raised ice. Don't stack multiple dark grooves at an intersection.
+      let occupied = 0;
       for (let i = 0; i < pn; i++) {
         const raw = sl * pUx[i] + co * pUz[i] + pYOff[i] + wp * pWm[i];
         const d = raw < 0 ? -raw : raw;
         if (d > pMd[i]) continue;
-        const u = d * pIw[i];
-        const al = pAl[i];
-        const ra = pRa[i];
+        const phase = pPhase[i];
+        const along = (sl * pUz[i] - co * pUx[i]) * 14 + py * 9 + phase;
+        const active = smoothstep(-.31, .63, Math.sin(along)
+          + .44 * Math.sin(2.17 * along + phase + 8 * wp) + .87 * fadeArr[k]);
+        const u = d * pIw[i] / (.62 + .31 * active);
+        if (u >= 2.55) continue;
+        const strength = active * (1 - occupied);
+        const al = pAl[i] * (.12 + .88 * strength);
+        const ra = pRa[i] * strength;
+        occupied = Math.max(occupied, active * (1 - smoothstep(.56, 2.42, u)));
         const haloT = 1 - u * 0.39;
         const halo = haloT > 0 ? haloT * haloT * 0.46 : 0;
         const coreT = 1 - u * 1.42;
@@ -355,17 +368,17 @@ function bakeEuropaRows(state, yStart, yEnd) {
         cg += (0.53 - cg) * aHalo;
         cb += (0.39 - cb) * aHalo;
 
-        const aCore = core * al * 0.76;
+        const aCore = core * al * 0.47;
         cr += (0.55 - cr) * aCore;
         cg += (0.36 - cg) * aCore;
         cb += (0.25 - cb) * aCore;
 
-        const aRidge = ridgePair * 0.30 * ra;
+        const aRidge = ridgePair * (raw < 0 ? 0.23 : 0.39) * ra;
         cr += (0.91 - cr) * aRidge;
         cg += (0.89 - cg) * aRidge;
         cb += (0.85 - cb) * aRidge;
 
-        h += ra * (0.42 * ridgePair - 0.18 * core);
+        h += ra * (0.22 * ridgePair - 0.044 * core);
         smoothIce -= aCore * 0.36 + aHalo * 0.16;
       }
 
@@ -722,7 +735,8 @@ void main() {
   float ridgeWarp = fbm3(p * 14.0) * 0.16;
   float fineCrackA = exp(-sq((abs(fbm3(p * 22.0 + ridgeWarp)) - 0.018) / 0.022));
   float fineCrackB = exp(-sq((abs(fbm3(p * 42.0 - ridgeWarp * 1.4)) - 0.016) / 0.020));
-  float fineNet = sat(fineCrackA * 0.55 + fineCrackB * 0.38);
+  float fineNet = sat(fineCrackA * 0.46 + fineCrackB * 0.26)
+    * smoothstep(.26, .70, n3(p * 8.5 + 7.4));
   float iceBumpE = (n3((p + east * 0.0035) * 44.0) - n3(p * 44.0));
   float iceBumpN = (n3((p + north * 0.0035) * 44.0) - n3(p * 44.0));
   // 图谱的 u 向东、v 向南。两极也沿用与底色同一经纬度的坡度。

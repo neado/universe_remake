@@ -1,0 +1,306 @@
+{
+  "pass": true,
+  "root": "D:/SolarAtlasLogs/europa-frost-20261230-1338",
+  "browser": "159.0.4402.78",
+  "checks": {
+    "posterWidth": 960,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 (0x00001C20) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "idleDrawsIn16Frames": 0,
+    "iceZoom": [
+      {
+        "name": "close-1",
+        "delta": -1900,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "deep-1",
+        "delta": -1650,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "close-2",
+        "delta": -1900,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "deep-2",
+        "delta": -1650,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "close-3",
+        "delta": -1900,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "deep-3",
+        "delta": -1650,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "deepest-3",
+        "delta": -1600,
+        "pixels": [
+          1399,
+          860
+        ]
+      },
+      {
+        "name": "close-repeat",
+        "delta": -1900,
+        "pixels": [
+          1399,
+          860
+        ]
+      }
+    ],
+    "neighbour": "io",
+    "phone": [
+      {
+        "width": 360,
+        "controls": 14,
+        "clipped": []
+      },
+      {
+        "width": 430,
+        "controls": 14,
+        "clipped": []
+      }
+    ],
+    "closedDrawsIn16Frames": 0,
+    "atlas": "太阳系 · 木卫二",
+    "returnedToSolar": true
+  },
+  "baselineMatched": 7,
+  "verifiedPNGs": {
+    "before": 17,
+    "after": 24,
+    "software": 17
+  },
+  "verifiedBuildFiles": 19,
+  "map": {
+    "baseMap": "c3915db6edd69d2f62628f2a56a110979329c6d15816b4b7e5d48dfc7a241131",
+    "currentMap": "c3915db6edd69d2f62628f2a56a110979329c6d15816b4b7e5d48dfc7a241131",
+    "bearingBytes": 2457600,
+    "orientedTexels": [
+      261114,
+      261869,
+      260071
+    ]
+  },
+  "cropXYWH": [
+    352,
+    213,
+    696,
+    434
+  ],
+  "repeatRGBMAE": 0,
+  "resetRGBMAE": 0,
+  "metrics": {
+    "global-natural": {
+      "before": "fc577b41b2fdafe3434923f8398c0186cb63785e665f3c7de4cad6925eb0e2aa",
+      "after": "1ac209472d2e082cc772f9461a7ace55886d8467f2a6ca4ff6c7063be83c1207",
+      "adjacentGrayMAE": [
+        1.5523,
+        1.5523
+      ],
+      "rgbMAE": 0.0,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.074
+    },
+    "site-1": {
+      "before": "8a0e716f6c8adaa831bb00eac9629971b7df02e55ad6e155ac62e64837b03203",
+      "after": "e165c641cb8d0abb6350b651ea03cf39582fdbd31d79df7f3eb5992eb7518eca",
+      "adjacentGrayMAE": [
+        1.5629,
+        2.4493
+      ],
+      "rgbMAE": 2.6461,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.0826
+    },
+    "site-2": {
+      "before": "532b1c62b999e27b146485ea14d2c610c30a7ee19d94574fcede6c3351feae63",
+      "after": "5d4b75f982c85d32eb089cd694be86285a2b3b83bc2e13ee80e7c675a3f0f6ac",
+      "adjacentGrayMAE": [
+        1.3355,
+        2.3687
+      ],
+      "rgbMAE": 3.088,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.092
+    },
+    "site-3": {
+      "before": "521469b7d4ed4a2b59e9f05df85ad2819c919cad600cadd15ece7edd14bea6d0",
+      "after": "abd7c020a3acf95659b0c0f4ebd02ed082178f2e7ded584903240ced989e3cac",
+      "adjacentGrayMAE": [
+        1.6321,
+        2.1001
+      ],
+      "rgbMAE": 1.4936,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.0806
+    },
+    "chaos-albedo": {
+      "before": "426b2248f6776f8d6dc2db2ed4e8812360610b7aabfb1b1bd7bd40014682d5a4",
+      "after": "d6f99cffbee40c97d9996e57ff65cc8359e72910e9ee9a859318dc8615529851",
+      "adjacentGrayMAE": [
+        1.5122,
+        2.5779
+      ],
+      "rgbMAE": 3.0361,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.0836
+    },
+    "chaos-left": {
+      "before": "51f6d6d5415b8be68f34b1a84d389f4dd038517e5e8be8c5311263b8b9290341",
+      "after": "a3517c9a5e51ca27fdb3412fe021ad949f3145f73707716bae72c494dc1fcdf8",
+      "adjacentGrayMAE": [
+        1.9261,
+        2.0052
+      ],
+      "rgbMAE": 0.424,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.0929
+    },
+    "chaos-right": {
+      "before": "76e6168f9e8a0cbe01812680a9b7a60e1508e73c89df9bca8484a73041926b86",
+      "after": "ab4b0f525fcf5f065cd825fc066e42df2eed146c30622d259b2c4b050f95f871",
+      "adjacentGrayMAE": [
+        1.9897,
+        2.063
+      ],
+      "rgbMAE": 0.4157,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.0924
+    },
+    "close-1": {
+      "before": "a80b3e048cf9d3f34256c80b461bdf6a124d02500dc7e1dcae436c0d0c380162",
+      "after": "98bf5079dba8cfab48c9399a857f57ef0c341180a7a663518d930fca0d915633",
+      "adjacentGrayMAE": [
+        1.1783,
+        3.7881
+      ],
+      "rgbMAE": 9.6043,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.1321
+    },
+    "deep-1": {
+      "before": "c10e751843810fb227344b167fbe8b3dfc968dc954060f64337d04d9dc00f8c2",
+      "after": "4155ca7c0552ba50fb8a2712e5eb5175880d390d501fa6e97d37671bb18df65f",
+      "adjacentGrayMAE": [
+        0.4278,
+        2.7455
+      ],
+      "rgbMAE": 10.5799,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.119
+    },
+    "deep-left": {
+      "before": "6865057cf93269ea3df4e721baa0ab3776a036abfae29633c0de2798b6d6e52b",
+      "after": "9b3f35f400d10407de31c021b63ad91808ed23443fdd61e83466674c64567161",
+      "adjacentGrayMAE": [
+        0.622,
+        2.0019
+      ],
+      "rgbMAE": 4.6353,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.1163
+    },
+    "deep-albedo": {
+      "before": "114edbfef09dc78fc8a419ea2319b146002c445a186368a6bffc48b40083da67",
+      "after": "d2f41724934dffb82557e2d2810b35035fe78b2e7094992390691e394d4d2b77",
+      "adjacentGrayMAE": [
+        0.3632,
+        2.9153
+      ],
+      "rgbMAE": 11.8802,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.1253
+    },
+    "close-2": {
+      "before": "1ac1b5180ea9e470b72860c9123e2a2c99c0308a4bdac2064b6b51f80e2e183f",
+      "after": "c6b12682b4087ae9c417d7b356b5e83815f2c51d4bbdc6aef5465508af53aecb",
+      "adjacentGrayMAE": [
+        0.8332,
+        2.5629
+      ],
+      "rgbMAE": 6.8609,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.0986
+    },
+    "deep-2": {
+      "before": "2786477c5bb23faf9287043052f44458a0515a95f6a0bd7e6207a4f8ea3d5564",
+      "after": "002ebaa4eba1924220277c1661b86bae2a2bfe049d02ddba5100db0a28097ae9",
+      "adjacentGrayMAE": [
+        0.3162,
+        1.5835
+      ],
+      "rgbMAE": 6.1474,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.0826
+    },
+    "close-3": {
+      "before": "fde744df179b8b622cb50cc2f0782012492d93dcbb51de037595d7cfc4bc064e",
+      "after": "0ac40f480223568aeaf947ddb03c93b9227e083085ea414d317817b7e52d91f3",
+      "adjacentGrayMAE": [
+        1.2012,
+        3.7674
+      ],
+      "rgbMAE": 8.7108,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.1374
+    },
+    "deep-3": {
+      "before": "c2be224477ca69df3ffe775e974e3f5e8db3a3f7734960b877514dbbb22403d8",
+      "after": "c2fae403bc0e97b3425b8a543e717b6a46f4cf9eb5c32a3ba2600b7d82e5d485",
+      "adjacentGrayMAE": [
+        0.4113,
+        2.4532
+      ],
+      "rgbMAE": 7.2906,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.1168
+    },
+    "deepest-3": {
+      "before": "0833ed792f762362c4604cf136fe239ec9be637ca146491d1c5e1db918a3afc8",
+      "after": "b47c1f36df0bfd3259e06e90c0946b04a154a8dec4714df043841d12df87d5b6",
+      "adjacentGrayMAE": [
+        0.212,
+        0.9891
+      ],
+      "rgbMAE": 4.1944,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.0707
+    },
+    "close-repeat": {
+      "before": "a80b3e048cf9d3f34256c80b461bdf6a124d02500dc7e1dcae436c0d0c380162",
+      "after": "98bf5079dba8cfab48c9399a857f57ef0c341180a7a663518d930fca0d915633",
+      "adjacentGrayMAE": [
+        1.1783,
+        3.7881
+      ],
+      "rgbMAE": 9.6043,
+      "finalDraftToAccepted": 0.0,
+      "gpuToSoftwareMAE": 0.1321
+    }
+  }
+}

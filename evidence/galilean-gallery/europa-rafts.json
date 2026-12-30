@@ -1,0 +1,126 @@
+{
+  "pass": true,
+  "root": "D:\\SolarAtlasLogs\\europa-rafts-20261230-0811",
+  "reference": "D:\\SolarAtlasLogs\\galilean-local-20261229-2346\\accepted-v13\\europa-gallery",
+  "browser": "159.0.4402.78",
+  "checks": {
+    "posterWidth": 960,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 (0x00001C20) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "idleDrawsIn16Frames": 0,
+    "neighbour": "io",
+    "phone": [
+      {
+        "width": 360,
+        "controls": 14,
+        "clipped": []
+      },
+      {
+        "width": 430,
+        "controls": 14,
+        "clipped": []
+      }
+    ],
+    "closedDrawsIn16Frames": 0,
+    "atlas": "太阳系 · 木卫二",
+    "returnedToSolar": true
+  },
+  "verifiedPNGs": {
+    "before": 14,
+    "after": 14,
+    "software": 7
+  },
+  "verifiedBuildFiles": 19,
+  "cropXYWH": [
+    339,
+    181,
+    720,
+    478
+  ],
+  "resetRGBMAE": 0.0,
+  "metrics": {
+    "site-1": {
+      "readout": "程序地貌 · 西侧混沌冰原",
+      "before": "7d5604564b88ad8c8aebb2e6a4ed06415131ad9cd8bb3b5bbcb9558b953b3265",
+      "after": "8e7c4060c57a4bd9beae03fd1e28fbf3147539caf3aca034499c7d3dea1605da",
+      "rgbMAE": 8.8411,
+      "gpuToSoftwareMAE": 0.0632,
+      "finalDraftToAccepted": 0.0,
+      "gradientCoherence": [
+        0.1741,
+        0.0854
+      ]
+    },
+    "site-2": {
+      "readout": "程序地貌 · 东侧碎冰区",
+      "before": "75e6e531c13f18cf36ab1a43323ac6112125bec4a10ace7a12011f1f319c9afd",
+      "after": "a169bb8878dc0300755d27c05d76c40a96df9d63c027b0bc5a08fcd3705c4129",
+      "rgbMAE": 7.8029,
+      "gpuToSoftwareMAE": 0.0694,
+      "finalDraftToAccepted": 0.0,
+      "gradientCoherence": [
+        0.0858,
+        0.0905
+      ]
+    },
+    "site-3": {
+      "readout": "程序地貌 · 背面混沌冰原",
+      "before": "e4e848e44c27c090e2e78e1ba4801e060baaadd272162da4eeaafc1147acd742",
+      "after": "6a0aa6c33d1e4296578b84c90307f950ae6fdf66858dc91897df0de229c65f87",
+      "rgbMAE": 7.9986,
+      "gpuToSoftwareMAE": 0.0685,
+      "finalDraftToAccepted": 0.0,
+      "gradientCoherence": [
+        0.2254,
+        0.051
+      ]
+    },
+    "chaos-left": {
+      "readout": "程序地貌 · 西侧混沌冰原",
+      "before": "5934680381b958300cd95a6e069653790f708f6e688698686d6eb80e924ed4f6",
+      "after": "d3ca41025cd378310ce4382b3c017803baa69ded70c4c595be96f1b9db9c91a7",
+      "rgbMAE": 5.4978,
+      "gpuToSoftwareMAE": 0.0852,
+      "finalDraftToAccepted": 0.0,
+      "gradientCoherence": [
+        0.2623,
+        0.4627
+      ]
+    },
+    "chaos-right": {
+      "readout": "程序地貌 · 西侧混沌冰原",
+      "before": "85ac27a1b63bac1a7eddd595240b919baae0f72baf44063baeac17efb1b06534",
+      "after": "95753af6e03051fb774068c34db60a0b97354185cb63d852ecac7e19355b21e8",
+      "rgbMAE": 4.9767,
+      "gpuToSoftwareMAE": 0.0846,
+      "finalDraftToAccepted": 0.0,
+      "gradientCoherence": [
+        0.267,
+        0.4449
+      ]
+    },
+    "chaos-albedo": {
+      "readout": "程序地貌 · 西侧混沌冰原",
+      "before": "d4ed6e0b88a8cbeaa389bde35ea6973b8361f859373dca23d2697ffcce23f7ad",
+      "after": "a20541fff63dc3e3fa13854c045c6c0bdfea3ab4015c6f858b21005b8382f537",
+      "rgbMAE": 10.0934,
+      "gpuToSoftwareMAE": 0.0605,
+      "finalDraftToAccepted": 0.0,
+      "gradientCoherence": [
+        0.208,
+        0.0543
+      ]
+    },
+    "global-natural": {
+      "readout": "程序地貌 · 全球",
+      "before": "0a7670b332da7f33e0386c0b9d5ae96d67dcfb474e4a02fb3aee24b03e301df7",
+      "after": "a5b8abdd63e756846c685dceefd5651441145d81b00bbec713889169a552d67e",
+      "rgbMAE": 1.2764,
+      "gpuToSoftwareMAE": 0.0714,
+      "finalDraftToAccepted": 0.0,
+      "gradientCoherence": [
+        0.1702,
+        0.1994
+      ]
+    }
+  }
+}

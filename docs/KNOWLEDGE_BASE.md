@@ -2,6 +2,37 @@
 
 新会话读取 [执行约定](../AGENTS.md) 和 [当前状态索引](PROJECT_COMPLETION.md#当前状态索引)，按下表搜索所需符号，专项 Skill 把数值和细节放在 references。建筑设计的当前总览见 [ELYSANTHEM 水晶庭院建筑设计更新](FUTURE_COURTYARD_DESIGN.md)。本次会话的合并边界和日志遗留见 [会话交接记录](SESSION_HANDOFF_20261224.md)。
 
+### 2026-12-31 四颗伽利略卫星展厅和近轨对照
+
+- 扩散外沿出现封闭白圈或缩远退回短直海星时，先去掉前缘描亮，改用随距离上升的碎斑阈值让外沿断开为不规则孤斑；远端射纹应在球面切平面上施加低频旋转弧弯并按距离拆碎为沿路径分布的斑块，同时在缩远档平滑替换粗底图射纹。见[木卫三碎斑外沿与弯曲射纹](GANYMEDE_GALLERY.md#射纹坑的碎斑外沿与远端弯曲射纹)。
+- 木卫三射纹跨过旧坑仍成直线时，用原始起伏图的来向高差和横坡调节沉积。若沿坑缘出现细亮弧，检查是否误用近景法线。极近档亮冰只在已有断口补细节。见[地形对放射带的影响与亮冰断面](GANYMEDE_GALLERY.md#地形对放射带的影响与亮冰断面)。
+
+- 木卫三放射带细纹并排拉直时，检查 `rayEjecta` 的细束是否沿距离独立错开。日照坑底发白而掠光清楚时，检查 `craterFloor` 中反照率与坡度是否互相压低。用模型底色、日照、左右掠光比对同一位置。见[放射细纹和坑底日照](GANYMEDE_GALLERY.md#放射细纹和坑底日照)。
+
+- 木卫三近看有成排短纹时，查 `sulcusBeds` 内是否仍有等距分条。碎冰过密查 `craterFloor` 里粗细层共用的破裂程度。坑缘过黑查 `rayProfile` 和局部坡度，放射带成块或成直线查 `rayEjecta`。见[短脊、碎冰与撞击放射带](GANYMEDE_GALLERY.md#短脊碎冰与撞击放射带)与[坑缘实拍](../evidence/galilean-gallery/ganymede-fragments-rays.jpg)。
+- 木卫三冰脊整片同向时，检查 `sulcusBeds` 的局部错移及各层坡向。普通坑由 `impactWalls` 处理，五个射纹坑会覆盖早期撞击，要在覆盖之后独立叠加 `craterFloor`。见[冰脊走向和坑底碎冰](GANYMEDE_GALLERY.md#冰脊走向和坑底碎冰)与[坑底对照](../evidence/galilean-gallery/ganymede-relief-floors.jpg)。
+- 木卫三近看亮纹消失，掠光出现黑白方块时，先查图集坡度在近景的采样，再查 `sulcusBeds` 的可见尺度和撞击遮罩。展厅与主图谱近轨共用球体，进近材质另测。见[冰脊与浅槽的近景](GANYMEDE_GALLERY.md#冰脊与浅槽的近景)和[同机位对比](../evidence/galilean-gallery/ganymede-grooves-side.jpg)。
+- 迁移木卫二近景经验时先查[症状与复用方法](CELESTIAL_MODELING_STANDARD.md#木卫二近景经验的复用)。共用的 `galleryCloseNormal` 负责坡向与陡坡限幅，`--surface-limit` 负责同机位检查。木卫一近看熔岩像亮线、硫霜无层次时，沿原有流带生成冷却岩壳，热光单独检查。见[木卫一实拍与实现](GALILEAN_GALLERY.md#木卫一的熔岩与硫霜)。本轮仅更新展厅材质。
+- 木卫二推到底后，背面和西侧局部层纹过淡。将冰板上的宽浅层纹与霜粒高度分开，沿板块方向生成连续起伏，方向不可靠处使用局部切平面。用 `--gpu --ice-limit` 检查三地日照、左右掠光、底色和滚轮上限。见[木卫二的最近档层纹](GALILEAN_GALLERY.md#木卫二的最近档层纹)。
+- 木卫二冰缘在极近掠光下起黑白颗粒，按霜粒尺度独立调低表面起伏，保留板内层纹和缝旁碎冰。最近档发灰时检查像素面积下限。用 `--gpu --ice-grazing` 复拍三地左右光和日照对照，见[木卫二的极近掠光](GALILEAN_GALLERY.md#木卫二的极近掠光)。
+- 木卫二放大后冰板只剩大面积渐变，偏移采样还会在掠光下产生重影。展厅用连续高度插值、随板块朝向变化的层理和缝间碎冰补足近景。复拍用 `--gpu --ice-close` 从地标滚轮推近，再重置和重复定位。见[木卫二的近景冰层](GALILEAN_GALLERY.md#木卫二的近景冰层)。
+
+- 木卫二大冰板的长直边源于切割平面。生成阶段让相邻冰板沿同一条折线分开，再各自形成少量崩口。`tools/check-inner-galilean-gallery.mjs` 检查高度起伏生效前的覆盖轮廓。调整时保留冰板位置，重点看东侧下方共边和西侧掠光。见[木卫二的大冰板断口](GALILEAN_GALLERY.md#木卫二的大冰板断口)。
+
+- 木卫二冰板即使随机偏移，仍会因每格一块而成排。`src/gallery/europa-rafts.js` 改为局部不等分裂，保留相邻断口，再按区域移位、倾斜和二次破碎。掠光下的断续黑点来自板块交叠处的高差，对高度单独做邻域平滑。再调整时同时检查三处日照、底色和两侧掠光。见[实现和同机位原图](GALILEAN_GALLERY.md#木卫二的碎冰排列)。本次仅调整展厅。
+
+- 木卫二原先把五组深沟贯穿碎冰，交点叠加变黑。`europaIceTrace` 让显著坡面分段出现，保留浅色残痕。主图谱近轨 `europa-globe.mjs` 独立计算冰脊的起伏和覆盖关系。修正前后使用同一 GTX 1060 和相机实拍，西侧旧沟线上最长连续高反差段由 511 行减到 4 行。见[冰痕对照及取样口径](GALILEAN_GALLERY.md#木卫二的长沟与冰痕)。
+
+- [展厅入口、实拍与复测方法](GALILEAN_GALLERY.md)记录四个 `sol-*` 展项。`src/gallery/galilean-view.js` 管理地标、相机和四档显示。木卫一、二在展厅使用专门的材质分支，木卫三、四复用主图谱球体。两条路径的截图和验收范围需分开记录。
+- 木卫一流带末端像墨线，木卫二破碎冰面缺少层次。按局部沉积调整流带边缘，按冰板朝向和冰缝两侧分配明暗。木卫三、四用同一批程序坑位的空间索引补算近景坡向。木卫三修正经度接缝和射纹像素块，木卫四打断连续亮环和过于整齐的内壁台阶。参数、加载与释放详见[木卫三](GANYMEDE_GALLERY.md)和[木卫四](CALLISTO_GALLERY.md)。
+- 仅在图集绑定且展厅实际渲染后开放壁纸和地标。关闭后检查画布提交次数，切换天体时检查光照重置和程序预览恢复。验证脚本统一为 `tools/test-gallery-galilean-browser.mjs`。程序地貌不提供实测高程或测温结果。
+
+### 2026-12-29 木卫四瓦尔哈拉程序展厅
+
+- `src/gallery/solar-worlds.js` 新增 `sol-callisto` 展项，全球、瓦尔哈拉亮心、环脊和对侧坑群四个机位支持日照、左右掠光和模型底色。展厅和原生近轨共用 `callistoValhalla` 参数。Galileo / Voyager 图像只作形态参照；没有载入全球测绘图或 DEM，盆地、颜色、起伏和约 2,900 个坑均为固定参数程序生成。
+- `node tools/check-callisto-gallery.mjs` 从实际三角网格向四机位中心发射射线，最大方向误差 `2.12e-15` 弧度；图集 2048×1024 RGBA8，SHA-256 `5192bb33d6e1d62f8aa4b788cb59a15488ec458c754745aac4a07c128ba3bdd0`。`node tools/check-galilean-observation.mjs` 也通过。
+- 隔离 Edge / SwiftShader 的 1440×1000 窗口实测机位、模式、拖动、缩放、重置、切换重进和关闭，桌面截图有效画面为 1399×860。程序图集实绘后生成正式海报。浏览器错误、console error 和失败请求为 0。十张原生全视口截图与 `browser-result.json` 在 `evidence/callisto-gallery/`。这只证明当次本机渲染，不代表实体 GPU、测量高程或地貌真实度。
+
 ### 2026-12-29 月球全景、引导近轨与地表接续
 
 - `src/scene/moon-flight-atlas.generated.js` 从随包 LROC WAC 和 LOLA 栅格生成 256×128 RG8。主月球、引导近轨、下降穹幕及返航共用同一灰度与大尺度坡度；每赤道格约 42.64 km，高程量化误差不超过 40 m。细坑、月壤与落区之外地形不是本图集的实测几何。

@@ -1,0 +1,269 @@
+{
+  "gpu": {
+    "io": {
+      "frames": 14,
+      "checks": {
+        "posterWidth": 960,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 (0x00001C20) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "idleDrawsIn16Frames": 0,
+        "neighbour": "europa",
+        "phone": [
+          {
+            "width": 360,
+            "controls": 14,
+            "clipped": []
+          },
+          {
+            "width": 430,
+            "controls": 14,
+            "clipped": []
+          }
+        ],
+        "closedDrawsIn16Frames": 0,
+        "atlas": "太阳系 · 木卫一",
+        "returnedToSolar": true
+      },
+      "differences": {
+        "drag": 46.084,
+        "wheel": 19.5917,
+        "reset": 0.0,
+        "sun": 16.8961,
+        "side": 9.0653,
+        "orbit": 67.5895
+      },
+      "posterSHA256": "e54390b81c6b40fa1311f3d4e0639d0242af962f8cc46e0c52df32f0a60521f7"
+    },
+    "europa": {
+      "frames": 14,
+      "checks": {
+        "posterWidth": 960,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 (0x00001C20) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "idleDrawsIn16Frames": 0,
+        "neighbour": "io",
+        "phone": [
+          {
+            "width": 360,
+            "controls": 14,
+            "clipped": []
+          },
+          {
+            "width": 430,
+            "controls": 14,
+            "clipped": []
+          }
+        ],
+        "closedDrawsIn16Frames": 0,
+        "atlas": "太阳系 · 木卫二",
+        "returnedToSolar": true
+      },
+      "differences": {
+        "drag": 39.8375,
+        "wheel": 13.2876,
+        "reset": 0.0,
+        "sun": 19.6548,
+        "side": 12.2891,
+        "orbit": 11.2671
+      },
+      "posterSHA256": "c378b66ed09583c959bea8ee81920d0e942edf1b3a0dde57665cbcd9f9e11338"
+    },
+    "ganymede": {
+      "frames": 15,
+      "checks": {
+        "posterWidth": 960,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 (0x00001C20) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "idleDrawsIn16Frames": 0,
+        "neighbour": "callisto",
+        "phone": [
+          {
+            "width": 360,
+            "controls": 14,
+            "clipped": []
+          },
+          {
+            "width": 430,
+            "controls": 14,
+            "clipped": []
+          }
+        ],
+        "closedDrawsIn16Frames": 0,
+        "atlas": "太阳系 · 木卫三",
+        "returnedToSolar": true
+      },
+      "differences": {
+        "drag": 47.7723,
+        "wheel": 23.9476,
+        "reset": 0.0,
+        "sun": 17.3184,
+        "side": 18.994,
+        "orbit": 17.4182
+      },
+      "posterSHA256": "ba69f17b5621a5c5abeb26f26f19238fab97852d16a033c3141ac98d09f5fd0e",
+      "lifecycle": {
+        "posterBlocked": true,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 (0x00001C20) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "recovered": true,
+        "exported": {
+          "size": [
+            820,
+            620
+          ],
+          "bytes": 533730
+        },
+        "autoRotationDraws": 240,
+        "closedDrawsIn16Frames": 0
+      }
+    },
+    "callisto": {
+      "frames": 14,
+      "checks": {
+        "posterWidth": 960,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 (0x00001C20) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "idleDrawsIn16Frames": 0,
+        "neighbour": "ganymede",
+        "phone": [
+          {
+            "width": 360,
+            "controls": 14,
+            "clipped": []
+          },
+          {
+            "width": 430,
+            "controls": 14,
+            "clipped": []
+          }
+        ],
+        "closedDrawsIn16Frames": 0,
+        "atlas": "太阳系 · 木卫四",
+        "returnedToSolar": true
+      },
+      "differences": {
+        "drag": 34.3754,
+        "wheel": 11.27,
+        "reset": 0.0,
+        "sun": 17.7543,
+        "side": 28.6649,
+        "orbit": 40.6073
+      },
+      "posterSHA256": "a5473468e526aef6d2e68cd8928ef10097cb6df345aaad29c8e7d5c25076fe5c",
+      "lifecycle": {
+        "posterBlocked": true,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 (0x00001C20) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "recovered": true,
+        "exported": {
+          "size": [
+            820,
+            620
+          ],
+          "bytes": 443475
+        },
+        "autoRotationDraws": 480,
+        "closedDrawsIn16Frames": 0
+      }
+    }
+  },
+  "total_frames": 57,
+  "baseline": {
+    "ganymede_seam_residual_columns_408_409": [
+      40.483,
+      41.069
+    ],
+    "callisto_ring_luma_above_230_percent": [
+      21.6202,
+      26.3147
+    ],
+    "callisto_ring_reverse_light_mean_abs_luma": 109.066,
+    "callisto_far_side_max_mean_adjacent_luma": 15.142
+  },
+  "result": {
+    "ganymede_seam_residual_columns_408_409": [
+      -0.672,
+      -2.345
+    ],
+    "callisto_ring_luma_above_230_percent": [
+      0.0,
+      0.0
+    ],
+    "callisto_ring_reverse_light_mean_abs_luma": 28.271,
+    "callisto_far_side_max_mean_adjacent_luma": 3.284
+  },
+  "measurements": {
+    "difference": "Mean absolute difference of RGB values x390..949 y150..649. Orbit x400..949 y600..819.",
+    "seam": "Mean L minus mean L at x-2 and x+2 for y415..443.",
+    "ring": "Left and right L at x420..939 y120..639. These are display values only.",
+    "far": "Maximum mean absolute adjacent column L difference x220..410 y120..619.",
+    "scope": "First and latest comparison uses SwiftShader. Input and control checks use NVIDIA GTX 1060. Narrow viewport is emulated."
+  },
+  "other_exhibits": {
+    "exhibits": [
+      {
+        "slug": "moon",
+        "modes": 4,
+        "closed": true
+      },
+      {
+        "slug": "mars",
+        "modes": 4,
+        "closed": true
+      }
+    ]
+  },
+  "scope": "57 GPU frames, all four moons before the last Europa adjustment. For the final Europa state use latest_europa below.",
+  "latest_europa": {
+    "frames": 14,
+    "software_frames": 7,
+    "server_pid": 29480,
+    "checks": {
+      "posterWidth": 960,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 (0x00001C20) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "idleDrawsIn16Frames": 0,
+      "neighbour": "io",
+      "phone": [
+        {
+          "width": 360,
+          "controls": 14,
+          "clipped": []
+        },
+        {
+          "width": 430,
+          "controls": 14,
+          "clipped": []
+        }
+      ],
+      "closedDrawsIn16Frames": 0,
+      "atlas": "太阳系 · 木卫二",
+      "returnedToSolar": true
+    },
+    "poster": {
+      "sha256": "731bc430895a0d1899aa9e3c79f50f5138267f670f65fb298d78c00daf8cf2fe",
+      "bytes": 42990
+    },
+    "mean_abs_RGB": {
+      "global-dragged": 37.6247,
+      "global-reset": 0.0,
+      "global-solar": 19.2827,
+      "wheel": 9.7061,
+      "lights": 10.1304,
+      "orbit": 10.6179
+    },
+    "gpu_vs_swiftshader_mean_abs_RGB_x285_1114_y110_654": {
+      "global-natural": 0.971,
+      "site-1": 7.1438,
+      "site-2": 6.6929,
+      "site-3": 6.3214
+    },
+    "moon_mars": {
+      "exhibits": [
+        {
+          "slug": "moon",
+          "modes": 4,
+          "closed": true
+        },
+        {
+          "slug": "mars",
+          "modes": 4,
+          "closed": true
+        }
+      ]
+    }
+  }
+}

@@ -12,6 +12,8 @@ export const ORBIT_GLOBE_LOADERS = {
   "sol-neptune": () => import("./solar-worlds.js").then((m) => { const item = m.SHOWCASE_WORLDS.find((x) => x.id === "sol-neptune"); return item.load.bind(item); }),
   "sol-io": () => import("./solar-worlds.js").then((m) => { const item = m.SHOWCASE_WORLDS.find((x) => x.id === "sol-io"); return item.load.bind(item); }),
   "sol-europa": () => import("./solar-worlds.js").then((m) => { const item = m.SHOWCASE_WORLDS.find((x) => x.id === "sol-europa"); return item.load.bind(item); }),
+  "sol-ganymede": () => import("./solar-worlds.js").then((m) => { const item = m.SHOWCASE_WORLDS.find((x) => x.id === "sol-ganymede"); return item.load.bind(item); }),
+  "sol-callisto": () => import("./solar-worlds.js").then((m) => { const item = m.SHOWCASE_WORLDS.find((x) => x.id === "sol-callisto"); return item.load.bind(item); }),
   "sol-enceladus": () => import("./solar-worlds.js").then((m) => { const item = m.SHOWCASE_WORLDS.find((x) => x.id === "sol-enceladus"); return item.load.bind(item); }),
   "sol-titan": () => import("./solar-worlds.js").then((m) => { const item = m.SHOWCASE_WORLDS.find((x) => x.id === "sol-titan"); return item.load.bind(item); }),
   "sol-triton": () => import("./solar-worlds.js").then((m) => { const item = m.SHOWCASE_WORLDS.find((x) => x.id === "sol-triton"); return item.load.bind(item); }),

@@ -1,0 +1,194 @@
+{
+  "pass": true,
+  "root": "D:\\SolarAtlasLogs\\europa-edges-20261230-1143",
+  "reference": "D:\\SolarAtlasLogs\\europa-rafts-20261230-0811\\verified\\europa-gallery",
+  "browser": "159.0.4402.78",
+  "checks": {
+    "posterWidth": 960,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1060 (0x00001C20) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "idleDrawsIn16Frames": 0,
+    "neighbour": "io",
+    "phone": [
+      {
+        "width": 360,
+        "controls": 14,
+        "clipped": []
+      },
+      {
+        "width": 430,
+        "controls": 14,
+        "clipped": []
+      }
+    ],
+    "closedDrawsIn16Frames": 0,
+    "atlas": "太阳系 · 木卫二",
+    "returnedToSolar": true
+  },
+  "verifiedPNGs": {
+    "before": 14,
+    "after": 14,
+    "software": 7
+  },
+  "verifiedBuildFiles": 19,
+  "cropXYWH": [
+    339,
+    181,
+    720,
+    478
+  ],
+  "resetRGBMAE": 0.0,
+  "metrics": {
+    "site-1": {
+      "readout": "程序地貌 · 西侧混沌冰原",
+      "before": "8e7c4060c57a4bd9beae03fd1e28fbf3147539caf3aca034499c7d3dea1605da",
+      "after": "8a0e716f6c8adaa831bb00eac9629971b7df02e55ad6e155ac62e64837b03203",
+      "rgbMAE": 1.4138,
+      "gpuToSoftwareMAE": 0.0643,
+      "finalDraftToAccepted": 0.0,
+      "gradientCoherence": [
+        0.0854,
+        0.074
+      ]
+    },
+    "site-2": {
+      "readout": "程序地貌 · 东侧碎冰区",
+      "before": "a169bb8878dc0300755d27c05d76c40a96df9d63c027b0bc5a08fcd3705c4129",
+      "after": "532b1c62b999e27b146485ea14d2c610c30a7ee19d94574fcede6c3351feae63",
+      "rgbMAE": 1.1135,
+      "gpuToSoftwareMAE": 0.0703,
+      "finalDraftToAccepted": 0.0,
+      "gradientCoherence": [
+        0.0905,
+        0.0944
+      ]
+    },
+    "site-3": {
+      "readout": "程序地貌 · 背面混沌冰原",
+      "before": "6a0aa6c33d1e4296578b84c90307f950ae6fdf66858dc91897df0de229c65f87",
+      "after": "521469b7d4ed4a2b59e9f05df85ad2819c919cad600cadd15ece7edd14bea6d0",
+      "rgbMAE": 1.2509,
+      "gpuToSoftwareMAE": 0.07,
+      "finalDraftToAccepted": 0.0,
+      "gradientCoherence": [
+        0.051,
+        0.0568
+      ]
+    },
+    "chaos-left": {
+      "readout": "程序地貌 · 西侧混沌冰原",
+      "before": "d3ca41025cd378310ce4382b3c017803baa69ded70c4c595be96f1b9db9c91a7",
+      "after": "51f6d6d5415b8be68f34b1a84d389f4dd038517e5e8be8c5311263b8b9290341",
+      "rgbMAE": 2.1946,
+      "gpuToSoftwareMAE": 0.0874,
+      "finalDraftToAccepted": 0.0,
+      "gradientCoherence": [
+        0.4627,
+        0.4604
+      ]
+    },
+    "chaos-right": {
+      "readout": "程序地貌 · 西侧混沌冰原",
+      "before": "95753af6e03051fb774068c34db60a0b97354185cb63d852ecac7e19355b21e8",
+      "after": "76e6168f9e8a0cbe01812680a9b7a60e1508e73c89df9bca8484a73041926b86",
+      "rgbMAE": 2.2034,
+      "gpuToSoftwareMAE": 0.0863,
+      "finalDraftToAccepted": 0.0,
+      "gradientCoherence": [
+        0.4449,
+        0.4339
+      ]
+    },
+    "chaos-albedo": {
+      "readout": "程序地貌 · 西侧混沌冰原",
+      "before": "a20541fff63dc3e3fa13854c045c6c0bdfea3ab4015c6f858b21005b8382f537",
+      "after": "426b2248f6776f8d6dc2db2ed4e8812360610b7aabfb1b1bd7bd40014682d5a4",
+      "rgbMAE": 1.3733,
+      "gpuToSoftwareMAE": 0.0616,
+      "finalDraftToAccepted": 0.0,
+      "gradientCoherence": [
+        0.0543,
+        0.0467
+      ]
+    },
+    "global-natural": {
+      "readout": "程序地貌 · 全球",
+      "before": "a5b8abdd63e756846c685dceefd5651441145d81b00bbec713889169a552d67e",
+      "after": "fc577b41b2fdafe3434923f8398c0186cb63785e665f3c7de4cad6925eb0e2aa",
+      "rgbMAE": 0.1649,
+      "gpuToSoftwareMAE": 0.0717,
+      "finalDraftToAccepted": 0.0,
+      "gradientCoherence": [
+        0.1994,
+        0.1916
+      ]
+    }
+  },
+  "structure": {
+    "before": [
+      {
+        "pieces": 433,
+        "layout": "347b962411cd2598f852229ef9fc93e99b72d3a5cd5200d643ce900c3e3562ad",
+        "runs": 2490,
+        "tested": 22959
+      },
+      {
+        "pieces": 439,
+        "layout": "65ddacdf39bd3f5cc3cff1b21e3f92898886c8bf326d67638905ffa65334c813",
+        "runs": 2316,
+        "tested": 21271
+      },
+      {
+        "pieces": 450,
+        "layout": "3217d33a6154e87c28fc34cdc87a90f475b676a2f2727e34fdf48138824a9095",
+        "runs": 2356,
+        "tested": 24385
+      }
+    ],
+    "after": [
+      {
+        "pieces": 433,
+        "layout": "347b962411cd2598f852229ef9fc93e99b72d3a5cd5200d643ce900c3e3562ad",
+        "runs": 6,
+        "tested": 24838
+      },
+      {
+        "pieces": 439,
+        "layout": "65ddacdf39bd3f5cc3cff1b21e3f92898886c8bf326d67638905ffa65334c813",
+        "runs": 17,
+        "tested": 23232
+      },
+      {
+        "pieces": 450,
+        "layout": "3217d33a6154e87c28fc34cdc87a90f475b676a2f2727e34fdf48138824a9095",
+        "runs": 10,
+        "tested": 25735
+      }
+    ]
+  },
+  "insetXYWH": {
+    "site-2": [
+      408,
+      416,
+      384,
+      240
+    ],
+    "site-3": [
+      675,
+      262,
+      384,
+      240
+    ],
+    "site-1": [
+      437,
+      263,
+      384,
+      240
+    ],
+    "chaos-left": [
+      437,
+      263,
+      384,
+      240
+    ]
+  }
+}

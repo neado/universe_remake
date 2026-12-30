@@ -3,6 +3,10 @@
  * 注意：顶层不导入任何浏览器/Three 模块，确保 tools/build-gallery.mjs 可在纯 Node 下安全读取元数据。
  */
 
+import { galileanView, siteFromVector } from './galilean-view.js';
+import { iceObservationGLSL } from '../scene/ice-observation.js';
+import { galleryRelief } from '../scene/gallery-relief.js';
+
 const RELIEF_NORMAL_GLSL = /* glsl */ `
   vec3 reliefNormal(vec3 unitN, float h, float scale) {
     vec3 dx = dFdx(unitN), dy = dFdy(unitN);
@@ -553,28 +557,33 @@ export const SHOWCASE_WORLDS = [
   },
   {
     id: 'sol-io',
-    title: '木卫一 · Io（佩莱硫磺火山与暗瓣喷口）',
+    title: '木卫一 · Io',
     systemId: 'sol',
     system: '太阳系 · Sol',
-    desc: '转动木卫一，寻找佩莱的红色沉积环和皮兰的暗色熔岩。观测地标锚定位置，硫霜、沉积、熔岩起伏与热辐射由程序表现。',
+    desc: '切换到模型底色，分辨佩莱的红色沉积环与喷口热光。',
     traits: ['观测地标锚定', '程序硫霜与熔岩', '热光独立层'],
     load: async (THREE, radius) => {
-      const { ioNaturalSurface } = await import('../scene/io-natural-surface.js');
+      const { ioNaturalSurface, ioDirection, IO_PELE, IO_PILLAN } = await import('../scene/io-natural-surface.js');
       const sunUniform = { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() };
       const mat = new THREE.ShaderMaterial({
-        uniforms: { uLight: sunUniform },
+        defines: { IO_GALLERY_DETAIL: 1 },
+        uniforms: { uLight: sunUniform, uIceMode: { value: 0 } },
         vertexShader: /* glsl */ `
-          varying vec3 vDir, vNormal;
+          varying vec3 vDir, vNormal, vEye;
           void main() {
             vDir = normalize(position);
             vNormal = normalize(mat3(modelMatrix) * normal);
-            gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0);
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vEye = cameraPosition - wp.xyz;
+            gl_Position = projectionMatrix * viewMatrix * wp;
           }`,
         fragmentShader: /* glsl */ `
           uniform vec3 uLight;
-          varying vec3 vDir, vNormal;
+          varying vec3 vDir, vNormal, vEye;
+          ${iceObservationGLSL}
           ${SIMPLE_NOISE3_GLSL}
           ${RELIEF_NORMAL_GLSL}
+          ${galleryRelief}
           ${ioNaturalSurface}
           void main() {
             vec3 p = normalize(vDir);
@@ -583,33 +592,49 @@ export const SHOWCASE_WORLDS = [
             vec3 albedo;
             float height, lava;
             ioSurface(p, albedo, height, lava);
-            vec3 n = reliefNormal(N, height, 0.022);
+            float span = max(length(dFdx(p)), length(dFdy(p)));
+            float detail = ioCloseWeight(span);
+            vec3 n = mix(reliefNormal(N, height, .022), galleryCloseNormal(N, height, .12, .146, 1.), detail);
             float ndl = max(0.0, dot(n, L));
             float day = smoothstep(-0.08, 0.18, dot(N, L));
             vec3 col = albedo * (0.025 + 1.24 * ndl * day) + vec3(2.4, 0.65, 0.12) * lava * 1.4;
+            col = iceObservation(col, albedo, N, n, dot(N, normalize(vEye)));
             gl_FragColor = vec4(col, 1.0);
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
           }`,
       });
       const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 112, 80), mat);
-      mesh.userData.galleryOrbitRadius = radius;
-      mesh.rotation.y = 2.4;
-      return mesh;
+      return galileanView(THREE, mesh, radius, {
+        sites: [
+          ['全球', 1, -3, 1],
+          siteFromVector('佩莱沉积环', ioDirection(IO_PELE), 2.15),
+          siteFromVector('皮兰暗色沉积', ioDirection(IO_PILLAN), 4.2),
+          ['背面', -179, 3, 1.3],
+        ],
+        museum: [-.42, .26, .86], exposure: 1.13,
+      });
     },
   },
   {
     id: 'sol-europa',
-    title: '木卫二 · Europa（赤褐冰脊与交叉断层弧）',
+    title: '木卫二 · Europa',
     systemId: 'sol',
     system: '太阳系 · Sol',
-    desc: '沿观测断层线索观察交错冰脊与混沌冰原。全球高程未按测绘资料复原，地表起伏、冰色与反照率由程序演绎。',
+    desc: '沿着浅色冰脊看，冰痕在破碎冰原边缘逐渐消失。',
     traits: ['观测断层线索', '程序脊谷起伏', '冰壳外观演绎'],
     load: async (THREE, radius) => {
-      const { europaGallerySurface: europaSurface } = await import('../scene/planet-surfaces.js');
+      const [{ europaGallerySurface: europaSurface, europaGalleryPatches }, ice] = await Promise.all([
+        import('../scene/planet-surfaces.js'),
+        import('./europa-rafts.js'),
+      ]);
       const sunUniform = { value: new THREE.Vector3(-0.68, 0.48, 0.55).normalize() };
       const mat = new THREE.ShaderMaterial({
-        uniforms: { uLight: sunUniform },
+        uniforms: {
+          uLight: sunUniform, uIceMode: { value: 0 },
+          uEuropaRafts: { value: await ice.createEuropaRaftTexture(THREE) },
+          uEuropaBearing: { value: await ice.createEuropaBearingTexture(THREE) },
+        },
         vertexShader: /* glsl */ `
           varying vec3 vDir, vNormal, vWorldPos;
           void main() {
@@ -622,6 +647,7 @@ export const SHOWCASE_WORLDS = [
         fragmentShader: /* glsl */ `
           uniform vec3 uLight;
           varying vec3 vDir, vNormal, vWorldPos;
+          ${iceObservationGLSL}
           ${SIMPLE_NOISE3_GLSL}
           ${RELIEF_NORMAL_GLSL}
           ${europaSurface}
@@ -633,19 +659,79 @@ export const SHOWCASE_WORLDS = [
             vec3 albedo;
             float relief;
             europaSurface(p, albedo, relief);
-            vec3 n = reliefNormal(N, relief, 0.022);
+            vec3 n = europaGrazing() ? europaGrazingNormal(N, relief) : reliefNormal(N, relief, 0.022);
             float ndl = max(0.0, dot(n, L));
             float day = smoothstep(-0.08, 0.20, dot(N, L));
             float spec = pow(max(0.0, dot(n, normalize(L + V))), 36.0) * 0.18 * day;
             vec3 col = albedo * (0.03 + 1.20 * ndl * day) + vec3(0.86, 0.94, 1.0) * spec;
+            col = iceObservation(col, albedo, N, n, dot(N, V));
             gl_FragColor = vec4(col, 1.0);
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
           }`,
       });
       const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 112, 80), mat);
-      mesh.userData.galleryOrbitRadius = radius;
-      return mesh;
+      return galileanView(THREE, mesh, radius, {
+        sites: [
+          ['全球', 0, 0, 1],
+          siteFromVector('西侧混沌冰原', europaGalleryPatches.west, 3.4),
+          siteFromVector('东侧碎冰区', europaGalleryPatches.east, 4.2),
+          siteFromVector('背面混沌冰原', europaGalleryPatches.farSide, 2.8),
+        ],
+        museum: [-.47, .28, .84], exposure: .93,
+      });
+    },
+  },
+  {
+    id: 'sol-ganymede',
+    title: '木卫三 · Ganymede',
+    systemId: 'sol',
+    system: '太阳系 · Sol',
+    desc: '跳转到明暗交界，用左右掠光对比沟槽与坑缘。',
+    traits: ['亮纹沟槽', '古老暗地', '射纹撞击坑'],
+    load: async (THREE, radius) => {
+      const { createGalleryGanymede } = await import('./ganymede.js');
+      return createGalleryGanymede(THREE, radius);
+    },
+  },
+  {
+    id: 'sol-callisto',
+    title: '木卫四 · Callisto',
+    systemId: 'sol',
+    system: '太阳系 · Sol',
+    desc: '切换左右掠光，观察程序模拟的瓦尔哈拉环脊。',
+    traits: ['多环盆地', '撞击坑群', '程序地貌'],
+    load: async (THREE, radius) => {
+      const [{ createSolarCallistoGlobe, callistoValhalla }, { enableGalileanGuide }] = await Promise.all([
+        import('../celestial-observers/sol-moons/callisto-globe.mjs'),
+        import('../scene/galilean-observation.js'),
+      ]);
+      const mesh = enableGalileanGuide('callisto', createSolarCallistoGlobe(THREE, radius));
+      const { uHasAtlas, uAtlasTex } = mesh.material.uniforms;
+      const { lon, lat, innerRad, outerRad } = callistoValhalla;
+      const rad = THREE.MathUtils.degToRad;
+      const basin = new THREE.Vector3().setFromSphericalCoords(1, rad(90 - lat), rad(lon));
+      return galileanView(THREE, mesh, radius, {
+        // Offsets from the procedural basin, not measured coordinates.
+        sites: [
+          ['全球', lon + 25, lat - 12, 1],
+          ['瓦尔哈拉 · 亮心', lon, lat, 3.8],
+          ['瓦尔哈拉 · 环脊', lon + 21, lat, 4.5],
+          ['对侧坑群', lon + 180, -lat, 1.8],
+        ],
+        exposure: 1.3, museum: [-.58, .32, .78],
+        atlasReady() {
+          const atlas = uAtlasTex.value?.image;
+          return uHasAtlas.value === 1 && atlas?.width === 2048 && atlas.height === 1024
+            && atlas.data?.length === 4 * atlas.width * atlas.height;
+        },
+        describe(p) {
+          const angle = p.angleTo(basin);
+          if (angle < innerRad) return '瓦尔哈拉中央亮区';
+          if (angle < outerRad) return '瓦尔哈拉环带';
+          return '撞击坑群';
+        },
+      });
     },
   },
   {

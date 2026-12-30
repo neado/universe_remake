@@ -37,6 +37,8 @@ const channels = [
   ['反照率', '去除光照，只显示模型反照率', '#cad2ff'],
 ];
 const moonSceneBoundary = Object.freeze({
+  ganymede: '明暗地形参考探测器影像，沟槽和坑位由程序模拟',
+  callisto: '瓦尔哈拉参考探测器影像，环脊和坑位由程序模拟',
   iapetus: iapetusEvidenceNote,
   mimas: mimasObservationBoundary,
   tethys: tethysEvidenceNote,

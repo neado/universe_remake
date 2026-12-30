@@ -1,0 +1,98 @@
+{
+  "title": "Callisto gallery browser verification",
+  "base": "http://127.0.0.1:17873/gallery/",
+  "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "server": {
+    "pid": 2672,
+    "command": "node tools/test-gallery-callisto-browser.mjs",
+    "host": "127.0.0.1",
+    "port": 17873,
+    "distRoot": "D:\\Projects\\univee-remake2\\dist"
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "checks": {
+    "entry": {
+      "title": "ATLAS DRIFT · 万象资产展厅",
+      "overlay": false,
+      "loading": true,
+      "heading": "木卫四 · Callisto（瓦尔哈拉多环盆地）",
+      "atlas": "ready",
+      "modeCount": 4,
+      "telemetry": "程序地貌 · 瓦尔哈拉环带观测锚定ID sol-callisto星系 太阳系 · Sol三角面 10,384地貌对照 · 4 档"
+    },
+    "pageIdentity": "ATLAS DRIFT · 万象资产展厅",
+    "hud": "full",
+    "canvas": {
+      "width": 1399,
+      "height": 860
+    },
+    "defaultMode": true,
+    "deepLink": {
+      "hidden": false,
+      "href": "http://127.0.0.1:17873/index.html#atlas=%5B1%2C8%2Cnull%2C%22jupiter%22%2Cnull%2C%22callisto%22%2C%7B%22zoom%22%3A1%7D%2Cnull%2Cnull%2Cnull%2Cfalse%5D"
+    },
+    "drag": "mouse drag completed",
+    "zoom": "mouse wheel completed",
+    "reset": true,
+    "core": {
+      "readout": "程序地貌 · 瓦尔哈拉中央亮区观测锚定ID sol-callisto星系 太阳系 · Sol三角面 10,384地貌对照 · 4 档",
+      "selected": ""
+    },
+    "ring": {
+      "readout": "程序地貌 · 瓦尔哈拉环带观测锚定ID sol-callisto星系 太阳系 · Sol三角面 10,384地貌对照 · 4 档",
+      "selected": ""
+    },
+    "opposite": {
+      "readout": "程序地貌 · 撞击坑群观测锚定ID sol-callisto星系 太阳系 · Sol三角面 10,384地貌对照 · 4 档",
+      "selected": ""
+    },
+    "nextExhibit": "观测锚定ID sol-enceladus模块 1",
+    "reopen": {
+      "title": "ATLAS DRIFT · 万象资产展厅",
+      "overlay": false,
+      "loading": true,
+      "heading": "木卫四 · Callisto（瓦尔哈拉多环盆地）",
+      "atlas": "ready",
+      "modeCount": 4,
+      "telemetry": "程序地貌 · 瓦尔哈拉环带观测锚定ID sol-callisto星系 太阳系 · Sol三角面 10,384地貌对照 · 4 档"
+    },
+    "narrow": {
+      "viewport": [
+        430,
+        900
+      ],
+      "scrollWidth": 430,
+      "canvas": [
+        430,
+        900
+      ],
+      "modeCount": 4
+    },
+    "closed": true,
+    "poster": {
+      "path": "D:\\Projects\\univee-remake2\\assets\\observer-posters\\sol-callisto.webp",
+      "bytes": 86162,
+      "format": "webp",
+      "atlasRendered": true
+    }
+  },
+  "errors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "screenshots": [
+    "D:\\Projects\\univee-remake2\\evidence\\callisto-gallery\\global-natural.png",
+    "D:\\Projects\\univee-remake2\\evidence\\callisto-gallery\\global-dragged.png",
+    "D:\\Projects\\univee-remake2\\evidence\\callisto-gallery\\global-zoomed.png",
+    "D:\\Projects\\univee-remake2\\evidence\\callisto-gallery\\global-reset.png",
+    "D:\\Projects\\univee-remake2\\evidence\\callisto-gallery\\valhalla-core-albedo.png",
+    "D:\\Projects\\univee-remake2\\evidence\\callisto-gallery\\valhalla-ring-left.png",
+    "D:\\Projects\\univee-remake2\\evidence\\callisto-gallery\\valhalla-ring-right.png",
+    "D:\\Projects\\univee-remake2\\evidence\\callisto-gallery\\opposite-craters.png",
+    "D:\\Projects\\univee-remake2\\evidence\\callisto-gallery\\warm-reopen.png",
+    "D:\\Projects\\univee-remake2\\evidence\\callisto-gallery\\narrow-viewport.png"
+  ],
+  "pass": true
+}

@@ -1,3 +1,5 @@
+import { ioGalleryDetail } from './io-gallery-detail.js';
+
 // Observation anchors reused by the gallery and the orbit plume. See
 // docs/IO_NATURAL_STAGE.md for provenance and the limits of this model.
 export const IO_RADIUS_KM = 1821.5;
@@ -49,6 +51,9 @@ const ioSeed = [IO_SURFACE_SEED & 1023, (IO_SURFACE_SEED >>> 10) & 2047, IO_SURF
   .map(n => n.toFixed(1)).join(', ');
 
 export const ioNaturalSurface = /* glsl */ `
+#ifndef IO_GALLERY_DETAIL
+  #define IO_GALLERY_DETAIL 0
+#endif
 // The two host shaders have different noise3 implementations.
 float ioHash(vec3 cell) {
   vec3 q = fract((cell + vec3(${ioSeed})) * vec3(.1031, .11369, .13787));
@@ -93,10 +98,121 @@ struct IoVolcanism {
   vec4 flows;
   float relief;
   float heat;
+  #if IO_GALLERY_DETAIL
+    vec4 crust;
+  #endif
 };
 void ioCover(inout vec4 layer, vec3 color, float amount) {
   layer = mix(layer, vec4(color, 1.0), amount);
 }
+
+#if IO_GALLERY_DETAIL
+// All four bands are fixed to the sphere. Rotate the finer lattices so that
+// neighbouring frost fronts and successive lava lobes do not share a grid.
+vec4 ioCrust(vec3 p, float pixel, float stipple, float grain) {
+  vec3 q = p + vec3(.013, -.009, .005) * (stipple - .5);
+  float a = ioNoise(q.yzx * 72.0 + vec3(1.2, 3.7, 4.5), pixel * 94.0) - .5;
+  vec3 u = vec3(.80 * p.x + .60 * p.y, .80 * p.y - .60 * p.x, p.z);
+  float b = ioNoise(u * 154.0 + vec3(.86, -.5, .4) * a, pixel * 190.0) - .5;
+  // Oblique, stretched beds break up the isotropic patches at intermediate
+  // scales. Nearby finer exposures follow the same strata with a mild shear.
+  vec3 bed = vec3(u.y + .21 * u.z, u.x - .28 * u.z, u.z);
+  float c = ioNoise(bed * vec3(352., 88., 171.) + vec3(.64, .32, -.52) * (a + grain), pixel * 410.) - .5;
+  float d = ioNoise((bed + .21 * p.yzx) * vec3(678., 163., 403.) + .78 * b, pixel * 745.) - .5;
+  return vec4(a, b, c, d);
+}
+
+// Signed distance to a curved tongue with independently rounded ends.
+// Endpoints of daughter flows lie on their parent in the same warped plane.
+float ioTongue(vec2 v, vec2 a, vec2 b, float width, float tip, float bow) {
+  vec2 ab = b - a;
+  float t = clamp(dot(v - a, ab) / dot(ab, ab), 0.0, 1.0);
+  vec2 curve = mix(a, b, t) + vec2(-ab.y, ab.x) * (bow * t * (1.0 - t));
+  return length(v - curve) - mix(width, tip, t);
+}
+
+// The hot area is a broken fissure within the anchored vent footprint.
+// Widen unresolved cracks while reducing radiance across their width.
+float ioFissure(vec2 vent, float span, vec4 rock) {
+  float w = .11 + .70 * span;
+  float path = vent.y + .22 * sin(4.2 * vent.x) + .20 * rock.y + .28 * rock.z;
+  float seam = 1.0 - smoothstep(.16 * w, w, abs(path));
+  float fork = 1.0 - smoothstep(0.0, .75 * w, abs(path + .64 * vent.x - .11));
+  float opening = 1.0 - smoothstep(.46, 1.0 + span, length(vent));
+  float clinkers = smoothstep(-.28, .14, rock.z + .42 * rock.w + .16 * cos(9.0 * vent.x));
+  return opening * (.11 / w) * (.055 + max(seam, .58 * fork) * (.29 + .65 * clinkers));
+}
+
+${ioGalleryDetail}
+
+// Authored fracture and flow outlines in local tangent planes, not a map of
+// actual eruptions. The two mapped vent coordinates themselves never move.
+void ioFlowField(vec3 delta, vec3 site, vec2 bearing, float radius, float heatRadius,
+                 float activity, float pixel, float stipple, inout IoVolcanism vents) {
+  if (length(delta) > 1.65 * radius) return;
+  vec3 east = normalize(cross(vec3(0., 1., 0.), site));
+  vec2 local = vec2(dot(delta, east), dot(delta, cross(site, east)));
+  vec2 uv = vec2(dot(local, bearing), dot(local, vec2(-bearing.y, bearing.x))) / radius;
+  vec4 f = vents.crust;
+  float span = pixel / radius;
+  // Only broad terrain variations redirect a whole flow. Smaller grains
+  // modulate the rock colour and weather its edge without folding the banks.
+  float edge = .035 + 1.05 * span;
+  vec2 v = uv + smoothstep(0.0, .22, length(uv)) *
+    (vec2(.096, -.144) * (stipple - .5) + vec2(.054, .043) * f.x + vec2(-.017, .012) * f.y);
+  float scallop = .055 * f.x + .024 * f.y + .009 * f.z;
+  float floorD = min(
+    ioTongue(v, vec2(-.15, -.04), vec2(.14, .02), .088, .113, .43),
+    ioTongue(v, vec2(-.06, -.075), vec2(.04, -.11), .065, .042, -.23)
+  ) + .54 * scallop;
+  float floorMask = 1.0 - smoothstep(-edge, edge, floorD);
+  float scarp = (1.0 - smoothstep(.0, .069 + edge, abs(floorD - .042)))
+    * smoothstep(-.39, .23, f.x + .16 * f.y - .18 * v.y);
+
+  // Broad lobes expose different generations of basalt. Older deposits
+  // soften the margins of the branches that reach into the sulfur plains.
+  float old = min(
+    ioTongue(v, vec2(-.08, .01), vec2(.76, -.15), .18, .098, -.61),
+    ioTongue(v, vec2(-.04, .02), vec2(-.43, .32), .141, .071, .76)
+  );
+  old = min(old, ioTongue(v, vec2(.18, -.14), vec2(.63, -.48), .135, .065, .55));
+  float young = min(
+    ioTongue(v, vec2(.08, -.02), vec2(.95, -.07), .093, .055, -.46),
+    ioTongue(v, vec2(.29, -.11), vec2(.88, .26), .092, .067, .51)
+  );
+  young = min(young, ioTongue(v, vec2(.52, .10), vec2(.54, .41), .061, .046, -.67));
+  young = min(young, ioTongue(v, vec2(-.10, .04), vec2(-.62, .13), .097, .065, .48));
+  young = min(young, ioTongue(v, vec2(-.26, .025), vec2(-.61, -.23), .073, .049, .56));
+  float apron = 1.0 - smoothstep(-.043, .117 + edge, min(old, young + .048) + 1.65 * scallop);
+  float tongue = 1.0 - smoothstep(-edge, edge, young + .94 * scallop);
+  float clinker = smoothstep(-.38, .38, f.x - .68 * f.y + .48 * f.z + .30 * f.w);
+  vec3 basalt = mix(vec3(.063,.047,.036), vec3(.202,.133,.077), clinker);
+  ioCover(vents.flows, basalt * 1.31, apron * (.62 + .28 * f.x));
+  ioCover(vents.flows, basalt * .90, tongue * (.64 - .32 * length(uv) + .18 * f.y));
+  ioCover(vents.flows, basalt * .61, floorMask * .91);
+  vents.relief += .021 * scarp - .042 * floorMask + .014 * apron
+    + .009 * tongue + .009 * (clinker - .5) * apron;
+  // Small differences in the regional crust noise between GPU backends
+  // can move the entire hot seam at vent scale.
+  // Anchor the exposed channel to the same local axes as the flow lobes.
+  vec2 vent = uv * (radius / heatRadius);
+  vec4 channel = f;
+  #ifndef IO_DISABLE_MICRO
+    float detail = ioCloseWeight(pixel);
+    if (detail > 0. && dot(vent, vent) < 1.21) {
+      vec3 bend = vec3(.10 * sin(4. * vent.x + 2. * vent.y + activity),
+                       .14 * sin(6. * vent.x - vent.y + 8. * activity),
+                       .20 * cos(14. * vent.y + vent.x));
+      channel.yzw = mix(f.yzw, bend, detail);
+    }
+  #endif
+  float heat = ioFissure(vent, pixel / heatRadius, channel);
+  #ifndef IO_DISABLE_MICRO
+    ioCoolingLava(uv * radius, pixel, heatRadius, max(floorMask, max(apron, tongue)), activity, vents, heat);
+  #endif
+  vents.heat = max(vents.heat, heat * activity);
+}
+#endif
 
 void ioCaldera(vec3 p, float pixel, vec3 site, float rad, float haloRad, float warp,
                vec3 haloCol, float haloStr, vec3 flowCol, float hotWeight,
@@ -124,6 +240,11 @@ void ioCaldera(vec3 p, float pixel, vec3 site, float rad, float haloRad, float w
     * (1.0 + (.43 * ang + .20 * lobe + .16 * bank) * warp);
   float span = pixel / rad;
   float bend = .82 * ang + .52 * bank + .44 * lobe;
+  #if IO_GALLERY_DETAIL
+    vec4 f = vents.crust;
+    r += .32 * f.x + .15 * f.y + .052 * f.z;
+    bend += .35 * f.x - .20 * f.y + .062 * f.z;
+  #endif
   float tongue = (1.0 - smoothstep(.08, .55 + .32 * bank, abs(across + bend)))
     * smoothstep(-.35, .42, along) * (1.0 - smoothstep(1.1, 2.15 + 1.45 * extent, along + .48 * ang));
   float side = (1.0 - smoothstep(.05, .40, abs(along + .46 * across - bend)))
@@ -135,7 +256,12 @@ void ioCaldera(vec3 p, float pixel, vec3 site, float rad, float haloRad, float w
   ioCover(vents.flows, flowCol, flow * (.64 + .24 * ang));
   ioCover(vents.flows, mix(vec3(.045,.036,.032), flowCol, ang + .5), floorMask * (.80 + .14 * extent));
   vents.relief += rimMask * .028 - floorMask * .083 - flow * .014;
-  vents.heat = max(vents.heat, ioHotSpot(dist, rad * .19, pixel) * hotWeight);
+  #if IO_GALLERY_DETAIL
+    float fissure = ioFissure(vec2(along, across) / .19, span / .19, f);
+    vents.heat = max(vents.heat, fissure * hotWeight);
+  #else
+    vents.heat = max(vents.heat, ioHotSpot(dist, rad * .19, pixel) * hotWeight);
+  #endif
 }
 
 void ioSurface(vec3 p, out vec3 albedo, out float height, out float lava) {
@@ -164,11 +290,24 @@ void ioSurface(vec3 p, out vec3 albedo, out float height, out float lava) {
 
   float stipple = .5;
   float grain = 0.0;
+  #if IO_GALLERY_DETAIL
+  IoVolcanism vents = IoVolcanism(vec4(0.0), vec4(0.0), 0.0, 0.0, vec4(0.0));
+  #else
   IoVolcanism vents = IoVolcanism(vec4(0.0), vec4(0.0), 0.0, 0.0);
+  #endif
   #ifndef IO_DISABLE_MICRO
     stipple = ioNoise(p * 46.0 + small * 1.8, pixel * 62.0);
     grain = ioNoise(p * 118.0 + terrain * 5.5, pixel * 136.0) - .5;
     height += .016 * (stipple - .5) + .009 * grain;
+    #if IO_GALLERY_DETAIL
+      vents.crust = ioCrust(p, pixel, stipple, grain);
+      vec4 rock = vents.crust;
+      float escarpment = .41 * (stipple - .5) + .25 * rock.x + .18 * rock.y + .16 * rock.z;
+      float shelves = smoothstep(-.064, .058, escarpment);
+      float broken = smoothstep(.32, .72, .6 * small + .4 * terrain + .22 * rock.x);
+      height += (.009 * shelves + .013 * rock.x + .009 * rock.y + .007 * rock.z
+        + .0025 * rock.w) * (.42 + .72 * broken);
+    #endif
 
     // Synthetic small paterae. Constrain both the centre and its entire
     // apron to the same 3D cell so that no material clips at a cell face.
@@ -177,6 +316,13 @@ void ioSurface(vec3 p, out vec3 albedo, out float height, out float lava) {
     float cRad = .075 + .11 * fract(hCell * 71.3);
     vec3 cOff = (fract(hCell * vec3(13.7, 29.3, 47.9)) - .5) * (.96 - 4.0 * cRad);
     float cDist = length(fract(cp) - .5 - cOff) / cRad;
+    #if IO_GALLERY_DETAIL
+      vec3 localPit = (fract(cp) - .5 - cOff) / cRad;
+      vec3 shortAxis = normalize(vec3(.24, .72, -.51) + vec3(.32, -.26, 1.1) * hCell);
+      cDist = length(localPit + .74 * shortAxis * dot(localPit, shortAxis))
+        + .58 * rock.x + .39 * rock.y + .16 * rock.z;
+      cDist = max(cDist, length(localPit));
+    #endif
     float hasPit = smoothstep(.36, .64, hCell) * smoothstep(.22, .56, terrain);
     float span = pixel * 10.5 / cRad;
     float pitFloor = (1.0 - smoothstep(.55, 1.0, cDist)) * hasPit * ioResolved(span);
@@ -201,11 +347,30 @@ void ioSurface(vec3 p, out vec3 albedo, out float height, out float lava) {
   albedo = mix(albedo, vec3(.42,.33,.22), mountains * .42);
   #ifndef IO_DISABLE_FROST
     float dusty = .56 * macro + .30 * terrain + .14 * small;
+    #if IO_GALLERY_DETAIL
+    // Separate the broad frost footprint from the broken, windless layers
+    // exposed within it. Two irregular contacts reveal olive and amber beds.
+    vec4 erosion = vents.crust;
+    float drift = .30 * (stipple - .5) + .24 * erosion.x + .14 * grain
+      + .26 * erosion.y + .35 * erosion.z + .15 * erosion.w;
+    float province = dusty + .045 * (1.0 - latitude) + .13 * (small - .5) - .09 * mountains;
+    float frost = smoothstep(.455, .704, province + .19 * drift);
+    float brokenBed = drift + .46 * (province - .56);
+    float amber = smoothstep(-.138, -.024, brokenBed);
+    float pale = smoothstep(.053, .156, brokenBed + .054 * erosion.w);
+    vec3 crustColor = mix(vec3(.38,.308,.152), vec3(.675,.552,.302), amber);
+    crustColor = mix(crustColor, vec3(.854,.824,.687), pale);
+    albedo = mix(albedo, crustColor, frost * .86);
+    #else
     float coldFrost = smoothstep(.50, .72, dusty + .08 * (1.0 - latitude)
       + .12 * (small - .5) + .10 * (stipple - .5) - .09 * mountains);
     albedo = mix(albedo, vec3(.88,.84,.68), coldFrost * .78);
+    #endif
   #endif
   albedo *= .78 + .24 * small + .16 * (stipple - .5) + .075 * grain;
+  #if IO_GALLERY_DETAIL
+    albedo *= .94 + dot(vents.crust, vec4(.12, .11, .12, .09));
+  #endif
 
   #ifndef IO_DISABLE_LANDMARKS
   // Loki: a cooler island interrupts the lake. Only short sections of its
@@ -214,10 +379,31 @@ void ioSurface(vec3 p, out vec3 albedo, out float height, out float lava) {
   float dLoki = length(dl);
   float island = 1.0 - smoothstep(.024, .052, length(dl - vec3(.012,-.008,.015)));
   float shore = dLoki + (small - .5) * .028 + (stipple - .5) * .008;
+  #if IO_GALLERY_DETAIL
+    vec4 chips = vents.crust;
+    float shelf = .015 * chips.x + .006 * chips.y + .002 * chips.z;
+    // An oblique, broken shore and an off-centre raft of cooler crust.
+    // Let the older material bridge part of the lake rather than carving
+    // a uniform annulus around a bright patch of untouched ground.
+    vec2 basin = vec2(dot(dl, vec3(.78, 0., -.63)), dl.y);
+    float bank = basin.x + .32 * basin.y;
+    shore += .018 * (stipple - .5) + shelf + .16 * dl.y
+      + .22 * abs(bank) - .013 * smoothstep(.00, .06, -basin.y);
+    vec2 raft = vec2(bank - .020, basin.y + .019);
+    island = 1.0 - smoothstep(.013, .046, length(raft * vec2(1.35, .73)) - shelf);
+  #endif
   float lake = (1.0 - smoothstep(.068, .102, shore)) * (1.0 - island) * ioResolved(pixel / .066);
   float lokiHalo = 1.0 - smoothstep(.10, .28, dLoki + (terrain - .5) * .06);
   ioCover(vents.deposits, vec3(.84,.78,.52), lokiHalo * .48);
-  ioCover(vents.flows, vec3(.042,.036,.034), lake * .94);
+  #if IO_GALLERY_DETAIL
+    float crust = smoothstep(.18, .82, small + dot(chips, vec4(.58, .36, .22, .12)));
+    float seal = 1.0 - smoothstep(.046, .127, shore - shelf);
+    ioCover(vents.flows, mix(vec3(.125,.089,.065), vec3(.38,.265,.134), crust), seal * .72);
+    lake *= .66 + .26 * (1.0 - crust);
+    ioCover(vents.flows, mix(vec3(.042,.036,.034), vec3(.145,.089,.037), crust), lake);
+  #else
+    ioCover(vents.flows, vec3(.042,.036,.034), lake * .94);
+  #endif
   vents.relief -= lake * .135;
   float lakeEdge = (1.0 - smoothstep(.002, .010, abs(shore - .079))) * ioResolved(pixel / .012);
   vents.heat = .13 * lake * lakeEdge * smoothstep(.37, .73, stipple);
@@ -242,6 +428,44 @@ void ioSurface(vec3 p, out vec3 albedo, out float height, out float lava) {
   float offsetRadius = length(dp + vec3(.023,.050,.014));
   float fallout = ${cord(IO_PELE.falloutRadiusKm)} + .16 * (dp.y + .28 * dp.x)
     + (small - .5) * .075 + (stipple - .5) * .030;
+  #if IO_GALLERY_DETAIL
+    // Streaks in the apron share a direction from Pele, not a common
+    // wavelength. Dust-filled gaps expose the older ground through the rim.
+    float distanceP = length(dp);
+    float fan = 0.0;
+    if (distanceP < .62) {
+      float denom = max(.026, distanceP);
+      fan = ioNoise(dp * (11.0 / denom + 9.0) + .71 * stipple, pixel * (13.0 / denom + 32.0)) - .5;
+    }
+    float weather = dot(chips, vec4(.52, .41, .31, .20)) + .36 * grain;
+    fallout += .029 * fan + .047 * weather;
+    float apronD = offsetRadius - fallout;
+    float innerFallout = 1.0 - smoothstep(.028, .112, abs(apronD + .013));
+    float redRim = 1.0 - smoothstep(.008, .056, abs(apronD) + .035 * weather);
+    float breaks = smoothstep(.04, .68, .62 * small + .27 * stipple - .35 * weather + .28 * fan);
+    vec3 sulfurRed = mix(vec3(.286,.068,.030), vec3(.69,.236,.064),
+      smoothstep(.08, .86, stipple + .74 * weather + .26 * fan));
+    float ash = (1.0 - smoothstep(.073, .327, distanceP + .064 * weather))
+      * smoothstep(-.42, .40, .7 * fan - .42 * weather + .56 * (stipple - .5));
+    ioCover(vents.deposits, vec3(.38,.256,.087), ash * .74);
+    ioCover(vents.deposits, mix(vec3(.53,.267,.08), sulfurRed, .58), innerFallout * (.33 + .30 * breaks));
+    ioCover(vents.deposits, sulfurRed, redRim * (.19 + .78 * breaks) * ioResolved(pixel / .065));
+
+    // The blanket is older than the exposed lava. Overlapping, eroded ash
+    // lobes control the colour only, with no straight channel across them.
+    vec3 dq = p - ${glVec(IO_PILLAN)};
+    float deposit = ${cord(IO_PILLAN.darkDepositRadiusKm)};
+    float q = min(length(dq + vec3(.017,-.006,.007)),
+      length(dq - vec3(.020,-.019,.005)) * 1.32);
+    float rough = .038 * (small - .5) + .045 * (stipple - .5) + .056 * weather;
+    float blanket = 1.0 - smoothstep(.019, deposit + .016, q + rough);
+    float wisps = 1.0 - smoothstep(.044, deposit + .037, q + 1.8 * rough + .021 * fan);
+    vec3 ashRock = mix(vec3(.049,.034,.028), vec3(.236,.143,.076),
+      smoothstep(.05, .91, stipple + .71 * weather));
+    ioCover(vents.deposits, ashRock, (.68 * blanket + .29 * wisps) * ioResolved(pixel / deposit));
+    ioFlowField(dp, ${glVec(IO_PELE)}, vec2(.80, .60), .112, .0075, 1.0, pixel, stipple, vents);
+    ioFlowField(dq, ${glVec(IO_PILLAN)}, vec2(-.96, .28), .092, .005, .56, pixel, stipple, vents);
+  #else
   float around = abs(offsetRadius - fallout);
   float innerFallout = 1.0 - smoothstep(.045, .126, around);
   float redRim = (1.0 - smoothstep(.014, .057, around)) * ioResolved(pixel / .065);
@@ -264,9 +488,13 @@ void ioSurface(vec3 p, out vec3 albedo, out float height, out float lava) {
   vents.relief -= .058 * core + .042 * dark;
   vents.heat = max(vents.heat, max(ioHotSpot(length(dp), .0075, pixel), ioHotSpot(length(dq), .005, pixel) * .56));
   #endif
+  #endif
 
   #ifndef IO_DISABLE_DEPOSITS
     albedo = albedo * (1.0 - vents.deposits.a) + vents.deposits.rgb;
+  #endif
+  #if IO_GALLERY_DETAIL && !defined(IO_DISABLE_MICRO) && !defined(IO_DISABLE_FROST)
+    ioExposedBeds(p, pixel, albedo, height);
   #endif
   #ifndef IO_DISABLE_LAVA
     albedo = albedo * (1.0 - vents.flows.a) + vents.flows.rgb;
