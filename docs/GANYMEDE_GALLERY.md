@@ -198,6 +198,19 @@ CPU 专项确认 3,677 座坑的坑心全部命中起伏图 A 通道。每座坑
 
 [全尺度对比](../evidence/galilean-gallery/ganymede-plumes-zoom.jpg) · [全貌](../evidence/galilean-gallery/ganymede-plumes-overview.png) · [左右掠光](../evidence/galilean-gallery/ganymede-plumes-detail.jpg) · [坑缘与射纹](../evidence/galilean-gallery/ganymede-plumes-rays.jpg) · [坑底复核](../evidence/galilean-gallery/ganymede-plumes-floors.jpg) · [验收记录](../evidence/galilean-gallery/ganymede-plumes.json) · [本机 36 组可拖动原图](file:///D:/SolarAtlasLogs/ganymede-plumes-20261231-0231/accepted/index.html)
 
+## 物理多样式非圆形喷射与多态中小坑
+
+2026-12-31 14:51（UTC+8）继续对照月球高清全月与哥白尼特写实拍，经历 `trial6` 至 `trial18` 多轮显卡全尺度实拍迭代，解决“喷射流轮廓偏圆、外喷射束偏直且中小坑形态单一”的问题。以下参数均为程序化物理启发视觉模拟，未求解真实撞击动力学或导入实测高程：
+
+- **五类非圆形物理抛射样式（`uRayPhysics[5]` / `uMinorPhysics[24]`）**：按入射方位、入射倾角（`impactAngleDeg`）与斜撞度（`obliquity`）驱动 `distalIce(..., vec4 physics)` 与近景 `ejectaBlanket` 上游裁切（`asymKeep`）：
+  1. `style 0`（哥白尼不对称多叶瓣凹湾，如 `Osiris` / `Tros`）：上游回缩深切出暗褐原野凹湾（约 1.7 R），下风与侧翼伸出长短悬殊的域扭曲斑驳蕾丝叶瓣与蜿蜒分叉细丝；
+  2. `style 1`（第谷 / 贝塞尔高能超长纤细羽丝，如 `Melkart` 与部分中型坑）：紧凑偏心近晕配合 2–3 股跨越大片暗原的弯曲纤细丝束（最远约 22–24 R），叠加沿程次生坑链断续斑（`beadChain`）与透底暗窗（`darkCut`）；
+  3. `style 2`（低角斜撞蝴蝶翼禁区，如 `Kittu` 与中型斜撞坑）：上游形成贴缘暗地禁区，双侧展翅并甩出弧形翼丝；
+  4. `style 3`（极低角掠撞轻烟彗尾，中型掠撞坑）：前方拉出狭长半透明双缕弯曲轻烟拖尾，坑后与侧翼保持原生暗地；
+  5. `style 4`（月球静海 / 风暴洋式柔和偏心翻土微晕，主体小型亮冰坑）：不规则偏心水彩微晕柔滑融进暗地，消除小圆蒲公英、硬边羽毛刷与孤立白圆环贴纸。
+- **月球四级幂律与全浅色立体坑环**：保留 5 座主坑与原有 16,200 座自然坑索引（`records.size === 3677` 不变），新增 24 座 GPU 立体中小型亮冰坑（带角向微多边形碎裂 `mJag`、强 3D 碗壁法线阴影与尺度柔化 `sizeScale`），并将数百座年轻 CPU 微坑（`isYoungHalo`）升级为 3 类确定性非圆形斜撞偏心形态；坑环保持全浅色冰质与真实太阳光影立体起伏。
+- **验证与证据**：更新 `tools/check-ganymede-impact.mjs` 的 `distalIce` 签名与物理 uniform 回归检查；全部 7 项伽利略卫星单测（`check-ganymede-impact`、`check-ganymede-gallery`、`check-ganymede-polar-normal`、`check-galilean-observation`、`check-callisto-gallery`、`check-inner-galilean-gallery`、`check-inner-galilean-observation`）+ `node build.mjs` + `node tools/build-gallery.mjs` 全部 PASS，已刷新四联对比板 [ganymede-plumes-zoom.jpg](../evidence/galilean-gallery/ganymede-plumes-zoom.jpg) 与 [ganymede-plumes-overview.png](../evidence/galilean-gallery/ganymede-plumes-overview.png)。
+
 ## 加载与退出
 
 首帧使用占位纹理。两张独立的 1536×768 RGBA 图集都已绑定且 `uHasAtlas` 为 1 时，`galleryAtlas.ready()` 才成立。起伏图提供高差、高度和撞击标记，特征图提供亮纹、射纹、微粒和沟槽方向。坑壁参数表与两张图集同时绑定。关闭最后一个等待者会在下一批烘焙前取消计算。材质释放各自的噪声图与三个纹理槽共用的占位图。图谱和展厅同时使用球体时，最后一个使用者退出后才释放两张图集和参数表的 GPU 资源。保留内存中的数据供重进时重新上传。

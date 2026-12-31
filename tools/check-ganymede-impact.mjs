@@ -60,7 +60,9 @@ try {
   assert.match(source, /mix\(nDetail, N, [^;]+burial\)/);
   assert.match(source, /cavity \*= 1\. - [^;]+blanket\.y/);
   // Distal curved plume trains and zoomed-out patchy apron replacement.
-  assert.match(source, /vec2 distalIce\(vec3 p, vec3 origin, float radius, float angle, float pixels, vec2 grade\)/);
+  assert.match(source, /vec2 distalIce\(vec3 p, vec3 origin, float radius, float angle, float pixels, vec2 grade, vec4 physics\)/);
+  assert.match(source, /uniform vec4 uRayPhysics\[/);
+  assert.match(source, /uniform vec4 uMinorPhysics\[/);
   assert.match(source, /vec2 bDir = vec2\(dir\.x \* cA - dir\.y \* sA, dir\.x \* sA \+ dir\.y \* cA\);/);
   assert.match(source, /iceSpots = mix\(iceSpots, farApron, farReplace\);/);
   assert(!blanket.includes('float fringe ='), 'outer apron must not paint a continuous rim highlight');

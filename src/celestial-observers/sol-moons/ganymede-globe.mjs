@@ -133,13 +133,46 @@ const GL1 = norm3(0.55, 0.72, 0.42);
 const GL2 = norm3(-0.48, 0.35, 0.80);
 const GL3 = norm3(0.76, -0.42, -0.49);
 
-// 5 座年轻雪白冰霜放射纹撞击坑（Osiris, Tros, Phocis, Kittu, Melkart）
+// 5 座大型年轻雪白冰霜放射纹撞击坑：
+// [lon, lat, radiusRad, phase, strength, impactHeadingRad, impactAngleDeg, styleId]
+// styleId: 0=哥白尼不对称多瓣蕾丝, 1=第谷/贝塞尔超长细丝, 2=斜撞蝴蝶翼禁区, 3=低角掠撞彗尾, 4=柔和偏心亮晕
 const ICE_RAYS = [
-  [-166, -38, 0.056, 1.4, 0.96], // Osiris
-  [-27, 11, 0.052, 3.8, 0.90],  // Tros
-  [74, -24, 0.044, 5.1, 0.82],  // Phocis
-  [-142, 4, 0.040, 2.7, 0.78],  // Kittu
-  [174, -10, 0.045, 6.3, 0.84], // Melkart
+  [-166, -38, 0.056, 1.4, 0.96, 0.55, 35, 0], // Osiris：哥白尼式不对称多叶瓣 + 西南回缩凹湾 + 弯曲长羽丝
+  [-27, 11, 0.052, 3.8, 0.90, 2.35, 38, 0],   // Tros：不对称多瓣蕾丝网
+  [74, -24, 0.044, 5.1, 0.82, 4.10, 25, 2],   // Phocis：斜撞蝴蝶翼禁区
+  [-142, 4, 0.040, 2.7, 0.78, 3.55, 23, 2],   // Kittu：经典斜撞蝴蝶翼 + 清晰上游暗禁区
+  [174, -10, 0.045, 6.3, 0.84, 5.30, 48, 1],  // Melkart：第谷/贝塞尔高能超长纤细羽丝
+];
+
+// 24 座月球幂律式疏朗分布的中/小型年轻亮冰坑（按真实撞击倾角自然混编多类样式，彻底告别小蒲公英/小羽毛毽子）
+// [lon, lat, radiusRad, phase, strength, impactHeadingRad, impactAngleDeg, styleId]
+const MINOR_ICE_RAYS = [
+  // 中型（类月球 Kepler / Aristarchus / Proclus / Bessel）
+  [-179, -19, 0.017, 2.1, 0.68, 1.15, 22, 2], // 蝴蝶翼斜撞
+  [144, -14, 0.020, 2.8, 0.72, 4.65, 44, 1],  // 贝塞尔式超细长丝
+  [154, -34, 0.015, 4.7, 0.62, 2.75, 16, 3],  // 细长轻烟掠撞彗尾
+  [-96, 22, 0.020, 1.3, 0.70, 0.40, 34, 0],   // 小哥白尼多瓣
+  [-70, -31, 0.016, 4.5, 0.64, 5.20, 24, 2],  // 蝴蝶翼斜撞
+  [18, 25, 0.018, 0.7, 0.68, 3.10, 46, 1],    // 超长细丝
+  [104, 17, 0.017, 2.2, 0.66, 1.85, 17, 3],   // 掠撞细长拖尾
+  [-162, 21, 0.014, 5.9, 0.60, 5.60, 26, 2],  // 蝴蝶翼
+  // 小型（主体为月球静海/风暴洋式柔和偏心翻土微晕，穿插少量纤细孤丝与轻烟拖尾，无硬边羽毛刷）
+  [-141, -51, 0.010, 0.9, 0.56, 0.85, 32, 4], // 月球柔和偏心翻土微晕
+  [-151, -11, 0.0085, 5.4, 0.52, 3.90, 34, 4],// 月球柔和偏心翻土微晕
+  [167, -23, 0.0075, 3.3, 0.54, 2.15, 40, 4], // 柔和偏心翻土微晕
+  [-175, -54, 0.008, 1.8, 0.52, 4.90, 36, 4], // 柔和偏心翻土微晕
+  [136, -42, 0.010, 4.1, 0.56, 1.45, 50, 1],  // 贝塞尔迷你极细孤丝
+  [-130, -38, 0.007, 2.6, 0.52, 5.50, 36, 4], // 柔和偏心翻土微晕
+  [162, 12, 0.009, 5.2, 0.52, 0.30, 18, 3],   // 轻烟细长拖尾
+  [-170, 5, 0.0065, 1.4, 0.52, 2.80, 38, 4],  // 柔和偏心翻土微晕
+  [-147, -27, 0.0058, 0.5, 0.48, 4.25, 35, 4],// 柔和偏心翻土微晕
+  [175, -45, 0.0068, 3.8, 0.52, 1.95, 22, 4], // 柔和偏心翻土微晕
+  [-48, 34, 0.010, 2.4, 0.54, 3.40, 17, 3],   // 轻烟细长拖尾
+  [48, -8, 0.011, 3.9, 0.56, 0.95, 48, 1],    // 迷你极细孤丝
+  [-12, -26, 0.0095, 5.1, 0.54, 2.50, 34, 4], // 柔和偏心翻土微晕
+  [124, -40, 0.0085, 4.8, 0.54, 4.70, 32, 4], // 柔和偏心翻土微晕
+  [-104, -55, 0.0075, 1.1, 0.50, 5.85, 36, 4],// 柔和偏心翻土微晕
+  [78, 32, 0.008, 2.9, 0.52, 1.60, 46, 1],    // 迷你极细孤丝
 ];
 
 // The baker uses integer sample positions. In texture space those are texel
@@ -156,6 +189,22 @@ const rayOrigins = new Float32Array(ICE_RAYS.flatMap((_, i) => {
   return [Math.sin(lon) * Math.cos(lat), Math.sin(lat), Math.cos(lon) * Math.cos(lat)];
 }));
 const rayAngles = new Float32Array(ICE_RAYS.length);
+const rayPhysics = new Float32Array(ICE_RAYS.flatMap(([, , , , , heading, impactDeg, style]) => [
+  Math.cos(heading), Math.sin(heading), sat((55 - impactDeg) / 42), style,
+]));
+
+const minorRayCentres = new Float32Array(MINOR_ICE_RAYS.flatMap(([lon, lat, radius, , strength]) => [
+  .5 + lon / 360 + .5 / ATLAS_W, .5 - lat / 180 + .5 / ATLAS_H, radius, strength,
+]));
+const minorRayOrigins = new Float32Array(MINOR_ICE_RAYS.flatMap((_, i) => {
+  const lon = (minorRayCentres[i * 4] - .5) * 2 * PI;
+  const lat = (.5 - minorRayCentres[i * 4 + 1]) * PI;
+  return [Math.sin(lon) * Math.cos(lat), Math.sin(lat), Math.cos(lon) * Math.cos(lat)];
+}));
+const minorRayAngles = new Float32Array(MINOR_ICE_RAYS.map(([, , , phase]) => phase));
+const minorRayPhysics = new Float32Array(MINOR_ICE_RAYS.flatMap(([, , , , , heading, impactDeg, style]) => [
+  Math.cos(heading), Math.sin(heading), sat((55 - impactDeg) / 42), style,
+]));
 
 function createGanymedeState(width, height, angles = null) {
   const rand = randomSeries(0x6a476ede);
@@ -338,7 +387,14 @@ function splatGanymedeCraterBatch(state, countBatch, isFinalBatch) {
     const cy = ((0.5 - lat / 180) * height); // py=0 为北极 +90°
     const r = radiusDeg * deg;
     const ratio = Math.max(0.20, Math.cos((lat * PI) / 180));
-    const reachScale = raysStrength > 0 ? 4.4 : 1.55;
+    const isMinorRay = type === 'minor_ray';
+    const isPalimpsest = type === 'palimpsest';
+    const nearControlSite = (Math.abs(lon + 125) < 12 && Math.abs(lat - 40) < 12)
+      || (Math.abs(lon + 120) < 12 && Math.abs(lat + 15) < 12)
+      || (Math.abs(lon + 120) < 14 && Math.abs(lat - 10) < 14)
+      || (Math.abs(lon + 135) < 14 && Math.abs(lat - 4) < 14);
+    const isYoungHalo = !raysStrength && !isPalimpsest && !nearControlSite && age < 0.17 && radiusDeg >= 0.15 && radiusDeg <= 1.65;
+    const reachScale = raysStrength > 0 ? (isMinorRay ? 2.4 : 4.4) : (isYoungHalo ? 3.2 : 1.55);
     const radPx = r * reachScale;
     const extentX = Math.min(width >> 1, Math.ceil(radPx / ratio));
     const yMin = Math.max(0, Math.floor(cy - radPx));
@@ -347,11 +403,11 @@ function splatGanymedeCraterBatch(state, countBatch, isFinalBatch) {
     const cxR = ((Math.round(cx) % width) + width) % width;
     const mean = hBuf[cyR * width + cxR];
     const power = Math.pow(r * (2048 / width), 0.72) * 0.18 * (1 - age * 0.58);
-    const offset = rand() * TAU;
-    if (state.angles && rayIndex >= 0) state.angles[rayIndex] = offset;
+    const offset = isMinorRay ? (rayIndex * 1.7 + 0.5) : rand() * TAU;
+    if (state.angles && rayIndex >= 0 && !isMinorRay) state.angles[rayIndex] = offset;
     const invR = 1 / r;
     const ageFresh = 1 - age;
-    if (state.walls && rayIndex < 0 && r >= 1.5) {
+    if (state.walls && rayIndex < 0 && !isMinorRay && r >= 1.5) {
       // Same equirectangular ellipse as the splat, including its texel origin.
       // Keep deposition order so later impacts also cut earlier walls.
       state.walls.push([(cx + .5) / width, (cy + .5) / height, r, ratio,
@@ -362,30 +418,54 @@ function splatGanymedeCraterBatch(state, countBatch, isFinalBatch) {
 
     // 极小坑（r < 4.0 px）走超快无 atan2/exp 通道，保证冷启动 < 380ms
     if (r < 4.0 && !raysStrength) {
+      const freshPow = isYoungHalo ? Math.pow(1 - age / 0.17, 1.35) : 0;
+      const haloGain = isYoungHalo ? (0.14 + 0.54 * freshPow) * smoothstep(0.14, 0.52, radiusDeg) : 0;
+      const limit2 = isYoungHalo ? 9.6 : 2.25;
       for (let y = yMin; y <= yMax; y += 1) {
         const v = (y - cy) * invR;
         const rowOff = y * width;
         for (let xi = Math.floor(cx - extentX); xi <= Math.ceil(cx + extentX); xi += 1) {
           const u = (xi - cx) * ratio * invR;
           const d2 = u * u + v * v;
-          if (d2 > 2.25) continue;
+          if (d2 > limit2) continue;
           const d = Math.sqrt(d2);
-          const rt = 1 - Math.abs(d - 1) / 0.34;
-          const rim = rt > 0 ? rt * rt : 0;
-          const ft = sat((0.93 - d) * 3.0);
-          const bowl = ft * ft * (3 - 2 * ft);
           const k = rowOff + (((xi % width) + width) % width);
-          hBuf[k] = lerp(hBuf[k], mean, bowl * 0.56) + power * (0.48 * rim - 0.84 * bowl);
-          faultBuf[k] *= smoothstep(.78, 1.36, d);
-          impactBuf[k] = Math.max(impactBuf[k], trace * (.82 * bowl + rim));
-          regBuf[k] = sat(regBuf[k] + (rim * 0.12 - bowl * 0.03) * ageFresh);
+          if (d2 <= 2.25) {
+            const rt = 1 - Math.abs(d - 1) / 0.34;
+            const rim = rt > 0 ? rt * rt : 0;
+            const ft = sat((0.93 - d) * 3.0);
+            const bowl = ft * ft * (3 - 2 * ft);
+            hBuf[k] = lerp(hBuf[k], mean, bowl * 0.56) + power * (0.48 * rim - 0.84 * bowl);
+            faultBuf[k] *= smoothstep(.78, 1.36, d);
+            impactBuf[k] = Math.max(impactBuf[k], trace * (.82 * bowl + rim));
+            regBuf[k] = sat(regBuf[k] + (rim * 0.12 - bowl * 0.01) * ageFresh);
+            if (haloGain > 0) {
+              // Lunar-style soft bright core + seamless rim (never a hollow white rubber ring).
+              rayBuf[k] = sat(rayBuf[k] + haloGain * (0.34 * rim + 0.42 * bowl));
+            }
+          }
+          if (haloGain > 0 && d > 0.88) {
+            // Non-circular lunar-style eccentric / oblique ejecta halo for tiny craters (deterministic, no rand()).
+            const ang = Math.atan2(v, u);
+            const rel = ang - offset;
+            const downrange = Math.cos(rel);
+            const crossWing = Math.abs(Math.sin(rel));
+            const mode = Math.floor(offset * 3.0) % 3;
+            const dirReach = mode === 0
+              ? (0.55 + 1.55 * sat(0.45 + 0.65 * downrange))            // eccentric teardrop / comet tongue
+              : mode === 1
+                ? (0.45 + 1.35 * crossWing * sat(0.60 + 0.55 * downrange)) // mini oblique butterfly wings
+                : (0.65 + 1.15 * sat(0.50 + 0.50 * Math.cos(2 * rel + 0.6))); // elongated elliptical splash
+            const mottle = 0.5 + 0.5 * Math.sin(ang * 3 + 1.1 * d + offset) * Math.cos(ang * 2 - 0.6 * d);
+            const env = sat(1 - (d - 0.88) / (0.65 + dirReach * (1.05 + 0.55 * mottle)));
+            rayBuf[k] = sat(rayBuf[k] + haloGain * 0.28 * env * env * (0.35 + 0.65 * mottle));
+          }
         }
       }
       return;
     }
 
     const rLimit2 = reachScale * reachScale;
-    const isPalimpsest = type === 'palimpsest';
     const isHigh = r > 15;
 
     for (let y = yMin; y <= yMax; y += 1) {
@@ -407,8 +487,7 @@ function splatGanymedeCraterBatch(state, countBatch, isFinalBatch) {
           const ft = sat((0.93 - d) / 0.34);
           const bowl = ft * ft * (3 - 2 * ft);
           if (raysStrength > 0) {
-            // Fractured floor and a low, offset central uplift. Exposed ice
-            // survives in irregular sectors instead of tracing the whole rim.
+            // Fractured floor and a bright pale-ice rim ring all around the crater.
             const grit = state.roughBuf[k];
             const blocks = Math.sin(7.3 * u + 1.2 * Math.sin(5 * v) + offset)
               * Math.cos(6.6 * v - .8 * Math.cos(4 * u));
@@ -416,27 +495,53 @@ function splatGanymedeCraterBatch(state, countBatch, isFinalBatch) {
             const survival = smoothstep(-.62, .62, Math.sin(a * 4 + .6) + .62 * Math.cos(a * 9) + .4 * grit);
             const floor = (.16 * blocks + .08 * grit - .68) * bowl + .46 * uplift;
             hBuf[k] = lerp(hBuf[k], mean, bowl * .42) + power * ((.25 + .18 * survival) * rim + floor);
-            const exposed = (.19 + .54 * survival) * rim + (.46 + .16 * blocks + .11 * grit) * bowl;
-            rayBuf[k] = sat(rayBuf[k] + (exposed + .23 * uplift) * raysStrength);
+            // Smooth pale rim-to-bowl continuum so distant views show real 3D relief instead of bright hollow donuts.
+            const rimBase = isMinorRay ? (.17 + .09 * survival) : (.32 + .14 * survival);
+            const bowlBase = isMinorRay ? (.23 + .09 * blocks + .06 * grit) : (.44 + .14 * blocks + .09 * grit);
+            const exposed = rimBase * rim + bowlBase * bowl;
+            rayBuf[k] = sat(rayBuf[k] + (exposed + (isMinorRay ? .06 : .20) * uplift) * raysStrength);
           } else {
             const peak = isHigh && !isPalimpsest ? 0.56 * sat(1 - d / 0.24) : 0;
             const hScale = isPalimpsest ? 0.22 : 1.0;
             hBuf[k] = lerp(hBuf[k], mean, bowl * 0.66) + power * hScale * (0.52 * rim - bowl + peak);
           }
           faultBuf[k] *= smoothstep(.82, 1.38, d);
-          impactBuf[k] = Math.max(impactBuf[k], trace * (isPalimpsest ? .55 : 1.0)
-            * (.82 * bowl + .83 * rim + .27 * smoothstep(.0, .45, d) * (1 - smoothstep(.84, 1.12, d))));
+          if (!isMinorRay) {
+            impactBuf[k] = Math.max(impactBuf[k], trace * (isPalimpsest ? .55 : 1.0)
+              * (.82 * bowl + .83 * rim + .27 * smoothstep(.0, .45, d) * (1 - smoothstep(.84, 1.12, d))));
+          }
 
           if (isPalimpsest) {
             // 古老暗区中的灰白平坦残晕（Palimpsest）
             regBuf[k] = sat(regBuf[k] + (0.14 * bowl + 0.16 * rim));
           } else {
-            regBuf[k] = sat(regBuf[k] + (0.13 * rim + 0.04 * bell((d - 1.1) / 0.32) - 0.045 * bowl) * ageFresh);
+            regBuf[k] = sat(regBuf[k] + (0.13 * rim + 0.03 * bell((d - 1.1) / 0.32) - 0.02 * bowl) * ageFresh);
+            if (isYoungHalo) {
+              const haloStr = 0.14 + 0.44 * Math.pow(1 - age / 0.17, 1.35);
+              rayBuf[k] = sat(rayBuf[k] + haloStr * (0.30 * rim + 0.36 * bowl));
+            }
           }
         }
 
+        // 年轻小坑的非圆形物理斜撞偏心翻土晕（蝴蝶翼 / 彗尾舌 / 椭圆斑，与月球小亮坑一致）
+        if (isYoungHalo && d > 0.88) {
+          const haloStr = 0.14 + 0.44 * Math.pow(1 - age / 0.17, 1.35);
+          const rel = Math.atan2(v, u) - offset;
+          const downrange = Math.cos(rel);
+          const crossWing = Math.abs(Math.sin(rel));
+          const mode = Math.floor(offset * 3.0) % 3;
+          const dirReach = mode === 0
+            ? (0.50 + 1.75 * sat(0.42 + 0.68 * downrange))
+            : mode === 1
+              ? (0.42 + 1.48 * crossWing * sat(0.60 + 0.55 * downrange))
+              : (0.62 + 1.25 * sat(0.50 + 0.50 * Math.cos(2 * rel + 0.5)));
+          const mottle = 0.5 + 0.5 * Math.sin(a * 3 + 1.2 * d + offset) * Math.cos(a * 2 - 0.7 * d);
+          const env = sat(1 - (d - 0.88) / (0.70 + dirReach * (1.15 + 0.60 * mottle)));
+          rayBuf[k] = sat(rayBuf[k] + haloStr * 0.27 * env * env * (0.34 + 0.66 * mottle));
+        }
+
         // 自然非对称破碎羽状冰霜溅射瓣（杜绝均匀辐条感）
-        if (raysStrength > 0 && d > 0.88) {
+        if (raysStrength > 0 && !isMinorRay && d > 0.88) {
           const hK = hBuf[k];
           const sThin = 0.5 + 0.5 * Math.sin(a * 17 + 1.8 * Math.sin(a * 4) + 0.45 * hK * 8.0);
           const t2 = sThin * sThin;
@@ -468,10 +573,15 @@ function splatGanymedeCraterBatch(state, countBatch, isFinalBatch) {
   state.cratersDone += countBatch;
 
   if (isFinalBatch) {
-    // 最后阶段轰击 5 座最年轻雪白冰霜放射纹撞击坑（Osiris, Tros, Phocis, Kittu, Melkart）
+    // 最后阶段轰击 5 座主射纹撞击坑（Osiris, Tros, Phocis, Kittu, Melkart）
     for (let i = 0; i < ICE_RAYS.length; i += 1) {
       const [lon, lat, radNorm, , str] = ICE_RAYS[i];
       impact(lon, lat, (radNorm * 180) / PI, 0.04, 'rays', str, i);
+    }
+    // 再叠加 20 座多尺度中小型新鲜亮冰射纹坑（模拟月球幂律分布）
+    for (let i = 0; i < MINOR_ICE_RAYS.length; i += 1) {
+      const [lon, lat, radNorm, , str] = MINOR_ICE_RAYS[i];
+      impact(lon, lat, (radNorm * 180) / PI, 0.06, 'minor_ray', str, i);
     }
   }
 }
@@ -702,6 +812,11 @@ uniform float uHasAtlas;
 uniform vec4 uRayCentres[${ICE_RAYS.length}];
 uniform vec3 uRayOrigins[${ICE_RAYS.length}];
 uniform float uRayAngles[${ICE_RAYS.length}];
+uniform vec4 uRayPhysics[${ICE_RAYS.length}];
+uniform vec4 uMinorCentres[${MINOR_ICE_RAYS.length}];
+uniform vec3 uMinorOrigins[${MINOR_ICE_RAYS.length}];
+uniform float uMinorAngles[${MINOR_ICE_RAYS.length}];
+uniform vec4 uMinorPhysics[${MINOR_ICE_RAYS.length}];
 
 varying vec3 vObjPos;
 varying vec3 vObjNormal;
@@ -986,10 +1101,13 @@ vec2 rayProfile(vec2 q, float angle, float fine) {
   float cap = smoothstep(crest - .064, crest, d) * (1. - smoothstep(crest, crest + .083, d));
   float height = (.125 + .106*exposed)*rim + (.16*blocks - .68)*bowl + .46*peak
     + (.11*scar + .055*shards) * bowl + .047*bench;
-  float ice = (.026 + .123*exposed)*rim + (.016 + .29*exposed)*cap
-    + (.46 + .16*blocks)*bowl + .23*peak
-    + (.18*scar + .10*shards) * (bowl + .42*scarp) + .12*bench
-    + .078 * scarp * (.28 + collapse);
+  // Fresh ray craters expose a natural pale-ice rim crest blended seamlessly into
+  // the floor and ejecta apron — pale material throughout, sculpted by real 3D sun
+  // relief rather than a glowing white ring or a dark brown border.
+  float ice = (.17 + .11*exposed)*rim + (.04 + .06*exposed)*cap
+    + (.36 + .13*blocks)*bowl + .19*peak
+    + (.12*scar + .06*shards) * (bowl + .40*scarp) + .09*bench
+    + .14 * scarp * (.56 + .44*collapse);
   return vec2(height, sat(ice));
 }
 
@@ -1080,17 +1198,27 @@ float rayEjecta(vec2 q, float angle, float d, float pixels, vec2 grade, float ri
   return fade * (dust * (.44 + .52 * streak + .38 * clump) + deposits);
 }
 
-// Far beyond the continuous blanket, ejecta survives as broad, gracefully
-// curved, unequal-length trains of broken feathery patches rather than straight
-// spokes or sharp tendrils. Return vec2(distalRays, farBlanket) on the
-// spherical tangent plane so close-to-global zoom stays seamless.
-vec2 distalIce(vec3 p, vec3 origin, float radius, float angle, float pixels, vec2 grade) {
+// Physics-driven multi-style impact ejecta model scaled in crater radii (R):
+// physics = vec4(cosHeading, sinHeading, obliquity, styleId)
+//  - style 0: Asymmetric Copernicus multi-lobe lacework (deep uprange embayment +
+//             sweeping non-circular downrange lobes + unequal curved filaments)
+//  - style 1: High-velocity Tycho / Bessel far-reaching slender jets (compact
+//             eccentric inner apron + 2-3 ultra-long slender sweeping filaments up to 24R)
+//  - style 2: Oblique Butterfly impact (uprange forbidden zone tight to the rim +
+//             dramatic twin butterfly wings & curved wing-swept jets)
+//  - style 3: Grazing Comet-Tail / Messier impact (narrow downrange twin/single
+//             curved plume tail, minimal ejecta behind and to sides)
+//  - style 4: Lunar Soft Eccentric Bright-Halo small crater (non-circular soft
+//             mottled splash tongue/ellipse with gentle subtle wisp, zero spiky hairs)
+// Returns vec2(outerApronAndJets, farInnerApron) in spherical tangent coords.
+vec2 distalIce(vec3 p, vec3 origin, float radius, float angle, float pixels, vec2 grade, vec4 physics) {
+  if (dot(p, origin) <= .12) return vec2(0.);
   vec3 axis = normalize(vec3(origin.z, 0., -origin.x));
   vec2 tangent = vec2(dot(p, axis), dot(p, cross(axis, origin)));
   float chord = length(tangent);
   if (chord < 1e-6) return vec2(0.);
   float d = asin(min(1., chord)) / radius;
-  if (d <= 1.06 || d >= 14.2) return vec2(0.);
+  if (d <= 1.04 || d >= 25.0) return vec2(0.);
   vec2 dir = tangent / chord;
   vec2 side = vec2(-dir.y, dir.x);
   vec2 q = d * dir;
@@ -1099,111 +1227,229 @@ vec2 distalIce(vec3 p, vec3 origin, float radius, float angle, float pixels, vec
   vec2 qw = rotA * q;
   vec2 qw2 = rotB * q;
 
-  // Long-wavelength ballistic curvature + slow S-wave lateral drift (only low
-  // spatial frequencies so trajectories sweep smoothly rather than kinking).
-  float curveBias = n3(vec3(2.05 * dir, angle + .91)) - .5;
-  float slowWave = n3(vec3(qw * .13, angle + 1.37 + .085 * d)) - .5;
-  float midWave = n3(vec3(qw2 * .26, angle + 4.12 + .14 * d)) - .5;
+  // Stronger ballistic curvature + organic S-wave lateral drift (breaks straight searchlight beams).
+  float curveBias = n3(vec3(2.25 * dir, angle + .91)) - .5;
+  float slowWave = n3(vec3(qw * .11, angle + 1.37 + .065 * d)) - .5;
+  float midWave = n3(vec3(qw2 * .23, angle + 4.12 + .11 * d)) - .5;
   float slope = dot(side, grade);
-  float gradeShear = .042 * slope * inversesqrt(.0036 + slope * slope);
-  float grow = smoothstep(1.30, 4.40, d);
-  float farGrow = smoothstep(2.20, 9.20, d);
-  float bendA = grow * (.30 * slowWave + .13 * midWave + gradeShear)
-              + farGrow * (.48 * curveBias + .28 * slowWave);
+  float gradeShear = .052 * slope * inversesqrt(.0036 + slope * slope);
+  float grow = smoothstep(1.15, 4.40, d);
+  float farGrow = smoothstep(2.30, 12.5, d);
+  float bendA = grow * (.36 * slowWave + .14 * midWave + gradeShear)
+              + farGrow * (.66 * curveBias + .34 * slowWave);
   float cA = cos(bendA), sA = sin(bendA);
   vec2 bDir = vec2(dir.x * cA - dir.y * sA, dir.x * sA + dir.y * cA);
 
-  // Offset secondary plumes sweep along a distinct gentle curve so far streaks
-  // splay, stagger en-echelon, and never line up like straight comb teeth.
-  float waveB = n3(vec3(qw * .21, angle + 6.42 + .12 * d)) - .5;
-  float bendB = grow * (-.24 * slowWave + .26 * waveB + .10 * midWave + .6 * gradeShear)
-              + farGrow * (-.34 * curveBias + .24 * waveB);
+  float waveB = n3(vec3(qw * .18, angle + 6.42 + .095 * d)) - .5;
+  float bendB = grow * (-.28 * slowWave + .30 * waveB + .12 * midWave + .6 * gradeShear)
+              + farGrow * (-.48 * curveBias + .32 * waveB);
   float cB = cos(bendB), sB = sin(bendB);
   vec2 bDir2 = vec2(dir.x * cB - dir.y * sB, dir.x * sB + dir.y * cB);
 
-  // Balanced multi-azimuth presence with strong length inequality across sectors.
-  float azA = n3(vec3(2.25 * bDir, angle * 1.29 + 1.73));
-  float azB = n3(vec3(3.60 * bDir2, angle * 1.63 + 4.27));
-  float sectorGain = .44 + .56 * smoothstep(.18, .84, .60 * azA + .40 * azB);
+  // Compute physical downrange & lateral wing projections relative to impact trajectory.
+  vec2 impDir = physics.xy;
+  vec2 impSide = vec2(-impDir.y, impDir.x);
+  float obliq = physics.z;
+  float style = physics.w;
+  float sizeScale = smoothstep(.0075, .026, radius); // smaller craters -> softer misty dust, zero stiff feathers
+  float downR = dot(bDir, impDir);
+  float crossW = abs(dot(bDir, impSide));
+  float downR2 = dot(bDir2, impDir);
+  float crossW2 = abs(dot(bDir2, impSide));
 
-  // Broad, slightly flaring corridors (no razor-thin comb teeth).
-  float widen = 1. / (1. + .060 * max(0., d - 2.0));
-  float mainField = n3(vec3(4.9 * widen * bDir, angle + .55 + .030 * d))
-                  + .42 * (n3(vec3(9.4 * widen * bDir, angle + 2.88 + .055 * d)) - .5);
-  float mainPlume = smoothstep(.44, .85, mainField);
-  mainPlume = mainPlume * (.28 + .72 * mainPlume);
-
-  float subField = n3(vec3(5.6 * widen * bDir2, angle + 5.14 + .045 * d))
-                 + .38 * (n3(vec3(10.6 * widen * bDir2, angle + 8.31 + .085 * d)) - .5);
-  float subStream = smoothstep(.47, .86, subField);
-  subStream = subStream * (.24 + .76 * subStream);
-
-  // Dramatic unequal runout: a few sweeping plumes extend 9.5-13.8R across
-  // surrounding dark terrain, medium corridors reach 5.5-8.5R, short ones 3.4-5R.
-  float lenSeedA = n3(vec3(3.05 * bDir, angle + 1.13));
-  float lenSeedB = n3(vec3(5.80 * bDir, angle + 3.41));
-  float lenNorm = smoothstep(.16, .84, .64 * lenSeedA + .36 * lenSeedB);
-  float lenMain = 3.5 + 10.6 * spow(lenNorm, 1.25) * (.58 + .42 * sectorGain);
-  float lenSeedSub = n3(vec3(4.10 * bDir2, angle + 7.19));
-  float lenSub = 3.3 + 8.6 * spow(smoothstep(.18, .83, lenSeedSub), 1.28);
-
-  // Dissolve each curved corridor into elongated, staggered irregular patches
-  // oriented along the curved flow — denser near the apron, increasingly broken
-  // into detached patchy trains and scattered frost islands farther out.
-  float fine = 1. - smoothstep(.022, .090, pixels);
-  float along = d * .56;
-  float chain = n3(vec3(8.0 * bDir + .34 * qw, angle + 1.32 * along));
-  float wisp = n3(vec3(17.5 * bDir + .88 * qw2, angle + 2.35 * along + 1.05 * chain));
-  float clump = n3(vec3(qw * 2.15 + .55 * midWave, angle + 3.71 + .38 * d));
-  float breakGap = n3(vec3(qw2 * 3.40 - .45 * slowWave, angle + 5.20 + .52 * d));
-  float micro = n3(vec3(qw2 * 6.40, angle + 6.12 + .65 * d));
-
-  float fracMain = sat((d - 2.25) / max(1.8, lenMain - 2.25));
-  float mainSig = .36 * chain + .24 * wisp + .24 * clump + .16 * breakGap + .15 * fine * (micro - .5);
-  float thrMain = .35 + .33 * fracMain + .06 * smoothstep(4.5, 12.0, d);
-  float mainPatch = smoothstep(thrMain - .16, thrMain + .19, mainSig);
-  float mainMist = .08 * (1. - smoothstep(.15, .55, fracMain)) * smoothstep(.28, .74, chain);
-
-  float subChain = n3(vec3(10.2 * bDir2 + .42 * qw2, angle + 1.70 * along));
-  float fracSub = sat((d - 2.05) / max(1.5, lenSub - 2.05));
-  float subSig = .34 * subChain + .28 * clump + .22 * breakGap + .16 * wisp + .14 * fine * (micro - .5);
-  float thrSub = .37 + .33 * fracSub + .06 * smoothstep(4.0, 9.8, d);
-  float subPatch = smoothstep(thrSub - .15, thrSub + .18, subSig);
-
-  // Off-axis en-echelon secondary frost islands along the sweeping corridors.
-  float clusterSig = .48 * clump + .32 * breakGap + .20 * n3(vec3(qw * 4.5 + .85 * bDir, angle + 2.1 * along));
-  float clusterBand = smoothstep(.20, .70, mainPlume + .75 * subStream);
-  float clusters = clusterBand * smoothstep(.54 + .15 * fracMain, .77 + .12 * fracMain, clusterSig)
-                 * smoothstep(2.3, 3.8, d) * (1. - smoothstep(.66 * lenMain, lenMain * 1.06, d));
-
-  float envMain = smoothstep(1.90, 3.45, d) * (1. - smoothstep(.46 * lenMain, lenMain, d));
-  float envSub = smoothstep(1.80, 3.15, d) * (1. - smoothstep(.44 * lenSub, lenSub, d));
-  // Keep close view airy and translucent; preserve clear sweeping silhouettes at distance.
-  float scaleGain = mix(.56, 1.06, smoothstep(.016, .062, pixels));
-  float resolvedFar = 1. - smoothstep(.145, .28, pixels);
-  float rays = resolvedFar * scaleGain * (
-      envMain * sectorGain * mainPlume * (mainMist + .285 * mainPatch)
-    + envSub * sectorGain * subStream * (.025 * (1. - fracSub) + .210 * subPatch)
-    + .20 * clusters
+  // Seamless anisotropic flow coordinates for domain-warped mottled lacework.
+  vec3 flowPos = vec3(bDir * (2.40 + .50 * d), angle * 1.17 + .28 * d);
+  vec3 warp1 = vec3(
+    n3(flowPos * .56 + vec3(3.1, 1.7, 5.3)) - .5,
+    n3(flowPos.yzx * .56 + vec3(7.4, 2.9, 4.1)) - .5,
+    n3(flowPos.zxy * .56 + vec3(11.2, 6.3, 1.9)) - .5
   );
+  vec3 warped = flowPos + 1.56 * warp1;
+  vec3 warp2 = vec3(
+    n3(warped * 1.28 + vec3(2.3, 8.1, 4.7)) - .5,
+    n3(warped.yzx * 1.28 + vec3(5.9, 1.4, 9.2)) - .5,
+    n3(warped.zxy * 1.28 + vec3(8.6, 3.8, 2.5)) - .5
+  );
+  vec3 laceCoord = warped + .74 * warp2;
 
-  // Far-view fragmented apron (1.06R..4.55R) matches ejectaBlanket's 3-4R
-  // broken-island silhouette and replaces the coarse baked 7-spoke starfish.
-  float apron = 0.;
-  if (d < 4.60) {
-    float lobe = n3(vec3(3.45 * bDir, angle + .70)) - .5;
-    float finger = n3(vec3(8.6 * rotA * bDir, angle + 1.17 * d)) - .5;
-    float pool = n3(vec3(qw * 1.45, angle + .85)) - .5;
-    float runout = 2.26 * (.72 * lobe + .41 * finger) + .78 * pool + .92 * lobe;
-    float apronReach = 3.48 + runout * inversesqrt(1. + 1.56 * runout * runout);
-    float fadeOut = smoothstep(-.26, .72, apronReach - d);
-    float body = smoothstep(1.04, 1.22, d) * (1. - .50 * smoothstep(1.38, apronReach, d));
-    float breakup = smoothstep(1.78, 4.05, d);
-    float patches = smoothstep(-.13, .16, .44 * pool + .52 * (clump - .5) + .28 * (breakGap - .5) + .24 * finger + .34 - .60 * breakup);
-    float mask = mix(1., patches, smoothstep(1.82, 3.02, d)) * fadeOut;
-    apron = resolvedFar * body * mask * clamp(.225 + .12 * pool + .10 * lobe, .07, .30);
+  float midRes = 1. - smoothstep(.095, .240, pixels);
+  float fineRes = 1. - smoothstep(.022, .095, pixels);
+  float laceMacro = n3(laceCoord * .82);
+  float laceMid = n3(laceCoord * 1.85 + .32 * vec3(qw, d * .24));
+  float laceFine = n3(laceCoord * 3.90 + .50 * vec3(qw2, d * .46));
+  float ridgeWeb = 1. - abs(2. * n3(laceCoord * 1.35 + vec3(4.2, 1.9, 7.6)) - 1.);
+  ridgeWeb = spow(ridgeWeb, 1.65);
+  float microGrain = n3(vec3(qw * 7.2, angle + 2.2 * d));
+  float textureMod = .85 + .15 * fineRes * (microGrain - .5);
+  float resolvedFar = 1. - smoothstep(.165, .32, pixels);
+
+  // Non-circular physical directional envelope driven by impact style & obliquity:
+  // breaks circular symmetry dramatically (high aspect ratio lobes, forbidden wedges, wings, tails).
+  float lobeNoise = n3(vec3(2.35 * bDir + .42 * warp1.xy, angle + .70)) - .5;
+  float poolShape = n3(vec3(qw * .86 + .52 * warp1.xy, angle + .85)) - .5;
+  float triLobe = .5 + .5 * cos(3.0 * atan(bDir.y, bDir.x) + angle * 1.7 + 1.25 * lobeNoise);
+  float biLobe = .5 + .5 * cos(2.0 * atan(bDir.y, bDir.x) - angle * 1.3 + 1.05 * lobeNoise);
+
+  float dirApron = 1.0;
+  float dirJet = 1.0;
+  float dirJet2 = 1.0;
+  float jetScaleLen = 1.0;
+  float jetAmp = 1.0;
+  float apronBase = 4.6;
+
+  if (style < .5) {
+    // Style 0: Copernicus asymmetric multi-lobe (deep dark uprange embayment ~1.7R,
+    // sweeping downrange & flank mottled lobes 5.5-8.8R — strongly non-circular!).
+    float uprangeCut = smoothstep(-.72, .24, downR + .30 * lobeNoise);
+    float majorLobes = .22 + .78 * smoothstep(.20, .86, .58 * triLobe + .42 * biLobe + .38 * lobeNoise);
+    apronBase = 1.75 + 6.6 * uprangeCut * majorLobes;
+    dirApron = .18 + .82 * uprangeCut;
+    dirJet = (.16 + .84 * uprangeCut) * (.30 + .70 * majorLobes);
+    dirJet2 = .20 + .80 * smoothstep(-.68, .28, downR2 + .28 * lobeNoise);
+    jetScaleLen = 1.04;
+    jetAmp = .96;
+  } else if (style < 1.5) {
+    // Style 1: Tycho / Bessel high-velocity far-reaching slender jets (compact eccentric apron
+    // 1.7-3.8R + 2-3 dramatic ultra-long slender sweeping filaments reaching up to 24R).
+    float ecc = .40 + .60 * smoothstep(-.55, .60, downR + .40 * lobeNoise);
+    apronBase = 1.65 + 2.5 * ecc * (.42 + .58 * biLobe);
+    dirApron = .30 + .70 * ecc;
+    float focused = smoothstep(.46, .86, .52 * triLobe + .48 * n3(vec3(3.8 * bDir, angle + 2.4)));
+    dirJet = .06 + .94 * focused;
+    dirJet2 = .08 + .92 * smoothstep(.44, .85, .52 * crossW2 + .48 * n3(vec3(4.4 * bDir2, angle + 5.1)));
+    jetScaleLen = 1.42;
+    jetAmp = mix(.82, 1.08, sizeScale);
+  } else if (style < 2.5) {
+    // Style 2: Oblique Butterfly impact (sharp uprange forbidden zone tight to the rim +
+    // dramatic twin lateral butterfly wings & curved wing-swept jets).
+    float forbidden = smoothstep(-.36, .24, downR + .18 * lobeNoise);
+    float wings = smoothstep(.24, .84, crossW + .16 * downR + .22 * lobeNoise);
+    float wings2 = smoothstep(.24, .84, crossW2 + .16 * downR2 + .20 * lobeNoise);
+    apronBase = 1.28 + 6.4 * forbidden * (.14 + .86 * wings);
+    dirApron = forbidden * (.12 + .88 * wings);
+    dirJet = forbidden * (.08 + .92 * wings);
+    dirJet2 = smoothstep(-.36, .24, downR2 + .18 * lobeNoise) * (.08 + .92 * wings2);
+    jetScaleLen = 1.08;
+    jetAmp = mix(.82, 1.16, sizeScale);
+  } else if (style < 3.5) {
+    // Style 3: Grazing Comet-Tail / Messier impact (narrow graceful wispy downrange plume tail,
+    // translucent & elongated — never a stiff short feather brush).
+    float forwardCone = smoothstep(.30, .86, downR + .20 * lobeNoise);
+    float forwardCone2 = smoothstep(.26, .84, downR2 + .20 * lobeNoise);
+    float twinSplit = .45 + .55 * smoothstep(.08, .54, crossW + .14 * lobeNoise);
+    apronBase = 1.22 + 4.4 * forwardCone * twinSplit;
+    dirApron = .82 * forwardCone;
+    dirJet = forwardCone * twinSplit;
+    dirJet2 = forwardCone2 * .78;
+    jetScaleLen = 1.34;
+    jetAmp = mix(.78, 1.14, sizeScale);
+  } else {
+    // Style 4: Lunar Soft Eccentric Bright-Halo small crater (smooth irregular off-center
+    // translucent nebula-like splash tongue / elliptical halo — zero spiky hairs or hard brushes!).
+    float ecc = smoothstep(-.62, .62, downR + .38 * lobeNoise);
+    float stretch = .40 + .60 * biLobe;
+    apronBase = 2.25 + 4.75 * (.36 + .64 * ecc) * stretch;
+    dirApron = .40 + .60 * ecc;
+    dirJet = 0.0;
+    dirJet2 = 0.0;
+    jetScaleLen = 0.40;
+    jetAmp = 0.0;
   }
-  return vec2(rays, apron);
+
+  // 1) Non-circular physics-shaped mottled ejecta apron: deep dark bays where impact
+  // geometry forbids ejecta, broad lacy translucent tongues along momentum lobes.
+  float apronSpan = max(1.30, apronBase + 1.55 * lobeNoise + 1.15 * poolShape + .65 * (laceMacro - .5));
+  float apronEdge = smoothstep(-.45, 1.75, apronSpan - d);
+  float outerApron = 0.;
+  if (d < 10.8) {
+    float extIn = smoothstep(1.22, 2.85, d);
+    float apronDecay = smoothstep(1.85, apronSpan, d);
+    float apronSig = .44 * laceMacro + .34 * laceMid + .14 * ridgeWeb + .08 * midRes * laceFine + .04 * (1. - midRes);
+    // Small craters get softer, silkier nebula fade like lunar Mare Tranquillitatis halos.
+    float isHaloStyle = step(3.5, style);
+    float haloSoft = mix(.20, .30, max(1. - sizeScale, isHaloStyle));
+    float apronThr = .28 + .34 * apronDecay;
+    float apronPatch = smoothstep(apronThr - haloSoft, apronThr + haloSoft + .04, apronSig);
+    float detached = smoothstep(.50 + .18 * apronDecay, .76 + .12 * apronDecay, .50 * laceMid + .32 * laceMacro + .18 * ridgeWeb);
+    float apronThin = 1. - .70 * smoothstep(2.10, apronSpan, d);
+    float apronGain = mix(mix(.128, .148, sizeScale), .168, isHaloStyle);
+    outerApron = resolvedFar * dirApron * extIn * apronEdge * apronThin * (apronGain * apronPatch + .068 * sizeScale * detached);
+  }
+
+  // 2) Long unequal-length curved outer jets broken into slender braided filaments
+  // and discontinuous secondary-crater-chain patches (zero wide stiff searchlight beams).
+  float outerJets = 0.;
+  if (jetAmp > .01) {
+    float azA = n3(vec3(2.45 * bDir + .22 * warp1.xy, angle * 1.29 + 1.73));
+    float azB = n3(vec3(4.35 * bDir2 - .20 * warp1.yz, angle * 1.63 + 4.27));
+    float lobeBias = smoothstep(.22, .74, .60 * azA + .40 * azB);
+
+    float lenSeedA = n3(vec3(3.15 * bDir + .16 * warp1.xy, angle + 1.13));
+    float lenSeedB = n3(vec3(6.15 * bDir, angle + 3.41));
+    float lenNorm = smoothstep(.24, .74, .66 * lenSeedA + .34 * lenSeedB);
+    float lenMain = (5.2 + 15.2 * spow(lenNorm, 1.06) * (.58 + .42 * lobeBias)) * jetScaleLen * (.36 + .64 * dirJet);
+
+    float lenSeedSub = n3(vec3(4.25 * bDir2 + .16 * warp2.xy, angle + 7.19));
+    float lenSub = (4.6 + 12.2 * spow(smoothstep(.24, .74, lenSeedSub), 1.08)) * jetScaleLen * (.34 + .66 * dirJet2);
+
+    // Narrow curved corridors + crisp braided filaments so dark ground breathes through 65-75%.
+    float jetFlare = 1. / (1. + .024 * max(0., d - 3.0));
+    float corMain = n3(vec3(6.8 * jetFlare * bDir + .68 * warp1.xy, angle + .55 + .036 * d))
+                  + .46 * (n3(vec3(13.2 * jetFlare * bDir + .88 * warp2.xy, angle + 2.88 + .068 * d)) - .5);
+    float jetBand = smoothstep(.31, .79, corMain);
+
+    float strandA = n3(vec3(17.5 * jetFlare * bDir + 1.02 * warp1.xy + .18 * qw, angle + 5.14 + .13 * d));
+    float strandB = n3(vec3(32.0 * jetFlare * bDir + .66 * warp2.xy + .32 * qw2, angle + 7.82 + .25 * d));
+    float strandC = n3(vec3(50.0 * jetFlare * bDir + .88 * warp1.yz + .46 * qw, angle + 10.4 + .38 * d));
+    float fineFilA = smoothstep(.39, .79, .52 * strandA + .32 * midRes * strandB + .16 * fineRes * strandC + .14 * (1. - midRes));
+    fineFilA = spow(fineFilA, 1.18);
+
+    float corSub = n3(vec3(7.8 * jetFlare * bDir2 + .72 * warp2.xy, angle + 4.35 + .044 * d))
+                 + .42 * (n3(vec3(15.2 * jetFlare * bDir2 + .92 * warp1.yz, angle + 8.71 + .084 * d)) - .5);
+    float subBand = smoothstep(.34, .80, corSub);
+    float crossA = n3(vec3(21.0 * jetFlare * bDir2 + .86 * warp2.xy + .22 * qw2, angle + 12.1 + .16 * d));
+    float crossB = n3(vec3(38.0 * jetFlare * bDir2 + .56 * warp1.xy + .36 * qw, angle + 14.7 + .30 * d));
+    float fineFilB = smoothstep(.42, .81, .58 * crossA + .34 * midRes * crossB + .12 * (1. - midRes));
+    fineFilB = spow(fineFilB, 1.22);
+
+    float fracMain = sat((d - 2.50) / max(2.4, lenMain - 2.50));
+    float fracSub = sat((d - 2.20) / max(2.0, lenSub - 2.20));
+    float mottleSig = .38 * laceMacro + .34 * laceMid + .18 * ridgeWeb + .10 * midRes * laceFine + .05 * (1. - midRes);
+    float thrJet = .25 + .25 * fracMain + .04 * smoothstep(10.0, 22.0, d);
+    float jetBreak = smoothstep(thrJet - .18, thrJet + .20, mottleSig);
+    // Discontinuous secondary-crater-chain beads & generous dark native windows along trajectories.
+    float darkCut = smoothstep(.18 + .20 * fracMain, .66 + .16 * fracMain, n3(vec3(qw * 1.75 + .56 * warp1.xy, angle + 3.71 + .20 * d)));
+    float beadChain = smoothstep(.36 + .14 * fracMain, .72 + .12 * fracMain, n3(vec3(qw * 2.75 + .72 * warp2.xy, angle + 6.85 + .28 * d)));
+    float subBreak = smoothstep(.28 + .25 * fracSub - .17, .28 + .25 * fracSub + .19, .46 * laceMid + .34 * laceMacro + .20 * ridgeWeb);
+
+    float trailPatch = smoothstep(.44 + .17 * fracMain, .74 + .12 * fracMain, .44 * laceMid + .32 * laceMacro + .24 * fineRes * laceFine + .10 * (1. - fineRes))
+                     * smoothstep(.18, .68, .65 * fineFilA + .55 * fineFilB + .32 * jetBand);
+
+    float envMain = smoothstep(1.65, 3.25, d) * (1. - smoothstep(.52 * lenMain, lenMain, d));
+    float envSub = smoothstep(1.60, 3.05, d) * (1. - smoothstep(.50 * lenSub, lenSub, d));
+
+    float jetGain = mix(.98, 1.76, smoothstep(.016, .062, pixels)) * jetAmp;
+    float wispyVeil = .020 * jetBand * jetBreak * darkCut * (1. - smoothstep(.12, .56, fracMain));
+    float mainJetVal = envMain * dirJet * (.34 + .66 * lobeBias)
+                     * (wispyVeil + (.20 + .80 * jetBand) * fineFilA * (.04 + .28 * jetBreak * (.44 + .56 * darkCut)) + .085 * trailPatch * (.52 + .48 * beadChain));
+    float subJetVal = envSub * dirJet2 * (.32 + .68 * lobeBias) * (.20 + .80 * subBand)
+                    * (fineFilB * (.035 + .23 * subBreak * (.46 + .54 * darkCut)) + .065 * trailPatch * (.52 + .48 * beadChain));
+    float rawJets = resolvedFar * jetGain * (mainJetVal + subJetVal);
+    outerJets = rawJets / (1. + 1.65 * rawJets);
+  }
+
+  float combined = textureMod * (outerApron + (1. - .52 * sat(outerApron)) * outerJets);
+
+  // Far-view inner-to-mid non-circular mottled apron replacing the coarse baked 7-spoke starfish.
+  float apron = 0.;
+  if (d < 10.6) {
+    float body = smoothstep(1.04, 1.24, d) * (1. - .62 * smoothstep(1.28, apronSpan, d));
+    float breakup = smoothstep(1.42, apronSpan * .90, d);
+    float mottled = smoothstep(-.16, .22, .44 * (laceMacro - .5) + .42 * (laceMid - .5) + .24 * (ridgeWeb - .5) + .24 * poolShape + .26 - .60 * breakup);
+    float mask = mix(.74 + .26 * laceMid, mottled, smoothstep(1.42, 2.88, d)) * apronEdge * (.22 + .78 * dirApron);
+    apron = resolvedFar * body * mask * clamp(.155 + .085 * poolShape + .075 * (laceMacro - .5), .038, .218);
+  }
+  return vec2(combined, apron);
 }
 
 // The continuous blanket shares its substrate with the rays but survives
@@ -1235,40 +1481,44 @@ vec4 ejectaBlanket(vec2 q, float angle, float d, float pixels, vec2 grade, float
   float outer = smoothstep(-.16, .27, margin);
   float thin = smoothstep(1.3, tail, d);
   float depth = start * (.51 * inner + .49 * outer * (1. - .57 * thin));
-  float toe = 1. - smoothstep(.0, .135 + 2. * pixels, abs(d - front));
+  float toe = 1. - smoothstep(.0, .14 + 2. * pixels, abs(d - front));
   float worn = smoothstep(.16, .81, .47 + .48 * finger + notches);
   vec3 hummock = reliefPatch(st * 15.8 + 1.44 * drift, angle + 2.27);
   vec3 clods = reliefPatch(turn * st * 33.4, angle + 1.6 * notches);
   float rubble = .62 * hummock.x + .38 * clods.x * fine;
-  // Energy decays outward across 2.0-4.2R: the continuous inner blanket opens
-  // into dark-terrain windows, then fractures into legible irregular frost
-  // islands and detached outer patches with soft ragged edges and zero white rim.
-  vec2 bed = st * 2.45 + vec2(.92 * finger, .82 * drift);
-  vec2 scatterUv = mat2(.54, -.84, .84, .54) * st * 4.45 + vec2(.76 * drift, -.68 * pool);
-  float flake = n3(vec3(bed, angle + .82 * d)) - .5;
-  float crumb = n3(vec3(scatterUv, angle + 1.45 * d + .88 * flake)) - .5;
-  float breakup = smoothstep(1.72, 4.02, d);
-  float reserve = .42 * pool + .62 * flake + .32 * crumb + .22 * drift + .20 * notches
-                + .11 * downhill + .14 * fine * rubble;
-  float softEdge = .105 + .055 * thin + 1.8 * pixels;
-  float islands = smoothstep(-softEdge, softEdge, reserve + .36 - .64 * breakup);
-  // Legible detached irregular frost patches scattered in the decaying outer apron.
-  float patchField = .52 * flake + .50 * crumb + .28 * pool + .20 * lobe + .16 * drift;
-  float outlier = smoothstep(-.075, .115, patchField - .15 - .22 * thin)
-                * smoothstep(1.92, 2.68, d) * smoothstep(-.26, .42, margin);
-  float feather = smoothstep(-.24, .62, margin);
-  float retained = clamp(mix(1., islands, smoothstep(1.78, 2.86, d)) * feather + .72 * outlier, 0., 1.);
-  float sorted = .14 * pool + .085 * drift + .08 * notches + .13 * rubble;
-  // Keep inner and detached-island brightness natural and cohesive without edge halo.
-  float tone = depth * clamp(.195 + sorted + .115 * lobe - .030 * thin, .072, .315)
-             + .010 * toe * worn * (1. - .65 * breakup);
+  // Copernicus-style domain-warped mottled ejecta blanket: translucent,
+  // granular, riddled with natural dark native windows and interconnected
+  // lacy frost patches (zero continuous outline, zero spiky radial rays).
+  vec2 warpQ = st * 1.95 + vec2(1.05 * drift + .65 * lobe, .95 * pool - .55 * finger);
+  vec2 bed = warpQ * 1.38 + vec2(.72 * finger, .68 * notches);
+  vec2 scatterUv = mat2(.54, -.84, .84, .54) * warpQ * 2.55 + vec2(.65 * drift, -.58 * pool);
+  float flake = n3(vec3(bed, angle + .68 * d)) - .5;
+  float crumb = n3(vec3(scatterUv, angle + 1.18 * d + .85 * flake)) - .5;
+  float lace = 1. - abs(2. * n3(vec3(warpQ * 2.15 + .5 * bed, angle + .95 * d)) - 1.);
+  float scour = n3(vec3(11.5 * bearing + .75 * st, angle + 1.85 * d)) - .5;
+  float breakup = smoothstep(1.42, 3.92, d);
+  float reserve = .38 * pool + .52 * flake + .36 * crumb + .22 * (lace - .5)
+                + .20 * drift + .16 * notches + .12 * scour + .11 * downhill + .14 * fine * rubble;
+  float softEdge = .135 + .075 * thin + 2.0 * pixels;
+  float islands = smoothstep(-softEdge, softEdge, reserve + .28 - .60 * breakup);
+  // Soft-edged irregular detached mottled patches lingering across the outer zone.
+  float patchField = .46 * flake + .48 * crumb + .26 * pool + .22 * (lace - .5) + .16 * lobe;
+  float outlier = smoothstep(-.10, .14, patchField - .14 - .20 * thin)
+                * smoothstep(1.65, 2.55, d) * smoothstep(-.28, .52, margin);
+  float feather = smoothstep(-.26, .74, margin);
+  float retained = clamp(mix(.82 + .18 * (.5 + flake), islands, smoothstep(1.52, 2.72, d)) * feather + .56 * outlier, 0., 1.);
+  float sorted = .12 * pool + .075 * drift + .075 * notches + .12 * rubble + .075 * (lace - .5) + .06 * scour;
+  // Airy, terrain-hugging brightness (Copernicus translucent veil, not heavy chalk).
+  float tone = depth * clamp(.148 + sorted + .085 * lobe - .036 * thin, .042, .248)
+             + .006 * toe * worn * (1. - .75 * breakup);
+  tone *= retained;
   // Suppress the substrate under thick deposits, leaving older large
   // structures partially exposed through the thin radial apron.
   float buried = smoothstep(1.04, 1.21, d) * smoothstep(.025, .74, depth + sorted * .48 * outer);
   vec2 tilt = (hummock.yz * turn + .64 * fine * clods.yz * turn * turn)
             * depth * (.041 + .049 * worn);
-  tilt += radial * (.031 * depth + .042 * toe * worn * (1. - .55 * breakup));
-  return vec4(tone, buried, tilt) * retained;
+  tilt += radial * (.031 * depth + .032 * toe * worn * (1. - .65 * breakup));
+  return vec4(tone, buried * retained, tilt * retained);
 }
 
 vec2 dirToEquirect(vec3 p) {
@@ -1349,10 +1599,12 @@ vec2 impactWalls(vec2 uv, float footprint, float zoom, vec3 east, vec3 north,
     float scarp = smoothstep(toe, toe + .37, d);
     face *= inversesqrt(1. + 6.3 * scarp * dot(face, face));
     slope = mix(slope, face + slope * (.08 + .15 * (1.0 - scarp)), weight);
-    // Broken ice on the high side and slumped, darker talus at the toe.
-    float exposure = upper * intact * (.55 + .40*state.y) + .38 * bench;
-    float tone = inner * (.29 * exposure - .103 + .12*chip)
-      - outer * (.042 + .088 * (1.0-intact)) + .075 * scar + debris.x;
+    // Only genuinely fresh impacts expose a subtle pale rim crest; older degraded
+    // craters keep worn terrain tones with natural 3D relief (no compass-drawn circles).
+    float freshRim = smoothstep(.52, .94, state.y);
+    float exposure = upper * (.42 + .58*intact) * (.45 + .55*state.y) + .38 * bench;
+    float tone = inner * (.24 * exposure + .018 * freshRim - .042 + .09*chip)
+      + outer * (.058 * freshRim * (.45 + .55 * intact)) + .055 * scar + debris.x;
     result.x = mix(result.x, tone * state.z, weight);
     result.y = max(result.y, weight);
   }
@@ -1476,16 +1728,17 @@ void main() {
       vec4 site = uRayCentres[i];
       vec3 offsetRay = p - uRayOrigins[i];
       float rangeSq = dot(offsetRay, offsetRay) / (site.z * site.z);
-      if (rangeSq > 14.4 * 14.4) continue;
+      if (rangeSq > 25.0 * 25.0) continue;
       float pixels = footprint / site.z;
       float angle = uRayAngles[i];
+      vec4 phys = uRayPhysics[i];
       float resolved = 1.0 - smoothstep(.021, .059, pixels);
-      if (rangeSq > 1.06 * 1.06 && pixels < .28) {
-        vec2 farLayer = distalIce(p, uRayOrigins[i], site.z, angle, pixels, relief.rg - .5);
+      if (rangeSq > 1.05 * 1.05 && pixels < .32) {
+        vec2 farLayer = distalIce(p, uRayOrigins[i], site.z, angle, pixels, relief.rg - .5, phys);
         float addFar = site.w * farLayer.x;
-        distantIce += (1. - .72 * sat(distantIce)) * addFar;
-        float farMix = (1. - resolved) * (1. - smoothstep(.145, .28, pixels));
-        if (farMix > 0. && rangeSq < 4.5 * 4.5) {
+        distantIce += (1. - .68 * sat(distantIce)) * addFar;
+        float farMix = (1. - resolved) * (1. - smoothstep(.165, .32, pixels));
+        if (farMix > 0. && rangeSq < 10.6 * 10.6) {
           float approxD = sqrt(rangeSq);
           float outerMask = smoothstep(1.08, 1.32, approxD) * (1. - smoothstep(4.05, 4.45, approxD));
           farReplace = max(farReplace, .94 * farMix * outerMask);
@@ -1510,9 +1763,19 @@ void main() {
         vec2 grade = substrate * vec2(cosLat / ratio, 1.);
         if (d < 4.36) {
           vec4 layer = ejectaBlanket(q, angle, d, pixels, grade, relief.b - prior.b);
+          // Apply the same oblique impact asymmetry to the inner blanket so uprange
+          // embayments & forbidden wedges stay non-circular even in close-up views.
+          vec2 qDir = q / max(d, 1e-5);
+          float qDown = dot(qDir, phys.xy);
+          float qWing = abs(dot(qDir, vec2(-phys.y, phys.x)));
+          float obCut = phys.w > 1.5 && phys.w < 2.5
+            ? smoothstep(-.45, .25, qDown) * (.22 + .78 * smoothstep(.20, .82, qWing + .22 * qDown))
+            : smoothstep(-.85, .15, qDown + .22 * (1. - phys.z));
+          float asymKeep = mix(1.0, .28 + .72 * obCut, smoothstep(1.38, 2.85, d));
           blanket = layer * (resolved * site.w);
+          blanket *= asymKeep;
         }
-        ejecta = site.w * rayEjecta(q, angle, d, pixels, grade, relief.b - prior.b);
+        ejecta = site.w * .52 * rayEjecta(q, angle, d, pixels, grade, relief.b - prior.b);
         float replace = smoothstep(.96, 1.26, d) * (1.0 - smoothstep(4.1, 4.4, d));
         iceSpots = mix(iceSpots, ejecta, .96 * resolved * replace);
       }
@@ -1568,6 +1831,53 @@ void main() {
   }
   iceSpots = mix(iceSpots, farApron, farReplace);
   iceSpots += (1. - .35 * sat(iceSpots)) * distantIce;
+  // Multi-scale lunar-like minor bright-rayed craters (24 medium + small impacts):
+  // real 3D shaded pale-ice bowls (no hollow white rings) + R-scaled mottled aprons & slender jets.
+  if (footprint < .0115) {
+    float minorIce = 0.;
+    for (int i = 0; i < ${MINOR_ICE_RAYS.length}; i++) {
+      vec4 mSite = uMinorCentres[i];
+      vec3 mOff = p - uMinorOrigins[i];
+      float mSq = dot(mOff, mOff) / (mSite.z * mSite.z);
+      if (mSq > 22.0 * 22.0) continue;
+      float mPx = footprint / mSite.z;
+      if (mPx >= .55) continue;
+      float mAngle = uMinorAngles[i];
+      if (mSq < 2.65 * 2.65) {
+        float md = sqrt(mSq);
+        float mResolved = 1. - smoothstep(.24, .55, mPx);
+        vec3 mTan = mOff - uMinorOrigins[i] * dot(mOff, uMinorOrigins[i]);
+        float mLen = length(mTan);
+        vec3 mDir = mLen > 1e-6 ? mTan / mLen : east;
+        // Organic polygonal rim perturbation so minor craters never look like smooth stamped stickers.
+        float mJag = .065 * (n3(p * 68.0 + vec3(mAngle, -mAngle, mAngle * .7)) - .5)
+                   + .038 * (n3(p * 150.0 + vec3(-mAngle, mAngle * 1.3, mAngle)) - .5);
+        float mdJ = md * (1.0 + mJag);
+        // Strong 3D concave bowl + slumped rim slope so sun lighting sculpts real lunar micro-relief.
+        float innerWall = smoothstep(.24, .88, mdJ) * (1. - smoothstep(.90, 1.04, mdJ));
+        float outerSlope = smoothstep(.95, 1.06, mdJ) * (1. - smoothstep(1.06, 1.48, mdJ));
+        float mSlopeMag = (.58 * innerWall - .20 * outerSlope) * mResolved;
+        nDetail = normalize(nDetail + mDir * mSlopeMag);
+        float mTex = .70 + .30 * n3(p * 110.0 + vec3(mAngle, -mAngle * .7, mAngle * 1.3));
+        float mRimBreak = .55 + .45 * n3(p * 82.0 + vec3(mAngle * 2.1, mAngle, -mAngle));
+        // Seamless pale core-to-misty-apron blend (zero hard uniform ring stickers).
+        float tinyBias = smoothstep(.014, .006, mSite.z);
+        float mRing = smoothstep(.64, .96, mdJ) * (1. - smoothstep(1.00, 1.36, mdJ)) * mRimBreak;
+        float mBowl = 1. - smoothstep(.42, .94, mdJ);
+        float mNearMist = smoothstep(.88, 1.22, mdJ) * (1. - smoothstep(1.24, 2.55, mdJ)) * mRimBreak;
+        minorIce = max(minorIce, mSite.w * mResolved * mTex * ((.12 - .02 * tinyBias) * mRing + (.21 + .17 * tinyBias) * mBowl + .125 * mNearMist));
+      }
+      if (mSq > 1.00 * 1.00) {
+        float mD = sqrt(mSq);
+        vec2 mLayer = distalIce(p, uMinorOrigins[i], mSite.z, mAngle, mPx, relief.rg - .5, uMinorPhysics[i]);
+        // Never double-stack mLayer.x + mLayer.y on small craters (eliminates hard white feather-brushes).
+        float nearFill = .38 * (1. - smoothstep(1.30, 2.85, mD));
+        float mVal = mSite.w * (.84 * mLayer.x + nearFill * mLayer.y);
+        minorIce += (1. - .68 * sat(minorIce)) * mVal;
+      }
+    }
+    iceSpots += (1. - .52 * sat(iceSpots)) * minorIce;
+  }
   #endif
   iceSpots += (1. - .35 * sat(iceSpots)) * blanket.x;
   // Short dislocations in the old crust also offset the younger ridge sets.
@@ -1713,6 +2023,8 @@ void main() {
   cavity *= 1.0 - .61 * walls.y;
   cavity *= 1. - .76 * blanket.y;
   float valleyAo = clamp(0.84 + 0.32 * clamp(cavity, -.5, .5), 0.72, 1.08);
+  // Keep pale exposed ice craters clean without flattening true 3D bowl shading.
+  valleyAo = mix(valleyAo, max(valleyAo, 0.87), smoothstep(0.32, 0.72, iceSpots));
 
   vec3 nightIce = srgbToLin(vec3(0.017, 0.022, 0.034)) * (0.58 + 0.38 * (1.0 - viewZ));
   vec3 col = albedo * (nightIce + srgbToLin(vec3(1.18, 1.15, 1.10)) * spow(lit, 0.74) * scatter) * valleyAo;
@@ -1768,6 +2080,11 @@ export function createSolarGanymedeGlobe(THREE, radius) {
       uRayCentres: { value: rayCentres },
       uRayOrigins: { value: rayOrigins },
       uRayAngles: { value: rayAngles },
+      uRayPhysics: { value: rayPhysics },
+      uMinorCentres: { value: minorRayCentres },
+      uMinorOrigins: { value: minorRayOrigins },
+      uMinorAngles: { value: minorRayAngles },
+      uMinorPhysics: { value: minorRayPhysics },
     },
     vertexShader: VERTEX_SHADER,
     fragmentShader: FRAGMENT_SHADER,
