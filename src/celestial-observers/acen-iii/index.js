@@ -1,3 +1,4 @@
+import {HEIGHT_SPAN, EAST, NORTH, CAP_EXTENT, overprint, packHeight, sculpt} from './regolith.mjs';
 import { BASIN_CENTER, sampleBasin } from './basin.mjs';
 /**
  * Toliman III / acen-iii. Fictional cold cratered outer moon.
@@ -340,9 +341,21 @@ export function createAcenIIIObserver(){
 
 /** Same CPU terrain as the observer, exported only for this real orbit sphere. */
 let orbitBake;
-const BASIN_EAST = Object.freeze([Math.cos(rad(18)),0,-Math.sin(rad(18))]);
-const BASIN_NORTH = Object.freeze([-Math.sin(rad(18))*Math.sin(rad(6)),Math.cos(rad(6)),-Math.cos(rad(18))*Math.sin(rad(6))]);
-const BASIN_TEXTURE_EXTENT=.76;
+// This unit template stays CPU-only. Cloning the baked vertex/index buffers
+// avoids rebuilding the entire UV grid or re-sampling the height field on G.
+// A live stage never receives the template, and owns all its GPU resources.
+let crustTemplate;
+function crust(THREE,radius,map,basin){
+ const unit=crustTemplate??=sculpt(new THREE.SphereGeometry(1,176,124),map,basin);
+ const geometry=unit.clone();
+ const xyz=geometry.attributes.position.array;
+ for(let i=0;i<xyz.length;i++) xyz[i]*=radius;
+ geometry.parameters.radius=radius;
+ geometry.boundingSphere.center.multiplyScalar(radius);
+ geometry.boundingSphere.radius*=radius;
+ return geometry;
+}
+const BASIN_EAST=EAST, BASIN_NORTH=NORTH, BASIN_TEXTURE_EXTENT=CAP_EXTENT;
 function bakeLayer(w,h,patch){
  const color=new Uint8Array(w*h*4),normals=new Uint8Array(w*h*4);
  for(let j=0;j<h;j++){
@@ -360,13 +373,27 @@ function bakeLayer(w,h,patch){
    }else{
     const angle=TAU*(i+.5)/w;x=-Math.cos(angle)*rho;y=sy;z=Math.sin(angle)*rho;
    }
-   const f=field(x,y,z,true), n=normalFor(x,y,z,f),c=mineral(f), occ=clamp(.96+Math.min(0,f.h)*2.5,.72,.98);
+   const f=field(x,y,z,true);
+   let fresh=0;
+   if(x*BASIN_CENTER[0]+y*BASIN_CENTER[1]+z*BASIN_CENTER[2]>.67){
+    const cut=overprint(x*EAST[0]+z*EAST[2],x*NORTH[0]+y*NORTH[1]+z*NORTH[2],f.grain);
+    if(cut){
+     f.h+=cut.h;
+     f.dx+=cut.du*EAST[0]+cut.dv*NORTH[0];
+     f.dy+=cut.dv*NORTH[1];
+     f.dz+=cut.du*EAST[2]+cut.dv*NORTH[2];
+     fresh=clamp(cut.fresh);
+    }
+   }
+   const n=normalFor(x,y,z,f),c=mineral(f), occ=clamp(.965+Math.min(0,f.h)*5.7,.64,.98);
    const k=(j*w+i)*4;
    for(let k2=0;k2<3;k2++){
     color[k+k2]=Math.round(clamp(c[k2]*occ)*255);
     normals[k+k2]=Math.round((.5+.5*n[k2])*255);
    }
-   color[k+3]=normals[k+3]=255;
+   // Linear data, not opacity. No new GPU maps or per-view bake.
+   color[k+3]=packHeight(f.h);
+   normals[k+3]=Math.round(fresh*255);
   }
  }
  return {w,h,color,normals};
@@ -386,7 +413,7 @@ export function createAcenIIIRockGlobe(THREE,radius){
  const albedo=texture(map,map.color,THREE.RepeatWrapping),bump=texture(map,map.normals,THREE.RepeatWrapping);
  const capAlbedo=texture(basin,basin.color,THREE.ClampToEdgeWrapping),capBump=texture(basin,basin.normals,THREE.ClampToEdgeWrapping);
  const material=new THREE.ShaderMaterial({
-  uniforms:{uRockColor:{value:albedo},uRockNormal:{value:bump},uBasinColor:{value:capAlbedo},uBasinNormal:{value:capBump},uLight:{value:new THREE.Vector3(-.65,.55,.52).normalize()}},
+  uniforms:{uTolimanBand:{value:0},uRockColor:{value:albedo},uRockNormal:{value:bump},uBasinColor:{value:capAlbedo},uBasinNormal:{value:capBump},uLight:{value:new THREE.Vector3(-.65,.55,.52).normalize()}},
   vertexShader:`
     varying vec2 vRockUV;
     varying vec3 vRockPos, vRockA, vRockB, vRockC, vRockSurface, vRockLocal;
@@ -401,6 +428,24 @@ export function createAcenIIIRockGlobe(THREE,radius){
   fragmentShader:`
     uniform sampler2D uRockColor,uRockNormal,uBasinColor,uBasinNormal;
     uniform vec3 uLight;
+    uniform float uTolimanBand;
+    const float heightSpan=${HEIGHT_SPAN};
+    const vec3 east=vec3(.9510565,0.,-.309017);
+    const vec3 north=vec3(-.0323011,.9945219,-.0994125);
+    vec2 capPlane(vec3 p){return vec2(dot(p,east),dot(p,north))/.76;}
+    // Four short samples along the projected light ray. The 0.5*d*d term
+    // drops the local horizon as the airless globe curves out of the plane.
+    float horizon(vec2 uv, vec2 along, float incidence, float z0) {
+      float block=0.;
+      float d=.009;
+      for(int i=0;i<4;i++) {
+        float h=texture2D(uBasinColor,uv+d*along).a*heightSpan;
+        float rise=h-z0-d*(incidence+.50*d);
+        block=max(block,smoothstep(.0007,.0019+.055*d,rise));
+        d*=2.05;
+      }
+      return 1.-.78*block;
+    }
     varying vec2 vRockUV;
     varying vec3 vRockPos, vRockA, vRockB, vRockC, vRockSurface, vRockLocal;
     float ashHash(vec3 a){
@@ -421,13 +466,16 @@ export function createAcenIIIRockGlobe(THREE,radius){
       float broad=octave(local,31.,vec3(8,3,7),px);
       float debris=octave(local,117.,vec3(13,31,2),px);
       float dust=octave(local,343.,vec3(14,66,8),px);
-      vec3 c=texture2D(uRockColor,vRockUV).rgb;
-      vec3 nMap=texture2D(uRockNormal,vRockUV).rgb;
-      vec2 cap=vec2(dot(local,vec3(.9510565,0.,-.309017)),dot(local,vec3(-.0323011,.9945219,-.0994125)))/.76;
+      vec2 cap=capPlane(local);
       float amount=(1.-smoothstep(.84,.97,length(cap)))*step(.65,dot(local,vec3(.3073242,.1045285,.9458465)));
       vec2 capUV=cap*.5+.5;
-      c=mix(c,texture2D(uBasinColor,capUV).rgb,amount);
-      nMap=mix(nMap,texture2D(uBasinNormal,capUV).rgb,amount);
+      vec4 raw=mix(texture2D(uRockColor,vRockUV),texture2D(uBasinColor,capUV),amount);
+      vec4 detail=mix(texture2D(uRockNormal,vRockUV),texture2D(uBasinNormal,capUV),amount);
+      vec3 c=raw.rgb,nMap=detail.rgb;
+      float fresh=detail.a;
+      // Darkened lowlands with cool fresh exposures on the asymmetric wings.
+      c*=mix(vec3(.65,.58,.53),vec3(1.18,1.16,1.14),smoothstep(.20,.55,raw.a));
+      c+=fresh*vec3(.37,.43,.48);
       c*=clamp(1.+.24*broad+.24*debris+.30*dust,.84,1.17);
       c+=smoothstep(.26,.42,debris)*vec3(.012,.012,.013);
       vec3 s=normalize(nMap*2.-1.);
@@ -435,19 +483,40 @@ export function createAcenIIIRockGlobe(THREE,radius){
       vec3 other=cross(local,axis);
       s=normalize(s+(debris*.15+dust*.08)*axis+(broad*.071-dust*.09)*other);
       vec3 n=normalize(vRockA*s.x+vRockB*s.y+vRockC*s.z);
-      vec3 L=normalize(uLight),V=normalize(cameraPosition-vRockPos);
+      bool rake=uTolimanBand>.5 && uTolimanBand<1.5;
+      vec3 L=rake ? normalize(vec3(.91,-.34,.38)) : normalize(uLight);
+      vec3 V=normalize(cameraPosition-vRockPos);
       float mu=max(dot(n,V),0.), mu0=max(dot(n,L),0.);
       float scattered=.63*mu0+.43*mu0/(mu0+.75*mu+.14);
       float groundSun=dot(normalize(vRockSurface),L);
-      float day=smoothstep(-.07,.18,groundSun);
-      // Tiny unshadowed reflected light preserves a non-emissive dark edge.
-      float fill=.03+.016*max(0.,dot(normalize(vRockSurface),V));
-      gl_FragColor=vec4(c*(fill+1.30*scattered*day),1.);
+      float day=smoothstep(-.04,.105,groundSun);
+      vec3 localLight=vec3(dot(L,vRockA),dot(L,vRockB),dot(L,vRockC));
+      vec2 along=.5*capPlane(localLight-groundSun*local);
+      float visibility=1.;
+      if(amount>.0 && groundSun>-.06 && groundSun<.88){
+        float shade=horizon(capUV,along,groundSun,raw.a*heightSpan);
+        visibility=mix(1.,shade,amount*(1.-smoothstep(.69,.88,groundSun)));
+      }
+      vec3 warm=rake ? vec3(.83,.99,1.22) : vec3(1.08,1.,.91);
+      vec3 bounced=vec3(.013,.019,.030)+vec3(.012,.015,.019)*max(0.,dot(normalize(vRockSurface),V));
+      vec3 lit=c*(bounced+warm*(1.47*scattered*day*visibility));
+      if(uTolimanBand>1.5) {
+        // The false-colour legend is on the flight controls. Only this mode
+        // encodes signed elevation; it is not a measured spectrum.
+        vec3 low=mix(vec3(.012,.046,.11),vec3(.074,.27,.30),smoothstep(.15,.46,raw.a));
+        vec3 height=mix(low,vec3(.82,.46,.14),smoothstep(.46,.73,raw.a));
+        height=mix(height,vec3(.98,.90,.67),smoothstep(.14,.71,fresh));
+        vec3 key=normalize(vec3(-.56,.47,.62));
+        float slope=dot(n,key)-dot(normalize(vRockSurface),key);
+        lit=height*clamp(.47+.30*mu+1.49*slope,.14,1.29)*(1.+.18*debris+.12*dust);
+      }
+      gl_FragColor=vec4(lit,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }`
  });
  material.addEventListener('dispose',()=>{albedo.dispose();bump.dispose();capAlbedo.dispose();capBump.dispose();});
- const mesh=new THREE.Mesh(new THREE.SphereGeometry(radius,104,72),material);
+ const geometry=crust(THREE,radius,map,basin);
+ const mesh=new THREE.Mesh(geometry,material);
  mesh.userData.tolimanIIIRock=true;return mesh;
 }

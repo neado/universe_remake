@@ -35,6 +35,15 @@ const fossils=Array.from({length:56},(_,i)=>{
   const radius=.027+.123*(hash(i,24,91)**2.4);
   return {axis, radius, reach:1-2.25*radius*radius, freshness:.38+.58*hash(i,5,21)};
 });
+// A broken downrange secondary chain follows a ballistic fan; positions are
+// artist-defined in the local log map (radians), not a measured crater count.
+const secondaries=Object.freeze([
+  [-.035,.285,.017],[-.049,.307,.011],[-.058,.331,.014],
+  [-.084,.368,.023],[-.092,.401,.013],[-.14,.462,.014],
+  [.194,.276,.030],[.230,.298,.017],[.276,.346,.024],
+  [.308,.369,.010],[.326,.401,.013],[.355,.447,.024],
+  [.087,-.264,.019],[.095,-.291,.013],[.099,-.327,.012],
+]);
 // Local rays fan out sideways, persist different distances, and are interrupted
 // by rough patches; these are not an inversion for an impact angle.
 const landslips=Object.freeze([[.182,-.121,.027],[-.19,.119,.035],[.082,.167,.029],[.211,.120,.036],[-.075,-.164,.019]]);
@@ -73,6 +82,16 @@ export function sampleRigilTerrain(direction) {
       h+=.0033*scarp-.0076*hollow;
       collapse=Math.max(collapse,hollow);
     }
+    if (r>1.22 && r<3.45) {
+      for (const [x,y,rad] of secondaries) {
+        const dx=(u-x)/rad, dy=(v-y)/rad;
+        if(Math.abs(dx)>1.85||Math.abs(dy)>2.15)continue;
+        const d=Math.hypot(dx+dy*.15,.86*dy);
+        const lip=gauss(d-.97,.23), bowl=1-ramp(.19,1,d);
+        h+=rad*(.053*lip-.143*bowl);
+        older+=.071*lip-.082*bowl;
+      }
+    }
     floor=1-ramp(.32,.77,er);
     rim=gauss(er-1,.072)*erosion*(.68+.32*cut)*(1-.33*gauss(Math.sin(angle-.10),.25));
     const inner=er+.021*Math.sin(5*angle+1.71)*ramp(.07,.51,r);
@@ -82,9 +101,13 @@ export function sampleRigilTerrain(direction) {
     const bench3=(ramp(.85,.892,outer)-ramp(.936,.989,outer))*(.62+.38*gauss(Math.sin(angle-.5),.91));
     terraces=clamp(bench1*.61+bench2*.78+bench3*.89)*erosion*(.78+.22*t2);
     scarps=(gauss(inner-.648,.024)*.50+gauss(er-.773,.028)*.74+gauss(outer-.889,.029)*.73)*erosion;
+    // Broken central uplift: a narrow ridge and two unequal spurs, set into
+    // the darker floor. A warped talus boundary prevents a perfect bullseye.
     const peak=gauss(Math.hypot((u-.015)*.86,v+.027),.042);
+    const crest=gauss((v+.017-.25*u+.009*(t2-.5)),.014)*gauss(u-.009,.062);
+    const spur2=gauss(Math.hypot(u-.039,1.43*(v+.054)),.023);
     const spur=gauss(Math.hypot((u+.035)*1.1,v+.007),.031);
-    h+=(-.035*floor+.021*rim+.0039*terraces+.0055*scarps+.013*peak+.007*spur)*steep*(1-ramp(1.07,1.35,er));
+    h+=(-.035*floor+.021*rim+.0039*terraces+.0055*scarps+.012*peak+.011*crest+.007*spur+.008*spur2)*steep*(1-ramp(1.07,1.35,er));
     const fanA=gauss(angle-1.23,.46), fanB=gauss(angle+1.16,.36);
     const join=ramp(.96,1.29,er), apron=join*(1-ramp(1.4,2.9,r));
     const sweep=.032*Math.sin(r*2.2+4*t1)+.066*(t2-.5);
@@ -104,7 +127,7 @@ export function sampleRigilTerrain(direction) {
     const groove=(width,n)=>gauss(Math.sin(n*u+12*v+.71*t1),width);
     fractures=join*(1-ramp(1.56,2.75,r))*(fanA+fanB*.8)
       *(.72*groove(.23,42)+.28*groove(.21,71));
-    h-=.0035*fractures;
+    h+=.0016*ejecta*(.42+.58*t3)-.0035*fractures;
   }
   // Regolith, sheet ejecta and dark crater floor are optically distinct. Small-
   // scale contrast rides on underlying material rather than surface emission.
@@ -147,8 +170,109 @@ export const RIGIL_STATIONS = Object.freeze([
 ].map(s=>Object.freeze({...s,center:Object.freeze(s.center),light:Object.freeze(s.light)})));
 export const rigilMath=Object.freeze({clamp,mix,dot,plus,cross,unit,hash});
 
+// A single periodic, mipmapped relief tile supplies sub-texel rubble. Sample
+// it triplanarly on the moon (not in screen space), so the floor texture
+// tracks player turns and there is no longitude/pole seam. Blue is porosity.
+function bakeRubble() {
+  const n=512, tile=new Uint8Array(n*n*4), z=new Float32Array(n*n);
+  const index=(i,j)=>((j+n)%n)*n+((i+n)%n);
+  function rock(x,y,freq){
+    const a=x*freq, b=y*freq, i=Math.floor(a), j=Math.floor(b);
+    const k=(u,v)=>hash((u+freq)%freq,(v+freq)%freq,freq);
+    return mix(mix(k(i,j),k(i+1,j),a-i),mix(k(i,j+1),k(i+1,j+1),a-i),b-j);
+  }
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+    const u=i/n,v=j/n;
+    const fault=rock(u,v,18)+.32*rock(u,v,71)-.65;
+    const coarse=rock(u,v,53), chips=rock(u,v,133);
+    z[j*n+i]=.42*coarse+.26*chips+.17*rock(u,v,231)+.15*hash(i,j,11)
+      -.22*gauss(fault,.047)+.11*gauss(Math.abs(fault)-.082,.031);
+  }
+  for(let k=0;k<380;k++){
+    const x=Math.floor(hash(k,32,2)*n),y=Math.floor(hash(k,22,9)*n);
+    const r=1.35+8*hash(k,33,4)**4, reach=Math.ceil(r*1.5);
+    for(let dy=-reach;dy<=reach;dy++)for(let dx=-reach;dx<=reach;dx++){
+      const d=Math.sqrt(dx*dx+dy*dy)/r;
+      z[index(x+dx,y+dy)]+=(.19*gauss(d-.97,.22)-.54*(1-ramp(.18,.99,d)))*Math.sqrt(.18*r);
+    }
+  }
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+    const p=j*n+i;
+    const dx=z[index(i-1,j)]-z[index(i+1,j)], dy=z[index(i,j-1)]-z[index(i,j+1)];
+    tile[4*p]=Math.round(255*clamp(.5+.83*dx));
+    tile[4*p+1]=Math.round(255*clamp(.5+.83*dy));
+    tile[4*p+2]=Math.round(255*clamp(.5+.82*(z[p]-.5)));
+    tile[4*p+3]=255;
+  }
+  return {tile,n};
+}
+
+function wireRubble(material,detail) {
+  material.customProgramCacheKey=()=> 'rigil-layered-rock-v1';
+  material.onBeforeCompile=shader=>{
+    shader.uniforms.rigilRubble={value:detail};
+    shader.vertexShader='varying vec3 vRigilUnit;\n'+shader.vertexShader.replace(
+      '#include <beginnormal_vertex>','#include <beginnormal_vertex>\n vRigilUnit = normal;');
+    shader.fragmentShader='varying vec3 vRigilUnit; uniform sampler2D rigilRubble;\n'+shader.fragmentShader
+      .replace('#include <map_fragment>',`
+        #include <map_fragment>
+        vec3 rp=normalize(vRigilUnit);
+        vec3 rw=rp*rp; rw*=rw; rw/=dot(rw,vec3(1.0));
+        vec3 rx=texture2D(rigilRubble,rp.yz*1.86+vec2(.1,.39)).rgb - .5;
+        vec3 ry=texture2D(rigilRubble,rp.zx*1.78+vec2(.87,.47)).rgb - .5;
+        vec3 rz=texture2D(rigilRubble,rp.xy*1.89+vec2(.52,.16)).rgb - .5;
+        float grain=dot(vec3(rx.b,ry.b,rz.b),rw);
+        diffuseColor.rgb *= clamp(1.0+1.33*grain,.47,1.48);
+      `)
+      .replace('#include <normal_fragment_maps>',`
+        #include <normal_fragment_maps>
+        #ifdef USE_NORMALMAP_TANGENTSPACE
+          vec3 slope=vec3(0.0,rx.rg)*rw.x+vec3(ry.g,0.0,ry.r)*rw.y+vec3(rz.rg,0.0)*rw.z;
+          vec3 east=vec3(rp.z,0.,-rp.x)/max(.001,length(rp.xz));
+          vec3 north=cross(rp,east);
+          vec2 fine=vec2(dot(east,slope),dot(north,slope));
+          normal=normalize(normal + tbn*vec3(1.33*normalScale*fine,0.0));
+        #endif
+      `);
+  };
+}
+
 const DEFAULT_TEXTURE_WIDTH=1024;
-let defaultCraterBytes;
+
+// An actual relief mesh, rather than only a bump map on a smooth sphere.
+// Precompute the radial offsets once per texture set. The UV wrap blends
+// across the antimeridian; every duplicate pole gets exactly one height.
+function buildRelief(height,w,h){
+  const cols=Math.min(256,w), rows=cols/2, relief=new Int16Array((cols+1)*(rows+1));
+  const cell=(x,y)=>height[clamp(y,0,h-1)*w+(x+w)%w];
+  for(let j=0;j<=rows;j++){
+    const y=j*h/rows-.5, iy=Math.floor(y);
+    for(let i=0;i<=cols;i++){
+      const x=(j===0||j===rows?0:i*w/cols)-.5, ix=Math.floor(x);
+      const horizontal=k=>mix(cell(ix,k),cell(ix+1,k),x-ix);
+      const local=mix(horizontal(iy),horizontal(iy+1),y-iy);
+      relief[j*(cols+1)+i]=Math.round(1e5*clamp(local,-.047,.025));
+    }
+  }
+  return {relief,cols,rows};
+}
+
+function reliefGeometry(THREE,radius,{relief,cols,rows}){
+  const geometry=new THREE.SphereGeometry(radius,cols,rows);
+  // SphereGeometry emits the north pole first; DataTexture uses south first.
+  const position=geometry.getAttribute('position'), normal=geometry.getAttribute('normal');
+  for(let y=0;y<=rows;y++)for(let x=0;x<=cols;x++){
+    const p=y*(cols+1)+x;
+    const r=radius*(1+relief[(rows-y)*(cols+1)+x]*1e-5);
+    position.setXYZ(p,r*normal.getX(p),r*normal.getY(p),r*normal.getZ(p));
+  }
+  // Tangent normals already encode the full slope, so keep radial vertex
+  // normals. Recomputing them from geometry would apply the same slope twice.
+  position.needsUpdate=true;
+  geometry.computeBoundingSphere();
+  return geometry;
+}
+let defaultCraterBytes, cachedRubble;
 function bakeRigilTextures(resolution) {
   const w=resolution,h=w/2, rgb=new Uint8Array(w*h*4), nm=new Uint8Array(rgb.length), geo=new Uint8Array(rgb.length), height=new Float32Array(w*h);
   for(let j=0;j<h;j++) for(let i=0;i<w;i++) {
@@ -161,6 +285,8 @@ function bakeRigilTextures(resolution) {
   for(let j=0;j<h;j++) {
     const uDenominator=4*Math.PI*Math.max(.025,Math.sin(Math.PI*(j+.5)/h));
     const vDenominator=(j===0||j===h-1)?Math.PI:2*Math.PI;
+    const latScale=Math.max(.125,Math.sin(Math.PI*(j+.5)/h));
+    const stride=Math.round(1/latScale);
     for(let i=0;i<w;i++) {
       const p=(j*w+i)*4;
       const du=(row(j,i+1)-row(j,i-1))*w/uDenominator;
@@ -168,14 +294,28 @@ function bakeRigilTextures(resolution) {
       const n=unit([-du,-dv,1]);
       for(let k=0;k<3;k++) nm[p+k]=Math.round((.5+.5*n[k])*255);
       nm[p+3]=255;
+      // A two-scale concavity term: only opposing walls occlude the sky,
+      // not a uniform slope. No directional shadows baked into the map.
+      const here=height[p/4];
+      const horizon=k=>{
+        const horiz=(row(j,i+k*stride)+row(j,i-k*stride)-2*here)/(stride*latScale);
+        const vert=row(j+k,i)+row(j-k,i)-2*here;
+        return Math.max(0,horiz+vert)*w/(4*Math.PI*k);
+      };
+      const shade=1-.27*ramp(.025,.51,horizon(2)+.66*horizon(7));
+      for(let k=0;k<3;k++){
+        rgb[p+k]=Math.round(rgb[p+k]*shade);
+        geo[p+k]=Math.round(geo[p+k]*(.4+.6*shade));
+      }
     }
   }
-  return {rgb,nm,geo,w,h};
+  return {rgb,nm,geo,w,h,...buildRelief(height,w,h)};
 }
 
-/** CPU-only, lazy and bounded: three immutable-by-ownership 1024×512 RGBA templates. */
+/** CPU-only, lazy and bounded: three 1024×512 RGBA templates + a 65 KiB relief grid + a 1 MiB detail tile. */
 export function prewarmRigilOrbitTextures() {
   defaultCraterBytes??=bakeRigilTextures(DEFAULT_TEXTURE_WIDTH);
+  cachedRubble??=bakeRubble();
 }
 
 /** Explicitly pass the project's Three import, so the pure sampler stays testable without Three. */
@@ -184,18 +324,25 @@ export function createRigilOrbitGlobe(THREE, radius, resolution = DEFAULT_TEXTUR
   if (!Number.isInteger(resolution)||resolution<64||resolution>1024||resolution%2) throw new RangeError('Invalid Rigil I texture width');
   const useTemplate=resolution===DEFAULT_TEXTURE_WIDTH;
   if(useTemplate)prewarmRigilOrbitTextures();
-  const {rgb,nm,geo,w,h}=useTemplate?defaultCraterBytes:bakeRigilTextures(resolution);
-  const make=(buffer,space)=>{
+  const baked=useTemplate?defaultCraterBytes:bakeRigilTextures(resolution);
+  const {rgb,nm,geo,w,h}=baked;
+  const make=(buffer,space,width=w,rows=h)=>{
     // Never lend a template to a texture: mounted stages own mutable upload bytes independently.
-    const tex=new THREE.DataTexture(useTemplate?buffer.slice():buffer,w,h,THREE.RGBAFormat);
+    const tex=new THREE.DataTexture(useTemplate?buffer.slice():buffer,width,rows,THREE.RGBAFormat);
     tex.colorSpace=space; tex.wrapS=THREE.RepeatWrapping; tex.flipY=false;
     tex.anisotropy=4; tex.magFilter=THREE.LinearFilter; tex.minFilter=THREE.LinearMipmapLinearFilter;
     tex.generateMipmaps=true; tex.needsUpdate=true;
     return tex;
   };
   const map=make(rgb,THREE.SRGBColorSpace), normalMap=make(nm,THREE.NoColorSpace), surveyMap=make(geo,THREE.SRGBColorSpace);
-  const mesh=new THREE.Mesh(new THREE.SphereGeometry(radius,96,48),
+  cachedRubble??=bakeRubble();
+  const {tile,n}=cachedRubble;
+  const detail=make(useTemplate?tile:tile.slice(),THREE.NoColorSpace,n,n);
+  detail.wrapT=THREE.RepeatWrapping;
+  detail.anisotropy=1;
+  const mesh=new THREE.Mesh(reliefGeometry(THREE,radius,baked),
     new THREE.MeshStandardMaterial({map,normalMap,roughness:1,metalness:0,envMapIntensity:0}));
+  wireRubble(mesh.material,detail);
   mesh.name='acen-i-rigil-impact-observer';
   mesh.userData.rigilIObservation=target;
   mesh.userData.setRigilGeology=mode=>{
@@ -207,7 +354,7 @@ export function createRigilOrbitGlobe(THREE, radius, resolution = DEFAULT_TEXTUR
   mesh.userData.setRigilGeology('natural');
   let disposed=false, texturesDisposed=false;
   const disposeTextures=()=>{
-    if(texturesDisposed)return; texturesDisposed=true; map.dispose(); normalMap.dispose(); surveyMap.dispose();
+    if(texturesDisposed)return; texturesDisposed=true; map.dispose(); normalMap.dispose(); surveyMap.dispose(); detail.dispose();
   };
   // Grand-orbit normally owns disposal (and can defer material retire while linking).
   mesh.material.addEventListener('dispose',disposeTextures);
